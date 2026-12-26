@@ -2597,7 +2597,9 @@
         "title": "A rainbow from one drop",
         "what": "Proposed by Rays through a glass ball. A drop of rain is a ball of water, and blue light bends in it a little more than red. The procedure `meet` of that post, with an index for each colour and light from the sun: where the rays crowd together after one bounce inside, there is the rainbow, at 42 degrees, and after two bounces the second one, with its colours turned round. Move the sun and see how much of the arc stands above the ground.",
         "done_when": "The post ships, its code runs when the page is built, the angles of both rainbows come out where they were measured, the reader moves the sun in the browser, and it says what it taught narry.",
-        "status": "planned"
+        "owner": "Make a rainbow from one drop",
+        "status": "started",
+        "beside": "5"
       },
       {
         "id": "side-town-under-a-finger",
