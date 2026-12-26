@@ -223,6 +223,11 @@ jobs:
       - name: Tests with the GPU backend
         run: sh tools/gpu.sh r --hints:off --warnings:off tests/all.nim
 
+      # decision 0125: the same backend in a page. Chrome's compiler for a Mac rewrote a line of `exp` that wgpu-native's leaves alone
+      - name: The same backend in Chrome
+        if: runner.os == 'macOS'
+        run: sh tools/page.sh tests/gpu/test_page.nim tests/test_float32.nim tests/test_half_the_digits.nim
+
   pages:
     runs-on: ubuntu-24.04
     steps:

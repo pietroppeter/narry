@@ -1383,7 +1383,10 @@
             "gpu-first",
             "wasm-backend-research"
           ],
-          "status": "planned"
+          "status": "done",
+          "owner": "Set up the narry stage",
+          "post": "a-gpu-in-a-page",
+          "pr": 329
         },
         {
           "id": "milestone-6",

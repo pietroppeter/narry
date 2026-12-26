@@ -49,7 +49,7 @@ type
 
 let root* = currentSourcePath().parentDir.parentDir
 
-const needsAPackage = ["narry/backends/arraymancer"]
+const needsAPackage = ["narry/backends/arraymancer", "narry/backends/gpu/page", "narry/pages"]     # the last two are for `nim js` alone, and internal
   ## Modules that compile only beside a package narry does not depend on (decision 0084): left out here, and told
   ## by hand on the page *Backends*.
 

@@ -1,10 +1,8 @@
 ---
 title: The rows are on the GPU, the optimiser's few numbers with the processor
 domain: The examples
-status: proposed
+status: accepted
 date: 2026-12-26
-touches: what stays inside
-look: "In `float32` our optimiser no longer takes SciPy's steps near the lowest point: when the loss cannot tell a small step, it asks the slopes. One fit of nine arrives where scikit-learn's own stops early. The other way is to stop where SciPy stops, and say so."
 ---
 
 ## Context
