@@ -347,6 +347,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
 - **Errors of memory are looked for with lengi** (the post *A memory checker, and the bytes a failure kept*): `sh tools/lengi.sh` runs every test file under it, on Nim 2, on Nimony, and the library as C uses it.
   Run it before a release and after a change to code that handles memory (`numbers.nim`, `rows.nim`, `owners.nim`, `capi.nim`, `linked.nim`, a walk or a view), first on the files that touch it: `sh tools/lengi.sh nim reuse views`. An `ERROR`
   is a bug to fix, not to mark. The script holds lengi's commit: read what changed in lengi before moving it. On Nimony no other tool sees inside the allocator.
+  On Nim 2 CI also runs the tests under AddressSanitizer on every push: `sh tools/asan.sh tests/test_reuse.nim` does the same for one file. In its report, the first line with `src/narry/` is where to look.
 - **A call that can fail has a line of its own**, never between the brackets of a `ref object`'s constructor: `let made = f()`, then `Array(cpu: made)`. Nim 2 loses the new object when `f` fails.
 - **Pieces of memory are counted** (`tests/test_pieces.nim`, Nim 2 on C): a new array is six, a view four. A change that
   asks for more fails there.
@@ -835,6 +836,7 @@ tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drif
   library.nim           builds the static library; checks that narry.h agrees with it
   librarytest.sh        uses the library from C, Nim and Nimony
   lengi.sh              runs the tests under lengi, which looks for errors of memory
+  asan.sh               runs the tests on Nim 2 under AddressSanitizer, as CI does
   decompositions.py     asks NumPy for the decompositions of hard tables, writes reference/decompositions/ (uv)
   decompositions.nim    judges a decomposition by what it must satisfy, on the three targets
   referee.nim           reads the values and compares, on the three targets

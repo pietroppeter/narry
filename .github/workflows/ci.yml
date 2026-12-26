@@ -10,7 +10,7 @@ name: CI
 #   kept in a cache, so only a new pin builds it again.
 # - each of the two on more than one machine, because the same tests are compiled again and again:
 #   `library` as it is, `variants` with what a program can add; for nim also `backends`, the CPU
-#   backend as a library and Arraymancer in its place.
+#   backend as a library and Arraymancer in its place, and `memory`, the tests under AddressSanitizer.
 # - pages: builds and checks the site. Deploy waits for this job only.
 on:
   push:
@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [library, variants, backends]
+        part: [library, variants, backends, memory]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -99,6 +99,12 @@ jobs:
       - name: Tests with the library, from C and from Nim
         if: matrix.part == 'backends'
         run: sh tools/librarytest.sh c nim
+
+      # an access outside a piece of memory, a piece used after it was given back, and a leak, on Nim 2 (the post
+      # "A memory checker, and the bytes a failure kept"). lengi, which also runs Nimony, is too slow for every push
+      - name: Tests under AddressSanitizer
+        if: matrix.part == 'memory'
+        run: sh tools/asan.sh
 
       # every example of the user guide prints what the page shows (guide/*.txt), built for C
       # and for JavaScript; the job nimony runs the same on Nimony
