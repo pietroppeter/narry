@@ -1,0 +1,12 @@
+board | generation 176 614,400 cells 23 generations a second
+line | generation 180 614,400 cells 41 generations a second
+random | generation 180 614,400 cells 36 generations a second
+pentomino | generation 180 614,400 cells 42 generations a second
+sizes | All the boards are the same after 100 generations of 256 by 256 cells, with 6,378 alive. Your GPU: google swiftshader.
+sizes | kernel, a cell in a number, GPU |  | 256 or more
+sizes | kernel, 32 cells in a number, GPU |  | 256 or more
+sizes | narry, a cell in a number, GPU |  | smaller than 256
+sizes | narry, 32 cells in a number, GPU |  | 256 or more
+sizes | narry, a cell in a number, processor |  | 256 or more
+sizes | narry, 32 cells in a number, processor |  | 256 or more
+sizes | a loop by hand, processor |  | 256 or more

@@ -742,6 +742,7 @@ svg.orbit { display: block; width: 100%; max-width: 480px; height: auto; margin:
 .app-of span { font: 500 .84rem var(--display); color: var(--neutral-8); }
 .app-photo svg, .app-photo canvas { display: block; width: 100%; height: auto; border-radius: var(--sheet); }
 .app-photo canvas { touch-action: pan-y; cursor: grab; }
+.app-draw canvas { aspect-ratio: 3 / 2; touch-action: none; cursor: crosshair; }
 .app-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
 .app-pair .app-title { margin-top: .6rem; }
 .app-slide { flex-wrap: nowrap; align-items: center; }

@@ -1637,6 +1637,28 @@
           "status": "planned"
         },
         {
+          "id": "page-memory",
+          "kind": "build",
+          "title": "Memory used again in a page",
+          "needs": [
+            "gpu-in-a-page"
+          ],
+          "what": "Found by the side quest The game of life, on a GPU: compiled with nim js, an array of the GPU backend that nobody uses keeps its memory until the browser looks for it, so nearly every step of a program asks for a new piece. On a Mac a generation of a million cells took 11 to 35 ms in Chrome, and 1 ms with C on the same GPU, and the kernel alone was three times slower with new memory each time. A function of the library knows which of its inner arrays nobody will see again: try whether it can give them back itself, without a new word for the user, and find out where the rest of the time goes (probe.nim of that post measures it).",
+          "done_when": "The probe of the post makes fewer new pieces of memory and is faster in Chrome on a Mac, no array that is still used is given back (the tests say so), or a post says why it cannot be done.",
+          "status": "planned"
+        },
+        {
+          "id": "roll-in-a-kernel",
+          "kind": "build",
+          "title": "A roll inside a kernel",
+          "needs": [
+            "one-kernel"
+          ],
+          "what": "Found by the side quest The game of life, on a GPU: a concat, and so a roll, ends a formula on the GPU backend, and a generation of the game is 8 kernels with slices and 18 with rolls where one would do. Try reading a rolled array as a slice is read, with a rule for the index in the kernel, and see what it gains on the ways of that post.",
+          "done_when": "A generation written with rolls is one or two kernels with the same boards, timed on a Mac before and after, or the step says why it is not worth it.",
+          "status": "planned"
+        },
+        {
           "id": "wide-elsewhere",
           "kind": "build",
           "needs": [
@@ -2524,8 +2546,10 @@
         "what": "It follows What is a shader? Proposed beside the shader posts that Pietro asked for (26 December 2026). The step from pictures back to arrays: the game of the post on life, which narry plays with slices, as a kernel where every cell looks at its neighbours. It needs two buffers that change places at each round, which no picture needs and every array program does. How large the board can be on each, in the reader's browser. It takes in the quest Neighbours in one walk: the sum of the neighbours written three ways (rolls, slices of a padded array, a loop by hand), timed, and whether a request for it earns its place.",
         "done_when": "The post ships, the game runs in the reader's browser on the GPU, its boards are the same as narry's, and it says what it taught narry.",
         "owner": "Play the game of life on a GPU",
-        "status": "started",
-        "beside": "5"
+        "status": "done",
+        "beside": "5",
+        "post": "the-game-of-life-on-a-gpu",
+        "pr": "336"
       },
       {
         "id": "side-gauss-and-the-fft",
