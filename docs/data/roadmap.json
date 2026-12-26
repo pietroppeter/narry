@@ -2545,8 +2545,10 @@
         "what": "It follows What is a shader? Proposed beside the shader posts that Pietro asked for (26 December 2026). The step from pictures back to arrays: the game of the post on life, which narry plays with slices, as a kernel where every cell looks at its neighbours. It needs two buffers that change places at each round, which no picture needs and every array program does. How large the board can be on each, in the reader's browser. It takes in the quest Neighbours in one walk: the sum of the neighbours written three ways (rolls, slices of a padded array, a loop by hand), timed, and whether a request for it earns its place.",
         "done_when": "The post ships, the game runs in the reader's browser on the GPU, its boards are the same as narry's, and it says what it taught narry.",
         "owner": "Play the game of life on a GPU",
-        "status": "started",
-        "beside": "5"
+        "status": "done",
+        "beside": "5",
+        "post": "the-game-of-life-on-a-gpu",
+        "pr": "336"
       },
       {
         "id": "side-gauss-and-the-fft",
