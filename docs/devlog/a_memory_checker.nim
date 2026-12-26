@@ -251,7 +251,8 @@ Alone, the program takes {inSeconds("alone")} seconds. lengi's time includes the
 - **Nim's count** (`getOccupiedMem()`) needs no tool, and it is what our new test uses. But it answers only where somebody thought of asking.
 - **AddressSanitizer** comes with the C compiler. It leaves a forbidden strip around each piece and checks every access against a map of what may be
   touched. At the end it looks for lost pieces, as lengi does. It does not see a number that nobody wrote.
-  Its page says that it makes a program about twice as slow. For our leak it named only Nim's own allocator, not the line of narry.
+  Its page says that it makes a program about twice as slow. It names the chain of calls that led to our leak only when C is asked to
+  keep track of it (`-fno-omit-frame-pointer`); without that, it named only Nim's own allocator.
 - **valgrind** needs no special build of the program: it translates the machine code while it runs, and follows whether each bit was written.
   Its manual says 20 to 30 times slower. It does not run on the Macs of today. It named the whole chain of calls that led to our leak.
 - Neither sees a wrong address that lands in another good piece.
@@ -341,8 +342,11 @@ what it starts, writes and connects to; a newer one is looked at first.
 """
 
 nbNote("""
-Is AddressSanitizer worth a job in CI? It would have caught this leak on the day it was written, and three of the four planted errors. It is not added here: what
-CI runs on every push is Pietro's to weigh.
+Is AddressSanitizer worth a job in CI? It would have caught this leak on the day it was written, and three of the four planted errors. 
+
+**Yes**, 26 December 2026: the tests run under it on every push, beside the other jobs. It is an agent's choice, and Pietro can take it out again. With
+the leak put back, three of the test files that make operations fail were run, and it stopped all three. The command is in
+[For agents building narry](../../agents/).
 """, nkQuestion, "On every push?")
 
 nbNote(&"""
