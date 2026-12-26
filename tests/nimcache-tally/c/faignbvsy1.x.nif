@@ -1,0 +1,497 @@
+(.nif27)
+(.indexat 16541            )
+(stmts@,1,../src/narry/compat/failing.nim
+ (dce
+  (roots)
+  (uses =copy_SX41rrayX45rrorX2e0X2efaignbvsy1.0. ArrayError.0. ArrayError.Obj.0. RootObj.0.sysvq0asl `t.0.IArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1. `t.0.ISX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1SEAnimcallZAfalseZAR51. arcDec.0.sysvq0asl arcInc.0.sysvq0asl deallocFixed.0.sysvq0asl)
+  (uses =copy_SX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.0. =copy_SX45xceptionX2e0X2esysvq0asl.0.sysvq0asl ArrayError.Obj.0. Exception.0.sysvq0asl)
+  (uses =destroy_ArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.0. ArrayError.Obj.0. RootObj.0.sysvq0asl `t.0.IArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1. `t.0.ISX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1SEAnimcallZAfalseZAR51. arcDec.0.sysvq0asl deallocFixed.0.sysvq0asl)
+  (uses =destroy_ArefSX45xceptionX2e0X2esysvq0asl.0. Exception.0.sysvq0asl RootObj.0.sysvq0asl `t.0.IArefSX45xceptionX2e0X2esysvq0asl. `t.0.ISX45xceptionX2e0X2esysvq0aslSEAnimcallZAfalseZAR39. arcDec.0.sysvq0asl deallocFixed.0.sysvq0asl)
+  (uses =destroy_SX41rrayX45rrorX2e0X2efaignbvsy1.0. ArrayError.0. ArrayError.Obj.0. RootObj.0.sysvq0asl `t.0.ISX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1SEAnimcallZAfalseZAR51. arcDec.0.sysvq0asl deallocFixed.0.sysvq0asl)
+  (uses =destroy_SX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.0. =destroy_SX45xceptionX2e0X2esysvq0asl.0.sysvq0asl ArrayError.Obj.0. Exception.0.sysvq0asl)
+  (uses =dup_SX41rrayX45rrorX2e0X2efaignbvsy1.0. ArrayError.0. arcInc.0.sysvq0asl)
+  (uses =dup_SX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.0. =dup_SX45xceptionX2e0X2esysvq0asl.0.sysvq0asl ArrayError.Obj.0. ArrayError.Obj`vt.0. Exception.0.sysvq0asl Rtti.0.sysvq0asl)
+  (uses =sinkh_SX41rrayX45rrorX2e0X2efaignbvsy1.0. ArrayError.0. ArrayError.Obj.0. RootObj.0.sysvq0asl `t.0.IArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1. `t.0.ISX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1SEAnimcallZAfalseZAR51. arcDec.0.sysvq0asl deallocFixed.0.sysvq0asl)
+  (uses =sinkh_SX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.0. =sinkh_SX45xceptionX2e0X2esysvq0asl.0.sysvq0asl ArrayError.Obj.0. Exception.0.sysvq0asl)
+  (uses =wasmoved_SX41rrayX45rrorX2e0X2efaignbvsy1.0. ArrayError.0.)
+  (uses =wasmoved_SX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.0. =wasMoved.2.sysvq0asl ArrayError.Obj.0. ArrayError.Obj`vt.0. Rtti.0.sysvq0asl)
+  (uses ArrayError.0. `t.0.IArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.)
+  (uses ArrayError.Obj.0. Exception.0.sysvq0asl)
+  (uses ArrayError.Obj`vt.0. =destroy_SX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.0. ArrayError.Obj`dy.0. Rtti.0.sysvq0asl)
+  (uses `t.0.IArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1. ArrayError.Obj.0.)
+  (uses `t.0.IArefSX45xceptionX2e0X2esysvq0asl. Exception.0.sysvq0asl)
+  (uses `t.0.ISX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1SEAnimcallZAfalseZAR51. ArrayError.Obj.0.)
+  (uses `t.0.ISX45xceptionX2e0X2esysvq0aslSEAnimcallZAfalseZAR39. Exception.0.sysvq0asl)
+  (uses fail.0. =dup.2.sysvq0asl ArrayError.Obj.0. ArrayError.Obj`vt.0. ErrorCode.0.sysvq0asl Exception.0.sysvq0asl RootObj.0.sysvq0asl `t.0.IArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1. `t.0.IArefSX45xceptionX2e0X2esysvq0asl. `t.0.ISX45xceptionX2e0X2esysvq0aslSEAnimcallZAfalseZAR39. allocFixed.0.sysvq0asl arcDec.0.sysvq0asl deallocFixed.0.sysvq0asl exc.0.sysvq0asl string.0.sysvq0asl)
+  (offers `t.0.IArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1. `t.0.IArefSX45xceptionX2e0X2esysvq0asl. `t.0.ISX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1SEAnimcallZAfalseZAR51. `t.0.ISX45xceptionX2e0X2esysvq0aslSEAnimcallZAfalseZAR39.))
+ (const :ArrayError.Obj`dy.0. .
+  (flexarray
+   (u 32))
+  (aconstr
+   (flexarray
+    (u 32))1294232418u 3167541546u 3844623395u))
+ (const :ArrayError.Obj`vt.0. . Rtti.0.sysvq0asl
+  (oconstr Rtti.0.sysvq0asl
+   (kv dl.0 3)
+   (kv dy.0
+    (cast
+     (ptr
+      (u 32))
+     (addr ArrayError.Obj`dy.0.)))
+   (kv mt.0
+    (aconstr
+     (flexarray
+      (ptr
+       (void)))
+     (cast
+      (ptr
+       (void))=destroy_SX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.0.)))))
+ (const@P,E :failuresCanBeCaught.0.~J .~J
+  (bool@B,1C,/root/.local/nimony/lib/std/system/basic_types.nim)
+  (true@B,1C,/root/.local/nimony/lib/std/system/basic_types.nim))
+ (type@J,L :ArrayError.Obj.0.~C .~C
+  (object@6 Exception.0.sysvq0asl@A))
+ (type@J,L :ArrayError.0.~C .~C
+  (ptr@2 `t.0.IArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.))
+ (proc@4,i :fail.0.@5
+  (params@A
+   (param@1 :msg.0 . string.0.sysvq0asl@5))ErrorCode.0.sysvq0asl@G
+  (pragmas
+   (smry writeGlobal readGlobal callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts@2,1
+   (stmts@,1
+    (var@G :`xc.0 .
+     (ptr@D,5a,/root/.local/nimony/lib/std/system/memory.nim
+      (void))
+     (call allocFixed.0.sysvq0asl
+      (sizeof `t.0.IArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.)))
+    (var@G :`tmp.0 .
+     (ptr~1,~P `t.0.IArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.)
+     (cast
+      (ptr~1,~P `t.0.IArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.)`xc.0))
+    (ite@G
+     (eq `tmp.0
+      (nil))
+     (stmts
+      (ret 8@4,D,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)).@4,D,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)
+    (var@M :`xc.1 . string.0.sysvq0asl@D,5o,/root/.local/nimony/lib/std/system/stringimpl.nim
+     (call =dup.2.sysvq0asl msg.0))
+    (asgn@G
+     (deref `tmp.0)
+     (oconstr `t.0.IArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.
+      (kv r.00 0)
+      (kv d.00
+       (oconstr ArrayError.Obj.0.@3,~P
+        (addr ArrayError.Obj`vt.0.)
+        (kv@4 msg.0~3 `xc.1@2 1~3)))))
+    (scope
+     (var :dest`h.1 .
+      (ptr@O,CZ,/root/.local/nimony/lib/std/system.nim `t.0.IArefSX45xceptionX2e0X2esysvq0asl.)exc.0.sysvq0asl)
+     (scope@M
+      (ite dest`h.1
+       (stmts
+        (var :`x`h.2 .
+         (bool@J,H,/root/.local/nimony/lib/std/system/atomicarc.nim)
+         (call arcDec.0.sysvq0asl
+          (addr
+           (dot
+            (deref dest`h.1)r.00 0))))
+        (ite `x`h.2
+         (stmts
+          (stmts
+           (var :`vtableTemp`h.3 .
+            (ptr Exception.0.sysvq0asl@S,CZ,/root/.local/nimony/lib/std/system.nim)
+            (addr
+             (dot
+              (deref dest`h.1)d.00 0))))
+          (call
+           (cast `t.0.ISX45xceptionX2e0X2esysvq0aslSEAnimcallZAfalseZAR39.
+            (pat
+             (dot
+              (deref
+               (dot
+                (baseobj RootObj.0.sysvq0asl 1
+                 (deref `vtableTemp`h.3))vt.00 0))mt.0 0)0))
+           (haddr
+            (deref `vtableTemp`h.3)))
+          (call deallocFixed.0.sysvq0asl dest`h.1)).)).)
+      (lab :returnLabel`h.4)))
+    (asgn exc.0.sysvq0asl
+     (cast
+      (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.)`tmp.0@G))
+    (ret 2@4,7,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim))
+   (ret 0@4,5,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+ (proc@J,L :=destroy_SX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.0.
+  (params
+   (param :dest.0
+    (pragmas
+     (constref))
+    (ptr ArrayError.Obj.0.))).
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes constref)))
+  (stmts
+   (call =destroy_SX45xceptionX2e0X2esysvq0asl.0.sysvq0asl
+    (haddr
+     (baseobj Exception.0.sysvq0asl@G 1
+      (deref dest.0))))))
+ (proc@J,L :=wasmoved_SX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.0.
+  (params
+   (param :dest.0 .
+    (ptr ArrayError.Obj.0.))).
+  (pragmas
+   (smry readGlobal callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts
+   (var :`x.0 .
+    (ptr@I,3s,/root/.local/nimony/lib/std/system.nim Rtti.0.sysvq0asl@4)
+    (addr ArrayError.Obj`vt.0.))
+   (asgn
+    (dot
+     (deref dest.0)vt.00 2)`x.0)
+   (call =wasMoved.2.sysvq0asl
+    (haddr
+     (dot
+      (deref dest.0)msg.0 1)))))
+ (proc@J,L :=dup_SX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.0.
+  (params
+   (param :src.0
+    (pragmas
+     (constref))
+    (ptr ArrayError.Obj.0.)))ArrayError.Obj.0.
+  (pragmas
+   (smry readGlobal callsUnknown
+    (param 0 0 reads writes escapes constref)))
+  (stmts
+   (var :dest.0 . ArrayError.Obj.0. .)
+   (var :`x.1 . Exception.0.sysvq0asl@D,CW,/root/.local/nimony/lib/std/system.nim
+    (call =dup_SX45xceptionX2e0X2esysvq0asl.0.sysvq0asl
+     (haddr
+      (baseobj Exception.0.sysvq0asl@G 1
+       (deref src.0)))))
+   (asgn
+    (baseobj Exception.0.sysvq0asl@G 1 dest.0)`x.1)
+   (var :`x.2 .
+    (ptr@I,3s,/root/.local/nimony/lib/std/system.nim Rtti.0.sysvq0asl@4)
+    (addr ArrayError.Obj`vt.0.))
+   (asgn
+    (dot dest.0 vt.00 2)`x.2)
+   (ret dest.0)))
+ (proc@J,L :=copy_SX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.0.
+  (params
+   (param :dest.0 .
+    (ptr ArrayError.Obj.0.))
+   (param :src.0
+    (pragmas
+     (constref))
+    (ptr ArrayError.Obj.0.))).
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes constref)))
+  (stmts
+   (call =copy_SX45xceptionX2e0X2esysvq0asl.0.sysvq0asl
+    (haddr
+     (baseobj Exception.0.sysvq0asl@G 1
+      (deref dest.0)))
+    (haddr
+     (baseobj Exception.0.sysvq0asl@G 1
+      (deref src.0))))))
+ (proc@J,L :=sinkh_SX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.0.
+  (params
+   (param :dest.0 .
+    (ptr ArrayError.Obj.0.))
+   (param :src.0
+    (pragmas
+     (constref))
+    (ptr ArrayError.Obj.0.))).
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes constref)))
+  (stmts
+   (call =sinkh_SX45xceptionX2e0X2esysvq0asl.0.sysvq0asl
+    (haddr
+     (baseobj Exception.0.sysvq0asl@G 1
+      (deref dest.0)))
+    (haddr
+     (baseobj Exception.0.sysvq0asl@G 1
+      (deref src.0))))))
+ (proc@J,L :=destroy_SX41rrayX45rrorX2e0X2efaignbvsy1.0.
+  (params
+   (param :dest.0 . ArrayError.0.)).
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts
+   (ite dest.0
+    (stmts
+     (var :`x.3 .
+      (bool@J,H,/root/.local/nimony/lib/std/system/atomicarc.nim)
+      (call arcDec.0.sysvq0asl
+       (addr
+        (dot
+         (deref dest.0)r.00 0))))
+     (ite `x.3
+      (stmts
+       (stmts
+        (var :`vtableTemp.0 .
+         (ptr ArrayError.Obj.0.@6)
+         (addr
+          (dot
+           (deref dest.0)d.00 0))))
+       (call
+        (cast `t.0.ISX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1SEAnimcallZAfalseZAR51.
+         (pat
+          (dot
+           (deref
+            (dot
+             (baseobj RootObj.0.sysvq0asl 2
+              (deref `vtableTemp.0))vt.00 0))mt.0 0)0))
+        (haddr
+         (deref `vtableTemp.0)))
+       (call deallocFixed.0.sysvq0asl dest.0)).)).)))
+ (proc@J,L :=wasmoved_SX41rrayX45rrorX2e0X2efaignbvsy1.0.
+  (params
+   (param :dest.0 .
+    (ptr ArrayError.0.))).
+  (pragmas
+   (smry
+    (param 0 0 reads writes)))
+  (stmts
+   (asgn
+    (deref dest.0)
+    (nil))))
+ (proc@J,L :=dup_SX41rrayX45rrorX2e0X2efaignbvsy1.0.
+  (params
+   (param :src.0 . ArrayError.0.))ArrayError.0.
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)result 0))
+  (stmts
+   (var :dest.0 . ArrayError.0. .)
+   (ite src.0
+    (stmts
+     (call arcInc.0.sysvq0asl
+      (addr
+       (dot
+        (deref src.0)r.00 0)))).)
+   (asgn dest.0 src.0)
+   (ret dest.0)))
+ (proc@J,L :=copy_SX41rrayX45rrorX2e0X2efaignbvsy1.0.
+  (params
+   (param :dest.0 .
+    (ptr ArrayError.0.))
+   (param :src.0 . ArrayError.0.)).
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 0 reads writes escapes)))
+  (stmts
+   (ite src.0
+    (stmts
+     (call arcInc.0.sysvq0asl
+      (addr
+       (dot
+        (deref src.0)r.00 0)))).)
+   (scope
+    (var :dest`h.5 .
+     (ptr@2 `t.0.IArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.)
+     (deref dest.0))
+    (scope
+     (ite dest`h.5
+      (stmts
+       (var :`x`h.6 .
+        (bool@J,H,/root/.local/nimony/lib/std/system/atomicarc.nim)
+        (call arcDec.0.sysvq0asl
+         (addr
+          (dot
+           (deref dest`h.5)r.00 0))))
+       (ite `x`h.6
+        (stmts
+         (stmts
+          (var :`vtableTemp`h.7 .
+           (ptr ArrayError.Obj.0.@6)
+           (addr
+            (dot
+             (deref dest`h.5)d.00 0))))
+         (call
+          (cast `t.0.ISX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1SEAnimcallZAfalseZAR51.
+           (pat
+            (dot
+             (deref
+              (dot
+               (baseobj RootObj.0.sysvq0asl 2
+                (deref `vtableTemp`h.7))vt.00 0))mt.0 0)0))
+          (haddr
+           (deref `vtableTemp`h.7)))
+         (call deallocFixed.0.sysvq0asl dest`h.5)).)).)
+     (lab :returnLabel`h.8)))
+   (asgn
+    (deref dest.0)src.0)))
+ (proc@J,L :=sinkh_SX41rrayX45rrorX2e0X2efaignbvsy1.0.
+  (params
+   (param :dest.0 .
+    (ptr ArrayError.0.))
+   (param :src.0 . ArrayError.0.)).
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 0 reads)))
+  (stmts
+   (scope
+    (var :dest`h.9 .
+     (ptr@2 `t.0.IArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.)
+     (deref dest.0))
+    (scope
+     (ite dest`h.9
+      (stmts
+       (var :`x`h.10 .
+        (bool@J,H,/root/.local/nimony/lib/std/system/atomicarc.nim)
+        (call arcDec.0.sysvq0asl
+         (addr
+          (dot
+           (deref dest`h.9)r.00 0))))
+       (ite `x`h.10
+        (stmts
+         (stmts
+          (var :`vtableTemp`h.11 .
+           (ptr ArrayError.Obj.0.@6)
+           (addr
+            (dot
+             (deref dest`h.9)d.00 0))))
+         (call
+          (cast `t.0.ISX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1SEAnimcallZAfalseZAR51.
+           (pat
+            (dot
+             (deref
+              (dot
+               (baseobj RootObj.0.sysvq0asl 2
+                (deref `vtableTemp`h.11))vt.00 0))mt.0 0)0))
+          (haddr
+           (deref `vtableTemp`h.11)))
+         (call deallocFixed.0.sysvq0asl dest`h.9)).)).)
+     (lab :returnLabel`h.12)))
+   (asgn
+    (deref dest.0)src.0)))
+ (proc@J,L :=destroy_ArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.0.
+  (params
+   (param :dest.0 .
+    (ptr@2 `t.0.IArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.))).
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts
+   (ite dest.0
+    (stmts
+     (var :`x.4 .
+      (bool@J,H,/root/.local/nimony/lib/std/system/atomicarc.nim)
+      (call arcDec.0.sysvq0asl
+       (addr
+        (dot
+         (deref dest.0)r.00 0))))
+     (ite `x.4
+      (stmts
+       (stmts
+        (var :`vtableTemp.1 .
+         (ptr ArrayError.Obj.0.@6)
+         (addr
+          (dot
+           (deref dest.0)d.00 0))))
+       (call
+        (cast `t.0.ISX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1SEAnimcallZAfalseZAR51.
+         (pat
+          (dot
+           (deref
+            (dot
+             (baseobj RootObj.0.sysvq0asl 2
+              (deref `vtableTemp.1))vt.00 0))mt.0 0)0))
+        (haddr
+         (deref `vtableTemp.1)))
+       (call deallocFixed.0.sysvq0asl dest.0)).)).)))
+ (proc@S,k :=destroy_ArefSX45xceptionX2e0X2esysvq0asl.0.
+  (params
+   (param :dest.0 .
+    (ptr@O,CZ,/root/.local/nimony/lib/std/system.nim `t.0.IArefSX45xceptionX2e0X2esysvq0asl.))).@O,CZ,/root/.local/nimony/lib/std/system.nim
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts
+   (ite dest.0
+    (stmts
+     (var :`x.0 .
+      (bool@J,H,/root/.local/nimony/lib/std/system/atomicarc.nim)
+      (call arcDec.0.sysvq0asl
+       (addr
+        (dot
+         (deref dest.0)r.00 0))))
+     (ite `x.0
+      (stmts
+       (stmts
+        (var :`vtableTemp.2 .
+         (ptr Exception.0.sysvq0asl@S,CZ,/root/.local/nimony/lib/std/system.nim)
+         (addr
+          (dot
+           (deref dest.0)d.00 0))))
+       (call
+        (cast `t.0.ISX45xceptionX2e0X2esysvq0aslSEAnimcallZAfalseZAR39.
+         (pat
+          (dot
+           (deref
+            (dot
+             (baseobj RootObj.0.sysvq0asl 1
+              (deref `vtableTemp.2))vt.00 0))mt.0 0)0))
+        (haddr
+         (deref `vtableTemp.2)))
+       (call deallocFixed.0.sysvq0asl dest.0)).)).)))
+ (type@L,L :`t.0.IArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1. .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . ArrayError.Obj.0.@4)))
+ (type@6,k :`t.0.IArefSX45xceptionX2e0X2esysvq0asl. .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . Exception.0.sysvq0asl)))
+ (type@6,k :`t.0.ISX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1SEAnimcallZAfalseZAR51. .
+  (proctype .
+   (params@D,~P
+    (param :dest.0
+     (pragmas
+      (constref))
+     (ptr ArrayError.Obj.0.))).@D,~P
+   (pragmas@D,~P
+    (nimcall))))
+ (type@J,L :`t.0.ISX45xceptionX2e0X2esysvq0aslSEAnimcallZAfalseZAR39. .
+  (proctype .
+   (params@V,Ar,/root/.local/nimony/lib/std/system.nim
+    (param :dest.0
+     (pragmas
+      (constref))
+     (ptr~I,1f Exception.0.sysvq0asl))).@V,Ar,/root/.local/nimony/lib/std/system.nim
+   (pragmas@V,Ar,/root/.local/nimony/lib/std/system.nim
+    (nimcall)))))(.index@,1,../src/narry/compat/failing.nim
+ (h ArrayError.Obj`dy.0. 3504)
+ (h ArrayError.Obj`vt.0. 130)
+ (h failuresCanBeCaught.0. 335)
+ (h ArrayError.Obj.0. 173)
+ (h ArrayError.0. 74)
+ (x fail.0. 95)
+ (x =destroy_SX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.0. 2455)
+ (x =wasmoved_SX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.0. 380)
+ (x =dup_SX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.0. 477)
+ (x =copy_SX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.0. 761)
+ (x =sinkh_SX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.0. 532)
+ (x =destroy_SX41rrayX45rrorX2e0X2efaignbvsy1.0. 534)
+ (x =wasmoved_SX41rrayX45rrorX2e0X2efaignbvsy1.0. 922)
+ (x =dup_SX41rrayX45rrorX2e0X2efaignbvsy1.0. 216)
+ (x =copy_SX41rrayX45rrorX2e0X2efaignbvsy1.0. 389)
+ (x =sinkh_SX41rrayX45rrorX2e0X2efaignbvsy1.0. 1377)
+ (x =destroy_ArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.0. 1256)
+ (x =destroy_ArefSX45xceptionX2e0X2esysvq0asl.0. 984)
+ (h `t.0.IArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1. 1080)
+ (h `t.0.IArefSX45xceptionX2e0X2esysvq0asl. 145)
+ (h `t.0.ISX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1SEAnimcallZAfalseZAR51. 135)
+ (h `t.0.ISX45xceptionX2e0X2esysvq0aslSEAnimcallZAfalseZAR39. 236))

@@ -1,0 +1,12 @@
+(.nif27)
+(.indexat 289              )
+(stmts@,1,../src/narry/oneloop.nim
+ (import
+  (kv sysvq0asl "../../../../../root/.local/nimony/lib/std/system.nim"))
+ (stmts@2,O
+  (template :oneLoop.0.@9 x . .
+   (params@H). . .
+   (stmts@M
+    (pragmas@2
+     (plugin "compat/plugins/joined"@8))))))(.index@,1,../src/narry/oneloop.nim
+ (x@2,O oneLoop.0. 166))

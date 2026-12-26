@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I354061017775184675" strlit.0.I354061017775184675.allogolo8))
+ (live
+  (mod "allogolo8" `argc.0.allogolo8 `argv.0.allogolo8 `cchar.0.allogolo8 `cmdCount.0.allogolo8 `cmdLine.0.allogolo8 `envp.0.allogolo8 `ini.0.allogolo8 `iniGuard.0.allogolo8 `main.0.allogolo8 `nimEnviron.0.allogolo8 strlit.0.I354061017775184675.allogolo8)))

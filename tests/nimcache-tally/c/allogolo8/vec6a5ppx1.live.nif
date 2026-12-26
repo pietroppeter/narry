@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I11987402826028811506" strlit.0.I11987402826028811506.vec6a5ppx1))
+ (live
+  (mod "vec6a5ppx1" strlit.0.I11987402826028811506.vec6a5ppx1 vectorNormCases.0.vec6a5ppx1)))

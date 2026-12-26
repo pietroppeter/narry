@@ -1,0 +1,2230 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/kernels.nim
+ (comment)
+ (import@,I
+  (infix@A / std~3 math@1))
+ (import@,J dtypes@7 values@F ops@N shapes@S)
+ (import@,K
+  (infix@D / compat~6
+   (bracket@1 failing@1 single@A maths@I)))
+ (include@,L
+  (infix@E / compat~6 canfail@1))
+ (const@2,O LogOf2 . . . 0.6931471805599453@9)
+ (const@2,P half64 . . . 1.1102230246251565E-16@9)
+ (const@2,Q half32 . . . 5.960464477539063E-8@9)
+ (const@2,R tiny32 . . . 1.401298464324817E-45@9)
+ (const@2,S smallNormal32 . . . 2.350988701644575E-38@G)
+ (const@2,T maxFloat32 . . . 3.4028234663852886E+38@D)
+ (const@2,U maxFloat64 . . . 1.7976931348623157E+308@D)
+ (const@2,V wholeFrom . . . 4503599627370496.0@C)
+ (proc@,Y logAddExp@5 . . .
+  (params@E
+   (param@1 a . . float@6 .)
+   (param@4 b . . float@3 .))float@F . .
+  (stmts@2,1
+   (comment)
+   (if@,2
+    (elif@3
+     (infix@2 == a~2 b@3)
+     (stmts@8
+      (asgn@7 result~7
+       (infix@4 \2B a~2 LogOf2@2))))
+    (else@,1
+     (stmts@2,1
+      (let@4 apart . . .
+       (infix@A \2D a~2 b@2))
+      (if@,1
+       (elif@3
+        (infix@6 > apart~6 0.0@2)
+        (stmts@D
+         (asgn@7 result~7
+          (infix@4 \2B a~2
+           (call@7 log1p~5
+            (call@4 exp~3
+             (prefix@1 \2D apart@1)))))))
+       (elif@5,1
+        (infix@6 <= apart~6 0.0@3)
+        (stmts@E
+         (asgn@7 result~7
+          (infix@4 \2B b~2
+           (call@7 log1p~5
+            (call@4 exp~3 apart@1))))))
+       (else@,2
+        (stmts@6
+         (asgn@7 result~7 apart@2)))))))))
+ (proc@,i binaryFloat@5 x . .
+  (params@H
+   (param@1 op . . BinaryOp@4 .)
+   (param@F a . . float@6 .)
+   (param@I b . . float@3 .))float@T
+  (pragmas@q inline@2).
+  (stmts@2,1
+   (comment)
+   (case@,9 op@5
+    (of@,1
+     (ranges bAdd@3)
+     (stmts@9
+      (asgn@7 result~7
+       (infix@4 \2B a~2 b@2))))
+    (of@,2
+     (ranges bSubtract@3)
+     (stmts@E
+      (asgn@7 result~7
+       (infix@4 \2D a~2 b@2))))
+    (of@,3
+     (ranges bMultiply@3)
+     (stmts@E
+      (asgn@7 result~7
+       (infix@4 * a~2 b@2))))
+    (of@,4
+     (ranges bDivide@3)
+     (stmts@C
+      (asgn@7 result~7
+       (infix@4 / a~2 b@2))))
+    (of@,7
+     (ranges bMaximum@3)
+     (stmts@D
+      (asgn@7 result~7
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (infix@6 or
+           (infix~4 > a~2 b@2)
+           (infix@5 != a~2 a@3))a@H)
+         (else@M b@6))))))
+    (of@,8
+     (ranges bMinimum@3)
+     (stmts@D
+      (asgn@7 result~7
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (infix@6 or
+           (infix~4 < a~2 b@2)
+           (infix@5 != a~2 a@3))a@H)
+         (else@M b@6))))))
+    (of@,9
+     (ranges bPow@3)
+     (stmts@9
+      (asgn@7 result~7
+       (call@7 power~5 a@1 b@4))))
+    (of@,A
+     (ranges bAtan2@3)
+     (stmts@B
+      (asgn@7 result~7
+       (call@9 arctan2~7 a@1 b@4))))
+    (of@,B
+     (ranges bHypot@3)
+     (stmts@B
+      (asgn@7 result~7
+       (call@7 hypot~5 a@1 b@4))))
+    (of@,C
+     (ranges bLogaddexp@3)
+     (stmts@F
+      (asgn@7 result~7
+       (call@B logAddExp~9 a@1 b@4))))
+    (of@,D
+     (ranges bCopysign@3)
+     (stmts@E
+      (asgn@7 result~7
+       (call@C withSignOf~A a@1
+        (expr
+         (stmts@4)
+         (if@1
+          (elif@3
+           (call@8 hasMinus~8 b@1)-1.0@D)
+          (else@L 1.0@6)))))))
+    (else@,E
+     (stmts@6
+      (asgn@7 result~7 0.0@2))))))
+ (proc@,1B floorDivideFloat@5 x . .
+  (params@M
+   (param@1 a . . float@6 .)
+   (param@4 b . . float@3 .)
+   (param@E single . . bool@8 .))float@T . .
+  (stmts@2,1
+   (comment)
+   (if@,B
+    (elif@3
+     (infix@J or
+      (infix~A or
+       (infix~7 == b~2 0.0@3)
+       (infix@5 != a~2 a@3))
+      (infix@5 != b~2 b@3))
+     (stmts@U
+      (ret
+       (infix@9 / a~2 b@2)))))
+   (let@4,C rest . . .
+    (infix@9 mod a~2 b@4))
+   (var@4,D quotient . . .
+    (infix@D \2D a~2 rest@2))
+   (if@,E
+    (elif@3 single
+     (stmts@8
+      (asgn@9 quotient~9
+       (call@A toSingle~8 quotient@1)))))
+   (asgn@9,F quotient~9
+    (infix@B / quotient~9 b@2))
+   (if@,G
+    (elif@3 single
+     (stmts@8
+      (asgn@9 quotient~9
+       (call@A toSingle~8 quotient@1)))))
+   (if@,H
+    (elif@3
+     (infix@C and
+      (infix~7 != rest~5 0.0@3)
+      (par@4
+       (infix@B !=
+        (par~A
+         (infix@3 < b~2 0.0@2))
+        (par@3
+         (infix@6 < rest~5 0.0@2)))))
+     (stmts@j
+      (asgn@9 quotient~9
+       (infix@B \2D quotient~9 1.0@2)))))
+   (if@,I
+    (elif@3
+     (infix@9 != quotient~9 0.0@3)
+     (stmts~1,1
+      (asgn@7 result~7
+       (call@7 floor~5 quotient@1))
+      (if@,1
+       (elif@3
+        (infix@I >
+         (infix~9 \2D quotient~9 result@2)0.5@2)
+        (stmts@P
+         (asgn@7 result~7
+          (infix@9 \2B result~7 1.0@2)))))))
+    (else@,3
+     (stmts@2,1
+      (asgn@7 result~7 0.0@2)
+      (if@,1
+       (elif@3
+        (call@8 hasMinus~8
+         (infix@3 / a~2 b@2))
+        (stmts@H
+         (asgn@7 result~7 -0.0@2)))))))))
+ (proc@,1b remainderFloat@5 x . .
+  (params@K
+   (param@1 a . . float@6 .)
+   (param@4 b . . float@3 .)
+   (param@E single . . bool@8 .))float@T . .
+  (stmts@2,1
+   (comment)
+   (asgn@7,8 result~7
+    (infix@4 mod a~2 b@4))
+   (if@,9
+    (elif@3
+     (infix@2 == b~2 0.0@3)
+     (stmts@A
+      (ret .))))
+   (if@,A
+    (elif@3
+     (infix@7 != result~7 0.0@3)
+     (stmts~1,1
+      (if
+       (elif@3
+        (infix@A !=
+         (par~A
+          (infix@3 < b~2 0.0@2))
+         (par@3
+          (infix@8 < result~7 0.0@2)))
+        (stmts@T
+         (asgn@7 result~7
+          (infix@9 \2B result~7 b@2)))))))
+    (elif@5,2
+     (call@8 hasMinus~8 b@1)
+     (stmts@D
+      (asgn@7 result~7 -0.0@2)))
+    (else@,3
+     (stmts@6
+      (asgn@7 result~7 0.0@2))))
+   (if@,E
+    (elif@3 single
+     (stmts@8
+      (asgn@7 result~7
+       (call@A toSingle~8 result@1)))))))
+ (proc@,1s nextAfterFloat@5 x . .
+  (params@K
+   (param@1 a . . float@6 .)
+   (param@4 b . . float@3 .)
+   (param@E single . . bool@8 .))float@T . .
+  (stmts@2,1
+   (comment)
+   (if@,B
+    (elif@3
+     (infix@7 or
+      (infix~5 != a~2 a@3)
+      (infix@5 != b~2 b@3))
+     (stmts@I
+      (ret
+       (infix@9 \2B a~2 b@2)))))
+   (if@,C
+    (elif@3
+     (infix@2 == a~2 b@3)
+     (stmts@8
+      (ret b@7))))
+   (let@4,D infinity . . .
+    (infix@F / 1.0~4 0.0@2))
+   (let@4,E size . . .
+    (expr
+     (stmts@7)
+     (if@1
+      (elif@3
+       (infix@2 < a~2 0.0@2)
+       (prefix@9 \2D a@1))
+      (else@F a@6))))
+   (let@4,F away . . .
+    (infix@G or
+     (infix~7 == a~2 0.0@3)
+     (infix@B ==
+      (par~8
+       (infix@3 > b~2 a@2))
+      (par@3
+       (infix@3 > a~2 0.0@2)))))
+   (if@,G
+    (elif@3
+     (infix@5 == size~5 infinity@3)
+     (stmts@I
+      (asgn@7 result~7
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3 single maxFloat32@8)
+         (else@M maxFloat64@6))))))
+    (elif@5,1 single
+     (stmts~3,2
+      (if
+       (elif@3
+        (infix@5 < size~5 smallNormal32@2)
+        (stmts@M
+         (asgn@7 result~7
+          (expr
+           (stmts@2)
+           (if@1
+            (elif@3 away
+             (infix@B \2B size~5 tiny32@2))
+            (else@N
+             (infix@B \2D size~5 tiny32@2)))))))
+       (else@,1
+        (stmts@2,1
+         (let@4 step . . .
+          (infix@C * size~5
+           (par@2
+            (infix@8 * half32~7
+             (par@2
+              (infix@5 \2B 1.0~4
+               (infix@6 * 2.0~4 half32@2)))))))
+         (asgn@7,1 result~7
+          (call@A toSingle~8
+           (if@1
+            (elif@3 away
+             (stmts@6
+              (infix@5 \2B size~5 step@2)))
+            (else@L
+             (stmts@6
+              (infix@5 \2D size~5 step@2)))))))))))
+    (else@,7
+     (stmts@2,1
+      (let@4 up . . .
+       (expr
+        (stmts@5)
+        (if@1
+         (elif@3 away 1.0@6)
+         (else@D -1.0@6))))
+      (if@,1
+       (elif@3
+        (infix@5 >= size~5 2.004168360008973E-292@3)
+        (stmts~1,1
+         (asgn@7 result~7
+          (infix@7 \2B size~5
+           (infix@5 * up~3
+            (par@2
+             (infix@6 * size~5
+              (par@2
+               (infix@8 * half64~7
+                (par@2
+                 (infix@5 \2B 1.0~4
+                  (infix@6 * 2.0~4 half64@2))))))))))))
+       (elif@5,2
+        (infix@5 < size~5 4.450147717014403E-308@2)
+        (stmts~3,1
+         (asgn@7 result~7
+          (infix@7 \2B size~5
+           (infix@5 * up~3 5E-324@2)))))
+       (else@,4
+        (stmts@2,1
+         (let@4 large . . .
+          (infix@D / size~5 half64@2))
+         (asgn@7,1 result~7
+          (infix@x *
+           (par~v
+            (infix@7 \2B large~6
+             (infix@5 * up~3
+              (par@2
+               (infix@7 * large~6
+                (par@2
+                 (infix@8 * half64~7
+                  (par@2
+                   (infix@5 \2B 1.0~4
+                    (infix@6 * 2.0~4 half64@2))))))))))half64@2))))))))
+   (if@,W
+    (elif@3
+     (infix@8 or
+      (infix~6 < a~2 0.0@2)
+      (par@3
+       (infix@A and
+        (infix~7 == a~2 0.0@3)
+        (infix@6 < b~2 0.0@2))))
+     (stmts@Z
+      (asgn@7 result~7
+       (prefix@2 \2D result@1)))))))
+ (proc@,2R roundHalfEven@5 x . .
+  (params@J
+   (param@1 a . . float@3 .))float@C
+  (pragmas@b inline@2).
+  (stmts@2,1
+   (comment)
+   (let@4,D size . . .
+    (call@A abs~3 a@1))
+   (let@4,E whole . . .
+    (infix@R \2D
+     (par~J
+      (infix@6 \2B size~5 wholeFrom@2))wholeFrom@2))
+   (asgn@7,F result~7
+    (call@C withSignOf~A
+     (expr
+      (stmts@1)
+      (if@1
+       (elif@3
+        (infix@5 < size~5 wholeFrom@2)whole@I)
+       (else@R size@6)))a@g))))
+ (proc@,2j unaryFloat@5 x . .
+  (params@G
+   (param@1 op . . UnaryOp@4 .)
+   (param@E a . . float@3 .))float@P
+  (pragmas@l inline@2).
+  (stmts@2,1
+   (comment)
+   (case@,8 op@5
+    (of@,1
+     (ranges uNegative@3)
+     (stmts@E
+      (asgn@7 result~7
+       (prefix@2 \2D a@1))))
+    (of@,2
+     (ranges uPositive@3)
+     (stmts@E
+      (asgn@7 result~7 a@2)))
+    (of@,3
+     (ranges uAbs@3)
+     (stmts@9
+      (asgn@7 result~7
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (infix@2 > a~2 0.0@2)a@9)
+         (else@E
+          (infix@A \2D 0.0~4 a@2)))))))
+    (of@,4
+     (ranges uSqrt@3)
+     (stmts@A
+      (asgn@7 result~7
+       (call@6 sqrt~4 a@1))))
+    (of@,5
+     (ranges uFloor@3)
+     (stmts@B
+      (asgn@7 result~7
+       (call@7 floor~5 a@1))))
+    (of@,6
+     (ranges uCeil@3)
+     (stmts@A
+      (asgn@7 result~7
+       (call@6 ceil~4 a@1))))
+    (of@,7
+     (ranges uTrunc@3)
+     (stmts@B
+      (asgn@7 result~7
+       (call@7 trunc~5 a@1))))
+    (of@,8
+     (ranges uExp@3)
+     (stmts@9
+      (asgn@7 result~7
+       (call@5 exp~3 a@1))))
+    (of@,9
+     (ranges uLog@3)
+     (stmts@9
+      (asgn@7 result~7
+       (call@4 ln~2 a@1))))
+    (of@,A
+     (ranges uSin@3)
+     (stmts@9
+      (asgn@7 result~7
+       (call@5 sin~3 a@1))))
+    (of@,B
+     (ranges uCos@3)
+     (stmts@9
+      (asgn@7 result~7
+       (call@5 cos~3 a@1))))
+    (of@,C
+     (ranges uRound@3)
+     (stmts@B
+      (asgn@7 result~7
+       (call@F roundHalfEven~D a@1))))
+    (of@,D
+     (ranges uSign@3)
+     (stmts@A
+      (asgn@7 result~7
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (infix@2 > a~2 0.0@2)1.0@9)
+         (elif@L
+          (infix@2 < a~2 0.0@2)-1.0@9)
+         (elif@e
+          (infix@2 == a~2 0.0@3)0.0@A)
+         (else@s a@6))))))
+    (of@,E
+     (ranges uTan@3)
+     (stmts@9
+      (asgn@7 result~7
+       (call@5 tan~3 a@1))))
+    (of@,F
+     (ranges uAsin@3)
+     (stmts@A
+      (asgn@7 result~7
+       (call@8 arcsin~6 a@1))))
+    (of@,G
+     (ranges uAcos@3)
+     (stmts@A
+      (asgn@7 result~7
+       (call@8 arccos~6 a@1))))
+    (of@,H
+     (ranges uAtan@3)
+     (stmts@A
+      (asgn@7 result~7
+       (call@8 arctan~6 a@1))))
+    (of@,I
+     (ranges uSinh@3)
+     (stmts@A
+      (asgn@7 result~7
+       (call@6 sinh~4 a@1))))
+    (of@,J
+     (ranges uCosh@3)
+     (stmts@A
+      (asgn@7 result~7
+       (call@6 cosh~4 a@1))))
+    (of@,K
+     (ranges uTanh@3)
+     (stmts@A
+      (asgn@7 result~7
+       (call@6 tanh~4 a@1))))
+    (of@,L
+     (ranges uAsinh@3)
+     (stmts@B
+      (asgn@7 result~7
+       (call@9 arcsinh~7 a@1))))
+    (of@,M
+     (ranges uAcosh@3)
+     (stmts@B
+      (asgn@7 result~7
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (infix@2 < a~2 1.0@2)NaN@9)
+         (else@G
+          (call@D arccosh~7 a@1)))))))
+    (of@,N
+     (ranges uAtanh@3)
+     (stmts@B
+      (asgn@7 result~7
+       (call@9 arctanh~7 a@1))))
+    (of@,O
+     (ranges uExpm1@3)
+     (stmts@B
+      (asgn@7 result~7
+       (call@7 expm1~5 a@1))))
+    (of@,P
+     (ranges uLog1p@3)
+     (stmts@B
+      (asgn@7 result~7
+       (call@7 log1p~5 a@1))))
+    (of@,Q
+     (ranges uLog2@3)
+     (stmts@A
+      (asgn@7 result~7
+       (call@6 log2~4 a@1))))
+    (of@,R
+     (ranges uLog10@3)
+     (stmts@B
+      (asgn@7 result~7
+       (call@7 log10~5 a@1))))
+    (of@,S
+     (ranges uReciprocal@3)
+     (stmts@G
+      (asgn@7 result~7
+       (infix@6 / 1.0~4 a@2))))
+    (of@,T
+     (ranges uLogicalNot@3 uIsnan@G uIsfinite@O uIsinf@Z uSignbit@h uBitwiseInvert@r uConj@17 uReal@1E uImag@1L)
+     (stmts@1S
+      (asgn@7 result~7 0.0@2))))))
+ (proc@,3N askFloat@5 x . .
+  (params@E
+   (param@1 op . . UnaryOp@4 .)
+   (param@E a . . float@3 .))bool@P
+  (pragmas@i inline@2).
+  (stmts@2,1
+   (comment)
+   (if@,8
+    (elif@3
+     (infix@3 == op~3 uIsnan@3)
+     (stmts@E
+      (asgn@7 result~7
+       (infix@4 != a~2 a@3))))
+    (elif@5,1
+     (infix@3 == op~3 uIsinf@3)
+     (stmts@E
+      (asgn@7 result~7
+       (infix@9 ==
+        (call~4 abs~3 a@1)Inf@3))))
+    (elif@5,2
+     (infix@3 == op~3 uSignbit@3)
+     (stmts@G
+      (asgn@7 result~7
+       (call@A hasMinus~8 a@1))))
+    (else@,3
+     (stmts@6
+      (asgn@7 result~7
+       (infix@8 ==
+        (infix~4 \2D a~2 a@2)0.0@3)))))))
+ (proc@,3d pow2i@5 . . .
+  (params@A
+   (param@1 bits . . int@6 .))int64@D
+  (pragmas@T inline@2).
+  (stmts@2,1
+   (comment)
+   (if@,2
+    (elif@3
+     (infix@5 == bits~5 8@3)
+     (stmts@B
+      (asgn@7 result~7
+       (suf@2 256 "i64"))))
+    (elif@5,1
+     (infix@5 == bits~5 16@3)
+     (stmts@C
+      (asgn@7 result~7
+       (suf@2 65536 "i64"))))
+    (elif@5,2
+     (infix@5 == bits~5 32@3)
+     (stmts@C
+      (asgn@7 result~7
+       (suf@2 4294967296 "i64"))))
+    (else@,3
+     (stmts@6
+      (asgn@7 result~7
+       (suf@2 2 "i64")))))))
+ (proc@,3l wrapSigned@5 x . .
+  (params@G
+   (param@1 x . . int64@3 .)
+   (param@B bits . . int@6 .))int64@N
+  (pragmas@j inline@2).
+  (stmts@2,1
+   (comment)
+   (if@,8
+    (elif@3
+     (infix@5 == bits~5 64@3)
+     (stmts@C
+      (ret x@7))))
+   (let@4,9 span . . .
+    (call@C pow2i~5 bits@1))
+   (let@4,A half . . .
+    (infix@C div span~5
+     (suf@4 2 "i64")))
+   (asgn@7,D result~7
+    (infix@E mod
+     (par~C
+      (infix@3 \2B% x~2 half@3))span@4))
+   (if@,E
+    (elif@3
+     (infix@7 < result~7
+      (suf@2 0 "i64"))
+     (stmts@G
+      (asgn@7 result~7
+       (infix@9 \2B result~7 span@2)))))
+   (asgn@7,F result~7
+    (infix@9 \2D result~7 half@2))))
+ (proc@,43 powerSigned@5 x . .
+  (params@H
+   (param@1 a . . int64@6 .)
+   (param@4 b . . int64@3 .)
+   (param@E bits . . int@6 .))int64@Q . .
+  (stmts@2,1
+   (comment)
+   (asgn@7,9 result~7
+    (suf@2 1 "i64"))
+   (var@4,A square . . . a@9)
+   (var@4,B left . . . b@7)
+   (while@,C
+    (infix@B > left~5
+     (suf@2 0 "i64"))
+    (stmts@2,1
+     (if
+      (elif@3
+       (infix@F ==
+        (infix~A mod left~5
+         (suf@4 2 "i64"))
+        (suf@3 1 "i64"))
+       (stmts@P
+        (asgn@7 result~7
+         (call@C wrapSigned~A
+          (infix@8 *% result~7 square@3)bits@J)))))
+     (asgn@5,1 left~5
+      (infix@7 div left~5
+       (suf@4 2 "i64")))
+     (if@,2
+      (elif@3
+       (infix@5 > left~5
+        (suf@2 0 "i64"))
+       (stmts@E
+        (asgn@7 square~7
+         (call@C wrapSigned~A
+          (infix@8 *% square~7 square@3)bits@J)))))))))
+ (proc@,4L binarySigned@5 x . .
+  (params@I
+   (param@1 op . . BinaryOp@4 .)
+   (param@F a . . int64@6 .)
+   (param@I b . . int64@3 .)
+   (param@S bits . . int@6 .))int64@e
+  (pragmas@12 inline@2).
+  (stmts@2,1
+   (comment)
+   (case@,9 op@5
+    (of@,1
+     (ranges bAdd@3)
+     (stmts@9
+      (asgn@7 result~7
+       (call@C wrapSigned~A
+        (infix@3 \2B% a~2 b@3)bits@9))))
+    (of@,2
+     (ranges bSubtract@3)
+     (stmts@E
+      (asgn@7 result~7
+       (call@C wrapSigned~A
+        (infix@3 \2D% a~2 b@3)bits@9))))
+    (of@,3
+     (ranges bMultiply@3)
+     (stmts@E
+      (asgn@7 result~7
+       (call@C wrapSigned~A
+        (infix@3 *% a~2 b@3)bits@9))))
+    (of@,4
+     (ranges bFloorDivide@3)
+     (stmts@2,1
+      (if
+       (elif@3
+        (infix@2 == b~2
+         (suf@3 0 "i64"))
+        (stmts@C
+         (asgn@7 result~7
+          (suf@2 0 "i64"))))
+       (elif@5,3
+        (infix@2 == b~2
+         (suf@3 -1 "i64"))
+        (stmts@D
+         (asgn@7 result~7
+          (call@C wrapSigned~A
+           (infix@7 \2D%
+            (suf~6 0 "i64")a@3)bits@D))))
+       (else@,4
+        (stmts@2,1
+         (asgn@7 result~7
+          (infix@4 div a~2 b@4))
+         (if@,1
+          (elif@3
+           (infix@H and
+            (infix~9 !=
+             (infix~6 mod a~2 b@4)
+             (suf@3 0 "i64"))
+            (par@4
+             (infix@D !=
+              (par~C
+               (infix@3 < a~2
+                (suf@2 0 "i64")))
+              (par@3
+               (infix@3 < b~2
+                (suf@2 0 "i64"))))))
+           (stmts@p
+            (asgn@7 result~7
+             (infix@9 \2D result~7
+              (suf@2 1 "i64")))))))))))
+    (of@,C
+     (ranges bRemainder@3)
+     (stmts@2,1
+      (if
+       (elif@3
+        (infix@B or
+         (infix~9 == b~2
+          (suf@3 0 "i64"))
+         (infix@5 == b~2
+          (suf@3 -1 "i64")))
+        (stmts@R
+         (asgn@7 result~7
+          (suf@2 0 "i64"))))
+       (else@,1
+        (stmts@2,1
+         (asgn@7 result~7
+          (infix@4 mod a~2 b@4))
+         (if@,1
+          (elif@3
+           (infix@G and
+            (infix~9 != result~7
+             (suf@3 0 "i64"))
+            (par@4
+             (infix@I !=
+              (par~H
+               (infix@8 < result~7
+                (suf@2 0 "i64")))
+              (par@3
+               (infix@3 < b~2
+                (suf@2 0 "i64"))))))
+           (stmts@t
+            (asgn@7 result~7
+             (infix@9 \2B result~7 b@2))))))))))
+    (of@,H
+     (ranges bMaximum@3)
+     (stmts@D
+      (asgn@7 result~7
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (infix@2 >= a~2 b@3)a@8)
+         (else@D b@6))))))
+    (of@,I
+     (ranges bMinimum@3)
+     (stmts@D
+      (asgn@7 result~7
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (infix@2 <= a~2 b@3)a@8)
+         (else@D b@6))))))
+    (of@,J
+     (ranges bPow@3)
+     (stmts@9
+      (asgn@7 result~7
+       (call@D powerSigned~B a@1 b@4 bits@7))))
+    (of@,K
+     (ranges bBitwiseAnd@3)
+     (stmts@G
+      (asgn@7 result~7
+       (infix@4 and a~2 b@4))))
+    (of@,L
+     (ranges bBitwiseOr@3)
+     (stmts@F
+      (asgn@7 result~7
+       (infix@4 or a~2 b@3))))
+    (of@,M
+     (ranges bBitwiseXor@3)
+     (stmts@G
+      (asgn@7 result~7
+       (infix@4 xor a~2 b@4))))
+    (of@,P
+     (ranges bBitwiseLeftShift@3)
+     (stmts@2,1
+      (if
+       (elif@3
+        (infix@A or
+         (infix~8 < b~2
+          (suf@2 0 "i64"))
+         (infix@5 >= b~2
+          (call@8 int64~5 bits@1)))
+        (stmts@V
+         (asgn@7 result~7
+          (suf@2 0 "i64"))))
+       (else@,1
+        (stmts@6
+         (asgn@7 result~7
+          (call@C wrapSigned~A
+           (infix@3 shl a~2 b@4)bits@A)))))))
+    (of@,S
+     (ranges bBitwiseRightShift@3)
+     (stmts@2,1
+      (if
+       (elif@3
+        (infix@A or
+         (infix~8 < b~2
+          (suf@2 0 "i64"))
+         (infix@5 >= b~2
+          (call@8 int64~5 bits@1)))
+        (stmts@V
+         (asgn@7 result~7
+          (expr
+           (stmts@2)
+           (if@1
+            (elif@3
+             (infix@2 < a~2
+              (suf@2 0 "i64"))
+             (suf@B -1 "i64"))
+            (else@L
+             (suf@6 0 "i64")))))))
+       (else@,1
+        (stmts@6
+         (asgn@7 result~7
+          (infix@4 shr a~2 b@4)))))))
+    (else@,V
+     (stmts@6
+      (asgn@7 result~7
+       (suf@2 0 "i64")))))))
+ (proc@,52 unarySigned@5 x . .
+  (params@H
+   (param@1 op . . UnaryOp@4 .)
+   (param@E a . . int64@3 .)
+   (param@O bits . . int@6 .))int64@a
+  (pragmas@x inline@2).
+  (stmts@2,1
+   (comment)
+   (case@,8 op@5
+    (of@,1
+     (ranges uNegative@3)
+     (stmts@E
+      (asgn@7 result~7
+       (call@C wrapSigned~A
+        (infix@7 \2D%
+         (suf~6 0 "i64")a@3)bits@D))))
+    (of@,2
+     (ranges uPositive@3)
+     (stmts@E
+      (asgn@7 result~7 a@2)))
+    (of@,3
+     (ranges uAbs@3)
+     (stmts@9
+      (asgn@7 result~7
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (infix@2 < a~2
+           (suf@2 0 "i64"))
+          (call@L wrapSigned~A
+           (infix@7 \2D%
+            (suf~6 0 "i64")a@3)bits@D))
+         (else@h a@6))))))
+    (of@,4
+     (ranges uRound@3 uFloor@B uCeil@J uTrunc@Q)
+     (stmts@Y
+      (asgn@7 result~7 a@2)))
+    (of@,5
+     (ranges uSign@3)
+     (stmts@A
+      (asgn@7 result~7
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (infix@2 > a~2
+           (suf@2 0 "i64"))
+          (suf@B 1 "i64"))
+         (elif@P
+          (infix@2 < a~2
+           (suf@2 0 "i64"))
+          (suf@B -1 "i64"))
+         (else@h
+          (suf@6 0 "i64")))))))
+    (of@,6
+     (ranges uBitwiseInvert@3)
+     (stmts@J
+      (asgn@7 result~7
+       (prefix@2 not a@4))))
+    (else@,7
+     (stmts@6
+      (asgn@7 result~7
+       (suf@2 0 "i64")))))))
+ (proc@,5M wrapUnsigned@5 x . .
+  (params@I
+   (param@1 x . . uint64@3 .)
+   (param@C bits . . int@6 .))uint64@O
+  (pragmas@n inline@2).
+  (stmts@2,1
+   (comment)
+   (if@,8
+    (elif@3
+     (infix@5 == bits~5 64@3)
+     (stmts@C
+      (asgn@7 result~7 x@2)))
+    (else@,1
+     (stmts@6
+      (asgn@7 result~7
+       (infix@4 mod x~2
+        (call@A uint64~6
+         (call@6 pow2i~5 bits@1)))))))))
+ (proc@,5Y powerUnsigned@5 x . .
+  (params@J
+   (param@1 a . . uint64@6 .)
+   (param@4 b . . uint64@3 .)
+   (param@F bits . . int@6 .))uint64@R . .
+  (stmts@2,1
+   (comment)
+   (asgn@7,8 result~7
+    (suf@2 1u "u64"))
+   (var@4,9 square . . . a@9)
+   (var@4,A left . . . b@7)
+   (while@,B
+    (infix@B > left~5
+     (suf@2 0u "u64"))
+    (stmts@2,1
+     (if
+      (elif@3
+       (infix@F ==
+        (infix~A mod left~5
+         (suf@4 2u "u64"))
+        (suf@3 1u "u64"))
+       (stmts@P
+        (asgn@7 result~7
+         (call@E wrapUnsigned~C
+          (infix@8 * result~7 square@2)bits@I)))))
+     (asgn@5,1 left~5
+      (infix@7 div left~5
+       (suf@4 2u "u64")))
+     (if@,2
+      (elif@3
+       (infix@5 > left~5
+        (suf@2 0u "u64"))
+       (stmts@E
+        (asgn@7 square~7
+         (call@E wrapUnsigned~C
+          (infix@8 * square~7 square@2)bits@I)))))))))
+ (proc@,5p binaryUnsigned@5 x . .
+  (params@K
+   (param@1 op . . BinaryOp@4 .)
+   (param@F a . . uint64@6 .)
+   (param@I b . . uint64@3 .)
+   (param@T bits . . int@6 .))uint64@f
+  (pragmas@16 inline@2).
+  (stmts@2,1
+   (comment)
+   (case@,8 op@5
+    (of@,1
+     (ranges bAdd@3)
+     (stmts@9
+      (asgn@7 result~7
+       (call@E wrapUnsigned~C
+        (infix@3 \2B a~2 b@2)bits@8))))
+    (of@,2
+     (ranges bSubtract@3)
+     (stmts@E
+      (asgn@7 result~7
+       (call@E wrapUnsigned~C
+        (infix@3 \2D a~2 b@2)bits@8))))
+    (of@,3
+     (ranges bMultiply@3)
+     (stmts@E
+      (asgn@7 result~7
+       (call@E wrapUnsigned~C
+        (infix@3 * a~2 b@2)bits@8))))
+    (of@,4
+     (ranges bFloorDivide@3)
+     (stmts@H
+      (asgn@7 result~7
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (infix@2 == b~2
+           (suf@3 0u "u64"))
+          (suf@C 0u "u64"))
+         (else@L
+          (infix@8 div a~2 b@4)))))))
+    (of@,5
+     (ranges bRemainder@3)
+     (stmts@F
+      (asgn@7 result~7
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (infix@2 == b~2
+           (suf@3 0u "u64"))
+          (suf@C 0u "u64"))
+         (else@L
+          (infix@8 mod a~2 b@4)))))))
+    (of@,6
+     (ranges bMaximum@3)
+     (stmts@D
+      (asgn@7 result~7
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (infix@2 >= a~2 b@3)a@8)
+         (else@D b@6))))))
+    (of@,7
+     (ranges bMinimum@3)
+     (stmts@D
+      (asgn@7 result~7
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (infix@2 <= a~2 b@3)a@8)
+         (else@D b@6))))))
+    (of@,8
+     (ranges bPow@3)
+     (stmts@9
+      (asgn@7 result~7
+       (call@F powerUnsigned~D a@1 b@4 bits@7))))
+    (of@,9
+     (ranges bBitwiseAnd@3)
+     (stmts@G
+      (asgn@7 result~7
+       (infix@4 and a~2 b@4))))
+    (of@,A
+     (ranges bBitwiseOr@3)
+     (stmts@F
+      (asgn@7 result~7
+       (infix@4 or a~2 b@3))))
+    (of@,B
+     (ranges bBitwiseXor@3)
+     (stmts@G
+      (asgn@7 result~7
+       (infix@4 xor a~2 b@4))))
+    (of@,C
+     (ranges bBitwiseLeftShift@3)
+     (stmts@M
+      (asgn@7 result~7
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (infix@2 >= b~2
+           (call@9 uint64~6 bits@1))
+          (suf@J 0u "u64"))
+         (else@S
+          (call@I wrapUnsigned~C
+           (infix@3 shl a~2 b@4)bits@A)))))))
+    (of@,D
+     (ranges bBitwiseRightShift@3)
+     (stmts@N
+      (asgn@7 result~7
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (infix@2 >= b~2
+           (call@9 uint64~6 bits@1))
+          (suf@J 0u "u64"))
+         (else@S
+          (infix@8 shr a~2 b@4)))))))
+    (else@,E
+     (stmts@6
+      (asgn@7 result~7
+       (suf@2 0u "u64")))))))
+ (proc@,6E unaryUnsigned@5 x . .
+  (params@J
+   (param@1 op . . UnaryOp@4 .)
+   (param@E a . . uint64@3 .)
+   (param@P bits . . int@6 .))uint64@b
+  (pragmas@11 inline@2).
+  (stmts@2,1
+   (comment)
+   (case@,8 op@5
+    (of@,1
+     (ranges uNegative@3)
+     (stmts@E
+      (asgn@7 result~7
+       (call@E wrapUnsigned~C
+        (infix@7 \2D
+         (suf~6 0u "u64")a@2)bits@C))))
+    (of@,2
+     (ranges uPositive@3)
+     (stmts@E
+      (asgn@7 result~7 a@2)))
+    (of@,3
+     (ranges uAbs@3 uRound@9 uFloor@H uCeil@P uTrunc@W)
+     (stmts@e
+      (asgn@7 result~7 a@2)))
+    (of@,4
+     (ranges uSign@3)
+     (stmts@A
+      (asgn@7 result~7
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (infix@2 > a~2
+           (suf@2 0u "u64"))
+          (suf@B 1u "u64"))
+         (else@K
+          (suf@6 0u "u64")))))))
+    (of@,5
+     (ranges uBitwiseInvert@3)
+     (stmts@J
+      (asgn@7 result~7
+       (call@E wrapUnsigned~C
+        (prefix@1 not a@4)bits@8))))
+    (else@,6
+     (stmts@6
+      (asgn@7 result~7
+       (suf@2 0u "u64")))))))
+ (proc@,6X binaryBool@5 x . .
+  (params@G
+   (param@1 op . . BinaryOp@4 .)
+   (param@F a . . bool@6 .)
+   (param@I b . . bool@3 .))bool@S
+  (pragmas@n inline@2).
+  (stmts@2,1
+   (comment)
+   (case@,8 op@5
+    (of@,1
+     (ranges bLogicalAnd@3 bBitwiseAnd@G)
+     (stmts@T
+      (asgn@7 result~7
+       (infix@4 and a~2 b@4))))
+    (of@,2
+     (ranges bLogicalOr@3 bBitwiseOr@F)
+     (stmts@R
+      (asgn@7 result~7
+       (infix@4 or a~2 b@3))))
+    (of@,3
+     (ranges bLogicalXor@3 bBitwiseXor@G)
+     (stmts@T
+      (asgn@7 result~7
+       (infix@4 != a~2 b@3))))
+    (of@,4
+     (ranges bMaximum@3)
+     (stmts@D
+      (asgn@7 result~7
+       (infix@4 or a~2 b@3))))
+    (of@,5
+     (ranges bMinimum@3)
+     (stmts@D
+      (asgn@7 result~7
+       (infix@4 and a~2 b@4))))
+    (of@,6
+     (ranges bEqual@3)
+     (stmts@B
+      (asgn@7 result~7
+       (infix@4 == a~2 b@3))))
+    (of@,7
+     (ranges bLess@3)
+     (stmts@A
+      (asgn@7 result~7
+       (infix@8 and
+        (prefix~6 not a@4)b@4))))
+    (of@,8
+     (ranges bLessEqual@3)
+     (stmts@F
+      (asgn@7 result~7
+       (infix@8 or
+        (prefix~6 not a@4)b@3))))
+    (else@,9
+     (stmts@6
+      (asgn@7 result~7 false@2))))))
+ (proc@,6r signedToUnsigned@5 x . .
+  (params@M
+   (param@1 v . . int64@3 .)
+   (param@B bits . . int@6 .))uint64@N
+  (pragmas@q inline@2).
+  (stmts@2,1
+   (comment)
+   (if@,9
+    (elif@3
+     (infix@2 >= v~2
+      (suf@3 0 "i64"))
+     (stmts@C
+      (asgn@7 result~7
+       (call@E wrapUnsigned~C
+        (call@7 uint64~6 v@1)bits@C))))
+    (else@,1
+     (stmts@6
+      (asgn@7 result~7
+       (call@E wrapUnsigned~C
+        (infix@E \2D
+         (call~9 high~4 uint64@1)
+         (call@8 uint64~6
+          (prefix@1 \2D
+           (par@1
+            (infix@3 \2B v~2
+             (suf@2 1 "i64"))))))bits@c)))))))
+ (proc@,74 unsignedToSigned@5 x . .
+  (params@M
+   (param@1 v . . uint64@3 .)
+   (param@C bits . . int@6 .))int64@O
+  (pragmas@q inline@2).
+  (stmts@2,1
+   (comment)
+   (if@,8
+    (elif@3
+     (infix@2 <= v~2
+      (call@9 uint64~6
+       (call@5 high~4 int64@1)))
+     (stmts@Q
+      (asgn@7 result~7
+       (call@C wrapSigned~A
+        (call@6 int64~5 v@1)bits@B))))
+    (else@,1
+     (stmts@6
+      (asgn@7 result~7
+       (call@C wrapSigned~A
+        (infix@a \2B%
+         (call~U int64~5
+          (infix@3 \2D v~2
+           (suf@2 9223372036854775808u "u64")))
+         (call@6 low~3 int64@1))bits@p)))))))
+ (proc@,7G floatToSigned@5 x . .
+  (params@J
+   (param@1 v . . float@3 .)
+   (param@B bits . . int@6 .))int64@N
+  (pragmas@m inline@2).
+  (stmts@2,1
+   (comment)
+   (let@4,A half . . .
+    (expr
+     (stmts@7)
+     (if@1
+      (elif@3
+       (infix@5 == bits~5 64@3)9.223372036854776E+18@C)
+      (else@b
+       (call@B float~5
+        (infix@D div
+         (call~7 pow2i~5 bits@1)
+         (suf@4 2 "i64")))))))
+   (if@,B
+    (elif@3
+     (infix@2 != v~2 v@3)
+     (stmts@8
+      (asgn@7 result~7
+       (suf@2 0 "i64"))))
+    (elif@5,1
+     (infix@2 >= v~2 half@3)
+     (stmts@B
+      (asgn@7 result~7
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (infix@5 == bits~5 64@3)
+          (call@G high~4 int64@1))
+         (else@R
+          (infix@S \2D
+           (infix~A div
+            (call~7 pow2i~5 bits@1)
+            (suf@4 2 "i64"))
+           (suf@2 1 "i64"))))))))
+    (elif@5,2
+     (infix@2 <= v~2
+      (prefix@3 \2D half@1))
+     (stmts@C
+      (asgn@7 result~7
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (infix@5 == bits~5 64@3)
+          (call@F low~3 int64@1))
+         (else@Q
+          (prefix@6 \2D
+           (par@1
+            (infix@D div
+             (call~7 pow2i~5 bits@1)
+             (suf@4 2 "i64"))))))))))
+    (else@,3
+     (stmts@6
+      (asgn@7 result~7
+       (call@7 int64~5 v@1)))))))
+ (proc@,7X floatToUnsigned@5 x . .
+  (params@L
+   (param@1 v . . float@3 .)
+   (param@B bits . . int@6 .))uint64@N
+  (pragmas@p inline@2).
+  (stmts@2,1
+   (comment)
+   (let@4,9 span . . .
+    (expr
+     (stmts@7)
+     (if@1
+      (elif@3
+       (infix@5 == bits~5 64@3)1.8446744073709552E+19@C)
+      (else@c
+       (call@B float~5
+        (call@6 pow2i~5 bits@1))))))
+   (if@,A
+    (elif@3
+     (infix@2 >= v~2 span@3)
+     (stmts@B
+      (asgn@7 result~7
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (infix@5 == bits~5 64@3)
+          (call@G high~4 uint64@1))
+         (else@S
+          (call@C uint64~6
+           (infix@D \2D
+            (call~7 pow2i~5 bits@1)
+            (suf@2 1 "i64")))))))))
+    (elif@5,1
+     (infix@2 >= v~2 1.0@3)
+     (stmts@A
+      (asgn@7 result~7
+       (call@8 uint64~6 v@1))))
+    (else@,2
+     (stmts@6
+      (asgn@7 result~7
+       (suf@2 0u "u64")))))))
+ (proc@,7m clamped@5 x . .
+  (params@D
+   (param@1 v . . float@G .)
+   (param@4 least . . float@D .)
+   (param@B most . . float@6 .))float@P
+  (pragmas@i inline@2).
+  (stmts@2,1
+   (comment)
+   (if@,B
+    (elif@3
+     (infix@2 != v~2 v@3)
+     (stmts@8
+      (asgn@7 result~7 0.0@2)))
+    (elif@5,1
+     (infix@2 > v~2 most@2)
+     (stmts@A
+      (asgn@7 result~7 most@2)))
+    (elif@5,2
+     (infix@2 < v~2 least@2)
+     (stmts@B
+      (asgn@7 result~7 least@2)))
+    (else@,3
+     (stmts@6
+      (asgn@7 result~7 v@2))))))
+ (proc@,83 both@5 x . .
+  (params@A
+   (param@1 a . . bool@6 .)
+   (param@4 b . . bool@3 .))bool@E
+  (pragmas@T inline@2).
+  (stmts@g
+   (expr
+    (stmts)
+    (if@1
+     (elif@3 a b@3)
+     (else@8 false@6)))))
+ (proc@,8E either@5 x . .
+  (params@C
+   (param@1 a . . bool@6 .)
+   (param@4 b . . bool@3 .))bool@E
+  (pragmas@V inline@2).
+  (stmts@i
+   (expr
+    (stmts)
+    (if@1
+     (elif@3 a true@3)
+     (else@B b@6)))))
+ (proc@,8P truth@5 . . .
+  (params@A
+   (param@1 b . . bool@3 .))int64@B . .
+  (stmts@T
+   (expr
+    (stmts)
+    (if@1
+     (elif@3 b
+      (suf@3 1 "i64"))
+     (else@C
+      (suf@6 0 "i64"))))))
+ (proc@,8T unaryValues@5 x . .
+  (params@H
+   (param@1 op . . UnaryOp@4 .)
+   (param@E x . . Values@3 .))Values@Q
+  (pragmas@o canFail@2).
+  (stmts@2,1
+   (comment)
+   (if@,8
+    (elif@3
+     (prefix not
+      (call@C supports~8 op@1
+       (dot@6 x~1 dtype@1)))
+     (stmts~1,1
+      (call@4 fail~4
+       (infix@W &
+        (infix~M &
+         (call~5 name~4 op@1)" is not here for "@2)
+        (call@6 name~4
+         (dot@2 x~1 dtype@1)))))))
+   (asgn@7,A result~7
+    (call@D emptyValues~B
+     (call@C resultDType~B op@1
+      (dot@6 x~1 dtype@1))
+     (dot@S x~1 shape@1)))
+   (let@4,B nbits . . .
+    (call@C bits~4
+     (dot@2 x~1 dtype@1)))
+   (let@4,C asks . . .
+    (call@H isQuestion~A op@1))
+   (var@4,D k . . . 0@4)
+   (case@,E
+    (call@9 kind~4
+     (dot@2 x~1 dtype@1))
+    (of@,1
+     (ranges dkFloat@3)
+     (stmts@2,1
+      (let@4 single . . .
+       (infix@H ==
+        (dot~7 x~1 dtype@1)dtFloat32@3))
+      (while@,1
+       (infix@8 < k~2
+        (dot@5
+         (dot~2 x~1 f@1)len@1))
+       (stmts@2,1
+        (if
+         (elif@3 asks
+          (stmts@6
+           (cmd@8
+            (dot
+             (dot~2 result~6 i@1)add@1)
+            (call@A truth~5
+             (call@9 askFloat~8 op@1
+              (at@8
+               (dot~2 x~1 f@1)k@1))))))
+         (else@,1
+          (stmts@2,1
+           (let@4 v . . .
+            (call@E unaryFloat~A op@1
+             (at@8
+              (dot~2 x~1 f@1)k@1)))
+           (cmd@8,1
+            (dot
+             (dot~2 result~6 f@1)add@1)
+            (expr
+             (stmts@5)
+             (if@1
+              (elif@3 single
+               (call@G toSingle~8 v@1))
+              (else@N v@6)))))))
+        (asgn@2,4 k~2
+         (infix@4 \2B k~2 1@2))))))
+    (of@,9
+     (ranges dkSigned@3)
+     (stmts@2,1
+      (while
+       (infix@8 < k~2
+        (dot@5
+         (dot~2 x~1 i@1)len@1))
+       (stmts@2,1
+        (if
+         (elif@3 asks
+          (stmts@6
+           (cmd@8
+            (dot
+             (dot~2 result~6 i@1)add@1)
+            (call@A truth~5
+             (infix@4 == op~3 uIsfinite@3)))))
+         (else@,1
+          (stmts@6
+           (cmd@8
+            (dot
+             (dot~2 result~6 i@1)add@1)
+            (call@G unarySigned~B op@1
+             (at@8
+              (dot~2 x~1 i@1)k@1)nbits@D)))))
+        (asgn@2,2 k~2
+         (infix@4 \2B k~2 1@2))))))
+    (of@,E
+     (ranges dkUnsigned@3)
+     (stmts@2,1
+      (while
+       (infix@8 < k~2
+        (dot@5
+         (dot~2 x~1 u@1)len@1))
+       (stmts@2,1
+        (if
+         (elif@3 asks
+          (stmts@6
+           (cmd@8
+            (dot
+             (dot~2 result~6 i@1)add@1)
+            (call@A truth~5
+             (infix@4 == op~3 uIsfinite@3)))))
+         (else@,1
+          (stmts@6
+           (cmd@8
+            (dot
+             (dot~2 result~6 u@1)add@1)
+            (call@I unaryUnsigned~D op@1
+             (at@8
+              (dot~2 x~1 u@1)k@1)nbits@D)))))
+        (asgn@2,2 k~2
+         (infix@4 \2B k~2 1@2))))))
+    (of@,J
+     (ranges dkBool@3)
+     (stmts@2,1
+      (while
+       (infix@8 < k~2
+        (dot@5
+         (dot~2 x~1 i@1)len@1))
+       (stmts@2,1
+        (if
+         (elif@3 asks
+          (stmts@6
+           (cmd@8
+            (dot
+             (dot~2 result~6 i@1)add@1)
+            (call@A truth~5
+             (infix@4 == op~3 uIsfinite@3)))))
+         (else@,1
+          (stmts@6
+           (cmd@8
+            (dot
+             (dot~2 result~6 i@1)add@1)
+            (call@A truth~5
+             (infix@8 ==
+              (at~4
+               (dot~2 x~1 i@1)k@1)
+              (suf@3 0 "i64")))))))
+        (asgn@2,2 k~2
+         (infix@4 \2B k~2 1@2))))))
+    (of@,O
+     (ranges dkComplex@3)
+     (stmts@E
+      (call@4 fail~4 "the loops on Values are for real numbers"@1))))))
+ (proc@,98 broadcastValues@5 x . .
+  (params@L
+   (param@1 v . . Values@3 .)
+   (param@C shape . .
+    (at@A seq~3 int@1).))Values@U
+  (pragmas@w canFail@2).
+  (stmts@2,1
+   (comment)
+   (if@,A
+    (elif@3
+     (call@9 sameShape~9
+      (dot@2 v~1 shape@1)shape@A)
+     (stmts@R
+      (ret v@7))))
+   (var@4,B ok . . . false@5)
+   (let@4,C strides . . .
+    (call@Q broadcastStrides~G
+     (dot@2 v~1 shape@1)
+     (call@K rowStrides~A
+      (dot@2 v~1 shape@1))shape@V ok@c))
+   (if@,D
+    (elif@3
+     (prefix not ok@4)
+     (stmts~1,1
+      (call@4 fail~4
+       (infix@11 &
+        (infix~S &
+         (infix~L & "the shape "~D
+          (call@B shapeText~9
+           (dot@2 v~1 shape@1)))" does not broadcast to "@2)
+        (call@B shapeText~9 shape@1))))))
+   (asgn@7,F result~7
+    (call@D emptyValues~B
+     (dot@2 v~1 dtype@1)shape@A))
+   (let@4,G n . . .
+    (call@8 size~4 shape@1))
+   (var@4,H index . . .
+    (call@J
+     (at~5 newSeq~6 int@1)
+     (dot@6 shape~5 len@1)))
+   (var@4,I count . . . 0@8)
+   (while@,J
+    (infix@C < count~6 n@2)
+    (stmts@2,1
+     (var@4 at . . . 0@5)
+     (var@4,1 k . . . 0@4)
+     (while@,2
+      (infix@8 < k~2
+       (dot@7 shape~5 len@1))
+      (stmts@2,1
+       (asgn@3 at~3
+        (infix@5 \2B at~3
+         (infix@B *
+          (at~4 index~5 k@1)
+          (at@9 strides~7 k@1))))
+       (asgn@2,1 k~2
+        (infix@4 \2B k~2 1@2))))
+     (case@,5
+      (call@9 kind~4
+       (dot@2 v~1 dtype@1))
+      (of@,1
+       (ranges dkFloat@3)
+       (stmts@C
+        (cmd@8
+         (dot
+          (dot~2 result~6 f@1)add@1)
+         (at@8
+          (dot~2 v~1 f@1)at@1))))
+      (of@,2
+       (ranges dkBool@3 dkSigned@B)
+       (stmts@L
+        (cmd@8
+         (dot
+          (dot~2 result~6 i@1)add@1)
+         (at@8
+          (dot~2 v~1 i@1)at@1))))
+      (of@,3
+       (ranges dkUnsigned@3)
+       (stmts@F
+        (cmd@8
+         (dot
+          (dot~2 result~6 u@1)add@1)
+         (at@8
+          (dot~2 v~1 u@1)at@1))))
+      (of@,4
+       (ranges dkComplex@3)
+       (stmts@E
+        (call@4 fail~4 "the loops on Values are for real numbers"@1))))
+     (asgn@2,B k~2
+      (infix@C \2D
+       (dot~5 shape~5 len@1)1@2))
+     (while@,C
+      (infix@8 >= k~2 0@3)
+      (stmts@2,1
+       (asgn@9
+        (at~4 index~5 k@1)
+        (infix@B \2B
+         (at~4 index~5 k@1)1@2))
+       (if@,1
+        (elif@3
+         (infix@9 <
+          (at~4 index~5 k@1)
+          (at@7 shape~5 k@1))
+         (stmts@L
+          (break .))))
+       (asgn@9,2
+        (at~4 index~5 k@1)0@2)
+       (asgn@2,3 k~2
+        (infix@4 \2D k~2 1@2))))
+     (asgn@6,H count~6
+      (infix@8 \2B count~6 1@2))))))
+ (proc@,9m binaryValues@5 x . .
+  (params@I
+   (param@1 op . . BinaryOp@4 .)
+   (param@F x0 . . Values@8 .)
+   (param@J y0 . . Values@4 .))Values@W
+  (pragmas@v canFail@2).
+  (stmts@2,1
+   (comment)
+   (if@,9
+    (elif@3
+     (infix@9 !=
+      (dot~7 x0~2 dtype@1)
+      (dot@5 y0~2 dtype@1))
+     (stmts~1,1
+      (call@4 fail~4
+       (infix@11 &
+        (infix~H &
+         (infix~A &
+          (infix~H &
+           (infix~9 &
+            (call~5 name~4 op@1)" of "@2)
+           (call@6 name~4
+            (dot@3 x0~2 dtype@1)))" and "@2)
+         (call@6 name~4
+          (dot@3 y0~2 dtype@1)))" without promotion"@2)))))
+   (if@,B
+    (elif@3
+     (prefix not
+      (call@C supports~8 op@1
+       (dot@7 x0~2 dtype@1)))
+     (stmts~1,1
+      (call@4 fail~4
+       (infix@W &
+        (infix~M &
+         (call~5 name~4 op@1)" is not here for "@2)
+        (call@6 name~4
+         (dot@3 x0~2 dtype@1)))))))
+   (let@4,D shape . . .
+    (call@N broadcastShapes~F
+     (dot@3 x0~2 shape@1)
+     (dot@D y0~2 shape@1)))
+   (let@4,E x . . .
+    (call@J broadcastValues~F x0@1 shape@5))
+   (let@4,F y . . .
+    (call@J broadcastValues~F y0@1 shape@5))
+   (asgn@7,G result~7
+    (call@D emptyValues~B
+     (call@C resultDType~B op@1
+      (dot@6 x~1 dtype@1))shape@R))
+   (let@4,H nbits . . .
+    (call@C bits~4
+     (dot@2 x~1 dtype@1)))
+   (let@4,I comparison . . .
+    (call@P isComparison~C op@1))
+   (var@4,J k . . . 0@4)
+   (case@,K
+    (call@9 kind~4
+     (dot@2 x~1 dtype@1))
+    (of@,1
+     (ranges dkFloat@3)
+     (stmts@2,1
+      (let@4 single . . .
+       (infix@H ==
+        (dot~7 x~1 dtype@1)dtFloat32@3))
+      (while@,1
+       (infix@8 < k~2
+        (dot@5
+         (dot~2 x~1 f@1)len@1))
+       (stmts@2,1
+        (if
+         (elif@3
+          (infix@3 == op~3 bEqual@3)
+          (stmts@E
+           (cmd@8
+            (dot
+             (dot~2 result~6 i@1)add@1)
+            (call@A truth~5
+             (infix@8 ==
+              (at~4
+               (dot~2 x~1 f@1)k@1)
+              (at@6
+               (dot~2 y~1 f@1)k@1))))))
+         (elif@5,1
+          (infix@3 == op~3 bLess@3)
+          (stmts@D
+           (cmd@8
+            (dot
+             (dot~2 result~6 i@1)add@1)
+            (call@A truth~5
+             (infix@8 <
+              (at~4
+               (dot~2 x~1 f@1)k@1)
+              (at@5
+               (dot~2 y~1 f@1)k@1))))))
+         (elif@5,2
+          (infix@3 == op~3 bLessEqual@3)
+          (stmts@I
+           (cmd@8
+            (dot
+             (dot~2 result~6 i@1)add@1)
+            (call@A truth~5
+             (infix@8 <=
+              (at~4
+               (dot~2 x~1 f@1)k@1)
+              (at@6
+               (dot~2 y~1 f@1)k@1))))))
+         (else@,3
+          (stmts@2,1
+           (let@4 v . . .
+            (expr
+             (stmts@4)
+             (if@1
+              (elif@3
+               (infix@3 == op~3 bFloorDivide@3)
+               (call@a floorDivideFloat~G
+                (at@4
+                 (dot~2 x~1 f@1)k@1)
+                (at@C
+                 (dot~2 y~1 f@1)k@1)single@H))
+              (elif@5,1
+               (infix@3 == op~3 bRemainder@3)
+               (call@W remainderFloat~E
+                (at@4
+                 (dot~2 x~1 f@1)k@1)
+                (at@C
+                 (dot~2 y~1 f@1)k@1)single@H))
+              (elif@5,2
+               (infix@3 == op~3 bNextafter@3)
+               (call@W nextAfterFloat~E
+                (at@4
+                 (dot~2 x~1 f@1)k@1)
+                (at@C
+                 (dot~2 y~1 f@1)k@1)single@H))
+              (else@,3
+               (call@H binaryFloat~B op@1
+                (at@8
+                 (dot~2 x~1 f@1)k@1)
+                (at@G
+                 (dot~2 y~1 f@1)k@1))))))
+           (cmd@8,4
+            (dot
+             (dot~2 result~6 f@1)add@1)
+            (expr
+             (stmts@5)
+             (if@1
+              (elif@3 single
+               (call@G toSingle~8 v@1))
+              (else@N v@6)))))))
+        (asgn@2,9 k~2
+         (infix@4 \2B k~2 1@2))))))
+    (of@,E
+     (ranges dkSigned@3)
+     (stmts@2,1
+      (while
+       (infix@8 < k~2
+        (dot@5
+         (dot~2 x~1 i@1)len@1))
+       (stmts@2,1
+        (if
+         (elif@3
+          (infix@3 == op~3 bEqual@3)
+          (stmts@E
+           (cmd@8
+            (dot
+             (dot~2 result~6 i@1)add@1)
+            (call@A truth~5
+             (infix@8 ==
+              (at~4
+               (dot~2 x~1 i@1)k@1)
+              (at@6
+               (dot~2 y~1 i@1)k@1))))))
+         (elif@5,1
+          (infix@3 == op~3 bLess@3)
+          (stmts@D
+           (cmd@8
+            (dot
+             (dot~2 result~6 i@1)add@1)
+            (call@A truth~5
+             (infix@8 <
+              (at~4
+               (dot~2 x~1 i@1)k@1)
+              (at@5
+               (dot~2 y~1 i@1)k@1))))))
+         (elif@5,2
+          (infix@3 == op~3 bLessEqual@3)
+          (stmts@I
+           (cmd@8
+            (dot
+             (dot~2 result~6 i@1)add@1)
+            (call@A truth~5
+             (infix@8 <=
+              (at~4
+               (dot~2 x~1 i@1)k@1)
+              (at@6
+               (dot~2 y~1 i@1)k@1))))))
+         (elif@5,3
+          (infix@B and
+           (infix~8 == op~3 bPow@3)
+           (infix@B <
+            (at~4
+             (dot~2 y~1 i@1)k@1)
+            (suf@2 0 "i64")))
+          (stmts@V
+           (call@4 fail~4 negativePower@1)))
+         (else@,4
+          (stmts@6
+           (cmd@8
+            (dot
+             (dot~2 result~6 i@1)add@1)
+            (call@H binarySigned~C op@1
+             (at@8
+              (dot~2 x~1 i@1)k@1)
+             (at@G
+              (dot~2 y~1 i@1)k@1)nbits@L)))))
+        (asgn@2,5 k~2
+         (infix@4 \2B k~2 1@2))))))
+    (of@,M
+     (ranges dkUnsigned@3)
+     (stmts@2,1
+      (while
+       (infix@8 < k~2
+        (dot@5
+         (dot~2 x~1 u@1)len@1))
+       (stmts@2,1
+        (if
+         (elif@3
+          (infix@3 == op~3 bEqual@3)
+          (stmts@E
+           (cmd@8
+            (dot
+             (dot~2 result~6 i@1)add@1)
+            (call@A truth~5
+             (infix@8 ==
+              (at~4
+               (dot~2 x~1 u@1)k@1)
+              (at@6
+               (dot~2 y~1 u@1)k@1))))))
+         (elif@5,1
+          (infix@3 == op~3 bLess@3)
+          (stmts@D
+           (cmd@8
+            (dot
+             (dot~2 result~6 i@1)add@1)
+            (call@A truth~5
+             (infix@8 <
+              (at~4
+               (dot~2 x~1 u@1)k@1)
+              (at@5
+               (dot~2 y~1 u@1)k@1))))))
+         (elif@5,2
+          (infix@3 == op~3 bLessEqual@3)
+          (stmts@I
+           (cmd@8
+            (dot
+             (dot~2 result~6 i@1)add@1)
+            (call@A truth~5
+             (infix@8 <=
+              (at~4
+               (dot~2 x~1 u@1)k@1)
+              (at@6
+               (dot~2 y~1 u@1)k@1))))))
+         (else@,3
+          (stmts@6
+           (cmd@8
+            (dot
+             (dot~2 result~6 u@1)add@1)
+            (call@J binaryUnsigned~E op@1
+             (at@8
+              (dot~2 x~1 u@1)k@1)
+             (at@G
+              (dot~2 y~1 u@1)k@1)nbits@L)))))
+        (asgn@2,4 k~2
+         (infix@4 \2B k~2 1@2))))))
+    (of@,T
+     (ranges dkBool@3)
+     (stmts@2,1
+      (while
+       (infix@8 < k~2
+        (dot@5
+         (dot~2 x~1 i@1)len@1))
+       (stmts@2,1
+        (cmd@8
+         (dot
+          (dot~2 result~6 i@1)add@1)
+         (call@A truth~5
+          (call@B binaryBool~A op@1
+           (infix@C !=
+            (at~4
+             (dot~2 x~1 i@1)k@1)
+            (suf@3 0 "i64"))
+           (infix@T !=
+            (at~4
+             (dot~2 y~1 i@1)k@1)
+            (suf@3 0 "i64")))))
+        (asgn@2,1 k~2
+         (infix@4 \2B k~2 1@2))))))
+    (of@,X
+     (ranges dkComplex@3)
+     (stmts@E
+      (call@4 fail~4 "the loops on Values are for real numbers"@1))))
+   (if@,s
+    (elif@3
+     (infix@B and comparison~B
+      (infix@H !=
+       (dot~5
+        (dot~2 result~6 i@1)len@1)
+       (call@6 len~3 x@1)))
+     (stmts@d
+      (call@4 fail~4 "a comparison lost elements"@1))))))
+ (proc@,Ah castValues@5 x . .
+  (params@G
+   (param@1 x . . Values@3 .)
+   (param@C to . . DType@4 .))Values@O
+  (pragmas@l canFail@2).
+  (stmts@2,1
+   (comment)
+   (if@,A
+    (elif@3
+     (infix@8 ==
+      (dot~7 x~1 dtype@1)to@3)
+     (stmts@F
+      (ret x@7))))
+   (asgn@7,B result~7
+    (call@D emptyValues~B to@1
+     (dot@6 x~1 shape@1)))
+   (let@4,C nbits . . .
+    (call@C bits~4 to@1))
+   (let@4,D from0 . . .
+    (call@C kind~4
+     (dot@2 x~1 dtype@1)))
+   (let@4,E to0 . . .
+    (call@A kind~4 to@1))
+   (if@,F
+    (elif@3
+     (infix@J or
+      (infix~D == from0~6 dkComplex@3)
+      (infix@7 == to0~4 dkComplex@3))
+     (stmts@e
+      (call@4 fail~4 "the loops on Values are for real numbers"@1))))
+   (var@4,G k . . . 0@4)
+   (let@4,H n . . .
+    (call@7 len~3 x@1))
+   (while@,I
+    (infix@8 < k~2 n@2)
+    (stmts@2,1
+     (case from0@5
+      (of@,1
+       (ranges dkFloat@3)
+       (stmts@2,1
+        (case to0@5
+         (of@,1
+          (ranges dkBool@3)
+          (stmts@B
+           (cmd@8
+            (dot
+             (dot~2 result~6 i@1)add@1)
+            (call@A truth~5
+             (infix@8 !=
+              (at~4
+               (dot~2 x~1 f@1)k@1)0.0@3)))))
+         (of@,2
+          (ranges dkSigned@3)
+          (stmts@D
+           (cmd@8
+            (dot
+             (dot~2 result~6 i@1)add@1)
+            (call@I floatToSigned~D
+             (at@4
+              (dot~2 x~1 f@1)k@1)nbits@9))))
+         (of@,3
+          (ranges dkUnsigned@3)
+          (stmts@F
+           (cmd@8
+            (dot
+             (dot~2 result~6 u@1)add@1)
+            (call@K floatToUnsigned~F
+             (at@4
+              (dot~2 x~1 f@1)k@1)nbits@9))))
+         (of@,4
+          (ranges dkFloat@3)
+          (stmts@C
+           (cmd@8
+            (dot
+             (dot~2 result~6 f@1)add@1)
+            (expr
+             (stmts@5)
+             (if@1
+              (elif@3
+               (infix@3 == to~3 dtFloat32@3)
+               (call@P toSingle~8
+                (at@4
+                 (dot~2 x~1 f@1)k@1)))
+              (else@b
+               (at@9
+                (dot~2 x~1 f@1)k@1)))))))
+         (of@,5
+          (ranges dkComplex@3)
+          (stmts@E
+           (discard .))))))
+      (of@,8
+       (ranges dkBool@3 dkSigned@B)
+       (stmts@2,1
+        (let@4 v . . .
+         (at@7
+          (dot~2 x~1 i@1)k@1))
+        (case@,1 to0@5
+         (of@,1
+          (ranges dkBool@3)
+          (stmts@B
+           (cmd@8
+            (dot
+             (dot~2 result~6 i@1)add@1)
+            (call@A truth~5
+             (infix@3 != v~2
+              (suf@3 0 "i64"))))))
+         (of@,2
+          (ranges dkSigned@3)
+          (stmts@D
+           (cmd@8
+            (dot
+             (dot~2 result~6 i@1)add@1)
+            (call@F wrapSigned~A v@1 nbits@4))))
+         (of@,3
+          (ranges dkUnsigned@3)
+          (stmts@F
+           (cmd@8
+            (dot
+             (dot~2 result~6 u@1)add@1)
+            (call@L signedToUnsigned~G v@1 nbits@4))))
+         (of@,4
+          (ranges dkFloat@3)
+          (stmts@C
+           (cmd@8
+            (dot
+             (dot~2 result~6 f@1)add@1)
+            (expr
+             (stmts@5)
+             (if@1
+              (elif@3
+               (infix@3 == to~3 dtFloat32@3)
+               (call@P toSingle~8
+                (call@6 float~5 v@1)))
+              (else@d
+               (call@B float~5 v@1)))))))
+         (of@,5
+          (ranges dkComplex@3)
+          (stmts@E
+           (discard .))))))
+      (of@,G
+       (ranges dkUnsigned@3)
+       (stmts@2,1
+        (let@4 v . . .
+         (at@7
+          (dot~2 x~1 u@1)k@1))
+        (case@,1 to0@5
+         (of@,1
+          (ranges dkBool@3)
+          (stmts@B
+           (cmd@8
+            (dot
+             (dot~2 result~6 i@1)add@1)
+            (call@A truth~5
+             (infix@3 != v~2
+              (suf@3 0u "u64"))))))
+         (of@,2
+          (ranges dkSigned@3)
+          (stmts@D
+           (cmd@8
+            (dot
+             (dot~2 result~6 i@1)add@1)
+            (call@L unsignedToSigned~G v@1 nbits@4))))
+         (of@,3
+          (ranges dkUnsigned@3)
+          (stmts@F
+           (cmd@8
+            (dot
+             (dot~2 result~6 u@1)add@1)
+            (call@H wrapUnsigned~C v@1 nbits@4))))
+         (of@,4
+          (ranges dkFloat@3)
+          (stmts@C
+           (cmd@8
+            (dot
+             (dot~2 result~6 f@1)add@1)
+            (expr
+             (stmts@5)
+             (if@1
+              (elif@3
+               (infix@3 == to~3 dtFloat32@3)
+               (call@P toSingle~8
+                (call@6 float~5 v@1)))
+              (else@d
+               (call@B float~5 v@1)))))))
+         (of@,5
+          (ranges dkComplex@3)
+          (stmts@E
+           (discard .))))))
+      (of@,O
+       (ranges dkComplex@3)
+       (stmts@E
+        (discard .))))
+     (asgn@2,P k~2
+      (infix@4 \2B k~2 1@2))))))
+ (proc@,BS roundSingles@5 x . .
+  (params@I
+   (param@1 x . . Values@3 .))Values@D . .
+  (stmts@2,1
+   (comment)
+   (asgn@7,9 result~7 x@2)
+   (var@4,A k . . . 0@4)
+   (while@,B
+    (infix@8 < k~2
+     (dot@A
+      (dot~2 result~6 f@1)len@1))
+    (stmts@2,1
+     (asgn@C
+      (at~4
+       (dot~2 result~6 f@1)k@1)
+      (call@A toSingle~8
+       (at@9
+        (dot~2 result~6 f@1)k@1)))
+     (asgn@2,1 k~2
+      (infix@4 \2B k~2 1@2)))))))

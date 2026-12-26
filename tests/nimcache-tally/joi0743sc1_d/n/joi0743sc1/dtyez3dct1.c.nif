@@ -1,0 +1,68 @@
+(.nif27)
+(.indexat 1313             )
+(stmts@,1,../src/narry/dtypes.nim
+ (type@9,B :DType.0.~7 .~7
+  (enum@2
+   (u 8)
+   (efld~7,2 :dtBool.0. 0)
+   (efld@1,2 :dtInt8.0. 1)
+   (efld@9,2 :dtInt16.0. 2)
+   (efld@I,2 :dtInt32.0. 3)
+   (efld@R,2 :dtInt64.0. 4)
+   (efld@a,2 :dtUint8.0. 5)
+   (efld@j,2 :dtUint16.0. 6)
+   (efld@t,2 :dtUint32.0. 7)
+   (efld@13,2 :dtUint64.0. 8)
+   (efld~7,3 :dtFloat32.0. 9)
+   (efld@4,3 :dtFloat64.0. 10)
+   (efld@F,3 :dtComplex64.0. 11)
+   (efld@S,3 :dtComplex128.0. 12)))
+ (type@9,G :DKind.0.~7 .~7
+  (enum@2
+   (u 8)
+   (efld~7,2 :dkBool.0. 0)
+   (efld@1,2 :dkSigned.0. 1)
+   (efld@B,2 :dkUnsigned.0. 2)
+   (efld@N,2 :dkFloat.0. 3)
+   (efld@W,2 :dkComplex.0. 4)))
+ (type@V,32 :openArray.0.Io5vg5v1. .
+  (object@R,6,/root/.local/nimony/lib/std/system/openarrays.nim .
+   (fld~N,1 :a.0 .
+    (aptr@3 DType.0.@W,33,../src/narry/dtypes.nim))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@J,3q :`t.0.IAarraySX44X54ypeX2e0X2edtyez3dct1S2. .
+  (array DType.0.@1,~1 2@1,~1))
+ (type@K,3p :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX44X54ypeX2e0X2edtyez3dct1. .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld~5,3 :fld.1 . DType.0.)))
+ (type@4,4C :`t.0.IArefSX45xceptionX2e0X2esysvq0asl.bachjlq201 .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . Exception.0.sysvq0asl))))(.index@,1,../src/narry/dtypes.nim
+ (h DType.0. 71)
+ (x@B,B dtBool.0. 46)
+ (x@B,B dtInt8.0. 27)
+ (x@B,B dtInt16.0. 27)
+ (x@B,B dtInt32.0. 28)
+ (x@B,B dtInt64.0. 28)
+ (x@B,B dtUint8.0. 28)
+ (x@B,B dtUint16.0. 28)
+ (x@B,B dtUint32.0. 29)
+ (x@B,B dtUint64.0. 29)
+ (x@B,B dtFloat32.0. 30)
+ (x@B,B dtFloat64.0. 30)
+ (x@B,B dtComplex64.0. 31)
+ (x@B,B dtComplex128.0. 33)
+ (h DKind.0. 36)
+ (x@B,G dkBool.0. 46)
+ (x@B,G dkSigned.0. 27)
+ (x@B,G dkUnsigned.0. 29)
+ (x@B,G dkFloat.0. 31)
+ (x@B,G dkComplex.0. 28)
+ (h openArray.0.Io5vg5v1. 32)
+ (h `t.0.IAarraySX44X54ypeX2e0X2edtyez3dct1S2. 211)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX44X54ypeX2e0X2edtyez3dct1. 90)
+ (h `t.0.IArefSX45xceptionX2e0X2esysvq0asl.bachjlq201 171))

@@ -1,0 +1,24 @@
+(.nif27)
+(.indexat 345              )
+(stmts
+ (arch x64)
+ (type :PathIter.0.
+  (object
+   (fld :i.0
+    (i 64))
+   (fld :prev.0
+    (i 64))
+   (fld :notFirst.0
+    (bool))))
+ (type :`t.0.IAarrayAuS8ZS32.cmdqs323n1
+  (array
+   (u 8)32))
+ (type :`t.0.IAtupleAiS64ZAiS64.ospaexnw61
+  (object
+   (fld :fld.0
+    (i 64))
+   (fld :fld.1
+    (i 64)))))(.index
+ (x PathIter.0. 56)
+ (x `t.0.IAarrayAuS8ZS32.cmdqs323n1 117)
+ (x `t.0.IAtupleAiS64ZAiS64.ospaexnw61 62))

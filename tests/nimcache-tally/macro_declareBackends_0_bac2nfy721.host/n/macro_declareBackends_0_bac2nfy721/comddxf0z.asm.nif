@@ -1,0 +1,21 @@
+(.nif27)
+(.indexat 363              )
+(stmts
+ (arch x64)
+ (type :CrucialOrigin.0.
+  (object
+   (fld :sym.0
+    (object
+     (fld :bytes.0
+      (u 64))
+     (fld :more.0
+      (ptr LongString.0.sysvq0asl))))
+   (fld :declFile.0
+    (object
+     (fld :bytes.0
+      (u 64))
+     (fld :more.0
+      (ptr LongString.0.sysvq0asl))))
+   (fld :declLine.0
+    (i 32)))))(.index
+ (x CrucialOrigin.0. 56))

@@ -1,0 +1,333 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/backends/cpu/casts.nim
+ (comment)
+ (import@,2
+  (prefix@7 \2E\2E/\2E\2E/ dtypes@6)
+  (prefix@L \2E\2E/\2E\2E/ ops@6)
+  (prefix@W \2E\2E/\2E\2E/ kernels@6)
+  (prefix@l \2E\2E/\2E\2E/ plain@6)
+  (prefix@y \2E\2E/\2E\2E/ complexkernels@6)
+  (prefix@1K \2E\2E/\2E\2E/ shapes@6))
+ (import@,3
+  (infix@J /
+   (prefix~C \2E\2E/\2E\2E/ compat@6)
+   (bracket@1 failing@1 single@A numbers@I rows@R wrapping@X)))
+ (import@,4 buffers@7 loops@G)
+ (include@,5
+  (infix@K /
+   (prefix~C \2E\2E/\2E\2E/ compat@6)canfail@1))
+ (when@,7
+  (elif@5
+   (infix@G and
+    (prefix~G not
+     (call@B defined~7 js@1))
+    (prefix@4 not
+     (call@B defined~7 nimony@1)))
+   (stmts~3,4
+    (pragmas
+     (kv@C localPassC~A "-fno-math-errno -fno-trapping-math"@2)))))
+ (when@,D
+  (elif@5
+   (prefix not
+    (call@B defined~7 nimony@1))
+   (stmts~3,1
+    (pragmas push@2
+     (kv@D checks~6 off@2)))))
+ (proc@,G floatToFloat@5 x . .
+  (params@I
+   (param@1 w . .
+    (mut@3 Walk@4).)
+   (param@E x . . Buffer@6 .)
+   (param@H o . . Buffer@3 .)).
+  (pragmas@k canFail@2).
+  (stmts@2,1
+   (call@9 floatTrio~9 x@1 x@4 x@7
+    (stmts~7,1
+     (call@8 floatOut~8 o@1
+      (stmts~6,1
+       (call@A quickPairs~A w@1 xlen@4 ylen@A outlen@G
+        (stmts@P
+         (call@3 put~3 k@1
+          (call@8 xget~4 i@1))))))))))
+ (proc@,L floatToBool@5 x . .
+  (params@H
+   (param@1 w . .
+    (mut@3 Walk@4).)
+   (param@E x . . Buffer@6 .)
+   (param@H o . . Buffer@3 .)).
+  (pragmas@j canFail@2).
+  (stmts@2,1
+   (let@4 answers . . .
+    (call@K rowToWrite~A
+     (dot@2 o~1 b@1)))
+   (call@9,1 floatTrio~9 x@1 x@4 x@7
+    (stmts~7,1
+     (call@A quickPairs~A w@1 xlen@4 ylen@A
+      (dot@J
+       (dot~2 o~1 b@1)len@1)
+      (stmts@Q
+       (asgn@B
+        (at~4 answers~7 k@1)
+        (infix@A !=
+         (call~4 xown~4 i@1)0.0@3))))))))
+ (proc@,Q floatToSigned@5 x . .
+  (params@J
+   (param@1 w . .
+    (mut@3 Walk@4).)
+   (param@E x . . Buffer@6 .)
+   (param@H o . . Buffer@3 .)).
+  (pragmas@l canFail@2).
+  (stmts@2,1
+   (call@9 floatTrio~9 x@1 x@4 x@7
+    (stmts~7,1
+     (call@9 signedOut~9 o@1
+      (stmts~7,1
+       (call@A quickPairs~A w@1 xlen@4 ylen@A outlen@G
+        (stmts@P
+         (call@8 putFloat~8 k@1
+          (call@8 xget~4 i@1))))))))))
+ (proc@,V floatToUnsigned@5 x . .
+  (params@L
+   (param@1 w . .
+    (mut@3 Walk@4).)
+   (param@E x . . Buffer@6 .)
+   (param@H o . . Buffer@3 .)).
+  (pragmas@n canFail@2).
+  (stmts@2,1
+   (call@9 floatTrio~9 x@1 x@4 x@7
+    (stmts~7,1
+     (call@B unsignedOut~B o@1
+      (stmts~9,1
+       (call@A quickPairs~A w@1 xlen@4 ylen@A outlen@G
+        (stmts@P
+         (call@8 putFloat~8 k@1
+          (call@8 xget~4 i@1))))))))))
+ (const@2,c one . . .
+  (expr
+   (stmts@6)
+   (when@1
+    (elif@5
+     (call@7 defined~7 js@1)
+     (suf@D 1 "i8"))
+    (else@N
+     (suf@6 1 "i64")))))
+ (const@2,d zero . . .
+  (expr
+   (stmts@7)
+   (when@1
+    (elif@5
+     (call@7 defined~7 js@1)
+     (suf@D 0 "i8"))
+    (else@N
+     (suf@6 0 "i64")))))
+ (proc@,f boolTo@5 x . .
+  (params@C
+   (param@1 w . .
+    (mut@3 Walk@4).)
+   (param@E x . . Buffer@6 .)
+   (param@H o . . Buffer@3 .)).
+  (pragmas@e canFail@2).
+  (stmts@2,1
+   (let@4 xs . . .
+    (call@A rowOf~5
+     (dot@2 x~1 b@1)))
+   (let@4,1 n . . .
+    (dot@7
+     (dot~2 x~1 b@1)len@1))
+   (case@,2
+    (call@9 kind~4
+     (dot@2 o~1 dtype@1))
+    (of@,1
+     (ranges dkSigned@3)
+     (stmts@2,1
+      (call@9 signedOut~9 o@1
+       (stmts~7,1
+        (call@A quickPairs~A w@1 n@4 n@7 outlen@A
+         (stmts@J
+          (call@A putInteger~A k@1
+           (expr
+            (stmts@4)
+            (if@1
+             (elif@3
+              (at@2 xs~2 i@1)one@7)
+             (else@E zero@6))))))))))
+    (of@,4
+     (ranges dkUnsigned@3)
+     (stmts@2,1
+      (call@B unsignedOut~B o@1
+       (stmts~9,1
+        (call@A quickPairs~A w@1 n@4 n@7 outlen@A
+         (stmts@J
+          (call@A putInteger~A k@1
+           (expr
+            (stmts@4)
+            (if@1
+             (elif@3
+              (at@2 xs~2 i@1)one@7)
+             (else@E zero@6))))))))))
+    (of@,7
+     (ranges dkFloat@3)
+     (stmts@2,1
+      (call@8 floatOut~8 o@1
+       (stmts~6,1
+        (call@A quickPairs~A w@1 n@4 n@7 outlen@A
+         (stmts@J
+          (call@3 put~3 k@1
+           (expr
+            (stmts@4)
+            (if@1
+             (elif@3
+              (at@2 xs~2 i@1)1.0@7)
+             (else@E 0.0@6))))))))))
+    (of@,A
+     (ranges dkBool@3 dkComplex@B)
+     (stmts@M
+      (discard .))))))
+ (proc@,u signedToBool@5 x . .
+  (params@I
+   (param@1 w . .
+    (mut@3 Walk@4).)
+   (param@E x . . Buffer@6 .)
+   (param@H o . . Buffer@3 .)).
+  (pragmas@k canFail@2).
+  (stmts@2,1
+   (let@4 answers . . .
+    (call@K rowToWrite~A
+     (dot@2 o~1 b@1)))
+   (call@A,1 signedTrio~A x@1 x@4 x@7
+    (stmts~8,1
+     (call@A quickPairs~A w@1 xlen@4 ylen@A
+      (dot@J
+       (dot~2 o~1 b@1)len@1)
+      (stmts@Q
+       (asgn@B
+        (at~4 answers~7 k@1)
+        (infix@A !=
+         (call~4 xown~4 i@1)none@3))))))))
+ (proc@,z signedToSigned@5 x . .
+  (params@K
+   (param@1 w . .
+    (mut@3 Walk@4).)
+   (param@E x . . Buffer@6 .)
+   (param@H o . . Buffer@3 .)).
+  (pragmas@m canFail@2).
+  (stmts@2,1
+   (call@A signedTrio~A x@1 x@4 x@7
+    (stmts~8,1
+     (call@9 signedOut~9 o@1
+      (stmts~7,1
+       (call@A quickPairs~A w@1 xlen@4 ylen@A outlen@G
+        (stmts@P
+         (call@A putInteger~A k@1
+          (call@C xinteger~8 i@1))))))))))
+ (proc@,14 signedToUnsigned@5 x . .
+  (params@M
+   (param@1 w . .
+    (mut@3 Walk@4).)
+   (param@E x . . Buffer@6 .)
+   (param@H o . . Buffer@3 .)).
+  (pragmas@o canFail@2).
+  (stmts@2,1
+   (call@A signedTrio~A x@1 x@4 x@7
+    (stmts~8,1
+     (call@B unsignedOut~B o@1
+      (stmts~9,1
+       (call@A quickPairs~A w@1 xlen@4 ylen@A outlen@G
+        (stmts@P
+         (call@A putInteger~A k@1
+          (call@C xinteger~8 i@1))))))))))
+ (proc@,19 signedToFloat@5 x . .
+  (params@J
+   (param@1 w . .
+    (mut@3 Walk@4).)
+   (param@E x . . Buffer@6 .)
+   (param@H o . . Buffer@3 .)).
+  (pragmas@l canFail@2).
+  (stmts@2,1
+   (call@A signedTrio~A x@1 x@4 x@7
+    (stmts~8,1
+     (call@8 floatOut~8 o@1
+      (stmts~6,1
+       (call@A quickPairs~A w@1 xlen@4 ylen@A outlen@G
+        (stmts@P
+         (call@3 put~3 k@1
+          (call@9 float~5
+           (call@5 xown~4 i@1)))))))))))
+ (proc@,1E unsignedToBool@5 x . .
+  (params@K
+   (param@1 w . .
+    (mut@3 Walk@4).)
+   (param@E x . . Buffer@6 .)
+   (param@H o . . Buffer@3 .)).
+  (pragmas@m canFail@2).
+  (stmts@2,1
+   (let@4 answers . . .
+    (call@K rowToWrite~A
+     (dot@2 o~1 b@1)))
+   (call@C,1 unsignedTrio~C x@1 x@4 x@7
+    (stmts~A,1
+     (call@A quickPairs~A w@1 xlen@4 ylen@A
+      (dot@J
+       (dot~2 o~1 b@1)len@1)
+      (stmts@Q
+       (asgn@B
+        (at~4 answers~7 k@1)
+        (infix@A !=
+         (call~4 xown~4 i@1)none@3))))))))
+ (proc@,1J unsignedToSigned@5 x . .
+  (params@M
+   (param@1 w . .
+    (mut@3 Walk@4).)
+   (param@E x . . Buffer@6 .)
+   (param@H o . . Buffer@3 .)).
+  (pragmas@o canFail@2).
+  (stmts@2,1
+   (call@C unsignedTrio~C x@1 x@4 x@7
+    (stmts~A,1
+     (call@9 signedOut~9 o@1
+      (stmts~7,1
+       (call@A quickPairs~A w@1 xlen@4 ylen@A outlen@G
+        (stmts@P
+         (call@A putInteger~A k@1
+          (call@C xinteger~8 i@1))))))))))
+ (proc@,1O unsignedToUnsigned@5 x . .
+  (params@O
+   (param@1 w . .
+    (mut@3 Walk@4).)
+   (param@E x . . Buffer@6 .)
+   (param@H o . . Buffer@3 .)).
+  (pragmas@q canFail@2).
+  (stmts@2,1
+   (call@C unsignedTrio~C x@1 x@4 x@7
+    (stmts~A,1
+     (call@B unsignedOut~B o@1
+      (stmts~9,1
+       (call@A quickPairs~A w@1 xlen@4 ylen@A outlen@G
+        (stmts@P
+         (call@A putInteger~A k@1
+          (call@C xinteger~8 i@1))))))))))
+ (proc@,1T unsignedToFloat@5 x . .
+  (params@L
+   (param@1 w . .
+    (mut@3 Walk@4).)
+   (param@E x . . Buffer@6 .)
+   (param@H o . . Buffer@3 .)).
+  (pragmas@n canFail@2).
+  (stmts@2,1
+   (call@C unsignedTrio~C x@1 x@4 x@7
+    (stmts~A,1
+     (call@8 floatOut~8 o@1
+      (stmts~6,1
+       (call@A quickPairs~A w@1 xlen@4 ylen@A outlen@G
+        (stmts@P
+         (call@3 put~3 k@1
+          (call@9 float~5
+           (call@5 xown~4 i@1)))))))))))
+ (when@,1Y
+  (elif@5
+   (prefix not
+    (call@B defined~7 nimony@1))
+   (stmts~3,1
+    (pragmas pop@2)))))

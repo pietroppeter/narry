@@ -1,0 +1,4 @@
+(stmts
+ (resolved)
+ (live
+  (mod "wraio4z7v1" minus.0.wraio4z7v1 minus.1.wraio4z7v1 minus.2.wraio4z7v1 minus.3.wraio4z7v1 minus.4.wraio4z7v1 minus.5.wraio4z7v1 minus.6.wraio4z7v1 minus.7.wraio4z7v1 plus.0.wraio4z7v1 plus.1.wraio4z7v1 plus.2.wraio4z7v1 plus.3.wraio4z7v1 plus.4.wraio4z7v1 plus.5.wraio4z7v1 plus.6.wraio4z7v1 plus.7.wraio4z7v1 times.0.wraio4z7v1 times.1.wraio4z7v1 times.2.wraio4z7v1 times.3.wraio4z7v1 times.4.wraio4z7v1 times.5.wraio4z7v1 times.6.wraio4z7v1 times.7.wraio4z7v1 wholeInt16.0.wraio4z7v1 wholeInt32.0.wraio4z7v1 wholeInt8.0.wraio4z7v1 wholeUint16.0.wraio4z7v1 wholeUint32.0.wraio4z7v1 wholeUint8.0.wraio4z7v1)))

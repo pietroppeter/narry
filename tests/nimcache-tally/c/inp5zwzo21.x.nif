@@ -1,0 +1,13 @@
+(.nif27)
+(.indexat 364              )
+(stmts@,1,../src/narry/compat/inplace.nim
+ (dce
+  (roots)
+  (offers Complex.0.Ilfacl51.))
+ (type@d,J :Complex.0.Ilfacl51. .
+  (object@R,R,/root/.local/nimony/lib/std/complex.nim .
+   (fld~L,3 :re.0~2 .~2
+    (f@e,K,../src/narry/compat/inplace.nim 64))
+   (fld~G,3 :im.0~2 .~2
+    (f@e,K,../src/narry/compat/inplace.nim 64)))))(.index@,1,../src/narry/compat/inplace.nim
+ (h Complex.0.Ilfacl51. 127))

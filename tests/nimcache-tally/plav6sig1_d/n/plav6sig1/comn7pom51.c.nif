@@ -1,0 +1,60 @@
+(.nif27)
+(.indexat 1335             )
+(stmts@,1,/root/.local/nimony/lib/std/math/common.nim
+ (const@A,3U,/root/.local/nimony/lib/std/system.nim :strlit.0.I582897690723734311. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 24)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "ignore runnable examples")))
+ (type@E,1S :FloatClass.0.~C .~C
+  (enum@2
+   (u 8)
+   (efld~C,3 :fcNormal.0. 0)
+   (efld~C,4 :fcSubnormal.0. 1)
+   (efld~C,5 :fcZero.0. 2)
+   (efld~C,6 :fcNegZero.0. 3)
+   (efld~C,7 :fcNan.0. 4)
+   (efld~C,8 :fcInf.0. 5)
+   (efld~C,9 :fcNegInf.0. 6)))
+ (type@b,P,/root/.local/nimony/lib/std/system/openarrays.nim :openArray.0.Ij9i6zj. .
+  (object~A,~J .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (i@I 64)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@Q,4F,/root/.local/nimony/lib/std/system/seqimpl.nim :seq.0.Iotb7mc.bifclrc6u1 .
+  (object~E,~49 .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (i@I 64)))))
+ (type@Q,4F,/root/.local/nimony/lib/std/system/seqimpl.nim :seq.0.Izimvvd1. .
+  (object~E,~49 .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (f@I 64)))))
+ (type@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim :openArray.0.I8jqt5c1. .
+  (object@5,~T .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (f@I 64)))
+   (fld~N,2 :len.0 .
+    (i@5 64)))))(.index@,1,/root/.local/nimony/lib/std/math/common.nim
+ (h strlit.0.I582897690723734311. 91)
+ (h FloatClass.0. 242)
+ (x@G,1S fcNormal.0. 52)
+ (x@G,1S fcSubnormal.0. 29)
+ (x@G,1S fcZero.0. 32)
+ (x@G,1S fcNegZero.0. 27)
+ (x@G,1S fcNan.0. 30)
+ (x@G,1S fcInf.0. 26)
+ (x@G,1S fcNegInf.0. 26)
+ (h openArray.0.Ij9i6zj. 31)
+ (h seq.0.Iotb7mc.bifclrc6u1 186)
+ (h seq.0.Izimvvd1. 192)
+ (h openArray.0.I8jqt5c1. 183))

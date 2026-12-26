@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I14722335296349457956" strlit.0.I14722335296349457956.iadq080m3))
+ (live
+  (mod "iadq080m3" iaddBlockAtCases.0.iadq080m3 strlit.0.I14722335296349457956.iadq080m3)))

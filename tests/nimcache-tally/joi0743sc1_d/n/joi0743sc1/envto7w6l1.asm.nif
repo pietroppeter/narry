@@ -1,0 +1,85 @@
+(.nif27)
+(.indexat 1239             )
+(stmts
+ (arch x64)
+ (type :cstringArray.0.
+  (aptr
+   (aptr
+    (c 8))))
+ (type :seq.0.Ixdx2fh1.alg6wab0a
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr string.0.sysvq0asl))))
+ (gvar :`iniGuard.0.
+  (bool))
+ (tvar :environment.0.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr string.0.sysvq0asl))))
+ (proc :`ini.0.
+  (params)
+  (result)
+  (clobber
+   (rax)
+   (rdi)
+   (rsi)
+   (rdx)
+   (rcx)
+   (r8)
+   (r9)
+   (r10)
+   (r11))
+  (stmts
+   (sub
+    (rsp)8)
+   (rebind :`tmp0.0
+    (bool)
+    (r10))
+   (rebind :`tmp1.0
+    (ptr
+     (bool))
+    (r11))
+   (lea `tmp1.0 `iniGuard.0.)
+   (mov `tmp0.0
+    (mem `tmp1.0))
+   (kill `tmp1.0)
+   (test `tmp0.0 `tmp0.0)
+   (je `L2.0)
+   (kill `tmp0.0)
+   (popframe)
+   (ret)
+   (lab :`L2.0)
+   (lab :`L1.0)
+   (rebind :`tmp2.0
+    (i 64)
+    (r10))
+   (mov `tmp2.0 1)
+   (gstore `tmp2.0 `iniGuard.0.)
+   (kill `tmp2.0)
+   (prepare `ini.0.sysvq0asl
+    (call))
+   (prepare `ini.0.syn1lfpjv
+    (call))
+   (prepare =wasMoved.1.I5vdnla.alg6wab0a
+    (mov
+     (rdi)arkham.tls.self.0)
+    (lea
+     (rdi)
+     (rdi)environment.0.)
+    (mov
+     (arg `p0.0)
+     (rdi))
+    (popframe)
+    (tailcall))
+   (add
+    (rsp)8)
+   (ret))))(.index
+ (x cstringArray.0. 56)
+ (x seq.0.Ixdx2fh1.alg6wab0a 54)
+ (x `iniGuard.0. 119)
+ (x environment.0. 31)
+ (x `ini.0. 109))

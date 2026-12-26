@@ -1,0 +1,695 @@
+(.nif27)
+(.indexat 11582            )
+(stmts
+ (arch x64)
+ (type :`t.0.IApointerZSEAcdeclZAfalseZAR18.ariqv3zzs
+  (proctype
+   (params
+    (param :`p0.0
+     (rdi)
+     (ptr
+      (void))))
+   (result)
+   (clobber
+    (rax)
+    (rsi)
+    (rdx)
+    (rcx)
+    (r8)
+    (r9)
+    (r10)
+    (r11))))
+ (type :Numbers.0.I3p523h.ariqv3zzs
+  (object
+   (fld :first.0
+    (aptr
+     (i 8)))
+   (fld :count.0
+    (i 64))
+   (fld :lent.0
+    (bool))
+   (fld :release.0
+    (proctype
+     (params
+      (param :`p0.0
+       (rdi)
+       (ptr
+        (void))))
+     (result)
+     (clobber
+      (rax)
+      (rsi)
+      (rdx)
+      (rcx)
+      (r8)
+      (r9)
+      (r10)
+      (r11))))
+   (fld :owner.0
+    (ptr
+     (void)))))
+ (type :Numbers.0.Iwwxxzg1.ariqv3zzs
+  (object
+   (fld :first.0
+    (aptr
+     (i 16)))
+   (fld :count.0
+    (i 64))
+   (fld :lent.0
+    (bool))
+   (fld :release.0
+    (proctype
+     (params
+      (param :`p0.0
+       (rdi)
+       (ptr
+        (void))))
+     (result)
+     (clobber
+      (rax)
+      (rsi)
+      (rdx)
+      (rcx)
+      (r8)
+      (r9)
+      (r10)
+      (r11))))
+   (fld :owner.0
+    (ptr
+     (void)))))
+ (type :Numbers.0.Ialug1c1.ariqv3zzs
+  (object
+   (fld :first.0
+    (aptr
+     (i 32)))
+   (fld :count.0
+    (i 64))
+   (fld :lent.0
+    (bool))
+   (fld :release.0
+    (proctype
+     (params
+      (param :`p0.0
+       (rdi)
+       (ptr
+        (void))))
+     (result)
+     (clobber
+      (rax)
+      (rsi)
+      (rdx)
+      (rcx)
+      (r8)
+      (r9)
+      (r10)
+      (r11))))
+   (fld :owner.0
+    (ptr
+     (void)))))
+ (type :Numbers.0.Iupjo531.ariqv3zzs
+  (object
+   (fld :first.0
+    (aptr
+     (i 64)))
+   (fld :count.0
+    (i 64))
+   (fld :lent.0
+    (bool))
+   (fld :release.0
+    (proctype
+     (params
+      (param :`p0.0
+       (rdi)
+       (ptr
+        (void))))
+     (result)
+     (clobber
+      (rax)
+      (rsi)
+      (rdx)
+      (rcx)
+      (r8)
+      (r9)
+      (r10)
+      (r11))))
+   (fld :owner.0
+    (ptr
+     (void)))))
+ (type :Numbers.0.Il34eg8.ariqv3zzs
+  (object
+   (fld :first.0
+    (aptr
+     (u 8)))
+   (fld :count.0
+    (i 64))
+   (fld :lent.0
+    (bool))
+   (fld :release.0
+    (proctype
+     (params
+      (param :`p0.0
+       (rdi)
+       (ptr
+        (void))))
+     (result)
+     (clobber
+      (rax)
+      (rsi)
+      (rdx)
+      (rcx)
+      (r8)
+      (r9)
+      (r10)
+      (r11))))
+   (fld :owner.0
+    (ptr
+     (void)))))
+ (type :Numbers.0.Ipwo682.ariqv3zzs
+  (object
+   (fld :first.0
+    (aptr
+     (u 16)))
+   (fld :count.0
+    (i 64))
+   (fld :lent.0
+    (bool))
+   (fld :release.0
+    (proctype
+     (params
+      (param :`p0.0
+       (rdi)
+       (ptr
+        (void))))
+     (result)
+     (clobber
+      (rax)
+      (rsi)
+      (rdx)
+      (rcx)
+      (r8)
+      (r9)
+      (r10)
+      (r11))))
+   (fld :owner.0
+    (ptr
+     (void)))))
+ (type :Numbers.0.Iyonsx01.ariqv3zzs
+  (object
+   (fld :first.0
+    (aptr
+     (u 32)))
+   (fld :count.0
+    (i 64))
+   (fld :lent.0
+    (bool))
+   (fld :release.0
+    (proctype
+     (params
+      (param :`p0.0
+       (rdi)
+       (ptr
+        (void))))
+     (result)
+     (clobber
+      (rax)
+      (rsi)
+      (rdx)
+      (rcx)
+      (r8)
+      (r9)
+      (r10)
+      (r11))))
+   (fld :owner.0
+    (ptr
+     (void)))))
+ (type :Numbers.0.Ikiqn6s1.ariqv3zzs
+  (object
+   (fld :first.0
+    (aptr
+     (u 64)))
+   (fld :count.0
+    (i 64))
+   (fld :lent.0
+    (bool))
+   (fld :release.0
+    (proctype
+     (params
+      (param :`p0.0
+       (rdi)
+       (ptr
+        (void))))
+     (result)
+     (clobber
+      (rax)
+      (rsi)
+      (rdx)
+      (rcx)
+      (r8)
+      (r9)
+      (r10)
+      (r11))))
+   (fld :owner.0
+    (ptr
+     (void)))))
+ (type :Numbers.0.I7ro4cf1.ariqv3zzs
+  (object
+   (fld :first.0
+    (aptr
+     (bool)))
+   (fld :count.0
+    (i 64))
+   (fld :lent.0
+    (bool))
+   (fld :release.0
+    (proctype
+     (params
+      (param :`p0.0
+       (rdi)
+       (ptr
+        (void))))
+     (result)
+     (clobber
+      (rax)
+      (rsi)
+      (rdx)
+      (rcx)
+      (r8)
+      (r9)
+      (r10)
+      (r11))))
+   (fld :owner.0
+    (ptr
+     (void)))))
+ (type :Numbers.0.Id2xy7l.ariqv3zzs
+  (object
+   (fld :first.0
+    (aptr
+     (f 32)))
+   (fld :count.0
+    (i 64))
+   (fld :lent.0
+    (bool))
+   (fld :release.0
+    (proctype
+     (params
+      (param :`p0.0
+       (rdi)
+       (ptr
+        (void))))
+     (result)
+     (clobber
+      (rax)
+      (rsi)
+      (rdx)
+      (rcx)
+      (r8)
+      (r9)
+      (r10)
+      (r11))))
+   (fld :owner.0
+    (ptr
+     (void)))))
+ (type :Numbers.0.I7tianu1.ariqv3zzs
+  (object
+   (fld :first.0
+    (aptr
+     (f 64)))
+   (fld :count.0
+    (i 64))
+   (fld :lent.0
+    (bool))
+   (fld :release.0
+    (proctype
+     (params
+      (param :`p0.0
+       (rdi)
+       (ptr
+        (void))))
+     (result)
+     (clobber
+      (rax)
+      (rsi)
+      (rdx)
+      (rcx)
+      (r8)
+      (r9)
+      (r10)
+      (r11))))
+   (fld :owner.0
+    (ptr
+     (void)))))
+ (type :`t.0.IArefSX42ufferX2eX4fbjX2e0X2ebufycwoyy1.ariqv3zzs
+  (object
+   (fld :r.00
+    (i -1))
+   (fld :d.00
+    (object
+     (fld :frozen.0
+      (bool))
+     (fld :dtype.0
+      (u 8))
+     (union
+      (object
+       (fld :b.0
+        (object
+         (fld :first.0
+          (aptr
+           (bool)))
+         (fld :count.0
+          (i 64))
+         (fld :lent.0
+          (bool))
+         (fld :release.0
+          (proctype
+           (params
+            (param :`p0.0
+             (rdi)
+             (ptr
+              (void))))
+           (result)
+           (clobber
+            (rax)
+            (rsi)
+            (rdx)
+            (rcx)
+            (r8)
+            (r9)
+            (r10)
+            (r11))))
+         (fld :owner.0
+          (ptr
+           (void))))))
+      (object
+       (fld :i8.0
+        (object
+         (fld :first.0
+          (aptr
+           (i 8)))
+         (fld :count.0
+          (i 64))
+         (fld :lent.0
+          (bool))
+         (fld :release.0
+          (proctype
+           (params
+            (param :`p0.0
+             (rdi)
+             (ptr
+              (void))))
+           (result)
+           (clobber
+            (rax)
+            (rsi)
+            (rdx)
+            (rcx)
+            (r8)
+            (r9)
+            (r10)
+            (r11))))
+         (fld :owner.0
+          (ptr
+           (void))))))
+      (object
+       (fld :i16.0
+        (object
+         (fld :first.0
+          (aptr
+           (i 16)))
+         (fld :count.0
+          (i 64))
+         (fld :lent.0
+          (bool))
+         (fld :release.0
+          (proctype
+           (params
+            (param :`p0.0
+             (rdi)
+             (ptr
+              (void))))
+           (result)
+           (clobber
+            (rax)
+            (rsi)
+            (rdx)
+            (rcx)
+            (r8)
+            (r9)
+            (r10)
+            (r11))))
+         (fld :owner.0
+          (ptr
+           (void))))))
+      (object
+       (fld :i32.0
+        (object
+         (fld :first.0
+          (aptr
+           (i 32)))
+         (fld :count.0
+          (i 64))
+         (fld :lent.0
+          (bool))
+         (fld :release.0
+          (proctype
+           (params
+            (param :`p0.0
+             (rdi)
+             (ptr
+              (void))))
+           (result)
+           (clobber
+            (rax)
+            (rsi)
+            (rdx)
+            (rcx)
+            (r8)
+            (r9)
+            (r10)
+            (r11))))
+         (fld :owner.0
+          (ptr
+           (void))))))
+      (object
+       (fld :i64.0
+        (object
+         (fld :first.0
+          (aptr
+           (i 64)))
+         (fld :count.0
+          (i 64))
+         (fld :lent.0
+          (bool))
+         (fld :release.0
+          (proctype
+           (params
+            (param :`p0.0
+             (rdi)
+             (ptr
+              (void))))
+           (result)
+           (clobber
+            (rax)
+            (rsi)
+            (rdx)
+            (rcx)
+            (r8)
+            (r9)
+            (r10)
+            (r11))))
+         (fld :owner.0
+          (ptr
+           (void))))))
+      (object
+       (fld :u8.0
+        (object
+         (fld :first.0
+          (aptr
+           (u 8)))
+         (fld :count.0
+          (i 64))
+         (fld :lent.0
+          (bool))
+         (fld :release.0
+          (proctype
+           (params
+            (param :`p0.0
+             (rdi)
+             (ptr
+              (void))))
+           (result)
+           (clobber
+            (rax)
+            (rsi)
+            (rdx)
+            (rcx)
+            (r8)
+            (r9)
+            (r10)
+            (r11))))
+         (fld :owner.0
+          (ptr
+           (void))))))
+      (object
+       (fld :u16.0
+        (object
+         (fld :first.0
+          (aptr
+           (u 16)))
+         (fld :count.0
+          (i 64))
+         (fld :lent.0
+          (bool))
+         (fld :release.0
+          (proctype
+           (params
+            (param :`p0.0
+             (rdi)
+             (ptr
+              (void))))
+           (result)
+           (clobber
+            (rax)
+            (rsi)
+            (rdx)
+            (rcx)
+            (r8)
+            (r9)
+            (r10)
+            (r11))))
+         (fld :owner.0
+          (ptr
+           (void))))))
+      (object
+       (fld :u32.0
+        (object
+         (fld :first.0
+          (aptr
+           (u 32)))
+         (fld :count.0
+          (i 64))
+         (fld :lent.0
+          (bool))
+         (fld :release.0
+          (proctype
+           (params
+            (param :`p0.0
+             (rdi)
+             (ptr
+              (void))))
+           (result)
+           (clobber
+            (rax)
+            (rsi)
+            (rdx)
+            (rcx)
+            (r8)
+            (r9)
+            (r10)
+            (r11))))
+         (fld :owner.0
+          (ptr
+           (void))))))
+      (object
+       (fld :u64.0
+        (object
+         (fld :first.0
+          (aptr
+           (u 64)))
+         (fld :count.0
+          (i 64))
+         (fld :lent.0
+          (bool))
+         (fld :release.0
+          (proctype
+           (params
+            (param :`p0.0
+             (rdi)
+             (ptr
+              (void))))
+           (result)
+           (clobber
+            (rax)
+            (rsi)
+            (rdx)
+            (rcx)
+            (r8)
+            (r9)
+            (r10)
+            (r11))))
+         (fld :owner.0
+          (ptr
+           (void))))))
+      (object
+       (fld :f32.0
+        (object
+         (fld :first.0
+          (aptr
+           (f 32)))
+         (fld :count.0
+          (i 64))
+         (fld :lent.0
+          (bool))
+         (fld :release.0
+          (proctype
+           (params
+            (param :`p0.0
+             (rdi)
+             (ptr
+              (void))))
+           (result)
+           (clobber
+            (rax)
+            (rsi)
+            (rdx)
+            (rcx)
+            (r8)
+            (r9)
+            (r10)
+            (r11))))
+         (fld :owner.0
+          (ptr
+           (void))))))
+      (object
+       (fld :f64.0
+        (object
+         (fld :first.0
+          (aptr
+           (f 64)))
+         (fld :count.0
+          (i 64))
+         (fld :lent.0
+          (bool))
+         (fld :release.0
+          (proctype
+           (params
+            (param :`p0.0
+             (rdi)
+             (ptr
+              (void))))
+           (result)
+           (clobber
+            (rax)
+            (rsi)
+            (rdx)
+            (rcx)
+            (r8)
+            (r9)
+            (r10)
+            (r11))))
+         (fld :owner.0
+          (ptr
+           (void))))))
+      (object)))))))(.index
+ (x `t.0.IApointerZSEAcdeclZAfalseZAR18.ariqv3zzs 56)
+ (x Numbers.0.I3p523h.ariqv3zzs 237)
+ (x Numbers.0.Iwwxxzg1.ariqv3zzs 419)
+ (x Numbers.0.Ialug1c1.ariqv3zzs 421)
+ (x Numbers.0.Iupjo531.ariqv3zzs 421)
+ (x Numbers.0.Il34eg8.ariqv3zzs 421)
+ (x Numbers.0.Ipwo682.ariqv3zzs 419)
+ (x Numbers.0.Iyonsx01.ariqv3zzs 420)
+ (x Numbers.0.Ikiqn6s1.ariqv3zzs 421)
+ (x Numbers.0.I7ro4cf1.ariqv3zzs 421)
+ (x Numbers.0.Id2xy7l.ariqv3zzs 421)
+ (x Numbers.0.I7tianu1.ariqv3zzs 420)
+ (x `t.0.IArefSX42ufferX2eX4fbjX2e0X2ebufycwoyy1.ariqv3zzs 421))

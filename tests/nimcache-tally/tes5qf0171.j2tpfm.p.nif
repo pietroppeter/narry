@@ -1,0 +1,628 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,test_systems.nim
+ (comment)
+ (import@,3
+  (infix@A / std~3 assertions@1))
+ (import@,4 narry@7)
+ (import@,5
+  (infix@C / narry~5 defaults@1))
+ (import@,6
+  (infix@F /
+   (prefix~8 \2E\2E/ tools@3)
+   (bracket@1 referee@1 decompositions@A)))
+ (import@,7 answers@7)
+ (when@,9
+  (elif@5
+   (call@7 defined~7 nimony@1)
+   (stmts~3,1
+    (import
+     (infix@A / std~3 syncio@1)))))
+ (proc@,C allFinite@5 . . .
+  (params@E
+   (param@1 c . . RefCase@3 .)
+   (param@D name . . string@6 .))bool@S . .
+  (stmts@2,1
+   (asgn@7 result~7 true@2)
+   (for@4,1
+    (dot@M
+     (call~9 arrayArg~8 c@1 name@4)f@1)
+    (unpackflat
+     (let x . . ..))
+    (stmts~2,1
+     (if
+      (elif@3
+       (infix@6 !=
+        (infix~4 \2D x~2 x@2)0.0@3)
+       (stmts@E
+        (asgn@7 result~7 false@2))))))))
+ (proc@,H answered@5 . . .
+  (params@D
+   (param@1 c . . RefCase@3 .)
+   (param@D backend . . Backend@9 .))
+  (at@Z seq~3 RefArg@1)
+  (pragmas@v
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (asgn@7 result~7
+    (prefix@2 \40
+     (bracket@1)))
+   (if@,1
+    (elif@3
+     (infix@B ==
+      (dot~A c~1 function@1)"solve"@3)
+     (stmts~1,1
+      (cmd@6
+       (dot result~6 add@1)
+       (call@9 part~4 "out"@1
+        (call@D toRef~5
+         (call@7 values~6
+          (call@6 solve~5
+           (call@6 given~5 c@1 "x1"@4 backend@A)
+           (call@V given~5 c@1 "x2"@4 backend@A))))))
+      (ret@,1 .))))
+   (let@4,4 x . . .
+    (call@9 given~5 c@1 "x"@4 backend@9))
+   (if@,5
+    (elif@3
+     (infix@B ==
+      (dot~A c~1 function@1)"inv"@3)
+     (stmts@L
+      (cmd@6
+       (dot result~6 add@1)
+       (call@9 part~4 "out"@1
+        (call@D toRef~5
+         (call@7 values~6
+          (call@4 inv~3 x@1)))))))
+    (elif@5,1
+     (infix@B ==
+      (dot~A c~1 function@1)"det"@3)
+     (stmts@L
+      (cmd@6
+       (dot result~6 add@1)
+       (call@9 part~4 "out"@1
+        (call@D toRef~5
+         (call@7 values~6
+          (call@4 det~3 x@1)))))))
+    (elif@5,2
+     (infix@B ==
+      (dot~A c~1 function@1)"slogdet"@3)
+     (stmts~3,1
+      (let@4 d . . .
+       (call@B slogdet~7 x@1))
+      (cmd@6,1
+       (dot result~6 add@1)
+       (call@9 part~4 "sign"@1
+        (call@E toRef~5
+         (call@7 values~6
+          (dot@2 d~1 sign@1)))))
+      (cmd@6,2
+       (dot result~6 add@1)
+       (call@9 part~4 "logabsdet"@1
+        (call@J toRef~5
+         (call@7 values~6
+          (dot@2 d~1 logabsdet@1)))))))
+    (else@,6
+     (stmts@6
+      (cmd@6
+       (dot result~6 add@1)
+       (call@9 part~4 "L"@1
+        (call@B toRef~5
+         (call@7 values~6
+          (call@9 cholesky~8 x@1
+           (vv@A upper~6
+            (dot@H
+             (call~C arg~3 c@1 "upper"@4)boolValue@1))))))))))))
+ (proc@,V judged@5 . . .
+  (params@B
+   (param@1 c . . RefCase@3 .)
+   (param@D backend . . Backend@9 .))Finding@W
+  (pragmas@p
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (var@4 got . .
+    (at@8 seq~3 RefArg@1)
+    (prefix@J \40
+     (bracket@1)))
+   (when@,1
+    (elif@5
+     (call@7 defined~7 narryStop@1)
+     (stmts~3,2
+      (if
+       (elif@3
+        (infix@U or
+         (infix~6 !=
+          (call~E answerText~A c@1 "raises"@4)""@3)
+         (prefix@3 not
+          (call@D allFinite~9 c@1
+           (expr
+            (stmts@4)
+            (if@1
+             (elif@3
+              (infix@B ==
+               (dot~A c~1 function@1)"solve"@3)"x1"@N)
+             (else@V "x"@6))))))
+        (stmts@1X
+         (ret
+          (call@C judge~5 c@1
+           (prefix@4 \40
+            (bracket@1
+             (call@8 refused~7)))))))))))
+   (try@,4
+    (stmts@2,1
+     (asgn@4 got~4
+      (call@A answered~8 c@1 backend@4)))
+    (except@,2 ArrayError@7
+     (stmts@2,1
+      (asgn@4 got~4
+       (prefix@2 \40
+        (bracket@1
+         (call@8 refused~7)))))))
+   (asgn@7,8 result~7
+    (call@7 judge~5 c@1 got@4))))
+ (proc@,g testHardTables@5 . . .
+  (params@J
+   (param@1 backend . . Backend@9 .))int@K . .
+  (stmts@2,1
+   (asgn@7 result~7 0@2)
+   (for@4,1
+    (call@Q decompositionCases~I)
+    (unpackflat
+     (let text . . ..))
+    (stmts~2,1
+     (let@4 file . . .
+      (call@L parseReference~E text@1))
+     (let@4,1 f . . .
+      (dot@8 file~4 function@1))
+     (if@,2
+      (elif@3
+       (infix@x or
+        (infix~I or
+         (infix~E or
+          (infix~E or
+           (infix~B == f~2 "solve"@3)
+           (infix@5 == f~2 "inv"@3))
+          (infix@5 == f~2 "det"@3))
+         (infix@5 == f~2 "slogdet"@3))
+        (infix@5 == f~2 "cholesky"@3))
+       (stmts~1,1
+        (for@4
+         (dot@9 file~4 cases@1)
+         (unpackflat
+          (let c . . ..))
+         (stmts~2,1
+          (if
+           (elif@3
+            (prefix not
+             (call@A heldBy~6 c@1 backend@4))
+            (stmts@O
+             (continue .))))
+          (var@4,1 found . . .
+           (oconstr@F Finding~7
+            (kv@3 ok~2 false@2)
+            (kv@G back~4 0.0@2)
+            (kv@T square~6 0.0@2)
+            (kv@g values~6 0.0@2)
+            (kv@v problems~8
+             (prefix@2 \40
+              (bracket@1)))))
+          (try@,2
+           (stmts@2,1
+            (asgn@6 found~6
+             (call@8 judged~6 c@1 backend@4)))
+           (except@,2 ArrayError@7
+            (stmts@2,1
+             (cmd assert false@7))))
+          (if@,6
+           (elif@3
+            (prefix not
+             (dot@9 found~5 ok@1))
+            (stmts@E
+             (cmd echo
+              (infix@f &
+               (infix~7 &
+                (infix~A &
+                 (infix~6 &
+                  (infix~4 & "ERROR "~9 f@2)" "@2)
+                 (dot@3 c~1 label@1))"\3A "@2)
+               (at@G
+                (dot~9 found~5 problems@1)0@1))))))
+          (cmd@,7 assert
+           (dot@C found~5 ok@1))
+          (cmd@,8 assert
+           (infix@Z and
+            (infix~H <
+             (dot~6 found~5 back@1)
+             (infix@A / allowed~8 10.0@2))
+            (infix@H <
+             (dot~8 found~5 values@1)
+             (infix@A / allowed~8 10.0@2))))
+          (asgn@7,9 result~7
+           (infix@9 \2B result~7 1@2)))))))))))
+ (proc@,y number@5 . . .
+  (params@B
+   (param@1 x . . Array@3 .))float@C
+  (pragmas@T
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@s
+   (at@B
+    (dot~2
+     (call~3 values~6 x@1)f@1)0@1)))
+ (proc@,10 biggest@5 . . .
+  (params@C
+   (param@1 x . . Array@3 .))float@C
+  (pragmas@U
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@t
+   (call@6 number~6
+    (call@4 max~3
+     (call@4 abs~3 x@1)))))
+ (proc@,12 testLarge@5 . . .
+  (params@E
+   (param@1 backend . . Backend@9 .)
+   (param@J n . . int@3 .)
+   (param@R dtype . . DType@7 .)).
+  (pragmas@t
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (comment)
+   (let@4,1 r . . .
+    (call@F randomState~B
+     (infix@3 \2B 7~2 n@2)))
+   (var@4,2 a . . .
+    (call@A astype~6
+     (call@A
+      (dot~8 r~1 uniform@1)-1.0@1 1.0@7
+      (bracket@C n@1 n@4)
+      (vv@S backend~8 backend@2))dtype@o))
+   (var@4,3 b . . .
+    (call@A astype~6
+     (call@A
+      (dot~8 r~1 uniform@1)-1.0@1 1.0@7
+      (bracket@C n@1 37@4)
+      (vv@T backend~8 backend@2))dtype@p))
+   (if@,4
+    (elif@3
+     (call@9 isComplex~9 dtype@1)
+     (stmts~1,1
+      (asgn@2 a~2
+       (infix@4 \2B a~2
+        (infix@13 *
+         (call~v astype~6
+          (call@A
+           (dot~8 r~1 uniform@1)-1.0@1 1.0@7
+           (bracket@C n@1 n@4)
+           (vv@S backend~8 backend@2))dtype@o)
+         (dot@2
+          (suf "1" "R")\27j))))
+      (asgn@2,1 b~2
+       (infix@4 \2D b~2
+        (infix@14 *
+         (call~w astype~6
+          (call@A
+           (dot~8 r~1 uniform@1)-1.0@1 1.0@7
+           (bracket@C n@1 37@4)
+           (vv@T backend~8 backend@2))dtype@p)
+         (dot@2
+          (suf "1" "R")\27j)))))))
+   (let@4,7 rough . . .
+    (if@8
+     (elif@3
+      (infix@6 == dtype~6 dtFloat32@3)
+      (stmts@K 1000000.0))
+     (else@T
+      (stmts@6 1.0))))
+   (let@4,8 small . . .
+    (infix@G * 1E-10~8 rough@2))
+   (let@4,9 x . . .
+    (call@9 solve~5 a@1 b@4))
+   (cmd@,A assert
+    (infix@P and
+     (infix~9 ==
+      (call~4 dtype~5 x@1)dtype@3)
+     (infix@P <
+      (call~E biggest~7
+       (infix@9 \2D
+        (infix~6 ∙ a~2 x@4)b@2))small@2)))
+   (let@4,B column . . .
+    (call@E solve~5 a@1
+     (call@8 take~4 b@1
+      (call@B asarray~7 5@1
+       (vv@C backend~8 backend@2))
+      (vv@e axis~5 1@2))))
+   (cmd@,C assert
+    (infix@1K and
+     (infix~8 <
+      (call~y biggest~7
+       (infix@8 \2D column~7
+        (call@6 take~4 x@1
+         (call@B asarray~7 5@1
+          (vv@C backend~8 backend@2))
+         (vv@e axis~5 1@2))))small@2)
+     (infix@H ==
+      (call~9 ndim~4 column@1)1@3)))
+   (let@4,D back . . .
+    (call@A inv~3 a@1))
+   (cmd@,E assert
+    (infix@18 <
+     (call~u biggest~7
+      (infix@C \2D
+       (infix~6 ∙ back~5 a@4)
+       (call@5 eye~3 n@1
+        (vv@A dtype~6 dtype@2)
+        (vv@R backend~8 backend@2))))small@2))
+   (cmd@,F assert
+    (infix@1U <
+     (call~1G biggest~7
+      (infix@Y \2D
+       (infix~E ∙
+        (call~8 matrixPower~B a@1 -2@4)
+        (par@4
+         (infix@3 ∙ a~2 a@4)))
+       (call@5 eye~3 n@1
+        (vv@A dtype~6 dtype@2)
+        (vv@R backend~8 backend@2))))
+     (infix@9 * 0.000001~7 rough@2)))
+   (let@4,H d . . .
+    (call@B slogdet~7 a@1))
+   (cmd@,I assert
+    (infix@w <
+     (call~m abs~3
+      (call@7 number~6
+       (infix@D \2B
+        (dot~B d~1 logabsdet@1)
+        (dot@F
+         (call~6 slogdet~7 back@1)logabsdet@1))))
+     (infix@9 * 1E-9~7 rough@2)))
+   (cmd@,J assert
+    (infix@o <
+     (call~a biggest~7
+      (infix@T \2D
+       (infix~L *
+        (dot~6 d~1 sign@1)
+        (dot@F
+         (call~6 slogdet~7 back@1)sign@1))1.0@2))
+     (infix@9 * 1E-9~7 rough@2)))
+   (let@4,L square . . .
+    (infix@Q \2B
+     (infix~F ∙ a~2
+      (call@8 conj~4
+       (dot@2 a~1 mT@1)))
+     (call@5 eye~3 n@1
+      (vv@A dtype~6 dtype@2)
+      (vv@R backend~8 backend@2))))
+   (let@4,M l . . .
+    (call@C cholesky~8 square@1))
+   (cmd@,N assert
+    (infix@x and
+     (infix~H <
+      (call~S biggest~7
+       (infix@I \2D
+        (infix~F ∙ l~2
+         (call@8 conj~4
+          (dot@2 l~1 mT@1)))square@2))
+      (infix@9 * 1E-9~7 rough@2))
+     (infix@S ==
+      (call~H biggest~7
+       (call@5 triu~4 l@1
+        (vv@6 k~2 1@2)))0.0@3)))
+   (cmd@,O assert
+    (infix@y ==
+     (call~k biggest~7
+      (infix@W \2D
+       (call~N cholesky~8 square@1
+        (vv@F upper~6 true@2))
+       (call@6 conj~4
+        (dot@2 l~1 mT@1))))0.0@3))
+   (cmd@,P assert
+    (infix@1K <
+     (call~1A abs~3
+      (call@7 number~6
+       (infix@R \2D
+        (dot~B
+         (call~8 slogdet~7 square@1)logabsdet@1)
+        (infix@6 * 2.0~4
+         (call@5 sum~3
+          (call@4 log~3
+           (call@5 real~4
+            (call@9 diagonal~8 l@1))))))))
+     (infix@9 * 1E-9~7 rough@2)))))
+ (proc@,1U testRules@5 . . .
+  (params@E
+   (param@1 backend . . Backend@9 .)).
+  (pragmas@X
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (let@4 row . . .
+    (call@D asarray~7
+     (bracket@1 1.0@1 2.0@6)
+     (vv@L backend~8 backend@2)))
+   (let@4,1 wide . . .
+    (call@E asarray~7
+     (bracket@1
+      (bracket@1 1.0@1 2.0@6 3.0@B)
+      (bracket@I 4.0@1 5.0@6 6.0@B))
+     (vv@j backend~8 backend@2)))
+   (let@4,2 table . . .
+    (call@F asarray~7
+     (bracket@1
+      (bracket@1 2.0@1 1.0@6)
+      (bracket@D 1.0@1 3.0@6))
+     (vv@Z backend~8 backend@2)))
+   (cmd@,3 assert
+    (infix@20 and
+     (infix~O and
+      (infix~L and
+       (infix~L and
+        (infix~R and
+         (call~J fails~5
+          (call@6 solve~5 wide@1 row@7))
+         (call@9 fails~5
+          (call@6 solve~5 row@1 row@6)))
+        (call@9 fails~5
+         (call@4 inv~3 wide@1)))
+       (call@9 fails~5
+        (call@4 det~3 wide@1)))
+      (call@9 fails~5
+       (call@8 slogdet~7 row@1)))
+     (call@9 fails~5
+      (call@9 cholesky~8 wide@1))))
+   (cmd@,4 assert
+    (infix@1A and
+     (call~y fails~5
+      (call@6 solve~5 table@1
+       (call@F asarray~7
+        (bracket@1 1.0@1 2.0@6 3.0@B)
+        (vv@Q backend~8 backend@2))))
+     (call@9 fails~5
+      (call@6 solve~5 table@1
+       (call@F asarray~7 1.0@1
+        (vv@E backend~8 backend@2))))))
+   (cmd@,5 assert
+    (call@C fails~5
+     (call@6 solve~5 table@1
+      (call@F reshape~7 row@1
+       (bracket@6 1@1 2@4)))))
+   (cmd@,6 assert
+    (infix@p and
+     (call~d fails~5
+      (call@4 inv~3
+       (call@5 ones~4
+        (bracket@1 3@1 3@4)
+        (vv@H backend~8 backend@2))))
+     (call@9 fails~5
+      (call@C matrixPower~B
+       (call@5 ones~4
+        (bracket@1 2@1 2@4)
+        (vv@H backend~8 backend@2))-1@Y))))
+   (cmd@,7 assert
+    (call@C fails~5
+     (call@9 cholesky~8
+      (infix@7 \2D table~6 5.0@2))))
+   (let@4,9 whole . . .
+    (call@F asarray~7
+     (bracket@1
+      (bracket@1 2@1 1@4)
+      (bracket@9 1@1 1@4))
+     (vv@R backend~8 backend@2)))
+   (let@4,A float . . .
+    (call@E fitted~6 dtFloat64@1 backend@C))
+   (cmd@,B assert
+    (infix@13 and
+     (infix~V and
+      (infix~9 ==
+       (call~D dtype~5
+        (call@4 inv~3 whole@1))float@3)
+      (infix@M ==
+       (call~D dtype~5
+        (call@4 det~3 whole@1))float@3))
+     (infix@R ==
+      (call~I dtype~5
+       (call@9 cholesky~8 whole@1))float@3)))
+   (cmd@,C assert
+    (infix@11 ==
+     (call~p dtype~5
+      (call@6 solve~5 whole@1
+       (call@F asarray~7
+        (bracket@1 1@1 2@4)
+        (vv@H backend~8 backend@2))))float@3))
+   (let@4,D single . . .
+    (call@F astype~6 table@1 dtFloat32@8))
+   (cmd@,E assert
+    (infix@13 and
+     (infix~D ==
+      (call~e dtype~5
+       (call@6 solve~5 single@1
+        (call@F astype~6 row@1 dtFloat32@6)))dtFloat32@3)
+     (infix@U ==
+      (call~L dtype~5
+       (call@6 solve~5 single@1 row@9))float@3)))
+   (if@,F
+    (elif@3
+     (call@4 held~4 dtComplex64@1 backend@E)
+     (stmts@S
+      (cmd assert
+       (infix@y ==
+        (call~m dtype~5
+         (dot@a
+          (call~S slogdet~7
+           (call@7 astype~6 table@1 dtComplex64@8))logabsdet@1))dtFloat32@3)))))
+   (cmd@,G assert
+    (infix@1I and
+     (infix~Z and
+      (infix~B ==
+       (call~K backend~7
+        (call@6 solve~5 table@1 row@8))backend@3)
+      (infix@O ==
+       (call~D backend~7
+        (call@4 det~3 table@1))backend@3))
+     (infix@T ==
+      (call~I backend~7
+       (call@9 cholesky~8 table@1))backend@3)))
+   (let@4,I half . . .
+    (call@E asarray~7
+     (bracket@1
+      (bracket@1 4.0@1 99.0@6)
+      (bracket@E 2.0@1 5.0@6))
+     (vv@a backend~8 backend@2)))
+   (cmd@,J assert
+    (infix@1O ==
+     (call~1A biggest~7
+      (infix@G \2D
+       (call~7 cholesky~8 half@1)
+       (call@9 asarray~7
+        (bracket@1
+         (bracket@1 2.0@1 0.0@6)
+         (bracket@D 1.0@1 2.0@6))
+        (vv@Z backend~8 backend@2))))0.0@3))
+   (cmd@,K assert
+    (infix@1e ==
+     (call~1Q biggest~7
+      (infix@W \2D
+       (call~N cholesky~8
+        (dot@5 half~4 T@1)
+        (vv@F upper~6 true@2))
+       (call@9 asarray~7
+        (bracket@1
+         (bracket@1 2.0@1 1.0@6)
+         (bracket@D 0.0@1 2.0@6))
+        (vv@Z backend~8 backend@2))))0.0@3))))
+ (for@4,1r Backend@B
+  (unpackflat
+   (let backend . . ..))
+  (stmts~2,1
+   (let@4 n . . .
+    (call@I testHardTables~E backend@1))
+   (cmd@,1 assert
+    (infix@G or
+     (infix~7 == n~2 156@3)
+     (par@3
+      (infix@7 and
+       (infix~4 > n~2 5@2)
+       (prefix@4 not
+        (call@8 held~4 dtFloat64@1 backend@C))))))
+   (try@,2
+    (stmts@2,1
+     (for@4
+      (bracket@8 16@1 17@5 33@9 75@D)
+      (unpackflat
+       (let side . . ..))
+      (stmts~2,1
+       (call@9 testLarge~9 backend@1 side@A dtFloat32@G)
+       (if@,1
+        (elif@3
+         (prefix not
+          (call@8 held~4 dtFloat64@1 backend@C))
+         (stmts@U
+          (continue .))))
+       (call@9,2 testLarge~9 backend@1 side@A dtFloat64@G)
+       (call@9,3 testLarge~9 backend@1 side@A dtComplex128@G)))
+     (call@9,5 testRules~9 backend@1))
+    (except@,7
+     (infix@I as ArrayError~B e@3)
+     (stmts@2,1
+      (cmd echo
+       (infix@E & "ERROR "~9
+        (dot@3 e~1 msg@1)))
+      (cmd@,1 assert false@7)))))))

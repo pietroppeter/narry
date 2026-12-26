@@ -1,0 +1,189 @@
+(.nif27)
+(.indexat 6024             )
+(stmts@,1,/root/.local/nimony/src/nifler2/parserrt.nim
+ (type@C,q :IndClass.0.~A .~A
+  (enum@2
+   (u 8)
+   (efld~A,1 :icNoInd.0. 0)
+   (efld~A,2 :icLt.0. 1)
+   (efld~A,3 :icEq.0. 2)
+   (efld~A,4 :icGt.0. 3)))
+ (type@F,w :PrimaryMode.0.~D .~D
+  (enum@2
+   (u 8)
+   (efld~D,1 :pmNormal.0. 0)
+   (efld~3,1 :pmTypeDesc.0. 1)
+   (efld@9,1 :pmTypeDef.0. 2)
+   (efld@K,1 :pmTrySimple.0. 3)))
+ (type@B,z :OptSigs.0.~9 .~9
+  (object@2 .
+   (fld@1,C :posMarkers.0~A .~A
+    (i@3 64))
+   (fld~6,D :kvs.0~3 .~3
+    (i@3 64))))
+ (type@8,1F :Mark.0.~6 .~6
+  (object@2 .
+   (fld~2,1 :prev.0~4 .~4
+    (ptr@A,o,/root/.local/nimony/src/nifler2/linkedtok.nim LinkedToken.0.linkjwbig@4))
+   (fld~2,3 :info.0~4 .~4 NifLineInfo.0.nif0bno621@3)
+   (fld~2,4 :sigs.0~4 .~4 OptSigs.0.@3)))
+ (type@A,1L :Parser.0.~8 .~8
+  (object@2 .
+   (fld~5,1 :lex.0~3 .~3 Lexer.0.nimxahen91@3)
+   (fld~5,2 :tok.0~3 .~3 Token.0.nimxahen91@3)
+   (fld~3,3 :arena.0~5 .~5 Arena.0.linkjwbig@3)
+   (fld~3,4 :first.0~5 .~5
+    (ptr@A,o,/root/.local/nimony/src/nifler2/linkedtok.nim LinkedToken.0.linkjwbig@4))
+   (fld@4,4 :last.0~4 .~4
+    (ptr@A,o,/root/.local/nimony/src/nifler2/linkedtok.nim LinkedToken.0.linkjwbig@4))
+   (fld~8,5 :file.0 .
+    (u@L,g,/root/.local/nimony/src/lib/lineinfos.nim 32))
+   (fld~1,6 :currInd.0~7 .~7
+    (i@3 32))
+   (fld~8,7 :indStack.0 . seq.0.Ift2sne.bifclrc6u1@D)
+   (fld@,8 :inPragma.0~8 .~8
+    (i@3 64))
+   (fld@,9 :prevKind.0~8 .~8 TokKind.0.nimxahen91@3)
+   (fld@4,A :filterFailed.0~C .~C
+    (bool@3))
+   (fld~8,B :prevEndLine.0 .
+    (i@P 64))
+   (fld@5,B :prevEndCol.0 .
+    (i@C 64))
+   (fld@6,C :inSemiStmtList.0~E .~E
+    (i@3 64))
+   (fld~4,D :sigs.0~4 .~4 OptSigs.0.@3)
+   (fld~8,E :sections.0 . seq.0.Iw27jdf.@D)
+   (fld~8,F :infos.0 . seq.0.I7lry08.nif3d7mll1@A)
+   (fld~8,G :wrapFields.0 . seq.0.Iflf8jf1.cpuy20tdr1@F)
+   (fld~4,H :pool.0~4 .~4
+    (ptr@A,5q,/root/.local/nimony/src/lib/nifcore.nim `t.0.IArefSX50oolX2eX4fbjX2e0X2enif0bno621.bifclrc6u1))
+   (fld~4,I :tags.0~4 .~4
+    (ptr@D,62,/root/.local/nimony/src/lib/nifcore.nim `t.0.IArefSX54agX50oolX2eX4fbjX2e0X2enif0bno621.bifclrc6u1))
+   (fld~2,J :failed.0~6 .~6
+    (bool@3))
+   (fld~1,K :errLine.0~7 .~7
+    (i@C 64))
+   (fld@8,K :errCol.0~6 .~6
+    (i@3 64))
+   (fld~2,L :errMsg.0~6 .~6 string.0.sysvq0asl@3)))
+ (type@H,1S :seq.0.Ift2sne.bifclrc6u1 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (i@I,1T,/root/.local/nimony/src/nifler2/parserrt.nim 32)))))
+ (type@H,1Z :seq.0.Iw27jdf. .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 NiflerKind.0.nif9mf2fj1@I,1a,/root/.local/nimony/src/nifler2/parserrt.nim))))
+ (type@E,1a :seq.0.I7lry08.nif3d7mll1 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 NifLineInfo.0.nif0bno621@F,1b,/root/.local/nimony/src/nifler2/parserrt.nim))))
+ (type@J,1b :seq.0.Iflf8jf1.cpuy20tdr1 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (bool@K,1c,/root/.local/nimony/src/nifler2/parserrt.nim)))))
+ (type@T,AJ :seq.0.I0i8yi21. .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (ptr@A,o,/root/.local/nimony/src/nifler2/linkedtok.nim LinkedToken.0.linkjwbig@4)))))
+ (type@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim :openArray.0.Ig73pnk.alg6wab0a .
+  (object@5,~T .
+   (fld~N,1 :a.0 .
+    (aptr@3 string.0.sysvq0asl@H,1h,/root/.local/nimony/src/nifler2/nimlexer.nim))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@U,9r,/root/.local/nimony/lib/std/system.nim :HSlice.0.Itr7u5h1. .
+  (object~C,~5 .
+   (fld~D,1 :a.0~1 .~1 TokKind.0.nimxahen91@B,1N,/root/.local/nimony/src/nifler2/nimlexer.nim)
+   (fld~D,2 :b.0~1 .~1 TokKind.0.nimxahen91@B,1N,/root/.local/nimony/src/nifler2/nimlexer.nim)))
+ (type@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim :openArray.0.Il9m3au1. .
+  (object@5,~T .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (ptr@A,o,/root/.local/nimony/src/nifler2/linkedtok.nim LinkedToken.0.linkjwbig@4)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@b,2N,/root/.local/nimony/src/lib/bitabs.nim :BiTable.0.Ieutpr21.bifclrc6u1 .
+  (object~H,~23 .
+   (fld~G,2 :vals.0 . seq.0.Ixdx2fh1.alg6wab0a@9)
+   (fld~G,3 :keys.0 . seq.0.If70loa.bifclrc6u1@9)))
+ (type@D,M,/root/.local/nimony/src/lib/bitabs.nim :seq.0.Ixdx2fh1.alg6wab0a .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 string.0.sysvq0asl@W,5y,/root/.local/nimony/src/lib/nifcore.nim))))
+ (type@D,N,/root/.local/nimony/src/lib/bitabs.nim :seq.0.If70loa.bifclrc6u1 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (u@L,g,/root/.local/nimony/src/lib/lineinfos.nim 32)))))
+ (type@b,2N,/root/.local/nimony/src/lib/bitabs.nim :BiTable.0.I7k2a211.bifclrc6u1 .
+  (object~H,~23 .
+   (fld~G,2 :vals.0 . seq.0.Ixdx2fh1.alg6wab0a@9)
+   (fld~G,3 :keys.0 . seq.0.Ifpndlw1.bifclrc6u1@9)))
+ (type@D,N,/root/.local/nimony/src/lib/bitabs.nim :seq.0.Ifpndlw1.bifclrc6u1 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (u@K,1a,/root/.local/nimony/src/lib/nifcore.nim 32)))))
+ (type@I,2N :`t.0.IAarrayAuS8ZS15.nim09iemr .
+  (array
+   (u 8)15))
+ (type@A,5q,/root/.local/nimony/src/lib/nifcore.nim :`t.0.IArefSX50oolX2eX4fbjX2e0X2enif0bno621.bifclrc6u1 .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . Pool.Obj.0.nif0bno621@4)))
+ (type@D,62,/root/.local/nimony/src/lib/nifcore.nim :`t.0.IArefSX54agX50oolX2eX4fbjX2e0X2enif0bno621.bifclrc6u1 .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . TagPool.Obj.0.nif0bno621@4))))(.index@,1,/root/.local/nimony/src/nifler2/parserrt.nim
+ (h IndClass.0. 92)
+ (x@E,q icNoInd.0. 49)
+ (x@E,q icLt.0. 28)
+ (x@E,q icEq.0. 25)
+ (x@E,q icGt.0. 25)
+ (h PrimaryMode.0. 27)
+ (x@H,w pmNormal.0. 52)
+ (x@H,w pmTypeDesc.0. 29)
+ (x@H,w pmTypeDef.0. 31)
+ (x@H,w pmTrySimple.0. 30)
+ (h OptSigs.0. 34)
+ (h Mark.0. 130)
+ (h Parser.0. 250)
+ (h seq.0.Ift2sne.bifclrc6u1 1516)
+ (h seq.0.Iw27jdf. 238)
+ (h seq.0.I7lry08.nif3d7mll1 240)
+ (h seq.0.Iflf8jf1.cpuy20tdr1 251)
+ (h seq.0.I0i8yi21. 239)
+ (h openArray.0.Ig73pnk.alg6wab0a 254)
+ (h HSlice.0.Itr7u5h1. 250)
+ (h openArray.0.Il9m3au1. 282)
+ (h BiTable.0.Ieutpr21.bifclrc6u1 260)
+ (h seq.0.Ixdx2fh1.alg6wab0a 204)
+ (h seq.0.If70loa.bifclrc6u1 278)
+ (h BiTable.0.I7k2a211.bifclrc6u1 272)
+ (h seq.0.Ifpndlw1.bifclrc6u1 205)
+ (h `t.0.IAarrayAuS8ZS15.nim09iemr 272)
+ (h `t.0.IArefSX50oolX2eX4fbjX2e0X2enif0bno621.bifclrc6u1 68)
+ (h `t.0.IArefSX54agX50oolX2eX4fbjX2e0X2enif0bno621.bifclrc6u1 192))

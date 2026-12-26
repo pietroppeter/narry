@@ -1,0 +1,8 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-deps")
+(stmts
+ (import narry)
+ (import
+  (prefix \2E\2E/ floats))
+ (import search))

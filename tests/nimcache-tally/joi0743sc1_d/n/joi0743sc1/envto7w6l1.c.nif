@@ -1,0 +1,37 @@
+(.nif27)
+(.indexat 824              )
+(stmts@,1,/root/.local/nimony/lib/std/envvars.nim
+ (type@H,l :cstringArray.0.~D .~D
+  (aptr@2
+   (aptr@J
+    (c 8))))
+ (tvar@G,1H :environment.0.~C .~C seq.0.Ixdx2fh1.alg6wab0a@I .)
+ (type@Y,1H :seq.0.Ixdx2fh1.alg6wab0a .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 string.0.sysvq0asl@Z,1I,/root/.local/nimony/lib/std/envvars.nim))))
+ (gvar :`iniGuard.0. .
+  (bool).)
+ (proc :`ini.0.
+  (params).
+  (pragmas
+   (noinline)
+   (smry writeGlobal readGlobal callsUnknown))
+  (stmts
+   (if
+    (elif `iniGuard.0.
+     (stmts
+      (ret .))))
+   (asgn `iniGuard.0.
+    (true))
+   (call `ini.0.sysvq0asl)
+   (call `ini.0.syn1lfpjv)
+   (call@4,1H =wasMoved.1.I5vdnla.alg6wab0a
+    (haddr environment.0.)))))(.index@,1,/root/.local/nimony/lib/std/envvars.nim
+ (h cstringArray.0. 87)
+ (h environment.0. 68)
+ (h seq.0.Ixdx2fh1.alg6wab0a 64)
+ (h `iniGuard.0. 240)
+ (x `ini.0. 34))

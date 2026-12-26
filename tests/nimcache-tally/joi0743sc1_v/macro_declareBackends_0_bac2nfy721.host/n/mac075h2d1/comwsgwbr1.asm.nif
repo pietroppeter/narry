@@ -1,0 +1,17 @@
+(.nif27)
+(.indexat 205              )
+(stmts
+ (arch x64)
+ (type :FileMode.0.
+  (u 8))
+ (type :FileSeekPos.0.
+  (u 8))
+ (type :FilePermission.0.
+  (u 8))
+ (type :`t.0.IAarrayAiS32ZS9.
+  (array
+   (i 32)9)))(.index
+ (x FileMode.0. 56)
+ (x FileSeekPos.0. 29)
+ (x FilePermission.0. 32)
+ (x `t.0.IAarrayAiS32ZS9. 35))

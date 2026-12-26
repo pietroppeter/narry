@@ -1,0 +1,27 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/compat/canfail.nim
+ (comment)
+ (when@,8
+  (elif@5
+   (infix@G and
+    (call~9 defined~7 nimony@1)
+    (prefix@4 not
+     (call@B defined~7 narryStop@1)))
+   (stmts~3,1
+    (pragmas
+     (kv@8 pragma~6 canFail@2)
+     (kv@P raises~6 ArrayError@2))))
+  (else@,2
+   (stmts@2,1
+    (pragmas
+     (kv@8 pragma~6 canFail@2))
+    (when@,3
+     (elif@5
+      (prefix not
+       (call@B defined~7 nimony@1))
+      (stmts~3,1
+       (pragmas
+        (kv@N
+         (at~E warning~7 UnusedImport@1)off@2)))))))))

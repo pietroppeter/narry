@@ -1,0 +1,726 @@
+(.nif27)
+(.indexat 25666            )
+(stmts@,1,../src/narry/compat/plugins/update.nim
+ (import
+  (kv sysvq0asl "../../../../../root/.local/nimony/lib/std/system.nim")
+  (kv plup2lbwx1 "../../../../../root/.local/nimony/src/nimony/lib/plugins.nim")
+  (kv nifvd923d1 "../../../../../root/.local/nimony/src/lib/nifroles.nim")
+  (kv nimk8k3il1 "../../../../../root/.local/nimony/src/models/nimony_tags.nim")
+  (kv nif0bno621 "../../../../../root/.local/nimony/src/lib/nifcore.nim")
+  (kv linxafkvx1 "../../../../../root/.local/nimony/src/lib/lineinfos.nim")
+  (kv has9tn57v "../../../../../root/.local/nimony/lib/std/hashes.nim")
+  (kv bitekkhcx1 "../../../../../root/.local/nimony/src/lib/bitabs.nim")
+  (kv nifx0fxmu "../../../../../root/.local/nimony/src/nimony/nif_annotations.nim"))
+ (const@6,q,../src/narry/compat/plugins/leftside.nim :refusal.0. . . string.0.sysvq0asl@R,~l "the left side of a write has statements before the brackets\3A put them on a line of their own"@A)
+ (stmts@,1,../src/narry/compat/plugins/leftside.nim
+  (proc@,4 :isNamed.0.@5 . . .
+   (params@C
+    (param@1 :n.0 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim .)
+    (param@F :name.0 . . string.0.sysvq0asl@6 .))
+   (bool@U).@U .
+   (stmts@2,1
+    (result :result.0 . .
+     (bool@S,~1).@S,~1)
+    (let@5,1 :`x.0 .
+     (pragmas
+      (inline))NifKind.0.nif0bno621@D,Eo,/root/.local/nimony/src/lib/nifcore.nim
+     (call kind.1.nif0bno621 n.0~2))
+    (ite@,1
+     (eq@A NifKind.0.nif0bno621@D,Eo,/root/.local/nimony/src/lib/nifcore.nim `x.0~5 Symbol.0.nif0bno621@3)
+     (scope@2,1
+      (let@4 :s.0 . . string.0.sysvq0asl@P,~3
+       (call@6 symText.0.plup2lbwx1 n.0~2))
+      (var@Q,1 :`x.1 . .
+       (bool).)
+      (let@M,1 :`x.2 .
+       (pragmas
+        (inline))
+       (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+       (call len.4.sysvq0asl name.0~5))
+      (let@B,1 :`x.3 .
+       (pragmas
+        (inline))
+       (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+       (call len.4.sysvq0asl s.0~2))
+      (ite@Q,1
+       (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+        (i@C,~d 64)`x.2@Q,9,../src/narry/compat/plugins/leftside.nim `x.3@F,9,../src/narry/compat/plugins/leftside.nim)
+       (scope
+        (let@B :`x.4 .
+         (pragmas
+          (inline))
+         (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+         (call len.4.sysvq0asl name.0~5))
+        (let@4 :`x.5 .
+         (pragmas
+          (inline))
+         (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+         (call \5B\5D`body.10.sysvq0asl s.0 `x.4@7))
+        (asgn@G `x.1
+         (eq
+          (c@H,C,/root/.local/nimony/lib/std/system/comparisons.nim 8)`x.5~C '.'@3)))
+       (scope
+        (asgn `x.1
+         (false))))
+      (asgn@7,1 result.0 `x.1@J)
+      (var@4,2 :k.0 . .
+       (i 64)0@4)
+      (loop@,3
+       (scope
+        (ite@6
+         (not result.0)
+         (scope
+          (jmp `L.7)).)
+        (scope@J
+         (let@7 :`x.8 .
+          (pragmas
+           (inline))
+          (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+          (call len.4.sysvq0asl name.0~5))
+         (ite
+          (lt
+           (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)k.0~2 `x.8@7)
+          (scope
+           (jmp `L.6)).))
+        (lab@D :`L.7)
+        (jmp ´lx.1)
+        (lab :`L.6)
+        (stmts@2,1
+         (let@3 :`x.9 .
+          (pragmas
+           (inline))
+          (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+          (call \5B\5D.10.sysvq0asl s.0 k.0@2))
+         (let@B :`x.10 .
+          (pragmas
+           (inline))
+          (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+          (call \5B\5D`body.10.sysvq0asl name.0 k.0@5))
+         (ite
+          (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+           (eq@7
+            (c@8,~1V 8)`x.9@9,C,../src/narry/compat/plugins/leftside.nim `x.10@H,C,../src/narry/compat/plugins/leftside.nim))
+          (scope@K
+           (asgn@7 result.0
+            (false@2))).@T)
+         (asgn@2,1 k.0
+          (add@4
+           (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)k.0~2 1@2)))
+        (continue .)))
+      (lab@,3 :´lx.1))
+     (scope
+      (stmts@2,8
+       (asgn@7 result.0
+        (call@2 eqIdent.0.plup2lbwx1 n.0@8 name.0@B)))))
+    (ret@M,9 result.0)))
+  (proc@,G :unwrapped.0.@5 . . .
+   (params@E
+    (param@1 :n.1 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim .))Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim .@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim .
+   (stmts@2,1
+    (result :result.1 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim .@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim)
+    (asgn@7,1 result.1 n.1@2)
+    (loop@,2
+     (scope
+      (let@D :`x.12 .
+       (pragmas
+        (inline))NimonyExpr.0.nimk8k3il1@G,37,/root/.local/nimony/src/nimony/lib/plugins.nim
+       (call exprKind.0.plup2lbwx1 result.1~7))
+      (ite@M
+       (eq NimonyExpr.0.nimk8k3il1@G,37,/root/.local/nimony/src/nimony/lib/plugins.nim `x.12~9 ExprX.0.nimk8k3il1@3)
+       (scope
+        (jmp `L.11)).)
+      (scope@o
+       (let~9 :`x.13 .
+        (pragmas
+         (inline))NimonyExpr.0.nimk8k3il1@G,37,/root/.local/nimony/src/nimony/lib/plugins.nim
+        (call exprKind.0.plup2lbwx1 result.1~7))
+       (ite
+        (eq NimonyExpr.0.nimk8k3il1@G,37,/root/.local/nimony/src/nimony/lib/plugins.nim `x.13~9 ParX.0.nimk8k3il1@3)
+        (scope
+         (jmp `L.11)).))
+      (jmp ´lx.1)
+      (lab :`L.11)
+      (stmts@2,1
+       (var@4 :last.0 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim result.1@7)
+       (for@4,1
+        (call@C children.0.plup2lbwx1 result.1~7)
+        (unpackflat
+         (let :c.0 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim .))
+        (scope
+         (asgn@R last.0 c.0@2)
+         (continue .)))
+       (lab@4,1 :´lx.3)
+       (asgn@7,2 result.1 last.0@2))
+      (continue .)))
+    (lab@,2 :´lx.1)
+    (ret@,2 result.1)))
+  (proc@,O :hasStatements.0.@5 . . .
+   (params@I
+    (param@1 :n.2 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim .))
+   (bool@G).@G .
+   (stmts@2,1
+    (result :result.2 . .
+     (bool@S,~L).@S,~L)
+    (asgn@7,1 result.2
+     (false@2))
+    (var@4,2 :inner.0 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim n.2@8)
+    (loop@,3
+     (scope
+      (let@C :`x.15 .
+       (pragmas
+        (inline))NimonyExpr.0.nimk8k3il1@G,37,/root/.local/nimony/src/nimony/lib/plugins.nim
+       (call exprKind.0.plup2lbwx1 inner.0~6))
+      (ite@L
+       (eq NimonyExpr.0.nimk8k3il1@G,37,/root/.local/nimony/src/nimony/lib/plugins.nim `x.15~9 ExprX.0.nimk8k3il1@3)
+       (scope
+        (jmp `L.14)).)
+      (scope@m
+       (let~9 :`x.16 .
+        (pragmas
+         (inline))NimonyExpr.0.nimk8k3il1@G,37,/root/.local/nimony/src/nimony/lib/plugins.nim
+        (call exprKind.0.plup2lbwx1 inner.0~6))
+       (ite
+        (eq NimonyExpr.0.nimk8k3il1@G,37,/root/.local/nimony/src/nimony/lib/plugins.nim `x.16~9 ParX.0.nimk8k3il1@3)
+        (scope
+         (jmp `L.14)).))
+      (jmp ´lx.1)
+      (lab :`L.14)
+      (stmts@2,1
+       (var@4 :last.1 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim inner.0@7)
+       (var@4,1 :k.1 . .
+        (i 64)0@4)
+       (for@4,2
+        (call@B children.0.plup2lbwx1 inner.0~6)
+        (unpackflat
+         (let :c.1 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim .))
+        (scope
+         (scope@1,2
+          (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+           (not
+            (lt
+             (i@C,~d 64)0@D,Y,../src/narry/compat/plugins/leftside.nim k.1@9,Y,../src/narry/compat/plugins/leftside.nim))
+           (scope
+            (jmp `L.17)).)
+          (scope@T
+           (let~9 :`x.19 .
+            (pragmas
+             (inline))NimonyStmt.0.nimk8k3il1@G,32,/root/.local/nimony/src/nimony/lib/plugins.nim
+            (call stmtKind.0.plup2lbwx1 last.1~5))
+           (ite
+            (not
+             (eq NimonyStmt.0.nimk8k3il1@G,32,/root/.local/nimony/src/nimony/lib/plugins.nim `x.19~9 StmtsS.0.nimk8k3il1@3))
+            (scope
+             (jmp `L.18)).))
+          (scope@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+           (let@u,Y,../src/narry/compat/plugins/leftside.nim :`x.20 .
+            (pragmas
+             (inline))Cursor.0.nif0bno621@H,7Y,/root/.local/nimony/src/nimony/lib/plugins.nim
+            (call firstChild.0.plup2lbwx1 last.1@B))
+           (ite
+            (not
+             (lt
+              (i@C,~d 64)0@A,Kz,/root/.local/nimony/src/lib/nifcore.nim
+              (dot@3,Kz,/root/.local/nimony/src/lib/nifcore.nim `x.20@u,Y,../src/narry/compat/plugins/leftside.nim rem.0 0 "nif0bno621")))
+            (scope
+             (jmp `L.17)).))
+          (lab@d :`L.18)
+          (asgn@1J result.2
+           (true@2)))
+         (lab~2,2 :`L.17)
+         (asgn@3,3 last.1 c.1@2)
+         (asgn@,4 k.1
+          (add@4
+           (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)k.1~2 1@2))
+         (continue .)))
+       (lab@4,2 :´lx.3)
+       (asgn@6,7 inner.0 last.1@2))
+      (continue .)))
+    (lab@,3 :´lx.1)
+    (ret@,3 result.2)))
+  (proc@,c :isCall.0.@5 . . .
+   (params@B
+    (param@1 :n.3 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim .))
+   (bool@G).@G .
+   (stmts@2,1
+    (result@7 :result.3 . .
+     (bool@L,~Z).@L,~Z)
+    (var@r :`x.21 . .
+     (bool).)
+    (scope@r
+     (let~g :`x.24 .
+      (pragmas
+       (inline))NimonyExpr.0.nimk8k3il1@G,37,/root/.local/nimony/src/nimony/lib/plugins.nim
+      (call exprKind.0.plup2lbwx1 n.3~2))
+     (ite~X
+      (eq NimonyExpr.0.nimk8k3il1@G,37,/root/.local/nimony/src/nimony/lib/plugins.nim `x.24~9 CallX.0.nimk8k3il1@3)
+      (scope
+       (jmp `L.22)).)
+     (scope~A
+      (let~9 :`x.25 .
+       (pragmas
+        (inline))NimonyExpr.0.nimk8k3il1@G,37,/root/.local/nimony/src/nimony/lib/plugins.nim
+       (call exprKind.0.plup2lbwx1 n.3~2))
+      (ite
+       (eq NimonyExpr.0.nimk8k3il1@G,37,/root/.local/nimony/src/nimony/lib/plugins.nim `x.25~9 HcallX.0.nimk8k3il1@3)
+       (scope
+        (jmp `L.22)).))
+     (let@5 :`x.26 .
+      (pragmas
+       (inline))NimonyExpr.0.nimk8k3il1@G,37,/root/.local/nimony/src/nimony/lib/plugins.nim
+      (call exprKind.0.plup2lbwx1 n.3~2))
+     (asgn@E `x.21
+      (eq NimonyExpr.0.nimk8k3il1@G,37,/root/.local/nimony/src/nimony/lib/plugins.nim `x.26~9 CmdX.0.nimk8k3il1@3)))
+    (jmp@r `L.23)
+    (lab@r :`L.22)
+    (asgn@r `x.21
+     (true))
+    (lab@r :`L.23)
+    (asgn@7 result.3 `x.21@k)
+    (ret@r result.3)))
+  (proc@,f :isBrackets.0.@5 . . .
+   (params@F
+    (param@1 :n.4 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim .))
+   (bool@G).@G .
+   (stmts@2,1
+    (result :result.4 . .
+     (bool@S,~c).@S,~c)
+    (let@4,1 :c.2 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim
+     (call@4 unwrapped.0. n.4@A))
+    (var@J,2 :`x.27 . .
+     (bool).)
+    (let@9,2 :`x.28 .
+     (pragmas
+      (inline))
+     (bool@5,~6)
+     (call isCall.0. c.2@7))
+    (ite@J,2 `x.28~A
+     (scope
+      (let@C :`x.29 .
+       (pragmas
+        (inline))Cursor.0.nif0bno621@H,7Y,/root/.local/nimony/src/nimony/lib/plugins.nim
+       (call firstChild.0.plup2lbwx1 c.2@B))
+      (let@4 :`x.30 .
+       (pragmas
+        (inline))
+       (bool@5,~e)
+       (call isNamed.0. `x.29@8 "index"@N))
+      (asgn@4 `x.27 `x.30))
+     (scope
+      (asgn `x.27
+       (false))))
+    (asgn@7,2 result.4 `x.27@C)
+    (ret@J,2 result.4)))
+  (proc@,k :refused.0.@5 . . .
+   (params@C
+    (param@1 :n.5 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim .))
+   (bool@G).@G .
+   (stmts@2,1
+    (result :result.5 . .
+     (bool@S,~h).@S,~h)
+    (var@N,2 :`x.31 . .
+     (bool).)
+    (let@9,2 :`x.32 .
+     (pragmas
+      (inline))
+     (bool@5,~8)
+     (call isBrackets.0. n.5@B))
+    (ite@N,2 `x.32~E
+     (scope
+      (let@4 :`x.33 .
+       (pragmas
+        (inline))
+       (bool~D,~P)
+       (call hasStatements.0. n.5@E))
+      (asgn@4 `x.31 `x.33))
+     (scope
+      (asgn `x.31
+       (false))))
+    (asgn@7,2 result.5 `x.31@G)
+    (ret@N,2 result.5)))
+  (proc@,r :givesView.0.@5 . . .
+   (params@E
+    (param@1 :n.6 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim .))
+   (bool@G).@G .
+   (stmts@2,1
+    (result :result.6 . .
+     (bool@S,~o).@S,~o)
+    (let@4,1 :c.3 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim
+     (call@4 unwrapped.0. n.6@A))
+    (asgn@7,2 result.6
+     (false@2))
+    (let@3,3 :`x.34 .
+     (pragmas
+      (inline))
+     (bool@B,~J)
+     (call isCall.0. c.3@7))
+    (ite@,3 `x.34@3
+     (scope@2,1
+      (let@4 :f.0 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim
+       (call@4 firstChild.0.plup2lbwx1 c.3@B))
+      (var@o,5 :`x.35 . .
+       (bool).)
+      (scope@o,5
+       (let~f,~4 :`x.38 .
+        (pragmas
+         (inline))
+        (bool@H,~t)
+        (call isNamed.0. f.0@8 "T"@B))
+       (ite~f,~4 `x.38
+        (scope
+         (jmp `L.36)).)
+       (scope~M,~4
+        (let :`x.39 .
+         (pragmas
+          (inline))
+         (bool~2,~t)
+         (call isNamed.0. f.0@8 "mT"@B))
+        (ite `x.39
+         (scope
+          (jmp `L.36)).))
+       (scope~2,~4
+        (let :`x.40 .
+         (pragmas
+          (inline))
+         (bool~M,~t)
+         (call isNamed.0. f.0@8 "matrixTranspose"@B))
+        (ite `x.40
+         (scope
+          (jmp `L.36)).))
+       (scope~f,~3
+        (let :`x.41 .
+         (pragmas
+          (inline))
+         (bool@H,~u)
+         (call isNamed.0. f.0@8 "permuteDims"@B))
+        (ite `x.41
+         (scope
+          (jmp `L.36)).))
+       (scope~C,~3
+        (let :`x.42 .
+         (pragmas
+          (inline))
+         (bool~C,~u)
+         (call isNamed.0. f.0@8 "reshape"@B))
+        (ite `x.42
+         (scope
+          (jmp `L.36)).))
+       (scope@D,~3
+        (let :`x.43 .
+         (pragmas
+          (inline))
+         (bool~b,~u)
+         (call isNamed.0. f.0@8 "slice"@B))
+        (ite `x.43
+         (scope
+          (jmp `L.36)).))
+       (scope~f,~2
+        (let :`x.44 .
+         (pragmas
+          (inline))
+         (bool@H,~v)
+         (call isNamed.0. f.0@8 "squeeze"@B))
+        (ite `x.44
+         (scope
+          (jmp `L.36)).))
+       (scope~G,~2
+        (let :`x.45 .
+         (pragmas
+          (inline))
+         (bool~8,~v)
+         (call isNamed.0. f.0@8 "expandDims"@B))
+        (ite `x.45
+         (scope
+          (jmp `L.36)).))
+       (scope@C,~2
+        (let :`x.46 .
+         (pragmas
+          (inline))
+         (bool~a,~v)
+         (call isNamed.0. f.0@8 "flip"@B))
+        (ite `x.46
+         (scope
+          (jmp `L.36)).))
+       (scope~f,~1
+        (let :`x.47 .
+         (pragmas
+          (inline))
+         (bool@H,~w)
+         (call isNamed.0. f.0@8 "moveaxis"@B))
+        (ite `x.47
+         (scope
+          (jmp `L.36)).))
+       (scope~F,~1
+        (let :`x.48 .
+         (pragmas
+          (inline))
+         (bool~9,~w)
+         (call isNamed.0. f.0@8 "asarray"@B))
+        (ite `x.48
+         (scope
+          (jmp `L.36)).))
+       (scope@A,~1
+        (let :`x.49 .
+         (pragmas
+          (inline))
+         (bool~Y,~w)
+         (call isNamed.0. f.0@8 "astype"@B))
+        (ite `x.49
+         (scope
+          (jmp `L.36)).))
+       (scope@Y,~1
+        (let :`x.50 .
+         (pragmas
+          (inline))
+         (bool~w,~w)
+         (call isNamed.0. f.0@8 "to"@B))
+        (ite `x.50
+         (scope
+          (jmp `L.36)).))
+       (scope~f
+        (let :`x.51 .
+         (pragmas
+          (inline))
+         (bool@H,~x)
+         (call isNamed.0. f.0@8 "real"@B))
+        (ite `x.51
+         (scope
+          (jmp `L.36)).))
+       (scope~J
+        (let :`x.52 .
+         (pragmas
+          (inline))
+         (bool~5,~x)
+         (call isNamed.0. f.0@8 "imag"@B))
+        (ite `x.52
+         (scope
+          (jmp `L.36)).))
+       (let@3 :`x.53 .
+        (pragmas
+         (inline))
+        (bool~R,~x)
+        (call isNamed.0. f.0@8 "diagonal"@B))
+       (asgn@3 `x.35 `x.53))
+      (jmp@o,5 `L.37)
+      (lab@o,5 :`L.36)
+      (asgn@o,5 `x.35
+       (true))
+      (lab@o,5 :`L.37)
+      (asgn@7,1 result.6 `x.35@h,4)).@q,6)
+    (ret@q,9 result.6)))
+  (proc@,13 :addPlaced.0.@5 . . .
+   (params@E
+    (param@1 :t.0 . .
+     (mut@3 TokenBuf.0.nif0bno621@E,Z,/root/.local/nimony/src/nimony/lib/plugins.nim).)
+    (param@K :n.7 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim .)). . .
+   (stmts@2,1
+    (let@4,2 :brackets.0 . .
+     (bool@O,~12)
+     (call@B isBrackets.0. n.7@B))
+    (scope@3,3
+     (ite brackets.0
+      (scope
+       (jmp `L.56)).)
+     (scope@C
+      (let :`x.57 .
+       (pragmas
+        (inline))
+       (bool~1,~G)
+       (call givesView.0. n.7@A))
+      (ite
+       (not `x.57)
+       (scope
+        (jmp `L.55)).))
+     (lab@9 :`L.56)
+     (stmts@2,3n,/root/.local/nimony/src/nimony/lib/plugins.nim
+      (pragmas@2
+       (pragma nifWrap.0.nifvd923d1))
+      (call@2,2 openTag.0.nif0bno621 t.0@4,19,../src/narry/compat/plugins/leftside.nim
+       (cast@8 TagId.0.nif0bno621@5 CallX.0.nimk8k3il1@F,19,../src/narry/compat/plugins/leftside.nim))
+      (let@O,19,../src/narry/compat/plugins/leftside.nim :`x.58 .
+       (pragmas
+        (inline))NifLineInfo.0.nif0bno621@B,1v,/root/.local/nimony/src/nimony/lib/plugins.nim
+       (call info.0.plup2lbwx1 n.7~2))
+      (call@,3 appendInfo.0.plup2lbwx1 t.0@4,19,../src/narry/compat/plugins/leftside.nim `x.58@O,19,../src/narry/compat/plugins/leftside.nim)
+      (stmts@6,1A,../src/narry/compat/plugins/leftside.nim
+       (var@4 :k.3 .
+        (pragmas
+         (used))
+        (i 64)0@4)
+       (let@9,1 :`x.59 .
+        (pragmas
+         (inline))Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim
+        (call unwrapped.0. n.7@A))
+       (for@4,1
+        (call@I children.0.plup2lbwx1 `x.59~D)
+        (unpackflat
+         (let :c.5 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim .))
+        (scope
+         (ite@3,1
+          (not
+           (eq
+            (i@H,12,/root/.local/nimony/lib/std/system/comparisons.nim 64)k.3~2 0@3))
+          (stmts
+           (jmp ´cl.5)).)
+         (lab@C,1 :´cz.6)
+         (ite@C,1
+          (not brackets.0)
+          (stmts
+           (jmp ´cl.5)).)
+         (lab~2,1 :´ct.3)
+         (scope@M,1
+          (cmd@2 addIdent.0.nif0bno621 t.0~2 "placeToWrite"@9))
+         (jmp~2,1 ´ce.4)
+         (lab~2,1 :´cl.5)
+         (scope~2,1
+          (ite
+           (eq@7,1
+            (i@H,12,/root/.local/nimony/lib/std/system/comparisons.nim 64)k.3~2 1@3)
+           (scope@D,1
+            (call addPlaced.0. t.0@A c.5@D))
+           (scope
+            (stmts@2,3
+             (var@4 :x.1 .
+              (pragmas
+               (used))Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim c.5@4)
+             (cmd@2,1 takeTree.0.plup2lbwx1 t.0~2
+              (haddr@9 x.1))))))
+         (lab~2,1 :´ce.4)
+         (asgn@,6 k.3
+          (add@4
+           (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)k.3~2 1@2))
+         (continue .)))
+       (lab@4,1 :´lx.1))
+      (call@2,5 closeTag.0.nif0bno621 t.0@4,19,../src/narry/compat/plugins/leftside.nim)))
+    (jmp@,3 `L.54)
+    (lab@,3 :`L.55)
+    (scope@,D
+     (var@6,1 :x.2 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim n.7@4)
+     (cmd@4,2 takeTree.0.plup2lbwx1 t.0~2
+      (haddr@9 x.2)))
+    (lab@,3 :`L.54))))
+ (proc@,7 :transform.0.@5 . . .
+  (params@E
+   (param@1 :input.0 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim .))TokenBuf.0.nif0bno621@E,Z,/root/.local/nimony/src/nimony/lib/plugins.nim .@E,Z,/root/.local/nimony/src/nimony/lib/plugins.nim .
+  (stmts@2,1
+   (result@7 :result.7 . . TokenBuf.0.nif0bno621@E,Z,/root/.local/nimony/src/nimony/lib/plugins.nim .@E,Z,/root/.local/nimony/src/nimony/lib/plugins.nim)
+   (asgn@7 result.7
+    (call@2 createTree.0.plup2lbwx1))
+   (let@4,1 :left.0 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim
+    (call@7 callArgs.0.plup2lbwx1 input.0@9))
+   (let@3,2 :`x.60 .
+    (pragmas
+     (inline))
+    (bool@G,l,../src/narry/compat/plugins/leftside.nim)
+    (call refused.0. left.0@8))
+   (ite@,2 `x.60@3
+    (scope@I
+     (let@7 :`x.61 .
+      (pragmas
+       (inline))TokenBuf.0.nif0bno621@T,6K,/root/.local/nimony/src/nimony/lib/plugins.nim
+      (call errorTree.2.plup2lbwx1 refusal.0.@A left.0@J))
+     (ret `x.61@7)).@P)
+   (var@4,3 :right.0 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim left.0@8)
+   (call@6,4 skip.0.nif0bno621
+    (haddr~6 right.0))
+   (var@4,5 :op.0 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim right.0@5)
+   (call@3,6 skip.0.nif0bno621
+    (haddr~3 op.0))
+   (stmts@2,3n,/root/.local/nimony/src/nimony/lib/plugins.nim
+    (pragmas@2
+     (pragma nifWrap.0.nifvd923d1))
+    (call@2,2 openTag.0.nif0bno621
+     (haddr@2,G,../src/narry/compat/plugins/update.nim result.7)
+     (cast@8 TagId.0.nif0bno621@5 CallX.0.nimk8k3il1@I,G,../src/narry/compat/plugins/update.nim))
+    (let@V,G,../src/narry/compat/plugins/update.nim :`x.62 .
+     (pragmas
+      (inline))NifLineInfo.0.nif0bno621@B,1v,/root/.local/nimony/src/nimony/lib/plugins.nim
+     (call info.0.plup2lbwx1 input.0~6))
+    (call@,3 appendInfo.0.plup2lbwx1
+     (haddr@2,G,../src/narry/compat/plugins/update.nim result.7)`x.62@V,G,../src/narry/compat/plugins/update.nim)
+    (stmts@4,H,../src/narry/compat/plugins/update.nim
+     (let@3 :`x.63 .
+      (pragmas
+       (inline))
+      (bool@G,g,../src/narry/compat/plugins/leftside.nim)
+      (call isBrackets.0. left.0@B))
+     (ite `x.63@3
+      (scope@2,1
+       (cmd@7 addIdent.0.nif0bno621
+        (haddr~7 result.7)"updatePart"@9)
+       (cmd@7,1 takeTree.0.plup2lbwx1
+        (haddr~7 result.7)
+        (haddr@9 op.0))
+       (var@4,2 :k.5 .
+        (pragmas
+         (used))
+        (i 64)0@4)
+       (let@9,3 :`x.64 .
+        (pragmas
+         (inline))Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim
+        (call unwrapped.0. left.0@A))
+       (for@4,3
+        (call@L children.0.plup2lbwx1 `x.64~G)
+        (unpackflat
+         (let :c.7 . . Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim .))
+        (scope
+         (ite~2,1
+          (eq@5
+           (i@H,12,/root/.local/nimony/lib/std/system/comparisons.nim 64)k.5~2 1@3)
+          (scope@B
+           (call addPlaced.0.
+            (haddr@A result.7)c.7@I))
+          (scope
+           (ite
+            (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+             (i@C,~d 64)1@H,N,../src/narry/compat/plugins/update.nim k.5@D,N,../src/narry/compat/plugins/update.nim)
+            (scope@2,2
+             (var@4 :x.4 .
+              (pragmas
+               (used))Cursor.0.nif0bno621@D,a,/root/.local/nimony/src/nimony/lib/plugins.nim c.7@4)
+             (cmd@7,1 takeTree.0.plup2lbwx1
+              (haddr~7 result.7)
+              (haddr@9 x.4))).@I,3)))
+         (asgn@,5 k.5
+          (add@4
+           (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)k.5~2 1@2))
+         (continue .)))
+       (lab@4,3 :´lx.1))
+      (scope
+       (stmts@2,B
+        (cmd@7 addIdent.0.nif0bno621
+         (haddr~7 result.7)"inPlace"@9)
+        (cmd@7,1 takeTree.0.plup2lbwx1
+         (haddr~7 result.7)
+         (haddr@9 op.0))
+        (call@,2 addPlaced.0.
+         (haddr@A result.7)left.0@I))))
+     (cmd@7,E takeTree.0.plup2lbwx1
+      (haddr~7 result.7)
+      (haddr@9 right.0)))
+    (call@2,5 closeTag.0.nif0bno621
+     (haddr@2,G,../src/narry/compat/plugins/update.nim result.7)))
+   (ret@,7 result.7)))
+ (let@X,Hv,/root/.local/nimony/src/nimony/lib/plugins.nim :`x.65 .
+  (pragmas
+   (inline))string.0.sysvq0asl@C,4D,/root/.local/nimony/lib/std/cmdline.nim
+  (call paramStr.0.cmdqs323n1 1@9))
+ (let@J,W :`x.66 .
+  (pragmas
+   (inline))Cursor.0.nif0bno621@g,Hv,/root/.local/nimony/src/nimony/lib/plugins.nim
+  (call loadPluginInput.0.plup2lbwx1 `x.65@X,Hv,/root/.local/nimony/src/nimony/lib/plugins.nim))
+ (let@9,W :`x.67 .
+  (pragmas
+   (inline))TokenBuf.0.nif0bno621@E,Z,/root/.local/nimony/src/nimony/lib/plugins.nim
+  (call transform.0. `x.66@A))
+ (cmd@,W saveTree.1.plup2lbwx1 `x.67@9)
+ (comment@G,5,../src/narry/compat/plugins/leftside.nim NifCursor.0.plup2lbwx1 bool.0.sysvq0asl@E NifCursor.0.plup2lbwx1@2,C NifCursor.0.plup2lbwx1@,C NifCursor.0.plup2lbwx1@6,K bool.0.sysvq0asl@,K NifCursor.0.plup2lbwx1~1,Y bool.0.sysvq0asl@,Y NifCursor.0.plup2lbwx1@3,b bool.0.sysvq0asl@,b NifCursor.0.plup2lbwx1@,g bool.0.sysvq0asl@,g NifCursor.0.plup2lbwx1@2,n bool.0.sysvq0asl@,n NifBuilder.0.plup2lbwx1@6,z NifCursor.0.plup2lbwx1@L,z NifCursor.0.plup2lbwx1@M,8,../src/narry/compat/plugins/update.nim NifBuilder.0.plup2lbwx1@K,8,../src/narry/compat/plugins/update.nim >.0.sysvq0asl@3,4 !=.0.sysvq0asl~2,7 false.0.sysvq0asl~2,7 false.0.sysvq0asl~2,7 >.0.sysvq0asl~5,T hasMore.0.nif0bno621@u,T >.0.sysvq0asl@8,Kz,/root/.local/nimony/src/lib/nifcore.nim true.0.sysvq0asl@8,Kz,/root/.local/nimony/src/lib/nifcore.nim false.0.sysvq0asl@8,Kz,/root/.local/nimony/src/lib/nifcore.nim withTree.0.plup2lbwx1~B,14 >.0.sysvq0asl@F,N,../src/narry/compat/plugins/update.nim withTree.0.plup2lbwx1@8,G,../src/narry/compat/plugins/update.nim >.0.sysvq0asl@F,N,../src/narry/compat/plugins/update.nim))(.index@,1,../src/narry/compat/plugins/update.nim
+ (h refusal.0. 784)
+ (h@,1,../src/narry/compat/plugins/leftside.nim isNamed.0. 245)
+ (h@,1,../src/narry/compat/plugins/leftside.nim unwrapped.0. 3370)
+ (h@,1,../src/narry/compat/plugins/leftside.nim hasStatements.0. 1747)
+ (h@,1,../src/narry/compat/plugins/leftside.nim isCall.0. 3252)
+ (h@,1,../src/narry/compat/plugins/leftside.nim isBrackets.0. 1406)
+ (h@,1,../src/narry/compat/plugins/leftside.nim refused.0. 945)
+ (h@,1,../src/narry/compat/plugins/leftside.nim givesView.0. 641)
+ (h@,1,../src/narry/compat/plugins/leftside.nim addPlaced.0. 4119)
+ (h transform.0. 3266))

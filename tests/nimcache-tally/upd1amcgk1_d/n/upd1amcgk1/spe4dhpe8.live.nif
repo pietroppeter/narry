@@ -1,0 +1,10 @@
+(stmts
+ (resolved
+  (kv "*=.0.I3k0ikl" *=.0.I3k0ikl.powl74wog)
+  (kv "+=.1.Isxb0rs1" \2B=.1.Isxb0rs1.exphgqim9)
+  (kv "-=.1.I5hdvgb" \2D=.1.I5hdvgb.spe4dhpe8)
+  (kv "`t.0.IAarrayAfS64ZS13" `t.0.IAarrayAfS64ZS13.spe4dhpe8)
+  (kv "`t.0.IAarrayAfS64ZS23" `t.0.IAarrayAfS64ZS23.decf3yauh1)
+  (kv "`t.0.IAtupleAfS64ZAiS64" `t.0.IAtupleAfS64ZAiS64.fre3u7p9p1))
+ (live
+  (mod "spe4dhpe8")))

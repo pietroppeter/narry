@@ -1,0 +1,7 @@
+(.nif27)
+(.indexat 870              )
+(stmts@,1,../reference/values/logical_xor_values.nim
+ (import
+  (kv sysvq0asl "../../../../../root/.local/nimony/lib/std/system.nim"))
+ (const@L,2 :logicalXorCases.0.~F x . string.0.sysvq0asl "narry-reference 1\0Anumpy 2.5.5\0Afunction logical_xor\0Acase bool/all\0Atol 0\0Ain x1 bool 4 \3A 0 0 1 1\0Ain x2 bool 4 \3A 0 1 0 1\0Aout bool 4 \3A 0 1 1 0\0Acase number/bool/array-True\0Atol 0\0Ain x1 bool 2,3 \3A 0 0 1 0 1 0\0Aarg x2 bool 1\0Aout bool 2,3 \3A 1 1 0 1 0 1\0Acase number/bool/True-array\0Atol 0\0Aarg x1 bool 1\0Ain x2 bool 2,3 \3A 0 0 1 0 1 0\0Aout bool 2,3 \3A 1 1 0 1 0 1\0Acase number/bool/array-False\0Atol 0\0Ain x1 bool 2,3 \3A 0 0 1 0 1 0\0Aarg x2 bool 0\0Aout bool 2,3 \3A 0 0 1 0 1 0\0Acase number/bool/False-array\0Atol 0\0Aarg x1 bool 0\0Ain x2 bool 2,3 \3A 0 0 1 0 1 0\0Aout bool 2,3 \3A 0 0 1 0 1 0\0A"@4))(.index@,1,../reference/values/logical_xor_values.nim
+ (x logicalXorCases.0. 172))

@@ -1,0 +1,13 @@
+(stmts
+ (resolved
+  (kv "`t.0.IArefSX45xceptionX2e0X2esysvq0asl" `t.0.IArefSX45xceptionX2e0X2esysvq0asl.dir38pj6l)
+  (kv "strlit.0.I11606098318795229786" strlit.0.I11606098318795229786.upd1amcgk1)
+  (kv "strlit.0.I13046470751857950499" strlit.0.I13046470751857950499.upd1amcgk1)
+  (kv "strlit.0.I14448812506982274725" strlit.0.I14448812506982274725.upd1amcgk1)
+  (kv "strlit.0.I16192628067038689622" strlit.0.I16192628067038689622.upd1amcgk1)
+  (kv "strlit.0.I1987046176774713905" strlit.0.I1987046176774713905.upd1amcgk1)
+  (kv "strlit.0.I4051420575424969884" strlit.0.I4051420575424969884.upd1amcgk1)
+  (kv "strlit.0.I4669822148748113706" strlit.0.I4669822148748113706.upd1amcgk1)
+  (kv "strlit.0.I6959266785601309068" strlit.0.I6959266785601309068.upd1amcgk1))
+ (live
+  (mod "upd1amcgk1" `argc.0.upd1amcgk1 `argv.0.upd1amcgk1 `cchar.0.upd1amcgk1 `cmdCount.0.upd1amcgk1 `cmdLine.0.upd1amcgk1 `envp.0.upd1amcgk1 `ini.0.upd1amcgk1 `iniGuard.0.upd1amcgk1 `main.0.upd1amcgk1 `nimEnviron.0.upd1amcgk1 addPlaced.0.upd1amcgk1 givesView.0.upd1amcgk1 hasStatements.0.upd1amcgk1 isBrackets.0.upd1amcgk1 isCall.0.upd1amcgk1 isNamed.0.upd1amcgk1 refusal.0.upd1amcgk1 refused.0.upd1amcgk1 strlit.0.I11606098318795229786.upd1amcgk1 strlit.0.I13046470751857950499.upd1amcgk1 strlit.0.I14448812506982274725.upd1amcgk1 strlit.0.I16192628067038689622.upd1amcgk1 strlit.0.I1987046176774713905.upd1amcgk1 strlit.0.I4051420575424969884.upd1amcgk1 strlit.0.I4669822148748113706.upd1amcgk1 strlit.0.I6959266785601309068.upd1amcgk1 transform.0.upd1amcgk1 unwrapped.0.upd1amcgk1)))

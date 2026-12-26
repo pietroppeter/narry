@@ -1,0 +1,50 @@
+(.nif27)
+(.indexat 1396             )
+(stmts@,1,../src/narry/scalars.nim
+ (type@A,C :Scalar.0.~8 .~8
+  (object@2 .
+   (fld~3,2 :dtype.0~5 .~5 DType.0.dtyez3dct1@3)
+   (fld~7,3 :f.0~1 .~1
+    (f@3 64))
+   (fld~6,4 :im.0~2 .~2
+    (f@3 64))
+   (fld~7,5 :i.0~1 .~1
+    (i@3 64))
+   (fld~7,6 :u.0~1 .~1
+    (u@3 64))))
+ (type@N,j :Complex.0.Ilfacl51.bes7hmm4v1 .
+  (object@R,R,/root/.local/nimony/lib/std/complex.nim .
+   (fld~L,3 :re.0~2 .~2
+    (f@O,k,../src/narry/scalars.nim 64))
+   (fld~G,3 :im.0~2 .~2
+    (f@O,k,../src/narry/scalars.nim 64))))
+ (type@O,j :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAfS64.comvc20t91 .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld~B,3 :fld.1 .
+    (f 64))))
+ (type@G,10 :`t.0.IArefSX45xceptionX2e0X2esysvq0asl.bachjlq201 .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . Exception.0.sysvq0asl)))
+ (type@G,10 :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX43omplexX2e0X2eX49lfacl51.funtz6gny .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@4,2 :fld.1 . Complex.0.Ilfacl51.bes7hmm4v1)))
+ (type@K,12 :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAiS64.bachjlq201 .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld~7,C :fld.1 .
+    (i 64))))
+ (type@D,1E :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX53calarX2e0X2escaaox7jj.bachjlq201 .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@B,1D :fld.1 . Scalar.0.))))(.index@,1,../src/narry/scalars.nim
+ (h Scalar.0. 72)
+ (h Complex.0.Ilfacl51.bes7hmm4v1 242)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAfS64.comvc20t91 232)
+ (h `t.0.IArefSX45xceptionX2e0X2esysvq0asl.bachjlq201 160)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX43omplexX2e0X2eX49lfacl51.funtz6gny 146)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAiS64.bachjlq201 201)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX53calarX2e0X2escaaox7jj.bachjlq201 161))

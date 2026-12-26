@@ -1,0 +1,588 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/compat/wrapping.nim
+ (comment)
+ (when@,6
+  (elif@5
+   (call@7 defined~7 js@1)
+   (stmts~3,1
+    (proc plus@5 x . .
+     (params@A
+      (param@1 a . . int8@6 .)
+      (param@4 b . . int8@3 .))int8@E
+     (pragmas@T
+      (kv@A importjs~8 "\28\28\23 + \23\29 << 24 >> 24\29"@2)). .)
+    (proc@,A minus@5 x . .
+     (params@B
+      (param@1 a . . int8@6 .)
+      (param@4 b . . int8@3 .))int8@E
+     (pragmas@U
+      (kv@A importjs~8 "\28\28\23 - \23\29 << 24 >> 24\29"@2)). .)
+    (proc@,B times@5 x . .
+     (params@B
+      (param@1 a . . int8@6 .)
+      (param@4 b . . int8@3 .))int8@E
+     (pragmas@U
+      (kv@A importjs~8 "\28\28\23 * \23\29 << 24 >> 24\29"@2)). .)
+    (proc@,C plus@5 x . .
+     (params@A
+      (param@1 a . . int16@6 .)
+      (param@4 b . . int16@3 .))int16@F
+     (pragmas@V
+      (kv@A importjs~8 "\28\28\23 + \23\29 << 16 >> 16\29"@2)). .)
+    (proc@,D minus@5 x . .
+     (params@B
+      (param@1 a . . int16@6 .)
+      (param@4 b . . int16@3 .))int16@F
+     (pragmas@W
+      (kv@A importjs~8 "\28\28\23 - \23\29 << 16 >> 16\29"@2)). .)
+    (proc@,E times@5 x . .
+     (params@B
+      (param@1 a . . int16@6 .)
+      (param@4 b . . int16@3 .))int16@F
+     (pragmas@W
+      (kv@A importjs~8 "\28\28\23 * \23\29 << 16 >> 16\29"@2)). .)
+    (proc@,F plus@5 x . .
+     (params@A
+      (param@1 a . . int32@6 .)
+      (param@4 b . . int32@3 .))int32@F
+     (pragmas@V
+      (kv@A importjs~8 "\28\28\23 + \23\29 | 0\29"@2)). .)
+    (proc@,G minus@5 x . .
+     (params@B
+      (param@1 a . . int32@6 .)
+      (param@4 b . . int32@3 .))int32@F
+     (pragmas@W
+      (kv@A importjs~8 "\28\28\23 - \23\29 | 0\29"@2)). .)
+    (proc@,H times@5 x . .
+     (params@B
+      (param@1 a . . int32@6 .)
+      (param@4 b . . int32@3 .))int32@F
+     (pragmas@W
+      (kv@A importjs~8 "Math.imul\28\23, \23\29"@2)). .)))
+  (else@,J
+   (stmts@2,1
+    (proc plus@5 x . .
+     (params@A
+      (param@1 a . . int8@6 .)
+      (param@4 b . . int8@3 .))int8@E
+     (pragmas@T inline@2).
+     (stmts@2,1
+      (comment)
+      (asgn@7,9 result~7
+       (infix@4 \2B% a~2 b@3))))
+    (proc@,B minus@5 x . .
+     (params@B
+      (param@1 a . . int8@6 .)
+      (param@4 b . . int8@3 .))int8@E
+     (pragmas@U inline@2).
+     (stmts@2,1
+      (comment)
+      (asgn@7,9 result~7
+       (infix@4 \2D% a~2 b@3))))
+    (proc@,M times@5 x . .
+     (params@B
+      (param@1 a . . int8@6 .)
+      (param@4 b . . int8@3 .))int8@E
+     (pragmas@U inline@2).
+     (stmts@2,1
+      (comment)
+      (asgn@7,9 result~7
+       (infix@4 *% a~2 b@3))))
+    (proc@,X plus@5 x . .
+     (params@A
+      (param@1 a . . int16@6 .)
+      (param@4 b . . int16@3 .))int16@F
+     (pragmas@V inline@2).
+     (stmts@i
+      (infix@2 \2B% a~2 b@3)))
+    (proc@,Y minus@5 x . .
+     (params@B
+      (param@1 a . . int16@6 .)
+      (param@4 b . . int16@3 .))int16@F
+     (pragmas@W inline@2).
+     (stmts@j
+      (infix@2 \2D% a~2 b@3)))
+    (proc@,Z times@5 x . .
+     (params@B
+      (param@1 a . . int16@6 .)
+      (param@4 b . . int16@3 .))int16@F
+     (pragmas@W inline@2).
+     (stmts@j
+      (infix@2 *% a~2 b@3)))
+    (proc@,a plus@5 x . .
+     (params@A
+      (param@1 a . . int32@6 .)
+      (param@4 b . . int32@3 .))int32@F
+     (pragmas@V inline@2).
+     (stmts@i
+      (infix@2 \2B% a~2 b@3)))
+    (proc@,b minus@5 x . .
+     (params@B
+      (param@1 a . . int32@6 .)
+      (param@4 b . . int32@3 .))int32@F
+     (pragmas@W inline@2).
+     (stmts@j
+      (infix@2 \2D% a~2 b@3)))
+    (proc@,c times@5 x . .
+     (params@B
+      (param@1 a . . int32@6 .)
+      (param@4 b . . int32@3 .))int32@F
+     (pragmas@W inline@2).
+     (stmts@j
+      (infix@2 *% a~2 b@3))))))
+ (proc@,14 plus@5 x . .
+  (params@A
+   (param@1 a . . int64@6 .)
+   (param@4 b . . int64@3 .))int64@F
+  (pragmas@V inline@2).
+  (stmts@i
+   (infix@2 \2B% a~2 b@3)))
+ (proc@,15 minus@5 x . .
+  (params@B
+   (param@1 a . . int64@6 .)
+   (param@4 b . . int64@3 .))int64@F
+  (pragmas@W inline@2).
+  (stmts@j
+   (infix@2 \2D% a~2 b@3)))
+ (proc@,16 times@5 x . .
+  (params@B
+   (param@1 a . . int64@6 .)
+   (param@4 b . . int64@3 .))int64@F
+  (pragmas@W inline@2).
+  (stmts@j
+   (infix@2 *% a~2 b@3)))
+ (proc@,17 plus@5 x . .
+  (params@A
+   (param@1 a . . uint8@6 .)
+   (param@4 b . . uint8@3 .))uint8@F
+  (pragmas@V inline@2).
+  (stmts@i
+   (infix@2 \2B a~2 b@2)))
+ (proc@,18 minus@5 x . .
+  (params@B
+   (param@1 a . . uint8@6 .)
+   (param@4 b . . uint8@3 .))uint8@F
+  (pragmas@W inline@2).
+  (stmts@j
+   (infix@2 \2D a~2 b@2)))
+ (proc@,19 times@5 x . .
+  (params@B
+   (param@1 a . . uint8@6 .)
+   (param@4 b . . uint8@3 .))uint8@F
+  (pragmas@W inline@2).
+  (stmts@j
+   (infix@2 * a~2 b@2)))
+ (proc@,1A plus@5 x . .
+  (params@A
+   (param@1 a . . uint16@6 .)
+   (param@4 b . . uint16@3 .))uint16@G
+  (pragmas@X inline@2).
+  (stmts@k
+   (infix@2 \2B a~2 b@2)))
+ (proc@,1B minus@5 x . .
+  (params@B
+   (param@1 a . . uint16@6 .)
+   (param@4 b . . uint16@3 .))uint16@G
+  (pragmas@Y inline@2).
+  (stmts@l
+   (infix@2 \2D a~2 b@2)))
+ (proc@,1C times@5 x . .
+  (params@B
+   (param@1 a . . uint16@6 .)
+   (param@4 b . . uint16@3 .))uint16@G
+  (pragmas@Y inline@2).
+  (stmts@l
+   (infix@2 * a~2 b@2)))
+ (proc@,1D plus@5 x . .
+  (params@A
+   (param@1 a . . uint32@6 .)
+   (param@4 b . . uint32@3 .))uint32@G
+  (pragmas@X inline@2).
+  (stmts@k
+   (infix@2 \2B a~2 b@2)))
+ (proc@,1E minus@5 x . .
+  (params@B
+   (param@1 a . . uint32@6 .)
+   (param@4 b . . uint32@3 .))uint32@G
+  (pragmas@Y inline@2).
+  (stmts@l
+   (infix@2 \2D a~2 b@2)))
+ (proc@,1F times@5 x . .
+  (params@B
+   (param@1 a . . uint32@6 .)
+   (param@4 b . . uint32@3 .))uint32@G
+  (pragmas@Y inline@2).
+  (stmts@l
+   (infix@2 * a~2 b@2)))
+ (proc@,1G plus@5 x . .
+  (params@A
+   (param@1 a . . uint64@6 .)
+   (param@4 b . . uint64@3 .))uint64@G
+  (pragmas@X inline@2).
+  (stmts@k
+   (infix@2 \2B a~2 b@2)))
+ (proc@,1H minus@5 x . .
+  (params@B
+   (param@1 a . . uint64@6 .)
+   (param@4 b . . uint64@3 .))uint64@G
+  (pragmas@Y inline@2).
+  (stmts@l
+   (infix@2 \2D a~2 b@2)))
+ (proc@,1I times@5 x . .
+  (params@B
+   (param@1 a . . uint64@6 .)
+   (param@4 b . . uint64@3 .))uint64@G
+  (pragmas@Y inline@2).
+  (stmts@l
+   (infix@2 * a~2 b@2)))
+ (when@,1R
+  (elif@5
+   (call@7 defined~7 js@1)
+   (stmts~3,1
+    (proc wholeInt8@5 x . .
+     (params@F
+      (param@1 x . . float@3 .))int8@C
+     (pragmas@W
+      (kv@A importjs~8 "\28\23 << 24 >> 24\29"@2)). .)
+    (proc@,A smallInt8@5 . .
+     (typevars@E
+      (typevar@1 S . . . .))
+     (params@H
+      (param@1 x . . S@3 .))int8@8
+     (pragmas@U
+      (kv@A importjs~8 "\28\23 << 24 >> 24\29"@2)). .)
+    (proc@,B largeInt8@5 . .
+     (typevars@E
+      (typevar@1 S . . . .))
+     (params@H
+      (param@1 x . . S@3 .))int8@8
+     (pragmas@U
+      (kv@A importjs~8 "Number\28BigInt.asIntN\288, \23\29\29"@2)). .)
+    (proc@,C wrappedInt8@5 x .
+     (typevars@H
+      (typevar@1 S . . . .))
+     (params@K
+      (param@1 x . . S@3 .))int8@8
+     (pragmas@X inline@2).
+     (stmts@2,1
+      (comment)
+      (when@,9
+       (elif@5
+        (infix@B or
+         (infix~9 is S~2 int64@3)
+         (infix@5 is S~2 uint64@3))
+        (stmts@R
+         (asgn@7 result~7
+          (call@B largeInt8~9 x@1))))
+       (else@,1
+        (stmts@6
+         (asgn@7 result~7
+          (call@B smallInt8~9 x@1)))))))
+    (proc@,O wholeInt16@5 x . .
+     (params@G
+      (param@1 x . . float@3 .))int16@C
+     (pragmas@Y
+      (kv@A importjs~8 "\28\23 << 16 >> 16\29"@2)). .)
+    (proc@,P smallInt16@5 . .
+     (typevars@F
+      (typevar@1 S . . . .))
+     (params@I
+      (param@1 x . . S@3 .))int16@8
+     (pragmas@W
+      (kv@A importjs~8 "\28\23 << 16 >> 16\29"@2)). .)
+    (proc@,Q largeInt16@5 . .
+     (typevars@F
+      (typevar@1 S . . . .))
+     (params@I
+      (param@1 x . . S@3 .))int16@8
+     (pragmas@W
+      (kv@A importjs~8 "Number\28BigInt.asIntN\2816, \23\29\29"@2)). .)
+    (proc@,R wrappedInt16@5 x .
+     (typevars@I
+      (typevar@1 S . . . .))
+     (params@L
+      (param@1 x . . S@3 .))int16@8
+     (pragmas@Z inline@2).
+     (stmts@2,1
+      (when
+       (elif@5
+        (infix@B or
+         (infix~9 is S~2 int64@3)
+         (infix@5 is S~2 uint64@3))
+        (stmts@R
+         (asgn@7 result~7
+          (call@C largeInt16~A x@1))))
+       (else@,1
+        (stmts@6
+         (asgn@7 result~7
+          (call@C smallInt16~A x@1)))))))
+    (proc@,U wholeInt32@5 x . .
+     (params@G
+      (param@1 x . . float@3 .))int32@C
+     (pragmas@Y
+      (kv@A importjs~8 "\28\23 | 0\29"@2)). .)
+    (proc@,V smallInt32@5 . .
+     (typevars@F
+      (typevar@1 S . . . .))
+     (params@I
+      (param@1 x . . S@3 .))int32@8
+     (pragmas@W
+      (kv@A importjs~8 "\28\23 | 0\29"@2)). .)
+    (proc@,W largeInt32@5 . .
+     (typevars@F
+      (typevar@1 S . . . .))
+     (params@I
+      (param@1 x . . S@3 .))int32@8
+     (pragmas@W
+      (kv@A importjs~8 "Number\28BigInt.asIntN\2832, \23\29\29"@2)). .)
+    (proc@,X wrappedInt32@5 x .
+     (typevars@I
+      (typevar@1 S . . . .))
+     (params@L
+      (param@1 x . . S@3 .))int32@8
+     (pragmas@Z inline@2).
+     (stmts@2,1
+      (when
+       (elif@5
+        (infix@B or
+         (infix~9 is S~2 int64@3)
+         (infix@5 is S~2 uint64@3))
+        (stmts@R
+         (asgn@7 result~7
+          (call@C largeInt32~A x@1))))
+       (else@,1
+        (stmts@6
+         (asgn@7 result~7
+          (call@C smallInt32~A x@1)))))))
+    (proc@,a wholeUint8@5 x . .
+     (params@G
+      (param@1 x . . float@3 .))uint8@C
+     (pragmas@Y
+      (kv@A importjs~8 "\28\23 & 255\29"@2)). .)
+    (proc@,b smallUint8@5 . .
+     (typevars@F
+      (typevar@1 S . . . .))
+     (params@I
+      (param@1 x . . S@3 .))uint8@8
+     (pragmas@W
+      (kv@A importjs~8 "\28\23 & 255\29"@2)). .)
+    (proc@,c largeUint8@5 . .
+     (typevars@F
+      (typevar@1 S . . . .))
+     (params@I
+      (param@1 x . . S@3 .))uint8@8
+     (pragmas@W
+      (kv@A importjs~8 "Number\28BigInt.asUintN\288, \23\29\29"@2)). .)
+    (proc@,d wrappedUint8@5 x .
+     (typevars@I
+      (typevar@1 S . . . .))
+     (params@L
+      (param@1 x . . S@3 .))uint8@8
+     (pragmas@Z inline@2).
+     (stmts@2,1
+      (when
+       (elif@5
+        (infix@B or
+         (infix~9 is S~2 int64@3)
+         (infix@5 is S~2 uint64@3))
+        (stmts@R
+         (asgn@7 result~7
+          (call@C largeUint8~A x@1))))
+       (else@,1
+        (stmts@6
+         (asgn@7 result~7
+          (call@C smallUint8~A x@1)))))))
+    (proc@,g wholeUint16@5 x . .
+     (params@H
+      (param@1 x . . float@3 .))uint16@C
+     (pragmas@a
+      (kv@A importjs~8 "\28\23 & 65535\29"@2)). .)
+    (proc@,h smallUint16@5 . .
+     (typevars@G
+      (typevar@1 S . . . .))
+     (params@J
+      (param@1 x . . S@3 .))uint16@8
+     (pragmas@Y
+      (kv@A importjs~8 "\28\23 & 65535\29"@2)). .)
+    (proc@,i largeUint16@5 . .
+     (typevars@G
+      (typevar@1 S . . . .))
+     (params@J
+      (param@1 x . . S@3 .))uint16@8
+     (pragmas@Y
+      (kv@A importjs~8 "Number\28BigInt.asUintN\2816, \23\29\29"@2)). .)
+    (proc@,j wrappedUint16@5 x .
+     (typevars@J
+      (typevar@1 S . . . .))
+     (params@M
+      (param@1 x . . S@3 .))uint16@8
+     (pragmas@b inline@2).
+     (stmts@2,1
+      (when
+       (elif@5
+        (infix@B or
+         (infix~9 is S~2 int64@3)
+         (infix@5 is S~2 uint64@3))
+        (stmts@R
+         (asgn@7 result~7
+          (call@D largeUint16~B x@1))))
+       (else@,1
+        (stmts@6
+         (asgn@7 result~7
+          (call@D smallUint16~B x@1)))))))
+    (proc@,m wholeUint32@5 x . .
+     (params@H
+      (param@1 x . . float@3 .))uint32@C
+     (pragmas@a
+      (kv@A importjs~8 "\28\23 >>> 0\29"@2)). .)
+    (proc@,n smallUint32@5 . .
+     (typevars@G
+      (typevar@1 S . . . .))
+     (params@J
+      (param@1 x . . S@3 .))uint32@8
+     (pragmas@Y
+      (kv@A importjs~8 "\28\23 >>> 0\29"@2)). .)
+    (proc@,o largeUint32@5 . .
+     (typevars@G
+      (typevar@1 S . . . .))
+     (params@J
+      (param@1 x . . S@3 .))uint32@8
+     (pragmas@Y
+      (kv@A importjs~8 "Number\28BigInt.asUintN\2832, \23\29\29"@2)). .)
+    (proc@,p wrappedUint32@5 x .
+     (typevars@J
+      (typevar@1 S . . . .))
+     (params@M
+      (param@1 x . . S@3 .))uint32@8
+     (pragmas@b inline@2).
+     (stmts@2,1
+      (when
+       (elif@5
+        (infix@B or
+         (infix~9 is S~2 int64@3)
+         (infix@5 is S~2 uint64@3))
+        (stmts@R
+         (asgn@7 result~7
+          (call@D largeUint32~B x@1))))
+       (else@,1
+        (stmts@6
+         (asgn@7 result~7
+          (call@D smallUint32~B x@1)))))))
+    (proc@,s wrappedInt64@5 x .
+     (typevars@I
+      (typevar@1 S . . . .))
+     (params@L
+      (param@1 x . . S@3 .))int64@8
+     (pragmas@Z
+      (kv@A importjs~8 "BigInt.asIntN\2864, BigInt\28\23\29\29"@2)). .)
+    (proc@,t wrappedUint64@5 x .
+     (typevars@J
+      (typevar@1 S . . . .))
+     (params@M
+      (param@1 x . . S@3 .))uint64@8
+     (pragmas@b
+      (kv@A importjs~8 "BigInt.asUintN\2864, BigInt\28\23\29\29"@2)). .)))
+  (else@,v
+   (stmts@2,1
+    (proc wholeInt8@5 x . .
+     (params@F
+      (param@1 x . . float@3 .))int8@C
+     (pragmas@W inline@2).
+     (stmts@j
+      (call@4 int8~4 x@1)))
+    (proc@,A wrappedInt8@5 x .
+     (typevars@H
+      (typevar@1 S . . . .))
+     (params@K
+      (param@1 x . . S@3 .))int8@8
+     (pragmas@X inline@2).
+     (stmts@k
+      (cast int8@5 x@B)))
+    (proc@,K wholeInt16@5 x . .
+     (params@G
+      (param@1 x . . float@3 .))int16@C
+     (pragmas@Y inline@2).
+     (stmts@l
+      (call@5 int16~5 x@1)))
+    (proc@,L wrappedInt16@5 x .
+     (typevars@I
+      (typevar@1 S . . . .))
+     (params@L
+      (param@1 x . . S@3 .))int16@8
+     (pragmas@Z inline@2).
+     (stmts@m
+      (cast int16@5 x@C)))
+    (proc@,M wholeInt32@5 x . .
+     (params@G
+      (param@1 x . . float@3 .))int32@C
+     (pragmas@Y inline@2).
+     (stmts@l
+      (call@5 int32~5 x@1)))
+    (proc@,N wrappedInt32@5 x .
+     (typevars@I
+      (typevar@1 S . . . .))
+     (params@L
+      (param@1 x . . S@3 .))int32@8
+     (pragmas@Z inline@2).
+     (stmts@m
+      (cast int32@5 x@C)))
+    (proc@,O wholeUint8@5 x . .
+     (params@G
+      (param@1 x . . float@3 .))uint8@C
+     (pragmas@Y inline@2).
+     (stmts@l
+      (call@5 uint8~5 x@1)))
+    (proc@,P wrappedUint8@5 x .
+     (typevars@I
+      (typevar@1 S . . . .))
+     (params@L
+      (param@1 x . . S@3 .))uint8@8
+     (pragmas@Z inline@2).
+     (stmts@m
+      (cast uint8@5 x@C)))
+    (proc@,Q wholeUint16@5 x . .
+     (params@H
+      (param@1 x . . float@3 .))uint16@C
+     (pragmas@a inline@2).
+     (stmts@n
+      (call@6 uint16~6 x@1)))
+    (proc@,R wrappedUint16@5 x .
+     (typevars@J
+      (typevar@1 S . . . .))
+     (params@M
+      (param@1 x . . S@3 .))uint16@8
+     (pragmas@b inline@2).
+     (stmts@o
+      (cast uint16@5 x@D)))
+    (proc@,S wholeUint32@5 x . .
+     (params@H
+      (param@1 x . . float@3 .))uint32@C
+     (pragmas@a inline@2).
+     (stmts@n
+      (call@6 uint32~6 x@1)))
+    (proc@,T wrappedUint32@5 x .
+     (typevars@J
+      (typevar@1 S . . . .))
+     (params@M
+      (param@1 x . . S@3 .))uint32@8
+     (pragmas@b inline@2).
+     (stmts@o
+      (cast uint32@5 x@D)))
+    (proc@,U wrappedInt64@5 x .
+     (typevars@I
+      (typevar@1 S . . . .))
+     (params@L
+      (param@1 x . . S@3 .))int64@8
+     (pragmas@Z inline@2).
+     (stmts@m
+      (cast int64@5 x@C)))
+    (proc@,V wrappedUint64@5 x .
+     (typevars@J
+      (typevar@1 S . . . .))
+     (params@M
+      (param@1 x . . S@3 .))uint64@8
+     (pragmas@b inline@2).
+     (stmts@o
+      (cast uint64@5 x@D)))))))

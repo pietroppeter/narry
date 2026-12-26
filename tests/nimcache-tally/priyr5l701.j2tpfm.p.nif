@@ -1,0 +1,144 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/compat/printing.nim
+ (comment)
+ (when@,9
+  (elif@5
+   (call@7 defined~7 nimony@1)
+   (stmts~3,1
+    (import
+     (infix@A / std~3 syncio@1))
+    (import@,1
+     (prefix@7 \2E\2E/ dtypes@3)
+     (prefix@I \2E\2E/ backend@3)
+     (prefix@U \2E\2E/ scalars@3)
+     (prefix@g \2E\2E/ complexnumbers@3)
+     (prefix@z \2E\2E/ limits@3))
+    (proc@,3 write@5 x . .
+     (params@B
+      (param@1 f . . File@3 .)
+      (param@A a . . Array@3 .)). . .
+     (stmts@2,1
+      (comment)
+      (call@5,1 write~5 f@1
+       (prefix@4 $ a@1))))
+    (proc@,7 write@5 x . .
+     (params@B
+      (param@1 f . . File@3 .)
+      (param@A s . . Scalar@3 .)). . .
+     (stmts@2,1
+      (comment)
+      (call@5,1 write~5 f@1
+       (prefix@4 $ s@1))))
+    (proc@,B write@5 x . .
+     (params@B
+      (param@1 f . . File@3 .)
+      (param@A z . .
+       (at@A Complex~7 float@1).)). . .
+     (stmts@2,1
+      (comment)
+      (call@5,1 write~5 f@1
+       (prefix@4 $ z@1))))
+    (proc@,F write@5 x . .
+     (params@B
+      (param@1 f . . File@3 .)
+      (param@A s . .
+       (at@6 seq~3
+        (at@8 Complex~7 float@1)).)). . .
+     (stmts@2,1
+      (comment)
+      (call@5,1 write~5 f@1 "\40\5B"@4)
+      (var@4,2 k . . . 0@4)
+      (while@,3
+       (infix@8 < k~2
+        (dot@3 s~1 len@1))
+       (stmts@2,1
+        (if
+         (elif@3
+          (infix@2 > k~2 0@2)
+          (stmts@7
+           (call@5 write~5 f@1 ", "@4))))
+        (call@5,1 write~5 f@1
+         (prefix@4 $
+          (at@2 s~1 k@1)))
+        (asgn@2,2 k~2
+         (infix@4 \2B k~2 1@2))))
+      (call@5,7 write~5 f@1 "\5D"@4)))
+    (proc@,P write@5 x . .
+     (params@B
+      (param@1 f . . File@3 .)
+      (param@A s . .
+       (at@6 seq~3 int@1).)). . .
+     (stmts@2,1
+      (comment)
+      (call@5,1 write~5 f@1
+       (prefix@4 $ s@1))))
+    (proc@,T write@5 x . .
+     (params@B
+      (param@1 f . . File@3 .)
+      (param@A s . .
+       (at@6 seq~3 float@1).)). . .
+     (stmts@2,1
+      (comment)
+      (call@5,1 write~5 f@1
+       (prefix@4 $ s@1))))
+    (proc@,X write@5 x . .
+     (params@B
+      (param@1 f . . File@3 .)
+      (param@A s . .
+       (at@6 seq~3 bool@1).)). . .
+     (stmts@2,1
+      (comment)
+      (call@5,1 write~5 f@1
+       (prefix@4 $ s@1))))
+    (proc@,b write@5 x . .
+     (params@B
+      (param@1 f . . File@3 .)
+      (param@A s . .
+       (at@6 seq~3
+        (at@4 seq~3 float@1)).)). . .
+     (stmts@2,1
+      (comment)
+      (call@5,1 write~5 f@1
+       (prefix@4 $ s@1))))
+    (proc@,f write@5 x . .
+     (params@B
+      (param@1 f . . File@3 .)
+      (param@A info . . FloatInfo@6 .)). . .
+     (stmts@2,1
+      (comment)
+      (call@5,1 write~5 f@1
+       (prefix@4 $ info@1))))
+    (proc@,j write@5 x . .
+     (params@B
+      (param@1 f . . File@3 .)
+      (param@A info . . IntInfo@6 .)). . .
+     (stmts@2,1
+      (comment)
+      (call@5,1 write~5 f@1
+       (prefix@4 $ info@1))))
+    (proc@,n write@5 x . .
+     (params@B
+      (param@1 f . . File@3 .)
+      (param@A s . .
+       (at@6 seq~3 DType@1).)). . .
+     (stmts@2,1
+      (comment)
+      (call@5,1 write~5 f@1 "\40\5B"@4)
+      (var@4,2 k . . . 0@4)
+      (while@,3
+       (infix@8 < k~2
+        (dot@3 s~1 len@1))
+       (stmts@2,1
+        (if
+         (elif@3
+          (infix@2 > k~2 0@2)
+          (stmts@7
+           (call@5 write~5 f@1 ", "@4))))
+        (call@5,1 write~5 f@1
+         (prefix@4 $
+          (at@2 s~1 k@1)))
+        (asgn@2,2 k~2
+         (infix@4 \2B k~2 1@2))))
+      (call@5,7 write~5 f@1 "\5D"@4)))))))

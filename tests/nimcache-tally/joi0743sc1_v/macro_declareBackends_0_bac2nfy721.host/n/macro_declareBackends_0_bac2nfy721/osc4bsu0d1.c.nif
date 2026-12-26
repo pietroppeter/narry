@@ -1,0 +1,243 @@
+(.nif27)
+(.indexat 8691             )
+(stmts@,3,/root/.local/nimony/lib/std/private/oscommons.nim
+ (type@H,6 :PathComponent.0.~F .~F
+  (enum@2
+   (u 8)
+   (efld~F,5 :pcFile.0. 0)
+   (efld~F,6 :pcLinkToFile.0. 1)
+   (efld~F,7 :pcDir.0. 2)
+   (efld~F,8 :pcLinkToDir.0. 3)))
+ (proc@4,e :c_rename.0.@5
+  (params@D
+   (param@1 :oldname.0 .
+    (aptr@I
+     (c 8)))
+   (param@A :newname.0 .
+    (aptr@9
+     (c 8))))
+  (i@b,e,/root/.local/nimony/lib/std/system/ctypes.nim 32
+   (importc "int"))
+  (pragmas@l
+   (importc "rename")
+   (smry~l writeGlobal readGlobal callsUnknown
+    (param 0 0 reads writes slot escapes)
+    (param 1 1 reads writes slot escapes))).)
+ (proc@2,1F :tryMoveFSObject.0.@5
+  (params@L
+   (param@1 :source.0 . string.0.sysvq0asl@E)
+   (param@9 :dest.0 . string.0.sysvq0asl@6)
+   (param@N :isDir.0 .
+    (bool@7)))`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAbool.dir38pj6l@p
+  (pragmas
+   (smry writeGlobal readGlobal callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)
+    (param 2 2)))
+  (stmts@2,1
+   (var :result.1 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAbool.dir38pj6l@E,1K,/root/.local/nimony/lib/std/system/basic_types.nim .@E,1K,/root/.local/nimony/lib/std/system/basic_types.nim)
+   (asgn
+    (dot result.1 fld.0 0)0@4,5,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)
+   (stmts@2,C
+    (var@4 :source.1 . string.0.sysvq0asl@S,~D
+     (call@9 =dup.2.sysvq0asl source.0))
+    (var@4,1 :dest.1 . string.0.sysvq0asl@S,~E
+     (call@7 =dup.2.sysvq0asl dest.0))
+    (var@P,2 :`x.6 .
+     (aptr@H,I6,/root/.local/nimony/lib/std/system/stringimpl.nim
+      (c 8))
+     (call toCString.0.sysvq0asl
+      (haddr~7 source.1)))
+    (var@f,2 :`x.7 .
+     (aptr@H,I6,/root/.local/nimony/lib/std/system/stringimpl.nim
+      (c 8))
+     (call toCString.0.sysvq0asl
+      (haddr~5 dest.1)))
+    (var@9,2 :`x.8 .
+     (i@b,e,/root/.local/nimony/lib/std/system/ctypes.nim 32
+      (importc "int"))
+     (call c_rename.0. `x.6@G `x.7@W))
+    (asgn@7,2
+     (dot result.1 fld.1 0)
+     (eq@j `x.8~h
+      (suf@3 0 "i32"))))
+   (ite@,G
+    (not@3
+     (dot@4 result.1 fld.1 0))
+    (stmts@2,1
+     (scope
+      (var@4 :err.0 .
+       (i@Q,6,/root/.local/nimony/lib/std/oserrors.nim 32)
+       (call@6 osLastError.0.osezuyu63))
+      (var@4,1 :isAccessDeniedError.0 .
+       (bool@E,1K,/root/.local/nimony/lib/std/system/basic_types.nim)
+       (call@4,5 ==.0.osezuyu63 err.0~4
+        (conv@8
+         (i@Q,6,/root/.local/nimony/lib/std/oserrors.nim 32)
+         (suf@F,S,/root/.local/nimony/lib/std/posix/linux/consts.nim 18 "i32"))))
+      (ite@,7
+       (not@3 isAccessDeniedError.0@4)
+       (stmts@2,1
+        (scope
+         (var@d :`x.9 .
+          (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+          (call len.4.sysvq0asl source.1~E))
+         (var@d :`x.10 .
+          (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+          (call len.4.sysvq0asl dest.1@3))
+         (var@d :`dc.1 . string.0.sysvq0asl
+          (call newStringOfCap.0.sysvq0asl
+           (add
+            (i 64)
+            (add
+             (i 64)`x.9 `x.10)3)))
+         (call@d add.2.sysvq0asl
+          (haddr `dc.1)
+          (oconstr~L string.0.sysvq0asl
+           (kv bytes.0 10241u)
+           (kv more.0
+            (nil))))
+         (call@d add.2.sysvq0asl
+          (haddr `dc.1)source.1~E)
+         (call@d add.2.sysvq0asl
+          (haddr `dc.1)
+          (oconstr~5 string.0.sysvq0asl
+           (kv bytes.0 2108418u)
+           (kv more.0
+            (nil))))
+         (call@d add.2.sysvq0asl
+          (haddr `dc.1)dest.1@3)
+         (stmts
+          (var :`canRaise.0 . ErrorCode.0.sysvq0asl
+           (call raiseOSError.0.osezuyu63 err.0@D `dc.1@d))
+          (ite `canRaise.0
+           (stmts
+            (asgn
+             (dot result.1 fld.0 0)`canRaise.0)
+            (call =destroy.2.sysvq0asl `dc.1)
+            (call =destroy.2.sysvq0asl dest.1)
+            (call =destroy.2.sysvq0asl source.1)
+            (ret result.1)).))
+         (call =destroy.2.sysvq0asl `dc.1))).@2,1))).@4,9)
+   (call =destroy.2.sysvq0asl dest.1)
+   (call =destroy.2.sysvq0asl source.1)
+   (ret@h,P result.1)))
+ (proc@2,1k :fileExists.0.@5
+  (params@G
+   (param@1 :filename.0 . string.0.sysvq0asl@A))
+  (bool@K)
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts@2,1
+   (var :result.2 .
+    (bool@E,1K,/root/.local/nimony/lib/std/system/basic_types.nim).@E,1K,/root/.local/nimony/lib/std/system/basic_types.nim)
+   (stmts@2,O
+    (stmts@N)
+    (var@4 :res.0 . Stat.0.pososrh1q1@3,~15
+     (oconstr@J Stat.0.pososrh1q1~G,~15
+      (kv st_dev.0
+       (suf@n,F,/root/.local/nimony/lib/std/system/defaults.nim 0u "u64"))
+      (kv st_ino.0
+       (suf@n,F,/root/.local/nimony/lib/std/system/defaults.nim 0u "u64"))
+      (kv st_nlink.0
+       (suf@n,F,/root/.local/nimony/lib/std/system/defaults.nim 0u "u64"))
+      (kv st_mode.0
+       (suf@n,D,/root/.local/nimony/lib/std/system/defaults.nim 0u "u32"))
+      (kv st_uid.0
+       (suf@n,D,/root/.local/nimony/lib/std/system/defaults.nim 0u "u32"))
+      (kv st_gid.0
+       (suf@n,D,/root/.local/nimony/lib/std/system/defaults.nim 0u "u32"))
+      (kv pad0.0
+       (suf@l,C,/root/.local/nimony/lib/std/system/defaults.nim 0 "i32"))
+      (kv st_rdev.0
+       (suf@n,F,/root/.local/nimony/lib/std/system/defaults.nim 0u "u64"))
+      (kv st_size.0
+       (suf@l,E,/root/.local/nimony/lib/std/system/defaults.nim 0 "i64"))
+      (kv st_blksize.0
+       (suf@l,E,/root/.local/nimony/lib/std/system/defaults.nim 0 "i64"))
+      (kv st_blocks.0
+       (suf@l,E,/root/.local/nimony/lib/std/system/defaults.nim 0 "i64"))
+      (kv st_atim.0
+       (oconstr Timespec.0.pososrh1q1@D,O,/root/.local/nimony/lib/std/posix/linux/amd64/types.nim
+        (kv tv_sec.0
+         (suf@l,E,/root/.local/nimony/lib/std/system/defaults.nim 0 "i64"))
+        (kv tv_nsec.0
+         (suf@l,E,/root/.local/nimony/lib/std/system/defaults.nim 0 "i64"))))
+      (kv st_mtim.0
+       (oconstr Timespec.0.pososrh1q1@D,O,/root/.local/nimony/lib/std/posix/linux/amd64/types.nim
+        (kv tv_sec.0
+         (suf@l,E,/root/.local/nimony/lib/std/system/defaults.nim 0 "i64"))
+        (kv tv_nsec.0
+         (suf@l,E,/root/.local/nimony/lib/std/system/defaults.nim 0 "i64"))))
+      (kv st_ctim.0
+       (oconstr Timespec.0.pososrh1q1@D,O,/root/.local/nimony/lib/std/posix/linux/amd64/types.nim
+        (kv tv_sec.0
+         (suf@l,E,/root/.local/nimony/lib/std/system/defaults.nim 0 "i64"))
+        (kv tv_nsec.0
+         (suf@l,E,/root/.local/nimony/lib/std/system/defaults.nim 0 "i64"))))
+      (kv glibcReserved.0
+       (aconstr `t.0.IAarrayAiS64ZS3.dir38pj6l@X,d,/root/.local/nimony/lib/std/system/defaults.nim))))
+    (var@4,1 :filename.1 . string.0.sysvq0asl@J,~Q
+     (call@B =dup.2.sysvq0asl filename.0))
+    (var@k,2 :`x.12 .
+     (bool).)
+    (var@L,2 :`x.13 .
+     (aptr@H,I6,/root/.local/nimony/lib/std/system/stringimpl.nim
+      (c 8))
+     (call toCString.0.sysvq0asl
+      (haddr~9 filename.1)))
+    (var@7,2 :`x.14 .
+     (i@b,e,/root/.local/nimony/lib/std/system/ctypes.nim 32
+      (importc "int"))
+     (call stat.0.pososrh1q1 `x.13@E
+      (haddr@P res.0)))
+    (ite@k,2
+     (le@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim
+      (suf@k,2E,/root/.local/nimony/lib/std/private/oscommons.nim 0 "i32")`x.14@D,2E,/root/.local/nimony/lib/std/private/oscommons.nim)
+     (stmts
+      (scope
+       (var@4 :`x.15 .
+        (bool@D,1m,/root/.local/nimony/lib/std/posix/posix.nim)
+        (call S_ISREG.0.pososrh1q1
+         (dot@B res.0~3 st_mode.0 0)))
+       (asgn@4 `x.12 `x.15)))
+     (stmts
+      (scope
+       (asgn `x.12
+        (false)))))
+    (call~2,~O =destroy.2.sysvq0asl filename.1)
+    (ret@,2 `x.12@k))
+   (ret@m,Q result.2)))
+ (type@b,P,/root/.local/nimony/lib/std/system/openarrays.nim :openArray.0.Ij9i6zj.alg6wab0a .
+  (object~A,~J .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (i@S,R,/root/.local/nimony/lib/std/posix/linux/amd64/types.nim 64)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@,12 :`t.0.IAtupleSX50athX43omponentX2e0X2eosc4bsu0d1Abool. .
+  (object .
+   (fld@,1 :fld.0 . PathComponent.0.)
+   (fld@,1 :fld.1 .
+    (bool))))
+ (type@X,d,/root/.local/nimony/lib/std/system/defaults.nim :`t.0.IAarrayAiS64ZS3.dir38pj6l .
+  (array
+   (i@S,R,/root/.local/nimony/lib/std/posix/linux/amd64/types.nim 64)3@S,R,/root/.local/nimony/lib/std/posix/linux/amd64/types.nim))
+ (type@S,R,/root/.local/nimony/lib/std/posix/linux/amd64/types.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAbool.dir38pj6l .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@d,1I,/root/.local/nimony/lib/std/private/oscommons.nim :fld.1 .
+    (bool)))))(.index@,3,/root/.local/nimony/lib/std/private/oscommons.nim
+ (h PathComponent.0. 97)
+ (x@J,6 pcFile.0. 54)
+ (x@J,6 pcLinkToFile.0. 27)
+ (x@J,6 pcDir.0. 33)
+ (x@J,6 pcLinkToDir.0. 26)
+ (x c_rename.0. 34)
+ (x tryMoveFSObject.0. 387)
+ (x fileExists.0. 3521)
+ (h openArray.0.Ij9i6zj.alg6wab0a 3605)
+ (h `t.0.IAtupleSX50athX43omponentX2e0X2eosc4bsu0d1Abool. 253)
+ (h `t.0.IAarrayAiS64ZS3.dir38pj6l 152)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAbool.dir38pj6l 235))

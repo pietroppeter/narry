@@ -1,0 +1,15 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-deps")
+(stmts
+ (import
+  (infix / std macros))
+ (define narryBackends
+  (strdefine)"")
+ (include
+  (when
+   (call defined nimony))backendsbody)
+ (include
+  (when
+   (prefix not
+    (call defined nimony)))backendsbody))

@@ -1,0 +1,1746 @@
+(.nif27)
+(.indexat 69056            )
+(stmts@,7,/root/.local/nimony/src/lib/nifcoreparse.nim
+ (const@I,5n :strlit.0.I4763289261857377494. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 32)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "suffix token is not a value head")))
+ (type@9,S :Parent.0.~7 .~7 `t.0.IAtupleSX46ileX49dX2e0X2elinxafkvx1AiS32ZAiS32.@2)
+ (proc@,4E :emitRelLineInfo.0.@5
+  (params@K
+   (param@1 :bld.0 .
+    (ptr@5 Builder.0.nifjp9lau1@4))
+   (param@J :abs.0 . NifLineInfo.0.nif0bno621@D)
+   (param@O :parent.0 . NifLineInfo.0.nif0bno621@8)
+   (param@j :pool.1 .
+    (ptr@A,5q,/root/.local/nimony/src/lib/nifcore.nim `t.0.IArefSX50oolX2eX4fbjX2e0X2enif0bno621.linkjwbig))
+   (param@1,1 :emitComment.0 .
+    (bool@U,~31))).
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)
+    (param 2 2 reads writes escapes)
+    (param 3 3 reads escapes)
+    (param 4 4 reads)))
+  (stmts@2,2
+   (var@G,5 :`x.71 .
+    (bool@D,16,/root/.local/nimony/src/lib/lineinfos.nim)
+    (call isValid.1.linxafkvx1
+     (dot~6 abs.0~3 file.0 0)))
+   (ite@,5
+    (not@3 `x.71@D)
+    (stmts@P
+     (scope
+      (ret .))).@P)
+   (var@4,6 :line.0 .
+    (i@H,43,/root/.local/nimony/src/lib/nifcore.nim 32)
+    (dot@A abs.0~3 line.0 0))
+   (var@4,7 :col.0 .
+    (i@H,43,/root/.local/nimony/src/lib/nifcore.nim 32)
+    (dot@9 abs.0~3 col.0 0))
+   (var@4,8 :fileStr.0 . string.0.sysvq0asl
+    (oconstr@A string.0.sysvq0asl
+     (kv bytes.0 0u)
+     (kv more.0
+      (nil))))
+   (var@F,9 :`x.72 .
+    (bool@D,16,/root/.local/nimony/src/lib/lineinfos.nim)
+    (call isValid.1.linxafkvx1
+     (dot~6 parent.0~6 file.0 0)))
+   (ite@,9 `x.72@F
+    (stmts@2,1
+     (scope
+      (var@9,1h,/root/.local/nimony/lib/std/system/comparisons.nim :`x.73 .
+       (bool@G,k,/root/.local/nimony/src/lib/lineinfos.nim)
+       (call ==.0.linxafkvx1
+        (dot@A,4X,/root/.local/nimony/src/lib/nifcoreparse.nim abs.0~3 file.0 0)
+        (dot@P,4X,/root/.local/nimony/src/lib/nifcoreparse.nim parent.0~6 file.0 0)))
+      (ite
+       (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim `x.73@7)
+       (stmts@S
+        (scope
+         (var@E :`x.74 .
+          (ptr@Y,2c,/root/.local/nimony/src/lib/bitabs.nim string.0.sysvq0asl@W,5y,/root/.local/nimony/src/lib/nifcore.nim)
+          (call \5B\5D.0.Io78pjy1.nif0bno621
+           (haddr
+            (dot
+             (dot
+              (deref pool.1~4)d.00 0)filenames.0 0))
+           (dot@E abs.0~3 file.0 0)))
+         (asgn@8 fileStr.0
+          (call@6 =dup.2.sysvq0asl
+           (deref `x.74))))).@g)
+      (var@B,1 :`x.75 .
+       (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+       (call len.4.sysvq0asl fileStr.0~8))
+      (ite@,1
+       (eq@F `x.75~4 0@3)
+       (stmts@2,1
+        (scope
+         (asgn@5 line.0
+          (sub@B
+           (i@G,u,/root/.local/nimony/lib/std/system/arithmetics.nim 32)
+           (dot~6 abs.0~3 line.0 0)
+           (dot@8 parent.0~6 line.0 0)))
+         (asgn@4,1 col.0
+          (sub@A
+           (i@G,u,/root/.local/nimony/lib/std/system/arithmetics.nim 32)
+           (dot~5 abs.0~3 col.0 0)
+           (dot@8 parent.0~6 col.0 0))))).@O,2)))
+    (stmts
+     (scope
+      (stmts@2,6
+       (var@E :`x.76 .
+        (ptr@Y,2c,/root/.local/nimony/src/lib/bitabs.nim string.0.sysvq0asl@W,5y,/root/.local/nimony/src/lib/nifcore.nim)
+        (call \5B\5D.0.Io78pjy1.nif0bno621
+         (haddr
+          (dot
+           (dot
+            (deref pool.1~4)d.00 0)filenames.0 0))
+         (dot@E abs.0~3 file.0 0)))
+       (asgn@8 fileStr.0
+        (call@6 =dup.2.sysvq0asl
+         (deref `x.76)))))))
+   (call@4,G attachLineInfo.0.nifjp9lau1 bld.0~4 col.0@F line.0@K fileStr.0@Q)
+   (ite@3,H
+    (not emitComment.0)
+    (stmts
+     (jmp ´ce.2)).)
+   (lab@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim :´cz.3)
+   (ite@9,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+    (eq
+     (dot@V,4e,/root/.local/nimony/src/lib/nifcoreparse.nim abs.0~3 comment.0 0)
+     (suf@i,4e,/root/.local/nimony/src/lib/nifcoreparse.nim 0u "u32"))
+    (stmts
+     (jmp ´ce.2)).)
+   (lab@,H :´ct.1)
+   (scope@2,I
+    (var@M :`x.77 .
+     (ptr@Y,2c,/root/.local/nimony/src/lib/bitabs.nim string.0.sysvq0asl@V,5w,/root/.local/nimony/src/lib/nifcore.nim)
+     (call \5B\5D.0.I8dhrvw.linkjwbig
+      (haddr
+       (dot
+        (dot
+         (deref pool.1~4)d.00 0)strings.0 0))
+      (dot@C abs.0~3 comment.0 0)))
+    (call@4 attachComment.0.nifjp9lau1 bld.0~4
+     (deref@I `x.77)))
+   (lab@,H :´ce.2)
+   (call =destroy.2.sysvq0asl fileStr.0)))
+ (proc@,4a :emitFloatLit.0.@5
+  (params@H
+   (param@1 :bld.1 .
+    (ptr@5 Builder.0.nifjp9lau1@4))
+   (param@J :v.0 .
+    (f@3 64))
+   (param@V :abs.1 . NifLineInfo.0.nif0bno621@D)
+   (param@a :parent.1 . NifLineInfo.0.nif0bno621@8)
+   (param@1,1 :pool.2 .
+    (ptr@A,5q,/root/.local/nimony/src/lib/nifcore.nim `t.0.IArefSX50oolX2eX4fbjX2e0X2enif0bno621.linkjwbig))).
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)
+    (param 2 2 reads writes escapes)
+    (param 3 3 reads writes escapes)
+    (param 4 4 reads escapes)))
+  (stmts@2,2
+   (var@4,5 :fc.0 . FloatClass.0.comn7pom51@8,13,/root/.local/nimony/lib/std/math/frexp.nim
+    (call@5 classify.0.I2hes93. v.0@9))
+   (case@,6 fc.0@5
+    (of@,1
+     (ranges 5@4,1b,/root/.local/nimony/lib/std/math/common.nim 4@4,1a,/root/.local/nimony/lib/std/math/common.nim 6@4,1c,/root/.local/nimony/lib/std/math/common.nim)
+     (stmts@2,1
+      (scope
+       (var@C :`x.78 . string.0.sysvq0asl .)
+       (call@C =wasMoved.2.sysvq0asl
+        (haddr `x.78))
+       (ite@C
+        (eq@6 fc.0~3 5@4,1b,/root/.local/nimony/lib/std/math/common.nim)
+        (stmts@3
+         (scope
+          (asgn@D `x.78
+           (oconstr string.0.sysvq0asl
+            (kv bytes.0 1718511875u)
+            (kv more.0
+             (nil))))))
+        (stmts
+         (scope
+          (ite
+           (eq@U fc.0~3 4@4,1a,/root/.local/nimony/lib/std/math/common.nim)
+           (stmts@R
+            (scope
+             (asgn@D `x.78
+              (oconstr string.0.sysvq0asl
+               (kv bytes.0 1851878915u)
+               (kv more.0
+                (nil))))))
+           (stmts
+            (scope
+             (stmts@k
+              (asgn@6 `x.78
+               (oconstr string.0.sysvq0asl
+                (kv bytes.0 28831846609808902u)
+                (kv more.0
+                 (nil)))))))))))
+       (call@4 addTree.0.nifjp9lau1 bld.1~4 `x.78@8)
+       (call@,1 emitRelLineInfo.0. bld.1@G abs.1@L parent.1@Q pool.2@Y
+        (true@V,~W))
+       (call@4,2 endTree.0.nifjp9lau1 bld.1~4)
+       (call =destroy.2.sysvq0asl `x.78))))
+    (else@,5
+     (stmts@2,1
+      (scope
+       (call@4 addFloatLit.0.nifjp9lau1 bld.1~4 v.0@C
+        (conv@v,4l,/root/.local/nimony/src/lib/nifbuilder.nim
+         (i~9,~2 32)0)
+        (conv@1C,4l,/root/.local/nimony/src/lib/nifbuilder.nim
+         (i~Q,~2 32)0)
+        (oconstr@1M,4l,/root/.local/nimony/src/lib/nifbuilder.nim string.0.sysvq0asl
+         (kv bytes.0 0u)
+         (kv more.0
+          (nil))))
+       (call@,1 emitRelLineInfo.0. bld.1@G abs.1@L parent.1@Q pool.2@Y
+        (true@V,~a))))))))
+ (proc@,4r :emitValueWithLineInfo.0.@5
+  (params@Q
+   (param@1 :bld.2 .
+    (ptr@5 Builder.0.nifjp9lau1@4))
+   (param@J :c.0 .
+    (ptr@3 Cursor.0.nif0bno621@4))
+   (param@1,1 :cur.0 .
+    (ptr@5 NifLineInfo.0.nif0bno621@4))
+   (param@1,2 :parents.1 .
+    (ptr@9 seq.0.I7lry08.@7))
+   (param@1,3 :tags.0 .
+    (ptr@D,62,/root/.local/nimony/src/lib/nifcore.nim `t.0.IArefSX54agX50oolX2eX4fbjX2e0X2enif0bno621.nif0bno621))
+   (param@G,3 :pool.3 .
+    (ptr@A,5q,/root/.local/nimony/src/lib/nifcore.nim `t.0.IArefSX50oolX2eX4fbjX2e0X2enif0bno621.linkjwbig))).
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)
+    (param 2 2 reads writes)
+    (param 3 3 reads writes escapes)
+    (param 4 4 reads escapes)
+    (param 5 5 reads writes escapes)))
+  (stmts@2,4
+   (var@4,3 :li.0 . NifLineInfo.0.nif0bno621@I,~4T
+    (call@5 rawLineInfo.0.nif0bno621
+     (deref@C c.0)))
+   (var@A,4 :`x.79 . NifLineInfo.0.nif0bno621@C,~4U .@C,~4U)
+   (var@G,4 :`x.80 .
+    (bool@I,4C,/root/.local/nimony/src/lib/nifcore.nim)
+    (call isValid.0.nif0bno621 li.0~3))
+   (ite@A,4 `x.80@6
+    (stmts@3
+     (scope
+      (asgn@C `x.79 li.0)))
+    (stmts
+     (scope
+      (stmts@I
+       (asgn@6 `x.79
+        (deref cur.0))))))
+   (var@4,4 :abs.2 . NifLineInfo.0.nif0bno621@I,~4U `x.79@6)
+   (var@6,5 :`x.81 .
+    (bool@I,4C,/root/.local/nimony/src/lib/nifcore.nim)
+    (call isValid.0.nif0bno621 li.0~3))
+   (ite@,5 `x.81@6
+    (stmts@2,1
+     (scope
+      (asgn@4
+       (deref~4 cur.0)li.0@2)
+      (asgn@C,1
+       (dot~9
+        (deref~3 cur.0)comment.0 0)
+       (conv@7
+        (u@K,1a,/root/.local/nimony/src/lib/nifcore.nim 32)0@1)))).@M,2)
+   (var@7,8 :`x.82 . NifKind.0.nif0bno621@D,Eo,/root/.local/nimony/src/lib/nifcore.nim
+    (call kind.1.nif0bno621
+     (deref~2 c.0)))
+   (case@,8 `x.82@7
+    (of@,1
+     (ranges 9@4,1J,/root/.local/nimony/src/lib/nifcore.nim)
+     (stmts@2,1
+      (scope
+       (var@4 :escaped.0 .
+        (bool@h,~3r)
+        (call@A isEscapedTag.0.nif0bno621
+         (deref@D c.0)))
+       (var@M,1 :`x.83 .
+        (u@K,1Z,/root/.local/nimony/src/lib/nifcore.nim 32)
+        (call resolvedTagId.0.nif0bno621
+         (deref@E c.0)))
+       (var@G,1 :`x.84 .
+        (ptr@Y,2c,/root/.local/nimony/src/lib/bitabs.nim string.0.sysvq0asl@Q,63,/root/.local/nimony/src/lib/nifcore.nim)
+        (call \5B\5D.0.I9s9frx1.nif0bno621
+         (haddr
+          (dot
+           (dot
+            (deref tags.0~4)d.00 0)tags.0 0))`x.83@6))
+       (call@4,1 addTree.0.nifjp9lau1 bld.2~4
+        (deref@C `x.84))
+       (var@2,AN,/root/.local/nimony/lib/std/system.nim :`x.85 .
+        (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim)
+        (call \5B\5D.8.If5qux31.
+         (haddr@U,5E,/root/.local/nimony/src/lib/nifcoreparse.nim
+          (deref parents.1))
+         (sub@8
+          (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (dot~5
+           (deref@U,5E,/root/.local/nimony/src/lib/nifcoreparse.nim parents.1)len.0 0)1@d,5E,/root/.local/nimony/src/lib/nifcoreparse.nim)))
+       (call@,2 emitRelLineInfo.0. bld.2@G abs.2@L
+        (deref@2,AN,/root/.local/nimony/lib/std/system.nim `x.85)pool.3@d
+        (true@V,~s))
+       (call@8,3 add.0.I5uz3pw. parents.1~8 abs.2@4)
+       (stmts@2,MB,/root/.local/nimony/src/lib/nifcore.nim
+        (var@4,3 :cursorScope.0 . CursorScope.0.nif0bno621@B,~1D
+         (call@E enterScope.0.nif0bno621 c.0@4,5G,/root/.local/nimony/src/lib/nifcoreparse.nim))
+        (stmts@6,5H,/root/.local/nimony/src/lib/nifcoreparse.nim
+         (ite escaped.0@3
+          (stmts@C
+           (scope
+            (call@2 inc.0.nif0bno621 c.0~2))).@C)
+         (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+          (lt 0@A,Kz,/root/.local/nimony/src/lib/nifcore.nim
+           (dot@3,Kz,/root/.local/nimony/src/lib/nifcore.nim
+            (deref@C,5I,/root/.local/nimony/src/lib/nifcoreparse.nim c.0)rem.0 0))
+          (stmts
+           (loop
+            (stmts
+             (stmts@8,5J,/root/.local/nimony/src/lib/nifcoreparse.nim
+              (scope
+               (call emitValueWithLineInfo.0. bld.2@M c.0@R cur.0@U parents.1@Z tags.0@i pool.3@o)))
+             (continue
+              (lt 0@A,Kz,/root/.local/nimony/src/lib/nifcore.nim
+               (dot@3,Kz,/root/.local/nimony/src/lib/nifcore.nim
+                (deref@C,5I,/root/.local/nimony/src/lib/nifcoreparse.nim c.0)rem.0 0)))))).@3,Kz,/root/.local/nimony/src/lib/nifcore.nim)
+         (lab@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim :´lx.1))
+        (call@,5 leaveScope.0.nif0bno621 c.0@4,5G,/root/.local/nimony/src/lib/nifcoreparse.nim cursorScope.0@E))
+       (var@G,MG,/root/.local/nimony/src/lib/nifcore.nim :`x.86 . NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim
+        (call@K,5K,/root/.local/nimony/src/lib/nifcoreparse.nim pop.0.Id670bu. parents.1~8))
+       (call@4,9 endTree.0.nifjp9lau1 bld.2~4))))
+    (of@,C
+     (ranges 0@4,1A,/root/.local/nimony/src/lib/nifcore.nim)
+     (stmts@2,1
+      (scope
+       (call@4 addEmpty.0.nifjp9lau1 bld.2~4 1@d,4M,/root/.local/nimony/src/lib/nifbuilder.nim)
+       (var@2,AN,/root/.local/nimony/lib/std/system.nim :`x.87 .
+        (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim)
+        (call \5B\5D.8.If5qux31.
+         (haddr@k,5N,/root/.local/nimony/src/lib/nifcoreparse.nim
+          (deref parents.1))
+         (sub@8
+          (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (dot~5
+           (deref@k,5N,/root/.local/nimony/src/lib/nifcoreparse.nim parents.1)len.0 0)1@t,5N,/root/.local/nimony/src/lib/nifcoreparse.nim)))
+       (call@G emitRelLineInfo.0. bld.2@G abs.2@L
+        (deref@2,AN,/root/.local/nimony/lib/std/system.nim `x.87)pool.3@d
+        (true@F,~11))
+       (call@12 inc.0.nif0bno621 c.0~2))))
+    (of@,E
+     (ranges 8@4,1I,/root/.local/nimony/src/lib/nifcore.nim)
+     (stmts@2,1
+      (scope
+       (var@D :`x.88 . string.0.sysvq0asl@P,Gx,/root/.local/nimony/src/lib/nifcore.nim
+        (call strVal.0.nif0bno621
+         (deref@7 c.0)pool.3@A))
+       (call@4 addIdent.0.nifjp9lau1 bld.2~4 `x.88@9)
+       (var@2,AN,/root/.local/nimony/lib/std/system.nim :`x.89 .
+        (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim)
+        (call \5B\5D.8.If5qux31.
+         (haddr@U,5Q,/root/.local/nimony/src/lib/nifcoreparse.nim
+          (deref parents.1))
+         (sub@8
+          (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (dot~5
+           (deref@U,5Q,/root/.local/nimony/src/lib/nifcoreparse.nim parents.1)len.0 0)1@d,5Q,/root/.local/nimony/src/lib/nifcoreparse.nim)))
+       (call@,1 emitRelLineInfo.0. bld.2@G abs.2@L
+        (deref@2,AN,/root/.local/nimony/lib/std/system.nim `x.89)pool.3@d
+        (true@V,~14))
+       (call@2,2 inc.0.nif0bno621 c.0~2)
+       (call =destroy.2.sysvq0asl `x.88))))
+    (of@,I
+     (ranges 2@4,1C,/root/.local/nimony/src/lib/nifcore.nim)
+     (stmts@2,1
+      (scope
+       (var@E :`x.90 . string.0.sysvq0asl@P,Gx,/root/.local/nimony/src/lib/nifcore.nim
+        (call strVal.0.nif0bno621
+         (deref@7 c.0)pool.3@A))
+       (call@4 addStrLit.0.nifjp9lau1 bld.2~4 `x.90@A)
+       (var@2,AN,/root/.local/nimony/lib/std/system.nim :`x.91 .
+        (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim)
+        (call \5B\5D.8.If5qux31.
+         (haddr@U,5U,/root/.local/nimony/src/lib/nifcoreparse.nim
+          (deref parents.1))
+         (sub@8
+          (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (dot~5
+           (deref@U,5U,/root/.local/nimony/src/lib/nifcoreparse.nim parents.1)len.0 0)1@d,5U,/root/.local/nimony/src/lib/nifcoreparse.nim)))
+       (call@,1 emitRelLineInfo.0. bld.2@G abs.2@L
+        (deref@2,AN,/root/.local/nimony/lib/std/system.nim `x.91)pool.3@d
+        (true@V,~18))
+       (call@2,2 inc.0.nif0bno621 c.0~2)
+       (call =destroy.2.sysvq0asl `x.90))))
+    (of@,M
+     (ranges 6@4,1G,/root/.local/nimony/src/lib/nifcore.nim)
+     (stmts@2,1
+      (scope
+       (var@E :`x.92 . string.0.sysvq0asl@P,IG,/root/.local/nimony/src/lib/nifcore.nim
+        (call symName.0.nif0bno621
+         (deref@8 c.0)pool.3@B))
+       (call@4 addSymbol.0.nifjp9lau1 bld.2~4 `x.92@A)
+       (var@2,AN,/root/.local/nimony/lib/std/system.nim :`x.93 .
+        (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim)
+        (call \5B\5D.8.If5qux31.
+         (haddr@U,5Y,/root/.local/nimony/src/lib/nifcoreparse.nim
+          (deref parents.1))
+         (sub@8
+          (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (dot~5
+           (deref@U,5Y,/root/.local/nimony/src/lib/nifcoreparse.nim parents.1)len.0 0)1@d,5Y,/root/.local/nimony/src/lib/nifcoreparse.nim)))
+       (call@,1 emitRelLineInfo.0. bld.2@G abs.2@L
+        (deref@2,AN,/root/.local/nimony/lib/std/system.nim `x.93)pool.3@d
+        (true@V,~1C))
+       (call@2,2 inc.0.nif0bno621 c.0~2)
+       (call =destroy.2.sysvq0asl `x.92))))
+    (of@,Q
+     (ranges 7@4,1H,/root/.local/nimony/src/lib/nifcore.nim)
+     (stmts@2,1
+      (scope
+       (var@H :`x.94 . string.0.sysvq0asl@P,IG,/root/.local/nimony/src/lib/nifcore.nim
+        (call symName.0.nif0bno621
+         (deref@8 c.0)pool.3@B))
+       (call@4 addSymbolDef.0.nifjp9lau1 bld.2~4 `x.94@D)
+       (var@2,AN,/root/.local/nimony/lib/std/system.nim :`x.95 .
+        (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim)
+        (call \5B\5D.8.If5qux31.
+         (haddr@U,5c,/root/.local/nimony/src/lib/nifcoreparse.nim
+          (deref parents.1))
+         (sub@8
+          (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (dot~5
+           (deref@U,5c,/root/.local/nimony/src/lib/nifcoreparse.nim parents.1)len.0 0)1@d,5c,/root/.local/nimony/src/lib/nifcoreparse.nim)))
+       (call@,1 emitRelLineInfo.0. bld.2@G abs.2@L
+        (deref@2,AN,/root/.local/nimony/lib/std/system.nim `x.95)pool.3@d
+        (true@V,~1G))
+       (call@2,2 inc.0.nif0bno621 c.0~2)
+       (call =destroy.2.sysvq0asl `x.94))))
+    (of@,U
+     (ranges 1@4,1B,/root/.local/nimony/src/lib/nifcore.nim)
+     (stmts@2,1
+      (scope
+       (var@F :`x.96 .
+        (c@D,JV,/root/.local/nimony/src/lib/nifcore.nim 8)
+        (call charLit.0.nif0bno621
+         (deref@8 c.0)))
+       (call@4 addCharLit.0.nifjp9lau1 bld.2~4 `x.96@B)
+       (var@2,AN,/root/.local/nimony/lib/std/system.nim :`x.97 .
+        (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim)
+        (call \5B\5D.8.If5qux31.
+         (haddr@U,5g,/root/.local/nimony/src/lib/nifcoreparse.nim
+          (deref parents.1))
+         (sub@8
+          (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (dot~5
+           (deref@U,5g,/root/.local/nimony/src/lib/nifcoreparse.nim parents.1)len.0 0)1@d,5g,/root/.local/nimony/src/lib/nifcoreparse.nim)))
+       (call@,1 emitRelLineInfo.0. bld.2@G abs.2@L
+        (deref@2,AN,/root/.local/nimony/lib/std/system.nim `x.97)pool.3@d
+        (true@V,~1K))
+       (call@2,2 inc.0.nif0bno621 c.0~2))))
+    (of@,Y
+     (ranges 3@4,1D,/root/.local/nimony/src/lib/nifcore.nim)
+     (stmts@2,1
+      (scope
+       (var@E :`x.98 .
+        (i@D,JD,/root/.local/nimony/src/lib/nifcore.nim 64)
+        (call intVal.0.nif0bno621
+         (deref@7 c.0)))
+       (call@4 addIntLit.0.nifjp9lau1 bld.2~4 `x.98@A)
+       (var@2,AN,/root/.local/nimony/lib/std/system.nim :`x.99 .
+        (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim)
+        (call \5B\5D.8.If5qux31.
+         (haddr@U,5k,/root/.local/nimony/src/lib/nifcoreparse.nim
+          (deref parents.1))
+         (sub@8
+          (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (dot~5
+           (deref@U,5k,/root/.local/nimony/src/lib/nifcoreparse.nim parents.1)len.0 0)1@d,5k,/root/.local/nimony/src/lib/nifcoreparse.nim)))
+       (call@,1 emitRelLineInfo.0. bld.2@G abs.2@L
+        (deref@2,AN,/root/.local/nimony/lib/std/system.nim `x.99)pool.3@d
+        (true@V,~1O))
+       (call@2,2 inc.0.nif0bno621 c.0~2))))
+    (of@,c
+     (ranges 4@4,1E,/root/.local/nimony/src/lib/nifcore.nim)
+     (stmts@2,1
+      (scope
+       (var@F :`x.100 .
+        (u@D,JN,/root/.local/nimony/src/lib/nifcore.nim 64)
+        (call uintVal.0.nif0bno621
+         (deref@8 c.0)))
+       (call@4 addUIntLit.0.nifjp9lau1 bld.2~4 `x.100@B)
+       (var@2,AN,/root/.local/nimony/lib/std/system.nim :`x.101 .
+        (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim)
+        (call \5B\5D.8.If5qux31.
+         (haddr@U,5o,/root/.local/nimony/src/lib/nifcoreparse.nim
+          (deref parents.1))
+         (sub@8
+          (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (dot~5
+           (deref@U,5o,/root/.local/nimony/src/lib/nifcoreparse.nim parents.1)len.0 0)1@d,5o,/root/.local/nimony/src/lib/nifcoreparse.nim)))
+       (call@,1 emitRelLineInfo.0. bld.2@G abs.2@L
+        (deref@2,AN,/root/.local/nimony/lib/std/system.nim `x.101)pool.3@d
+        (true@V,~1S))
+       (call@2,2 inc.0.nif0bno621 c.0~2))))
+    (of@,g
+     (ranges 5@4,1F,/root/.local/nimony/src/lib/nifcore.nim)
+     (stmts@2,1
+      (scope
+       (var@I :`x.102 .
+        (f@D,JR,/root/.local/nimony/src/lib/nifcore.nim 64)
+        (call floatVal.0.nif0bno621
+         (deref@9 c.0)))
+       (var@2,AN,/root/.local/nimony/lib/std/system.nim :`x.103 .
+        (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim)
+        (call \5B\5D.8.If5qux31.
+         (haddr@e,5r,/root/.local/nimony/src/lib/nifcoreparse.nim
+          (deref parents.1))
+         (sub@8
+          (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (dot~5
+           (deref@e,5r,/root/.local/nimony/src/lib/nifcoreparse.nim parents.1)len.0 0)1@n,5r,/root/.local/nimony/src/lib/nifcoreparse.nim)))
+       (call emitFloatLit.0. bld.2@D `x.102@I abs.2@V
+        (deref@2,AN,/root/.local/nimony/lib/std/system.nim `x.103)pool.3@n)
+       (call@2,1 inc.0.nif0bno621 c.0~2))))
+    (of@,j
+     (ranges 10@4,1K,/root/.local/nimony/src/lib/nifcore.nim 11@4,1L,/root/.local/nimony/src/lib/nifcore.nim 12@4,1S,/root/.local/nimony/src/lib/nifcore.nim 13@4,1T,/root/.local/nimony/src/lib/nifcore.nim 14@4,1U,/root/.local/nimony/src/lib/nifcore.nim 15@4,1V,/root/.local/nimony/src/lib/nifcore.nim)
+     (stmts@2,1
+      (scope
+       (stmts@2,R,/root/.local/nimony/lib/std/assertions.nim
+        (stmts@2,6
+         (ite
+          (not@3
+           (false@B,5u,/root/.local/nimony/src/lib/nifcoreparse.nim))
+          (stmts@2,1
+           (scope
+            (call failedAssertImpl.0.assy765wm
+             (oconstr@I,5u,/root/.local/nimony/src/lib/nifcoreparse.nim string.0.sysvq0asl
+              (kv bytes.0 2339735894945526782u)
+              (kv more.0
+               (addr strlit.0.I4763289261857377494.)))))).@I,5u,/root/.local/nimony/src/lib/nifcoreparse.nim)))))))))
+ (proc@,5p :emitValueWithoutLineInfo.0.@5
+  (params@T
+   (param@1 :bld.3 .
+    (ptr@5 Builder.0.nifjp9lau1@4))
+   (param@J :c.1 .
+    (ptr@3 Cursor.0.nif0bno621@4))
+   (param@1,1 :tags.1 .
+    (ptr@D,62,/root/.local/nimony/src/lib/nifcore.nim `t.0.IArefSX54agX50oolX2eX4fbjX2e0X2enif0bno621.nif0bno621))
+   (param@G,1 :pool.4 .
+    (ptr@A,5q,/root/.local/nimony/src/lib/nifcore.nim `t.0.IArefSX50oolX2eX4fbjX2e0X2enif0bno621.linkjwbig))).
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)
+    (param 2 2 reads escapes)
+    (param 3 3 reads writes escapes)))
+  (stmts@2,2
+   (var@7,1 :`x.104 . NifKind.0.nif0bno621@D,Eo,/root/.local/nimony/src/lib/nifcore.nim
+    (call kind.1.nif0bno621
+     (deref~2 c.1)))
+   (case@,1 `x.104@7
+    (of@,1
+     (ranges 9@4,1J,/root/.local/nimony/src/lib/nifcore.nim)
+     (stmts@2,1
+      (scope
+       (var@4 :escaped.1 .
+        (bool@h,~4g)
+        (call@A isEscapedTag.0.nif0bno621
+         (deref@D c.1)))
+       (var@M,1 :`x.105 .
+        (u@K,1Z,/root/.local/nimony/src/lib/nifcore.nim 32)
+        (call resolvedTagId.0.nif0bno621
+         (deref@E c.1)))
+       (var@G,1 :`x.106 .
+        (ptr@Y,2c,/root/.local/nimony/src/lib/bitabs.nim string.0.sysvq0asl@Q,63,/root/.local/nimony/src/lib/nifcore.nim)
+        (call \5B\5D.0.I9s9frx1.nif0bno621
+         (haddr
+          (dot
+           (dot
+            (deref tags.1~4)d.00 0)tags.0 0))`x.105@6))
+       (call@4,1 addTree.0.nifjp9lau1 bld.3~4
+        (deref@C `x.106))
+       (stmts@2,MB,/root/.local/nimony/src/lib/nifcore.nim
+        (var@4,3 :cursorScope.1 . CursorScope.0.nif0bno621@B,~1D
+         (call@E enterScope.0.nif0bno621 c.1@4,63,/root/.local/nimony/src/lib/nifcoreparse.nim))
+        (stmts@6,64,/root/.local/nimony/src/lib/nifcoreparse.nim
+         (ite escaped.1@3
+          (stmts@C
+           (scope
+            (call@2 inc.0.nif0bno621 c.1~2))).@C)
+         (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+          (lt 0@A,Kz,/root/.local/nimony/src/lib/nifcore.nim
+           (dot@3,Kz,/root/.local/nimony/src/lib/nifcore.nim
+            (deref@C,65,/root/.local/nimony/src/lib/nifcoreparse.nim c.1)rem.0 0))
+          (stmts
+           (loop
+            (stmts
+             (stmts@8,66,/root/.local/nimony/src/lib/nifcoreparse.nim
+              (scope
+               (call emitValueWithoutLineInfo.0. bld.3@P c.1@U tags.1@X pool.4@d)))
+             (continue
+              (lt 0@A,Kz,/root/.local/nimony/src/lib/nifcore.nim
+               (dot@3,Kz,/root/.local/nimony/src/lib/nifcore.nim
+                (deref@C,65,/root/.local/nimony/src/lib/nifcoreparse.nim c.1)rem.0 0)))))).@3,Kz,/root/.local/nimony/src/lib/nifcore.nim)
+         (lab@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim :´lx.1))
+        (call@,5 leaveScope.0.nif0bno621 c.1@4,63,/root/.local/nimony/src/lib/nifcoreparse.nim cursorScope.1@E))
+       (call@4,6 endTree.0.nifjp9lau1 bld.3~4))))
+    (of@,9
+     (ranges 0@4,1A,/root/.local/nimony/src/lib/nifcore.nim)
+     (stmts@2,1
+      (scope
+       (call@4 addEmpty.0.nifjp9lau1 bld.3~4 1@d,4M,/root/.local/nimony/src/lib/nifbuilder.nim)
+       (call@I inc.0.nif0bno621 c.1~2))))
+    (of@,B
+     (ranges 8@4,1I,/root/.local/nimony/src/lib/nifcore.nim)
+     (stmts@2,1
+      (scope
+       (var@D :`x.107 . string.0.sysvq0asl@P,Gx,/root/.local/nimony/src/lib/nifcore.nim
+        (call strVal.0.nif0bno621
+         (deref@7 c.1)pool.4@A))
+       (call@4 addIdent.0.nifjp9lau1 bld.3~4 `x.107@9)
+       (call@X inc.0.nif0bno621 c.1~2)
+       (call =destroy.2.sysvq0asl `x.107))))
+    (of@,D
+     (ranges 2@4,1C,/root/.local/nimony/src/lib/nifcore.nim)
+     (stmts@2,1
+      (scope
+       (var@E :`x.108 . string.0.sysvq0asl@P,Gx,/root/.local/nimony/src/lib/nifcore.nim
+        (call strVal.0.nif0bno621
+         (deref@7 c.1)pool.4@A))
+       (call@4 addStrLit.0.nifjp9lau1 bld.3~4 `x.108@A)
+       (call@Y inc.0.nif0bno621 c.1~2)
+       (call =destroy.2.sysvq0asl `x.108))))
+    (of@,F
+     (ranges 6@4,1G,/root/.local/nimony/src/lib/nifcore.nim)
+     (stmts@2,1
+      (scope
+       (var@E :`x.109 . string.0.sysvq0asl@P,IG,/root/.local/nimony/src/lib/nifcore.nim
+        (call symName.0.nif0bno621
+         (deref@8 c.1)pool.4@B))
+       (call@4 addSymbol.0.nifjp9lau1 bld.3~4 `x.109@A)
+       (call@Z inc.0.nif0bno621 c.1~2)
+       (call =destroy.2.sysvq0asl `x.109))))
+    (of@,H
+     (ranges 7@4,1H,/root/.local/nimony/src/lib/nifcore.nim)
+     (stmts@2,1
+      (scope
+       (var@H :`x.110 . string.0.sysvq0asl@P,IG,/root/.local/nimony/src/lib/nifcore.nim
+        (call symName.0.nif0bno621
+         (deref@8 c.1)pool.4@B))
+       (call@4 addSymbolDef.0.nifjp9lau1 bld.3~4 `x.110@D)
+       (call@c inc.0.nif0bno621 c.1~2)
+       (call =destroy.2.sysvq0asl `x.110))))
+    (of@,J
+     (ranges 1@4,1B,/root/.local/nimony/src/lib/nifcore.nim)
+     (stmts@2,1
+      (scope
+       (var@F :`x.111 .
+        (c@D,JV,/root/.local/nimony/src/lib/nifcore.nim 8)
+        (call charLit.0.nif0bno621
+         (deref@8 c.1)))
+       (call@4 addCharLit.0.nifjp9lau1 bld.3~4 `x.111@B)
+       (call@U inc.0.nif0bno621 c.1~2))))
+    (of@,L
+     (ranges 3@4,1D,/root/.local/nimony/src/lib/nifcore.nim)
+     (stmts@2,1
+      (scope
+       (var@E :`x.112 .
+        (i@D,JD,/root/.local/nimony/src/lib/nifcore.nim 64)
+        (call intVal.0.nif0bno621
+         (deref@7 c.1)))
+       (call@4 addIntLit.0.nifjp9lau1 bld.3~4 `x.112@A)
+       (call@S inc.0.nif0bno621 c.1~2))))
+    (of@,N
+     (ranges 4@4,1E,/root/.local/nimony/src/lib/nifcore.nim)
+     (stmts@2,1
+      (scope
+       (var@F :`x.113 .
+        (u@D,JN,/root/.local/nimony/src/lib/nifcore.nim 64)
+        (call uintVal.0.nif0bno621
+         (deref@8 c.1)))
+       (call@4 addUIntLit.0.nifjp9lau1 bld.3~4 `x.113@B)
+       (call@U inc.0.nif0bno621 c.1~2))))
+    (of@,P
+     (ranges 5@4,1F,/root/.local/nimony/src/lib/nifcore.nim)
+     (stmts@2,1
+      (scope
+       (var@G :`x.114 .
+        (f@D,JR,/root/.local/nimony/src/lib/nifcore.nim 64)
+        (call floatVal.0.nif0bno621
+         (deref@9 c.1)))
+       (call@4 addFloatLit.0.nifjp9lau1 bld.3~4 `x.114@C
+        (conv@v,4l,/root/.local/nimony/src/lib/nifbuilder.nim
+         (i~9,~2 32)0)
+        (conv@1C,4l,/root/.local/nimony/src/lib/nifbuilder.nim
+         (i~Q,~2 32)0)
+        (oconstr@1M,4l,/root/.local/nimony/src/lib/nifbuilder.nim string.0.sysvq0asl
+         (kv bytes.0 0u)
+         (kv more.0
+          (nil))))
+       (call@W inc.0.nif0bno621 c.1~2))))
+    (of@,R
+     (ranges 10@4,1K,/root/.local/nimony/src/lib/nifcore.nim 11@4,1L,/root/.local/nimony/src/lib/nifcore.nim 12@4,1S,/root/.local/nimony/src/lib/nifcore.nim 13@4,1T,/root/.local/nimony/src/lib/nifcore.nim 14@4,1U,/root/.local/nimony/src/lib/nifcore.nim 15@4,1V,/root/.local/nimony/src/lib/nifcore.nim)
+     (stmts@2,1
+      (scope
+       (stmts@2,R,/root/.local/nimony/lib/std/assertions.nim
+        (stmts@2,6
+         (ite
+          (not@3
+           (false@B,6R,/root/.local/nimony/src/lib/nifcoreparse.nim))
+          (stmts@2,1
+           (scope
+            (call failedAssertImpl.0.assy765wm
+             (oconstr@I,6R,/root/.local/nimony/src/lib/nifcoreparse.nim string.0.sysvq0asl
+              (kv bytes.0 2339735894945526782u)
+              (kv more.0
+               (addr strlit.0.I4763289261857377494.)))))).@I,6R,/root/.local/nimony/src/lib/nifcoreparse.nim)))))))))
+ (proc@,6Z :toString.0.@5
+  (params@E
+   (param@1 :b.5 .
+    (ptr@3 TokenBuf.0.nif0bno621@4))
+   (param@I :sizeHint.4 .
+    (i@9,7,/root/.local/nimony/lib/std/system/seqimpl.nim 64))
+   (param@1,1 :includeLineInfo.1 .
+    (bool@a,~5M)))string.0.sysvq0asl@Q,1
+  (pragmas
+   (smry writeGlobal readGlobal callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads)
+    (param 2 2 reads)))
+  (stmts@2,2
+   (var :result.11 . string.0.sysvq0asl@R,~32 .@R,~32)
+   (call =wasMoved.2.sysvq0asl
+    (haddr result.11))
+   (var@Q,2 :`x.115 .
+    (i@9,7,/root/.local/nimony/lib/std/system/seqimpl.nim 64).@9,7,/root/.local/nimony/lib/std/system/seqimpl.nim)
+   (ite@Q,2
+    (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim 0@g,6k,/root/.local/nimony/src/lib/nifcoreparse.nim sizeHint.4@V,6k,/root/.local/nimony/src/lib/nifcoreparse.nim)
+    (stmts@3
+     (scope
+      (asgn@E `x.115 sizeHint.4)))
+    (stmts
+     (scope
+      (stmts@Q
+       (var@8 :`x.116 .
+        (i@F,P2,/root/.local/nimony/src/lib/nifcore.nim 64)
+        (call len.1.nif0bno621
+         (haddr~2
+          (deref b.5))))
+       (asgn@6 `x.115
+        (mul@6
+         (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`x.116~4 8@2))))))
+   (var@4,2 :bld.5 . Builder.0.nifjp9lau1@Y,1d,/root/.local/nimony/src/lib/nifbuilder.nim
+    (call@G open.1.nifjp9lau1 `x.115@6
+     (false@a,1d,/root/.local/nimony/src/lib/nifbuilder.nim)))
+   (scope@2,3
+    (scope~2,~G
+     (var@4,1 :c`h.11 . Cursor.0.nif0bno621@F,I
+      (call@6 beginRead.0.nif0bno621 b.5~A,F))
+     (ite@,2 includeLineInfo.1@G,E
+      (stmts@2,1
+       (scope
+        (var@4 :cur`h.12 . NifLineInfo.0.nif0bno621@J,49,/root/.local/nimony/src/lib/nifcore.nim NoNifLineInfo.0.nif0bno621@6)
+        (var@4,1 :parents`h.13 . seq.0.I7lry08.@Q,4F,/root/.local/nimony/lib/std/system/seqimpl.nim
+         (call@A \40.0.Ig9rbql.
+          (aconstr@1 `t.0.IAarraySX4eifX4cineX49nfoX2e0X2enif0bno621S1. NoNifLineInfo.0.nif0bno621@1)))
+        (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+         (lt 0@A,Kz,/root/.local/nimony/src/lib/nifcore.nim
+          (dot@3,Kz,/root/.local/nimony/src/lib/nifcore.nim c`h.11@A,6a,/root/.local/nimony/src/lib/nifcoreparse.nim rem.0 0))
+         (stmts
+          (loop
+           (stmts
+            (stmts@6,6b,/root/.local/nimony/src/lib/nifcoreparse.nim
+             (scope
+              (call emitValueWithLineInfo.0.
+               (haddr@7,A bld.5)
+               (haddr@S c`h.11)
+               (haddr@V cur`h.12)
+               (haddr@a parents`h.13)
+               (dot@k
+                (deref~1 b.5~n,A)tags.0 0)
+               (dot@s
+                (deref~1 b.5~v,A)pool.0 0))))
+            (continue
+             (lt 0@A,Kz,/root/.local/nimony/src/lib/nifcore.nim
+              (dot@3,Kz,/root/.local/nimony/src/lib/nifcore.nim c`h.11@A,6a,/root/.local/nimony/src/lib/nifcoreparse.nim rem.0 0)))))).@3,Kz,/root/.local/nimony/src/lib/nifcore.nim)
+        (lab@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim :´lx`h.14)
+        (scope
+         (scope@2,b,/root/.local/nimony/lib/std/system/seqimpl.nim
+          (ite
+           (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+            (eq@7
+             (dot@6,b,/root/.local/nimony/lib/std/system/seqimpl.nim parents`h.13@4,6Y,/root/.local/nimony/src/lib/nifcoreparse.nim data.0 0)
+             (nil@A,8,/root/.local/nimony/lib/std/system/seqimpl.nim
+              (aptr NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim))))
+           (stmts@2,1
+            (scope
+             (var@4 :i`h.18 .
+              (i@1,~V 64)0@4)
+             (lab@8,1 :´lx`h.19)
+             (var@4,4 :fenced`h.20 .
+              (bool@p,1L,/root/.local/nimony/src/lib/nifcoreparse.nim).@p,1L,/root/.local/nimony/src/lib/nifcoreparse.nim)
+             (scope@4,4
+              (scope~6,~K
+               (stmts@2,6
+                (asgn@7 fenced`h.20
+                 (false@2)))
+               (lab :returnLabel`h.23)))
+             (call@,5 dealloc.1.sysvq0asl
+              (conv@9
+               (ptr@J,3f,/root/.local/nimony/lib/std/system/memory.nim
+                (void))
+               (conv
+                (ptr@F,3N,/root/.local/nimony/lib/std/system/memory.nim
+                 (void))
+                (dot parents`h.13@4,6Y,/root/.local/nimony/src/lib/nifcoreparse.nim data.0 0))))
+             (call@,6 seqFenceExit.0.sysvq0asl fenced`h.20@D))).@F,7)
+          (lab :returnLabel`h.21)))))
+      (stmts
+       (scope
+        (stmts@2,6
+         (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+          (lt 0@A,Kz,/root/.local/nimony/src/lib/nifcore.nim
+           (dot@3,Kz,/root/.local/nimony/src/lib/nifcore.nim c`h.11@A,6d,/root/.local/nimony/src/lib/nifcoreparse.nim rem.0 0))
+          (stmts
+           (loop
+            (stmts
+             (stmts@6,6e,/root/.local/nimony/src/lib/nifcoreparse.nim
+              (scope
+               (call emitValueWithoutLineInfo.0.
+                (haddr@7,7 bld.5)
+                (haddr@V c`h.11)
+                (dot@Z
+                 (deref~1 b.5~c,7)tags.0 0)
+                (dot@h
+                 (deref~1 b.5~k,7)pool.0 0))))
+             (continue
+              (lt 0@A,Kz,/root/.local/nimony/src/lib/nifcore.nim
+               (dot@3,Kz,/root/.local/nimony/src/lib/nifcore.nim c`h.11@A,6d,/root/.local/nimony/src/lib/nifcoreparse.nim rem.0 0)))))).@3,Kz,/root/.local/nimony/src/lib/nifcore.nim)
+         (lab@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim :´lx`h.15)))))
+     (call =destroy.0.nif0bno621
+      (haddr c`h.11))
+     (lab :returnLabel`h.16)))
+   (var@9,4 :`tmp.2 . Builder.0.nifjp9lau1@Y,1d,/root/.local/nimony/src/lib/nifbuilder.nim bld.5)
+   (asgn@7,4 result.11
+    (call@6 extract.0.nifjp9lau1 `tmp.2~4))
+   (ret@9,4 result.11)))
+ (proc@J,4h :classify.0.I2hes93.
+  (params@S,13,/root/.local/nimony/lib/std/math/frexp.nim
+   (param@1 :x.1 .
+    (f@d,4h,/root/.local/nimony/src/lib/nifcoreparse.nim 64)))FloatClass.0.comn7pom51@8,13,/root/.local/nimony/lib/std/math/frexp.nim
+  (pragmas@l,13,/root/.local/nimony/lib/std/math/frexp.nim
+   (inline)
+   (smry@J,4o,/root/.local/nimony/src/lib/nifcoreparse.nim callsUnknown
+    (param 0 0 reads)))
+  (stmts@2,14,/root/.local/nimony/lib/std/math/frexp.nim
+   (var :result.35 . FloatClass.0.comn7pom51@6,~1 .@6,~1)
+   (stmts@2,3U,/root/.local/nimony/lib/std/system.nim
+    (var :`x.223 . string.0.sysvq0asl
+     (oconstr@8 string.0.sysvq0asl
+      (kv bytes.0 2334397804780677630u)
+      (kv more.0
+       (addr strlit.0.I582897690723734311.alg6wab0a)))))
+   (var@4,9 :r.8 .
+    (i@9,7,/root/.local/nimony/lib/std/system/seqimpl.nim 64).@9,7,/root/.local/nimony/lib/std/system/seqimpl.nim)
+   (scope@4,9
+    (scope~4,~b
+     (stmts@2,9
+      (var@4 :b`h.133 .
+       (u@H,F,/root/.local/nimony/lib/std/system/ctypes.nim 64)
+       (cast@4
+        (u@5 64)x.1@B,S))
+      (var@4,1 :exp`h.134 .
+       (u@H,F,/root/.local/nimony/lib/std/system/ctypes.nim 64)
+       (bitand@H
+        (u@I,2E,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (shr~8
+         (u@8,~L 64)b`h.133~2 52@4)
+        (suf@4 2047u "u64")))
+      (var@4,2 :mant`h.135 .
+       (u@H,F,/root/.local/nimony/lib/std/system/ctypes.nim 64)
+       (bitand@9
+        (u@I,2E,/root/.local/nimony/lib/std/system/arithmetics.nim 64)b`h.133~2
+        (suf@4 4503599627370495u "u64")))
+      (var@2,4 :`x`h.136 .
+       (i@2,~Q 64).@2,~Q)
+      (ite@2,4
+       (eq@7 exp`h.134~4
+        (suf@3 2047u "u64"))
+       (stmts@3
+        (scope
+         (stmts@I)
+         (var@J :`x`h.137 .
+          (i~K,~Q 64).~K,~Q)
+         (ite@J
+          (eq@8 mant`h.135~5
+           (suf@3 0u "u64"))
+          (stmts@3
+           (scope
+            (asgn@F `x`h.137
+             (suf~T,~T 3 "i64"))))
+          (stmts
+           (scope
+            (stmts@V
+             (asgn@6 `x`h.137
+              (suf~r,~S 4 "i64"))))))
+         (asgn@I `x`h.136 `x`h.137@1)))
+       (stmts
+        (scope
+         (ite
+          (eq@9,1 exp`h.134~4
+           (suf@3 0u "u64"))
+          (stmts@5,1
+           (scope
+            (stmts@E)
+            (var@F :`x`h.138 .
+             (i~I,~R 64).~I,~R)
+            (ite@F
+             (eq@8 mant`h.135~5
+              (suf@3 0u "u64"))
+             (stmts@3
+              (scope
+               (asgn@F `x`h.138
+                (suf~V,~V 2 "i64"))))
+             (stmts
+              (scope
+               (stmts@R
+                (asgn@6 `x`h.138
+                 (suf~f,~W 1 "i64"))))))
+            (asgn@E `x`h.136 `x`h.138@1)))
+          (stmts
+           (scope
+            (stmts@,2
+             (asgn@6 `x`h.136
+              (suf@3,~Y 0 "i64")))))))))
+      (asgn@7,3 r.8 `x`h.136~5,1))
+     (lab :returnLabel`h.139)))
+   (ite@,A
+    (eq@5 r.8~2
+     (suf@8,~v 0 "i64"))
+    (stmts@2,1
+     (scope
+      (asgn@7 result.35 0@4,1W,/root/.local/nimony/lib/std/math/common.nim)))
+    (stmts
+     (scope
+      (ite
+       (eq@7,2 r.8~2
+        (suf@9,~w 1 "i64"))
+       (stmts@2,3
+        (scope
+         (asgn@7 result.35 1@4,1X,/root/.local/nimony/lib/std/math/common.nim)))
+       (stmts
+        (scope
+         (ite
+          (eq@7,4 r.8~2
+           (suf@4,~x 2 "i64"))
+          (stmts@2,5
+           (scope
+            (var@9 :`x.224 . FloatClass.0.comn7pom51@4,1Z,/root/.local/nimony/lib/std/math/common.nim .@4,1Z,/root/.local/nimony/lib/std/math/common.nim)
+            (var@C :`x.225 .
+             (bool~8,~Q).~8,~Q)
+            (scope@C
+             (scope~E,~P
+              (stmts@2,3U,/root/.local/nimony/lib/std/system.nim
+               (var :`x`h.142 . string.0.sysvq0asl
+                (oconstr@8 string.0.sysvq0asl
+                 (kv bytes.0 2334397804780677630u)
+                 (kv more.0
+                  (addr strlit.0.I582897690723734311.alg6wab0a)))))
+              (var@,7 :`x`h.143 .
+               (i@6,~c 64).@6,~c)
+              (scope@,7
+               (scope@,~b
+                (stmts@6,1
+                 (stmts@9)
+                 (var@8 :`x`h.147 .
+                  (i 64).)
+                 (ite@8
+                  (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+                   (eq@7
+                    (shr@a,R,/root/.local/nimony/lib/std/math/frexp.nim
+                     (u~B 64)
+                     (cast~G
+                      (u@5 64)x.1@4,s)63@4)
+                    (suf@l,R,/root/.local/nimony/lib/std/math/frexp.nim 0u "u64")))
+                  (stmts@3
+                   (scope
+                    (asgn@Z `x`h.147 1)))
+                  (stmts
+                   (scope
+                    (stmts@e
+                     (asgn@6 `x`h.147 0)))))
+                 (asgn@7 `x`h.143 `x`h.147@1))
+                (lab :returnLabel`h.148)))
+              (asgn@D,7 `x.225
+               (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+                (eq@7 `x`h.143@2,11,/root/.local/nimony/lib/std/math/frexp.nim 0@I,11,/root/.local/nimony/lib/std/math/frexp.nim)))
+              (call =destroy.2.sysvq0asl `x`h.142)
+              (lab :returnLabel`h.144)))
+            (ite@9 `x.225@3
+             (stmts@3
+              (scope
+               (asgn@C `x.224 3@4,1Z,/root/.local/nimony/lib/std/math/common.nim)))
+             (stmts
+              (scope
+               (stmts@P
+                (asgn@6 `x.224 2@4,1Y,/root/.local/nimony/lib/std/math/common.nim)))))
+            (asgn@7 result.35 `x.224@2)))
+          (stmts
+           (scope
+            (ite
+             (eq@7,6 r.8~2
+              (suf@3,~x 4 "i64"))
+             (stmts@2,7
+              (scope
+               (asgn@7 result.35 4@4,1a,/root/.local/nimony/lib/std/math/common.nim)))
+             (stmts
+              (scope
+               (ite
+                (eq@7,8 r.8~2
+                 (suf@8,~10 3 "i64"))
+                (stmts@2,9
+                 (scope
+                  (var@9 :`x.226 . FloatClass.0.comn7pom51@4,1c,/root/.local/nimony/lib/std/math/common.nim .@4,1c,/root/.local/nimony/lib/std/math/common.nim)
+                  (var@C :`x.227 .
+                   (bool~8,~U).~8,~U)
+                  (scope@C
+                   (scope~E,~T
+                    (stmts@2,3U,/root/.local/nimony/lib/std/system.nim
+                     (var :`x`h.151 . string.0.sysvq0asl
+                      (oconstr@8 string.0.sysvq0asl
+                       (kv bytes.0 2334397804780677630u)
+                       (kv more.0
+                        (addr strlit.0.I582897690723734311.alg6wab0a)))))
+                    (var@,7 :`x`h.152 .
+                     (i@6,~c 64).@6,~c)
+                    (scope@,7
+                     (scope@,~b
+                      (stmts@6,1
+                       (stmts@9)
+                       (var@8 :`x`h.156 .
+                        (i 64).)
+                       (ite@8
+                        (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+                         (eq@7
+                          (shr@a,R,/root/.local/nimony/lib/std/math/frexp.nim
+                           (u~B 64)
+                           (cast~G
+                            (u@5 64)x.1@4,w)63@4)
+                          (suf@l,R,/root/.local/nimony/lib/std/math/frexp.nim 0u "u64")))
+                        (stmts@3
+                         (scope
+                          (asgn@Z `x`h.156 1)))
+                        (stmts
+                         (scope
+                          (stmts@e
+                           (asgn@6 `x`h.156 0)))))
+                       (asgn@7 `x`h.152 `x`h.156@1))
+                      (lab :returnLabel`h.157)))
+                    (asgn@D,7 `x.227
+                     (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+                      (eq@7 `x`h.152@2,11,/root/.local/nimony/lib/std/math/frexp.nim 0@I,11,/root/.local/nimony/lib/std/math/frexp.nim)))
+                    (call =destroy.2.sysvq0asl `x`h.151)
+                    (lab :returnLabel`h.153)))
+                  (ite@9 `x.227@3
+                   (stmts@3
+                    (scope
+                     (asgn@C `x.226 6@4,1c,/root/.local/nimony/lib/std/math/common.nim)))
+                   (stmts
+                    (scope
+                     (stmts@O
+                      (asgn@6 `x.226 5@4,1b,/root/.local/nimony/lib/std/math/common.nim)))))
+                  (asgn@7 result.35 `x.226@2)))
+                (stmts
+                 (scope
+                  (stmts@2,C
+                   (asgn@7 result.35 4@4,1a,/root/.local/nimony/lib/std/math/common.nim)))))))))))))))))
+   (call =destroy.2.sysvq0asl `x.223)
+   (ret@B,M result.35)))
+ (proc@2,AN,/root/.local/nimony/lib/std/system.nim :\5B\5D.8.If5qux31.
+  (params@D,3x,/root/.local/nimony/lib/std/system/seqimpl.nim
+   (param@1 :s.32
+    (pragmas
+     (constref))
+    (ptr@6 seq.0.I7lry08.))
+   (param@C :i.12 .
+    (i@3 64)))
+  (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim)
+  (pragmas@e,3x,/root/.local/nimony/lib/std/system/seqimpl.nim
+   (inline)
+   (smry@2,AN,/root/.local/nimony/lib/std/system.nim callsUnknown
+    (param 0 0 reads escapes constref)
+    (param 1 1 reads)))
+  (stmts
+   (ite@11,3x,/root/.local/nimony/lib/std/system/seqimpl.nim
+    (not
+     (lt~8 i.12~2
+      (dot@3
+       (deref~1 s.32)len.0 0)))
+    (stmts
+     (call panic.0.sysvq0asl
+      (oconstr string.0.sysvq0asl
+       (kv bytes.0 3328006671610032126u)
+       (kv more.0
+        (addr strlit.0.I12772532834582577562.dir38pj6l))))).)
+   (ite@11,3x,/root/.local/nimony/lib/std/system/seqimpl.nim
+    (not
+     (le@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim 0@1A,3x,/root/.local/nimony/lib/std/system/seqimpl.nim i.12@15,3x,/root/.local/nimony/lib/std/system/seqimpl.nim))
+    (stmts
+     (call panic.0.sysvq0asl
+      (oconstr string.0.sysvq0asl
+       (kv bytes.0 3328006671610032126u)
+       (kv more.0
+        (addr strlit.0.I7548690297617547839.dir38pj6l))))).)
+   (var :result`wres.0 .
+    (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim).@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim)
+   (scope
+    (scope@2,3y,/root/.local/nimony/lib/std/system/seqimpl.nim
+     (stmts@O
+      (asgn@7 result`wres.0
+       (haddr@3
+        (pat
+         (dot
+          (deref~1
+           (haddr@2,AN,/root/.local/nimony/lib/std/system.nim
+            (deref s.32)))data.0 0)i.12@2,AN,/root/.local/nimony/lib/std/system.nim))))
+     (lab :returnLabel`h.172)))
+   (ret result`wres.0)))
+ (proc@B,58 :add.0.I5uz3pw.
+  (params@C,3X,/root/.local/nimony/lib/std/system/seqimpl.nim
+   (param@1 :s.33 .
+    (ptr@3 seq.0.I7lry08.@7))
+   (param@G :elem.7 . NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim)).@,3X,/root/.local/nimony/lib/std/system/seqimpl.nim
+  (pragmas@g,3X,/root/.local/nimony/lib/std/system/seqimpl.nim
+   (inline)
+   (smry@B,5F,/root/.local/nimony/src/lib/nifcoreparse.nim callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 0 reads)))
+  (stmts@2,3Y,/root/.local/nimony/lib/std/system/seqimpl.nim
+   (var@4,1 :fenced.1 .
+    (bool@p,1L,/root/.local/nimony/src/lib/nifcoreparse.nim).@p,1L,/root/.local/nimony/src/lib/nifcoreparse.nim)
+   (scope@4,1
+    (scope~4,~3D
+     (stmts@2,6
+      (asgn@7 fenced.1
+       (false@2)))
+     (lab :returnLabel`h.174)))
+   (var@4,2 :L.2 .
+    (i@3,~3T 64)
+    (dot@5
+     (deref~1 s.33)len.0 0))
+   (scope@3,3
+    (var@2 :`x.231 .
+     (i@6,~3R 64).@6,~3R)
+    (scope@2
+     (var :s`h.175 . seq.0.I7lry08.@I,~3R
+      (deref~2 s.33))
+     (scope~5,~3Q
+      (ite@9
+       (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+        (eq@7
+         (dot@F,B,/root/.local/nimony/lib/std/system/seqimpl.nim s`h.175~1 data.0 0)
+         (nil@A,8,/root/.local/nimony/lib/std/system/seqimpl.nim
+          (aptr NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim))))
+       (stmts@3
+        (scope
+         (var@F :`x`h.178 .
+          (i@G,3k,/root/.local/nimony/lib/std/system/memory.nim 64)
+          (call allocatedSize.0.sysvq0asl
+           (conv@F
+            (ptr@P,3k,/root/.local/nimony/lib/std/system/memory.nim
+             (void))
+            (conv
+             (ptr@F,3N,/root/.local/nimony/lib/std/system/memory.nim
+              (void))
+             (dot s`h.175~1 data.0 0)))))
+         (asgn@F `x.231 `x`h.178)))
+       (stmts
+        (scope
+         (stmts@e
+          (asgn@6 `x.231 0)))))
+      (lab :returnLabel`h.179)))
+    (ite@D
+     (not
+      (lt `x.231~B
+       (add@I
+        (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (mul~D
+         (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)L.2~2
+         (sizeof@8 NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim))
+        (sizeof@8 NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim))))
+     (stmts
+      (jmp `L.230)).)
+    (scope@p
+     (var :`x.232 .
+      (bool~G,~w).~G,~w)
+     (scope
+      (scope~s,~v
+       (var@I :`x`h.183 .
+        (i~7,~2W 64).~7,~2W)
+       (scope@I
+        (var :s`h.190 . seq.0.I7lry08.@5,~2W
+         (deref~5 s.33@m,v))
+        (scope~I,~2V
+         (ite@9
+          (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+           (eq@7
+            (dot@F,B,/root/.local/nimony/lib/std/system/seqimpl.nim s`h.190~1 data.0 0)
+            (nil@A,8,/root/.local/nimony/lib/std/system/seqimpl.nim
+             (aptr NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim))))
+          (stmts@3
+           (scope
+            (var@F :`x`h.193 .
+             (i@G,3k,/root/.local/nimony/lib/std/system/memory.nim 64)
+             (call allocatedSize.0.sysvq0asl
+              (conv@F
+               (ptr@P,3k,/root/.local/nimony/lib/std/system/memory.nim
+                (void))
+               (conv
+                (ptr@F,3N,/root/.local/nimony/lib/std/system/memory.nim
+                 (void))
+                (dot s`h.190~1 data.0 0)))))
+            (asgn@F `x`h.183 `x`h.193)))
+          (stmts
+           (scope
+            (stmts@e
+             (asgn@6 `x`h.183 0)))))
+         (lab :returnLabel`h.194)))
+       (var@4 :oldCap`h.184 .
+        (i@3,~2Z 64)
+        (div@P
+         (i@I,17,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`x`h.183~B
+         (sizeof@A NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim)))
+       (var@4,1 :newCap`h.185 .
+        (i@3,~2a 64)
+        (call@9 recalcCap.0.sysvq0asl oldCap`h.184@A 1@p,u))
+       (var@4,2 :memSize`h.186 .
+        (i@3,~2b 64).@3,~2b)
+       (scope@4,2
+        (scope~4,~1g
+         (stmts@2,1
+          (stmts@E
+           (var :`constRefTemp`h.197 .
+            (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64).@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim)
+           (keepovf
+            (mul
+             (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)newCap`h.185@G,1f
+             (sizeof@8 NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim))`constRefTemp`h.197))
+          (asgn@7 memSize`h.186 `constRefTemp`h.197@7)
+          (ite@F,1
+           (ovf)
+           (stmts
+            (jmp ´ct`h.199)).)
+          (lab@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim :´cz`h.198)
+          (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+           (not
+            (lt
+             (suf@Z,35,/root/.local/nimony/lib/std/system.nim 4611686018427387903 "i64")newCap`h.185@Y,2i,/root/.local/nimony/lib/std/system/seqimpl.nim))
+           (stmts
+            (jmp ´ce`h.200)).)
+          (lab@,1 :´ct`h.199)
+          (scope@2,4
+           (asgn@7 memSize`h.186
+            (suf@6 9223372036854775807 "i64")))
+          (lab@,1 :´ce`h.200))
+         (lab :returnLabel`h.201)))
+       (var@a,3 :`x`h.187 .
+        (ptr@R,3Z,/root/.local/nimony/lib/std/system/memory.nim
+         (void))
+        (call realloc.1.sysvq0asl
+         (conv@C
+          (ptr@J,3Z,/root/.local/nimony/lib/std/system/memory.nim
+           (void))
+          (conv
+           (ptr@F,3N,/root/.local/nimony/lib/std/system/memory.nim
+            (void))
+           (dot
+            (deref~4 s.33@H,s)data.0 0)))memSize`h.186@J))
+       (var@4,3 :p`h.188 .
+        (aptr@4,~2b NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim)
+        (cast@4
+         (aptr@5 NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim)`x`h.187@S))
+       (ite@,4
+        (eq@5 p`h.188~2
+         (nil@3,~2c
+          (aptr NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim)))
+        (stmts@2,7
+         (stmts@2,1
+          (call oomHandler.0.sysvq0asl memSize`h.186@B))
+         (asgn@7,2 `x.232
+          (false@2)))
+        (stmts
+         (stmts@2,B
+          (asgn@A
+           (dot~6
+            (deref~4 s.33@x,g)data.0 0)p`h.188@2)
+          (asgn@7,1 `x.232
+           (true@2)))))
+       (lab :returnLabel`h.189)))
+     (ite `x.232
+      (stmts
+       (jmp `L.230)).))
+    (call~1,1 seqFenceExit.0.sysvq0asl fenced.1@D))
+   (jmp@,3 `L.229)
+   (lab@,3 :`L.230)
+   (scope@,8
+    (stmts@Q,1
+     (asgn@C
+      (pat~A
+       (dot
+        (deref~1 s.33)data.0 0)L.2@6)elem.7@2))
+    (stmts@2,2
+     (var@5 :`desugar.3 .
+      (ptr@Q,53,/root/.local/nimony/lib/std/system/alloc.nim
+       (i 64))
+      (addr
+       (dot
+        (deref~1 s.33)len.0 0)))
+     (asgn
+      (deref@5 `desugar.3)
+      (add
+       (i@Q,53,/root/.local/nimony/lib/std/system/alloc.nim 64)
+       (deref@5 `desugar.3)1)))
+    (call@2,3 seqFenceExit.0.sysvq0asl fenced.1@D))
+   (lab@,3 :`L.229)))
+ (proc@N,5D :pop.0.Id670bu.
+  (params@C,5z,/root/.local/nimony/lib/std/system/seqimpl.nim
+   (param@1 :s.35 .
+    (ptr@3 seq.0.I7lry08.@7)))NifLineInfo.0.nif0bno621@L,~K
+  (pragmas@V,5z,/root/.local/nimony/lib/std/system/seqimpl.nim
+   (inline)
+   (smry@N,5K,/root/.local/nimony/src/lib/nifcoreparse.nim callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts
+   (ite@2,1o,/root/.local/nimony/lib/std/system/comparisons.nim
+    (not
+     (lt@2,1 0@q,5z,/root/.local/nimony/lib/std/system/seqimpl.nim
+      (dot@j,5z,/root/.local/nimony/lib/std/system/seqimpl.nim
+       (deref~1 s.35)len.0 0)))
+    (stmts
+     (call panic.0.sysvq0asl
+      (oconstr string.0.sysvq0asl
+       (kv bytes.0 3328006671610032126u)
+       (kv more.0
+        (addr strlit.0.I3549552136080872769.dir38pj6l))))).)
+   (var :result`wres.0 . NifLineInfo.0.nif0bno621@L,~K .@L,~K)
+   (scope
+    (scope@2,61,/root/.local/nimony/lib/std/system/seqimpl.nim
+     (var@4,1 :L`h.208 .
+      (i@3,~5v 64)
+      (sub@9
+       (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+       (dot~4
+        (deref~1 s.35@N,5K,/root/.local/nimony/src/lib/nifcoreparse.nim)len.0 0)1@1))
+     (var@9,2 :`x`h.209 .
+      (ptr@A,~26 NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim).@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim)
+     (scope@9,2
+      (scope~9,~25
+       (stmts@O
+        (asgn@7 `x`h.209
+         (haddr@3
+          (pat
+           (dot
+            (deref~1
+             (haddr~O,25
+              (deref s.35@N,5K,/root/.local/nimony/src/lib/nifcoreparse.nim)))data.0 0)L`h.208~N,25))))
+       (lab :returnLabel`h.214)))
+     (asgn@7,2 result`wres.0
+      (deref@2 `x`h.209))
+     (asgn@6,3
+      (dot~5
+       (deref~1 s.35@N,5K,/root/.local/nimony/src/lib/nifcoreparse.nim)len.0 0)L`h.208@2)
+     (lab :returnLabel`h.210)))
+   (ret result`wres.0)))
+ (proc@I,6S :\40.0.Ig9rbql.
+  (params@F,4F,/root/.local/nimony/lib/std/system/seqimpl.nim
+   (param@1 :a.5 . `t.0.IAarraySX4eifX4cineX49nfoX2e0X2enif0bno621S1.@D))seq.0.I7lry08.@Q,4F,/root/.local/nimony/lib/std/system/seqimpl.nim
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads)))
+  (stmts@2,4G,/root/.local/nimony/lib/std/system/seqimpl.nim
+   (var :result.41 . seq.0.I7lry08.@O,~1 .@P,~1)
+   (asgn@7,2 result.41
+    (call@2 newSeqUninit.0.I51vzg01`body.0.
+     (add@l,24,/root/.local/nimony/lib/std/system.nim
+      (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+      (sub~N
+       (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+       (conv~5
+        (i 64)
+        (conv~D
+         (i 64)0@J,6Z,/root/.local/nimony/src/lib/nifcoreparse.nim))
+       (conv@I
+        (i 64)
+        (conv~D
+         (i 64)0@J,6Z,/root/.local/nimony/src/lib/nifcoreparse.nim)))1@2)))
+   (ite@,3
+    (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+     (eq@7
+      (dot@B,4J,/root/.local/nimony/lib/std/system/seqimpl.nim result.41~6 data.0 0)
+      (nil@A,8,/root/.local/nimony/lib/std/system/seqimpl.nim
+       (aptr NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim))))
+    (stmts@2,6
+     (var@4 :i.13 .
+      (i@1,~4I 64)0@4)
+     (ite@8,1
+      (lt i.13~2
+       (add@l,24,/root/.local/nimony/lib/std/system.nim
+        (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (sub~N
+         (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+         (conv~5
+          (i 64)
+          (conv~D
+           (i 64)0@J,6Z,/root/.local/nimony/src/lib/nifcoreparse.nim))
+         (conv@I
+          (i 64)
+          (conv~D
+           (i 64)0@J,6Z,/root/.local/nimony/src/lib/nifcoreparse.nim)))1@2))
+      (stmts
+       (loop
+        (stmts
+         (stmts~6,1
+          (stmts@2,1
+           (asgn@H
+            (pat~A
+             (dot result.41~6 data.0 0)i.13@6)
+            (at@2 a.5
+             (conv@4
+              (i -1)
+              (add
+               (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)i.13~2
+               (conv@8
+                (i 64)
+                (conv@5,1y,/root/.local/nimony/lib/std/system/basic_types.nim
+                 (i 64)0@J,6Z,/root/.local/nimony/src/lib/nifcoreparse.nim)))))))
+          (asgn@,2 i.13@4
+           (add
+            (i@Q,53,/root/.local/nimony/lib/std/system/alloc.nim 64)i.13@4 1)))
+         (continue
+          (lt i.13~2
+           (add@l,24,/root/.local/nimony/lib/std/system.nim
+            (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+            (sub~N
+             (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+             (conv~5
+              (i 64)
+              (conv~D
+               (i 64)0@J,6Z,/root/.local/nimony/src/lib/nifcoreparse.nim))
+             (conv@I
+              (i 64)
+              (conv~D
+               (i 64)0@J,6Z,/root/.local/nimony/src/lib/nifcoreparse.nim)))1@2)))))).@n,24,/root/.local/nimony/lib/std/system.nim)
+     (lab@8,1 :´lx.1))
+    (stmts
+     (stmts@2,D)))
+   (ret@D,G result.41)))
+ (proc@10,3b,/root/.local/nimony/lib/std/system/seqimpl.nim :resize.0.Ibilx8w.
+  (params~m,~w
+   (param@1 :dest.5 .
+    (ptr@6 seq.0.I7lry08.@7))
+   (param@J :addedElements.4 .
+    (i@F 64)))
+  (bool~M,~w)
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)))
+  (stmts~y,~v
+   (var@4 :result.72 .
+    (bool@F,1C,/root/.local/nimony/lib/std/system/basic_types.nim).@F,1C,/root/.local/nimony/lib/std/system/basic_types.nim)
+   (var@I :`x.287 .
+    (i~7,~2W 64).~7,~2W)
+   (scope@I
+    (var :s`h.653 . seq.0.I7lry08.@5,~2W
+     (deref~5 dest.5))
+    (scope~I,~2V
+     (ite@9
+      (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+       (eq@7
+        (dot@F,B,/root/.local/nimony/lib/std/system/seqimpl.nim s`h.653~1 data.0 0)
+        (nil@A,8,/root/.local/nimony/lib/std/system/seqimpl.nim
+         (aptr NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim))))
+      (stmts@3
+       (scope
+        (var@F :`x`h.656 .
+         (i@G,3k,/root/.local/nimony/lib/std/system/memory.nim 64)
+         (call allocatedSize.0.sysvq0asl
+          (conv@F
+           (ptr@P,3k,/root/.local/nimony/lib/std/system/memory.nim
+            (void))
+           (conv
+            (ptr@F,3N,/root/.local/nimony/lib/std/system/memory.nim
+             (void))
+            (dot s`h.653~1 data.0 0)))))
+        (asgn@F `x.287 `x`h.656)))
+      (stmts
+       (scope
+        (stmts@e
+         (asgn@6 `x.287 0)))))
+     (lab :returnLabel`h.657)))
+   (var@4 :oldCap.1 .
+    (i@3,~2Z 64)
+    (div@P
+     (i@I,17,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`x.287~B
+     (sizeof@A NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim)))
+   (var@4,1 :newCap.1 .
+    (i@3,~2a 64)
+    (call@9 recalcCap.0.sysvq0asl oldCap.1@A addedElements.4@I))
+   (var@4,2 :memSize.2 .
+    (i@3,~2b 64).@3,~2b)
+   (scope@4,2
+    (scope~4,~1g
+     (stmts@2,1
+      (stmts@E
+       (var :`constRefTemp`h.660 .
+        (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64).@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim)
+       (keepovf
+        (mul
+         (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)newCap.1@G,1f
+         (sizeof@8 NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim))`constRefTemp`h.660))
+      (asgn@7 memSize.2 `constRefTemp`h.660@7)
+      (ite@F,1
+       (ovf)
+       (stmts
+        (jmp ´ct`h.662)).)
+      (lab@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim :´cz`h.661)
+      (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+       (not
+        (lt
+         (suf@Z,35,/root/.local/nimony/lib/std/system.nim 4611686018427387903 "i64")newCap.1@Y,2i,/root/.local/nimony/lib/std/system/seqimpl.nim))
+       (stmts
+        (jmp ´ce`h.663)).)
+      (lab@,1 :´ct`h.662)
+      (scope@2,4
+       (asgn@7 memSize.2
+        (suf@6 9223372036854775807 "i64")))
+      (lab@,1 :´ce`h.663))
+     (lab :returnLabel`h.664)))
+   (var@a,3 :`x.288 .
+    (ptr@R,3Z,/root/.local/nimony/lib/std/system/memory.nim
+     (void))
+    (call realloc.1.sysvq0asl
+     (conv@C
+      (ptr@J,3Z,/root/.local/nimony/lib/std/system/memory.nim
+       (void))
+      (conv
+       (ptr@F,3N,/root/.local/nimony/lib/std/system/memory.nim
+        (void))
+       (dot
+        (deref~4 dest.5)data.0 0)))memSize.2@J))
+   (var@4,3 :p.2 .
+    (aptr@4,~2b NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim)
+    (cast@4
+     (aptr@5 NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim)`x.288@S))
+   (ite@,4
+    (eq@5 p.2~2
+     (nil@3,~2c
+      (aptr NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim)))
+    (stmts@2,7
+     (stmts@2,1
+      (call oomHandler.0.sysvq0asl memSize.2@B))
+     (asgn@7,2 result.72
+      (false@2)))
+    (stmts
+     (stmts@2,B
+      (asgn@A
+       (dot~6
+        (deref~4 dest.5)data.0 0)p.2@2)
+      (asgn@7,1 result.72
+       (true@2)))))
+   (ret@B,G result.72)))
+ (proc@Q,4I,/root/.local/nimony/lib/std/system/seqimpl.nim :newSeqUninit.0.I51vzg01`body.0.
+  (params~5,~2U
+   (param@1 :size`b.5 .
+    (i@6 64)))seq.0.I7lry08.~A,~2U
+  (pragmas@F,~2U
+   (inline)
+   (smry~F,2U callsUnknown
+    (param 0 0 reads)))
+  (stmts~O,~2S
+   (var :result.73 . seq.0.I7lry08.@E,~2 .@F,~2)
+   (ite@,1
+    (eq@8 size`b.5~5 0@3)
+    (stmts@2,1
+     (asgn@7 result.73
+      (oconstr@8 seq.0.I7lry08.@7,2N
+       (kv@4 len.0~3 size`b.5@2)
+       (kv@G data.0~4
+        (nil~P,~1k
+         (aptr NifLineInfo.0.nif0bno621@J,49,/root/.local/nimony/src/lib/nifcore.nim))))))
+    (stmts
+     (stmts@2,3
+      (var@4 :memSize.3 .
+       (i@1,~1n 64).@1,~1n)
+      (scope@4
+       (scope~6,~s
+        (stmts@2,1
+         (stmts@E
+          (var :`constRefTemp`h.667 .
+           (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64).@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim)
+          (keepovf
+           (mul
+            (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)size`b.5@I,r
+            (sizeof@8 NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim))`constRefTemp`h.667))
+         (asgn@7 memSize.3 `constRefTemp`h.667@7)
+         (ite@F,1
+          (ovf)
+          (stmts
+           (jmp ´ct`h.669)).)
+         (lab@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim :´cz`h.668)
+         (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+          (not
+           (lt
+            (suf@Z,35,/root/.local/nimony/lib/std/system.nim 4611686018427387903 "i64")size`b.5@a,1u,/root/.local/nimony/lib/std/system/seqimpl.nim))
+          (stmts
+           (jmp ´ce`h.670)).)
+         (lab@,1 :´ct`h.669)
+         (scope@2,4
+          (asgn@7 memSize.3
+           (suf@6 9223372036854775807 "i64")))
+         (lab@,1 :´ce`h.670))
+        (lab :returnLabel`h.671)))
+      (var@z,1 :`x.289 .
+       (ptr@F,3N,/root/.local/nimony/lib/std/system/memory.nim
+        (void))
+       (call alloc.1.sysvq0asl memSize.3@6))
+      (asgn@7,1 result.73
+       (oconstr@8 seq.0.I7lry08.@7,2K
+        (kv@4 len.0~3 size`b.5@2)
+        (kv@G data.0~4
+         (cast@2
+          (aptr@5 NifLineInfo.0.nif0bno621@J,49,/root/.local/nimony/src/lib/nifcore.nim)`x.289@S))))
+      (ite@,2
+       (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+        (eq@7
+         (dot@D,1w,/root/.local/nimony/lib/std/system/seqimpl.nim result.73~6 data.0 0)
+         (nil@A,8,/root/.local/nimony/lib/std/system/seqimpl.nim
+          (aptr NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim))))
+       (stmts@2,1
+        (var :`x.290 . string.0.sysvq0asl
+         (oconstr@8 string.0.sysvq0asl
+          (kv bytes.0 8439857260806892798u)
+          (kv more.0
+           (addr strlit.0.I17883998204239970631.alg6wab0a)))))
+       (stmts
+        (stmts@2,3
+         (asgn@B
+          (dot~5 result.73~6 len.0 0)0@2)
+         (stmts@2,2
+          (call oomHandler.0.sysvq0asl memSize.3@B))))))))
+   (ret@H,B result.73)))
+ (type@T,V :seq.0.Ibgsgay. .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 `t.0.IAtupleSX46ileX49dX2e0X2elinxafkvx1AiS32ZAiS32.@B,Z,/root/.local/nimony/src/lib/nifcoreparse.nim))))
+ (type@h,4t :seq.0.I7lry08. .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim))))
+ (type@b,2N,/root/.local/nimony/src/lib/bitabs.nim :BiTable.0.I7k2a211.linkjwbig .
+  (object~H,~23 .
+   (fld~G,2 :vals.0 . seq.0.Ixdx2fh1.alg6wab0a@9)
+   (fld~G,3 :keys.0 . seq.0.Ifpndlw1.linkjwbig@9)))
+ (type@D,M,/root/.local/nimony/src/lib/bitabs.nim :seq.0.Ixdx2fh1.alg6wab0a .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 string.0.sysvq0asl@V,5w,/root/.local/nimony/src/lib/nifcore.nim))))
+ (type@D,N,/root/.local/nimony/src/lib/bitabs.nim :seq.0.Ifpndlw1.linkjwbig .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (u@K,1a,/root/.local/nimony/src/lib/nifcore.nim 32)))))
+ (type@b,2N,/root/.local/nimony/src/lib/bitabs.nim :BiTable.0.Ieutpr21.nif0bno621 .
+  (object~H,~23 .
+   (fld~G,2 :vals.0 . seq.0.Ixdx2fh1.alg6wab0a@9)
+   (fld~G,3 :keys.0 . seq.0.If70loa.nif0bno621@9)))
+ (type@D,N,/root/.local/nimony/src/lib/bitabs.nim :seq.0.If70loa.nif0bno621 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (u@L,g,/root/.local/nimony/src/lib/lineinfos.nim 32)))))
+ (type@p,2T,/root/.local/nimony/src/lib/bitabs.nim :BiTable.0.Idqz8a9.nif0bno621 .
+  (object~V,~29 .
+   (fld~G,2 :vals.0 . seq.0.Ixdx2fh1.alg6wab0a@9)
+   (fld~G,3 :keys.0 . seq.0.Itvft0a.nif0bno621@9)))
+ (type@D,N,/root/.local/nimony/src/lib/bitabs.nim :seq.0.Itvft0a.nif0bno621 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (u@K,1Z,/root/.local/nimony/src/lib/nifcore.nim 32)))))
+ (type@B,S :`t.0.IAtupleSX46ileX49dX2e0X2elinxafkvx1AiS32ZAiS32. .
+  (object .
+   (fld@E :fld.0 .
+    (u@L,g,/root/.local/nimony/src/lib/lineinfos.nim 32))
+   (fld@X :fld.1 .
+    (i 32))
+   (fld@X :fld.2 .
+    (i 32))))
+ (type@A,5q,/root/.local/nimony/src/lib/nifcore.nim :`t.0.IArefSX50oolX2eX4fbjX2e0X2enif0bno621.linkjwbig .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . Pool.Obj.0.nif0bno621@4)))
+ (type@H,2a :`t.0.IAarrayAtupleSX46ileX49dX2e0X2elinxafkvx1AiS32ZAiS32ZZS1. .
+  (array `t.0.IAtupleSX46ileX49dX2e0X2elinxafkvx1AiS32ZAiS32.@6 1@6))
+ (type@D,62,/root/.local/nimony/src/lib/nifcore.nim :`t.0.IArefSX54agX50oolX2eX4fbjX2e0X2enif0bno621.nif0bno621 .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . TagPool.Obj.0.nif0bno621@4)))
+ (type@J,6S :`t.0.IAarraySX4eifX4cineX49nfoX2e0X2enif0bno621S1. .
+  (array NifLineInfo.0.nif0bno621@J,49,/root/.local/nimony/src/lib/nifcore.nim 1@J,49,/root/.local/nimony/src/lib/nifcore.nim)))(.index@,7,/root/.local/nimony/src/lib/nifcoreparse.nim
+ (h strlit.0.I4763289261857377494. 92)
+ (h Parent.0. 212)
+ (x emitRelLineInfo.0. 84)
+ (x emitFloatLit.0. 4222)
+ (x emitValueWithLineInfo.0. 2635)
+ (x emitValueWithoutLineInfo.0. 15595)
+ (x toString.0. 7368)
+ (x classify.0.I2hes93. 5826)
+ (x \5B\5D.8.If5qux31. 8760)
+ (x add.0.I5uz3pw. 1962)
+ (x pop.0.Id670bu. 7133)
+ (x \40.0.Ig9rbql. 1866)
+ (x resize.0.Ibilx8w. 3126)
+ (x newSeqUninit.0.I51vzg01`body.0. 4000)
+ (h seq.0.Ibgsgay. 3011)
+ (h seq.0.I7lry08. 267)
+ (h BiTable.0.I7k2a211.linkjwbig 241)
+ (h seq.0.Ixdx2fh1.alg6wab0a 203)
+ (h seq.0.Ifpndlw1.linkjwbig 278)
+ (h BiTable.0.Ieutpr21.nif0bno621 271)
+ (h seq.0.If70loa.nif0bno621 204)
+ (h BiTable.0.Idqz8a9.nif0bno621 272)
+ (h seq.0.Itvft0a.nif0bno621 203)
+ (h `t.0.IAtupleSX46ileX49dX2e0X2elinxafkvx1AiS32ZAiS32. 271)
+ (h `t.0.IArefSX50oolX2eX4fbjX2e0X2enif0bno621.linkjwbig 220)
+ (h `t.0.IAarrayAtupleSX46ileX49dX2e0X2elinxafkvx1AiS32ZAiS32ZZS1. 191)
+ (h `t.0.IArefSX54agX50oolX2eX4fbjX2e0X2enif0bno621.nif0bno621 148)
+ (h `t.0.IAarraySX4eifX4cineX49nfoX2e0X2enif0bno621S1. 200))

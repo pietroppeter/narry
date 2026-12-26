@@ -1,0 +1,88 @@
+(.nif27)
+(.indexat 1692             )
+(stmts
+ (arch x64)
+ (type :`t.0.IAarrayAuS64ZS8.
+  (array
+   (u 64)8))
+ (type :Trunk.0.
+  (object
+   (fld :a.0
+    (array
+     (u 64)8))))
+ (type :seq.0.Iejmrn2.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr `t.0.IAtupleAuS64ZSX54runkX2e0X2eintjzfpa.))))
+ (type :seq.0.Ikxuplm1.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr HashEntry.0.tabcr240b1))))
+ (type :Table.0.Idy6eqv1.
+  (object
+   (fld :data.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr `t.0.IAtupleAuS64ZSX54runkX2e0X2eintjzfpa.))))
+   (fld :hashes.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr HashEntry.0.tabcr240b1))))))
+ (type :IntSet.0.
+  (object
+   (fld :t.0
+    (object
+     (fld :data.0
+      (object
+       (fld :len.0
+        (i 64))
+       (fld :data.0
+        (aptr `t.0.IAtupleAuS64ZSX54runkX2e0X2eintjzfpa.))))
+     (fld :hashes.0
+      (object
+       (fld :len.0
+        (i 64))
+       (fld :data.0
+        (aptr HashEntry.0.tabcr240b1))))))))
+ (type :openArray.0.I6zi0dv.
+  (object
+   (fld :a.0
+    (aptr
+     (u 64)))
+   (fld :len.0
+    (i 64))))
+ (type :`t.0.IAtupleAuS64ZSX54runkX2e0X2eintjzfpa.
+  (object
+   (fld :fld.0
+    (u 64))
+   (fld :fld.1
+    (object
+     (fld :a.0
+      (array
+       (u 64)8))))))
+ (type :`t.0.IAtupleAlentAuS64ZZAR6SX54runkX2e0X2eintjzfpa.
+  (object
+   (fld :fld.0
+    (ptr
+     (u 64)))
+   (fld :fld.1
+    (ptr Trunk.0.))))
+ (rodata :strlit.0.I11405300594595797009. "\5D\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00/root/.local/nimony/lib/std/system/seqimpl.nim\28255, 42\29\3A i < uint64\28s.len\29 \5BAssertionDefect\5D\0A"))(.index
+ (x `t.0.IAarrayAuS64ZS8. 56)
+ (x Trunk.0. 52)
+ (x seq.0.Iejmrn2. 68)
+ (x seq.0.Ikxuplm1. 133)
+ (x Table.0.Idy6eqv1. 114)
+ (x IntSet.0. 292)
+ (x openArray.0.I6zi0dv. 335)
+ (x `t.0.IAtupleAuS64ZSX54runkX2e0X2eintjzfpa. 105)
+ (x `t.0.IAtupleAlentAuS64ZZAR6SX54runkX2e0X2eintjzfpa. 164)
+ (x strlit.0.I11405300594595797009. 145))

@@ -1,0 +1,1074 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/backends/linked.nim
+ (comment)
+ (import@,6
+  (prefix@7 \2E\2E/ dtypes@3)
+  (prefix@I \2E\2E/ values@3)
+  (prefix@T \2E\2E/ scalars@3)
+  (prefix@f \2E\2E/ ops@3)
+  (prefix@n \2E\2E/ shapes@3)
+  (prefix@y \2E\2E/ concepts@3)
+  (prefix@1B \2E\2E/ version@3))
+ (import@,7
+  (infix@G /
+   (prefix~9 \2E\2E/ compat@3)
+   (bracket@1 failing@1 rows@A owners@G)))
+ (include@,8
+  (infix@H /
+   (prefix~9 \2E\2E/ compat@3)canfail@1))
+ (when@,A
+  (elif@5
+   (call@7 defined~7 nimony@1)
+   (stmts~3,1
+    (import
+     (infix@A / std~3 syncio@1)))))
+ (const@J,D narryLibrary~D .
+  (pragmas strdefine@2). ""@G)
+ (pragmas@,E
+  (kv@7 passL~5 narryLibrary@2))
+ (pragmas@,F
+  (kv@7 passL~5 "-lm"@2))
+ (pragmas@,G
+  (kv@7 passL~5 "-pthread"@2))
+ (type@9,J Handle~7 . . . uint@2)
+ (type@7,K Ints~5 . . .
+  (ptr@2
+   (at@I UncheckedArray~E int64@1)))
+ (type@8,M Owned~6 . . .
+  (object@2 .
+   (fld~6,2 h . . Handle@3 .)))
+ (type@C,Q CpuArray~A x . .
+  (ref@2
+   (object@4 .
+    (fld~E,2 own . . Owned@5 .))))
+ (proc@,U narry_start@5 . . .
+  (params@G)cint@4
+  (pragmas@P importc@2 cdecl@B). .)
+ (proc@,V narry_error@5 . . .
+  (params@G)cstring@4
+  (pragmas@S importc@2 cdecl@B). .)
+ (proc@,W narry_free@5 . . .
+  (params@F
+   (param@1 a . . Handle@3 .)).
+  (pragmas@R importc@2 cdecl@B). .)
+ (proc@,X narry_dtype@5 . . .
+  (params@G
+   (param@1 a . . Handle@3 .))cint@D
+  (pragmas@Y importc@2 cdecl@B). .)
+ (proc@,Y narry_ndim@5 . . .
+  (params@F
+   (param@1 a . . Handle@3 .))cint@D
+  (pragmas@X importc@2 cdecl@B). .)
+ (proc@,Z narry_shape@5 . . .
+  (params@G
+   (param@1 a . . Handle@3 .)
+   (param@C answer . . Ints@8 .)).
+  (pragmas@g importc@2 cdecl@B). .)
+ (proc@,a narry_strides@5 . . .
+  (params@I
+   (param@1 a . . Handle@3 .)
+   (param@C answer . . Ints@8 .)).
+  (pragmas@i importc@2 cdecl@B). .)
+ (proc@,b narry_offset@5 . . .
+  (params@H
+   (param@1 a . . Handle@3 .))int64@D
+  (pragmas@a importc@2 cdecl@B). .)
+ (proc@,c narry_load@5 . . .
+  (params@F
+   (param@1 dtype . . cint@D .)
+   (param@8 ndim . . cint@6 .)
+   (param@K shape . . Ints@7 .)
+   (param@X numbers . . pointer@9 .))Handle@q
+  (pragmas@1C importc@2 cdecl@B). .)
+ (proc@,d narry_values@5 . . .
+  (params@H
+   (param@1 a . . Handle@3 .)
+   (param@C numbers . . pointer@9 .))cint@V
+  (pragmas@r importc@2 cdecl@B). .)
+ (proc@,e narry_copy@5 . . .
+  (params@F
+   (param@1 a . . Handle@3 .))Handle@D
+  (pragmas@Z importc@2 cdecl@B). .)
+ (proc@,f narry_fill@5 . . .
+  (params@F
+   (param@1 dtype . . cint@D .)
+   (param@8 ndim . . cint@6 .)
+   (param@K shape . . Ints@7 .)
+   (param@X s . .
+    (ptr@3 Scalar@4).))Handle@n
+  (pragmas@19 importc@2 cdecl@B). .)
+ (proc@,g narry_unary@5 . . .
+  (params@G
+   (param@1 op . . cint@4 .)
+   (param@B a . . Handle@3 .))Handle@N
+  (pragmas@k importc@2 cdecl@B). .)
+ (proc@,h narry_binary@5 . . .
+  (params@H
+   (param@1 op . . cint@4 .)
+   (param@B a . . Handle@6 .)
+   (param@E b . . Handle@3 .))Handle@Q
+  (pragmas@o importc@2 cdecl@B). .)
+ (proc@,i narry_binary_over@5 . . .
+  (params@M
+   (param@1 op . . cint@4 .)
+   (param@B a . . Handle@6 .)
+   (param@E b . . Handle@3 .)
+   (param@P first . . cint@F .)
+   (param@W second . . cint@8 .)
+   (param@k place . .
+    (ptr@7 cint@4).))Handle@12
+  (pragmas@1V importc@2 cdecl@B). .)
+ (proc@,j narry_update@5 . . .
+  (params@H
+   (param@1 op . . cint@4 .)
+   (param@B a . . Handle@6 .)
+   (param@E b . . Handle@3 .))cint@Q
+  (pragmas@m importc@2 cdecl@B). .)
+ (proc@,k narry_astype@5 . . .
+  (params@H
+   (param@1 a . . Handle@3 .)
+   (param@C dtype . . cint@D .)
+   (param@J copy . . cint@6 .))Handle@W
+  (pragmas@u importc@2 cdecl@B). .)
+ (proc@,l narry_select@5 . . .
+  (params@H
+   (param@1 c . . Handle@9 .)
+   (param@4 a . . Handle@6 .)
+   (param@7 b . . Handle@3 .))Handle@J
+  (pragmas@h importc@2 cdecl@B). .)
+ (proc@,m narry_item@5 . . .
+  (params@F
+   (param@1 a . . Handle@3 .)
+   (param@C count . . cint@7 .)
+   (param@P index . . Ints@7 .)
+   (param@c answer . .
+    (ptr@8 Scalar@4).))cint@x
+  (pragmas@1H importc@2 cdecl@B). .)
+ (proc@,n narry_set_item@5 . . .
+  (params@J
+   (param@1 a . . Handle@3 .)
+   (param@C count . . cint@7 .)
+   (param@P index . . Ints@7 .)
+   (param@c s . .
+    (ptr@3 Scalar@4).))cint@s
+  (pragmas@1G importc@2 cdecl@B). .)
+ (proc@,o narry_write@5 . . .
+  (params@G
+   (param@1 a . . Handle@6 .)
+   (param@4 b . . Handle@3 .))cint@G
+  (pragmas@b importc@2 cdecl@B). .)
+ (proc@,p narry_write_where@5 . . .
+  (params@M
+   (param@1 a . . Handle@C .)
+   (param@4 mask . . Handle@9 .)
+   (param@A b . . Handle@3 .))cint@M
+  (pragmas@n importc@2 cdecl@B). .)
+ (proc@,q narry_scatter@5 . . .
+  (params@I
+   (param@1 a . . Handle@B .)
+   (param@4 places . . Handle@8 .)
+   (param@K axis . . cint@C .)
+   (param@Q axes . . cint@6 .)
+   (param@c b . . Handle@3 .))cint@o
+  (pragmas@1B importc@2 cdecl@B). .)
+ (proc@,r narry_writeable@5 . . .
+  (params@K
+   (param@1 a . . Handle@3 .))cint@D
+  (pragmas@c importc@2 cdecl@B). .)
+ (proc@,s narry_lock@5 . . .
+  (params@F
+   (param@1 a . . Handle@3 .)).
+  (pragmas@R importc@2 cdecl@B). .)
+ (proc@,t narry_shares_memory@5 . . .
+  (params@O
+   (param@1 a . . Handle@6 .)
+   (param@4 b . . Handle@3 .))cint@G
+  (pragmas@j importc@2 cdecl@B). .)
+ (proc@,u narry_memory@5 . . .
+  (params@H
+   (param@1 a . . Handle@3 .))Handle@D
+  (pragmas@b importc@2 cdecl@B). .)
+ (proc@,v narry_reshape@5 . . .
+  (params@I
+   (param@1 a . . Handle@3 .)
+   (param@C ndim . . cint@6 .)
+   (param@O shape . . Ints@7 .)
+   (param@b mode . . cint@6 .))Handle@o
+  (pragmas@1D importc@2 cdecl@B). .)
+ (proc@,w narry_permute@5 . . .
+  (params@I
+   (param@1 a . . Handle@3 .)
+   (param@C count . . cint@7 .)
+   (param@P axes . . Ints@6 .))Handle@c
+  (pragmas@11 importc@2 cdecl@B). .)
+ (proc@,x narry_slice@5 . . .
+  (params@G
+   (param@1 a . . Handle@3 .)
+   (param@C axis . . cint@6 .)
+   (param@O start . . int64@J .)
+   (param@V stop . . int64@C .)
+   (param@b step . . int64@6 .))Handle@p
+  (pragmas@1C importc@2 cdecl@B). .)
+ (proc@,y narry_pick@5 . . .
+  (params@F
+   (param@1 a . . Handle@3 .)
+   (param@C axis . . cint@6 .)
+   (param@O index . . int64@7 .))Handle@d
+  (pragmas@z importc@2 cdecl@B). .)
+ (proc@,z narry_broadcast_to@5 . . .
+  (params@N
+   (param@1 a . . Handle@3 .)
+   (param@C ndim . . cint@6 .)
+   (param@O shape . . Ints@7 .))Handle@c
+  (pragmas@16 importc@2 cdecl@B). .)
+ (proc@,10 narry_diagonal@5 . . .
+  (params@J
+   (param@1 a . . Handle@3 .)
+   (param@C offset . . int64@8 .))Handle@S
+  (pragmas@s importc@2 cdecl@B). .)
+ (proc@,11 narry_reduce@5 . . .
+  (params@H
+   (param@1 op . . cint@4 .)
+   (param@B a . . Handle@3 .)
+   (param@M count . . cint@7 .)
+   (param@Z axes . . Ints@6 .)
+   (param@l keepdims . . cint@A .))Handle@12
+  (pragmas@1Q importc@2 cdecl@B). .)
+ (proc@,12 narry_scan@5 . . .
+  (params@F
+   (param@1 op . . cint@4 .)
+   (param@B a . . Handle@3 .)
+   (param@M axis . . cint@6 .))Handle@Z
+  (pragmas@v importc@2 cdecl@B). .)
+ (proc@,13 narry_join@5 . . .
+  (params@F
+   (param@1 count . . cint@7 .)
+   (param@E parts . .
+    (ptr@7
+     (at@I UncheckedArray~E Handle@1)).)
+   (param@n axis . . cint@6 .))Handle@10
+  (pragmas@1M importc@2 cdecl@B). .)
+ (proc@,14 narry_take@5 . . .
+  (params@F
+   (param@1 a . . Handle@C .)
+   (param@4 indices . . Handle@9 .)
+   (param@L axis . . cint@6 .))Handle@Y
+  (pragmas@u importc@2 cdecl@B). .)
+ (proc@,15 narry_trues@5 . . .
+  (params@G
+   (param@1 mask . . Handle@6 .))Handle@G
+  (pragmas@d importc@2 cdecl@B). .)
+ (proc@,16 narry_sort@5 . . .
+  (params@F
+   (param@1 a . . Handle@3 .)
+   (param@C axis . . cint@I .)
+   (param@I descending . . cint@C .))Handle@b
+  (pragmas@x importc@2 cdecl@B). .)
+ (proc@,17 narry_argsort@5 . . .
+  (params@I
+   (param@1 a . . Handle@3 .)
+   (param@C axis . . cint@I .)
+   (param@I descending . . cint@C .))Handle@b
+  (pragmas@10 importc@2 cdecl@B). .)
+ (proc@,18 narry_search@5 . . .
+  (params@H
+   (param@1 a . . Handle@B .)
+   (param@4 probes . . Handle@8 .)
+   (param@K right . . cint@7 .))Handle@Y
+  (pragmas@w importc@2 cdecl@B). .)
+ (proc@,19 narry_matrix_product@5 . . .
+  (params@P
+   (param@1 a . . Handle@6 .)
+   (param@4 b . . Handle@3 .))Handle@G
+  (pragmas@m importc@2 cdecl@B). .)
+ (proc@,1B
+  (quoted@5 =@1 wasMoved@2). . .
+  (params@G
+   (param@1 x . .
+    (mut@3 Owned@4).)). . .
+  (stmts@X
+   (asgn@4
+    (dot~3 x~1 h@1)0u@2)))
+ (proc@,1C
+  (quoted@5 =@1 destroy@2). . .
+  (params@F
+   (param@1 x . . Owned@3 .)). . .
+  (stmts@2,1
+   (if
+    (elif@3
+     (infix@4 !=
+      (dot~3 x~1 h@1)0u@3)
+     (stmts@C
+      (call@A narry_free~A
+       (dot@2 x~1 h@1)))))))
+ (proc@,1E
+  (quoted@5 =@1 copy@2). . .
+  (params@C
+   (param@1 dest . .
+    (mut@6 Owned@4).)
+   (param@I source . . Owned@8 .)).
+  (pragmas@j error@2). .)
+ (proc@,1F
+  (quoted@5 =@1 dup@2). . .
+  (params@B
+   (param@1 x . . Owned@3 .))Owned@C
+  (pragmas@T error@2). .)
+ (if@,1J
+  (elif@3
+   (infix@E !=
+    (call~3 narry_start~B)
+    (call@7 cint~4 narryAbi@1))
+   (stmts~1,1
+    (call@4 quit~4 "narry\3A the library that was linked has another C interface than this version of narry\3A build it again"@1))))
+ (proc@,1M failed@5 . . .
+  (params@B).
+  (pragmas@E noreturn@2 canFail@C).
+  (stmts@2,1
+   (comment)
+   (call@4,1 fail~4
+    (prefix@1 $
+     (call@C narry_error~B)))))
+ (proc@,1Q taken@5 . . .
+  (params@A
+   (param@1 h . . Handle@3 .))CpuArray@D
+  (pragmas@W canFail@2).
+  (stmts@2,1
+   (comment)
+   (if@,1
+    (elif@3
+     (infix@2 == h~2 0u@3)
+     (stmts@A
+      (call@6 failed~6))))
+   (asgn@7,2 result~7
+    (oconstr@A CpuArray~8
+     (kv@4 own~3
+      (oconstr@7 Owned~5
+       (kv@2 h~1 h@2)))))))
+ (proc@,1V done@5 . . .
+  (params@9
+   (param@1 answer . . cint@8 .)).
+  (pragmas@O canFail@2).
+  (stmts@2,1
+   (if
+    (elif@3
+     (infix@7 < answer~7
+      (suf@2 0 "i32"))
+     (stmts@G
+      (call@6 failed~6))))))
+ (template@,1Y h@9 . . .
+  (params@A
+   (param@1 a . . CpuArray@3 .))Handle@F . .
+  (stmts@Y
+   (dot@5
+    (dot~4 a~1 own@1)h@1)))
+ (proc@,1a ints@5 . . .
+  (params@9
+   (param@1 s . .
+    (at@6 seq~3 int@1).))Ints@F
+  (pragmas@T inline@2).
+  (stmts@g
+   (cast Ints@5
+    (call@G rowOf~5 s@1))))
+ (proc@,1c code@5 . . .
+  (params@9
+   (param@1 b . . bool@3 .))cint@B
+  (pragmas@P inline@2).
+  (stmts@c
+   (expr
+    (stmts)
+    (if@1
+     (elif@3 b
+      (suf@3 1 "i32"))
+     (else@C
+      (suf@6 0 "i32"))))))
+ (const@L,1g cpuCapabilities~F x . .
+  (curly@4 capElementwise@1 capIndexed@H capViews@T capShaped@d capReduced@o capArranged@10 capMultiplied@1D capMasked@1S capReused@1d))
+ (proc@,1j emptyCpuArray@5 x . .
+  (params@J)CpuArray@4 . .
+  (stmts@Y
+   (oconstr@8 CpuArray~8
+    (kv@4 own~3
+     (oconstr@7 Owned~5
+      (kv@2 h~1 0u@2))))))
+ (proc@,1m isFree@5 x . .
+  (params@C
+   (param@1 a . . CpuArray@3 .))bool@F . .
+  (stmts@Y false))
+ (proc@,1p dtype@5 x . .
+  (params@B
+   (param@1 a . . CpuArray@3 .))DType@F . .
+  (stmts@2,1
+   (if
+    (elif@3
+     (infix@5 ==
+      (call~4 h~1 a@1)0u@3)
+     (stmts@D
+      (asgn@7 result~7 dtFloat64@2)))
+    (else@,1
+     (stmts@6
+      (asgn@7 result~7
+       (call@7 DType~5
+        (call@C narry_dtype~B
+         (call@2 h~1 a@1)))))))))
+ (proc@,1t shape@5 x . .
+  (params@B
+   (param@1 a . . CpuArray@3 .))
+  (at@I seq~3 int@1). .
+  (stmts@2,1
+   (if
+    (elif@3
+     (infix@5 ==
+      (call~4 h~1 a@1)0u@3)
+     (stmts@D
+      (ret
+       (prefix@7 \40
+        (bracket@1 0@1))))))
+   (asgn@7,1 result~7
+    (call@D
+     (at~5 newSeq~6 int@1)
+     (call@4 int~3
+      (call@B narry_ndim~A
+       (call@2 h~1 a@1)))))
+   (if@,2
+    (elif@3
+     (infix@B >
+      (dot~5 result~6 len@1)0@2)
+     (stmts@G
+      (call@B narry_shape~B
+       (call@2 h~1 a@1)
+       (call@B ints~4 result@1)))))))
+ (proc@,1y load@5 x . .
+  (params@A
+   (param@1 a . .
+    (mut@3 CpuArray@4).)
+   (param@I v . . Values@3 .)).
+  (pragmas@d canFail@2).
+  (stmts@2,1
+   (let@4 n . . .
+    (call@7 len~3 v@1))
+   (let@4,1 there . . .
+    (expr
+     (stmts@8)
+     (case@1
+      (call@9 kind~4
+       (dot@2 v~1 dtype@1))
+      (of~B,1
+       (ranges dkFloat@3)
+       (dot@F
+        (dot~2 v~1 f@1)len@1))
+      (of~B,2
+       (ranges dkComplex@3)
+       (infix@M div
+        (dot~5
+         (dot~2 v~1 f@1)len@1)2@4))
+      (of~B,3
+       (ranges dkBool@3 dkSigned@B)
+       (dot@O
+        (dot~2 v~1 i@1)len@1))
+      (of~B,4
+       (ranges dkUnsigned@3)
+       (dot@I
+        (dot~2 v~1 u@1)len@1)))))
+   (if@,6
+    (elif@3
+     (infix@6 != there~6 n@3)
+     (stmts@C
+      (call@4 fail~4
+       (infix@p &
+        (infix~S &
+         (infix~9 & "values of "~D
+          (prefix@2 $ there@1))" numbers for the shape "@2)
+        (call@B shapeText~9
+         (dot@2 v~1 shape@1)))))))
+   (var@4,7 first . . .
+    (cast@8 pointer@5
+     (call@J rowOf~5
+      (dot@2 v~1 f@1))))
+   (case@,8
+    (call@9 kind~4
+     (dot@2 v~1 dtype@1))
+    (of@,1
+     (ranges dkFloat@3 dkComplex@C)
+     (stmts@N
+      (discard .)))
+    (of@,2
+     (ranges dkBool@3 dkSigned@B)
+     (stmts@L
+      (asgn@6 first~6
+       (cast@2 pointer@5
+        (call@J rowOf~5
+         (dot@2 v~1 i@1))))))
+    (of@,3
+     (ranges dkUnsigned@3)
+     (stmts@F
+      (asgn@6 first~6
+       (cast@2 pointer@5
+        (call@J rowOf~5
+         (dot@2 v~1 u@1)))))))
+   (asgn@2,C a~2
+    (call@7 taken~5
+     (call@B narry_load~A
+      (call@5 cint~4
+       (call@4 ord~3
+        (dot@2 v~1 dtype@1)))
+      (call@P cint~4
+       (dot@8
+        (dot~6 v~1 shape@1)len@1))
+      (call@i ints~4
+       (dot@2 v~1 shape@1))first@t)))))
+ (proc@,2D values@5 x . .
+  (params@C
+   (param@1 a . . CpuArray@3 .))Values@F
+  (pragmas@Y canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@D emptyValues~B
+     (call@6 dtype~5 a@1)
+     (call@G shape~5 a@1)))
+   (let@4,1 n . . .
+    (call@7 len~3 result@1))
+   (if@,2
+    (elif@3
+     (infix@2 == n~2 0@3)
+     (stmts@8
+      (ret .))))
+   (case@,3
+    (call@9 kind~4
+     (dot@7 result~6 dtype@1))
+    (of@,1
+     (ranges dkFloat@3)
+     (stmts@2,1
+      (asgn@9
+       (dot~3 result~6 f@1)
+       (call@I
+        (at~7 unwritten~9 float@1)n@1))
+      (call@4,1 done~4
+       (call@D narry_values~C
+        (call@2 h~1 a@1)
+        (cast@7 pointer@5
+         (call@J rowOf~5
+          (dot@7 result~6 f@1)))))))
+    (of@,4
+     (ranges dkComplex@3)
+     (stmts@2,1
+      (asgn@9
+       (dot~3 result~6 f@1)
+       (call@I
+        (at~7 unwritten~9 float@1)
+        (infix@3 * 2~2 n@2)))
+      (call@4,1 done~4
+       (call@D narry_values~C
+        (call@2 h~1 a@1)
+        (cast@7 pointer@5
+         (call@J rowOf~5
+          (dot@7 result~6 f@1)))))))
+    (of@,7
+     (ranges dkBool@3 dkSigned@B)
+     (stmts@2,1
+      (asgn@9
+       (dot~3 result~6 i@1)
+       (call@I
+        (at~7 unwritten~9 int64@1)n@1))
+      (call@4,1 done~4
+       (call@D narry_values~C
+        (call@2 h~1 a@1)
+        (cast@7 pointer@5
+         (call@J rowOf~5
+          (dot@7 result~6 i@1)))))))
+    (of@,A
+     (ranges dkUnsigned@3)
+     (stmts@2,1
+      (asgn@9
+       (dot~3 result~6 u@1)
+       (call@J
+        (at~8 unwritten~9 uint64@1)n@1))
+      (call@4,1 done~4
+       (call@D narry_values~C
+        (call@2 h~1 a@1)
+        (cast@7 pointer@5
+         (call@J rowOf~5
+          (dot@7 result~6 u@1))))))))))
+ (proc@,2V copy@5 x . .
+  (params@A
+   (param@1 a . . CpuArray@3 .))CpuArray@F
+  (pragmas@Y canFail@2).
+  (stmts@m
+   (call@5 taken~5
+    (call@B narry_copy~A
+     (call@2 h~1 a@1)))))
+ (proc@,2X fill@5 x . .
+  (params@A
+   (param@1 a . .
+    (mut@3 CpuArray@4).)
+   (param@I dtype . . DType@7 .)
+   (param@W shape . .
+    (at@A seq~3 int@1).)
+   (param@n s . . Scalar@3 .)).
+  (pragmas@18 canFail@2).
+  (stmts@2,1
+   (var@4 number . . . s@9)
+   (asgn@2,1 a~2
+    (call@7 taken~5
+     (call@B narry_fill~A
+      (call@5 cint~4
+       (call@4 ord~3 dtype@1))
+      (call@N cint~4
+       (dot@6 shape~5 len@1))
+      (call@e ints~4 shape@1)
+      (cmd@s addr~5 number))))))
+ (proc@,2d unary@5 x . .
+  (params@B
+   (param@1 op . . UnaryOp@4 .)
+   (param@E a . . CpuArray@3 .))CpuArray@S
+  (pragmas@m canFail@2).
+  (stmts@10
+   (call@5 taken~5
+    (call@C narry_unary~B
+     (call@5 cint~4
+      (call@4 ord~3 op@1))
+     (call@H h~1 a@1)))))
+ (proc@,2e binary@5 x . .
+  (params@C
+   (param@1 op . . BinaryOp@4 .)
+   (param@F a . . CpuArray@6 .)
+   (param@I b . . CpuArray@3 .))CpuArray@W
+  (pragmas@r canFail@2).
+  (stmts@15
+   (call@5 taken~5
+    (call@D narry_binary~C
+     (call@5 cint~4
+      (call@4 ord~3 op@1))
+     (call@H h~1 a@1)
+     (call@N h~1 b@1)))))
+ (proc@,2f astype@5 x . .
+  (params@C
+   (param@1 a . . CpuArray@3 .)
+   (param@E to . . DType@4 .)
+   (param@P copy . . bool@6 .))CpuArray@c
+  (pragmas@x canFail@2).
+  (stmts@2,1
+   (call@5 taken~5
+    (call@D narry_astype~C
+     (call@2 h~1 a@1)
+     (call@B cint~4
+      (call@4 ord~3 to@1))
+     (call@Q code~4 copy@1)))))
+ (proc@,2h select@5 x . .
+  (params@C
+   (param@1 c . . CpuArray@9 .)
+   (param@4 a . . CpuArray@6 .)
+   (param@7 b . . CpuArray@3 .))CpuArray@L
+  (pragmas@g canFail@2).
+  (stmts@u
+   (call@5 taken~5
+    (call@D narry_select~C
+     (call@2 h~1 c@1)
+     (call@8 h~1 a@1)
+     (call@E h~1 b@1)))))
+ (proc@,2j binaryOver@5 x . .
+  (params@G
+   (param@1 op . . BinaryOp@4 .)
+   (param@F a . . CpuArray@6 .)
+   (param@I b . . CpuArray@3 .)
+   (param@V first . . bool@F .)
+   (param@c second . . bool@8 .)
+   (param@q place . .
+    (mut@7 Place@4).))CpuArray@19
+  (pragmas@1Y canFail@2).
+  (stmts@2,2
+   (var@4 where . . .
+    (suf@8 0 "i32"))
+   (asgn@7,1 result~7
+    (call@7 taken~5
+     (call@I narry_binary_over~H
+      (call@5 cint~4
+       (call@4 ord~3 op@1))
+      (call@H h~1 a@1)
+      (call@N h~1 b@1)
+      (call@W code~4
+       (infix@7 and first~6
+        (call@9 alone~5 a@1)))
+      (call@w code~4
+       (infix@8 and second~7
+        (call@9 alone~5 b@1)))
+      (cast@4,1
+       (ptr@5 cint@4)
+       (cmd@K addr~5 where)))))
+   (asgn@6,3 place~6
+    (call@7 Place~5 where@1))))
+ (proc@,2q update@5 x . .
+  (params@C
+   (param@1 op . . BinaryOp@4 .)
+   (param@F a . .
+    (mut@3 CpuArray@4).)
+   (param@W b . . CpuArray@3 .))bool@k
+  (pragmas@11 canFail@2).
+  (stmts@2,1
+   (let@4 answer . . .
+    (call@L narry_update~C
+     (call@5 cint~4
+      (call@4 ord~3 op@1))
+     (call@H h~1 a@1)
+     (call@N h~1 b@1)))
+   (call@4,1 done~4 answer@1)
+   (asgn@7,2 result~7
+    (infix@9 == answer~7
+     (suf@3 1 "i32")))))
+ (proc@,2x item@5 x . .
+  (params@A
+   (param@1 a . . CpuArray@3 .)
+   (param@E index . .
+    (at@G openArray~9 int@1).))Scalar@c
+  (pragmas@t canFail@2).
+  (stmts@2,1
+   (var@4 place . .
+    (at@A seq~3 int@1)
+    (prefix@I \40
+     (bracket@1)))
+   (for@4,1 index@5
+    (unpackflat
+     (let i . . ..))
+    (stmts@C
+     (cmd@5
+      (dot place~5 add@1)i@5)))
+   (asgn@7,2 result~7
+    (call@8 scalar~6 false@1))
+   (call@4,3 done~4
+    (call@B narry_item~A
+     (call@2 h~1 a@1)
+     (call@B cint~4
+      (dot@6 place~5 len@1))
+     (call@S ints~4 place@1)
+     (cmd@g addr~5 result)))))
+ (proc@,33 setItem@5 x . .
+  (params@D
+   (param@1 a . .
+    (mut@3 CpuArray@4).)
+   (param@I index . .
+    (at@G openArray~9 int@1).)
+   (param@f s . . Scalar@3 .)).
+  (pragmas@13 canFail@2).
+  (stmts@2,1
+   (var@4 place . .
+    (at@A seq~3 int@1)
+    (prefix@I \40
+     (bracket@1)))
+   (for@4,1 index@5
+    (unpackflat
+     (let i . . ..))
+    (stmts@C
+     (cmd@5
+      (dot place~5 add@1)i@5)))
+   (var@4,2 number . . . s@9)
+   (call@4,3 done~4
+    (call@F narry_set_item~E
+     (call@2 h~1 a@1)
+     (call@B cint~4
+      (dot@6 place~5 len@1))
+     (call@S ints~4 place@1)
+     (cmd@g addr~5 number)))))
+ (proc@,39 write@5 x . .
+  (params@B
+   (param@1 a . .
+    (mut@3 CpuArray@4).)
+   (param@I b . . CpuArray@3 .)).
+  (pragmas@g canFail@2).
+  (stmts@u
+   (call@4 done~4
+    (call@C narry_write~B
+     (call@2 h~1 a@1)
+     (call@8 h~1 b@1)))))
+ (proc@,3A writeWhere@5 x . .
+  (params@G
+   (param@1 a . .
+    (mut@3 CpuArray@4).)
+   (param@I mask . . CpuArray@9 .)
+   (param@O b . . CpuArray@3 .)).
+  (pragmas@r canFail@2).
+  (stmts@15
+   (call@4 done~4
+    (call@I narry_write_where~H
+     (call@2 h~1 a@1)
+     (call@8 h~1 mask@1)
+     (call@H h~1 b@1)))))
+ (proc@,3B scatter@5 x . .
+  (params@D
+   (param@1 a . .
+    (mut@3 CpuArray@4).)
+   (param@I places . . CpuArray@8 .)
+   (param@a axis . . int@C .)
+   (param@g axes . . int@6 .)
+   (param@r b . . CpuArray@3 .)).
+  (pragmas@1H canFail@2).
+  (stmts@2,1
+   (call@4 done~4
+    (call@E narry_scatter~D
+     (call@2 h~1 a@1)
+     (call@8 h~1 places@1)
+     (call@M cint~4 axis@1)
+     (call@Y cint~4 axes@1)
+     (call@h h~1 b@1)))))
+ (proc@,3D writeable@5 x . .
+  (params@F
+   (param@1 a . . CpuArray@3 .))bool@F . .
+  (stmts@b
+   (infix@M ==
+    (call~7 narry_writeable~F
+     (call@2 h~1 a@1))
+    (suf@3 1 "i32"))))
+ (proc@,3E lock@5 x . .
+  (params@A
+   (param@1 a . .
+    (mut@3 CpuArray@4).)). . .
+  (stmts@U
+   (call@A narry_lock~A
+    (call@2 h~1 a@1))))
+ (proc@,3I strides@5 x . .
+  (params@D
+   (param@1 a . . CpuArray@3 .))
+  (at@I seq~3 int@1). .
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@D
+     (at~5 newSeq~6 int@1)
+     (call@4 int~3
+      (call@B narry_ndim~A
+       (call@2 h~1 a@1)))))
+   (if@,1
+    (elif@3
+     (infix@B >
+      (dot~5 result~6 len@1)0@2)
+     (stmts@G
+      (call@D narry_strides~D
+       (call@2 h~1 a@1)
+       (call@B ints~4 result@1)))))))
+ (proc@,3L offset@5 x . .
+  (params@C
+   (param@1 a . . CpuArray@3 .))int@F . .
+  (stmts@X
+   (call@3 int~3
+    (call@D narry_offset~C
+     (call@2 h~1 a@1)))))
+ (proc@,3M sharesMemory@5 x . .
+  (params@I
+   (param@1 a . . CpuArray@6 .)
+   (param@4 b . . CpuArray@3 .))bool@I . .
+  (stmts@h
+   (infix@W ==
+    (call~D narry_shares_memory~J
+     (call@2 h~1 a@1)
+     (call@8 h~1 b@1))
+    (suf@3 1 "i32"))))
+ (proc@,3N memory@5 x . .
+  (params@C
+   (param@1 a . . CpuArray@3 .))Values@F
+  (pragmas@Y canFail@2).
+  (stmts@m
+   (call@6 values~6
+    (call@6 taken~5
+     (call@D narry_memory~C
+      (call@2 h~1 a@1))))))
+ (proc@,3R reshape@5 x . .
+  (params@D
+   (param@1 a . . CpuArray@3 .)
+   (param@E shape . .
+    (at@A seq~3 int@1).)
+   (param@V mode . . CopyMode@6 .))CpuArray@m
+  (pragmas@18 canFail@2).
+  (stmts@2,1
+   (call@5 taken~5
+    (call@E narry_reshape~D
+     (call@2 h~1 a@1)
+     (call@B cint~4
+      (dot@6 shape~5 len@1))
+     (call@S ints~4 shape@1)
+     (call@f cint~4
+      (call@4 ord~3 mode@1))))))
+ (proc@,3T permute@5 x . .
+  (params@D
+   (param@1 a . . CpuArray@3 .)
+   (param@E axes . .
+    (at@9 seq~3 int@1).))CpuArray@V
+  (pragmas@r canFail@2).
+  (stmts@2,1
+   (call@5 taken~5
+    (call@E narry_permute~D
+     (call@2 h~1 a@1)
+     (call@B cint~4
+      (dot@5 axes~4 len@1))
+     (call@R ints~4 axes@1)))))
+ (proc@,3V slice@5 x . .
+  (params@B
+   (param@1 a . . CpuArray@3 .)
+   (param@E axis . . int@P .)
+   (param@K start . . int@J .)
+   (param@R stop . . int@C .)
+   (param@X step . . int@6 .))CpuArray@j
+  (pragmas@13 canFail@2).
+  (stmts@2,1
+   (call@5 taken~5
+    (call@C narry_slice~B
+     (call@2 h~1 a@1)
+     (call@B cint~4 axis@1)
+     (call@O int64~5 start@1)
+     (call@c int64~5 stop@1)
+     (call@p int64~5 step@1)))))
+ (proc@,3X pick@5 x . .
+  (params@A
+   (param@1 a . . CpuArray@3 .)
+   (param@E axis . . int@A .)
+   (param@K at . . int@4 .))CpuArray@U
+  (pragmas@n canFail@2).
+  (stmts@11
+   (call@5 taken~5
+    (call@B narry_pick~A
+     (call@2 h~1 a@1)
+     (call@B cint~4 axis@1)
+     (call@O int64~5 at@1)))))
+ (proc@,3Y broadcastTo@5 x . .
+  (params@H
+   (param@1 a . . CpuArray@3 .)
+   (param@E shape . .
+    (at@A seq~3 int@1).))CpuArray@W
+  (pragmas@w canFail@2).
+  (stmts@2,1
+   (call@5 taken~5
+    (call@J narry_broadcast_to~I
+     (call@2 h~1 a@1)
+     (call@B cint~4
+      (dot@6 shape~5 len@1))
+     (call@S ints~4 shape@1)))))
+ (proc@,3a diagonal@5 x . .
+  (params@E
+   (param@1 a . . CpuArray@3 .)
+   (param@E offset . . int@8 .))CpuArray@S
+  (pragmas@p canFail@2).
+  (stmts@13
+   (call@5 taken~5
+    (call@F narry_diagonal~E
+     (call@2 h~1 a@1)
+     (call@C int64~5 offset@1)))))
+ (proc@,3e reduce@5 x . .
+  (params@C
+   (param@1 op . . ReduceOp@4 .)
+   (param@F a . . CpuArray@3 .)
+   (param@S axes . .
+    (at@9 seq~3 int@1).)
+   (param@i keepdims . . bool@A .))CpuArray@z
+  (pragmas@1K canFail@2).
+  (stmts@2,1
+   (call@5 taken~5
+    (call@D narry_reduce~C
+     (call@5 cint~4
+      (call@4 ord~3 op@1))
+     (call@H h~1 a@1)
+     (call@Q cint~4
+      (dot@5 axes~4 len@1))
+     (call@g ints~4 axes@1)
+     (call@s code~4 keepdims@1)))))
+ (proc@,3g scan@5 x . .
+  (params@A
+   (param@1 op . . ReduceOp@4 .)
+   (param@F a . . CpuArray@3 .)
+   (param@S axis . . int@6 .))CpuArray@e
+  (pragmas@x canFail@2).
+  (stmts@2,1
+   (call@5 taken~5
+    (call@B narry_scan~A
+     (call@5 cint~4
+      (call@4 ord~3 op@1))
+     (call@H h~1 a@1)
+     (call@Q cint~4 axis@1)))))
+ (proc@,3i join@5 x . .
+  (params@A
+   (param@1 parts . .
+    (at@A seq~3 CpuArray@1).)
+   (param@N axis . . int@6 .))CpuArray@Z
+  (pragmas@s canFail@2).
+  (stmts@2,1
+   (var@4 handles . .
+    (at@C seq~3 Handle@1)
+    (prefix@N \40
+     (bracket@1)))
+   (for@4,1 parts@5
+    (unpackflat
+     (let p . . ..))
+    (stmts@C
+     (cmd@7
+      (dot handles~7 add@1)
+      (call@6 h~1 p@1))))
+   (asgn@7,2 result~7
+    (call@7 taken~5
+     (call@B narry_join~A
+      (call@5 cint~4
+       (dot@6 parts~5 len@1))
+      (call@N rowOf~5 handles@1)
+      (call@c cint~4 axis@1))))))
+ (proc@,3m take@5 x . .
+  (params@A
+   (param@1 a . . CpuArray@C .)
+   (param@4 indices . . CpuArray@9 .)
+   (param@N axis . . int@6 .))CpuArray@Z
+  (pragmas@s canFail@2).
+  (stmts@16
+   (call@5 taken~5
+    (call@B narry_take~A
+     (call@2 h~1 a@1)
+     (call@8 h~1 indices@1)
+     (call@N cint~4 axis@1)))))
+ (proc@,3n trues@5 x . .
+  (params@B
+   (param@1 mask . . CpuArray@6 .))CpuArray@I
+  (pragmas@c canFail@2).
+  (stmts@q
+   (call@5 taken~5
+    (call@C narry_trues~B
+     (call@2 h~1 mask@1)))))
+ (proc@,3o sort@5 x . .
+  (params@A
+   (param@1 a . . CpuArray@3 .)
+   (param@E axis . . int@6 .)
+   (param@P descending . . bool@C .))CpuArray@i
+  (pragmas@11 canFail@2).
+  (stmts@2,1
+   (call@5 taken~5
+    (call@B narry_sort~A
+     (call@2 h~1 a@1)
+     (call@B cint~4 axis@1)
+     (call@N code~4 descending@1)))))
+ (proc@,3q argsort@5 x . .
+  (params@D
+   (param@1 a . . CpuArray@3 .)
+   (param@E axis . . int@6 .)
+   (param@P descending . . bool@C .))CpuArray@i
+  (pragmas@14 canFail@2).
+  (stmts@2,1
+   (call@5 taken~5
+    (call@E narry_argsort~D
+     (call@2 h~1 a@1)
+     (call@B cint~4 axis@1)
+     (call@N code~4 descending@1)))))
+ (proc@,3s search@5 x . .
+  (params@C
+   (param@1 a . . CpuArray@B .)
+   (param@4 probes . . CpuArray@8 .)
+   (param@M right . . bool@7 .))CpuArray@a
+  (pragmas@v canFail@2).
+  (stmts@2,1
+   (call@5 taken~5
+    (call@D narry_search~C
+     (call@2 h~1 a@1)
+     (call@8 h~1 probes@1)
+     (call@M code~4 right@1)))))
+ (proc@,3u matrixProduct@5 x . .
+  (params@J
+   (param@1 a . . CpuArray@6 .)
+   (param@4 b . . CpuArray@3 .))CpuArray@I
+  (pragmas@k canFail@2).
+  (stmts@y
+   (call@5 taken~5
+    (call@L narry_matrix_product~K
+     (call@2 h~1 a@1)
+     (call@8 h~1 b@1))))))

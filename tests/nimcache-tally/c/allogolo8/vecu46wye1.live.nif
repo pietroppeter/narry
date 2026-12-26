@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I6710847638368387441" strlit.0.I6710847638368387441.vecu46wye1))
+ (live
+  (mod "vecu46wye1" strlit.0.I6710847638368387441.vecu46wye1 vecdotCases.0.vecu46wye1)))

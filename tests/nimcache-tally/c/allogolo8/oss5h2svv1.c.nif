@@ -1,0 +1,14 @@
+(.nif27)
+(.indexat 425              )
+(stmts@,2,/root/.local/nimony/lib/std/private/ossymlinks.nim
+ (type@8,3S :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSstringX2e0X2eR26.dra68ls39 .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@F,~q :fld.1 . string.0.sysvq0asl)))
+ (type@8,3U :`t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . Exception.0.sysvq0asl))))(.index@,2,/root/.local/nimony/lib/std/private/ossymlinks.nim
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSstringX2e0X2eR26.dra68ls39 98)
+ (h `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm 181))

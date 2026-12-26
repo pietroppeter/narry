@@ -1,0 +1,271 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,test_orders.nim
+ (comment)
+ (import@,3
+  (infix@A / std~3 assertions@1))
+ (import@,4 narry@7)
+ (import@,5
+  (infix@F /
+   (prefix~8 \2E\2E/ tools@3)referee@1))
+ (import@,6
+  (infix@J /
+   (prefix~C \2E\2E/ reference@3)orders@1))
+ (include@,8
+  (infix@K /
+   (infix~7 / narry~5 compat@1)canfail@1))
+ (proc@,A splitOn@5 . . .
+  (params@C
+   (param@1 s . . string@3 .)
+   (param@C sep . . char@5 .))
+  (at@R seq~3 string@1). .
+  (stmts@2,1
+   (asgn@7 result~7
+    (prefix@2 \40
+     (bracket@1)))
+   (var@4,1 word . . . ""@7)
+   (for@4,2 s@6
+    (unpackflat
+     (let ch . . ..))
+    (stmts~2,1
+     (if
+      (elif@3
+       (infix@3 == ch~3 sep@3)
+       (stmts~1,1
+        (cmd@6
+         (dot result~6 add@1)word@5)
+        (asgn@5,1 word~5 ""@2)))
+      (else@,3
+       (stmts@6
+        (cmd@4
+         (dot word~4 add@1)ch@5))))))
+   (cmd@6,7
+    (dot result~6 add@1)word@5)))
+ (proc@,K numbers@5 . . .
+  (params@C
+   (param@1 s . . string@3 .))
+  (at@G seq~3 int@1). .
+  (stmts@2,1
+   (comment)
+   (asgn@7,1 result~7
+    (prefix@2 \40
+     (bracket@1)))
+   (var@4,2 value . . . 0@8)
+   (var@4,3 negative . . . false@B)
+   (var@4,4 inside . . . false@9)
+   (for@4,5
+    (infix@8 & s~2 " "@2)
+    (unpackflat
+     (let ch . . ..))
+    (stmts~2,1
+     (if
+      (elif@3
+       (infix@A and
+        (infix~7 >= ch~3 '0'@3)
+        (infix@7 <= ch~3 '9'@3))
+       (stmts~1,1
+        (asgn@6 value~6
+         (infix@D \2B
+          (infix~5 * value~6 10@2)
+          (par@2
+           (infix@9 \2D
+            (call~5 ord~3 ch@1)
+            (call@5 ord~3 '0'@1)))))
+        (asgn@7,1 inside~7 true@2)))
+      (else@,3
+       (stmts@2,1
+        (if
+         (elif@3 inside
+          (stmts@8
+           (cmd@6
+            (dot result~6 add@1)
+            (expr
+             (stmts@5)
+             (if@1
+              (elif@3 negative
+               (prefix@A \2D value@1))
+              (else@K value@6)))))))
+        (asgn@6,1 value~6 0@2)
+        (asgn@7,2 inside~7 false@2)
+        (asgn@9,3 negative~9
+         (infix@5 == ch~3 '-'@3)))))))))
+ (proc@,a argument@5 . . .
+  (params@D
+   (param@1 text . . string@6 .))Array@G
+  (pragmas@Z canFail@2).
+  (stmts@2,1
+   (let@4 parts . . .
+    (call@F splitOn~7 text@1 '/'@7))
+   (let@4,1 memory . . .
+    (call@G numbers~7
+     (at@6 parts~5 0@1)))
+   (let@4,2 steps . . .
+    (call@F numbers~7
+     (at@6 parts~5 2@1)))
+   (var@4,3 n . . . 1@4)
+   (for@4,4 memory@A
+    (unpackflat
+     (let length . . ..))
+    (stmts@I
+     (asgn@2 n~2
+      (infix@4 * n~2 length@2))))
+   (asgn@7,5 result~7
+    (call@D permuteDims~B
+     (call@8 reshape~7
+      (infix@P /
+       (infix~7 %
+        (infix~7 *
+         (call~4 arange~6 n@1)7919@2)1009@2)
+       (call@9 asarray~7 1000.0@1))memory@i)
+     (call@16 numbers~7
+      (at@6 parts~5 1@1))))
+   (for@4,6
+    (infix@7 \2E\2E< 0~2
+     (dot@9 steps~5 len@1))
+    (unpackflat
+     (let k . . ..))
+    (stmts@M
+     (asgn@7 result~7
+      (call@7 slice~5 result@1 k@9
+       (vv@H step~5
+        (at@7 steps~5 k@1))))))))
+ (proc@,j main@5 . . .
+  (params@9).
+  (pragmas@C canFail@2).
+  (stmts@2,1
+   (var@4 checked . . . 0@A)
+   (for@4,1
+    (call@F splitOn~7 memoryOrders@1 '\0A'@F)
+    (unpackflat
+     (let line . . ..))
+    (stmts~2,1
+     (let@4 parts . . .
+      (call@F splitOn~7 line@1 '|'@7))
+     (if@,1
+      (elif@3
+       (infix@A <
+        (dot~5 parts~5 len@1)4@2)
+       (stmts@F
+        (continue .))))
+     (let@4,2 x . . .
+      (call@C argument~8
+       (at@6 parts~5 1@1)))
+     (let@4,3 axes . . .
+      (call@E numbers~7
+       (at@6 parts~5 0@1)))
+     (var@4,4 y . . . x@4)
+     (if@,5
+      (elif@3
+       (infix@C ==
+        (at~4
+         (at~3 parts~5 0@1)0@1)'a'@3)
+       (stmts@K
+        (asgn@2 y~2
+         (infix@4 \2B x~2
+          (call@A argument~8
+           (at@6 parts~5 2@1))))))
+      (elif@5,1
+       (infix@C ==
+        (at~4
+         (at~3 parts~5 0@1)0@1)'c'@3)
+       (stmts~3,1
+        (var@4 joined . . .
+         (prefix@9 \40
+          (bracket@1 x@1)))
+        (for@4,1
+         (infix@7 \2E\2E< 2~2
+          (infix@E \2D
+           (dot~5 parts~5 len@1)2@2))
+         (unpackflat
+          (let k . . ..))
+         (stmts@Q
+          (cmd@6
+           (dot joined~6 add@1)
+           (call@D argument~8
+            (at@6 parts~5 k@1)))))
+        (asgn@2,2 y~2
+         (call@8 concat~6 joined@1
+          (at@D axes~4 0@1)))))
+      (elif@5,5
+       (infix@C ==
+        (at~4
+         (at~3 parts~5 0@1)0@1)'r'@3)
+       (stmts@K
+        (asgn@2 y~2
+         (call@6 roll~4 x@1
+          (at@8 axes~4 0@1)
+          (at@H axes~4 1@1)))))
+      (elif@5,6
+       (infix@C ==
+        (at~4
+         (at~3 parts~5 0@1)0@1)'w'@3)
+       (stmts@K
+        (asgn@2 y~2
+         (call@7 where~5
+          (infix@3 > x~2 0.5@2)
+          (call@I argument~8
+           (at@6 parts~5 2@1))
+          (call@c argument~8
+           (at@6 parts~5 3@1))))))
+      (elif@5,7
+       (infix@C ==
+        (at~4
+         (at~3 parts~5 0@1)0@1)'v'@3)
+       (stmts@K
+        (asgn@2 y~2
+         (call@A variance~8 x@1 axes@4
+          (vv@J keepdims~9 true@2)))))
+      (elif@5,8
+       (infix@C ==
+        (at~4
+         (at~3 parts~5 0@1)1@1)'u'@3)
+       (stmts@K
+        (asgn@2 y~2
+         (call@5 sum~3 x@1 axes@4
+          (vv@J keepdims~9 true@2)))))
+      (else@,9
+       (stmts@6
+        (asgn@2 y~2
+         (call@6 sqrt~4 x@1)))))
+     (let@4,F wanted . . .
+      (call@G numbers~7
+       (at@6 parts~5
+        (infix@B \2D
+         (dot~5 parts~5 len@1)2@2))))
+     (for@4,G
+      (infix@7 \2E\2E< 0~2
+       (dot@A wanted~6 len@1))
+      (unpackflat
+       (let k . . ..))
+      (stmts~2,1
+       (cmd assert
+        (infix@O or
+         (infix~5 ==
+          (at~4
+           (call~3 shape~5 y@1)k@1)1@3)
+         (infix@H ==
+          (at~4
+           (call~3 strides~7 y@1)k@1)
+          (at@9 wanted~6 k@1)))line@t)))
+     (cmd@,I assert
+      (infix@m ==
+       (infix~b & " "~4
+        (call@C hexOfFloat~A
+         (call@8 toFloat~7
+          (call@4 sum~3 y@1))false@I))
+       (at@8 parts~5
+        (infix@B \2D
+         (dot~5 parts~5 len@1)1@2)))line@1B)
+     (asgn@8,J checked~8
+      (infix@A \2B checked~8 1@2))))
+   (cmd@,M assert
+    (infix@F == checked~8 700@3))))
+ (try@,18
+  (stmts@2,1
+   (call@4 main~4))
+  (except@,2
+   (infix@I as ArrayError~B e@3)
+   (stmts@2,1
+    (cmd assert false@7
+     (dot@F e~1 msg@1))))))

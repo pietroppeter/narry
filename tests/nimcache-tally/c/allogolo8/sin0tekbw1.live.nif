@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I4802659863499728148" strlit.0.I4802659863499728148.sin0tekbw1))
+ (live
+  (mod "sin0tekbw1" sinhCases.0.sin0tekbw1 strlit.0.I4802659863499728148.sin0tekbw1)))

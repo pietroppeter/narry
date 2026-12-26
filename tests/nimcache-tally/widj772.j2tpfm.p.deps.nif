@@ -1,0 +1,11 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-deps")
+(stmts
+ (include
+  (when
+   (infix and
+    (prefix not
+     (call defined nimony))
+    (prefix not
+     (call defined js))))widebody))

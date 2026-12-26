@@ -1,0 +1,6 @@
+(.nif27)
+(.indexat 201              )
+(stmts@,1,test_wide.nim
+ (import
+  (kv sysvq0asl "../../../../../root/.local/nimony/lib/std/system.nim")
+  (kv proukbwr2 "../src/narry/backends/cpu/product.nim")))(.index@,1,test_wide.nim)

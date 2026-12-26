@@ -1,0 +1,571 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/linalg.nim
+ (comment)
+ (import@,B dtypes@7 values@F shapes@N ops@V backend@a functions@j decompositions@u defaults@1A)
+ (import@,C
+  (infix@D / compat~6 failing@1))
+ (include@,D
+  (infix@E / compat~6 canfail@1))
+ (proc@,H outer@5 x . .
+  (params@B
+   (param@1 x1 . . Array@8 .)
+   (param@5 x2 . . Array@4 .))Array@H
+  (pragmas@Y canFail@2).
+  (stmts@2,1
+   (comment)
+   (if@,9
+    (elif@3
+     (infix@E or
+      (infix~5 !=
+       (call~5 ndim~4 x1@1)1@3)
+      (infix@C !=
+       (call~5 ndim~4 x2@1)1@3))
+     (stmts~1,1
+      (call@4 fail~4
+       (infix@x &
+        (infix~C &
+         (infix~A &
+          (infix~C & "outer of arrays with "~O
+           (prefix@2 $
+            (call@5 ndim~4 x1@1)))" and "@2)
+         (prefix@2 $
+          (call@5 ndim~4 x2@1)))" axes\3A it takes two rows, one axis each"@2)))))
+   (asgn@7,B result~7
+    (call@A multiply~8
+     (call@B expandDims~A x1@1 1@5)x2@K))))
+ (proc@,V cross@5 x . .
+  (params@B
+   (param@1 x1 . . Array@8 .)
+   (param@5 x2 . . Array@4 .)
+   (param@G axis . . int@6 -1@C))Array@X
+  (pragmas@o canFail@2).
+  (stmts@2,1
+   (comment)
+   (let@4,C p1 . . .
+    (call@E axisIndex~9 axis@1
+     (call@B ndim~4 x1@1)))
+   (let@4,D p2 . . .
+    (call@E axisIndex~9 axis@1
+     (call@B ndim~4 x2@1)))
+   (if@,E
+    (elif@3
+     (infix@J or
+      (infix~5 !=
+       (at~5
+        (call~4 shape~5 x1@1)p1@1)3@3)
+      (infix@H !=
+       (at~5
+        (call~4 shape~5 x2@1)p2@1)3@3))
+     (stmts~1,1
+      (call@4 fail~4
+       (infix@1h &
+        (infix~8 &
+         (infix~H &
+          (infix~N &
+           (infix~A &
+            (infix~N & "cross of the shapes "~N
+             (call@B shapeText~9
+              (call@6 shape~5 x1@1)))" and "@2)
+           (call@B shapeText~9
+            (call@6 shape~5 x2@1)))" along axis "@2)
+         (prefix@2 $ axis@1))"\3A it is for vectors of three numbers"~1g,1)))))
+   (unpackdecl@4,H
+    (tup@F
+     (call@5 pick~4 x1@1 p1@5 0@9)
+     (call@M pick~4 x1@1 p1@5 1@9)
+     (call@d pick~4 x1@1 p1@5 2@9))
+    (unpacktup
+     (let a0@1 . . ..)
+     (let a1@5 . . ..)
+     (let a2@9 . . ..)))
+   (unpackdecl@4,I
+    (tup@F
+     (call@5 pick~4 x2@1 p2@5 0@9)
+     (call@M pick~4 x2@1 p2@5 1@9)
+     (call@d pick~4 x2@1 p2@5 2@9))
+    (unpacktup
+     (let b0@1 . . ..)
+     (let b1@5 . . ..)
+     (let b2@9 . . ..)))
+   (let@4,J c0 . . .
+    (call@D subtract~8
+     (call@9 multiply~8 a1@1 b2@5)
+     (call@R multiply~8 a2@1 b1@5)))
+   (let@4,K c1 . . .
+    (call@D subtract~8
+     (call@9 multiply~8 a2@1 b0@5)
+     (call@R multiply~8 a0@1 b2@5)))
+   (let@4,L c2 . . .
+    (call@D subtract~8
+     (call@9 multiply~8 a0@1 b1@5)
+     (call@R multiply~8 a1@1 b0@5)))
+   (asgn@7,M result~7
+    (call@A moveaxis~8
+     (call@6 stack~5
+      (bracket@1 c0@1 c1@5 c2@9)
+      (vv@K axis~5 -1@2))-1@X axis@b))))
+ (proc@,u trace@5 x . .
+  (params@B
+   (param@1 x . . Array@3 .)
+   (param@B offset . . int@8 0@E))Array@T
+  (pragmas@k canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,B result~7
+    (call@5 sum~3
+     (call@9 diagonal~8 x@1 offset@4)
+     (vv@R axis~5 -1@2)))))
+ (proc@,18 trace@5 x . .
+  (params@B
+   (param@1 x . . Array@3 .)
+   (param@B dtype . . DType@7 .)
+   (param@P offset . . int@8 0@E))Array@h
+  (pragmas@y canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@5 sum~3
+     (call@9 diagonal~8 x@1 offset@4)
+     (vv@R axis~5 -1@2)
+     (vv@d dtype~6 dtype@2)))))
+ (proc@,1B matrixPower@5 x . .
+  (params@H
+   (param@1 x . . Array@3 .)
+   (param@B n . . int@3 .))Array@K
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (comment)
+   (let@4,B s . . .
+    (call@9 shape~5 x@1))
+   (if@,C
+    (elif@3
+     (infix@A or
+      (infix~4 <
+       (dot~5 s~1 len@1)2@2)
+      (infix@G !=
+       (at~C s~1
+        (infix@7 \2D
+         (dot~5 s~1 len@1)1@2))
+       (at@4 s~1
+        (infix@7 \2D
+         (dot~5 s~1 len@1)2@2))))
+     (stmts~1,1
+      (call@4 fail~4
+       (infix@i &
+        (infix~F & "matrixPower of the shape "~S
+         (call@B shapeText~9 s@1))"\3A it takes square tables"@2)))))
+   (if@,E
+    (elif@3
+     (infix@2 < n~2 0@2)
+     (stmts@7
+      (ret
+       (call@I matrixPower~B
+        (call@4 inv~3 x@1)
+        (prefix@9 \2D n@1))))))
+   (if@,F
+    (elif@3
+     (infix@2 == n~2 0@3)
+     (stmts@8
+      (asgn@7 result~7
+       (call@6 copy~4
+        (call@C broadcastTo~B
+         (call@4 eye~3
+          (at@2 s~1
+           (infix@7 \2D
+            (dot~5 s~1 len@1)1@2))
+          (vv@L dtype~6
+           (call@7 dtype~5 x@1))
+          (vv@f backend~8
+           (call@9 backend~7 x@1)))s@y)))))
+    (elif@5,1
+     (infix@2 == n~2 1@3)
+     (stmts@8
+      (asgn@7 result~7
+       (call@6 copy~4 x@1))))
+    (elif@5,2
+     (infix@2 == n~2 3@3)
+     (stmts@8
+      (asgn@7 result~7
+       (call@8 matmul~6
+        (call@7 matmul~6 x@1 x@4)x@F))))
+    (else@,3
+     (stmts@2,2
+      (var@4 power . . . x@8)
+      (var@4,1 left . . . n@7)
+      (while@,2
+       (infix@H ==
+        (infix~6 mod left~5 2@4)0@3)
+       (stmts@2,1
+        (asgn@6 power~6
+         (call@8 matmul~6 power@1 power@8))
+        (asgn@5,1 left~5
+         (infix@7 div left~5 2@4))))
+      (asgn@7,5 result~7 power@2)
+      (asgn@5,6 left~5
+       (infix@7 div left~5 2@4))
+      (while@,7
+       (infix@B > left~5 0@2)
+       (stmts@2,1
+        (asgn@6 power~6
+         (call@8 matmul~6 power@1 power@8))
+        (if@,1
+         (elif@3
+          (infix@B ==
+           (infix~6 mod left~5 2@4)1@3)
+          (stmts@H
+           (asgn@7 result~7
+            (call@8 matmul~6 result@1 power@9)))))
+        (asgn@5,2 left~5
+         (infix@7 div left~5 2@4)))))))))
+ (proc@,1k inFloats@5 . . .
+  (params@D
+   (param@1 x . . Array@3 .))Array@C
+  (pragmas@V canFail@2).
+  (stmts@2,1
+   (comment)
+   (if@,1
+    (elif@3
+     (infix@Q or
+      (infix~B ==
+       (call~B kind~4
+        (call@6 dtype~5 x@1))dkFloat@3)
+      (infix@I ==
+       (call~B kind~4
+        (call@6 dtype~5 x@1))dkComplex@3))
+     (stmts@w
+      (asgn@7 result~7 x@2)))
+    (else@,1
+     (stmts@6
+      (asgn@7 result~7
+       (call@8 astype~6 x@1
+        (call@A fitted~6 dtFloat64@1
+         (call@J backend~7 x@1)))))))))
+ (proc@,1p squares@5 . . .
+  (params@C
+   (param@1 x . . Array@3 .))Array@C
+  (pragmas@U canFail@2).
+  (stmts@2,1
+   (comment)
+   (if@,1
+    (elif@3
+     (call@9 isComplex~9
+      (call@6 dtype~5 x@1))
+     (stmts@L
+      (asgn@7 result~7
+       (call@6 real~4
+        (call@9 multiply~8
+         (call@5 conj~4 x@1)x@A)))))
+    (else@,1
+     (stmts@6
+      (asgn@7 result~7
+       (call@A multiply~8 x@1 x@4)))))))
+ (proc@,1u largestOf@5 . . .
+  (params@E
+   (param@1 x . . Array@3 .)
+   (param@B axis . . int@6 .))Array@N
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (comment)
+   (if@,1
+    (elif@3
+     (infix@Z ==
+      (at~R
+       (call~3 shape~5 x@1)
+       (call@A axisIndex~9 axis@1
+        (call@B ndim~4 x@1)))0@3)
+     (stmts@f
+      (asgn@7 result~7
+       (call@5 sum~3 x@1 axis@4))))
+    (else@,1
+     (stmts@6
+      (asgn@7 result~7
+       (call@5 max~3 x@1 axis@4)))))))
+ (proc@,1z normAlong@5 . . .
+  (params@E
+   (param@1 x . . Array@3 .)
+   (param@B axis . . int@6 .)
+   (param@M ord . . float@5 .))Array@Z
+  (pragmas@t canFail@2).
+  (stmts@2,1
+   (if
+    (elif@3
+     (infix@4 == ord~4 2.0@3)
+     (stmts@C
+      (asgn@7 result~7
+       (call@6 sqrt~4
+        (call@4 sum~3
+         (call@8 squares~7 x@1)axis@D)))))
+    (elif@5,1
+     (infix@4 == ord~4 1.0@3)
+     (stmts@C
+      (asgn@7 result~7
+       (call@5 sum~3
+        (call@4 abs~3 x@1)axis@9))))
+    (elif@5,2
+     (infix@4 == ord~4 inf@3)
+     (stmts@C
+      (asgn@7 result~7
+       (call@B largestOf~9
+        (call@4 abs~3 x@1)axis@9))))
+    (elif@5,3
+     (infix@4 == ord~4
+      (prefix@3 \2D inf@1))
+     (stmts@D
+      (asgn@7 result~7
+       (call@5 min~3
+        (call@4 abs~3 x@1)axis@9))))
+    (elif@5,4
+     (infix@4 == ord~4 0.0@3)
+     (stmts@C
+      (asgn@7 result~7
+       (call@5 sum~3
+        (call@7 astype~6
+         (call@9 notEqual~8 x@1
+          (call@D zerosLike~9 x@1))
+         (call@b realDType~9
+          (call@6 dtype~5 x@1)))axis@v))))
+    (else@,5
+     (stmts@2,1
+      (let@4 p . . .
+       (call@B asarray~7 ord@1
+        (call@F realDType~9
+         (call@6 dtype~5 x@1))
+        (call@Y backend~7 x@1)))
+      (asgn@7,1 result~7
+       (call@5 pow~3
+        (call@4 sum~3
+         (call@4 pow~3
+          (call@4 abs~3 x@1)p@9)axis@H)
+        (call@c reciprocal~A p@1))))))))
+ (proc@,29 vectorNorm@5 x . .
+  (params@G
+   (param@1 x . . Array@3 .)
+   (param@B ord . . float@5 2.0@D)
+   (param@T keepdims . . bool@A false@H))Array@s
+  (pragmas@1E canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,G result~7
+    (call@B normAlong~9
+     (call@8 reshape~7
+      (call@9 inFloats~8 x@1)
+      (prefix@E \40
+       (bracket@1 -1@1)))0@U ord@X))
+   (if@,H
+    (elif@3 keepdims
+     (stmts~1,1
+      (var@4 ones . .
+       (at@9 seq~3 int@1)
+       (prefix@H \40
+        (bracket@1)))
+      (while@,1
+       (infix@F <
+        (dot~5 ones~4 len@1)
+        (call@6 ndim~4 x@1))
+       (stmts@Q
+        (cmd@4
+         (dot ones~4 add@1)1@5)))
+      (asgn@7,2 result~7
+       (call@9 reshape~7 result@1 ones@9)))))))
+ (proc@,2W vectorNorm@5 x . .
+  (params@G
+   (param@1 x . . Array@3 .)
+   (param@B axis . . int@6 .)
+   (param@M ord . . float@5 2.0@D)
+   (param@e keepdims . . bool@A false@H))Array@13
+  (pragmas@1P canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@B normAlong~9
+     (call@9 inFloats~8 x@1)axis@E ord@K))
+   (if@,1
+    (elif@3 keepdims
+     (stmts@A
+      (asgn@7 result~7
+       (call@C expandDims~A result@1
+        (call@I axisIndex~9 axis@1
+         (call@B ndim~4 x@1)))))))))
+ (proc@,2a vectorNorm@5 x . .
+  (params@G
+   (param@1 x . . Array@3 .)
+   (param@B axis . .
+    (at@9 seq~3 int@1).)
+   (param@R ord . . float@5 2.0@D)
+   (param@j keepdims . . bool@A false@H))Array@18
+  (pragmas@1U canFail@2).
+  (stmts@2,2
+   (let@4 s . . .
+    (call@9 shape~5 x@1))
+   (let@4,1 folded . . .
+    (call@F axesOf~6 axis@1
+     (dot@8 s~1 len@1)))
+   (var@4,2 order . .
+    (at@A seq~3 int@1)
+    (prefix@I \40
+     (bracket@1)))
+   (var@4,3 length . . . 1@9)
+   (for@4,4 axis@5
+    (unpackflat
+     (let a . . ..))
+    (stmts~2,1
+     (let@4 k . . .
+      (call@D axisIndex~9 a@1
+       (dot@5 s~1 len@1)))
+     (cmd@5,1
+      (dot order~5 add@1)k@5)
+     (asgn@7,2 length~7
+      (infix@9 * length~7
+       (at@3 s~1 k@1)))))
+   (var@4,8 target . . .
+    (prefix@9 \40
+     (bracket@1 length@1)))
+   (var@4,9 k . . . 0@4)
+   (while@,A
+    (infix@8 < k~2
+     (dot@3 s~1 len@1))
+    (stmts@2,1
+     (if
+      (elif@3
+       (prefix not
+        (at@A folded~6 k@1))
+       (stmts~1,1
+        (cmd@5
+         (dot order~5 add@1)k@5)
+        (cmd@6,1
+         (dot target~6 add@1)
+         (at@6 s~1 k@1)))))
+     (asgn@2,3 k~2
+      (infix@4 \2B k~2 1@2))))
+   (asgn@7,F result~7
+    (call@B normAlong~9
+     (call@8 reshape~7
+      (call@C permuteDims~B
+       (call@9 inFloats~8 x@1)order@E)target@Y)0@p ord@s))
+   (if@,G
+    (elif@3 keepdims
+     (stmts@A
+      (asgn@7 result~7
+       (call@9 reshape~7 result@1
+        (call@L reducedShape~C s@1 folded@4 true@C))))))))
+ (proc@,2u tablesOnly@5 . . .
+  (params@F
+   (param@1 x . . Array@3 .)).
+  (pragmas@Q canFail@2).
+  (stmts@2,1
+   (if
+    (elif@3
+     (infix@8 <
+      (call~4 ndim~4 x@1)2@2)
+     (stmts@D
+      (call@4 fail~4
+       (infix@h &
+        (infix~B & "matrixNorm of an array with "~V
+         (prefix@2 $
+          (call@5 ndim~4 x@1)))" axes\3A it takes at least two \28vectorNorm takes any\29"@2)))))))
+ (proc@,2x matrixNorm@5 x . .
+  (params@G
+   (param@1 x . . Array@3 .)
+   (param@B ord . . string@5 "fro"@E)
+   (param@W keepdims . . bool@A false@H))Array@v
+  (pragmas@1H canFail@2).
+  (stmts@2,1
+   (comment)
+   (call@A,C tablesOnly~A x@1)
+   (if@,D
+    (elif@3
+     (infix@4 == ord~4 "nuc"@3)
+     (stmts~1,1
+      (asgn@7 result~7
+       (call@5 sum~3
+        (call@8 svdvals~7 x@1)
+        (vv@I axis~5 -1@2)))
+      (if@,1
+       (elif@3 keepdims
+        (stmts@A
+         (asgn@7 result~7
+          (call@C expandDims~A
+           (call@B expandDims~A result@1 -1@9)-1@P)))))))
+    (elif@5,3
+     (infix@4 != ord~4 "fro"@3)
+     (stmts@E
+      (call@4 fail~4
+       (infix@Y &
+        (infix~6 & "matrixNorm with ord = \22"~R ord@2)"\22\3A it is \22fro\22, \22nuc\22, or a number"@2))))
+    (else@,4
+     (stmts@6
+      (asgn@7 result~7
+       (call@6 sqrt~4
+        (call@4 sum~3
+         (call@8 squares~7
+          (call@9 inFloats~8 x@1))
+         (vv@S axis~5
+          (prefix@2 \40
+           (bracket@1 -2@1 -1@5)))
+         (vv@o keepdims~9 keepdims@2)))))))))
+ (proc@,3H matrixNorm@5 x . .
+  (params@G
+   (param@1 x . . Array@3 .)
+   (param@B ord . . float@5 .)
+   (param@N keepdims . . bool@A false@H))Array@m
+  (pragmas@18 canFail@2).
+  (stmts@2,1
+   (call@A tablesOnly~A x@1)
+   (let@4,1 sizes . . .
+    (call@B abs~3
+     (call@9 inFloats~8 x@1)))
+   (if@,2
+    (elif@3
+     (infix@4 == ord~4 2.0@3)
+     (stmts@C
+      (asgn@7 result~7
+       (call@5 max~3
+        (call@8 svdvals~7 x@1)
+        (vv@I axis~5 -1@2)))))
+    (elif@5,1
+     (infix@4 == ord~4 -2.0@3)
+     (stmts@D
+      (asgn@7 result~7
+       (call@5 min~3
+        (call@8 svdvals~7 x@1)
+        (vv@I axis~5 -1@2)))))
+    (elif@5,2
+     (infix@4 == ord~4 1.0@3)
+     (stmts@C
+      (asgn@7 result~7
+       (call@B largestOf~9
+        (call@4 sum~3 sizes@1
+         (vv@D axis~5 -2@2))-1@O))))
+    (elif@5,3
+     (infix@4 == ord~4 inf@3)
+     (stmts@C
+      (asgn@7 result~7
+       (call@B largestOf~9
+        (call@4 sum~3 sizes@1
+         (vv@D axis~5 -1@2))-1@O))))
+    (elif@5,4
+     (infix@4 == ord~4 -1.0@3)
+     (stmts@D
+      (asgn@7 result~7
+       (call@5 min~3
+        (call@4 sum~3 sizes@1
+         (vv@D axis~5 -2@2))
+        (vv@T axis~5 -1@2)))))
+    (elif@5,5
+     (infix@4 == ord~4
+      (prefix@3 \2D inf@1))
+     (stmts@D
+      (asgn@7 result~7
+       (call@5 min~3
+        (call@4 sum~3 sizes@1
+         (vv@D axis~5 -1@2))
+        (vv@T axis~5 -1@2)))))
+    (else@,6
+     (stmts@6
+      (call@4 fail~4 "matrixNorm with an ord that is not one of 1, -1, 2, -2, inf, -inf \28or \22fro\22, \22nuc\22\29"@1))))
+   (if@,9
+    (elif@3 keepdims
+     (stmts@A
+      (asgn@7 result~7
+       (call@C expandDims~A
+        (call@B expandDims~A result@1 -1@9)-1@P))))))))

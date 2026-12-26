@@ -1,0 +1,75 @@
+(.nif27)
+(.indexat 908              )
+(stmts
+ (arch x64)
+ (type :Hash.0.
+  (u 64))
+ (proc :hash.1.
+  (params
+   (param :`p0.0
+    (regs
+     (rdi)
+     (rsi))
+    (object
+     (fld :bytes.0
+      (u 64))
+     (fld :more.0
+      (ptr LongString.0.sysvq0asl)))))
+  (result :`ret.0
+   (rax)
+   (u 64))
+  (clobber
+   (rax)
+   (rdx)
+   (rcx)
+   (r8)
+   (r9)
+   (r10)
+   (r11))
+  (stmts
+   (push
+    (r12))
+   (push
+    (r13))
+   (push
+    (r14))
+   (mov
+    (r12)
+    (rdi))
+   (mov
+    (r13)
+    (rsi))
+   (var :result.2
+    (r14)
+    (u 64))
+   (prepare hashStr.0.sysvq0asl
+    (mov
+     (rdi)
+     (r12))
+    (mov
+     (arg `p0.0 0)
+     (rdi))
+    (mov
+     (rsi)
+     (r13))
+    (mov
+     (arg `p0.0 1)
+     (rsi))
+    (call)
+    (mov
+     (rax)
+     (res `ret.0)))
+   (mov result.2
+    (rax))
+   (mov
+    (rax)result.2)
+   (kill result.2)
+   (pop
+    (r14))
+   (pop
+    (r13))
+   (pop
+    (r12))
+   (ret))))(.index
+ (x Hash.0. 56)
+ (x hash.1. 26))

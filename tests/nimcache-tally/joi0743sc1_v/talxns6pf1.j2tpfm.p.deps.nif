@@ -1,0 +1,16 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-deps")
+(stmts
+ (import
+  (infix / narry
+   (bracket dtypes values scalars ops shapes concepts)))
+ (import
+  (infix /
+   (infix / narry compat)failing))
+ (import
+  (infix /
+   (infix / narry compat)cpubackend))
+ (include
+  (infix /
+   (infix / narry compat)canfail)))

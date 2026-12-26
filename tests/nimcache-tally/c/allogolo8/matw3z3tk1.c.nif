@@ -1,0 +1,72 @@
+(.nif27)
+(.indexat 1632             )
+(stmts@,1,../src/narry/compat/maths.nim
+ (proc@,K :power.1.@5
+  (params@B
+   (param@1 :x.0 .
+    (f@6 64))
+   (param@4 :y.0 .
+    (f@3 64)))
+  (f@F 64)
+  (pragmas@W
+   (inline)
+   (smry~W callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)))
+  (stmts@2,1
+   (var :result.0 .
+    (f@G,~1 64).@G,~1)
+   (stmts@6,5
+    (asgn@7 result.0
+     (call@2 pow.1.powl74wog x.0@4 y.0@7)))
+   (ret@M,5 result.0)))
+ (proc@,S :hasMinus.0.@5
+  (params@E
+   (param@1 :x.1 .
+    (f@3 64)))
+  (bool@C)
+  (pragmas@V
+   (inline)
+   (smry~V callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts@2,1
+   (var :result.1 .
+    (bool@B,1C,/root/.local/nimony/lib/std/system/basic_types.nim).@B,1C,/root/.local/nimony/lib/std/system/basic_types.nim)
+   (stmts@2,5
+    (var@Y :`x.0 .
+     (f@H,z,/root/.local/nimony/lib/std/math/rounding.nim 64)
+     (call copySign.1.rou5f6hwp 1.0@9 x.1@E))
+    (asgn@7 result.1
+     (eq@q
+      (bitand~Z
+       (u@I,2B,/root/.local/nimony/lib/std/system/arithmetics.nim 8)
+       (conv~9
+        (u 8)
+        (eq@3 x.1~2 x.1@3))
+       (conv@9
+        (u 8)
+        (lt@I `x.0~H 0.0@2)))
+      (suf@3 1u "u8"))))
+   (ret@12,5 result.1)))
+ (proc@,a :withSignOf.0.@5
+  (params@G
+   (param@1 :x.2 .
+    (f@6 64))
+   (param@4 :y.1 .
+    (f@3 64)))
+  (f@F 64)
+  (pragmas@b
+   (inline)
+   (smry~b callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)))
+  (stmts@2,1
+   (var :result.2 .
+    (f@G,~H 64).@G,~H)
+   (stmts@6,2
+    (asgn@7 result.2
+     (call@2 copySign.1.rou5f6hwp x.2@9 y.1@C)))
+   (ret@R,2 result.2))))(.index@,1,../src/narry/compat/maths.nim
+ (x power.1. 77)
+ (x hasMinus.0. 396)
+ (x withSignOf.0. 752))

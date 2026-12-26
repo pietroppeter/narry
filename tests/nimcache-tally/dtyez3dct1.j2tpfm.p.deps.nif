@@ -1,0 +1,8 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-deps")
+(stmts
+ (import
+  (infix / compat failing))
+ (include
+  (infix / compat canfail)))

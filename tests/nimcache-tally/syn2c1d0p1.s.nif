@@ -1,0 +1,25 @@
+(.nif27)
+(.indexat 650              )
+(stmts@,1,../src/narry/compat/syntax.nim
+ (import
+  (kv sysvq0asl "../../../../../root/.local/nimony/lib/std/system.nim"))
+ (stmts@2,8
+  (template :ix.0.@9 x . .
+   (params@C
+    (param@1 :i.0 . .
+     (untyped@3).))
+   (untyped@E)
+   (pragmas@Y
+    (plugin@2 "plugins/index"@8)). .)
+  (template@,5 :placed.0.@9 x . .
+   (params@G
+    (param@1 :a.0 . .
+     (untyped@3).)
+    (param@D :i.1 . .
+     (untyped@3).))
+   (untyped@Q)
+   (pragmas@o
+    (plugin@2 "plugins/placed"@8)). .))
+ (comment@I,8 untyped.0.sysvq0asl untyped.0.sysvq0asl~2 untyped.0.sysvq0asl@4,5 untyped.0.sysvq0asl@G,5 untyped.0.sysvq0asl@A,5))(.index@,1,../src/narry/compat/syntax.nim
+ (x@2,8 ix.0. 172)
+ (x@2,8 placed.0. 149))

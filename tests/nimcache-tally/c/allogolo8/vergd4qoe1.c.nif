@@ -1,0 +1,9 @@
+(.nif27)
+(.indexat 218              )
+(stmts@,1,../src/narry/version.nim
+ (const@I,2 :narryVersion.0.~C .~C string.0.sysvq0asl
+  (oconstr@4 string.0.sysvq0asl
+   (kv bytes.0 52974968516613u)
+   (kv more.0
+    (nil)))))(.index@,1,../src/narry/version.nim
+ (h narryVersion.0. 72))

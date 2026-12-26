@@ -1,0 +1,637 @@
+(.nif27)
+(.indexat 39823            )
+(stmts@,3,/root/.local/nimony/lib/std/errorcodes/errorcodes_posix.nim
+ (proc@2,4 :posixToErrorCode.0.@5
+  (params@M
+   (param@1 :err.0 .
+    (i@5 32)))ErrorCode.0.sysvq0asl@E
+  (pragmas
+   (smry
+    (param 0 0 reads)))
+  (stmts@2,1
+   (var :result.0 . ErrorCode.0.sysvq0asl@C,~1 .@C,~1)
+   (var :`x.0 . ErrorCode.0.sysvq0asl@4,5,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim .@4,5,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)
+   (ite
+    (eq@7 err.0~4
+     (suf@3 0 "i32"))
+    (stmts@3
+     (scope
+      (asgn~1,1 `x.0 0@4,5,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+    (stmts
+     (scope
+      (ite
+       (eq@9,2 err.0~4
+        (suf@3 75 "i32"))
+       (stmts@5,2
+        (scope
+         (asgn~3,1 `x.0 1@4,6,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+       (stmts
+        (scope
+         (ite@9,4
+          (eq err.0~4
+           (suf@3 34 "i32"))
+          (stmts
+           (jmp ´ct.1)).)
+         (lab@Q,4 :´cz.4)
+         (ite@Q,4
+          (not
+           (eq err.0~4
+            (suf@3 33 "i32")))
+          (stmts
+           (jmp ´cl.3)).)
+         (lab :´ct.1)
+         (scope@5,4
+          (asgn~3,1 `x.0 5@4,A,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim))
+         (jmp ´ce.2)
+         (lab :´cl.3)
+         (scope
+          (ite
+           (eq@9,6 err.0~4
+            (suf@3 12 "i32"))
+           (stmts@5,6
+            (scope
+             (asgn~3,1 `x.0 8@4,D,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+           (stmts
+            (scope
+             (ite
+              (eq@9,8 err.0~4
+               (suf@3 28 "i32"))
+              (stmts@5,8
+               (scope
+                (asgn~3,1 `x.0 9@4,E,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+              (stmts
+               (scope
+                (ite
+                 (eq@9,A err.0~4
+                  (suf@3 5 "i32"))
+                 (stmts@5,A
+                  (scope
+                   (asgn~3,1 `x.0 11@4,G,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+                 (stmts
+                  (scope
+                   (ite@9,C
+                    (eq err.0~4
+                     (suf@3 22 "i32"))
+                    (stmts
+                     (jmp ´ct.5)).)
+                   (lab@Q,C :´cz.11)
+                   (ite@Q,C
+                    (eq err.0~4
+                     (suf@3 74 "i32"))
+                    (stmts
+                     (jmp ´ct.5)).)
+                   (lab@h,C :´cz.10)
+                   (ite@h,C
+                    (eq err.0~4
+                     (suf@3 84 "i32"))
+                    (stmts
+                     (jmp ´ct.5)).)
+                   (lab@y,C :´cz.9)
+                   (ite@y,C
+                    (eq err.0~4
+                     (suf@3 42 "i32"))
+                    (stmts
+                     (jmp ´ct.5)).)
+                   (lab@1F,C :´cz.8)
+                   (ite@1F,C
+                    (not
+                     (eq err.0~4
+                      (suf@3 89 "i32")))
+                    (stmts
+                     (jmp ´cl.7)).)
+                   (lab :´ct.5)
+                   (scope@5,C
+                    (asgn~3,1 `x.0 12@4,H,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim))
+                   (jmp ´ce.6)
+                   (lab :´cl.7)
+                   (scope
+                    (ite@9,E
+                     (eq err.0~4
+                      (suf@3 7 "i32"))
+                     (stmts
+                      (jmp ´ct.12)).)
+                    (lab@P,E :´cz.15)
+                    (ite@P,E
+                     (not
+                      (eq err.0~4
+                       (suf@3 105 "i32")))
+                     (stmts
+                      (jmp ´cl.14)).)
+                    (lab :´ct.12)
+                    (scope@5,E
+                     (asgn~3,1 `x.0 16@4,L,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim))
+                    (jmp ´ce.13)
+                    (lab :´cl.14)
+                    (scope
+                     (ite
+                      (eq@9,G err.0~4
+                       (suf@3 61 "i32"))
+                      (stmts@5,G
+                       (scope
+                        (asgn~3,1 `x.0 17@4,M,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+                      (stmts
+                       (scope
+                        (ite@9,I
+                         (eq err.0~4
+                          (suf@3 16 "i32"))
+                         (stmts
+                          (jmp ´ct.16)).)
+                        (lab@Q,I :´cz.19)
+                        (ite@Q,I
+                         (not
+                          (eq err.0~4
+                           (suf@3 26 "i32")))
+                         (stmts
+                          (jmp ´cl.18)).)
+                        (lab :´ct.16)
+                        (scope@5,I
+                         (asgn~3,1 `x.0 18@4,N,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim))
+                        (jmp ´ce.17)
+                        (lab :´cl.18)
+                        (scope
+                         (ite@9,K
+                          (eq err.0~4
+                           (suf@3 10 "i32"))
+                          (stmts
+                           (jmp ´ct.20)).)
+                         (lab@Q,K :´cz.23)
+                         (ite@Q,K
+                          (not
+                           (eq err.0~4
+                            (suf@3 130 "i32")))
+                          (stmts
+                           (jmp ´cl.22)).)
+                         (lab :´ct.20)
+                         (scope@5,K
+                          (asgn~3,1 `x.0 19@4,O,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim))
+                         (jmp ´ce.21)
+                         (lab :´cl.22)
+                         (scope
+                          (ite
+                           (eq@9,M err.0~4
+                            (suf@3 37 "i32"))
+                           (stmts@5,M
+                            (scope
+                             (asgn~3,1 `x.0 20@4,P,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+                           (stmts
+                            (scope
+                             (ite
+                              (eq@9,O err.0~4
+                               (suf@3 23 "i32"))
+                              (stmts@5,O
+                               (scope
+                                (asgn~3,1 `x.0 21@4,Q,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+                              (stmts
+                               (scope
+                                (ite@9,Q
+                                 (eq err.0~4
+                                  (suf@3 13 "i32"))
+                                 (stmts
+                                  (jmp ´ct.24)).)
+                                (lab@Q,Q :´cz.27)
+                                (ite@Q,Q
+                                 (not
+                                  (eq err.0~4
+                                   (suf@3 1 "i32")))
+                                 (stmts
+                                  (jmp ´cl.26)).)
+                                (lab :´ct.24)
+                                (scope@5,Q
+                                 (asgn~3,1 `x.0 22@4,R,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim))
+                                (jmp ´ce.25)
+                                (lab :´cl.26)
+                                (scope
+                                 (ite
+                                  (eq@9,S err.0~4
+                                   (suf@3 11 "i32"))
+                                  (stmts@5,S
+                                   (scope
+                                    (asgn~3,1 `x.0 23@4,S,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+                                  (stmts
+                                   (scope
+                                    (ite@9,U
+                                     (eq err.0~4
+                                      (suf@3 110 "i32"))
+                                     (stmts
+                                      (jmp ´ct.28)).)
+                                    (lab@R,U :´cz.31)
+                                    (ite@R,U
+                                     (not
+                                      (eq err.0~4
+                                       (suf@3 62 "i32")))
+                                     (stmts
+                                      (jmp ´cl.30)).)
+                                    (lab :´ct.28)
+                                    (scope@5,U
+                                     (asgn~3,1 `x.0 24@4,T,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim))
+                                    (jmp ´ce.29)
+                                    (lab :´cl.30)
+                                    (scope
+                                     (ite
+                                      (eq@9,W err.0~4
+                                       (suf@3 4 "i32"))
+                                      (stmts@5,W
+                                       (scope
+                                        (asgn~3,1 `x.0 25@4,U,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+                                      (stmts
+                                       (scope
+                                        (ite
+                                         (eq@9,Y err.0~4
+                                          (suf@3 35 "i32"))
+                                         (stmts@5,Y
+                                          (scope
+                                           (asgn~3,1 `x.0 26@4,V,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+                                         (stmts
+                                          (scope
+                                           (ite@9,a
+                                            (eq err.0~4
+                                             (suf@3 98 "i32"))
+                                            (stmts
+                                             (jmp ´ct.32)).)
+                                           (lab@Q,a :´cz.35)
+                                           (ite@Q,a
+                                            (not
+                                             (eq err.0~4
+                                              (suf@3 106 "i32")))
+                                            (stmts
+                                             (jmp ´cl.34)).)
+                                           (lab :´ct.32)
+                                           (scope@5,a
+                                            (asgn~3,1 `x.0 29@4,Y,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim))
+                                           (jmp ´ce.33)
+                                           (lab :´cl.34)
+                                           (scope
+                                            (ite
+                                             (eq@9,c err.0~4
+                                              (suf@3 99 "i32"))
+                                             (stmts@5,c
+                                              (scope
+                                               (asgn~3,1 `x.0 30@4,Z,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+                                             (stmts
+                                              (scope
+                                               (ite
+                                                (eq@9,e err.0~4
+                                                 (suf@3 97 "i32"))
+                                                (stmts@5,e
+                                                 (scope
+                                                  (asgn~3,1 `x.0 31@4,a,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+                                                (stmts
+                                                 (scope
+                                                  (ite@9,g
+                                                   (eq err.0~4
+                                                    (suf@3 95 "i32"))
+                                                   (stmts
+                                                    (jmp ´ct.36)).)
+                                                  (lab@Q,g :´cz.44)
+                                                  (ite@Q,g
+                                                   (eq err.0~4
+                                                    (suf@3 38 "i32"))
+                                                   (stmts
+                                                    (jmp ´ct.36)).)
+                                                  (lab@h,g :´cz.43)
+                                                  (ite@h,g
+                                                   (eq err.0~4
+                                                    (suf@3 93 "i32"))
+                                                   (stmts
+                                                    (jmp ´ct.36)).)
+                                                  (lab@y,g :´cz.42)
+                                                  (ite@y,g
+                                                   (eq err.0~4
+                                                    (suf@3 25 "i32"))
+                                                   (stmts
+                                                    (jmp ´ct.36)).)
+                                                  (lab@1F,g :´cz.41)
+                                                  (ite@1F,g
+                                                   (eq err.0~4
+                                                    (suf@3 29 "i32"))
+                                                   (stmts
+                                                    (jmp ´ct.36)).)
+                                                  (lab@1W,g :´cz.40)
+                                                  (ite@1W,g
+                                                   (eq err.0~4
+                                                    (suf@3 21 "i32"))
+                                                   (stmts
+                                                    (jmp ´ct.36)).)
+                                                  (lab@1n,g :´cz.39)
+                                                  (ite@1n,g
+                                                   (not
+                                                    (eq err.0~4
+                                                     (suf@3 39 "i32")))
+                                                   (stmts
+                                                    (jmp ´cl.38)).)
+                                                  (lab :´ct.36)
+                                                  (scope@5,g
+                                                   (asgn~3,1 `x.0 32@4,b,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim))
+                                                  (jmp ´ce.37)
+                                                  (lab :´cl.38)
+                                                  (scope
+                                                   (ite@9,i
+                                                    (eq err.0~4
+                                                     (suf@3 125 "i32"))
+                                                    (stmts
+                                                     (jmp ´ct.45)).)
+                                                   (lab@R,i :´cz.49)
+                                                   (ite@R,i
+                                                    (eq err.0~4
+                                                     (suf@3 103 "i32"))
+                                                    (stmts
+                                                     (jmp ´ct.45)).)
+                                                   (lab@j,i :´cz.48)
+                                                   (ite@j,i
+                                                    (not
+                                                     (eq err.0~4
+                                                      (suf@3 102 "i32")))
+                                                    (stmts
+                                                     (jmp ´cl.47)).)
+                                                   (lab :´ct.45)
+                                                   (scope@5,i
+                                                    (asgn~3,1 `x.0 33@4,c,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim))
+                                                   (jmp ´ce.46)
+                                                   (lab :´cl.47)
+                                                   (scope
+                                                    (ite@9,k
+                                                     (eq err.0~4
+                                                      (suf@3 114 "i32"))
+                                                     (stmts
+                                                      (jmp ´ct.50)).)
+                                                    (lab@R,k :´cz.53)
+                                                    (ite@R,k
+                                                     (not
+                                                      (eq err.0~4
+                                                       (suf@3 115 "i32")))
+                                                     (stmts
+                                                      (jmp ´cl.52)).)
+                                                    (lab :´ct.50)
+                                                    (scope@5,k
+                                                     (asgn~3,1 `x.0 35@4,e,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim))
+                                                    (jmp ´ce.51)
+                                                    (lab :´cl.52)
+                                                    (scope
+                                                     (ite
+                                                      (eq@9,m err.0~4
+                                                       (suf@3 36 "i32"))
+                                                      (stmts@5,m
+                                                       (scope
+                                                        (asgn~3,1 `x.0 36@4,f,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+                                                      (stmts
+                                                       (scope
+                                                        (ite
+                                                         (eq@9,o err.0~4
+                                                          (suf@3 17 "i32"))
+                                                         (stmts@5,o
+                                                          (scope
+                                                           (asgn~3,1 `x.0 37@4,g,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+                                                         (stmts
+                                                          (scope
+                                                           (ite@9,q
+                                                            (eq err.0~4
+                                                             (suf@3 2 "i32"))
+                                                            (stmts
+                                                             (jmp ´ct.54)).)
+                                                           (lab@P,q :´cz.59)
+                                                           (ite@P,q
+                                                            (eq err.0~4
+                                                             (suf@3 43 "i32"))
+                                                            (stmts
+                                                             (jmp ´ct.54)).)
+                                                           (lab@g,q :´cz.58)
+                                                           (ite@g,q
+                                                            (eq err.0~4
+                                                             (suf@3 19 "i32"))
+                                                            (stmts
+                                                             (jmp ´ct.54)).)
+                                                           (lab@x,q :´cz.57)
+                                                           (ite@x,q
+                                                            (not
+                                                             (eq err.0~4
+                                                              (suf@3 20 "i32")))
+                                                            (stmts
+                                                             (jmp ´cl.56)).)
+                                                           (lab :´ct.54)
+                                                           (scope@5,q
+                                                            (asgn~3,1 `x.0 38@4,h,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim))
+                                                           (jmp ´ce.55)
+                                                           (lab :´cl.56)
+                                                           (scope
+                                                            (ite@9,s
+                                                             (eq err.0~4
+                                                              (suf@3 27 "i32"))
+                                                             (stmts
+                                                              (jmp ´ct.60)).)
+                                                            (lab@Q,s :´cz.63)
+                                                            (ite@Q,s
+                                                             (not
+                                                              (eq err.0~4
+                                                               (suf@3 90 "i32")))
+                                                             (stmts
+                                                              (jmp ´cl.62)).)
+                                                            (lab :´ct.60)
+                                                            (scope@5,s
+                                                             (asgn~3,1 `x.0 39@4,i,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim))
+                                                            (jmp ´ce.61)
+                                                            (lab :´cl.62)
+                                                            (scope
+                                                             (ite@9,u
+                                                              (eq err.0~4
+                                                               (suf@3 32 "i32"))
+                                                              (stmts
+                                                               (jmp ´ct.64)).)
+                                                             (lab@Q,u :´cz.73)
+                                                             (ite@Q,u
+                                                              (eq err.0~4
+                                                               (suf@3 9 "i32"))
+                                                              (stmts
+                                                               (jmp ´ct.64)).)
+                                                             (lab@g,u :´cz.72)
+                                                             (ite@g,u
+                                                              (eq err.0~4
+                                                               (suf@3 24 "i32"))
+                                                              (stmts
+                                                               (jmp ´ct.64)).)
+                                                             (lab@x,u :´cz.71)
+                                                             (ite@x,u
+                                                              (eq err.0~4
+                                                               (suf@3 60 "i32"))
+                                                              (stmts
+                                                               (jmp ´ct.64)).)
+                                                             (lab@1E,u :´cz.70)
+                                                             (ite@1E,u
+                                                              (eq err.0~4
+                                                               (suf@3 88 "i32"))
+                                                              (stmts
+                                                               (jmp ´ct.64)).)
+                                                             (lab@1V,u :´cz.69)
+                                                             (ite@1V,u
+                                                              (eq err.0~4
+                                                               (suf@3 63 "i32"))
+                                                              (stmts
+                                                               (jmp ´ct.64)).)
+                                                             (lab@1m,u :´cz.68)
+                                                             (ite@1m,u
+                                                              (eq err.0~4
+                                                               (suf@3 6 "i32"))
+                                                              (stmts
+                                                               (jmp ´ct.64)).)
+                                                             (lab@22,u :´cz.67)
+                                                             (ite@22,u
+                                                              (not
+                                                               (eq err.0~4
+                                                                (suf@3 3 "i32")))
+                                                              (stmts
+                                                               (jmp ´cl.66)).)
+                                                             (lab :´ct.64)
+                                                             (scope@5,u
+                                                              (asgn~3,1 `x.0 40@4,j,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim))
+                                                             (jmp ´ce.65)
+                                                             (lab :´cl.66)
+                                                             (scope
+                                                              (ite
+                                                               (eq@9,w err.0~4
+                                                                (suf@3 8 "i32"))
+                                                               (stmts@5,w
+                                                                (scope
+                                                                 (asgn~3,1 `x.0 41@4,k,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+                                                               (stmts
+                                                                (scope
+                                                                 (ite@9,y
+                                                                  (eq err.0~4
+                                                                   (suf@3 40 "i32"))
+                                                                  (stmts
+                                                                   (jmp ´ct.74)).)
+                                                                 (lab@Q,y :´cz.78)
+                                                                 (ite@Q,y
+                                                                  (eq err.0~4
+                                                                   (suf@3 31 "i32"))
+                                                                  (stmts
+                                                                   (jmp ´ct.74)).)
+                                                                 (lab@h,y :´cz.77)
+                                                                 (ite@h,y
+                                                                  (not
+                                                                   (eq err.0~4
+                                                                    (suf@3 18 "i32")))
+                                                                  (stmts
+                                                                   (jmp ´cl.76)).)
+                                                                 (lab :´ct.74)
+                                                                 (scope@5,y
+                                                                  (asgn~3,1 `x.0 42@4,l,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim))
+                                                                 (jmp ´ce.75)
+                                                                 (lab :´cl.76)
+                                                                 (scope
+                                                                  (ite@9,10
+                                                                   (eq err.0~4
+                                                                    (suf@3 91 "i32"))
+                                                                   (stmts
+                                                                    (jmp ´ct.79)).)
+                                                                  (lab@Q,10 :´cz.82)
+                                                                  (ite@Q,10
+                                                                   (not
+                                                                    (eq err.0~4
+                                                                     (suf@3 92 "i32")))
+                                                                   (stmts
+                                                                    (jmp ´cl.81)).)
+                                                                  (lab :´ct.79)
+                                                                  (scope@5,10
+                                                                   (asgn~3,1 `x.0 43@4,m,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim))
+                                                                  (jmp ´ce.80)
+                                                                  (lab :´cl.81)
+                                                                  (scope
+                                                                   (ite
+                                                                    (eq@9,12 err.0~4
+                                                                     (suf@3 71 "i32"))
+                                                                    (stmts@5,12
+                                                                     (scope
+                                                                      (asgn~3,1 `x.0 44@4,n,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+                                                                    (stmts
+                                                                     (scope
+                                                                      (ite
+                                                                       (eq@9,14 err.0~4
+                                                                        (suf@3 30 "i32"))
+                                                                       (stmts@5,14
+                                                                        (scope
+                                                                         (asgn~3,1 `x.0 45@4,o,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+                                                                       (stmts
+                                                                        (scope
+                                                                         (ite
+                                                                          (eq@9,16 err.0~4
+                                                                           (suf@3 14 "i32"))
+                                                                          (stmts@5,16
+                                                                           (scope
+                                                                            (asgn~3,1 `x.0 46@4,p,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+                                                                          (stmts
+                                                                           (scope
+                                                                            (ite@9,18
+                                                                             (eq err.0~4
+                                                                              (suf@3 100 "i32"))
+                                                                             (stmts
+                                                                              (jmp ´ct.83)).)
+                                                                            (lab@R,18 :´cz.88)
+                                                                            (ite@R,18
+                                                                             (eq err.0~4
+                                                                              (suf@3 101 "i32"))
+                                                                             (stmts
+                                                                              (jmp ´ct.83)).)
+                                                                            (lab@j,18 :´cz.87)
+                                                                            (ite@j,18
+                                                                             (eq err.0~4
+                                                                              (suf@3 104 "i32"))
+                                                                             (stmts
+                                                                              (jmp ´ct.83)).)
+                                                                            (lab@11,18 :´cz.86)
+                                                                            (ite@11,18
+                                                                             (not
+                                                                              (eq err.0~4
+                                                                               (suf@3 107 "i32")))
+                                                                             (stmts
+                                                                              (jmp ´cl.85)).)
+                                                                            (lab :´ct.83)
+                                                                            (scope@5,18
+                                                                             (asgn~3,1 `x.0 48@4,r,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim))
+                                                                            (jmp ´ce.84)
+                                                                            (lab :´cl.85)
+                                                                            (scope
+                                                                             (ite
+                                                                              (eq@9,1A err.0~4
+                                                                               (suf@3 111 "i32"))
+                                                                              (stmts@5,1A
+                                                                               (scope
+                                                                                (asgn~3,1 `x.0 49@4,s,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+                                                                              (stmts
+                                                                               (scope
+                                                                                (ite
+                                                                                 (eq@9,1C err.0~4
+                                                                                  (suf@3 113 "i32"))
+                                                                                 (stmts@5,1C
+                                                                                  (scope
+                                                                                   (asgn~3,1 `x.0 50@4,t,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+                                                                                 (stmts
+                                                                                  (scope
+                                                                                   (ite
+                                                                                    (eq@9,1E err.0~4
+                                                                                     (suf@3 131 "i32"))
+                                                                                    (stmts@5,1E
+                                                                                     (scope
+                                                                                      (asgn~3,1 `x.0 51@4,u,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+                                                                                    (stmts
+                                                                                     (scope
+                                                                                      (stmts@,1G
+                                                                                       (asgn@2,1 `x.0 2@4,7,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim))))))))))))
+                                                                            (lab :´ce.84)))))))))))
+                                                                  (lab :´ce.80))
+                                                                 (lab :´ce.75)))))
+                                                             (lab :´ce.65))
+                                                            (lab :´ce.61))
+                                                           (lab :´ce.55))))))))
+                                                    (lab :´ce.51))
+                                                   (lab :´ce.46))
+                                                  (lab :´ce.37))))))))
+                                           (lab :´ce.33))))))))
+                                    (lab :´ce.29)))))
+                                (lab :´ce.25))))))))
+                         (lab :´ce.21))
+                        (lab :´ce.17)))))
+                    (lab :´ce.13))
+                   (lab :´ce.6)))))))))))
+         (lab :´ce.2)))))))
+   (asgn result.0 `x.0)
+   (ret result.0))))(.index@,3,/root/.local/nimony/lib/std/errorcodes/errorcodes_posix.nim
+ (x posixToErrorCode.0. 107))

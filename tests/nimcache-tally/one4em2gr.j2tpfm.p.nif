@@ -1,0 +1,23 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/oneloop.nim
+ (comment)
+ (when@,N
+  (elif@5
+   (infix@G and
+    (call~9 defined~7 nimony@1)
+    (prefix@4 not
+     (call@B defined~7 narryLibrary@1)))
+   (stmts~3,1
+    (template oneLoop@9 x . .
+     (params@H). . .
+     (stmts@M
+      (pragmas
+       (kv@8 plugin~6 "compat/plugins/joined"@2))))))
+  (else@,3
+   (stmts@2,1
+    (template oneLoop@9 x . .
+     (params@H). . .
+     (stmts@M
+      (discard .)))))))

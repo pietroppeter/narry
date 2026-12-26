@@ -1,0 +1,462 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/compat/inplace.nim
+ (comment)
+ (import@,A
+  (prefix@7 \2E\2E/ ops@3)
+  (prefix@F \2E\2E/ backend@3)
+  (prefix@R \2E\2E/ operators@3)
+  (prefix@f \2E\2E/ complexnumbers@3))
+ (when@,B
+  (elif@5
+   (prefix not
+    (call@B defined~7 nimony@1))
+   (stmts~3,1
+    (import
+     (infix@A / std~3 macros@1))
+    (import@,1 leftside@7))))
+ (when@,F
+  (elif@5
+   (call@7 defined~7 nimony@1)
+   (stmts~3,1
+    (template
+     (quoted@9 \2B=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . Array@4 .)
+      (param@N op . . BinaryOp@4 bAdd@F))untyped@j
+     (pragmas@15
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,1
+     (quoted@9 \2B=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . float@4 .)
+      (param@N op . . BinaryOp@4 bAdd@F))untyped@j
+     (pragmas@15
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,2
+     (quoted@9 \2B=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . int@4 .)
+      (param@L op . . BinaryOp@4 bAdd@F))untyped@h
+     (pragmas@13
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,3
+     (quoted@9 \2B=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . .
+       (at@B Complex~7 float@1).)
+      (param@W op . . BinaryOp@4 bAdd@F))untyped@s
+     (pragmas@1E
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,4
+     (quoted@9 \2D=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . Array@4 .)
+      (param@N op . . BinaryOp@4 bSubtract@F))untyped@o
+     (pragmas@1A
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,5
+     (quoted@9 \2D=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . float@4 .)
+      (param@N op . . BinaryOp@4 bSubtract@F))untyped@o
+     (pragmas@1A
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,6
+     (quoted@9 \2D=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . int@4 .)
+      (param@L op . . BinaryOp@4 bSubtract@F))untyped@m
+     (pragmas@18
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,7
+     (quoted@9 \2D=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . .
+       (at@B Complex~7 float@1).)
+      (param@W op . . BinaryOp@4 bSubtract@F))untyped@x
+     (pragmas@1J
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,8
+     (quoted@9 *=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . Array@4 .)
+      (param@N op . . BinaryOp@4 bMultiply@F))untyped@o
+     (pragmas@1A
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,9
+     (quoted@9 *=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . float@4 .)
+      (param@N op . . BinaryOp@4 bMultiply@F))untyped@o
+     (pragmas@1A
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,A
+     (quoted@9 *=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . int@4 .)
+      (param@L op . . BinaryOp@4 bMultiply@F))untyped@m
+     (pragmas@18
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,B
+     (quoted@9 *=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . .
+       (at@B Complex~7 float@1).)
+      (param@W op . . BinaryOp@4 bMultiply@F))untyped@x
+     (pragmas@1J
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,C
+     (quoted@9 /=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . Array@4 .)
+      (param@N op . . BinaryOp@4 bDivide@F))untyped@m
+     (pragmas@18
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,D
+     (quoted@9 /=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . float@4 .)
+      (param@N op . . BinaryOp@4 bDivide@F))untyped@m
+     (pragmas@18
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,E
+     (quoted@9 /=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . int@4 .)
+      (param@L op . . BinaryOp@4 bDivide@F))untyped@k
+     (pragmas@16
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,F
+     (quoted@9 /=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . .
+       (at@B Complex~7 float@1).)
+      (param@W op . . BinaryOp@4 bDivide@F))untyped@v
+     (pragmas@1H
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,G
+     (quoted@9 //=@1) x . .
+     (params@F
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . Array@4 .)
+      (param@N op . . BinaryOp@4 bFloorDivide@F))untyped@r
+     (pragmas@1E
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,H
+     (quoted@9 //=@1) x . .
+     (params@F
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . float@4 .)
+      (param@N op . . BinaryOp@4 bFloorDivide@F))untyped@r
+     (pragmas@1E
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,I
+     (quoted@9 //=@1) x . .
+     (params@F
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . int@4 .)
+      (param@L op . . BinaryOp@4 bFloorDivide@F))untyped@p
+     (pragmas@1C
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,J
+     (quoted@9 %=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . Array@4 .)
+      (param@N op . . BinaryOp@4 bRemainder@F))untyped@p
+     (pragmas@1B
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,K
+     (quoted@9 %=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . float@4 .)
+      (param@N op . . BinaryOp@4 bRemainder@F))untyped@p
+     (pragmas@1B
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,L
+     (quoted@9 %=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . int@4 .)
+      (param@L op . . BinaryOp@4 bRemainder@F))untyped@n
+     (pragmas@19
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,M
+     (quoted@9 ^=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . Array@4 .)
+      (param@N op . . BinaryOp@4 bPow@F))untyped@j
+     (pragmas@15
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,N
+     (quoted@9 ^=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . float@4 .)
+      (param@N op . . BinaryOp@4 bPow@F))untyped@j
+     (pragmas@15
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,O
+     (quoted@9 ^=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . int@4 .)
+      (param@L op . . BinaryOp@4 bPow@F))untyped@h
+     (pragmas@13
+      (kv@8 plugin~6 "plugins/update"@2)). .)
+    (template@,P
+     (quoted@9 ^=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . .
+       (at@B Complex~7 float@1).)
+      (param@W op . . BinaryOp@4 bPow@F))untyped@s
+     (pragmas@1E
+      (kv@8 plugin~6 "plugins/update"@2)). .)))
+  (else@,S
+   (stmts@2,1
+    (macro updating@6 . . .
+     (params@E
+      (param@1 x1 . . typed@8 .)
+      (param@5 x2 . . typed@4 .)
+      (param@G op . .
+       (cmd@B static~7 BinaryOp).))untyped@c . .
+     (stmts@2,1
+      (comment)
+      (let@4,1 left . . .
+       (call@G unwrapped~9 x1@1))
+      (if@,2
+       (elif@3
+        (call@A isBrackets~A x1@1)
+        (stmts~1,1
+         (asgn@7 result~7
+          (call@9 newCall~7
+           (callstrlit@8 bindSym~7
+            (suf "updatePart" "R"))
+           (call@S newLit~6 op@1)
+           (call@i placedTree~A
+            (at@5 left~4 1@1))
+           (call@12 indexList~9
+            (at@5 left~4 2@1))x2@1D))))
+       (else@,2
+        (stmts@2,1
+         (asgn@7 result~7
+          (call@9 newCall~7
+           (callstrlit@8 bindSym~7
+            (suf "inPlace" "R"))
+           (call@P newLit~6 op@1)
+           (call@f placedTree~A x1@1)x2@l)))))))
+    (template@,8
+     (quoted@9 \2B=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@8 .)
+      (param@5 x2 . . Array@4 .)). . .
+     (stmts@2,1
+      (comment)
+      (call@8,K updating~8 x1@1 x2@5 bAdd@9)))
+    (template@,V
+     (quoted@9 \2B=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . float@4 .)). . .
+     (stmts@d
+      (call@8 updating~8 x1@1 x2@5 bAdd@9)))
+    (template@,W
+     (quoted@9 \2B=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . int@4 .)). . .
+     (stmts@b
+      (call@8 updating~8 x1@1 x2@5 bAdd@9)))
+    (template@,X
+     (quoted@9 \2B=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . .
+       (at@B Complex~7 float@1).)). . .
+     (stmts@m
+      (call@8 updating~8 x1@1 x2@5 bAdd@9)))
+    (template@,Z
+     (quoted@9 \2D=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@8 .)
+      (param@5 x2 . . Array@4 .)). . .
+     (stmts@2,1
+      (comment)
+      (call@8,A updating~8 x1@1 x2@5 bSubtract@9)))
+    (template@,m
+     (quoted@9 \2D=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . float@4 .)). . .
+     (stmts@d
+      (call@8 updating~8 x1@1 x2@5 bSubtract@9)))
+    (template@,n
+     (quoted@9 \2D=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . int@4 .)). . .
+     (stmts@b
+      (call@8 updating~8 x1@1 x2@5 bSubtract@9)))
+    (template@,o
+     (quoted@9 \2D=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . .
+       (at@B Complex~7 float@1).)). . .
+     (stmts@m
+      (call@8 updating~8 x1@1 x2@5 bSubtract@9)))
+    (template@,q
+     (quoted@9 *=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@8 .)
+      (param@5 x2 . . Array@4 .)). . .
+     (stmts@2,1
+      (comment)
+      (call@8,A updating~8 x1@1 x2@5 bMultiply@9)))
+    (template@,13
+     (quoted@9 *=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . float@4 .)). . .
+     (stmts@d
+      (call@8 updating~8 x1@1 x2@5 bMultiply@9)))
+    (template@,14
+     (quoted@9 *=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . int@4 .)). . .
+     (stmts@b
+      (call@8 updating~8 x1@1 x2@5 bMultiply@9)))
+    (template@,15
+     (quoted@9 *=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . .
+       (at@B Complex~7 float@1).)). . .
+     (stmts@m
+      (call@8 updating~8 x1@1 x2@5 bMultiply@9)))
+    (template@,17
+     (quoted@9 /=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@8 .)
+      (param@5 x2 . . Array@4 .)). . .
+     (stmts@2,1
+      (comment)
+      (call@8,A updating~8 x1@1 x2@5 bDivide@9)))
+    (template@,1K
+     (quoted@9 /=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . float@4 .)). . .
+     (stmts@d
+      (call@8 updating~8 x1@1 x2@5 bDivide@9)))
+    (template@,1L
+     (quoted@9 /=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . int@4 .)). . .
+     (stmts@b
+      (call@8 updating~8 x1@1 x2@5 bDivide@9)))
+    (template@,1M
+     (quoted@9 /=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . .
+       (at@B Complex~7 float@1).)). . .
+     (stmts@m
+      (call@8 updating~8 x1@1 x2@5 bDivide@9)))
+    (template@,1O
+     (quoted@9 //=@1) x . .
+     (params@F
+      (param@1 x1 . . Array@8 .)
+      (param@5 x2 . . Array@4 .)). . .
+     (stmts@2,1
+      (comment)
+      (call@8,A updating~8 x1@1 x2@5 bFloorDivide@9)))
+    (template@,1b
+     (quoted@9 //=@1) x . .
+     (params@F
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . float@4 .)). . .
+     (stmts@e
+      (call@8 updating~8 x1@1 x2@5 bFloorDivide@9)))
+    (template@,1c
+     (quoted@9 //=@1) x . .
+     (params@F
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . int@4 .)). . .
+     (stmts@c
+      (call@8 updating~8 x1@1 x2@5 bFloorDivide@9)))
+    (template@,1e
+     (quoted@9 %=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@8 .)
+      (param@5 x2 . . Array@4 .)). . .
+     (stmts@2,1
+      (comment)
+      (call@8,A updating~8 x1@1 x2@5 bRemainder@9)))
+    (template@,1r
+     (quoted@9 %=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . float@4 .)). . .
+     (stmts@d
+      (call@8 updating~8 x1@1 x2@5 bRemainder@9)))
+    (template@,1s
+     (quoted@9 %=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . int@4 .)). . .
+     (stmts@b
+      (call@8 updating~8 x1@1 x2@5 bRemainder@9)))
+    (template@,1u
+     (quoted@9 ^=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@8 .)
+      (param@5 x2 . . Array@4 .)). . .
+     (stmts@2,1
+      (comment)
+      (call@8,A updating~8 x1@1 x2@5 bPow@9)))
+    (template@,27
+     (quoted@9 ^=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . float@4 .)). . .
+     (stmts@d
+      (call@8 updating~8 x1@1 x2@5 bPow@9)))
+    (template@,28
+     (quoted@9 ^=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . . int@4 .)). . .
+     (stmts@b
+      (call@8 updating~8 x1@1 x2@5 bPow@9)))
+    (template@,29
+     (quoted@9 ^=@1) x . .
+     (params@E
+      (param@1 x1 . . Array@4 .)
+      (param@C x2 . .
+       (at@B Complex~7 float@1).)). . .
+     (stmts@m
+      (call@8 updating~8 x1@1 x2@5 bPow@9)))))))

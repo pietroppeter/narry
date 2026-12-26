@@ -221,6 +221,9 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
     `docs/devlog/data/a_product_in_blocks/products.nim`: what wins on the Linux stand-in says nothing about a GPU. A new kernel is tried first on its own, with `gen.py` and `try.c` of that folder.
   - `to` between this backend and the CPU backend is `gpuToCpu` and `gpuFromCpu`, straight from memory to memory; other pairs of backends go through `Values`.
   - The address of a text's letters is good only while the variable lives: Nimony keeps a short text inside it (`textStart` is a template for that).
+  - **In a page** (decision 0125) `gpu/page.nim` and `gpu/page.js` stand in for `device.nim` and `through_wgpu.c`, with the same names: a new call to the GPU goes in both. `sh tools/page.sh TEST.nim` runs a test in Chrome
+    (`NO_GPU=1` for a machine without one), and `tests/gpu/test_page.nim` has what only a page does. A driver's compiler there is another one: it joined two subtractions of `exp` that must stay apart, so put `kept` between them.
+  - `nim js` writes a long constant out again wherever it is named, and copies it each time: read `carefulText` through a variable (each kernel took 12 seconds).
   - A new elementwise operation is a line in `formula` there, and an empty text sends it to the processor. A new request is `sent(request(byProcessor(a)))` until it has a kernel.
   - A kernel never reads and writes one room under two names (`writeOver`), is told everything in one row of whole numbers, so that it is compiled once and not for each shape, and cannot fail: what must fail is checked before.
   - WGSL has reserved words (`as`), no constant for a NaN, and drivers that take NaN for impossible: look at the bits (`is_nan`).
@@ -850,6 +853,7 @@ tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drif
   apidoc.nim            the API as data, from the source; --check keeps the Reference honest
   arraymancer.sh        nim with the Arraymancer backend: fetches Arraymancer, gives the flags
   gpu.sh                nim with the GPU backend: fetches wgpu-native, gives the flags
+  page.sh               runs a test in a browser with the GPU backend (page/ opens the browser and says what the page says)
   guide.nim             runs the examples of guide/ on the three targets; the same examples as a program for a browser
   agentfiles.nim        checks llms.txt and the files it leads to: links, length, every page named
   humandecisions.nim    reads the human decisions with yammy; --check checks every entry

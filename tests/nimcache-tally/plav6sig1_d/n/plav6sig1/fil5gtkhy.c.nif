@@ -1,0 +1,141 @@
+(.nif27)
+(.indexat 4716             )
+(stmts@,1,/root/.local/nimony/lib/std/files.nim
+ (type@C,Q :CopyFlag.0.~A .~A
+  (enum@2
+   (u 8)
+   (efld~A,1 :cfSymlinkAsIs.0. 0)
+   (efld~A,2 :cfSymlinkFollow.0. 1)
+   (efld~A,3 :cfSymlinkIgnore.0. 2)))
+ (proc@,1c :removeFile.0.@5
+  (params@G
+   (param@1 :file.1 . Path.0.pat4k2dls@6))ErrorCode.0.sysvq0asl@N
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts@2,1
+   (var@4,2 :res.0 . ErrorCode.0.sysvq0asl@8,~y .@8,~y)
+   (scope@4,2
+    (scope~4,~M
+     (var@4,2 :fileStr`h.11 . string.0.sysvq0asl@C,~J
+      (call@A $.0.pat4k2dls file.1@A,K))
+     (stmts@2,G
+      (var@T :`x`h.12 .
+       (aptr@H,I6,/root/.local/nimony/lib/std/system/stringimpl.nim
+        (c 8))
+       (call toCString.0.sysvq0asl
+        (haddr~8 fileStr`h.11)))
+      (var@E :`x`h.13 .
+       (i@b,e,/root/.local/nimony/lib/std/system/ctypes.nim 32
+        (importc "int"))
+       (call unlink.0.pososrh1q1 `x`h.12@F))
+      (var@4 :r`h.14 .
+       (i@f,S,/root/.local/nimony/lib/std/system/ctypes.nim 64
+        (importc "long"))
+       (conv@B,2E,/root/.local/nimony/lib/std/posix/posix.nim
+        (i@f,S,/root/.local/nimony/lib/std/system/ctypes.nim 64
+         (importc "long"))`x`h.13@I,1a,/root/.local/nimony/lib/std/files.nim))
+      (var@9,1 :`x`h.15 . ErrorCode.0.sysvq0asl@4,5,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim .@4,5,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)
+      (ite@9,1
+       (eq@5 r`h.14~2 0@3)
+       (stmts@3
+        (scope
+         (asgn@8 `x`h.15 0@4,5,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+       (stmts
+        (scope
+         (stmts@J
+          (var@6 :`x`h.16 . ErrorCode.0.sysvq0asl@G,7,/root/.local/nimony/lib/std/errorcodes/errorcodes_posix.nim
+           (call posixToErrorCode.0.err0o7h081
+            (conv@L
+             (i@b,e,/root/.local/nimony/lib/std/system/ctypes.nim 32
+              (importc "int"))
+             (neg@1
+              (i@D,d,/root/.local/nimony/lib/std/system/arithmetics.nim 64)r`h.14@1))))
+          (asgn@6 `x`h.15 `x`h.16)))))
+      (asgn@7,1 res.0 `x`h.15@2))
+     (call =destroy.2.sysvq0asl fileStr`h.11)
+     (lab :returnLabel`h.17)))
+   (ite@7,3
+    (eq res.0~4 0@4,5,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)
+    (stmts
+     (jmp ´ct.1)).)
+   (lab@P,3 :´cz.4)
+   (ite@P,3
+    (not
+     (eq res.0~4 38@4,h,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim))
+    (stmts
+     (jmp ´cl.3)).)
+   (lab@,3 :´ct.1)
+   (scope@2,4
+    (var :`x.10 . string.0.sysvq0asl
+     (oconstr@8 string.0.sysvq0asl
+      (kv bytes.0 435644098052u)
+      (kv more.0
+       (nil))))
+    (call =destroy.2.sysvq0asl `x.10))
+   (jmp@,3 ´ce.2)
+   (lab@,3 :´cl.3)
+   (scope@,3
+    (stmts@2,3
+     (ret res.0@6)))
+   (lab@,3 :´ce.2)
+   (ret 0@4,5,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+ (type@o,1C :openArray.0.Is74e021.bifclrc6u1 .
+  (object@R,6,/root/.local/nimony/lib/std/system/openarrays.nim .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (u@p,1D,/root/.local/nimony/lib/std/files.nim 8)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@G,1E,/root/.local/nimony/lib/std/system/seqimpl.nim :seq.0.Incv1wn. .
+  (object~4,~18 .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (u@L,2m,/root/.local/nimony/lib/std/files.nim 8)))))
+ (type@b,P,/root/.local/nimony/lib/std/system/openarrays.nim :openArray.0.Ij9i6zj.comn7pom51 .
+  (object~A,~J .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (i@S,R,/root/.local/nimony/lib/std/posix/linux/amd64/types.nim 64)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@N,W :`t.0.IAarrayAuS32ZS9. .
+  (array
+   (u@H 32)9@H))
+ (type@A,j,/root/.local/nimony/lib/std/syncio.nim :`t.0.IArefSX46ileX4fbjX2e0X2esyn1lfpjv.bifclrc6u1 .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . FileObj.0.syn1lfpjv@4)))
+ (type@E,j,/root/.local/nimony/lib/std/syncio.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSstringX2e0X2eR26. .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@I,13,/root/.local/nimony/lib/std/files.nim :fld.1 . string.0.sysvq0asl)))
+ (type@I,12 :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAsetSX46ileX50ermissionX2e0X2ecomwsgwbr1.dir38pj6l .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@3,j :fld.1 .
+    (u 16))))
+ (type@X,d,/root/.local/nimony/lib/std/system/defaults.nim :`t.0.IAarrayAiS64ZS3.dir38pj6l .
+  (array
+   (i@S,R,/root/.local/nimony/lib/std/posix/linux/amd64/types.nim 64)3@S,R,/root/.local/nimony/lib/std/posix/linux/amd64/types.nim))
+ (type@L,d,/root/.local/nimony/lib/std/symlinks.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX50athX2e0X2epat4k2dls.dir38pj6l .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld :fld.1 . Path.0.pat4k2dls))))(.index@,1,/root/.local/nimony/lib/std/files.nim
+ (h CopyFlag.0. 85)
+ (x@E,Q cfSymlinkAsIs.0. 49)
+ (x@E,Q cfSymlinkFollow.0. 34)
+ (x@E,Q cfSymlinkIgnore.0. 36)
+ (x removeFile.0. 38)
+ (h openArray.0.Is74e021.bifclrc6u1 2616)
+ (h seq.0.Incv1wn. 237)
+ (h openArray.0.Ij9i6zj.comn7pom51 222)
+ (h `t.0.IAarrayAuS32ZS9. 254)
+ (h `t.0.IArefSX46ileX4fbjX2e0X2esyn1lfpjv.bifclrc6u1 62)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSstringX2e0X2eR26. 184)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAsetSX46ileX50ermissionX2e0X2ecomwsgwbr1.dir38pj6l 248)
+ (h `t.0.IAarrayAiS64ZS3.dir38pj6l 195)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX50athX2e0X2epat4k2dls.dir38pj6l 235))

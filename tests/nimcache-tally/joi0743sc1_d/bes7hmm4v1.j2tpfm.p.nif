@@ -1,0 +1,239 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/beside.nim
+ (comment)
+ (import@,2 dtypes@7 scalars@F complexnumbers@O ops@e backend@j functions@s defaults@13)
+ (import@,3
+  (infix@D / compat~6 failing@1))
+ (include@,4
+  (infix@E / compat~6 canfail@1))
+ (proc@,6 holds@5 . . .
+  (params@A
+   (param@1 d . . DType@3 .)
+   (param@B v . . int@3 .))bool@K . .
+  (stmts@2,1
+   (comment)
+   (let@4,1 wide . . .
+    (call@C int64~5 v@1))
+   (case@,2
+    (call@9 kind~4 d@1)
+    (of@,1
+     (ranges dkSigned@3)
+     (stmts@2,1
+      (if
+       (elif@3
+        (infix@8 ==
+         (call~4 bits~4 d@1)64@3)
+        (stmts@F
+         (asgn@7 result~7 true@2)))
+       (else@,1
+        (stmts@2,1
+         (let@4 half . . .
+          (infix@D shl
+           (suf~6 1 "i64")
+           (par@4
+            (infix@9 \2D
+             (call~4 bits~4 d@1)1@2))))
+         (asgn@7,1 result~7
+          (infix@G and
+           (infix~9 >= wide~5
+            (prefix@3 \2D half@1))
+           (infix@9 < wide~5 half@2))))))))
+    (of@,6
+     (ranges dkUnsigned@3)
+     (stmts@2,1
+      (if
+       (elif@3
+        (infix@5 < wide~5
+         (suf@2 0 "i64"))
+        (stmts@E
+         (asgn@7 result~7 false@2)))
+       (elif@5,1
+        (infix@8 >=
+         (call~4 bits~4 d@1)63@3)
+        (stmts@F
+         (asgn@7 result~7 true@2)))
+       (else@,2
+        (stmts@6
+         (asgn@7 result~7
+          (infix@7 < wide~5
+           (par@2
+            (infix@7 shl
+             (suf~6 1 "i64")
+             (call@8 bits~4 d@1))))))))))
+    (of@,A
+     (ranges dkBool@3 dkFloat@B dkComplex@K)
+     (stmts@V
+      (asgn@7 result~7 true@2))))))
+ (proc@,L holdsFloats@5 x . .
+  (params@H
+   (param@1 x . . Array@3 .))bool@C . .
+  (stmts@a
+   (infix@M or
+    (call~B isRealFloat~B
+     (call@6 dtype~5 x@1))
+    (call@C isComplex~9
+     (call@6 dtype~5 x@1)))))
+ (proc@,O beside@5 x . .
+  (params@C
+   (param@1 x . . Array@3 .)
+   (param@B v . . float@3 .))Array@M
+  (pragmas@e canFail@2).
+  (stmts@2,1
+   (comment)
+   (if@,2
+    (elif@3
+     (call@B holdsFloats~B x@1)
+     (stmts@G
+      (asgn@7 result~7
+       (call@8 filled~6
+        (call@6 dtype~5 x@1)
+        (prefix@B \40
+         (bracket@1))
+        (call@M scalar~6 v@1)
+        (call@Y backend~7 x@1)))))
+    (else@,1
+     (stmts@6
+      (asgn@7 result~7
+       (call@8 filled~6
+        (call@7 fitted~6 dtFloat64@1
+         (call@J backend~7 x@1))
+        (prefix@W \40
+         (bracket@1))
+        (call@h scalar~6 v@1)
+        (call@t backend~7 x@1))))))))
+ (proc@,U beside@5 x . .
+  (params@C
+   (param@1 x . . Array@3 .)
+   (param@B v . . int@3 .)
+   (param@J comparing . . bool@B false@I))Array@j
+  (pragmas@11 canFail@2).
+  (stmts@2,1
+   (comment)
+   (let@4,3 d . . .
+    (call@9 dtype~5 x@1))
+   (if@,4
+    (elif@3
+     (infix@C or
+      (infix~A == d~2 dtBool@3)
+      (par@3
+       (infix@B and comparing~A
+        (prefix@4 not
+         (call@9 holds~5 d@1 v@4)))))
+     (stmts@m
+      (asgn@7 result~7
+       (call@8 filled~6
+        (call@7 fitted~6 dtInt64@1
+         (call@H backend~7 x@1))
+        (prefix@U \40
+         (bracket@1))
+        (call@f scalar~6 v@1)
+        (call@r backend~7 x@1)))))
+    (else@,1
+     (stmts@6
+      (asgn@7 result~7
+       (call@8 filled~6 d@1
+        (prefix@4 \40
+         (bracket@1))
+        (call@C fit~3
+         (call@7 scalar~6 v@1)d@C)
+        (call@Z backend~7 x@1))))))))
+ (proc@,c beside@5 x . .
+  (params@C
+   (param@1 x . . Array@3 .)
+   (param@B v . . bool@3 .))Array@L
+  (pragmas@d canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,1 result~7
+    (call@8 filled~6 dtBool@1
+     (prefix@9 \40
+      (bracket@1))
+     (call@K scalar~6 v@1)
+     (call@W backend~7 x@1)))))
+ (proc@,g beside@5 x . .
+  (params@C
+   (param@1 x . . Array@3 .)
+   (param@B v . .
+    (at@A Complex~7 float@1).))Array@V
+  (pragmas@n canFail@2).
+  (stmts@2,1
+   (comment)
+   (let@4,2 d . . .
+    (expr
+     (stmts@4)
+     (if@1
+      (elif@3
+       (call@9 isComplex~9
+        (call@6 dtype~5 x@1))
+       (call@Q dtype~5 x@1))
+      (else@X
+       (call@C fitted~6
+        (call@D complexDType~C
+         (call@6 dtype~5 x@1))
+        (call@W backend~7 x@1))))))
+   (asgn@7,3 result~7
+    (call@8 filled~6 d@1
+     (prefix@4 \40
+      (bracket@1))
+     (call@F scalar~6 v@1)
+     (call@R backend~7 x@1)))))
+ (proc@,m beside@5 x . .
+  (params@C
+   (param@1 op . . BinaryOp@4 .)
+   (param@F x . . Array@3 .)
+   (param@P v . . float@3 .))Array@a
+  (pragmas@s canFail@2).
+  (stmts@16
+   (call@6 beside~6 x@1 v@4)))
+ (proc@,n beside@5 x . .
+  (params@C
+   (param@1 op . . BinaryOp@4 .)
+   (param@F x . . Array@3 .)
+   (param@P v . . int@3 .))Array@Y
+  (pragmas@q canFail@2).
+  (stmts@2,1
+   (comment)
+   (if@,2
+    (elif@3
+     (infix@E and
+      (infix~B == op~3 bDivide@3)
+      (prefix@4 not
+       (call@F holdsFloats~B x@1)))
+     (stmts@c
+      (asgn@7 result~7
+       (call@8 beside~6 x@1
+        (call@9 float~5 v@1)))))
+    (else@,1
+     (stmts@6
+      (asgn@7 result~7
+       (call@8 beside~6 x@1 v@4)))))))
+ (proc@,t powerOf@5 x . .
+  (params@D
+   (param@1 x . . Array@3 .)
+   (param@B n . . float@3 .))Array@M
+  (pragmas@f canFail@2).
+  (stmts@2,1
+   (comment)
+   (if@,2
+    (elif@3
+     (infix@2 == n~2 2.0@3)
+     (stmts@A
+      (asgn@7 result~7
+       (call@8 square~6 x@1))))
+    (elif@5,1
+     (infix@2 == n~2 0.5@3)
+     (stmts@A
+      (asgn@7 result~7
+       (call@6 sqrt~4 x@1))))
+    (elif@5,2
+     (infix@2 == n~2 -1.0@3)
+     (stmts@B
+      (asgn@7 result~7
+       (call@C reciprocal~A x@1))))
+    (else@,3
+     (stmts@6
+      (asgn@7 result~7
+       (call@5 pow~3 x@1
+        (call@A beside~6 x@1 n@4)))))))))

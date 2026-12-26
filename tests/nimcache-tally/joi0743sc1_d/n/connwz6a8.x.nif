@@ -1,0 +1,752 @@
+(.nif27)
+(.indexat 24114            )
+(stmts@,1,../src/narry/concepts.nim
+ (dce
+  (roots)
+  (uses =copy.1.Iw71th7. copyImpl.0.Im0w0uq. seq.0.Iotb7mc. seqFenceExit.0.sysvq0asl)
+  (uses =destroy.1.Iez2nr5. dealloc.1.sysvq0asl seq.0.Iotb7mc. seqFenceExit.0.sysvq0asl)
+  (uses =dup.1.Is27omc. alloc.1.sysvq0asl oomHandler.0.sysvq0asl seq.0.Iotb7mc. string.0.sysvq0asl strlit.0.I17883998204239970631.)
+  (uses =trace.1.Igeo0a61. seq.0.Iotb7mc.)
+  (uses =wasMoved.1.Ia0kll01. seq.0.Iotb7mc.)
+  (uses capInBytes.0.Ilkynur1. allocatedSize.0.sysvq0asl seq.0.Iotb7mc.)
+  (uses copyImpl.0.Im0w0uq. capInBytes.0.Ilkynur1. memSizeInBytes.0.Iqj0wsf. min.3.sysvq0asl oomHandler.0.sysvq0asl realloc.1.sysvq0asl recalcCap.0.sysvq0asl seq.0.Iotb7mc.)
+  (uses len.3.I12oavy1. seq.0.Iotb7mc.)
+  (uses newSeqUninit.0.I7whkjh1. alloc.1.sysvq0asl oomHandler.0.sysvq0asl panic.0.sysvq0asl seq.0.Iotb7mc. string.0.sysvq0asl strlit.0.I17883998204239970631. strlit.0.I18379272799612419387.)
+  (uses newSeqUninit.0.I7whkjh1`body.0. alloc.1.sysvq0asl oomHandler.0.sysvq0asl seq.0.Iotb7mc. string.0.sysvq0asl strlit.0.I17883998204239970631.)
+  (uses strlit.0.I17883998204239970631. LongString.0.sysvq0asl)
+  (uses strlit.0.I18379272799612419387. LongString.0.sysvq0asl)
+  (offers =copy.1.Iw71th7. =destroy.1.Iez2nr5. =dup.1.Is27omc. =trace.1.Igeo0a61. =wasMoved.1.Ia0kll01. capInBytes.0.Ilkynur1. copyImpl.0.Im0w0uq. len.3.I12oavy1. memSizeInBytes.0.Iqj0wsf. newSeqUninit.0.I7whkjh1. openArray.0.Ij9i6zj. seq.0.Iotb7mc. seqFenceEnter.0.I2hxadg. strlit.0.I17883998204239970631. strlit.0.I18379272799612419387.))
+ (const@E,1x,/root/.local/nimony/lib/std/system/seqimpl.nim :strlit.0.I17883998204239970631. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 19)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "leave uninitialized")))
+ (const@2,1k,/root/.local/nimony/lib/std/system/comparisons.nim :strlit.0.I18379272799612419387. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 85)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "/root/.local/nimony/lib/std/system/seqimpl.nim\28112, 42\29\3A 0 <= size \5BAssertionDefect\5D\0A")))
+ (type@E,J :Capability.0.~C .~C
+  (enum@2
+   (u 8)
+   (efld~C,4 :capElementwise.0. 0)
+   (efld@4,4 :capIndexed.0. 1)
+   (efld@G,4 :capViews.0. 2)
+   (efld@Q,4 :capShaped.0. 3)
+   (efld@b,4 :capReduced.0. 4)
+   (efld@n,4 :capArranged.0. 5)
+   (efld@10,4 :capMultiplied.0. 6)
+   (efld~C,5 :capMasked.0. 7)
+   (efld~1,5 :capReused.0. 8)))
+ (type@I,T :seq.0.Iotb7mc. .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (i@J,U,../src/narry/concepts.nim 64)))))
+ (type@d,l :openArray.0.Ij9i6zj. .
+  (object@R,6,/root/.local/nimony/lib/std/system/openarrays.nim .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (i@e,m,../src/narry/concepts.nim 64)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (proc@,a,/root/.local/nimony/lib/std/system/seqimpl.nim :=destroy.1.Iez2nr5.
+  (params@J
+   (param@1 :s.5 . seq.0.Iotb7mc.@6)).
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts@2,1
+   (ite
+    (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+     (eq@7
+      (dot@6,b,/root/.local/nimony/lib/std/system/seqimpl.nim s.5~1 data.0 0)
+      (nil@A,8,/root/.local/nimony/lib/std/system/seqimpl.nim
+       (aptr
+        (i@J,U,../src/narry/concepts.nim 64)))))
+    (stmts@2,1
+     (scope
+      (var@4 :i.0 .
+       (i@1,~V 64)0@4)
+      (lab@8,1 :´lx.1)
+      (var@4,4 :fenced.0 .
+       (bool@g,e,../src/narry/concepts.nim).@g,e,../src/narry/concepts.nim)
+      (scope@4,4
+       (scope~6,~K
+        (stmts@2,6
+         (asgn@7 fenced.0
+          (false@2)))
+        (lab :returnLabel`h.2)))
+      (call@,5 dealloc.1.sysvq0asl
+       (conv@9
+        (ptr@J,3f,/root/.local/nimony/lib/std/system/memory.nim
+         (void))
+        (conv
+         (ptr@J,3f,/root/.local/nimony/lib/std/system/memory.nim
+          (void))
+         (dot s.5~1 data.0 0))))
+      (call@,6 seqFenceExit.0.sysvq0asl fenced.0@D))).@F,7)))
+ (proc@,x,/root/.local/nimony/lib/std/system/seqimpl.nim :=wasMoved.1.Ia0kll01.
+  (params@K
+   (param@1 :s.6 .
+    (ptr@3 seq.0.Iotb7mc.@7))).
+  (pragmas@a
+   (inline)
+   (smry~a
+    (param 0 0 reads writes)))
+  (stmts@2,1
+   (asgn@6
+    (dot~5
+     (deref~1 s.6)len.0 0)0@2)
+   (asgn@7,1
+    (dot~6
+     (deref~1 s.6)data.0 0)
+    (nil@1,~r
+     (aptr
+      (i@J,U,../src/narry/concepts.nim 64))))))
+ (proc@,2F,/root/.local/nimony/lib/std/system/seqimpl.nim :=dup.1.Is27omc.
+  (params@F
+   (param@1 :a.38 . seq.0.Iotb7mc.@6))seq.0.Iotb7mc.@G
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads)))
+  (stmts@2,2
+   (var@7 :result.0 . seq.0.Iotb7mc.@D,~2 .@E,~2)
+   (var@P :`x.0 .
+    (i~E,1U 64).~E,1U)
+   (scope@P
+    (scope~P,1V
+     (asgn@7,1 `x.0
+      (dot@3 a.38@J,~1W len.0 0))
+     (lab :returnLabel`h.5)))
+   (scope@7
+    (scope~7,~R
+     (ite@,1
+      (eq@8 `x.0@H,Q 0@3)
+      (stmts@2,1
+       (asgn@7 result.0
+        (oconstr@8 seq.0.Iotb7mc.@I,U,../src/narry/concepts.nim
+         (kv@4 len.0~3 `x.0@4,P)
+         (kv@G data.0~4
+          (nil~P,~1k
+           (aptr
+            (i@J,U,../src/narry/concepts.nim 64)))))))
+      (stmts
+       (stmts@2,3
+        (var@4 :memSize`h.8 .
+         (i@1,~1n 64).@1,~1n)
+        (scope@4
+         (scope~6,~s
+          (stmts@2,1
+           (stmts@E
+            (var :`constRefTemp`h.14 .
+             (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64).@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim)
+            (keepovf
+             (mul
+              (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`x.0@9,1E
+              (sizeof@8
+               (i@J,U,../src/narry/concepts.nim 64)))`constRefTemp`h.14))
+           (asgn@7 memSize`h.8 `constRefTemp`h.14@7)
+           (ite@F,1
+            (ovf)
+            (stmts
+             (jmp ´ct`h.16)).)
+           (lab@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim :´cz`h.15)
+           (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+            (not
+             (lt
+              (suf@Z,35,/root/.local/nimony/lib/std/system.nim 4611686018427387903 "i64")`x.0@R,2H,/root/.local/nimony/lib/std/system/seqimpl.nim))
+            (stmts
+             (jmp ´ce`h.17)).)
+           (lab@,1 :´ct`h.16)
+           (scope@2,4
+            (asgn@7 memSize`h.8
+             (suf@6 9223372036854775807 "i64")))
+           (lab@,1 :´ce`h.17))
+          (lab :returnLabel`h.18)))
+        (var@z,1 :`x`h.9 .
+         (ptr@F,3N,/root/.local/nimony/lib/std/system/memory.nim
+          (void))
+         (call alloc.1.sysvq0asl memSize`h.8@6))
+        (asgn@7,1 result.0
+         (oconstr@8 seq.0.Iotb7mc.@I,U,../src/narry/concepts.nim
+          (kv@4 len.0~3 `x.0@4,M)
+          (kv@G data.0~4
+           (cast@2
+            (aptr@5
+             (i@J,U,../src/narry/concepts.nim 64))`x`h.9@S))))
+        (ite@,2
+         (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+          (eq@7
+           (dot@D,1w,/root/.local/nimony/lib/std/system/seqimpl.nim result.0~6 data.0 0)
+           (nil@A,8,/root/.local/nimony/lib/std/system/seqimpl.nim
+            (aptr
+             (i@J,U,../src/narry/concepts.nim 64)))))
+         (stmts@2,1
+          (var :`x`h.10 . string.0.sysvq0asl
+           (oconstr@8 string.0.sysvq0asl
+            (kv bytes.0 8439857260806892798u)
+            (kv more.0
+             (addr strlit.0.I17883998204239970631.)))))
+         (stmts
+          (stmts@2,3
+           (asgn@B
+            (dot~5 result.0~6 len.0 0)0@2)
+           (stmts@2,2
+            (call oomHandler.0.sysvq0asl memSize`h.8@B))))))))
+     (lab :returnLabel`h.11)))
+   (var@4,3 :i.1 .
+    (i@3,~2D 64)0@4)
+   (ite@8,4
+    (lt i.1~2
+     (dot@8 result.0~6 len.0 0))
+    (stmts
+     (loop
+      (stmts
+       (stmts~6,1
+        (stmts@2,1
+         (asgn@H
+          (pat~A
+           (dot result.0~6 data.0 0)i.1@6)
+          (pat@A
+           (dot a.38~1 data.0 0)i.1@6)))
+        (asgn@,2 i.1@4
+         (add
+          (i@Q,53,/root/.local/nimony/lib/std/system/alloc.nim 64)i.1@4 1)))
+       (continue
+        (lt i.1~2
+         (dot@8 result.0~6 len.0 0)))))).@8)
+   (lab@8,4 :´lx.1)
+   (ret@6,7 result.0)))
+ (proc@,3S,/root/.local/nimony/lib/std/system/seqimpl.nim :=copy.1.Iw71th7.
+  (params@G
+   (param@1 :dest.1 .
+    (ptr@6 seq.0.Iotb7mc.@7))
+   (param@J :src.1 . seq.0.Iotb7mc.@8)).
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads)))
+  (stmts@2,1
+   (var@4 :fenced.1 .
+    (bool@g,e,../src/narry/concepts.nim).@g,e,../src/narry/concepts.nim)
+   (scope@4
+    (scope~4,~37
+     (stmts@2,6
+      (asgn@7 fenced.1
+       (false@2)))
+     (lab :returnLabel`h.20)))
+   (call@,1 copyImpl.0.Im0w0uq. dest.1@9 src.1@F)
+   (call@,2 seqFenceExit.0.sysvq0asl fenced.1@D)))
+ (proc@,k,/root/.local/nimony/lib/std/system/seqimpl.nim :=trace.1.Igeo0a61.
+  (params@H
+   (param@1 :s.8 .
+    (ptr@3 seq.0.Iotb7mc.@7))
+   (param@G :env.1 .
+    (ptr@5
+     (void)))).
+  (pragmas
+   (smry
+    (param 0 0 reads)
+    (param 1 1)))
+  (stmts@2,1
+   (var@4,4 :d.0 .
+    (aptr@4,~h
+     (i@J,U,../src/narry/concepts.nim 64))
+    (dot@5
+     (deref~1 s.8)data.0 0))
+   (ite@,5
+    (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+     (eq@7 d.0@5,q,/root/.local/nimony/lib/std/system/seqimpl.nim
+      (nil@A,8,/root/.local/nimony/lib/std/system/seqimpl.nim
+       (aptr
+        (i@J,U,../src/narry/concepts.nim 64)))))
+    (stmts@2,1
+     (scope
+      (var@4 :L.0 .
+       (i@1,~k 64)
+       (dot@5
+        (deref~1 s.8)len.0 0))
+      (var@4,1 :i.2 .
+       (i@1,~l 64)0@4)
+      (lab@8,2 :´lx.1))).@A,3)))
+ (proc@X,g,/root/.local/nimony/lib/std/system/seqimpl.nim :seqFenceEnter.0.I2hxadg.
+  (params~C,~L)
+  (bool~T,~L)
+  (pragmas~3,~L
+   (inline)
+   (smry@3,L))
+  (stmts~V,~K
+   (var :result.2 .
+    (bool@F,1C,/root/.local/nimony/lib/std/system/basic_types.nim).@F,1C,/root/.local/nimony/lib/std/system/basic_types.nim)
+   (stmts@2,6
+    (asgn@7 result.2
+     (false@2)))
+   (ret@B,6 result.2)))
+ (proc@U,2H,/root/.local/nimony/lib/std/system/seqimpl.nim :len.3.I12oavy1.
+  (params~I,1U
+   (param@1 :s.9 . seq.0.Iotb7mc.@6))
+  (i~H,1U 64)
+  (pragmas~1,1U
+   (inline)
+   (smry@1,~1U
+    (param 0 0 reads)))
+  (stmts~S,1V
+   (var :result.4 .
+    (i@D,V,/root/.local/nimony/lib/std/system/basic_types.nim 64).@D,V,/root/.local/nimony/lib/std/system/basic_types.nim)
+   (asgn@7,1 result.4
+    (dot@3 s.9~1 len.0 0))
+   (ret@a,5 result.4)))
+ (proc@Q,2H,/root/.local/nimony/lib/std/system/seqimpl.nim :newSeqUninit.0.I7whkjh1`body.0.
+  (params~5,~T
+   (param@1 :size`b.1 .
+    (i@6 64)))seq.0.Iotb7mc.~A,~T
+  (pragmas@F,~T
+   (inline)
+   (smry~F,T callsUnknown
+    (param 0 0 reads)))
+  (stmts~O,~R
+   (var :result.6 . seq.0.Iotb7mc.@E,~2 .@F,~2)
+   (ite@,1
+    (eq@8 size`b.1~5 0@3)
+    (stmts@2,1
+     (asgn@7 result.6
+      (oconstr@8 seq.0.Iotb7mc.@I,U,../src/narry/concepts.nim
+       (kv@4 len.0~3 size`b.1@2)
+       (kv@G data.0~4
+        (nil~P,~1k
+         (aptr
+          (i@J,U,../src/narry/concepts.nim 64)))))))
+    (stmts
+     (stmts@2,3
+      (var@4 :memSize.0 .
+       (i@1,~1n 64).@1,~1n)
+      (scope@4
+       (scope~6,~s
+        (stmts@2,1
+         (stmts@E
+          (var :`constRefTemp`h.23 .
+           (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64).@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim)
+          (keepovf
+           (mul
+            (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)size`b.1@I,r
+            (sizeof@8
+             (i@J,U,../src/narry/concepts.nim 64)))`constRefTemp`h.23))
+         (asgn@7 memSize.0 `constRefTemp`h.23@7)
+         (ite@F,1
+          (ovf)
+          (stmts
+           (jmp ´ct`h.25)).)
+         (lab@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim :´cz`h.24)
+         (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+          (not
+           (lt
+            (suf@Z,35,/root/.local/nimony/lib/std/system.nim 4611686018427387903 "i64")size`b.1@a,1u,/root/.local/nimony/lib/std/system/seqimpl.nim))
+          (stmts
+           (jmp ´ce`h.26)).)
+         (lab@,1 :´ct`h.25)
+         (scope@2,4
+          (asgn@7 memSize.0
+           (suf@6 9223372036854775807 "i64")))
+         (lab@,1 :´ce`h.26))
+        (lab :returnLabel`h.27)))
+      (var@z,1 :`x.1 .
+       (ptr@F,3N,/root/.local/nimony/lib/std/system/memory.nim
+        (void))
+       (call alloc.1.sysvq0asl memSize.0@6))
+      (asgn@7,1 result.6
+       (oconstr@8 seq.0.Iotb7mc.@I,U,../src/narry/concepts.nim
+        (kv@4 len.0~3 size`b.1@2)
+        (kv@G data.0~4
+         (cast@2
+          (aptr@5
+           (i@J,U,../src/narry/concepts.nim 64))`x.1@S))))
+      (ite@,2
+       (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+        (eq@7
+         (dot@D,1w,/root/.local/nimony/lib/std/system/seqimpl.nim result.6~6 data.0 0)
+         (nil@A,8,/root/.local/nimony/lib/std/system/seqimpl.nim
+          (aptr
+           (i@J,U,../src/narry/concepts.nim 64)))))
+       (stmts@2,1
+        (var :`x.2 . string.0.sysvq0asl
+         (oconstr@8 string.0.sysvq0asl
+          (kv bytes.0 8439857260806892798u)
+          (kv more.0
+           (addr strlit.0.I17883998204239970631.)))))
+       (stmts
+        (stmts@2,3
+         (asgn@B
+          (dot~5 result.6~6 len.0 0)0@2)
+         (stmts@2,2
+          (call oomHandler.0.sysvq0asl memSize.0@B))))))))
+   (ret@H,B result.6)))
+ (proc@Q,2H,/root/.local/nimony/lib/std/system/seqimpl.nim :newSeqUninit.0.I7whkjh1.
+  (params~5,~T
+   (param@1 :size.1 .
+    (i@6 64)))seq.0.Iotb7mc.~A,~T
+  (pragmas@F,~T
+   (inline)
+   (smry~F,T callsUnknown
+    (param 0 0 reads)))
+  (stmts
+   (ite@2,1k,/root/.local/nimony/lib/std/system/comparisons.nim
+    (not
+     (le@2,1 0@10,1o,/root/.local/nimony/lib/std/system/seqimpl.nim size.1@s,1o,/root/.local/nimony/lib/std/system/seqimpl.nim))
+    (stmts
+     (call panic.0.sysvq0asl
+      (oconstr string.0.sysvq0asl
+       (kv bytes.0 3328006671610032126u)
+       (kv more.0
+        (addr strlit.0.I18379272799612419387.))))).)
+   (var :result`wres.0 . seq.0.Iotb7mc.~A,~T .~A,~T)
+   (scope
+    (scope~O,~R
+     (ite@,1
+      (eq@8 size.1@G,Q 0@3)
+      (stmts@2,1
+       (asgn@7 result`wres.0
+        (oconstr@8 seq.0.Iotb7mc.@I,U,../src/narry/concepts.nim
+         (kv@4 len.0~3 size.1@3,P)
+         (kv@G data.0~4
+          (nil~P,~1k
+           (aptr
+            (i@J,U,../src/narry/concepts.nim 64)))))))
+      (stmts
+       (stmts@2,3
+        (var@4 :memSize`h.30 .
+         (i@1,~1n 64).@1,~1n)
+        (scope@4
+         (scope~6,~s
+          (stmts@2,1
+           (stmts@E
+            (var :`constRefTemp`h.36 .
+             (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64).@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim)
+            (keepovf
+             (mul
+              (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)size.1@8,1E
+              (sizeof@8
+               (i@J,U,../src/narry/concepts.nim 64)))`constRefTemp`h.36))
+           (asgn@7 memSize`h.30 `constRefTemp`h.36@7)
+           (ite@F,1
+            (ovf)
+            (stmts
+             (jmp ´ct`h.38)).)
+           (lab@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim :´cz`h.37)
+           (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+            (not
+             (lt
+              (suf@Z,35,/root/.local/nimony/lib/std/system.nim 4611686018427387903 "i64")size.1@Q,2H,/root/.local/nimony/lib/std/system/seqimpl.nim))
+            (stmts
+             (jmp ´ce`h.39)).)
+           (lab@,1 :´ct`h.38)
+           (scope@2,4
+            (asgn@7 memSize`h.30
+             (suf@6 9223372036854775807 "i64")))
+           (lab@,1 :´ce`h.39))
+          (lab :returnLabel`h.40)))
+        (var@z,1 :`x`h.31 .
+         (ptr@F,3N,/root/.local/nimony/lib/std/system/memory.nim
+          (void))
+         (call alloc.1.sysvq0asl memSize`h.30@6))
+        (asgn@7,1 result`wres.0
+         (oconstr@8 seq.0.Iotb7mc.@I,U,../src/narry/concepts.nim
+          (kv@4 len.0~3 size.1@3,M)
+          (kv@G data.0~4
+           (cast@2
+            (aptr@5
+             (i@J,U,../src/narry/concepts.nim 64))`x`h.31@S))))
+        (ite@,2
+         (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+          (eq@7
+           (dot@D,1w,/root/.local/nimony/lib/std/system/seqimpl.nim result`wres.0~6 data.0 0)
+           (nil@A,8,/root/.local/nimony/lib/std/system/seqimpl.nim
+            (aptr
+             (i@J,U,../src/narry/concepts.nim 64)))))
+         (stmts@2,1
+          (var :`x`h.32 . string.0.sysvq0asl
+           (oconstr@8 string.0.sysvq0asl
+            (kv bytes.0 8439857260806892798u)
+            (kv more.0
+             (addr strlit.0.I17883998204239970631.)))))
+         (stmts
+          (stmts@2,3
+           (asgn@B
+            (dot~5 result`wres.0~6 len.0 0)0@2)
+           (stmts@2,2
+            (call oomHandler.0.sysvq0asl memSize`h.30@B))))))))
+     (lab :returnLabel`h.33)))
+   (ret result`wres.0)))
+ (proc@A,3U,/root/.local/nimony/lib/std/system/seqimpl.nim :copyImpl.0.Im0w0uq.
+  (params@6,~W
+   (param@1 :dest.3 .
+    (ptr@6 seq.0.Iotb7mc.@7))
+   (param@J :src.3 . seq.0.Iotb7mc.@8)).~A,~W
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads)))
+  (stmts~8,~V
+   (ite@D
+    (not
+     (eq
+      (dot~6
+       (deref~4 dest.3)data.0 0)
+      (dot@6 src.3~3 data.0 0)))
+    (stmts
+     (jmp ´ce.2)).)
+   (lab@c :´cz.3)
+   (ite@c
+    (not
+     (eq
+      (dot~5
+       (deref~4 dest.3)len.0 0)
+      (dot@6 src.3~3 len.0 0)))
+    (stmts
+     (jmp ´ce.2)).)
+   (lab :´ct.1)
+   (scope@o
+    (ret .))
+   (lab :´ce.2)
+   (ite@,1
+    (lt@B
+     (dot~5 src.3~3 len.0 0)
+     (dot@6
+      (deref~4 dest.3)len.0 0))
+    (stmts@2,1
+     (var@4 :i.3 .
+      (i@1,~2u 64)
+      (dot@7 src.3~3 len.0 0))
+     (lab@8,1 :´lx.4))
+    (stmts
+     (var@A,5 :`x.3 .
+      (i@1,~2v 64)
+      (call capInBytes.0.Ilkynur1.
+       (deref~5 dest.3)))
+     (ite
+      (lt@L,5 `x.3~B
+       (mul@A
+        (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (dot~5 src.3~3 len.0 0)
+        (sizeof@8
+         (i@J,U,../src/narry/concepts.nim 64))))
+      (stmts@2,6
+       (var@I :`x.4 .
+        (i~9,~2w 64)
+        (call capInBytes.0.Ilkynur1.
+         (deref~5 dest.3)))
+       (var@4 :oldCap.0 .
+        (i@1,~2z 64)
+        (div@P
+         (i@I,17,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`x.4~B
+         (sizeof@A
+          (i@J,U,../src/narry/concepts.nim 64))))
+       (var@4,1 :newCap.0 .
+        (i@1,~30 64)
+        (call@9 recalcCap.0.sysvq0asl oldCap.0@A
+         (sub@Q
+          (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (dot~5 src.3~3 len.0 0)oldCap.0@2)))
+       (var@4,2 :memSize.1 .
+        (i@1,~31 64)
+        (call@A memSizeInBytes.0.Iqj0wsf. newCap.0@I))
+       (var@a,3 :`x.5 .
+        (ptr@R,3Z,/root/.local/nimony/lib/std/system/memory.nim
+         (void))
+        (call realloc.1.sysvq0asl
+         (conv@C
+          (ptr@J,3Z,/root/.local/nimony/lib/std/system/memory.nim
+           (void))
+          (conv
+           (ptr@J,3f,/root/.local/nimony/lib/std/system/memory.nim
+            (void))
+           (dot
+            (deref~4 dest.3)data.0 0)))memSize.1@J))
+       (var@4,3 :p.0 .
+        (aptr@2,~31
+         (i@J,U,../src/narry/concepts.nim 64))
+        (cast@4
+         (aptr@5
+          (i@J,U,../src/narry/concepts.nim 64))`x.5@S))
+       (ite@,4
+        (eq@5 p.0~2
+         (nil@1,~32
+          (aptr
+           (i@J,U,../src/narry/concepts.nim 64))))
+        (stmts@2,4
+         (stmts@2,1
+          (call oomHandler.0.sysvq0asl memSize.1@B))
+         (ret@,2 .)).@2,6)
+       (asgn@A,B
+        (dot~6
+         (deref~4 dest.3)data.0 0)p.0@2)).@E,H)))
+   (var@4,J :oldLen.0 .
+    (i@3,~3B 64)
+    (dot@D
+     (deref~4 dest.3)len.0 0))
+   (asgn@9,K
+    (dot~5
+     (deref~4 dest.3)len.0 0)
+    (dot@5 src.3~3 len.0 0))
+   (var@4,L :i.4 .
+    (i@3,~3D 64)0@4)
+   (var@A,M :`x.6 .
+    (i@F,23,/root/.local/nimony/lib/std/system/comparisons.nim 64)
+    (call min.3.sysvq0asl oldLen.0@4
+     (dot@G
+      (deref~4 dest.3)len.0 0)))
+   (ite@,M
+    (lt@8 i.4~2 `x.6@2)
+    (stmts
+     (loop
+      (stmts
+       (stmts@2,1
+        (stmts@O
+         (asgn@7
+          (pat@5
+           (dot
+            (deref~4 dest.3)data.0 0)i.4@6)
+          (pat@I
+           (dot src.3~3 data.0 0)i.4@6)))
+        (asgn@,1 i.4@4
+         (add
+          (i@Q,53,/root/.local/nimony/lib/std/system/alloc.nim 64)i.4@4 1)))
+       (asgn@A `x.6
+        (call min.3.sysvq0asl oldLen.0@4
+         (dot@G
+          (deref~4 dest.3)len.0 0)))
+       (continue
+        (lt@8 i.4~2 `x.6@2))))).@A)
+   (lab@,M :´lx.6)
+   (ite@8,P
+    (lt i.4~2
+     (dot@6
+      (deref~4 dest.3)len.0 0))
+    (stmts
+     (loop
+      (stmts
+       (stmts~6,1
+        (stmts@O
+         (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+          (asgn@7
+           (pat~6
+            (dot@W,3P,/root/.local/nimony/lib/std/system/seqimpl.nim
+             (deref~4 dest.3)data.0 0)i.4@c,3P,/root/.local/nimony/lib/std/system/seqimpl.nim)
+           (pat@r,3P,/root/.local/nimony/lib/std/system/seqimpl.nim
+            (dot src.3~3 data.0 0)i.4@6))))
+        (asgn@,1 i.4@4
+         (add
+          (i@Q,53,/root/.local/nimony/lib/std/system/alloc.nim 64)i.4@4 1)))
+       (continue
+        (lt i.4~2
+         (dot@6
+          (deref~4 dest.3)len.0 0)))))).@6)
+   (lab@8,P :´lx.8)))
+ (proc@Z,1u,/root/.local/nimony/lib/std/system/seqimpl.nim :memSizeInBytes.0.Iqj0wsf.
+  (params~D,~t
+   (param@1 :size.3 .
+    (i@6 64)))
+  (i~M,~t 64)
+  (pragmas@4,~t
+   (inline)
+   (smry~4,t
+    (param 0 0 reads)))
+  (stmts~X,~s
+   (var :result.7 .
+    (i@D,V,/root/.local/nimony/lib/std/system/basic_types.nim 64).@D,V,/root/.local/nimony/lib/std/system/basic_types.nim)
+   (stmts@2,1
+    (stmts@E
+     (var :`constRefTemp.0 .
+      (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64).@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim)
+     (keepovf
+      (mul
+       (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)size.3~5
+       (sizeof@8
+        (i@J,U,../src/narry/concepts.nim 64)))`constRefTemp.0))
+    (asgn@7 result.7 `constRefTemp.0@7)
+    (ite@F,1
+     (ovf)
+     (stmts
+      (jmp ´ct.1)).)
+    (lab@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim :´cz.3)
+    (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+     (not
+      (lt
+       (suf@Z,35,/root/.local/nimony/lib/std/system.nim 4611686018427387903 "i64")size.3@P,14,/root/.local/nimony/lib/std/system/seqimpl.nim))
+     (stmts
+      (jmp ´ce.2)).)
+    (lab@,1 :´ct.1)
+    (scope@2,4
+     (asgn@7 result.7
+      (suf@6 9223372036854775807 "i64")))
+    (lab@,1 :´ce.2))
+   (ret@H,5 result.7)))
+ (proc@B,35,/root/.local/nimony/lib/std/system/seqimpl.nim :capInBytes.0.Ilkynur1.
+  (params@7,~2v
+   (param@1 :s.11 . seq.0.Iotb7mc.@6))
+  (i@2,~2v 64)
+  (pragmas@O,~2v
+   (inline)
+   (smry~O,2v callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts~9,~2u
+   (var@7 :result.8 .
+    (i@D,V,/root/.local/nimony/lib/std/system/basic_types.nim 64).@D,V,/root/.local/nimony/lib/std/system/basic_types.nim)
+   (var@9 :`x.7 .
+    (i@G,3k,/root/.local/nimony/lib/std/system/memory.nim 64).@G,3k,/root/.local/nimony/lib/std/system/memory.nim)
+   (ite@9
+    (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+     (eq@7
+      (dot@F,B,/root/.local/nimony/lib/std/system/seqimpl.nim s.11~1 data.0 0)
+      (nil@A,8,/root/.local/nimony/lib/std/system/seqimpl.nim
+       (aptr
+        (i@J,U,../src/narry/concepts.nim 64)))))
+    (stmts@3
+     (scope
+      (var@F :`x.8 .
+       (i@G,3k,/root/.local/nimony/lib/std/system/memory.nim 64)
+       (call allocatedSize.0.sysvq0asl
+        (conv@F
+         (ptr@P,3k,/root/.local/nimony/lib/std/system/memory.nim
+          (void))
+         (conv
+          (ptr@J,3f,/root/.local/nimony/lib/std/system/memory.nim
+           (void))
+          (dot s.11~1 data.0 0)))))
+      (asgn@F `x.7 `x.8)))
+    (stmts
+     (scope
+      (stmts@e
+       (asgn@6 `x.7 0)))))
+   (asgn@7 result.8 `x.7@2)
+   (ret@t result.8))))(.index@,1,../src/narry/concepts.nim
+ (h strlit.0.I17883998204239970631. 1580)
+ (h strlit.0.I18379272799612419387. 247)
+ (h Capability.0. 329)
+ (x@G,J capElementwise.0. 51)
+ (x@G,J capIndexed.0. 35)
+ (x@G,J capViews.0. 31)
+ (x@G,J capShaped.0. 29)
+ (x@G,J capReduced.0. 30)
+ (x@G,J capArranged.0. 31)
+ (x@G,J capMultiplied.0. 32)
+ (x@G,J capMasked.0. 35)
+ (x@G,J capReused.0. 30)
+ (h seq.0.Iotb7mc. 32)
+ (h openArray.0.Ij9i6zj. 207)
+ (x =destroy.1.Iez2nr5. 213)
+ (x =wasMoved.1.Ia0kll01. 1156)
+ (x =dup.1.Is27omc. 401)
+ (x =copy.1.Iw71th7. 3769)
+ (x =trace.1.Igeo0a61. 602)
+ (x seqFenceEnter.0.I2hxadg. 832)
+ (x len.3.I12oavy1. 392)
+ (x newSeqUninit.0.I7whkjh1`body.0. 440)
+ (x newSeqUninit.0.I7whkjh1. 2929)
+ (x copyImpl.0.Im0w0uq. 3553)
+ (x memSizeInBytes.0.Iqj0wsf. 4449)
+ (x capInBytes.0.Ilkynur1. 1321))

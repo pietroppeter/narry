@@ -35,7 +35,7 @@ jobs:
         with: { name: pages, path: pages }
       - run: |
           if [ ${{ matrix.browser }} = safari ]; then sudo safaridriver --enable; fi
-          visit() { node docs/devlog/data/a_gpu_in_a_page/visit.mjs ${{ matrix.browser }} "$@" 2>&1 | cut -c1-700; }
+          visit() { node tools/page/visit.mjs ${{ matrix.browser }} "$@" 2>&1 | cut -c1-700; }
           sw_vers
           echo "===== app"; visit pages/app.js press 120
           for line in "once 1000 2000" "later 1000 2000" "once 1000000 1000" "later 1000000 1000"; do visit pages/loop.js "$line" 120; done

@@ -1,0 +1,1117 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,test_operators.nim
+ (comment)
+ (import@,5
+  (infix@A / std~3 assertions@1))
+ (import@,6 narry@7)
+ (import@,7
+  (infix@C / narry~5 defaults@1))
+ (include@,9
+  (infix@K /
+   (infix~7 / narry~5 compat@1)canfail@1))
+ (proc@,B sameInts@5 . . .
+  (params@D
+   (param@1 a . .
+    (at@9 seq~3 int@1).)
+   (param@4 b . .
+    (at@6 seq~3 int@1).))bool@I . .
+  (stmts@2,1
+   (asgn@7 result~7
+    (infix@8 ==
+     (dot~5 a~1 len@1)
+     (dot@4 b~1 len@1)))
+   (if@,1
+    (elif@3 result
+     (stmts~1,1
+      (var@4 k . . . 0@4)
+      (while@,1
+       (infix@8 < k~2
+        (dot@3 a~1 len@1))
+       (stmts@2,1
+        (if
+         (elif@3
+          (infix@5 !=
+           (at~4 a~1 k@1)
+           (at@4 b~1 k@1))
+          (stmts@E
+           (asgn@7 result~7 false@2))))
+        (asgn@2,1 k~2
+         (infix@4 \2B k~2 1@2)))))))))
+ (proc@,J main@5 . . .
+  (params@9).
+  (pragmas@C canFail@2).
+  (stmts@2,1
+   (for@4 Backend@B
+    (unpackflat
+     (let backend . . ..))
+    (stmts~2,1
+     (if
+      (elif@3
+       (prefix not
+        (call@8 held~4 dtInt8@1 backend@9))
+       (stmts@R
+        (continue .))))
+     (let@4,1 small . . .
+      (call@F asarray~7
+       (prefix@1 \40
+        (bracket@1 1@1 2@4 3@7))dtInt8@D backend@L))
+     (let@4,2 floats . . .
+      (call@G asarray~7
+       (prefix@1 \40
+        (bracket@1 0.5@1 1.5@6))dtFloat32@E backend@P))
+     (let@4,3 bools . . .
+      (call@F asarray~7
+       (prefix@1 \40
+        (bracket@1 true@1 false@7))backend@H))
+     (cmd@,6 assert
+      (infix@13 and
+       (infix~V and
+        (infix~A ==
+         (call~C dtype~5
+          (infix@7 \2B small~6 1@2))dtInt8@3)
+        (infix@L ==
+         (call~C dtype~5
+          (infix@3 \2B 1~2 small@2))dtInt8@3))
+       (infix@N ==
+        (call~C backend~7
+         (infix@7 \2B small~6 1@2))backend@3)))
+     (cmd@,7 assert
+      (infix@d and
+       (infix~D ==
+        (call~E dtype~5
+         (infix@7 \2B small~6 0.5@2))dtFloat64@3)
+       (infix@N ==
+        (call~E dtype~5
+         (infix@5 * 0.5~4 small@2))dtFloat64@3)))
+     (cmd@,8 assert
+      (infix@1D and
+       (infix~b and
+        (infix~D ==
+         (call~D dtype~5
+          (infix@8 \2B floats~7 1@2))dtFloat32@3)
+        (infix@O ==
+         (call~F dtype~5
+          (infix@8 * floats~7 0.5@2))dtFloat32@3))
+       (infix@O ==
+        (call~F dtype~5
+         (infix@5 / 2.0~4 floats@2))dtFloat32@3)))
+     (cmd@,9 assert
+      (infix@Z and
+       (infix~B ==
+        (call~C dtype~5
+         (infix@7 \2B bools~6 1@2))dtInt64@3)
+       (infix@N ==
+        (call~E dtype~5
+         (infix@7 \2B bools~6 0.5@2))dtFloat64@3)))
+     (cmd@,A assert
+      (infix@Q and
+       (call~E fails~5
+        (infix@7 \2B small~6 300@2))
+       (call@9 fails~5
+        (infix@5 * 300~4 small@2))))
+     (cmd@,B assert
+      (call@C fails~5
+       (infix@X \2D
+        (call~P asarray~7
+         (prefix@1 \40
+          (bracket@1 1@1))dtUint8@7 backend@G)
+        (par@2 -1@1))))
+     (cmd@,C assert
+      (infix@b and
+       (infix~D ==
+        (call~C dtype~5
+         (infix@7 / small~6 2@2))dtFloat64@3)
+       (infix@P ==
+        (call~G dtype~5
+         (infix@7 / small~6 small@2))dtFloat64@3)))
+     (cmd@,D assert
+      (infix@f and
+       (infix~8 ==
+        (call~J toFloat~7
+         (at@E
+          (par~D
+           (infix@7 / small~6 300@2))2@1))0.01@3)
+       (infix@P ==
+        (call~G dtype~5
+         (infix@7 / bools~6 bools@2))dtFloat64@3)))
+     (cmd@,E assert
+      (infix@e and
+       (call~P sameInts~8
+        (call@6 shape~5
+         (infix@7 \2B small~6 1@2))
+        (prefix@J \40
+         (bracket@1 3@1)))
+       (call@C sameInts~8
+        (call@6 shape~5
+         (infix@P *
+          (call~H reshape~7 small@1
+           (prefix@8 \40
+            (bracket@1 3@1 1@4)))small@2))
+        (prefix@f \40
+         (bracket@1 3@1 3@4)))))
+     (cmd@,H assert
+      (infix@18 and
+       (infix~Z and
+        (infix~A ==
+         (call~D dtype~5
+          (infix@7 == small~6 2@3))dtBool@3)
+        (infix@P ==
+         (call~G dtype~5
+          (infix@7 < small~6 small@2))dtBool@3))
+       (infix@O ==
+        (call~F dtype~5
+         (infix@5 >= 1.5~4 small@3))dtBool@3)))
+     (cmd@,I assert
+      (call@F sameInts~8
+       (call@7 toInts~6
+        (call@7 astype~6
+         (infix@7 < small~6 300@2)dtInt64@E))
+       (prefix@d \40
+        (bracket@1 1@1 1@4 1@7))))
+     (cmd@,J assert
+      (call@F sameInts~8
+       (call@7 toInts~6
+        (call@7 astype~6
+         (infix@7 != small~6 2@3)dtInt64@D))
+       (prefix@c \40
+        (bracket@1 1@1 0@4 1@7))))
+     (cmd@,K assert
+      (call@F sameInts~8
+       (call@7 toInts~6
+        (call@7 astype~6
+         (infix@B and
+          (infix~4 > small~6 1@2)
+          (infix@A < small~6 3@2))dtInt64@Q))
+       (prefix@p \40
+        (bracket@1 0@1 1@4 0@7))))
+     (cmd@,L assert
+      (call@F sameInts~8
+       (call@7 toInts~6
+        (call@7 astype~6
+         (infix@H or
+          (prefix~G not
+           (par@4
+            (infix@7 > small~6 1@2)))
+          (infix@9 == small~6 3@3))dtInt64@W))
+       (prefix@v \40
+        (bracket@1 1@1 0@4 1@7))))
+     (cmd@,M assert
+      (call@F sameInts~8
+       (call@7 toInts~6
+        (call@7 astype~6
+         (infix@7 xor bools~6 bools@4)dtInt64@I))
+       (prefix@h \40
+        (bracket@1 0@1 0@4))))
+     (cmd@,O assert
+      (infix@e and
+       (infix~A ==
+        (call~I dtype~5
+         (infix@7 and small~6 small@4))dtInt8@3)
+       (infix@R ==
+        (call~I dtype~5
+         (infix@7 and bools~6 bools@4))dtBool@3)))
+     (cmd@,P assert
+      (infix@1N and
+       (infix~N and
+        (infix~R and
+         (call~N fails~5
+          (infix@7 and small~6
+           (infix@A == small~6 1@3)))
+         (call@9 fails~5
+          (infix@3 or 1~2
+           (infix@9 == small~6 1@3))))
+        (call@9 fails~5
+         (infix@7 xor bools~6 1@4)))
+       (call@9 fails~5
+        (infix@8 and floats~7 floats@4))))
+     (cmd@,Q assert
+      (infix@Z and
+       (call~M toBool~6
+        (call@4 all~3
+         (infix@7 == small~6 small@3)))
+       (prefix@4 not
+        (call@A toBool~6
+         (call@4 any~3
+          (infix@7 > small~6 3@2))))))
+     (cmd@,T assert
+      (call@F sameInts~8
+       (call@7 toInts~6
+        (infix@c //
+         (call~U asarray~7
+          (prefix@1 \40
+           (bracket@1 7@1 -7@4))
+          (vv@J backend~8 backend@2))2@3))
+       (prefix@q \40
+        (bracket@1 3@1 -4@4))))
+     (cmd@,U assert
+      (call@F sameInts~8
+       (call@7 toInts~6
+        (infix@c %
+         (call~U asarray~7
+          (prefix@1 \40
+           (bracket@1 7@1 -7@4))
+          (vv@J backend~8 backend@2))3@2))
+       (prefix@p \40
+        (bracket@1 1@1 2@4))))
+     (let@4,X m . . .
+      (call@B asarray~7
+       (prefix@1 \40
+        (bracket@1
+         (prefix@1 \40
+          (bracket@1 1@1 2@4))
+         (prefix@A \40
+          (bracket@1 3@1 4@4))))
+       (vv@U backend~8 backend@2)))
+     (cmd@,Y assert
+      (call@F sameInts~8
+       (call@7 toInts~6
+        (infix@3 ∙ m~2 m@4))
+       (prefix@I \40
+        (bracket@1 7@1 10@4 15@8 22@C))))
+     (cmd@,Z assert
+      (call@F sameInts~8
+       (call@7 toInts~6
+        (infix@9 \2B
+         (infix~6 ∙ m~2 m@4)1@2))
+       (prefix@M \40
+        (bracket@1 8@1 11@4 16@8 23@C))))
+     (cmd@,a assert
+      (call@F sameInts~8
+       (call@7 toInts~6
+        (infix@3 ∙ m~2
+         (par@4
+          (infix@3 \2B m~2 1@2))))
+       (prefix@O \40
+        (bracket@1 10@1 13@5 22@9 29@D))))
+     (cmd@,b assert
+      (call@F sameInts~8
+       (call@7 toInts~6
+        (infix@9 ∙
+         (infix~6 ∙ m~2 m@4)m@4))
+       (prefix@O \40
+        (bracket@1 37@1 54@5 81@9 118@D))))
+     (cmd@,d assert
+      (infix@t and
+       (call~e sameInts~8
+        (call@7 toInts~6
+         (infix@3 \2B 1~2
+          (infix@4 ∙ m~2 m@4)))
+        (prefix@M \40
+         (bracket@1 8@1 11@4 16@8 23@C)))
+       (call@C sameInts~8
+        (call@7 toInts~6
+         (infix@9 \2B
+          (infix~6 ∙ m~2 m@4)
+          (infix@4 ∙ m~2 m@4)))
+        (prefix@S \40
+         (bracket@1 14@1 20@5 30@9 44@D)))))
+     (cmd@,e assert
+      (call@F sameInts~8
+       (call@7 toInts~6
+        (call@7 astype~6
+         (infix@9 ==
+          (infix~6 ∙ m~2 m@4)
+          (infix@5 ∙ m~2 m@4))dtInt64@L))
+       (prefix@k \40
+        (bracket@1 1@1 1@4 1@7 1@A))))
+     (cmd@,f assert
+      (infix@u and
+       (call~f sameInts~8
+        (call@7 toInts~6
+         (infix@4 ∙
+          (prefix~3 \2D m@1)m@4))
+        (prefix@J \40
+         (bracket@1 -7@1 -10@5 -15@A -22@F)))
+       (call@C sameInts~8
+        (call@7 toInts~6
+         (infix@7 ∙
+          (infix~4 * 2~2 m@2)m@4))
+        (prefix@M \40
+         (bracket@1 14@1 20@5 30@9 44@D)))))
+     (cmd@,g assert
+      (call@F sameInts~8
+       (call@7 toInts~6
+        (call@9
+         (dot~7 m~1 matmul@1)m@1))
+       (prefix@M \40
+        (bracket@1 7@1 10@4 15@8 22@C))))
+     (cmd@,h assert
+      (infix@s and
+       (call~d sameInts~8
+        (call@7 toInts~6
+         (infix@5 ∙
+          (dot~3 m~1 T@1)m@4))
+        (prefix@K \40
+         (bracket@1 10@1 14@5 14@9 20@D)))
+       (call@C sameInts~8
+        (call@7 toInts~6
+         (dot@4
+          (dot~2 m~1 T@1)T@1))
+        (prefix@G \40
+         (bracket@1 1@1 2@4 3@7 4@A)))))
+     (cmd@,i assert
+      (infix@12 and
+       (infix~J and
+        (call~U sameInts~8
+         (call@7 toInts~6
+          (dot@2 m~1 mT@1))
+         (prefix@F \40
+          (bracket@1 1@1 3@4 2@7 4@A)))
+        (call@9 fails~5
+         (dot@6 small~5 T@1)))
+       (infix@P ==
+        (call~9 sharesMemory~C
+         (dot@2 m~1 T@1)m@6)
+        (call@6 has~3 backend@1 capViews@A))))
+     (cmd@,k assert
+      (infix@s and
+       (call~d sameInts~8
+        (call@7 toInts~6
+         (call@8 maximum~7 m@1 3@4))
+        (prefix@O \40
+         (bracket@1 3@1 3@4 3@7 4@A)))
+       (call@C sameInts~8
+        (call@7 toInts~6
+         (call@8 minimum~7 2@1 m@4))
+        (prefix@O \40
+         (bracket@1 1@1 2@4 2@7 2@A)))))
+     (cmd@,l assert
+      (infix@g and
+       (infix~A ==
+        (call~K dtype~5
+         (call@8 maximum~7 small@1 2@8))dtInt8@3)
+       (infix@V ==
+        (call~M dtype~5
+         (call@8 maximum~7 small@1 0.5@8))dtFloat64@3)))
+     (cmd@,m assert
+      (call@C fails~5
+       (call@8 maximum~7 small@1 300@8)))
+     (cmd@,n assert
+      (infix@z and
+       (call~k sameInts~8
+        (call@6 shape~5
+         (call@8 asarray~7 0.5@1
+          (vv@E backend~8 backend@2)))
+        (prefix@f \40
+         (bracket@1)))
+       (infix@f ==
+        (call~W dtype~5
+         (call@8 asarray~7 3@1
+          (vv@C backend~8 backend@2)))dtInt64@3)))
+     (cmd@,o assert
+      (infix@c and
+       (call~P toBool~6
+        (call@8 asarray~7 true@1 backend@7))
+       (infix@k ==
+        (call~Z toFloat~7
+         (call@8 asarray~7 0.5@1 dtFloat32@6 backend@H))0.5@3)))
+     (cmd@,p assert
+      (call@F sameInts~8
+       (call@7 toInts~6
+        (infix@H \2D
+         (par~G
+          (infix@9 ∙
+           (infix~6 ∙ m~2 m@4)m@4))1@2))
+       (prefix@U \40
+        (bracket@1 36@1 53@5 80@9 117@D))))
+     (let@4,s a . . .
+      (call@B reshape~7
+       (call@7 arange~6 24@1
+        (vv@D backend~8 backend@2))
+       (prefix@W \40
+        (bracket@1 2@1 3@4 4@7))))
+     (cmd@,t assert
+      (infix@15 and
+       (infix~Z and
+        (infix~B ==
+         (call~7 backend~7
+          (at@2 a~1 1@1))backend@3)
+        (call@C sameInts~8
+         (call@6 shape~5
+          (at@2 a~1 1@1))
+         (prefix@E \40
+          (bracket@1 3@1 4@4))))
+       (call@C sameInts~8
+        (call@6 shape~5
+         (at@2 a~1 1@1 2@4))
+        (prefix@H \40
+         (bracket@1 4@1)))))
+     (cmd@,u assert
+      (infix@16 and
+       (infix~S and
+        (call~P sameInts~8
+         (call@6 shape~5
+          (at@2 a~1 1@1 2@4 3@7))
+         (prefix@K \40
+          (bracket@1)))
+        (infix@M ==
+         (call~D toInt~5
+          (at@2 a~1 1@1 2@4 3@7))23@3))
+       (infix@R ==
+        (call~G toFloat~7
+         (at@2 a~1
+          (prefix@1 ^ 1@1)
+          (prefix@5 ^ 1@1)
+          (prefix@9 ^ 1@1)))23.0@3)))
+     (cmd@,v assert
+      (infix@n and
+       (call~Y sameInts~8
+        (call@6 shape~5
+         (at@2 a~1 _@1
+          (infix@6 \2E\2E 0~2 1@3)))
+        (prefix@M \40
+         (bracket@1 2@1 2@4 4@7)))
+       (call@C sameInts~8
+        (call@6 shape~5
+         (at@2 a~1 _@1 _@4
+          (infix@9 \2E\2E 1~2
+           (infix@6 |
+            (prefix~3 ^ 1@1)2@2))))
+        (prefix@U \40
+         (bracket@1 2@1 3@4 2@7)))))
+     (cmd@,w assert
+      (call@F sameInts~8
+       (call@7 toInts~6
+        (at@2 a~1 0@1
+         (infix@6 \2E\2E 0~2 1@3)
+         (infix@E \2E\2E 1~2 2@3)))
+       (prefix@V \40
+        (bracket@1 1@1 2@4 5@7 6@A))))
+     (cmd@,x assert
+      (call@F sameInts~8
+       (call@7 toInts~6
+        (at@2 a~1 0@1
+         (infix@6 \2E\2E< 0~2 2@4)
+         (infix@F \2E\2E< 1~2 3@4)))
+       (prefix@X \40
+        (bracket@1 1@1 2@4 5@7 6@A))))
+     (cmd@,y assert
+      (infix@m and
+       (call~X sameInts~8
+        (call@7 toInts~6
+         (at@2 a~1 0@1 _@4 0@7))
+        (prefix@L \40
+         (bracket@1 0@1 4@4 8@7)))
+       (call@C sameInts~8
+        (call@7 toInts~6
+         (at@2 a~1 0@1
+          (infix@6 \2E\2E 0~2
+           (prefix@3 ^ 1@1))0@D))
+        (prefix@R \40
+         (bracket@1 0@1 4@4 8@7)))))
+     (cmd@,z assert
+      (call@F sameInts~8
+       (call@7 toInts~6
+        (at@2 a~1
+         (prefix@1 ^ 1@1)
+         (prefix@5 ^ 1@1)
+         (infix@C \2E\2E
+          (prefix~3 ^ 1@1)
+          (infix@5 | 0~2 -1@2))))
+       (prefix@Y \40
+        (bracket@1 23@1 22@5 21@9 20@D))))
+     (cmd@,10 assert
+      (infix@q and
+       (call~b sameInts~8
+        (call@7 toInts~6
+         (at@2 a~1 0@1 0@4
+          (infix@9 \2E\2E< 1~2
+           (prefix@4 ^ 1@1))))
+        (prefix@S \40
+         (bracket@1 1@1 2@4)))
+       (call@C sameInts~8
+        (call@7 toInts~6
+         (at@2 a~1 0@1 0@4
+          (infix@G |
+           (par~9
+            (infix@3 \2E\2E 0~2 3@3))3@2)))
+        (prefix@W \40
+         (bracket@1 0@1 3@4)))))
+     (cmd@,11 assert
+      (infix@o and
+       (call~Z sameInts~8
+        (call@6 shape~5
+         (at@2 a~1 newaxis@1))
+        (prefix@K \40
+         (bracket@1 1@1 2@4 3@7 4@A)))
+       (call@C sameInts~8
+        (call@6 shape~5
+         (at@2 a~1 _@1 newaxis@4 0@D))
+        (prefix@Q \40
+         (bracket@1 2@1 1@4 4@7)))))
+     (cmd@,12 assert
+      (infix@k and
+       (call~V sameInts~8
+        (call@6 shape~5
+         (at@2 a~1 1@1
+          (infix@6 \2E\2E 2~2 1@3)))
+        (prefix@M \40
+         (bracket@1 0@1 4@4)))
+       (call@C sameInts~8
+        (call@6 shape~5
+         (at@2 a~1
+          (infix@3 \2E\2E< 0~2 0@4)))
+        (prefix@K \40
+         (bracket@1 0@1 3@4 4@7)))))
+     (cmd@,13 assert
+      (call@F sameInts~8
+       (call@6 shape~5
+        (at@2 a~1 0@1 0@4 0@7 newaxis@A newaxis@J newaxis@S))
+       (prefix@l \40
+        (bracket@1 1@1 1@4 1@7))))
+     (cmd@,15 assert
+      (infix@r and
+       (call~c sameInts~8
+        (call@7 toInts~6
+         (at@2 a~1 0@1 0@4
+          (infix@9 \2E\2E 1~2 _@3)))
+        (prefix@Q \40
+         (bracket@1 1@1 2@4 3@7)))
+       (call@C sameInts~8
+        (call@7 toInts~6
+         (at@2 a~1 0@1 0@4
+          (infix@9 \2E\2E _~2 1@3)))
+        (prefix@Q \40
+         (bracket@1 0@1 1@4)))))
+     (cmd@,16 assert
+      (infix@m and
+       (call~X sameInts~8
+        (call@7 toInts~6
+         (at@2 a~1 0@1 0@4
+          (infix@9 \2E\2E< _~2 1@4)))
+        (prefix@R \40
+         (bracket@1 0@1)))
+       (call@C sameInts~8
+        (call@7 toInts~6
+         (at@2 a~1 0@1 0@4
+          (infix@9 \2E\2E< _~2
+           (prefix@4 ^ 1@1))))
+        (prefix@S \40
+         (bracket@1 0@1 1@4 2@7)))))
+     (cmd@,17 assert
+      (infix@p and
+       (call~a sameInts~8
+        (call@7 toInts~6
+         (at@2 a~1 0@1 0@4
+          (infix@A \2E\2E
+           (prefix~3 ^ 2@1)_@3)))
+        (prefix@R \40
+         (bracket@1 2@1 3@4)))
+       (call@C sameInts~8
+        (call@7 toInts~6
+         (at@2 a~1 0@1 0@4
+          (infix@9 \2E\2E _~2
+           (prefix@3 ^ 3@1))))
+        (prefix@R \40
+         (bracket@1 0@1 1@4)))))
+     (cmd@,18 assert
+      (infix@u and
+       (call~f sameInts~8
+        (call@7 toInts~6
+         (at@2 a~1 0@1 0@4
+          (infix@9 \2E\2E _~2 _@3)))
+        (prefix@Q \40
+         (bracket@1 0@1 1@4 2@7 3@A)))
+       (call@C sameInts~8
+        (call@7 toInts~6
+         (at@2 a~1 0@1 0@4
+          (infix@8 \2E\2E _~1
+           (infix@3 | _~1 2@1))))
+        (prefix@Q \40
+         (bracket@1 0@1 2@4)))))
+     (cmd@,19 assert
+      (infix@s and
+       (call~d sameInts~8
+        (call@7 toInts~6
+         (at@2 a~1 0@1 0@4
+          (infix@9 \2E\2E 1~2
+           (infix@5 | _~2 2@2))))
+        (prefix@U \40
+         (bracket@1 1@1 3@4)))
+       (call@C sameInts~8
+        (call@7 toInts~6
+         (at@2 a~1 0@1 0@4
+          (infix@G |
+           (par~9
+            (infix@3 \2E\2E _~2 2@3))2@2)))
+        (prefix@W \40
+         (bracket@1 0@1 2@4)))))
+     (cmd@,1A assert
+      (infix@w and
+       (call~h sameInts~8
+        (call@7 toInts~6
+         (at@2 a~1 0@1 0@4
+          (infix@9 \2E\2E 2~2
+           (infix@5 | _~2 -1@2))))
+        (prefix@V \40
+         (bracket@1 2@1 1@4 0@7)))
+       (call@C sameInts~8
+        (call@7 toInts~6
+         (at@2 a~1 0@1 0@4
+          (infix@9 \2E\2E _~2
+           (infix@5 | 2~2 -1@2))))
+        (prefix@V \40
+         (bracket@1 3@1 2@4)))))
+     (cmd@,1B assert
+      (infix@k and
+       (call~V sameInts~8
+        (call@6 shape~5
+         (at@2 a~1
+          (infix@3 \2E\2E 2~2 _@3)))
+        (prefix@J \40
+         (bracket@1 0@1 3@4 4@7)))
+       (call@C sameInts~8
+        (call@6 shape~5
+         (at@2 a~1
+          (infix@3 \2E\2E< _~2 0@4)))
+        (prefix@K \40
+         (bracket@1 0@1 3@4 4@7)))))
+     (let@4,1C two . . . 2@6)
+     (cmd@,1D assert
+      (call@F sameInts~8
+       (call@6 shape~5
+        (at@2 a~1 _@1
+         (infix@8 \2E\2E two~4 _@3)
+         (infix@G \2E\2E< _~2 two@4)))
+       (prefix@Z \40
+        (bracket@1 2@1 1@4 2@7))))
+     (cmd@,1E assert
+      (infix@1R and
+       (infix~M and
+        (infix~M and
+         (infix~L and
+          (call~C fails~5
+           (at@2 a~1
+            (infix@3 \2E\2E 3~2 _@3)))
+          (call@9 fails~5
+           (at@2 a~1
+            (infix@3 \2E\2E _~2 2@3))))
+         (call@9 fails~5
+          (at@2 a~1
+           (infix@4 \2E\2E -1~3 _@3))))
+        (call@9 fails~5
+         (at@2 a~1
+          (infix@3 \2E\2E _~2 -2@3))))
+       (call@9 fails~5
+        (at@2 a~1
+         (infix@4 \2E\2E
+          (prefix~3 ^ 3@1)_@3)))))
+     (cmd@,1G assert
+      (infix@1A and
+       (infix~J and
+        (infix~H and
+         (infix~G and
+          (call~8 fails~5
+           (at@2 a~1 -1@1))
+          (call@9 fails~5
+           (at@2 a~1 2@1)))
+         (call@9 fails~5
+          (at@2 a~1
+           (prefix@1 ^ 3@1))))
+        (call@9 fails~5
+         (at@2 a~1 0@1 3@4)))
+       (call@9 fails~5
+        (at@2 a~1 0@1 0@4 0@7 0@A))))
+     (cmd@,1H assert
+      (infix@18 and
+       (infix~M and
+        (infix~O and
+         (call~C fails~5
+          (at@2 a~1
+           (infix@3 \2E\2E 0~2 2@3)))
+         (call@9 fails~5
+          (at@2 a~1 0@1
+           (infix@6 \2E\2E 1~2 3@3))))
+        (call@9 fails~5
+         (at@2 a~1
+          (infix@4 \2E\2E -1~3 1@3))))
+       (call@9 fails~5
+        (at@2 a~1
+         (infix@3 \2E\2E 0~2 -2@3)))))
+     (cmd@,1I assert
+      (infix@N and
+       (call~B fails~5
+        (at@2 a~1
+         (infix@3 | _~2 0@2)))
+       (call@9 fails~5
+        (call@6 index~5 a@1
+         (bracket@4
+          (call@8 stepped~7
+           (call@8 toIndex~7 1@1)2@D))))))
+     (cmd@,1J assert
+      (infix@S and
+       (call~G fails~5
+        (call@8 toFloat~7
+         (at@2 a~1 0@1)))
+       (call@9 fails~5
+        (call@6 toInt~5
+         (call@8 asarray~7
+          (prefix@1 \40
+           (bracket@1 1.5@1))
+          (vv@H backend~8 backend@2))))))))
+   (let@4,1N a . . .
+    (call@B reshape~7
+     (call@7 arange~6 12@1)
+     (prefix@D \40
+      (bracket@1 3@1 4@4))))
+   (let@4,1O column . . .
+    (at@A a~1 _@1 1@4))
+   (cmd@,1P assert
+    (infix@15 and
+     (infix~a and
+      (call~C sharesMemory~C column@1 a@9)
+      (call@C sameInts~8
+       (call@8 strides~7 column@1)
+       (prefix@I \40
+        (bracket@1 4@1))))
+     (infix@J ==
+      (call~9 offset~6 column@1)1@3)))
+   (cmd@,1Q assert
+    (infix@x and
+     (call~i sameInts~8
+      (call@8 strides~7
+       (at@2 a~1
+        (infix@3 | _~2 -1@2)
+        (infix@B \2E\2E 1~2
+         (infix@6 |
+          (prefix~3 ^ 1@1)2@2))))
+      (prefix@Y \40
+       (bracket@1 -4@1 2@5)))
+     (infix@Z ==
+      (call~P offset~6
+       (at@2 a~1
+        (infix@3 | _~2 -1@2)
+        (infix@B \2E\2E 1~2
+         (infix@6 |
+          (prefix~3 ^ 1@1)2@2))))9@3)))
+   (cmd@,1R assert
+    (infix@y and
+     (infix~S and
+      (call~D sharesMemory~C
+       (at@2 a~1 1@1 2@4)a@A)
+      (infix@M ==
+       (call~C offset~6
+        (at@2 a~1
+         (prefix@1 ^ 1@1)
+         (prefix@5 ^ 1@1)))11@3))
+     (call@G sharesMemory~C
+      (at@2 a~1 newaxis@1 0@A)a@G)))
+   (let@4,1U b . . . a@4)
+   (asgn@5,1V
+    (at~4 a~1 0@1)
+    (call@9 asarray~7
+     (prefix@1 \40
+      (bracket@1 10@1 20@5 30@9 40@D))))
+   (asgn@E,1W
+    (at~D a~1
+     (infix@3 \2E\2E 1~2 2@3)
+     (prefix@9 ^ 1@1))7@2)
+   (asgn@9,1X
+    (at~8 a~1
+     (prefix@1 ^ 1@1)0@5)true@2)
+   (asgn@A,1Y
+    (at~4 column~6 2@1)5@2)
+   (cmd@,1Z assert
+    (call@F sameInts~8
+     (call@7 toInts~6 b@1)
+     (prefix@C \40
+      (bracket@1 10@1 20@5 30@9 40@D 4@H 5@K 6@N 7@Q 1@T 5@W 10@Z 7@d))))
+   (asgn@8,1a
+    (at~7 a~1 _@1 0@4)
+    (at@3 a~1 _@1 1@4))
+   (asgn@D,1b
+    (at~C a~1 0@1
+     (infix@6 \2E\2E 1~2 3@3))
+    (at@3 a~1 0@1
+     (infix@6 \2E\2E 0~2 2@3)))
+   (cmd@,1c assert
+    (infix@n and
+     (call~Y sameInts~8
+      (call@7 toInts~6
+       (at@2 b~1 0@1))
+      (prefix@F \40
+       (bracket@1 20@1 20@5 20@9 30@D)))
+     (call@C sameInts~8
+      (call@7 toInts~6
+       (at@2 b~1 _@1 0@4))
+      (prefix@I \40
+       (bracket@1 20@1 5@5 5@8)))))
+   (cmd@,1d assert
+    (call@E refuses~7
+     (par@1
+      (asgn@6
+       (at~4 a~1 0@1)
+       (call@9 asarray~7
+        (prefix@1 \40
+         (bracket@1 1@1 2@4 3@7)))))))
+   (cmd@,1e assert
+    (call@E refuses~7
+     (par@1
+      (asgn@9
+       (at~7 a~1 0@1 0@4)2.5@2))))
+   (cmd@,1f assert
+    (call@E refuses~7
+     (par@1
+      (asgn@6
+       (at~4 a~1 0@1)
+       (call@9 asarray~7
+        (prefix@1 \40
+         (bracket@1 1.5@1 2.5@6 3.5@B 4.5@G)))))))
+   (cmd@,1g assert
+    (infix@R and
+     (call~D refuses~7
+      (par@1
+       (asgn@6
+        (at~4 a~1 5@1)1@2)))
+     (call@B refuses~7
+      (par@1
+       (asgn@7
+        (at~5 a~1 -1@1)1@2)))))
+   (let@4,1h narrow . . .
+    (call@E zeros~5 3@1 dtInt8@4))
+   (cmd@,1i assert
+    (call@E refuses~7
+     (par@1
+      (asgn@B
+       (at~4 narrow~6 0@1)300@2))))
+   (asgn@A,1j
+    (at~4 narrow~6 _@1)
+    (call@9 asarray~7
+     (prefix@1 \40
+      (bracket@1 1@1 2@4 3@7))))
+   (cmd@,1k assert
+    (infix@V and
+     (infix~A ==
+      (call~9 dtype~5 narrow@1)dtInt8@3)
+     (call@C sameInts~8
+      (call@7 toInts~6 narrow@1)
+      (prefix@H \40
+       (bracket@1 1@1 2@4 3@7)))))
+   (let@4,1m open0 . . .
+    (call@D zeros~5 5@1 dtInt64@4))
+   (asgn@E,1n
+    (at~9 open0~5
+     (infix@3 \2E\2E 3~2 _@3))1@2)
+   (asgn@F,1o
+    (at~A open0~5
+     (infix@3 \2E\2E< _~2 2@4))
+    (call@9 asarray~7
+     (prefix@1 \40
+      (bracket@1 7@1 8@4))))
+   (infix@J,1p \2D=
+    (at~E open0~5
+     (infix@3 \2E\2E _~2
+      (infix@5 | 3~2 -1@2)))1@3)
+   (cmd@,1q assert
+    (call@F sameInts~8
+     (call@7 toInts~6 open0@1)
+     (prefix@G \40
+      (bracket@1 7@1 8@4 0@7 0@A 0@D))))
+   (let@4,1t c . . .
+    (call@B asarray~7
+     (prefix@1 \40
+      (bracket@1 1@1 2@4 3@7))dtInt8@D))
+   (let@4,1u d . . . c@4)
+   (infix@2,1v \2B= c~2 1@3)
+   (infix@2,1w *= c~2
+    (call@A asarray~7
+     (prefix@1 \40
+      (bracket@1 2@1 2@4 2@7))dtInt64@D))
+   (infix@A,1x \2D=
+    (at~9 c~1
+     (infix@3 \2E\2E 1~2 2@3))1@3)
+   (cmd@,1y assert
+    (infix@d and
+     (call~O sameInts~8
+      (call@7 toInts~6 d@1)
+      (prefix@C \40
+       (bracket@1 4@1 5@4 7@7)))
+     (infix@D ==
+      (call~4 dtype~5 d@1)dtInt8@3)))
+   (infix@2,1z //= c~2 2@4)
+   (infix@2,20 %= c~2 2@3)
+   (cmd@,21 assert
+    (call@F sameInts~8
+     (call@7 toInts~6 d@1)
+     (prefix@C \40
+      (bracket@1 0@1 0@4 1@7))))
+   (cmd@,22 assert
+    (infix@P and
+     (call~B refuses~7
+      (infix@3 \2B= c~2 0.5@3))
+     (call@B refuses~7
+      (infix@3 /= c~2 2@3))))
+   (cmd@,23 assert
+    (call@E refuses~7
+     (infix@3 \2B= c~2
+      (call@A asarray~7
+       (prefix@1 \40
+        (bracket@1
+         (prefix@1 \40
+          (bracket@1 1@1 2@4 3@7))
+         (prefix@D \40
+          (bracket@1 4@1 5@4 6@7))))dtInt8@S))))
+   (cmd@,24 assert
+    (call@E refuses~7
+     (infix@3 \2B= c~2 300@3)))
+   (let@4,25 f . . .
+    (call@B asarray~7
+     (prefix@1 \40
+      (bracket@1 1.0@1 2.0@6))dtFloat32@E))
+   (infix@2,26 /= f~2 4@3)
+   (infix@2,27 \2B= f~2
+    (call@A asarray~7
+     (prefix@1 \40
+      (bracket@1 1.0@1 1.0@6))))
+   (infix@2,28 \2D= f~2
+    (call@A asarray~7
+     (prefix@1 \40
+      (bracket@1 1@1 1@4))))
+   (cmd@,29 assert
+    (infix@t and
+     (infix~Q and
+      (infix~D ==
+       (call~4 dtype~5 f@1)dtFloat32@3)
+      (infix@I ==
+       (call~7 toFloat~7
+        (at@2 f~1 0@1))0.25@3))
+     (infix@I ==
+      (call~7 toFloat~7
+       (at@2 f~1 1@1))0.5@3)))
+   (let@4,2A u . . .
+    (call@B asarray~7
+     (prefix@1 \40
+      (bracket@1 1@1 2@4))dtUint8@A))
+   (cmd@,2B assert
+    (call@E refuses~7
+     (infix@3 \2B= u~2
+      (call@A asarray~7
+       (prefix@1 \40
+        (bracket@1 1@1 1@4))dtInt8@A))))
+   (var@4,2E locked . . .
+    (call@F arange~6 4@1))
+   (let@4,2F view . . .
+    (at@D locked~6
+     (infix@3 \2E\2E 1~2 2@3)))
+   (asgn@H,2G
+    (dot~B locked~6 writeable@1)false@2)
+   (cmd@,2H assert
+    (infix@1M and
+     (infix~P and
+      (infix~R and
+       (call~I refuses~7
+        (par@1
+         (asgn@B
+          (at~4 locked~6 0@1)9@2)))
+       (call@B refuses~7
+        (par@1
+         (asgn@9
+          (at~4 view~4 0@1)9@2))))
+      (call@B refuses~7
+       (infix@8 \2B= locked~7 1@3)))
+     (call@B refuses~7
+      (infix@6 *= view~5 2@3))))
+   (cmd@,2I assert
+    (call@E refuses~7
+     (par@1
+      (asgn@a
+       (at~4
+        (call~K broadcastTo~B
+         (call@7 arange~6 3@1)
+         (prefix@C \40
+          (bracket@1 2@1 3@4)))0@1)1@2))))
+   (cmd@,2J assert
+    (call@F sameInts~8
+     (call@7 toInts~6
+      (infix@8 \2B locked~7 1@2))
+     (prefix@L \40
+      (bracket@1 1@1 2@4 3@7 4@A))))
+   (let@4,2M t . . .
+    (call@B asarray~7
+     (prefix@1 \40
+      (bracket@1 1@1 2@4 3@7))dtInt64@D bkTape@M))
+   (cmd@,2N assert
+    (infix@h and
+     (infix~A ==
+      (call~J backend~7
+       (at@8
+        (par~7
+         (infix@3 \2B t~2 1@2))
+        (infix@3 \2E\2E 1~2
+         (prefix@3 ^ 1@1))))bkTape@3)
+     (call@C sameInts~8
+      (call@7 toInts~6
+       (infix@I *
+        (at~A
+         (par~7
+          (infix@3 \2B t~2 1@2))
+         (infix@3 \2E\2E 1~2
+          (prefix@3 ^ 1@1)))2@2))
+      (prefix@V \40
+       (bracket@1 6@1 8@4)))))
+   (infix@2,2O \2B= t~2 1@3)
+   (asgn@5,2P
+    (at~4 t~1 0@1)7@2)
+   (cmd@,2Q assert
+    (call@F sameInts~8
+     (call@7 toInts~6 t@1)
+     (prefix@C \40
+      (bracket@1 7@1 3@4 4@7))))))
+ (try@,2m
+  (stmts@2,1
+   (call@4 main~4))
+  (except@,2
+   (infix@I as ArrayError~B e@3)
+   (stmts@2,1
+    (cmd assert false@7
+     (dot@F e~1 msg@1)))))
+ (when@,2s
+  (elif@5
+   (prefix not
+    (call@B defined~7 nimony@1))
+   (stmts~3,1
+    (block .
+     (stmts@2,1
+      (let@4 x . . .
+       (call@B asarray~7
+        (prefix@1 \40
+         (bracket@1
+          (prefix@1 \40
+           (bracket@1 1.0@1 2.0@6))
+          (prefix@E \40
+           (bracket@1 3.0@1 4.0@6))))))
+      (cmd@,2 assert
+       (infix@s and
+        (infix~Q and
+         (prefix~L not
+          (call@C compiles~8
+           (cmd@3 x~2
+            (cmd@3 ·~3 x))))
+         (prefix@4 not
+          (call@C compiles~8
+           (cmd@3 x~2
+            (cmd@4 ⋅~4 x)))))
+        (prefix@4 not
+         (call@C compiles~8
+          (cmd@3 x~2
+           (cmd@4 •~4 x))))))
+      (cmd@,4 assert
+       (infix@W and
+        (prefix~P not
+         (call@C compiles~8
+          (at@2 x~1
+           (infix@3 \2E\2E< 0~2 _@4))))
+        (call@C compiles~8
+         (at@2 x~1
+          (infix@3 \2E\2E 0~2 _@3)))))
+      (cmd@,6 assert
+       (prefix@7 not
+        (call@C compiles~8
+         (expr
+          (stmts@1)
+          (if@1
+           (elif@3
+            (infix@2 == x~2 x@3)1@8)
+           (else@D 2@6))))))))))))

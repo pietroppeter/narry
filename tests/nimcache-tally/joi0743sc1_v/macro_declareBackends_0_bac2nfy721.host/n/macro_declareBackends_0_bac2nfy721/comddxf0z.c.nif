@@ -1,0 +1,10 @@
+(.nif27)
+(.indexat 284              )
+(stmts@,7,/root/.local/nimony/src/lib/comesfrom.nim
+ (type@H,Y :CrucialOrigin.0.~F .~F
+  (object@2 .
+   (fld~C,1 :sym.0~3 .~3 string.0.sysvq0asl@3)
+   (fld~7,2 :declFile.0~8 .~8 string.0.sysvq0asl@3)
+   (fld~7,3 :declLine.0~8 .~8
+    (i@3 32)))))(.index@,7,/root/.local/nimony/src/lib/comesfrom.nim
+ (h CrucialOrigin.0. 89))

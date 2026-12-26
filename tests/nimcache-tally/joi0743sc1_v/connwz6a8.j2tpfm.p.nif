@@ -1,0 +1,241 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/concepts.nim
+ (comment)
+ (import@,G dtypes@7 values@F scalars@N ops@W shapes@b)
+ (type@E,J Capability~C x . .
+  (enum@2 .
+   (efld~C,4 capElementwise . . . .)
+   (efld@4,4 capIndexed . . . .)
+   (efld@G,4 capViews . . . .)
+   (efld@Q,4 capShaped . . . .)
+   (efld@b,4 capReduced . . . .)
+   (efld@n,4 capArranged . . . .)
+   (efld@10,4 capMultiplied . . . .)
+   (efld~C,5 capMasked . . . .)
+   (efld~1,5 capReused . . . .)))
+ (type@A,Q Stored~8 x . .
+  (concept@2 . . .
+   (stmts~8,1
+    (comment)
+    (proc@,1 dtype@5 . . .
+     (params@A
+      (param@1 a . . Self@3 .))DType@B . . .)
+    (proc@,2 shape@5 . . .
+     (params@A
+      (param@1 a . . Self@3 .))
+     (at@E seq~3 int@1). . .)
+    (proc@,3 load@5 . . .
+     (params@9
+      (param@1 a . .
+       (mut@3 Self@4).)
+      (param@E v . . Values@3 .)). . . .)
+    (proc@,4 values@5 . . .
+     (params@B
+      (param@1 a . . Self@3 .))Values@B . . .)
+    (proc@,5 copy@5 . . .
+     (params@9
+      (param@1 a . . Self@3 .))Self@B . . .)
+    (proc@,6 fill@5 . . .
+     (params@9
+      (param@1 a . .
+       (mut@3 Self@4).)
+      (param@E dtype . . DType@7 .)
+      (param@S shape . .
+       (at@A seq~3 int@1).)
+      (param@j s . . Scalar@3 .)). . . .))))
+ (type@F,Z Elementwise~D x . .
+  (concept@2 . . .
+   (stmts~D,1
+    (comment)
+    (proc@,1 unary@5 . . .
+     (params@A
+      (param@1 op . . UnaryOp@4 .)
+      (param@E a . . Self@3 .))Self@O . . .)
+    (proc@,2 binary@5 . . .
+     (params@B
+      (param@1 op . . BinaryOp@4 .)
+      (param@F a . . Self@6 .)
+      (param@I b . . Self@3 .))Self@S . . .)
+    (proc@,3 astype@5 . . .
+     (params@B
+      (param@1 a . . Self@3 .)
+      (param@A to . . DType@4 .)
+      (param@L copy . . bool@6 .))Self@Y . . .)
+    (proc@,4 select@5 . . .
+     (params@B
+      (param@1 c . . Self@9 .)
+      (param@4 a . . Self@6 .)
+      (param@7 b . . Self@3 .))Self@H . . .))))
+ (type@B,g Indexed~9 x . .
+  (concept@2 . . .
+   (stmts~9,1
+    (comment)
+    (proc@,4 item@5 . . .
+     (params@9
+      (param@1 a . . Self@3 .)
+      (param@A index . .
+       (at@G openArray~9 int@1).))Scalar@Y . . .)
+    (proc@,5 setItem@5 . . .
+     (params@C
+      (param@1 a . .
+       (mut@3 Self@4).)
+      (param@E index . .
+       (at@G openArray~9 int@1).)
+      (param@b s . . Scalar@3 .)). . . .)
+    (proc@,6 write@5 . . .
+     (params@A
+      (param@1 a . .
+       (mut@3 Self@4).)
+      (param@E b . . Self@3 .)). . . .)
+    (proc@,7 scatter@5 . . .
+     (params@C
+      (param@1 a . .
+       (mut@3 Self@4).)
+      (param@E places . . Self@8 .)
+      (param@S axis . . int@C .)
+      (param@Y axes . . int@6 .)
+      (param@j b . . Self@3 .)). . . .)
+    (proc@,8 writeable@5 . . .
+     (params@E
+      (param@1 a . . Self@3 .))bool@B . . .)
+    (proc@,9 lock@5 . . .
+     (params@9
+      (param@1 a . .
+       (mut@3 Self@4).)). . . .))))
+ (type@A,s Viewed~8 x . .
+  (concept@2 . . .
+   (stmts~8,1
+    (comment)
+    (proc@,2 strides@5 . . .
+     (params@C
+      (param@1 a . . Self@3 .))
+     (at@E seq~3 int@1). . .)
+    (proc@,3 offset@5 . . .
+     (params@B
+      (param@1 a . . Self@3 .))int@B . . .)
+    (proc@,4 sharesMemory@5 . . .
+     (params@H
+      (param@1 a . . Self@6 .)
+      (param@4 b . . Self@3 .))bool@E . . .)
+    (proc@,5 memory@5 . . .
+     (params@B
+      (param@1 a . . Self@3 .))Values@B . . .))))
+ (type@A,10 Shaped~8 x . .
+  (concept@2 . . .
+   (stmts~8,1
+    (comment)
+    (proc@,2 reshape@5 . . .
+     (params@C
+      (param@1 a . . Self@3 .)
+      (param@A shape . .
+       (at@A seq~3 int@1).)
+      (param@R mode . . CopyMode@6 .))Self@i . . .)
+    (proc@,3 permute@5 . . .
+     (params@C
+      (param@1 a . . Self@3 .)
+      (param@A axes . .
+       (at@9 seq~3 int@1).))Self@R . . .)
+    (proc@,4 slice@5 . . .
+     (params@A
+      (param@1 a . . Self@3 .)
+      (param@A axis . . int@P .)
+      (param@G start . . int@J .)
+      (param@N stop . . int@C .)
+      (param@T step . . int@6 .))Self@f . . .)
+    (proc@,5 pick@5 . . .
+     (params@9
+      (param@1 a . . Self@3 .)
+      (param@A axis . . int@A .)
+      (param@G at . . int@4 .))Self@Q . . .)
+    (proc@,6 broadcastTo@5 . . .
+     (params@G
+      (param@1 a . . Self@3 .)
+      (param@A shape . .
+       (at@A seq~3 int@1).))Self@S . . .)
+    (proc@,7 diagonal@5 . . .
+     (params@D
+      (param@1 a . . Self@3 .)
+      (param@A offset . . int@8 .))Self@O . . .))))
+ (type@B,1A Reduced~9 x . .
+  (concept@2 . . .
+   (stmts~9,1
+    (comment)
+    (proc@,2 reduce@5 . . .
+     (params@B
+      (param@1 op . . ReduceOp@4 .)
+      (param@F a . . Self@3 .)
+      (param@O axes . .
+       (at@9 seq~3 int@1).)
+      (param@e keepdims . . bool@A .))Self@v . . .)
+    (proc@,3 scan@5 . . .
+     (params@9
+      (param@1 op . . ReduceOp@4 .)
+      (param@F a . . Self@3 .)
+      (param@O axis . . int@6 .))Self@a . . .))))
+ (type@C,1G Arranged~A x . .
+  (concept@2 . . .
+   (stmts~A,1
+    (comment)
+    (proc@,9 take@5 . . .
+     (params@9
+      (param@1 a . . Self@C .)
+      (param@4 indices . . Self@9 .)
+      (param@J axis . . int@6 .))Self@V . . .)
+    (proc@,A sort@5 . . .
+     (params@9
+      (param@1 a . . Self@3 .)
+      (param@A axis . . int@6 .)
+      (param@L descending . . bool@C .))Self@e . . .)
+    (proc@,B argsort@5 . . .
+     (params@C
+      (param@1 a . . Self@3 .)
+      (param@A axis . . int@6 .)
+      (param@L descending . . bool@C .))Self@e . . .)
+    (proc@,C search@5 . . .
+     (params@B
+      (param@1 a . . Self@B .)
+      (param@4 probes . . Self@8 .)
+      (param@I right . . bool@7 .))Self@W . . .))))
+ (type@E,1V Multiplied~C x . .
+  (concept@2 . . .
+   (stmts~C,1
+    (comment)
+    (proc@,1 matrixProduct@5 . . .
+     (params@I
+      (param@1 a . . Self@6 .)
+      (param@4 b . . Self@3 .))Self@E . . .))))
+ (type@A,1Z Masked~8 x . .
+  (concept@2 . . .
+   (stmts~8,1
+    (comment)
+    (proc@,4 writeWhere@5 . . .
+     (params@F
+      (param@1 a . .
+       (mut@3 Self@4).)
+      (param@E mask . . Self@9 .)
+      (param@K b . . Self@3 .)). . . .)
+    (proc@,5 lock@5 . . .
+     (params@9
+      (param@1 a . .
+       (mut@3 Self@4).)). . . .))))
+ (type@A,1h Reused~8 x . .
+  (concept@2 . . .
+   (stmts~8,1
+    (comment)
+    (proc@,6 binaryOver@5 . . .
+     (params@F
+      (param@1 op . . BinaryOp@4 .)
+      (param@F a . . Self@6 .)
+      (param@I b . . Self@3 .)
+      (param@R first . . bool@F .)
+      (param@Y second . . bool@8 .)
+      (param@m place . .
+       (mut@7 Place@4).))Self@15 . . .)
+    (proc@,7 update@5 . . .
+     (params@B
+      (param@1 op . . BinaryOp@4 .)
+      (param@F a . .
+       (mut@3 Self@4).)
+      (param@S b . . Self@3 .))bool@c . . .)))))

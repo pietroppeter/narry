@@ -1,0 +1,14 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/backends/cpu/wide.nim
+ (comment)
+ (when@,D
+  (elif@5
+   (infix@K and
+    (prefix~K not
+     (call@B defined~7 nimony@1))
+    (prefix@4 not
+     (call@B defined~7 js@1)))
+   (stmts~3,1
+    (include widebody@8)))))

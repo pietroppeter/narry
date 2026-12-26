@@ -1,0 +1,26 @@
+(.nif27)
+(.indexat 517              )
+(stmts@,1,/root/.local/nimony/lib/std/math/power.nim
+ (type@L,R :`t.0.IAarrayAuS16ZS128. .
+  (array
+   (u@6 16)128@6))
+ (type@E,28,/root/.local/nimony/lib/std/math/frexp.nim :`t.0.IAtupleAfS64ZAiS64.fre3u7p9p1 .
+  (object .
+   (fld@Q :fld.0 .
+    (f 64))
+   (fld@e :fld.1 .
+    (i 64))))
+ (type@J,49 :`t.0.IAarrayAfS32ZS2. .
+  (array
+   (f@4 32)2@4))
+ (type@J,4b :`t.0.IAarrayAfS64ZS2. .
+  (array
+   (f@4 64)2@4))
+ (type@K,7o :`t.0.IAarrayAuS64ZS64. .
+  (array
+   (u@5 64)64@5)))(.index@,1,/root/.local/nimony/lib/std/math/power.nim
+ (h `t.0.IAarrayAuS16ZS128. 90)
+ (h `t.0.IAtupleAfS64ZAiS64.fre3u7p9p1 66)
+ (h `t.0.IAarrayAfS32ZS2. 169)
+ (h `t.0.IAarrayAfS64ZS2. 63)
+ (h `t.0.IAarrayAuS64ZS64. 63))

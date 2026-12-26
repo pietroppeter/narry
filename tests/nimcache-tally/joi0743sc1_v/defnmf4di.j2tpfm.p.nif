@@ -1,0 +1,127 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/defaults.nim
+ (comment)
+ (import@,5 dtypes@7 values@F scalars@N dispatch@W)
+ (import@,6
+  (infix@D / compat~6 failing@1))
+ (include@,7
+  (infix@E / compat~6 canfail@1))
+ (proc@,9 held@5 x . .
+  (params@A
+   (param@1 d . . DType@3 .)
+   (param@B b . . Backend@3 .))bool@O . .
+  (stmts@f
+   (infix@2 in d~2
+    (call@B dtypesAt~8 b@1))))
+ (proc@,C fitted@5 x . .
+  (params@C
+   (param@1 d . . DType@3 .)
+   (param@B b . . Backend@3 .))DType@O . .
+  (stmts@2,1
+   (comment)
+   (if@,1
+    (elif@3
+     (call@4 held~4 d@1 b@4)
+     (stmts@C
+      (ret d@7))))
+   (case@,2
+    (call@9 kind~4 d@1)
+    (of@,1
+     (ranges dkBool@3)
+     (stmts@B
+      (asgn@7 result~7 d@2)))
+    (of@,2
+     (ranges dkSigned@3)
+     (stmts@D
+      (asgn@7 result~7 dtInt32@2)))
+    (of@,3
+     (ranges dkUnsigned@3)
+     (stmts@F
+      (asgn@7 result~7 dtUint32@2)))
+    (of@,4
+     (ranges dkFloat@3)
+     (stmts@C
+      (asgn@7 result~7 dtFloat32@2)))
+    (of@,5
+     (ranges dkComplex@3)
+     (stmts@E
+      (asgn@7 result~7 dtComplex64@2))))))
+ (proc@,M checkHeld@5 x . .
+  (params@F
+   (param@1 d . . DType@3 .)
+   (param@B b . . Backend@3 .)).
+  (pragmas@c canFail@2).
+  (stmts@2,1
+   (comment)
+   (if@,1
+    (elif@3
+     (call@4 held~4 d@1 b@4)
+     (stmts@C
+      (ret .))))
+   (var@4,2 there . . . ""@8)
+   (for@4,3 DType@9
+    (unpackflat
+     (let other . . ..))
+    (stmts~2,1
+     (if
+      (elif@3
+       (call@4 held~4 other@1 b@8)
+       (stmts~1,1
+        (if
+         (elif@3
+          (infix@A >
+           (dot~5 there~5 len@1)0@2)
+          (stmts@F
+           (cmd@5
+            (dot there~5 add@1)", "@5))))
+        (cmd@5,1
+         (dot there~5 add@1)
+         (call@9 name~4 other@1)))))))
+   (call@4,7 fail~4
+    (infix@15 &
+     (infix~G &
+      (infix~A &
+       (infix~D &
+        (infix~C & "the backend "~F
+         (call@8 nameAt~6 b@1))" has no "@2)
+       (call@6 name~4 d@1))". It holds "@2)there@2))))
+ (proc@,W settled@5 x . .
+  (params@D
+   (param@1 v . .
+    (mut@3 Values@4).)
+   (param@G b . . Backend@3 .)).
+  (pragmas@f canFail@2).
+  (stmts@2,1
+   (comment)
+   (let@4,1 d . . .
+    (call@A fitted~6
+     (dot@2 v~1 dtype@1)b@A))
+   (if@,2
+    (elif@3
+     (infix@2 == d~2
+      (dot@4 v~1 dtype@1))
+     (stmts@E
+      (ret .))))
+   (if@,3
+    (elif@3
+     (infix@8 ==
+      (call~4 kind~4 d@1)dkSigned@3)
+     (stmts~1,1
+      (for@4
+       (dot@6 v~1 i@1)
+       (unpackflat
+        (let x . . ..))
+       (stmts@A
+        (discard
+         (call@B fit~3
+          (oconstr@7 Scalar~6
+           (kv@6 dtype~5 dtInt64@2)
+           (kv@I f~1 0.0@2)
+           (kv@R im~2 0.0@2)
+           (kv@Z i~1 x@2)
+           (kv@f u~1
+            (suf@2 0u "u64")))d@w)))))))
+   (asgn@8,5
+    (dot~7 v~1 dtype@1)d@2))))

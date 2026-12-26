@@ -1,0 +1,147 @@
+(.nif27)
+(.indexat 2568             )
+(stmts
+ (arch x64)
+ (type :seq.0.Ixdx2fh1.alg6wab0a
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr string.0.sysvq0asl))))
+ (type :`t.0.IAarrayAuS8ZS15.
+  (array
+   (u 8)15))
+ (type :`t.0.IArefSX50oolX2eX4fbjX2e0X2enif0bno621.bifclrc6u1
+  (object
+   (fld :r.00
+    (i -1))
+   (fld :d.00
+    (object
+     (fld :strings.0
+      (object
+       (fld :vals.0
+        (object
+         (fld :len.0
+          (i 64))
+         (fld :data.0
+          (aptr string.0.sysvq0asl))))
+       (fld :keys.0
+        (object
+         (fld :len.0
+          (i 64))
+         (fld :data.0
+          (aptr
+           (u 32)))))))
+     (fld :symbols.0
+      (object
+       (fld :vals.0
+        (object
+         (fld :len.0
+          (i 64))
+         (fld :data.0
+          (aptr NifSymbol.0.nif0bno621))))
+       (fld :keys.0
+        (object
+         (fld :len.0
+          (i 64))
+         (fld :data.0
+          (aptr
+           (u 32)))))))
+     (fld :filenames.0
+      (object
+       (fld :vals.0
+        (object
+         (fld :len.0
+          (i 64))
+         (fld :data.0
+          (aptr string.0.sysvq0asl))))
+       (fld :keys.0
+        (object
+         (fld :len.0
+          (i 64))
+         (fld :data.0
+          (aptr
+           (u 32)))))))))))
+ (type :`t.0.IArefSX54agX50oolX2eX4fbjX2e0X2enif0bno621.bifclrc6u1
+  (object
+   (fld :r.00
+    (i -1))
+   (fld :d.00
+    (object
+     (fld :tags.0
+      (object
+       (fld :vals.0
+        (object
+         (fld :len.0
+          (i 64))
+         (fld :data.0
+          (aptr string.0.sysvq0asl))))
+       (fld :keys.0
+        (object
+         (fld :len.0
+          (i 64))
+         (fld :data.0
+          (aptr
+           (u 32)))))))
+     (fld :escapeTag.0
+      (u 32))))))
+ (gvar :`iniGuard.0.
+  (bool))
+ (proc :`ini.0.
+  (params)
+  (result)
+  (clobber
+   (rax)
+   (rdi)
+   (rsi)
+   (rdx)
+   (rcx)
+   (r8)
+   (r9)
+   (r10)
+   (r11))
+  (stmts
+   (sub
+    (rsp)8)
+   (rebind :`tmp0.0
+    (bool)
+    (r10))
+   (rebind :`tmp1.0
+    (ptr
+     (bool))
+    (r11))
+   (lea `tmp1.0 `iniGuard.0.)
+   (mov `tmp0.0
+    (mem `tmp1.0))
+   (kill `tmp1.0)
+   (test `tmp0.0 `tmp0.0)
+   (je `L2.0)
+   (kill `tmp0.0)
+   (popframe)
+   (ret)
+   (lab :`L2.0)
+   (lab :`L1.0)
+   (rebind :`tmp2.0
+    (i 64)
+    (r10))
+   (mov `tmp2.0 1)
+   (gstore `tmp2.0 `iniGuard.0.)
+   (kill `tmp2.0)
+   (prepare `ini.0.sysvq0asl
+    (call))
+   (prepare `ini.0.syn1lfpjv
+    (call))
+   (prepare `ini.0.nifrvbbuv
+    (call))
+   (prepare `ini.0.nif0bno621
+    (popframe)
+    (tailcall))
+   (add
+    (rsp)8)
+   (ret))))(.index
+ (x seq.0.Ixdx2fh1.alg6wab0a 56)
+ (x `t.0.IAarrayAuS8ZS15. 119)
+ (x `t.0.IArefSX50oolX2eX4fbjX2e0X2enif0bno621.bifclrc6u1 52)
+ (x `t.0.IArefSX54agX50oolX2eX4fbjX2e0X2enif0bno621.bifclrc6u1 1058)
+ (x `iniGuard.0. 475)
+ (x `ini.0. 31))

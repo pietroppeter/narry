@@ -1,0 +1,51 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-deps")
+(stmts
+ (fromimport
+  (infix / std math)pow ln floor)
+ (import referee)
+ (import
+  (infix /
+   (infix /
+    (prefix \2E\2E/ reference)decompositions)cholesky))
+ (import
+  (infix /
+   (infix /
+    (prefix \2E\2E/ reference)decompositions)det))
+ (import
+  (infix /
+   (infix /
+    (prefix \2E\2E/ reference)decompositions)eig))
+ (import
+  (infix /
+   (infix /
+    (prefix \2E\2E/ reference)decompositions)eigh))
+ (import
+  (infix /
+   (infix /
+    (prefix \2E\2E/ reference)decompositions)inv))
+ (import
+  (infix /
+   (infix /
+    (prefix \2E\2E/ reference)decompositions)qr))
+ (import
+  (infix /
+   (infix /
+    (prefix \2E\2E/ reference)decompositions)slogdet))
+ (import
+  (infix /
+   (infix /
+    (prefix \2E\2E/ reference)decompositions)solve))
+ (import
+  (infix /
+   (infix /
+    (prefix \2E\2E/ reference)decompositions)svd))
+ (import
+  (infix /
+   (infix /
+    (prefix \2E\2E/ reference)decompositions)pinv))
+ (import
+  (infix /
+   (infix /
+    (prefix \2E\2E/ reference)decompositions)matrix_rank)))

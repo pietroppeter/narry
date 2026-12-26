@@ -1,0 +1,338 @@
+(.nif27)
+(.indexat 11723            )
+(stmts@,1,../src/narry/compat/inplace.nim
+ (import
+  (kv sysvq0asl "../../../../../root/.local/nimony/lib/std/system.nim")
+  (kv opsouyxpu "../src/narry/ops.nim")
+  (kv bachjlq201 "../src/narry/backend.nim")
+  (kv connwz6a8 "../src/narry/concepts.nim")
+  (kv dis5o5k5u1 "../src/narry/dispatch.nim")
+  (kv opeox9hqg "../src/narry/operators.nim")
+  (kv comvc20t91 "../src/narry/complexnumbers.nim")
+  (kv comx8w1kp1 "../../../../../root/.local/nimony/lib/std/complex.nim"))
+ (stmts@2,G
+  (template :\2B=.0.@9 x . .
+   (params@E
+    (param@1 :x1.0 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.0 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@N :op.0 . . BinaryOp.0.opsouyxpu@4 bAdd.0.opsouyxpu@F))
+   (untyped@j)
+   (pragmas@15
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,1 :\2B=.1.@9 x . .
+   (params@E
+    (param@1 :x1.1 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.1 . .
+     (f@4 64).)
+    (param@N :op.1 . . BinaryOp.0.opsouyxpu@4,~1 bAdd.0.opsouyxpu@F))
+   (untyped@j)
+   (pragmas@15
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,2 :\2B=.2.@9 x . .
+   (params@E
+    (param@1 :x1.2 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.2 . .
+     (i@4 64).)
+    (param@L :op.2 . . BinaryOp.0.opsouyxpu@6,~2 bAdd.0.opsouyxpu@F))
+   (untyped@h)
+   (pragmas@13
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,3 :\2B=.3.@9 x . .
+   (params@E
+    (param@1 :x1.3 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.3 . . Complex.0.Ilfacl51.@B .)
+    (param@W :op.3 . . BinaryOp.0.opsouyxpu~5,~3 bAdd.0.opsouyxpu@F))
+   (untyped@s)
+   (pragmas@1E
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,4 :\2D=.0.@9 x . .
+   (params@E
+    (param@1 :x1.4 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.4 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@N :op.4 . . BinaryOp.0.opsouyxpu@4,~4 bSubtract.0.opsouyxpu@F))
+   (untyped@o)
+   (pragmas@1A
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,5 :\2D=.1.@9 x . .
+   (params@E
+    (param@1 :x1.5 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.5 . .
+     (f@4 64).)
+    (param@N :op.5 . . BinaryOp.0.opsouyxpu@4,~5 bSubtract.0.opsouyxpu@F))
+   (untyped@o)
+   (pragmas@1A
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,6 :\2D=.2.@9 x . .
+   (params@E
+    (param@1 :x1.6 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.6 . .
+     (i@4 64).)
+    (param@L :op.6 . . BinaryOp.0.opsouyxpu@6,~6 bSubtract.0.opsouyxpu@F))
+   (untyped@m)
+   (pragmas@18
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,7 :\2D=.3.@9 x . .
+   (params@E
+    (param@1 :x1.7 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.7 . . Complex.0.Ilfacl51.@B .)
+    (param@W :op.7 . . BinaryOp.0.opsouyxpu~5,~7 bSubtract.0.opsouyxpu@F))
+   (untyped@x)
+   (pragmas@1J
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,8 :*=.0.@9 x . .
+   (params@E
+    (param@1 :x1.8 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.8 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@N :op.8 . . BinaryOp.0.opsouyxpu@4,~8 bMultiply.0.opsouyxpu@F))
+   (untyped@o)
+   (pragmas@1A
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,9 :*=.1.@9 x . .
+   (params@E
+    (param@1 :x1.9 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.9 . .
+     (f@4 64).)
+    (param@N :op.9 . . BinaryOp.0.opsouyxpu@4,~9 bMultiply.0.opsouyxpu@F))
+   (untyped@o)
+   (pragmas@1A
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,A :*=.2.@9 x . .
+   (params@E
+    (param@1 :x1.10 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.10 . .
+     (i@4 64).)
+    (param@L :op.10 . . BinaryOp.0.opsouyxpu@6,~A bMultiply.0.opsouyxpu@F))
+   (untyped@m)
+   (pragmas@18
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,B :*=.3.@9 x . .
+   (params@E
+    (param@1 :x1.11 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.11 . . Complex.0.Ilfacl51.@B .)
+    (param@W :op.11 . . BinaryOp.0.opsouyxpu~5,~B bMultiply.0.opsouyxpu@F))
+   (untyped@x)
+   (pragmas@1J
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,C :/=.0.@9 x . .
+   (params@E
+    (param@1 :x1.12 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.12 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@N :op.12 . . BinaryOp.0.opsouyxpu@4,~C bDivide.0.opsouyxpu@F))
+   (untyped@m)
+   (pragmas@18
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,D :/=.1.@9 x . .
+   (params@E
+    (param@1 :x1.13 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.13 . .
+     (f@4 64).)
+    (param@N :op.13 . . BinaryOp.0.opsouyxpu@4,~D bDivide.0.opsouyxpu@F))
+   (untyped@m)
+   (pragmas@18
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,E :/=.2.@9 x . .
+   (params@E
+    (param@1 :x1.14 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.14 . .
+     (i@4 64).)
+    (param@L :op.14 . . BinaryOp.0.opsouyxpu@6,~E bDivide.0.opsouyxpu@F))
+   (untyped@k)
+   (pragmas@16
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,F :/=.3.@9 x . .
+   (params@E
+    (param@1 :x1.15 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.15 . . Complex.0.Ilfacl51.@B .)
+    (param@W :op.15 . . BinaryOp.0.opsouyxpu~5,~F bDivide.0.opsouyxpu@F))
+   (untyped@v)
+   (pragmas@1H
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,G ://=.0.@9 x . .
+   (params@F
+    (param@1 :x1.16 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.16 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@N :op.16 . . BinaryOp.0.opsouyxpu@3,~G bFloorDivide.0.opsouyxpu@F))
+   (untyped@r)
+   (pragmas@1E
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,H ://=.1.@9 x . .
+   (params@F
+    (param@1 :x1.17 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.17 . .
+     (f@4 64).)
+    (param@N :op.17 . . BinaryOp.0.opsouyxpu@3,~H bFloorDivide.0.opsouyxpu@F))
+   (untyped@r)
+   (pragmas@1E
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,I ://=.2.@9 x . .
+   (params@F
+    (param@1 :x1.18 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.18 . .
+     (i@4 64).)
+    (param@L :op.18 . . BinaryOp.0.opsouyxpu@5,~I bFloorDivide.0.opsouyxpu@F))
+   (untyped@p)
+   (pragmas@1C
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,J :%=.0.@9 x . .
+   (params@E
+    (param@1 :x1.19 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.19 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@N :op.19 . . BinaryOp.0.opsouyxpu@4,~J bRemainder.0.opsouyxpu@F))
+   (untyped@p)
+   (pragmas@1B
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,K :%=.1.@9 x . .
+   (params@E
+    (param@1 :x1.20 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.20 . .
+     (f@4 64).)
+    (param@N :op.20 . . BinaryOp.0.opsouyxpu@4,~K bRemainder.0.opsouyxpu@F))
+   (untyped@p)
+   (pragmas@1B
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,L :%=.2.@9 x . .
+   (params@E
+    (param@1 :x1.21 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.21 . .
+     (i@4 64).)
+    (param@L :op.21 . . BinaryOp.0.opsouyxpu@6,~L bRemainder.0.opsouyxpu@F))
+   (untyped@n)
+   (pragmas@19
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,M :^=.0.@9 x . .
+   (params@E
+    (param@1 :x1.22 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.22 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@N :op.22 . . BinaryOp.0.opsouyxpu@4,~M bPow.0.opsouyxpu@F))
+   (untyped@j)
+   (pragmas@15
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,N :^=.1.@9 x . .
+   (params@E
+    (param@1 :x1.23 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.23 . .
+     (f@4 64).)
+    (param@N :op.23 . . BinaryOp.0.opsouyxpu@4,~N bPow.0.opsouyxpu@F))
+   (untyped@j)
+   (pragmas@15
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,O :^=.2.@9 x . .
+   (params@E
+    (param@1 :x1.24 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.24 . .
+     (i@4 64).)
+    (param@L :op.24 . . BinaryOp.0.opsouyxpu@6,~O bPow.0.opsouyxpu@F))
+   (untyped@h)
+   (pragmas@13
+    (plugin@2 "plugins/update"@8)). .)
+  (template@,P :^=.3.@9 x . .
+   (params@E
+    (param@1 :x1.25 . .
+     (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+      (notnil)).)
+    (param@C :x2.25 . . Complex.0.Ilfacl51.@B .)
+    (param@W :op.25 . . BinaryOp.0.opsouyxpu~5,~P bPow.0.opsouyxpu@F))
+   (untyped@s)
+   (pragmas@1E
+    (plugin@2 "plugins/update"@8)). .))
+ (comment@L,G Array.0.dis5o5k5u1 Array.0.dis5o5k5u1@B untyped.0.sysvq0asl@Q Array.0.dis5o5k5u1@,1 float.0.sysvq0asl@B,1 untyped.0.sysvq0asl@Q,1 Array.0.dis5o5k5u1@,2 int.0.sysvq0asl@B,2 untyped.0.sysvq0asl@O,2 Array.0.dis5o5k5u1@,3 float.0.sysvq0asl@J,3 untyped.0.sysvq0asl@Z,3 Array.0.dis5o5k5u1@,4 Array.0.dis5o5k5u1@B,4 untyped.0.sysvq0asl@V,4 Array.0.dis5o5k5u1@,5 float.0.sysvq0asl@B,5 untyped.0.sysvq0asl@V,5 Array.0.dis5o5k5u1@,6 int.0.sysvq0asl@B,6 untyped.0.sysvq0asl@T,6 Array.0.dis5o5k5u1@,7 float.0.sysvq0asl@J,7 untyped.0.sysvq0asl@e,7 Array.0.dis5o5k5u1@,8 Array.0.dis5o5k5u1@B,8 untyped.0.sysvq0asl@V,8 Array.0.dis5o5k5u1@,9 float.0.sysvq0asl@B,9 untyped.0.sysvq0asl@V,9 Array.0.dis5o5k5u1@,A int.0.sysvq0asl@B,A untyped.0.sysvq0asl@T,A Array.0.dis5o5k5u1@,B float.0.sysvq0asl@J,B untyped.0.sysvq0asl@e,B Array.0.dis5o5k5u1@,C Array.0.dis5o5k5u1@B,C untyped.0.sysvq0asl@T,C Array.0.dis5o5k5u1@,D float.0.sysvq0asl@B,D untyped.0.sysvq0asl@T,D Array.0.dis5o5k5u1@,E int.0.sysvq0asl@B,E untyped.0.sysvq0asl@R,E Array.0.dis5o5k5u1@,F float.0.sysvq0asl@J,F untyped.0.sysvq0asl@c,F Array.0.dis5o5k5u1@1,G Array.0.dis5o5k5u1@C,G untyped.0.sysvq0asl@Y,G Array.0.dis5o5k5u1@1,H float.0.sysvq0asl@C,H untyped.0.sysvq0asl@Y,H Array.0.dis5o5k5u1@1,I int.0.sysvq0asl@C,I untyped.0.sysvq0asl@W,I Array.0.dis5o5k5u1@,J Array.0.dis5o5k5u1@B,J untyped.0.sysvq0asl@W,J Array.0.dis5o5k5u1@,K float.0.sysvq0asl@B,K untyped.0.sysvq0asl@W,K Array.0.dis5o5k5u1@,L int.0.sysvq0asl@B,L untyped.0.sysvq0asl@U,L Array.0.dis5o5k5u1@,M Array.0.dis5o5k5u1@B,M untyped.0.sysvq0asl@Q,M Array.0.dis5o5k5u1@,N float.0.sysvq0asl@B,N untyped.0.sysvq0asl@Q,N Array.0.dis5o5k5u1@,O int.0.sysvq0asl@B,O untyped.0.sysvq0asl@O,O Array.0.dis5o5k5u1@,P float.0.sysvq0asl@J,P untyped.0.sysvq0asl@Z,P)
+ (type@d,J :Complex.0.Ilfacl51. .
+  (at Complex.0.comx8w1kp1
+   (f@1 64))
+  (pragmas)
+  (object@R,R,/root/.local/nimony/lib/std/complex.nim .
+   (fld~L,3 :re.0~2 x .
+    (f@e,K,../src/narry/compat/inplace.nim 64).)
+   (fld~G,3 :im.0~2 x .
+    (f@e,K,../src/narry/compat/inplace.nim 64).))))(.index@,1,../src/narry/compat/inplace.nim
+ (x@2,G \2B=.0. 521)
+ (x@2,G \2B=.1. 388)
+ (x@2,G \2B=.2. 328)
+ (x@2,G \2B=.3. 328)
+ (x@2,G \2D=.0. 337)
+ (x@2,G \2D=.1. 399)
+ (x@2,G \2D=.2. 333)
+ (x@2,G \2D=.3. 333)
+ (x@2,G *=.0. 342)
+ (x@2,G *=.1. 397)
+ (x@2,G *=.2. 331)
+ (x@2,G *=.3. 334)
+ (x@2,G /=.0. 343)
+ (x@2,G /=.1. 398)
+ (x@2,G /=.2. 332)
+ (x@2,G /=.3. 332)
+ (x@2,G //=.0. 341)
+ (x@2,G //=.1. 404)
+ (x@2,G //=.2. 338)
+ (x@2,G %=.0. 338)
+ (x@2,G %=.1. 401)
+ (x@2,G %=.2. 335)
+ (x@2,G ^=.0. 335)
+ (x@2,G ^=.1. 395)
+ (x@2,G ^=.2. 329)
+ (x@2,G ^=.3. 329)
+ (h Complex.0.Ilfacl51. 2111))

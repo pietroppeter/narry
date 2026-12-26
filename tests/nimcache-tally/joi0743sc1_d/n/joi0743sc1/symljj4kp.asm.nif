@@ -1,0 +1,28 @@
+(.nif27)
+(.indexat 569              )
+(stmts
+ (arch x64)
+ (type :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX50athX2e0X2epat4k2dls.dir38pj6l
+  (object
+   (fld :fld.0
+    (u 8))
+   (fld :fld.1
+    (object
+     (fld :data.0
+      (object
+       (fld :bytes.0
+        (u 64))
+       (fld :more.0
+        (ptr LongString.0.sysvq0asl))))))))
+ (type :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSstringX2e0X2eR26.fil5gtkhy
+  (object
+   (fld :fld.0
+    (u 8))
+   (fld :fld.1
+    (object
+     (fld :bytes.0
+      (u 64))
+     (fld :more.0
+      (ptr LongString.0.sysvq0asl)))))))(.index
+ (x `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX50athX2e0X2epat4k2dls.dir38pj6l 56)
+ (x `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSstringX2e0X2eR26.fil5gtkhy 280))

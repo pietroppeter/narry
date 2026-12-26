@@ -1,0 +1,34 @@
+# What trial.yml said on GitHub's Macs (macOS 15 and 26, Apple's processor, a slice of a shared machine), 26 December 2026
+##### Chrome, the figures and the loops
+stones | narry computes on your GPU (apple, through the browser). 86400 numbers a picture, 2.4 ms from the formula to the numbers, 60 pictures a second.
+apple, through the browser. The two ways to read give the same numbers, every bit.
+Numbers	Processor	GPU, at once	GPU, later
+1,000	0.3 ms	6.6 ms	4.9 ms
+100,000	5.0 ms	12 ms	4.8 ms
+1,000,000	62 ms	49 ms	20 ms
+nim js, once | 1000 | 2000 | 932 | 2.3 | 1080 | 
+nim js, later | 1000 | 2000 | 48 | 0.1 | 1166 | 
+nim js, once | 1000000 | 1000 | 565 | 1114.8 | 746 | 
+nim js, later | 1000000 | 1000 | 62 | 76.0 | 726 | 
+WebAssembly, now | 1000 | 2000 | 5 | 0.0 | 987 | the page ran 0 times meanwhile
+WebAssembly, sleeps | 1000 | 2000 | 5 | 0.0 | 414 | the page ran 77 times meanwhile
+WebAssembly, now | 1000000 | 1000 | 6 | 12.6 | 470 | the page ran 0 times meanwhile
+WebAssembly, sleeps | 1000000 | 1000 | 6 | 12.6 | 501 | the page ran 78 times meanwhile
+bell | 295.107177734375
+##### Chrome, narry's tests, after the repair of exp
+== test_float32
+passes, in 5.9 s; the GPU ran 42 kernels, and was waited for 42 times
+== test_referee
+passes, in 51.5 s; the GPU ran 9359 kernels, and was waited for 4621 times
+== test_half_the_digits
+passes, in 11.6 s; the GPU ran 3532 kernels, and was waited for 531 times
+== test_formulas
+passes, in 3.5 s; the GPU ran 149 kernels, and was waited for 69 times
+##### exp at 88.72259521484375 in Chrome, in units of the last digit (at most 4 are allowed)
+as it was | -4.589
+a barrier after the first subtraction | -0.589
+a barrier after every step | 0.411
+##### Safari
+browser | Safari 27.2
+stones | narry computes on the processor, because this browser finds no GPU. 86400 numbers a picture, 6.5 ms from the formula to the numbers, 60 pictures a second.
+It stopped: no GPU: this browser finds no GPU

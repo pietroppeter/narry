@@ -1,0 +1,14 @@
+(.nif27)
+(.indexat 333              )
+(stmts@,1,../src/narry/compat/owners.nim
+ (dce
+  (roots)
+  (offers))
+ (const@M,J :ownersAreCounted.0.~G .~G
+  (bool@E,1K,/root/.local/nimony/lib/std/system/basic_types.nim)
+  (true@C))
+ (const@G,N :handedOver.0.~A .~A
+  (bool@E,1K,/root/.local/nimony/lib/std/system/basic_types.nim)
+  (true@C)))(.index@,1,../src/narry/compat/owners.nim
+ (h ownersAreCounted.0. 106)
+ (h handedOver.0. 116))

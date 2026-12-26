@@ -1,0 +1,7 @@
+(.nif27)
+(.indexat 599              )
+(stmts@,1,../reference/values/default_dtypes_values.nim
+ (import
+  (kv sysvq0asl "../../../../../root/.local/nimony/lib/std/system.nim"))
+ (const@O,2 :defaultDtypesCases.0.~I x . string.0.sysvq0asl "narry-reference 1\0Anumpy 2.5.5\0Afunction default_dtypes\0Acase real-floating\0Atol 0\0Aarg kind str real-floating\0Aout float64 0 \3A\0Acase complex-floating\0Atol 0\0Aarg kind str complex-floating\0Aout complex128 0 \3A\0Acase integral\0Atol 0\0Aarg kind str integral\0Aout int64 0 \3A\0Acase indexing\0Atol 0\0Aarg kind str indexing\0Aout int64 0 \3A\0A"@4))(.index@,1,../reference/values/default_dtypes_values.nim
+ (x defaultDtypesCases.0. 175))

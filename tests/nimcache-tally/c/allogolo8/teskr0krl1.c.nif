@@ -1,0 +1,741 @@
+(.nif27)
+(.indexat 31043            )
+(stmts@,1,test_decompositions.nim
+ (const@O,Y :strlit.0.I4848668127051780619. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 15)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "ERROR refused\3A ")))
+ (const@9,h :strlit.0.I12092325211818548442. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 17)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "ERROR not found\3A ")))
+ (gvar@4,A :tables.0. .
+  (i 64)0@9)
+ (gvar@4,B :refusals.0. .
+  (i 64)0@B)
+ (gvar@4,C :most.0. .
+  (f 64)0.0@7)
+ (proc@L,W :toOpenArray.1.Ivfctja1.
+  (params@P,Z,/root/.local/nimony/lib/std/system/openarrays.nim
+   (param@1 :s.12
+    (pragmas
+     (constref))
+    (ptr@6 seq.0.I2itfz61.deci2zzl5)))openArray.0.Iaqioqj1.@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim
+  (pragmas@p,Z,/root/.local/nimony/lib/std/system/openarrays.nim
+   (inline)
+   (smry@L,X,test_decompositions.nim
+    (param 0 0 reads constref)))
+  (stmts@2,b,/root/.local/nimony/lib/std/system/openarrays.nim
+   (var@7 :result.19 . openArray.0.Iaqioqj1.@D,~2 .@E,~2)
+   (var@P :`x.29 .
+    (aptr@D,3t,/root/.local/nimony/lib/std/system/seqimpl.nim Trial.0.deci2zzl5@8,1S,decomposition_answers.nim).@8,1S,decomposition_answers.nim)
+   (scope@P
+    (scope@2,3u,/root/.local/nimony/lib/std/system/seqimpl.nim
+     (asgn@7,1 `x.29
+      (dot@3
+       (deref@Z,b,/root/.local/nimony/lib/std/system/openarrays.nim s.12)data.0 0))
+     (lab :returnLabel`h.30)))
+   (asgn@7 result.19
+    (oconstr@E openArray.0.Iaqioqj1.~1,~2
+     (kv@2 a.0~1 `x.29@2)
+     (kv@J len.0~3
+      (dot@3
+       (deref~1 s.12)len.0 0))))
+   (ret@T,1 result.19)))
+ (proc@A,12,/root/.local/nimony/lib/std/system/openarrays.nim :\5B\5D.11.Iggvztr`body.0.
+  (params@3,~s
+   (param@1 :x`b.3 . openArray.0.Ig73pnk.alg6wab0a@C)
+   (param@I :idx`b.3 .
+    (i@5 64)))
+  (ptr@J,~s string.0.sysvq0asl@J,k,../tools/decompositions.nim)
+  (pragmas@c,~s
+   (inline)
+   (smry~c,s
+    (param 0 0 reads escapes)
+    (param 1 1 reads)result 0))
+  (stmts~8,~r
+   (var :result.27 .
+    (ptr@R,~1 string.0.sysvq0asl@J,k,../tools/decompositions.nim).@V,~1)
+   (stmts@O
+    (asgn@7 result.27
+     (haddr@3
+      (pat
+       (dot x`b.3~1 a.0 0)idx`b.3@3))))
+   (ret@b result.27)))
+ (proc@A,12,/root/.local/nimony/lib/std/system/openarrays.nim :\5B\5D.11.Iq4ir5q1`body.0.
+  (params@3,~s
+   (param@1 :x`b.4 . openArray.0.Is78vjs1.con0ljxz8@C)
+   (param@I :idx`b.4 .
+    (i@5 64)))
+  (ptr@J,~s RefCase.0.ref3e1grm1@G,12,../tools/referee.nim)
+  (pragmas@c,~s
+   (inline)
+   (smry~c,s
+    (param 0 0 reads escapes)
+    (param 1 1 reads)result 0))
+  (stmts~8,~r
+   (var :result.35 .
+    (ptr@R,~1 RefCase.0.ref3e1grm1@G,12,../tools/referee.nim).@V,~1)
+   (stmts@O
+    (asgn@7 result.35
+     (haddr@3
+      (pat
+       (dot x`b.4~1 a.0 0)idx`b.4@3))))
+   (ret@b result.35)))
+ (proc@G,a,/root/.local/nimony/lib/std/system/openarrays.nim :len.6.Ibwknmm.
+  (params~4,~I
+   (param@1 :a.13 . openArray.0.Iaqioqj1.@C))
+  (i@3,~I 64)
+  (pragmas@J,~I
+   (inline)
+   (smry~J,I
+    (param 0 0 reads)))
+  (stmts~E,~H
+   (var@7 :result.38 .
+    (i@D,V,/root/.local/nimony/lib/std/system/basic_types.nim 64).@D,V,/root/.local/nimony/lib/std/system/basic_types.nim)
+   (asgn@7 result.38
+    (dot@3 a.13~1 len.0 0))
+   (ret@a,3 result.38)))
+ (proc@A,12,/root/.local/nimony/lib/std/system/openarrays.nim :\5B\5D.11.Iuy2gps`body.0.
+  (params@3,~s
+   (param@1 :x`b.5 . openArray.0.Iaqioqj1.@C)
+   (param@I :idx`b.5 .
+    (i@5 64)))
+  (ptr@J,~s Trial.0.deci2zzl5@8,1S,decomposition_answers.nim)
+  (pragmas@c,~s
+   (inline)
+   (smry~c,s
+    (param 0 0 reads escapes)
+    (param 1 1 reads)result 0))
+  (stmts~8,~r
+   (var :result.44 .
+    (ptr@R,~1 Trial.0.deci2zzl5@8,1S,decomposition_answers.nim).@V,~1)
+   (stmts@O
+    (asgn@7 result.44
+     (haddr@3
+      (pat
+       (dot x`b.5~1 a.0 0)idx`b.5@3))))
+   (ret@b result.44)))
+ (type@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim :openArray.0.Ig73pnk.alg6wab0a .
+  (object@5,~T .
+   (fld~N,1 :a.0 .
+    (aptr@3 string.0.sysvq0asl@J,k,../tools/decompositions.nim))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim :openArray.0.Is78vjs1.con0ljxz8 .
+  (object@5,~T .
+   (fld~N,1 :a.0 .
+    (aptr@3 RefCase.0.ref3e1grm1@G,12,../tools/referee.nim))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@Q,4F,/root/.local/nimony/lib/std/system/seqimpl.nim :seq.0.I0tuylb.ans73xenm .
+  (object~E,~49 .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 RefArg.0.ref3e1grm1@4,11,../tools/decompositions.nim))))
+ (type@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim :openArray.0.Iaqioqj1. .
+  (object@5,~T .
+   (fld~N,1 :a.0 .
+    (aptr@3 Trial.0.deci2zzl5@8,1S,decomposition_answers.nim))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@W,Z,/root/.local/nimony/lib/std/system/openarrays.nim :seq.0.Ixdx2fh1.alg6wab0a .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 string.0.sysvq0asl@J,k,../tools/decompositions.nim))))
+ (type@W,Z,/root/.local/nimony/lib/std/system/openarrays.nim :seq.0.Ikibori.con0ljxz8 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 RefCase.0.ref3e1grm1@G,12,../tools/referee.nim))))
+ (type@W,Z,/root/.local/nimony/lib/std/system/openarrays.nim :seq.0.I2itfz61.deci2zzl5 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 Trial.0.deci2zzl5@8,1S,decomposition_answers.nim))))
+ (type@D,L :`t.0.IAarraySX52efX41rgX2e0X2eref3e1grm1S1.deci2zzl5 .
+  (array RefArg.0.ref3e1grm1@4,11,../tools/decompositions.nim 1@4,11,../tools/decompositions.nim))
+ (gvar :`iniGuard.0. .
+  (bool).)
+ (proc :`ini.0.
+  (params).
+  (pragmas
+   (noinline)
+   (smry writeGlobal readGlobal callsUnknown))
+  (stmts
+   (if
+    (elif `iniGuard.0.
+     (stmts
+      (ret .))))
+   (asgn `iniGuard.0.
+    (true))
+   (call `ini.0.sysvq0asl)
+   (call `ini.0.syn1lfpjv)
+   (var@C,D :`x.0 . seq.0.Ixdx2fh1.alg6wab0a@7,p,../tools/decompositions.nim
+    (call decompositionCases.0.dectcgkg81))
+   (var@U,D :`x.1 . openArray.0.Ig73pnk.alg6wab0a@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim
+    (call toOpenArray.1.I6b60gk1.con0ljxz8
+     (haddr~I `x.0)))
+   (scope@4,D
+    (stmts@2,10,/root/.local/nimony/lib/std/system/openarrays.nim
+     (var@4 :`ii.0 .
+      (i@3,~s 64)0@4)
+     (var@A,1 :`ii.1 .
+      (i@7,~j 64)
+      (call len.6.Igv2wyu1.con0ljxz8 `x.1@U,E,test_decompositions.nim))
+     (ite@,1
+      (lt@8 `ii.0~2 `ii.1@2)
+      (stmts
+       (loop
+        (stmts
+         (stmts@2,1
+          (scope
+           (var@6 :`ii.2 .
+            (ptr@J,~s string.0.sysvq0asl@J,k,../tools/decompositions.nim)
+            (call \5B\5D.11.Iggvztr`body.0. `x.1@U,E,test_decompositions.nim `ii.0@2))
+           (scope@4,E,test_decompositions.nim
+            (var@2,1 :`ii.4 . RefFile.0.ref3e1grm1@G,6j,../tools/referee.nim
+             (call@7 parseReference.0.ref3e1grm1
+              (deref@F `ii.2)))
+            (stmts@2,R,/root/.local/nimony/lib/std/assertions.nim
+             (stmts@2,6
+              (var@N,G,test_decompositions.nim :`ii.5 .
+               (i@D,3l,/root/.local/nimony/lib/std/system/seqimpl.nim 64)
+               (call len.3.Ixq6taz.alg6wab0a
+                (dot~A `ii.4~4 problems.0 0)))
+              (ite
+               (not@3
+                (eq@R,G,test_decompositions.nim `ii.5~4 0@3))
+               (stmts@2,1
+                (scope
+                 (call failedAssertImpl.0.assy765wm
+                  (oconstr@T,~8 string.0.sysvq0asl
+                   (kv bytes.0 0u)
+                   (kv more.0
+                    (nil)))))).@V,~7)))
+            (var@B,3 :`ii.6 . openArray.0.Is78vjs1.con0ljxz8@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim
+             (call toOpenArray.1.I95j6tz.con0ljxz8
+              (haddr
+               (dot `ii.4~4 cases.0 0))))
+            (scope@2,3
+             (stmts@2,10,/root/.local/nimony/lib/std/system/openarrays.nim
+              (var@4 :`ii.22 .
+               (i@3,~s 64)0@4)
+              (var@A,1 :`ii.23 .
+               (i@7,~j 64)
+               (call len.6.Ijtdt35.con0ljxz8 `ii.6@F,H,test_decompositions.nim))
+              (ite@,1
+               (lt@8 `ii.22~2 `ii.23@2)
+               (stmts
+                (loop
+                 (stmts
+                  (stmts@2,1
+                   (scope
+                    (var@6 :`ii.24 .
+                     (ptr@J,~s RefCase.0.ref3e1grm1@G,12,../tools/referee.nim)
+                     (call \5B\5D.11.Iq4ir5q1`body.0. `ii.6@F,H,test_decompositions.nim `ii.22@2))
+                    (scope@6,H,test_decompositions.nim
+                     (asgn@5,1 tables.0.
+                      (add@9
+                       (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)tables.0.~7 1@2))
+                     (var@2,2 :`ii.26 . seq.0.I0tuylb.ans73xenm@H,w,../tools/referee.nim
+                      (call@7 =dup.1.Iagbclt.ans73xenm
+                       (dot
+                        (deref~1 `ii.24)answers.0 0)))
+                     (var@1,3 :`ii.27 . string.0.sysvq0asl@S,8P,../tools/referee.nim
+                      (call answerText.0.ref3e1grm1
+                       (haddr@B
+                        (deref `ii.24))
+                       (oconstr@E string.0.sysvq0asl
+                        (kv bytes.0 32481168685363718u)
+                        (kv more.0
+                         (nil)))))
+                     (var@9,1h,/root/.local/nimony/lib/std/system/comparisons.nim :`ii.28 .
+                      (bool@G,F8,/root/.local/nimony/lib/std/system/stringimpl.nim)
+                      (call ==.21.sysvq0asl `ii.27@7,K,test_decompositions.nim
+                       (oconstr@Y,K,test_decompositions.nim string.0.sysvq0asl
+                        (kv bytes.0 0u)
+                        (kv more.0
+                         (nil)))))
+                     (ite~2,3
+                      (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim `ii.28@7)
+                      (stmts@2,1
+                       (scope
+                        (asgn@9 refusals.0.
+                         (add@B
+                          (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)refusals.0.~9 1@2))
+                        (var@8,1 :`ii.29 . RefArg.0.ref3e1grm1@4,11,../tools/decompositions.nim
+                         (call refused.0.dectcgkg81))
+                        (var@8,1 :`tmp.0 . RefArg.0.ref3e1grm1@4,11,../tools/decompositions.nim `ii.29)
+                        (call@4,1 =destroy.1.Iyihpmo1.ans73xenm `ii.26)
+                        (asgn@4,1 `ii.26
+                         (call@2 \40.0.Iw2yr7t.deci2zzl5
+                          (aconstr@1 `t.0.IAarraySX52efX41rgX2e0X2eref3e1grm1S1.deci2zzl5 `tmp.0@1))))).@A,2)
+                     (var@2,6 :`ii.30 . Finding.0.dectcgkg81@W,7Q,../tools/decompositions.nim
+                      (call@8 judge.0.dectcgkg81
+                       (haddr@6
+                        (deref `ii.24))`ii.26@9))
+                     (ite~2,7
+                      (not@3
+                       (dot@9 `ii.30~5 ok.0 0))
+                      (stmts@H
+                       (scope
+                        (stmts@2,7R,/root/.local/nimony/lib/std/syncio.nim
+                         (stmts@2,2
+                          (var@19,O,test_decompositions.nim :`ii.31 . string.0.sysvq0asl
+                           (call~X =dup.2.sysvq0asl
+                            (dot
+                             (deref~1 `ii.24)function.0 0)))
+                          (var@19,O,test_decompositions.nim :`ii.32 . string.0.sysvq0asl
+                           (call~E =dup.2.sysvq0asl
+                            (dot
+                             (deref~1 `ii.24)label.0 0)))
+                          (var@1G,O,test_decompositions.nim :`ii.33 .
+                           (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim string.0.sysvq0asl@J,k,../tools/decompositions.nim)
+                           (call \5B\5D.8.Io06vsh1.dra68ls39
+                            (haddr
+                             (dot `ii.30~5 problems.0 0))0@A))
+                          (var@19,O,test_decompositions.nim :`ii.34 . string.0.sysvq0asl
+                           (call@7 =dup.2.sysvq0asl
+                            (deref `ii.33)))
+                          (var@19,O,test_decompositions.nim :`ii.35 .
+                           (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+                           (call len.4.sysvq0asl `ii.31))
+                          (var@19,O,test_decompositions.nim :`ii.36 .
+                           (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+                           (call len.4.sysvq0asl `ii.32))
+                          (var@19,O,test_decompositions.nim :`ii.37 .
+                           (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+                           (call len.4.sysvq0asl `ii.34))
+                          (var@19,O,test_decompositions.nim :`ii.38 . string.0.sysvq0asl
+                           (call newStringOfCap.0.sysvq0asl
+                            (add
+                             (i 64)
+                             (add
+                              (i 64)
+                              (add
+                               (i 64)`ii.35 `ii.36)`ii.37)9)))
+                          (call@19,O,test_decompositions.nim add.2.sysvq0asl
+                           (haddr `ii.38)
+                           (oconstr~j string.0.sysvq0asl
+                            (kv bytes.0 9097699891758342u)
+                            (kv more.0
+                             (nil))))
+                          (call@19,O,test_decompositions.nim add.2.sysvq0asl
+                           (haddr `ii.38)`ii.31)
+                          (call@19,O,test_decompositions.nim add.2.sysvq0asl
+                           (haddr `ii.38)
+                           (oconstr~L string.0.sysvq0asl
+                            (kv bytes.0 8193u)
+                            (kv more.0
+                             (nil))))
+                          (call@19,O,test_decompositions.nim add.2.sysvq0asl
+                           (haddr `ii.38)`ii.32)
+                          (call@19,O,test_decompositions.nim add.2.sysvq0asl
+                           (haddr `ii.38)
+                           (oconstr~5 string.0.sysvq0asl
+                            (kv bytes.0 2112002u)
+                            (kv more.0
+                             (nil))))
+                          (call@19,O,test_decompositions.nim add.2.sysvq0asl
+                           (haddr `ii.38)`ii.34)
+                          (call write.0.syn1lfpjv stdout.0.syn1lfpjv@6 `ii.38@19,O,test_decompositions.nim))
+                         (call@,3 write.7.syn1lfpjv stdout.0.syn1lfpjv@6 '\0A'@E))
+                        (call =destroy.2.sysvq0asl `ii.38)
+                        (call =destroy.2.sysvq0asl `ii.34)
+                        (call =destroy.2.sysvq0asl `ii.32)
+                        (call =destroy.2.sysvq0asl `ii.31))).@H)
+                     (stmts@2,R,/root/.local/nimony/lib/std/assertions.nim
+                      (stmts@2,6
+                       (ite
+                        (not@3
+                         (dot@G,P,test_decompositions.nim `ii.30~5 ok.0 0))
+                        (stmts@2,1
+                         (scope
+                          (call failedAssertImpl.0.assy765wm
+                           (oconstr@T,~8 string.0.sysvq0asl
+                            (kv bytes.0 0u)
+                            (kv more.0
+                             (nil)))))).@V,~7)))
+                     (ite~2,9
+                      (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim most.0.@K,Q,test_decompositions.nim
+                       (dot@C,Q,test_decompositions.nim `ii.30~5 back.0 0))
+                      (stmts@M
+                       (scope
+                        (asgn@5 most.0.
+                         (dot@7 `ii.30~5 back.0 0)))).@Y)
+                     (ite~2,A
+                      (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim most.0.@M,R,test_decompositions.nim
+                       (dot@C,R,test_decompositions.nim `ii.30~5 square.0 0))
+                      (stmts@O
+                       (scope
+                        (asgn@5 most.0.
+                         (dot@7 `ii.30~5 square.0 0)))).@a)
+                     (ite~2,B
+                      (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim most.0.@M,S,test_decompositions.nim
+                       (dot@C,S,test_decompositions.nim `ii.30~5 values.0 0))
+                      (stmts@O
+                       (scope
+                        (asgn@5 most.0.
+                         (dot@7 `ii.30~5 values.0 0)))).@a)
+                     (call =destroy_SX46indingX2e0X2edectcgkg81.0.dectcgkg81
+                      (haddr `ii.30))
+                     (call =destroy.2.sysvq0asl `ii.27)
+                     (call =destroy.1.Iyihpmo1.ans73xenm `ii.26))
+                    (asgn@,1 `ii.22@4
+                     (add
+                      (i@Q,53,/root/.local/nimony/lib/std/system/alloc.nim 64)`ii.22@4 1))))
+                  (asgn@A `ii.23
+                   (call len.6.Ijtdt35.con0ljxz8 `ii.6@F,H,test_decompositions.nim))
+                  (continue
+                   (lt@8 `ii.22~2 `ii.23@2))))).@A)
+              (lab@,1 :`ii.25)))
+            (lab@2,3 :`ii.21)
+            (call =destroy_SX52efX46ileX2e0X2eref3e1grm1.0.ref3e1grm1
+             (haddr `ii.4)))
+           (asgn@,1 `ii.0@4
+            (add
+             (i@Q,53,/root/.local/nimony/lib/std/system/alloc.nim 64)`ii.0@4 1))))
+         (asgn@A `ii.1
+          (call len.6.Igv2wyu1.con0ljxz8 `x.1@U,E,test_decompositions.nim))
+         (continue
+          (lt@8 `ii.0~2 `ii.1@2))))).@A)
+     (lab@,1 :`ii.3)))
+   (lab@4,D :´lx.0)
+   (ite@E,S
+    (not
+     (eq tables.0.~7 308@3))
+    (stmts
+     (jmp ´ct.4)).)
+   (lab@Y,S :´cz.6)
+   (ite@Y,S
+    (eq refusals.0.~9 24@3)
+    (stmts
+     (jmp ´ce.5)).)
+   (lab@4,X,/root/.local/nimony/lib/std/assertions.nim :´ct.4)
+   (scope@6,Y,/root/.local/nimony/lib/std/assertions.nim
+    (call failedAssertImpl.0.assy765wm
+     (oconstr@T,~8 string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil)))))
+   (lab@4,X,/root/.local/nimony/lib/std/assertions.nim :´ce.5)
+   (ite@4,X,/root/.local/nimony/lib/std/assertions.nim
+    (not@3
+     (lt@C,V,test_decompositions.nim most.0.~5
+      (suf@A 3.3333333333333335 "f64")))
+    (stmts@2,1
+     (scope
+      (call failedAssertImpl.0.assy765wm
+       (oconstr@T,~8 string.0.sysvq0asl
+        (kv bytes.0 0u)
+        (kv more.0
+         (nil)))))).@V,~7)
+   (var@9,W :`x.11 . seq.0.I2itfz61.deci2zzl5@7,1S,decomposition_answers.nim
+    (call rightAnswers.0.deci2zzl5))
+   (var@L,W :`x.12 . openArray.0.Iaqioqj1.@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim
+    (call toOpenArray.1.Ivfctja1.
+     (haddr~C `x.11)))
+   (scope@4,W
+    (stmts@2,10,/root/.local/nimony/lib/std/system/openarrays.nim
+     (var@4 :`ii.39 .
+      (i@3,~s 64)0@4)
+     (var@A,1 :`ii.40 .
+      (i@7,~j 64)
+      (call len.6.Ibwknmm. `x.12@L,X,test_decompositions.nim))
+     (ite@,1
+      (lt@8 `ii.39~2 `ii.40@2)
+      (stmts
+       (loop
+        (stmts
+         (stmts@2,1
+          (scope
+           (var@6 :`ii.41 .
+            (ptr@J,~s Trial.0.deci2zzl5@8,1S,decomposition_answers.nim)
+            (call \5B\5D.11.Iuy2gps`body.0. `x.12@L,X,test_decompositions.nim `ii.39@2))
+           (scope@4,X,test_decompositions.nim
+            (var@2,1 :`ii.43 . Finding.0.dectcgkg81@W,7Q,../tools/decompositions.nim
+             (call@8 judge.0.dectcgkg81
+              (haddr@7
+               (dot
+                (deref~1 `ii.41)c.0 0))
+              (dot@C
+               (deref~1 `ii.41)got.0 0)))
+            (ite~2,2
+             (not@3
+              (dot@9 `ii.43~5 ok.0 0))
+             (stmts@H
+              (scope
+               (stmts@2,7R,/root/.local/nimony/lib/std/syncio.nim
+                (stmts@2,2
+                 (var@w,Z,test_decompositions.nim :`ii.44 . string.0.sysvq0asl
+                  (call~D =dup.2.sysvq0asl
+                   (dot
+                    (deref~1 `ii.41)what.0 0)))
+                 (var@13,Z,test_decompositions.nim :`ii.45 .
+                  (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim string.0.sysvq0asl@J,k,../tools/decompositions.nim)
+                  (call \5B\5D.8.Io06vsh1.dra68ls39
+                   (haddr
+                    (dot `ii.43~5 problems.0 0))0@A))
+                 (var@w,Z,test_decompositions.nim :`ii.46 . string.0.sysvq0asl
+                  (call@7 =dup.2.sysvq0asl
+                   (deref `ii.45)))
+                 (var@w,Z,test_decompositions.nim :`ii.47 .
+                  (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+                  (call len.4.sysvq0asl `ii.44))
+                 (var@w,Z,test_decompositions.nim :`ii.48 .
+                  (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+                  (call len.4.sysvq0asl `ii.46))
+                 (var@w,Z,test_decompositions.nim :`ii.49 . string.0.sysvq0asl
+                  (call newStringOfCap.0.sysvq0asl
+                   (add
+                    (i 64)
+                    (add
+                     (i 64)`ii.47 `ii.48)17)))
+                 (call@w,Z,test_decompositions.nim add.2.sysvq0asl
+                  (haddr `ii.49)
+                  (oconstr~Y string.0.sysvq0asl
+                   (kv bytes.0 8223663420215543294u)
+                   (kv more.0
+                    (addr strlit.0.I4848668127051780619.))))
+                 (call@w,Z,test_decompositions.nim add.2.sysvq0asl
+                  (haddr `ii.49)`ii.44)
+                 (call@w,Z,test_decompositions.nim add.2.sysvq0asl
+                  (haddr `ii.49)
+                  (oconstr~5 string.0.sysvq0asl
+                   (kv bytes.0 2112002u)
+                   (kv more.0
+                    (nil))))
+                 (call@w,Z,test_decompositions.nim add.2.sysvq0asl
+                  (haddr `ii.49)`ii.46)
+                 (call write.0.syn1lfpjv stdout.0.syn1lfpjv@6 `ii.49@w,Z,test_decompositions.nim))
+                (call@,3 write.7.syn1lfpjv stdout.0.syn1lfpjv@6 '\0A'@E))
+               (call =destroy.2.sysvq0asl `ii.49)
+               (call =destroy.2.sysvq0asl `ii.46)
+               (call =destroy.2.sysvq0asl `ii.44))).@H)
+            (stmts@2,R,/root/.local/nimony/lib/std/assertions.nim
+             (stmts@2,6
+              (ite
+               (not@3
+                (dot@E,a,test_decompositions.nim `ii.43~5 ok.0 0))
+               (stmts@2,1
+                (scope
+                 (call failedAssertImpl.0.assy765wm
+                  (oconstr@T,~8 string.0.sysvq0asl
+                   (kv bytes.0 0u)
+                   (kv more.0
+                    (nil)))))).@V,~7)))
+            (call =destroy_SX46indingX2e0X2edectcgkg81.0.dectcgkg81
+             (haddr `ii.43)))
+           (asgn@,1 `ii.39@4
+            (add
+             (i@Q,53,/root/.local/nimony/lib/std/system/alloc.nim 64)`ii.39@4 1))))
+         (asgn@A `ii.40
+          (call len.6.Ibwknmm. `x.12@L,X,test_decompositions.nim))
+         (continue
+          (lt@8 `ii.39~2 `ii.40@2))))).@A)
+     (lab@,1 :`ii.42)))
+   (lab@4,W :´lx.7)
+   (var@9,b :`x.16 . seq.0.I2itfz61.deci2zzl5@7,2P,decomposition_answers.nim
+    (call wrongAnswers.0.deci2zzl5))
+   (var@L,b :`x.17 . openArray.0.Iaqioqj1.@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim
+    (call toOpenArray.1.Ivfctja1.
+     (haddr~C `x.16)))
+   (scope@4,b
+    (stmts@2,10,/root/.local/nimony/lib/std/system/openarrays.nim
+     (var@4 :`ii.50 .
+      (i@3,~s 64)0@4)
+     (var@A,1 :`ii.51 .
+      (i@7,~j 64)
+      (call len.6.Ibwknmm. `x.17@L,c,test_decompositions.nim))
+     (ite@,1
+      (lt@8 `ii.50~2 `ii.51@2)
+      (stmts
+       (loop
+        (stmts
+         (stmts@2,1
+          (scope
+           (var@6 :`ii.52 .
+            (ptr@J,~s Trial.0.deci2zzl5@8,1S,decomposition_answers.nim)
+            (call \5B\5D.11.Iuy2gps`body.0. `x.17@L,c,test_decompositions.nim `ii.50@2))
+           (scope@4,c,test_decompositions.nim
+            (var@2,1 :`ii.54 . Finding.0.dectcgkg81@W,7Q,../tools/decompositions.nim
+             (call@8 judge.0.dectcgkg81
+              (haddr@7
+               (dot
+                (deref~1 `ii.52)c.0 0))
+              (dot@C
+               (deref~1 `ii.52)got.0 0)))
+            (var@2,2 :`ii.55 .
+             (bool@C,h,/root/.local/nimony/lib/std/system/basic_types.nim)
+             (false@7))
+            (var@C,3 :`ii.56 . openArray.0.Ig73pnk.alg6wab0a@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim
+             (call toOpenArray.1.I6b60gk1.con0ljxz8
+              (haddr
+               (dot `ii.54~5 problems.0 0))))
+            (scope@2,3
+             (stmts@2,10,/root/.local/nimony/lib/std/system/openarrays.nim
+              (var@4 :`ii.71 .
+               (i@3,~s 64)0@4)
+              (var@A,1 :`ii.72 .
+               (i@7,~j 64)
+               (call len.6.Igv2wyu1.con0ljxz8 `ii.56@G,f,test_decompositions.nim))
+              (ite@,1
+               (lt@8 `ii.71~2 `ii.72@2)
+               (stmts
+                (loop
+                 (stmts
+                  (stmts@2,1
+                   (scope
+                    (var@6 :`ii.73 .
+                     (ptr@J,~s string.0.sysvq0asl@J,k,../tools/decompositions.nim)
+                     (call \5B\5D.11.Iggvztr`body.0. `ii.56@G,f,test_decompositions.nim `ii.71@2))
+                    (scope@6,f,test_decompositions.nim
+                     (var@3,1 :`ii.75 .
+                      (bool@G,F8,/root/.local/nimony/lib/std/system/stringimpl.nim)
+                      (call ==.21.sysvq0asl
+                       (deref~2 `ii.73)
+                       (dot@4
+                        (deref~1 `ii.52)complaint.0 0)))
+                     (ite~2,1 `ii.75@5
+                      (stmts@L
+                       (scope
+                        (asgn@5 `ii.55
+                         (true@2)))).@S))
+                    (asgn@,1 `ii.71@4
+                     (add
+                      (i@Q,53,/root/.local/nimony/lib/std/system/alloc.nim 64)`ii.71@4 1))))
+                  (asgn@A `ii.72
+                   (call len.6.Igv2wyu1.con0ljxz8 `ii.56@G,f,test_decompositions.nim))
+                  (continue
+                   (lt@8 `ii.71~2 `ii.72@2))))).@A)
+              (lab@,1 :`ii.74)))
+            (lab@2,3 :`ii.59)
+            (ite@6,5
+             (dot `ii.54~5 ok.0 0)
+             (stmts
+              (jmp `ii.61)).)
+            (lab@D,5 :`ii.60)
+            (ite@H,5 `ii.55
+             (stmts
+              (jmp `ii.67)).)
+            (lab~2,5 :`ii.61)
+            (scope@,6
+             (stmts@2,7R,/root/.local/nimony/lib/std/syncio.nim
+              (stmts@2,2
+               (var@T,i,test_decompositions.nim :`ii.62 . string.0.sysvq0asl@G,Gk,/root/.local/nimony/lib/std/system/stringimpl.nim
+                (call &.3.sysvq0asl
+                 (oconstr~K string.0.sysvq0asl
+                  (kv bytes.0 7935433044063831550u)
+                  (kv more.0
+                   (addr strlit.0.I12092325211818548442.)))
+                 (dot@3
+                  (deref~1 `ii.52)what.0 0)))
+               (call write.0.syn1lfpjv stdout.0.syn1lfpjv@6 `ii.62@T,i,test_decompositions.nim))
+              (call@,3 write.7.syn1lfpjv stdout.0.syn1lfpjv@6 '\0A'@E))
+             (var@E,1 :`ii.63 . openArray.0.Ig73pnk.alg6wab0a@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim
+              (call toOpenArray.1.I6b60gk1.con0ljxz8
+               (haddr
+                (dot `ii.54~5 problems.0 0))))
+             (scope@4,1
+              (stmts@2,10,/root/.local/nimony/lib/std/system/openarrays.nim
+               (var@4 :`ii.76 .
+                (i@3,~s 64)0@4)
+               (var@A,1 :`ii.77 .
+                (i@7,~j 64)
+                (call len.6.Igv2wyu1.con0ljxz8 `ii.63@I,j,test_decompositions.nim))
+               (ite@,1
+                (lt@8 `ii.76~2 `ii.77@2)
+                (stmts
+                 (loop
+                  (stmts
+                   (stmts@2,1
+                    (scope
+                     (var@6 :`ii.78 .
+                      (ptr@J,~s string.0.sysvq0asl@J,k,../tools/decompositions.nim)
+                      (call \5B\5D.11.Iggvztr`body.0. `ii.63@I,j,test_decompositions.nim `ii.76@2))
+                     (scope@8,j,test_decompositions.nim
+                      (stmts@2,7R,/root/.local/nimony/lib/std/syncio.nim
+                       (stmts@2,2
+                        (var@d,j,test_decompositions.nim :`ii.80 . string.0.sysvq0asl@G,Gk,/root/.local/nimony/lib/std/system/stringimpl.nim
+                         (call &.3.sysvq0asl
+                          (oconstr~5 string.0.sysvq0asl
+                           (kv bytes.0 2105346u)
+                           (kv more.0
+                            (nil)))
+                          (deref@2 `ii.78)))
+                        (call write.0.syn1lfpjv stdout.0.syn1lfpjv@6 `ii.80@d,j,test_decompositions.nim))
+                       (call@,3 write.7.syn1lfpjv stdout.0.syn1lfpjv@6 '\0A'@E))
+                      (call =destroy.2.sysvq0asl `ii.80))
+                     (asgn@,1 `ii.76@4
+                      (add
+                       (i@Q,53,/root/.local/nimony/lib/std/system/alloc.nim 64)`ii.76@4 1))))
+                   (asgn@A `ii.77
+                    (call len.6.Igv2wyu1.con0ljxz8 `ii.63@I,j,test_decompositions.nim))
+                   (continue
+                    (lt@8 `ii.76~2 `ii.77@2))))).@A)
+               (lab@,1 :`ii.79)))
+             (lab@4,1 :`ii.66)
+             (call =destroy.2.sysvq0asl `ii.62))
+            (lab~2,5 :`ii.67)
+            (stmts@2,R,/root/.local/nimony/lib/std/assertions.nim
+             (stmts@2,6
+              (ite@I,k,test_decompositions.nim
+               (dot `ii.54~5 ok.0 0)
+               (stmts
+                (jmp `ii.69)).)
+              (lab@Q,k,test_decompositions.nim :`ii.68)
+              (ite@Q,k,test_decompositions.nim `ii.55
+               (stmts
+                (jmp `ii.70)).)
+              (lab :`ii.69)
+              (scope@2,1
+               (call failedAssertImpl.0.assy765wm
+                (oconstr@T,~8 string.0.sysvq0asl
+                 (kv bytes.0 0u)
+                 (kv more.0
+                  (nil)))))
+              (lab :`ii.70)))
+            (call =destroy_SX46indingX2e0X2edectcgkg81.0.dectcgkg81
+             (haddr `ii.54)))
+           (asgn@,1 `ii.50@4
+            (add
+             (i@Q,53,/root/.local/nimony/lib/std/system/alloc.nim 64)`ii.50@4 1))))
+         (asgn@A `ii.51
+          (call len.6.Ibwknmm. `x.17@L,c,test_decompositions.nim))
+         (continue
+          (lt@8 `ii.50~2 `ii.51@2))))).@A)
+     (lab@,1 :`ii.53)))
+   (lab@4,b :´lx.9)
+   (call =destroy.1.Ij7gs7m.deci2zzl5 `x.16)
+   (call =destroy.1.Ij7gs7m.deci2zzl5 `x.11)
+   (call =destroy.1.Ivioh0a.alg6wab0a `x.0))))(.index@,1,test_decompositions.nim
+ (h strlit.0.I4848668127051780619. 71)
+ (h strlit.0.I12092325211818548442. 196)
+ (h tables.0. 199)
+ (h refusals.0. 37)
+ (h most.0. 39)
+ (x toOpenArray.1.Ivfctja1. 37)
+ (x \5B\5D.11.Iggvztr`body.0. 1097)
+ (x \5B\5D.11.Iq4ir5q1`body.0. 593)
+ (x len.6.Ibwknmm. 587)
+ (x \5B\5D.11.Iuy2gps`body.0. 451)
+ (h openArray.0.Ig73pnk.alg6wab0a 581)
+ (h openArray.0.Is78vjs1.con0ljxz8 232)
+ (h seq.0.I0tuylb.ans73xenm 229)
+ (h openArray.0.Iaqioqj1. 230)
+ (h seq.0.Ixdx2fh1.alg6wab0a 222)
+ (h seq.0.Ikibori.con0ljxz8 276)
+ (h seq.0.I2itfz61.deci2zzl5 271)
+ (h `t.0.IAarraySX52efX41rgX2e0X2eref3e1grm1S1.deci2zzl5 274)
+ (h `iniGuard.0. 166)
+ (x `ini.0. 34))

@@ -1,0 +1,153 @@
+(.nif27)
+(.indexat 2406             )
+(stmts
+ (arch x64)
+ (rodata :strlit.0.I13534721643959242165. "\14\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\5BAssertion Failure\5D ")
+ (proc :raiseAssert.0.
+  (params
+   (param :`p0.0
+    (regs
+     (rdi)
+     (rsi))
+    (object
+     (fld :bytes.0
+      (u 64))
+     (fld :more.0
+      (ptr LongString.0.sysvq0asl)))))
+  (result)
+  (clobber)
+  (stmts
+   (push
+    (r12))
+   (push
+    (r13))
+   (sub
+    (rsp)
+    (ssize 8))
+   (mov
+    (r12)
+    (rdi))
+   (mov
+    (r13)
+    (rsi))
+   (prepare write.0.syn1lfpjv
+    (gload
+     (rdi)stdout.0.syn1lfpjv)
+    (mov
+     (arg `p0.0)
+     (rdi))
+    (var :`aggtmp62.0
+     (s)string.0.sysvq0asl)
+    (rebind :`tmp0.0
+     (i 64)
+     (r10))
+    (mov `tmp0.0 8390880602273963006)
+    (mov
+     (mem
+      (dot `aggtmp62.0 bytes.0))`tmp0.0)
+    (kill `tmp0.0)
+    (rebind :`tmp1.0
+     (ptr LongString.0.sysvq0asl)
+     (r10))
+    (lea `tmp1.0 strlit.0.I13534721643959242165.)
+    (mov
+     (mem
+      (dot `aggtmp62.0 more.0))
+     (cast
+      (ptr LongString.0.sysvq0asl)`tmp1.0))
+    (kill `tmp1.0)
+    (mov
+     (rsi)
+     (cast
+      (u 64)
+      (mem `aggtmp62.0 0)))
+    (mov
+     (arg `p1.0 0)
+     (rsi))
+    (mov
+     (rdx)
+     (cast
+      (u 64)
+      (mem `aggtmp62.0 8)))
+    (mov
+     (arg `p1.0 1)
+     (rdx))
+    (call))
+   (prepare write.0.syn1lfpjv
+    (gload
+     (rdi)stdout.0.syn1lfpjv)
+    (mov
+     (arg `p0.0)
+     (rdi))
+    (mov
+     (rsi)
+     (r12))
+    (mov
+     (arg `p1.0 0)
+     (rsi))
+    (mov
+     (rdx)
+     (r13))
+    (mov
+     (arg `p1.0 1)
+     (rdx))
+    (call))
+   (prepare write.7.syn1lfpjv
+    (gload
+     (rdi)stdout.0.syn1lfpjv)
+    (mov
+     (arg `p0.0)
+     (rdi))
+    (mov
+     (rsi)10)
+    (mov
+     (arg `p1.0)
+     (rsi))
+    (call))
+   (prepare quit.0.syn1lfpjv
+    (mov
+     (rdi)1)
+    (mov
+     (arg `p0.0)
+     (rdi))
+    (popframe)
+    (tailcall))
+   (add
+    (rsp)
+    (ssize 8))
+   (pop
+    (r13))
+   (pop
+    (r12))
+   (ret)))
+ (proc :failedAssertImpl.0.
+  (params
+   (param :`p0.0
+    (regs
+     (rdi)
+     (rsi))
+    (object
+     (fld :bytes.0
+      (u 64))
+     (fld :more.0
+      (ptr LongString.0.sysvq0asl)))))
+  (result)
+  (clobber)
+  (stmts
+   (sub
+    (rsp)8)
+   (prepare raiseAssert.0.
+    (mov
+     (arg `p0.0 0)
+     (rdi))
+    (mov
+     (arg `p0.0 1)
+     (rsi))
+    (popframe)
+    (tailcall))
+   (add
+    (rsp)8)
+   (ret))))(.index
+ (x strlit.0.I13534721643959242165. 56)
+ (x raiseAssert.0. 142)
+ (x failedAssertImpl.0. 1796))

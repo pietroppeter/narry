@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I5932424340309693893" strlit.0.I5932424340309693893.bit4e6w6x1))
+ (live
+  (mod "bit4e6w6x1" bitwiseInvertCases.0.bit4e6w6x1 strlit.0.I5932424340309693893.bit4e6w6x1)))

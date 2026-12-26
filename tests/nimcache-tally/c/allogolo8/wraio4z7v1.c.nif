@@ -1,0 +1,573 @@
+(.nif27)
+(.indexat 10948            )
+(stmts@,1,../src/narry/compat/wrapping.nim
+ (proc@2,Q :plus.0.@5
+  (params@A
+   (param@1 :a.0 .
+    (i@6 8))
+   (param@4 :b.0 .
+    (i@3 8)))
+  (i@E 8)
+  (pragmas@T
+   (inline)
+   (smry~T callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)))
+  (stmts@2,1
+   (var :result.0 .
+    (i@F,~1 8).@F,~1)
+   (asgn@7,9 result.0
+    (call@4 \2B%.0.sysvq0asl a.0~2 b.0@3))
+   (ret@E,9 result.0)))
+ (proc@2,b :minus.0.@5
+  (params@B
+   (param@1 :a.1 .
+    (i@6 8))
+   (param@4 :b.1 .
+    (i@3 8)))
+  (i@E 8)
+  (pragmas@U
+   (inline)
+   (smry~U callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)))
+  (stmts@2,1
+   (var :result.1 .
+    (i@F,~C 8).@F,~C)
+   (asgn@7,9 result.1
+    (call@4 \2D%.0.sysvq0asl a.1~2 b.1@3))
+   (ret@E,9 result.1)))
+ (proc@2,m :times.0.@5
+  (params@B
+   (param@1 :a.2 .
+    (i@6 8))
+   (param@4 :b.2 .
+    (i@3 8)))
+  (i@E 8)
+  (pragmas@U
+   (inline)
+   (smry~U callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)))
+  (stmts@2,1
+   (var :result.2 .
+    (i@F,~N 8).@F,~N)
+   (asgn@7,9 result.2
+    (call@4 *%.0.sysvq0asl a.2~2 b.2@3))
+   (ret@E,9 result.2)))
+ (proc@2,x :plus.1.@5
+  (params@A
+   (param@1 :a.3 .
+    (i@6 16))
+   (param@4 :b.3 .
+    (i@3 16)))
+  (i@F 16)
+  (pragmas@V
+   (inline)
+   (smry~V callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)))
+  (stmts@i
+   (var@2 :result.3 .
+    (i~T 16).~T)
+   (asgn@2 result.3
+    (call \2B%.1.sysvq0asl a.3~2 b.3@3))
+   (ret@5 result.3)))
+ (proc@2,y :minus.1.@5
+  (params@B
+   (param@1 :a.4 .
+    (i@6 16))
+   (param@4 :b.4 .
+    (i@3 16)))
+  (i@F 16)
+  (pragmas@W
+   (inline)
+   (smry~W callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)))
+  (stmts@j
+   (var@2 :result.4 .
+    (i~U,~1 16).~U,~1)
+   (asgn@2 result.4
+    (call \2D%.1.sysvq0asl a.4~2 b.4@3))
+   (ret@5 result.4)))
+ (proc@2,z :times.1.@5
+  (params@B
+   (param@1 :a.5 .
+    (i@6 16))
+   (param@4 :b.5 .
+    (i@3 16)))
+  (i@F 16)
+  (pragmas@W
+   (inline)
+   (smry~W callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)))
+  (stmts@j
+   (var@2 :result.5 .
+    (i~U,~2 16).~U,~2)
+   (asgn@2 result.5
+    (call *%.1.sysvq0asl a.5~2 b.5@3))
+   (ret@5 result.5)))
+ (proc@2,10 :plus.2.@5
+  (params@A
+   (param@1 :a.6 .
+    (i@6 32))
+   (param@4 :b.6 .
+    (i@3 32)))
+  (i@F 32)
+  (pragmas@V
+   (inline)
+   (smry~V callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)))
+  (stmts@i
+   (var@2 :result.6 .
+    (i~T 32).~T)
+   (asgn@2 result.6
+    (call \2B%.2.sysvq0asl a.6~2 b.6@3))
+   (ret@5 result.6)))
+ (proc@2,11 :minus.2.@5
+  (params@B
+   (param@1 :a.7 .
+    (i@6 32))
+   (param@4 :b.7 .
+    (i@3 32)))
+  (i@F 32)
+  (pragmas@W
+   (inline)
+   (smry~W callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)))
+  (stmts@j
+   (var@2 :result.7 .
+    (i~U,~1 32).~U,~1)
+   (asgn@2 result.7
+    (call \2D%.2.sysvq0asl a.7~2 b.7@3))
+   (ret@5 result.7)))
+ (proc@2,12 :times.2.@5
+  (params@B
+   (param@1 :a.8 .
+    (i@6 32))
+   (param@4 :b.8 .
+    (i@3 32)))
+  (i@F 32)
+  (pragmas@W
+   (inline)
+   (smry~W callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)))
+  (stmts@j
+   (var@2 :result.8 .
+    (i~U,~2 32).~U,~2)
+   (asgn@2 result.8
+    (call *%.2.sysvq0asl a.8~2 b.8@3))
+   (ret@5 result.8)))
+ (proc@,14 :plus.3.@5
+  (params@A
+   (param@1 :a.9 .
+    (i@6 64))
+   (param@4 :b.9 .
+    (i@3 64)))
+  (i@F 64)
+  (pragmas@V
+   (inline)
+   (smry~V callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)))
+  (stmts@i
+   (var@2 :result.9 .
+    (i~T 64).~T)
+   (asgn@2 result.9
+    (call \2B%.3.sysvq0asl a.9~2 b.9@3))
+   (ret@5 result.9)))
+ (proc@,15 :minus.3.@5
+  (params@B
+   (param@1 :a.10 .
+    (i@6 64))
+   (param@4 :b.10 .
+    (i@3 64)))
+  (i@F 64)
+  (pragmas@W
+   (inline)
+   (smry~W callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)))
+  (stmts@j
+   (var@2 :result.10 .
+    (i~U,~1 64).~U,~1)
+   (asgn@2 result.10
+    (call \2D%.3.sysvq0asl a.10~2 b.10@3))
+   (ret@5 result.10)))
+ (proc@,16 :times.3.@5
+  (params@B
+   (param@1 :a.11 .
+    (i@6 64))
+   (param@4 :b.11 .
+    (i@3 64)))
+  (i@F 64)
+  (pragmas@W
+   (inline)
+   (smry~W callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)))
+  (stmts@j
+   (var@2 :result.11 .
+    (i~U,~2 64).~U,~2)
+   (asgn@2 result.11
+    (call *%.3.sysvq0asl a.11~2 b.11@3))
+   (ret@5 result.11)))
+ (proc@,17 :plus.4.@5
+  (params@A
+   (param@1 :a.12 .
+    (u@6 8))
+   (param@4 :b.12 .
+    (u@3 8)))
+  (u@F 8)
+  (pragmas@V
+   (inline)
+   (smry~V
+    (param 0 0 reads)
+    (param 1 1 reads)))
+  (stmts@i
+   (var@2 :result.12 .
+    (u~T 8).~T)
+   (asgn@2 result.12
+    (add
+     (u@G,2T,/root/.local/nimony/lib/std/system/arithmetics.nim 8)a.12~2 b.12@2))
+   (ret@4 result.12)))
+ (proc@,18 :minus.4.@5
+  (params@B
+   (param@1 :a.13 .
+    (u@6 8))
+   (param@4 :b.13 .
+    (u@3 8)))
+  (u@F 8)
+  (pragmas@W
+   (inline)
+   (smry~W
+    (param 0 0 reads)
+    (param 1 1 reads)))
+  (stmts@j
+   (var@2 :result.13 .
+    (u~U,~1 8).~U,~1)
+   (asgn@2 result.13
+    (sub
+     (u@G,2Y,/root/.local/nimony/lib/std/system/arithmetics.nim 8)a.13~2 b.13@2))
+   (ret@4 result.13)))
+ (proc@,19 :times.4.@5
+  (params@B
+   (param@1 :a.14 .
+    (u@6 8))
+   (param@4 :b.14 .
+    (u@3 8)))
+  (u@F 8)
+  (pragmas@W
+   (inline)
+   (smry~W
+    (param 0 0 reads)
+    (param 1 1 reads)))
+  (stmts@j
+   (var@2 :result.14 .
+    (u~U,~2 8).~U,~2)
+   (asgn@2 result.14
+    (mul
+     (u@G,2d,/root/.local/nimony/lib/std/system/arithmetics.nim 8)a.14~2 b.14@2))
+   (ret@4 result.14)))
+ (proc@,1A :plus.5.@5
+  (params@A
+   (param@1 :a.15 .
+    (u@6 16))
+   (param@4 :b.15 .
+    (u@3 16)))
+  (u@G 16)
+  (pragmas@X
+   (inline)
+   (smry~X
+    (param 0 0 reads)
+    (param 1 1 reads)))
+  (stmts@k
+   (var@2 :result.15 .
+    (u~V 16).~V)
+   (asgn@2 result.15
+    (add
+     (u@G,2U,/root/.local/nimony/lib/std/system/arithmetics.nim 16)a.15~2 b.15@2))
+   (ret@4 result.15)))
+ (proc@,1B :minus.5.@5
+  (params@B
+   (param@1 :a.16 .
+    (u@6 16))
+   (param@4 :b.16 .
+    (u@3 16)))
+  (u@G 16)
+  (pragmas@Y
+   (inline)
+   (smry~Y
+    (param 0 0 reads)
+    (param 1 1 reads)))
+  (stmts@l
+   (var@2 :result.16 .
+    (u~W,~1 16).~W,~1)
+   (asgn@2 result.16
+    (sub
+     (u@G,2Z,/root/.local/nimony/lib/std/system/arithmetics.nim 16)a.16~2 b.16@2))
+   (ret@4 result.16)))
+ (proc@,1C :times.5.@5
+  (params@B
+   (param@1 :a.17 .
+    (u@6 16))
+   (param@4 :b.17 .
+    (u@3 16)))
+  (u@G 16)
+  (pragmas@Y
+   (inline)
+   (smry~Y
+    (param 0 0 reads)
+    (param 1 1 reads)))
+  (stmts@l
+   (var@2 :result.17 .
+    (u~W,~2 16).~W,~2)
+   (asgn@2 result.17
+    (mul
+     (u@G,2e,/root/.local/nimony/lib/std/system/arithmetics.nim 16)a.17~2 b.17@2))
+   (ret@4 result.17)))
+ (proc@,1D :plus.6.@5
+  (params@A
+   (param@1 :a.18 .
+    (u@6 32))
+   (param@4 :b.18 .
+    (u@3 32)))
+  (u@G 32)
+  (pragmas@X
+   (inline)
+   (smry~X
+    (param 0 0 reads)
+    (param 1 1 reads)))
+  (stmts@k
+   (var@2 :result.18 .
+    (u~V 32).~V)
+   (asgn@2 result.18
+    (add
+     (u@G,2V,/root/.local/nimony/lib/std/system/arithmetics.nim 32)a.18~2 b.18@2))
+   (ret@4 result.18)))
+ (proc@,1E :minus.6.@5
+  (params@B
+   (param@1 :a.19 .
+    (u@6 32))
+   (param@4 :b.19 .
+    (u@3 32)))
+  (u@G 32)
+  (pragmas@Y
+   (inline)
+   (smry~Y
+    (param 0 0 reads)
+    (param 1 1 reads)))
+  (stmts@l
+   (var@2 :result.19 .
+    (u~W,~1 32).~W,~1)
+   (asgn@2 result.19
+    (sub
+     (u@G,2a,/root/.local/nimony/lib/std/system/arithmetics.nim 32)a.19~2 b.19@2))
+   (ret@4 result.19)))
+ (proc@,1F :times.6.@5
+  (params@B
+   (param@1 :a.20 .
+    (u@6 32))
+   (param@4 :b.20 .
+    (u@3 32)))
+  (u@G 32)
+  (pragmas@Y
+   (inline)
+   (smry~Y
+    (param 0 0 reads)
+    (param 1 1 reads)))
+  (stmts@l
+   (var@2 :result.20 .
+    (u~W,~2 32).~W,~2)
+   (asgn@2 result.20
+    (mul
+     (u@G,2f,/root/.local/nimony/lib/std/system/arithmetics.nim 32)a.20~2 b.20@2))
+   (ret@4 result.20)))
+ (proc@,1G :plus.7.@5
+  (params@A
+   (param@1 :a.21 .
+    (u@6 64))
+   (param@4 :b.21 .
+    (u@3 64)))
+  (u@G 64)
+  (pragmas@X
+   (inline)
+   (smry~X
+    (param 0 0 reads)
+    (param 1 1 reads)))
+  (stmts@k
+   (var@2 :result.21 .
+    (u~V 64).~V)
+   (asgn@2 result.21
+    (add
+     (u@G,2W,/root/.local/nimony/lib/std/system/arithmetics.nim 64)a.21~2 b.21@2))
+   (ret@4 result.21)))
+ (proc@,1H :minus.7.@5
+  (params@B
+   (param@1 :a.22 .
+    (u@6 64))
+   (param@4 :b.22 .
+    (u@3 64)))
+  (u@G 64)
+  (pragmas@Y
+   (inline)
+   (smry~Y
+    (param 0 0 reads)
+    (param 1 1 reads)))
+  (stmts@l
+   (var@2 :result.22 .
+    (u~W,~1 64).~W,~1)
+   (asgn@2 result.22
+    (sub
+     (u@G,2b,/root/.local/nimony/lib/std/system/arithmetics.nim 64)a.22~2 b.22@2))
+   (ret@4 result.22)))
+ (proc@,1I :times.7.@5
+  (params@B
+   (param@1 :a.23 .
+    (u@6 64))
+   (param@4 :b.23 .
+    (u@3 64)))
+  (u@G 64)
+  (pragmas@Y
+   (inline)
+   (smry~Y
+    (param 0 0 reads)
+    (param 1 1 reads)))
+  (stmts@l
+   (var@2 :result.23 .
+    (u~W,~2 64).~W,~2)
+   (asgn@2 result.23
+    (mul
+     (u@G,2g,/root/.local/nimony/lib/std/system/arithmetics.nim 64)a.23~2 b.23@2))
+   (ret@4 result.23)))
+ (proc@2,2N :wholeInt8.0.@5
+  (params@F
+   (param@1 :x.0 .
+    (f@3 64)))
+  (i@C 8)
+  (pragmas@W
+   (inline)
+   (smry~W
+    (param 0 0 reads)result 0))
+  (stmts@j
+   (var@4 :result.24 .
+    (i~W,~1x 8).~W,~1x)
+   (asgn@4 result.24
+    (conv
+     (i 8)x.0@1))
+   (ret@5 result.24)))
+ (proc@2,2h :wholeInt16.0.@5
+  (params@G
+   (param@1 :x.2 .
+    (f@3 64)))
+  (i@C 16)
+  (pragmas@Y
+   (inline)
+   (smry~Y
+    (param 0 0 reads)result 0))
+  (stmts@l
+   (var@5 :result.26 .
+    (i~Z,~1k 16).~Z,~1k)
+   (asgn@5 result.26
+    (conv
+     (i 16)x.2@1))
+   (ret@6 result.26)))
+ (proc@2,2j :wholeInt32.0.@5
+  (params@G
+   (param@1 :x.4 .
+    (f@3 64)))
+  (i@C 32)
+  (pragmas@Y
+   (inline)
+   (smry~Y
+    (param 0 0 reads)result 0))
+  (stmts@l
+   (var@5 :result.28 .
+    (i~Z,~1j 32).~Z,~1j)
+   (asgn@5 result.28
+    (conv
+     (i 32)x.4@1))
+   (ret@6 result.28)))
+ (proc@2,2l :wholeUint8.0.@5
+  (params@G
+   (param@1 :x.6 .
+    (f@3 64)))
+  (u@C 8)
+  (pragmas@Y
+   (inline)
+   (smry~Y
+    (param 0 0 reads)result 0))
+  (stmts@l
+   (var@5 :result.30 .
+    (u~b,~1e 8).~b,~1e)
+   (asgn@5 result.30
+    (conv
+     (u 8)x.6@1))
+   (ret@6 result.30)))
+ (proc@2,2n :wholeUint16.0.@5
+  (params@H
+   (param@1 :x.8 .
+    (f@3 64)))
+  (u@C 16)
+  (pragmas@a
+   (inline)
+   (smry~a
+    (param 0 0 reads)result 0))
+  (stmts@n
+   (var@6 :result.32 .
+    (u~e,~1d 16).~e,~1d)
+   (asgn@6 result.32
+    (conv
+     (u 16)x.8@1))
+   (ret@7 result.32)))
+ (proc@2,2p :wholeUint32.0.@5
+  (params@H
+   (param@1 :x.10 .
+    (f@3 64)))
+  (u@C 32)
+  (pragmas@a
+   (inline)
+   (smry~a
+    (param 0 0 reads)result 0))
+  (stmts@n
+   (var@6 :result.34 .
+    (u~e,~1c 32).~e,~1c)
+   (asgn@6 result.34
+    (conv
+     (u 32)x.10@1))
+   (ret@7 result.34))))(.index@,1,../src/narry/compat/wrapping.nim
+ (x plus.0. 80)
+ (x minus.0. 378)
+ (x times.0. 379)
+ (x plus.1. 377)
+ (x minus.1. 370)
+ (x times.1. 377)
+ (x plus.2. 375)
+ (x minus.2. 371)
+ (x times.2. 378)
+ (x plus.3. 376)
+ (x minus.3. 370)
+ (x times.3. 384)
+ (x plus.4. 382)
+ (x minus.4. 378)
+ (x times.4. 385)
+ (x plus.5. 385)
+ (x minus.5. 383)
+ (x times.5. 390)
+ (x plus.6. 390)
+ (x minus.6. 383)
+ (x times.6. 390)
+ (x plus.7. 390)
+ (x minus.7. 383)
+ (x times.7. 390)
+ (x wholeInt8.0. 390)
+ (x wholeInt16.0. 282)
+ (x wholeInt32.0. 286)
+ (x wholeUint8.0. 286)
+ (x wholeUint16.0. 283)
+ (x wholeUint32.0. 287))

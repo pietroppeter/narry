@@ -1,0 +1,1739 @@
+(.nif27)
+(.indexat 75489            )
+(stmts@,1,../reference/values/index.nim
+ (import
+  (kv sysvq0asl "../../../../../root/.local/nimony/lib/std/system.nim")
+  (kv absw182lg1 "../reference/values/abs_values.nim")
+  (kv aco2z9hug1 "../reference/values/acos_values.nim")
+  (kv acoapt5qx "../reference/values/acosh_values.nim")
+  (kv add1abaj5 "../reference/values/add_values.nim")
+  (kv all4iqzt11 "../reference/values/all_values.nim")
+  (kv anyj5q3d "../reference/values/any_values.nim")
+  (kv araoy09m51 "../reference/values/arange_values.nim")
+  (kv argbd2wl1 "../reference/values/argmax_values.nim")
+  (kv argvjc5qw1 "../reference/values/argmin_values.nim")
+  (kv argtq1yla1 "../reference/values/argsort_values.nim")
+  (kv asaidv2a5 "../reference/values/asarray_values.nim")
+  (kv asimnp42o1 "../reference/values/asin_values.nim")
+  (kv asispg2y3 "../reference/values/asinh_values.nim")
+  (kv ast97d1zz "../reference/values/astype_values.nim")
+  (kv ataq337h4 "../reference/values/atan_values.nim")
+  (kv ata1pa8p31 "../reference/values/atan2_values.nim")
+  (kv ata4h8mf01 "../reference/values/atanh_values.nim")
+  (kv bitkbkdqb1 "../reference/values/bitwise_and_values.nim")
+  (kv bit4e6w6x1 "../reference/values/bitwise_invert_values.nim")
+  (kv bitzl3cqt "../reference/values/bitwise_left_shift_values.nim")
+  (kv bitkbd43i1 "../reference/values/bitwise_or_values.nim")
+  (kv bitw446ti "../reference/values/bitwise_right_shift_values.nim")
+  (kv bit2134oa "../reference/values/bitwise_xor_values.nim")
+  (kv blocxv9cs "../reference/values/block_at_values.nim")
+  (kv bro97wzt91 "../reference/values/broadcast_arrays_values.nim")
+  (kv brokvdd6t1 "../reference/values/broadcast_shapes_values.nim")
+  (kv broa6gve2 "../reference/values/broadcast_to_values.nim")
+  (kv canf7hyno "../reference/values/can_cast_values.nim")
+  (kv ceiojk2so1 "../reference/values/ceil_values.nim")
+  (kv clivme7ix1 "../reference/values/clip_values.nim")
+  (kv com34outr "../reference/values/complex_values.nim")
+  (kv con4v95mu1 "../reference/values/concat_values.nim")
+  (kv conh8b9u41 "../reference/values/conj_values.nim")
+  (kv copz6vkli1 "../reference/values/copysign_values.nim")
+  (kv cosmawqic1 "../reference/values/cos_values.nim")
+  (kv cosl916zf "../reference/values/cosh_values.nim")
+  (kv cou2yduhe "../reference/values/count_nonzero_values.nim")
+  (kv crotpnjme "../reference/values/cross_values.nim")
+  (kv cum9a5g8a "../reference/values/cumulative_prod_values.nim")
+  (kv cumbkwfsa1 "../reference/values/cumulative_sum_values.nim")
+  (kv defrlbfel1 "../reference/values/default_dtypes_values.nim")
+  (kv dia8vc9ux1 "../reference/values/diagonal_values.nim")
+  (kv difeira92 "../reference/values/diff_values.nim")
+  (kv divc636pw1 "../reference/values/divide_values.nim")
+  (kv dtya6r1g2 "../reference/values/dtypes_values.nim")
+  (kv empuxdiw71 "../reference/values/empty_values.nim")
+  (kv empdwrd0a1 "../reference/values/empty_like_values.nim")
+  (kv equkotf8e "../reference/values/equal_values.nim")
+  (kv expkm1c9y "../reference/values/exp_values.nim")
+  (kv expe0zobh1 "../reference/values/expm1_values.nim")
+  (kv eye65f0o3 "../reference/values/eye_values.nim")
+  (kv fftitpmno "../reference/values/fft_values.nim")
+  (kv fftquzh4x1 "../reference/values/fftfreq_values.nim")
+  (kv fft0iu8v31 "../reference/values/fftn_values.nim")
+  (kv fft5x7z4y1 "../reference/values/fftshift_values.nim")
+  (kv finyumhdx "../reference/values/finfo_values.nim")
+  (kv flijlpcmm "../reference/values/flip_values.nim")
+  (kv flojj0y5 "../reference/values/floor_values.nim")
+  (kv flotrgq1m1 "../reference/values/floor_divide_values.nim")
+  (kv ful48emtz "../reference/values/full_values.nim")
+  (kv ful10yf6f "../reference/values/full_like_values.nim")
+  (kv getzv3em9 "../reference/values/getitem_values.nim")
+  (kv grezostlg "../reference/values/greater_values.nim")
+  (kv greuny75y1 "../reference/values/greater_equal_values.nim")
+  (kv hffdnzltp "../reference/values/hfft_values.nim")
+  (kv hyp6i1vex "../reference/values/hypot_values.nim")
+  (kv iad1itzg7 "../reference/values/iadd_values.nim")
+  (kv iadq080m3 "../reference/values/iadd_block_at_values.nim")
+  (kv iff08xek11 "../reference/values/ifft_values.nim")
+  (kv iffe1bg5j1 "../reference/values/ifftn_values.nim")
+  (kv iffce8xmw "../reference/values/ifftshift_values.nim")
+  (kv ifl4pck5s1 "../reference/values/ifloordiv_values.nim")
+  (kv ihfpj9dda1 "../reference/values/ihfft_values.nim")
+  (kv iin57lmzf1 "../reference/values/iinfo_values.nim")
+  (kv imaqqik4c "../reference/values/imag_values.nim")
+  (kv imoe1s4w81 "../reference/values/imod_values.nim")
+  (kv imu291n2n "../reference/values/imul_values.nim")
+  (kv indvv0ve3 "../reference/values/index_array_values.nim")
+  (kv ipoo0bhqk "../reference/values/ipow_values.nim")
+  (kv irfupgzok1 "../reference/values/irfft_values.nim")
+  (kv irfkvt3vb1 "../reference/values/irfftn_values.nim")
+  (kv isdt8dvcs1 "../reference/values/isdtype_values.nim")
+  (kv isfsp7jc6 "../reference/values/isfinite_values.nim")
+  (kv isi41qgcl "../reference/values/isin_values.nim")
+  (kv isi1fa18p "../reference/values/isinf_values.nim")
+  (kv isnebt2sl "../reference/values/isnan_values.nim")
+  (kv isuthne4e "../reference/values/isub_values.nim")
+  (kv itr7dpkkm1 "../reference/values/itruediv_values.nim")
+  (kv leshwnxbe "../reference/values/less_values.nim")
+  (kv leskio25w1 "../reference/values/less_equal_values.nim")
+  (kv linlsgyvm1 "../reference/values/linspace_values.nim")
+  (kv logleltpm1 "../reference/values/log_values.nim")
+  (kv logt2m79e1 "../reference/values/log10_values.nim")
+  (kv logajm8mw "../reference/values/log1p_values.nim")
+  (kv logbj1ox71 "../reference/values/log2_values.nim")
+  (kv logsypmxh "../reference/values/logaddexp_values.nim")
+  (kv logrn5qkq1 "../reference/values/logical_and_values.nim")
+  (kv logulis9d "../reference/values/logical_not_values.nim")
+  (kv logilfaw6 "../reference/values/logical_or_values.nim")
+  (kv logiskoq81 "../reference/values/logical_xor_values.nim")
+  (kv mat6k5xyl "../reference/values/matmul_values.nim")
+  (kv mat2ie56k "../reference/values/matrix_norm_values.nim")
+  (kv matxttnsx "../reference/values/matrix_power_values.nim")
+  (kv mata8lt2p1 "../reference/values/matrix_transpose_values.nim")
+  (kv maxfme90y "../reference/values/max_values.nim")
+  (kv maxyc8kxx1 "../reference/values/maximum_values.nim")
+  (kv meax8yqfw1 "../reference/values/mean_values.nim")
+  (kv mes8mb5ze "../reference/values/meshgrid_values.nim")
+  (kv minn47x2j "../reference/values/min_values.nim")
+  (kv minbox4ad1 "../reference/values/minimum_values.nim")
+  (kv mov8lj8q2 "../reference/values/moveaxis_values.nim")
+  (kv mulqvpwik "../reference/values/multiply_values.nim")
+  (kv neg3ijtf "../reference/values/negative_values.nim")
+  (kv nexr9srvx1 "../reference/values/nextafter_values.nim")
+  (kv nont59c8t1 "../reference/values/nonzero_values.nim")
+  (kv notwchujh1 "../reference/values/not_equal_values.nim")
+  (kv oneyjem3m1 "../reference/values/ones_values.nim")
+  (kv one2g6dev1 "../reference/values/ones_like_values.nim")
+  (kv outn8br1l "../reference/values/outer_values.nim")
+  (kv pery2al "../reference/values/permute_dims_values.nim")
+  (kv posnun0sz "../reference/values/positive_values.nim")
+  (kv powqje5lg1 "../reference/values/pow_values.nim")
+  (kv prob71k84 "../reference/values/prod_values.nim")
+  (kv rany64u921 "../reference/values/random_choice_values.nim")
+  (kv ranu07myd1 "../reference/values/random_exponential_values.nim")
+  (kv ranu9v09b "../reference/values/random_normal_values.nim")
+  (kv ran9kd9f7 "../reference/values/random_permutation_values.nim")
+  (kv ranshiv1u1 "../reference/values/random_randint_values.nim")
+  (kv ranye6bg3 "../reference/values/random_sample_values.nim")
+  (kv ran78xomh1 "../reference/values/random_shuffle_values.nim")
+  (kv ranrb8sdm "../reference/values/random_standard_normal_values.nim")
+  (kv rantgj49y1 "../reference/values/random_uniform_values.nim")
+  (kv rea0p3i9v1 "../reference/values/real_values.nim")
+  (kv recznseyl "../reference/values/reciprocal_values.nim")
+  (kv remricoii1 "../reference/values/remainder_values.nim")
+  (kv rep611ou3 "../reference/values/repeat_values.nim")
+  (kv resqbydtx "../reference/values/reshape_values.nim")
+  (kv resyqrk7c "../reference/values/result_type_values.nim")
+  (kv restfwpm71 "../reference/values/result_type_many_values.nim")
+  (kv rescegt851 "../reference/values/result_type_number_values.nim")
+  (kv rffh66j6b1 "../reference/values/rfft_values.nim")
+  (kv rffntj8jx "../reference/values/rfftfreq_values.nim")
+  (kv rff5h8lqn1 "../reference/values/rfftn_values.nim")
+  (kv rolo9jxh81 "../reference/values/roll_values.nim")
+  (kv routwt9eb "../reference/values/round_values.nim")
+  (kv seabo21cc "../reference/values/searchsorted_values.nim")
+  (kv setot49sq "../reference/values/set_block_at_values.nim")
+  (kv setdzluni "../reference/values/setitem_values.nim")
+  (kv setjmj26h "../reference/values/setitem_overlap_values.nim")
+  (kv siggx7oeb "../reference/values/sign_values.nim")
+  (kv sig3j5spd "../reference/values/signbit_values.nim")
+  (kv sinqlu869 "../reference/values/sin_values.nim")
+  (kv sin0tekbw1 "../reference/values/sinh_values.nim")
+  (kv sligzcrhx1 "../reference/values/slice_values.nim")
+  (kv sor5bskfu "../reference/values/sort_values.nim")
+  (kv sqru4j99k1 "../reference/values/sqrt_values.nim")
+  (kv squb48q7x "../reference/values/square_values.nim")
+  (kv stagzt3691 "../reference/values/stack_values.nim")
+  (kv stdh60mbi1 "../reference/values/std_values.nim")
+  (kv sub0ywkwg "../reference/values/subtract_values.nim")
+  (kv sumho5vya1 "../reference/values/sum_values.nim")
+  (kv sum69ybke1 "../reference/values/sum_tiled_values.nim")
+  (kv tak8wb5cf1 "../reference/values/take_values.nim")
+  (kv taku8vjcs "../reference/values/take_along_axis_values.nim")
+  (kv tan2e58831 "../reference/values/tan_values.nim")
+  (kv tanfa75vf1 "../reference/values/tanh_values.nim")
+  (kv tenwq6u3m1 "../reference/values/tensordot_values.nim")
+  (kv til1ynzxw1 "../reference/values/tile_values.nim")
+  (kv tra4ugzrm "../reference/values/trace_values.nim")
+  (kv trip6bgcy1 "../reference/values/tril_values.nim")
+  (kv tri6rhiyu1 "../reference/values/triu_values.nim")
+  (kv trui25as91 "../reference/values/trunc_values.nim")
+  (kv uniu4qwxi1 "../reference/values/unique_all_values.nim")
+  (kv uniuz1avd1 "../reference/values/unique_counts_values.nim")
+  (kv unidatx51 "../reference/values/unique_inverse_values.nim")
+  (kv uni4u603y "../reference/values/unique_values_values.nim")
+  (kv unsokm8gg "../reference/values/unstack_values.nim")
+  (kv vard7f1al1 "../reference/values/var_values.nim")
+  (kv vecu46wye1 "../reference/values/vecdot_values.nim")
+  (kv vec6a5ppx1 "../reference/values/vector_norm_values.nim")
+  (kv whepogcrf "../reference/values/where_values.nim")
+  (kv zerzmodrg "../reference/values/zeros_values.nim")
+  (kv zerfjo11s "../reference/values/zeros_like_values.nim"))
+ (proc@,2z :referenceValues.0.@5 x . .
+  (params@L)seq.0.Ilvi9zw.@7 .@7 .
+  (stmts@2,1
+   (result :result.0 . . seq.0.Ilvi9zw.@5,~1 .@5,~1)
+   (asgn@7,1 result.0
+    (call@2,4b,/root/.local/nimony/lib/std/system/seqimpl.nim newSeqUninit.0.Ihdba9y1`body.0. 0@G))
+   (cmd@7,2 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"abs"@1 absCases.0.absw182lg1@8))
+   (cmd@7,3 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"acos"@1 acosCases.0.aco2z9hug1@9))
+   (cmd@7,4 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"acosh"@1 acoshCases.0.acoapt5qx@A))
+   (cmd@7,5 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~3 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"add"@1 addCases.0.add1abaj5@8))
+   (cmd@7,6 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~4 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"all"@1 allCases.0.all4iqzt11@8))
+   (cmd@7,7 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~5 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"any"@1 anyCases.0.anyj5q3d@8))
+   (cmd@7,8 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~6 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"arange"@1 arangeCases.0.araoy09m51@B))
+   (cmd@7,9 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~7 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"argmax"@1 argmaxCases.0.argbd2wl1@B))
+   (cmd@7,A add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~8 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"argmin"@1 argminCases.0.argvjc5qw1@B))
+   (cmd@7,B add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~9 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"argsort"@1 argsortCases.0.argtq1yla1@C))
+   (cmd@7,C add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~A string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"asarray"@1 asarrayCases.0.asaidv2a5@C))
+   (cmd@7,D add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~B string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"asin"@1 asinCases.0.asimnp42o1@9))
+   (cmd@7,E add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~C string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"asinh"@1 asinhCases.0.asispg2y3@A))
+   (cmd@7,F add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~D string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"astype"@1 astypeCases.0.ast97d1zz@B))
+   (cmd@7,G add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~E string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"atan"@1 atanCases.0.ataq337h4@9))
+   (cmd@7,H add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~F string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"atan2"@1 atan2Cases.0.ata1pa8p31@A))
+   (cmd@7,I add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~G string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"atanh"@1 atanhCases.0.ata4h8mf01@A))
+   (cmd@7,J add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~H string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"bitwise_and"@1 bitwiseAndCases.0.bitkbkdqb1@G))
+   (cmd@7,K add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~I string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"bitwise_invert"@1 bitwiseInvertCases.0.bit4e6w6x1@J))
+   (cmd@7,L add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~J string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"bitwise_left_shift"@1 bitwiseLeftShiftCases.0.bitzl3cqt@N))
+   (cmd@7,M add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~K string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"bitwise_or"@1 bitwiseOrCases.0.bitkbd43i1@F))
+   (cmd@7,N add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~L string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"bitwise_right_shift"@1 bitwiseRightShiftCases.0.bitw446ti@O))
+   (cmd@7,O add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~M string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"bitwise_xor"@1 bitwiseXorCases.0.bit2134oa@G))
+   (cmd@7,P add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~N string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"block_at"@1 blockAtCases.0.blocxv9cs@D))
+   (cmd@7,Q add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~O string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"broadcast_arrays"@1 broadcastArraysCases.0.bro97wzt91@L))
+   (cmd@7,R add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~P string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"broadcast_shapes"@1 broadcastShapesCases.0.brokvdd6t1@L))
+   (cmd@7,S add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~Q string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"broadcast_to"@1 broadcastToCases.0.broa6gve2@H))
+   (cmd@7,T add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~R string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"can_cast"@1 canCastCases.0.canf7hyno@D))
+   (cmd@7,U add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~S string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"ceil"@1 ceilCases.0.ceiojk2so1@9))
+   (cmd@7,V add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~T string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"clip"@1 clipCases.0.clivme7ix1@9))
+   (cmd@7,W add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~U string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"complex"@1 complexCases.0.com34outr@C))
+   (cmd@7,X add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~V string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"concat"@1 concatCases.0.con4v95mu1@B))
+   (cmd@7,Y add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~W string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"conj"@1 conjCases.0.conh8b9u41@9))
+   (cmd@7,Z add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~X string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"copysign"@1 copysignCases.0.copz6vkli1@D))
+   (cmd@7,a add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~Y string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"cos"@1 cosCases.0.cosmawqic1@8))
+   (cmd@7,b add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~Z string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"cosh"@1 coshCases.0.cosl916zf@9))
+   (cmd@7,c add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~a string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"count_nonzero"@1 countNonzeroCases.0.cou2yduhe@I))
+   (cmd@7,d add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~b string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"cross"@1 crossCases.0.crotpnjme@A))
+   (cmd@7,e add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~c string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"cumulative_prod"@1 cumulativeProdCases.0.cum9a5g8a@K))
+   (cmd@7,f add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~d string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"cumulative_sum"@1 cumulativeSumCases.0.cumbkwfsa1@J))
+   (cmd@7,g add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~e string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"default_dtypes"@1 defaultDtypesCases.0.defrlbfel1@J))
+   (cmd@7,h add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~f string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"diagonal"@1 diagonalCases.0.dia8vc9ux1@D))
+   (cmd@7,i add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~g string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"diff"@1 diffCases.0.difeira92@9))
+   (cmd@7,j add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~h string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"divide"@1 divideCases.0.divc636pw1@B))
+   (cmd@7,k add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~i string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"dtypes"@1 dtypesCases.0.dtya6r1g2@B))
+   (cmd@7,l add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~j string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"empty"@1 emptyCases.0.empuxdiw71@A))
+   (cmd@7,m add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~k string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"empty_like"@1 emptyLikeCases.0.empdwrd0a1@F))
+   (cmd@7,n add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~l string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"equal"@1 equalCases.0.equkotf8e@A))
+   (cmd@7,o add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~m string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"exp"@1 expCases.0.expkm1c9y@8))
+   (cmd@7,p add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~n string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"expm1"@1 expm1Cases.0.expe0zobh1@A))
+   (cmd@7,q add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~o string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"eye"@1 eyeCases.0.eye65f0o3@8))
+   (cmd@7,r add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~p string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"fft"@1 fftCases.0.fftitpmno@8))
+   (cmd@7,s add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~q string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"fftfreq"@1 fftfreqCases.0.fftquzh4x1@C))
+   (cmd@7,t add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~r string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"fftn"@1 fftnCases.0.fft0iu8v31@9))
+   (cmd@7,u add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~s string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"fftshift"@1 fftshiftCases.0.fft5x7z4y1@D))
+   (cmd@7,v add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~t string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"finfo"@1 finfoCases.0.finyumhdx@A))
+   (cmd@7,w add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~u string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"flip"@1 flipCases.0.flijlpcmm@9))
+   (cmd@7,x add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~v string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"floor"@1 floorCases.0.flojj0y5@A))
+   (cmd@7,y add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~w string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"floor_divide"@1 floorDivideCases.0.flotrgq1m1@H))
+   (cmd@7,z add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~x string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"full"@1 fullCases.0.ful48emtz@9))
+   (cmd@7,10 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~y string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"full_like"@1 fullLikeCases.0.ful10yf6f@E))
+   (cmd@7,11 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~z string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"getitem"@1 getitemCases.0.getzv3em9@C))
+   (cmd@7,12 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~10 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"greater"@1 greaterCases.0.grezostlg@C))
+   (cmd@7,13 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~11 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"greater_equal"@1 greaterEqualCases.0.greuny75y1@I))
+   (cmd@7,14 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~12 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"hfft"@1 hfftCases.0.hffdnzltp@9))
+   (cmd@7,15 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~13 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"hypot"@1 hypotCases.0.hyp6i1vex@A))
+   (cmd@7,16 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~14 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"iadd"@1 iaddCases.0.iad1itzg7@9))
+   (cmd@7,17 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~15 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"iadd_block_at"@1 iaddBlockAtCases.0.iadq080m3@I))
+   (cmd@7,18 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~16 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"ifft"@1 ifftCases.0.iff08xek11@9))
+   (cmd@7,19 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~17 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"ifftn"@1 ifftnCases.0.iffe1bg5j1@A))
+   (cmd@7,1A add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~18 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"ifftshift"@1 ifftshiftCases.0.iffce8xmw@E))
+   (cmd@7,1B add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~19 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"ifloordiv"@1 ifloordivCases.0.ifl4pck5s1@E))
+   (cmd@7,1C add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1A string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"ihfft"@1 ihfftCases.0.ihfpj9dda1@A))
+   (cmd@7,1D add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1B string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"iinfo"@1 iinfoCases.0.iin57lmzf1@A))
+   (cmd@7,1E add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1C string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"imag"@1 imagCases.0.imaqqik4c@9))
+   (cmd@7,1F add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1D string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"imod"@1 imodCases.0.imoe1s4w81@9))
+   (cmd@7,1G add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1E string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"imul"@1 imulCases.0.imu291n2n@9))
+   (cmd@7,1H add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1F string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"index_array"@1 indexArrayCases.0.indvv0ve3@G))
+   (cmd@7,1I add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1G string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"ipow"@1 ipowCases.0.ipoo0bhqk@9))
+   (cmd@7,1J add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1H string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"irfft"@1 irfftCases.0.irfupgzok1@A))
+   (cmd@7,1K add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1I string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"irfftn"@1 irfftnCases.0.irfkvt3vb1@B))
+   (cmd@7,1L add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1J string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"isdtype"@1 isdtypeCases.0.isdt8dvcs1@C))
+   (cmd@7,1M add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1K string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"isfinite"@1 isfiniteCases.0.isfsp7jc6@D))
+   (cmd@7,1N add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1L string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"isin"@1 isinCases.0.isi41qgcl@9))
+   (cmd@7,1O add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1M string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"isinf"@1 isinfCases.0.isi1fa18p@A))
+   (cmd@7,1P add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1N string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"isnan"@1 isnanCases.0.isnebt2sl@A))
+   (cmd@7,1Q add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1O string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"isub"@1 isubCases.0.isuthne4e@9))
+   (cmd@7,1R add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1P string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"itruediv"@1 itruedivCases.0.itr7dpkkm1@D))
+   (cmd@7,1S add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1Q string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"less"@1 lessCases.0.leshwnxbe@9))
+   (cmd@7,1T add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1R string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"less_equal"@1 lessEqualCases.0.leskio25w1@F))
+   (cmd@7,1U add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1S string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"linspace"@1 linspaceCases.0.linlsgyvm1@D))
+   (cmd@7,1V add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1T string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"log"@1 logCases.0.logleltpm1@8))
+   (cmd@7,1W add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1U string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"log10"@1 log10Cases.0.logt2m79e1@A))
+   (cmd@7,1X add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1V string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"log1p"@1 log1pCases.0.logajm8mw@A))
+   (cmd@7,1Y add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1W string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"log2"@1 log2Cases.0.logbj1ox71@9))
+   (cmd@7,1Z add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1X string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"logaddexp"@1 logaddexpCases.0.logsypmxh@E))
+   (cmd@7,1a add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1Y string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"logical_and"@1 logicalAndCases.0.logrn5qkq1@G))
+   (cmd@7,1b add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1Z string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"logical_not"@1 logicalNotCases.0.logulis9d@G))
+   (cmd@7,1c add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1a string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"logical_or"@1 logicalOrCases.0.logilfaw6@F))
+   (cmd@7,1d add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1b string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"logical_xor"@1 logicalXorCases.0.logiskoq81@G))
+   (cmd@7,1e add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1c string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"matmul"@1 matmulCases.0.mat6k5xyl@B))
+   (cmd@7,1f add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1d string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"matrix_norm"@1 matrixNormCases.0.mat2ie56k@G))
+   (cmd@7,1g add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1e string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"matrix_power"@1 matrixPowerCases.0.matxttnsx@H))
+   (cmd@7,1h add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1f string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"matrix_transpose"@1 matrixTransposeCases.0.mata8lt2p1@L))
+   (cmd@7,1i add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1g string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"max"@1 maxCases.0.maxfme90y@8))
+   (cmd@7,1j add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1h string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"maximum"@1 maximumCases.0.maxyc8kxx1@C))
+   (cmd@7,1k add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1i string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"mean"@1 meanCases.0.meax8yqfw1@9))
+   (cmd@7,1l add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1j string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"meshgrid"@1 meshgridCases.0.mes8mb5ze@D))
+   (cmd@7,1m add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1k string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"min"@1 minCases.0.minn47x2j@8))
+   (cmd@7,1n add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1l string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"minimum"@1 minimumCases.0.minbox4ad1@C))
+   (cmd@7,1o add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1m string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"moveaxis"@1 moveaxisCases.0.mov8lj8q2@D))
+   (cmd@7,1p add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1n string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"multiply"@1 multiplyCases.0.mulqvpwik@D))
+   (cmd@7,1q add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1o string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"negative"@1 negativeCases.0.neg3ijtf@D))
+   (cmd@7,1r add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1p string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"nextafter"@1 nextafterCases.0.nexr9srvx1@E))
+   (cmd@7,1s add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1q string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"nonzero"@1 nonzeroCases.0.nont59c8t1@C))
+   (cmd@7,1t add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1r string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"not_equal"@1 notEqualCases.0.notwchujh1@E))
+   (cmd@7,1u add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1s string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"ones"@1 onesCases.0.oneyjem3m1@9))
+   (cmd@7,1v add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1t string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"ones_like"@1 onesLikeCases.0.one2g6dev1@E))
+   (cmd@7,1w add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1u string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"outer"@1 outerCases.0.outn8br1l@A))
+   (cmd@7,1x add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1v string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"permute_dims"@1 permuteDimsCases.0.pery2al@H))
+   (cmd@7,1y add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1w string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"positive"@1 positiveCases.0.posnun0sz@D))
+   (cmd@7,1z add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1x string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"pow"@1 powCases.0.powqje5lg1@8))
+   (cmd@7,20 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1y string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"prod"@1 prodCases.0.prob71k84@9))
+   (cmd@7,21 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~1z string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"random_choice"@1 randomChoiceCases.0.rany64u921@I))
+   (cmd@7,22 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~20 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"random_exponential"@1 randomExponentialCases.0.ranu07myd1@N))
+   (cmd@7,23 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~21 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"random_normal"@1 randomNormalCases.0.ranu9v09b@I))
+   (cmd@7,24 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~22 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"random_permutation"@1 randomPermutationCases.0.ran9kd9f7@N))
+   (cmd@7,25 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~23 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"random_randint"@1 randomRandintCases.0.ranshiv1u1@J))
+   (cmd@7,26 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~24 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"random_sample"@1 randomSampleCases.0.ranye6bg3@I))
+   (cmd@7,27 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~25 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"random_shuffle"@1 randomShuffleCases.0.ran78xomh1@J))
+   (cmd@7,28 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~26 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"random_standard_normal"@1 randomStandardNormalCases.0.ranrb8sdm@R))
+   (cmd@7,29 add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~27 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"random_uniform"@1 randomUniformCases.0.rantgj49y1@J))
+   (cmd@7,2A add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~28 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"real"@1 realCases.0.rea0p3i9v1@9))
+   (cmd@7,2B add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~29 string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"reciprocal"@1 reciprocalCases.0.recznseyl@F))
+   (cmd@7,2C add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2A string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"remainder"@1 remainderCases.0.remricoii1@E))
+   (cmd@7,2D add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2B string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"repeat"@1 repeatCases.0.rep611ou3@B))
+   (cmd@7,2E add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2C string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"reshape"@1 reshapeCases.0.resqbydtx@C))
+   (cmd@7,2F add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2D string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"result_type"@1 resultTypeCases.0.resyqrk7c@G))
+   (cmd@7,2G add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2E string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"result_type_many"@1 resultTypeManyCases.0.restfwpm71@L))
+   (cmd@7,2H add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2F string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"result_type_number"@1 resultTypeNumberCases.0.rescegt851@N))
+   (cmd@7,2I add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2G string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"rfft"@1 rfftCases.0.rffh66j6b1@9))
+   (cmd@7,2J add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2H string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"rfftfreq"@1 rfftfreqCases.0.rffntj8jx@D))
+   (cmd@7,2K add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2I string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"rfftn"@1 rfftnCases.0.rff5h8lqn1@A))
+   (cmd@7,2L add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2J string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"roll"@1 rollCases.0.rolo9jxh81@9))
+   (cmd@7,2M add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2K string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"round"@1 roundCases.0.routwt9eb@A))
+   (cmd@7,2N add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2L string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"searchsorted"@1 searchsortedCases.0.seabo21cc@H))
+   (cmd@7,2O add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2M string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"set_block_at"@1 setBlockAtCases.0.setot49sq@H))
+   (cmd@7,2P add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2N string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"setitem"@1 setitemCases.0.setdzluni@C))
+   (cmd@7,2Q add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2O string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"setitem_overlap"@1 setitemOverlapCases.0.setjmj26h@K))
+   (cmd@7,2R add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2P string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"sign"@1 signCases.0.siggx7oeb@9))
+   (cmd@7,2S add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2Q string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"signbit"@1 signbitCases.0.sig3j5spd@C))
+   (cmd@7,2T add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2R string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"sin"@1 sinCases.0.sinqlu869@8))
+   (cmd@7,2U add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2S string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"sinh"@1 sinhCases.0.sin0tekbw1@9))
+   (cmd@7,2V add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2T string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"slice"@1 sliceCases.0.sligzcrhx1@A))
+   (cmd@7,2W add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2U string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"sort"@1 sortCases.0.sor5bskfu@9))
+   (cmd@7,2X add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2V string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"sqrt"@1 sqrtCases.0.sqru4j99k1@9))
+   (cmd@7,2Y add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2W string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"square"@1 squareCases.0.squb48q7x@B))
+   (cmd@7,2Z add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2X string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"stack"@1 stackCases.0.stagzt3691@A))
+   (cmd@7,2a add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2Y string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"std"@1 stdCases.0.stdh60mbi1@8))
+   (cmd@7,2b add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2Z string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"subtract"@1 subtractCases.0.sub0ywkwg@D))
+   (cmd@7,2c add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2a string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"sum"@1 sumCases.0.sumho5vya1@8))
+   (cmd@7,2d add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2b string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"sum_tiled"@1 sumTiledCases.0.sum69ybke1@E))
+   (cmd@7,2e add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2c string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"take"@1 takeCases.0.tak8wb5cf1@9))
+   (cmd@7,2f add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2d string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"take_along_axis"@1 takeAlongAxisCases.0.taku8vjcs@K))
+   (cmd@7,2g add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2e string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"tan"@1 tanCases.0.tan2e58831@8))
+   (cmd@7,2h add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2f string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"tanh"@1 tanhCases.0.tanfa75vf1@9))
+   (cmd@7,2i add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2g string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"tensordot"@1 tensordotCases.0.tenwq6u3m1@E))
+   (cmd@7,2j add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2h string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"tile"@1 tileCases.0.til1ynzxw1@9))
+   (cmd@7,2k add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2i string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"trace"@1 traceCases.0.tra4ugzrm@A))
+   (cmd@7,2l add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2j string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"tril"@1 trilCases.0.trip6bgcy1@9))
+   (cmd@7,2m add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2k string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"triu"@1 triuCases.0.tri6rhiyu1@9))
+   (cmd@7,2n add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2l string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"trunc"@1 truncCases.0.trui25as91@A))
+   (cmd@7,2o add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2m string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"unique_all"@1 uniqueAllCases.0.uniu4qwxi1@F))
+   (cmd@7,2p add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2n string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"unique_counts"@1 uniqueCountsCases.0.uniuz1avd1@I))
+   (cmd@7,2q add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2o string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"unique_inverse"@1 uniqueInverseCases.0.unidatx51@J))
+   (cmd@7,2r add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2p string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"unique_values"@1 uniqueValuesCases.0.uni4u603y@I))
+   (cmd@7,2s add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2q string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"unstack"@1 unstackCases.0.unsokm8gg@C))
+   (cmd@7,2t add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2r string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"var"@1 varCases.0.vard7f1al1@8))
+   (cmd@7,2u add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2s string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"vecdot"@1 vecdotCases.0.vecu46wye1@B))
+   (cmd@7,2v add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2t string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"vector_norm"@1 vectorNormCases.0.vec6a5ppx1@G))
+   (cmd@7,2w add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2u string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"where"@1 whereCases.0.whepogcrf@A))
+   (cmd@7,2x add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2v string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"zeros"@1 zerosCases.0.zerzmodrg@A))
+   (cmd@7,2y add.0.I3qbx4y1.
+    (haddr~7 result.0)
+    (tupconstr@5
+     (tuple@1,~2w string.0.sysvq0asl string.0.sysvq0asl@E,3,../reference/values/abs_values.nim)"zeros_like"@1 zerosLikeCases.0.zerfjo11s@F))
+   (ret@R,2y result.0)))
+ (comment@B,31 \40.1.sysvq0asl)
+ (func@H,4b,/root/.local/nimony/lib/std/system/seqimpl.nim :newSeqUninit.0.Ihdba9y1`body.0. . .~H,~2n
+  (at newSeqUninit.0.sysvq0asl
+   (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+  (params@4,~2n
+   (param@1 :size`b.1 . .
+    (i@6 64).))seq.0.Ilvi9zw.~1,~2n
+  (pragmas@O,~2n
+   (assume@2
+    (expr@2,1k,/root/.local/nimony/lib/std/system/comparisons.nim
+     (le@2,1
+      (i@D,~e 64)0@10,1o,/root/.local/nimony/lib/std/system/seqimpl.nim size`b.1@s,1o,/root/.local/nimony/lib/std/system/seqimpl.nim)))
+   (nodestroy@P)
+   (inline@a)
+   (semantics~b,1 "newSeqUninit"@B)).~H,~2n
+  (stmts~F,~2l
+   (result :result.1 . . seq.0.Ilvi9zw.@E,~2 .@F,~2)
+   (ite@,1
+    (eq@8
+     (i@H,12,/root/.local/nimony/lib/std/system/comparisons.nim 64)size`b.1~5 0@3)
+    (scope@2,1
+     (asgn@7 result.1
+      (oconstr@8 seq.0.Ilvi9zw.@7,30,../reference/values/index.nim
+       (kv@4 len.0~3 size`b.1@2)
+       (kv@G data.0~4
+        (nil@2
+         (ptr~R,~1k
+          (uarray@I
+           (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+          (unchecked)))))))
+    (scope
+     (stmts@2,3
+      (let@4 :memSize.0 . .
+       (i@1,~1n 64)
+       (call@A memSizeInBytes.0.Iwy52zt1. size`b.1@I))
+      (let@z,1 :`x.0 .
+       (pragmas
+        (inline))
+       (pointer@F,3N,/root/.local/nimony/lib/std/system/memory.nim
+        (unchecked))
+       (call alloc.1.sysvq0asl memSize.0@6))
+      (asgn@7,1 result.1
+       (oconstr@8 seq.0.Ilvi9zw.@7,30,../reference/values/index.nim
+        (kv@4 len.0~3 size`b.1@2)
+        (kv@G data.0~4
+         (cast@2
+          (ptr@5
+           (uarray@I
+            (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+           (unchecked))`x.0@S))))
+      (ite@,2
+       (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+        (eq@7
+         (ptr@A,8,/root/.local/nimony/lib/std/system/seqimpl.nim
+          (uarray@I
+           (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+          (unchecked))
+         (dot@D,1w,/root/.local/nimony/lib/std/system/seqimpl.nim result.1~6 data.0 0 "sysvq0asl")
+         (nil@M,1w,/root/.local/nimony/lib/std/system/seqimpl.nim
+          (ptr~C,~1o
+           (uarray@I
+            (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+           (unchecked)))))
+       (scope@2,1
+        (let :`x.1 . . string.0.sysvq0asl "leave uninitialized"@8))
+       (scope
+        (stmts@2,3
+         (asgn@B
+          (dot~5 result.1~6 len.0 0 "sysvq0asl")0@2)
+         (pragmax@,1
+          (pragmas
+           (cast@2
+            (pragmas
+             (noSideEffect@5))))
+          (stmts@2,1
+           (cmd oomHandler.0.sysvq0asl memSize.0@B)))))))))
+   (ret@H,B result.1)))
+ (func@H,4b,/root/.local/nimony/lib/std/system/seqimpl.nim :newSeqUninit.0.Ihdba9y1. . .~H,~2n
+  (at newSeqUninit.0.sysvq0asl
+   (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+  (params@4,~2n
+   (param@1 :size.1 . .
+    (i@6 64).))seq.0.Ilvi9zw.~1,~2n
+  (pragmas@O,~2n
+   (requires@2
+    (expr@2,1k,/root/.local/nimony/lib/std/system/comparisons.nim
+     (le@2,1
+      (i@D,~e 64)0@10,1o,/root/.local/nimony/lib/std/system/seqimpl.nim size.1@s,1o,/root/.local/nimony/lib/std/system/seqimpl.nim)))
+   (nodestroy@P)
+   (inline@a)
+   (semantics~b,1 "newSeqUninit"@B)).~H,~2n
+  (stmts
+   (result :result`wres.0 . . seq.0.Ilvi9zw.~1,~2n .~1,~2n)
+   (asgn result`wres.0
+    (call newSeqUninit.0.Ihdba9y1`body.0. size.1))
+   (ret result`wres.0)))
+ (func@8,32 :add.0.I3qbx4y1. . .@,3X,/root/.local/nimony/lib/std/system/seqimpl.nim
+  (at add.0.sysvq0asl
+   (tuple@,~3 string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+  (params@C,3X,/root/.local/nimony/lib/std/system/seqimpl.nim
+   (param@1 :s.1 . .
+    (mut@3 seq.0.Ilvi9zw.@7).)
+   (param@G :elem.1 . .
+    (sink
+     (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9)).)).@,3X,/root/.local/nimony/lib/std/system/seqimpl.nim
+  (pragmas@g,3X,/root/.local/nimony/lib/std/system/seqimpl.nim
+   (inline@2)
+   (nodestroy@A)).@,3X,/root/.local/nimony/lib/std/system/seqimpl.nim
+  (stmts@2,3Y,/root/.local/nimony/lib/std/system/seqimpl.nim
+   (let@4,1 :fenced.0 . .
+    (bool@F,1C,/root/.local/nimony/lib/std/system/basic_types.nim)
+    (call@9 seqFenceEnter.0.Ixkia6p1.))
+   (let@4,2 :L.0 . .
+    (i@3,~3T 64)
+    (dot@5
+     (hderef~1 s.1)len.0 0 "sysvq0asl"))
+   (scope@3,3
+    (let@2 :`x.4 .
+     (pragmas
+      (inline))
+     (i@6,~3R 64)
+     (call capInBytes.0.I3z3fql.
+      (hderef~2 s.1)))
+    (ite@D
+     (not
+      (lt
+       (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)`x.4~B
+       (add@I
+        (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (mul~D
+         (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)L.0~2
+         (sizeof@8
+          (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9)))
+        (sizeof@8
+         (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9)))))
+     (scope
+      (jmp `L.3)).)
+    (scope@p
+     (let :`x.5 .
+      (pragmas
+       (inline))
+      (bool~G,~w)
+      (call resize.0.Irkn77m1. s.1@7 1@A))
+     (ite `x.5
+      (scope
+       (jmp `L.3)).))
+    (cmd~1,1 seqFenceExit.0.sysvq0asl fenced.0@D)
+    (destroy@9,4 elem.1@1))
+   (jmp@,3 `L.2)
+   (lab@,3 :`L.3)
+   (scope@,8
+    (pragmax@2,1
+     (pragmas
+      (cast@2
+       (pragmas
+        (noSideEffect@5))))
+     (stmts@O
+      (asgn@C
+       (pat~A
+        (dot
+         (hderef~1 s.1)data.0 0 "sysvq0asl")L.0@6)elem.1@2)))
+    (inc@2,2
+     (i@Q,53,/root/.local/nimony/lib/std/system/alloc.nim 64)
+     (dot@5
+      (hderef~1 s.1)len.0 0 "sysvq0asl"))
+    (cmd@2,3 seqFenceExit.0.sysvq0asl fenced.0@D))
+   (lab@,3 :`L.2)))
+ (func@Z,1u,/root/.local/nimony/lib/std/system/seqimpl.nim :memSizeInBytes.0.Iwy52zt1. . .~Z,~t
+  (at memSizeInBytes.0.sysvq0asl
+   (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+  (params~D,~t
+   (param@1 :size.3 . .
+    (i@6 64).))
+  (i~M,~t 64)
+  (pragmas@4,~t
+   (inline@2)).~Z,~t
+  (stmts~X,~s
+   (result :result.2 . .
+    (i@D,V,/root/.local/nimony/lib/std/system/basic_types.nim 64).@D,V,/root/.local/nimony/lib/std/system/basic_types.nim)
+   (pragmax
+    (pragmas
+     (keepOverflowFlag@2))
+    (stmts@2,1
+     (asgn@7 result.2
+      (mul@7
+       (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)size.3~5
+       (sizeof@8
+        (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))))
+     (ite@F,1
+      (ovf)
+      (stmts
+       (jmp ´ct.1)).)
+     (lab@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim :´cz.3)
+     (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+      (not
+       (lt
+        (i@C,~d 64)MaxContainerLen.0.sysvq0asl@W,14,/root/.local/nimony/lib/std/system/seqimpl.nim size.3@P,14,/root/.local/nimony/lib/std/system/seqimpl.nim))
+      (stmts
+       (jmp ´ce.2)).)
+     (lab@,1 :´ct.1)
+     (scope@2,4
+      (asgn@7 result.2
+       (suf@6 9223372036854775807 "i64")))
+     (lab@,1 :´ce.2)))
+   (ret@H,5 result.2)))
+ (func@V,3Z,/root/.local/nimony/lib/std/system/seqimpl.nim :seqFenceEnter.0.Ixkia6p1. . .~V,~3E
+  (at seqFenceEnter.0.sysvq0asl
+   (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+  (params~A,~3E)
+  (bool~R,~3E)
+  (pragmas~1,~3E
+   (inline@2)).~V,~3E
+  (stmts~T,~3D
+   (result :result.3 . .
+    (bool@F,1C,/root/.local/nimony/lib/std/system/basic_types.nim).@F,1C,/root/.local/nimony/lib/std/system/basic_types.nim)
+   (stmts@2,6
+    (asgn@7 result.3
+     (false@2)))
+   (ret@B,6 result.3)))
+ (func@6,3b,/root/.local/nimony/lib/std/system/seqimpl.nim :capInBytes.0.I3z3fql. . .~6,~3R
+  (at capInBytes.0.sysvq0asl
+   (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+  (params@C,~3R
+   (param@1 :s.3 . . seq.0.Ilvi9zw.@6 .))
+  (i@7,~3R 64)
+  (pragmas@T,~3R
+   (inline@2)).~6,~3R
+  (stmts~4,~3Q
+   (result@7 :result.4 . .
+    (i@D,V,/root/.local/nimony/lib/std/system/basic_types.nim 64).@D,V,/root/.local/nimony/lib/std/system/basic_types.nim)
+   (var@9 :`x.6 . .
+    (i@G,3k,/root/.local/nimony/lib/std/system/memory.nim 64).@G,3k,/root/.local/nimony/lib/std/system/memory.nim)
+   (ite@9
+    (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+     (eq@7
+      (ptr@A,8,/root/.local/nimony/lib/std/system/seqimpl.nim
+       (uarray@I
+        (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+       (unchecked))
+      (dot@F,B,/root/.local/nimony/lib/std/system/seqimpl.nim s.3~1 data.0 0 "sysvq0asl")
+      (nil@O,B,/root/.local/nimony/lib/std/system/seqimpl.nim
+       (ptr~E,~3
+        (uarray@I
+         (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+        (unchecked)))))
+    (scope@3
+     (let@F :`x.7 .
+      (pragmas
+       (inline))
+      (i@G,3k,/root/.local/nimony/lib/std/system/memory.nim 64)
+      (call allocatedSize.0.sysvq0asl
+       (hconv@F
+        (pointer@P,3k,/root/.local/nimony/lib/std/system/memory.nim
+         (unchecked))
+        (hconv
+         (pointer@F,3N,/root/.local/nimony/lib/std/system/memory.nim
+          (unchecked))
+         (dot s.3~1 data.0 0 "sysvq0asl")))))
+     (asgn@F `x.6 `x.7))
+    (scope
+     (stmts@e
+      (asgn@6 `x.6 0))))
+   (asgn@7 result.4 `x.6@2)
+   (ret@t result.4)))
+ (func@10,3b,/root/.local/nimony/lib/std/system/seqimpl.nim :resize.0.Irkn77m1. . .~10,~w
+  (at resize.0.sysvq0asl
+   (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+  (params~m,~w
+   (param@1 :dest.1 . .
+    (mut@6 seq.0.Ilvi9zw.@7).)
+   (param@J :addedElements.1 . .
+    (i@F 64).))
+  (bool~M,~w)
+  (pragmas~3,~w
+   (nodestroy@2)).~10,~w
+  (stmts~y,~v
+   (result@4 :result.5 . .
+    (bool@F,1C,/root/.local/nimony/lib/std/system/basic_types.nim).@F,1C,/root/.local/nimony/lib/std/system/basic_types.nim)
+   (let@I :`x.8 .
+    (pragmas
+     (inline))
+    (i~7,~2W 64)
+    (call capInBytes.0.I3z3fql.
+     (hderef~5 dest.1)))
+   (let@4 :oldCap.0 . .
+    (i@3,~2Z 64)
+    (div@P
+     (i@I,17,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`x.8~B
+     (sizeof@A
+      (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9)).@H,30,../reference/values/index.nim))
+   (let@4,1 :newCap.0 . .
+    (i@3,~2a 64)
+    (call@9 recalcCap.0.sysvq0asl oldCap.0@A addedElements.1@I))
+   (let@4,2 :memSize.1 . .
+    (i@3,~2b 64)
+    (call@A memSizeInBytes.0.Iwy52zt1. newCap.0@I))
+   (let@a,3 :`x.9 .
+    (pragmas
+     (inline))
+    (pointer@R,3Z,/root/.local/nimony/lib/std/system/memory.nim
+     (unchecked))
+    (call realloc.1.sysvq0asl
+     (hconv@C
+      (pointer@J,3Z,/root/.local/nimony/lib/std/system/memory.nim
+       (unchecked))
+      (hconv
+       (pointer@F,3N,/root/.local/nimony/lib/std/system/memory.nim
+        (unchecked))
+       (dot
+        (hderef~4 dest.1)data.0 0 "sysvq0asl")))memSize.1@J))
+   (let@4,3 :p.0 . .
+    (ptr@4,~2b
+     (uarray@I
+      (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+     (unchecked))
+    (cast@4
+     (ptr@5
+      (uarray@I
+       (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+      (unchecked))`x.9@S))
+   (ite@,4
+    (eq@5
+     (ptr@8,~1
+      (uarray@I
+       (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+      (unchecked))p.0~2
+     (nil@3
+      (ptr@,~2c
+       (uarray@I
+        (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+       (unchecked))))
+    (scope@2,7
+     (pragmax
+      (pragmas
+       (cast@2
+        (pragmas
+         (noSideEffect@5))))
+      (stmts@2,1
+       (cmd oomHandler.0.sysvq0asl memSize.1@B)))
+     (asgn@7,2 result.5
+      (false@2)))
+    (scope
+     (stmts@2,B
+      (asgn@A
+       (dot~6
+        (hderef~4 dest.1)data.0 0 "sysvq0asl")p.0@2)
+      (asgn@7,1 result.5
+       (true@2)))))
+   (ret@B,G result.5)))
+ (type@7,2z :seq.0.Ilvi9zw. .
+  (at seq.0.sysvq0asl
+   (tuple@1 string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+  (pragmas@A,6,/root/.local/nimony/lib/std/system/seqimpl.nim
+   (destroy =destroy.1.Iufzhtc1.)
+   (wasmoved =wasMoved.1.Iqkhh121.)
+   (dup =dup.1.Irgb9ro.)
+   (copy =copy.1.Injqdcd.)
+   (trace =trace.1.Ifd954r.))
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 . .
+    (i@5 64).)
+   (fld~8,2 :data.0 . .
+    (ptr@6
+     (uarray@I
+      (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+     (unchecked)).)))
+ (func@,a,/root/.local/nimony/lib/std/system/seqimpl.nim :=destroy.1.Iufzhtc1. . .
+  (at =destroy.1.sysvq0asl
+   (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+  (params@J
+   (param@1 :s.7 . . seq.0.Ilvi9zw.@6 .)). . .
+  (stmts@2,1
+   (ite
+    (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+     (eq@7
+      (ptr@A,8,/root/.local/nimony/lib/std/system/seqimpl.nim
+       (uarray@I
+        (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+       (unchecked))
+      (dot@6,b,/root/.local/nimony/lib/std/system/seqimpl.nim s.7~1 data.0 0 "sysvq0asl")
+      (nil@F,b,/root/.local/nimony/lib/std/system/seqimpl.nim
+       (ptr~5,~T
+        (uarray@I
+         (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+        (unchecked)))))
+    (scope@2,1
+     (var@4 :i.0 . .
+      (i@1,~V 64)0@4)
+     (loop@8,1
+      (scope
+       (ite
+        (lt
+         (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)i.0~2
+         (dot@3 s.7~1 len.0 0 "sysvq0asl"))
+        (scope~6,1
+         (destroy@A
+          (pat@2
+           (dot s.7~1 data.0 0 "sysvq0asl")i.0@6))
+         (inc@,1
+          (i@Q,53,/root/.local/nimony/lib/std/system/alloc.nim 64)i.0@4))
+        (scope
+         (jmp ´lx.1)))
+       (continue .)))
+     (lab@8,1 :´lx.1)
+     (let@4,4 :fenced.1 . .
+      (bool@F,1C,/root/.local/nimony/lib/std/system/basic_types.nim)
+      (call@9 seqFenceEnter.0.Ixkia6p1.))
+     (cmd@,5 dealloc.1.sysvq0asl
+      (hconv@9
+       (pointer@J,3f,/root/.local/nimony/lib/std/system/memory.nim
+        (unchecked))
+       (hconv
+        (pointer@F,3N,/root/.local/nimony/lib/std/system/memory.nim
+         (unchecked))
+        (dot s.7~1 data.0 0 "sysvq0asl"))))
+     (cmd@,6 seqFenceExit.0.sysvq0asl fenced.1@D)).@F,7)))
+ (func@,x,/root/.local/nimony/lib/std/system/seqimpl.nim :=wasMoved.1.Iqkhh121. . .
+  (at =wasMoved.1.sysvq0asl
+   (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+  (params@K
+   (param@1 :s.8 . .
+    (mut@3 seq.0.Ilvi9zw.@7).)).
+  (pragmas@a
+   (inline@2)).
+  (stmts@2,1
+   (asgn@6
+    (dot~5
+     (hderef~1 s.8)len.0 0 "sysvq0asl")0@2)
+   (asgn@7,1
+    (dot~6
+     (hderef~1 s.8)data.0 0 "sysvq0asl")
+    (nil@2
+     (ptr~1,~r
+      (uarray@I
+       (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+      (unchecked))))))
+ (func@,2F,/root/.local/nimony/lib/std/system/seqimpl.nim :=dup.1.Irgb9ro. . .
+  (at =dup.1.sysvq0asl
+   (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+  (params@F
+   (param@1 :a.1 . . seq.0.Ilvi9zw.@6 .))seq.0.Ilvi9zw.@G
+  (pragmas@Z
+   (nodestroy@2)).
+  (stmts@2,2
+   (result@7 :result.6 . . seq.0.Ilvi9zw.@D,~2 .@E,~2)
+   (let@P :`x.10 .
+    (pragmas
+     (inline))
+    (i~E,1U 64)
+    (call len.3.I5oa9x61. a.1@4))
+   (asgn@7 result.6
+    (call@2 newSeqUninit.0.Ihdba9y1`body.0. `x.10@G))
+   (var@4,3 :i.1 . .
+    (i@3,~2D 64)0@4)
+   (loop@8,4
+    (scope
+     (ite
+      (lt
+       (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)i.1~2
+       (dot@8 result.6~6 len.0 0 "sysvq0asl"))
+      (scope~6,1
+       (pragmax
+        (pragmas
+         (cast@2
+          (pragmas
+           (noSideEffect@5))))
+        (stmts@2,1
+         (asgn@H
+          (pat~A
+           (dot result.6~6 data.0 0 "sysvq0asl")i.1@6)
+          (dup@8
+           (pat@2
+            (dot a.1~1 data.0 0 "sysvq0asl")i.1@6)))))
+       (inc@,2
+        (i@Q,53,/root/.local/nimony/lib/std/system/alloc.nim 64)i.1@4))
+      (scope
+       (jmp ´lx.1)))
+     (continue .)))
+   (lab@8,4 :´lx.1)
+   (ret@6,7 result.6)))
+ (func@,3S,/root/.local/nimony/lib/std/system/seqimpl.nim :=copy.1.Injqdcd. . .
+  (at =copy.1.sysvq0asl
+   (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+  (params@G
+   (param@1 :dest.3 . .
+    (mut@6 seq.0.Ilvi9zw.@7).)
+   (param@J :src.1 . . seq.0.Ilvi9zw.@8 .)).
+  (pragmas@m
+   (nodestroy@2)).
+  (stmts@2,1
+   (let@4 :fenced.2 . .
+    (bool@F,1C,/root/.local/nimony/lib/std/system/basic_types.nim)
+    (call@9 seqFenceEnter.0.Ixkia6p1.))
+   (call@,1 copyImpl.0.Il1nb9t. dest.3@9 src.1@F)
+   (cmd@,2 seqFenceExit.0.sysvq0asl fenced.2@D)))
+ (func@,k,/root/.local/nimony/lib/std/system/seqimpl.nim :=trace.1.Ifd954r. . .
+  (at =trace.1.sysvq0asl
+   (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+  (params@H
+   (param@1 :s.10 . .
+    (mut@3 seq.0.Ilvi9zw.@7).)
+   (param@G :env.1 . .
+    (pointer@5
+     (unchecked)).)). . .
+  (stmts@2,1
+   (let@4,4 :d.0 . .
+    (ptr@4,~h
+     (uarray@I
+      (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+     (unchecked))
+    (dot@5
+     (hderef~1 s.10)data.0 0 "sysvq0asl"))
+   (ite@,5
+    (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+     (eq@7
+      (ptr@A,8,/root/.local/nimony/lib/std/system/seqimpl.nim
+       (uarray@I
+        (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+       (unchecked))d.0@5,q,/root/.local/nimony/lib/std/system/seqimpl.nim
+      (nil@A,q,/root/.local/nimony/lib/std/system/seqimpl.nim
+       (ptr@,~i
+        (uarray@I
+         (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+        (unchecked)))))
+    (scope@2,1
+     (let@4 :L.1 . .
+      (i@1,~k 64)
+      (dot@5
+       (hderef~1 s.10)len.0 0 "sysvq0asl"))
+     (var@4,1 :i.2 . .
+      (i@1,~l 64)0@4)
+     (loop@8,2
+      (scope
+       (ite
+        (lt
+         (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)i.2~2 L.1@2)
+        (scope~6,1
+         (trace@8
+          (haddr@1
+           (pat d.0 i.2@2))env.1@7)
+         (inc@,1
+          (i@Q,53,/root/.local/nimony/lib/std/system/alloc.nim 64)i.2@4))
+        (scope
+         (jmp ´lx.1)))
+       (continue .)))
+     (lab@8,2 :´lx.1)).@A,3)))
+ (func@U,2H,/root/.local/nimony/lib/std/system/seqimpl.nim :len.3.I5oa9x61. . .~U,1U
+  (at len.3.sysvq0asl
+   (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+  (params~I,1U
+   (param@1 :s.11 . . seq.0.Ilvi9zw.@6 .))
+  (i~H,1U 64)
+  (pragmas~1,1U
+   (inline@2)
+   (ensures@A
+    (expr@9
+     (result :result.10 . .
+      (i~d,~3e 64).~d,~3e)
+     (expr
+      (result :result.8 . .
+       (i@D,V,/root/.local/nimony/lib/std/system/basic_types.nim 64).@D,V,/root/.local/nimony/lib/std/system/basic_types.nim)
+      (and@D
+       (le~A
+        (i@H,17,/root/.local/nimony/lib/std/system/comparisons.nim 64)0~2 result.8@3)
+       (le@B
+        (i@H,17,/root/.local/nimony/lib/std/system/comparisons.nim 64)result.8~7 MaxContainerLen.0.sysvq0asl@3)))))).~U,1U
+  (stmts~S,1V
+   (result :result.9 . .
+    (i@D,V,/root/.local/nimony/lib/std/system/basic_types.nim 64).@D,V,/root/.local/nimony/lib/std/system/basic_types.nim)
+   (asgn@7,1 result.9
+    (dot@3 s.11~1 len.0 0 "sysvq0asl"))
+   (assume@2,5
+    (and@K
+     (le~A
+      (i@H,17,/root/.local/nimony/lib/std/system/comparisons.nim 64)0~2 result.9@3)
+     (le@B
+      (i@H,17,/root/.local/nimony/lib/std/system/comparisons.nim 64)result.9~7 MaxContainerLen.0.sysvq0asl@3)))
+   (ret@a,5 result.9)))
+ (func@A,3U,/root/.local/nimony/lib/std/system/seqimpl.nim :copyImpl.0.Il1nb9t. . .~A,~W
+  (at copyImpl.0.sysvq0asl
+   (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+  (params@6,~W
+   (param@1 :dest.5 . .
+    (mut@6 seq.0.Ilvi9zw.@7).)
+   (param@J :src.3 . . seq.0.Ilvi9zw.@8 .)).~A,~W
+  (pragmas@c,~W
+   (nodestroy@2)).~A,~W
+  (stmts~8,~V
+   (ite@D
+    (not
+     (eq
+      (ptr~5,~2r
+       (uarray@I
+        (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+       (unchecked))
+      (dot~6
+       (hderef~4 dest.5)data.0 0 "sysvq0asl")
+      (dot@6 src.3~3 data.0 0 "sysvq0asl")))
+    (stmts
+     (jmp ´ce.2)).)
+   (lab@c :´cz.3)
+   (ite@c
+    (not
+     (eq
+      (i@H,12,/root/.local/nimony/lib/std/system/comparisons.nim 64)
+      (dot~5
+       (hderef~4 dest.5)len.0 0 "sysvq0asl")
+      (dot@6 src.3~3 len.0 0 "sysvq0asl")))
+    (stmts
+     (jmp ´ce.2)).)
+   (lab :´ct.1)
+   (scope@o
+    (ret .))
+   (lab :´ce.2)
+   (ite@,1
+    (lt@B
+     (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)
+     (dot~5 src.3~3 len.0 0 "sysvq0asl")
+     (dot@6
+      (hderef~4 dest.5)len.0 0 "sysvq0asl"))
+    (scope@2,1
+     (var@4 :i.3 . .
+      (i@1,~2u 64)
+      (dot@7 src.3~3 len.0 0 "sysvq0asl"))
+     (loop@8,1
+      (scope
+       (ite
+        (lt
+         (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)i.3~2
+         (dot@6
+          (hderef~4 dest.5)len.0 0 "sysvq0asl"))
+        (scope~6,1
+         (destroy@A
+          (pat@5
+           (dot
+            (hderef~4 dest.5)data.0 0 "sysvq0asl")i.3@6))
+         (inc@,1
+          (i@Q,53,/root/.local/nimony/lib/std/system/alloc.nim 64)i.3@4))
+        (scope
+         (jmp ´lx.4)))
+       (continue .)))
+     (lab@8,1 :´lx.4))
+    (scope
+     (let@A,5 :`x.11 .
+      (pragmas
+       (inline))
+      (i@1,~2v 64)
+      (call capInBytes.0.I3z3fql.
+       (hderef~5 dest.5)))
+     (ite
+      (lt@L,5
+       (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)`x.11~B
+       (mul@A
+        (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (dot~5 src.3~3 len.0 0 "sysvq0asl")
+        (sizeof@8
+         (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))))
+      (scope@2,6
+       (let@I :`x.12 .
+        (pragmas
+         (inline))
+        (i~9,~2w 64)
+        (call capInBytes.0.I3z3fql.
+         (hderef~5 dest.5)))
+       (let@4 :oldCap.1 . .
+        (i@1,~2z 64)
+        (div@P
+         (i@I,17,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`x.12~B
+         (sizeof@A
+          (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9)).@H,30,../reference/values/index.nim))
+       (let@4,1 :newCap.1 . .
+        (i@1,~30 64)
+        (call@9 recalcCap.0.sysvq0asl oldCap.1@A
+         (sub@Q
+          (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (dot~5 src.3~3 len.0 0 "sysvq0asl")oldCap.1@2)))
+       (let@4,2 :memSize.2 . .
+        (i@1,~31 64)
+        (call@A memSizeInBytes.0.Iwy52zt1. newCap.1@I))
+       (let@a,3 :`x.13 .
+        (pragmas
+         (inline))
+        (pointer@R,3Z,/root/.local/nimony/lib/std/system/memory.nim
+         (unchecked))
+        (call realloc.1.sysvq0asl
+         (hconv@C
+          (pointer@J,3Z,/root/.local/nimony/lib/std/system/memory.nim
+           (unchecked))
+          (hconv
+           (pointer@F,3N,/root/.local/nimony/lib/std/system/memory.nim
+            (unchecked))
+           (dot
+            (hderef~4 dest.5)data.0 0 "sysvq0asl")))memSize.2@J))
+       (let@4,3 :p.1 . .
+        (ptr@2,~31
+         (uarray@I
+          (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+         (unchecked))
+        (cast@4
+         (ptr@5
+          (uarray@I
+           (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+          (unchecked))`x.13@S))
+       (ite@,4
+        (eq@5
+         (ptr@1,~32
+          (uarray@I
+           (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+          (unchecked))p.1~2
+         (nil@3
+          (ptr~2,~32
+           (uarray@I
+            (tuple@8,30,../reference/values/index.nim string.0.sysvq0asl@1 string.0.sysvq0asl@9))
+           (unchecked))))
+        (scope@2,4
+         (pragmax
+          (pragmas
+           (cast@2
+            (pragmas
+             (noSideEffect@5))))
+          (stmts@2,1
+           (cmd oomHandler.0.sysvq0asl memSize.2@B)))
+         (ret@,2 .)).@2,6)
+       (asgn@A,B
+        (dot~6
+         (hderef~4 dest.5)data.0 0 "sysvq0asl")p.1@2)).@E,H)))
+   (let@4,J :oldLen.0 . .
+    (i@3,~3B 64)
+    (dot@D
+     (hderef~4 dest.5)len.0 0 "sysvq0asl"))
+   (asgn@9,K
+    (dot~5
+     (hderef~4 dest.5)len.0 0 "sysvq0asl")
+    (dot@5 src.3~3 len.0 0 "sysvq0asl"))
+   (var@4,L :i.4 . .
+    (i@3,~3D 64)0@4)
+   (loop@,M
+    (scope
+     (let@A :`x.14 .
+      (pragmas
+       (inline))
+      (i@F,23,/root/.local/nimony/lib/std/system/comparisons.nim 64)
+      (call min.3.sysvq0asl oldLen.0@4
+       (dot@G
+        (hderef~4 dest.5)len.0 0 "sysvq0asl")))
+     (ite
+      (lt@8
+       (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)i.4~2 `x.14@2)
+      (scope@2,1
+       (pragmax
+        (pragmas
+         (cast@2
+          (pragmas
+           (noSideEffect@5))))
+        (stmts@O
+         (copy@7
+          (haddr@5
+           (pat
+            (dot
+             (hderef~4 dest.5)data.0 0 "sysvq0asl")i.4@6))
+          (pat@I
+           (dot src.3~3 data.0 0 "sysvq0asl")i.4@6))))
+       (inc@,1
+        (i@Q,53,/root/.local/nimony/lib/std/system/alloc.nim 64)i.4@4))
+      (scope
+       (jmp ´lx.6)))
+     (continue .)))
+   (lab@,M :´lx.6)
+   (loop@8,P
+    (scope
+     (ite
+      (lt
+       (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)i.4~2
+       (dot@6
+        (hderef~4 dest.5)len.0 0 "sysvq0asl"))
+      (scope~6,1
+       (pragmax
+        (pragmas
+         (cast@2
+          (pragmas
+           (noSideEffect@5))))
+        (stmts@O
+         (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+          (asgn@7
+           (pat~6
+            (dot@W,3P,/root/.local/nimony/lib/std/system/seqimpl.nim
+             (hderef~4 dest.5)data.0 0 "sysvq0asl")i.4@c,3P,/root/.local/nimony/lib/std/system/seqimpl.nim)
+           (dup@n,3P,/root/.local/nimony/lib/std/system/seqimpl.nim
+            (pat@4
+             (dot src.3~3 data.0 0 "sysvq0asl")i.4@6))))))
+       (inc@,1
+        (i@Q,53,/root/.local/nimony/lib/std/system/alloc.nim 64)i.4@4))
+      (scope
+       (jmp ´lx.8)))
+     (continue .)))
+   (lab@8,P :´lx.8))))(.index@,1,../reference/values/index.nim
+ (x referenceValues.0. 10962)
+ (h newSeqUninit.0.Ihdba9y1`body.0. 37939)
+ (h newSeqUninit.0.Ihdba9y1. 2828)
+ (h add.0.I3qbx4y1. 779)
+ (h memSizeInBytes.0.Iwy52zt1. 2279)
+ (h seqFenceEnter.0.Ixkia6p1. 1352)
+ (h capInBytes.0.I3z3fql. 529)
+ (h resize.0.Irkn77m1. 1758)
+ (h seq.0.Ilvi9zw. 2616)
+ (h =destroy.1.Iufzhtc1. 587)
+ (h =wasMoved.1.Iqkhh121. 1849)
+ (h =dup.1.Irgb9ro. 598)
+ (h =copy.1.Injqdcd. 1242)
+ (h =trace.1.Ifd954r. 581)
+ (h len.3.I5oa9x61. 1667)
+ (h copyImpl.0.Il1nb9t. 1284))

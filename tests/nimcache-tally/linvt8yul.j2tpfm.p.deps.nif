@@ -1,0 +1,9 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-deps")
+(stmts
+ (import narry)
+ (import
+  (infix /
+   (prefix \2E\2E/ scipy)linalg))
+ (import checks))

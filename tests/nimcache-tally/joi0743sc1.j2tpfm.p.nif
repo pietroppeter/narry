@@ -1,0 +1,1036 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/compat/plugins/joined.nim
+ (comment)
+ (import@,D plugins@7)
+ (import@,E
+  (prefix@7 \2E\2E/\2E\2E/ operators@6)
+  (prefix@O \2E\2E/\2E\2E/ functions@6)
+  (prefix@f \2E\2E/\2E\2E/ brackets@6)
+  (prefix@v \2E\2E/\2E\2E/ backend@6)
+  (prefix@1A \2E\2E/\2E\2E/ ops@6)
+  (prefix@1L \2E\2E/\2E\2E/ kernels@6)
+  (prefix@1a \2E\2E/ onepass@3))
+ (type@7,H Leaf~5 . . .
+  (object@2 .
+   (fld~5,2 tree . . NifCursor@6 .)
+   (fld~5,3 name . . SymId@H .)
+   (fld@1,3 lane . . SymId@B .)
+   (fld@7,3 row . . SymId@5 .)))
+ (type@A,L Library~8 . . .
+  (object@2 .
+   (fld~8,2 operators . . string@M .)
+   (fld@3,2 functions . . string@B .)
+   (fld~8,3 quiet . .
+    (at@A seq~3 string@1).)))
+ (type@C,P Operation~A . . .
+  (object@2 .
+   (fld~A,1 operands . . int@A .)
+   (fld~A,2 name . . string@6 .)))
+ (const@6,T least . . . 2@8)
+ (proc@,V unwrapped@5 . . .
+  (params@E
+   (param@1 n . . NifCursor@3 .))NifCursor@G . .
+  (stmts@2,1
+   (asgn@7 result~7 n@2)
+   (while@,1
+    (infix@M ==
+     (dot~A result~6 exprKind@1)ParX@3)
+    (stmts@V
+     (asgn@7 result~7
+      (call@C firstChild~A result@1))))))
+ (proc@,Z moduleOf@5 . . .
+  (params@D
+   (param@1 name . . string@6 .))string@G . .
+  (stmts@2,1
+   (comment)
+   (asgn@7,1 result~7 ""@2)
+   (for@4,2 name@5
+    (unpackflat
+     (let c . . ..))
+    (stmts~2,1
+     (if
+      (elif@3
+       (infix@2 == c~2 '.'@3)
+       (stmts@A
+        (asgn@7 result~7 ""@2)))
+      (else@,1
+       (stmts@6
+        (cmd@6
+         (dot result~6 add@1)c@5))))))))
+ (proc@,g library@5 . . .
+  (params@C)Library@4 . .
+  (stmts@2,1
+   (comment)
+   (var@4,1 t . . .
+    (call@E createTree~A))
+   (cmd@1,2
+    (dot t~1 withTree@1)StmtsS@A NoLineInfo@I
+    (stmts@1,1
+     (cmd@1
+      (dot t~1 bindSym@1)"//"@9)
+     (cmd@1,1
+      (dot t~1 bindSym@1)"variance"@9)
+     (cmd@1,2
+      (dot t~1 bindSym@1)"index"@9)
+     (cmd@1,3
+      (dot t~1 bindSym@1)"strides"@9)
+     (cmd@1,4
+      (dot t~1 bindSym@1)"newSeq"@9)))
+   (var@4,8 modules . .
+    (at@C seq~3 string@1)
+    (prefix@N \40
+     (bracket@1)))
+   (var@4,9 names . . .
+    (call@G snapshot~8 t@1))
+   (for@4,A
+    (dot@A names~5 children@1)
+    (unpackflat
+     (let n . . ..))
+    (stmts~2,1
+     (var@4 name . . . ""@7)
+     (if@,1
+      (elif@3
+       (infix@7 ==
+        (dot~6 n~1 kind@1)Symbol@3)
+       (stmts@I
+        (asgn@5 name~5
+         (call@9 symText~7 n@1))))
+      (else@,1
+       (stmts@2,1
+        (for@4
+         (dot@6 n~1 children@1)
+         (unpackflat
+          (let c . . ..))
+         (stmts@H
+          (asgn@5 name~5
+           (call@9 symText~7 c@1)))))))
+     (cmd@7,4
+      (dot modules~7 add@1)
+      (call@D moduleOf~8 name@1))))
+   (asgn@7,G result~7
+    (oconstr@9 Library~7
+     (kv@A operators~9
+      (at@9 modules~7 0@1))
+     (kv@X functions~9
+      (at@9 modules~7 1@1))
+     (kv@q quiet~5 modules@2)))))
+ (proc@,z has@5 . . .
+  (params@8
+   (param@1 list . .
+    (at@9 seq~3 string@1).)
+   (param@K name . . string@6 .))bool@Z . .
+  (stmts@2,1
+   (asgn@7 result~7 false@2)
+   (for@4,1 list@5
+    (unpackflat
+     (let x . . ..))
+    (stmts~2,1
+     (if
+      (elif@3
+       (infix@2 == x~2 name@3)
+       (stmts@B
+        (ret true@7))))))))
+ (proc@,14 isTwo@5 . . .
+  (params@A
+   (param@1 n . . NifCursor@3 .))bool@G . .
+  (stmts@2,1
+   (asgn@7 result~7
+    (infix@g or
+     (par~e
+      (infix@I and
+       (infix~A ==
+        (dot~6 n~1 kind@1)IntLit@3)
+       (infix@G ==
+        (call~4 intValue~8 n@1)2@3)))
+     (par@3
+      (infix@K and
+       (infix~C ==
+        (dot~6 n~1 kind@1)FloatLit@3)
+       (infix@I ==
+        (call~4 floatValue~A n@1)2.0@3)))))))
+ (proc@,17 operation@5 . . .
+  (params@E
+   (param@1 lib . . Library@5 .)
+   (param@F n . . NifCursor@3 .))Operation@U . .
+  (stmts@2,1
+   (comment)
+   (asgn@7,1 result~7
+    (oconstr@B Operation~9
+     (kv@9 operands~8 0@2)
+     (kv@I name~4 ""@2)))
+   (if@,2
+    (elif@3
+     (prefix not
+      (par@4
+       (infix@l or
+        (infix~P or
+         (infix~A ==
+          (dot~A n~1 exprKind@1)InfixX@3)
+         (infix@E ==
+          (dot~A n~1 exprKind@1)PrefixX@3))
+        (infix@E ==
+         (dot~A n~1 exprKind@1)CallX@3))))
+     (stmts@1E
+      (ret .))))
+   (let@4,3 f . . .
+    (call@E firstChild~A n@1))
+   (if@,4
+    (elif@3
+     (infix@7 !=
+      (dot~6 f~1 kind@1)Symbol@3)
+     (stmts@I
+      (ret .))))
+   (let@4,5 module . . .
+    (call@H moduleOf~8
+     (call@8 symText~7 f@1)))
+   (if@,6
+    (elif@3
+     (infix@O and
+      (infix~H != module~7
+       (dot@6 lib~3 operators@1))
+      (infix@B != module~7
+       (dot@6 lib~3 functions@1)))
+     (stmts@r
+      (ret .))))
+   (var@4,7 operands . .
+    (at@D seq~3 NifCursor@1)
+    (prefix@R \40
+     (bracket@1)))
+   (var@4,8 k . . . 0@4)
+   (for@4,9
+    (dot@6 n~1 children@1)
+    (unpackflat
+     (let c . . ..))
+    (stmts~2,1
+     (if
+      (elif@3
+       (infix@2 > k~2 0@2)
+       (stmts@7
+        (cmd@8
+         (dot operands~8 add@1)c@5))))
+     (asgn@2,1 k~2
+      (infix@4 \2B k~2 1@2))))
+   (let@4,C name . . .
+    (call@I symBasename~B
+     (dot@2 f~1 symId@1)))
+   (if@,D
+    (elif@3
+     (infix@7 == module~7
+      (dot@6 lib~3 operators@1))
+     (stmts~1,1
+      (if
+       (elif@3
+        (infix@D ==
+         (dot~5 operands~8 len@1)2@3)
+        (stmts~1,1
+         (if
+          (elif@3
+           (infix@g or
+            (infix~F or
+             (infix~F or
+              (infix~7 == name~5 "+"@3)
+              (infix@8 == name~5 "-"@3))
+             (infix@8 == name~5 "*"@3))
+            (infix@8 == name~5 "/"@3))
+           (stmts@w
+            (asgn@7 result~7
+             (oconstr@B Operation~9
+              (kv@9 operands~8 2@2)
+              (kv@I name~4 name@2)))))
+          (elif@5,1
+           (infix@C and
+            (infix~7 == name~5 "^"@3)
+            (call@9 isTwo~5
+             (at@9 operands~8 1@1)))
+           (stmts@a
+            (asgn@7 result~7
+             (oconstr@B Operation~9
+              (kv@9 operands~8 1@2)
+              (kv@I name~4 "square"@2))))))))
+       (elif@5,3
+        (infix@I and
+         (infix~5 ==
+          (dot~5 operands~8 len@1)1@3)
+         (infix@9 == name~5 "-"@3))
+        (stmts@Z
+         (asgn@7 result~7
+          (oconstr@B Operation~9
+           (kv@9 operands~8 1@2)
+           (kv@I name~4 "negative"@2))))))))
+    (elif@5,5
+     (infix@D ==
+      (dot~5 operands~8 len@1)1@3)
+     (stmts~3,1
+      (case name@5
+       (of@,1
+        (ranges "exp"@3 "log"@A "sqrt"@H "abs"@P "negative"@W "sin"@i "cos"@p "tanh"@w "log1p"@14 "expm1"@1D "square"@1M)
+        (stmts@2,1
+         (asgn@7 result~7
+          (oconstr@B Operation~9
+           (kv@9 operands~8 1@2)
+           (kv@I name~4 name@2)))))
+       (else@,3
+        (stmts@6
+         (discard .)))))))))
+ (proc@,1W operands@5 . . .
+  (params@D
+   (param@1 n . . NifCursor@3 .)
+   (param@F op . . Operation@4 .))
+  (at@Y seq~3 NifCursor@1). .
+  (stmts@2,1
+   (comment)
+   (asgn@7,1 result~7
+    (prefix@2 \40
+     (bracket@1)))
+   (var@4,2 k . . . 0@4)
+   (for@4,3
+    (dot@6 n~1 children@1)
+    (unpackflat
+     (let c . . ..))
+    (stmts~2,1
+     (if
+      (elif@3
+       (infix@6 and
+        (infix~4 > k~2 0@2)
+        (infix@6 <= k~2
+         (dot@5 op~2 operands@1)))
+       (stmts@S
+        (cmd@6
+         (dot result~6 add@1)c@5))))
+     (asgn@2,1 k~2
+      (infix@4 \2B k~2 1@2))))))
+ (proc@,1e operations@5 . . .
+  (params@F
+   (param@1 lib . . Library@5 .)
+   (param@F n . . NifCursor@3 .))int@U . .
+  (stmts@2,1
+   (comment)
+   (let@4,1 n . . .
+    (call@D unwrapped~9 n@1))
+   (let@4,2 op . . .
+    (call@E operation~9 lib@1 n@6))
+   (asgn@7,3 result~7 0@2)
+   (if@,4
+    (elif@3
+     (infix@C >
+      (dot~A op~2 operands@1)0@2)
+     (stmts~1,1
+      (asgn@7 result~7 1@2)
+      (for@4,1
+       (call@D operands~8 n@1 op@4)
+       (unpackflat
+        (let c . . ..))
+       (stmts@M
+        (asgn@7 result~7
+         (infix@9 \2B result~7
+          (call@C operations~A lib@1 c@6))))))))))
+ (proc@,1n isQuiet@5 . . .
+  (params@C
+   (param@1 lib . . Library@5 .)
+   (param@F n . . NifCursor@3 .))bool@U . .
+  (stmts@2,1
+   (comment)
+   (asgn@7,2 result~7 true@2)
+   (if@,3
+    (elif@3
+     (infix@7 !=
+      (dot~6 n~1 kind@1)TagLit@3)
+     (stmts@I
+      (ret .))))
+   (case@,4
+    (dot@6 n~1 exprKind@1)
+    (of@,1
+     (ranges CallX@3 InfixX@A PrefixX@I CmdX@R)
+     (stmts@2,1
+      (let@4 f . . .
+       (call@E firstChild~A n@1))
+      (if@,1
+       (elif@3
+        (infix@H or
+         (infix~A !=
+          (dot~6 f~1 kind@1)Symbol@3)
+         (prefix@3 not
+          (call@7 has~3
+           (dot@4 lib~3 quiet@1)
+           (call@K moduleOf~8
+            (call@8 symText~7 f@1)))))
+        (stmts@10
+         (ret false@7))))))
+    (of@,4
+     (ranges ParX@3 DotX@9 DdotX@F AtX@M AconstrX@R ConvX@b HconvX@i HderefX@q DerefX@z SufX@17 TrueX@1D FalseX@1K NegX@1S AddX@1Y SubX@1e MulX@1k DivX@1q)
+     (stmts@1w
+      (discard .)))
+    (else@,5
+     (stmts@6
+      (ret
+       (infix@I !=
+        (dot~A n~1 typeKind@1)NoType@3)))))
+   (for@4,A
+    (dot@6 n~1 children@1)
+    (unpackflat
+     (let c . . ..))
+    (stmts~2,1
+     (if
+      (elif@3
+       (prefix not
+        (call@B isQuiet~7 lib@1 c@6))
+       (stmts@L
+        (ret false@7))))))))
+ (proc@,21 keepsOrder@5 . . .
+  (params@F
+   (param@1 lib . . Library@5 .)
+   (param@F n . . NifCursor@3 .)
+   (param@T computed . .
+    (mut@A bool@4).))bool@o . .
+  (stmts@2,1
+   (comment)
+   (let@4,2 n . . .
+    (call@D unwrapped~9 n@1))
+   (let@4,3 op . . .
+    (call@E operation~9 lib@1 n@6))
+   (if@,4
+    (elif@3
+     (infix@C ==
+      (dot~A op~2 operands@1)0@3)
+     (stmts@I
+      (ret
+       (infix@K or
+        (prefix~D not computed@4)
+        (call@A isQuiet~7 lib@1 n@6))))))
+   (asgn@7,5 result~7 true@2)
+   (for@4,6
+    (call@D operands~8 n@1 op@4)
+    (unpackflat
+     (let c . . ..))
+    (stmts~2,1
+     (if
+      (elif@3
+       (prefix not
+        (call@E keepsOrder~A lib@1 c@6 computed@9))
+       (stmts@Y
+        (ret false@7))))))
+   (asgn@9,8 computed~9 true@2)))
+ (proc@,2C canJoin@5 . . .
+  (params@C
+   (param@1 lib . . Library@5 .)
+   (param@F n . . NifCursor@3 .))bool@U . .
+  (stmts@2,1
+   (var@4 computed . . . false@B)
+   (asgn@7,1 result~7
+    (infix@U and
+     (infix~9 >=
+      (call~9 operations~A lib@1 n@6)least@3)
+     (call@E keepsOrder~A lib@1 n@6 computed@9)))))
+ (proc@,2G collect@5 . . .
+  (params@C
+   (param@1 leaves . .
+    (mut@8
+     (at@7 seq~3 Leaf@1)).)
+   (param@O lib . . Library@5 .)
+   (param@c n . . NifCursor@3 .)). . .
+  (stmts@2,1
+   (comment)
+   (let@4,1 n . . .
+    (call@D unwrapped~9 n@1))
+   (let@4,2 op . . .
+    (call@E operation~9 lib@1 n@6))
+   (if@,3
+    (elif@3
+     (infix@C >
+      (dot~A op~2 operands@1)0@2)
+     (stmts~1,1
+      (for@4
+       (call@D operands~8 n@1 op@4)
+       (unpackflat
+        (let c . . ..))
+       (stmts@M
+        (call@7 collect~7 leaves@1 lib@9 c@E)))))
+    (else@,2
+     (stmts@2,1
+      (if
+       (elif@3
+        (infix@7 ==
+         (dot~6 n~1 kind@1)Symbol@3)
+        (stmts~1,1
+         (for@4 leaves@8
+          (unpackflat
+           (let leaf . . ..))
+          (stmts~2,1
+           (if
+            (elif@3
+             (infix@P and
+              (infix~A ==
+               (dot~6
+                (dot~5 leaf~4 tree@1)kind@1)Symbol@3)
+              (infix@K ==
+               (dot~7
+                (dot~5 leaf~4 tree@1)symId@1)
+               (dot@4 n~1 symId@1)))
+             (stmts@v
+              (ret .)))))))))
+      (cmd@6,3
+       (dot leaves~6 add@1)
+       (oconstr@9 Leaf~4
+        (kv@5 tree~4 n@2)
+        (kv@E name~4
+         (call@8 genSym~6))
+        (kv@U lane~4
+         (call@8 genSym~6))
+        (kv@j row~3
+         (call@8 genSym~6)))))))))
+ (proc@,2S callee@5 . . .
+  (params@B
+   (param@1 t . .
+    (mut@3 NifBuilder@4).)
+   (param@K op . . Operation@4 .)). . .
+  (stmts@2,1
+   (comment)
+   (if@,1
+    (elif@3
+     (infix@8 ==
+      (dot~6 op~2 name@1)"square"@3)
+     (stmts@L
+      (cmd@1
+       (dot t~1 bindSym@1)"squareOf"@9)))
+    (else@,1
+     (stmts@2,1
+      (cmd@1
+       (dot t~1 bindSym@1)"unaryFloat"@9)
+      (case@,1
+       (dot@7 op~2 name@1)
+       (of@,1
+        (ranges "exp"@3)
+        (stmts@A
+         (cmd@1
+          (dot t~1 bindSym@1)"uExp"@9)))
+       (of@,2
+        (ranges "log"@3)
+        (stmts@A
+         (cmd@1
+          (dot t~1 bindSym@1)"uLog"@9)))
+       (of@,3
+        (ranges "sqrt"@3)
+        (stmts@B
+         (cmd@1
+          (dot t~1 bindSym@1)"uSqrt"@9)))
+       (of@,4
+        (ranges "abs"@3)
+        (stmts@A
+         (cmd@1
+          (dot t~1 bindSym@1)"uAbs"@9)))
+       (of@,5
+        (ranges "sin"@3)
+        (stmts@A
+         (cmd@1
+          (dot t~1 bindSym@1)"uSin"@9)))
+       (of@,6
+        (ranges "cos"@3)
+        (stmts@A
+         (cmd@1
+          (dot t~1 bindSym@1)"uCos"@9)))
+       (of@,7
+        (ranges "tanh"@3)
+        (stmts@B
+         (cmd@1
+          (dot t~1 bindSym@1)"uTanh"@9)))
+       (of@,8
+        (ranges "log1p"@3)
+        (stmts@C
+         (cmd@1
+          (dot t~1 bindSym@1)"uLog1p"@9)))
+       (of@,9
+        (ranges "expm1"@3)
+        (stmts@C
+         (cmd@1
+          (dot t~1 bindSym@1)"uExpm1"@9)))
+       (else@,A
+        (stmts@6
+         (cmd@1
+          (dot t~1 bindSym@1)"uNegative"@9)))))))))
+ (proc@,2j write@5 . . .
+  (params@A
+   (param@1 t . .
+    (mut@3 NifBuilder@4).)
+   (param@K lib . . Library@5 .)
+   (param@Y leaves . .
+    (at@B seq~3 Leaf@1).)
+   (param@r at . .
+    (mut@4 int@4).)
+   (param@14 n . . NifCursor@3 .)
+   (param@1I inLoop . . bool@8 .)
+   (param@1W i . . SymId@3 .)). . .
+  (stmts@2,1
+   (comment)
+   (let@4,1 n . . .
+    (call@D unwrapped~9 n@1))
+   (let@4,2 op . . .
+    (call@E operation~9 lib@1 n@6))
+   (if@,3
+    (elif@3
+     (infix@C ==
+      (dot~A op~2 operands@1)0@3)
+     (stmts~1,1
+      (var@4 which . . . at@8)
+      (var@4,1 known . . . false@8)
+      (if@,2
+       (elif@3
+        (infix@7 ==
+         (dot~6 n~1 kind@1)Symbol@3)
+        (stmts~1,1
+         (var@4 k . . . 0@4)
+         (while@,1
+          (infix@8 < k~2 at@2)
+          (stmts@2,1
+           (if
+            (elif@3
+             (infix@U and
+              (infix~A ==
+               (dot~6
+                (dot~5
+                 (at~3 leaves~6 k@1)tree@1)kind@1)Symbol@3)
+              (infix@P ==
+               (dot~7
+                (dot~5
+                 (at~3 leaves~6 k@1)tree@1)symId@1)
+               (dot@4 n~1 symId@1)))
+             (stmts~1,1
+              (asgn@6 which~6 k@2)
+              (asgn@6,1 known~6 true@2))))
+           (asgn@2,3 k~2
+            (infix@4 \2B k~2 1@2)))))))
+      (if@,9
+       (elif@3
+        (prefix not known@4)
+        (stmts@B
+         (asgn@3 at~3
+          (infix@5 \2B at~3 1@2)))))
+      (if@,A
+       (elif@3 inLoop
+        (stmts~1,1
+         (cmd@1
+          (dot t~1 withTree@1)CallX@A
+          (dot@I n~1 info@1)
+          (stmts@1,1
+           (cmd@1
+            (dot t~1 bindSym@1)"itemOf"@9)
+           (cmd@1,1
+            (dot t~1 addSymUse@1)
+            (dot@O
+             (at~7 leaves~6 which@1)row@1)
+            (dot@V n~1 info@1))
+           (cmd@1,2
+            (dot t~1 addSymUse@1)i@B
+            (dot@F n~1 info@1))))))
+       (else@,5
+        (stmts@6
+         (cmd@1
+          (dot t~1 addSymUse@1)
+          (dot@O
+           (at~7 leaves~6 which@1)name@1)
+          (dot@W n~1 info@1)))))))
+    (elif@5,H
+     (prefix not inLoop@4)
+     (stmts~3,2
+      (var@4 k . . . 0@4)
+      (cmd@1,1
+       (dot t~1 withTree@1)
+       (dot@B n~1 exprKind@1)
+       (dot@N n~1 info@1)
+       (stmts@1,1
+        (for@4
+         (dot@6 n~1 children@1)
+         (unpackflat
+          (let c . . ..))
+         (stmts~2,1
+          (if
+           (elif@3
+            (infix@6 and
+             (infix~4 > k~2 0@2)
+             (infix@6 <= k~2
+              (dot@5 op~2 operands@1)))
+            (stmts@S
+             (call@5 write~5 t@1 lib@4 leaves@9 at@H c@L inLoop@O i@W)))
+           (else@,1
+            (stmts@6
+             (cmd@1
+              (dot t~1 addSubtree@1)c@C))))
+          (asgn@2,2 k~2
+           (infix@4 \2B k~2 1@2))))))))
+    (elif@5,P
+     (infix@C ==
+      (dot~A op~2 operands@1)2@3)
+     (stmts~3,1
+      (cmd@1
+       (dot t~1 withTree@1)InfixX@A
+       (dot@J n~1 info@1)
+       (stmts@1,1
+        (cmd@1
+         (dot t~1 addIdent@1)
+         (dot@C op~2 name@1))
+        (for@4,1
+         (call@D operands~8 n@1 op@4)
+         (unpackflat
+          (let c . . ..))
+         (stmts@M
+          (call@5 write~5 t@1 lib@4 leaves@9 at@H c@L inLoop@O i@W)))))))
+    (else@,T
+     (stmts@2,1
+      (cmd@1
+       (dot t~1 withTree@1)CallX@A
+       (dot@I n~1 info@1)
+       (stmts@1,1
+        (call@6 callee~6 t@1 op@4)
+        (for@4,1
+         (call@D operands~8 n@1 op@4)
+         (unpackflat
+          (let c . . ..))
+         (stmts@M
+          (call@5 write~5 t@1 lib@4 leaves@9 at@H c@L inLoop@O i@W))))))))))
+ (proc@,3L rewrite@5 . . .
+  (params@C
+   (param@1 t . .
+    (mut@3 NifBuilder@4).)
+   (param@K lib . . Library@5 .)
+   (param@Y n . .
+    (mut@3 NifCursor@4).)). . . .)
+ (template@,3N declared@9 . . .
+  (params@H
+   (param@1 t . .
+    (mut@3 NifBuilder@4).)
+   (param@K kind . . NimonyStmt@6 .)
+   (param@c name . . SymId@6 .)
+   (param@p info . . LineInfo@6 .)
+   (param@15 value . . untyped@7 .)). . .
+  (stmts@2,1
+   (comment)
+   (cmd@1,1
+    (dot t~1 withTree@1)kind@A info@G
+    (stmts@1,1
+     (cmd@1
+      (dot t~1 addSymDef@1)name@B info@H)
+     (cmd@1,1
+      (dot t~1 addEmptyNode3@1)info@F)value@,2))))
+ (template@,3U increased@9 . . .
+  (params@I
+   (param@1 t . .
+    (mut@3 NifBuilder@4).)
+   (param@K name . . SymId@6 .)
+   (param@X info . . LineInfo@6 .)
+   (param@n by . . untyped@4 .)). . .
+  (stmts@2,1
+   (cmd@1
+    (dot t~1 withTree@1)AsgnS@A info@H
+    (stmts@1,1
+     (cmd@1
+      (dot t~1 addSymUse@1)name@B info@H)
+     (cmd@1,1
+      (dot t~1 withTree@1)InfixX@A info@I
+      (stmts@1,1
+       (cmd@1
+        (dot t~1 addIdent@1)"+"@A)
+       (cmd@1,1
+        (dot t~1 addSymUse@1)name@B info@H)by@,2))))))
+ (template@,3c whileLess@9 . . .
+  (params@I
+   (param@1 t . .
+    (mut@3 NifBuilder@4).)
+   (param@K a . . SymId@6 .)
+   (param@N b . . SymId@3 .)
+   (param@X info . . LineInfo@6 .)
+   (param@n body . . untyped@6 .)). . .
+  (stmts@2,1
+   (cmd@1
+    (dot t~1 withTree@1)WhileS@A info@I
+    (stmts@1,1
+     (cmd@1
+      (dot t~1 withTree@1)InfixX@A info@I
+      (stmts@1,1
+       (cmd@1
+        (dot t~1 addIdent@1)"<"@A)
+       (cmd@1,1
+        (dot t~1 addSymUse@1)a@B info@E)
+       (cmd@1,2
+        (dot t~1 addSymUse@1)b@B info@E)))
+     (cmd@1,4
+      (dot t~1 withTree@1)StmtsS@A info@I
+      (stmts@O body))))))
+ (proc@,3k theLoop@5 . . .
+  (params@C
+   (param@1 t . .
+    (mut@3 NifBuilder@4).)
+   (param@K lib . . Library@5 .)
+   (param@Y leaves . .
+    (at@B seq~3 Leaf@1).)
+   (param@r n . . NifCursor@3 .)
+   (param@15 m . . SymId@3 .)). . .
+  (stmts@2,1
+   (comment)
+   (let@4,1 info . . .
+    (dot@8 n~1 info@1))
+   (let@4,2 made . . .
+    (call@D genSym~6))
+   (let@4,3 z . . .
+    (call@A genSym~6))
+   (let@4,4 row . . .
+    (call@C genSym~6))
+   (let@4,5 count . . .
+    (call@E genSym~6))
+   (let@4,6 start . . .
+    (call@E genSym~6))
+   (let@4,7 size . . .
+    (call@D genSym~6))
+   (let@4,8 i . . .
+    (call@A genSym~6))
+   (call@8,9 declared~8 t@1 LetS@4 count@A info@H
+    (stmts~6,1
+     (cmd@1
+      (dot t~1 withTree@1)CallX@A info@H
+      (stmts@1,1
+       (cmd@1
+        (dot t~1 bindSym@1)"countOf"@9)
+       (cmd@1,1
+        (dot t~1 addSymUse@1)m@B info@E)))))
+   (call@8,D declared~8 t@1 LetS@4 made@A info@G
+    (stmts~6,1
+     (cmd@1
+      (dot t~1 withTree@1)CallX@A info@H
+      (stmts@1,1
+       (cmd@1
+        (dot t~1 bindSym@1)"answerOf"@9)
+       (cmd@1,1
+        (dot t~1 addSymUse@1)m@B info@E)))))
+   (call@8,H declared~8 t@1 LetS@4 z@A info@D
+    (stmts~6,1
+     (cmd@1
+      (dot t~1 withTree@1)CallX@A info@H
+      (stmts@1,1
+       (cmd@1
+        (dot t~1 bindSym@1)"laneOf"@9)
+       (cmd@1,1
+        (dot t~1 addSymUse@1)made@B info@H)
+       (cmd@1,2
+        (dot t~1 addSymUse@1)count@B info@I)))))
+   (for@4,M leaves@8
+    (unpackflat
+     (let leaf . . ..))
+    (stmts~2,1
+     (call@8 declared~8 t@1 LetS@4
+      (dot@E leaf~4 lane@1)info@L
+      (stmts~6,1
+       (cmd@1
+        (dot t~1 withTree@1)CallX@A info@H
+        (stmts@1,1
+         (cmd@1
+          (dot t~1 bindSym@1)"laneOf"@9)
+         (cmd@1,1
+          (dot t~1 addSymUse@1)
+          (dot@F leaf~4 name@1)info@M)
+         (cmd@1,2
+          (dot t~1 addSymUse@1)count@B info@I)))))))
+   (call@8,S declared~8 t@1 VarS@4 start@A info@H
+    (stmts@O
+     (cmd@1
+      (dot t~1 addIntLit@1)0@B)))
+   (call@9,T whileLess~9 t@1 start@4 count@B info@I
+    (stmts~7,1
+     (call@8 declared~8 t@1 LetS@4 size@A info@G
+      (stmts~6,1
+       (cmd@1
+        (dot t~1 withTree@1)CallX@A info@H
+        (stmts@1,1
+         (cmd@1
+          (dot t~1 bindSym@1)"blockAt"@9)
+         (cmd@1,1
+          (dot t~1 addSymUse@1)start@B info@I)
+         (cmd@1,2
+          (dot t~1 addSymUse@1)count@B info@I)))))
+     (call@8,5 declared~8 t@1 LetS@4 row@A info@F
+      (stmts~6,1
+       (cmd@1
+        (dot t~1 withTree@1)CallX@A info@H
+        (stmts@1,1
+         (cmd@1
+          (dot t~1 bindSym@1)"rowAt"@9)
+         (cmd@1,1
+          (dot t~1 addSymUse@1)z@B info@E)
+         (cmd@1,2
+          (dot t~1 addSymUse@1)start@B info@I)))))
+     (for@4,A leaves@8
+      (unpackflat
+       (let leaf . . ..))
+      (stmts~2,1
+       (call@8 declared~8 t@1 LetS@4
+        (dot@E leaf~4 row@1)info@K
+        (stmts~6,1
+         (cmd@1
+          (dot t~1 withTree@1)CallX@A info@H
+          (stmts@1,1
+           (cmd@1
+            (dot t~1 bindSym@1)"rowAt"@9)
+           (cmd@1,1
+            (dot t~1 addSymUse@1)
+            (dot@F leaf~4 lane@1)info@M)
+           (cmd@1,2
+            (dot t~1 addSymUse@1)start@B info@I)))))))
+     (call@8,G declared~8 t@1 VarS@4 i@A info@D
+      (stmts@K
+       (cmd@1
+        (dot t~1 addIntLit@1)0@B)))
+     (call@9,H whileLess~9 t@1 i@4 size@7 info@D
+      (stmts~7,1
+       (cmd@1
+        (dot t~1 withTree@1)AsgnS@A info@H
+        (stmts@1,1
+         (cmd@1
+          (dot t~1 withTree@1)AtX@A info@F
+          (stmts@1,1
+           (cmd@1
+            (dot t~1 addSymUse@1)row@B info@G)
+           (cmd@1,1
+            (dot t~1 addSymUse@1)i@B info@E)))
+         (var@4,3 at . . . 0@5)
+         (call@5,4 write~5 t@1 lib@4 leaves@9 at@H n@L true@O i@U)))
+       (call@9,6 increased~9 t@1 i@4 info@7
+        (stmts@E
+         (cmd@1
+          (dot t~1 addIntLit@1)1@B)))))
+     (call@9,P increased~9 t@1 start@4 info@B
+      (stmts@I
+       (cmd@1
+        (dot t~1 addSymUse@1)size@B info@H)))))
+   (cmd@1,u
+    (dot t~1 addSymUse@1)made@B info@H)))
+ (proc@,4h bothWays@5 . . .
+  (params@D
+   (param@1 t . .
+    (mut@3 NifBuilder@4).)
+   (param@K lib . . Library@5 .)
+   (param@Y n . . NifCursor@3 .)). . .
+  (stmts@2,1
+   (comment)
+   (let@4,1 info . . .
+    (dot@8 n~1 info@1))
+   (var@4,2 leaves . .
+    (at@B seq~3 Leaf@1)
+    (prefix@K \40
+     (bracket@1)))
+   (call@7,3 collect~7 leaves@1 lib@9 n@E)
+   (let@4,4 m . . .
+    (call@A genSym~6))
+   (cmd@1,5
+    (dot t~1 withTree@1)ExprX@A info@H
+    (stmts@1,1
+     (cmd@1
+      (dot t~1 withTree@1)StmtsS@A info@I
+      (stmts@1,1
+       (for@4 leaves@8
+        (unpackflat
+         (let leaf . . ..))
+        (stmts~2,1
+         (call@8 declared~8 t@1 LetS@4
+          (dot@E leaf~4 name@1)info@L
+          (stmts~6,1
+           (var@4 tree . . .
+            (dot@B leaf~4 tree@1))
+           (call@7,1 rewrite~7 t@1 lib@4 tree@9)))))
+       (call@8,4 declared~8 t@1 VarS@4 m@A info@D
+        (stmts~6,1
+         (cmd@1
+          (dot t~1 withTree@1)CallX@A info@H
+          (stmts@N
+           (cmd@1
+            (dot t~1 bindSym@1)"noMatch"@9)))))
+       (for@4,6 leaves@8
+        (unpackflat
+         (let leaf . . ..))
+        (stmts~2,1
+         (cmd@1
+          (dot t~1 withTree@1)CallS@A info@H
+          (stmts@1,1
+           (cmd@1
+            (dot t~1 bindSym@1)"match"@9)
+           (cmd@1,1
+            (dot t~1 addSymUse@1)m@B info@E)
+           (cmd@1,2
+            (dot t~1 addSymUse@1)
+            (dot@F leaf~4 name@1)info@M)))))))
+     (cmd@1,C
+      (dot t~1 withTree@1)IfS@A info@F
+      (stmts@1,1
+       (cmd@1
+        (dot t~1 withTree@1)ElifU@A info@H
+        (stmts@1,1
+         (cmd@1
+          (dot t~1 withTree@1)CallX@A info@H
+          (stmts@1,1
+           (cmd@1
+            (dot t~1 bindSym@1)"fits"@9)
+           (cmd@1,1
+            (dot t~1 addSymUse@1)m@B info@E)
+           (cmd@1,2
+            (dot t~1 addIntLit@1)
+            (call@L operations~A lib@1 n@6))))
+         (cmd@1,4
+          (dot t~1 withTree@1)StmtsS@A info@I
+          (stmts@O
+           (call@7 theLoop~7 t@1 lib@4 leaves@9 n@H m@K)))))
+       (cmd@1,6
+        (dot t~1 withTree@1)ElseU@A info@H
+        (stmts@1,1
+         (cmd@1
+          (dot t~1 withTree@1)StmtsS@A info@I
+          (stmts@1,1
+           (cmd@1
+            (dot t~1 withTree@1)CallS@A info@H
+            (stmts@1,1
+             (cmd@1
+              (dot t~1 bindSym@1)"forget"@9)
+             (cmd@1,1
+              (dot t~1 addSymUse@1)m@B info@E)))
+           (var@4,3 seen . . . 0@7)
+           (call@5,4 write~5 t@1 lib@4 leaves@9 seen@H n@N false@Q m@X)))))))))))
+ (proc@,5F rewrite@5 . . .
+  (params@C
+   (param@1 t . .
+    (mut@3 NifBuilder@4).)
+   (param@K lib . . Library@5 .)
+   (param@Y n . .
+    (mut@3 NifCursor@4).)). . .
+  (stmts@2,1
+   (if
+    (elif@3
+     (infix@H or
+      (infix~A !=
+       (dot~6 n~1 kind@1)TagLit@3)
+      (infix@F ==
+       (dot~B n~1 otherKind@1)ParamsU@3))
+     (stmts@i
+      (cmd@1
+       (dot t~1 takeTree@1)n@A)))
+    (elif@5,1
+     (call@7 canJoin~7 lib@1 n@6)
+     (stmts~3,1
+      (call@8 bothWays~8 t@1 lib@4 n@9)
+      (cmd@,1 skip n@5)))
+    (else@,4
+     (stmts@2,1
+      (call@A
+       (dot~9 t~1 copyInto@1)n@1
+       (stmts~8,1
+        (while
+         (dot@7 n~1 hasMore@1)
+         (stmts@H
+          (call@7 rewrite~7 t@1 lib@4 n@9))))))))))
+ (proc@,5O transform@5 . . .
+  (params@E)NifBuilder@4 . .
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@C createTree~A))
+   (var@4,1 n . . .
+    (call@J loadPluginInput~F))
+   (call@7,2 rewrite~7 result@1
+    (call@G library~7)n@K)))
+ (cmd@,5T saveTree
+  (call@I transform~9)))

@@ -1,0 +1,1372 @@
+(.nif27)
+(.indexat 42281            )
+(stmts@,1,../examples/scipy/search.nim
+ (dce
+  (roots)
+  (uses cubic.0. `t.0.IAtupleAfS64ZAfS64. abs.1.sysvq0asl max.5.sysvq0asl sqrt.1.powl74wog)
+  (uses startSearch.0. Search.0.)
+  (uses step.0. `t.0.IAtupleAfS64ZAfS64. abs.1.sysvq0asl cubic.0. max.5.sysvq0asl min.5.sysvq0asl)
+  (uses tell.0. Search.0. abs.1.sysvq0asl max.5.sysvq0asl min.5.sysvq0asl step.0.)
+  (offers `t.0.IAtupleAfS64ZAfS64.))
+ (type@A,A :Search.0.~8 .~8
+  (object@2 .
+   (fld~7,2 :t.0~1 .~1
+    (f@3 64))
+   (fld~4,3 :done.0~4 .~4
+    (bool@3))
+   (fld~8,4 :bracketed.0 .
+    (bool@J))
+   (fld@3,4 :second.0 .
+    (bool@8))
+   (fld~8,5 :v0.0 .
+    (f@C 64))
+   (fld~4,5 :slope0.0 .
+    (f@8 64))
+   (fld~8,6 :near.0 .
+    (f@O 64))
+   (fld~2,6 :nearV.0 .
+    (f@I 64))
+   (fld@5,6 :nearSlope.0 .
+    (f@B 64))
+   (fld~8,7 :far.0 .
+    (f@L 64))
+   (fld~3,7 :farV.0 .
+    (f@G 64))
+   (fld@3,7 :farSlope.0 .
+    (f@A 64))
+   (fld~8,8 :low.0 .
+    (f@B 64))
+   (fld~3,8 :high.0 .
+    (f@6 64))
+   (fld~8,9 :width.0 .
+    (f@H 64))
+   (fld~1,9 :oldWidth.0 .
+    (f@A 64))
+   (fld~8,A :wall.0 .
+    (f@6 64))))
+ (const@2,N :enough.0. .
+  (f@6,~B 64)0.001@9)
+ (const@2,O :flatter.0. .
+  (f@6,~C 64)0.9@A)
+ (const@2,P :narrow.0. .
+  (f@6,~D 64)0.1@9)
+ (const@2,Q :most.0. .
+  (f@6,~E 64)10000000000.0@7)
+ (proc@,S :startSearch.0.@5
+  (params@H
+   (param@1 :v.0 .
+    (f@D 64))
+   (param@4 :slope.0 .
+    (f@A 64))
+   (param@B :t.0 .
+    (f@3 64)))Search.0.@M
+  (pragmas
+   (smry
+    (param 0 0 reads)
+    (param 1 1 reads)
+    (param 2 2 reads)))
+  (stmts@2,1
+   (var :result.0 . Search.0.@K,~1 .@K,~1)
+   (asgn@6,1 result.0
+    (oconstr Search.0.@E,~2
+     (kv@2 t.0~1 t.0@2)
+     (kv@B done.0~4
+      (false@2))
+     (kv@T bracketed.0~9
+      (false@2))
+     (kv@i second.0~6
+      (false@2))
+     (kv@t v0.0~2 v.0@2)
+     (kv@14 slope0.0~6 slope.0@2)
+     (kv@1H near.0~4 0.0@2)
+     (kv@1T nearV.0~5 v.0@2)
+     (kv@1h nearSlope.0~9 slope.0@2)
+     (kv@4,1 far.0~3 0.0@2)
+     (kv@F,1 farV.0~4 v.0@2)
+     (kv@S,1 farSlope.0~8 slope.0@2)
+     (kv@e,1 low.0~3 0.0@2)
+     (kv@p,1 high.0~4
+      (mul@6
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)5.0~4 t.0@2))
+     (kv@15,1 width.0~5 10000000000.0~14,~5)
+     (kv@1L,1 oldWidth.0~8
+      (suf@6 20000000000.0 "f64"))
+     (kv@5,2 wall.0~4
+      (suf@6 20000000000.0 "f64"))))
+   (ret@J,3 result.0)))
+ (proc@,Y :isNumber.0.@5
+  (params@E
+   (param@1 :x.0 .
+    (f@3 64)))
+  (bool@C)
+  (pragmas
+   (smry
+    (param 0 0 reads)))
+  (stmts@X
+   (var@6 :result.1 .
+    (bool~S,~L).~S,~L)
+   (asgn@6 result.1
+    (eq
+     (sub~4
+      (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)x.0~2 x.0@2)0.0@3))
+   (ret@9 result.1)))
+ (proc@,b :cubic.0.@5
+  (params@A
+   (param@1 :a.0 .
+    (f@U 64))
+   (param@4 :av.0 .
+    (f@R 64))
+   (param@8 :aslope.0 .
+    (f@N 64))
+   (param@G :b.0 .
+    (f@F 64))
+   (param@J :bv.0 .
+    (f@C 64))
+   (param@N :bslope.0 .
+    (f@8 64))
+   (param@c :atLeast0.0 .
+    (bool@A)))`t.0.IAtupleAfS64ZAfS64.@t
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads)
+    (param 1 1 reads)
+    (param 2 2 reads writes escapes)
+    (param 3 3 reads)
+    (param 4 4 reads)
+    (param 5 5 reads writes escapes)
+    (param 6 6 reads)))
+  (stmts@2,1
+   (var :result.2 . `t.0.IAtupleAfS64ZAfS64.@r,~1 .@z,~1)
+   (var@4,1 :theta.0 .
+    (f@2,~R 64)
+    (add@h
+     (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+     (add~9
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+      (div~A
+       (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+       (mul~C
+        (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)3.0~4
+        (sub@6
+         (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)av.0~3 bv.0@2))
+       (sub@5
+        (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)b.0~2 a.0@2))aslope.0@2)bslope.0@2))
+   (var@C,2 :`x.0 .
+    (f@E,45,/root/.local/nimony/lib/std/system.nim 64)
+    (call abs.1.sysvq0asl theta.0@4))
+   (var@S,2 :`x.1 .
+    (f@E,45,/root/.local/nimony/lib/std/system.nim 64)
+    (call abs.1.sysvq0asl aslope.0@4))
+   (var@f,2 :`x.2 .
+    (f@E,45,/root/.local/nimony/lib/std/system.nim 64)
+    (call abs.1.sysvq0asl bslope.0@4))
+   (var@O,2 :`x.3 .
+    (f@F,2V,/root/.local/nimony/lib/std/system/comparisons.nim 64)
+    (call max.5.sysvq0asl `x.1@4 `x.2@H))
+   (var@4,2 :s.1 .
+    (f@2,~S 64)
+    (call@4 max.5.sysvq0asl `x.0@4 `x.3@G))
+   (var@4,3 :r.0 .
+    (f@2,~T 64)
+    (div@A
+     (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)theta.0~6 s.1@2))
+   (var@4,4 :under.0 .
+    (f@2,~U 64)
+    (sub@E
+     (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+     (mul~4
+      (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)r.0~2 r.0@2)
+     (mul@F
+      (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+      (div~5
+       (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)aslope.0~7 s.1@2)
+      (div@A
+       (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)bslope.0~7 s.1@2))))
+   (ite@,5 atLeast0.0@3
+    (stmts@D
+     (scope
+      (asgn@6 under.0
+       (call@2 max.5.sysvq0asl 0.0@4 under.0@9)))).@U)
+   (var@C,6 :`x.4 .
+    (f@G,1k,/root/.local/nimony/lib/std/math/power.nim 64)
+    (instr sqrt.1.powl74wog under.0@5))
+   (asgn@,6 result.2
+    (oconstr `t.0.IAtupleAfS64ZAfS64.@r,~7
+     (kv@1 fld.0 theta.0)
+     (kv@A fld.1
+      (mul
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)s.1~2 `x.4@2))))
+   (ret@C,6 result.2)))
+ (proc@,k :step.0.@5
+  (params@9
+   (param@1 :near.0 .
+    (ptr@m
+     (f@4 64)))
+   (param@7 :nearV.0 .
+    (ptr@g
+     (f@4 64)))
+   (param@E :nearSlope.0 .
+    (ptr@Z
+     (f@4 64)))
+   (param@P :far.0 .
+    (ptr@O
+     (f@4 64)))
+   (param@U :farV.0 .
+    (ptr@J
+     (f@4 64)))
+   (param@a :farSlope.0 .
+    (ptr@D
+     (f@4 64)))
+   (param@k :t.1 .
+    (ptr@3
+     (f@4 64)))
+   (param@y :v.1 .
+    (f@A 64))
+   (param@11 :slope.1 .
+    (f@7 64))
+   (param@1,1 :bracketed.0 .
+    (ptr@B
+     (bool@4)))
+   (param@M,1 :low.0 .
+    (f@B 64))
+   (param@R,1 :high.0 .
+    (f@6 64))).
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes)
+    (param 1 1 reads writes)
+    (param 2 2 reads writes escapes)
+    (param 3 3 reads writes)
+    (param 4 1 reads writes)
+    (param 5 2 reads writes escapes)
+    (param 6 6 reads writes)
+    (param 7 1 reads)
+    (param 8 2 reads writes escapes)
+    (param 9 9 reads writes)
+    (param 10 6 reads writes escapes)
+    (param 11 11 reads writes escapes)))
+  (stmts@2,2
+   (var@X,1 :`x.5 .
+    (f@E,45,/root/.local/nimony/lib/std/system.nim 64)
+    (call abs.1.sysvq0asl
+     (deref@4 nearSlope.0)))
+   (var@4,1 :turns.0 .
+    (bool@5,~a)
+    (lt@j
+     (mul~V
+      (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)slope.1~6
+      (div@D
+       (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+       (deref~A nearSlope.0)`x.5@2))0.0@2))
+   (var@4,2 :next.0 .
+    (f@6 64).)
+   (ite@,3
+    (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+     (deref@9,q,../examples/scipy/search.nim nearV.0)v.1@5,q,../examples/scipy/search.nim)
+    (stmts@2,1
+     (scope
+      (var@4 :`tmptup.0 . `t.0.IAtupleAfS64ZAfS64.@l,~F
+       (call@H cubic.0.
+        (deref@6 near.0)
+        (deref@C nearV.0)
+        (deref@J nearSlope.0)
+        (deref@U t.1)v.1@X slope.1@a
+        (false@h)))
+      (var@4 :theta.1@1 .@1
+       (f@m,~F 64)
+       (dot `tmptup.0 fld.0 0))
+      (var@4 :gamma.0@8 .@8
+       (f@t,~F 64)
+       (dot `tmptup.0 fld.1 0))
+      (ite@,1
+       (lt@5
+        (deref~2 t.1)
+        (deref@2 near.0))
+       (stmts@D
+        (scope
+         (asgn@6 gamma.0
+          (neg@2
+           (f@D,3o,/root/.local/nimony/lib/std/system/arithmetics.nim 64)gamma.0@1)))).@M)
+      (var@4,2 :r.1 .
+       (f@,~g 64)
+       (div@Y
+        (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (add~9
+         (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+         (sub~D
+          (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)gamma.0~6
+          (deref@2 nearSlope.0))theta.1@2)
+        (add@X
+         (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+         (add~9
+          (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (sub~D
+           (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)gamma.0~6
+           (deref@2 nearSlope.0))gamma.0@2)slope.1@2)))
+      (var@4,3 :c.0 .
+       (f@,~h 64)
+       (add@9
+        (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (deref~5 near.0)
+        (mul@4
+         (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)r.1~2
+         (sub@5
+          (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (deref~2 t.1)
+          (deref@2 near.0)))))
+      (var@4,4 :q.0 .
+       (f@,~i 64)
+       (add@9
+        (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (deref~5 near.0)
+        (mul@11
+         (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+         (div~7
+          (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (div~g
+           (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+           (deref~A nearSlope.0)
+           (add@S
+            (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+            (div~D
+             (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+             (sub~5
+              (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+              (deref~6 nearV.0)v.1@2)
+             (sub@5
+              (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+              (deref~2 t.1)
+              (deref@2 near.0)))
+            (deref@2 nearSlope.0)))2.0@2)
+         (sub@5
+          (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (deref~2 t.1)
+          (deref@2 near.0)))))
+      (var@7,5 :`x.6 .
+       (f~3,~j 64).~3,~j)
+      (var@A,5 :`x.7 .
+       (f@E,45,/root/.local/nimony/lib/std/system.nim 64)
+       (call abs.1.sysvq0asl
+        (sub@6
+         (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)c.0~2
+         (deref@2 near.0))))
+      (var@Q,5 :`x.8 .
+       (f@E,45,/root/.local/nimony/lib/std/system.nim 64)
+       (call abs.1.sysvq0asl
+        (sub@6
+         (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)q.0~2
+         (deref@2 near.0))))
+      (ite@7,5
+       (lt@H `x.7~E `x.8@2)
+       (stmts@3
+        (scope
+         (asgn@V `x.6 c.0)))
+       (stmts
+        (scope
+         (stmts@a
+          (asgn@6 `x.6
+           (add@2
+            (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)c.0~2
+            (div@A
+             (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+             (sub~5
+              (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)q.0~2 c.0@2)2.0@2)))))))
+      (asgn@5,5 next.0 `x.6@2)
+      (asgn@A,6
+       (deref~A bracketed.0)
+       (true@2))))
+    (stmts
+     (scope
+      (ite turns.0@5,8
+       (stmts@2,9
+        (scope
+         (var@4 :`tmptup.1 . `t.0.IAtupleAfS64ZAfS64.@l,~N
+          (call@H cubic.0.
+           (deref@6 near.0)
+           (deref@C nearV.0)
+           (deref@J nearSlope.0)
+           (deref@U t.1)v.1@X slope.1@a
+           (false@h)))
+         (var@4 :theta.2@1 .@1
+          (f@m,~N 64)
+          (dot `tmptup.1 fld.0 0))
+         (var@4 :gamma.1@8 .@8
+          (f@t,~N 64)
+          (dot `tmptup.1 fld.1 0))
+         (ite@,1
+          (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+           (deref@B,10,../examples/scipy/search.nim near.0)
+           (deref@7,10,../examples/scipy/search.nim t.1))
+          (stmts@D
+           (scope
+            (asgn@6 gamma.1
+             (neg@2
+              (f@D,3o,/root/.local/nimony/lib/std/system/arithmetics.nim 64)gamma.1@1)))).@M)
+         (var@4,2 :r.2 .
+          (f@,~o 64)
+          (div@U
+           (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+           (add~9
+            (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+            (sub~9
+             (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)gamma.1~6 slope.1@2)theta.2@2)
+           (add@T
+            (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+            (add~9
+             (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+             (sub~9
+              (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)gamma.1~6 slope.1@2)gamma.1@2)
+            (deref@2 nearSlope.0))))
+         (var@4,3 :c.1 .
+          (f@,~p 64)
+          (add@6
+           (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+           (deref~2 t.1)
+           (mul@4
+            (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)r.2~2
+            (sub@8
+             (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+             (deref~5 near.0)
+             (deref@2 t.1)))))
+         (var@4,4 :q.1 .
+          (f@,~q 64)
+          (add@6
+           (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+           (deref~2 t.1)
+           (mul@W
+            (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+            (div~N
+             (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)slope.1~6
+             (sub@9
+              (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)slope.1~6
+              (deref@2 nearSlope.0)))
+            (sub@8
+             (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+             (deref~5 near.0)
+             (deref@2 t.1)))))
+         (var@7,5 :`x.9 .
+          (f~3,~r 64).~3,~r)
+         (var@N,5 :`x.10 .
+          (f@E,45,/root/.local/nimony/lib/std/system.nim 64)
+          (call abs.1.sysvq0asl
+           (sub@6
+            (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)q.1~2
+            (deref@2 t.1))))
+         (var@A,5 :`x.11 .
+          (f@E,45,/root/.local/nimony/lib/std/system.nim 64)
+          (call abs.1.sysvq0asl
+           (sub@6
+            (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)c.1~2
+            (deref@2 t.1))))
+         (ite@7,5
+          (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim `x.10@R,14,../examples/scipy/search.nim `x.11@E,14,../examples/scipy/search.nim)
+          (stmts@3
+           (scope
+            (asgn@P `x.9 c.1)))
+          (stmts
+           (scope
+            (stmts@U
+             (asgn@6 `x.9 q.1)))))
+         (asgn@5,5 next.0 `x.9@2)
+         (asgn@A,6
+          (deref~A bracketed.0)
+          (true@2))))
+       (stmts
+        (scope
+         (var@5,G :`x.12 .
+          (f@E,45,/root/.local/nimony/lib/std/system.nim 64)
+          (call abs.1.sysvq0asl slope.1@4))
+         (var@I,G :`x.13 .
+          (f@E,45,/root/.local/nimony/lib/std/system.nim 64)
+          (call abs.1.sysvq0asl
+           (deref@4 nearSlope.0)))
+         (ite
+          (lt@G,G `x.12~B `x.13@2)
+          (stmts@2,H
+           (scope
+            (var@4 :`tmptup.2 . `t.0.IAtupleAfS64ZAfS64.@l,~V
+             (call@H cubic.0.
+              (deref@6 near.0)
+              (deref@C nearV.0)
+              (deref@J nearSlope.0)
+              (deref@U t.1)v.1@X slope.1@a
+              (true@h)))
+            (var@4 :theta.3@1 .@1
+             (f@m,~V 64)
+             (dot `tmptup.2 fld.0 0))
+            (var@4 :gamma.2@8 .@8
+             (f@t,~V 64)
+             (dot `tmptup.2 fld.1 0))
+            (ite@,1
+             (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+              (deref@B,18,../examples/scipy/search.nim near.0)
+              (deref@7,18,../examples/scipy/search.nim t.1))
+             (stmts@D
+              (scope
+               (asgn@6 gamma.2
+                (neg@2
+                 (f@D,3o,/root/.local/nimony/lib/std/system/arithmetics.nim 64)gamma.2@1)))).@M)
+            (var@4,2 :r.3 .
+             (f@,~w 64)
+             (div@U
+              (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+              (add~9
+               (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+               (sub~9
+                (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)gamma.2~6 slope.1@2)theta.3@2)
+              (add@X
+               (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+               (add~N
+                (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)gamma.2~6
+                (sub@D
+                 (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+                 (deref~A nearSlope.0)slope.1@2))gamma.2@2)))
+            (var@8,3 :`x.14 .
+             (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64).@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim)
+            (ite@D,3
+             (not
+              (lt r.3~2 0.0@2))
+             (stmts
+              (jmp ´cl.3)).)
+            (lab@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim :´cz.4)
+            (ite@9,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+             (eq gamma.2@R,1A,../examples/scipy/search.nim 0.0@a,1A,../examples/scipy/search.nim)
+             (stmts
+              (jmp ´cl.3)).)
+            (lab@8,3 :´ct.1)
+            (scope@B,3
+             (asgn@Q `x.14
+              (add@2
+               (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+               (deref~2 t.1)
+               (mul@4
+                (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)r.3~2
+                (sub@8
+                 (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+                 (deref~5 near.0)
+                 (deref@2 t.1))))))
+            (jmp@8,3 ´ce.2)
+            (lab@8,3 :´cl.3)
+            (scope@8,3
+             (ite
+              (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+               (deref@17,1A,../examples/scipy/search.nim near.0)
+               (deref@13,1A,../examples/scipy/search.nim t.1))
+              (stmts@r
+               (scope
+                (asgn@A `x.14 high.0)))
+              (stmts
+               (scope
+                (stmts@16
+                 (asgn@6 `x.14 low.0))))))
+            (lab@8,3 :´ce.2)
+            (var@4,3 :c.2 .
+             (f@,~x 64)`x.14@4)
+            (var@4,4 :q.2 .
+             (f@,~y 64)
+             (add@6
+              (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+              (deref~2 t.1)
+              (mul@W
+               (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+               (div~N
+                (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)slope.1~6
+                (sub@9
+                 (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)slope.1~6
+                 (deref@2 nearSlope.0)))
+               (sub@8
+                (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+                (deref~5 near.0)
+                (deref@2 t.1)))))
+            (ite@,5
+             (deref@3 bracketed.0)
+             (stmts@2,1
+              (scope
+               (var@7 :`x.15 .
+                (f~5,~10 64).~5,~10)
+               (var@A :`x.16 .
+                (f@E,45,/root/.local/nimony/lib/std/system.nim 64)
+                (call abs.1.sysvq0asl
+                 (sub@6
+                  (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)c.2~2
+                  (deref@2 t.1))))
+               (var@N :`x.17 .
+                (f@E,45,/root/.local/nimony/lib/std/system.nim 64)
+                (call abs.1.sysvq0asl
+                 (sub@6
+                  (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)q.2~2
+                  (deref@2 t.1))))
+               (ite@7
+                (lt@E `x.16~B `x.17@2)
+                (stmts@3
+                 (scope
+                  (asgn@P `x.15 c.2)))
+                (stmts
+                 (scope
+                  (stmts@U
+                   (asgn@6 `x.15 q.2)))))
+               (asgn@5 next.0 `x.15@2)
+               (var@4,1 :limit.0 .
+                (f~2,~11 64)
+                (add@A
+                 (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+                 (deref~2 t.1)
+                 (mul@7
+                  (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.66~5
+                  (sub@7
+                   (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+                   (deref~4 far.0)
+                   (deref@2 t.1)))))
+               (var@7,2 :`x.18 .
+                (f@F,29,/root/.local/nimony/lib/std/system/comparisons.nim 64).@F,29,/root/.local/nimony/lib/std/system/comparisons.nim)
+               (ite@7,2
+                (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+                 (deref@K,1F,../examples/scipy/search.nim near.0)
+                 (deref@G,1F,../examples/scipy/search.nim t.1))
+                (stmts@3
+                 (scope
+                  (var@A :`x.19 .
+                   (f@F,29,/root/.local/nimony/lib/std/system/comparisons.nim 64)
+                   (call min.5.sysvq0asl limit.0@4 next.0@B))
+                  (asgn@A `x.18 `x.19)))
+                (stmts
+                 (scope
+                  (stmts@U
+                   (var@6 :`x.20 .
+                    (f@F,2V,/root/.local/nimony/lib/std/system/comparisons.nim 64)
+                    (call max.5.sysvq0asl limit.0@4 next.0@B))
+                   (asgn@6 `x.18 `x.20)))))
+               (asgn@5,2 next.0 `x.18@2)))
+             (stmts
+              (scope
+               (stmts@2,5
+                (var@7 :`x.21 .
+                 (f~5,~14 64).~5,~14)
+                (var@N :`x.22 .
+                 (f@E,45,/root/.local/nimony/lib/std/system.nim 64)
+                 (call abs.1.sysvq0asl
+                  (sub@6
+                   (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)q.2~2
+                   (deref@2 t.1))))
+                (var@A :`x.23 .
+                 (f@E,45,/root/.local/nimony/lib/std/system.nim 64)
+                 (call abs.1.sysvq0asl
+                  (sub@6
+                   (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)c.2~2
+                   (deref@2 t.1))))
+                (ite@7
+                 (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim `x.22@T,1H,../examples/scipy/search.nim `x.23@G,1H,../examples/scipy/search.nim)
+                 (stmts@3
+                  (scope
+                   (asgn@P `x.21 c.2)))
+                 (stmts
+                  (scope
+                   (stmts@U
+                    (asgn@6 `x.21 q.2)))))
+                (asgn@5 next.0 `x.21@2)
+                (var@G,1 :`x.24 .
+                 (f@F,29,/root/.local/nimony/lib/std/system/comparisons.nim 64)
+                 (call min.5.sysvq0asl high.0@4 next.0@A))
+                (asgn@5,1 next.0
+                 (call@2 max.5.sysvq0asl low.0@4 `x.24@9))))))))
+          (stmts
+           (scope
+            (ite
+             (deref@5,T bracketed.0)
+             (stmts@2,U
+              (scope
+               (var@4 :`tmptup.3 . `t.0.IAtupleAfS64ZAfS64.@l,~i
+                (call@H cubic.0.
+                 (deref@6 t.1)v.1@9 slope.1@C
+                 (deref@J far.0)
+                 (deref@O farV.0)
+                 (deref@U farSlope.0)
+                 (false@e)))
+               (var@4 :theta.4@1 .@1
+                (f@m,~i 64)
+                (dot `tmptup.3 fld.0 0))
+               (var@4 :gamma.3@8 .@8
+                (f@t,~i 64)
+                (dot `tmptup.3 fld.1 0))
+               (ite@,1
+                (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+                 (deref@B,1L,../examples/scipy/search.nim far.0)
+                 (deref@7,1L,../examples/scipy/search.nim t.1))
+                (stmts@C
+                 (scope
+                  (asgn@6 gamma.3
+                   (neg@2
+                    (f@D,3o,/root/.local/nimony/lib/std/system/arithmetics.nim 64)gamma.3@1)))).@L)
+               (var@4,2 :r.4 .
+                (f@,~19 64)
+                (div@U
+                 (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+                 (add~9
+                  (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+                  (sub~9
+                   (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)gamma.3~6 slope.1@2)theta.4@2)
+                 (add@T
+                  (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+                  (add~9
+                   (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+                   (sub~9
+                    (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)gamma.3~6 slope.1@2)gamma.3@2)
+                  (deref@2 farSlope.0))))
+               (asgn@5,3 next.0
+                (add@4
+                 (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+                 (deref~2 t.1)
+                 (mul@4
+                  (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)r.4~2
+                  (sub@7
+                   (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+                   (deref~4 far.0)
+                   (deref@2 t.1)))))))
+             (stmts
+              (scope
+               (stmts@2,Z
+                (var@7 :`x.25 .
+                 (f@V,~d 64).@V,~d)
+                (ite@7
+                 (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+                  (deref@I,1P,../examples/scipy/search.nim near.0)
+                  (deref@E,1P,../examples/scipy/search.nim t.1))
+                 (stmts@3
+                  (scope
+                   (asgn@A `x.25 high.0)))
+                 (stmts
+                  (scope
+                   (stmts@I
+                    (asgn@6 `x.25 low.0)))))
+                (asgn@5 next.0 `x.25@2))))))))))))))
+   (ite@,d
+    (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+     (deref@9,1Q,../examples/scipy/search.nim nearV.0)v.1@5,1Q,../examples/scipy/search.nim)
+    (stmts@2,1
+     (scope
+      (asgn@4
+       (deref~4 far.0)
+       (deref@2 t.1))
+      (asgn@E
+       (deref~5 farV.0)v.1@2)
+      (asgn@S
+       (deref~9 farSlope.0)slope.1@2)))
+    (stmts
+     (scope
+      (stmts@2,3
+       (ite turns.0@3
+        (stmts@2,1
+         (scope
+          (asgn@4
+           (deref~4 far.0)
+           (deref@2 near.0))
+          (asgn@H
+           (deref~5 farV.0)
+           (deref@2 nearV.0))
+          (asgn@Z
+           (deref~9 farSlope.0)
+           (deref@2 nearSlope.0)))).@d,1)
+       (asgn@5,2
+        (deref~5 near.0)
+        (deref@2 t.1))
+       (asgn@G,2
+        (deref~6 nearV.0)v.1@2)
+       (asgn@V,2
+        (deref~A nearSlope.0)slope.1@2)))))
+   (asgn@2,j
+    (deref~2 t.1)next.0@2)))
+ (proc@,1X :tell.0.@5
+  (params@A
+   (param@1 :s.0 .
+    (ptr@3 Search.0.@4))
+   (param@G :v.2 .
+    (f@A 64))
+   (param@J :slope.2 .
+    (f@7 64))).
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 0 reads)
+    (param 2 0 reads writes escapes)))
+  (stmts@2,1
+   (scope@3,2
+    (ite@4
+     (not
+      (eq@U,~12
+       (sub~4
+        (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)v.2~H,12 v.2~H,12)0.0@3))
+     (stmts
+      (scope
+       (jmp `L.27))).)
+    (scope@N
+     (ite
+      (eq@B,~12
+       (sub~4
+        (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)slope.2@2,12 slope.2@2,12)0.0@3)
+      (stmts
+       (scope
+        (jmp `L.26))).))
+    (lab@G :`L.27)
+    (var@8,1 :`x.30 .
+     (f@F,29,/root/.local/nimony/lib/std/system/comparisons.nim 64)
+     (call min.5.sysvq0asl
+      (dot@5
+       (deref~1 s.0)wall.0 0)
+      (dot@D
+       (deref~1 s.0)t.0 0)))
+    (asgn@6,1
+     (dot~6
+      (deref~1 s.0)wall.0 0)`x.30@2)
+    (asgn@3,2
+     (dot~3
+      (deref~1 s.0)t.0 0)
+     (add@9
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+      (dot~6
+       (deref~1 s.0)near.0 0)
+      (mul@6
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.5~4
+       (sub@7
+        (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (dot~3
+         (deref~1 s.0)t.0 0)
+        (dot@3
+         (deref~1 s.0)near.0 0)))))
+    (ret~1,3 .))
+   (lab@,2 :`L.26)
+   (var@4,6 :told.0 .
+    (f@2,~1S 64)
+    (dot@8
+     (deref~1 s.0)t.0 0))
+   (var@4,7 :promised.0 .
+    (f@2,~1T 64)
+    (mul@I
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.001~D,~1I
+     (dot@3
+      (deref~1 s.0)slope0.0 0)))
+   (var@4,8 :line.0 .
+    (f@2,~1U 64)
+    (add@C
+     (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+     (dot~4
+      (deref~1 s.0)v0.0 0)
+     (mul@6
+      (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+      (dot~3
+       (deref~1 s.0)t.0 0)promised.0@2)))
+   (ite@8,9
+    (dot
+     (deref~1 s.0)second.0 0)
+    (stmts
+     (jmp ´ce.2)).)
+   (lab@M,9 :´cz.4)
+   (ite@M,9
+    (not
+     (le v.2~2 line.0@3))
+    (stmts
+     (jmp ´ce.2)).)
+   (lab@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim :´cz.3)
+   (ite@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim
+    (not
+     (le 0.0@j,1i,../examples/scipy/search.nim slope.2@a,1i,../examples/scipy/search.nim))
+    (stmts
+     (jmp ´ce.2)).)
+   (lab@,9 :´ct.1)
+   (scope@m,9
+    (asgn@9
+     (dot~8
+      (deref~1 s.0)second.0 0)
+     (true@2)))
+   (lab@,9 :´ce.2)
+   (ite@4,A
+    (not
+     (dot
+      (deref~1 s.0)bracketed.0 0))
+    (stmts
+     (jmp ´ce.6)).)
+   (lab@o,A :´cz.7)
+   (ite@O,A
+    (le
+     (dot~3
+      (deref~1 s.0)t.0 0)
+     (dot@4
+      (deref~1 s.0)low.0 0))
+    (stmts
+     (jmp ´ct.5)).)
+   (lab@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim :´cz.9)
+   (ite@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim
+    (le
+     (dot@k,1j,../examples/scipy/search.nim
+      (deref~1 s.0)high.0 0)
+     (dot@d,1j,../examples/scipy/search.nim
+      (deref~1 s.0)t.0 0))
+    (stmts
+     (jmp ´ct.5)).)
+   (lab@16,A :´cz.8)
+   (ite@16,A
+    (not
+     (le
+      (sub~8
+       (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+       (dot~6
+        (deref~1 s.0)high.0 0)
+       (dot@3
+        (deref~1 s.0)low.0 0))
+      (mul@A
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.1~17,~1J
+       (dot@3
+        (deref~1 s.0)high.0 0))))
+    (stmts
+     (jmp ´ce.6)).)
+   (lab@,A :´ct.5)
+   (scope@1R,A
+    (asgn@7
+     (dot~6
+      (deref~1 s.0)done.0 0)
+     (true@2)))
+   (lab@,A :´ce.6)
+   (ite@7,B
+    (not
+     (eq
+      (dot~3
+       (deref~1 s.0)t.0 0)10000000000.0@,~1J))
+    (stmts
+     (jmp ´ce.11)).)
+   (lab@L,B :´cz.13)
+   (ite@L,B
+    (not
+     (le v.2~2 line.0@3))
+    (stmts
+     (jmp ´ce.11)).)
+   (lab@d,B :´cz.12)
+   (ite@d,B
+    (not
+     (le slope.2~6 promised.0@3))
+    (stmts
+     (jmp ´ce.11)).)
+   (lab@,B :´ct.10)
+   (scope@q,B
+    (asgn@7
+     (dot~6
+      (deref~1 s.0)done.0 0)
+     (true@2)))
+   (lab@,B :´ce.11)
+   (ite@7,C
+    (not
+     (eq
+      (dot~3
+       (deref~1 s.0)t.0 0)0.0@3))
+    (stmts
+     (jmp ´ce.15)).)
+   (lab@S,C :´cz.16)
+   (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+    (lt line.0@P,1l,../examples/scipy/search.nim v.2@L,1l,../examples/scipy/search.nim)
+    (stmts
+     (jmp ´ct.14)).)
+   (lab@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim :´cz.17)
+   (ite@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim
+    (not
+     (le promised.0@g,1l,../examples/scipy/search.nim slope.2@X,1l,../examples/scipy/search.nim))
+    (stmts
+     (jmp ´ce.15)).)
+   (lab@,C :´ct.14)
+   (scope@p,C
+    (asgn@7
+     (dot~6
+      (deref~1 s.0)done.0 0)
+     (true@2)))
+   (lab@,C :´ce.15)
+   (scope@3,D
+    (ite@2
+     (not
+      (le v.2~2 line.0@3))
+     (stmts
+      (scope
+       (jmp `L.31))).)
+    (scope@P
+     (var~B :`x.32 .
+      (f@E,45,/root/.local/nimony/lib/std/system.nim 64)
+      (call abs.1.sysvq0asl slope.2@4))
+     (ite
+      (not
+       (le `x.32~B
+        (mul@B
+         (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.9~T,~1N
+         (neg@2
+          (f@D,3o,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (dot@2
+           (deref~1 s.0)slope0.0 0)))))
+      (stmts
+       (scope
+        (jmp `L.31))).))
+    (asgn@u
+     (dot~6
+      (deref~1 s.0)done.0 0)
+     (true@2)))
+   (lab@,D :`L.31)
+   (ite@,E
+    (dot@4
+     (deref~1 s.0)done.0 0)
+    (stmts@B
+     (scope
+      (ret .))).@B)
+   (ite@8,F
+    (dot
+     (deref~1 s.0)second.0 0)
+    (stmts
+     (jmp ´cl.20)).)
+   (lab@M,F :´cz.22)
+   (ite@M,F
+    (not
+     (le v.2~2
+      (dot@4
+       (deref~1 s.0)nearV.0 0)))
+    (stmts
+     (jmp ´cl.20)).)
+   (lab@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim :´cz.21)
+   (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+    (not
+     (lt line.0@h,1o,../examples/scipy/search.nim v.2@d,1o,../examples/scipy/search.nim))
+    (stmts
+     (jmp ´cl.20)).)
+   (lab@,F :´ct.18)
+   (scope@2,G
+    (var@4 :nearV.1 .
+     (f@,~1c 64)
+     (sub@G
+      (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+      (dot~7
+       (deref~1 s.0)nearV.0 0)
+      (mul@9
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+       (dot~6
+        (deref~1 s.0)near.0 0)promised.0@2)))
+    (var@4,1 :farV.1 .
+     (f@,~1d 64)
+     (sub@E
+      (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+      (dot~6
+       (deref~1 s.0)farV.0 0)
+      (mul@8
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+       (dot~5
+        (deref~1 s.0)far.0 0)promised.0@2)))
+    (var@4,2 :nearSlope.1 .
+     (f@,~1e 64)
+     (sub@O
+      (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+      (dot~B
+       (deref~1 s.0)nearSlope.0 0)promised.0@2))
+    (var@4,3 :farSlope.1 .
+     (f@,~1f 64)
+     (sub@M
+      (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+      (dot~A
+       (deref~1 s.0)farSlope.0 0)promised.0@2))
+    (call@,4 step.0.
+     (haddr@6
+      (dot
+       (deref~1 s.0)near.0 0))
+     (haddr@D nearV.1)
+     (haddr@K nearSlope.1)
+     (haddr@W
+      (dot
+       (deref~1 s.0)far.0 0))
+     (haddr@c farV.1)
+     (haddr@i farSlope.1)
+     (haddr@t
+      (dot
+       (deref~1 s.0)t.0 0))
+     (sub@z
+      (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)v.2~2
+      (mul@6
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+       (dot~3
+        (deref~1 s.0)t.0 0)promised.0@2))
+     (sub@1N
+      (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)slope.2~6 promised.0@2)
+     (haddr@1a
+      (dot
+       (deref~1 s.0)bracketed.0 0))
+     (dot@1n
+      (deref~1 s.0)low.0 0)
+     (dot@1u
+      (deref~1 s.0)high.0 0))
+    (asgn@8,5
+     (dot~7
+      (deref~1 s.0)nearV.0 0)
+     (add@8
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)nearV.1~6
+      (mul@9
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+       (dot~6
+        (deref~1 s.0)near.0 0)promised.0@2)))
+    (asgn@7,6
+     (dot~6
+      (deref~1 s.0)farV.0 0)
+     (add@7
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)farV.1~5
+      (mul@8
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+       (dot~5
+        (deref~1 s.0)far.0 0)promised.0@2)))
+    (asgn@C,7
+     (dot~B
+      (deref~1 s.0)nearSlope.0 0)
+     (add@C
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)nearSlope.1~A promised.0@2))
+    (asgn@B,8
+     (dot~A
+      (deref~1 s.0)farSlope.0 0)
+     (add@B
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)farSlope.1~9 promised.0@2)))
+   (jmp@,F ´ce.19)
+   (lab@,F :´cl.20)
+   (scope@,F
+    (stmts@2,B
+     (call step.0.
+      (haddr@6
+       (dot
+        (deref~1 s.0)near.0 0))
+      (haddr@E
+       (dot
+        (deref~1 s.0)nearV.0 0))
+      (haddr@N
+       (dot
+        (deref~1 s.0)nearSlope.0 0))
+      (haddr@a
+       (dot
+        (deref~1 s.0)far.0 0))
+      (haddr@h
+       (dot
+        (deref~1 s.0)farV.0 0))
+      (haddr@p
+       (dot
+        (deref~1 s.0)farSlope.0 0))
+      (haddr@11
+       (dot
+        (deref~1 s.0)t.0 0))v.2@15 slope.2@18
+      (haddr@1G
+       (dot
+        (deref~1 s.0)bracketed.0 0))
+      (dot@1T
+       (deref~1 s.0)low.0 0)
+      (dot@1a
+       (deref~1 s.0)high.0 0))))
+   (lab@,F :´ce.19)
+   (ite@,R
+    (dot@4
+     (deref~1 s.0)bracketed.0 0)
+    (stmts@2,1
+     (scope
+      (var@3 :`x.33 .
+       (f@E,45,/root/.local/nimony/lib/std/system.nim 64)
+       (call abs.1.sysvq0asl
+        (sub@A
+         (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+         (dot~5
+          (deref~1 s.0)far.0 0)
+         (dot@3
+          (deref~1 s.0)near.0 0))))
+      (ite
+       (le@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim
+        (mul@Z,21,../examples/scipy/search.nim
+         (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.66~5
+         (dot@3
+          (deref~1 s.0)oldWidth.0 0))`x.33@7,21,../examples/scipy/search.nim)
+       (stmts@j
+        (scope
+         (asgn@4
+          (dot~3
+           (deref~1 s.0)t.0 0)
+          (add@9
+           (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+           (dot~6
+            (deref~1 s.0)near.0 0)
+           (mul@6
+            (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.5~4
+            (sub@9
+             (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+             (dot~5
+              (deref~1 s.0)far.0 0)
+             (dot@3
+              (deref~1 s.0)near.0 0))))))).@1E)
+      (asgn@B,1
+       (dot~A
+        (deref~1 s.0)oldWidth.0 0)
+       (dot@3
+        (deref~1 s.0)width.0 0))
+      (var@A,2 :`x.34 .
+       (f@E,45,/root/.local/nimony/lib/std/system.nim 64)
+       (call abs.1.sysvq0asl
+        (sub@A
+         (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+         (dot~5
+          (deref~1 s.0)far.0 0)
+         (dot@3
+          (deref~1 s.0)near.0 0))))
+      (asgn@8,2
+       (dot~7
+        (deref~1 s.0)width.0 0)`x.34@2)
+      (var@8,3 :`x.35 .
+       (f@F,29,/root/.local/nimony/lib/std/system/comparisons.nim 64)
+       (call min.5.sysvq0asl
+        (dot@5
+         (deref~1 s.0)near.0 0)
+        (dot@D
+         (deref~1 s.0)far.0 0)))
+      (asgn@6,3
+       (dot~5
+        (deref~1 s.0)low.0 0)`x.35@2)
+      (var@9,4 :`x.36 .
+       (f@F,2V,/root/.local/nimony/lib/std/system/comparisons.nim 64)
+       (call max.5.sysvq0asl
+        (dot@5
+         (deref~1 s.0)near.0 0)
+        (dot@D
+         (deref~1 s.0)far.0 0)))
+      (asgn@7,4
+       (dot~6
+        (deref~1 s.0)high.0 0)`x.36@2)))
+    (stmts
+     (scope
+      (stmts@2,7
+       (asgn@6
+        (dot~5
+         (deref~1 s.0)low.0 0)
+        (add@6
+         (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+         (dot~3
+          (deref~1 s.0)t.0 0)
+         (mul@6
+          (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)1.1~4
+          (sub@7
+           (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+           (dot~3
+            (deref~1 s.0)t.0 0)
+           (dot@3
+            (deref~1 s.0)near.0 0)))))
+       (asgn@7,1
+        (dot~6
+         (deref~1 s.0)high.0 0)
+        (add@6
+         (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+         (dot~3
+          (deref~1 s.0)t.0 0)
+         (mul@6
+          (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)4.0~4
+          (sub@7
+           (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+           (dot~3
+            (deref~1 s.0)t.0 0)
+           (dot@3
+            (deref~1 s.0)near.0 0)))))))))
+   (var@A,a :`x.37 .
+    (f@F,2V,/root/.local/nimony/lib/std/system/comparisons.nim 64)
+    (call max.5.sysvq0asl
+     (dot@5
+      (deref~1 s.0)t.0 0)0.0@9))
+   (var@6,a :`x.38 .
+    (f@F,29,/root/.local/nimony/lib/std/system/comparisons.nim 64)
+    (call min.5.sysvq0asl `x.37@4 10000000000.0@1,~1i))
+   (asgn@4,a
+    (dot~3
+     (deref~1 s.0)t.0 0)`x.38@2)
+   (ite@4,b
+    (not
+     (dot
+      (deref~1 s.0)bracketed.0 0))
+    (stmts
+     (jmp ´ce.24)).)
+   (lab@o,b :´cz.25)
+   (ite@O,b
+    (le
+     (dot~3
+      (deref~1 s.0)t.0 0)
+     (dot@4
+      (deref~1 s.0)low.0 0))
+    (stmts
+     (jmp ´ct.23)).)
+   (lab@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim :´cz.27)
+   (ite@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim
+    (le
+     (dot@k,2A,../examples/scipy/search.nim
+      (deref~1 s.0)high.0 0)
+     (dot@d,2A,../examples/scipy/search.nim
+      (deref~1 s.0)t.0 0))
+    (stmts
+     (jmp ´ct.23)).)
+   (lab@16,b :´cz.26)
+   (ite@16,b
+    (not
+     (le
+      (sub~8
+       (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+       (dot~6
+        (deref~1 s.0)high.0 0)
+       (dot@3
+        (deref~1 s.0)low.0 0))
+      (mul@A
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.1~17,~1k
+       (dot@3
+        (deref~1 s.0)high.0 0))))
+    (stmts
+     (jmp ´ce.24)).)
+   (lab@,b :´ct.23)
+   (scope@2,c
+    (asgn@4
+     (dot~3
+      (deref~1 s.0)t.0 0)
+     (dot@3
+      (deref~1 s.0)near.0 0))
+    (ite@,1
+     (eq@A
+      (dot~6
+       (deref~1 s.0)near.0 0)told.0@3)
+     (stmts@J
+      (scope
+       (asgn@7
+        (dot~6
+         (deref~1 s.0)done.0 0)
+        (true@2)))).@S))
+   (lab@,b :´ce.24)
+   (ite@,e
+    (le@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim
+     (dot@D,2D,../examples/scipy/search.nim
+      (deref~1 s.0)wall.0 0)
+     (dot@6,2D,../examples/scipy/search.nim
+      (deref~1 s.0)t.0 0))
+    (stmts@I
+     (scope
+      (asgn@4
+       (dot~3
+        (deref~1 s.0)t.0 0)
+       (add@9
+        (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (dot~6
+         (deref~1 s.0)near.0 0)
+        (mul@6
+         (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.5~4
+         (sub@A
+          (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (dot~6
+           (deref~1 s.0)wall.0 0)
+          (dot@3
+           (deref~1 s.0)near.0 0))))))).@o)))
+ (type@t,b :`t.0.IAtupleAfS64ZAfS64. .
+  (object .
+   (fld@1 :fld.0 .
+    (f 64))
+   (fld@8 :fld.1 .
+    (f 64)))))(.index@,1,../examples/scipy/search.nim
+ (h Search.0. 437)
+ (h enough.0. 681)
+ (h flatter.0. 47)
+ (h narrow.0. 46)
+ (h most.0. 45)
+ (x startSearch.0. 53)
+ (x isNumber.0. 1074)
+ (x cubic.0. 332)
+ (x step.0. 2844)
+ (x tell.0. 21383)
+ (h `t.0.IAtupleAfS64ZAfS64. 15223))

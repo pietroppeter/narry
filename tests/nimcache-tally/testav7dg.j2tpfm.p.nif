@@ -1,0 +1,56 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,test_two_compilers.nim
+ (comment)
+ (import@,3
+  (infix@A / std~3 assertions@1))
+ (type@A,6 Addable~8 . . .
+  (concept@2 . . .
+   (stmts~8,1
+    (proc
+     (quoted@5 \2B@1). . .
+     (params@8
+      (param@1 a . . Self@6 .)
+      (param@4 b . . Self@3 .))Self@E . . .))))
+ (type@7,8 Pair~5 . . .
+  (object@2 .
+   (fld~5,1 x . . float@6 .)
+   (fld~2,1 y . . float@3 .)))
+ (proc@,B
+  (quoted@5 \2B@1). . .
+  (params@8
+   (param@1 a . . Pair@6 .)
+   (param@4 b . . Pair@3 .))Pair@E . .
+  (stmts@T
+   (oconstr@4 Pair~4
+    (kv@2 x~1
+     (infix@6 \2B
+      (dot~3 a~1 x@1)
+      (dot@3 b~1 x@1)))
+    (kv@G y~1
+     (infix@6 \2B
+      (dot~3 a~1 y@1)
+      (dot@3 b~1 y@1))))))
+ (proc@,D twice@5 . .
+  (typevars@A
+   (typevar@1 T . . Addable@3 .))
+  (params@M
+   (param@1 a . . T@3 .))T@8 . .
+  (stmts@2,1
+   (asgn@7 result~7
+    (infix@4 \2B a~2 a@2))))
+ (cmd@,G assert
+  (infix@H ==
+   (call~5 twice~5 21@1)42@3))
+ (let@4,H p . . .
+  (call@9 twice~5
+   (oconstr@5 Pair~4
+    (kv@2 x~1 1.0@2)
+    (kv@A y~1 2.0@2))))
+ (cmd@,I assert
+  (infix@I and
+   (infix~7 ==
+    (dot~3 p~1 x@1)2.0@3)
+   (infix@8 ==
+    (dot~3 p~1 y@1)4.0@3))))

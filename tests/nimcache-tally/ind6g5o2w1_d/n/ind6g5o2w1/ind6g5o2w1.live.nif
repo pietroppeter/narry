@@ -1,0 +1,7 @@
+(stmts
+ (resolved
+  (kv "`t.0.IArefSX45xceptionX2e0X2esysvq0asl" `t.0.IArefSX45xceptionX2e0X2esysvq0asl.dir38pj6l)
+  (kv "strlit.0.I14039664414600156180" strlit.0.I14039664414600156180.ind6g5o2w1)
+  (kv "strlit.0.I8934699997064007525" strlit.0.I8934699997064007525.ind6g5o2w1))
+ (live
+  (mod "ind6g5o2w1" `argc.0.ind6g5o2w1 `argv.0.ind6g5o2w1 `cchar.0.ind6g5o2w1 `cmdCount.0.ind6g5o2w1 `cmdLine.0.ind6g5o2w1 `envp.0.ind6g5o2w1 `ini.0.ind6g5o2w1 `iniGuard.0.ind6g5o2w1 `main.0.ind6g5o2w1 `nimEnviron.0.ind6g5o2w1 addLast.0.ind6g5o2w1 addRange.0.ind6g5o2w1 child.0.ind6g5o2w1 convert.0.ind6g5o2w1 count.0.ind6g5o2w1 isInfix.0.ind6g5o2w1 isRange.0.ind6g5o2w1 strlit.0.I14039664414600156180.ind6g5o2w1 strlit.0.I8934699997064007525.ind6g5o2w1 transform.0.ind6g5o2w1)))

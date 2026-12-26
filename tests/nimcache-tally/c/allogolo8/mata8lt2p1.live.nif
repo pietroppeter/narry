@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I9510094052890743853" strlit.0.I9510094052890743853.mata8lt2p1))
+ (live
+  (mod "mata8lt2p1" matrixTransposeCases.0.mata8lt2p1 strlit.0.I9510094052890743853.mata8lt2p1)))

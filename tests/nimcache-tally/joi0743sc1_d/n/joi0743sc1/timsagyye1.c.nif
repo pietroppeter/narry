@@ -1,0 +1,380 @@
+(.nif27)
+(.indexat 11432            )
+(stmts@,A,/root/.local/nimony/lib/std/times.nim
+ (proc@f,6v :`cthunk.2.
+  (params
+   (param~Q,~1Q :t.5 . Time.0.@3)
+   (param :`ep.0 .
+    (ptr `t.0.IArefSX52ootX4fbjX2e0X2esysvq0asl.sysvq0asl)))ZonedTime.0.~U,~1Q
+  (pragmas
+   (smry
+    (param 0 0 reads)
+    (param 1 1)))
+  (stmts
+   (var :`ctRes.0 . ZonedTime.0.~U,~1Q .~U,~1Q)
+   (scope
+    (scope~d,~1P
+     (asgn@9 `ctRes.0
+      (oconstr ZonedTime.0.@J,~C
+       (kv@5 time.0~4 t.5@P,1P)
+       (kv@K offsetEast.0~A 0@2)
+       (kv@U isDst.0~5
+        (false@2))))
+     (lab :returnLabel`h.3)))
+   (ret `ctRes.0)))
+ (proc@f,6w :`cthunk.3.
+  (params
+   (param~B,~1N :t.6 . Time.0.@3)
+   (param :`ep.0 .
+    (ptr `t.0.IArefSX52ootX4fbjX2e0X2esysvq0asl.sysvq0asl)))ZonedTime.0.~S,~1N
+  (pragmas
+   (smry
+    (param 0 0 reads)
+    (param 1 1)))
+  (stmts
+   (var :`ctRes.0 . ZonedTime.0.~S,~1N .~S,~1N)
+   (scope
+    (scope~b,~1M
+     (scope@9,2
+      (scope~B,~6
+       (asgn@9 `ctRes.0
+        (oconstr ZonedTime.0.@J,~C
+         (kv@5 time.0~4 t.6@P,1Q)
+         (kv@K offsetEast.0~A 0@2)
+         (kv@U isDst.0~5
+          (false@2))))
+       (lab :returnLabel`h.9)))
+     (lab :returnLabel`h.6)))
+   (ret `ctRes.0)))
+ (proc@W,6x :`cthunk.4.
+  (params
+   (param@1,~1K :adj.1 . Time.0.@5)
+   (param :`ep.0 .
+    (ptr `t.0.IArefSX52ootX4fbjX2e0X2esysvq0asl.sysvq0asl)))ZonedTime.0.~H,~1K
+  (pragmas
+   (smry
+    (param 0 0 reads)
+    (param 1 1)))
+  (stmts
+   (var :`ctRes.0 . ZonedTime.0.~H,~1K .~H,~1K)
+   (scope
+    (scope@P,~1K
+     (scope@9
+      (scope~12,~7
+       (asgn@9 `ctRes.0
+        (oconstr ZonedTime.0.@J,~C
+         (kv@5 time.0~4 adj.1@G,1R)
+         (kv@K offsetEast.0~A 0@2)
+         (kv@U isDst.0~5
+          (false@2))))
+       (lab :returnLabel`h.15)))
+     (lab :returnLabel`h.12)))
+   (ret `ctRes.0)))
+ (type@9,L :Month.0.~7 .~7
+  (enum@2
+   (u 8)
+   (efld@,1 :mJan.0.~7 1)
+   (efld@3,1 :mFeb.0. 2)
+   (efld@9,1 :mMar.0. 3)
+   (efld@F,1 :mApr.0. 4)
+   (efld@L,1 :mMay.0. 5)
+   (efld@R,1 :mJun.0. 6)
+   (efld~7,2 :mJul.0. 7)
+   (efld~1,2 :mAug.0. 8)
+   (efld@5,2 :mSep.0. 9)
+   (efld@B,2 :mOct.0. 10)
+   (efld@H,2 :mNov.0. 11)
+   (efld@N,2 :mDec.0. 12)))
+ (type@B,P :WeekDay.0.~9 .~9
+  (enum@2
+   (u 8)
+   (efld~9,1 :dMon.0. 0)
+   (efld~3,1 :dTue.0. 1)
+   (efld@3,1 :dWed.0. 2)
+   (efld@9,1 :dThu.0. 3)
+   (efld@F,1 :dFri.0. 4)
+   (efld@L,1 :dSat.0. 5)
+   (efld@R,1 :dSun.0. 6)))
+ (type@8,S :Time.0.~6 .~6
+  (object@2 .
+   (fld~6,2 :seconds.0 .
+    (i@9 64))
+   (fld~6,3 :nanosecond.0 .
+    (i@C 32))))
+ (type@C,X :Duration.0.~A .~A
+  (object@2 .
+   (fld~A,1 :seconds.0 .
+    (i@9 64))
+   (fld~A,2 :nanosecond.0 .
+    (i@C 32))))
+ (type@D,b :ZonedTime.0.~B .~B
+  (object@2 .
+   (fld~7,2 :time.0~4 .~4 Time.0.@3)
+   (fld~1,3 :offsetEast.0~A .~A
+    (i@3 64))
+   (fld~6,4 :isDst.0~5 .~5
+    (bool@3))))
+ (type@C,h :Timezone.Obj.0.~A .~A
+  (object@6 .
+   (fld~E,6 :name.0 . string.0.sysvq0asl@6)
+   (fld~E,7 :zonedTimeFromTimeImpl.0 . `t.0.IAclosureX54upleSX54imeX2e0X2etimsagyye1ArefSX52ootX4fbjX2e0X2esysvq0aslZSX5aonedX54imeX2e0X2eR13AnimcallZAfalseZAtrueArefSX52ootX4fbjX2e0X2esysvq0asl.@S)
+   (fld~E,8 :zonedTimeFromAdjTimeImpl.0 . `t.0.IAclosureX54upleSX54imeX2e0X2etimsagyye1ArefSX52ootX4fbjX2e0X2esysvq0aslZSX5aonedX54imeX2e0X2eR13AnimcallZAfalseZAtrueArefSX52ootX4fbjX2e0X2esysvq0asl.@V)))
+ (type@C,h :Timezone.0.~A .~A
+  (ptr@2 `t.0.IArefSX54imezoneX2eX4fbjX2e0X2etimsagyye1.))
+ (type@C,r :DateTime.0.~A .~A
+  (object@2 .
+   (fld~6,1 :year.0~4 .~4
+    (i@3 64))
+   (fld~5,2 :month.0~5 .~5 Month.0.@3)
+   (fld~2,3 :monthday.0~8 .~8
+    (i@3 32))
+   (fld~6,4 :hour.0~4 .~4
+    (i@3 32))
+   (fld~4,5 :minute.0~6 .~6
+    (i@3 32))
+   (fld~4,6 :second.0~6 .~6
+    (i@3 32))
+   (fld@,7 :nanosecond.0~A .~A
+    (i@3 32))
+   (fld~3,8 :weekday.0~7 .~7 WeekDay.0.@3)
+   (fld~3,9 :yearday.0~7 .~7
+    (i@3 32))
+   (fld~A,C :offsetEast.0 .
+    (i@C 64))
+   (fld~A,D :isDst.0 .
+    (bool@7))
+   (fld~A,E :timezone.0 .
+    (ptr@A,~O `t.0.IArefSX54imezoneX2eX4fbjX2e0X2etimsagyye1.))))
+ (proc@,5A :newTimezone.0.@5
+  (params@H
+   (param@1 :name.0 . string.0.sysvq0asl@6)
+   (param@1,1 :zonedTimeFromTimeImpl.0 . `t.0.IAclosureX54upleSX54imeX2e0X2etimsagyye1ArefSX52ootX4fbjX2e0X2esysvq0aslZSX5aonedX54imeX2e0X2eR13AnimcallZAfalseZAtrueArefSX52ootX4fbjX2e0X2esysvq0asl.@S)
+   (param@1,2 :zonedTimeFromAdjTimeImpl.0 . `t.0.IAclosureX54upleSX54imeX2e0X2etimsagyye1ArefSX52ootX4fbjX2e0X2esysvq0aslZSX5aonedX54imeX2e0X2eR13AnimcallZAfalseZAtrueArefSX52ootX4fbjX2e0X2esysvq0asl.@V))
+  (ptr@E,~4T `t.0.IArefSX54imezoneX2eX4fbjX2e0X2etimsagyye1.)
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)
+    (param 2 2 reads writes escapes)))
+  (stmts@2,4
+   (var :result.32 .
+    (ptr@C,~4X `t.0.IArefSX54imezoneX2eX4fbjX2e0X2etimsagyye1.).@C,~4X)
+   (scope
+    (scope@A,~4N
+     (asgn
+      (deref
+       (haddr~A,4N result.32))
+      (nil~A,4N))
+     (lab :returnLabel`h.55)))
+   (var@8,1 :`xc.0 .
+    (ptr@D,5a,/root/.local/nimony/lib/std/system/memory.nim
+     (void))
+    (call allocFixed.0.sysvq0asl
+     (sizeof `t.0.IArefSX54imezoneX2eX4fbjX2e0X2etimsagyye1.)))
+   (var@8,1 :`tmp.0 .
+    (ptr@4,~4Y `t.0.IArefSX54imezoneX2eX4fbjX2e0X2etimsagyye1.)
+    (cast
+     (ptr@4,~4Y `t.0.IArefSX54imezoneX2eX4fbjX2e0X2etimsagyye1.)`xc.0))
+   (ite@8,1
+    (eq `tmp.0
+     (nil))
+    (stmts
+     (call panicOutOfMem.0.sysvq0asl)).)
+   (var@F,1 :`xc.1 . string.0.sysvq0asl@D,5o,/root/.local/nimony/lib/std/system/stringimpl.nim
+    (call =dup.2.sysvq0asl name.0))
+   (var@i,1 :`xc.2 . `t.0.IAclosureX54upleSX54imeX2e0X2etimsagyye1ArefSX52ootX4fbjX2e0X2esysvq0aslZSX5aonedX54imeX2e0X2eR13AnimcallZAfalseZAtrueArefSX52ootX4fbjX2e0X2esysvq0asl.~E,~4R .~E,~4R)
+   (scope@i,1
+    (scope~Y,~4O
+     (asgn
+      (dot `xc.2 fld.0 0)
+      (dot zonedTimeFromTimeImpl.0@Y,4O fld.0 0))
+     (var :`x`h.58 .
+      (ptr@K,~3 `t.0.IArefSX52ootX4fbjX2e0X2esysvq0asl.sysvq0asl).@K,~3)
+     (scope
+      (var :src`h.60 .
+       (ptr@K,~3 `t.0.IArefSX52ootX4fbjX2e0X2esysvq0asl.sysvq0asl)
+       (dot zonedTimeFromTimeImpl.0@Y,4O fld.1 0))
+      (scope
+       (ite src`h.60
+        (stmts
+         (call arcInc.0.sysvq0asl
+          (addr
+           (dot
+            (deref src`h.60)r.00 0)))).)
+       (asgn `x`h.58 src`h.60)
+       (lab :returnLabel`h.62)))
+     (asgn
+      (dot `xc.2 fld.1 0)`x`h.58)
+     (lab :returnLabel`h.59)))
+   (var@Z,2 :`xc.3 . `t.0.IAclosureX54upleSX54imeX2e0X2etimsagyye1ArefSX52ootX4fbjX2e0X2esysvq0aslZSX5aonedX54imeX2e0X2eR13AnimcallZAfalseZAtrueArefSX52ootX4fbjX2e0X2esysvq0asl.~5,~4S .~5,~4S)
+   (scope@Z,2
+    (scope~P,~4P
+     (asgn
+      (dot `xc.3 fld.0 0)
+      (dot zonedTimeFromAdjTimeImpl.0@P,4P fld.0 0))
+     (var :`x`h.65 .
+      (ptr@K,~3 `t.0.IArefSX52ootX4fbjX2e0X2esysvq0asl.sysvq0asl).@K,~3)
+     (scope
+      (var :src`h.67 .
+       (ptr@K,~3 `t.0.IArefSX52ootX4fbjX2e0X2esysvq0asl.sysvq0asl)
+       (dot zonedTimeFromAdjTimeImpl.0@P,4P fld.1 0))
+      (scope
+       (ite src`h.67
+        (stmts
+         (call arcInc.0.sysvq0asl
+          (addr
+           (dot
+            (deref src`h.67)r.00 0)))).)
+       (asgn `x`h.65 src`h.67)
+       (lab :returnLabel`h.69)))
+     (asgn
+      (dot `xc.3 fld.1 0)`x`h.65)
+     (lab :returnLabel`h.66)))
+   (asgn@8,1
+    (deref `tmp.0)
+    (oconstr `t.0.IArefSX54imezoneX2eX4fbjX2e0X2etimsagyye1.
+     (kv r.00 0)
+     (kv d.00
+      (oconstr Timezone.Obj.0.@8,~4Y
+       (kv@5 name.0~4 `xc.1@2)
+       (kv@Y zonedTimeFromTimeImpl.0~L `xc.2@2)
+       (kv@P,1 zonedTimeFromAdjTimeImpl.0~O `xc.3@2)))))
+   (asgn@8,1 result.32 `tmp.0)
+   (ret@Z,2 result.32)))
+ (gvar@4,6v :utcInstance.0. .
+  (ptr@A,~6E `t.0.IArefSX54imezoneX2eX4fbjX2e0X2etimsagyye1.).@A,~6E)
+ (gvar@4,6w :localInstance.0. .
+  (ptr@A,~6F `t.0.IArefSX54imezoneX2eX4fbjX2e0X2etimsagyye1.).@A,~6F)
+ (type@f,6v :`t.0.IArefSX52ootX4fbjX2e0X2esysvq0asl.sysvq0asl .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . RootObj.0.sysvq0asl)))
+ (type@W,o :`t.0.ISX54imeX2e0X2etimsagyye1ArefSX52ootX4fbjX2e0X2esysvq0aslZSX5aonedX54imeX2e0X2eR13AnimcallZAfalseZAtrue. .
+  (proctype .
+   (params
+    (param@1 :time.0 . Time.0.@6)
+    (param :`ep.0 .
+     (ptr `t.0.IArefSX52ootX4fbjX2e0X2esysvq0asl.sysvq0asl)))ZonedTime.0.@E
+   (pragmas@O
+    (nimcall))))
+ (type@W,o :`t.0.IAclosureX54upleSX54imeX2e0X2etimsagyye1ArefSX52ootX4fbjX2e0X2esysvq0aslZSX5aonedX54imeX2e0X2eR13AnimcallZAfalseZAtrueArefSX52ootX4fbjX2e0X2esysvq0asl. .
+  (object .
+   (fld :fld.0 . `t.0.ISX54imeX2e0X2etimsagyye1ArefSX52ootX4fbjX2e0X2esysvq0aslZSX5aonedX54imeX2e0X2eR13AnimcallZAfalseZAtrue.)
+   (fld :fld.1 .
+    (ptr `t.0.IArefSX52ootX4fbjX2e0X2esysvq0asl.sysvq0asl))))
+ (type@E,h :`t.0.IArefSX54imezoneX2eX4fbjX2e0X2etimsagyye1. .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . Timezone.Obj.0.@4)))
+ (type@C,3V :`t.0.IAtupleAiS64ZAiS64ZAiS64.funtz6gny .
+  (object .
+   (fld@L :fld.0 .
+    (i 64))
+   (fld@T :fld.1 .
+    (i 64))
+   (fld@b :fld.2 .
+    (i 64))))
+ (type@P,3t :`t.0.IAarrayAiS32ZS12. .
+  (array
+   (i@5 32)12@5))
+ (type@U,3t :`t.0.ISX52ootX4fbjX2e0X2esysvq0aslSEAnimcallZAfalseZAR39.sysvq0asl .
+  (proctype .
+   (params@V,Ar,/root/.local/nimony/lib/std/system.nim
+    (param :dest.0
+     (pragmas
+      (constref))
+     (ptr@R,23,/root/.local/nimony/lib/std/system/basic_types.nim RootObj.0.sysvq0asl))).@V,Ar,/root/.local/nimony/lib/std/system.nim
+   (pragmas@V,Ar,/root/.local/nimony/lib/std/system.nim
+    (nimcall))))
+ (gvar :`iniGuard.0. .
+  (bool).)
+ (proc :`ini.0.
+  (params).
+  (pragmas
+   (noinline)
+   (smry writeGlobal callsUnknown))
+  (stmts
+   (if
+    (elif `iniGuard.0.
+     (stmts
+      (ret .))))
+   (asgn `iniGuard.0.
+    (true))
+   (call `ini.0.sysvq0asl)
+   (call `ini.0.syn1lfpjv)
+   (asgn@4,6v utcInstance.0.
+    (call@E newTimezone.0.
+     (oconstr@C string.0.sysvq0asl
+      (kv bytes.0 4851596360605254919u)
+      (kv more.0
+       (nil)))
+     (oconstr@N `t.0.IAclosureX54upleSX54imeX2e0X2etimsagyye1ArefSX52ootX4fbjX2e0X2esysvq0aslZSX5aonedX54imeX2e0X2eR13AnimcallZAfalseZAtrueArefSX52ootX4fbjX2e0X2esysvq0asl.
+      (kv fld.0
+       (cast `t.0.ISX54imeX2e0X2etimsagyye1ArefSX52ootX4fbjX2e0X2esysvq0aslZSX5aonedX54imeX2e0X2eR13AnimcallZAfalseZAtrue. `cthunk.2.))
+      (kv fld.1
+       (nil)))
+     (oconstr@Y `t.0.IAclosureX54upleSX54imeX2e0X2etimsagyye1ArefSX52ootX4fbjX2e0X2esysvq0aslZSX5aonedX54imeX2e0X2eR13AnimcallZAfalseZAtrueArefSX52ootX4fbjX2e0X2esysvq0asl.
+      (kv fld.0
+       (cast `t.0.ISX54imeX2e0X2etimsagyye1ArefSX52ootX4fbjX2e0X2esysvq0aslZSX5aonedX54imeX2e0X2eR13AnimcallZAfalseZAtrue. `cthunk.2.))
+      (kv fld.1
+       (nil)))))
+   (asgn@4,6w localInstance.0.
+    (call@G newTimezone.0.
+     (oconstr@C string.0.sysvq0asl
+      (kv bytes.0 83843185855493u)
+      (kv more.0
+       (nil)))
+     (oconstr@L `t.0.IAclosureX54upleSX54imeX2e0X2etimsagyye1ArefSX52ootX4fbjX2e0X2esysvq0aslZSX5aonedX54imeX2e0X2eR13AnimcallZAfalseZAtrueArefSX52ootX4fbjX2e0X2esysvq0asl.
+      (kv fld.0
+       (cast `t.0.ISX54imeX2e0X2etimsagyye1ArefSX52ootX4fbjX2e0X2esysvq0aslZSX5aonedX54imeX2e0X2eR13AnimcallZAfalseZAtrue. `cthunk.3.))
+      (kv fld.1
+       (nil)))
+     (oconstr@C,1 `t.0.IAclosureX54upleSX54imeX2e0X2etimsagyye1ArefSX52ootX4fbjX2e0X2esysvq0aslZSX5aonedX54imeX2e0X2eR13AnimcallZAfalseZAtrueArefSX52ootX4fbjX2e0X2esysvq0asl.
+      (kv fld.0
+       (cast `t.0.ISX54imeX2e0X2etimsagyye1ArefSX52ootX4fbjX2e0X2esysvq0aslZSX5aonedX54imeX2e0X2eR13AnimcallZAfalseZAtrue. `cthunk.4.))
+      (kv fld.1
+       (nil))))))))(.index@,A,/root/.local/nimony/lib/std/times.nim
+ (x `cthunk.2. 85)
+ (x `cthunk.3. 524)
+ (x `cthunk.4. 602)
+ (h Month.0. 607)
+ (x@B,L mJan.0. 46)
+ (x@B,L mFeb.0. 26)
+ (x@B,L mMar.0. 25)
+ (x@B,L mApr.0. 25)
+ (x@B,L mMay.0. 25)
+ (x@B,L mJun.0. 25)
+ (x@B,L mJul.0. 25)
+ (x@B,L mAug.0. 25)
+ (x@B,L mSep.0. 25)
+ (x@B,L mOct.0. 25)
+ (x@B,L mNov.0. 26)
+ (x@B,L mDec.0. 26)
+ (h WeekDay.0. 28)
+ (x@D,P dMon.0. 48)
+ (x@D,P dTue.0. 25)
+ (x@D,P dWed.0. 25)
+ (x@D,P dThu.0. 25)
+ (x@D,P dFri.0. 25)
+ (x@D,P dSat.0. 25)
+ (x@D,P dSun.0. 25)
+ (h Time.0. 27)
+ (h Duration.0. 123)
+ (h ZonedTime.0. 127)
+ (h Timezone.Obj.0. 171)
+ (h Timezone.0. 495)
+ (h DateTime.0. 89)
+ (x newTimezone.0. 593)
+ (h utcInstance.0. 3584)
+ (h localInstance.0. 100)
+ (h `t.0.IArefSX52ootX4fbjX2e0X2esysvq0asl.sysvq0asl 102)
+ (h `t.0.ISX54imeX2e0X2etimsagyye1ArefSX52ootX4fbjX2e0X2esysvq0aslZSX5aonedX54imeX2e0X2eR13AnimcallZAfalseZAtrue. 143)
+ (h `t.0.IAclosureX54upleSX54imeX2e0X2etimsagyye1ArefSX52ootX4fbjX2e0X2esysvq0aslZSX5aonedX54imeX2e0X2eR13AnimcallZAfalseZAtrueArefSX52ootX4fbjX2e0X2esysvq0asl. 310)
+ (h `t.0.IArefSX54imezoneX2eX4fbjX2e0X2etimsagyye1. 390)
+ (h `t.0.IAtupleAiS64ZAiS64ZAiS64.funtz6gny 139)
+ (h `t.0.IAarrayAiS32ZS12. 162)
+ (h `t.0.ISX52ootX4fbjX2e0X2esysvq0aslSEAnimcallZAfalseZAR39.sysvq0asl 65)
+ (h `iniGuard.0. 409)
+ (x `ini.0. 34))

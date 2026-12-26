@@ -1,0 +1,19 @@
+(.nif27)
+(.indexat 238              )
+(stmts
+ (arch x64)
+ (type :Utf16Char.0.
+  (i 16))
+ (type :WideCString.0.
+  (aptr
+   (i 16)))
+ (type :WideCStringObj.0.
+  (object
+   (fld :bytes.0
+    (i 64))
+   (fld :data.0
+    (aptr
+     (i 16))))))(.index
+ (x Utf16Char.0. 56)
+ (x WideCString.0. 31)
+ (x WideCStringObj.0. 43))

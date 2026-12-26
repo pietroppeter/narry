@@ -1,0 +1,16 @@
+(.nif27)
+(.indexat 1187             )
+(stmts@,1,../reference/values/dtypes_values.nim
+ (const@L,2 :strlit.0.I1508642296170558221. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 664)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "narry-reference 1\0Anumpy 2.5.5\0Afunction dtypes\0Acase bool\0Atol 0\0Aarg kind str bool\0Aout bool 13 \3A 1 0 0 0 0 0 0 0 0 0 0 0 0\0Acase signed-integer\0Atol 0\0Aarg kind str signed-integer\0Aout bool 13 \3A 0 1 1 1 1 0 0 0 0 0 0 0 0\0Acase unsigned-integer\0Atol 0\0Aarg kind str unsigned-integer\0Aout bool 13 \3A 0 0 0 0 0 1 1 1 1 0 0 0 0\0Acase integral\0Atol 0\0Aarg kind str integral\0Aout bool 13 \3A 0 1 1 1 1 1 1 1 1 0 0 0 0\0Acase real-floating\0Atol 0\0Aarg kind str real-floating\0Aout bool 13 \3A 0 0 0 0 0 0 0 0 0 1 1 0 0\0Acase complex-floating\0Atol 0\0Aarg kind str complex-floating\0Aout bool 13 \3A 0 0 0 0 0 0 0 0 0 0 0 1 1\0Acase numeric\0Atol 0\0Aarg kind str numeric\0Aout bool 13 \3A 0 1 1 1 1 1 1 1 1 1 1 1 1\0A")))
+ (const@H,2 :dtypesCases.0.~B .~B string.0.sysvq0asl
+  (oconstr@4 string.0.sysvq0asl
+   (kv bytes.0 8227365626727984894u)
+   (kv more.0
+    (addr strlit.0.I1508642296170558221.)))))(.index@,1,../reference/values/dtypes_values.nim
+ (h strlit.0.I1508642296170558221. 85)
+ (h dtypesCases.0. 920))

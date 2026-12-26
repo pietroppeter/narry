@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I6352453029987153203" strlit.0.I6352453029987153203.optim0j43))
+ (live
+  (mod "optim0j43" optimizeCases.0.optim0j43 strlit.0.I6352453029987153203.optim0j43)))

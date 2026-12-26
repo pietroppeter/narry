@@ -1,0 +1,213 @@
+(.nif27)
+(.indexat 3759             )
+(stmts
+ (arch x64)
+ (type :`t.0.IAtupleSX46ileX49dX2e0X2elinxafkvx1AiS32ZAiS32.
+  (object
+   (fld :fld.0
+    (u 32))
+   (fld :fld.1
+    (i 32))
+   (fld :fld.2
+    (i 32))))
+ (type :Parent.0.
+  (object
+   (fld :fld.0
+    (u 32))
+   (fld :fld.1
+    (i 32))
+   (fld :fld.2
+    (i 32))))
+ (type :seq.0.Ibgsgay.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr `t.0.IAtupleSX46ileX49dX2e0X2elinxafkvx1AiS32ZAiS32.))))
+ (type :seq.0.I7lry08.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr NifLineInfo.0.nif0bno621))))
+ (type :seq.0.Ixdx2fh1.alg6wab0a
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr string.0.sysvq0asl))))
+ (type :seq.0.Ifpndlw1.linkjwbig
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr
+     (u 32)))))
+ (type :BiTable.0.I7k2a211.linkjwbig
+  (object
+   (fld :vals.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr string.0.sysvq0asl))))
+   (fld :keys.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (u 32)))))))
+ (type :seq.0.If70loa.nif0bno621
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr
+     (u 32)))))
+ (type :BiTable.0.Ieutpr21.nif0bno621
+  (object
+   (fld :vals.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr string.0.sysvq0asl))))
+   (fld :keys.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (u 32)))))))
+ (type :seq.0.Itvft0a.nif0bno621
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr
+     (u 32)))))
+ (type :BiTable.0.Idqz8a9.nif0bno621
+  (object
+   (fld :vals.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr string.0.sysvq0asl))))
+   (fld :keys.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (u 32)))))))
+ (type :`t.0.IArefSX50oolX2eX4fbjX2e0X2enif0bno621.linkjwbig
+  (object
+   (fld :r.00
+    (i -1))
+   (fld :d.00
+    (object
+     (fld :strings.0
+      (object
+       (fld :vals.0
+        (object
+         (fld :len.0
+          (i 64))
+         (fld :data.0
+          (aptr string.0.sysvq0asl))))
+       (fld :keys.0
+        (object
+         (fld :len.0
+          (i 64))
+         (fld :data.0
+          (aptr
+           (u 32)))))))
+     (fld :symbols.0
+      (object
+       (fld :vals.0
+        (object
+         (fld :len.0
+          (i 64))
+         (fld :data.0
+          (aptr NifSymbol.0.nif0bno621))))
+       (fld :keys.0
+        (object
+         (fld :len.0
+          (i 64))
+         (fld :data.0
+          (aptr
+           (u 32)))))))
+     (fld :filenames.0
+      (object
+       (fld :vals.0
+        (object
+         (fld :len.0
+          (i 64))
+         (fld :data.0
+          (aptr string.0.sysvq0asl))))
+       (fld :keys.0
+        (object
+         (fld :len.0
+          (i 64))
+         (fld :data.0
+          (aptr
+           (u 32)))))))))))
+ (type :`t.0.IAarrayAtupleSX46ileX49dX2e0X2elinxafkvx1AiS32ZAiS32ZZS1.
+  (array
+   (object
+    (fld :fld.0
+     (u 32))
+    (fld :fld.1
+     (i 32))
+    (fld :fld.2
+     (i 32)))1))
+ (type :`t.0.IArefSX54agX50oolX2eX4fbjX2e0X2enif0bno621.nif0bno621
+  (object
+   (fld :r.00
+    (i -1))
+   (fld :d.00
+    (object
+     (fld :tags.0
+      (object
+       (fld :vals.0
+        (object
+         (fld :len.0
+          (i 64))
+         (fld :data.0
+          (aptr string.0.sysvq0asl))))
+       (fld :keys.0
+        (object
+         (fld :len.0
+          (i 64))
+         (fld :data.0
+          (aptr
+           (u 32)))))))
+     (fld :escapeTag.0
+      (u 32))))))
+ (type :`t.0.IAarraySX4eifX4cineX49nfoX2e0X2enif0bno621S1.
+  (array
+   (object
+    (fld :file.0
+     (u 32))
+    (fld :line.0
+     (i 32))
+    (fld :col.0
+     (i 32))
+    (fld :comment.0
+     (u 32)))1)))(.index
+ (x `t.0.IAtupleSX46ileX49dX2e0X2elinxafkvx1AiS32ZAiS32. 56)
+ (x Parent.0. 154)
+ (x seq.0.Ibgsgay. 111)
+ (x seq.0.I7lry08. 143)
+ (x seq.0.Ixdx2fh1.alg6wab0a 115)
+ (x seq.0.Ifpndlw1.linkjwbig 119)
+ (x BiTable.0.I7k2a211.linkjwbig 112)
+ (x seq.0.If70loa.nif0bno621 268)
+ (x BiTable.0.Ieutpr21.nif0bno621 112)
+ (x seq.0.Itvft0a.nif0bno621 269)
+ (x BiTable.0.Idqz8a9.nif0bno621 112)
+ (x `t.0.IArefSX50oolX2eX4fbjX2e0X2enif0bno621.linkjwbig 268)
+ (x `t.0.IAarrayAtupleSX46ileX49dX2e0X2elinxafkvx1AiS32ZAiS32ZZS1. 1057)
+ (x `t.0.IArefSX54agX50oolX2eX4fbjX2e0X2enif0bno621.nif0bno621 182)
+ (x `t.0.IAarraySX4eifX4cineX49nfoX2e0X2enif0bno621S1. 475))

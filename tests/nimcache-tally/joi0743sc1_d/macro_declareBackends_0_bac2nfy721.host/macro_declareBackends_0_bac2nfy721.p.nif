@@ -1,0 +1,414 @@
+(stmts@2,J,../src/narry/compat/backends.nim
+ (import
+  (infix / std
+   (bracket syncio macros)))
+ (proc declareBackendsImpl . . .
+  (params@M)NimNode . .
+  (stmts@2,1
+   (const@C,2 extra~6 .
+    (pragmas
+     (strdefine@2 "narryBackends"@B))string@D ""@X)
+   (stmts@,1,../src/narry/compat/backendsbody.nim
+    (proc@,A capital@5 . . .
+     (params@C
+      (param@1 s . . string@3 .))string@D .@D .
+     (stmts@2,1
+      (result result . . string .)
+      (const@6,1 lower . . string "abcdefghijklmnopqrstuvwxyz"@8)
+      (const@6,2 upper . . string "ABCDEFGHIJKLMNOPQRSTUVWXYZ"@8)
+      (asgn@7,3 result~7 ""@2)
+      (var@4,4 i . .
+       (i 64)0@4)
+      (while@,5
+       (lt@8
+        (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)i~2
+        (call@3 len@1 s~1))
+       (stmts@2,1
+        (var@4 c . .
+         (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+         (call@4 \5B\5D s i@2))
+        (if@,1
+         (elif@3
+          (eq@2
+           (i@H,12,/root/.local/nimony/lib/std/system/comparisons.nim 64)i~2 0@3)
+          (stmts~1,1
+           (var@4 k . .
+            (i 64)0@4)
+           (while@,1
+            (lt@8
+             (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)k~2 26@2)
+            (stmts@2,1
+             (if
+              (elif@3
+               (eq@9
+                (c@H,C,/root/.local/nimony/lib/std/system/comparisons.nim 8)
+                (call~9 \5B\5D lower k@6)c@3)
+               (stmts@F
+                (asgn@2 c~2
+                 (call@2 \5B\5D upper k@6)))))
+             (asgn@2,1 k~2
+              (add@4
+               (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)k~2 1@2)))))))
+        (cmd@6,6 add@1 result~6 c@5)
+        (asgn@2,7 i~2
+         (add@4
+          (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)i~2 1@2))))
+      (ret@A,D result)))
+    (proc@,Q count@5 . . .
+     (params@A
+      (param@1 list . . string@6 .))
+     (i@G 64).@G .
+     (stmts@2,1
+      (result result . .
+       (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64).@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim)
+      (asgn@7,1 result~7 1@2)
+      (var@4,2 i . .
+       (i 64)0@4)
+      (while@,3
+       (lt@8
+        (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)i~2
+        (call@6 len@1 list~4))
+       (stmts@2,1
+        (if
+         (elif@3
+          (eq@8
+           (c@H,C,/root/.local/nimony/lib/std/system/comparisons.nim 8)
+           (call~8 \5B\5D list i@5)','@3)
+          (stmts@G
+           (asgn@7 result~7
+            (add@9
+             (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)result~7 1@2)))))
+        (asgn@2,1 i~2
+         (add@4
+          (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)i~2 1@2))))
+      (ret@A,5 result)))
+    (proc@,Y nth@5 . . .
+     (params@8
+      (param@1 list . . string@6 .)
+      (param@F n . .
+       (i@3 64).))string@O .@O .
+     (stmts@2,1
+      (result result . . string .)
+      (asgn@7,1 result~7 ""@2)
+      (var@4,2 at . .
+       (i 64)0@5)
+      (var@4,3 i . .
+       (i 64)0@4)
+      (while@,4
+       (lt@8
+        (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)i~2
+        (call@6 len@1 list~4))
+       (stmts@2,1
+        (if
+         (elif@3
+          (eq@8
+           (c@H,C,/root/.local/nimony/lib/std/system/comparisons.nim 8)
+           (call~8 \5B\5D list i@5)','@3)
+          (stmts@G
+           (asgn@3 at~3
+            (add@5
+             (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)at~3 1@2))))
+         (elif@5,1
+          (and@8
+           (eq~5
+            (i@H,12,/root/.local/nimony/lib/std/system/comparisons.nim 64)at~3 n@3)
+           (expr@2,1g,/root/.local/nimony/lib/std/system/comparisons.nim
+            (not@,1
+             (eq@7
+              (c@8,~1V 8)
+              (call@L,g,../src/narry/compat/backendsbody.nim \5B\5D list i@5)' '@W,g,../src/narry/compat/backendsbody.nim))))
+          (stmts@S
+           (cmd@6 add@1 result~6
+            (call@5 \5B\5D list i@5)))))
+        (asgn@2,2 i~2
+         (add@4
+          (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)i~2 1@2))))
+      (ret@A,7 result)))
+    (proc@,i filled@5 . . .
+     (params@B
+      (param@1 pattern . . string@F .)
+      (param@A name . . string@6 .)
+      (param@O indent . .
+       (i@8 64).))string@c .@c .
+     (stmts@2,1
+      (result result . . string .)
+      (asgn@7,2 result~7 ""@2)
+      (var@4,3 k . .
+       (i 64)0@4)
+      (while@,4
+       (lt@8
+        (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)k~2 indent@2)
+       (stmts@2,1
+        (cmd@6 add@1 result~6 ' '@5)
+        (asgn@2,1 k~2
+         (add@4
+          (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)k~2 1@2))))
+      (var@4,7 i . .
+       (i 64)0@4)
+      (while@,8
+       (lt@8
+        (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)i~2
+        (call@9 len@1 pattern~7))
+       (stmts@2,1
+        (let@4 c . .
+         (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+         (call@4 \5B\5D pattern i@8))
+        (if@,1
+         (elif@3
+          (and@9
+           (eq~7
+            (c@H,C,/root/.local/nimony/lib/std/system/comparisons.nim 8)c~2 '$'@3)
+           (lt@A
+            (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)
+            (add~4
+             (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)i~2 1@2)
+            (call@9 len@1 pattern~7)))
+          (stmts~1,1
+           (let@4 d . .
+            (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+            (call@4 \5B\5D pattern
+             (add@A
+              (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)i~2 1@2)))
+           (if@,1
+            (elif@3
+             (eq@2
+              (c@H,C,/root/.local/nimony/lib/std/system/comparisons.nim 8)d~2 'f'@3)
+             (stmts@A
+              (cmd@6 add@1 result~6 name@5)))
+            (elif@5,1
+             (eq@2
+              (c@H,C,/root/.local/nimony/lib/std/system/comparisons.nim 8)d~2 'T'@3)
+             (stmts@A
+              (cmd@6 add@1 result~6
+               (infix@J &
+                (call~7 capital~7 name@1)"Array"@2))))
+            (elif@5,2
+             (eq@2
+              (c@H,C,/root/.local/nimony/lib/std/system/comparisons.nim 8)d~2 'K'@3)
+             (stmts@A
+              (cmd@6 add@1 result~6
+               (infix@A & "bk"~5
+                (call@9 capital~7 name@1))))))
+           (asgn@2,4 i~2
+            (add@4
+             (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)i~2 1@2))))
+         (elif@5,6
+          (eq@2
+           (c@H,C,/root/.local/nimony/lib/std/system/comparisons.nim 8)c~2 '\0A'@3)
+          (stmts~3,1
+           (cmd@6 add@1 result~6 c@5)
+           (asgn@2,1 k~2 0@2)
+           (while@,2
+            (lt@8
+             (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)k~2 indent@2)
+            (stmts@2,1
+             (cmd@6 add@1 result~6 ' '@5)
+             (asgn@2,1 k~2
+              (add@4
+               (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)k~2 1@2))))))
+         (else@,C
+          (stmts@2,1
+           (cmd@6 add@1 result~6 c@5))))
+        (asgn@2,F i~2
+         (add@4
+          (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)i~2 1@2))))
+      (cmd@6,P add@1 result~6 '\0A'@5)
+      (ret@B,P result)))
+    (proc@,1A request@5 . . .
+     (params@C
+      (param@1 code . .
+       (mut@6 string@4).)
+      (param@J list . . string@j .)
+      (param@P header . . string@d .)
+      (param@X chosenBy . . string@V .)
+      (param@h capability . . string@L .)
+      (param@t yes . . string@9 .)
+      (param@y no . . string@4 .)). . .
+     (stmts@2,1
+      (var@4,2 starred . . string ""@A)
+      (var@4,3 at . .
+       (i 64)0@5)
+      (var@4,4 done . .
+       (bool@C,h,/root/.local/nimony/lib/std/system/basic_types.nim)
+       (false@7))
+      (while@,5
+       (lt@9
+        (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)at~3
+        (call@8 len@1 header~6))
+       (stmts@2,1
+        (if
+         (elif@3
+          (and@I
+           (eq~7
+            (c@H,C,/root/.local/nimony/lib/std/system/comparisons.nim 8)
+            (call~B \5B\5D header at@7)'\28'@3)
+           (not@4 done@4))
+          (stmts~1,1
+           (cmd@7 add@1 starred~7 '*'@5)
+           (asgn@5,1 done~5
+            (true@2)))))
+        (cmd@7,3 add@1 starred~7
+         (call@5 \5B\5D header at@7))
+        (asgn@3,4 at~3
+         (add@5
+          (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)at~3 1@2))))
+      (cmd@4,B add@1 code~4
+       (infix@o &
+        (infix~B &
+         (infix~G &
+          (infix~A & "proc "~8 starred@2)" =\0A  case "@2)chosenBy@2)"\0A"@2))
+      (var@4,C i . .
+       (i 64)0@4)
+      (while@,D
+       (lt@8
+        (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)i~2
+        (call@7 count~5 list@1))
+       (stmts@2,1
+        (let@4 name . . string
+         (call@A nth~3 list@1 i@7))
+        (cmd@4,1 add@1 code~4
+         (call@B filled~6 "of $K\3A"@1 name@B 2@H))
+        (if@,2
+         (elif@3
+          (eq@F
+           (i@H,12,/root/.local/nimony/lib/std/system/comparisons.nim 64)
+           (call~5 len@1 capability~A)0@3)
+          (stmts~1,1
+           (cmd@4 add@1 code~4
+            (call@B filled~6 yes@1 name@6 4@C))))
+         (else@,2
+          (stmts@2,1
+           (cmd@4 add@1 code~4
+            (call@B filled~6
+             (infix@M &
+              (infix~D & "when "~8 capability@2)" in $fCapabilities\3A"@2)name@l 4@r))
+           (cmd@4,1 add@1 code~4
+            (call@B filled~6 yes@1 name@6 6@C))
+           (cmd@4,2 add@1 code~4 "    else\3A\0A"@5)
+           (cmd@4,3 add@1 code~4
+            (call@B filled~6 no@1 name@5 6@B)))))
+        (asgn@2,9 i~2
+         (add@4
+          (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)i~2 1@2))))))
+    (var@4,1a list . . string "cpu,tape"@7)
+    (if@,1b
+     (elif@3
+      (expr@2,1o,/root/.local/nimony/lib/std/system/comparisons.nim
+       (lt@2,1
+        (i@C,~d 64)0@F,1c,../src/narry/compat/backendsbody.nim
+        (call@8,1c,../src/narry/compat/backendsbody.nim len@1 extra~5)))
+      (stmts@F
+       (asgn@5 list~5
+        (infix@D &
+         (infix~6 & list~5 ","@2)extra@2)))))
+    (let@4,1c total . .
+     (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+     (call@D count~5 list@1))
+    (var@4,1d code . . string ""@7)
+    (var@4,1e i . .
+     (i 64)0@4)
+    (cmd@4,1h add@1 code~4 "type\0A  Backend* = enum\0A    "@5)
+    (while@,1i
+     (lt@8
+      (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)i~2 total@2)
+     (stmts@2,1
+      (if
+       (elif@3
+        (expr@2,1o,/root/.local/nimony/lib/std/system/comparisons.nim
+         (lt@2,1
+          (i@C,~d 64)0@9,1k,../src/narry/compat/backendsbody.nim i@5,1k,../src/narry/compat/backendsbody.nim))
+        (stmts@7
+         (cmd@4 add@1 code~4 ", "@5))))
+      (cmd@4,1 add@1 code~4
+       (infix@A & "bk"~5
+        (call@9 capital~7
+         (call@4 nth~3 list@1 i@7))))
+      (asgn@2,2 i~2
+       (add@4
+        (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)i~2 1@2))))
+    (cmd@4,1m add@1 code~4 "\0A  Array* = ref object\0A    case bk\3A Backend\0A"@5)
+    (asgn@2,1n i~2 0@2)
+    (while@,1o
+     (lt@8
+      (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)i~2 total@2)
+     (stmts@2,1
+      (cmd@4 add@1 code~4
+       (call@B filled~6 "of $K\3A $f\3A $T"@1
+        (call@L nth~3 list@1 i@7)4@W))
+      (asgn@2,1 i~2
+       (add@4
+        (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)i~2 1@2))))
+    (call@7,1s request~7 code@1 list@7 "nameAt\28b\3A Backend\29\3A string"@D "b"@h ""@m "result = \22$f\22"@q ""@19)
+    (call@7,1t request~7 code@1 list@7 "dtypesAt\28b\3A Backend\29\3A set\5BDType\5D"@D "b"@n ""@s "when declared\28$fDTypes\29\3A result = $fDTypes\0Aelse\3A result = \7BdtBool .. dtComplex128\7D"~5,1 ""@1K,1)
+    (call@7,1v request~7 code@1 list@7 "hasAt\28b\3A Backend; c\3A Capability\29\3A bool"@D "b"@t ""@y "result = c in $fCapabilities"@12 ""@1Y)
+    (cmd@4,1w add@1 code~4 "proc backendAt*\28a\3A Array\29\3A Backend =\0A  result = a.bk\0A"@5)
+    (cmd@4,1x add@1 code~4
+     (infix@y & "proc lacks\28b\3A Backend; what\3A string\29 \7B.canFail.\7D =\0A"~t "  fail\28\22the backend \22 & nameAt\28b\29 & \22 has no \22 & what\29\0A"~t,1))
+    (asgn@2,21 i~2 0@2)
+    (while@,22
+     (lt@8
+      (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)i~2 total@2)
+     (stmts@2,1
+      (cmd@4 add@1 code~4
+       (call@B filled~6
+        (infix@1G,1 &
+         (infix~I,~1 & "proc own*\28a\3A Array; T\3A typedesc\5B$T\5D\29\3A $T \7B.canFail.\7D =\0A"~x "  if a.bk != $K\3A fail\28\22an array on the backend \22 & nameAt\28a.bk\29 & \22 is not on $f\22\29\0A"~1B,1)"  result = a.$f"~1T,1)
+        (call@9,2 nth~3 list@1 i@7)0@K,2))
+      (cmd@4,3 add@1 code~4
+       (call@B filled~6 "proc asarray*\28own\3A $T\29\3A Array =\0A  result = Array\28bk\3A $K, $f\3A own\29"@1
+        (call@1C nth~3 list@1 i@7)0@1N))
+      (asgn@2,4 i~2
+       (add@4
+        (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)i~2 1@2))))
+    (call@7,2B request~7 code@1 list@7 "dtypeAt\28a\3A Array\29\3A DType"@D "a.bk"@f ""@n "result = dtypeOn\28a.$f\29"@r ""@1H)
+    (call@7,2C request~7 code@1 list@7 "shapeAt\28a\3A Array\29\3A seq\5Bint\5D"@D "a.bk"@i ""@q "hand\28result, shapeOn\28a.$f\29\29"@u ""@1P)
+    (call@7,2D request~7 code@1 list@7 "loadAt\28v\3A Values; b\3A Backend\29\3A Array \7B.canFail.\7D"@D "b"@13 ""@18 "result = Array\28bk\3A $K, $f\3A empty$T\28\29\29\0AloadOn\28result.$f, v\29"~5,1 ""@w,1)
+    (call@7,2F request~7 code@1 list@7 "valuesAt\28a\3A Array\29\3A Values \7B.canFail.\7D"@D "a.bk"@t ""@11 "hand\28result, valuesOn\28a.$f\29\29"@15 ""@1b)
+    (call@7,2G request~7 code@1 list@7 "copyAt\28a\3A Array\29\3A Array \7B.canFail.\7D"@D "a.bk"@q ""@y "let made = copyOn\28a.$f\29\0Aresult = Array\28bk\3A $K, $f\3A made\29"~5,1 ""@u,1)
+    (call@7,2J request~7 code@1 list@7 "toCpuAt\28a\3A Array\29\3A Array \7B.canFail.\7D"@D "a.bk"@r ""@z "when declared\28$fFromCpu\29\3A\0A  let made = $fToCpu\28a.$f\29\0A  result = Array\28bk\3A bkCpu, cpu\3A made\29\0Aelse\3A result = loadAt\28valuesAt\28a\29, bkCpu\29"~5,1 ""@2B,1)
+    (call@7,2L request~7 code@1 list@7 "fromCpuAt\28a\3A Array; b\3A Backend\29\3A Array \7B.canFail.\7D"@D "b"@15 ""@1A "when declared\28$fFromCpu\29\3A\0A  let made = $fFromCpu\28a.cpu\29\0A  result = Array\28bk\3A $K, $f\3A made\29\0Aelse\3A result = loadAt\28valuesAt\28a\29, $K\29"~5,1 ""@27,1)
+    (call@7,2N request~7 code@1 list@7 "filledAt\28dtype\3A DType; shape\3A seq\5Bint\5D; s\3A Scalar; b\3A Backend\29\3A Array \7B.canFail.\7D"@D "b"@1a ""@1f "result = Array\28bk\3A $K, $f\3A empty$T\28\29\29\0AfillOn\28result.$f, dtype, shape, s\29"~5,1 ""@1A,1)
+    (call@7,2R request~7 code@1 list@7 "unaryAt\28op\3A UnaryOp; a\3A Array\29\3A Array \7B.canFail.\7D"@D "a.bk"@14 "capElementwise"@1C "let made = unaryOn\28op, a.$f\29\0Aresult = Array\28bk\3A $K, $f\3A made\29"~5,1 "result = a\0Alacks\28$K, \22elementwise operations\22\29"~5,2)
+    (call@7,2U request~7 code@1 list@7 "binaryAt\28op\3A BinaryOp; a, b\3A Array\29\3A Array \7B.canFail.\7D"@D "a.bk"@19 "capElementwise"@1H "let made = binaryOn\28op, a.$f, b.$f\29\0Aresult = Array\28bk\3A $K, $f\3A made\29"~5,1 "result = a\0Alacks\28$K, \22elementwise operations\22\29"~5,2)
+    (call@7,2X request~7 code@1 list@7 "astypeAt\28a\3A Array; to\3A DType; copy\3A bool\29\3A Array \7B.canFail.\7D"@D "a.bk"@1F "capElementwise"@1N "let made = astypeOn\28a.$f, to, copy\29\0Aresult = Array\28bk\3A $K, $f\3A made\29"~5,1 "result = a\0Alacks\28$K, \22elementwise operations\22\29"~5,2)
+    (call@7,2a request~7 code@1 list@7 "selectAt\28c, a, b\3A Array\29\3A Array \7B.canFail.\7D"@D "a.bk"@y "capElementwise"@16 "let made = selectOn\28c.$f, a.$f, b.$f\29\0Aresult = Array\28bk\3A $K, $f\3A made\29"~5,1 "result = a\0Alacks\28$K, \22elementwise operations\22\29"~5,2)
+    (call@7,2f request~7 code@1 list@7 "itemAt\28a\3A Array; index\3A openArray\5Bint\5D\29\3A Scalar \7B.canFail.\7D"@D "a.bk"@1E "capIndexed"@1M "hand\28result, itemOn\28a.$f, index\29\29"~5,1 "result = scalar\28false\29\0Alacks\28$K, \22indexing\3A read its values first\22\29"~5,2)
+    (call@7,2i request~7 code@1 list@7 "setItemAt\28a\3A Array; index\3A openArray\5Bint\5D; s\3A Scalar\29 \7B.canFail.\7D"@D "a.bk"@1K "capIndexed"@1S "setItemOn\28a.$f, index, s\29"~5,1 "lacks\28$K, \22indexing\3A its arrays are not written to\22\29"~5,2)
+    (call@7,2l request~7 code@1 list@7 "writeAt\28a, b\3A Array\29 \7B.canFail.\7D"@D "a.bk"@n "capIndexed"@v "writeOn\28a.$f, b.$f\29"~5,1 "lacks\28$K, \22indexing\3A its arrays are not written to\22\29"~5,2)
+    (call@7,2o request~7 code@1 list@7 "scatterAt\28a, places\3A Array; axis, axes\3A int; b\3A Array\29 \7B.canFail.\7D"@D "a.bk"@1L "capIndexed"@1T "scatterOn\28a.$f, places.$f, axis, axes, b.$f\29"~5,1 "lacks\28$K, \22indexing\3A its arrays are not written to\22\29"~5,2)
+    (call@7,2r request~7 code@1 list@7 "writeableAt\28a\3A Array\29\3A bool"@D "a.bk"@i "capIndexed"@q "result = writeableOn\28a.$f\29"~5,1 "result = false"@P,1)
+    (call@7,2t request~7 code@1 list@7 "lockAt\28a\3A Array\29"@D "a.bk"@X ""@f "when capIndexed in $fCapabilities\3A lockOn\28a.$f\29\0Aelif capMasked in $fCapabilities\3A lockMaskedOn\28a.$f\29\0Aelse\3A discard"~5,1 ""@1r,1)
+    (call@7,2x request~7 code@1 list@7 "stridesAt\28a\3A Array\29\3A seq\5Bint\5D \7B.canFail.\7D"@D "a.bk"@w "capViews"@14 "result = stridesOn\28a.$f\29"~5,1 "result = \40\5B\5D\0Alacks\28$K, \22strides\22\29"@N,1)
+    (call@7,2z request~7 code@1 list@7 "offsetAt\28a\3A Array\29\3A int \7B.canFail.\7D"@D "a.bk"@q "capViews"@y "result = offsetOn\28a.$f\29"~5,1 "result = 0\0Alacks\28$K, \22strides\22\29"@M,1)
+    (call@7,31 request~7 code@1 list@7 "sharesMemoryAt\28a, b\3A Array\29\3A bool"@D "a.bk"@o "capViews"@w "result = sharesMemoryOn\28a.$f, b.$f\29"~5,1 "result = false"@Y,1)
+    (call@7,33 request~7 code@1 list@7 "memoryAt\28a\3A Array\29\3A Values \7B.canFail.\7D"@D "a.bk"@t "capViews"@11 "result = memoryOn\28a.$f\29"~5,1 "result = emptyValues\28dtypeOn\28a.$f\29, \40\5B0\5D\29\0Alacks\28$K, \22strides\22\29"~5,2)
+    (call@7,38 request~7 code@1 list@7 "reshapeAt\28a\3A Array; shape\3A seq\5Bint\5D; mode\3A CopyMode\29\3A Array \7B.canFail.\7D"@D "a.bk"@1Q "capShaped"@1Y "let made = reshapeOn\28a.$f, shape, mode\29\0Aresult = Array\28bk\3A $K, $f\3A made\29"~5,1 "result = a\0Alacks\28$K, \22other shapes\3A read its values first\22\29"~5,2)
+    (call@7,3B request~7 code@1 list@7 "permuteAt\28a\3A Array; axes\3A seq\5Bint\5D\29\3A Array \7B.canFail.\7D"@D "a.bk"@19 "capShaped"@1H "let made = permuteOn\28a.$f, axes\29\0Aresult = Array\28bk\3A $K, $f\3A made\29"~5,1 "result = a\0Alacks\28$K, \22other shapes\3A read its values first\22\29"~5,2)
+    (call@7,3E request~7 code@1 list@7 "sliceAt\28a\3A Array; axis, start, stop, step\3A int\29\3A Array \7B.canFail.\7D"@D "a.bk"@1L "capShaped"@1T "let made = sliceOn\28a.$f, axis, start, stop, step\29\0Aresult = Array\28bk\3A $K, $f\3A made\29"~5,1 "result = a\0Alacks\28$K, \22other shapes\3A read its values first\22\29"~5,2)
+    (call@7,3H request~7 code@1 list@7 "pickAt\28a\3A Array; axis, at\3A int\29\3A Array \7B.canFail.\7D"@D "a.bk"@15 "capShaped"@1D "let made = pickOn\28a.$f, axis, at\29\0Aresult = Array\28bk\3A $K, $f\3A made\29"~5,1 "result = a\0Alacks\28$K, \22other shapes\3A read its values first\22\29"~5,2)
+    (call@7,3K request~7 code@1 list@7 "broadcastToAt\28a\3A Array; shape\3A seq\5Bint\5D\29\3A Array \7B.canFail.\7D"@D "a.bk"@1E "capShaped"@1M "let made = broadcastToOn\28a.$f, shape\29\0Aresult = Array\28bk\3A $K, $f\3A made\29"~5,1 "result = a\0Alacks\28$K, \22other shapes\3A read its values first\22\29"~5,2)
+    (call@7,3N request~7 code@1 list@7 "diagonalAt\28a\3A Array; offset\3A int\29\3A Array \7B.canFail.\7D"@D "a.bk"@17 "capShaped"@1F "let made = diagonalOn\28a.$f, offset\29\0Aresult = Array\28bk\3A $K, $f\3A made\29"~5,1 "result = a\0Alacks\28$K, \22other shapes\3A read its values first\22\29"~5,2)
+    (call@7,3S request~7 code@1 list@7 "reduceAt\28op\3A ReduceOp; a\3A Array; axes\3A seq\5Bint\5D; keepdims\3A bool\29\3A Array \7B.canFail.\7D"@D "a.bk"@1c "capReduced"@1k "let made = reduceOn\28op, a.$f, axes, keepdims\29\0Aresult = Array\28bk\3A $K, $f\3A made\29"~5,1 "result = a\0Alacks\28$K, \22reductions\22\29"~5,2)
+    (call@7,3V request~7 code@1 list@7 "scanAt\28op\3A ReduceOp; a\3A Array; axis\3A int\29\3A Array \7B.canFail.\7D"@D "a.bk"@1F "capReduced"@1N "let made = scanOn\28op, a.$f, axis\29\0Aresult = Array\28bk\3A $K, $f\3A made\29"~5,1 "result = a\0Alacks\28$K, \22reductions\22\29"~5,2)
+    (call@7,3a request~7 code@1 list@7 "joinAt\28parts\3A openArray\5BArray\5D; axis\3A int\29\3A Array \7B.canFail.\7D"@D "parts\5B0\5D.bk"@1G "capArranged"@1V "var own\3A seq\5B$T\5D = \40\5B\5D\0Afor p in parts\3A own.add p.$f\0Alet made = join\28own, axis\29\0Aresult = Array\28bk\3A $K, $f\3A made\29"~5,1 "result = parts\5B0\5D\0Alacks\28$K, \22joining, taking or sorting\22\29"~5,2)
+    (call@7,3d request~7 code@1 list@7 "takeAt\28a, indices\3A Array; axis\3A int\29\3A Array \7B.canFail.\7D"@D "a.bk"@1A "capArranged"@1I "let made = takeOn\28a.$f, indices.$f, axis\29\0Aresult = Array\28bk\3A $K, $f\3A made\29"~5,1 "result = a\0Alacks\28$K, \22joining, taking or sorting\22\29"~5,2)
+    (call@7,3g request~7 code@1 list@7 "sortAt\28a\3A Array; axis\3A int; descending\3A bool\29\3A Array \7B.canFail.\7D"@D "a.bk"@1J "capArranged"@1R "let made = sortOn\28a.$f, axis, descending\29\0Aresult = Array\28bk\3A $K, $f\3A made\29"~5,1 "result = a\0Alacks\28$K, \22joining, taking or sorting\22\29"~5,2)
+    (call@7,3j request~7 code@1 list@7 "argsortAt\28a\3A Array; axis\3A int; descending\3A bool\29\3A Array \7B.canFail.\7D"@D "a.bk"@1M "capArranged"@1U "let made = argsortOn\28a.$f, axis, descending\29\0Aresult = Array\28bk\3A $K, $f\3A made\29"~5,1 "result = a\0Alacks\28$K, \22joining, taking or sorting\22\29"~5,2)
+    (call@7,3m request~7 code@1 list@7 "searchAt\28a, probes\3A Array; right\3A bool\29\3A Array \7B.canFail.\7D"@D "a.bk"@1D "capArranged"@1L "let made = searchOn\28a.$f, probes.$f, right\29\0Aresult = Array\28bk\3A $K, $f\3A made\29"~5,1 "result = a\0Alacks\28$K, \22joining, taking or sorting\22\29"~5,2)
+    (call@7,3r request~7 code@1 list@7 "matrixProductAt\28a, b\3A Array\29\3A Array \7B.canFail.\7D"@D "a.bk"@12 "capMultiplied"@1A "let made = matrixProductOn\28a.$f, b.$f\29\0Aresult = Array\28bk\3A $K, $f\3A made\29"~5,1 "result = a\0Alacks\28$K, \22matrix product\22\29"~5,2)
+    (call@7,3w request~7 code@1 list@7 "writeWhereAt\28a, mask, b\3A Array\29 \7B.canFail.\7D"@D "a.bk"@y "capMasked"@16 "writeWhereOn\28a.$f, mask.$f, b.$f\29"~5,1 "lacks\28$K, \22writing through a mask\22\29"~5,2)
+    (call@7,41 request~7 code@1 list@7 "binaryOverAt\28op\3A BinaryOp; a, b\3A Array; first, second\3A bool\29\3A Array \7B.canFail.\7D"@D "a.bk"@1Y "capReused"@1g
+     (infix@1h,1 & "var place = onNew\0Alet own = binaryOverOn\28op, a.$f, b.$f, first and alone\28a\29, second and alone\28b\29, place\29\0A"~1m "case place\0Aof onNew\3A result = Array\28bk\3A $K, $f\3A own\29\0Aof onFirst\3A result = a\0Aof onSecond\3A result = b"~1m,1)"result = binaryAt\28op, a, b\29"~5,3)
+    (call@7,45 request~7 code@1 list@7 "updateAt\28op\3A BinaryOp; a, b\3A Array\29\3A bool \7B.canFail.\7D"@D "a.bk"@18 "capReused"@1G "result = updateOn\28op, a.$f, b.$f\29"~5,1 "result = false"@W,1)
+    (asgn@7,48 result~7
+     (call@B parseStmt~9 code@1)))
+   (ret@J,49,../src/narry/compat/backendsbody.nim result)))
+ (proc main . . .
+  (params). . .
+  (stmts
+   (discard
+    (call loadInput))
+   (let output . . .
+    (call declareBackendsImpl))
+   (call saveOutput output)))
+ (call main))

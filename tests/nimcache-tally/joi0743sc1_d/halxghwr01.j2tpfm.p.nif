@@ -1,0 +1,417 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,outside/half.nim
+ (comment)
+ (import@,8
+  (infix@C / narry~5
+   (bracket@1 dtypes@1 values@9 scalars@H ops@Q shapes@V concepts@d)))
+ (import@,9
+  (infix@J /
+   (infix~7 / narry~5 compat@1)failing@1))
+ (import@,A
+  (infix@J /
+   (infix~7 / narry~5 compat@1)cpubackend@1))
+ (include@,B
+  (infix@K /
+   (infix~7 / narry~5 compat@1)canfail@1))
+ (type@G,D HalfArray~B x . .
+  (object@2 .
+   (fld~G,2 inner . . CpuArray@7 .)))
+ (const@G,H halfDTypes~A x . .
+  (curly@4 dtBool@1 dtInt32@9 dtUint32@I dtFloat32@S))
+ (const@M,K halfCapabilities~G x . .
+  (curly@4 capElementwise@1 capIndexed@H capViews@T capShaped@d capReduced@2,1 capArranged@E,1 capMultiplied@R,1 capMasked@g,1))
+ (proc@,O emptyHalfArray@5 x . .
+  (params@K)HalfArray@4 . .
+  (stmts@2,1
+   (comment)
+   (asgn@7,1 result~7
+    (oconstr@B HalfArray~9
+     (kv@6 inner~5
+      (call@F emptyCpuArray~D))))))
+ (proc@,S kept@5 . . .
+  (params@9
+   (param@1 inner . . CpuArray@7 .))HalfArray@J
+  (pragmas@c canFail@2).
+  (stmts@2,1
+   (comment)
+   (case@,1
+    (call@A dtype~5 inner@1)
+    (of@,1
+     (ranges dtInt64@3)
+     (stmts@C
+      (asgn@7 result~7
+       (oconstr@B HalfArray~9
+        (kv@6 inner~5
+         (call@8 astype~6 inner@1 dtInt32@8
+          (vv@M copy~5 false@2)))))))
+    (of@,2
+     (ranges dtUint64@3)
+     (stmts@D
+      (asgn@7 result~7
+       (oconstr@B HalfArray~9
+        (kv@6 inner~5
+         (call@8 astype~6 inner@1 dtUint32@8
+          (vv@N copy~5 false@2)))))))
+    (else@,3
+     (stmts@6
+      (asgn@7 result~7
+       (oconstr@B HalfArray~9
+        (kv@6 inner~5 inner@2))))))
+   (if@,5
+    (elif@3
+     (infix@K notin
+      (call~F dtype~5
+       (dot@7 result~6 inner@1))halfDTypes@6)
+     (stmts@c
+      (call@4 fail~4
+       (infix@W & "the backend half was handed "~V
+        (call@6 name~4
+         (call@6 dtype~5
+          (dot@7 result~6 inner@1))))))))))
+ (proc@,b dtype@5 x . .
+  (params@B
+   (param@1 a . . HalfArray@3 .))DType@G . .
+  (stmts@Z
+   (call@5 dtype~5
+    (dot@2 a~1 inner@1))))
+ (proc@,c shape@5 x . .
+  (params@B
+   (param@1 a . . HalfArray@3 .))
+  (at@J seq~3 int@1). .
+  (stmts@c
+   (call@5 shape~5
+    (dot@2 a~1 inner@1))))
+ (proc@,d load@5 x . .
+  (params@A
+   (param@1 a . .
+    (mut@3 HalfArray@4).)
+   (param@J v . . Values@3 .)).
+  (pragmas@e canFail@2).
+  (stmts@2,1
+   (call@4 load~4
+    (dot@2 a~1 inner@1)v@A)))
+ (proc@,f values@5 x . .
+  (params@C
+   (param@1 a . . HalfArray@3 .))Values@G
+  (pragmas@Z canFail@2).
+  (stmts@n
+   (call@6 values~6
+    (dot@2 a~1 inner@1))))
+ (proc@,g copy@5 x . .
+  (params@A
+   (param@1 a . . HalfArray@3 .))HalfArray@G
+  (pragmas@a canFail@2).
+  (stmts@o
+   (call@4 kept~4
+    (call@5 copy~4
+     (dot@2 a~1 inner@1)))))
+ (proc@,h fill@5 x . .
+  (params@A
+   (param@1 a . .
+    (mut@3 HalfArray@4).)
+   (param@J dtype . . DType@7 .)
+   (param@X shape . .
+    (at@A seq~3 int@1).)
+   (param@o s . . Scalar@3 .)).
+  (pragmas@19 canFail@2).
+  (stmts@2,1
+   (call@4 fill~4
+    (dot@2 a~1 inner@1)dtype@A shape@H s@O)))
+ (proc@,l unary@5 x . .
+  (params@B
+   (param@1 op . . UnaryOp@4 .)
+   (param@E a . . HalfArray@3 .))HalfArray@T
+  (pragmas@o canFail@2).
+  (stmts@12
+   (call@4 kept~4
+    (call@6 unary~5 op@1
+     (dot@6 a~1 inner@1)))))
+ (proc@,m binary@5 x . .
+  (params@C
+   (param@1 op . . BinaryOp@4 .)
+   (param@F a . . HalfArray@6 .)
+   (param@I b . . HalfArray@3 .))HalfArray@X
+  (pragmas@t canFail@2).
+  (stmts@2,1
+   (call@4 kept~4
+    (call@7 binary~6 op@1
+     (dot@6 a~1 inner@1)
+     (dot@F b~1 inner@1)))))
+ (proc@,o astype@5 x . .
+  (params@C
+   (param@1 a . . HalfArray@3 .)
+   (param@F to . . DType@4 .)
+   (param@Q copy . . bool@6 .))HalfArray@d
+  (pragmas@z canFail@2).
+  (stmts@2,1
+   (call@4 kept~4
+    (call@7 astype~6
+     (dot@2 a~1 inner@1)to@A copy@E))))
+ (proc@,q select@5 x . .
+  (params@C
+   (param@1 c . . HalfArray@9 .)
+   (param@4 a . . HalfArray@6 .)
+   (param@7 b . . HalfArray@3 .))HalfArray@M
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (call@4 kept~4
+    (call@7 select~6
+     (dot@2 c~1 inner@1)
+     (dot@B a~1 inner@1)
+     (dot@K b~1 inner@1)))))
+ (proc@,u item@5 x . .
+  (params@A
+   (param@1 a . . HalfArray@3 .)
+   (param@F index . .
+    (at@G openArray~9 int@1).))Scalar@d
+  (pragmas@u canFail@2).
+  (stmts@18
+   (call@4 item~4
+    (dot@2 a~1 inner@1)index@A)))
+ (proc@,v setItem@5 x . .
+  (params@D
+   (param@1 a . .
+    (mut@3 HalfArray@4).)
+   (param@J index . .
+    (at@G openArray~9 int@1).)
+   (param@g s . . Scalar@3 .)).
+  (pragmas@14 canFail@2).
+  (stmts@2,1
+   (call@7 setItem~7
+    (dot@2 a~1 inner@1)index@A s@H)))
+ (proc@,x write@5 x . .
+  (params@B
+   (param@1 a . .
+    (mut@3 HalfArray@4).)
+   (param@J b . . HalfArray@3 .)).
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (call@5 write~5
+    (dot@2 a~1 inner@1)
+    (dot@B b~1 inner@1))))
+ (proc@,z scatter@5 x . .
+  (params@D
+   (param@1 a . .
+    (mut@3 HalfArray@4).)
+   (param@J places . . HalfArray@8 .)
+   (param@c axis . . int@C .)
+   (param@i axes . . int@6 .)
+   (param@t b . . HalfArray@3 .)).
+  (pragmas@1K canFail@2).
+  (stmts@2,1
+   (call@7 scatter~7
+    (dot@2 a~1 inner@1)
+    (dot@G places~6 inner@1)axis@O axes@U
+    (dot@b b~1 inner@1))))
+ (proc@,11 writeable@5 x . .
+  (params@F
+   (param@1 a . . HalfArray@3 .))bool@G . .
+  (stmts@c
+   (call@9 writeable~9
+    (dot@2 a~1 inner@1))))
+ (proc@,12 lock@5 x . .
+  (params@A
+   (param@1 a . .
+    (mut@3 HalfArray@4).)). . .
+  (stmts@V
+   (call@4 lock~4
+    (dot@2 a~1 inner@1))))
+ (proc@,15 strides@5 x . .
+  (params@D
+   (param@1 a . . HalfArray@3 .))
+  (at@J seq~3 int@1). .
+  (stmts@e
+   (call@7 strides~7
+    (dot@2 a~1 inner@1))))
+ (proc@,16 offset@5 x . .
+  (params@C
+   (param@1 a . . HalfArray@3 .))int@G . .
+  (stmts@Y
+   (call@6 offset~6
+    (dot@2 a~1 inner@1))))
+ (proc@,17 sharesMemory@5 x . .
+  (params@I
+   (param@1 a . . HalfArray@6 .)
+   (param@4 b . . HalfArray@3 .))bool@J . .
+  (stmts@i
+   (call@C sharesMemory~C
+    (dot@2 a~1 inner@1)
+    (dot@B b~1 inner@1))))
+ (proc@,18 memory@5 x . .
+  (params@C
+   (param@1 a . . HalfArray@3 .))Values@G
+  (pragmas@Z canFail@2).
+  (stmts@n
+   (call@6 memory~6
+    (dot@2 a~1 inner@1))))
+ (proc@,1B reshape@5 x . .
+  (params@D
+   (param@1 a . . HalfArray@3 .)
+   (param@F shape . .
+    (at@A seq~3 int@1).)
+   (param@W mode . . CopyMode@6 .))HalfArray@n
+  (pragmas@1A canFail@2).
+  (stmts@2,1
+   (call@4 kept~4
+    (call@8 reshape~7
+     (dot@2 a~1 inner@1)shape@A mode@H))))
+ (proc@,1D permute@5 x . .
+  (params@D
+   (param@1 a . . HalfArray@3 .)
+   (param@F axes . .
+    (at@9 seq~3 int@1).))HalfArray@W
+  (pragmas@t canFail@2).
+  (stmts@17
+   (call@4 kept~4
+    (call@8 permute~7
+     (dot@2 a~1 inner@1)axes@A))))
+ (proc@,1E slice@5 x . .
+  (params@B
+   (param@1 a . . HalfArray@3 .)
+   (param@F axis . . int@P .)
+   (param@L start . . int@J .)
+   (param@S stop . . int@C .)
+   (param@Y step . . int@6 .))HalfArray@k
+  (pragmas@15 canFail@2).
+  (stmts@2,1
+   (call@4 kept~4
+    (call@6 slice~5
+     (dot@2 a~1 inner@1)axis@A start@G stop@N step@T))))
+ (proc@,1G pick@5 x . .
+  (params@A
+   (param@1 a . . HalfArray@3 .)
+   (param@F axis . . int@A .)
+   (param@L at . . int@4 .))HalfArray@V
+  (pragmas@p canFail@2).
+  (stmts@2,1
+   (call@4 kept~4
+    (call@5 pick~4
+     (dot@2 a~1 inner@1)axis@A at@G))))
+ (proc@,1I broadcastTo@5 x . .
+  (params@H
+   (param@1 a . . HalfArray@3 .)
+   (param@F shape . .
+    (at@A seq~3 int@1).))HalfArray@X
+  (pragmas@y canFail@2).
+  (stmts@2,1
+   (call@4 kept~4
+    (call@C broadcastTo~B
+     (dot@2 a~1 inner@1)shape@A))))
+ (proc@,1K diagonal@5 x . .
+  (params@E
+   (param@1 a . . HalfArray@3 .)
+   (param@F offset . . int@8 .))HalfArray@T
+  (pragmas@r canFail@2).
+  (stmts@15
+   (call@4 kept~4
+    (call@9 diagonal~8
+     (dot@2 a~1 inner@1)offset@A))))
+ (proc@,1N reduce@5 x . .
+  (params@C
+   (param@1 op . . ReduceOp@4 .)
+   (param@F a . . HalfArray@3 .)
+   (param@T axes . .
+    (at@9 seq~3 int@1).)
+   (param@j keepdims . . bool@A .))HalfArray@10
+  (pragmas@1M canFail@2).
+  (stmts@2,1
+   (call@4 kept~4
+    (call@7 reduce~6 op@1
+     (dot@6 a~1 inner@1)axes@E keepdims@K))))
+ (proc@,1P scan@5 x . .
+  (params@A
+   (param@1 op . . ReduceOp@4 .)
+   (param@F a . . HalfArray@3 .)
+   (param@T axis . . int@6 .))HalfArray@f
+  (pragmas@z canFail@2).
+  (stmts@1D
+   (call@4 kept~4
+    (call@5 scan~4 op@1
+     (dot@6 a~1 inner@1)axis@E))))
+ (proc@,1S join@5 x . .
+  (params@A
+   (param@1 parts . .
+    (at@A seq~3 HalfArray@1).)
+   (param@O axis . . int@6 .))HalfArray@a
+  (pragmas@u canFail@2).
+  (stmts@2,1
+   (var@4 inner . .
+    (at@A seq~3 CpuArray@1)
+    (prefix@N \40
+     (bracket@1)))
+   (for@4,1 parts@5
+    (unpackflat
+     (let p . . ..))
+    (stmts~2,1
+     (cmd@5
+      (dot inner~5 add@1)
+      (dot@6 p~1 inner@1))))
+   (asgn@7,3 result~7
+    (call@6 kept~4
+     (call@5 join~4 inner@1 axis@8)))))
+ (proc@,1X take@5 x . .
+  (params@A
+   (param@1 a . . HalfArray@C .)
+   (param@4 indices . . HalfArray@9 .)
+   (param@O axis . . int@6 .))HalfArray@a
+  (pragmas@u canFail@2).
+  (stmts@2,1
+   (call@4 kept~4
+    (call@5 take~4
+     (dot@2 a~1 inner@1)
+     (dot@H indices~7 inner@1)axis@P))))
+ (proc@,1Z sort@5 x . .
+  (params@A
+   (param@1 a . . HalfArray@3 .)
+   (param@F axis . . int@6 .)
+   (param@Q descending . . bool@C .))HalfArray@j
+  (pragmas@13 canFail@2).
+  (stmts@2,1
+   (call@4 kept~4
+    (call@5 sort~4
+     (dot@2 a~1 inner@1)axis@A descending@G))))
+ (proc@,1b argsort@5 x . .
+  (params@D
+   (param@1 a . . HalfArray@3 .)
+   (param@F axis . . int@6 .)
+   (param@Q descending . . bool@C .))HalfArray@j
+  (pragmas@16 canFail@2).
+  (stmts@2,1
+   (call@4 kept~4
+    (call@8 argsort~7
+     (dot@2 a~1 inner@1)axis@A descending@G))))
+ (proc@,1d search@5 x . .
+  (params@C
+   (param@1 a . . HalfArray@B .)
+   (param@4 probes . . HalfArray@8 .)
+   (param@N right . . bool@7 .))HalfArray@b
+  (pragmas@x canFail@2).
+  (stmts@2,1
+   (call@4 kept~4
+    (call@7 search~6
+     (dot@2 a~1 inner@1)
+     (dot@G probes~6 inner@1)right@O))))
+ (proc@,1h matrixProduct@5 x . .
+  (params@J
+   (param@1 a . . HalfArray@6 .)
+   (param@4 b . . HalfArray@3 .))HalfArray@J
+  (pragmas@m canFail@2).
+  (stmts@2,1
+   (call@4 kept~4
+    (call@E matrixProduct~D
+     (dot@2 a~1 inner@1)
+     (dot@B b~1 inner@1)))))
+ (proc@,1l writeWhere@5 x . .
+  (params@G
+   (param@1 a . .
+    (mut@3 HalfArray@4).)
+   (param@J mask . . HalfArray@9 .)
+   (param@P b . . HalfArray@3 .)).
+  (pragmas@t canFail@2).
+  (stmts@2,1
+   (call@A writeWhere~A
+    (dot@2 a~1 inner@1)
+    (dot@E mask~4 inner@1)
+    (dot@N b~1 inner@1)))))

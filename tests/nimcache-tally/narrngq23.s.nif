@@ -1,0 +1,11 @@
+(.nif27)
+(.indexat 302              )
+(stmts@,1,outside/narry_backends.nim
+ (import
+  (kv sysvq0asl "../../../../../root/.local/nimony/lib/std/system.nim")
+  (kv talxns6pf1 "outside/tally.nim"))
+ (const@K,3 :narryBackends.0.~E .
+  (pragmas
+   (strdefine@2))string.0.sysvq0asl@2 "tally"@G)
+ (stmts@2,5))(.index@,1,outside/narry_backends.nim
+ (h narryBackends.0. 194))

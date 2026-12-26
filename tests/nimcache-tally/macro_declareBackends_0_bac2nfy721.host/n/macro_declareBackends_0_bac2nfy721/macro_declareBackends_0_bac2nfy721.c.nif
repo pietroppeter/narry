@@ -1,0 +1,2732 @@
+(.nif27)
+(.indexat 93228            )
+(stmts@2,J,../src/narry/compat/backends.nim
+ (const@G,D,../src/narry/compat/backendsbody.nim :strlit.0.I9534365266386059938. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 26)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "abcdefghijklmnopqrstuvwxyz")))
+ (const@G,E,../src/narry/compat/backendsbody.nim :strlit.0.I16318432151263826210. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 26)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "ABCDEFGHIJKLMNOPQRSTUVWXYZ")))
+ (const@V,1N,../src/narry/compat/backendsbody.nim :strlit.0.I370539841605931400. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 10)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 " =\0A  case ")))
+ (const@j,1V,../src/narry/compat/backendsbody.nim :strlit.0.I4038714348273294906. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 19)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 " in $fCapabilities\3A")))
+ (const@F,1X,../src/narry/compat/backendsbody.nim :strlit.0.I13818421300490158252. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 10)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "    else\3A\0A")))
+ (const@B,1b,../src/narry/compat/backendsbody.nim :strlit.0.I10594204051413813567. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 8)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "cpu,tape")))
+ (const@9,1i,../src/narry/compat/backendsbody.nim :strlit.0.I15075457099805517741. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 27)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "type\0A  Backend* = enum\0A    ")))
+ (const@9,1n,../src/narry/compat/backendsbody.nim :strlit.0.I6974898841878674440. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 44)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "\0A  Array* = ref object\0A    case bk\3A Backend\0A")))
+ (const@I,1q,../src/narry/compat/backendsbody.nim :strlit.0.I7947236637177613687. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 13)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "of $K\3A $f\3A $T")))
+ (const@K,1t,../src/narry/compat/backendsbody.nim :strlit.0.I15308707943818667379. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 26)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "nameAt\28b\3A Backend\29\3A string")))
+ (const@x,1t,../src/narry/compat/backendsbody.nim :strlit.0.I8653201991364061531. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 13)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "result = \22$f\22")))
+ (const@K,1u,../src/narry/compat/backendsbody.nim :strlit.0.I6735419650936328534. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 32)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "dtypesAt\28b\3A Backend\29\3A set\5BDType\5D")))
+ (const@2,1v,../src/narry/compat/backendsbody.nim :strlit.0.I12779728044354406260. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 82)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "when declared\28$fDTypes\29\3A result = $fDTypes\0Aelse\3A result = \7BdtBool .. dtComplex128\7D")))
+ (const@K,1w,../src/narry/compat/backendsbody.nim :strlit.0.I3762986875252936923. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 38)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "hasAt\28b\3A Backend; c\3A Capability\29\3A bool")))
+ (const@19,1w,../src/narry/compat/backendsbody.nim :strlit.0.I9815387380829783887. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 28)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "result = c in $fCapabilities")))
+ (const@9,1x,../src/narry/compat/backendsbody.nim :strlit.0.I10625982643638793250. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 53)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "proc backendAt*\28a\3A Array\29\3A Backend =\0A  result = a.bk\0A")))
+ (const@9,1y,../src/narry/compat/backendsbody.nim :strlit.0.I7436395640333873249. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 51)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "proc lacks\28b\3A Backend; what\3A string\29 \7B.canFail.\7D =\0A")))
+ (const@9,1z,../src/narry/compat/backendsbody.nim :strlit.0.I16182645589392521961. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 55)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "  fail\28\22the backend \22 & nameAt\28b\29 & \22 has no \22 & what\29\0A")))
+ (const@I,24,../src/narry/compat/backendsbody.nim :strlit.0.I10451900438889908353. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 55)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "proc own*\28a\3A Array; T\3A typedesc\5B$T\5D\29\3A $T \7B.canFail.\7D =\0A")))
+ (const@4,25,../src/narry/compat/backendsbody.nim :strlit.0.I10737333199471199933. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 83)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "  if a.bk != $K\3A fail\28\22an array on the backend \22 & nameAt\28a.bk\29 & \22 is not on $f\22\29\0A")))
+ (const@4,26,../src/narry/compat/backendsbody.nim :strlit.0.I3172050582465337972. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 15)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "  result = a.$f")))
+ (const@I,27,../src/narry/compat/backendsbody.nim :strlit.0.I5622564605389347549. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 65)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "proc asarray*\28own\3A $T\29\3A Array =\0A  result = Array\28bk\3A $K, $f\3A own\29")))
+ (const@K,2C,../src/narry/compat/backendsbody.nim :strlit.0.I15722294386911760911. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 24)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "dtypeAt\28a\3A Array\29\3A DType")))
+ (const@y,2C,../src/narry/compat/backendsbody.nim :strlit.0.I18320431931931052214. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 22)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "result = dtypeOn\28a.$f\29")))
+ (const@K,2D,../src/narry/compat/backendsbody.nim :strlit.0.I8754632762723904180. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 27)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "shapeAt\28a\3A Array\29\3A seq\5Bint\5D")))
+ (const@11,2D,../src/narry/compat/backendsbody.nim :strlit.0.I13468931165663970502. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 27)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "hand\28result, shapeOn\28a.$f\29\29")))
+ (const@K,2E,../src/narry/compat/backendsbody.nim :strlit.0.I14245214055386020795. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 48)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "loadAt\28v\3A Values; b\3A Backend\29\3A Array \7B.canFail.\7D")))
+ (const@2,2F,../src/narry/compat/backendsbody.nim :strlit.0.I11176382546110308116. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 58)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "result = Array\28bk\3A $K, $f\3A empty$T\28\29\29\0AloadOn\28result.$f, v\29")))
+ (const@K,2G,../src/narry/compat/backendsbody.nim :strlit.0.I11309333686512043087. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 38)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "valuesAt\28a\3A Array\29\3A Values \7B.canFail.\7D")))
+ (const@1C,2G,../src/narry/compat/backendsbody.nim :strlit.0.I7757986056581796169. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 28)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "hand\28result, valuesOn\28a.$f\29\29")))
+ (const@K,2H,../src/narry/compat/backendsbody.nim :strlit.0.I5579793865049935163. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 35)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "copyAt\28a\3A Array\29\3A Array \7B.canFail.\7D")))
+ (const@2,2I,../src/narry/compat/backendsbody.nim :strlit.0.I10301386577592234301. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 56)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "let made = copyOn\28a.$f\29\0Aresult = Array\28bk\3A $K, $f\3A made\29")))
+ (const@K,2K,../src/narry/compat/backendsbody.nim :strlit.0.I2901383869109652553. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 36)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "toCpuAt\28a\3A Array\29\3A Array \7B.canFail.\7D")))
+ (const@2,2L,../src/narry/compat/backendsbody.nim :strlit.0.I11147161787483237790. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 133)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "when declared\28$fFromCpu\29\3A\0A  let made = $fToCpu\28a.$f\29\0A  result = Array\28bk\3A bkCpu, cpu\3A made\29\0Aelse\3A result = loadAt\28valuesAt\28a\29, bkCpu\29")))
+ (const@K,2M,../src/narry/compat/backendsbody.nim :strlit.0.I13223361873664880159. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 50)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "fromCpuAt\28a\3A Array; b\3A Backend\29\3A Array \7B.canFail.\7D")))
+ (const@2,2N,../src/narry/compat/backendsbody.nim :strlit.0.I12355812357993890287. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 129)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "when declared\28$fFromCpu\29\3A\0A  let made = $fFromCpu\28a.cpu\29\0A  result = Array\28bk\3A $K, $f\3A made\29\0Aelse\3A result = loadAt\28valuesAt\28a\29, $K\29")))
+ (const@K,2O,../src/narry/compat/backendsbody.nim :strlit.0.I8906663738619632675. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 81)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "filledAt\28dtype\3A DType; shape\3A seq\5Bint\5D; s\3A Scalar; b\3A Backend\29\3A Array \7B.canFail.\7D")))
+ (const@2,2P,../src/narry/compat/backendsbody.nim :strlit.0.I4692235050497435269. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 72)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "result = Array\28bk\3A $K, $f\3A empty$T\28\29\29\0AfillOn\28result.$f, dtype, shape, s\29")))
+ (const@K,2S,../src/narry/compat/backendsbody.nim :strlit.0.I6779029700377296497. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 49)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "unaryAt\28op\3A UnaryOp; a\3A Array\29\3A Array \7B.canFail.\7D")))
+ (const@1J,2S,../src/narry/compat/backendsbody.nim :strlit.0.I2886234072686661957. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 14)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "capElementwise")))
+ (const@2,2T,../src/narry/compat/backendsbody.nim :strlit.0.I3745750308638203680. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 61)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "let made = unaryOn\28op, a.$f\29\0Aresult = Array\28bk\3A $K, $f\3A made\29")))
+ (const@2,2U,../src/narry/compat/backendsbody.nim :strlit.0.I1845451213948052934. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 46)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "result = a\0Alacks\28$K, \22elementwise operations\22\29")))
+ (const@K,2V,../src/narry/compat/backendsbody.nim :strlit.0.I18128508307767077209. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 54)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "binaryAt\28op\3A BinaryOp; a, b\3A Array\29\3A Array \7B.canFail.\7D")))
+ (const@2,2W,../src/narry/compat/backendsbody.nim :strlit.0.I8432252601087830660. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 68)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "let made = binaryOn\28op, a.$f, b.$f\29\0Aresult = Array\28bk\3A $K, $f\3A made\29")))
+ (const@K,2Y,../src/narry/compat/backendsbody.nim :strlit.0.I15103985906696093528. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 60)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "astypeAt\28a\3A Array; to\3A DType; copy\3A bool\29\3A Array \7B.canFail.\7D")))
+ (const@2,2Z,../src/narry/compat/backendsbody.nim :strlit.0.I2093263239672894374. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 68)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "let made = astypeOn\28a.$f, to, copy\29\0Aresult = Array\28bk\3A $K, $f\3A made\29")))
+ (const@K,2b,../src/narry/compat/backendsbody.nim :strlit.0.I1133049447600760675. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 43)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "selectAt\28c, a, b\3A Array\29\3A Array \7B.canFail.\7D")))
+ (const@2,2c,../src/narry/compat/backendsbody.nim :strlit.0.I18284814943227800043. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 70)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "let made = selectOn\28c.$f, a.$f, b.$f\29\0Aresult = Array\28bk\3A $K, $f\3A made\29")))
+ (const@K,2g,../src/narry/compat/backendsbody.nim :strlit.0.I5159242353502465089. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 59)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "itemAt\28a\3A Array; index\3A openArray\5Bint\5D\29\3A Scalar \7B.canFail.\7D")))
+ (const@1T,2g,../src/narry/compat/backendsbody.nim :strlit.0.I9359666970227421640. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 10)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "capIndexed")))
+ (const@2,2h,../src/narry/compat/backendsbody.nim :strlit.0.I14803561307737111598. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 33)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "hand\28result, itemOn\28a.$f, index\29\29")))
+ (const@2,2i,../src/narry/compat/backendsbody.nim :strlit.0.I2078771856033890645. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 67)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "result = scalar\28false\29\0Alacks\28$K, \22indexing\3A read its values first\22\29")))
+ (const@K,2j,../src/narry/compat/backendsbody.nim :strlit.0.I6468629001722682135. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 65)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "setItemAt\28a\3A Array; index\3A openArray\5Bint\5D; s\3A Scalar\29 \7B.canFail.\7D")))
+ (const@2,2k,../src/narry/compat/backendsbody.nim :strlit.0.I16602861516483545234. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 25)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "setItemOn\28a.$f, index, s\29")))
+ (const@2,2l,../src/narry/compat/backendsbody.nim :strlit.0.I7930997327858505522. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 52)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "lacks\28$K, \22indexing\3A its arrays are not written to\22\29")))
+ (const@K,2m,../src/narry/compat/backendsbody.nim :strlit.0.I17407883767150522658. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 32)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "writeAt\28a, b\3A Array\29 \7B.canFail.\7D")))
+ (const@2,2n,../src/narry/compat/backendsbody.nim :strlit.0.I5640619631773496643. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 19)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "writeOn\28a.$f, b.$f\29")))
+ (const@K,2p,../src/narry/compat/backendsbody.nim :strlit.0.I15520758926240868813. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 66)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "scatterAt\28a, places\3A Array; axis, axes\3A int; b\3A Array\29 \7B.canFail.\7D")))
+ (const@2,2q,../src/narry/compat/backendsbody.nim :strlit.0.I10255625576206717388. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 44)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "scatterOn\28a.$f, places.$f, axis, axes, b.$f\29")))
+ (const@K,2s,../src/narry/compat/backendsbody.nim :strlit.0.I17909273213112920550. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 27)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "writeableAt\28a\3A Array\29\3A bool")))
+ (const@2,2t,../src/narry/compat/backendsbody.nim :strlit.0.I3733178354383273749. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 26)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "result = writeableOn\28a.$f\29")))
+ (const@W,2t,../src/narry/compat/backendsbody.nim :strlit.0.I4832429025189246524. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 14)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "result = false")))
+ (const@K,2u,../src/narry/compat/backendsbody.nim :strlit.0.I10294787787834918522. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 16)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "lockAt\28a\3A Array\29")))
+ (const@2,2v,../src/narry/compat/backendsbody.nim :strlit.0.I315783276282281241. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 114)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "when capIndexed in $fCapabilities\3A lockOn\28a.$f\29\0Aelif capMasked in $fCapabilities\3A lockMaskedOn\28a.$f\29\0Aelse\3A discard")))
+ (const@K,2y,../src/narry/compat/backendsbody.nim :strlit.0.I13277435698854274847. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 41)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "stridesAt\28a\3A Array\29\3A seq\5Bint\5D \7B.canFail.\7D")))
+ (const@1B,2y,../src/narry/compat/backendsbody.nim :strlit.0.I10324758623023592295. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 8)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "capViews")))
+ (const@2,2z,../src/narry/compat/backendsbody.nim :strlit.0.I7206406638422081364. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 24)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "result = stridesOn\28a.$f\29")))
+ (const@U,2z,../src/narry/compat/backendsbody.nim :strlit.0.I2594756016140938113. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 33)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "result = \40\5B\5D\0Alacks\28$K, \22strides\22\29")))
+ (const@K,30,../src/narry/compat/backendsbody.nim :strlit.0.I8893484775975974121. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 35)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "offsetAt\28a\3A Array\29\3A int \7B.canFail.\7D")))
+ (const@2,31,../src/narry/compat/backendsbody.nim :strlit.0.I1475556182258058907. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 23)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "result = offsetOn\28a.$f\29")))
+ (const@T,31,../src/narry/compat/backendsbody.nim :strlit.0.I5169249215954486989. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 31)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "result = 0\0Alacks\28$K, \22strides\22\29")))
+ (const@K,32,../src/narry/compat/backendsbody.nim :strlit.0.I12713958262208100734. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 33)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "sharesMemoryAt\28a, b\3A Array\29\3A bool")))
+ (const@2,33,../src/narry/compat/backendsbody.nim :strlit.0.I12926463674966752665. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 35)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "result = sharesMemoryOn\28a.$f, b.$f\29")))
+ (const@K,34,../src/narry/compat/backendsbody.nim :strlit.0.I9507645504358923182. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 38)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "memoryAt\28a\3A Array\29\3A Values \7B.canFail.\7D")))
+ (const@2,35,../src/narry/compat/backendsbody.nim :strlit.0.I11603992695283359295. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 23)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "result = memoryOn\28a.$f\29")))
+ (const@2,36,../src/narry/compat/backendsbody.nim :strlit.0.I9124903651206250854. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 62)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "result = emptyValues\28dtypeOn\28a.$f\29, \40\5B0\5D\29\0Alacks\28$K, \22strides\22\29")))
+ (const@K,39,../src/narry/compat/backendsbody.nim :strlit.0.I6152147966374243538. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 71)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "reshapeAt\28a\3A Array; shape\3A seq\5Bint\5D; mode\3A CopyMode\29\3A Array \7B.canFail.\7D")))
+ (const@1f,39,../src/narry/compat/backendsbody.nim :strlit.0.I27603648776043968. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 9)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "capShaped")))
+ (const@2,3A,../src/narry/compat/backendsbody.nim :strlit.0.I3986777716883283122. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 72)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "let made = reshapeOn\28a.$f, shape, mode\29\0Aresult = Array\28bk\3A $K, $f\3A made\29")))
+ (const@2,3B,../src/narry/compat/backendsbody.nim :strlit.0.I11802444333184104782. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 59)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "result = a\0Alacks\28$K, \22other shapes\3A read its values first\22\29")))
+ (const@K,3C,../src/narry/compat/backendsbody.nim :strlit.0.I18032806895164366588. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 54)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "permuteAt\28a\3A Array; axes\3A seq\5Bint\5D\29\3A Array \7B.canFail.\7D")))
+ (const@2,3D,../src/narry/compat/backendsbody.nim :strlit.0.I12917325017672449505. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 65)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "let made = permuteOn\28a.$f, axes\29\0Aresult = Array\28bk\3A $K, $f\3A made\29")))
+ (const@K,3F,../src/narry/compat/backendsbody.nim :strlit.0.I4350290913131614495. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 66)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "sliceAt\28a\3A Array; axis, start, stop, step\3A int\29\3A Array \7B.canFail.\7D")))
+ (const@2,3G,../src/narry/compat/backendsbody.nim :strlit.0.I4113506105174550301. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 82)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "let made = sliceOn\28a.$f, axis, start, stop, step\29\0Aresult = Array\28bk\3A $K, $f\3A made\29")))
+ (const@K,3I,../src/narry/compat/backendsbody.nim :strlit.0.I17333567728023108643. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 50)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "pickAt\28a\3A Array; axis, at\3A int\29\3A Array \7B.canFail.\7D")))
+ (const@2,3J,../src/narry/compat/backendsbody.nim :strlit.0.I552474786154153813. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 66)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "let made = pickOn\28a.$f, axis, at\29\0Aresult = Array\28bk\3A $K, $f\3A made\29")))
+ (const@K,3L,../src/narry/compat/backendsbody.nim :strlit.0.I14900354106494735574. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 59)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "broadcastToAt\28a\3A Array; shape\3A seq\5Bint\5D\29\3A Array \7B.canFail.\7D")))
+ (const@2,3M,../src/narry/compat/backendsbody.nim :strlit.0.I14150843979041100865. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 70)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "let made = broadcastToOn\28a.$f, shape\29\0Aresult = Array\28bk\3A $K, $f\3A made\29")))
+ (const@K,3O,../src/narry/compat/backendsbody.nim :strlit.0.I217333253176594368. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 52)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "diagonalAt\28a\3A Array; offset\3A int\29\3A Array \7B.canFail.\7D")))
+ (const@2,3P,../src/narry/compat/backendsbody.nim :strlit.0.I13539092108493132532. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 68)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "let made = diagonalOn\28a.$f, offset\29\0Aresult = Array\28bk\3A $K, $f\3A made\29")))
+ (const@K,3T,../src/narry/compat/backendsbody.nim :strlit.0.I10127122771254127202. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 83)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "reduceAt\28op\3A ReduceOp; a\3A Array; axes\3A seq\5Bint\5D; keepdims\3A bool\29\3A Array \7B.canFail.\7D")))
+ (const@1r,3T,../src/narry/compat/backendsbody.nim :strlit.0.I11215587783079213883. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 10)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "capReduced")))
+ (const@2,3U,../src/narry/compat/backendsbody.nim :strlit.0.I13508315953694898836. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 78)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "let made = reduceOn\28op, a.$f, axes, keepdims\29\0Aresult = Array\28bk\3A $K, $f\3A made\29")))
+ (const@2,3V,../src/narry/compat/backendsbody.nim :strlit.0.I10097405729660781114. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 34)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "result = a\0Alacks\28$K, \22reductions\22\29")))
+ (const@K,3W,../src/narry/compat/backendsbody.nim :strlit.0.I780466214431461093. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 60)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "scanAt\28op\3A ReduceOp; a\3A Array; axis\3A int\29\3A Array \7B.canFail.\7D")))
+ (const@2,3X,../src/narry/compat/backendsbody.nim :strlit.0.I1676669536787324807. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 66)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "let made = scanOn\28op, a.$f, axis\29\0Aresult = Array\28bk\3A $K, $f\3A made\29")))
+ (const@K,3b,../src/narry/compat/backendsbody.nim :strlit.0.I17372330948249188669. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 61)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "joinAt\28parts\3A openArray\5BArray\5D; axis\3A int\29\3A Array \7B.canFail.\7D")))
+ (const@1N,3b,../src/narry/compat/backendsbody.nim :strlit.0.I15059825467588126266. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 11)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "parts\5B0\5D.bk")))
+ (const@1c,3b,../src/narry/compat/backendsbody.nim :strlit.0.I16001879913878281575. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 11)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "capArranged")))
+ (const@2,3c,../src/narry/compat/backendsbody.nim :strlit.0.I2333400151456344191. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 111)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "var own\3A seq\5B$T\5D = \40\5B\5D\0Afor p in parts\3A own.add p.$f\0Alet made = join\28own, axis\29\0Aresult = Array\28bk\3A $K, $f\3A made\29")))
+ (const@2,3d,../src/narry/compat/backendsbody.nim :strlit.0.I6210780644746439760. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 57)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "result = parts\5B0\5D\0Alacks\28$K, \22joining, taking or sorting\22\29")))
+ (const@K,3e,../src/narry/compat/backendsbody.nim :strlit.0.I13876089840207552639. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 55)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "takeAt\28a, indices\3A Array; axis\3A int\29\3A Array \7B.canFail.\7D")))
+ (const@2,3f,../src/narry/compat/backendsbody.nim :strlit.0.I3582309156122578761. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 74)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "let made = takeOn\28a.$f, indices.$f, axis\29\0Aresult = Array\28bk\3A $K, $f\3A made\29")))
+ (const@2,3g,../src/narry/compat/backendsbody.nim :strlit.0.I11048289343544914949. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 50)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "result = a\0Alacks\28$K, \22joining, taking or sorting\22\29")))
+ (const@K,3h,../src/narry/compat/backendsbody.nim :strlit.0.I4265487868006387274. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 64)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "sortAt\28a\3A Array; axis\3A int; descending\3A bool\29\3A Array \7B.canFail.\7D")))
+ (const@2,3i,../src/narry/compat/backendsbody.nim :strlit.0.I16823139480383241801. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 74)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "let made = sortOn\28a.$f, axis, descending\29\0Aresult = Array\28bk\3A $K, $f\3A made\29")))
+ (const@K,3k,../src/narry/compat/backendsbody.nim :strlit.0.I3785838589198274280. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 67)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "argsortAt\28a\3A Array; axis\3A int; descending\3A bool\29\3A Array \7B.canFail.\7D")))
+ (const@2,3l,../src/narry/compat/backendsbody.nim :strlit.0.I6037888930629779997. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 77)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "let made = argsortOn\28a.$f, axis, descending\29\0Aresult = Array\28bk\3A $K, $f\3A made\29")))
+ (const@K,3n,../src/narry/compat/backendsbody.nim :strlit.0.I4787553058196052698. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 58)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "searchAt\28a, probes\3A Array; right\3A bool\29\3A Array \7B.canFail.\7D")))
+ (const@2,3o,../src/narry/compat/backendsbody.nim :strlit.0.I352444105160157891. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 76)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "let made = searchOn\28a.$f, probes.$f, right\29\0Aresult = Array\28bk\3A $K, $f\3A made\29")))
+ (const@K,3s,../src/narry/compat/backendsbody.nim :strlit.0.I16011374545022949050. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 47)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "matrixProductAt\28a, b\3A Array\29\3A Array \7B.canFail.\7D")))
+ (const@1H,3s,../src/narry/compat/backendsbody.nim :strlit.0.I4908361493585924450. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 13)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "capMultiplied")))
+ (const@2,3t,../src/narry/compat/backendsbody.nim :strlit.0.I13603539499698843476. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 71)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "let made = matrixProductOn\28a.$f, b.$f\29\0Aresult = Array\28bk\3A $K, $f\3A made\29")))
+ (const@2,3u,../src/narry/compat/backendsbody.nim :strlit.0.I7210649153483102594. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 38)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "result = a\0Alacks\28$K, \22matrix product\22\29")))
+ (const@K,3x,../src/narry/compat/backendsbody.nim :strlit.0.I4691537472388357803. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 43)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "writeWhereAt\28a, mask, b\3A Array\29 \7B.canFail.\7D")))
+ (const@1D,3x,../src/narry/compat/backendsbody.nim :strlit.0.I8682369917938986510. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 9)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "capMasked")))
+ (const@2,3y,../src/narry/compat/backendsbody.nim :strlit.0.I6576993082504115322. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 33)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "writeWhereOn\28a.$f, mask.$f, b.$f\29")))
+ (const@2,3z,../src/narry/compat/backendsbody.nim :strlit.0.I9737846650692625627. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 35)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "lacks\28$K, \22writing through a mask\22\29")))
+ (const@2,43,../src/narry/compat/backendsbody.nim :strlit.0.I5968323759452778210. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 105)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "var place = onNew\0Alet own = binaryOverOn\28op, a.$f, b.$f, first and alone\28a\29, second and alone\28b\29, place\29\0A")))
+ (const@2,44,../src/narry/compat/backendsbody.nim :strlit.0.I14004272034931235471. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 99)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "case place\0Aof onNew\3A result = Array\28bk\3A $K, $f\3A own\29\0Aof onFirst\3A result = a\0Aof onSecond\3A result = b")))
+ (const@K,42,../src/narry/compat/backendsbody.nim :strlit.0.I3177997960607481384. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 79)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "binaryOverAt\28op\3A BinaryOp; a, b\3A Array; first, second\3A bool\29\3A Array \7B.canFail.\7D")))
+ (const@1n,42,../src/narry/compat/backendsbody.nim :strlit.0.I7775918726302501387. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 9)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "capReused")))
+ (const@2,45,../src/narry/compat/backendsbody.nim :strlit.0.I1325900394636402670. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 27)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "result = binaryAt\28op, a, b\29")))
+ (const@K,46,../src/narry/compat/backendsbody.nim :strlit.0.I12426984676064398952. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 53)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "updateAt\28op\3A BinaryOp; a, b\3A Array\29\3A bool \7B.canFail.\7D")))
+ (const@2,47,../src/narry/compat/backendsbody.nim :strlit.0.I337149964975449314. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 33)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "result = updateOn\28op, a.$f, b.$f\29")))
+ (const@E,3 :extra.0.~6 .~6 string.0.sysvq0asl@D
+  (oconstr@X string.0.sysvq0asl
+   (kv bytes.0 133506581754885u)
+   (kv more.0
+    (nil))))
+ (const@8,D,../src/narry/compat/backendsbody.nim :lower.0. . string.0.sysvq0asl@T,M,../src/narry/compat/backends.nim
+  (oconstr@8 string.0.sysvq0asl
+   (kv bytes.0 7450754115369591294u)
+   (kv more.0
+    (addr strlit.0.I9534365266386059938.))))
+ (const@8,E,../src/narry/compat/backendsbody.nim :upper.0. . string.0.sysvq0asl@T,M,../src/narry/compat/backends.nim
+  (oconstr@8 string.0.sysvq0asl
+   (kv bytes.0 5135868584551137790u)
+   (kv more.0
+    (addr strlit.0.I16318432151263826210.))))
+ (proc@,B,../src/narry/compat/backendsbody.nim :capital.0.@5
+  (params@C
+   (param@1 :s.0 . string.0.sysvq0asl@3))string.0.sysvq0asl@D
+  (pragmas
+   (smry writeGlobal readGlobal callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts@2,1
+   (var :result.1 . string.0.sysvq0asl .)
+   (call =wasMoved.2.sysvq0asl
+    (haddr result.1))
+   (asgn@7,3 result.1
+    (oconstr@2 string.0.sysvq0asl
+     (kv bytes.0 0u)
+     (kv more.0
+      (nil))))
+   (var@4,4 :i.0 .
+    (i 64)0@4)
+   (var@C,5 :`x.0 .
+    (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+    (call len.4.sysvq0asl s.0~2))
+   (ite@,5
+    (lt@8 i.0~2 `x.0@4)
+    (stmts
+     (loop
+      (stmts
+       (stmts@2,1
+        (scope
+         (var@4 :c.0 .
+          (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+          (call@4 \5B\5D`body.10.sysvq0asl s.0 i.0@2))
+         (ite@,1
+          (eq@5 i.0~2 0@3)
+          (stmts@2,1
+           (scope
+            (var@4 :k.0 .
+             (i~4,~4 64)0@4)
+            (ite@8,1
+             (lt k.0~2 26@2)
+             (stmts
+              (loop
+               (stmts
+                (stmts~6,1
+                 (scope
+                  (var@3 :`x.1 .
+                   (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+                   (call \5B\5D`body.10.sysvq0asl lower.0. k.0@6))
+                  (ite
+                   (eq@C `x.1~9 c.0@3)
+                   (stmts@I
+                    (scope
+                     (asgn@2 c.0
+                      (call@2 \5B\5D`body.10.sysvq0asl upper.0. k.0@6)))).@S)
+                  (asgn@2,1 k.0
+                   (add@4
+                    (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)k.0~2 1@2))))
+                (continue
+                 (lt k.0~2 26@2))))).@2)
+            (lab@8,1 :´lx.3))).@A,2)
+         (call@7,6 add.1.sysvq0asl
+          (haddr~7 result.1)c.0@4)
+         (asgn@2,7 i.0
+          (add@4
+           (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)i.0~2 1@2))))
+       (asgn@C `x.0
+        (call len.4.sysvq0asl s.0~2))
+       (continue
+        (lt@8 i.0~2 `x.0@4))))).@C)
+   (lab@,5 :´lx.1)
+   (ret@A,D result.1)))
+ (proc@,R,../src/narry/compat/backendsbody.nim :count.0.@5
+  (params@A
+   (param@1 :list.0 . string.0.sysvq0asl@6))
+  (i@G 64)
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts@2,1
+   (var :result.2 .
+    (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64).@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim)
+   (asgn@7,1 result.2 1@2)
+   (var@4,2 :i.1 .
+    (i@,~E 64)0@4)
+   (var@F,3 :`x.2 .
+    (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+    (call len.4.sysvq0asl list.0~5))
+   (ite@,3
+    (lt@8 i.1~2 `x.2@7)
+    (stmts
+     (loop
+      (stmts
+       (stmts@2,1
+        (scope
+         (var@3 :`x.3 .
+          (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+          (call \5B\5D`body.10.sysvq0asl list.0 i.1@5))
+         (ite
+          (eq@B `x.3~8 ','@3)
+          (stmts@J
+           (scope
+            (asgn@7 result.2
+             (add@9
+              (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)result.2~7 1@2)))).@b)
+         (asgn@2,1 i.1
+          (add@4
+           (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)i.1~2 1@2))))
+       (asgn@F `x.2
+        (call len.4.sysvq0asl list.0~5))
+       (continue
+        (lt@8 i.1~2 `x.2@7))))).@F)
+   (lab@,3 :´lx.1)
+   (ret@A,5 result.2)))
+ (proc@,Z,../src/narry/compat/backendsbody.nim :nth.0.@5
+  (params@8
+   (param@1 :list.1 . string.0.sysvq0asl@6)
+   (param@F :n.0 .
+    (i@3 64)))string.0.sysvq0asl@O
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads)))
+  (stmts@2,1
+   (var :result.3 . string.0.sysvq0asl .)
+   (call =wasMoved.2.sysvq0asl
+    (haddr result.3))
+   (asgn@7,1 result.3
+    (oconstr@2 string.0.sysvq0asl
+     (kv bytes.0 0u)
+     (kv more.0
+      (nil))))
+   (var@4,2 :at.0 .
+    (i@,~M 64)0@5)
+   (var@4,3 :i.2 .
+    (i@,~N 64)0@4)
+   (var@F,4 :`x.4 .
+    (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+    (call len.4.sysvq0asl list.1~5))
+   (ite@,4
+    (lt@8 i.2~2 `x.4@7)
+    (stmts
+     (loop
+      (stmts
+       (stmts@2,1
+        (scope
+         (scope@3
+          (var :`x.7 .
+           (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+           (call \5B\5D`body.10.sysvq0asl list.1 i.2@5))
+          (ite@8
+           (not
+            (eq `x.7~8 ','@3))
+           (stmts
+            (scope
+             (jmp `L.6))).)
+          (asgn@J at.0
+           (add@5
+            (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)at.0~3 1@2)))
+         (jmp `L.5)
+         (lab :`L.6)
+         (scope@5,1
+          (ite@3
+           (not
+            (eq at.0~3 n.0@3))
+           (stmts
+            (scope
+             (jmp `L.5))).)
+          (scope@9,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+           (var@L,g,../src/narry/compat/backendsbody.nim :`x.8 .
+            (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+            (call \5B\5D`body.10.sysvq0asl list.1 i.2@5))
+           (ite
+            (eq `x.8@L,g,../src/narry/compat/backendsbody.nim ' '@W,g,../src/narry/compat/backendsbody.nim)
+            (stmts
+             (scope
+              (jmp `L.5))).))
+          (var@d :`x.9 .
+           (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+           (call \5B\5D`body.10.sysvq0asl list.1 i.2@5))
+          (call@Z add.1.sysvq0asl
+           (haddr~7 result.3)`x.9@4))
+         (lab :`L.5)
+         (asgn@2,2 i.2
+          (add@4
+           (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)i.2~2 1@2))))
+       (asgn@F `x.4
+        (call len.4.sysvq0asl list.1~5))
+       (continue
+        (lt@8 i.2~2 `x.4@7))))).@F)
+   (lab@,4 :´lx.1)
+   (ret@A,7 result.3)))
+ (proc@,j,../src/narry/compat/backendsbody.nim :filled.0.@5
+  (params@B
+   (param@1 :pattern.0 . string.0.sysvq0asl@F)
+   (param@A :name.0 . string.0.sysvq0asl@6)
+   (param@O :indent.0 .
+    (i@8 64)))string.0.sysvq0asl@c
+  (pragmas
+   (smry writeGlobal readGlobal callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)
+    (param 2 2 reads)))
+  (stmts@2,1
+   (var :result.4 . string.0.sysvq0asl .)
+   (call =wasMoved.2.sysvq0asl
+    (haddr result.4))
+   (asgn@7,2 result.4
+    (oconstr@2 string.0.sysvq0asl
+     (kv bytes.0 0u)
+     (kv more.0
+      (nil))))
+   (var@4,3 :k.1 .
+    (i@,~X 64)0@4)
+   (ite@8,4
+    (lt k.1~2 indent.0@2)
+    (stmts
+     (loop
+      (stmts
+       (stmts~6,1
+        (scope
+         (call@7 add.1.sysvq0asl
+          (haddr~7 result.4)' '@4)
+         (asgn@2,1 k.1
+          (add@4
+           (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)k.1~2 1@2))))
+       (continue
+        (lt k.1~2 indent.0@2))))).@2)
+   (lab@8,4 :´lx.1)
+   (var@4,7 :i.3 .
+    (i@,~b 64)0@4)
+   (var@I,8 :`x.10 .
+    (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+    (call len.4.sysvq0asl pattern.0~8))
+   (ite@,8
+    (lt@8 i.3~2 `x.10@A)
+    (stmts
+     (loop
+      (stmts
+       (stmts@2,1
+        (scope
+         (var@4 :c.1 .
+          (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+          (call@4 \5B\5D`body.10.sysvq0asl pattern.0 i.3@8))
+         (scope@3,1
+          (ite@2
+           (not
+            (eq c.1~2 '$'@3))
+           (stmts
+            (scope
+             (jmp `L.12))).)
+          (scope@J
+           (var@A :`x.13 .
+            (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+            (call len.4.sysvq0asl pattern.0~8))
+           (ite
+            (not
+             (lt
+              (add~4
+               (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)i.3~2 1@2)`x.13@A))
+            (stmts
+             (scope
+              (jmp `L.12))).))
+          (var@3,1 :d.0 .
+           (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+           (call@4 \5B\5D`body.10.sysvq0asl pattern.0
+            (add@A
+             (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)i.3~2 1@2)))
+          (ite~1,2
+           (eq@5 d.0~2 'f'@3)
+           (stmts@D
+            (scope
+             (call@7 add.2.sysvq0asl
+              (haddr~7 result.4)name.0@4)))
+           (stmts
+            (scope
+             (ite
+              (eq@7,1 d.0~2 'T'@3)
+              (stmts@F,1
+               (scope
+                (var@B :`x.14 . string.0.sysvq0asl~J,~m
+                 (call capital.0. name.0@8))
+                (var@P :`x.15 . string.0.sysvq0asl@G,Gk,/root/.local/nimony/lib/std/system/stringimpl.nim
+                 (call &.3.sysvq0asl `x.14~E
+                  (oconstr@2 string.0.sysvq0asl
+                   (kv bytes.0 133459438878981u)
+                   (kv more.0
+                    (nil)))))
+                (call@7 add.2.sysvq0asl
+                 (haddr~7 result.4)`x.15@I)
+                (call =destroy.2.sysvq0asl `x.15)
+                (call =destroy.2.sysvq0asl `x.14)))
+              (stmts
+               (scope
+                (ite
+                 (eq@7,2 d.0~2 'K'@3)
+                 (stmts@F,2
+                  (scope
+                   (var@I :`x.16 . string.0.sysvq0asl~Q,~n
+                    (call capital.0. name.0@8))
+                   (var@G :`x.17 . string.0.sysvq0asl@G,Gk,/root/.local/nimony/lib/std/system/stringimpl.nim
+                    (call &.3.sysvq0asl
+                     (oconstr~5 string.0.sysvq0asl
+                      (kv bytes.0 7037442u)
+                      (kv more.0
+                       (nil)))`x.16@2))
+                   (call@7 add.2.sysvq0asl
+                    (haddr~7 result.4)`x.17@9)
+                   (call =destroy.2.sysvq0asl `x.17)
+                   (call =destroy.2.sysvq0asl `x.16))).@F,2)))))))
+          (asgn@1,5 i.3
+           (add@4
+            (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)i.3~2 1@2)))
+         (jmp@,1 `L.11)
+         (lab@,1 :`L.12)
+         (scope@5,7
+          (ite@2
+           (not
+            (eq c.1~2 '\0A'@3))
+           (stmts
+            (scope
+             (jmp `L.18))).)
+          (call@4,1 add.1.sysvq0asl
+           (haddr~7 result.4)c.1@4)
+          (asgn~1,2 k.1 0@2)
+          (ite@5,3
+           (lt k.1~2 indent.0@2)
+           (stmts
+            (loop
+             (stmts
+              (stmts~6,1
+               (scope
+                (call@7 add.1.sysvq0asl
+                 (haddr~7 result.4)' '@4)
+                (asgn@2,1 k.1
+                 (add@4
+                  (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)k.1~2 1@2))))
+              (continue
+               (lt k.1~2 indent.0@2))))).@2)
+          (lab@5,3 :´lx.5))
+         (jmp@,1 `L.11)
+         (lab@,1 :`L.18)
+         (scope@,D
+          (call@9,1 add.1.sysvq0asl
+           (haddr~7 result.4)c.1@4))
+         (lab@,1 :`L.11)
+         (asgn@2,F i.3
+          (add@4
+           (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)i.3~2 1@2))))
+       (asgn@I `x.10
+        (call len.4.sysvq0asl pattern.0~8))
+       (continue
+        (lt@8 i.3~2 `x.10@A))))).@I)
+   (lab@,8 :´lx.3)
+   (call@7,P add.1.sysvq0asl
+    (haddr~7 result.4)'\0A'@4)
+   (ret@B,P result.4)))
+ (proc@,1B,../src/narry/compat/backendsbody.nim :request.0.@5
+  (params@C
+   (param@1 :code.0 .
+    (ptr@6 string.0.sysvq0asl@4))
+   (param@J :list.2 . string.0.sysvq0asl@j)
+   (param@P :header.0 . string.0.sysvq0asl@d)
+   (param@X :chosenBy.0 . string.0.sysvq0asl@V)
+   (param@h :capability.0 . string.0.sysvq0asl@L)
+   (param@t :yes.0 . string.0.sysvq0asl@9)
+   (param@y :no.0 . string.0.sysvq0asl@4)).
+  (pragmas
+   (smry writeGlobal readGlobal callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)
+    (param 2 2 reads writes escapes)
+    (param 3 3 reads writes escapes)
+    (param 4 4 reads writes escapes)
+    (param 5 5 reads writes escapes)
+    (param 6 6 reads writes escapes)))
+  (stmts@2,1
+   (var@4,2 :starred.0 . string.0.sysvq0asl@T,M,../src/narry/compat/backends.nim
+    (oconstr@A string.0.sysvq0asl
+     (kv bytes.0 0u)
+     (kv more.0
+      (nil))))
+   (var@4,3 :at.1 .
+    (i@,~z 64)0@5)
+   (var@4,4 :done.0 .
+    (bool@C,h,/root/.local/nimony/lib/std/system/basic_types.nim)
+    (false@7))
+   (var@I,5 :`x.19 .
+    (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+    (call len.4.sysvq0asl header.0~7))
+   (ite@,5
+    (lt@9 at.1~3 `x.19@9)
+    (stmts
+     (loop
+      (stmts
+       (stmts@2,1
+        (scope
+         (scope@3
+          (var :`x.21 .
+           (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+           (call \5B\5D`body.10.sysvq0asl header.0 at.1@7))
+          (ite@B
+           (not
+            (eq `x.21~B '\28'@3))
+           (stmts
+            (scope
+             (jmp `L.20))).)
+          (ite@Q done.0
+           (stmts
+            (scope
+             (jmp `L.20))).)
+          (call@7,1 add.1.sysvq0asl
+           (haddr~8 starred.0)'*'@4)
+          (asgn@4,2 done.0
+           (true@2)))
+         (lab :`L.20)
+         (var@C,3 :`x.22 .
+          (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+          (call \5B\5D`body.10.sysvq0asl header.0 at.1@7))
+         (call@8,3 add.1.sysvq0asl
+          (haddr~8 starred.0)`x.22@4)
+         (asgn@3,4 at.1
+          (add@5
+           (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)at.1~3 1@2))))
+       (asgn@I `x.19
+        (call len.4.sysvq0asl header.0~7))
+       (continue
+        (lt@9 at.1~3 `x.19@9))))).@I)
+   (lab@,5 :´lx.1)
+   (var@s,B :`x.23 .
+    (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+    (call len.4.sysvq0asl starred.0~Z))
+   (var@s,B :`x.24 .
+    (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+    (call len.4.sysvq0asl chosenBy.0~9))
+   (var@s,B :`dc.1 . string.0.sysvq0asl
+    (call newStringOfCap.0.sysvq0asl
+     (add
+      (i 64)
+      (add
+       (i 64)`x.23 `x.24)16)))
+   (call@s,B add.2.sysvq0asl
+    (haddr `dc.1)
+    (oconstr~j string.0.sysvq0asl
+     (kv bytes.0 35611443621893u)
+     (kv more.0
+      (nil))))
+   (call@s,B add.2.sysvq0asl
+    (haddr `dc.1)starred.0~Z)
+   (call@s,B add.2.sysvq0asl
+    (haddr `dc.1)
+    (oconstr~P string.0.sysvq0asl
+     (kv bytes.0 7017487966356185342u)
+     (kv more.0
+      (addr strlit.0.I370539841605931400.))))
+   (call@s,B add.2.sysvq0asl
+    (haddr `dc.1)chosenBy.0~9)
+   (call@s,B add.2.sysvq0asl
+    (haddr `dc.1)
+    (oconstr@2 string.0.sysvq0asl
+     (kv bytes.0 2561u)
+     (kv more.0
+      (nil))))
+   (call@5,B add.2.sysvq0asl code.0~5 `dc.1@n)
+   (var@4,C :i.4 .
+    (i@,~18 64)0@4)
+   (var@A,D :`x.25 .
+    (i@4,~y 64)
+    (call count.0. list.2@6))
+   (ite@,D
+    (lt@8 i.4~2 `x.25@2)
+    (stmts
+     (loop
+      (stmts
+       (stmts@2,1
+        (scope
+         (var@4 :name.1 . string.0.sysvq0asl@T,M,../src/narry/compat/backends.nim
+          (call@7 nth.0. list.2@4 i.4@A))
+         (var@9,1 :`x.26 . string.0.sysvq0asl@P,~i
+          (call filled.0.
+           (oconstr@7 string.0.sysvq0asl
+            (kv bytes.0 16408167183707910u)
+            (kv more.0
+             (nil)))name.1@H 2@N))
+         (call@5,1 add.2.sysvq0asl code.0~5 `x.26@4)
+         (var@E,2 :`x.27 .
+          (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+          (call len.4.sysvq0asl capability.0~B))
+         (ite@,2
+          (eq@I `x.27~4 0@3)
+          (stmts@2,1
+           (scope
+            (var@9 :`x.28 . string.0.sysvq0asl@N,~k
+             (call filled.0. yes.0@7 name.1@C 4@I))
+            (call@5 add.2.sysvq0asl code.0~5 `x.28@4)
+            (call =destroy.2.sysvq0asl `x.28)))
+          (stmts
+           (scope
+            (stmts@2,3
+             (var@b :`x.29 .
+              (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+              (call len.4.sysvq0asl capability.0~B))
+             (var@b :`dc.2 . string.0.sysvq0asl
+              (call newStringOfCap.0.sysvq0asl
+               (add
+                (i 64)`x.29 24)))
+             (call@b add.2.sysvq0asl
+              (haddr `dc.2)
+              (oconstr~L string.0.sysvq0asl
+               (kv bytes.0 35658519836421u)
+               (kv more.0
+                (nil))))
+             (call@b add.2.sysvq0asl
+              (haddr `dc.2)capability.0~B)
+             (call@b add.2.sysvq0asl
+              (haddr `dc.2)
+              (oconstr@2 string.0.sysvq0asl
+               (kv bytes.0 4856608969875595518u)
+               (kv more.0
+                (addr strlit.0.I4038714348273294906.))))
+             (var@9 :`x.30 . string.0.sysvq0asl@N,~m
+              (call filled.0. `dc.2@S name.1@r 4@x))
+             (call@5 add.2.sysvq0asl code.0~5 `x.30@4)
+             (var@9,1 :`x.31 . string.0.sysvq0asl@N,~n
+              (call filled.0. yes.0@7 name.1@C 6@I))
+             (call@5,1 add.2.sysvq0asl code.0~5 `x.31@4)
+             (call@5,2 add.2.sysvq0asl code.0~5
+              (oconstr@4 string.0.sysvq0asl
+               (kv bytes.0 8317133800498798846u)
+               (kv more.0
+                (addr strlit.0.I13818421300490158252.))))
+             (var@9,3 :`x.32 . string.0.sysvq0asl@N,~p
+              (call filled.0. no.0@7 name.1@B 6@H))
+             (call@5,3 add.2.sysvq0asl code.0~5 `x.32@4))
+            (call =destroy.2.sysvq0asl `x.32)
+            (call =destroy.2.sysvq0asl `x.31)
+            (call =destroy.2.sysvq0asl `x.30)
+            (call =destroy.2.sysvq0asl `dc.2))))
+         (asgn@2,9 i.4
+          (add@4
+           (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)i.4~2 1@2))
+         (call =destroy.2.sysvq0asl `x.26)
+         (call =destroy.2.sysvq0asl name.1)))
+       (asgn@A `x.25
+        (call count.0. list.2@6))
+       (continue
+        (lt@8 i.4~2 `x.25@2))))).@A)
+   (lab@,D :´lx.3)
+   (call =destroy.2.sysvq0asl `dc.1)
+   (call =destroy.2.sysvq0asl starred.0)))
+ (proc :declareBackendsImpl.0.
+  (params@M)
+  (ptr@D,2J,/root/.local/nimony/lib/std/macros.nim `t.0.IArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2a.mac1mls2a)
+  (pragmas
+   (smry writeGlobal readGlobal callsUnknown))
+  (stmts@2,1
+   (var@C,2 :result.0 .
+    (ptr@D,2J,/root/.local/nimony/lib/std/macros.nim `t.0.IArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2a.mac1mls2a).@D,2J,/root/.local/nimony/lib/std/macros.nim)
+   (call@C,2 =wasmoved_ArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2a.0.
+    (haddr result.0))
+   (stmts@,1,../src/narry/compat/backendsbody.nim
+    (var@4,1a :list.3 . string.0.sysvq0asl@T,M,../src/narry/compat/backends.nim
+     (oconstr@7 string.0.sysvq0asl
+      (kv bytes.0 8097881339286545406u)
+      (kv more.0
+       (addr strlit.0.I10594204051413813567.))))
+    (var@9,1b :`x.33 .
+     (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+     (call len.4.sysvq0asl extra.0.~6))
+    (ite@,1b
+     (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim 0@F,1c,../src/narry/compat/backendsbody.nim `x.33@9,1c,../src/narry/compat/backendsbody.nim)
+     (stmts@I
+      (scope
+       (var@C :`x.34 . string.0.sysvq0asl@G,Gk,/root/.local/nimony/lib/std/system/stringimpl.nim
+        (call &.3.sysvq0asl list.3~5
+         (oconstr@2 string.0.sysvq0asl
+          (kv bytes.0 11265u)
+          (kv more.0
+           (nil)))))
+       (var@I :`lhs.0 . string.0.sysvq0asl@T,M,../src/narry/compat/backends.nim
+        (call &.3.sysvq0asl `x.34~6 extra.0.@2))
+       (call@5 =destroy.2.sysvq0asl list.3)
+       (asgn@5 list.3 `lhs.0@D)
+       (call =destroy.2.sysvq0asl `x.34))).@I)
+    (var@4,1c :total.0 .
+     (i@2,~1N 64)
+     (call@8 count.0. list.3@6))
+    (var@4,1d :code.1 . string.0.sysvq0asl@T,M,../src/narry/compat/backends.nim
+     (oconstr@7 string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil))))
+    (var@4,1e :i.5 .
+     (i@2,~1P 64)0@4)
+    (call@5,1h add.2.sysvq0asl
+     (haddr~5 code.1)
+     (oconstr@4 string.0.sysvq0asl
+      (kv bytes.0 2314861639263417598u)
+      (kv more.0
+       (addr strlit.0.I15075457099805517741.))))
+    (ite@8,1i
+     (lt i.5~2 total.0@2)
+     (stmts
+      (loop
+       (stmts
+        (stmts~6,1
+         (scope
+          (ite
+           (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim 0@9,1k,../src/narry/compat/backendsbody.nim i.5@5,1k,../src/narry/compat/backendsbody.nim)
+           (stmts@A
+            (scope
+             (call@5 add.2.sysvq0asl
+              (haddr~5 code.1)
+              (oconstr@4 string.0.sysvq0asl
+               (kv bytes.0 2108418u)
+               (kv more.0
+                (nil)))))).@J)
+          (var@O,1 :`x.35 . string.0.sysvq0asl~2,~1C
+           (call nth.0. list.3@4 i.5@A))
+          (var@G,1 :`x.36 . string.0.sysvq0asl~5,~1a
+           (call capital.0. `x.35@8))
+          (var@E,1 :`x.37 . string.0.sysvq0asl@G,Gk,/root/.local/nimony/lib/std/system/stringimpl.nim
+           (call &.3.sysvq0asl
+            (oconstr~5 string.0.sysvq0asl
+             (kv bytes.0 7037442u)
+             (kv more.0
+              (nil)))`x.36@2))
+          (call@5,1 add.2.sysvq0asl
+           (haddr~5 code.1)`x.37@9)
+          (asgn@2,2 i.5
+           (add@4
+            (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)i.5~2 1@2))
+          (call =destroy.2.sysvq0asl `x.37)
+          (call =destroy.2.sysvq0asl `x.36)
+          (call =destroy.2.sysvq0asl `x.35)))
+        (continue
+         (lt i.5~2 total.0@2))))).@2)
+    (lab@8,1i :´lx.1)
+    (call@5,1m add.2.sysvq0asl
+     (haddr~5 code.1)
+     (oconstr@4 string.0.sysvq0asl
+      (kv bytes.0 7021800393061436158u)
+      (kv more.0
+       (addr strlit.0.I6974898841878674440.))))
+    (asgn@2,1n i.5 0@2)
+    (ite@8,1o
+     (lt i.5~2 total.0@2)
+     (stmts
+      (loop
+       (stmts
+        (stmts~6,1
+         (scope
+          (var@X :`x.38 . string.0.sysvq0asl~B,~1H
+           (call nth.0. list.3@4 i.5@A))
+          (var@9 :`x.39 . string.0.sysvq0asl@R,~17
+           (call filled.0.
+            (oconstr@7 string.0.sysvq0asl
+             (kv bytes.0 2322251176397402110u)
+             (kv more.0
+              (addr strlit.0.I7947236637177613687.)))`x.38@O 4@c))
+          (call@5 add.2.sysvq0asl
+           (haddr~5 code.1)`x.39@4)
+          (asgn@2,1 i.5
+           (add@4
+            (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)i.5~2 1@2))
+          (call =destroy.2.sysvq0asl `x.39)
+          (call =destroy.2.sysvq0asl `x.38)))
+        (continue
+         (lt i.5~2 total.0@2))))).@2)
+    (lab@8,1o :´lx.3)
+    (call@,1s request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 2915026762698157822u)
+      (kv more.0
+       (addr strlit.0.I15308707943818667379.)))
+     (oconstr@o string.0.sysvq0asl
+      (kv bytes.0 25089u)
+      (kv more.0
+       (nil)))
+     (oconstr@t string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil)))
+     (oconstr@x string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I8653201991364061531.)))
+     (oconstr@1G string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil))))
+    (call@,1t request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 4716224768535454974u)
+      (kv more.0
+       (addr strlit.0.I6735419650936328534.)))
+     (oconstr@u string.0.sysvq0asl
+      (kv bytes.0 25089u)
+      (kv more.0
+       (nil)))
+     (oconstr@z string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7306000154021623806u)
+      (kv more.0
+       (addr strlit.0.I12779728044354406260.)))
+     (oconstr@1R,1 string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil))))
+    (call@,1v request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 7073031039242823934u)
+      (kv more.0
+       (addr strlit.0.I3762986875252936923.)))
+     (oconstr@10 string.0.sysvq0asl
+      (kv bytes.0 25089u)
+      (kv more.0
+       (nil)))
+     (oconstr@15 string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil)))
+     (oconstr@19 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I9815387380829783887.)))
+     (oconstr@1f string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil))))
+    (call@5,1w add.2.sysvq0asl
+     (haddr~5 code.1)
+     (oconstr@4 string.0.sysvq0asl
+      (kv bytes.0 7017206780840276222u)
+      (kv more.0
+       (addr strlit.0.I10625982643638793250.))))
+    (var@12,1x :`x.40 . string.0.sysvq0asl@G,Gk,/root/.local/nimony/lib/std/system/stringimpl.nim
+     (call &.3.sysvq0asl
+      (oconstr~t string.0.sysvq0asl
+       (kv bytes.0 7020021530607382782u)
+       (kv more.0
+        (addr strlit.0.I7436395640333873249.)))
+      (oconstr~t,1 string.0.sysvq0asl
+       (kv bytes.0 2912818926047994110u)
+       (kv more.0
+        (addr strlit.0.I16182645589392521961.)))))
+    (call@5,1x add.2.sysvq0asl
+     (haddr~5 code.1)`x.40@x)
+    (asgn@2,21 i.5 0@2)
+    (ite@8,22
+     (lt i.5~2 total.0@2)
+     (stmts
+      (loop
+       (stmts
+        (stmts~6,1
+         (scope
+          (var@1V,1 :`dc.3 . string.0.sysvq0asl
+           (call newStringOfCap.0.sysvq0asl 153))
+          (call@1V,1 add.2.sysvq0asl
+           (haddr `dc.3)
+           (oconstr~1F,~1 string.0.sysvq0asl
+            (kv bytes.0 8606133024371929342u)
+            (kv more.0
+             (addr strlit.0.I10451900438889908353.))))
+          (call@1V,1 add.2.sysvq0asl
+           (haddr `dc.3)
+           (oconstr~1T string.0.sysvq0asl
+            (kv bytes.0 3341988022708084990u)
+            (kv more.0
+             (addr strlit.0.I10737333199471199933.))))
+          (call@1V,1 add.2.sysvq0asl
+           (haddr `dc.3)
+           (oconstr~1T,1 string.0.sysvq0asl
+            (kv bytes.0 7815279607914963198u)
+            (kv more.0
+             (addr strlit.0.I3172050582465337972.))))
+          (var@L,2 :`x.41 . string.0.sysvq0asl@1,~1X
+           (call nth.0. list.3@4 i.5@A))
+          (var@9 :`x.42 . string.0.sysvq0asl@R,~1L
+           (call filled.0. `dc.3@1M,1 `x.41@C,2 0@Q,2))
+          (call@5 add.2.sysvq0asl
+           (haddr~5 code.1)`x.42@4)
+          (var@1O,3 :`x.43 . string.0.sysvq0asl~12,~1Y
+           (call nth.0. list.3@4 i.5@A))
+          (var@9,3 :`x.44 . string.0.sysvq0asl@R,~1O
+           (call filled.0.
+            (oconstr@7 string.0.sysvq0asl
+             (kv bytes.0 8313961998546268414u)
+             (kv more.0
+              (addr strlit.0.I5622564605389347549.)))`x.43@1F 0@1T))
+          (call@5,3 add.2.sysvq0asl
+           (haddr~5 code.1)`x.44@4)
+          (asgn@2,4 i.5
+           (add@4
+            (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)i.5~2 1@2))
+          (call =destroy.2.sysvq0asl `x.44)
+          (call =destroy.2.sysvq0asl `x.43)
+          (call =destroy.2.sysvq0asl `x.42)
+          (call =destroy.2.sysvq0asl `x.41)
+          (call =destroy.2.sysvq0asl `dc.3)))
+        (continue
+         (lt i.5~2 total.0@2))))).@2)
+    (lab@8,22 :´lx.5)
+    (call@,2B request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 8377088315634246910u)
+      (kv more.0
+       (addr strlit.0.I15722294386911760911.)))
+     (oconstr@m string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@u string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil)))
+     (oconstr@y string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I18320431931931052214.)))
+     (oconstr@1O string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil))))
+    (call@,2C request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 8377088315230811134u)
+      (kv more.0
+       (addr strlit.0.I8754632762723904180.)))
+     (oconstr@p string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@x string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil)))
+     (oconstr@11 string.0.sysvq0asl
+      (kv bytes.0 7309949556989454590u)
+      (kv more.0
+       (addr strlit.0.I13468931165663970502.)))
+     (oconstr@1W string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil))))
+    (call@,2D request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 2915026758202780926u)
+      (kv more.0
+       (addr strlit.0.I14245214055386020795.)))
+     (oconstr@1A string.0.sysvq0asl
+      (kv bytes.0 25089u)
+      (kv more.0
+       (nil)))
+     (oconstr@1F string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I11176382546110308116.)))
+     (oconstr@13,1 string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil))))
+    (call@,2F request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 4716224789790947070u)
+      (kv more.0
+       (addr strlit.0.I11309333686512043087.)))
+     (oconstr@10 string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@18 string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil)))
+     (oconstr@1C string.0.sysvq0asl
+      (kv bytes.0 7309949556989454590u)
+      (kv more.0
+       (addr strlit.0.I7757986056581796169.)))
+     (oconstr@1i string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil))))
+    (call@,2G request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 2915026848648750078u)
+      (kv more.0
+       (addr strlit.0.I5579793865049935163.)))
+     (oconstr@x string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@15 string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7233182462692912382u)
+      (kv more.0
+       (addr strlit.0.I10301386577592234301.)))
+     (oconstr@11,1 string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil))))
+    (call@,2J request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 8377105906913998078u)
+      (kv more.0
+       (addr strlit.0.I2901383869109652553.)))
+     (oconstr@y string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@16 string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7306000154021623806u)
+      (kv more.0
+       (addr strlit.0.I11147161787483237790.)))
+     (oconstr@2I,1 string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil))))
+    (call@,2L request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 8462337837129426686u)
+      (kv more.0
+       (addr strlit.0.I13223361873664880159.)))
+     (oconstr@1C string.0.sysvq0asl
+      (kv bytes.0 25089u)
+      (kv more.0
+       (nil)))
+     (oconstr@1H string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7306000154021623806u)
+      (kv more.0
+       (addr strlit.0.I12355812357993890287.)))
+     (oconstr@2E,1 string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil))))
+    (call@,2N request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 4712002626486101758u)
+      (kv more.0
+       (addr strlit.0.I8906663738619632675.)))
+     (oconstr@1h string.0.sysvq0asl
+      (kv bytes.0 25089u)
+      (kv more.0
+       (nil)))
+     (oconstr@1m string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I4692235050497435269.)))
+     (oconstr@1H,1 string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil))))
+    (call@,2R request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 8377110314053694974u)
+      (kv more.0
+       (addr strlit.0.I6779029700377296497.)))
+     (oconstr@1B string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1J string.0.sysvq0asl
+      (kv bytes.0 7882825768275895294u)
+      (kv more.0
+       (addr strlit.0.I2886234072686661957.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7233182462692912382u)
+      (kv more.0
+       (addr strlit.0.I3745750308638203680.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I1845451213948052934.))))
+    (call@,2U request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 4717927847437099774u)
+      (kv more.0
+       (addr strlit.0.I18128508307767077209.)))
+     (oconstr@1G string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1O string.0.sysvq0asl
+      (kv bytes.0 7882825768275895294u)
+      (kv more.0
+       (addr strlit.0.I2886234072686661957.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7233182462692912382u)
+      (kv more.0
+       (addr strlit.0.I8432252601087830660.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I1845451213948052934.))))
+    (call@,2X request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 4712296252060164606u)
+      (kv more.0
+       (addr strlit.0.I15103985906696093528.)))
+     (oconstr@1M string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1U string.0.sysvq0asl
+      (kv bytes.0 7882825768275895294u)
+      (kv more.0
+       (addr strlit.0.I2886234072686661957.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7233182462692912382u)
+      (kv more.0
+       (addr strlit.0.I2093263239672894374.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I1845451213948052934.))))
+    (call@,2a request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 4716503997025186814u)
+      (kv more.0
+       (addr strlit.0.I1133049447600760675.)))
+     (oconstr@15 string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1D string.0.sysvq0asl
+      (kv bytes.0 7882825768275895294u)
+      (kv more.0
+       (addr strlit.0.I2886234072686661957.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7233182462692912382u)
+      (kv more.0
+       (addr strlit.0.I18284814943227800043.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I1845451213948052934.))))
+    (call@,2f request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 2915026796924922366u)
+      (kv more.0
+       (addr strlit.0.I5159242353502465089.)))
+     (oconstr@1L string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1T string.0.sysvq0asl
+      (kv bytes.0 7306085757198885886u)
+      (kv more.0
+       (addr strlit.0.I9359666970227421640.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7309949556989454590u)
+      (kv more.0
+       (addr strlit.0.I14803561307737111598.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I2078771856033890645.))))
+    (call@,2i request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 7882834581616161790u)
+      (kv more.0
+       (addr strlit.0.I6468629001722682135.)))
+     (oconstr@1R string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1Z string.0.sysvq0asl
+      (kv bytes.0 7306085757198885886u)
+      (kv more.0
+       (addr strlit.0.I9359666970227421640.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7882834581616161790u)
+      (kv more.0
+       (addr strlit.0.I16602861516483545234.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2605459289499856126u)
+      (kv more.0
+       (addr strlit.0.I7930997327858505522.))))
+    (call@,2l request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 8377088332545554430u)
+      (kv more.0
+       (addr strlit.0.I17407883767150522658.)))
+     (oconstr@u string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@12 string.0.sysvq0asl
+      (kv bytes.0 7306085757198885886u)
+      (kv more.0
+       (addr strlit.0.I9359666970227421640.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7948683417991935998u)
+      (kv more.0
+       (addr strlit.0.I5640619631773496643.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2605459289499856126u)
+      (kv more.0
+       (addr strlit.0.I7930997327858505522.))))
+    (call@,2o request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 8243122736170497022u)
+      (kv more.0
+       (addr strlit.0.I15520758926240868813.)))
+     (oconstr@1S string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1a string.0.sysvq0asl
+      (kv bytes.0 7306085757198885886u)
+      (kv more.0
+       (addr strlit.0.I9359666970227421640.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 8243122736170497022u)
+      (kv more.0
+       (addr strlit.0.I10255625576206717388.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2605459289499856126u)
+      (kv more.0
+       (addr strlit.0.I7930997327858505522.))))
+    (call@,2r request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 7089058839117592574u)
+      (kv more.0
+       (addr strlit.0.I17909273213112920550.)))
+     (oconstr@p string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@x string.0.sysvq0asl
+      (kv bytes.0 7306085757198885886u)
+      (kv more.0
+       (addr strlit.0.I9359666970227421640.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I3733178354383273749.)))
+     (oconstr@W,1 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I4832429025189246524.))))
+    (call@,2t request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 2915026788301106430u)
+      (kv more.0
+       (addr strlit.0.I10294787787834918522.)))
+     (oconstr@e string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@m string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7017488302893201406u)
+      (kv more.0
+       (addr strlit.0.I315783276282281241.)))
+     (oconstr@1y,1 string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil))))
+    (call@,2x request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 8315162691064067070u)
+      (kv more.0
+       (addr strlit.0.I13277435698854274847.)))
+     (oconstr@13 string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1B string.0.sysvq0asl
+      (kv bytes.0 8603398483134735358u)
+      (kv more.0
+       (addr strlit.0.I10324758623023592295.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I7206406638422081364.)))
+     (oconstr@U,1 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I2594756016140938113.))))
+    (call@,2z request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 4716506256077385726u)
+      (kv more.0
+       (addr strlit.0.I8893484775975974121.)))
+     (oconstr@x string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@15 string.0.sysvq0asl
+      (kv bytes.0 8603398483134735358u)
+      (kv more.0
+       (addr strlit.0.I10324758623023592295.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I1475556182258058907.)))
+     (oconstr@T,1 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I5169249215954486989.))))
+    (call@,31 request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 5580915905177089022u)
+      (kv more.0
+       (addr strlit.0.I12713958262208100734.)))
+     (oconstr@v string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@13 string.0.sysvq0asl
+      (kv bytes.0 8603398483134735358u)
+      (kv more.0
+       (addr strlit.0.I10324758623023592295.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I12926463674966752665.)))
+     (oconstr@f,1 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I4832429025189246524.))))
+    (call@,33 request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 4717927907549605374u)
+      (kv more.0
+       (addr strlit.0.I9507645504358923182.)))
+     (oconstr@10 string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@18 string.0.sysvq0asl
+      (kv bytes.0 8603398483134735358u)
+      (kv more.0
+       (addr strlit.0.I10324758623023592295.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I11603992695283359295.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I9124903651206250854.))))
+    (call@,38 request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 7309449296462836478u)
+      (kv more.0
+       (addr strlit.0.I6152147966374243538.)))
+     (oconstr@1X string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1f string.0.sysvq0asl
+      (kv bytes.0 8097868312565867518u)
+      (kv more.0
+       (addr strlit.0.I27603648776043968.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7233182462692912382u)
+      (kv more.0
+       (addr strlit.0.I3986777716883283122.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I11802444333184104782.))))
+    (call@,3B request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 7310597208060293374u)
+      (kv more.0
+       (addr strlit.0.I18032806895164366588.)))
+     (oconstr@1G string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1O string.0.sysvq0asl
+      (kv bytes.0 8097868312565867518u)
+      (kv more.0
+       (addr strlit.0.I27603648776043968.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7233182462692912382u)
+      (kv more.0
+       (addr strlit.0.I12917325017672449505.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I11802444333184104782.))))
+    (call@,3E request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 8377088259530716158u)
+      (kv more.0
+       (addr strlit.0.I4350290913131614495.)))
+     (oconstr@1S string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1a string.0.sysvq0asl
+      (kv bytes.0 8097868312565867518u)
+      (kv more.0
+       (addr strlit.0.I27603648776043968.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7233182462692912382u)
+      (kv more.0
+       (addr strlit.0.I4113506105174550301.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I11802444333184104782.))))
+    (call@,3H request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 2915026788300714238u)
+      (kv more.0
+       (addr strlit.0.I17333567728023108643.)))
+     (oconstr@1C string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1K string.0.sysvq0asl
+      (kv bytes.0 8097868312565867518u)
+      (kv more.0
+       (addr strlit.0.I27603648776043968.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7233182462692912382u)
+      (kv more.0
+       (addr strlit.0.I552474786154153813.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I11802444333184104782.))))
+    (call@,3K request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 7017563014017737470u)
+      (kv more.0
+       (addr strlit.0.I14900354106494735574.)))
+     (oconstr@1L string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1T string.0.sysvq0asl
+      (kv bytes.0 8097868312565867518u)
+      (kv more.0
+       (addr strlit.0.I27603648776043968.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7233182462692912382u)
+      (kv more.0
+       (addr strlit.0.I14150843979041100865.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I11802444333184104782.))))
+    (call@,3N request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 7020671358923793662u)
+      (kv more.0
+       (addr strlit.0.I217333253176594368.)))
+     (oconstr@1E string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1M string.0.sysvq0asl
+      (kv bytes.0 8097868312565867518u)
+      (kv more.0
+       (addr strlit.0.I27603648776043968.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7233182462692912382u)
+      (kv more.0
+       (addr strlit.0.I13539092108493132532.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I11802444333184104782.))))
+    (call@,3S request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 4712281940959785726u)
+      (kv more.0
+       (addr strlit.0.I10127122771254127202.)))
+     (oconstr@1j string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1r string.0.sysvq0asl
+      (kv bytes.0 8458997404855788542u)
+      (kv more.0
+       (addr strlit.0.I11215587783079213883.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7233182462692912382u)
+      (kv more.0
+       (addr strlit.0.I13508315953694898836.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I10097405729660781114.))))
+    (call@,3V request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 2915026801151669246u)
+      (kv more.0
+       (addr strlit.0.I780466214431461093.)))
+     (oconstr@1M string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1U string.0.sysvq0asl
+      (kv bytes.0 8458997404855788542u)
+      (kv more.0
+       (addr strlit.0.I11215587783079213883.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7233182462692912382u)
+      (kv more.0
+       (addr strlit.0.I1676669536787324807.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I10097405729660781114.))))
+    (call@,3a request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 2915026801286671102u)
+      (kv more.0
+       (addr strlit.0.I17372330948249188669.)))
+     (oconstr@1N string.0.sysvq0asl
+      (kv bytes.0 3484505680673599742u)
+      (kv more.0
+       (addr strlit.0.I15059825467588126266.)))
+     (oconstr@1c string.0.sysvq0asl
+      (kv bytes.0 7021800394407896062u)
+      (kv more.0
+       (addr strlit.0.I16001879913878281575.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7959953051549267710u)
+      (kv more.0
+       (addr strlit.0.I2333400151456344191.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I6210780644746439760.))))
+    (call@,3d request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 2915026762664604926u)
+      (kv more.0
+       (addr strlit.0.I13876089840207552639.)))
+     (oconstr@1H string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1P string.0.sysvq0asl
+      (kv bytes.0 7021800394407896062u)
+      (kv more.0
+       (addr strlit.0.I16001879913878281575.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7233182462692912382u)
+      (kv more.0
+       (addr strlit.0.I3582309156122578761.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I11048289343544914949.))))
+    (call@,3g request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 2915026827207472126u)
+      (kv more.0
+       (addr strlit.0.I4265487868006387274.)))
+     (oconstr@1Q string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1Y string.0.sysvq0asl
+      (kv bytes.0 7021800394407896062u)
+      (kv more.0
+       (addr strlit.0.I16001879913878281575.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7233182462692912382u)
+      (kv more.0
+       (addr strlit.0.I16823139480383241801.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I11048289343544914949.))))
+    (call@,3j request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 8390891597192126974u)
+      (kv more.0
+       (addr strlit.0.I3785838589198274280.)))
+     (oconstr@1T string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1b string.0.sysvq0asl
+      (kv bytes.0 7021800394407896062u)
+      (kv more.0
+       (addr strlit.0.I16001879913878281575.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7233182462692912382u)
+      (kv more.0
+       (addr strlit.0.I6037888930629779997.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I11048289343544914949.))))
+    (call@,3m request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 4713126352954684414u)
+      (kv more.0
+       (addr strlit.0.I4787553058196052698.)))
+     (oconstr@1K string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1S string.0.sysvq0asl
+      (kv bytes.0 7021800394407896062u)
+      (kv more.0
+       (addr strlit.0.I16001879913878281575.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7233182462692912382u)
+      (kv more.0
+       (addr strlit.0.I352444105160157891.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I11048289343544914949.))))
+    (call@,3r request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 5798500460539244030u)
+      (kv more.0
+       (addr strlit.0.I16011374545022949050.)))
+     (oconstr@19 string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1H string.0.sysvq0asl
+      (kv bytes.0 8389209181342753790u)
+      (kv more.0
+       (addr strlit.0.I4908361493585924450.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7233182462692912382u)
+      (kv more.0
+       (addr strlit.0.I13603539499698843476.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I7210649153483102594.))))
+    (call@,3w request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 7518589653578053630u)
+      (kv more.0
+       (addr strlit.0.I4691537472388357803.)))
+     (oconstr@15 string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1D string.0.sysvq0asl
+      (kv bytes.0 7742639169605821438u)
+      (kv more.0
+       (addr strlit.0.I8682369917938986510.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 7518589653578053630u)
+      (kv more.0
+       (addr strlit.0.I6576993082504115322.)))
+     (oconstr@2,2 string.0.sysvq0asl
+      (kv bytes.0 2605459289499856126u)
+      (kv more.0
+       (addr strlit.0.I9737846650692625627.))))
+    (var@1o,42 :`x.45 . string.0.sysvq0asl@G,Gk,/root/.local/nimony/lib/std/system/stringimpl.nim
+     (call &.3.sysvq0asl
+      (oconstr~1m string.0.sysvq0asl
+       (kv bytes.0 7020109203824015102u)
+       (kv more.0
+        (addr strlit.0.I5968323759452778210.)))
+      (oconstr~1m,1 string.0.sysvq0asl
+       (kv bytes.0 7813780973587358718u)
+       (kv more.0
+        (addr strlit.0.I14004272034931235471.)))))
+    (call@,41 request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 5726734163968090878u)
+      (kv more.0
+       (addr strlit.0.I3177997960607481384.)))
+     (oconstr@1f string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1n string.0.sysvq0asl
+      (kv bytes.0 8319667291384013822u)
+      (kv more.0
+       (addr strlit.0.I7775918726302501387.)))`x.45@1o,1
+     (oconstr@2,3 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I1325900394636402670.))))
+    (call@,45 request.0.
+     (haddr@8 code.1)list.3@E
+     (oconstr@K string.0.sysvq0asl
+      (kv bytes.0 4712300546758833662u)
+      (kv more.0
+       (addr strlit.0.I12426984676064398952.)))
+     (oconstr@1F string.0.sysvq0asl
+      (kv bytes.0 461208707332u)
+      (kv more.0
+       (nil)))
+     (oconstr@1N string.0.sysvq0asl
+      (kv bytes.0 8319667291384013822u)
+      (kv more.0
+       (addr strlit.0.I7775918726302501387.)))
+     (oconstr@2,1 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I337149964975449314.)))
+     (oconstr@d,1 string.0.sysvq0asl
+      (kv bytes.0 2338613358215131902u)
+      (kv more.0
+       (addr strlit.0.I4832429025189246524.))))
+    (asgn@7,48 result.0
+     (call@2 parseStmt.0.mac1mls2a code.1@A)))
+   (call =destroy.2.sysvq0asl `x.45)
+   (call =destroy.2.sysvq0asl `x.40)
+   (call =destroy.2.sysvq0asl code.1)
+   (call =destroy.2.sysvq0asl list.3)
+   (ret@J,49,../src/narry/compat/backendsbody.nim result.0)))
+ (proc :main.0.
+  (params).
+  (pragmas
+   (smry writeGlobal readGlobal callsUnknown))
+  (stmts
+   (var :`x.46 .
+    (ptr@D,2J,/root/.local/nimony/lib/std/macros.nim `t.0.IArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2a.mac1mls2a)
+    (call loadInput.0.mac1mls2a))
+   (var :output.0 .
+    (ptr@D,2J,/root/.local/nimony/lib/std/macros.nim `t.0.IArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2a.mac1mls2a)
+    (call declareBackendsImpl.0.))
+   (call saveOutput.0.mac1mls2a output.0)
+   (scope
+    (scope
+     (ite output.0
+      (stmts
+       (var :`x`h.2 .
+        (bool@J,H,/root/.local/nimony/lib/std/system/atomicarc.nim)
+        (call arcDec.0.sysvq0asl
+         (addr
+          (dot
+           (deref output.0)r.00 0))))
+       (ite `x`h.2
+        (stmts
+         (call =destroy_SX4eimX4eodeX2eX4fbjX2e0X2emac1mls2a.0.mac1mls2a
+          (haddr
+           (dot
+            (deref output.0)d.00 0)))
+         (call deallocFixed.0.sysvq0asl output.0)).)).)
+     (lab :returnLabel`h.3)))
+   (scope
+    (scope
+     (ite `x.46
+      (stmts
+       (var :`x`h.5 .
+        (bool@J,H,/root/.local/nimony/lib/std/system/atomicarc.nim)
+        (call arcDec.0.sysvq0asl
+         (addr
+          (dot
+           (deref `x.46)r.00 0))))
+       (ite `x`h.5
+        (stmts
+         (call =destroy_SX4eimX4eodeX2eX4fbjX2e0X2emac1mls2a.0.mac1mls2a
+          (haddr
+           (dot
+            (deref `x.46)d.00 0)))
+         (call deallocFixed.0.sysvq0asl `x.46)).)).)
+     (lab :returnLabel`h.6)))))
+ (proc :=wasmoved_ArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2a.0.
+  (params
+   (param :dest.0 .
+    (ptr
+     (ptr@D,2J,/root/.local/nimony/lib/std/macros.nim `t.0.IArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2a.mac1mls2a)))).@D,2J,/root/.local/nimony/lib/std/macros.nim
+  (pragmas
+   (smry
+    (param 0 0 reads writes)))
+  (stmts
+   (asgn
+    (deref dest.0)
+    (nil))))
+ (type@D,2J,/root/.local/nimony/lib/std/macros.nim :`t.0.IArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2a.mac1mls2a .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . NimNode.Obj.0.mac1mls2a@4)))
+ (gvar :`iniGuard.0. .
+  (bool).)
+ (proc :`ini.0.
+  (params).
+  (pragmas
+   (noinline)
+   (smry writeGlobal readGlobal callsUnknown))
+  (stmts
+   (if
+    (elif `iniGuard.0.
+     (stmts
+      (ret .))))
+   (asgn `iniGuard.0.
+    (true))
+   (call `ini.0.sysvq0asl)
+   (call `ini.0.syn1lfpjv)
+   (call `ini.0.vfsc9jn7)
+   (call `ini.0.nifrvbbuv)
+   (call `ini.0.nim09iemr)
+   (call main.0.)))
+ (type :`cchar.0.
+  (pragmas
+   (importc "char")
+   (nodecl))
+  (i 8))
+ (gvar :`nimEnviron.0.
+  (pragmas
+   (exportc "nimEnviron"))
+  (ptr
+   (ptr
+    (c 8))).)
+ (gvar :`cmdCount.0.
+  (pragmas
+   (exportc "cmdCount"))
+  (i 32).)
+ (gvar :`cmdLine.0.
+  (pragmas
+   (exportc "cmdLine"))
+  (ptr
+   (ptr
+    (c 8))).)
+ (proc :`main.0.
+  (params
+   (param :`argc.0. .
+    (i 32))
+   (param :`argv.0. .
+    (ptr
+     (ptr `cchar.0.)))
+   (param :`envp.0. .
+    (ptr
+     (ptr `cchar.0.))))
+  (i 32)
+  (pragmas
+   (exportc "main")
+   (smry writeGlobal readGlobal callsUnknown
+    (param 0 0 reads)
+    (param 1 1 reads)
+    (param 2 2 reads)))
+  (stmts
+   (asgn `cmdCount.0. `argc.0.)
+   (asgn `cmdLine.0.
+    (cast
+     (ptr
+      (ptr
+       (c 8)))`argv.0.))
+   (asgn `nimEnviron.0.
+    (cast
+     (ptr
+      (ptr
+       (c 8)))`envp.0.))
+   (call `ini.0.)
+   (call cExit.0.sysvq0asl programResult.0.sysvq0asl)
+   (ret
+    (conv
+     (i 32)programResult.0.sysvq0asl)))))(.index@2,J,../src/narry/compat/backends.nim
+ (h strlit.0.I9534365266386059938. 81)
+ (h strlit.0.I16318432151263826210. 242)
+ (h strlit.0.I370539841605931400. 243)
+ (h strlit.0.I4038714348273294906. 228)
+ (h strlit.0.I13818421300490158252. 238)
+ (h strlit.0.I10594204051413813567. 232)
+ (h strlit.0.I15075457099805517741. 225)
+ (h strlit.0.I6974898841878674440. 249)
+ (h strlit.0.I7947236637177613687. 269)
+ (h strlit.0.I15308707943818667379. 234)
+ (h strlit.0.I8653201991364061531. 252)
+ (h strlit.0.I6735419650936328534. 234)
+ (h strlit.0.I12779728044354406260. 261)
+ (h strlit.0.I3762986875252936923. 314)
+ (h strlit.0.I9815387380829783887. 265)
+ (h strlit.0.I10625982643638793250. 246)
+ (h strlit.0.I7436395640333873249. 283)
+ (h strlit.0.I16182645589392521961. 282)
+ (h strlit.0.I10451900438889908353. 291)
+ (h strlit.0.I10737333199471199933. 293)
+ (h strlit.0.I3172050582465337972. 321)
+ (h strlit.0.I5622564605389347549. 232)
+ (h strlit.0.I15722294386911760911. 300)
+ (h strlit.0.I18320431931931052214. 250)
+ (h strlit.0.I8754632762723904180. 244)
+ (h strlit.0.I13468931165663970502. 256)
+ (h strlit.0.I14245214055386020795. 254)
+ (h strlit.0.I11176382546110308116. 280)
+ (h strlit.0.I11309333686512043087. 294)
+ (h strlit.0.I7757986056581796169. 268)
+ (h strlit.0.I5579793865049935163. 254)
+ (h strlit.0.I10301386577592234301. 264)
+ (h strlit.0.I2901383869109652553. 288)
+ (h strlit.0.I11147161787483237790. 265)
+ (h strlit.0.I13223361873664880159. 386)
+ (h strlit.0.I12355812357993890287. 282)
+ (h strlit.0.I8906663738619632675. 382)
+ (h strlit.0.I4692235050497435269. 320)
+ (h strlit.0.I6779029700377296497. 307)
+ (h strlit.0.I2886234072686661957. 280)
+ (h strlit.0.I3745750308638203680. 232)
+ (h strlit.0.I1845451213948052934. 292)
+ (h strlit.0.I18128508307767077209. 273)
+ (h strlit.0.I8432252601087830660. 286)
+ (h strlit.0.I15103985906696093528. 299)
+ (h strlit.0.I2093263239672894374. 294)
+ (h strlit.0.I1133049447600760675. 299)
+ (h strlit.0.I18284814943227800043. 272)
+ (h strlit.0.I5159242353502465089. 302)
+ (h strlit.0.I9359666970227421640. 294)
+ (h strlit.0.I14803561307737111598. 228)
+ (h strlit.0.I2078771856033890645. 259)
+ (h strlit.0.I6468629001722682135. 300)
+ (h strlit.0.I16602861516483545234. 300)
+ (h strlit.0.I7930997327858505522. 247)
+ (h strlit.0.I17407883767150522658. 279)
+ (h strlit.0.I5640619631773496643. 260)
+ (h strlit.0.I15520758926240868813. 240)
+ (h strlit.0.I10255625576206717388. 298)
+ (h strlit.0.I17909273213112920550. 266)
+ (h strlit.0.I3733178354383273749. 253)
+ (h strlit.0.I4832429025189246524. 247)
+ (h strlit.0.I10294787787834918522. 231)
+ (h strlit.0.I315783276282281241. 240)
+ (h strlit.0.I13277435698854274847. 349)
+ (h strlit.0.I10324758623023592295. 275)
+ (h strlit.0.I7206406638422081364. 226)
+ (h strlit.0.I2594756016140938113. 245)
+ (h strlit.0.I8893484775975974121. 266)
+ (h strlit.0.I1475556182258058907. 264)
+ (h strlit.0.I5169249215954486989. 244)
+ (h strlit.0.I12713958262208100734. 258)
+ (h strlit.0.I12926463674966752665. 259)
+ (h strlit.0.I9507645504358923182. 257)
+ (h strlit.0.I11603992695283359295. 267)
+ (h strlit.0.I9124903651206250854. 245)
+ (h strlit.0.I6152147966374243538. 303)
+ (h strlit.0.I27603648776043968. 308)
+ (h strlit.0.I3986777716883283122. 224)
+ (h strlit.0.I11802444333184104782. 303)
+ (h strlit.0.I18032806895164366588. 289)
+ (h strlit.0.I12917325017672449505. 290)
+ (h strlit.0.I4350290913131614495. 297)
+ (h strlit.0.I4113506105174550301. 297)
+ (h strlit.0.I17333567728023108643. 313)
+ (h strlit.0.I552474786154153813. 282)
+ (h strlit.0.I14900354106494735574. 296)
+ (h strlit.0.I14150843979041100865. 295)
+ (h strlit.0.I217333253176594368. 302)
+ (h strlit.0.I13539092108493132532. 282)
+ (h strlit.0.I10127122771254127202. 300)
+ (h strlit.0.I11215587783079213883. 323)
+ (h strlit.0.I13508315953694898836. 229)
+ (h strlit.0.I10097405729660781114. 310)
+ (h strlit.0.I780466214431461093. 262)
+ (h strlit.0.I1676669536787324807. 292)
+ (h strlit.0.I17372330948249188669. 297)
+ (h strlit.0.I15059825467588126266. 297)
+ (h strlit.0.I16001879913878281575. 234)
+ (h strlit.0.I2333400151456344191. 230)
+ (h strlit.0.I6210780644746439760. 361)
+ (h strlit.0.I13876089840207552639. 288)
+ (h strlit.0.I3582309156122578761. 287)
+ (h strlit.0.I11048289343544914949. 305)
+ (h strlit.0.I4265487868006387274. 278)
+ (h strlit.0.I16823139480383241801. 297)
+ (h strlit.0.I3785838589198274280. 306)
+ (h strlit.0.I6037888930629779997. 300)
+ (h strlit.0.I4787553058196052698. 308)
+ (h strlit.0.I352444105160157891. 289)
+ (h strlit.0.I16011374545022949050. 306)
+ (h strlit.0.I4908361493585924450. 277)
+ (h strlit.0.I13603539499698843476. 231)
+ (h strlit.0.I7210649153483102594. 303)
+ (h strlit.0.I4691537472388357803. 265)
+ (h strlit.0.I8682369917938986510. 270)
+ (h strlit.0.I6576993082504115322. 226)
+ (h strlit.0.I9737846650692625627. 254)
+ (h strlit.0.I5968323759452778210. 260)
+ (h strlit.0.I14004272034931235471. 339)
+ (h strlit.0.I3177997960607481384. 337)
+ (h strlit.0.I7775918726302501387. 312)
+ (h strlit.0.I1325900394636402670. 226)
+ (h strlit.0.I12426984676064398952. 248)
+ (h strlit.0.I337149964975449314. 285)
+ (h extra.0. 253)
+ (h lower.0. 141)
+ (h upper.0. 245)
+ (x capital.0. 246)
+ (x count.0. 2170)
+ (x nth.0. 1309)
+ (x filled.0. 2390)
+ (x request.0. 5358)
+ (x declareBackendsImpl.0. 6601)
+ (x main.0. 36782)
+ (x =wasmoved_ArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2a.0. 1471)
+ (h `t.0.IArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2a.mac1mls2a 362)
+ (h `iniGuard.0. 196)
+ (x `ini.0. 34)
+ (x `cchar.0. 356)
+ (x `nimEnviron.0. 71)
+ (x `cmdCount.0. 90)
+ (x `cmdLine.0. 68)
+ (x `main.0. 84)
+ (h `argc.0. 27)
+ (h `argv.0. 34)
+ (h `envp.0. 54))

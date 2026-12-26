@@ -1,0 +1,531 @@
+(.nif27)
+(.indexat 17026            )
+(stmts@,1,../src/narry/compat/floattext.nim
+ (proc@,7 :floatText.0.@5
+  (params@F
+   (param@1 :x.0 .
+    (f@3 64)))string.0.sysvq0asl@C
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts@2,1
+   (var :result.0 . string.0.sysvq0asl@A,~1 .@A,~1)
+   (call =wasMoved.2.sysvq0asl
+    (haddr result.0))
+   (var@4,1 :own.0 . string.0.sysvq0asl@6,~2
+    (call@6 $.8.sysvq0asl x.0@1))
+   (var@4,2 :digits.0 . string.0.sysvq0asl
+    (oconstr@9 string.0.sysvq0asl
+     (kv bytes.0 0u)
+     (kv more.0
+      (nil))))
+   (var@4,3 :point.0 .
+    (i 64)0@8)
+   (var@4,4 :sawPoint.0 .
+    (bool@C,h,/root/.local/nimony/lib/std/system/basic_types.nim)
+    (false@B))
+   (var@4,5 :exponent.0 .
+    (i 64)0@B)
+   (var@4,6 :k.0 .
+    (i 64)0@4)
+   (var@R,7 :`x.0 .
+    (bool).)
+   (var@J,7 :`x.1 .
+    (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+    (call len.4.sysvq0asl own.0~4))
+   (ite@R,7
+    (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim 0@R,G,../src/narry/compat/floattext.nim `x.1@L,G,../src/narry/compat/floattext.nim)
+    (stmts
+     (scope
+      (var@4 :`x.2 .
+       (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+       (call \5B\5D`body.10.sysvq0asl own.0 0@4))
+      (asgn@B `x.0
+       (eq `x.2~7 '-'@3))))
+    (stmts
+     (scope
+      (asgn `x.0
+       (false)))))
+   (var@4,7 :negative.0 .
+    (bool@F,1C,/root/.local/nimony/lib/std/system/comparisons.nim)`x.0@N)
+   (ite@,8 negative.0@3
+    (stmts@D
+     (scope
+      (asgn@2 k.0 1@2))).@H)
+   (scope@3,9
+    (var :`x.5 .
+     (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+     (call \5B\5D.10.sysvq0asl own.0 k.0@4))
+    (ite@7
+     (lt `x.5~7 '0'@2)
+     (stmts
+      (scope
+       (jmp `L.4))).)
+    (scope@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+     (var@L,I,../src/narry/compat/floattext.nim :`x.6 .
+      (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+      (call \5B\5D.10.sysvq0asl own.0 k.0@4))
+     (ite
+      (not
+       (lt '9'@U,I,../src/narry/compat/floattext.nim `x.6@L,I,../src/narry/compat/floattext.nim))
+      (stmts
+       (scope
+        (jmp `L.3))).))
+    (lab@D :`L.4)
+    (var@b :`tmp.0 . string.0.sysvq0asl~U,~A own.0)
+    (call =destroy.2.sysvq0asl digits.0)
+    (ret@U `tmp.0@7))
+   (lab@,9 :`L.3)
+   (loop@,A
+    (stmts
+     (var@E :`x.9 .
+      (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+      (call len.4.sysvq0asl own.0~4))
+     (ite@8
+      (not
+       (lt k.0~2 `x.9@6))
+      (stmts
+       (scope
+        (jmp `L.8))).)
+     (scope@9,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+      (var@O,J,../src/narry/compat/floattext.nim :`x.10 .
+       (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+       (call \5B\5D`body.10.sysvq0asl own.0 k.0@4))
+      (ite
+       (not
+        (eq `x.10@O,J,../src/narry/compat/floattext.nim 'e'@Y,J,../src/narry/compat/floattext.nim))
+       (stmts
+        (scope
+         (jmp `L.7))).))
+     (lab@I :`L.8)
+     (jmp ´lx.1)
+     (lab :`L.7)
+     (stmts@2,1
+      (var@4 :c.0 .
+       (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+       (call@4 \5B\5D`body.10.sysvq0asl own.0 k.0@4))
+      (ite@,1
+       (eq@5 c.0~2 '.'@3)
+       (stmts@D
+        (scope
+         (asgn@9 sawPoint.0
+          (true@2))))
+       (stmts
+        (scope
+         (stmts@2,2
+          (scope@3
+           (var@7 :`x.14 .
+            (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+            (call len.4.sysvq0asl digits.0~7))
+           (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+            (lt 0@M,N,../src/narry/compat/floattext.nim `x.14@G,N,../src/narry/compat/floattext.nim)
+            (stmts
+             (scope
+              (jmp `L.13))).)
+           (ite@9,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+            (eq c.0@R,N,../src/narry/compat/floattext.nim '0'@W,N,../src/narry/compat/floattext.nim)
+            (stmts
+             (scope
+              (jmp `L.12))).)
+           (lab@F :`L.13)
+           (call@6,1 add.1.sysvq0asl
+            (haddr~7 digits.0)c.0@4)
+           (ite~1,2
+            (not@3 sawPoint.0@4)
+            (stmts@H
+             (scope
+              (asgn@6 point.0
+               (add@8
+                (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)point.0~6 1@2)))).@X))
+          (jmp `L.11)
+          (lab :`L.12)
+          (scope@5,3
+           (ite
+            (not sawPoint.0)
+            (stmts
+             (scope
+              (jmp `L.11))).)
+           (asgn@G point.0
+            (sub@8
+             (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)point.0~6 1@2)))
+          (lab :`L.11)))))
+      (asgn@2,7 k.0
+       (add@4
+        (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)k.0~2 1@2)))
+     (continue .)))
+   (lab@,A :´lx.1)
+   (var@B,J :`x.15 .
+    (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+    (call len.4.sysvq0asl own.0~4))
+   (ite@,J
+    (lt@5 k.0~2 `x.15@6)
+    (stmts@2,1
+     (scope
+      (asgn@2 k.0
+       (add@4
+        (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)k.0~2 1@2))
+      (var@B,1 :`x.16 .
+       (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+       (call \5B\5D.10.sysvq0asl own.0 k.0@4))
+      (var@4,1 :down.0 .
+       (bool@F,1C,/root/.local/nimony/lib/std/system/comparisons.nim)
+       (eq@E `x.16~7 '-'@3))
+      (scope@3,2
+       (var :`x.19 .
+        (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+        (call \5B\5D.10.sysvq0asl own.0 k.0@4))
+       (ite@7
+        (eq `x.19~7 '-'@3)
+        (stmts
+         (scope
+          (jmp `L.18))).)
+       (scope@O
+        (var~7 :`x.20 .
+         (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+         (call \5B\5D.10.sysvq0asl own.0 k.0@4))
+        (ite
+         (not
+          (eq `x.20~7 '+'@3))
+         (stmts
+          (scope
+           (jmp `L.17))).))
+       (lab@E :`L.18)
+       (asgn@Y k.0
+        (add@4
+         (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)k.0~2 1@2)))
+      (lab@,2 :`L.17)
+      (var@E,3 :`x.21 .
+       (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+       (call len.4.sysvq0asl own.0~4))
+      (ite@,3
+       (lt@8 k.0~2 `x.21@6)
+       (stmts
+        (loop
+         (stmts
+          (stmts@2,1
+           (scope
+            (var@W :`x.22 .
+             (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+             (call \5B\5D`body.10.sysvq0asl own.0 k.0@4))
+            (asgn@9 exponent.0
+             (add@G
+              (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+              (mul~5
+               (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)exponent.0~9 10@2)
+              (sub@F
+               (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+               (conv@5,3b,/root/.local/nimony/lib/std/system.nim
+                (i 64)`x.22@c,X,../src/narry/compat/floattext.nim)
+               (conv@5,3b,/root/.local/nimony/lib/std/system.nim
+                (i 64)'0'@q,X,../src/narry/compat/floattext.nim))))
+            (asgn@2,1 k.0
+             (add@4
+              (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)k.0~2 1@2))))
+          (asgn@E `x.21
+           (call len.4.sysvq0asl own.0~4))
+          (continue
+           (lt@8 k.0~2 `x.21@6))))).@E)
+      (lab@,3 :´lx.3)
+      (ite@,6 down.0@3
+       (stmts@9
+        (scope
+         (asgn@9 exponent.0
+          (neg@2
+           (i@D,d,/root/.local/nimony/lib/std/system/arithmetics.nim 64)exponent.0@1)))).@L))).@N,7)
+   (loop@,R
+    (stmts
+     (var@D :`x.25 .
+      (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+      (call len.4.sysvq0asl digits.0~7))
+     (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+      (not
+       (lt 0@L,a,../src/narry/compat/floattext.nim `x.25@F,a,../src/narry/compat/floattext.nim))
+      (stmts
+       (scope
+        (jmp `L.24))).)
+     (scope@m
+      (var~9 :`x.26 .
+       (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+       (call len.4.sysvq0asl digits.0~7))
+      (var~N :`x.27 .
+       (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+       (call \5B\5D`body.10.sysvq0asl digits.0
+        (sub@I
+         (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`x.26~4 1@2)))
+      (ite
+       (eq `x.27~N '0'@3)
+       (stmts
+        (scope
+         (jmp `L.23))).))
+     (lab@L :`L.24)
+     (jmp ´lx.5)
+     (lab :`L.23)
+     (stmts@u
+      (var@L :`x.28 .
+       (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+       (call len.4.sysvq0asl digits.0~7))
+      (call@7 setLen.1.sysvq0asl
+       (haddr~7 digits.0)
+       (sub@I
+        (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`x.28~4 1@2)))
+     (continue .)))
+   (lab@,R :´lx.5)
+   (stmts@9,S)
+   (var@8,S :`x.29 . string.0.sysvq0asl .)
+   (call@8,S =wasMoved.2.sysvq0asl
+    (haddr `x.29))
+   (ite@8,S negative.0@3
+    (stmts@3
+     (scope
+      (asgn@A `x.29
+       (oconstr string.0.sysvq0asl
+        (kv bytes.0 11521u)
+        (kv more.0
+         (nil))))))
+    (stmts
+     (scope
+      (stmts@H
+       (asgn@6 `x.29
+        (oconstr string.0.sysvq0asl
+         (kv bytes.0 0u)
+         (kv more.0
+          (nil))))))))
+   (asgn@7,S result.0 `x.29@1)
+   (call@8,S =wasMoved.2.sysvq0asl
+    (haddr `x.29))
+   (var@A,T :`x.30 .
+    (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+    (call len.4.sysvq0asl digits.0~7))
+   (ite@,T
+    (eq@E `x.30~4 0@3)
+    (stmts@K
+     (scope
+      (var@E :`x.31 . string.0.sysvq0asl@G,Gk,/root/.local/nimony/lib/std/system/stringimpl.nim
+       (call &.3.sysvq0asl result.0~7
+        (oconstr@2 string.0.sysvq0asl
+         (kv bytes.0 808333315u)
+         (kv more.0
+          (nil)))))
+      (stmts
+       (var@E :`lhs.1 . string.0.sysvq0asl~O,~U `x.31)
+       (call =destroy.2.sysvq0asl result.0)
+       (asgn result.0 `lhs.1@E)
+       (call =destroy.2.sysvq0asl `x.29)
+       (call =destroy.2.sysvq0asl digits.0)
+       (call =destroy.2.sysvq0asl own.0)
+       (ret result.0)))).@K)
+   (asgn@6,V point.0
+    (add@8
+     (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)point.0~6 exponent.0@2))
+   (ite@9,W
+    (lt point.0~6 -6@2)
+    (stmts
+     (jmp ´ct.7)).)
+   (lab@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim :´cz.10)
+   (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+    (not
+     (lt 17@R,f,../src/narry/compat/floattext.nim point.0@J,f,../src/narry/compat/floattext.nim))
+    (stmts
+     (jmp ´cl.9)).)
+   (lab@,W :´ct.7)
+   (scope@2,X
+    (var@B :`x.32 .
+     (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+     (call \5B\5D`body.10.sysvq0asl digits.0 0@7))
+    (call@7 add.1.sysvq0asl
+     (haddr~7 result.0)`x.32@4)
+    (var@A,1 :`x.33 .
+     (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+     (call len.4.sysvq0asl digits.0~7))
+    (ite@,1
+     (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim 1@K,h,../src/narry/compat/floattext.nim `x.33@E,h,../src/narry/compat/floattext.nim)
+     (stmts@2,1
+      (scope
+       (call@7 add.1.sysvq0asl
+        (haddr~7 result.0)'.'@4)
+       (asgn@2,1 k.0 1@2)
+       (var@H,2 :`x.34 .
+        (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+        (call len.4.sysvq0asl digits.0~7))
+       (ite@,2
+        (lt@8 k.0~2 `x.34@9)
+        (stmts
+         (loop
+          (stmts
+           (stmts@2,1
+            (scope
+             (var@B :`x.35 .
+              (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+              (call \5B\5D`body.10.sysvq0asl digits.0 k.0@7))
+             (call@7 add.1.sysvq0asl
+              (haddr~7 result.0)`x.35@4)
+             (asgn@2,1 k.0
+              (add@4
+               (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)k.0~2 1@2))))
+           (asgn@H `x.34
+            (call len.4.sysvq0asl digits.0~7))
+           (continue
+            (lt@8 k.0~2 `x.34@9))))).@H)
+       (lab@,2 :´lx.11))).@2,3)
+    (var@4,7 :e.0 .
+     (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+     (sub@A
+      (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)point.0~6 1@2))
+    (stmts@B,8)
+    (var@7,8 :`x.36 . string.0.sysvq0asl .)
+    (call@7,8 =wasMoved.2.sysvq0asl
+     (haddr `x.36))
+    (ite@7,8
+     (lt@5 e.0~2 0@2)
+     (stmts@3
+      (scope
+       (asgn@7 `x.36
+        (oconstr string.0.sysvq0asl
+         (kv bytes.0 2974978u)
+         (kv more.0
+          (nil))))))
+     (stmts
+      (scope
+       (stmts@F
+        (asgn@6 `x.36
+         (oconstr string.0.sysvq0asl
+          (kv bytes.0 2843906u)
+          (kv more.0
+           (nil))))))))
+    (call@7,8 add.2.sysvq0asl
+     (haddr~7 result.0)`x.36)
+    (stmts@C,9)
+    (var@C,9 :`x.37 .
+     (i@D,d,/root/.local/nimony/lib/std/system/arithmetics.nim 64).@D,d,/root/.local/nimony/lib/std/system/arithmetics.nim)
+    (ite@C,9
+     (lt@5 e.0~2 0@2)
+     (stmts@3
+      (scope
+       (asgn@7 `x.37
+        (neg
+         (i@D,d,/root/.local/nimony/lib/std/system/arithmetics.nim 64)e.0@1))))
+     (stmts
+      (scope
+       (stmts@D
+        (asgn@6 `x.37 e.0)))))
+    (var@B,9 :`x.38 . string.0.sysvq0asl@8,C,/root/.local/nimony/lib/std/system/dollars.nim .@8,C,/root/.local/nimony/lib/std/system/dollars.nim)
+    (scope@B,9
+     (scope@2,D,/root/.local/nimony/lib/std/system/dollars.nim
+      (call =wasMoved.2.sysvq0asl
+       (haddr `x.38))
+      (asgn@7,1 `x.38
+       (oconstr@2 string.0.sysvq0asl
+        (kv bytes.0 0u)
+        (kv more.0
+         (nil))))
+      (call@7,2 addInt.0.sysvq0asl
+       (haddr~7 `x.38)`x.37@G,p,../src/narry/compat/floattext.nim)
+      (lab :returnLabel`h.3)))
+    (call@7,9 add.2.sysvq0asl
+     (haddr~7 result.0)`x.38@4)
+    (call =destroy.2.sysvq0asl `x.38)
+    (call =destroy.2.sysvq0asl `x.36))
+   (jmp@,W ´ce.8)
+   (lab@,W :´cl.9)
+   (scope@,W
+    (ite
+     (le@B,B point.0~6 0@3)
+     (stmts@2,C
+      (scope
+       (call@7 add.2.sysvq0asl
+        (haddr~7 result.0)
+        (oconstr@4 string.0.sysvq0asl
+         (kv bytes.0 3026946u)
+         (kv more.0
+          (nil))))
+       (asgn@2,1 k.0 point.0@2)
+       (ite@8,2
+        (lt k.0~2 0@2)
+        (stmts
+         (loop
+          (stmts
+           (stmts~6,1
+            (scope
+             (call@7 add.1.sysvq0asl
+              (haddr~7 result.0)'0'@4)
+             (asgn@2,1 k.0
+              (add@4
+               (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)k.0~2 1@2))))
+           (continue
+            (lt k.0~2 0@2))))).@2)
+       (lab@8,2 :´lx.13)
+       (call@7,5 add.2.sysvq0asl
+        (haddr~7 result.0)digits.0@4)))
+     (stmts
+      (scope
+       (stmts@2,J
+        (asgn@2 k.0 0@2)
+        (loop@,1
+         (stmts
+          (ite@8
+           (lt k.0~2 point.0@2)
+           (stmts
+            (scope
+             (jmp `L.39))).)
+          (scope@L
+           (var@9 :`x.40 .
+            (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+            (call len.4.sysvq0asl digits.0~7))
+           (ite
+            (lt k.0~2 `x.40@9)
+            (stmts
+             (scope
+              (jmp `L.39))).))
+          (jmp ´lx.15)
+          (lab :`L.39)
+          (stmts@2,1
+           (ite
+            (eq@5 k.0~2 point.0@3)
+            (stmts@F
+             (scope
+              (call@7 add.1.sysvq0asl
+               (haddr~7 result.0)'.'@4))).@Q)
+           (stmts@B,1)
+           (var@7,1 :`x.41 .
+            (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8).@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim)
+           (var@L,1 :`x.42 .
+            (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+            (call len.4.sysvq0asl digits.0~7))
+           (ite@7,1
+            (lt@5 k.0~2 `x.42@9)
+            (stmts@3
+             (scope
+              (var@G :`x.43 .
+               (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+               (call \5B\5D`body.10.sysvq0asl digits.0 k.0@7))
+              (asgn@M `x.41 `x.43~6)))
+            (stmts
+             (scope
+              (stmts@T
+               (asgn@6 `x.41 '0')))))
+           (call@7,1 add.1.sysvq0asl
+            (haddr~7 result.0)`x.41)
+           (asgn@2,2 k.0
+            (add@4
+             (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)k.0~2 1@2)))
+          (continue .)))
+        (lab@,1 :´lx.15)
+        (var@A,5 :`x.44 .
+         (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+         (call len.4.sysvq0asl digits.0~7))
+        (ite@,5
+         (le@E `x.44~4 point.0@3)
+         (stmts@O
+          (scope
+           (call@7 add.2.sysvq0asl
+            (haddr~7 result.0)
+            (oconstr@4 string.0.sysvq0asl
+             (kv bytes.0 3157506u)
+             (kv more.0
+              (nil)))))).@Z))))))
+   (lab@,W :´ce.8)
+   (call =destroy.2.sysvq0asl `x.29)
+   (call =destroy.2.sysvq0asl digits.0)
+   (call =destroy.2.sysvq0asl own.0)
+   (ret@,W result.0))))(.index@,1,../src/narry/compat/floattext.nim
+ (x floatText.0. 81))

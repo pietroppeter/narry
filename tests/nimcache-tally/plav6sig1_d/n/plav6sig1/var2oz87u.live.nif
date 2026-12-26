@@ -1,0 +1,15 @@
+(stmts
+ (resolved
+  (kv "\5B\5D.11.Ibk8uxe1" \5B\5D.11.Ibk8uxe1.bifclrc6u1)
+  (kv "\5B\5D=.11.Iircr6q" \5B\5D=.11.Iircr6q.var2oz87u)
+  (kv "len.6.Itc4yka" len.6.Itc4yka.bifclrc6u1)
+  (kv "openArray.0.Is74e021" openArray.0.Is74e021.bifclrc6u1)
+  (kv "strlit.0.I1217903439175288556" strlit.0.I1217903439175288556.bifclrc6u1)
+  (kv "strlit.0.I15174851349732442704" strlit.0.I15174851349732442704.sysvq0asl)
+  (kv "strlit.0.I1521271076868457340" strlit.0.I1521271076868457340.var2oz87u)
+  (kv "strlit.0.I15481615969907068260" strlit.0.I15481615969907068260.bifclrc6u1)
+  (kv "strlit.0.I17531371069038392317" strlit.0.I17531371069038392317.var2oz87u)
+  (kv "strlit.0.I3403619981131022720" strlit.0.I3403619981131022720.sysvq0asl)
+  (kv "strlit.0.I6846367933792774635" strlit.0.I6846367933792774635.var2oz87u))
+ (live
+  (mod "var2oz87u" \5B\5D=.11.Iircr6q`body.0.var2oz87u readVu64.0.var2oz87u varintWrite32`body.0.var2oz87u writeVu64`body.0.var2oz87u)))

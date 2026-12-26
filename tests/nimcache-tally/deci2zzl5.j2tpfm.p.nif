@@ -1,0 +1,1209 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,decomposition_answers.nim
+ (comment)
+ (import@,3
+  (infix@F /
+   (prefix~8 \2E\2E/ tools@3)
+   (bracket@1 referee@1 decompositions@A)))
+ (when@,4
+  (elif@5
+   (call@7 defined~7 nimony@1)
+   (stmts~3,1
+    (import
+     (infix@A / std~3 syncio@1)))))
+ (type@9,8 Trial~7 x . .
+  (object@2 .
+   (fld~3,3 what~4 x . string@3 .)
+   (fld~6,4 c~1 x . RefCase@3 .)
+   (fld~4,5 got~3 x .
+    (at@6 seq~3 RefArg@1).)
+   (fld@2,6 complaint~9 x . string@3 .)))
+ (proc@,G caseOf@5 x . .
+  (params@C
+   (param@1 function . . string@H .)
+   (param@B label . . string@7 .))RefCase@R . .
+  (stmts@2,1
+   (comment)
+   (asgn@7,1 result~7
+    (oconstr@9 RefCase~7
+     (kv@9 function~8 ""@2)
+     (kv@K label~5 ""@2)
+     (kv@T tol~3 0@2)
+     (kv@d whole~5 0@2)
+     (kv@m args~4
+      (prefix@2 \40
+       (bracket@1)))
+     (kv@9,1 expected~8
+      (oconstr@A RefArray~8
+       (kv@6 dtype~5 ""@2)
+       (kv@H shape~5
+        (prefix@2 \40
+         (bracket@1)))
+       (kv@P f~1
+        (prefix@2 \40
+         (bracket@1)))
+       (kv@X i~1
+        (prefix@2 \40
+         (bracket@1)))
+       (kv@f u~1
+        (prefix@2 \40
+         (bracket@1)))))
+     (kv@1D,1 answers~7
+      (prefix@2 \40
+       (bracket@1)))))
+   (for@4,3
+    (call@Q decompositionCases~I)
+    (unpackflat
+     (let text . . ..))
+    (stmts~2,1
+     (let@4 file . . .
+      (call@L parseReference~E text@1))
+     (if@,1
+      (elif@3
+       (infix@E ==
+        (dot~A file~4 function@1)function@3)
+       (stmts~1,1
+        (for@4
+         (dot@9 file~4 cases@1)
+         (unpackflat
+          (let c . . ..))
+         (stmts~2,1
+          (if
+           (elif@3
+            (infix@8 ==
+             (dot~7 c~1 label@1)label@3)
+            (stmts@I
+             (asgn@7 result~7 c@2)))))))))))
+   (if@,8
+    (elif@3
+     (infix@G ==
+      (dot~A result~6 function@1)""@3)
+     (stmts~1,1
+      (cmd echo
+       (infix@d &
+        (infix~6 &
+         (infix~B & "ERROR no case "~H function@2)" "@2)label@2))
+      (call@4,1 quit~4 1@1))))))
+ (proc@,U place@5 . . .
+  (params@A
+   (param@1 a . . RefArray@3 .)
+   (param@E i . . int@6 .)
+   (param@H j . . int@3 .))int@Q . .
+  (stmts@2,1
+   (let@4 w . . .
+    (if@4
+     (elif@3
+      (call@E isComplexDtype~E
+       (dot@2 a~1 dtype@1))
+      (stmts@P 2))
+     (else@U
+      (stmts@6 1))))
+   (infix@2,1 * w~2
+    (par@2
+     (infix@U \2B
+      (infix~R * i~2
+       (at@9
+        (dot~6 a~1 shape@1)
+        (infix@D \2D
+         (dot~5
+          (dot~6 a~1 shape@1)len@1)1@2)))j@2)))))
+ (proc@,Y timesColumn@5 . . .
+  (params@G
+   (param@1 a . .
+    (mut@3 RefArray@4).)
+   (param@I j . . int@3 .)
+   (param@Q by . . float@4 .)). . .
+  (stmts@2,1
+   (let@4 wide . . .
+    (call@L isComplexDtype~E
+     (dot@2 a~1 dtype@1)))
+   (for@4,1
+    (infix@7 \2E\2E< 0~2
+     (at@B
+      (dot~6 a~1 shape@1)0@1))
+    (unpackflat
+     (let i . . ..))
+    (stmts~2,1
+     (let@4 p . . .
+      (call@9 place~5 a@1 i@4 j@7))
+     (asgn@7,1
+      (at~4
+       (dot~2 a~1 f@1)p@1)
+      (infix@9 *
+       (at~4
+        (dot~2 a~1 f@1)p@1)by@2))
+     (if@,2
+      (elif@3 wide
+       (stmts@6
+        (asgn@B
+         (at~8
+          (dot~2 a~1 f@1)
+          (infix@3 \2B p~2 1@2))
+         (infix@D *
+          (at~8
+           (dot~2 a~1 f@1)
+           (infix@3 \2B p~2 1@2))by@2)))))))))
+ (proc@,f timesRow@5 . . .
+  (params@D
+   (param@1 a . .
+    (mut@3 RefArray@4).)
+   (param@I i . . int@3 .)
+   (param@Q by . . float@4 .)). . .
+  (stmts@2,1
+   (for@4
+    (infix@7 \2E\2E< 0~2
+     (at@B
+      (dot~6 a~1 shape@1)1@1))
+    (unpackflat
+     (let j . . ..))
+    (stmts~2,1
+     (let@4 p . . .
+      (call@9 place~5 a@1 i@4 j@7))
+     (asgn@7,1
+      (at~4
+       (dot~2 a~1 f@1)p@1)
+      (infix@9 *
+       (at~4
+        (dot~2 a~1 f@1)p@1)by@2))))))
+ (proc@,k turnColumns@5 . . .
+  (params@G
+   (param@1 a . .
+    (mut@3 RefArray@4).)
+   (param@I j . . int@6 .)
+   (param@L k . . int@3 .)
+   (param@T c . . float@6 .)
+   (param@W s . . float@3 .)). . .
+  (stmts@2,1
+   (comment)
+   (for@4,1
+    (infix@7 \2E\2E< 0~2
+     (at@B
+      (dot~6 a~1 shape@1)0@1))
+    (unpackflat
+     (let i . . ..))
+    (stmts~2,1
+     (let@4 x . . .
+      (at@7
+       (dot~2 a~1 f@1)
+       (call@6 place~5 a@1 i@4 j@7)))
+     (let@4,1 y . . .
+      (at@7
+       (dot~2 a~1 f@1)
+       (call@6 place~5 a@1 i@4 k@7)))
+     (asgn@K,2
+      (at~H
+       (dot~2 a~1 f@1)
+       (call@6 place~5 a@1 i@4 j@7))
+      (infix@8 \2D
+       (infix~4 * c~2 x@2)
+       (infix@4 * s~2 y@2)))
+     (asgn@K,3
+      (at~H
+       (dot~2 a~1 f@1)
+       (call@6 place~5 a@1 i@4 k@7))
+      (infix@8 \2B
+       (infix~4 * s~2 x@2)
+       (infix@4 * c~2 y@2)))))))
+ (proc@,s transposed@5 . . .
+  (params@F
+   (param@1 a . . RefArray@3 .))RefArray@F . .
+  (stmts@2,1
+   (asgn@7 result~7 a@2)
+   (for@4,1
+    (infix@7 \2E\2E< 0~2
+     (at@B
+      (dot~6 a~1 shape@1)0@1))
+    (unpackflat
+     (let i . . ..))
+    (stmts~2,1
+     (for@4
+      (infix@7 \2E\2E< 0~2
+       (at@B
+        (dot~6 a~1 shape@1)1@1))
+      (unpackflat
+       (let j . . ..))
+      (stmts@N
+       (asgn@P
+        (at~H
+         (dot~2 result~6 f@1)
+         (call@6 place~5 a@1 i@4 j@7))
+        (at@5
+         (dot~2 a~1 f@1)
+         (call@6 place~5 a@1 j@4 i@7)))))))))
+ (proc@,x swapColumns@5 . . .
+  (params@G
+   (param@1 a . .
+    (mut@3 RefArray@4).)
+   (param@I j . . int@6 .)
+   (param@L k . . int@3 .)). . .
+  (stmts@2,1
+   (for@4
+    (infix@7 \2E\2E< 0~2
+     (at@B
+      (dot~6 a~1 shape@1)0@1))
+    (unpackflat
+     (let i . . ..))
+    (stmts~2,1
+     (let@4 x . . .
+      (at@7
+       (dot~2 a~1 f@1)
+       (call@6 place~5 a@1 i@4 j@7)))
+     (asgn@K,1
+      (at~H
+       (dot~2 a~1 f@1)
+       (call@6 place~5 a@1 i@4 j@7))
+      (at@5
+       (dot~2 a~1 f@1)
+       (call@6 place~5 a@1 i@4 k@7)))
+     (asgn@K,2
+      (at~H
+       (dot~2 a~1 f@1)
+       (call@6 place~5 a@1 i@4 k@7))x@2)))))
+ (proc@,13 gramSchmidt@5 . . .
+  (params@G
+   (param@1 a . . RefArray@3 .))
+  (at@I seq~3 RefArg@1). .
+  (stmts@2,1
+   (comment)
+   (let@4,2 m . . .
+    (at@B
+     (dot~6 a~1 shape@1)0@1))
+   (let@4,3 n . . .
+    (at@B
+     (dot~6 a~1 shape@1)1@1))
+   (var@4,4 q . . . a@4)
+   (var@4,5 r . . .
+    (call@E floatArray~A
+     (dot@2 a~1 dtype@1)
+     (prefix@A \40
+      (bracket@1 n@1 n@4))
+     (prefix@J \40
+      (bracket@1))))
+   (for@4,6
+    (infix@7 \2E\2E< 0~2
+     (infix@6 * n~2 n@2))
+    (unpackflat
+     (let k . . ..))
+    (stmts@I
+     (cmd@3
+      (dot
+       (dot~2 r~1 f@1)add@1)0.0@5)))
+   (for@4,7
+    (infix@7 \2E\2E< 0~2 n@4)
+    (unpackflat
+     (let j . . ..))
+    (stmts~2,1
+     (for@4
+      (infix@7 \2E\2E< 0~2 j@4)
+      (unpackflat
+       (let k . . ..))
+      (stmts~2,1
+       (var@4 along . . . 0.0@8)
+       (for@4,1
+        (infix@7 \2E\2E< 0~2 m@4)
+        (unpackflat
+         (let i . . ..))
+        (stmts@E
+         (asgn@6 along~6
+          (infix@8 \2B along~6
+           (infix@M *
+            (at~H
+             (dot~2 q~1 f@1)
+             (call@6 place~5 q@1 i@4 k@7))
+            (at@5
+             (dot~2 a~1 f@1)
+             (call@6 place~5 a@1 i@4 j@7)))))))
+       (asgn@K,2
+        (at~H
+         (dot~2 r~1 f@1)
+         (call@6 place~5 r@1 k@4 j@7))along@2)))
+     (for@4,4
+      (infix@7 \2E\2E< 0~2 j@4)
+      (unpackflat
+       (let k . . ..))
+      (stmts~2,1
+       (for@4
+        (infix@7 \2E\2E< 0~2 m@4)
+        (unpackflat
+         (let i . . ..))
+        (stmts~2,1
+         (asgn@K
+          (at~H
+           (dot~2 q~1 f@1)
+           (call@6 place~5 q@1 i@4 j@7))
+          (infix@M \2D
+           (at~H
+            (dot~2 q~1 f@1)
+            (call@6 place~5 q@1 i@4 j@7))
+           (infix@M *
+            (at~H
+             (dot~2 r~1 f@1)
+             (call@6 place~5 r@1 k@4 j@7))
+            (at@5
+             (dot~2 q~1 f@1)
+             (call@6 place~5 q@1 i@4 k@7)))))))))
+     (var@4,7 square . . . 0.0@9)
+     (for@4,8
+      (infix@7 \2E\2E< 0~2 m@4)
+      (unpackflat
+       (let i . . ..))
+      (stmts@E
+       (asgn@7 square~7
+        (infix@9 \2B square~7
+         (infix@M *
+          (at~H
+           (dot~2 q~1 f@1)
+           (call@6 place~5 q@1 i@4 j@7))
+          (at@5
+           (dot~2 q~1 f@1)
+           (call@6 place~5 q@1 i@4 j@7)))))))
+     (var@4,9 length . . .
+      (if@9
+       (elif@3
+        (infix@7 > square~7 1.0@2)
+        (stmts@E square))
+       (else@O
+        (stmts@6 1.0))))
+     (for@4,A
+      (infix@A \2E\2E< 0~2 80@4)
+      (unpackflat
+       (let step . . ..))
+      (stmts@I
+       (asgn@7 length~7
+        (infix@6 * 0.5~4
+         (par@2
+          (infix@8 \2B length~7
+           (infix@9 / square~7 length@2)))))))
+     (asgn@K,B
+      (at~H
+       (dot~2 r~1 f@1)
+       (call@6 place~5 r@1 j@4 j@7))length@2)
+     (call@B,C timesColumn~B q@1 j@4
+      (infix@B / 1.0~4 length@2))))
+   (prefix@,L \40
+    (bracket@1
+     (call@5 part~4 "Q"@1 q@6)
+     (call@J part~4 "R"@1 r@6)))))
+ (proc@,1R rightAnswers@5 x . .
+  (params@I)
+  (at@7 seq~3 Trial@1). .
+  (stmts@2,1
+   (comment)
+   (asgn@7,1 result~7
+    (prefix@2 \40
+     (bracket@1)))
+   (var@4,2 c . . .
+    (call@A caseOf~6 "eigh"@1 "random"@9))
+   (var@4,3 v . . .
+    (call@A answer~6 c@1 "eigenvectors"@4))
+   (for@4,4
+    (infix@7 \2E\2E< 0~2 10@4)
+    (unpackflat
+     (let j . . ..))
+    (stmts@F
+     (call@B timesColumn~B v@1
+      (infix@6 * 2~2 j@2)-1.0@B)))
+   (cmd@6,5
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "half of the vectors point the other way"@2)
+     (kv@p c~1 c@2)
+     (kv@4,1 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "eigenvalues"@1
+         (call@M answer~6 c@1 "eigenvalues"@4))
+        (call@q part~4 "eigenvectors"@1 v@H))))
+     (kv@1S,1 complaint~9 ""@2)))
+   (asgn@2,7 c~2
+    (call@8 caseOf~6 "eigh"@1 "ring-pairs"@9))
+   (asgn@2,8 v~2
+    (call@8 answer~6 c@1 "eigenvectors"@4))
+   (call@B,9 turnColumns~B v@1 1@4 2@7 0.6@A 0.8@F)
+   (cmd@6,A
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "two vectors with equal values, turned in their plane"@2)
+     (kv@12 c~1 c@2)
+     (kv@4,1 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "eigenvalues"@1
+         (call@M answer~6 c@1 "eigenvalues"@4))
+        (call@q part~4 "eigenvectors"@1 v@H))))
+     (kv@1S,1 complaint~9 ""@2)))
+   (asgn@2,C c~2
+    (call@8 caseOf~6 "eigh"@1 "identity"@9))
+   (asgn@2,D v~2
+    (call@8 answer~6 c@1 "eigenvectors"@4))
+   (call@B,E turnColumns~B v@1 0@4 1@7 0.6@A 0.8@F)
+   (call@B,F turnColumns~B v@1 1@4 2@7 0.28@A 0.96@G)
+   (call@B,G turnColumns~B v@1 2@4 3@7 0.8@A 0.6@F)
+   (cmd@6,H
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "other axes for the identity"@2)
+     (kv@d c~1 c@2)
+     (kv@4,1 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "eigenvalues"@1
+         (call@M answer~6 c@1 "eigenvalues"@4))
+        (call@q part~4 "eigenvectors"@1 v@H))))
+     (kv@1S,1 complaint~9 ""@2)))
+   (asgn@2,J c~2
+    (call@8 caseOf~6 "svd"@1 "square"@8))
+   (var@4,K u . . .
+    (call@A answer~6 c@1 "U"@4))
+   (var@4,L vh . . .
+    (call@B answer~6 c@1 "Vh"@4))
+   (call@B,M timesColumn~B u@1 3@4 -1.0@7)
+   (call@8,N timesRow~8 vh@1 3@5 -1.0@8)
+   (cmd@6,O
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "a pair of vectors points the other way"@2)
+     (kv@o c~1 c@2)
+     (kv@4,1 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "U"@1 u@6)
+        (call@J part~4 "S"@1
+         (call@C answer~6 c@1 "S"@4))
+        (call@k part~4 "Vh"@1 vh@7))))
+     (kv@1D,1 complaint~9 ""@2)))
+   (asgn@2,Q c~2
+    (call@8 caseOf~6 "svd"@1 "tall-full"@8))
+   (asgn@2,R u~2
+    (call@8 answer~6 c@1 "U"@4))
+   (call@B,S turnColumns~B u@1 10@4 20@8 0.6@C 0.8@H)
+   (cmd@6,T
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "the vectors beyond the last value, turned"@2)
+     (kv@r c~1 c@2)
+     (kv@4,1 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "U"@1 u@6)
+        (call@J part~4 "S"@1
+         (call@C answer~6 c@1 "S"@4))
+        (call@k part~4 "Vh"@1
+         (call@D answer~6 c@1 "Vh"@4)))))
+     (kv@1Q,1 complaint~9 ""@2)))
+   (asgn@2,V c~2
+    (call@8 caseOf~6 "qr"@1 "square-reduced"@7))
+   (var@4,W q . . .
+    (call@A answer~6 c@1 "Q"@4))
+   (var@4,X r . . .
+    (call@A answer~6 c@1 "R"@4))
+   (call@B,Y timesColumn~B q@1 4@4 -1.0@7)
+   (call@8,Z timesRow~8 r@1 4@4 -1.0@7)
+   (cmd@6,a
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "a column of Q and its row of R change sign"@2)
+     (kv@s c~1 c@2)
+     (kv@10 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "Q"@1 q@6)
+        (call@J part~4 "R"@1 r@6))))
+     (kv@1g complaint~9 ""@2)))
+   (asgn@2,b c~2
+    (call@8 caseOf~6 "eig"@1 "random"@8))
+   (asgn@2,c v~2
+    (call@8 answer~6 c@1 "eigenvectors"@4))
+   (var@4,d values . . .
+    (call@F answer~6 c@1 "eigenvalues"@4))
+   (for@4,e
+    (infix@7 \2E\2E< 0~2
+     (at@B
+      (dot~6 v~1 shape@1)0@1))
+    (unpackflat
+     (let i . . ..))
+    (stmts~2,1
+     (let@4 p . . .
+      (call@9 place~5 v@1 i@4 2@7))
+     (let@4,1 x . . .
+      (at@7
+       (dot~2 v~1 f@1)p@1))
+     (asgn@7,2
+      (at~4
+       (dot~2 v~1 f@1)p@1)
+      (prefix@2 \2D
+       (at@4
+        (dot~2 v~1 f@1)
+        (infix@3 \2B p~2 1@2))))
+     (asgn@B,3
+      (at~8
+       (dot~2 v~1 f@1)
+       (infix@3 \2B p~2 1@2))x@2)))
+   (cmd@6,j
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "a complex vector turned by a quarter"@2)
+     (kv@m c~1 c@2)
+     (kv@4,1 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "eigenvalues"@1 values@G)
+        (call@Y part~4 "eigenvectors"@1 v@H))))
+     (kv@1A,1 complaint~9 ""@2)))
+   (for@4,l
+    (infix@7 \2E\2E 0~2 1@3)
+    (unpackflat
+     (let k . . ..))
+    (stmts~2,1
+     (let@4 x . . .
+      (at@C
+       (dot~2 values~6 f@1)
+       (infix@3 \2B 2~2 k@2)))
+     (asgn@G,1
+      (at~8
+       (dot~2 values~6 f@1)
+       (infix@3 \2B 2~2 k@2))
+      (at@A
+       (dot~2 values~6 f@1)
+       (infix@3 \2B 8~2 k@2)))
+     (asgn@G,2
+      (at~8
+       (dot~2 values~6 f@1)
+       (infix@3 \2B 8~2 k@2))x@2)
+     (for@4,3
+      (infix@7 \2E\2E< 0~2
+       (at@B
+        (dot~6 v~1 shape@1)0@1))
+      (unpackflat
+       (let i . . ..))
+      (stmts~2,1
+       (let@4 y . . .
+        (at@7
+         (dot~2 v~1 f@1)
+         (infix@G \2B
+          (call~A place~5 v@1 i@4 1@7)k@2)))
+       (asgn@O,1
+        (at~L
+         (dot~2 v~1 f@1)
+         (infix@G \2B
+          (call~A place~5 v@1 i@4 1@7)k@2))
+        (at@5
+         (dot~2 v~1 f@1)
+         (infix@G \2B
+          (call~A place~5 v@1 i@4 4@7)k@2)))
+       (asgn@O,2
+        (at~L
+         (dot~2 v~1 f@1)
+         (infix@G \2B
+          (call~A place~5 v@1 i@4 4@7)k@2))y@2)))))
+   (cmd@6,t
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "the pairs of a table that is not symmetric in another order"@2)
+     (kv@19 c~1 c@2)
+     (kv@4,1 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "eigenvalues"@1 values@G)
+        (call@Y part~4 "eigenvectors"@1 v@H))))
+     (kv@1A,1 complaint~9 ""@2)))))
+ (proc@,2O wrongAnswers@5 x . .
+  (params@I)
+  (at@7 seq~3 Trial@1). .
+  (stmts@2,1
+   (comment)
+   (const@6,1 back . . . "the parts do not give the table back"@7)
+   (const@6,2 square . . . "the vectors are not of length one at right angles"@9)
+   (asgn@7,3 result~7
+    (prefix@2 \40
+     (bracket@1)))
+   (var@4,4 c . . .
+    (call@A caseOf~6 "eigh"@1 "random"@9))
+   (let@4,5 values . . .
+    (call@F answer~6 c@1 "eigenvalues"@4))
+   (let@4,6 vectors . . .
+    (call@G answer~6 c@1 "eigenvectors"@4))
+   (let@4,7 n . . .
+    (dot@C
+     (dot~2 values~6 f@1)len@1))
+   (cmd@6,8
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "the vectors in the rows, not in the columns"@2)
+     (kv@t c~1 c@2)
+     (kv@4,1 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "eigenvalues"@1 values@G)
+        (call@Y part~4 "eigenvectors"@1
+         (call@R transposed~A vectors@1)))))
+     (kv@1S,1 complaint~9 back@2)))
+   (var@4,A w . . . values@4)
+   (var@4,B v . . . vectors@4)
+   (for@4,C
+    (infix@7 \2E\2E< 0~2 n@4)
+    (unpackflat
+     (let k . . ..))
+    (stmts@E
+     (asgn@7
+      (at~4
+       (dot~2 w~1 f@1)k@1)
+      (infix@9 *
+       (at~4
+        (dot~2 w~1 f@1)k@1)1.00000001@2))))
+   (cmd@6,D
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "values right to eight digits"@2)
+     (kv@e c~1 c@2)
+     (kv@4,1 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "eigenvalues"@1 w@G)
+        (call@T part~4 "eigenvectors"@1 vectors@H))))
+     (kv@1B,1 complaint~9 "the values are not NumPy\27s"@2)))
+   (for@4,F
+    (infix@7 \2E\2E< 0~2
+     (dot@7
+      (dot~2 v~1 f@1)len@1))
+    (unpackflat
+     (let k . . ..))
+    (stmts@K
+     (asgn@7
+      (at~4
+       (dot~2 v~1 f@1)k@1)
+      (infix@P \2D
+       (par~N
+        (infix@8 \2B
+         (at~4
+          (dot~2 v~1 f@1)k@1)134217728.0@2))134217728.0@2))))
+   (cmd@6,G
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "vectors computed with half the digits"@2)
+     (kv@n c~1 c@2)
+     (kv@4,1 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "eigenvalues"@1 values@G)
+        (call@Y part~4 "eigenvectors"@1 v@H))))
+     (kv@1A,1 complaint~9 square@2)))
+   (asgn@2,I w~2 values@2)
+   (asgn@2,J v~2 vectors@2)
+   (asgn@7,K
+    (at~4
+     (dot~2 w~1 f@1)0@1)
+    (at@A
+     (dot~2 values~6 f@1)1@1))
+   (asgn@7,L
+    (at~4
+     (dot~2 w~1 f@1)1@1)
+    (at@A
+     (dot~2 values~6 f@1)0@1))
+   (call@B,M swapColumns~B v@1 0@4 1@7)
+   (cmd@6,N
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "two pairs in the wrong order"@2)
+     (kv@e c~1 c@2)
+     (kv@4,1 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "eigenvalues"@1 w@G)
+        (call@T part~4 "eigenvectors"@1 v@H))))
+     (kv@15,1 complaint~9 "the values are not in rising order"@2)))
+   (asgn@2,P c~2
+    (call@8 caseOf~6 "eigh"@1 "ring-pairs"@9))
+   (asgn@2,Q v~2
+    (call@8 answer~6 c@1 "eigenvectors"@4))
+   (for@4,R
+    (infix@7 \2E\2E< 0~2
+     (at@B
+      (dot~6 v~1 shape@1)0@1))
+    (unpackflat
+     (let i . . ..))
+    (stmts@N
+     (asgn@K
+      (at~H
+       (dot~2 v~1 f@1)
+       (call@6 place~5 v@1 i@4 2@7))
+      (at@5
+       (dot~2 v~1 f@1)
+       (call@6 place~5 v@1 i@4 1@7)))))
+   (cmd@6,S
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "the same vector twice, for two equal values"@2)
+     (kv@t c~1 c@2)
+     (kv@4,1 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "eigenvalues"@1
+         (call@M answer~6 c@1 "eigenvalues"@4))
+        (call@q part~4 "eigenvectors"@1 v@H))))
+     (kv@1S,1 complaint~9 square@2)))
+   (asgn@2,U c~2
+    (call@8 caseOf~6 "eigh"@1 "tiny"@9))
+   (asgn@2,V v~2
+    (call@8 answer~6 c@1 "eigenvectors"@4))
+   (for@4,W
+    (infix@7 \2E\2E< 0~2
+     (at@B
+      (dot~6 v~1 shape@1)0@1))
+    (unpackflat
+     (let i . . ..))
+    (stmts~2,1
+     (for@4
+      (infix@7 \2E\2E< 0~2
+       (at@B
+        (dot~6 v~1 shape@1)1@1))
+      (unpackflat
+       (let j . . ..))
+      (stmts@N
+       (asgn@K
+        (at~H
+         (dot~2 v~1 f@1)
+         (call@6 place~5 v@1 i@4 j@7))
+        (expr
+         (stmts@2)
+         (if@1
+          (elif@3
+           (infix@2 == i~2 j@3)1.0@8)
+          (else@F 0.0@6))))))))
+   (cmd@6,Y
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "a tiny table taken for zeros\3A its axes as vectors"@2)
+     (kv@z c~1 c@2)
+     (kv@4,1 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "eigenvalues"@1
+         (call@M answer~6 c@1 "eigenvalues"@4))
+        (call@q part~4 "eigenvectors"@1 v@H))))
+     (kv@1S,1 complaint~9 back@2)))
+   (asgn@2,a c~2
+    (call@8 caseOf~6 "eigh"@1 "holds-nan"@9))
+   (asgn@2,b w~2
+    (call@C floatArray~A "float64"@1
+     (prefix@C \40
+      (bracket@1 3@1))
+     (prefix@I \40
+      (bracket@1 1.0@1 1.0@6 1.0@B))))
+   (asgn@2,c v~2
+    (call@C floatArray~A "float64"@1
+     (prefix@C \40
+      (bracket@1 3@1 3@4))
+     (prefix@L \40
+      (bracket@1 1.0@1 0.0@6 0.0@B 0.0@G 1.0@L 0.0@Q 0.0@V 0.0@a 1.0@f))))
+   (cmd@6,d
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "plain numbers for a table that holds a NaN"@2)
+     (kv@s c~1 c@2)
+     (kv@10 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "eigenvalues"@1 w@G)
+        (call@T part~4 "eigenvectors"@1 v@H))))
+     (kv@A,1 complaint~9 "finite numbers for a table that holds a NaN or an infinity"@2)))
+   (asgn@2,g c~2
+    (call@8 caseOf~6 "svd"@1 "square"@8))
+   (var@4,h u . . .
+    (call@A answer~6 c@1 "U"@4))
+   (var@4,i s . . .
+    (call@A answer~6 c@1 "S"@4))
+   (var@4,j vh . . .
+    (call@B answer~6 c@1 "Vh"@4))
+   (cmd@6,k
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "V where Vh should be"@2)
+     (kv@W c~1 c@2)
+     (kv@4,1 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "U"@1 u@6)
+        (call@J part~4 "S"@1 s@6)
+        (call@X part~4 "Vh"@1
+         (call@H transposed~A vh@1)))))
+     (kv@1C,1 complaint~9 back@2)))
+   (call@B,m timesColumn~B u@1 3@4 -1.0@7)
+   (cmd@6,n
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "one vector of a pair points the other way"@2)
+     (kv@r c~1 c@2)
+     (kv@4,1 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "U"@1 u@6)
+        (call@J part~4 "S"@1 s@6)
+        (call@X part~4 "Vh"@1 vh@7))))
+     (kv@10,1 complaint~9 back@2)))
+   (let@4,p last . . .
+    (infix@F \2D
+     (dot~5
+      (dot~2 s~1 f@1)len@1)1@2))
+   (asgn@2,q u~2
+    (call@8 answer~6 c@1 "U"@4))
+   (call@B,r timesColumn~B u@1 last@4 -1.0@A)
+   (asgn@A,s
+    (at~7
+     (dot~2 s~1 f@1)last@1)
+    (prefix@2 \2D
+     (at@4
+      (dot~2 s~1 f@1)last@1)))
+   (cmd@6,t
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "a singular value below zero"@2)
+     (kv@d c~1 c@2)
+     (kv@4,1 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "U"@1 u@6)
+        (call@J part~4 "S"@1 s@6)
+        (call@X part~4 "Vh"@1 vh@7))))
+     (kv@10,1 complaint~9 "the values are not in falling order down to zero"@2)))
+   (asgn@2,w c~2
+    (call@8 caseOf~6 "svd"@1 "lauchli"@8))
+   (asgn@2,x s~2
+    (call@8 answer~6 c@1 "S"@4))
+   (for@4,y
+    (infix@7 \2E\2E< 1~2
+     (dot@7
+      (dot~2 s~1 f@1)len@1))
+    (unpackflat
+     (let k . . ..))
+    (stmts@K
+     (asgn@7
+      (at~4
+       (dot~2 s~1 f@1)k@1)0.0@2)))
+   (cmd@6,z
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "singular values from the table times itself"@2)
+     (kv@t c~1 c@2)
+     (kv@4,1 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "U"@1
+         (call@C answer~6 c@1 "U"@4))
+        (call@W part~4 "S"@1 s@6)
+        (call@k part~4 "Vh"@1
+         (call@D answer~6 c@1 "Vh"@4)))))
+     (kv@1Q,1 complaint~9 back@2)))
+   (asgn@2,12 c~2
+    (call@8 caseOf~6 "qr"@1 "lauchli-reduced"@7))
+   (cmd@6,13
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "a schoolbook Gram-Schmidt"@2)
+     (kv@b c~1 c@2)
+     (kv@j got~3
+      (call@D gramSchmidt~B
+       (call@9 arrayArg~8 c@1 "x"@4)))
+     (kv@1P complaint~9 square@2)))
+   (asgn@2,14 c~2
+    (call@8 caseOf~6 "qr"@1 "square-reduced"@7))
+   (var@4,15 r . . .
+    (call@A answer~6 c@1 "R"@4))
+   (asgn@K,16
+    (at~H
+     (dot~2 r~1 f@1)
+     (call@6 place~5 r@1 3@4 1@7))1E-17@2)
+   (cmd@6,17
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "dust left under the diagonal of R"@2)
+     (kv@j c~1 c@2)
+     (kv@4,1 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "Q"@1
+         (call@C answer~6 c@1 "Q"@4))
+        (call@W part~4 "R"@1 r@6))))
+     (kv@x,1 complaint~9 "R is not zero under its diagonal"@2)))
+   (asgn@2,19 c~2
+    (call@8 caseOf~6 "cholesky"@1 "random"@D))
+   (var@4,1A lower . . .
+    (call@E answer~6 c@1 "L"@4))
+   (call@B,1B timesColumn~B lower@1 2@8 -1.0@B)
+   (cmd@6,1C
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "a column of L with the other sign"@2)
+     (kv@j c~1 c@2)
+     (kv@r got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "L"@1 lower@6))))
+     (kv@A,1 complaint~9 "the diagonal of L is not positive"@2)))
+   (asgn@2,1E c~2
+    (call@8 caseOf~6 "cholesky"@1 "a-negative-value"@D))
+   (asgn@6,1F lower~6
+    (call@C floatArray~A "float64"@1
+     (prefix@C \40
+      (bracket@1 2@1 2@4))
+     (prefix@L \40
+      (bracket@1 1.0@1 0.0@6 2.0@B 0.0@G))))
+   (cmd@6,1G
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "an answer for a table that has none"@2)
+     (kv@l c~1 c@2)
+     (kv@t got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "L"@1 lower@6))))
+     (kv@1P complaint~9 "NumPy refuses this table"@2)))
+   (asgn@2,1H c~2
+    (call@8 caseOf~6 "cholesky"@1 "hilbert"@D))
+   (cmd@6,1I
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "a refusal of a table that has an answer"@2)
+     (kv@p c~1 c@2)
+     (kv@x got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@8 refused~7))))
+     (kv@1M complaint~9 "refused, and NumPy has an answer"@2)))
+   (const@6,1K putBack . . . "put back, the answer does not give what was asked"@A)
+   (const@6,1L away . . . "the determinant is further away than roundings take it"@7)
+   (asgn@2,1M c~2
+    (call@8 caseOf~6 "solve"@1 "a-tiny-first-number"@A))
+   (var@4,1N x . . .
+    (call@A answer~6 c@1 "out"@4))
+   (asgn@7,1O
+    (at~4
+     (dot~2 x~1 f@1)0@1)0.0@2)
+   (cmd@6,1P
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "elimination that divides by a tiny first number"@2)
+     (kv@x c~1 c@2)
+     (kv@15 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "out"@1 x@8))))
+     (kv@1Z complaint~9 putBack@2)))
+   (asgn@2,1Q c~2
+    (call@8 caseOf~6 "solve"@1 "random"@A))
+   (asgn@2,1R x~2
+    (call@8 answer~6 c@1 "out"@4))
+   (for@4,1S
+    (infix@7 \2E\2E< 0~2
+     (dot@7
+      (dot~2 x~1 f@1)len@1))
+    (unpackflat
+     (let k . . ..))
+    (stmts@K
+     (asgn@7
+      (at~4
+       (dot~2 x~1 f@1)k@1)
+      (infix@P \2D
+       (par~N
+        (infix@8 \2B
+         (at~4
+          (dot~2 x~1 f@1)k@1)134217728.0@2))134217728.0@2))))
+   (cmd@6,1T
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "a solution with half the digits"@2)
+     (kv@h c~1 c@2)
+     (kv@p got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "out"@1 x@8))))
+     (kv@1J complaint~9 putBack@2)))
+   (asgn@2,1U c~2
+    (call@8 caseOf~6 "inv"@1 "random"@8))
+   (cmd@6,1V
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "an inverse on its side"@2)
+     (kv@Y c~1 c@2)
+     (kv@g got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "out"@1
+         (call@I transposed~A
+          (call@7 answer~6 c@1 "out"@4))))))
+     (kv@1b complaint~9 putBack@2)))
+   (asgn@2,1W c~2
+    (call@8 caseOf~6 "solve"@1 "two-equal-rows"@A))
+   (cmd@6,1X
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "a solution where there is none"@2)
+     (kv@g c~1 c@2)
+     (kv@o got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "out"@1
+         (call@I floatArray~A "float64"@1
+          (prefix@C \40
+           (bracket@1 3@1))
+          (prefix@I \40
+           (bracket@1 1.0@1 1.0@6 1.0@B)))))))
+     (kv@A,1 complaint~9 "NumPy refuses this table"@2)))
+   (asgn@2,1Z c~2
+    (call@8 caseOf~6 "det"@1 "swap"@8))
+   (cmd@6,1a
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "a swap of rows that was not counted"@2)
+     (kv@l c~1 c@2)
+     (kv@t got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "out"@1
+         (call@I floatArray~A "float64"@1
+          (prefix@C \40
+           (bracket@1))
+          (prefix@H \40
+           (bracket@1 1.0@1)))))))
+     (kv@1u complaint~9 away@2)))
+   (asgn@2,1b c~2
+    (call@8 caseOf~6 "det"@1 "whole-numbers-no-inverse"@8))
+   (cmd@6,1c
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "a determinant that should be nothing"@2)
+     (kv@m c~1 c@2)
+     (kv@u got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "out"@1
+         (call@I floatArray~A "float64"@1
+          (prefix@C \40
+           (bracket@1))
+          (prefix@H \40
+           (bracket@1 1E-9@1)))))))
+     (kv@1y complaint~9 away@2)))
+   (asgn@2,1d c~2
+    (call@8 caseOf~6 "slogdet"@1 "random"@C))
+   (asgn@2,1e x~2
+    (call@8 answer~6 c@1 "logabsdet"@4))
+   (asgn@7,1f
+    (at~4
+     (dot~2 x~1 f@1)0@1)
+    (infix@9 *
+     (at~4
+      (dot~2 x~1 f@1)0@1)1.4426950408889634@2))
+   (cmd@6,1g
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "a logarithm in base two"@2)
+     (kv@Z c~1 c@2)
+     (kv@h got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "sign"@1
+         (call@F answer~6 c@1 "sign"@4))
+        (call@c part~4 "logabsdet"@1 x@E))))
+     (kv@1o complaint~9 away@2)))
+   (asgn@2,1i c~2
+    (call@8 caseOf~6 "eig"@1 "random"@8))
+   (asgn@2,1j w~2
+    (call@8 answer~6 c@1 "eigenvalues"@4))
+   (asgn@2,1k v~2
+    (call@8 answer~6 c@1 "eigenvectors"@4))
+   (for@4,1l
+    (infix@7 \2E\2E 0~2 1@3)
+    (unpackflat
+     (let k . . ..))
+    (stmts~2,1
+     (asgn@B
+      (at~8
+       (dot~2 w~1 f@1)
+       (infix@3 \2B 2~2 k@2))
+      (at@5
+       (dot~2 w~1 f@1)k@1))
+     (for@4,1
+      (infix@7 \2E\2E< 0~2
+       (at@B
+        (dot~6 v~1 shape@1)0@1))
+      (unpackflat
+       (let i . . ..))
+      (stmts@N
+       (asgn@O
+        (at~L
+         (dot~2 v~1 f@1)
+         (infix@G \2B
+          (call~A place~5 v@1 i@4 1@7)k@2))
+        (at@5
+         (dot~2 v~1 f@1)
+         (infix@G \2B
+          (call~A place~5 v@1 i@4 0@7)k@2)))))))
+   (cmd@6,1o
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "a value and its vector given twice, another left out"@2)
+     (kv@12 c~1 c@2)
+     (kv@4,1 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "eigenvalues"@1 w@G)
+        (call@T part~4 "eigenvectors"@1 v@H))))
+     (kv@15,1 complaint~9 "the values do not add up to the table\27s"@2)))
+   (asgn@2,1q v~2
+    (call@8 answer~6 c@1 "eigenvectors"@4))
+   (call@B,1r timesColumn~B v@1 5@4 2.0@7)
+   (cmd@6,1s
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "a vector of length two"@2)
+     (kv@Y c~1 c@2)
+     (kv@4,1 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "eigenvalues"@1
+         (call@M answer~6 c@1 "eigenvalues"@4))
+        (call@q part~4 "eigenvectors"@1 v@H))))
+     (kv@1S,1 complaint~9 "a vector is not of length one"@2)))
+   (asgn@2,1v c~2
+    (call@8 caseOf~6 "eig"@1 "roots-one-to-twenty"@8))
+   (asgn@2,1w w~2
+    (call@8 answer~6 c@1 "eigenvalues"@4))
+   (var@4,1x smallest . . . 0@B)
+   (for@4,1y
+    (infix@7 \2E\2E< 0~2
+     (at@B
+      (dot~6 w~1 shape@1)0@1))
+    (unpackflat
+     (let k . . ..))
+    (stmts~2,1
+     (if
+      (elif@3
+       (infix@G <
+        (call~D abs~3
+         (at@4
+          (dot~2 w~1 f@1)
+          (infix@3 * 2~2 k@2)))
+        (call@5 abs~3
+         (at@4
+          (dot~2 w~1 f@1)
+          (infix@3 * 2~2 smallest@2))))
+       (stmts@g
+        (asgn@9 smallest~9 k@2))))))
+   (asgn@I,20
+    (at~F
+     (dot~2 w~1 f@1)
+     (infix@3 * 2~2 smallest@2))0.0@2)
+   (cmd@6,21
+    (dot result~6 add@1)
+    (oconstr@A Trial~5
+     (kv@5 what~4 "a small value taken for nothing beside large numbers"@2)
+     (kv@12 c~1 c@2)
+     (kv@4,1 got~3
+      (prefix@2 \40
+       (bracket@1
+        (call@5 part~4 "eigenvalues"@1 w@G)
+        (call@T part~4 "eigenvectors"@1
+         (call@N answer~6 c@1 "eigenvectors"@4)))))
+     (kv@A,2 complaint~9 "a value is further away than roundings of the table take it"@2))))))

@@ -1,0 +1,57 @@
+(.nif27)
+(.indexat 1960             )
+(stmts@,1,../src/narry/operators.nim
+ (type@G,Y :Operand.0.~9 .~9
+  (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201))
+ (type@W,1M :Complex.0.Ilfacl51.bes7hmm4v1 .
+  (object@R,R,/root/.local/nimony/lib/std/complex.nim .
+   (fld~L,3 :re.0~2 .~2
+    (f@X,1N,../src/narry/operators.nim 64))
+   (fld~G,3 :im.0~2 .~2
+    (f@X,1N,../src/narry/operators.nim 64))))
+ (type@i,Ab :openArray.0.Iud7g38.braz3ue8c .
+  (object@R,6,/root/.local/nimony/lib/std/system/openarrays.nim .
+   (fld~N,1 :a.0 .
+    (aptr@3 Index.0.braz3ue8c@j,Ac,../src/narry/operators.nim))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@K,3x,/root/.local/nimony/lib/std/system/seqimpl.nim :seq.0.I2o7qlg1.braz3ue8c .
+  (object~8,~3r .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201)))))
+ (type@F,10,../src/narry/dispatch.nim :`t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201 .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . Array.Obj.0.dis5o5k5u1)))
+ (type@F,10,../src/narry/dispatch.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201 .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld :fld.1 .
+    (ptr `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201))))
+ (type@t,j :`t.0.IArefSX45xceptionX2e0X2esysvq0asl.bachjlq201 .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . Exception.0.sysvq0asl)))
+ (type@F,3t,../src/narry/dtypes.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX44X54ypeX2e0X2edtyez3dct1.dtyez3dct1 .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld :fld.1 . DType.0.dtyez3dct1)))
+ (type@F,3t,../src/narry/dtypes.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAbool.bachjlq201 .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@V,9r,../src/narry/operators.nim :fld.1 .
+    (bool)))))(.index@,1,../src/narry/operators.nim
+ (h Operand.0. 74)
+ (h Complex.0.Ilfacl51.bes7hmm4v1 124)
+ (h openArray.0.Iud7g38.braz3ue8c 239)
+ (h seq.0.I2o7qlg1.braz3ue8c 231)
+ (h `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201 275)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201 178)
+ (h `t.0.IArefSX45xceptionX2e0X2esysvq0asl.bachjlq201 269)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX44X54ypeX2e0X2edtyez3dct1.dtyez3dct1 145)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAbool.bachjlq201 211))

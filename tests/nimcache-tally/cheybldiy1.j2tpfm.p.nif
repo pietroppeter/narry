@@ -1,0 +1,60 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../examples/scikit_learn/checks.nim
+ (comment)
+ (import@,1 narry@7)
+ (import@,2
+  (prefix@7 \2E\2E/ floats@3))
+ (proc@,4 checkedRows@5 x . .
+  (params@H
+   (param@1 X . . Array@3 .)
+   (param@B columns . . . -1@A))Array@Q
+  (pragmas@n
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (comment)
+   (if@,1
+    (elif@3
+     (infix@8 !=
+      (call~4 ndim~4 X@1)2@3)
+     (stmts@E
+      (call@4 fail~4
+       (infix@L &
+        (infix~B & "X has "~9
+         (prefix@2 $
+          (call@5 ndim~4 X@1)))" axes, and must have two\3A rows and columns"@2)))))
+   (if@,2
+    (elif@3
+     (infix@8 ==
+      (call~4 size~4 X@1)0@3)
+     (stmts@E
+      (call@4 fail~4 "X is empty"@1))))
+   (if@,3
+    (elif@3
+     (infix@D and
+      (infix~5 >= columns~8 0@3)
+      (infix@G !=
+       (at~4
+        (call~3 shape~5 X@1)1@1)columns@3))
+     (stmts@f
+      (call@4 fail~4
+       (infix@14 &
+        (infix~f &
+         (infix~F & "X has "~9
+          (prefix@2 $
+           (at@9
+            (call~3 shape~5 X@1)1@1)))" columns, and the model learnt from "@2)
+        (prefix@2 $ columns@1))))))
+   (if@,4
+    (elif@3
+     (prefix not
+      (call@A toBool~6
+       (call@4 all~3
+        (call@9 isfinite~8 X@1))))
+     (stmts@U
+      (call@4 fail~4 "X has a NaN or an infinity"@1))))
+   (asgn@7,5 result~7
+    (call@8 astype~6 X@1
+     (call@B floatOf~7 X@1)
+     (vv@L copy~5 false@2))))))

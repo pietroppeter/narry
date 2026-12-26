@@ -11,6 +11,6 @@ sh $here/waits.sh "$out/waits.wasm"
 { cat src/narry/backends/gpu/page.js $here/waits.js; echo "const narryWasm = '$(base64 -w0 "$out/waits.wasm")';"; cat $here/waits_page.js; } > "$out/waits.js"
 for f in $(grep -o "^import test_[a-z0-9_]*" tests/all.nim | cut -d' ' -f2); do
   page -d:narryBackends=gpu --path:src --path:tests/gpu --nimcache:"$out/cache" -o:"$out/plain.js" tests/$f.nim
-  node $here/wrap.mjs "$out/plain.js" "$out/$f.js"
+  node tools/page/wrap.mjs "$out/plain.js" "$out/$f.js"
 done
 rm "$out/plain.js"

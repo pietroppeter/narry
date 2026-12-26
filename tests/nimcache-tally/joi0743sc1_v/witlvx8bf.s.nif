@@ -1,0 +1,4276 @@
+(.nif27)
+(.indexat 155355           )
+(stmts@,1,../src/narry/withnumbers.nim
+ (import
+  (kv sysvq0asl "../../../../../root/.local/nimony/lib/std/system.nim")
+  (kv dtyez3dct1 "../src/narry/dtypes.nim")
+  (kv scaaox7jj "../src/narry/scalars.nim")
+  (kv comvc20t91 "../src/narry/complexnumbers.nim")
+  (kv comx8w1kp1 "../../../../../root/.local/nimony/lib/std/complex.nim")
+  (kv opsouyxpu "../src/narry/ops.nim")
+  (kv bachjlq201 "../src/narry/backend.nim")
+  (kv connwz6a8 "../src/narry/concepts.nim")
+  (kv dis5o5k5u1 "../src/narry/dispatch.nim")
+  (kv funtz6gny "../src/narry/functions.nim")
+  (kv bes7hmm4v1 "../src/narry/beside.nim")
+  (kv defnmf4di "../src/narry/defaults.nim")
+  (kv faignbvsy1 "../src/narry/compat/failing.nim"))
+ (stmts@,1,../src/narry/compat/canfail.nim
+  (stmts@2,9
+   (pragmas@2
+    (pragma canFail)
+    (kv@N raises~6 ArrayError@2))))
+ (proc@,A :add.0.@5 x . .
+  (params@9
+   (param@1 :x1.0 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.0 . .
+    (f@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@d
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.0 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@H,C :`x.0 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x1.0@7 x2.0@B))
+   (asgn@7,C result.0
+    (call@2 add.0.funtz6gny x1.0@4 `x.0@8))
+   (ret@H,C result.0)))
+ (proc@,P :add.1.@5 x . .
+  (params@9
+   (param@1 :x1.1 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.1 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@b
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.1 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@H :`x.1 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.1@7 x2.1@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.1
+    (call@2 add.0.funtz6gny x1.1@4 `x.1@8))
+   (ret@H result.1)))
+ (proc@,S :add.2.@5 x . .
+  (params@9
+   (param@1 :x1.2 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.2 . . Complex.0.Ilfacl51.@B .))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@m
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.2 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@H :`x.2 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.4.bes7hmm4v1 x1.2@7 x2.2@B))
+   (asgn@7 result.2
+    (call@2 add.0.funtz6gny x1.2@4 `x.2@8))
+   (ret@H result.2)))
+ (proc@,V :add.3.@5 x . .
+  (params@9
+   (param@1 :x1.3 . .
+    (f@4 64).)
+   (param@C :x2.3 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@d
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.3 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@D :`x.3 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x2.3@7 x1.3@B))
+   (asgn@7 result.3
+    (call@2 add.0.funtz6gny `x.3@4 x2.3@K))
+   (ret@T result.3)))
+ (proc@,Y :add.4.@5 x . .
+  (params@9
+   (param@1 :x1.4 . .
+    (i@4 64).)
+   (param@A :x2.4 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@b
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.4 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@D :`x.4 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.4@7 x1.4@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.4
+    (call@2 add.0.funtz6gny `x.4@4 x2.4@K))
+   (ret@T result.4)))
+ (proc@,b :add.5.@5 x . .
+  (params@9
+   (param@1 :x1.5 . . Complex.0.Ilfacl51.@B .)
+   (param@L :x2.5 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@m
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.5 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@D :`x.5 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.4.bes7hmm4v1 x2.5@7 x1.5@B))
+   (asgn@7 result.5
+    (call@2 add.0.funtz6gny `x.5@4 x2.5@K))
+   (ret@T result.5)))
+ (proc@,f :subtract.0.@5 x . .
+  (params@E
+   (param@1 :x1.6 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.6 . .
+    (f@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@i
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.6 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@M,8 :`x.6 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x1.6@7 x2.6@B))
+   (asgn@7,8 result.6
+    (call@2 subtract.0.funtz6gny x1.6@9 `x.6@D))
+   (ret@M,8 result.6)))
+ (proc@,q :subtract.1.@5 x . .
+  (params@E
+   (param@1 :x1.7 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.7 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@g
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.7 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@M :`x.7 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.7@7 x2.7@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.7
+    (call@2 subtract.0.funtz6gny x1.7@9 `x.7@D))
+   (ret@M result.7)))
+ (proc@,t :subtract.2.@5 x . .
+  (params@E
+   (param@1 :x1.8 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.8 . . Complex.0.Ilfacl51.@B .))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@r
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.8 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@M :`x.8 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.4.bes7hmm4v1 x1.8@7 x2.8@B))
+   (asgn@7 result.8
+    (call@2 subtract.0.funtz6gny x1.8@9 `x.8@D))
+   (ret@M result.8)))
+ (proc@,w :subtract.3.@5 x . .
+  (params@E
+   (param@1 :x1.9 . .
+    (f@4 64).)
+   (param@C :x2.9 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@i
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.9 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@I :`x.9 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x2.9@7 x1.9@B))
+   (asgn@7 result.9
+    (call@2 subtract.0.funtz6gny `x.9@9 x2.9@P))
+   (ret@Y result.9)))
+ (proc@,z :subtract.4.@5 x . .
+  (params@E
+   (param@1 :x1.10 . .
+    (i@4 64).)
+   (param@A :x2.10 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@g
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.10 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@I :`x.10 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.10@7 x1.10@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.10
+    (call@2 subtract.0.funtz6gny `x.10@9 x2.10@P))
+   (ret@Y result.10)))
+ (proc@,12 :subtract.5.@5 x . .
+  (params@E
+   (param@1 :x1.11 . . Complex.0.Ilfacl51.@B .)
+   (param@L :x2.11 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@r
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.11 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@I :`x.11 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.4.bes7hmm4v1 x2.11@7 x1.11@B))
+   (asgn@7 result.11
+    (call@2 subtract.0.funtz6gny `x.11@9 x2.11@P))
+   (ret@Y result.11)))
+ (proc@,16 :multiply.0.@5 x . .
+  (params@E
+   (param@1 :x1.12 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.12 . .
+    (f@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@i
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.12 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@M,8 :`x.12 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x1.12@7 x2.12@B))
+   (asgn@7,8 result.12
+    (call@2 multiply.0.funtz6gny x1.12@9 `x.12@D))
+   (ret@M,8 result.12)))
+ (proc@,1H :multiply.1.@5 x . .
+  (params@E
+   (param@1 :x1.13 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.13 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@g
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.13 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@M :`x.13 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.13@7 x2.13@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.13
+    (call@2 multiply.0.funtz6gny x1.13@9 `x.13@D))
+   (ret@M result.13)))
+ (proc@,1K :multiply.2.@5 x . .
+  (params@E
+   (param@1 :x1.14 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.14 . . Complex.0.Ilfacl51.@B .))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@r
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.14 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@M :`x.14 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.4.bes7hmm4v1 x1.14@7 x2.14@B))
+   (asgn@7 result.14
+    (call@2 multiply.0.funtz6gny x1.14@9 `x.14@D))
+   (ret@M result.14)))
+ (proc@,1N :multiply.3.@5 x . .
+  (params@E
+   (param@1 :x1.15 . .
+    (f@4 64).)
+   (param@C :x2.15 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@i
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.15 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@I :`x.15 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x2.15@7 x1.15@B))
+   (asgn@7 result.15
+    (call@2 multiply.0.funtz6gny `x.15@9 x2.15@P))
+   (ret@Y result.15)))
+ (proc@,1Q :multiply.4.@5 x . .
+  (params@E
+   (param@1 :x1.16 . .
+    (i@4 64).)
+   (param@A :x2.16 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@g
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.16 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@I :`x.16 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.16@7 x1.16@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.16
+    (call@2 multiply.0.funtz6gny `x.16@9 x2.16@P))
+   (ret@Y result.16)))
+ (proc@,1T :multiply.5.@5 x . .
+  (params@E
+   (param@1 :x1.17 . . Complex.0.Ilfacl51.@B .)
+   (param@L :x2.17 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@r
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.17 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@I :`x.17 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.4.bes7hmm4v1 x2.17@7 x1.17@B))
+   (asgn@7 result.17
+    (call@2 multiply.0.funtz6gny `x.17@9 x2.17@P))
+   (ret@Y result.17)))
+ (proc@,1X :divide.0.@5 x . .
+  (params@C
+   (param@1 :x1.18 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.18 . .
+    (f@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@g
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.18 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@K,9 :`x.18 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.5.bes7hmm4v1 bDivide.0.opsouyxpu@7 x1.18@G x2.18@K))
+   (asgn@7,9 result.18
+    (call@2 divide.0.funtz6gny x1.18@7 `x.18@B))
+   (ret@K,9 result.18)))
+ (proc@,1j :divide.1.@5 x . .
+  (params@C
+   (param@1 :x1.19 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.19 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@e
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.19 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@K :`x.19 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.6.bes7hmm4v1 bDivide.0.opsouyxpu@7 x1.19@G x2.19@K))
+   (asgn@7 result.19
+    (call@2 divide.0.funtz6gny x1.19@7 `x.19@B))
+   (ret@K result.19)))
+ (proc@,1m :divide.2.@5 x . .
+  (params@C
+   (param@1 :x1.20 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.20 . . Complex.0.Ilfacl51.@B .))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@p
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.20 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@K :`x.20 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.4.bes7hmm4v1 x1.20@7 x2.20@B))
+   (asgn@7 result.20
+    (call@2 divide.0.funtz6gny x1.20@7 `x.20@B))
+   (ret@K result.20)))
+ (proc@,1p :divide.3.@5 x . .
+  (params@C
+   (param@1 :x1.21 . .
+    (f@4 64).)
+   (param@C :x2.21 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@g
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.21 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@G :`x.21 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.5.bes7hmm4v1 bDivide.0.opsouyxpu@7 x2.21@G x1.21@K))
+   (asgn@7 result.21
+    (call@2 divide.0.funtz6gny `x.21@7 x2.21@W))
+   (ret@f result.21)))
+ (proc@,1s :divide.4.@5 x . .
+  (params@C
+   (param@1 :x1.22 . .
+    (i@4 64).)
+   (param@A :x2.22 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@e
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.22 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@G :`x.22 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.6.bes7hmm4v1 bDivide.0.opsouyxpu@7 x2.22@G x1.22@K))
+   (asgn@7 result.22
+    (call@2 divide.0.funtz6gny `x.22@7 x2.22@W))
+   (ret@f result.22)))
+ (proc@,1v :divide.5.@5 x . .
+  (params@C
+   (param@1 :x1.23 . . Complex.0.Ilfacl51.@B .)
+   (param@L :x2.23 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@p
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.23 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@G :`x.23 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.4.bes7hmm4v1 x2.23@7 x1.23@B))
+   (asgn@7 result.23
+    (call@2 divide.0.funtz6gny `x.23@7 x2.23@N))
+   (ret@W result.23)))
+ (proc@,1z :floorDivide.0.@5 x . .
+  (params@H
+   (param@1 :x1.24 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.24 . .
+    (f@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@l
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.24 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@P,8 :`x.24 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x1.24@7 x2.24@B))
+   (asgn@7,8 result.24
+    (call@2 floorDivide.0.funtz6gny x1.24@C `x.24@G))
+   (ret@P,8 result.24)))
+ (proc@,2A :floorDivide.1.@5 x . .
+  (params@H
+   (param@1 :x1.25 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.25 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@j
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.25 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@P :`x.25 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.25@7 x2.25@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.25
+    (call@2 floorDivide.0.funtz6gny x1.25@C `x.25@G))
+   (ret@P result.25)))
+ (proc@,2D :floorDivide.2.@5 x . .
+  (params@H
+   (param@1 :x1.26 . .
+    (f@4 64).)
+   (param@C :x2.26 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@l
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.26 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@L :`x.26 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x2.26@7 x1.26@B))
+   (asgn@7 result.26
+    (call@2 floorDivide.0.funtz6gny `x.26@C x2.26@S))
+   (ret@b result.26)))
+ (proc@,2G :floorDivide.3.@5 x . .
+  (params@H
+   (param@1 :x1.27 . .
+    (i@4 64).)
+   (param@A :x2.27 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@j
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.27 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@L :`x.27 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.27@7 x1.27@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.27
+    (call@2 floorDivide.0.funtz6gny `x.27@C x2.27@S))
+   (ret@b result.27)))
+ (proc@,2K :remainder.0.@5 x . .
+  (params@F
+   (param@1 :x1.28 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.28 . .
+    (f@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@j
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.28 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@N,8 :`x.28 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x1.28@7 x2.28@B))
+   (asgn@7,8 result.28
+    (call@2 remainder.0.funtz6gny x1.28@A `x.28@E))
+   (ret@N,8 result.28)))
+ (proc@,2V :remainder.1.@5 x . .
+  (params@F
+   (param@1 :x1.29 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.29 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@h
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.29 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@N :`x.29 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.29@7 x2.29@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.29
+    (call@2 remainder.0.funtz6gny x1.29@A `x.29@E))
+   (ret@N result.29)))
+ (proc@,2Y :remainder.2.@5 x . .
+  (params@F
+   (param@1 :x1.30 . .
+    (f@4 64).)
+   (param@C :x2.30 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@j
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.30 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@J :`x.30 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x2.30@7 x1.30@B))
+   (asgn@7 result.30
+    (call@2 remainder.0.funtz6gny `x.30@A x2.30@Q))
+   (ret@Z result.30)))
+ (proc@,2b :remainder.3.@5 x . .
+  (params@F
+   (param@1 :x1.31 . .
+    (i@4 64).)
+   (param@A :x2.31 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@h
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.31 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@J :`x.31 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.31@7 x1.31@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.31
+    (call@2 remainder.0.funtz6gny `x.31@A x2.31@Q))
+   (ret@Z result.31)))
+ (proc@,2f :pow.0.@5 x . .
+  (params@9
+   (param@1 :x1.32 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.32 . .
+    (f@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@d
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.32 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@D,A :`x.32 .
+    (pragmas
+     (inline))DType.0.dtyez3dct1@C,1V,../src/narry/backend.nim
+    (call dtype.0.bachjlq201 x1.32@6))
+   (let@3,A :`x.33 .
+    (pragmas
+     (inline))
+    (bool@C,26,../src/narry/dtypes.nim)
+    (call isComplex.0.dtyez3dct1 `x.32@A))
+   (ite@,A `x.33@3
+    (scope@P
+     (let@H :`x.34 .
+      (pragmas
+       (inline))
+      (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+       (notnil))
+      (call beside.1.bes7hmm4v1 x1.32@7 x2.32@B))
+     (asgn@7 result.32
+      (call@2 pow.0.funtz6gny x1.32@4 `x.34@8)))
+    (scope
+     (let@5,1 :`x.35 .
+      (pragmas
+       (inline))
+      (bool@C,M,../src/narry/beside.nim)
+      (call holdsFloats.0.bes7hmm4v1 x1.32@C))
+     (ite `x.35@5,1
+      (scope@M,1
+       (asgn@7 result.32
+        (call@2 powerOf.0.bes7hmm4v1 x1.32@8 x2.32@C)))
+      (scope
+       (stmts@6,2
+        (let@k :`x.36 .
+         (pragmas
+          (inline))Backend.0.dis5o5k5u1@C,1K,../src/narry/backend.nim
+         (call backend.1.bachjlq201 x1.32@8))
+        (let@S :`x.37 .
+         (pragmas
+          (inline))DType.0.dtyez3dct1@O,D,../src/narry/defaults.nim
+         (call fitted.0.defnmf4di dtFloat64.0.dtyez3dct1@7 `x.36@I))
+        (let@H :`x.38 .
+         (pragmas
+          (inline))
+         (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+          (notnil))
+         (call astype.0.bachjlq201 x1.32@7 `x.37@B
+          (true@l,3i,../src/narry/backend.nim)))
+        (asgn@7 result.32
+         (call@2 powerOf.0.bes7hmm4v1 `x.38@8 x2.32@q)))))))
+   (ret@15,C result.32)))
+ (proc@,2u :pow.1.@5 x . .
+  (params@9
+   (param@1 :x1.33 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.33 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@b
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.33 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@3 :`x.39 .
+    (pragmas
+     (inline))
+    (bool@C,M,../src/narry/beside.nim)
+    (call holdsFloats.0.bes7hmm4v1 x1.33@C))
+   (ite `x.39@3
+    (scope@K
+     (asgn@7 result.33
+      (call@2 pow.0. x1.33@4
+       (conv@D
+        (f 64)x2.33@1))))
+    (scope
+     (ite
+      (lt@8,1
+       (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)x2.33~3 0@2)
+      (scope@D,1
+       (call fail.0.faignbvsy1 negativePower.0.opsouyxpu@5))
+      (scope
+       (stmts@6,2
+        (let@H :`x.40 .
+         (pragmas
+          (inline))
+         (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+          (notnil))
+         (call beside.2.bes7hmm4v1 x1.33@7 x2.33@B
+          (false@n,V,../src/narry/beside.nim)))
+        (asgn@7 result.33
+         (call@2 pow.0.funtz6gny x1.33@4 `x.40@8)))))))
+   (ret@N,2 result.33)))
+ (proc@,2z :pow.2.@5 x . .
+  (params@9
+   (param@1 :x1.34 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.34 . . Complex.0.Ilfacl51.@B .))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@m
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.34 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@H :`x.41 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.4.bes7hmm4v1 x1.34@7 x2.34@B))
+   (asgn@7 result.34
+    (call@2 pow.0.funtz6gny x1.34@4 `x.41@8))
+   (ret@H result.34)))
+ (proc@,32 :pow.3.@5 x . .
+  (params@9
+   (param@1 :x1.35 . .
+    (f@4 64).)
+   (param@C :x2.35 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@d
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.35 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@D :`x.42 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x2.35@7 x1.35@B))
+   (asgn@7 result.35
+    (call@2 pow.0.funtz6gny `x.42@4 x2.35@K))
+   (ret@T result.35)))
+ (proc@,35 :pow.4.@5 x . .
+  (params@9
+   (param@1 :x1.36 . .
+    (i@4 64).)
+   (param@A :x2.36 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@b
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.36 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@D :`x.43 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.36@7 x1.36@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.36
+    (call@2 pow.0.funtz6gny `x.43@4 x2.36@K))
+   (ret@T result.36)))
+ (proc@,38 :pow.5.@5 x . .
+  (params@9
+   (param@1 :x1.37 . . Complex.0.Ilfacl51.@B .)
+   (param@L :x2.37 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@m
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.37 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@D :`x.44 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.4.bes7hmm4v1 x2.37@7 x1.37@B))
+   (asgn@7 result.37
+    (call@2 pow.0.funtz6gny `x.44@4 x2.37@K))
+   (ret@T result.37)))
+ (proc@,3E :equal.0.@5 x . .
+  (params@B
+   (param@1 :x1.38 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.38 . .
+    (f@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@f
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.38 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@J,A :`x.45 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x1.38@7 x2.38@B))
+   (asgn@7,A result.38
+    (call@2 equal.0.funtz6gny x1.38@6 `x.45@A))
+   (ret@J,A result.38)))
+ (proc@,3R :equal.1.@5 x . .
+  (params@B
+   (param@1 :x1.39 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.39 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@d
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.39 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@J :`x.46 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.39@7 x2.39@B
+     (true@R)))
+   (asgn@7 result.39
+    (call@2 equal.0.funtz6gny x1.39@6 `x.46@A))
+   (ret@J result.39)))
+ (proc@,3U :equal.2.@5 x . .
+  (params@B
+   (param@1 :x1.40 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.40 . . Complex.0.Ilfacl51.@B .))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@o
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.40 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@J :`x.47 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.4.bes7hmm4v1 x1.40@7 x2.40@B))
+   (asgn@7 result.40
+    (call@2 equal.0.funtz6gny x1.40@6 `x.47@A))
+   (ret@J result.40)))
+ (proc@,3X :equal.3.@5 x . .
+  (params@B
+   (param@1 :x1.41 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.41 . .
+    (bool@4).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@e
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.41 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@J :`x.48 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.3.bes7hmm4v1 x1.41@7 x2.41@B))
+   (asgn@7 result.41
+    (call@2 equal.0.funtz6gny x1.41@6 `x.48@A))
+   (ret@J result.41)))
+ (proc@,3a :equal.4.@5 x . .
+  (params@B
+   (param@1 :x1.42 . .
+    (f@4 64).)
+   (param@C :x2.42 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@f
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.42 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@F :`x.49 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x2.42@7 x1.42@B))
+   (asgn@7 result.42
+    (call@2 equal.0.funtz6gny `x.49@6 x2.42@M))
+   (ret@V result.42)))
+ (proc@,3d :equal.5.@5 x . .
+  (params@B
+   (param@1 :x1.43 . .
+    (i@4 64).)
+   (param@A :x2.43 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@d
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.43 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@F :`x.50 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.43@7 x1.43@B
+     (true@R)))
+   (asgn@7 result.43
+    (call@2 equal.0.funtz6gny `x.50@6 x2.43@e))
+   (ret@n result.43)))
+ (proc@,3g :equal.6.@5 x . .
+  (params@B
+   (param@1 :x1.44 . . Complex.0.Ilfacl51.@B .)
+   (param@L :x2.44 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@o
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.44 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@F :`x.51 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.4.bes7hmm4v1 x2.44@7 x1.44@B))
+   (asgn@7 result.44
+    (call@2 equal.0.funtz6gny `x.51@6 x2.44@M))
+   (ret@V result.44)))
+ (proc@,3j :equal.7.@5 x . .
+  (params@B
+   (param@1 :x1.45 . .
+    (bool@4).)
+   (param@B :x2.45 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@e
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.45 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@F :`x.52 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.3.bes7hmm4v1 x2.45@7 x1.45@B))
+   (asgn@7 result.45
+    (call@2 equal.0.funtz6gny `x.52@6 x2.45@M))
+   (ret@V result.45)))
+ (proc@,3n :notEqual.0.@5 x . .
+  (params@E
+   (param@1 :x1.46 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.46 . .
+    (f@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@i
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.46 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@M,8 :`x.53 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x1.46@7 x2.46@B))
+   (asgn@7,8 result.46
+    (call@2 notEqual.0.funtz6gny x1.46@9 `x.53@D))
+   (ret@M,8 result.46)))
+ (proc@,3y :notEqual.1.@5 x . .
+  (params@E
+   (param@1 :x1.47 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.47 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@g
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.47 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@M :`x.54 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.47@7 x2.47@B
+     (true@R)))
+   (asgn@7 result.47
+    (call@2 notEqual.0.funtz6gny x1.47@9 `x.54@D))
+   (ret@M result.47)))
+ (proc@,41 :notEqual.2.@5 x . .
+  (params@E
+   (param@1 :x1.48 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.48 . . Complex.0.Ilfacl51.@B .))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@r
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.48 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@M :`x.55 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.4.bes7hmm4v1 x1.48@7 x2.48@B))
+   (asgn@7 result.48
+    (call@2 notEqual.0.funtz6gny x1.48@9 `x.55@D))
+   (ret@M result.48)))
+ (proc@,44 :notEqual.3.@5 x . .
+  (params@E
+   (param@1 :x1.49 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.49 . .
+    (bool@4).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@h
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.49 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@M :`x.56 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.3.bes7hmm4v1 x1.49@7 x2.49@B))
+   (asgn@7 result.49
+    (call@2 notEqual.0.funtz6gny x1.49@9 `x.56@D))
+   (ret@M result.49)))
+ (proc@,47 :notEqual.4.@5 x . .
+  (params@E
+   (param@1 :x1.50 . .
+    (f@4 64).)
+   (param@C :x2.50 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@i
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.50 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@I :`x.57 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x2.50@7 x1.50@B))
+   (asgn@7 result.50
+    (call@2 notEqual.0.funtz6gny `x.57@9 x2.50@P))
+   (ret@Y result.50)))
+ (proc@,4A :notEqual.5.@5 x . .
+  (params@E
+   (param@1 :x1.51 . .
+    (i@4 64).)
+   (param@A :x2.51 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@g
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.51 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@I :`x.58 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.51@7 x1.51@B
+     (true@R)))
+   (asgn@7 result.51
+    (call@2 notEqual.0.funtz6gny `x.58@9 x2.51@h))
+   (ret@q result.51)))
+ (proc@,4D :notEqual.6.@5 x . .
+  (params@E
+   (param@1 :x1.52 . . Complex.0.Ilfacl51.@B .)
+   (param@L :x2.52 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@r
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.52 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@I :`x.59 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.4.bes7hmm4v1 x2.52@7 x1.52@B))
+   (asgn@7 result.52
+    (call@2 notEqual.0.funtz6gny `x.59@9 x2.52@P))
+   (ret@Y result.52)))
+ (proc@,4G :notEqual.7.@5 x . .
+  (params@E
+   (param@1 :x1.53 . .
+    (bool@4).)
+   (param@B :x2.53 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@h
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.53 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@I :`x.60 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.3.bes7hmm4v1 x2.53@7 x1.53@B))
+   (asgn@7 result.53
+    (call@2 notEqual.0.funtz6gny `x.60@9 x2.53@P))
+   (ret@Y result.53)))
+ (proc@,4K :less.0.@5 x . .
+  (params@A
+   (param@1 :x1.54 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.54 . .
+    (f@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@e
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.54 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@I,9 :`x.61 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x1.54@7 x2.54@B))
+   (asgn@7,9 result.54
+    (call@2 less.0.funtz6gny x1.54@5 `x.61@9))
+   (ret@I,9 result.54)))
+ (proc@,4W :less.1.@5 x . .
+  (params@A
+   (param@1 :x1.55 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.55 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@c
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.55 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@I :`x.62 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.55@7 x2.55@B
+     (true@R)))
+   (asgn@7 result.55
+    (call@2 less.0.funtz6gny x1.55@5 `x.62@9))
+   (ret@I result.55)))
+ (proc@,4Z :less.2.@5 x . .
+  (params@A
+   (param@1 :x1.56 . .
+    (f@4 64).)
+   (param@C :x2.56 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@e
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.56 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@E :`x.63 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x2.56@7 x1.56@B))
+   (asgn@7 result.56
+    (call@2 less.0.funtz6gny `x.63@5 x2.56@L))
+   (ret@U result.56)))
+ (proc@,4c :less.3.@5 x . .
+  (params@A
+   (param@1 :x1.57 . .
+    (i@4 64).)
+   (param@A :x2.57 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@c
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.57 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@E :`x.64 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.57@7 x1.57@B
+     (true@R)))
+   (asgn@7 result.57
+    (call@2 less.0.funtz6gny `x.64@5 x2.57@d))
+   (ret@m result.57)))
+ (proc@,4g :lessEqual.0.@5 x . .
+  (params@F
+   (param@1 :x1.58 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.58 . .
+    (f@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@j
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.58 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@N,9 :`x.65 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x1.58@7 x2.58@B))
+   (asgn@7,9 result.58
+    (call@2 lessEqual.0.funtz6gny x1.58@A `x.65@E))
+   (ret@N,9 result.58)))
+ (proc@,4s :lessEqual.1.@5 x . .
+  (params@F
+   (param@1 :x1.59 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.59 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@h
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.59 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@N :`x.66 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.59@7 x2.59@B
+     (true@R)))
+   (asgn@7 result.59
+    (call@2 lessEqual.0.funtz6gny x1.59@A `x.66@E))
+   (ret@N result.59)))
+ (proc@,4v :lessEqual.2.@5 x . .
+  (params@F
+   (param@1 :x1.60 . .
+    (f@4 64).)
+   (param@C :x2.60 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@j
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.60 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@J :`x.67 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x2.60@7 x1.60@B))
+   (asgn@7 result.60
+    (call@2 lessEqual.0.funtz6gny `x.67@A x2.60@Q))
+   (ret@Z result.60)))
+ (proc@,4y :lessEqual.3.@5 x . .
+  (params@F
+   (param@1 :x1.61 . .
+    (i@4 64).)
+   (param@A :x2.61 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@h
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.61 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@J :`x.68 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.61@7 x1.61@B
+     (true@R)))
+   (asgn@7 result.61
+    (call@2 lessEqual.0.funtz6gny `x.68@A x2.61@i))
+   (ret@r result.61)))
+ (proc@,52 :greater.0.@5 x . .
+  (params@D
+   (param@1 :x1.62 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.62 . .
+    (f@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@h
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.62 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@L,9 :`x.69 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x1.62@7 x2.62@B))
+   (asgn@7,9 result.62
+    (call@2 greater.0.funtz6gny x1.62@8 `x.69@C))
+   (ret@L,9 result.62)))
+ (proc@,5E :greater.1.@5 x . .
+  (params@D
+   (param@1 :x1.63 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.63 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@f
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.63 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@L :`x.70 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.63@7 x2.63@B
+     (true@R)))
+   (asgn@7 result.63
+    (call@2 greater.0.funtz6gny x1.63@8 `x.70@C))
+   (ret@L result.63)))
+ (proc@,5H :greater.2.@5 x . .
+  (params@D
+   (param@1 :x1.64 . .
+    (f@4 64).)
+   (param@C :x2.64 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@h
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.64 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@H :`x.71 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x2.64@7 x1.64@B))
+   (asgn@7 result.64
+    (call@2 greater.0.funtz6gny `x.71@8 x2.64@O))
+   (ret@X result.64)))
+ (proc@,5K :greater.3.@5 x . .
+  (params@D
+   (param@1 :x1.65 . .
+    (i@4 64).)
+   (param@A :x2.65 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@f
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.65 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@H :`x.72 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.65@7 x1.65@B
+     (true@R)))
+   (asgn@7 result.65
+    (call@2 greater.0.funtz6gny `x.72@8 x2.65@g))
+   (ret@p result.65)))
+ (proc@,5O :greaterEqual.0.@5 x . .
+  (params@I
+   (param@1 :x1.66 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.66 . .
+    (f@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@m
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.66 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@Q,9 :`x.73 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x1.66@7 x2.66@B))
+   (asgn@7,9 result.66
+    (call@2 greaterEqual.0.funtz6gny x1.66@D `x.73@H))
+   (ret@Q,9 result.66)))
+ (proc@,5a :greaterEqual.1.@5 x . .
+  (params@I
+   (param@1 :x1.67 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.67 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@k
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.67 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@Q :`x.74 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.67@7 x2.67@B
+     (true@R)))
+   (asgn@7 result.67
+    (call@2 greaterEqual.0.funtz6gny x1.67@D `x.74@H))
+   (ret@Q result.67)))
+ (proc@,5d :greaterEqual.2.@5 x . .
+  (params@I
+   (param@1 :x1.68 . .
+    (f@4 64).)
+   (param@C :x2.68 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@m
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.68 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@M :`x.75 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x2.68@7 x1.68@B))
+   (asgn@7 result.68
+    (call@2 greaterEqual.0.funtz6gny `x.75@D x2.68@T))
+   (ret@c result.68)))
+ (proc@,5g :greaterEqual.3.@5 x . .
+  (params@I
+   (param@1 :x1.69 . .
+    (i@4 64).)
+   (param@A :x2.69 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@k
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.69 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@M :`x.76 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.69@7 x1.69@B
+     (true@R)))
+   (asgn@7 result.69
+    (call@2 greaterEqual.0.funtz6gny `x.76@D x2.69@l))
+   (ret@u result.69)))
+ (proc@,5m :logicalAnd.0.@5 x . .
+  (params@G
+   (param@1 :x1.70 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.70 . .
+    (bool@4).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@j
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.70 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@O,9 :`x.77 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.3.bes7hmm4v1 x1.70@7 x2.70@B))
+   (asgn@7,9 result.70
+    (call@2 logicalAnd.0.funtz6gny x1.70@B `x.77@F))
+   (ret@O,9 result.70)))
+ (proc@,5y :logicalAnd.1.@5 x . .
+  (params@G
+   (param@1 :x1.71 . .
+    (bool@4).)
+   (param@B :x2.71 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@j
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.71 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@K :`x.78 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.3.bes7hmm4v1 x2.71@7 x1.71@B))
+   (asgn@7 result.71
+    (call@2 logicalAnd.0.funtz6gny `x.78@B x2.71@R))
+   (ret@a result.71)))
+ (proc@,62 :logicalOr.0.@5 x . .
+  (params@F
+   (param@1 :x1.72 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.72 . .
+    (bool@4).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@i
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.72 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@N,9 :`x.79 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.3.bes7hmm4v1 x1.72@7 x2.72@B))
+   (asgn@7,9 result.72
+    (call@2 logicalOr.0.funtz6gny x1.72@A `x.79@E))
+   (ret@N,9 result.72)))
+ (proc@,6E :logicalOr.1.@5 x . .
+  (params@F
+   (param@1 :x1.73 . .
+    (bool@4).)
+   (param@B :x2.73 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@i
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.73 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@J :`x.80 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.3.bes7hmm4v1 x2.73@7 x1.73@B))
+   (asgn@7 result.73
+    (call@2 logicalOr.0.funtz6gny `x.80@A x2.73@Q))
+   (ret@Z result.73)))
+ (proc@,6I :logicalXor.0.@5 x . .
+  (params@G
+   (param@1 :x1.74 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.74 . .
+    (bool@4).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@j
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.74 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@O,9 :`x.81 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.3.bes7hmm4v1 x1.74@7 x2.74@B))
+   (asgn@7,9 result.74
+    (call@2 logicalXor.0.funtz6gny x1.74@B `x.81@F))
+   (ret@O,9 result.74)))
+ (proc@,6U :logicalXor.1.@5 x . .
+  (params@G
+   (param@1 :x1.75 . .
+    (bool@4).)
+   (param@B :x2.75 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@j
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.75 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@K :`x.82 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.3.bes7hmm4v1 x2.75@7 x1.75@B))
+   (asgn@7 result.75
+    (call@2 logicalXor.0.funtz6gny `x.82@B x2.75@R))
+   (ret@a result.75)))
+ (proc@,6Y :bitwiseAnd.0.@5 x . .
+  (params@G
+   (param@1 :x1.76 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.76 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@i
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.76 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@O,8 :`x.83 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.76@7 x2.76@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7,8 result.76
+    (call@2 bitwiseAnd.0.funtz6gny x1.76@B `x.83@F))
+   (ret@O,8 result.76)))
+ (proc@,6j :bitwiseAnd.1.@5 x . .
+  (params@G
+   (param@1 :x1.77 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.77 . .
+    (bool@4).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@j
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.77 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@O :`x.84 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.3.bes7hmm4v1 x1.77@7 x2.77@B))
+   (asgn@7 result.77
+    (call@2 bitwiseAnd.0.funtz6gny x1.77@B `x.84@F))
+   (ret@O result.77)))
+ (proc@,6m :bitwiseAnd.2.@5 x . .
+  (params@G
+   (param@1 :x1.78 . .
+    (i@4 64).)
+   (param@A :x2.78 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@i
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.78 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@K :`x.85 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.78@7 x1.78@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.78
+    (call@2 bitwiseAnd.0.funtz6gny `x.85@B x2.78@R))
+   (ret@a result.78)))
+ (proc@,6p :bitwiseAnd.3.@5 x . .
+  (params@G
+   (param@1 :x1.79 . .
+    (bool@4).)
+   (param@B :x2.79 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@j
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.79 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@K :`x.86 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.3.bes7hmm4v1 x2.79@7 x1.79@B))
+   (asgn@7 result.79
+    (call@2 bitwiseAnd.0.funtz6gny `x.86@B x2.79@R))
+   (ret@a result.79)))
+ (proc@,6t :bitwiseOr.0.@5 x . .
+  (params@F
+   (param@1 :x1.80 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.80 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@h
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.80 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@N,8 :`x.87 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.80@7 x2.80@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7,8 result.80
+    (call@2 bitwiseOr.0.funtz6gny x1.80@A `x.87@E))
+   (ret@N,8 result.80)))
+ (proc@,74 :bitwiseOr.1.@5 x . .
+  (params@F
+   (param@1 :x1.81 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.81 . .
+    (bool@4).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@i
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.81 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@N :`x.88 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.3.bes7hmm4v1 x1.81@7 x2.81@B))
+   (asgn@7 result.81
+    (call@2 bitwiseOr.0.funtz6gny x1.81@A `x.88@E))
+   (ret@N result.81)))
+ (proc@,77 :bitwiseOr.2.@5 x . .
+  (params@F
+   (param@1 :x1.82 . .
+    (i@4 64).)
+   (param@A :x2.82 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@h
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.82 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@J :`x.89 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.82@7 x1.82@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.82
+    (call@2 bitwiseOr.0.funtz6gny `x.89@A x2.82@Q))
+   (ret@Z result.82)))
+ (proc@,7A :bitwiseOr.3.@5 x . .
+  (params@F
+   (param@1 :x1.83 . .
+    (bool@4).)
+   (param@B :x2.83 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@i
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.83 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@J :`x.90 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.3.bes7hmm4v1 x2.83@7 x1.83@B))
+   (asgn@7 result.83
+    (call@2 bitwiseOr.0.funtz6gny `x.90@A x2.83@Q))
+   (ret@Z result.83)))
+ (proc@,7E :bitwiseXor.0.@5 x . .
+  (params@G
+   (param@1 :x1.84 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.84 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@i
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.84 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@O,8 :`x.91 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.84@7 x2.84@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7,8 result.84
+    (call@2 bitwiseXor.0.funtz6gny x1.84@B `x.91@F))
+   (ret@O,8 result.84)))
+ (proc@,7P :bitwiseXor.1.@5 x . .
+  (params@G
+   (param@1 :x1.85 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.85 . .
+    (bool@4).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@j
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.85 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@O :`x.92 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.3.bes7hmm4v1 x1.85@7 x2.85@B))
+   (asgn@7 result.85
+    (call@2 bitwiseXor.0.funtz6gny x1.85@B `x.92@F))
+   (ret@O result.85)))
+ (proc@,7S :bitwiseXor.2.@5 x . .
+  (params@G
+   (param@1 :x1.86 . .
+    (i@4 64).)
+   (param@A :x2.86 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@i
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.86 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@K :`x.93 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.86@7 x1.86@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.86
+    (call@2 bitwiseXor.0.funtz6gny `x.93@B x2.86@R))
+   (ret@a result.86)))
+ (proc@,7V :bitwiseXor.3.@5 x . .
+  (params@G
+   (param@1 :x1.87 . .
+    (bool@4).)
+   (param@B :x2.87 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@j
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.87 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@K :`x.94 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.3.bes7hmm4v1 x2.87@7 x1.87@B))
+   (asgn@7 result.87
+    (call@2 bitwiseXor.0.funtz6gny `x.94@B x2.87@R))
+   (ret@a result.87)))
+ (proc@,7Z :bitwiseLeftShift.0.@5 x . .
+  (params@M
+   (param@1 :x1.88 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.88 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@o
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.88 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@U,8 :`x.95 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.88@7 x2.88@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7,8 result.88
+    (call@2 bitwiseLeftShift.0.funtz6gny x1.88@H `x.95@L))
+   (ret@U,8 result.88)))
+ (proc@,7k :bitwiseLeftShift.1.@5 x . .
+  (params@M
+   (param@1 :x1.89 . .
+    (i@4 64).)
+   (param@A :x2.89 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@o
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.89 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@Q :`x.96 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.89@7 x1.89@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.89
+    (call@2 bitwiseLeftShift.0.funtz6gny `x.96@H x2.89@X))
+   (ret@g result.89)))
+ (proc@,7o :bitwiseRightShift.0.@5 x . .
+  (params@N
+   (param@1 :x1.90 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.90 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@p
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.90 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@V,8 :`x.97 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.90@7 x2.90@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7,8 result.90
+    (call@2 bitwiseRightShift.0.funtz6gny x1.90@I `x.97@M))
+   (ret@V,8 result.90)))
+ (proc@,7z :bitwiseRightShift.1.@5 x . .
+  (params@N
+   (param@1 :x1.91 . .
+    (i@4 64).)
+   (param@A :x2.91 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@p
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.91 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@R :`x.98 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.91@7 x1.91@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.91
+    (call@2 bitwiseRightShift.0.funtz6gny `x.98@I x2.91@Y))
+   (ret@h result.91)))
+ (proc@,85 :maximum.0.@5 x . .
+  (params@D
+   (param@1 :x1.92 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.92 . .
+    (f@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@h
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.92 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@L,9 :`x.99 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x1.92@7 x2.92@B))
+   (asgn@7,9 result.92
+    (call@2 maximum.0.funtz6gny x1.92@8 `x.99@C))
+   (ret@L,9 result.92)))
+ (proc@,8H :maximum.1.@5 x . .
+  (params@D
+   (param@1 :x1.93 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.93 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@f
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.93 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@L :`x.100 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.93@7 x2.93@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.93
+    (call@2 maximum.0.funtz6gny x1.93@8 `x.100@C))
+   (ret@L result.93)))
+ (proc@,8K :maximum.2.@5 x . .
+  (params@D
+   (param@1 :x1.94 . .
+    (f@4 64).)
+   (param@C :x2.94 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@h
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.94 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@H :`x.101 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x2.94@7 x1.94@B))
+   (asgn@7 result.94
+    (call@2 maximum.0.funtz6gny `x.101@8 x2.94@O))
+   (ret@X result.94)))
+ (proc@,8N :maximum.3.@5 x . .
+  (params@D
+   (param@1 :x1.95 . .
+    (i@4 64).)
+   (param@A :x2.95 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@f
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.95 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@H :`x.102 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.95@7 x1.95@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.95
+    (call@2 maximum.0.funtz6gny `x.102@8 x2.95@O))
+   (ret@X result.95)))
+ (proc@,8Q :minimum.0.@5 x . .
+  (params@D
+   (param@1 :x1.96 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.96 . .
+    (f@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@h
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.96 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@L,8 :`x.103 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x1.96@7 x2.96@B))
+   (asgn@7,8 result.96
+    (call@2 minimum.0.funtz6gny x1.96@8 `x.103@C))
+   (ret@L,8 result.96)))
+ (proc@,8b :minimum.1.@5 x . .
+  (params@D
+   (param@1 :x1.97 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.97 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@f
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.97 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@L :`x.104 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.97@7 x2.97@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.97
+    (call@2 minimum.0.funtz6gny x1.97@8 `x.104@C))
+   (ret@L result.97)))
+ (proc@,8e :minimum.2.@5 x . .
+  (params@D
+   (param@1 :x1.98 . .
+    (f@4 64).)
+   (param@C :x2.98 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@h
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.98 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@H :`x.105 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x2.98@7 x1.98@B))
+   (asgn@7 result.98
+    (call@2 minimum.0.funtz6gny `x.105@8 x2.98@O))
+   (ret@X result.98)))
+ (proc@,8h :minimum.3.@5 x . .
+  (params@D
+   (param@1 :x1.99 . .
+    (i@4 64).)
+   (param@A :x2.99 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@f
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.99 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@H :`x.106 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.99@7 x1.99@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.99
+    (call@2 minimum.0.funtz6gny `x.106@8 x2.99@O))
+   (ret@X result.99)))
+ (proc@,8k :atan2.0.@5 x . .
+  (params@B
+   (param@1 :x1.100 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.100 . .
+    (f@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@f
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.100 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@J,8 :`x.107 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x1.100@7 x2.100@B))
+   (asgn@7,8 result.100
+    (call@2 atan2.0.funtz6gny x1.100@6 `x.107@A))
+   (ret@J,8 result.100)))
+ (proc@,8v :atan2.1.@5 x . .
+  (params@B
+   (param@1 :x1.101 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.101 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@d
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.101 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@J :`x.108 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.101@7 x2.101@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.101
+    (call@2 atan2.0.funtz6gny x1.101@6 `x.108@A))
+   (ret@J result.101)))
+ (proc@,8y :atan2.2.@5 x . .
+  (params@B
+   (param@1 :x1.102 . .
+    (f@4 64).)
+   (param@C :x2.102 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@f
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.102 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@F :`x.109 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x2.102@7 x1.102@B))
+   (asgn@7 result.102
+    (call@2 atan2.0.funtz6gny `x.109@6 x2.102@M))
+   (ret@V result.102)))
+ (proc@,91 :atan2.3.@5 x . .
+  (params@B
+   (param@1 :x1.103 . .
+    (i@4 64).)
+   (param@A :x2.103 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@d
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.103 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@F :`x.110 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.103@7 x1.103@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.103
+    (call@2 atan2.0.funtz6gny `x.110@6 x2.103@M))
+   (ret@V result.103)))
+ (proc@,94 :hypot.0.@5 x . .
+  (params@B
+   (param@1 :x1.104 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.104 . .
+    (f@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@f
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.104 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@J,8 :`x.111 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x1.104@7 x2.104@B))
+   (asgn@7,8 result.104
+    (call@2 hypot.0.funtz6gny x1.104@6 `x.111@A))
+   (ret@J,8 result.104)))
+ (proc@,9F :hypot.1.@5 x . .
+  (params@B
+   (param@1 :x1.105 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.105 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@d
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.105 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@J :`x.112 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.105@7 x2.105@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.105
+    (call@2 hypot.0.funtz6gny x1.105@6 `x.112@A))
+   (ret@J result.105)))
+ (proc@,9I :hypot.2.@5 x . .
+  (params@B
+   (param@1 :x1.106 . .
+    (f@4 64).)
+   (param@C :x2.106 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@f
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.106 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@F :`x.113 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x2.106@7 x1.106@B))
+   (asgn@7 result.106
+    (call@2 hypot.0.funtz6gny `x.113@6 x2.106@M))
+   (ret@V result.106)))
+ (proc@,9L :hypot.3.@5 x . .
+  (params@B
+   (param@1 :x1.107 . .
+    (i@4 64).)
+   (param@A :x2.107 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@d
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.107 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@F :`x.114 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.107@7 x1.107@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.107
+    (call@2 hypot.0.funtz6gny `x.114@6 x2.107@M))
+   (ret@V result.107)))
+ (proc@,9O :logaddexp.0.@5 x . .
+  (params@F
+   (param@1 :x1.108 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.108 . .
+    (f@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@j
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.108 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@N,8 :`x.115 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x1.108@7 x2.108@B))
+   (asgn@7,8 result.108
+    (call@2 logaddexp.0.funtz6gny x1.108@A `x.115@E))
+   (ret@N,8 result.108)))
+ (proc@,9Z :logaddexp.1.@5 x . .
+  (params@F
+   (param@1 :x1.109 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.109 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@h
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.109 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@N :`x.116 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.109@7 x2.109@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.109
+    (call@2 logaddexp.0.funtz6gny x1.109@A `x.116@E))
+   (ret@N result.109)))
+ (proc@,9c :logaddexp.2.@5 x . .
+  (params@F
+   (param@1 :x1.110 . .
+    (f@4 64).)
+   (param@C :x2.110 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@j
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.110 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@J :`x.117 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x2.110@7 x1.110@B))
+   (asgn@7 result.110
+    (call@2 logaddexp.0.funtz6gny `x.117@A x2.110@Q))
+   (ret@Z result.110)))
+ (proc@,9f :logaddexp.3.@5 x . .
+  (params@F
+   (param@1 :x1.111 . .
+    (i@4 64).)
+   (param@A :x2.111 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@h
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.111 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@J :`x.118 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.111@7 x1.111@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.111
+    (call@2 logaddexp.0.funtz6gny `x.118@A x2.111@Q))
+   (ret@Z result.111)))
+ (proc@,9i :copysign.0.@5 x . .
+  (params@E
+   (param@1 :x1.112 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.112 . .
+    (f@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@i
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.112 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@M,8 :`x.119 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x1.112@7 x2.112@B))
+   (asgn@7,8 result.112
+    (call@2 copysign.0.funtz6gny x1.112@9 `x.119@D))
+   (ret@M,8 result.112)))
+ (proc@,9t :copysign.1.@5 x . .
+  (params@E
+   (param@1 :x1.113 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.113 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@g
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.113 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@M :`x.120 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.113@7 x2.113@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.113
+    (call@2 copysign.0.funtz6gny x1.113@9 `x.120@D))
+   (ret@M result.113)))
+ (proc@,9w :copysign.2.@5 x . .
+  (params@E
+   (param@1 :x1.114 . .
+    (f@4 64).)
+   (param@C :x2.114 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@i
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.114 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@I :`x.121 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x2.114@7 x1.114@B))
+   (asgn@7 result.114
+    (call@2 copysign.0.funtz6gny `x.121@9 x2.114@P))
+   (ret@Y result.114)))
+ (proc@,9z :copysign.3.@5 x . .
+  (params@E
+   (param@1 :x1.115 . .
+    (i@4 64).)
+   (param@A :x2.115 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@g
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.115 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@I :`x.122 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.115@7 x1.115@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.115
+    (call@2 copysign.0.funtz6gny `x.122@9 x2.115@P))
+   (ret@Y result.115)))
+ (proc@,A2 :nextafter.0.@5 x . .
+  (params@F
+   (param@1 :x1.116 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.116 . .
+    (f@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@j
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.116 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@N,8 :`x.123 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x1.116@7 x2.116@B))
+   (asgn@7,8 result.116
+    (call@2 nextafter.0.funtz6gny x1.116@A `x.123@E))
+   (ret@N,8 result.116)))
+ (proc@,AD :nextafter.1.@5 x . .
+  (params@F
+   (param@1 :x1.117 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.117 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@h
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.117 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@N :`x.124 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.117@7 x2.117@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.117
+    (call@2 nextafter.0.funtz6gny x1.117@A `x.124@E))
+   (ret@N result.117)))
+ (proc@,AG :nextafter.2.@5 x . .
+  (params@F
+   (param@1 :x1.118 . .
+    (f@4 64).)
+   (param@C :x2.118 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@j
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.118 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@J :`x.125 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x2.118@7 x1.118@B))
+   (asgn@7 result.118
+    (call@2 nextafter.0.funtz6gny `x.125@A x2.118@Q))
+   (ret@Z result.118)))
+ (proc@,AJ :nextafter.3.@5 x . .
+  (params@F
+   (param@1 :x1.119 . .
+    (i@4 64).)
+   (param@A :x2.119 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@h
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.119 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@J :`x.126 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.119@7 x1.119@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.119
+    (call@2 nextafter.0.funtz6gny `x.126@A x2.119@Q))
+   (ret@Z result.119)))
+ (proc@,AM :isin.0.@5 x . .
+  (params@A
+   (param@1 :x1.120 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.120 . .
+    (i@4 64).)
+   (param@L :invert.0 . .
+    (bool@B,1C,/root/.local/nimony/lib/std/system/basic_types.nim)
+    (false@F)))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@y
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.120 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@I,A :`x.127 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.120@7 x2.120@B
+     (true@R)))
+   (asgn@7,A result.120
+    (call@2 isin.0.funtz6gny x1.120@5 `x.127@9 invert.0@h))
+   (ret@q,A result.120)))
+ (proc@,AZ :isin.1.@5 x . .
+  (params@A
+   (param@1 :x1.121 . .
+    (i@4 64).)
+   (param@A :x2.121 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@L :invert.1 . .
+    (bool@B,1C,/root/.local/nimony/lib/std/system/basic_types.nim)
+    (false@F)))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@y
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.121 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@E :`x.128 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.121@7 x1.121@B
+     (true@R)))
+   (asgn@7 result.121
+    (call@2 isin.0.funtz6gny `x.128@5 x2.121@d invert.1@h))
+   (ret@q result.121)))
+ (proc@,Ac :where.0.@5 x . .
+  (params@B
+   (param@1 :condition.0 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x1.122 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@N :x2.122 . .
+    (f@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@q
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.122 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@U,B :`x.129 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x1.122@7 x2.122@B))
+   (asgn@7,B result.122
+    (call@2 where.0.funtz6gny condition.0@6 x1.122@H `x.129@L))
+   (ret@U,B result.122)))
+ (proc@,Aq :where.1.@5 x . .
+  (params@B
+   (param@1 :condition.1 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x1.123 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@N :x2.123 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@o
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.123 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@U :`x.130 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.123@7 x2.123@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.123
+    (call@2 where.0.funtz6gny condition.1@6 x1.123@H `x.130@L))
+   (ret@U result.123)))
+ (proc@,At :where.2.@5 x . .
+  (params@B
+   (param@1 :condition.2 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x1.124 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@N :x2.124 . . Complex.0.Ilfacl51.@B .))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@z
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.124 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@U :`x.131 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.4.bes7hmm4v1 x1.124@7 x2.124@B))
+   (asgn@7 result.124
+    (call@2 where.0.funtz6gny condition.2@6 x1.124@H `x.131@L))
+   (ret@U result.124)))
+ (proc@,Aw :where.3.@5 x . .
+  (params@B
+   (param@1 :condition.3 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@J :x1.125 . . Complex.0.Ilfacl51.@B .)
+   (param@d :x2.125 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@16
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.125 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@Q :`x.132 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.4.bes7hmm4v1 x2.125@7 x1.125@B))
+   (asgn@7 result.125
+    (call@2 where.0.funtz6gny condition.3@6 `x.132@H x2.125@X))
+   (ret@g result.125)))
+ (proc@,Az :where.4.@5 x . .
+  (params@B
+   (param@1 :condition.4 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x1.126 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@N :x2.126 . .
+    (bool@4).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@p
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.126 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@g :`x.133 .
+    (pragmas
+     (inline))Backend.0.dis5o5k5u1@C,1K,../src/narry/backend.nim
+    (call backend.1.bachjlq201 x1.126@8))
+   (let@U :`x.134 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call asarray.9.funtz6gny x2.126@8 `x.133@C))
+   (asgn@7 result.126
+    (call@2 where.0.funtz6gny condition.4@6 x1.126@H `x.134@L))
+   (ret@U result.126)))
+ (proc@,B2 :where.5.@5 x . .
+  (params@B
+   (param@1 :condition.5 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@J :x1.127 . .
+    (f@4 64).)
+   (param@U :x2.127 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@x
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.127 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@Q :`x.135 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x2.127@7 x1.127@B))
+   (asgn@7 result.127
+    (call@2 where.0.funtz6gny condition.5@6 `x.135@H x2.127@X))
+   (ret@g result.127)))
+ (proc@,B5 :where.6.@5 x . .
+  (params@B
+   (param@1 :condition.6 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@J :x1.128 . .
+    (i@4 64).)
+   (param@S :x2.128 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@v
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.128 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@Q :`x.136 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x2.128@7 x1.128@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.128
+    (call@2 where.0.funtz6gny condition.6@6 `x.136@H x2.128@X))
+   (ret@g result.128)))
+ (proc@,B8 :where.7.@5 x . .
+  (params@B
+   (param@1 :condition.7 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@J :x1.129 . .
+    (bool@4).)
+   (param@T :x2.129 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@w
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.129 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@c :`x.137 .
+    (pragmas
+     (inline))Backend.0.dis5o5k5u1@C,1K,../src/narry/backend.nim
+    (call backend.1.bachjlq201 x2.129@8))
+   (let@Q :`x.138 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call asarray.9.funtz6gny x1.129@8 `x.137@C))
+   (asgn@7 result.129
+    (call@2 where.0.funtz6gny condition.7@6 `x.138@H x2.129@h))
+   (ret@q result.129)))
+ (proc@,BB :where.8.@5 x . .
+  (params@B
+   (param@1 :condition.8 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@J :x1.130 . .
+    (f@8 64).)
+   (param@N :x2.130 . .
+    (f@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@q
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.130 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@m :`x.139 .
+    (pragmas
+     (inline))Backend.0.dis5o5k5u1@C,1K,../src/narry/backend.nim
+    (call backend.1.bachjlq201 condition.8@8))
+   (let@Q :`x.140 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call asarray.3.funtz6gny x1.130@8 `x.139@M))
+   (let@1T :`x.141 .
+    (pragmas
+     (inline))Backend.0.dis5o5k5u1@C,1K,../src/narry/backend.nim
+    (call backend.1.bachjlq201 condition.8@8))
+   (let@17 :`x.142 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call asarray.3.funtz6gny x2.130@8 `x.141@M))
+   (asgn@7 result.130
+    (call@2 where.0.funtz6gny condition.8@6 `x.140@H `x.142@y))
+   (ret@17 result.130)))
+ (proc@,BE :where.9.@5 x . .
+  (params@B
+   (param@1 :condition.9 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@J :x1.131 . .
+    (i@8 64).)
+   (param@N :x2.131 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@o
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.131 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@m :`x.143 .
+    (pragmas
+     (inline))Backend.0.dis5o5k5u1@C,1K,../src/narry/backend.nim
+    (call backend.1.bachjlq201 condition.9@8))
+   (let@Q :`x.144 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call asarray.6.funtz6gny x1.131@8 `x.143@M))
+   (let@1T :`x.145 .
+    (pragmas
+     (inline))Backend.0.dis5o5k5u1@C,1K,../src/narry/backend.nim
+    (call backend.1.bachjlq201 condition.9@8))
+   (let@17 :`x.146 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call asarray.6.funtz6gny x2.131@8 `x.145@M))
+   (asgn@7 result.131
+    (call@2 where.0.funtz6gny condition.9@6 `x.144@H `x.146@y))
+   (ret@17 result.131)))
+ (proc@,BH :where.10.@5 x . .
+  (params@B
+   (param@1 :condition.10 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@J :x1.132 . .
+    (bool@8).)
+   (param@N :x2.132 . .
+    (bool@4).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@p
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.132 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@c :`x.147 .
+    (pragmas
+     (inline))Backend.0.dis5o5k5u1@C,1K,../src/narry/backend.nim
+    (call backend.1.bachjlq201 condition.10@8))
+   (let@Q :`x.148 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call asarray.9.funtz6gny x1.132@8 `x.147@C))
+   (let@19 :`x.149 .
+    (pragmas
+     (inline))Backend.0.dis5o5k5u1@C,1K,../src/narry/backend.nim
+    (call backend.1.bachjlq201 condition.10@8))
+   (let@x :`x.150 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call asarray.9.funtz6gny x2.132@8 `x.149@C))
+   (asgn@7 result.132
+    (call@2 where.0.funtz6gny condition.10@6 `x.148@H `x.150@o))
+   (ret@x result.132)))
+ (proc@,BK :clip.0.@5 x . .
+  (params@A
+   (param@1 :x.0 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@B :min.0 . .
+    (f@5 64).)
+   (param@N :max.0 . .
+    (i~8,~Av 64)
+    (suf@F 9223372036854775807 "i64")))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@10
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.133 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (asgn@7,C result.133
+    (call@2 maximum.0. x.0@8 min.0@B))
+   (ite@,D
+    (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+     (eq@7
+      (i@8,~f 64)max.0@5,BZ,../src/narry/withnumbers.nim
+      (suf@G,BZ,../src/narry/withnumbers.nim 9223372036854775807 "i64")))
+    (scope@L
+     (asgn@7 result.133
+      (call@2 minimum.1. result.133@8 max.0@G))).@k)
+   (ret@k,D result.133)))
+ (proc@,Ba :clip.1.@5 x . .
+  (params@A
+   (param@1 :x.1 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@B :min.1 . .
+    (i@4,~BB 64)
+    (suf@E -9223372036854775808 "i64"))
+   (param@W :max.1 . .
+    (f@5 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@z
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.134 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (asgn@7 result.134 x.1@2)
+   (ite@,1
+    (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+     (eq@7
+      (i@8,~f 64)min.1@5,Bd,../src/narry/withnumbers.nim
+      (suf@F,Bd,../src/narry/withnumbers.nim -9223372036854775808 "i64")))
+    (scope@K
+     (asgn@7 result.134
+      (call@2 maximum.1. result.134@8 min.1@G))).@j)
+   (asgn@7,2 result.134
+    (call@2 minimum.0. result.134@8 max.1@G))
+   (ret@P,2 result.134)))
+ (proc@,Bf :clip.2.@5 x . .
+  (params@A
+   (param@1 :x.2 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@B :min.2 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@N :max.2 . .
+    (f@5 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@q
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.135 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@H :`x.151 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call maximum.0.funtz6gny x.2@8 min.2@B))
+   (asgn@7 result.135
+    (call@2 minimum.0. `x.151@8 max.2@P))
+   (ret@Y result.135)))
+ (proc@,Bi :clip.3.@5 x . .
+  (params@A
+   (param@1 :x.3 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@B :min.3 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@N :max.3 . .
+    (i~8,~BJ 64)
+    (suf@F 9223372036854775807 "i64")))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@10
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.136 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (asgn@7 result.136
+    (call@2 maximum.0.funtz6gny x.3@8 min.3@B))
+   (ite@,1
+    (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+     (eq@7
+      (i@8,~f 64)max.3@5,Bl,../src/narry/withnumbers.nim
+      (suf@G,Bl,../src/narry/withnumbers.nim 9223372036854775807 "i64")))
+    (scope@L
+     (asgn@7 result.136
+      (call@2 minimum.1. result.136@8 max.3@G))).@k)
+   (ret@k,1 result.136)))
+ (proc@,Bm :clip.4.@5 x . .
+  (params@A
+   (param@1 :x.4 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@B :min.4 . .
+    (f@5 64).)
+   (param@N :max.4 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@q
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,2
+   (result@7 :result.137 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@r :`x.152 .
+    (pragmas
+     (inline))DType.0.dtyez3dct1@C,1V,../src/narry/backend.nim
+    (call dtype.0.bachjlq201 x.4@6))
+   (let@11 :`x.153 .
+    (pragmas
+     (inline))DType.0.dtyez3dct1@C,1V,../src/narry/backend.nim
+    (call dtype.0.bachjlq201 max.4@6))
+   (let@g :`x.154 .
+    (pragmas
+     (inline))DType.0.dtyez3dct1@F,3t,../src/narry/dtypes.nim
+    (call resultType.0.dtyez3dct1 `x.152@B `x.153@L))
+   (let@1E :`x.155 .
+    (pragmas
+     (inline))Backend.0.dis5o5k5u1@C,1K,../src/narry/backend.nim
+    (call backend.1.bachjlq201 x.4@8))
+   (let@Z :`x.156 .
+    (pragmas
+     (inline))DType.0.dtyez3dct1@O,D,../src/narry/defaults.nim
+    (call fitted.0.defnmf4di `x.154@7 `x.155@f))
+   (let@P :`x.157 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call astype.0.bachjlq201 x.4@7 `x.156@A
+     (false@19)))
+   (let@H :`x.158 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call maximum.0. `x.157@8 min.4@1P))
+   (asgn@7 result.137
+    (call@2 minimum.0.funtz6gny `x.158@8 max.4@1d))
+   (ret@1m result.137)))
+ (proc@,Bq :clip.5.@5 x . .
+  (params@A
+   (param@1 :x.5 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@B :min.5 . .
+    (i@4,~BR 64)
+    (suf@E -9223372036854775808 "i64"))
+   (param@W :max.5 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@z
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.138 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@b :`x.159 .
+    (pragmas
+     (inline))DType.0.dtyez3dct1@C,1V,../src/narry/backend.nim
+    (call dtype.0.bachjlq201 x.5@6))
+   (let@l :`x.160 .
+    (pragmas
+     (inline))DType.0.dtyez3dct1@C,1V,../src/narry/backend.nim
+    (call dtype.0.bachjlq201 max.5@6))
+   (let@Q :`x.161 .
+    (pragmas
+     (inline))DType.0.dtyez3dct1@F,3t,../src/narry/dtypes.nim
+    (call resultType.0.dtyez3dct1 `x.159@B `x.160@L))
+   (let@y :`x.162 .
+    (pragmas
+     (inline))Backend.0.dis5o5k5u1@C,1K,../src/narry/backend.nim
+    (call backend.1.bachjlq201 x.5@8))
+   (let@J :`x.163 .
+    (pragmas
+     (inline))DType.0.dtyez3dct1@O,D,../src/narry/defaults.nim
+    (call fitted.0.defnmf4di `x.161@7 `x.162@f))
+   (asgn@7 result.138
+    (call@2 astype.0.bachjlq201 x.5@7 `x.163@A
+     (false@19)))
+   (ite@,1
+    (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+     (eq@7
+      (i@8,~f 64)min.5@5,Bt,../src/narry/withnumbers.nim
+      (suf@F,Bt,../src/narry/withnumbers.nim -9223372036854775808 "i64")))
+    (scope@K
+     (asgn@7 result.138
+      (call@2 maximum.1. result.138@8 min.5@G))).@j)
+   (asgn@7,2 result.138
+    (call@2 minimum.0.funtz6gny result.138@8 max.5@G))
+   (ret@P,2 result.138)))
+ (proc@,Bv :searchsorted.0.@5 x . .
+  (params@I
+   (param@1 :x1.133 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.133 . .
+    (f@4 64).)
+   (param@N :side.0 . . string.0.sysvq0asl@6 "left"@F))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@19
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.139 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@Q,9 :`x.164 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x1.133@7 x2.133@B))
+   (asgn@7,9 result.139
+    (call@2 searchsorted.0.funtz6gny x1.133@D `x.164@H side.0@X))
+   (ret@g,9 result.139)))
+ (proc@,C7 :searchsorted.1.@5 x . .
+  (params@I
+   (param@1 :x1.134 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.134 . .
+    (i@4 64).)
+   (param@L :side.1 . . string.0.sysvq0asl@8,~C "left"@F))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@17
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.140 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@Q :`x.165 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.134@7 x2.134@B
+     (true@R)))
+   (asgn@7 result.140
+    (call@2 searchsorted.0.funtz6gny x1.134@D `x.165@H side.1@p))
+   (ret@y result.140)))
+ (proc@,CA :searchsorted.2.@5 x . .
+  (params@I
+   (param@1 :x1.135 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.135 . .
+    (f@4 64).)
+   (param@N :sorter.0 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@c :side.2 . . string.0.sysvq0asl~9,~F "left"@F))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@1O
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.141 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@Q :`x.166 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 x1.135@7 x2.135@B))
+   (asgn@7 result.141
+    (call@2 searchsorted.1.funtz6gny x1.135@D `x.166@H sorter.0@X side.2@f))
+   (ret@o result.141)))
+ (proc@,CD :searchsorted.3.@5 x . .
+  (params@I
+   (param@1 :x1.136 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :x2.136 . .
+    (i@4 64).)
+   (param@L :sorter.1 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@a :side.3 . . string.0.sysvq0asl~7,~I "left"@F))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@1M
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.142 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@Q :`x.167 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 x1.136@7 x2.136@B
+     (true@R)))
+   (asgn@7 result.142
+    (call@2 searchsorted.1.funtz6gny x1.136@D `x.167@H sorter.1@p side.3@x))
+   (ret@16 result.142)))
+ (proc@,CI :complex.1.@5 x . .
+  (params@D
+   (param@1 :re.0 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :im.0 . .
+    (f@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@h
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result :result.143 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@L,8 :`x.168 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 re.0@7 im.0@B))
+   (asgn@7,8 result.143
+    (call@2 complex.1.funtz6gny re.0@8 `x.168@C))
+   (ret@L,8 result.143)))
+ (proc@,CT :complex.2.@5 x . .
+  (params@D
+   (param@1 :re.1 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).)
+   (param@C :im.1 . .
+    (i@4 64).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@f
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.144 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@L :`x.169 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 re.1@7 im.1@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.144
+    (call@2 complex.1.funtz6gny re.1@8 `x.169@C))
+   (ret@L result.144)))
+ (proc@,CW :complex.3.@5 x . .
+  (params@D
+   (param@1 :re.2 . .
+    (f@4 64).)
+   (param@C :im.2 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@h
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.145 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@H :`x.170 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.1.bes7hmm4v1 im.2@7 re.2@B))
+   (asgn@7 result.145
+    (call@2 complex.1.funtz6gny `x.170@8 im.2@O))
+   (ret@X result.145)))
+ (proc@,CZ :complex.4.@5 x . .
+  (params@D
+   (param@1 :re.3 . .
+    (i@4 64).)
+   (param@A :im.3 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).))
+  (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+   (notnil))
+  (pragmas@f
+   (raises@L,A,../src/narry/compat/canfail.nim
+    (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+     (notnil)))).
+  (stmts@2,1
+   (result@7 :result.146 . .
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil)).@F,10,../src/narry/dispatch.nim)
+   (let@H :`x.171 .
+    (pragmas
+     (inline))
+    (ref@F,10,../src/narry/dispatch.nim Array.Obj.0.dis5o5k5u1
+     (notnil))
+    (call beside.2.bes7hmm4v1 im.3@7 re.3@B
+     (false@n,V,../src/narry/beside.nim)))
+   (asgn@7 result.146
+    (call@2 complex.1.funtz6gny `x.171@8 im.3@O))
+   (ret@X result.146)))
+ (comment@E,A Array.0.dis5o5k5u1 float.0.sysvq0asl@B Array.0.dis5o5k5u1@A ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@,F int.0.sysvq0asl@B,F Array.0.dis5o5k5u1@8,F ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@,I float.0.sysvq0asl@J,I Array.0.dis5o5k5u1@J,I ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@,L Array.0.dis5o5k5u1@B,L Array.0.dis5o5k5u1@A,L ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@,O Array.0.dis5o5k5u1@9,O Array.0.dis5o5k5u1@8,O ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@8,R Array.0.dis5o5k5u1@K,R Array.0.dis5o5k5u1@J,R ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@5,V float.0.sysvq0asl@G,V Array.0.dis5o5k5u1@A,V ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@5,g int.0.sysvq0asl@G,g Array.0.dis5o5k5u1@8,g ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@5,j float.0.sysvq0asl@O,j Array.0.dis5o5k5u1@J,j ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@5,m Array.0.dis5o5k5u1@G,m Array.0.dis5o5k5u1@A,m ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@5,p Array.0.dis5o5k5u1@E,p Array.0.dis5o5k5u1@8,p ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@D,s Array.0.dis5o5k5u1@P,s Array.0.dis5o5k5u1@J,s ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@5,w float.0.sysvq0asl@G,w Array.0.dis5o5k5u1@A,w ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@5,17 int.0.sysvq0asl@G,17 Array.0.dis5o5k5u1@8,17 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@5,1A float.0.sysvq0asl@O,1A Array.0.dis5o5k5u1@J,1A ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@5,1D Array.0.dis5o5k5u1@G,1D Array.0.dis5o5k5u1@A,1D ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@5,1G Array.0.dis5o5k5u1@E,1G Array.0.dis5o5k5u1@8,1G ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@D,1J Array.0.dis5o5k5u1@P,1J Array.0.dis5o5k5u1@J,1J ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@3,1N float.0.sysvq0asl@E,1N Array.0.dis5o5k5u1@A,1N ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@3,1Z int.0.sysvq0asl@E,1Z Array.0.dis5o5k5u1@8,1Z ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@3,1c float.0.sysvq0asl@M,1c Array.0.dis5o5k5u1@J,1c ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@3,1f Array.0.dis5o5k5u1@E,1f Array.0.dis5o5k5u1@A,1f ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@3,1i Array.0.dis5o5k5u1@C,1i Array.0.dis5o5k5u1@8,1i ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@B,1l Array.0.dis5o5k5u1@N,1l Array.0.dis5o5k5u1@J,1l ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@8,1p float.0.sysvq0asl@J,1p Array.0.dis5o5k5u1@A,1p ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@8,20 int.0.sysvq0asl@J,20 Array.0.dis5o5k5u1@8,20 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@8,23 Array.0.dis5o5k5u1@J,23 Array.0.dis5o5k5u1@A,23 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@8,26 Array.0.dis5o5k5u1@H,26 Array.0.dis5o5k5u1@8,26 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@6,2A float.0.sysvq0asl@H,2A Array.0.dis5o5k5u1@A,2A ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@6,2L int.0.sysvq0asl@H,2L Array.0.dis5o5k5u1@8,2L ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@6,2O Array.0.dis5o5k5u1@H,2O Array.0.dis5o5k5u1@A,2O ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@6,2R Array.0.dis5o5k5u1@F,2R Array.0.dis5o5k5u1@8,2R ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@,2V float.0.sysvq0asl@B,2V Array.0.dis5o5k5u1@A,2V ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@,2k int.0.sysvq0asl@B,2k Array.0.dis5o5k5u1@8,2k ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@,2p float.0.sysvq0asl@J,2p Array.0.dis5o5k5u1@J,2p ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@,2s Array.0.dis5o5k5u1@B,2s Array.0.dis5o5k5u1@A,2s ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@,2v Array.0.dis5o5k5u1@9,2v Array.0.dis5o5k5u1@8,2v ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@8,2y Array.0.dis5o5k5u1@K,2y Array.0.dis5o5k5u1@J,2y ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@2,34 float.0.sysvq0asl@D,34 Array.0.dis5o5k5u1@A,34 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@2,3H int.0.sysvq0asl@D,3H Array.0.dis5o5k5u1@8,3H ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@2,3K float.0.sysvq0asl@L,3K Array.0.dis5o5k5u1@J,3K ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@2,3N bool.0.sysvq0asl@D,3N Array.0.dis5o5k5u1@9,3N ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@2,3Q Array.0.dis5o5k5u1@D,3Q Array.0.dis5o5k5u1@A,3Q ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@2,3T Array.0.dis5o5k5u1@B,3T Array.0.dis5o5k5u1@8,3T ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@A,3W Array.0.dis5o5k5u1@M,3W Array.0.dis5o5k5u1@J,3W ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim bool.0.sysvq0asl@2,3Z Array.0.dis5o5k5u1@C,3Z Array.0.dis5o5k5u1@9,3Z ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@5,3d float.0.sysvq0asl@G,3d Array.0.dis5o5k5u1@A,3d ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@5,3o int.0.sysvq0asl@G,3o Array.0.dis5o5k5u1@8,3o ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@5,3r float.0.sysvq0asl@O,3r Array.0.dis5o5k5u1@J,3r ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@5,3u bool.0.sysvq0asl@G,3u Array.0.dis5o5k5u1@9,3u ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@5,3x Array.0.dis5o5k5u1@G,3x Array.0.dis5o5k5u1@A,3x ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@5,40 Array.0.dis5o5k5u1@E,40 Array.0.dis5o5k5u1@8,40 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@D,43 Array.0.dis5o5k5u1@P,43 Array.0.dis5o5k5u1@J,43 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim bool.0.sysvq0asl@5,46 Array.0.dis5o5k5u1@F,46 Array.0.dis5o5k5u1@9,46 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@1,4A float.0.sysvq0asl@C,4A Array.0.dis5o5k5u1@A,4A ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@1,4M int.0.sysvq0asl@C,4M Array.0.dis5o5k5u1@8,4M ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@1,4P Array.0.dis5o5k5u1@C,4P Array.0.dis5o5k5u1@A,4P ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@1,4S Array.0.dis5o5k5u1@A,4S Array.0.dis5o5k5u1@8,4S ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@6,4W float.0.sysvq0asl@H,4W Array.0.dis5o5k5u1@A,4W ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@6,4i int.0.sysvq0asl@H,4i Array.0.dis5o5k5u1@8,4i ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@6,4l Array.0.dis5o5k5u1@H,4l Array.0.dis5o5k5u1@A,4l ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@6,4o Array.0.dis5o5k5u1@F,4o Array.0.dis5o5k5u1@8,4o ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@4,4s float.0.sysvq0asl@F,4s Array.0.dis5o5k5u1@A,4s ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@4,54 int.0.sysvq0asl@F,54 Array.0.dis5o5k5u1@8,54 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@4,57 Array.0.dis5o5k5u1@F,57 Array.0.dis5o5k5u1@A,57 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@4,5A Array.0.dis5o5k5u1@D,5A Array.0.dis5o5k5u1@8,5A ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@9,5E float.0.sysvq0asl@K,5E Array.0.dis5o5k5u1@A,5E ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@9,5Q int.0.sysvq0asl@K,5Q Array.0.dis5o5k5u1@8,5Q ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@9,5T Array.0.dis5o5k5u1@K,5T Array.0.dis5o5k5u1@A,5T ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@9,5W Array.0.dis5o5k5u1@I,5W Array.0.dis5o5k5u1@8,5W ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@7,5c bool.0.sysvq0asl@I,5c Array.0.dis5o5k5u1@9,5c ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim bool.0.sysvq0asl@7,5o Array.0.dis5o5k5u1@H,5o Array.0.dis5o5k5u1@9,5o ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@6,5s bool.0.sysvq0asl@H,5s Array.0.dis5o5k5u1@9,5s ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim bool.0.sysvq0asl@6,64 Array.0.dis5o5k5u1@G,64 Array.0.dis5o5k5u1@9,64 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@7,68 bool.0.sysvq0asl@I,68 Array.0.dis5o5k5u1@9,68 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim bool.0.sysvq0asl@7,6K Array.0.dis5o5k5u1@H,6K Array.0.dis5o5k5u1@9,6K ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@7,6O int.0.sysvq0asl@I,6O Array.0.dis5o5k5u1@8,6O ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@7,6Z bool.0.sysvq0asl@I,6Z Array.0.dis5o5k5u1@9,6Z ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@7,6c Array.0.dis5o5k5u1@G,6c Array.0.dis5o5k5u1@8,6c ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim bool.0.sysvq0asl@7,6f Array.0.dis5o5k5u1@H,6f Array.0.dis5o5k5u1@9,6f ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@6,6j int.0.sysvq0asl@H,6j Array.0.dis5o5k5u1@8,6j ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@6,6u bool.0.sysvq0asl@H,6u Array.0.dis5o5k5u1@9,6u ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@6,6x Array.0.dis5o5k5u1@F,6x Array.0.dis5o5k5u1@8,6x ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim bool.0.sysvq0asl@6,70 Array.0.dis5o5k5u1@G,70 Array.0.dis5o5k5u1@9,70 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@7,74 int.0.sysvq0asl@I,74 Array.0.dis5o5k5u1@8,74 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@7,7F bool.0.sysvq0asl@I,7F Array.0.dis5o5k5u1@9,7F ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@7,7I Array.0.dis5o5k5u1@G,7I Array.0.dis5o5k5u1@8,7I ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim bool.0.sysvq0asl@7,7L Array.0.dis5o5k5u1@H,7L Array.0.dis5o5k5u1@9,7L ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@D,7P int.0.sysvq0asl@O,7P Array.0.dis5o5k5u1@8,7P ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@D,7a Array.0.dis5o5k5u1@M,7a Array.0.dis5o5k5u1@8,7a ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@E,7e int.0.sysvq0asl@P,7e Array.0.dis5o5k5u1@8,7e ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@E,7p Array.0.dis5o5k5u1@N,7p Array.0.dis5o5k5u1@8,7p ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@4,7v float.0.sysvq0asl@F,7v Array.0.dis5o5k5u1@A,7v ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@4,87 int.0.sysvq0asl@F,87 Array.0.dis5o5k5u1@8,87 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@4,8A Array.0.dis5o5k5u1@F,8A Array.0.dis5o5k5u1@A,8A ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@4,8D Array.0.dis5o5k5u1@D,8D Array.0.dis5o5k5u1@8,8D ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@4,8G float.0.sysvq0asl@F,8G Array.0.dis5o5k5u1@A,8G ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@4,8R int.0.sysvq0asl@F,8R Array.0.dis5o5k5u1@8,8R ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@4,8U Array.0.dis5o5k5u1@F,8U Array.0.dis5o5k5u1@A,8U ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@4,8X Array.0.dis5o5k5u1@D,8X Array.0.dis5o5k5u1@8,8X ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@2,8a float.0.sysvq0asl@D,8a Array.0.dis5o5k5u1@A,8a ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@2,8l int.0.sysvq0asl@D,8l Array.0.dis5o5k5u1@8,8l ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@2,8o Array.0.dis5o5k5u1@D,8o Array.0.dis5o5k5u1@A,8o ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@2,8r Array.0.dis5o5k5u1@B,8r Array.0.dis5o5k5u1@8,8r ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@2,8u float.0.sysvq0asl@D,8u Array.0.dis5o5k5u1@A,8u ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@2,95 int.0.sysvq0asl@D,95 Array.0.dis5o5k5u1@8,95 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@2,98 Array.0.dis5o5k5u1@D,98 Array.0.dis5o5k5u1@A,98 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@2,9B Array.0.dis5o5k5u1@B,9B Array.0.dis5o5k5u1@8,9B ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@6,9E float.0.sysvq0asl@H,9E Array.0.dis5o5k5u1@A,9E ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@6,9P int.0.sysvq0asl@H,9P Array.0.dis5o5k5u1@8,9P ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@6,9S Array.0.dis5o5k5u1@H,9S Array.0.dis5o5k5u1@A,9S ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@6,9V Array.0.dis5o5k5u1@F,9V Array.0.dis5o5k5u1@8,9V ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@5,9Y float.0.sysvq0asl@G,9Y Array.0.dis5o5k5u1@A,9Y ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@5,9j int.0.sysvq0asl@G,9j Array.0.dis5o5k5u1@8,9j ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@5,9m Array.0.dis5o5k5u1@G,9m Array.0.dis5o5k5u1@A,9m ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@5,9p Array.0.dis5o5k5u1@E,9p Array.0.dis5o5k5u1@8,9p ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@6,9s float.0.sysvq0asl@H,9s Array.0.dis5o5k5u1@A,9s ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@6,A3 int.0.sysvq0asl@H,A3 Array.0.dis5o5k5u1@8,A3 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@6,A6 Array.0.dis5o5k5u1@H,A6 Array.0.dis5o5k5u1@A,A6 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@6,A9 Array.0.dis5o5k5u1@F,A9 Array.0.dis5o5k5u1@8,A9 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@1,AC int.0.sysvq0asl@C,AC bool.0.sysvq0asl@P,AC false.0.sysvq0asl@P,AC Array.0.dis5o5k5u1@U,AC ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@1,AP Array.0.dis5o5k5u1@A,AP bool.0.sysvq0asl@P,AP false.0.sysvq0asl@P,AP Array.0.dis5o5k5u1@U,AP ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@D,AS Array.0.dis5o5k5u1@D,AS float.0.sysvq0asl@O,AS Array.0.dis5o5k5u1@L,AS ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@D,Ag Array.0.dis5o5k5u1@D,Ag int.0.sysvq0asl@O,Ag Array.0.dis5o5k5u1@J,Ag ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@D,Aj Array.0.dis5o5k5u1@D,Aj float.0.sysvq0asl@W,Aj Array.0.dis5o5k5u1@U,Aj ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@9,Am float.0.sysvq0asl@S,Am Array.0.dis5o5k5u1@e,Am Array.0.dis5o5k5u1@b,Am ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@D,Ap Array.0.dis5o5k5u1@D,Ap bool.0.sysvq0asl@O,Ap Array.0.dis5o5k5u1@K,Ap ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@9,As float.0.sysvq0asl@K,As Array.0.dis5o5k5u1@V,As Array.0.dis5o5k5u1@S,As ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@9,Av int.0.sysvq0asl@K,Av Array.0.dis5o5k5u1@T,Av Array.0.dis5o5k5u1@Q,Av ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@9,Ay bool.0.sysvq0asl@K,Ay Array.0.dis5o5k5u1@U,Ay Array.0.dis5o5k5u1@R,Ay ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@9,B1 float.0.sysvq0asl@O,B1 float.0.sysvq0asl@O,B1 Array.0.dis5o5k5u1@L,B1 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@9,B4 int.0.sysvq0asl@O,B4 int.0.sysvq0asl@O,B4 Array.0.dis5o5k5u1@J,B4 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@9,B7 bool.0.sysvq0asl@O,B7 bool.0.sysvq0asl@O,B7 Array.0.dis5o5k5u1@K,B7 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@,BA float.0.sysvq0asl@C,BA int.0.sysvq0asl@O,BA Array.0.dis5o5k5u1@W,BA ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@,BQ int.0.sysvq0asl@C,BQ float.0.sysvq0asl@X,BQ Array.0.dis5o5k5u1@V,BQ ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@,BV Array.0.dis5o5k5u1@C,BV float.0.sysvq0asl@O,BV Array.0.dis5o5k5u1@M,BV ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@,BY Array.0.dis5o5k5u1@C,BY int.0.sysvq0asl@O,BY Array.0.dis5o5k5u1@W,BY ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@,Bc float.0.sysvq0asl@C,Bc Array.0.dis5o5k5u1@O,Bc Array.0.dis5o5k5u1@M,Bc ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@,Bg int.0.sysvq0asl@C,Bg Array.0.dis5o5k5u1@X,Bg Array.0.dis5o5k5u1@V,Bg ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@9,Bl float.0.sysvq0asl@K,Bl Array.0.dis5o5k5u1@X,Bl ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@9,Bx int.0.sysvq0asl@K,Bx Array.0.dis5o5k5u1@V,Bx ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@9,C0 float.0.sysvq0asl@K,C0 Array.0.dis5o5k5u1@Z,C0 Array.0.dis5o5k5u1@m,C0 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@9,C3 int.0.sysvq0asl@K,C3 Array.0.dis5o5k5u1@X,C3 Array.0.dis5o5k5u1@k,C3 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@4,C8 float.0.sysvq0asl@F,C8 Array.0.dis5o5k5u1@A,C8 ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim Array.0.dis5o5k5u1@4,CJ int.0.sysvq0asl@F,CJ Array.0.dis5o5k5u1@8,CJ ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@4,CM Array.0.dis5o5k5u1@F,CM Array.0.dis5o5k5u1@A,CM ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@4,CP Array.0.dis5o5k5u1@D,CP Array.0.dis5o5k5u1@8,CP ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim float.0.sysvq0asl@T,A,../src/narry/compat/canfail.nim true.0.sysvq0asl@T,A,../src/narry/compat/canfail.nim true.0.sysvq0asl@T,A,../src/narry/compat/canfail.nim true.0.sysvq0asl@T,A,../src/narry/compat/canfail.nim true.0.sysvq0asl@T,A,../src/narry/compat/canfail.nim true.0.sysvq0asl@T,A,../src/narry/compat/canfail.nim true.0.sysvq0asl@T,A,../src/narry/compat/canfail.nim true.0.sysvq0asl@T,A,../src/narry/compat/canfail.nim true.0.sysvq0asl@T,A,../src/narry/compat/canfail.nim true.0.sysvq0asl@T,A,../src/narry/compat/canfail.nim true.0.sysvq0asl@T,A,../src/narry/compat/canfail.nim true.0.sysvq0asl@T,A,../src/narry/compat/canfail.nim true.0.sysvq0asl@T,A,../src/narry/compat/canfail.nim true.0.sysvq0asl@T,A,../src/narry/compat/canfail.nim true.0.sysvq0asl@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@T,A,../src/narry/compat/canfail.nim int.0.sysvq0asl@Z,BA int.0.sysvq0asl@Z,BA int.0.sysvq0asl@3,BO !=.0.sysvq0asl~5,BO int.0.sysvq0asl~5,BO int.0.sysvq0asl@3,BO int.0.sysvq0asl@3,BO int.0.sysvq0asl@M,BQ int.0.sysvq0asl@M,BQ int.0.sysvq0asl@2,BS !=.0.sysvq0asl~5,BS int.0.sysvq0asl~5,BS int.0.sysvq0asl@2,BS int.0.sysvq0asl@2,BS int.0.sysvq0asl@Z,BY int.0.sysvq0asl@Z,BY int.0.sysvq0asl@3,Ba !=.0.sysvq0asl~5,Ba int.0.sysvq0asl~5,Ba int.0.sysvq0asl@3,Ba false.0.sysvq0asl@3,Ba int.0.sysvq0asl@3,Ba int.0.sysvq0asl@M,Bg false.0.sysvq0asl@M,Bg int.0.sysvq0asl@M,Bg int.0.sysvq0asl@2,Bi !=.0.sysvq0asl~5,Bi int.0.sysvq0asl~5,Bi int.0.sysvq0asl@2,Bi true.0.sysvq0asl@2,Bi true.0.sysvq0asl@2,Bi)
+ (type@W,S :Complex.0.Ilfacl51. .
+  (at Complex.0.comx8w1kp1
+   (f@1 64))
+  (pragmas)
+  (object@R,R,/root/.local/nimony/lib/std/complex.nim .
+   (fld~L,3 :re.0~2 x .
+    (f@X,T,../src/narry/withnumbers.nim 64).)
+   (fld~G,3 :im.0~2 x .
+    (f@X,T,../src/narry/withnumbers.nim 64).))))(.index@,1,../src/narry/withnumbers.nim
+ (x add.0. 862)
+ (x add.1. 816)
+ (x add.2. 853)
+ (x add.3. 822)
+ (x add.4. 812)
+ (x add.5. 853)
+ (x subtract.0. 822)
+ (x subtract.1. 826)
+ (x subtract.2. 863)
+ (x subtract.3. 832)
+ (x subtract.4. 822)
+ (x subtract.5. 873)
+ (x multiply.0. 843)
+ (x multiply.1. 837)
+ (x multiply.2. 874)
+ (x multiply.3. 843)
+ (x multiply.4. 833)
+ (x multiply.5. 874)
+ (x divide.0. 843)
+ (x divide.1. 855)
+ (x divide.2. 851)
+ (x divide.3. 839)
+ (x divide.4. 851)
+ (x divide.5. 851)
+ (x floorDivide.0. 839)
+ (x floorDivide.1. 843)
+ (x floorDivide.2. 880)
+ (x floorDivide.3. 839)
+ (x remainder.0. 880)
+ (x remainder.1. 839)
+ (x remainder.2. 876)
+ (x remainder.3. 835)
+ (x pow.0. 876)
+ (x pow.1. 2118)
+ (x pow.2. 1393)
+ (x pow.3. 833)
+ (x pow.4. 823)
+ (x pow.5. 864)
+ (x equal.0. 833)
+ (x equal.1. 831)
+ (x equal.2. 841)
+ (x equal.3. 837)
+ (x equal.4. 827)
+ (x equal.5. 827)
+ (x equal.6. 841)
+ (x equal.7. 837)
+ (x notEqual.0. 827)
+ (x notEqual.1. 837)
+ (x notEqual.2. 847)
+ (x notEqual.3. 843)
+ (x notEqual.4. 833)
+ (x notEqual.5. 833)
+ (x notEqual.6. 847)
+ (x notEqual.7. 843)
+ (x less.0. 833)
+ (x less.1. 829)
+ (x less.2. 839)
+ (x less.3. 825)
+ (x lessEqual.0. 839)
+ (x lessEqual.1. 839)
+ (x lessEqual.2. 849)
+ (x lessEqual.3. 835)
+ (x greater.0. 849)
+ (x greater.1. 835)
+ (x greater.2. 845)
+ (x greater.3. 831)
+ (x greaterEqual.0. 845)
+ (x greaterEqual.1. 845)
+ (x greaterEqual.2. 855)
+ (x greaterEqual.3. 841)
+ (x logicalAnd.0. 855)
+ (x logicalAnd.1. 841)
+ (x logicalOr.0. 837)
+ (x logicalOr.1. 839)
+ (x logicalXor.0. 835)
+ (x logicalXor.1. 841)
+ (x bitwiseAnd.0. 837)
+ (x bitwiseAnd.1. 882)
+ (x bitwiseAnd.2. 837)
+ (x bitwiseAnd.3. 878)
+ (x bitwiseOr.0. 837)
+ (x bitwiseOr.1. 880)
+ (x bitwiseOr.2. 835)
+ (x bitwiseOr.3. 876)
+ (x bitwiseXor.0. 835)
+ (x bitwiseXor.1. 882)
+ (x bitwiseXor.2. 837)
+ (x bitwiseXor.3. 878)
+ (x bitwiseLeftShift.0. 837)
+ (x bitwiseLeftShift.1. 894)
+ (x bitwiseRightShift.0. 890)
+ (x bitwiseRightShift.1. 896)
+ (x maximum.0. 892)
+ (x maximum.1. 835)
+ (x maximum.2. 874)
+ (x maximum.3. 833)
+ (x minimum.0. 874)
+ (x minimum.1. 837)
+ (x minimum.2. 874)
+ (x minimum.3. 833)
+ (x atan2.0. 874)
+ (x atan2.1. 841)
+ (x atan2.2. 878)
+ (x atan2.3. 837)
+ (x hypot.0. 878)
+ (x hypot.1. 841)
+ (x hypot.2. 878)
+ (x hypot.3. 837)
+ (x logaddexp.0. 878)
+ (x logaddexp.1. 849)
+ (x logaddexp.2. 886)
+ (x logaddexp.3. 845)
+ (x copysign.0. 886)
+ (x copysign.1. 847)
+ (x copysign.2. 884)
+ (x copysign.3. 843)
+ (x nextafter.0. 884)
+ (x nextafter.1. 849)
+ (x nextafter.2. 886)
+ (x nextafter.3. 845)
+ (x isin.0. 886)
+ (x isin.1. 972)
+ (x where.0. 968)
+ (x where.1. 964)
+ (x where.2. 1001)
+ (x where.3. 970)
+ (x where.4. 971)
+ (x where.5. 1100)
+ (x where.6. 960)
+ (x where.7. 1001)
+ (x where.8. 1100)
+ (x where.9. 1364)
+ (x where.10. 1364)
+ (x clip.0. 1367)
+ (x clip.1. 1035)
+ (x clip.2. 1074)
+ (x clip.3. 923)
+ (x clip.4. 1109)
+ (x clip.5. 1819)
+ (x searchsorted.0. 1905)
+ (x searchsorted.1. 920)
+ (x searchsorted.2. 933)
+ (x searchsorted.3. 1036)
+ (x complex.1. 1051)
+ (x complex.2. 835)
+ (x complex.3. 872)
+ (x complex.4. 831)
+ (h Complex.0.Ilfacl51. 21976))

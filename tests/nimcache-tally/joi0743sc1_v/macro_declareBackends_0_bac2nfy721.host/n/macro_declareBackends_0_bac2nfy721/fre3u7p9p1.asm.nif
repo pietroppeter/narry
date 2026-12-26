@@ -1,0 +1,18 @@
+(.nif27)
+(.indexat 255              )
+(stmts
+ (arch x64)
+ (type :`t.0.IAtupleAfS32ZAiS64.
+  (object
+   (fld :fld.0
+    (f 32))
+   (fld :fld.1
+    (i 64))))
+ (type :`t.0.IAtupleAfS64ZAiS64.
+  (object
+   (fld :fld.0
+    (f 64))
+   (fld :fld.1
+    (i 64)))))(.index
+ (x `t.0.IAtupleAfS32ZAiS64. 56)
+ (x `t.0.IAtupleAfS64ZAiS64. 99))

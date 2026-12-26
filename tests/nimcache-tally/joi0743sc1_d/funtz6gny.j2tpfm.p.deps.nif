@@ -1,0 +1,18 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-deps")
+(stmts
+ (import
+  (infix / std math))
+ (import dtypes values scalars complexnumbers shapes ops backend defaults)
+ (import
+  (infix / compat
+   (bracket single rows handing)))
+ (import
+  (infix / compat failing))
+ (include
+  (infix / compat canfail))
+ (include
+  (when
+   (call defined nimony))
+  (infix / compat lastnames)))

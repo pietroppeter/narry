@@ -1,0 +1,227 @@
+(.nif27)
+(.indexat 3202             )
+(stmts
+ (arch x64)
+ (type :InterpolatedKind.0.
+  (u 8))
+ (type :openArray.0.Ijk0jkw1.decf3yauh1
+  (object
+   (fld :a.0
+    (aptr
+     (c 8)))
+   (fld :len.0
+    (i 64))))
+ (type :`t.0.IAarrayAuS8ZS32.cmdqs323n1
+  (array
+   (u 8)32))
+ (type :`t.0.IAarrayAfS64ZS9.
+  (array
+   (f 64)9))
+ (proc :toOpenArray.4.Ijjbanx1.
+  (params
+   (param :`p0.0
+    (regs
+     (rdi)
+     (rsi))
+    (object
+     (fld :a.0
+      (aptr
+       (c 8)))
+     (fld :len.0
+      (i 64))))
+   (param :`p1.0
+    (rdx)
+    (i 64))
+   (param :`p2.0
+    (rcx)
+    (i 64)))
+  (result)
+  (clobber
+   (rax)
+   (r8)
+   (r9)
+   (r10)
+   (r11))
+  (stmts
+   (push
+    (r12))
+   (push
+    (r13))
+   (push
+    (r14))
+   (push
+    (r15))
+   (sub
+    (rsp)
+    (ssize 8))
+   (mov
+    (r12)
+    (rdi))
+   (mov
+    (r13)
+    (rsi))
+   (mov
+    (r14)`p1.0)
+   (kill `p1.0)
+   (var :first.5
+    (r14)
+    (i 64))
+   (mov
+    (r15)`p2.0)
+   (kill `p2.0)
+   (var :last.7
+    (r15)
+    (i 64))
+   (var :result.61
+    (s)openArray.0.Ijk0jkw1.decf3yauh1)
+   (rebind :`tmp0.0
+    (i 64)
+    (r10))
+   (mov `tmp0.0 last.7)
+   (sub `tmp0.0 first.5)
+   (rebind :`tmp1.0
+    (u 64)
+    (r10))
+   (cmp `tmp1.0 -1)
+   (kill `tmp1.0)
+   (je ´ce.2)
+   (lab :´cz.3)
+   (test first.5 first.5)
+   (jl ´ct.1)
+   (lab :´cz.6)
+   (rebind :`tmp2.0
+    (i 64)
+    (r10))
+   (mov `tmp2.0
+    (r13))
+   (cmp `tmp2.0 first.5)
+   (kill `tmp2.0)
+   (jle ´ct.1)
+   (lab :´cz.5)
+   (test last.7 last.7)
+   (jl ´ct.1)
+   (lab :´cz.4)
+   (rebind :`tmp3.0
+    (i 64)
+    (r10))
+   (mov `tmp3.0
+    (r13))
+   (cmp `tmp3.0 last.7)
+   (kill `tmp3.0)
+   (jg ´ce.2)
+   (lab :´ct.1)
+   (scope
+    (prepare raiseViewIndexError.0.sysvq0asl
+     (mov
+      (rdi)first.5)
+     (mov
+      (arg `p0.0)
+      (rdi))
+     (mov
+      (rsi)last.7)
+     (mov
+      (arg `p1.0)
+      (rsi))
+     (mov
+      (rdx)
+      (r13))
+     (mov
+      (arg `p2.0)
+      (rdx))
+     (call)))
+   (lab :´ce.2)
+   (prepare viewLen.0.sysvq0asl
+    (mov
+     (rdi)first.5)
+    (mov
+     (arg `p0.0)
+     (rdi))
+    (mov
+     (rsi)last.7)
+    (mov
+     (arg `p1.0)
+     (rsi))
+    (call)
+    (mov
+     (rax)
+     (res `ret.0)))
+   (mov
+    (rdi)
+    (rax))
+   (var :`x.276
+    (rdi)
+    (i 64))
+   (rebind :`tmp4.0
+    (u 64)
+    (r10))
+   (mov `tmp4.0
+    (r12))
+   (rebind :`tmp5.0
+    (i 64)
+    (r10))
+   (rebind :`tmp6.0
+    (i 64)
+    (rsi))
+   (mov `tmp6.0 1)
+   (rebind :`tmp7.0
+    (i 64)
+    (r14))
+   (imul `tmp6.0 `tmp7.0)
+   (kill `tmp7.0)
+   (rebind :`tmp6.0
+    (u 64)
+    (rsi))
+   (rebind :`tmp8.0
+    (u 64)
+    (r10))
+   (add `tmp8.0 `tmp6.0)
+   (rebind :`tmp9.0
+    (u 64)
+    (r10))
+   (kill `tmp6.0)
+   (rebind :`tmp10.0
+    (aptr
+     (c 8))
+    (r10))
+   (mov
+    (mem
+     (dot result.61 a.0))
+    (cast
+     (aptr
+      (c 8))`tmp10.0))
+   (kill `tmp10.0)
+   (rebind :`tmp11.0
+    (i 64)
+    (rdi))
+   (mov
+    (mem
+     (dot result.61 len.0))`tmp11.0)
+   (kill `tmp11.0)
+   (mov
+    (rax)
+    (cast
+     (u 64)
+     (mem result.61 0)))
+   (mov
+    (rdx)
+    (cast
+     (u 64)
+     (mem result.61 8)))
+   (kill last.7)
+   (add
+    (rsp)
+    (ssize 8))
+   (pop
+    (r15))
+   (pop
+    (r14))
+   (pop
+    (r13))
+   (pop
+    (r12))
+   (ret))))(.index
+ (x InterpolatedKind.0. 56)
+ (x openArray.0.Ijk0jkw1.decf3yauh1 37)
+ (x `t.0.IAarrayAuS8ZS32.cmdqs323n1 115)
+ (x `t.0.IAarrayAfS64ZS9. 62)
+ (x toOpenArray.4.Ijjbanx1. 52))

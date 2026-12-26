@@ -1,0 +1,197 @@
+(.nif27)
+(.indexat 6483             )
+(stmts@,1,/root/.local/nimony/src/lib/nifpools.nim
+ (const@8,14 :strlit.0.I724983464679404054. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 26)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "tag pool misalignment for ")))
+ (proc@,w :createMasterTagPool.0.@5
+  (params@O)
+  (ptr@D,62,/root/.local/nimony/src/lib/nifcore.nim `t.0.IArefSX54agX50oolX2eX4fbjX2e0X2enif0bno621.bifclrc6u1)
+  (pragmas
+   (smry writeGlobal readGlobal callsUnknown))
+  (stmts@2,1
+   (var :result.0 .
+    (ptr@D,62,/root/.local/nimony/src/lib/nifcore.nim `t.0.IArefSX54agX50oolX2eX4fbjX2e0X2enif0bno621.bifclrc6u1).@D,62,/root/.local/nimony/src/lib/nifcore.nim)
+   (scope
+    (scope@9,B,/root/.local/nimony/lib/std/system/seqimpl.nim
+     (asgn
+      (deref
+       (haddr@2,y,/root/.local/nimony/src/lib/nifpools.nim result.0))
+      (nil))
+     (lab :returnLabel`h.2)))
+   (asgn@7,2 result.0
+    (call@2 newTagPool.0.nif0bno621))
+   (scope@4,3
+    (stmts@2,L,/root/.local/nimony/lib/std/system/iterators.nim
+     (var@4,A :`ii.0 . TagEnum.0.tagfbdtya1@F,11,/root/.local/nimony/src/lib/nifpools.nim 0@4,5,/root/.local/nimony/src/models/tags.nim)
+     (stmts@2,L
+      (ite@8
+       (le `ii.0~2 379@4,6C,/root/.local/nimony/src/models/tags.nim)
+       (stmts
+        (loop
+         (stmts
+          (stmts~6,1
+           (scope
+            (scope@6,11,/root/.local/nimony/src/lib/nifpools.nim
+             (ite~2,1
+              (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+               (eq@7 `ii.0@7,12,/root/.local/nimony/src/lib/nifpools.nim 0@4,5,/root/.local/nimony/src/models/tags.nim))
+              (stmts@2,1
+               (scope
+                (var@4 :`ii.2 .
+                 (u@K,1Z,/root/.local/nimony/src/lib/nifcore.nim 32)
+                 (call@C registerTag.0.nif0bno621 result.0~7
+                  (dot@C
+                   (at TagData.0.tagfbdtya1
+                    (conv@8
+                     (i -1)`ii.0))fld.0@B 0@B)))
+                (stmts@2,R,/root/.local/nimony/lib/std/assertions.nim
+                 (stmts@2,6
+                  (ite
+                   (not@3
+                    (eq@O,14,/root/.local/nimony/src/lib/nifpools.nim `ii.2~4
+                     (conv@9
+                      (u 32)`ii.0@1)))
+                   (stmts@2,1
+                    (scope
+                     (var@b,15,/root/.local/nimony/src/lib/nifpools.nim :`ii.3 . string.0.sysvq0asl@G,Gk,/root/.local/nimony/lib/std/system/stringimpl.nim
+                      (call &.3.sysvq0asl
+                       (oconstr~T string.0.sysvq0asl
+                        (kv bytes.0 8029759945100588286u)
+                        (kv more.0
+                         (addr strlit.0.I724983464679404054.)))
+                       (dot@2
+                        (at TagData.0.tagfbdtya1
+                         (conv@8
+                          (i -1)`ii.0))fld.0@B 0@B)))
+                     (call failedAssertImpl.0.assy765wm `ii.3@b,15,/root/.local/nimony/src/lib/nifpools.nim)
+                     (call =destroy.2.sysvq0asl `ii.3))).@2,1))))).@6,Y,/root/.local/nimony/lib/std/assertions.nim))
+            (asgn@,1 `ii.0@4
+             (add TagEnum.0.tagfbdtya1@F,11,/root/.local/nimony/src/lib/nifpools.nim `ii.0@4
+              (conv TagEnum.0.tagfbdtya1@F,11,/root/.local/nimony/src/lib/nifpools.nim 1)))))
+          (continue
+           (le `ii.0~2 379@4,6C,/root/.local/nimony/src/models/tags.nim))))).@4,6C,/root/.local/nimony/src/models/tags.nim)
+      (lab@8 :`ii.1))))
+   (lab@4,3 :´lx.1)
+   (ret@4,3 result.0)))
+ (gvar@E,16 :globalTags.0.~A .~A
+  (ptr@D,62,/root/.local/nimony/src/lib/nifcore.nim `t.0.IArefSX54agX50oolX2eX4fbjX2e0X2enif0bno621.bifclrc6u1).@D,62,/root/.local/nimony/src/lib/nifcore.nim)
+ (gvar@8,1H :pool.0.~4 .~4
+  (ptr@A,5q,/root/.local/nimony/src/lib/nifcore.nim `t.0.IArefSX50oolX2eX4fbjX2e0X2enif0bno621.bifclrc6u1).@A,5q,/root/.local/nimony/src/lib/nifcore.nim)
+ (type@E,6W :SkipIntent.0.~C .~C
+  (enum@2
+   (u 8)
+   (efld~C,1 :SkipTag.0. 0)
+   (efld~C,2 :SkipParRi.0. 1)
+   (efld~C,3 :SkipName.0. 2)
+   (efld~C,4 :SkipExport.0. 3)
+   (efld~C,5 :SkipPragmas.0. 4)
+   (efld~C,6 :SkipType.0. 5)
+   (efld~C,7 :SkipExpr.0. 6)
+   (efld~C,8 :SkipStmt.0. 7)
+   (efld~C,9 :SkipValue.0. 8)
+   (efld~C,A :SkipGenParams.0. 9)
+   (efld~C,B :SkipCond.0. 10)
+   (efld~C,C :SkipBody.0. 11)
+   (efld~C,D :SkipEffects.0. 12)
+   (efld~C,E :SkipResult.0. 13)
+   (efld~C,F :SkipFull.0. 14)))
+ (type@C,6x :TagClass.0.~A .~A
+  (enum@2
+   (u 8)
+   (efld~A,1 :Anything.0. 0)
+   (efld@,1 :AnyExpr.0. 1)
+   (efld@9,1 :AnyStmt.0. 2)
+   (efld@I,1 :AnyType.0. 3)))
+ (type@K,3l :seq.0.Iotb7mc.alg6wab0a .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (i@L,3m,/root/.local/nimony/src/lib/nifpools.nim 64)))))
+ (type@U,2c,/root/.local/nimony/src/lib/bitabs.nim :BiTable.0.I7k2a211.bifclrc6u1 .
+  (object~A,~2I .
+   (fld~G,2 :vals.0 . seq.0.Ixdx2fh1.alg6wab0a@9)
+   (fld~G,3 :keys.0 . seq.0.Ifpndlw1.bifclrc6u1@9)))
+ (type@D,M,/root/.local/nimony/src/lib/bitabs.nim :seq.0.Ixdx2fh1.alg6wab0a .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 string.0.sysvq0asl@V,5w,/root/.local/nimony/src/lib/nifcore.nim))))
+ (type@D,N,/root/.local/nimony/src/lib/bitabs.nim :seq.0.Ifpndlw1.bifclrc6u1 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (u@K,1a,/root/.local/nimony/src/lib/nifcore.nim 32)))))
+ (type@D,62,/root/.local/nimony/src/lib/nifcore.nim :`t.0.IArefSX54agX50oolX2eX4fbjX2e0X2enif0bno621.bifclrc6u1 .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . TagPool.Obj.0.nif0bno621@4)))
+ (type@A,5q,/root/.local/nimony/src/lib/nifcore.nim :`t.0.IArefSX50oolX2eX4fbjX2e0X2enif0bno621.bifclrc6u1 .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . Pool.Obj.0.nif0bno621@4)))
+ (gvar :`iniGuard.0. .
+  (bool).)
+ (proc :`ini.0.
+  (params).
+  (pragmas
+   (noinline)
+   (smry writeGlobal readGlobal callsUnknown))
+  (stmts
+   (if
+    (elif `iniGuard.0.
+     (stmts
+      (ret .))))
+   (asgn `iniGuard.0.
+    (true))
+   (call `ini.0.sysvq0asl)
+   (call `ini.0.syn1lfpjv)
+   (call `ini.0.nif0bno621)
+   (call `ini.0.vfsc9jn7)
+   (asgn@4,16 globalTags.0.
+    (call@N createMasterTagPool.0.))
+   (asgn@4,1H pool.0.
+    (call@E newPool.0.nif0bno621)))))(.index@,1,/root/.local/nimony/src/lib/nifpools.nim
+ (h strlit.0.I724983464679404054. 88)
+ (x createMasterTagPool.0. 205)
+ (h globalTags.0. 3294)
+ (h pool.0. 192)
+ (h SkipIntent.0. 181)
+ (x@G,6W SkipTag.0. 52)
+ (x@G,6W SkipParRi.0. 28)
+ (x@G,6W SkipName.0. 30)
+ (x@G,6W SkipExport.0. 29)
+ (x@G,6W SkipPragmas.0. 31)
+ (x@G,6W SkipType.0. 32)
+ (x@G,6W SkipExpr.0. 29)
+ (x@G,6W SkipStmt.0. 29)
+ (x@G,6W SkipValue.0. 29)
+ (x@G,6W SkipGenParams.0. 30)
+ (x@G,6W SkipCond.0. 34)
+ (x@G,6W SkipBody.0. 30)
+ (x@G,6W SkipEffects.0. 30)
+ (x@G,6W SkipResult.0. 33)
+ (x@G,6W SkipFull.0. 32)
+ (h TagClass.0. 32)
+ (x@E,6x Anything.0. 50)
+ (x@E,6x AnyExpr.0. 29)
+ (x@E,6x AnyStmt.0. 27)
+ (x@E,6x AnyType.0. 28)
+ (h seq.0.Iotb7mc.alg6wab0a 30)
+ (h BiTable.0.I7k2a211.bifclrc6u1 233)
+ (h seq.0.Ixdx2fh1.alg6wab0a 205)
+ (h seq.0.Ifpndlw1.bifclrc6u1 278)
+ (h `t.0.IArefSX54agX50oolX2eX4fbjX2e0X2enif0bno621.bifclrc6u1 272)
+ (h `t.0.IArefSX50oolX2eX4fbjX2e0X2enif0bno621.bifclrc6u1 200)
+ (h `iniGuard.0. 192)
+ (x `ini.0. 34))

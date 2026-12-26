@@ -1,0 +1,25 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-deps")
+(stmts
+ (import
+  (prefix \2E\2E/ dtypes)
+  (prefix \2E\2E/ values)
+  (prefix \2E\2E/ scalars)
+  (prefix \2E\2E/ ops)
+  (prefix \2E\2E/ shapes)
+  (prefix \2E\2E/ concepts)
+  (prefix \2E\2E/ version))
+ (import
+  (infix /
+   (prefix \2E\2E/ compat)
+   (bracket failing rows owners)))
+ (include
+  (infix /
+   (prefix \2E\2E/ compat)canfail))
+ (import
+  (when
+   (call defined nimony))
+  (infix / std syncio))
+ (define narryLibrary
+  (strdefine)""))

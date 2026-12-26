@@ -1,0 +1,7 @@
+(.nif27)
+(.indexat 360              )
+(stmts@,1,../reference/values/logical_not_values.nim
+ (import
+  (kv sysvq0asl "../../../../../root/.local/nimony/lib/std/system.nim"))
+ (const@L,2 :logicalNotCases.0.~F x . string.0.sysvq0asl "narry-reference 1\0Anumpy 2.5.5\0Afunction logical_not\0Acase bool/all\0Atol 0\0Ain x bool 2 \3A 0 1\0Aout bool 2 \3A 1 0\0A"@4))(.index@,1,../reference/values/logical_not_values.nim
+ (x logicalNotCases.0. 172))

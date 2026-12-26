@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I13475264303291564363" strlit.0.I13475264303291564363.mov8lj8q2))
+ (live
+  (mod "mov8lj8q2" moveaxisCases.0.mov8lj8q2 strlit.0.I13475264303291564363.mov8lj8q2)))

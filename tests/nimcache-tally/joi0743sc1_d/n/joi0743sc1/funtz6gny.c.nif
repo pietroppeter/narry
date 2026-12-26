@@ -1,0 +1,324 @@
+(.nif27)
+(.indexat 11174            )
+(stmts@,1,../src/narry/functions.nim
+ (type@D,jA :Grouped.0.~8 .~8
+  (object@2 .
+   (fld~D,2 :order.0 .
+    (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201))
+   (fld~D,3 :first.0 .
+    (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201))
+   (fld~D,4 :values.0 .
+    (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201))
+   (fld~5,4 :counts.0 .
+    (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201))))
+ (type@D,E,../src/narry/compat/lastnames.nim :Nothing.0.~8 .~8
+  (object@2 .))
+ (proc@F,11,/root/.local/nimony/lib/std/system/openarrays.nim :len.6.Igv2wyu1.
+  (params~3,~j
+   (param@1 :a.56 . openArray.0.Ig73pnk.alg6wab0a@C))
+  (i@4,~j 64)
+  (pragmas@K,~j
+   (inline)
+   (smry~K,j
+    (param 0 0 reads)))
+  (stmts~D,~i
+   (var@7 :result.453 .
+    (i@D,V,/root/.local/nimony/lib/std/system/basic_types.nim 64).@D,V,/root/.local/nimony/lib/std/system/basic_types.nim)
+   (asgn@7 result.453
+    (dot@3 a.56~1 len.0 0))
+   (ret@a,3 result.453)))
+ (type@S,FM :seq.0.Iotb7mc.alg6wab0a .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (i@T,FN,../src/narry/functions.nim 64)))))
+ (type@a,FY :Complex.0.Ilfacl51.bes7hmm4v1 .
+  (object@R,R,/root/.local/nimony/lib/std/complex.nim .
+   (fld~L,3 :re.0~2 .~2
+    (f@b,FZ,../src/narry/functions.nim 64))
+   (fld~G,3 :im.0~2 .~2
+    (f@b,FZ,../src/narry/functions.nim 64))))
+ (type@h,Fq :openArray.0.I8jqt5c1.comn7pom51 .
+  (object@R,6,/root/.local/nimony/lib/std/system/openarrays.nim .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (f@i,Fr,../src/narry/functions.nim 64)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@h,Fy :openArray.0.Ij9i6zj.alg6wab0a .
+  (object@R,6,/root/.local/nimony/lib/std/system/openarrays.nim .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (i@i,Fz,../src/narry/functions.nim 64)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@h,G4 :openArray.0.Ijejnmx1. .
+  (object@R,6,/root/.local/nimony/lib/std/system/openarrays.nim .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (bool@i,G5,../src/narry/functions.nim)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@h,G7 :openArray.0.Is9op9a. .
+  (object@R,6,/root/.local/nimony/lib/std/system/openarrays.nim .
+   (fld~N,1 :a.0 .
+    (aptr@3 Complex.0.Ilfacl51.bes7hmm4v1@p,G8,../src/narry/functions.nim))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@X,Lz :seq.0.Izimvvd1.comn7pom51 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (f@Y,M0,../src/narry/functions.nim 64)))))
+ (type@W,Pp :openArray.0.Ilo3aqy1.bachjlq201 .
+  (object@R,6,/root/.local/nimony/lib/std/system/openarrays.nim .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@u,Pp :seq.0.I2o7qlg1.braz3ue8c .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201)))))
+ (type@F,Qn :seq.0.Is8b1t31. .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 Complex.0.Ilfacl51.bes7hmm4v1@N,Qo,../src/narry/functions.nim))))
+ (type@F,RQ :seq.0.Iflf8jf1.cpuy20tdr1 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (bool@G,RR,../src/narry/functions.nim)))))
+ (type@F,Re :seq.0.Iylyr1x. .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 seq.0.Izimvvd1.comn7pom51@J,Rf,../src/narry/functions.nim))))
+ (type@i,nC :openArray.0.Ig73pnk.alg6wab0a .
+  (object@R,6,/root/.local/nimony/lib/std/system/openarrays.nim .
+   (fld~N,1 :a.0 .
+    (aptr@3 string.0.sysvq0asl@j,nD,../src/narry/functions.nim))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim :openArray.0.I6zi0dv.cpuy20tdr1 .
+  (object@5,~T .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (u@C,N,../src/narry/values.nim 64)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@H,cp :seq.0.I0u83w21. .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 DType.0.dtyez3dct1@I,cq,../src/narry/functions.nim))))
+ (type@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim :openArray.0.Io5vg5v1.dtyez3dct1 .
+  (object@5,~T .
+   (fld~N,1 :a.0 .
+    (aptr@3 DType.0.dtyez3dct1@I,cq,../src/narry/functions.nim))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@H,fq :seq.0.Iysn62v1.cpuy20tdr1 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 seq.0.Iotb7mc.alg6wab0a@L,fr,../src/narry/functions.nim))))
+ (type@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim :openArray.0.Iley2vg1.bufycwoyy1 .
+  (object@5,~T .
+   (fld~N,1 :a.0 .
+    (aptr@3 seq.0.Iotb7mc.alg6wab0a@L,fr,../src/narry/functions.nim))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@N,3X,/root/.local/nimony/lib/std/system/seqimpl.nim :seq.0.Ijmiee61.cpuy20tdr1 .
+  (object~B,~3R .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (u@C,N,../src/narry/values.nim 64)))))
+ (type@F,10,../src/narry/dispatch.nim :`t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201 .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . Array.Obj.0.dis5o5k5u1)))
+ (type@F,10,../src/narry/dispatch.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201 .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld :fld.1 .
+    (ptr `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201))))
+ (type@t,r :`t.0.IArefSX45xceptionX2e0X2esysvq0asl.bachjlq201 .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . Exception.0.sysvq0asl)))
+ (type@F,3t,../src/narry/dtypes.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX44X54ypeX2e0X2edtyez3dct1.dtyez3dct1 .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld :fld.1 . DType.0.dtyez3dct1)))
+ (type@R,Ff :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX53calarX2e0X2escaaox7jj.bachjlq201 .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld :fld.1 . Scalar.0.scaaox7jj)))
+ (type@l,Iz :`t.0.IAarrayAiS64ZS1.braz3ue8c .
+  (array
+   (i~W,~1 64)1~W,~1))
+ (type@11,Op :`t.0.IAarrayAiS64ZS2.cpuy20tdr1 .
+  (array
+   (i~Q,~4 64)2~Q,~4))
+ (type@b,Ol :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX492o7qlg1.braz3ue8c .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@J,14 :fld.1 . seq.0.I2o7qlg1.braz3ue8c)))
+ (type@u,Pp :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49zimvvd1. .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld~f,e :fld.1 . seq.0.Izimvvd1.comn7pom51)))
+ (type@G,GD :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX56aluesX2e0X2eval65rcmq1.bachjlq201 .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld :fld.1 . Values.0.val65rcmq1)))
+ (type@G,GD :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49s8b1t31. .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld~1,Aa :fld.1 . seq.0.Is8b1t31.)))
+ (type@F,Qn :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49otb7mc.bachjlq201 .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@,K :fld.1 . seq.0.Iotb7mc.alg6wab0a)))
+ (type@D,1F,../src/narry/scalars.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAiS64.bachjlq201 .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld :fld.1 .
+    (i 64))))
+ (type@D,1F,../src/narry/scalars.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49flf8jf1.cpuy20tdr1 .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@F,RR,../src/narry/functions.nim :fld.1 . seq.0.Iflf8jf1.cpuy20tdr1)))
+ (type@F,RQ :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49ylyr1x. .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@,E :fld.1 . seq.0.Iylyr1x.)))
+ (type@F,Re :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAfS64.comvc20t91 .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld~3,a :fld.1 .
+    (f 64))))
+ (type@C,SE :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX43omplexX2e0X2eX49lfacl51. .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@7,D :fld.1 . Complex.0.Ilfacl51.bes7hmm4v1)))
+ (type@J,SR :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAbool.bachjlq201 .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld~7,P :fld.1 .
+    (bool))))
+ (type@I,WP :`t.0.IAarrayArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1ZS3. .
+  (array
+   (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201)3@F,10,../src/narry/dispatch.nim))
+ (type@G,bW :`t.0.IAarrayArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1ZS2. .
+  (array
+   (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201)2@F,10,../src/narry/dispatch.nim))
+ (type@F,10,../src/narry/dispatch.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX47roupedX2e0X2efuntz6gny. .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@F,jH,../src/narry/functions.nim :fld.1 . Grouped.0.)))
+ (type@C,jY :`t.0.IAtupleArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1ZAR6SR10ZAR6SR10ZAR6SR10. .
+  (object .
+   (fld@F,10,../src/narry/dispatch.nim :fld.0 .
+    (ptr `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201))
+   (fld@F,10,../src/narry/dispatch.nim :fld.1 .
+    (ptr `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201))
+   (fld@F,10,../src/narry/dispatch.nim :fld.2 .
+    (ptr `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201))
+   (fld@F,10,../src/narry/dispatch.nim :fld.3 .
+    (ptr `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201))))
+ (type@F,10,../src/narry/dispatch.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAR0ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1ZArefSR43ZArefSR43ZArefSR43. .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@C,jZ,../src/narry/functions.nim :fld.1 . `t.0.IAtupleArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1ZAR6SR10ZAR6SR10ZAR6SR10.)))
+ (type@C,js :`t.0.IAtupleArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1ZAR6SR10. .
+  (object .
+   (fld@F,10,../src/narry/dispatch.nim :fld.0 .
+    (ptr `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201))
+   (fld@F,10,../src/narry/dispatch.nim :fld.1 .
+    (ptr `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201))))
+ (type@F,10,../src/narry/dispatch.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAR0ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1ZArefSR43. .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@C,jt,../src/narry/functions.nim :fld.1 . `t.0.IAtupleArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1ZAR6SR10.)))
+ (type@X,lJ :`t.0.IAtupleAiS64ZAiS64ZAiS64. .
+  (object .
+   (fld :fld.0 .
+    (i 64))
+   (fld :fld.1 .
+    (i 64))
+   (fld :fld.2 .
+    (i 64))))
+ (type@b,mF :`t.0.IAtupleSseqX2e0X2eX49otb7mcSR6. .
+  (object .
+   (fld@4 :fld.0 . seq.0.Iotb7mc.alg6wab0a)
+   (fld@E :fld.1 . seq.0.Iotb7mc.alg6wab0a))))(.index@,1,../src/narry/functions.nim
+ (h Grouped.0. 74)
+ (h Nothing.0. 528)
+ (x len.6.Igv2wyu1. 79)
+ (h seq.0.Iotb7mc.alg6wab0a 464)
+ (h Complex.0.Ilfacl51.bes7hmm4v1 219)
+ (h openArray.0.I8jqt5c1.comn7pom51 239)
+ (h openArray.0.Ij9i6zj.alg6wab0a 227)
+ (h openArray.0.Ijejnmx1. 225)
+ (h openArray.0.Is9op9a. 217)
+ (h seq.0.Izimvvd1.comn7pom51 234)
+ (h openArray.0.Ilo3aqy1.bachjlq201 221)
+ (h seq.0.I2o7qlg1.braz3ue8c 280)
+ (h seq.0.Is8b1t31. 273)
+ (h seq.0.Iflf8jf1.cpuy20tdr1 229)
+ (h seq.0.Iylyr1x. 221)
+ (h openArray.0.Ig73pnk.alg6wab0a 224)
+ (h openArray.0.I6zi0dv.cpuy20tdr1 232)
+ (h seq.0.I0u83w21. 222)
+ (h openArray.0.Io5vg5v1.dtyez3dct1 218)
+ (h seq.0.Iysn62v1.cpuy20tdr1 234)
+ (h openArray.0.Iley2vg1.bufycwoyy1 233)
+ (h seq.0.Ijmiee61.cpuy20tdr1 239)
+ (h `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201 219)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.bachjlq201 178)
+ (h `t.0.IArefSX45xceptionX2e0X2esysvq0asl.bachjlq201 269)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX44X54ypeX2e0X2edtyez3dct1.dtyez3dct1 145)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX53calarX2e0X2escaaox7jj.bachjlq201 211)
+ (h `t.0.IAarrayAiS64ZS1.braz3ue8c 185)
+ (h `t.0.IAarrayAiS64ZS2.cpuy20tdr1 78)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX492o7qlg1.braz3ue8c 80)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49zimvvd1. 191)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX56aluesX2e0X2eval65rcmq1.bachjlq201 182)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49s8b1t31. 187)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49otb7mc.bachjlq201 173)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAiS64.bachjlq201 188)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49flf8jf1.cpuy20tdr1 182)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49ylyr1x. 245)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAfS64.comvc20t91 169)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX43omplexX2e0X2eX49lfacl51. 161)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAbool.bachjlq201 192)
+ (h `t.0.IAarrayArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1ZS3. 161)
+ (h `t.0.IAarrayArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1ZS2. 207)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX47roupedX2e0X2efuntz6gny. 207)
+ (h `t.0.IAtupleArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1ZAR6SR10ZAR6SR10ZAR6SR10. 226)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAR0ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1ZArefSR43ZArefSR43ZArefSR43. 560)
+ (h `t.0.IAtupleArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1ZAR6SR10. 331)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAR0ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1ZArefSR43. 316)
+ (h `t.0.IAtupleAiS64ZAiS64ZAiS64. 297)
+ (h `t.0.IAtupleSseqX2e0X2eX49otb7mcSR6. 147))

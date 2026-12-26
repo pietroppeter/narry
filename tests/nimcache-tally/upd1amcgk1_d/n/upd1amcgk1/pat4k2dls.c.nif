@@ -1,0 +1,99 @@
+(.nif27)
+(.indexat 2987             )
+(stmts@,1,/root/.local/nimony/lib/std/paths.nim
+ (type@8,M :Path.0.~6 .~6
+  (object@2 .
+   (fld~6,1 :data.0 . string.0.sysvq0asl@6)))
+ (proc@,P :path.0.@5
+  (params@A
+   (param@1 :s.0 . string.0.sysvq0asl@3))Path.0.@D
+  (pragmas@S
+   (inline)
+   (smry~S callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts@2,1
+   (var :result.0 . Path.0.@B,~1 .@B,~1)
+   (scope
+    (scope@6,~4
+     (call =wasMoved.2.sysvq0asl
+      (haddr
+       (dot
+        (deref
+         (haddr~6,4 result.0))data.0 0)))
+     (lab :returnLabel`h.2)))
+   (var@B,1 :`xc.0 . string.0.sysvq0asl@D,5o,/root/.local/nimony/lib/std/system/stringimpl.nim
+    (call =dup.2.sysvq0asl s.0))
+   (asgn@4,1 result.0
+    (oconstr Path.0.@7,~2
+     (kv@5 data.0~4 `xc.0@2)))
+   (ret@B,1 result.0)))
+ (proc@,T :$.0.@5
+  (params@9
+   (param@1 :x.0 . Path.0.@3))string.0.sysvq0asl@B
+  (pragmas@R
+   (inline)
+   (smry~R callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts@2,1
+   (var :result.1 . string.0.sysvq0asl@8,~7 .@8,~7)
+   (call =wasMoved.2.sysvq0asl
+    (haddr result.1))
+   (asgn@1,1 result.1
+    (call =dup.2.sysvq0asl
+     (dot x.0~1 data.0 0)))
+   (ret@1,1 result.1)))
+ (proc@8,M :=destroy_SX50athX2e0X2epat4k2dls.0.
+  (params
+   (param :dest.0 . Path.0.)).
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts
+   (call =destroy.2.sysvq0asl
+    (dot dest.0 data.0 0))))
+ (type@Z,n :`t.0.IAarrayAuS8ZS32.cmdqs323n1 .
+  (array
+   (u 8)32))
+ (type@E,1E :`t.0.IAtupleSX50athX2e0X2epat4k2dlsSR6. .
+  (object .
+   (fld@W :fld.0 . Path.0.)
+   (fld@W :fld.1 . Path.0.)))
+ (type@G,2s,/root/.local/nimony/lib/std/private/ospaths2.nim :`t.0.IAtupleSstringX2e0X2esysvq0aslSR6.ospaexnw61 .
+  (object .
+   (fld@Y :fld.0 . string.0.sysvq0asl)
+   (fld@Y :fld.1 . string.0.sysvq0asl)))
+ (type@E,1Q :`t.0.IAtupleSX50athX2e0X2epat4k2dlsSR6SstringX2e0X2esysvq0asl. .
+  (object .
+   (fld@V :fld.0 . Path.0.)
+   (fld@V :fld.1 . Path.0.)
+   (fld@g :fld.2 . string.0.sysvq0asl)))
+ (type@G,9e,/root/.local/nimony/lib/std/private/ospaths2.nim :`t.0.IAtupleSstringX2e0X2esysvq0aslSR6SR6.ospaexnw61 .
+  (object .
+   (fld@c :fld.0 . string.0.sysvq0asl)
+   (fld@c :fld.1 . string.0.sysvq0asl)
+   (fld@c :fld.2 . string.0.sysvq0asl)))
+ (type@s,9e,/root/.local/nimony/lib/std/private/ospaths2.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX50athX2e0X2epat4k2dls.dir38pj6l .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@Y,1p,/root/.local/nimony/lib/std/paths.nim :fld.1 . Path.0.)))
+ (type@a,4b,/root/.local/nimony/lib/std/private/ospaths2.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSstringX2e0X2eR26.fil5gtkhy .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld :fld.1 . string.0.sysvq0asl)))
+ (type@a,4b,/root/.local/nimony/lib/std/private/ospaths2.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAbool.dir38pj6l .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@Q,26,/root/.local/nimony/lib/std/paths.nim :fld.1 .
+    (bool)))))(.index@,1,/root/.local/nimony/lib/std/paths.nim
+ (h Path.0. 85)
+ (x path.0. 86)
+ (x $.0. 628)
+ (x =destroy_SX50athX2e0X2epat4k2dls.0. 388)
+ (h `t.0.IAarrayAuS8ZS32.cmdqs323n1 229)
+ (h `t.0.IAtupleSX50athX2e0X2epat4k2dlsSR6. 68)
+ (h `t.0.IAtupleSstringX2e0X2esysvq0aslSR6.ospaexnw61 125)
+ (h `t.0.IAtupleSX50athX2e0X2epat4k2dlsSR6SstringX2e0X2esysvq0asl. 206)
+ (h `t.0.IAtupleSstringX2e0X2esysvq0aslSR6SR6.ospaexnw61 187)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX50athX2e0X2epat4k2dls.dir38pj6l 248)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSstringX2e0X2eR26.fil5gtkhy 263)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAbool.dir38pj6l 225))

@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I2298810647334693728" strlit.0.I2298810647334693728.logiskoq81))
+ (live
+  (mod "logiskoq81" logicalXorCases.0.logiskoq81 strlit.0.I2298810647334693728.logiskoq81)))

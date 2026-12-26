@@ -1,0 +1,5 @@
+(.nif27)
+(.indexat 858              )
+(stmts
+ (import "/root/.local/nimony/lib/std/system.nim" "/root/.local/nimony/lib/std/math.nim" "/root/.local/nimony/lib/std/math/common.nim" "/root/.local/nimony/lib/std/math/frexp.nim" "/root/.local/nimony/lib/std/math/rounding.nim" "/root/.local/nimony/lib/std/math/power.nim" "/root/.local/nimony/lib/std/math/exponential.nim" "/root/.local/nimony/lib/std/math/trig.nim" "/root/.local/nimony/lib/std/math/hyperbolic.nim" "/root/.local/nimony/lib/std/math/special.nim" "/tmp/rm/fl/mile/src/narry/dtypes.nim" "/tmp/rm/fl/mile/src/narry/values.nim" "/tmp/rm/fl/mile/src/narry/ops.nim" "/tmp/rm/fl/mile/src/narry/shapes.nim" "/tmp/rm/fl/mile/src/narry/compat/failing.nim" "/tmp/rm/fl/mile/src/narry/compat/single.nim" "/tmp/rm/fl/mile/src/narry/compat/maths.nim")
+ (optionkey "14030C1D9470B74693EF0AA4B65A242B12B08AE2"))(.index)

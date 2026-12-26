@@ -1,0 +1,50 @@
+(.nif27)
+(.indexat 1570             )
+(stmts@,A,/root/.local/nimony/lib/std/rex.nim
+ (type@n,4o :seq.0.Ihyxp6j1.regd46mwj1 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 Capture.0.regd46mwj1@o,4y,/root/.local/nimony/lib/std/rex.nim))))
+ (type@a,7N :seq.0.Ixdx2fh1.alg6wab0a .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 string.0.sysvq0asl@b,7X,/root/.local/nimony/lib/std/rex.nim))))
+ (type@Q,2D,/root/.local/nimony/lib/std/system/seqimpl.nim :seq.0.Iotb7mc.alg6wab0a .
+  (object~E,~27 .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (i@K,BY,/root/.local/nimony/lib/std/private/regexcore.nim 64)))))
+ (type@J,3l,/root/.local/nimony/lib/std/system/seqimpl.nim :seq.0.I2lc68g1.regd46mwj1 .
+  (object~7,~3f .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 RegexInstr.0.regd46mwj1@F,OQ,/root/.local/nimony/lib/std/private/regexcore.nim))))
+ (type@J,3l,/root/.local/nimony/lib/std/system/seqimpl.nim :seq.0.Il1wpt.regd46mwj1 .
+  (object~7,~3f .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 `t.0.IAarrayAuS8ZS32.cmdqs323n1@I,OR,/root/.local/nimony/lib/std/private/regexcore.nim))))
+ (type@K,OX,/root/.local/nimony/lib/std/private/regexcore.nim :`t.0.IAarrayAuS8ZS32.cmdqs323n1 .
+  (array
+   (u 8)32))
+ (type@I,63 :`t.0.IAtupleAiS64ZAiS64.ospaexnw61 .
+  (object .
+   (fld@1 :fld.0 .
+    (i 64))
+   (fld@6 :fld.1 .
+    (i 64)))))(.index@,A,/root/.local/nimony/lib/std/rex.nim
+ (h seq.0.Ihyxp6j1.regd46mwj1 83)
+ (h seq.0.Ixdx2fh1.alg6wab0a 239)
+ (h seq.0.Iotb7mc.alg6wab0a 236)
+ (h seq.0.I2lc68g1.regd46mwj1 244)
+ (h seq.0.Il1wpt.regd46mwj1 258)
+ (h `t.0.IAarrayAuS8ZS32.cmdqs323n1 264)
+ (h `t.0.IAtupleAiS64ZAiS64.ospaexnw61 119))

@@ -1,0 +1,16 @@
+(.nif27)
+(.indexat 169              )
+(stmts
+ (arch x64)
+ (type :UnaryOp.0.
+  (u 8))
+ (type :BinaryOp.0.
+  (u 8))
+ (type :ReduceOp.0.
+  (u 8))
+ (type :Place.0.
+  (u 8)))(.index
+ (x UnaryOp.0. 56)
+ (x BinaryOp.0. 28)
+ (x ReduceOp.0. 29)
+ (x Place.0. 29))

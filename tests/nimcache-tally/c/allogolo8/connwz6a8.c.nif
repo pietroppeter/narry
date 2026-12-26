@@ -1,0 +1,41 @@
+(.nif27)
+(.indexat 848              )
+(stmts@,1,../src/narry/concepts.nim
+ (type@E,J :Capability.0.~C .~C
+  (enum@2
+   (u 8)
+   (efld~C,4 :capElementwise.0. 0)
+   (efld@4,4 :capIndexed.0. 1)
+   (efld@G,4 :capViews.0. 2)
+   (efld@Q,4 :capShaped.0. 3)
+   (efld@b,4 :capReduced.0. 4)
+   (efld@n,4 :capArranged.0. 5)
+   (efld@10,4 :capMultiplied.0. 6)
+   (efld~C,5 :capMasked.0. 7)
+   (efld~1,5 :capReused.0. 8)))
+ (type@I,T :seq.0.Iotb7mc.alg6wab0a .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (i@J,U,../src/narry/concepts.nim 64)))))
+ (type@d,l :openArray.0.Ij9i6zj.alg6wab0a .
+  (object@R,6,/root/.local/nimony/lib/std/system/openarrays.nim .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (i@e,m,../src/narry/concepts.nim 64)))
+   (fld~N,2 :len.0 .
+    (i@5 64)))))(.index@,1,../src/narry/concepts.nim
+ (h Capability.0. 73)
+ (x@G,J capElementwise.0. 51)
+ (x@G,J capIndexed.0. 35)
+ (x@G,J capViews.0. 31)
+ (x@G,J capShaped.0. 29)
+ (x@G,J capReduced.0. 30)
+ (x@G,J capArranged.0. 31)
+ (x@G,J capMultiplied.0. 32)
+ (x@G,J capMasked.0. 35)
+ (x@G,J capReused.0. 30)
+ (h seq.0.Iotb7mc.alg6wab0a 32)
+ (h openArray.0.Ij9i6zj.alg6wab0a 216))

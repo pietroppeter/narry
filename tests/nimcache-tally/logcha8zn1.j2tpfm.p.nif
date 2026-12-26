@@ -1,0 +1,505 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../examples/scikit_learn/logistic_regression.nim
+ (comment)
+ (import@,B narry@7)
+ (import@,C
+  (prefix@7 \2E\2E/ floats@3))
+ (import@,D
+  (infix@F /
+   (prefix~8 \2E\2E/ scipy@3)optimize@1))
+ (import@,E
+  (infix@F /
+   (prefix~8 \2E\2E/ scipy@3)special@1))
+ (type@M,H LogisticRegression~K x . .
+  (object@2 .
+   (fld~F,2 alpha~5 x . float@3 .)
+   (fld~8,3 fitIntercept~C x . bool@3 .)
+   (fld~H,4 tol~3 x . float@3 .)
+   (fld~D,5 maxIter~7 x . int@3 .)))
+ (type@S,O FittedLogisticRegression~Q x . .
+  (object@2 .
+   (fld~I,2 settings~8 x . LogisticRegression@3 .)
+   (fld~J,3 classes~7 x . Array@3 .)
+   (fld~M,4 coef~4 x . Array@3 .)
+   (fld~H,5 intercept~9 x . Array@3 .)
+   (fld~L,6 nIter~5 x . int@3 .)
+   (fld~N,7 why~3 x . Why@3 .)))
+ (proc@,X logisticRegression@5 x . .
+  (params@O
+   (param@1 alpha . . . 1.0@8)
+   (param@E fitIntercept . . . true@F)
+   (param@Z tol . . . 0.0001@6)
+   (param@l maxIter . . . 100@A))LogisticRegression@11 . .
+  (stmts@2,1
+   (comment)
+   (oconstr@I,1 LogisticRegression~I
+    (kv@6 alpha~5 alpha@2)
+    (kv@R fitIntercept~C fitIntercept@2)
+    (kv@k tol~3 tol@2)
+    (kv@y maxIter~7 maxIter@2))))
+ (proc@,b converged@5 x . .
+  (params@F
+   (param@1 m . . FittedLogisticRegression@3 .))bool@V . .
+  (stmts@r
+   (infix@F or
+    (infix~9 ==
+     (dot~5 m~1 why@1)slope@3)
+    (infix@9 ==
+     (dot~5 m~1 why@1)loss@3))))
+ (proc@,g slopesAndLoss@5 . . .
+  (params@I
+   (param@1 X . . Array@9 .)
+   (param@4 Y . . Array@6 .)
+   (param@7 w . . Array@3 .)
+   (param@H s . . LogisticRegression@3 .))Array@f
+  (pragmas@13
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (comment)
+   (let@4,3 n . . .
+    (call@9 float~5
+     (at@9
+      (call~3 shape~5 X@1)0@1)))
+   (let@4,4 d . . .
+    (at@C
+     (call~3 shape~5 X@1)1@1))
+   (let@4,5 coef . . .
+    (at@8 w~1 _@1
+     (infix@6 \2E\2E< 0~2 d@4)))
+   (var@4,6 z . . .
+    (infix@6 ∙ X~2
+     (dot@8 coef~4 T@1)))
+   (if@,7
+    (elif@3
+     (dot@1 s~1 fitIntercept@1)
+     (stmts@G
+      (asgn@2 z~2
+       (infix@4 \2B z~2
+        (at@3 w~1 _@1 d@4))))))
+   (let@4,9 two . . .
+    (infix@I ==
+     (at~4
+      (call~3 shape~5 Y@1)1@1)1@3))
+   (unpackdecl@4,A
+    (if@J
+     (elif@3 two
+      (stmts@5
+       (call@H logaddexpAndExpit~H z@1)))
+     (else@T
+      (stmts@6
+       (call@J logsumexpAndSoftmax~J z@1
+        (vv@9 axis~5 1@2)))))
+    (unpacktup
+     (let total@1 . . ..)
+     (let chances@8 . . ..)))
+   (let@4,B surprise . . .
+    (infix@H \2D total~6
+     (expr
+      (stmts@2)
+      (if@1
+       (elif@3 two
+        (infix@7 * Y~2 z@2))
+       (else@E
+        (call@9 sum~3
+         (infix@3 * Y~2 z@2)
+         (vv@D axis~5 1@2)
+         (vv@R keepdims~9 true@2)))))))
+   (let@4,C off . . .
+    (infix@E \2D chances~8 Y@2))
+   (let@4,D value . . .
+    (infix@Q \2B
+     (infix~4 /
+      (call~B sum~3 surprise@1)n@2)
+     (infix@M *
+      (infix~C /
+       (dot~7 s~1 alpha@1)
+       (par@2
+        (infix@5 * 2.0~4 n@2)))
+      (call@5 sum~3
+       (infix@6 * coef~5 coef@2)))))
+   (var@4,E slopes . . .
+    (infix@e /
+     (par~V
+      (infix@D \2B
+       (infix~6 ∙
+        (dot~3 off~3 T@1)X@4)
+       (infix@A *
+        (dot~7 s~1 alpha@1)coef@2)))n@2))
+   (if@,F
+    (elif@3
+     (dot@1 s~1 fitIntercept@1)
+     (stmts~1,1
+      (asgn@7 slopes~7
+       (call@8 concat~6
+        (bracket@1 slopes@1
+         (infix@l /
+          (dot~3
+           (call~W sum~3 off@1
+            (vv@B axis~5 0@2)
+            (vv@P keepdims~9 true@2))T@1)n@2))
+        (vv@x axis~5 1@2))))))
+   (asgn@7,H result~7
+    (call@8 concat~6
+     (bracket@1
+      (call@8 reshape~7 slopes@1
+       (bracket@9 -1@1))
+      (call@V reshape~7 value@1
+       (bracket@8 1@1)))))))
+ (proc@,12 checkRows@5 . . .
+  (params@E
+   (param@1 X . . Array@3 .)).
+  (pragmas@P
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (if
+    (elif@3
+     (infix@8 !=
+      (call~4 ndim~4 X@1)2@3)
+     (stmts@E
+      (call@4 fail~4
+       (infix@L &
+        (infix~B & "X has "~9
+         (prefix@2 $
+          (call@5 ndim~4 X@1)))" axes, and must have two\3A rows and columns"@2)))))
+   (if@,1
+    (elif@3
+     (prefix not
+      (call@A toBool~6
+       (call@4 all~3
+        (call@9 isfinite~8 X@1))))
+     (stmts@U
+      (call@4 fail~4 "X has a NaN or an infinity"@1))))))
+ (proc@,16 fit@5 x . .
+  (params@9
+   (param@1 s . . LogisticRegression@3 .)
+   (param@O X . . Array@6 .)
+   (param@R y . . Array@3 .))FittedLogisticRegression@c
+  (pragmas@1A
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (comment)
+   (call@9,1 checkRows~9 X@1)
+   (if@,2
+    (elif@3
+     (infix@8 !=
+      (call~4 ndim~4 y@1)1@3)
+     (stmts@E
+      (call@4 fail~4
+       (infix@L &
+        (infix~B & "y has "~9
+         (prefix@2 $
+          (call@5 ndim~4 y@1)))" axes, and must have one\3A a class for each row"@2)))))
+   (if@,3
+    (elif@3
+     (infix@C !=
+      (at~4
+       (call~3 shape~5 y@1)0@1)
+      (at@B
+       (call~3 shape~5 X@1)0@1))
+     (stmts@S
+      (call@4 fail~4
+       (infix@10 &
+        (infix~F &
+         (infix~M &
+          (infix~F & "X has "~9
+           (prefix@2 $
+            (at@9
+             (call~3 shape~5 X@1)0@1)))" rows, and y has "@2)
+         (prefix@2 $
+          (at@9
+           (call~3 shape~5 y@1)0@1)))" classes"@2)))))
+   (if@,4
+    (elif@3
+     (infix@Z and
+      (call~S isdtype~7
+       (call@6 dtype~5 y@1)"real floating"@B)
+      (prefix@4 not
+       (call@A toBool~6
+        (call@4 all~3
+         (infix@3 == y~2
+          (call@8 round~5 y@1))))))
+     (stmts@19
+      (call@4 fail~4 "y has fractions\3A these are not classes"@1))))
+   (let@4,5 classes . . .
+    (call@M uniqueValues~C y@1))
+   (let@4,6 found . . .
+    (at@M
+     (call~9 shape~5 classes@1)0@1))
+   (if@,7
+    (elif@3
+     (infix@6 < found~6 2@2)
+     (stmts@B
+      (call@4 fail~4
+       (infix@j & "y must have two classes or more, and has "~i
+        (prefix@2 $ found@1))))))
+   (let@4,8 rows . . .
+    (call@D astype~6 X@1
+     (call@B floatOf~7 X@1)))
+   (let@4,A first . . .
+    (if@8
+     (elif@3
+      (infix@6 == found~6 2@3)
+      (stmts@C 1))
+     (else@H
+      (stmts@6 0))))
+   (let@4,B Y . . .
+    (call@A astype~6
+     (infix@P ==
+      (call~E expandDims~A y@1
+       (vv@9 axis~5 1@2))
+      (at@A classes~7
+       (infix@7 \2E\2E first~6 _@3)))
+     (call@s dtype~5 rows@1)))
+   (let@4,C d . . .
+    (at@C
+     (call~3 shape~5 X@1)1@1))
+   (unpackdecl@4,D
+    (tup@9
+     (infix@7 \2D found~6 first@2)
+     (if@G
+      (elif@3
+       (dot@1 s~1 fitIntercept@1)
+       (stmts@G
+        (infix@2 \2B d~2 1@2)))
+      (else@P
+       (stmts@6 d))))
+    (unpacktup
+     (let k@1 . . ..)
+     (let p@4 . . ..)))
+   (var@4,G w . . .
+    (call@9 lbfgs~5
+     (call@6 zeros~5
+      (infix@3 * k~2 p@2)
+      (call@D dtype~5 rows@1)bkCpu@L)
+     (vv@e gtol~5
+      (dot@3 s~1 tol@1))
+     (vv@s ftol~5
+      (infix@7 * 64.0~5 2.220446049250313E-16@2))
+     (vv@9,1 maxiter~8
+      (dot@3 s~1 maxIter@1))
+     (vv@S,1 maxls~6 50@2)))
+   (while@,I
+    (infix@C ==
+     (dot~5 w~1 why@1)walking@3)
+    (stmts@2,1
+     (let@4 seen . . .
+      (call@9 to~2
+       (call@E slopesAndLoss~D rows@1 Y@7
+        (call@C to~2
+         (call@8 reshape~7
+          (dot@2 w~1 x@1)
+          (bracket@6 k@1 p@4))
+         (call@U backend~7 rows@1))s@p)bkCpu@17))
+     (call@6,1
+      (dot~5 w~1 tell@1)
+      (call@8 toFloat~7
+       (at@5 seen~4
+        (prefix@1 ^ 1@1)))
+      (at@O seen~4
+       (infix@3 \2E\2E< 0~2
+        (infix@6 * k~2 p@2))))))
+   (let@4,M learnt . . .
+    (call@B to~2
+     (call@8 reshape~7
+      (dot@2 w~1 x@1)
+      (bracket@6 k@1 p@4))
+     (call@U backend~7 rows@1)))
+   (var@4,N intercept . . .
+    (call@H zeros~5 k@1
+     (vv@9 like~5 rows@2)))
+   (if@,O
+    (elif@3
+     (dot@1 s~1 fitIntercept@1)
+     (stmts~1,1
+      (asgn@A intercept~A
+       (at@8 learnt~6 _@1 d@4))
+      (if@,1
+       (elif@3
+        (infix@2 > k~2 1@2)
+        (stmts@7
+         (asgn@A intercept~A
+          (infix@C \2D intercept~A
+           (call@6 mean~4 intercept@1)))))))))
+   (asgn@7,R result~7
+    (oconstr@Q FittedLogisticRegression~O
+     (kv@9 settings~8 s@2)
+     (kv@L classes~7 classes@2)
+     (kv@a coef~4
+      (at@8 learnt~6 _@1
+       (infix@6 \2E\2E< 0~2 d@4)))
+     (kv@15 intercept~9 intercept@2)
+     (kv@6,1 nIter~5
+      (dot@3 w~1 nit@1))
+     (kv@I,1 why~3
+      (dot@3 w~1 why@1))))))
+ (proc@,1d scores@5 . . .
+  (params@B
+   (param@1 m . . FittedLogisticRegression@3 .)
+   (param@U X . . Array@3 .))Array@f
+  (pragmas@w
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (comment)
+   (call@9,1 checkRows~9 X@1)
+   (if@,2
+    (elif@3
+     (infix@C !=
+      (at~4
+       (call~3 shape~5 X@1)1@1)
+      (at@G
+       (call~8 shape~5
+        (dot@2 m~1 coef@1))1@1))
+     (stmts~1,1
+      (call@4 fail~4
+       (infix@19 &
+        (infix~k &
+         (infix~F & "X has "~9
+          (prefix@2 $
+           (at@9
+            (call~3 shape~5 X@1)1@1)))" columns, and the regression learnt from "@2)
+        (prefix@2 $
+         (at@E
+          (call~8 shape~5
+           (dot@2 m~1 coef@1))1@1)))))))
+   (asgn@7,4 result~7
+    (infix@H \2B
+     (infix~D ∙ X~2
+      (dot@A
+       (dot~5 m~1 coef@1)T@1))
+     (dot@3 m~1 intercept@1)))))
+ (proc@,1k isTwo@5 . . .
+  (params@A
+   (param@1 m . . FittedLogisticRegression@3 .))bool@V
+  (pragmas@k
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@19
+   (infix@K ==
+    (at~4
+     (call~B shape~5
+      (dot@2 m~1 classes@1))0@1)2@3)))
+ (proc@,1m decisionFunction@5 x . .
+  (params@M
+   (param@1 m . . FittedLogisticRegression@3 .)
+   (param@U X . . Array@3 .))Array@f
+  (pragmas@17
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (comment)
+   (asgn@7,1 result~7
+    (call@8 scores~6 m@1 X@4))
+   (if@,2
+    (elif@3
+     (dot@1 m~1 isTwo@1)
+     (stmts@9
+      (asgn@7 result~7
+       (call@9 squeeze~7 result@1
+        (vv@E axis~5 1@2))))))))
+ (proc@,1r predict@5 x . .
+  (params@D
+   (param@1 m . . FittedLogisticRegression@3 .)
+   (param@U X . . Array@3 .))Array@f
+  (pragmas@y
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (comment)
+   (let@4,1 z . . .
+    (call@M
+     (dot~H m~1 decisionFunction@1)X@1))
+   (let@4,2 which . . .
+    (if@8
+     (elif@3
+      (dot@1 m~1 isTwo@1)
+      (stmts@9
+       (call@5 where~5
+        (infix@3 > z~2 0.0@2)1@A 0@D)))
+     (else@X
+      (stmts@6
+       (call@6 argmax~6 z@1
+        (vv@9 axis~5 1@2))))))
+   (asgn@7,3 result~7
+    (call@6 take~4
+     (dot@2 m~1 classes@1)which@C
+     (vv@O axis~5 0@2)))))
+ (proc@,1x predictProba@5 x . .
+  (params@I
+   (param@1 m . . FittedLogisticRegression@3 .)
+   (param@U X . . Array@3 .))Array@f
+  (pragmas@13
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (comment)
+   (let@4,1 z . . .
+    (call@A scores~6 m@1 X@4))
+   (asgn@7,2 result~7
+    (if@2
+     (elif@3
+      (dot@1 m~1 isTwo@1)
+      (stmts@9
+       (call@5 expit~5
+        (call@7 concat~6
+         (bracket@1
+          (prefix@1 \2D z@1)z@5)
+         (vv@F axis~5 1@2)))))
+     (else@j
+      (stmts@6
+       (call@7 softmax~7 z@1
+        (vv@9 axis~5 1@2))))))))
+ (proc@,22 predictLogProba@5 x . .
+  (params@L
+   (param@1 m . . FittedLogisticRegression@3 .)
+   (param@U X . . Array@3 .))Array@f
+  (pragmas@16
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (comment)
+   (let@4,1 z . . .
+    (call@A scores~6 m@1 X@4))
+   (asgn@7,2 result~7
+    (if@2
+     (elif@3
+      (dot@1 m~1 isTwo@1)
+      (stmts@9
+       (call@8 logExpit~8
+        (call@7 concat~6
+         (bracket@1
+          (prefix@1 \2D z@1)z@5)
+         (vv@F axis~5 1@2)))))
+     (else@m
+      (stmts@6
+       (infix@2 \2D z~2
+        (call@B logsumexp~9 z@1
+         (vv@9 axis~5 1@2)
+         (vv@N keepdims~9 true@2)))))))))
+ (proc@,27 score@5 x . .
+  (params@B
+   (param@1 m . . FittedLogisticRegression@3 .)
+   (param@U X . . Array@6 .)
+   (param@X y . . Array@3 .))float@i
+  (pragmas@z
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (comment)
+   (let@4,1 answers . . .
+    (call@J
+     (dot~8 m~1 predict@1)X@1))
+   (if@,2
+    (elif@3
+     (infix@F !=
+      (call~A shape~5 answers@1)
+      (call@8 shape~5 y@1))
+     (stmts@S
+      (call@4 fail~4
+       (infix@v &
+        (infix~W &
+         (infix~F & "X has "~9
+          (prefix@2 $
+           (at@9
+            (call~3 shape~5 X@1)0@1)))" rows, and y has the shape "@2)
+        (prefix@2 $
+         (call@6 shape~5 y@1)))))))
+   (asgn@7,3 result~7
+    (call@9 toFloat~7
+     (call@5 mean~4
+      (infix@9 == answers~8 y@3)))))))

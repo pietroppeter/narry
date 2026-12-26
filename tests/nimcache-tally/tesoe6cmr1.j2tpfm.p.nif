@@ -1,0 +1,879 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,test_optimize.nim
+ (comment)
+ (import@,3
+  (infix@A / std~3 assertions@1))
+ (import@,4
+  (infix@A / std~3 math@1))
+ (import@,5 narry@7)
+ (import@,6
+  (infix@C / narry~5 defaults@1))
+ (import@,7
+  (infix@F /
+   (prefix~8 \2E\2E/ tools@3)referee@1))
+ (import@,8
+  (infix@W /
+   (infix~D /
+    (prefix~C \2E\2E/ reference@3)scikit_learn@1)logistic_regression@1))
+ (import@,9
+  (infix@Z as
+   (infix~A /
+    (infix~6 /
+     (prefix~C \2E\2E/ reference@3)scipy@1)optimize@1)scipysOptimize@3))
+ (import@,A
+  (infix@O /
+   (infix~6 /
+    (prefix~B \2E\2E/ examples@3)scipy@1)optimize@1))
+ (import@,B
+  (infix@O /
+   (infix~6 /
+    (prefix~B \2E\2E/ examples@3)scipy@1)search@1))
+ (import@,C answers@7)
+ (when@,F
+  (elif@5
+   (call@7 defined~7 nimony@1)
+   (stmts~3,1
+    (import
+     (infix@A / std~3 syncio@1)))))
+ (proc@,I isNear@5 . . .
+  (params@B
+   (param@1 a . . float@E .)
+   (param@4 b . . float@B .)
+   (param@7 within . . float@8 .))bool@N . .
+  (stmts@f
+   (infix@B <=
+    (call~8 abs~3
+     (infix@3 \2D a~2 b@2))
+    (infix@A * within~7
+     (call@5 max~3 1.0@1
+      (call@9 abs~3 b@1))))))
+ (proc@,K check@5 . . .
+  (params@A
+   (param@1 condition . . bool@B .)
+   (param@I label . . string@D .)
+   (param@P what . . string@6 .)). . .
+  (stmts@2,1
+   (if
+    (elif@3
+     (prefix not condition@4)
+     (stmts@F
+      (cmd echo
+       (infix@T &
+        (infix~7 &
+         (infix~8 & "ERROR "~9 label@2)"\3A "@2)what@2)))))
+   (cmd@,1 assert condition@7)))
+ (proc@,O intOption@5 . . .
+  (params@E
+   (param@1 c . . RefCase@3 .)
+   (param@D name . . string@6 .)
+   (param@R default . . int@9 .))int@g . .
+  (stmts@2,1
+   (if
+    (elif@3
+     (call@6 hasArg~6 c@1 name@4)
+     (stmts@H
+      (dot@C
+       (call~9 arg~3 c@1 name@4)intValue@1)))
+    (else@g
+     (stmts@6 default)))))
+ (proc@,R walkOf@5 . . .
+  (params@B
+   (param@1 c . . RefCase@3 .)
+   (param@D backend . . Backend@9 .)
+   (param@V heights . .
+    (mut@9
+     (at@7 seq~3 float@1)).))Descent@v
+  (pragmas@1E
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 lbfgs~5
+     (call@6 given~5 c@1 "start"@4 backend@D)
+     (vv@b maxiter~8
+      (call@B intOption~9 c@1 "maxiter"@4 15000@F))
+     (vv@8,1 maxfun~7
+      (call@B intOption~9 c@1 "maxfun"@4 15000@E))
+     (vv@l,1 maxls~6
+      (call@B intOption~9 c@1 "maxls"@4 20@D))))
+   (while@,2
+    (infix@H ==
+     (dot~5 result~6 why@1)walking@3)
+    (stmts@2,1
+     (unpackdecl@4
+      (call@S functionAt~A
+       (dot@2 c~1 label@1)
+       (dot@G result~6 x@1))
+      (unpacktup
+       (let value@1 . . ..)
+       (let slopes@8 . . ..)))
+     (let@4,1 steps . . .
+      (dot@E result~6 nit@1))
+     (call@B,2
+      (dot~5 result~6 tell@1)value@1 slopes@8)
+     (if@,3
+      (elif@3
+       (infix@B >
+        (dot~5 result~6 nit@1)steps@2)
+       (stmts@K
+        (cmd@7
+         (dot heights~7 add@1)value@5))))))))
+ (proc@,a testDescents@5 . . .
+  (params@H
+   (param@1 backend . . Backend@9 .)).
+  (pragmas@a
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (let@4 file . . .
+    (call@L parseReference~E optimizeCases@1))
+   (cmd@,1 assert
+    (infix@t and
+     (infix~P and
+      (infix~5 ==
+       (dot~5
+        (dot~9 file~4 problems@1)len@1)0@3)
+      (infix@J ==
+       (dot~5
+        (dot~6 file~4 cases@1)len@1)44@3))
+     (infix@J >
+      (dot~5
+       (dot~6 file~4 scipy@1)len@1)0@2)))
+   (for@4,2
+    (dot@9 file~4 cases@1)
+    (unpackflat
+     (let c . . ..))
+    (stmts~2,1
+     (if
+      (elif@3
+       (infix@B !=
+        (dot~A c~1 function@1)"lbfgsb"@3)
+       (stmts@O
+        (continue .))))
+     (let@4,1 name . . .
+      (dot@8 c~1 label@1))
+     (var@4,2 heights . .
+      (at@C seq~3 float@1)
+      (prefix@M \40
+       (bracket@1)))
+     (let@4,3 w . . .
+      (call@A walkOf~6 c@1 backend@4 heights@D))
+     (let@4,4 x . . .
+      (call@A wanted~6 c@1 "x"@4 backend@9))
+     (let@4,5 lowest . . .
+      (call@F wanted~6 c@1 "lowest"@4 backend@E))
+     (let@4,6 off . . .
+      (call@C number~6
+       (call@4 max~3
+        (call@4 abs~3
+         (infix@5 \2D
+          (dot~3 w~1 x@1)lowest@2)))))
+     (if@,7
+      (elif@3
+       (infix@5 == name~5 "barrier"@3)
+       (stmts~1,2
+        (cmd check
+         (infix@c and
+          (infix~A ==
+           (call~C answerText~A c@1 "stop"@4)"loss"@3)
+          (infix@H ==
+           (call~7 number~6
+            (at@2 x~1 0@1))5.0@3))name@11 "SciPy no longer stops at 5\3A see decision 0075"@17)
+        (cmd@,1 check
+         (infix@L and
+          (infix~9 ==
+           (dot~5 w~1 why@1)slope@3)
+          (infix@8 < off~4 0.00001@2))name@b "it did not arrive"@h)
+        (continue@,2 .))))
+     (let@4,C stop . . .
+      (call@H answerText~A c@1 "stop"@4))
+     (let@4,D why . . .
+      (if@6
+       (elif@3
+        (infix@5 == stop~5 "slope"@3)
+        (stmts@H slope))
+       (elif@V
+        (infix@5 == stop~5 "loss"@3)
+        (stmts@G loss))
+       (elif@v
+        (infix@5 == stop~5 "steps"@3)
+        (stmts@H steps))
+       (elif@1N
+        (infix@5 == stop~5 "looks"@3)
+        (stmts@H looks))
+       (else@1k
+        (stmts@6 stuck))))
+     (when@,E
+      (elif@5
+       (call@7 defined~7 showUlps@1)
+       (stmts@J
+        (cmd echo
+         (infix@19 &
+          (infix~7 &
+           (infix~I &
+            (infix~T &
+             (infix~7 & name~5 "\3A "@2)
+             (prefix@2 $
+              (call@7 number~6
+               (call@4 max~3
+                (call@4 abs~3
+                 (infix@5 \2D
+                  (dot~3 w~1 x@1)x@2))))))" from SciPy, "@2)
+           (prefix@2 $ off@1))" from the lowest"@2)))))
+     (cmd@,F check
+      (infix@C ==
+       (dot~5 w~1 why@1)why@3)name@K
+      (infix@16 &
+       (infix~E &
+        (infix~9 & "stopped because "~J
+         (prefix@2 $
+          (dot@2 w~1 why@1)))", SciPy\3A "@2)stop@2))
+     (cmd@,G check
+      (infix@J ==
+       (call~8 int64~5
+        (dot@2 w~1 nit@1))
+       (at@N
+        (dot~2
+         (call~C answer~6 c@1 "steps"@4)i@1)0@1))name@l
+      (infix@y &
+       (prefix~7 $
+        (dot@2 w~1 nit@1))" steps"@2))
+     (cmd@,H check
+      (infix@K ==
+       (call~9 int64~5
+        (dot@2 w~1 nfev@1))
+       (at@T
+        (dot~2
+         (call~I answer~6 c@1 "evaluations"@4)i@1)0@1))name@s
+      (infix@16 &
+       (prefix~8 $
+        (dot@2 w~1 nfev@1))" looks"@2))
+     (let@4,I theirs . . .
+      (dot@T
+       (call~E answer~6 c@1 "heights"@4)f@1))
+     (cmd@,J check
+      (infix@I ==
+       (dot~5 heights~7 len@1)
+       (dot@9 theirs~6 len@1))name@X "heights"@d)
+     (var@4,K worst . . . 0.0@8)
+     (for@4,L
+      (infix@7 \2E\2E< 0~2
+       (dot@A theirs~6 len@1))
+      (unpackflat
+       (let i . . ..))
+      (stmts@N
+       (asgn@6 worst~6
+        (call@5 max~3 worst@1
+         (infix@a /
+          (call~P abs~3
+           (infix@C \2D
+            (at~4 heights~7 i@1)
+            (at@8 theirs~6 i@1)))
+          (call@5 max~3 1.0@1
+           (call@9 abs~3
+            (at@7 theirs~6 i@1))))))))
+     (when@,M
+      (elif@5
+       (call@7 defined~7 showUlps@1)
+       (stmts@J
+        (cmd echo
+         (infix@Z &
+          (infix~9 & "  heights at most "~L
+           (prefix@2 $ worst@1))" apart"@2)))))
+     (cmd@,N check
+      (infix@C < worst~6 0.000001@2)name@K
+      (infix@y &
+       (infix~9 & "the heights are up to "~P
+        (prefix@2 $ worst@1))" apart"@2))
+     (cmd@,O check
+      (infix@W <
+       (call~K number~6
+        (call@4 max~3
+         (call@4 abs~3
+          (infix@5 \2D
+           (dot~3 w~1 x@1)x@2))))1E-8@2)name@e "it is not where SciPy is"@k)
+     (cmd@,P check
+      (call@C isNear~6
+       (dot@2 w~1 fun@1)
+       (at@S
+        (dot~2
+         (call~C answer~6 c@1 "value"@4)f@1)0@1)1E-12@X)name@r "the value"@x)
+     (if@,Q
+      (elif@3
+       (infix@A and
+        (dot~9 w~1 success@1)
+        (infix@9 != name~5 "quartic"@3))
+       (stmts@X
+        (cmd check
+         (infix@A < off~4 0.0001@2)name@I "far from the lowest point"@O))))
+     (cmd@,R assert
+      (infix@H ==
+       (dot~9 w~1 success@1)
+       (par@3
+        (infix@H or
+         (infix~B == stop~5 "slope"@3)
+         (infix@8 == stop~5 "loss"@3)))))))))
+ (proc@,17 along@5 . . .
+  (params@A
+   (param@1 name . . string@6 .)
+   (param@F a . . float@3 .))
+  (tup@Q float@1 float@8). .
+  (stmts@2,1
+   (comment)
+   (proc@,1 twoHills@5 . . .
+    (params@D
+     (param@1 a . . float@B .)
+     (param@4 b1 . . float@8 .)
+     (param@8 b2 . . float@4 .))
+    (tup@K float@1 float@8). .
+    (stmts@2,1
+     (let@4 g1 . . .
+      (infix@P \2D
+       (call~G sqrt~4
+        (infix@5 \2B 1.0~4
+         (infix@5 * b1~3 b1@2)))b1@2))
+     (let@4,1 g2 . . .
+      (infix@P \2D
+       (call~G sqrt~4
+        (infix@5 \2B 1.0~4
+         (infix@5 * b2~3 b2@2)))b2@2))
+     (let@4,2 right . . .
+      (call@C sqrt~4
+       (infix@N \2B
+        (infix~C *
+         (par~A
+          (infix@5 \2D 1.0~4 a@2))
+         (par@2
+          (infix@5 \2D 1.0~4 a@2)))
+        (infix@5 * b2~3 b2@2))))
+     (let@4,3 left . . .
+      (call@B sqrt~4
+       (infix@7 \2B
+        (infix~4 * a~2 a@2)
+        (infix@5 * b1~3 b1@2))))
+     (asgn@7,4 result~7
+      (tup@2
+       (infix@C \2B
+        (infix~8 * g1~3 right@2)
+        (infix@5 * g2~3 left@2))
+       (infix@m \2B
+        (infix~8 /
+         (infix~C * g1~3
+          (par@2
+           (infix@3 \2D a~2 1.0@2)))right@2)
+        (infix@9 /
+         (infix~4 * g2~3 a@2)left@2))))))
+   (if@,7
+    (elif@3
+     (infix@5 == name~5 "slow-return"@3)
+     (stmts~1,1
+      (let@4 under . . .
+       (infix@E \2B
+        (infix~4 * a~2 a@2)2.0@2))
+      (asgn@7,1 result~7
+       (tup@2
+        (infix@4 /
+         (prefix~3 \2D a@1)under@2)
+        (infix@R /
+         (par~E
+          (infix@7 \2D
+           (infix~4 * a~2 a@2)2.0@2))
+         (par@2
+          (infix@7 * under~6 under@2)))))))
+    (elif@5,3
+     (infix@5 == name~5 "flat-start"@3)
+     (stmts~3,1
+      (let@4 b . . .
+       (infix@6 \2B a~2 0.004@2))
+      (let@4,1 cube . . .
+       (infix@D *
+        (infix~4 * b~2 b@2)b@2))
+      (asgn@7,2 result~7
+       (tup@2
+        (infix@E \2D
+         (infix~4 *
+          (infix~4 * cube~5 b@2)b@2)
+         (infix@D *
+          (infix~7 * 2.0~4 cube@2)b@2))
+        (infix@l \2D
+         (infix~4 *
+          (infix~7 * 5.0~4 cube@2)b@2)
+         (infix@6 * 8.0~4 cube@2))))))
+    (elif@5,7
+     (infix@5 == name~5 "bumpy"@3)
+     (stmts~3,1
+      (let@4 turns . . .
+       (infix@I /
+        (infix~5 * 39.0~5 PI@2)2.0@2))
+      (unpackdecl@4,1
+       (tup@9
+        (infix@5 \2D 1.0~4 a@2)-1.0@A)
+       (unpacktup
+        (var v@1 . . ..)
+        (var s@4 . . ..)))
+      (if@,2
+       (elif@3
+        (infix@2 >= a~2 1.01@3)
+        (stmts@B
+         (asgn@7
+          (tup~7 v@1 s@4)
+          (tup@2
+           (infix@3 \2D a~2 1.0@2)1.0@A))))
+       (elif@5,1
+        (infix@2 > a~2 0.99@2)
+        (stmts@A
+         (asgn@7
+          (tup~7 v@1 s@4)
+          (tup@2
+           (infix@U \2B
+            (infix~7 /
+             (infix~C *
+              (par~A
+               (infix@3 \2D a~2 1.0@2))
+              (par@2
+               (infix@3 \2D a~2 1.0@2)))0.02@2)0.005@2)
+           (infix@n /
+            (par~A
+             (infix@3 \2D a~2 1.0@2))0.01@2))))))
+      (asgn@7,4 result~7
+       (tup@2
+        (infix@3 \2B v~2
+         (infix@L *
+          (infix~E / 1.98~5
+           (par@2
+            (infix@6 * 39.0~5 PI@2)))
+          (call@5 sin~3
+           (infix@7 * turns~6 a@2))))
+        (infix@i \2B s~2
+         (infix@7 * 0.99~5
+          (call@5 cos~3
+           (infix@7 * turns~6 a@2))))))))
+    (elif@5,D
+     (infix@5 == name~5 "two-hills"@3)
+     (stmts@L
+      (asgn@7 result~7
+       (call@A twoHills~8 a@1 0.001@4 0.001@B))))
+    (elif@5,E
+     (infix@5 == name~5 "hill-on-the-right"@3)
+     (stmts@T
+      (asgn@7 result~7
+       (call@A twoHills~8 a@1 0.01@4 0.001@A))))
+    (elif@5,F
+     (infix@5 == name~5 "hill-on-the-left"@3)
+     (stmts@S
+      (asgn@7 result~7
+       (call@A twoHills~8 a@1 0.001@4 0.01@B))))
+    (elif@5,G
+     (infix@5 == name~5 "forever-down"@3)
+     (stmts@O
+      (asgn@7 result~7
+       (tup@2
+        (prefix@1 \2D a@1)-1.0@5))))
+    (else@,H
+     (stmts@6
+      (asgn@7 result~7
+       (tup@2
+        (infix@7 \2B
+         (infix~4 * a~2 a@2)a@2)
+        (infix@L \2D
+         (infix~4 * -2.0~5 a@2)1.0@2))))))))
+ (proc@,1Y testSearch@5 . . .
+  (params@F).
+  (pragmas@I
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (comment)
+   (let@4,1 file . . .
+    (call@L parseReference~E optimizeCases@1))
+   (var@4,2 tried . . . 0@8)
+   (for@4,3
+    (dot@9 file~4 cases@1)
+    (unpackflat
+     (let c . . ..))
+    (stmts~2,1
+     (if
+      (elif@3
+       (infix@B !=
+        (dot~A c~1 function@1)"search"@3)
+       (stmts@O
+        (continue .))))
+     (cmd@,1 inc tried@4)
+     (let@4,2 scale . . .
+      (dot@N
+       (call~C arg~3 c@1 "scale"@4)floatValue@1))
+     (var@4,3 name . . .
+      (dot@8 c~1 label@1))
+     (while@,4
+      (infix@P !=
+       (at~F name~4
+        (infix@A \2D
+         (dot~5 name~4 len@1)1@2))'-'@3)
+      (stmts@X
+       (call@B
+        (dot~7 name~4 setLen@1)
+        (infix@A \2D
+         (dot~5 name~4 len@1)1@2))))
+     (call@B,5
+      (dot~7 name~4 setLen@1)
+      (infix@A \2D
+       (dot~5 name~4 len@1)1@2))
+     (let@4,6 theirs . . .
+      (dot@R
+       (call~C answer~6 c@1 "looks"@4)f@1))
+     (unpackdecl@4,7
+      (call@K along~5 name@1 0.0@7)
+      (unpacktup
+       (let v0@1 . . ..)
+       (let slope0@5 . . ..)))
+     (let@4,8 down . . .
+      (infix@E *
+       (prefix~7 \2D scale@1)slope0@2))
+     (var@4,9 s . . .
+      (call@F startSearch~B v0@1
+       (infix@B *
+        (prefix~6 \2D down@1)down@2)
+       (infix@N / 1.0~4
+        (call@5 abs~3 down@1))))
+     (for@4,A
+      (infix@7 \2E\2E< 1~2
+       (dot@A theirs~6 len@1))
+      (unpackflat
+       (let i . . ..))
+      (stmts~2,1
+       (let@4 x . . .
+        (infix@8 *
+         (dot~3 s~1 t@1)down@2))
+       (cmd@,1 check
+        (infix@H and
+         (prefix~B not
+          (dot@5 s~1 done@1))
+         (infix@N <=
+          (call~G abs~3
+           (infix@3 \2D x~2
+            (at@8 theirs~6 i@1)))
+          (infix@8 * 1E-9~5
+           (call@5 abs~3
+            (at@7 theirs~6 i@1)))))
+        (dot@15 c~1 label@1)
+        (infix@1u &
+         (infix~G &
+          (infix~5 &
+           (infix~9 &
+            (infix~5 & "look "~8
+             (prefix@2 $ i@1))" at "@2)
+           (prefix@2 $ x@1))", SciPy at "@2)
+         (prefix@2 $
+          (at@7 theirs~6 i@1))))
+       (unpackdecl@4,2
+        (call@I along~5 name@1
+         (infix@D * scale~6 x@2))
+        (unpacktup
+         (let v@1 . . ..)
+         (let slope@4 . . ..)))
+       (call@6,3
+        (dot~5 s~1 tell@1)v@1
+        (infix@I *
+         (infix~8 * scale~6 slope@2)down@2))))
+     (cmd@,F check
+      (infix@D ==
+       (dot~6 s~1 done@1)
+       (par@3
+        (infix@P ==
+         (at~4
+          (dot~2
+           (call~C answer~6 c@1 "steps"@4)i@1)0@1)1@3)))
+      (dot@n c~1 label@1)"SciPy stopped looking, and it did not"@v)))
+   (cmd@,K assert
+    (infix@D == tried~6 32@3))))
+ (proc@,1v testRegressions@5 . . .
+  (params@K
+   (param@1 backend . . Backend@9 .)).
+  (pragmas@d
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (comment)
+   (let@4,1 file . . .
+    (call@L parseReference~E logisticRegressionCases@1))
+   (for@4,2
+    (dot@9 file~4 cases@1)
+    (unpackflat
+     (let c . . ..))
+    (stmts~2,1
+     (for@4
+      (bracket@7
+       (dot@E
+        (call~A arg~3 c@1 "tol"@4)floatValue@1)1E-8@R)
+      (unpackflat
+       (let tol . . ..))
+      (stmts~2,1
+       (let@4 close . . .
+        (infix@C == tol~4 1E-8@3))
+       (unpackdecl@4,1
+        (call@G fitOf~5 c@1 tol@4
+         (expr
+          (stmts@9)
+          (if@1
+           (elif@3 close 1000@7)
+           (else@F
+            (dot@O
+             (call~F arg~3 c@1 "maxSteps"@4)intValue@1))))backend@z)
+        (unpacktup
+         (let w@1 . . ..)
+         (let fit@4 . . ..)))
+       (let@4,2 theirs . . .
+        (if@9
+         (elif@3 close
+          (stmts@7
+           (call@D withIntercept~D c@1 "closeCoef"@4 "closeIntercept"@H backend@Z)))
+         (else@15
+          (stmts@6
+           (call@D withIntercept~D c@1 "coef"@4 "intercept"@C backend@P)))))
+       (let@4,3 lowest . . .
+        (call@M withIntercept~D c@1 "lowestCoef"@4 "lowestIntercept"@I backend@b))
+       (let@4,4 largest . . .
+        (call@G number~6
+         (call@4 max~3
+          (call@4 abs~3 lowest@1))))
+       (let@4,5 theirSteps . . .
+        (at@10
+         (dot~2
+          (call~f answer~6 c@1
+           (if@4
+            (elif@3 close
+             (stmts@7 "closeSteps"))
+            (else@N
+             (stmts@6 "steps"))))i@1)0@1))
+       (let@4,6 apart . . .
+        (call@E number~6
+         (call@4 max~3
+          (call@4 abs~3
+           (infix@5 \2D fit~4 theirs@2)))))
+       (let@4,7 off . . .
+        (call@C number~6
+         (call@4 max~3
+          (call@4 abs~3
+           (infix@5 \2D fit~4 lowest@2)))))
+       (let@4,8 left . . .
+        (call@D number~6
+         (call@4 max~3
+          (call@4 abs~3
+           (dot@2 w~1 jac@1)))))
+       (when@,9
+        (elif@5
+         (call@7 defined~7 showUlps@1)
+         (stmts@J
+          (cmd echo
+           (infix@1t &
+            (infix~B &
+             (infix~7 &
+              (infix~D &
+               (infix~9 &
+                (infix~8 &
+                 (infix~E &
+                  (infix~D &
+                   (infix~9 &
+                    (infix~7 &
+                     (infix~7 &
+                      (infix~6 &
+                       (dot~7 c~1 label@1)" "@2)
+                      (prefix@2 $ tol@1))"\3A "@2)
+                    (prefix@2 $
+                     (dot@2 w~1 nit@1)))" steps \28"@2)
+                  (prefix@2 $ theirSteps@1))"\29, "@2)
+                (prefix@2 $ apart@1))" apart, "@2)
+              (prefix@2 $ off@1))" off, "@2)
+            (prefix@2 $
+             (dot@2 w~1 why@1)))))))
+       (cmd@,A check
+        (infix@b <=
+         (call~S abs~3
+          (infix@E \2D
+           (call~8 int64~5
+            (dot@2 w~1 nit@1))theirSteps@2))1@3)
+        (dot@i c~1 label@1)
+        (infix@1N &
+         (infix~Q &
+          (prefix~7 $
+           (dot@2 w~1 nit@1))" steps, scikit-learn "@2)
+         (prefix@2 $ theirSteps@1)))
+       (if@,B
+        (elif@3
+         (infix@A and
+          (prefix~A not close@4)
+          (infix@Q ==
+           (call~C answerText~A c@1 "stop"@4)"steps"@3))
+         (stmts~1,1
+          (cmd check
+           (infix@C ==
+            (dot~5 w~1 why@1)steps@3)
+           (dot@N c~1 label@1)"it did not run out of steps"@V)
+          (continue@,1 .))))
+       (cmd@,E check
+        (dot@7 w~1 success@1)
+        (dot@I c~1 label@1)
+        (infix@j & "stopped because "~J
+         (prefix@2 $
+          (dot@2 w~1 why@1))))
+       (cmd@,F check
+        (infix@C <= apart~6
+         (infix@8 * 0.000001~5 largest@2))
+        (dot@W c~1 label@1)
+        (infix@l &
+         (prefix~7 $ apart@1)" from scikit-learn"@2))
+       (if@,G
+        (elif@3
+         (infix@6 ==
+          (dot~5 w~1 why@1)slope@3)
+         (stmts@G
+          (cmd check
+           (infix@A <= off~4
+            (infix@e \2B
+             (infix~Q *
+              (infix~7 * 2.0~4 left@2)
+              (at@M
+               (dot~2
+                (call~C answer~6 c@1 "reach"@4)f@1)0@1))1E-9@2))
+           (dot@x c~1 label@1)
+           (infix@1A &
+            (prefix~5 $ off@1)" from the lowest point"@2)))))))))))
+ (proc@,2I testManners@5 . . .
+  (params@G).
+  (pragmas@J
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (comment)
+   (cmd@,1 assert
+    (call@C fails~5
+     (call@6 lbfgs~5
+      (call@6 zeros~5
+       (prefix@1 \40
+        (bracket@1 2@1 2@4))))))
+   (var@4,2 w . . .
+    (call@9 lbfgs~5
+     (call@8 asarray~7
+      (prefix@1 \40
+       (bracket@1 3@1 4@4)))))
+   (cmd@,3 assert
+    (infix@I ==
+     (call~6 dtype~5
+      (dot@2 w~1 x@1))dtFloat64@3))
+   (cmd@,4 assert
+    (call@E refuses~7
+     (call@7
+      (dot~5 w~1 tell@1)1.0@1
+      (call@B zeros~5
+       (prefix@1 \40
+        (bracket@1 1@1))))))
+   (let@4,6 slopes . . .
+    (call@E zeros~5
+     (prefix@1 \40
+      (bracket@1 2@1))))
+   (while@,7
+    (infix@C ==
+     (dot~5 w~1 why@1)walking@3)
+    (stmts@2,1
+     (asgn@A
+      (at~4 slopes~6 _@1)
+      (infix@C *
+       (infix~6 * 2.0~4
+        (dot@3 w~1 x@1))
+       (call@9 asarray~7
+        (prefix@1 \40
+         (bracket@1 1.0@1 30.0@6)))))
+     (call@6,1
+      (dot~5 w~1 tell@1)
+      (call@8 toFloat~7
+       (call@4 sum~3
+        (infix@B *
+         (infix~6 *
+          (dot~3 w~1 x@1)
+          (dot@3 w~1 x@1))
+         (call@9 asarray~7
+          (prefix@1 \40
+           (bracket@1 1.0@1 30.0@6))))))slopes@o)))
+   (cmd@,A assert
+    (infix@H and
+     (dot~9 w~1 success@1)
+     (infix@R <
+      (call~G toFloat~7
+       (call@4 max~3
+        (call@4 abs~3
+         (dot@2 w~1 x@1))))0.00001@2)))
+   (cmd@,B assert
+    (call@E refuses~7
+     (call@7
+      (dot~5 w~1 tell@1)0.0@1 slopes@6)))
+   (var@4,D lostOne . . .
+    (call@F lbfgs~5
+     (call@8 asarray~7
+      (prefix@1 \40
+       (bracket@1 -1.0@1)))))
+   (unpackdecl@4,E
+    (call@R functionAt~A "barrier"@1
+     (dot@J lostOne~7 x@1))
+    (unpacktup
+     (let value@1 . . ..)
+     (let slope@8 . . ..)))
+   (call@C,F
+    (dot~5 lostOne~7 tell@1)value@1 slope@8)
+   (cmd@,G assert
+    (infix@R and
+     (infix~8 ==
+      (dot~5 lostOne~7 why@1)lost@3)
+     (prefix@4 not
+      (dot@B lostOne~7 success@1))))
+   (var@4,I far . . .
+    (call@B lbfgs~5
+     (call@8 asarray~7
+      (prefix@1 \40
+       (bracket@1 30.0@1 2.0@7)))))
+   (while@,J
+    (infix@E ==
+     (dot~5 far~3 why@1)walking@3)
+    (stmts@2,1
+     (unpackdecl@4
+      (call@S functionAt~A "barrier"@1
+       (dot@F far~3 x@1))
+      (unpacktup
+       (let value@1 . . ..)
+       (let slopes@8 . . ..)))
+     (call@8,1
+      (dot~5 far~3 tell@1)value@1 slopes@8)))
+   (cmd@,M assert
+    (infix@J and
+     (dot~9 far~3 success@1)
+     (infix@Z <
+      (call~O toFloat~7
+       (call@4 max~3
+        (call@4 abs~3
+         (infix@7 \2D
+          (dot~3 far~3 x@1)1.0@2))))0.00001@2)))))
+ (proc@,2h main@5 . . .
+  (params@9).
+  (pragmas@C
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (for@4 Backend@B
+    (unpackflat
+     (let backend . . ..))
+    (stmts~2,1
+     (if
+      (elif@3
+       (prefix not
+        (call@8 held~4 dtFloat64@1 backend@C))
+       (stmts@U
+        (continue .))))
+     (call@C,1 testDescents~C backend@1)
+     (call@F,2 testRegressions~F backend@1)))
+   (call@A,4 testSearch~A)
+   (call@B,5 testManners~B)))
+ (try@,2p
+  (stmts@5
+   (call@4 main~4))
+  (except@,1
+   (infix@I as ArrayError~B e@3)
+   (stmts@2,1
+    (cmd echo
+     (infix@E & "ERROR "~9
+      (dot@3 e~1 msg@1)))
+    (cmd@,1 assert false@7)))))

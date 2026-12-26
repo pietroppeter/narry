@@ -1,0 +1,19 @@
+(.nif27)
+(.indexat 284              )
+(stmts
+ (arch x64)
+ (type :`t.0.IAarrayAfS64ZS13.
+  (array
+   (f 64)13))
+ (type :`t.0.IAarrayAfS64ZS23.decf3yauh1
+  (array
+   (f 64)23))
+ (type :`t.0.IAtupleAfS64ZAiS64.fre3u7p9p1
+  (object
+   (fld :fld.0
+    (f 64))
+   (fld :fld.1
+    (i 64)))))(.index
+ (x `t.0.IAarrayAfS64ZS13. 56)
+ (x `t.0.IAarrayAfS64ZS23.decf3yauh1 54)
+ (x `t.0.IAtupleAfS64ZAiS64.fre3u7p9p1 64))

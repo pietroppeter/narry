@@ -1,0 +1,202 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,test_pieces.nim
+ (comment)
+ (when@,5
+  (elif@5
+   (infix@h and
+    (infix~K and
+     (call~G defined~7 nimAllocStats@1)
+     (prefix@4 not
+      (call@B defined~7 js@1)))
+    (prefix@4 not
+     (call@B defined~7 nimony@1)))
+   (stmts~3,1
+    (import narry@7)
+    (import@,1
+     (infix@A / std~3 strutils@1))
+    (proc@,3 asked@5 . . .
+     (params@A)int@4 . .
+     (stmts@2,1
+      (comment)
+      (call@8,1 parseInt~8
+       (at@t
+        (call~5
+         (dot~6
+          (at~3
+           (call~G
+            (dot~6
+             (par~I
+              (prefix@1 $
+               (call@E getAllocStats~D)))split@1)"allocCount\3A "@1)1@1)split@1)','@1)0@1))))
+    (template@,7 atMost@9 . . .
+     (params@F
+      (param@1 pieces . . int@8 .)
+      (param@E e . . untyped@3 .)). . .
+     (stmts@2,1
+      (block .
+       (stmts@2,1
+        (discard e@8)
+        (let@4,1 first . . .
+         (call@D asked~5))
+        (let@4,2 before . . .
+         (call@E asked~5))
+        (let@4,3 answer . . . e@9)
+        (let@4,4 took . . .
+         (infix@O \2D
+          (infix~9 \2D
+           (call~3 asked~5)before@2)
+          (par@2
+           (infix@8 \2D before~7 first@2))))
+        (cmd@,5 doAssert
+         (infix@E <= took~5 pieces@3)
+         (infix@1W &
+          (infix~A &
+           (infix~O &
+            (infix~8 &
+             (infix~F &
+              (call~4 astToStr~8 e@1)" asks for "@2)
+             (prefix@2 $ took@1))" pieces of memory, "@2)
+           (prefix@2 $ pieces@1))" expected"@2))
+        (discard@,6 answer@8)))))
+    (proc@,H check@5 . . .
+     (params@A). . .
+     (stmts@2,1
+      (let@4 a . . .
+       (call@B asarray~7
+        (prefix@1 \40
+         (bracket@1 1.0@1 2.0@6 3.0@B 4.0@G))))
+      (let@4,1 t . . .
+       (call@B reshape~7
+        (call@7 arange~6 12.0@1)
+        (prefix@F \40
+         (bracket@1 3@1 4@4))))
+      (cmd@,4 atMost 6@7
+       (stmts@A
+        (prefix \2D a@1)))
+      (cmd@,5 atMost 6@7
+       (stmts@A
+        (call@4 sqrt~4 a@1)))
+      (cmd@,6 atMost 7@7
+       (stmts@A
+        (infix@2 \2B a~2 a@2)))
+      (cmd@,7 atMost 8@7
+       (stmts@A
+        (infix@6 \2B
+         (infix~4 * a~2 a@2)a@2)))
+      (cmd@,8 atMost 16@7
+       (stmts@B
+        (infix@2 \2B a~2 1.0@2)))
+      (cmd@,9 atMost 16@7
+       (stmts@B
+        (infix@2 < a~2 3.0@2)))
+      (cmd@,A atMost 18@7
+       (stmts@B
+        (call@3 sum~3 a@1)))
+      (cmd@,B atMost 5@7
+       (stmts@A
+        (at@1 t~1 1@1)))
+      (cmd@,C atMost 5@7
+       (stmts@A
+        (at@1 t~1 _@1 1@4)))
+      (cmd@,D atMost 7@7
+       (stmts@A
+        (at@1 t~1 1@1 2@4)))
+      (cmd@,E atMost 8@7
+       (stmts@A
+        (at@1 a~1
+         (infix@3 \2E\2E 1~2 2@3))))
+      (cmd@,F atMost 8@7
+       (stmts@A
+        (dot@1 t~1 T@1)))))
+    (template@,Z keepsNothing@9 . . .
+     (params@L
+      (param@1 e . . untyped@3 .)). . .
+     (stmts@2,1
+      (comment)
+      (block@,1 .
+       (stmts@2,1
+        (proc attempt@5 . . .
+         (params@C). . .
+         (stmts@2,1
+          (var@4 failed . . . false@9)
+          (try@,1
+           (stmts@5
+            (discard e@8))
+           (except@,1 ArrayError@7
+            (stmts@J
+             (asgn@7 failed~7 true@2))))
+          (cmd@,3 doAssert failed@9
+           (infix@T &
+            (call~4 astToStr~8 e@1)" was expected to fail"@2))))
+        (call@7,5 attempt~7)
+        (let@4,6 before . . .
+         (call@N getOccupiedMem~E))
+        (for@4,7
+         (infix@7 \2E\2E 1~2 100@3)
+         (unpackflat
+          (let i . . ..))
+         (stmts@F
+          (call@7 attempt~7)))
+        (let@4,8 kept . . .
+         (infix@O \2D
+          (call~3 getOccupiedMem~E)before@2))
+        (cmd@,9 doAssert
+         (infix@E <= kept~5 0@3)
+         (infix@q &
+          (infix~8 &
+           (infix~C &
+            (call~4 astToStr~8 e@1)" keeps "@2)
+           (prefix@2 $ kept@1))" bytes after failing 100 times"@2))))))
+    (proc@,n checkFailures@5 . . .
+     (params@I). . .
+     (stmts@2,1
+      (let@4 n . . .
+       (call@B asarray~7
+        (prefix@1 \40
+         (bracket@1 2@1 3@4))))
+      (let@4,1 down . . .
+       (call@E asarray~7
+        (prefix@1 \40
+         (bracket@1 1@1 -1@4))))
+      (let@4,2 x . . .
+       (call@B asarray~7
+        (prefix@1 \40
+         (bracket@1 1.0@1 2.0@6))))
+      (cmd@,3 keepsNothing
+       (infix@F ^ n~2 down@2))
+      (cmd@,4 keepsNothing
+       (call@K reshape~7 x@1
+        (prefix@4 \40
+         (bracket@1 3@1))))
+      (cmd@,5 keepsNothing
+       (call@H take~4 x@1
+        (call@B asarray~7
+         (prefix@1 \40
+          (bracket@1 7@1)))
+        (vv@O axis~5 0@2)))
+      (cmd@,6 keepsNothing
+       (call@O broadcastTo~B x@1
+        (prefix@4 \40
+         (bracket@1 3@1))))
+      (cmd@,7 keepsNothing
+       (call@J matmul~6
+        (call@5 ones~4
+         (prefix@1 \40
+          (bracket@1 2@1 3@4)))
+        (call@K ones~4
+         (prefix@1 \40
+          (bracket@1 2@1 3@4)))))
+      (cmd@,8 keepsNothing
+       (call@G max~3
+        (call@6 zeros~5
+         (prefix@1 \40
+          (bracket@1 0@1)))))))
+    (call@D,x checkFailures~D)
+    (when@,z
+     (elif@5
+      (prefix not
+       (call@B defined~7 narryBackends@1))
+      (stmts@S
+       (call@5 check~5))))))))

@@ -1,0 +1,23 @@
+(.nif27)
+(.indexat 520              )
+(stmts@,A,/root/.local/nimony/lib/std/pathnorm.nim
+ (type@C,C :PathIter.0.~A .~A
+  (object@2 .
+   (fld~A,1 :i.0 .
+    (i@I,9W,/root/.local/nimony/lib/std/system.nim 64))
+   (fld~7,1 :prev.0 .
+    (i@I,9W,/root/.local/nimony/lib/std/system.nim 64))
+   (fld~A,4 :notFirst.0 .
+    (bool@A))))
+ (type@r,Q :`t.0.IAarrayAuS8ZS32.cmdqs323n1 .
+  (array
+   (u 8)32))
+ (type@V,M :`t.0.IAtupleAiS64ZAiS64.ans73xenm .
+  (object .
+   (fld@1 :fld.0 .
+    (i 64))
+   (fld@6 :fld.1 .
+    (i 64)))))(.index@,A,/root/.local/nimony/lib/std/pathnorm.nim
+ (h PathIter.0. 88)
+ (h `t.0.IAarrayAuS8ZS32.cmdqs323n1 239)
+ (h `t.0.IAtupleAiS64ZAiS64.ans73xenm 68))

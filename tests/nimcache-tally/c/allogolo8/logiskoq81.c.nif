@@ -1,0 +1,16 @@
+(.nif27)
+(.indexat 1090             )
+(stmts@,1,../reference/values/logical_xor_values.nim
+ (const@P,2 :strlit.0.I2298810647334693728. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 556)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "narry-reference 1\0Anumpy 2.5.5\0Afunction logical_xor\0Acase bool/all\0Atol 0\0Ain x1 bool 4 \3A 0 0 1 1\0Ain x2 bool 4 \3A 0 1 0 1\0Aout bool 4 \3A 0 1 1 0\0Acase number/bool/array-True\0Atol 0\0Ain x1 bool 2,3 \3A 0 0 1 0 1 0\0Aarg x2 bool 1\0Aout bool 2,3 \3A 1 1 0 1 0 1\0Acase number/bool/True-array\0Atol 0\0Aarg x1 bool 1\0Ain x2 bool 2,3 \3A 0 0 1 0 1 0\0Aout bool 2,3 \3A 1 1 0 1 0 1\0Acase number/bool/array-False\0Atol 0\0Ain x1 bool 2,3 \3A 0 0 1 0 1 0\0Aarg x2 bool 0\0Aout bool 2,3 \3A 0 0 1 0 1 0\0Acase number/bool/False-array\0Atol 0\0Aarg x1 bool 0\0Ain x2 bool 2,3 \3A 0 0 1 0 1 0\0Aout bool 2,3 \3A 0 0 1 0 1 0\0A")))
+ (const@L,2 :logicalXorCases.0.~F .~F string.0.sysvq0asl
+  (oconstr@4 string.0.sysvq0asl
+   (kv bytes.0 8227365626727984894u)
+   (kv more.0
+    (addr strlit.0.I2298810647334693728.)))))(.index@,1,../reference/values/logical_xor_values.nim
+ (h strlit.0.I2298810647334693728. 90)
+ (h logicalXorCases.0. 814))

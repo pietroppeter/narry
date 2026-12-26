@@ -1,0 +1,32 @@
+(.nif27)
+(.indexat 421              )
+(stmts
+ (arch x64)
+ (type :Complex.0.Ilfacl51.bes7hmm4v1
+  (object
+   (fld :re.0
+    (f 64))
+   (fld :im.0
+    (f 64))))
+ (type :Complex64.0.
+  (object
+   (fld :re.0
+    (f 64))
+   (fld :im.0
+    (f 64))))
+ (type :Complex.0.Idjif5b1.
+  (object
+   (fld :re.0
+    (f 32))
+   (fld :im.0
+    (f 32))))
+ (type :Complex32.0.
+  (object
+   (fld :re.0
+    (f 32))
+   (fld :im.0
+    (f 32)))))(.index
+ (x Complex.0.Ilfacl51.bes7hmm4v1 56)
+ (x Complex64.0. 102)
+ (x Complex.0.Idjif5b1. 85)
+ (x Complex32.0. 92))

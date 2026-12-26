@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I1740549636878050161" strlit.0.I1740549636878050161.sligzcrhx1))
+ (live
+  (mod "sligzcrhx1" sliceCases.0.sligzcrhx1 strlit.0.I1740549636878050161.sligzcrhx1)))

@@ -1,0 +1,797 @@
+(.nif27)
+(.indexat 20092            )
+(stmts@,1,../src/narry/plain.nim
+ (proc@,G :plain.1.@5
+  (params@B
+   (param@1 :op.1 . BinaryOp.0.opsouyxpu@4)
+   (param@F :a.1 .
+    (f@6 64))
+   (param@I :b.1 .
+    (f@3 64)))
+  (f@V 64)
+  (pragmas@o
+   (inline)
+   (smry~o
+    (param 0 0 reads)
+    (param 1 1 reads)
+    (param 2 2 reads)result 2))
+  (stmts@2,1
+   (var :result.0 .
+    (f@U,~1 64).@U,~1)
+   (case@,9 op.1@5
+    (of@,1
+     (ranges 0@4,H,../src/narry/ops.nim)
+     (stmts@9
+      (scope
+       (asgn@7 result.0
+        (add@4
+         (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)a.1~2 b.1@2)))))
+    (of@,2
+     (ranges 1@A,H,../src/narry/ops.nim)
+     (stmts@E
+      (scope
+       (asgn@7 result.0
+        (sub@4
+         (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)a.1~2 b.1@2)))))
+    (of@,3
+     (ranges 2@L,H,../src/narry/ops.nim)
+     (stmts@E
+      (scope
+       (asgn@7 result.0
+        (mul@4
+         (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)a.1~2 b.1@2)))))
+    (of@,4
+     (ranges 3@W,H,../src/narry/ops.nim)
+     (stmts@C
+      (scope
+       (asgn@7 result.0
+        (div@4
+         (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)a.1~2 b.1@2)))))
+    (of@,5
+     (ranges 12@g,I,../src/narry/ops.nim)
+     (stmts@D
+      (scope
+       (stmts@9)
+       (var@8 :`x.0 .
+        (f@9,~F 64).@9,~F)
+       (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+        (lt b.1@U,W,../src/narry/plain.nim a.1@Q,W,../src/narry/plain.nim)
+        (stmts
+         (jmp ´ct.1)).)
+       (lab@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim :´cz.4)
+       (ite@9,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+        (eq a.1@Z,W,../src/narry/plain.nim a.1@e,W,../src/narry/plain.nim)
+        (stmts
+         (jmp ´cl.3)).)
+       (lab@8 :´ct.1)
+       (scope@B
+        (asgn@H `x.0 a.1))
+       (jmp@8 ´ce.2)
+       (lab@8 :´cl.3)
+       (scope@8
+        (stmts@M
+         (asgn@6 `x.0 b.1)))
+       (lab@8 :´ce.2)
+       (asgn@7 result.0 `x.0@1))))
+    (else@,6
+     (stmts@6
+      (scope
+       (stmts@9)
+       (var@8 :`x.1 .
+        (f@G,~G 64).@G,~G)
+       (ite@D
+        (lt a.1~2 b.1@2)
+        (stmts
+         (jmp ´ct.5)).)
+       (lab@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim :´cz.8)
+       (ite@9,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+        (eq a.1@S,X,../src/narry/plain.nim a.1@X,X,../src/narry/plain.nim)
+        (stmts
+         (jmp ´cl.7)).)
+       (lab@8 :´ct.5)
+       (scope@B
+        (asgn@H `x.1 a.1))
+       (jmp@8 ´ce.6)
+       (lab@8 :´cl.7)
+       (scope@8
+        (stmts@M
+         (asgn@6 `x.1 b.1)))
+       (lab@8 :´ce.6)
+       (asgn@7 result.0 `x.1@1)))))
+   (ret@E,F result.0)))
+ (proc@,Y :plain.2.@5
+  (params@B
+   (param@1 :op.2 . BinaryOp.0.opsouyxpu@4)
+   (param@F :a.2 .
+    (f@6 32))
+   (param@I :b.2 .
+    (f@3 32)))
+  (f@V 32)
+  (pragmas@o
+   (inline)
+   (smry~o callsUnknown
+    (param 0 0 reads)
+    (param 1 1 reads)
+    (param 2 2 reads)result 2))
+  (stmts@2,2
+   (var :result.1 .
+    (f@U,~2 32).@U,~2)
+   (case op.2@5
+    (of@,1
+     (ranges 0@4,H,../src/narry/ops.nim)
+     (stmts@9
+      (scope
+       (asgn@7 result.1
+        (call@2 single.1.sincritmb
+         (add@G
+          (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (conv~4
+           (f 64)a.2@1)
+          (conv@7
+           (f 64)b.2@1)))))))
+    (of@,2
+     (ranges 1@A,H,../src/narry/ops.nim)
+     (stmts@E
+      (scope
+       (asgn@7 result.1
+        (call@2 single.1.sincritmb
+         (sub@G
+          (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (conv~4
+           (f 64)a.2@1)
+          (conv@7
+           (f 64)b.2@1)))))))
+    (of@,3
+     (ranges 2@L,H,../src/narry/ops.nim)
+     (stmts@E
+      (scope
+       (asgn@7 result.1
+        (call@2 single.1.sincritmb
+         (mul@G
+          (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (conv~4
+           (f 64)a.2@1)
+          (conv@7
+           (f 64)b.2@1)))))))
+    (of@,4
+     (ranges 3@W,H,../src/narry/ops.nim)
+     (stmts@C
+      (scope
+       (asgn@7 result.1
+        (call@2 single.1.sincritmb
+         (div@G
+          (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (conv~4
+           (f 64)a.2@1)
+          (conv@7
+           (f 64)b.2@1)))))))
+    (of@,5
+     (ranges 12@g,I,../src/narry/ops.nim)
+     (stmts@D
+      (scope
+       (stmts@9)
+       (var@8 :`x.2 .
+        (f@9,~7 32).@9,~7)
+       (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+        (lt b.2@U,g,../src/narry/plain.nim a.2@Q,g,../src/narry/plain.nim)
+        (stmts
+         (jmp ´ct.1)).)
+       (lab@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim :´cz.4)
+       (ite@9,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+        (eq a.2@Z,g,../src/narry/plain.nim a.2@e,g,../src/narry/plain.nim)
+        (stmts
+         (jmp ´cl.3)).)
+       (lab@8 :´ct.1)
+       (scope@B
+        (asgn@H `x.2 a.2))
+       (jmp@8 ´ce.2)
+       (lab@8 :´cl.3)
+       (scope@8
+        (stmts@M
+         (asgn@6 `x.2 b.2)))
+       (lab@8 :´ce.2)
+       (asgn@7 result.1 `x.2@1))))
+    (else@,6
+     (stmts@6
+      (scope
+       (stmts@9)
+       (var@8 :`x.3 .
+        (f@G,~8 32).@G,~8)
+       (ite@D
+        (lt a.2~2 b.2@2)
+        (stmts
+         (jmp ´ct.5)).)
+       (lab@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim :´cz.8)
+       (ite@9,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+        (eq a.2@S,h,../src/narry/plain.nim a.2@X,h,../src/narry/plain.nim)
+        (stmts
+         (jmp ´cl.7)).)
+       (lab@8 :´ct.5)
+       (scope@B
+        (asgn@H `x.3 a.2))
+       (jmp@8 ´ce.6)
+       (lab@8 :´cl.7)
+       (scope@8
+        (stmts@M
+         (asgn@6 `x.3 b.2)))
+       (lab@8 :´ce.6)
+       (asgn@7 result.1 `x.3@1)))))
+   (ret@E,6 result.1)))
+ (proc@,i :plain.3.@5
+  (params@B
+   (param@1 :op.3 . BinaryOp.0.opsouyxpu@4)
+   (param@F :a.3 .
+    (i@6 8))
+   (param@I :b.3 .
+    (i@3 8)))
+  (i@S 8)
+  (pragmas@i
+   (inline)
+   (smry~i callsUnknown
+    (param 0 0 reads)
+    (param 1 1 reads writes escapes)
+    (param 2 2 reads writes escapes)result 2))
+  (stmts@v
+   (var@C :result.2 .
+    (i~b 8).~b)
+   (stmts~t,~Z
+    (case op.3@16,Z
+     (of@,1
+      (ranges 0@4,H,../src/narry/ops.nim)
+      (stmts@9
+       (scope
+        (asgn@7 result.2
+         (call@2 plus.0.wraio4z7v1 a.3@s,Y b.3@v,Y)))))
+     (of@,2
+      (ranges 1@A,H,../src/narry/ops.nim)
+      (stmts@E
+       (scope
+        (asgn@7 result.2
+         (call@2 minus.0.wraio4z7v1 a.3@n,X b.3@q,X)))))
+     (of@,3
+      (ranges 2@L,H,../src/narry/ops.nim)
+      (stmts@E
+       (scope
+        (asgn@7 result.2
+         (call@2 times.0.wraio4z7v1 a.3@n,W b.3@q,W)))))
+     (of@,4
+      (ranges 12@g,I,../src/narry/ops.nim)
+      (stmts@D
+       (scope
+        (stmts@9)
+        (var@8 :`x.4 .
+         (i@9,V 8).@9,V)
+        (ite@8
+         (le@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim b.3@1F,j,../src/narry/plain.nim a.3@1C,j,../src/narry/plain.nim)
+         (stmts@3
+          (scope
+           (asgn@8 `x.4 a.3@e,V)))
+         (stmts
+          (scope
+           (stmts@D
+            (asgn@6 `x.4 b.3@Z,V)))))
+        (asgn@7 result.2 `x.4@1))))
+     (else@,5
+      (stmts@6
+       (scope
+        (stmts@9)
+        (var@8 :`x.5 .
+         (i@G,U 8).@G,U)
+        (ite@8
+         (le@5 a.3@r,U b.3@u,U)
+         (stmts@3
+          (scope
+           (asgn@8 `x.5 a.3@l,U)))
+         (stmts
+          (scope
+           (stmts@D
+            (asgn@6 `x.5 b.3@g,U)))))
+        (asgn@7 result.2 `x.5@1))))))
+   (ret~f,~U result.2)))
+ (proc@,j :plain.4.@5
+  (params@B
+   (param@1 :op.4 . BinaryOp.0.opsouyxpu@4)
+   (param@F :a.4 .
+    (i@6 16))
+   (param@I :b.4 .
+    (i@3 16)))
+  (i@T 16)
+  (pragmas@k
+   (inline)
+   (smry~k callsUnknown
+    (param 0 0 reads)
+    (param 1 1 reads writes escapes)
+    (param 2 2 reads writes escapes)result 2))
+  (stmts@x
+   (var@C :result.3 .
+    (i~d 16).~d)
+   (stmts~v,~a
+    (case op.4@18,a
+     (of@,1
+      (ranges 0@4,H,../src/narry/ops.nim)
+      (stmts@9
+       (scope
+        (asgn@7 result.3
+         (call@2 plus.1.wraio4z7v1 a.4@u,Z b.4@x,Z)))))
+     (of@,2
+      (ranges 1@A,H,../src/narry/ops.nim)
+      (stmts@E
+       (scope
+        (asgn@7 result.3
+         (call@2 minus.1.wraio4z7v1 a.4@p,Y b.4@s,Y)))))
+     (of@,3
+      (ranges 2@L,H,../src/narry/ops.nim)
+      (stmts@E
+       (scope
+        (asgn@7 result.3
+         (call@2 times.1.wraio4z7v1 a.4@p,X b.4@s,X)))))
+     (of@,4
+      (ranges 12@g,I,../src/narry/ops.nim)
+      (stmts@D
+       (scope
+        (stmts@9)
+        (var@8 :`x.6 .
+         (i@9,W 16).@9,W)
+        (ite@8
+         (le@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim b.4@1H,k,../src/narry/plain.nim a.4@1E,k,../src/narry/plain.nim)
+         (stmts@3
+          (scope
+           (asgn@8 `x.6 a.4@g,W)))
+         (stmts
+          (scope
+           (stmts@D
+            (asgn@6 `x.6 b.4@b,W)))))
+        (asgn@7 result.3 `x.6@1))))
+     (else@,5
+      (stmts@6
+       (scope
+        (stmts@9)
+        (var@8 :`x.7 .
+         (i@G,V 16).@G,V)
+        (ite@8
+         (le@5 a.4@t,V b.4@w,V)
+         (stmts@3
+          (scope
+           (asgn@8 `x.7 a.4@n,V)))
+         (stmts
+          (scope
+           (stmts@D
+            (asgn@6 `x.7 b.4@i,V)))))
+        (asgn@7 result.3 `x.7@1))))))
+   (ret~h,~V result.3)))
+ (proc@,k :plain.5.@5
+  (params@B
+   (param@1 :op.5 . BinaryOp.0.opsouyxpu@4)
+   (param@F :a.5 .
+    (i@6 32))
+   (param@I :b.5 .
+    (i@3 32)))
+  (i@T 32)
+  (pragmas@k
+   (inline)
+   (smry~k callsUnknown
+    (param 0 0 reads)
+    (param 1 1 reads writes escapes)
+    (param 2 2 reads writes escapes)result 2))
+  (stmts@x
+   (var@C :result.4 .
+    (i~d 32).~d)
+   (stmts~v,~b
+    (case op.5@18,b
+     (of@,1
+      (ranges 0@4,H,../src/narry/ops.nim)
+      (stmts@9
+       (scope
+        (asgn@7 result.4
+         (call@2 plus.2.wraio4z7v1 a.5@u,a b.5@x,a)))))
+     (of@,2
+      (ranges 1@A,H,../src/narry/ops.nim)
+      (stmts@E
+       (scope
+        (asgn@7 result.4
+         (call@2 minus.2.wraio4z7v1 a.5@p,Z b.5@s,Z)))))
+     (of@,3
+      (ranges 2@L,H,../src/narry/ops.nim)
+      (stmts@E
+       (scope
+        (asgn@7 result.4
+         (call@2 times.2.wraio4z7v1 a.5@p,Y b.5@s,Y)))))
+     (of@,4
+      (ranges 12@g,I,../src/narry/ops.nim)
+      (stmts@D
+       (scope
+        (stmts@9)
+        (var@8 :`x.8 .
+         (i@9,X 32).@9,X)
+        (ite@8
+         (le@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim b.5@1H,l,../src/narry/plain.nim a.5@1E,l,../src/narry/plain.nim)
+         (stmts@3
+          (scope
+           (asgn@8 `x.8 a.5@g,X)))
+         (stmts
+          (scope
+           (stmts@D
+            (asgn@6 `x.8 b.5@b,X)))))
+        (asgn@7 result.4 `x.8@1))))
+     (else@,5
+      (stmts@6
+       (scope
+        (stmts@9)
+        (var@8 :`x.9 .
+         (i@G,W 32).@G,W)
+        (ite@8
+         (le@5 a.5@t,W b.5@w,W)
+         (stmts@3
+          (scope
+           (asgn@8 `x.9 a.5@n,W)))
+         (stmts
+          (scope
+           (stmts@D
+            (asgn@6 `x.9 b.5@i,W)))))
+        (asgn@7 result.4 `x.9@1))))))
+   (ret~h,~W result.4)))
+ (proc@,l :plain.6.@5
+  (params@B
+   (param@1 :op.6 . BinaryOp.0.opsouyxpu@4)
+   (param@F :a.6 .
+    (i@6 64))
+   (param@I :b.6 .
+    (i@3 64)))
+  (i@T 64)
+  (pragmas@k
+   (inline)
+   (smry~k callsUnknown
+    (param 0 0 reads)
+    (param 1 1 reads writes escapes)
+    (param 2 2 reads writes escapes)result 2))
+  (stmts@x
+   (var@C :result.5 .
+    (i~d 64).~d)
+   (stmts~v,~c
+    (case op.6@18,c
+     (of@,1
+      (ranges 0@4,H,../src/narry/ops.nim)
+      (stmts@9
+       (scope
+        (asgn@7 result.5
+         (call@2 plus.3.wraio4z7v1 a.6@u,b b.6@x,b)))))
+     (of@,2
+      (ranges 1@A,H,../src/narry/ops.nim)
+      (stmts@E
+       (scope
+        (asgn@7 result.5
+         (call@2 minus.3.wraio4z7v1 a.6@p,a b.6@s,a)))))
+     (of@,3
+      (ranges 2@L,H,../src/narry/ops.nim)
+      (stmts@E
+       (scope
+        (asgn@7 result.5
+         (call@2 times.3.wraio4z7v1 a.6@p,Z b.6@s,Z)))))
+     (of@,4
+      (ranges 12@g,I,../src/narry/ops.nim)
+      (stmts@D
+       (scope
+        (stmts@9)
+        (var@8 :`x.10 .
+         (i@9,Y 64).@9,Y)
+        (ite@8
+         (le@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim b.6@1H,m,../src/narry/plain.nim a.6@1E,m,../src/narry/plain.nim)
+         (stmts@3
+          (scope
+           (asgn@8 `x.10 a.6@g,Y)))
+         (stmts
+          (scope
+           (stmts@D
+            (asgn@6 `x.10 b.6@b,Y)))))
+        (asgn@7 result.5 `x.10@1))))
+     (else@,5
+      (stmts@6
+       (scope
+        (stmts@9)
+        (var@8 :`x.11 .
+         (i@G,X 64).@G,X)
+        (ite@8
+         (le@5 a.6@t,X b.6@w,X)
+         (stmts@3
+          (scope
+           (asgn@8 `x.11 a.6@n,X)))
+         (stmts
+          (scope
+           (stmts@D
+            (asgn@6 `x.11 b.6@i,X)))))
+        (asgn@7 result.5 `x.11@1))))))
+   (ret~h,~X result.5)))
+ (proc@,m :plain.7.@5
+  (params@B
+   (param@1 :op.7 . BinaryOp.0.opsouyxpu@4)
+   (param@F :a.7 .
+    (u@6 8))
+   (param@I :b.7 .
+    (u@3 8)))
+  (u@T 8)
+  (pragmas@k
+   (inline)
+   (smry~k callsUnknown
+    (param 0 0 reads)
+    (param 1 1 reads writes escapes)
+    (param 2 2 reads writes escapes)result 2))
+  (stmts@x
+   (var@C :result.6 .
+    (u~d 8).~d)
+   (stmts~v,~d
+    (case op.7@18,d
+     (of@,1
+      (ranges 0@4,H,../src/narry/ops.nim)
+      (stmts@9
+       (scope
+        (asgn@7 result.6
+         (call@2 plus.4.wraio4z7v1 a.7@u,c b.7@x,c)))))
+     (of@,2
+      (ranges 1@A,H,../src/narry/ops.nim)
+      (stmts@E
+       (scope
+        (asgn@7 result.6
+         (call@2 minus.4.wraio4z7v1 a.7@p,b b.7@s,b)))))
+     (of@,3
+      (ranges 2@L,H,../src/narry/ops.nim)
+      (stmts@E
+       (scope
+        (asgn@7 result.6
+         (call@2 times.4.wraio4z7v1 a.7@p,a b.7@s,a)))))
+     (of@,4
+      (ranges 12@g,I,../src/narry/ops.nim)
+      (stmts@D
+       (scope
+        (stmts@9)
+        (var@8 :`x.12 .
+         (u@9,Z 8).@9,Z)
+        (ite@8
+         (le@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim b.7@1H,n,../src/narry/plain.nim a.7@1E,n,../src/narry/plain.nim)
+         (stmts@3
+          (scope
+           (asgn@8 `x.12 a.7@g,Z)))
+         (stmts
+          (scope
+           (stmts@D
+            (asgn@6 `x.12 b.7@b,Z)))))
+        (asgn@7 result.6 `x.12@1))))
+     (else@,5
+      (stmts@6
+       (scope
+        (stmts@9)
+        (var@8 :`x.13 .
+         (u@G,Y 8).@G,Y)
+        (ite@8
+         (le@5 a.7@t,Y b.7@w,Y)
+         (stmts@3
+          (scope
+           (asgn@8 `x.13 a.7@n,Y)))
+         (stmts
+          (scope
+           (stmts@D
+            (asgn@6 `x.13 b.7@i,Y)))))
+        (asgn@7 result.6 `x.13@1))))))
+   (ret~h,~Y result.6)))
+ (proc@,n :plain.8.@5
+  (params@B
+   (param@1 :op.8 . BinaryOp.0.opsouyxpu@4)
+   (param@F :a.8 .
+    (u@6 16))
+   (param@I :b.8 .
+    (u@3 16)))
+  (u@U 16)
+  (pragmas@m
+   (inline)
+   (smry~m callsUnknown
+    (param 0 0 reads)
+    (param 1 1 reads writes escapes)
+    (param 2 2 reads writes escapes)result 2))
+  (stmts@z
+   (var@C :result.7 .
+    (u~f 16).~f)
+   (stmts~x,~e
+    (case op.8@1A,e
+     (of@,1
+      (ranges 0@4,H,../src/narry/ops.nim)
+      (stmts@9
+       (scope
+        (asgn@7 result.7
+         (call@2 plus.5.wraio4z7v1 a.8@w,d b.8@z,d)))))
+     (of@,2
+      (ranges 1@A,H,../src/narry/ops.nim)
+      (stmts@E
+       (scope
+        (asgn@7 result.7
+         (call@2 minus.5.wraio4z7v1 a.8@r,c b.8@u,c)))))
+     (of@,3
+      (ranges 2@L,H,../src/narry/ops.nim)
+      (stmts@E
+       (scope
+        (asgn@7 result.7
+         (call@2 times.5.wraio4z7v1 a.8@r,b b.8@u,b)))))
+     (of@,4
+      (ranges 12@g,I,../src/narry/ops.nim)
+      (stmts@D
+       (scope
+        (stmts@9)
+        (var@8 :`x.14 .
+         (u@9,a 16).@9,a)
+        (ite@8
+         (le@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim b.8@1J,o,../src/narry/plain.nim a.8@1G,o,../src/narry/plain.nim)
+         (stmts@3
+          (scope
+           (asgn@8 `x.14 a.8@i,a)))
+         (stmts
+          (scope
+           (stmts@D
+            (asgn@6 `x.14 b.8@d,a)))))
+        (asgn@7 result.7 `x.14@1))))
+     (else@,5
+      (stmts@6
+       (scope
+        (stmts@9)
+        (var@8 :`x.15 .
+         (u@G,Z 16).@G,Z)
+        (ite@8
+         (le@5 a.8@v,Z b.8@y,Z)
+         (stmts@3
+          (scope
+           (asgn@8 `x.15 a.8@p,Z)))
+         (stmts
+          (scope
+           (stmts@D
+            (asgn@6 `x.15 b.8@k,Z)))))
+        (asgn@7 result.7 `x.15@1))))))
+   (ret~j,~Z result.7)))
+ (proc@,o :plain.9.@5
+  (params@B
+   (param@1 :op.9 . BinaryOp.0.opsouyxpu@4)
+   (param@F :a.9 .
+    (u@6 32))
+   (param@I :b.9 .
+    (u@3 32)))
+  (u@U 32)
+  (pragmas@m
+   (inline)
+   (smry~m callsUnknown
+    (param 0 0 reads)
+    (param 1 1 reads writes escapes)
+    (param 2 2 reads writes escapes)result 2))
+  (stmts@z
+   (var@C :result.8 .
+    (u~f 32).~f)
+   (stmts~x,~f
+    (case op.9@1A,f
+     (of@,1
+      (ranges 0@4,H,../src/narry/ops.nim)
+      (stmts@9
+       (scope
+        (asgn@7 result.8
+         (call@2 plus.6.wraio4z7v1 a.9@w,e b.9@z,e)))))
+     (of@,2
+      (ranges 1@A,H,../src/narry/ops.nim)
+      (stmts@E
+       (scope
+        (asgn@7 result.8
+         (call@2 minus.6.wraio4z7v1 a.9@r,d b.9@u,d)))))
+     (of@,3
+      (ranges 2@L,H,../src/narry/ops.nim)
+      (stmts@E
+       (scope
+        (asgn@7 result.8
+         (call@2 times.6.wraio4z7v1 a.9@r,c b.9@u,c)))))
+     (of@,4
+      (ranges 12@g,I,../src/narry/ops.nim)
+      (stmts@D
+       (scope
+        (stmts@9)
+        (var@8 :`x.16 .
+         (u@9,b 32).@9,b)
+        (ite@8
+         (le@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim b.9@1J,p,../src/narry/plain.nim a.9@1G,p,../src/narry/plain.nim)
+         (stmts@3
+          (scope
+           (asgn@8 `x.16 a.9@i,b)))
+         (stmts
+          (scope
+           (stmts@D
+            (asgn@6 `x.16 b.9@d,b)))))
+        (asgn@7 result.8 `x.16@1))))
+     (else@,5
+      (stmts@6
+       (scope
+        (stmts@9)
+        (var@8 :`x.17 .
+         (u@G,a 32).@G,a)
+        (ite@8
+         (le@5 a.9@v,a b.9@y,a)
+         (stmts@3
+          (scope
+           (asgn@8 `x.17 a.9@p,a)))
+         (stmts
+          (scope
+           (stmts@D
+            (asgn@6 `x.17 b.9@k,a)))))
+        (asgn@7 result.8 `x.17@1))))))
+   (ret~j,~a result.8)))
+ (proc@,p :plain.10.@5
+  (params@B
+   (param@1 :op.10 . BinaryOp.0.opsouyxpu@4)
+   (param@F :a.10 .
+    (u@6 64))
+   (param@I :b.10 .
+    (u@3 64)))
+  (u@U 64)
+  (pragmas@m
+   (inline)
+   (smry~m callsUnknown
+    (param 0 0 reads)
+    (param 1 1 reads writes escapes)
+    (param 2 2 reads writes escapes)result 2))
+  (stmts@z
+   (var@C :result.9 .
+    (u~f 64).~f)
+   (stmts~x,~g
+    (case op.10@1A,g
+     (of@,1
+      (ranges 0@4,H,../src/narry/ops.nim)
+      (stmts@9
+       (scope
+        (asgn@7 result.9
+         (call@2 plus.7.wraio4z7v1 a.10@w,f b.10@z,f)))))
+     (of@,2
+      (ranges 1@A,H,../src/narry/ops.nim)
+      (stmts@E
+       (scope
+        (asgn@7 result.9
+         (call@2 minus.7.wraio4z7v1 a.10@r,e b.10@u,e)))))
+     (of@,3
+      (ranges 2@L,H,../src/narry/ops.nim)
+      (stmts@E
+       (scope
+        (asgn@7 result.9
+         (call@2 times.7.wraio4z7v1 a.10@r,d b.10@u,d)))))
+     (of@,4
+      (ranges 12@g,I,../src/narry/ops.nim)
+      (stmts@D
+       (scope
+        (stmts@9)
+        (var@8 :`x.18 .
+         (u@9,c 64).@9,c)
+        (ite@8
+         (le@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim b.10@1J,q,../src/narry/plain.nim a.10@1G,q,../src/narry/plain.nim)
+         (stmts@3
+          (scope
+           (asgn@8 `x.18 a.10@i,c)))
+         (stmts
+          (scope
+           (stmts@D
+            (asgn@6 `x.18 b.10@d,c)))))
+        (asgn@7 result.9 `x.18@1))))
+     (else@,5
+      (stmts@6
+       (scope
+        (stmts@9)
+        (var@8 :`x.19 .
+         (u@G,b 64).@G,b)
+        (ite@8
+         (le@5 a.10@v,b b.10@y,b)
+         (stmts@3
+          (scope
+           (asgn@8 `x.19 a.10@p,b)))
+         (stmts
+          (scope
+           (stmts@D
+            (asgn@6 `x.19 b.10@k,b)))))
+        (asgn@7 result.9 `x.19@1))))))
+   (ret~j,~b result.9))))(.index@,1,../src/narry/plain.nim
+ (x plain.1. 70)
+ (x plain.2. 2688)
+ (x plain.3. 3142)
+ (x plain.4. 1762)
+ (x plain.5. 1768)
+ (x plain.6. 1768)
+ (x plain.7. 1776)
+ (x plain.8. 1770)
+ (x plain.9. 1776)
+ (x plain.10. 1776))

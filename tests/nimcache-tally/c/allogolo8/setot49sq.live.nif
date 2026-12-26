@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I66363154850711837" strlit.0.I66363154850711837.setot49sq))
+ (live
+  (mod "setot49sq" setBlockAtCases.0.setot49sq strlit.0.I66363154850711837.setot49sq)))

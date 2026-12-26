@@ -1,0 +1,492 @@
+#define NIM_INTBITS 64
+/* GENERATED CODE. DO NOT EDIT. */
+
+#ifdef __cplusplus
+#  if __cplusplus >= 201103L
+#    /* nullptr is more type safe (less implicit conversions than 0) */
+#    define NIM_NIL nullptr
+#  else
+#    // both `((void*)0)` and `NULL` would cause codegen to emit
+#    // error: assigning to 'Foo *' from incompatible type 'void *'
+#    // but codegen could be fixed if need. See also potential caveat regarding
+#    // NULL.
+#    // However, `0` causes other issues, see #13798
+#    define NIM_NIL 0
+#  endif
+#else
+#  include <stdbool.h>
+#  define NIM_NIL NULL
+#endif
+
+#ifdef __cplusplus
+#define NB8 bool
+#elif (defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901)
+// see #13798: to avoid conflicts for code emitting `#include <stdbool.h>`
+#define NB8 _Bool
+#else
+typedef unsigned char NB8; // best effort
+#endif
+
+/* Assembler-name prefix for `__asm__` symbol labels: Mach-O prepends an
+   underscore to C identifiers, ELF/PE(x64) do not. Used via string-literal
+   concatenation: __asm__(NIM_ASM_PREFIX "write"). */
+#ifdef __APPLE__
+#define NIM_ASM_PREFIX "_"
+#else
+#define NIM_ASM_PREFIX ""
+#endif
+
+/* The spin-wait hint behind `std/atomics`'s `cpuRelax` (the `CpuRelax`
+   intrinsic row). A macro rather than a builtin named on the Nimony side,
+   because WHICH instruction it is depends on the target the C compiler is
+   configured for, which Nimony does not know: `__builtin_ia32_pause` does not
+   exist off x86 and there is no ARM builtin portable across GCC and clang to
+   name instead. Every arm is a hint and nothing more, so a target with no
+   spelling for it gets an empty statement — the loop still spins correctly,
+   it just does not tell the core it is waiting. */
+#if defined(__GNUC__) || defined(__clang__)
+#  if defined(__i386__) || defined(__x86_64__)
+#    define NIM_CPU_RELAX() __builtin_ia32_pause()
+#  elif defined(__aarch64__) || defined(__arm__)
+#    define NIM_CPU_RELAX() __asm__ __volatile__("yield" ::: "memory")
+#  else
+#    define NIM_CPU_RELAX() ((void)0)
+#  endif
+#elif defined(_MSC_VER) && (defined(_M_IX86) || defined(_M_X64))
+#  include <intrin.h>
+#  define NIM_CPU_RELAX() _mm_pause()
+#else
+#  define NIM_CPU_RELAX() ((void)0)
+#endif
+
+typedef unsigned char NC8;
+
+typedef float NF32;
+typedef double NF64;
+#if defined(__BORLANDC__) || defined(_MSC_VER)
+typedef signed char NI8;
+typedef signed short int NI16;
+typedef signed int NI32;
+typedef __int64 NI64;
+/* XXX: Float128? */
+typedef unsigned char NU8;
+typedef unsigned short int NU16;
+typedef unsigned int NU32;
+typedef unsigned __int64 NU64;
+#elif defined(HAVE_STDINT_H)
+#ifndef USE_NIM_NAMESPACE
+#  include <stdint.h>
+#endif
+typedef int8_t NI8;
+typedef int16_t NI16;
+typedef int32_t NI32;
+typedef int64_t NI64;
+typedef uint8_t NU8;
+typedef uint16_t NU16;
+typedef uint32_t NU32;
+typedef uint64_t NU64;
+#elif defined(HAVE_CSTDINT)
+#ifndef USE_NIM_NAMESPACE
+#  include <cstdint>
+#endif
+typedef std::int8_t NI8;
+typedef std::int16_t NI16;
+typedef std::int32_t NI32;
+typedef std::int64_t NI64;
+typedef std::uint8_t NU8;
+typedef std::uint16_t NU16;
+typedef std::uint32_t NU32;
+typedef std::uint64_t NU64;
+#else
+/* Unknown compiler/version, do our best */
+#ifdef __INT8_TYPE__
+typedef __INT8_TYPE__ NI8;
+#else
+typedef signed char NI8;
+#endif
+#ifdef __INT16_TYPE__
+typedef __INT16_TYPE__ NI16;
+#else
+typedef signed short int NI16;
+#endif
+#ifdef __INT32_TYPE__
+typedef __INT32_TYPE__ NI32;
+#else
+typedef signed int NI32;
+#endif
+#ifdef __INT64_TYPE__
+typedef __INT64_TYPE__ NI64;
+#else
+typedef long long int NI64;
+#endif
+/* XXX: Float128? */
+#ifdef __UINT8_TYPE__
+typedef __UINT8_TYPE__ NU8;
+#else
+typedef unsigned char NU8;
+#endif
+#ifdef __UINT16_TYPE__
+typedef __UINT16_TYPE__ NU16;
+#else
+typedef unsigned short int NU16;
+#endif
+#ifdef __UINT32_TYPE__
+typedef __UINT32_TYPE__ NU32;
+#else
+typedef unsigned int NU32;
+#endif
+#ifdef __UINT64_TYPE__
+typedef __UINT64_TYPE__ NU64;
+#else
+typedef unsigned long long int NU64;
+#endif
+#endif
+
+#ifdef NIM_INTBITS
+#  if NIM_INTBITS == 64
+typedef NI64 NI;
+typedef NU64 NU;
+#  elif NIM_INTBITS == 32
+typedef NI32 NI;
+typedef NU32 NU;
+#  elif NIM_INTBITS == 16
+typedef NI16 NI;
+typedef NU16 NU;
+#  elif NIM_INTBITS == 8
+typedef NI8 NI;
+typedef NU8 NU;
+#  else
+#    error "invalid bit width for int"
+#  endif
+#endif
+
+#define NIM_TRUE true
+#define NIM_FALSE false
+
+#define _GNU_SOURCE
+
+// Include math.h to use `NAN` that should be defined in C compilers supports C99.
+#include <math.h>
+
+// Define NAN in case math.h doesn't define it.
+// NAN definition copied from math.h included in the Windows SDK version 10.0.14393.0
+#ifndef NAN
+#  ifndef _HUGE_ENUF
+#    define _HUGE_ENUF  1e+300  // _HUGE_ENUF*_HUGE_ENUF must overflow
+#  endif
+#  define NAN_INFINITY ((float)(_HUGE_ENUF * _HUGE_ENUF))
+#  define NAN ((float)(NAN_INFINITY * 0.0F))
+#endif
+
+#ifndef INF
+#  ifdef INFINITY
+#    define INF INFINITY
+#  elif defined(HUGE_VAL)
+#    define INF  HUGE_VAL
+#  elif defined(_MSC_VER)
+#    include <float.h>
+#    define INF (DBL_MAX+DBL_MAX)
+#  else
+#    define INF (1.0 / 0.0)
+#  endif
+#endif
+
+#if defined(__GNUC__) || defined(_MSC_VER)
+#  define IL64(x) x##LL
+#else /* works only without LL */
+#  define IL64(x) ((NI64)x)
+#endif
+
+
+/* ------------ ignore typical warnings in Nim-generated files ------------- */
+#if defined(__GNUC__) || defined(__clang__)
+#  pragma GCC diagnostic ignored "-Wswitch-bool"
+#  pragma GCC diagnostic ignored "-Wformat"
+#  pragma GCC diagnostic ignored "-Wpointer-sign"
+#  if defined(__clang__)
+#    pragma GCC diagnostic ignored "-Wincompatible-pointer-types-discards-qualifiers"
+#  else
+#    pragma GCC diagnostic ignored "-Wdiscarded-qualifiers"
+#  endif
+#endif
+
+
+
+/* ------------------------------------------------------------------- */
+#ifdef  __cplusplus
+#  define NIM_EXTERNC extern "C"
+#else
+#  define NIM_EXTERNC
+#endif
+
+#if defined(WIN32) || defined(_WIN32) /* only Windows has this mess... */
+#  define N_LIB_PRIVATE
+#  define N_CDECL(rettype, name) rettype __cdecl name
+#  define N_STDCALL(rettype, name) rettype __stdcall name
+#  define N_SYSCALL(rettype, name) rettype __syscall name
+#  define N_FASTCALL(rettype, name) rettype __fastcall name
+#  define N_THISCALL(rettype, name) rettype __thiscall name
+#  define N_SAFECALL(rettype, name) rettype __stdcall name
+/* function pointers with calling convention: */
+#  define N_CDECL_PTR(rettype, name) rettype (__cdecl *name)
+#  define N_STDCALL_PTR(rettype, name) rettype (__stdcall *name)
+#  define N_SYSCALL_PTR(rettype, name) rettype (__syscall *name)
+#  define N_FASTCALL_PTR(rettype, name) rettype (__fastcall *name)
+#  define N_THISCALL_PTR(rettype, name) rettype (__thiscall *name)
+#  define N_SAFECALL_PTR(rettype, name) rettype (__stdcall *name)
+
+#  ifdef __EMSCRIPTEN__
+#    define N_LIB_EXPORT  NIM_EXTERNC __declspec(dllexport) __attribute__((used))
+#    define N_LIB_EXPORT_VAR  __declspec(dllexport) __attribute__((used))
+#  else
+#    define N_LIB_EXPORT  NIM_EXTERNC __declspec(dllexport)
+#    define N_LIB_EXPORT_VAR  __declspec(dllexport)
+#  endif
+#  define N_LIB_IMPORT  extern __declspec(dllimport)
+#else
+#  define N_LIB_PRIVATE __attribute__((visibility("hidden")))
+#  if defined(__GNUC__)
+#    define N_CDECL(rettype, name) rettype name
+#    define N_STDCALL(rettype, name) rettype name
+#    define N_SYSCALL(rettype, name) rettype name
+#    define N_FASTCALL(rettype, name) __attribute__((fastcall)) rettype name
+#    define N_SAFECALL(rettype, name) rettype name
+/*   function pointers with calling convention: */
+#    define N_CDECL_PTR(rettype, name) rettype (*name)
+#    define N_STDCALL_PTR(rettype, name) rettype (*name)
+#    define N_SYSCALL_PTR(rettype, name) rettype (*name)
+#    define N_FASTCALL_PTR(rettype, name) __attribute__((fastcall)) rettype (*name)
+#    define N_SAFECALL_PTR(rettype, name) rettype (*name)
+#  else
+#    define N_CDECL(rettype, name) rettype name
+#    define N_STDCALL(rettype, name) rettype name
+#    define N_SYSCALL(rettype, name) rettype name
+#    define N_FASTCALL(rettype, name) rettype name
+#    define N_SAFECALL(rettype, name) rettype name
+/*   function pointers with calling convention: */
+#    define N_CDECL_PTR(rettype, name) rettype (*name)
+#    define N_STDCALL_PTR(rettype, name) rettype (*name)
+#    define N_SYSCALL_PTR(rettype, name) rettype (*name)
+#    define N_FASTCALL_PTR(rettype, name) rettype (*name)
+#    define N_SAFECALL_PTR(rettype, name) rettype (*name)
+#  endif
+#  ifdef __EMSCRIPTEN__
+#    define N_LIB_EXPORT NIM_EXTERNC __attribute__((visibility("default"), used))
+#    define N_LIB_EXPORT_VAR  __attribute__((visibility("default"), used))
+#  else
+#    define N_LIB_EXPORT NIM_EXTERNC __attribute__((visibility("default")))
+#    define N_LIB_EXPORT_VAR  __attribute__((visibility("default")))
+#  endif
+#  define N_LIB_IMPORT  extern
+#endif
+
+#if defined(__BORLANDC__) || defined(_MSC_VER) || defined(WIN32) || defined(_WIN32)
+/* these compilers have a fastcall so use it: */
+#  define N_NIMCALL(rettype, name) rettype __fastcall name
+#  define N_NIMCALL_PTR(rettype, name) rettype (__fastcall *name)
+#else
+#  define N_NIMCALL(rettype, name) rettype name /* no modifier */
+#  define N_NIMCALL_PTR(rettype, name) rettype (*name)
+#endif
+
+#define N_NOCONV(rettype, name) rettype name
+/* specify no calling convention */
+#define N_NOCONV_PTR(rettype, name) rettype (*name)
+
+/* calling convention mess ----------------------------------------------- */
+#if defined(__GNUC__) || defined(__TINYC__)
+  /* these should support C99's inline */
+#  define N_INLINE(rettype, name) inline rettype name
+#elif defined(__BORLANDC__) || defined(_MSC_VER)
+/* Borland's compiler is really STRANGE here; note that the __fastcall
+   keyword cannot be before the return type, but __inline cannot be after
+   the return type, so we do not handle this mess in the code generator
+   but rather here. */
+#  define N_INLINE(rettype, name) __inline rettype name
+#else /* others are less picky: */
+#  define N_INLINE(rettype, name) rettype __inline name
+#endif
+
+#define N_INLINE_PTR(rettype, name) rettype (*name)
+
+#if defined(__GNUC__) || defined(__ICC__)
+#  define N_NOINLINE __attribute__((__noinline__))
+#elif defined(_MSC_VER)
+#  define N_NOINLINE __declspec(noinline)
+#else
+#  define N_NOINLINE
+#endif
+
+#define N_NOINLINE_PTR(rettype, name) rettype (*name)
+
+#if defined(_MSC_VER)
+#  define NIM_ALIGN(x)  __declspec(align(x))
+#  define NIM_ALIGNOF(x) __alignof(x)
+#else
+#  define NIM_ALIGN(x)  __attribute__((aligned(x)))
+#  define NIM_ALIGNOF(x) __alignof__(x)
+#endif
+
+#include <stddef.h>
+
+
+/*
+  NIM_THREADVAR declaration based on
+  https://stackoverflow.com/questions/18298280/how-to-declare-a-variable-as-thread-local-portably
+*/
+#if defined _WIN32
+#  if defined _MSC_VER || defined __BORLANDC__
+#    define NIM_THREADVAR __declspec(thread)
+#  else
+#    define NIM_THREADVAR __thread
+#  endif
+#elif defined _WIN32 && ( \
+       defined _MSC_VER || \
+       defined __ICL || \
+       defined __BORLANDC__ )
+#  define NIM_THREADVAR __declspec(thread)
+#elif defined(__TINYC__) || defined(__GENODE__)
+#  define NIM_THREADVAR
+/* note that ICC (linux) and Clang are covered by __GNUC__ */
+#elif defined __GNUC__ || \
+       defined __SUNPRO_C || \
+       defined __xlC__
+#  define NIM_THREADVAR __thread
+#elif defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112 && !defined __STDC_NO_THREADS__
+#  define NIM_THREADVAR _Thread_local
+#else
+#  error "Cannot define NIM_THREADVAR"
+#endif
+
+/* define NIM_STATIC_ASSERT */
+#if defined(__cplusplus)
+#define NIM_STATIC_ASSERT(x, msg) static_assert((x), msg)
+#else
+#define NIM_STATIC_ASSERT(x, msg) _Static_assert((x), msg)
+#endif
+
+// Test to see if Nim and the C compiler agree on the size of a pointer.
+NIM_STATIC_ASSERT(sizeof(NI) == sizeof(void*) && NIM_INTBITS == sizeof(NI)*8, "Pointer size mismatch between Nim and C/C++ backend. You probably need to setup the backend compiler for target CPU.");
+
+N_INLINE(NB8, _Qlengc_div_sll_overflow)(long long int a, long long int b, long long int *res) {
+  if (b == 0) {
+    *res = 0;
+    return NIM_TRUE;
+  }
+  if (a == (long long int)(((unsigned long long int)1) << (sizeof(long long int) * 8 - 1)) && b == -1) {
+    *res = a;
+    return NIM_TRUE;
+  }
+  *res = a / b;
+  return NIM_FALSE;
+}
+
+N_INLINE(NB8, _Qlengc_div_sl_overflow)(long int a, long int b, long int *res) {
+  if (b == 0) {
+    *res = 0;
+    return NIM_TRUE;
+  }
+  if (a == (long int)(((unsigned long int)1) << (sizeof(long int) * 8 - 1)) && b == -1) {
+    *res = a;
+    return NIM_TRUE;
+  }
+  *res = a / b;
+  return NIM_FALSE;
+}
+
+N_INLINE(NB8, _Qlengc_div_ull_overflow)(unsigned long long int a, unsigned long long int b, unsigned long long int *res) {
+  if (b == 0) {
+    *res = 0;
+    return NIM_TRUE; /* Overflow: division by zero */
+  }
+  *res = a / b;
+  return NIM_FALSE;
+}
+
+N_INLINE(NB8, _Qlengc_div_ul_overflow)(unsigned long int a, unsigned long int b, unsigned long int *res) {
+  if (b == 0) {
+    *res = 0;
+    return NIM_TRUE;
+  }
+  *res = a / b;
+  return NIM_FALSE;
+}
+
+N_INLINE(NB8, _Qlengc_mod_sll_overflow)(long long int a, long long int b, long long int *res) {
+  if (b == 0) {
+    *res = 0;
+    return NIM_TRUE;
+  }
+  if (a == (long long int)(((unsigned long long int)1) << (sizeof(long long int) * 8 - 1)) && b == -1) {
+    *res = 0;
+    return NIM_TRUE;
+  }
+  *res = a % b;
+  return NIM_FALSE;
+}
+
+N_INLINE(NB8, _Qlengc_mod_sl_overflow)(long int a, long int b, long int *res) {
+  if (b == 0) {
+    *res = 0;
+    return NIM_TRUE;
+  }
+  if (a == (long int)(((unsigned long int)1) << (sizeof(long int) * 8 - 1)) && b == -1) {
+    *res = 0;
+    return NIM_TRUE;
+  }
+  *res = a % b;
+  return NIM_FALSE;
+}
+
+N_INLINE(NB8, _Qlengc_mod_ull_overflow)(unsigned long long int a, unsigned long long int b, unsigned long long int *res) {
+  if (b == 0) {
+    *res = 0;
+    return NIM_TRUE;
+  }
+  *res = a % b;
+  return NIM_FALSE;
+}
+
+N_INLINE(NB8, _Qlengc_mod_ul_overflow)(unsigned long int a, unsigned long int b, unsigned long int *res) {
+  if (b == 0) {
+    *res = 0;
+    return NIM_TRUE;
+  }
+  *res = a % b;
+  return NIM_FALSE;
+}
+
+/* Signed `div`/`mod` with a divisor of -1: `low(T) div -1` wraps to `low(T)`
+   and `low(T) mod -1` is 0. C leaves `MIN / -1` and `MIN % -1` undefined
+   (`-fwrapv` covers only `+`, `-` and `*`) and x86's `idiv` traps on them.
+   `static`: a C99 `inline` definition alone leaves a call that is not
+   inlined (`-O0`) without a definition to link against. */
+#define NIM_SDIVMOD(bits) \
+static N_INLINE(NI##bits, _Qlengc_sdiv##bits)(NI##bits a, NI##bits b) { \
+  return b == -1 ? (NI##bits)(0u - (NU##bits)a) : (NI##bits)(a / b); \
+} \
+static N_INLINE(NI##bits, _Qlengc_smod##bits)(NI##bits a, NI##bits b) { \
+  return b == -1 ? (NI##bits)0 : (NI##bits)(a % b); \
+}
+NIM_SDIVMOD(8)
+NIM_SDIVMOD(16)
+NIM_SDIVMOD(32)
+NIM_SDIVMOD(64)
+#undef NIM_SDIVMOD
+typedef struct LongString_0_sysvq0asl LongString_0_sysvq0asl;
+typedef struct LongString_0_sysvq0asl{
+  NI64 fullLen_0;
+  NI64 rc_0;
+  NI64 capImpl_0;
+  NC8 data_0[];}
+LongString_0_sysvq0asl;
+typedef struct string_0_sysvq0asl{
+  NU64 bytes_0;
+  LongString_0_sysvq0asl* more_0;}
+string_0_sysvq0asl;
+LongString_0_sysvq0asl const strlit_0_I17495304581653125841_fora5p9u11 = {
+  .fullLen_0 = IL64(29896), .rc_0 = IL64(0), .capImpl_0 = IL64(0), .data_0 = "narry-reference 1\012numpy 2.5.5\012function formulas\012case linear-predictor\012tol 4\012in X float64 6,3 : bffd74bc6a7ef9db bfab22d0e5604189 bff9e76c8b439581 3f9cac083126e979 bfe45a1cac083127 3ff7cac083126e98 bff451eb851eb852 3ff56872b020c49c 3ffe51eb851eb852 3fea3d70a3d70a3d bfded916872b020c bffeb4395810624e 3fdfae147ae147ae 3ffb89374bc6a7f0 bfcb645a1cac0831 3fc9fbe76c8b4396 3ffb95810624dd2f 3ff23d70a3d70a3d\012in w float64 3 : bfdeb851eb851eb8 3ff2147ae147ae14 bfff4bc6a7ef9db2\012in b float64 - : 3fd0000000000000\012out float64 6 : 4010f653c9abb01c c00b20232096787d bff55c7cd898b2ea 400885be1a826246 40030176577531db bfc088509bf9c626\012case sigmoid\012tol 4\012in z float64 7 : bffc9fbe76c8b439 3ff89ba5e353f7cf bfe65e353f7ced91 3fe75c28f5c28f5c 3ffe872b020c49ba bffc147ae147ae14 3ffc7ae147ae147b\012out float64 7 : 3fc25439d3e61956 3fea57709292e077 3fd5400b71261168 3fe598013a1d19d2 3febdd8bfd702ab3 3fc2de94f88a19ef 3feb61de64cbde92\012case log-loss\012tol 4\012in y float64 8 : 0000000000000000 0000000000000000 0000000000000000 3ff0000000000000 3ff0000000000000 3ff0000000000000 0000000000000000 3ff0000000000000\012in p float64 8 : 3fe147ae147ae148 3fcdf3b645a1cac1 3fe7c6a7ef9db22d 3feb53f7ced91687 3fe5db22d0e56042 3fd0a3d70a3d70a4 3fe68f5c28f5c28f 3fdb645a1cac0831\012out float64 - : 3fe96ded7c88818e\012case logistic-gradient\012tol 4\012in X float64 6,3 : 3ffd70a3d70a3d71 3ff5604189374bc7 3feec083126e978d 3fe21cac083126e9 3ffba5e353f7ced9 bff970a3d70a3d71 bff2f1a9fbe76c8b bfe9e353f7ced917 3ff9ba5e353f7cee 3fc2b020c49ba5e3 bffc6a7ef9db22d1 3fe49374bc6a7efa bfff8d4fdf3b645a bfea76c8b4395810 bfe22d0e56041893 bfe0b4395810624e 3fe03126e978d4fe bffb3b645a1cac08\012in y float64 6 : 3ff0000000000000 3ff0000000000000 3ff0000000000000 3ff0000000000000 0000000000000000 3ff0000000000000\012in w float64 3 : 3ffebc6a7ef9db23 3fe0000000000000 bff4d0e560418937\012out float64 3 : 3fc52d958cda86e2 3fd591fe868391a0 bfd38ab616e2718c\012case gradient-step\012tol 0\012in w float64 3 : bfe35c28f5c28f5c bffed4fdf3b645a2 bffa51eb851eb852\012in grad float64 3 : bff70e5604189375 3ff1ced916872b02 3ffe20c49ba5e354\012in rate float64 - : 3fb999999999999a\012out float64 3 : bfdd7f62b6ae7d56 c0004e703afb7e91 bffd5532617c1bda\012case least-squares-step\012tol 4\012in X float64 6,3 : 3ff7eb851eb851ec bfdee978d4fdf3b6 bff9604189374bc7 bff1ba5e353f7cee 3fe6353f7ced9168 3faa1cac083126e9 3ff9df3b645a1cac bfe2d0e560418937 3fdab020c49ba5e3 bfe7ae147ae147ae bff7df3b645a1cac 3fef6c8b43958106 3ff083126e978d50 3fd116872b020c4a 3fd7be76c8b43958 3ffc4189374bc6a8 bfe86a7ef9db22d1 3ff747ae147ae148\012in y float64 6 : 3fcc49ba5e353f7d bfd52f1a9fbe76c9 bff34395810624dd 3fe322d0e5604189 bffb810624dd2f1b bff0ed916872b021\012in w float64 3 : 3ffa395810624dd3 3f947ae147ae147b 3ff810624dd2f1aa\012in rate float64 - : 3fa999999999999a\012out float64 3 : 3ff3e690abafb981 3fc09c24571adee6 3ff4d75d8d36d045\012case mean-squared-error\012tol 0\012in y float64 8 : bfd8000000000000 bffe666666666666 bff4189374bc6a7f bfbcac083126e979 bfe3ced916872b02 bfd9db22d0e56042 3ff69fbe76c8b439 bffc51eb851eb852\012in pred float64 8 : 3ffbe353f7ced917 3ffc6a7ef9db22d1 3ff1c28f5c28f5c3 3fe083126e978d50 bfc2f1a9fbe76c8b 3fe8395810624dd3 bfdad0e560418937 3fe06a7ef9db22d1\012out float64 - : 401111057d1782d4\012case softmax\012tol 4\012in Z float64 4,3 : bfe8c49ba5e353f8 bff76872b020c49c bff90a3d70a3d70a 3fe2f9db22d0e560 3ff845a1cac08312 3ff1374bc6a7ef9e bfebe76c8b439581 bff1810624dd2f1b bff74bc6a7ef9db2 bff8c083126e978d bffffbe76c8b4396 bfea4dd2f1a9fbe7\012out float64 4,3 : 3fe05d46b3688729 3fd06eaf9978748e 3fcdad85ff6cfa3e 3fc8e6c0c7657947 3fdf5e1c0beb1ce3 3fd42e839062267a 3fdb228e827e380a 3fd5bb9a9dfc3f49 3fce43adbf0b115f 3fd14acf45724e94 3fc602099dbbaaed 3fe1da15f5d7edfb\012case logsumexp\012tol 4\012in a float64 9 : bfc28f5c28f5c28f 3ff90e5604189375 3fe0d4fdf3b645a2 3fbb22d0e5604189 3ff326e978d4fdf4 3fca1cac083126e9 3fffbe76c8b43958 bfc0c49ba5e353f8 bffdb645a1cac083\012out float64 - : 4008780b8381b426\012case standardize\012tol 4\012in X float64 6,3 : 3ff5cac083126e98 bfee872b020c49ba 3fc74bc6a7ef9db2 bff883126e978d50 3ff6ed916872b021 bfc020c49ba5e354 bff7e353f7ced917 bff449ba5e353f7d bfbcac083126e979 bfe2e147ae147ae1 3ff23126e978d4fe 3fde666666666666 3fd2b020c49ba5e3 bfc2f1a9fbe76c8b bffad0e560418937 bff30624dd2f1aa0 bff276c8b4395810 bfce978d4fdf3b64\012out float64 6,3 : 3ffcbbd7feddf8a3 bfe771405f81b2b1 3fe446d0dd54aef9 bfeeaae93ef5dd48 3ff778ccd9fdd605 3fc730f20d5e1611 bfed7ada9ea6af98 bff059c74de2833d 3fc9d2de7ad1ef0e bfafac30b2ea179a 3ff31b960a396a0b 3ff10670a86dfa94 3fe8e19b6d0b18f6 3f84c250d5612429 c000c4404b64e2fb bfe438c481fbdbe3 bfed5700107d4b84 3f8f16b755b9a10b\012case min-max\012tol 0\012in X float64 6,3 : 3ff953f7ced91687 3ffc9374bc6a7efa 3ff6000000000000 3ff926e978d4fdf4 bff2353f7ced9168 3fc76c8b43958106 3ffb99999999999a bfea147ae147ae14 bfcac083126e978d 3ff40c49ba5e353f bff7645a1cac0831 3fdd916872b020c5 bfe8ed916872b021 bff6624dd2f1a9fc bff424dd2f1a9fbe bfea353f7ced9168 bfe578d4fdf3b646 3fc76c8b43958106\012out float64 6,3 : 3fee36bdfcc7a5d6 3ff0000000000000 3ff0000000000000 3fee13521cfb2b79 3fb9897547e1bbe8 3fe184c328a02b8b 3ff0000000000000 3fc97f5e94ced157 3fd9833510e941e4 3fea1019c2d14ee5 0000000000000000 3fe4e87ad951721a 3f9019c2d14ee498 3f93dcb08d3dcb04 0000000000000000 0000000000000000 3fcf2c234f72c234 3fe184c328a02b8b\012case normalize-rows\012tol 0\012in X float64 5,3 : bfeb851eb851eb85 bff9ba5e353f7cee bfff2f1a9fbe76c9 3fe67ef9db22d0e5 3fe0dd2f1a9fbe77 3fe1f3b645a1cac1 3ff3126e978d4fdf 3ff7e76c8b439581 bffa978d4fdf3b64 3ff1810624dd2f1b 3fbdf3b645a1cac1 bff7333333333333 bfbf7ced916872b0 bfe8fdf3b645a1cb 3fd8624dd2f1a9fc\012out float64 5,3 : bfd49f1ba87812ce bfe3475a279eb123 bfe75df74da2415e 3fe5949266486cde 3fe02d76d9f7a8a5 3fe138a7cf417176 3fde1eaf7d5112bf 3fe2e01da73b2ec1 bfe4ff7c7d60ae5b 3fe33bbcda0c0339 3fb074a193b6094f bfe97dfa4e6608f3 bfc1f0643de113ec bfec79f474f56b12 3fdbc89b409e2838\012case distances-expanded\012tol 4\012in X float64 4,3 : 3fd926e978d4fdf4 3ff77ced916872b0 3ffb89374bc6a7f0 3fc70a3d70a3d70a bfe45a1cac083127 3ff6a3d70a3d70a4 3ff8000000000000 3fe2147ae147ae14 3fe7333333333333 3ff48f5c28f5c28f 3ff1c6a7ef9db22d 3fda3d70a3d70a3d\012in Y float64 5,3 : 3fcd70a3d70a3d71 3fe6872b020c49ba bff7126e978d4fdf bffea7ef9db22d0e bfbf3b645a1cac08 bfd645a1cac08312 bfeb020c49ba5e35 3fff333333333333 3ff595810624dd2f bffb645a1cac0831 3fd79db22d0e5604 3fe65604189374bc 3fc04189374bc6a8 3ff7ef9db22d0e56 3f95810624dd2f1b\012out float64 4,5 : 40253acb85a4f010 402847dae81882ad 3ffe69fe004b7f5c 401abdcdb37c99ae 4007b13be22e5de0 4023ebcd141a6938 401f0ff47735c182 401ef6188b11409a 40146a44c7b02d5a 4019f743a647fdc5 40194ffc115df656 402a95af6c69b5a5 401f352ef911cf36 4024b6514c22ee42 4009fae46cfc829d 4012d59578a2a90d 4028aeb8d8234223 4018791f2dc2b0ea 40233b250b524399 3ffa3f8769ec2ce2\012case distances-broadcast\012tol 0\012in X float64 4,3 : bfd189374bc6a7f0 bff2624dd2f1a9fc bfd0a3d70a3d70a4 3fdf2b020c49ba5e bfff5810624dd2f2 bff1b22d0e560419 3fe6d916872b020c bfffae147ae147ae bff789374bc6a7f0 bffd5810624dd2f2 3fe90e5604189375 3fa604189374bc6a\012in Y float64 5,3 : 3fc604189374bc6a bfd820c49ba5e354 3fd2c083126e978d 3ff6666666666666 bfe36c8b43958106 bfe126e978d4fdf4 bfccac083126e979 bff43126e978d4fe 3ff076c8b4395810 bff451eb851eb852 bfe49ba5e353f7cf 3fd810624dd2f1aa bff420c49ba5e354 3ffe666666666666 bff0c8b439581062\012out float64 4,5 : 3ff0c94e26a6e08a 3ffc7f44ebc63837 3ff4b7f2c68dcb8b 3ff48fdb73b1aa99 400a6586366f5800 400114ec7312f401 3ffba6595981dc8f 4002d8931d7e6692 40052f5f5382114a 4010f13c695c0ecc 40038e1f3072c939 3ffcc15b4076ce00 40061ec5e0a22981 40082d1503ef0e7a 40117dbbee4cd14a 4002a5430fe917d1 400c89f6f3ae5d89 400644098c1d4f4e 3ff91f4290e125f1 3ffaa379d4ac720f\012case rbf-kernel\012tol 4\012in D float64 4,5 : 40027ced916872b0 3ff195810624dd2f 3ff5a9fbe76c8b44 3ff5333333333333 3ffc395810624dd3 4000147ae147ae14 40002b020c49ba5e 3fe224dd2f1a9fbe 3fe451eb851eb852 3fff53f7ced91687 3ff5be76c8b43958 3ff58d4fdf3b645a 3fe2f1a9fbe76c8b 3febced916872b02 3fe245a1cac08312 3feff7ced916872b 40066872b020c49c 400422d0e5604189 4007a9fbe76c8b44 4002978d4fdf3b64\012in gamma float64 - : 3fe0000000000000\012out float64 4,5 : 3fd4275287644702 3fe278bc936335ad 3fe042acfbad3dc2 3fe07f79679bf2b1 3fda7e39a6c758ad 3fd76d4679d70234 3fd74c617dc2e570 3fe819bf9ad990ad 3fe74b80c7d01b5d 3fd80b3fcca1fe5c 3fe0384832b18b52 3fe051454676cc25 3fe7cd1b4ad0b959 3fe4b90b44599d5f 3fe80d6bd9b8fb29 3fe36b2f237b000c 3fcf8c73386be936 3fd22e5d27668603 3fcd2ab1da311be6 3fd405e541f86107\012case cosine-similarity\012tol 4\012in X float64 4,3 : bfb0e5604189374c 3ff3810624dd2f1b 3fdf2b020c49ba5e 3ffe28f5c28f5c29 bfdc9ba5e353f7cf bfeaf9db22d0e560 3f889374bc6a7efa 3fcf5c28f5c28f5c 3fe6872b020c49ba bff651eb851eb852 bff08f5c28f5c28f bff3b22d0e560419\012in Y float64 5,3 : 3fe1ba5e353f7cee bfc1a9fbe76c8b44 bfbba5e353f7ced9 3fe33b645a1cac08 3ffce978d4fdf3b6 bfeb3b645a1cac08 bfd820c49ba5e354 3ff553f7ced91687 3ff2f9db22d0e560 bff1ced916872b02 bfea872b020c49ba 3ff68f5c28f5c28f 3ffc4dd2f1a9fbe7 3ff13f7ced916873 3fcd0e5604189375\012out float64 4,5 : bfd591b7b0c9360a 3fe46934ebf53847 3fedbcc7654f0120 bfb8a777ba4d09c6 3fde8f3a3c5f5e77 3fef33d0c1ac4fc7 3fce482872813b23 bfe327adc9c30507 bfe6531d88117e81 3fe357a5ad35613e bfce7e1a8b41e326 bfb88f1ced31c56d 3feb3ba78565fb2b 3fe0d709df75c6f2 3fd2565962c99f19 bfd9b71b47c1fdc9 bfd7f07e0ca705a0 bfe311e3ca5d05fe 3fc482c95bb456b3 bfebdc704a3f1154\012case covariance\012tol 4\012in X float64 7,3 : bffac8b439581062 bfe10e5604189375 bff8ed916872b021 bfe7d70a3d70a3d7 bff8d0e560418937 3ffff3b645a1cac1 3ff1db22d0e56042 3fd8b4395810624e 3feeb851eb851eb8 3fce978d4fdf3b64 bfee45a1cac08312 bfe74bc6a7ef9db2 bff4d916872b020c bfe516872b020c4a 3fe26e978d4fdf3b bffbef9db22d0e56 bff7be76c8b43958 3fa2f1a9fbe76c8b bfd83126e978d4fe bffcd4fdf3b645a2 3fe5d2f1a9fbe76d\012out float64 3,3 : 3ff1c7e0b613e648 3fd6ff52891b225d 3fd7881e93c506e7 3fd6ff52891b225d 3fe236e6e9b8bec6 bfc5c5b0df1c08db 3fd7881e93c506e7 bfc5c5b0df1c08db 3ff5a284267507b7\012case moving-average\012tol 4\012in a float64 10 : 3ff25e353f7ced91 bffc4dd2f1a9fbe7 3ffae5604189374c 3ff2d0e560418937 bfea3d70a3d70a3d 3ff0a3d70a3d70a4 bff46e978d4fdf3b bfba5e353f7ced91 bfbdb22d0e560419 3ffc9fbe76c8b439\012out float64 8 : 3fd69d0369d0369d 3fd735ee402bb0cf 3fe5ba5e353f7ced 3fddc8057619f0fb bfd68ca11bfd44f1 bfbd0369d0369d00 bfdfea27983c131d 3fe0bf258bf258bf\012case trapezoid\012tol 0\012in x float64 9 : 3fe72b020c49ba5e 3ff0395810624dd3 3ffe353f7ced9168 4003020c49ba5e35 4006395810624dd3 4009000000000000 4010645a1cac0831 4012a4dd2f1a9fbe 401322d0e5604189\012in y float64 9 : 4006f3b645a1cac1 3febae147ae147ae 3ffdeb851eb851ec 4000810624dd2f1b 3fe44189374bc6a8 4002b645a1cac083 3ff7ae147ae147ae 3ff0978d4fdf3b64 3ffd020c49ba5e35\012out float64 - : 4019fb76709fa54d\012case central-difference\012tol 0\012in f float64 9 : bfe51eb851eb851f 3ffe28f5c28f5c29 3ffc9fbe76c8b439 bfef9db22d0e5604 3ffd53f7ced91687 bff5c28f5c28f5c3 3ff74bc6a7ef9db2 3ff7d70a3d70a3d7 bfd72b020c49ba5e\012in h float64 - : 3fe0000000000000\012out float64 7 : 4003978d4fdf3b64 c006fbe76c8b4396 3fa6872b020c49c0 bfd7ced916872b04 bfd820c49ba5e354 4006cccccccccccd bffd16872b020c4a\012case relu\012tol 0\012in z float64 9 : 3ff947ae147ae148 bfd70a3d70a3d70a 3fee7ef9db22d0e5 bff11a9fbe76c8b4 3ffcbc6a7ef9db23 bfeae978d4fdf3b6 bff3a5e353f7ced9 bffee5604189374c 3fdcbc6a7ef9db23\012out float64 9 : 3ff947ae147ae148 0000000000000000 3fee7ef9db22d0e5 0000000000000000 3ffcbc6a7ef9db23 0000000000000000 0000000000000000 0000000000000000 3fdcbc6a7ef9db23\012case relu-mask\012tol 0\012in z float64 9 : 3fea7ef9db22d0e5 bff22d0e56041893 3ff10624dd2f1aa0 bfe3df3b645a1cac 3fd6d916872b020c bffb1eb851eb851f 3ff251eb851eb852 3fc978d4fdf3b646 bfef7ced916872b0\012out float64 9 : 3fea7ef9db22d0e5 0000000000000000 3ff10624dd2f1aa0 0000000000000000 3fd6d916872b020c 0000000000000000 3ff251eb851eb852 3fc978d4fdf3b646 0000000000000000\012case hinge-loss\012tol 0\012in y float64 8 : bff0000000000000 3ff0000000000000 3ff0000000000000 bff0000000000000 bff0000000000000 bff0000000000000 3ff0000000000000 3ff0000000000000\012in z float64 8 : bff199999999999a 3fe9604189374bc7 3fe08b4395810625 bfffced916872b02 bfd48b4395810625 bfe0624dd2f1a9fc bfffeb851eb851ec bffa8f5c28f5c28f\012out float64 - : 3fee0c49ba5e3540\012case clip-probabilities\012tol 0\012in p float64 8 : 3fe79db22d0e5604 3fcb4395810624dd 3fe4624dd2f1a9fc 3fde45a1cac08312 3fdd916872b020c5 3fd15810624dd2f2 3fb89374bc6a7efa 3fc6c8b439581062\012in eps float64 - : 3fb999999999999a\012out float64 8 : 3fe79db22d0e5604 3fcb4395810624dd 3fe4624dd2f1a9fc 3fde45a1cac08312 3fdd916872b020c5 3fd15810624dd2f2 3fb999999999999a 3fc6c8b439581062\012case accuracy\012tol 0\012in y int64 10 : 0 1 1 1 0 0 2 1 2 0\012in pred int64 10 : 2 1 2 0 1 1 0 1 0 1\012out float64 - : 3fc999999999999a\012case one-hot\012tol 0\012in y int64 6 : 1 1 2 2 2 2\012out float64 6,3 : 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff0000000000000\012case predict-class\012tol 0\012in P float64 5,3 : 3fd04189374bc6a8 3fcbc6a7ef9db22d 3fe828f5c28f5c29 3fec3126e978d4fe 3fde147ae147ae14 3fd9eb851eb851ec 3fdb126e978d4fdf 3feddb22d0e56042 3fd20c49ba5e353f 3faba5e353f7ced9 3fd90624dd2f1aa0 3fcd4fdf3b645a1d 3fd6e978d4fdf3b6 3fc16872b020c49c 3fcb4395810624dd\012out int64 5 : 2 0 1 1 0\012case nearest-centre\012tol 0\012in X float64 6,2 : bfed604189374bc7 bfeda1cac083126f bff47ae147ae147b bfec9374bc6a7efa bff851eb851eb852 3fe88b4395810625 bff89ba5e353f7cf 3ffb3b645a1cac08 3ff672b020c49ba6 3fe3f7ced916872b bff2624dd2f1a9fc 3ffe20c49ba5e354\012in C float64 3,2 : bffcc49ba5e353f8 3fe547ae147ae148 bfb126e978d4fdf4 3fff78d4fdf3b646 bfea3d70a3d70a3d bfc16872b020c49c\012out int64 6 : 2 2 0 0 1 1\012case power-iteration\012tol 4\012in A float64 4,4 : 4018da415f45e0b5 3fe52a1b5c7cd898 bfeff23897204295 bfeaaa92e62131a9 3fe52a1b5c7cd898 4014641355475a32 bfed5ecc3e3193f5 bff23bc4d22c881e bfeff23897204295 bfed5ecc3e3193f5 401482e33eff1950 3fec093d96638434 bfeaaa92e62131a9 bff23bc4d22c881e 3fec093d96638434 4018f2b990afe60c\012in v float64 4 : 3ff795810624dd2f 3ff7be76c8b43958 4001e978d4fdf3b6 3fe29fbe76c8b439\012out float64 4 : 3fe1b306f1bb2c05 3fdbc68cdc275158 3fe5d877d9aa8162 3fc97f7365ad8d0e\012case conjugate-gradient-step\012tol 4\012in A float64 4,4 : 401397ed84d338f8 bfd62d01c0ca600c bfb1dd3bafd97700 bff11be3c105186e bfd62d01c0ca600c 401554b51372a38c bfe38cfe154434e2 3fd8496249a133c2 bfb1dd3bafd97700 bfe38cfe154434e2 40161984e3ffef39 bfce5668c26138ff bff11be3c105186e 3fd8496249a133c2 bfce5668c26138ff 4016937585be1a82\012in x float64 4 : bfdfced916872b02 3fe15810624dd2f2 3fe3ef9db22d0e56 bfed70a3d70a3d71\012in r float64 4 : bff2cccccccccccd 3ffc4189374bc6a8 3ffe083126e978d5 bffe189374bc6a7f\012in p float64 4 : bfb4fdf3b645a1cb 3fe8fdf3b645a1cb 3fd0a3d70a3d70a4 bfd5f3b645a1cac1\012out float64 4 : bfe7ae07d7b48bda 4006d9d837f4b910 3ff64ba5d565b64d bffefb99d7e1c44a\012case normal-equations\012tol 64\012in X float64 8,3 : 3fcd0e5604189375 bfe547ae147ae148 3ff1e353f7ced917 3fead0e560418937 3fd374bc6a7ef9db 3ff5645a1cac0831 3ff4fdf3b645a1cb 3feb851eb851eb85 3fdb020c49ba5e35 3ffc5604189374bc 3feb5c28f5c28f5c bff2d0e560418937 bfb999999999999a 3ffe8f5c28f5c28f bf847ae147ae147b bff2b4395810624e bfe5eb851eb851ec bfce76c8b4395810 bff0e978d4fdf3b6 bfd75c28f5c28f5c 3fdcdd2f1a9fbe77 bff7916872b020c5 3ff0f1a9fbe76c8b bfee3d70a3d70a3d\012in y float64 8 : bfe63d70a3d70a3d 3feb0a3d70a3d70a 3fd8d4fdf3b645a2 bffd1eb851eb851f bff04189374bc6a8 3ff076c8b4395810 3ff90a3d70a3d70a bffdc6a7ef9db22d\012out float64 3 : bfc5a4f5043e2485 bfe10ddd69f3dcfd 3fe63b3d3fd19e1b\012case median-centre\012tol 0\012in X float64 7,3 : 3ffbcac083126e98 bfe9d2f1a9fbe76d bff7ced916872b02 bff5374bc6a7ef9e bfe48b4395810625 3ff6189374bc6a7f 3ffcb4395810624e bffa6a7ef9db22d1 bff1ced916872b02 bfd7be76c8b43958 3fd3333333333333 bff97ced916872b0 bfb020c49ba5e354 bfed89374bc6a7f0 3fcd70a3d70a3d71 bff5645a1cac0831 bff7020c49ba5e35 3fcb22d0e5604189 3fe3333333333333 bfd199999999999a bfe3be76c8b43958\012out float64 7,3 : 3ffccccccccccccd 0000000000000000 bfebdf3b645a1cac bff4353f7ced9169 3fc51eb851eb8520 3ffff7ced916872b 3ffdb645a1cac083 bfeb020c49ba5e35 bfdfbe76c8b43958 bfd3b645a1cac083 3ff1b645a1cac083 bfef3b645a1cac08 0000000000000000 bfbdb22d0e560418 3feb1a9fbe76c8b4 bff4624dd2f1a9fc bfe43126e978d4fd 3fea872b020c49ba 3fe5374bc6a7ef9e 3fe10624dd2f1aa0 0000000000000000\012case reverse-and-last\012tol 0\012in a float64 6 : 3fcfbe76c8b43958 3fe0ac083126e979 bfc74bc6a7ef9db2 bfe753f7ced91687 bfcf1a9fbe76c8b4 bfe199999999999a\012out float64 6 : 0000000000000000 3fd3a5e353f7ceda bfc6e978d4fdf3b4 3fd78d4fdf3b645b 3ff122d0e560418a 3fe989374bc6a7f0\012case every-other-row\012tol 0\012in X float64 6,4 : 3ff25e353f7ced91 bffc147ae147ae14 3ff0f1a9fbe76c8b 3ffce978d4fdf3b6 bffa353f7ced9168 bff04189374bc6a8 3fe116872b020c4a bff472b020c49ba6 3fe66e978d4fdf3b 3fe14fdf3b645a1d bfe10e5604189375 bf90624dd2f1a9fc bfaba5e353f7ced9 bfd0d4fdf3b645a2 bff747ae147ae148 3ffe7ef9db22d0e5 3ffa51eb851eb852 3fff7ced916872b0 3fe126e978d4fdf4 3fd73b645a1cac08 bffe4189374bc6a8 3fee3d70a3d70a3d bff2666666666666 bffe83126e978d50\012out float64 3,3 : bffc147ae147ae14 3ff0f1a9fbe76c8b 3ffce978d4fdf3b6 3fe14fdf3b645a1d bfe10e5604189375 bf90624dd2f1a9fc 3fff7ced916872b0 3fe126e978d4fdf4 3fd73b645a1cac08\012case floor-small\012tol 0\012in W float64 4,3 : 3fecac083126e979 3ffca7ef9db22d0e 3ffdd2f1a9fbe76d 3ff97ced916872b0 3fe06a7ef9db22d1 3fc9ba5e353f7cee 3f90624dd2f1a9fc 3ffe20c49ba5e354 3ff970a3d70a3d71 3fc83126e978d4fe 3ff2a7ef9db22d0e 3ffc24dd2f1a9fbe\012in eps float64 - : 3fe0000000000000\012out float64 4,3 : 3fecac083126e979 3ffca7ef9db22d0e 3ffdd2f1a9fbe76d 3ff97ced916872b0 3fe06a7ef9db22d1 0000000000000000 0000000000000000 3ffe20c49ba5e354 3ff970a3d70a3d71 0000000000000000 3ff2a7ef9db22d0e 3ffc24dd2f1a9fbe\012case floor-small-recorded\012tol 0\012in W float64 4,3 : 3ff7645a1cac0831 3ff7604189374bc7 3fe1c28f5c28f5c3 3ff1a1cac083126f 3f789374bc6a7efa 3fec8b4395810625 3feb3b645a1cac08 3ff88f5c28f5c28f 3ff7ba5e353f7cee 3ff28b4395810625 3ff3020c49ba5e35 3ff7a5e353f7ced9\012in eps float64 - : 3fe0000000000000\012out float64 4,3 : 3ff7645a1cac0831 3ff7604189374bc7 3fe1c28f5c28f5c3 3ff1a1cac083126f 0000000000000000 3fec8b4395810625 3feb3b645a1cac08 3ff88f5c28f5c28f 3ff7ba5e353f7cee 3ff28b4395810625 3ff3020c49ba5e35 3ff7a5e353f7ced9\012case step-gains\012tol 4\012in gains float64 7 : 3fe6978d4fdf3b64 3ffa72b020c49ba6 400170a3d70a3d71 3ffe4189374bc6a8 400545a1cac08312 3fef6c8b43958106 4000e978d4fdf3b6\012in update float64 7 : 3fe14fdf3b645a1d bfb5810624dd2f1b 3fb0e5604189374c 3ffa8b4395810625 3fe276c8b4395810 3ffca3d70a3d70a4 bf70624dd2f1a9fc\012in grad float64 7 : bffb78d4fdf3b646 bff2b851eb851eb8 bff6b851eb851eb8 3feb74bc6a7ef9db 3ff722d0e5604189 3fe5810624dd2f1b bff1f7ced916872b\012out float64 7 : 3fecfdf3b645a1ca 3ff5288ce703afb8 40030a3d70a3d70b 3ff8346dc5d63887 400104816f0068db 3fe923a29c779a6c 3ffb0f27bb2fec57\012case two-branches\012tol 4\012in x float64 7 : 3ff12b020c49ba5e 3fc4395810624dd3 bff8e978d4fdf3b6 bfde04189374bc6a 3ffe147ae147ae14 3ff11a9fbe76c8b4 bfec083126e978d5\012out float64 7 : 3ffec945bc59c510 3fc5e8c61c39a070 c00df4df1c50557c bfe3260d44b7b76e 401636c9fa8526e1 3ffe9975816dd992 bff66b9fb8af80b4\012case two-branches-recorded\012tol 4\012in x float64 7 : bfe50624dd2f1aa0 bff96c8b43958106 bfe25604189374bc bff13b645a1cac08 3ff41cac083126e9 3fcd916872b020c5 bff8e5604189374c\012out float64 7 : bfedba57318e8332 c00f30d706c72756 bfe8c12a76430652 bffef947065e8e66 40041e6f7b3ecda7 3fd0a188a5bfdd4c c00deb28d5b7c3a8\012case mean-of-finite\012tol 0\012in x float64 7 : bfcba5e353f7ced9 7ff8000000000000 3ff0f9db22d0e560 3fdcbc6a7ef9db23 7ff0000000000000 3fcbc6a7ef9db22d bfed916872b020c5\012out float64 - : 3fbe0ded288ce705\012case mean-of-finite-recorded\012tol 0\012in x float64 7 : 3ffdbe76c8b43958 7ff8000000000000 bfc395810624dd2f bfda0c49ba5e353f 7ff0000000000000 bfc5a1cac083126f 3fecb4395810624e\012out float64 - : 3fd9f212d77318fd\012case class-mean\012tol 0\012in X float64 6,3 : 3ff89ba5e353f7cf bfe37ced916872b0 3ffd4bc6a7ef9db2 bfc374bc6a7ef9db bfebdf3b645a1cac bfe85a1cac083127 3fd72b020c49ba5e 3ff3a1cac083126f 3ffb89374bc6a7f0 bfe6d916872b020c bfe9c28f5c28f5c3 bfa810624dd2f1aa 3ff4353f7ced9168 bffa83126e978d50 3fe2d0e560418937 bffe10624dd2f1aa bfe820c49ba5e354 bfc6e978d4fdf3b6\012in y int64 6 : 0 1 2 1 0 1\012out float64 3 : bfed47ae147ae148 bfe9eb851eb851ec bfd50e5604189375\012case bins-in-use\012tol 0\012in hits float64 4 : 3ff0000000000000 0000000000000000 4008000000000000 0000000000000000\012in total float64 4 : 4010000000000000 0000000000000000 4010000000000000 4014000000000000\012out float64 3 : 3fd0000000000000 3fe8000000000000 0000000000000000\012case drop-null-space\012tol 0\012in V float64 4,4 : bff23d70a3d70a3d 3f8a9fbe76c8b439 bffe49ba5e353f7d 3ffddb22d0e56042 3fe8083126e978d5 3fd2c083126e978d 3ffc7ae147ae147b bffee5604189374c bff5ced916872b02 3fe5f3b645a1cac1 3fd8624dd2f1a9fc bfd4fdf3b645a1cb bfe0083126e978d5 bfd75c28f5c28f5c bfff95810624dd2f 3fef4395810624dd\012in w float64 4 : 3fe0000000000000 0000000000000000 4000000000000000 3ff4000000000000\012out float64 4,3 : bff23d70a3d70a3d bffe49ba5e353f7d 3ffddb22d0e56042 3fe8083126e978d5 3ffc7ae147ae147b bffee5604189374c bff5ced916872b02 3fd8624dd2f1a9fc bfd4fdf3b645a1cb bfe0083126e978d5 bfff95810624dd2f 3fef4395810624dd\012case sort-eigenvectors\012tol 0\012in V float64 4,4 : 3fe04189374bc6a8 bff5ae147ae147ae 3ff9fbe76c8b4396 3ff6cccccccccccd bfef5c28f5c28f5c bfe38d4fdf3b645a bffc4189374bc6a8 3fcb020c49ba5e35 3ffe45a1cac08312 3ffe978d4fdf3b64 3ff63126e978d4fe 3ff6ac083126e979 3ffa1cac083126e9 3fef5c28f5c28f5c bfd2c083126e978d bffd89374bc6a7f0\012in w float64 4 : 3fe0000000000000 3fd0000000000000 4000000000000000 3ff4000000000000\012out float64 4,4 : 3ff9fbe76c8b4396 3ff6cccccccccccd 3fe04189374bc6a8 bff5ae147ae147ae bffc4189374bc6a8 3fcb020c49ba5e35 bfef5c28f5c28f5c bfe38d4fdf3b645a 3ff63126e978d4fe 3ff6ac083126e979 3ffe45a1cac08312 3ffe978d4fdf3b64 bfd2c083126e978d bffd89374bc6a7f0 3ffa1cac083126e9 3fef5c28f5c28f5c\012case decode-labels\012tol 0\012in classes int64 3 : 10 20 30\012in codes int64 6 : 2 1 0 1 1 1\012out int64 6 : 30 20 10 20 20 20\012case some-columns\012tol 0\012in X float64 5,3 : bff7604189374bc7 3fd90624dd2f1aa0 bfe645a1cac08312 3fdad0e560418937 3ffbe76c8b439581 3fc2b020c49ba5e3 3fd0e5604189374c bfefdf3b645a1cac bff4c8b439581062 bfe2666666666666 3feb95810624dd2f 3ff8872b020c49ba 3fea04189374bc6a bff3a1cac083126f 3ff7b645a1cac083\012out float64 5,2 : bfe645a1cac08312 bff7604189374bc7 3fc2b020c49ba5e3 3fdad0e560418937 bff4c8b439581062 3fd0e5604189374c 3ff8872b020c49ba bfe2666666666666 3ff7b645a1cac083 3fea04189374bc6a\012case marginal-covariance\012tol 0\012in C float64 4,4 : 4017ce6256366d7a bfc2c6cdaf4adbc5 bfdf2cd39da16617 3fe17aa044ae85ba bfc2c6cdaf4adbc5 401725b35b0bbf51 bfc5304039abf335 3fe55a2f8bdec5f3 bfdf2cd39da16617 bfc5304039abf335 401684e9c4545847 bfe6b2096787ce96 3fe17aa044ae85ba 3fe55a2f8bdec5f3 bfe6b2096787ce96 40152880d801b435\012in dims int64 2 : 2 0\012out float64 2,2 : 401684e9c4545847 bfdf2cd39da16617 bfdf2cd39da16617 4017ce6256366d7a\012case cross-entropy\012tol 4\012in P float64 5,3 : 3fab22d0e5604189 3fd178d4fdf3b646 3fdcac083126e979 3fec49ba5e353f7d 3fc810624dd2f1aa 3fc0c49ba5e353f8 3fde24dd2f1a9fbe 3fe70a3d70a3d70a 3fe6c8b439581062 3fb374bc6a7ef9db 3fe51eb851eb851f 3fe35c28f5c28f5c 3fe90624dd2f1aa0 3fe1eb851eb851ec 3fec4189374bc6a8\012in y int64 5 : 1 1 0 1 1\012out float64 - : 3fee31b0740eac32\012case responsibilities\012tol 0\012in R float64 5,3 : 3fe204189374bc6a 3fe4d4fdf3b645a2 3fe2353f7ced9168 3feb74bc6a7ef9db 3fd46a7ef9db22d1 3fe051eb851eb852 3fc45a1cac083127 3fbc28f5c28f5c29 3fdec8b439581062 3fdb74bc6a7ef9db 3fed70a3d70a3d71 3fea45a1cac08312 3fe4624dd2f1a9fc 3fd2c083126e978d 3fc8f5c28f5c28f6\012in y int64 5 : 0 1 2 1 0\012out float64 5,3 : 3ff0000000000000 0000000000000000 0000000000000000 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000\012case last-axis-steps\012tol 0\012in w float64 2,3,4 : bff8978d4fdf3b64 3ff5020c49ba5e35 bff75810624dd2f2 3ff6e5604189374c 3fe589374bc6a7f0 3feb126e978d4fdf 3ff3333333333333 bfee5604189374bc 3ff876c8b4395810 3ff87ae147ae147b 3fe178d4fdf3b646 3fa70a3d70a3d70a bff4ac083126e979 3feee147ae147ae1 3fb604189374bc6a bfff1a9fbe76c8b4 3fb3b645a1cac083 bfd8b4395810624e 3ff1851eb851eb85 3fe15810624dd2f2 bfeab020c49ba5e3 3fc604189374bc6a bffb3b645a1cac08 bfebd70a3d70a3d7\012out float64 2,3,3 : 4006cccccccccccc c0062d0e56041894 40071eb851eb851f 3fc624dd2f1a9fbc 3fd6a7ef9db22d0e c0012f1a9fbe76c8 3f50624dd2f1ac00 bfef7ced916872b0 bfe0083126e978d5 40020e5604189375 bfec20c49ba5e354 c0003d70a3d70a3d bfdda1cac083126f 3ff7b22d0e560418 bfe1b22d0e560418 3ff0189374bc6a7f bffdfbe76c8b4395 3fea9fbe76c8b439\012case columns-of-points\012tol 0\012in x float64 2,3 : bfedf3b645a1cac1 3ffd53f7ced91687 bff90e5604189375 bfe5b22d0e560419 bff476c8b4395810 bff6d916872b020c\012out float64 2,3,2 : bfedf3b645a1cac1 c022b851eb851eb9 3ffd53f7ced91687 4032547ae147ae14 bff90e5604189375 c02f51eb851eb852 bfe5b22d0e560419 c01b1eb851eb851f bff476c8b4395810 c029947ae147ae14 bff6d916872b020c c02c8f5c28f5c28f\012case analytic-signal\012tol 0\012in Xf float64 2,3,8 : bff2b020c49ba5e3 bff589374bc6a7f0 bfec49ba5e353f7d 3fab22d0e5604189 bfe5eb851eb851ec bfa999999999999a bfe374bc6a7ef9db bfeab020c49ba5e3 3fad2f1a9fbe76c9 bffb0e5604189375 3feca3d70a3d70a4 3fe9e353f7ced917 3fe3c6a7ef9db22d bff79db22d0e5604 3fe24dd2f1a9fbe7 3ff9a1cac083126f bffc3d70a3d70a3d 3fe4ac083126e979 3fec20c49ba5e354 3ff13b645a1cac08 bfd6666666666666 bfdd4fdf3b645a1d bff8353f7ced9168 3fe9eb851eb851ec bff5374bc6a7ef9e 3fd0624dd2f1a9fc bff03126e978d4fe bfe9fbe76c8b4396 bfe624dd2f1a9fbe 3feec083126e978d 3ff3fbe76c8b4396 3ff6b851eb851eb8 3ffa49ba5e353f7d bfe872b020c49ba6 bff2a7ef9db22d0e 3ff6cccccccccccd 3fe276c8b4395810 3ff11eb851eb851f bff72f1a9fbe76c9 bfc0a3d70a3d70a4 bfe6a7ef9db22d0e bffb89374bc6a7f0 3fd48b4395810625 3fcf3b645a1cac08 3fee5e353f7ced91 3feeb851eb851eb8 3ffcb851eb851eb8 3fe63d70a3d70a3d\012out float64 2,3,8 : bff2b020c49ba5e3 c00589374bc6a7f0 bffc49ba5e353f7d 3fbb22d0e5604189 bfe5eb851eb851ec 0000000000000000 0000000000000000 0000000000000000 3fad2f1a9fbe76c9 c00b0e5604189375 3ffca3d70a3d70a4 3ff9e353f7ced917 3fe3c6a7ef9db22d 0000000000000000 0000000000000000 0000000000000000 bffc3d70a3d70a3d 3ff4ac083126e979 3ffc20c49ba5e354 40013b645a1cac08 bfd6666666666666 0000000000000000 0000000000000000 0000000000000000 bff5374bc6a7ef9e 3fe0624dd2f1a9fc c0003126e978d4fe bff9fbe76c8b4396 bfe624dd2f1a9fbe 0000000000000000 0000000000000000 0000000000000000 3ffa49ba5e353f7d bff872b020c49ba6 c002a7ef9db22d0e 4006cccccccccccd 3fe276c8b4395810 0000000000000000 0000000000000000 0000000000000000 bfe6a7ef9db22d0e c00b89374bc6a7f0 3fe48b4395810625 3fdf3b645a1cac08 3fee5e353f7ced91 0000000000000000 0000000000000000 0000000000000000\012case low-pass\012tol 4\012in w float64 8 : 40064395810624dd 3ffddf3b645a1cac 4002be76c8b43958 3ff8b4395810624e 400770a3d70a3d71 3ff10a3d70a3d70a 40054fdf3b645a1d 3fe5d2f1a9fbe76d\012out float64 8 : 3fd5a45ba0f4a3b6 3fde37cd6033194b 3fd91f74dbe1197e 3fe16544b76787b1 3fd4ac13af94c87e 3fe5e781d9d15c05 3fd67ddaa8bd0774 3fea6fe1b0869b40\012case roots-of-unity\012tol 0\012whole 4\012in n float64 - : 4014000000000000\012out complex128 5 : 3ff0000000000000 0000000000000000 3fd3c6ef372fe950 3fee6f0e134454ff bfe9e3779b97f4a7 3fe2cf2304755a5f bfe9e3779b97f4a9 bfe2cf2304755a5d 3fd3c6ef372fe94c bfee6f0e13445500\012case fourier-by-definition\012tol 0\012whole 16\012in x float64 8 : 3fb0a3d70a3d70a4 3ff90e5604189375 3ffb126e978d4fdf 3ff649ba5e353f7d 3fdf5c28f5c28f5c bfe2c083126e978d bfe5c28f5c28f5c3 bfeef9db22d0e560\012out complex128 8 : 4007c6a7ef9db22e 0000000000000000 bfe25441dfa97092 c01640b065ca0402 bfdd3f7ced916872 bfe1c28f5c28f5c2 bfd1bde2a713853c bfea36aa17c8f512 3fc4bc6a7ef9db1c 3cc70dd5191f6502 bfd1bde2a7138540 3fea36aa17c8f522 bfdd3f7ced916844 3fe1c28f5c28f5c7 bfe25441dfa970be 401640b065ca0400\012case cross-spectrum\012tol 0\012whole 4\012in X complex128 6,5 : bfea45a1cac08312 3ff5ae147ae147ae bfd116872b020c4a bffd4fdf3b645a1d 3ff68b4395810625 3ffba9fbe76c8b44 bffad916872b020c bff34fdf3b645a1d 3fed0624dd2f1aa0 3ff36c8b43958106 3fd6353f7ced9168 3ff7a9fbe76c8b44 3fecb4395810624e bffb0624dd2f1aa0 bfd4189374bc6a7f 3ff126e978d4fdf4 bfc3333333333333 3fe74395810624dd bffb5c28f5c28f5c 3fbced916872b021 bff195810624dd2f bff45e353f7ced91 bff953f7ced91687 3ff24189374bc6a8 bff326e978d4fdf4 bff995810624dd2f bffc395810624dd3 bfdae147ae147ae1 3fe2147ae147ae14 bff5c6a7ef9db22d 3ff8f1a9fbe76c8b bff2d916872b020c bff12f1a9fbe76c9 bff8a7ef9db22d0e bfdb645a1cac0831 3fea24dd2f1a9fbe bff45e353f7ced91 bfe7e76c8b439581 3ffb9db22d0e5604 3ff4c083126e978d 3fe410624dd2f1aa 3fdbe76c8b439581 bfc47ae147ae147b bff4e978d4fdf3b6 bff3a9fbe76c8b44 3ffed4fdf3b645a2 3fd4ed916872b021 3fc8f5c28f5c28f6 3ffba5e353f7ced9 bfeced916872b021 bff9d2f1a9fbe76d bfe74bc6a7ef9db2 bfac28f5c28f5c29 bff4000000000000 bffb3f7ced916873 bffa72b020c49ba6 bff6ed916872b021 3fe4a3d70a3d70a4 3ff2fdf3b645a1cb bff2c8b439581062\012in Y complex128 6,5 : 3feff7ced916872b bffd2f1a9fbe76c9 bffe7ae147ae147b 3ffb333333333333 3fd6b851eb851eb8 3fd54fdf3b645a1d bff1851eb851eb85 3ff04189374bc6a8 bfdd1eb851eb851f 3fdb74bc6a7ef9db 3ffe45a1cac08312 bff84189374bc6a8 bfdb4395810624dd 3fc20c49ba5e353f bffaf5c28f5c28f6 3fe010624dd2f1aa 3fdf2b020c49ba5e bfe7d70a3d70a3d7 3fd6b851eb851eb8 3ffe395810624dd3 bfc53f7ced916873 bfffc6a7ef9db22d 3ff0e147ae147ae1 bffa395810624dd3 3ff28b4395810625 3fe420c49ba5e354 bff37ced916872b0 3fadb22d0e560419 3fe0189374bc6a7f bffdced916872b02 bff50a3d70a3d70a bfcb020c49ba5e35 bff4a7ef9db22d0e 3fe7f7ced916872b 3ffe9ba5e353f7cf bfffd2f1a9fbe76d 3fe64dd2f1a9fbe7 bff53f7ced916873 bff06e978d4fdf3b bfb0a3d70a3d70a4 3fff333333333333 3ff9a9fbe76c8b44 3fec395810624dd3 bff64189374bc6a8 3fff3f7ced916873 bffebc6a7ef9db23 3fe6f1a9fbe76c8b bff3374bc6a7ef9e bfec83126e978d50 bff17ced916872b0 3ff7eb851eb851ec bfeff7ced916872b 3ffa353f7ced9168 bfef95810624dd2f 3ffddf3b645a1cac 3ffd95810624dd2f 3fd2b020c49ba5e3 3ffc9ba5e353f7cf 3ffd26e978d4fdf4 3fec5a1cac083127\012out complex128 5 : bfe3e74fe207384a bfa3b4be29e36fea bfe3cde3b8a19c9c bfda453b0813cab9 c0040ac81d3aa36a 3fb23e425aee6321 3fdf93ff25e56cd5 bfea6ca2aea47c05 3fcaa19008205ff5 bfc4eab09bcd08ea\012"}
+;
+string_0_sysvq0asl const formulaCases_0_fora5p9u11 = {
+  .bytes_0 = 8227365626727984894ull, .more_0 = (&strlit_0_I17495304581653125841_fora5p9u11)}
+;

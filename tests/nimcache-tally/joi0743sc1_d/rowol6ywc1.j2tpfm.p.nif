@@ -1,0 +1,226 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/compat/rows.nim
+ (comment)
+ (when@,B
+  (elif@5
+   (call@7 defined~7 js@1)
+   (stmts~3,1
+    (type@P Row~K x
+     (typevars~G
+      (typevar@1 T . . . .))
+     (pragmas~C importc@2)
+     (ref@2
+      (object@4 .)))
+    (proc@,3 rowOf@5 x .
+     (typevars@B
+      (typevar@1 T . . . .))
+     (params@E
+      (param@1 s . .
+       (at@6 seq~3 T@1).))
+     (at@G Row~3 T@1)
+     (pragmas@Y
+      (kv@A importjs~8 "\23"@2)). .)
+    (proc@,E rowToWrite@5 x .
+     (typevars@G
+      (typevar@1 T . . . .))
+     (params@J
+      (param@1 s . .
+       (mut@3
+        (at@7 seq~3 T@1)).))
+     (at@K Row~3 T@1). .
+     (stmts@j
+      (call@5 rowOf~5 s@1)))
+    (proc@,G
+     (quoted@5 \5B\5D@1) x .
+     (typevars@A
+      (typevar@1 T . . . .))
+     (params@D
+      (param@1 r . .
+       (at@6 Row~3 T@1).)
+      (param@C i . . int@3 .))T@L
+     (pragmas@a
+      (kv@A importjs~8 "\23\5B\23\5D"@2)). .)
+    (proc@,H
+     (quoted@5 \5B\5D=@1) x .
+     (typevars@B
+      (typevar@1 T . . . .))
+     (params@E
+      (param@1 r . .
+       (at@6 Row~3 T@1).)
+      (param@C i . . int@3 .)
+      (param@K v . . T@3 .)).
+     (pragmas@e
+      (kv@A importjs~8 "\23\5B\23\5D = \23"@2)). .)
+    (proc@,J asPlace@5 x . .
+     (params@D
+      (param@1 x . . int@3 .))int@A
+     (pragmas@R
+      (kv@A importjs~8 "\28\23|0\29"@2)). .)
+    (proc@,O holes@5 . .
+     (typevars@A
+      (typevar@1 T . . . .))
+     (params@D
+      (param@1 s . .
+       (at@6 seq~3 T@1).)
+      (param@C n . . int@3 .)).
+     (pragmas@X
+      (kv@A importjs~8 "\23 = new Array\28\23\29"@2)). .)
+    (proc@,Q unwritten@5 x .
+     (typevars@F
+      (typevar@1 T . . . .))
+     (params@I
+      (param@1 n . . Natural@3 .)
+      (param@D zeros . . . false@8))
+     (at@W seq~3 T@1). .
+     (stmts@2,1
+      (comment)
+      (if@,D
+       (elif@3 zeros
+        (stmts@7
+         (call@6 newSeq~6 result@1 n@9)))
+       (else@,1
+        (stmts@2,1
+         (call@C
+          (dot~6 result~6 holes@1)n@1)
+         (if@,4
+          (elif@3
+           (infix@2 > n~2 0@2)
+           (stmts@7
+            (asgn@H
+             (at~4
+              (call~8 rowOf~5 result@1)0@1)
+             (expr
+              (stmts@2)
+              (when@1
+               (elif@5
+                (infix@2 is T~2 SomeFloat@3)
+                (call@H T~1 0.5@1))
+               (else@S
+                (call@D default~7 T@1)))))))))))))))
+  (else@,m
+   (stmts@2,1
+    (template asPlace@9 x . .
+     (params@H
+      (param@1 x . . int@3 .))int@A . .
+     (stmts@X x))
+    (proc@,3 unwritten@5 x .
+     (typevars@F
+      (typevar@1 T . . . .))
+     (params@I
+      (param@1 n . . int@3 .)
+      (param@9 zeros . . . false@8))
+     (at@S seq~3 T@1)
+     (pragmas@o inline@2).
+     (stmts@2,1
+      (asgn@7 result~7
+       (call@H
+        (at~3 newSeqUninit~C T@1)n@1))
+      (if@,1
+       (elif@3
+        (infix@6 and zeros~6
+         (infix@6 > n~2 0@2))
+        (stmts~1,1
+         (call@7 zeroMem~7
+          (cmd@6 addr~5
+           (at@6 result~6 0@1))
+          (infix@J * n~2
+           (call@8 sizeof~6 T@1))))))))
+    (type@D,8 Row~8 x
+     (typevars~4
+      (typevar@1 T . . . .)).
+     (ptr@2
+      (at@I UncheckedArray~E T@1)))
+    (const@6,B nowhere . . . 8@A)
+    (proc@,D rowOf@5 x .
+     (typevars@B
+      (typevar@1 T . . . .))
+     (params@E
+      (param@1 s . .
+       (at@6 seq~3 T@1).))
+     (at@G Row~3 T@1)
+     (pragmas@Y inline@2).
+     (stmts@2,1
+      (comment)
+      (asgn@7,A result~7
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (infix@6 ==
+           (dot~5 s~1 len@1)0@3)
+          (cast@C
+           (ptr@5
+            (at@I UncheckedArray~E T@1))nowhere@S))
+         (else@q
+          (cast@6
+           (ptr@5
+            (at@I UncheckedArray~E T@1))
+           (cmd@X addr~5
+            (at@1 s~1 0@1)))))))))
+    (proc@,Q rowToWrite@5 x .
+     (typevars@G
+      (typevar@1 T . . . .))
+     (params@J
+      (param@1 s . .
+       (mut@3
+        (at@7 seq~3 T@1)).))
+     (at@K Row~3 T@1)
+     (pragmas@h inline@2).
+     (stmts@2,1
+      (comment)
+      (asgn@7,B result~7
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (infix@6 ==
+           (dot~5 s~1 len@1)0@3)
+          (cast@C
+           (ptr@5
+            (at@I UncheckedArray~E T@1))nowhere@S))
+         (else@q
+          (cast@6
+           (ptr@5
+            (at@I UncheckedArray~E T@1))
+           (cmd@X addr~5
+            (at@1 s~1 0@1))))))))))))
+ (when@,1c
+  (elif@5
+   (prefix not
+    (call@B defined~7 js@1))
+   (stmts~3,1
+    (proc asBytes@5 x . .
+     (params@D
+      (param@1 r . .
+       (at@6 Row~3 bool@1).))
+     (at@J Row~3 uint8@1)
+     (pragmas@e inline@2).
+     (stmts@r
+      (cast
+       (at@8 Row~3 uint8@1)r@H))))))
+ (func@,1g staysInside@5 x . .
+  (params@H
+   (param@1 len . . int@L .)
+   (param@6 first . . int@G .)
+   (param@D n . . int@9 .)
+   (param@G step . . int@6 .))bool@S . .
+  (stmts@2,1
+   (comment)
+   (let@4,D last . . .
+    (infix@D \2B first~6
+     (infix@A *
+      (par~8
+       (infix@3 \2D n~2 1@2))step@2)))
+   (asgn@7,E result~7
+    (infix@9 or
+     (infix~5 <= n~2 0@3)
+     (par@3
+      (infix@g and
+       (infix~E and
+        (infix~G and
+         (infix~5 >= first~6 0@3)
+         (infix@A < first~6 len@2))
+        (infix@9 >= last~5 0@3))
+       (infix@9 < last~5 len@2))))))))

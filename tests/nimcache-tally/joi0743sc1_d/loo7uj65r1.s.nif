@@ -1,0 +1,3337 @@
+(.nif27)
+(.indexat 109113           )
+(stmts@,1,../src/narry/backends/cpu/loops.nim
+ (import
+  (kv sysvq0asl "../../../../../root/.local/nimony/lib/std/system.nim")
+  (kv dtyez3dct1 "../src/narry/dtypes.nim")
+  (kv opsouyxpu "../src/narry/ops.nim")
+  (kv kerwu16of "../src/narry/kernels.nim")
+  (kv coml2yl7h1 "../src/narry/complexkernels.nim")
+  (kv wraio4z7v1 "../src/narry/compat/wrapping.nim")
+  (kv sincritmb "../src/narry/compat/single.nim")
+  (kv numeec8t01 "../src/narry/compat/numbers.nim")
+  (kv rowol6ywc1 "../src/narry/compat/rows.nim")
+  (kv bufycwoyy1 "../src/narry/backends/cpu/buffers.nim"))
+ (template@,D :floatTrio.0.@9 x . .
+  (params@J
+   (param@1 :x.0 . .
+    (ref@C,8,../src/narry/backends/cpu/buffers.nim Buffer.Obj.0.bufycwoyy1@4
+     (notnil)).)
+   (param@4 :y.0 . .
+    (ref@C,8,../src/narry/backends/cpu/buffers.nim Buffer.Obj.0.bufycwoyy1@4
+     (notnil)).)
+   (param@7 :o.0 . .
+    (ref@C,8,../src/narry/backends/cpu/buffers.nim Buffer.Obj.0.bufycwoyy1@4
+     (notnil)).)
+   (param@I :body.0 . .
+    (untyped@6).)). . .
+  (stmts@2,1
+   (case
+    (ddot@6 x.0~1 dtype.0 0)
+    (of@,1
+     (ranges dtFloat32.0.dtyez3dct1@3)
+     (stmts@2,1
+      (let@4 :xs.0 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (f@W,O,../src/narry/backends/cpu/buffers.nim 32))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 x.0~1 f32.0 0)))
+      (let@4,1 :ys.0 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (f@W,O,../src/narry/backends/cpu/buffers.nim 32))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 y.0~1 f32.0 0)))
+      (let@9,2 :orow.0~5 .
+       (pragmas
+        (inject@2))
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (f@W,O,../src/narry/backends/cpu/buffers.nim 32))
+        (notnil))
+       (call@N rowToWrite.0.numeec8t01~A
+        (ddot@2 o.0~1 f32.0 0)))
+      (let@9,3 :xlen.0~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 x.0~1 f32.0 0)))
+      (let@9,4 :ylen.0~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 y.0~1 f32.0 0)))
+      (let@9,5 :olen.0~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.0~1 f32.0 0)))
+      (template@,6 :xget.0.@9 . . .
+       (params@D
+        (param@1 :at.0 . .
+         (i@4 64).))
+       (f@B 64)
+       (pragmas@U
+        (inject@2)).
+       (stmts@h
+        (conv@5
+         (f 64)
+         (pat@1 xs.0 at.0@3))))
+      (template@,7 :yget.0.@9 . . .
+       (params@D
+        (param@1 :at.1 . .
+         (i@4 64).))
+       (f@B 64)
+       (pragmas@U
+        (inject@2)).
+       (stmts@h
+        (conv@5
+         (f 64)
+         (pat@1 ys.0 at.1@3))))
+      (template@,8 :oput.0.@9 . . .
+       (params@D
+        (param@1 :at.2 . .
+         (i@4 64).)
+        (param@A :v.0 . .
+         (f@3 64).)).
+       (pragmas@X
+        (inject@2)).
+       (stmts@k
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 orow.0@o,P,../src/narry/backends/cpu/loops.nim at.2@t,P,../src/narry/backends/cpu/loops.nim)
+          (call@15,P,../src/narry/backends/cpu/loops.nim single.1.sincritmb~6 v.0@1)))))
+      (template@,9 :xown.0.@9 . . .
+       (params@D
+        (param@1 :at.3 . .
+         (i@4 64).))
+       (f@B 32)
+       (pragmas@W
+        (inject@2)).
+       (stmts@j
+        (pat xs.0 at.3@3)))
+      (template@,A :yown.0.@9 . . .
+       (params@D
+        (param@1 :at.4 . .
+         (i@4 64).))
+       (f@B 32)
+       (pragmas@W
+        (inject@2)).
+       (stmts@j
+        (pat ys.0 at.4@3)))
+      (template@,B :oown.0.@9 . . .
+       (params@D
+        (param@1 :at.5 . .
+         (i@4 64).)
+        (param@A :v.1 . .
+         (f@3 32).)).
+       (pragmas@Z
+        (inject@2)).
+       (stmts@m
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 orow.0@q,S,../src/narry/backends/cpu/loops.nim at.5@v,S,../src/narry/backends/cpu/loops.nim)v.1@11,S,../src/narry/backends/cpu/loops.nim))))body.0@,C))
+    (of@,F
+     (ranges dtFloat64.0.dtyez3dct1@3)
+     (stmts@2,1
+      (let@4 :xs.1 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (f@W,P,../src/narry/backends/cpu/buffers.nim 64))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 x.0~1 f64.0 0)))
+      (let@4,1 :ys.1 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (f@W,P,../src/narry/backends/cpu/buffers.nim 64))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 y.0~1 f64.0 0)))
+      (let@9,2 :orow.1~5 .
+       (pragmas
+        (inject@2))
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (f@W,P,../src/narry/backends/cpu/buffers.nim 64))
+        (notnil))
+       (call@N rowToWrite.0.numeec8t01~A
+        (ddot@2 o.0~1 f64.0 0)))
+      (let@9,3 :xlen.1~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 x.0~1 f64.0 0)))
+      (let@9,4 :ylen.1~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 y.0~1 f64.0 0)))
+      (let@9,5 :olen.1~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.0~1 f64.0 0)))
+      (template@,6 :xget.1.@9 . . .
+       (params@D
+        (param@1 :at.6 . .
+         (i@4 64).))
+       (f@B 64)
+       (pragmas@U
+        (inject@2)).
+       (stmts@h
+        (pat xs.1 at.6@3)))
+      (template@,7 :yget.1.@9 . . .
+       (params@D
+        (param@1 :at.7 . .
+         (i@4 64).))
+       (f@B 64)
+       (pragmas@U
+        (inject@2)).
+       (stmts@h
+        (pat ys.1 at.7@3)))
+      (template@,8 :oput.1.@9 . . .
+       (params@D
+        (param@1 :at.8 . .
+         (i@4 64).)
+        (param@A :v.2 . .
+         (f@3 64).)).
+       (pragmas@X
+        (inject@2)).
+       (stmts@k
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 orow.1@o,d,../src/narry/backends/cpu/loops.nim at.8@t,d,../src/narry/backends/cpu/loops.nim)v.2@z,d,../src/narry/backends/cpu/loops.nim))))
+      (template@,9 :xown.1.@9 . . .
+       (params@D
+        (param@1 :at.9 . .
+         (i@4 64).))
+       (f@B 64)
+       (pragmas@W
+        (inject@2)).
+       (stmts@j
+        (pat xs.1 at.9@3)))
+      (template@,A :yown.1.@9 . . .
+       (params@D
+        (param@1 :at.10 . .
+         (i@4 64).))
+       (f@B 64)
+       (pragmas@W
+        (inject@2)).
+       (stmts@j
+        (pat ys.1 at.10@3)))
+      (template@,B :oown.1.@9 . . .
+       (params@D
+        (param@1 :at.11 . .
+         (i@4 64).)
+        (param@A :v.3 . .
+         (f@3 64).)).
+       (pragmas@Z
+        (inject@2)).
+       (stmts@m
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 orow.1@q,g,../src/narry/backends/cpu/loops.nim at.11@v,g,../src/narry/backends/cpu/loops.nim)v.3@11,g,../src/narry/backends/cpu/loops.nim))))body.0@,C))
+    (else@,T
+     (stmts@6
+      (discard .))))))
+ (template@,j :signedTrio.0.@9 x . .
+  (params@K
+   (param@1 :x.1 . .
+    (ref@C,8,../src/narry/backends/cpu/buffers.nim Buffer.Obj.0.bufycwoyy1@4
+     (notnil)).)
+   (param@4 :y.1 . .
+    (ref@C,8,../src/narry/backends/cpu/buffers.nim Buffer.Obj.0.bufycwoyy1@4
+     (notnil)).)
+   (param@7 :o.1 . .
+    (ref@C,8,../src/narry/backends/cpu/buffers.nim Buffer.Obj.0.bufycwoyy1@4
+     (notnil)).)
+   (param@I :body.1 . .
+    (untyped@6).)). . .
+  (stmts@2,1
+   (case
+    (ddot@6 x.1~1 dtype.0 0)
+    (of@,1
+     (ranges dtInt8.0.dtyez3dct1@3)
+     (stmts@2,1
+      (const@C :nbits.0.~6 .
+       (pragmas
+        (inject@2))
+       (i@2 64)
+       (suf@D 8 "i64"))
+      (let@4,1 :xs.2 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@S,G,../src/narry/backends/cpu/buffers.nim 8))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 x.1~1 i8.0 0)))
+      (let@4,2 :ys.2 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@S,G,../src/narry/backends/cpu/buffers.nim 8))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 y.1~1 i8.0 0)))
+      (let@4,3 :os.0 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@S,G,../src/narry/backends/cpu/buffers.nim 8))
+        (notnil))
+       (call@F rowToWrite.0.numeec8t01~A
+        (ddot@2 o.1~1 i8.0 0)))
+      (let@9,4 :xlen.2~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@H len.0.numeec8t01@1
+        (ddot~3 x.1~1 i8.0 0)))
+      (let@9,5 :ylen.2~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@H len.0.numeec8t01@1
+        (ddot~3 y.1~1 i8.0 0)))
+      (let@9,6 :olen.2~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@H len.0.numeec8t01@1
+        (ddot~3 o.1~1 i8.0 0)))
+      (template@,7 :xget.2.@9 . . .
+       (params@D
+        (param@1 :at.12 . .
+         (i@4 64).))
+       (i@B 64)
+       (pragmas@U
+        (inject@2)).
+       (stmts@h
+        (conv@5
+         (i 64)
+         (pat@1 xs.2 at.12@3))))
+      (template@,8 :xinteger.0.@9 . . .
+       (params@H
+        (param@1 :at.13 . .
+         (i@4 64).))
+       (untyped@B)
+       (pragmas@a
+        (inject@2)).
+       (stmts@n
+        (expr
+         (stmts)
+         (conv@b
+          (i 64)
+          (pat@1 xs.2 at.13@3)))))
+      (template@,9 :yget.2.@9 . . .
+       (params@D
+        (param@1 :at.14 . .
+         (i@4 64).))
+       (i@B 64)
+       (pragmas@U
+        (inject@2)).
+       (stmts@h
+        (conv@5
+         (i 64)
+         (pat@1 ys.2 at.14@3))))
+      (template@,A :oput.2.@9 . . .
+       (params@D
+        (param@1 :at.15 . .
+         (i@4 64).)
+        (param@A :v.4 . .
+         (i@3 64).)).
+       (pragmas@X
+        (inject@2)).
+       (stmts@k
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.0@o,x,../src/narry/backends/cpu/loops.nim at.15@r,x,../src/narry/backends/cpu/loops.nim)
+          (conv@11,x,../src/narry/backends/cpu/loops.nim
+           (i 8)v.4@1)))))
+      (template@,B :xown.2.@9 . . .
+       (params@D
+        (param@1 :at.16 . .
+         (i@4 64).))
+       (i@B 8)
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (pat xs.2 at.16@3)))
+      (template@,C :yown.2.@9 . . .
+       (params@D
+        (param@1 :at.17 . .
+         (i@4 64).))
+       (i@B 8)
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (pat ys.2 at.17@3)))
+      (const@B,D :none.0.~5 .
+       (pragmas
+        (inject@2))
+       (i@2 8)
+       (suf@D 0 "i8"))
+      (template@,E :oown.2.@9 . . .
+       (params@D
+        (param@1 :at.18 . .
+         (i@4 64).)
+        (param@A :v.5 . .
+         (i@3 8).)).
+       (pragmas@W
+        (inject@2)).
+       (stmts@j
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.0@n,11,../src/narry/backends/cpu/loops.nim at.18@q,11,../src/narry/backends/cpu/loops.nim)v.5@w,11,../src/narry/backends/cpu/loops.nim))))body.1@,F))
+    (of@,I
+     (ranges dtInt16.0.dtyez3dct1@3)
+     (stmts@2,1
+      (const@C :nbits.1.~6 .
+       (pragmas
+        (inject@2))
+       (i@2 64)
+       (suf@D 16 "i64"))
+      (let@4,1 :xs.3 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@U,H,../src/narry/backends/cpu/buffers.nim 16))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 x.1~1 i16.0 0)))
+      (let@4,2 :ys.3 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@U,H,../src/narry/backends/cpu/buffers.nim 16))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 y.1~1 i16.0 0)))
+      (let@4,3 :os.1 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@U,H,../src/narry/backends/cpu/buffers.nim 16))
+        (notnil))
+       (call@F rowToWrite.0.numeec8t01~A
+        (ddot@2 o.1~1 i16.0 0)))
+      (let@9,4 :xlen.3~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 x.1~1 i16.0 0)))
+      (let@9,5 :ylen.3~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 y.1~1 i16.0 0)))
+      (let@9,6 :olen.3~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.1~1 i16.0 0)))
+      (template@,7 :xget.3.@9 . . .
+       (params@D
+        (param@1 :at.19 . .
+         (i@4 64).))
+       (i@B 64)
+       (pragmas@U
+        (inject@2)).
+       (stmts@h
+        (conv@5
+         (i 64)
+         (pat@1 xs.3 at.19@3))))
+      (template@,8 :xinteger.1.@9 . . .
+       (params@H
+        (param@1 :at.20 . .
+         (i@4 64).))
+       (untyped@B)
+       (pragmas@a
+        (inject@2)).
+       (stmts@n
+        (expr
+         (stmts)
+         (conv@b
+          (i 64)
+          (pat@1 xs.3 at.20@3)))))
+      (template@,9 :yget.3.@9 . . .
+       (params@D
+        (param@1 :at.21 . .
+         (i@4 64).))
+       (i@B 64)
+       (pragmas@U
+        (inject@2)).
+       (stmts@h
+        (conv@5
+         (i 64)
+         (pat@1 ys.3 at.21@3))))
+      (template@,A :oput.3.@9 . . .
+       (params@D
+        (param@1 :at.22 . .
+         (i@4 64).)
+        (param@A :v.6 . .
+         (i@3 64).)).
+       (pragmas@X
+        (inject@2)).
+       (stmts@k
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.1@o,1E,../src/narry/backends/cpu/loops.nim at.22@r,1E,../src/narry/backends/cpu/loops.nim)
+          (conv@12,1E,../src/narry/backends/cpu/loops.nim
+           (i 16)v.6@1)))))
+      (template@,B :xown.3.@9 . . .
+       (params@D
+        (param@1 :at.23 . .
+         (i@4 64).))
+       (i@B 16)
+       (pragmas@U
+        (inject@2)).
+       (stmts@h
+        (pat xs.3 at.23@3)))
+      (template@,C :yown.3.@9 . . .
+       (params@D
+        (param@1 :at.24 . .
+         (i@4 64).))
+       (i@B 16)
+       (pragmas@U
+        (inject@2)).
+       (stmts@h
+        (pat ys.3 at.24@3)))
+      (const@B,D :none.1.~5 .
+       (pragmas
+        (inject@2))
+       (i@2 16)
+       (suf@D 0 "i16"))
+      (template@,E :oown.3.@9 . . .
+       (params@D
+        (param@1 :at.25 . .
+         (i@4 64).)
+        (param@A :v.7 . .
+         (i@3 16).)).
+       (pragmas@X
+        (inject@2)).
+       (stmts@k
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.1@o,1I,../src/narry/backends/cpu/loops.nim at.25@r,1I,../src/narry/backends/cpu/loops.nim)v.7@x,1I,../src/narry/backends/cpu/loops.nim))))body.1@,F))
+    (of@,Z
+     (ranges dtInt32.0.dtyez3dct1@3)
+     (stmts@2,1
+      (const@C :nbits.2.~6 .
+       (pragmas
+        (inject@2))
+       (i@2 64)
+       (suf@D 32 "i64"))
+      (let@4,1 :xs.4 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@U,I,../src/narry/backends/cpu/buffers.nim 32))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 x.1~1 i32.0 0)))
+      (let@4,2 :ys.4 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@U,I,../src/narry/backends/cpu/buffers.nim 32))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 y.1~1 i32.0 0)))
+      (let@4,3 :os.2 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@U,I,../src/narry/backends/cpu/buffers.nim 32))
+        (notnil))
+       (call@F rowToWrite.0.numeec8t01~A
+        (ddot@2 o.1~1 i32.0 0)))
+      (let@9,4 :xlen.4~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 x.1~1 i32.0 0)))
+      (let@9,5 :ylen.4~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 y.1~1 i32.0 0)))
+      (let@9,6 :olen.4~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.1~1 i32.0 0)))
+      (template@,7 :xget.4.@9 . . .
+       (params@D
+        (param@1 :at.26 . .
+         (i@4 64).))
+       (i@B 64)
+       (pragmas@U
+        (inject@2)).
+       (stmts@h
+        (conv@5
+         (i 64)
+         (pat@1 xs.4 at.26@3))))
+      (template@,8 :xinteger.2.@9 . . .
+       (params@H
+        (param@1 :at.27 . .
+         (i@4 64).))
+       (untyped@B)
+       (pragmas@a
+        (inject@2)).
+       (stmts@n
+        (expr
+         (stmts)
+         (conv@b
+          (i 64)
+          (pat@1 xs.4 at.27@3)))))
+      (template@,9 :yget.4.@9 . . .
+       (params@D
+        (param@1 :at.28 . .
+         (i@4 64).))
+       (i@B 64)
+       (pragmas@U
+        (inject@2)).
+       (stmts@h
+        (conv@5
+         (i 64)
+         (pat@1 ys.4 at.28@3))))
+      (template@,A :oput.4.@9 . . .
+       (params@D
+        (param@1 :at.29 . .
+         (i@4 64).)
+        (param@A :v.8 . .
+         (i@3 64).)).
+       (pragmas@X
+        (inject@2)).
+       (stmts@k
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.2@o,1V,../src/narry/backends/cpu/loops.nim at.29@r,1V,../src/narry/backends/cpu/loops.nim)
+          (conv@12,1V,../src/narry/backends/cpu/loops.nim
+           (i 32)v.8@1)))))
+      (template@,B :xown.4.@9 . . .
+       (params@D
+        (param@1 :at.30 . .
+         (i@4 64).))
+       (i@B 32)
+       (pragmas@U
+        (inject@2)).
+       (stmts@h
+        (pat xs.4 at.30@3)))
+      (template@,C :yown.4.@9 . . .
+       (params@D
+        (param@1 :at.31 . .
+         (i@4 64).))
+       (i@B 32)
+       (pragmas@U
+        (inject@2)).
+       (stmts@h
+        (pat ys.4 at.31@3)))
+      (const@B,D :none.2.~5 .
+       (pragmas
+        (inject@2))
+       (i@2 32)
+       (suf@D 0 "i32"))
+      (template@,E :oown.4.@9 . . .
+       (params@D
+        (param@1 :at.32 . .
+         (i@4 64).)
+        (param@A :v.9 . .
+         (i@3 32).)).
+       (pragmas@X
+        (inject@2)).
+       (stmts@k
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.2@o,1Z,../src/narry/backends/cpu/loops.nim at.32@r,1Z,../src/narry/backends/cpu/loops.nim)v.9@x,1Z,../src/narry/backends/cpu/loops.nim))))body.1@,F))
+    (of@,q
+     (ranges dtInt64.0.dtyez3dct1@3)
+     (stmts@2,1
+      (const@C :nbits.3.~6 .
+       (pragmas
+        (inject@2))
+       (i@2 64)
+       (suf@D 64 "i64"))
+      (let@4,1 :xs.5 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@U,J,../src/narry/backends/cpu/buffers.nim 64))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 x.1~1 i64.0 0)))
+      (let@4,2 :ys.5 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@U,J,../src/narry/backends/cpu/buffers.nim 64))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 y.1~1 i64.0 0)))
+      (let@4,3 :os.3 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@U,J,../src/narry/backends/cpu/buffers.nim 64))
+        (notnil))
+       (call@F rowToWrite.0.numeec8t01~A
+        (ddot@2 o.1~1 i64.0 0)))
+      (let@9,4 :xlen.5~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 x.1~1 i64.0 0)))
+      (let@9,5 :ylen.5~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 y.1~1 i64.0 0)))
+      (let@9,6 :olen.5~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.1~1 i64.0 0)))
+      (template@,7 :xget.5.@9 . . .
+       (params@D
+        (param@1 :at.33 . .
+         (i@4 64).))
+       (i@B 64)
+       (pragmas@U
+        (inject@2)).
+       (stmts@h
+        (pat xs.5 at.33@3)))
+      (template@,8 :xinteger.3.@9 . . .
+       (params@H
+        (param@1 :at.34 . .
+         (i@4 64).))
+       (untyped@B)
+       (pragmas@a
+        (inject@2)).
+       (stmts@n
+        (expr
+         (stmts)
+         (pat@W xs.5 at.34@3))))
+      (template@,9 :yget.5.@9 . . .
+       (params@D
+        (param@1 :at.35 . .
+         (i@4 64).))
+       (i@B 64)
+       (pragmas@U
+        (inject@2)).
+       (stmts@h
+        (pat ys.5 at.35@3)))
+      (template@,A :oput.5.@9 . . .
+       (params@D
+        (param@1 :at.36 . .
+         (i@4 64).)
+        (param@A :v.10 . .
+         (i@3 64).)).
+       (pragmas@X
+        (inject@2)).
+       (stmts@k
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.3@o,1m,../src/narry/backends/cpu/loops.nim at.36@r,1m,../src/narry/backends/cpu/loops.nim)v.10@x,1m,../src/narry/backends/cpu/loops.nim))))
+      (template@,B :xown.5.@9 . . .
+       (params@D
+        (param@1 :at.37 . .
+         (i@4 64).))
+       (i@B 64)
+       (pragmas@U
+        (inject@2)).
+       (stmts@h
+        (pat xs.5 at.37@3)))
+      (template@,C :yown.5.@9 . . .
+       (params@D
+        (param@1 :at.38 . .
+         (i@4 64).))
+       (i@B 64)
+       (pragmas@U
+        (inject@2)).
+       (stmts@h
+        (pat ys.5 at.38@3)))
+      (const@B,D :none.3.~5 .
+       (pragmas
+        (inject@2))
+       (i@2 64)
+       (suf@D 0 "i64"))
+      (template@,E :oown.5.@9 . . .
+       (params@D
+        (param@1 :at.39 . .
+         (i@4 64).)
+        (param@A :v.11 . .
+         (i@3 64).)).
+       (pragmas@X
+        (inject@2)).
+       (stmts@k
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.3@o,1q,../src/narry/backends/cpu/loops.nim at.39@r,1q,../src/narry/backends/cpu/loops.nim)v.11@x,1q,../src/narry/backends/cpu/loops.nim))))body.1@,F))
+    (else@,17
+     (stmts@6
+      (discard .))))))
+ (template@,1t :unsignedTrio.0.@9 x . .
+  (params@M
+   (param@1 :x.2 . .
+    (ref@C,8,../src/narry/backends/cpu/buffers.nim Buffer.Obj.0.bufycwoyy1@4
+     (notnil)).)
+   (param@4 :y.2 . .
+    (ref@C,8,../src/narry/backends/cpu/buffers.nim Buffer.Obj.0.bufycwoyy1@4
+     (notnil)).)
+   (param@7 :o.2 . .
+    (ref@C,8,../src/narry/backends/cpu/buffers.nim Buffer.Obj.0.bufycwoyy1@4
+     (notnil)).)
+   (param@I :body.2 . .
+    (untyped@6).)). . .
+  (stmts@2,1
+   (case
+    (ddot@6 x.2~1 dtype.0 0)
+    (of@,1
+     (ranges dtUint8.0.dtyez3dct1@3)
+     (stmts@2,1
+      (const@C :nbits.4.~6 .
+       (pragmas
+        (inject@2))
+       (i@2 64)
+       (suf@D 8 "i64"))
+      (let@4,1 :xs.6 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@T,K,../src/narry/backends/cpu/buffers.nim 8))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 x.2~1 u8.0 0)))
+      (let@4,2 :ys.6 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@T,K,../src/narry/backends/cpu/buffers.nim 8))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 y.2~1 u8.0 0)))
+      (let@4,3 :os.4 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@T,K,../src/narry/backends/cpu/buffers.nim 8))
+        (notnil))
+       (call@F rowToWrite.0.numeec8t01~A
+        (ddot@2 o.2~1 u8.0 0)))
+      (let@9,4 :xlen.6~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@H len.0.numeec8t01@1
+        (ddot~3 x.2~1 u8.0 0)))
+      (let@9,5 :ylen.6~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@H len.0.numeec8t01@1
+        (ddot~3 y.2~1 u8.0 0)))
+      (let@9,6 :olen.6~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@H len.0.numeec8t01@1
+        (ddot~3 o.2~1 u8.0 0)))
+      (template@,7 :xget.6.@9 . . .
+       (params@D
+        (param@1 :at.40 . .
+         (i@4 64).))
+       (u@B 64)
+       (pragmas@V
+        (inject@2)).
+       (stmts@i
+        (conv@6
+         (u 64)
+         (pat@1 xs.6 at.40@3))))
+      (template@,8 :xinteger.4.@9 . . .
+       (params@H
+        (param@1 :at.41 . .
+         (i@4 64).))
+       (untyped@B)
+       (pragmas@a
+        (inject@2)).
+       (stmts@n
+        (expr
+         (stmts)
+         (conv@c
+          (u 64)
+          (pat@1 xs.6 at.41@3)))))
+      (template@,9 :yget.6.@9 . . .
+       (params@D
+        (param@1 :at.42 . .
+         (i@4 64).))
+       (u@B 64)
+       (pragmas@V
+        (inject@2)).
+       (stmts@i
+        (conv@6
+         (u 64)
+         (pat@1 ys.6 at.42@3))))
+      (template@,A :oput.6.@9 . . .
+       (params@D
+        (param@1 :at.43 . .
+         (i@4 64).)
+        (param@A :v.12 . .
+         (u@3 64).)).
+       (pragmas@Y
+        (inject@2)).
+       (stmts@l
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.4@p,27,../src/narry/backends/cpu/loops.nim at.43@s,27,../src/narry/backends/cpu/loops.nim)
+          (conv@13,27,../src/narry/backends/cpu/loops.nim
+           (u 8)v.12@1)))))
+      (template@,B :xown.6.@9 . . .
+       (params@D
+        (param@1 :at.44 . .
+         (i@4 64).))
+       (u@B 8)
+       (pragmas@U
+        (inject@2)).
+       (stmts@h
+        (pat xs.6 at.44@3)))
+      (template@,C :yown.6.@9 . . .
+       (params@D
+        (param@1 :at.45 . .
+         (i@4 64).))
+       (u@B 8)
+       (pragmas@U
+        (inject@2)).
+       (stmts@h
+        (pat ys.6 at.45@3)))
+      (const@B,D :none.4.~5 .
+       (pragmas
+        (inject@2))
+       (u@2 8)
+       (suf@D 0u "u8"))
+      (template@,E :oown.6.@9 . . .
+       (params@D
+        (param@1 :at.46 . .
+         (i@4 64).)
+        (param@A :v.13 . .
+         (u@3 8).)).
+       (pragmas@X
+        (inject@2)).
+       (stmts@k
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.4@o,2B,../src/narry/backends/cpu/loops.nim at.46@r,2B,../src/narry/backends/cpu/loops.nim)v.13@x,2B,../src/narry/backends/cpu/loops.nim))))body.2@,F))
+    (of@,I
+     (ranges dtUint16.0.dtyez3dct1@3)
+     (stmts@2,1
+      (const@C :nbits.5.~6 .
+       (pragmas
+        (inject@2))
+       (i@2 64)
+       (suf@D 16 "i64"))
+      (let@4,1 :xs.7 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@V,L,../src/narry/backends/cpu/buffers.nim 16))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 x.2~1 u16.0 0)))
+      (let@4,2 :ys.7 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@V,L,../src/narry/backends/cpu/buffers.nim 16))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 y.2~1 u16.0 0)))
+      (let@4,3 :os.5 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@V,L,../src/narry/backends/cpu/buffers.nim 16))
+        (notnil))
+       (call@F rowToWrite.0.numeec8t01~A
+        (ddot@2 o.2~1 u16.0 0)))
+      (let@9,4 :xlen.7~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 x.2~1 u16.0 0)))
+      (let@9,5 :ylen.7~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 y.2~1 u16.0 0)))
+      (let@9,6 :olen.7~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.2~1 u16.0 0)))
+      (template@,7 :xget.7.@9 . . .
+       (params@D
+        (param@1 :at.47 . .
+         (i@4 64).))
+       (u@B 64)
+       (pragmas@V
+        (inject@2)).
+       (stmts@i
+        (conv@6
+         (u 64)
+         (pat@1 xs.7 at.47@3))))
+      (template@,8 :xinteger.5.@9 . . .
+       (params@H
+        (param@1 :at.48 . .
+         (i@4 64).))
+       (untyped@B)
+       (pragmas@a
+        (inject@2)).
+       (stmts@n
+        (expr
+         (stmts)
+         (conv@c
+          (u 64)
+          (pat@1 xs.7 at.48@3)))))
+      (template@,9 :yget.7.@9 . . .
+       (params@D
+        (param@1 :at.49 . .
+         (i@4 64).))
+       (u@B 64)
+       (pragmas@V
+        (inject@2)).
+       (stmts@i
+        (conv@6
+         (u 64)
+         (pat@1 ys.7 at.49@3))))
+      (template@,A :oput.7.@9 . . .
+       (params@D
+        (param@1 :at.50 . .
+         (i@4 64).)
+        (param@A :v.14 . .
+         (u@3 64).)).
+       (pragmas@Y
+        (inject@2)).
+       (stmts@l
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.5@p,2O,../src/narry/backends/cpu/loops.nim at.50@s,2O,../src/narry/backends/cpu/loops.nim)
+          (conv@14,2O,../src/narry/backends/cpu/loops.nim
+           (u 16)v.14@1)))))
+      (template@,B :xown.7.@9 . . .
+       (params@D
+        (param@1 :at.51 . .
+         (i@4 64).))
+       (u@B 16)
+       (pragmas@V
+        (inject@2)).
+       (stmts@i
+        (pat xs.7 at.51@3)))
+      (template@,C :yown.7.@9 . . .
+       (params@D
+        (param@1 :at.52 . .
+         (i@4 64).))
+       (u@B 16)
+       (pragmas@V
+        (inject@2)).
+       (stmts@i
+        (pat ys.7 at.52@3)))
+      (const@B,D :none.5.~5 .
+       (pragmas
+        (inject@2))
+       (u@2 16)
+       (suf@D 0u "u16"))
+      (template@,E :oown.7.@9 . . .
+       (params@D
+        (param@1 :at.53 . .
+         (i@4 64).)
+        (param@A :v.15 . .
+         (u@3 16).)).
+       (pragmas@Y
+        (inject@2)).
+       (stmts@l
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.5@p,2S,../src/narry/backends/cpu/loops.nim at.53@s,2S,../src/narry/backends/cpu/loops.nim)v.15@y,2S,../src/narry/backends/cpu/loops.nim))))body.2@,F))
+    (of@,Z
+     (ranges dtUint32.0.dtyez3dct1@3)
+     (stmts@2,1
+      (const@C :nbits.6.~6 .
+       (pragmas
+        (inject@2))
+       (i@2 64)
+       (suf@D 32 "i64"))
+      (let@4,1 :xs.8 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@V,M,../src/narry/backends/cpu/buffers.nim 32))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 x.2~1 u32.0 0)))
+      (let@4,2 :ys.8 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@V,M,../src/narry/backends/cpu/buffers.nim 32))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 y.2~1 u32.0 0)))
+      (let@4,3 :os.6 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@V,M,../src/narry/backends/cpu/buffers.nim 32))
+        (notnil))
+       (call@F rowToWrite.0.numeec8t01~A
+        (ddot@2 o.2~1 u32.0 0)))
+      (let@9,4 :xlen.8~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 x.2~1 u32.0 0)))
+      (let@9,5 :ylen.8~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 y.2~1 u32.0 0)))
+      (let@9,6 :olen.8~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.2~1 u32.0 0)))
+      (template@,7 :xget.8.@9 . . .
+       (params@D
+        (param@1 :at.54 . .
+         (i@4 64).))
+       (u@B 64)
+       (pragmas@V
+        (inject@2)).
+       (stmts@i
+        (conv@6
+         (u 64)
+         (pat@1 xs.8 at.54@3))))
+      (template@,8 :xinteger.6.@9 . . .
+       (params@H
+        (param@1 :at.55 . .
+         (i@4 64).))
+       (untyped@B)
+       (pragmas@a
+        (inject@2)).
+       (stmts@n
+        (expr
+         (stmts)
+         (conv@c
+          (u 64)
+          (pat@1 xs.8 at.55@3)))))
+      (template@,9 :yget.8.@9 . . .
+       (params@D
+        (param@1 :at.56 . .
+         (i@4 64).))
+       (u@B 64)
+       (pragmas@V
+        (inject@2)).
+       (stmts@i
+        (conv@6
+         (u 64)
+         (pat@1 ys.8 at.56@3))))
+      (template@,A :oput.8.@9 . . .
+       (params@D
+        (param@1 :at.57 . .
+         (i@4 64).)
+        (param@A :v.16 . .
+         (u@3 64).)).
+       (pragmas@Y
+        (inject@2)).
+       (stmts@l
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.6@p,2f,../src/narry/backends/cpu/loops.nim at.57@s,2f,../src/narry/backends/cpu/loops.nim)
+          (conv@14,2f,../src/narry/backends/cpu/loops.nim
+           (u 32)v.16@1)))))
+      (template@,B :xown.8.@9 . . .
+       (params@D
+        (param@1 :at.58 . .
+         (i@4 64).))
+       (u@B 32)
+       (pragmas@V
+        (inject@2)).
+       (stmts@i
+        (pat xs.8 at.58@3)))
+      (template@,C :yown.8.@9 . . .
+       (params@D
+        (param@1 :at.59 . .
+         (i@4 64).))
+       (u@B 32)
+       (pragmas@V
+        (inject@2)).
+       (stmts@i
+        (pat ys.8 at.59@3)))
+      (const@B,D :none.6.~5 .
+       (pragmas
+        (inject@2))
+       (u@2 32)
+       (suf@D 0u "u32"))
+      (template@,E :oown.8.@9 . . .
+       (params@D
+        (param@1 :at.60 . .
+         (i@4 64).)
+        (param@A :v.17 . .
+         (u@3 32).)).
+       (pragmas@Y
+        (inject@2)).
+       (stmts@l
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.6@p,2j,../src/narry/backends/cpu/loops.nim at.60@s,2j,../src/narry/backends/cpu/loops.nim)v.17@y,2j,../src/narry/backends/cpu/loops.nim))))body.2@,F))
+    (of@,q
+     (ranges dtUint64.0.dtyez3dct1@3)
+     (stmts@2,1
+      (const@C :nbits.7.~6 .
+       (pragmas
+        (inject@2))
+       (i@2 64)
+       (suf@D 64 "i64"))
+      (let@4,1 :xs.9 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@V,N,../src/narry/backends/cpu/buffers.nim 64))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 x.2~1 u64.0 0)))
+      (let@4,2 :ys.9 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@V,N,../src/narry/backends/cpu/buffers.nim 64))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 y.2~1 u64.0 0)))
+      (let@4,3 :os.7 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@V,N,../src/narry/backends/cpu/buffers.nim 64))
+        (notnil))
+       (call@F rowToWrite.0.numeec8t01~A
+        (ddot@2 o.2~1 u64.0 0)))
+      (let@9,4 :xlen.9~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 x.2~1 u64.0 0)))
+      (let@9,5 :ylen.9~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 y.2~1 u64.0 0)))
+      (let@9,6 :olen.9~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.2~1 u64.0 0)))
+      (template@,7 :xget.9.@9 . . .
+       (params@D
+        (param@1 :at.61 . .
+         (i@4 64).))
+       (u@B 64)
+       (pragmas@V
+        (inject@2)).
+       (stmts@i
+        (pat xs.9 at.61@3)))
+      (template@,8 :xinteger.7.@9 . . .
+       (params@H
+        (param@1 :at.62 . .
+         (i@4 64).))
+       (untyped@B)
+       (pragmas@a
+        (inject@2)).
+       (stmts@n
+        (expr
+         (stmts)
+         (pat@W xs.9 at.62@3))))
+      (template@,9 :yget.9.@9 . . .
+       (params@D
+        (param@1 :at.63 . .
+         (i@4 64).))
+       (u@B 64)
+       (pragmas@V
+        (inject@2)).
+       (stmts@i
+        (pat ys.9 at.63@3)))
+      (template@,A :oput.9.@9 . . .
+       (params@D
+        (param@1 :at.64 . .
+         (i@4 64).)
+        (param@A :v.18 . .
+         (u@3 64).)).
+       (pragmas@Y
+        (inject@2)).
+       (stmts@l
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.7@p,2w,../src/narry/backends/cpu/loops.nim at.64@s,2w,../src/narry/backends/cpu/loops.nim)v.18@y,2w,../src/narry/backends/cpu/loops.nim))))
+      (template@,B :xown.9.@9 . . .
+       (params@D
+        (param@1 :at.65 . .
+         (i@4 64).))
+       (u@B 64)
+       (pragmas@V
+        (inject@2)).
+       (stmts@i
+        (pat xs.9 at.65@3)))
+      (template@,C :yown.9.@9 . . .
+       (params@D
+        (param@1 :at.66 . .
+         (i@4 64).))
+       (u@B 64)
+       (pragmas@V
+        (inject@2)).
+       (stmts@i
+        (pat ys.9 at.66@3)))
+      (const@B,D :none.7.~5 .
+       (pragmas
+        (inject@2))
+       (u@2 64)
+       (suf@D 0u "u64"))
+      (template@,E :oown.9.@9 . . .
+       (params@D
+        (param@1 :at.67 . .
+         (i@4 64).)
+        (param@A :v.19 . .
+         (u@3 64).)).
+       (pragmas@Y
+        (inject@2)).
+       (stmts@l
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.7@p,30,../src/narry/backends/cpu/loops.nim at.67@s,30,../src/narry/backends/cpu/loops.nim)v.19@y,30,../src/narry/backends/cpu/loops.nim))))body.2@,F))
+    (else@,17
+     (stmts@6
+      (discard .))))))
+ (template@,36 :complexTrio.0.@9 x . .
+  (params@L
+   (param@1 :x.3 . .
+    (ref@C,8,../src/narry/backends/cpu/buffers.nim Buffer.Obj.0.bufycwoyy1@4
+     (notnil)).)
+   (param@4 :y.3 . .
+    (ref@C,8,../src/narry/backends/cpu/buffers.nim Buffer.Obj.0.bufycwoyy1@4
+     (notnil)).)
+   (param@7 :o.3 . .
+    (ref@C,8,../src/narry/backends/cpu/buffers.nim Buffer.Obj.0.bufycwoyy1@4
+     (notnil)).)
+   (param@I :body.3 . .
+    (untyped@6).)). . .
+  (stmts@2,1
+   (case
+    (ddot@6 x.3~1 dtype.0 0)
+    (of@,1
+     (ranges dtFloat32.0.dtyez3dct1@3)
+     (stmts@2,1
+      (const@D :narrow.0.~7 .
+       (pragmas
+        (inject@2))
+       (bool@M,h,/root/.local/nimony/lib/std/system/basic_types.nim)
+       (true@D))
+      (let@4,1 :xs.10 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (f@W,O,../src/narry/backends/cpu/buffers.nim 32))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 x.3~1 f32.0 0)))
+      (let@4,2 :ys.10 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (f@W,O,../src/narry/backends/cpu/buffers.nim 32))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 y.3~1 f32.0 0)))
+      (let@4,3 :os.8 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (f@W,O,../src/narry/backends/cpu/buffers.nim 32))
+        (notnil))
+       (call@F rowToWrite.0.numeec8t01~A
+        (ddot@2 o.3~1 f32.0 0)))
+      (let@9,4 :xlen.10~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (div@N
+        (i@I,17,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (call~5 len.0.numeec8t01@1
+         (ddot~4 x.3~1 f32.0 0))2@4))
+      (let@9,5 :ylen.10~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (div@N
+        (i@I,17,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (call~5 len.0.numeec8t01@1
+         (ddot~4 y.3~1 f32.0 0))2@4))
+      (let@9,6 :olen.10~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (div@N
+        (i@I,17,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (call~5 len.0.numeec8t01@1
+         (ddot~4 o.3~1 f32.0 0))2@4))
+      (template@,7 :xnum.0.@9 . . .
+       (params@D
+        (param@1 :at.68 . .
+         (i@4 64).))Complex.0.Ilfacl51.coml2yl7h1@J,L,../src/narry/complexkernels.nim
+       (pragmas@V
+        (inject@2)).
+       (stmts@i
+        (call@6 number.0.coml2yl7h1~6
+         (conv@6
+          (f 64)
+          (pat@1 xs.10
+           (mul@5
+            (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.68@2)))
+         (conv@P
+          (f 64)
+          (pat@1 xs.10
+           (add@A
+            (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+            (mul~5
+             (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.68@2)1@2))))))
+      (template@,8 :ynum.0.@9 . . .
+       (params@D
+        (param@1 :at.69 . .
+         (i@4 64).))Complex.0.Ilfacl51.coml2yl7h1@J,L,../src/narry/complexkernels.nim
+       (pragmas@V
+        (inject@2)).
+       (stmts@i
+        (call@6 number.0.coml2yl7h1~6
+         (conv@6
+          (f 64)
+          (pat@1 ys.10
+           (mul@5
+            (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.69@2)))
+         (conv@P
+          (f 64)
+          (pat@1 ys.10
+           (add@A
+            (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+            (mul~5
+             (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.69@2)1@2))))))
+      (template@,9 :xre.0.@9 . . .
+       (params@C
+        (param@1 :at.70 . .
+         (i@4 64).))
+       (f@B 64)
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (conv@5
+         (f 64)
+         (pat@1 xs.10
+          (mul@5
+           (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.70@2)))))
+      (template@,A :xim.0.@9 . . .
+       (params@C
+        (param@1 :at.71 . .
+         (i@4 64).))
+       (f@B 64)
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (conv@5
+         (f 64)
+         (pat@1 xs.10
+          (add@A
+           (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+           (mul~5
+            (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.71@2)1@2)))))
+      (template@,B :yre.0.@9 . . .
+       (params@C
+        (param@1 :at.72 . .
+         (i@4 64).))
+       (f@B 64)
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (conv@5
+         (f 64)
+         (pat@1 ys.10
+          (mul@5
+           (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.72@2)))))
+      (template@,C :yim.0.@9 . . .
+       (params@C
+        (param@1 :at.73 . .
+         (i@4 64).))
+       (f@B 64)
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (conv@5
+         (f 64)
+         (pat@1 ys.10
+          (add@A
+           (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+           (mul~5
+            (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.73@2)1@2)))))
+      (template@,D :ore.0.@9 . . .
+       (params@C
+        (param@1 :at.74 . .
+         (i@4 64).))
+       (f@B 64)
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (conv@5
+         (f 64)
+         (pat@1 os.8
+          (mul@5
+           (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.74@2)))))
+      (template@,E :oim.0.@9 . . .
+       (params@C
+        (param@1 :at.75 . .
+         (i@4 64).))
+       (f@B 64)
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (conv@5
+         (f 64)
+         (pat@1 os.8
+          (add@A
+           (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+           (mul~5
+            (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.75@2)1@2)))))
+      (template@,F :opair.0.@9 . . .
+       (params@E
+        (param@1 :at.76 . .
+         (i@4 64).)
+        (param@A :re.0 . .
+         (f@8 64).)
+        (param@E :im.0 . .
+         (f@4 64).)).
+       (pragmas@d
+        (inject@2)).
+       (stmts@2,1
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.8@6,3Q,../src/narry/backends/cpu/loops.nim
+           (mul@B,3Q,../src/narry/backends/cpu/loops.nim
+            (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.76@2))
+          (call@P,3Q,../src/narry/backends/cpu/loops.nim single.1.sincritmb~6 re.0@1)))
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.8@6,3R,../src/narry/backends/cpu/loops.nim
+           (add@G,3R,../src/narry/backends/cpu/loops.nim
+            (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+            (mul~5
+             (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.76@2)1@2))
+          (call@T,3R,../src/narry/backends/cpu/loops.nim single.1.sincritmb~6 im.0@1)))))
+      (template@,I :onum.0.@9 . . .
+       (params@D
+        (param@1 :at.77 . .
+         (i@4 64).)
+        (param@A :v.20 . . Complex.0.Ilfacl51.coml2yl7h1@J,L,../src/narry/complexkernels.nim .)).
+       (pragmas@Y
+        (inject@2)).
+       (stmts@2,1
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.8@6,3T,../src/narry/backends/cpu/loops.nim
+           (mul@B,3T,../src/narry/backends/cpu/loops.nim
+            (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.77@2))
+          (call@P,3T,../src/narry/backends/cpu/loops.nim single.1.sincritmb~6
+           (dot@2 v.20~1 re.0 0))))
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.8@6,3U,../src/narry/backends/cpu/loops.nim
+           (add@G,3U,../src/narry/backends/cpu/loops.nim
+            (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+            (mul~5
+             (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.77@2)1@2))
+          (call@T,3U,../src/narry/backends/cpu/loops.nim single.1.sincritmb~6
+           (dot@2 v.20~1 im.0 0))))))body.3@,L))
+    (of@,O
+     (ranges dtFloat64.0.dtyez3dct1@3)
+     (stmts@2,1
+      (const@D :narrow.1.~7 .
+       (pragmas
+        (inject@2))
+       (bool@C,h,/root/.local/nimony/lib/std/system/basic_types.nim)
+       (false@D))
+      (let@4,1 :xs.11 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (f@W,P,../src/narry/backends/cpu/buffers.nim 64))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 x.3~1 f64.0 0)))
+      (let@4,2 :ys.11 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (f@W,P,../src/narry/backends/cpu/buffers.nim 64))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 y.3~1 f64.0 0)))
+      (let@4,3 :os.9 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (f@W,P,../src/narry/backends/cpu/buffers.nim 64))
+        (notnil))
+       (call@F rowToWrite.0.numeec8t01~A
+        (ddot@2 o.3~1 f64.0 0)))
+      (let@9,4 :xlen.11~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (div@N
+        (i@I,17,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (call~5 len.0.numeec8t01@1
+         (ddot~4 x.3~1 f64.0 0))2@4))
+      (let@9,5 :ylen.11~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (div@N
+        (i@I,17,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (call~5 len.0.numeec8t01@1
+         (ddot~4 y.3~1 f64.0 0))2@4))
+      (let@9,6 :olen.11~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (div@N
+        (i@I,17,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (call~5 len.0.numeec8t01@1
+         (ddot~4 o.3~1 f64.0 0))2@4))
+      (template@,7 :xnum.1.@9 . . .
+       (params@D
+        (param@1 :at.78 . .
+         (i@4 64).))Complex.0.Ilfacl51.coml2yl7h1@J,L,../src/narry/complexkernels.nim
+       (pragmas@V
+        (inject@2)).
+       (stmts@i
+        (call@6 number.0.coml2yl7h1~6
+         (pat@1 xs.11
+          (mul@5
+           (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.78@2))
+         (pat@D xs.11
+          (add@A
+           (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+           (mul~5
+            (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.78@2)1@2)))))
+      (template@,8 :ynum.1.@9 . . .
+       (params@D
+        (param@1 :at.79 . .
+         (i@4 64).))Complex.0.Ilfacl51.coml2yl7h1@J,L,../src/narry/complexkernels.nim
+       (pragmas@V
+        (inject@2)).
+       (stmts@i
+        (call@6 number.0.coml2yl7h1~6
+         (pat@1 ys.11
+          (mul@5
+           (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.79@2))
+         (pat@D ys.11
+          (add@A
+           (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+           (mul~5
+            (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.79@2)1@2)))))
+      (template@,9 :xre.1.@9 . . .
+       (params@C
+        (param@1 :at.80 . .
+         (i@4 64).))
+       (f@B 64)
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (pat xs.11
+         (mul@5
+          (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.80@2))))
+      (template@,A :xim.1.@9 . . .
+       (params@C
+        (param@1 :at.81 . .
+         (i@4 64).))
+       (f@B 64)
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (pat xs.11
+         (add@A
+          (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (mul~5
+           (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.81@2)1@2))))
+      (template@,B :yre.1.@9 . . .
+       (params@C
+        (param@1 :at.82 . .
+         (i@4 64).))
+       (f@B 64)
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (pat ys.11
+         (mul@5
+          (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.82@2))))
+      (template@,C :yim.1.@9 . . .
+       (params@C
+        (param@1 :at.83 . .
+         (i@4 64).))
+       (f@B 64)
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (pat ys.11
+         (add@A
+          (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (mul~5
+           (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.83@2)1@2))))
+      (template@,D :ore.1.@9 . . .
+       (params@C
+        (param@1 :at.84 . .
+         (i@4 64).))
+       (f@B 64)
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (pat os.9
+         (mul@5
+          (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.84@2))))
+      (template@,E :oim.1.@9 . . .
+       (params@C
+        (param@1 :at.85 . .
+         (i@4 64).))
+       (f@B 64)
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (pat os.9
+         (add@A
+          (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (mul~5
+           (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.85@2)1@2))))
+      (template@,F :opair.1.@9 . . .
+       (params@E
+        (param@1 :at.86 . .
+         (i@4 64).)
+        (param@A :re.1 . .
+         (f@8 64).)
+        (param@E :im.1 . .
+         (f@4 64).)).
+       (pragmas@d
+        (inject@2)).
+       (stmts@2,1
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.9@6,3n,../src/narry/backends/cpu/loops.nim
+           (mul@B,3n,../src/narry/backends/cpu/loops.nim
+            (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.86@2))re.1@J,3n,../src/narry/backends/cpu/loops.nim))
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.9@6,3o,../src/narry/backends/cpu/loops.nim
+           (add@G,3o,../src/narry/backends/cpu/loops.nim
+            (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+            (mul~5
+             (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.86@2)1@2))im.1@N,3o,../src/narry/backends/cpu/loops.nim))))
+      (template@,I :onum.1.@9 . . .
+       (params@D
+        (param@1 :at.87 . .
+         (i@4 64).)
+        (param@A :v.21 . . Complex.0.Ilfacl51.coml2yl7h1@J,L,../src/narry/complexkernels.nim .)).
+       (pragmas@Y
+        (inject@2)).
+       (stmts@2,1
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.9@6,3q,../src/narry/backends/cpu/loops.nim
+           (mul@B,3q,../src/narry/backends/cpu/loops.nim
+            (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.87@2))
+          (dot@K,3q,../src/narry/backends/cpu/loops.nim v.21~1 re.0 0)))
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.9@6,3r,../src/narry/backends/cpu/loops.nim
+           (add@G,3r,../src/narry/backends/cpu/loops.nim
+            (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+            (mul~5
+             (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 at.87@2)1@2))
+          (dot@O,3r,../src/narry/backends/cpu/loops.nim v.21~1 im.0 0)))))body.3@,L))
+    (else@,l
+     (stmts@6
+      (discard .))))))
+ (template@,3x :floatOut.0.@9 x . .
+  (params@I
+   (param@1 :o.4 . .
+    (ref@C,8,../src/narry/backends/cpu/buffers.nim Buffer.Obj.0.bufycwoyy1@4
+     (notnil)).)
+   (param@C :body.4 . .
+    (untyped@6).)). . .
+  (stmts@2,1
+   (case
+    (ddot@6 o.4~1 dtype.0 0)
+    (of@,1
+     (ranges dtFloat32.0.dtyez3dct1@3)
+     (stmts@2,1
+      (let@4 :outs.0 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (f@W,O,../src/narry/backends/cpu/buffers.nim 32))
+        (notnil))
+       (call@H rowToWrite.0.numeec8t01~A
+        (ddot@2 o.4~1 f32.0 0)))
+      (let@B,1 :outlen.0~7 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.4~1 f32.0 0)))
+      (template@,2 :put.0.@9 . . .
+       (params@C
+        (param@1 :at.88 . .
+         (i@4 64).)
+        (param@A :v.22 . .
+         (f@3 64).)).
+       (pragmas@W
+        (inject@2)).
+       (stmts@j
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 outs.0@n,43,../src/narry/backends/cpu/loops.nim at.88@s,43,../src/narry/backends/cpu/loops.nim)
+          (call@14,43,../src/narry/backends/cpu/loops.nim single.1.sincritmb~6 v.22@1)))))body.4@,3))
+    (of@,6
+     (ranges dtFloat64.0.dtyez3dct1@3)
+     (stmts@2,1
+      (let@4 :outs.1 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (f@W,P,../src/narry/backends/cpu/buffers.nim 64))
+        (notnil))
+       (call@H rowToWrite.0.numeec8t01~A
+        (ddot@2 o.4~1 f64.0 0)))
+      (let@B,1 :outlen.1~7 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.4~1 f64.0 0)))
+      (template@,2 :put.1.@9 . . .
+       (params@C
+        (param@1 :at.89 . .
+         (i@4 64).)
+        (param@A :v.23 . .
+         (f@3 64).)).
+       (pragmas@W
+        (inject@2)).
+       (stmts@j
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 outs.1@n,48,../src/narry/backends/cpu/loops.nim at.89@s,48,../src/narry/backends/cpu/loops.nim)v.23@y,48,../src/narry/backends/cpu/loops.nim))))body.4@,3))
+    (else@,B
+     (stmts@6
+      (discard .))))))
+ (template@,4B :signedOut.0.@9 x . .
+  (params@J
+   (param@1 :o.5 . .
+    (ref@C,8,../src/narry/backends/cpu/buffers.nim Buffer.Obj.0.bufycwoyy1@4
+     (notnil)).)
+   (param@C :body.5 . .
+    (untyped@6).)). . .
+  (stmts@2,1
+   (case
+    (ddot@6 o.5~1 dtype.0 0)
+    (of@,1
+     (ranges dtInt8.0.dtyez3dct1@3)
+     (stmts@2,1
+      (const@C :obits.0.~6 .
+       (pragmas
+        (inject@2))
+       (i@2 64)
+       (suf@D 8 "i64"))
+      (let@4,1 :outs.2 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@S,G,../src/narry/backends/cpu/buffers.nim 8))
+        (notnil))
+       (call@H rowToWrite.0.numeec8t01~A
+        (ddot@2 o.5~1 i8.0 0)))
+      (let@B,2 :outlen.2~7 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@H len.0.numeec8t01@1
+        (ddot~3 o.5~1 i8.0 0)))
+      (template@,3 :put.2.@9 . . .
+       (params@C
+        (param@1 :at.90 . .
+         (i@4 64).)
+        (param@A :v.24 . .
+         (i@3 64).)).
+       (pragmas@W
+        (inject@2)).
+       (stmts@j
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 outs.2@n,4I,../src/narry/backends/cpu/loops.nim at.90@s,4I,../src/narry/backends/cpu/loops.nim)
+          (conv@12,4I,../src/narry/backends/cpu/loops.nim
+           (i 8)v.24@1)))))
+      (template@,4 :putInteger.0.@9 . . .
+       (params@J
+        (param@1 :at.91 . .
+         (i@4 64).)
+        (param@A :v.25 . .
+         (untyped@3).)).
+       (pragmas@f
+        (inject@2)).
+       (stmts@s
+        (call
+         (ochoice \5B\5D=.0.sysvq0asl \5B\5D=.1.sysvq0asl \5B\5D=.2.sysvq0asl \5B\5D=.3.sysvq0asl \5B\5D=.4.sysvq0asl \5B\5D=.5.sysvq0asl \5B\5D=.6.sysvq0asl \5B\5D=.7.sysvq0asl \5B\5D=.8.sysvq0asl \5B\5D=.9.sysvq0asl \5B\5D=.10.sysvq0asl \5B\5D=.11.sysvq0asl \5B\5D=.12.sysvq0asl \5B\5D=.13.sysvq0asl \5B\5D=.14.sysvq0asl \5B\5D=.15.sysvq0asl \5B\5D=.16.sysvq0asl \5B\5D=.17.sysvq0asl \5B\5D=.0.numeec8t01)outs.2 at.91@5
+         (call@M wrappedInt8.0.wraio4z7v1~B v.25@1))))
+      (template@,5 :putFloat.0.@9 . . .
+       (params@H
+        (param@1 :at.92 . .
+         (i@4 64).)
+        (param@A :v.26 . .
+         (f@3 64).)).
+       (pragmas@b
+        (inject@2)).
+       (stmts@o
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 outs.2@s,4K,../src/narry/backends/cpu/loops.nim at.92@x,4K,../src/narry/backends/cpu/loops.nim)
+          (call@1C,4K,../src/narry/backends/cpu/loops.nim wholeInt8.0.wraio4z7v1~9
+           (call@8 clamped.0.kerwu16of~7 v.26@1 -128.0@4 127.0@C))))))body.5@,6))
+    (of@,9
+     (ranges dtInt16.0.dtyez3dct1@3)
+     (stmts@2,1
+      (const@C :obits.1.~6 .
+       (pragmas
+        (inject@2))
+       (i@2 64)
+       (suf@D 16 "i64"))
+      (let@4,1 :outs.3 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@U,H,../src/narry/backends/cpu/buffers.nim 16))
+        (notnil))
+       (call@H rowToWrite.0.numeec8t01~A
+        (ddot@2 o.5~1 i16.0 0)))
+      (let@B,2 :outlen.3~7 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.5~1 i16.0 0)))
+      (template@,3 :put.3.@9 . . .
+       (params@C
+        (param@1 :at.93 . .
+         (i@4 64).)
+        (param@A :v.27 . .
+         (i@3 64).)).
+       (pragmas@W
+        (inject@2)).
+       (stmts@j
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 outs.3@n,4Q,../src/narry/backends/cpu/loops.nim at.93@s,4Q,../src/narry/backends/cpu/loops.nim)
+          (conv@13,4Q,../src/narry/backends/cpu/loops.nim
+           (i 16)v.27@1)))))
+      (template@,4 :putInteger.1.@9 . . .
+       (params@J
+        (param@1 :at.94 . .
+         (i@4 64).)
+        (param@A :v.28 . .
+         (untyped@3).)).
+       (pragmas@f
+        (inject@2)).
+       (stmts@s
+        (call
+         (ochoice \5B\5D=.0.sysvq0asl \5B\5D=.1.sysvq0asl \5B\5D=.2.sysvq0asl \5B\5D=.3.sysvq0asl \5B\5D=.4.sysvq0asl \5B\5D=.5.sysvq0asl \5B\5D=.6.sysvq0asl \5B\5D=.7.sysvq0asl \5B\5D=.8.sysvq0asl \5B\5D=.9.sysvq0asl \5B\5D=.10.sysvq0asl \5B\5D=.11.sysvq0asl \5B\5D=.12.sysvq0asl \5B\5D=.13.sysvq0asl \5B\5D=.14.sysvq0asl \5B\5D=.15.sysvq0asl \5B\5D=.16.sysvq0asl \5B\5D=.17.sysvq0asl \5B\5D=.0.numeec8t01)outs.3 at.94@5
+         (call@N wrappedInt16.0.wraio4z7v1~C v.28@1))))
+      (template@,5 :putFloat.1.@9 . . .
+       (params@H
+        (param@1 :at.95 . .
+         (i@4 64).)
+        (param@A :v.29 . .
+         (f@3 64).)).
+       (pragmas@b
+        (inject@2)).
+       (stmts@o
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 outs.3@s,4S,../src/narry/backends/cpu/loops.nim at.95@x,4S,../src/narry/backends/cpu/loops.nim)
+          (call@1D,4S,../src/narry/backends/cpu/loops.nim wholeInt16.0.wraio4z7v1~A
+           (call@8 clamped.0.kerwu16of~7 v.29@1 -32768.0@4 32767.0@E))))))body.5@,6))
+    (of@,H
+     (ranges dtInt32.0.dtyez3dct1@3)
+     (stmts@2,1
+      (const@C :obits.2.~6 .
+       (pragmas
+        (inject@2))
+       (i@2 64)
+       (suf@D 32 "i64"))
+      (let@4,1 :outs.4 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@U,I,../src/narry/backends/cpu/buffers.nim 32))
+        (notnil))
+       (call@H rowToWrite.0.numeec8t01~A
+        (ddot@2 o.5~1 i32.0 0)))
+      (let@B,2 :outlen.4~7 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.5~1 i32.0 0)))
+      (template@,3 :put.4.@9 . . .
+       (params@C
+        (param@1 :at.96 . .
+         (i@4 64).)
+        (param@A :v.30 . .
+         (i@3 64).)).
+       (pragmas@W
+        (inject@2)).
+       (stmts@j
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 outs.4@n,4Y,../src/narry/backends/cpu/loops.nim at.96@s,4Y,../src/narry/backends/cpu/loops.nim)
+          (conv@13,4Y,../src/narry/backends/cpu/loops.nim
+           (i 32)v.30@1)))))
+      (template@,4 :putInteger.2.@9 . . .
+       (params@J
+        (param@1 :at.97 . .
+         (i@4 64).)
+        (param@A :v.31 . .
+         (untyped@3).)).
+       (pragmas@f
+        (inject@2)).
+       (stmts@s
+        (call
+         (ochoice \5B\5D=.0.sysvq0asl \5B\5D=.1.sysvq0asl \5B\5D=.2.sysvq0asl \5B\5D=.3.sysvq0asl \5B\5D=.4.sysvq0asl \5B\5D=.5.sysvq0asl \5B\5D=.6.sysvq0asl \5B\5D=.7.sysvq0asl \5B\5D=.8.sysvq0asl \5B\5D=.9.sysvq0asl \5B\5D=.10.sysvq0asl \5B\5D=.11.sysvq0asl \5B\5D=.12.sysvq0asl \5B\5D=.13.sysvq0asl \5B\5D=.14.sysvq0asl \5B\5D=.15.sysvq0asl \5B\5D=.16.sysvq0asl \5B\5D=.17.sysvq0asl \5B\5D=.0.numeec8t01)outs.4 at.97@5
+         (call@N wrappedInt32.0.wraio4z7v1~C v.31@1))))
+      (template@,5 :putFloat.2.@9 . . .
+       (params@H
+        (param@1 :at.98 . .
+         (i@4 64).)
+        (param@A :v.32 . .
+         (f@3 64).)).
+       (pragmas@b
+        (inject@2)).
+       (stmts@o
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 outs.4@s,4a,../src/narry/backends/cpu/loops.nim at.98@x,4a,../src/narry/backends/cpu/loops.nim)
+          (call@1D,4a,../src/narry/backends/cpu/loops.nim wholeInt32.0.wraio4z7v1~A
+           (call@8 clamped.0.kerwu16of~7 v.32@1 -2147483648.0@4 2147483647.0@J))))))body.5@,6))
+    (of@,P
+     (ranges dtInt64.0.dtyez3dct1@3)
+     (stmts@2,1
+      (const@C :obits.3.~6 .
+       (pragmas
+        (inject@2))
+       (i@2 64)
+       (suf@D 64 "i64"))
+      (let@4,1 :outs.5 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@U,J,../src/narry/backends/cpu/buffers.nim 64))
+        (notnil))
+       (call@H rowToWrite.0.numeec8t01~A
+        (ddot@2 o.5~1 i64.0 0)))
+      (let@B,2 :outlen.5~7 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.5~1 i64.0 0)))
+      (template@,3 :put.5.@9 . . .
+       (params@C
+        (param@1 :at.99 . .
+         (i@4 64).)
+        (param@A :v.33 . .
+         (i@3 64).)).
+       (pragmas@W
+        (inject@2)).
+       (stmts@j
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 outs.5@n,4g,../src/narry/backends/cpu/loops.nim at.99@s,4g,../src/narry/backends/cpu/loops.nim)v.33@y,4g,../src/narry/backends/cpu/loops.nim))))
+      (template@,4 :putInteger.3.@9 . . .
+       (params@J
+        (param@1 :at.100 . .
+         (i@4 64).)
+        (param@A :v.34 . .
+         (untyped@3).)).
+       (pragmas@f
+        (inject@2)).
+       (stmts@s
+        (call
+         (ochoice \5B\5D=.0.sysvq0asl \5B\5D=.1.sysvq0asl \5B\5D=.2.sysvq0asl \5B\5D=.3.sysvq0asl \5B\5D=.4.sysvq0asl \5B\5D=.5.sysvq0asl \5B\5D=.6.sysvq0asl \5B\5D=.7.sysvq0asl \5B\5D=.8.sysvq0asl \5B\5D=.9.sysvq0asl \5B\5D=.10.sysvq0asl \5B\5D=.11.sysvq0asl \5B\5D=.12.sysvq0asl \5B\5D=.13.sysvq0asl \5B\5D=.14.sysvq0asl \5B\5D=.15.sysvq0asl \5B\5D=.16.sysvq0asl \5B\5D=.17.sysvq0asl \5B\5D=.0.numeec8t01)outs.5 at.100@5
+         (call@N wrappedInt64.0.wraio4z7v1~C v.34@1))))
+      (template@,5 :putFloat.3.@9 . . .
+       (params@H
+        (param@1 :at.101 . .
+         (i@4 64).)
+        (param@A :v.35 . .
+         (f@3 64).)).
+       (pragmas@b
+        (inject@2)).
+       (stmts@o
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 outs.5@s,4i,../src/narry/backends/cpu/loops.nim at.101@x,4i,../src/narry/backends/cpu/loops.nim)
+          (call@1G,4i,../src/narry/backends/cpu/loops.nim floatToSigned.0.kerwu16of~D v.35@1 64@4)))))body.5@,6))
+    (else@,X
+     (stmts@6
+      (discard .))))))
+ (template@,4l :unsignedOut.0.@9 x . .
+  (params@L
+   (param@1 :o.6 . .
+    (ref@C,8,../src/narry/backends/cpu/buffers.nim Buffer.Obj.0.bufycwoyy1@4
+     (notnil)).)
+   (param@C :body.6 . .
+    (untyped@6).)). . .
+  (stmts@2,1
+   (case
+    (ddot@6 o.6~1 dtype.0 0)
+    (of@,1
+     (ranges dtUint8.0.dtyez3dct1@3)
+     (stmts@2,1
+      (const@C :obits.4.~6 .
+       (pragmas
+        (inject@2))
+       (i@2 64)
+       (suf@D 8 "i64"))
+      (let@4,1 :outs.6 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@T,K,../src/narry/backends/cpu/buffers.nim 8))
+        (notnil))
+       (call@H rowToWrite.0.numeec8t01~A
+        (ddot@2 o.6~1 u8.0 0)))
+      (let@B,2 :outlen.6~7 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@H len.0.numeec8t01@1
+        (ddot~3 o.6~1 u8.0 0)))
+      (template@,3 :put.6.@9 . . .
+       (params@C
+        (param@1 :at.102 . .
+         (i@4 64).)
+        (param@A :v.36 . .
+         (u@3 64).)).
+       (pragmas@X
+        (inject@2)).
+       (stmts@k
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 outs.6@o,4s,../src/narry/backends/cpu/loops.nim at.102@t,4s,../src/narry/backends/cpu/loops.nim)
+          (conv@14,4s,../src/narry/backends/cpu/loops.nim
+           (u 8)v.36@1)))))
+      (template@,4 :putInteger.4.@9 . . .
+       (params@J
+        (param@1 :at.103 . .
+         (i@4 64).)
+        (param@A :v.37 . .
+         (untyped@3).)).
+       (pragmas@f
+        (inject@2)).
+       (stmts@s
+        (call
+         (ochoice \5B\5D=.0.sysvq0asl \5B\5D=.1.sysvq0asl \5B\5D=.2.sysvq0asl \5B\5D=.3.sysvq0asl \5B\5D=.4.sysvq0asl \5B\5D=.5.sysvq0asl \5B\5D=.6.sysvq0asl \5B\5D=.7.sysvq0asl \5B\5D=.8.sysvq0asl \5B\5D=.9.sysvq0asl \5B\5D=.10.sysvq0asl \5B\5D=.11.sysvq0asl \5B\5D=.12.sysvq0asl \5B\5D=.13.sysvq0asl \5B\5D=.14.sysvq0asl \5B\5D=.15.sysvq0asl \5B\5D=.16.sysvq0asl \5B\5D=.17.sysvq0asl \5B\5D=.0.numeec8t01)outs.6 at.103@5
+         (call@N wrappedUint8.0.wraio4z7v1~C v.37@1))))
+      (template@,5 :putFloat.4.@9 . . .
+       (params@H
+        (param@1 :at.104 . .
+         (i@4 64).)
+        (param@A :v.38 . .
+         (f@3 64).)).
+       (pragmas@b
+        (inject@2)).
+       (stmts@o
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 outs.6@s,4u,../src/narry/backends/cpu/loops.nim at.104@x,4u,../src/narry/backends/cpu/loops.nim)
+          (call@1D,4u,../src/narry/backends/cpu/loops.nim wholeUint8.0.wraio4z7v1~A
+           (call@8 clamped.0.kerwu16of~7 v.38@1 0.0@4 255.0@9))))))body.6@,6))
+    (of@,9
+     (ranges dtUint16.0.dtyez3dct1@3)
+     (stmts@2,1
+      (const@C :obits.5.~6 .
+       (pragmas
+        (inject@2))
+       (i@2 64)
+       (suf@D 16 "i64"))
+      (let@4,1 :outs.7 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@V,L,../src/narry/backends/cpu/buffers.nim 16))
+        (notnil))
+       (call@H rowToWrite.0.numeec8t01~A
+        (ddot@2 o.6~1 u16.0 0)))
+      (let@B,2 :outlen.7~7 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.6~1 u16.0 0)))
+      (template@,3 :put.7.@9 . . .
+       (params@C
+        (param@1 :at.105 . .
+         (i@4 64).)
+        (param@A :v.39 . .
+         (u@3 64).)).
+       (pragmas@X
+        (inject@2)).
+       (stmts@k
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 outs.7@o,50,../src/narry/backends/cpu/loops.nim at.105@t,50,../src/narry/backends/cpu/loops.nim)
+          (conv@15,50,../src/narry/backends/cpu/loops.nim
+           (u 16)v.39@1)))))
+      (template@,4 :putInteger.5.@9 . . .
+       (params@J
+        (param@1 :at.106 . .
+         (i@4 64).)
+        (param@A :v.40 . .
+         (untyped@3).)).
+       (pragmas@f
+        (inject@2)).
+       (stmts@s
+        (call
+         (ochoice \5B\5D=.0.sysvq0asl \5B\5D=.1.sysvq0asl \5B\5D=.2.sysvq0asl \5B\5D=.3.sysvq0asl \5B\5D=.4.sysvq0asl \5B\5D=.5.sysvq0asl \5B\5D=.6.sysvq0asl \5B\5D=.7.sysvq0asl \5B\5D=.8.sysvq0asl \5B\5D=.9.sysvq0asl \5B\5D=.10.sysvq0asl \5B\5D=.11.sysvq0asl \5B\5D=.12.sysvq0asl \5B\5D=.13.sysvq0asl \5B\5D=.14.sysvq0asl \5B\5D=.15.sysvq0asl \5B\5D=.16.sysvq0asl \5B\5D=.17.sysvq0asl \5B\5D=.0.numeec8t01)outs.7 at.106@5
+         (call@O wrappedUint16.0.wraio4z7v1~D v.40@1))))
+      (template@,5 :putFloat.5.@9 . . .
+       (params@H
+        (param@1 :at.107 . .
+         (i@4 64).)
+        (param@A :v.41 . .
+         (f@3 64).)).
+       (pragmas@b
+        (inject@2)).
+       (stmts@o
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 outs.7@s,52,../src/narry/backends/cpu/loops.nim at.107@x,52,../src/narry/backends/cpu/loops.nim)
+          (call@1E,52,../src/narry/backends/cpu/loops.nim wholeUint16.0.wraio4z7v1~B
+           (call@8 clamped.0.kerwu16of~7 v.41@1 0.0@4 65535.0@9))))))body.6@,6))
+    (of@,H
+     (ranges dtUint32.0.dtyez3dct1@3)
+     (stmts@2,1
+      (const@C :obits.6.~6 .
+       (pragmas
+        (inject@2))
+       (i@2 64)
+       (suf@D 32 "i64"))
+      (let@4,1 :outs.8 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@V,M,../src/narry/backends/cpu/buffers.nim 32))
+        (notnil))
+       (call@H rowToWrite.0.numeec8t01~A
+        (ddot@2 o.6~1 u32.0 0)))
+      (let@B,2 :outlen.8~7 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.6~1 u32.0 0)))
+      (template@,3 :put.8.@9 . . .
+       (params@C
+        (param@1 :at.108 . .
+         (i@4 64).)
+        (param@A :v.42 . .
+         (u@3 64).)).
+       (pragmas@X
+        (inject@2)).
+       (stmts@k
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 outs.8@o,58,../src/narry/backends/cpu/loops.nim at.108@t,58,../src/narry/backends/cpu/loops.nim)
+          (conv@15,58,../src/narry/backends/cpu/loops.nim
+           (u 32)v.42@1)))))
+      (template@,4 :putInteger.6.@9 . . .
+       (params@J
+        (param@1 :at.109 . .
+         (i@4 64).)
+        (param@A :v.43 . .
+         (untyped@3).)).
+       (pragmas@f
+        (inject@2)).
+       (stmts@s
+        (call
+         (ochoice \5B\5D=.0.sysvq0asl \5B\5D=.1.sysvq0asl \5B\5D=.2.sysvq0asl \5B\5D=.3.sysvq0asl \5B\5D=.4.sysvq0asl \5B\5D=.5.sysvq0asl \5B\5D=.6.sysvq0asl \5B\5D=.7.sysvq0asl \5B\5D=.8.sysvq0asl \5B\5D=.9.sysvq0asl \5B\5D=.10.sysvq0asl \5B\5D=.11.sysvq0asl \5B\5D=.12.sysvq0asl \5B\5D=.13.sysvq0asl \5B\5D=.14.sysvq0asl \5B\5D=.15.sysvq0asl \5B\5D=.16.sysvq0asl \5B\5D=.17.sysvq0asl \5B\5D=.0.numeec8t01)outs.8 at.109@5
+         (call@O wrappedUint32.0.wraio4z7v1~D v.43@1))))
+      (template@,5 :putFloat.6.@9 . . .
+       (params@H
+        (param@1 :at.110 . .
+         (i@4 64).)
+        (param@A :v.44 . .
+         (f@3 64).)).
+       (pragmas@b
+        (inject@2)).
+       (stmts@o
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 outs.8@s,5A,../src/narry/backends/cpu/loops.nim at.110@x,5A,../src/narry/backends/cpu/loops.nim)
+          (call@1E,5A,../src/narry/backends/cpu/loops.nim wholeUint32.0.wraio4z7v1~B
+           (call@8 clamped.0.kerwu16of~7 v.44@1 0.0@4 4294967295.0@9))))))body.6@,6))
+    (of@,P
+     (ranges dtUint64.0.dtyez3dct1@3)
+     (stmts@2,1
+      (const@C :obits.7.~6 .
+       (pragmas
+        (inject@2))
+       (i@2 64)
+       (suf@D 64 "i64"))
+      (let@4,1 :outs.9 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@V,N,../src/narry/backends/cpu/buffers.nim 64))
+        (notnil))
+       (call@H rowToWrite.0.numeec8t01~A
+        (ddot@2 o.6~1 u64.0 0)))
+      (let@B,2 :outlen.9~7 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.6~1 u64.0 0)))
+      (template@,3 :put.9.@9 . . .
+       (params@C
+        (param@1 :at.111 . .
+         (i@4 64).)
+        (param@A :v.45 . .
+         (u@3 64).)).
+       (pragmas@X
+        (inject@2)).
+       (stmts@k
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 outs.9@o,5G,../src/narry/backends/cpu/loops.nim at.111@t,5G,../src/narry/backends/cpu/loops.nim)v.45@z,5G,../src/narry/backends/cpu/loops.nim))))
+      (template@,4 :putInteger.7.@9 . . .
+       (params@J
+        (param@1 :at.112 . .
+         (i@4 64).)
+        (param@A :v.46 . .
+         (untyped@3).)).
+       (pragmas@f
+        (inject@2)).
+       (stmts@s
+        (call
+         (ochoice \5B\5D=.0.sysvq0asl \5B\5D=.1.sysvq0asl \5B\5D=.2.sysvq0asl \5B\5D=.3.sysvq0asl \5B\5D=.4.sysvq0asl \5B\5D=.5.sysvq0asl \5B\5D=.6.sysvq0asl \5B\5D=.7.sysvq0asl \5B\5D=.8.sysvq0asl \5B\5D=.9.sysvq0asl \5B\5D=.10.sysvq0asl \5B\5D=.11.sysvq0asl \5B\5D=.12.sysvq0asl \5B\5D=.13.sysvq0asl \5B\5D=.14.sysvq0asl \5B\5D=.15.sysvq0asl \5B\5D=.16.sysvq0asl \5B\5D=.17.sysvq0asl \5B\5D=.0.numeec8t01)outs.9 at.112@5
+         (call@O wrappedUint64.0.wraio4z7v1~D v.46@1))))
+      (template@,5 :putFloat.7.@9 . . .
+       (params@H
+        (param@1 :at.113 . .
+         (i@4 64).)
+        (param@A :v.47 . .
+         (f@3 64).)).
+       (pragmas@b
+        (inject@2)).
+       (stmts@o
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 outs.9@s,5I,../src/narry/backends/cpu/loops.nim at.113@x,5I,../src/narry/backends/cpu/loops.nim)
+          (call@1I,5I,../src/narry/backends/cpu/loops.nim floatToUnsigned.0.kerwu16of~F v.47@1 64@4)))))body.6@,6))
+    (else@,X
+     (stmts@6
+      (discard .))))))
+ (template@,5P :perPlain.0.@9 x . .
+  (params@I
+   (param@1 :op.0 . . BinaryOp.0.opsouyxpu@4 .)
+   (param@F :body.7 . .
+    (untyped@6).)). . .
+  (stmts@2,1
+   (case op.0@5
+    (of@,1
+     (ranges bAdd.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.0.~6 .
+       (pragmas
+        (inject@2))BinaryOp.0.opsouyxpu@4,H,../src/narry/ops.nim bAdd.0.opsouyxpu@4,H,../src/narry/ops.nim)body.7@,1))
+    (of@,4
+     (ranges bSubtract.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.1.~6 .
+       (pragmas
+        (inject@2))BinaryOp.0.opsouyxpu@A,H,../src/narry/ops.nim bSubtract.0.opsouyxpu@A,H,../src/narry/ops.nim)body.7@,1))
+    (of@,7
+     (ranges bMultiply.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.2.~6 .
+       (pragmas
+        (inject@2))BinaryOp.0.opsouyxpu@L,H,../src/narry/ops.nim bMultiply.0.opsouyxpu@L,H,../src/narry/ops.nim)body.7@,1))
+    (of@,A
+     (ranges bDivide.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.3.~6 .
+       (pragmas
+        (inject@2))BinaryOp.0.opsouyxpu@W,H,../src/narry/ops.nim bDivide.0.opsouyxpu@W,H,../src/narry/ops.nim)body.7@,1))
+    (of@,D
+     (ranges bMaximum.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.4.~6 .
+       (pragmas
+        (inject@2))BinaryOp.0.opsouyxpu@g,I,../src/narry/ops.nim bMaximum.0.opsouyxpu@g,I,../src/narry/ops.nim)body.7@,1))
+    (of@,G
+     (ranges bMinimum.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.5.~6 .
+       (pragmas
+        (inject@2))BinaryOp.0.opsouyxpu@q,I,../src/narry/ops.nim bMinimum.0.opsouyxpu@q,I,../src/narry/ops.nim)body.7@,1))
+    (else@,J
+     (stmts@6
+      (discard .))))))
+ (template@,5l :perFloatMaths.0.@9 x . .
+  (params@N
+   (param@1 :op.1 . . BinaryOp.0.opsouyxpu@4 .)
+   (param@F :body.8 . .
+    (untyped@6).)). . .
+  (stmts@2,1
+   (case op.1@5
+    (of@,1
+     (ranges bPow.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.6.~6 .
+       (pragmas
+        (inject@2))BinaryOp.0.opsouyxpu@10,I,../src/narry/ops.nim bPow.0.opsouyxpu@10,I,../src/narry/ops.nim)body.8@,1))
+    (of@,4
+     (ranges bAtan2.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.7.~6 .
+       (pragmas
+        (inject@2))BinaryOp.0.opsouyxpu@16,I,../src/narry/ops.nim bAtan2.0.opsouyxpu@16,I,../src/narry/ops.nim)body.8@,1))
+    (of@,7
+     (ranges bHypot.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.8.~6 .
+       (pragmas
+        (inject@2))BinaryOp.0.opsouyxpu@1E,I,../src/narry/ops.nim bHypot.0.opsouyxpu@1E,I,../src/narry/ops.nim)body.8@,1))
+    (of@,A
+     (ranges bLogaddexp.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.9.~6 .
+       (pragmas
+        (inject@2))BinaryOp.0.opsouyxpu@1M,I,../src/narry/ops.nim bLogaddexp.0.opsouyxpu@1M,I,../src/narry/ops.nim)body.8@,1))
+    (of@,D
+     (ranges bCopysign.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.10.~6 .
+       (pragmas
+        (inject@2))BinaryOp.0.opsouyxpu@4,J,../src/narry/ops.nim bCopysign.0.opsouyxpu@4,J,../src/narry/ops.nim)body.8@,1))
+    (else@,G
+     (stmts@6
+      (discard .))))))
+ (template@,64 :perIntegerDivision.0.@9 x . .
+  (params@S
+   (param@1 :op.2 . . BinaryOp.0.opsouyxpu@4 .)
+   (param@F :body.9 . .
+    (untyped@6).)). . .
+  (stmts@2,1
+   (case op.2@5
+    (of@,1
+     (ranges bFloorDivide.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.11.~6 .
+       (pragmas
+        (inject@2))BinaryOp.0.opsouyxpu@f,H,../src/narry/ops.nim bFloorDivide.0.opsouyxpu@f,H,../src/narry/ops.nim)body.9@,1))
+    (of@,4
+     (ranges bRemainder.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.12.~6 .
+       (pragmas
+        (inject@2))BinaryOp.0.opsouyxpu@t,H,../src/narry/ops.nim bRemainder.0.opsouyxpu@t,H,../src/narry/ops.nim)body.9@,1))
+    (else@,7
+     (stmts@6
+      (discard .))))))
+ (template@,6E :perFloatShort.0.@9 x . .
+  (params@N
+   (param@1 :op.3 . . UnaryOp.0.opsouyxpu@4 .)
+   (param@E :body.10 . .
+    (untyped@6).)). . .
+  (stmts@2,1
+   (case op.3@5
+    (of@,1
+     (ranges uNegative.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.13.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@4,A,../src/narry/ops.nim uNegative.0.opsouyxpu@4,A,../src/narry/ops.nim)body.10@,1))
+    (of@,4
+     (ranges uAbs.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.14.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@F,A,../src/narry/ops.nim uAbs.0.opsouyxpu@F,A,../src/narry/ops.nim)body.10@,1))
+    (of@,7
+     (ranges uSqrt.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.15.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@L,A,../src/narry/ops.nim uSqrt.0.opsouyxpu@L,A,../src/narry/ops.nim)body.10@,1))
+    (of@,A
+     (ranges uRound.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.16.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@4,B,../src/narry/ops.nim uRound.0.opsouyxpu@4,B,../src/narry/ops.nim)body.10@,1))
+    (else@,D
+     (stmts@6
+      (discard .))))))
+ (template@,6U :perFloatFunction.0.@9 x . .
+  (params@Q
+   (param@1 :op.4 . . UnaryOp.0.opsouyxpu@4 .)
+   (param@E :body.11 . .
+    (untyped@6).)). . .
+  (stmts@2,1
+   (case op.4@5
+    (of@,1
+     (ranges uFloor.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.17.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@S,A,../src/narry/ops.nim uFloor.0.opsouyxpu@S,A,../src/narry/ops.nim)body.11@,1))
+    (of@,4
+     (ranges uCeil.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.18.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@a,A,../src/narry/ops.nim uCeil.0.opsouyxpu@a,A,../src/narry/ops.nim)body.11@,1))
+    (of@,7
+     (ranges uTrunc.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.19.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@h,A,../src/narry/ops.nim uTrunc.0.opsouyxpu@h,A,../src/narry/ops.nim)body.11@,1))
+    (of@,A
+     (ranges uExp.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.20.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@p,A,../src/narry/ops.nim uExp.0.opsouyxpu@p,A,../src/narry/ops.nim)body.11@,1))
+    (of@,D
+     (ranges uLog.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.21.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@v,A,../src/narry/ops.nim uLog.0.opsouyxpu@v,A,../src/narry/ops.nim)body.11@,1))
+    (of@,G
+     (ranges uSin.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.22.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@11,A,../src/narry/ops.nim uSin.0.opsouyxpu@11,A,../src/narry/ops.nim)body.11@,1))
+    (of@,J
+     (ranges uCos.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.23.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@17,A,../src/narry/ops.nim uCos.0.opsouyxpu@17,A,../src/narry/ops.nim)body.11@,1))
+    (else@,M
+     (stmts@6
+      (discard .))))))
+ (template@,6t :perFloatTrigonometry.0.@9 x . .
+  (params@U
+   (param@1 :op.5 . . UnaryOp.0.opsouyxpu@4 .)
+   (param@E :body.12 . .
+    (untyped@6).)). . .
+  (stmts@2,1
+   (case op.5@5
+    (of@,1
+     (ranges uTan.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.24.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@u,B,../src/narry/ops.nim uTan.0.opsouyxpu@u,B,../src/narry/ops.nim)body.12@,1))
+    (of@,4
+     (ranges uAsin.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.25.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@10,B,../src/narry/ops.nim uAsin.0.opsouyxpu@10,B,../src/narry/ops.nim)body.12@,1))
+    (of@,7
+     (ranges uAcos.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.26.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@17,B,../src/narry/ops.nim uAcos.0.opsouyxpu@17,B,../src/narry/ops.nim)body.12@,1))
+    (of@,A
+     (ranges uAtan.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.27.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@1E,B,../src/narry/ops.nim uAtan.0.opsouyxpu@1E,B,../src/narry/ops.nim)body.12@,1))
+    (of@,D
+     (ranges uSinh.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.28.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@1L,B,../src/narry/ops.nim uSinh.0.opsouyxpu@1L,B,../src/narry/ops.nim)body.12@,1))
+    (of@,G
+     (ranges uCosh.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.29.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@1S,B,../src/narry/ops.nim uCosh.0.opsouyxpu@1S,B,../src/narry/ops.nim)body.12@,1))
+    (of@,J
+     (ranges uTanh.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.30.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@4,C,../src/narry/ops.nim uTanh.0.opsouyxpu@4,C,../src/narry/ops.nim)body.12@,1))
+    (of@,M
+     (ranges uAsinh.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.31.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@B,C,../src/narry/ops.nim uAsinh.0.opsouyxpu@B,C,../src/narry/ops.nim)body.12@,1))
+    (of@,P
+     (ranges uAcosh.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.32.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@J,C,../src/narry/ops.nim uAcosh.0.opsouyxpu@J,C,../src/narry/ops.nim)body.12@,1))
+    (of@,S
+     (ranges uAtanh.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.33.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@R,C,../src/narry/ops.nim uAtanh.0.opsouyxpu@R,C,../src/narry/ops.nim)body.12@,1))
+    (else@,V
+     (stmts@6
+      (discard .))))))
+ (template@,7R :perFloatLogarithm.0.@9 x . .
+  (params@R
+   (param@1 :op.6 . . UnaryOp.0.opsouyxpu@4 .)
+   (param@E :body.13 . .
+    (untyped@6).)). . .
+  (stmts@2,1
+   (case op.6@5
+    (of@,1
+     (ranges uSign.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.34.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@n,B,../src/narry/ops.nim uSign.0.opsouyxpu@n,B,../src/narry/ops.nim)body.13@,1))
+    (of@,4
+     (ranges uExpm1.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.35.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@Z,C,../src/narry/ops.nim uExpm1.0.opsouyxpu@Z,C,../src/narry/ops.nim)body.13@,1))
+    (of@,7
+     (ranges uLog1p.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.36.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@h,C,../src/narry/ops.nim uLog1p.0.opsouyxpu@h,C,../src/narry/ops.nim)body.13@,1))
+    (of@,A
+     (ranges uLog2.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.37.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@p,C,../src/narry/ops.nim uLog2.0.opsouyxpu@p,C,../src/narry/ops.nim)body.13@,1))
+    (of@,D
+     (ranges uLog10.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.38.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@w,C,../src/narry/ops.nim uLog10.0.opsouyxpu@w,C,../src/narry/ops.nim)body.13@,1))
+    (of@,G
+     (ranges uReciprocal.0.opsouyxpu@3)
+     (stmts@2,1
+      (const@C :theOp.39.~6 .
+       (pragmas
+        (inject@2))UnaryOp.0.opsouyxpu@F,D,../src/narry/ops.nim uReciprocal.0.opsouyxpu@F,D,../src/narry/ops.nim)body.13@,1))
+    (else@,J
+     (stmts@6
+      (discard .))))))
+ (template@,7r :moving.0.@9 x . .
+  (params@G
+   (param@1 :x.4 . .
+    (ref@C,8,../src/narry/backends/cpu/buffers.nim Buffer.Obj.0.bufycwoyy1@4
+     (notnil)).)
+   (param@4 :o.7 . .
+    (ref@C,8,../src/narry/backends/cpu/buffers.nim Buffer.Obj.0.bufycwoyy1@4
+     (notnil)).)
+   (param@F :body.14 . .
+    (untyped@6).)). . .
+  (stmts@2,1
+   (case
+    (ddot@6 x.4~1 dtype.0 0)
+    (of@,1
+     (ranges dtBool.0.dtyez3dct1@3)
+     (stmts@2,1
+      (let@4 :xs.12 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (bool@R,F,../src/narry/backends/cpu/buffers.nim))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 x.4~1 b.0 0)))
+      (let@4,1 :os.10 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (bool@R,F,../src/narry/backends/cpu/buffers.nim))
+        (notnil))
+       (call@F rowToWrite.0.numeec8t01~A
+        (ddot@2 o.7~1 b.0 0)))
+      (let@9,2 :xlen.12~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@G len.0.numeec8t01@1
+        (ddot~2 x.4~1 b.0 0)))
+      (let@9,3 :olen.12~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@G len.0.numeec8t01@1
+        (ddot~2 o.7~1 b.0 0)))
+      (template@,4 :move.0.@9 . . .
+       (params@D
+        (param@1 :dst.0 . .
+         (i@A 64).)
+        (param@6 :src.0 . .
+         (i@5 64).)).
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.10@k,7z,../src/narry/backends/cpu/loops.nim dst.0@n,7z,../src/narry/backends/cpu/loops.nim)
+          (pat@u,7z,../src/narry/backends/cpu/loops.nim xs.12 src.0@3)))))body.14@,5))
+    (of@,8
+     (ranges dtInt8.0.dtyez3dct1@3)
+     (stmts@2,1
+      (let@4 :xs.13 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@S,G,../src/narry/backends/cpu/buffers.nim 8))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 x.4~1 i8.0 0)))
+      (let@4,1 :os.11 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@S,G,../src/narry/backends/cpu/buffers.nim 8))
+        (notnil))
+       (call@F rowToWrite.0.numeec8t01~A
+        (ddot@2 o.7~1 i8.0 0)))
+      (let@9,2 :xlen.13~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@H len.0.numeec8t01@1
+        (ddot~3 x.4~1 i8.0 0)))
+      (let@9,3 :olen.13~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@H len.0.numeec8t01@1
+        (ddot~3 o.7~1 i8.0 0)))
+      (template@,4 :move.1.@9 . . .
+       (params@D
+        (param@1 :dst.1 . .
+         (i@A 64).)
+        (param@6 :src.1 . .
+         (i@5 64).)).
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.11@k,86,../src/narry/backends/cpu/loops.nim dst.1@n,86,../src/narry/backends/cpu/loops.nim)
+          (pat@u,86,../src/narry/backends/cpu/loops.nim xs.13 src.1@3)))))body.14@,5))
+    (of@,F
+     (ranges dtInt16.0.dtyez3dct1@3)
+     (stmts@2,1
+      (let@4 :xs.14 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@U,H,../src/narry/backends/cpu/buffers.nim 16))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 x.4~1 i16.0 0)))
+      (let@4,1 :os.12 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@U,H,../src/narry/backends/cpu/buffers.nim 16))
+        (notnil))
+       (call@F rowToWrite.0.numeec8t01~A
+        (ddot@2 o.7~1 i16.0 0)))
+      (let@9,2 :xlen.14~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 x.4~1 i16.0 0)))
+      (let@9,3 :olen.14~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.7~1 i16.0 0)))
+      (template@,4 :move.2.@9 . . .
+       (params@D
+        (param@1 :dst.2 . .
+         (i@A 64).)
+        (param@6 :src.2 . .
+         (i@5 64).)).
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.12@k,8D,../src/narry/backends/cpu/loops.nim dst.2@n,8D,../src/narry/backends/cpu/loops.nim)
+          (pat@u,8D,../src/narry/backends/cpu/loops.nim xs.14 src.2@3)))))body.14@,5))
+    (of@,M
+     (ranges dtInt32.0.dtyez3dct1@3)
+     (stmts@2,1
+      (let@4 :xs.15 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@U,I,../src/narry/backends/cpu/buffers.nim 32))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 x.4~1 i32.0 0)))
+      (let@4,1 :os.13 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@U,I,../src/narry/backends/cpu/buffers.nim 32))
+        (notnil))
+       (call@F rowToWrite.0.numeec8t01~A
+        (ddot@2 o.7~1 i32.0 0)))
+      (let@9,2 :xlen.15~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 x.4~1 i32.0 0)))
+      (let@9,3 :olen.15~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.7~1 i32.0 0)))
+      (template@,4 :move.3.@9 . . .
+       (params@D
+        (param@1 :dst.3 . .
+         (i@A 64).)
+        (param@6 :src.3 . .
+         (i@5 64).)).
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.13@k,8K,../src/narry/backends/cpu/loops.nim dst.3@n,8K,../src/narry/backends/cpu/loops.nim)
+          (pat@u,8K,../src/narry/backends/cpu/loops.nim xs.15 src.3@3)))))body.14@,5))
+    (of@,T
+     (ranges dtInt64.0.dtyez3dct1@3)
+     (stmts@2,1
+      (let@4 :xs.16 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@U,J,../src/narry/backends/cpu/buffers.nim 64))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 x.4~1 i64.0 0)))
+      (let@4,1 :os.14 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (i@U,J,../src/narry/backends/cpu/buffers.nim 64))
+        (notnil))
+       (call@F rowToWrite.0.numeec8t01~A
+        (ddot@2 o.7~1 i64.0 0)))
+      (let@9,2 :xlen.16~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 x.4~1 i64.0 0)))
+      (let@9,3 :olen.16~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.7~1 i64.0 0)))
+      (template@,4 :move.4.@9 . . .
+       (params@D
+        (param@1 :dst.4 . .
+         (i@A 64).)
+        (param@6 :src.4 . .
+         (i@5 64).)).
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.14@k,8R,../src/narry/backends/cpu/loops.nim dst.4@n,8R,../src/narry/backends/cpu/loops.nim)
+          (pat@u,8R,../src/narry/backends/cpu/loops.nim xs.16 src.4@3)))))body.14@,5))
+    (of@,a
+     (ranges dtUint8.0.dtyez3dct1@3)
+     (stmts@2,1
+      (let@4 :xs.17 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@T,K,../src/narry/backends/cpu/buffers.nim 8))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 x.4~1 u8.0 0)))
+      (let@4,1 :os.15 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@T,K,../src/narry/backends/cpu/buffers.nim 8))
+        (notnil))
+       (call@F rowToWrite.0.numeec8t01~A
+        (ddot@2 o.7~1 u8.0 0)))
+      (let@9,2 :xlen.17~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@H len.0.numeec8t01@1
+        (ddot~3 x.4~1 u8.0 0)))
+      (let@9,3 :olen.17~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@H len.0.numeec8t01@1
+        (ddot~3 o.7~1 u8.0 0)))
+      (template@,4 :move.5.@9 . . .
+       (params@D
+        (param@1 :dst.5 . .
+         (i@A 64).)
+        (param@6 :src.5 . .
+         (i@5 64).)).
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.15@k,8Y,../src/narry/backends/cpu/loops.nim dst.5@n,8Y,../src/narry/backends/cpu/loops.nim)
+          (pat@u,8Y,../src/narry/backends/cpu/loops.nim xs.17 src.5@3)))))body.14@,5))
+    (of@,h
+     (ranges dtUint16.0.dtyez3dct1@3)
+     (stmts@2,1
+      (let@4 :xs.18 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@V,L,../src/narry/backends/cpu/buffers.nim 16))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 x.4~1 u16.0 0)))
+      (let@4,1 :os.16 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@V,L,../src/narry/backends/cpu/buffers.nim 16))
+        (notnil))
+       (call@F rowToWrite.0.numeec8t01~A
+        (ddot@2 o.7~1 u16.0 0)))
+      (let@9,2 :xlen.18~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 x.4~1 u16.0 0)))
+      (let@9,3 :olen.18~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.7~1 u16.0 0)))
+      (template@,4 :move.6.@9 . . .
+       (params@D
+        (param@1 :dst.6 . .
+         (i@A 64).)
+        (param@6 :src.6 . .
+         (i@5 64).)).
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.16@k,8f,../src/narry/backends/cpu/loops.nim dst.6@n,8f,../src/narry/backends/cpu/loops.nim)
+          (pat@u,8f,../src/narry/backends/cpu/loops.nim xs.18 src.6@3)))))body.14@,5))
+    (of@,o
+     (ranges dtUint32.0.dtyez3dct1@3)
+     (stmts@2,1
+      (let@4 :xs.19 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@V,M,../src/narry/backends/cpu/buffers.nim 32))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 x.4~1 u32.0 0)))
+      (let@4,1 :os.17 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@V,M,../src/narry/backends/cpu/buffers.nim 32))
+        (notnil))
+       (call@F rowToWrite.0.numeec8t01~A
+        (ddot@2 o.7~1 u32.0 0)))
+      (let@9,2 :xlen.19~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 x.4~1 u32.0 0)))
+      (let@9,3 :olen.19~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.7~1 u32.0 0)))
+      (template@,4 :move.7.@9 . . .
+       (params@D
+        (param@1 :dst.7 . .
+         (i@A 64).)
+        (param@6 :src.7 . .
+         (i@5 64).)).
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.17@k,8m,../src/narry/backends/cpu/loops.nim dst.7@n,8m,../src/narry/backends/cpu/loops.nim)
+          (pat@u,8m,../src/narry/backends/cpu/loops.nim xs.19 src.7@3)))))body.14@,5))
+    (of@,v
+     (ranges dtUint64.0.dtyez3dct1@3)
+     (stmts@2,1
+      (let@4 :xs.20 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@V,N,../src/narry/backends/cpu/buffers.nim 64))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 x.4~1 u64.0 0)))
+      (let@4,1 :os.18 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (u@V,N,../src/narry/backends/cpu/buffers.nim 64))
+        (notnil))
+       (call@F rowToWrite.0.numeec8t01~A
+        (ddot@2 o.7~1 u64.0 0)))
+      (let@9,2 :xlen.20~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 x.4~1 u64.0 0)))
+      (let@9,3 :olen.20~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.7~1 u64.0 0)))
+      (template@,4 :move.8.@9 . . .
+       (params@D
+        (param@1 :dst.8 . .
+         (i@A 64).)
+        (param@6 :src.8 . .
+         (i@5 64).)).
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.18@k,8t,../src/narry/backends/cpu/loops.nim dst.8@n,8t,../src/narry/backends/cpu/loops.nim)
+          (pat@u,8t,../src/narry/backends/cpu/loops.nim xs.20 src.8@3)))))body.14@,5))
+    (of@,12
+     (ranges dtFloat32.0.dtyez3dct1@3)
+     (stmts@2,1
+      (let@4 :xs.21 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (f@W,O,../src/narry/backends/cpu/buffers.nim 32))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 x.4~1 f32.0 0)))
+      (let@4,1 :os.19 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (f@W,O,../src/narry/backends/cpu/buffers.nim 32))
+        (notnil))
+       (call@F rowToWrite.0.numeec8t01~A
+        (ddot@2 o.7~1 f32.0 0)))
+      (let@9,2 :xlen.21~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 x.4~1 f32.0 0)))
+      (let@9,3 :olen.21~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.7~1 f32.0 0)))
+      (template@,4 :move.9.@9 . . .
+       (params@D
+        (param@1 :dst.9 . .
+         (i@A 64).)
+        (param@6 :src.9 . .
+         (i@5 64).)).
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.19@k,90,../src/narry/backends/cpu/loops.nim dst.9@n,90,../src/narry/backends/cpu/loops.nim)
+          (pat@u,90,../src/narry/backends/cpu/loops.nim xs.21 src.9@3)))))body.14@,5))
+    (of@,19
+     (ranges dtFloat64.0.dtyez3dct1@3)
+     (stmts@2,1
+      (let@4 :xs.22 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (f@W,P,../src/narry/backends/cpu/buffers.nim 64))
+        (notnil))
+       (call@A rowOf.0.numeec8t01~5
+        (ddot@2 x.4~1 f64.0 0)))
+      (let@4,1 :os.20 . .
+       (ptr@H,17,../src/narry/compat/rows.nim
+        (uarray@I
+         (f@W,P,../src/narry/backends/cpu/buffers.nim 64))
+        (notnil))
+       (call@F rowToWrite.0.numeec8t01~A
+        (ddot@2 o.7~1 f64.0 0)))
+      (let@9,2 :xlen.22~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 x.4~1 f64.0 0)))
+      (let@9,3 :olen.22~5 .
+       (pragmas
+        (inject@2))
+       (i@J,1N,../src/narry/compat/numbers.nim 64)
+       (call@I len.0.numeec8t01@1
+        (ddot~4 o.7~1 f64.0 0)))
+      (template@,4 :move.10.@9 . . .
+       (params@D
+        (param@1 :dst.10 . .
+         (i@A 64).)
+        (param@6 :src.10 . .
+         (i@5 64).)).
+       (pragmas@T
+        (inject@2)).
+       (stmts@g
+        (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+         (asgn@7
+          (pat~6 os.20@k,97,../src/narry/backends/cpu/loops.nim dst.10@n,97,../src/narry/backends/cpu/loops.nim)
+          (pat@u,97,../src/narry/backends/cpu/loops.nim xs.22 src.10@3)))))body.14@,5))
+    (of@,1G
+     (ranges dtComplex64.0.dtyez3dct1@3 dtComplex128.0.dtyez3dct1@G)
+     (stmts@U
+      (discard .))))))
+ (comment@T,D Buffer.0.bufycwoyy1 Buffer.0.bufycwoyy1 Buffer.0.bufycwoyy1 untyped.0.sysvq0asl@E Buffer.0.bufycwoyy1@1,W Buffer.0.bufycwoyy1@1,W Buffer.0.bufycwoyy1@1,W untyped.0.sysvq0asl@F,W Buffer.0.bufycwoyy1@3,1g Buffer.0.bufycwoyy1@3,1g Buffer.0.bufycwoyy1@3,1g untyped.0.sysvq0asl@H,1g Buffer.0.bufycwoyy1@2,2t Buffer.0.bufycwoyy1@2,2t Buffer.0.bufycwoyy1@2,2t untyped.0.sysvq0asl@G,2t Buffer.0.bufycwoyy1~7,3k untyped.0.sysvq0asl@7,3k Buffer.0.bufycwoyy1~6,3y untyped.0.sysvq0asl@8,3y Buffer.0.bufycwoyy1~4,4Y untyped.0.sysvq0asl@A,4Y untyped.0.sysvq0asl@A,5C untyped.0.sysvq0asl@F,5Y untyped.0.sysvq0asl@K,5r untyped.0.sysvq0asl@E,61 untyped.0.sysvq0asl@H,6H untyped.0.sysvq0asl@L,6g untyped.0.sysvq0asl@I,7E Buffer.0.bufycwoyy1~6,7e Buffer.0.bufycwoyy1~6,7e untyped.0.sysvq0asl@8,7e int.0.sysvq0asl~7,9 float.0.sysvq0asl~E,9 float.0.sysvq0asl~E,9 int.0.sysvq0asl~7,A float.0.sysvq0asl~E,A float.0.sysvq0asl~E,A int.0.sysvq0asl~7,B float.0.sysvq0asl@1,B \5B\5D=.4.sysvq0asl@L,B int.0.sysvq0asl~7,C float32.0.sysvq0asl~E,C int.0.sysvq0asl~7,D float32.0.sysvq0asl~E,D int.0.sysvq0asl~7,E float32.0.sysvq0asl@1,E \5B\5D=.4.sysvq0asl@N,E int.0.sysvq0asl~7,N float.0.sysvq0asl~E,N int.0.sysvq0asl~7,O float.0.sysvq0asl~E,O int.0.sysvq0asl~7,P float.0.sysvq0asl@1,P \5B\5D=.4.sysvq0asl@L,P int.0.sysvq0asl~7,Q float64.0.sysvq0asl~E,Q int.0.sysvq0asl~7,R float64.0.sysvq0asl~E,R int.0.sysvq0asl~7,S float64.0.sysvq0asl@1,S \5B\5D=.4.sysvq0asl@N,S int.0.sysvq0asl~7,g int64.0.sysvq0asl~E,g int64.0.sysvq0asl~E,g int.0.sysvq0asl~3,h untyped.0.sysvq0asl~E,h int64.0.sysvq0asl~E,h int.0.sysvq0asl~7,i int64.0.sysvq0asl~E,i int64.0.sysvq0asl~E,i int.0.sysvq0asl~7,j int64.0.sysvq0asl@1,j int8.0.sysvq0asl@1,j \5B\5D=.4.sysvq0asl@L,j int.0.sysvq0asl~7,k int8.0.sysvq0asl~E,k int.0.sysvq0asl~7,l int8.0.sysvq0asl~E,l int.0.sysvq0asl~7,n int8.0.sysvq0asl@1,n \5B\5D=.4.sysvq0asl@K,n int.0.sysvq0asl~7,x int64.0.sysvq0asl~E,x int64.0.sysvq0asl~E,x int.0.sysvq0asl~3,y untyped.0.sysvq0asl~E,y int64.0.sysvq0asl~E,y int.0.sysvq0asl~7,z int64.0.sysvq0asl~E,z int64.0.sysvq0asl~E,z int.0.sysvq0asl~7,10 int64.0.sysvq0asl@1,10 int16.0.sysvq0asl@1,10 \5B\5D=.4.sysvq0asl@L,10 int.0.sysvq0asl~7,11 int16.0.sysvq0asl~E,11 int.0.sysvq0asl~7,12 int16.0.sysvq0asl~E,12 int.0.sysvq0asl~7,14 int16.0.sysvq0asl@1,14 \5B\5D=.4.sysvq0asl@L,14 int.0.sysvq0asl~7,1E int64.0.sysvq0asl~E,1E int64.0.sysvq0asl~E,1E int.0.sysvq0asl~3,1F untyped.0.sysvq0asl~E,1F int64.0.sysvq0asl~E,1F int.0.sysvq0asl~7,1G int64.0.sysvq0asl~E,1G int64.0.sysvq0asl~E,1G int.0.sysvq0asl~7,1H int64.0.sysvq0asl@1,1H int32.0.sysvq0asl@1,1H \5B\5D=.4.sysvq0asl@L,1H int.0.sysvq0asl~7,1I int32.0.sysvq0asl~E,1I int.0.sysvq0asl~7,1J int32.0.sysvq0asl~E,1J int.0.sysvq0asl~7,1L int32.0.sysvq0asl@1,1L \5B\5D=.4.sysvq0asl@L,1L int.0.sysvq0asl~7,1V int64.0.sysvq0asl~E,1V int.0.sysvq0asl~3,1W untyped.0.sysvq0asl~E,1W int.0.sysvq0asl~7,1X int64.0.sysvq0asl~E,1X int.0.sysvq0asl~7,1Y int64.0.sysvq0asl@1,1Y \5B\5D=.4.sysvq0asl@L,1Y int.0.sysvq0asl~7,1Z int64.0.sysvq0asl~E,1Z int.0.sysvq0asl~7,1a int64.0.sysvq0asl~E,1a int.0.sysvq0asl~7,1c int64.0.sysvq0asl@1,1c \5B\5D=.4.sysvq0asl@L,1c int.0.sysvq0asl~7,1q uint64.0.sysvq0asl~E,1q uint64.0.sysvq0asl~E,1q int.0.sysvq0asl~3,1r untyped.0.sysvq0asl~E,1r uint64.0.sysvq0asl~E,1r int.0.sysvq0asl~7,1s uint64.0.sysvq0asl~E,1s uint64.0.sysvq0asl~E,1s int.0.sysvq0asl~7,1t uint64.0.sysvq0asl@1,1t uint8.0.sysvq0asl@1,1t \5B\5D=.4.sysvq0asl@M,1t int.0.sysvq0asl~7,1u uint8.0.sysvq0asl~E,1u int.0.sysvq0asl~7,1v uint8.0.sysvq0asl~E,1v int.0.sysvq0asl~7,1x uint8.0.sysvq0asl@1,1x \5B\5D=.4.sysvq0asl@L,1x int.0.sysvq0asl~7,27 uint64.0.sysvq0asl~E,27 uint64.0.sysvq0asl~E,27 int.0.sysvq0asl~3,28 untyped.0.sysvq0asl~E,28 uint64.0.sysvq0asl~E,28 int.0.sysvq0asl~7,29 uint64.0.sysvq0asl~E,29 uint64.0.sysvq0asl~E,29 int.0.sysvq0asl~7,2A uint64.0.sysvq0asl@1,2A uint16.0.sysvq0asl@1,2A \5B\5D=.4.sysvq0asl@M,2A int.0.sysvq0asl~7,2B uint16.0.sysvq0asl~E,2B int.0.sysvq0asl~7,2C uint16.0.sysvq0asl~E,2C int.0.sysvq0asl~7,2E uint16.0.sysvq0asl@1,2E \5B\5D=.4.sysvq0asl@M,2E int.0.sysvq0asl~7,2O uint64.0.sysvq0asl~E,2O uint64.0.sysvq0asl~E,2O int.0.sysvq0asl~3,2P untyped.0.sysvq0asl~E,2P uint64.0.sysvq0asl~E,2P int.0.sysvq0asl~7,2Q uint64.0.sysvq0asl~E,2Q uint64.0.sysvq0asl~E,2Q int.0.sysvq0asl~7,2R uint64.0.sysvq0asl@1,2R uint32.0.sysvq0asl@1,2R \5B\5D=.4.sysvq0asl@M,2R int.0.sysvq0asl~7,2S uint32.0.sysvq0asl~E,2S int.0.sysvq0asl~7,2T uint32.0.sysvq0asl~E,2T int.0.sysvq0asl~7,2V uint32.0.sysvq0asl@1,2V \5B\5D=.4.sysvq0asl@M,2V int.0.sysvq0asl~7,2f uint64.0.sysvq0asl~E,2f int.0.sysvq0asl~3,2g untyped.0.sysvq0asl~E,2g int.0.sysvq0asl~7,2h uint64.0.sysvq0asl~E,2h int.0.sysvq0asl~7,2i uint64.0.sysvq0asl@1,2i \5B\5D=.4.sysvq0asl@M,2i int.0.sysvq0asl~7,2j uint64.0.sysvq0asl~E,2j int.0.sysvq0asl~7,2k uint64.0.sysvq0asl~E,2k int.0.sysvq0asl~7,2m uint64.0.sysvq0asl@1,2m \5B\5D=.4.sysvq0asl@M,2m true.0.sysvq0asl@M,2m int.0.sysvq0asl~7,33 Number.0.coml2yl7h1~E,33 float.0.sysvq0asl~E,33 float.0.sysvq0asl~E,33 int.0.sysvq0asl~7,34 Number.0.coml2yl7h1~E,34 float.0.sysvq0asl~E,34 float.0.sysvq0asl~E,34 int.0.sysvq0asl~8,35 float.0.sysvq0asl~E,35 float.0.sysvq0asl~E,35 int.0.sysvq0asl~8,36 float.0.sysvq0asl~E,36 float.0.sysvq0asl~E,36 int.0.sysvq0asl~8,37 float.0.sysvq0asl~E,37 float.0.sysvq0asl~E,37 int.0.sysvq0asl~8,38 float.0.sysvq0asl~E,38 float.0.sysvq0asl~E,38 int.0.sysvq0asl~8,39 float.0.sysvq0asl~E,39 float.0.sysvq0asl~E,39 int.0.sysvq0asl~8,3A float.0.sysvq0asl~E,3A float.0.sysvq0asl~E,3A int.0.sysvq0asl~6,3B float.0.sysvq0asl@7,3B float.0.sysvq0asl@7,3B \5B\5D=.4.sysvq0asl~N,3C \5B\5D=.4.sysvq0asl~N,3D int.0.sysvq0asl~7,3E Number.0.coml2yl7h1@1,3E \5B\5D=.4.sysvq0asl~N,3F \5B\5D=.4.sysvq0asl~N,3G false.0.sysvq0asl~N,3G int.0.sysvq0asl~7,3Q Number.0.coml2yl7h1~E,3Q int.0.sysvq0asl~7,3R Number.0.coml2yl7h1~E,3R int.0.sysvq0asl~8,3S float.0.sysvq0asl~E,3S int.0.sysvq0asl~8,3T float.0.sysvq0asl~E,3T int.0.sysvq0asl~8,3U float.0.sysvq0asl~E,3U int.0.sysvq0asl~8,3V float.0.sysvq0asl~E,3V int.0.sysvq0asl~8,3W float.0.sysvq0asl~E,3W int.0.sysvq0asl~8,3X float.0.sysvq0asl~E,3X int.0.sysvq0asl~6,3Y float.0.sysvq0asl@7,3Y float.0.sysvq0asl@7,3Y \5B\5D=.4.sysvq0asl~N,3Z \5B\5D=.4.sysvq0asl~N,3a int.0.sysvq0asl~7,3b Number.0.coml2yl7h1@1,3b \5B\5D=.4.sysvq0asl~N,3c \5B\5D=.4.sysvq0asl~N,3d int.0.sysvq0asl~8,3p float.0.sysvq0asl@,3p \5B\5D=.4.sysvq0asl@K,3p int.0.sysvq0asl~8,3u float.0.sysvq0asl@,3u \5B\5D=.4.sysvq0asl@K,3u int.0.sysvq0asl~8,44 int64.0.sysvq0asl@,44 int8.0.sysvq0asl@,44 \5B\5D=.4.sysvq0asl@K,44 int.0.sysvq0asl~1,45 untyped.0.sysvq0asl@7,45 int.0.sysvq0asl~3,46 float.0.sysvq0asl@5,46 \5B\5D=.4.sysvq0asl@P,46 int.0.sysvq0asl~8,4C int64.0.sysvq0asl@,4C int16.0.sysvq0asl@,4C \5B\5D=.4.sysvq0asl@K,4C int.0.sysvq0asl~1,4D untyped.0.sysvq0asl@7,4D int.0.sysvq0asl~3,4E float.0.sysvq0asl@5,4E \5B\5D=.4.sysvq0asl@P,4E int.0.sysvq0asl~8,4K int64.0.sysvq0asl@,4K int32.0.sysvq0asl@,4K \5B\5D=.4.sysvq0asl@K,4K int.0.sysvq0asl~1,4L untyped.0.sysvq0asl@7,4L int.0.sysvq0asl~3,4M float.0.sysvq0asl@5,4M \5B\5D=.4.sysvq0asl@P,4M int.0.sysvq0asl~8,4S int64.0.sysvq0asl@,4S \5B\5D=.4.sysvq0asl@K,4S int.0.sysvq0asl~1,4T untyped.0.sysvq0asl@7,4T int.0.sysvq0asl~3,4U float.0.sysvq0asl@5,4U \5B\5D=.4.sysvq0asl@P,4U int.0.sysvq0asl~8,4e uint64.0.sysvq0asl@,4e uint8.0.sysvq0asl@,4e \5B\5D=.4.sysvq0asl@L,4e int.0.sysvq0asl~1,4f untyped.0.sysvq0asl@7,4f int.0.sysvq0asl~3,4g float.0.sysvq0asl@5,4g \5B\5D=.4.sysvq0asl@P,4g int.0.sysvq0asl~8,4m uint64.0.sysvq0asl@,4m uint16.0.sysvq0asl@,4m \5B\5D=.4.sysvq0asl@L,4m int.0.sysvq0asl~1,4n untyped.0.sysvq0asl@7,4n int.0.sysvq0asl~3,4o float.0.sysvq0asl@5,4o \5B\5D=.4.sysvq0asl@P,4o int.0.sysvq0asl~8,4u uint64.0.sysvq0asl@,4u uint32.0.sysvq0asl@,4u \5B\5D=.4.sysvq0asl@L,4u int.0.sysvq0asl~1,4v untyped.0.sysvq0asl@7,4v int.0.sysvq0asl~3,4w float.0.sysvq0asl@5,4w \5B\5D=.4.sysvq0asl@P,4w int.0.sysvq0asl~8,52 uint64.0.sysvq0asl@,52 \5B\5D=.4.sysvq0asl@L,52 int.0.sysvq0asl~1,53 untyped.0.sysvq0asl@7,53 int.0.sysvq0asl~3,54 float.0.sysvq0asl@5,54 \5B\5D=.4.sysvq0asl@P,54 int.0.sysvq0asl~1,7l int.0.sysvq0asl~1,7l \5B\5D=.4.sysvq0asl@H,7l int.0.sysvq0asl~1,7s int.0.sysvq0asl~1,7s \5B\5D=.4.sysvq0asl@H,7s int.0.sysvq0asl~1,7z int.0.sysvq0asl~1,7z \5B\5D=.4.sysvq0asl@H,7z int.0.sysvq0asl~1,86 int.0.sysvq0asl~1,86 \5B\5D=.4.sysvq0asl@H,86 int.0.sysvq0asl~1,8D int.0.sysvq0asl~1,8D \5B\5D=.4.sysvq0asl@H,8D int.0.sysvq0asl~1,8K int.0.sysvq0asl~1,8K \5B\5D=.4.sysvq0asl@H,8K int.0.sysvq0asl~1,8R int.0.sysvq0asl~1,8R \5B\5D=.4.sysvq0asl@H,8R int.0.sysvq0asl~1,8Y int.0.sysvq0asl~1,8Y \5B\5D=.4.sysvq0asl@H,8Y int.0.sysvq0asl~1,8f int.0.sysvq0asl~1,8f \5B\5D=.4.sysvq0asl@H,8f int.0.sysvq0asl~1,8m int.0.sysvq0asl~1,8m \5B\5D=.4.sysvq0asl@H,8m int.0.sysvq0asl~1,8t int.0.sysvq0asl~1,8t \5B\5D=.4.sysvq0asl@H,8t))(.index@,1,../src/narry/backends/cpu/loops.nim
+ (x floatTrio.0. 607)
+ (h@4,G xget.0. 1847)
+ (h@4,G yget.0. 236)
+ (h@4,G oput.0. 236)
+ (h@4,G xown.0. 477)
+ (h@4,G yown.0. 200)
+ (h@4,G oown.0. 200)
+ (h@4,U xget.1. 1802)
+ (h@4,U yget.1. 200)
+ (h@4,U oput.1. 200)
+ (h@4,U xown.1. 435)
+ (h@4,U yown.1. 200)
+ (h@4,U oown.1. 202)
+ (x signedTrio.0. 499)
+ (h@4,m nbits.0. 556)
+ (h@4,m xget.2. 1349)
+ (h@4,m xinteger.0. 238)
+ (h@4,m yget.2. 280)
+ (h@4,m oput.2. 238)
+ (h@4,m xown.2. 472)
+ (h@4,m yown.2. 201)
+ (h@4,m none.0. 201)
+ (h@4,m oown.2. 104)
+ (h@4,13 nbits.1. 512)
+ (h@4,13 xget.3. 1359)
+ (h@4,13 xinteger.1. 238)
+ (h@4,13 yget.3. 280)
+ (h@4,13 oput.3. 238)
+ (h@4,13 xown.3. 476)
+ (h@4,13 yown.3. 202)
+ (h@4,13 none.1. 202)
+ (h@4,13 oown.3. 106)
+ (h@4,1K nbits.2. 513)
+ (h@4,1K xget.4. 1359)
+ (h@4,1K xinteger.2. 238)
+ (h@4,1K yget.4. 280)
+ (h@4,1K oput.4. 238)
+ (h@4,1K xown.4. 476)
+ (h@4,1K yown.4. 202)
+ (h@4,1K none.2. 202)
+ (h@4,1K oown.4. 106)
+ (h@4,1b nbits.3. 513)
+ (h@4,1b xget.5. 1359)
+ (h@4,1b xinteger.3. 202)
+ (h@4,1b yget.5. 244)
+ (h@4,1b oput.5. 202)
+ (h@4,1b xown.5. 440)
+ (h@4,1b yown.5. 202)
+ (h@4,1b none.3. 202)
+ (h@4,1b oown.5. 106)
+ (x unsignedTrio.0. 502)
+ (h@4,1w nbits.4. 560)
+ (h@4,1w xget.6. 1349)
+ (h@4,1w xinteger.4. 238)
+ (h@4,1w yget.6. 280)
+ (h@4,1w oput.6. 238)
+ (h@4,1w xown.6. 477)
+ (h@4,1w yown.6. 201)
+ (h@4,1w none.4. 201)
+ (h@4,1w oown.6. 105)
+ (h@4,2D nbits.5. 515)
+ (h@4,2D xget.7. 1359)
+ (h@4,2D xinteger.5. 238)
+ (h@4,2D yget.7. 280)
+ (h@4,2D oput.7. 238)
+ (h@4,2D xown.7. 478)
+ (h@4,2D yown.7. 202)
+ (h@4,2D none.5. 202)
+ (h@4,2D oown.7. 107)
+ (h@4,2U nbits.6. 516)
+ (h@4,2U xget.8. 1359)
+ (h@4,2U xinteger.6. 238)
+ (h@4,2U yget.8. 280)
+ (h@4,2U oput.8. 238)
+ (h@4,2U xown.8. 478)
+ (h@4,2U yown.8. 202)
+ (h@4,2U none.6. 202)
+ (h@4,2U oown.8. 107)
+ (h@4,2l nbits.7. 516)
+ (h@4,2l xget.9. 1359)
+ (h@4,2l xinteger.7. 202)
+ (h@4,2l yget.9. 244)
+ (h@4,2l oput.9. 202)
+ (h@4,2l xown.9. 440)
+ (h@4,2l yown.9. 202)
+ (h@4,2l none.7. 202)
+ (h@4,2l oown.9. 107)
+ (x complexTrio.0. 502)
+ (h@4,39 narrow.0. 561)
+ (h@4,39 xnum.0. 1683)
+ (h@4,39 ynum.0. 689)
+ (h@4,39 xre.0. 689)
+ (h@4,39 xim.0. 333)
+ (h@4,39 yre.0. 429)
+ (h@4,39 yim.0. 333)
+ (h@4,39 ore.0. 429)
+ (h@4,39 oim.0. 332)
+ (h@4,39 opair.0. 428)
+ (h@4,39 onum.0. 1097)
+ (h@4,3W narrow.1. 1227)
+ (h@4,3W xnum.1. 1684)
+ (h@4,3W ynum.1. 611)
+ (h@4,3W xre.1. 611)
+ (h@4,3W xim.1. 295)
+ (h@4,3W yre.1. 389)
+ (h@4,3W yim.1. 295)
+ (h@4,3W ore.1. 389)
+ (h@4,3W oim.1. 294)
+ (h@4,3W opair.1. 388)
+ (h@4,3W onum.1. 1015)
+ (x floatOut.0. 1129)
+ (h@4,40 put.0. 751)
+ (h@4,45 put.1. 983)
+ (x signedOut.0. 502)
+ (h@4,4E obits.0. 326)
+ (h@4,4E put.2. 527)
+ (h@4,4E putInteger.0. 478)
+ (h@4,4E putFloat.0. 705)
+ (h@4,4M obits.1. 626)
+ (h@4,4M put.3. 531)
+ (h@4,4M putInteger.1. 479)
+ (h@4,4M putFloat.1. 706)
+ (h@4,4U obits.2. 631)
+ (h@4,4U put.4. 531)
+ (h@4,4U putInteger.2. 479)
+ (h@4,4U putFloat.2. 706)
+ (h@4,4c obits.3. 641)
+ (h@4,4c put.5. 531)
+ (h@4,4c putInteger.3. 441)
+ (h@4,4c putFloat.3. 708)
+ (x unsignedOut.0. 563)
+ (h@4,4o obits.4. 329)
+ (h@4,4o put.6. 527)
+ (h@4,4o putInteger.4. 480)
+ (h@4,4o putFloat.4. 708)
+ (h@4,4w obits.5. 627)
+ (h@4,4w put.7. 531)
+ (h@4,4w putInteger.5. 481)
+ (h@4,4w putFloat.5. 709)
+ (h@4,54 obits.6. 630)
+ (h@4,54 put.8. 531)
+ (h@4,54 putInteger.6. 481)
+ (h@4,54 putFloat.6. 709)
+ (h@4,5C obits.7. 635)
+ (h@4,5C put.9. 531)
+ (h@4,5C putInteger.7. 443)
+ (h@4,5C putFloat.7. 709)
+ (x perPlain.0. 565)
+ (h@4,5S theOp.0. 233)
+ (h@4,5V theOp.1. 229)
+ (h@4,5Y theOp.2. 234)
+ (h@4,5b theOp.3. 232)
+ (h@4,5e theOp.4. 231)
+ (h@4,5h theOp.5. 232)
+ (x perFloatMaths.0. 218)
+ (h@4,5o theOp.6. 238)
+ (h@4,5r theOp.7. 228)
+ (h@4,5u theOp.8. 230)
+ (h@4,5x theOp.9. 234)
+ (h@4,60 theOp.10. 237)
+ (x perIntegerDivision.0. 220)
+ (h@4,67 theOp.11. 251)
+ (h@4,6A theOp.12. 239)
+ (x perFloatShort.0. 221)
+ (h@4,6H theOp.13. 243)
+ (h@4,6K theOp.14. 230)
+ (h@4,6N theOp.15. 226)
+ (h@4,6Q theOp.16. 228)
+ (x perFloatFunction.0. 217)
+ (h@4,6X theOp.17. 243)
+ (h@4,6a theOp.18. 228)
+ (h@4,6d theOp.19. 228)
+ (h@4,6g theOp.20. 227)
+ (h@4,6j theOp.21. 225)
+ (h@4,6m theOp.22. 225)
+ (h@4,6p theOp.23. 227)
+ (x perFloatTrigonometry.0. 217)
+ (h@4,6w theOp.24. 245)
+ (h@4,6z theOp.25. 226)
+ (h@4,72 theOp.26. 229)
+ (h@4,75 theOp.27. 229)
+ (h@4,78 theOp.28. 229)
+ (h@4,7B theOp.29. 229)
+ (h@4,7E theOp.30. 229)
+ (h@4,7H theOp.31. 228)
+ (h@4,7K theOp.32. 229)
+ (h@4,7N theOp.33. 229)
+ (x perFloatLogarithm.0. 217)
+ (h@4,7U theOp.34. 243)
+ (h@4,7X theOp.35. 228)
+ (h@4,7a theOp.36. 229)
+ (h@4,7d theOp.37. 228)
+ (h@4,7g theOp.38. 228)
+ (h@4,7j theOp.39. 234)
+ (x moving.0. 222)
+ (h@4,7u move.0. 1270)
+ (h@4,81 move.1. 1376)
+ (h@4,88 move.2. 1383)
+ (h@4,8F move.3. 1383)
+ (h@4,8M move.4. 1383)
+ (h@4,8T move.5. 1377)
+ (h@4,8a move.6. 1384)
+ (h@4,8h move.7. 1384)
+ (h@4,8o move.8. 1384)
+ (h@4,8v move.9. 1386)
+ (h@4,92 move.10. 1386))

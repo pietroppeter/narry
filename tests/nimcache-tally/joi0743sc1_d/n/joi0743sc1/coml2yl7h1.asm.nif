@@ -1,0 +1,38 @@
+(.nif27)
+(.indexat 506              )
+(stmts
+ (arch x64)
+ (type :Complex.0.Ilfacl51.bes7hmm4v1
+  (object
+   (fld :re.0
+    (f 64))
+   (fld :im.0
+    (f 64))))
+ (type :Number.0.
+  (object
+   (fld :re.0
+    (f 64))
+   (fld :im.0
+    (f 64))))
+ (type :HardWork.0.
+  (object
+   (fld :rx.0
+    (f 64))
+   (fld :b.0
+    (f 64))
+   (fld :root.0
+    (f 64))
+   (fld :y.0
+    (f 64))
+   (fld :usable.0
+    (bool))))
+ (type :`t.0.IAtupleAfS64ZAfS64.
+  (object
+   (fld :fld.0
+    (f 64))
+   (fld :fld.1
+    (f 64)))))(.index
+ (x Complex.0.Ilfacl51.bes7hmm4v1 56)
+ (x Number.0. 102)
+ (x HardWork.0. 82)
+ (x `t.0.IAtupleAfS64ZAfS64. 166))

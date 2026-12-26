@@ -1,0 +1,169 @@
+(.nif27)
+(.indexat 4798             )
+(stmts
+ (arch x64)
+ (type :NimNodeKind.0.
+  (u 8))
+ (type :seq.0.I6z8u4y1.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr
+     (ptr `t.0.IArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2a.)))))
+ (type :NimNode.Obj.0.
+  (object
+   (fld :kindField.0
+    (u 8))
+   (fld :kids.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (ptr `t.0.IArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2a.)))))
+   (fld :strValField.0
+    (object
+     (fld :bytes.0
+      (u 64))
+     (fld :more.0
+      (ptr LongString.0.sysvq0asl))))
+   (fld :intValField.0
+    (i 64))
+   (fld :floatValField.0
+    (f 64))
+   (fld :tagField.0
+    (object
+     (fld :bytes.0
+      (u 64))
+     (fld :more.0
+      (ptr LongString.0.sysvq0asl))))))
+ (type :NimNode.0.
+  (ptr `t.0.IArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2a.))
+ (type :BindSymRule.0.
+  (u 8))
+ (type :openArray.0.Ig73pnk.alg6wab0a
+  (object
+   (fld :a.0
+    (aptr string.0.sysvq0asl))
+   (fld :len.0
+    (i 64))))
+ (type :openArray.0.Ioz5msm.
+  (object
+   (fld :a.0
+    (aptr
+     (ptr `t.0.IArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2a.)))
+   (fld :len.0
+    (i 64))))
+ (type :`t.0.IAarrayAuS8ZS16.
+  (array
+   (u 8)16))
+ (type :`t.0.IAarrayAuS8ZS32.cmdqs323n1
+  (array
+   (u 8)32))
+ (type :`t.0.IArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2a.
+  (object
+   (fld :r.00
+    (i -1))
+   (fld :d.00
+    (object
+     (fld :kindField.0
+      (u 8))
+     (fld :kids.0
+      (object
+       (fld :len.0
+        (i 64))
+       (fld :data.0
+        (aptr
+         (ptr `t.0.IArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2a.)))))
+     (fld :strValField.0
+      (object
+       (fld :bytes.0
+        (u 64))
+       (fld :more.0
+        (ptr LongString.0.sysvq0asl))))
+     (fld :intValField.0
+      (i 64))
+     (fld :floatValField.0
+      (f 64))
+     (fld :tagField.0
+      (object
+       (fld :bytes.0
+        (u 64))
+       (fld :more.0
+        (ptr LongString.0.sysvq0asl))))))))
+ (type :`t.0.IAarrayArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2aZS2.
+  (array
+   (ptr `t.0.IArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2a.)2))
+ (type :`t.0.IAarrayArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2aZS3.
+  (array
+   (ptr `t.0.IArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2a.)3))
+ (type :`t.0.IAarrayArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2aZS1.
+  (array
+   (ptr `t.0.IArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2a.)1))
+ (type :`t.0.IAarraySstringX2e0X2esysvq0aslS16.
+  (array
+   (object
+    (fld :bytes.0
+     (u 64))
+    (fld :more.0
+     (ptr LongString.0.sysvq0asl)))16))
+ (type :`t.0.IArefSX45xceptionX2e0X2esysvq0asl.dir38pj6l
+  (object
+   (fld :r.00
+    (i -1))
+   (fld :d.00
+    (object RootObj.0.sysvq0asl
+     (fld :msg.0
+      (object
+       (fld :bytes.0
+        (u 64))
+       (fld :more.0
+        (ptr LongString.0.sysvq0asl))))))))
+ (rodata :strlit.0.I8751063381152294629. "\0A\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00callstrlit")
+ (rodata :strlit.0.I14232834462320058791. "\09\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00tabconstr")
+ (rodata :strlit.0.I3702128624879087435. "\08\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00template")
+ (rodata :strlit.0.I7324434049732394125. "\08\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00distinct")
+ (rodata :strlit.0.I9724870723393366573. "\0C\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00importexcept")
+ (rodata :strlit.0.I11995552249169530020. "\0A\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00fromimport")
+ (rodata :strlit.0.I14243960394433174569. "\08\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00proctype")
+ (rodata :strlit.0.I7324381492230202676. "\0A\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00unpackflat")
+ (rodata :strlit.0.I9029714430241161629. "\09\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00tupconstr")
+ (rodata :strlit.0.I13461666048814812671. "\08\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00typevars")
+ (rodata :strlit.0.I15186091406668687012. "\08\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00continue")
+ (rodata :strlit.0.I7339144146929141967. "\09\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00converter")
+ (rodata :strlit.0.I824366505038710063. "\08\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00iterator")
+ (rodata :strlit.0.I11829776872415982175. "\08\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00itertype")
+ (rodata :strlit.0.I11815539227589970861. "\0A\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00staticstmt")
+ (rodata :strlit.0.I14362649218154370376. "\08\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00typedesc"))(.index
+ (x NimNodeKind.0. 56)
+ (x seq.0.I6z8u4y1. 32)
+ (x NimNode.Obj.0. 150)
+ (x NimNode.0. 538)
+ (x BindSymRule.0. 76)
+ (x openArray.0.Ig73pnk.alg6wab0a 32)
+ (x openArray.0.Ioz5msm. 121)
+ (x `t.0.IAarrayAuS8ZS16. 152)
+ (x `t.0.IAarrayAuS8ZS32.cmdqs323n1 52)
+ (x `t.0.IArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2a. 62)
+ (x `t.0.IAarrayArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2aZS2. 675)
+ (x `t.0.IAarrayArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2aZS3. 134)
+ (x `t.0.IAarrayArefSX4eimX4eodeX2eX4fbjX2e0X2emac1mls2aZS1. 134)
+ (x `t.0.IAarraySstringX2e0X2esysvq0aslS16. 134)
+ (x `t.0.IArefSX45xceptionX2e0X2esysvq0asl.dir38pj6l 156)
+ (x strlit.0.I8751063381152294629. 271)
+ (x strlit.0.I14232834462320058791. 127)
+ (x strlit.0.I3702128624879087435. 127)
+ (x strlit.0.I7324434049732394125. 125)
+ (x strlit.0.I9724870723393366573. 125)
+ (x strlit.0.I11995552249169530020. 129)
+ (x strlit.0.I14243960394433174569. 128)
+ (x strlit.0.I7324381492230202676. 126)
+ (x strlit.0.I9029714430241161629. 127)
+ (x strlit.0.I13461666048814812671. 126)
+ (x strlit.0.I15186091406668687012. 126)
+ (x strlit.0.I7339144146929141967. 126)
+ (x strlit.0.I824366505038710063. 126)
+ (x strlit.0.I11829776872415982175. 124)
+ (x strlit.0.I11815539227589970861. 126)
+ (x strlit.0.I14362649218154370376. 128))

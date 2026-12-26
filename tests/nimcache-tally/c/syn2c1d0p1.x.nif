@@ -1,0 +1,6 @@
+(.nif27)
+(.indexat 107              )
+(stmts@,1,../src/narry/compat/syntax.nim
+ (dce
+  (roots)
+  (offers)))(.index@,1,../src/narry/compat/syntax.nim)

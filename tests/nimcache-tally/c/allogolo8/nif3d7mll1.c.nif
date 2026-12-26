@@ -1,0 +1,92 @@
+(.nif27)
+(.indexat 3340             )
+(stmts@,7,/root/.local/nimony/src/lib/nifcoreparse.nim
+ (type@9,S :Parent.0.~7 .~7 `t.0.IAtupleSX46ileX49dX2e0X2elinxafkvx1AiS32ZAiS32.@2)
+ (type@T,V :seq.0.Ibgsgay. .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 `t.0.IAtupleSX46ileX49dX2e0X2elinxafkvx1AiS32ZAiS32.@B,Z,/root/.local/nimony/src/lib/nifcoreparse.nim))))
+ (type@h,4t :seq.0.I7lry08. .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 NifLineInfo.0.nif0bno621@i,50,/root/.local/nimony/src/lib/nifcoreparse.nim))))
+ (type@b,2N,/root/.local/nimony/src/lib/bitabs.nim :BiTable.0.I7k2a211.linkjwbig .
+  (object~H,~23 .
+   (fld~G,2 :vals.0 . seq.0.Ixdx2fh1.alg6wab0a@9)
+   (fld~G,3 :keys.0 . seq.0.Ifpndlw1.linkjwbig@9)))
+ (type@D,M,/root/.local/nimony/src/lib/bitabs.nim :seq.0.Ixdx2fh1.alg6wab0a .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 string.0.sysvq0asl@V,5w,/root/.local/nimony/src/lib/nifcore.nim))))
+ (type@D,N,/root/.local/nimony/src/lib/bitabs.nim :seq.0.Ifpndlw1.linkjwbig .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (u@K,1a,/root/.local/nimony/src/lib/nifcore.nim 32)))))
+ (type@b,2N,/root/.local/nimony/src/lib/bitabs.nim :BiTable.0.Ieutpr21.nif0bno621 .
+  (object~H,~23 .
+   (fld~G,2 :vals.0 . seq.0.Ixdx2fh1.alg6wab0a@9)
+   (fld~G,3 :keys.0 . seq.0.If70loa.nif0bno621@9)))
+ (type@D,N,/root/.local/nimony/src/lib/bitabs.nim :seq.0.If70loa.nif0bno621 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (u@L,g,/root/.local/nimony/src/lib/lineinfos.nim 32)))))
+ (type@p,2T,/root/.local/nimony/src/lib/bitabs.nim :BiTable.0.Idqz8a9.nif0bno621 .
+  (object~V,~29 .
+   (fld~G,2 :vals.0 . seq.0.Ixdx2fh1.alg6wab0a@9)
+   (fld~G,3 :keys.0 . seq.0.Itvft0a.nif0bno621@9)))
+ (type@D,N,/root/.local/nimony/src/lib/bitabs.nim :seq.0.Itvft0a.nif0bno621 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (u@K,1Z,/root/.local/nimony/src/lib/nifcore.nim 32)))))
+ (type@B,S :`t.0.IAtupleSX46ileX49dX2e0X2elinxafkvx1AiS32ZAiS32. .
+  (object .
+   (fld@E :fld.0 .
+    (u@L,g,/root/.local/nimony/src/lib/lineinfos.nim 32))
+   (fld@X :fld.1 .
+    (i 32))
+   (fld@X :fld.2 .
+    (i 32))))
+ (type@A,5q,/root/.local/nimony/src/lib/nifcore.nim :`t.0.IArefSX50oolX2eX4fbjX2e0X2enif0bno621.linkjwbig .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . Pool.Obj.0.nif0bno621@4)))
+ (type@H,2a :`t.0.IAarrayAtupleSX46ileX49dX2e0X2elinxafkvx1AiS32ZAiS32ZZS1. .
+  (array `t.0.IAtupleSX46ileX49dX2e0X2elinxafkvx1AiS32ZAiS32.@6 1@6))
+ (type@D,62,/root/.local/nimony/src/lib/nifcore.nim :`t.0.IArefSX54agX50oolX2eX4fbjX2e0X2enif0bno621.nif0bno621 .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . TagPool.Obj.0.nif0bno621@4)))
+ (type@J,6S :`t.0.IAarraySX4eifX4cineX49nfoX2e0X2enif0bno621S1. .
+  (array NifLineInfo.0.nif0bno621@J,49,/root/.local/nimony/src/lib/nifcore.nim 1@J,49,/root/.local/nimony/src/lib/nifcore.nim)))(.index@,7,/root/.local/nimony/src/lib/nifcoreparse.nim
+ (h Parent.0. 92)
+ (h seq.0.Ibgsgay. 84)
+ (h seq.0.I7lry08. 267)
+ (h BiTable.0.I7k2a211.linkjwbig 241)
+ (h seq.0.Ixdx2fh1.alg6wab0a 203)
+ (h seq.0.Ifpndlw1.linkjwbig 278)
+ (h BiTable.0.Ieutpr21.nif0bno621 271)
+ (h seq.0.If70loa.nif0bno621 204)
+ (h BiTable.0.Idqz8a9.nif0bno621 272)
+ (h seq.0.Itvft0a.nif0bno621 203)
+ (h `t.0.IAtupleSX46ileX49dX2e0X2elinxafkvx1AiS32ZAiS32. 271)
+ (h `t.0.IArefSX50oolX2eX4fbjX2e0X2enif0bno621.linkjwbig 220)
+ (h `t.0.IAarrayAtupleSX46ileX49dX2e0X2elinxafkvx1AiS32ZAiS32ZZS1. 191)
+ (h `t.0.IArefSX54agX50oolX2eX4fbjX2e0X2enif0bno621.nif0bno621 148)
+ (h `t.0.IAarraySX4eifX4cineX49nfoX2e0X2enif0bno621S1. 200))

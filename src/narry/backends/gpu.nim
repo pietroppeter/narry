@@ -715,8 +715,17 @@ proc gpuFromCpu*(c: CpuArray): GpuArray {.canFail.} =
   result = sent(c)
   if result.buf.numbers.here.len > 0: result.buf.numbers.here = @[]      # `sent` may have kept the caller's own buffer, which can be written
 
-proc byProcessor(a: GpuArray): CpuArray {.canFail.} =
+var strict = false
+
+proc gpuStrict*(on: bool) = strict = on
+  ## Whether a request that has no kernel fails, and says which it was. It does not unless a program asks: the processor answers it, which is
+  ## right and slow, and `gpuCounts().byProcessor` counts it (decision 0121).
+
+proc byProcessor(what: string; a: GpuArray): CpuArray {.canFail.} =
   ## The same, for a request that has no kernel.
+  if strict:
+    fail(what & " of " & name(dtype(a)) & " with the shape " & shapeText(a.way.shape) & " has no kernel yet, and gpuStrict(true) asks for no trip to the processor: " &
+      "move the array with to(x, bkCpu), or allow the trip with gpuStrict(false)")
   countProcessor()
   result = onCpu(a)
 
@@ -730,7 +739,7 @@ proc unary*(op: UnaryOp; a: GpuArray): GpuArray {.canFail.} =
   if not supports(op, dtype(a)): fail(refusal(name(op), dtype(a)))
   var done = false
   result = itemByItem(kUnary + ord(op), formula(op, dtype(a)), @[a], resultDType(op, dtype(a)), a.way.shape, done)
-  if not done: result = sent(unary(op, byProcessor(a)))
+  if not done: result = sent(unary(op, byProcessor(name(op), a)))
 
 proc binary*(op: BinaryOp; a, b: GpuArray): GpuArray {.canFail.} =
   ## Writes the operation down. The shapes broadcast.
@@ -739,7 +748,7 @@ proc binary*(op: BinaryOp; a, b: GpuArray): GpuArray {.canFail.} =
   if not supports(op, dtype(a)): fail(refusal(name(op), dtype(a)))
   var done = false
   result = itemByItem(kBinary + ord(op), formula(op, dtype(a)), @[a, b], resultDType(op, dtype(a)), broadcastShapes(a.way.shape, b.way.shape), done)
-  if not done: result = sent(binary(op, byProcessor(a), onCpu(b)))
+  if not done: result = sent(binary(op, byProcessor(name(op), a), onCpu(b)))
 
 proc astype*(a: GpuArray; to: DType; copy: bool): GpuArray {.canFail.} =
   ## The numbers in another dtype.
@@ -749,7 +758,7 @@ proc astype*(a: GpuArray; to: DType; copy: bool): GpuArray {.canFail.} =
   if to notin gpuDTypes: fail("the backend gpu has no " & name(to))
   var done = false
   result = itemByItem(kCast + number(to), castFormula(dtype(a), to), @[a], to, a.way.shape, done)
-  if not done: result = sent(astype(byProcessor(a), to, true))
+  if not done: result = sent(astype(byProcessor("astype", a), to, true))
 
 proc select*(c, a, b: GpuArray): GpuArray {.canFail.} =
   ## Of two arrays, item by item, the first where the condition is true.
@@ -757,7 +766,7 @@ proc select*(c, a, b: GpuArray): GpuArray {.canFail.} =
   if dtype(a) != dtype(b): fail("where of " & name(dtype(a)) & " and " & name(dtype(b)) & " without promotion")
   var done = false
   result = itemByItem(kSelect, "select(c, b, a != 0u)", @[c, a, b], dtype(a), broadcastShapes(broadcastShapes(c.way.shape, a.way.shape), b.way.shape), done)
-  if not done: result = sent(select(byProcessor(c), onCpu(a), onCpu(b)))
+  if not done: result = sent(select(byProcessor("where", c), onCpu(a), onCpu(b)))
 
 # ---- Indexed
 
@@ -831,7 +840,7 @@ proc writeWhere*(a: var GpuArray; mask, b: GpuArray) {.canFail.} =
 proc scatter*(a: var GpuArray; places: GpuArray; axis, axes: int; b: GpuArray) {.canFail.} =
   ## Writes the items of `b` at positions: on the processor, and the whole array goes back.
   refuseWrite(a, b)
-  var c = copy(byProcessor(withWay(a, a.way)))
+  var c = copy(byProcessor("a write at positions", withWay(a, a.way)))
   scatter(c, onCpu(places), axis, axes, onCpu(b))
   write(a, sent(c))
 
@@ -905,7 +914,7 @@ proc startOf(op: ReduceOp): Scalar =
 proc reduce*(op: ReduceOp; a: GpuArray; axes: seq[int]; keepdims: bool): GpuArray {.canFail.} =
   ## Folds some axes away.
   if not supports(op, dtype(a)): fail(refusal(name(op), dtype(a)))
-  if op == rArgmax or op == rArgmin: return sent(reduce(op, byProcessor(a), axes, keepdims))
+  if op == rArgmax or op == rArgmin: return sent(reduce(op, byProcessor(name(op), a), axes, keepdims))
   let whole = a.way.shape
   let reduced = axesOf(axes, whole.len)
   let shape = reducedShape(whole, reduced, keepdims)
@@ -944,7 +953,7 @@ proc reduce*(op: ReduceOp; a: GpuArray; axes: seq[int]; keepdims: bool): GpuArra
   else: wait(n)
   result = GpuArray(buf: GpuBuffer(numbers: n), way: way)
 
-proc scan*(op: ReduceOp; a: GpuArray; axis: int): GpuArray {.canFail.} = sent(scan(op, byProcessor(a), axis))
+proc scan*(op: ReduceOp; a: GpuArray; axis: int): GpuArray {.canFail.} = sent(scan(op, byProcessor("a running " & name(op), a), axis))
   ## A running fold along an axis, on the processor.
 
 # ---- Arranged
@@ -968,13 +977,13 @@ proc join*(parts: seq[GpuArray]; axis: int): GpuArray {.canFail.} =
     write(place, p)
     at = at + n
 
-proc take*(a, indices: GpuArray; axis: int): GpuArray {.canFail.} = sent(take(byProcessor(a), onCpu(indices), axis))
+proc take*(a, indices: GpuArray; axis: int): GpuArray {.canFail.} = sent(take(byProcessor("take", a), onCpu(indices), axis))
   ## The items at some positions, on the processor: a position out of range fails, and a kernel cannot.
-proc sort*(a: GpuArray; axis: int; descending: bool): GpuArray {.canFail.} = sent(sort(byProcessor(a), axis, descending))
+proc sort*(a: GpuArray; axis: int; descending: bool): GpuArray {.canFail.} = sent(sort(byProcessor("sort", a), axis, descending))
   ## The items in order, on the processor.
-proc argsort*(a: GpuArray; axis: int; descending: bool): GpuArray {.canFail.} = sent(argsort(byProcessor(a), axis, descending))
+proc argsort*(a: GpuArray; axis: int; descending: bool): GpuArray {.canFail.} = sent(argsort(byProcessor("argsort", a), axis, descending))
   ## Where each item of the sorted array was, on the processor.
-proc search*(a, probes: GpuArray; right: bool): GpuArray {.canFail.} = sent(search(byProcessor(a), onCpu(probes), right))
+proc search*(a, probes: GpuArray; right: bool): GpuArray {.canFail.} = sent(search(byProcessor("searchsorted", a), onCpu(probes), right))
   ## Where each probe belongs, on the processor.
 
 # ---- Multiplied
@@ -1073,7 +1082,7 @@ proc matrixProduct*(a, b: GpuArray): GpuArray {.canFail.} =
   let shape = matmulShape(a.way.shape, b.way.shape)
   let na = a.way.shape.len
   let nb = b.way.shape.len
-  if dtype(a) == dtBool or max(shape.len, 2) >= maxAxes: return sent(matrixProduct(byProcessor(a), onCpu(b)))
+  if dtype(a) == dtBool or max(shape.len, 2) >= maxAxes: return sent(matrixProduct(byProcessor("matmul", a), onCpu(b)))
   let count = a.way.shape[na - 1]
   if size(shape) == 0: return newArray(dtype(a), shape, @[])
   if count == 0:

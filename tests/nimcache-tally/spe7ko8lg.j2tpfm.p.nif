@@ -1,0 +1,147 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../examples/scipy/special.nim
+ (comment)
+ (import@,4 narry@7)
+ (proc@,6 expit@5 x . .
+  (params@B
+   (param@1 x . . Array@3 .))Array@C
+  (pragmas@T
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@s
+   (infix@4 / 1.0~4
+    (par@2
+     (infix@5 \2B 1.0~4
+      (call@5 exp~3
+       (prefix@1 \2D x@1)))))))
+ (proc@,9 logExpit@5 x . .
+  (params@E
+   (param@1 x . . Array@3 .))Array@C
+  (pragmas@W
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@v
+   (prefix \2D
+    (call@A logaddexp~9 0.0@1
+     (prefix@6 \2D x@1)))))
+ (proc@,C largest@5 . . .
+  (params@C
+   (param@1 x . . Array@3 .)
+   (param@B axis . . int@6 .))Array@N
+  (pragmas@f
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (comment)
+   (let@4,1 top . . .
+    (call@9 max~3 x@1
+     (vv@9 axis~5 axis@2)
+     (vv@Q keepdims~9 true@2)))
+   (asgn@7,2 result~7
+    (call@7 where~5
+     (call@9 isfinite~8 top@1)top@G 0.0@L))))
+ (proc@,H logsumexp@5 x . .
+  (params@F
+   (param@1 x . . Array@3 .)
+   (param@B axis . . int@6 .)
+   (param@M keepdims . . . false@B))Array@f
+  (pragmas@10
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (comment)
+   (let@4,1 top . . .
+    (call@D largest~7 x@1 axis@4))
+   (asgn@7,2 result~7
+    (infix@t \2B
+     (call~o log~3
+      (call@4 sum~3
+       (call@4 exp~3
+        (infix@3 \2D x~2 top@2))
+       (vv@K axis~5 axis@2)
+       (vv@b keepdims~9 true@2)))top@2))
+   (if@,3
+    (elif@3
+     (prefix not keepdims@4)
+     (stmts@E
+      (asgn@7 result~7
+       (call@9 squeeze~7 result@1
+        (vv@E axis~5 axis@2))))))))
+ (proc@,N logsumexp@5 x . .
+  (params@F
+   (param@1 x . . Array@3 .))Array@C
+  (pragmas@X
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@w
+   (call@9 logsumexp~9
+    (call@8 reshape~7 x@1
+     (bracket@4 -1@1))
+    (vv@O axis~5 0@2))))
+ (proc@,Q softmax@5 x . .
+  (params@D
+   (param@1 x . . Array@3 .)
+   (param@B axis . . int@6 .))Array@N
+  (pragmas@g
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (comment)
+   (let@4,1 e . . .
+    (call@7 exp~3
+     (infix@3 \2D x~2
+      (call@9 largest~7 x@1 axis@4))))
+   (asgn@7,2 result~7
+    (infix@4 / e~2
+     (call@5 sum~3 e@1
+      (vv@9 axis~5 axis@2)
+      (vv@Q keepdims~9 true@2))))))
+ (proc@,X logsumexpAndSoftmax@5 x . .
+  (params@P
+   (param@1 x . . Array@3 .)
+   (param@B axis . . int@6 .))
+  (tuple@N
+   (kv@T total Array@G)
+   (kv@a chances Array@9))
+  (pragmas@1F
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (comment)
+   (let@4,2 top . . .
+    (call@D largest~7 x@1 axis@4))
+   (let@4,3 e . . .
+    (call@7 exp~3
+     (infix@3 \2D x~2 top@2)))
+   (let@4,4 all . . .
+    (call@9 sum~3 e@1
+     (vv@9 axis~5 axis@2)
+     (vv@Q keepdims~9 true@2)))
+   (asgn@7,5 result~7
+    (tup@2
+     (kv@6 total~5
+      (infix@B \2B
+       (call~6 log~3 all@1)top@2))
+     (kv@V chances~7
+      (infix@4 / e~2 all@2))))))
+ (proc@,f logaddexpAndExpit@5 x . .
+  (params@N
+   (param@1 x . . Array@3 .))
+  (tuple@C
+   (kv@I total Array@G)
+   (kv@P chances Array@9))
+  (pragmas@12
+   (kv@8 raises~6 ArrayError@2)).
+  (stmts@2,1
+   (comment)
+   (let@4,1 e . . .
+    (call@7 exp~3
+     (prefix@1 \2D
+      (call@4 abs~3 x@1))))
+   (let@4,2 whole . . .
+    (infix@C \2B 1.0~4 e@2))
+   (asgn@7,3 result~7
+    (tup@2
+     (kv@6 total~5
+      (infix@I \2B
+       (call~9 maximum~7 x@1 0.0@4)
+       (call@7 log1p~5 e@1)))
+     (kv@h chances~7
+      (infix@P /
+       (call~I where~5
+        (infix@3 > x~2 0.0@2)1.0@A e@F)whole@2)))))))

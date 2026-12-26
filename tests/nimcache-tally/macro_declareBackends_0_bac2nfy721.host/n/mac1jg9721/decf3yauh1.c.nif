@@ -1,0 +1,119 @@
+(.nif27)
+(.indexat 2395             )
+(stmts@,1,/root/.local/nimony/lib/std/private/dec2flt.nim
+ (type@E,Y :FloatFormat.0.~C .~C
+  (object@2 .
+   (fld~C,2 :sigBits.0 .
+    (i@9 64))
+   (fld~C,3 :expMin.0 .
+    (i@8 64))
+   (fld~C,4 :infinitePower.0 .
+    (i@F 64))
+   (fld~C,5 :minExpRoundToEven.0 .
+    (i@J 64))
+   (fld~C,6 :maxExpRoundToEven.0 .
+    (i@J 64))
+   (fld~C,7 :smallestPowerOfTen.0 .
+    (i@K 64))
+   (fld~C,8 :largestPowerOfTen.0 .
+    (i@J 64))))
+ (type@B,i :BiasedFp.0.~9 .~9
+  (object@2 .
+   (fld~9,4 :m.0 .
+    (u@3 64))
+   (fld~9,5 :p.0 .
+    (i@3 64))))
+ (type@9,p :Number.0.~7 .~7
+  (object@2 .
+   (fld~7,2 :mantissa.0 .
+    (u@A 64))
+   (fld~7,3 :exponent.0 .
+    (i@A 64))
+   (fld~7,4 :negative.0 .
+    (bool@A))
+   (fld~7,5 :manyDigits.0 .
+    (bool@C))
+   (fld~7,6 :digitsStart.0 .
+    (i@D 64))
+   (fld~7,7 :digitsEnd.0 .
+    (i@B 64))
+   (fld~7,8 :explicitExp.0 .
+    (i@D 64))))
+ (type@D,z :DecimalSeq.0.~B .~B
+  (object@2 .
+   (fld~B,2 :numDigits.0 .
+    (i@G 64))
+   (fld~B,3 :decimalPoint.0 .
+    (i@E 64))
+   (fld~B,4 :truncated.0 .
+    (bool@B))
+   (fld~B,5 :digits.0 . `t.0.IAarrayAuS8ZS768.@D)))
+ (type@D,G5 :Words.0.~6 .~6
+  (aptr@2
+   (u@J 64)))
+ (type@X,DO :openArray.0.Ijk0jkw1. .
+  (object@R,6,/root/.local/nimony/lib/std/system/openarrays.nim .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (c@Y,DP,/root/.local/nimony/lib/std/private/dec2flt.nim 8)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@b,P,/root/.local/nimony/lib/std/system/openarrays.nim :openArray.0.Is74e021. .
+  (object~A,~J .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (u@T,15,/root/.local/nimony/lib/std/private/dec2flt.nim 8)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@H,14 :`t.0.IAarrayAuS8ZS768. .
+  (array
+   (u@C 8)768@C))
+ (type@D,1L :`t.0.IAarrayAuS64ZS16. .
+  (array
+   (u 64)16))
+ (type@D,1P :`t.0.IAarrayAfS64ZS23. .
+  (array
+   (f 64)23))
+ (type@D,1R :`t.0.IAarrayAfS32ZS11. .
+  (array
+   (f 32)11))
+ (type@N,1i :`t.0.IAarrayAuS64ZS1302. .
+  (array
+   (u@7 64)1302@7))
+ (type@N,CF :`t.0.IAarrayAuS16ZS65. .
+  (array
+   (u@5 16)65@5))
+ (type@M,CQ :`t.0.IAarrayAuS8ZS1308. .
+  (array
+   (u@8 8)1308@8))
+ (type@,DP :`t.0.IAtupleAuS64ZAiS64ZAbool. .
+  (object .
+   (fld@,1 :fld.0 .
+    (u 64))
+   (fld@2,1 :fld.1 .
+    (i 64))
+   (fld@J,1 :fld.2 .
+    (bool))))
+ (type@L,FG :`t.0.IAarrayAuS8ZS32.cmdqs323n1 .
+  (array
+   (u 8)32))
+ (type@D,KM :`t.0.IAarrayAiS64ZS19. .
+  (array
+   (i 64)19)))(.index@,1,/root/.local/nimony/lib/std/private/dec2flt.nim
+ (h FloatFormat.0. 95)
+ (h BiasedFp.0. 368)
+ (h Number.0. 112)
+ (h DecimalSeq.0. 333)
+ (h Words.0. 224)
+ (h openArray.0.Ijk0jkw1. 52)
+ (h openArray.0.Is74e021. 237)
+ (h `t.0.IAarrayAuS8ZS768. 237)
+ (h `t.0.IAarrayAuS64ZS16. 65)
+ (h `t.0.IAarrayAfS64ZS23. 61)
+ (h `t.0.IAarrayAfS32ZS11. 61)
+ (h `t.0.IAarrayAuS64ZS1302. 61)
+ (h `t.0.IAarrayAuS16ZS65. 69)
+ (h `t.0.IAarrayAuS8ZS1308. 65)
+ (h `t.0.IAtupleAuS64ZAiS64ZAbool. 67)
+ (h `t.0.IAarrayAuS8ZS32.cmdqs323n1 157)
+ (h `t.0.IAarrayAiS64ZS19. 69))

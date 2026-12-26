@@ -1,0 +1,6 @@
+(.nif27)
+(.indexat 101              )
+(stmts@,1,../src/narry/oneloop.nim
+ (dce
+  (roots)
+  (offers)))(.index@,1,../src/narry/oneloop.nim)

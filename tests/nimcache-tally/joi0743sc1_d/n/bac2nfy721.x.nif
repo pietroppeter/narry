@@ -1,0 +1,13 @@
+(.nif27)
+(.indexat 289              )
+(stmts@,1,../src/narry/compat/backends.nim
+ (dce
+  (roots)
+  (uses narryBackends.0. string.0.sysvq0asl)
+  (offers))
+ (const@L,D :narryBackends.0.~F .~F string.0.sysvq0asl@2
+  (oconstr@G string.0.sysvq0asl
+   (kv bytes.0 0u)
+   (kv more.0
+    (nil)))))(.index@,1,../src/narry/compat/backends.nim
+ (h narryBackends.0. 153))

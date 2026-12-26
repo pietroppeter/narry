@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "`t.0.IAtupleAfS64ZAfS64" `t.0.IAtupleAfS64ZAfS64.coml2yl7h1))
+ (live
+  (mod "seacgtqit" Search.0.seacgtqit cubic.0.seacgtqit isNumber.0.seacgtqit startSearch.0.seacgtqit step.0.seacgtqit tell.0.seacgtqit)))

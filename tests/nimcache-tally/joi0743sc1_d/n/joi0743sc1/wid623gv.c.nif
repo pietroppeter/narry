@@ -1,0 +1,18 @@
+(.nif27)
+(.indexat 337              )
+(stmts@,1,/root/.local/nimony/lib/std/widestrs.nim
+ (type@D,5 :Utf16Char.0.~B .~B
+  (i@B 16))
+ (type@H,9 :WideCString.0.~D .~D
+  (aptr@2
+   (i@5,~4 16)))
+ (type@K,B :WideCStringObj.0.~G .~G
+  (object@2 .
+   (fld~G,1 :bytes.0 .
+    (i@7 64))
+   (fld~G,2 :data.0 .
+    (aptr@D,~4
+     (i@5,~4 16))))))(.index@,1,/root/.local/nimony/lib/std/widestrs.nim
+ (h Utf16Char.0. 88)
+ (h WideCString.0. 43)
+ (h WideCStringObj.0. 60))

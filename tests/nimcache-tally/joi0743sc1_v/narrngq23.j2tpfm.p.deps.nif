@@ -1,0 +1,26 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-deps")
+(stmts
+ (define narryBackends
+  (strdefine)"")
+ (import
+  (when
+   (infix or
+    (infix == narryBackends "tally")
+    (infix == narryBackends "tally,half")))tally)
+ (export
+  (when
+   (infix or
+    (infix == narryBackends "tally")
+    (infix == narryBackends "tally,half")))tally)
+ (import
+  (when
+   (infix or
+    (infix == narryBackends "half")
+    (infix == narryBackends "tally,half")))half)
+ (export
+  (when
+   (infix or
+    (infix == narryBackends "half")
+    (infix == narryBackends "tally,half")))half))

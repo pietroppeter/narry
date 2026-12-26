@@ -1,0 +1,7 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/version.nim
+ (comment)
+ (const@I,2 narryVersion~C x . . "0.2.0"@4)
+ (const@E,C narryAbi~8 x . . 1@4))

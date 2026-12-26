@@ -1,0 +1,21 @@
+(.nif27)
+(.indexat 933              )
+(stmts@,1,../reference/values/setitem_overlap_values.nim
+ (dce
+  (roots)
+  (uses setitemOverlapCases.0. string.0.sysvq0asl strlit.0.I5262271507569269798.)
+  (uses strlit.0.I5262271507569269798. LongString.0.sysvq0asl)
+  (offers strlit.0.I5262271507569269798.))
+ (const@T,2 :strlit.0.I5262271507569269798. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 235)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "narry-reference 1\0Anumpy 2.5.5\0Afunction setitem_overlap\0Acase int32/8/1..7=0..6\0Atol 0\0Ain x int32 8 \3A 0 1 2 3 4 5 6 7\0Aout int32 8 \3A 0 0 1 2 3 4 5 6\0Acase int32/8/0..6=1..7\0Atol 0\0Ain x int32 8 \3A 0 1 2 3 4 5 6 7\0Aout int32 8 \3A 1 2 3 4 5 6 7 7\0A")))
+ (const@P,2 :setitemOverlapCases.0.~J .~J string.0.sysvq0asl
+  (oconstr@4 string.0.sysvq0asl
+   (kv bytes.0 8227365626727984894u)
+   (kv more.0
+    (addr strlit.0.I5262271507569269798.)))))(.index@,1,../reference/values/setitem_overlap_values.nim
+ (h strlit.0.I5262271507569269798. 298)
+ (h setitemOverlapCases.0. 445))

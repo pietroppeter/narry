@@ -1,0 +1,6 @@
+(.nif27)
+(.indexat 112              )
+(stmts@,1,../src/narry/backends/cpu/loops.nim
+ (dce
+  (roots)
+  (offers)))(.index@,1,../src/narry/backends/cpu/loops.nim)

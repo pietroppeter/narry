@@ -1,0 +1,662 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,test_fourier.nim
+ (comment)
+ (import@,2
+  (infix@A / std~3 assertions@1))
+ (import@,3
+  (infix@A / std~3 math@1))
+ (import@,4 narry@7)
+ (import@,5
+  (infix@C / narry~5 defaults@1))
+ (when@,6
+  (elif@5
+   (call@7 defined~7 nimony@1)
+   (stmts@H
+    (import
+     (infix@A / std~3 syncio@1)))))
+ (include@,7
+  (infix@K /
+   (infix~7 / narry~5 compat@1)canfail@1))
+ (proc@,9 largest@5 . . .
+  (params@C
+   (param@1 x . . Array@3 .))float@C
+  (pragmas@U canFail@2).
+  (stmts@i
+   (expr
+    (stmts)
+    (if@1
+     (elif@3
+      (infix@8 ==
+       (call~4 size~4 x@1)0@3)0.0@E)
+     (else@L
+      (call@D toFloat~7
+       (call@4 max~3
+        (call@4 abs~3 x@1))))))))
+ (proc@,B near@5 . . .
+  (params@9
+   (param@1 got . . Array@B .)
+   (param@6 want . . Array@6 .)
+   (param@J epsilons . . float@A 16.0@I))bool@i
+  (pragmas@w canFail@2).
+  (stmts@2,1
+   (comment)
+   (if@,1
+    (elif@3
+     (infix@Q or
+      (infix~F !=
+       (call~6 dtype~5 got@1)
+       (call@8 dtype~5 want@1))
+      (infix@E !=
+       (call~6 shape~5 got@1)
+       (call@8 shape~5 want@1)))
+     (stmts@u
+      (ret false@7))))
+   (let@4,2 eps . . .
+    (expr
+     (stmts@6)
+     (if@1
+      (elif@3
+       (infix@P or
+        (infix~D ==
+         (call~7 dtype~5 want@1)dtFloat32@3)
+        (infix@F ==
+         (call~7 dtype~5 want@1)dtComplex64@3))0.00000012@u)
+      (else@14 2.3E-16@6))))
+   (asgn@7,3 result~7
+    (infix@M <=
+     (call~D largest~7
+      (infix@5 \2D got~4 want@2))
+     (infix@I *
+      (infix~6 * epsilons~9 eps@2)
+      (call@9 largest~7 want@1))))))
+ (proc@,H same@5 . . .
+  (params@9
+   (param@1 a . . Array@6 .)
+   (param@4 b . . Array@3 .))bool@F
+  (pragmas@T canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,1 result~7
+    (infix@m and
+     (infix~P and
+      (infix~C ==
+       (call~4 dtype~5 a@1)
+       (call@8 dtype~5 b@1))
+      (infix@D ==
+       (call~4 shape~5 a@1)
+       (call@8 shape~5 b@1)))
+     (call@A toBool~6
+      (call@4 all~3
+       (infix@3 == a~2 b@3)))))))
+ (proc@,L byDefinition@5 . . .
+  (params@H
+   (param@1 x . . Array@3 .))Array@C
+  (pragmas@Z canFail@2).
+  (stmts@2,1
+   (comment)
+   (let@4,1 n . . .
+    (at@C
+     (call~3 shape~5 x@1)0@1))
+   (var@4,2 re . .
+    (at@7 seq~3 float@1)
+    (prefix@H \40
+     (bracket@1)))
+   (var@4,3 im . .
+    (at@7 seq~3 float@1)
+    (prefix@H \40
+     (bracket@1)))
+   (for@4,4
+    (infix@7 \2E\2E< 0~2 n@4)
+    (unpackflat
+     (let k . . ..))
+    (stmts~2,1
+     (for@4
+      (infix@7 \2E\2E< 0~2 n@4)
+      (unpackflat
+       (let j . . ..))
+      (stmts~2,1
+       (let@4 angle . . .
+        (infix@e /
+         (infix~N *
+          (infix~5 * 2.0~4 PI@2)
+          (call@7 float~5
+           (infix@9 mod
+            (par~8
+             (infix@3 * j~2 k@2))n@4)))
+         (call@7 float~5 n@1)))
+       (cmd@2,1
+        (dot re~2 add@1)
+        (call@8 cos~3 angle@1))
+       (cmd@2,2
+        (dot im~2 add@1)
+        (prefix@5 \2D
+         (call@4 sin~3 angle@1)))))))
+   (let@4,9 turns . . .
+    (call@F complex~7
+     (call@8 reshape~7
+      (call@8 asarray~7 re@1)
+      (bracket@E n@1 n@4))
+     (call@c reshape~7
+      (call@8 asarray~7 im@1)
+      (bracket@E n@1 n@4))))
+   (asgn@7,A result~7
+    (infix@8 ∙ turns~6
+     (call@A astype~6 x@1 dtComplex128@4)))))
+ (proc@,Y lengths@5 . . .
+  (params@C).
+  (pragmas@F canFail@2).
+  (stmts@2,1
+   (let@4 r . . .
+    (call@F randomState~B 7@1))
+   (for@4,1
+    (infix@7 \2E\2E 1~2 130@3)
+    (unpackflat
+     (let n . . ..))
+    (stmts~2,1
+     (let@4 x . . .
+      (call@D
+       (dot~8 r~1 uniform@1)-1.0@1 1.0@7
+       (bracket@C n@1)))
+     (let@4,1 z . . .
+      (call@B complex~7 x@1
+       (call@D
+        (dot~8 r~1 uniform@1)-1.0@1 1.0@7
+        (bracket@C n@1))))
+     (let@4,2 waves . . .
+      (call@B fft~3 z@1))
+     (if@,3
+      (elif@3
+       (infix@8 or
+        (infix~6 <= n~2 40@3)
+        (infix@5 in n~2
+         (bracket@3 53@1 59@5 64@9 97@D 101@H 106@M 121@R 127@W 128@b)))
+       (stmts~1,1
+        (cmd assert
+         (call@B near~4 waves@1
+          (call@K byDefinition~C z@1)40.0@P)
+         (prefix@h $ n@1))
+        (cmd@,1 assert
+         (call@B near~4
+          (call@4 fft~3 x@1)
+          (call@L byDefinition~C x@1)40.0@Q)
+         (prefix@i $ n@1)))))
+     (cmd@,6 assert
+      (call@B near~4
+       (call@5 ifft~4 waves@1)z@E)
+      (prefix@T $ n@1))
+     (let@4,8 half . . .
+      (call@B rfft~4 x@1))
+     (cmd@,9 assert
+      (infix@J ==
+       (call~7 shape~5 half@1)
+       (prefix@3 \40
+        (bracket@1
+         (infix@9 \2B
+          (infix~6 div n~2 2@4)1@2)))))
+     (cmd@,A assert
+      (call@B same~4 half@1
+       (at@D
+        (call~3 fft~3 x@1)
+        (infix@3 \2E\2E 0~2
+         (infix@5 div n~2 2@4))))
+      (prefix@f $ n@1))
+     (cmd@,B assert
+      (call@B near~4
+       (call@4 fft~3 x@1)
+       (call@C fft~3
+        (call@7 astype~6 x@1 dtComplex128@4)))
+      (prefix@p $ n@1))
+     (cmd@,C assert
+      (call@B near~4
+       (call@6 irfft~5 half@1 n@7)x@H)
+      (prefix@W $ n@1))
+     (cmd@,D assert
+      (infix@U ==
+       (call~G toFloat~7
+        (at@B
+         (call~6 imag~4 half@1)0@1))0.0@3)
+      (prefix@c $ n@1))
+     (cmd@,F assert
+      (call@B near~4
+       (call@6 ihfft~5
+        (call@5 hfft~4 half@1 n@7))half@N 24.0@T)
+      (prefix@l $ n@1))
+     (cmd@,H assert
+      (call@B near~4
+       (infix@L /
+        (call~H sum~3
+         (infix@C ^
+          (call~8 abs~3 waves@1)2@2))
+        (call@7 float~5 n@1))
+       (call@a sum~3
+        (infix@8 ^
+         (call~4 abs~3 z@1)2@2)))
+      (prefix@10 $ n@1))))
+   (for@4,K
+    (bracket@5 1000@1 1009@7 1024@D
+     (infix@L * 2~2 1009@2)4096@T 6561@Z 10000@f)
+    (unpackflat
+     (let n . . ..))
+    (stmts~2,1
+     (let@4 z . . .
+      (call@B complex~7
+       (call@A
+        (dot~8 r~1 uniform@1)-1.0@1 1.0@7
+        (bracket@C n@1))
+       (call@b
+        (dot~8 r~1 uniform@1)-1.0@1 1.0@7
+        (bracket@C n@1))))
+     (cmd@,1 assert
+      (call@B near~4
+       (call@5 ifft~4
+        (call@4 fft~3 z@1))z@F)
+      (prefix@U $ n@1))
+     (cmd@,2 assert
+      (call@B near~4
+       (call@6 irfft~5
+        (call@5 rfft~4
+         (call@5 real~4 z@1))n@G)
+       (call@U real~4 z@1))
+      (prefix@l $ n@1))
+     (let@4,4 t . . .
+      (infix@E *
+       (call~4 arange~6 n@1)
+       (par@2
+        (infix@G /
+         (infix~6 *
+          (infix~5 * 2.0~4 PI@2)3.0@2)
+         (call@7 float~5 n@1)))))
+     (cmd@,5 assert
+      (infix@e ==
+       (call~S toInt~5
+        (call@7 argmax~6
+         (call@4 abs~3
+          (call@5 rfft~4
+           (call@4 cos~3 t@1)))))3@3))))))
+ (proc@,11 stacks@5 . . .
+  (params@B).
+  (pragmas@E canFail@2).
+  (stmts@2,1
+   (comment)
+   (let@4,1 r . . .
+    (call@F randomState~B 8@1))
+   (for@4,2
+    (bracket@5 1@1 6@4 7@7 16@A 53@E 60@I)
+    (unpackflat
+     (let n . . ..))
+    (stmts~2,1
+     (let@4 many . . .
+      (call@E complex~7
+       (call@A
+        (dot~8 r~1 uniform@1)-1.0@1 1.0@7
+        (bracket@C 37@1 n@5))
+       (call@f
+        (dot~8 r~1 uniform@1)-1.0@1 1.0@7
+        (bracket@C 37@1 n@5))))
+     (let@4,1 waves . . .
+      (call@B fft~3 many@1))
+     (let@4,2 half . . .
+      (call@B rfft~4
+       (call@5 real~4 many@1)))
+     (let@4,3 back . . .
+      (call@C irfft~5 many@1 n@7))
+     (for@4,4
+      (bracket@5 0@1 15@4 16@8 36@C)
+      (unpackflat
+       (let k . . ..))
+      (stmts~2,1
+       (cmd assert
+        (call@B same~4
+         (at@6 waves~5 k@1)
+         (call@E fft~3
+          (at@5 many~4 k@1))))
+       (cmd@,1 assert
+        (call@B same~4
+         (at@5 half~4 k@1)
+         (call@E rfft~4
+          (at@B
+           (call~6 real~4 many@1)k@1))))
+       (cmd@,2 assert
+        (call@B same~4
+         (at@5 back~4 k@1)
+         (call@F irfft~5
+          (at@5 many~4 k@1)n@A)))))
+     (cmd@,8 assert
+      (call@B same~4
+       (call@4 fft~3
+        (dot@5 many~4 T@1)
+        (vv@E axis~5 0@2))
+       (dot@T waves~5 T@1)))
+     (cmd@,9 assert
+      (call@B same~4
+       (call@5 rfft~4
+        (dot@B
+         (call~6 real~4 many@1)T@1)
+        (vv@K axis~5 0@2))
+       (dot@Z half~4 T@1)))
+     (cmd@,A assert
+      (call@B same~4
+       (call@6 irfft~5
+        (dot@5 many~4 T@1)n@9
+        (vv@H axis~5 0@2))
+       (dot@X back~4 T@1)))))
+   (let@4,F x . . .
+    (call@8 ones~4
+     (bracket@1 5@1 12@4)))
+   (asgn@8,G
+    (at~7 x~1 3@1 2@4)
+    (infix@6 / 0.0~4 0.0@2))
+   (cmd@,H assert
+    (infix@h ==
+     (prefix~a $
+      (call@4 any~3
+       (call@6 isnan~5
+        (call@4 abs~3
+         (call@5 rfft~4 x@1)))
+       (vv@R axis~5 1@2)))"\5Bfalse, false, false, true, false\5D"@3))
+   (let@4,J cube . . .
+    (call@G
+     (dot~8 r~1 uniform@1)-1.0@1 1.0@7
+     (bracket@C 3@1 8@4 10@7)))
+   (cmd@,K assert
+    (call@B near~4
+     (call@5 fftn~4 cube@1
+      (vv@C axes~5
+       (bracket@2 0@1 2@4)))
+     (call@V fft~3
+      (call@4 fft~3 cube@1
+       (vv@C axis~5 0@2))
+      (vv@R axis~5 2@2))))
+   (cmd@,L assert
+    (call@B near~4
+     (call@5 fftn~4 cube@1
+      (vv@C axes~5
+       (bracket@2 1@1 0@4)))
+     (call@W fftn~4 cube@1
+      (vv@C axes~5
+       (bracket@2 0@1 1@4)))))
+   (cmd@,M assert
+    (call@B same~4
+     (call@5 fftn~4 cube@1
+      (vv@C axes~5
+       (bracket@2 1@1 2@4))
+      (vv@O s~2
+       (bracket@2 4@1 4@4)))
+     (call@i fftn~4 cube@1
+      (vv@9 s~2
+       (bracket@2 4@1 4@4))
+      (vv@O axes~5
+       (bracket@2 1@1 2@4)))))
+   (cmd@,N assert
+    (call@B near~4
+     (call@7 irfftn~6
+      (call@6 rfftn~5 cube@1))cube@M))
+   (cmd@,O assert
+    (call@B near~4
+     (call@7 irfftn~6
+      (call@6 rfftn~5 cube@1
+       (vv@C axes~5
+        (bracket@2 2@1 1@4 0@7)))
+      (bracket@W 2@1 1@4 0@7)
+      (bracket@h 10@1 8@5 3@8))cube@11))
+   (cmd@,P assert
+    (call@B near~4
+     (call@6 ifftn~5
+      (call@5 fftn~4 cube@1
+       (vv@C axes~5
+        (bracket@2 1@1 2@4))
+       (vv@O s~2
+        (bracket@2 4@1 4@4)))
+      (vv@j axes~5
+       (bracket@2 1@1 2@4)))
+     (call@16 astype~6
+      (at@5 cube~4 _@1
+       (infix@6 \2E\2E 0~2 3@3)
+       (infix@E \2E\2E 0~2 3@3))dtComplex128@Q)))
+   (cmd@,Q assert
+    (call@B same~4
+     (call@5 fftn~4 cube@1
+      (vv@C axes~5
+       (prefix@2 \40
+        (bracket@1))))
+     (call@V astype~6 cube@1 dtFloat64@7)))))
+ (proc@,1U edges@5 . . .
+  (params@A).
+  (pragmas@D canFail@2).
+  (stmts@2,2
+   (cmd assert
+    (infix@e ==
+     (call~S dtype~5
+      (call@4 fft~3
+       (call@5 ones~4
+        (bracket@1 4@1)dtFloat32@6)))dtComplex64@3))
+   (cmd@,1 assert
+    (infix@c ==
+     (call~Q dtype~5
+      (call@5 rfft~4
+       (call@5 ones~4
+        (bracket@1 4@1)dtInt8@6)))dtComplex128@3))
+   (cmd@,2 assert
+    (infix@i ==
+     (call~W dtype~5
+      (call@6 irfft~5
+       (call@5 ones~4
+        (bracket@1 4@1)dtComplex64@6)))dtFloat32@3))
+   (cmd@,3 assert
+    (infix@c ==
+     (call~Q dtype~5
+      (call@5 hfft~4
+       (call@5 ones~4
+        (bracket@1 4@1)dtBool@6)))dtFloat64@3))
+   (cmd@,5 assert
+    (infix@X ==
+     (call~L shape~5
+      (call@4 fft~3
+       (call@6 zeros~5
+        (bracket@1 0@1 4@4))))
+     (prefix@3 \40
+      (bracket@1 0@1 4@4))))
+   (cmd@,6 assert
+    (infix@i ==
+     (call~W shape~5
+      (call@5 rfft~4
+       (call@6 zeros~5
+        (bracket@1 4@1 0@4))
+       (vv@L axis~5 0@2)))
+     (prefix@3 \40
+      (bracket@1 3@1 0@4))))
+   (cmd@,7 assert
+    (infix@V ==
+     (prefix~O $
+      (call@4 fft~3
+       (call@6 zeros~5
+        (bracket@1 0@1))
+       (vv@F n~2 2@2)))"\5B0.0+0.0j, 0.0+0.0j\5D"@3))
+   (cmd@,9 assert
+    (infix@Y ==
+     (prefix~R $
+      (call@4 fft~3
+       (dot@D
+        (bracket~C 1@1 0@4 0@7 0@A)asarray@1)))"\5B1.0+0.0j, 1.0+0.0j, 1.0+0.0j, 1.0+0.0j\5D"@3))
+   (cmd@,A assert
+    (infix@b ==
+     (prefix~U $
+      (call@5 rfft~4
+       (call@8 asarray~7
+        (bracket@1 0@1 1@4 0@7 -1@A))))"\5B0.0+0.0j, 0.0-2.0j, 0.0+0.0j\5D"@3))
+   (cmd@,C assert
+    (infix@J ==
+     (prefix~C $
+      (call@8 fftfreq~7 4@1))"\5B0.0, 0.25, -0.5, -0.25\5D"@3))
+   (cmd@,D assert
+    (infix@h ==
+     (prefix~a $
+      (call@8 fftfreq~7 4@1 2.0@4
+       (vv@F dtype~6 dtFloat32@2)))"\5B0.0, 0.125, -0.25, -0.125\5D"@3))
+   (let@4,E like . . .
+    (call@C zeros~5
+     (bracket@1 1@1)dtFloat32@6 bkTape@H))
+   (cmd@,F assert
+    (infix@p and
+     (infix~D ==
+      (call~Q dtype~5
+       (call@8 fftfreq~7 4@1
+        (vv@9 like~5 like@2)))dtFloat32@3)
+     (infix@b ==
+      (call~Q backend~7
+       (call@8 fftfreq~7 4@1
+        (vv@9 like~5 like@2)))bkTape@3)))
+   (cmd@,G assert
+    (infix@q and
+     (infix~D ==
+      (call~R dtype~5
+       (call@9 rfftfreq~8 4@1
+        (vv@9 like~5 like@2)))dtFloat32@3)
+     (infix@h ==
+      (call~W backend~7
+       (call@9 rfftfreq~8 4@1
+        (vv@C backend~8 bkTape@2)))bkTape@3)))
+   (cmd@,I assert
+    (call@C fails~5
+     (call@4 fft~3
+      (call@6 zeros~5
+       (bracket@1 0@1)))))
+   (cmd@,J assert
+    (call@C fails~5
+     (call@4 fft~3
+      (call@5 ones~4
+       (bracket@1 4@1))
+      (vv@E n~2 0@2))))
+   (cmd@,K assert
+    (call@C fails~5
+     (call@4 fft~3
+      (call@5 ones~4
+       (bracket@1 4@1))
+      (vv@E n~2 -1@2))))
+   (cmd@,L assert
+    (call@C fails~5
+     (call@4 fft~3
+      (call@5 ones~4
+       (bracket@1 4@1))
+      (vv@H axis~5 1@2))))
+   (cmd@,M assert
+    (call@C fails~5
+     (call@4 fft~3
+      (call@5 ones~4
+       (bracket@1 4@1))
+      (vv@H norm~5 "both"@2))))
+   (cmd@,N assert
+    (call@C fails~5
+     (call@4 fft~3
+      (call@8 asarray~7 1.0@1))))
+   (cmd@,O assert
+    (call@C fails~5
+     (call@6 irfft~5
+      (call@5 ones~4
+       (bracket@1 1@1)))))
+   (cmd@,P assert
+    (call@C fails~5
+     (call@5 rfft~4
+      (call@5 ones~4
+       (bracket@1 4@1)dtComplex128@6))))
+   (cmd@,Q assert
+    (call@C fails~5
+     (call@6 ihfft~5
+      (call@5 ones~4
+       (bracket@1 4@1)dtComplex64@6))))
+   (cmd@,R assert
+    (call@C fails~5
+     (call@6 rfftn~5
+      (call@5 ones~4
+       (bracket@1 4@1)dtComplex64@6))))
+   (cmd@,S assert
+    (call@C fails~5
+     (call@5 fftn~4
+      (call@5 ones~4
+       (bracket@1 4@1 4@4))
+      (vv@K axes~5
+       (bracket@2 0@1 0@4)))))
+   (cmd@,T assert
+    (call@C fails~5
+     (call@5 fftn~4
+      (call@5 ones~4
+       (bracket@1 4@1 4@4))
+      (vv@H s~2
+       (bracket@2 4@1))
+      (vv@T axes~5
+       (bracket@2 0@1 1@4)))))
+   (cmd@,U assert
+    (call@C fails~5
+     (call@5 fftn~4
+      (call@5 ones~4
+       (bracket@1 2@1 2@4))
+      (vv@K axes~5
+       (bracket@2 4@1 4@4)))))
+   (cmd@,V assert
+    (call@C fails~5
+     (call@8 fftfreq~7 0@1)))
+   (cmd@,W assert
+    (call@C fails~5
+     (call@9 rfftfreq~8 4@1
+      (vv@A dtype~6 dtInt64@2))))
+   (cmd@,X assert
+    (call@C fails~5
+     (call@9 fftshift~8
+      (call@5 ones~4
+       (bracket@1 4@1))
+      (vv@H axes~5 1@2))))))
+ (proc@,25 backends@5 . . .
+  (params@D).
+  (pragmas@G canFail@2).
+  (stmts@2,1
+   (let@4 x . . .
+    (call@Q
+     (dot~8
+      (call~3 randomState~B 9@1)uniform@1)-1.0@1 1.0@7
+     (bracket@C 3@1 10@4)))
+   (for@4,1 Backend@5
+    (unpackflat
+     (let b . . ..))
+    (stmts~2,1
+     (if
+      (elif@3
+       (prefix not
+        (call@8 held~4 dtComplex128@1 b@F))
+       (stmts@R
+        (continue .))))
+     (let@4,1 y . . .
+      (call@B asarray~7 x@1
+       (vv@C backend~8 b@2)))
+     (cmd@,2 assert
+      (infix@11 and
+       (infix~Z and
+        (infix~5 ==
+         (call~9 backend~7
+          (call@4 fft~3 y@1))b@3)
+        (infix@U ==
+         (call~J backend~7
+          (call@7 irfftn~6
+           (call@6 rfftn~5 y@1)))b@3))
+       (infix@P ==
+        (call~E backend~7
+         (call@9 fftshift~8 y@1))b@3)))
+     (cmd@,3 assert
+      (call@B same~4
+       (call@8 asarray~7
+        (call@5 rfft~4 y@1)
+        (vv@I backend~8 bkCpu@2))
+       (call@e rfft~4 x@1)))))))
+ (try@,2D
+  (stmts@2,1
+   (call@7 lengths~7)
+   (call@6,1 stacks~6)
+   (call@5,2 edges~5)
+   (call@8,3 backends~8))
+  (except@,5
+   (infix@I as ArrayError~B e@3)
+   (stmts@2,1
+    (cmd echo
+     (dot@6 e~1 msg@1))
+    (cmd@,1 assert false@7 "a transform failed"@E)))))

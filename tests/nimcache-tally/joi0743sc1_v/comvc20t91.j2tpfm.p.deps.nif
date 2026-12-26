@@ -1,0 +1,15 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-deps")
+(stmts
+ (import
+  (infix / std math))
+ (importexcept
+  (infix / std complex)exp abs)
+ (import complexkernels)
+ (import
+  (infix / compat floattext))
+ (import
+  (infix / std strutils))
+ (export
+  (dot complex Complex)))

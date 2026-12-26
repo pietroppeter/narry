@@ -1,0 +1,98 @@
+(.nif27)
+(.indexat 3117             )
+(stmts@,1,../src/narry/backend.nim
+ (type@F,1h :seq.0.Iotb7mc.alg6wab0a .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (i@G,1i,../src/narry/backend.nim 64)))))
+ (type@b,48 :openArray.0.Ij9i6zj.alg6wab0a .
+  (object@R,6,/root/.local/nimony/lib/std/system/openarrays.nim .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (i@c,49,../src/narry/backend.nim 64)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@R,9t :openArray.0.Ilo3aqy1. .
+  (object@R,6,/root/.local/nimony/lib/std/system/openarrays.nim .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@F,10,../src/narry/dispatch.nim :`t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1. .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . Array.Obj.0.dis5o5k5u1)))
+ (type@F,10,../src/narry/dispatch.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1. .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld :fld.1 .
+    (ptr `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.))))
+ (type@B,26 :`t.0.IArefSX45xceptionX2e0X2esysvq0asl. .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . Exception.0.sysvq0asl)))
+ (type@B,26 :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX56aluesX2e0X2eval65rcmq1. .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@1,2 :fld.1 . Values.0.val65rcmq1)))
+ (type@C,28 :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAbool. .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@H,1J :fld.1 .
+    (bool))))
+ (type@T,3R :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX53calarX2e0X2escaaox7jj. .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@6,h :fld.1 . Scalar.0.scaaox7jj)))
+ (type@Z,48 :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49otb7mc. .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld~K,28 :fld.1 . seq.0.Iotb7mc.alg6wab0a)))
+ (type@F,6G :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAiS64. .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld~3,E :fld.1 .
+    (i 64))))
+ (type@L,M,../src/narry/compat/failing.nim :`t.0.IArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1. .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . ArrayError.Obj.0.faignbvsy1@4)))
+ (type@P,M,../src/narry/compat/failing.nim :`t.0.ISX45xceptionX2e0X2esysvq0aslSEAnimcallZAfalseZAR39. .
+  (proctype .
+   (params@V,Ar,/root/.local/nimony/lib/std/system.nim
+    (param :dest.0
+     (pragmas
+      (constref))
+     (ptr~I,1f Exception.0.sysvq0asl))).@V,Ar,/root/.local/nimony/lib/std/system.nim
+   (pragmas@V,Ar,/root/.local/nimony/lib/std/system.nim
+    (nimcall))))
+ (type@V,Ar,/root/.local/nimony/lib/std/system.nim :`t.0.ISX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1SEAnimcallZAfalseZAR51. .
+  (proctype .
+   (params@J,M,../src/narry/compat/failing.nim
+    (param :dest.0
+     (pragmas
+      (constref))
+     (ptr ArrayError.Obj.0.faignbvsy1))).@J,M,../src/narry/compat/failing.nim
+   (pragmas@J,M,../src/narry/compat/failing.nim
+    (nimcall)))))(.index@,1,../src/narry/backend.nim
+ (h seq.0.Iotb7mc.alg6wab0a 72)
+ (h openArray.0.Ij9i6zj.alg6wab0a 217)
+ (h openArray.0.Ilo3aqy1. 223)
+ (h `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1. 260)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1. 168)
+ (h `t.0.IArefSX45xceptionX2e0X2esysvq0asl. 249)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX56aluesX2e0X2eval65rcmq1. 136)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAbool. 181)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX53calarX2e0X2escaaox7jj. 152)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49otb7mc. 179)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAiS64. 180)
+ (h `t.0.IArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1. 151)
+ (h `t.0.ISX45xceptionX2e0X2esysvq0aslSEAnimcallZAfalseZAR39. 187)
+ (h `t.0.ISX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1SEAnimcallZAfalseZAR51. 382))

@@ -1,0 +1,1764 @@
+(.nif27)
+(.indexat 58569            )
+(stmts@,1,/root/.local/nimony/lib/std/math/exponential.nim
+ (proc@,13 :expScale.1.@5
+  (params@D
+   (param@1 :y.1 .
+    (f@3 64))
+   (param@D :k.1 .
+    (i@3 32)))
+  (f@O 64)
+  (pragmas@j
+   (inline)
+   (smry~j
+    (param 0 0 reads)
+    (param 1 1 reads)))
+  (stmts@2,1
+   (var :result.1 .
+    (f@F,~1 64).@F,~1)
+   (ite
+    (lt@5 k.1~2
+     (conv@2
+      (i@G,1B,/root/.local/nimony/lib/std/system/comparisons.nim 32)-1022))
+    (stmts@2,1
+     (scope
+      (var@G :`xc.8 .
+       (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+       (shl@b
+        (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (conv~8
+         (u 64)
+         (add~7
+          (i@G,o,/root/.local/nimony/lib/std/system/arithmetics.nim 32)
+          (add~5
+           (i@G,o,/root/.local/nimony/lib/std/system/arithmetics.nim 32)k.1~2
+           (conv@2
+            (i@G,o,/root/.local/nimony/lib/std/system/arithmetics.nim 32)54))
+          (conv@2
+           (i@G,o,/root/.local/nimony/lib/std/system/arithmetics.nim 32)1023)))52@4))
+      (var@G :`xc.9 .
+       (f@5 64).@5)
+      (call@G copyMem.0.sysvq0asl
+       (addr `xc.9)
+       (addr `xc.8)
+       (sizeof
+        (f@5 64)))
+      (var@4 :highScale.1 .
+       (f@9,~2 64)`xc.9@C)
+      (stmts@,1
+       (var@P :`xc.10 .
+        (u 64)
+        (suf@E 4363988038922010624u "u64"))
+       (var@P :`xc.11 .
+        (f@5 64).@5)
+       (call@P copyMem.0.sysvq0asl
+        (addr `xc.11)
+        (addr `xc.10)
+        (sizeof
+         (f@5 64)))
+       (asgn result.1
+        (mul@N
+         (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+         (mul~D
+          (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)y.1~2 highScale.1@2)`xc.11@2))
+       (ret result.1)))).@2,2)
+   (ite@,3
+    (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+     (conv@9,18,/root/.local/nimony/lib/std/math/exponential.nim
+      (i@G,1B,/root/.local/nimony/lib/std/system/comparisons.nim 32)1023)k.1@5,18,/root/.local/nimony/lib/std/math/exponential.nim)
+    (stmts@2,1
+     (scope
+      (stmts
+       (var@J :`xc.12 .
+        (u 64)
+        (suf@E 9214364837600034816u "u64"))
+       (var@J :`xc.13 .
+        (f@5 64).@5)
+       (call@J copyMem.0.sysvq0asl
+        (addr `xc.13)
+        (addr `xc.12)
+        (sizeof
+         (f@5 64)))
+       (asgn result.1
+        (mul@H
+         (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+         (mul~7
+          (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)y.1~2 2.0@2)`xc.13@2))
+       (ret result.1)))).@2,1)
+   (var@C,5 :`xc.14 .
+    (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+    (shl@W
+     (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+     (conv~8
+      (u 64)
+      (add~7
+       (i@G,o,/root/.local/nimony/lib/std/system/arithmetics.nim 32)k.1~2
+       (conv@2
+        (i@G,o,/root/.local/nimony/lib/std/system/arithmetics.nim 32)1023)))52@4))
+   (var@C,5 :`xc.15 .
+    (f@5 64).@5)
+   (call@C,5 copyMem.0.sysvq0asl
+    (addr `xc.15)
+    (addr `xc.14)
+    (sizeof
+     (f@5 64)))
+   (var@4,5 :scale.1 .
+    (f@B,~6 64)`xc.15@8)
+   (asgn@2,6 result.1
+    (mul
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)y.1~2 scale.1@2))
+   (ret@4,6 result.1)))
+ (proc@,1u :exp.1.@5
+  (params@9
+   (param@1 :x.1 .
+    (f@3 64)))
+  (f@E 64)
+  (pragmas
+   (smry
+    (param 0 0 reads)result 0))
+  (stmts@2,1
+   (var :result.3 .
+    (f@F,~s 64).@F,~s)
+   (var@4,2 :x.11 .
+    (f@7,~3 64)x.1@4)
+   (var@9,3 :`xc.19 .
+    (u@5 64).@5)
+   (call@9,3 copyMem.0.sysvq0asl
+    (addr `xc.19)
+    (addr x.11)
+    (sizeof
+     (u@5 64)))
+   (var@4,3 :ui.0 .
+    (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`xc.19@5)
+   (var@4,4 :hx.1 .
+    (u 32)
+    (conv@G
+     (u 32)
+     (shr~7
+      (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.0~3 32@4)))
+   (var@4,5 :ax.0 .
+    (u@V,28,/root/.local/nimony/lib/std/system/arithmetics.nim 32)
+    (bitand@8
+     (u@I,2D,/root/.local/nimony/lib/std/system/arithmetics.nim 32)hx.1~3
+     (suf@4 2147483647u "u32")))
+   (var@4,6 :lx.0 .
+    (u 32)
+    (conv@S
+     (u 32)
+     (bitand~J
+      (u@I,2E,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.0~3
+      (suf@4 4294967295u "u64"))))
+   (var@4,7 :signb.1 .
+    (bool@F,1B,/root/.local/nimony/lib/std/system/comparisons.nim)
+    (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+     (eq@7
+      (shr@I,23,/root/.local/nimony/lib/std/math/exponential.nim
+       (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.0~3 63@4)
+      (conv@T,23,/root/.local/nimony/lib/std/math/exponential.nim
+       (u@H,1R,/root/.local/nimony/lib/std/system/comparisons.nim 64)0))))
+   (ite@,9
+    (le@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim
+     (suf@B,25,/root/.local/nimony/lib/std/math/exponential.nim 1082535490u "u32")ax.0@5,25,/root/.local/nimony/lib/std/math/exponential.nim)
+    (stmts@2,1
+     (scope
+      (ite
+       (le@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim
+        (suf@D,26,/root/.local/nimony/lib/std/math/exponential.nim 2146435072u "u32")ax.0@7,26,/root/.local/nimony/lib/std/math/exponential.nim)
+       (stmts@2,1
+        (scope
+         (ite@9,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+          (not
+           (eq
+            (bitand@D,27,/root/.local/nimony/lib/std/math/exponential.nim
+             (u@I,2D,/root/.local/nimony/lib/std/system/arithmetics.nim 32)ax.0~3
+             (suf@4 1048575u "u32"))
+            (conv@a,27,/root/.local/nimony/lib/std/math/exponential.nim
+             (u@H,1Q,/root/.local/nimony/lib/std/system/comparisons.nim 32)0)))
+          (stmts
+           (jmp ´ct.1)).)
+         (lab@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim :´cz.3)
+         (ite@9,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+          (eq lx.0@f,27,/root/.local/nimony/lib/std/math/exponential.nim
+           (conv@l,27,/root/.local/nimony/lib/std/math/exponential.nim
+            (u@H,1Q,/root/.local/nimony/lib/std/system/comparisons.nim 32)0))
+          (stmts
+           (jmp ´ce.2)).)
+         (lab :´ct.1)
+         (scope@2,1
+          (stmts
+           (asgn result.3
+            (add@9
+             (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)x.11~2 x.11@2))
+           (ret result.3)))
+         (lab :´ce.2)
+         (var@7,2 :`x.3 .
+          (f 64).)
+         (ite@7,2 signb.1@3
+          (stmts@3
+           (scope
+            (asgn@7 `x.3 0.0)))
+          (stmts
+           (scope
+            (stmts@E
+             (asgn@6 `x.3 x.11)))))
+         (ret@,2 `x.3@7))).@9,3)
+      (ite@,4 signb.1@3
+       (stmts@2,1
+        (scope
+         (ite
+          (le@5 x.11~2 -745.1332191019411@3)
+          (stmts@2,1
+           (scope
+            (ret 0.0@7))).@9,1)))
+       (stmts
+        (scope
+         (ite
+          (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim 709.782712893384@D,2D,/root/.local/nimony/lib/std/math/exponential.nim x.11@9,2D,/root/.local/nimony/lib/std/math/exponential.nim)
+          (stmts@2,4
+           (scope
+            (ret
+             (inf@7)))).@9,4)))))).@B,9)
+   (var@4,K :k.3 .
+    (i@3 32).)
+   (ite@,L
+    (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+     (suf@A,2H,/root/.local/nimony/lib/std/math/exponential.nim 1071001154u "u32")ax.0@5,2H,/root/.local/nimony/lib/std/math/exponential.nim)
+    (stmts@2,1
+     (scope
+      (ite
+       (lt@6 ax.0~3
+        (suf@2 1072734898u "u32"))
+       (stmts@2,1
+        (scope
+         (asgn@2 k.3
+          (sub@4
+           (i@G,u,/root/.local/nimony/lib/std/system/arithmetics.nim 32)
+           (conv~2
+            (i@G,u,/root/.local/nimony/lib/std/system/arithmetics.nim 32)1)
+           (mul@4
+            (i@G,10,/root/.local/nimony/lib/std/system/arithmetics.nim 32)
+            (conv~2
+             (i@G,10,/root/.local/nimony/lib/std/system/arithmetics.nim 32)2)
+            (conv@7
+             (i 32)
+             (shr@4
+              (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.0~3 63@4)))))))
+       (stmts
+        (scope
+         (stmts@2,3
+          (stmts@W)
+          (var@V :`x.4 .
+           (f 64).)
+          (ite@V signb.1@3
+           (stmts@3
+            (scope
+             (asgn@7 `x.4 -0.5)))
+           (stmts
+            (scope
+             (stmts@F
+              (asgn@6 `x.4 0.5)))))
+          (asgn@2 k.3
+           (conv@7
+            (i 32)
+            (add@L
+             (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+             (mul~4
+              (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)1.4426950408889634~8,~1a x.11@2)`x.4@1)))))))))
+    (stmts
+     (scope
+      (ite
+       (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+        (suf@C,2M,/root/.local/nimony/lib/std/math/exponential.nim 1043333120u "u32")ax.0@7,2M,/root/.local/nimony/lib/std/math/exponential.nim)
+       (stmts@2,6
+        (scope
+         (asgn@2 k.3
+          (conv@2
+           (i@1,~7 32)0))))
+       (stmts
+        (scope
+         (stmts@2,8
+          (stmts
+           (asgn result.3
+            (add@B
+             (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)1.0~4 x.11@2))
+           (ret result.3)))))))))
+   (var@4,V :kf.1 .
+    (f 64)
+    (conv@C
+     (f 64)k.3@1))
+   (var@4,W :hi.1 .
+    (f@B,~1O 64)
+    (sub@7
+     (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)x.11~2
+     (mul@5
+      (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)kf.1~3 0.6931471803691238@5,~1j)))
+   (var@4,X :lo.1 .
+    (f@B,~1P 64)
+    (mul@8
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)kf.1~3 1.9082149292705877E-10@9,~1j))
+   (var@4,Y :xx.1 .
+    (f@B,~1Q 64)
+    (sub@8
+     (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)hi.1~3 lo.1@2))
+   (var@4,a :t.0 .
+    (f@B,~1S 64)
+    (mul@7
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)xx.1~3 xx.1@2))
+   (var@4,b :c.1 .
+    (f@B,~1T 64)
+    (sub@7
+     (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)xx.1~3
+     (mul@4
+      (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)t.0~2
+      (add@E
+       (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.16666666666666602~C,~1l
+       (mul@4
+        (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)t.0~2
+        (add@E
+         (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)-0.0027777777777015593~U,~1k
+         (mul@4
+          (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)t.0~2
+          (add@E
+           (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.00006613756321437934~m,~1j
+           (mul~o,1
+            (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)t.0~2
+            (add@E
+             (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)-0.0000016533902205465252~C,~1j
+             (mul@4
+              (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)t.0~2 4.1381367970572385E-8~G,~1i)))))))))))
+   (var@4,d :y.3 .
+    (f@B,~1V 64)
+    (add@8
+     (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)1.0~4
+     (add@R
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+      (sub~5
+       (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+       (div~C
+        (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (mul~4
+         (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)xx.1~3 c.1@2)
+        (sub@7
+         (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2.0~4 c.1@2))lo.1@2)hi.1@2)))
+   (var@,f :`x.5 .
+    (f@F,~1X 64).@F,~1X)
+   (ite@,f
+    (eq@5 k.3~2
+     (conv@3
+      (i@H,11,/root/.local/nimony/lib/std/system/comparisons.nim 32)0))
+    (stmts@3
+     (scope
+      (asgn@8 `x.5 y.3)))
+    (stmts
+     (scope
+      (stmts@D
+       (var@6 :`x.6 .
+        (f@3,~1X 64)
+        (call expScale.1. y.3@9 k.3@C))
+       (asgn@6 `x.5 `x.6)))))
+   (asgn@,f result.3 `x.5)
+   (ret@,f result.3)))
+ (proc@,44 :ln.1.@5
+  (params@8
+   (param@1 :x.3 .
+    (f@3 64)))
+  (f@E 64)
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads)result 0))
+  (stmts@2,1
+   (var :result.5 .
+    (f@F,~32 64).@F,~32)
+   (var@4,1 :x.14 .
+    (f@6,~2 64)x.3@4)
+   (var@3,2 :`x.8 .
+    (bool@8,1S,/root/.local/nimony/lib/std/math/frexp.nim).@8,1S,/root/.local/nimony/lib/std/math/frexp.nim)
+   (scope@3,2
+    (scope@2,1T,/root/.local/nimony/lib/std/math/frexp.nim
+     (stmts@2,3U,/root/.local/nimony/lib/std/system.nim
+      (var :`x`h.18 . string.0.sysvq0asl
+       (oconstr@8 string.0.sysvq0asl
+        (kv bytes.0 2334397804780677630u)
+        (kv more.0
+         (addr strlit.0.I582897690723734311.alg6wab0a)))))
+     (var@,6 :`x`h.19 .
+      (i@6,~16 64).@6,~16)
+     (scope@,6
+      (var :x`h.21 .
+       (f@C,45,/root/.local/nimony/lib/std/math/exponential.nim 64)x.14@B,48,/root/.local/nimony/lib/std/math/exponential.nim)
+      (scope@,~15
+       (stmts@2,4
+        (var@8 :`xc`h.23 .
+         (u@5 64).@5)
+        (call@8 copyMem.0.sysvq0asl
+         (addr `xc`h.23)
+         (addr x`h.21)
+         (sizeof
+          (u@5 64)))
+        (var@4 :b`h.24 .
+         (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`xc`h.23@4)
+        (stmts@9,1)
+        (var@8,1 :`x`h.25 .
+         (i 64).)
+        (ite@c,1
+         (not
+          (eq
+           (bitand~F
+            (u@I,2E,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+            (shr~8
+             (u@6,~8 64)b`h.24~2 52@4)
+            (suf@4 2047u "u64"))
+           (suf@3 2047u "u64")))
+         (stmts
+          (jmp ´cl`h.28)).)
+        (lab@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim :´cz`h.26)
+        (ite@9,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+         (eq
+          (bitand@10,Z,/root/.local/nimony/lib/std/math/frexp.nim
+           (u@I,2E,/root/.local/nimony/lib/std/system/arithmetics.nim 64)b`h.24~2
+           (suf@4 4503599627370495u "u64"))
+          (suf@1S,Z,/root/.local/nimony/lib/std/math/frexp.nim 0u "u64"))
+         (stmts
+          (jmp ´cl`h.28)).)
+        (lab@8,1 :´ct`h.27)
+        (scope@B,1
+         (asgn@1K `x`h.25 1))
+        (jmp@8,1 ´ce`h.29)
+        (lab@8,1 :´cl`h.28)
+        (scope@8,1
+         (stmts@1P
+          (asgn@6 `x`h.25 0)))
+        (lab@8,1 :´ce`h.29)
+        (asgn@7,1 `x`h.19 `x`h.25@1))
+       (lab :returnLabel`h.30)))
+     (asgn@B,6 `x.8
+      (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+       (eq@7 `x`h.19@2,1Z,/root/.local/nimony/lib/std/math/frexp.nim 0@G,1Z,/root/.local/nimony/lib/std/math/frexp.nim)))
+     (call =destroy.2.sysvq0asl `x`h.18)
+     (lab :returnLabel`h.20)))
+   (ite@,2 `x.8@3
+    (stmts@2,1
+     (scope
+      (ret x.14@7))).@9,1)
+   (ite@,4
+    (eq@5 x.14~2 0.0@3)
+    (stmts@2,1
+     (scope
+      (stmts
+       (asgn result.5
+        (neg@7
+         (f@D,3o,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+         (inf@1)))
+       (ret result.5)))).@2,1)
+   (ite@,6
+    (lt@5 x.14~2 0.0@2)
+    (stmts@2,1
+     (scope
+      (ret
+       (nan@7)))).@9,1)
+   (ite@,8
+    (eq@5 x.14~2
+     (inf@3))
+    (stmts@2,1
+     (scope
+      (ret
+       (inf@7)))).@9,1)
+   (ite@,A
+    (eq@5 x.14~2 1.0@3)
+    (stmts@2,1
+     (scope
+      (ret 0.0@7))).@9,1)
+   (var@C,D :`xc.25 .
+    (u 64)
+    (suf@E 4850376798678024192u "u64"))
+   (var@C,D :`xc.26 .
+    (f@5 64).@5)
+   (call@C,D copyMem.0.sysvq0asl
+    (addr `xc.26)
+    (addr `xc.25)
+    (sizeof
+     (f@5 64)))
+   (var@4,D :x1p54.0 .
+    (f@B,~3F 64)`xc.26@8)
+   (var@9,E :`xc.27 .
+    (u@5 64).@5)
+   (call@9,E copyMem.0.sysvq0asl
+    (addr `xc.27)
+    (addr x.14)
+    (sizeof
+     (u@5 64)))
+   (var@4,E :ui.2 .
+    (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`xc.27@5)
+   (var@4,F :hx.3 .
+    (u 32)
+    (conv@G
+     (u 32)
+     (shr~7
+      (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.2~3 32@4)))
+   (var@4,G :k.5 .
+    (i 32)
+    (suf@4 0 "i32"))
+   (ite@,I
+    (lt@6 hx.3~3
+     (suf@2 1048576u "u32"))
+    (stmts@2,1
+     (scope
+      (ite
+       (eq@E
+        (shl~7
+         (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.2~3 1@4)
+        (conv@3
+         (u@H,1R,/root/.local/nimony/lib/std/system/comparisons.nim 64)0))
+       (stmts@2,1
+        (scope
+         (stmts
+          (asgn result.5
+           (neg@7
+            (f@D,3o,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+            (inf@1)))
+          (ret result.5)))).@2,1)
+      (ite@,2
+       (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+        (eq@7
+         (shr@B,4R,/root/.local/nimony/lib/std/math/exponential.nim
+          (u@V,28,/root/.local/nimony/lib/std/system/arithmetics.nim 32)hx.3~3 31@4)
+         (conv@M,4R,/root/.local/nimony/lib/std/math/exponential.nim
+          (u@H,1Q,/root/.local/nimony/lib/std/system/comparisons.nim 32)0)))
+       (stmts@2,1
+        (scope
+         (ret
+          (nan@7)))).@9,1)
+      (asgn@2,4 k.5
+       (sub@4
+        (i@G,u,/root/.local/nimony/lib/std/system/arithmetics.nim 32)k.5~2
+        (conv@2
+         (i@G,u,/root/.local/nimony/lib/std/system/arithmetics.nim 32)54)))
+      (asgn@2,5 x.14
+       (mul@4
+        (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)x.14~2 x1p54.0@2))
+      (var@5,6 :`xc.28 .
+       (u@5 64).@5)
+      (call@5,6 copyMem.0.sysvq0asl
+       (addr `xc.28)
+       (addr x.14)
+       (sizeof
+        (u@5 64)))
+      (asgn@3,6 ui.2 `xc.28@2)
+      (asgn@3,7 hx.3
+       (conv@D
+        (u 32)
+        (shr~7
+         (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.2~3 32@4)))))
+    (stmts
+     (scope
+      (ite
+       (le@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim
+        (suf@D,4X,/root/.local/nimony/lib/std/math/exponential.nim 2146435072u "u32")hx.3@7,4X,/root/.local/nimony/lib/std/math/exponential.nim)
+       (stmts@2,A
+        (scope
+         (ret x.14@7)))
+       (stmts
+        (scope
+         (ite@8,B
+          (not
+           (eq hx.3~3
+            (suf@3 1072693248u "u32")))
+          (stmts
+           (jmp ´ce.2)).)
+         (lab@s,B :´cz.3)
+         (ite@s,B
+          (not
+           (eq
+            (bitand~K
+             (u@I,2E,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.2~3
+             (suf@4 4294967295u "u64"))
+            (conv@3
+             (u@H,1R,/root/.local/nimony/lib/std/system/comparisons.nim 64)0)))
+          (stmts
+           (jmp ´ce.2)).)
+         (lab :´ct.1)
+         (scope@2,C
+          (ret 0.0@7))
+         (lab :´ce.2)))))))
+   (asgn@3,W hx.3
+    (sub@M
+     (u@G,2a,/root/.local/nimony/lib/std/system/arithmetics.nim 32)
+     (add~H
+      (u@G,2V,/root/.local/nimony/lib/std/system/arithmetics.nim 32)hx.3~3
+      (suf@2 1072693248u "u32"))
+     (suf@2 1072079006u "u32")))
+   (asgn@2,X k.5
+    (add@4
+     (i@G,o,/root/.local/nimony/lib/std/system/arithmetics.nim 32)k.5~2
+     (sub@L
+      (i@G,u,/root/.local/nimony/lib/std/system/arithmetics.nim 32)
+      (conv~7
+       (i 32)
+       (shr~7
+        (u@V,28,/root/.local/nimony/lib/std/system/arithmetics.nim 32)hx.3~3 20@4))
+      (conv@2
+       (i@G,u,/root/.local/nimony/lib/std/system/arithmetics.nim 32)1023))))
+   (asgn@3,Y hx.3
+    (add@Q
+     (u@G,2V,/root/.local/nimony/lib/std/system/arithmetics.nim 32)
+     (bitand~K
+      (u@I,2D,/root/.local/nimony/lib/std/system/arithmetics.nim 32)hx.3~3
+      (suf@4 1048575u "u32"))
+     (suf@2 1072079006u "u32")))
+   (asgn@3,Z ui.2
+    (bitor@N
+     (u@H,2K,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+     (shl~8
+      (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+      (conv~9
+       (u 64)hx.3~2)32@4)
+     (bitand@7
+      (u@I,2E,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.2~3
+      (suf@4 4294967295u "u64"))))
+   (var@4,a :`xc.29 .
+    (f@5 64).@5)
+   (call@4,a copyMem.0.sysvq0asl
+    (addr `xc.29)
+    (addr ui.2)
+    (sizeof
+     (f@5 64)))
+   (asgn@2,a x.14 `xc.29@2)
+   (var@4,c :f.1 .
+    (f@B,~3e 64)
+    (sub@6
+     (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)x.14~2 1.0@2))
+   (var@4,d :hfsq.1 .
+    (f@B,~3f 64)
+    (mul@F
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+     (mul~4
+      (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.5~4 f.1@2)f.1@2))
+   (var@4,e :s.1 .
+    (f@B,~3g 64)
+    (div@6
+     (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)f.1~2
+     (add@7
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2.0~4 f.1@2)))
+   (var@4,f :z.1 .
+    (f@B,~3h 64)
+    (mul@6
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)s.1~2 s.1@2))
+   (var@4,g :w.1 .
+    (f@B,~3i 64)
+    (mul@6
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)z.1~2 z.1@2))
+   (var@4,h :t1.1 .
+    (f@B,~3j 64)
+    (mul@7
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.1~2
+     (add@F
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.3999999999940942~8,~1d
+      (mul@4
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.1~2
+       (add@F
+        (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.22222198432149784~R,~1b
+        (mul@4
+         (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.1~2 0.15313837699209373~V,~1Z))))))
+   (var@4,i :t2.1 .
+    (f@B,~3k 64)
+    (mul@7
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)z.1~2
+     (add@F
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.6666666666666735~8,~1f
+      (mul@4
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.1~2
+       (add@F
+        (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.2857142874366239~R,~1d
+        (mul@4
+         (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.1~2
+         (add@F
+          (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.1818357216161805~k,~1b
+          (mul@4
+           (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.1~2 0.14798198605116586~o,~1Z))))))))
+   (var@4,j :r.1 .
+    (f@B,~3l 64)
+    (add@7
+     (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)t2.1~3 t1.1@2))
+   (var@4,k :dk.1 .
+    (f 64)
+    (conv@C
+     (f 64)k.5@1))
+   (stmts@,l
+    (asgn result.5
+     (add@t
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+      (add~4
+       (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+       (sub~7
+        (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (add~M
+         (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+         (mul~D
+          (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)s.1~2
+          (add@8
+           (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)hfsq.1~5 r.1@2))
+         (mul@5
+          (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)dk.1~3 1.9082149292705877E-10~6,~1j))hfsq.1@2)f.1@2)
+      (mul@5
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)dk.1~3 0.6931471803691238~d,~1k)))
+    (ret result.5))
+   (ret@,l result.5)))
+ (proc@,5z :log2.1.@5
+  (params@A
+   (param@1 :x.5 .
+    (f@3 64)))
+  (f@E 64)
+  (pragmas
+   (smry
+    (param 0 0 reads)))
+  (stmts@2,1
+   (var :result.7 .
+    (f@F,~4x 64).@F,~4x)
+   (var@4,1 :x.17 .
+    (f@8,~2 64)x.5@4)
+   (var@C,2 :`xc.37 .
+    (u 64)
+    (suf@E 4850376798678024192u "u64"))
+   (var@C,2 :`xc.38 .
+    (f@5 64).@5)
+   (call@C,2 copyMem.0.sysvq0asl
+    (addr `xc.38)
+    (addr `xc.37)
+    (sizeof
+     (f@5 64)))
+   (var@4,2 :x1p54.1 .
+    (f@B,~4z 64)`xc.38@8)
+   (var@9,4 :`xc.39 .
+    (u@5 64).@5)
+   (call@9,4 copyMem.0.sysvq0asl
+    (addr `xc.39)
+    (addr x.17)
+    (sizeof
+     (u@5 64)))
+   (var@4,4 :ui.4 .
+    (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`xc.39@5)
+   (var@4,5 :hx.4 .
+    (u 32)
+    (conv@G
+     (u 32)
+     (shr~7
+      (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.4~3 32@4)))
+   (var@4,6 :k.7 .
+    (i 32)
+    (suf@4 0 "i32"))
+   (ite@6,8
+    (lt hx.4~3
+     (suf@2 1048576u "u32"))
+    (stmts
+     (jmp ´ct.1)).)
+   (lab@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim :´cz.4)
+   (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+    (not
+     (lt
+      (conv@g,69,/root/.local/nimony/lib/std/math/exponential.nim
+       (u@G,1L,/root/.local/nimony/lib/std/system/comparisons.nim 32)0)
+      (shr@W,69,/root/.local/nimony/lib/std/math/exponential.nim
+       (u@V,28,/root/.local/nimony/lib/std/system/arithmetics.nim 32)hx.4~3 31@4)))
+    (stmts
+     (jmp ´cl.3)).)
+   (lab@,8 :´ct.1)
+   (scope@2,9
+    (ite
+     (eq@E
+      (shl~7
+       (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.4~3 1@4)
+      (conv@3
+       (u@H,1R,/root/.local/nimony/lib/std/system/comparisons.nim 64)0))
+     (stmts@2,1
+      (scope
+       (stmts
+        (asgn result.7
+         (div@C
+          (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)-1.0~5
+          (mul@5
+           (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)x.17~2 x.17@2)))
+        (ret result.7)))).@2,1)
+    (ite@,2
+     (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+      (conv@L,6C,/root/.local/nimony/lib/std/math/exponential.nim
+       (u@G,1L,/root/.local/nimony/lib/std/system/comparisons.nim 32)0)
+      (shr@B,6C,/root/.local/nimony/lib/std/math/exponential.nim
+       (u@V,28,/root/.local/nimony/lib/std/system/arithmetics.nim 32)hx.4~3 31@4))
+     (stmts@2,1
+      (scope
+       (stmts
+        (asgn result.7
+         (div@F
+          (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (sub~5
+           (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)x.17~2 x.17@2)0.0@2))
+        (ret result.7)))).@2,1)
+    (asgn@2,4 k.7
+     (sub@4
+      (i@G,u,/root/.local/nimony/lib/std/system/arithmetics.nim 32)k.7~2
+      (conv@2
+       (i@G,u,/root/.local/nimony/lib/std/system/arithmetics.nim 32)54)))
+    (asgn@2,5 x.17
+     (mul@4
+      (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)x.17~2 x1p54.1@2))
+    (var@5,6 :`xc.40 .
+     (u@5 64).@5)
+    (call@5,6 copyMem.0.sysvq0asl
+     (addr `xc.40)
+     (addr x.17)
+     (sizeof
+      (u@5 64)))
+    (asgn@3,6 ui.4 `xc.40@2)
+    (asgn@3,7 hx.4
+     (conv@D
+      (u 32)
+      (shr~7
+       (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.4~3 32@4))))
+   (jmp@,8 ´ce.2)
+   (lab@,8 :´cl.3)
+   (scope@,8
+    (ite
+     (le@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim
+      (suf@D,6I,/root/.local/nimony/lib/std/math/exponential.nim 2146435072u "u32")hx.4@7,6I,/root/.local/nimony/lib/std/math/exponential.nim)
+     (stmts@2,A
+      (scope
+       (ret x.17@7)))
+     (stmts
+      (scope
+       (ite@8,B
+        (not
+         (eq hx.4~3
+          (suf@3 1072693248u "u32")))
+        (stmts
+         (jmp ´ce.6)).)
+       (lab@g,B :´cz.7)
+       (ite@g,B
+        (not
+         (eq
+          (shl~8
+           (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.4~3 32@4)
+          (conv@3
+           (u@H,1R,/root/.local/nimony/lib/std/system/comparisons.nim 64)0)))
+        (stmts
+         (jmp ´ce.6)).)
+       (lab :´ct.5)
+       (scope@2,C
+        (ret 0.0@7))
+       (lab :´ce.6)))))
+   (lab@,8 :´ce.2)
+   (asgn@3,M hx.4
+    (sub@M
+     (u@G,2a,/root/.local/nimony/lib/std/system/arithmetics.nim 32)
+     (add~H
+      (u@G,2V,/root/.local/nimony/lib/std/system/arithmetics.nim 32)hx.4~3
+      (suf@2 1072693248u "u32"))
+     (suf@2 1072079006u "u32")))
+   (asgn@2,N k.7
+    (add@4
+     (i@G,o,/root/.local/nimony/lib/std/system/arithmetics.nim 32)k.7~2
+     (sub@L
+      (i@G,u,/root/.local/nimony/lib/std/system/arithmetics.nim 32)
+      (conv~7
+       (i 32)
+       (shr~7
+        (u@V,28,/root/.local/nimony/lib/std/system/arithmetics.nim 32)hx.4~3 20@4))
+      (conv@2
+       (i@G,u,/root/.local/nimony/lib/std/system/arithmetics.nim 32)1023))))
+   (asgn@3,O hx.4
+    (add@Q
+     (u@G,2V,/root/.local/nimony/lib/std/system/arithmetics.nim 32)
+     (bitand~K
+      (u@I,2D,/root/.local/nimony/lib/std/system/arithmetics.nim 32)hx.4~3
+      (suf@4 1048575u "u32"))
+     (suf@2 1072079006u "u32")))
+   (asgn@3,P ui.4
+    (bitor@N
+     (u@H,2K,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+     (shl~8
+      (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+      (conv~9
+       (u 64)hx.4~2)32@4)
+     (bitand@7
+      (u@I,2E,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.4~3
+      (suf@4 4294967295u "u64"))))
+   (var@4,Q :`xc.41 .
+    (f@5 64).@5)
+   (call@4,Q copyMem.0.sysvq0asl
+    (addr `xc.41)
+    (addr ui.4)
+    (sizeof
+     (f@5 64)))
+   (asgn@2,Q x.17 `xc.41@2)
+   (var@4,S :f.3 .
+    (f@B,~5P 64)
+    (sub@6
+     (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)x.17~2 1.0@2))
+   (var@4,T :s.3 .
+    (f@B,~5Q 64)
+    (div@6
+     (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)f.3~2
+     (add@7
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2.0~4 f.3@2)))
+   (var@4,U :z.3 .
+    (f@B,~5R 64)
+    (mul@6
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)s.3~2 s.3@2))
+   (var@4,V :w.3 .
+    (f@B,~5S 64)
+    (mul@6
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)z.3~2 z.3@2))
+   (var@4,W :t1.3 .
+    (f@B,~5T 64)
+    (mul@7
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.3~2
+     (add@G
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.3999999999940942~8,~1O
+      (mul@4
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.3~2
+       (add@G
+        (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.22222198432149784~S,~1M
+        (mul@4
+         (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.3~2 0.15313837699209373~W,~1K))))))
+   (var@4,X :t2.3 .
+    (f@B,~5U 64)
+    (mul@7
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)z.3~2
+     (add@G
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.6666666666666735~8,~1Q
+      (mul@4
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.3~2
+       (add@G
+        (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.2857142874366239~S,~1O
+        (mul@4
+         (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.3~2
+         (add@G
+          (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.1818357216161805~m,~1M
+          (mul@4
+           (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.3~2 0.14798198605116586~q,~1K))))))))
+   (var@4,Y :r.3 .
+    (f@B,~5V 64)
+    (add@7
+     (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)t2.3~3 t1.3@2))
+   (var@4,a :hi.3 .
+    (f@B,~5X 64)
+    (sub@7
+     (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)f.3~2
+     (mul@A
+      (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+      (mul~4
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.5~4 f.3@2)f.3@2)))
+   (var@5,b :`xc.42 .
+    (u@5 64).@5)
+   (call@5,b copyMem.0.sysvq0asl
+    (addr `xc.42)
+    (addr hi.3)
+    (sizeof
+     (u@5 64)))
+   (asgn@3,b ui.4 `xc.42@2)
+   (asgn@3,c ui.4
+    (bitand@5
+     (u@I,2E,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.4~3
+     (conv@R
+      (u 64)
+      (shl~7
+       (i@V,1T,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+       (suf~F 4294967295 "i64")32@4))))
+   (var@5,d :`xc.43 .
+    (f@5 64).@5)
+   (call@5,d copyMem.0.sysvq0asl
+    (addr `xc.43)
+    (addr ui.4)
+    (sizeof
+     (f@5 64)))
+   (asgn@3,d hi.3 `xc.43@2)
+   (var@4,e :lo.3 .
+    (f@B,~5b 64)
+    (add@Q
+     (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+     (sub~E
+      (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+      (sub~5
+       (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)f.3~2 hi.3@2)
+      (mul@A
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+       (mul~4
+        (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.5~4 f.3@2)f.3@2))
+     (mul@4
+      (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)s.3~2
+      (add@F
+       (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+       (mul~4
+        (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (mul~4
+         (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.5~4 f.3@2)f.3@2)r.3@2))))
+   (var@4,g :y.4 .
+    (f 64)
+    (conv@B
+     (f 64)k.7@1))
+   (var@4,h :val_hi.0 .
+    (f@B,~5e 64)
+    (mul@C
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)hi.3~3 1.4426950407214463@7,~1c))
+   (var@4,i :val_lo.0 .
+    (f@B,~5f 64)
+    (add@c
+     (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+     (mul~J
+      (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+      (add~6
+       (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)lo.3~3 hi.3@2)1.6751713164886512E-10@,~1c)
+     (mul@5
+      (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)lo.3~3 1.4426950407214463~O,~1d)))
+   (var@4,j :w_val.0 .
+    (f@B,~5g 64)
+    (add@A
+     (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)y.4~2 val_hi.0@2))
+   (scope@7,k
+    (var :y`h.32 .
+     (f@8,~5h 64)
+     (add@F
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+      (sub~9
+       (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)y.4~2 w_val.0@2)val_hi.0@2))
+    (scope@2,3z,/root/.local/nimony/lib/std/system/arithmetics.nim
+     (asgn@2
+      (deref~2
+       (haddr@2,6l,/root/.local/nimony/lib/std/math/exponential.nim val_lo.0))
+      (add@4
+       (f@8,~A 64)
+       (deref~2
+        (haddr@2,6l,/root/.local/nimony/lib/std/math/exponential.nim val_lo.0))y`h.32@2))
+     (lab :returnLabel`h.33)))
+   (stmts@,l
+    (asgn result.7
+     (add@E
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)val_lo.0~7 w_val.0@2))
+    (ret result.7))
+   (ret@,l result.7)))
+ (proc@,7y :log10.1.@5
+  (params@B
+   (param@1 :x.7 .
+    (f@3 64)))
+  (f@E 64)
+  (pragmas
+   (smry
+    (param 0 0 reads)))
+  (stmts@2,1
+   (var :result.9 .
+    (f@F,~6w 64).@F,~6w)
+   (var@4,1 :x.20 .
+    (f@9,~2 64)x.7@4)
+   (var@C,2 :`xc.51 .
+    (u 64)
+    (suf@E 4850376798678024192u "u64"))
+   (var@C,2 :`xc.52 .
+    (f@5 64).@5)
+   (call@C,2 copyMem.0.sysvq0asl
+    (addr `xc.52)
+    (addr `xc.51)
+    (sizeof
+     (f@5 64)))
+   (var@4,2 :x1p54.2 .
+    (f@B,~6y 64)`xc.52@8)
+   (var@9,4 :`xc.53 .
+    (u@5 64).@5)
+   (call@9,4 copyMem.0.sysvq0asl
+    (addr `xc.53)
+    (addr x.20)
+    (sizeof
+     (u@5 64)))
+   (var@4,4 :ui.6 .
+    (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`xc.53@5)
+   (var@4,5 :hx.5 .
+    (u 32)
+    (conv@G
+     (u 32)
+     (shr~7
+      (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.6~3 32@4)))
+   (var@4,6 :k.9 .
+    (i 32)
+    (suf@4 0 "i32"))
+   (ite@6,8
+    (lt hx.5~3
+     (suf@2 1048576u "u32"))
+    (stmts
+     (jmp ´ct.1)).)
+   (lab@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim :´cz.4)
+   (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+    (not
+     (lt
+      (conv@g,88,/root/.local/nimony/lib/std/math/exponential.nim
+       (u@G,1L,/root/.local/nimony/lib/std/system/comparisons.nim 32)0)
+      (shr@W,88,/root/.local/nimony/lib/std/math/exponential.nim
+       (u@V,28,/root/.local/nimony/lib/std/system/arithmetics.nim 32)hx.5~3 31@4)))
+    (stmts
+     (jmp ´cl.3)).)
+   (lab@,8 :´ct.1)
+   (scope@2,9
+    (ite
+     (eq@E
+      (shl~7
+       (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.6~3 1@4)
+      (conv@3
+       (u@H,1R,/root/.local/nimony/lib/std/system/comparisons.nim 64)0))
+     (stmts@2,1
+      (scope
+       (stmts
+        (asgn result.9
+         (div@C
+          (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)-1.0~5
+          (mul@5
+           (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)x.20~2 x.20@2)))
+        (ret result.9)))).@2,1)
+    (ite@,2
+     (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+      (conv@L,8B,/root/.local/nimony/lib/std/math/exponential.nim
+       (u@G,1L,/root/.local/nimony/lib/std/system/comparisons.nim 32)0)
+      (shr@B,8B,/root/.local/nimony/lib/std/math/exponential.nim
+       (u@V,28,/root/.local/nimony/lib/std/system/arithmetics.nim 32)hx.5~3 31@4))
+     (stmts@2,1
+      (scope
+       (stmts
+        (asgn result.9
+         (div@F
+          (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (sub~5
+           (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)x.20~2 x.20@2)0.0@2))
+        (ret result.9)))).@2,1)
+    (asgn@2,4 k.9
+     (sub@4
+      (i@G,u,/root/.local/nimony/lib/std/system/arithmetics.nim 32)k.9~2
+      (conv@2
+       (i@G,u,/root/.local/nimony/lib/std/system/arithmetics.nim 32)54)))
+    (asgn@2,5 x.20
+     (mul@4
+      (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)x.20~2 x1p54.2@2))
+    (var@5,6 :`xc.54 .
+     (u@5 64).@5)
+    (call@5,6 copyMem.0.sysvq0asl
+     (addr `xc.54)
+     (addr x.20)
+     (sizeof
+      (u@5 64)))
+    (asgn@3,6 ui.6 `xc.54@2)
+    (asgn@3,7 hx.5
+     (conv@D
+      (u 32)
+      (shr~7
+       (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.6~3 32@4))))
+   (jmp@,8 ´ce.2)
+   (lab@,8 :´cl.3)
+   (scope@,8
+    (ite
+     (le@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim
+      (suf@D,8H,/root/.local/nimony/lib/std/math/exponential.nim 2146435072u "u32")hx.5@7,8H,/root/.local/nimony/lib/std/math/exponential.nim)
+     (stmts@2,A
+      (scope
+       (ret x.20@7)))
+     (stmts
+      (scope
+       (ite@8,B
+        (not
+         (eq hx.5~3
+          (suf@3 1072693248u "u32")))
+        (stmts
+         (jmp ´ce.6)).)
+       (lab@g,B :´cz.7)
+       (ite@g,B
+        (not
+         (eq
+          (shl~8
+           (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.6~3 32@4)
+          (conv@3
+           (u@H,1R,/root/.local/nimony/lib/std/system/comparisons.nim 64)0)))
+        (stmts
+         (jmp ´ce.6)).)
+       (lab :´ct.5)
+       (scope@2,C
+        (ret 0.0@7))
+       (lab :´ce.6)))))
+   (lab@,8 :´ce.2)
+   (asgn@3,M hx.5
+    (sub@M
+     (u@G,2a,/root/.local/nimony/lib/std/system/arithmetics.nim 32)
+     (add~H
+      (u@G,2V,/root/.local/nimony/lib/std/system/arithmetics.nim 32)hx.5~3
+      (suf@2 1072693248u "u32"))
+     (suf@2 1072079006u "u32")))
+   (asgn@2,N k.9
+    (add@4
+     (i@G,o,/root/.local/nimony/lib/std/system/arithmetics.nim 32)k.9~2
+     (sub@L
+      (i@G,u,/root/.local/nimony/lib/std/system/arithmetics.nim 32)
+      (conv~7
+       (i 32)
+       (shr~7
+        (u@V,28,/root/.local/nimony/lib/std/system/arithmetics.nim 32)hx.5~3 20@4))
+      (conv@2
+       (i@G,u,/root/.local/nimony/lib/std/system/arithmetics.nim 32)1023))))
+   (asgn@3,O hx.5
+    (add@Q
+     (u@G,2V,/root/.local/nimony/lib/std/system/arithmetics.nim 32)
+     (bitand~K
+      (u@I,2D,/root/.local/nimony/lib/std/system/arithmetics.nim 32)hx.5~3
+      (suf@4 1048575u "u32"))
+     (suf@2 1072079006u "u32")))
+   (asgn@3,P ui.6
+    (bitor@N
+     (u@H,2K,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+     (shl~8
+      (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+      (conv~9
+       (u 64)hx.5~2)32@4)
+     (bitand@7
+      (u@I,2E,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.6~3
+      (suf@4 4294967295u "u64"))))
+   (var@4,Q :`xc.55 .
+    (f@5 64).@5)
+   (call@4,Q copyMem.0.sysvq0asl
+    (addr `xc.55)
+    (addr ui.6)
+    (sizeof
+     (f@5 64)))
+   (asgn@2,Q x.20 `xc.55@2)
+   (var@4,S :f.5 .
+    (f@B,~7O 64)
+    (sub@6
+     (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)x.20~2 1.0@2))
+   (var@4,T :hfsq.4 .
+    (f@B,~7P 64)
+    (mul@F
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+     (mul~4
+      (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.5~4 f.5@2)f.5@2))
+   (var@4,U :s.5 .
+    (f@B,~7Q 64)
+    (div@6
+     (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)f.5~2
+     (add@7
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2.0~4 f.5@2)))
+   (var@4,V :z.5 .
+    (f@B,~7R 64)
+    (mul@6
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)s.5~2 s.5@2))
+   (var@4,W :w.5 .
+    (f@B,~7S 64)
+    (mul@6
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)z.5~2 z.5@2))
+   (var@4,X :t1.5 .
+    (f@B,~7T 64)
+    (mul@7
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.5~2
+     (add@H
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.3999999999940942~8,~1P
+      (mul@4
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.5~2
+       (add@H
+        (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.22222198432149784~T,~1N
+        (mul@4
+         (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.5~2 0.15313837699209373~X,~1L))))))
+   (var@4,Y :t2.5 .
+    (f@B,~7U 64)
+    (mul@7
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)z.5~2
+     (add@H
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.6666666666666735~8,~1R
+      (mul@4
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.5~2
+       (add@H
+        (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.2857142874366239~T,~1P
+        (mul@4
+         (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.5~2
+         (add@H
+          (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.1818357216161805~o,~1N
+          (mul@4
+           (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.5~2 0.14798198605116586~s,~1L))))))))
+   (var@4,Z :r.5 .
+    (f@B,~7V 64)
+    (add@7
+     (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)t2.5~3 t1.5@2))
+   (var@4,b :hi.5 .
+    (f@B,~7X 64)
+    (sub@7
+     (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)f.5~2 hfsq.4@2))
+   (var@5,c :`xc.56 .
+    (u@5 64).@5)
+   (call@5,c copyMem.0.sysvq0asl
+    (addr `xc.56)
+    (addr hi.5)
+    (sizeof
+     (u@5 64)))
+   (asgn@3,c ui.6 `xc.56@2)
+   (asgn@3,d ui.6
+    (bitand@5
+     (u@I,2E,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.6~3
+     (conv@R
+      (u 64)
+      (shl~7
+       (i@V,1T,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+       (suf~F 4294967295 "i64")32@4))))
+   (var@5,e :`xc.57 .
+    (f@5 64).@5)
+   (call@5,e copyMem.0.sysvq0asl
+    (addr `xc.57)
+    (addr ui.6)
+    (sizeof
+     (f@5 64)))
+   (asgn@3,e hi.5 `xc.57@2)
+   (var@4,f :lo.5 .
+    (f@B,~7b 64)
+    (add@J
+     (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+     (sub~7
+      (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+      (sub~5
+       (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)f.5~2 hi.5@2)hfsq.4@2)
+     (mul@4
+      (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)s.5~2
+      (add@8
+       (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)hfsq.4~5 r.5@2))))
+   (var@4,h :val_hi.1 .
+    (f@B,~7d 64)
+    (mul@C
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)hi.5~3 0.4342944818781689@9,~1e))
+   (var@4,i :dk.4 .
+    (f 64)
+    (conv@C
+     (f 64)k.9@1))
+   (var@4,j :y.6 .
+    (f@B,~7f 64)
+    (mul@7
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)dk.4~3 0.30102999566361177@F,~1e))
+   (var@4,k :val_lo.1 .
+    (f@B,~7g 64)
+    (add@15
+     (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+     (add~X
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+      (mul~M
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)dk.4~3 3.694239077158931E-13@A,~1e)
+      (mul@C
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+       (add~6
+        (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)lo.5~3 hi.5@2)2.5082946711645275E-11~P,~1g))
+     (mul@5
+      (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)lo.5~3 0.4342944818781689~p,~1h)))
+   (var@4,m :w_val.1 .
+    (f@B,~7i 64)
+    (add@A
+     (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)y.6~2 val_hi.1@2))
+   (asgn@7,n val_lo.1
+    (add@N
+     (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+     (add~E
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)val_lo.1~7
+      (sub@5
+       (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)y.6~2 w_val.1@2))val_hi.1@2))
+   (asgn@7,o val_hi.1 w_val.1@2)
+   (stmts@,q
+    (asgn result.9
+     (add@E
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)val_lo.1~7 val_hi.1@2))
+    (ret result.9))
+   (ret@,q result.9)))
+ (proc@,AH :log1p.1.@5
+  (params@B
+   (param@1 :x.9 .
+    (f@3 64)))
+  (f@E 64)
+  (pragmas
+   (smry
+    (param 0 0 reads)result 0))
+  (stmts@2,1
+   (var :result.11 .
+    (f@F,~9F 64).@F,~9F)
+   (var@4,1 :x.22 .
+    (f@9,~2 64)x.9@4)
+   (var@9,2 :`xc.65 .
+    (u@5 64).@5)
+   (call@9,2 copyMem.0.sysvq0asl
+    (addr `xc.65)
+    (addr x.22)
+    (sizeof
+     (u@5 64)))
+   (var@4,2 :ui.8 .
+    (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`xc.65@5)
+   (var@4,3 :hx.6 .
+    (u 32)
+    (conv@G
+     (u 32)
+     (shr~7
+      (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.8~3 32@4)))
+   (var@4,4 :k.11 .
+    (i 32)
+    (suf@4 1 "i32"))
+   (ite@6,6
+    (lt hx.6~3
+     (suf@2 1071284858u "u32"))
+    (stmts
+     (jmp ´ct.1)).)
+   (lab@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim :´cz.4)
+   (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+    (not
+     (lt
+      (conv@g,AP,/root/.local/nimony/lib/std/math/exponential.nim
+       (u@G,1L,/root/.local/nimony/lib/std/system/comparisons.nim 32)0)
+      (shr@W,AP,/root/.local/nimony/lib/std/math/exponential.nim
+       (u@V,28,/root/.local/nimony/lib/std/system/arithmetics.nim 32)hx.6~3 31@4)))
+    (stmts
+     (jmp ´cl.3)).)
+   (lab@,6 :´ct.1)
+   (scope@2,7
+    (ite
+     (le@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim
+      (suf@D,AQ,/root/.local/nimony/lib/std/math/exponential.nim 3220176896u "u32")hx.6@7,AQ,/root/.local/nimony/lib/std/math/exponential.nim)
+     (stmts@2,1
+      (scope
+       (ite
+        (eq@5 x.22~2 -1.0@3)
+        (stmts@2,1
+         (scope
+          (stmts
+           (asgn result.11
+            (div@9
+             (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)x.22~2 0.0@2))
+           (ret result.11)))).@2,1)
+       (stmts@,2
+        (asgn result.11
+         (div@F
+          (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (sub~5
+           (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)x.22~2 x.22@2)0.0@2))
+        (ret result.11)))).@2,3)
+    (ite@,4
+     (lt@E
+      (shl~7
+       (u@V,28,/root/.local/nimony/lib/std/system/arithmetics.nim 32)hx.6~3 1@4)
+      (shl@I
+       (u@V,28,/root/.local/nimony/lib/std/system/arithmetics.nim 32)
+       (suf~F 1017118720u "u32")1@4))
+     (stmts@2,1
+      (scope
+       (ret x.22@7))).@9,1)
+    (ite@,6
+     (le@6 hx.6~3
+      (suf@3 3218259652u "u32"))
+     (stmts@2,1
+      (scope
+       (asgn@2 k.11
+        (conv@2
+         (i 32)0)))).@6,1))
+   (jmp@,6 ´ce.2)
+   (lab@,6 :´cl.3)
+   (scope@,6
+    (ite
+     (le@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim
+      (suf@D,AY,/root/.local/nimony/lib/std/math/exponential.nim 2146435072u "u32")hx.6@7,AY,/root/.local/nimony/lib/std/math/exponential.nim)
+     (stmts@2,A
+      (scope
+       (ret x.22@7))).@9,A))
+   (lab@,6 :´ce.2)
+   (var@4,I :f.7 .
+    (f@9,~J 64)x.22@4)
+   (var@4,J :c.3 .
+    (f 64)0.0@4)
+   (ite@,K
+    (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+     (conv@9,Ad,/root/.local/nimony/lib/std/math/exponential.nim
+      (i@G,1B,/root/.local/nimony/lib/std/system/comparisons.nim 32)0)k.11@5,Ad,/root/.local/nimony/lib/std/math/exponential.nim)
+    (stmts@2,1
+     (scope
+      (var@5 :`xc.66 .
+       (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+       (add@H
+        (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)1.0~4 x.22@2))
+      (var@5 :`xc.67 .
+       (u@5 64).@5)
+      (call@5 copyMem.0.sysvq0asl
+       (addr `xc.67)
+       (addr `xc.66)
+       (sizeof
+        (u@5 64)))
+      (asgn@3 ui.8 `xc.67@2)
+      (var@4,1 :hu.0 .
+       (u 32)
+       (conv@G
+        (u 32)
+        (shr~7
+         (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.8~3 32@4)))
+      (asgn@3,2 hu.0
+       (sub@M
+        (u@G,2a,/root/.local/nimony/lib/std/system/arithmetics.nim 32)
+        (add~H
+         (u@G,2V,/root/.local/nimony/lib/std/system/arithmetics.nim 32)hu.0~3
+         (suf@2 1072693248u "u32"))
+        (suf@2 1072079006u "u32")))
+      (asgn@2,3 k.11
+       (sub@L
+        (i@G,u,/root/.local/nimony/lib/std/system/arithmetics.nim 32)
+        (conv~7
+         (i 32)
+         (shr~7
+          (u@V,28,/root/.local/nimony/lib/std/system/arithmetics.nim 32)hu.0~3 20@4))
+        (conv@2
+         (i@G,u,/root/.local/nimony/lib/std/system/arithmetics.nim 32)1023)))
+      (ite@,4
+       (lt@5 k.11~2
+        (conv@2
+         (i@G,1B,/root/.local/nimony/lib/std/system/comparisons.nim 32)54))
+       (stmts@2,1
+        (scope
+         (var@4 :`x.10 .
+          (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64).@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim)
+         (ite@4
+          (le@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim
+           (conv@I,Aj,/root/.local/nimony/lib/std/math/exponential.nim
+            (i@H,16,/root/.local/nimony/lib/std/system/comparisons.nim 32)2)k.11@D,Aj,/root/.local/nimony/lib/std/math/exponential.nim)
+          (stmts@3
+           (scope
+            (var@6,1 :`xc.68 .
+             (f@5 64).@5)
+            (call@6,1 copyMem.0.sysvq0asl
+             (addr `xc.68)
+             (addr ui.8)
+             (sizeof
+              (f@5 64)))
+            (asgn~1,1 `x.10
+             (sub@4
+              (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)1.0~4
+              (sub@L
+               (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`xc.68~I x.22@2)))))
+          (stmts
+           (scope
+            (stmts@,2
+             (var@7,1 :`xc.69 .
+              (f@5 64).@5)
+             (call@7,1 copyMem.0.sysvq0asl
+              (addr `xc.69)
+              (addr ui.8)
+              (sizeof
+               (f@5 64)))
+             (asgn@2,1 `x.10
+              (sub@2
+               (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)x.22~2
+               (sub@L
+                (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`xc.69~I 1.0@2)))))))
+         (asgn@2 c.3 `x.10@2)
+         (var@8,4 :`xc.70 .
+          (f@5 64).@5)
+         (call@8,4 copyMem.0.sysvq0asl
+          (addr `xc.70)
+          (addr ui.8)
+          (sizeof
+           (f@5 64)))
+         (asgn@2,4 c.3
+          (div@4
+           (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)c.3~2 `xc.70@2))))
+       (stmts
+        (scope
+         (stmts@2,7
+          (asgn@2 c.3 0.0@2)))))
+      (asgn@3,C hu.0
+       (add@Q
+        (u@G,2V,/root/.local/nimony/lib/std/system/arithmetics.nim 32)
+        (bitand~K
+         (u@I,2D,/root/.local/nimony/lib/std/system/arithmetics.nim 32)hu.0~3
+         (suf@4 1048575u "u32"))
+        (suf@2 1072079006u "u32")))
+      (asgn@3,D ui.8
+       (bitor@N
+        (u@H,2K,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (shl~8
+         (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+         (conv~9
+          (u 64)hu.0~2)32@4)
+        (bitand@7
+         (u@I,2E,/root/.local/nimony/lib/std/system/arithmetics.nim 64)ui.8~3
+         (suf@4 4294967295u "u64"))))
+      (var@4,E :`xc.71 .
+       (f@5 64).@5)
+      (call@4,E copyMem.0.sysvq0asl
+       (addr `xc.71)
+       (addr ui.8)
+       (sizeof
+        (f@5 64)))
+      (asgn@2,E f.7
+       (sub@K
+        (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`xc.71~I 1.0@2)))).@Q,F)
+   (var@4,b :hfsq.6 .
+    (f@B,~9q 64)
+    (mul@F
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+     (mul~4
+      (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.5~4 f.7@2)f.7@2))
+   (var@4,c :s.7 .
+    (f@B,~9r 64)
+    (div@6
+     (f@G,3s,/root/.local/nimony/lib/std/system/arithmetics.nim 64)f.7~2
+     (add@7
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2.0~4 f.7@2)))
+   (var@4,d :z.7 .
+    (f@B,~9s 64)
+    (mul@6
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)s.7~2 s.7@2))
+   (var@4,e :w.7 .
+    (f@B,~9t 64)
+    (mul@6
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)z.7~2 z.7@2))
+   (var@4,f :t1.7 .
+    (f@B,~9u 64)
+    (mul@7
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.7~2
+     (add@H
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.3999999999940942~8,~1Z
+      (mul@4
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.7~2
+       (add@H
+        (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.22222198432149784~T,~1X
+        (mul@4
+         (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.7~2 0.15313837699209373~X,~1V))))))
+   (var@4,g :t2.7 .
+    (f@B,~9v 64)
+    (mul@7
+     (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)z.7~2
+     (add@H
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.6666666666666735~8,~1b
+      (mul@4
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.7~2
+       (add@H
+        (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.2857142874366239~T,~1Z
+        (mul@4
+         (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.7~2
+         (add@H
+          (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)0.1818357216161805~o,~1X
+          (mul@4
+           (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)w.7~2 0.14798198605116586~s,~1V))))))))
+   (var@4,h :r.7 .
+    (f@B,~9w 64)
+    (add@7
+     (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)t2.7~3 t1.7@2))
+   (var@4,i :dk.6 .
+    (f 64)
+    (conv@C
+     (f 64)k.11@1))
+   (stmts@,j
+    (asgn result.11
+     (add@11
+      (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+      (add~4
+       (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+       (sub~7
+        (f@G,3q,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (add~U
+         (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+         (mul~D
+          (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)s.7~2
+          (add@8
+           (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)hfsq.6~5 r.7@2))
+         (add@P
+          (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (mul~J
+           (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)dk.6~3 1.9082149292705877E-10~5,~1f)c.3@2))hfsq.6@2)f.7@2)
+      (mul@5
+       (f@G,3r,/root/.local/nimony/lib/std/system/arithmetics.nim 64)dk.6~3 0.6931471803691238~j,~1g)))
+    (ret result.11))
+   (ret@,j result.11)))
+ (proc@A,47 :isNaN.0.I5o9rpk.
+  (params@P,1S,/root/.local/nimony/lib/std/math/frexp.nim
+   (param@1 :x.25 .
+    (f@C,45,/root/.local/nimony/lib/std/math/exponential.nim 64)))
+  (bool@8,1S,/root/.local/nimony/lib/std/math/frexp.nim)
+  (pragmas@c,1S,/root/.local/nimony/lib/std/math/frexp.nim
+   (inline)
+   (smry@A,48,/root/.local/nimony/lib/std/math/exponential.nim callsUnknown
+    (param 0 0 reads)))
+  (stmts@2,1T,/root/.local/nimony/lib/std/math/frexp.nim
+   (var :result.13 .
+    (bool@6,~a).@6,~a)
+   (stmts@2,3U,/root/.local/nimony/lib/std/system.nim
+    (var :`x.13 . string.0.sysvq0asl
+     (oconstr@8 string.0.sysvq0asl
+      (kv bytes.0 2334397804780677630u)
+      (kv more.0
+       (addr strlit.0.I582897690723734311.alg6wab0a)))))
+   (var@,6 :`x.14 .
+    (i@6,~16 64).@6,~16)
+   (scope@,6
+    (var :x`h.44 .
+     (f@C,45,/root/.local/nimony/lib/std/math/exponential.nim 64)x.25@8)
+    (scope@,~15
+     (stmts@2,4
+      (var@8 :`xc`h.46 .
+       (u@5 64).@5)
+      (call@8 copyMem.0.sysvq0asl
+       (addr `xc`h.46)
+       (addr x`h.44)
+       (sizeof
+        (u@5 64)))
+      (var@4 :b`h.47 .
+       (u@V,29,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`xc`h.46@4)
+      (stmts@9,1)
+      (var@8,1 :`x`h.48 .
+       (i 64).)
+      (ite@c,1
+       (not
+        (eq
+         (bitand~F
+          (u@I,2E,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (shr~8
+           (u@6,~8 64)b`h.47~2 52@4)
+          (suf@4 2047u "u64"))
+         (suf@3 2047u "u64")))
+       (stmts
+        (jmp ´cl`h.51)).)
+      (lab@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim :´cz`h.49)
+      (ite@9,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+       (eq
+        (bitand@10,Z,/root/.local/nimony/lib/std/math/frexp.nim
+         (u@I,2E,/root/.local/nimony/lib/std/system/arithmetics.nim 64)b`h.47~2
+         (suf@4 4503599627370495u "u64"))
+        (suf@1S,Z,/root/.local/nimony/lib/std/math/frexp.nim 0u "u64"))
+       (stmts
+        (jmp ´cl`h.51)).)
+      (lab@8,1 :´ct`h.50)
+      (scope@B,1
+       (asgn@1K `x`h.48 1))
+      (jmp@8,1 ´ce`h.52)
+      (lab@8,1 :´cl`h.51)
+      (scope@8,1
+       (stmts@1P
+        (asgn@6 `x`h.48 0)))
+      (lab@8,1 :´ce`h.52)
+      (asgn@7,1 `x.14 `x`h.48@1))
+     (lab :returnLabel`h.53)))
+   (asgn@B,6 result.13
+    (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+     (eq@7 `x.14@2,1Z,/root/.local/nimony/lib/std/math/frexp.nim 0@G,1Z,/root/.local/nimony/lib/std/math/frexp.nim)))
+   (call =destroy.2.sysvq0asl `x.13)
+   (ret@E,6 result.13)))
+ (proc@9,6k :\2B=.1.Isxb0rs1.
+  (params@P,3y,/root/.local/nimony/lib/std/system/arithmetics.nim
+   (param@1 :x.27 .
+    (ptr@3
+     (f@H,14,/root/.local/nimony/lib/std/math/exponential.nim 64)))
+   (param@B :y.7 .
+    (f@H,14,/root/.local/nimony/lib/std/math/exponential.nim 64))).@,3y,/root/.local/nimony/lib/std/system/arithmetics.nim
+  (pragmas@g,3y,/root/.local/nimony/lib/std/system/arithmetics.nim
+   (inline)
+   (smry@9,6l,/root/.local/nimony/lib/std/math/exponential.nim
+    (param 0 0 reads writes)
+    (param 1 1 reads)))
+  (stmts@2,3z,/root/.local/nimony/lib/std/system/arithmetics.nim
+   (asgn@2
+    (deref~2 x.27)
+    (add@4
+     (f@8,~A 64)
+     (deref~2 x.27)y.7@2)))))(.index@,1,/root/.local/nimony/lib/std/math/exponential.nim
+ (x expScale.1. 96)
+ (x exp.1. 3219)
+ (x ln.1. 8822)
+ (x log2.1. 11119)
+ (x log10.1. 10904)
+ (x log1p.1. 10699)
+ (x isNaN.0.I5o9rpk. 10486)
+ (x \2B=.1.Isxb0rs1. 2539))

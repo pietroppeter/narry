@@ -1,0 +1,55 @@
+(.nif27)
+(.indexat 1152             )
+(stmts@,1,/root/.local/nimony/lib/std/math/frexp.nim
+ (proc@B,10 :c_signbit.0.Iudoll8.
+  (params@H,~c
+   (param@1 :x.23 .
+    (f@B,1j 64)))
+  (i~3,~c 64)
+  (pragmas
+   (smry
+    (param 0 0 reads)))
+  (stmts~9,~b
+   (var :result.15 .
+    (i@6,~1 64).@6,~1)
+   (stmts@6,1
+    (stmts@9)
+    (var@8 :`x.10 .
+     (i 64).)
+    (var@C :`xc.6 .
+     (u@5 64).@5)
+    (call@C copyMem.0.sysvq0asl
+     (addr `xc.6)
+     (addr x.23)
+     (sizeof
+      (u@5 64)))
+    (ite@8
+     (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+      (eq@7
+       (shr@a,R,/root/.local/nimony/lib/std/math/frexp.nim
+        (u~B 64)`xc.6~G 63@4)
+       (suf@l,R,/root/.local/nimony/lib/std/math/frexp.nim 0u "u64")))
+     (stmts@3
+      (scope
+       (asgn@Z `x.10 1)))
+     (stmts
+      (scope
+       (stmts@e
+        (asgn@6 `x.10 0)))))
+    (asgn@7 result.15 `x.10@1))
+   (ret@E,1 result.15)))
+ (type@E,1a :`t.0.IAtupleAfS32ZAiS64. .
+  (object .
+   (fld@Q :fld.0 .
+    (f 32))
+   (fld@e :fld.1 .
+    (i 64))))
+ (type@E,27 :`t.0.IAtupleAfS64ZAiS64. .
+  (object .
+   (fld@Q :fld.0 .
+    (f 64))
+   (fld@e :fld.1 .
+    (i 64)))))(.index@,1,/root/.local/nimony/lib/std/math/frexp.nim
+ (x c_signbit.0.Iudoll8. 90)
+ (h `t.0.IAtupleAfS32ZAiS64. 829)
+ (h `t.0.IAtupleAfS64ZAiS64. 116))

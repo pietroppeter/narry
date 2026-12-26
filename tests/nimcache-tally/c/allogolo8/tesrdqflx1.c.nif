@@ -1,0 +1,1917 @@
+(.nif27)
+(.indexat 89400            )
+(stmts@,1,test_orders.nim
+ (proc@,A :splitOn.0.@5
+  (params@C
+   (param@1 :s.0 . string.0.sysvq0asl@3)
+   (param@C :sep.0 .
+    (c@5 8)))seq.0.Ixdx2fh1.alg6wab0a@R
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads)))
+  (stmts@2,1
+   (var@7 :result.0 . seq.0.Ixdx2fh1.alg6wab0a@I,~1 .@I,~1)
+   (call@7 =wasMoved.1.I5vdnla.alg6wab0a
+    (haddr result.0))
+   (asgn@7 result.0
+    (call@2,4b,/root/.local/nimony/lib/std/system/seqimpl.nim newSeqUninit.0.Im3cqd9`body.0. 0@G))
+   (var@4,1 :word.0 . string.0.sysvq0asl
+    (oconstr@7 string.0.sysvq0asl
+     (kv bytes.0 0u)
+     (kv more.0
+      (nil))))
+   (scope@4,2
+    (stmts@2,3y,/root/.local/nimony/lib/std/system/stringimpl.nim
+     (var@4,C :`ii.0 .
+      (i@D,V,/root/.local/nimony/lib/std/system/basic_types.nim 64)
+      (call@4 len.4.sysvq0asl s.0@C,E,test_orders.nim))
+     (ite@,D
+      (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim 0@9,4B,/root/.local/nimony/lib/std/system/stringimpl.nim `ii.0@5,4B,/root/.local/nimony/lib/std/system/stringimpl.nim)
+      (stmts@2,1
+       (scope
+        (var@4 :`ii.1 .
+         (aptr@7,7,/root/.local/nimony/lib/std/system/openarrays.nim
+          (c@h,12,/root/.local/nimony/lib/std/system/formatint.nim 8))
+         (call@4 readRawData.0.sysvq0asl
+          (haddr@C,E,test_orders.nim s.0)0@Z,~R))
+        (var@4,1 :`ii.2 .
+         (i 64)0@4)
+        (ite@8,2
+         (lt `ii.2~2 `ii.0@2)
+         (stmts
+          (loop
+           (stmts
+            (stmts~6,1
+             (scope
+              (var@6,E,test_orders.nim :`ii.4 .
+               (c@N,~3 8)
+               (pat@C,4F,/root/.local/nimony/lib/std/system/stringimpl.nim `ii.1 `ii.2@2))
+              (scope@6,E,test_orders.nim
+               (ite~2,1
+                (eq@6 `ii.4~3 sep.0@3)
+                (stmts@2,1
+                 (scope
+                  (var@B :`tmp.0 . string.0.sysvq0asl~B,~3 word.0)
+                  (call@7 add.0.Ig6072n.cmdqs323n1
+                   (haddr~7 result.0)`tmp.0@4)
+                  (asgn@5,1 word.0
+                   (oconstr@2 string.0.sysvq0asl
+                    (kv bytes.0 0u)
+                    (kv more.0
+                     (nil))))))
+                (stmts
+                 (scope
+                  (stmts@6,3
+                   (call@5 add.1.sysvq0asl
+                    (haddr~5 word.0)`ii.4@4))))))
+              (asgn@,1 `ii.2@4
+               (add
+                (i@Q,53,/root/.local/nimony/lib/std/system/alloc.nim 64)`ii.2@4 1))))
+            (continue
+             (lt `ii.2~2 `ii.0@2))))).@2)
+        (lab@8,2 :`ii.3))).@A,3)))
+   (lab@4,2 :´lx.1)
+   (var@B,7 :`tmp.1 . string.0.sysvq0asl~7,~6 word.0)
+   (call@7,7 add.0.Ig6072n.cmdqs323n1
+    (haddr~7 result.0)`tmp.1@4)
+   (ret@B,7 result.0)))
+ (proc@,K :numbers.0.@5
+  (params@C
+   (param@1 :s.1 . string.0.sysvq0asl@3))seq.0.Iotb7mc.alg6wab0a@G
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts@2,1
+   (var :result.1 . seq.0.Iotb7mc.alg6wab0a@E,~1 .@E,~1)
+   (call =wasMoved.1.Ia0kll01.alg6wab0a
+    (haddr result.1))
+   (asgn@7,1 result.1
+    (call@2,4b,/root/.local/nimony/lib/std/system/seqimpl.nim newSeqUninit.0.I7whkjh1`body.0. 0@G))
+   (var@4,2 :value.0 .
+    (i 64)0@8)
+   (var@4,3 :negative.0 .
+    (bool@C,h,/root/.local/nimony/lib/std/system/basic_types.nim)
+    (false@B))
+   (var@4,4 :inside.0 .
+    (bool@C,h,/root/.local/nimony/lib/std/system/basic_types.nim)
+    (false@9))
+   (var@C,5 :`x.0 . string.0.sysvq0asl@G,Gk,/root/.local/nimony/lib/std/system/stringimpl.nim
+    (call &.3.sysvq0asl s.1~2
+     (oconstr@2 string.0.sysvq0asl
+      (kv bytes.0 8193u)
+      (kv more.0
+       (nil)))))
+   (scope@4,5
+    (stmts@2,3y,/root/.local/nimony/lib/std/system/stringimpl.nim
+     (var@4,C :`ii.5 .
+      (i@D,V,/root/.local/nimony/lib/std/system/basic_types.nim 64)
+      (call@4 len.4.sysvq0asl `x.0@E,R,test_orders.nim))
+     (ite@,D
+      (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim 0@9,4B,/root/.local/nimony/lib/std/system/stringimpl.nim `ii.5@5,4B,/root/.local/nimony/lib/std/system/stringimpl.nim)
+      (stmts@2,1
+       (scope
+        (var@4 :`ii.6 .
+         (aptr@7,7,/root/.local/nimony/lib/std/system/openarrays.nim
+          (c@h,12,/root/.local/nimony/lib/std/system/formatint.nim 8))
+         (call@4 readRawData.0.sysvq0asl
+          (haddr@E,R,test_orders.nim `x.0)0@Z,~R))
+        (var@4,1 :`ii.7 .
+         (i 64)0@4)
+        (ite@8,2
+         (lt `ii.7~2 `ii.5@2)
+         (stmts
+          (loop
+           (stmts
+            (stmts~6,1
+             (scope
+              (var@6,R,test_orders.nim :`ii.9 .
+               (c@N,~G 8)
+               (pat@C,4F,/root/.local/nimony/lib/std/system/stringimpl.nim `ii.6 `ii.7@2))
+              (scope@6,R,test_orders.nim
+               (ite@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim
+                (not
+                 (le '0'@D,S,test_orders.nim `ii.9@7,S,test_orders.nim))
+                (stmts
+                 (jmp `ii.12)).)
+               (lab@I,1 :`ii.10)
+               (ite@I,1
+                (not
+                 (le `ii.9~3 '9'@3))
+                (stmts
+                 (jmp `ii.12)).)
+               (lab~2,1 :`ii.11)
+               (scope@,2
+                (asgn@6 value.0
+                 (add@D
+                  (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+                  (mul~5
+                   (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)value.0~6 10@2)
+                  (sub@B
+                   (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+                   (conv@5,3b,/root/.local/nimony/lib/std/system.nim
+                    (i 64)`ii.9@W,T,test_orders.nim)
+                   (conv@5,3b,/root/.local/nimony/lib/std/system.nim
+                    (i 64)'0'@g,T,test_orders.nim))))
+                (asgn@7,1 inside.0
+                 (true@2)))
+               (jmp~2,1 `ii.14)
+               (lab~2,1 :`ii.12)
+               (scope~2,1
+                (stmts@2,4
+                 (ite inside.0@3
+                  (stmts@B
+                   (scope
+                    (stmts@B)
+                    (var@7 :`ii.13 .
+                     (i@D,d,/root/.local/nimony/lib/std/system/arithmetics.nim 64).@D,d,/root/.local/nimony/lib/std/system/arithmetics.nim)
+                    (ite@7 negative.0@3
+                     (stmts@3
+                      (scope
+                       (asgn@A `ii.13
+                        (neg
+                         (i@D,d,/root/.local/nimony/lib/std/system/arithmetics.nim 64)value.0@1))))
+                     (stmts
+                      (scope
+                       (stmts@K
+                        (asgn@6 `ii.13 value.0)))))
+                    (call@7 add.0.I8fahwb.ask5c81m5
+                     (haddr~7 result.1)`ii.13))).@I)
+                 (asgn@6,1 value.0 0@2)
+                 (asgn@7,2 inside.0
+                  (false@2))
+                 (asgn@9,3 negative.0
+                  (eq@5 `ii.9~3 '-'@3))))
+               (lab~2,1 :`ii.14))
+              (asgn@,1 `ii.7@4
+               (add
+                (i@Q,53,/root/.local/nimony/lib/std/system/alloc.nim 64)`ii.7@4 1))))
+            (continue
+             (lt `ii.7~2 `ii.5@2))))).@2)
+        (lab@8,2 :`ii.8))).@A,3)))
+   (lab@4,5 :´lx.1)
+   (call =destroy.2.sysvq0asl `x.0)
+   (ret@4,5 result.1)))
+ (proc@,a :argument.0.@5
+  (params@D
+   (param@1 :text.0 . string.0.sysvq0asl@6))`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm@K
+  (pragmas
+   (smry writeGlobal readGlobal callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts@2,1
+   (var@4 :result.2 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm@F,10,../src/narry/dispatch.nim .@F,10,../src/narry/dispatch.nim)
+   (call@4 =wasmoved_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+    (haddr result.2))
+   (asgn@4
+    (dot result.2 fld.0 0)0@4,5,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)
+   (var@4 :parts.0 . seq.0.Ixdx2fh1.alg6wab0a@L,~R
+    (call@8 splitOn.0. text.0@8 '/'@E))
+   (var@L,1 :`x.2 .
+    (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim string.0.sysvq0asl@S,B,test_orders.nim)
+    (call \5B\5D.8.Io06vsh1.dra68ls39
+     (haddr parts.0)0@6))
+   (var@4,1 :memory.0 . seq.0.Iotb7mc.alg6wab0a@A,~I
+    (call@9 numbers.0.
+     (deref@8 `x.2)))
+   (var@K,2 :`x.3 .
+    (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim string.0.sysvq0asl@S,B,test_orders.nim)
+    (call \5B\5D.8.Io06vsh1.dra68ls39
+     (haddr parts.0)2@6))
+   (var@4,2 :steps.0 . seq.0.Iotb7mc.alg6wab0a@A,~J
+    (call@8 numbers.0.
+     (deref@8 `x.3)))
+   (var@4,3 :n.0 .
+    (i 64)1@4)
+   (var@E,4 :`x.4 . openArray.0.Ij9i6zj.alg6wab0a@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim
+    (call toOpenArray.1.I0f1kd4.ans73xenm
+     (haddr memory.0)))
+   (scope@4,4
+    (stmts@2,10,/root/.local/nimony/lib/std/system/openarrays.nim
+     (var@4 :`ii.15 .
+      (i@9,7,/root/.local/nimony/lib/std/system/seqimpl.nim 64)0@4)
+     (var@A,1 :`ii.16 .
+      (i@7,~j 64)
+      (call len.6.I1j98r6.ans73xenm `x.4@G,g,test_orders.nim))
+     (ite@,1
+      (lt@8 `ii.15~2 `ii.16@2)
+      (stmts
+       (loop
+        (stmts
+         (stmts@2,1
+          (scope
+           (var@6 :`ii.17 .
+            (ptr@J,~s
+             (i@H,L,test_orders.nim 64))
+            (call \5B\5D.11.I07krrj1`body.0. `x.4@G,g,test_orders.nim `ii.15@2))
+           (scope@6,g,test_orders.nim
+            (asgn@K n.0
+             (mul@4
+              (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)n.0~2
+              (deref@2 `ii.17))))
+           (asgn@,1 `ii.15@4
+            (add
+             (i@Q,53,/root/.local/nimony/lib/std/system/alloc.nim 64)`ii.15@4 1))))
+         (asgn@A `ii.16
+          (call len.6.I1j98r6.ans73xenm `x.4@G,g,test_orders.nim))
+         (continue
+          (lt@8 `ii.15~2 `ii.16@2))))).@A)
+     (lab@,1 :`ii.18)))
+   (lab@4,4 :´lx.1)
+   (var@T,5 :`x.5 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm@F,10,../src/narry/dispatch.nim
+    (call arange.3.funtz6gny n.0@7 0@F,10,../src/narry/dispatch.nim))
+   (ite@d,5
+    (dot `x.5 fld.0 0)
+    (stmts
+     (asgn
+      (dot result.2 fld.0 0)
+      (dot `x.5 fld.0 0))
+     (var :`exitExc.0 .
+      (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+     (asgn exc.0.sysvq0asl
+      (nil))
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.5)
+     (call =destroy.1.Iez2nr5.alg6wab0a steps.0)
+     (call =destroy.1.Iez2nr5.alg6wab0a memory.0)
+     (call =destroy.1.Ivioh0a.alg6wab0a parts.0)
+     (asgn exc.0.sysvq0asl `exitExc.0)
+     (ret result.2)).)
+   (var@T,5 :`tmp.2 .
+    (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm)
+    (dot `x.5 fld.1 0))
+   (call@T,5 =wasmoved_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+    (haddr
+     (dot `x.5 fld.1 0)))
+   (var@d,5 :`x.6 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm@F,10,../src/narry/dispatch.nim
+    (call *.2.opeox9hqg `tmp.2~A 7919@2))
+   (ite@k,5
+    (dot `x.6 fld.0 0)
+    (stmts
+     (asgn
+      (dot result.2 fld.0 0)
+      (dot `x.6 fld.0 0))
+     (var :`exitExc.1 .
+      (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+     (asgn exc.0.sysvq0asl
+      (nil))
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.6)
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.5)
+     (call =destroy.1.Iez2nr5.alg6wab0a steps.0)
+     (call =destroy.1.Iez2nr5.alg6wab0a memory.0)
+     (call =destroy.1.Ivioh0a.alg6wab0a parts.0)
+     (asgn exc.0.sysvq0asl `exitExc.1)
+     (ret result.2)).)
+   (var@k,5 :`x.7 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm@F,10,../src/narry/dispatch.nim
+    (call %.2.opeox9hqg
+     (dot~7 `x.6 fld.1 0)1009@2))
+   (ite@t,5
+    (dot `x.7 fld.0 0)
+    (stmts
+     (asgn
+      (dot result.2 fld.0 0)
+      (dot `x.7 fld.0 0))
+     (var :`exitExc.2 .
+      (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+     (asgn exc.0.sysvq0asl
+      (nil))
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.7)
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.6)
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.5)
+     (call =destroy.1.Iez2nr5.alg6wab0a steps.0)
+     (call =destroy.1.Iez2nr5.alg6wab0a memory.0)
+     (call =destroy.1.Ivioh0a.alg6wab0a parts.0)
+     (asgn exc.0.sysvq0asl `exitExc.2)
+     (ret result.2)).)
+   (var@t,5 :`x.8 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm@F,10,../src/narry/dispatch.nim
+    (call asarray.3.funtz6gny 1000.0@8 0@F,10,../src/narry/dispatch.nim))
+   (ite@r,5
+    (dot `x.8 fld.0 0)
+    (stmts
+     (asgn
+      (dot result.2 fld.0 0)
+      (dot `x.8 fld.0 0))
+     (var :`exitExc.3 .
+      (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+     (asgn exc.0.sysvq0asl
+      (nil))
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.8)
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.7)
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.6)
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.5)
+     (call =destroy.1.Iez2nr5.alg6wab0a steps.0)
+     (call =destroy.1.Iez2nr5.alg6wab0a memory.0)
+     (call =destroy.1.Ivioh0a.alg6wab0a parts.0)
+     (asgn exc.0.sysvq0asl `exitExc.3)
+     (ret result.2)).)
+   (var@k,5 :`tmp.3 .
+    (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm)
+    (dot `x.7 fld.1 0))
+   (call@k,5 =wasmoved_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+    (haddr
+     (dot `x.7 fld.1 0)))
+   (var@t,5 :`tmp.4 .
+    (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm)
+    (dot `x.8 fld.1 0))
+   (call@t,5 =wasmoved_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+    (haddr
+     (dot `x.8 fld.1 0)))
+   (var@r,5 :`x.9 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm@F,10,../src/narry/dispatch.nim
+    (call /.0.opeox9hqg `tmp.3~7 `tmp.4@2))
+   (ite@L,5
+    (dot `x.9 fld.0 0)
+    (stmts
+     (asgn
+      (dot result.2 fld.0 0)
+      (dot `x.9 fld.0 0))
+     (var :`exitExc.4 .
+      (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+     (asgn exc.0.sysvq0asl
+      (nil))
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.9)
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.8)
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.7)
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.6)
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.5)
+     (call =destroy.1.Iez2nr5.alg6wab0a steps.0)
+     (call =destroy.1.Iez2nr5.alg6wab0a memory.0)
+     (call =destroy.1.Ivioh0a.alg6wab0a parts.0)
+     (asgn exc.0.sysvq0asl `exitExc.4)
+     (ret result.2)).)
+   (var@L,5 :`x.10 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm@F,10,../src/narry/dispatch.nim
+    (call reshape.1.bachjlq201
+     (dot@W `x.9 fld.1 0)memory.0@p))
+   (ite@1R,5
+    (dot `x.10 fld.0 0)
+    (stmts
+     (asgn
+      (dot result.2 fld.0 0)
+      (dot `x.10 fld.0 0))
+     (var :`exitExc.5 .
+      (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+     (asgn exc.0.sysvq0asl
+      (nil))
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.10)
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.9)
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.8)
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.7)
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.6)
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.5)
+     (call =destroy.1.Iez2nr5.alg6wab0a steps.0)
+     (call =destroy.1.Iez2nr5.alg6wab0a memory.0)
+     (call =destroy.1.Ivioh0a.alg6wab0a parts.0)
+     (asgn exc.0.sysvq0asl `exitExc.5)
+     (ret result.2)).)
+   (var@1R,5 :`x.11 .
+    (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim string.0.sysvq0asl@S,B,test_orders.nim)
+    (call \5B\5D.8.Io06vsh1.dra68ls39
+     (haddr parts.0)1@6))
+   (var@1J,5 :`x.12 . seq.0.Iotb7mc.alg6wab0a~15,~M
+    (call numbers.0.
+     (deref@8 `x.11)))
+   (var@9,5 :`canRaise.0 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm
+    (call permuteDims.1.bachjlq201
+     (dot@C `x.10 fld.1 0)`x.12@1A))
+   (ite@9,5
+    (dot `canRaise.0 fld.0 0)
+    (stmts
+     (asgn
+      (dot result.2 fld.0 0)
+      (dot `canRaise.0 fld.0 0))
+     (var :`exitExc.6 .
+      (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+     (asgn exc.0.sysvq0asl
+      (nil))
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `canRaise.0)
+     (call =destroy.1.Iez2nr5.alg6wab0a `x.12)
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.10)
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.9)
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.8)
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.7)
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.6)
+     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.5)
+     (call =destroy.1.Iez2nr5.alg6wab0a steps.0)
+     (call =destroy.1.Iez2nr5.alg6wab0a memory.0)
+     (call =destroy.1.Ivioh0a.alg6wab0a parts.0)
+     (asgn exc.0.sysvq0asl `exitExc.6)
+     (ret result.2)).)
+   (var@7,5 :`lhs.5 .
+    (ptr
+     (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm))
+    (addr
+     (dot result.2 fld.1 0)))
+   (call@7,5 =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+    (deref `lhs.5))
+   (asgn@7,5
+    (deref `lhs.5)
+    (dot@2 `canRaise.0 fld.1 0))
+   (call@9,5 =wasmoved_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+    (haddr
+     (dot `canRaise.0 fld.1 0)))
+   (var@L,6 :`x.13 .
+    (i@D,3l,/root/.local/nimony/lib/std/system/seqimpl.nim 64)
+    (call len.3.I12oavy1.alg6wab0a steps.0~6))
+   (scope@4,6
+    (var@v,1,/root/.local/nimony/lib/std/system/iterators.nim :`lf.9 .
+     (i 64)0@B,i,test_orders.nim)
+    (stmts@2,3,/root/.local/nimony/lib/std/system/iterators.nim
+     (var@4,6 :`ii.19 .
+      (i@9,7,/root/.local/nimony/lib/std/system/seqimpl.nim 64)`lf.9@4)
+     (ite@8,7
+      (lt `ii.19~2 `x.13@N,i,test_orders.nim)
+      (stmts
+       (loop
+        (stmts
+         (stmts~6,1
+          (scope
+           (scope@6,i,test_orders.nim
+            (var@t :`ii.21 .
+             (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim
+              (i@H,L,test_orders.nim 64))
+             (call \5B\5D.8.Ii9b88k`body.0.
+              (haddr steps.0)`ii.19@6))
+            (var@V :`canRaise.1 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm
+             (call slice.0.bachjlq201
+              (dot@6 result.2 fld.1 0)`ii.19@E
+              (suf@I,G,../src/narry/shapes.nim -9223372036854775808 "i64")
+              (suf@I,G,../src/narry/shapes.nim -9223372036854775808 "i64")
+              (deref@O `ii.21)))
+            (ite@V
+             (dot `canRaise.1 fld.0 0)
+             (stmts
+              (asgn
+               (dot result.2 fld.0 0)
+               (dot `canRaise.1 fld.0 0))
+              (var :`exitExc.7 .
+               (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+              (asgn exc.0.sysvq0asl
+               (nil))
+              (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `canRaise.1)
+              (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `canRaise.0)
+              (call =destroy.1.Iez2nr5.alg6wab0a `x.12)
+              (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.10)
+              (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.9)
+              (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.8)
+              (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.7)
+              (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.6)
+              (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.5)
+              (call =destroy.1.Iez2nr5.alg6wab0a steps.0)
+              (call =destroy.1.Iez2nr5.alg6wab0a memory.0)
+              (call =destroy.1.Ivioh0a.alg6wab0a parts.0)
+              (asgn exc.0.sysvq0asl `exitExc.7)
+              (ret result.2)).)
+            (var@T :`lhs.6 .
+             (ptr
+              (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm))
+             (addr
+              (dot result.2 fld.1 0)))
+            (call@T =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+             (deref `lhs.6))
+            (asgn@T
+             (deref `lhs.6)
+             (dot@2 `canRaise.1 fld.1 0))
+            (call@V =wasmoved_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+             (haddr
+              (dot `canRaise.1 fld.1 0)))
+            (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `canRaise.1))
+           (asgn@,1 `ii.19@4
+            (add
+             (i 64)`ii.19@4 1))))
+         (continue
+          (lt `ii.19~2 `x.13@N,i,test_orders.nim))))).@N,i,test_orders.nim)
+     (lab@8,7 :`ii.20)))
+   (lab@4,6 :´lx.3)
+   (var :`exitExc.8 .
+    (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+   (asgn exc.0.sysvq0asl
+    (nil))
+   (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `canRaise.0)
+   (call =destroy.1.Iez2nr5.alg6wab0a `x.12)
+   (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.10)
+   (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.9)
+   (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.8)
+   (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.7)
+   (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.6)
+   (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `x.5)
+   (call =destroy.1.Iez2nr5.alg6wab0a steps.0)
+   (call =destroy.1.Iez2nr5.alg6wab0a memory.0)
+   (call =destroy.1.Ivioh0a.alg6wab0a parts.0)
+   (asgn exc.0.sysvq0asl `exitExc.8)
+   (ret@4,6 result.2)))
+ (proc@,j :main.0.@5
+  (params@9)ErrorCode.0.sysvq0asl@9
+  (pragmas
+   (smry writeGlobal readGlobal callsUnknown))
+  (stmts@2,1
+   (var@4 :checked.0 .
+    (i 64)0@A)
+   (var@C,1 :`x.15 . seq.0.Ixdx2fh1.alg6wab0a@D,~b
+    (call splitOn.0. memoryOrders.0.ordmo475o@8 '\0A'@M))
+   (var@J,1 :`x.16 . openArray.0.Ig73pnk.alg6wab0a@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim
+    (call toOpenArray.1.I6b60gk1.con0ljxz8
+     (haddr~7 `x.15)))
+   (scope@4,1
+    (stmts@2,10,/root/.local/nimony/lib/std/system/openarrays.nim
+     (var@4 :`ii.22 .
+      (i@9,7,/root/.local/nimony/lib/std/system/seqimpl.nim 64)0@4)
+     (var@A,1 :`ii.23 .
+      (i@7,~j 64)
+      (call len.6.Igv2wyu1.con0ljxz8 `x.16@L,m,test_orders.nim))
+     (ite@,1
+      (lt@8 `ii.22~2 `ii.23@2)
+      (stmts
+       (loop
+        (stmts
+         (stmts@2,1
+          (scope
+           (var@6 :`ii.24 .
+            (ptr@J,~s string.0.sysvq0asl@S,B,test_orders.nim)
+            (call \5B\5D.11.Iggvztr`body.0. `x.16@L,m,test_orders.nim `ii.22@2))
+           (scope@6,m,test_orders.nim
+            (scope
+             (var@2,1 :`ii.26 . seq.0.Ixdx2fh1.alg6wab0a@J,~c
+              (call@8 splitOn.0.
+               (deref@8 `ii.24)'|'@E))
+             (var@7,2 :`ii.27 .
+              (i@D,3l,/root/.local/nimony/lib/std/system/seqimpl.nim 64)
+              (call len.3.Ixq6taz.alg6wab0a `ii.26~6))
+             (ite~2,2
+              (lt@D `ii.27~4 4@2)
+              (stmts@I
+               (scope
+                (var :`exitExc.9 .
+                 (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+                (asgn exc.0.sysvq0asl
+                 (nil))
+                (call =destroy.1.Ivioh0a.alg6wab0a `ii.26)
+                (asgn exc.0.sysvq0asl `exitExc.9)
+                (jmp `ii.83))).@I)
+             (var@F,3 :`ii.28 .
+              (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim string.0.sysvq0asl@S,B,test_orders.nim)
+              (call \5B\5D.8.Io06vsh1`body.0.
+               (haddr `ii.26)1@6))
+             (var@2,3 :`ii.29 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm@F,10,../src/narry/dispatch.nim
+              (call@4 argument.0.
+               (deref@9 `ii.28)))
+             (ite@H,4
+              (dot `ii.29 fld.0 0)
+              (stmts
+               (var :`exitExc.10 .
+                (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+               (asgn exc.0.sysvq0asl
+                (nil))
+               (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.29)
+               (call =destroy.1.Ivioh0a.alg6wab0a `ii.26)
+               (call =destroy.1.Ivioh0a.alg6wab0a `x.15)
+               (asgn exc.0.sysvq0asl `exitExc.10)
+               (ret
+                (dot `ii.29 fld.0 0))).)
+             (var@H,4 :`ii.30 .
+              (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim string.0.sysvq0asl@S,B,test_orders.nim)
+              (call \5B\5D.8.Io06vsh1`body.0.
+               (haddr `ii.26)0@6))
+             (var@2,4 :`ii.31 . seq.0.Iotb7mc.alg6wab0a@8,~V
+              (call@7 numbers.0.
+               (deref@8 `ii.30)))
+             (var@2,5 :`ii.32 .
+              (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm)
+              (call@4 =dup_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+               (dot `ii.29 fld.1 0)))
+             (var@1,6 :`ii.33 .
+              (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim string.0.sysvq0asl@S,B,test_orders.nim)
+              (call \5B\5D.8.Io06vsh1`body.0.
+               (haddr `ii.26)0@6))
+             (var@1,6 :`ii.34 .
+              (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+              (call \5B\5D.10.sysvq0asl
+               (deref `ii.33)0@9))
+             (ite~2,6
+              (eq@F `ii.34~C 'a'@3)
+              (stmts@N
+               (scope
+                (var@H :`ii.35 .
+                 (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim string.0.sysvq0asl@S,B,test_orders.nim)
+                 (call \5B\5D.8.Io06vsh1`body.0.
+                  (haddr `ii.26)2@6))
+                (var@8 :`ii.36 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm@F,10,../src/narry/dispatch.nim
+                 (call argument.0.
+                  (deref@9 `ii.35)))
+                (ite@2
+                 (dot `ii.36 fld.0 0)
+                 (stmts
+                  (var :`exitExc.11 .
+                   (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+                  (asgn exc.0.sysvq0asl
+                   (nil))
+                  (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.36)
+                  (call =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.32)
+                  (call =destroy.1.Iez2nr5.alg6wab0a `ii.31)
+                  (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.29)
+                  (call =destroy.1.Ivioh0a.alg6wab0a `ii.26)
+                  (call =destroy.1.Ivioh0a.alg6wab0a `x.15)
+                  (asgn exc.0.sysvq0asl `exitExc.11)
+                  (ret
+                   (dot `ii.36 fld.0 0))).)
+                (var@4 :`tmp.7 .
+                 (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm)
+                 (dot `ii.29 fld.1 0))
+                (call@4 =wasmoved_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+                 (haddr
+                  (dot `ii.29 fld.1 0)))
+                (var@8 :`tmp.8 .
+                 (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm)
+                 (dot `ii.36 fld.1 0))
+                (call@8 =wasmoved_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+                 (haddr
+                  (dot `ii.36 fld.1 0)))
+                (var@6 :`canRaise.0 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm
+                 (call \2B.0.opeox9hqg `tmp.7~2 `tmp.8@2))
+                (ite@6
+                 (dot `canRaise.0 fld.0 0)
+                 (stmts
+                  (var :`exitExc.12 .
+                   (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+                  (asgn exc.0.sysvq0asl
+                   (nil))
+                  (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `canRaise.0)
+                  (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.36)
+                  (call =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.32)
+                  (call =destroy.1.Iez2nr5.alg6wab0a `ii.31)
+                  (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.29)
+                  (call =destroy.1.Ivioh0a.alg6wab0a `ii.26)
+                  (call =destroy.1.Ivioh0a.alg6wab0a `x.15)
+                  (asgn exc.0.sysvq0asl `exitExc.12)
+                  (ret
+                   (dot `canRaise.0 fld.0 0))).)
+                (call@2 =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.32)
+                (asgn@2 `ii.32
+                 (dot@4 `canRaise.0 fld.1 0))
+                (call@6 =wasmoved_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+                 (haddr
+                  (dot `canRaise.0 fld.1 0)))
+                (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `canRaise.0)
+                (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.36)))
+              (stmts
+               (scope
+                (var@5,1 :`ii.37 .
+                 (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim string.0.sysvq0asl@S,B,test_orders.nim)
+                 (call \5B\5D.8.Io06vsh1`body.0.
+                  (haddr `ii.26)0@6))
+                (var@5,1 :`ii.38 .
+                 (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+                 (call \5B\5D.10.sysvq0asl
+                  (deref `ii.37)0@9))
+                (ite
+                 (eq@H,1 `ii.38~C 'c'@3)
+                 (stmts@2,2
+                  (scope
+                   (var@F :`tmp.9 .
+                    (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm)
+                    (dot `ii.29 fld.1 0))
+                   (call@F =wasmoved_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+                    (haddr
+                     (dot `ii.29 fld.1 0)))
+                   (var@4 :`ii.39 . seq.0.I2o7qlg1.ans73xenm@Q,4F,/root/.local/nimony/lib/std/system/seqimpl.nim
+                    (call@9 \40.0.Ivxdlj81.braz3ue8c
+                     (aconstr@1 `t.0.IAarrayArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1ZS1.braz3ue8c `tmp.9@1)))
+                   (var@L,1 :`ii.40 .
+                    (i@D,3l,/root/.local/nimony/lib/std/system/seqimpl.nim 64)
+                    (call len.3.Ixq6taz.alg6wab0a `ii.26~6))
+                   (scope@4,1
+                    (var@v,1,/root/.local/nimony/lib/std/system/iterators.nim :`lf.14 .
+                     (i 64)2@F,v,test_orders.nim)
+                    (var@y,1,/root/.local/nimony/lib/std/system/iterators.nim :`lf.15 .
+                     (i 64)
+                     (sub@V,v,test_orders.nim
+                      (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`ii.40~4 2@2))
+                    (stmts@2,3,/root/.local/nimony/lib/std/system/iterators.nim
+                     (var@4,6 :`ii.84 .
+                      (i@9,7,/root/.local/nimony/lib/std/system/seqimpl.nim 64)`lf.14@4)
+                     (ite@8,7
+                      (lt `ii.84~2 `lf.15@2)
+                      (stmts
+                       (loop
+                        (stmts
+                         (stmts~6,1
+                          (scope
+                           (scope@A,v,test_orders.nim
+                            (var@k :`ii.86 .
+                             (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim string.0.sysvq0asl@S,B,test_orders.nim)
+                             (call \5B\5D.8.Io06vsh1`body.0.
+                              (haddr `ii.26)`ii.84@6))
+                            (var@b :`ii.87 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm@F,10,../src/narry/dispatch.nim
+                             (call argument.0.
+                              (deref@9 `ii.86)))
+                            (ite@X
+                             (dot `ii.87 fld.0 0)
+                             (stmts
+                              (var :`exitExc.13 .
+                               (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+                              (asgn exc.0.sysvq0asl
+                               (nil))
+                              (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.87)
+                              (call =destroy.1.Iqer3mv1.ans73xenm `ii.39)
+                              (call =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.32)
+                              (call =destroy.1.Iez2nr5.alg6wab0a `ii.31)
+                              (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.29)
+                              (call =destroy.1.Ivioh0a.alg6wab0a `ii.26)
+                              (call =destroy.1.Ivioh0a.alg6wab0a `x.15)
+                              (asgn exc.0.sysvq0asl `exitExc.13)
+                              (ret
+                               (dot `ii.87 fld.0 0))).)
+                            (var@b :`tmp.10 .
+                             (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm)
+                             (dot `ii.87 fld.1 0))
+                            (call@b =wasmoved_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+                             (haddr
+                              (dot `ii.87 fld.1 0)))
+                            (call@X add.0.I4rzua9.ask8eew22
+                             (haddr~7 `ii.39)`tmp.10@4)
+                            (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.87))
+                           (asgn@,1 `ii.84@4
+                            (add
+                             (i 64)`ii.84@4 1))))
+                         (continue
+                          (lt `ii.84~2 `lf.15@2))))).@2)
+                     (lab@8,7 :`ii.85)))
+                   (lab@4,1 :`ii.44)
+                   (var@B,2 :`ii.45 . openArray.0.Ilo3aqy1.ans73xenm@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim
+                    (call toOpenArray.1.Ih0z3b6.ans73xenm
+                     (haddr `ii.39)))
+                   (var@J,2 :`ii.46 .
+                    (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim
+                     (i@H,L,test_orders.nim 64))
+                    (call \5B\5D.8.Ii9b88k.ans73xenm
+                     (haddr `ii.31)0@5))
+                   (var@4,2 :`canRaise.1 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm
+                    (call concat.0.funtz6gny `ii.45@7
+                     (deref@F `ii.46)))
+                   (ite@4,2
+                    (dot `canRaise.1 fld.0 0)
+                    (stmts
+                     (var :`exitExc.14 .
+                      (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+                     (asgn exc.0.sysvq0asl
+                      (nil))
+                     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `canRaise.1)
+                     (call =destroy.1.Iqer3mv1.ans73xenm `ii.39)
+                     (call =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.32)
+                     (call =destroy.1.Iez2nr5.alg6wab0a `ii.31)
+                     (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.29)
+                     (call =destroy.1.Ivioh0a.alg6wab0a `ii.26)
+                     (call =destroy.1.Ivioh0a.alg6wab0a `x.15)
+                     (asgn exc.0.sysvq0asl `exitExc.14)
+                     (ret
+                      (dot `canRaise.1 fld.0 0))).)
+                   (call@2,2 =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.32)
+                   (asgn@2,2 `ii.32
+                    (dot@2 `canRaise.1 fld.1 0))
+                   (call@4,2 =wasmoved_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+                    (haddr
+                     (dot `canRaise.1 fld.1 0)))
+                   (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `canRaise.1)
+                   (call =destroy.1.Iqer3mv1.ans73xenm `ii.39)))
+                 (stmts
+                  (scope
+                   (var@5,5 :`ii.47 .
+                    (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim string.0.sysvq0asl@S,B,test_orders.nim)
+                    (call \5B\5D.8.Io06vsh1`body.0.
+                     (haddr `ii.26)0@6))
+                   (var@5,5 :`ii.48 .
+                    (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+                    (call \5B\5D.10.sysvq0asl
+                     (deref `ii.47)0@9))
+                   (ite
+                    (eq@H,5 `ii.48~C 'r'@3)
+                    (stmts@P,5
+                     (scope
+                      (var@C :`ii.49 .
+                       (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim
+                        (i@H,L,test_orders.nim 64))
+                       (call \5B\5D.8.Ii9b88k.ans73xenm
+                        (haddr `ii.31)0@5))
+                      (var@L :`ii.50 .
+                       (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim
+                        (i@H,L,test_orders.nim 64))
+                       (call \5B\5D.8.Ii9b88k.ans73xenm
+                        (haddr `ii.31)1@5))
+                      (var@4 :`canRaise.2 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm
+                       (call roll.0.funtz6gny
+                        (dot@5 `ii.29 fld.1 0)
+                        (deref@8 `ii.49)
+                        (deref@H `ii.50)))
+                      (ite@4
+                       (dot `canRaise.2 fld.0 0)
+                       (stmts
+                        (var :`exitExc.15 .
+                         (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+                        (asgn exc.0.sysvq0asl
+                         (nil))
+                        (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `canRaise.2)
+                        (call =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.32)
+                        (call =destroy.1.Iez2nr5.alg6wab0a `ii.31)
+                        (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.29)
+                        (call =destroy.1.Ivioh0a.alg6wab0a `ii.26)
+                        (call =destroy.1.Ivioh0a.alg6wab0a `x.15)
+                        (asgn exc.0.sysvq0asl `exitExc.15)
+                        (ret
+                         (dot `canRaise.2 fld.0 0))).)
+                      (call@2 =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.32)
+                      (asgn@2 `ii.32
+                       (dot@2 `canRaise.2 fld.1 0))
+                      (call@4 =wasmoved_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+                       (haddr
+                        (dot `canRaise.2 fld.1 0)))
+                      (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `canRaise.2)))
+                    (stmts
+                     (scope
+                      (var@5,6 :`ii.51 .
+                       (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim string.0.sysvq0asl@S,B,test_orders.nim)
+                       (call \5B\5D.8.Io06vsh1`body.0.
+                        (haddr `ii.26)0@6))
+                      (var@5,6 :`ii.52 .
+                       (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+                       (call \5B\5D.10.sysvq0asl
+                        (deref `ii.51)0@9))
+                      (ite
+                       (eq@H,6 `ii.52~C 'w'@3)
+                       (stmts@P,6
+                        (scope
+                         (var@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim :`ii.53 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm@F,10,../src/narry/dispatch.nim
+                          (call <.3.opeox9hqg 0.5@h,y,test_orders.nim
+                           (dot@d,y,test_orders.nim `ii.29 fld.1 0)))
+                         (ite@S
+                          (dot `ii.53 fld.0 0)
+                          (stmts
+                           (var :`exitExc.16 .
+                            (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+                           (asgn exc.0.sysvq0asl
+                            (nil))
+                           (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.53)
+                           (call =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.32)
+                           (call =destroy.1.Iez2nr5.alg6wab0a `ii.31)
+                           (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.29)
+                           (call =destroy.1.Ivioh0a.alg6wab0a `ii.26)
+                           (call =destroy.1.Ivioh0a.alg6wab0a `x.15)
+                           (asgn exc.0.sysvq0asl `exitExc.16)
+                           (ret
+                            (dot `ii.53 fld.0 0))).)
+                         (var@S :`ii.54 .
+                          (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim string.0.sysvq0asl@S,B,test_orders.nim)
+                          (call \5B\5D.8.Io06vsh1`body.0.
+                           (haddr `ii.26)2@6))
+                         (var@J :`ii.55 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm@F,10,../src/narry/dispatch.nim
+                          (call argument.0.
+                           (deref@9 `ii.54)))
+                         (ite@m
+                          (dot `ii.55 fld.0 0)
+                          (stmts
+                           (var :`exitExc.17 .
+                            (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+                           (asgn exc.0.sysvq0asl
+                            (nil))
+                           (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.55)
+                           (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.53)
+                           (call =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.32)
+                           (call =destroy.1.Iez2nr5.alg6wab0a `ii.31)
+                           (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.29)
+                           (call =destroy.1.Ivioh0a.alg6wab0a `ii.26)
+                           (call =destroy.1.Ivioh0a.alg6wab0a `x.15)
+                           (asgn exc.0.sysvq0asl `exitExc.17)
+                           (ret
+                            (dot `ii.55 fld.0 0))).)
+                         (var@m :`ii.56 .
+                          (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim string.0.sysvq0asl@S,B,test_orders.nim)
+                          (call \5B\5D.8.Io06vsh1`body.0.
+                           (haddr `ii.26)3@6))
+                         (var@d :`ii.57 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm@F,10,../src/narry/dispatch.nim
+                          (call argument.0.
+                           (deref@9 `ii.56)))
+                         (ite@2
+                          (dot `ii.57 fld.0 0)
+                          (stmts
+                           (var :`exitExc.18 .
+                            (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+                           (asgn exc.0.sysvq0asl
+                            (nil))
+                           (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.57)
+                           (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.55)
+                           (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.53)
+                           (call =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.32)
+                           (call =destroy.1.Iez2nr5.alg6wab0a `ii.31)
+                           (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.29)
+                           (call =destroy.1.Ivioh0a.alg6wab0a `ii.26)
+                           (call =destroy.1.Ivioh0a.alg6wab0a `x.15)
+                           (asgn exc.0.sysvq0asl `exitExc.18)
+                           (ret
+                            (dot `ii.57 fld.0 0))).)
+                         (var@4 :`canRaise.3 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm
+                          (call where.0.funtz6gny
+                           (dot@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim `ii.53 fld.1 0)
+                           (dot@F `ii.55 fld.1 0)
+                           (dot@Z `ii.57 fld.1 0)))
+                         (ite@4
+                          (dot `canRaise.3 fld.0 0)
+                          (stmts
+                           (var :`exitExc.19 .
+                            (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+                           (asgn exc.0.sysvq0asl
+                            (nil))
+                           (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `canRaise.3)
+                           (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.57)
+                           (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.55)
+                           (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.53)
+                           (call =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.32)
+                           (call =destroy.1.Iez2nr5.alg6wab0a `ii.31)
+                           (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.29)
+                           (call =destroy.1.Ivioh0a.alg6wab0a `ii.26)
+                           (call =destroy.1.Ivioh0a.alg6wab0a `x.15)
+                           (asgn exc.0.sysvq0asl `exitExc.19)
+                           (ret
+                            (dot `canRaise.3 fld.0 0))).)
+                         (call@2 =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.32)
+                         (asgn@2 `ii.32
+                          (dot@2 `canRaise.3 fld.1 0))
+                         (call@4 =wasmoved_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+                          (haddr
+                           (dot `canRaise.3 fld.1 0)))
+                         (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `canRaise.3)
+                         (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.57)
+                         (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.55)
+                         (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.53)))
+                       (stmts
+                        (scope
+                         (var@5,7 :`ii.58 .
+                          (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim string.0.sysvq0asl@S,B,test_orders.nim)
+                          (call \5B\5D.8.Io06vsh1`body.0.
+                           (haddr `ii.26)0@6))
+                         (var@5,7 :`ii.59 .
+                          (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+                          (call \5B\5D.10.sysvq0asl
+                           (deref `ii.58)0@9))
+                         (ite
+                          (eq@H,7 `ii.59~C 'v'@3)
+                          (stmts@P,7
+                           (scope
+                            (var@G :`ii.60 . openArray.0.Ij9i6zj.alg6wab0a@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim
+                             (call toOpenArray.1.I0f1kd4.ans73xenm
+                              (haddr `ii.31)))
+                            (var@4 :`canRaise.4 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm
+                             (call variance.2.funtz6gny
+                              (dot@9 `ii.29 fld.1 0)`ii.60@C 0.0@15,am,../src/narry/functions.nim
+                              (true@T)))
+                            (ite@4
+                             (dot `canRaise.4 fld.0 0)
+                             (stmts
+                              (var :`exitExc.20 .
+                               (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+                              (asgn exc.0.sysvq0asl
+                               (nil))
+                              (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `canRaise.4)
+                              (call =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.32)
+                              (call =destroy.1.Iez2nr5.alg6wab0a `ii.31)
+                              (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.29)
+                              (call =destroy.1.Ivioh0a.alg6wab0a `ii.26)
+                              (call =destroy.1.Ivioh0a.alg6wab0a `x.15)
+                              (asgn exc.0.sysvq0asl `exitExc.20)
+                              (ret
+                               (dot `canRaise.4 fld.0 0))).)
+                            (call@2 =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.32)
+                            (asgn@2 `ii.32
+                             (dot@2 `canRaise.4 fld.1 0))
+                            (call@4 =wasmoved_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+                             (haddr
+                              (dot `canRaise.4 fld.1 0)))
+                            (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `canRaise.4)))
+                          (stmts
+                           (scope
+                            (var@5,8 :`ii.61 .
+                             (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim string.0.sysvq0asl@S,B,test_orders.nim)
+                             (call \5B\5D.8.Io06vsh1`body.0.
+                              (haddr `ii.26)0@6))
+                            (var@5,8 :`ii.62 .
+                             (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+                             (call \5B\5D.10.sysvq0asl
+                              (deref `ii.61)1@9))
+                            (ite
+                             (eq@H,8 `ii.62~C 'u'@3)
+                             (stmts@P,8
+                              (scope
+                               (var@B :`ii.63 . openArray.0.Ij9i6zj.alg6wab0a@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim
+                                (call toOpenArray.1.I0f1kd4.ans73xenm
+                                 (haddr `ii.31)))
+                               (var@4 :`canRaise.5 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm
+                                (call sum.2.funtz6gny
+                                 (dot@4 `ii.29 fld.1 0)`ii.63@7
+                                 (true@O)))
+                               (ite@4
+                                (dot `canRaise.5 fld.0 0)
+                                (stmts
+                                 (var :`exitExc.21 .
+                                  (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+                                 (asgn exc.0.sysvq0asl
+                                  (nil))
+                                 (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `canRaise.5)
+                                 (call =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.32)
+                                 (call =destroy.1.Iez2nr5.alg6wab0a `ii.31)
+                                 (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.29)
+                                 (call =destroy.1.Ivioh0a.alg6wab0a `ii.26)
+                                 (call =destroy.1.Ivioh0a.alg6wab0a `x.15)
+                                 (asgn exc.0.sysvq0asl `exitExc.21)
+                                 (ret
+                                  (dot `canRaise.5 fld.0 0))).)
+                               (call@2 =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.32)
+                               (asgn@2 `ii.32
+                                (dot@2 `canRaise.5 fld.1 0))
+                               (call@4 =wasmoved_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+                                (haddr
+                                 (dot `canRaise.5 fld.1 0)))
+                               (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `canRaise.5)))
+                             (stmts
+                              (scope
+                               (stmts@6,9
+                                (var@4 :`canRaise.6 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm
+                                 (call sqrt.0.funtz6gny
+                                  (dot@5 `ii.29 fld.1 0)))
+                                (ite@4
+                                 (dot `canRaise.6 fld.0 0)
+                                 (stmts
+                                  (var :`exitExc.22 .
+                                   (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+                                  (asgn exc.0.sysvq0asl
+                                   (nil))
+                                  (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `canRaise.6)
+                                  (call =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.32)
+                                  (call =destroy.1.Iez2nr5.alg6wab0a `ii.31)
+                                  (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.29)
+                                  (call =destroy.1.Ivioh0a.alg6wab0a `ii.26)
+                                  (call =destroy.1.Ivioh0a.alg6wab0a `x.15)
+                                  (asgn exc.0.sysvq0asl `exitExc.22)
+                                  (ret
+                                   (dot `canRaise.6 fld.0 0))).)
+                                (call@2 =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.32)
+                                (asgn@2 `ii.32
+                                 (dot@2 `canRaise.6 fld.1 0))
+                                (call@4 =wasmoved_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+                                 (haddr
+                                  (dot `canRaise.6 fld.1 0))))
+                               (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `canRaise.6)))))))))))))))))))
+             (var@V,G :`ii.64 .
+              (i@D,3l,/root/.local/nimony/lib/std/system/seqimpl.nim 64)
+              (call len.3.Ixq6taz.alg6wab0a `ii.26~6))
+             (var@J,G :`ii.65 .
+              (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim string.0.sysvq0asl@S,B,test_orders.nim)
+              (call \5B\5D.8.Io06vsh1`body.0.
+               (haddr `ii.26)
+               (sub@G
+                (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`ii.64~4 2@2)))
+             (var@2,G :`ii.66 . seq.0.Iotb7mc.alg6wab0a@8,~h
+              (call@9 numbers.0.
+               (deref@8 `ii.65)))
+             (var@K,H :`ii.67 .
+              (i@D,3l,/root/.local/nimony/lib/std/system/seqimpl.nim 64)
+              (call len.3.I12oavy1.alg6wab0a `ii.66~7))
+             (scope@2,H
+              (var@v,1,/root/.local/nimony/lib/std/system/iterators.nim :`lf.17 .
+               (i 64)0@D,13,test_orders.nim)
+              (stmts@2,3,/root/.local/nimony/lib/std/system/iterators.nim
+               (var@4,6 :`ii.88 .
+                (i@9,7,/root/.local/nimony/lib/std/system/seqimpl.nim 64)`lf.17@4)
+               (ite@8,7
+                (lt `ii.88~2 `ii.67@Q,13,test_orders.nim)
+                (stmts
+                 (loop
+                  (stmts
+                   (stmts~6,1
+                    (scope
+                     (scope@8,13,test_orders.nim
+                      (stmts@2,R,/root/.local/nimony/lib/std/assertions.nim
+                       (stmts@2,6
+                        (scope@3
+                         (var@D,14,test_orders.nim :`ii.90 . seq.0.Iotb7mc.alg6wab0a@F,1i,../src/narry/backend.nim
+                          (call shape.0.bachjlq201 `ii.32@6))
+                         (var@I,14,test_orders.nim :`ii.91 .
+                          (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim
+                           (i@H,L,test_orders.nim 64))
+                          (call \5B\5D.8.Ii9b88k.ans73xenm
+                           (haddr~5 `ii.90)`ii.88@4))
+                         (ite@P,14,test_orders.nim
+                          (eq
+                           (deref~7 `ii.91)1@3)
+                          (stmts
+                           (scope
+                            (var :`exitExc.23 .
+                             (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+                            (asgn exc.0.sysvq0asl
+                             (nil))
+                            (call =destroy.1.Iez2nr5.alg6wab0a `ii.90)
+                            (asgn exc.0.sysvq0asl `exitExc.23)
+                            (jmp `ii.95))).)
+                         (scope@l,14,test_orders.nim
+                          (var~E :`ii.92 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49otb7mc.bachjlq201@F,6H,../src/narry/backend.nim
+                           (call strides.0.bachjlq201 `ii.32@8))
+                          (ite~7
+                           (dot `ii.92 fld.0 0)
+                           (stmts
+                            (var :`exitExc.24 .
+                             (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+                            (asgn exc.0.sysvq0asl
+                             (nil))
+                            (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49otb7mc.0. `ii.92)
+                            (call =destroy.1.Iez2nr5.alg6wab0a `ii.90)
+                            (call =destroy.1.Iez2nr5.alg6wab0a `ii.66)
+                            (call =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.32)
+                            (call =destroy.1.Iez2nr5.alg6wab0a `ii.31)
+                            (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.29)
+                            (call =destroy.1.Ivioh0a.alg6wab0a `ii.26)
+                            (call =destroy.1.Ivioh0a.alg6wab0a `x.15)
+                            (asgn exc.0.sysvq0asl `exitExc.24)
+                            (ret
+                             (dot `ii.92 fld.0 0))).)
+                          (var~7 :`ii.93 .
+                           (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim
+                            (i@H,L,test_orders.nim 64))
+                           (call \5B\5D.8.Ii9b88k.ans73xenm
+                            (haddr~7
+                             (dot `ii.92 fld.1 0))`ii.88@4))
+                          (var@3 :`ii.94 .
+                           (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim
+                            (i@H,L,test_orders.nim 64))
+                           (call \5B\5D.8.Ii9b88k`body.0.
+                            (haddr `ii.66)`ii.88@7))
+                          (ite
+                           (eq
+                            (deref~7 `ii.93)
+                            (deref@3 `ii.94))
+                           (stmts
+                            (scope
+                             (var :`exitExc.25 .
+                              (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+                             (asgn exc.0.sysvq0asl
+                              (nil))
+                             (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49otb7mc.0. `ii.92)
+                             (call =destroy.1.Iez2nr5.alg6wab0a `ii.90)
+                             (asgn exc.0.sysvq0asl `exitExc.25)
+                             (jmp `ii.95))).)
+                          (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49otb7mc.0. `ii.92))
+                         (call~1,1 failedAssertImpl.0.assy765wm
+                          (deref@z,14,test_orders.nim `ii.24))
+                         (call =destroy.1.Iez2nr5.alg6wab0a `ii.90))
+                        (lab :`ii.95))))
+                     (asgn@,1 `ii.88@4
+                      (add
+                       (i 64)`ii.88@4 1))))
+                   (continue
+                    (lt `ii.88~2 `ii.67@Q,13,test_orders.nim))))).@Q,13,test_orders.nim)
+               (lab@8,7 :`ii.89)))
+             (lab@2,H :`ii.75)
+             (stmts@2,R,/root/.local/nimony/lib/std/assertions.nim
+              (stmts@2,6
+               (var@a,15,test_orders.nim :`ii.76 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm@F,10,../src/narry/dispatch.nim
+                (call sum.0.funtz6gny `ii.32@4
+                 (false@b,XH,../src/narry/functions.nim)))
+               (ite@S,15,test_orders.nim
+                (dot `ii.76 fld.0 0)
+                (stmts
+                 (var :`exitExc.26 .
+                  (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+                 (asgn exc.0.sysvq0asl
+                  (nil))
+                 (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.76)
+                 (call =destroy.1.Iez2nr5.alg6wab0a `ii.66)
+                 (call =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.32)
+                 (call =destroy.1.Iez2nr5.alg6wab0a `ii.31)
+                 (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.29)
+                 (call =destroy.1.Ivioh0a.alg6wab0a `ii.26)
+                 (call =destroy.1.Ivioh0a.alg6wab0a `x.15)
+                 (asgn exc.0.sysvq0asl `exitExc.26)
+                 (ret
+                  (dot `ii.76 fld.0 0))).)
+               (var@S,15,test_orders.nim :`ii.77 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAfS64.ans73xenm@C,SF,../src/narry/functions.nim
+                (call toFloat.0.funtz6gny
+                 (dot@8 `ii.76 fld.1 0)))
+               (ite@H,15,test_orders.nim
+                (dot `ii.77 fld.0 0)
+                (stmts
+                 (var :`exitExc.27 .
+                  (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+                 (asgn exc.0.sysvq0asl
+                  (nil))
+                 (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.76)
+                 (call =destroy.1.Iez2nr5.alg6wab0a `ii.66)
+                 (call =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.32)
+                 (call =destroy.1.Iez2nr5.alg6wab0a `ii.31)
+                 (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.29)
+                 (call =destroy.1.Ivioh0a.alg6wab0a `ii.26)
+                 (call =destroy.1.Ivioh0a.alg6wab0a `x.15)
+                 (asgn exc.0.sysvq0asl `exitExc.27)
+                 (ret
+                  (dot `ii.77 fld.0 0))).)
+               (var@H,15,test_orders.nim :`ii.78 . string.0.sysvq0asl@Q,3v,../tools/referee.nim
+                (call hexOfFloat.0.ref3e1grm1
+                 (dot@B `ii.77 fld.1 0)
+                 (false@S)))
+               (var@F,15,test_orders.nim :`ii.79 . string.0.sysvq0asl@G,Gk,/root/.local/nimony/lib/std/system/stringimpl.nim
+                (call &.3.sysvq0asl
+                 (oconstr~4 string.0.sysvq0asl
+                  (kv bytes.0 8193u)
+                  (kv more.0
+                   (nil)))`ii.78@2))
+               (var@15,15,test_orders.nim :`ii.80 .
+                (i@D,3l,/root/.local/nimony/lib/std/system/seqimpl.nim 64)
+                (call len.3.Ixq6taz.alg6wab0a `ii.26~6))
+               (var@t,15,test_orders.nim :`ii.81 .
+                (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim string.0.sysvq0asl@S,B,test_orders.nim)
+                (call \5B\5D.8.Io06vsh1`body.0.
+                 (haddr `ii.26)
+                 (sub@G
+                  (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`ii.80~4 1@2)))
+               (var@q,15,test_orders.nim :`ii.82 .
+                (bool@G,F8,/root/.local/nimony/lib/std/system/stringimpl.nim)
+                (call ==.21.sysvq0asl `ii.79~b
+                 (deref@3 `ii.81)))
+               (ite
+                (not@3 `ii.82@q,15,test_orders.nim)
+                (stmts@2,1
+                 (scope
+                  (call failedAssertImpl.0.assy765wm
+                   (deref@1F,15,test_orders.nim `ii.24)))).@1F,15,test_orders.nim)))
+             (asgn@6,K checked.0
+              (add@A
+               (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)checked.0~8 1@2))
+             (call =destroy.2.sysvq0asl `ii.79)
+             (call =destroy.2.sysvq0asl `ii.78)
+             (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.76)
+             (call =destroy.1.Iez2nr5.alg6wab0a `ii.66)
+             (call =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.32)
+             (call =destroy.1.Iez2nr5.alg6wab0a `ii.31)
+             (call =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. `ii.29)
+             (call =destroy.1.Ivioh0a.alg6wab0a `ii.26))
+            (lab :`ii.83))
+           (asgn@,1 `ii.22@4
+            (add
+             (i@Q,53,/root/.local/nimony/lib/std/system/alloc.nim 64)`ii.22@4 1))))
+         (asgn@A `ii.23
+          (call len.6.Igv2wyu1.con0ljxz8 `x.16@L,m,test_orders.nim))
+         (continue
+          (lt@8 `ii.22~2 `ii.23@2))))).@A)
+     (lab@,1 :`ii.25)))
+   (lab@4,1 :´lx.1)
+   (stmts@2,R,/root/.local/nimony/lib/std/assertions.nim
+    (stmts@2,6
+     (ite
+      (not@3
+       (eq@H,17,test_orders.nim checked.0~8 700@3))
+      (stmts@2,1
+       (scope
+        (call failedAssertImpl.0.assy765wm
+         (oconstr@T,~8 string.0.sysvq0asl
+          (kv bytes.0 0u)
+          (kv more.0
+           (nil)))))).@V,~7)))
+   (var :`exitExc.28 .
+    (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)exc.0.sysvq0asl)
+   (asgn exc.0.sysvq0asl
+    (nil))
+   (call =destroy.1.Ivioh0a.alg6wab0a `x.15)
+   (asgn exc.0.sysvq0asl `exitExc.28)
+   (ret 0@4,5,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+ (proc@H,4b,/root/.local/nimony/lib/std/system/seqimpl.nim :newSeqUninit.0.Im3cqd9`body.0.
+  (params@4,~2n
+   (param@1 :size`b.2 .
+    (i@6 64)))seq.0.Ixdx2fh1.alg6wab0a~1,~2n
+  (pragmas@O,~2n
+   (inline)
+   (smry~O,2n callsUnknown
+    (param 0 0 reads)))
+  (stmts~F,~2l
+   (var :result.9 . seq.0.Ixdx2fh1.alg6wab0a@E,~2 .@F,~2)
+   (ite@,1
+    (eq@8 size`b.2~5 0@3)
+    (stmts@2,1
+     (asgn@7 result.9
+      (oconstr@8 seq.0.Ixdx2fh1.alg6wab0a@R,B,test_orders.nim
+       (kv@4 len.0~3 size`b.2@2)
+       (kv@G data.0~4
+        (nil~P,~1k
+         (aptr string.0.sysvq0asl@S,B,test_orders.nim))))))
+    (stmts
+     (stmts@2,3
+      (var@4 :memSize.0 .
+       (i@1,~1n 64).@1,~1n)
+      (scope@4
+       (scope~6,~s
+        (stmts@2,1
+         (stmts@E
+          (var :`constRefTemp`h.3 .
+           (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64).@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim)
+          (keepovf
+           (mul
+            (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)size`b.2@I,r
+            (sizeof@8 string.0.sysvq0asl@S,B,test_orders.nim))`constRefTemp`h.3))
+         (asgn@7 memSize.0 `constRefTemp`h.3@7)
+         (ite@F,1
+          (ovf)
+          (stmts
+           (jmp ´ct`h.5)).)
+         (lab@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim :´cz`h.4)
+         (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+          (not
+           (lt
+            (suf@Z,35,/root/.local/nimony/lib/std/system.nim 4611686018427387903 "i64")size`b.2@a,1u,/root/.local/nimony/lib/std/system/seqimpl.nim))
+          (stmts
+           (jmp ´ce`h.6)).)
+         (lab@,1 :´ct`h.5)
+         (scope@2,4
+          (asgn@7 memSize.0
+           (suf@6 9223372036854775807 "i64")))
+         (lab@,1 :´ce`h.6))
+        (lab :returnLabel`h.7)))
+      (var@z,1 :`x.64 .
+       (ptr@F,3N,/root/.local/nimony/lib/std/system/memory.nim
+        (void))
+       (call alloc.1.sysvq0asl memSize.0@6))
+      (asgn@7,1 result.9
+       (oconstr@8 seq.0.Ixdx2fh1.alg6wab0a@R,B,test_orders.nim
+        (kv@4 len.0~3 size`b.2@2)
+        (kv@G data.0~4
+         (cast@2
+          (aptr@5 string.0.sysvq0asl@S,B,test_orders.nim)`x.64@S))))
+      (ite@,2
+       (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+        (eq@7
+         (dot@D,1w,/root/.local/nimony/lib/std/system/seqimpl.nim result.9~6 data.0 0)
+         (nil@A,8,/root/.local/nimony/lib/std/system/seqimpl.nim
+          (aptr string.0.sysvq0asl@S,B,test_orders.nim))))
+       (stmts@2,1
+        (var :`x.65 . string.0.sysvq0asl
+         (oconstr@8 string.0.sysvq0asl
+          (kv bytes.0 8439857260806892798u)
+          (kv more.0
+           (addr strlit.0.I17883998204239970631.alg6wab0a)))))
+       (stmts
+        (stmts@2,3
+         (asgn@B
+          (dot~5 result.9~6 len.0 0)0@2)
+         (stmts@2,2
+          (call oomHandler.0.sysvq0asl memSize.0@B))))))))
+   (ret@H,B result.9)))
+ (proc@H,4b,/root/.local/nimony/lib/std/system/seqimpl.nim :newSeqUninit.0.I7whkjh1`body.0.
+  (params@4,~2n
+   (param@1 :size`b.4 .
+    (i@6 64)))seq.0.Iotb7mc.alg6wab0a~1,~2n
+  (pragmas@O,~2n
+   (inline)
+   (smry~O,2n callsUnknown
+    (param 0 0 reads)))
+  (stmts~F,~2l
+   (var :result.10 . seq.0.Iotb7mc.alg6wab0a@E,~2 .@F,~2)
+   (ite@,1
+    (eq@8 size`b.4~5 0@3)
+    (stmts@2,1
+     (asgn@7 result.10
+      (oconstr@8 seq.0.Iotb7mc.alg6wab0a@G,L,test_orders.nim
+       (kv@4 len.0~3 size`b.4@2)
+       (kv@G data.0~4
+        (nil~P,~1k
+         (aptr
+          (i@H,L,test_orders.nim 64)))))))
+    (stmts
+     (stmts@2,3
+      (var@4 :memSize.1 .
+       (i@1,~1n 64).@1,~1n)
+      (scope@4
+       (scope~6,~s
+        (stmts@2,1
+         (stmts@E
+          (var :`constRefTemp`h.52 .
+           (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64).@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim)
+          (keepovf
+           (mul
+            (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)size`b.4@I,r
+            (sizeof@8
+             (i@H,L,test_orders.nim 64)))`constRefTemp`h.52))
+         (asgn@7 memSize.1 `constRefTemp`h.52@7)
+         (ite@F,1
+          (ovf)
+          (stmts
+           (jmp ´ct`h.54)).)
+         (lab@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim :´cz`h.53)
+         (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+          (not
+           (lt
+            (suf@Z,35,/root/.local/nimony/lib/std/system.nim 4611686018427387903 "i64")size`b.4@a,1u,/root/.local/nimony/lib/std/system/seqimpl.nim))
+          (stmts
+           (jmp ´ce`h.55)).)
+         (lab@,1 :´ct`h.54)
+         (scope@2,4
+          (asgn@7 memSize.1
+           (suf@6 9223372036854775807 "i64")))
+         (lab@,1 :´ce`h.55))
+        (lab :returnLabel`h.56)))
+      (var@z,1 :`x.70 .
+       (ptr@F,3N,/root/.local/nimony/lib/std/system/memory.nim
+        (void))
+       (call alloc.1.sysvq0asl memSize.1@6))
+      (asgn@7,1 result.10
+       (oconstr@8 seq.0.Iotb7mc.alg6wab0a@G,L,test_orders.nim
+        (kv@4 len.0~3 size`b.4@2)
+        (kv@G data.0~4
+         (cast@2
+          (aptr@5
+           (i@H,L,test_orders.nim 64))`x.70@S))))
+      (ite@,2
+       (not@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+        (eq@7
+         (dot@D,1w,/root/.local/nimony/lib/std/system/seqimpl.nim result.10~6 data.0 0)
+         (nil@A,8,/root/.local/nimony/lib/std/system/seqimpl.nim
+          (aptr
+           (i@H,L,test_orders.nim 64)))))
+       (stmts@2,1
+        (var :`x.71 . string.0.sysvq0asl
+         (oconstr@8 string.0.sysvq0asl
+          (kv bytes.0 8439857260806892798u)
+          (kv more.0
+           (addr strlit.0.I17883998204239970631.alg6wab0a)))))
+       (stmts
+        (stmts@2,3
+         (asgn@B
+          (dot~5 result.10~6 len.0 0)0@2)
+         (stmts@2,2
+          (call oomHandler.0.sysvq0asl memSize.1@B))))))))
+   (ret@H,B result.10)))
+ (proc@N,c :\5B\5D.8.Io06vsh1`body.0.
+  (params@D,3x,/root/.local/nimony/lib/std/system/seqimpl.nim
+   (param@1 :s`b.16
+    (pragmas
+     (constref))
+    (ptr@6 seq.0.Ixdx2fh1.alg6wab0a))
+   (param@C :i`b.2 .
+    (i@3 64)))
+  (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim string.0.sysvq0asl@S,B,test_orders.nim)
+  (pragmas@e,3x,/root/.local/nimony/lib/std/system/seqimpl.nim
+   (inline)
+   (smry@N,d,test_orders.nim
+    (param 0 0 reads escapes constref)
+    (param 1 1 reads)result 0))
+  (stmts@2,3y,/root/.local/nimony/lib/std/system/seqimpl.nim
+   (var :result.11 .
+    (ptr@J,~1 string.0.sysvq0asl@S,B,test_orders.nim).@N,~1)
+   (stmts@O
+    (asgn@7 result.11
+     (haddr@3
+      (pat
+       (dot
+        (deref~1 s`b.16)data.0 0)i`b.2@6))))
+   (ret@e result.11)))
+ (proc@z,h :\5B\5D.8.Ii9b88k`body.0.
+  (params@D,3x,/root/.local/nimony/lib/std/system/seqimpl.nim
+   (param@1 :s`b.20
+    (pragmas
+     (constref))
+    (ptr@6 seq.0.Iotb7mc.alg6wab0a))
+   (param@C :i`b.5 .
+    (i@3 64)))
+  (ptr@L,3x,/root/.local/nimony/lib/std/system/seqimpl.nim
+   (i@H,L,test_orders.nim 64))
+  (pragmas@e,3x,/root/.local/nimony/lib/std/system/seqimpl.nim
+   (inline)
+   (smry@z,i,test_orders.nim
+    (param 0 0 reads escapes constref)
+    (param 1 1 reads)result 0))
+  (stmts@2,3y,/root/.local/nimony/lib/std/system/seqimpl.nim
+   (var :result.21 .
+    (ptr@J,~1
+     (i@H,L,test_orders.nim 64)).@N,~1)
+   (stmts@O
+    (asgn@7 result.21
+     (haddr@3
+      (pat
+       (dot
+        (deref~1 s`b.20)data.0 0)i`b.5@6))))
+   (ret@e result.21)))
+ (proc@A,12,/root/.local/nimony/lib/std/system/openarrays.nim :\5B\5D.11.I07krrj1`body.0.
+  (params@3,~s
+   (param@1 :x`b.3 . openArray.0.Ij9i6zj.alg6wab0a@C)
+   (param@I :idx`b.2 .
+    (i@5 64)))
+  (ptr@J,~s
+   (i@H,L,test_orders.nim 64))
+  (pragmas@c,~s
+   (inline)
+   (smry~c,s
+    (param 0 0 reads escapes)
+    (param 1 1 reads)result 0))
+  (stmts~8,~r
+   (var :result.47 .
+    (ptr@R,~1
+     (i@H,L,test_orders.nim 64)).@V,~1)
+   (stmts@O
+    (asgn@7 result.47
+     (haddr@3
+      (pat
+       (dot x`b.3~1 a.0 0)idx`b.2@3))))
+   (ret@b result.47)))
+ (proc@A,12,/root/.local/nimony/lib/std/system/openarrays.nim :\5B\5D.11.Iggvztr`body.0.
+  (params@3,~s
+   (param@1 :x`b.4 . openArray.0.Ig73pnk.alg6wab0a@C)
+   (param@I :idx`b.3 .
+    (i@5 64)))
+  (ptr@J,~s string.0.sysvq0asl@S,B,test_orders.nim)
+  (pragmas@c,~s
+   (inline)
+   (smry~c,s
+    (param 0 0 reads escapes)
+    (param 1 1 reads)result 0))
+  (stmts~8,~r
+   (var :result.52 .
+    (ptr@R,~1 string.0.sysvq0asl@S,B,test_orders.nim).@V,~1)
+   (stmts@O
+    (asgn@7 result.52
+     (haddr@3
+      (pat
+       (dot x`b.4~1 a.0 0)idx`b.3@3))))
+   (ret@b result.52)))
+ (type@R,A :seq.0.Ixdx2fh1.alg6wab0a .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 string.0.sysvq0asl@S,B,test_orders.nim))))
+ (type@G,K :seq.0.Iotb7mc.alg6wab0a .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (i@H,L,test_orders.nim 64)))))
+ (type@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim :openArray.0.Ij9i6zj.alg6wab0a .
+  (object@5,~T .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (i@H,L,test_orders.nim 64)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim :openArray.0.Ig73pnk.alg6wab0a .
+  (object@5,~T .
+   (fld~N,1 :a.0 .
+    (aptr@3 string.0.sysvq0asl@S,B,test_orders.nim))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@Q,4F,/root/.local/nimony/lib/std/system/seqimpl.nim :seq.0.I2o7qlg1.ans73xenm .
+  (object~E,~49 .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm)))))
+ (type@M,Z,/root/.local/nimony/lib/std/system/openarrays.nim :openArray.0.Ilo3aqy1.ans73xenm .
+  (object@5,~T .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (proc@n,3P,/root/.local/nimony/lib/std/system/seqimpl.nim :=wasmoved_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+  (params
+   (param :dest.0 .
+    (ptr `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm@F,10,../src/narry/dispatch.nim))).@F,10,../src/narry/dispatch.nim
+  (pragmas
+   (smry
+    (param 0 0 reads writes escapes)))
+  (stmts
+   (scope
+    (var :dest`h.298 .
+     (ptr
+      (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm))
+     (haddr
+      (dot
+       (deref dest.0)fld.1 0)))
+    (scope
+     (asgn
+      (deref dest`h.298)
+      (nil))
+     (lab :returnLabel`h.299)))))
+ (proc@n,3P,/root/.local/nimony/lib/std/system/seqimpl.nim :=destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+  (params
+   (param :dest.0 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm@F,10,../src/narry/dispatch.nim)).@F,10,../src/narry/dispatch.nim
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts
+   (scope
+    (var :dest`h.300 .
+     (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm)
+     (dot dest.0 fld.1 0))
+    (scope
+     (ite dest`h.300
+      (stmts
+       (var :`x`h.301 .
+        (bool@J,H,/root/.local/nimony/lib/std/system/atomicarc.nim)
+        (call arcDec.0.sysvq0asl
+         (addr
+          (dot
+           (deref dest`h.300)r.00 0))))
+       (ite `x`h.301
+        (stmts
+         (call =destroy_SX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.dis5o5k5u1
+          (dot
+           (deref dest`h.300)d.00 0))
+         (call deallocFixed.0.sysvq0asl dest`h.300)).)).)
+     (lab :returnLabel`h.302)))))
+ (proc@n,3P,/root/.local/nimony/lib/std/system/seqimpl.nim :=wasmoved_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+  (params
+   (param :dest.0 .
+    (ptr
+     (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm)))).@F,10,../src/narry/dispatch.nim
+  (pragmas
+   (smry
+    (param 0 0 reads writes)))
+  (stmts
+   (asgn
+    (deref dest.0)
+    (nil))))
+ (proc@n,3P,/root/.local/nimony/lib/std/system/seqimpl.nim :=destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+  (params
+   (param :dest.0 .
+    (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm))).@F,10,../src/narry/dispatch.nim
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts
+   (ite dest.0
+    (stmts
+     (var :`x.0 .
+      (bool@J,H,/root/.local/nimony/lib/std/system/atomicarc.nim)
+      (call arcDec.0.sysvq0asl
+       (addr
+        (dot
+         (deref dest.0)r.00 0))))
+     (ite `x.0
+      (stmts
+       (call =destroy_SX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.dis5o5k5u1
+        (dot
+         (deref dest.0)d.00 0))
+       (call deallocFixed.0.sysvq0asl dest.0)).)).)))
+ (proc@n,3P,/root/.local/nimony/lib/std/system/seqimpl.nim :=dup_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0.
+  (params
+   (param :src.0 .
+    (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm)))
+  (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm)
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)result 0))
+  (stmts
+   (var :dest.0 .
+    (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm).)
+   (ite src.0
+    (stmts
+     (call arcInc.0.sysvq0asl
+      (addr
+       (dot
+        (deref src.0)r.00 0)))).)
+   (asgn dest.0 src.0)
+   (ret dest.0)))
+ (proc@n,3P,/root/.local/nimony/lib/std/system/seqimpl.nim :=destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49otb7mc.0.
+  (params
+   (param :dest.0 . `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49otb7mc.bachjlq201@F,6H,../src/narry/backend.nim)).@F,6H,../src/narry/backend.nim
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts
+   (call =destroy.1.Iez2nr5.alg6wab0a
+    (dot dest.0 fld.1 0))))
+ (proc@n,3P,/root/.local/nimony/lib/std/system/seqimpl.nim :=destroy_ArefSX45xceptionX2e0X2esysvq0asl.0.
+  (params
+   (param :dest.0 .
+    (ptr@,19,test_orders.nim `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm))).@,19,test_orders.nim
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts
+   (ite dest.0
+    (stmts
+     (var :`x.1 .
+      (bool@J,H,/root/.local/nimony/lib/std/system/atomicarc.nim)
+      (call arcDec.0.sysvq0asl
+       (addr
+        (dot
+         (deref dest.0)r.00 0))))
+     (ite `x.1
+      (stmts
+       (stmts
+        (var :`vtableTemp.0 .
+         (ptr Exception.0.sysvq0asl@,19,test_orders.nim)
+         (addr
+          (dot
+           (deref dest.0)d.00 0))))
+       (call
+        (cast `t.0.ISX45xceptionX2e0X2esysvq0aslSEAnimcallZAfalseZAR39.ask8eew22
+         (pat
+          (dot
+           (deref
+            (dot
+             (baseobj RootObj.0.sysvq0asl 1
+              (deref `vtableTemp.0))vt.00 0))mt.0 0)0))
+        (haddr
+         (deref `vtableTemp.0)))
+       (call deallocFixed.0.sysvq0asl dest.0)).)).)))
+ (proc@n,3P,/root/.local/nimony/lib/std/system/seqimpl.nim :=dup_ArefSX45xceptionX2e0X2esysvq0asl.0.
+  (params
+   (param :src.0 .
+    (ptr@O,CZ,/root/.local/nimony/lib/std/system.nim `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)))
+  (ptr@O,CZ,/root/.local/nimony/lib/std/system.nim `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)result 0))
+  (stmts
+   (var :dest.0 .
+    (ptr@O,CZ,/root/.local/nimony/lib/std/system.nim `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm).)
+   (ite src.0
+    (stmts
+     (call arcInc.0.sysvq0asl
+      (addr
+       (dot
+        (deref src.0)r.00 0)))).)
+   (asgn dest.0 src.0)
+   (ret dest.0)))
+ (type@F,10,../src/narry/dispatch.nim :`t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . Array.Obj.0.dis5o5k5u1)))
+ (type@F,10,../src/narry/dispatch.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld :fld.1 .
+    (ptr `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm))))
+ (type@f,g :`t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . Exception.0.sysvq0asl)))
+ (type@K,t :`t.0.IAarrayArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1ZS1.braz3ue8c .
+  (array
+   (ptr@F,10,../src/narry/dispatch.nim `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm)1@F,10,../src/narry/dispatch.nim))
+ (type@F,6H,../src/narry/backend.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49otb7mc.bachjlq201 .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld :fld.1 . seq.0.Iotb7mc.alg6wab0a)))
+ (type@C,SF,../src/narry/functions.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAfS64.ans73xenm .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld :fld.1 .
+    (f 64))))
+ (type@L,M,../src/narry/compat/failing.nim :`t.0.IArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.ask8eew22 .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . ArrayError.Obj.0.faignbvsy1@4)))
+ (type@P,M,../src/narry/compat/failing.nim :`t.0.ISX45xceptionX2e0X2esysvq0aslSEAnimcallZAfalseZAR39.ask8eew22 .
+  (proctype .
+   (params@V,Ar,/root/.local/nimony/lib/std/system.nim
+    (param :dest.0
+     (pragmas
+      (constref))
+     (ptr~I,1f Exception.0.sysvq0asl))).@V,Ar,/root/.local/nimony/lib/std/system.nim
+   (pragmas@V,Ar,/root/.local/nimony/lib/std/system.nim
+    (nimcall))))
+ (type@V,Ar,/root/.local/nimony/lib/std/system.nim :`t.0.ISX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1SEAnimcallZAfalseZAR51.ask8eew22 .
+  (proctype .
+   (params@J,M,../src/narry/compat/failing.nim
+    (param :dest.0
+     (pragmas
+      (constref))
+     (ptr ArrayError.Obj.0.faignbvsy1))).@J,M,../src/narry/compat/failing.nim
+   (pragmas@J,M,../src/narry/compat/failing.nim
+    (nimcall))))
+ (gvar :`iniGuard.0. .
+  (bool).)
+ (proc :`ini.0.
+  (params).
+  (pragmas
+   (noinline)
+   (smry writeGlobal readGlobal callsUnknown))
+  (stmts
+   (if
+    (elif `iniGuard.0.
+     (stmts
+      (ret .))))
+   (asgn `iniGuard.0.
+    (true))
+   (call `ini.0.sysvq0asl)
+   (call `ini.0.syn1lfpjv)
+   (call `ini.0.vfsc9jn7)
+   (call `ini.0.nifrvbbuv)
+   (call `ini.0.nim09iemr)
+   (var@,18 :`code.1 . ErrorCode.0.sysvq0asl .)
+   (scope@,18
+    (scope@2,1
+     (stmts
+      (var :`canRaise.2 . ErrorCode.0.sysvq0asl
+       (call main.0.))
+      (ite `canRaise.2
+       (stmts
+        (asgn `code.1 `canRaise.2)
+        (jmp `exlab.0)).))))
+   (jmp@,18 `exend.1)
+   (lab@,18 :`exlab.0)
+   (scope@,18
+    (scope
+     (var :`err.1 .
+      (ptr `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm)
+      (call =dup_ArefSX45xceptionX2e0X2esysvq0asl.0. exc.0.sysvq0asl))
+     (call =destroy_ArefSX45xceptionX2e0X2esysvq0asl.0. exc.0.sysvq0asl)
+     (asgn exc.0.sysvq0asl
+      (nil))
+     (stmts
+      (var :e.0 .
+       (ptr@L,M,../src/narry/compat/failing.nim `t.0.IArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.ask8eew22)
+       (conv
+        (ptr@L,M,../src/narry/compat/failing.nim `t.0.IArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.ask8eew22)`err.1))
+      (stmts@2,R,/root/.local/nimony/lib/std/assertions.nim
+       (stmts@2,6
+        (ite
+         (not@3
+          (false@9,1C,test_orders.nim))
+         (stmts@2,1
+          (scope
+           (call failedAssertImpl.0.assy765wm
+            (dot@H,1C,test_orders.nim
+             (dot
+              (deref e.0~1)d.00 0)msg.0 1)))).@H,1C,test_orders.nim))))
+     (call =destroy_ArefSX45xceptionX2e0X2esysvq0asl.0. `err.1)))
+   (lab@,18 :`exend.1))))(.index@,1,test_orders.nim
+ (x splitOn.0. 63)
+ (x numbers.0. 2753)
+ (x argument.0. 4588)
+ (x main.0. 16403)
+ (x newSeqUninit.0.Im3cqd9`body.0. 46027)
+ (x newSeqUninit.0.I7whkjh1`body.0. 2919)
+ (x \5B\5D.8.Io06vsh1`body.0. 2928)
+ (x \5B\5D.8.Ii9b88k`body.0. 780)
+ (x \5B\5D.11.I07krrj1`body.0. 762)
+ (x \5B\5D.11.Iggvztr`body.0. 554)
+ (h seq.0.Ixdx2fh1.alg6wab0a 569)
+ (h seq.0.Iotb7mc.alg6wab0a 214)
+ (h openArray.0.Ij9i6zj.alg6wab0a 206)
+ (h openArray.0.Ig73pnk.alg6wab0a 213)
+ (h seq.0.I2o7qlg1.ans73xenm 220)
+ (h openArray.0.Ilo3aqy1.ans73xenm 274)
+ (x =wasmoved_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. 278)
+ (x =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. 700)
+ (x =wasmoved_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. 1060)
+ (x =destroy_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. 382)
+ (x =dup_ArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.0. 747)
+ (x =destroy_AtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49otb7mc.0. 683)
+ (x =destroy_ArefSX45xceptionX2e0X2esysvq0asl.0. 443)
+ (x =dup_ArefSX45xceptionX2e0X2esysvq0asl.0. 1074)
+ (h `t.0.IArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm 702)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1.ans73xenm 177)
+ (h `t.0.IArefSX45xceptionX2e0X2esysvq0asl.ans73xenm 267)
+ (h `t.0.IAarrayArefSX41rrayX2eX4fbjX2e0X2edis5o5k5u1ZS1.braz3ue8c 144)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49otb7mc.bachjlq201 214)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAfS64.ans73xenm 210)
+ (h `t.0.IArefSX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1.ask8eew22 183)
+ (h `t.0.ISX45xceptionX2e0X2esysvq0aslSEAnimcallZAfalseZAR39.ask8eew22 196)
+ (h `t.0.ISX41rrayX45rrorX2eX4fbjX2e0X2efaignbvsy1SEAnimcallZAfalseZAR51.ask8eew22 391)
+ (h `iniGuard.0. 388)
+ (x `ini.0. 34))

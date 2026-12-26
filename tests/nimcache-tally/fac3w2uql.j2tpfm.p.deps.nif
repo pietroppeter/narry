@@ -1,0 +1,11 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-deps")
+(stmts
+ (import
+  (infix / std math))
+ (import
+  (infix / compat
+   (bracket rows failing handing)))
+ (include
+  (infix / compat canfail)))

@@ -1,0 +1,56 @@
+(.nif27)
+(.indexat 1692             )
+(stmts@,1,/root/.local/nimony/lib/std/private/ospaths2.nim
+ (type@f,w,/root/.local/nimony/lib/std/system/openarrays.nim :openArray.0.Ijk0jkw1.decf3yauh1 .
+  (object~E,~q .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (c@h,12,/root/.local/nimony/lib/std/system/formatint.nim 8)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@b,P,/root/.local/nimony/lib/std/system/openarrays.nim :openArray.0.Ij9i6zj.alg6wab0a .
+  (object~A,~J .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (i@S,R,/root/.local/nimony/lib/std/posix/linux/amd64/types.nim 64)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@Z,1F :`t.0.IAarrayAuS8ZS32.cmdqs323n1 .
+  (array
+   (u 8)32))
+ (type@G,2r :`t.0.IAtupleSstringX2e0X2esysvq0aslSR6. .
+  (object .
+   (fld@Y :fld.0 . string.0.sysvq0asl)
+   (fld@Y :fld.1 . string.0.sysvq0asl)))
+ (type@o,2r :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSstringX2e0X2eR26.fil5gtkhy .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld~E,1j :fld.1 . string.0.sysvq0asl)))
+ (type@Y,35 :`t.0.IAtupleAiS64ZAiS64. .
+  (object .
+   (fld :fld.0 .
+    (i 64))
+   (fld :fld.1 .
+    (i 64))))
+ (type@Y,35 :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAbool.dir38pj6l .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld~4,2w :fld.1 .
+    (bool))))
+ (type@G,9d :`t.0.IAtupleSstringX2e0X2esysvq0aslSR6SR6. .
+  (object .
+   (fld@c :fld.0 . string.0.sysvq0asl)
+   (fld@c :fld.1 . string.0.sysvq0asl)
+   (fld@c :fld.2 . string.0.sysvq0asl)))
+ (type@X,d,/root/.local/nimony/lib/std/system/defaults.nim :`t.0.IAarrayAiS64ZS3.dir38pj6l .
+  (array
+   (i@S,R,/root/.local/nimony/lib/std/posix/linux/amd64/types.nim 64)3@S,R,/root/.local/nimony/lib/std/posix/linux/amd64/types.nim)))(.index@,1,/root/.local/nimony/lib/std/private/ospaths2.nim
+ (h openArray.0.Ijk0jkw1.decf3yauh1 96)
+ (h openArray.0.Ij9i6zj.alg6wab0a 248)
+ (h `t.0.IAarrayAuS8ZS32.cmdqs323n1 253)
+ (h `t.0.IAtupleSstringX2e0X2esysvq0aslSR6. 69)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSstringX2e0X2eR26.fil5gtkhy 147)
+ (h `t.0.IAtupleAiS64ZAiS64. 181)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAbool.dir38pj6l 112)
+ (h `t.0.IAtupleSstringX2e0X2esysvq0aslSR6SR6. 161)
+ (h `t.0.IAarrayAiS64ZS3.dir38pj6l 189))

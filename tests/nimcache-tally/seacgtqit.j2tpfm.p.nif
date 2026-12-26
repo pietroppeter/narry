@@ -1,0 +1,702 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../examples/scipy/search.nim
+ (comment)
+ (import@,7
+  (infix@A / std~3 math@1))
+ (type@A,A Search~8 x . .
+  (object@2 .
+   (fld~7,2 t~1 x . float@3 .)
+   (fld~4,3 done~4 x . bool@3 .)
+   (fld~8,4 bracketed . . bool@J .)
+   (fld@3,4 second . . bool@8 .)
+   (fld~8,5 v0 . . float@C .)
+   (fld~4,5 slope0 . . float@8 .)
+   (fld~8,6 near . . float@O .)
+   (fld~2,6 nearV . . float@I .)
+   (fld@5,6 nearSlope . . float@B .)
+   (fld~8,7 far . . float@L .)
+   (fld~3,7 farV . . float@G .)
+   (fld@3,7 farSlope . . float@A .)
+   (fld~8,8 low . . float@B .)
+   (fld~3,8 high . . float@6 .)
+   (fld~8,9 width . . float@H .)
+   (fld~1,9 oldWidth . . float@A .)
+   (fld~8,A wall . . float@6 .)))
+ (const@2,N enough . . . 0.001@9)
+ (const@2,O flatter . . . 0.9@A)
+ (const@2,P narrow . . . 0.1@9)
+ (const@2,Q most . . . 10000000000.0@7)
+ (proc@,S startSearch@5 x . .
+  (params@H
+   (param@1 v . . float@D .)
+   (param@4 slope . . float@A .)
+   (param@B t . . float@3 .))Search@M . .
+  (stmts@2,1
+   (comment)
+   (oconstr@6,1 Search~6
+    (kv@2 t~1 t@2)
+    (kv@B done~4 false@2)
+    (kv@T bracketed~9 false@2)
+    (kv@i second~6 false@2)
+    (kv@t v0~2 v@2)
+    (kv@14 slope0~6 slope@2)
+    (kv@1H near~4 0.0@2)
+    (kv@1T nearV~5 v@2)
+    (kv@1h nearSlope~9 slope@2)
+    (kv@4,1 far~3 0.0@2)
+    (kv@F,1 farV~4 v@2)
+    (kv@S,1 farSlope~8 slope@2)
+    (kv@e,1 low~3 0.0@2)
+    (kv@p,1 high~4
+     (infix@6 * 5.0~4 t@2))
+    (kv@15,1 width~5 most@2)
+    (kv@1L,1 oldWidth~8
+     (infix@6 * 2.0~4 most@2))
+    (kv@5,2 wall~4
+     (infix@6 * 2.0~4 most@2)))))
+ (proc@,Y isNumber@5 x . .
+  (params@E
+   (param@1 x . . float@3 .))bool@C . .
+  (stmts@X
+   (infix@6 ==
+    (infix~4 \2D x~2 x@2)0.0@3)))
+ (proc@,b cubic@5 . . .
+  (params@A
+   (param@1 a . . float@U .)
+   (param@4 av . . float@R .)
+   (param@8 aslope . . float@N .)
+   (param@G b . . float@F .)
+   (param@J bv . . float@C .)
+   (param@N bslope . . float@8 .)
+   (param@c atLeast0 . . bool@A .))
+  (tup@t float@1 float@8). .
+  (stmts@2,1
+   (comment)
+   (let@4,1 theta . . .
+    (infix@h \2B
+     (infix~9 \2B
+      (infix~A /
+       (infix~C * 3.0~4
+        (par@2
+         (infix@4 \2D av~3 bv@2)))
+       (par@2
+        (infix@3 \2D b~2 a@2)))aslope@2)bslope@2))
+   (let@4,2 s . . .
+    (call@7 max~3
+     (call@4 abs~3 theta@1)
+     (call@G max~3
+      (call@4 abs~3 aslope@1)
+      (call@H abs~3 bslope@1))))
+   (let@4,3 r . . .
+    (infix@A / theta~6 s@2))
+   (var@4,4 under . . .
+    (infix@E \2D
+     (infix~4 * r~2 r@2)
+     (infix@F *
+      (par~D
+       (infix@8 / aslope~7 s@2))
+      (par@2
+       (infix@8 / bslope~7 s@2)))))
+   (if@,5
+    (elif@3 atLeast0
+     (stmts@A
+      (asgn@6 under~6
+       (call@5 max~3 0.0@1 under@6)))))
+   (tup@,6 theta@1
+    (infix@A * s~2
+     (call@6 sqrt~4 under@1)))))
+ (proc@,k step@5 . . .
+  (params@9
+   (param@1 near . .
+    (mut@m float@4).)
+   (param@7 nearV . .
+    (mut@g float@4).)
+   (param@E nearSlope . .
+    (mut@Z float@4).)
+   (param@P far . .
+    (mut@O float@4).)
+   (param@U farV . .
+    (mut@J float@4).)
+   (param@a farSlope . .
+    (mut@D float@4).)
+   (param@k t . .
+    (mut@3 float@4).)
+   (param@y v . . float@A .)
+   (param@11 slope . . float@7 .)
+   (param@1,1 bracketed . .
+    (mut@B bool@4).)
+   (param@M,1 low . . float@B .)
+   (param@R,1 high . . float@6 .)). . .
+  (stmts@2,2
+   (comment)
+   (let@4,1 turns . . .
+    (infix@j <
+     (infix~V * slope~6
+      (par@2
+       (infix@B / nearSlope~A
+        (call@5 abs~3 nearSlope@1))))0.0@2))
+   (var@4,2 next . . float@6 .)
+   (if@,3
+    (elif@3
+     (infix@2 > v~2 nearV@2)
+     (stmts~1,1
+      (unpackdecl@4
+       (call@M cubic~5 near@1 nearV@7 nearSlope@E t@P v@S slope@V false@c)
+       (unpacktup
+        (var theta@1 . . ..)
+        (var gamma@8 . . ..)))
+      (if@,1
+       (elif@3
+        (infix@2 < t~2 near@2)
+        (stmts@A
+         (asgn@6 gamma~6
+          (prefix@2 \2D gamma@1)))))
+      (let@4,2 r . . .
+       (infix@Y /
+        (par~U
+         (infix@L \2B
+          (par~K
+           (infix@7 \2D gamma~6 nearSlope@2))theta@2))
+        (par@2
+         (infix@V \2B
+          (par~U
+           (infix@L \2B
+            (par~K
+             (infix@7 \2D gamma~6 nearSlope@2))gamma@2))slope@2))))
+      (let@4,3 c . . .
+       (infix@9 \2B near~5
+        (infix@4 * r~2
+         (par@2
+          (infix@3 \2D t~2 near@2)))))
+      (let@4,4 q . . .
+       (infix@9 \2B near~5
+        (infix@11 *
+         (par~z
+          (infix@s /
+           (par~r
+            (infix@B / nearSlope~A
+             (par@2
+              (infix@Q \2B
+               (infix~D /
+                (par~C
+                 (infix@7 \2D nearV~6 v@2))
+                (par@2
+                 (infix@3 \2D t~2 near@2)))nearSlope@2))))2.0@2))
+         (par@2
+          (infix@3 \2D t~2 near@2)))))
+      (asgn@5,5 next~5
+       (if@2
+        (elif@3
+         (infix@E <
+          (call~B abs~3
+           (infix@3 \2D c~2 near@2))
+          (call@5 abs~3
+           (infix@3 \2D q~2 near@2)))
+         (stmts@V c))
+        (else@a
+         (stmts@6
+          (infix@2 \2B c~2
+           (infix@A /
+            (par~8
+             (infix@3 \2D q~2 c@2))2.0@2))))))
+      (asgn@A,6 bracketed~A true@2)))
+    (elif@5,8 turns
+     (stmts~3,1
+      (unpackdecl@4
+       (call@M cubic~5 near@1 nearV@7 nearSlope@E t@P v@S slope@V false@c)
+       (unpacktup
+        (var theta@1 . . ..)
+        (var gamma@8 . . ..)))
+      (if@,1
+       (elif@3
+        (infix@2 > t~2 near@2)
+        (stmts@A
+         (asgn@6 gamma~6
+          (prefix@2 \2D gamma@1)))))
+      (let@4,2 r . . .
+       (infix@U /
+        (par~Q
+         (infix@H \2B
+          (par~G
+           (infix@7 \2D gamma~6 slope@2))theta@2))
+        (par@2
+         (infix@R \2B
+          (par~Q
+           (infix@H \2B
+            (par~G
+             (infix@7 \2D gamma~6 slope@2))gamma@2))nearSlope@2))))
+      (let@4,3 c . . .
+       (infix@6 \2B t~2
+        (infix@4 * r~2
+         (par@2
+          (infix@6 \2D near~5 t@2)))))
+      (let@4,4 q . . .
+       (infix@6 \2B t~2
+        (infix@W *
+         (par~U
+          (infix@7 / slope~6
+           (par@2
+            (infix@7 \2D slope~6 nearSlope@2))))
+         (par@2
+          (infix@6 \2D near~5 t@2)))))
+      (asgn@5,5 next~5
+       (if@2
+        (elif@3
+         (infix@B >
+          (call~8 abs~3
+           (infix@3 \2D c~2 t@2))
+          (call@5 abs~3
+           (infix@3 \2D q~2 t@2)))
+         (stmts@P c))
+        (else@U
+         (stmts@6 q))))
+      (asgn@A,6 bracketed~A true@2)))
+    (elif@5,G
+     (infix@B <
+      (call~8 abs~3 slope@1)
+      (call@5 abs~3 nearSlope@1))
+     (stmts~3,1
+      (unpackdecl@4
+       (call@M cubic~5 near@1 nearV@7 nearSlope@E t@P v@S slope@V true@c)
+       (unpacktup
+        (var theta@1 . . ..)
+        (var gamma@8 . . ..)))
+      (if@,1
+       (elif@3
+        (infix@2 > t~2 near@2)
+        (stmts@A
+         (asgn@6 gamma~6
+          (prefix@2 \2D gamma@1)))))
+      (let@4,2 r . . .
+       (infix@U /
+        (par~Q
+         (infix@H \2B
+          (par~G
+           (infix@7 \2D gamma~6 slope@2))theta@2))
+        (par@2
+         (infix@V \2B
+          (par~U
+           (infix@7 \2B gamma~6
+            (par@2
+             (infix@B \2D nearSlope~A slope@2))))gamma@2))))
+      (let@4,3 c . . .
+       (if@4
+        (elif@3
+         (infix@8 and
+          (infix~6 < r~2 0.0@2)
+          (infix@A != gamma~6 0.0@3))
+         (stmts@Q
+          (infix@2 \2B t~2
+           (infix@4 * r~2
+            (par@2
+             (infix@6 \2D near~5 t@2))))))
+        (elif@r
+         (infix@2 > t~2 near@2)
+         (stmts@A high))
+        (else@16
+         (stmts@6 low))))
+      (let@4,4 q . . .
+       (infix@6 \2B t~2
+        (infix@W *
+         (par~U
+          (infix@7 / slope~6
+           (par@2
+            (infix@7 \2D slope~6 nearSlope@2))))
+         (par@2
+          (infix@6 \2D near~5 t@2)))))
+      (if@,5
+       (elif@3 bracketed
+        (stmts~1,1
+         (asgn@5 next~5
+          (if@2
+           (elif@3
+            (infix@B <
+             (call~8 abs~3
+              (infix@3 \2D c~2 t@2))
+             (call@5 abs~3
+              (infix@3 \2D q~2 t@2)))
+            (stmts@P c))
+           (else@U
+            (stmts@6 q))))
+         (let@4,1 limit . . .
+          (infix@A \2B t~2
+           (infix@7 * 0.66~5
+            (par@2
+             (infix@5 \2D far~4 t@2)))))
+         (asgn@5,2 next~5
+          (if@2
+           (elif@3
+            (infix@2 > t~2 near@2)
+            (stmts@A
+             (call@3 min~3 limit@1 next@8)))
+           (else@U
+            (stmts@6
+             (call@3 max~3 limit@1 next@8)))))))
+       (else@,4
+        (stmts@2,1
+         (asgn@5 next~5
+          (if@2
+           (elif@3
+            (infix@B >
+             (call~8 abs~3
+              (infix@3 \2D c~2 t@2))
+             (call@5 abs~3
+              (infix@3 \2D q~2 t@2)))
+            (stmts@P c))
+           (else@U
+            (stmts@6 q))))
+         (asgn@5,1 next~5
+          (call@5 max~3 low@1
+           (call@9 min~3 high@1 next@7))))))))
+    (elif@5,T bracketed
+     (stmts~3,1
+      (unpackdecl@4
+       (call@M cubic~5 t@1 v@4 slope@7 far@E farV@J farSlope@P false@Z)
+       (unpacktup
+        (var theta@1 . . ..)
+        (var gamma@8 . . ..)))
+      (if@,1
+       (elif@3
+        (infix@2 > t~2 far@2)
+        (stmts@9
+         (asgn@6 gamma~6
+          (prefix@2 \2D gamma@1)))))
+      (let@4,2 r . . .
+       (infix@U /
+        (par~Q
+         (infix@H \2B
+          (par~G
+           (infix@7 \2D gamma~6 slope@2))theta@2))
+        (par@2
+         (infix@R \2B
+          (par~Q
+           (infix@H \2B
+            (par~G
+             (infix@7 \2D gamma~6 slope@2))gamma@2))farSlope@2))))
+      (asgn@5,3 next~5
+       (infix@4 \2B t~2
+        (infix@4 * r~2
+         (par@2
+          (infix@5 \2D far~4 t@2)))))))
+    (else@,Y
+     (stmts@2,1
+      (asgn@5 next~5
+       (if@2
+        (elif@3
+         (infix@2 > t~2 near@2)
+         (stmts@A high))
+        (else@I
+         (stmts@6 low)))))))
+   (if@,d
+    (elif@3
+     (infix@2 > v~2 nearV@2)
+     (stmts~1,1
+      (asgn@4 far~4 t@2)
+      (asgn@E farV~5 v@2)
+      (asgn@S farSlope~9 slope@2)))
+    (else@,2
+     (stmts@2,1
+      (if
+       (elif@3 turns
+        (stmts~1,1
+         (asgn@4 far~4 near@2)
+         (asgn@H farV~5 nearV@2)
+         (asgn@Z farSlope~9 nearSlope@2))))
+      (asgn@5,2 near~5 t@2)
+      (asgn@G,2 nearV~6 v@2)
+      (asgn@V,2 nearSlope~A slope@2))))
+   (asgn@2,j t~2 next@2)))
+ (proc@,1X tell@5 x . .
+  (params@A
+   (param@1 s . .
+    (mut@3 Search@4).)
+   (param@G v . . float@A .)
+   (param@J slope . . float@7 .)). . .
+  (stmts@2,1
+   (comment)
+   (if@,2
+    (elif@3
+     (infix@G or
+      (prefix~G not
+       (call@C isNumber~8 v@1))
+      (prefix@3 not
+       (call@C isNumber~8 slope@1)))
+     (stmts~1,1
+      (asgn@7
+       (dot~6 s~1 wall@1)
+       (call@5 min~3
+        (dot@2 s~1 wall@1)
+        (dot@A s~1 t@1)))
+      (asgn@4,1
+       (dot~3 s~1 t@1)
+       (infix@9 \2B
+        (dot~6 s~1 near@1)
+        (infix@6 * 0.5~4
+         (par@2
+          (infix@5 \2D
+           (dot~3 s~1 t@1)
+           (dot@3 s~1 near@1))))))
+      (ret@,2 .))))
+   (let@4,6 told . . .
+    (dot@8 s~1 t@1))
+   (let@4,7 promised . . .
+    (infix@I * enough~7
+     (dot@3 s~1 slope0@1)))
+   (let@4,8 line . . .
+    (infix@C \2B
+     (dot~4 s~1 v0@1)
+     (infix@6 *
+      (dot~3 s~1 t@1)promised@2)))
+   (if@,9
+    (elif@3
+     (infix@R and
+      (infix~E and
+       (prefix~D not
+        (dot@5 s~1 second@1))
+       (infix@6 <= v~2 line@3))
+      (infix@A >= slope~6 0.0@3))
+     (stmts@j
+      (asgn@9
+       (dot~8 s~1 second@1)true@2))))
+   (if@,A
+    (elif@3
+     (infix@C and
+      (dot~B s~1 bracketed@1)
+      (par@4
+       (infix@V or
+        (infix~H or
+         (infix~9 <=
+          (dot~3 s~1 t@1)
+          (dot@4 s~1 low@1))
+         (infix@7 >=
+          (dot~3 s~1 t@1)
+          (dot@4 s~1 high@1)))
+        (infix@I <=
+         (infix~8 \2D
+          (dot~6 s~1 high@1)
+          (dot@3 s~1 low@1))
+         (infix@A * narrow~7
+          (dot@3 s~1 high@1))))))
+     (stmts@1O
+      (asgn@7
+       (dot~6 s~1 done@1)true@2))))
+   (if@,B
+    (elif@3
+     (infix@Q and
+      (infix~E and
+       (infix~8 ==
+        (dot~3 s~1 t@1)most@3)
+       (infix@6 <= v~2 line@3))
+      (infix@A <= slope~6 promised@3))
+     (stmts@n
+      (asgn@7
+       (dot~6 s~1 done@1)true@2))))
+   (if@,C
+    (elif@3
+     (infix@B and
+      (infix~7 ==
+       (dot~3 s~1 t@1)0.0@3)
+      (par@4
+       (infix@A or
+        (infix~7 > v~2 line@2)
+        (infix@9 >= slope~6 promised@3))))
+     (stmts@m
+      (asgn@7
+       (dot~6 s~1 done@1)true@2))))
+   (if@,D
+    (elif@3
+     (infix@A and
+      (infix~8 <= v~2 line@3)
+      (infix@F <=
+       (call~8 abs~3 slope@1)
+       (infix@B * flatter~8
+        (prefix@2 \2D
+         (dot@2 s~1 slope0@1)))))
+     (stmts@n
+      (asgn@7
+       (dot~6 s~1 done@1)true@2))))
+   (if@,E
+    (elif@3
+     (dot@1 s~1 done@1)
+     (stmts@8
+      (ret .))))
+   (if@,F
+    (elif@3
+     (infix@U and
+      (infix~H and
+       (prefix~D not
+        (dot@5 s~1 second@1))
+       (infix@6 <= v~2
+        (dot@4 s~1 nearV@1)))
+      (infix@6 > v~2 line@2))
+     (stmts~1,1
+      (var@4 nearV . . .
+       (infix@G \2D
+        (dot~7 s~1 nearV@1)
+        (infix@9 *
+         (dot~6 s~1 near@1)promised@2)))
+      (var@4,1 farV . . .
+       (infix@E \2D
+        (dot~6 s~1 farV@1)
+        (infix@8 *
+         (dot~5 s~1 far@1)promised@2)))
+      (var@4,2 nearSlope . . .
+       (infix@O \2D
+        (dot~B s~1 nearSlope@1)promised@2))
+      (var@4,3 farSlope . . .
+       (infix@M \2D
+        (dot~A s~1 farSlope@1)promised@2))
+      (call@4,4 step~4
+       (dot@2 s~1 near@1)nearV@9 nearSlope@G
+       (dot@S s~1 far@1)farV@Y farSlope@e
+       (dot@p s~1 t@1)
+       (infix@v \2D v~2
+        (infix@6 *
+         (dot~3 s~1 t@1)promised@2))
+       (infix@1J \2D slope~6 promised@2)
+       (dot@1W s~1 bracketed@1)
+       (dot@1j s~1 low@1)
+       (dot@1q s~1 high@1))
+      (asgn@8,5
+       (dot~7 s~1 nearV@1)
+       (infix@8 \2B nearV~6
+        (infix@9 *
+         (dot~6 s~1 near@1)promised@2)))
+      (asgn@7,6
+       (dot~6 s~1 farV@1)
+       (infix@7 \2B farV~5
+        (infix@8 *
+         (dot~5 s~1 far@1)promised@2)))
+      (asgn@C,7
+       (dot~B s~1 nearSlope@1)
+       (infix@C \2B nearSlope~A promised@2))
+      (asgn@B,8
+       (dot~A s~1 farSlope@1)
+       (infix@B \2B farSlope~9 promised@2))))
+    (else@,A
+     (stmts@2,1
+      (call@4 step~4
+       (dot@2 s~1 near@1)
+       (dot@A s~1 nearV@1)
+       (dot@J s~1 nearSlope@1)
+       (dot@W s~1 far@1)
+       (dot@d s~1 farV@1)
+       (dot@l s~1 farSlope@1)
+       (dot@x s~1 t@1)v@11 slope@14
+       (dot@1C s~1 bracketed@1)
+       (dot@1P s~1 low@1)
+       (dot@1W s~1 high@1)))))
+   (if@,R
+    (elif@3
+     (dot@1 s~1 bracketed@1)
+     (stmts~1,1
+      (if
+       (elif@3
+        (infix@K >=
+         (call~H abs~3
+          (infix@7 \2D
+           (dot~5 s~1 far@1)
+           (dot@3 s~1 near@1)))
+         (infix@8 * 0.66~5
+          (dot@3 s~1 oldWidth@1)))
+        (stmts@g
+         (asgn@4
+          (dot~3 s~1 t@1)
+          (infix@9 \2B
+           (dot~6 s~1 near@1)
+           (infix@6 * 0.5~4
+            (par@2
+             (infix@7 \2D
+              (dot~5 s~1 far@1)
+              (dot@3 s~1 near@1)))))))))
+      (asgn@B,1
+       (dot~A s~1 oldWidth@1)
+       (dot@3 s~1 width@1))
+      (asgn@8,2
+       (dot~7 s~1 width@1)
+       (call@5 abs~3
+        (infix@7 \2D
+         (dot~5 s~1 far@1)
+         (dot@3 s~1 near@1))))
+      (asgn@6,3
+       (dot~5 s~1 low@1)
+       (call@5 min~3
+        (dot@2 s~1 near@1)
+        (dot@A s~1 far@1)))
+      (asgn@7,4
+       (dot~6 s~1 high@1)
+       (call@5 max~3
+        (dot@2 s~1 near@1)
+        (dot@A s~1 far@1)))))
+    (else@,6
+     (stmts@2,1
+      (asgn@6
+       (dot~5 s~1 low@1)
+       (infix@6 \2B
+        (dot~3 s~1 t@1)
+        (infix@6 * 1.1~4
+         (par@2
+          (infix@5 \2D
+           (dot~3 s~1 t@1)
+           (dot@3 s~1 near@1))))))
+      (asgn@7,1
+       (dot~6 s~1 high@1)
+       (infix@6 \2B
+        (dot~3 s~1 t@1)
+        (infix@6 * 4.0~4
+         (par@2
+          (infix@5 \2D
+           (dot~3 s~1 t@1)
+           (dot@3 s~1 near@1)))))))))
+   (asgn@4,a
+    (dot~3 s~1 t@1)
+    (call@5 min~3
+     (call@4 max~3
+      (dot@2 s~1 t@1)0.0@6)most@G))
+   (if@,b
+    (elif@3
+     (infix@C and
+      (dot~B s~1 bracketed@1)
+      (par@4
+       (infix@V or
+        (infix~H or
+         (infix~9 <=
+          (dot~3 s~1 t@1)
+          (dot@4 s~1 low@1))
+         (infix@7 >=
+          (dot~3 s~1 t@1)
+          (dot@4 s~1 high@1)))
+        (infix@I <=
+         (infix~8 \2D
+          (dot~6 s~1 high@1)
+          (dot@3 s~1 low@1))
+         (infix@A * narrow~7
+          (dot@3 s~1 high@1))))))
+     (stmts~1,1
+      (asgn@4
+       (dot~3 s~1 t@1)
+       (dot@3 s~1 near@1))
+      (if@,1
+       (elif@3
+        (infix@7 ==
+         (dot~6 s~1 near@1)told@3)
+        (stmts@G
+         (asgn@7
+          (dot~6 s~1 done@1)true@2)))))))
+   (if@,e
+    (elif@3
+     (infix@4 >=
+      (dot~3 s~1 t@1)
+      (dot@4 s~1 wall@1))
+     (stmts@F
+      (asgn@4
+       (dot~3 s~1 t@1)
+       (infix@9 \2B
+        (dot~6 s~1 near@1)
+        (infix@6 * 0.5~4
+         (par@2
+          (infix@8 \2D
+           (dot~6 s~1 wall@1)
+           (dot@3 s~1 near@1))))))))))))

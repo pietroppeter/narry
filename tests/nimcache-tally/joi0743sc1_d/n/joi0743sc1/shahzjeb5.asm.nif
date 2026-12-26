@@ -1,0 +1,89 @@
+(.nif27)
+(.indexat 1534             )
+(stmts
+ (arch x64)
+ (type :CopyMode.0.
+  (u 8))
+ (type :seq.0.Iotb7mc.alg6wab0a
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr
+     (i 64)))))
+ (type :openArray.0.Iley2vg1.bufycwoyy1
+  (object
+   (fld :a.0
+    (aptr seq.0.Iotb7mc.alg6wab0a))
+   (fld :len.0
+    (i 64))))
+ (type :openArray.0.Ij9i6zj.alg6wab0a
+  (object
+   (fld :a.0
+    (aptr
+     (i 64)))
+   (fld :len.0
+    (i 64))))
+ (type :seq.0.Iflf8jf1.cpuy20tdr1
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr
+     (bool)))))
+ (type :seq.0.Iysn62v1.cpuy20tdr1
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr seq.0.Iotb7mc.alg6wab0a))))
+ (type :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49otb7mc.bachjlq201
+  (object
+   (fld :fld.0
+    (u 8))
+   (fld :fld.1
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (i 64)))))))
+ (type :`t.0.IArefSX45xceptionX2e0X2esysvq0asl.bachjlq201
+  (object
+   (fld :r.00
+    (i -1))
+   (fld :d.00
+    (object RootObj.0.sysvq0asl
+     (fld :msg.0
+      (object
+       (fld :bytes.0
+        (u 64))
+       (fld :more.0
+        (ptr LongString.0.sysvq0asl))))))))
+ (type :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAiS64.bachjlq201
+  (object
+   (fld :fld.0
+    (u 8))
+   (fld :fld.1
+    (i 64))))
+ (type :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49flf8jf1.cpuy20tdr1
+  (object
+   (fld :fld.0
+    (u 8))
+   (fld :fld.1
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (bool))))))))(.index
+ (x CopyMode.0. 56)
+ (x seq.0.Iotb7mc.alg6wab0a 29)
+ (x openArray.0.Iley2vg1.bufycwoyy1 111)
+ (x openArray.0.Ij9i6zj.alg6wab0a 128)
+ (x seq.0.Iflf8jf1.cpuy20tdr1 114)
+ (x seq.0.Iysn62v1.cpuy20tdr1 113)
+ (x `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49otb7mc.bachjlq201 125)
+ (x `t.0.IArefSX45xceptionX2e0X2esysvq0asl.bachjlq201 226)
+ (x `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAiS64.bachjlq201 272)
+ (x `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49flf8jf1.cpuy20tdr1 132))

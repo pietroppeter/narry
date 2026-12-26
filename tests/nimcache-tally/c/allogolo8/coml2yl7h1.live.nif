@@ -1,0 +1,6 @@
+(stmts
+ (resolved
+  (kv "Complex.0.Ilfacl51" Complex.0.Ilfacl51.ask5c81m5)
+  (kv "`t.0.IAtupleAfS64ZAfS64" `t.0.IAtupleAfS64ZAfS64.coml2yl7h1))
+ (live
+  (mod "coml2yl7h1" HardWork.0.coml2yl7h1 `t.0.IAtupleAfS64ZAfS64.coml2yl7h1 acosOf.0.coml2yl7h1 asinhOf.0.coml2yl7h1 askComplex.0.coml2yl7h1 atanhOf.0.coml2yl7h1 coshOf.0.coml2yl7h1 direction.0.coml2yl7h1 expOf.0.coml2yl7h1 expm1Of.0.coml2yl7h1 exponential.1.coml2yl7h1 f.0.coml2yl7h1 fabs.0.coml2yl7h1 hardWork.0.coml2yl7h1 isFinite.0.coml2yl7h1 isInf.0.coml2yl7h1 isNan.0.coml2yl7h1 largeLog.0.coml2yl7h1 log1pOf.0.coml2yl7h1 logOf.0.coml2yl7h1 minus.0.coml2yl7h1 modulus.0.coml2yl7h1 modulus.1.coml2yl7h1 number.0.coml2yl7h1 partOfReciprocal.0.coml2yl7h1 plus.0.coml2yl7h1 power.1.coml2yl7h1 product.0.coml2yl7h1 productIm.0.coml2yl7h1 productRe.0.coml2yl7h1 quotient.0.coml2yl7h1 reciprocal.0.coml2yl7h1 scaledExp.0.coml2yl7h1 signed.0.coml2yl7h1 sinhOf.0.coml2yl7h1 sqrtOf.0.coml2yl7h1 tanhOf.0.coml2yl7h1 unaryComplex.0.coml2yl7h1)))

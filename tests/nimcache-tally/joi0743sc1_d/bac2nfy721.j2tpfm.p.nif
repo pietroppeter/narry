@@ -1,0 +1,29 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/compat/backends.nim
+ (comment)
+ (import@,B
+  (infix@A / std~3 macros@1))
+ (const@L,D narryBackends~F x
+  (pragmas strdefine@2). ""@G)
+ (when@,H
+  (elif@5
+   (call@7 defined~7 nimony@1)
+   (stmts~3,1
+    (macro declareBackends@6 x . .
+     (params@M)untyped@4 . .
+     (stmts@2,1
+      (comment)
+      (const@C,2 extra~6 .
+       (pragmas
+        (kv@B strdefine~9 "narryBackends"@2)). ""@X)
+      (include@,3 backendsbody@8)))))
+  (else@,6
+   (stmts@2,1
+    (macro declareBackends@6 x . .
+     (params@M)untyped@4 . .
+     (stmts@2,1
+      (comment)
+      (let@4,2 extra . . . narryBackends@8)
+      (include@,3 backendsbody@8)))))))

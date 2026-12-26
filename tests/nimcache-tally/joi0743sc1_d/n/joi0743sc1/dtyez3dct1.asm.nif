@@ -1,0 +1,41 @@
+(.nif27)
+(.indexat 699              )
+(stmts
+ (arch x64)
+ (type :DType.0.
+  (u 8))
+ (type :DKind.0.
+  (u 8))
+ (type :openArray.0.Io5vg5v1.
+  (object
+   (fld :a.0
+    (aptr DType.0.))
+   (fld :len.0
+    (i 64))))
+ (type :`t.0.IAarraySX44X54ypeX2e0X2edtyez3dct1S2.
+  (array
+   (u 8)2))
+ (type :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX44X54ypeX2e0X2edtyez3dct1.
+  (object
+   (fld :fld.0
+    (u 8))
+   (fld :fld.1
+    (u 8))))
+ (type :`t.0.IArefSX45xceptionX2e0X2esysvq0asl.bachjlq201
+  (object
+   (fld :r.00
+    (i -1))
+   (fld :d.00
+    (object RootObj.0.sysvq0asl
+     (fld :msg.0
+      (object
+       (fld :bytes.0
+        (u 64))
+       (fld :more.0
+        (ptr LongString.0.sysvq0asl)))))))))(.index
+ (x DType.0. 56)
+ (x DKind.0. 26)
+ (x openArray.0.Io5vg5v1. 26)
+ (x `t.0.IAarraySX44X54ypeX2e0X2edtyez3dct1S2. 103)
+ (x `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX44X54ypeX2e0X2edtyez3dct1. 72)
+ (x `t.0.IArefSX45xceptionX2e0X2esysvq0asl.bachjlq201 143))

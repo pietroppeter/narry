@@ -1,0 +1,21 @@
+(.nif27)
+(.indexat 3202             )
+(stmts@,1,../reference/values/random_exponential_values.nim
+ (dce
+  (roots)
+  (uses randomExponentialCases.0. string.0.sysvq0asl strlit.0.I10048361731760391042.)
+  (uses strlit.0.I10048361731760391042. LongString.0.sysvq0asl)
+  (offers strlit.0.I10048361731760391042.))
+ (const@W,2 :strlit.0.I10048361731760391042. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 2321)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "narry-reference 1\0Anumpy 2.5.5\0Afunction random_exponential\0Acase 0/1.0/6\0Atol 2\0Ain seed uint32 - \3A 0\0Aarg scale float 3ff0000000000000\0Aarg size ints 6\0Aout float64 6 \3A 3fe977cdd108fb06 3ff4184adb0fa85a 3fed8b0b4444705b 3fe930c07892702b 3fe1a23071f87d79 3ff09c4cebbd23b8\0Acase 0/0.25/6\0Atol 2\0Ain seed uint32 - \3A 0\0Aarg scale float 3fd0000000000000\0Aarg size ints 6\0Aout float64 6 \3A 3fc977cdd108fb06 3fd4184adb0fa85a 3fcd8b0b4444705b 3fc930c07892702b 3fc1a23071f87d79 3fd09c4cebbd23b8\0Acase 0/30.0/6\0Atol 2\0Ain seed uint32 - \3A 0\0Aarg scale float 403e000000000000\0Aarg size ints 6\0Aout float64 6 \3A 4037e050f3f86b56 4042d6c62d5eadd4 403bb25a90002955 40379db471094928 4030880d6ad8f5a1 403f25103a02a2f9\0Acase 0/one\0Atol 2\0Ain seed uint32 - \3A 0\0Aarg scale float 3ff0000000000000\0Aarg size none\0Aout float64 - \3A 3fe977cdd108fb06\0Acase 42/1.0/6\0Atol 2\0Ain seed uint32 - \3A 42\0Aarg scale float 3ff0000000000000\0Aarg size ints 6\0Aout float64 6 \3A 3fde087d06e0729c 400814ba8b763c5e 3ff51163eeaed31f 3fed36d34d7305a8 3fc5b6448b9cac7b 3fc5b554cfa5e68e\0Acase 42/0.25/6\0Atol 2\0Ain seed uint32 - \3A 42\0Aarg scale float 3fd0000000000000\0Aarg size ints 6\0Aout float64 6 \3A 3fbe087d06e0729c 3fe814ba8b763c5e 3fd51163eeaed31f 3fcd36d34d7305a8 3fa5b6448b9cac7b 3fa5b554cfa5e68e\0Acase 42/30.0/6\0Atol 2\0Ain seed uint32 - \3A 42\0Aarg scale float 403e000000000000\0Aarg size ints 6\0Aout float64 6 \3A 402c27f536726b72 4056936ee2bed898 4043c04dafc3e5ed 403b6366189bd54e 40145ae042e2e1b3 401459ff82ab8825\0Acase 42/one\0Atol 2\0Ain seed uint32 - \3A 42\0Aarg scale float 3ff0000000000000\0Aarg size none\0Aout float64 - \3A 3fde087d06e0729c\0Acase array3/1.0/6\0Atol 2\0Ain seed int64 3 \3A 1 2 3\0Aarg scale float 3ff0000000000000\0Aarg size ints 6\0Aout float64 6 \3A 3fee1ebe6206c9fa 40016be8be3fab04 3fe4b3751d166f1e 40023c4a225dbf80 3f9ea06965f3e28f 40038cf98fead4be\0Acase array3/0.25/6\0Atol 2\0Ain seed int64 3 \3A 1 2 3\0Aarg scale float 3fd0000000000000\0Aarg size ints 6\0Aout float64 6 \3A 3fce1ebe6206c9fa 3fe16be8be3fab04 3fc4b3751d166f1e 3fe23c4a225dbf80 3f7ea06965f3e28f 3fe38cf98fead4be\0Acase array3/30.0/6\0Atol 2\0Ain seed int64 3 \3A 1 2 3\0Aarg scale float 403e000000000000\0Aarg size ints 6\0Aout float64 6 \3A 403c3cd27be65d5a 4050552a325bb054 4033683dcb45082c 405118858037e388 3fecb662cf94a466 40525429f6ec2772\0Acase array3/one\0Atol 2\0Ain seed int64 3 \3A 1 2 3\0Aarg scale float 3ff0000000000000\0Aarg size none\0Aout float64 - \3A 3fee1ebe6206c9fa\0A")))
+ (const@S,2 :randomExponentialCases.0.~M .~M string.0.sysvq0asl
+  (oconstr@4 string.0.sysvq0asl
+   (kv bytes.0 8227365626727984894u)
+   (kv more.0
+    (addr strlit.0.I10048361731760391042.)))))(.index@,1,../reference/values/random_exponential_values.nim
+ (h strlit.0.I10048361731760391042. 307)
+ (h randomExponentialCases.0. 2701))

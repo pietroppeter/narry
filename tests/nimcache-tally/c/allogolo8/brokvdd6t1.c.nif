@@ -1,0 +1,16 @@
+(.nif27)
+(.indexat 1020             )
+(stmts@,1,../reference/values/broadcast_shapes_values.nim
+ (const@U,2 :strlit.0.I3427778445990446393. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 484)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "narry-reference 1\0Anumpy 2.5.5\0Afunction broadcast_shapes\0Acase 2x1x3+4x1\0Atol 0\0Aarg shape0 ints 2,1,3\0Aarg shape1 ints 4,1\0Aout int64 3 \3A 2 4 3\0Acase 5+3x1+2x1x1\0Atol 0\0Aarg shape0 ints 5\0Aarg shape1 ints 3,1\0Aarg shape2 ints 2,1,1\0Aout int64 3 \3A 2 3 5\0Acase scalar+2+1x1\0Atol 0\0Aarg shape0 ints -\0Aarg shape1 ints 2\0Aarg shape2 ints 1,1\0Aout int64 2 \3A 1 2\0Acase 3\0Atol 0\0Aarg shape0 ints 3\0Aout int64 1 \3A 3\0Acase 1x0+2x1+1\0Atol 0\0Aarg shape0 ints 1,0\0Aarg shape1 ints 2,1\0Aarg shape2 ints 1\0Aout int64 2 \3A 2 0\0A")))
+ (const@Q,2 :broadcastShapesCases.0.~K .~K string.0.sysvq0asl
+  (oconstr@4 string.0.sysvq0asl
+   (kv bytes.0 8227365626727984894u)
+   (kv more.0
+    (addr strlit.0.I3427778445990446393.)))))(.index@,1,../reference/values/broadcast_shapes_values.nim
+ (h strlit.0.I3427778445990446393. 95)
+ (h broadcastShapesCases.0. 734))

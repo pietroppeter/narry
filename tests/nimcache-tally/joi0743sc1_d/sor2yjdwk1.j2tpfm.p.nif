@@ -1,0 +1,783 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/backends/cpu/sorting.nim
+ (comment)
+ (import@,1
+  (prefix@7 \2E\2E/\2E\2E/ dtypes@6)
+  (prefix@L \2E\2E/\2E\2E/ ops@6)
+  (prefix@W \2E\2E/\2E\2E/ kernels@6)
+  (prefix@l \2E\2E/\2E\2E/ plain@6)
+  (prefix@y \2E\2E/\2E\2E/ complexkernels@6)
+  (prefix@1K \2E\2E/\2E\2E/ shapes@6))
+ (import@,2
+  (infix@J /
+   (prefix~C \2E\2E/\2E\2E/ compat@6)
+   (bracket@1 failing@1 single@A numbers@I rows@R wrapping@X handing@h)))
+ (import@,3 buffers@7 loops@G)
+ (include@,4
+  (infix@K /
+   (prefix~C \2E\2E/\2E\2E/ compat@6)canfail@1))
+ (when@,6
+  (elif@5
+   (infix@G and
+    (prefix~G not
+     (call@B defined~7 js@1))
+    (prefix@4 not
+     (call@B defined~7 nimony@1)))
+   (stmts~3,4
+    (pragmas
+     (kv@C localPassC~A "-fno-math-errno -fno-trapping-math"@2)))))
+ (when@,C
+  (elif@5
+   (prefix not
+    (call@B defined~7 nimony@1))
+   (stmts~3,1
+    (pragmas push@2
+     (kv@D checks~6 off@2)))))
+ (proc@,F comesFirst@5 x .
+  (typevars@G
+   (typevar@1 T . . Plain@3 .))
+  (params@Q
+   (param@1 a . . T@6 .)
+   (param@4 b . . T@3 .)
+   (param@A descending . . bool@C .))bool@T
+  (pragmas@y inline@2).
+  (stmts@2,1
+   (comment)
+   (if@,2
+    (elif@3 descending
+     (stmts@C
+      (asgn@7 result~7
+       (infix@8 or
+        (infix~4 < b~2 a@2)
+        (par@3
+         (infix@8 and
+          (infix~5 != b~2 b@3)
+          (infix@6 == a~2 a@3)))))))
+    (else@,1
+     (stmts@6
+      (asgn@7 result~7
+       (infix@8 or
+        (infix~4 < a~2 b@2)
+        (par@3
+         (infix@8 and
+          (infix~5 != b~2 b@3)
+          (infix@6 == a~2 a@3))))))))))
+ (proc@,L laneSorted@5 x .
+  (typevars@G
+   (typevar@1 T . . Plain@3 .))
+  (params@Q
+   (param@1 first . .
+    (at@I Row~3 T@1).)
+   (param@8 second . .
+    (at@B Row~3 T@1).)
+   (param@O n . . int@3 .)
+   (param@W descending . . bool@C .))bool@p
+  (pragmas@1K noinline@2).
+  (stmts@2,1
+   (comment)
+   (var@4,6 x . . . first@4)
+   (var@4,7 z . . . second@4)
+   (asgn@7,8 result~7 false@2)
+   (var@4,9 width . . . 1@8)
+   (while@,A
+    (infix@C < width~6 n@2)
+    (stmts@2,1
+     (var@4 lo . . . 0@5)
+     (while@,1
+      (infix@9 < lo~3 n@2)
+      (stmts@2,1
+       (let@4 mid . . .
+        (call@9 min~3
+         (infix@4 \2B lo~3 width@2)n@D))
+       (let@4,1 hi . . .
+        (call@8 min~3
+         (infix@4 \2B lo~3
+          (infix@4 * 2~2 width@2))n@H))
+       (var@4,2 a . . . lo@4)
+       (var@4,3 b . . . mid@4)
+       (var@4,4 o . . . lo@4)
+       (while@,5
+        (infix@E and
+         (infix~6 < a~2 mid@2)
+         (infix@6 < b~2 hi@2))
+        (stmts@2,1
+         (let@4 u . . .
+          (at@5 x~1 a@1))
+         (let@4,1 v . . .
+          (at@5 x~1 b@1))
+         (let@4,2 later . . .
+          (call@I comesFirst~A v@1 u@4 descending@7))
+         (asgn@5,3
+          (at~4 z~1 o@1)
+          (expr
+           (stmts@2)
+           (if@1
+            (elif@3 later v@7)
+            (else@C u@6))))
+         (asgn@2,4 b~2
+          (infix@4 \2B b~2
+           (expr
+            (stmts@2)
+            (if@1
+             (elif@3 later 1@7)
+             (else@C 0@6)))))
+         (asgn@2,5 a~2
+          (infix@4 \2B a~2
+           (expr
+            (stmts@2)
+            (if@1
+             (elif@3 later 0@7)
+             (else@C 1@6)))))
+         (asgn@2,6 o~2
+          (infix@4 \2B o~2 1@2))))
+       (while@,D
+        (infix@8 < a~2 mid@2)
+        (stmts@2,1
+         (asgn@5
+          (at~4 z~1 o@1)
+          (at@3 x~1 a@1))
+         (asgn@2,1 a~2
+          (infix@4 \2B a~2 1@2))
+         (asgn@2,2 o~2
+          (infix@4 \2B o~2 1@2))))
+       (while@,H
+        (infix@8 < b~2 hi@2)
+        (stmts@2,1
+         (asgn@5
+          (at~4 z~1 o@1)
+          (at@3 x~1 b@1))
+         (asgn@2,1 b~2
+          (infix@4 \2B b~2 1@2))
+         (asgn@2,2 o~2
+          (infix@4 \2B o~2 1@2))))
+       (asgn@3,L lo~3 hi@2)))
+     (let@4,O t . . . x@4)
+     (asgn@2,P x~2 z@2)
+     (asgn@2,Q z~2 t@2)
+     (asgn@7,R result~7
+      (prefix@2 not result@4))
+     (asgn@6,S width~6
+      (infix@8 * width~6 2@2))))))
+ (proc@,11 laneOrdered@5 x .
+  (typevars@H
+   (typevar@1 T . . Plain@3 .))
+  (params@R
+   (param@1 first . .
+    (at@I Row~3 T@1).)
+   (param@8 second . .
+    (at@B Row~3 T@1).)
+   (param@O places . .
+    (at@J Row~3 int@1).)
+   (param@W others . .
+    (at@B Row~3 int@1).)
+   (param@o n . . int@3 .)
+   (param@w descending . . bool@C .))bool@1F
+  (pragmas@1l noinline@2).
+  (stmts@2,1
+   (comment)
+   (var@4,2 x . . . first@4)
+   (var@4,3 z . . . second@4)
+   (var@4,4 px . . . places@5)
+   (var@4,5 pz . . . others@5)
+   (asgn@7,6 result~7 false@2)
+   (var@4,7 width . . . 1@8)
+   (while@,8
+    (infix@C < width~6 n@2)
+    (stmts@2,1
+     (var@4 lo . . . 0@5)
+     (while@,1
+      (infix@9 < lo~3 n@2)
+      (stmts@2,1
+       (let@4 mid . . .
+        (call@9 min~3
+         (infix@4 \2B lo~3 width@2)n@D))
+       (let@4,1 hi . . .
+        (call@8 min~3
+         (infix@4 \2B lo~3
+          (infix@4 * 2~2 width@2))n@H))
+       (var@4,2 a . . . lo@4)
+       (var@4,3 b . . . mid@4)
+       (var@4,4 o . . . lo@4)
+       (while@,5
+        (infix@E and
+         (infix~6 < a~2 mid@2)
+         (infix@6 < b~2 hi@2))
+        (stmts@2,1
+         (let@4 u . . .
+          (at@5 x~1 a@1))
+         (let@4,1 v . . .
+          (at@5 x~1 b@1))
+         (let@4,2 later . . .
+          (call@I comesFirst~A v@1 u@4 descending@7))
+         (asgn@5,3
+          (at~4 z~1 o@1)
+          (expr
+           (stmts@2)
+           (if@1
+            (elif@3 later v@7)
+            (else@C u@6))))
+         (asgn@6,4
+          (at~4 pz~2 o@1)
+          (at@4 px~2
+           (expr
+            (stmts@1)
+            (if@1
+             (elif@3 later b@7)
+             (else@C a@6)))))
+         (asgn@2,5 b~2
+          (infix@4 \2B b~2
+           (expr
+            (stmts@2)
+            (if@1
+             (elif@3 later 1@7)
+             (else@C 0@6)))))
+         (asgn@2,6 a~2
+          (infix@4 \2B a~2
+           (expr
+            (stmts@2)
+            (if@1
+             (elif@3 later 0@7)
+             (else@C 1@6)))))
+         (asgn@2,7 o~2
+          (infix@4 \2B o~2 1@2))))
+       (while@,E
+        (infix@8 < a~2 mid@2)
+        (stmts@2,1
+         (asgn@5
+          (at~4 z~1 o@1)
+          (at@3 x~1 a@1))
+         (asgn@6,1
+          (at~4 pz~2 o@1)
+          (at@4 px~2 a@1))
+         (asgn@2,2 a~2
+          (infix@4 \2B a~2 1@2))
+         (asgn@2,3 o~2
+          (infix@4 \2B o~2 1@2))))
+       (while@,J
+        (infix@8 < b~2 hi@2)
+        (stmts@2,1
+         (asgn@5
+          (at~4 z~1 o@1)
+          (at@3 x~1 b@1))
+         (asgn@6,1
+          (at~4 pz~2 o@1)
+          (at@4 px~2 b@1))
+         (asgn@2,2 b~2
+          (infix@4 \2B b~2 1@2))
+         (asgn@2,3 o~2
+          (infix@4 \2B o~2 1@2))))
+       (asgn@3,O lo~3 hi@2)))
+     (let@4,R t . . . x@4)
+     (asgn@2,S x~2 z@2)
+     (asgn@2,T z~2 t@2)
+     (let@4,U u . . . px@4)
+     (asgn@3,V px~3 pz@2)
+     (asgn@3,W pz~3 u@2)
+     (asgn@7,X result~7
+      (prefix@2 not result@4))
+     (asgn@6,Y width~6
+      (infix@8 * width~6 2@2))))))
+ (proc@,1l lanesSorted@5 x .
+  (typevars@H
+   (typevar@1 T . . Plain@3 .))
+  (params@R
+   (param@1 x . .
+    (at@L Row~3 T@1).)
+   (param@4 first . .
+    (at@I Row~3 T@1).)
+   (param@B second . .
+    (at@B Row~3 T@1).)
+   (param@R n . . int@9 .)
+   (param@U lane . . int@6 .)
+   (param@f descending . . bool@C .)).
+  (pragmas@1O noinline@2).
+  (stmts@2,1
+   (comment)
+   (var@4,1 base . . . 0@7)
+   (while@,2
+    (infix@B < base~5 n@2)
+    (stmts@2,1
+     (var@4 k . . . 0@4)
+     (while@,1
+      (infix@8 < k~2 lane@2)
+      (stmts@2,1
+       (asgn@9
+        (at~4 first~5 k@1)
+        (at@3 x~1
+         (infix@6 \2B base~5 k@2)))
+       (asgn@2,1 k~2
+        (infix@4 \2B k~2 1@2))))
+     (let@4,4 sorted . . .
+      (expr
+       (stmts@9)
+       (if@1
+        (elif@3
+         (call@A laneSorted~A first@1 second@8 lane@G descending@M)second@j)
+        (else@t first@6))))
+     (asgn@2,5 k~2 0@2)
+     (while@,6
+      (infix@8 < k~2 lane@2)
+      (stmts@2,1
+       (asgn@C
+        (at~B x~1
+         (infix@6 \2B base~5 k@2))
+        (at@8 sorted~6 k@1))
+       (asgn@2,1 k~2
+        (infix@4 \2B k~2 1@2))))
+     (asgn@5,9 base~5
+      (infix@7 \2B base~5 lane@2))))))
+ (proc@,20 lanesOrdered@5 x .
+  (typevars@I
+   (typevar@1 T . . Plain@3 .))
+  (params@S
+   (param@1 x . .
+    (at@L Row~3 T@1).)
+   (param@4 first . .
+    (at@I Row~3 T@1).)
+   (param@B second . .
+    (at@B Row~3 T@1).)
+   (param@R order . .
+    (at@I Row~3 int@1).)
+   (param@Y others . .
+    (at@B Row~3 int@1).)
+   (param@q z . .
+    (at@6 Row~3 int64@1).)
+   (param@15 n . . int@9 .)
+   (param@18 lane . . int@6 .)
+   (param@,1 descending . . bool@C .)).
+  (pragmas@k,1 noinline@2).
+  (stmts@2,2
+   (var@4 base . . . 0@7)
+   (while@,1
+    (infix@B < base~5 n@2)
+    (stmts@2,1
+     (var@4 k . . . 0@4)
+     (while@,1
+      (infix@8 < k~2 lane@2)
+      (stmts@2,1
+       (asgn@9
+        (at~4 first~5 k@1)
+        (at@3 x~1
+         (infix@6 \2B base~5 k@2)))
+       (asgn@9,1
+        (at~4 order~5 k@1)k@2)
+       (asgn@2,2 k~2
+        (infix@4 \2B k~2 1@2))))
+     (let@4,5 sorted . . .
+      (expr
+       (stmts@9)
+       (if@1
+        (elif@3
+         (call@B laneOrdered~B first@1 second@8 order@G others@N lane@V descending@b)others@z)
+        (else@19 order@6))))
+     (asgn@2,6 k~2 0@2)
+     (while@,7
+      (infix@8 < k~2 lane@2)
+      (stmts@2,1
+       (asgn@C
+        (at~B z~1
+         (infix@6 \2B base~5 k@2))
+        (call@7 int64~5
+         (at@7 sorted~6 k@1)))
+       (asgn@2,1 k~2
+        (infix@4 \2B k~2 1@2))))
+     (asgn@5,A base~5
+      (infix@7 \2B base~5 lane@2))))))
+ (proc@,2G rowsSearched@5 x .
+  (typevars@I
+   (typevar@1 T . . Plain@3 .))
+  (params@S
+   (param@1 x . .
+    (at@E Row~3 T@1).)
+   (param@4 probes . .
+    (at@B Row~3 T@1).)
+   (param@K n . . int@A .)
+   (param@N count . . int@7 .)
+   (param@Z right . . bool@7 .)
+   (param@m z . .
+    (at@6 Row~3 int64@1).)).
+  (pragmas@1T noinline@2).
+  (stmts@2,1
+   (var@4 k . . . 0@4)
+   (while@,1
+    (infix@8 < k~2 count@2)
+    (stmts@2,1
+     (let@4 probe . . .
+      (at@E probes~6 k@1))
+     (template@,2 goesOn@9 . . .
+      (params@F
+       (param@1 at . . int@4 .))bool@B . .
+      (stmts@2,1
+       (expr
+        (stmts)
+        (if@1
+         (elif@3 right
+          (prefix@7 not
+           (call@E comesFirst~A probe@1
+            (at@9 x~1 at@1)false@F)))
+         (else@k
+          (call@G comesFirst~A
+           (at@2 x~1 at@1)probe@8 false@F))))))
+     (var@4,6 lo . . . 0@5)
+     (var@4,7 left . . . n@7)
+     (while@,8
+      (infix@B > left~5 1@2)
+      (stmts@2,1
+       (let@4 half . . .
+        (infix@C div left~5 2@4))
+       (asgn@3,1 lo~3
+        (infix@5 \2B lo~3
+         (expr
+          (stmts@2)
+          (if@1
+           (elif@3
+            (call@6 goesOn~6
+             (infix@B \2D
+              (infix~7 \2B lo~3 half@2)1@2))half@N)
+           (else@V 0@6)))))
+       (asgn@5,2 left~5
+        (infix@7 \2D left~5 half@2))))
+     (if@,C
+      (elif@3
+       (infix@5 == left~5 1@3)
+       (stmts@B
+        (asgn@3 lo~3
+         (infix@5 \2B lo~3
+          (expr
+           (stmts@2)
+           (if@1
+            (elif@3
+             (call@6 goesOn~6 lo@1)1@C)
+            (else@H 0@6))))))))
+     (asgn@5,D
+      (at~4 z~1 k@1)
+      (call@7 int64~5 lo@1))
+     (asgn@2,E k~2
+      (infix@4 \2B k~2 1@2))))))
+ (when@,2Z
+  (elif@5
+   (prefix not
+    (call@B defined~7 nimony@1))
+   (stmts~3,1
+    (pragmas pop@2))))
+ (proc@,2c sortedLanes@5 x .
+  (typevars@H
+   (typevar@1 T . . Plain@3 .))
+  (params@R
+   (param@1 x . .
+    (mut@3
+     (at@B Numbers~7 T@1)).)
+   (param@K n . . int@9 .)
+   (param@N lane . . int@6 .)
+   (param@Y descending . . bool@C .)). . .
+  (stmts@2,1
+   (var@4 first . .
+    (at@A seq~3 T@1)
+    (prefix@G \40
+     (bracket@1)))
+   (call@4,1 hand~4 first@1
+    (call@K
+     (at~3 unwritten~9 T@1)lane@1))
+   (var@4,2 second . .
+    (at@B seq~3 T@1)
+    (prefix@H \40
+     (bracket@1)))
+   (call@4,3 hand~4 second@1
+    (call@L
+     (at~3 unwritten~9 T@1)lane@1))
+   (call@B,4 lanesSorted~B
+    (call@B rowToWrite~A x@1)
+    (call@Q rowToWrite~A first@1)
+    (call@j rowToWrite~A second@1)n@t lane@w descending@12)))
+ (proc@,2j orderedLanes@5 x .
+  (typevars@I
+   (typevar@1 T . . Plain@3 .))
+  (params@S
+   (param@1 x . .
+    (at@A Numbers~7 T@1).)
+   (param@G z . .
+    (mut@3
+     (at@B Numbers~7 int64@1)).)
+   (param@d n . . int@9 .)
+   (param@g lane . . int@6 .)
+   (param@r descending . . bool@C .)). . .
+  (stmts@2,1
+   (var@4 first . .
+    (at@A seq~3 T@1)
+    (prefix@G \40
+     (bracket@1)))
+   (call@4,1 hand~4 first@1
+    (call@K
+     (at~3 unwritten~9 T@1)lane@1))
+   (var@4,2 second . .
+    (at@B seq~3 T@1)
+    (prefix@H \40
+     (bracket@1)))
+   (call@4,3 hand~4 second@1
+    (call@L
+     (at~3 unwritten~9 T@1)lane@1))
+   (var@4,4 order . .
+    (at@A seq~3 int@1)
+    (prefix@I \40
+     (bracket@1)))
+   (call@4,5 hand~4 order@1
+    (call@M
+     (at~5 unwritten~9 int@1)lane@1))
+   (var@4,6 others . .
+    (at@B seq~3 int@1)
+    (prefix@J \40
+     (bracket@1)))
+   (call@4,7 hand~4 others@1
+    (call@N
+     (at~5 unwritten~9 int@1)lane@1))
+   (call@C,8 lanesOrdered~C
+    (call@6 rowOf~5 x@1)
+    (call@L rowToWrite~A first@1)
+    (call@e rowToWrite~A second@1)
+    (call@y rowToWrite~A order@1)
+    (call@1H rowToWrite~A others@1)
+    (call@1b rowToWrite~A z@1)n@1g lane@1j descending@1,1)))
+ (proc@,2v searched@5 x .
+  (typevars@E
+   (typevar@1 T . . Plain@3 .))
+  (params@O
+   (param@1 x . .
+    (at@I Numbers~7 T@1).)
+   (param@4 probes . .
+    (at@F Numbers~7 T@1).)
+   (param@O right . . bool@7 .)
+   (param@b z . .
+    (mut@3
+     (at@B Numbers~7 int64@1)).)). . .
+  (stmts@2,1
+   (call@C rowsSearched~C
+    (call@6 rowOf~5 x@1)
+    (call@G rowOf~5 probes@1)
+    (dot@R x~1 len@1)
+    (dot@d probes~6 len@1)right@j
+    (call@10 rowToWrite~A z@1))))
+ (proc@,2y sortLanes@5 x . .
+  (params@F
+   (param@1 x . . Buffer@3 .)
+   (param@C n . . int@9 .)
+   (param@F lane . . int@6 .)
+   (param@Q descending . . bool@C .)). . .
+  (stmts@2,1
+   (comment)
+   (case@,1
+    (dot@6 x~1 dtype@1)
+    (of@,1
+     (ranges dtInt8@3)
+     (stmts@B
+      (call@B sortedLanes~B
+       (dot@2 x~1 i8@1)n@7 lane@A descending@G)))
+    (of@,2
+     (ranges dtInt16@3)
+     (stmts@C
+      (call@B sortedLanes~B
+       (dot@2 x~1 i16@1)n@8 lane@B descending@H)))
+    (of@,3
+     (ranges dtInt32@3)
+     (stmts@C
+      (call@B sortedLanes~B
+       (dot@2 x~1 i32@1)n@8 lane@B descending@H)))
+    (of@,4
+     (ranges dtInt64@3)
+     (stmts@C
+      (call@B sortedLanes~B
+       (dot@2 x~1 i64@1)n@8 lane@B descending@H)))
+    (of@,5
+     (ranges dtUint8@3)
+     (stmts@C
+      (call@B sortedLanes~B
+       (dot@2 x~1 u8@1)n@7 lane@A descending@G)))
+    (of@,6
+     (ranges dtUint16@3)
+     (stmts@D
+      (call@B sortedLanes~B
+       (dot@2 x~1 u16@1)n@8 lane@B descending@H)))
+    (of@,7
+     (ranges dtUint32@3)
+     (stmts@D
+      (call@B sortedLanes~B
+       (dot@2 x~1 u32@1)n@8 lane@B descending@H)))
+    (of@,8
+     (ranges dtUint64@3)
+     (stmts@D
+      (call@B sortedLanes~B
+       (dot@2 x~1 u64@1)n@8 lane@B descending@H)))
+    (of@,9
+     (ranges dtFloat32@3)
+     (stmts@E
+      (call@B sortedLanes~B
+       (dot@2 x~1 f32@1)n@8 lane@B descending@H)))
+    (of@,A
+     (ranges dtFloat64@3)
+     (stmts@E
+      (call@B sortedLanes~B
+       (dot@2 x~1 f64@1)n@8 lane@B descending@H)))
+    (of@,B
+     (ranges dtBool@3 dtComplex64@B dtComplex128@O)
+     (stmts@c
+      (discard .))))))
+ (proc@,3D orderLanes@5 x . .
+  (params@G
+   (param@1 x . . Buffer@6 .)
+   (param@4 o . . Buffer@3 .)
+   (param@F n . . int@9 .)
+   (param@I lane . . int@6 .)
+   (param@T descending . . bool@C .)). . .
+  (stmts@2,1
+   (comment)
+   (case@,1
+    (dot@6 x~1 dtype@1)
+    (of@,1
+     (ranges dtInt8@3)
+     (stmts@B
+      (call@C orderedLanes~C
+       (dot@2 x~1 i8@1)
+       (dot@8 o~1 i64@1)n@E lane@H descending@N)))
+    (of@,2
+     (ranges dtInt16@3)
+     (stmts@C
+      (call@C orderedLanes~C
+       (dot@2 x~1 i16@1)
+       (dot@9 o~1 i64@1)n@F lane@I descending@O)))
+    (of@,3
+     (ranges dtInt32@3)
+     (stmts@C
+      (call@C orderedLanes~C
+       (dot@2 x~1 i32@1)
+       (dot@9 o~1 i64@1)n@F lane@I descending@O)))
+    (of@,4
+     (ranges dtInt64@3)
+     (stmts@C
+      (call@C orderedLanes~C
+       (dot@2 x~1 i64@1)
+       (dot@9 o~1 i64@1)n@F lane@I descending@O)))
+    (of@,5
+     (ranges dtUint8@3)
+     (stmts@C
+      (call@C orderedLanes~C
+       (dot@2 x~1 u8@1)
+       (dot@8 o~1 i64@1)n@E lane@H descending@N)))
+    (of@,6
+     (ranges dtUint16@3)
+     (stmts@D
+      (call@C orderedLanes~C
+       (dot@2 x~1 u16@1)
+       (dot@9 o~1 i64@1)n@F lane@I descending@O)))
+    (of@,7
+     (ranges dtUint32@3)
+     (stmts@D
+      (call@C orderedLanes~C
+       (dot@2 x~1 u32@1)
+       (dot@9 o~1 i64@1)n@F lane@I descending@O)))
+    (of@,8
+     (ranges dtUint64@3)
+     (stmts@D
+      (call@C orderedLanes~C
+       (dot@2 x~1 u64@1)
+       (dot@9 o~1 i64@1)n@F lane@I descending@O)))
+    (of@,9
+     (ranges dtFloat32@3)
+     (stmts@E
+      (call@C orderedLanes~C
+       (dot@2 x~1 f32@1)
+       (dot@9 o~1 i64@1)n@F lane@I descending@O)))
+    (of@,A
+     (ranges dtFloat64@3)
+     (stmts@E
+      (call@C orderedLanes~C
+       (dot@2 x~1 f64@1)
+       (dot@9 o~1 i64@1)n@F lane@I descending@O)))
+    (of@,B
+     (ranges dtBool@3 dtComplex64@B dtComplex128@O)
+     (stmts@c
+      (discard .))))))
+ (proc@,3S searchIn@5 x . .
+  (params@E
+   (param@1 x . . Buffer@B .)
+   (param@4 probes . . Buffer@8 .)
+   (param@K right . . bool@7 .)
+   (param@X o . . Buffer@3 .)). . .
+  (stmts@2,1
+   (comment)
+   (case@,1
+    (dot@6 x~1 dtype@1)
+    (of@,1
+     (ranges dtInt8@3)
+     (stmts@B
+      (call@8 searched~8
+       (dot@2 x~1 i8@1)
+       (dot@D probes~6 i8@1)right@I
+       (dot@Q o~1 i64@1))))
+    (of@,2
+     (ranges dtInt16@3)
+     (stmts@C
+      (call@8 searched~8
+       (dot@2 x~1 i16@1)
+       (dot@E probes~6 i16@1)right@K
+       (dot@S o~1 i64@1))))
+    (of@,3
+     (ranges dtInt32@3)
+     (stmts@C
+      (call@8 searched~8
+       (dot@2 x~1 i32@1)
+       (dot@E probes~6 i32@1)right@K
+       (dot@S o~1 i64@1))))
+    (of@,4
+     (ranges dtInt64@3)
+     (stmts@C
+      (call@8 searched~8
+       (dot@2 x~1 i64@1)
+       (dot@E probes~6 i64@1)right@K
+       (dot@S o~1 i64@1))))
+    (of@,5
+     (ranges dtUint8@3)
+     (stmts@C
+      (call@8 searched~8
+       (dot@2 x~1 u8@1)
+       (dot@D probes~6 u8@1)right@I
+       (dot@Q o~1 i64@1))))
+    (of@,6
+     (ranges dtUint16@3)
+     (stmts@D
+      (call@8 searched~8
+       (dot@2 x~1 u16@1)
+       (dot@E probes~6 u16@1)right@K
+       (dot@S o~1 i64@1))))
+    (of@,7
+     (ranges dtUint32@3)
+     (stmts@D
+      (call@8 searched~8
+       (dot@2 x~1 u32@1)
+       (dot@E probes~6 u32@1)right@K
+       (dot@S o~1 i64@1))))
+    (of@,8
+     (ranges dtUint64@3)
+     (stmts@D
+      (call@8 searched~8
+       (dot@2 x~1 u64@1)
+       (dot@E probes~6 u64@1)right@K
+       (dot@S o~1 i64@1))))
+    (of@,9
+     (ranges dtFloat32@3)
+     (stmts@E
+      (call@8 searched~8
+       (dot@2 x~1 f32@1)
+       (dot@E probes~6 f32@1)right@K
+       (dot@S o~1 i64@1))))
+    (of@,A
+     (ranges dtFloat64@3)
+     (stmts@E
+      (call@8 searched~8
+       (dot@2 x~1 f64@1)
+       (dot@E probes~6 f64@1)right@K
+       (dot@S o~1 i64@1))))
+    (of@,B
+     (ranges dtBool@3 dtComplex64@B dtComplex128@O)
+     (stmts@c
+      (discard .)))))))

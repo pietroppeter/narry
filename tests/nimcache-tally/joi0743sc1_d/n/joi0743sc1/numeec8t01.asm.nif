@@ -1,0 +1,59 @@
+(.nif27)
+(.indexat 688              )
+(stmts
+ (arch x64)
+ (type :`t.0.IApointerZSEAcdeclZAfalseZAR18.ariqv3zzs
+  (proctype
+   (params
+    (param :`p0.0
+     (rdi)
+     (ptr
+      (void))))
+   (result)
+   (clobber
+    (rax)
+    (rsi)
+    (rdx)
+    (rcx)
+    (r8)
+    (r9)
+    (r10)
+    (r11))))
+ (type :Release.0.
+  (proctype
+   (params
+    (param :`p0.0
+     (rdi)
+     (ptr
+      (void))))
+   (result)
+   (clobber
+    (rax)
+    (rsi)
+    (rdx)
+    (rcx)
+    (r8)
+    (r9)
+    (r10)
+    (r11))))
+ (proc :nobody.0.
+  (params
+   (param :`p0.0
+    (rdi)
+    (ptr
+     (void))))
+  (result)
+  (clobber
+   (rax)
+   (rsi)
+   (rdx)
+   (rcx)
+   (r8)
+   (r9)
+   (r10)
+   (r11))
+  (stmts
+   (ret))))(.index
+ (x `t.0.IApointerZSEAcdeclZAfalseZAR18.ariqv3zzs 56)
+ (x Release.0. 237)
+ (x nobody.0. 202))

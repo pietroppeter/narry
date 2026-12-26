@@ -1,0 +1,1512 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/withnumbers.nim
+ (comment)
+ (import@,4 dtypes@7 scalars@F complexnumbers@O ops@e backend@j functions@s beside@13 defaults@1B)
+ (import@,5
+  (infix@D / compat~6 failing@1))
+ (include@,6
+  (infix@E / compat~6 canfail@1))
+ (proc@,A add@5 x . .
+  (params@9
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . float@4 .))Array@O
+  (pragmas@d canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,C result~7
+    (call@5 add~3 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,P add@5 x . .
+  (params@9
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@b canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@5 add~3 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,S add@5 x . .
+  (params@9
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . .
+    (at@B Complex~7 float@1).))Array@X
+  (pragmas@m canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@5 add~3 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,V add@5 x . .
+  (params@9
+   (param@1 x1 . . float@4 .)
+   (param@C x2 . . Array@4 .))Array@O
+  (pragmas@d canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@5 add~3
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,Y add@5 x . .
+  (params@9
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@b canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@5 add~3
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,b add@5 x . .
+  (params@9
+   (param@1 x1 . .
+    (at@B Complex~7 float@1).)
+   (param@L x2 . . Array@4 .))Array@X
+  (pragmas@m canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@5 add~3
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,f subtract@5 x . .
+  (params@E
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . float@4 .))Array@O
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,8 result~7
+    (call@A subtract~8 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,q subtract@5 x . .
+  (params@E
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@g canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@A subtract~8 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,t subtract@5 x . .
+  (params@E
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . .
+    (at@B Complex~7 float@1).))Array@X
+  (pragmas@r canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@A subtract~8 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,w subtract@5 x . .
+  (params@E
+   (param@1 x1 . . float@4 .)
+   (param@C x2 . . Array@4 .))Array@O
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@A subtract~8
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,z subtract@5 x . .
+  (params@E
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@g canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@A subtract~8
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,12 subtract@5 x . .
+  (params@E
+   (param@1 x1 . .
+    (at@B Complex~7 float@1).)
+   (param@L x2 . . Array@4 .))Array@X
+  (pragmas@r canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@A subtract~8
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,16 multiply@5 x . .
+  (params@E
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . float@4 .))Array@O
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,8 result~7
+    (call@A multiply~8 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,1H multiply@5 x . .
+  (params@E
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@g canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@A multiply~8 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,1K multiply@5 x . .
+  (params@E
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . .
+    (at@B Complex~7 float@1).))Array@X
+  (pragmas@r canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@A multiply~8 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,1N multiply@5 x . .
+  (params@E
+   (param@1 x1 . . float@4 .)
+   (param@C x2 . . Array@4 .))Array@O
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@A multiply~8
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,1Q multiply@5 x . .
+  (params@E
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@g canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@A multiply~8
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,1T multiply@5 x . .
+  (params@E
+   (param@1 x1 . .
+    (at@B Complex~7 float@1).)
+   (param@L x2 . . Array@4 .))Array@X
+  (pragmas@r canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@A multiply~8
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,1X divide@5 x . .
+  (params@C
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . float@4 .))Array@O
+  (pragmas@g canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,9 result~7
+    (call@8 divide~6 x1@1
+     (call@B beside~6 bDivide@1 x1@A x2@E)))))
+ (proc@,1j divide@5 x . .
+  (params@C
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@e canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@8 divide~6 x1@1
+     (call@B beside~6 bDivide@1 x1@A x2@E)))))
+ (proc@,1m divide@5 x . .
+  (params@C
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . .
+    (at@B Complex~7 float@1).))Array@X
+  (pragmas@p canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@8 divide~6 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,1p divide@5 x . .
+  (params@C
+   (param@1 x1 . . float@4 .)
+   (param@C x2 . . Array@4 .))Array@O
+  (pragmas@g canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@8 divide~6
+     (call@7 beside~6 bDivide@1 x2@A x1@E)x2@Q))))
+ (proc@,1s divide@5 x . .
+  (params@C
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@e canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@8 divide~6
+     (call@7 beside~6 bDivide@1 x2@A x1@E)x2@Q))))
+ (proc@,1v divide@5 x . .
+  (params@C
+   (param@1 x1 . .
+    (at@B Complex~7 float@1).)
+   (param@L x2 . . Array@4 .))Array@X
+  (pragmas@p canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@8 divide~6
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,1z floorDivide@5 x . .
+  (params@H
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . float@4 .))Array@O
+  (pragmas@l canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,8 result~7
+    (call@D floorDivide~B x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,2A floorDivide@5 x . .
+  (params@H
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@j canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@D floorDivide~B x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,2D floorDivide@5 x . .
+  (params@H
+   (param@1 x1 . . float@4 .)
+   (param@C x2 . . Array@4 .))Array@O
+  (pragmas@l canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@D floorDivide~B
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,2G floorDivide@5 x . .
+  (params@H
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@j canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@D floorDivide~B
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,2K remainder@5 x . .
+  (params@F
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . float@4 .))Array@O
+  (pragmas@j canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,8 result~7
+    (call@B remainder~9 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,2V remainder@5 x . .
+  (params@F
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@B remainder~9 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,2Y remainder@5 x . .
+  (params@F
+   (param@1 x1 . . float@4 .)
+   (param@C x2 . . Array@4 .))Array@O
+  (pragmas@j canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@B remainder~9
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,2b remainder@5 x . .
+  (params@F
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@B remainder~9
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,2f pow@5 x . .
+  (params@9
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . float@4 .))Array@O
+  (pragmas@d canFail@2).
+  (stmts@2,1
+   (comment)
+   (if@,A
+    (elif@3
+     (call@9 isComplex~9
+      (call@6 dtype~5 x1@1))
+     (stmts@M
+      (asgn@7 result~7
+       (call@5 pow~3 x1@1
+        (call@B beside~6 x1@1 x2@5)))))
+    (elif@5,1
+     (call@B holdsFloats~B x1@1)
+     (stmts@H
+      (asgn@7 result~7
+       (call@9 powerOf~7 x1@1 x2@5))))
+    (else@,2
+     (stmts@6
+      (asgn@7 result~7
+       (call@9 powerOf~7
+        (call@7 astype~6 x1@1
+         (call@B fitted~6 dtFloat64@1
+          (call@J backend~7 x1@1)))x2@j)))))))
+ (proc@,2u pow@5 x . .
+  (params@9
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@b canFail@2).
+  (stmts@2,1
+   (if
+    (elif@3
+     (call@B holdsFloats~B x1@1)
+     (stmts@H
+      (asgn@7 result~7
+       (call@5 pow~3 x1@1
+        (call@A float~5 x2@1)))))
+    (elif@5,1
+     (infix@3 < x2~3 0@2)
+     (stmts@8
+      (call@4 fail~4 negativePower@1)))
+    (else@,2
+     (stmts@6
+      (asgn@7 result~7
+       (call@5 pow~3 x1@1
+        (call@B beside~6 x1@1 x2@5))))))))
+ (proc@,2z pow@5 x . .
+  (params@9
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . .
+    (at@B Complex~7 float@1).))Array@X
+  (pragmas@m canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@5 pow~3 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,32 pow@5 x . .
+  (params@9
+   (param@1 x1 . . float@4 .)
+   (param@C x2 . . Array@4 .))Array@O
+  (pragmas@d canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@5 pow~3
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,35 pow@5 x . .
+  (params@9
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@b canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@5 pow~3
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,38 pow@5 x . .
+  (params@9
+   (param@1 x1 . .
+    (at@B Complex~7 float@1).)
+   (param@L x2 . . Array@4 .))Array@X
+  (pragmas@m canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@5 pow~3
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,3E equal@5 x . .
+  (params@B
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . float@4 .))Array@O
+  (pragmas@f canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,A result~7
+    (call@7 equal~5 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,3R equal@5 x . .
+  (params@B
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@d canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 equal~5 x1@1
+     (call@B beside~6 x1@1 x2@5
+      (vv@J comparing~A true@2))))))
+ (proc@,3U equal@5 x . .
+  (params@B
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . .
+    (at@B Complex~7 float@1).))Array@X
+  (pragmas@o canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 equal~5 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,3X equal@5 x . .
+  (params@B
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . bool@4 .))Array@N
+  (pragmas@e canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 equal~5 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,3a equal@5 x . .
+  (params@B
+   (param@1 x1 . . float@4 .)
+   (param@C x2 . . Array@4 .))Array@O
+  (pragmas@f canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 equal~5
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,3d equal@5 x . .
+  (params@B
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@d canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 equal~5
+     (call@7 beside~6 x2@1 x1@5
+      (vv@J comparing~A true@2))x2@Z))))
+ (proc@,3g equal@5 x . .
+  (params@B
+   (param@1 x1 . .
+    (at@B Complex~7 float@1).)
+   (param@L x2 . . Array@4 .))Array@X
+  (pragmas@o canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 equal~5
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,3j equal@5 x . .
+  (params@B
+   (param@1 x1 . . bool@4 .)
+   (param@B x2 . . Array@4 .))Array@N
+  (pragmas@e canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 equal~5
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,3n notEqual@5 x . .
+  (params@E
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . float@4 .))Array@O
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,8 result~7
+    (call@A notEqual~8 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,3y notEqual@5 x . .
+  (params@E
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@g canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@A notEqual~8 x1@1
+     (call@B beside~6 x1@1 x2@5
+      (vv@J comparing~A true@2))))))
+ (proc@,41 notEqual@5 x . .
+  (params@E
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . .
+    (at@B Complex~7 float@1).))Array@X
+  (pragmas@r canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@A notEqual~8 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,44 notEqual@5 x . .
+  (params@E
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . bool@4 .))Array@N
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@A notEqual~8 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,47 notEqual@5 x . .
+  (params@E
+   (param@1 x1 . . float@4 .)
+   (param@C x2 . . Array@4 .))Array@O
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@A notEqual~8
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,4A notEqual@5 x . .
+  (params@E
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@g canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@A notEqual~8
+     (call@7 beside~6 x2@1 x1@5
+      (vv@J comparing~A true@2))x2@Z))))
+ (proc@,4D notEqual@5 x . .
+  (params@E
+   (param@1 x1 . .
+    (at@B Complex~7 float@1).)
+   (param@L x2 . . Array@4 .))Array@X
+  (pragmas@r canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@A notEqual~8
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,4G notEqual@5 x . .
+  (params@E
+   (param@1 x1 . . bool@4 .)
+   (param@B x2 . . Array@4 .))Array@N
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@A notEqual~8
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,4K less@5 x . .
+  (params@A
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . float@4 .))Array@O
+  (pragmas@e canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,9 result~7
+    (call@6 less~4 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,4W less@5 x . .
+  (params@A
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@c canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@6 less~4 x1@1
+     (call@B beside~6 x1@1 x2@5
+      (vv@J comparing~A true@2))))))
+ (proc@,4Z less@5 x . .
+  (params@A
+   (param@1 x1 . . float@4 .)
+   (param@C x2 . . Array@4 .))Array@O
+  (pragmas@e canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@6 less~4
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,4c less@5 x . .
+  (params@A
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@c canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@6 less~4
+     (call@7 beside~6 x2@1 x1@5
+      (vv@J comparing~A true@2))x2@Z))))
+ (proc@,4g lessEqual@5 x . .
+  (params@F
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . float@4 .))Array@O
+  (pragmas@j canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,9 result~7
+    (call@B lessEqual~9 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,4s lessEqual@5 x . .
+  (params@F
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@B lessEqual~9 x1@1
+     (call@B beside~6 x1@1 x2@5
+      (vv@J comparing~A true@2))))))
+ (proc@,4v lessEqual@5 x . .
+  (params@F
+   (param@1 x1 . . float@4 .)
+   (param@C x2 . . Array@4 .))Array@O
+  (pragmas@j canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@B lessEqual~9
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,4y lessEqual@5 x . .
+  (params@F
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@B lessEqual~9
+     (call@7 beside~6 x2@1 x1@5
+      (vv@J comparing~A true@2))x2@Z))))
+ (proc@,52 greater@5 x . .
+  (params@D
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . float@4 .))Array@O
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,9 result~7
+    (call@9 greater~7 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,5E greater@5 x . .
+  (params@D
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@f canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@9 greater~7 x1@1
+     (call@B beside~6 x1@1 x2@5
+      (vv@J comparing~A true@2))))))
+ (proc@,5H greater@5 x . .
+  (params@D
+   (param@1 x1 . . float@4 .)
+   (param@C x2 . . Array@4 .))Array@O
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@9 greater~7
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,5K greater@5 x . .
+  (params@D
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@f canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@9 greater~7
+     (call@7 beside~6 x2@1 x1@5
+      (vv@J comparing~A true@2))x2@Z))))
+ (proc@,5O greaterEqual@5 x . .
+  (params@I
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . float@4 .))Array@O
+  (pragmas@m canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,9 result~7
+    (call@E greaterEqual~C x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,5a greaterEqual@5 x . .
+  (params@I
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@k canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@E greaterEqual~C x1@1
+     (call@B beside~6 x1@1 x2@5
+      (vv@J comparing~A true@2))))))
+ (proc@,5d greaterEqual@5 x . .
+  (params@I
+   (param@1 x1 . . float@4 .)
+   (param@C x2 . . Array@4 .))Array@O
+  (pragmas@m canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@E greaterEqual~C
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,5g greaterEqual@5 x . .
+  (params@I
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@k canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@E greaterEqual~C
+     (call@7 beside~6 x2@1 x1@5
+      (vv@J comparing~A true@2))x2@Z))))
+ (proc@,5m logicalAnd@5 x . .
+  (params@G
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . bool@4 .))Array@N
+  (pragmas@j canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,9 result~7
+    (call@C logicalAnd~A x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,5y logicalAnd@5 x . .
+  (params@G
+   (param@1 x1 . . bool@4 .)
+   (param@B x2 . . Array@4 .))Array@N
+  (pragmas@j canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@C logicalAnd~A
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,62 logicalOr@5 x . .
+  (params@F
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . bool@4 .))Array@N
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,9 result~7
+    (call@B logicalOr~9 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,6E logicalOr@5 x . .
+  (params@F
+   (param@1 x1 . . bool@4 .)
+   (param@B x2 . . Array@4 .))Array@N
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@B logicalOr~9
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,6I logicalXor@5 x . .
+  (params@G
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . bool@4 .))Array@N
+  (pragmas@j canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,9 result~7
+    (call@C logicalXor~A x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,6U logicalXor@5 x . .
+  (params@G
+   (param@1 x1 . . bool@4 .)
+   (param@B x2 . . Array@4 .))Array@N
+  (pragmas@j canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@C logicalXor~A
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,6Y bitwiseAnd@5 x . .
+  (params@G
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,8 result~7
+    (call@C bitwiseAnd~A x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,6j bitwiseAnd@5 x . .
+  (params@G
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . bool@4 .))Array@N
+  (pragmas@j canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@C bitwiseAnd~A x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,6m bitwiseAnd@5 x . .
+  (params@G
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@C bitwiseAnd~A
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,6p bitwiseAnd@5 x . .
+  (params@G
+   (param@1 x1 . . bool@4 .)
+   (param@B x2 . . Array@4 .))Array@N
+  (pragmas@j canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@C bitwiseAnd~A
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,6t bitwiseOr@5 x . .
+  (params@F
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,8 result~7
+    (call@B bitwiseOr~9 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,74 bitwiseOr@5 x . .
+  (params@F
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . bool@4 .))Array@N
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@B bitwiseOr~9 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,77 bitwiseOr@5 x . .
+  (params@F
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@B bitwiseOr~9
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,7A bitwiseOr@5 x . .
+  (params@F
+   (param@1 x1 . . bool@4 .)
+   (param@B x2 . . Array@4 .))Array@N
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@B bitwiseOr~9
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,7E bitwiseXor@5 x . .
+  (params@G
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,8 result~7
+    (call@C bitwiseXor~A x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,7P bitwiseXor@5 x . .
+  (params@G
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . bool@4 .))Array@N
+  (pragmas@j canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@C bitwiseXor~A x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,7S bitwiseXor@5 x . .
+  (params@G
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@C bitwiseXor~A
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,7V bitwiseXor@5 x . .
+  (params@G
+   (param@1 x1 . . bool@4 .)
+   (param@B x2 . . Array@4 .))Array@N
+  (pragmas@j canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@C bitwiseXor~A
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,7Z bitwiseLeftShift@5 x . .
+  (params@M
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@o canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,8 result~7
+    (call@I bitwiseLeftShift~G x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,7k bitwiseLeftShift@5 x . .
+  (params@M
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@o canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@I bitwiseLeftShift~G
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,7o bitwiseRightShift@5 x . .
+  (params@N
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@p canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,8 result~7
+    (call@J bitwiseRightShift~H x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,7z bitwiseRightShift@5 x . .
+  (params@N
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@p canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@J bitwiseRightShift~H
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,85 maximum@5 x . .
+  (params@D
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . float@4 .))Array@O
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,9 result~7
+    (call@9 maximum~7 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,8H maximum@5 x . .
+  (params@D
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@f canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@9 maximum~7 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,8K maximum@5 x . .
+  (params@D
+   (param@1 x1 . . float@4 .)
+   (param@C x2 . . Array@4 .))Array@O
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@9 maximum~7
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,8N maximum@5 x . .
+  (params@D
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@f canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@9 maximum~7
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,8Q minimum@5 x . .
+  (params@D
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . float@4 .))Array@O
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,8 result~7
+    (call@9 minimum~7 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,8b minimum@5 x . .
+  (params@D
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@f canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@9 minimum~7 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,8e minimum@5 x . .
+  (params@D
+   (param@1 x1 . . float@4 .)
+   (param@C x2 . . Array@4 .))Array@O
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@9 minimum~7
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,8h minimum@5 x . .
+  (params@D
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@f canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@9 minimum~7
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,8k atan2@5 x . .
+  (params@B
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . float@4 .))Array@O
+  (pragmas@f canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,8 result~7
+    (call@7 atan2~5 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,8v atan2@5 x . .
+  (params@B
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@d canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 atan2~5 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,8y atan2@5 x . .
+  (params@B
+   (param@1 x1 . . float@4 .)
+   (param@C x2 . . Array@4 .))Array@O
+  (pragmas@f canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 atan2~5
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,91 atan2@5 x . .
+  (params@B
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@d canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 atan2~5
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,94 hypot@5 x . .
+  (params@B
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . float@4 .))Array@O
+  (pragmas@f canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,8 result~7
+    (call@7 hypot~5 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,9F hypot@5 x . .
+  (params@B
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@d canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 hypot~5 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,9I hypot@5 x . .
+  (params@B
+   (param@1 x1 . . float@4 .)
+   (param@C x2 . . Array@4 .))Array@O
+  (pragmas@f canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 hypot~5
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,9L hypot@5 x . .
+  (params@B
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@d canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 hypot~5
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,9O logaddexp@5 x . .
+  (params@F
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . float@4 .))Array@O
+  (pragmas@j canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,8 result~7
+    (call@B logaddexp~9 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,9Z logaddexp@5 x . .
+  (params@F
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@B logaddexp~9 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,9c logaddexp@5 x . .
+  (params@F
+   (param@1 x1 . . float@4 .)
+   (param@C x2 . . Array@4 .))Array@O
+  (pragmas@j canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@B logaddexp~9
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,9f logaddexp@5 x . .
+  (params@F
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@B logaddexp~9
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,9i copysign@5 x . .
+  (params@E
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . float@4 .))Array@O
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,8 result~7
+    (call@A copysign~8 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,9t copysign@5 x . .
+  (params@E
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@g canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@A copysign~8 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,9w copysign@5 x . .
+  (params@E
+   (param@1 x1 . . float@4 .)
+   (param@C x2 . . Array@4 .))Array@O
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@A copysign~8
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,9z copysign@5 x . .
+  (params@E
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@g canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@A copysign~8
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,A2 nextafter@5 x . .
+  (params@F
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . float@4 .))Array@O
+  (pragmas@j canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,8 result~7
+    (call@B nextafter~9 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,AD nextafter@5 x . .
+  (params@F
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .))Array@M
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@B nextafter~9 x1@1
+     (call@B beside~6 x1@1 x2@5)))))
+ (proc@,AG nextafter@5 x . .
+  (params@F
+   (param@1 x1 . . float@4 .)
+   (param@C x2 . . Array@4 .))Array@O
+  (pragmas@j canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@B nextafter~9
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,AJ nextafter@5 x . .
+  (params@F
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .))Array@M
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@B nextafter~9
+     (call@7 beside~6 x2@1 x1@5)x2@H))))
+ (proc@,AM isin@5 x . .
+  (params@A
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .)
+   (param@L invert . . bool@8 false@F))Array@i
+  (pragmas@y canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,A result~7
+    (call@6 isin~4 x1@1
+     (call@B beside~6 x1@1 x2@5
+      (vv@J comparing~A true@2))invert@d))))
+ (proc@,AZ isin@5 x . .
+  (params@A
+   (param@1 x1 . . int@4 .)
+   (param@A x2 . . Array@4 .)
+   (param@L invert . . bool@8 false@F))Array@i
+  (pragmas@y canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@6 isin~4
+     (call@7 beside~6 x2@1 x1@5
+      (vv@J comparing~A true@2))x2@Z invert@d))))
+ (proc@,Ac where@5 x . .
+  (params@B
+   (param@1 condition . . Array@F .)
+   (param@C x1 . . Array@4 .)
+   (param@N x2 . . float@4 .))Array@Z
+  (pragmas@q canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,B result~7
+    (call@7 where~5 condition@1 x1@C
+     (call@M beside~6 x1@1 x2@5)))))
+ (proc@,Aq where@5 x . .
+  (params@B
+   (param@1 condition . . Array@F .)
+   (param@C x1 . . Array@4 .)
+   (param@N x2 . . int@4 .))Array@X
+  (pragmas@o canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 where~5 condition@1 x1@C
+     (call@M beside~6 x1@1 x2@5)))))
+ (proc@,At where@5 x . .
+  (params@B
+   (param@1 condition . . Array@F .)
+   (param@C x1 . . Array@4 .)
+   (param@N x2 . .
+    (at@B Complex~7 float@1).))Array@i
+  (pragmas@z canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 where~5 condition@1 x1@C
+     (call@M beside~6 x1@1 x2@5)))))
+ (proc@,Aw where@5 x . .
+  (params@B
+   (param@1 condition . . Array@B .)
+   (param@J x1 . .
+    (at@B Complex~7 float@1).)
+   (param@d x2 . . Array@4 .))Array@p
+  (pragmas@16 canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 where~5 condition@1
+     (call@I beside~6 x2@1 x1@5)x2@S))))
+ (proc@,Az where@5 x . .
+  (params@B
+   (param@1 condition . . Array@F .)
+   (param@C x1 . . Array@4 .)
+   (param@N x2 . . bool@4 .))Array@Y
+  (pragmas@p canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 where~5 condition@1 x1@C
+     (call@N asarray~7 x2@1
+      (call@C backend~7 x1@1))))))
+ (proc@,B2 where@5 x . .
+  (params@B
+   (param@1 condition . . Array@B .)
+   (param@J x1 . . float@4 .)
+   (param@U x2 . . Array@4 .))Array@g
+  (pragmas@x canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 where~5 condition@1
+     (call@I beside~6 x2@1 x1@5)x2@S))))
+ (proc@,B5 where@5 x . .
+  (params@B
+   (param@1 condition . . Array@B .)
+   (param@J x1 . . int@4 .)
+   (param@S x2 . . Array@4 .))Array@e
+  (pragmas@v canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 where~5 condition@1
+     (call@I beside~6 x2@1 x1@5)x2@S))))
+ (proc@,B8 where@5 x . .
+  (params@B
+   (param@1 condition . . Array@B .)
+   (param@J x1 . . bool@4 .)
+   (param@T x2 . . Array@4 .))Array@f
+  (pragmas@w canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 where~5 condition@1
+     (call@J asarray~7 x1@1
+      (call@C backend~7 x2@1))x2@c))))
+ (proc@,BB where@5 x . .
+  (params@B
+   (param@1 condition . . Array@B .)
+   (param@J x1 . . float@8 .)
+   (param@N x2 . . float@4 .))Array@Z
+  (pragmas@q canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 where~5 condition@1
+     (call@J asarray~7 x1@1
+      (vv@D backend~8
+       (call@9 backend~7 condition@1)))
+     (call@10 asarray~7 x2@1
+      (vv@D backend~8
+       (call@9 backend~7 condition@1)))))))
+ (proc@,BE where@5 x . .
+  (params@B
+   (param@1 condition . . Array@B .)
+   (param@J x1 . . int@8 .)
+   (param@N x2 . . int@4 .))Array@X
+  (pragmas@o canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 where~5 condition@1
+     (call@J asarray~7 x1@1
+      (vv@D backend~8
+       (call@9 backend~7 condition@1)))
+     (call@10 asarray~7 x2@1
+      (vv@D backend~8
+       (call@9 backend~7 condition@1)))))))
+ (proc@,BH where@5 x . .
+  (params@B
+   (param@1 condition . . Array@B .)
+   (param@J x1 . . bool@8 .)
+   (param@N x2 . . bool@4 .))Array@Y
+  (pragmas@p canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 where~5 condition@1
+     (call@J asarray~7 x1@1
+      (call@C backend~7 condition@1))
+     (call@q asarray~7 x2@1
+      (call@C backend~7 condition@1))))))
+ (proc@,BK clip@5 x . .
+  (params@A
+   (param@1 x . . Array@3 .)
+   (param@B min . . float@5 .)
+   (param@N max . . int@5
+    (call@F high~4 int@1)))Array@k
+  (pragmas@10 canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,C result~7
+    (call@9 maximum~7 x@1 min@4))
+   (if@,D
+    (elif@3
+     (infix@4 != max~4
+      (call@7 high~4 int@1))
+     (stmts@I
+      (asgn@7 result~7
+       (call@9 minimum~7 result@1 max@9)))))))
+ (proc@,Ba clip@5 x . .
+  (params@A
+   (param@1 x . . Array@3 .)
+   (param@B min . . int@5
+    (call@E low~3 int@1))
+   (param@W max . . float@5 .))Array@j
+  (pragmas@z canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7 x@2)
+   (if@,1
+    (elif@3
+     (infix@4 != min~4
+      (call@6 low~3 int@1))
+     (stmts@H
+      (asgn@7 result~7
+       (call@9 maximum~7 result@1 min@9)))))
+   (asgn@7,2 result~7
+    (call@9 minimum~7 result@1 max@9))))
+ (proc@,Bf clip@5 x . .
+  (params@A
+   (param@1 x . . Array@3 .)
+   (param@B min . . Array@5 .)
+   (param@N max . . float@5 .))Array@a
+  (pragmas@q canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@9 minimum~7
+     (call@8 maximum~7 x@1 min@4)max@I))))
+ (proc@,Bi clip@5 x . .
+  (params@A
+   (param@1 x . . Array@3 .)
+   (param@B min . . Array@5 .)
+   (param@N max . . int@5
+    (call@F high~4 int@1)))Array@k
+  (pragmas@10 canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@9 maximum~7 x@1 min@4))
+   (if@,1
+    (elif@3
+     (infix@4 != max~4
+      (call@7 high~4 int@1))
+     (stmts@I
+      (asgn@7 result~7
+       (call@9 minimum~7 result@1 max@9)))))))
+ (proc@,Bm clip@5 x . .
+  (params@A
+   (param@1 x . . Array@3 .)
+   (param@B min . . float@5 .)
+   (param@N max . . Array@5 .))Array@a
+  (pragmas@q canFail@2).
+  (stmts@2,2
+   (asgn@7 result~7
+    (call@9 minimum~7
+     (call@8 maximum~7
+      (call@7 astype~6 x@1
+       (call@A fitted~6
+        (call@B resultType~A
+         (call@6 dtype~5 x@1)
+         (call@G dtype~5 max@1))
+        (call@g backend~7 x@1))
+       (vv@11 copy~5 false@2))min@1I)max@1W))))
+ (proc@,Bq clip@5 x . .
+  (params@A
+   (param@1 x . . Array@3 .)
+   (param@B min . . int@5
+    (call@E low~3 int@1))
+   (param@W max . . Array@5 .))Array@j
+  (pragmas@z canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@8 astype~6 x@1
+     (call@A fitted~6
+      (call@B resultType~A
+       (call@6 dtype~5 x@1)
+       (call@G dtype~5 max@1))
+      (call@g backend~7 x@1))
+     (vv@11 copy~5 false@2)))
+   (if@,1
+    (elif@3
+     (infix@4 != min~4
+      (call@6 low~3 int@1))
+     (stmts@H
+      (asgn@7 result~7
+       (call@9 maximum~7 result@1 min@9)))))
+   (asgn@7,2 result~7
+    (call@9 minimum~7 result@1 max@9))))
+ (proc@,Bv searchsorted@5 x . .
+  (params@I
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . float@4 .)
+   (param@N side . . string@6 "left"@F))Array@l
+  (pragmas@19 canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,9 result~7
+    (call@E searchsorted~C x1@1
+     (call@B beside~6 x1@1 x2@5)side@L))))
+ (proc@,C7 searchsorted@5 x . .
+  (params@I
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .)
+   (param@L side . . string@6 "left"@F))Array@j
+  (pragmas@17 canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@E searchsorted~C x1@1
+     (call@B beside~6 x1@1 x2@5
+      (vv@J comparing~A true@2))side@d))))
+ (proc@,CA searchsorted@5 x . .
+  (params@I
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . float@4 .)
+   (param@N sorter . . Array@8 .)
+   (param@c side . . string@6 "left"@F))Array@10
+  (pragmas@1O canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@E searchsorted~C x1@1
+     (call@B beside~6 x1@1 x2@5)sorter@L side@T))))
+ (proc@,CD searchsorted@5 x . .
+  (params@I
+   (param@1 x1 . . Array@4 .)
+   (param@C x2 . . int@4 .)
+   (param@L sorter . . Array@8 .)
+   (param@a side . . string@6 "left"@F))Array@y
+  (pragmas@1M canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@E searchsorted~C x1@1
+     (call@B beside~6 x1@1 x2@5
+      (vv@J comparing~A true@2))sorter@d side@l))))
+ (proc@,CI complex@5 x . .
+  (params@D
+   (param@1 re . . Array@4 .)
+   (param@C im . . float@4 .))Array@O
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,8 result~7
+    (call@9 complex~7 re@1
+     (call@B beside~6 re@1 im@5)))))
+ (proc@,CT complex@5 x . .
+  (params@D
+   (param@1 re . . Array@4 .)
+   (param@C im . . int@4 .))Array@M
+  (pragmas@f canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@9 complex~7 re@1
+     (call@B beside~6 re@1 im@5)))))
+ (proc@,CW complex@5 x . .
+  (params@D
+   (param@1 re . . float@4 .)
+   (param@C im . . Array@4 .))Array@O
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@9 complex~7
+     (call@7 beside~6 im@1 re@5)im@H))))
+ (proc@,CZ complex@5 x . .
+  (params@D
+   (param@1 re . . int@4 .)
+   (param@A im . . Array@4 .))Array@M
+  (pragmas@f canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@9 complex~7
+     (call@7 beside~6 im@1 re@5)im@H)))))

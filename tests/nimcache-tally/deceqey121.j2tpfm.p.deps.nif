@@ -1,0 +1,12 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-deps")
+(stmts
+ (import dtypes values shapes backend functions factors schur systems defaults)
+ (import
+  (infix / compat
+   (bracket rows failing handing)))
+ (fromimport
+  (infix / std math)sqrt ln round)
+ (include
+  (infix / compat canfail)))

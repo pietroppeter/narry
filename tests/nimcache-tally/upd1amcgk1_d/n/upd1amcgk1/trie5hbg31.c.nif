@@ -1,0 +1,62 @@
+(.nif27)
+(.indexat 1172             )
+(stmts@,1,/root/.local/nimony/lib/std/math/trig.nim
+ (type@b,P,/root/.local/nimony/lib/std/system/openarrays.nim :openArray.0.I6zi0dv. .
+  (object~A,~J .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (u@T,2z,/root/.local/nimony/lib/std/math/trig.nim 64)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@E,1C :`t.0.IAarrayAuS64ZS50. .
+  (array
+   (u@5 64)50@5))
+ (type@C,2I :`t.0.IAarrayAfS64ZS13.spe4dhpe8 .
+  (array
+   (f@5 64)13@5))
+ (type@O,2y :`t.0.IAarrayAuS64ZS53. .
+  (array
+   (u@5 64)53@5))
+ (type@Z,32 :`t.0.IAtupleAfS64ZAfS64. .
+  (object .
+   (fld@n :fld.0 .
+    (f 64))
+   (fld@n :fld.1 .
+    (f 64))))
+ (type@E,3h :`t.0.IAtupleAiS64ZAfS64ZAfS64. .
+  (object .
+   (fld@N :fld.0 .
+    (i 64))
+   (fld@a :fld.1 .
+    (f 64))
+   (fld@a :fld.2 .
+    (f 64))))
+ (type@A,3o :`t.0.IAarrayAuS64ZS3. .
+  (array
+   (u@O,~q 64)3@O,~q))
+ (type@I,4r :`t.0.IAarrayAuS64ZS12. .
+  (array
+   (u@A 64)12@A))
+ (type@H,93 :`t.0.IAarrayAfS64ZS5. .
+  (array
+   (f@4 64)5@4))
+ (type@D,9D :`t.0.IAarrayAfS64ZS11. .
+  (array
+   (f@5 64)11@5))
+ (type@E,A7 :`t.0.IAtupleAfS32ZAfS32. .
+  (object .
+   (fld@Q :fld.0 .
+    (f 32))
+   (fld@Q :fld.1 .
+    (f 32)))))(.index@,1,/root/.local/nimony/lib/std/math/trig.nim
+ (h openArray.0.I6zi0dv. 89)
+ (h `t.0.IAarrayAuS64ZS50. 231)
+ (h `t.0.IAarrayAfS64ZS13.spe4dhpe8 65)
+ (h `t.0.IAarrayAuS64ZS53. 74)
+ (h `t.0.IAtupleAfS64ZAfS64. 65)
+ (h `t.0.IAtupleAiS64ZAfS64ZAfS64. 116)
+ (h `t.0.IAarrayAuS64ZS3. 153)
+ (h `t.0.IAarrayAuS64ZS12. 69)
+ (h `t.0.IAarrayAfS64ZS5. 65)
+ (h `t.0.IAarrayAfS64ZS11. 63)
+ (h `t.0.IAtupleAfS32ZAfS32. 65))

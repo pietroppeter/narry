@@ -1,0 +1,11 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-deps")
+(stmts
+ (import
+  (prefix \2E\2E/ complexnumbers)
+  (prefix \2E\2E/ backend))
+ (import cpubackend)
+ (import rows failing)
+ (include canfail)
+ (export rows))

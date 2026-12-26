@@ -1,0 +1,21 @@
+(.nif27)
+(.indexat 2823             )
+(stmts@,1,../reference/values/finfo_values.nim
+ (dce
+  (roots)
+  (uses finfoCases.0. string.0.sysvq0asl strlit.0.I14922629516318237531.)
+  (uses strlit.0.I14922629516318237531. LongString.0.sysvq0asl)
+  (offers strlit.0.I14922629516318237531.))
+ (const@K,2 :strlit.0.I14922629516318237531. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 1891)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "narry-reference 1\0Anumpy 2.5.5\0Afunction finfo\0Acase float32/bits\0Atol 0\0Ain x float32 0 \3A\0Aarg field str bits\0Aout int64 - \3A 32\0Acase float32/eps\0Atol 0\0Ain x float32 0 \3A\0Aarg field str eps\0Aout float32 - \3A 34000000\0Acase float32/max\0Atol 0\0Ain x float32 0 \3A\0Aarg field str max\0Aout float32 - \3A 7f7fffff\0Acase float32/min\0Atol 0\0Ain x float32 0 \3A\0Aarg field str min\0Aout float32 - \3A ff7fffff\0Acase float32/smallest_normal\0Atol 0\0Ain x float32 0 \3A\0Aarg field str smallest_normal\0Aout float32 - \3A 00800000\0Acase float64/bits\0Atol 0\0Ain x float64 0 \3A\0Aarg field str bits\0Aout int64 - \3A 64\0Acase float64/eps\0Atol 0\0Ain x float64 0 \3A\0Aarg field str eps\0Aout float64 - \3A 3cb0000000000000\0Acase float64/max\0Atol 0\0Ain x float64 0 \3A\0Aarg field str max\0Aout float64 - \3A 7fefffffffffffff\0Acase float64/min\0Atol 0\0Ain x float64 0 \3A\0Aarg field str min\0Aout float64 - \3A ffefffffffffffff\0Acase float64/smallest_normal\0Atol 0\0Ain x float64 0 \3A\0Aarg field str smallest_normal\0Aout float64 - \3A 0010000000000000\0Acase complex64/bits\0Atol 0\0Ain x complex64 0 \3A\0Aarg field str bits\0Aout int64 - \3A 32\0Acase complex64/eps\0Atol 0\0Ain x complex64 0 \3A\0Aarg field str eps\0Aout float32 - \3A 34000000\0Acase complex64/max\0Atol 0\0Ain x complex64 0 \3A\0Aarg field str max\0Aout float32 - \3A 7f7fffff\0Acase complex64/min\0Atol 0\0Ain x complex64 0 \3A\0Aarg field str min\0Aout float32 - \3A ff7fffff\0Acase complex64/smallest_normal\0Atol 0\0Ain x complex64 0 \3A\0Aarg field str smallest_normal\0Aout float32 - \3A 00800000\0Acase complex128/bits\0Atol 0\0Ain x complex128 0 \3A\0Aarg field str bits\0Aout int64 - \3A 64\0Acase complex128/eps\0Atol 0\0Ain x complex128 0 \3A\0Aarg field str eps\0Aout float64 - \3A 3cb0000000000000\0Acase complex128/max\0Atol 0\0Ain x complex128 0 \3A\0Aarg field str max\0Aout float64 - \3A 7fefffffffffffff\0Acase complex128/min\0Atol 0\0Ain x complex128 0 \3A\0Aarg field str min\0Aout float64 - \3A ffefffffffffffff\0Acase complex128/smallest_normal\0Atol 0\0Ain x complex128 0 \3A\0Aarg field str smallest_normal\0Aout float64 - \3A 0010000000000000\0A")))
+ (const@G,2 :finfoCases.0.~A .~A string.0.sysvq0asl
+  (oconstr@4 string.0.sysvq0asl
+   (kv bytes.0 8227365626727984894u)
+   (kv more.0
+    (addr strlit.0.I14922629516318237531.)))))(.index@,1,../reference/values/finfo_values.nim
+ (h strlit.0.I14922629516318237531. 282)
+ (h finfoCases.0. 2359))

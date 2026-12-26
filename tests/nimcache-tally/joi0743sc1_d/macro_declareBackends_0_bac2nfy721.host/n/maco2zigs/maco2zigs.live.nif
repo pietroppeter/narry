@@ -1,0 +1,4 @@
+(stmts
+ (resolved)
+ (live
+  (mod "maco2zigs" `argc.0.maco2zigs `argv.0.maco2zigs `cchar.0.maco2zigs `cmdCount.0.maco2zigs `cmdLine.0.maco2zigs `envp.0.maco2zigs `ini.0.maco2zigs `iniGuard.0.maco2zigs `main.0.maco2zigs `nimEnviron.0.maco2zigs)))

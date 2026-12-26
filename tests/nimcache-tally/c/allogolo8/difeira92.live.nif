@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I7505055385687287319" strlit.0.I7505055385687287319.difeira92))
+ (live
+  (mod "difeira92" diffCases.0.difeira92 strlit.0.I7505055385687287319.difeira92)))

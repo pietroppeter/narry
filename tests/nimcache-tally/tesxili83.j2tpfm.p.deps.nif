@@ -1,0 +1,40 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-deps")
+(stmts
+ (import
+  (infix / std assertions))
+ (import narry)
+ (import
+  (infix / one_loop asked))
+ (import
+  (infix / one_loop plain))
+ (import
+  (infix / one_loop asked_formulas))
+ (import
+  (infix /
+   (prefix \2E\2E/ formulas)formulas))
+ (import
+  (infix as
+   (infix /
+    (prefix \2E\2E/ reference)formulas)values))
+ (import
+  (infix /
+   (prefix \2E\2E/ tools)referee))
+ (import
+  (when
+   (call defined nimony))
+  (infix / std syncio))
+ (fromimport
+  (when
+   (infix and
+    (infix and
+     (call defined nimony)
+     (call defined narryCountLoops))
+    (prefix not
+     (call defined narryLibrary))))
+  (infix /
+   (infix / narry compat)onepass)joinedLoops stepByStep)
+ (include
+  (infix /
+   (infix / narry compat)canfail)))

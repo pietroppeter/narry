@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I8682589851166076696" strlit.0.I8682589851166076696.bitzl3cqt))
+ (live
+  (mod "bitzl3cqt" bitwiseLeftShiftCases.0.bitzl3cqt strlit.0.I8682589851166076696.bitzl3cqt)))

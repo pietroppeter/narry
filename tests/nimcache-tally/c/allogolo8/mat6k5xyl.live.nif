@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I2713675623182146477" strlit.0.I2713675623182146477.mat6k5xyl))
+ (live
+  (mod "mat6k5xyl" matmulCases.0.mat6k5xyl strlit.0.I2713675623182146477.mat6k5xyl)))

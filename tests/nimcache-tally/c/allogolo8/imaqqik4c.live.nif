@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I15703595696839878267" strlit.0.I15703595696839878267.imaqqik4c))
+ (live
+  (mod "imaqqik4c" imagCases.0.imaqqik4c strlit.0.I15703595696839878267.imaqqik4c)))

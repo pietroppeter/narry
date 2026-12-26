@@ -1,0 +1,109 @@
+(.nif27)
+(.indexat 2487             )
+(stmts@,1,test_two_compilers.nim
+ (type@7,8 :Pair.0.~5 .~5
+  (object@2 .
+   (fld~5,1 :x.0 .
+    (f@6 64))
+   (fld~2,1 :y.0 .
+    (f@3 64))))
+ (gvar@4,H :p.0. . Pair.0.@B,~6 .@B,~6)
+ (proc@C,G :twice.0.Iphm9501.
+  (params@A,~3
+   (param@1 :a.5 .
+    (i 64)))
+  (i@B,~3 64)
+  (pragmas
+   (smry
+    (param 0 0 reads)))
+  (stmts~A,~2
+   (var@7 :result.2 .
+    (i 64).)
+   (asgn@7 result.2
+    (add@4
+     (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)a.5~2 a.5@2))
+   (ret@D result.2)))
+ (proc@D,H :twice.0.I3unriw1.
+  (params@9,~4
+   (param@1 :a.6 . Pair.0.~8,~2))Pair.0.@2,~6
+  (pragmas
+   (smry
+    (param 0 0 reads)))
+  (stmts~B,~3
+   (var@7 :result.3 . Pair.0.@6,~3 .@6,~3)
+   (scope@7
+    (scope@K,~3
+     (asgn@4 result.3
+      (oconstr Pair.0.~I
+       (kv@2 x.0~1
+        (add@6
+         (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+         (dot~3 a.6~R,3 x.0 0)
+         (dot@3 a.6~T,3 x.0 0)))
+       (kv@G y.0~1
+        (add@6
+         (f@G,3p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+         (dot~3 a.6~f,3 y.0 0)
+         (dot@3 a.6~h,3 y.0 0)))))
+     (lab :returnLabel`h.4)))
+   (ret@D result.3)))
+ (gvar :`iniGuard.0. .
+  (bool).)
+ (proc :`ini.0.
+  (params).
+  (pragmas
+   (noinline)
+   (smry writeGlobal callsUnknown))
+  (stmts
+   (if
+    (elif `iniGuard.0.
+     (stmts
+      (ret .))))
+   (asgn `iniGuard.0.
+    (true))
+   (call `ini.0.sysvq0asl)
+   (call `ini.0.syn1lfpjv)
+   (var@7,G :`x.0 .
+    (i 64)
+    (call twice.0.Iphm9501. 21@6))
+   (ite@4,X,/root/.local/nimony/lib/std/assertions.nim
+    (not@3
+     (eq@H,H,test_two_compilers.nim `x.0~A 42@3))
+    (stmts@2,1
+     (scope
+      (call failedAssertImpl.0.assy765wm
+       (oconstr@T,~8 string.0.sysvq0asl
+        (kv bytes.0 0u)
+        (kv more.0
+         (nil)))))).@V,~7)
+   (asgn@4,H p.0.
+    (call@4 twice.0.I3unriw1.
+     (oconstr@A Pair.0.~3,~6
+      (kv@2 x.0~1 1.0@2)
+      (kv@A y.0~1 2.0@2))))
+   (ite@B,I
+    (not
+     (eq
+      (dot~3 p.0.~1 x.0 0)2.0@3))
+    (stmts
+     (jmp ´ct.0)).)
+   (lab@Q,I :´cz.2)
+   (ite@Q,I
+    (eq
+     (dot~3 p.0.~1 y.0 0)4.0@3)
+    (stmts
+     (jmp ´ce.1)).)
+   (lab@4,X,/root/.local/nimony/lib/std/assertions.nim :´ct.0)
+   (scope@6,Y,/root/.local/nimony/lib/std/assertions.nim
+    (call failedAssertImpl.0.assy765wm
+     (oconstr@T,~8 string.0.sysvq0asl
+      (kv bytes.0 0u)
+      (kv more.0
+       (nil)))))
+   (lab@4,X,/root/.local/nimony/lib/std/assertions.nim :´ce.1))))(.index@,1,test_two_compilers.nim
+ (h Pair.0. 70)
+ (h p.0. 108)
+ (x twice.0.Iphm9501. 40)
+ (x twice.0.I3unriw1. 317)
+ (h `iniGuard.0. 661)
+ (x `ini.0. 34))

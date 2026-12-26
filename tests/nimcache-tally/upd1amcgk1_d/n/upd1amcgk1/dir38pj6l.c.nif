@@ -1,0 +1,90 @@
+(.nif27)
+(.indexat 3293             )
+(stmts@,1,/root/.local/nimony/lib/std/dirs.nim
+ (type@C,1i :DirEntry.0.~A .~A
+  (object@2 .
+   (fld~6,1 :kind.0~4 .~4 PathComponent.0.osc4bsu0d1@3)
+   (fld~6,2 :path.0~4 .~4 Path.0.pat4k2dls@3)))
+ (type@D,1m :DirWalker.0.~B .~B
+  (object@2 .
+   (fld~9,6 :stream.0 . DirStream.0.pososrh1q1@8)
+   (fld~B,7 :dir.0 . Path.0.pat4k2dls@5)
+   (fld~B,8 :status.0 . ErrorCode.0.sysvq0asl@8)))
+ (type@G,54 :seq.0.I48wslp. .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 Path.0.pat4k2dls@H,55,/root/.local/nimony/lib/std/dirs.nim))))
+ (type@b,P,/root/.local/nimony/lib/std/system/openarrays.nim :openArray.0.Is74e021.bifclrc6u1 .
+  (object~A,~J .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (u@R,U,/root/.local/nimony/lib/std/posix/dirbuf.nim 8)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@b,P,/root/.local/nimony/lib/std/system/openarrays.nim :openArray.0.Ij9i6zj.comn7pom51 .
+  (object~A,~J .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (i@S,R,/root/.local/nimony/lib/std/posix/linux/amd64/types.nim 64)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@Z,1G,/root/.local/nimony/lib/std/private/ospaths2.nim :`t.0.IAarrayAuS8ZS32.cmdqs323n1 .
+  (array
+   (u 8)32))
+ (type@Z,1G,/root/.local/nimony/lib/std/private/ospaths2.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAbool. .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@D,1B,/root/.local/nimony/lib/std/dirs.nim :fld.1 .
+    (bool))))
+ (type@X,d,/root/.local/nimony/lib/std/system/defaults.nim :`t.0.IAarrayAuS8ZS4096. .
+  (array
+   (u@R,U,/root/.local/nimony/lib/std/posix/dirbuf.nim 8)4096@R,U,/root/.local/nimony/lib/std/posix/dirbuf.nim))
+ (type@X,d,/root/.local/nimony/lib/std/system/defaults.nim :`t.0.IAarrayAiS64ZS3. .
+  (array
+   (i@S,R,/root/.local/nimony/lib/std/posix/linux/amd64/types.nim 64)3@S,R,/root/.local/nimony/lib/std/posix/linux/amd64/types.nim))
+ (type@A,3d :`t.0.IArefSX45xceptionX2e0X2esysvq0asl. .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . Exception.0.sysvq0asl)))
+ (type@N,40 :`t.0.IAtupleSX50athX43omponentX2e0X2eosc4bsu0d1SX50athX2e0X2epat4k2dls. .
+  (object .
+   (fld@Z,3 :fld.0 . PathComponent.0.osc4bsu0d1)
+   (fld@u,3 :fld.1 . Path.0.pat4k2dls)))
+ (type@L,1m,/root/.local/nimony/lib/std/files.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAsetSX46ileX50ermissionX2e0X2ecomwsgwbr1. .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld :fld.1 .
+    (u 16))))
+ (type@L,1m,/root/.local/nimony/lib/std/files.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX50athX2e0X2epat4k2dls. .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@4,7W,/root/.local/nimony/lib/std/dirs.nim :fld.1 . Path.0.pat4k2dls)))
+ (type@T,4F,/root/.local/nimony/lib/std/system/seqimpl.nim :`t.0.IAarraySX50athX2e0X2epat4k2dlsS1. .
+  (array Path.0.pat4k2dls@L,W,/root/.local/nimony/lib/std/dirs.nim 1@L,W,/root/.local/nimony/lib/std/dirs.nim))
+ (type@L,V :`t.0.ISX45xceptionX2e0X2esysvq0aslSEAnimcallZAfalseZAR39. .
+  (proctype .
+   (params@V,Ar,/root/.local/nimony/lib/std/system.nim
+    (param :dest.0
+     (pragmas
+      (constref))
+     (ptr~I,1f Exception.0.sysvq0asl))).@V,Ar,/root/.local/nimony/lib/std/system.nim
+   (pragmas@V,Ar,/root/.local/nimony/lib/std/system.nim
+    (nimcall)))))(.index@,1,/root/.local/nimony/lib/std/dirs.nim
+ (h DirEntry.0. 84)
+ (h DirWalker.0. 149)
+ (h seq.0.I48wslp. 188)
+ (h openArray.0.Is74e021.bifclrc6u1 225)
+ (h openArray.0.Ij9i6zj.comn7pom51 243)
+ (h `t.0.IAarrayAuS8ZS32.cmdqs323n1 254)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAbool. 118)
+ (h `t.0.IAarrayAuS8ZS4096. 238)
+ (h `t.0.IAarrayAiS64ZS3. 208)
+ (h `t.0.IArefSX45xceptionX2e0X2esysvq0asl. 226)
+ (h `t.0.IAtupleSX50athX43omponentX2e0X2eosc4bsu0d1SX50athX2e0X2epat4k2dls. 136)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAsetSX46ileX50ermissionX2e0X2ecomwsgwbr1. 189)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX50athX2e0X2epat4k2dls. 220)
+ (h `t.0.IAarraySX50athX2e0X2epat4k2dlsS1. 251)
+ (h `t.0.ISX45xceptionX2e0X2esysvq0aslSEAnimcallZAfalseZAR39. 213))

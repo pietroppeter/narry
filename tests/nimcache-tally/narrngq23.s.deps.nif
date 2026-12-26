@@ -1,0 +1,5 @@
+(.nif27)
+(.indexat 194              )
+(stmts
+ (import "/root/.local/nimony/lib/std/system.nim" "/tmp/rm/fl/mile/tests/outside/tally.nim")
+ (optionkey "E50F91754003104D030551DD297300E7F57F2283"))(.index)

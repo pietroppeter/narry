@@ -1,0 +1,2086 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/backends/cpu/loops.nim
+ (comment)
+ (import@,1
+  (prefix@7 \2E\2E/\2E\2E/ dtypes@6)
+  (prefix@L \2E\2E/\2E\2E/ ops@6)
+  (prefix@W \2E\2E/\2E\2E/ kernels@6)
+  (prefix@l \2E\2E/\2E\2E/ complexkernels@6)
+  (infix@1J /
+   (prefix~C \2E\2E/\2E\2E/ compat@6)wrapping@1))
+ (import@,2
+  (infix@J /
+   (prefix~C \2E\2E/\2E\2E/ compat@6)
+   (bracket@1 single@1 numbers@9 rows@I)))
+ (import@,3 buffers@7)
+ (template@,D floatTrio@9 x . .
+  (params@J
+   (param@1 x . . Buffer@9 .)
+   (param@4 y . . Buffer@6 .)
+   (param@7 o . . Buffer@3 .)
+   (param@I body . . untyped@6 .)). . .
+  (stmts@2,1
+   (case
+    (dot@6 x~1 dtype@1)
+    (of@,1
+     (ranges dtFloat32@3)
+     (stmts@2,1
+      (let@4 xs . . .
+       (call@A rowOf~5
+        (dot@2 x~1 f32@1)))
+      (let@4,1 ys . . .
+       (call@A rowOf~5
+        (dot@2 y~1 f32@1)))
+      (let@9,2 orow~5 .
+       (pragmas inject@2).
+       (call@N rowToWrite~A
+        (dot@2 o~1 f32@1)))
+      (let@9,3 xlen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 x~1 f32@1)len@1))
+      (let@9,4 ylen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 y~1 f32@1)len@1))
+      (let@9,5 olen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 f32@1)len@1))
+      (template@,6 xget@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))float@B
+       (pragmas@U inject@2).
+       (stmts@h
+        (call@5 float~5
+         (at@3 xs~2 at@1))))
+      (template@,7 yget@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))float@B
+       (pragmas@U inject@2).
+       (stmts@h
+        (call@5 float~5
+         (at@3 ys~2 at@1))))
+      (template@,8 oput@9 . . .
+       (params@D
+        (param@1 at . . int@4 .)
+        (param@A v . . float@3 .)).
+       (pragmas@X inject@2).
+       (stmts@k
+        (asgn@9
+         (at~5 orow~4 at@1)
+         (call@8 single~6 v@1))))
+      (template@,9 xown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))float32@B
+       (pragmas@W inject@2).
+       (stmts@j
+        (at@2 xs~2 at@1)))
+      (template@,A yown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))float32@B
+       (pragmas@W inject@2).
+       (stmts@j
+        (at@2 ys~2 at@1)))
+      (template@,B oown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .)
+        (param@A v . . float32@3 .)).
+       (pragmas@Z inject@2).
+       (stmts@m
+        (asgn@9
+         (at~5 orow~4 at@1)v@2)))body@,C))
+    (of@,F
+     (ranges dtFloat64@3)
+     (stmts@2,1
+      (let@4 xs . . .
+       (call@A rowOf~5
+        (dot@2 x~1 f64@1)))
+      (let@4,1 ys . . .
+       (call@A rowOf~5
+        (dot@2 y~1 f64@1)))
+      (let@9,2 orow~5 .
+       (pragmas inject@2).
+       (call@N rowToWrite~A
+        (dot@2 o~1 f64@1)))
+      (let@9,3 xlen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 x~1 f64@1)len@1))
+      (let@9,4 ylen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 y~1 f64@1)len@1))
+      (let@9,5 olen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 f64@1)len@1))
+      (template@,6 xget@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))float@B
+       (pragmas@U inject@2).
+       (stmts@h
+        (at@2 xs~2 at@1)))
+      (template@,7 yget@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))float@B
+       (pragmas@U inject@2).
+       (stmts@h
+        (at@2 ys~2 at@1)))
+      (template@,8 oput@9 . . .
+       (params@D
+        (param@1 at . . int@4 .)
+        (param@A v . . float@3 .)).
+       (pragmas@X inject@2).
+       (stmts@k
+        (asgn@9
+         (at~5 orow~4 at@1)v@2)))
+      (template@,9 xown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))float64@B
+       (pragmas@W inject@2).
+       (stmts@j
+        (at@2 xs~2 at@1)))
+      (template@,A yown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))float64@B
+       (pragmas@W inject@2).
+       (stmts@j
+        (at@2 ys~2 at@1)))
+      (template@,B oown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .)
+        (param@A v . . float64@3 .)).
+       (pragmas@Z inject@2).
+       (stmts@m
+        (asgn@9
+         (at~5 orow~4 at@1)v@2)))body@,C))
+    (else@,T
+     (stmts@6
+      (discard .))))))
+ (template@,j signedTrio@9 x . .
+  (params@K
+   (param@1 x . . Buffer@9 .)
+   (param@4 y . . Buffer@6 .)
+   (param@7 o . . Buffer@3 .)
+   (param@I body . . untyped@6 .)). . .
+  (stmts@2,1
+   (case
+    (dot@6 x~1 dtype@1)
+    (of@,1
+     (ranges dtInt8@3)
+     (stmts@2,1
+      (const@C nbits~6 .
+       (pragmas inject@2). 8@D)
+      (let@4,1 xs . . .
+       (call@A rowOf~5
+        (dot@2 x~1 i8@1)))
+      (let@4,2 ys . . .
+       (call@A rowOf~5
+        (dot@2 y~1 i8@1)))
+      (let@4,3 os . . .
+       (call@F rowToWrite~A
+        (dot@2 o~1 i8@1)))
+      (let@9,4 xlen~5 .
+       (pragmas inject@2).
+       (dot@H
+        (dot~3 x~1 i8@1)len@1))
+      (let@9,5 ylen~5 .
+       (pragmas inject@2).
+       (dot@H
+        (dot~3 y~1 i8@1)len@1))
+      (let@9,6 olen~5 .
+       (pragmas inject@2).
+       (dot@H
+        (dot~3 o~1 i8@1)len@1))
+      (template@,7 xget@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))int64@B
+       (pragmas@U inject@2).
+       (stmts@h
+        (call@5 int64~5
+         (at@3 xs~2 at@1))))
+      (template@,8 xinteger@9 . . .
+       (params@H
+        (param@1 at . . int@4 .))untyped@B
+       (pragmas@a inject@2).
+       (stmts@n
+        (expr
+         (stmts)
+         (when@1
+          (elif@5
+           (call@7 defined~7 js@1)
+           (at@F xs~2 at@1))
+          (else@P
+           (call@B int64~5
+            (at@3 xs~2 at@1)))))))
+      (template@,9 yget@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))int64@B
+       (pragmas@U inject@2).
+       (stmts@h
+        (call@5 int64~5
+         (at@3 ys~2 at@1))))
+      (template@,A oput@9 . . .
+       (params@D
+        (param@1 at . . int@4 .)
+        (param@A v . . int64@3 .)).
+       (pragmas@X inject@2).
+       (stmts@k
+        (asgn@7
+         (at~5 os~2 at@1)
+         (call@6 int8~4 v@1))))
+      (template@,B xown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))int8@B
+       (pragmas@T inject@2).
+       (stmts@g
+        (at@2 xs~2 at@1)))
+      (template@,C yown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))int8@B
+       (pragmas@T inject@2).
+       (stmts@g
+        (at@2 ys~2 at@1)))
+      (const@B,D none~5 .
+       (pragmas inject@2).
+       (suf@D 0 "i8"))
+      (template@,E oown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .)
+        (param@A v . . int8@3 .)).
+       (pragmas@W inject@2).
+       (stmts@j
+        (asgn@7
+         (at~5 os~2 at@1)v@2)))body@,F))
+    (of@,I
+     (ranges dtInt16@3)
+     (stmts@2,1
+      (const@C nbits~6 .
+       (pragmas inject@2). 16@D)
+      (let@4,1 xs . . .
+       (call@A rowOf~5
+        (dot@2 x~1 i16@1)))
+      (let@4,2 ys . . .
+       (call@A rowOf~5
+        (dot@2 y~1 i16@1)))
+      (let@4,3 os . . .
+       (call@F rowToWrite~A
+        (dot@2 o~1 i16@1)))
+      (let@9,4 xlen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 x~1 i16@1)len@1))
+      (let@9,5 ylen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 y~1 i16@1)len@1))
+      (let@9,6 olen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 i16@1)len@1))
+      (template@,7 xget@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))int64@B
+       (pragmas@U inject@2).
+       (stmts@h
+        (call@5 int64~5
+         (at@3 xs~2 at@1))))
+      (template@,8 xinteger@9 . . .
+       (params@H
+        (param@1 at . . int@4 .))untyped@B
+       (pragmas@a inject@2).
+       (stmts@n
+        (expr
+         (stmts)
+         (when@1
+          (elif@5
+           (call@7 defined~7 js@1)
+           (at@F xs~2 at@1))
+          (else@P
+           (call@B int64~5
+            (at@3 xs~2 at@1)))))))
+      (template@,9 yget@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))int64@B
+       (pragmas@U inject@2).
+       (stmts@h
+        (call@5 int64~5
+         (at@3 ys~2 at@1))))
+      (template@,A oput@9 . . .
+       (params@D
+        (param@1 at . . int@4 .)
+        (param@A v . . int64@3 .)).
+       (pragmas@X inject@2).
+       (stmts@k
+        (asgn@7
+         (at~5 os~2 at@1)
+         (call@7 int16~5 v@1))))
+      (template@,B xown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))int16@B
+       (pragmas@U inject@2).
+       (stmts@h
+        (at@2 xs~2 at@1)))
+      (template@,C yown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))int16@B
+       (pragmas@U inject@2).
+       (stmts@h
+        (at@2 ys~2 at@1)))
+      (const@B,D none~5 .
+       (pragmas inject@2).
+       (suf@D 0 "i16"))
+      (template@,E oown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .)
+        (param@A v . . int16@3 .)).
+       (pragmas@X inject@2).
+       (stmts@k
+        (asgn@7
+         (at~5 os~2 at@1)v@2)))body@,F))
+    (of@,Z
+     (ranges dtInt32@3)
+     (stmts@2,1
+      (const@C nbits~6 .
+       (pragmas inject@2). 32@D)
+      (let@4,1 xs . . .
+       (call@A rowOf~5
+        (dot@2 x~1 i32@1)))
+      (let@4,2 ys . . .
+       (call@A rowOf~5
+        (dot@2 y~1 i32@1)))
+      (let@4,3 os . . .
+       (call@F rowToWrite~A
+        (dot@2 o~1 i32@1)))
+      (let@9,4 xlen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 x~1 i32@1)len@1))
+      (let@9,5 ylen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 y~1 i32@1)len@1))
+      (let@9,6 olen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 i32@1)len@1))
+      (template@,7 xget@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))int64@B
+       (pragmas@U inject@2).
+       (stmts@h
+        (call@5 int64~5
+         (at@3 xs~2 at@1))))
+      (template@,8 xinteger@9 . . .
+       (params@H
+        (param@1 at . . int@4 .))untyped@B
+       (pragmas@a inject@2).
+       (stmts@n
+        (expr
+         (stmts)
+         (when@1
+          (elif@5
+           (call@7 defined~7 js@1)
+           (at@F xs~2 at@1))
+          (else@P
+           (call@B int64~5
+            (at@3 xs~2 at@1)))))))
+      (template@,9 yget@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))int64@B
+       (pragmas@U inject@2).
+       (stmts@h
+        (call@5 int64~5
+         (at@3 ys~2 at@1))))
+      (template@,A oput@9 . . .
+       (params@D
+        (param@1 at . . int@4 .)
+        (param@A v . . int64@3 .)).
+       (pragmas@X inject@2).
+       (stmts@k
+        (asgn@7
+         (at~5 os~2 at@1)
+         (call@7 int32~5 v@1))))
+      (template@,B xown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))int32@B
+       (pragmas@U inject@2).
+       (stmts@h
+        (at@2 xs~2 at@1)))
+      (template@,C yown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))int32@B
+       (pragmas@U inject@2).
+       (stmts@h
+        (at@2 ys~2 at@1)))
+      (const@B,D none~5 .
+       (pragmas inject@2).
+       (suf@D 0 "i32"))
+      (template@,E oown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .)
+        (param@A v . . int32@3 .)).
+       (pragmas@X inject@2).
+       (stmts@k
+        (asgn@7
+         (at~5 os~2 at@1)v@2)))body@,F))
+    (of@,q
+     (ranges dtInt64@3)
+     (stmts@2,1
+      (const@C nbits~6 .
+       (pragmas inject@2). 64@D)
+      (let@4,1 xs . . .
+       (call@A rowOf~5
+        (dot@2 x~1 i64@1)))
+      (let@4,2 ys . . .
+       (call@A rowOf~5
+        (dot@2 y~1 i64@1)))
+      (let@4,3 os . . .
+       (call@F rowToWrite~A
+        (dot@2 o~1 i64@1)))
+      (let@9,4 xlen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 x~1 i64@1)len@1))
+      (let@9,5 ylen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 y~1 i64@1)len@1))
+      (let@9,6 olen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 i64@1)len@1))
+      (template@,7 xget@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))int64@B
+       (pragmas@U inject@2).
+       (stmts@h
+        (at@2 xs~2 at@1)))
+      (template@,8 xinteger@9 . . .
+       (params@H
+        (param@1 at . . int@4 .))untyped@B
+       (pragmas@a inject@2).
+       (stmts@n
+        (expr
+         (stmts)
+         (when@1
+          (elif@5
+           (call@7 defined~7 js@1)
+           (at@F xs~2 at@1))
+          (else@P
+           (at@8 xs~2 at@1))))))
+      (template@,9 yget@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))int64@B
+       (pragmas@U inject@2).
+       (stmts@h
+        (at@2 ys~2 at@1)))
+      (template@,A oput@9 . . .
+       (params@D
+        (param@1 at . . int@4 .)
+        (param@A v . . int64@3 .)).
+       (pragmas@X inject@2).
+       (stmts@k
+        (asgn@7
+         (at~5 os~2 at@1)v@2)))
+      (template@,B xown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))int64@B
+       (pragmas@U inject@2).
+       (stmts@h
+        (at@2 xs~2 at@1)))
+      (template@,C yown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))int64@B
+       (pragmas@U inject@2).
+       (stmts@h
+        (at@2 ys~2 at@1)))
+      (const@B,D none~5 .
+       (pragmas inject@2).
+       (suf@D 0 "i64"))
+      (template@,E oown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .)
+        (param@A v . . int64@3 .)).
+       (pragmas@X inject@2).
+       (stmts@k
+        (asgn@7
+         (at~5 os~2 at@1)v@2)))body@,F))
+    (else@,17
+     (stmts@6
+      (discard .))))))
+ (template@,1t unsignedTrio@9 x . .
+  (params@M
+   (param@1 x . . Buffer@9 .)
+   (param@4 y . . Buffer@6 .)
+   (param@7 o . . Buffer@3 .)
+   (param@I body . . untyped@6 .)). . .
+  (stmts@2,1
+   (case
+    (dot@6 x~1 dtype@1)
+    (of@,1
+     (ranges dtUint8@3)
+     (stmts@2,1
+      (const@C nbits~6 .
+       (pragmas inject@2). 8@D)
+      (let@4,1 xs . . .
+       (call@A rowOf~5
+        (dot@2 x~1 u8@1)))
+      (let@4,2 ys . . .
+       (call@A rowOf~5
+        (dot@2 y~1 u8@1)))
+      (let@4,3 os . . .
+       (call@F rowToWrite~A
+        (dot@2 o~1 u8@1)))
+      (let@9,4 xlen~5 .
+       (pragmas inject@2).
+       (dot@H
+        (dot~3 x~1 u8@1)len@1))
+      (let@9,5 ylen~5 .
+       (pragmas inject@2).
+       (dot@H
+        (dot~3 y~1 u8@1)len@1))
+      (let@9,6 olen~5 .
+       (pragmas inject@2).
+       (dot@H
+        (dot~3 o~1 u8@1)len@1))
+      (template@,7 xget@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))uint64@B
+       (pragmas@V inject@2).
+       (stmts@i
+        (call@6 uint64~6
+         (at@3 xs~2 at@1))))
+      (template@,8 xinteger@9 . . .
+       (params@H
+        (param@1 at . . int@4 .))untyped@B
+       (pragmas@a inject@2).
+       (stmts@n
+        (expr
+         (stmts)
+         (when@1
+          (elif@5
+           (call@7 defined~7 js@1)
+           (at@F xs~2 at@1))
+          (else@P
+           (call@C uint64~6
+            (at@3 xs~2 at@1)))))))
+      (template@,9 yget@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))uint64@B
+       (pragmas@V inject@2).
+       (stmts@i
+        (call@6 uint64~6
+         (at@3 ys~2 at@1))))
+      (template@,A oput@9 . . .
+       (params@D
+        (param@1 at . . int@4 .)
+        (param@A v . . uint64@3 .)).
+       (pragmas@Y inject@2).
+       (stmts@l
+        (asgn@7
+         (at~5 os~2 at@1)
+         (call@7 uint8~5 v@1))))
+      (template@,B xown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))uint8@B
+       (pragmas@U inject@2).
+       (stmts@h
+        (at@2 xs~2 at@1)))
+      (template@,C yown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))uint8@B
+       (pragmas@U inject@2).
+       (stmts@h
+        (at@2 ys~2 at@1)))
+      (const@B,D none~5 .
+       (pragmas inject@2).
+       (suf@D 0u "u8"))
+      (template@,E oown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .)
+        (param@A v . . uint8@3 .)).
+       (pragmas@X inject@2).
+       (stmts@k
+        (asgn@7
+         (at~5 os~2 at@1)v@2)))body@,F))
+    (of@,I
+     (ranges dtUint16@3)
+     (stmts@2,1
+      (const@C nbits~6 .
+       (pragmas inject@2). 16@D)
+      (let@4,1 xs . . .
+       (call@A rowOf~5
+        (dot@2 x~1 u16@1)))
+      (let@4,2 ys . . .
+       (call@A rowOf~5
+        (dot@2 y~1 u16@1)))
+      (let@4,3 os . . .
+       (call@F rowToWrite~A
+        (dot@2 o~1 u16@1)))
+      (let@9,4 xlen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 x~1 u16@1)len@1))
+      (let@9,5 ylen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 y~1 u16@1)len@1))
+      (let@9,6 olen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 u16@1)len@1))
+      (template@,7 xget@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))uint64@B
+       (pragmas@V inject@2).
+       (stmts@i
+        (call@6 uint64~6
+         (at@3 xs~2 at@1))))
+      (template@,8 xinteger@9 . . .
+       (params@H
+        (param@1 at . . int@4 .))untyped@B
+       (pragmas@a inject@2).
+       (stmts@n
+        (expr
+         (stmts)
+         (when@1
+          (elif@5
+           (call@7 defined~7 js@1)
+           (at@F xs~2 at@1))
+          (else@P
+           (call@C uint64~6
+            (at@3 xs~2 at@1)))))))
+      (template@,9 yget@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))uint64@B
+       (pragmas@V inject@2).
+       (stmts@i
+        (call@6 uint64~6
+         (at@3 ys~2 at@1))))
+      (template@,A oput@9 . . .
+       (params@D
+        (param@1 at . . int@4 .)
+        (param@A v . . uint64@3 .)).
+       (pragmas@Y inject@2).
+       (stmts@l
+        (asgn@7
+         (at~5 os~2 at@1)
+         (call@8 uint16~6 v@1))))
+      (template@,B xown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))uint16@B
+       (pragmas@V inject@2).
+       (stmts@i
+        (at@2 xs~2 at@1)))
+      (template@,C yown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))uint16@B
+       (pragmas@V inject@2).
+       (stmts@i
+        (at@2 ys~2 at@1)))
+      (const@B,D none~5 .
+       (pragmas inject@2).
+       (suf@D 0u "u16"))
+      (template@,E oown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .)
+        (param@A v . . uint16@3 .)).
+       (pragmas@Y inject@2).
+       (stmts@l
+        (asgn@7
+         (at~5 os~2 at@1)v@2)))body@,F))
+    (of@,Z
+     (ranges dtUint32@3)
+     (stmts@2,1
+      (const@C nbits~6 .
+       (pragmas inject@2). 32@D)
+      (let@4,1 xs . . .
+       (call@A rowOf~5
+        (dot@2 x~1 u32@1)))
+      (let@4,2 ys . . .
+       (call@A rowOf~5
+        (dot@2 y~1 u32@1)))
+      (let@4,3 os . . .
+       (call@F rowToWrite~A
+        (dot@2 o~1 u32@1)))
+      (let@9,4 xlen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 x~1 u32@1)len@1))
+      (let@9,5 ylen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 y~1 u32@1)len@1))
+      (let@9,6 olen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 u32@1)len@1))
+      (template@,7 xget@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))uint64@B
+       (pragmas@V inject@2).
+       (stmts@i
+        (call@6 uint64~6
+         (at@3 xs~2 at@1))))
+      (template@,8 xinteger@9 . . .
+       (params@H
+        (param@1 at . . int@4 .))untyped@B
+       (pragmas@a inject@2).
+       (stmts@n
+        (expr
+         (stmts)
+         (when@1
+          (elif@5
+           (call@7 defined~7 js@1)
+           (at@F xs~2 at@1))
+          (else@P
+           (call@C uint64~6
+            (at@3 xs~2 at@1)))))))
+      (template@,9 yget@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))uint64@B
+       (pragmas@V inject@2).
+       (stmts@i
+        (call@6 uint64~6
+         (at@3 ys~2 at@1))))
+      (template@,A oput@9 . . .
+       (params@D
+        (param@1 at . . int@4 .)
+        (param@A v . . uint64@3 .)).
+       (pragmas@Y inject@2).
+       (stmts@l
+        (asgn@7
+         (at~5 os~2 at@1)
+         (call@8 uint32~6 v@1))))
+      (template@,B xown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))uint32@B
+       (pragmas@V inject@2).
+       (stmts@i
+        (at@2 xs~2 at@1)))
+      (template@,C yown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))uint32@B
+       (pragmas@V inject@2).
+       (stmts@i
+        (at@2 ys~2 at@1)))
+      (const@B,D none~5 .
+       (pragmas inject@2).
+       (suf@D 0u "u32"))
+      (template@,E oown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .)
+        (param@A v . . uint32@3 .)).
+       (pragmas@Y inject@2).
+       (stmts@l
+        (asgn@7
+         (at~5 os~2 at@1)v@2)))body@,F))
+    (of@,q
+     (ranges dtUint64@3)
+     (stmts@2,1
+      (const@C nbits~6 .
+       (pragmas inject@2). 64@D)
+      (let@4,1 xs . . .
+       (call@A rowOf~5
+        (dot@2 x~1 u64@1)))
+      (let@4,2 ys . . .
+       (call@A rowOf~5
+        (dot@2 y~1 u64@1)))
+      (let@4,3 os . . .
+       (call@F rowToWrite~A
+        (dot@2 o~1 u64@1)))
+      (let@9,4 xlen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 x~1 u64@1)len@1))
+      (let@9,5 ylen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 y~1 u64@1)len@1))
+      (let@9,6 olen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 u64@1)len@1))
+      (template@,7 xget@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))uint64@B
+       (pragmas@V inject@2).
+       (stmts@i
+        (at@2 xs~2 at@1)))
+      (template@,8 xinteger@9 . . .
+       (params@H
+        (param@1 at . . int@4 .))untyped@B
+       (pragmas@a inject@2).
+       (stmts@n
+        (expr
+         (stmts)
+         (when@1
+          (elif@5
+           (call@7 defined~7 js@1)
+           (at@F xs~2 at@1))
+          (else@P
+           (at@8 xs~2 at@1))))))
+      (template@,9 yget@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))uint64@B
+       (pragmas@V inject@2).
+       (stmts@i
+        (at@2 ys~2 at@1)))
+      (template@,A oput@9 . . .
+       (params@D
+        (param@1 at . . int@4 .)
+        (param@A v . . uint64@3 .)).
+       (pragmas@Y inject@2).
+       (stmts@l
+        (asgn@7
+         (at~5 os~2 at@1)v@2)))
+      (template@,B xown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))uint64@B
+       (pragmas@V inject@2).
+       (stmts@i
+        (at@2 xs~2 at@1)))
+      (template@,C yown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))uint64@B
+       (pragmas@V inject@2).
+       (stmts@i
+        (at@2 ys~2 at@1)))
+      (const@B,D none~5 .
+       (pragmas inject@2).
+       (suf@D 0u "u64"))
+      (template@,E oown@9 . . .
+       (params@D
+        (param@1 at . . int@4 .)
+        (param@A v . . uint64@3 .)).
+       (pragmas@Y inject@2).
+       (stmts@l
+        (asgn@7
+         (at~5 os~2 at@1)v@2)))body@,F))
+    (else@,17
+     (stmts@6
+      (discard .))))))
+ (template@,36 complexTrio@9 x . .
+  (params@L
+   (param@1 x . . Buffer@9 .)
+   (param@4 y . . Buffer@6 .)
+   (param@7 o . . Buffer@3 .)
+   (param@I body . . untyped@6 .)). . .
+  (stmts@2,1
+   (case
+    (dot@6 x~1 dtype@1)
+    (of@,1
+     (ranges dtFloat32@3)
+     (stmts@2,1
+      (const@D narrow~7 .
+       (pragmas inject@2). true@D)
+      (let@4,1 xs . . .
+       (call@A rowOf~5
+        (dot@2 x~1 f32@1)))
+      (let@4,2 ys . . .
+       (call@A rowOf~5
+        (dot@2 y~1 f32@1)))
+      (let@4,3 os . . .
+       (call@F rowToWrite~A
+        (dot@2 o~1 f32@1)))
+      (let@9,4 xlen~5 .
+       (pragmas inject@2).
+       (infix@N div
+        (dot~5
+         (dot~4 x~1 f32@1)len@1)2@4))
+      (let@9,5 ylen~5 .
+       (pragmas inject@2).
+       (infix@N div
+        (dot~5
+         (dot~4 y~1 f32@1)len@1)2@4))
+      (let@9,6 olen~5 .
+       (pragmas inject@2).
+       (infix@N div
+        (dot~5
+         (dot~4 o~1 f32@1)len@1)2@4))
+      (template@,7 xnum@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))Number@B
+       (pragmas@V inject@2).
+       (stmts@i
+        (call@6 number~6
+         (call@6 float~5
+          (at@3 xs~2
+           (infix@3 * 2~2 at@2)))
+         (call@P float~5
+          (at@3 xs~2
+           (infix@8 \2B
+            (infix~5 * 2~2 at@2)1@2))))))
+      (template@,8 ynum@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))Number@B
+       (pragmas@V inject@2).
+       (stmts@i
+        (call@6 number~6
+         (call@6 float~5
+          (at@3 ys~2
+           (infix@3 * 2~2 at@2)))
+         (call@P float~5
+          (at@3 ys~2
+           (infix@8 \2B
+            (infix~5 * 2~2 at@2)1@2))))))
+      (template@,9 xre@9 . . .
+       (params@C
+        (param@1 at . . int@4 .))float@B
+       (pragmas@T inject@2).
+       (stmts@g
+        (call@5 float~5
+         (at@3 xs~2
+          (infix@3 * 2~2 at@2)))))
+      (template@,A xim@9 . . .
+       (params@C
+        (param@1 at . . int@4 .))float@B
+       (pragmas@T inject@2).
+       (stmts@g
+        (call@5 float~5
+         (at@3 xs~2
+          (infix@8 \2B
+           (infix~5 * 2~2 at@2)1@2)))))
+      (template@,B yre@9 . . .
+       (params@C
+        (param@1 at . . int@4 .))float@B
+       (pragmas@T inject@2).
+       (stmts@g
+        (call@5 float~5
+         (at@3 ys~2
+          (infix@3 * 2~2 at@2)))))
+      (template@,C yim@9 . . .
+       (params@C
+        (param@1 at . . int@4 .))float@B
+       (pragmas@T inject@2).
+       (stmts@g
+        (call@5 float~5
+         (at@3 ys~2
+          (infix@8 \2B
+           (infix~5 * 2~2 at@2)1@2)))))
+      (template@,D ore@9 . . .
+       (params@C
+        (param@1 at . . int@4 .))float@B
+       (pragmas@T inject@2).
+       (stmts@g
+        (call@5 float~5
+         (at@3 os~2
+          (infix@3 * 2~2 at@2)))))
+      (template@,E oim@9 . . .
+       (params@C
+        (param@1 at . . int@4 .))float@B
+       (pragmas@T inject@2).
+       (stmts@g
+        (call@5 float~5
+         (at@3 os~2
+          (infix@8 \2B
+           (infix~5 * 2~2 at@2)1@2)))))
+      (template@,F opair@9 . . .
+       (params@E
+        (param@1 at . . int@4 .)
+        (param@A re . . float@8 .)
+        (param@E im . . float@4 .)).
+       (pragmas@d inject@2).
+       (stmts@2,1
+        (asgn@B
+         (at~9 os~2
+          (infix@3 * 2~2 at@2))
+         (call@8 single~6 re@1))
+        (asgn@F,1
+         (at~D os~2
+          (infix@8 \2B
+           (infix~5 * 2~2 at@2)1@2))
+         (call@8 single~6 im@1))))
+      (template@,I onum@9 . . .
+       (params@D
+        (param@1 at . . int@4 .)
+        (param@A v . . Number@3 .)).
+       (pragmas@Y inject@2).
+       (stmts@2,1
+        (asgn@B
+         (at~9 os~2
+          (infix@3 * 2~2 at@2))
+         (call@8 single~6
+          (dot@2 v~1 re@1)))
+        (asgn@F,1
+         (at~D os~2
+          (infix@8 \2B
+           (infix~5 * 2~2 at@2)1@2))
+         (call@8 single~6
+          (dot@2 v~1 im@1)))))body@,L))
+    (of@,O
+     (ranges dtFloat64@3)
+     (stmts@2,1
+      (const@D narrow~7 .
+       (pragmas inject@2). false@D)
+      (let@4,1 xs . . .
+       (call@A rowOf~5
+        (dot@2 x~1 f64@1)))
+      (let@4,2 ys . . .
+       (call@A rowOf~5
+        (dot@2 y~1 f64@1)))
+      (let@4,3 os . . .
+       (call@F rowToWrite~A
+        (dot@2 o~1 f64@1)))
+      (let@9,4 xlen~5 .
+       (pragmas inject@2).
+       (infix@N div
+        (dot~5
+         (dot~4 x~1 f64@1)len@1)2@4))
+      (let@9,5 ylen~5 .
+       (pragmas inject@2).
+       (infix@N div
+        (dot~5
+         (dot~4 y~1 f64@1)len@1)2@4))
+      (let@9,6 olen~5 .
+       (pragmas inject@2).
+       (infix@N div
+        (dot~5
+         (dot~4 o~1 f64@1)len@1)2@4))
+      (template@,7 xnum@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))Number@B
+       (pragmas@V inject@2).
+       (stmts@i
+        (call@6 number~6
+         (at@3 xs~2
+          (infix@3 * 2~2 at@2))
+         (at@F xs~2
+          (infix@8 \2B
+           (infix~5 * 2~2 at@2)1@2)))))
+      (template@,8 ynum@9 . . .
+       (params@D
+        (param@1 at . . int@4 .))Number@B
+       (pragmas@V inject@2).
+       (stmts@i
+        (call@6 number~6
+         (at@3 ys~2
+          (infix@3 * 2~2 at@2))
+         (at@F ys~2
+          (infix@8 \2B
+           (infix~5 * 2~2 at@2)1@2)))))
+      (template@,9 xre@9 . . .
+       (params@C
+        (param@1 at . . int@4 .))float@B
+       (pragmas@T inject@2).
+       (stmts@g
+        (at@2 xs~2
+         (infix@3 * 2~2 at@2))))
+      (template@,A xim@9 . . .
+       (params@C
+        (param@1 at . . int@4 .))float@B
+       (pragmas@T inject@2).
+       (stmts@g
+        (at@2 xs~2
+         (infix@8 \2B
+          (infix~5 * 2~2 at@2)1@2))))
+      (template@,B yre@9 . . .
+       (params@C
+        (param@1 at . . int@4 .))float@B
+       (pragmas@T inject@2).
+       (stmts@g
+        (at@2 ys~2
+         (infix@3 * 2~2 at@2))))
+      (template@,C yim@9 . . .
+       (params@C
+        (param@1 at . . int@4 .))float@B
+       (pragmas@T inject@2).
+       (stmts@g
+        (at@2 ys~2
+         (infix@8 \2B
+          (infix~5 * 2~2 at@2)1@2))))
+      (template@,D ore@9 . . .
+       (params@C
+        (param@1 at . . int@4 .))float@B
+       (pragmas@T inject@2).
+       (stmts@g
+        (at@2 os~2
+         (infix@3 * 2~2 at@2))))
+      (template@,E oim@9 . . .
+       (params@C
+        (param@1 at . . int@4 .))float@B
+       (pragmas@T inject@2).
+       (stmts@g
+        (at@2 os~2
+         (infix@8 \2B
+          (infix~5 * 2~2 at@2)1@2))))
+      (template@,F opair@9 . . .
+       (params@E
+        (param@1 at . . int@4 .)
+        (param@A re . . float@8 .)
+        (param@E im . . float@4 .)).
+       (pragmas@d inject@2).
+       (stmts@2,1
+        (asgn@B
+         (at~9 os~2
+          (infix@3 * 2~2 at@2))re@2)
+        (asgn@F,1
+         (at~D os~2
+          (infix@8 \2B
+           (infix~5 * 2~2 at@2)1@2))im@2)))
+      (template@,I onum@9 . . .
+       (params@D
+        (param@1 at . . int@4 .)
+        (param@A v . . Number@3 .)).
+       (pragmas@Y inject@2).
+       (stmts@2,1
+        (asgn@B
+         (at~9 os~2
+          (infix@3 * 2~2 at@2))
+         (dot@3 v~1 re@1))
+        (asgn@F,1
+         (at~D os~2
+          (infix@8 \2B
+           (infix~5 * 2~2 at@2)1@2))
+         (dot@3 v~1 im@1))))body@,L))
+    (else@,l
+     (stmts@6
+      (discard .))))))
+ (template@,3x floatOut@9 x . .
+  (params@I
+   (param@1 o . . Buffer@3 .)
+   (param@C body . . untyped@6 .)). . .
+  (stmts@2,1
+   (case
+    (dot@6 o~1 dtype@1)
+    (of@,1
+     (ranges dtFloat32@3)
+     (stmts@2,1
+      (let@4 outs . . .
+       (call@H rowToWrite~A
+        (dot@2 o~1 f32@1)))
+      (let@B,1 outlen~7 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 f32@1)len@1))
+      (template@,2 put@9 . . .
+       (params@C
+        (param@1 at . . int@4 .)
+        (param@A v . . float@3 .)).
+       (pragmas@W inject@2).
+       (stmts@j
+        (asgn@9
+         (at~5 outs~4 at@1)
+         (call@8 single~6 v@1))))body@,3))
+    (of@,6
+     (ranges dtFloat64@3)
+     (stmts@2,1
+      (let@4 outs . . .
+       (call@H rowToWrite~A
+        (dot@2 o~1 f64@1)))
+      (let@B,1 outlen~7 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 f64@1)len@1))
+      (template@,2 put@9 . . .
+       (params@C
+        (param@1 at . . int@4 .)
+        (param@A v . . float@3 .)).
+       (pragmas@W inject@2).
+       (stmts@j
+        (asgn@9
+         (at~5 outs~4 at@1)v@2)))body@,3))
+    (else@,B
+     (stmts@6
+      (discard .))))))
+ (template@,4B signedOut@9 x . .
+  (params@J
+   (param@1 o . . Buffer@3 .)
+   (param@C body . . untyped@6 .)). . .
+  (stmts@2,1
+   (case
+    (dot@6 o~1 dtype@1)
+    (of@,1
+     (ranges dtInt8@3)
+     (stmts@2,1
+      (const@C obits~6 .
+       (pragmas inject@2). 8@D)
+      (let@4,1 outs . . .
+       (call@H rowToWrite~A
+        (dot@2 o~1 i8@1)))
+      (let@B,2 outlen~7 .
+       (pragmas inject@2).
+       (dot@H
+        (dot~3 o~1 i8@1)len@1))
+      (template@,3 put@9 . . .
+       (params@C
+        (param@1 at . . int@4 .)
+        (param@A v . . int64@3 .)).
+       (pragmas@W inject@2).
+       (stmts@j
+        (asgn@9
+         (at~5 outs~4 at@1)
+         (call@6 int8~4 v@1))))
+      (template@,4 putInteger@9 . . .
+       (params@J
+        (param@1 at . . int@4 .)
+        (param@A v . . untyped@3 .)).
+       (pragmas@f inject@2).
+       (stmts@s
+        (asgn@9
+         (at~5 outs~4 at@1)
+         (call@D wrappedInt8~B v@1))))
+      (template@,5 putFloat@9 . . .
+       (params@H
+        (param@1 at . . int@4 .)
+        (param@A v . . float@3 .)).
+       (pragmas@b inject@2).
+       (stmts@o
+        (asgn@9
+         (at~5 outs~4 at@1)
+         (call@B wholeInt8~9
+          (call@8 clamped~7 v@1 -128.0@4 127.0@C)))))body@,6))
+    (of@,9
+     (ranges dtInt16@3)
+     (stmts@2,1
+      (const@C obits~6 .
+       (pragmas inject@2). 16@D)
+      (let@4,1 outs . . .
+       (call@H rowToWrite~A
+        (dot@2 o~1 i16@1)))
+      (let@B,2 outlen~7 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 i16@1)len@1))
+      (template@,3 put@9 . . .
+       (params@C
+        (param@1 at . . int@4 .)
+        (param@A v . . int64@3 .)).
+       (pragmas@W inject@2).
+       (stmts@j
+        (asgn@9
+         (at~5 outs~4 at@1)
+         (call@7 int16~5 v@1))))
+      (template@,4 putInteger@9 . . .
+       (params@J
+        (param@1 at . . int@4 .)
+        (param@A v . . untyped@3 .)).
+       (pragmas@f inject@2).
+       (stmts@s
+        (asgn@9
+         (at~5 outs~4 at@1)
+         (call@E wrappedInt16~C v@1))))
+      (template@,5 putFloat@9 . . .
+       (params@H
+        (param@1 at . . int@4 .)
+        (param@A v . . float@3 .)).
+       (pragmas@b inject@2).
+       (stmts@o
+        (asgn@9
+         (at~5 outs~4 at@1)
+         (call@C wholeInt16~A
+          (call@8 clamped~7 v@1 -32768.0@4 32767.0@E)))))body@,6))
+    (of@,H
+     (ranges dtInt32@3)
+     (stmts@2,1
+      (const@C obits~6 .
+       (pragmas inject@2). 32@D)
+      (let@4,1 outs . . .
+       (call@H rowToWrite~A
+        (dot@2 o~1 i32@1)))
+      (let@B,2 outlen~7 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 i32@1)len@1))
+      (template@,3 put@9 . . .
+       (params@C
+        (param@1 at . . int@4 .)
+        (param@A v . . int64@3 .)).
+       (pragmas@W inject@2).
+       (stmts@j
+        (asgn@9
+         (at~5 outs~4 at@1)
+         (call@7 int32~5 v@1))))
+      (template@,4 putInteger@9 . . .
+       (params@J
+        (param@1 at . . int@4 .)
+        (param@A v . . untyped@3 .)).
+       (pragmas@f inject@2).
+       (stmts@s
+        (asgn@9
+         (at~5 outs~4 at@1)
+         (call@E wrappedInt32~C v@1))))
+      (template@,5 putFloat@9 . . .
+       (params@H
+        (param@1 at . . int@4 .)
+        (param@A v . . float@3 .)).
+       (pragmas@b inject@2).
+       (stmts@o
+        (asgn@9
+         (at~5 outs~4 at@1)
+         (call@C wholeInt32~A
+          (call@8 clamped~7 v@1 -2147483648.0@4 2147483647.0@J)))))body@,6))
+    (of@,P
+     (ranges dtInt64@3)
+     (stmts@2,1
+      (const@C obits~6 .
+       (pragmas inject@2). 64@D)
+      (let@4,1 outs . . .
+       (call@H rowToWrite~A
+        (dot@2 o~1 i64@1)))
+      (let@B,2 outlen~7 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 i64@1)len@1))
+      (template@,3 put@9 . . .
+       (params@C
+        (param@1 at . . int@4 .)
+        (param@A v . . int64@3 .)).
+       (pragmas@W inject@2).
+       (stmts@j
+        (asgn@9
+         (at~5 outs~4 at@1)v@2)))
+      (template@,4 putInteger@9 . . .
+       (params@J
+        (param@1 at . . int@4 .)
+        (param@A v . . untyped@3 .)).
+       (pragmas@f inject@2).
+       (stmts@s
+        (asgn@9
+         (at~5 outs~4 at@1)
+         (call@E wrappedInt64~C v@1))))
+      (template@,5 putFloat@9 . . .
+       (params@H
+        (param@1 at . . int@4 .)
+        (param@A v . . float@3 .)).
+       (pragmas@b inject@2).
+       (stmts@o
+        (asgn@9
+         (at~5 outs~4 at@1)
+         (call@F floatToSigned~D v@1 64@4))))body@,6))
+    (else@,X
+     (stmts@6
+      (discard .))))))
+ (template@,4l unsignedOut@9 x . .
+  (params@L
+   (param@1 o . . Buffer@3 .)
+   (param@C body . . untyped@6 .)). . .
+  (stmts@2,1
+   (case
+    (dot@6 o~1 dtype@1)
+    (of@,1
+     (ranges dtUint8@3)
+     (stmts@2,1
+      (const@C obits~6 .
+       (pragmas inject@2). 8@D)
+      (let@4,1 outs . . .
+       (call@H rowToWrite~A
+        (dot@2 o~1 u8@1)))
+      (let@B,2 outlen~7 .
+       (pragmas inject@2).
+       (dot@H
+        (dot~3 o~1 u8@1)len@1))
+      (template@,3 put@9 . . .
+       (params@C
+        (param@1 at . . int@4 .)
+        (param@A v . . uint64@3 .)).
+       (pragmas@X inject@2).
+       (stmts@k
+        (asgn@9
+         (at~5 outs~4 at@1)
+         (call@7 uint8~5 v@1))))
+      (template@,4 putInteger@9 . . .
+       (params@J
+        (param@1 at . . int@4 .)
+        (param@A v . . untyped@3 .)).
+       (pragmas@f inject@2).
+       (stmts@s
+        (asgn@9
+         (at~5 outs~4 at@1)
+         (call@E wrappedUint8~C v@1))))
+      (template@,5 putFloat@9 . . .
+       (params@H
+        (param@1 at . . int@4 .)
+        (param@A v . . float@3 .)).
+       (pragmas@b inject@2).
+       (stmts@o
+        (asgn@9
+         (at~5 outs~4 at@1)
+         (call@C wholeUint8~A
+          (call@8 clamped~7 v@1 0.0@4 255.0@9)))))body@,6))
+    (of@,9
+     (ranges dtUint16@3)
+     (stmts@2,1
+      (const@C obits~6 .
+       (pragmas inject@2). 16@D)
+      (let@4,1 outs . . .
+       (call@H rowToWrite~A
+        (dot@2 o~1 u16@1)))
+      (let@B,2 outlen~7 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 u16@1)len@1))
+      (template@,3 put@9 . . .
+       (params@C
+        (param@1 at . . int@4 .)
+        (param@A v . . uint64@3 .)).
+       (pragmas@X inject@2).
+       (stmts@k
+        (asgn@9
+         (at~5 outs~4 at@1)
+         (call@8 uint16~6 v@1))))
+      (template@,4 putInteger@9 . . .
+       (params@J
+        (param@1 at . . int@4 .)
+        (param@A v . . untyped@3 .)).
+       (pragmas@f inject@2).
+       (stmts@s
+        (asgn@9
+         (at~5 outs~4 at@1)
+         (call@F wrappedUint16~D v@1))))
+      (template@,5 putFloat@9 . . .
+       (params@H
+        (param@1 at . . int@4 .)
+        (param@A v . . float@3 .)).
+       (pragmas@b inject@2).
+       (stmts@o
+        (asgn@9
+         (at~5 outs~4 at@1)
+         (call@D wholeUint16~B
+          (call@8 clamped~7 v@1 0.0@4 65535.0@9)))))body@,6))
+    (of@,H
+     (ranges dtUint32@3)
+     (stmts@2,1
+      (const@C obits~6 .
+       (pragmas inject@2). 32@D)
+      (let@4,1 outs . . .
+       (call@H rowToWrite~A
+        (dot@2 o~1 u32@1)))
+      (let@B,2 outlen~7 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 u32@1)len@1))
+      (template@,3 put@9 . . .
+       (params@C
+        (param@1 at . . int@4 .)
+        (param@A v . . uint64@3 .)).
+       (pragmas@X inject@2).
+       (stmts@k
+        (asgn@9
+         (at~5 outs~4 at@1)
+         (call@8 uint32~6 v@1))))
+      (template@,4 putInteger@9 . . .
+       (params@J
+        (param@1 at . . int@4 .)
+        (param@A v . . untyped@3 .)).
+       (pragmas@f inject@2).
+       (stmts@s
+        (asgn@9
+         (at~5 outs~4 at@1)
+         (call@F wrappedUint32~D v@1))))
+      (template@,5 putFloat@9 . . .
+       (params@H
+        (param@1 at . . int@4 .)
+        (param@A v . . float@3 .)).
+       (pragmas@b inject@2).
+       (stmts@o
+        (asgn@9
+         (at~5 outs~4 at@1)
+         (call@D wholeUint32~B
+          (call@8 clamped~7 v@1 0.0@4 4294967295.0@9)))))body@,6))
+    (of@,P
+     (ranges dtUint64@3)
+     (stmts@2,1
+      (const@C obits~6 .
+       (pragmas inject@2). 64@D)
+      (let@4,1 outs . . .
+       (call@H rowToWrite~A
+        (dot@2 o~1 u64@1)))
+      (let@B,2 outlen~7 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 u64@1)len@1))
+      (template@,3 put@9 . . .
+       (params@C
+        (param@1 at . . int@4 .)
+        (param@A v . . uint64@3 .)).
+       (pragmas@X inject@2).
+       (stmts@k
+        (asgn@9
+         (at~5 outs~4 at@1)v@2)))
+      (template@,4 putInteger@9 . . .
+       (params@J
+        (param@1 at . . int@4 .)
+        (param@A v . . untyped@3 .)).
+       (pragmas@f inject@2).
+       (stmts@s
+        (asgn@9
+         (at~5 outs~4 at@1)
+         (call@F wrappedUint64~D v@1))))
+      (template@,5 putFloat@9 . . .
+       (params@H
+        (param@1 at . . int@4 .)
+        (param@A v . . float@3 .)).
+       (pragmas@b inject@2).
+       (stmts@o
+        (asgn@9
+         (at~5 outs~4 at@1)
+         (call@H floatToUnsigned~F v@1 64@4))))body@,6))
+    (else@,X
+     (stmts@6
+      (discard .))))))
+ (template@,5P perPlain@9 x . .
+  (params@I
+   (param@1 op . . BinaryOp@4 .)
+   (param@F body . . untyped@6 .)). . .
+  (stmts@2,1
+   (case op@5
+    (of@,1
+     (ranges bAdd@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). bAdd@D)body@,1))
+    (of@,4
+     (ranges bSubtract@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). bSubtract@D)body@,1))
+    (of@,7
+     (ranges bMultiply@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). bMultiply@D)body@,1))
+    (of@,A
+     (ranges bDivide@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). bDivide@D)body@,1))
+    (of@,D
+     (ranges bMaximum@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). bMaximum@D)body@,1))
+    (of@,G
+     (ranges bMinimum@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). bMinimum@D)body@,1))
+    (else@,J
+     (stmts@6
+      (discard .))))))
+ (template@,5l perFloatMaths@9 x . .
+  (params@N
+   (param@1 op . . BinaryOp@4 .)
+   (param@F body . . untyped@6 .)). . .
+  (stmts@2,1
+   (case op@5
+    (of@,1
+     (ranges bPow@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). bPow@D)body@,1))
+    (of@,4
+     (ranges bAtan2@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). bAtan2@D)body@,1))
+    (of@,7
+     (ranges bHypot@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). bHypot@D)body@,1))
+    (of@,A
+     (ranges bLogaddexp@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). bLogaddexp@D)body@,1))
+    (of@,D
+     (ranges bCopysign@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). bCopysign@D)body@,1))
+    (else@,G
+     (stmts@6
+      (discard .))))))
+ (template@,64 perIntegerDivision@9 x . .
+  (params@S
+   (param@1 op . . BinaryOp@4 .)
+   (param@F body . . untyped@6 .)). . .
+  (stmts@2,1
+   (case op@5
+    (of@,1
+     (ranges bFloorDivide@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). bFloorDivide@D)body@,1))
+    (of@,4
+     (ranges bRemainder@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). bRemainder@D)body@,1))
+    (else@,7
+     (stmts@6
+      (discard .))))))
+ (template@,6E perFloatShort@9 x . .
+  (params@N
+   (param@1 op . . UnaryOp@4 .)
+   (param@E body . . untyped@6 .)). . .
+  (stmts@2,1
+   (case op@5
+    (of@,1
+     (ranges uNegative@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uNegative@D)body@,1))
+    (of@,4
+     (ranges uAbs@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uAbs@D)body@,1))
+    (of@,7
+     (ranges uSqrt@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uSqrt@D)body@,1))
+    (of@,A
+     (ranges uRound@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uRound@D)body@,1))
+    (else@,D
+     (stmts@6
+      (discard .))))))
+ (template@,6U perFloatFunction@9 x . .
+  (params@Q
+   (param@1 op . . UnaryOp@4 .)
+   (param@E body . . untyped@6 .)). . .
+  (stmts@2,1
+   (case op@5
+    (of@,1
+     (ranges uFloor@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uFloor@D)body@,1))
+    (of@,4
+     (ranges uCeil@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uCeil@D)body@,1))
+    (of@,7
+     (ranges uTrunc@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uTrunc@D)body@,1))
+    (of@,A
+     (ranges uExp@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uExp@D)body@,1))
+    (of@,D
+     (ranges uLog@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uLog@D)body@,1))
+    (of@,G
+     (ranges uSin@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uSin@D)body@,1))
+    (of@,J
+     (ranges uCos@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uCos@D)body@,1))
+    (else@,M
+     (stmts@6
+      (discard .))))))
+ (template@,6t perFloatTrigonometry@9 x . .
+  (params@U
+   (param@1 op . . UnaryOp@4 .)
+   (param@E body . . untyped@6 .)). . .
+  (stmts@2,1
+   (case op@5
+    (of@,1
+     (ranges uTan@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uTan@D)body@,1))
+    (of@,4
+     (ranges uAsin@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uAsin@D)body@,1))
+    (of@,7
+     (ranges uAcos@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uAcos@D)body@,1))
+    (of@,A
+     (ranges uAtan@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uAtan@D)body@,1))
+    (of@,D
+     (ranges uSinh@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uSinh@D)body@,1))
+    (of@,G
+     (ranges uCosh@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uCosh@D)body@,1))
+    (of@,J
+     (ranges uTanh@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uTanh@D)body@,1))
+    (of@,M
+     (ranges uAsinh@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uAsinh@D)body@,1))
+    (of@,P
+     (ranges uAcosh@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uAcosh@D)body@,1))
+    (of@,S
+     (ranges uAtanh@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uAtanh@D)body@,1))
+    (else@,V
+     (stmts@6
+      (discard .))))))
+ (template@,7R perFloatLogarithm@9 x . .
+  (params@R
+   (param@1 op . . UnaryOp@4 .)
+   (param@E body . . untyped@6 .)). . .
+  (stmts@2,1
+   (case op@5
+    (of@,1
+     (ranges uSign@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uSign@D)body@,1))
+    (of@,4
+     (ranges uExpm1@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uExpm1@D)body@,1))
+    (of@,7
+     (ranges uLog1p@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uLog1p@D)body@,1))
+    (of@,A
+     (ranges uLog2@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uLog2@D)body@,1))
+    (of@,D
+     (ranges uLog10@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uLog10@D)body@,1))
+    (of@,G
+     (ranges uReciprocal@3)
+     (stmts@2,1
+      (const@C theOp~6 .
+       (pragmas inject@2). uReciprocal@D)body@,1))
+    (else@,J
+     (stmts@6
+      (discard .))))))
+ (template@,7r moving@9 x . .
+  (params@G
+   (param@1 x . . Buffer@6 .)
+   (param@4 o . . Buffer@3 .)
+   (param@F body . . untyped@6 .)). . .
+  (stmts@2,1
+   (case
+    (dot@6 x~1 dtype@1)
+    (of@,1
+     (ranges dtBool@3)
+     (stmts@2,1
+      (let@4 xs . . .
+       (call@A rowOf~5
+        (dot@2 x~1 b@1)))
+      (let@4,1 os . . .
+       (call@F rowToWrite~A
+        (dot@2 o~1 b@1)))
+      (let@9,2 xlen~5 .
+       (pragmas inject@2).
+       (dot@G
+        (dot~2 x~1 b@1)len@1))
+      (let@9,3 olen~5 .
+       (pragmas inject@2).
+       (dot@G
+        (dot~2 o~1 b@1)len@1))
+      (template@,4 move@9 . . .
+       (params@D
+        (param@1 dst . . int@A .)
+        (param@6 src . . int@5 .)).
+       (pragmas@T inject@2).
+       (stmts@g
+        (asgn@8
+         (at~6 os~2 dst@1)
+         (at@4 xs~2 src@1))))body@,5))
+    (of@,8
+     (ranges dtInt8@3)
+     (stmts@2,1
+      (let@4 xs . . .
+       (call@A rowOf~5
+        (dot@2 x~1 i8@1)))
+      (let@4,1 os . . .
+       (call@F rowToWrite~A
+        (dot@2 o~1 i8@1)))
+      (let@9,2 xlen~5 .
+       (pragmas inject@2).
+       (dot@H
+        (dot~3 x~1 i8@1)len@1))
+      (let@9,3 olen~5 .
+       (pragmas inject@2).
+       (dot@H
+        (dot~3 o~1 i8@1)len@1))
+      (template@,4 move@9 . . .
+       (params@D
+        (param@1 dst . . int@A .)
+        (param@6 src . . int@5 .)).
+       (pragmas@T inject@2).
+       (stmts@g
+        (asgn@8
+         (at~6 os~2 dst@1)
+         (at@4 xs~2 src@1))))body@,5))
+    (of@,F
+     (ranges dtInt16@3)
+     (stmts@2,1
+      (let@4 xs . . .
+       (call@A rowOf~5
+        (dot@2 x~1 i16@1)))
+      (let@4,1 os . . .
+       (call@F rowToWrite~A
+        (dot@2 o~1 i16@1)))
+      (let@9,2 xlen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 x~1 i16@1)len@1))
+      (let@9,3 olen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 i16@1)len@1))
+      (template@,4 move@9 . . .
+       (params@D
+        (param@1 dst . . int@A .)
+        (param@6 src . . int@5 .)).
+       (pragmas@T inject@2).
+       (stmts@g
+        (asgn@8
+         (at~6 os~2 dst@1)
+         (at@4 xs~2 src@1))))body@,5))
+    (of@,M
+     (ranges dtInt32@3)
+     (stmts@2,1
+      (let@4 xs . . .
+       (call@A rowOf~5
+        (dot@2 x~1 i32@1)))
+      (let@4,1 os . . .
+       (call@F rowToWrite~A
+        (dot@2 o~1 i32@1)))
+      (let@9,2 xlen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 x~1 i32@1)len@1))
+      (let@9,3 olen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 i32@1)len@1))
+      (template@,4 move@9 . . .
+       (params@D
+        (param@1 dst . . int@A .)
+        (param@6 src . . int@5 .)).
+       (pragmas@T inject@2).
+       (stmts@g
+        (asgn@8
+         (at~6 os~2 dst@1)
+         (at@4 xs~2 src@1))))body@,5))
+    (of@,T
+     (ranges dtInt64@3)
+     (stmts@2,1
+      (let@4 xs . . .
+       (call@A rowOf~5
+        (dot@2 x~1 i64@1)))
+      (let@4,1 os . . .
+       (call@F rowToWrite~A
+        (dot@2 o~1 i64@1)))
+      (let@9,2 xlen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 x~1 i64@1)len@1))
+      (let@9,3 olen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 i64@1)len@1))
+      (template@,4 move@9 . . .
+       (params@D
+        (param@1 dst . . int@A .)
+        (param@6 src . . int@5 .)).
+       (pragmas@T inject@2).
+       (stmts@g
+        (asgn@8
+         (at~6 os~2 dst@1)
+         (at@4 xs~2 src@1))))body@,5))
+    (of@,a
+     (ranges dtUint8@3)
+     (stmts@2,1
+      (let@4 xs . . .
+       (call@A rowOf~5
+        (dot@2 x~1 u8@1)))
+      (let@4,1 os . . .
+       (call@F rowToWrite~A
+        (dot@2 o~1 u8@1)))
+      (let@9,2 xlen~5 .
+       (pragmas inject@2).
+       (dot@H
+        (dot~3 x~1 u8@1)len@1))
+      (let@9,3 olen~5 .
+       (pragmas inject@2).
+       (dot@H
+        (dot~3 o~1 u8@1)len@1))
+      (template@,4 move@9 . . .
+       (params@D
+        (param@1 dst . . int@A .)
+        (param@6 src . . int@5 .)).
+       (pragmas@T inject@2).
+       (stmts@g
+        (asgn@8
+         (at~6 os~2 dst@1)
+         (at@4 xs~2 src@1))))body@,5))
+    (of@,h
+     (ranges dtUint16@3)
+     (stmts@2,1
+      (let@4 xs . . .
+       (call@A rowOf~5
+        (dot@2 x~1 u16@1)))
+      (let@4,1 os . . .
+       (call@F rowToWrite~A
+        (dot@2 o~1 u16@1)))
+      (let@9,2 xlen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 x~1 u16@1)len@1))
+      (let@9,3 olen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 u16@1)len@1))
+      (template@,4 move@9 . . .
+       (params@D
+        (param@1 dst . . int@A .)
+        (param@6 src . . int@5 .)).
+       (pragmas@T inject@2).
+       (stmts@g
+        (asgn@8
+         (at~6 os~2 dst@1)
+         (at@4 xs~2 src@1))))body@,5))
+    (of@,o
+     (ranges dtUint32@3)
+     (stmts@2,1
+      (let@4 xs . . .
+       (call@A rowOf~5
+        (dot@2 x~1 u32@1)))
+      (let@4,1 os . . .
+       (call@F rowToWrite~A
+        (dot@2 o~1 u32@1)))
+      (let@9,2 xlen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 x~1 u32@1)len@1))
+      (let@9,3 olen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 u32@1)len@1))
+      (template@,4 move@9 . . .
+       (params@D
+        (param@1 dst . . int@A .)
+        (param@6 src . . int@5 .)).
+       (pragmas@T inject@2).
+       (stmts@g
+        (asgn@8
+         (at~6 os~2 dst@1)
+         (at@4 xs~2 src@1))))body@,5))
+    (of@,v
+     (ranges dtUint64@3)
+     (stmts@2,1
+      (let@4 xs . . .
+       (call@A rowOf~5
+        (dot@2 x~1 u64@1)))
+      (let@4,1 os . . .
+       (call@F rowToWrite~A
+        (dot@2 o~1 u64@1)))
+      (let@9,2 xlen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 x~1 u64@1)len@1))
+      (let@9,3 olen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 u64@1)len@1))
+      (template@,4 move@9 . . .
+       (params@D
+        (param@1 dst . . int@A .)
+        (param@6 src . . int@5 .)).
+       (pragmas@T inject@2).
+       (stmts@g
+        (asgn@8
+         (at~6 os~2 dst@1)
+         (at@4 xs~2 src@1))))body@,5))
+    (of@,12
+     (ranges dtFloat32@3)
+     (stmts@2,1
+      (let@4 xs . . .
+       (call@A rowOf~5
+        (dot@2 x~1 f32@1)))
+      (let@4,1 os . . .
+       (call@F rowToWrite~A
+        (dot@2 o~1 f32@1)))
+      (let@9,2 xlen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 x~1 f32@1)len@1))
+      (let@9,3 olen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 f32@1)len@1))
+      (template@,4 move@9 . . .
+       (params@D
+        (param@1 dst . . int@A .)
+        (param@6 src . . int@5 .)).
+       (pragmas@T inject@2).
+       (stmts@g
+        (asgn@8
+         (at~6 os~2 dst@1)
+         (at@4 xs~2 src@1))))body@,5))
+    (of@,19
+     (ranges dtFloat64@3)
+     (stmts@2,1
+      (let@4 xs . . .
+       (call@A rowOf~5
+        (dot@2 x~1 f64@1)))
+      (let@4,1 os . . .
+       (call@F rowToWrite~A
+        (dot@2 o~1 f64@1)))
+      (let@9,2 xlen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 x~1 f64@1)len@1))
+      (let@9,3 olen~5 .
+       (pragmas inject@2).
+       (dot@I
+        (dot~4 o~1 f64@1)len@1))
+      (template@,4 move@9 . . .
+       (params@D
+        (param@1 dst . . int@A .)
+        (param@6 src . . int@5 .)).
+       (pragmas@T inject@2).
+       (stmts@g
+        (asgn@8
+         (at~6 os~2 dst@1)
+         (at@4 xs~2 src@1))))body@,5))
+    (of@,1G
+     (ranges dtComplex64@3 dtComplex128@G)
+     (stmts@U
+      (discard .)))))))

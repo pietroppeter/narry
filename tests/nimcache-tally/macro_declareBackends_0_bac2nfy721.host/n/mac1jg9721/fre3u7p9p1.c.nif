@@ -1,0 +1,17 @@
+(.nif27)
+(.indexat 323              )
+(stmts@,1,/root/.local/nimony/lib/std/math/frexp.nim
+ (type@E,1a :`t.0.IAtupleAfS32ZAiS64. .
+  (object .
+   (fld@Q :fld.0 .
+    (f 32))
+   (fld@e :fld.1 .
+    (i 64))))
+ (type@E,27 :`t.0.IAtupleAfS64ZAiS64. .
+  (object .
+   (fld@Q :fld.0 .
+    (f 64))
+   (fld@e :fld.1 .
+    (i 64)))))(.index@,1,/root/.local/nimony/lib/std/math/frexp.nim
+ (h `t.0.IAtupleAfS32ZAiS64. 90)
+ (h `t.0.IAtupleAfS64ZAiS64. 116))

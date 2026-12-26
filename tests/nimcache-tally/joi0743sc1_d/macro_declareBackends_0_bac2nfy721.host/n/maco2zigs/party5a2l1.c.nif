@@ -1,0 +1,109 @@
+(.nif27)
+(.indexat 3575             )
+(stmts@,1,/root/.local/nimony/lib/std/parseutils.nim
+ (type@K,AL :InterpolatedKind.0.~I .~I
+  (enum@2
+   (u 8)
+   (efld~I,1 :ikStr.0. 0)
+   (efld~B,1 :ikDollar.0. 1)
+   (efld~1,1 :ikVar.0. 2)
+   (efld@6,1 :ikExpr.0. 3)))
+ (proc@Q,3T :toOpenArray.4.Ijjbanx1.
+  (params@K,1p,/root/.local/nimony/lib/std/system/openarrays.nim
+   (param@1 :x.6 . openArray.0.Ijk0jkw1.decf3yauh1@C)
+   (param@I :first.5 .
+    (i@D 64))
+   (param@P :last.7 .
+    (i@6 64)))openArray.0.Ijk0jkw1.decf3yauh1@k,1p,/root/.local/nimony/lib/std/system/openarrays.nim
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)
+    (param 2 2 reads writes escapes)))
+  (stmts@2,1s,/root/.local/nimony/lib/std/system/openarrays.nim
+   (var :result.61 . openArray.0.Ijk0jkw1.decf3yauh1@V,~3 .@W,~3)
+   (stmts@2,1
+    (ite@9,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+     (eq
+      (sub@I,1t,/root/.local/nimony/lib/std/system/openarrays.nim
+       (u@G,2b,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+       (conv~7
+        (u@U,F,/root/.local/nimony/lib/std/system/defaults.nim 64)last.7@1)
+       (conv@6
+        (u@U,F,/root/.local/nimony/lib/std/system/defaults.nim 64)first.5@1))
+      (suf@d,1t,/root/.local/nimony/lib/std/system/openarrays.nim 18446744073709551615u "u64"))
+     (stmts
+      (jmp ´ce.2)).)
+    (lab@j,1 :´cz.3)
+    (ite@B,1
+     (lt first.5~6 0@2)
+     (stmts
+      (jmp ´ct.1)).)
+    (lab@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim :´cz.6)
+    (ite@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim
+     (le
+      (dot@W,1u,/root/.local/nimony/lib/std/system/openarrays.nim x.6~1 len.0 0)first.5@M,1u,/root/.local/nimony/lib/std/system/openarrays.nim)
+     (stmts
+      (jmp ´ct.1)).)
+    (lab@f,1 :´cz.5)
+    (ite@f,1
+     (lt last.7~5 0@2)
+     (stmts
+      (jmp ´ct.1)).)
+    (lab@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim :´cz.4)
+    (ite@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim
+     (not
+      (le
+       (dot@z,1u,/root/.local/nimony/lib/std/system/openarrays.nim x.6~1 len.0 0)last.7@q,1u,/root/.local/nimony/lib/std/system/openarrays.nim))
+     (stmts
+      (jmp ´ce.2)).)
+    (lab :´ct.1)
+    (scope@2,2
+     (stmts@2,1
+      (call raiseViewIndexError.0.sysvq0asl first.5@K last.7@R
+       (dot@Y x.6~1 len.0 0))))
+    (lab :´ce.2))
+   (var@1V,5 :`x.276 .
+    (i~1D,~T 64)
+    (call viewLen.0.sysvq0asl first.5@8 last.7@F))
+   (asgn@C,5 result.61
+    (oconstr openArray.0.Ijk0jkw1.decf3yauh1@h,V,/root/.local/nimony/lib/std/parseutils.nim
+     (kv@2 a.0~1
+      (cast@2
+       (aptr@5
+        (c@h,12,/root/.local/nimony/lib/std/system/formatint.nim 8))
+       (add@i
+        (u@G,2W,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+        (cast~G
+         (u@5 64)
+         (dot@C x.6~1 a.0 0))
+        (conv@6
+         (u@U,F,/root/.local/nimony/lib/std/system/defaults.nim 64)
+         (mul@7
+          (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)first.5~6
+          (sizeof@8
+           (c@h,12,/root/.local/nimony/lib/std/system/formatint.nim 8)))))))
+     (kv@1H len.0~3 `x.276@2)))
+   (ret@1k,5 result.61)))
+ (type@h,U :openArray.0.Ijk0jkw1.decf3yauh1 .
+  (object@R,6,/root/.local/nimony/lib/std/system/openarrays.nim .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (c@i,V,/root/.local/nimony/lib/std/parseutils.nim 8)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@F,C :`t.0.IAarrayAuS8ZS32.cmdqs323n1 .
+  (array
+   (u 8)32))
+ (type@D,9r :`t.0.IAarrayAfS64ZS9. .
+  (array
+   (f 64)9)))(.index@,1,/root/.local/nimony/lib/std/parseutils.nim
+ (h InterpolatedKind.0. 90)
+ (x@M,AL ikStr.0. 58)
+ (x@M,AL ikDollar.0. 26)
+ (x@M,AL ikVar.0. 29)
+ (x@M,AL ikExpr.0. 26)
+ (x toOpenArray.4.Ijjbanx1. 29)
+ (h openArray.0.Ijk0jkw1.decf3yauh1 2949)
+ (h `t.0.IAarrayAuS8ZS32.cmdqs323n1 240)
+ (h `t.0.IAarrayAfS64ZS9. 68))

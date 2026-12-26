@@ -1,0 +1,478 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/limits.nim
+ (comment)
+ (import@,3 dtypes@7 values@F scalars@N complexnumbers@W backend@m functions@v defaults@16)
+ (import@,4
+  (infix@D / compat~6
+   (bracket@1 failing@1 floattext@A)))
+ (include@,5
+  (infix@E / compat~6 canfail@1))
+ (type@D,A FloatInfo~B x . .
+  (object@2 .
+   (fld~6,4 dtype~5 x . DType@3 .)
+   (fld~7,5 bits~4 x . int@3 .)
+   (fld~8,6 eps~3 x . float@W .)
+   (fld~2,6 max~3 x . float@Q .)
+   (fld@4,6 min~3 x . float@K .)
+   (fld@L,6 smallestNormal~E x . float@3 .)))
+ (type@B,I IntInfo~9 x . .
+  (object@2 .
+   (fld~4,4 dtype~5 x . DType@3 .)
+   (fld~5,5 bits~4 x . int@3 .)
+   (fld~6,6 max~3 x . Scalar@9 .)
+   (fld@,6 min~3 x . Scalar@3 .)))
+ (proc@,Q finfo@5 x . .
+  (params@B
+   (param@1 dtype . . DType@7 .))FloatInfo@G
+  (pragmas@b canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,C result~7
+    (oconstr@B FloatInfo~9
+     (kv@6 dtype~5 dtFloat64@2)
+     (kv@N bits~4 64@2)
+     (kv@W eps~3 2.220446049250313E-16@2)
+     (kv@y max~3 1.7976931348623157E+308@2)
+     (kv@4,1 min~3 -1.7976931348623157E+308@2)
+     (kv@j,1 smallestNormal~E 2.2250738585072014E-308@2)))
+   (if@,E
+    (elif@3
+     (infix@J or
+      (infix~D == dtype~6 dtFloat32@3)
+      (infix@9 == dtype~6 dtComplex64@3))
+     (stmts~1,1
+      (asgn@7 result~7
+       (oconstr@B FloatInfo~9
+        (kv@6 dtype~5 dtFloat32@2)
+        (kv@N bits~4 32@2)
+        (kv@W eps~3 0.00000011920928955078125@2)
+        (kv@y max~3 3.4028234663852886E+38@2)
+        (kv@4,1 min~3 -3.4028234663852886E+38@2)
+        (kv@i,1 smallestNormal~E 1.1754943508222875E-38@2)))))
+    (elif@5,3
+     (infix@J and
+      (infix~D != dtype~6 dtFloat64@3)
+      (infix@A != dtype~6 dtComplex128@3))
+     (stmts~3,1
+      (call@4 fail~4
+       (infix@R &
+        (infix~E & "finfo of "~C
+         (call@6 name~4 dtype@1))"\3A it is for floats, and iinfo for integers"@2)))))))
+ (proc@,l finfo@5 x . .
+  (params@B
+   (param@1 x . . Array@3 .))FloatInfo@C
+  (pragmas@X canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 finfo~5
+     (call@6 dtype~5 x@1)))))
+ (proc@,o iinfo@5 x . .
+  (params@B
+   (param@1 dtype . . DType@7 .))IntInfo@G
+  (pragmas@Z canFail@2).
+  (stmts@2,1
+   (comment)
+   (if@,B
+    (elif@3
+     (prefix not
+      (call@D isInteger~9 dtype@1))
+     (stmts@M
+      (call@4 fail~4
+       (infix@R &
+        (infix~E & "iinfo of "~C
+         (call@6 name~4 dtype@1))"\3A it is for integers, and finfo for floats"@2)))))
+   (let@4,C n . . .
+    (call@8 bits~4 dtype@1))
+   (var@4,D lo . . .
+    (oconstr@B Scalar~6
+     (kv@6 dtype~5 dtype@2)
+     (kv@G f~1 0.0@2)
+     (kv@P im~2 0.0@2)
+     (kv@X i~1
+      (suf@2 0 "i64"))
+     (kv@h u~1
+      (suf@2 0u "u64"))))
+   (var@4,E hi . . . lo@5)
+   (if@,F
+    (elif@3
+     (infix@C ==
+      (call~8 kind~4 dtype@1)dkSigned@3)
+     (stmts~1,1
+      (asgn@5
+       (dot~3 hi~2 i@1)
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (infix@2 == n~2 64@3)
+          (call@D high~4 int64@1))
+         (else@O
+          (infix@Q \2D
+           (par~K
+            (infix@7 shl
+             (suf~6 1 "i64")
+             (par@4
+              (infix@3 \2D n~2 1@2))))
+           (suf@2 1 "i64"))))))
+      (asgn@5,1
+       (dot~3 lo~2 i@1)
+       (infix@8 \2D
+        (prefix~6 \2D
+         (dot@3 hi~2 i@1))
+        (suf@2 1 "i64")))))
+    (else@,3
+     (stmts@2,1
+      (asgn@5
+       (dot~3 hi~2 u@1)
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (infix@2 == n~2 64@3)
+          (call@D high~4 uint64@1))
+         (else@P
+          (infix@K \2D
+           (par~E
+            (infix@7 shl
+             (suf~6 1u "u64")n@4))
+           (suf@2 1u "u64")))))))))
+   (asgn@7,K result~7
+    (oconstr@9 IntInfo~7
+     (kv@6 dtype~5 dtype@2)
+     (kv@J bits~4 n@2)
+     (kv@R max~3 hi@2)
+     (kv@a min~3 lo@2)))))
+ (proc@,1B iinfo@5 x . .
+  (params@B
+   (param@1 x . . Array@3 .))IntInfo@C
+  (pragmas@V canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 iinfo~5
+     (call@6 dtype~5 x@1)))))
+ (proc@,1E
+  (quoted@5 $@1) x . .
+  (params@9
+   (param@1 info . . FloatInfo@6 .))string@J . .
+  (stmts@2,1
+   (comment)
+   (asgn@7,8 result~7
+    (infix@j,1 &
+     (infix~N &
+      (infix@14,~1 &
+       (infix~B &
+        (infix~M &
+         (infix~G &
+          (infix~D &
+           (infix~7 &
+            (call~D name~4
+             (dot@5 info~4 dtype@1))"\3A "@2)
+           (prefix@2 $
+            (dot@5 info~4 bits@1)))" bits, eps "@2)
+         (call@B floatText~9
+          (dot@5 info~4 eps@1)))", max "@2)
+       (call~1F,1 floatText~9
+        (dot@5 info~4 max@1)))", smallest normal "@2)
+     (call@B floatText~9
+      (dot@5 info~4 smallestNormal@1))))))
+ (proc@,1Q
+  (quoted@5 $@1) x . .
+  (params@9
+   (param@1 info . . IntInfo@6 .))string@H . .
+  (stmts@2,1
+   (comment)
+   (asgn@7,8 result~7
+    (infix@1F &
+     (infix~9 &
+      (infix~C &
+       (infix~H &
+        (infix~D &
+         (infix~7 &
+          (call~D name~4
+           (dot@5 info~4 dtype@1))"\3A "@2)
+         (prefix@2 $
+          (dot@5 info~4 bits@1)))" bits, from "@2)
+       (prefix@2 $
+        (dot@5 info~4 min@1)))" to "@2)
+     (prefix@2 $
+      (dot@5 info~4 max@1))))))
+ (proc@,1b canCast@5 x . .
+  (params@D
+   (param@1 source . . Array@8 .)
+   (param@G to . . DType@4 .))bool@S . .
+  (stmts@2,1
+   (comment)
+   (asgn@7,8 result~7
+    (call@9 canCast~7
+     (call@6 dtype~5 source@1)to@G))))
+ (proc@,1m resultType@5 x . .
+  (params@G
+   (param@1 a . . Array@6 .)
+   (param@4 b . . Array@3 .))DType@F
+  (pragmas@b canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,F result~7
+    (call@8 fitted~6
+     (call@B resultType~A
+      (call@6 dtype~5 a@1)
+      (call@G dtype~5 b@1))
+     (dot@Y a~1 backend@1)))))
+ (proc@,24 resultType@5 x . .
+  (params@G
+   (param@1 a . . Array@3 .)
+   (param@B b . . DType@3 .))DType@M
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@8 fitted~6
+     (call@B resultType~A
+      (call@6 dtype~5 a@1)b@B)
+     (dot@R a~1 backend@1)))))
+ (proc@,27 resultType@5 x . .
+  (params@G
+   (param@1 a . . DType@3 .)
+   (param@B b . . Array@3 .))DType@M
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@8 fitted~6
+     (call@B resultType~A a@1
+      (call@9 dtype~5 b@1))
+     (dot@R b~1 backend@1)))))
+ (proc@,2A resultType@5 x . .
+  (params@G
+   (param@1 arrays . .
+    (at@H openArray~9 Array@1).))DType@S
+  (pragmas@o canFail@2).
+  (stmts@2,1
+   (var@4 dtypes . .
+    (at@B seq~3 DType@1)
+    (prefix@L \40
+     (bracket@1)))
+   (for@4,1 arrays@5
+    (unpackflat
+     (let a . . ..))
+    (stmts@D
+     (cmd@6
+      (dot dtypes~6 add@1)
+      (call@A dtype~5 a@1))))
+   (asgn@7,2 result~7
+    (call@C resultType~A dtypes@1))
+   (if@,3
+    (elif@3
+     (infix@B >
+      (dot~5 arrays~6 len@1)0@2)
+     (stmts@G
+      (asgn@7 result~7
+       (call@8 fitted~6 result@1
+        (dot@I
+         (at~3 arrays~6 0@1)backend@1))))))))
+ (proc@,2G resultType@5 x . .
+  (params@G
+   (param@1 a . . DType@3 .)
+   (param@B number . . float@8 .))DType@R . .
+  (stmts@2,1
+   (asgn@7 result~7
+    (expr
+     (stmts@2)
+     (if@1
+      (elif@3
+       (infix@J or
+        (infix~B ==
+         (call~4 kind~4 a@1)dkFloat@3)
+        (infix@B ==
+         (call~4 kind~4 a@1)dkComplex@3))a@i)
+      (else@n dtFloat64@6))))))
+ (proc@,2J resultType@5 x . .
+  (params@G
+   (param@1 a . . DType@3 .)
+   (param@B number . .
+    (at@F Complex~7 float@1).))DType@a . .
+  (stmts@2,1
+   (asgn@7 result~7
+    (expr
+     (stmts@2)
+     (if@1
+      (elif@3
+       (call@9 isComplex~9 a@1)a@E)
+      (else@J
+       (call@I complexDType~C a@1)))))))
+ (proc@,2M resultType@5 x . .
+  (params@G
+   (param@1 a . . DType@3 .)
+   (param@B number . . int@8 .))DType@P . .
+  (stmts@2,1
+   (asgn@7 result~7
+    (expr
+     (stmts@2)
+     (if@1
+      (elif@3
+       (infix@2 == a~2 dtBool@3)dtInt64@D)
+      (else@O a@6))))))
+ (proc@,2P resultType@5 x . .
+  (params@G
+   (param@1 a . . DType@3 .)
+   (param@B number . . bool@8 .))DType@Q . .
+  (stmts@2,1
+   (asgn@7 result~7 a@2)))
+ (proc@,2S resultType@5 x . .
+  (params@G
+   (param@1 a . . Array@3 .)
+   (param@B number . . float@8 .))DType@R . .
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@8 fitted~6
+     (call@B resultType~A
+      (call@6 dtype~5 a@1)number@B)
+     (dot@W a~1 backend@1)))))
+ (proc@,2V resultType@5 x . .
+  (params@G
+   (param@1 a . . Array@3 .)
+   (param@B number . .
+    (at@F Complex~7 float@1).))DType@a . .
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@8 fitted~6
+     (call@B resultType~A
+      (call@6 dtype~5 a@1)number@B)
+     (dot@W a~1 backend@1)))))
+ (proc@,2Y resultType@5 x . .
+  (params@G
+   (param@1 a . . Array@3 .)
+   (param@B number . . int@8 .))DType@P . .
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@8 fitted~6
+     (call@B resultType~A
+      (call@6 dtype~5 a@1)number@B)
+     (dot@W a~1 backend@1)))))
+ (proc@,2b resultType@5 x . .
+  (params@G
+   (param@1 a . . Array@3 .)
+   (param@B number . . bool@8 .))DType@Q . .
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 dtype~5 a@1))))
+ (type@H,2h NamespaceInfo~F x . .
+  (object@2 .))
+ (type@P,2l NamespaceCapabilities~N x . .
+  (object@2 .
+   (fld~8,3 booleanIndexing~F x . bool@3 .)
+   (fld~4,6 dataDependentShapes~J x . bool@3 .)
+   (fld~A,9 maxDimensions~D x . int@3 .)))
+ (type@H,2x DefaultDTypes~F x . .
+  (object@2 .
+   (fld~3,3 realFloating~C x . DType@h .)
+   (fld@F,3 complexFloating~F x . DType@P .)
+   (fld@Q,3 integral~8 x . DType@E .)
+   (fld@b,3 indexing~8 x . DType@3 .)))
+ (proc@,32 arrayNamespaceInfo@5 x . .
+  (params@O)NamespaceInfo@4 . .
+  (stmts@2,1
+   (comment)
+   (asgn@7,B result~7
+    (call@F NamespaceInfo~D))))
+ (proc@,3G capabilities@5 x . .
+  (params@I
+   (param@1 info . . NamespaceInfo@6 .))NamespaceCapabilities@N . .
+  (stmts@2,1
+   (comment)
+   (asgn@7,9 result~7
+    (oconstr@N NamespaceCapabilities~L
+     (kv@G booleanIndexing~F true@2)
+     (kv@h dataDependentShapes~J true@2)
+     (kv@12 maxDimensions~D -1@2)))))
+ (proc@,3S defaultDevice@5 x . .
+  (params@J
+   (param@1 info . . NamespaceInfo@6 .))Backend@N . .
+  (stmts@2,1
+   (comment)
+   (asgn@7,9 result~7 defaultBackend@2)))
+ (proc@,3e devices@5 x . .
+  (params@D
+   (param@1 info . . NamespaceInfo@6 .))
+  (at@Q seq~3 Backend@1). .
+  (stmts@2,1
+   (comment)
+   (asgn@7,8 result~7
+    (prefix@2 \40
+     (bracket@1)))
+   (for@4,9 Backend@5
+    (unpackflat
+     (let b . . ..))
+    (stmts@E
+     (cmd@6
+      (dot result~6 add@1)b@5)))))
+ (proc@,3q defaultDtypes@5 x . .
+  (params@J
+   (param@1 info . . NamespaceInfo@6 .)
+   (param@M device . . Backend@8 defaultBackend@I))DefaultDTypes@v . .
+  (stmts@2,1
+   (comment)
+   (asgn@7,B result~7
+    (oconstr@F DefaultDTypes~D
+     (kv@D realFloating~C
+      (call@8 fitted~6 dtFloat64@1 device@C))
+     (kv@v complexFloating~F
+      (call@8 fitted~6 dtComplex128@1 device@F))
+     (kv@9,1 integral~8
+      (call@8 fitted~6 dtInt64@1 device@A))
+     (kv@i,1 indexing~8
+      (call@8 fitted~6 dtInt64@1 device@A))))))
+ (proc@,45 dtypes@5 x . .
+  (params@C
+   (param@1 info . . NamespaceInfo@6 .)
+   (param@M device . . Backend@8 defaultBackend@I))
+  (at@y seq~3 DType@1). .
+  (stmts@2,1
+   (comment)
+   (asgn@7,A result~7
+    (prefix@2 \40
+     (bracket@1)))
+   (for@4,B DType@5
+    (unpackflat
+     (let d . . ..))
+    (stmts~2,1
+     (if
+      (elif@3
+       (call@4 held~4 d@1 device@4)
+       (stmts@H
+        (cmd@6
+         (dot result~6 add@1)d@5))))))))
+ (proc@,4K dtypes@5 x . .
+  (params@C
+   (param@1 info . . NamespaceInfo@6 .)
+   (param@M kinds . .
+    (at@G openArray~9 string@1).)
+   (param@m device . . Backend@8 defaultBackend@I))
+  (at@1O seq~3 DType@1)
+  (pragmas@1i canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (prefix@2 \40
+     (bracket@1)))
+   (for@4,1
+    (call@B dtypes~6 info@1 device@7)
+    (unpackflat
+     (let d . . ..))
+    (stmts~2,1
+     (if
+      (elif@3
+       (call@7 isdtype~7 d@1 kinds@4)
+       (stmts@J
+        (cmd@6
+         (dot result~6 add@1)d@5))))))))
+ (proc@,4P dtypes@5 x . .
+  (params@C
+   (param@1 info . . NamespaceInfo@6 .)
+   (param@M kind . . string@6 .)
+   (param@a device . . Backend@8 defaultBackend@I))
+  (at@1C seq~3 DType@1)
+  (pragmas@1W canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@8 dtypes~6 info@1
+     (bracket@7 kind@1)device@F)))))

@@ -1,0 +1,8 @@
+(.nif27)
+(.indexat 433              )
+(stmts@,1,nimcache-tally/joi0743sc1_v/macro_declareBackends_0_bac2nfy721.host/macro_setup.nim
+ (import
+  (kv sysvq0asl "../../../../../root/.local/nimony/lib/std/system.nim")
+  (kv syn1lfpjv "../../../../../root/.local/nimony/lib/std/syncio.nim")
+  (kv comwsgwbr1 "../../../../../root/.local/nimony/lib/std/commonio.nim")
+  (kv mac1mls2a "../../../../../root/.local/nimony/lib/std/macros.nim")))(.index@,1,nimcache-tally/joi0743sc1_v/macro_declareBackends_0_bac2nfy721.host/macro_setup.nim)

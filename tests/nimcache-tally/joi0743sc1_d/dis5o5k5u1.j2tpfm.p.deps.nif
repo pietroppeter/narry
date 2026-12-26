@@ -1,0 +1,15 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-deps")
+(stmts
+ (import dtypes values scalars ops shapes concepts)
+ (import
+  (infix / compat
+   (bracket failing backends owners handing cpubackend)))
+ (import
+  (infix / backends tape))
+ (import
+  (when
+   (call defined narryBackends))narry_backends)
+ (include
+  (infix / compat canfail)))

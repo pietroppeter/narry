@@ -1,0 +1,15 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/compat/contraction.nim
+ (comment)
+ (when@,8
+  (elif@5
+   (infix@G and
+    (prefix~G not
+     (call@B defined~7 js@1))
+    (prefix@4 not
+     (call@B defined~7 vcc@1)))
+   (stmts~3,1
+    (pragmas
+     (kv@7 passC~5 "-ffp-contract=off"@2))))))

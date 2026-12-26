@@ -1,0 +1,22 @@
+(stmts
+ (resolved
+  (kv "=copy.1.Iiwrt4i1" =copy.1.Iiwrt4i1.alg6wab0a)
+  (kv "=destroy.1.Ivioh0a" =destroy.1.Ivioh0a.alg6wab0a)
+  (kv "=dup.1.Imq0s4c" =dup.1.Imq0s4c.alg6wab0a)
+  (kv "=trace.1.It78txm1" =trace.1.It78txm1.alg6wab0a)
+  (kv "=wasMoved.1.I5vdnla" =wasMoved.1.I5vdnla.alg6wab0a)
+  (kv "`t.0.IAarrayAuS8ZS32" `t.0.IAarrayAuS8ZS32.cmdqs323n1)
+  (kv "add.0.Ig6072n" add.0.Ig6072n.cmdqs323n1)
+  (kv "capInBytes.0.Ih2sbn01" capInBytes.0.Ih2sbn01.alg6wab0a)
+  (kv "copyImpl.0.Ifu3aky1" copyImpl.0.Ifu3aky1.alg6wab0a)
+  (kv "len.3.Ixq6taz" len.3.Ixq6taz.alg6wab0a)
+  (kv "memSizeInBytes.0.I7me00i" memSizeInBytes.0.I7me00i.alg6wab0a)
+  (kv "move.0.Isxfjyr" move.0.Isxfjyr.cmdqs323n1)
+  (kv "newSeqUninit.0.Im3cqd9" newSeqUninit.0.Im3cqd9.alg6wab0a)
+  (kv "resize.0.I4buliy" resize.0.I4buliy.cmdqs323n1)
+  (kv "seq.0.Ixdx2fh1" seq.0.Ixdx2fh1.alg6wab0a)
+  (kv "seqFenceEnter.0.I3rm6rj" seqFenceEnter.0.I3rm6rj.alg6wab0a)
+  (kv "strlit.0.I17883998204239970631" strlit.0.I17883998204239970631.alg6wab0a)
+  (kv "strlit.0.I18379272799612419387" strlit.0.I18379272799612419387.alg6wab0a))
+ (live
+  (mod "cmdqs323n1" `t.0.IAarrayAuS8ZS32.cmdqs323n1 add.0.Ig6072n.cmdqs323n1 resize.0.I4buliy.cmdqs323n1)))

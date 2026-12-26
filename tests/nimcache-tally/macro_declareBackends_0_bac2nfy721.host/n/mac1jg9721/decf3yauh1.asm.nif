@@ -1,0 +1,122 @@
+(.nif27)
+(.indexat 1760             )
+(stmts
+ (arch x64)
+ (type :FloatFormat.0.
+  (object
+   (fld :sigBits.0
+    (i 64))
+   (fld :expMin.0
+    (i 64))
+   (fld :infinitePower.0
+    (i 64))
+   (fld :minExpRoundToEven.0
+    (i 64))
+   (fld :maxExpRoundToEven.0
+    (i 64))
+   (fld :smallestPowerOfTen.0
+    (i 64))
+   (fld :largestPowerOfTen.0
+    (i 64))))
+ (type :BiasedFp.0.
+  (object
+   (fld :m.0
+    (u 64))
+   (fld :p.0
+    (i 64))))
+ (type :Number.0.
+  (object
+   (fld :mantissa.0
+    (u 64))
+   (fld :exponent.0
+    (i 64))
+   (fld :negative.0
+    (bool))
+   (fld :manyDigits.0
+    (bool))
+   (fld :digitsStart.0
+    (i 64))
+   (fld :digitsEnd.0
+    (i 64))
+   (fld :explicitExp.0
+    (i 64))))
+ (type :`t.0.IAarrayAuS8ZS768.
+  (array
+   (u 8)768))
+ (type :DecimalSeq.0.
+  (object
+   (fld :numDigits.0
+    (i 64))
+   (fld :decimalPoint.0
+    (i 64))
+   (fld :truncated.0
+    (bool))
+   (fld :digits.0
+    (array
+     (u 8)768))))
+ (type :Words.0.
+  (aptr
+   (u 64)))
+ (type :openArray.0.Ijk0jkw1.
+  (object
+   (fld :a.0
+    (aptr
+     (c 8)))
+   (fld :len.0
+    (i 64))))
+ (type :openArray.0.Is74e021.
+  (object
+   (fld :a.0
+    (aptr
+     (u 8)))
+   (fld :len.0
+    (i 64))))
+ (type :`t.0.IAarrayAuS64ZS16.
+  (array
+   (u 64)16))
+ (type :`t.0.IAarrayAfS64ZS23.
+  (array
+   (f 64)23))
+ (type :`t.0.IAarrayAfS32ZS11.
+  (array
+   (f 32)11))
+ (type :`t.0.IAarrayAuS64ZS1302.
+  (array
+   (u 64)1302))
+ (type :`t.0.IAarrayAuS16ZS65.
+  (array
+   (u 16)65))
+ (type :`t.0.IAarrayAuS8ZS1308.
+  (array
+   (u 8)1308))
+ (type :`t.0.IAtupleAuS64ZAiS64ZAbool.
+  (object
+   (fld :fld.0
+    (u 64))
+   (fld :fld.1
+    (i 64))
+   (fld :fld.2
+    (bool))))
+ (type :`t.0.IAarrayAuS8ZS32.cmdqs323n1
+  (array
+   (u 8)32))
+ (type :`t.0.IAarrayAiS64ZS19.
+  (array
+   (i 64)19)))(.index
+ (x FloatFormat.0. 56)
+ (x BiasedFp.0. 298)
+ (x Number.0. 82)
+ (x `t.0.IAarrayAuS8ZS768. 263)
+ (x DecimalSeq.0. 54)
+ (x Words.0. 181)
+ (x openArray.0.Ijk0jkw1. 37)
+ (x openArray.0.Is74e021. 105)
+ (x `t.0.IAarrayAuS64ZS16. 105)
+ (x `t.0.IAarrayAfS64ZS23. 54)
+ (x `t.0.IAarrayAfS32ZS11. 54)
+ (x `t.0.IAarrayAuS64ZS1302. 54)
+ (x `t.0.IAarrayAuS16ZS65. 58)
+ (x `t.0.IAarrayAuS8ZS1308. 54)
+ (x `t.0.IAtupleAuS64ZAiS64ZAbool. 56)
+ (x `t.0.IAarrayAuS8ZS32.cmdqs323n1 132)
+ (x `t.0.IAarrayAiS64ZS19. 62))

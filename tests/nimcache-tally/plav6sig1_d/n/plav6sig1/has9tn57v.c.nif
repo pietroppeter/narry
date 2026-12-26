@@ -1,0 +1,21 @@
+(.nif27)
+(.indexat 450              )
+(stmts@,1,/root/.local/nimony/lib/std/hashes.nim
+ (type@8,9 :Hash.0.~6 .~6
+  (u@2 64))
+ (proc@,R :hash.1.@5
+  (params@A
+   (param@1 :s.0 . string.0.sysvq0asl@3))
+  (u@A,~I 64)
+  (pragmas@S
+   (alwaysInline)
+   (smry~S callsUnknown
+    (param 0 0 reads writes escapes)))
+  (stmts@2,1
+   (var :result.2 .
+    (u@8,~J 64).@8,~J)
+   (asgn@7,2 result.2
+    (call~7 hashStr.0.sysvq0asl s.0@8))
+   (ret@8,2 result.2))))(.index@,1,/root/.local/nimony/lib/std/hashes.nim
+ (h Hash.0. 86)
+ (x hash.1. 38))

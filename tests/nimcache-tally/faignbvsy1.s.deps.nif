@@ -1,0 +1,5 @@
+(.nif27)
+(.indexat 236              )
+(stmts
+ (import "/root/.local/nimony/lib/std/system.nim" "/root/.local/nimony/lib/std/syncio.nim" "/root/.local/nimony/lib/std/commonio.nim")
+ (optionkey "E50F91754003104D030551DD297300E7F57F2283"))(.index)

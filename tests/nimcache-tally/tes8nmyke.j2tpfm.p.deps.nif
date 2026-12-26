@@ -1,0 +1,15 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-deps")
+(stmts
+ (import
+  (infix / std assertions))
+ (import narry)
+ (import
+  (infix / narry kernels))
+ (import
+  (infix /
+   (prefix \2E\2E/ reference)chains))
+ (include
+  (infix /
+   (infix / narry compat)canfail)))

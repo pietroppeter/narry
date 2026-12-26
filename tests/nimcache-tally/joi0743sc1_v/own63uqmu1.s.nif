@@ -1,0 +1,39 @@
+(.nif27)
+(.indexat 1026             )
+(stmts@,1,../src/narry/compat/owners.nim
+ (import
+  (kv sysvq0asl "../../../../../root/.local/nimony/lib/std/system.nim"))
+ (const@M,J :ownersAreCounted.0.~G x .
+  (bool@E,1K,/root/.local/nimony/lib/std/system/basic_types.nim)
+  (true@C))
+ (const@G,N :handedOver.0.~A x .
+  (bool@E,1K,/root/.local/nimony/lib/std/system/basic_types.nim)
+  (true@C))
+ (stmts@2,R
+  (proc :alone.0.@5 x .
+   (typevars@B
+    (typevar@1 :T.0. . . . .))
+   (params@E
+    (param@1 :x.0 . .
+     (ref@3 T.0.@4
+      (notnil)).))
+   (bool@C)
+   (pragmas@V
+    (inline@2)).
+   (stmts@2,1
+    (result :result.0 . .
+     (bool@E,1K,/root/.local/nimony/lib/std/system/basic_types.nim).@E,1K,/root/.local/nimony/lib/std/system/basic_types.nim)
+    (asgn@7,2 result.0~7
+     (eq@L
+      (i@H,12,/root/.local/nimony/lib/std/system/comparisons.nim 64)
+      (deref~J
+       (cast
+        (ptr@5
+         (i@4 64)
+         (notnil))x.0@E))0@3))
+    (ret@V,2 result.0))))
+ (comment@E,R bool.0.sysvq0asl int.0.sysvq0asl@8,3))(.index@,1,../src/narry/compat/owners.nim
+ (x ownersAreCounted.0. 160)
+ (x handedOver.0. 116)
+ (x@2,R alone.0. 122)
+ (h@D,R T.0. 39))

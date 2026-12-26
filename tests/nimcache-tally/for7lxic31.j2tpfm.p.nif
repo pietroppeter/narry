@@ -1,0 +1,1195 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../formulas/formulas.nim
+ (comment)
+ (import@,D narry@7)
+ (include@,F
+  (infix@K /
+   (infix~7 / narry~5 compat@1)canfail@1))
+ (const@C,H notYet~6 x . .
+  (bracket@4
+   (tup~E,1 "median-centre"@1 "a median, which the standard does not have"@I)))
+ (proc@,O linearPredictor@5 x . .
+  (params@L
+   (param@1 X . . Array@9 .)
+   (param@4 w . . Array@6 .)
+   (param@7 b . . Array@3 .))Array@I
+  (pragmas@j canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (infix@A \2B
+     (infix~6 ∙ X~2 w@4)b@2))))
+ (proc@,S sigmoid@5 x . .
+  (params@D
+   (param@1 z . . Array@3 .))Array@C
+  (pragmas@V canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (infix@4 / 1~2
+     (par@2
+      (infix@3 \2B 1~2
+       (call@5 exp~3
+        (prefix@1 \2D z@1))))))))
+ (proc@,W logLoss@5 x . .
+  (params@D
+   (param@1 y . . Array@6 .)
+   (param@4 p . . Array@3 .))Array@F
+  (pragmas@Y canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (prefix@2 \2D
+     (call@5 mean~4
+      (infix@C \2B
+       (infix~9 * y~2
+        (call@5 log~3 p@1))
+       (infix@A *
+        (par~8
+         (infix@3 \2D 1~2 y@2))
+        (call@5 log~3
+         (infix@3 \2D 1~2 p@2)))))))))
+ (proc@,a logisticGradient@5 x . .
+  (params@M
+   (param@1 X . . Array@9 .)
+   (param@4 y . . Array@6 .)
+   (param@7 w . . Array@3 .))Array@I
+  (pragmas@k canFail@2).
+  (stmts@2,1
+   (let@4 p . . .
+    (infix@6 / 1~2
+     (par@2
+      (infix@3 \2B 1~2
+       (call@5 exp~3
+        (prefix@1 \2D
+         (par@1
+          (infix@3 ∙ X~2 w@4))))))))
+   (asgn@7,1 result~7
+    (infix@I /
+     (infix~C ∙
+      (dot~3 X~1 T@1)
+      (par@4
+       (infix@3 \2D p~2 y@2)))
+     (at@A
+      (call~3 shape~5 y@1)0@1)))))
+ (proc@,f gradientStep@5 x . .
+  (params@I
+   (param@1 w . . Array@F .)
+   (param@4 grad . . Array@C .)
+   (param@A rate . . Array@6 .))Array@O
+  (pragmas@m canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@6 copy~4 w@1))
+   (infix@7,1 \2D= result~7
+    (infix@8 * rate~5 grad@2))))
+ (proc@,k leastSquaresStep@5 x . .
+  (params@M
+   (param@1 X . . Array@F .)
+   (param@4 y . . Array@C .)
+   (param@7 w . . Array@9 .)
+   (param@A rate . . Array@6 .))Array@O
+  (pragmas@q canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (infix@4 \2D w~2
+     (infix@V ∙
+      (infix~6 *
+       (infix~E /
+        (infix~4 * rate~5 2@2)
+        (at@A
+         (call~3 shape~5 y@1)0@1))
+       (dot@3 X~1 T@1))
+      (par@4
+       (infix@9 \2D
+        (infix~6 ∙ X~2 w@4)y@2)))))))
+ (proc@,o meanSquaredError@5 x . .
+  (params@M
+   (param@1 y . . Array@9 .)
+   (param@4 pred . . Array@6 .))Array@I
+  (pragmas@k canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@6 mean~4
+     (infix@C ^
+      (par~B
+       (infix@3 \2D y~2 pred@2))2@2)))))
+ (proc@,s softmax@5 x . .
+  (params@D
+   (param@1 Z . . Array@3 .))Array@C
+  (pragmas@V canFail@2).
+  (stmts@2,1
+   (let@4 e . . .
+    (call@7 exp~3
+     (infix@3 \2D Z~2
+      (call@5 max~3 Z@1
+       (vv@9 axis~5 1@2)
+       (vv@N keepdims~9 true@2)))))
+   (asgn@7,1 result~7
+    (infix@4 / e~2
+     (call@5 sum~3 e@1
+      (vv@9 axis~5 1@2)
+      (vv@N keepdims~9 true@2))))))
+ (proc@,x logsumexp@5 x . .
+  (params@F
+   (param@1 a . . Array@3 .))Array@C
+  (pragmas@X canFail@2).
+  (stmts@2,1
+   (let@4 m . . .
+    (call@7 max~3 a@1))
+   (asgn@7,1 result~7
+    (infix@4 \2B m~2
+     (call@5 log~3
+      (call@4 sum~3
+       (call@4 exp~3
+        (infix@3 \2D a~2 m@2))))))))
+ (proc@,12 standardize@5 x . .
+  (params@H
+   (param@1 X . . Array@3 .))Array@C
+  (pragmas@Z canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (infix@Q /
+     (par~O
+      (infix@3 \2D X~2
+       (call@6 mean~4 X@1
+        (vv@9 axis~5 0@2))))
+     (call@5 std~3 X@1
+      (vv@9 axis~5 0@2))))))
+ (proc@,16 minMax@5 x . .
+  (params@C
+   (param@1 X . . Array@3 .))Array@C
+  (pragmas@U canFail@2).
+  (stmts@2,1
+   (let@4 low . . .
+    (call@9 min~3 X@1
+     (vv@9 axis~5 0@2)))
+   (asgn@7,1 result~7
+    (infix@C /
+     (par~A
+      (infix@3 \2D X~2 low@2))
+     (par@2
+      (infix@I \2D
+       (call~E max~3 X@1
+        (vv@9 axis~5 0@2))low@2))))))
+ (proc@,1B normalizeRows@5 x . .
+  (params@J
+   (param@1 X . . Array@3 .))Array@C
+  (pragmas@b canFail@2).
+  (stmts@2,1
+   (let@4 norms . . .
+    (call@C sqrt~4
+     (call@4 sum~3
+      (infix@3 * X~2 X@2)
+      (vv@D axis~5 1@2))))
+   (asgn@7,1 result~7
+    (infix@4 / X~2
+     (at@7 norms~5 _@1 newaxis@4)))))
+ (proc@,1G distancesExpanded@5 x . .
+  (params@N
+   (param@1 X . . Array@6 .)
+   (param@4 Y . . Array@3 .))Array@F
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (let@4 XX . . .
+    (at@P
+     (call~H sum~3
+      (infix@3 * X~2 X@2)
+      (vv@D axis~5 1@2))_@1 newaxis@4))
+   (let@4,1 YY . . .
+    (at@P
+     (call~H sum~3
+      (infix@3 * Y~2 Y@2)
+      (vv@D axis~5 1@2))newaxis@1 _@A))
+   (asgn@7,2 result~7
+    (infix@L \2B
+     (infix~G \2D XX~3
+      (infix@8 ∙
+       (infix~4 * 2~2 X@2)
+       (dot@5 Y~1 T@1)))YY@2))))
+ (proc@,1M distancesBroadcast@5 x . .
+  (params@O
+   (param@1 X . . Array@6 .)
+   (param@4 Y . . Array@3 .))Array@F
+  (pragmas@j canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@6 sqrt~4
+     (call@4 sum~3
+      (infix@d ^
+       (par~c
+        (infix@I \2D
+         (at~G X~1 _@1 newaxis@4 _@D)
+         (at@3 Y~1 newaxis@1 _@A _@D)))2@2)
+      (vv@n axis~5 -1@2))))))
+ (proc@,1Q rbfKernel@5 x . .
+  (params@F
+   (param@1 D . . Array@A .)
+   (param@4 gamma . . Array@7 .))Array@J
+  (pragmas@e canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@5 exp~3
+     (infix@8 *
+      (prefix~7 \2D gamma@1)D@2)))))
+ (proc@,1U cosineSimilarity@5 x . .
+  (params@M
+   (param@1 X . . Array@6 .)
+   (param@4 Y . . Array@3 .))Array@F
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (let@4 nx . . .
+    (call@9 sqrt~4
+     (call@4 sum~3
+      (infix@3 * X~2 X@2)
+      (vv@D axis~5 1@2))))
+   (let@4,1 ny . . .
+    (call@9 sqrt~4
+     (call@4 sum~3
+      (infix@3 * Y~2 Y@2)
+      (vv@D axis~5 1@2))))
+   (asgn@7,2 result~7
+    (infix@C /
+     (infix~8 ∙ X~2
+      (dot@5 Y~1 T@1))
+     (par@2
+      (infix@G *
+       (at~D nx~2 _@1 newaxis@4)
+       (at@4 ny~2 newaxis@1 _@A)))))))
+ (proc@,1a covariance@5 x . .
+  (params@G
+   (param@1 X . . Array@3 .))Array@C
+  (pragmas@Y canFail@2).
+  (stmts@2,1
+   (let@4 Xc . . .
+    (infix@7 \2D X~2
+     (call@6 mean~4 X@1
+      (vv@9 axis~5 0@2))))
+   (asgn@7,1 result~7
+    (infix@E /
+     (infix~7 ∙
+      (dot~3 Xc~2 T@1)Xc@4)
+     (par@2
+      (infix@D \2D
+       (at~4
+        (call~3 shape~5 X@1)0@1)1@2))))))
+ (proc@,1f movingAverage@5 x . .
+  (params@J
+   (param@1 a . . Array@3 .))Array@C
+  (pragmas@b canFail@2).
+  (stmts@2,1
+   (let@4 n . . . 3@4)
+   (let@4,1 c . . .
+    (call@H cumulativeSum~D a@1))
+   (asgn@A,2
+    (at~9 c~1
+     (infix@3 \2E\2E n~2 _@3))
+    (infix@C \2D
+     (at~9 c~1
+      (infix@3 \2E\2E n~2 _@3))
+     (at@3 c~1
+      (infix@3 \2E\2E< _~2
+       (prefix@4 ^ n@1)))))
+   (asgn@7,3 result~7
+    (infix@G /
+     (at~D c~1
+      (infix@7 \2E\2E
+       (infix~4 \2D n~2 1@2)_@3))n@2))))
+ (proc@,1m trapezoid@5 x . .
+  (params@F
+   (param@1 x . . Array@6 .)
+   (param@4 y . . Array@3 .))Array@F
+  (pragmas@a canFail@2).
+  (stmts@2,1
+   (let@4 d . . .
+    (infix@E \2D
+     (at~9 x~1
+      (infix@3 \2E\2E 1~2 _@3))
+     (at@3 x~1
+      (infix@3 \2E\2E _~2
+       (prefix@3 ^ 2@1)))))
+   (asgn@7,1 result~7
+    (call@5 sum~3
+     (infix@U /
+      (infix~R * d~2
+       (par@2
+        (infix@B \2B
+         (at~9 y~1
+          (infix@3 \2E\2E 1~2 _@3))
+         (at@3 y~1
+          (infix@3 \2E\2E _~2
+           (prefix@3 ^ 2@1))))))2.0@2)))))
+ (proc@,1r centralDifference@5 x . .
+  (params@N
+   (param@1 f . . Array@6 .)
+   (param@4 h . . Array@3 .))Array@F
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (infix@R /
+     (par~P
+      (infix@B \2D
+       (at~9 f~1
+        (infix@3 \2E\2E 2~2 _@3))
+       (at@3 f~1
+        (infix@3 \2E\2E _~2
+         (prefix@3 ^ 3@1)))))
+     (par@2
+      (infix@3 * 2~2 h@2))))))
+ (proc@,1v relu@5 x . .
+  (params@A
+   (param@1 z . . Array@3 .))Array@C
+  (pragmas@S canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@9 maximum~7 z@1 0@4))))
+ (proc@,1z hingeLoss@5 x . .
+  (params@F
+   (param@1 y . . Array@6 .)
+   (param@4 z . . Array@3 .))Array@F
+  (pragmas@a canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@6 mean~4
+     (call@8 maximum~7 0@1
+      (infix@6 \2D 1~2
+       (infix@4 * y~2 z@2)))))))
+ (proc@,23 clipProbabilities@5 x . .
+  (params@N
+   (param@1 p . . Array@8 .)
+   (param@4 eps . . Array@5 .))Array@H
+  (pragmas@k canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@6 clip~4 p@1 eps@4
+     (infix@B \2D 1~2 eps@2)))))
+ (proc@,27 accuracy@5 x . .
+  (params@E
+   (param@1 y . . Array@9 .)
+   (param@4 pred . . Array@6 .))Array@I
+  (pragmas@c canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@6 mean~4
+     (infix@3 == y~2 pred@3)))))
+ (proc@,2B oneHot@5 x . .
+  (params@C
+   (param@1 y . . Array@3 .))Array@C
+  (pragmas@U canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@8 astype~6
+     (infix@F ==
+      (at~D y~1 _@1 newaxis@4)
+      (call@9 arange~6 3@1
+       (vv@9 like~5 y@2)))dtFloat64@d))))
+ (proc@,2F predictClass@5 x . .
+  (params@I
+   (param@1 P . . Array@3 .))Array@C
+  (pragmas@a canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@8 argmax~6 P@1
+     (vv@9 axis~5 1@2)))))
+ (proc@,2J nearestCentre@5 x . .
+  (params@J
+   (param@1 X . . Array@6 .)
+   (param@4 C . . Array@3 .))Array@F
+  (pragmas@e canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@8 argmin~6
+     (call@4 sum~3
+      (infix@d ^
+       (par~c
+        (infix@I \2D
+         (at~G X~1 _@1 newaxis@4 _@D)
+         (at@3 C~1 newaxis@1 _@A _@D)))2@2)
+      (vv@n axis~5 -1@2))
+     (vv@13 axis~5 1@2)))))
+ (proc@,2N powerIteration@5 x . .
+  (params@K
+   (param@1 A . . Array@6 .)
+   (param@4 v . . Array@3 .))Array@F
+  (pragmas@f canFail@2).
+  (stmts@2,1
+   (let@4 u . . .
+    (infix@6 ∙ A~2 v@4))
+   (asgn@7,1 result~7
+    (infix@4 / u~2
+     (call@6 sqrt~4
+      (infix@3 ∙ u~2 u@4))))))
+ (proc@,2S normalEquations@5 x . .
+  (params@L
+   (param@1 X . . Array@6 .)
+   (param@4 y . . Array@3 .))Array@F
+  (pragmas@g canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 solve~5
+     (infix@5 ∙
+      (dot~3 X~1 T@1)X@4)
+     (infix@G ∙
+      (dot~3 X~1 T@1)y@4)))))
+ (proc@,2W conjugateGradientStep@5 x . .
+  (params@R
+   (param@1 A . . Array@C .)
+   (param@4 x . . Array@9 .)
+   (param@7 r . . Array@6 .)
+   (param@A p . . Array@3 .))Array@L
+  (pragmas@s canFail@2).
+  (stmts@2,1
+   (let@4 alpha . . .
+    (infix@G /
+     (infix~6 ∙ r~2 r@4)
+     (par@2
+      (infix@9 ∙
+       (infix~6 ∙ p~2 A@4)p@4))))
+   (asgn@7,1 result~7
+    (infix@4 \2B x~2
+     (infix@8 * alpha~6 p@2)))))
+ (proc@,2b reverseAndLast@5 x . .
+  (params@K
+   (param@1 a . . Array@3 .))Array@C
+  (pragmas@c canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (infix@I \2D
+     (at~F a~1
+      (infix@4 \2E\2E
+       (prefix~3 ^ 1@1)
+       (infix@5 | 0~2 -1@2)))
+     (at@3 a~1
+      (prefix@1 ^ 1@1))))))
+ (proc@,2f everyOtherRow@5 x . .
+  (params@J
+   (param@1 X . . Array@3 .))Array@C
+  (pragmas@b canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (at@3 X~1
+     (infix@3 | _~2 2@2)
+     (infix@A \2E\2E 1~2 _@3)))))
+ (proc@,2j reluMask@5 x . .
+  (params@E
+   (param@1 z . . Array@3 .))Array@C
+  (pragmas@W canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@6 copy~4 z@1))
+   (asgn@J,1
+    (at~D result~6
+     (infix@8 < result~7 0@2))0@2)))
+ (proc@,2o floorSmall@5 x . .
+  (params@G
+   (param@1 W . . Array@8 .)
+   (param@4 eps . . Array@5 .))Array@H
+  (pragmas@d canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@6 copy~4 W@1))
+   (asgn@L,1
+    (at~F result~6
+     (infix@8 < result~7 eps@2))0@2)))
+ (proc@,2t floorSmallRecorded@5 x . .
+  (params@O
+   (param@1 W . . Array@8 .)
+   (param@4 eps . . Array@5 .))Array@H
+  (pragmas@l canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 where~5
+     (infix@3 < W~2 eps@2)
+     (call@J zerosLike~9 W@1)W@O))))
+ (proc@,2x stepGains@5 x . .
+  (params@F
+   (param@1 gains . . Array@L .)
+   (param@8 update . . Array@E .)
+   (param@G grad . . Array@6 .))Array@U
+  (pragmas@p canFail@2).
+  (stmts@2,1
+   (let@4 inc . . .
+    (infix@K <
+     (infix~7 * update~7 grad@2)0.0@2))
+   (let@4,1 dec . . .
+    (prefix@6 not inc@4))
+   (asgn@7,2 result~7
+    (call@6 copy~4 gains@1))
+   (infix@C,3 \2B=
+    (at~6 result~6 inc@1)0.2@3)
+   (infix@C,4 *=
+    (at~6 result~6 dec@1)0.8@3)))
+ (proc@,35 twoBranches@5 x . .
+  (params@H
+   (param@1 x . . Array@3 .))Array@C
+  (pragmas@Z canFail@2).
+  (stmts@2,1
+   (let@4 pos . . .
+    (infix@8 >= x~2 0@3))
+   (let@4,1 neg . . .
+    (prefix@6 not pos@4))
+   (asgn@7,2 result~7
+    (call@B zerosLike~9 x@1))
+   (asgn@C,3
+    (at~6 result~6 pos@1)
+    (infix@E \2D
+     (call~9 exp~3
+      (at@2 x~1 pos@1))1@2))
+   (asgn@C,4
+    (at~6 result~6 neg@1)
+    (infix@4 \2D 1~2
+     (call@5 exp~3
+      (prefix@1 \2D
+       (at@2 x~1 neg@1)))))))
+ (proc@,3D twoBranchesRecorded@5 x . .
+  (params@P
+   (param@1 x . . Array@3 .))Array@C
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@7 where~5
+     (infix@3 >= x~2 0@3)
+     (infix@G \2D
+      (call~4 exp~3 x@1)1@2)
+     (infix@N \2D 1~2
+      (call@5 exp~3
+       (prefix@1 \2D x@1)))))))
+ (proc@,3H meanOfFinite@5 x . .
+  (params@I
+   (param@1 x . . Array@3 .))Array@C
+  (pragmas@a canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@6 mean~4
+     (at@2 x~1
+      (call@9 isfinite~8 x@1))))))
+ (proc@,3L meanOfFiniteRecorded@5 x . .
+  (params@Q
+   (param@1 x . . Array@3 .))Array@C
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (let@4 ok . . .
+    (call@D isfinite~8 x@1))
+   (asgn@7,1 result~7
+    (infix@Y /
+     (call~T sum~3
+      (call@6 where~5 ok@1 x@5
+       (call@H zerosLike~9 x@1)))
+     (call@E countNonzero~C ok@1)))))
+ (proc@,3Q classMean@5 x . .
+  (params@F
+   (param@1 X . . Array@6 .)
+   (param@4 y . . Array@3 .))Array@F
+  (pragmas@a canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@6 mean~4
+     (at@2 X~1
+      (infix@3 == y~2 1@3))
+     (vv@H axis~5 0@2)))))
+ (proc@,3U binsInUse@5 x . .
+  (params@F
+   (param@1 hits . . Array@D .)
+   (param@7 total . . Array@7 .))Array@M
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (let@4 used . . .
+    (infix@D != total~6 0@3))
+   (asgn@7,1 result~7
+    (infix@D /
+     (at~7 hits~4 used@1)
+     (at@7 total~5 used@1)))))
+ (proc@,3Z dropNullSpace@5 x . .
+  (params@J
+   (param@1 V . . Array@6 .)
+   (param@4 w . . Array@3 .))Array@F
+  (pragmas@e canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (at@3 V~1 _@1
+     (infix@6 > w~2 0@2)))))
+ (proc@,3d sortEigenvectors@5 x . .
+  (params@M
+   (param@1 V . . Array@6 .)
+   (param@4 w . . Array@3 .))Array@F
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (at@3 V~1 _@1
+     (at@E
+      (call~3 argsort~7 w@1)
+      (infix@3 | _~2 -1@2))))))
+ (proc@,3h decodeLabels@5 x . .
+  (params@I
+   (param@1 classes . . Array@G .)
+   (param@A codes . . Array@7 .))Array@P
+  (pragmas@n canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (at@9 classes~7 codes@1))))
+ (proc@,3l someColumns@5 x . .
+  (params@H
+   (param@1 X . . Array@3 .))Array@C
+  (pragmas@Z canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (at@3 X~1 _@1
+     (prefix@4 \40
+      (bracket@1 2@1 0@4))))))
+ (proc@,3p marginalCovariance@5 x . .
+  (params@O
+   (param@1 C . . Array@9 .)
+   (param@4 dims . . Array@6 .))Array@I
+  (pragmas@m canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@B
+     (dot~8 C~1 blockAt@1)dims@1 dims@7))))
+ (proc@,3t crossEntropy@5 x . .
+  (params@I
+   (param@1 P . . Array@6 .)
+   (param@4 y . . Array@3 .))Array@F
+  (pragmas@d canFail@2).
+  (stmts@2,1
+   (let@4 rows . . .
+    (call@D arange~6
+     (at@9
+      (call~3 shape~5 P@1)0@1)
+     (call@L backend~7 P@1)))
+   (asgn@7,1 result~7
+    (prefix@2 \2D
+     (call@5 mean~4
+      (call@4 log~3
+       (call@B
+        (dot~9 P~1 pointsAt@1)rows@1 y@7)))))))
+ (proc@,3y responsibilities@5 x . .
+  (params@M
+   (param@1 R . . Array@6 .)
+   (param@4 y . . Array@3 .))Array@F
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@B zerosLike~9 R@1))
+   (call@I,1
+    (dot~C result~6 setPointsAt@1)
+    (call@7 arange~6
+     (at@9
+      (call~3 shape~5 R@1)0@1))y@M 1@P)))
+ (proc@,43 lastAxisSteps@5 x . .
+  (params@J
+   (param@1 w . . Array@3 .))Array@C
+  (pragmas@b canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (infix@I \2D
+     (at~F w~1 …@1
+      (infix@8 \2E\2E 1~2
+       (prefix@3 ^ 1@1)))
+     (at@3 w~1 …@1
+      (infix@8 \2E\2E 0~2
+       (prefix@3 ^ 2@1)))))))
+ (proc@,47 columnsOfPoints@5 x . .
+  (params@L
+   (param@1 x . . Array@3 .))Array@C
+  (pragmas@d canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (infix@N *
+     (at~K x~1 ellipsis@1 newaxis@B)
+     (call@9 asarray~7
+      (bracket@1 1.0@1 10.0@6)
+      (vv@J like~5 x@2))))))
+ (proc@,4B analyticSignal@5 x . .
+  (params@K
+   (param@1 Xf . . Array@4 .))Array@D
+  (pragmas@d canFail@2).
+  (stmts@2,1
+   (let@4 n . . .
+    (at@D
+     (call~4 shape~5 Xf@1)
+     (infix@A \2D
+      (call~5 ndim~4 Xf@1)1@2)))
+   (asgn@7,1 result~7
+    (call@6 copy~4 Xf@1))
+   (infix@U,2 *=
+    (at~O result~6 …@1
+     (infix@8 \2E\2E 1~2
+      (infix@B \2D
+       (infix~6 div n~2 2@4)1@2)))2.0@3)
+   (asgn@V,3
+    (at~P result~6 …@1
+     (infix@I \2E\2E
+      (infix~4 \2B
+       (infix~6 div n~2 2@4)1@2)
+      (prefix@3 ^ 1@1)))0.0@2)))
+ (proc@,4I lowPass@5 x . .
+  (params@D
+   (param@1 w . . Array@3 .))Array@C
+  (pragmas@V canFail@2).
+  (stmts@2,1
+   (let@4 s . . .
+    (infix@8 *
+     (dot~4
+      (suf "1" "R")\27j)w@2))
+   (asgn@7,1 result~7
+    (call@5 abs~3
+     (infix@3 / 1~2
+      (par@2
+       (infix@3 \2B 1~2 s@2)))))))
+ (proc@,4N rootsOfUnity@5 x . .
+  (params@I
+   (param@1 n . . Array@3 .))Array@C
+  (pragmas@a canFail@2).
+  (stmts@2,1
+   (let@4 k . . .
+    (call@A arange~6
+     (call@6 toInt~5 n@1)
+     (vv@G like~5 n@2)))
+   (asgn@7,1 result~7
+    (call@5 exp~3
+     (infix@E /
+      (infix~4 *
+       (infix~5 *
+        (dot~4
+         (suf "2" "R")\27j)pi@2)k@2)n@2)))))
+ (proc@,4S fourierByDefinition@5 x . .
+  (params@P
+   (param@1 x . . Array@3 .))Array@C
+  (pragmas@h canFail@2).
+  (stmts@2,1
+   (let@4 n . . .
+    (call@A arange~6
+     (call@5 size~4 x@1)
+     (vv@F like~5 x@2)))
+   (let@4,1 turns . . .
+    (call@B exp~3
+     (infix@X /
+      (infix~M *
+       (infix~5 *
+        (dot~5
+         (suf "-2" "R")\27j)pi@2)
+       (par@2
+        (infix@F *
+         (at~D n~1 _@1 newaxis@4)n@2)))
+      (call@6 size~4 x@1))))
+   (asgn@7,2 result~7
+    (call@5 sum~3
+     (infix@7 * turns~6 x@2)
+     (vv@H axis~5 1@2)))))
+ (proc@,4Y crossSpectrum@5 x . .
+  (params@J
+   (param@1 X . . Array@6 .)
+   (param@4 Y . . Array@3 .))Array@F
+  (pragmas@e canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@6 mean~4
+     (infix@9 *
+      (call~4 conj~4 X@1)Y@2)
+     (vv@J axis~5 0@2)))))
+ (proc@,4d writes@5 x . .
+  (params@C
+   (param@1 name . . string@6 .))bool@G . .
+  (stmts@2,1
+   (comment)
+   (asgn@7,3 result~7
+    (infix@T,1 or
+     (infix@p,~1 or
+      (infix~Q or
+       (infix~S or
+        (infix~J == name~5 "gradient-step"@3)
+        (infix@8 == name~5 "moving-average"@3))
+       (infix@8 == name~5 "two-branches"@3))
+      (infix~1B,1 == name~5 "responsibilities"@3))
+     (infix@8 == name~5 "analytic-signal"@3)))))
+ (proc@,4k compute@5 x . .
+  (params@D
+   (param@1 name . . string@6 .)
+   (param@F x . .
+    (at@6 seq~3 Array@1).)
+   (param@U known . .
+    (mut@7 bool@4).))Array@m
+  (pragmas@15 canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@6,3 known~6 true@2)
+   (asgn@7,4 result~7
+    (at@3 x~1 0@1))
+   (if@,5
+    (elif@3
+     (infix@5 == name~5 "linear-predictor"@3)
+     (stmts@S
+      (asgn@7 result~7
+       (call@H linearPredictor~F
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)
+        (at@E x~1 2@1)))))
+    (elif@5,1
+     (infix@5 == name~5 "sigmoid"@3)
+     (stmts@J
+      (asgn@7 result~7
+       (call@9 sigmoid~7
+        (at@2 x~1 0@1)))))
+    (elif@5,2
+     (infix@5 == name~5 "log-loss"@3)
+     (stmts@K
+      (asgn@7 result~7
+       (call@9 logLoss~7
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,3
+     (infix@5 == name~5 "logistic-gradient"@3)
+     (stmts@T
+      (asgn@7 result~7
+       (call@I logisticGradient~G
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)
+        (at@E x~1 2@1)))))
+    (elif@5,4
+     (infix@5 == name~5 "gradient-step"@3)
+     (stmts@P
+      (asgn@7 result~7
+       (call@E gradientStep~C
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)
+        (at@E x~1 2@1)))))
+    (elif@5,5
+     (infix@5 == name~5 "least-squares-step"@3)
+     (stmts@U
+      (asgn@7 result~7
+       (call@I leastSquaresStep~G
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)
+        (at@E x~1 2@1)
+        (at@K x~1 3@1)))))
+    (elif@5,6
+     (infix@5 == name~5 "mean-squared-error"@3)
+     (stmts@U
+      (asgn@7 result~7
+       (call@I meanSquaredError~G
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,7
+     (infix@5 == name~5 "softmax"@3)
+     (stmts@J
+      (asgn@7 result~7
+       (call@9 softmax~7
+        (at@2 x~1 0@1)))))
+    (elif@5,8
+     (infix@5 == name~5 "logsumexp"@3)
+     (stmts@L
+      (asgn@7 result~7
+       (call@B logsumexp~9
+        (at@2 x~1 0@1)))))
+    (elif@5,9
+     (infix@5 == name~5 "standardize"@3)
+     (stmts@N
+      (asgn@7 result~7
+       (call@D standardize~B
+        (at@2 x~1 0@1)))))
+    (elif@5,A
+     (infix@5 == name~5 "min-max"@3)
+     (stmts@J
+      (asgn@7 result~7
+       (call@8 minMax~6
+        (at@2 x~1 0@1)))))
+    (elif@5,B
+     (infix@5 == name~5 "normalize-rows"@3)
+     (stmts@Q
+      (asgn@7 result~7
+       (call@F normalizeRows~D
+        (at@2 x~1 0@1)))))
+    (elif@5,C
+     (infix@5 == name~5 "distances-expanded"@3)
+     (stmts@U
+      (asgn@7 result~7
+       (call@J distancesExpanded~H
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,D
+     (infix@5 == name~5 "distances-broadcast"@3)
+     (stmts@V
+      (asgn@7 result~7
+       (call@K distancesBroadcast~I
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,E
+     (infix@5 == name~5 "rbf-kernel"@3)
+     (stmts@M
+      (asgn@7 result~7
+       (call@B rbfKernel~9
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,F
+     (infix@5 == name~5 "cosine-similarity"@3)
+     (stmts@T
+      (asgn@7 result~7
+       (call@I cosineSimilarity~G
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,G
+     (infix@5 == name~5 "covariance"@3)
+     (stmts@M
+      (asgn@7 result~7
+       (call@C covariance~A
+        (at@2 x~1 0@1)))))
+    (elif@5,H
+     (infix@5 == name~5 "moving-average"@3)
+     (stmts@Q
+      (asgn@7 result~7
+       (call@F movingAverage~D
+        (at@2 x~1 0@1)))))
+    (elif@5,I
+     (infix@5 == name~5 "trapezoid"@3)
+     (stmts@L
+      (asgn@7 result~7
+       (call@B trapezoid~9
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,J
+     (infix@5 == name~5 "central-difference"@3)
+     (stmts@U
+      (asgn@7 result~7
+       (call@J centralDifference~H
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,K
+     (infix@5 == name~5 "relu"@3)
+     (stmts@G
+      (asgn@7 result~7
+       (call@6 relu~4
+        (at@2 x~1 0@1)))))
+    (elif@5,L
+     (infix@5 == name~5 "hinge-loss"@3)
+     (stmts@M
+      (asgn@7 result~7
+       (call@B hingeLoss~9
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,M
+     (infix@5 == name~5 "clip-probabilities"@3)
+     (stmts@U
+      (asgn@7 result~7
+       (call@J clipProbabilities~H
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,N
+     (infix@5 == name~5 "accuracy"@3)
+     (stmts@K
+      (asgn@7 result~7
+       (call@A accuracy~8
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,O
+     (infix@5 == name~5 "one-hot"@3)
+     (stmts@J
+      (asgn@7 result~7
+       (call@8 oneHot~6
+        (at@2 x~1 0@1)))))
+    (elif@5,P
+     (infix@5 == name~5 "predict-class"@3)
+     (stmts@P
+      (asgn@7 result~7
+       (call@E predictClass~C
+        (at@2 x~1 0@1)))))
+    (elif@5,Q
+     (infix@5 == name~5 "nearest-centre"@3)
+     (stmts@Q
+      (asgn@7 result~7
+       (call@F nearestCentre~D
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,R
+     (infix@5 == name~5 "power-iteration"@3)
+     (stmts@R
+      (asgn@7 result~7
+       (call@G powerIteration~E
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,S
+     (infix@5 == name~5 "conjugate-gradient-step"@3)
+     (stmts@Z
+      (asgn@7 result~7
+       (call@N conjugateGradientStep~L
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)
+        (at@E x~1 2@1)
+        (at@K x~1 3@1)))))
+    (elif@5,T
+     (infix@5 == name~5 "normal-equations"@3)
+     (stmts@S
+      (asgn@7 result~7
+       (call@H normalEquations~F
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,U
+     (infix@5 == name~5 "reverse-and-last"@3)
+     (stmts@S
+      (asgn@7 result~7
+       (call@G reverseAndLast~E
+        (at@2 x~1 0@1)))))
+    (elif@5,V
+     (infix@5 == name~5 "every-other-row"@3)
+     (stmts@R
+      (asgn@7 result~7
+       (call@F everyOtherRow~D
+        (at@2 x~1 0@1)))))
+    (elif@5,W
+     (infix@5 == name~5 "relu-mask"@3)
+     (stmts@L
+      (asgn@7 result~7
+       (call@A reluMask~8
+        (at@2 x~1 0@1)))))
+    (elif@5,X
+     (infix@5 == name~5 "floor-small"@3)
+     (stmts@N
+      (asgn@7 result~7
+       (call@C floorSmall~A
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,Y
+     (infix@5 == name~5 "floor-small-recorded"@3)
+     (stmts@W
+      (asgn@7 result~7
+       (call@K floorSmallRecorded~I
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,Z
+     (infix@5 == name~5 "step-gains"@3)
+     (stmts@M
+      (asgn@7 result~7
+       (call@B stepGains~9
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)
+        (at@E x~1 2@1)))))
+    (elif@5,a
+     (infix@5 == name~5 "two-branches"@3)
+     (stmts@O
+      (asgn@7 result~7
+       (call@D twoBranches~B
+        (at@2 x~1 0@1)))))
+    (elif@5,b
+     (infix@5 == name~5 "two-branches-recorded"@3)
+     (stmts@X
+      (asgn@7 result~7
+       (call@L twoBranchesRecorded~J
+        (at@2 x~1 0@1)))))
+    (elif@5,c
+     (infix@5 == name~5 "mean-of-finite"@3)
+     (stmts@Q
+      (asgn@7 result~7
+       (call@E meanOfFinite~C
+        (at@2 x~1 0@1)))))
+    (elif@5,d
+     (infix@5 == name~5 "mean-of-finite-recorded"@3)
+     (stmts@Z
+      (asgn@7 result~7
+       (call@M meanOfFiniteRecorded~K
+        (at@2 x~1 0@1)))))
+    (elif@5,e
+     (infix@5 == name~5 "class-mean"@3)
+     (stmts@M
+      (asgn@7 result~7
+       (call@B classMean~9
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,f
+     (infix@5 == name~5 "bins-in-use"@3)
+     (stmts@N
+      (asgn@7 result~7
+       (call@B binsInUse~9
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,g
+     (infix@5 == name~5 "drop-null-space"@3)
+     (stmts@R
+      (asgn@7 result~7
+       (call@F dropNullSpace~D
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,h
+     (infix@5 == name~5 "sort-eigenvectors"@3)
+     (stmts@T
+      (asgn@7 result~7
+       (call@I sortEigenvectors~G
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,i
+     (infix@5 == name~5 "decode-labels"@3)
+     (stmts@P
+      (asgn@7 result~7
+       (call@E decodeLabels~C
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,j
+     (infix@5 == name~5 "some-columns"@3)
+     (stmts@O
+      (asgn@7 result~7
+       (call@D someColumns~B
+        (at@2 x~1 0@1)))))
+    (elif@5,k
+     (infix@5 == name~5 "marginal-covariance"@3)
+     (stmts@V
+      (asgn@7 result~7
+       (call@K marginalCovariance~I
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,l
+     (infix@5 == name~5 "cross-entropy"@3)
+     (stmts@P
+      (asgn@7 result~7
+       (call@E crossEntropy~C
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,m
+     (infix@5 == name~5 "responsibilities"@3)
+     (stmts@S
+      (asgn@7 result~7
+       (call@I responsibilities~G
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (elif@5,n
+     (infix@5 == name~5 "last-axis-steps"@3)
+     (stmts@R
+      (asgn@7 result~7
+       (call@F lastAxisSteps~D
+        (at@2 x~1 0@1)))))
+    (elif@5,o
+     (infix@5 == name~5 "columns-of-points"@3)
+     (stmts@T
+      (asgn@7 result~7
+       (call@H columnsOfPoints~F
+        (at@2 x~1 0@1)))))
+    (elif@5,p
+     (infix@5 == name~5 "analytic-signal"@3)
+     (stmts@R
+      (asgn@7 result~7
+       (call@G analyticSignal~E
+        (at@2 x~1 0@1)))))
+    (elif@5,q
+     (infix@5 == name~5 "low-pass"@3)
+     (stmts@K
+      (asgn@7 result~7
+       (call@9 lowPass~7
+        (at@2 x~1 0@1)))))
+    (elif@5,r
+     (infix@5 == name~5 "roots-of-unity"@3)
+     (stmts@Q
+      (asgn@7 result~7
+       (call@E rootsOfUnity~C
+        (at@2 x~1 0@1)))))
+    (elif@5,s
+     (infix@5 == name~5 "fourier-by-definition"@3)
+     (stmts@X
+      (asgn@7 result~7
+       (call@L fourierByDefinition~J
+        (at@2 x~1 0@1)))))
+    (elif@5,t
+     (infix@5 == name~5 "cross-spectrum"@3)
+     (stmts@Q
+      (asgn@7 result~7
+       (call@F crossSpectrum~D
+        (at@2 x~1 0@1)
+        (at@8 x~1 1@1)))))
+    (else@,u
+     (stmts@6
+      (asgn@6 known~6 false@2)))))))

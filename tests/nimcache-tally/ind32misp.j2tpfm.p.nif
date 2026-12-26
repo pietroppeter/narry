@@ -1,0 +1,929 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../reference/values/index.nim
+ (comment)
+ (import@,1 abs_values@7)
+ (import@,2 acos_values@7)
+ (import@,3 acosh_values@7)
+ (import@,4 add_values@7)
+ (import@,5 all_values@7)
+ (import@,6 any_values@7)
+ (import@,7 arange_values@7)
+ (import@,8 argmax_values@7)
+ (import@,9 argmin_values@7)
+ (import@,A argsort_values@7)
+ (import@,B asarray_values@7)
+ (import@,C asin_values@7)
+ (import@,D asinh_values@7)
+ (import@,E astype_values@7)
+ (import@,F atan_values@7)
+ (import@,G atan2_values@7)
+ (import@,H atanh_values@7)
+ (import@,I bitwise_and_values@7)
+ (import@,J bitwise_invert_values@7)
+ (import@,K bitwise_left_shift_values@7)
+ (import@,L bitwise_or_values@7)
+ (import@,M bitwise_right_shift_values@7)
+ (import@,N bitwise_xor_values@7)
+ (import@,O block_at_values@7)
+ (import@,P broadcast_arrays_values@7)
+ (import@,Q broadcast_shapes_values@7)
+ (import@,R broadcast_to_values@7)
+ (import@,S can_cast_values@7)
+ (import@,T ceil_values@7)
+ (import@,U clip_values@7)
+ (import@,V complex_values@7)
+ (import@,W concat_values@7)
+ (import@,X conj_values@7)
+ (import@,Y copysign_values@7)
+ (import@,Z cos_values@7)
+ (import@,a cosh_values@7)
+ (import@,b count_nonzero_values@7)
+ (import@,c cross_values@7)
+ (import@,d cumulative_prod_values@7)
+ (import@,e cumulative_sum_values@7)
+ (import@,f default_dtypes_values@7)
+ (import@,g diagonal_values@7)
+ (import@,h diff_values@7)
+ (import@,i divide_values@7)
+ (import@,j dtypes_values@7)
+ (import@,k empty_values@7)
+ (import@,l empty_like_values@7)
+ (import@,m equal_values@7)
+ (import@,n exp_values@7)
+ (import@,o expm1_values@7)
+ (import@,p eye_values@7)
+ (import@,q fft_values@7)
+ (import@,r fftfreq_values@7)
+ (import@,s fftn_values@7)
+ (import@,t fftshift_values@7)
+ (import@,u finfo_values@7)
+ (import@,v flip_values@7)
+ (import@,w floor_values@7)
+ (import@,x floor_divide_values@7)
+ (import@,y full_values@7)
+ (import@,z full_like_values@7)
+ (import@,10 getitem_values@7)
+ (import@,11 greater_values@7)
+ (import@,12 greater_equal_values@7)
+ (import@,13 hfft_values@7)
+ (import@,14 hypot_values@7)
+ (import@,15 iadd_values@7)
+ (import@,16 iadd_block_at_values@7)
+ (import@,17 ifft_values@7)
+ (import@,18 ifftn_values@7)
+ (import@,19 ifftshift_values@7)
+ (import@,1A ifloordiv_values@7)
+ (import@,1B ihfft_values@7)
+ (import@,1C iinfo_values@7)
+ (import@,1D imag_values@7)
+ (import@,1E imod_values@7)
+ (import@,1F imul_values@7)
+ (import@,1G index_array_values@7)
+ (import@,1H ipow_values@7)
+ (import@,1I irfft_values@7)
+ (import@,1J irfftn_values@7)
+ (import@,1K isdtype_values@7)
+ (import@,1L isfinite_values@7)
+ (import@,1M isin_values@7)
+ (import@,1N isinf_values@7)
+ (import@,1O isnan_values@7)
+ (import@,1P isub_values@7)
+ (import@,1Q itruediv_values@7)
+ (import@,1R less_values@7)
+ (import@,1S less_equal_values@7)
+ (import@,1T linspace_values@7)
+ (import@,1U log_values@7)
+ (import@,1V log10_values@7)
+ (import@,1W log1p_values@7)
+ (import@,1X log2_values@7)
+ (import@,1Y logaddexp_values@7)
+ (import@,1Z logical_and_values@7)
+ (import@,1a logical_not_values@7)
+ (import@,1b logical_or_values@7)
+ (import@,1c logical_xor_values@7)
+ (import@,1d matmul_values@7)
+ (import@,1e matrix_norm_values@7)
+ (import@,1f matrix_power_values@7)
+ (import@,1g matrix_transpose_values@7)
+ (import@,1h max_values@7)
+ (import@,1i maximum_values@7)
+ (import@,1j mean_values@7)
+ (import@,1k meshgrid_values@7)
+ (import@,1l min_values@7)
+ (import@,1m minimum_values@7)
+ (import@,1n moveaxis_values@7)
+ (import@,1o multiply_values@7)
+ (import@,1p negative_values@7)
+ (import@,1q nextafter_values@7)
+ (import@,1r nonzero_values@7)
+ (import@,1s not_equal_values@7)
+ (import@,1t ones_values@7)
+ (import@,1u ones_like_values@7)
+ (import@,1v outer_values@7)
+ (import@,1w permute_dims_values@7)
+ (import@,1x positive_values@7)
+ (import@,1y pow_values@7)
+ (import@,1z prod_values@7)
+ (import@,20 random_choice_values@7)
+ (import@,21 random_exponential_values@7)
+ (import@,22 random_normal_values@7)
+ (import@,23 random_permutation_values@7)
+ (import@,24 random_randint_values@7)
+ (import@,25 random_sample_values@7)
+ (import@,26 random_shuffle_values@7)
+ (import@,27 random_standard_normal_values@7)
+ (import@,28 random_uniform_values@7)
+ (import@,29 real_values@7)
+ (import@,2A reciprocal_values@7)
+ (import@,2B remainder_values@7)
+ (import@,2C repeat_values@7)
+ (import@,2D reshape_values@7)
+ (import@,2E result_type_values@7)
+ (import@,2F result_type_many_values@7)
+ (import@,2G result_type_number_values@7)
+ (import@,2H rfft_values@7)
+ (import@,2I rfftfreq_values@7)
+ (import@,2J rfftn_values@7)
+ (import@,2K roll_values@7)
+ (import@,2L round_values@7)
+ (import@,2M searchsorted_values@7)
+ (import@,2N set_block_at_values@7)
+ (import@,2O setitem_values@7)
+ (import@,2P setitem_overlap_values@7)
+ (import@,2Q sign_values@7)
+ (import@,2R signbit_values@7)
+ (import@,2S sin_values@7)
+ (import@,2T sinh_values@7)
+ (import@,2U slice_values@7)
+ (import@,2V sort_values@7)
+ (import@,2W sqrt_values@7)
+ (import@,2X square_values@7)
+ (import@,2Y stack_values@7)
+ (import@,2Z std_values@7)
+ (import@,2a subtract_values@7)
+ (import@,2b sum_values@7)
+ (import@,2c sum_tiled_values@7)
+ (import@,2d take_values@7)
+ (import@,2e take_along_axis_values@7)
+ (import@,2f tan_values@7)
+ (import@,2g tanh_values@7)
+ (import@,2h tensordot_values@7)
+ (import@,2i tile_values@7)
+ (import@,2j trace_values@7)
+ (import@,2k tril_values@7)
+ (import@,2l triu_values@7)
+ (import@,2m trunc_values@7)
+ (import@,2n unique_all_values@7)
+ (import@,2o unique_counts_values@7)
+ (import@,2p unique_inverse_values@7)
+ (import@,2q unique_values_values@7)
+ (import@,2r unstack_values@7)
+ (import@,2s var_values@7)
+ (import@,2t vecdot_values@7)
+ (import@,2u vector_norm_values@7)
+ (import@,2v where_values@7)
+ (import@,2w zeros_values@7)
+ (import@,2x zeros_like_values@7)
+ (proc@,2z referenceValues@5 x . .
+  (params@L)
+  (at@7 seq~3
+   (tup@1 string@1 string@9)). .
+  (stmts@2,1
+   (comment)
+   (asgn@7,1 result~7
+    (prefix@2 \40
+     (bracket@1)))
+   (cmd@6,2
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "abs"@1 absCases@8)))
+   (cmd@6,3
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "acos"@1 acosCases@9)))
+   (cmd@6,4
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "acosh"@1 acoshCases@A)))
+   (cmd@6,5
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "add"@1 addCases@8)))
+   (cmd@6,6
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "all"@1 allCases@8)))
+   (cmd@6,7
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "any"@1 anyCases@8)))
+   (cmd@6,8
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "arange"@1 arangeCases@B)))
+   (cmd@6,9
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "argmax"@1 argmaxCases@B)))
+   (cmd@6,A
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "argmin"@1 argminCases@B)))
+   (cmd@6,B
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "argsort"@1 argsortCases@C)))
+   (cmd@6,C
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "asarray"@1 asarrayCases@C)))
+   (cmd@6,D
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "asin"@1 asinCases@9)))
+   (cmd@6,E
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "asinh"@1 asinhCases@A)))
+   (cmd@6,F
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "astype"@1 astypeCases@B)))
+   (cmd@6,G
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "atan"@1 atanCases@9)))
+   (cmd@6,H
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "atan2"@1 atan2Cases@A)))
+   (cmd@6,I
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "atanh"@1 atanhCases@A)))
+   (cmd@6,J
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "bitwise_and"@1 bitwiseAndCases@G)))
+   (cmd@6,K
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "bitwise_invert"@1 bitwiseInvertCases@J)))
+   (cmd@6,L
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "bitwise_left_shift"@1 bitwiseLeftShiftCases@N)))
+   (cmd@6,M
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "bitwise_or"@1 bitwiseOrCases@F)))
+   (cmd@6,N
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "bitwise_right_shift"@1 bitwiseRightShiftCases@O)))
+   (cmd@6,O
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "bitwise_xor"@1 bitwiseXorCases@G)))
+   (cmd@6,P
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "block_at"@1 blockAtCases@D)))
+   (cmd@6,Q
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "broadcast_arrays"@1 broadcastArraysCases@L)))
+   (cmd@6,R
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "broadcast_shapes"@1 broadcastShapesCases@L)))
+   (cmd@6,S
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "broadcast_to"@1 broadcastToCases@H)))
+   (cmd@6,T
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "can_cast"@1 canCastCases@D)))
+   (cmd@6,U
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "ceil"@1 ceilCases@9)))
+   (cmd@6,V
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "clip"@1 clipCases@9)))
+   (cmd@6,W
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "complex"@1 complexCases@C)))
+   (cmd@6,X
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "concat"@1 concatCases@B)))
+   (cmd@6,Y
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "conj"@1 conjCases@9)))
+   (cmd@6,Z
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "copysign"@1 copysignCases@D)))
+   (cmd@6,a
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "cos"@1 cosCases@8)))
+   (cmd@6,b
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "cosh"@1 coshCases@9)))
+   (cmd@6,c
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "count_nonzero"@1 countNonzeroCases@I)))
+   (cmd@6,d
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "cross"@1 crossCases@A)))
+   (cmd@6,e
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "cumulative_prod"@1 cumulativeProdCases@K)))
+   (cmd@6,f
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "cumulative_sum"@1 cumulativeSumCases@J)))
+   (cmd@6,g
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "default_dtypes"@1 defaultDtypesCases@J)))
+   (cmd@6,h
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "diagonal"@1 diagonalCases@D)))
+   (cmd@6,i
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "diff"@1 diffCases@9)))
+   (cmd@6,j
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "divide"@1 divideCases@B)))
+   (cmd@6,k
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "dtypes"@1 dtypesCases@B)))
+   (cmd@6,l
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "empty"@1 emptyCases@A)))
+   (cmd@6,m
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "empty_like"@1 emptyLikeCases@F)))
+   (cmd@6,n
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "equal"@1 equalCases@A)))
+   (cmd@6,o
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "exp"@1 expCases@8)))
+   (cmd@6,p
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "expm1"@1 expm1Cases@A)))
+   (cmd@6,q
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "eye"@1 eyeCases@8)))
+   (cmd@6,r
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "fft"@1 fftCases@8)))
+   (cmd@6,s
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "fftfreq"@1 fftfreqCases@C)))
+   (cmd@6,t
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "fftn"@1 fftnCases@9)))
+   (cmd@6,u
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "fftshift"@1 fftshiftCases@D)))
+   (cmd@6,v
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "finfo"@1 finfoCases@A)))
+   (cmd@6,w
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "flip"@1 flipCases@9)))
+   (cmd@6,x
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "floor"@1 floorCases@A)))
+   (cmd@6,y
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "floor_divide"@1 floorDivideCases@H)))
+   (cmd@6,z
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "full"@1 fullCases@9)))
+   (cmd@6,10
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "full_like"@1 fullLikeCases@E)))
+   (cmd@6,11
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "getitem"@1 getitemCases@C)))
+   (cmd@6,12
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "greater"@1 greaterCases@C)))
+   (cmd@6,13
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "greater_equal"@1 greaterEqualCases@I)))
+   (cmd@6,14
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "hfft"@1 hfftCases@9)))
+   (cmd@6,15
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "hypot"@1 hypotCases@A)))
+   (cmd@6,16
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "iadd"@1 iaddCases@9)))
+   (cmd@6,17
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "iadd_block_at"@1 iaddBlockAtCases@I)))
+   (cmd@6,18
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "ifft"@1 ifftCases@9)))
+   (cmd@6,19
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "ifftn"@1 ifftnCases@A)))
+   (cmd@6,1A
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "ifftshift"@1 ifftshiftCases@E)))
+   (cmd@6,1B
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "ifloordiv"@1 ifloordivCases@E)))
+   (cmd@6,1C
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "ihfft"@1 ihfftCases@A)))
+   (cmd@6,1D
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "iinfo"@1 iinfoCases@A)))
+   (cmd@6,1E
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "imag"@1 imagCases@9)))
+   (cmd@6,1F
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "imod"@1 imodCases@9)))
+   (cmd@6,1G
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "imul"@1 imulCases@9)))
+   (cmd@6,1H
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "index_array"@1 indexArrayCases@G)))
+   (cmd@6,1I
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "ipow"@1 ipowCases@9)))
+   (cmd@6,1J
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "irfft"@1 irfftCases@A)))
+   (cmd@6,1K
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "irfftn"@1 irfftnCases@B)))
+   (cmd@6,1L
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "isdtype"@1 isdtypeCases@C)))
+   (cmd@6,1M
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "isfinite"@1 isfiniteCases@D)))
+   (cmd@6,1N
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "isin"@1 isinCases@9)))
+   (cmd@6,1O
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "isinf"@1 isinfCases@A)))
+   (cmd@6,1P
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "isnan"@1 isnanCases@A)))
+   (cmd@6,1Q
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "isub"@1 isubCases@9)))
+   (cmd@6,1R
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "itruediv"@1 itruedivCases@D)))
+   (cmd@6,1S
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "less"@1 lessCases@9)))
+   (cmd@6,1T
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "less_equal"@1 lessEqualCases@F)))
+   (cmd@6,1U
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "linspace"@1 linspaceCases@D)))
+   (cmd@6,1V
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "log"@1 logCases@8)))
+   (cmd@6,1W
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "log10"@1 log10Cases@A)))
+   (cmd@6,1X
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "log1p"@1 log1pCases@A)))
+   (cmd@6,1Y
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "log2"@1 log2Cases@9)))
+   (cmd@6,1Z
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "logaddexp"@1 logaddexpCases@E)))
+   (cmd@6,1a
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "logical_and"@1 logicalAndCases@G)))
+   (cmd@6,1b
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "logical_not"@1 logicalNotCases@G)))
+   (cmd@6,1c
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "logical_or"@1 logicalOrCases@F)))
+   (cmd@6,1d
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "logical_xor"@1 logicalXorCases@G)))
+   (cmd@6,1e
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "matmul"@1 matmulCases@B)))
+   (cmd@6,1f
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "matrix_norm"@1 matrixNormCases@G)))
+   (cmd@6,1g
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "matrix_power"@1 matrixPowerCases@H)))
+   (cmd@6,1h
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "matrix_transpose"@1 matrixTransposeCases@L)))
+   (cmd@6,1i
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "max"@1 maxCases@8)))
+   (cmd@6,1j
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "maximum"@1 maximumCases@C)))
+   (cmd@6,1k
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "mean"@1 meanCases@9)))
+   (cmd@6,1l
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "meshgrid"@1 meshgridCases@D)))
+   (cmd@6,1m
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "min"@1 minCases@8)))
+   (cmd@6,1n
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "minimum"@1 minimumCases@C)))
+   (cmd@6,1o
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "moveaxis"@1 moveaxisCases@D)))
+   (cmd@6,1p
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "multiply"@1 multiplyCases@D)))
+   (cmd@6,1q
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "negative"@1 negativeCases@D)))
+   (cmd@6,1r
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "nextafter"@1 nextafterCases@E)))
+   (cmd@6,1s
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "nonzero"@1 nonzeroCases@C)))
+   (cmd@6,1t
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "not_equal"@1 notEqualCases@E)))
+   (cmd@6,1u
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "ones"@1 onesCases@9)))
+   (cmd@6,1v
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "ones_like"@1 onesLikeCases@E)))
+   (cmd@6,1w
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "outer"@1 outerCases@A)))
+   (cmd@6,1x
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "permute_dims"@1 permuteDimsCases@H)))
+   (cmd@6,1y
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "positive"@1 positiveCases@D)))
+   (cmd@6,1z
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "pow"@1 powCases@8)))
+   (cmd@6,20
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "prod"@1 prodCases@9)))
+   (cmd@6,21
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "random_choice"@1 randomChoiceCases@I)))
+   (cmd@6,22
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "random_exponential"@1 randomExponentialCases@N)))
+   (cmd@6,23
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "random_normal"@1 randomNormalCases@I)))
+   (cmd@6,24
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "random_permutation"@1 randomPermutationCases@N)))
+   (cmd@6,25
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "random_randint"@1 randomRandintCases@J)))
+   (cmd@6,26
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "random_sample"@1 randomSampleCases@I)))
+   (cmd@6,27
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "random_shuffle"@1 randomShuffleCases@J)))
+   (cmd@6,28
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "random_standard_normal"@1 randomStandardNormalCases@R)))
+   (cmd@6,29
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "random_uniform"@1 randomUniformCases@J)))
+   (cmd@6,2A
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "real"@1 realCases@9)))
+   (cmd@6,2B
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "reciprocal"@1 reciprocalCases@F)))
+   (cmd@6,2C
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "remainder"@1 remainderCases@E)))
+   (cmd@6,2D
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "repeat"@1 repeatCases@B)))
+   (cmd@6,2E
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "reshape"@1 reshapeCases@C)))
+   (cmd@6,2F
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "result_type"@1 resultTypeCases@G)))
+   (cmd@6,2G
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "result_type_many"@1 resultTypeManyCases@L)))
+   (cmd@6,2H
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "result_type_number"@1 resultTypeNumberCases@N)))
+   (cmd@6,2I
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "rfft"@1 rfftCases@9)))
+   (cmd@6,2J
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "rfftfreq"@1 rfftfreqCases@D)))
+   (cmd@6,2K
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "rfftn"@1 rfftnCases@A)))
+   (cmd@6,2L
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "roll"@1 rollCases@9)))
+   (cmd@6,2M
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "round"@1 roundCases@A)))
+   (cmd@6,2N
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "searchsorted"@1 searchsortedCases@H)))
+   (cmd@6,2O
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "set_block_at"@1 setBlockAtCases@H)))
+   (cmd@6,2P
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "setitem"@1 setitemCases@C)))
+   (cmd@6,2Q
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "setitem_overlap"@1 setitemOverlapCases@K)))
+   (cmd@6,2R
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "sign"@1 signCases@9)))
+   (cmd@6,2S
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "signbit"@1 signbitCases@C)))
+   (cmd@6,2T
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "sin"@1 sinCases@8)))
+   (cmd@6,2U
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "sinh"@1 sinhCases@9)))
+   (cmd@6,2V
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "slice"@1 sliceCases@A)))
+   (cmd@6,2W
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "sort"@1 sortCases@9)))
+   (cmd@6,2X
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "sqrt"@1 sqrtCases@9)))
+   (cmd@6,2Y
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "square"@1 squareCases@B)))
+   (cmd@6,2Z
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "stack"@1 stackCases@A)))
+   (cmd@6,2a
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "std"@1 stdCases@8)))
+   (cmd@6,2b
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "subtract"@1 subtractCases@D)))
+   (cmd@6,2c
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "sum"@1 sumCases@8)))
+   (cmd@6,2d
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "sum_tiled"@1 sumTiledCases@E)))
+   (cmd@6,2e
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "take"@1 takeCases@9)))
+   (cmd@6,2f
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "take_along_axis"@1 takeAlongAxisCases@K)))
+   (cmd@6,2g
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "tan"@1 tanCases@8)))
+   (cmd@6,2h
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "tanh"@1 tanhCases@9)))
+   (cmd@6,2i
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "tensordot"@1 tensordotCases@E)))
+   (cmd@6,2j
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "tile"@1 tileCases@9)))
+   (cmd@6,2k
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "trace"@1 traceCases@A)))
+   (cmd@6,2l
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "tril"@1 trilCases@9)))
+   (cmd@6,2m
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "triu"@1 triuCases@9)))
+   (cmd@6,2n
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "trunc"@1 truncCases@A)))
+   (cmd@6,2o
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "unique_all"@1 uniqueAllCases@F)))
+   (cmd@6,2p
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "unique_counts"@1 uniqueCountsCases@I)))
+   (cmd@6,2q
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "unique_inverse"@1 uniqueInverseCases@J)))
+   (cmd@6,2r
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "unique_values"@1 uniqueValuesCases@I)))
+   (cmd@6,2s
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "unstack"@1 unstackCases@C)))
+   (cmd@6,2t
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "var"@1 varCases@8)))
+   (cmd@6,2u
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "vecdot"@1 vecdotCases@B)))
+   (cmd@6,2v
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "vector_norm"@1 vectorNormCases@G)))
+   (cmd@6,2w
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "where"@1 whereCases@A)))
+   (cmd@6,2x
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "zeros"@1 zerosCases@A)))
+   (cmd@6,2y
+    (dot result~6 add@1)
+    (par@5
+     (tup@1 "zeros_like"@1 zerosLikeCases@F))))))

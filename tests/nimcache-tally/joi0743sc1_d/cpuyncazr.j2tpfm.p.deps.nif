@@ -1,0 +1,22 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-deps")
+(stmts
+ (import
+  (when
+   (call defined narryLibrary))
+  (infix /
+   (prefix \2E\2E/ backends)linked))
+ (export
+  (when
+   (call defined narryLibrary))linked)
+ (import
+  (when
+   (prefix not
+    (call defined narryLibrary)))
+  (infix /
+   (prefix \2E\2E/ backends)cpu))
+ (export
+  (when
+   (prefix not
+    (call defined narryLibrary)))cpu))

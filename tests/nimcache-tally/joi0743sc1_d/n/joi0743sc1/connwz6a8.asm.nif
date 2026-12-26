@@ -1,0 +1,23 @@
+(.nif27)
+(.indexat 313              )
+(stmts
+ (arch x64)
+ (type :Capability.0.
+  (u 8))
+ (type :seq.0.Iotb7mc.alg6wab0a
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr
+     (i 64)))))
+ (type :openArray.0.Ij9i6zj.alg6wab0a
+  (object
+   (fld :a.0
+    (aptr
+     (i 64)))
+   (fld :len.0
+    (i 64)))))(.index
+ (x Capability.0. 56)
+ (x seq.0.Iotb7mc.alg6wab0a 31)
+ (x openArray.0.Ij9i6zj.alg6wab0a 111))

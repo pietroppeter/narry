@@ -1,0 +1,144 @@
+(.nif27)
+(.indexat 4184             )
+(stmts@,1,all.nim
+ (dce
+  (roots `cmdCount.0. `cmdLine.0. `main.0. `nimEnviron.0.)
+  (uses `ini.0. `ini.0.syn1lfpjv `ini.0.sysvq0asl `ini.0.tes0qtkz8 `ini.0.tes0spfyb `ini.0.tes1d7yay1 `ini.0.tes3wl1aw1 `ini.0.tes4tkhti1 `ini.0.tes5qf0171 `ini.0.tes5tq3oa1 `ini.0.tes6ki73k1 `ini.0.tes7afvkn1 `ini.0.tes7h07pm `ini.0.tes7o1tj31 `ini.0.tes83qtfs1 `ini.0.tes8nmyke `ini.0.tesbhq5v41 `ini.0.tescvodg81 `ini.0.tese4321z `ini.0.teseezmkr1 `ini.0.tesezf4bj `ini.0.tesgfuf6a `ini.0.tesj9bdp71 `ini.0.tesjawwgj1 `ini.0.teskd4h1p1 `ini.0.teskjhck21 `ini.0.teskr0krl1 `ini.0.tesl4xepe `ini.0.tesnvtk3n1 `ini.0.tesnzev1h1 `ini.0.tesoe6cmr1 `ini.0.tespiopuh `ini.0.tesrdqflx1 `ini.0.testav7dg `ini.0.testj1gl8 `ini.0.testuqned1 `ini.0.tesv63m331 `ini.0.tesvnmi9m `ini.0.tesx0g0u9 `ini.0.tesxili83 `ini.0.tesxqvftp `ini.0.tesyxaktm1 `ini.0.tesz3864q `ini.0.tesz56g09 `iniGuard.0. stdout.0.syn1lfpjv string.0.sysvq0asl strlit.0.I354061017775184675. write.0.syn1lfpjv write.7.syn1lfpjv)
+  (uses `main.0. `argc.0. `argv.0. `cchar.0. `cmdCount.0. `cmdLine.0. `envp.0. `ini.0. `nimEnviron.0. nimFlushStdStreams.0.sysvq0asl programResult.0.sysvq0asl)
+  (uses strlit.0.I354061017775184675. LongString.0.sysvq0asl)
+  (offers strlit.0.I354061017775184675.))
+ (const@5,o :strlit.0.I354061017775184675. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 17)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "ok\3A 43 test files")))
+ (gvar :`iniGuard.0. .
+  (bool).)
+ (proc :`ini.0.
+  (params).
+  (pragmas
+   (noinline)
+   (smry writeGlobal readGlobal callsUnknown))
+  (stmts
+   (if
+    (elif `iniGuard.0.
+     (stmts
+      (ret .))))
+   (asgn `iniGuard.0.
+    (true))
+   (call `ini.0.sysvq0asl)
+   (call `ini.0.tesgfuf6a)
+   (call `ini.0.testav7dg)
+   (call `ini.0.tesjawwgj1)
+   (call `ini.0.tes7h07pm)
+   (call `ini.0.tes83qtfs1)
+   (call `ini.0.tes8nmyke)
+   (call `ini.0.tesnzev1h1)
+   (call `ini.0.tesrdqflx1)
+   (call `ini.0.tes0spfyb)
+   (call `ini.0.teskd4h1p1)
+   (call `ini.0.tesl4xepe)
+   (call `ini.0.tesx0g0u9)
+   (call `ini.0.testuqned1)
+   (call `ini.0.tes4tkhti1)
+   (call `ini.0.tescvodg81)
+   (call `ini.0.tespiopuh)
+   (call `ini.0.tes3wl1aw1)
+   (call `ini.0.tesxqvftp)
+   (call `ini.0.tes6ki73k1)
+   (call `ini.0.teskr0krl1)
+   (call `ini.0.tesezf4bj)
+   (call `ini.0.tesoe6cmr1)
+   (call `ini.0.tes7afvkn1)
+   (call `ini.0.tesyxaktm1)
+   (call `ini.0.tes1d7yay1)
+   (call `ini.0.tes7o1tj31)
+   (call `ini.0.tes0qtkz8)
+   (call `ini.0.teskjhck21)
+   (call `ini.0.teseezmkr1)
+   (call `ini.0.tesnvtk3n1)
+   (call `ini.0.tesv63m331)
+   (call `ini.0.tesz56g09)
+   (call `ini.0.tese4321z)
+   (call `ini.0.tesbhq5v41)
+   (call `ini.0.tes5tq3oa1)
+   (call `ini.0.tesj9bdp71)
+   (call `ini.0.tesz3864q)
+   (call `ini.0.syn1lfpjv)
+   (call `ini.0.testj1gl8)
+   (call `ini.0.tesvnmi9m)
+   (call `ini.0.tes5qf0171)
+   (call `ini.0.tesxili83)
+   (call@4,7T,/root/.local/nimony/lib/std/syncio.nim write.0.syn1lfpjv stdout.0.syn1lfpjv@6
+    (oconstr@5,p,all.nim string.0.sysvq0asl
+     (kv bytes.0 2320255546049654782u)
+     (kv more.0
+      (addr strlit.0.I354061017775184675.))))
+   (call@2,7U,/root/.local/nimony/lib/std/syncio.nim write.7.syn1lfpjv stdout.0.syn1lfpjv@6 '\0A'@E)))
+ (type :`cchar.0.
+  (pragmas
+   (importc "char")
+   (nodecl))
+  (i 8))
+ (gvar :`nimEnviron.0.
+  (pragmas
+   (exportc "nimEnviron"))
+  (ptr
+   (ptr
+    (c 8))).)
+ (gvar :`cmdCount.0.
+  (pragmas
+   (exportc "cmdCount"))
+  (i 32).)
+ (gvar :`cmdLine.0.
+  (pragmas
+   (exportc "cmdLine"))
+  (ptr
+   (ptr
+    (c 8))).)
+ (proc :`main.0.
+  (params
+   (param :`argc.0. .
+    (i 32))
+   (param :`argv.0. .
+    (ptr
+     (ptr `cchar.0.)))
+   (param :`envp.0. .
+    (ptr
+     (ptr `cchar.0.))))
+  (i 32)
+  (pragmas
+   (exportc "main")
+   (smry writeGlobal readGlobal callsUnknown
+    (param 0 0 reads)
+    (param 1 1 reads)
+    (param 2 2 reads)))
+  (stmts
+   (asgn `cmdCount.0. `argc.0.)
+   (asgn `cmdLine.0.
+    (cast
+     (ptr
+      (ptr
+       (c 8)))`argv.0.))
+   (asgn `nimEnviron.0.
+    (cast
+     (ptr
+      (ptr
+       (c 8)))`envp.0.))
+   (call `ini.0.)
+   (call nimFlushStdStreams.0.sysvq0asl)
+   (ret
+    (conv
+     (i 32)programResult.0.sysvq0asl)))))(.index@,1,all.nim
+ (h strlit.0.I354061017775184675. 1273)
+ (h `iniGuard.0. 197)
+ (x `ini.0. 34)
+ (x `cchar.0. 1727)
+ (x `nimEnviron.0. 71)
+ (x `cmdCount.0. 90)
+ (x `cmdLine.0. 68)
+ (x `main.0. 84)
+ (h `argc.0. 27)
+ (h `argv.0. 34)
+ (h `envp.0. 54))

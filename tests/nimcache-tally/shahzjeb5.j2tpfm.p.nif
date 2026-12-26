@@ -1,0 +1,802 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/shapes.nim
+ (comment)
+ (import@,6 values@7)
+ (import@,7
+  (infix@D / compat~6 failing@1))
+ (include@,8
+  (infix@E / compat~6 canfail@1))
+ (type@C,B CopyMode~A x . .
+  (enum@2 .
+   (efld~A,2 copyIfNeeded . . . .)
+   (efld@4,2 copyAlways . . . .)
+   (efld@G,2 copyNever . . . .)))
+ (const@B,F unset~5 x . .
+  (call@7 low~3 int@1))
+ (proc@,I rowStrides@5 x . .
+  (params@G
+   (param@1 shape . .
+    (at@A seq~3 int@1).))
+  (at@M seq~3 int@1). .
+  (stmts@2,1
+   (comment)
+   (call@6,9 newSeq~6 result@1
+    (dot@E shape~5 len@1))
+   (var@4,A step . . . 1@7)
+   (var@4,B k . . .
+    (infix@E \2D
+     (dot~5 shape~5 len@1)1@2))
+   (while@,C
+    (infix@8 >= k~2 0@3)
+    (stmts@2,1
+     (asgn@A
+      (at~4 result~6 k@1)step@2)
+     (if@,1
+      (elif@3
+       (infix@9 >
+        (at~4 shape~5 k@1)0@2)
+       (stmts@E
+        (asgn@5 step~5
+         (infix@7 * step~5
+          (at@7 shape~5 k@1))))))
+     (asgn@2,2 k~2
+      (infix@4 \2D k~2 1@2))))))
+ (proc@,a isContiguous@5 x . .
+  (params@I
+   (param@1 shape . .
+    (at@J seq~3 int@1).)
+   (param@8 strides . .
+    (at@C seq~3 int@1).))bool@S . .
+  (stmts@2,1
+   (comment)
+   (asgn@7,9 result~7 true@2)
+   (if@,A
+    (elif@3
+     (infix@C ==
+      (call~8 size~4 shape@1)0@3)
+     (stmts@I
+      (ret .))))
+   (var@4,B step . . . 1@7)
+   (var@4,C k . . .
+    (infix@E \2D
+     (dot~5 shape~5 len@1)1@2))
+   (while@,D
+    (infix@8 >= k~2 0@3)
+    (stmts@2,1
+     (if
+      (elif@3
+       (infix@E and
+        (infix~5 !=
+         (at~4 shape~5 k@1)1@3)
+        (infix@F !=
+         (at~4 strides~7 k@1)step@3))
+       (stmts@c
+        (asgn@7 result~7 false@2))))
+     (asgn@5,1 step~5
+      (infix@7 * step~5
+       (at@7 shape~5 k@1)))
+     (asgn@2,2 k~2
+      (infix@4 \2D k~2 1@2))))))
+ (proc@,t broadcast@5 x . .
+  (params@F
+   (param@1 a . .
+    (at@9 seq~3 int@1).)
+   (param@4 b . .
+    (at@6 seq~3 int@1).)
+   (param@H ok . .
+    (mut@4 bool@4).))
+  (at@Z seq~3 int@1). .
+  (stmts@2,1
+   (comment)
+   (asgn@3,F ok~3 true@2)
+   (let@4,G n . . .
+    (call@7 max~3
+     (dot@2 a~1 len@1)
+     (dot@9 b~1 len@1)))
+   (asgn@7,H result~7
+    (call@D
+     (at~5 newSeq~6 int@1)n@1))
+   (var@4,I k . . . 0@4)
+   (while@,J
+    (infix@8 < k~2 n@2)
+    (stmts@2,2
+     (let@4 la . . .
+      (expr
+       (stmts@5)
+       (if@1
+        (elif@3
+         (infix@2 < k~2
+          (dot@3 a~1 len@1))
+         (at@C a~1
+          (infix@B \2D
+           (infix~4 \2D
+            (dot~5 a~1 len@1)1@2)k@2)))
+        (else@V 1@6))))
+     (let@4,1 lb . . .
+      (expr
+       (stmts@5)
+       (if@1
+        (elif@3
+         (infix@2 < k~2
+          (dot@3 b~1 len@1))
+         (at@C b~1
+          (infix@B \2D
+           (infix~4 \2D
+            (dot~5 b~1 len@1)1@2)k@2)))
+        (else@V 1@6))))
+     (if@,2
+      (elif@3
+       (infix@9 or
+        (infix~6 == la~3 lb@3)
+        (infix@6 == lb~3 1@3))
+       (stmts@L
+        (asgn@I
+         (at~C result~6
+          (infix@7 \2D
+           (infix~4 \2D n~2 1@2)k@2))la@2)))
+      (elif@5,1
+       (infix@3 == la~3 1@3)
+       (stmts@9
+        (asgn@I
+         (at~C result~6
+          (infix@7 \2D
+           (infix~4 \2D n~2 1@2)k@2))lb@2)))
+      (else@,2
+       (stmts@6
+        (asgn@3 ok~3 false@2))))
+     (asgn@2,5 k~2
+      (infix@4 \2B k~2 1@2))))))
+ (proc@,1M broadcastShapes@5 x . .
+  (params@L
+   (param@1 a . .
+    (at@9 seq~3 int@1).)
+   (param@4 b . .
+    (at@6 seq~3 int@1).))
+  (at@L seq~3 int@1)
+  (pragmas@m canFail@2).
+  (stmts@2,1
+   (comment)
+   (var@4,B ok . . . false@5)
+   (asgn@7,C result~7
+    (call@B broadcast~9 a@1 b@4 ok@7))
+   (if@,D
+    (elif@3
+     (prefix not ok@4)
+     (stmts~1,1
+      (call@4 fail~4
+       (infix@1H &
+        (infix~O &
+         (infix~F &
+          (infix~A &
+           (infix~F & "the shapes "~E
+            (call@B shapeText~9 a@1))" and "@2)
+          (call@B shapeText~9 b@1))" do not broadcast\3A "@2)"lined up at the last axis, two lengths must be equal or one of them 1"~1G,1)))))))
+ (proc@,1e broadcastShapes@5 x . .
+  (params@L
+   (param@1 shapes . .
+    (at@H openArray~9
+     (at@4 seq~3 int@1)).))
+  (at@Y seq~3 int@1)
+  (pragmas@z canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (prefix@2 \40
+     (bracket@1)))
+   (for@4,1 shapes@5
+    (unpackflat
+     (let s . . ..))
+    (stmts@D
+     (asgn@7 result~7
+      (call@H broadcastShapes~F result@1 s@9))))))
+ (proc@,1i broadcastStrides@5 x . .
+  (params@M
+   (param@1 shape . .
+    (at@N seq~3 int@1).)
+   (param@8 strides . .
+    (at@G seq~3 int@1).)
+   (param@H to . .
+    (at@7 seq~3 int@1).)
+   (param@V ok . .
+    (mut@4 bool@4).))
+  (at@n seq~3 int@1). .
+  (stmts@2,1
+   (comment)
+   (asgn@3,B ok~3
+    (infix@C <=
+     (dot~5 shape~5 len@1)
+     (dot@5 to~2 len@1)))
+   (asgn@7,C result~7
+    (call@D
+     (at~5 newSeq~6 int@1)
+     (dot@3 to~2 len@1)))
+   (if@,D
+    (elif@3
+     (prefix not ok@4)
+     (stmts@8
+      (ret .))))
+   (let@4,E extra . . .
+    (infix@F \2D
+     (dot~5 to~2 len@1)
+     (dot@7 shape~5 len@1)))
+   (var@4,F k . . . 0@4)
+   (while@,G
+    (infix@8 < k~2
+     (dot@7 shape~5 len@1))
+    (stmts@2,1
+     (if
+      (elif@3
+       (infix@9 ==
+        (at~4 shape~5 k@1)
+        (at@5 to~2
+         (infix@3 \2B k~2 extra@2)))
+       (stmts@R
+        (asgn@I
+         (at~C result~6
+          (infix@3 \2B k~2 extra@2))
+         (at@9 strides~7 k@1))))
+      (elif@5,1
+       (infix@9 ==
+        (at~4 shape~5 k@1)1@3)
+       (stmts@F
+        (asgn@I
+         (at~C result~6
+          (infix@3 \2B k~2 extra@2))0@2)))
+      (else@,2
+       (stmts@6
+        (asgn@3 ok~3 false@2))))
+     (asgn@2,3 k~2
+      (infix@4 \2B k~2 1@2))))))
+ (proc@,25 axisIndex@5 x . .
+  (params@F
+   (param@1 axis . . int@C .)
+   (param@7 ndim . . int@6 .))int@J
+  (pragmas@c canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,9 result~7 axis@2)
+   (if@,A
+    (elif@3
+     (infix@5 < axis~5 0@2)
+     (stmts@A
+      (asgn@7 result~7
+       (infix@7 \2B axis~5 ndim@2)))))
+   (if@,B
+    (elif@3
+     (infix@B or
+      (infix~4 < result~7 0@2)
+      (infix@A >= result~7 ndim@3))
+     (stmts~1,1
+      (call@4 fail~4
+       (infix@m &
+        (infix~8 &
+         (infix~N &
+          (infix~8 & "axis "~8
+           (prefix@2 $ axis@1))" of an array with "@2)
+         (prefix@2 $ ndim@1))" axes"@2)))))))
+ (proc@,2K sliceRange@5 x . .
+  (params@G
+   (param@1 n . . int@M .)
+   (param@4 start . . int@J .)
+   (param@B stop . . int@C .)
+   (param@H step . . int@6 .)
+   (param@S first . .
+    (mut@E int@4).)
+   (param@Z count . .
+    (mut@7 int@4).)).
+  (pragmas@15 canFail@2).
+  (stmts@2,1
+   (comment)
+   (if@,F
+    (elif@3
+     (infix@5 == step~5 0@3)
+     (stmts@B
+      (call@4 fail~4 "a slice with a step of 0"@1))))
+   (var@4,G s . . . step@4)
+   (if@,H
+    (elif@3
+     (infix@5 == step~5 unset@3)
+     (stmts@F
+      (asgn@2 s~2 1@2))))
+   (var@4,I a . . . start@4)
+   (var@4,J b . . . stop@4)
+   (if@,K
+    (elif@3
+     (infix@2 > s~2 0@2)
+     (stmts~1,1
+      (if
+       (elif@3
+        (infix@2 == a~2 unset@3)
+        (stmts@C
+         (asgn@2 a~2 0@2)))
+       (elif@5,1
+        (infix@2 < a~2 0@2)
+        (stmts@7
+         (asgn@2 a~2
+          (call@5 max~3
+           (infix@3 \2B a~2 n@2)0@8))))
+       (else@,2
+        (stmts@6
+         (asgn@2 a~2
+          (call@5 min~3 a@1 n@4)))))
+      (if@,3
+       (elif@3
+        (infix@2 == b~2 unset@3)
+        (stmts@C
+         (asgn@2 b~2 n@2)))
+       (elif@5,1
+        (infix@2 < b~2 0@2)
+        (stmts@7
+         (asgn@2 b~2
+          (call@5 max~3
+           (infix@3 \2B b~2 n@2)0@8))))
+       (else@,2
+        (stmts@6
+         (asgn@2 b~2
+          (call@5 min~3 b@1 n@4)))))))
+    (else@,7
+     (stmts@2,1
+      (if
+       (elif@3
+        (infix@2 == a~2 unset@3)
+        (stmts@C
+         (asgn@2 a~2
+          (infix@4 \2D n~2 1@2))))
+       (elif@5,1
+        (infix@2 < a~2 0@2)
+        (stmts@7
+         (asgn@2 a~2
+          (call@5 max~3
+           (infix@3 \2B a~2 n@2)-1@8))))
+       (else@,2
+        (stmts@6
+         (asgn@2 a~2
+          (call@5 min~3 a@1
+           (infix@6 \2D n~2 1@2))))))
+      (if@,3
+       (elif@3
+        (infix@2 == b~2 unset@3)
+        (stmts@C
+         (asgn@2 b~2 -1@2)))
+       (elif@5,1
+        (infix@2 < b~2 0@2)
+        (stmts@7
+         (asgn@2 b~2
+          (call@5 max~3
+           (infix@3 \2B b~2 n@2)-1@8))))
+       (else@,2
+        (stmts@6
+         (asgn@2 b~2
+          (call@5 min~3 b@1
+           (infix@6 \2D n~2 1@2)))))))))
+   (asgn@6,Y count~6 0@2)
+   (if@,Z
+    (elif@3
+     (infix@6 and
+      (infix~4 > s~2 0@2)
+      (infix@6 > b~2 a@2))
+     (stmts@H
+      (asgn@6 count~6
+       (infix@I div
+        (par~G
+         (infix@B \2D
+          (infix~4 \2B
+           (infix~4 \2D b~2 a@2)s@2)1@2))s@4)))))
+   (if@,a
+    (elif@3
+     (infix@6 and
+      (infix~4 < s~2 0@2)
+      (infix@6 < b~2 a@2))
+     (stmts@H
+      (asgn@6 count~6
+       (infix@I div
+        (par~G
+         (infix@B \2D
+          (infix~4 \2D
+           (infix~4 \2D a~2 b@2)s@2)1@2))
+        (par@4
+         (prefix@1 \2D s@1)))))))
+   (asgn@6,b first~6 a@2)))
+ (proc@,2y reshapeTarget@5 x . .
+  (params@J
+   (param@1 size . . int@6 .)
+   (param@C shape . .
+    (at@A seq~3 int@1).))
+  (at@X seq~3 int@1)
+  (pragmas@w canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,B result~7 shape@2)
+   (var@4,C unknown . . . -1@A)
+   (var@4,D known . . . 1@8)
+   (var@4,E k . . . 0@4)
+   (while@,F
+    (infix@8 < k~2
+     (dot@7 shape~5 len@1))
+    (stmts@2,1
+     (if
+      (elif@3
+       (infix@9 ==
+        (at~4 shape~5 k@1)-1@3)
+       (stmts~1,1
+        (if
+         (elif@3
+          (infix@8 >= unknown~8 0@3)
+          (stmts@E
+           (call@4 fail~4 "a reshape with more than one -1"@1))))
+        (asgn@8,1 unknown~8 k@2)))
+      (elif@5,3
+       (infix@9 <
+        (at~4 shape~5 k@1)0@2)
+       (stmts@E
+        (call@4 fail~4 "a reshape to a negative length"@1)))
+      (else@,4
+       (stmts@6
+        (asgn@6 known~6
+         (infix@8 * known~6
+          (at@7 shape~5 k@1))))))
+     (asgn@2,5 k~2
+      (infix@4 \2B k~2 1@2))))
+   (if@,M
+    (elif@3
+     (infix@8 >= unknown~8 0@3)
+     (stmts~1,1
+      (if
+       (elif@3
+        (infix@B or
+         (infix~5 == known~6 0@3)
+         (infix@I !=
+          (infix~A mod size~5 known@4)0@3))
+        (stmts~1,1
+         (call@4 fail~4
+          (infix@i &
+           (infix~H &
+            (infix~8 & "cannot reshape "~I
+             (prefix@2 $ size@1))" items into "@2)
+           (call@B shapeText~9 shape@1))))))
+      (asgn@G,2
+       (at~A result~6 unknown@1)
+       (infix@7 div size~5 known@4))))
+    (elif@5,4
+     (infix@6 != known~6 size@3)
+     (stmts~3,1
+      (call@4 fail~4
+       (infix@i &
+        (infix~H &
+         (infix~8 & "cannot reshape "~I
+          (prefix@2 $ size@1))" items into "@2)
+        (call@B shapeText~9 shape@1))))))))
+ (proc@,3X axesOf@5 x . .
+  (params@C
+   (param@1 axes . .
+    (at@F openArray~9 int@1).)
+   (param@N ndim . . int@6 .))
+  (at@c seq~3 bool@1)
+  (pragmas@v canFail@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,9 result~7
+    (call@E
+     (at~6 newSeq~6 bool@1)ndim@1))
+   (for@4,A axes@5
+    (unpackflat
+     (let a . . ..))
+    (stmts~2,1
+     (let@4 k . . .
+      (call@D axisIndex~9 a@1 ndim@4))
+     (if@,1
+      (elif@3
+       (at@6 result~6 k@1)
+       (stmts@B
+        (call@4 fail~4
+         (infix@E &
+          (infix~5 & "axis "~8
+           (prefix@2 $ a@1))" is named twice"@2)))))
+     (asgn@A,2
+      (at~4 result~6 k@1)true@2)))))
+ (proc@,3n reducedShape@5 x . .
+  (params@I
+   (param@1 shape . .
+    (at@A seq~3 int@1).)
+   (param@I reduced . .
+    (at@C seq~3 bool@1).)
+   (param@c keepdims . . bool@A .))
+  (at@w seq~3 int@1). .
+  (stmts@2,1
+   (comment)
+   (asgn@7,A result~7
+    (prefix@2 \40
+     (bracket@1)))
+   (var@4,B k . . . 0@4)
+   (while@,C
+    (infix@8 < k~2
+     (dot@7 shape~5 len@1))
+    (stmts@2,1
+     (if
+      (elif@3
+       (prefix not
+        (at@B reduced~7 k@1))
+       (stmts@G
+        (cmd@6
+         (dot result~6 add@1)
+         (at@A shape~5 k@1))))
+      (elif@5,1 keepdims
+       (stmts@A
+        (cmd@6
+         (dot result~6 add@1)1@5))))
+     (asgn@2,2 k~2
+      (infix@4 \2B k~2 1@2))))))
+ (proc@,45 concatShape@5 x . .
+  (params@H
+   (param@1 shapes . .
+    (at@B seq~3
+     (at@4 seq~3 int@1)).)
+   (param@O axis . . int@6 .))
+  (at@d seq~3 int@1)
+  (pragmas@10 canFail@2).
+  (stmts@2,1
+   (comment)
+   (if@,9
+    (elif@3
+     (infix@B ==
+      (dot~5 shapes~6 len@1)0@3)
+     (stmts@H
+      (call@4 fail~4 "concat of no array"@1))))
+   (asgn@7,A result~7
+    (at@8 shapes~6 0@1))
+   (let@4,B ax . . .
+    (call@E axisIndex~9 axis@1
+     (dot@D result~6 len@1)))
+   (var@4,C p . . . 1@4)
+   (while@,D
+    (infix@8 < p~2
+     (dot@8 shapes~6 len@1))
+    (stmts@2,1
+     (if
+      (elif@3
+       (infix@E !=
+        (dot~5
+         (at~3 shapes~6 p@1)len@1)
+        (dot@9 result~6 len@1))
+       (stmts~1,1
+        (call@4 fail~4
+         (infix@17 &
+          (infix~O &
+           (infix~H & "concat of an array with "~R
+            (prefix@2 $
+             (dot@A
+              (at~3 shapes~6 p@1)len@1)))" axes and one with "@2)
+          (prefix@2 $
+           (dot@7 result~6 len@1)))))))
+     (var@4,2 k . . . 0@4)
+     (while@,3
+      (infix@8 < k~2
+       (dot@8 result~6 len@1))
+      (stmts@2,1
+       (if
+        (elif@3
+         (infix@2 == k~2 ax@3)
+         (stmts@9
+          (asgn@A
+           (at~4 result~6 k@1)
+           (infix@C \2B
+            (at~4 result~6 k@1)
+            (at@B
+             (at~3 shapes~6 p@1)k@1)))))
+        (elif@5,1
+         (infix@D !=
+          (at~4
+           (at~3 shapes~6 p@1)k@1)
+          (at@9 result~6 k@1))
+         (stmts~3,1
+          (call@4 fail~4
+           (infix@M,1 &
+            (infix@z,~1 &
+             (infix~A &
+              (infix~N &
+               (infix~K &
+                (infix~8 & "concat along axis "~L
+                 (prefix@2 $ axis@1))" of the shapes "@2)
+               (call@B shapeText~9
+                (at@7 shapes~6 0@1)))" and "@2)
+             (call~1B,1 shapeText~9
+              (at@7 shapes~6 p@1)))"\3A only that axis may differ"@2)))))
+       (asgn@2,4 k~2
+        (infix@4 \2B k~2 1@2))))
+     (asgn@2,9 p~2
+      (infix@4 \2B p~2 1@2))))))
+ (proc@,4V takeShape@5 x . .
+  (params@F
+   (param@1 shape . .
+    (at@J seq~3 int@1).)
+   (param@8 indices . .
+    (at@C seq~3 int@1).)
+   (param@R axis . . int@6 .))
+  (at@g seq~3 int@1)
+  (pragmas@11 canFail@2).
+  (stmts@2,1
+   (comment)
+   (let@4,8 ax . . .
+    (call@E axisIndex~9 axis@1
+     (dot@C shape~5 len@1)))
+   (asgn@7,9 result~7
+    (prefix@2 \40
+     (bracket@1)))
+   (var@4,A k . . . 0@4)
+   (while@,B
+    (infix@8 < k~2
+     (dot@7 shape~5 len@1))
+    (stmts@2,1
+     (if
+      (elif@3
+       (infix@2 == k~2 ax@3)
+       (stmts~1,1
+        (for@4 indices@5
+         (unpackflat
+          (let n . . ..))
+         (stmts@E
+          (cmd@6
+           (dot result~6 add@1)n@5)))))
+      (else@,2
+       (stmts@6
+        (cmd@6
+         (dot result~6 add@1)
+         (at@A shape~5 k@1)))))
+     (asgn@2,3 k~2
+      (infix@4 \2B k~2 1@2))))))
+ (proc@,4n diagonalShape@5 x . .
+  (params@J
+   (param@1 shape . .
+    (at@A seq~3 int@1).)
+   (param@I offset . . int@8 .)
+   (param@V row . .
+    (mut@D int@4).)
+   (param@a column . .
+    (mut@8 int@4).))
+  (at@v seq~3 int@1)
+  (pragmas@1K canFail@2).
+  (stmts@2,1
+   (comment)
+   (let@4,B n . . .
+    (dot@9 shape~5 len@1))
+   (if@,C
+    (elif@3
+     (infix@2 < n~2 2@2)
+     (stmts@7
+      (call@4 fail~4
+       (infix@Z &
+        (infix~5 & "diagonal of an array with "~T
+         (prefix@2 $ n@1))" axes\3A it takes at least two"@2)))))
+   (asgn@4,D row~4
+    (call@5 max~3
+     (prefix@1 \2D offset@1)0@A))
+   (asgn@7,E column~7
+    (call@5 max~3 offset@1 0@9))
+   (asgn@7,F result~7
+    (prefix@2 \40
+     (bracket@1)))
+   (var@4,G k . . . 0@4)
+   (while@,H
+    (infix@8 < k~2
+     (infix@4 \2D n~2 2@2))
+    (stmts@2,1
+     (cmd@6
+      (dot result~6 add@1)
+      (at@A shape~5 k@1))
+     (asgn@2,1 k~2
+      (infix@4 \2B k~2 1@2))))
+   (cmd@6,K
+    (dot result~6 add@1)
+    (call@8 max~3
+     (call@4 min~3
+      (infix@E \2D
+       (at~8 shape~5
+        (infix@3 \2D n~2 2@2))row@2)
+      (infix@Y \2D
+       (at~8 shape~5
+        (infix@3 \2D n~2 1@2))column@2))0@n))))
+ (proc@,5A matmulShape@5 x . .
+  (params@H
+   (param@1 a . .
+    (at@9 seq~3 int@1).)
+   (param@4 b . .
+    (at@6 seq~3 int@1).))
+  (at@L seq~3 int@1)
+  (pragmas@i canFail@2).
+  (stmts@2,1
+   (comment)
+   (if@,A
+    (elif@3
+     (infix@B or
+      (infix~5 ==
+       (dot~5 a~1 len@1)0@3)
+      (infix@9 ==
+       (dot~5 b~1 len@1)0@3))
+     (stmts@Q
+      (call@4 fail~4 "matmul of an array with no axis\3A use multiply"@1))))
+   (let@4,B ka . . .
+    (at@6 a~1
+     (infix@7 \2D
+      (dot~5 a~1 len@1)1@2)))
+   (let@4,C kb . . .
+    (expr
+     (stmts@5)
+     (if@1
+      (elif@3
+       (infix@6 ==
+        (dot~5 b~1 len@1)1@3)
+       (at@D b~1 0@1))
+      (else@K
+       (at@7 b~1
+        (infix@7 \2D
+         (dot~5 b~1 len@1)2@2))))))
+   (if@,D
+    (elif@3
+     (infix@3 != ka~3 kb@3)
+     (stmts~1,1
+      (call@4 fail~4
+       (infix@V,1 &
+        (infix~6 &
+         (infix@r,~1 &
+          (infix~6 &
+           (infix~7 &
+            (infix~F &
+             (infix~A &
+              (infix~F & "matmul of the shapes "~O
+               (call@B shapeText~9 a@1))" and "@2)
+             (call@B shapeText~9 b@1))"\3A "@2)
+           (prefix@2 $ ka@1))" columns do not meet "~1F,1)
+         (prefix@2 $ kb@1))" rows"@2)))))
+   (var@4,G batchA . .
+    (at@B seq~3 int@1)
+    (prefix@J \40
+     (bracket@1)))
+   (var@4,H batchB . .
+    (at@B seq~3 int@1)
+    (prefix@J \40
+     (bracket@1)))
+   (var@4,I k . . . 0@4)
+   (while@,J
+    (infix@8 < k~2
+     (infix@8 \2D
+      (dot~5 a~1 len@1)2@2))
+    (stmts@2,1
+     (cmd@6
+      (dot batchA~6 add@1)
+      (at@6 a~1 k@1))
+     (asgn@2,1 k~2
+      (infix@4 \2B k~2 1@2))))
+   (asgn@2,M k~2 0@2)
+   (while@,N
+    (infix@8 < k~2
+     (infix@8 \2D
+      (dot~5 b~1 len@1)2@2))
+    (stmts@2,1
+     (cmd@6
+      (dot batchB~6 add@1)
+      (at@6 b~1 k@1))
+     (asgn@2,1 k~2
+      (infix@4 \2B k~2 1@2))))
+   (asgn@7,Q result~7
+    (call@H broadcastShapes~F batchA@1 batchB@9))
+   (if@,R
+    (elif@3
+     (infix@6 >=
+      (dot~5 a~1 len@1)2@3)
+     (stmts@C
+      (cmd@6
+       (dot result~6 add@1)
+       (at@6 a~1
+        (infix@7 \2D
+         (dot~5 a~1 len@1)2@2))))))
+   (if@,S
+    (elif@3
+     (infix@6 >=
+      (dot~5 b~1 len@1)2@3)
+     (stmts@C
+      (cmd@6
+       (dot result~6 add@1)
+       (at@6 b~1
+        (infix@7 \2D
+         (dot~5 b~1 len@1)1@2)))))))))

@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I8484406051397314422" strlit.0.I8484406051397314422.cumbkwfsa1))
+ (live
+  (mod "cumbkwfsa1" cumulativeSumCases.0.cumbkwfsa1 strlit.0.I8484406051397314422.cumbkwfsa1)))

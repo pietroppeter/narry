@@ -1,8 +1,8 @@
 ## The GPU backend (`src/narry/backends/gpu.nim`), beside the suite: when it waits, what it asks the processor for, and what
 ## becomes of its memory. Run it with `sh tools/gpu.sh r tests/gpu/test_gpu.nim`.
 import narry, narry/compat/failing
-from narry/backends/gpu import gpuCounts, gpuName, gpuTogether, gpuWait, gpuPatience, gpuPlainProducts
-import std/[assertions, monotimes]
+from narry/backends/gpu import gpuCounts, gpuStrict, gpuName, gpuTogether, gpuWait, gpuPatience, gpuPlainProducts
+import std/[assertions, monotimes, strutils]
 import narry/defaults
 import ../../tools/referee
 import ../../reference/formulas as values
@@ -58,6 +58,21 @@ proc writesKeepTheirOrder() {.canFail.} =
   # a write from a view of the same room reads all of it before it writes
   x[1 .. 5] = x[0 .. 4]
   assert $x == "[-1.0, -1.0, -1.0, -1.0, 3.0, 4.0]"
+
+proc saysWhatIsSlow() {.canFail.} =
+  ## What has no kernel is answered all the same, and a program that asks is told which it was (decision 0121).
+  let x = linspace(1.0, 0.0, 5, backend = bkGpu)
+  let before = gpuCounts().byProcessor
+  assert $sort(x) == "[0.0, 0.25, 0.5, 0.75, 1.0]" and gpuCounts().byProcessor == before + 1
+  gpuStrict(true)
+  var told = ""
+  try: discard sort(x)
+  except ArrayError as e: told = e.msg
+  assert "sort of float32" in told
+  assert fails(argmax(x)) and fails(cumulativeSum(x))
+  assert toFloat(sum(x * 2.0)) == 5.0                     # what has a kernel goes on, and reading is allowed
+  gpuStrict(false)
+  assert toFloat(argmax(x)) == 0.0
 
 proc oneKernel() {.canFail.} =
   ## A formula is one kernel, compiled once whatever its numbers and its shape are.
@@ -327,6 +342,7 @@ proc all() {.canFail.} =
   memoryIsUsedAgain()
   viewsAskNothing()
   writesKeepTheirOrder()
+  when failuresCanBeCaught: saysWhatIsSlow()
   oneKernel()
   nothingAgainAndAgain()
   oldNumbersStay()

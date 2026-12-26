@@ -1,0 +1,63 @@
+(.nif27)
+(.indexat 2153             )
+(stmts@,1,/root/.local/nimony/lib/std/intsets.nim
+ (const@u,47,/root/.local/nimony/lib/std/system/seqimpl.nim :strlit.0.I11405300594595797009. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 93)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "/root/.local/nimony/lib/std/system/seqimpl.nim\28255, 42\29\3A i < uint64\28s.len\29 \5BAssertionDefect\5D\0A")))
+ (type@8,F :Trunk.0.~6 .~6
+  (object@2 .
+   (fld~6,1 :a.0 . `t.0.IAarrayAuS64ZS8.fol00sf7x1@8)))
+ (type@A,I :IntSet.0.~8 .~8
+  (object@2 .
+   (fld~8,1 :t.0 . Table.0.Idy6eqv1.@8)))
+ (type@C,J :Table.0.Idy6eqv1. .
+  (object@H,C,/root/.local/nimony/lib/std/tables.nim .
+   (fld~D,1 :data.0 . seq.0.Iejmrn2.@9)
+   (fld~D,2 :hashes.0 . seq.0.Ikxuplm1.@B)))
+ (type@D,D,/root/.local/nimony/lib/std/tables.nim :seq.0.Iejmrn2. .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 `t.0.IAtupleAuS64ZSX54runkX2e0X2eintjzfpa.@E,D,/root/.local/nimony/lib/std/tables.nim))))
+ (type@b,P,/root/.local/nimony/lib/std/system/openarrays.nim :openArray.0.I6zi0dv.con0ljxz8 .
+  (object~A,~J .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (u@O,H,/root/.local/nimony/lib/std/intsets.nim 64)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@G,1o,/root/.local/nimony/lib/std/system/seqimpl.nim :seq.0.Ikxuplm1. .
+  (object~4,~1i .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 HashEntry.0.tabcr240b1@G,E,/root/.local/nimony/lib/std/tables.nim))))
+ (type@C,G :`t.0.IAarrayAuS64ZS8.fol00sf7x1 .
+  (array
+   (u@C 64)8@C))
+ (type@E,D,/root/.local/nimony/lib/std/tables.nim :`t.0.IAtupleAuS64ZSX54runkX2e0X2eintjzfpa. .
+  (object .
+   (fld@D,K,/root/.local/nimony/lib/std/intsets.nim :fld.0 .
+    (u 64))
+   (fld@J,K,/root/.local/nimony/lib/std/intsets.nim :fld.1 . Trunk.0.)))
+ (type@I,44,/root/.local/nimony/lib/std/tables.nim :`t.0.IAtupleAlentAuS64ZZAR6SX54runkX2e0X2eintjzfpa. .
+  (object .
+   (fld :fld.0 .
+    (ptr
+     (u@D,K,/root/.local/nimony/lib/std/intsets.nim 64)))
+   (fld@6 :fld.1 .
+    (ptr Trunk.0.@J,K,/root/.local/nimony/lib/std/intsets.nim)))))(.index@,1,/root/.local/nimony/lib/std/intsets.nim
+ (h strlit.0.I11405300594595797009. 87)
+ (h Trunk.0. 337)
+ (h IntSet.0. 97)
+ (h Table.0.Idy6eqv1. 84)
+ (h seq.0.Iejmrn2. 172)
+ (h openArray.0.I6zi0dv.con0ljxz8 290)
+ (h seq.0.Ikxuplm1. 237)
+ (h `t.0.IAarrayAuS64ZS8.fol00sf7x1 235)
+ (h `t.0.IAtupleAuS64ZSX54runkX2e0X2eintjzfpa. 72)
+ (h `t.0.IAtupleAlentAuS64ZZAR6SX54runkX2e0X2eintjzfpa. 254))

@@ -1,0 +1,2565 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/waves.nim
+ (comment)
+ (import@,D
+  (infix@A / std~3 math@1))
+ (import@,E
+  (infix@D / compat~6
+   (bracket@1 rows@1 failing@7 handing@G contraction@P)))
+ (include@,F
+  (infix@E / compat~6 canfail@1))
+ (type@7,I Way~5 x . .
+  (enum@2 .
+   (efld~5,2 wForward . . . .)
+   (efld~5,3 wBack . . . .)
+   (efld~5,4 wReal . . . .)
+   (efld~5,5 wRealWhole . . . .)
+   (efld~5,6 wToReal . . . .)))
+ (type@9,Q Passes~7 . . .
+  (object@2 .
+   (fld~7,3 n . . int@3 .)
+   (fld~7,4 factors . .
+    (at@C seq~3 int@1).)
+   (fld~7,5 re . .
+    (at@B seq~3 float@1).)
+   (fld~3,5 im . .
+    (at@7 seq~3 float@1).)))
+ (type@9,X Around~7 . . .
+  (object@2 .
+   (fld~7,2 n . . int@3 .)
+   (fld~7,3 passes . . Passes@8 .)
+   (fld~7,4 re . .
+    (at@L seq~3 float@1).)
+   (fld~3,4 im . .
+    (at@H seq~3 float@1).)
+   (fld@1,4 wre . .
+    (at@D seq~3 float@1).)
+   (fld@6,4 wim . .
+    (at@8 seq~3 float@1).)))
+ (type@8,d Plan~6 x . .
+  (object@2 .
+   (fld~6,2 n . . int@3 .)
+   (fld~6,3 inPasses . . bool@A .)
+   (fld~6,4 passes . . Passes@8 .)
+   (fld~6,5 around . . Around@8 .)))
+ (const@6,k longPrime . . . 50@C)
+ (when@,n
+  (elif@5
+   (infix@K and
+    (prefix~K not
+     (call@B defined~7 nimony@1))
+    (par@4
+     (infix@I or
+      (call~A defined~7 release@1)
+      (call@A defined~7 danger@1))))
+   (stmts~3,1
+    (pragmas push@2
+     (kv@D checks~6 off@2)))))
+ (proc@,q floats@5 . . .
+  (params@B
+   (param@1 n . . int@3 .))
+  (at@D seq~3 float@1). .
+  (stmts@Y
+   (call@4 hand~4 result@1
+    (call@P
+     (at~7 unwritten~9 float@1)n@1))))
+ (proc@,v pointAt@5 . . .
+  (params@C
+   (param@1 k . . int@6 .)
+   (param@4 n . . int@3 .)
+   (param@C re . .
+    (mut@8 float@4).)
+   (param@G im . .
+    (mut@4 float@4).)). . .
+  (stmts@2,1
+   (comment)
+   (let@4,2 eighths . . .
+    (infix@C * 8~2 k@2))
+   (let@4,3 eighth . . .
+    (infix@H div eighths~8 n@4))
+   (let@4,4 over . . .
+    (infix@F \2D eighths~8
+     (infix@9 * eighth~7 n@2)))
+   (let@4,5 t . . .
+    (infix@w /
+     (infix~5 *
+      (call~i float~5
+       (if@1
+        (elif@3
+         (infix@D ==
+          (infix~6 mod eighth~7 2@4)0@3)
+         (stmts@J over))
+        (else@R
+         (stmts@6
+          (infix@2 \2D n~2 over@2)))))PI@2)
+     (call@7 float~5
+      (infix@3 * 4~2 n@2))))
+   (let@4,6 c . . .
+    (call@7 cos~3 t@1))
+   (let@4,7 s . . .
+    (call@7 sin~3 t@1))
+   (case@,8 eighth@5
+    (of@,1
+     (ranges 0@3)
+     (stmts@2,1
+      (asgn@3 re~3 c@2)
+      (asgn@3,1 im~3
+       (infix@6 \2D 0.0~4 s@2))))
+    (of@,4
+     (ranges 1@3)
+     (stmts@2,1
+      (asgn@3 re~3 s@2)
+      (asgn@3,1 im~3
+       (prefix@2 \2D c@1))))
+    (of@,7
+     (ranges 2@3)
+     (stmts@2,1
+      (asgn@3 re~3
+       (prefix@2 \2D s@1))
+      (asgn@3,1 im~3
+       (prefix@2 \2D c@1))))
+    (of@,A
+     (ranges 3@3)
+     (stmts@2,1
+      (asgn@3 re~3
+       (prefix@2 \2D c@1))
+      (asgn@3,1 im~3
+       (prefix@2 \2D s@1))))
+    (of@,D
+     (ranges 4@3)
+     (stmts@2,1
+      (asgn@3 re~3
+       (prefix@2 \2D c@1))
+      (asgn@3,1 im~3 s@2)))
+    (of@,G
+     (ranges 5@3)
+     (stmts@2,1
+      (asgn@3 re~3
+       (prefix@2 \2D s@1))
+      (asgn@3,1 im~3 c@2)))
+    (of@,J
+     (ranges 6@3)
+     (stmts@2,1
+      (asgn@3 re~3 s@2)
+      (asgn@3,1 im~3 c@2)))
+    (else@,M
+     (stmts@2,1
+      (asgn@3 re~3 c@2)
+      (asgn@3,1 im~3 s@2))))))
+ (proc@,1U circle@5 . . .
+  (params@B
+   (param@1 n . . int@3 .)
+   (param@9 re . .
+    (mut@8
+     (at@7 seq~3 float@1)).)
+   (param@D im . .
+    (mut@4
+     (at@7 seq~3 float@1)).)). . .
+  (stmts@2,1
+   (comment)
+   (call@4,1 hand~4 re@1
+    (call@B floats~6 n@1))
+   (call@4,2 hand~4 im@1
+    (call@B floats~6 n@1))
+   (let@4,3 x . . .
+    (call@E rowToWrite~A re@1))
+   (let@4,4 y . . .
+    (call@E rowToWrite~A im@1))
+   (var@4,5 a . . . 0.0@4)
+   (var@4,6 b . . . 0.0@4)
+   (let@4,7 eighth . . .
+    (infix@B div n~2 8@4))
+   (let@4,8 quarter . . .
+    (infix@C div n~2 4@4))
+   (let@4,9 half . . .
+    (infix@9 div n~2 2@4))
+   (let@4,A computed . . .
+    (if@B
+     (elif@3
+      (infix@8 ==
+       (infix~6 mod n~2 8@4)0@3)
+      (stmts@E eighth))
+     (else@O
+      (stmts@6 half))))
+   (var@4,B k . . . 0@4)
+   (while@,C
+    (infix@K and
+     (infix~C <= k~2 computed@3)
+     (infix@6 < k~2 n@2))
+    (stmts@2,1
+     (call@7 pointAt~7 k@1 n@4 a@7 b@A)
+     (asgn@5,1
+      (at~4 x~1 k@1)a@2)
+     (asgn@5,2
+      (at~4 y~1 k@1)b@2)
+     (asgn@2,3 k~2
+      (infix@4 \2B k~2 1@2))))
+   (if@,H
+    (elif@3
+     (infix@8 ==
+      (infix~6 mod n~2 8@4)0@3)
+     (stmts~1,1
+      (while
+       (infix@8 <= k~2 quarter@3)
+       (stmts@2,1
+        (asgn@5
+         (at~4 x~1 k@1)
+         (prefix@2 \2D
+          (at@2 y~1
+           (infix@9 \2D quarter~8 k@2))))
+        (asgn@5,1
+         (at~4 y~1 k@1)
+         (prefix@2 \2D
+          (at@2 x~1
+           (infix@9 \2D quarter~8 k@2))))
+        (asgn@2,2 k~2
+         (infix@4 \2B k~2 1@2))))
+      (while@,4
+       (infix@8 <= k~2 half@3)
+       (stmts@2,1
+        (asgn@5
+         (at~4 x~1 k@1)
+         (prefix@2 \2D
+          (at@2 x~1
+           (infix@6 \2D half~5 k@2))))
+        (asgn@5,1
+         (at~4 y~1 k@1)
+         (at@3 y~1
+          (infix@6 \2D half~5 k@2)))
+        (asgn@2,2 k~2
+         (infix@4 \2B k~2 1@2)))))))
+   (while@,Q
+    (infix@8 < k~2 n@2)
+    (stmts@2,1
+     (asgn@5
+      (at~4 x~1 k@1)
+      (at@3 x~1
+       (infix@3 \2D n~2 k@2)))
+     (asgn@5,1
+      (at~4 y~1 k@1)
+      (prefix@2 \2D
+       (at@2 y~1
+        (infix@3 \2D n~2 k@2))))
+     (asgn@2,2 k~2
+      (infix@4 \2B k~2 1@2))))))
+ (when@,27
+  (elif@5
+   (infix@C or
+    (call~5 defined~7 js@1)
+    (call@A defined~7 nimony@1))
+   (stmts~3,1
+    (pragmas
+     (kv@8 pragma~6 alone@2))))
+  (else@,2
+   (stmts@2,1
+    (pragmas
+     (kv@8 pragma~6 alone@2)noalias@H)
+    (when@,1
+     (elif@5
+      (infix@D and
+       (call~6 defined~7 gcc@1)
+       (prefix@4 not
+        (call@B defined~7 clang@1)))
+      (stmts~3,2
+       (pragmas
+        (kv@C localPassC~A "--param vect-max-version-for-alias-checks=64"@2))))))))
+ (proc@,2F two@5 . . .
+  (params@8
+   (param@4 xr~3 .
+    (pragmas alone@2)
+    (at@u Row~3 float@1).)
+   (param@I xi~3 .
+    (pragmas alone@2)
+    (at@g Row~3 float@1).)
+   (param@W yr~3 .
+    (pragmas alone@2)
+    (at@S Row~3 float@1).)
+   (param@k yi~3 .
+    (pragmas alone@2)
+    (at@E Row~3 float@1).)
+   (param@17 a . . int@F .)
+   (param@1A step . . int@C .)
+   (param@1G b . . int@6 .)
+   (param@1J s . . int@3 .)
+   (param@1R wr . . float@8 .)
+   (param@1V wi . . float@4 .)). . .
+  (stmts@2,1
+   (let@4 a1 . . .
+    (infix@7 \2B a~2 step@2))
+   (let@4,1 b1 . . .
+    (infix@7 \2B b~2 s@2))
+   (var@4,2 q . . . 0@4)
+   (while@,3
+    (infix@8 < q~2 s@2)
+    (stmts@2,1
+     (let@4 r . . .
+      (infix@E \2D
+       (at~8 xr~2
+        (infix@3 \2B a~2 q@2))
+       (at@4 xr~2
+        (infix@4 \2B a1~3 q@2))))
+     (let@4,1 i . . .
+      (infix@E \2D
+       (at~8 xi~2
+        (infix@3 \2B a~2 q@2))
+       (at@4 xi~2
+        (infix@4 \2B a1~3 q@2))))
+     (asgn@A,2
+      (at~8 yr~2
+       (infix@3 \2B b~2 q@2))
+      (infix@C \2B
+       (at~8 xr~2
+        (infix@3 \2B a~2 q@2))
+       (at@4 xr~2
+        (infix@4 \2B a1~3 q@2))))
+     (asgn@A,3
+      (at~8 yi~2
+       (infix@3 \2B b~2 q@2))
+      (infix@C \2B
+       (at~8 xi~2
+        (infix@3 \2B a~2 q@2))
+       (at@4 xi~2
+        (infix@4 \2B a1~3 q@2))))
+     (asgn@B,4
+      (at~9 yr~2
+       (infix@4 \2B b1~3 q@2))
+      (infix@9 \2D
+       (infix~5 * r~2 wr@2)
+       (infix@4 * i~2 wi@2)))
+     (asgn@B,5
+      (at~9 yi~2
+       (infix@4 \2B b1~3 q@2))
+      (infix@9 \2B
+       (infix~5 * r~2 wi@2)
+       (infix@4 * i~2 wr@2)))
+     (asgn@2,6 q~2
+      (infix@4 \2B q~2 1@2))))))
+ (proc@,2S three@5 . . .
+  (params@A
+   (param@4 xr~3 .
+    (pragmas alone@2)
+    (at@u Row~3 float@1).)
+   (param@I xi~3 .
+    (pragmas alone@2)
+    (at@g Row~3 float@1).)
+   (param@W yr~3 .
+    (pragmas alone@2)
+    (at@S Row~3 float@1).)
+   (param@k yi~3 .
+    (pragmas alone@2)
+    (at@E Row~3 float@1).)
+   (param@17 a . . int@F .)
+   (param@1A step . . int@C .)
+   (param@1G b . . int@6 .)
+   (param@1J s . . int@3 .)
+   (param@1R w1r . . float@K .)
+   (param@1W w1i . . float@F .)
+   (param@1b w2r . . float@A .)
+   (param@1g w2i . . float@5 .)). . .
+  (stmts@2,1
+   (const@6 h . . . 0.8660254037844386@4)
+   (let@4,1 a1 . . .
+    (infix@7 \2B a~2 step@2))
+   (let@4,2 a2 . . .
+    (infix@8 \2B a1~3 step@2))
+   (let@4,3 b1 . . .
+    (infix@7 \2B b~2 s@2))
+   (let@4,4 b2 . . .
+    (infix@8 \2B b1~3 s@2))
+   (var@4,5 q . . . 0@4)
+   (while@,6
+    (infix@8 < q~2 s@2)
+    (stmts@2,1
+     (let@4 tr . . .
+      (infix@G \2B
+       (at~9 xr~2
+        (infix@4 \2B a1~3 q@2))
+       (at@4 xr~2
+        (infix@4 \2B a2~3 q@2))))
+     (let@4,1 ti . . .
+      (infix@G \2B
+       (at~9 xi~2
+        (infix@4 \2B a1~3 q@2))
+       (at@4 xi~2
+        (infix@4 \2B a2~3 q@2))))
+     (let@4,2 dr . . .
+      (infix@7 * h~2
+       (par@2
+        (infix@C \2D
+         (at~9 xr~2
+          (infix@4 \2B a1~3 q@2))
+         (at@4 xr~2
+          (infix@4 \2B a2~3 q@2))))))
+     (let@4,3 di . . .
+      (infix@7 * h~2
+       (par@2
+        (infix@C \2D
+         (at~9 xi~2
+          (infix@4 \2B a1~3 q@2))
+         (at@4 xi~2
+          (infix@4 \2B a2~3 q@2))))))
+     (let@4,4 mr . . .
+      (infix@F \2D
+       (at~8 xr~2
+        (infix@3 \2B a~2 q@2))
+       (infix@6 * 0.5~4 tr@2)))
+     (let@4,5 mi . . .
+      (infix@F \2D
+       (at~8 xi~2
+        (infix@3 \2B a~2 q@2))
+       (infix@6 * 0.5~4 ti@2)))
+     (asgn@A,6
+      (at~8 yr~2
+       (infix@3 \2B b~2 q@2))
+      (infix@C \2B
+       (at~8 xr~2
+        (infix@3 \2B a~2 q@2))tr@2))
+     (asgn@A,7
+      (at~8 yi~2
+       (infix@3 \2B b~2 q@2))
+      (infix@C \2B
+       (at~8 xi~2
+        (infix@3 \2B a~2 q@2))ti@2))
+     (let@4,8 r1 . . .
+      (infix@8 \2B mr~3 di@2))
+     (let@4,9 i1 . . .
+      (infix@8 \2D mi~3 dr@2))
+     (let@4,A r2 . . .
+      (infix@8 \2D mr~3 di@2))
+     (let@4,B i2 . . .
+      (infix@8 \2B mi~3 dr@2))
+     (asgn@B,C
+      (at~9 yr~2
+       (infix@4 \2B b1~3 q@2))
+      (infix@B \2D
+       (infix~6 * r1~3 w1r@2)
+       (infix@5 * i1~3 w1i@2)))
+     (asgn@B,D
+      (at~9 yi~2
+       (infix@4 \2B b1~3 q@2))
+      (infix@B \2B
+       (infix~6 * r1~3 w1i@2)
+       (infix@5 * i1~3 w1r@2)))
+     (asgn@B,E
+      (at~9 yr~2
+       (infix@4 \2B b2~3 q@2))
+      (infix@B \2D
+       (infix~6 * r2~3 w2r@2)
+       (infix@5 * i2~3 w2i@2)))
+     (asgn@B,F
+      (at~9 yi~2
+       (infix@4 \2B b2~3 q@2))
+      (infix@B \2B
+       (infix~6 * r2~3 w2i@2)
+       (infix@5 * i2~3 w2r@2)))
+     (asgn@2,G q~2
+      (infix@4 \2B q~2 1@2))))))
+ (proc@,2s four@5 . . .
+  (params@9
+   (param@4 xr~3 .
+    (pragmas alone@2)
+    (at@u Row~3 float@1).)
+   (param@I xi~3 .
+    (pragmas alone@2)
+    (at@g Row~3 float@1).)
+   (param@W yr~3 .
+    (pragmas alone@2)
+    (at@S Row~3 float@1).)
+   (param@k yi~3 .
+    (pragmas alone@2)
+    (at@E Row~3 float@1).)
+   (param@17 a . . int@F .)
+   (param@1A step . . int@C .)
+   (param@1G b . . int@6 .)
+   (param@1J s . . int@3 .)
+   (param@1,1 w1r . . float@U .)
+   (param@6,1 w1i . . float@P .)
+   (param@B,1 w2r . . float@K .)
+   (param@G,1 w2i . . float@F .)
+   (param@L,1 w3r . . float@A .)
+   (param@Q,1 w3i . . float@5 .)). . .
+  (stmts@2,2
+   (let@4 a1 . . .
+    (infix@7 \2B a~2 step@2))
+   (let@4,1 a2 . . .
+    (infix@8 \2B a1~3 step@2))
+   (let@4,2 a3 . . .
+    (infix@8 \2B a2~3 step@2))
+   (let@4,3 b1 . . .
+    (infix@7 \2B b~2 s@2))
+   (let@4,4 b2 . . .
+    (infix@8 \2B b1~3 s@2))
+   (let@4,5 b3 . . .
+    (infix@8 \2B b2~3 s@2))
+   (var@4,6 q . . . 0@4)
+   (while@,7
+    (infix@8 < q~2 s@2)
+    (stmts@2,1
+     (let@4 pr . . .
+      (infix@F \2B
+       (at~8 xr~2
+        (infix@3 \2B a~2 q@2))
+       (at@4 xr~2
+        (infix@4 \2B a2~3 q@2))))
+     (let@4,1 pi . . .
+      (infix@F \2B
+       (at~8 xi~2
+        (infix@3 \2B a~2 q@2))
+       (at@4 xi~2
+        (infix@4 \2B a2~3 q@2))))
+     (let@4,2 mr . . .
+      (infix@F \2D
+       (at~8 xr~2
+        (infix@3 \2B a~2 q@2))
+       (at@4 xr~2
+        (infix@4 \2B a2~3 q@2))))
+     (let@4,3 mi . . .
+      (infix@F \2D
+       (at~8 xi~2
+        (infix@3 \2B a~2 q@2))
+       (at@4 xi~2
+        (infix@4 \2B a2~3 q@2))))
+     (let@4,4 tr . . .
+      (infix@G \2B
+       (at~9 xr~2
+        (infix@4 \2B a1~3 q@2))
+       (at@4 xr~2
+        (infix@4 \2B a3~3 q@2))))
+     (let@4,5 ti . . .
+      (infix@G \2B
+       (at~9 xi~2
+        (infix@4 \2B a1~3 q@2))
+       (at@4 xi~2
+        (infix@4 \2B a3~3 q@2))))
+     (let@4,6 dr . . .
+      (infix@G \2D
+       (at~9 xr~2
+        (infix@4 \2B a1~3 q@2))
+       (at@4 xr~2
+        (infix@4 \2B a3~3 q@2))))
+     (let@4,7 di . . .
+      (infix@G \2D
+       (at~9 xi~2
+        (infix@4 \2B a1~3 q@2))
+       (at@4 xi~2
+        (infix@4 \2B a3~3 q@2))))
+     (asgn@A,8
+      (at~8 yr~2
+       (infix@3 \2B b~2 q@2))
+      (infix@5 \2B pr~3 tr@2))
+     (asgn@A,9
+      (at~8 yi~2
+       (infix@3 \2B b~2 q@2))
+      (infix@5 \2B pi~3 ti@2))
+     (let@4,A r1 . . .
+      (infix@8 \2B mr~3 di@2))
+     (let@4,B i1 . . .
+      (infix@8 \2D mi~3 dr@2))
+     (let@4,C r2 . . .
+      (infix@8 \2D pr~3 tr@2))
+     (let@4,D i2 . . .
+      (infix@8 \2D pi~3 ti@2))
+     (let@4,E r3 . . .
+      (infix@8 \2D mr~3 di@2))
+     (let@4,F i3 . . .
+      (infix@8 \2B mi~3 dr@2))
+     (asgn@B,G
+      (at~9 yr~2
+       (infix@4 \2B b1~3 q@2))
+      (infix@B \2D
+       (infix~6 * r1~3 w1r@2)
+       (infix@5 * i1~3 w1i@2)))
+     (asgn@B,H
+      (at~9 yi~2
+       (infix@4 \2B b1~3 q@2))
+      (infix@B \2B
+       (infix~6 * r1~3 w1i@2)
+       (infix@5 * i1~3 w1r@2)))
+     (asgn@B,I
+      (at~9 yr~2
+       (infix@4 \2B b2~3 q@2))
+      (infix@B \2D
+       (infix~6 * r2~3 w2r@2)
+       (infix@5 * i2~3 w2i@2)))
+     (asgn@B,J
+      (at~9 yi~2
+       (infix@4 \2B b2~3 q@2))
+      (infix@B \2B
+       (infix~6 * r2~3 w2i@2)
+       (infix@5 * i2~3 w2r@2)))
+     (asgn@B,K
+      (at~9 yr~2
+       (infix@4 \2B b3~3 q@2))
+      (infix@B \2D
+       (infix~6 * r3~3 w3r@2)
+       (infix@5 * i3~3 w3i@2)))
+     (asgn@B,L
+      (at~9 yi~2
+       (infix@4 \2B b3~3 q@2))
+      (infix@B \2B
+       (infix~6 * r3~3 w3i@2)
+       (infix@5 * i3~3 w3r@2)))
+     (asgn@2,M q~2
+      (infix@4 \2B q~2 1@2))))))
+ (proc@,3Q five@5 . . .
+  (params@9
+   (param@4 xr~3 .
+    (pragmas alone@2)
+    (at@u Row~3 float@1).)
+   (param@I xi~3 .
+    (pragmas alone@2)
+    (at@g Row~3 float@1).)
+   (param@W yr~3 .
+    (pragmas alone@2)
+    (at@S Row~3 float@1).)
+   (param@k yi~3 .
+    (pragmas alone@2)
+    (at@E Row~3 float@1).)
+   (param@17 a . . int@F .)
+   (param@1A step . . int@C .)
+   (param@1G b . . int@6 .)
+   (param@1J s . . int@3 .)
+   (param@1,1 w1r . . float@e .)
+   (param@6,1 w1i . . float@Z .)
+   (param@B,1 w2r . . float@U .)
+   (param@G,1 w2i . . float@P .)
+   (param@L,1 w3r . . float@K .)
+   (param@Q,1 w3i . . float@F .)
+   (param@V,1 w4r . . float@A .)
+   (param@a,1 w4i . . float@5 .)). . .
+  (stmts@2,2
+   (const@6 c1 . . . 0.30901699437494745@5)
+   (const@6,1 c2 . . . -0.8090169943749475@5)
+   (const@6,2 s1 . . . 0.9510565162951535@5)
+   (const@6,3 s2 . . . 0.5877852522924731@5)
+   (let@4,4 a1 . . .
+    (infix@7 \2B a~2 step@2))
+   (let@4,5 a2 . . .
+    (infix@8 \2B a1~3 step@2))
+   (let@4,6 a3 . . .
+    (infix@8 \2B a2~3 step@2))
+   (let@4,7 a4 . . .
+    (infix@8 \2B a3~3 step@2))
+   (let@4,8 b1 . . .
+    (infix@7 \2B b~2 s@2))
+   (let@4,9 b2 . . .
+    (infix@8 \2B b1~3 s@2))
+   (let@4,A b3 . . .
+    (infix@8 \2B b2~3 s@2))
+   (let@4,B b4 . . .
+    (infix@8 \2B b3~3 s@2))
+   (var@4,C q . . . 0@4)
+   (while@,D
+    (infix@8 < q~2 s@2)
+    (stmts@2,1
+     (let@4 tr . . .
+      (infix@G \2B
+       (at~9 xr~2
+        (infix@4 \2B a1~3 q@2))
+       (at@4 xr~2
+        (infix@4 \2B a4~3 q@2))))
+     (let@4,1 ti . . .
+      (infix@G \2B
+       (at~9 xi~2
+        (infix@4 \2B a1~3 q@2))
+       (at@4 xi~2
+        (infix@4 \2B a4~3 q@2))))
+     (let@4,2 dr . . .
+      (infix@G \2D
+       (at~9 xr~2
+        (infix@4 \2B a1~3 q@2))
+       (at@4 xr~2
+        (infix@4 \2B a4~3 q@2))))
+     (let@4,3 di . . .
+      (infix@G \2D
+       (at~9 xi~2
+        (infix@4 \2B a1~3 q@2))
+       (at@4 xi~2
+        (infix@4 \2B a4~3 q@2))))
+     (let@4,4 ur . . .
+      (infix@G \2B
+       (at~9 xr~2
+        (infix@4 \2B a2~3 q@2))
+       (at@4 xr~2
+        (infix@4 \2B a3~3 q@2))))
+     (let@4,5 ui . . .
+      (infix@G \2B
+       (at~9 xi~2
+        (infix@4 \2B a2~3 q@2))
+       (at@4 xi~2
+        (infix@4 \2B a3~3 q@2))))
+     (let@4,6 er . . .
+      (infix@G \2D
+       (at~9 xr~2
+        (infix@4 \2B a2~3 q@2))
+       (at@4 xr~2
+        (infix@4 \2B a3~3 q@2))))
+     (let@4,7 ei . . .
+      (infix@G \2D
+       (at~9 xi~2
+        (infix@4 \2B a2~3 q@2))
+       (at@4 xi~2
+        (infix@4 \2B a3~3 q@2))))
+     (let@4,8 mr . . .
+      (infix@P \2B
+       (infix~A \2B
+        (at~8 xr~2
+         (infix@3 \2B a~2 q@2))
+        (infix@5 * c1~3 tr@2))
+       (infix@5 * c2~3 ur@2)))
+     (let@4,9 mi . . .
+      (infix@P \2B
+       (infix~A \2B
+        (at~8 xi~2
+         (infix@3 \2B a~2 q@2))
+        (infix@5 * c1~3 ti@2))
+       (infix@5 * c2~3 ui@2)))
+     (let@4,A nr . . .
+      (infix@P \2B
+       (infix~A \2B
+        (at~8 xr~2
+         (infix@3 \2B a~2 q@2))
+        (infix@5 * c2~3 tr@2))
+       (infix@5 * c1~3 ur@2)))
+     (let@4,B ni . . .
+      (infix@P \2B
+       (infix~A \2B
+        (at~8 xi~2
+         (infix@3 \2B a~2 q@2))
+        (infix@5 * c2~3 ti@2))
+       (infix@5 * c1~3 ui@2)))
+     (let@4,C gr . . .
+      (infix@D \2B
+       (infix~5 * s1~3 dr@2)
+       (infix@5 * s2~3 er@2)))
+     (let@4,D gi . . .
+      (infix@D \2B
+       (infix~5 * s1~3 di@2)
+       (infix@5 * s2~3 ei@2)))
+     (let@4,E hr . . .
+      (infix@D \2D
+       (infix~5 * s2~3 dr@2)
+       (infix@5 * s1~3 er@2)))
+     (let@4,F hi . . .
+      (infix@D \2D
+       (infix~5 * s2~3 di@2)
+       (infix@5 * s1~3 ei@2)))
+     (asgn@A,G
+      (at~8 yr~2
+       (infix@3 \2B b~2 q@2))
+      (infix@H \2B
+       (infix~5 \2B
+        (at~8 xr~2
+         (infix@3 \2B a~2 q@2))tr@2)ur@2))
+     (asgn@A,H
+      (at~8 yi~2
+       (infix@3 \2B b~2 q@2))
+      (infix@H \2B
+       (infix~5 \2B
+        (at~8 xi~2
+         (infix@3 \2B a~2 q@2))ti@2)ui@2))
+     (let@4,I r1 . . .
+      (infix@8 \2B mr~3 gi@2))
+     (let@4,J i1 . . .
+      (infix@8 \2D mi~3 gr@2))
+     (let@4,K r2 . . .
+      (infix@8 \2B nr~3 hi@2))
+     (let@4,L i2 . . .
+      (infix@8 \2D ni~3 hr@2))
+     (let@4,M r3 . . .
+      (infix@8 \2D nr~3 hi@2))
+     (let@4,N i3 . . .
+      (infix@8 \2B ni~3 hr@2))
+     (let@4,O r4 . . .
+      (infix@8 \2D mr~3 gi@2))
+     (let@4,P i4 . . .
+      (infix@8 \2B mi~3 gr@2))
+     (asgn@B,Q
+      (at~9 yr~2
+       (infix@4 \2B b1~3 q@2))
+      (infix@B \2D
+       (infix~6 * r1~3 w1r@2)
+       (infix@5 * i1~3 w1i@2)))
+     (asgn@B,R
+      (at~9 yi~2
+       (infix@4 \2B b1~3 q@2))
+      (infix@B \2B
+       (infix~6 * r1~3 w1i@2)
+       (infix@5 * i1~3 w1r@2)))
+     (asgn@B,S
+      (at~9 yr~2
+       (infix@4 \2B b2~3 q@2))
+      (infix@B \2D
+       (infix~6 * r2~3 w2r@2)
+       (infix@5 * i2~3 w2i@2)))
+     (asgn@B,T
+      (at~9 yi~2
+       (infix@4 \2B b2~3 q@2))
+      (infix@B \2B
+       (infix~6 * r2~3 w2i@2)
+       (infix@5 * i2~3 w2r@2)))
+     (asgn@B,U
+      (at~9 yr~2
+       (infix@4 \2B b3~3 q@2))
+      (infix@B \2D
+       (infix~6 * r3~3 w3r@2)
+       (infix@5 * i3~3 w3i@2)))
+     (asgn@B,V
+      (at~9 yi~2
+       (infix@4 \2B b3~3 q@2))
+      (infix@B \2B
+       (infix~6 * r3~3 w3i@2)
+       (infix@5 * i3~3 w3r@2)))
+     (asgn@B,W
+      (at~9 yr~2
+       (infix@4 \2B b4~3 q@2))
+      (infix@B \2D
+       (infix~6 * r4~3 w4r@2)
+       (infix@5 * i4~3 w4i@2)))
+     (asgn@B,X
+      (at~9 yi~2
+       (infix@4 \2B b4~3 q@2))
+      (infix@B \2B
+       (infix~6 * r4~3 w4i@2)
+       (infix@5 * i4~3 w4r@2)))
+     (asgn@2,Y q~2
+      (infix@4 \2B q~2 1@2))))))
+ (proc@,4G pairInto@5 . . .
+  (params@D
+   (param@3 y~2 .
+    (pragmas alone@2)
+    (at@R Row~3 float@1).)
+   (param@G x~2 .
+    (pragmas alone@2)
+    (at@E Row~3 float@1).)
+   (param@d b . . int@E .)
+   (param@g a1 . . int@B .)
+   (param@k a2 . . int@7 .)
+   (param@o s . . int@3 .)
+   (param@w by . . float@A .)
+   (param@10 sign . . float@6 .)
+   (param@1D first . . bool@7 .)). . .
+  (stmts@2,1
+   (comment)
+   (var@4,1 q . . . 0@4)
+   (if@,2
+    (elif@3 first
+     (stmts~1,1
+      (while
+       (infix@8 < q~2 s@2)
+       (stmts@2,1
+        (asgn@9
+         (at~8 y~1
+          (infix@3 \2B b~2 q@2))
+         (infix@5 * by~3
+          (par@2
+           (infix@B \2B
+            (at~9 x~1
+             (infix@4 \2B a1~3 q@2))
+            (infix@7 * sign~5
+             (at@3 x~1
+              (infix@4 \2B a2~3 q@2)))))))
+        (asgn@2,1 q~2
+         (infix@4 \2B q~2 1@2))))))
+    (else@,4
+     (stmts@2,1
+      (while
+       (infix@8 < q~2 s@2)
+       (stmts@2,1
+        (asgn@9
+         (at~8 y~1
+          (infix@3 \2B b~2 q@2))
+         (infix@B \2B
+          (at~8 y~1
+           (infix@3 \2B b~2 q@2))
+          (infix@5 * by~3
+           (par@2
+            (infix@B \2B
+             (at~9 x~1
+              (infix@4 \2B a1~3 q@2))
+             (infix@7 * sign~5
+              (at@3 x~1
+               (infix@4 \2B a2~3 q@2))))))))
+        (asgn@2,1 q~2
+         (infix@4 \2B q~2 1@2)))))))))
+ (proc@,4S copyRow@5 . . .
+  (params@C
+   (param@3 y~2 .
+    (pragmas alone@2)
+    (at@R Row~3 float@1).)
+   (param@G x~2 .
+    (pragmas alone@2)
+    (at@E Row~3 float@1).)
+   (param@d b . . int@9 .)
+   (param@g a . . int@6 .)
+   (param@j s . . int@3 .)). . .
+  (stmts@2,1
+   (var@4 q . . . 0@4)
+   (while@,1
+    (infix@8 < q~2 s@2)
+    (stmts@2,1
+     (asgn@9
+      (at~8 y~1
+       (infix@3 \2B b~2 q@2))
+      (at@3 x~1
+       (infix@3 \2B a~2 q@2)))
+     (asgn@2,1 q~2
+      (infix@4 \2B q~2 1@2))))))
+ (proc@,4Y addRow@5 . . .
+  (params@B
+   (param@3 y~2 .
+    (pragmas alone@2)
+    (at@R Row~3 float@1).)
+   (param@G x~2 .
+    (pragmas alone@2)
+    (at@E Row~3 float@1).)
+   (param@d b . . int@9 .)
+   (param@g a . . int@6 .)
+   (param@j s . . int@3 .)). . .
+  (stmts@2,1
+   (var@4 q . . . 0@4)
+   (while@,1
+    (infix@8 < q~2 s@2)
+    (stmts@2,1
+     (asgn@9
+      (at~8 y~1
+       (infix@3 \2B b~2 q@2))
+      (infix@B \2B
+       (at~8 y~1
+        (infix@3 \2B b~2 q@2))
+       (at@3 x~1
+        (infix@3 \2B a~2 q@2))))
+     (asgn@2,1 q~2
+      (infix@4 \2B q~2 1@2))))))
+ (proc@,4e crossed@5 . . .
+  (params@C
+   (param@4 yr~3 .
+    (pragmas alone@2)
+    (at@S Row~3 float@1).)
+   (param@I yi~3 .
+    (pragmas alone@2)
+    (at@E Row~3 float@1).)
+   (param@f b . . int@9 .)
+   (param@i c . . int@6 .)
+   (param@l s . . int@3 .)
+   (param@t ur . . float@G .)
+   (param@x ui . . float@C .)
+   (param@11 vr . . float@8 .)
+   (param@15 vi . . float@4 .)). . .
+  (stmts@2,1
+   (comment)
+   (var@4,1 q . . . 0@4)
+   (while@,2
+    (infix@8 < q~2 s@2)
+    (stmts@2,1
+     (let@4 r1 . . .
+      (infix@F \2B
+       (at~8 yr~2
+        (infix@3 \2B b~2 q@2))
+       (at@4 yi~2
+        (infix@3 \2B c~2 q@2))))
+     (let@4,1 i1 . . .
+      (infix@F \2D
+       (at~8 yi~2
+        (infix@3 \2B b~2 q@2))
+       (at@4 yr~2
+        (infix@3 \2B c~2 q@2))))
+     (let@4,2 r2 . . .
+      (infix@F \2D
+       (at~8 yr~2
+        (infix@3 \2B b~2 q@2))
+       (at@4 yi~2
+        (infix@3 \2B c~2 q@2))))
+     (let@4,3 i2 . . .
+      (infix@F \2B
+       (at~8 yi~2
+        (infix@3 \2B b~2 q@2))
+       (at@4 yr~2
+        (infix@3 \2B c~2 q@2))))
+     (asgn@A,4
+      (at~8 yr~2
+       (infix@3 \2B b~2 q@2))
+      (infix@A \2D
+       (infix~5 * r1~3 ur@2)
+       (infix@5 * i1~3 ui@2)))
+     (asgn@A,5
+      (at~8 yi~2
+       (infix@3 \2B b~2 q@2))
+      (infix@A \2B
+       (infix~5 * r1~3 ui@2)
+       (infix@5 * i1~3 ur@2)))
+     (asgn@A,6
+      (at~8 yr~2
+       (infix@3 \2B c~2 q@2))
+      (infix@A \2D
+       (infix~5 * r2~3 vr@2)
+       (infix@5 * i2~3 vi@2)))
+     (asgn@A,7
+      (at~8 yi~2
+       (infix@3 \2B c~2 q@2))
+      (infix@A \2B
+       (infix~5 * r2~3 vi@2)
+       (infix@5 * i2~3 vr@2)))
+     (asgn@2,8 q~2
+      (infix@4 \2B q~2 1@2))))))
+ (proc@,4s odd@5 . . .
+  (params@8
+   (param@1 xr . .
+    (at@R Row~3 float@1).)
+   (param@5 xi . .
+    (at@N Row~3 float@1).)
+   (param@9 yr . .
+    (at@J Row~3 float@1).)
+   (param@D yi . .
+    (at@F Row~3 float@1).)
+   (param@H cr . .
+    (at@B Row~3 float@1).)
+   (param@L ci . .
+    (at@7 Row~3 float@1).)
+   (param@b r . . int@W .)
+   (param@e a . . int@T .)
+   (param@h step . . int@Q .)
+   (param@n b . . int@K .)
+   (param@q s . . int@H .)
+   (param@t circle . . int@E .)
+   (param@11 turn . . int@6 .)). . .
+  (stmts@2,1
+   (comment)
+   (let@4,2 half . . .
+    (infix@F div
+     (par~8
+      (infix@3 \2D r~2 1@2))2@4))
+   (var@4,3 k . . . 1@4)
+   (call@7,4 copyRow~7 yr@1 xr@5 b@9 a@C s@F)
+   (call@7,5 copyRow~7 yi@1 xi@5 b@9 a@C s@F)
+   (while@,6
+    (infix@8 < k~2 r@2)
+    (stmts@2,1
+     (call@6 addRow~6 yr@1 xr@5 b@9
+      (infix@E \2B a~2
+       (infix@4 * k~2 step@2))s@Q)
+     (call@6,1 addRow~6 yi@1 xi@5 b@9
+      (infix@E \2B a~2
+       (infix@4 * k~2 step@2))s@Q)
+     (asgn@2,2 k~2
+      (infix@4 \2B k~2 1@2))))
+   (asgn@2,A k~2 1@2)
+   (while@,B
+    (infix@8 <= k~2 half@3)
+    (stmts@2,1
+     (let@4 low . . .
+      (infix@8 \2B b~2
+       (infix@4 * k~2 s@2)))
+     (let@4,1 high . . .
+      (infix@9 \2B b~2
+       (infix@A *
+        (par~8
+         (infix@3 \2D r~2 k@2))s@2)))
+     (var@4,2 j . . . 1@4)
+     (var@4,3 at . . . 0@5)
+     (while@,4
+      (infix@8 <= j~2 half@3)
+      (stmts@2,1
+       (asgn@3 at~3
+        (infix@B mod
+         (par~9
+          (infix@4 \2B at~3 k@2))r@4))
+       (let@4,1 c . . .
+        (at@6 cr~2
+         (infix@4 * at~3 circle@2)))
+       (let@4,2 d . . .
+        (prefix@4 \2D
+         (at@3 ci~2
+          (infix@4 * at~3 circle@2))))
+       (call@8,3 pairInto~8 yr@1 xr@5 low@9
+        (infix@G \2B a~2
+         (infix@4 * j~2 step@2))
+        (infix@U \2B a~2
+         (infix@A *
+          (par~8
+           (infix@3 \2D r~2 j@2))step@2))s@m c@p 1.0@s
+        (infix@z == j~2 1@3))
+       (call@8,4 pairInto~8 yi@1 xi@5 low@9
+        (infix@G \2B a~2
+         (infix@4 * j~2 step@2))
+        (infix@U \2B a~2
+         (infix@A *
+          (par~8
+           (infix@3 \2D r~2 j@2))step@2))s@m c@p 1.0@s
+        (infix@z == j~2 1@3))
+       (call@8,5 pairInto~8 yr@1 xr@5 high@9
+        (infix@H \2B a~2
+         (infix@4 * j~2 step@2))
+        (infix@V \2B a~2
+         (infix@A *
+          (par~8
+           (infix@3 \2D r~2 j@2))step@2))s@n d@q -1.0@t
+        (infix@11 == j~2 1@3))
+       (call@8,6 pairInto~8 yi@1 xi@5 high@9
+        (infix@H \2B a~2
+         (infix@4 * j~2 step@2))
+        (infix@V \2B a~2
+         (infix@A *
+          (par~8
+           (infix@3 \2D r~2 j@2))step@2))s@n d@q -1.0@t
+        (infix@11 == j~2 1@3))
+       (asgn@2,7 j~2
+        (infix@4 \2B j~2 1@2))))
+     (call@6,D addRow~6 yr@1 xr@5 low@9 a@E s@H)
+     (call@6,E addRow~6 yi@1 xi@5 low@9 a@E s@H)
+     (call@7,F crossed~7 yr@1 yi@5 low@9 high@E s@K
+      (at@P cr~2
+       (infix@3 * k~2 turn@2))
+      (at@d ci~2
+       (infix@3 * k~2 turn@2))
+      (at@r cr~2
+       (infix@9 *
+        (par~8
+         (infix@3 \2D r~2 k@2))turn@2))
+      (at@1B ci~2
+       (infix@9 *
+        (par~8
+         (infix@3 \2D r~2 k@2))turn@2)))
+     (asgn@2,G k~2
+      (infix@4 \2B k~2 1@2))))))
+ (proc@,5N factored@5 . . .
+  (params@D
+   (param@1 n . . int@3 .)
+   (param@9 factors . .
+    (mut@9
+     (at@7 seq~3 int@1)).))bool@X . .
+  (stmts@2,1
+   (comment)
+   (var@4,1 left . . . n@7)
+   (while@,2
+    (infix@H ==
+     (infix~6 mod left~5 4@4)0@3)
+    (stmts@2,1
+     (cmd@7
+      (dot factors~7 add@1)4@5)
+     (asgn@5,1 left~5
+      (infix@7 div left~5 4@4))))
+   (var@4,5 f . . . 2@4)
+   (while@,6
+    (infix@F and
+     (infix~4 > left~5 1@2)
+     (infix@6 <= f~2 longPrime@3))
+    (stmts@2,1
+     (while
+      (infix@H ==
+       (infix~6 mod left~5 f@4)0@3)
+      (stmts@2,1
+       (cmd@7
+        (dot factors~7 add@1)f@5)
+       (asgn@5,1 left~5
+        (infix@7 div left~5 f@4))))
+     (asgn@2,3 f~2
+      (infix@4 \2B f~2 1@2))))
+   (asgn@7,B result~7
+    (infix@7 == left~5 1@3))))
+ (proc@,5b passesFor@5 . . .
+  (params@E
+   (param@1 n . . int@3 .))Passes@A
+  (pragmas@V canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (oconstr@8 Passes~6
+     (kv@2 n~1 n@2)
+     (kv@E factors~7
+      (prefix@2 \40
+       (bracket@1)))
+     (kv@N re~2
+      (prefix@2 \40
+       (bracket@1)))
+     (kv@W im~2
+      (prefix@2 \40
+       (bracket@1)))))
+   (if@,1
+    (elif@3
+     (prefix not
+      (call@C factored~8 n@1
+       (dot@A result~6 factors@1)))
+     (stmts@X
+      (call@4 fail~4
+       (infix@W &
+        (infix~5 & "a Fourier transform of "~Q
+         (prefix@2 $ n@1))" numbers in passes"@2)))))
+   (call@6,2 circle~6 n@1
+    (dot@A result~6 re@1)
+    (dot@L result~6 im@1))))
+ (proc@,5g run@5 . . .
+  (params@8
+   (param@1 p . . Passes@3 .)
+   (param@C together . . int@A .)
+   (param@R ar . .
+    (mut@G
+     (at@7 seq~3 float@1)).)
+   (param@V ai . .
+    (mut@C
+     (at@7 seq~3 float@1)).)
+   (param@Z br . .
+    (mut@8
+     (at@7 seq~3 float@1)).)
+   (param@d bi . .
+    (mut@4
+     (at@7 seq~3 float@1)).)
+   (param@x swapped . . bool@9 .))bool@1D . .
+  (stmts@2,1
+   (comment)
+   (var@4,2 xr . . .
+    (if@5
+     (elif@3 swapped
+      (stmts@9
+       (call@A rowToWrite~A ai@1)))
+     (else@R
+      (stmts@6
+       (call@A rowToWrite~A ar@1)))))
+   (var@4,3 xi . . .
+    (if@5
+     (elif@3 swapped
+      (stmts@9
+       (call@A rowToWrite~A ar@1)))
+     (else@R
+      (stmts@6
+       (call@A rowToWrite~A ai@1)))))
+   (var@4,4 yr . . .
+    (if@5
+     (elif@3 swapped
+      (stmts@9
+       (call@A rowToWrite~A bi@1)))
+     (else@R
+      (stmts@6
+       (call@A rowToWrite~A br@1)))))
+   (var@4,5 yi . . .
+    (if@5
+     (elif@3 swapped
+      (stmts@9
+       (call@A rowToWrite~A br@1)))
+     (else@R
+      (stmts@6
+       (call@A rowToWrite~A bi@1)))))
+   (let@4,6 cr . . .
+    (call@A rowOf~5
+     (dot@2 p~1 re@1)))
+   (let@4,7 ci . . .
+    (call@A rowOf~5
+     (dot@2 p~1 im@1)))
+   (var@4,8 s . . . together@4)
+   (var@4,9 stride . . . 1@9)
+   (var@4,A length . . .
+    (dot@A p~1 n@1))
+   (asgn@7,B result~7 false@2)
+   (for@4,C
+    (dot@6 p~1 factors@1)
+    (unpackflat
+     (let r . . ..))
+    (stmts~2,1
+     (let@4 m . . .
+      (infix@B div length~7 r@4))
+     (let@4,1 step . . .
+      (infix@9 * s~2 m@2))
+     (var@4,2 t . . . 0@4)
+     (while@,3
+      (infix@8 < t~2 m@2)
+      (stmts@2,1
+       (let@4 a . . .
+        (infix@6 * s~2 t@2))
+       (let@4,1 b . . .
+        (infix@A *
+         (infix~4 * s~2 r@2)t@2))
+       (let@4,2 w . . .
+        (infix@6 * t~2 stride@2))
+       (if@,3
+        (elif@3
+         (infix@2 == r~2 4@3)
+         (stmts@8
+          (call@4 four~4 xr@1 xi@5 yr@9 yi@D a@H step@K b@Q s@T
+           (at@Y cr~2 w@1)
+           (at@f ci~2 w@1)
+           (at@m cr~2
+            (infix@3 * 2~2 w@2))
+           (at@x ci~2
+            (infix@3 * 2~2 w@2))
+           (at@18 cr~2
+            (infix@3 * 3~2 w@2))
+           (at@1J ci~2
+            (infix@3 * 3~2 w@2)))))
+        (elif@5,1
+         (infix@2 == r~2 2@3)
+         (stmts@8
+          (call@3 two~3 xr@1 xi@5 yr@9 yi@D a@H step@K b@Q s@T
+           (at@Y cr~2 w@1)
+           (at@f ci~2 w@1))))
+        (elif@5,2
+         (infix@2 == r~2 3@3)
+         (stmts@8
+          (call@5 three~5 xr@1 xi@5 yr@9 yi@D a@H step@K b@Q s@T
+           (at@Y cr~2 w@1)
+           (at@f ci~2 w@1)
+           (at@m cr~2
+            (infix@3 * 2~2 w@2))
+           (at@x ci~2
+            (infix@3 * 2~2 w@2)))))
+        (elif@5,3
+         (infix@2 == r~2 5@3)
+         (stmts~3,1
+          (call@4 five~4 xr@1 xi@5 yr@9 yi@D a@H step@K b@Q s@T
+           (at@Y cr~2 w@1)
+           (at@f ci~2 w@1)
+           (at@m cr~2
+            (infix@3 * 2~2 w@2))
+           (at@x ci~2
+            (infix@3 * 2~2 w@2))
+           (at@18 cr~2
+            (infix@3 * 3~2 w@2))
+           (at@1J ci~2
+            (infix@3 * 3~2 w@2))
+           (at@1U cr~2
+            (infix@3 * 4~2 w@2))
+           (at@1f ci~2
+            (infix@3 * 4~2 w@2)))))
+        (else@,5
+         (stmts@6
+          (call@3 odd~3 xr@1 xi@5 yr@9 yi@D cr@H ci@L r@P a@S step@V b@b s@e
+           (infix@l div
+            (dot~3 p~1 n@1)r@4)w@s))))
+       (asgn@2,9 t~2
+        (infix@4 \2B t~2 1@2))))
+     (asgn@2,E s~2
+      (infix@4 * s~2 r@2))
+     (asgn@7,F stride~7
+      (infix@9 * stride~7 r@2))
+     (asgn@7,G length~7 m@2)
+     (let@4,H tr . . . xr@5)
+     (let@4,I ti . . . xi@5)
+     (asgn@3,J xr~3 yr@2)
+     (asgn@3,K xi~3 yi@2)
+     (asgn@3,L yr~3 tr@2)
+     (asgn@3,M yi~3 ti@2)
+     (asgn@7,N result~7
+      (prefix@2 not result@4))))))
+ (proc@,6M smooth@5 . . .
+  (params@B
+   (param@1 n . . int@3 .))bool@A . .
+  (stmts@2,1
+   (var@4 left . . . n@7)
+   (for@4,1
+    (bracket@5 2@1 3@4 5@7)
+    (unpackflat
+     (let f . . ..))
+    (stmts~2,1
+     (while
+      (infix@H ==
+       (infix~6 mod left~5 f@4)0@3)
+      (stmts@N
+       (asgn@5 left~5
+        (infix@7 div left~5 f@4))))))
+   (asgn@7,3 result~7
+    (infix@7 == left~5 1@3))))
+ (proc@,6S aroundFor@5 . . .
+  (params@E
+   (param@1 n . . int@3 .))Around@A
+  (pragmas@V canFail@2).
+  (stmts@2,1
+   (comment)
+   (var@4,2 long . . .
+    (infix@D \2D
+     (infix~4 * 2~2 n@2)1@2))
+   (while@,3
+    (prefix@6 not
+     (call@A smooth~6 long@1))
+    (stmts@O
+     (asgn@5 long~5
+      (infix@7 \2B long~5 1@2))))
+   (asgn@7,4 result~7
+    (oconstr@8 Around~6
+     (kv@2 n~1 n@2)
+     (kv@D passes~6
+      (oconstr@8 Passes~6
+       (kv@2 n~1 0@2)
+       (kv@E factors~7
+        (prefix@2 \40
+         (bracket@1)))
+       (kv@N re~2
+        (prefix@2 \40
+         (bracket@1)))
+       (kv@W im~2
+        (prefix@2 \40
+         (bracket@1)))))
+     (kv@11 re~2
+      (prefix@2 \40
+       (bracket@1)))
+     (kv@1A im~2
+      (prefix@2 \40
+       (bracket@1)))
+     (kv@1K wre~3
+      (prefix@2 \40
+       (bracket@1)))
+     (kv@1U wim~3
+      (prefix@2 \40
+       (bracket@1)))))
+   (call@4,5 hand~4
+    (dot@7 result~6 passes@1)
+    (call@P passesFor~9 long@1))
+   (call@4,6 hand~4
+    (dot@7 result~6 re@1)
+    (call@I floats~6 n@1))
+   (call@4,7 hand~4
+    (dot@7 result~6 im@1)
+    (call@I floats~6 n@1))
+   (call@4,8 hand~4
+    (dot@7 result~6 wre@1)
+    (call@J floats~6 long@1))
+   (call@4,9 hand~4
+    (dot@7 result~6 wim@1)
+    (call@J floats~6 long@1))
+   (let@4,A x . . .
+    (call@E rowToWrite~A
+     (dot@7 result~6 re@1)))
+   (let@4,B y . . .
+    (call@E rowToWrite~A
+     (dot@7 result~6 im@1)))
+   (let@4,C u . . .
+    (call@E rowToWrite~A
+     (dot@7 result~6 wre@1)))
+   (let@4,D v . . .
+    (call@E rowToWrite~A
+     (dot@7 result~6 wim@1)))
+   (var@4,E k . . . 0@4)
+   (while@,F
+    (infix@8 < k~2 long@2)
+    (stmts@2,1
+     (asgn@5
+      (at~4 u~1 k@1)0.0@2)
+     (asgn@5,1
+      (at~4 v~1 k@1)0.0@2)
+     (asgn@2,2 k~2
+      (infix@4 \2B k~2 1@2))))
+   (asgn@2,J k~2 0@2)
+   (var@4,K a . . . 0.0@4)
+   (var@4,L b . . . 0.0@4)
+   (var@4,M square . . . 0@9)
+   (while@,N
+    (infix@8 < k~2 n@2)
+    (stmts@2,1
+     (call@7 pointAt~7 square@1
+      (infix@B * 2~2 n@2)a@G b@J)
+     (asgn@5,1
+      (at~4 x~1 k@1)a@2)
+     (asgn@5,2
+      (at~4 y~1 k@1)b@2)
+     (asgn@5,3
+      (at~4 u~1 k@1)a@2)
+     (asgn@5,4
+      (at~4 v~1 k@1)
+      (prefix@2 \2D b@1))
+     (if@,5
+      (elif@3
+       (infix@2 > k~2 0@2)
+       (stmts~1,1
+        (asgn@C
+         (at~B u~1
+          (infix@6 \2D long~5 k@2))a@2)
+        (asgn@C,1
+         (at~B v~1
+          (infix@6 \2D long~5 k@2))
+         (prefix@2 \2D b@1)))))
+     (asgn@7,8 square~7
+      (infix@N mod
+       (par~L
+        (infix@G \2B
+         (infix~8 \2B square~7
+          (infix@4 * 2~2 k@2))1@2))
+       (par@4
+        (infix@3 * 2~2 n@2))))
+     (asgn@2,9 k~2
+      (infix@4 \2B k~2 1@2))))
+   (var@4,Y wr . . .
+    (call@B floats~6 long@1))
+   (var@4,Z wi . . .
+    (call@B floats~6 long@1))
+   (if@,a
+    (elif@3
+     (call@3 run~3
+      (dot@7 result~6 passes@1)1@G
+      (dot@P result~6 wre@1)
+      (dot@b result~6 wim@1)wr@h wi@l false@p)
+     (stmts~1,1
+      (call@4 hand~4
+       (dot@7 result~6 wre@1)wr@D)
+      (call@4,1 hand~4
+       (dot@7 result~6 wim@1)wi@D))))))
+ (proc@,77 turned@5 . . .
+  (params@B
+   (param@1 xr . .
+    (at@B Row~3 float@1).)
+   (param@5 xi . .
+    (at@7 Row~3 float@1).)
+   (param@L at . . int@7 .)
+   (param@P s . . int@3 .)
+   (param@X wr . . float@8 .)
+   (param@b wi . . float@4 .)). . .
+  (stmts@2,1
+   (comment)
+   (var@4,1 q . . . at@4)
+   (while@,2
+    (infix@8 < q~2
+     (infix@5 \2B at~3 s@2))
+    (stmts@2,1
+     (let@4 r . . .
+      (at@6 xr~2 q@1))
+     (let@4,1 i . . .
+      (at@6 xi~2 q@1))
+     (asgn@6,2
+      (at~4 xr~2 q@1)
+      (infix@9 \2D
+       (infix~5 * r~2 wr@2)
+       (infix@4 * i~2 wi@2)))
+     (asgn@6,3
+      (at~4 xi~2 q@1)
+      (infix@9 \2B
+       (infix~5 * r~2 wi@2)
+       (infix@4 * i~2 wr@2)))
+     (asgn@2,4 q~2
+      (infix@4 \2B q~2 1@2))))))
+ (proc@,7H timesRow@5 . . .
+  (params@D
+   (param@1 p . . Around@3 .)
+   (param@C together . . int@A .)
+   (param@R ar . .
+    (mut@8
+     (at@7 seq~3 float@1)).)
+   (param@V ai . .
+    (mut@4
+     (at@7 seq~3 float@1)).)
+   (param@p swapped . . bool@G .)
+   (param@y chirp . . bool@7 .)). . .
+  (stmts@2,1
+   (comment)
+   (let@4,1 xr . . .
+    (if@5
+     (elif@3 swapped
+      (stmts@9
+       (call@A rowToWrite~A ai@1)))
+     (else@R
+      (stmts@6
+       (call@A rowToWrite~A ar@1)))))
+   (let@4,2 xi . . .
+    (if@5
+     (elif@3 swapped
+      (stmts@9
+       (call@A rowToWrite~A ar@1)))
+     (else@R
+      (stmts@6
+       (call@A rowToWrite~A ai@1)))))
+   (let@4,3 by . . .
+    (infix@9 / 1.0~4
+     (call@7 float~5
+      (dot@9
+       (dot~7 p~1 passes@1)n@1))))
+   (var@4,4 k . . . 0@4)
+   (if@,5
+    (elif@3 chirp
+     (stmts~1,1
+      (while
+       (infix@8 < k~2
+        (dot@3 p~1 n@1))
+       (stmts@2,1
+        (call@6 turned~6 xr@1 xi@5
+         (infix@B * k~2 together@2)together@N
+         (infix@f *
+          (at~4
+           (dot~3 p~1 re@1)k@1)by@2)
+         (infix@t *
+          (at~4
+           (dot~3 p~1 im@1)k@1)by@2))
+        (asgn@2,1 k~2
+         (infix@4 \2B k~2 1@2))))
+      (asgn@2,3 k~2
+       (infix@4 * k~2 together@2))
+      (while@,4
+       (infix@8 < k~2
+        (infix@D *
+         (dot~3
+          (dot~7 p~1 passes@1)n@1)together@2))
+       (stmts@2,1
+        (asgn@6
+         (at~4 xr~2 k@1)0.0@2)
+        (asgn@6,1
+         (at~4 xi~2 k@1)0.0@2)
+        (asgn@2,2 k~2
+         (infix@4 \2B k~2 1@2))))))
+    (else@,9
+     (stmts@2,1
+      (while
+       (infix@8 < k~2
+        (dot@A
+         (dot~7 p~1 passes@1)n@1))
+       (stmts@2,1
+        (call@6 turned~6 xr@1 xi@5
+         (infix@B * k~2 together@2)together@N
+         (at@c
+          (dot~4 p~1 wre@1)k@1)
+         (at@m
+          (dot~4 p~1 wim@1)k@1))
+        (asgn@2,1 k~2
+         (infix@4 \2B k~2 1@2)))))))))
+ (proc@,7b run@5 . . .
+  (params@8
+   (param@1 p . . Around@3 .)
+   (param@C together . . int@A .)
+   (param@R ar . .
+    (mut@G
+     (at@7 seq~3 float@1)).)
+   (param@V ai . .
+    (mut@C
+     (at@7 seq~3 float@1)).)
+   (param@Z br . .
+    (mut@8
+     (at@7 seq~3 float@1)).)
+   (param@d bi . .
+    (mut@4
+     (at@7 seq~3 float@1)).)
+   (param@x swapped . . bool@9 .))bool@1D . .
+  (stmts@2,1
+   (comment)
+   (call@8,1 timesRow~8 p@1 together@4 ar@E ai@I swapped@M true@V)
+   (asgn@7,2 result~7
+    (call@5 run~3
+     (dot@2 p~1 passes@1)together@B ar@L ai@P br@T bi@X swapped@b))
+   (if@,3
+    (elif@3 result
+     (stmts~1,1
+      (call@8 timesRow~8 p@1 together@4 br@E bi@I swapped@M false@V)
+      (asgn@7,1 result~7
+       (prefix@2 not
+        (call@7 run~3
+         (dot@2 p~1 passes@1)together@B br@L bi@P ar@T ai@X
+         (prefix@b not swapped@4))))))
+    (else@,3
+     (stmts@2,1
+      (call@8 timesRow~8 p@1 together@4 ar@E ai@I swapped@M false@V)
+      (asgn@7,1 result~7
+       (call@5 run~3
+        (dot@2 p~1 passes@1)together@B ar@L ai@P br@T bi@X
+        (prefix@b not swapped@4))))))
+   (var@4,A xr . . .
+    (call@F rowToWrite~A ar@1))
+   (var@4,B xi . . .
+    (call@F rowToWrite~A ai@1))
+   (if@,C
+    (elif@3 result
+     (stmts~1,1
+      (asgn@3 xr~3
+       (call@C rowToWrite~A br@1))
+      (asgn@3,1 xi~3
+       (call@C rowToWrite~A bi@1)))))
+   (if@,F
+    (elif@3 swapped
+     (stmts~1,1
+      (let@4 t . . . xr@4)
+      (asgn@3,1 xr~3 xi@2)
+      (asgn@3,2 xi~3 t@2))))
+   (var@4,J k . . . 0@4)
+   (while@,K
+    (infix@8 < k~2
+     (dot@3 p~1 n@1))
+    (stmts@2,1
+     (call@6 turned~6 xr@1 xi@5
+      (infix@B * k~2 together@2)together@N
+      (at@b
+       (dot~3 p~1 re@1)k@1)
+      (at@k
+       (dot~3 p~1 im@1)k@1))
+     (asgn@2,1 k~2
+      (infix@4 \2B k~2 1@2))))))
+ (proc@,83 planFor@5 . . .
+  (params@C
+   (param@1 n . . int@3 .))Plan@A
+  (pragmas@R canFail@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (oconstr@6 Plan~4
+     (kv@2 n~1 n@2)
+     (kv@F inPasses~8 false@2)
+     (kv@U passes~6
+      (oconstr@8 Passes~6
+       (kv@2 n~1 0@2)
+       (kv@E factors~7
+        (prefix@2 \40
+         (bracket@1)))
+       (kv@N re~2
+        (prefix@2 \40
+         (bracket@1)))
+       (kv@W im~2
+        (prefix@2 \40
+         (bracket@1)))))
+     (kv@7,1 around~6
+      (oconstr@8 Around~6
+       (kv@2 n~1 0@2)
+       (kv@D passes~6
+        (oconstr@8 Passes~6
+         (kv@2 n~1 0@2)
+         (kv@E factors~7
+          (prefix@2 \40
+           (bracket@1)))
+         (kv@N re~2
+          (prefix@2 \40
+           (bracket@1)))
+         (kv@W im~2
+          (prefix@2 \40
+           (bracket@1)))))
+       (kv@11 re~2
+        (prefix@2 \40
+         (bracket@1)))
+       (kv@1A im~2
+        (prefix@2 \40
+         (bracket@1)))
+       (kv@1K wre~3
+        (prefix@2 \40
+         (bracket@1)))
+       (kv@1U wim~3
+        (prefix@2 \40
+         (bracket@1)))))))
+   (var@4,2 factors . .
+    (at@C seq~3 int@1)
+    (prefix@K \40
+     (bracket@1)))
+   (asgn@G,3
+    (dot~A result~6 inPasses@1)
+    (call@A factored~8 n@1 factors@4))
+   (if@,4
+    (elif@3
+     (dot@6 result~6 inPasses@1)
+     (stmts@H
+      (call@4 hand~4
+       (dot@7 result~6 passes@1)
+       (call@P passesFor~9 n@1))))
+    (else@,1
+     (stmts@6
+      (call@4 hand~4
+       (dot@7 result~6 around@1)
+       (call@P aroundFor~9 n@1)))))))
+ (proc@,8B run@5 . . .
+  (params@8
+   (param@1 p . . Plan@3 .)
+   (param@A together . . int@A .)
+   (param@P ar . .
+    (mut@G
+     (at@7 seq~3 float@1)).)
+   (param@T ai . .
+    (mut@C
+     (at@7 seq~3 float@1)).)
+   (param@X br . .
+    (mut@8
+     (at@7 seq~3 float@1)).)
+   (param@b bi . .
+    (mut@4
+     (at@7 seq~3 float@1)).)
+   (param@v swapped . . bool@9 .))bool@1B . .
+  (stmts@2,1
+   (if
+    (elif@3
+     (dot@1 p~1 inPasses@1)
+     (stmts@C
+      (asgn@7 result~7
+       (call@5 run~3
+        (dot@2 p~1 passes@1)together@B ar@L ai@P br@T bi@X swapped@b))))
+    (else@,1
+     (stmts@6
+      (asgn@7 result~7
+       (call@5 run~3
+        (dot@2 p~1 around@1)together@B ar@L ai@P br@T bi@X swapped@b)))))))
+ (template@,8I lanes@9 . . .
+  (params@E
+   (param@1 s . . int@8 .)
+   (param@4 gap . . int@5 .)
+   (param@E body . . untyped@6 .)). . .
+  (stmts@2,1
+   (comment)
+   (let@4,1 few . . .
+    (if@6
+     (elif@3
+      (infix@4 == gap~4 1@3)
+      (stmts@A s))
+     (else@F
+      (stmts@6 4))))
+   (var@7,2 q0~3 .
+    (pragmas inject@2). 0@D)
+   (while@,3
+    (infix@9 < q0~3 s@2)
+    (stmts@2,1
+     (let@7 q1~3 .
+      (pragmas inject@2).
+      (call@G min~3
+       (infix@4 \2B q0~3 few@2)s@B))body@,1
+     (asgn@3,2 q0~3 q1@2)))))
+ (proc@,8R gather@5 . . .
+  (params@B
+   (param@3 x~2 .
+    (pragmas alone@2)
+    (at@R Row~3 float@1).)
+   (param@G a~2 .
+    (pragmas alone@2)
+    (at@E Row~3 float@1).)
+   (param@d first . . int@X .)
+   (param@k step . . int@Q .)
+   (param@q gap . . int@K .)
+   (param@v count . . int@F .)
+   (param@12 had . . int@8 .)
+   (param@17 s . . int@3 .)). . .
+  (stmts@2,1
+   (comment)
+   (let@4,2 there . . .
+    (call@B min~3 count@1 had@8))
+   (call@5,3 lanes~5 s@1 gap@4
+    (stmts~3,1
+     (var@4 i . . . 0@4)
+     (while@,1
+      (infix@8 < i~2 there@2)
+      (stmts@2,1
+       (let@4 at . . .
+        (infix@B \2B first~6
+         (infix@4 * i~2 step@2)))
+       (var@4,1 q . . . q0@4)
+       (while@,2
+        (infix@8 < q~2 q1@2)
+        (stmts@2,1
+         (asgn@D
+          (at~C a~1
+           (infix@7 \2B
+            (infix~4 * i~2 s@2)q@2))
+          (at@3 x~1
+           (infix@4 \2B at~3
+            (infix@4 * q~2 gap@2))))
+         (asgn@2,1 q~2
+          (infix@4 \2B q~2 1@2))))
+       (asgn@2,5 i~2
+        (infix@4 \2B i~2 1@2))))))
+   (var@4,C k . . .
+    (infix@A * there~6 s@2))
+   (while@,D
+    (infix@8 < k~2
+     (infix@8 * count~6 s@2))
+    (stmts@2,1
+     (asgn@5
+      (at~4 a~1 k@1)0.0@2)
+     (asgn@2,1 k~2
+      (infix@4 \2B k~2 1@2))))))
+ (proc@,8j gather@5 . . .
+  (params@B
+   (param@3 x~2 .
+    (pragmas alone@2)
+    (at@e Row~3 float@1).)
+   (param@G a~2 .
+    (pragmas alone@2)
+    (at@R Row~3 float@1).)
+   (param@T b~2 .
+    (pragmas alone@2)
+    (at@E Row~3 float@1).)
+   (param@q first . . int@X .)
+   (param@x step . . int@Q .)
+   (param@13 gap . . int@K .)
+   (param@18 count . . int@F .)
+   (param@1F had . . int@8 .)
+   (param@1K s . . int@3 .)). . .
+  (stmts@2,1
+   (comment)
+   (let@4,1 there . . .
+    (call@B min~3 count@1 had@8))
+   (call@5,2 lanes~5 s@1 gap@4
+    (stmts~3,1
+     (var@4 i . . . 0@4)
+     (while@,1
+      (infix@8 < i~2 there@2)
+      (stmts@2,1
+       (let@4 at . . .
+        (infix@7 * 2~2
+         (par@2
+          (infix@7 \2B first~6
+           (infix@4 * i~2 step@2)))))
+       (var@4,1 q . . . q0@4)
+       (while@,2
+        (infix@8 < q~2 q1@2)
+        (stmts@2,1
+         (asgn@D
+          (at~C a~1
+           (infix@7 \2B
+            (infix~4 * i~2 s@2)q@2))
+          (at@3 x~1
+           (infix@4 \2B at~3
+            (infix@8 *
+             (infix~4 * 2~2 q@2)gap@2))))
+         (asgn@D,1
+          (at~C b~1
+           (infix@7 \2B
+            (infix~4 * i~2 s@2)q@2))
+          (at@3 x~1
+           (infix@I \2B
+            (infix~E \2B at~3
+             (infix@8 *
+              (infix~4 * 2~2 q@2)gap@2))1@2)))
+         (asgn@2,2 q~2
+          (infix@4 \2B q~2 1@2))))
+       (asgn@2,6 i~2
+        (infix@4 \2B i~2 1@2))))))
+   (var@4,C k . . .
+    (infix@A * there~6 s@2))
+   (while@,D
+    (infix@8 < k~2
+     (infix@8 * count~6 s@2))
+    (stmts@2,1
+     (asgn@5
+      (at~4 a~1 k@1)0.0@2)
+     (asgn@5,1
+      (at~4 b~1 k@1)0.0@2)
+     (asgn@2,2 k~2
+      (infix@4 \2B k~2 1@2))))))
+ (proc@,92 spread@5 . . .
+  (params@B
+   (param@3 y~2 .
+    (pragmas alone@2)
+    (at@R Row~3 float@1).)
+   (param@G a~2 .
+    (pragmas alone@2)
+    (at@E Row~3 float@1).)
+   (param@d first . . int@S .)
+   (param@k step . . int@L .)
+   (param@q gap . . int@F .)
+   (param@v count . . int@A .)
+   (param@12 s . . int@3 .)
+   (param@1A scale . . float@7 .)). . .
+  (stmts@2,1
+   (comment)
+   (call@5,2 lanes~5 s@1 gap@4
+    (stmts~3,1
+     (var@4 i . . . 0@4)
+     (while@,1
+      (infix@8 < i~2 count@2)
+      (stmts@2,1
+       (let@4 at . . .
+        (infix@B \2B first~6
+         (infix@4 * i~2 step@2)))
+       (var@4,1 q . . . q0@4)
+       (while@,2
+        (infix@8 < q~2 q1@2)
+        (stmts@2,1
+         (asgn@G
+          (at~F y~1
+           (infix@4 \2B at~3
+            (infix@4 * q~2 gap@2)))
+          (infix@N \2B
+           (infix~8 *
+            (at~C a~1
+             (infix@7 \2B
+              (infix~4 * i~2 s@2)q@2))scale@2)0.0@2))
+         (asgn@2,1 q~2
+          (infix@4 \2B q~2 1@2))))
+       (asgn@2,5 i~2
+        (infix@4 \2B i~2 1@2))))))))
+ (proc@,9F spread@5 . . .
+  (params@B
+   (param@3 y~2 .
+    (pragmas alone@2)
+    (at@e Row~3 float@1).)
+   (param@G a~2 .
+    (pragmas alone@2)
+    (at@R Row~3 float@1).)
+   (param@T b~2 .
+    (pragmas alone@2)
+    (at@E Row~3 float@1).)
+   (param@q first . . int@Z .)
+   (param@x step . . int@S .)
+   (param@13 gap . . int@M .)
+   (param@18 start . . int@H .)
+   (param@1F count . . int@A .)
+   (param@1M s . . int@3 .)
+   (param@1U scale . . float@F .)
+   (param@1b mirror . . float@8 .)). . .
+  (stmts@2,1
+   (comment)
+   (call@5,1 lanes~5 s@1 gap@4
+    (stmts~3,1
+     (var@4 i . . . start@4)
+     (while@,1
+      (infix@8 < i~2 count@2)
+      (stmts@2,1
+       (let@4 at . . .
+        (infix@7 * 2~2
+         (par@2
+          (infix@7 \2B first~6
+           (infix@4 * i~2 step@2)))))
+       (var@4,1 q . . . q0@4)
+       (while@,2
+        (infix@8 < q~2 q1@2)
+        (stmts@2,1
+         (asgn@K
+          (at~J y~1
+           (infix@4 \2B at~3
+            (infix@8 *
+             (infix~4 * 2~2 q@2)gap@2)))
+          (infix@N \2B
+           (infix~8 *
+            (at~C a~1
+             (infix@7 \2B
+              (infix~4 * i~2 s@2)q@2))scale@2)0.0@2))
+         (asgn@O,1
+          (at~N y~1
+           (infix@I \2B
+            (infix~E \2B at~3
+             (infix@8 *
+              (infix~4 * 2~2 q@2)gap@2))1@2))
+          (infix@W \2B
+           (infix~9 *
+            (infix~8 *
+             (at~C b~1
+              (infix@7 \2B
+               (infix~4 * i~2 s@2)q@2))scale@2)mirror@2)0.0@2))
+         (asgn@2,2 q~2
+          (infix@4 \2B q~2 1@2))))
+       (asgn@2,6 i~2
+        (infix@4 \2B i~2 1@2))))))))
+ (proc@,9V unfold@5 . . .
+  (params@B
+   (param@4 zr~3 .
+    (pragmas alone@2)
+    (at@12 Row~3 float@1).)
+   (param@I zi~3 .
+    (pragmas alone@2)
+    (at@o Row~3 float@1).)
+   (param@W yr~3 .
+    (pragmas alone@2)
+    (at@a Row~3 float@1).)
+   (param@k yi~3 .
+    (pragmas alone@2)
+    (at@M Row~3 float@1).)
+   (param@v cr . .
+    (at@B Row~3 float@1).)
+   (param@z ci . .
+    (at@7 Row~3 float@1).)
+   (param@1F m . . int@6 .)
+   (param@1I s . . int@3 .)). . .
+  (stmts@2,1
+   (comment)
+   (var@4,1 k . . . 0@4)
+   (while@,2
+    (infix@8 <= k~2 m@3)
+    (stmts@2,1
+     (let@4 to . . .
+      (infix@7 * k~2 s@2))
+     (let@4,1 at . . .
+      (expr
+       (stmts@5)
+       (if@1
+        (elif@3
+         (infix@2 == k~2 m@3)0@8)
+        (else@D to@6))))
+     (let@4,2 across . . .
+      (infix@a *
+       (expr
+        (stmts~R)
+        (if@1
+         (elif@3
+          (infix@2 == k~2 0@3)0@8)
+         (else@D
+          (infix@8 \2D m~2 k@2))))s@2))
+     (let@4,3 c . . .
+      (infix@8 * 0.5~4
+       (at@4 cr~2 k@1)))
+     (let@4,4 d . . .
+      (infix@8 * 0.5~4
+       (at@4 ci~2 k@1)))
+     (var@4,5 q . . . 0@4)
+     (while@,6
+      (infix@8 < q~2 s@2)
+      (stmts@2,1
+       (let@4 dr . . .
+        (infix@G \2D
+         (at~9 zr~2
+          (infix@4 \2B at~3 q@2))
+         (at@4 zr~2
+          (infix@8 \2B across~7 q@2))))
+       (let@4,1 di . . .
+        (infix@G \2B
+         (at~9 zi~2
+          (infix@4 \2B at~3 q@2))
+         (at@4 zi~2
+          (infix@8 \2B across~7 q@2))))
+       (asgn@B,2
+        (at~9 yr~2
+         (infix@4 \2B to~3 q@2))
+        (infix@c \2B
+         (infix~W * 0.5~4
+          (par@2
+           (infix@C \2B
+            (at~9 zr~2
+             (infix@4 \2B at~3 q@2))
+            (at@4 zr~2
+             (infix@8 \2B across~7 q@2)))))
+         (par@2
+          (infix@8 \2B
+           (infix~4 * di~3 c@2)
+           (infix@5 * dr~3 d@2)))))
+       (asgn@B,3
+        (at~9 yi~2
+         (infix@4 \2B to~3 q@2))
+        (infix@c \2B
+         (infix~W * 0.5~4
+          (par@2
+           (infix@C \2D
+            (at~9 zi~2
+             (infix@4 \2B at~3 q@2))
+            (at@4 zi~2
+             (infix@8 \2B across~7 q@2)))))
+         (par@2
+          (infix@8 \2D
+           (infix~4 * di~3 d@2)
+           (infix@5 * dr~3 c@2)))))
+       (asgn@2,4 q~2
+        (infix@4 \2B q~2 1@2))))
+     (asgn@2,C k~2
+      (infix@4 \2B k~2 1@2))))))
+ (proc@,9n fold@5 . . .
+  (params@9
+   (param@4 xr~3 .
+    (pragmas alone@2)
+    (at@12 Row~3 float@1).)
+   (param@I xi~3 .
+    (pragmas alone@2)
+    (at@o Row~3 float@1).)
+   (param@W zr~3 .
+    (pragmas alone@2)
+    (at@a Row~3 float@1).)
+   (param@k zi~3 .
+    (pragmas alone@2)
+    (at@M Row~3 float@1).)
+   (param@v cr . .
+    (at@B Row~3 float@1).)
+   (param@z ci . .
+    (at@7 Row~3 float@1).)
+   (param@1F m . . int@6 .)
+   (param@1I s . . int@3 .)). . .
+  (stmts@2,1
+   (comment)
+   (var@4,1 k . . . 0@4)
+   (while@,2
+    (infix@8 < k~2 m@2)
+    (stmts@2,1
+     (let@4 c . . .
+      (at@6 cr~2 k@1))
+     (let@4,1 d . . .
+      (at@6 ci~2 k@1))
+     (let@4,2 at . . .
+      (infix@7 * k~2 s@2))
+     (let@4,3 across . . .
+      (infix@H *
+       (par~8
+        (infix@3 \2D m~2 k@2))s@2))
+     (var@4,4 q . . . 0@4)
+     (while@,5
+      (infix@8 < q~2 s@2)
+      (stmts@2,1
+       (let@4 dr . . .
+        (infix@G \2D
+         (at~9 xr~2
+          (infix@4 \2B at~3 q@2))
+         (at@4 xr~2
+          (infix@8 \2B across~7 q@2))))
+       (let@4,1 di . . .
+        (infix@G \2B
+         (at~9 xi~2
+          (infix@4 \2B at~3 q@2))
+         (at@4 xi~2
+          (infix@8 \2B across~7 q@2))))
+       (asgn@B,2
+        (at~9 zr~2
+         (infix@4 \2B at~3 q@2))
+        (infix@W \2D
+         (par~U
+          (infix@C \2B
+           (at~9 xr~2
+            (infix@4 \2B at~3 q@2))
+           (at@4 xr~2
+            (infix@8 \2B across~7 q@2))))
+         (par@2
+          (infix@8 \2D
+           (infix~4 * di~3 c@2)
+           (infix@5 * dr~3 d@2)))))
+       (asgn@B,3
+        (at~9 zi~2
+         (infix@4 \2B at~3 q@2))
+        (infix@W \2B
+         (par~U
+          (infix@C \2D
+           (at~9 xi~2
+            (infix@4 \2B at~3 q@2))
+           (at@4 xi~2
+            (infix@8 \2B across~7 q@2))))
+         (par@2
+          (infix@8 \2B
+           (infix~4 * dr~3 c@2)
+           (infix@5 * di~3 d@2)))))
+       (asgn@2,4 q~2
+        (infix@4 \2B q~2 1@2))))
+     (asgn@2,B k~2
+      (infix@4 \2B k~2 1@2))))))
+ (proc@,A4 clear@5 . . .
+  (params@A
+   (param@1 a . .
+    (at@6 Row~3 float@1).)
+   (param@G first . . int@A .)
+   (param@N n . . int@3 .)). . .
+  (stmts@2,1
+   (var@4 k . . . first@4)
+   (while@,1
+    (infix@8 < k~2
+     (infix@8 \2B first~6 n@2))
+    (stmts@2,1
+     (asgn@5
+      (at~4 a~1 k@1)0.0@2)
+     (asgn@2,1 k~2
+      (infix@4 \2B k~2 1@2))))))
+ (proc@,AA largestGroup@5 . . .
+  (params@H
+   (param@1 n . . int@3 .))int@A . .
+  (stmts@2,1
+   (comment)
+   (asgn@7,1 result~7 16@2)
+   (while@,2
+    (infix@H and
+     (infix~4 > result~7 4@2)
+     (infix@F >
+      (infix~4 * result~7 n@2)16384@2))
+    (stmts@f
+     (asgn@7 result~7
+      (infix@9 div result~7 2@4))))))
+ (proc@,AF transformed@5 x . .
+  (params@H
+   (param@1 x . .
+    (at@6 seq~3 float@1).)
+   (param@G outer . . int@M .)
+   (param@N had . . int@F .)
+   (param@S inner . . int@A .)
+   (param@Z n . . int@3 .)
+   (param@h way . . Way@5 .)
+   (param@r scale . . float@7 .))
+  (at@19 seq~3 float@1)
+  (pragmas@1Y canFail@2).
+  (stmts@2,1
+   (comment)
+   (let@4,3 wide . . .
+    (infix@d or
+     (infix~G or
+      (infix~C == way~4 wForward@3)
+      (infix@7 == way~4 wBack@3))
+     (infix@7 == way~4 wToReal@3)))
+   (let@4,4 w . . .
+    (if@4
+     (elif@3 wide
+      (stmts@6 2))
+     (else@B
+      (stmts@6 1))))
+   (let@4,5 half . . .
+    (infix@9 div n~2 2@4))
+   (let@4,6 folded . . .
+    (infix@l and
+     (prefix~c not
+      (par@4
+       (infix@H or
+        (infix~C == way~4 wForward@3)
+        (infix@7 == way~4 wBack@3))))
+     (infix@C ==
+      (infix~6 mod n~2 2@4)0@3)))
+   (let@4,7 m . . .
+    (if@4
+     (elif@3 folded
+      (stmts@8 half))
+     (else@G
+      (stmts@6 n))))
+   (let@4,8 made . . .
+    (if@7
+     (elif@3
+      (infix@4 == way~4 wReal@3)
+      (stmts@E
+       (infix@5 \2B half~5 1@2)))
+     (else@Q
+      (stmts@6 n))))
+   (let@4,9 v . . .
+    (if@4
+     (elif@3
+      (infix@4 == way~4 wToReal@3)
+      (stmts@G 1))
+     (else@L
+      (stmts@6 2))))
+   (if@,A
+    (elif@3
+     (infix@2 < n~2 1@2)
+     (stmts@7
+      (call@4 fail~4
+       (infix@W &
+        (infix~5 & "a Fourier transform of "~Q
+         (prefix@2 $ n@1))" numbers\3A it takes one or more"@2)))))
+   (if@,B
+    (elif@3
+     (infix@6 !=
+      (dot~5 x~1 len@1)
+      (infix@N *
+       (infix~8 *
+        (infix~6 * outer~6 had@2)inner@2)w@2))
+     (stmts@Y
+      (call@4 fail~4 "a Fourier transform of an array of another size"@1))))
+   (call@4,C hand~4 result@1
+    (call@F floats~6
+     (infix@M *
+      (infix~8 *
+       (infix~7 * outer~6 made@2)inner@2)v@2)))
+   (let@4,D signals . . .
+    (infix@G * outer~6 inner@2))
+   (if@,E
+    (elif@3
+     (infix@8 == signals~8 0@3)
+     (stmts@E
+      (ret .))))
+   (var@4,F plan . . .
+    (call@E planFor~7 m@1))
+   (let@4,G long . . .
+    (if@7
+     (elif@3
+      (dot@4 plan~4 inPasses@1)
+      (stmts@F m))
+     (else@K
+      (stmts@6
+       (dot@I
+        (dot~7
+         (dot~7 plan~4 around@1)passes@1)n@1)))))
+   (let@4,H most . . .
+    (call@A min~3
+     (call@D largestGroup~C long@1)
+     (expr
+      (stmts@L)
+      (if@1
+       (elif@3
+        (infix@6 == inner~6 1@3)outer@C)
+       (else@L inner@6)))))
+   (var@4,I cre . .
+    (at@8 seq~3 float@1)
+    (prefix@I \40
+     (bracket@1)))
+   (var@4,J cim . .
+    (at@8 seq~3 float@1)
+    (prefix@I \40
+     (bracket@1)))
+   (if@,K
+    (elif@3 folded
+     (stmts@8
+      (call@6 circle~6 n@1 cre@4 cim@9))))
+   (let@4,L room . . .
+    (infix@I *
+     (par~B
+      (infix@6 \2B long~5 1@2))most@2))
+   (var@4,M ar . . .
+    (call@B floats~6 room@1))
+   (var@4,N ai . . .
+    (call@B floats~6 room@1))
+   (var@4,O br . . .
+    (call@B floats~6 room@1))
+   (var@4,P bi . . .
+    (call@B floats~6 room@1))
+   (let@4,Q xs . . .
+    (call@A rowOf~5 x@1))
+   (let@4,R ys . . .
+    (call@F rowToWrite~A result@1))
+   (var@4,S done . . . 0@7)
+   (while@,T
+    (infix@B < done~5 signals@2)
+    (stmts@2,2
+     (var@4 s . . . 0@4)
+     (var@4,1 first . . . 0@8)
+     (var@4,2 gap . . . 1@6)
+     (var@4,3 to . . . 0@5)
+     (var@4,4 toGap . . . 1@8)
+     (if@,5
+      (elif@3
+       (infix@6 == inner~6 1@3)
+       (stmts~1,1
+        (asgn@2 s~2
+         (call@5 min~3 most@1
+          (infix@D \2D outer~6 done@2)))
+        (asgn@6,1 first~6
+         (infix@7 * done~5 had@2))
+        (asgn@4,2 gap~4 had@2)
+        (asgn@3,3 to~3
+         (infix@7 * done~5 made@2))
+        (asgn@6,4 toGap~6 made@2)))
+      (else@,6
+       (stmts@2,1
+        (let@4 across . . .
+         (infix@E mod done~5 inner@4))
+        (asgn@2,1 s~2
+         (call@5 min~3 most@1
+          (infix@D \2D inner~6 across@2)))
+        (asgn@6,2 first~6
+         (infix@X \2B
+          (infix~8 *
+           (infix~6 *
+            (par~H
+             (infix@6 div done~5 inner@4))had@2)inner@2)across@2))
+        (asgn@3,3 to~3
+         (infix@Y \2B
+          (infix~8 *
+           (infix~7 *
+            (par~H
+             (infix@6 div done~5 inner@4))made@2)inner@2)across@2)))))
+     (asgn@5,G done~5
+      (infix@7 \2B done~5 s@2))
+     (let@4,H pr . . .
+      (call@F rowToWrite~A ar@1))
+     (let@4,I pi . . .
+      (call@F rowToWrite~A ai@1))
+     (let@4,J step . . . inner@7)
+     (if@,M
+      (elif@3
+       (infix@G or
+        (infix~C == way~4 wForward@3)
+        (infix@7 == way~4 wBack@3))
+       (stmts@X
+        (call@6 gather~6 xs@1 pr@5 pi@9 first@D step@K gap@Q n@V had@Y s@d)))
+      (elif@5,1
+       (infix@4 != way~4 wToReal@3)
+       (stmts~3,1
+        (if
+         (elif@3 folded
+          (stmts~1,1
+           (call@6 gather~6 xs@1 pr@5 first@9
+            (infix@I * 2~2 step@2)gap@Q m@V
+            (infix@i div
+             (par~A
+              (infix@5 \2B had~4 1@2))2@4)s@p)
+           (call@6,1 gather~6 xs@1 pi@5
+            (infix@F \2B first~6 step@2)
+            (infix@P * 2~2 step@2)gap@X m@c
+            (infix@j div had~4 2@4)s@q)))
+         (else@,3
+          (stmts@2,1
+           (call@6 gather~6 xs@1 pr@5 first@9 step@G gap@M n@R had@U s@Z)
+           (call@5,1 clear~5 pi@1 0@5
+            (infix@A * n~2 s@2)))))))
+      (else@,8
+       (stmts@2,2
+        (if
+         (elif@3 folded
+          (stmts~1,1
+           (let@4 hr . . .
+            (call@F rowToWrite~A br@1))
+           (let@4,1 hi . . .
+            (call@F rowToWrite~A bi@1))
+           (call@6,2 gather~6 xs@1 hr@5 hi@9 first@D step@K gap@Q
+            (infix@X \2B m~2 1@2)had@c s@h)
+           (call@5,3 clear~5 hi@1 0@5 s@8)
+           (call@5,4 clear~5 hi@1
+            (infix@7 * m~2 s@2)s@C)
+           (call@4,5 fold~4 hr@1 hi@5 pr@9 pi@D
+            (call@M rowOf~5 cre@1)
+            (call@Y rowOf~5 cim@1)m@f s@i)))
+         (else@,7
+          (stmts@2,1
+           (call@6 gather~6 xs@1 pr@5 pi@9 first@D step@K gap@Q
+            (infix@a \2B half~5 1@2)had@f s@k)
+           (call@5,1 clear~5 pi@1 0@5 s@8)
+           (var@4,2 k . . . 1@4)
+           (while@,3
+            (infix@8 <= k~2 half@3)
+            (stmts@2,1
+             (var@4 q . . . 0@4)
+             (while@,1
+              (infix@8 < q~2 s@2)
+              (stmts@2,1
+               (asgn@K
+                (at~I pr~2
+                 (infix@D \2B
+                  (infix~4 *
+                   (par~8
+                    (infix@3 \2D n~2 k@2))s@2)q@2))
+                (at@4 pr~2
+                 (infix@7 \2B
+                  (infix~4 * k~2 s@2)q@2)))
+               (asgn@K,1
+                (at~I pi~2
+                 (infix@D \2B
+                  (infix~4 *
+                   (par~8
+                    (infix@3 \2D n~2 k@2))s@2)q@2))
+                (prefix@2 \2D
+                 (at@3 pi~2
+                  (infix@7 \2B
+                   (infix~4 * k~2 s@2)q@2))))
+               (asgn@2,2 q~2
+                (infix@4 \2B q~2 1@2))))
+             (asgn@2,5 k~2
+              (infix@4 \2B k~2 1@2))))))))))
+     (var@4,q zr . . . pr@5)
+     (var@4,r zi . . . pi@5)
+     (var@4,s fr . . .
+      (call@F rowToWrite~A br@1))
+     (var@4,t fi . . .
+      (call@F rowToWrite~A bi@1))
+     (if@,u
+      (elif@3
+       (call@3 run~3 plan@1 s@7 ar@A ai@E br@I bi@M
+        (infix@d or
+         (infix~9 == way~4 wBack@3)
+         (infix@7 == way~4 wToReal@3)))
+       (stmts~1,1
+        (asgn@3 zr~3 fr@2)
+        (asgn@3,1 zi~3 fi@2)
+        (asgn@3,2 fr~3 pr@2)
+        (asgn@3,3 fi~3 pi@2))))
+     (if@,11
+      (elif@3
+       (infix@G or
+        (infix~C == way~4 wForward@3)
+        (infix@7 == way~4 wBack@3))
+       (stmts@X
+        (call@6 spread~6 ys@1 zr@5 zi@9 to@D step@H toGap@N 0@U n@X s@a scale@d 1.0@k)))
+      (elif@5,1
+       (infix@4 == way~4 wToReal@3)
+       (stmts~3,1
+        (if
+         (elif@3 folded
+          (stmts~1,1
+           (call@6 spread~6 ys@1 zr@5 to@9
+            (infix@F * 2~2 step@2)toGap@N m@U s@X scale@a)
+           (call@6,1 spread~6 ys@1 zi@5
+            (infix@C \2B to~3 step@2)
+            (infix@M * 2~2 step@2)toGap@U m@b s@e scale@h)))
+         (else@,3
+          (stmts@6
+           (call@6 spread~6 ys@1 zr@5 to@9 step@D toGap@J n@Q s@T scale@W))))))
+      (else@,6
+       (stmts@2,1
+        (if
+         (elif@3 folded
+          (stmts~1,1
+           (call@6 unfold~6 zr@1 zi@5 fr@9 fi@D
+            (call@M rowOf~5 cre@1)
+            (call@Y rowOf~5 cim@1)m@f s@i)
+           (asgn@3,1 zr~3 fr@2)
+           (asgn@3,2 zi~3 fi@2)))
+         (else@,4
+          (stmts@6
+           (call@5 clear~5 zi@1 0@5 s@8))))
+        (call@6,5 spread~6 ys@1 zr@5 zi@9 to@D step@H toGap@N 0@U
+         (infix@c \2B half~5 1@2)s@h scale@k 1.0@r)
+        (if@,7
+         (elif@3
+          (infix@4 == way~4 wRealWhole@3)
+          (stmts@J
+           (call@6 spread~6 ys@1 zr@5 zi@9
+            (infix@G \2B to~3
+             (infix@4 * n~2 step@2))
+            (prefix@S \2D step@1)toGap@Z 1@g
+            (infix@r div
+             (par~8
+              (infix@3 \2B n~2 1@2))2@4)s@y scale@11 -1.0@18))))))))))))

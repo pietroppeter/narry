@@ -1,0 +1,443 @@
+(.nif27)
+(.indexat 12461            )
+(stmts@,1,../src/narry/compat/numbers.nim
+ (import
+  (kv sysvq0asl "../../../../../root/.local/nimony/lib/std/system.nim")
+  (kv rowol6ywc1 "../src/narry/compat/rows.nim")
+  (kv faignbvsy1 "../src/narry/compat/failing.nim")
+  (kv han3pnodj "../src/narry/compat/handing.nim")
+  (kv assy765wm "../../../../../root/.local/nimony/lib/std/assertions.nim"))
+ (stmts@,1,../src/narry/compat/canfail.nim
+  (stmts@2,9
+   (pragmas@2
+    (pragma canFail)
+    (kv@N raises~6 ArrayError@2))))
+ (const@8,12 :nowhere.0. . .
+  (i@5,~I 64)
+  (suf@A 8 "i64"))
+ (stmts@2,a
+  (stmts@2,1)
+  (type@B,4 :Release.0.~9 x . .
+   (proctype@7
+    (notnil)
+    (params
+     (param@1 :owner.0 . .
+      (pointer@7
+       (notnil)).)).
+    (pragmas@H
+     (cdecl@2))))
+  (type@E,7 :Numbers.0.~C x
+   (typevars~4
+    (typevar@1 :T.0. . . . .))
+   (pragmas
+    (destroy =destroy.0.)
+    (wasmoved =wasMoved.0.)
+    (dup =dup.0.)
+    (copy =copy.0.))
+   (object@2 .
+    (fld~C,2 :first.0 . .
+     (ptr@H,17,../src/narry/compat/rows.nim
+      (uarray@I T.0.@H,k,../src/narry/compat/numbers.nim)
+      (notnil)).)
+    (fld~C,3 :count.0 . .
+     (i@7 64).)
+    (fld~C,4 :lent.0 . .
+     (bool@6).)
+    (fld~C,5 :release.0 . .
+     (proctype@E,~8
+      (notnil)
+      (params
+       (param@1 :owner.0 . .
+        (pointer@7
+         (notnil)).)).
+      (pragmas@H
+       (cdecl@2))).)
+    (fld~C,6 :owner.0 . .
+     (pointer@7
+      (notnil)).)))
+  (proc@,F :nobody.0.@5 . . .
+   (params@B
+    (param@1 :owner.1 . .
+     (pointer@7
+      (notnil)).)).
+   (pragmas@S
+    (cdecl@2)).
+   (stmts@q
+    (discard .)))
+  (proc@,H :=wasMoved.0.@5 x .
+   (typevars@H
+    (typevar@1 :T.1. . . . .))
+   (params@K
+    (param@1 :x.0 . .
+     (mut@3
+      (at@B Numbers.0.~7 T.1.@1)).)).
+   (pragmas@e
+    (inline@2)).
+   (stmts@2,1
+    (asgn@8
+     (dot~7 x.0~1 count.0 0 "numeec8t01")0@2)
+    (asgn@7,1
+     (dot~6 x.0~1 lent.0 0 "numeec8t01")
+     (false@2))))
+  (proc@,K :=destroy.0.@5 x .
+   (typevars@G
+    (typevar@1 :T.2. . . . .))
+   (params@J
+    (param@1 :x.1 . .
+     (at@A Numbers.0.~7 T.2.@1).)). . .
+   (stmts@2,1
+    (if
+     (elif@3
+      (dot@1 x.1~1 lent.0 0 "numeec8t01")
+      (stmts@8
+       (call@9
+        (dot~8 x.1~1 release.0 0 "numeec8t01")
+        (dot@2 x.1~1 owner.0 0 "numeec8t01"))))
+     (elif@5,1
+      (expr@2,1o,/root/.local/nimony/lib/std/system/comparisons.nim
+       (lt@2,1
+        (i@C,~d 64)0@J,x,../src/narry/compat/numbers.nim
+        (dot@A,x,../src/narry/compat/numbers.nim x.1~1 count.0 0 "numeec8t01")))
+      (stmts~3,1
+       (stmts@M
+        (call@7 dealloc.1.sysvq0asl~7
+         (cast@1
+          (pointer@5
+           (notnil))
+          (dot@F x.1~1 first.0 0 "numeec8t01")))))))))
+  (proc@,P :=copy.0.@5 x .
+   (typevars@D
+    (typevar@1 :T.3. . . . .))
+   (params@G
+    (param@1 :dest.0 . .
+     (mut@6
+      (at@B Numbers.0.~7 T.3.@1)).)
+    (param@N :source.0 . .
+     (at@F Numbers.0.~7 T.3.@1).)).
+   (pragmas@x
+    (error@2)). .)
+  (proc@,Q :=dup.0.@5 x .
+   (typevars@C
+    (typevar@1 :T.4. . . . .))
+   (params@F
+    (param@1 :x.2 . .
+     (at@A Numbers.0.~7 T.4.@1).))
+   (at@O Numbers.0.~7 T.4.@1)
+   (pragmas@h
+    (error@2)). .)
+  (proc@,U :noNumbers.0.@5 x .
+   (typevars@F
+    (typevar@1 :T.5. . . . .))
+   (params@I)
+   (at@B Numbers.0.~7 T.5.@1)
+   (pragmas@X
+    (inline@2)).
+   (stmts@2,1
+    (result@7 :result.0 . .
+     (at@2,~1 Numbers.0.~7 T.5.@1).@3,~1)
+    (asgn@7 result.0~7
+     (oconstr@C
+      (at~A,~1 Numbers.0.~7 T.5.@1)
+      (kv@6 first.0~5
+       (cast@2
+        (ptr@H,17,../src/narry/compat/rows.nim
+         (uarray@I T.5.@e,16,../src/narry/compat/numbers.nim)
+         (notnil))nowhere.0.@D))
+      (kv@a count.0~5 0@2)
+      (kv@j lent.0~4
+       (false@2))
+      (kv@z release.0~7 nobody.0.@2)
+      (kv@1E owner.0~5
+       (cast@2
+        (pointer@5
+         (notnil))nowhere.0.@E))))
+    (ret@1n result.0)))
+  (proc@,X :newNumbers.0.@5 x .
+   (typevars@G
+    (typevar@1 :T.6. . . . .))
+   (params@J
+    (param@1 :n.0 . .
+     (i@3 64).)
+    (param@9 :zeros.0 . .
+     (bool@B,1C,/root/.local/nimony/lib/std/system/basic_types.nim)
+     (false@8)))
+   (at@W Numbers.0.~7 T.6.@1)
+   (pragmas@t
+    (inline@2)
+    (raises@L,A,../src/narry/compat/canfail.nim
+     (ref@L,M,../src/narry/compat/failing.nim ArrayError.Obj.0.faignbvsy1@4
+      (notnil)))).
+   (stmts@2,1
+    (result@4 :result.1 . .
+     (at@Q,~1 Numbers.0.~7 T.6.@1).@R,~1)
+    (let@4 :bytes.0 . .
+     (i@5,~O 64)
+     (mul@A
+      (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)n.0~2
+      (sizeof@8 T.6.@1)))
+    (var@4,1 :place.0 . .
+     (i@5,~P 64)nowhere.0.@8)
+    (if@,2
+     (elif@3
+      (expr@2,1o,/root/.local/nimony/lib/std/system/comparisons.nim
+       (lt@2,1
+        (i@C,~d 64)0@B,1B,../src/narry/compat/numbers.nim n.0@7,1B,../src/narry/compat/numbers.nim))
+      (stmts~1,1
+       (stmts@M
+        (asgn@6 place.0~6
+         (expr
+          (stmts@2)
+          (if@1
+           (elif@3 zeros.0
+            (expr@7
+             (cast
+              (i@5 64)
+              (call@G alloc0.1.sysvq0asl~6 bytes.0@1))))
+           (else@Z
+            (expr@6
+             (cast
+              (i@5 64)
+              (call@F alloc.1.sysvq0asl~5 bytes.0@1))))))))
+       (if@,2
+        (elif@3
+         (eq@6
+          (i@H,12,/root/.local/nimony/lib/std/system/comparisons.nim 64)place.0~6 0@3)
+         (stmts@C
+          (call@4 fail.0.faignbvsy1~4
+           (infix@N &.3.sysvq0asl
+            (infix~5 &.3.sysvq0asl "no memory for "~H
+             (prefix@2 $.6.sysvq0asl n.0@1))" numbers"@2))))))))
+    (asgn@7,6 result.1~7
+     (oconstr@C
+      (at@B,~7 Numbers.0.~7 T.6.@1)
+      (kv@6 first.0~5
+       (cast@2
+        (ptr@H,17,../src/narry/compat/rows.nim
+         (uarray@I T.6.@e,1F,../src/narry/compat/numbers.nim)
+         (notnil))place.0@D))
+      (kv@Y count.0~5 n.0@2)
+      (kv@h lent.0~4
+       (false@2))
+      (kv@x release.0~7 nobody.0.@2)
+      (kv@1C owner.0~5
+       (cast@2
+        (pointer@5
+         (notnil))nowhere.0.@E))))
+    (ret@1l,6 result.1)))
+  (proc@,g :borrowedNumbers.0.@5 x .
+   (typevars@L
+    (typevar@1 :T.7. . . . .))
+   (params@O
+    (param@1 :first.0 . .
+     (pointer@7
+      (notnil)).)
+    (param@H :n.1 . .
+     (i@3 64).)
+    (param@P :release.0 . .
+     (proctype~V,~c
+      (notnil)
+      (params
+       (param@1 :owner.0 . .
+        (pointer@7
+         (notnil)).)).
+      (pragmas@H
+       (cdecl@2))).)
+    (param@h :owner.2 . .
+     (pointer@7
+      (notnil)).))
+   (at@15 Numbers.0.~7 T.7.@1).@16 .
+   (stmts@2,1
+    (result :result.2 . .
+     (at@13,~1 Numbers.0.~7 T.7.@1).@14,~1)
+    (asgn@7,2 result.2~7
+     (oconstr@C
+      (at@k,~3 Numbers.0.~7 T.7.@1)
+      (kv@6 first.0~5
+       (expr
+        (stmts@2)
+        (if@1
+         (elif@3
+          (expr@2,1o,/root/.local/nimony/lib/std/system/comparisons.nim
+           (lt@2,1
+            (i@C,~d 64)0@b,1K,../src/narry/compat/numbers.nim n.1@X,1K,../src/narry/compat/numbers.nim))
+          (expr@7
+           (cast
+            (ptr@H,17,../src/narry/compat/rows.nim
+             (uarray@I T.7.@n,1K,../src/narry/compat/numbers.nim)
+             (notnil))first.0@D)))
+         (else@U
+          (expr@6
+           (cast
+            (ptr@H,17,../src/narry/compat/rows.nim
+             (uarray@I T.7.@n,1K,../src/narry/compat/numbers.nim)
+             (notnil))nowhere.0.@D))))))
+      (kv@1C count.0~5 n.1@2)
+      (kv@1L lent.0~4
+       (true@2))
+      (kv@8,1 release.0~7 release.0@2)
+      (kv@O,1 owner.0~5 owner.2@2)))
+    (ret@j,3 result.2)))
+  (proc@,m :len.0.@5 x .
+   (typevars@9
+    (typevar@1 :T.8. . . . .))
+   (params@C
+    (param@1 :x.3 . .
+     (at@A Numbers.0.~7 T.8.@1).))
+   (i@H 64)
+   (pragmas@X
+    (inline@2)).
+   (stmts@k
+    (result@1 :result.3 . .
+     (i~a,~c 64).~a,~c)
+    (asgn@1 result.3
+     (dot x.3~1 count.0 0 "numeec8t01"))
+    (ret@1 result.3)))
+  (proc@,o :rowOf.0.@5 x .
+   (typevars@B
+    (typevar@1 :T.9. . . . .))
+   (params@E
+    (param@1 :x.4 . .
+     (at@A Numbers.0.~7 T.9.@1).))
+   (ptr@H,17,../src/narry/compat/rows.nim
+    (uarray@I T.9.@N,1P,../src/narry/compat/numbers.nim)
+    (notnil))
+   (pragmas@c
+    (inline@2)).
+   (stmts@p
+    (result@1 :result.4 . .
+     (ptr@H,17,../src/narry/compat/rows.nim
+      (uarray@I T.9.@N,1P,../src/narry/compat/numbers.nim)
+      (notnil)).@H,17,../src/narry/compat/rows.nim)
+    (asgn@1 result.4
+     (dot x.4~1 first.0 0 "numeec8t01"))
+    (ret@1 result.4)))
+  (proc@,q :rowToWrite.0.@5 x .
+   (typevars@G
+    (typevar@1 :T.10. . . . .))
+   (params@J
+    (param@1 :x.5 . .
+     (mut@3
+      (at@B Numbers.0.~7 T.10.@1)).))
+   (ptr@H,17,../src/narry/compat/rows.nim
+    (uarray@I T.10.@R,1R,../src/narry/compat/numbers.nim)
+    (notnil))
+   (pragmas@l
+    (inline@2)).
+   (stmts@y
+    (result@1 :result.5 . .
+     (ptr@H,17,../src/narry/compat/rows.nim
+      (uarray@I T.10.@R,1R,../src/narry/compat/numbers.nim)
+      (notnil)).@H,17,../src/narry/compat/rows.nim)
+    (asgn@1 result.5
+     (dot x.5~1 first.0 0 "numeec8t01"))
+    (ret@1 result.5)))
+  (proc@,s :\5B\5D.0.@5 x .
+   (typevars@A
+    (typevar@1 :T.11. . . . .))
+   (params@D
+    (param@1 :x.6 . .
+     (at@A Numbers.0.~7 T.11.@1).)
+    (param@G :i.0 . .
+     (i@3 64).))T.11.@P
+   (pragmas@e
+    (inline@2)).
+   (stmts@2,1
+    (result :result.6 . . T.11.@N,~1 .@N,~1)
+    (stmts@2,R,/root/.local/nimony/lib/std/assertions.nim
+     (stmts@2,6
+      (if
+       (elif@3
+        (not
+         (and@I,1V,../src/narry/compat/numbers.nim
+          (expr@2,1k,/root/.local/nimony/lib/std/system/comparisons.nim
+           (le@2,1
+            (i@D,~e 64)0@G,1V,../src/narry/compat/numbers.nim i.0@B,1V,../src/narry/compat/numbers.nim))
+          (lt@6
+           (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)i.0~2
+           (dot@3 x.6~1 count.0 0 "numeec8t01"))))
+        (stmts~1,1
+         (call@G failedAssertImpl.0.assy765wm~G ""@D,~8))))))
+    (asgn@7,2 result.6
+     (pat~6
+      (dot x.6~1 first.0 0 "numeec8t01")i.0@7))
+    (ret@8,2 result.6)))
+  (proc@,w :\5B\5D=.0.@5 x .
+   (typevars@B
+    (typevar@1 :T.12. . . . .))
+   (params@E
+    (param@1 :x.7 . .
+     (mut@3
+      (at@B Numbers.0.~7 T.12.@1)).)
+    (param@K :i.1 . .
+     (i@3 64).)
+    (param@S :v.0 . . T.12.@3 .)).
+   (pragmas@m
+    (inline@2)).
+   (stmts@2,1
+    (stmts@2,R,/root/.local/nimony/lib/std/assertions.nim
+     (stmts@2,6
+      (if
+       (elif@3
+        (not
+         (and@I,1Y,../src/narry/compat/numbers.nim
+          (expr@2,1k,/root/.local/nimony/lib/std/system/comparisons.nim
+           (le@2,1
+            (i@D,~e 64)0@G,1Y,../src/narry/compat/numbers.nim i.1@B,1Y,../src/narry/compat/numbers.nim))
+          (lt@6
+           (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)i.1~2
+           (dot@3 x.7~1 count.0 0 "numeec8t01"))))
+        (stmts~1,1
+         (call@G failedAssertImpl.0.assy765wm~G ""@D,~8))))))
+    (stmts@2,h,/root/.local/nimony/lib/std/system.nim
+     (asgn@7
+      (pat~6
+       (dot@5,1Z,../src/narry/compat/numbers.nim x.7~1 first.0 0 "numeec8t01")i.1@C,1Z,../src/narry/compat/numbers.nim)v.0@H,1Z,../src/narry/compat/numbers.nim)))))
+ (template@,1a :at.0.@9 x .
+  (typevars@C
+   (typevar@1 :T.13. . . . .))
+  (params@F
+   (param@1 :x.8 . .
+    (at@A Numbers.0.~7 T.13.@1).)
+   (param@G :i.2 . .
+    (i@3 64).))
+  (pointer@P
+   (notnil)).@P .
+  (stmts@2,1
+   (cast@,1
+    (pointer@5
+     (notnil))
+    (addr@J
+     (pat@5
+      (call rowOf.0.~5 x.8@1)i.2@4)))))
+ (comment@S,e pointer.0.sysvq0asl Row.0.Ioyv8ol.~C,5 int.0.sysvq0asl~F,6 bool.0.sysvq0asl~G,7 Release.0.~D,8 pointer.0.sysvq0asl~F,9 pointer.0.sysvq0asl~7,B int.0.sysvq0asl~3,T false.0.sysvq0asl~3,T ArrayError.0.faignbvsy1@T,A,../src/narry/compat/canfail.nim pointer.0.sysvq0asl@6,c int.0.sysvq0asl@I,c Release.0.@W,c pointer.0.sysvq0asl@m,c int.0.sysvq0asl~9,i Row.0.Igwytbi1.~6,k Row.0.I1b7z0w1.~2,m int.0.sysvq0asl@6,o int.0.sysvq0asl@B,s int.0.sysvq0asl@6,w pointer.0.sysvq0asl~3,w false.0.sysvq0asl~3,w >.0.sysvq0asl~B,I pointer.0.sysvq0asl@D,J Numbers.0.~F,R T.5.~7,R Row.0.Ia2rbr11.@B,R false.0.sysvq0asl@B,R pointer.0.sysvq0asl@1G,R >.0.sysvq0asl~J,W int.0.sysvq0asl@M,X int.0.sysvq0asl@r,X Numbers.0.~F,a T.6.~7,a Row.0.I2r8955.@B,a false.0.sysvq0asl@B,a pointer.0.sysvq0asl@1E,a Numbers.0.~F,f T.7.~7,f >.0.sysvq0asl@7,f Row.0.I9l4xyx1.@K,f Row.0.I9l4xyx1.@k,f true.0.sysvq0asl@k,f >=.0.sysvq0asl~F,q assert.0.assy765wm~O,q >=.0.sysvq0asl~F,t assert.0.assy765wm~O,t \5B\5D=.4.sysvq0asl~N,u pointer.0.sysvq0asl~L,y))(.index@,1,../src/narry/compat/numbers.nim
+ (h nowhere.0. 516)
+ (x@2,a Release.0. 88)
+ (x@2,a Numbers.0. 170)
+ (h@C,h T.0. 43)
+ (h@2,a nobody.0. 628)
+ (x@2,a =wasMoved.0. 165)
+ (h@J,r T.1. 46)
+ (x@2,a =destroy.0. 292)
+ (h@I,u T.2. 45)
+ (x@2,a =copy.0. 729)
+ (h@F,z T.3. 42)
+ (x@2,a =dup.0. 213)
+ (h@E,10 T.4. 41)
+ (x@2,a noNumbers.0. 164)
+ (h@H,14 T.5. 46)
+ (x@2,a newNumbers.0. 663)
+ (h@I,17 T.6. 47)
+ (x@2,a borrowedNumbers.0. 2110)
+ (h@N,1G T.7. 52)
+ (x@2,a len.0. 1434)
+ (h@B,1M T.8. 40)
+ (x@2,a rowOf.0. 293)
+ (h@D,1O T.9. 42)
+ (x@2,a rowToWrite.0. 525)
+ (h@I,1Q T.10. 47)
+ (x@2,a \5B\5D.0. 543)
+ (h@C,1S T.11. 43)
+ (x@2,a \5B\5D=.0. 932)
+ (h@D,1W T.12. 44)
+ (x at.0. 1065)
+ (h@C,1a T.13. 42))

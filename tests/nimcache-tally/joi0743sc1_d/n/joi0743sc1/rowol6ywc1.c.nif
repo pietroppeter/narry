@@ -1,0 +1,11 @@
+(.nif27)
+(.indexat 204              )
+(stmts@,1,../src/narry/compat/rows.nim
+ (type@M,1d :Row.0.Iob50d2.cpuy20tdr1 .
+  (aptr~5,~X
+   (bool@6,X)))
+ (type@L,1d :Row.0.Igqaj3c. .
+  (aptr~4,~X
+   (u@5,X 8))))(.index@,1,../src/narry/compat/rows.nim
+ (h Row.0.Iob50d2.cpuy20tdr1 76)
+ (h Row.0.Igqaj3c. 69))

@@ -1,0 +1,551 @@
+(.nif27)
+(.indexat 7119             )
+(stmts
+ (arch x64)
+ (type :ClockId.0.
+  (i 32))
+ (type :Time.0.
+  (i 64))
+ (type :Timespec.0.
+  (object
+   (fld :tv_sec.0
+    (i 64))
+   (fld :tv_nsec.0
+    (i 64))))
+ (type :IOVec.0.
+  (object
+   (fld :iov_base.0
+    (ptr
+     (void)))
+   (fld :iov_len.0
+    (u 64))))
+ (type :SockLen.0.
+  (u 32))
+ (type :InAddr.0.
+  (object
+   (fld :s_addr.0
+    (u 32))))
+ (type :InAddrScalar.0.
+  (u 32))
+ (type :`t.0.IAiS32AimportcSUintUZZSEAnoconvZAfalseZAR31.
+  (proctype
+   (params
+    (param :`p0.0
+     (rdi)
+     (i 32)))
+   (result)
+   (clobber
+    (rax)
+    (rsi)
+    (rdx)
+    (rcx)
+    (r8)
+    (r9)
+    (r10)
+    (r11))))
+ (type :Sighandler.0.
+  (proctype
+   (params
+    (param :`p0.0
+     (rdi)
+     (i 32)))
+   (result)
+   (clobber
+    (rax)
+    (rsi)
+    (rdx)
+    (rcx)
+    (r8)
+    (r9)
+    (r10)
+    (r11))))
+ (type :FileHandle.0.
+  (i 32))
+ (type :SocketHandle.0.
+  (i 32))
+ (type :Pid.0.
+  (i 32))
+ (type :Uid.0.
+  (u 32))
+ (type :Gid.0.
+  (u 32))
+ (type :PollFd.0.
+  (object
+   (fld :fd.0
+    (i 32))
+   (fld :events.0
+    (i 16))
+   (fld :revents.0
+    (i 16))))
+ (type :`t.0.IAarrayAuS64ZS16.decf3yauh1
+  (array
+   (u 64)16))
+ (type :Sockaddr_storage.0.
+  (object
+   (fld :abi.0
+    (array
+     (u 64)16))))
+ (type :TSa_Family.0.
+  (u 16))
+ (type :`t.0.IAarrayAcS8ZS8.bifclrc6u1
+  (array
+   (c 8)8))
+ (type :Sockaddr_in.0.
+  (object
+   (fld :sin_family.0
+    (u 16))
+   (fld :sin_port.0
+    (u 16))
+   (fld :sin_addr.0
+    (object
+     (fld :s_addr.0
+      (u 32))))
+   (fld :sin_zero.0
+    (array
+     (c 8)8))))
+ (type :`t.0.IAarrayAcS8ZS256.
+  (array
+   (c 8)256))
+ (type :SockAddr.0.
+  (object
+   (fld :sa_family.0
+    (u 16))
+   (fld :sa_data.0
+    (array
+     (c 8)256))))
+ (type :Tmsghdr.0.
+  (object
+   (fld :msg_name.0
+    (ptr
+     (void)))
+   (fld :msg_namelen.0
+    (u 32))
+   (fld :msg_iov.0
+    (ptr IOVec.0.))
+   (fld :msg_iovlen.0
+    (u 64))
+   (fld :msg_control.0
+    (ptr
+     (void)))
+   (fld :msg_controllen.0
+    (u 64))
+   (fld :msg_flags.0
+    (i 32))))
+ (type :UCred.0.
+  (object
+   (fld :pid.0
+    (i 32))
+   (fld :uid.0
+    (u 32))
+   (fld :gid.0
+    (u 32))))
+ (type :Mode.0.
+  (u 32))
+ (type :Off.0.
+  (i 64))
+ (type :Dev.0.
+  (u 64))
+ (type :Ino.0.
+  (u 64))
+ (type :`t.0.IAarrayAiS64ZS3.dir38pj6l
+  (array
+   (i 64)3))
+ (type :Stat.0.
+  (object
+   (fld :st_dev.0
+    (u 64))
+   (fld :st_ino.0
+    (u 64))
+   (fld :st_nlink.0
+    (u 64))
+   (fld :st_mode.0
+    (u 32))
+   (fld :st_uid.0
+    (u 32))
+   (fld :st_gid.0
+    (u 32))
+   (fld :pad0.0
+    (i 32))
+   (fld :st_rdev.0
+    (u 64))
+   (fld :st_size.0
+    (i 64))
+   (fld :st_blksize.0
+    (i 64))
+   (fld :st_blocks.0
+    (i 64))
+   (fld :st_atim.0
+    (object
+     (fld :tv_sec.0
+      (i 64))
+     (fld :tv_nsec.0
+      (i 64))))
+   (fld :st_mtim.0
+    (object
+     (fld :tv_sec.0
+      (i 64))
+     (fld :tv_nsec.0
+      (i 64))))
+   (fld :st_ctim.0
+    (object
+     (fld :tv_sec.0
+      (i 64))
+     (fld :tv_nsec.0
+      (i 64))))
+   (fld :glibcReserved.0
+    (array
+     (i 64)3))))
+ (type :`t.0.IAarrayAuS8ZS4096.dir38pj6l
+  (array
+   (u 8)4096))
+ (type :DirStream.0.
+  (object
+   (fld :isOpen.0
+    (bool))
+   (fld :fd.0
+    (i 32))
+   (fld :bpos.0
+    (i 32))
+   (fld :nread.0
+    (i 32))
+   (fld :cookie.0
+    (i 64))
+   (fld :buf.0
+    (array
+     (u 8)4096))))
+ (type :CChar.0.
+  (i 8))
+ (type :CCharArray.0.
+  (aptr
+   (ptr
+    (i 8))))
+ (syproc :close`sys.0.
+  (params
+   (param :`p0.0
+    (rdi)
+    (i 32)))
+  (result :`ret.0
+   (rax)
+   (i 32))
+  (clobber
+   (rcx)
+   (r11))3)
+ (syproc :munmap`sys.0.
+  (params
+   (param :`p0.0
+    (rdi)
+    (ptr
+     (void)))
+   (param :`p1.0
+    (rsi)
+    (u 64)))
+  (result :`ret.0
+   (rax)
+   (i 32))
+  (clobber
+   (rcx)
+   (r11))11)
+ (syproc :open`sys.0.
+  (params
+   (param :`p0.0
+    (rdi)
+    (aptr
+     (c 8)))
+   (param :`p1.0
+    (rsi)
+    (i 32))
+   (param :`p2.0
+    (rdx)
+    (u 32)))
+  (result :`ret.0
+   (rax)
+   (i 32))
+  (clobber
+   (rcx)
+   (r11))2)
+ (syproc :ftruncate`sys.0.
+  (params
+   (param :`p0.0
+    (rdi)
+    (i 32))
+   (param :`p1.0
+    (rsi)
+    (i 64)))
+  (result :`ret.0
+   (rax)
+   (i 32))
+  (clobber
+   (rcx)
+   (r11))77)
+ (syproc :fstat`sys.0.
+  (params
+   (param :`p0.0
+    (rdi)
+    (i 32))
+   (param :`p1.0
+    (rsi)
+    (ptr Stat.0.)))
+  (result :`ret.0
+   (rax)
+   (i 32))
+  (clobber
+   (rcx)
+   (r11))5)
+ (syproc :mmap`sys.0.
+  (params
+   (param :`p0.0
+    (rdi)
+    (ptr
+     (void)))
+   (param :`p1.0
+    (rsi)
+    (u 64))
+   (param :`p2.0
+    (rdx)
+    (i 32))
+   (param :`p3.0
+    (r10)
+    (i 32))
+   (param :`p4.0
+    (r8)
+    (i 32))
+   (param :`p5.0
+    (r9)
+    (i 64)))
+  (result :`ret.0
+   (rax)
+   (ptr
+    (void)))
+  (clobber
+   (rcx)
+   (r11))9)
+ (syproc :unlink`sys.0.
+  (params
+   (param :`p0.0
+    (rdi)
+    (aptr
+     (c 8))))
+  (result :`ret.0
+   (rax)
+   (i 32))
+  (clobber
+   (rcx)
+   (r11))87)
+ (syproc :fallocate`sys.0.
+  (params
+   (param :`p0.0
+    (rdi)
+    (i 32))
+   (param :`p1.0
+    (rsi)
+    (i 32))
+   (param :`p2.0
+    (rdx)
+    (i 64))
+   (param :`p3.0
+    (r10)
+    (i 64)))
+  (result :`ret.0
+   (rax)
+   (i 32))
+  (clobber
+   (rcx)
+   (r11))285)
+ (syproc :nanosleep`sys.0.
+  (params
+   (param :`p0.0
+    (rdi)
+    (ptr Timespec.0.))
+   (param :`p1.0
+    (rsi)
+    (ptr Timespec.0.)))
+  (result :`ret.0
+   (rax)
+   (i 32))
+  (clobber
+   (rcx)
+   (r11))35)
+ (proc :posix_fallocate.0.
+  (params
+   (param :`p0.0
+    (rdi)
+    (i 32))
+   (param :`p1.0
+    (rsi)
+    (i 64))
+   (param :`p2.0
+    (rdx)
+    (i 64)))
+  (result :`ret.0
+   (rax)
+   (i 32))
+  (clobber
+   (rax)
+   (rcx)
+   (r8)
+   (r9)
+   (r10)
+   (r11))
+  (stmts
+   (push
+    (r12))
+   (push
+    (r13))
+   (push
+    (r14))
+   (push
+    (r15))
+   (sub
+    (rsp)8)
+   (mov
+    (r12)`p0.0)
+   (kill `p0.0)
+   (var :a1.14
+    (r12)
+    (i 32))
+   (mov
+    (r13)`p1.0)
+   (kill `p1.0)
+   (var :a2.13
+    (r13)
+    (i 64))
+   (mov
+    (r14)`p2.0)
+   (kill `p2.0)
+   (var :a3.2
+    (r14)
+    (i 64))
+   (var :result.10
+    (r15)
+    (i 32))
+   (prepare fallocate`sys.0.
+    (mov
+     (rdi)a1.14)
+    (mov
+     (arg `p0.0)
+     (rdi))
+    (mov
+     (rsi)0)
+    (mov
+     (arg `p1.0)
+     (rsi))
+    (mov
+     (rdx)a2.13)
+    (mov
+     (arg `p2.0)
+     (rdx))
+    (mov
+     (rcx)a3.2)
+    (mov
+     (arg `p3.0)
+     (rcx))
+    (syscall)
+    (mov
+     (rax)
+     (res `ret.0)))
+   (mov
+    (rdi)
+    (rax))
+   (var :`x.0
+    (rdi)
+    (i 32))
+   (var :r.1
+    (rsi)
+    (i 64))
+   (rebind :r.1
+    (i 32)
+    (rsi))
+   (mov r.1 `x.0)
+   (rebind :r.1
+    (i 64)
+    (rsi))
+   (var :`x.1
+    (rdi)
+    (i 32))
+   (test r.1 r.1)
+   (jge `L1.0)
+   (scope
+    (rebind :`x.1
+     (i 64)
+     (rdi))
+    (mov `x.1 r.1)
+    (neg `x.1)
+    (movsx `x.1 `x.1 32)
+    (rebind :`x.1
+     (i 32)
+     (rdi)))
+   (jmp `L2.0)
+   (lab :`L1.0)
+   (scope
+    (rebind :`x.1
+     (i 64)
+     (rdi))
+    (mov `x.1 0)
+    (rebind :`x.1
+     (i 32)
+     (rdi)))
+   (lab :`L2.0)
+   (mov result.10 `x.1)
+   (mov
+    (rax)result.10)
+   (kill a1.14)
+   (kill a2.13)
+   (kill a3.2)
+   (kill result.10)
+   (kill r.1)
+   (kill `x.1)
+   (add
+    (rsp)8)
+   (pop
+    (r15))
+   (pop
+    (r14))
+   (pop
+    (r13))
+   (pop
+    (r12))
+   (ret))))(.index
+ (x ClockId.0. 56)
+ (x Time.0. 29)
+ (x Timespec.0. 26)
+ (x IOVec.0. 93)
+ (x SockLen.0. 103)
+ (x InAddr.0. 29)
+ (x InAddrScalar.0. 60)
+ (x `t.0.IAiS32AimportcSUintUZZSEAnoconvZAfalseZAR31. 34)
+ (x Sighandler.0. 229)
+ (x FileHandle.0. 193)
+ (x SocketHandle.0. 32)
+ (x Pid.0. 34)
+ (x Uid.0. 25)
+ (x Gid.0. 25)
+ (x PollFd.0. 25)
+ (x `t.0.IAarrayAuS64ZS16.decf3yauh1 117)
+ (x Sockaddr_storage.0. 64)
+ (x TSa_Family.0. 82)
+ (x `t.0.IAarrayAcS8ZS8.bifclrc6u1 32)
+ (x Sockaddr_in.0. 60)
+ (x `t.0.IAarrayAcS8ZS256. 214)
+ (x SockAddr.0. 54)
+ (x Tmsghdr.0. 111)
+ (x UCred.0. 299)
+ (x Mode.0. 110)
+ (x Off.0. 26)
+ (x Dev.0. 25)
+ (x Ino.0. 25)
+ (x `t.0.IAarrayAiS64ZS3.dir38pj6l 25)
+ (x Stat.0. 61)
+ (x `t.0.IAarrayAuS8ZS4096.dir38pj6l 725)
+ (x DirStream.0. 65)
+ (x CChar.0. 219)
+ (x CCharArray.0. 26)
+ (x close`sys.0. 51)
+ (x munmap`sys.0. 143)
+ (x open`sys.0. 195)
+ (x ftruncate`sys.0. 231)
+ (x fstat`sys.0. 187)
+ (x mmap`sys.0. 189)
+ (x unlink`sys.0. 356)
+ (x fallocate`sys.0. 156)
+ (x nanosleep`sys.0. 266)
+ (x posix_fallocate.0. 209))

@@ -1,0 +1,468 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,outside/tally.nim
+ (comment)
+ (import@,A
+  (infix@C / narry~5
+   (bracket@1 dtypes@1 values@9 scalars@H ops@Q shapes@V concepts@d)))
+ (import@,B
+  (infix@J /
+   (infix~7 / narry~5 compat@1)failing@1))
+ (import@,C
+  (infix@J /
+   (infix~7 / narry~5 compat@1)cpubackend@1))
+ (include@,D
+  (infix@K /
+   (infix~7 / narry~5 compat@1)canfail@1))
+ (type@H,F TallyArray~C x . .
+  (object@2 .
+   (fld~H,4 inner . . CpuArray@7 .)
+   (fld~C,5 asked~5 x . int@3 .)))
+ (const@N,M tallyCapabilities~H x . .
+  (curly@4 capElementwise@1 capIndexed@H capViews@T capShaped@d capReduced@1,1 capArranged@D,1 capMultiplied@Q,1 capMasked@f,1))
+ (proc@,Q emptyTallyArray@5 x . .
+  (params@L)TallyArray@4 . .
+  (stmts@2,1
+   (comment)
+   (asgn@7,1 result~7
+    (oconstr@C TallyArray~A
+     (kv@6 inner~5
+      (call@F emptyCpuArray~D))
+     (kv@U asked~5 0@2)))))
+ (const@6,U most . . . 1000000@7)
+ (proc@,V upTo@5 . . .
+  (params@9
+   (param@1 asked . . int@7 .))int@E . .
+  (stmts@T
+   (expr
+    (stmts)
+    (if@1
+     (elif@3
+      (infix@6 > asked~6 most@2)most@E)
+     (else@M asked@6)))))
+ (proc@,X after@5 . . .
+  (params@A
+   (param@1 inner . . CpuArray@7 .)
+   (param@I asked . . int@7 .))TallyArray@V . .
+  (stmts@2,1
+   (comment)
+   (asgn@7,1 result~7
+    (oconstr@C TallyArray~A
+     (kv@6 inner~5 inner@2)
+     (kv@K asked~5
+      (call@6 upTo~4
+       (infix@7 \2B asked~6 1@2)))))))
+ (proc@,c dtype@5 x . .
+  (params@B
+   (param@1 a . . TallyArray@3 .))DType@H . .
+  (stmts@a
+   (call@5 dtype~5
+    (dot@2 a~1 inner@1))))
+ (proc@,d shape@5 x . .
+  (params@B
+   (param@1 a . . TallyArray@3 .))
+  (at@K seq~3 int@1). .
+  (stmts@d
+   (call@5 shape~5
+    (dot@2 a~1 inner@1))))
+ (proc@,e load@5 x . .
+  (params@A
+   (param@1 a . .
+    (mut@3 TallyArray@4).)
+   (param@K v . . Values@3 .)).
+  (pragmas@f canFail@2).
+  (stmts@2,1
+   (call@4 load~4
+    (dot@2 a~1 inner@1)v@A)
+   (asgn@8,1
+    (dot~7 a~1 asked@1)0@2)))
+ (proc@,h values@5 x . .
+  (params@C
+   (param@1 a . . TallyArray@3 .))Values@H
+  (pragmas@a canFail@2).
+  (stmts@o
+   (call@6 values~6
+    (dot@2 a~1 inner@1))))
+ (proc@,i copy@5 x . .
+  (params@A
+   (param@1 a . . TallyArray@3 .))TallyArray@H
+  (pragmas@c canFail@2).
+  (stmts@q
+   (call@5 after~5
+    (call@5 copy~4
+     (dot@2 a~1 inner@1))
+    (dot@H a~1 asked@1))))
+ (proc@,j fill@5 x . .
+  (params@A
+   (param@1 a . .
+    (mut@3 TallyArray@4).)
+   (param@K dtype . . DType@7 .)
+   (param@Y shape . .
+    (at@A seq~3 int@1).)
+   (param@p s . . Scalar@3 .)).
+  (pragmas@1A canFail@2).
+  (stmts@2,1
+   (call@4 fill~4
+    (dot@2 a~1 inner@1)dtype@A shape@H s@O)
+   (asgn@8,1
+    (dot~7 a~1 asked@1)0@2)))
+ (proc@,o unary@5 x . .
+  (params@B
+   (param@1 op . . UnaryOp@4 .)
+   (param@E a . . TallyArray@3 .))TallyArray@U
+  (pragmas@q canFail@2).
+  (stmts@14
+   (call@5 after~5
+    (call@6 unary~5 op@1
+     (dot@6 a~1 inner@1))
+    (dot@M a~1 asked@1))))
+ (proc@,p binary@5 x . .
+  (params@C
+   (param@1 op . . BinaryOp@4 .)
+   (param@F a . . TallyArray@6 .)
+   (param@I b . . TallyArray@3 .))TallyArray@Y
+  (pragmas@v canFail@2).
+  (stmts@2,1
+   (call@5 after~5
+    (call@7 binary~6 op@1
+     (dot@6 a~1 inner@1)
+     (dot@F b~1 inner@1))
+    (infix@d \2B
+     (dot~7 a~1 asked@1)
+     (dot@3 b~1 asked@1)))))
+ (proc@,r astype@5 x . .
+  (params@C
+   (param@1 a . . TallyArray@3 .)
+   (param@G to . . DType@4 .)
+   (param@R copy . . bool@6 .))TallyArray@e
+  (pragmas@11 canFail@2).
+  (stmts@2,1
+   (call@5 after~5
+    (call@7 astype~6
+     (dot@2 a~1 inner@1)to@A copy@E)
+    (dot@T a~1 asked@1))))
+ (proc@,t select@5 x . .
+  (params@C
+   (param@1 c . . TallyArray@9 .)
+   (param@4 a . . TallyArray@6 .)
+   (param@7 b . . TallyArray@3 .))TallyArray@N
+  (pragmas@k canFail@2).
+  (stmts@2,1
+   (call@5 after~5
+    (call@7 select~6
+     (dot@2 c~1 inner@1)
+     (dot@B a~1 inner@1)
+     (dot@K b~1 inner@1))
+    (infix@s \2B
+     (infix~A \2B
+      (dot~7 c~1 asked@1)
+      (dot@3 a~1 asked@1))
+     (dot@3 b~1 asked@1)))))
+ (proc@,x item@5 x . .
+  (params@A
+   (param@1 a . . TallyArray@3 .)
+   (param@G index . .
+    (at@G openArray~9 int@1).))Scalar@e
+  (pragmas@v canFail@2).
+  (stmts@19
+   (call@4 item~4
+    (dot@2 a~1 inner@1)index@A)))
+ (proc@,y setItem@5 x . .
+  (params@D
+   (param@1 a . .
+    (mut@3 TallyArray@4).)
+   (param@K index . .
+    (at@G openArray~9 int@1).)
+   (param@h s . . Scalar@3 .)).
+  (pragmas@15 canFail@2).
+  (stmts@2,1
+   (call@7 setItem~7
+    (dot@2 a~1 inner@1)index@A s@H)
+   (asgn@8,1
+    (dot~7 a~1 asked@1)
+    (call@6 upTo~4
+     (infix@9 \2B
+      (dot~7 a~1 asked@1)1@2)))))
+ (proc@,11 write@5 x . .
+  (params@B
+   (param@1 a . .
+    (mut@3 TallyArray@4).)
+   (param@K b . . TallyArray@3 .)).
+  (pragmas@k canFail@2).
+  (stmts@2,1
+   (call@5 write~5
+    (dot@2 a~1 inner@1)
+    (dot@B b~1 inner@1))
+   (asgn@8,1
+    (dot~7 a~1 asked@1)
+    (call@6 upTo~4
+     (infix@J \2B
+      (infix~A \2B
+       (dot~7 a~1 asked@1)
+       (dot@3 b~1 asked@1))1@2)))))
+ (proc@,14 scatter@5 x . .
+  (params@D
+   (param@1 a . .
+    (mut@3 TallyArray@4).)
+   (param@K places . . TallyArray@8 .)
+   (param@e axis . . int@C .)
+   (param@k axes . . int@6 .)
+   (param@v b . . TallyArray@3 .)).
+  (pragmas@1N canFail@2).
+  (stmts@2,1
+   (call@7 scatter~7
+    (dot@2 a~1 inner@1)
+    (dot@G places~6 inner@1)axis@O axes@U
+    (dot@b b~1 inner@1))
+   (asgn@8,1
+    (dot~7 a~1 asked@1)
+    (call@6 upTo~4
+     (infix@Y \2B
+      (infix~A \2B
+       (infix~F \2B
+        (dot~7 a~1 asked@1)
+        (dot@8 places~6 asked@1))
+       (dot@3 b~1 asked@1))1@2)))))
+ (proc@,17 writeable@5 x . .
+  (params@F
+   (param@1 a . . TallyArray@3 .))bool@H . .
+  (stmts@d
+   (call@9 writeable~9
+    (dot@2 a~1 inner@1))))
+ (proc@,18 lock@5 x . .
+  (params@A
+   (param@1 a . .
+    (mut@3 TallyArray@4).)). . .
+  (stmts@W
+   (call@4 lock~4
+    (dot@2 a~1 inner@1))))
+ (proc@,1B strides@5 x . .
+  (params@D
+   (param@1 a . . TallyArray@3 .))
+  (at@K seq~3 int@1). .
+  (stmts@f
+   (call@7 strides~7
+    (dot@2 a~1 inner@1))))
+ (proc@,1C offset@5 x . .
+  (params@C
+   (param@1 a . . TallyArray@3 .))int@H . .
+  (stmts@Z
+   (call@6 offset~6
+    (dot@2 a~1 inner@1))))
+ (proc@,1D sharesMemory@5 x . .
+  (params@I
+   (param@1 a . . TallyArray@6 .)
+   (param@4 b . . TallyArray@3 .))bool@K . .
+  (stmts@j
+   (call@C sharesMemory~C
+    (dot@2 a~1 inner@1)
+    (dot@B b~1 inner@1))))
+ (proc@,1E memory@5 x . .
+  (params@C
+   (param@1 a . . TallyArray@3 .))Values@H
+  (pragmas@a canFail@2).
+  (stmts@o
+   (call@6 memory~6
+    (dot@2 a~1 inner@1))))
+ (proc@,1H reshape@5 x . .
+  (params@D
+   (param@1 a . . TallyArray@3 .)
+   (param@G shape . .
+    (at@A seq~3 int@1).)
+   (param@X mode . . CopyMode@6 .))TallyArray@o
+  (pragmas@1C canFail@2).
+  (stmts@2,1
+   (call@5 after~5
+    (call@8 reshape~7
+     (dot@2 a~1 inner@1)shape@A mode@H)
+    (dot@X a~1 asked@1))))
+ (proc@,1J permute@5 x . .
+  (params@D
+   (param@1 a . . TallyArray@3 .)
+   (param@G axes . .
+    (at@9 seq~3 int@1).))TallyArray@X
+  (pragmas@v canFail@2).
+  (stmts@19
+   (call@5 after~5
+    (call@8 permute~7
+     (dot@2 a~1 inner@1)axes@A)
+    (dot@Q a~1 asked@1))))
+ (proc@,1K slice@5 x . .
+  (params@B
+   (param@1 a . . TallyArray@3 .)
+   (param@G axis . . int@P .)
+   (param@M start . . int@J .)
+   (param@T stop . . int@C .)
+   (param@Z step . . int@6 .))TallyArray@l
+  (pragmas@17 canFail@2).
+  (stmts@2,1
+   (call@5 after~5
+    (call@6 slice~5
+     (dot@2 a~1 inner@1)axis@A start@G stop@N step@T)
+    (dot@h a~1 asked@1))))
+ (proc@,1M pick@5 x . .
+  (params@A
+   (param@1 a . . TallyArray@3 .)
+   (param@G axis . . int@A .)
+   (param@M at . . int@4 .))TallyArray@W
+  (pragmas@r canFail@2).
+  (stmts@2,1
+   (call@5 after~5
+    (call@5 pick~4
+     (dot@2 a~1 inner@1)axis@A at@G)
+    (dot@R a~1 asked@1))))
+ (proc@,1O broadcastTo@5 x . .
+  (params@H
+   (param@1 a . . TallyArray@3 .)
+   (param@G shape . .
+    (at@A seq~3 int@1).))TallyArray@Y
+  (pragmas@10 canFail@2).
+  (stmts@2,1
+   (call@5 after~5
+    (call@C broadcastTo~B
+     (dot@2 a~1 inner@1)shape@A)
+    (dot@V a~1 asked@1))))
+ (proc@,1Q diagonal@5 x . .
+  (params@E
+   (param@1 a . . TallyArray@3 .)
+   (param@G offset . . int@8 .))TallyArray@U
+  (pragmas@t canFail@2).
+  (stmts@17
+   (call@5 after~5
+    (call@9 diagonal~8
+     (dot@2 a~1 inner@1)offset@A)
+    (dot@T a~1 asked@1))))
+ (proc@,1T reduce@5 x . .
+  (params@C
+   (param@1 op . . ReduceOp@4 .)
+   (param@F a . . TallyArray@3 .)
+   (param@U axes . .
+    (at@9 seq~3 int@1).)
+   (param@k keepdims . . bool@A .))TallyArray@11
+  (pragmas@1O canFail@2).
+  (stmts@2,1
+   (call@5 after~5
+    (call@7 reduce~6 op@1
+     (dot@6 a~1 inner@1)axes@E keepdims@K)
+    (dot@d a~1 asked@1))))
+ (proc@,1V scan@5 x . .
+  (params@A
+   (param@1 op . . ReduceOp@4 .)
+   (param@F a . . TallyArray@3 .)
+   (param@U axis . . int@6 .))TallyArray@g
+  (pragmas@11 canFail@2).
+  (stmts@1F
+   (call@5 after~5
+    (call@5 scan~4 op@1
+     (dot@6 a~1 inner@1)axis@E)
+    (dot@R a~1 asked@1))))
+ (proc@,1Y join@5 x . .
+  (params@A
+   (param@1 parts . .
+    (at@A seq~3 TallyArray@1).)
+   (param@P axis . . int@6 .))TallyArray@b
+  (pragmas@w canFail@2).
+  (stmts@2,1
+   (var@4 inner . .
+    (at@A seq~3 CpuArray@1)
+    (prefix@N \40
+     (bracket@1)))
+   (var@4,1 asked . . . 0@8)
+   (for@4,2 parts@5
+    (unpackflat
+     (let p . . ..))
+    (stmts~2,1
+     (cmd@5
+      (dot inner~5 add@1)
+      (dot@6 p~1 inner@1))
+     (asgn@6,1 asked~6
+      (infix@8 \2B asked~6
+       (dot@3 p~1 asked@1)))))
+   (asgn@7,5 result~7
+    (call@7 after~5
+     (call@5 join~4 inner@1 axis@8)asked@K))))
+ (proc@,1f take@5 x . .
+  (params@A
+   (param@1 a . . TallyArray@C .)
+   (param@4 indices . . TallyArray@9 .)
+   (param@P axis . . int@6 .))TallyArray@b
+  (pragmas@w canFail@2).
+  (stmts@2,1
+   (call@5 after~5
+    (call@5 take~4
+     (dot@2 a~1 inner@1)
+     (dot@H indices~7 inner@1)axis@P)
+    (infix@j \2B
+     (dot~7 a~1 asked@1)
+     (dot@9 indices~7 asked@1)))))
+ (proc@,1h sort@5 x . .
+  (params@A
+   (param@1 a . . TallyArray@3 .)
+   (param@G axis . . int@6 .)
+   (param@R descending . . bool@C .))TallyArray@k
+  (pragmas@15 canFail@2).
+  (stmts@2,1
+   (call@5 after~5
+    (call@5 sort~4
+     (dot@2 a~1 inner@1)axis@A descending@G)
+    (dot@Z a~1 asked@1))))
+ (proc@,1j argsort@5 x . .
+  (params@D
+   (param@1 a . . TallyArray@3 .)
+   (param@G axis . . int@6 .)
+   (param@R descending . . bool@C .))TallyArray@k
+  (pragmas@18 canFail@2).
+  (stmts@2,1
+   (call@5 after~5
+    (call@8 argsort~7
+     (dot@2 a~1 inner@1)axis@A descending@G)
+    (dot@c a~1 asked@1))))
+ (proc@,1l search@5 x . .
+  (params@C
+   (param@1 a . . TallyArray@B .)
+   (param@4 probes . . TallyArray@8 .)
+   (param@O right . . bool@7 .))TallyArray@c
+  (pragmas@z canFail@2).
+  (stmts@2,1
+   (call@5 after~5
+    (call@7 search~6
+     (dot@2 a~1 inner@1)
+     (dot@G probes~6 inner@1)right@O)
+    (infix@l \2B
+     (dot~7 a~1 asked@1)
+     (dot@8 probes~6 asked@1)))))
+ (proc@,1p matrixProduct@5 x . .
+  (params@J
+   (param@1 a . . TallyArray@6 .)
+   (param@4 b . . TallyArray@3 .))TallyArray@K
+  (pragmas@o canFail@2).
+  (stmts@2,1
+   (call@5 after~5
+    (call@E matrixProduct~D
+     (dot@2 a~1 inner@1)
+     (dot@B b~1 inner@1))
+    (infix@g \2B
+     (dot~7 a~1 asked@1)
+     (dot@3 b~1 asked@1)))))
+ (proc@,1t writeWhere@5 x . .
+  (params@G
+   (param@1 a . .
+    (mut@3 TallyArray@4).)
+   (param@K mask . . TallyArray@9 .)
+   (param@Q b . . TallyArray@3 .)).
+  (pragmas@v canFail@2).
+  (stmts@2,1
+   (call@A writeWhere~A
+    (dot@2 a~1 inner@1)
+    (dot@E mask~4 inner@1)
+    (dot@N b~1 inner@1))
+   (asgn@8,1
+    (dot~7 a~1 asked@1)
+    (call@6 upTo~4
+     (infix@W \2B
+      (infix~A \2B
+       (infix~D \2B
+        (dot~7 a~1 asked@1)
+        (dot@6 mask~4 asked@1))
+       (dot@3 b~1 asked@1))1@2))))))

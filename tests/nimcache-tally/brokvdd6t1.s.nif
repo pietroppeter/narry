@@ -1,0 +1,7 @@
+(.nif27)
+(.indexat 800              )
+(stmts@,1,../reference/values/broadcast_shapes_values.nim
+ (import
+  (kv sysvq0asl "../../../../../root/.local/nimony/lib/std/system.nim"))
+ (const@Q,2 :broadcastShapesCases.0.~K x . string.0.sysvq0asl "narry-reference 1\0Anumpy 2.5.5\0Afunction broadcast_shapes\0Acase 2x1x3+4x1\0Atol 0\0Aarg shape0 ints 2,1,3\0Aarg shape1 ints 4,1\0Aout int64 3 \3A 2 4 3\0Acase 5+3x1+2x1x1\0Atol 0\0Aarg shape0 ints 5\0Aarg shape1 ints 3,1\0Aarg shape2 ints 2,1,1\0Aout int64 3 \3A 2 3 5\0Acase scalar+2+1x1\0Atol 0\0Aarg shape0 ints -\0Aarg shape1 ints 2\0Aarg shape2 ints 1,1\0Aout int64 2 \3A 1 2\0Acase 3\0Atol 0\0Aarg shape0 ints 3\0Aout int64 1 \3A 3\0Acase 1x0+2x1+1\0Atol 0\0Aarg shape0 ints 1,0\0Aarg shape1 ints 2,1\0Aarg shape2 ints 1\0Aout int64 2 \3A 2 0\0A"@4))(.index@,1,../reference/values/broadcast_shapes_values.nim
+ (x broadcastShapesCases.0. 177))

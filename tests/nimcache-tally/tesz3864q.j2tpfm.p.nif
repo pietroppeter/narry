@@ -1,0 +1,355 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,test_short_rows.nim
+ (comment)
+ (import@,5
+  (infix@A / std~3 assertions@1))
+ (import@,6 narry@7)
+ (import@,7
+  (infix@C / narry~5 defaults@1))
+ (include@,9
+  (infix@K /
+   (infix~7 / narry~5 compat@1)canfail@1))
+ (proc@,B sameFloat@5 . . .
+  (params@E
+   (param@1 a . . float@6 .)
+   (param@4 b . . float@3 .))bool@F . .
+  (stmts@a
+   (infix@7 or
+    (infix~5 == a~2 b@3)
+    (par@3
+     (infix@8 and
+      (infix~5 != a~2 a@3)
+      (infix@6 != b~2 b@3))))))
+ (proc@,D hard@5 . . .
+  (params@9
+   (param@1 rows . . int@F .)
+   (param@7 columns . . int@9 .)
+   (param@L backend . . Backend@9 .))Array@e
+  (pragmas@t canFail@2).
+  (stmts@2,1
+   (comment)
+   (let@4,1 nan . . .
+    (infix@A / 0.0~4 0.0@2))
+   (var@4,2 v . .
+    (at@6 seq~3 float@1)
+    (prefix@G \40
+     (bracket@1)))
+   (var@4,3 seed . . . 7@7)
+   (for@4,4
+    (infix@7 \2E\2E< 0~2
+     (infix@9 * rows~5 columns@2))
+    (unpackflat
+     (let k . . ..))
+    (stmts~2,1
+     (asgn@5 seed~5
+      (infix@O mod
+       (par~M
+        (infix@D \2B
+         (infix~7 * seed~5 1103@2)12289@2))1048576@4))
+     (if@,1
+      (elif@3
+       (infix@C ==
+        (infix~7 mod seed~5 97@4)0@3)
+       (stmts@I
+        (cmd@1
+         (dot v~1 add@1)nan@5)))
+      (elif@5,1
+       (infix@C ==
+        (infix~7 mod seed~5 13@4)0@3)
+       (stmts@I
+        (cmd@1
+         (dot v~1 add@1)0.0@5)))
+      (elif@5,2
+       (infix@C ==
+        (infix~7 mod seed~5 17@4)0@3)
+       (stmts@I
+        (cmd@1
+         (dot v~1 add@1)-0.0@5)))
+      (else@,3
+       (stmts@6
+        (cmd@1
+         (dot v~1 add@1)
+         (infix@X /
+          (call~N float~5
+           (infix@F \2D
+            (infix~9 mod seed~5 2001@4)1000@2))8.0@2)))))))
+   (asgn@7,A result~7
+    (call@9 reshape~7
+     (call@8 asarray~7 v@1
+      (vv@C backend~8 backend@2))
+     (bracket@W rows@1 columns@7)))))
+ (proc@,Q checkFloats@5 . . .
+  (params@G
+   (param@1 table . . Array@7 .)).
+  (pragmas@V canFail@2).
+  (stmts@2,1
+   (let@4 rows . . .
+    (at@J
+     (call~7 shape~5 table@1)0@1))
+   (let@4,1 columns . . .
+    (at@M
+     (call~7 shape~5 table@1)1@1))
+   (let@4,2 v . . .
+    (call@A values~6 table@1))
+   (let@4,3 high . . .
+    (call@D values~6
+     (call@4 max~3 table@1
+      (vv@D axis~5 1@2))))
+   (let@4,4 low . . .
+    (call@C values~6
+     (call@4 min~3 table@1
+      (vv@D axis~5 1@2))))
+   (for@4,5
+    (infix@7 \2E\2E< 0~2 rows@4)
+    (unpackflat
+     (let r . . ..))
+    (stmts~2,1
+     (var@4 largest . . .
+      (at@D
+       (dot~2 v~1 f@1)
+       (infix@3 * r~2 columns@2)))
+     (var@4,1 smallest . . . largest@B)
+     (for@4,2
+      (infix@7 \2E\2E< 1~2 columns@4)
+      (unpackflat
+       (let c . . ..))
+      (stmts~2,1
+       (let@4 x . . .
+        (at@7
+         (dot~2 v~1 f@1)
+         (infix@D \2B
+          (infix~A * r~2 columns@2)c@2)))
+       (if@,1
+        (elif@3
+         (infix@J and
+          (infix~B == largest~8 largest@3)
+          (par@4
+           (infix@D or
+            (infix~A > x~2 largest@2)
+            (infix@5 != x~2 x@3))))
+         (stmts@m
+          (asgn@8 largest~8 x@2))))
+       (if@,2
+        (elif@3
+         (infix@L and
+          (infix~C == smallest~9 smallest@3)
+          (par@4
+           (infix@E or
+            (infix~B < x~2 smallest@2)
+            (infix@5 != x~2 x@3))))
+         (stmts@p
+          (asgn@9 smallest~9 x@2))))))
+     (cmd@,6 assert
+      (infix@b and
+       (call~L sameFloat~9
+        (at@7
+         (dot~2 high~4 f@1)r@1)largest@C)
+       (call@D sameFloat~9
+        (at@6
+         (dot~2 low~3 f@1)r@1)smallest@B)))))))
+ (proc@,f checkWhole@5 . . .
+  (params@F
+   (param@1 table . . Array@7 .)).
+  (pragmas@U canFail@2).
+  (stmts@2,1
+   (comment)
+   (let@4,2 rows . . .
+    (at@J
+     (call~7 shape~5 table@1)0@1))
+   (let@4,3 columns . . .
+    (at@M
+     (call~7 shape~5 table@1)1@1))
+   (let@4,4 float . . .
+    (call@E fitted~6 dtFloat64@1
+     (call@J backend~7 table@1)))
+   (let@4,5 v . . .
+    (call@A values~6
+     (call@7 astype~6 table@1 float@8)))
+   (let@4,6 across . . .
+    (call@F values~6
+     (call@7 astype~6
+      (call@4 sum~3 table@1
+       (vv@D axis~5 1@2))float@N)))
+   (let@4,7 down . . .
+    (call@D values~6
+     (call@7 astype~6
+      (call@4 sum~3 table@1
+       (vv@D axis~5 0@2))float@N)))
+   (var@4,8 everything . . . 0.0@D)
+   (for@4,9
+    (infix@7 \2E\2E< 0~2 rows@4)
+    (unpackflat
+     (let r . . ..))
+    (stmts~2,1
+     (var@4 total . . . 0.0@8)
+     (for@4,1
+      (infix@7 \2E\2E< 0~2 columns@4)
+      (unpackflat
+       (let c . . ..))
+      (stmts@K
+       (asgn@6 total~6
+        (infix@8 \2B total~6
+         (at@5
+          (dot~2 v~1 f@1)
+          (infix@D \2B
+           (infix~A * r~2 columns@2)c@2))))))
+     (cmd@,2 assert
+      (infix@J ==
+       (at~4
+        (dot~2 across~6 f@1)r@1)total@3))
+     (asgn@B,3 everything~B
+      (infix@D \2B everything~B total@2))))
+   (for@4,E
+    (infix@7 \2E\2E< 0~2 columns@4)
+    (unpackflat
+     (let c . . ..))
+    (stmts~2,1
+     (var@4 total . . . 0.0@8)
+     (for@4,1
+      (infix@7 \2E\2E< 0~2 rows@4)
+      (unpackflat
+       (let r . . ..))
+      (stmts@H
+       (asgn@6 total~6
+        (infix@8 \2B total~6
+         (at@5
+          (dot~2 v~1 f@1)
+          (infix@D \2B
+           (infix~A * r~2 columns@2)c@2))))))
+     (cmd@,2 assert
+      (infix@H ==
+       (at~4
+        (dot~2 down~4 f@1)c@1)total@3))))
+   (cmd@,I assert
+    (infix@g ==
+     (call~S toFloat~7
+      (call@7 astype~6
+       (call@4 sum~3 table@1)float@D))everything@3))))
+ (proc@,10 main@5 . . .
+  (params@9).
+  (pragmas@C canFail@2).
+  (stmts@2,1
+   (for@4 Backend@B
+    (unpackflat
+     (let backend . . ..))
+    (stmts~2,1
+     (for@4
+      (bracket@B 1@1 2@4 3@7 5@A 10@D 15@H 16@L 31@P 32@T 33@X 40@b)
+      (unpackflat
+       (let columns . . ..))
+      (stmts~2,1
+       (for@4
+        (bracket@8 1@1 3@4 4@7 127@A 128@F 130@K)
+        (unpackflat
+         (let rows . . ..))
+        (stmts~2,1
+         (let@4 table . . .
+          (call@C hard~4 rows@1 columns@7 backend@G))
+         (call@B,1 checkFloats~B table@1)
+         (call@B,2 checkFloats~B
+          (call@7 astype~6 table@1 dtFloat32@8))
+         (call@B,3 checkFloats~B
+          (call@5 flip~4 table@1))
+         (call@B,4 checkFloats~B
+          (at@6 table~5
+           (infix@2 | _~1 2@1)))
+         (call@B,5 checkFloats~B
+          (dot@T
+           (call~O hard~4 columns@1 rows@A backend@G)T@1))
+         (let@4,6 numbers . . .
+          (call@F where~5
+           (call@6 isnan~5 table@1)0.0@F table@K))
+         (if@,7
+          (elif@3
+           (prefix not
+            (call@8 held~4 dtInt64@1 backend@A))
+           (stmts~1,1
+            (call@A checkWhole~A
+             (call@7 astype~6 numbers@1 dtInt32@A))
+            (call@A,1 checkWhole~A
+             (dot@V
+              (call~O astype~6
+               (call@4 abs~3 numbers@1)dtUint32@F)T@1))
+            (continue@,2 .))))
+         (call@A,B checkWhole~A
+          (call@7 astype~6
+           (infix@9 * numbers~8 200.0@2)dtInt16@I))
+         (call@A,C checkWhole~A
+          (call@7 astype~6
+           (infix@9 * numbers~8 10000000.0@2)dtInt32@N))
+         (call@A,D checkWhole~A
+          (dot@i
+           (call~b astype~6
+            (infix@E *
+             (call~A abs~3 numbers@1)30000000.0@2)dtUint32@S)T@1))
+         (call@A,E checkWhole~A
+          (call@7 astype~6
+           (call@5 flip~4 numbers@1)dtInt8@G))
+         (call@A,F checkWhole~A
+          (call@7 astype~6 numbers@1 dtInt64@A))))))
+     (let@4,J cube . . .
+      (call@D astype~6
+       (call@8 reshape~7
+        (call@7 arange~6
+         (infix@7 *
+          (infix~4 * 6~2 5@2)7@2)
+         (vv@K backend~8 backend@2))
+        (bracket@d 6@1 5@4 7@7))dtInt32@x))
+     (cmd@,K assert
+      (call@D toBool~6
+       (call@4 all~3
+        (infix@Q ==
+         (call~M max~3 cube@1
+          (vv@C axis~5
+           (bracket@2 0@1 2@4)))
+         (call@6 max~3
+          (call@4 max~3 cube@1
+           (vv@C axis~5 2@2))
+          (vv@R axis~5 0@2))))))
+     (cmd@,L assert
+      (call@D toBool~6
+       (call@4 all~3
+        (infix@Q ==
+         (call~M sum~3 cube@1
+          (vv@C axis~5
+           (bracket@2 0@1 2@4)))
+         (call@6 sum~3
+          (call@4 sum~3 cube@1
+           (vv@C axis~5 2@2))
+          (vv@R axis~5 0@2))))))
+     (cmd@,M assert
+      (call@D toBool~6
+       (call@4 all~3
+        (infix@j ==
+         (call~f max~3
+          (call@C permuteDims~B cube@1
+           (bracket@7 1@1 0@4 2@7))
+          (vv@a axis~5 2@2))
+         (dot@M
+          (call~G max~3 cube@1
+           (vv@C axis~5 2@2))T@1)))))
+     (cmd@,N assert
+      (call@D toBool~6
+       (call@4 all~3
+        (infix@c ==
+         (call~Y min~3 cube@1
+          (vv@C axis~5 1@2)
+          (vv@Q keepdims~9 true@2))
+         (at@7 cube~4 _@1
+          (infix@6 \2E\2E 0~2 0@3)_@C)))))))))
+ (when@,1R
+  (elif@5 failuresCanBeCaught
+   (stmts~3,1
+    (try
+     (stmts@5
+      (call@4 main~4))
+     (except@,1
+      (infix@I as ArrayError~B e@3)
+      (stmts@O
+       (cmd assert false@7
+        (dot@F e~1 msg@1)))))))
+  (else@,3
+   (stmts@6
+    (call@4 main~4)))))

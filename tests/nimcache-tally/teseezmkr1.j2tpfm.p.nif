@@ -1,0 +1,168 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,test_open.nim
+ (comment)
+ (import@,3
+  (infix@A / std~3 assertions@1))
+ (import@,4 narry@7)
+ (import@,5
+  (infix@J /
+   (infix~7 / narry~5 compat@1)cpubackend@1))
+ (when@,6
+  (elif@5
+   (call@8 declared~8 bkTally@1)
+   (stmts~3,1
+    (import tally@7))))
+ (include@,9
+  (infix@K /
+   (infix~7 / narry~5 compat@1)canfail@1))
+ (proc@,B main@5 . . .
+  (params@9).
+  (pragmas@C canFail@2).
+  (stmts@2,2
+   (let@4 a . . .
+    (call@B asarray~7
+     (prefix@1 \40
+      (bracket@1 1.0@1 2.0@6 3.0@B))))
+   (let@4,1 inside . . .
+    (call@C own~3 a@1 CpuArray@4))
+   (cmd@,2 assert
+    (infix@T and
+     (infix~8 ==
+      (call~9 shape~5 inside@1)
+      (prefix@3 \40
+       (bracket@1 3@1)))
+     (call@G sharesMemory~C
+      (call@8 asarray~7 inside@1)a@I)))
+   (cmd@,3 assert
+    (call@C fails~5
+     (call@4 own~3
+      (call@3 to~2 a@1 bkTape@4)CpuArray@G)))
+   (cmd@,5 assert
+    (infix@17 and
+     (infix~P and
+      (infix~L and
+       (infix~5 ==
+        (call~8 ord~3 bkCpu@1)0@3)
+       (infix@G ==
+        (call~9 ord~3 bkTape@1)1@3))
+      (infix@G ==
+       (call~8 name~4 bkCpu@1)"cpu"@3))
+     (infix@H ==
+      (call~9 name~4 bkTape@1)"tape"@3)))
+   (var@4,6 count . . . 0@8)
+   (for@4,7 Backend@B
+    (unpackflat
+     (let backend . . ..))
+    (stmts@K
+     (asgn@6 count~6
+      (infix@8 \2B count~6 1@2))))
+   (when@,8
+    (elif@5
+     (call@8 declared~8 bkTally@1)
+     (stmts~3,1
+      (cmd assert
+       (infix@e and
+        (infix~M and
+         (infix~5 >= count~6 3@3)
+         (infix@H ==
+          (call~A ord~3 bkTally@1)2@3))
+        (infix@I ==
+         (call~A name~4 bkTally@1)"tally"@3)))
+      (cmd@,1 assert
+       (infix@x and
+        (infix~R and
+         (call~M has~3 bkTally@1 capIndexed@A)
+         (call@7 has~3 bkTally@1 capViews@A))
+        (call@7 has~3 bkTally@1 capMultiplied@A)))
+      (let@4,2 t . . .
+       (call@B asarray~7
+        (prefix@1 \40
+         (bracket@1 1.0@1 2.0@6 3.0@B))dtFloat64@J bkTally@U))
+      (cmd@,3 assert
+       (infix@x and
+        (infix~U and
+         (infix~B ==
+          (call~4 backend~7 t@1)bkTally@3)
+         (infix@J ==
+          (call~8 backend~7
+           (infix@3 \2B t~2 t@2))bkTally@3))
+        (infix@D ==
+         (prefix~9 $
+          (par@1
+           (infix@3 \2B t~2 t@2)))"\5B2.0, 4.0, 6.0\5D"@3)))
+      (cmd@,5 assert
+       (infix@W ==
+        (dot~7
+         (call~F own~3 t@1 TallyArray@4)asked@1)0@3))
+      (cmd@,6 assert
+       (infix@a ==
+        (dot~7
+         (call~J own~3
+          (infix@3 \2B t~2 t@2)TallyArray@8)asked@1)1@3))
+      (cmd@,7 assert
+       (infix@b ==
+        (dot~7
+         (call~K own~3
+          (call@4 sum~3 t@1)TallyArray@9)asked@1)1@3))
+      (cmd@,8 assert
+       (infix@e ==
+        (dot~7
+         (call~N own~3
+          (at@2 t~1
+           (infix@3 \2E\2E 1~2 2@3))TallyArray@C)asked@1)1@3))
+      (cmd@,9 assert
+       (infix@c >
+        (dot~7
+         (call~L own~3
+          (call@5 mean~4 t@1)TallyArray@A)asked@1)
+        (dot@P
+         (call~K own~3
+          (call@4 sum~3 t@1)TallyArray@9)asked@1)))
+      (cmd@,B assert
+       (infix@K and
+        (call~8 fails~5
+         (infix@3 \2B t~2 a@2))
+        (call@9 fails~5
+         (call@4 own~3 a@1 TallyArray@4))))
+      (cmd@,C assert
+       (infix@g and
+        (infix~B ==
+         (call~H backend~7
+          (call@3 to~2 a@1 bkTally@4))bkTally@3)
+        (infix@r ==
+         (call~g toFloat~7
+          (call@5 item~4
+           (call@3 to~2
+            (call@4 sum~3 t@1)bkCpu@9)
+           (call@V
+            (at~5 newSeq~6 int@1)0@1)))6.0@3)))
+      (cmd@,D assert
+       (call@J sharesMemory~C
+        (at@2 t~1
+         (infix@3 \2E\2E 0~2 1@3))t@C))
+      (var@4,E w . . .
+       (call@8 copy~4 t@1))
+      (asgn@5,F
+       (at~4 w~1 0@1)7.0@2)
+      (cmd@,G assert
+       (infix@V and
+        (infix~L ==
+         (prefix~3 $ w@1)"\5B7.0, 2.0, 3.0\5D"@3)
+        (infix@7 ==
+         (prefix~3 $ t@1)"\5B1.0, 2.0, 3.0\5D"@3)))))
+    (elif@5,I
+     (prefix not
+      (call@B defined~7 narryBackends@1))
+     (stmts~3,1
+      (cmd assert
+       (infix@D == count~6 2@3)))))))
+ (try@,g
+  (stmts@2,1
+   (call@4 main~4))
+  (except@,2
+   (infix@I as ArrayError~B e@3)
+   (stmts@2,1
+    (cmd assert false@7
+     (dot@F e~1 msg@1))))))

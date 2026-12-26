@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I16961411146825000482" strlit.0.I16961411146825000482.ran9kd9f7))
+ (live
+  (mod "ran9kd9f7" randomPermutationCases.0.ran9kd9f7 strlit.0.I16961411146825000482.ran9kd9f7)))

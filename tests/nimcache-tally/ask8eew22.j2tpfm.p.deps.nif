@@ -1,0 +1,11 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-deps")
+(stmts
+ (import narry)
+ (import
+  (infix / narry oneloop))
+ (include
+  (infix /
+   (infix / narry compat)canfail))
+ (include expressions))

@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I7103575615734550827" strlit.0.I7103575615734550827.ordmo475o))
+ (live
+  (mod "ordmo475o" memoryOrders.0.ordmo475o strlit.0.I7103575615734550827.ordmo475o)))

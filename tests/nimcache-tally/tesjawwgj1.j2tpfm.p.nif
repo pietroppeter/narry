@@ -1,0 +1,94 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,test_dtypes.nim
+ (comment)
+ (import@,2
+  (infix@A / std~3 assertions@1))
+ (import@,3 narry@7)
+ (include@,5
+  (infix@K /
+   (infix~7 / narry~5 compat@1)canfail@1))
+ (proc@,9 main@5 . . .
+  (params@9).
+  (pragmas@C canFail@2).
+  (stmts@2,1
+   (var@4 ok . . . false@5)
+   (cmd@,1 assert
+    (infix@N ==
+     (call~C name~4 dtFloat32@1)"float32"@3))
+   (cmd@,2 assert
+    (infix@i and
+     (infix~C ==
+      (call~F dtypeNamed~A "uint16"@1 ok@B)dtUint16@3)ok@4))
+   (discard@,3
+    (call@I dtypeNamed~A "float16"@1 ok@C))
+   (cmd@,4 assert
+    (prefix@7 not ok@4))
+   (cmd@,7 assert
+    (infix@Z ==
+     (call~I resultType~A dtInt8@1 dtInt32@9)dtInt32@3))
+   (cmd@,8 assert
+    (infix@Z ==
+     (call~I resultType~A dtUint8@1 dtInt8@A)dtInt16@3))
+   (cmd@,9 assert
+    (infix@a ==
+     (call~J resultType~A dtUint32@1 dtInt8@B)dtInt64@3))
+   (cmd@,A assert
+    (infix@e ==
+     (call~N resultType~A dtFloat32@1 dtFloat64@C)dtFloat64@3))
+   (cmd@,B assert
+    (infix@g ==
+     (call~P resultType~A dtFloat64@1 dtComplex64@C)dtComplex128@3))
+   (cmd@,D assert
+    (infix@Y ==
+     (call~H resultType~A dtBool@1 dtInt8@9)dtInt8@3))
+   (cmd@,E assert
+    (infix@c ==
+     (call~L resultType~A dtInt16@1 dtFloat32@A)dtFloat32@3))
+   (cmd@,F assert
+    (infix@c ==
+     (call~L resultType~A dtInt32@1 dtFloat32@A)dtFloat64@3))
+   (cmd@,G assert
+    (infix@d ==
+     (call~M resultType~A dtUint64@1 dtFloat32@B)dtFloat64@3))
+   (discard@,I
+    (call@F promote~7 dtUint64@1 dtInt8@B ok@J))
+   (cmd@,J assert
+    (prefix@7 not ok@4))
+   (discard@,K
+    (call@F promote~7 dtInt64@1 dtUint64@A ok@K))
+   (cmd@,L assert
+    (prefix@7 not ok@4))
+   (cmd@,M assert
+    (call@C fails~5
+     (call@B resultType~A dtUint64@1 dtInt64@B)))
+   (for@4,O DType@5
+    (unpackflat
+     (let a . . ..))
+    (stmts~2,1
+     (for@4 DType@5
+      (unpackflat
+       (let b . . ..))
+      (stmts~2,1
+       (var@4 okAB . . . false@7)
+       (var@4,1 okBA . . . false@7)
+       (let@4,2 ab . . .
+        (call@C promote~7 a@1 b@4 okAB@7))
+       (let@4,3 ba . . .
+        (call@C promote~7 b@1 a@4 okBA@7))
+       (cmd@,4 assert
+        (infix@C == okAB~5 okBA@3))
+       (if@,5
+        (elif@3 okAB
+         (stmts@6
+          (cmd assert
+           (infix@A == ab~3 ba@3)))))))))))
+ (try@,h
+  (stmts@2,1
+   (call@4 main~4))
+  (except@,2
+   (infix@I as ArrayError~B e@3)
+   (stmts@2,1
+    (cmd assert false@7
+     (dot@F e~1 msg@1))))))

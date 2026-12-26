@@ -1,0 +1,135 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/reshaping.nim
+ (comment)
+ (proc@,6 reshapedStrides@5 x . .
+  (params@L
+   (param@1 shape . .
+    (at@T seq~3 int@1).)
+   (param@8 strides . .
+    (at@M seq~3 int@1).)
+   (param@H newShape . .
+    (at@D seq~3 int@1).)
+   (param@b ok . .
+    (mut@4 bool@4).))
+  (at@t seq~3 int@1). .
+  (stmts@2,1
+   (comment)
+   (asgn@3,E ok~3 true@2)
+   (asgn@7,F result~7
+    (call@D
+     (at~5 newSeq~6 int@1)
+     (dot@9 newShape~8 len@1)))
+   (var@4,H oldDims . .
+    (at@C seq~3 int@1)
+    (prefix@K \40
+     (bracket@1)))
+   (var@4,I oldStrides . .
+    (at@F seq~3 int@1)
+    (prefix@N \40
+     (bracket@1)))
+   (for@4,J
+    (infix@7 \2E\2E< 0~2
+     (dot@9 shape~5 len@1))
+    (unpackflat
+     (let k . . ..))
+    (stmts~2,1
+     (if
+      (elif@3
+       (infix@9 !=
+        (at~4 shape~5 k@1)1@3)
+       (stmts~1,1
+        (cmd@7
+         (dot oldDims~7 add@1)
+         (at@A shape~5 k@1))
+        (cmd@A,1
+         (dot oldStrides~A add@1)
+         (at@C strides~7 k@1)))))))
+   (var@4,P oi . . . 0@5)
+   (var@4,Q oj . . . 1@5)
+   (var@4,R ni . . . 0@5)
+   (var@4,S nj . . . 1@5)
+   (while@,T
+    (infix@O and
+     (infix~F < ni~3
+      (dot@A newShape~8 len@1))
+     (infix@7 < oi~3
+      (dot@9 oldDims~7 len@1)))
+    (stmts@2,1
+     (var@4 np . . .
+      (at@D newShape~8 ni@1))
+     (var@4,1 op . . .
+      (at@C oldDims~7 oi@1))
+     (while@,2
+      (infix@9 != np~3 op@3)
+      (stmts@2,1
+       (if
+        (elif@3
+         (infix@3 < np~3 op@2)
+         (stmts~1,1
+          (asgn@3 np~3
+           (infix@5 * np~3
+            (at@A newShape~8 nj@1)))
+          (cmd@,1 inc nj@4)))
+        (else@,3
+         (stmts@2,1
+          (asgn@3 op~3
+           (infix@5 * op~3
+            (at@9 oldDims~7 oj@1)))
+          (cmd@,1 inc oj@4))))))
+     (for@4,A
+      (infix@8 \2E\2E< oi~3
+       (infix@7 \2D oj~3 1@2))
+      (unpackflat
+       (let k . . ..))
+      (stmts~2,1
+       (if
+        (elif@3
+         (infix@E !=
+          (at~4 oldStrides~A k@1)
+          (infix@I *
+           (at~8 oldDims~7
+            (infix@3 \2B k~2 1@2))
+           (at@C oldStrides~A
+            (infix@3 \2B k~2 1@2))))
+         (stmts~1,1
+          (asgn@3 ok~3 false@2)
+          (ret@,1 .))))))
+     (asgn@F,F
+      (at~9 result~6
+       (infix@4 \2D nj~3 1@2))
+      (at@C oldStrides~A
+       (infix@4 \2D oj~3 1@2)))
+     (var@4,G nk . . .
+      (infix@8 \2D nj~3 1@2))
+     (while@,H
+      (infix@9 > nk~3 ni@2)
+      (stmts@2,1
+       (asgn@F
+        (at~9 result~6
+         (infix@4 \2D nk~3 1@2))
+        (infix@D *
+         (at~5 result~6 nk@1)
+         (at@A newShape~8 nk@1)))
+       (cmd@,1 dec nk@4)))
+     (asgn@3,K ni~3 nj@2)
+     (cmd@,L inc nj@4)
+     (asgn@3,M oi~3 oj@2)
+     (cmd@,N inc oj@4)))
+   (var@4,t last . . . 1@7)
+   (if@,u
+    (elif@3
+     (infix@3 >= ni~3 1@3)
+     (stmts@9
+      (asgn@5 last~5
+       (at@8 result~6
+        (infix@4 \2D ni~3 1@2))))))
+   (for@4,v
+    (infix@8 \2E\2E< ni~3
+     (dot@C newShape~8 len@1))
+    (unpackflat
+     (let k . . ..))
+    (stmts~2,1
+     (asgn@A
+      (at~4 result~6 k@1)last@2))))))

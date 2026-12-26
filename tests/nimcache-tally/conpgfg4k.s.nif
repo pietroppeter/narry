@@ -1,0 +1,6 @@
+(.nif27)
+(.indexat 179              )
+(stmts@,1,../src/narry/compat/contraction.nim
+ (import
+  (kv sysvq0asl "../../../../../root/.local/nimony/lib/std/system.nim"))
+ (stmts@2,9))(.index@,1,../src/narry/compat/contraction.nim)

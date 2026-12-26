@@ -1,0 +1,63 @@
+(.nif27)
+(.indexat 1464             )
+(stmts@,1,/root/.local/nimony/lib/std/oserrors.nim
+ (type@F,5 :OSErrorCode.0.~D .~D
+  (i@B 32))
+ (proc@,7 :==.0.@5
+  (params@A
+   (param@1 :err1.0 .
+    (i@F,~2 32))
+   (param@7 :err2.0 .
+    (i@9,~2 32)))
+  (bool@R)
+  (pragmas@g
+   (inline)
+   (smry~g
+    (param 0 0 reads)
+    (param 1 1 reads)))
+  (stmts@A
+   (var :result.0 .
+    (bool@H).@H)
+   (asgn result.0
+    (eq err1.0 err2.0))
+   (ret result.0)))
+ (proc@,M :raiseOSError.0.@5
+  (params@I
+   (param@1 :errorCode.0 .
+    (i@7,~H 32))
+   (param@P :additionalInfo.0 . string.0.sysvq0asl))ErrorCode.0.sysvq0asl@h
+  (pragmas@12
+   (noinline)
+   (smry~12 callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1)))
+  (stmts@2,1
+   (stmts@2,F
+    (stmts@2,3
+     (var@4 :e.0 . ErrorCode.0.sysvq0asl@1C,~J
+      (call@4 posixToErrorCode.0.err0o7h081 errorCode.0@H)))
+    (ite@,4
+     (eq@5 e.0~2 0@4,5,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)
+     (stmts@H
+      (scope
+       (asgn@2 e.0 2@4,7,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim))).@4,7,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)
+    (ret@,5 e.0@6))
+   (ret 0@4,5,/root/.local/nimony/lib/std/errorcodes/errorcodes.nim)))
+ (proc@,k :osLastError.0.@5
+  (params@H)
+  (i@Q,~f 32)
+  (pragmas
+   (smry))
+  (stmts@2,1
+   (var :result.1 .
+    (i@O,~g 32).@L,~e)
+   (stmts@2,I
+    (stmts@2,3
+     (asgn@7 result.1
+      (conv@D
+       (i@,~11 32)0@1))))
+   (ret@P,L result.1))))(.index@,1,/root/.local/nimony/lib/std/oserrors.nim
+ (h OSErrorCode.0. 88)
+ (x ==.0. 45)
+ (x raiseOSError.0. 313)
+ (x osLastError.0. 769))

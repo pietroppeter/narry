@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I6679039849874580521" strlit.0.I6679039849874580521.cum9a5g8a))
+ (live
+  (mod "cum9a5g8a" cumulativeProdCases.0.cum9a5g8a strlit.0.I6679039849874580521.cum9a5g8a)))

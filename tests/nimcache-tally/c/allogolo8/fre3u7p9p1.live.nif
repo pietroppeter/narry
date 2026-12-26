@@ -1,0 +1,15 @@
+(stmts
+ (resolved
+  (kv "==.24.Iiyk35y" ==.24.Iiyk35y.fre3u7p9p1)
+  (kv "==.24.Iut2r7x" ==.24.Iut2r7x.fre3u7p9p1)
+  (kv "`t.0.IAtupleAfS32ZAiS64" `t.0.IAtupleAfS32ZAiS64.fre3u7p9p1)
+  (kv "`t.0.IAtupleAfS64ZAiS64" `t.0.IAtupleAfS64ZAiS64.fre3u7p9p1)
+  (kv "c_isnan.0.Iwx1hn41" c_isnan.0.Iwx1hn41.exphgqim9)
+  (kv "c_signbit.0.Ilruujh" c_signbit.0.Ilruujh.fre3u7p9p1)
+  (kv "c_signbit.0.Iudoll8" c_signbit.0.Iudoll8.fre3u7p9p1)
+  (kv "isNaN.0.I5o9rpk" isNaN.0.I5o9rpk.exphgqim9)
+  (kv "signbit.0.Ilhdmel" signbit.0.Ilhdmel.fre3u7p9p1)
+  (kv "signbit.0.Ivmbwbw1" signbit.0.Ivmbwbw1.fre3u7p9p1)
+  (kv "strlit.0.I582897690723734311" strlit.0.I582897690723734311.alg6wab0a))
+ (live
+  (mod "fre3u7p9p1" `t.0.IAtupleAfS64ZAiS64.fre3u7p9p1 c_signbit.0.Iudoll8.fre3u7p9p1)))

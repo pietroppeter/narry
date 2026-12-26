@@ -1,0 +1,2184 @@
+(.nif27)
+(.indexat 32212            )
+(stmts
+ (arch x64)
+ (type :openArray.0.Is74e021.bifclrc6u1
+  (object
+   (fld :a.0
+    (aptr
+     (u 8)))
+   (fld :len.0
+    (i 64))))
+ (proc :readVu64.0.
+  (params
+   (param :`p0.0
+    (regs
+     (rdi)
+     (rsi))
+    (object
+     (fld :a.0
+      (aptr
+       (u 8)))
+     (fld :len.0
+      (i 64))))
+   (param :`p1.0
+    (rdx)
+    (ptr
+     (u 64))))
+  (result :`ret.0
+   (rax)
+   (i 64))
+  (clobber
+   (rax)
+   (rcx)
+   (r8)
+   (r9)
+   (r10)
+   (r11))
+  (stmts
+   (push
+    (rbx))
+   (push
+    (r12))
+   (push
+    (r13))
+   (push
+    (r14))
+   (push
+    (r15))
+   (var :result.0
+    (r8)
+    (i 64))
+   (var :`x.0
+    (r8)
+    (i 64))
+   (scope
+    (scope
+     (mov `x.0
+      (rsi))
+     (lab :returnLabel`h.3)))
+   (rebind :`tmp0.0
+    (i 64)
+    (r8))
+   (test `tmp0.0 `tmp0.0)
+   (kill `tmp0.0)
+   (jne `L1.0)
+   (scope
+    (mov
+     (rax)0)
+    (popframe)
+    (ret))
+   (lab :`L1.0)
+   (var :`x.1
+    (r8)
+    (ptr
+     (u 8)))
+   (scope
+    (scope
+     (lea `x.1
+      (at
+       (cast
+        (aptr
+         (u 8))
+        (rdi))0))
+     (lab :returnLabel`h.7)))
+   (var :first.0
+    (r9)
+    (i 64))
+   (rebind :first.0
+    (u 8)
+    (r9))
+   (mov first.0
+    (mem
+     (cast
+      (ptr
+       (u 8))`x.1)))
+   (rebind :first.0
+    (i 64)
+    (r9))
+   (cmp first.0 240)
+   (jg `L2.0)
+   (scope
+    (var :`x.2
+     (r8)
+     (ptr
+      (u 8)))
+    (scope
+     (scope
+      (lea `x.2
+       (at
+        (cast
+         (aptr
+          (u 8))
+         (rdi))0))
+      (lab :returnLabel`h.11)))
+    (rebind :`tmp1.0
+     (u 64)
+     (r10))
+    (mov `tmp1.0
+     (mem
+      (cast
+       (ptr
+        (u 8))`x.2)))
+    (rebind :`tmp1.0
+     (u 64)
+     (r10))
+    (mov
+     (mem
+      (cast
+       (ptr
+        (u 64))`p1.0))`tmp1.0)
+    (kill `tmp1.0)
+    (mov
+     (rax)1)
+    (popframe)
+    (ret)
+    (kill `x.2))
+   (lab :`L2.0)
+   (cmp first.0 248)
+   (jg `L3.0)
+   (scope
+    (var :`x.3
+     (r8)
+     (i 64))
+    (scope
+     (scope
+      (mov `x.3
+       (rsi))
+      (lab :returnLabel`h.14)))
+    (rebind :`tmp2.0
+     (i 64)
+     (r8))
+    (cmp `tmp2.0 2)
+    (kill `tmp2.0)
+    (jge `L4.0)
+    (scope
+     (mov
+      (rax)0)
+     (popframe)
+     (ret))
+    (lab :`L4.0)
+    (var :`x.4
+     (r8)
+     (ptr
+      (u 8)))
+    (scope
+     (scope
+      (lea `x.4
+       (at
+        (cast
+         (aptr
+          (u 8))
+         (rdi))0))
+      (lab :returnLabel`h.18)))
+    (var :`x.5
+     (rcx)
+     (ptr
+      (u 8)))
+    (scope
+     (scope
+      (lea `x.5
+       (at
+        (cast
+         (aptr
+          (u 8))
+         (rdi))1))
+      (lab :returnLabel`h.22)))
+    (rebind :`tmp3.0
+     (u 8)
+     (r10))
+    (mov `tmp3.0
+     (mem
+      (cast
+       (ptr
+        (u 8))`x.4)))
+    (sub `tmp3.0 241)
+    (movzx `tmp3.0 `tmp3.0 8)
+    (rebind :`tmp3.0
+     (u 64)
+     (r10))
+    (rebind :`tmp4.0
+     (u 64)
+     (r10))
+    (shl `tmp4.0 8)
+    (rebind :`tmp5.0
+     (u 64)
+     (rbx))
+    (mov `tmp5.0
+     (mem
+      (cast
+       (ptr
+        (u 8))`x.5)))
+    (rebind :`tmp5.0
+     (u 64)
+     (rbx))
+    (rebind :`tmp6.0
+     (u 64)
+     (r10))
+    (add `tmp6.0 `tmp5.0)
+    (kill `tmp5.0)
+    (rebind :`tmp7.0
+     (u 64)
+     (r10))
+    (add `tmp7.0 240)
+    (mov
+     (mem
+      (cast
+       (ptr
+        (u 64))`p1.0))`tmp7.0)
+    (kill `tmp7.0)
+    (mov
+     (rax)2)
+    (popframe)
+    (ret)
+    (kill `x.4)
+    (kill `x.5))
+   (lab :`L3.0)
+   (var :need.0
+    (r8)
+    (i 64))
+   (rebind :need.0
+    (i 64)
+    (r8))
+   (mov need.0 first.0)
+   (sub need.0 246)
+   (var :`x.6
+    (rcx)
+    (i 64))
+   (scope
+    (scope
+     (mov `x.6
+      (rsi))
+     (lab :returnLabel`h.25)))
+   (rebind :`tmp8.0
+    (i 64)
+    (rcx))
+   (rebind :`tmp9.0
+    (i 64)
+    (r8))
+   (cmp `tmp8.0 `tmp9.0)
+   (kill `tmp9.0)
+   (kill `tmp8.0)
+   (jge `L5.0)
+   (scope
+    (mov
+     (rax)0)
+    (popframe)
+    (ret))
+   (lab :`L5.0)
+   (cmp first.0 249)
+   (jne `L6.0)
+   (scope
+    (var :`x.7
+     (r8)
+     (ptr
+      (u 8)))
+    (scope
+     (scope
+      (lea `x.7
+       (at
+        (cast
+         (aptr
+          (u 8))
+         (rdi))1))
+      (lab :returnLabel`h.29)))
+    (var :`x.8
+     (rcx)
+     (ptr
+      (u 8)))
+    (scope
+     (scope
+      (lea `x.8
+       (at
+        (cast
+         (aptr
+          (u 8))
+         (rdi))2))
+      (lab :returnLabel`h.33)))
+    (rebind :`tmp10.0
+     (u 64)
+     (r10))
+    (mov `tmp10.0
+     (mem
+      (cast
+       (ptr
+        (u 8))`x.7)))
+    (rebind :`tmp10.0
+     (u 64)
+     (r10))
+    (shl `tmp10.0 8)
+    (add `tmp10.0 2288)
+    (rebind :`tmp11.0
+     (u 64)
+     (rbx))
+    (mov `tmp11.0
+     (mem
+      (cast
+       (ptr
+        (u 8))`x.8)))
+    (rebind :`tmp11.0
+     (u 64)
+     (rbx))
+    (rebind :`tmp12.0
+     (u 64)
+     (r10))
+    (add `tmp12.0 `tmp11.0)
+    (kill `tmp11.0)
+    (mov
+     (mem
+      (cast
+       (ptr
+        (u 64))`p1.0))`tmp12.0)
+    (kill `tmp12.0)
+    (mov
+     (rax)3)
+    (popframe)
+    (ret)
+    (kill `x.7)
+    (kill `x.8))
+   (lab :`L6.0)
+   (cmp first.0 250)
+   (jne `L7.0)
+   (scope
+    (var :`x.9
+     (r8)
+     (ptr
+      (u 8)))
+    (scope
+     (scope
+      (lea `x.9
+       (at
+        (cast
+         (aptr
+          (u 8))
+         (rdi))1))
+      (lab :returnLabel`h.37)))
+    (var :`x.10
+     (rcx)
+     (ptr
+      (u 8)))
+    (scope
+     (scope
+      (lea `x.10
+       (at
+        (cast
+         (aptr
+          (u 8))
+         (rdi))2))
+      (lab :returnLabel`h.41)))
+    (var :`x.11
+     (rbx)
+     (ptr
+      (u 8)))
+    (scope
+     (scope
+      (lea `x.11
+       (at
+        (cast
+         (aptr
+          (u 8))
+         (rdi))3))
+      (lab :returnLabel`h.45)))
+    (rebind :`tmp13.0
+     (u 64)
+     (r10))
+    (mov `tmp13.0
+     (mem
+      (cast
+       (ptr
+        (u 8))`x.9)))
+    (rebind :`tmp13.0
+     (u 64)
+     (r10))
+    (rebind :`tmp14.0
+     (u 64)
+     (r10))
+    (shl `tmp14.0 16)
+    (rebind :`tmp15.0
+     (u 64)
+     (r12))
+    (mov `tmp15.0
+     (mem
+      (cast
+       (ptr
+        (u 8))`x.10)))
+    (rebind :`tmp15.0
+     (u 64)
+     (r12))
+    (rebind :`tmp16.0
+     (u 64)
+     (r12))
+    (shl `tmp16.0 8)
+    (rebind :`tmp17.0
+     (u 64)
+     (r10))
+    (add `tmp17.0 `tmp16.0)
+    (kill `tmp16.0)
+    (rebind :`tmp18.0
+     (u 64)
+     (r12))
+    (mov `tmp18.0
+     (mem
+      (cast
+       (ptr
+        (u 8))`x.11)))
+    (rebind :`tmp18.0
+     (u 64)
+     (r12))
+    (rebind :`tmp19.0
+     (u 64)
+     (r10))
+    (add `tmp19.0 `tmp18.0)
+    (kill `tmp18.0)
+    (mov
+     (mem
+      (cast
+       (ptr
+        (u 64))`p1.0))`tmp19.0)
+    (kill `tmp19.0)
+    (mov
+     (rax)4)
+    (popframe)
+    (ret)
+    (kill `x.9)
+    (kill `x.10)
+    (kill `x.11))
+   (lab :`L7.0)
+   (var :`x.12
+    (r8)
+    (ptr
+     (u 8)))
+   (scope
+    (scope
+     (lea `x.12
+      (at
+       (cast
+        (aptr
+         (u 8))
+        (rdi))1))
+     (lab :returnLabel`h.49)))
+   (var :`x.13
+    (rcx)
+    (ptr
+     (u 8)))
+   (scope
+    (scope
+     (lea `x.13
+      (at
+       (cast
+        (aptr
+         (u 8))
+        (rdi))2))
+     (lab :returnLabel`h.53)))
+   (var :`x.14
+    (rbx)
+    (ptr
+     (u 8)))
+   (scope
+    (scope
+     (lea `x.14
+      (at
+       (cast
+        (aptr
+         (u 8))
+        (rdi))3))
+     (lab :returnLabel`h.57)))
+   (var :`x.15
+    (r12)
+    (ptr
+     (u 8)))
+   (scope
+    (scope
+     (lea `x.15
+      (at
+       (cast
+        (aptr
+         (u 8))
+        (rdi))4))
+     (lab :returnLabel`h.61)))
+   (var :x.4
+    (r13)
+    (u 64))
+   (rebind :`tmp20.0
+    (u 64)
+    (r10))
+   (mov `tmp20.0
+    (mem
+     (cast
+      (ptr
+       (u 8))`x.12)))
+   (rebind :`tmp20.0
+    (u 64)
+    (r10))
+   (rebind :`tmp21.0
+    (u 64)
+    (r10))
+   (shl `tmp21.0 24)
+   (rebind :`tmp22.0
+    (u 64)
+    (r14))
+   (mov `tmp22.0
+    (mem
+     (cast
+      (ptr
+       (u 8))`x.13)))
+   (rebind :`tmp22.0
+    (u 64)
+    (r14))
+   (rebind :`tmp23.0
+    (u 64)
+    (r14))
+   (shl `tmp23.0 16)
+   (rebind :`tmp24.0
+    (u 64)
+    (r10))
+   (add `tmp24.0 `tmp23.0)
+   (kill `tmp23.0)
+   (rebind :`tmp25.0
+    (u 64)
+    (r14))
+   (mov `tmp25.0
+    (mem
+     (cast
+      (ptr
+       (u 8))`x.14)))
+   (rebind :`tmp25.0
+    (u 64)
+    (r14))
+   (rebind :`tmp26.0
+    (u 64)
+    (r14))
+   (shl `tmp26.0 8)
+   (rebind :`tmp27.0
+    (u 64)
+    (r10))
+   (add `tmp27.0 `tmp26.0)
+   (kill `tmp26.0)
+   (rebind :`tmp28.0
+    (u 64)
+    (r14))
+   (mov `tmp28.0
+    (mem
+     (cast
+      (ptr
+       (u 8))`x.15)))
+   (rebind :`tmp28.0
+    (u 64)
+    (r14))
+   (rebind :x.4
+    (u 64)
+    (r13))
+   (mov x.4 `tmp27.0)
+   (add x.4 `tmp28.0)
+   (kill `tmp28.0)
+   (kill `tmp27.0)
+   (cmp first.0 251)
+   (jne `L8.0)
+   (scope
+    (mov
+     (mem
+      (cast
+       (ptr
+        (u 64))`p1.0))x.4)
+    (mov
+     (rax)5)
+    (popframe)
+    (ret))
+   (lab :`L8.0)
+   (cmp first.0 252)
+   (jne `L9.0)
+   (scope
+    (var :`x.16
+     (r8)
+     (ptr
+      (u 8)))
+    (scope
+     (scope
+      (lea `x.16
+       (at
+        (cast
+         (aptr
+          (u 8))
+         (rdi))5))
+      (lab :returnLabel`h.65)))
+    (rebind :`tmp29.0
+     (u 64)
+     (r10))
+    (mov `tmp29.0 x.4)
+    (shl `tmp29.0 8)
+    (rebind :`tmp30.0
+     (u 64)
+     (r14))
+    (mov `tmp30.0
+     (mem
+      (cast
+       (ptr
+        (u 8))`x.16)))
+    (rebind :`tmp30.0
+     (u 64)
+     (r14))
+    (rebind :`tmp31.0
+     (u 64)
+     (r10))
+    (add `tmp31.0 `tmp30.0)
+    (kill `tmp30.0)
+    (mov
+     (mem
+      (cast
+       (ptr
+        (u 64))`p1.0))`tmp31.0)
+    (kill `tmp31.0)
+    (mov
+     (rax)6)
+    (popframe)
+    (ret)
+    (kill `x.16))
+   (lab :`L9.0)
+   (cmp first.0 253)
+   (jne `L10.0)
+   (scope
+    (var :`x.17
+     (r8)
+     (ptr
+      (u 8)))
+    (scope
+     (scope
+      (lea `x.17
+       (at
+        (cast
+         (aptr
+          (u 8))
+         (rdi))5))
+      (lab :returnLabel`h.69)))
+    (var :`x.18
+     (rcx)
+     (ptr
+      (u 8)))
+    (scope
+     (scope
+      (lea `x.18
+       (at
+        (cast
+         (aptr
+          (u 8))
+         (rdi))6))
+      (lab :returnLabel`h.73)))
+    (rebind :`tmp32.0
+     (u 64)
+     (r10))
+    (mov `tmp32.0 x.4)
+    (shl `tmp32.0 16)
+    (rebind :`tmp33.0
+     (u 64)
+     (r14))
+    (mov `tmp33.0
+     (mem
+      (cast
+       (ptr
+        (u 8))`x.17)))
+    (rebind :`tmp33.0
+     (u 64)
+     (r14))
+    (rebind :`tmp34.0
+     (u 64)
+     (r14))
+    (shl `tmp34.0 8)
+    (rebind :`tmp35.0
+     (u 64)
+     (r10))
+    (add `tmp35.0 `tmp34.0)
+    (kill `tmp34.0)
+    (rebind :`tmp36.0
+     (u 64)
+     (r14))
+    (mov `tmp36.0
+     (mem
+      (cast
+       (ptr
+        (u 8))`x.18)))
+    (rebind :`tmp36.0
+     (u 64)
+     (r14))
+    (rebind :`tmp37.0
+     (u 64)
+     (r10))
+    (add `tmp37.0 `tmp36.0)
+    (kill `tmp36.0)
+    (mov
+     (mem
+      (cast
+       (ptr
+        (u 64))`p1.0))`tmp37.0)
+    (kill `tmp37.0)
+    (mov
+     (rax)7)
+    (popframe)
+    (ret)
+    (kill `x.17)
+    (kill `x.18))
+   (lab :`L10.0)
+   (rebind :`tmp38.0
+    (i 64)
+    (r9))
+   (cmp `tmp38.0 254)
+   (kill `tmp38.0)
+   (jne `L11.0)
+   (scope
+    (var :`x.19
+     (r8)
+     (ptr
+      (u 8)))
+    (scope
+     (scope
+      (lea `x.19
+       (at
+        (cast
+         (aptr
+          (u 8))
+         (rdi))5))
+      (lab :returnLabel`h.77)))
+    (var :`x.20
+     (r9)
+     (ptr
+      (u 8)))
+    (scope
+     (scope
+      (lea `x.20
+       (at
+        (cast
+         (aptr
+          (u 8))
+         (rdi))6))
+      (lab :returnLabel`h.81)))
+    (var :`x.21
+     (rcx)
+     (ptr
+      (u 8)))
+    (scope
+     (scope
+      (lea `x.21
+       (at
+        (cast
+         (aptr
+          (u 8))
+         (rdi))7))
+      (lab :returnLabel`h.85)))
+    (rebind :`tmp39.0
+     (u 64)
+     (r10))
+    (mov `tmp39.0 x.4)
+    (shl `tmp39.0 24)
+    (rebind :`tmp40.0
+     (u 64)
+     (r14))
+    (mov `tmp40.0
+     (mem
+      (cast
+       (ptr
+        (u 8))`x.19)))
+    (rebind :`tmp40.0
+     (u 64)
+     (r14))
+    (rebind :`tmp41.0
+     (u 64)
+     (r14))
+    (shl `tmp41.0 16)
+    (rebind :`tmp42.0
+     (u 64)
+     (r10))
+    (add `tmp42.0 `tmp41.0)
+    (kill `tmp41.0)
+    (rebind :`tmp43.0
+     (u 64)
+     (r14))
+    (mov `tmp43.0
+     (mem
+      (cast
+       (ptr
+        (u 8))`x.20)))
+    (rebind :`tmp43.0
+     (u 64)
+     (r14))
+    (rebind :`tmp44.0
+     (u 64)
+     (r14))
+    (shl `tmp44.0 8)
+    (rebind :`tmp45.0
+     (u 64)
+     (r10))
+    (add `tmp45.0 `tmp44.0)
+    (kill `tmp44.0)
+    (rebind :`tmp46.0
+     (u 64)
+     (r14))
+    (mov `tmp46.0
+     (mem
+      (cast
+       (ptr
+        (u 8))`x.21)))
+    (rebind :`tmp46.0
+     (u 64)
+     (r14))
+    (rebind :`tmp47.0
+     (u 64)
+     (r10))
+    (add `tmp47.0 `tmp46.0)
+    (kill `tmp46.0)
+    (mov
+     (mem
+      (cast
+       (ptr
+        (u 64))`p1.0))`tmp47.0)
+    (kill `tmp47.0)
+    (mov
+     (rax)8)
+    (popframe)
+    (ret)
+    (kill `x.19)
+    (kill `x.20)
+    (kill `x.21))
+   (lab :`L11.0)
+   (var :`x.22
+    (r8)
+    (ptr
+     (u 8)))
+   (scope
+    (scope
+     (lea `x.22
+      (at
+       (cast
+        (aptr
+         (u 8))
+        (rdi))5))
+     (lab :returnLabel`h.89)))
+   (var :`x.23
+    (r9)
+    (ptr
+     (u 8)))
+   (scope
+    (scope
+     (lea `x.23
+      (at
+       (cast
+        (aptr
+         (u 8))
+        (rdi))6))
+     (lab :returnLabel`h.93)))
+   (var :`x.24
+    (rcx)
+    (ptr
+     (u 8)))
+   (scope
+    (scope
+     (lea `x.24
+      (at
+       (cast
+        (aptr
+         (u 8))
+        (rdi))7))
+     (lab :returnLabel`h.97)))
+   (var :`x.25
+    (rbx)
+    (ptr
+     (u 8)))
+   (scope
+    (scope
+     (lea `x.25
+      (at
+       (cast
+        (aptr
+         (u 8))
+        (rdi))8))
+     (lab :returnLabel`h.101)))
+   (rebind :`tmp48.0
+    (u 64)
+    (r13))
+   (rebind :`tmp49.0
+    (u 64)
+    (r13))
+   (shl `tmp49.0 32)
+   (rebind :`tmp50.0
+    (u 64)
+    (r14))
+   (mov `tmp50.0
+    (mem
+     (cast
+      (ptr
+       (u 8))`x.22)))
+   (rebind :`tmp50.0
+    (u 64)
+    (r14))
+   (rebind :`tmp51.0
+    (u 64)
+    (r14))
+   (shl `tmp51.0 24)
+   (rebind :`tmp52.0
+    (u 64)
+    (r15))
+   (mov `tmp52.0
+    (mem
+     (cast
+      (ptr
+       (u 8))`x.23)))
+   (rebind :`tmp52.0
+    (u 64)
+    (r15))
+   (rebind :`tmp53.0
+    (u 64)
+    (r15))
+   (shl `tmp53.0 16)
+   (rebind :`tmp54.0
+    (u 64)
+    (r14))
+   (add `tmp54.0 `tmp53.0)
+   (kill `tmp53.0)
+   (rebind :`tmp55.0
+    (u 64)
+    (r15))
+   (mov `tmp55.0
+    (mem
+     (cast
+      (ptr
+       (u 8))`x.24)))
+   (rebind :`tmp55.0
+    (u 64)
+    (r15))
+   (rebind :`tmp56.0
+    (u 64)
+    (r15))
+   (shl `tmp56.0 8)
+   (rebind :`tmp57.0
+    (u 64)
+    (r14))
+   (add `tmp57.0 `tmp56.0)
+   (kill `tmp56.0)
+   (rebind :`tmp58.0
+    (u 64)
+    (r15))
+   (mov `tmp58.0
+    (mem
+     (cast
+      (ptr
+       (u 8))`x.25)))
+   (rebind :`tmp58.0
+    (u 64)
+    (r15))
+   (rebind :`tmp59.0
+    (u 64)
+    (r10))
+   (mov `tmp59.0 `tmp57.0)
+   (add `tmp59.0 `tmp58.0)
+   (kill `tmp58.0)
+   (kill `tmp57.0)
+   (rebind :`tmp60.0
+    (u 64)
+    (r11))
+   (mov `tmp60.0 4294967295)
+   (and `tmp59.0 `tmp60.0)
+   (kill `tmp60.0)
+   (rebind :`tmp61.0
+    (u 64)
+    (r13))
+   (add `tmp61.0 `tmp59.0)
+   (kill `tmp59.0)
+   (mov
+    (mem
+     (cast
+      (ptr
+       (u 64))`p1.0))`tmp61.0)
+   (kill `tmp61.0)
+   (mov
+    (rax)9)
+   (kill `x.15)
+   (kill `x.22)
+   (kill `x.23)
+   (kill `x.24)
+   (kill `x.25)
+   (pop
+    (r15))
+   (pop
+    (r14))
+   (pop
+    (r13))
+   (pop
+    (r12))
+   (pop
+    (rbx))
+   (ret)))
+ (proc :varintWrite32`body.0.
+  (params
+   (param :`p0.0
+    (regs
+     (rdi)
+     (rsi))
+    (object
+     (fld :a.0
+      (aptr
+       (u 8)))
+     (fld :len.0
+      (i 64))))
+   (param :`p1.0
+    (rdx)
+    (i 64))
+   (param :`p2.0
+    (rcx)
+    (u 32)))
+  (result)
+  (clobber
+   (rax)
+   (r8)
+   (r9)
+   (r10)
+   (r11))
+  (stmts
+   (scope
+    (var :elem`b`h.104
+     (rsi)
+     (u 8))
+    (rebind :elem`b`h.104
+     (u 32)
+     (rsi))
+    (rebind :elem`b`h.104
+     (u 32)
+     (rsi))
+    (mov elem`b`h.104 `p2.0)
+    (shr elem`b`h.104 24)
+    (movzx elem`b`h.104 elem`b`h.104 8)
+    (rebind :elem`b`h.104
+     (u 8)
+     (rsi))
+    (scope
+     (var :`x`h.105
+      (r8)
+      (ptr
+       (u 8)))
+     (scope
+      (scope
+       (lea `x`h.105
+        (at
+         (cast
+          (aptr
+           (u 8))
+          (rdi))`p1.0))
+       (lab :returnLabel`h.110)))
+     (rebind :`tmp0.0
+      (u 8)
+      (rsi))
+     (mov
+      (mem
+       (cast
+        (ptr
+         (u 8))`x`h.105))`tmp0.0)
+     (kill `tmp0.0)
+     (lab :returnLabel`h.106)
+     (kill `x`h.105)))
+   (scope
+    (var :i`b`h.112
+     (rsi)
+     (i 64))
+    (rebind :i`b`h.112
+     (i 64)
+     (rsi))
+    (mov i`b`h.112 `p1.0)
+    (add i`b`h.112 1)
+    (var :elem`b`h.113
+     (r8)
+     (u 8))
+    (rebind :elem`b`h.113
+     (u 32)
+     (r8))
+    (rebind :elem`b`h.113
+     (u 32)
+     (r8))
+    (mov elem`b`h.113 `p2.0)
+    (shr elem`b`h.113 16)
+    (movzx elem`b`h.113 elem`b`h.113 8)
+    (rebind :elem`b`h.113
+     (u 8)
+     (r8))
+    (scope
+     (var :`x`h.114
+      (r9)
+      (ptr
+       (u 8)))
+     (scope
+      (scope
+       (lea `x`h.114
+        (at
+         (cast
+          (aptr
+           (u 8))
+          (rdi))i`b`h.112))
+       (lab :returnLabel`h.119)))
+     (rebind :`tmp1.0
+      (u 8)
+      (r8))
+     (mov
+      (mem
+       (cast
+        (ptr
+         (u 8))`x`h.114))`tmp1.0)
+     (kill `tmp1.0)
+     (lab :returnLabel`h.115)
+     (kill `x`h.114))
+    (kill i`b`h.112))
+   (scope
+    (var :i`b`h.121
+     (rsi)
+     (i 64))
+    (rebind :i`b`h.121
+     (i 64)
+     (rsi))
+    (mov i`b`h.121 `p1.0)
+    (add i`b`h.121 2)
+    (var :elem`b`h.122
+     (r8)
+     (u 8))
+    (rebind :elem`b`h.122
+     (u 32)
+     (r8))
+    (rebind :elem`b`h.122
+     (u 32)
+     (r8))
+    (mov elem`b`h.122 `p2.0)
+    (shr elem`b`h.122 8)
+    (movzx elem`b`h.122 elem`b`h.122 8)
+    (rebind :elem`b`h.122
+     (u 8)
+     (r8))
+    (scope
+     (var :`x`h.123
+      (r9)
+      (ptr
+       (u 8)))
+     (scope
+      (scope
+       (lea `x`h.123
+        (at
+         (cast
+          (aptr
+           (u 8))
+          (rdi))i`b`h.121))
+       (lab :returnLabel`h.128)))
+     (rebind :`tmp2.0
+      (u 8)
+      (r8))
+     (mov
+      (mem
+       (cast
+        (ptr
+         (u 8))`x`h.123))`tmp2.0)
+     (kill `tmp2.0)
+     (lab :returnLabel`h.124)
+     (kill `x`h.123))
+    (kill i`b`h.121))
+   (scope
+    (var :i`b`h.130
+     (rsi)
+     (i 64))
+    (rebind :i`b`h.130
+     (i 64)
+     (rsi))
+    (mov i`b`h.130 `p1.0)
+    (add i`b`h.130 3)
+    (var :elem`b`h.131
+     (r8)
+     (u 8))
+    (rebind :elem`b`h.131
+     (u 32)
+     (r8))
+    (mov elem`b`h.131 `p2.0)
+    (movzx elem`b`h.131 elem`b`h.131 8)
+    (rebind :elem`b`h.131
+     (u 8)
+     (r8))
+    (scope
+     (var :`x`h.132
+      (r9)
+      (ptr
+       (u 8)))
+     (scope
+      (scope
+       (lea `x`h.132
+        (at
+         (cast
+          (aptr
+           (u 8))
+          (rdi))i`b`h.130))
+       (lab :returnLabel`h.137)))
+     (rebind :`tmp3.0
+      (u 8)
+      (r8))
+     (mov
+      (mem
+       (cast
+        (ptr
+         (u 8))`x`h.132))`tmp3.0)
+     (kill `tmp3.0)
+     (lab :returnLabel`h.133)
+     (kill `x`h.132))
+    (kill i`b`h.130))
+   (ret)))
+ (proc :writeVu64`body.0.
+  (params
+   (param :`p0.0
+    (regs
+     (rdi)
+     (rsi))
+    (object
+     (fld :a.0
+      (aptr
+       (u 8)))
+     (fld :len.0
+      (i 64))))
+   (param :`p1.0
+    (rdx)
+    (u 64)))
+  (result :`ret.0
+   (rax)
+   (i 64))
+  (clobber
+   (rax)
+   (rcx)
+   (r8)
+   (r9)
+   (r10)
+   (r11))
+  (stmts
+   (push
+    (r12))
+   (push
+    (r13))
+   (push
+    (r14))
+   (push
+    (r15))
+   (push
+    (rbp))
+   (mov
+    (r12)
+    (rdi))
+   (mov
+    (r13)
+    (rsi))
+   (mov
+    (r14)`p1.0)
+   (kill `p1.0)
+   (var :x`b.0
+    (r14)
+    (u 64))
+   (var :result.2
+    (rdi)
+    (i 64))
+   (cmp x`b.0 240)
+   (ja `L14.0)
+   (scope
+    (prepare \5B\5D=.11.Iircr6q`body.0.
+     (kill result.2)
+     (mov
+      (rdi)
+      (r12))
+     (mov
+      (arg `p0.0 0)
+      (rdi))
+     (mov
+      (rsi)
+      (r13))
+     (mov
+      (arg `p0.0 1)
+      (rsi))
+     (mov
+      (rdx)0)
+     (mov
+      (arg `p1.0)
+      (rdx))
+     (mov
+      (rcx)x`b.0)
+     (movzx
+      (rcx)
+      (rcx)8)
+     (mov
+      (arg `p2.0)
+      (rcx))
+     (call))
+    (mov
+     (rax)1)
+    (popframe)
+    (ret))
+   (lab :`L14.0)
+   (cmp x`b.0 2287)
+   (ja `L15.0)
+   (scope
+    (var :y.1
+     (r15)
+     (u 32))
+    (rebind :y.1
+     (u 64)
+     (r15))
+    (rebind :y.1
+     (u 64)
+     (r15))
+    (mov y.1 x`b.0)
+    (sub y.1 240)
+    (movzx y.1 y.1 32)
+    (rebind :y.1
+     (u 32)
+     (r15))
+    (prepare \5B\5D=.11.Iircr6q`body.0.
+     (mov
+      (rdi)
+      (r12))
+     (mov
+      (arg `p0.0 0)
+      (rdi))
+     (mov
+      (rsi)
+      (r13))
+     (mov
+      (arg `p0.0 1)
+      (rsi))
+     (mov
+      (rdx)0)
+     (mov
+      (arg `p1.0)
+      (rdx))
+     (mov
+      (rcx)y.1)
+     (shr
+      (rcx)8)
+     (add
+      (rcx)241)
+     (movzx
+      (rcx)
+      (rcx)32)
+     (movzx
+      (rcx)
+      (rcx)8)
+     (mov
+      (arg `p2.0)
+      (rcx))
+     (call))
+    (prepare \5B\5D=.11.Iircr6q`body.0.
+     (mov
+      (rdi)
+      (r12))
+     (mov
+      (arg `p0.0 0)
+      (rdi))
+     (mov
+      (rsi)
+      (r13))
+     (mov
+      (arg `p0.0 1)
+      (rsi))
+     (mov
+      (rdx)1)
+     (mov
+      (arg `p1.0)
+      (rdx))
+     (rebind :`tmp0.0
+      (u 32)
+      (r15))
+     (mov
+      (rcx)`tmp0.0)
+     (and
+      (rcx)255)
+     (kill `tmp0.0)
+     (movzx
+      (rcx)
+      (rcx)8)
+     (mov
+      (arg `p2.0)
+      (rcx))
+     (call))
+    (mov
+     (rax)2)
+    (popframe)
+    (ret))
+   (lab :`L15.0)
+   (cmp x`b.0 67823)
+   (ja `L16.0)
+   (scope
+    (var :y.2
+     (r15)
+     (u 32))
+    (rebind :y.2
+     (u 64)
+     (r15))
+    (rebind :y.2
+     (u 64)
+     (r15))
+    (mov y.2 x`b.0)
+    (sub y.2 2288)
+    (movzx y.2 y.2 32)
+    (rebind :y.2
+     (u 32)
+     (r15))
+    (prepare \5B\5D=.11.Iircr6q`body.0.
+     (mov
+      (rdi)
+      (r12))
+     (mov
+      (arg `p0.0 0)
+      (rdi))
+     (mov
+      (rsi)
+      (r13))
+     (mov
+      (arg `p0.0 1)
+      (rsi))
+     (mov
+      (rdx)0)
+     (mov
+      (arg `p1.0)
+      (rdx))
+     (mov
+      (rcx)249)
+     (mov
+      (arg `p2.0)
+      (rcx))
+     (call))
+    (prepare \5B\5D=.11.Iircr6q`body.0.
+     (mov
+      (rdi)
+      (r12))
+     (mov
+      (arg `p0.0 0)
+      (rdi))
+     (mov
+      (rsi)
+      (r13))
+     (mov
+      (arg `p0.0 1)
+      (rsi))
+     (mov
+      (rdx)1)
+     (mov
+      (arg `p1.0)
+      (rdx))
+     (mov
+      (rcx)y.2)
+     (shr
+      (rcx)8)
+     (movzx
+      (rcx)
+      (rcx)8)
+     (mov
+      (arg `p2.0)
+      (rcx))
+     (call))
+    (prepare \5B\5D=.11.Iircr6q`body.0.
+     (mov
+      (rdi)
+      (r12))
+     (mov
+      (arg `p0.0 0)
+      (rdi))
+     (mov
+      (rsi)
+      (r13))
+     (mov
+      (arg `p0.0 1)
+      (rsi))
+     (mov
+      (rdx)2)
+     (mov
+      (arg `p1.0)
+      (rdx))
+     (rebind :`tmp1.0
+      (u 32)
+      (r15))
+     (mov
+      (rcx)`tmp1.0)
+     (and
+      (rcx)255)
+     (kill `tmp1.0)
+     (movzx
+      (rcx)
+      (rcx)8)
+     (mov
+      (arg `p2.0)
+      (rcx))
+     (call))
+    (mov
+     (rax)3)
+    (popframe)
+    (ret))
+   (lab :`L16.0)
+   (var :y.3
+    (r15)
+    (u 32))
+   (rebind :y.3
+    (u 64)
+    (r15))
+   (mov y.3 x`b.0)
+   (movzx y.3 y.3 32)
+   (rebind :y.3
+    (u 32)
+    (r15))
+   (var :w.0
+    (rbp)
+    (u 32))
+   (rebind :w.0
+    (u 64)
+    (rbp))
+   (rebind :`tmp2.0
+    (u 64)
+    (r14))
+   (rebind :w.0
+    (u 64)
+    (rbp))
+   (mov w.0 `tmp2.0)
+   (shr w.0 32)
+   (kill `tmp2.0)
+   (movzx w.0 w.0 32)
+   (rebind :w.0
+    (u 32)
+    (rbp))
+   (test w.0 w.0)
+   (jne `L17.0)
+   (scope
+    (cmp y.3 16777215)
+    (ja `L18.0)
+    (scope
+     (prepare \5B\5D=.11.Iircr6q`body.0.
+      (mov
+       (rdi)
+       (r12))
+      (mov
+       (arg `p0.0 0)
+       (rdi))
+      (mov
+       (rsi)
+       (r13))
+      (mov
+       (arg `p0.0 1)
+       (rsi))
+      (mov
+       (rdx)0)
+      (mov
+       (arg `p1.0)
+       (rdx))
+      (mov
+       (rcx)250)
+      (mov
+       (arg `p2.0)
+       (rcx))
+      (call))
+     (prepare \5B\5D=.11.Iircr6q`body.0.
+      (mov
+       (rdi)
+       (r12))
+      (mov
+       (arg `p0.0 0)
+       (rdi))
+      (mov
+       (rsi)
+       (r13))
+      (mov
+       (arg `p0.0 1)
+       (rsi))
+      (mov
+       (rdx)1)
+      (mov
+       (arg `p1.0)
+       (rdx))
+      (mov
+       (rcx)y.3)
+      (shr
+       (rcx)16)
+      (movzx
+       (rcx)
+       (rcx)8)
+      (mov
+       (arg `p2.0)
+       (rcx))
+      (call))
+     (prepare \5B\5D=.11.Iircr6q`body.0.
+      (mov
+       (rdi)
+       (r12))
+      (mov
+       (arg `p0.0 0)
+       (rdi))
+      (mov
+       (rsi)
+       (r13))
+      (mov
+       (arg `p0.0 1)
+       (rsi))
+      (mov
+       (rdx)2)
+      (mov
+       (arg `p1.0)
+       (rdx))
+      (mov
+       (rcx)y.3)
+      (shr
+       (rcx)8)
+      (movzx
+       (rcx)
+       (rcx)8)
+      (mov
+       (arg `p2.0)
+       (rcx))
+      (call))
+     (prepare \5B\5D=.11.Iircr6q`body.0.
+      (mov
+       (rdi)
+       (r12))
+      (mov
+       (arg `p0.0 0)
+       (rdi))
+      (mov
+       (rsi)
+       (r13))
+      (mov
+       (arg `p0.0 1)
+       (rsi))
+      (mov
+       (rdx)3)
+      (mov
+       (arg `p1.0)
+       (rdx))
+      (mov
+       (rcx)y.3)
+      (movzx
+       (rcx)
+       (rcx)8)
+      (mov
+       (arg `p2.0)
+       (rcx))
+      (call))
+     (mov
+      (rax)4)
+     (popframe)
+     (ret))
+    (lab :`L18.0)
+    (prepare \5B\5D=.11.Iircr6q`body.0.
+     (mov
+      (rdi)
+      (r12))
+     (mov
+      (arg `p0.0 0)
+      (rdi))
+     (mov
+      (rsi)
+      (r13))
+     (mov
+      (arg `p0.0 1)
+      (rsi))
+     (mov
+      (rdx)0)
+     (mov
+      (arg `p1.0)
+      (rdx))
+     (mov
+      (rcx)251)
+     (mov
+      (arg `p2.0)
+      (rcx))
+     (call))
+    (prepare varintWrite32`body.0.
+     (mov
+      (rdi)
+      (r12))
+     (mov
+      (arg `p0.0 0)
+      (rdi))
+     (mov
+      (rsi)
+      (r13))
+     (mov
+      (arg `p0.0 1)
+      (rsi))
+     (mov
+      (rdx)1)
+     (mov
+      (arg `p1.0)
+      (rdx))
+     (mov
+      (rcx)y.3)
+     (mov
+      (arg `p2.0)
+      (rcx))
+     (call))
+    (mov
+     (rax)5)
+    (popframe)
+    (ret))
+   (lab :`L17.0)
+   (cmp w.0 255)
+   (ja `L19.0)
+   (scope
+    (prepare \5B\5D=.11.Iircr6q`body.0.
+     (mov
+      (rdi)
+      (r12))
+     (mov
+      (arg `p0.0 0)
+      (rdi))
+     (mov
+      (rsi)
+      (r13))
+     (mov
+      (arg `p0.0 1)
+      (rsi))
+     (mov
+      (rdx)0)
+     (mov
+      (arg `p1.0)
+      (rdx))
+     (mov
+      (rcx)252)
+     (mov
+      (arg `p2.0)
+      (rcx))
+     (call))
+    (prepare \5B\5D=.11.Iircr6q`body.0.
+     (mov
+      (rdi)
+      (r12))
+     (mov
+      (arg `p0.0 0)
+      (rdi))
+     (mov
+      (rsi)
+      (r13))
+     (mov
+      (arg `p0.0 1)
+      (rsi))
+     (mov
+      (rdx)1)
+     (mov
+      (arg `p1.0)
+      (rdx))
+     (mov
+      (rcx)w.0)
+     (movzx
+      (rcx)
+      (rcx)8)
+     (mov
+      (arg `p2.0)
+      (rcx))
+     (call))
+    (prepare varintWrite32`body.0.
+     (mov
+      (rdi)
+      (r12))
+     (mov
+      (arg `p0.0 0)
+      (rdi))
+     (mov
+      (rsi)
+      (r13))
+     (mov
+      (arg `p0.0 1)
+      (rsi))
+     (mov
+      (rdx)2)
+     (mov
+      (arg `p1.0)
+      (rdx))
+     (mov
+      (rcx)y.3)
+     (mov
+      (arg `p2.0)
+      (rcx))
+     (call))
+    (mov
+     (rax)6)
+    (popframe)
+    (ret))
+   (lab :`L19.0)
+   (cmp w.0 65535)
+   (ja `L20.0)
+   (scope
+    (prepare \5B\5D=.11.Iircr6q`body.0.
+     (mov
+      (rdi)
+      (r12))
+     (mov
+      (arg `p0.0 0)
+      (rdi))
+     (mov
+      (rsi)
+      (r13))
+     (mov
+      (arg `p0.0 1)
+      (rsi))
+     (mov
+      (rdx)0)
+     (mov
+      (arg `p1.0)
+      (rdx))
+     (mov
+      (rcx)253)
+     (mov
+      (arg `p2.0)
+      (rcx))
+     (call))
+    (prepare \5B\5D=.11.Iircr6q`body.0.
+     (mov
+      (rdi)
+      (r12))
+     (mov
+      (arg `p0.0 0)
+      (rdi))
+     (mov
+      (rsi)
+      (r13))
+     (mov
+      (arg `p0.0 1)
+      (rsi))
+     (mov
+      (rdx)1)
+     (mov
+      (arg `p1.0)
+      (rdx))
+     (mov
+      (rcx)w.0)
+     (shr
+      (rcx)8)
+     (movzx
+      (rcx)
+      (rcx)8)
+     (mov
+      (arg `p2.0)
+      (rcx))
+     (call))
+    (prepare \5B\5D=.11.Iircr6q`body.0.
+     (mov
+      (rdi)
+      (r12))
+     (mov
+      (arg `p0.0 0)
+      (rdi))
+     (mov
+      (rsi)
+      (r13))
+     (mov
+      (arg `p0.0 1)
+      (rsi))
+     (mov
+      (rdx)2)
+     (mov
+      (arg `p1.0)
+      (rdx))
+     (mov
+      (rcx)w.0)
+     (movzx
+      (rcx)
+      (rcx)8)
+     (mov
+      (arg `p2.0)
+      (rcx))
+     (call))
+    (prepare varintWrite32`body.0.
+     (mov
+      (rdi)
+      (r12))
+     (mov
+      (arg `p0.0 0)
+      (rdi))
+     (mov
+      (rsi)
+      (r13))
+     (mov
+      (arg `p0.0 1)
+      (rsi))
+     (mov
+      (rdx)3)
+     (mov
+      (arg `p1.0)
+      (rdx))
+     (mov
+      (rcx)y.3)
+     (mov
+      (arg `p2.0)
+      (rcx))
+     (call))
+    (mov
+     (rax)7)
+    (popframe)
+    (ret))
+   (lab :`L20.0)
+   (cmp w.0 16777215)
+   (ja `L21.0)
+   (scope
+    (prepare \5B\5D=.11.Iircr6q`body.0.
+     (mov
+      (rdi)
+      (r12))
+     (mov
+      (arg `p0.0 0)
+      (rdi))
+     (mov
+      (rsi)
+      (r13))
+     (mov
+      (arg `p0.0 1)
+      (rsi))
+     (mov
+      (rdx)0)
+     (mov
+      (arg `p1.0)
+      (rdx))
+     (mov
+      (rcx)254)
+     (mov
+      (arg `p2.0)
+      (rcx))
+     (call))
+    (prepare \5B\5D=.11.Iircr6q`body.0.
+     (mov
+      (rdi)
+      (r12))
+     (mov
+      (arg `p0.0 0)
+      (rdi))
+     (mov
+      (rsi)
+      (r13))
+     (mov
+      (arg `p0.0 1)
+      (rsi))
+     (mov
+      (rdx)1)
+     (mov
+      (arg `p1.0)
+      (rdx))
+     (mov
+      (rcx)w.0)
+     (shr
+      (rcx)16)
+     (movzx
+      (rcx)
+      (rcx)8)
+     (mov
+      (arg `p2.0)
+      (rcx))
+     (call))
+    (prepare \5B\5D=.11.Iircr6q`body.0.
+     (mov
+      (rdi)
+      (r12))
+     (mov
+      (arg `p0.0 0)
+      (rdi))
+     (mov
+      (rsi)
+      (r13))
+     (mov
+      (arg `p0.0 1)
+      (rsi))
+     (mov
+      (rdx)2)
+     (mov
+      (arg `p1.0)
+      (rdx))
+     (mov
+      (rcx)w.0)
+     (shr
+      (rcx)8)
+     (movzx
+      (rcx)
+      (rcx)8)
+     (mov
+      (arg `p2.0)
+      (rcx))
+     (call))
+    (prepare \5B\5D=.11.Iircr6q`body.0.
+     (mov
+      (rdi)
+      (r12))
+     (mov
+      (arg `p0.0 0)
+      (rdi))
+     (mov
+      (rsi)
+      (r13))
+     (mov
+      (arg `p0.0 1)
+      (rsi))
+     (mov
+      (rdx)3)
+     (mov
+      (arg `p1.0)
+      (rdx))
+     (mov
+      (rcx)w.0)
+     (movzx
+      (rcx)
+      (rcx)8)
+     (mov
+      (arg `p2.0)
+      (rcx))
+     (call))
+    (prepare varintWrite32`body.0.
+     (mov
+      (rdi)
+      (r12))
+     (mov
+      (arg `p0.0 0)
+      (rdi))
+     (mov
+      (rsi)
+      (r13))
+     (mov
+      (arg `p0.0 1)
+      (rsi))
+     (mov
+      (rdx)4)
+     (mov
+      (arg `p1.0)
+      (rdx))
+     (mov
+      (rcx)y.3)
+     (mov
+      (arg `p2.0)
+      (rcx))
+     (call))
+    (mov
+     (rax)8)
+    (popframe)
+    (ret))
+   (lab :`L21.0)
+   (prepare \5B\5D=.11.Iircr6q`body.0.
+    (mov
+     (rdi)
+     (r12))
+    (mov
+     (arg `p0.0 0)
+     (rdi))
+    (mov
+     (rsi)
+     (r13))
+    (mov
+     (arg `p0.0 1)
+     (rsi))
+    (mov
+     (rdx)0)
+    (mov
+     (arg `p1.0)
+     (rdx))
+    (mov
+     (rcx)255)
+    (mov
+     (arg `p2.0)
+     (rcx))
+    (call))
+   (prepare varintWrite32`body.0.
+    (mov
+     (rdi)
+     (r12))
+    (mov
+     (arg `p0.0 0)
+     (rdi))
+    (mov
+     (rsi)
+     (r13))
+    (mov
+     (arg `p0.0 1)
+     (rsi))
+    (mov
+     (rdx)1)
+    (mov
+     (arg `p1.0)
+     (rdx))
+    (mov
+     (rcx)w.0)
+    (mov
+     (arg `p2.0)
+     (rcx))
+    (call))
+   (prepare varintWrite32`body.0.
+    (mov
+     (rdi)
+     (r12))
+    (mov
+     (arg `p0.0 0)
+     (rdi))
+    (mov
+     (rsi)
+     (r13))
+    (mov
+     (arg `p0.0 1)
+     (rsi))
+    (mov
+     (rdx)5)
+    (mov
+     (arg `p1.0)
+     (rdx))
+    (mov
+     (rcx)y.3)
+    (mov
+     (arg `p2.0)
+     (rcx))
+    (call))
+   (mov
+    (rax)9)
+   (kill y.3)
+   (kill w.0)
+   (pop
+    (rbp))
+   (pop
+    (r15))
+   (pop
+    (r14))
+   (pop
+    (r13))
+   (pop
+    (r12))
+   (ret)))
+ (proc :\5B\5D=.11.Iircr6q`body.0.
+  (params
+   (param :`p0.0
+    (regs
+     (rdi)
+     (rsi))
+    (object
+     (fld :a.0
+      (aptr
+       (u 8)))
+     (fld :len.0
+      (i 64))))
+   (param :`p1.0
+    (rdx)
+    (i 64))
+   (param :`p2.0
+    (rcx)
+    (u 8)))
+  (result)
+  (clobber
+   (rax)
+   (r8)
+   (r9)
+   (r10)
+   (r11))
+  (stmts
+   (var :`x.26
+    (rsi)
+    (ptr
+     (u 8)))
+   (scope
+    (scope
+     (lea `x.26
+      (at
+       (cast
+        (aptr
+         (u 8))
+        (rdi))`p1.0))
+     (lab :returnLabel`h.191)))
+   (mov
+    (mem
+     (cast
+      (ptr
+       (u 8))`x.26))`p2.0)
+   (kill `x.26)
+   (ret))))(.index
+ (x openArray.0.Is74e021.bifclrc6u1 56)
+ (x readVu64.0. 115)
+ (x varintWrite32`body.0. 15037)
+ (x writeVu64`body.0. 3679)
+ (x \5B\5D=.11.Iircr6q`body.0. 12705))

@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I5260577570352952233" strlit.0.I5260577570352952233.maxyc8kxx1))
+ (live
+  (mod "maxyc8kxx1" maximumCases.0.maxyc8kxx1 strlit.0.I5260577570352952233.maxyc8kxx1)))

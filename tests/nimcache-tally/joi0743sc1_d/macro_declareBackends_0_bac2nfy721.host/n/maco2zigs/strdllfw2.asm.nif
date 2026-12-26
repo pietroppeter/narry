@@ -1,0 +1,16 @@
+(.nif27)
+(.indexat 190              )
+(stmts
+ (arch x64)
+ (type :pchar.0.
+  (aptr
+   (c 8)))
+ (type :StringView.0.
+  (object
+   (fld :p.0
+    (aptr
+     (c 8)))
+   (fld :len.0
+    (i 64)))))(.index
+ (x pchar.0. 56)
+ (x StringView.0. 36))

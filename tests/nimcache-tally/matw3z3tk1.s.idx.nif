@@ -1,0 +1,6 @@
+(.nif27)
+(index
+(fromexport "/root/.local/nimony/lib/std/math/hyperbolic.nim" expm1)(fromexport "/root/.local/nimony/lib/std/math/exponential.nim" log1p)
+(initforwards sysvq0asl syn1lfpjv)
+(checksum "796071FA9DD6ACE6543EF2AA2018156D339B9095")
+)

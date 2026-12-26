@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I10830099623800191197" strlit.0.I10830099623800191197.stagzt3691))
+ (live
+  (mod "stagzt3691" stackCases.0.stagzt3691 strlit.0.I10830099623800191197.stagzt3691)))

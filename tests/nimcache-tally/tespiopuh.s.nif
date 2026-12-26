@@ -1,0 +1,260 @@
+(.nif27)
+(.indexat 9992             )
+(stmts@,1,test_referee.nim
+ (import
+  (kv sysvq0asl "../../../../../root/.local/nimony/lib/std/system.nim")
+  (kv assy765wm "../../../../../root/.local/nimony/lib/std/assertions.nim")
+  (kv naryvtjfb1 "../src/narry.nim")
+  (kv vergd4qoe1 "../src/narry/version.nim")
+  (kv dtyez3dct1 "../src/narry/dtypes.nim")
+  (kv limlgyv5e1 "../src/narry/limits.nim")
+  (kv comvc20t91 "../src/narry/complexnumbers.nim")
+  (kv val65rcmq1 "../src/narry/values.nim")
+  (kv bachjlq201 "../src/narry/backend.nim")
+  (kv scaaox7jj "../src/narry/scalars.nim")
+  (kv shahzjeb5 "../src/narry/shapes.nim")
+  (kv resxo5vsx1 "../src/narry/reshaping.nim")
+  (kv opsouyxpu "../src/narry/ops.nim")
+  (kv funtz6gny "../src/narry/functions.nim")
+  (kv lin4r0h4e "../src/narry/linalg.nim")
+  (kv deceqey121 "../src/narry/decompositions.nim")
+  (kv fou1hvkhq "../src/narry/fourier.nim")
+  (kv opeox9hqg "../src/narry/operators.nim")
+  (kv witlvx8bf "../src/narry/withnumbers.nim")
+  (kv braz3ue8c "../src/narry/brackets.nim")
+  (kv ranycqv8i "../src/narry/random.nim")
+  (kv faignbvsy1 "../src/narry/compat/failing.nim")
+  (kv sincritmb "../src/narry/compat/single.nim")
+  (kv priyr5l701 "../src/narry/compat/printing.nim")
+  (kv inp5zwzo21 "../src/narry/compat/inplace.nim")
+  (kv comx8w1kp1 "../../../../../root/.local/nimony/lib/std/complex.nim")
+  (kv connwz6a8 "../src/narry/concepts.nim")
+  (kv dis5o5k5u1 "../src/narry/dispatch.nim")
+  (kv syn2c1d0p1 "../src/narry/compat/syntax.nim")
+  (kv defnmf4di "../src/narry/defaults.nim")
+  (kv dif3x74ez "../tools/difftest.nim")
+  (kv con0ljxz8 "../tools/conformance.nim"))
+ (stmts@2,R,/root/.local/nimony/lib/std/assertions.nim
+  (stmts@2,6
+   (let@7,8,test_referee.nim :`x.0 .
+    (pragmas
+     (inline))
+    (i@4,d,../tools/difftest.nim 64)
+    (call selfTest.0.dif3x74ez))
+   (ite
+    (not@3
+     (eq@I,8,test_referee.nim
+      (i@H,12,/root/.local/nimony/lib/std/system/comparisons.nim 64)`x.0~B 0@3))
+    (scope@2,1
+     (call failedAssertImpl.0.assy765wm ""@T,~8)).@V,~7)))
+ (glet@4,8 :tally.0. . . Tally.0.con0ljxz8@F,J,../tools/difftest.nim
+  (call@8 difftest.1.dif3x74ez
+   (true@9)))
+ (stmts@2,R,/root/.local/nimony/lib/std/assertions.nim
+  (stmts@2,6
+   (ite
+    (not@3
+     (eq@K,A,test_referee.nim
+      (i@H,12,/root/.local/nimony/lib/std/system/comparisons.nim 64)
+      (dot~8 tally.0.~5 errors.0 0)0@3))
+    (scope@2,1
+     (call failedAssertImpl.0.assy765wm ""@T,~8)).@V,~7)))
+ (gvar@4,F :added.0. . .
+  (i 64)0@8)
+ (gvar@4,G :half.0. . .
+  (i 64)0@7)
+ (for@4,H
+  (call items.0.Iofqy7i. Backend.0.dis5o5k5u1@B)
+  (unpackflat
+   (let :backend.0 . . Backend.0.dis5o5k5u1 .))
+  (scope
+   (stmts@2,R,/root/.local/nimony/lib/std/assertions.nim
+    (stmts@2,6
+     (let@9,J,test_referee.nim :`x.1 .
+      (pragmas
+       (inline))
+      (bool@T,17,../src/narry/backend.nim)
+      (call has.0.bachjlq201 backend.0@4 capIndexed.0.connwz6a8@D))
+     (ite
+      (not@3 `x.1@9,J,test_referee.nim)
+      (scope@2,1
+       (call failedAssertImpl.0.assy765wm ""@T,~8)).@V,~7)))
+   (let@5,2 :`x.2 .
+    (pragmas
+     (inline))
+    (bool@O,A,../src/narry/defaults.nim)
+    (call held.0.defnmf4di dtFloat64.0.dtyez3dct1@5 backend.0@G))
+   (ite~2,2
+    (not@3 `x.2@4)
+    (scope@X
+     (asgn@5 half.0.
+      (add@7
+       (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)half.0.~5 1@2)))
+    (scope
+     (ite@9,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+      (eq Backend.0.dis5o5k5u1 backend.0@7,L,test_referee.nim bkCpu.0.dis5o5k5u1@I,L,test_referee.nim)
+      (stmts
+       (jmp ´ce.3)).)
+     (lab@2,1h,/root/.local/nimony/lib/std/system/comparisons.nim :´cz.4)
+     (ite@9,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+      (eq Backend.0.dis5o5k5u1 backend.0@S,L,test_referee.nim bkTape.0.dis5o5k5u1@d,L,test_referee.nim)
+      (stmts
+       (jmp ´ce.3)).)
+     (lab :´ct.2)
+     (scope@j,1
+      (asgn@6 added.0.
+       (add@8
+        (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)added.0.~6 1@2)))
+     (lab :´ce.3)))
+   (continue .)))
+ (lab@4,H :´lx.0)
+ (gvar@4,L :beyondInt.0. . .
+  (i 64)0@C)
+ (ite@,M
+  (lt@K
+   (i@G,1C,/root/.local/nimony/lib/std/system/comparisons.nim 64)
+   (conv~C
+    (i 64)
+    (suf@5 9223372036854775807 "i64"))
+   (suf@2 4294967296 "i64"))
+  (scope@c
+   (asgn@A beyondInt.0. 45@2)).@o)
+ (ite@,N
+  (eq@8
+   (i@H,12,/root/.local/nimony/lib/std/system/comparisons.nim 64)half.0.~5 0@3)
+  (scope@2,1
+   (stmts@2,R,/root/.local/nimony/lib/std/assertions.nim
+    (stmts@2,6
+     (ite@O,P,test_referee.nim
+      (not
+       (eq
+        (i@H,12,/root/.local/nimony/lib/std/system/comparisons.nim 64)
+        (dot~A tally.0.~5 compared.0 0)
+        (add@5
+         (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)1~2
+         (mul@E
+          (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (add~9
+           (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 added.0.@2)182@2))))
+      (stmts
+       (jmp ´ct.5)).)
+     (lab@1E,P,test_referee.nim :´cz.7)
+     (ite@1E,P,test_referee.nim
+      (eq
+       (i@H,12,/root/.local/nimony/lib/std/system/comparisons.nim 64)
+       (dot~I tally.0.~5 withoutCandidate.0 0)0@3)
+      (stmts
+       (jmp ´ce.6)).)
+     (lab :´ct.5)
+     (scope@2,1
+      (call failedAssertImpl.0.assy765wm ""@T,~8))
+     (lab :´ce.6)))
+   (stmts@2,R,/root/.local/nimony/lib/std/assertions.nim
+    (stmts@2,6
+     (ite
+      (not@3
+       (eq@M,Q,test_referee.nim
+        (i@H,12,/root/.local/nimony/lib/std/system/comparisons.nim 64)
+        (dot~8 tally.0.~5 notYet.0 0)
+        (mul@D
+         (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)beyondInt.0.~A
+         (add@5
+          (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 added.0.@2))))
+      (scope@2,1
+       (call failedAssertImpl.0.assy765wm ""@T,~8)).@V,~7)))
+   (stmts@2,R,/root/.local/nimony/lib/std/assertions.nim
+    (stmts@2,6
+     (ite
+      (not@3
+       (eq@T,R,test_referee.nim
+        (i@H,12,/root/.local/nimony/lib/std/system/comparisons.nim 64)
+        (dot~F tally.0.~5 casesCompared.0 0)
+        (sub@T
+         (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+         (add~M
+          (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)161~4
+          (mul@E
+           (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+           (add~9
+            (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 added.0.@2)19356@2))
+         (mul@C
+          (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)beyondInt.0.~A
+          (add@5
+           (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 added.0.@2)))))
+      (scope@2,1
+       (call failedAssertImpl.0.assy765wm ""@T,~8)).@V,~7)))
+   (stmts@2,R,/root/.local/nimony/lib/std/assertions.nim
+    (stmts@2,6
+     (ite
+      (not@3
+       (eq@N,S,test_referee.nim
+        (i@H,12,/root/.local/nimony/lib/std/system/comparisons.nim 64)
+        (dot~9 tally.0.~5 lacking.0 0)0@3))
+      (scope@2,1
+       (call failedAssertImpl.0.assy765wm ""@T,~8)).@V,~7))))
+  (scope
+   (stmts@2,6
+    (stmts@2,R,/root/.local/nimony/lib/std/assertions.nim
+     (stmts@2,6
+      (ite@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim
+       (not
+        (le
+         (i@D,~e 64)
+         (add@1A,U,test_referee.nim
+          (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+          (add~a
+           (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)161~4
+           (mul@E
+            (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)
+            (add~9
+             (i@G,p,/root/.local/nimony/lib/std/system/arithmetics.nim 64)2~2 added.0.@2)
+            (sub@9
+             (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)19356~6 beyondInt.0.@2)))
+          (mul@7
+           (i@G,11,/root/.local/nimony/lib/std/system/arithmetics.nim 64)half.0.~5 6400@2))
+         (dot@E,U,test_referee.nim tally.0.~5 casesCompared.0 0)))
+       (stmts
+        (jmp ´ct.8)).)
+      (lab@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim :´cz.10)
+      (ite@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+       (lt
+        (i@C,~d 64)0@1i,U,test_referee.nim
+        (dot@1X,U,test_referee.nim tally.0.~5 lacking.0 0))
+       (stmts
+        (jmp ´ce.9)).)
+      (lab :´ct.8)
+      (scope@2,1
+       (call failedAssertImpl.0.assy765wm ""@T,~8))
+      (lab :´ce.9))))))
+ (stmts@2,R,/root/.local/nimony/lib/std/assertions.nim
+  (stmts@2,6
+   (ite
+    (not@3
+     (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+      (i@C,~d 64)800000@M,V,test_referee.nim
+      (dot@C,V,test_referee.nim tally.0.~5 values.0 0)))
+    (scope@2,1
+     (call failedAssertImpl.0.assy765wm ""@T,~8)).@V,~7)))
+ (comment@,7 assert.0.assy765wm true.0.sysvq0asl assert.0.assy765wm@,2 assert.0.assy765wm@2,B !=.0.sysvq0asl@F,D !=.0.sysvq0asl@a,D int64.0.sysvq0asl@a,D int.0.sysvq0asl@a,D int.0.sysvq0asl@E,F assert.0.assy765wm@2,H assert.0.assy765wm@2,I assert.0.assy765wm@2,J assert.0.assy765wm@2,K >=.0.sysvq0asl@T,M >.0.sysvq0asl@1g,M assert.0.assy765wm@2,M >.0.sysvq0asl@K,N assert.0.assy765wm@,N)
+ (iterator@F,H :items.0.Iofqy7i. . .@,t,/root/.local/nimony/lib/std/system/iterators.nim
+  (at items.0.sysvq0asl Backend.0.dis5o5k5u1)
+  (params@V,t,/root/.local/nimony/lib/std/system/iterators.nim
+   (param@1 :E.1 . .
+    (typedesc@B Backend.0.dis5o5k5u1).))Backend.0.dis5o5k5u1@W,t,/root/.local/nimony/lib/std/system/iterators.nim .@W,t,/root/.local/nimony/lib/std/system/iterators.nim .@,t,/root/.local/nimony/lib/std/system/iterators.nim
+  (stmts@2,v,/root/.local/nimony/lib/std/system/iterators.nim
+   (var@4 :v.0 . . Backend.0.dis5o5k5u1 bkCpu.0.dis5o5k5u1@7)
+   (loop@2,2
+    (scope
+     (yld v.0@6)
+     (ite@,1
+      (eq@5 Backend.0.dis5o5k5u1 v.0~2 bkTally.0.dis5o5k5u1@7)
+      (scope@H
+       (jmp ´lx.1)).@H)
+     (inc@,2 Backend.0.dis5o5k5u1 v.0@4)
+     (continue .)))
+   (lab@2,2 :´lx.1))))(.index@,1,test_referee.nim
+ (h tally.0. 2034)
+ (h added.0. 415)
+ (h half.0. 38)
+ (h beyondInt.0. 1581)
+ (h items.0.Iofqy7i. 5116))

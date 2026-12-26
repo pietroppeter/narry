@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I352460049441691397" strlit.0.I352460049441691397.neg3ijtf))
+ (live
+  (mod "neg3ijtf" negativeCases.0.neg3ijtf strlit.0.I352460049441691397.neg3ijtf)))

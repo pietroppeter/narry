@@ -1,0 +1,16 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-deps")
+(stmts
+ (import narry
+  (infix /
+   (infix / narry compat)failing))
+ (import
+  (infix / std assertions))
+ (import
+  (when
+   (call defined nimony))
+  (infix / std syncio))
+ (include
+  (infix /
+   (infix / narry compat)canfail)))

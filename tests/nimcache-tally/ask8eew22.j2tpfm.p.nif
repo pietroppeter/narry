@@ -1,0 +1,13 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,one_loop/asked.nim
+ (comment)
+ (import@,1 narry@7)
+ (import@,2
+  (infix@C / narry~5 oneloop@1))
+ (include@,3
+  (infix@K /
+   (infix~7 / narry~5 compat@1)canfail@1))
+ (call@7,4 oneLoop~7)
+ (include@,5 expressions@8))

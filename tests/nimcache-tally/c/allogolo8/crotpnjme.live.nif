@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I10670265738967707500" strlit.0.I10670265738967707500.crotpnjme))
+ (live
+  (mod "crotpnjme" crossCases.0.crotpnjme strlit.0.I10670265738967707500.crotpnjme)))

@@ -1,0 +1,23 @@
+(stmts
+ (resolved
+  (kv "=copy.1.Imomp7b" =copy.1.Imomp7b.linxafkvx1)
+  (kv "=destroy.1.Igp4hsc1" =destroy.1.Igp4hsc1.linxafkvx1)
+  (kv "=dup.1.Iy2se9y" =dup.1.Iy2se9y.linxafkvx1)
+  (kv "=trace.1.I8j3l3e" =trace.1.I8j3l3e.linxafkvx1)
+  (kv "=wasMoved.1.Izqt68k1" =wasMoved.1.Izqt68k1.linxafkvx1)
+  (kv "\5B\5D.8.Id59p4s1" \5B\5D.8.Id59p4s1.linxafkvx1)
+  (kv "add.0.Ilc8zdk" add.0.Ilc8zdk.linxafkvx1)
+  (kv "capInBytes.0.I88vprb" capInBytes.0.I88vprb.linxafkvx1)
+  (kv "copyImpl.0.Ij228v5" copyImpl.0.Ij228v5.linxafkvx1)
+  (kv "len.3.I3euf7n" len.3.I3euf7n.linxafkvx1)
+  (kv "memSizeInBytes.0.Imnzl86" memSizeInBytes.0.Imnzl86.linxafkvx1)
+  (kv "newSeqUninit.0.Izs0ei1" newSeqUninit.0.Izs0ei1.linxafkvx1)
+  (kv "resize.0.Igvhyxs1" resize.0.Igvhyxs1.linxafkvx1)
+  (kv "seq.0.Ivkh6l1" seq.0.Ivkh6l1.linxafkvx1)
+  (kv "seqFenceEnter.0.Io9igjx1" seqFenceEnter.0.Io9igjx1.linxafkvx1)
+  (kv "strlit.0.I12772532834582577562" strlit.0.I12772532834582577562.ans73xenm)
+  (kv "strlit.0.I17883998204239970631" strlit.0.I17883998204239970631.alg6wab0a)
+  (kv "strlit.0.I18379272799612419387" strlit.0.I18379272799612419387.alg6wab0a)
+  (kv "strlit.0.I7548690297617547839" strlit.0.I7548690297617547839.ans73xenm))
+ (live
+  (mod "linxafkvx1")))

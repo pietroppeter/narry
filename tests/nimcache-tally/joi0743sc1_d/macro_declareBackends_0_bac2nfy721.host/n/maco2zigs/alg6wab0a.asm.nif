@@ -1,0 +1,112 @@
+(.nif27)
+(.indexat 1650             )
+(stmts
+ (arch x64)
+ (type :SortOrder.0.
+  (u 8))
+ (type :openArray.0.Ig73pnk.
+  (object
+   (fld :a.0
+    (aptr string.0.sysvq0asl))
+   (fld :len.0
+    (i 64))))
+ (type :openArray.0.Ij9i6zj.
+  (object
+   (fld :a.0
+    (aptr
+     (i 64)))
+   (fld :len.0
+    (i 64))))
+ (type :seq.0.Iotb7mc.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr
+     (i 64)))))
+ (type :seq.0.Ixdx2fh1.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr string.0.sysvq0asl))))
+ (rodata :strlit.0.I17883998204239970631. "\13\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00leave uninitialized")
+ (proc :=wasMoved.1.I5vdnla.
+  (params
+   (param :`p0.0
+    (rdi)
+    (ptr seq.0.Ixdx2fh1.)))
+  (result)
+  (clobber
+   (rax)
+   (rsi)
+   (rdx)
+   (rcx)
+   (r8)
+   (r9)
+   (r10)
+   (r11))
+  (stmts
+   (rebind :`tmp0.0
+    (i 64)
+    (r10))
+   (mov
+    (mem
+     (dot
+      (cast
+       (ptr seq.0.Ixdx2fh1.)`p0.0)len.0))0)
+   (kill `tmp0.0)
+   (rebind :`tmp1.0
+    (nil)
+    (r10))
+   (mov `tmp1.0
+    (nil))
+   (mov
+    (mem
+     (dot
+      (cast
+       (ptr seq.0.Ixdx2fh1.)`p0.0)data.0))
+    (cast
+     (aptr string.0.sysvq0asl)`tmp1.0))
+   (kill `tmp1.0)
+   (ret)))
+ (proc :len.3.Ixq6taz.
+  (params
+   (param :`p0.0
+    (regs
+     (rdi)
+     (rsi))
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr string.0.sysvq0asl)))))
+  (result :`ret.0
+   (rax)
+   (i 64))
+  (clobber
+   (rax)
+   (rdx)
+   (rcx)
+   (r8)
+   (r9)
+   (r10)
+   (r11))
+  (stmts
+   (var :result.18
+    (rsi)
+    (i 64))
+   (mov result.18
+    (rdi))
+   (mov
+    (rax)result.18)
+   (kill result.18)
+   (ret))))(.index
+ (x SortOrder.0. 56)
+ (x openArray.0.Ig73pnk. 30)
+ (x openArray.0.Ij9i6zj. 112)
+ (x seq.0.Iotb7mc. 105)
+ (x seq.0.Ixdx2fh1. 102)
+ (x strlit.0.I17883998204239970631. 110)
+ (x =wasMoved.1.I5vdnla. 137)
+ (x len.3.Ixq6taz. 568))

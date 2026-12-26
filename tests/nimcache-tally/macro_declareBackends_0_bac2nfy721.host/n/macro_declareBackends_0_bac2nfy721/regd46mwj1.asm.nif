@@ -1,0 +1,998 @@
+(.nif27)
+(.indexat 16527            )
+(stmts
+ (arch x64)
+ (type :RegexKind.0.
+  (u 8))
+ (type :RuneRange.0.
+  (object
+   (fld :a.0
+    (i 64))
+   (fld :b.0
+    (i 64))))
+ (type :seq.0.Ibu6eti1.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr RuneRange.0.))))
+ (type :RuneSet.0.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr RuneRange.0.))))
+ (type :RegexNode.Obj.0.
+  (object
+   (fld :kind.0
+    (u 8))
+   (fld :a.0
+    (ptr `t.0.IArefSX52egexX4eodeX2eX4fbjX2e0X2eregd46mwj1.))
+   (fld :b.0
+    (ptr `t.0.IArefSX52egexX4eodeX2eX4fbjX2e0X2eregd46mwj1.))
+   (fld :r.0
+    (i 32))
+   (fld :c.0
+    (c 8))
+   (fld :s.0
+    (object
+     (fld :bytes.0
+      (u 64))
+     (fld :more.0
+      (ptr LongString.0.sysvq0asl))))
+   (fld :cc.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr RuneRange.0.))))
+   (fld :rule.0
+    (i 64))
+   (fld :at.0
+    (i 64))
+   (fld :width.0
+    (i 64))))
+ (type :RegexNode.0.
+  (ptr `t.0.IArefSX52egexX4eodeX2eX4fbjX2e0X2eregd46mwj1.))
+ (type :RegexFlag.0.
+  (u 8))
+ (type :ReCtx.0.
+  (object
+   (fld :buf.0
+    (object
+     (fld :bytes.0
+      (u 64))
+     (fld :more.0
+      (ptr LongString.0.sysvq0asl))))
+   (fld :pos.0
+    (i 64))
+   (fld :flags.0
+    (u 8))
+   (fld :captures.0
+    (i 64))
+   (fld :err.0
+    (object
+     (fld :bytes.0
+      (u 64))
+     (fld :more.0
+      (ptr LongString.0.sysvq0asl))))))
+ (type :seq.0.Ixiyj6d.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr
+     (ptr `t.0.IArefSX52egexX4eodeX2eX4fbjX2e0X2eregd46mwj1.)))))
+ (type :seq.0.Iw5f3c3.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr seq.0.Ibu6eti1.))))
+ (type :seq.0.Iysn62v1.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr seq.0.Iotb7mc.alg6wab0a))))
+ (type :seq.0.Iflf8jf1.par4jb8421
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr
+     (bool)))))
+ (type :Positions.0.
+  (object
+   (fld :atoms.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (ptr `t.0.IArefSX52egexX4eodeX2eX4fbjX2e0X2eregd46mwj1.)))))
+   (fld :sets.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr seq.0.Ibu6eti1.))))
+   (fld :follow.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr seq.0.Iotb7mc.alg6wab0a))))
+   (fld :groupFirst.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr seq.0.Ibu6eti1.))))
+   (fld :groupNullable.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (bool)))))
+   (fld :groupSeen.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (bool)))))))
+ (type :seq.0.Iotb7mc.alg6wab0a
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr
+     (i 64)))))
+ (type :Glu.0.
+  (object
+   (fld :nullable.0
+    (bool))
+   (fld :first.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (i 64)))))
+   (fld :last.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (i 64)))))))
+ (type :Alphabet.0.
+  (object
+   (fld :kind.0
+    (u 8))
+   (fld :val.0
+    (c 8))))
+ (type :Label.0.
+  (i 32))
+ (type :LabelSet.0.
+  (object
+   (fld :t.0
+    (object
+     (fld :data.0
+      (object
+       (fld :len.0
+        (i 64))
+       (fld :data.0
+        (aptr `t.0.IAtupleAuS64ZSX54runkX2e0X2eintjzfpa.intjzfpa))))
+     (fld :hashes.0
+      (object
+       (fld :len.0
+        (i 64))
+       (fld :data.0
+        (aptr HashEntry.0.tabcr240b1))))))))
+ (type :NfaEdge.0.
+  (object
+   (fld :cond.0
+    (object
+     (fld :kind.0
+      (u 8))
+     (fld :val.0
+      (c 8))))
+   (fld :hi.0
+    (c 8))
+   (fld :dest.0
+    (i 32))))
+ (type :seq.0.Ik7wkpe.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr seq.0.Ift2sne.par4jb8421))))
+ (type :seq.0.Ilgijw3.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr seq.0.Ie1dxjr1.))))
+ (type :Nfa.0.
+  (object
+   (fld :captures.0
+    (i 64))
+   (fld :backrefs.0
+    (i 64))
+   (fld :stateCount.0
+    (i 64))
+   (fld :eps.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr seq.0.Ift2sne.par4jb8421))))
+   (fld :trans.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr seq.0.Ie1dxjr1.))))
+   (fld :toRules.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (i 64)))))))
+ (type :seq.0.Ijfj0yk.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr Alphabet.0.))))
+ (type :Letters.0.
+  (object
+   (fld :firstByte.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (i 64)))))
+   (fld :markers.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr Alphabet.0.))))))
+ (type :DfaEdge.0.
+  (object
+   (fld :letter.0
+    (i 64))
+   (fld :dest.0
+    (i 32))))
+ (type :seq.0.Ighbogw1.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr seq.0.I4k0ndd.))))
+ (type :Dfa.0.
+  (object
+   (fld :startState.0
+    (i 64))
+   (fld :stateCount.0
+    (i 64))
+   (fld :captures.0
+    (i 64))
+   (fld :backrefs.0
+    (i 64))
+   (fld :ruleCount.0
+    (i 64))
+   (fld :letters.0
+    (object
+     (fld :firstByte.0
+      (object
+       (fld :len.0
+        (i 64))
+       (fld :data.0
+        (aptr
+         (i 64)))))
+     (fld :markers.0
+      (object
+       (fld :len.0
+        (i 64))
+       (fld :data.0
+        (aptr Alphabet.0.))))))
+   (fld :trans.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr seq.0.I4k0ndd.))))
+   (fld :toRules.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (i 64)))))))
+ (type :`t.0.IAarrayAcS8ZS4.
+  (array
+   (c 8)4))
+ (type :Utf8Seq.0.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :lo.0
+    (array
+     (c 8)4))
+   (fld :hi.0
+    (array
+     (c 8)4))))
+ (type :seq.0.Id4us0e.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr IntSet.0.intjzfpa))))
+ (type :seq.0.Ilkki7x1.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr `t.0.IAtupleSX49ntX53etX2e0X2eintjzfpaAiS64.))))
+ (type :seq.0.Ikxuplm1.intjzfpa
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr HashEntry.0.tabcr240b1))))
+ (type :Table.0.I4lnh4h1.
+  (object
+   (fld :data.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr `t.0.IAtupleSX49ntX53etX2e0X2eintjzfpaAiS64.))))
+   (fld :hashes.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr HashEntry.0.tabcr240b1))))))
+ (type :seq.0.Ift2sne.par4jb8421
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr
+     (i 32)))))
+ (type :SubsetBuilder.0.
+  (object
+   (fld :states.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr IntSet.0.intjzfpa))))
+   (fld :known.0
+    (object
+     (fld :data.0
+      (object
+       (fld :len.0
+        (i 64))
+       (fld :data.0
+        (aptr `t.0.IAtupleSX49ntX53etX2e0X2eintjzfpaAiS64.))))
+     (fld :hashes.0
+      (object
+       (fld :len.0
+        (i 64))
+       (fld :data.0
+        (aptr HashEntry.0.tabcr240b1))))))
+   (fld :targets.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr IntSet.0.intjzfpa))))
+   (fld :hasLetter.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (bool)))))
+   (fld :letters.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (i 64)))))
+   (fld :stack.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (i 32)))))))
+ (type :PredEdge.0.
+  (object
+   (fld :letter.0
+    (i 64))
+   (fld :src.0
+    (i 32))))
+ (type :seq.0.Isumvsk1.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr seq.0.Ibhsy9v.))))
+ (type :Refiner.0.
+  (object
+   (fld :blocks.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr seq.0.Ift2sne.par4jb8421))))
+   (fld :blockOf.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (i 64)))))
+   (fld :work.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (i 64)))))
+   (fld :inWork.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (bool)))))
+   (fld :preds.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr seq.0.Ibhsy9v.))))
+   (fld :inv.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr IntSet.0.intjzfpa))))
+   (fld :hasLetter.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (bool)))))
+   (fld :letters.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (i 64)))))
+   (fld :hits.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (i 64)))))
+   (fld :hitBlocks.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (i 64)))))))
+ (type :RegexOpcode.0.
+  (u 8))
+ (type :RegexInstr.0.
+  (object
+   (fld :opc.0
+    (u 8))
+   (fld :arg.0
+    (i 32))))
+ (type :seq.0.I2lc68g1.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr RegexInstr.0.))))
+ (type :seq.0.Il1wpt.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr `t.0.IAarrayAuS8ZS32.cmdqs323n1))))
+ (type :`t.0.IAarrayAuS8ZS32.cmdqs323n1
+  (array
+   (u 8)32))
+ (type :Regex.0.
+  (object
+   (fld :code.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr RegexInstr.0.))))
+   (fld :data.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr `t.0.IAarrayAuS8ZS32.cmdqs323n1))))
+   (fld :startAt.0
+    (i 64))
+   (fld :captures.0
+    (i 64))
+   (fld :capCode.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr RegexInstr.0.))))
+   (fld :capData.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr `t.0.IAarrayAuS8ZS32.cmdqs323n1))))
+   (fld :capStartAt.0
+    (i 64))
+   (fld :firstBytes.0
+    (array
+     (u 8)32))
+   (fld :firstByte.0
+    (i 64))
+   (fld :backrefs.0
+    (i 64))
+   (fld :lit.0
+    (object
+     (fld :bytes.0
+      (u 64))
+     (fld :more.0
+      (ptr LongString.0.sysvq0asl))))
+   (fld :litMin.0
+    (i 64))
+   (fld :litBack.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (i 64)))))
+   (fld :litBackSets.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr `t.0.IAarrayAuS8ZS32.cmdqs323n1))))))
+ (type :Capture.0.
+  (object
+   (fld :first.0
+    (i 64))
+   (fld :last.0
+    (i 64))))
+ (type :Threads.0.
+  (object
+   (fld :pc.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (i 64)))))
+   (fld :start.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (i 64)))))
+   (fld :nextPc.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (i 64)))))
+   (fld :nextStart.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (i 64)))))
+   (fld :seen.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr
+       (i 64)))))
+   (fld :step.0
+    (i 64))))
+ (type :seq.0.Ihn3svs.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr seq.0.Ixiyj6d.))))
+ (type :seq.0.Ie1dxjr1.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr NfaEdge.0.))))
+ (type :seq.0.I4k0ndd.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr DfaEdge.0.))))
+ (type :seq.0.Igkqgbk1.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr Utf8Seq.0.))))
+ (type :seq.0.Ibhsy9v.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr PredEdge.0.))))
+ (type :openArray.0.Ig73pnk.alg6wab0a
+  (object
+   (fld :a.0
+    (aptr string.0.sysvq0asl))
+   (fld :len.0
+    (i 64))))
+ (type :seq.0.Ihyxp6j1.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr Capture.0.))))
+ (type :openArray.0.Iyqji8v1.
+  (object
+   (fld :a.0
+    (aptr RuneRange.0.))
+   (fld :len.0
+    (i 64))))
+ (type :HSlice.0.I7i6dhy.
+  (object
+   (fld :a.0
+    (c 8))
+   (fld :b.0
+    (c 8))))
+ (type :openArray.0.Iidfrxj.
+  (object
+   (fld :a.0
+    (aptr
+     (ptr `t.0.IArefSX52egexX4eodeX2eX4fbjX2e0X2eregd46mwj1.)))
+   (fld :len.0
+    (i 64))))
+ (type :openArray.0.Ij9i6zj.alg6wab0a
+  (object
+   (fld :a.0
+    (aptr
+     (i 64)))
+   (fld :len.0
+    (i 64))))
+ (type :HSlice.0.I6e0t4q1.
+  (object
+   (fld :a.0
+    (i 64))
+   (fld :b.0
+    (i 64))))
+ (type :openArray.0.I1ozb1l.
+  (object
+   (fld :a.0
+    (aptr Utf8Seq.0.))
+   (fld :len.0
+    (i 64))))
+ (type :openArray.0.Iyx0tly1.
+  (object
+   (fld :a.0
+    (aptr NfaEdge.0.))
+   (fld :len.0
+    (i 64))))
+ (type :openArray.0.Inqs7yx.
+  (object
+   (fld :a.0
+    (aptr
+     (i 32)))
+   (fld :len.0
+    (i 64))))
+ (type :openArray.0.I5l1uko.
+  (object
+   (fld :a.0
+    (aptr DfaEdge.0.))
+   (fld :len.0
+    (i 64))))
+ (type :openArray.0.Imfllv5.
+  (object
+   (fld :a.0
+    (aptr PredEdge.0.))
+   (fld :len.0
+    (i 64))))
+ (type :openArray.0.Itlx1rh1.
+  (object
+   (fld :a.0
+    (aptr Alphabet.0.))
+   (fld :len.0
+    (i 64))))
+ (type :seq.0.Iahh7ih.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr `t.0.IAtupleAiS64ZSseqX2e0X2eX49hyxp6j1.))))
+ (type :openArray.0.Ijk0jkw1.decf3yauh1
+  (object
+   (fld :a.0
+    (aptr
+     (c 8)))
+   (fld :len.0
+    (i 64))))
+ (type :seq.0.Iejmrn2.intjzfpa
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr `t.0.IAtupleAuS64ZSX54runkX2e0X2eintjzfpa.intjzfpa))))
+ (type :`t.0.IArefSX52egexX4eodeX2eX4fbjX2e0X2eregd46mwj1.
+  (object
+   (fld :r.00
+    (i -1))
+   (fld :d.00
+    (object
+     (fld :kind.0
+      (u 8))
+     (fld :a.0
+      (ptr `t.0.IArefSX52egexX4eodeX2eX4fbjX2e0X2eregd46mwj1.))
+     (fld :b.0
+      (ptr `t.0.IArefSX52egexX4eodeX2eX4fbjX2e0X2eregd46mwj1.))
+     (fld :r.0
+      (i 32))
+     (fld :c.0
+      (c 8))
+     (fld :s.0
+      (object
+       (fld :bytes.0
+        (u 64))
+       (fld :more.0
+        (ptr LongString.0.sysvq0asl))))
+     (fld :cc.0
+      (object
+       (fld :len.0
+        (i 64))
+       (fld :data.0
+        (aptr RuneRange.0.))))
+     (fld :rule.0
+      (i 64))
+     (fld :at.0
+      (i 64))
+     (fld :width.0
+      (i 64))))))
+ (type :`t.0.IArefSX45xceptionX2e0X2esysvq0asl.dir38pj6l
+  (object
+   (fld :r.00
+    (i -1))
+   (fld :d.00
+    (object RootObj.0.sysvq0asl
+     (fld :msg.0
+      (object
+       (fld :bytes.0
+        (u 64))
+       (fld :more.0
+        (ptr LongString.0.sysvq0asl))))))))
+ (type :`t.0.IAarrayAiS64ZS1.
+  (array
+   (i 64)1))
+ (type :`t.0.IAarrayAiS64ZS3.dir38pj6l
+  (array
+   (i 64)3))
+ (type :`t.0.IAarrayAiS64ZS256.
+  (array
+   (i 64)256))
+ (type :`t.0.IAtupleAuS64ZSX54runkX2e0X2eintjzfpa.intjzfpa
+  (object
+   (fld :fld.0
+    (u 64))
+   (fld :fld.1
+    (object
+     (fld :a.0
+      (array
+       (u 64)8))))))
+ (type :`t.0.IAtupleAlentAuS64ZZAR6SX54runkX2e0X2eintjzfpa.intjzfpa
+  (object
+   (fld :fld.0
+    (ptr
+     (u 64)))
+   (fld :fld.1
+    (ptr Trunk.0.intjzfpa))))
+ (type :`t.0.IAarraySX49ntX53etX2e0X2eintjzfpaS1.
+  (array
+   (object
+    (fld :t.0
+     (object
+      (fld :data.0
+       (object
+        (fld :len.0
+         (i 64))
+        (fld :data.0
+         (aptr `t.0.IAtupleAuS64ZSX54runkX2e0X2eintjzfpa.intjzfpa))))
+      (fld :hashes.0
+       (object
+        (fld :len.0
+         (i 64))
+        (fld :data.0
+         (aptr HashEntry.0.tabcr240b1)))))))1))
+ (type :`t.0.IAtupleSseqX2e0X2eX49jfj0ykAsetAcS8.
+  (object
+   (fld :fld.0
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr Alphabet.0.))))
+   (fld :fld.1
+    (array
+     (u 8)32))))
+ (type :`t.0.IAtupleAiS64ZSseqX2e0X2eX49hyxp6j1.
+  (object
+   (fld :fld.0
+    (i 64))
+   (fld :fld.1
+    (object
+     (fld :len.0
+      (i 64))
+     (fld :data.0
+      (aptr Capture.0.))))))
+ (type :`t.0.IAarrayAtupleAiS64ZSseqX2e0X2eX49hyxp6j1ZS1.
+  (array
+   (object
+    (fld :fld.0
+     (i 64))
+    (fld :fld.1
+     (object
+      (fld :len.0
+       (i 64))
+      (fld :data.0
+       (aptr Capture.0.)))))1))
+ (type :`t.0.IAiS64ZAiS64ZAiS64ZAnimcallZAfalseZAR27.
+  (proctype
+   (params
+    (param :`p0.0
+     (rdi)
+     (i 64))
+    (param :`p1.0
+     (rsi)
+     (i 64)))
+   (result :`ret.0
+    (rax)
+    (i 64))
+   (clobber
+    (rax)
+    (rdx)
+    (rcx)
+    (r8)
+    (r9)
+    (r10)
+    (r11))))
+ (type :`t.0.IAtupleSX49ntX53etX2e0X2eintjzfpaAiS64.
+  (object
+   (fld :fld.0
+    (object
+     (fld :t.0
+      (object
+       (fld :data.0
+        (object
+         (fld :len.0
+          (i 64))
+         (fld :data.0
+          (aptr `t.0.IAtupleAuS64ZSX54runkX2e0X2eintjzfpa.intjzfpa))))
+       (fld :hashes.0
+        (object
+         (fld :len.0
+          (i 64))
+         (fld :data.0
+          (aptr HashEntry.0.tabcr240b1))))))))
+   (fld :fld.1
+    (i 64)))))(.index
+ (x RegexKind.0. 56)
+ (x RuneRange.0. 30)
+ (x seq.0.Ibu6eti1. 83)
+ (x RuneSet.0. 104)
+ (x RegexNode.Obj.0. 99)
+ (x RegexNode.0. 564)
+ (x RegexFlag.0. 81)
+ (x ReCtx.0. 30)
+ (x seq.0.Ixiyj6d. 348)
+ (x seq.0.Iw5f3c3. 152)
+ (x seq.0.Iysn62v1. 106)
+ (x seq.0.Iflf8jf1.par4jb8421 115)
+ (x Positions.0. 113)
+ (x seq.0.Iotb7mc.alg6wab0a 762)
+ (x Glu.0. 111)
+ (x Alphabet.0. 274)
+ (x Label.0. 85)
+ (x LabelSet.0. 27)
+ (x NfaEdge.0. 345)
+ (x seq.0.Ik7wkpe. 175)
+ (x seq.0.Ilgijw3. 115)
+ (x Nfa.0. 106)
+ (x seq.0.Ijfj0yk. 462)
+ (x Letters.0. 102)
+ (x DfaEdge.0. 251)
+ (x seq.0.Ighbogw1. 89)
+ (x Dfa.0. 106)
+ (x `t.0.IAarrayAcS8ZS4. 690)
+ (x Utf8Seq.0. 50)
+ (x seq.0.Id4us0e. 136)
+ (x seq.0.Ilkki7x1. 108)
+ (x seq.0.Ikxuplm1.intjzfpa 136)
+ (x Table.0.I4lnh4h1. 122)
+ (x seq.0.Ift2sne.par4jb8421 294)
+ (x SubsetBuilder.0. 112)
+ (x PredEdge.0. 905)
+ (x seq.0.Isumvsk1. 89)
+ (x Refiner.0. 106)
+ (x RegexOpcode.0. 1137)
+ (x RegexInstr.0. 32)
+ (x seq.0.I2lc68g1. 87)
+ (x seq.0.Il1wpt. 105)
+ (x `t.0.IAarrayAuS8ZS32.cmdqs323n1 121)
+ (x Regex.0. 62)
+ (x Capture.0. 1097)
+ (x Threads.0. 88)
+ (x seq.0.Ihn3svs. 600)
+ (x seq.0.Ie1dxjr1. 105)
+ (x seq.0.I4k0ndd. 102)
+ (x seq.0.Igkqgbk1. 101)
+ (x seq.0.Ibhsy9v. 102)
+ (x openArray.0.Ig73pnk.alg6wab0a 102)
+ (x seq.0.Ihyxp6j1. 121)
+ (x openArray.0.Iyqji8v1. 102)
+ (x HSlice.0.I7i6dhy. 107)
+ (x openArray.0.Iidfrxj. 86)
+ (x openArray.0.Ij9i6zj.alg6wab0a 155)
+ (x HSlice.0.I6e0t4q1. 114)
+ (x openArray.0.I1ozb1l. 89)
+ (x openArray.0.Iyx0tly1. 104)
+ (x openArray.0.Inqs7yx. 105)
+ (x openArray.0.I5l1uko. 105)
+ (x openArray.0.Imfllv5. 104)
+ (x openArray.0.Itlx1rh1. 105)
+ (x seq.0.Iahh7ih. 106)
+ (x openArray.0.Ijk0jkw1.decf3yauh1 131)
+ (x seq.0.Iejmrn2.intjzfpa 115)
+ (x `t.0.IArefSX52egexX4eodeX2eX4fbjX2e0X2eregd46mwj1. 149)
+ (x `t.0.IArefSX45xceptionX2e0X2esysvq0asl.dir38pj6l 708)
+ (x `t.0.IAarrayAiS64ZS1. 271)
+ (x `t.0.IAarrayAiS64ZS3.dir38pj6l 52)
+ (x `t.0.IAarrayAiS64ZS256. 61)
+ (x `t.0.IAtupleAuS64ZSX54runkX2e0X2eintjzfpa.intjzfpa 56)
+ (x `t.0.IAtupleAlentAuS64ZZAR6SX54runkX2e0X2eintjzfpa.intjzfpa 172)
+ (x `t.0.IAarraySX49ntX53etX2e0X2eintjzfpaS1. 161)
+ (x `t.0.IAtupleSseqX2e0X2eX49jfj0ykAsetAcS8. 401)
+ (x `t.0.IAtupleAiS64ZSseqX2e0X2eX49hyxp6j1. 207)
+ (x `t.0.IAarrayAtupleAiS64ZSseqX2e0X2eX49hyxp6j1ZS1. 191)
+ (x `t.0.IAiS64ZAiS64ZAiS64ZAnimcallZAfalseZAR27. 220)
+ (x `t.0.IAtupleSX49ntX53etX2e0X2eintjzfpaAiS64. 286))

@@ -1,0 +1,241 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,test_one_loop.nim
+ (comment)
+ (import@,6
+  (infix@A / std~3 assertions@1))
+ (import@,7 narry@7)
+ (import@,8
+  (infix@F / one_loop~8 asked@1))
+ (import@,9
+  (infix@F / one_loop~8 plain@1))
+ (import@,A
+  (infix@F / one_loop~8 asked_formulas@1))
+ (import@,B
+  (infix@I /
+   (prefix~B \2E\2E/ formulas@3)formulas@1))
+ (import@,C
+  (infix@T as
+   (infix~A /
+    (prefix~C \2E\2E/ reference@3)formulas@1)values@3))
+ (import@,D
+  (infix@F /
+   (prefix~8 \2E\2E/ tools@3)referee@1))
+ (when@,E
+  (elif@5
+   (call@7 defined~7 nimony@1)
+   (stmts~3,1
+    (import
+     (infix@A / std~3 syncio@1)))))
+ (when@,G
+  (elif@5
+   (infix@j and
+    (infix~T and
+     (call~9 defined~7 nimony@1)
+     (call@B defined~7 narryCountLoops@1))
+    (prefix@4 not
+     (call@B defined~7 narryLibrary@1)))
+   (stmts~3,1
+    (fromimport
+     (infix@H /
+      (infix~7 / narry~5 compat@1)onepass@1)joinedLoops@X stepByStep@k))))
+ (include@,J
+  (infix@K /
+   (infix~7 / narry~5 compat@1)canfail@1))
+ (proc@,L same@5 . . .
+  (params@9
+   (param@1 x . . float@6 .)
+   (param@4 y . . float@3 .))bool@F . .
+  (stmts@2,1
+   (comment)
+   (if@,1
+    (elif@3
+     (infix@2 != x~2 x@3)
+     (stmts@8
+      (asgn@7 result~7
+       (infix@4 != y~2 y@3))))
+    (elif@5,1
+     (infix@2 == x~2 0.0@3)
+     (stmts@A
+      (asgn@7 result~7
+       (infix@B and
+        (infix~7 == y~2 0.0@3)
+        (infix@C ==
+         (infix~4 / 1.0~4 x@2)
+         (infix@7 / 1.0~4 y@2))))))
+    (else@,2
+     (stmts@6
+      (asgn@7 result~7
+       (infix@4 == x~2 y@3)))))))
+ (proc@,R same@5 . . .
+  (params@9
+   (param@1 x . . Array@6 .)
+   (param@4 y . . Array@3 .))bool@F
+  (pragmas@T canFail@2).
+  (stmts@2,1
+   (let@4 v . . .
+    (call@A values~6 x@1))
+   (let@4,1 w . . .
+    (call@A values~6 y@1))
+   (asgn@7,2 result~7
+    (infix@1G and
+     (infix~F and
+      (infix~F and
+       (infix~P and
+        (infix~C ==
+         (call~4 dtype~5 x@1)
+         (call@8 dtype~5 y@1))
+        (infix@D ==
+         (call~4 shape~5 x@1)
+         (call@8 shape~5 y@1)))
+       (infix@8 ==
+        (dot~3 v~1 i@1)
+        (dot@4 w~1 i@1)))
+      (infix@8 ==
+       (dot~3 v~1 u@1)
+       (dot@4 w~1 u@1)))
+     (infix@C ==
+      (dot~5
+       (dot~2 v~1 f@1)len@1)
+      (dot@6
+       (dot~2 w~1 f@1)len@1))))
+   (if@,3
+    (elif@3 result
+     (stmts~1,1
+      (for@4
+       (infix@7 \2E\2E< 0~2
+        (dot@7
+         (dot~2 v~1 f@1)len@1))
+       (unpackflat
+        (let k . . ..))
+       (stmts~2,1
+        (if
+         (elif@3
+          (prefix not
+           (call@8 same~4
+            (at@4
+             (dot~2 v~1 f@1)k@1)
+            (at@C
+             (dot~2 w~1 f@1)k@1)))
+          (stmts@Q
+           (ret false@7)))))))))))
+ (proc@,Z main@5 . . .
+  (params@9).
+  (pragmas@C canFail@2).
+  (stmts@2,1
+   (let@4 one . . .
+    (call@J
+     (dot~8 asked~5 answers@1)))
+   (let@4,1 steps . . .
+    (call@L
+     (dot~8 plain~5 answers@1)))
+   (cmd@,2 assert
+    (infix@S and
+     (infix~D ==
+      (dot~5 one~3 len@1)
+      (dot@8 steps~5 len@1))
+     (infix@C >
+      (dot~5 one~3 len@1)100@2)))
+   (for@4,3
+    (infix@7 \2E\2E< 0~2
+     (dot@7 one~3 len@1))
+    (unpackflat
+     (let k . . ..))
+    (stmts@K
+     (cmd assert
+      (call@B same~4
+       (at@4 one~3 k@1)
+       (at@E steps~5 k@1)))))
+   (cmd@,4 assert
+    (infix@N ==
+     (call~3
+      (dot~8 asked~5 failure@1))
+     (call@G
+      (dot~8 plain~5 failure@1))))
+   (var@4,6 compared . . . 0@B)
+   (for@4,7
+    (dot@X
+     (call~E parseReference~E formulaCases@1)cases@1)
+    (unpackflat
+     (let c . . ..))
+    (stmts~2,1
+     (var@4 ok . . . true@5)
+     (var@4,1 x . .
+      (at@6 seq~3 Array@1)
+      (prefix@G \40
+       (bracket@1)))
+     (var@4,2 y . .
+      (at@6 seq~3 Array@1)
+      (prefix@G \40
+       (bracket@1)))
+     (for@4,3
+      (dot@6 c~1 args@1)
+      (unpackflat
+       (let a . . ..))
+      (stmts~2,1
+       (var@4 v . . .
+        (call@F emptyValues~B
+         (call@B dtypeNamed~A
+          (dot@6
+           (dot~4 a~1 arr@1)dtype@1)ok@E)
+         (dot@Z
+          (dot~4 a~1 arr@1)shape@1)))
+       (asgn@4,1
+        (dot~3 v~1 f@1)
+        (dot@7
+         (dot~4 a~1 arr@1)f@1))
+       (asgn@4,2
+        (dot~3 v~1 i@1)
+        (dot@7
+         (dot~4 a~1 arr@1)i@1))
+       (asgn@4,3
+        (dot~3 v~1 u@1)
+        (dot@7
+         (dot~4 a~1 arr@1)u@1))
+       (cmd@1,4
+        (dot x~1 add@1)
+        (call@C asarray~7 v@1 bkCpu@4))
+       (cmd@1,5
+        (dot y~1 add@1)
+        (call@C asarray~7 v@1 bkCpu@4))))
+     (var@4,A known . . . false@8)
+     (let@4,B joined . . .
+      (call@V
+       (dot~8 asked_formulas~E compute@1)
+       (dot@2 c~1 label@1)x@A known@D))
+     (if@,C
+      (elif@3 known
+       (stmts~1,1
+        (let@4 expected . . .
+         (call@R
+          (dot~8 formulas~8 compute@1)
+          (dot@2 c~1 label@1)y@A known@D))
+        (cmd@,1 assert
+         (call@B same~4 joined@1 expected@9))
+        (asgn@9,2 compared~9
+         (infix@B \2B compared~9 1@2)))))))
+   (cmd@,O assert
+    (infix@G >= compared~9 55@3))
+   (when@,P
+    (elif@5
+     (infix@j and
+      (infix~T and
+       (call~9 defined~7 nimony@1)
+       (call@B defined~7 narryCountLoops@1))
+      (prefix@4 not
+       (call@B defined~7 narryLibrary@1)))
+     (stmts~3,1
+      (cmd echo "one loop\3A "@5 joinedLoops@J " formulas, step by step\3A "@W stepByStep@z)
+      (cmd@,1 assert
+       (infix@J >= joinedLoops~C 50@3)))))))
+ (try@,13
+  (stmts@5
+   (call@4 main~4))
+  (except@,1
+   (infix@I as ArrayError~B e@3)
+   (stmts@2,1
+    (cmd echo
+     (infix@E & "ERROR "~9
+      (dot@3 e~1 msg@1)))
+    (cmd@,1 assert false@7)))))

@@ -1,0 +1,14 @@
+(stmts
+ (resolved
+  (kv "\5B\5D.11.I07krrj1" \5B\5D.11.I07krrj1.dir38pj6l)
+  (kv "`t.0.IAarrayAiS64ZS3" `t.0.IAarrayAiS64ZS3.dir38pj6l)
+  (kv "`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAbool" `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAbool.dir38pj6l)
+  (kv "`t.0.IAtupleSX50athX43omponentX2e0X2eosc4bsu0d1Abool" `t.0.IAtupleSX50athX43omponentX2e0X2eosc4bsu0d1Abool.osc4bsu0d1)
+  (kv "default.25.Ifznscv" default.25.Ifznscv.dir38pj6l)
+  (kv "len.6.I1j98r6" len.6.I1j98r6.dir38pj6l)
+  (kv "openArray.0.Ij9i6zj" openArray.0.Ij9i6zj.comn7pom51)
+  (kv "strlit.0.I1217903439175288556" strlit.0.I1217903439175288556.bifclrc6u1)
+  (kv "strlit.0.I15481615969907068260" strlit.0.I15481615969907068260.bifclrc6u1)
+  (kv "toOpenArray.0.Iio9mtp" toOpenArray.0.Iio9mtp.dir38pj6l))
+ (live
+  (mod "osc4bsu0d1" c_rename.0.osc4bsu0d1 tryMoveFSObject.0.osc4bsu0d1)))

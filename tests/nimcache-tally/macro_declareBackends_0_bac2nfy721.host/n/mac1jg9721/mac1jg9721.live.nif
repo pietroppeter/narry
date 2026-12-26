@@ -1,0 +1,4 @@
+(stmts
+ (resolved)
+ (live
+  (mod "mac1jg9721" `argc.0.mac1jg9721 `argv.0.mac1jg9721 `cchar.0.mac1jg9721 `cmdCount.0.mac1jg9721 `cmdLine.0.mac1jg9721 `envp.0.mac1jg9721 `ini.0.mac1jg9721 `iniGuard.0.mac1jg9721 `main.0.mac1jg9721 `nimEnviron.0.mac1jg9721)))

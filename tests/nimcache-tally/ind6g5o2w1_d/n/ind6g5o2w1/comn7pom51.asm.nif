@@ -1,0 +1,41 @@
+(.nif27)
+(.indexat 654              )
+(stmts
+ (arch x64)
+ (type :FloatClass.0.
+  (u 8))
+ (type :openArray.0.Ij9i6zj.
+  (object
+   (fld :a.0
+    (aptr
+     (i 64)))
+   (fld :len.0
+    (i 64))))
+ (type :seq.0.Iotb7mc.bifclrc6u1
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr
+     (i 64)))))
+ (type :seq.0.Izimvvd1.
+  (object
+   (fld :len.0
+    (i 64))
+   (fld :data.0
+    (aptr
+     (f 64)))))
+ (type :openArray.0.I8jqt5c1.
+  (object
+   (fld :a.0
+    (aptr
+     (f 64)))
+   (fld :len.0
+    (i 64))))
+ (rodata :strlit.0.I582897690723734311. "\18\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00ignore runnable examples"))(.index
+ (x FloatClass.0. 56)
+ (x openArray.0.Ij9i6zj. 31)
+ (x seq.0.Iotb7mc.bifclrc6u1 105)
+ (x seq.0.Izimvvd1. 112)
+ (x openArray.0.I8jqt5c1. 103)
+ (x strlit.0.I582897690723734311. 106))

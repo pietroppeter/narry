@@ -1,0 +1,140 @@
+(.nif27)
+(.indexat 3866             )
+(stmts@,1,/root/.local/nimony/lib/std/unicode.nim
+ (type@B,14 :RuneImpl.0.~9 .~9
+  (i@2 32))
+ (type@8,15 :Rune.0.~6 .~6
+  (i@5,~1 32))
+ (type@a,a :openArray.0.Ijk0jkw1.decf3yauh1 .
+  (object@R,6,/root/.local/nimony/lib/std/system/openarrays.nim .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (c@b,b,/root/.local/nimony/lib/std/unicode.nim 8)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@K,5u :seq.0.I80q2rk. .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (i@D,15,/root/.local/nimony/lib/std/unicode.nim 32)))))
+ (type@j,8t :openArray.0.Inqs7yx.regd46mwj1 .
+  (object@R,6,/root/.local/nimony/lib/std/system/openarrays.nim .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (i@k,8u,/root/.local/nimony/lib/std/unicode.nim 32)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@13,Gl :openArray.0.I9rk39g. .
+  (object@R,6,/root/.local/nimony/lib/std/system/openarrays.nim .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (i@D,15,/root/.local/nimony/lib/std/unicode.nim 32)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@P,Hz :seq.0.Ixdx2fh1.alg6wab0a .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 string.0.sysvq0asl@Q,I0,/root/.local/nimony/lib/std/unicode.nim))))
+ (type@U,9r,/root/.local/nimony/lib/std/system.nim :HSlice.0.I7i6dhy.regd46mwj1 .
+  (object~C,~5 .
+   (fld~D,1 :a.0~1 .~1
+    (c 8))
+   (fld~D,2 :b.0~1 .~1
+    (c 8))))
+ (type@b,6d :`t.0.IAtupleAiS64ZAiS64.ospaexnw61 .
+  (object .
+   (fld@1 :fld.0 .
+    (i 64))
+   (fld@6 :fld.1 .
+    (i 64))))
+ (type@I,4,/root/.local/nimony/lib/std/includes/unicode_ranges.nim :`t.0.IAarrayAiS32ZS135. .
+  (array
+   (i 32)135))
+ (type@K,q,/root/.local/nimony/lib/std/includes/unicode_ranges.nim :`t.0.IAarrayAiS32ZS1220. .
+  (array
+   (i 32)1220))
+ (type@I,Aj,/root/.local/nimony/lib/std/includes/unicode_ranges.nim :`t.0.IAarrayAiS32ZS138. .
+  (array
+   (i 32)138))
+ (type@K,BW,/root/.local/nimony/lib/std/includes/unicode_ranges.nim :`t.0.IAarrayAiS32ZS1248. .
+  (array
+   (i 32)1248))
+ (type@K,Ld,/root/.local/nimony/lib/std/includes/unicode_ranges.nim :`t.0.IAarrayAiS32ZS16. .
+  (array
+   (i 32)16))
+ (type@G,Lo,/root/.local/nimony/lib/std/includes/unicode_ranges.nim :`t.0.IAarrayAiS32ZS960. .
+  (array
+   (i 32)960))
+ (type@I,Tb,/root/.local/nimony/lib/std/includes/unicode_ranges.nim :`t.0.IAarrayAiS32ZS129. .
+  (array
+   (i 32)129))
+ (type@G,Vj,/root/.local/nimony/lib/std/includes/unicode_ranges.nim :`t.0.IAarrayAiS32ZS20. .
+  (array
+   (i 32)20))
+ (type@I,Vw,/root/.local/nimony/lib/std/includes/unicode_ranges.nim :`t.0.IAarraySX52uneX2e0X2eunij9zo1a1S25. .
+  (array
+   (i@D,15,/root/.local/nimony/lib/std/unicode.nim 32)25@D,15,/root/.local/nimony/lib/std/unicode.nim))
+ (type@o,Be :`t.0.ISX52uneX2e0X2eunij9zo1a1AboolZAnimcallZAfalseZAR39. .
+  (proctype .
+   (params
+    (param@1 :c.14 .
+     (i~c,~Aa 32)))
+   (bool@B)
+   (pragmas@G
+    (nimcall))))
+ (type@q,C8 :`t.0.ISX52uneX2e0X2eunij9zo1a1SR0AnimcallZAfalseZAR36. .
+  (proctype .
+   (params
+    (param@1 :c.16 .
+     (i~e,~B4 32)))
+   (i~d,~B4 32)
+   (pragmas@G
+    (nimcall))))
+ (type@s,DD :`t.0.ISstringX2e0X2esysvq0aslSR0AnimcallZAfalseZAR35. .
+  (proctype .
+   (params
+    (param@1 :key.0 . string.0.sysvq0asl@5))string.0.sysvq0asl@F
+   (pragmas@M
+    (nimcall))))
+ (type@X,GH :`t.0.IAtupleSX52uneX2e0X2eunij9zo1a1AiS64. .
+  (object .
+   (fld@1 :fld.0 .
+    (i~L,~FD 32))
+   (fld@7 :fld.1 .
+    (i 64))))
+ (type@M,HA :`t.0.IArefSX45xceptionX2e0X2esysvq0asl.dir38pj6l .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . Exception.0.sysvq0asl)))
+ (type@T,4F,/root/.local/nimony/lib/std/system/seqimpl.nim :`t.0.IAarraySX52uneX2e0X2eunij9zo1a1S3. .
+  (array
+   (i@D,15,/root/.local/nimony/lib/std/unicode.nim 32)3@D,15,/root/.local/nimony/lib/std/unicode.nim)))(.index@,1,/root/.local/nimony/lib/std/unicode.nim
+ (h RuneImpl.0. 87)
+ (h Rune.0. 43)
+ (h openArray.0.Ijk0jkw1.decf3yauh1 42)
+ (h seq.0.I80q2rk. 237)
+ (h openArray.0.Inqs7yx.regd46mwj1 223)
+ (h openArray.0.I9rk39g. 239)
+ (h seq.0.Ixdx2fh1.alg6wab0a 230)
+ (h HSlice.0.I7i6dhy.regd46mwj1 240)
+ (h `t.0.IAtupleAiS64ZAiS64.ospaexnw61 169)
+ (h `t.0.IAarrayAiS32ZS135. 126)
+ (h `t.0.IAarrayAiS32ZS1220. 118)
+ (h `t.0.IAarrayAiS32ZS138. 120)
+ (h `t.0.IAarrayAiS32ZS1248. 119)
+ (h `t.0.IAarrayAiS32ZS16. 121)
+ (h `t.0.IAarrayAiS32ZS960. 117)
+ (h `t.0.IAarrayAiS32ZS129. 119)
+ (h `t.0.IAarrayAiS32ZS20. 119)
+ (h `t.0.IAarraySX52uneX2e0X2eunij9zo1a1S25. 117)
+ (h `t.0.ISX52uneX2e0X2eunij9zo1a1AboolZAnimcallZAfalseZAR39. 225)
+ (h `t.0.ISX52uneX2e0X2eunij9zo1a1SR0AnimcallZAfalseZAR36. 182)
+ (h `t.0.ISstringX2e0X2esysvq0aslSR0AnimcallZAfalseZAR35. 183)
+ (h `t.0.IAtupleSX52uneX2e0X2eunij9zo1a1AiS64. 190)
+ (h `t.0.IArefSX45xceptionX2e0X2esysvq0asl.dir38pj6l 140)
+ (h `t.0.IAarraySX52uneX2e0X2eunij9zo1a1S3. 145))

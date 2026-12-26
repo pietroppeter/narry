@@ -1,0 +1,43 @@
+(.nif27)
+(.indexat 1322             )
+(stmts@,1,../src/narry/kernels.nim
+ (type@h,98 :seq.0.Iotb7mc.alg6wab0a .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (i@i,99,../src/narry/kernels.nim 64)))))
+ (type@J,3l,/root/.local/nimony/lib/std/system/seqimpl.nim :seq.0.Izimvvd1.comn7pom51 .
+  (object~7,~3f .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (f@C,L,../src/narry/values.nim 64)))))
+ (type@J,3l,/root/.local/nimony/lib/std/system/seqimpl.nim :seq.0.Ijmiee61.cpuy20tdr1 .
+  (object~7,~3f .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (u@C,N,../src/narry/values.nim 64)))))
+ (type@2,b,/root/.local/nimony/lib/std/system/seqimpl.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX56aluesX2e0X2eval65rcmq1.bachjlq201 .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@Q,8U,../src/narry/kernels.nim :fld.1 . Values.0.val65rcmq1)))
+ (type@4,8d :`t.0.IArefSX45xceptionX2e0X2esysvq0asl.bachjlq201 .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . Exception.0.sysvq0asl)))
+ (type@h,98 :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49otb7mc.bachjlq201 .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld :fld.1 . seq.0.Iotb7mc.alg6wab0a))))(.index@,1,../src/narry/kernels.nim
+ (h seq.0.Iotb7mc.alg6wab0a 72)
+ (h seq.0.Izimvvd1.comn7pom51 217)
+ (h seq.0.Ijmiee61.cpuy20tdr1 219)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSX56aluesX2e0X2eval65rcmq1.bachjlq201 219)
+ (h `t.0.IArefSX45xceptionX2e0X2esysvq0asl.bachjlq201 263)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSseqX2e0X2eX49otb7mc.bachjlq201 146))

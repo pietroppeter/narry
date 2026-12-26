@@ -1,0 +1,20 @@
+(.nif27)
+(stmts
+ (cmd :nifler "/root/.local/nimony/bin/nifler2" "--portablePaths" "--deps" "parse"(input)(output))
+ (cmd :niflershared "/root/.local/nimony/bin/nifler2" "--deps" "parse"(input)(output))
+ (cmd :nimsem "/root/.local/nimony/bin/nimsem" "--base\3A." "--path\3A/tmp/rm/fl/mile/tests/outside" "--d\3AnarryBackends=tally" "--path\3A/tmp/rm/fl/mile/src" "--define\3AnimNativeAlloc" "--path\3A/root/.local/nimony/src/lib" "--define\3AnimNativeBackend" "--define\3AnimNoLibc" "--nimcache\3Animcache-tally/macro_declareBackends_0_bac2nfy721.host" "--stdcachedir\3A/root/.cache/nimony/stdlib/e9mvob/bin/1as6qy1" "--optionkey\3A8FD6B0339820FE9CF304A1EEF91C5C5979B559AB" "m"(args))
+ (do nimsem
+  (args "--isMain" "nimcache-tally/macro_declareBackends_0_bac2nfy721.host/mac1jg9721.j2tpfm.p.nif")
+  (input "nimcache-tally/macro_declareBackends_0_bac2nfy721.host/mac1jg9721.j2tpfm.p.nif")
+  (input "/root/.local/nimony/bin/nimsem")
+  (input "/root/.cache/nimony/stdlib/e9mvob/bin/1as6qy1/syn1lfpjv.s.idx.nif")
+  (input "/root/.cache/nimony/stdlib/e9mvob/bin/1as6qy1/mac1mls2a.s.idx.nif")
+  (input "/root/.cache/nimony/stdlib/e9mvob/bin/1as6qy1/sysvq0asl.s.idx.nif")
+  (input "/root/.cache/nimony/stdlib/e9mvob/bin/1as6qy1/parfypbmo")
+  (input "/root/.cache/nimony/stdlib/e9mvob/bin/1as6qy1/reg5gngml1")
+  (output "nimcache-tally/macro_declareBackends_0_bac2nfy721.host/mac1jg9721.s.nif")
+  (output "nimcache-tally/macro_declareBackends_0_bac2nfy721.host/mac1jg9721.s.idx.nif")
+  (output "nimcache-tally/macro_declareBackends_0_bac2nfy721.host/mac1jg9721.s.deps.nif"))
+ (do nifler
+  (input "nimcache-tally/macro_declareBackends_0_bac2nfy721.host/macro_setup.nim")
+  (output "nimcache-tally/macro_declareBackends_0_bac2nfy721.host/mac1jg9721.j2tpfm.p.nif")))

@@ -1,0 +1,303 @@
+(.nif27)
+(.indexat 9855             )
+(stmts@,1,/root/.local/nimony/lib/std/strutils.nim
+ (proc@,8D :continuesWith.0.@5
+  (params@J
+   (param@1 :s.28 . string.0.sysvq0asl@B)
+   (param@4 :prefix.0 . string.0.sysvq0asl@8)
+   (param@K :start.0 .
+    (i@7 64)))
+  (bool@X)
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)
+    (param 2 2 reads writes escapes)))
+  (stmts@2,1
+   (var :result.32 .
+    (bool@9,~64).@9,~64)
+   (var@A,7 :`x.94 .
+    (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+    (call len.4.sysvq0asl prefix.0~7))
+   (ite@,7
+    (eq@E `x.94~4 0@3)
+    (stmts@2,1
+     (scope
+      (ret
+       (true@7)))).@9,1)
+   (ite@,9
+    (lt@9 start.0~6 0@2)
+    (stmts@E
+     (scope
+      (ret
+       (false@7)))).@L)
+   (var@I,A :`x.95 .
+    (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+    (call len.4.sysvq0asl s.28~2))
+   (var@A,A :`x.96 .
+    (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+    (call len.4.sysvq0asl prefix.0~7))
+   (ite@,A
+    (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim
+     (sub@N,8P,/root/.local/nimony/lib/std/strutils.nim
+      (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`x.95~3 start.0@1)`x.96@C,8P,/root/.local/nimony/lib/std/strutils.nim)
+    (stmts@2,1
+     (scope
+      (ret
+       (false@7)))).@9,1)
+   (var@4,C :k.1 .
+    (i@e,~D 64)start.0@4)
+   (var@M,D :`x.97 .
+    (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+    (call len.4.sysvq0asl prefix.0~7))
+   (scope@4,D
+    (var@v,1,/root/.local/nimony/lib/std/system/iterators.nim :`lf.109 .
+     (i 64)0@B,8S,/root/.local/nimony/lib/std/strutils.nim)
+    (stmts@2,3,/root/.local/nimony/lib/std/system/iterators.nim
+     (var@4,6 :`ii.166 .
+      (i@G,z,/root/.local/nimony/lib/std/strutils.nim 64)`lf.109@4)
+     (ite@8,7
+      (lt `ii.166~2 `x.97@O,8S,/root/.local/nimony/lib/std/strutils.nim)
+      (stmts
+       (loop
+        (stmts
+         (stmts~6,1
+          (scope
+           (scope@6,8S,/root/.local/nimony/lib/std/strutils.nim
+            (scope@1,1
+             (var@7 :`ii.168 .
+              (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+              (call len.4.sysvq0asl s.28~2))
+             (ite@4,1l,/root/.local/nimony/lib/std/system/comparisons.nim
+              (le `ii.168@E,8T,/root/.local/nimony/lib/std/strutils.nim k.1@7,8T,/root/.local/nimony/lib/std/strutils.nim)
+              (stmts
+               (scope
+                (jmp `ii.171))).)
+             (scope@9,1h,/root/.local/nimony/lib/std/system/comparisons.nim
+              (var@L,8T,/root/.local/nimony/lib/std/strutils.nim :`ii.169 .
+               (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+               (call \5B\5D`body.10.sysvq0asl s.28 k.1@2))
+              (var@T,8T,/root/.local/nimony/lib/std/strutils.nim :`ii.170 .
+               (c@L,B6,/root/.local/nimony/lib/std/system/stringimpl.nim 8)
+               (call \5B\5D`body.10.sysvq0asl prefix.0 `ii.166@7))
+              (ite
+               (eq `ii.169@L,8T,/root/.local/nimony/lib/std/strutils.nim `ii.170@T,8T,/root/.local/nimony/lib/std/strutils.nim)
+               (stmts
+                (scope
+                 (jmp `ii.172))).))
+             (lab@B :`ii.171)
+             (ret~1,1
+              (false@7)))
+            (lab~2,1 :`ii.172)
+            (asgn~2,3 k.1@4
+             (add
+              (i 64)k.1@4 1)))
+           (asgn@,1 `ii.166@4
+            (add
+             (i 64)`ii.166@4 1))))
+         (continue
+          (lt `ii.166~2 `x.97@O,8S,/root/.local/nimony/lib/std/strutils.nim))))).@O,8S,/root/.local/nimony/lib/std/strutils.nim)
+     (lab@8,7 :`ii.167)))
+   (lab@4,D :´lx.1)
+   (ret@,H
+    (true@7))))
+ (proc@,8m :endsWith.1.@5
+  (params@E
+   (param@1 :s.30 . string.0.sysvq0asl@B)
+   (param@4 :suffix.0 . string.0.sysvq0asl@8))
+  (bool@L)
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads writes escapes)
+    (param 1 1 reads writes escapes)))
+  (stmts@2,1
+   (var :result.34 .
+    (bool@9,~6d).@9,~6d)
+   (stmts@2,3U,/root/.local/nimony/lib/std/system.nim
+    (var :`x.104 . string.0.sysvq0asl
+     (oconstr@8 string.0.sysvq0asl
+      (kv bytes.0 2334397804780677630u)
+      (kv more.0
+       (addr strlit.0.I582897690723734311.comn7pom51)))))
+   (var@I,C :`x.105 .
+    (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+    (call len.4.sysvq0asl s.30~2))
+   (var@A,C :`x.106 .
+    (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+    (call len.4.sysvq0asl suffix.0~7))
+   (ite@,C
+    (lt@4,1p,/root/.local/nimony/lib/std/system/comparisons.nim `x.105@K,90,/root/.local/nimony/lib/std/strutils.nim `x.106@C,90,/root/.local/nimony/lib/std/strutils.nim)
+    (stmts@2,1
+     (scope
+      (call =destroy.2.sysvq0asl `x.104)
+      (ret
+       (false@7)))).@9,1)
+   (var@R,E :`x.107 .
+    (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+    (call len.4.sysvq0asl s.30~2))
+   (var@e,E :`x.108 .
+    (i@D,1H,/root/.local/nimony/lib/std/system/stringimpl.nim 64)
+    (call len.4.sysvq0asl suffix.0~7))
+   (asgn@,E result.34
+    (call continuesWith.0. s.30@E suffix.0@H
+     (sub@V
+      (i@G,v,/root/.local/nimony/lib/std/system/arithmetics.nim 64)`x.107~4 `x.108@9)))
+   (call =destroy.2.sysvq0asl `x.104)
+   (ret@e,E result.34)))
+ (type@D,CL :SkipTable.0.~B .~B `t.0.IAarrayAiS64ZS256.@7)
+ (type@J,J3 :FloatFormatMode.0.~H .~H
+  (enum@2
+   (u 8)
+   (efld~H,2 :ffDefault.0. 0)
+   (efld~H,3 :ffDecimal.0. 1)
+   (efld~H,4 :ffScientific.0. 2)))
+ (type@9,Jh :DecInt.0.~7 .~7
+  (object@2 .
+   (fld~7,1 :limbs.0 . `t.0.IAarrayAuS32ZS96.@C)
+   (fld~7,2 :len.0 .
+    (i@A 64))))
+ (type@K,R1 :BinaryPrefixMode.0.~I .~I
+  (enum@2
+   (u 8)
+   (efld~I,1 :bpIEC.0. 0)
+   (efld~I,2 :bpColloquial.0. 1)))
+ (type@14,6D :seq.0.Ixdx2fh1.bifclrc6u1 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6 string.0.sysvq0asl@15,6E,/root/.local/nimony/lib/std/strutils.nim))))
+ (type@N,7Z :openArray.0.Ig73pnk.osalirkw71 .
+  (object@R,6,/root/.local/nimony/lib/std/system/openarrays.nim .
+   (fld~N,1 :a.0 .
+    (aptr@3 string.0.sysvq0asl@O,7a,/root/.local/nimony/lib/std/strutils.nim))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@e,7j :Slice.0.Iwrrkdg. . HSlice.0.I6e0t4q1.@K,9p,/root/.local/nimony/lib/std/system.nim)
+ (type@K,9p,/root/.local/nimony/lib/std/system.nim :HSlice.0.I6e0t4q1. .
+  (object~2,~3 .
+   (fld~D,1 :a.0~1 .~1
+    (i@f,7k,/root/.local/nimony/lib/std/strutils.nim 64))
+   (fld~D,2 :b.0~1 .~1
+    (i@f,7k,/root/.local/nimony/lib/std/strutils.nim 64))))
+ (type@r,Fz :openArray.0.Ihfaw761. .
+  (object@R,6,/root/.local/nimony/lib/std/system/openarrays.nim .
+   (fld~N,1 :a.0 .
+    (aptr@3 `t.0.IAtupleSstringX2e0X2esysvq0aslSR6.ospaexnw61@s,G0,/root/.local/nimony/lib/std/strutils.nim))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@V,Gv :openArray.0.Ijk0jkw1.bifclrc6u1 .
+  (object@R,6,/root/.local/nimony/lib/std/system/openarrays.nim .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (c@W,Gw,/root/.local/nimony/lib/std/strutils.nim 8)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@10,Gv :openArray.0.I8ohqne. .
+  (object@R,6,/root/.local/nimony/lib/std/system/openarrays.nim .
+   (fld~N,1 :a.0 .
+    (aptr@3 `t.0.IAtupleAsetAcS8ZZAcS8.@11,Gw,/root/.local/nimony/lib/std/strutils.nim))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@b,P,/root/.local/nimony/lib/std/system/openarrays.nim :openArray.0.Iptmq8f. .
+  (object~A,~J .
+   (fld~N,1 :a.0 .
+    (aptr@3
+     (u@U,Jj,/root/.local/nimony/lib/std/strutils.nim 32)))
+   (fld~N,2 :len.0 .
+    (i@5 64))))
+ (type@G,D :`t.0.IAarrayAuS8ZS32.cmdqs323n1 .
+  (array
+   (u 8)32))
+ (type@K,4A :`t.0.IArefSX45xceptionX2e0X2esysvq0asl.dir38pj6l .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . Exception.0.sysvq0asl)))
+ (type@K,CL :`t.0.IAarrayAiS64ZS256. .
+  (array
+   (i@7 64)256@7))
+ (type@s,Fz :`t.0.IAtupleSstringX2e0X2esysvq0aslSR6.ospaexnw61 .
+  (object .
+   (fld@1 :fld.0 . string.0.sysvq0asl)
+   (fld@9 :fld.1 . string.0.sysvq0asl)))
+ (type@11,Gv :`t.0.IAtupleAsetAcS8ZZAcS8. .
+  (object .
+   (fld@4 :fld.0 . `t.0.IAarrayAuS8ZS32.cmdqs323n1)
+   (fld@C :fld.1 .
+    (c 8))))
+ (type@1D,Gv :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSstringX2e0X2eR26.fil5gtkhy .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld~W,1S :fld.1 . string.0.sysvq0asl)))
+ (type@D,Jc :`t.0.IAarrayAuS32ZS13. .
+  (array
+   (u@8 32)13@8))
+ (type@G,Ji :`t.0.IAarrayAuS32ZS96. .
+  (array
+   (u@E 32)96@E))
+ (type@J,KE :`t.0.IAtupleAboolZSstringX2e0X2esysvq0aslAiS64. .
+  (object .
+   (fld@U :fld.0 .
+    (bool))
+   (fld@i :fld.1 . string.0.sysvq0asl)
+   (fld@v :fld.2 .
+    (i 64))))
+ (type@T,Kx :`t.0.IAtupleSstringX2e0X2esysvq0aslAbool. .
+  (object .
+   (fld@h :fld.0 . string.0.sysvq0asl)
+   (fld@w :fld.1 .
+    (bool))))
+ (type@M,RR :`t.0.IAarraySstringX2e0X2esysvq0aslS7. .
+  (array string.0.sysvq0asl 7))
+ (type@M,RR :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAiS64.bifclrc6u1 .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@G,5,/root/.local/nimony/lib/std/system/ctypes.nim :fld.1 .
+    (i 64))))
+ (type@G,5,/root/.local/nimony/lib/std/system/ctypes.nim :`t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAfS64. .
+  (object .
+   (fld :fld.0 . ErrorCode.0.sysvq0asl)
+   (fld@D,SU,/root/.local/nimony/lib/std/strutils.nim :fld.1 .
+    (f 64))))
+ (type@l,P,/root/.local/nimony/lib/std/system/openarrays.nim :`t.0.IAarraySstringX2e0X2esysvq0aslS3.oswd7dmm .
+  (array string.0.sysvq0asl 3))
+ (type@l,P,/root/.local/nimony/lib/std/system/openarrays.nim :`t.0.IAarraySstringX2e0X2esysvq0aslS2. .
+  (array string.0.sysvq0asl 2))
+ (type@l,P,/root/.local/nimony/lib/std/system/openarrays.nim :`t.0.IAarrayAtupleAsetAcS8ZZAcS8ZZS4. .
+  (array `t.0.IAtupleAsetAcS8ZZAcS8.@7,HC,/root/.local/nimony/lib/std/strutils.nim 4@7,HC,/root/.local/nimony/lib/std/strutils.nim)))(.index@,1,/root/.local/nimony/lib/std/strutils.nim
+ (x continuesWith.0. 88)
+ (x endsWith.1. 3662)
+ (h SkipTable.0. 1565)
+ (h FloatFormatMode.0. 59)
+ (x@L,J3 ffDefault.0. 57)
+ (x@L,J3 ffDecimal.0. 30)
+ (x@L,J3 ffScientific.0. 30)
+ (h DecInt.0. 35)
+ (h BinaryPrefixMode.0. 129)
+ (x@M,R1 bpIEC.0. 58)
+ (x@M,R1 bpColloquial.0. 26)
+ (h seq.0.Ixdx2fh1.bifclrc6u1 35)
+ (h openArray.0.Ig73pnk.osalirkw71 244)
+ (h Slice.0.Iwrrkdg. 247)
+ (h HSlice.0.I6e0t4q1. 96)
+ (h openArray.0.Ihfaw761. 254)
+ (h openArray.0.Ijk0jkw1.bifclrc6u1 269)
+ (h openArray.0.I8ohqne. 240)
+ (h openArray.0.Iptmq8f. 248)
+ (h `t.0.IAarrayAuS8ZS32.cmdqs323n1 230)
+ (h `t.0.IArefSX45xceptionX2e0X2esysvq0asl.dir38pj6l 68)
+ (h `t.0.IAarrayAiS64ZS256. 145)
+ (h `t.0.IAtupleSstringX2e0X2esysvq0aslSR6.ospaexnw61 67)
+ (h `t.0.IAtupleAsetAcS8ZZAcS8. 157)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslSstringX2e0X2eR26.fil5gtkhy 140)
+ (h `t.0.IAarrayAuS32ZS13. 182)
+ (h `t.0.IAarrayAuS32ZS96. 65)
+ (h `t.0.IAtupleAboolZSstringX2e0X2esysvq0aslAiS64. 65)
+ (h `t.0.IAtupleSstringX2e0X2esysvq0aslAbool. 178)
+ (h `t.0.IAarraySstringX2e0X2esysvq0aslS7. 141)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAiS64.bifclrc6u1 86)
+ (h `t.0.IAtupleSX45rrorX43odeX2e0X2esysvq0aslAfS64. 207)
+ (h `t.0.IAarraySstringX2e0X2esysvq0aslS3.oswd7dmm 238)
+ (h `t.0.IAarraySstringX2e0X2esysvq0aslS2. 143)
+ (h `t.0.IAarrayAtupleAsetAcS8ZZAcS8ZZS4. 135))

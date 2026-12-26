@@ -1,0 +1,7 @@
+(.nif27)
+(.indexat 90               )
+(stmts
+ (arch x64)
+ (type :OSErrorCode.0.
+  (i 32)))(.index
+ (x OSErrorCode.0. 56))

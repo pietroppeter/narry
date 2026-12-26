@@ -1,0 +1,398 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../src/narry/dispatch.nim
+ (comment)
+ (import@,A dtypes@7 values@F scalars@N ops@W shapes@b concepts@j)
+ (import@,B
+  (infix@D / compat~6
+   (bracket@1 failing@1 backends@A owners@K handing@S cpubackend@b)))
+ (import@,C
+  (infix@F / backends~8 tape@1))
+ (when@,D
+  (elif@5
+   (call@7 defined~7 narryBackends@1)
+   (stmts~3,3
+    (import narry_backends@7))))
+ (include@,H
+  (infix@E / compat~6 canfail@1))
+ (proc@,N dtypeOn@5 . .
+  (typevars@C
+   (typevar@1 B . . Stored@3 .))
+  (params@N
+   (param@1 a . . B@3 .))DType@8 . .
+  (stmts@d
+   (call@5 dtype~5 a@1)))
+ (proc@,O shapeOn@5 . .
+  (typevars@C
+   (typevar@1 B . . Stored@3 .))
+  (params@N
+   (param@1 a . . B@3 .))
+  (at@B seq~3 int@1). .
+  (stmts@g
+   (call@4 hand~4 result@1
+    (call@E shape~5 a@1))))
+ (proc@,P loadOn@5 . .
+  (typevars@B
+   (typevar@1 B . . Stored@3 .))
+  (params@M
+   (param@1 a . .
+    (mut@3 B@4).)
+   (param@B v . . Values@3 .)).
+  (pragmas@i canFail@2).
+  (stmts@w
+   (call@4 load~4 a@1 v@4)))
+ (proc@,Q valuesOn@5 . .
+  (typevars@D
+   (typevar@1 B . . Stored@3 .))
+  (params@O
+   (param@1 a . . B@3 .))Values@8
+  (pragmas@d canFail@2).
+  (stmts@r
+   (call@4 hand~4 result@1
+    (call@F values~6 a@1))))
+ (proc@,R copyOn@5 . .
+  (typevars@B
+   (typevar@1 B . . Stored@3 .))
+  (params@M
+   (param@1 a . . B@3 .))B@8
+  (pragmas@W canFail@2).
+  (stmts@k
+   (call@4 copy~4 a@1)))
+ (proc@,S unaryOn@5 . .
+  (typevars@C
+   (typevar@1 B . . Elementwise@3 .))
+  (params@S
+   (param@1 op . . UnaryOp@4 .)
+   (param@E a . . B@3 .))B@L
+  (pragmas@p canFail@2).
+  (stmts@13
+   (call@5 unary~5 op@1 a@5)))
+ (proc@,T binaryOn@5 . .
+  (typevars@D
+   (typevar@1 B . . Elementwise@3 .))
+  (params@T
+   (param@1 op . . BinaryOp@4 .)
+   (param@F a . . B@6 .)
+   (param@I b . . B@3 .))B@P
+  (pragmas@u canFail@2).
+  (stmts@18
+   (call@6 binary~6 op@1 a@5 b@8)))
+ (proc@,U astypeOn@5 . .
+  (typevars@D
+   (typevar@1 B . . Elementwise@3 .))
+  (params@T
+   (param@1 a . . B@3 .)
+   (param@7 to . . DType@4 .)
+   (param@I copy . . bool@6 .))B@V
+  (pragmas@10 canFail@2).
+  (stmts@1E
+   (call@6 astype~6 a@1 to@4 copy@8)))
+ (proc@,V itemOn@5 . .
+  (typevars@B
+   (typevar@1 B . . Indexed@3 .))
+  (params@N
+   (param@1 a . . B@3 .)
+   (param@7 index . .
+    (at@G openArray~9 int@1).))Scalar@V
+  (pragmas@z canFail@2).
+  (stmts@1D
+   (call@4 hand~4 result@1
+    (call@D item~4 a@1 index@4))))
+ (proc@,W setItemOn@5 . .
+  (typevars@E
+   (typevar@1 B . . Indexed@3 .))
+  (params@Q
+   (param@1 a . .
+    (mut@3 B@4).)
+   (param@B index . .
+    (at@G openArray~9 int@1).)
+   (param@Y s . . Scalar@3 .)).
+  (pragmas@19 canFail@2).
+  (stmts@1N
+   (call@7 setItem~7 a@1 index@4 s@B)))
+ (proc@,X writeOn@5 . .
+  (typevars@C
+   (typevar@1 B . . Indexed@3 .))
+  (params@O
+   (param@1 a . .
+    (mut@3 B@4).)
+   (param@B b . . B@3 .)).
+  (pragmas@f canFail@2).
+  (stmts@t
+   (call@5 write~5 a@1 b@4)))
+ (proc@,Y scatterOn@5 . .
+  (typevars@E
+   (typevar@1 B . . Indexed@3 .))
+  (params@Q
+   (param@1 a . .
+    (mut@3 B@4).)
+   (param@B places . . B@8 .)
+   (param@M axis . . int@C .)
+   (param@S axes . . int@6 .)
+   (param@d b . . B@3 .)).
+  (pragmas@19 canFail@2).
+  (stmts@1N
+   (call@7 scatter~7 a@1 places@4 axis@C axes@I b@O)))
+ (proc@,Z writeableOn@5 . .
+  (typevars@G
+   (typevar@1 B . . Indexed@3 .))
+  (params@S
+   (param@1 a . . B@3 .))bool@8 . .
+  (stmts@h
+   (call@9 writeable~9 a@1)))
+ (proc@,a lockOn@5 . .
+  (typevars@B
+   (typevar@1 B . . Indexed@3 .))
+  (params@N
+   (param@1 a . .
+    (mut@3 B@4).)). . .
+  (stmts@a
+   (call@4 lock~4 a@1)))
+ (proc@,b stridesOn@5 . .
+  (typevars@E
+   (typevar@1 B . . Viewed@3 .))
+  (params@P
+   (param@1 a . . B@3 .))
+  (at@B seq~3 int@1). .
+  (stmts@i
+   (call@7 strides~7 a@1)))
+ (proc@,c offsetOn@5 . .
+  (typevars@D
+   (typevar@1 B . . Viewed@3 .))
+  (params@O
+   (param@1 a . . B@3 .))int@8 . .
+  (stmts@c
+   (call@6 offset~6 a@1)))
+ (proc@,d sharesMemoryOn@5 . .
+  (typevars@J
+   (typevar@1 B . . Viewed@3 .))
+  (params@U
+   (param@1 a . . B@6 .)
+   (param@4 b . . B@3 .))bool@B . .
+  (stmts@m
+   (call@C sharesMemory~C a@1 b@4)))
+ (proc@,e memoryOn@5 . .
+  (typevars@D
+   (typevar@1 B . . Viewed@3 .))
+  (params@O
+   (param@1 a . . B@3 .))Values@8
+  (pragmas@d canFail@2).
+  (stmts@r
+   (call@6 memory~6 a@1)))
+ (proc@,f reshapeOn@5 . .
+  (typevars@E
+   (typevar@1 B . . Shaped@3 .))
+  (params@P
+   (param@1 a . . B@3 .)
+   (param@7 shape . .
+    (at@A seq~3 int@1).)
+   (param@O mode . . CopyMode@6 .))B@f
+  (pragmas@16 canFail@2).
+  (stmts@1K
+   (call@7 reshape~7 a@1 shape@4 mode@B)))
+ (proc@,g permuteOn@5 . .
+  (typevars@E
+   (typevar@1 B . . Shaped@3 .))
+  (params@P
+   (param@1 a . . B@3 .)
+   (param@7 axes . .
+    (at@9 seq~3 int@1).))B@O
+  (pragmas@p canFail@2).
+  (stmts@13
+   (call@7 permute~7 a@1 axes@4)))
+ (proc@,h sliceOn@5 . .
+  (typevars@C
+   (typevar@1 B . . Shaped@3 .))
+  (params@N
+   (param@1 a . . B@3 .)
+   (param@7 axis . . int@P .)
+   (param@D start . . int@J .)
+   (param@K stop . . int@C .)
+   (param@Q step . . int@6 .))B@c
+  (pragmas@11 canFail@2).
+  (stmts@1F
+   (call@5 slice~5 a@1 axis@4 start@A stop@H step@N)))
+ (proc@,i pickOn@5 . .
+  (typevars@B
+   (typevar@1 B . . Shaped@3 .))
+  (params@M
+   (param@1 a . . B@3 .)
+   (param@7 axis . . int@A .)
+   (param@D at . . int@4 .))B@N
+  (pragmas@l canFail@2).
+  (stmts@z
+   (call@4 pick~4 a@1 axis@4 at@A)))
+ (proc@,j broadcastToOn@5 . .
+  (typevars@I
+   (typevar@1 B . . Shaped@3 .))
+  (params@T
+   (param@1 a . . B@3 .)
+   (param@7 shape . .
+    (at@A seq~3 int@1).))B@P
+  (pragmas@u canFail@2).
+  (stmts@18
+   (call@B broadcastTo~B a@1 shape@4)))
+ (proc@,k diagonalOn@5 . .
+  (typevars@F
+   (typevar@1 B . . Shaped@3 .))
+  (params@Q
+   (param@1 a . . B@3 .)
+   (param@7 offset . . int@8 .))B@L
+  (pragmas@n canFail@2).
+  (stmts@11
+   (call@8 diagonal~8 a@1 offset@4)))
+ (proc@,l fillOn@5 . .
+  (typevars@B
+   (typevar@1 B . . Stored@3 .))
+  (params@M
+   (param@1 a . .
+    (mut@3 B@4).)
+   (param@B dtype . . DType@7 .)
+   (param@P shape . .
+    (at@A seq~3 int@1).)
+   (param@g s . . Scalar@3 .)).
+  (pragmas@1D canFail@2).
+  (stmts@1R
+   (call@4 fill~4 a@1 dtype@4 shape@B s@I)))
+ (proc@,m selectOn@5 . .
+  (typevars@D
+   (typevar@1 B . . Elementwise@3 .))
+  (params@T
+   (param@1 c . . B@9 .)
+   (param@4 a . . B@6 .)
+   (param@7 b . . B@3 .))B@E
+  (pragmas@j canFail@2).
+  (stmts@x
+   (call@6 select~6 c@1 a@4 b@7)))
+ (proc@,n reduceOn@5 . .
+  (typevars@D
+   (typevar@1 B . . Reduced@3 .))
+  (params@P
+   (param@1 op . . ReduceOp@4 .)
+   (param@F a . . B@3 .)
+   (param@L axes . .
+    (at@9 seq~3 int@1).)
+   (param@b keepdims . . bool@A .))B@s
+  (pragmas@1J canFail@2).
+  (stmts@1X
+   (call@6 reduce~6 op@1 a@5 axes@8 keepdims@E)))
+ (proc@,o scanOn@5 . .
+  (typevars@B
+   (typevar@1 B . . Reduced@3 .))
+  (params@N
+   (param@1 op . . ReduceOp@4 .)
+   (param@F a . . B@3 .)
+   (param@L axis . . int@6 .))B@X
+  (pragmas@w canFail@2).
+  (stmts@1A
+   (call@4 scan~4 op@1 a@5 axis@8)))
+ (proc@,p takeOn@5 . .
+  (typevars@B
+   (typevar@1 B . . Arranged@3 .))
+  (params@O
+   (param@1 a . . B@C .)
+   (param@4 indices . . B@9 .)
+   (param@G axis . . int@6 .))B@S
+  (pragmas@s canFail@2).
+  (stmts@16
+   (call@4 take~4 a@1 indices@4 axis@D)))
+ (proc@,q sortOn@5 . .
+  (typevars@B
+   (typevar@1 B . . Arranged@3 .))
+  (params@O
+   (param@1 a . . B@3 .)
+   (param@7 axis . . int@6 .)
+   (param@I descending . . bool@C .))B@b
+  (pragmas@11 canFail@2).
+  (stmts@1F
+   (call@4 sort~4 a@1 axis@4 descending@A)))
+ (proc@,r argsortOn@5 . .
+  (typevars@E
+   (typevar@1 B . . Arranged@3 .))
+  (params@R
+   (param@1 a . . B@3 .)
+   (param@7 axis . . int@6 .)
+   (param@I descending . . bool@C .))B@b
+  (pragmas@14 canFail@2).
+  (stmts@1I
+   (call@7 argsort~7 a@1 axis@4 descending@A)))
+ (proc@,s searchOn@5 . .
+  (typevars@D
+   (typevar@1 B . . Arranged@3 .))
+  (params@Q
+   (param@1 a . . B@B .)
+   (param@4 probes . . B@8 .)
+   (param@F right . . bool@7 .))B@T
+  (pragmas@v canFail@2).
+  (stmts@19
+   (call@6 search~6 a@1 probes@4 right@C)))
+ (proc@,t matrixProductOn@5 . .
+  (typevars@K
+   (typevar@1 B . . Multiplied@3 .))
+  (params@Z
+   (param@1 a . . B@6 .)
+   (param@4 b . . B@3 .))B@B
+  (pragmas@m canFail@2).
+  (stmts@10
+   (call@D matrixProduct~D a@1 b@4)))
+ (proc@,u writeWhereOn@5 . .
+  (typevars@H
+   (typevar@1 B . . Masked@3 .))
+  (params@S
+   (param@1 a . .
+    (mut@3 B@4).)
+   (param@B mask . . B@9 .)
+   (param@H b . . B@3 .)).
+  (pragmas@p canFail@2).
+  (stmts@13
+   (call@A writeWhere~A a@1 mask@4 b@A)))
+ (proc@,v lockMaskedOn@5 . .
+  (typevars@H
+   (typevar@1 B . . Masked@3 .))
+  (params@S
+   (param@1 a . .
+    (mut@3 B@4).)). . .
+  (stmts@f
+   (call@4 lock~4 a@1)))
+ (proc@,w binaryOverOn@5 . .
+  (typevars@H
+   (typevar@1 B . . Reused@3 .))
+  (params@S
+   (param@1 op . . BinaryOp@4 .)
+   (param@F a . . B@6 .)
+   (param@I b . . B@3 .)
+   (param@O first . . bool@F .)
+   (param@V second . . bool@8 .)
+   (param@j place . .
+    (mut@7 Place@4).))B@12
+  (pragmas@1W canFail@2).
+  (stmts@1k
+   (call@A binaryOver~A op@1 a@5 b@8 first@B second@I place@Q)))
+ (proc@,x updateOn@5 . .
+  (typevars@D
+   (typevar@1 B . . Reused@3 .))
+  (params@O
+   (param@1 op . . BinaryOp@4 .)
+   (param@F a . .
+    (mut@3 B@4).)
+   (param@P b . . B@3 .))bool@W
+  (pragmas@z canFail@2).
+  (stmts@1D
+   (call@6 update~6 op@1 a@5 b@8)))
+ (call@F,z declareBackends~F)
+ (when@,11
+  (elif@5
+   (call@7 defined~7 nimony@1)
+   (stmts~3,3
+    (type@D Nothing~8 . . .
+     (object@2 .))
+    (proc@,1 asarray@5 x . .
+     (params@D
+      (param@1 x . . Nothing@V .)
+      (param@4 dtype . . Nothing@S .)
+      (param@B backend . . Nothing@L .)
+      (param@K copy . . Nothing@C .)
+      (param@Q like . . Nothing@6 .)). . .
+     (stmts@u
+      (discard .)))))))

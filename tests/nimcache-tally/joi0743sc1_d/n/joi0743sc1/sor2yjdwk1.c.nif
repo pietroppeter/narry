@@ -1,0 +1,243 @@
+(.nif27)
+(.indexat 7067             )
+(stmts@,1,../src/narry/backends/cpu/sorting.nim
+ (type@18,11 :Row.0.I1m5o5b.cpuy20tdr1 .
+  (aptr@H,17,../src/narry/compat/rows.nim
+   (i@19,12,../src/narry/backends/cpu/sorting.nim 64)))
+ (type@w,2j :Numbers.0.Iupjo531.ariqv3zzs .
+  (object@I,i,../src/narry/compat/numbers.nim .
+   (fld~C,2 :first.0 .
+    (aptr@H,17,../src/narry/compat/rows.nim
+     (i@x,2k,../src/narry/backends/cpu/sorting.nim 64)))
+   (fld~C,3 :count.0 .
+    (i@7 64))
+   (fld~C,4 :lent.0 .
+    (bool@6))
+   (fld~C,5 :release.0 . `t.0.IApointerZSEAcdeclZAfalseZAR18.ariqv3zzs@E,~8)
+   (fld~C,6 :owner.0 .
+    (ptr@7
+     (void)))))
+ (type@G,2o :seq.0.Iotb7mc.alg6wab0a .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (i@H,2p,../src/narry/backends/cpu/sorting.nim 64)))))
+ (type@g,2c :Numbers.0.I3p523h.ariqv3zzs .
+  (object@I,i,../src/narry/compat/numbers.nim .
+   (fld~C,2 :first.0 .
+    (aptr@H,17,../src/narry/compat/rows.nim
+     (i@S,G,../src/narry/backends/cpu/buffers.nim 8)))
+   (fld~C,3 :count.0 .
+    (i@7 64))
+   (fld~C,4 :lent.0 .
+    (bool@6))
+   (fld~C,5 :release.0 . `t.0.IApointerZSEAcdeclZAfalseZAR18.ariqv3zzs@E,~8)
+   (fld~C,6 :owner.0 .
+    (ptr@7
+     (void)))))
+ (type@G,2d :seq.0.Itcb5t6.proukbwr2 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (i@S,G,../src/narry/backends/cpu/buffers.nim 8)))))
+ (type@g,2c :Numbers.0.Iwwxxzg1.ariqv3zzs .
+  (object@I,i,../src/narry/compat/numbers.nim .
+   (fld~C,2 :first.0 .
+    (aptr@H,17,../src/narry/compat/rows.nim
+     (i@U,H,../src/narry/backends/cpu/buffers.nim 16)))
+   (fld~C,3 :count.0 .
+    (i@7 64))
+   (fld~C,4 :lent.0 .
+    (bool@6))
+   (fld~C,5 :release.0 . `t.0.IApointerZSEAcdeclZAfalseZAR18.ariqv3zzs@E,~8)
+   (fld~C,6 :owner.0 .
+    (ptr@7
+     (void)))))
+ (type@G,2d :seq.0.I966onp.proukbwr2 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (i@U,H,../src/narry/backends/cpu/buffers.nim 16)))))
+ (type@g,2c :Numbers.0.Ialug1c1.ariqv3zzs .
+  (object@I,i,../src/narry/compat/numbers.nim .
+   (fld~C,2 :first.0 .
+    (aptr@H,17,../src/narry/compat/rows.nim
+     (i@U,I,../src/narry/backends/cpu/buffers.nim 32)))
+   (fld~C,3 :count.0 .
+    (i@7 64))
+   (fld~C,4 :lent.0 .
+    (bool@6))
+   (fld~C,5 :release.0 . `t.0.IApointerZSEAcdeclZAfalseZAR18.ariqv3zzs@E,~8)
+   (fld~C,6 :owner.0 .
+    (ptr@7
+     (void)))))
+ (type@G,2d :seq.0.Ift2sne.bifclrc6u1 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (i@U,I,../src/narry/backends/cpu/buffers.nim 32)))))
+ (type@g,2c :Numbers.0.Il34eg8.ariqv3zzs .
+  (object@I,i,../src/narry/compat/numbers.nim .
+   (fld~C,2 :first.0 .
+    (aptr@H,17,../src/narry/compat/rows.nim
+     (u@T,K,../src/narry/backends/cpu/buffers.nim 8)))
+   (fld~C,3 :count.0 .
+    (i@7 64))
+   (fld~C,4 :lent.0 .
+    (bool@6))
+   (fld~C,5 :release.0 . `t.0.IApointerZSEAcdeclZAfalseZAR18.ariqv3zzs@E,~8)
+   (fld~C,6 :owner.0 .
+    (ptr@7
+     (void)))))
+ (type@G,2d :seq.0.Incv1wn.fil5gtkhy .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (u@T,K,../src/narry/backends/cpu/buffers.nim 8)))))
+ (type@g,2c :Numbers.0.Ipwo682.ariqv3zzs .
+  (object@I,i,../src/narry/compat/numbers.nim .
+   (fld~C,2 :first.0 .
+    (aptr@H,17,../src/narry/compat/rows.nim
+     (u@V,L,../src/narry/backends/cpu/buffers.nim 16)))
+   (fld~C,3 :count.0 .
+    (i@7 64))
+   (fld~C,4 :lent.0 .
+    (bool@6))
+   (fld~C,5 :release.0 . `t.0.IApointerZSEAcdeclZAfalseZAR18.ariqv3zzs@E,~8)
+   (fld~C,6 :owner.0 .
+    (ptr@7
+     (void)))))
+ (type@G,2d :seq.0.Ip1xda31.proukbwr2 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (u@V,L,../src/narry/backends/cpu/buffers.nim 16)))))
+ (type@g,2c :Numbers.0.Iyonsx01.ariqv3zzs .
+  (object@I,i,../src/narry/compat/numbers.nim .
+   (fld~C,2 :first.0 .
+    (aptr@H,17,../src/narry/compat/rows.nim
+     (u@V,M,../src/narry/backends/cpu/buffers.nim 32)))
+   (fld~C,3 :count.0 .
+    (i@7 64))
+   (fld~C,4 :lent.0 .
+    (bool@6))
+   (fld~C,5 :release.0 . `t.0.IApointerZSEAcdeclZAfalseZAR18.ariqv3zzs@E,~8)
+   (fld~C,6 :owner.0 .
+    (ptr@7
+     (void)))))
+ (type@G,2d :seq.0.Igsxz3n.proukbwr2 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (u@V,M,../src/narry/backends/cpu/buffers.nim 32)))))
+ (type@g,2c :Numbers.0.Ikiqn6s1.ariqv3zzs .
+  (object@I,i,../src/narry/compat/numbers.nim .
+   (fld~C,2 :first.0 .
+    (aptr@H,17,../src/narry/compat/rows.nim
+     (u@V,N,../src/narry/backends/cpu/buffers.nim 64)))
+   (fld~C,3 :count.0 .
+    (i@7 64))
+   (fld~C,4 :lent.0 .
+    (bool@6))
+   (fld~C,5 :release.0 . `t.0.IApointerZSEAcdeclZAfalseZAR18.ariqv3zzs@E,~8)
+   (fld~C,6 :owner.0 .
+    (ptr@7
+     (void)))))
+ (type@G,2d :seq.0.Ijmiee61.cpuy20tdr1 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (u@V,N,../src/narry/backends/cpu/buffers.nim 64)))))
+ (type@g,2c :Numbers.0.Id2xy7l.ariqv3zzs .
+  (object@I,i,../src/narry/compat/numbers.nim .
+   (fld~C,2 :first.0 .
+    (aptr@H,17,../src/narry/compat/rows.nim
+     (f@W,O,../src/narry/backends/cpu/buffers.nim 32)))
+   (fld~C,3 :count.0 .
+    (i@7 64))
+   (fld~C,4 :lent.0 .
+    (bool@6))
+   (fld~C,5 :release.0 . `t.0.IApointerZSEAcdeclZAfalseZAR18.ariqv3zzs@E,~8)
+   (fld~C,6 :owner.0 .
+    (ptr@7
+     (void)))))
+ (type@G,2d :seq.0.I98s1ya.fol00sf7x1 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (f@W,O,../src/narry/backends/cpu/buffers.nim 32)))))
+ (type@g,2c :Numbers.0.I7tianu1.ariqv3zzs .
+  (object@I,i,../src/narry/compat/numbers.nim .
+   (fld~C,2 :first.0 .
+    (aptr@H,17,../src/narry/compat/rows.nim
+     (f@W,P,../src/narry/backends/cpu/buffers.nim 64)))
+   (fld~C,3 :count.0 .
+    (i@7 64))
+   (fld~C,4 :lent.0 .
+    (bool@6))
+   (fld~C,5 :release.0 . `t.0.IApointerZSEAcdeclZAfalseZAR18.ariqv3zzs@E,~8)
+   (fld~C,6 :owner.0 .
+    (ptr@7
+     (void)))))
+ (type@G,2d :seq.0.Izimvvd1.comn7pom51 .
+  (object@C,6,/root/.local/nimony/lib/std/system/seqimpl.nim .
+   (fld~8,1 :len.0 .
+    (i@5 64))
+   (fld~8,2 :data.0 .
+    (aptr@6
+     (f@W,P,../src/narry/backends/cpu/buffers.nim 64)))))
+ (type@C,8,../src/narry/backends/cpu/buffers.nim :`t.0.IArefSX42ufferX2eX4fbjX2e0X2ebufycwoyy1.ariqv3zzs .
+  (object .
+   (fld :r.00 .
+    (i -1))
+   (fld :d.00 . Buffer.Obj.0.bufycwoyy1@4)))
+ (type@K,f,../src/narry/compat/numbers.nim :`t.0.IApointerZSEAcdeclZAfalseZAR18.ariqv3zzs .
+  (proctype .
+   (params
+    (param@1 :owner.0.Iupjo531. .
+     (ptr@7
+      (void)))).
+   (pragmas@H
+    (cdecl)))))(.index@,1,../src/narry/backends/cpu/sorting.nim
+ (h Row.0.I1m5o5b.cpuy20tdr1 85)
+ (h Numbers.0.Iupjo531.ariqv3zzs 139)
+ (h seq.0.Iotb7mc.alg6wab0a 416)
+ (h Numbers.0.I3p523h.ariqv3zzs 230)
+ (h seq.0.Itcb5t6.proukbwr2 413)
+ (h Numbers.0.Iwwxxzg1.ariqv3zzs 228)
+ (h seq.0.I966onp.proukbwr2 415)
+ (h Numbers.0.Ialug1c1.ariqv3zzs 229)
+ (h seq.0.Ift2sne.bifclrc6u1 415)
+ (h Numbers.0.Il34eg8.ariqv3zzs 230)
+ (h seq.0.Incv1wn.fil5gtkhy 413)
+ (h Numbers.0.Ipwo682.ariqv3zzs 228)
+ (h seq.0.Ip1xda31.proukbwr2 414)
+ (h Numbers.0.Iyonsx01.ariqv3zzs 230)
+ (h seq.0.Igsxz3n.proukbwr2 415)
+ (h Numbers.0.Ikiqn6s1.ariqv3zzs 229)
+ (h seq.0.Ijmiee61.cpuy20tdr1 415)
+ (h Numbers.0.Id2xy7l.ariqv3zzs 231)
+ (h seq.0.I98s1ya.fol00sf7x1 414)
+ (h Numbers.0.I7tianu1.ariqv3zzs 230)
+ (h seq.0.Izimvvd1.comn7pom51 415)
+ (h `t.0.IArefSX42ufferX2eX4fbjX2e0X2ebufycwoyy1.ariqv3zzs 231)
+ (h `t.0.IApointerZSEAcdeclZAfalseZAR18.ariqv3zzs 192)
+ (h@K,f,../src/narry/compat/numbers.nim owner.0.Iupjo531. 117))

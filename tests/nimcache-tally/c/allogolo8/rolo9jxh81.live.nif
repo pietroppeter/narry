@@ -1,0 +1,5 @@
+(stmts
+ (resolved
+  (kv "strlit.0.I16034866619930250132" strlit.0.I16034866619930250132.rolo9jxh81))
+ (live
+  (mod "rolo9jxh81" rollCases.0.rolo9jxh81 strlit.0.I16034866619930250132.rolo9jxh81)))

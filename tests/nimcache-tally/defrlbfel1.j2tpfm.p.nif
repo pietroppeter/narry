@@ -1,0 +1,7 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../reference/values/default_dtypes_values.nim
+ (comment)
+ (const@O,2 defaultDtypesCases~I x . .
+  (suf@4 "narry-reference 1\0Anumpy 2.5.5\0Afunction default_dtypes\0Acase real-floating\0Atol 0\0Aarg kind str real-floating\0Aout float64 0 \3A\0Acase complex-floating\0Atol 0\0Aarg kind str complex-floating\0Aout complex128 0 \3A\0Acase integral\0Atol 0\0Aarg kind str integral\0Aout int64 0 \3A\0Acase indexing\0Atol 0\0Aarg kind str indexing\0Aout int64 0 \3A\0A" "T")))

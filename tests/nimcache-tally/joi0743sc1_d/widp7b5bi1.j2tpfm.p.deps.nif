@@ -1,0 +1,8 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-deps")
+(stmts
+ (import
+  (infix /
+   (prefix \2E\2E/\2E\2E/ compat)
+   (bracket rows contraction))))

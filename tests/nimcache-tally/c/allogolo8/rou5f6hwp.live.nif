@@ -1,0 +1,6 @@
+(stmts
+ (resolved
+  (kv "`t.0.IAtupleAfS32ZAiS64" `t.0.IAtupleAfS32ZAiS64.fre3u7p9p1)
+  (kv "`t.0.IAtupleAfS64ZAiS64" `t.0.IAtupleAfS64ZAiS64.fre3u7p9p1))
+ (live
+  (mod "rou5f6hwp" ceil.1.rou5f6hwp copySign.1.rou5f6hwp floor.1.rou5f6hwp mod.1.rou5f6hwp trunc.1.rou5f6hwp)))

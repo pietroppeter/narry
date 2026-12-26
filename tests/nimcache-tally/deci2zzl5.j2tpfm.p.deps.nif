@@ -1,0 +1,12 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-deps")
+(stmts
+ (import
+  (infix /
+   (prefix \2E\2E/ tools)
+   (bracket referee decompositions)))
+ (import
+  (when
+   (call defined nimony))
+  (infix / std syncio)))
