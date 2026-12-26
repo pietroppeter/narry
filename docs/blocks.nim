@@ -929,7 +929,7 @@ newNbBlock(NbPhases):
     var legend = ""
     for kind in postKinds:
       if kind in met: legend.add &"""<li><i class="{kind} done"></i>{(if kind == "side": "side quest" else: kind)}</li>"""
-    if waiting: legend.add """<li><i class="planned"></i>still to come</li>"""
+    if waiting: legend.add """<li><i class="planned"></i>todo</li>"""
     &"""<ul class="phase-kinds" aria-label="What the colours of the tiles mean">{legend}</ul>""" &
       &"""<ol class="phases" aria-label="The phases of the work and how far each is">{items}</ol>"""
 
