@@ -1,0 +1,196 @@
+{
+ "about": "The runs of CI in the phase about a GPU, in seconds. Written by ci.py.",
+ "since": "2026-12-26T09:42",
+ "until": "2026-12-26T22:25",
+ "runs": 174,
+ "finished": 134,
+ "cancelled": 35,
+ "run_again": 0,
+ "failed": [
+  {
+   "at": "2026-12-26T09:42:47Z",
+   "title": "Whole numbers in a browser: eigh and svd a third faster there",
+   "on": "a pull request",
+   "jobs": [
+    "pages"
+   ],
+   "steps": [
+    "Links"
+   ]
+  },
+  {
+   "at": "2026-12-26T10:38:15Z",
+   "title": "A release post for nimarray 0.1",
+   "on": "a pull request",
+   "jobs": [
+    "pages"
+   ],
+   "steps": [
+    "Build the pages"
+   ]
+  },
+  {
+   "at": "2026-12-26T13:41:15Z",
+   "title": "Are sparse tables worth it? (research.23)",
+   "on": "a pull request",
+   "jobs": [
+    "pages"
+   ],
+   "steps": [
+    "Build the pages"
+   ]
+  },
+  {
+   "at": "2026-12-26T17:35:31Z",
+   "title": "A first backend on a GPU",
+   "on": "a pull request",
+   "jobs": [
+    "nimony (variants)",
+    "pages",
+    "gpu (macos-15)",
+    "nim (library)"
+   ],
+   "steps": [
+    "Tests on Nimony, with the GPU backend",
+    "Tests with the GPU backend",
+    "The API reference",
+    "The files for agents"
+   ]
+  },
+  {
+   "at": "2026-12-26T17:40:59Z",
+   "title": "A first backend on a GPU",
+   "on": "a pull request",
+   "jobs": [
+    "gpu (macos-15)",
+    "pages"
+   ],
+   "steps": [
+    "Links",
+    "Tests with the GPU backend"
+   ]
+  },
+  {
+   "at": "2026-12-26T17:56:17Z",
+   "title": "A first backend on a GPU",
+   "on": "a pull request",
+   "jobs": [
+    "gpu (macos-15)"
+   ],
+   "steps": [
+    "Tests with the GPU backend"
+   ]
+  },
+  {
+   "at": "2026-12-26T18:01:46Z",
+   "title": "A release post for nimarray 0.1",
+   "on": "a pull request",
+   "jobs": [
+    "pages"
+   ],
+   "steps": [
+    "Build the pages"
+   ]
+  },
+  {
+   "at": "2026-12-26T19:10:26Z",
+   "title": "Side quest: What happens in a snow globe (side.30)",
+   "on": "a pull request",
+   "jobs": [
+    "pages"
+   ],
+   "steps": [
+    "Build the pages"
+   ]
+  }
+ ],
+ "first_twenty": {
+  "deploy": {
+   "median": 9.0,
+   "longest": 15.0,
+   "runs": 8
+  },
+  "nim (backends)": {
+   "median": 210.0,
+   "longest": 280.0,
+   "runs": 15
+  },
+  "nim (library)": {
+   "median": 108.0,
+   "longest": 185.0,
+   "runs": 20
+  },
+  "nim (variants)": {
+   "median": 134.5,
+   "longest": 432.0,
+   "runs": 20
+  },
+  "nimony (library)": {
+   "median": 166.5,
+   "longest": 544.0,
+   "runs": 20
+  },
+  "nimony (variants)": {
+   "median": 241.0,
+   "longest": 522.0,
+   "runs": 20
+  },
+  "pages": {
+   "median": 245.0,
+   "longest": 341.0,
+   "runs": 20
+  }
+ },
+ "last_twenty": {
+  "deploy": {
+   "median": 5.0,
+   "longest": 15.0,
+   "runs": 7
+  },
+  "gpu (macos-15)": {
+   "median": 215.5,
+   "longest": 287.0,
+   "runs": 20
+  },
+  "gpu (ubuntu-24.04)": {
+   "median": 146.0,
+   "longest": 219.0,
+   "runs": 20
+  },
+  "nim (backends)": {
+   "median": 163.5,
+   "longest": 214.0,
+   "runs": 20
+  },
+  "nim (library)": {
+   "median": 80.5,
+   "longest": 122.0,
+   "runs": 20
+  },
+  "nim (memory)": {
+   "median": 194.0,
+   "longest": 254.0,
+   "runs": 18
+  },
+  "nim (variants)": {
+   "median": 112.5,
+   "longest": 150.0,
+   "runs": 20
+  },
+  "nimony (library)": {
+   "median": 158.5,
+   "longest": 203.0,
+   "runs": 20
+  },
+  "nimony (variants)": {
+   "median": 301.5,
+   "longest": 412.0,
+   "runs": 20
+  },
+  "pages": {
+   "median": 263.5,
+   "longest": 351.0,
+   "runs": 20
+  }
+ }
+}
