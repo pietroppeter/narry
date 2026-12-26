@@ -22,6 +22,18 @@ let (red1, blue1, red2, blue2) = (bow(red, 1), bow(blue, 1), bow(red, 2), bow(bl
 let table = skyTable({offTheDrop, oneBounce, twoBounces}, zeros([1]), rays = 20000)
 let grey = bright(table)
 let secondToFirst = toFloat(max(grey[480 ..< 580])) / toFloat(max(grey[380 ..< 440]))
+let (edge1, edge2) = block:        # where each bow is half as bright as at its best, on the side of the dark band
+  let g = toFloats(grey)
+  var (a, b) = (380, 480)
+  for i in 380 ..< 440: (if g[i] > g[a]: a = i)
+  for i in 480 ..< 580: (if g[i] > g[b]: b = i)
+  var (e, f) = (a, b)
+  while g[e] > g[a] / 2: inc e
+  while g[f] > g[b] / 2: dec f
+  (float(e) / 10.0, float(f + 1) / 10.0)
+doAssert abs(edge1 - 42.0) < 0.5 and abs(edge2 - edge1 - 8.5) < 0.5, "Newton's measures"
+let (newton1, newton2) = (bow(4.0 / 3.0, 1), bow(4.0 / 3.0, 2))
+doAssert int(newton1) == 42 and int(newton2) == 50
 let insideToBand = toFloat(mean(grey[350 ..< 390])) / toFloat(mean(grey[440 ..< 490]))
 let heights = evenly(100000, zeros([1]))
 let kept = toFloat(mean(share(heights, red, 1)))
@@ -130,6 +142,22 @@ Several things that can be seen in the sky are in this strip:
 
 Little of the light does all this. Of the red light that meets a drop, {one(kept * 100)}% bounces once and comes out.
 
+## Beside a real one, measured by Newton
+
+Isaac Newton did more than explain the colours. In the *Opticks* he tells how he went out and measured:
+
+> For once, by such means as I then had, I measured the greatest Semi-diameter of the interior Iris about 42 Degrees [...] The least distance between this Iris and the exterior Iris was about 8 Degrees and 30 Minutes.
+
+An eye does not see where the last trace of red ends, so we have to say what an edge is. Take the place where a bow is half as bright as at its best. Then this is Newton's sky beside ours:
+
+| | Newton measured | our drops |
+|---|---|---|
+| outer edge of the first bow | about 42° | {one(edge1)}° |
+| from there to the second bow | about 8.5° | {one(edge2 - edge1)}° |
+
+Newton also computed the angles, with an index of 4/3 for the least bent light: 42°2′ and 50°57′. For that index our rays give 42°{wholeNumber((newton1 - 42.0) * 60.0)}′ and 50°{wholeNumber((newton2 - 50.0) * 60.0)}′. The second is two minutes off, a thirtieth of a degree, and the formula
+sides with the rays.
+
 ## Two rainbows that must be nothing
 
 [The glass ball](../rays-through-a-glass-ball/) taught us to look for a case whose answer is nothing. A rainbow has two.
@@ -160,11 +188,11 @@ This can be seen. In the first bow {wholeNumber(mixed * 100)}% of the light swin
 """
 
 nbNote("""
-The angles against the formula, and against the numbers in the sources below: 40 to 42 degrees for the first bow, 50 to 53 for the second. The index of water against a published program. That no light is lost, on both of the library's backends and in both sizes of float.
+The angles against the formula, and against what Newton measured. The index of water against a published program. That no light is lost, on both of the library's backends and in both sizes of float.
 """, nkDone, "Checked")
 
 nbNote("""
-Nobody here measured a real rainbow. Large drops are flattened by the air they fall through, and ours are round. Light is also a wave, which makes faint extra bands inside some rainbows, and turns the bow of a fog, whose drops are very small, nearly white. Rays know nothing of that.
+We did not go out and measure a rainbow ourselves. Large drops are flattened by the air they fall through, and ours are round. Light is also a wave, which makes faint extra bands inside some rainbows, and turns the bow of a fog, whose drops are very small, nearly white. Rays know nothing of that.
 """, nkWarning, "Not checked, or not there")
 
 nbText: """
@@ -179,7 +207,8 @@ nbText: """
 ## Sources
 
 - Wikipedia on [the rainbow](https://en.wikipedia.org/wiki/Rainbow), for the angles of both bows, how wide the sun is, Descartes and Newton, and on [Alexander's band](https://en.wikipedia.org/wiki/Alexander%27s_band).
-- [*Rainbow formation: from Descartes to Venus*](https://arxiv.org/abs/2603.15629), which works through Descartes' and Newton's numbers. Newton's index for red, 4/3, gives 42°02′ there, and 42.03° here.
+- Isaac Newton, [*Opticks*](https://www.gutenberg.org/ebooks/33504), first book, second part, proposition IX: the angles, the measurements, and a glass globe full of water hung in the sun.
+- [*Rainbow formation: from Descartes to Venus*](https://arxiv.org/abs/2603.15629), which works through Descartes' and Newton's numbers.
 - The International Association for the Properties of Water and Steam, *Release on the Refractive Index of Ordinary Water Substance* (1997), as the Python package [iapws](https://github.com/jjgomera/iapws) has it.
 - The CIE's table of how an eye sees colour (1931) and its daylight D65, from the Python package [colour-science](https://github.com/colour-science/colour).
 - [Rays through a glass ball](../rays-through-a-glass-ball/), whose tracer bends the light here.
