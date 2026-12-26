@@ -31,11 +31,12 @@ proc bestOf(model: string; rows, columns, classes: int; who: string): string =
   doAssert best < 1.0e9, model & " " & $rows & " " & who
   if best < 10: &"{best:.1f}" else: $int(best + 0.5)
 
-var linux: seq[seq[string]]
-for line in readFile(here / "linux.txt").splitLines:
-  if " | " in line: linux.add line.split(" | ")
-let farthest = max(linux.mapIt(parseFloat(it[6])))
-doAssert linux.len == 20 and farthest < 1.0e-3
+proc learnt(file: string): seq[seq[string]] =
+  ## What `learn.nim` printed on a machine: a line for each table.
+  for line in readFile(here / file).splitLines:
+    if " | " in line: result.add line.split(" | ")
+proc farthest(file: string): float = max(learnt(file).mapIt(parseFloat(it[6])))
+for file in ["linux.txt", "mac.txt"]: doAssert learnt(file).len == 20 and farthest(file) < 1.0e-3
 
 nbNote(&"""
 - **The milestone is reached.** All of narry's tests pass on a GPU, on Linux and on a Mac, on every change. A logistic regression and a PCA learn there and give the answers they give on the processor. [You can run the proof on your own GPU](#the-proof-on-your-gpu).
@@ -69,7 +70,7 @@ nbHowMade """
 """ & codeOf("learn.nim", "learnRegression", "learnDirections")
 
 nbText: &"""
-On a GPU played by a processor, on Linux, all {linux.len} are within {farthest * 1000:.2f} thousandths. The PCA of tables this small asks the GPU for little: the means, and for a tall table one product. The directions themselves are found by the processor, whatever the backend, so there is often no difference at all. The same program on C prints it: `sh tools/gpu.sh r docs/devlog/data/milestone_six/learn.nim`.
+On a Mac's GPU all {learnt("mac.txt").len} are within {farthest("mac.txt") * 1000:.2f} thousandths, and on Linux, where a processor plays the GPU, within {farthest("linux.txt") * 1000:.2f}. The PCA of tables this small asks the GPU for little: the means, and for a tall table one product. The directions themselves are found by the processor, whatever the backend, so there is often no difference at all. The same program on C prints it: `sh tools/gpu.sh r docs/devlog/data/milestone_six/learn.nim`.
 
 The tables of the proof are small, because they are there to be right and not fast. **The size from which a GPU pays** is another measurement, from the post [A model that learns on a GPU](../a-model-that-learns-on-a-gpu/), on GitHub's Mac, in milliseconds:
 
@@ -88,7 +89,7 @@ The regression with 8 classes is level at 10,000 rows and faster from there. Wit
 """
 
 nbNote("""
-**On every change**, CI runs the whole suite with narry's arrays on a GPU: on Linux, where a program plays the GPU, with Nim and with Nimony, and on a Mac with Apple's own. Numbers are held to NumPy's, with the rules of decisions [0117](../../decisions/#0117-a-function-in-float32-may-be-4-units-off-and-ours-are-written-by-us) and
+**On every change**, CI runs the whole suite with narry's arrays on a GPU: on Linux, where a program plays the GPU, with Nim and with Nimony, and on a Mac with Apple's own. Numbers are held to NumPy's, with the rules of decisions [0117](../../decisions/#0117-what-a-right-answer-in-float32-is) and
 [0121](../../decisions/#0121-a-gpu-is-a-backend-that-a-program-asks-for-and-only-reading-waits): a function may be 4 units of the last digit away, and a long sum one. It is the suite **for the dtypes a GPU has**, `bool`, `int32`, `uint32` and `float32`. An NVIDIA or an AMD card has not been tried.
 """, nkDone, "What was checked, and where")
 

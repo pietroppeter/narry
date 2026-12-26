@@ -63,7 +63,7 @@
    "what": "Proposed by What linear algebra and Fourier transforms are for. Add waves to make a step, and beside the step the sum goes too far, by about a tenth of the jump, however many waves are added. Wilbraham saw it in 1848, Gibbs explained it in a letter of 1899, and it carries his name. A slider for the number of waves, the overshoot measured, and where it shows in a JPEG and in a sound.",
    "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
    "status": "planned",
-   "into": "side-circles-that-draw",
+   "into": "side-tides",
    "on": "2026-12-26"
   },
   {
