@@ -17,9 +17,13 @@ proc likeWhat*(value: int): string =
     if value < index: return "between " & stuffs[k - 1][0] & " and " & name
   "more than diamond"
 
+proc standsAt*(value: int): string =
+  ## Where the slider stands: in words, and as the refractive index.
+  likeWhat(value) & ", index <b>" & two(float(value) / 100.0) & "</b>"
+
 proc controls*(value: int): string =
   ## A slider that says what it changes, what its two ends are and where it stands, and a button for each stuff.
-  result = "<div class=\"app-scale\"><p><b>How much the ball bends light</b> <span data-now>" & likeWhat(value) & "</span></p>" &
+  result = "<div class=\"app-scale\"><p><b>Refraction: how much the ball bends light</b> <span data-now>" & standsAt(value) & "</span></p>" &
     "<input type=\"range\" min=\"100\" max=\"250\" value=\"" & $value & "\" aria-label=\"How much the ball bends light\">" &
     "<p class=\"app-ends\"><span>not at all</span><span>a lot</span></p></div>" &
     "<div class=\"app-buttons app-of\"><span>A ball of</span>"
@@ -76,7 +80,7 @@ proc cutBall*(index: float): string {.raises: ArrayError.} =
     "<text class=\"lab\" x=\"2\" y=\"30\">top</text><text class=\"lab\" x=\"2\" y=\"176\">foot</text></svg>"
 
 proc bendFacts*(index: float): string =
-  "<span>index <b>" & two(index) & "</b></span> <span>" & (if index < 1.005: "no focus"
+  "<span>" & (if index < 1.005: "no focus"
     else: "focus <b>" & two(index / (2.0 * (index - 1.0))) & "</b> radii from the middle") & "</span>"
 
 proc bendNote*(index: float): string =
@@ -93,7 +97,7 @@ proc bendPanel*(value: int): string {.raises: ArrayError.} =
 
 proc lookPanel*(still: string): string =
   ## What the page shows of the ball to go around until the script runs: `still` is a picture made when the page is built.
-  "<p class=\"app-facts\" data-facts><span>index <b>1.50</b></span></p><div class=\"app-photo\">" & still & dragMe & "</div>" & controls(150)
+  "<p class=\"app-facts\" data-facts>&nbsp;</p><div class=\"app-photo\">" & still & dragMe & "</div>" & controls(150)
 
 when defined(js) and isMainModule:
   import std/dom
@@ -125,7 +129,7 @@ when defined(js) and isMainModule:
   proc mark(root: Element) =
     ## Says in words where the slider stands, and marks the stuff it is on.
     let value = root.querySelector("input").valueOf
-    root.querySelector("[data-now]").innerHTML = cstring(likeWhat(value))
+    root.querySelector("[data-now]").innerHTML = cstring(standsAt(value))
     for button in root.querySelectorAll("[data-index]"):
       let on = parseInt($button.getAttribute("data-index")) == value
       button.setAttribute("class", if on: cstring"app-on" else: cstring"")
@@ -179,7 +183,7 @@ when defined(js) and isMainModule:
       if first + strip < rows:
         discard window.setTimeout(proc () = finish(mine, finer, first + strip, total), 0)
       else:
-        say("<span>index <b>" & two(index) & "</b></span> <span><b>" & insertSep($(rows * columns * finer * finer), ',') & "</b> rays in <b>" &
+        say("<span><b>" & insertSep($(rows * columns * finer * finer), ',') & "</b> rays in <b>" &
           $int(total + 0.5) & "</b> ms</span>")
         if finer == 1: discard window.setTimeout(proc () = finish(mine, 2, 0, 0.0), 30)
 
@@ -195,8 +199,8 @@ when defined(js) and isMainModule:
       paint(small, 0, high, wide, ask(high, wide, 1, 0, high))
       let took = now() - start
       canvas.getContext().drawScaled(small, columns, rows)
-      say("<span>index <b>" & two(float(root.querySelector("input").valueOf) / 100.0) & "</b></span> <span><b>4,800</b> rays in <b>" &
-        $int(took + 0.5) & "</b> ms, a finer picture is coming</span>")
+      say("<span><b>4,800</b> rays in <b>" &
+        $int(took + 0.5) & "</b> ms, a finer one is coming</span>")
       discard window.setTimeout(proc () = finish(mine, 1, 0, 0.0), 160)
 
     proc soon() =
