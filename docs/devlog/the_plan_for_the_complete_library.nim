@@ -113,18 +113,15 @@ block:
 
 nbMermaid("""
 flowchart TD
-  names["the last names"] --> package["the Python package"]
-  package --> release["the release"]
-  files["libraries to download"] --> release
-  browser["tests in browsers"] --> release
-  replay["the build-up, replayed"] --> home["a home page for users"]
-  effort["what it took"] --> stage["a stage for the next library"]
-  release --> m7["milestone M7"]
+  names["last names"] --> package["package,<br>files"]
+  package --> release["release"]
+  replay["replay"] --> home["home page"]
+  effort["effort"] --> stage["stage"]
+  release --> m7["milestone"]
   home --> m7
-  agents["a guide for agents"] --> m7
   stage --> m7
-  m7 --> say["the announcement"]
-""", "**What waits for what.** Three lines that do not touch each other: the files, the pages, and what was learnt. They meet at the milestone.")
+  m7 --> say["announcement"]
+""", "**What waits for what.** Three lines that do not touch each other: the files, the pages, and what was learnt. They meet at the milestone. The tests in browsers and the guide for agents wait for nothing.")
 
 nbText: """
 **1. The last names.** DLPack, the tolerance, the corners, and one thing scikit-learn asked for. When a table has no inverse, it wants to catch that error and go another way. narry has a single kind of error and tells them apart only by their words, so the try-out reads the words. A user should not have to.
