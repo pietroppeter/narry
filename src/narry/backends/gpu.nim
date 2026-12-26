@@ -715,7 +715,7 @@ proc gpuFromCpu*(c: CpuArray): GpuArray {.canFail.} =
   result = sent(c)
   if result.buf.numbers.here.len > 0: result.buf.numbers.here = @[]      # `sent` may have kept the caller's own buffer, which can be written
 
-var strict = false
+var strict {.threadvar.}: bool
 
 proc gpuStrict*(on: bool) = strict = on
   ## Whether a request that has no kernel fails, and says which it was. It does not unless a program asks: the processor answers it, which is
