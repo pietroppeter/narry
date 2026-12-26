@@ -1,0 +1,18 @@
+Nim | the index of water: the numbers of the package iapws, for 36 colours
+Nim | both bows, 36 colours: the traced rays turn back where the formula says
+Nim | light: none is lost, and the mirror is the glass ball's
+Nim | the sky: the same on every backend and dtype, 4 times
+Nim | a drop that bends nothing (index 1): a sky with no light in it
+Nim | a drop that bends every colour alike: a bow, and it is white
+JavaScript | the index of water: the numbers of the package iapws, for 36 colours
+JavaScript | both bows, 36 colours: the traced rays turn back where the formula says
+JavaScript | light: none is lost, and the mirror is the glass ball's
+JavaScript | the sky: the same on every backend and dtype, 4 times
+JavaScript | a drop that bends nothing (index 1): a sky with no light in it
+JavaScript | a drop that bends every colour alike: a bow, and it is white
+Nimony | the index of water: the numbers of the package iapws, for 36 colours
+Nimony | both bows, 36 colours: the traced rays turn back where the formula says
+Nimony | light: none is lost, and the mirror is the glass ball's
+Nimony | the sky: the same on every backend and dtype, 4 times
+Nimony | a drop that bends nothing (index 1): a sky with no light in it
+Nimony | a drop that bends every colour alike: a bow, and it is white
