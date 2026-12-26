@@ -1,6 +1,6 @@
 deps/
 build/
-nimcache/
+nimcache*/
 nimcache-gpu/
 # every page is generated (docs/all.nim) and built by CI (.github/workflows/ci.yml)
 *.html
@@ -24,6 +24,7 @@ tools/*
 !tools/*.sh
 !tools/*.py
 !tools/bench/
+!tools/page/
 __pycache__/
 # the standard's stubs, fetched by tools/coverage.py
 reference/array-api/
