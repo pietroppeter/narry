@@ -71,7 +71,9 @@ const toKnow = """
   odd length. `fftn(x, axes = [0, 1], s = [8, 8])`: `axes` comes before `s`, so name them. Compare with NumPy within a few epsilons of the largest number of the answer.
 - Systems of equations: `solve(A, b)` (not `inv(A) ∙ b`), `inv`, `det`, and `slogdet(x).sign`, `.logabsdet`. `b` with one axis is one right side; a
   table has one in each column. For many right sides over time keep `L = cholesky(A)` and call `choSolve(L, b)`; `solveTriangular(L, b)` reads the lower half
-  unless `upper = true` (SciPy: the upper one). `solve` and `inv` raise for a table without an inverse, and `cholesky` for one that is not positive.
+  unless `upper = true` (SciPy: the upper one). `solve` and `inv` raise for a table without an inverse, and `cholesky` for one that is not positive: then the
+  error's `kind` is `aeNoAnswer`, where it is `aeCall` for a mistake in the call.
+- To share an array with another library with no copy, on C: `import narry/dlpack`, then `toDlpack(x)` and `fromDlpack(parcel)`.
 - Where an array's numbers live is its backend, a value: `bkCpu` computes, `bkTape` records.
   A program adds its own when it is built (`-d:narryBackends=name`; the page Backends).
 - The Reference is made from the source and its examples are run on every push: trust it over

@@ -27,8 +27,10 @@ jobs:
           export PATH="$PWD/$(ls -d nim-*/ | head -1)bin:$PATH"
           cd ..; nim --version | head -1; gcc --version | head -1
           bash docs/devlog/data/the_last_names/python/everywhere.sh "$PWD/../ev"
-          py=$(ls ../ev/venv/bin/python ../ev/venv/Scripts/python.exe 2>/dev/null | head -1)
+          py=../ev/venv/bin/python; [ -f "$py" ] || py=../ev/venv/Scripts/python.exe
           uv pip install -q --python "$py" torch || echo "no PyTorch for this system"
-          PYTHONPATH="$PWD/../ev/pkg" "$py" docs/devlog/data/the_last_names/python/both_ways.py
+          export PYTHONPATH="$PWD/../ev/pkg" PYTHONIOENCODING=utf-8
+          "$py" docs/devlog/data/the_last_names/python/corners.py
+          "$py" docs/devlog/data/the_last_names/python/both_ways.py
       - if: always()
         run: tail -n 25 ../ev/*.txt || true

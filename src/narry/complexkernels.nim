@@ -168,6 +168,7 @@ proc logOf(z: Number): Number =
   hand(result, Number(re: size, im: arctan2(z.im, z.re)))
 
 proc expm1Of(z: Number; narrow: bool): Number =
+  if z.re == 0.0 and z.im == 0.0: return Number(re: 0.0, im: z.im)      # the standard's; NumPy's zero has a sign that depends on the system
   let a = rounded(sin(rounded(z.im / 2.0, narrow)), narrow)
   let wave = rounded(rounded(expm1(z.re), narrow) * rounded(cos(z.im), narrow), narrow)
   hand(result, Number(re: rounded(wave - rounded(rounded(2.0 * a, narrow) * a, narrow), narrow),
@@ -276,7 +277,7 @@ proc tanhOf(z: Number): Number =
   let (x, y) = (z.re, z.im)
   if not isFinite(x):
     if isNan(x): return Number(re: x, im: (if y == 0.0: y else: x))
-    return Number(re: signed(1.0, x), im: signed(0.0, (if isFinite(y): sin(y) * cos(y) else: y)))
+    return Number(re: signed(1.0, x), im: signed(0.0, y))
   if not isFinite(y): return Number(re: (if x == 0.0: x else: notANumber), im: notANumber)
   if fabs(x) >= 22.0:
     let small = exp(-fabs(x))

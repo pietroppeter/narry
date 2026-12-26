@@ -1,4 +1,4 @@
-## DLPack, an array's numbers handed to somebody else and back, and the kinds of an error. The parcels are read here as another library would, in C's
+## DLPack, an array's numbers handed to somebody else and back, and the kinds of an error, and corners of a sign. The parcels are read here as another library would, in C's
 ## own terms; NumPy and PyTorch read them in the Python layer's tests. Not on JavaScript, whose arrays have no address.
 import std/assertions
 import narry
@@ -31,6 +31,17 @@ proc checkNanSign(backend: Backend) {.canFail.} =
   assert got.len == 4
   when not defined(js):
     assert got[0] == 0'i64 and got[1] == 1'i64 and got[2] == 0'i64 and got[3] == 1'i64
+
+proc checkZeros() {.canFail.} =
+  ## Two corners where NumPy's zero has one sign on one system and the other on another: the standard's answer.
+  for d in [dtComplex64, dtComplex128]:
+    for (re, im) in [(0.0, 0.0), (-0.0, 0.0), (0.0, -0.0), (-0.0, -0.0)]:
+      let y = expm1(asarray([complex(re, im)], d))
+      assert toFloat(real(y)[0]) == 0.0 and not toBool(signbit(real(y))[0]) and toBool(signbit(imag(y))[0]) == toBool(signbit(asarray([im]))[0])
+    for im in [1.0, 2.0, -1.0, -2.0]:
+      for re in [inf, -inf]:
+        let y = tanh(asarray([complex(re, im)], d))
+        assert toFloat(real(y)[0]) == (if re > 0.0: 1.0 else: -1.0) and toBool(signbit(imag(y))[0]) == (im < 0.0)
 
 when not defined(js):
   proc same(a, b: Array): bool {.canFail.} =
@@ -139,6 +150,7 @@ when not defined(js):
         assert same(to(x, bkCpu), fromDlpack(toDlpack(to(x, bkCpu))))
 
 proc main() {.canFail.} =
+  checkZeros()
   for backend in Backend:
     checkKinds(backend)
     checkNanSign(backend)

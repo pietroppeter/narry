@@ -89,7 +89,7 @@ The column to read is *Fail only with narry*. The tests that fail with NumPy too
 Of ours, {dlpack} on every system are about one thing, **DLPack**. It is how two libraries lend each other an array without copying it: one says where the numbers lie, and the other reads them there. PyTorch and NumPy speak it, and narry does not yet. One more is a tolerance that `pinv` takes as one number, where the standard
 allows one for each table. The rest are corners of numbers that are not numbers: the sign of a NaN, and `tanh`, `acosh` or `expm1` of a complex number with an infinity in it.
 
-Those corners differ from system to system. Each brings its own C library, and narry asks it for some of these functions. Now we know which, and can answer ourselves.
+The count of those corners differs from system to system, though narry's answers do not: its formulas for complex numbers are its own. NumPy asks the C library of each system, and misses other corners on each. [The last names](../the-last-names/) mends ours.
 """
 
 nbNote("""
