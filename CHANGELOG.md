@@ -21,7 +21,7 @@ site's Decisions page).
 - **An error says whether the call or the numbers are at fault**: `e.kind` is `aeCall`, or `aeNoAnswer` for a table with no inverse or not positive (decision 0126, proposed).
 - **`pinv` and `matrixRank` take a tolerance for each table of a stack**: `rtol` can be an array.
 - **`signbit` and `copysign` read the sign of a NaN**, as NumPy does, except in JavaScript, which does not show it. A NaN counted as positive before.
-- **`tanh` and `tan` of a complex number with a zero and an infinity or a NaN, and `acosh` of `0 + NaN j`**, keep the half of the answer that is known, as the standard asks.
+- **`tanh` and `tan` of a complex number with a zero and an infinity or a NaN, and `acosh` of `0 + NaN j`**, keep the half of the answer that is known, as the standard asks. The zero in `tanh(∞ + 2j)` has the sign of the 2 (decision 0127, proposed).
 - **An answer is never written over memory that was borrowed.** `f(x) + 1` could reuse the numbers of an array that C had lent through `narry_borrow`.
 - **An operation that fails gives back all its memory on Nim 2.** One that a backend refused, such as `n ^ -1` with whole numbers, kept 32 bytes each time.
 - **`acosh` of a number below -1 is NaN with every C library.** On Alpine Linux, whose C library is musl, it was a number.

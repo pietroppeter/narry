@@ -1,0 +1,21 @@
+{
+ "system": "Windows AMD64",
+ "seconds_to_build": 56,
+ "kilobytes": 2730,
+ "standard": {
+  "passed": 1468,
+  "failed": 24,
+  "skipped": 5,
+  "error": 0,
+  "numpy_too": 24,
+  "ours": []
+ },
+ "sklearn": {
+  "passed": 770,
+  "failed": 0,
+  "skipped": 29,
+  "error": 0,
+  "numpy_too": 0,
+  "ours": []
+ }
+}
