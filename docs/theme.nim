@@ -742,6 +742,10 @@ svg.orbit { display: block; width: 100%; max-width: 480px; height: auto; margin:
 .app-of span { font: 500 .84rem var(--display); color: var(--neutral-8); }
 .app-photo svg, .app-photo canvas { display: block; width: 100%; height: auto; border-radius: var(--sheet); }
 .app-photo canvas { touch-action: pan-y; cursor: grab; }
+/* a drawing laid over a picture (the post A rainbow from one drop) */
+.app-photo .app-lines { position: absolute; inset: 0; pointer-events: none; }
+.app-photo .app-lines svg { height: 100%; }
+.app-photo .app-lines text { font: 600 12.5px var(--display); fill: var(--photo-light); }
 .app-draw canvas { aspect-ratio: 3 / 2; touch-action: none; cursor: crosshair; }
 .app-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
 .app-pair .app-title { margin-top: .6rem; }

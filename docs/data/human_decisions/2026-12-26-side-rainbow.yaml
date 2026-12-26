@@ -1,0 +1,9 @@
+# The side quest side-rainbow.
+- at: 2026-12-26 22:04
+  phase: 5
+  about: side quests
+  context: "Asked which side quests to start beside the end of the GPU phase, out of seven, with three of them recommended."
+  decision: "Start the three recommended: drawing with distances, the game of life on a GPU, and a rainbow from one drop."
+  kind: start
+  weight: ok
+  toward: play
