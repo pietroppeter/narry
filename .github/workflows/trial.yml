@@ -8,7 +8,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {os: macos-15-intel, nim: macosx_x64.tar.xz}
           - {os: windows-2025, nim: windows_x64.zip}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
