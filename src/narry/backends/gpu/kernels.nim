@@ -69,7 +69,7 @@ proc formula*(op: UnaryOp; d: DType): string =
     of uIsnan: result = "u32(is_nan(a))"
     of uIsinf: result = "u32(is_inf(a))"
     of uIsfinite: result = "u32(size_bits(a) < 0x7f800000u)"
-    of uSignbit: result = "u32(has_minus(a))"
+    of uSignbit: result = "u32(minus(a))"
     else: discard
   else:
     case op

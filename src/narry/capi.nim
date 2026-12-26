@@ -100,33 +100,6 @@ proc oneOf[T: enum](code: cint; what: string): T =
 
 # ---- What a handle's own fields say
 
-proc firstNumber(a: CpuArray): pointer =
-  ## The address of the array's first item; nil when it has none.
-  if size(a.shape) == 0: return nil
-  let first = (if isComplex(a.dt): 2 * a.offset else: a.offset)
-  let b = a.buf
-  case b.dtype
-  of dtBool: result = at(b.b, first)
-  of dtInt8: result = at(b.i8, first)
-  of dtInt16: result = at(b.i16, first)
-  of dtInt32: result = at(b.i32, first)
-  of dtInt64: result = at(b.i64, first)
-  of dtUint8: result = at(b.u8, first)
-  of dtUint16: result = at(b.u16, first)
-  of dtUint32: result = at(b.u32, first)
-  of dtUint64: result = at(b.u64, first)
-  of dtFloat32: result = at(b.f32, first)
-  of dtFloat64: result = at(b.f64, first)
-  of dtComplex64, dtComplex128: result = nil          # a buffer is never complex
-
-proc itemSize(d: DType): int =
-  case d
-  of dtBool, dtInt8, dtUint8: 1
-  of dtInt16, dtUint16: 2
-  of dtInt32, dtUint32, dtFloat32: 4
-  of dtInt64, dtUint64, dtFloat64, dtComplex64: 8
-  of dtComplex128: 16
-
 proc wholeBuffer(a: CpuArray): CpuArray =
   ## The whole buffer the array reads, as one row that is not written to.
   let n = bufferLen(a.buf) div (if isComplex(a.dt): 2 else: 1)
@@ -190,24 +163,11 @@ proc narry_borrow(dtype, ndim: cint; shape, strides: Ints; numbers: pointer; wri
     let d = oneOf[DType](dtype, "dtype")
     let shape = list(ndim, shape)
     let steps = (if strides == nil: rowStrides(shape) else: list(ndim, strides))
-    # the numbers from the lowest place that is read to the highest, which strides below zero put before the first
-    var low, high = 0
-    if size(shape) == 0: high = -1
-    else:
-      for k in 0 ..< shape.len:
-        let far = (shape[k] - 1) * steps[k]
-        if far < 0: low += far
-        else: high += far
-    let parts = (if isComplex(d): 2 else: 1)
-    let n = (high - low + 1) * parts
-    if n > 0 and numbers == nil: raise newException(ValueError, "no memory to borrow: the address of the numbers is 0")
-    let start = cast[pointer](cast[int](numbers) + low * itemSize(d))
+    if size(shape) > 0 and numbers == nil: raise newException(ValueError, "no memory to borrow: the address of the numbers is 0")
     let loan = cast[ptr Loan](allocShared0(sizeof(Loan)))
     loan.release = release
     loan.owner = owner
-    let buf = borrowedBuffer(d, start, n, loanEnds, loan)
-    buf.frozen = writeable == 0
-    result = give(CpuArray(buf: buf, dt: d, shape: shape, strides: steps, offset: -low, readOnly: false))
+    result = give(borrow(d, shape, steps, cast[int](numbers), writeable != 0, loanEnds, loan))
 
 proc narry_values(a: Handle; numbers: pointer): cint {.api.} =
   turn -1:
@@ -225,9 +185,9 @@ proc narry_fill(dtype, ndim: cint; shape: Ints; s: ptr Scalar): Handle {.api.} =
     fill(a, oneOf[DType](dtype, "dtype"), list(ndim, shape), s[])
     result = give(a)
 
-proc narry_data(a: Handle): pointer {.api.} = firstNumber(at a)
+proc narry_data(a: Handle): pointer {.api.} = cast[pointer](firstNumber(at a))
 proc narry_item_size(dtype: cint): cint {.api.} =
-  if dtype >= 0 and dtype <= cint(ord(high(DType))): cint(itemSize(DType(dtype))) else: 0
+  if dtype >= 0 and dtype <= cint(ord(high(DType))): cint(bits(DType(dtype)) div 8) else: 0
 
 # ---- Elementwise
 

@@ -16,19 +16,39 @@ const failuresCanBeCaught* = not defined(narryStop)
   ## Whether a program can catch a failure of narry: true, unless it was built with
   ## `-d:narryStop`, where a failure stops the program.
 
+type ArrayErrorKind* = enum
+  ## Who can do something about an `ArrayError`: its field `kind`.
+  aeCall      ## what was asked for cannot be: shapes that do not fit, a dtype, an index, a word that is not known
+  aeNoAnswer  ## the call was right, and these numbers have no answer: a table with no inverse, or not positive
+
 when defined(nimony):
   import std/syncio   # Nimony's `quit` lives here
 
   type ArrayError* = ref object of Exception
-    ## The one error narry raises. Its message (`msg`) says what did not fit.
+    ## The one error narry raises. Its message (`msg`) says what did not fit, and `kind` who can do something about it.
+    kind*: ArrayErrorKind
 else:
   type ArrayError* = object of CatchableError
-    ## The one error narry raises. Its message (`msg`) says what did not fit.
+    ## The one error narry raises. Its message (`msg`) says what did not fit, and `kind` who can do something about it: the program,
+    ## which asked for something that cannot be, or nobody, because these numbers have no answer.
+    ##
+    ## ```nim
+    ## let table = asarray([[1.0, 2.0], [2.0, 4.0]])
+    ## try:
+    ##   echo inv(table)
+    ## except ArrayError as e:
+    ##   if e.kind == aeNoAnswer: echo round(pinv(table) * 100) / 100
+    ##   else: raise
+    ## ```
+    ## ```text
+    ## [[0.04, 0.08], [0.08, 0.16]]
+    ## ```
+    kind*: ArrayErrorKind
 
 include canfail
 
 when defined(narryStop):
-  proc fail*(msg: string) {.noreturn.} =
+  proc fail*(msg: string; kind: ArrayErrorKind = aeCall) {.noreturn.} =
     ## Fails with a message: stops the program (`-d:narryStop`).
     quit("narry: " & msg)
 
@@ -42,11 +62,11 @@ when defined(narryStop):
     true
 else:
   when defined(nimony):
-    proc fail*(msg: string) {.noreturn, canFail.} =
+    proc fail*(msg: string; kind: ArrayErrorKind = aeCall) {.noreturn, canFail.} =
       ## Fails with a message: raises `ArrayError`.
-      raise ArrayError(msg: msg)
+      raise ArrayError(msg: msg, kind: kind)
   else:
-    proc fail*(msg: string) {.noreturn.} =
+    proc fail*(msg: string; kind: ArrayErrorKind = aeCall) {.noreturn.} =
       ## Fails with a message: raises `ArrayError`, or stops the program with
       ## `-d:narryStop`. Every failure of the library goes through here.
       ##
@@ -59,7 +79,7 @@ else:
       ## ```text
       ## two shapes that do not fit
       ## ```
-      raise newException(ArrayError, msg)
+      raise (ref ArrayError)(msg: msg, kind: kind)
 
   template fails*(expression: untyped): bool =
     ## Whether computing the expression fails with an `ArrayError`. For tests. With
