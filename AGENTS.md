@@ -225,6 +225,8 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
     (`NO_GPU=1` for a machine without one), and `tests/gpu/test_page.nim` has what only a page does. A driver's compiler there is another one: it joined two subtractions of `exp` that must stay apart, so put `kept` between them. So a change to `careful.nim` is tried in Chrome on a Mac too, which CI does.
   - `nim js` writes a long constant out again wherever it is named, and copies it each time: read `carefulText` through a variable (each kernel took 12 seconds).
   - A new elementwise operation is a line in `formula` there, and an empty text sends it to the processor. A new request is `sent(request(byProcessor(a)))` until it has a kernel.
+  - In a page, wait for the GPU at each picture (`await arrive`, or `onSubmittedWorkDone` for a kernel of a post's own), or the work piles up behind it. Arrays there cost new memory at almost every step: pause often, and time a loop with
+    pauses (the post *The game of life, on a GPU*).
   - A kernel never reads and writes one room under two names (`writeOver`), is told everything in one row of whole numbers, so that it is compiled once and not for each shape, and cannot fail: what must fail is checked before.
   - WGSL has reserved words (`as`), no constant for a NaN, and drivers that take NaN for impossible: look at the bits (`is_nan`).
 - A test does not name a backend where it means a capability: `has(backend, capViews)`, not

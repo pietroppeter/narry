@@ -1,0 +1,58 @@
+##### C
+processor | loop | 1.70 | 0
+processor | swift loop | 0.13 | 0
+processor | rolls | 0.684 | 0
+processor | slices | 0.690 | 0
+processor | sums | 0.412 | 0
+processor | sums, int32 | 1.461 | 0
+processor | bits | 0.335 | 0
+# Apple Paravirtual device, through Metal
+GPU | rolls | 2.461 | 18
+GPU | slices | 0.966 | 8
+GPU | sums | 0.913 | 8
+GPU | bits | 0.309 | 26
+##### Chrome
+apple | Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+same boards | wrong cells 0 | alive 6378
+kernel, a cell in a number, GPU | 256 | 0.0262
+kernel, a cell in a number, GPU | 512 | 0.0859
+kernel, a cell in a number, GPU | 1024 | 0.3531
+kernel, a cell in a number, GPU | 2048 | 1.5609
+kernel, a cell in a number, GPU | 4096 | 9.0750
+kernel, 32 cells in a number, GPU | 256 | 0.0257
+kernel, 32 cells in a number, GPU | 512 | 0.0328
+kernel, 32 cells in a number, GPU | 1024 | 0.0256
+kernel, 32 cells in a number, GPU | 2048 | 0.0457
+kernel, 32 cells in a number, GPU | 4096 | 0.1715
+kernel, 32 cells in a number, GPU | 8192 | 0.6820
+kernel, 32 cells in a number, GPU | 16384 | 3.8250
+narry, a cell in a number, GPU | 256 | 0.8734
+narry, a cell in a number, GPU | 512 | 1.2250
+narry, a cell in a number, GPU | 1024 | 41.4500
+narry, 32 cells in a number, GPU | 256 | 0.9063
+narry, 32 cells in a number, GPU | 512 | 2.0250
+narry, 32 cells in a number, GPU | 1024 | 3.9313
+narry, 32 cells in a number, GPU | 2048 | 10.3875
+narry, 32 cells in a number, GPU | 4096 | 39.3500
+narry, a cell in a number, processor | 256 | 2.1656
+narry, a cell in a number, processor | 512 | 8.0875
+narry, a cell in a number, processor | 1024 | 42.2500
+narry, 32 cells in a number, processor | 256 | 0.7312
+narry, 32 cells in a number, processor | 512 | 3.0062
+narry, 32 cells in a number, processor | 1024 | 14.3000
+narry, 32 cells in a number, processor | 2048 | 88.7000
+a loop by hand, processor | 256 | 2.8594
+a loop by hand, processor | 512 | 13.1375
+a loop by hand, processor | 1024 | 31.6500
+##### Chrome, one generation of 1024 by 1024: who | generations before a pause | ms a generation | pieces of memory made
+a wait | 1 | 1.54 | 0
+a cell in a number | 1 | 10.59 | 1.2
+a cell in a number | 2 | 15.10 | 2.8
+a cell in a number | 5 | 24.34 | 7.4
+a cell in a number | 20 | 34.81 | 8.3
+32 cells in a number | 1 | 11.87 | 31.0
+32 cells in a number | 2 | 7.90 | 31.5
+32 cells in a number | 5 | 7.16 | 31.0
+32 cells in a number | 20 | 3.11 | 31.5
+the kernel, two rooms | 5 | 1.09 | 0
+the kernel, a new room each time | 5 | 3.28 | 1
