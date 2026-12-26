@@ -4,16 +4,17 @@
 set -eu
 here=$(cd "$(dirname "$0")" && pwd); data=$(cd "$here/../.." && pwd); src=$(cd "$data/../../../src" && pwd)
 first="$data/narry_for_python"; second="$data/a_pca_and_a_line/python"
-mkdir -p "$1/nim" "$1/pkg/narry"; out=$(cd "$1" && pwd); bin=bin/python; sep=:; library=libnarry.so
+mkdir -p "$1/nim" "$1/pkg/narry"; out=$(cd "$1" && pwd); bin=bin/python; sep=:; library=libnarry.so; more=
 case "$(uname -s)" in
   Darwin) library=libnarry.dylib ;;
-  MINGW*|MSYS*) bin=Scripts/python.exe; sep=';'; library=narry.dll; for d in here data src first second out; do printf -v $d %s "$(cygpath -m "${!d}")"; done ;;
+  MINGW*|MSYS*) bin=Scripts/python.exe; sep=';'; library=narry.dll; more=--passL:-static   # else it looks for the C compiler's own libraries, and Python says only that it cannot load it
+    for d in here data src first second out; do printf -v $d %s "$(cygpath -m "${!d}")"; done ;;
 esac
 cp "$first/capi.nim" "$here/door.nim" "$out/nim"; cp "$second/door.nim" "$out/nim/second_door.nim"; cp "$first/door.nim" "$out/nim/first_door.nim"
 cp "$first"/python/src/narry/*.py "$out/pkg/narry"; cat "$second/linalg.py" "$here/fourier.py" >> "$out/pkg/narry/__init__.py"
 began=$SECONDS
 nim c --mm:arc -d:useMalloc -d:noSignalHandler -d:release --app:lib --hints:off --warnings:off --path:"$src" \
-  --nimcache:"$out/cache" -o:"$out/pkg/narry/$library" "$out/nim/capi.nim"
+  $more --nimcache:"$out/cache" -o:"$out/pkg/narry/$library" "$out/nim/capi.nim"
 built=$((SECONDS - began))
 : > "$out/none.ini"
 uv venv -q --clear --python 3.13 "$out/venv"; py="$out/venv/$bin"
