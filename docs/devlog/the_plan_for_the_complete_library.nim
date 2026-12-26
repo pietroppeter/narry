@@ -113,7 +113,7 @@ block:
 
 nbMermaid("""
 flowchart TD
-  names["last names"] --> package["package,<br>files"]
+  names["last names"] --> package["package"]
   package --> release["release"]
   replay["replay"] --> home["home page"]
   effort["effort"] --> stage["stage"]
