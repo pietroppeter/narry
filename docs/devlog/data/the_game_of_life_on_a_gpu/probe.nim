@@ -8,13 +8,15 @@ import gpu, ways, loops
 proc now(): float {.importjs: "performance.now()".}
 proc copyText(s: cstring) {.importjs: "navigator.clipboard.writeText(#)".}
 
-const side = 1024
+const
+  side = 1024
+  oneCell = staticRead("life.wgsl")
 
 proc main(root: Element) {.async.} =
   var log: seq[string]
   await gpuReady()
   let g = await openGpu()
-  let life = await g.kernel(staticRead("life.wgsl"))
+  let life = await g.kernel(oneCell)
   let cells = randomBoard(side, side, 2026)
   var ints: seq[int]
   for c in cells: ints.add int(c)
