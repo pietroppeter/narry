@@ -1,0 +1,3 @@
+Nim 2.4.4, C | walk: ok
+Nim 2.4.4, JavaScript on Node | walk: ok
+Nimony fe50052 | walk: ok
