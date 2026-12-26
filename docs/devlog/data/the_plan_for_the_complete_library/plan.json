@@ -1,0 +1,267 @@
+{
+ "about": "Phase 6 of the roadmap as the plan left it, on 26 December 2026.",
+ "order": [
+  {
+   "title": "The last names",
+   "why": "What the standard's own tests still find, before anything is packed.",
+   "steps": [
+    "plan-6",
+    "homes",
+    "sparse-research",
+    "last-names"
+   ],
+   "side": [
+    "side-array-record",
+    "side-sums-that-remember"
+   ]
+  },
+  {
+   "title": "The files of a release",
+   "why": "A package for Python, libraries ready to download, and the tests where people will run them. They do not touch each other.",
+   "steps": [
+    "python-package",
+    "ready-made-libraries",
+    "browser-test"
+   ],
+   "side": [
+    "side-draw-a-digit"
+   ]
+  },
+  {
+   "title": "A reader who has never seen narry",
+   "why": "Until now the site was for who follows the work. These are for who only wants an array.",
+   "steps": [
+    "agents-guide",
+    "build-up-replayed",
+    "home-for-users"
+   ],
+   "side": [
+    "side-broadcast-game",
+    "side-map-of-the-posts"
+   ]
+  },
+  {
+   "title": "What was learnt",
+   "why": "For the libraries that come next.",
+   "steps": [
+    "effort-article",
+    "the-stage"
+   ],
+   "side": []
+  },
+  {
+   "title": "Everything ready",
+   "why": "The release, then the milestone; the announcement goes out on Pietro's word.",
+   "steps": [
+    "complete-release",
+    "milestone-7"
+   ],
+   "side": [
+    "side-town-under-a-finger"
+   ]
+  },
+  {
+   "title": "After the announcement, if Pietro agrees",
+   "why": "Good work that the milestone does not ask for. This is what the plan proposes for the upkeep; until he answers, the steps stay in the phase.",
+   "steps": [
+    "python-doors",
+    "random-new",
+    "all-forms",
+    "every-number",
+    "largest-on-a-mac",
+    "wide-elsewhere",
+    "page-memory",
+    "roll-in-a-kernel",
+    "loops-in-webassembly",
+    "only-needed-loops",
+    "site-search",
+    "markdown-pages"
+   ],
+   "side": []
+  }
+ ],
+ "steps": [
+  {
+   "id": "plan-6",
+   "title": "The plan for phase 6",
+   "kind": "plan",
+   "status": "started"
+  },
+  {
+   "id": "homes",
+   "title": "Where each function lives",
+   "kind": "research",
+   "status": "done"
+  },
+  {
+   "id": "sparse-research",
+   "title": "Are sparse tables worth it?",
+   "kind": "research",
+   "status": "done"
+  },
+  {
+   "id": "last-names",
+   "title": "The last names, and errors with a kind",
+   "kind": "build",
+   "status": "planned"
+  },
+  {
+   "id": "python-package",
+   "title": "The Python package",
+   "kind": "build",
+   "status": "planned"
+  },
+  {
+   "id": "ready-made-libraries",
+   "title": "Ready-made libraries in a release",
+   "kind": "tooling",
+   "status": "planned"
+  },
+  {
+   "id": "browser-test",
+   "title": "The tests in a real browser",
+   "kind": "tooling",
+   "status": "planned"
+  },
+  {
+   "id": "agents-guide",
+   "title": "A guide for agents that use narry",
+   "kind": "tooling",
+   "status": "planned"
+  },
+  {
+   "id": "build-up-replayed",
+   "title": "The build-up, replayed",
+   "kind": "tooling",
+   "status": "planned"
+  },
+  {
+   "id": "home-for-users",
+   "title": "A home page for users",
+   "kind": "tooling",
+   "status": "planned"
+  },
+  {
+   "id": "effort-article",
+   "title": "What the whole experiment took",
+   "kind": "research",
+   "status": "planned"
+  },
+  {
+   "id": "the-stage",
+   "title": "A stage for the next library",
+   "kind": "tooling",
+   "status": "planned"
+  },
+  {
+   "id": "complete-release",
+   "title": "The release of the complete library",
+   "kind": "tooling",
+   "status": "planned"
+  },
+  {
+   "id": "milestone-7",
+   "title": "Milestone M7: complete, for Nim and for Python",
+   "kind": "plan",
+   "status": "planned"
+  },
+  {
+   "id": "python-doors",
+   "title": "The ways to offer a library to Python",
+   "kind": "research",
+   "status": "planned"
+  },
+  {
+   "id": "random-new",
+   "title": "NumPy's newer random numbers",
+   "kind": "build",
+   "status": "planned"
+  },
+  {
+   "id": "all-forms",
+   "title": "Every form of a name in narry",
+   "kind": "build",
+   "status": "planned"
+  },
+  {
+   "id": "every-number",
+   "title": "A function of one number, for a whole array",
+   "kind": "build",
+   "status": "planned"
+  },
+  {
+   "id": "largest-on-a-mac",
+   "title": "The largest number, quickly with both compilers",
+   "kind": "build",
+   "status": "planned"
+  },
+  {
+   "id": "wide-elsewhere",
+   "title": "The wide product on Nimony and on a Mac",
+   "kind": "build",
+   "status": "planned"
+  },
+  {
+   "id": "page-memory",
+   "title": "Memory used again in a page",
+   "kind": "build",
+   "status": "planned"
+  },
+  {
+   "id": "roll-in-a-kernel",
+   "title": "A roll inside a kernel",
+   "kind": "build",
+   "status": "planned"
+  },
+  {
+   "id": "loops-in-webassembly",
+   "title": "The product and the sort of a page, in WebAssembly",
+   "kind": "build",
+   "status": "planned"
+  },
+  {
+   "id": "only-needed-loops",
+   "title": "Only the loops a program needs",
+   "kind": "build",
+   "status": "planned"
+  },
+  {
+   "id": "site-search",
+   "title": "Search on the site",
+   "kind": "tooling",
+   "status": "planned"
+  },
+  {
+   "id": "markdown-pages",
+   "title": "Pages in Markdown, with a button to copy them",
+   "kind": "tooling",
+   "status": "planned"
+  }
+ ],
+ "quests": [
+  {
+   "id": "side-array-record",
+   "title": "The record beside the array"
+  },
+  {
+   "id": "side-sums-that-remember",
+   "title": "Sums that do not forget"
+  },
+  {
+   "id": "side-broadcast-game",
+   "title": "Broadcasting, as a game"
+  },
+  {
+   "id": "side-draw-a-digit",
+   "title": "Draw a digit"
+  },
+  {
+   "id": "side-map-of-the-posts",
+   "title": "A map of these posts"
+  },
+  {
+   "id": "side-town-under-a-finger",
+   "title": "A town that grows under a finger"
+  }
+ ]
+}
