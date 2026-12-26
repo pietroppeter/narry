@@ -1,0 +1,44 @@
+# The workflow that opened the programs of this folder in Safari and Chrome on GitHub's Macs, on 26 December 2026. It was removed after the trial.
+name: A GPU in a page
+on:
+  push:
+    branches: [claude/project-thread-qu1sg0]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq clang lld wasi-libc libclang-rt-18-dev-wasm32
+          mkdir -p ~/.local/nim
+          curl -sSfL --retry 5 --retry-all-errors -o nim.tar.xz "https://github.com/nim-lang/nightlies/releases/download/2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9/nim-2.4.4-linux_x64.tar.xz"
+          tar -xJf nim.tar.xz -C ~/.local/nim --strip-components 1
+          export PATH="$HOME/.local/nim/bin:$PATH"
+          sh docs/devlog/data/a_gpu_in_a_page/build.sh pages
+          rm -rf pages/cache
+      - uses: actions/upload-artifact@v4
+        with: { name: pages, path: pages }
+  open:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-26, browser: safari }
+          - { os: macos-15, browser: chrome }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: pages, path: pages }
+      - run: |
+          if [ ${{ matrix.browser }} = safari ]; then sudo safaridriver --enable; fi
+          visit() { node docs/devlog/data/a_gpu_in_a_page/visit.mjs ${{ matrix.browser }} "$@" 2>&1 | cut -c1-700; }
+          sw_vers
+          echo "===== app"; visit pages/app.js press 120
+          for line in "once 1000 2000" "later 1000 2000" "once 1000000 1000" "later 1000000 1000"; do visit pages/loop.js "$line" 120; done
+          for line in "now 1000 2000" "sleeps 1000 2000" "now 1000000 1000" "sleeps 1000000 1000" "sleeps bell"; do visit pages/waits.js "$line" 120; done
+          for f in pages/test_*.js; do echo "== $(basename $f .js)"; visit $f "" 150; done
+          echo "===== end"

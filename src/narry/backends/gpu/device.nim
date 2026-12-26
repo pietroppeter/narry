@@ -6,22 +6,24 @@ import ../../compat/failing
 include ../../compat/canfail
 
 when defined(js):
-  {.error: "the GPU backend is for C: a page reaches the GPU through the browser, which is not here yet".}
+  {.error: "in a page the GPU is reached through the browser: `page.nim`".}
 
 const narryWgpu {.strdefine.} = "wgpu"
-when defined(nimony):
+when defined(wasm32): discard        # a program compiled to WebAssembly: the page that runs it answers the calls
+elif defined(nimony):
   {.passC: "-I" & narryWgpu & "/include/webgpu".}
   {.compile: "through_wgpu.c".}
 else:
   {.compile("through_wgpu.c", "-I" & narryWgpu & "/include/webgpu").}
-when defined(windows):
+when defined(wasm32): discard
+elif defined(windows):
   {.passL: narryWgpu & "/lib/libwgpu_native.dll.a".}      # and wgpu_native.dll beside the program
 else:
   {.passL: narryWgpu & "/lib/libwgpu_native.a".}
   {.passL: "-lm".}
 when defined(macosx):
   {.passL: "-framework Metal -framework QuartzCore -framework Foundation -framework CoreFoundation -framework CoreGraphics -framework IOKit -lobjc".}
-elif not defined(windows):
+elif not defined(windows) and not defined(wasm32):
   {.passL: "-ldl -lpthread".}
 
 type
@@ -30,7 +32,10 @@ type
     h: uint64
     bytes*: int
 
-  Ints = ptr UncheckedArray[int32]
+  Handle* = uint64
+    ## What `run` is given for a room.
+  Kernel* = uint64
+    ## A kernel that was compiled.
 
   GpuCounts* = object
     ## What the GPU was asked so far.
@@ -120,10 +125,13 @@ template textStart(s: string): pointer =
   when defined(nimony): cast[pointer](readRawData(s))
   else: cast[pointer](unsafeAddr s[0])
 
-proc findKernel*(name: string): uint64 = narry_gpu_kernel(textStart(name), int64(name.len))
-  ## The kernel that was compiled under this name, or 0.
+proc findKernel*(name: string): Kernel = narry_gpu_kernel(textStart(name), int64(name.len))
+  ## The kernel that was compiled under this name, or none.
 
-proc compile*(name, wgsl: string): uint64 {.canFail.} =
+proc isNone*(k: Kernel): bool = k == 0'u64
+  ## Whether there is no such kernel.
+
+proc compile*(name, wgsl: string): Kernel {.canFail.} =
   ## Compiles a kernel for the GPU of this machine, and keeps it under a name.
   ready()
   result = narry_gpu_compile(textStart(name), int64(name.len), textStart(wgsl), int64(wgsl.len))
@@ -135,10 +143,10 @@ proc refuseSize*(bytes: int) {.canFail.} =
   if int64(bytes) > narry_gpu_largest():
     fail("an array of " & $bytes & " bytes: the most this GPU has for one is " & $narry_gpu_largest())
 
-proc handle*(r: Room): uint64 = r.h
+proc handle*(r: Room): Handle = r.h
   ## What `run` is given for a room.
 
-proc run*(kernel: uint64; rooms: openArray[uint64]; told: openArray[int32]; x, y: int) =
+proc run*(kernel: Kernel; rooms: openArray[Handle]; told: openArray[int32]; x, y: int) =
   ## Writes a kernel on the list, for x times y groups of workers. `told` is what it is told.
   narry_gpu_run(kernel, unsafeAddr rooms[0], int32(rooms.len), unsafeAddr told[0], int32(told.len), int32(x), int32(y))
 

@@ -1,0 +1,10 @@
+# how | items | turns | rooms made | MB of them | ms | what else
+nim js, once | 1000 | 2000 | 932 | 2.3 | 965 | 
+nim js, later | 1000 | 2000 | 48 | 0.1 | 1467 | 
+WebAssembly, now | 1000 | 2000 | 5 | 0.0 | 933 | the page ran 0 times meanwhile
+WebAssembly, sleeps | 1000 | 2000 | 5 | 0.0 | 1054 | the page ran 262 times meanwhile
+nim js, once | 1000000 | 1000 | 565 | 1114.8 | 6513 | 
+nim js, later | 1000000 | 1000 | 62 | 76.0 | 5444 | 
+WebAssembly, now | 1000000 | 1000 | 6 | 12.6 | 5955 | the page ran 0 times meanwhile
+WebAssembly, sleeps | 1000000 | 1000 | 6 | 12.6 | 6165 | the page ran 1541 times meanwhile
+bell | 295.107177734375

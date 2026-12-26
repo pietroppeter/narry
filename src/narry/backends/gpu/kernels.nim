@@ -149,12 +149,13 @@ proc hasWord(text, word: string): bool =
 
 proc cut(names, bodies: var seq[string]) =
   ## `careful` in pieces: each function, record or constant, by its name.
+  let whole = carefulText      # a variable: JavaScript code made by Nim writes a long constant out again wherever it is named
   var at = 0
-  let n = carefulText.len
+  let n = whole.len
   while at < n:
     var line = ""
-    while at < n and carefulText[at] != '\n':
-      line.add carefulText[at]
+    while at < n and whole[at] != '\n':
+      line.add whole[at]
       at = at + 1
     at = at + 1
     # a line that starts with a word starts a piece, and its name is the first word after `fn`, `const`, `struct` or `var<private>`

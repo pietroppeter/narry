@@ -16,9 +16,12 @@
 ##
 ## The GPU has numbers of 32 bits only: `bool`, `int32`, `uint32` and `float32` (decision 0115).
 import ../dtypes, ../values, ../scalars, ../ops, ../shapes, ../reshaping, ../concepts
-import ../compat/[failing, rows, numbers, owners]
+import ../compat/[failing, rows, numbers, owners, single]
 import cpu, cpu/buffers
-import gpu/[device, kernels]
+import ../compat/patterns
+when defined(js): import gpu/page
+else: import gpu/device
+import gpu/kernels
 include ../compat/canfail
 
 type
@@ -70,7 +73,10 @@ const
   mostTold = 12            # how many numbers that are the same for every item
   mostWaiting = 16         # how many formulas wait for somebody to need them
 
-export device.gpuCounts, device.GpuCounts, device.gpuName, device.gpuPatience
+export gpuCounts, GpuCounts, gpuName, gpuPatience
+when defined(js):
+  import std/asyncjs
+  export gpuReady
 
 # ---- Ways to read numbers that are elsewhere
 
@@ -326,8 +332,8 @@ proc runItems(p: Plan; answer: DType; shape0, strides0: seq[int]; offset: int; i
   toldTo(p, told, shape, strides, offsets, steps)
   let name = nameOf(p.recipe, (if over: "w" else: "i") & (if flat: "1." else: "n.") & $number(answer))
   var kernel = findKernel(name)
-  if kernel == 0'u64: kernel = compile(name, itemKernel(p.recipe, answer, flat, over))
-  var rooms: seq[uint64] = @[]
+  if isNone(kernel): kernel = compile(name, itemKernel(p.recipe, answer, flat, over))
+  var rooms: seq[Handle] = @[]
   for r in p.rooms: rooms.add handle(r.room)
   rooms.add handle(into)
   run(kernel, rooms, told, x, y)
@@ -385,8 +391,8 @@ proc folded(op: ReduceOp; p: Plan; last: Arg; source, answer: DType; shape: seq[
   told[5] = (if together: 1'i32 else: 0'i32)
   let name = nameOf(p.recipe, "f" & $ord(op) & "." & $number(source) & $number(answer) & "." & $ord(last.kind) & "." & $last.at)
   var kernel = findKernel(name)
-  if kernel == 0'u64: kernel = compile(name, foldKernel(op, p.recipe, last, source, answer))
-  var rooms: seq[uint64] = @[]
+  if isNone(kernel): kernel = compile(name, foldKernel(op, p.recipe, last, source, answer))
+  var rooms: seq[Handle] = @[]
   for r in p.rooms: rooms.add handle(r.room)
   if runs == 1:
     rooms.add handle(into)
@@ -581,12 +587,12 @@ proc copy*(a: GpuArray): GpuArray {.canFail.} =
 
 # ---- Writing
 
-proc bitsOf(s: Scalar; d: DType): int32 {.canFail.} =
+proc storedAs(s: Scalar; d: DType): int32 {.canFail.} =
   ## One number as the 32 bits it has in a room.
   let v = fit(s, d)
   case d
-  of dtFloat32: result = cast[int32](float32(v.f))
-  of dtUint32: result = cast[int32](uint32(v.u))
+  of dtFloat32: result = bitsOf(single(v.f))
+  of dtUint32: result = bitsOf(uint32(v.u))
   else: result = int32(v.i)
 
 proc ownRoom(a: GpuArray) {.canFail.} =
@@ -659,13 +665,36 @@ proc fetched(n: Numbers): Buffer {.canFail.} =
       else: get(n.room, 0, z, 4 * count)
     of dtUint32:
       let z = rowToWrite(result.u32)
-      if same: (for k in 0 ..< count: z[k] = cast[uint32](n.bits))
+      if same: (for k in 0 ..< count: z[k] = unsignedOf(n.bits))
       else: get(n.room, 0, z, 4 * count)
     else:
       let z = rowToWrite(result.f32)
-      if same: (for k in 0 ..< count: z[k] = cast[float32](n.bits))
+      if same: (for k in 0 ..< count: z[k] = floatOf(n.bits))
       else: get(n.room, 0, z, 4 * count)
   if count <= keptHere: n.here = @[result]
+
+when defined(js):
+  proc gpuArrive*(a: GpuArray): Future[void] {.async.} =
+    ## Brings the numbers over while the page goes on: afterwards whoever reads them finds them here. Without it `values` gets them at
+    ## once, and the page stands still meanwhile. The pause is also when the browser finds the arrays that nobody uses any more.
+    let n = a.buf.numbers          # a write gives the array other `Numbers` (`ownRoom`), so these do not change on the way
+    if n.here.len > 0: return
+    if n.what == kFill or n.items == 0:
+      discard fetched(n)
+      return
+    compute(n)
+    let b = newBuffer(n.dt, n.items)
+    case n.dt
+    of dtBool:
+      var wide = newSeq[uint32](n.items)
+      let x = rowToWrite(wide)
+      await arrive(n.room, 0, x, 4 * n.items)
+      let z = rowToWrite(b.b)
+      for k in 0 ..< n.items: z[k] = x[k] != 0'u32
+    of dtInt32: await arrive(n.room, 0, rowToWrite(b.i32), 4 * n.items)
+    of dtUint32: await arrive(n.room, 0, rowToWrite(b.u32), 4 * n.items)
+    else: await arrive(n.room, 0, rowToWrite(b.f32), 4 * n.items)
+    n.here = @[b]
 
 proc onCpu(a: GpuArray): CpuArray {.canFail.} =
   ## The array on the CPU backend, to read. Of a small part of a large array only the part travels.
@@ -752,8 +781,8 @@ proc item*(a: GpuArray; index: openArray[int]): Scalar {.canFail.} =
   let bits = one.i32[0]
   result = Scalar(dtype: dtype(a), f: 0.0, im: 0.0, i: 0'i64, u: 0'u64)
   case dtype(a)
-  of dtFloat32: result.f = float(cast[float32](bits))
-  of dtUint32: result.u = uint64(cast[uint32](bits))
+  of dtFloat32: result.f = float(floatOf(bits))
+  of dtUint32: result.u = uint64(unsignedOf(bits))
   else: result.i = int64(bits)
 
 proc writeable*(a: GpuArray): bool = writeable(a.way)
@@ -771,7 +800,7 @@ proc setItem*(a: var GpuArray; index: openArray[int]; s: Scalar) {.canFail.} =
   ## Writes one number.
   refuseWrite(a)
   let at = placeOf(a, index)
-  let bits = @[bitsOf(s, dtype(a))]
+  let bits = @[storedAs(s, dtype(a))]
   ownRoom(a)
   put(a.buf.numbers.room, 4 * at, rowOf(bits), 4)
 
@@ -864,7 +893,7 @@ proc fill*(a: var GpuArray; dtype: DType; shape: seq[int]; s: Scalar) {.canFail.
   for n in shape:
     if n < 0: fail("a shape with a negative length: " & shapeText(shape))
   if dtype notin gpuDTypes: fail("the backend gpu has no " & name(dtype))
-  a = everywhere(dtype, shape, bitsOf(s, dtype))
+  a = everywhere(dtype, shape, storedAs(s, dtype))
 
 # ---- Reduced
 
@@ -990,7 +1019,7 @@ proc plainProduct(a, b: GpuArray; shape: seq[int]): GpuArray {.canFail.} =
   compute(b.buf.numbers)
   let name = "product " & $number(dtype(a))
   var kernel = findKernel(name)
-  if kernel == 0'u64: kernel = compile(name, productKernel(dtype(a)))
+  if isNone(kernel): kernel = compile(name, productKernel(dtype(a)))
   run(kernel, [handle(a.buf.numbers.room), handle(b.buf.numbers.room), handle(result.buf.numbers.room)], told, x, y)
 
 const pieceLen = 512       # how many products are added in one go, when an answer is small and what goes is long
@@ -1022,7 +1051,7 @@ proc blockProduct(a, b: GpuArray; shape: seq[int]): GpuArray {.canFail.} =
   compute(b.buf.numbers)
   let name = "block " & $number(dtype(a)) & " " & $r & " " & $c
   var kernel = findKernel(name)
-  if kernel == 0'u64: kernel = compile(name, blockKernel(dtype(a), r, c))
+  if isNone(kernel): kernel = compile(name, blockKernel(dtype(a), r, c))
   run(kernel, [handle(a.buf.numbers.room), handle(b.buf.numbers.room), handle(result.buf.numbers.room)], told, x, (groups + x - 1) div x)
 
 proc inPieces(a: GpuArray; axis, pieces: int): GpuArray {.canFail.} =
