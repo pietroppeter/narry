@@ -23,29 +23,29 @@ func svg(high: float; label, inside: string): string =
   "<svg class=\"arr\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 " & n(wide) & " " & n(high) & "\" width=\"" & n(wide) &
     "\" role=\"img\" aria-label=\"" & label & "\">" & inside & "</svg>"
 
-func oneStep*(shape, cracks: seq[float]; first, each: float): string =
-  ## The swell of a step, a point every `each` seconds from `first`, over bars with the cracks a second in each tenth of a second.
-  const (low, high) = (-0.4, 1.0)
+func oneStep*(shape, cracks: seq[float]; first, each, crackFrom: float): string =
+  ## The swell of a step, a point every `each` seconds from `first`, over bars with the cracks a second, from `crackFrom`.
+  const (low, high) = (-0.4, 0.8)
   func px(t: float): float = left + (t - low) / (high - low) * (right - left)
   var most = 0.0
   for c in cracks: most = max(most, c)
   var body = words(0, 10, "start", "how strong")
   for i, c in cracks:
     let h = c / most * tall * 0.8
-    body.add "<rect x=\"" & n(px(0.1 * float(i)) + 1) & "\" y=\"" & n(foot - h) & "\" width=\"" & n(px(0.1) - px(0.0) - 2) & "\" height=\"" & n(h) &
+    body.add "<rect x=\"" & n(px(crackFrom + each * float(i)) + 1) & "\" y=\"" & n(foot - h) & "\" width=\"" & n(px(each) - px(0.0) - 2) & "\" height=\"" & n(h) &
       "\" fill=\"var(--secondary)\" fill-opacity=\".45\"/>"
   var d = ""
   for i, v in shape: d.add (if i == 0: "M" else: "L") & n(px(first + each * float(i))) & " " & n(foot - v * tall)
   body.add "<path d=\"" & d & "\" fill=\"none\" stroke=\"var(--primary)\" stroke-width=\"2.4\"/>"
   body.add line(left, foot, right, foot, ".5")
-  for t in [-0.4, -0.2, 0.0, 0.2, 0.4, 0.6, 0.8, 1.0]:
+  for t in [-0.4, -0.2, 0.0, 0.2, 0.4, 0.6, 0.8]:
     body.add line(px(t), foot, px(t), foot + 4, ".5") & words(px(t), foot + 16, "middle", n(t).replace("-", "−"))
   body.add words(right, foot + 31, "end", "seconds from the loudest moment")
   body.add "<line x1=\"36\" x2=\"54\" y1=\"" & n(foot + 46) & "\" y2=\"" & n(foot + 46) & "\" stroke=\"var(--primary)\" stroke-width=\"2.4\"/>" &
     words(60, foot + 50, "start", "the crush")
   body.add "<rect x=\"36\" y=\"" & n(foot + 57) & "\" width=\"18\" height=\"11\" fill=\"var(--secondary)\" fill-opacity=\".45\"/>" &
     words(60, foot + 67, "start", "the cracks: how many come")
-  svg(foot + 73, "One step: the crush swells and dies, and cracks come during it and after it", body)
+  svg(foot + 73, "One step: the crush swells and dies, and most cracks come as it dies", body)
 
 func howFar*(rows: seq[(string, float, bool)]): string =
   ## A bar for each sound, as long as it is far from the real walk.
@@ -75,3 +75,20 @@ func colours*(names: openArray[string]; pitch: seq[float]; strength: openArray[s
     let y = foot + 44 + 16 * float(k)
     body.add "<path d=\"" & d & "M36 " & n(y) & "H54\" fill=\"none\" stroke=\"" & inks[k] & "\" stroke-width=\"2.2\"/>" & words(60, y + 4, "start", name)
   svg(foot + 84, "How strong each pitch is in the three layers", body)
+
+func fading*(names: openArray[string]; loud: openArray[seq[float]]): string =
+  ## How loud the cracks are along a step, a point for each tenth of a second from -0.3: a line for each name.
+  const (high, low) = (-24.0, -40.0)
+  func px(t: float): float = left + (t + 0.3) * (right - left)
+  func py(d: float): float = above + (high - d) / (high - low) * tall
+  const inks = ["currentColor\" stroke-opacity=\".6\" stroke-dasharray=\"4 3", "var(--secondary)", "var(--primary)"]
+  var body = words(0, 10, "start", "decibels")
+  for d in [-24.0, -28.0, -32.0, -36.0, -40.0]: body.add line(left, py(d), right, py(d)) & words(left - 5, py(d) + 4, "end", n(d).replace("-", "−"))
+  for t in [-0.2, 0.0, 0.2, 0.4, 0.6]: body.add line(px(t), foot, px(t), foot + 4, ".5") & words(px(t), foot + 16, "middle", n(t).replace("-", "−"))
+  body.add words(right, foot + 31, "end", "seconds from the loudest moment")
+  for k, name in names:
+    var d = ""
+    for i, v in loud[k]: d.add (if i == 0: "M" else: "L") & n(px(-0.25 + 0.1 * float(i))) & " " & n(py(v))
+    let y = foot + 44 + 16 * float(k)
+    body.add "<path d=\"" & d & "M36 " & n(y) & "H54\" fill=\"none\" stroke=\"" & inks[k] & "\" stroke-width=\"2.2\"/>" & words(60, y + 4, "start", name)
+  svg(foot + 84, "How loud the cracks are along a step: the real ones, the first made ones and the new ones", body)

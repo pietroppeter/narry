@@ -12,10 +12,11 @@ proc sure(condition: bool; what: string) {.raises: ArrayError.} =
 proc far(a, b: Array): float {.raises: ArrayError.} = toFloat(max(abs(a - b)))
 
 proc plain(): Recipe =
-  ## A walk that is easy to describe: a step a second, a smooth swell, four cracks a step.
-  result = Recipe(gap: 1.0, gapSpread: 0.05, loud: -35.0, loudSpread: 2.0, grain: 12000.0, air: -55.0, crack: -22.0, crackSpread: 2.0, fade: 0.006)
+  ## A walk that is easy to describe: a step a second, a smooth swell, between three and four cracks a step, fainter as it goes.
+  result = Recipe(gap: 1.0, gapSpread: 0.05, loud: -35.0, loudSpread: 2.0, grain: 12000.0, air: -55.0, crackSpread: 2.0, knock: 3.0, rise: 0.002, fall: 0.004, snaps: 2000.0)
   for i in 0 ..< stepPoints: result.shape.add exp(-pow((stepFrom + 0.05 * float(i)) / 0.12, 2.0))
-  for i in 0 ..< crackPoints: result.cracks.add (if i < 8: 5.0 else: 0.0)
+  for i in 0 ..< crackPoints: result.cracks.add (if i in 4 .. 15: 6.0 else: 0.0)
+  for i in 0 ..< crackPoints div 2: result.crackLoud.add -20.0 - 0.6 * float(i)
   for k in 0 .. 2:
     for i in 0 ..< bands: result.colours[k].add -float((k + 1) * i) / 3.0
 
@@ -41,9 +42,11 @@ proc checkWalk*(): string {.raises: ArrayError.} =
   sure abs(got.gap - 1.0) < 0.04, "the pace"
   sure abs(got.loud - r.loud) < 2.0, "the loudness of a step"
   sure abs(got.air - r.air) < 1.5, "the wind"
-  sure abs(got.crack - r.crack) < 3.0, "the loudness of a crack"
-  sure abs(got.fade - r.fade) < 0.002, "how a crack fades"
-  sure f.cracks.len > 100 and f.cracks.len < 200, "the number of cracks"
+  let heard = hear(sound, f)
+  sure abs(heard.loud[3] - r.crackLoud[3]) < 2.5 and heard.loud[2] > heard.loud[6], "the loudness of the cracks along a step"
+  sure heard.often[0] + heard.often[1] + heard.often[18] + heard.often[19] < 1.0, "no cracks where the recipe has none"
+  sure abs(heard.knock - r.knock) < 1.5, "how much the knock changes"
+  sure f.cracks.len > 90 and f.cracks.len < 180, "the number of cracks"
   let (a, b) = (asarray(got.colours[1]), asarray(r.colours[1]))
   sure far(a[6 .. ^3] - mean(a[6 .. ^3]), b[6 .. ^3] - mean(b[6 .. ^3])) < 3.0, "the colour of the crush"
   # no two walks are the same, but the same seed gives the same walk; without chance each step is the one before

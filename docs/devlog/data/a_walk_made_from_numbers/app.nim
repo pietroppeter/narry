@@ -20,6 +20,7 @@ proc part(root: Element; name: string): Element = root.querySelector(cstring("[d
 
 let real = samples(unpacked($document.querySelector("[data-real]").getAttribute("data-real")))
 let recipe = theRecipe()
+let firstRecipe = theFirstRecipe()
 let rng = randomState(now())
 var playing = ""                 # which button's sound is heard: pressing it again stops it
 
@@ -58,6 +59,21 @@ proc mountTwo(root: Element) =
       again()
       hear(root.part("made"), sound, "made")
     else: discard)
+
+proc mountCracks(root: Element) =
+  root.addEventListener("click", proc (ev: Event) =
+    let which = Element(ev.target).attr("data-play")
+    if which.len == 0: return
+    let name = "cracks " & which
+    if playing == name:
+      hear(nil, real, name)
+      return
+    let sound = case which
+      of "first": firstMade(firstRecipe, rng)
+      of "now": made(recipe, rng, 6.0)
+      else: real[0 ..< 6 * rate]
+    root.part("view").innerHTML = seen(sound, "The cracks you chose").cstring
+    hear(root.part("view"), sound, name))
 
 proc mountLayers(root: Element) =
   var b = Board(parts: everything, pace: paceOf(recipe), more: 100)
@@ -118,4 +134,5 @@ for root in document.querySelectorAll(".app[data-app]"):
   of "two": mountTwo(root)
   of "layers": mountLayers(root)
   of "guess": mountGuess(root)
+  of "cracks": mountCracks(root)
   else: discard

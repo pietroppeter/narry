@@ -3,7 +3,8 @@
 ##   nim r -d:release --path:src docs/devlog/data/a_walk_made_from_numbers/study.nim FOLDER
 import std/[os, json, math, algorithm]
 import narry
-import walk
+import walk, recipes
+from first_walk as first import nil
 
 proc floats(path: string): Array =
   ## A file of 32-bit floats as an array.
@@ -18,6 +19,13 @@ func short(x: float; places = 1000.0): float = round(places * x) / places
 func short(x: seq[float]; places = 100.0): seq[float] =
   for v in x: result.add short(v, places)
 func middle(x: seq[float]): float = sorted(x)[x.len div 2]
+
+proc cracksOf(heard: openArray[Heard]): JsonNode =
+  ## What was heard of the cracks, for the post: the real walk, the first made one, the new one.
+  result = newJArray()
+  for h in heard:
+    result.add %*{"often": short(h.often), "loud": short(h.loud, 10.0), "spread": short(h.spread, 10.0), "knock": short(h.knock, 10.0),
+                  "before": short(h.before, 10.0), "after": short(h.after, 10.0), "spiky": short(h.spiky, 10.0)}
 
 const piece = 10                # seconds
 let all = floats(paramStr(1) / "walk.f32")
@@ -59,11 +67,23 @@ proc judged(r: Recipe; parts: Layers): float =
     for x in judge: far.add apart(made, x)
   middle(far)
 
+let real0 = hear(sound, found)
 var rounds = @[judged(r, everything)]
-for k in 1 .. 5:
+echo "real ", real0
+for k in 1 .. 12:
+  # a long walk, heard as the real one was
+  let long = walk(r, 120.0, randomState(1000 + k))
+  let made = hear(long, find(long))
+  if k in [1, 4, 8, 12]: echo "made ", made
+  r = corrected(r, real0, made)
   r = corrected(r, taught, madeLooks(r, k))
   rounds.add judged(r, everything)
 echo "rounds ", rounds
+
+# the cracks of the real walk, of the first version of the made one, and of this one
+let (firstLong, newLong) = (first.walk(theFirstRecipe(), 240.0, randomState(77)), walk(r, 240.0, randomState(78)))
+let heard = [real0, hear(firstLong, find(firstLong)), hear(newLong, find(newLong))]
+for h in heard: echo h
 
 # how far: every piece against the others, then walks with more and more layers
 var each: seq[float]
@@ -89,7 +109,8 @@ writeFile(currentSourcePath.parentDir / "recipe.json", pretty(%*{
   "about": "What study.nim measured on the whole recording: the recipe of the walk, and how far sounds are from each other, in decibels",
   "steps": found.steps.len, "crackCount": found.cracks.len, "graininess": short(grainy), "tried": tried,
   "realFar": short(middle(among)), "realFarthest": short(max(among)), "ways": ways, "rounds": short(rounds, 1000.0), "clipFrom": 2 + typicalPiece * piece,
+  "heard": cracksOf(heard),
   "recipe": {"gap": short(r.gap), "gapSpread": short(r.gapSpread), "loud": short(r.loud, 10.0), "loudSpread": short(r.loudSpread, 10.0),
-    "shape": short(r.shape), "grain": r.grain, "air": short(r.air, 10.0), "cracks": short(r.cracks), "crack": short(r.crack, 10.0),
-    "crackSpread": short(r.crackSpread, 10.0), "fade": short(r.fade, 10000.0),
+    "shape": short(r.shape), "grain": r.grain, "air": short(r.air, 10.0), "cracks": short(r.cracks), "crackLoud": short(r.crackLoud, 10.0),
+    "crackSpread": short(r.crackSpread, 10.0), "knock": short(r.knock, 10.0), "rise": short(r.rise, 10000.0), "fall": short(r.fall, 10000.0), "snaps": short(r.snaps, 1.0),
     "colours": [short(r.colours[0], 10.0), short(r.colours[1], 10.0), short(r.colours[2], 10.0)]}}) & "\n")

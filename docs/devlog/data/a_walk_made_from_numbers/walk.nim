@@ -11,7 +11,10 @@ const
   bands* = 24                   ## three in an octave, from 50 hertz to 10,000
   stepFrom* = -0.35             ## where the curve of a step starts, in seconds before its loudest moment
   stepPoints* = 17              ## its points, one every twentieth of a second
-  crackPoints* = 10             ## cracks are counted in tenths of a second after the loudest moment
+  crackFrom* = -0.3             ## cracks are heard from this long before the loudest moment of their step, for a second
+  crackPoints* = 20             ## they are counted in twentieths of a second
+  crackLong* = 1024             ## samples of a crack
+  crackTop = 400                ## where its top is
 
 type Recipe* = object
   ## All that is kept of a recording. Loudness is in decibels of the pitches from 2000 to 11,000 hertz.
@@ -20,14 +23,17 @@ type Recipe* = object
   shape*: seq[float]            ## how loud a step is around that moment, 0 to 1
   grain*: float                 ## clicks a second in the crush
   air*: float                   ## the loudness between the steps
-  cracks*: seq[float]           ## cracks a second, for each tenth of a second after the loudest moment
-  crack*, crackSpread*: float   ## how loud a crack is
-  fade*: float                  ## seconds in which a crack falls to a third
+  cracks*: seq[float]           ## cracks a second, for each twentieth of a second of a step
+  crackLoud*: seq[float]        ## how loud a crack is, for each tenth of a second of a step
+  crackSpread*: float           ## how much that changes from crack to crack
+  knock*: float                 ## how much the low part of a crack changes beside its hiss
+  rise*, fall*: float           ## seconds in which a crack grows from a third, and falls to a third
+  snaps*: float                 ## clicks a second inside a crack
   colours*: array[3, seq[float]] ## how loud each pitch is in the air, in the crush, in a crack
 
 func numbers*(r: Recipe): int =
   ## How many numbers a recipe holds.
-  8 + 1 + r.shape.len + r.cracks.len + r.colours[0].len + r.colours[1].len + r.colours[2].len
+  11 + r.shape.len + r.cracks.len + r.crackLoud.len + r.colours[0].len + r.colours[1].len + r.colours[2].len
 
 # ---- small tools
 
@@ -131,7 +137,7 @@ proc find*(sound: Array): Found {.raises: ArrayError.} =
   result = Found(power: power, calm: calm)
   for i in highest(toFloats(smooth), 275, 0.08): result.steps.add i - 150      # the bell is late by half its length
   let over = toFloats(power / (calm + 1e-12))
-  for i in highest(toFloats(power), 3, 0.0):
+  for i in highest(toFloats(power), 6, 0.0):                                  # one crack can have several clicks
     if over[i] > 8.0: result.cracks.add i
 
 proc graininess*(f: Found): float {.raises: ArrayError.} =
@@ -140,6 +146,43 @@ proc graininess*(f: Found): float {.raises: ArrayError.} =
   toFloat(std(db(f.power[at] / f.calm[at])))
 
 proc spread(x: Array): float {.raises: ArrayError.} = toFloat(std(x))
+
+type Heard* = object
+  ## What the cracks of a sound are like, the same for a real walk and a made one.
+  often*, loud*: seq[float]     ## how many a second, and how loud, along a step
+  spread*: float                ## how much the loudness changes, beside that line
+  knock*: float                 ## how much the low part changes, beside the hiss
+  before*, after*: float        ## decibels under the top, 4 thousandths of a second before it and 6 after
+  spiky*: float                 ## how much a few samples stand out of the others: 3 for steady noise
+
+proc middle(x: Array): float {.raises: ArrayError.} = toFloat(sort(x)[x.shape[0] div 2])
+
+proc hear*(sound: Array; f: Found): Heard {.raises: ArrayError.} =
+  ## Listens to the cracks.
+  result = Heard(often: newSeq[float](crackPoints), loud: newSeq[float](crackPoints div 2))
+  const second = rate div tick
+  var (at, slots, k) = (newSeq[int](), newSeq[int](), 0)
+  for c in f.cracks:
+    while k + 1 < f.steps.len and f.steps[k + 1] + int(crackFrom * float(second)) <= c: inc k
+    let slot = int(floor((float(c - f.steps[k]) / float(second) - crackFrom) * 20.0))
+    if slot >= 0 and slot < crackPoints and c > 20 and c < f.power.shape[0] - 20:
+      result.often[slot] += 20.0 / float(f.steps.len)
+      at.add c
+      slots.add slot div 2
+  let (cracks, slot) = (asarray(at), asarray(slots))
+  let level = db(f.power[cracks])
+  for i in 0 ..< result.loud.len:
+    let mine = astype(slot == i, dtFloat64)
+    result.loud[i] = toFloat(sum(level * mine) / maximum(sum(mine), 1.0))
+  result.spread = toFloat(std(level - asarray(result.loud)[slot]))
+  let around = f.power[cracks[_, newaxis] + arange(-2, 4)]
+  result.before = middle(db(around[_, 0] / around[_, 2]))
+  result.after = middle(db(around[_, 5] / around[_, 2]))
+  let piece = cracks[_, newaxis] * tick + arange(-144, 240)
+  let (low, high) = (only(sound, 100.0, 800.0)[piece], hiss(sound)[piece])
+  let square = mean(high ^ 2, axis = 1)
+  result.knock = toFloat(std(db(mean(low ^ 2, axis = 1)) - db(square)))
+  result.spiky = middle(mean(high ^ 4, axis = 1) / square ^ 2)
 
 proc measure*(sound: Array; f: Found): Recipe {.raises: ArrayError.} =
   ## The recipe of a walk. Its `grain` is left at 0: it is found by trying (`study.nim`).
@@ -160,20 +203,13 @@ proc measure*(sound: Array; f: Found): Recipe {.raises: ArrayError.} =
   let mean5 = replaced(f.calm, ones(11) / 11.0)                               # late by 5 moments
   let beside = mean((mean5[inside[_, newaxis] + points + 5] - quiet) / f.calm[inside][_, newaxis], axis = 0)
   result.shape = toFloats(clip(beside / max(beside), 0.0, 1.0))
-  # the cracks: when, how loud, how fast they fade
-  result.cracks = newSeq[float](crackPoints)
-  var k = 0
-  for c in f.cracks:
-    while k + 1 < f.steps.len and f.steps[k + 1] <= c: inc k
-    let slot = int(float(c - f.steps[k]) / second * 10.0)
-    if c >= f.steps[0] and slot < crackPoints: result.cracks[slot] += 10.0 / float(f.steps.len)
+  # the cracks: a first idea, that `study.nim` corrects by listening
+  let heard = hear(sound, f)
+  (result.cracks, result.crackLoud, result.crackSpread, result.knock) = (heard.often, heard.loud, heard.spread, heard.knock)
+  (result.rise, result.fall, result.snaps) = (0.003, 0.005, 1000.0)
   let at = asarray(f.cracks)
   let levels = db(f.power[at])
-  result.crack = toFloat(mean(levels))
-  result.crackSpread = spread(levels)
-  let strong = at[logicalAnd(levels > result.crack, at < f.power.shape[0] - 10)]
-  let after = mean(db(f.power[strong[_, newaxis] + arange(4)]), axis = 0)
-  result.fade = 3.0 / second * 20.0 / ln(10.0) / (after[0] - after[3]).toFloat
+  let strong = at[logicalAnd(levels > mean(levels), logicalAnd(at > 10, at < f.power.shape[0] - 10))]
   # the colours: of the quietest pieces, of the loudest without a crack, of those with a strong crack
   let pieces = arange(sound.shape[0] div 1024 - 1) * 1024
   let ticks = pieces[_, newaxis] // tick + arange(22)
@@ -199,6 +235,20 @@ const everything* = Layers(air: true, crush: true, cracks: true, chance: true)
 
 proc loudness(decibels: Array): Array {.raises: ArrayError.} = 10.0 ^ (decibels / 20.0)
 proc loudness(decibels: float): float = pow(10.0, decibels / 20.0)
+
+proc crackSound*(r: Recipe; loud: float; rng: RandomState): Array {.raises: ArrayError.} =
+  ## One crack, as loud as `loud` decibels at its top: a few clicks close together, under a swell, with the colour of the cracks and a low
+  ## part that is stronger or weaker each time.
+  let t = (arange(crackLong) - crackTop) / float(rate)
+  let swell = exp(where(t < 0.0, t / r.rise, -t / r.fall))
+  let clicks = where(rng.randomSample(crackLong) < r.snaps / float(rate), rng.randn(crackLong), 0.0)
+  clicks[crackTop] = (if rng.randomSample() < 0.5: 2.0 else: -2.0)
+  let f = hertz(crackLong)
+  let lowness = clip(log2(2500.0 / maximum(f, 1.0)) / 1.6, 0.0, 1.0)            # 1 under 800 hertz, 0 over 2500
+  let level = onLine(asarray(r.colours[2]), 3.0 * log2(maximum(f, 1.0) / 50.0)) + lowness * r.knock * rng.randn(1)
+  let sound = irfft(rfft(clicks * swell) * 10.0 ^ (level / 20.0) * astype(f > 60.0, dtFloat64), crackLong)
+  let whole = sound * minimum(4.0 * sin(PI * arange(crackLong) / float(crackLong)), 1.0)   # silent at its two ends
+  whole * (loudness(loud) / sqrt(max(moments(hiss(whole)))))
 
 proc walk*(r: Recipe; seconds: float; rng: RandomState; parts = everything; gap = 0.0; more = 1.0): Array {.raises: ArrayError.} =
   ## A new walk. `gap`: seconds between the steps, when not the recipe's. `more`: how many times as many cracks.
@@ -227,11 +277,15 @@ proc walk*(r: Recipe; seconds: float; rng: RandomState; parts = everything; gap 
     let shape = sqrt(onLine(asarray(r.shape), t[0 ..< min(n, int(0.8 * float(rate)))] / 0.05))
     result += coloured(clicks, r.colours[1]) * roll(maximum(replaced(steps, shape), 0.0), int(stepFrom * float(rate)))
   if parts.cracks:
-    let often = onLine(asarray(r.cracks & @[0.0, 0.0]), t[0 ..< min(n, int(1.05 * float(rate)))] / 0.1 - 0.5) * more
-    let here = replaced(astype(steps > 0.0, dtFloat64), often) / float(rate)
-    let spikes = where(rng.randomSample(n) < here, loudness(r.crack + rng.randn(n) * r.crackSpread), 0.0)
-    let fading = exp(-t[0 ..< min(n, 1200)] / r.fade)
-    result += coloured(rng.randn(n), r.colours[2]) * maximum(replaced(spikes, fading), 0.0)
+    # the chance of a crack at each sample of a step, and how loud it would be
+    let along = arange(rate) / float(rate)
+    let often = onLine(asarray(@[0.0] & r.cracks & @[0.0]), along * float(crackPoints) + 0.5) * more / float(rate)
+    let loud = onLine(asarray(r.crackLoud), along * float(crackPoints div 2) - 0.5)
+    for step in toInts(at):
+      for i in toInts(nonzero(rng.randomSample(rate) < often)[0]):
+        let start = step + int(crackFrom * float(rate)) + i - crackTop + 10 * n
+        let one = crackSound(r, (loud[i] + rng.randn() * r.crackSpread).toFloat, rng)
+        result[(start + arange(crackLong)) % n] += one
   result = clip(result, -1.0, 1.0)
 
 # ---- how far
@@ -264,4 +318,18 @@ proc corrected*(r: Recipe; real, made: Array): Recipe {.raises: ArrayError.} =
     result.colours[i] = toFloats(colour - max(colour))
     if i == 0: result.air += hissing
     elif i == 1: result.loud += hissing
-    else: result.crack += hissing
+
+proc nudged(x, real, made: seq[float]): seq[float] =
+  ## Each number of x times a part of the way from made to real.
+  result = @[]
+  for i in 0 ..< x.len: result.add x[i] * clamp(pow((real[i] + 0.1) / (made[i] + 0.1), 0.6), 0.5, 2.0)
+
+proc corrected*(r: Recipe; real, made: Heard): Recipe {.raises: ArrayError.} =
+  ## The same for the cracks: when they come, how loud, how fast they grow and fade, how many clicks they have.
+  result = r
+  result.cracks = nudged(r.cracks, real.often, made.often)
+  for i in 0 ..< r.crackLoud.len: result.crackLoud[i] += 0.6 * (real.loud[i] - made.loud[i])
+  let some = nudged(@[r.crackSpread, r.knock, r.rise, r.fall], @[real.spread, real.knock, -made.before, -made.after], @[made.spread, made.knock, -real.before, -real.after])
+  (result.crackSpread, result.knock, result.rise, result.fall) = (some[0], some[1], some[2], some[3])
+  # fewer clicks stand out more
+  result.snaps = r.snaps * clamp((made.spiky - 1.0) / (real.spiky - 1.0), 0.6, 1.6)
