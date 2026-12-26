@@ -406,6 +406,7 @@ details.fold[open] > summary { border-bottom: 1px dashed var(--line); margin-bot
 .mosaic i.blocked { border-style: dashed; }
 .phase-kinds { display: flex; flex-wrap: wrap; gap: .3rem .95rem; margin: 1.2rem 0 -.6rem; padding: 0; list-style: none; }
 .phase-kinds li { display: flex; align-items: center; gap: .4rem; margin: 0; font: 600 .82rem/1.4 var(--display); color: var(--neutral-8); }
+.phases .steps + .steps { margin-top: .4rem; }   /* the side quests, on a row of their own */
 .phases .count { flex: none; color: var(--muted); font: 600 .78rem/1 var(--display); font-variant-numeric: tabular-nums; }
 
 /* a status, in words and a colour */

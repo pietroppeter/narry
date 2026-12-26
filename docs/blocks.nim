@@ -905,6 +905,7 @@ type PhaseTile* = object
   title*, gives*, href*: string
   status*: Status
   steps*: seq[tuple[kind: string, status: Status]]  ## one for each step, in the order of the roadmap; the kind is its post's
+  side*: int           ## how many side quests ran beside the phase: counted apart, since none was planned
   now*: seq[string]    ## the titles of the steps under way
 
 newNbBlock(NbPhases):
@@ -921,11 +922,17 @@ newNbBlock(NbPhases):
         else: waiting = true
         if s.kind notin met: met.add s.kind
         tiles.add &"""<i class="{s.kind} {($s.status).replace(' ', '-')}"></i>"""
+      var quests = ""
+      if p.side > 0:
+        if "side" notin met: met.add "side"
+        let quest = """<i class="side done"></i>"""
+        quests = &"""<div class="steps"><span class="mosaic" aria-hidden="true">{quest.repeat(p.side)}</span>""" &
+          &"""<span class="count">{p.side} side quest{(if p.side == 1: "" else: "s")}</span></div>"""
       let now = if p.now.len > 0: &"""<p class="now">Now: {esc(p.now.join("; "))}</p>""" else: ""
       items.add &"""<li class="{p.status}"><p class="name"><a href="{esc(p.href)}">{esc(p.title)}</a></p>""" &
         &"""<p class="gives">{esc(p.gives)}</p>{now}""" &
         &"""<div class="steps"><span class="mosaic" aria-hidden="true">{tiles}</span>""" &
-        &"""<span class="count">{done} of {p.steps.len} steps</span></div></li>"""
+        &"""<span class="count">{done} of {p.steps.len} steps</span></div>{quests}</li>"""
     var legend = ""
     for kind in postKinds:
       if kind in met: legend.add &"""<li><i class="{kind} done"></i>{(if kind == "side": "side quest" else: kind)}</li>"""

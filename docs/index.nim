@@ -37,7 +37,7 @@ and drawings. Names and syntax can still change.
 The [user guide](guide/) is where to start.
 
 The work goes in phases, and each gives the library something. A small tile is a step, in the
-colour its post has in the [devlog](devlog/): full when done, half full while it is built, an outline before.
+colour its post has in the [devlog](devlog/): full when done, half full while it is built, an outline before. The side quests that ran beside a phase have a row of their own.
 """
 
 nbPhases phases.atAGlance("roadmap/")
