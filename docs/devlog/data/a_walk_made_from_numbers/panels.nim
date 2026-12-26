@@ -3,6 +3,7 @@
 import std/[strutils, base64, math]
 import narry
 import walk
+from first_walk as first import nil
 from ../a_sound_as_a_picture/picture import picture, plotLeft, plotRight
 
 type Board* = object
@@ -33,6 +34,10 @@ proc made*(r: Recipe; rng: RandomState; long = seconds): Array {.raises: ArrayEr
   ## A new walk, through the same 8 bits a sample as the real one, so that the ear cannot tell them by that.
   fromMuLaw(toMuLaw(walk(r, long, rng)))
 
+proc firstMade*(r: first.Recipe; rng: RandomState): Array {.raises: ArrayError.} =
+  ## Six seconds as the first version made them.
+  fromMuLaw(toMuLaw(first.walk(r, 6.0, rng)))
+
 proc strengths(sound: Array): Array {.raises: ArrayError.} =
   ## Pieces of 512 samples, one every 1200, with the pitches four by four: 64 of them.
   let starts = arange(0, sound.shape[0] - 511, 1200)
@@ -54,6 +59,10 @@ proc twoPanel*(real, new: Array): string {.raises: ArrayError.} =
   "<div class=\"app-buttons\"><button type=\"button\" data-play=\"real\">▶ the real walk</button></div><div data-part=\"real\">" & seen(real, "The real walk") &
     "</div><div class=\"app-buttons\"><button type=\"button\" data-play=\"made\">▶ the made walk</button><button type=\"button\" data-play=\"new\">make another</button></div>" &
     "<div data-part=\"made\">" & seen(new, "A made walk") & "</div>"
+
+proc cracksPanel*(sound: Array): string {.raises: ArrayError.} =
+  "<div class=\"app-buttons\"><button type=\"button\" data-play=\"first\">▶ the first cracks</button><button type=\"button\" data-play=\"now\">▶ the new cracks</button>" &
+    "<button type=\"button\" data-play=\"real\">▶ the real ones</button></div><div data-part=\"view\">" & seen(sound, "The first cracks") & "</div>"
 
 func isOn*(b: Board; k: int): bool = [b.parts.air, b.parts.crush, b.parts.cracks, b.parts.chance][k]
 proc turn*(b: var Board; k: int) =
