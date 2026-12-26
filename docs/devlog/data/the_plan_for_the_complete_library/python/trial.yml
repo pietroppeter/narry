@@ -1,3 +1,4 @@
+# The workflow that ran everywhere.sh on GitHub's machines for the post; it was in .github/workflows for an hour, one or two systems at a time.
 name: The Python try-out on each system
 on:
   push:
@@ -8,6 +9,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - {os: ubuntu-24.04-arm, nim: linux_arm64.tar.xz}
+          - {os: macos-15, nim: macosx_arm64.tar.xz}
+          - {os: macos-15-intel, nim: macosx_x64.tar.xz}
           - {os: windows-2025, nim: windows_x64.zip}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
