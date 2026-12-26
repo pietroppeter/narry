@@ -32,18 +32,18 @@ func after(done: int): tuple[one, two: Cells; countOne, countTwo: int] =
     result.one[i] = lives(result.one, i)
     result.two[i] = lives(start, i)
 
-func grid(b: Cells; left, top: float; name: string; looked, written: int; done = work): string =
+func grid(b: Cells; left, top: int; name: string; looked, written: int; done = work): string =
   ## A board. The three by three around `looked` is framed, the cell `written` has a thick edge, and what is not yet written is empty.
-  result = &"<text class=\"mark\" x=\"{left:.0f}\" y=\"{top - 8:.0f}\">{name}</text>"
+  result = &"<text class=\"mark\" x=\"{left}\" y=\"{top - 8}\">{name}</text>"
   for i in 0 ..< work:
-    let (x, y) = (left + float(i mod side) * 30.0, top + float(i div side) * 30.0)
+    let (x, y) = (left + (i mod side) * 30, top + (i div side) * 30)
     let colour = (if i >= done: "none" elif b[i]: "var(--primary)" else: "var(--photo-light)")
-    result.add &"<rect x=\"{x:.0f}\" y=\"{y:.0f}\" width=\"28\" height=\"28\" fill=\"{colour}\" stroke=\"var(--{(if i == written: \"ink\" else: \"line\")})\" stroke-width=\"{(if i == written: 3 else: 1)}\"" &
+    result.add &"<rect x=\"{x}\" y=\"{y}\" width=\"28\" height=\"28\" fill=\"{colour}\" stroke=\"var(--{(if i == written: \"ink\" else: \"line\")})\" stroke-width=\"{(if i == written: 3 else: 1)}\"" &
       (if i >= done: " stroke-dasharray=\"3 3\"" else: "") & "/>"
   if looked >= 0:
     let (r, c) = (looked div side, looked mod side)
     let (r0, c0, r1, c1) = (max(r - 1, 0), max(c - 1, 0), min(r + 1, side - 1), min(c + 1, side - 1))
-    result.add &"<rect x=\"{left + float(c0) * 30.0 - 1.5:.1f}\" y=\"{top + float(r0) * 30.0 - 1.5:.1f}\" width=\"{float(c1 - c0 + 1) * 30.0 + 1.0:.1f}\" height=\"{float(r1 - r0 + 1) * 30.0 + 1.0:.1f}\" fill=\"none\" stroke=\"var(--secondary)\" stroke-width=\"3\"/>"
+    result.add &"<rect x=\"{float(left + c0 * 30) - 1.5:.1f}\" y=\"{float(top + r0 * 30) - 1.5:.1f}\" width=\"{(c1 - c0 + 1) * 30 + 1}\" height=\"{(r1 - r0 + 1) * 30 + 1}\" fill=\"none\" stroke=\"var(--secondary)\" stroke-width=\"3\"/>"
 
 func boards*(done: int): string =
   ## The drawing when `done` cells of 25 have been worked out.
