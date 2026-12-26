@@ -151,11 +151,16 @@ func status*(p: Phase): Status =
 proc atAGlance*(phases: seq[Phase], roadmap = ""): seq[PhaseTile] =
   ## The phases for `nbPhases`, each linked to its section of the roadmap page (`roadmap` is the way there).
   ## A tile has the kind of the step's post, as in the devlog: a step planned as `build` may end in a post on `performance`.
+  ## Not when the post is a side quest: a step of a phase was planned, and the side quests are counted beside them.
   var written: Table[string, string]
-  for post in devlogPosts(): written[post.slug] = post.kind
+  for post in devlogPosts():
+    if post.kind != "side": written[post.slug] = post.kind
+  var quests: CountTable[string]
+  for quest in loadAlong().steps:
+    if quest.status == stDone: quests.inc quest.beside
   for p in phases:
     doAssert p.gives.len > 0, "roadmap.json: phase " & p.id & " needs `gives`: what it gives a reader, in a line"
-    var tile = PhaseTile(title: p.title, gives: p.gives, status: p.status,
+    var tile = PhaseTile(title: p.title, gives: p.gives, status: p.status, side: quests.getOrDefault(p.id),
                          href: roadmap & "#" & slugify("Phase " & p.id & ": " & p.title))
     for s in p.steps:
       tile.steps.add (written.getOrDefault(s.post, s.kind), s.status)
