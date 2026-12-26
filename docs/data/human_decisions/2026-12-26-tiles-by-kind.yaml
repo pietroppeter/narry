@@ -1,0 +1,10 @@
+# The tiles of the phases, coloured by the kind of their post.
+- at: 2026-12-26 20:27
+  phase: 5
+  about: look
+  context: "In the sheets of the phases a tile was green when its step was done, and grey before."
+  decision: "Colour the tiles by the kind of post, as in the devlog. How full a tile is now says how far the step is, and the legend calls what is not started todo. He looked at a preview before it was merged."
+  kind: steer
+  weight: own
+  toward: simple
+  source: 4P55oEvTT385MBrincBeVL
