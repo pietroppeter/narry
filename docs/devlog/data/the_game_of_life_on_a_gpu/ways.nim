@@ -1,5 +1,5 @@
-## One generation of the Game of Life on a world without edges, written five ways with narry: with rolls, with slices of a board
-## that has a border, with sums of three, and with 32 cells in each number. The fifth is not an array: two loops by hand.
+## One generation of the Game of Life on a world without edges, written four ways with narry: with rolls, with slices of a board
+## that has a border, with sums of three, and with 32 cells in each number.
 ## Every way gives the same board. Compiles on Nim 2, with `nim js` and on Nimony.
 import narry
 
@@ -38,9 +38,8 @@ proc bySums*(board: Array): Array {.raises: ArrayError.} =
 
 # ---- 32 cells in one number
 
-proc alive*[T](cell, a0, a1, b0, b1, c0, c1: T): T =
+proc alive*(cell, a0, a1, b0, b1, c0, c1: Array): Array {.raises: ArrayError.} =
   ## The rule for 32 cells at once, on bits. The counts of three rows come in as two bits each: `a0` is worth 1 and `a1` worth 2.
-  mixin `xor`, `and`, `or`, `not`
   let ones = a0 xor b0 xor c0                                  # the count is odd
   let carry = (a0 and b0) or (c0 and (a0 xor b0))              # one more 2
   let ab = a1 xor b1
