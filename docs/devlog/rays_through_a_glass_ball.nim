@@ -64,7 +64,7 @@ Hold a ball of glass in front of your eyes and the room behind it hangs upside d
 """
 
 nbInteractive("look", lookPanel(photo("ball.jpg", "A ball of glass over a chequered floor. In it the floor is above and the sky below", 640, 480)), """
-**Drag the picture** to walk around the ball. **Move the slider** to change what it is made of: in *air* the ball bends nothing and is gone, and only its shadow stays. While you move, the picture is made of 4,800 rays; when you stop, a finer one is drawn over
+**Drag the picture** to walk around the ball. **The slider** says how much the ball bends light, and the buttons put it where water, glass and diamond are. A ball of *air* bends nothing and is gone: only its shadow stays. While you move, the picture is made of 4,800 rays; when you stop, a finer one is drawn over
 it, strip by strip.
 """)
 
@@ -116,7 +116,7 @@ A ball bends light twice, on the way in and on the way out, both times towards i
 """
 
 nbInteractive("bend", bendPanel(150), """
-**Move the slider.** The tree is far away on the left, so the light from its top (purple) arrives as rays side by side, and so does the light from its foot (blue). After the ball each bundle comes together in a point. The two points have changed places: that is the picture upside down.
+**The slider** is the same as above: the more the ball bends light, the closer to it the rays meet. The tree is far away on the left, so the light from its top (purple) arrives as rays side by side, and so does the light from its foot (blue). After the ball each bundle comes together in a point. The two points have changed places: that is the picture upside down.
 The eye is on the right, beyond the points.
 """)
 
@@ -270,7 +270,7 @@ quick. But each request writes a whole new table to memory and the next one read
 request at a time never uses, so this is a time of our bridge more than of Arraymancer. Trace of Radiance, by the same author, does not use Arraymancer either: it loops over rays, and shares the loop among cores with Weave, another of Mamy's libraries.
 
 The GPU has the same trouble as the processor, and more of it: every request reads and writes its whole table. It overtakes Arraymancer, and comes near narry's own backend only on the largest picture. A GPU is good at this when the whole ray is one program, run for each pixel. That is a *shader*, and has
-[a side quest of its own](../../side-quests/).
+[a post of its own](../what-is-a-shader/).
 
 ### In a browser
 
