@@ -73,10 +73,11 @@ const
   mostTold = 12            # how many numbers that are the same for every item
   mostWaiting = 16         # how many formulas wait for somebody to need them
 
-export gpuCounts, GpuCounts, gpuName, gpuPatience
 when defined(js):
   import std/asyncjs
-  export gpuReady
+  export page.gpuCounts, page.GpuCounts, page.gpuName, page.gpuPatience, page.gpuReady
+else:
+  export device.gpuCounts, device.GpuCounts, device.gpuName, device.gpuPatience
 
 # ---- Ways to read numbers that are elsewhere
 

@@ -1150,8 +1150,9 @@ proc answer*(c: RefCase; backend: Backend; got: var RefArray; notYet, lacking: v
   else:
     result = compute(c, backend, got, notYet, lacking)
 
-const anotherLibrary = defined(macosx)
-  ## Whether `exp`, `log1p` and `pow` are not those of the C library that NumPy's answers were made with: Apple's have another last digit.
+const anotherLibrary = defined(macosx) or defined(js)
+  ## Whether `exp`, `log1p` and `pow` are not those of the C library that NumPy's answers were made with: Apple's have another last
+  ## digit, and so has a browser, whose engine brings its own (Chrome's changed between two versions).
 
 proc nearWithAnotherLibrary(c: RefCase; got: RefArray): bool =
   ## Whether an answer is NumPy's but for the last digit of a function of the C library, where that digit was made larger afterwards:
