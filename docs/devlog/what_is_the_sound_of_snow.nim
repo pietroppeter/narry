@@ -323,7 +323,7 @@ nbText: &"""
 | target | |
 |---|---|
 {targets}
-The figures were pressed in a Chromium of the size of a phone, and their sounds were checked as numbers. Nobody has listened to them yet.
+The figures were pressed in a Chromium of the size of a phone, and their sounds were checked as numbers. Pietro listened to the steps on a phone, and finds the made ones similar to snow. That is one pair of ears, not a test.
 
 ## What this taught narry
 
