@@ -1,5 +1,0 @@
-(.nif27)
-(.indexat 514              )
-(stmts
- (import "/root/.local/nimony/lib/std/system.nim" "/root/.local/nimony/src/nimony/lib/plugins.nim" "/root/.local/nimony/src/lib/nifroles.nim" "/root/.local/nimony/src/models/nimony_tags.nim" "/root/.local/nimony/src/lib/nifcore.nim" "/root/.local/nimony/src/lib/lineinfos.nim" "/root/.local/nimony/lib/std/hashes.nim" "/root/.local/nimony/src/lib/bitabs.nim" "/root/.local/nimony/src/nimony/nif_annotations.nim")
- (optionkey "14030C1D9470B74693EF0AA4B65A242B12B08AE2"))(.index)

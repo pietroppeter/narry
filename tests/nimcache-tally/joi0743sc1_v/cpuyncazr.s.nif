@@ -1,8 +1,0 @@
-(.nif27)
-(.indexat 286              )
-(stmts@,1,../src/narry/compat/cpubackend.nim
- (import
-  (kv sysvq0asl "../../../../../root/.local/nimony/lib/std/system.nim")
-  (kv cpuy20tdr1 "../src/narry/backends/cpu.nim")
-  (kv bufycwoyy1 "../src/narry/backends/cpu/buffers.nim"))
- (stmts@2,A))(.index@,1,../src/narry/compat/cpubackend.nim)

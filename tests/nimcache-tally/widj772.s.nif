@@ -1,5 +1,0 @@
-(.nif27)
-(.indexat 165              )
-(stmts@,1,../src/narry/backends/cpu/wide.nim
- (import
-  (kv sysvq0asl "../../../../../root/.local/nimony/lib/std/system.nim")))(.index@,1,../src/narry/backends/cpu/wide.nim)

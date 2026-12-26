@@ -1,5 +1,0 @@
-(stmts
- (resolved
-  (kv "strlit.0.I15105273153622791034" strlit.0.I15105273153622791034.fftquzh4x1))
- (live
-  (mod "fftquzh4x1" fftfreqCases.0.fftquzh4x1 strlit.0.I15105273153622791034.fftquzh4x1)))

@@ -1,6 +1,0 @@
-(.nif27)
-(index
-(export "/tmp/rm/fl/mile/src/narry/version.nim")(export "/tmp/rm/fl/mile/src/narry/dtypes.nim")(export "/tmp/rm/fl/mile/src/narry/limits.nim")(export "/tmp/rm/fl/mile/src/narry/complexnumbers.nim")(export "/tmp/rm/fl/mile/src/narry/values.nim")(export "/tmp/rm/fl/mile/src/narry/backend.nim")(export "/tmp/rm/fl/mile/src/narry/scalars.nim")(export "/tmp/rm/fl/mile/src/narry/shapes.nim")(export "/tmp/rm/fl/mile/src/narry/reshaping.nim")(export "/tmp/rm/fl/mile/src/narry/ops.nim")(export "/tmp/rm/fl/mile/src/narry/functions.nim")(export "/tmp/rm/fl/mile/src/narry/linalg.nim")(export "/tmp/rm/fl/mile/src/narry/decompositions.nim")(export "/tmp/rm/fl/mile/src/narry/fourier.nim")(export "/tmp/rm/fl/mile/src/narry/operators.nim")(export "/tmp/rm/fl/mile/src/narry/withnumbers.nim")(export "/tmp/rm/fl/mile/src/narry/brackets.nim")(export "/tmp/rm/fl/mile/src/narry/random.nim")(export "/tmp/rm/fl/mile/src/narry/compat/failing.nim")(export "/tmp/rm/fl/mile/src/narry/compat/single.nim")(export "/tmp/rm/fl/mile/src/narry/compat/printing.nim")(export "/tmp/rm/fl/mile/src/narry/compat/inplace.nim")
-(initforwards sysvq0asl syn1lfpjv vfsc9jn7 nifrvbbuv nim09iemr)
-(checksum "69BEB5FC00DA41EDD8779A7CBC17717E9029D8A0")
-)

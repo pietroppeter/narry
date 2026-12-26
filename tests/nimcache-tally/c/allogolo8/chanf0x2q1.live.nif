@@ -1,5 +1,0 @@
-(stmts
- (resolved
-  (kv "strlit.0.I14919833398354245202" strlit.0.I14919833398354245202.chanf0x2q1))
- (live
-  (mod "chanf0x2q1" strlit.0.I14919833398354245202.chanf0x2q1 viewChains.0.chanf0x2q1)))

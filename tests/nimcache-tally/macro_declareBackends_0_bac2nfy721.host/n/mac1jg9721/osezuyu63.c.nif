@@ -1,6 +1,0 @@
-(.nif27)
-(.indexat 134              )
-(stmts@,1,/root/.local/nimony/lib/std/oserrors.nim
- (type@F,5 :OSErrorCode.0.~D .~D
-  (i@B 32)))(.index@,1,/root/.local/nimony/lib/std/oserrors.nim
- (h OSErrorCode.0. 88))

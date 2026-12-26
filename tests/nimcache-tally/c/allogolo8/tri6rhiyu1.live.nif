@@ -1,5 +1,0 @@
-(stmts
- (resolved
-  (kv "strlit.0.I7081721984351666400" strlit.0.I7081721984351666400.tri6rhiyu1))
- (live
-  (mod "tri6rhiyu1" strlit.0.I7081721984351666400.tri6rhiyu1 triuCases.0.tri6rhiyu1)))

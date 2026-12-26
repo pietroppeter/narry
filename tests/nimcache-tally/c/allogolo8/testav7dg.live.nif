@@ -1,6 +1,0 @@
-(stmts
- (resolved
-  (kv "twice.0.I3unriw1" twice.0.I3unriw1.testav7dg)
-  (kv "twice.0.Iphm9501" twice.0.Iphm9501.testav7dg))
- (live
-  (mod "testav7dg" Pair.0.testav7dg `ini.0.testav7dg `iniGuard.0.testav7dg p.0.testav7dg twice.0.I3unriw1.testav7dg twice.0.Iphm9501.testav7dg)))

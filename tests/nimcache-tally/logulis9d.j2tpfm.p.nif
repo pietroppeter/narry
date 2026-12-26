@@ -1,7 +1,0 @@
-(.nif27)
-(.vendor "Nifler")
-(.dialect "nim-parsed")
-(stmts@,1,../reference/values/logical_not_values.nim
- (comment)
- (const@L,2 logicalNotCases~F x . .
-  (suf@4 "narry-reference 1\0Anumpy 2.5.5\0Afunction logical_not\0Acase bool/all\0Atol 0\0Ain x bool 2 \3A 0 1\0Aout bool 2 \3A 1 0\0A" "T")))

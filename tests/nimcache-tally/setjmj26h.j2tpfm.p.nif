@@ -1,7 +1,0 @@
-(.nif27)
-(.vendor "Nifler")
-(.dialect "nim-parsed")
-(stmts@,1,../reference/values/setitem_overlap_values.nim
- (comment)
- (const@P,2 setitemOverlapCases~J x . .
-  (suf@4 "narry-reference 1\0Anumpy 2.5.5\0Afunction setitem_overlap\0Acase int32/8/1..7=0..6\0Atol 0\0Ain x int32 8 \3A 0 1 2 3 4 5 6 7\0Aout int32 8 \3A 0 0 1 2 3 4 5 6\0Acase int32/8/0..6=1..7\0Atol 0\0Ain x int32 8 \3A 0 1 2 3 4 5 6 7\0Aout int32 8 \3A 1 2 3 4 5 6 7 7\0A" "T")))

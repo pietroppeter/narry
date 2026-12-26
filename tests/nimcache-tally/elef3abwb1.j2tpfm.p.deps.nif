@@ -1,9 +1,0 @@
-(.nif27)
-(.vendor "Nifler")
-(.dialect "nim-deps")
-(stmts
- (import
-  (infix / std math))
- (import narry)
- (import
-  (prefix \2E\2E/ floats)))

@@ -1,7 +1,0 @@
-(.nif27)
-(.vendor "Nifler")
-(.dialect "nim-parsed")
-(stmts@,1,nimcache-tally/macro_declareBackends_0_bac2nfy721.host/macro_setup.nim
- (import
-  (infix@A / std~3
-   (bracket@1 syncio@1 macros@9))))

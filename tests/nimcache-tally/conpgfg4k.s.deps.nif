@@ -1,6 +1,0 @@
-(.nif27)
-(.indexat 181              )
-(stmts
- (import "/root/.local/nimony/lib/std/system.nim")
- (passC "-ffp-contract=off")
- (optionkey "E50F91754003104D030551DD297300E7F57F2283"))(.index)

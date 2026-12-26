@@ -1,7 +1,0 @@
-(.nif27)
-(.vendor "Nifler")
-(.dialect "nim-deps")
-(stmts
- (importexcept narry solveTriangular choSolve)
- (import
-  (prefix \2E\2E/ floats)))

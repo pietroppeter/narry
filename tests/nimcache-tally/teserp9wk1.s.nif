@@ -1,5 +1,0 @@
-(.nif27)
-(.indexat 146              )
-(stmts@,1,test_copies.nim
- (import
-  (kv sysvq0asl "../../../../../root/.local/nimony/lib/std/system.nim")))(.index@,1,test_copies.nim)

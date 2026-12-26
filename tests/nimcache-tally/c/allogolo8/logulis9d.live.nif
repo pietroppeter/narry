@@ -1,5 +1,0 @@
-(stmts
- (resolved
-  (kv "strlit.0.I17625302864738908720" strlit.0.I17625302864738908720.logulis9d))
- (live
-  (mod "logulis9d" logicalNotCases.0.logulis9d strlit.0.I17625302864738908720.logulis9d)))

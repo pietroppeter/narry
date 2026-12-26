@@ -1,7 +1,0 @@
-(.nif27)
-(.indexat 967              )
-(stmts@,1,../reference/values/dtypes_values.nim
- (import
-  (kv sysvq0asl "../../../../../root/.local/nimony/lib/std/system.nim"))
- (const@H,2 :dtypesCases.0.~B x . string.0.sysvq0asl "narry-reference 1\0Anumpy 2.5.5\0Afunction dtypes\0Acase bool\0Atol 0\0Aarg kind str bool\0Aout bool 13 \3A 1 0 0 0 0 0 0 0 0 0 0 0 0\0Acase signed-integer\0Atol 0\0Aarg kind str signed-integer\0Aout bool 13 \3A 0 1 1 1 1 0 0 0 0 0 0 0 0\0Acase unsigned-integer\0Atol 0\0Aarg kind str unsigned-integer\0Aout bool 13 \3A 0 0 0 0 0 1 1 1 1 0 0 0 0\0Acase integral\0Atol 0\0Aarg kind str integral\0Aout bool 13 \3A 0 1 1 1 1 1 1 1 1 0 0 0 0\0Acase real-floating\0Atol 0\0Aarg kind str real-floating\0Aout bool 13 \3A 0 0 0 0 0 0 0 0 0 1 1 0 0\0Acase complex-floating\0Atol 0\0Aarg kind str complex-floating\0Aout bool 13 \3A 0 0 0 0 0 0 0 0 0 0 0 1 1\0Acase numeric\0Atol 0\0Aarg kind str numeric\0Aout bool 13 \3A 0 1 1 1 1 1 1 1 1 1 1 1 1\0A"@4))(.index@,1,../reference/values/dtypes_values.nim
- (x dtypesCases.0. 167))

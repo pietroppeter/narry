@@ -1,9 +1,0 @@
-(.nif27)
-(.vendor "Nifler")
-(.dialect "nim-deps")
-(stmts
- (import dtypes scalars complexnumbers ops backend functions defaults)
- (import
-  (infix / compat failing))
- (include
-  (infix / compat canfail)))

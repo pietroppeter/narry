@@ -1,5 +1,0 @@
-(.nif27)
-(.indexat 696              )
-(stmts
- (import "/root/.local/nimony/lib/std/system.nim" "/tmp/rm/fl/mile/src/narry/dtypes.nim" "/tmp/rm/fl/mile/src/narry/values.nim" "/tmp/rm/fl/mile/src/narry/scalars.nim" "/tmp/rm/fl/mile/src/narry/complexnumbers.nim" "/root/.local/nimony/lib/std/complex.nim" "/tmp/rm/fl/mile/src/narry/shapes.nim" "/tmp/rm/fl/mile/src/narry/backend.nim" "/tmp/rm/fl/mile/src/narry/concepts.nim" "/tmp/rm/fl/mile/src/narry/dispatch.nim" "/tmp/rm/fl/mile/src/narry/functions.nim" "/tmp/rm/fl/mile/src/narry/defaults.nim" "/tmp/rm/fl/mile/src/narry/compat/syntax.nim" "/tmp/rm/fl/mile/src/narry/compat/failing.nim")
- (optionkey "E50F91754003104D030551DD297300E7F57F2283"))(.index)

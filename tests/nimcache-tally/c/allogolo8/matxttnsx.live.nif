@@ -1,5 +1,0 @@
-(stmts
- (resolved
-  (kv "strlit.0.I13823010404721077297" strlit.0.I13823010404721077297.matxttnsx))
- (live
-  (mod "matxttnsx" matrixPowerCases.0.matxttnsx strlit.0.I13823010404721077297.matxttnsx)))

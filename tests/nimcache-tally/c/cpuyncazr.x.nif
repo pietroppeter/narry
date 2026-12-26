@@ -1,6 +1,0 @@
-(.nif27)
-(.indexat 111              )
-(stmts@,1,../src/narry/compat/cpubackend.nim
- (dce
-  (roots)
-  (offers)))(.index@,1,../src/narry/compat/cpubackend.nim)

@@ -1,6 +1,0 @@
-(.nif27)
-(index
-(fromexport "/tmp/rm/fl/mile/src/narry/concepts.nim" capMasked Capability capArranged capViews capShaped capElementwise capReduced capReused capIndexed capMultiplied)(fromexport "/tmp/rm/fl/mile/src/narry/dispatch.nim" own Backend Array bkCpu bkTape asarray)
-(initforwards sysvq0asl syn1lfpjv vfsc9jn7 nif0bno621 nifrvbbuv nim09iemr)
-(checksum "EDF1E5C4E27B222B78828C7B0D1DF0CC2E7FD134")
-)

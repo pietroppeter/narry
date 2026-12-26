@@ -1,5 +1,0 @@
-(stmts
- (resolved
-  (kv "strlit.0.I176257920239675577" strlit.0.I176257920239675577.getzv3em9))
- (live
-  (mod "getzv3em9" getitemCases.0.getzv3em9 strlit.0.I176257920239675577.getzv3em9)))

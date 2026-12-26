@@ -1,8 +1,0 @@
-(stmts
- (resolved
-  (kv "`t.0.IAarrayAuS8ZS32" `t.0.IAarrayAuS8ZS32.cmdqs323n1)
-  (kv "`t.0.IAtupleAiS64ZAiS64" `t.0.IAtupleAiS64ZAiS64.ospaexnw61)
-  (kv "strlit.0.I4978008815248178697" strlit.0.I4978008815248178697.patta6rli)
-  (kv "strlit.0.I582897690723734311" strlit.0.I582897690723734311.alg6wab0a))
- (live
-  (mod "patta6rli")))

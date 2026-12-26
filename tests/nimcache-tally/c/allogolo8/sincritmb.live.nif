@@ -1,4 +1,0 @@
-(stmts
- (resolved)
- (live
-  (mod "sincritmb" single.1.sincritmb toSingle.0.sincritmb)))

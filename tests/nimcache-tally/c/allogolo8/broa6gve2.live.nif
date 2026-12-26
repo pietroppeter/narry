@@ -1,5 +1,0 @@
-(stmts
- (resolved
-  (kv "strlit.0.I15257036428413237158" strlit.0.I15257036428413237158.broa6gve2))
- (live
-  (mod "broa6gve2" broadcastToCases.0.broa6gve2 strlit.0.I15257036428413237158.broa6gve2)))

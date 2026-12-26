@@ -1,5 +1,0 @@
-(stmts
- (resolved
-  (kv "strlit.0.I3672090641854683400" strlit.0.I3672090641854683400.linoermpj))
- (live
-  (mod "linoermpj" linearRegressionCases.0.linoermpj strlit.0.I3672090641854683400.linoermpj)))

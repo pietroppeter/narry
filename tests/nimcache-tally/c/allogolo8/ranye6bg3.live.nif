@@ -1,5 +1,0 @@
-(stmts
- (resolved
-  (kv "strlit.0.I14172613068269347150" strlit.0.I14172613068269347150.ranye6bg3))
- (live
-  (mod "ranye6bg3" randomSampleCases.0.ranye6bg3 strlit.0.I14172613068269347150.ranye6bg3)))

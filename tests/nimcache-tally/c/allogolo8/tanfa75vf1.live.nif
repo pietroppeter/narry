@@ -1,5 +1,0 @@
-(stmts
- (resolved
-  (kv "strlit.0.I14103652324487618114" strlit.0.I14103652324487618114.tanfa75vf1))
- (live
-  (mod "tanfa75vf1" strlit.0.I14103652324487618114.tanfa75vf1 tanhCases.0.tanfa75vf1)))

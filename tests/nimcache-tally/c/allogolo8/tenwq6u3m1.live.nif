@@ -1,5 +1,0 @@
-(stmts
- (resolved
-  (kv "strlit.0.I11779533413191610080" strlit.0.I11779533413191610080.tenwq6u3m1))
- (live
-  (mod "tenwq6u3m1" strlit.0.I11779533413191610080.tenwq6u3m1 tensordotCases.0.tenwq6u3m1)))

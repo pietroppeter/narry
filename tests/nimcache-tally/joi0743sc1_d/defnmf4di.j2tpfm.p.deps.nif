@@ -1,9 +1,0 @@
-(.nif27)
-(.vendor "Nifler")
-(.dialect "nim-deps")
-(stmts
- (import dtypes values scalars dispatch)
- (import
-  (infix / compat failing))
- (include
-  (infix / compat canfail)))

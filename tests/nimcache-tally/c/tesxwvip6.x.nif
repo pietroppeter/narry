@@ -1,6 +1,0 @@
-(.nif27)
-(.indexat 90               )
-(stmts@,1,test_wide.nim
- (dce
-  (roots)
-  (offers)))(.index@,1,test_wide.nim)

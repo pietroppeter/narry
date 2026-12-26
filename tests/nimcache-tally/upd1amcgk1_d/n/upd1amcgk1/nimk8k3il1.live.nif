@@ -1,5 +1,0 @@
-(stmts
- (resolved
-  (kv "`t.0.IAarrayAuS8ZS48" `t.0.IAarrayAuS8ZS48.nimk8k3il1))
- (live
-  (mod "nimk8k3il1" NimonyExpr.0.nimk8k3il1 NimonyStmt.0.nimk8k3il1 `setlit.0.nimk8k3il1 `setlit.2.nimk8k3il1 `t.0.IAarrayAuS8ZS48.nimk8k3il1 rawTagIsNimonyExpr.0.nimk8k3il1 rawTagIsNimonyStmt.0.nimk8k3il1)))

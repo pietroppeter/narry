@@ -1,5 +1,0 @@
-(stmts
- (resolved
-  (kv "strlit.0.I14971628444734805686" strlit.0.I14971628444734805686.canf7hyno))
- (live
-  (mod "canf7hyno" canCastCases.0.canf7hyno strlit.0.I14971628444734805686.canf7hyno)))

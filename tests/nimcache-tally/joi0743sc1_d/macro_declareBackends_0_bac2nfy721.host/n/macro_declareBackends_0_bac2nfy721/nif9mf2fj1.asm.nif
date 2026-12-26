@@ -1,7 +1,0 @@
-(.nif27)
-(.indexat 89               )
-(stmts
- (arch x64)
- (type :NiflerKind.0.
-  (u 16)))(.index
- (x NiflerKind.0. 56))

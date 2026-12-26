@@ -1,5 +1,0 @@
-(stmts
- (resolved
-  (kv "strlit.0.I13534721643959242165" strlit.0.I13534721643959242165.assy765wm))
- (live
-  (mod "assy765wm" failedAssertImpl.0.assy765wm raiseAssert.0.assy765wm strlit.0.I13534721643959242165.assy765wm)))

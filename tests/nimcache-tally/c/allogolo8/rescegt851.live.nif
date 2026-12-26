@@ -1,5 +1,0 @@
-(stmts
- (resolved
-  (kv "strlit.0.I6430704195893708511" strlit.0.I6430704195893708511.rescegt851))
- (live
-  (mod "rescegt851" resultTypeNumberCases.0.rescegt851 strlit.0.I6430704195893708511.rescegt851)))

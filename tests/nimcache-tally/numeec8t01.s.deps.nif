@@ -1,5 +1,0 @@
-(.nif27)
-(.indexat 335              )
-(stmts
- (import "/root/.local/nimony/lib/std/system.nim" "/tmp/rm/fl/mile/src/narry/compat/rows.nim" "/tmp/rm/fl/mile/src/narry/compat/failing.nim" "/tmp/rm/fl/mile/src/narry/compat/handing.nim" "/root/.local/nimony/lib/std/assertions.nim")
- (optionkey "E50F91754003104D030551DD297300E7F57F2283"))(.index)
