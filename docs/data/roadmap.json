@@ -1487,7 +1487,8 @@
           "needs": [
             "milestone-6"
           ],
-          "status": "planned"
+          "owner": "Set up the narry stage",
+          "status": "started"
         },
         {
           "id": "homes",
