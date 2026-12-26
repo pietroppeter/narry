@@ -1,19 +1,21 @@
-name: Probe
+name: Float32 in Chrome
 on:
   push:
     branches: [claude/project-thread-qu1sg0]
 jobs:
   open:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { os: macos-15, browser: safari }
-          - { os: macos-15, browser: chrome }
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
+    runs-on: macos-15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: |
-          if [ ${{ matrix.browser }} = safari ]; then sudo safaridriver --enable; fi
-          echo "===== begin"; node docs/devlog/data/a_gpu_in_a_page/visit.mjs ${{ matrix.browser }} docs/devlog/data/a_gpu_in_a_page/probe.js "" 60
+          mkdir -p ~/.local/nim
+          curl -sSfL --retry 5 --retry-all-errors -o nim.tar.xz "https://github.com/nim-lang/nightlies/releases/download/2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9/nim-2.4.4-macosx_arm64.tar.xz"
+          tar -xJf nim.tar.xz -C ~/.local/nim --strip-components 1
+          export PATH="$HOME/.local/nim/bin:$PATH"; D=docs/devlog/data/a_gpu_in_a_page
+          echo "===== begin"
+          for f in test_float32 test_referee test_half_the_digits test_formulas; do
+            nim js -d:release --hints:off --warnings:off -d:narryBackends=gpu --path:src --path:tests/gpu -o:plain.js tests/$f.nim
+            node $D/wrap.mjs plain.js page.js; echo "== $f"; node $D/visit.mjs chrome page.js "" 150
+          done
+          sh tools/gpu.sh r --hints:off --warnings:off tests/test_float32.nim
