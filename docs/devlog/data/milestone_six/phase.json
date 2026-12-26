@@ -1,0 +1,308 @@
+{
+ "about": "The phase about a GPU on the day it closed: its steps and side quests as the roadmap had them. Written by phase.py.",
+ "steps": [
+  {
+   "id": "plan-5",
+   "kind": "plan",
+   "title": "The plan for phase 5",
+   "post": "the-plan-for-a-gpu",
+   "pr": "288"
+  },
+  {
+   "id": "gpu-research",
+   "kind": "research",
+   "title": "A GPU for narry: what it is, and how to get one",
+   "post": "a-gpu-for-narry",
+   "pr": "238"
+  },
+  {
+   "id": "recording-remembers",
+   "kind": "build",
+   "title": "A recording that remembers",
+   "post": "a-recording-that-remembers",
+   "pr": "290"
+  },
+  {
+   "id": "no-64-bits",
+   "kind": "build",
+   "title": "A backend with no float64",
+   "post": "a-backend-with-no-float64",
+   "pr": "299"
+  },
+  {
+   "id": "float32-answers",
+   "kind": "research",
+   "title": "What is a right answer in float32?",
+   "post": "a-right-answer-in-float32",
+   "pr": "293"
+  },
+  {
+   "id": "wasm-backend-research",
+   "kind": "research",
+   "title": "Our CPU backend in WebAssembly",
+   "post": "our-loops-in-webassembly",
+   "pr": "297"
+  },
+  {
+   "id": "memory-checker",
+   "kind": "tooling",
+   "title": "A tool that looks for errors of memory",
+   "post": "a-memory-checker",
+   "pr": "320"
+  },
+  {
+   "id": "gpu-first",
+   "kind": "build",
+   "title": "A first backend on a GPU",
+   "post": "an-array-in-a-gpu",
+   "pr": "301"
+  },
+  {
+   "id": "one-kernel",
+   "kind": "build",
+   "title": "One kernel for a whole formula",
+   "post": "one-kernel-for-a-whole-formula",
+   "pr": "317"
+  },
+  {
+   "id": "gpu-product",
+   "kind": "build",
+   "title": "A matrix product that uses the GPU",
+   "post": "a-product-in-blocks",
+   "pr": "319"
+  },
+  {
+   "id": "fit-on-a-gpu",
+   "kind": "build",
+   "title": "A model that learns on a GPU",
+   "post": "a-model-that-learns-on-a-gpu",
+   "pr": "322"
+  },
+  {
+   "id": "gpu-in-a-page",
+   "kind": "research",
+   "title": "The same kernels in a web page",
+   "post": "a-gpu-in-a-page",
+   "pr": "329"
+  }
+ ],
+ "quests": [
+  {
+   "id": "side-nan",
+   "kind": "side",
+   "title": "Not a number, a biography",
+   "post": "not-a-number-a-biography",
+   "pr": "307"
+  },
+  {
+   "id": "side-what-is-a-shader",
+   "kind": "side",
+   "title": "What is a shader?",
+   "post": "what-is-a-shader",
+   "pr": "310"
+  },
+  {
+   "id": "side-sound-of-snow",
+   "kind": "side",
+   "title": "What is the sound of snow?",
+   "post": "what-is-the-sound-of-snow",
+   "pr": "312"
+  },
+  {
+   "id": "side-make-a-walk",
+   "kind": "side",
+   "title": "A walk in the snow, made from numbers",
+   "post": "a-walk-made-from-numbers",
+   "pr": "328"
+  },
+  {
+   "id": "side-snow-town",
+   "kind": "side",
+   "title": "A town of arrays",
+   "post": "a-town-of-arrays",
+   "pr": "313"
+  },
+  {
+   "id": "side-glass-ball",
+   "kind": "side",
+   "title": "Rays through a glass ball",
+   "post": "rays-through-a-glass-ball",
+   "pr": "316"
+  },
+  {
+   "id": "side-snow-globe",
+   "kind": "side",
+   "title": "What happens in a snow globe",
+   "post": "what-happens-in-a-snow-globe",
+   "pr": "315"
+  }
+ ],
+ "next_phase": [
+  {
+   "id": "all-forms",
+   "kind": "build",
+   "title": "Every form of a name in narry",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "random-new",
+   "kind": "build",
+   "title": "NumPy's newer random numbers",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "python-doors",
+   "kind": "research",
+   "title": "The ways to offer a library to Python",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "only-needed-loops",
+   "kind": "build",
+   "title": "Only the loops a program needs",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "ready-made-libraries",
+   "kind": "tooling",
+   "title": "Ready-made libraries in a release",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "python-package",
+   "kind": "build",
+   "title": "The Python package",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "browser-test",
+   "kind": "tooling",
+   "title": "The tests in a real browser",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "site-search",
+   "kind": "tooling",
+   "title": "Search on the site",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "markdown-pages",
+   "kind": "tooling",
+   "title": "Pages in Markdown, with a button to copy them",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "agents-guide",
+   "kind": "tooling",
+   "title": "A guide for agents that use narry",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "every-number",
+   "kind": "build",
+   "title": "A function of one number, for a whole array",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "largest-on-a-mac",
+   "kind": "build",
+   "title": "The largest number, quickly with both compilers",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "loops-in-webassembly",
+   "kind": "build",
+   "title": "The product and the sort of a page, in WebAssembly",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "wide-elsewhere",
+   "kind": "build",
+   "title": "The wide product on Nimony and on a Mac",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "home-for-users",
+   "kind": "tooling",
+   "title": "A home page for users",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "build-up-replayed",
+   "kind": "tooling",
+   "title": "The build-up, replayed",
+   "post": "",
+   "pr": ""
+  }
+ ],
+ "waiting": 47,
+ "waiting_now": 45,
+ "merged": [
+  [
+   "Circles that draw",
+   "A machine that knew the tide"
+  ],
+  [
+   "Mountains from noise",
+   "Whose picture is it?"
+  ]
+ ],
+ "by_the_rule": [
+  "The record beside the array",
+  "Sums that do not forget",
+  "Graphs in a matrix",
+  "Where does a magnet melt?",
+  "A diagonal, and other skewed views",
+  "Broadcasting, as a game",
+  "What an array cannot hold",
+  "Axes with names",
+  "The street without the people",
+  "A picture as a sound",
+  "Settle faster",
+  "The number that was too low to believe",
+  "A formula that knows its slope",
+  "A step too big",
+  "Draw a digit",
+  "Let it find its own columns",
+  "A picture made of small pictures",
+  "Things that move: an eight for three stars",
+  "Snow in three dimensions",
+  "Sand on a plate",
+  "Snap back",
+  "Which page matters most?",
+  "The first chain: vowels and consonants",
+  "Lights Out",
+  "Every place where a curve crosses zero",
+  "A machine that knew the tide",
+  "The X of a helix",
+  "A photograph, eight by eight",
+  "Whose picture is it?",
+  "A product of a million digits",
+  "Stir it",
+  "A map of these posts",
+  "What random tables have in common",
+  "A picture from its shadows",
+  "Follow the finger",
+  "A steady hand, afterwards",
+  "Gauss had it in 1805",
+  "The lowest tones of a big drum",
+  "How a phone knows where it is",
+  "A line that forgives"
+ ]
+}

@@ -43,7 +43,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   steps with an `owner` field. A thread claims a step by setting `owner` to its thread title and
   `status` to `started`, in a small pull request merged first, so no step is done twice. A step
   that is not on the roadmap is added there the same way.
-- One branch and one pull request per step, with the code and the post together.
+- One branch and one pull request per step, with the code and the post together. Before a push, read `git diff --stat origin/main`: every file in it is one you meant (a compiler's cache of ten million lines was nearly merged).
 - **Who merges** (decision 0007): a thread merges its own pull request when CI is green on
   both compilers and it has rebased on `main`. Tags, releases, a new pin and a decision record
   that changes the public interface wait for Pietro.
@@ -222,7 +222,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   - `to` between this backend and the CPU backend is `gpuToCpu` and `gpuFromCpu`, straight from memory to memory; other pairs of backends go through `Values`.
   - The address of a text's letters is good only while the variable lives: Nimony keeps a short text inside it (`textStart` is a template for that).
   - **In a page** (decision 0125) `gpu/page.nim` and `gpu/page.js` stand in for `device.nim` and `through_wgpu.c`, with the same names: a new call to the GPU goes in both. `sh tools/page.sh TEST.nim` runs a test in Chrome
-    (`NO_GPU=1` for a machine without one), and `tests/gpu/test_page.nim` has what only a page does. A driver's compiler there is another one: it joined two subtractions of `exp` that must stay apart, so put `kept` between them.
+    (`NO_GPU=1` for a machine without one), and `tests/gpu/test_page.nim` has what only a page does. A driver's compiler there is another one: it joined two subtractions of `exp` that must stay apart, so put `kept` between them. So a change to `careful.nim` is tried in Chrome on a Mac too, which CI does.
   - `nim js` writes a long constant out again wherever it is named, and copies it each time: read `carefulText` through a variable (each kernel took 12 seconds).
   - A new elementwise operation is a line in `formula` there, and an empty text sends it to the processor. A new request is `sent(request(byProcessor(a)))` until it has a kernel.
   - A kernel never reads and writes one room under two names (`writeOver`), is told everything in one row of whole numbers, so that it is compiled once and not for each shape, and cannot fail: what must fail is checked before.
@@ -955,7 +955,7 @@ nbSave
 
 - A post tells one step as it happened. It is dated and not rewritten afterwards; typos, links
   and small corrections are fine. What must stay true goes in a living page or in this file.
-- **A dated post reads its numbers, and quotes the code of `src/`, from its own data folder**: copy them there on the day. A post that reads the coverage map or a procedure of the library stops building, or says something untrue, when they
+- **A dated post reads its numbers, and quotes the code of `src/` and of `examples/`, from its own data folder**: copy them there on the day. A post that reads the coverage map or a procedure of the library stops building, or says something untrue, when they
   change. Only what must stay true, such as a proof, runs on the library of today.
 - **When Pietro answers a question a post asks** (an `nkQuestion` note), the post records the
   answer in that note: **Pietro's answer**, the date, what he chose, and a link to where it is
@@ -1086,3 +1086,4 @@ nbSave
   URL after merge; before, a published preview), and links the pull request.
 - A visual change comes with a phone-width screenshot.
 - A change to CI comes with what it costs on every run (measured) and what it catches.
+- **Proposed decisions, and other asks, go to him as a numbered list**: a sentence each, with the other way it could go (Pietro, 26 December 2026: "Number the feedback you want"). Seven that had piled up were answered in two messages that way.
