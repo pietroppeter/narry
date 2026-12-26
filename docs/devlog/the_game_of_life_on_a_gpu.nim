@@ -181,7 +181,7 @@ Here they are on a Mac, compiled with C, on the processor and on the GPU. The bo
 
 **The arrays beat the plain loop.** That was not so two days ago, when the older post took almost twice as long as its loops. narry adds bytes many at a time now, and the compiler did not find out how to do that with our loop. It did once the loop handed it the addresses of the rows, with a promise that they do not overlap. That is the last line.
 
-**The GPU does not win here.** GitHub's Mac shares its GPU with others, and a million cells is little work. It has one more handicap: it has no numbers of 8 bits, so each cell takes 32 there, and four times the memory has to be moved.
+**The GPU does not win here.** GitHub's Mac is a virtual machine that reaches its GPU through another system, and a million cells is little work. It has one more handicap: it has no numbers of 8 bits, so each cell takes 32 there, and four times the memory has to be moved.
 
 ### Should narry count neighbours?
 
@@ -266,7 +266,7 @@ So **pausing more often made the arrays faster**, about three times. It does not
 nbNote("""
 **Checked:** the ways of narry against a plain loop, 60 generations of a random board, on Nim 2 with C and with JavaScript, on Nimony, and on the GPU backend. The kernels against the same loop in a browser, on a Mac's GPU and on a program that plays one. Nothing went back to the processor on the way.
 
-**Not checked:** a phone, Safari and Firefox. The times come from one run on a shared Mac, and another run moved some of them by half, so read them as sizes and not as records.
+**Not checked:** a phone, Safari and Firefox. The times come from one run on a shared Mac, and an earlier run was often half as fast or slower. The least steady was narry on the GPU in the page: with a side of 512 it took ten times as long. So read them as sizes, not as records.
 """, nkDone, "What was checked, and what was not")
 
 nbText: &"""
