@@ -1,0 +1,9 @@
+# The side quest side-make-a-walk.
+- at: 2026-12-26 20:50
+  phase: 5
+  about: side quests
+  context: "The post on the sound of snow had made steps out of random clicks. Pietro found a walk in the snow on Freesound that he likes better than ours."
+  decision: "Make that walk, and explain what it means to make a sound artificially."
+  kind: steer
+  weight: own
+  toward: play
