@@ -1,0 +1,4 @@
+Nim 2.4.4, C | every way gives the board of the loop: 120 generations of 40 by 96 cells, on 2 backends
+Nim 2.4.4, JavaScript on Node | every way gives the board of the loop: 120 generations of 40 by 96 cells, on 2 backends
+Nimony fe50052 | every way gives the board of the loop: 120 generations of 40 by 96 cells, on 2 backends
+Nim 2.4.4, C, with the GPU backend | every way gives the board of the loop: 180 generations of 40 by 96 cells, on 3 backends

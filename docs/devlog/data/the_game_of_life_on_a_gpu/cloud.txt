@@ -1,0 +1,8 @@
+# 4 cores of a virtual machine, Intel(R) Xeon(R) Processor @ 2.30GHz, gcc
+processor | loop | 1.37 | 0
+processor | swift loop | 0.13 | 0
+processor | rolls | 1.360 | 0
+processor | slices | 0.933 | 0
+processor | sums | 0.758 | 0
+processor | sums, int32 | 2.732 | 0
+processor | bits | 0.343 | 0
