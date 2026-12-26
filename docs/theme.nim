@@ -727,7 +727,19 @@ svg.orbit { display: block; width: 100%; max-width: 480px; height: auto; margin:
 .app-greys { margin: .5rem 0; }
 .app-greys svg, .app-greys canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 /* a photograph with its own colours, that turns under a finger (the post Rays through a glass ball) */
-.app-photo { margin: .5rem 0; }
+.app-photo { position: relative; margin: .5rem 0; }
+.app-drag { position: absolute; left: 50%; bottom: .7rem; transform: translateX(-50%); padding: .35rem .8rem; border-radius: var(--sheet); white-space: nowrap;
+  font: 600 .84rem/1.3 var(--display); color: var(--paper); background: var(--ink); opacity: .88; pointer-events: none; }
+.app-drag[hidden] { display: none; }
+/* a slider that says what it changes, where it stands, and what its two ends are */
+.app-scale { max-width: 420px; margin: .7rem 0 0; font: 500 .84rem/1.4 var(--display); color: var(--neutral-8); }
+.app-scale p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .8rem; margin: 0; }
+.app-scale b { font-weight: 600; color: var(--ink); }
+.app-scale input { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--secondary); cursor: pointer; }
+.app-scale .app-ends { margin-top: -.5rem; }
+.app-of { align-items: center; gap: .4rem .3rem; }
+.app-of button { padding: 0 .5rem; }
+.app-of span { font: 500 .84rem var(--display); color: var(--neutral-8); }
 .app-photo svg, .app-photo canvas { display: block; width: 100%; height: auto; border-radius: var(--sheet); }
 .app-photo canvas { touch-action: pan-y; cursor: grab; }
 .app-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }

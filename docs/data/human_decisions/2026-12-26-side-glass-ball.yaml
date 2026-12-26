@@ -1,0 +1,9 @@
+# The side quest side-glass-ball.
+- at: 2026-12-26 20:37
+  phase: 5
+  about: side quests
+  context: "He tried the figures of the ray tracer on his phone. Dragging was smooth."
+  decision: "The figure must show by itself that the picture can be dragged, and what the slider changes."
+  kind: review
+  weight: own
+  source: 8bTLXn51FMCEMmqjwtmMHt

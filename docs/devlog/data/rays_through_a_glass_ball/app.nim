@@ -8,18 +8,32 @@ import tracer
 
 proc two(x: float): string = formatFloat(x, ffDecimal, 2)
 
-proc slider(value: int): string =
-  ## From 1.00 to 2.50, a hundredth at a time.
-  "<div class=\"app-slide app-buttons\"><button type=\"button\" data-step=\"-1\" aria-label=\"less\">−</button>" &
-    "<input type=\"range\" min=\"100\" max=\"250\" value=\"" & $value & "\" aria-label=\"how much the ball bends light\">" &
-    "<button type=\"button\" data-step=\"1\" aria-label=\"more\">+</button></div>"
-
 const stuffs = [("air", 100), ("water", 133), ("glass", 150), ("diamond", 242)]
 
+proc likeWhat*(value: int): string =
+  ## What bends light as much as the slider says, in words: `value` is the index in hundredths.
+  for k, (name, index) in stuffs:
+    if value == index: return "as much as " & name
+    if value < index: return "between " & stuffs[k - 1][0] & " and " & name
+  "more than diamond"
+
+proc standsAt*(value: int): string =
+  ## Where the slider stands: in words, and as the refractive index.
+  likeWhat(value) & ", index <b>" & two(float(value) / 100.0) & "</b>"
+
 proc controls*(value: int): string =
-  result = slider(value) & "<div class=\"app-buttons\">"
-  for (name, index) in stuffs: result.add "<button type=\"button\" data-index=\"" & $index & "\">" & name & "</button>"
+  ## A slider that says what it changes, what its two ends are and where it stands, and a button for each stuff.
+  result = "<div class=\"app-scale\"><p><b>Refraction: how much the ball bends light</b> <span data-now>" & standsAt(value) & "</span></p>" &
+    "<input type=\"range\" min=\"100\" max=\"250\" value=\"" & $value & "\" aria-label=\"How much the ball bends light\">" &
+    "<p class=\"app-ends\"><span>not at all</span><span>a lot</span></p></div>" &
+    "<div class=\"app-buttons app-of\"><span>A ball of</span>"
+  for (name, index) in stuffs:
+    result.add "<button type=\"button\" data-index=\"" & $index & "\"" & (if index == value: " class=\"app-on\" aria-pressed=\"true\"" else: " aria-pressed=\"false\"") &
+      ">" & name & "</button>"
   result.add "</div>"
+
+const dragMe* = "<span class=\"app-drag\">← drag to walk around →</span>"
+  ## Lies on the picture until it has been dragged once.
 
 # ---- The ball cut in half
 
@@ -66,7 +80,7 @@ proc cutBall*(index: float): string {.raises: ArrayError.} =
     "<text class=\"lab\" x=\"2\" y=\"30\">top</text><text class=\"lab\" x=\"2\" y=\"176\">foot</text></svg>"
 
 proc bendFacts*(index: float): string =
-  "<span>bends <b>" & two(index) & "</b></span> <span>" & (if index < 1.005: "no focus"
+  "<span>" & (if index < 1.005: "no focus"
     else: "focus <b>" & two(index / (2.0 * (index - 1.0))) & "</b> radii from the middle") & "</span>"
 
 proc bendNote*(index: float): string =
@@ -83,8 +97,7 @@ proc bendPanel*(value: int): string {.raises: ArrayError.} =
 
 proc lookPanel*(still: string): string =
   ## What the page shows of the ball to go around until the script runs: `still` is a picture made when the page is built.
-  "<p class=\"app-facts\" data-facts><span>bends <b>1.50</b></span></p><div class=\"app-photo\">" & still & "</div>" & controls(150) &
-    "<p class=\"app-note\">Drag the picture to go around the ball. The slider says how much the ball bends light.</p>"
+  "<p class=\"app-facts\" data-facts>&nbsp;</p><div class=\"app-photo\">" & still & dragMe & "</div>" & controls(150)
 
 when defined(js) and isMainModule:
   import std/dom
@@ -107,17 +120,25 @@ when defined(js) and isMainModule:
   proc xOfPointer(ev: Event): float {.importjs: "#.clientX".}
 
   proc pressed(root, target: Element): bool =
-    ## A press on −, + or a name moves the slider, and says so.
+    ## A press on the name of a stuff moves the slider, and says so.
     let input = root.querySelector("input")
-    let step = target.closest("[data-step]")
-    if step != nil: input.setValue(input.valueOf + parseInt($step.getAttribute("data-step")))
     let name = target.closest("[data-index]")
     if name != nil: input.setValue(parseInt($name.getAttribute("data-index")))
-    step != nil or name != nil
+    name != nil
+
+  proc mark(root: Element) =
+    ## Says in words where the slider stands, and marks the stuff it is on.
+    let value = root.querySelector("input").valueOf
+    root.querySelector("[data-now]").innerHTML = cstring(standsAt(value))
+    for button in root.querySelectorAll("[data-index]"):
+      let on = parseInt($button.getAttribute("data-index")) == value
+      button.setAttribute("class", if on: cstring"app-on" else: cstring"")
+      button.setAttribute("aria-pressed", if on: cstring"true" else: cstring"false")
 
   proc bends(root: Element) =
     proc show() =
       let index = float(root.querySelector("input").valueOf) / 100.0
+      mark(root)
       root.querySelector("[data-facts]").innerHTML = cstring(bendFacts(index))
       root.querySelector(".app-drawing").innerHTML = cstring(cutBall(index))
       root.querySelector("[data-note]").innerHTML = cstring(bendNote(index))
@@ -162,13 +183,14 @@ when defined(js) and isMainModule:
       if first + strip < rows:
         discard window.setTimeout(proc () = finish(mine, finer, first + strip, total), 0)
       else:
-        say("<span>bends <b>" & two(index) & "</b></span> <span><b>" & insertSep($(rows * columns * finer * finer), ',') & "</b> rays in <b>" &
+        say("<span><b>" & insertSep($(rows * columns * finer * finer), ',') & "</b> rays in <b>" &
           $int(total + 0.5) & "</b> ms</span>")
         if finer == 1: discard window.setTimeout(proc () = finish(mine, 2, 0, 0.0), 30)
 
     proc show() =
       ## A quick small picture at once, and the fine one as soon as nothing has moved for a moment.
       waiting = false
+      mark(root)
       inc latest
       let mine = latest
       const (high, wide) = (60, 80)
@@ -177,8 +199,8 @@ when defined(js) and isMainModule:
       paint(small, 0, high, wide, ask(high, wide, 1, 0, high))
       let took = now() - start
       canvas.getContext().drawScaled(small, columns, rows)
-      say("<span>bends <b>" & two(float(root.querySelector("input").valueOf) / 100.0) & "</b></span> <span><b>4,800</b> rays in <b>" &
-        $int(took + 0.5) & "</b> ms</span>")
+      say("<span><b>4,800</b> rays in <b>" &
+        $int(took + 0.5) & "</b> ms, a finer one is coming</span>")
       discard window.setTimeout(proc () = finish(mine, 1, 0, 0.0), 160)
 
     proc soon() =
@@ -190,7 +212,8 @@ when defined(js) and isMainModule:
     canvas.setAttribute("role", "img")
     canvas.setAttribute("aria-label", "A ball of glass over a chequered floor, with balls around it")
     let frame = root.querySelector(".app-photo")
-    frame.innerHTML = ""
+    frame.innerHTML = cstring(dragMe)
+    let hint = frame.querySelector(".app-drag")
     frame.appendChild(canvas)
     canvas.addEventListener("pointerdown", proc (ev: Event) =
       grabbed = true
@@ -199,6 +222,7 @@ when defined(js) and isMainModule:
       canvas.capture(ev))
     canvas.addEventListener("pointermove", proc (ev: Event) =
       if grabbed:
+        if abs(ev.xOfPointer - grabbedAt) > 8.0: hint.setAttribute("hidden", "")
         turn = turnThen + (ev.xOfPointer - grabbedAt) / 110.0
         soon())
     for name in ["pointerup", "pointercancel"]:
