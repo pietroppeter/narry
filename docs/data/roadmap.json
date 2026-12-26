@@ -1397,7 +1397,10 @@
           "needs": [
             "fit-on-a-gpu"
           ],
-          "status": "planned"
+          "status": "done",
+          "owner": "Set up the narry stage",
+          "post": "milestone-six",
+          "pr": 0
         }
       ],
       "order": [
@@ -1475,6 +1478,17 @@
         "How long the first period of the upkeep lasts, in which what a user types can still change, and how a user is told that it is over."
       ],
       "steps": [
+        {
+          "id": "plan-6",
+          "kind": "plan",
+          "title": "The plan for phase 6",
+          "what": "The step that opens the phase (decision 0050): what the phase will do, in which order, and why. The outline has collected sixteen planned steps from the phases before, too many for one phase. Ask of each whether the milestone needs it: the Python package, the ways to offer a library to Python, the ready-made files and the pages for users do; the speed on a Mac and on Nimony, the newer random numbers and the other forms of a name may belong to the upkeep that comes after. Say what the announcement needs, which of Pietro's open questions stop a step, and which side quests run beside.",
+          "done_when": "The article ships, every planned step is in the phase or has another place, and the roadmap shows the order it argues for.",
+          "needs": [
+            "milestone-6"
+          ],
+          "status": "planned"
+        },
         {
           "id": "homes",
           "kind": "research",
@@ -1562,7 +1576,7 @@
           "id": "browser-test",
           "kind": "tooling",
           "title": "The tests in a real browser",
-          "what": "JavaScript is for the browser (decision 0008), and today Node runs the tests. Run them in a headless browser too, in CI, with the cost of the job measured. The step The reference CPU backend measured a typed array against a seq on Node and kept the seq (faster only into an existing row): measure again in a real browser here, and when a page needs to hand a buffer to WebGL or a worker.",
+          "what": "JavaScript is for the browser (decision 0008), and Node runs most of the tests today. Since the post A GPU in a page, `sh tools/page.sh TEST.nim` runs a test in Chrome and CI runs three there, for the GPU backend. What is left: the whole suite on the CPU backend in a browser, and in Firefox and Safari too, with the cost of the job measured. The step The reference CPU backend measured a typed array against a seq on Node and kept the seq (faster only into an existing row): measure again in a real browser here, and when a page needs to hand a buffer to WebGL or a worker.",
           "done_when": "CI loads the compiled tests in a headless browser and fails when one fails.",
           "status": "planned"
         },
@@ -2306,24 +2320,13 @@
         "status": "planned"
       },
       {
-        "id": "side-circles-that-draw",
-        "needs": [
-          "fft"
-        ],
-        "kind": "side",
-        "title": "Circles that draw",
-        "what": "Proposed by What linear algebra and Fourier transforms are for. Any closed line a finger can draw is a sum of circles turning at whole speeds, each riding on the one before: Ptolemy's epicycles, with Fourier's recipe for their sizes. The reader draws, the transform finds the circles, and the page draws the line again with 2, 5, 20 or all of them. What the largest circles say, and why a corner needs so many. It takes in the quest The overshoot that never goes away: beside a jump the sum of waves goes too far by about a tenth, however many are added (Wilbraham 1848, Gibbs 1899), measured with the same slider.",
-        "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
-        "status": "planned"
-      },
-      {
         "id": "side-tides",
         "needs": [
           "fft"
         ],
         "kind": "side",
         "title": "A machine that knew the tide",
-        "what": "Proposed by What linear algebra and Fourier transforms are for. The tide in a harbour is a sum of a few waves whose periods come from the moon and the sun, and only their sizes belong to the harbour. Kelvin's machine of the 1870s added them with wheels and a wire; Doodson's machines at Bidston, by Liverpool, gave the tables for 6 June 1944. A year of heights from a harbour, the waves a transform finds in it, the wheels turning on the page, and next month predicted. The data are chosen by their licence.",
+        "what": "Proposed by What linear algebra and Fourier transforms are for. The tide in a harbour is a sum of a few waves whose periods come from the moon and the sun, and only their sizes belong to the harbour. Kelvin's machine of the 1870s added them with wheels and a wire; Doodson's machines at Bidston, by Liverpool, gave the tables for 6 June 1944. A year of heights from a harbour, the waves a transform finds in it, the wheels turning on the page, and next month predicted. The data are chosen by their licence. It takes in the quest Circles that draw: any closed line a finger can draw is a sum of circles turning at whole speeds, each riding on the one before: the same kind of sum as the tide.",
         "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
         "status": "planned"
       },
@@ -2356,7 +2359,7 @@
         ],
         "kind": "side",
         "title": "Whose picture is it?",
-        "what": "Proposed by What linear algebra and Fourier transforms are for. A transform gives each wave a size and a place to start, its phase. Take the sizes from one picture and the phases from another, as Oppenheim and Lim did in 1981: what comes back is the picture the phases came from. Two pictures, a slider between them for the sizes and one for the phases, and why the edges of things live in the phases.",
+        "what": "Proposed by What linear algebra and Fourier transforms are for. A transform gives each wave a size and a place to start, its phase. Take the sizes from one picture and the phases from another, as Oppenheim and Lim did in 1981: what comes back is the picture the phases came from. Two pictures, a slider between them for the sizes and one for the phases, and why the edges of things live in the phases. It takes in the quest Mountains from noise: give the waves of a random picture sizes that fall with their pitch, and the picture is a landscape.",
         "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
         "status": "planned"
       },
@@ -2449,17 +2452,6 @@
         "kind": "side",
         "title": "A steady hand, afterwards",
         "what": "Proposed by What linear algebra and Fourier transforms are for. A photograph taken with a shaking hand is the sharp one, smeared by the path of the hand. Dividing by the smear in the transform gives the sharp one back, and a little noise ruins it, unless the division is held back where the smear left nothing, as Wiener's filter does. A slider for the noise and one for the caution. It takes in the quest Stripes away: a regular pattern, the dots of a print or a fence, is a few bright points in the transform, and the reader taps them away.",
-        "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
-        "status": "planned"
-      },
-      {
-        "id": "side-mountains",
-        "needs": [
-          "fft"
-        ],
-        "kind": "side",
-        "title": "Mountains from noise",
-        "what": "Proposed by What linear algebra and Fourier transforms are for. Give every wave of a random picture a size that falls with its pitch, and the picture is a landscape; how fast the sizes fall is how rough it is. Voss made his fractal forgeries this way in the 1980s. A slider for the roughness, a sea level, and the same in one dimension, played as a sound: white, pink and brown noise.",
         "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
         "status": "planned"
       },
@@ -2621,7 +2613,10 @@
         "what": "Asked by Pietro (26 December 2026), who shook a first globe on a phone and found it a little jerky, and without real gravity. How snow moves in a ball of water: why a flake falls at one speed, why pushing a full globe in a straight line hardly stirs it and a twist does, how the water comes to rest, and how snow piles up on whichever side is down. A globe computed with narry that feels how the phone is held, turned and shaken, and what makes its motion smooth.",
         "done_when": "The post ships, the snow falls where the phone says down is and a shake or a twist stirs it, what the water does is checked against formulas that are known, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
         "owner": "Make snow globe gravity feel real",
-        "status": "done", "beside": "5", "post": "what-happens-in-a-snow-globe", "pr": "315"
+        "status": "done",
+        "beside": "5",
+        "post": "what-happens-in-a-snow-globe",
+        "pr": "315"
       }
     ]
   }

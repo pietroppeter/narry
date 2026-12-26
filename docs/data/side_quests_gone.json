@@ -366,6 +366,32 @@
    "status": "planned",
    "why": "The price of a small array and What does a + b * c cost? answer most of it.",
    "on": "2026-12-26"
+  },
+  {
+   "id": "side-circles-that-draw",
+   "needs": [
+    "fft"
+   ],
+   "kind": "side",
+   "title": "Circles that draw",
+   "what": "Proposed by What linear algebra and Fourier transforms are for. Any closed line a finger can draw is a sum of circles turning at whole speeds, each riding on the one before: Ptolemy's epicycles, with Fourier's recipe for their sizes. The reader draws, the transform finds the circles, and the page draws the line again with 2, 5, 20 or all of them. What the largest circles say, and why a corner needs so many. It takes in the quest The overshoot that never goes away: beside a jump the sum of waves goes too far by about a tenth, however many are added (Wilbraham 1848, Gibbs 1899), measured with the same slider.",
+   "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
+   "status": "planned",
+   "into": "side-tides",
+   "on": "2026-12-26"
+  },
+  {
+   "id": "side-mountains",
+   "needs": [
+    "fft"
+   ],
+   "kind": "side",
+   "title": "Mountains from noise",
+   "what": "Proposed by What linear algebra and Fourier transforms are for. Give every wave of a random picture a size that falls with its pitch, and the picture is a landscape; how fast the sizes fall is how rough it is. Voss made his fractal forgeries this way in the 1980s. A slider for the roughness, a sea level, and the same in one dimension, played as a sound: white, pink and brown noise.",
+   "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
+   "status": "planned",
+   "into": "side-whose-picture",
+   "on": "2026-12-26"
   }
  ]
 }
