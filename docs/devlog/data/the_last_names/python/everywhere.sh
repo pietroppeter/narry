@@ -27,7 +27,8 @@ fi
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 (cd "$out/suite" && PYTHONPATH="$out/pkg" ARRAY_API_TESTS_MODULE=narry "$py" -m pytest array_api_tests -q --tb=line --max-examples=20 --hypothesis-seed=0 \
   -p no:cacheprovider --disable-warnings --json-report --json-report-file="$out/standard.json" > "$out/standard.txt" 2>&1) || true
-(cd "$out/suite" && ARRAY_API_TESTS_MODULE=numpy "$py" -m pytest array_api_tests/test_special_cases.py -q --tb=line --max-examples=20 --hypothesis-seed=0 \
+# NumPy gets more examples: with few, a case it fails only for -0.0 can look like one it passes
+(cd "$out/suite" && ARRAY_API_TESTS_MODULE=numpy "$py" -m pytest array_api_tests/test_special_cases.py -q --tb=line --max-examples=500 --hypothesis-seed=0 \
   -p no:cacheprovider --disable-warnings --json-report --json-report-file="$out/numpy.json" > "$out/numpy.txt" 2>&1) || true
 learn=$("$py" -c "import os, sklearn; print(os.path.dirname(sklearn.__file__))")
 (cd "$learn" && SCIPY_ARRAY_API=1 PYTHONPATH="$out/pkg$sep$first/checks" "$py" -m pytest -p only_narry \
