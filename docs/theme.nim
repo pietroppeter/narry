@@ -420,8 +420,9 @@ details.fold[open] > summary { border-bottom: 1px dashed var(--line); margin-bot
 .phases .posts { margin: 0; padding: 0; list-style: none; border-top: 1px dashed var(--line); }
 .phases .posts li { margin: 0; }
 .phases .posts summary { display: flex; align-items: baseline; gap: .7rem; padding: .5rem 1rem; color: var(--ink); font: 600 .95rem/1.4 var(--display); cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
-.phases .posts summary::after { content: "▸"; margin-left: auto; color: var(--secondary); font-size: .8rem; transition: transform .2s ease; }
-.phases .posts details[open] > summary::after { transform: rotate(90deg); }
+.phases .posts .words { position: relative; flex: 1; padding-right: 1.3rem; }
+.phases .posts .words::after { content: "▸"; position: absolute; right: 0; top: .15rem; color: var(--secondary); font-size: .8rem; transition: transform .2s ease; }
+.phases .posts details[open] .words::after { transform: rotate(90deg); }
 .phases .posts p { margin: 0; padding: 0 1rem .8rem calc(1rem + .82rem + .7rem); font-size: .92rem; line-height: 1.5; }
 .phases .posts summary:hover { background: var(--secondary-soft); }
 .phases .posts i { position: relative; z-index: 2; top: .08em; }
@@ -460,7 +461,7 @@ details.built-file > p, p.built-file { font-size: .86rem; overflow-wrap: anywher
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .cards .note, details.fold > summary::before, .phases summary .name::after, .phases .posts summary::after, .phases .mosaic i { transition: none; }
+  .cards .note, details.fold > summary::before, .phases summary .name::after, .phases .posts .words::after, .phases .mosaic i { transition: none; }
 }
 @media print {
   .crumbs, .rv-enter .rv-toggle { display: none; }
