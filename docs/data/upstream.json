@@ -354,6 +354,23 @@
       ]
     },
     {
+      "name": "LLVM",
+      "url": "https://github.com/llvm/llvm-project",
+      "why": "The compiler under Emscripten, which makes the Python package for a web page.",
+      "items": [
+        {
+          "title": "clang stops on a loop that keeps a NaN, for WebAssembly",
+          "kind": "fault",
+          "state": "noted",
+          "what": "With `-O3 -msimd128`, the clang of Emscripten in Pyodide 314 (23.0.0git, commit e5927fec) ends with `Cannot select: v16i8 = setcc ... setune` on the loop of `max` for `float32`. clang 18 for the same processor takes a small C version of it. Not yet cut down to a program that shows it there, nor tried on a newer clang. The post [The largest number](../devlog/the-largest-number/#a-compiler-that-stopped) tells it.",
+          "gives": "The faster loop in the Python package for a web page.",
+          "here": [
+            "src/narry/backends/cpu/folds.nim"
+          ]
+        }
+      ]
+    },
+    {
       "name": "Operetta", "url": "https://pietroppeter.github.io/claude-artifacts/a-month-with-claude/",
       "why": "Pietro's name for the parts that his projects with agents share. It is mostly about how the work goes, and documentation is a key ingredient of it: it asks what the pages of a project must do, and nimib owns how. It has no repository yet, so these are copied from one project to the next.",
       "items": [

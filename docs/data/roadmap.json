@@ -1615,7 +1615,9 @@
           "gives": "`max` and `min` are several times slower than NumPy's. One loop that is fast with gcc and with clang, or one for each.",
           "what": "Left by slow-loops: `max` and `min` are five to nine times slower than NumPy on a Mac, and even in the cloud. A loop that keeps the NaNs apart from the comparison is up to twice as fast with clang and up to four times slower with gcc (the post The slow loops, one reason each, and its tried.json). Find a loop that is good with both, or choose it by the compiler in a compatibility module, and time it on a Mac, together with what slow-loops gained there. It wants a Mac, and this phase tries every file of a release on its own system.",
           "done_when": "max and min are within 1.25 of NumPy's time or close to it with both compilers at a million items, with the same bits, and the Mac's run on the page Benchmark is a new one.",
-          "status": "started",
+          "status": "done",
+          "post": "the-largest-number",
+          "pr": 366,
           "owner": "Set up the narry stage"
         },
         {

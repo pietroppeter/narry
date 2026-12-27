@@ -265,39 +265,6 @@ jobs:
       - name: narry's tests in ${{ matrix.browsers }}
         run: sh tools/browser.sh ${{ matrix.browsers }}
 
-  largest:   # for the step largest-on-a-mac, once: removed before the merge
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-15, ubuntu-24.04]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
-    env:
-      NIM_HOME: ${{ github.workspace }}/build/nim
-      NIM_NIGHTLY: 2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9
-      NIM_PREFIX: nim-2.4.4-
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - run: |
-          sh tools/setup.sh --only-nim
-          echo "$NIM_HOME/bin" >> "$GITHUB_PATH"
-          mkdir -p build
-      - uses: astral-sh/setup-uv@v6
-      - name: The loops in C
-        run: |
-          F="-O3 -fno-strict-aliasing -ffp-contract=off -fno-math-errno -fno-trapping-math -w"
-          for c in clang $([ $(uname) = Linux ] && echo gcc || echo gcc-15 gcc-14); do
-            if command -v $c; then $c $F docs/devlog/data/the_largest_number/tries.c -o build/tries -lm && for k in 1 2; do echo "== $c"; build/tries; done; fi
-          done
-      - name: The library, before and after
-        run: |
-          python3 tools/bench/run.py --passes 3 --rounds 2 --groups reductions,dtypes --without nimony,js --out build/after.json
-          git checkout origin/main -- src
-          python3 tools/bench/run.py --passes 3 --rounds 2 --groups reductions,dtypes --without nimony,js --out build/before.json
-          echo "== before"; cat build/before.json; echo "== after"; cat build/after.json
-
   pages:
     runs-on: ubuntu-24.04
     steps:

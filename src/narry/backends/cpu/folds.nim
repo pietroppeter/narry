@@ -232,6 +232,7 @@ proc quickLargest*[T: Plain](op: BinaryOp; first: T; x: Row[T]; i, n: int): T {.
   ## a NaN, asked at each number. Here `lanes` keeps the larger ones as if there were no NaN, which is one instruction
   ## of a processor, and `strange` remembers a NaN if one went by: then the careful loop goes over the row again.
   ## The two loops of 32 are apart, and their length is written in them, so that every C compiler sees what they are.
+  ## Not for WebAssembly: Emscripten's clang (23.0.0git, in Pyodide 314) stops with an error of its own on it.
   template folding(theOp: BinaryOp) =
     var lanes {.noinit.}: array[manyLanes, T]
     var strange {.noinit.}: array[manyLanes, T]
@@ -297,7 +298,7 @@ proc rowsLargest*[T: Plain](op: BinaryOp; w: var Walk; x, z: Row[T]) {.noinline.
       return
     eachRun(w):
       if w.sj == 0 and w.si == 1:
-        when (T is float64 or T is float32) and not defined(js):
+        when (T is float64 or T is float32) and not defined(js) and not defined(wasm32):
           if w.n >= longRow: z[atJ] = quickLargest(theOp, z[atJ], x, atI, w.n)
           else: z[atJ] = laneLargest(theOp, z[atJ], x, atI, w.n)
         else: z[atJ] = laneLargest(theOp, z[atJ], x, atI, w.n)

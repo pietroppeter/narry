@@ -84,6 +84,7 @@ proc main() {.canFail.} =
     for columns in [127, 128, 129, 160, 191, 300]:
       for at in [0, 1, 31, 32, 100, 126, columns - 1]:
         for dtype in [dtFloat64, dtFloat32]:
+          if not held(dtype, backend): continue
           let row = astype(arange(columns, backend = backend), dtype) - 200.0
           for (sign, high) in [(1.0, float(columns - 201)), (-1.0, 200.0)]:
             let x = row * sign
