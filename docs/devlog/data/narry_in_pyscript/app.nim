@@ -48,7 +48,7 @@ proc setValue(e: Element; x: cstring) {.importjs: "#.value = #".}
 proc rows(e: Element; n: int) {.importjs: "#.rows = #".}
 proc `hidden=`(e: Element; off: bool) {.importjs: "#.hidden = #".}
 proc message(e: JsObject): cstring {.importjs: "String((#).message || '')".}
-proc plain(svg: cstring): cstring {.importjs: "(#).replace(/<style>[^]*?<\\/style>/, '').replace('arr alone', 'arr')".}
+proc plain(svg: cstring): cstring {.importjs: "(#).replace(/[<]style>[^]*?<\\/style>/, '').replace('arr alone', 'arr')".}
   ## The picture without its own colours: inside the page it wears the page's.
 
 var python: JsObject
