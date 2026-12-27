@@ -1,0 +1,50 @@
+name: Rehearsal
+
+# The release, tried before it is made: `nimble install` puts narry in a clean folder on each system, and there it gives NumPy's values
+# and runs the examples of the user guide (tools/installcheck.nim). The Python package is tried by the workflow *Python wheels*, which
+# installs each wheel in a clean environment and runs the examples of its page. It runs in the pull request that raises the version, and by
+# hand. Nimony is not here: CI runs it on Linux, and building it takes six minutes on each system.
+on:
+  pull_request:
+    paths:
+      - "narry.nimble"
+      - "tools/installcheck.nim"
+      - ".github/workflows/rehearsal.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: rehearsal-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: install, ${{ matrix.system }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: linux-x86_64, runner: ubuntu-24.04 }
+          - { system: linux-aarch64, runner: ubuntu-24.04-arm }
+          - { system: macos-arm64, runner: macos-26 }
+          - { system: macos-x86_64, runner: macos-15-intel }
+          - { system: windows-x86_64, runner: windows-2025 }
+    defaults:
+      run:
+        shell: bash
+    env:
+      NIM_HOME: ${{ github.workspace }}/build/nim
+      # the build of Nim 2.4.4, the NIM of reference/PIN, as in libraries.yml
+      NIM_NIGHTLY: 2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9
+      NIM_PREFIX: nim-2.4.4-
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sh tools/setup.sh --only-nim
+          echo "$NIM_HOME/bin" >> "$GITHUB_PATH"
+      - name: Install it, and use it
+        run: nim r --hints:off tools/installcheck.nim --target:nim --target:js

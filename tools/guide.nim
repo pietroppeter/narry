@@ -2,6 +2,7 @@
 ##
 ##   nim r tools/guide.nim                 runs every example on Nim, on JavaScript and on Nimony
 ##   nim r tools/guide.nim --target:nim    on one target (`nim`, `js`, `nimony`; may be repeated)
+##   nim r tools/guide.nim --package:DIR   with narry as it is installed in DIR, in place of src/ (tools/installcheck.nim)
 ##   nim r tools/guide.nim --update        rewrites what each example prints (`guide/*.txt`), from Nim
 ##
 ## A file of `guide/` is a program a user could type: `import narry`, then code. A line
@@ -233,8 +234,10 @@ type Target* = enum
   ## Where the examples run: Nim 2 compiled to C, Nim 2 compiled to JavaScript, Nimony.
   tNim = "nim", tJs = "js", tNimony = "nimony"
 
+var package = root / "src"   ## where the examples find narry
+
 proc command(t: Target, file: string): string =
-  let src = quoteShell(root / "src")
+  let src = quoteShell(package)
   case t
   of tNim: "nim r --hints:off --warnings:off --path:" & src & " " & file
   of tJs: "nim js -d:nodejs --hints:off --warnings:off --path:" & src & " -r " & file
@@ -295,7 +298,8 @@ when isMainModule:
   for a in commandLineParams():
     if a == "--update": doUpdate = true
     elif a.startsWith("--target:"): targets.add parseEnum[Target](a["--target:".len .. ^1])
-    else: quit("ERROR unknown option " & a & ": --update, --target:nim, --target:js, --target:nimony")
+    elif a.startsWith("--package:"): package = absolutePath(a["--package:".len .. ^1])
+    else: quit("ERROR unknown option " & a & ": --update, --package:DIR, --target:nim, --target:js, --target:nimony")
   if targets.len == 0: targets = @[tNim, tJs, tNimony]
   var files = guideFiles()
   if doUpdate:
