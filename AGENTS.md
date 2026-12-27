@@ -539,7 +539,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   other numbers. Add its cases first, with a case after other draws, and keep the order in
   which NumPy takes words from the stream.
 - An `int` has 32 bits on JavaScript: the generator counts in `uint32`, `uint64` and `int64`
-  inside, and a case whose range does not fit an `int` is `not yet` there.
+  inside, and the ends of a range are `int64` too, so no case is left out there.
 
 ## The formulas
 
