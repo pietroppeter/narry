@@ -23,3 +23,19 @@
   kind: steer
   weight: ok
   source: QJeS96ZQYjNB77V3gMefGe
+- at: 2026-12-27 10:01
+  phase: 6
+  about: posts
+  context: "The post on 0.2 was called after its first figure, parts and waves."
+  decision: "Its title is about unboxing linear algebra and Fourier transforms."
+  kind: steer
+  weight: own
+  source: 1CwZuNEfsuHgn3mTm3rScm
+- at: 2026-12-27 10:04
+  phase: 6
+  about: posts
+  context: "Both release posts waited for a review."
+  decision: "Merge both now, review them on the site and change them later."
+  kind: steer
+  weight: own
+  source: 12JwuNHenYa5ffKEYMKhJx
