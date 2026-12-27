@@ -15,7 +15,7 @@ let mac = parseFile(here / "mac.json")
 let checks = parseFile(here / "checks.json")
 proc ms(where, what: string): string =
   let t = mac["ms"][where][what].getFloat
-  if t >= 10: wholeNumber(t) else: t.formatFloat(ffDecimal, if t >= 1: 1 else: 2)
+  if t >= 10: wholeNumber(t) else: t.formatFloat(ffDecimal, if t >= 1: 1 elif t >= 0.01: 2 else: 3)
 var rows: seq[string]
 for (what, name) in {"small": "Add 1 to ten numbers, and sum them", "formula": "The mean of `exp(-a) * (a - 0.5) ** 2`, 4 million numbers",
                      "columns": "The sum of the squares of each column, 100,000 by 100", "product": "A product of two tables, 1,500 by 1,500",
@@ -41,12 +41,12 @@ x = xp.asarray(table, dtype=xp.float32, device="gpu")
 
 ## How a small package gets to a GPU
 
-A program does not talk to a graphics card by itself. Between them stands a library: narry uses *WebGPU*, the way browsers do it, through [wgpu-native](https://github.com/gfx-rs/wgpu-native), which speaks to every maker's card. That library is about ten times as large as narry for Python. If it were inside, everybody would download it, and few would use it.
+A program does not talk to a graphics card by itself. Between them stands a library: narry uses *WebGPU*, the way browsers do it, through [wgpu-native](https://github.com/gfx-rs/wgpu-native), which speaks to every maker's card. That library is several times as large as narry for Python. If it were inside, everybody would download it, and few would use it.
 
 A Python package may name *extras*: other packages to install only if asked. And somebody already puts wgpu-native on PyPI, for Linux, macOS and Windows: the package [wgpu](https://pypi.org/project/wgpu/), whose version 0.33 carries the very version our backend is written for. So the extra is one line, and we build nothing.
 """
 
-nbMermaid("""flowchart LR
+nbMermaid("""flowchart TD
   P["your program"] --> N["narry: arrays, and the text of each kernel"]
   N -->|"device='cpu'"| C["the processor"]
   N -->|"device='gpu', opened the first time"| W["wgpu-native, from the package wgpu"]
