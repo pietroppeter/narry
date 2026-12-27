@@ -1630,7 +1630,10 @@
           "gives": "The fast matrix product is for Nim 2 on Intel's and AMD's processors. What Nimony and a Mac can have of it.",
           "what": "Left by A product as wide as the processor (decision 0096): the blocks and kernels of src/narry/backends/cpu/widebody.nim are for Nim 2 with gcc or clang on a processor of Intel's or AMD's. On Nimony the product of two tables is now two to three times slower than on Nim 2: find out whether Nimony can name a C compiler's vector types, or needs another way. On a Mac a register holds two float64, as the plain loop already uses: measure on one whether a tile kept in registers helps there, and add a kernel if it does.",
           "done_when": "The product of two tables takes the same time on Nimony as on Nim 2, the bits are the same, and a post has the times on a Mac, with a kernel there if it pays.",
-          "status": "planned"
+          "status": "done",
+          "post": "the-wide-product-elsewhere",
+          "pr": 367,
+          "owner": "Set up the narry stage"
         },
         {
           "id": "every-number",

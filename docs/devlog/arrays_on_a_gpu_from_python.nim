@@ -78,7 +78,9 @@ A whole number that fits loses nothing in 32 bits. A fraction always loses digit
 
 nbNote("""
 Should `int64` on a GPU mean `int32`, as above, or be an error like `float64`? With the error a program always gets the dtype it named, and scikit-learn mostly does not work there. We propose the first, in [decision 0131](../../decisions/#0131-from-python-a-whole-number-on-a-gpu-has-32-bits-and-float64-is-an-error).
-""", nkQuestion, "For Pietro")
+
+**Pietro's answer**, 27 December 2026: yes, `int32`. It is built that way, and the decision is accepted.
+""", nkQuestion, "Asked, and answered")
 
 nbText: &"""
 ## scikit-learn on the GPU
