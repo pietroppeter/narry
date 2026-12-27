@@ -22,7 +22,7 @@ proc short(x: float): string = (if x < 10: formatFloat(x, ffDecimal, 1) else: wh
 let questions = wheels["questions"].getInt
 
 nbText: &"""
-Pietro asked for narry in Python on the second day of the project. [A try-out](../narry-for-python/) showed that it could be done, and scikit-learn learned from a Nim array. This step makes the package that people can install: the one that has to be right on a computer we have never seen.
+Pietro asked for narry in Python early in the project. [A try-out](../narry-for-python/) showed that it could be done, and scikit-learn learned from a Nim array. This step makes the package that people can install: the one that has to be right on a computer we have never seen.
 
 ## In short
 
@@ -39,11 +39,13 @@ import narry as xp
 import numpy as np
 
 x = xp.asarray([[2.0, 1.0], [1.0, 3.0]])
-xp.linalg.solve(x, xp.asarray([4.0, 7.0]))     # [1.0, 2.0]
+b = xp.asarray([4.0, 7.0])
+xp.linalg.solve(x, b)       # [1.0, 2.0]
 
 a = np.arange(4.0)
-y = xp.asarray(a, copy=False)                  # NumPy's own numbers, not a copy
-y[0] = 10                                      # so a[0] is 10 too
+# NumPy's own numbers, not a copy
+y = xp.asarray(a, copy=False)
+y[0] = 10                   # a[0] is 10 too
 ```
 
 `xp` is the short name that programs written for the [Array API standard](https://data-apis.org/array-api/latest/) give to whichever array library they are handed. The package has the standard's names and no others. So it has `permute_dims`, and it does not have `transpose`, which is NumPy's. The page [narry in Python](../../in-python/) is where a user starts.
@@ -162,7 +164,7 @@ The tests that fail with NumPy too are about corners where the standard and NumP
 
 The files for Linux are really two for each processor. Most Linux systems use one C library (glibc) and Alpine, a small one that is common on servers, uses another (musl). The *C library* is the collection of basic functions that a system gives to every program, `exp` and `log` among them.
 
-**It also decides the last digit of an answer.** The first time the questions ran on a Mac and on Alpine, a few failed. `logaddexp(x, y)` is the logarithm of a sum, and its two parts can nearly cancel. Take 0.999 from 1.000 and one digit is left, the one that was in doubt. We had [met this on GPUs](../../decisions/#0117-what-a-right-float32-is) and in browsers, and the same rule holds here: the distance is measured beside the numbers that went in, not beside the little that is left.
+**It also decides the last digit of an answer.** The first time the questions ran on a Mac and on Alpine, a few failed. `logaddexp(x, y)` is the logarithm of a sum, and its two parts can nearly cancel. Take 0.999 from 1.000 and one digit is left, the one that was in doubt. We had [met this on GPUs](../../decisions/#0117-what-a-right-answer-in-float32-is) and in browsers, and the same rule holds here: the distance is measured beside the numbers that went in, not beside the little that is left.
 
 ## What a call costs
 """
@@ -217,7 +219,7 @@ nbText: """
 ## What this changes for narry
 
 - **The package is in [`python/`](https://github.com/pietroppeter/narry/tree/main/python)**, with its tests, and a change to narry that breaks it is seen in the pull request that makes it.
-- narry itself is now tested on Macs, on Windows and on Alpine with every change, through Python. Until today most of its tests ran on one kind of Linux.
+- narry itself is now tested on Macs, on Windows and on Alpine with every change to the library, through Python. Until today most of its tests ran on one kind of Linux.
 - The page [narry in Python](../../in-python/) is for its users. PyPI will show the same text.
 - Next are the ready-made libraries for programs in Nim, which these machines can build in the same way.
 

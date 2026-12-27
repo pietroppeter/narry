@@ -9,7 +9,8 @@ import narry as xp
 
 x = xp.asarray([[2.0, 1.0], [1.0, 3.0]])
 print(xp.sum(x, axis=0), x @ x.T, sep="\n")
-print(xp.linalg.solve(x, xp.asarray([4.0, 7.0])))
+b = xp.asarray([4.0, 7.0])
+print(xp.linalg.solve(x, b))
 x[x > 1] = 0
 print(x)
 ```
@@ -27,7 +28,8 @@ import narry as xp
 import numpy as np
 
 a = np.arange(4.0)
-x = xp.asarray(a, copy=False)      # the same numbers in memory
+# the same numbers in memory
+x = xp.asarray(a, copy=False)
 x[0] = 10
 print(a, np.asarray(x * 2))
 ```
