@@ -40,14 +40,15 @@ proc send(address: cstring): Future[cstring] {.importjs: """(async address => {
 })(#)""".}
 
 proc paint(canvas: Element; numbers: JsObject; high, wide: int; leaning: bool) {.importjs: """((canvas, numbers, high, wide, leaning) => {
+  const plain = { willReadFrequently: true }; // in ordinary memory: Safari on a machine without a GPU draws nothing otherwise
   const small = canvas.small ||= document.createElement('canvas'); // one for all the pictures: Safari allows a page only so much canvas
   if (small.width !== wide || small.height !== high) { small.width = wide; small.height = high; }
-  small.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(numbers.buffer, numbers.byteOffset, numbers.length), wide, high), 0, 0);
+  small.getContext('2d', plain).putImageData(new ImageData(new Uint8ClampedArray(numbers.buffer, numbers.byteOffset, numbers.length), wide, high), 0, 0);
   const across = wide, down = leaning ? high * Math.sqrt(3) / 2 : high;
   const side = Math.round(Math.min(720, canvas.parentNode.clientWidth) * Math.min(3, devicePixelRatio || 1));
   const scale = Math.min(side / across, side / down), w = Math.round(across * scale), h = Math.round(down * scale);
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-  const pen = canvas.getContext('2d');
+  const pen = canvas.getContext('2d', plain);
   pen.fillStyle = 'rgb(' + numbers.slice(0, 3).join(' ') + ')';
   pen.fillRect(0, 0, w, h);
   pen.imageSmoothingEnabled = false;
