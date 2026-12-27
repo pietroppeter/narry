@@ -742,6 +742,8 @@ svg.orbit { display: block; width: 100%; max-width: 480px; height: auto; margin:
 .app-of span { font: 500 .84rem var(--display); color: var(--neutral-8); }
 .app-photo svg, .app-photo canvas { display: block; width: 100%; height: auto; border-radius: var(--sheet); }
 .app-photo canvas { touch-action: pan-y; cursor: grab; }
+/* a picture in which a finger may go any way */
+.app-free svg { touch-action: none; cursor: grab; }
 /* a drawing laid over a picture (the post A rainbow from one drop) */
 .app-photo .app-lines { position: absolute; inset: 0; pointer-events: none; }
 .app-photo .app-lines svg { height: 100%; }

@@ -2673,8 +2673,10 @@
         "what": "It follows What is a shader? Asked by Pietro (26 December 2026), who knows the work of Inigo Quilez, the co-author of Shadertoy: whole landscapes in one shader, made of functions that say how far a point is from a shape. From his articles, starting with a circle: the distance, the edge, two shapes joined smoothly, then a ray that walks through space. Our own shaders, written from the explanations: the code on Shadertoy has licences of its own. The distances are formulas on arrays too, so narry draws the first ones.",
         "done_when": "The post ships, its shaders run in the reader's browser, every idea links the article it comes from, and it says what it taught narry.",
         "owner": "Draw landscapes with distances",
-        "status": "started",
-        "beside": "5"
+        "status": "done",
+        "beside": "5",
+        "post": "drawing-with-distances",
+        "pr": "341"
       },
       {
         "id": "side-life-on-a-gpu",
