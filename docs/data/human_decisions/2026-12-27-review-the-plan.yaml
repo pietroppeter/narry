@@ -46,3 +46,11 @@
   toward: familiar
   reverses: "the field kind, built the day before and in no release"
   record: "0126"
+- at: 2026-12-27 07:35
+  phase: 6
+  about: roadmap
+  context: "A name for the first phase after the announcement: The first users, which we suggested, or The first months."
+  decision: "The first months: let us not assume that there are users."
+  kind: steer
+  weight: chose
+  source: 4tEXKaG2uNY3ng7GmUi2BF

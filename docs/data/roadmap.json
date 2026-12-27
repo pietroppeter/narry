@@ -1470,7 +1470,7 @@
       "id": "6",
       "title": "The complete library, for Nim and for Python",
       "gives": "One release for both, checked with scikit-learn's own tests.",
-      "goal": "The first release of the whole library: the standard with its two extensions and the backends of the phases before, as a Nim package and as a Python one, released together. The versions 0.1 came out on 25 December 2026, in phases 3 and 4, before the library was complete. With this one comes the checking: scikit-learn's own tests on the Python package, the tests in a real browser, each file of the release tried on its own system, the user guide and the reference complete for what is exported, and what is not done said plainly. And what was learnt: what the experiment took (the effort article, from the usage every thread recorded, with the estimates of the handoff beside what happened), how the way of working with agents changed along the way, and an updated stage (the rules, the tools and the site of this repository, cleaned of what is narry's own) that the next libraries can start from. The release is version 0.3.0 (Pietro, 27 December 2026). This phase ends the first of the two parts such a project has (Pietro, 26 December 2026): the build-up, which people follow along and which ends with an announcement. Upkeep comes after it, and its first phase is phase 7, the first users.",
+      "goal": "The first release of the whole library: the standard with its two extensions and the backends of the phases before, as a Nim package and as a Python one, released together. The versions 0.1 came out on 25 December 2026, in phases 3 and 4, before the library was complete. With this one comes the checking: scikit-learn's own tests on the Python package, the tests in a real browser, each file of the release tried on its own system, the user guide and the reference complete for what is exported, and what is not done said plainly. And what was learnt: what the experiment took (the effort article, from the usage every thread recorded, with the estimates of the handoff beside what happened), how the way of working with agents changed along the way, and an updated stage (the rules, the tools and the site of this repository, cleaned of what is narry's own) that the next libraries can start from. The release is version 0.3.0 (Pietro, 27 December 2026). This phase ends the first of the two parts such a project has (Pietro, 26 December 2026): the build-up, which people follow along and which ends with an announcement. Upkeep comes after it, and its first phase is phase 7, the first months.",
       "open": [
         "Whether narry moves to SciNim (the handoff says: if the experiment works). It stops nothing, and we ask again after the first months with users."
       ],
@@ -1533,7 +1533,8 @@
           "title": "The Python package",
           "what": "The release for Python that Pietro asked for (25 December 2026), not made yet: the article of the step `python-release` is research and a try-out. narry for Python as decision 0073 has it: a C library called with ctypes, the names of the Array API standard written in Python, wheels for each system. The try-out is in docs/devlog/data/narry_for_python/: its door, its Python layer and its checks are a start. Build with nimlang once it brings Nim 2.4 and takes Nim's flags, else with cibuildwheel. Nothing of NumPy's is lent any more: the plan of this phase completed the try-out (docs/devlog/data/the_plan_for_the_complete_library/python/) and ran it on Linux and macOS, on Intel and on ARM, and on Windows. On Windows the library must carry what the C compiler adds to it, or Python only says that it cannot load it. A wheel for Linux has to be built against an old C library. To look at: the free-threaded Python, which four threads still crash. The special cases of the standard and the kinds of error are in the step The last names.",
           "done_when": "The wheels pass scikit-learn's array API tests and the referee, each on its own system, and the package waits for Pietro to publish it.",
-          "status": "planned"
+          "status": "started",
+          "owner": "Set up the narry stage"
         },
         {
           "id": "ready-made-libraries",
@@ -1733,9 +1734,9 @@
     },
     {
       "id": "7",
-      "title": "The first users",
-      "gives": "What the first users ask for, a name that stops changing (1.0), and what the announcement did not wait for.",
-      "goal": "The first phase after the announcement, and the first of the upkeep, the second of the two parts a project has. People use the library and say what hurts, and that decides what is next better than a plan made before. What a user types can still change here; version 1.0 ends the phase and says that it no longer does. After it the upkeep has no phases planned: it goes on for as long as there are users. The steps here are good work that the complete library does not need, and Pietro chose to announce without them (27 December 2026). None is dropped, and none is promised before what users ask.",
+      "title": "The first months",
+      "gives": "What people who try it ask for, names that stop changing (1.0), and what the announcement did not wait for.",
+      "goal": "The first phase after the announcement, and the first of the upkeep, the second of the two parts a project has. If people use the library and say what hurts, that decides what is next better than a plan made before. What a user types can still change here; version 1.0 ends the phase and says that it no longer does. After it the upkeep has no phases planned: it goes on for as long as the library is of use. The steps here are good work that the complete library does not need, and Pietro chose to announce without them (27 December 2026). None is dropped, and none is promised before what people ask.",
       "outline": true,
       "open": [
         "How long the phase lasts: a number of months, or until a number of weeks pass without a name that had to change.",
