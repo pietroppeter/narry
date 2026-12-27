@@ -407,8 +407,8 @@ proc pinv*(x, rtol: Array): Array {.canFail.} =
 proc needsAnInverse(name: string; s: Stack; k: int) {.canFail.} =
   var which = ""
   if s.count > 1: which = " (table " & $k & " of the stack)"
-  fail(name & ": the table has no inverse" & which & ": one of its rows is a sum of multiples of the others, so a system has no answer or many. " &
-       "`pinv` gives the nearest thing to an inverse", aeNoAnswer)
+  failNoAnswer(name & ": the table has no inverse" & which & ": one of its rows is a sum of multiples of the others, so a system has no answer or many. " &
+       "`pinv` gives the nearest thing to an inverse")
 
 type
   Sides = object
@@ -754,7 +754,7 @@ proc cholesky*(x: Array; upper: bool = false): Array {.canFail.} =
     if not halved(a):
       var which = ""
       if s.count > 1: which = " (table " & $k & " of the stack)"
-      fail("cholesky: the table is not positive" & which & ": it has an eigenvalue that is zero or less", aeNoAnswer)
+      failNoAnswer("cholesky: the table is not positive" & which & ": it has an eigenvalue that is zero or less")
     if upper: hand(a, turnedOver(a, true))
     put(ls, a, sqrt(by))
     k = k + 1

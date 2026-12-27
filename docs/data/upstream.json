@@ -346,7 +346,13 @@
         {"title": "This page", "kind": "piece", "state": "noted",
          "what": "An optional part, for a project that borrows, works around or copies: a data file, a page that reads it, and a build that fails when a marked file is not listed.",
          "gives": "The next project starts with it.",
-         "here": ["docs/upstream.nim", "docs/data/upstream.json"]}
+         "here": ["docs/upstream.nim", "docs/data/upstream.json"]},
+        {
+         "title": "What waits for what, drawn and enforced", "kind": "piece", "state": "noted",
+         "what": "Pietro liked the diagram of a phase in a post, *What waits for what*, and asked for it as a part of Operetta, with something that enforces it (27 December 2026). In a post it was drawn by hand. The Roadmap here now draws it from the roadmap's own data, the `needs` of each step, for the phase under way. The site does not build when a step is started or done before one it needs, or needs one of a later phase.",
+         "gives": "A project's plan has a picture that is never out of date, and nobody starts a step too early without noticing.",
+         "here": ["docs/roadmap.nim", "docs/data/roadmap.json"]
+        }
       ]
     }
   ],

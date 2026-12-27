@@ -185,7 +185,7 @@ Until Pietro answers, nothing moves. The first three stretches are the same in a
 nbNote("""
 **1. How large is the phase?** A, B or C, in [Three sizes](#three-sizes). We suggest A.
 
-**Pietro's answer**, 27 December 2026: A. The other steps are now [phase 7, the upkeep](../../roadmap/#phase-7-the-upkeep).
+**Pietro's answer**, 27 December 2026: B, after a first answer of A the same morning. He also wants a function of your own over a whole array in the library, so phase 6 has 14 steps. The other nine are now in [phase 7, the first users](../../roadmap/#phase-7-the-first-users).
 """, nkQuestion, "The size of the phase")
 
 nbNote("""
