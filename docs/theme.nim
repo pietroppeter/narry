@@ -221,11 +221,14 @@ body > header { padding: .5rem 0 0; }
 .kind.build, .kind-tile.build, .mosaic i.build, .phase-kinds i.build, .posts i.build, .note.post.build { --kind: var(--primary); }          /* the library grows: the colour of what is built */
 .kind.research, .kind-tile.research, .mosaic i.research, .phase-kinds i.research, .posts i.research, .note.post.research { --kind: var(--secondary); }  /* what exists, and what it teaches */
 .kind.side, .kind-tile.side, .mosaic i.side, .phase-kinds i.side, .posts i.side, .note.post.side { --kind: var(--warning); }            /* a side quest */
+.kind.release, .kind-tile.release, .mosaic i.release, .phase-kinds i.release, .posts i.release, .note.post.release { --kind: var(--ink); }          /* a version: the only tag that is full */
 .kind.performance, .kind-tile.performance, .mosaic i.performance, .phase-kinds i.performance, .posts i.performance, .note.post.performance { --kind: color-mix(in oklab, var(--primary) 45%, var(--warning)); }  /* how fast, and why: between the purple and the gold */
 .kind.tooling, .kind-tile.tooling, .mosaic i.tooling, .phase-kinds i.tooling, .posts i.tooling, .note.post.tooling { --kind: var(--success); }      /* what the work stands on; plan stays grey until there is a plan post */
 .kind { display: inline-flex; align-items: center; gap: .4em; padding: .1rem .5rem; white-space: nowrap; vertical-align: .05em;
   font: 600 .72rem/1.5 var(--display); letter-spacing: .07em; text-transform: uppercase; color: var(--ink);
   background: color-mix(in oklab, var(--kind) 16%, var(--paper)); border-radius: var(--sheet); }
+.kind.release { background: var(--ink); color: var(--paper); }
+.kind.release::before { background: var(--warning); }
 .kind::before { content: ""; width: .6em; height: .6em; flex: none; background: var(--kind); border-radius: var(--dot); }
 .note.post { border-left: 4px solid var(--kind); }
 .note.post .head::before { content: none; }   /* the tag's tile says the kind: no second dot */
@@ -298,8 +301,8 @@ figcaption { color: var(--muted); font: 500 .86rem/1.4 var(--display); margin-to
 .figure-number:hover { text-decoration: underline; }
 figure.diagram { padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--sheet); overflow-x: auto; }
 figure.diagram svg { display: block; margin: 0 auto; }
-figure.diagram details.drawn { margin: .8rem 0 0; border-bottom: 0; }
-figure.diagram details.drawn pre { margin: 0; }
+/* a drawing and, under its frame, the code that drew it (nbFigure): a code block like any other */
+pre.drawn + figure.diagram { margin-top: -.6rem; }
 /* a diagram drawn by nimaki (nbMermaid): its --pele-* variables read the tokens of the look */
 .pele {
   --pele-bg: var(--surface); --pele-fg: var(--ink); --pele-muted: var(--muted); --pele-line: var(--neutral-7);
@@ -405,6 +408,10 @@ details.fold[open] > summary { border-bottom: 1px dashed var(--line); margin-bot
 .mosaic i.done, .phase-kinds i.done, .posts i.done { background: var(--kind); }
 .mosaic i.started, .posts i.started { background: linear-gradient(to top, var(--kind) 50%, transparent 50%); }
 .mosaic i.blocked, .posts i.blocked { border-style: dashed; }
+/* a release is not a tile but a snowflake, narry's emoji: full once it is out, pale before */
+.mosaic i.release, .phase-kinds i.release, .posts i.release { display: flex; align-items: center; justify-content: center; overflow: visible; border: 0; background: none; color: color-mix(in oklab, var(--kind) 38%, var(--paper)); font: 700 .98rem/.82rem var(--display); font-style: normal; }
+.mosaic i.release::before, .phase-kinds i.release::before, .posts i.release::before { content: "\2744\FE0E"; }
+.mosaic i.release.done, .phase-kinds i.release.done, .posts i.release.done { color: var(--secondary); }
 .phase-kinds { display: flex; flex-wrap: wrap; gap: .3rem .95rem; margin: 1.2rem 0 -.6rem; padding: 0; list-style: none; }
 .phase-kinds li { display: flex; align-items: center; gap: .4rem; margin: 0; font: 600 .82rem/1.4 var(--display); color: var(--neutral-8); }
 .phases .steps + .steps { margin-top: .4rem; }   /* the side quests, on a row of their own */
@@ -600,6 +607,38 @@ figure.interactive { padding: 1rem; background: var(--surface); border: 1px soli
 .app-buttons button { min-height: 44px; padding: 0 .7rem; font: 500 .84rem var(--mono); color: var(--ink); background: var(--paper);
   border: 1px solid var(--neutral-5); border-radius: var(--sheet); cursor: pointer; }
 .app-buttons button:hover { border-color: var(--secondary); background: var(--secondary-soft); }
+.app-name { min-height: 44px; flex: 1 1 9rem; min-width: 0; box-sizing: border-box; padding: 0 .7rem; font: 500 1rem var(--display); color: var(--ink);
+  background: var(--paper); border: 1px solid var(--neutral-5); border-radius: var(--sheet); }
+.app-field { position: relative; display: flex; flex: 1 1 9rem; min-width: 0; }
+.app-field .app-name { padding-right: 44px; width: 100%; }
+.app-field .app-clear { position: absolute; top: 0; right: 0; width: 44px; padding: 0; font-size: 1.3rem; line-height: 1; color: var(--neutral-8); background: none; border: 0; }
+.app-name:focus { outline: 2px solid var(--secondary); outline-offset: 1px; }
+.app-name::placeholder { color: var(--muted); }
+/* a snow crystal (the posts narry 0.1 and 0.2): it is night in both modes, as in a photograph */
+.flake { width: 100%; max-width: 30rem; height: auto; }
+.flake .sky { fill: color-mix(in oklab, var(--photo-dark) 82%, var(--secondary)); }
+.flake path { fill: var(--ice); }
+.flake .dots path { fill: none; stroke: var(--ice); stroke-linecap: round; }   /* a dot for each cell (the post narry 0.2) */
+.flake .ice0 { --ice: color-mix(in oklab, var(--photo-light) 50%, var(--secondary)); }
+.flake .ice1 { --ice: color-mix(in oklab, var(--photo-light) 60%, var(--secondary)); }
+.flake .ice2 { --ice: color-mix(in oklab, var(--photo-light) 70%, var(--secondary)); }
+.flake .ice3 { --ice: color-mix(in oklab, var(--photo-light) 80%, var(--secondary)); }
+.flake .ice4 { --ice: color-mix(in oklab, var(--photo-light) 90%, var(--secondary)); }
+.flake .ice5 { --ice: var(--photo-light); }
+/* the crystals a reader has grown, falling down the page: small masks cut from the ice, in front of the text and never in its way */
+.snowfall { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
+.snowfall.behind { z-index: -1; }
+.snowfall span { position: absolute; top: 0; left: 0; background: color-mix(in oklab, var(--photo-light) 28%, var(--secondary)); will-change: transform;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+/* the crystals a reader has grown, small and side by side, each with its text */
+.app-flakes { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); gap: .5rem; margin: .5rem 0; }
+.app-flakes:empty { display: none; }
+.app-flakes figure { margin: 0; min-width: 0; }
+.app-flakes span { display: block; aspect-ratio: 1; background: color-mix(in oklab, var(--photo-dark) 82%, var(--secondary)); }
+.app-flakes i { display: block; width: 100%; height: 100%; background: color-mix(in oklab, var(--photo-light) 85%, var(--secondary)); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+.app-flakes figcaption { margin: .2rem 0 0; font: 600 .8rem/1.3 var(--mono); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app form[hidden], .app button[hidden] { display: none; }
+@media print { .snowfall { display: none; } }
 /* the keys of a telephone (the post Name that tune), and what was read wrong */
 .app-keys.app-buttons { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 260px; }
 .app-keys button { font-size: 1.1rem; }

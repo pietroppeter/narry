@@ -715,12 +715,13 @@
         },
         {
           "id": "release-0-1",
-          "kind": "tooling",
+          "kind": "release",
           "title": "narry 0.1 for Nim",
           "what": "A first version for Nim before the library is complete, as one package (the post narry for Python; Pietro asked on 25 December 2026 whether parts should have been released already). `nimble install` from a checkout works today. To add: a changelog, a check that installs the package in a folder of its own and runs the referee on it on the three targets (nimaki's tools/installcheck.nim is one to copy), and a first line that says what it is: an experiment. Pietro asked for it on 25 December 2026, with a Christmas post to announce it. The day, the tag and the request to nimble's list of packages are Pietro's.",
           "done_when": "The check passes on the installed package, the changelog is written, and Pietro has tagged the version or said when.",
           "status": "done",
           "owner": "Release narry 0.1 with a Christmas post",
+          "post": "narry-0-1",
           "pr": 177
         },
         {
@@ -831,7 +832,8 @@
           "steps": [
             "rename",
             "effort-so-far",
-            "milestone-5"
+            "milestone-5",
+            "release-0-2"
           ],
           "side": [],
           "why": "The proof, and the look back, under the name the library will be announced with."
@@ -1215,6 +1217,17 @@
           "owner": "Set up the narry stage",
           "post": "milestone-five",
           "pr": "281"
+        },
+        {
+          "id": "release-0-2",
+          "kind": "release",
+          "title": "narry 0.2, the first under its new name",
+          "what": "Pietro asked on 26 December 2026 for a release at the close of phase 4: linear algebra, the Fourier transforms and the new name. The changelog, the check of the installed package on the three targets, a fresh Nimony, the notes, and the entry in nimble's list of packages, which changed its name. The post came a day later, when Pietro asked for one with each release.",
+          "done_when": "`nimble install narry` installs 0.2.0 in an empty folder, and the post says what happened since 0.1.2.",
+          "status": "done",
+          "owner": "Rename nimarray to narry",
+          "post": "narry-0-2",
+          "pr": "278"
         }
       ]
     },
@@ -1670,10 +1683,10 @@
         },
         {
           "id": "complete-release",
-          "kind": "tooling",
+          "kind": "release",
           "title": "The release of the complete library, 0.3.0",
           "gives": "Version 0.3.0, one for Nim and for Python, rehearsed first on each system.",
-          "what": "One version for Nim and for Python. A rehearsal first: the wheels and the package installed in a clean folder on each system, the examples of the user guide run on both. Then the notes, and what is not done said plainly. Pietro publishes: the version is 0.3.0, 1.0 is kept for the end of the first months with users, and he has the account on PyPI (27 December 2026). The announcement is the post that waits in pull request 181, and goes out on his word, when everything is ready (26 December 2026).",
+          "what": "One version for Nim and for Python. A rehearsal first: the wheels and the package installed in a clean folder on each system, the examples of the user guide run on both. Then the notes, and what is not done said plainly. Pietro publishes: the version is 0.3.0, 1.0 is kept for the end of the first months with users, and he has the account on PyPI (27 December 2026). Its post, `release.3`, comes with it and says what happened since 0.2, with the snow globe and the sound of snow; the Nim forum hears of narry then (27 December 2026).",
           "done_when": "`nimble install narry` and `uv add narry` give the same version in a clean folder, and the examples of the guide run on both.",
           "needs": [
             "python-package",

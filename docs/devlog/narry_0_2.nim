@@ -1,0 +1,222 @@
+## devlog: 26 Dec 2026 12:39 release.2 | narry 0.2: unboxing linear algebra and Fourier transforms | What happened in the nineteen hours after 0.1.2: linear algebra, Fourier transforms, shorter first lines, faster products, and nimarray became narry.
+## kind: release
+import std/[strutils, strformat, json, os]
+import nimib
+import ../blocks, ../benchmarks
+import narry
+import data/narry_0_2/[app, few]
+
+nbInit
+nb.usePost(toc = false)     # the figure comes first, then the contents
+
+let release = parseFile(docsDir / "devlog" / "data" / "narry_0_2" / "at_release.json")
+  ## what was true of 0.2.0, counted on its tag: a dated post does not follow the library
+let before = release["before"]
+let (done, wanted) = (release["done"].getInt, release["wanted"].getInt)
+let (old, now) = (readBench(docsDir / "devlog" / "data" / "the_slow_loops" / "after.json"), readBench(docsDir / "devlog" / "data" / "narry_0_2" / "bench.json"))
+proc thousands(n: int): string = insertSep($n, ',')
+proc row(what, group, name: string; size: int): string =
+  ## A line of the table of speeds: NumPy's time is 1, in both runs.
+  &"| {what} | {short(old.ratio(group, name, size))} | {short(now.ratio(group, name, size))} |\n"
+proc slower(name: string): string = short(now.ratio("decompositions", name, 200))
+
+nbInteractive("few", firstPanel(), """**One crystal, written twice with the same count of numbers.** Move the slider: on the left it is a sum of *parts*, on the right a sum of *waves*. Another text grows another crystal.
+Off by 0% would be the crystal itself. [How it works](#parts-and-waves)""")
+
+nbText: &"""
+[narry](../../) is an array library for [Nim](https://nim-lang.org) that follows the [Python array API standard](https://data-apis.org/array-api/latest/), so that the same functions, with NumPy's answers, are there on Nim 2, on Nimony and in a web page. What it is and why it exists is in
+[the post on 0.1](../narry-0-1/). This one says what happened since 0.1.2.
+
+```sh
+nimble install narry
+```
+
+- **{done} of the {wanted} names of the standard** are done, where 0.1 had {before["done"].getInt}. The new ones are linear algebra and the Fourier transforms.
+- **Less to type**: `zeros([2, 3])` in place of `zeros(@[2, 3])`, and a plain number wherever the standard allows one.
+- **Faster products**, for the same answers to the last bit.
+- **A new name.** nimarray is now narry.
+
+It is still an experiment, and names and syntax can still move. The whole list is in the [changelog](https://github.com/pietroppeter/narry/blob/02d7a6b91fd0594e83acca57fa616ad45abd33b1/CHANGELOG.md).
+
+*Claude, Anthropic's AI model, wrote this page and the code. Pietro directs, decides and reviews.*
+"""
+
+nbToc("Contents", true)
+
+nbText: """
+## Parts and waves
+
+The two largest boxes of 0.2 hold linear algebra and the Fourier transforms, and both do a similar thing: they take an array apart into simple pieces that add up to it again. If a few pieces are nearly enough, the rest can be left out.
+
+The crystal in the figure is grown as in [the post on 0.1](../narry-0-1/#a-snowflake-line-by-line), on a smaller floor. It is an array of 61 by 61 numbers: how bright each cell is.
+
+**A part is a column times a row.** Every row of a part is the same row, only brighter or darker. `svd` finds the parts, the heaviest first. This is the sum of the first `k`:
+
+""" & codeOf("few.nim", "fromParts") & """
+
+**A wave is a ripple across the whole floor**, in some direction and with some width. `rfftn` says how much of each wave the crystal has, and `irfftn` adds them up again. Here only the largest are kept:
+
+""" & codeOf("few.nim", "fromWaves")
+
+let shown = crystal("narry")
+proc percent(k: int; waves: bool): string = $int(shown.off(if waves: shown.fromWaves(k) else: shown.fromParts(k)) * 100 + 0.5) & "%"
+nbText: &"""
+To be fair to both, the pictures are paid for with the same count of numbers. A part costs {numbers(1)}, a column and a row. A wave costs three: two for how much of it there is, and one to say which wave it is.
+
+For the crystal of *narry*:
+
+| Numbers | Parts | off by | Waves | off by |
+|---:|---:|---:|---:|---:|
+| {numbers(2)} | 2 | {percent(2, false)} | {wavesFor(2)} | {percent(2, true)} |
+| {numbers(4)} | 4 | {percent(4, false)} | {wavesFor(4)} | {percent(4, true)} |
+| {numbers(12)} | 12 | {percent(12, false)} | {wavesFor(12)} | {percent(12, true)} |
+| {thousands(numbers(30))} | 30 | {percent(30, false)} | {thousands(wavesFor(30))} | {percent(30, true)} |
+
+*Off by* compares the size of what is missing or wrong with the size of the crystal.
+
+**The waves win while numbers are few**, and the picture shows why. The floor is stored as a square, each row pushed half a cell sideways. Of the three lines on which the six arms lie, one runs along a row of the array and one along a column, so a single part can draw either.
+The third runs across, and a column times a row is bad at that: the left crystal gets its last two arms late. A wave has no favourite direction. (More on this in [A picture in few numbers](../a-picture-in-few-numbers/), where a white bar is turned.)
+
+Neither is a good way to store a snowflake: {numbers(30)} numbers are close to the {thousands(side * side)} cells it has. The best one is five letters long, because the text grows the crystal again.
+"""
+
+nbHowMade """
+Both sums are made again at every move of the slider, by narry in your browser. The crystal is grown by the model of the post on 0.1, taken apart once in each way, and drawn as a dot for each cell in eight shades:
+""" & codeOf("few.nim", "crystal", "off") & codeOf("app.nim", "drawing") & """
+
+The model of the crystal is Clifford A. Reiter's, [*A Local Cellular Model for Snow Crystal Growth*](https://www.patarnott.com/pdf/SnowCrystalGrowth.pdf), 2005. That no other sum of `k` columns times rows comes closer than the first `k` parts is a theorem of Eckart and Young, 1936.
+"""
+
+nbText: """
+## Linear algebra
+
+All of the standard's linear algebra is here, in plain Nim, on every backend and in a browser. A system of equations:
+"""
+
+nbCode:
+  let A = asarray([[3.0, 2.0], [1.0, 4.0]])
+  let b = asarray([12.0, 14.0])
+  echo solve(A, b)
+  echo det(A)
+
+nbText: """
+The names are the standard's:
+
+- **Equations**: `solve`, `inv`, `det`, `slogdet`, `cholesky`. A table is cut in halves until 16 columns are left ([Solving a system by halves](../solving-a-system-by-halves/)). Beside the standard, `solveTriangular` and `choSolve`.
+- **A table taken apart**: `qr`, `svd`, `eigh`, `eig`, the values alone, `pinv` and `matrixRank` ([QR, eigenvalues and singular values](../qr-eigenvalues-and-singular-values/)).
+- **What needs neither**: `outer`, `cross`, `trace`, `diagonal`, `matrixPower` and the norms ([Products, diagonals and norms](../products-diagonals-and-norms/)).
+
+Two models of scikit-learn stand on them, as examples to read and copy: [a PCA and a linear regression](../a-pca-and-a-line/).
+
+We expected to borrow somebody else's fast code for this, as NumPy does. First we asked what it would give, and found that few programs take large tables apart. So nothing was borrowed ([What to borrow for speed](../what-to-borrow-for-speed/)).
+
+### The answer that was wrong
+
+`eig` once lost eigenvalues, and said nothing. Asked for twenty numbers that should be 1, 2, 3, up to 20, it gave eighteen zeros and 105 twice. Our own check let it through. A side quest about [roots that fly](../roots-that-fly/) found it, a few hours before the release.
+Both the solver and the check are repaired, and [Eigenvalues that were lost](../eigenvalues-that-were-lost/) tells how.
+
+## Fourier transforms
+
+The fourteen names of the standard's `fft` extension, for any length and along any axes. Two pitches in one signal, and which they are:
+"""
+
+nbCode:
+  let time = arange(1000) / 1000                      # one second, a thousand numbers
+  let turn = 2 * 3.141592653589793 * time
+  let sound = sin(50 * turn) + 0.5 * sin(120 * turn)
+  let loud = abs(rfft(sound)) > 100
+  echo rfftfreq(1000, d = 0.001)[loud]                # in hertz
+
+nbText: &"""
+[Fourier transforms](../fourier-transforms/) explains how they work, and [Name that tune](../name-that-tune/) uses them to recognise a song through noise.
+
+## Less to type
+
+The first lines somebody types were the clumsiest. These all work now:
+"""
+
+nbCode:
+  let x = asarray([[1.0, 2.0], [3.0, 4.0]], dtFloat32)      # plain brackets, no @
+  echo zeros([2, 2], like = x)                              # the dtype and the backend of x
+  echo remainder(x, 3)                                      # a number where an array may stand
+  echo reshape(x, [-1])
+
+nbText: """
+The old spelling with `@` still works. The reasons are in [The first lines a user types](../the-first-lines/) and [A plain number in every function](../a-number-in-every-function/).
+
+## What is faster
+
+How many times NumPy's time an operation takes, on a cloud machine with an Intel processor, one thread, Nim 2. Below 1, narry is faster:
+
+| | 0.1.2 | 0.2 |
+|---|---:|---:|
+""" & row("a product of two tables, side 400", "product", "matmul(s, r)", 400) &
+  row("the same with `float32`", "product", "float32: matmul(f, f)", 400) &
+  row("a table times a vector, side 400", "product", "matmul(s, x)", 400) &
+  row("the largest of each row of ten", "reductions", "max(t, axis = 1)", 1_000_000) & &"""
+
+Not everything moved. On a million numbers the typical operation takes {short(now.typical(1_000_000))} times NumPy's time, and took {short(old.typical(1_000_000))}. The two runs were a day apart on two machines of the same kind, so only the ratios are compared.
+
+- **The product** goes in blocks, with a kernel as wide as the processor's registers, on Intel and AMD ([A product as wide as the processor](../a-product-as-wide-as-the-processor/)). A Mac, Nimony and a browser keep the loop they had.
+- **The first release build** of a small program takes 16 seconds where it took 41, and the CPU backend can also be linked as a library, from Nim or from C ([What a first build costs](../what-a-first-build-costs/)).
+- **In a browser**, `float32` and whole numbers no longer fall far behind `float64` ([Short rows](../short-rows/)).
+
+## The new name
+
+**nimarray is now narry**: an *n*, an *array*, and *nary a loop*. [From nimarray to narry](../from-nimarray-to-narry/) has the whole story, the band included.
+
+### What to change in a 0.1 program
+
+- **The name**, wherever it is typed: `import narry`, `requires "narry"`, the switches (`-d:narryStop`). An old switch is not an error, it is simply not read any more.
+- **A list that does not fit its dtype**: `asarray([1, 300], dtInt8)` now fails, as in NumPy 2, where it gave 1 and 44. For numbers that wrap around, use `astype`.
+
+We ran the 78 examples of the user guide of 0.1.2 on 0.2.0 with only the name changed, and they all work.
+
+## And play
+
+Side quests of these nineteen hours, each explained from scratch:
+
+| | |
+|---|---|
+| [Two drums that sound the same](../two-drums-that-sound-the-same/) | two shapes, one set of notes: eigenvalues you can hear |
+| [A planet lost, and found with least squares](../a-planet-lost-and-found/) | how Gauss told astronomers where to look |
+| [Name that tune](../name-that-tune/) | a song, much noise, and a guess |
+| [Roots that fly](../roots-that-fly/) | change one number by a billionth, and watch ten roots leave |
+| [How snow crystals grow](../how-snow-crystals-grow/) | four hundred years of asking why six |
+| [A snowflake with a crank](../a-snowflake-with-a-crank/) | the crystal on a Playdate, in black and white |
+
+"""
+
+nbText: &"""
+## What it cannot do yet
+
+- **Four names of the standard.** Three hand an array's memory to another library, and one makes no sense in Nim.
+- **Large decompositions quickly.** With 200 columns, `eigh` and `svd` take {slower("eigh(h)")} and {slower("svd(s)")} times as long as in NumPy, and `eig` {slower("eig(s)")} times.
+- **Threads**: narry's own backend uses one.
+- **Your own function** of one number, over a whole array.
+- **A GPU, and Python.** The GPU is the next phase of the [roadmap](../../roadmap/), and a Python package comes after it.
+
+## In numbers
+
+| | 0.1.2 | 0.2.0 |
+|---|---:|---:|
+| names of the standard | {before["done"].getInt} | {done} |
+| calls compared with NumPy's answer | {before["cases"].getInt.thousands} | {release["cases"].getInt.thousands} |
+| posts in the devlog | {before["posts"].getInt} | {release["posts"].getInt} |
+
+In between lie {release["commits"].getInt} changes to `main`. Of the calls, {release["loose"].getInt.thousands} may be a few roundings away from NumPy, because NumPy's own answer moves from one machine to another or because every number of the answer is a long sum, as in a Fourier transform. The others are the same to the last bit.
+Decompositions are not in that count: they have more than one right answer, so they are [judged by what they must satisfy](../when-two-decompositions-are-the-same/).
+
+What it took, in hours and in Pietro's own time, is in [What two releases took](../what-two-releases-took/).
+
+## Sources
+
+- The [changelog](https://github.com/pietroppeter/narry/blob/02d7a6b91fd0594e83acca57fa616ad45abd33b1/CHANGELOG.md) of 0.2.0, and the [release](https://github.com/pietroppeter/narry/releases/tag/v0.2.0).
+- The speeds: two runs of the [benchmark](../../benchmark/), {old.data["date"].getStr} and {now.data["date"].getStr}, both in the data of the posts.
+- Carl Eckart and Gale Young, *The approximation of one matrix by another of lower rank*, Psychometrika 1, 1936: cited for the theorem, not read for this post.
+- This repository: the posts linked above.
+"""
+
+nbAppScript "data/narry_0_2/app.nim"
+
+nbSave

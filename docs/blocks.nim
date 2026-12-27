@@ -16,7 +16,7 @@
 ##   fold at the end of a post (its data folder is already there)
 ## - `nbSvg svg, caption`: a drawing the page made itself (SVG text), with a caption
 ## - `nbArray a, caption`: a narry array, drawn by the library
-## - `nbFigure caption: code`: a drawing and, under it, the code that drew it, as written
+## - `nbFigure caption: code`: a drawing and, under the figure, the code that drew it, as written
 ## - `nbHowMade text`: the fold *How this picture was made* under a drawing: the steps in words, the
 ##   code (`codeOf(file, names)` takes it from the file that has it) and the references
 ## - `nbShown code, printed`: Nim code and what it prints, run elsewhere (the user guide's examples)
@@ -454,7 +454,7 @@ newNbBlock(NbCard of NbContainer):
       &"""<span class="head">{title}</span>""" & nbContainerToHtml(blk, nb) & "</div>"
 
 func kindTag*(kind: string): string =
-  ## The kind of a post or of a step (`research`, `plan`, `build`, `tooling`, `performance`, `side`)
+  ## The kind of a post or of a step (`research`, `plan`, `build`, `tooling`, `performance`, `side`, `release`)
   ## as a small tag: its word, and a tile in the colour of the kind. For a table cell or a
   ## sentence, as `status`.
   &"""<span class="kind {kind}">{kind}</span>"""
@@ -580,17 +580,10 @@ newNbBlock(NbSvg):
   svg: string
   caption: string
   code: string
-  codeOpen: bool
   number: int
   toHtml:
-    figureOpen("diagram", blk.number) & blk.svg & figureCaption(blk.caption, blk.number) &
-      (if blk.code.len > 0: "<details class=\"fold drawn\"" & (if blk.codeOpen: " open" else: "") & "><summary>The code of this figure</summary>" &
-                            "<pre><code class=\"nohighlight nim hljs\">" & highlightNim(blk.code) & "</code></pre></details>"
-       else: "") & "</figure>"
-
-template showFigureCode*() =
-  ## For a page about drawing: the code of each figure from here on is open, where other pages keep it folded.
-  nb.doc.context["figureCode"] = %true
+    (if blk.code.len > 0: "<pre class=\"drawn\"><code class=\"nohighlight nim hljs\">" & highlightNim(blk.code) & "</code></pre>" else: "") &
+      figureOpen("diagram", blk.number) & blk.svg & figureCaption(blk.caption, blk.number) & "</figure>"
 
 proc hiddenNames(code, source: string): seq[string] =
   ## The names in a figure's code that the notebook declares out of the reader's sight: at the start of a line, and so in no block of code.
@@ -607,13 +600,12 @@ proc hiddenNames(code, source: string): seq[string] =
 proc addSvg*(nb: var Nb, svg: string, caption = "", code = "") =
   doAssert svg.strip.startsWith("<svg"), "nbSvg: the text must be one <svg> element"
   doAssert "<script" notin svg.toLowerAscii, "nbSvg: no scripts in a drawing"
-  nb.add newNbSvg(svg = svg.strip, caption = caption, code = code.strip, codeOpen = nb.doc.context{"figureCode"}.getBool,
-                  number = nb.nextFigure)
+  nb.add newNbSvg(svg = svg.strip, caption = caption, code = code.strip, number = nb.nextFigure)
 
 template nbSvg*(tsvg: string, tcaption = "", tcode = "") =
   ## A drawing made by the page itself: SVG text written by code, shown inline with a caption in
   ## Markdown. A drawing takes its colours from the tokens (`currentColor`, `var(--primary)`).
-  ## `tcode` is the Nim that drew it, shown under the drawing.
+  ## `tcode` is the Nim that drew it, shown above the figure, outside its frame.
   nb.addSvg(tsvg, tcaption, tcode)
 
 proc siteDrawing*(options = drawOptions()): DrawOptions =
@@ -628,13 +620,22 @@ template nbArray*(a: Array, tcaption = "", options = drawOptions()) =
   nb.addSvg(draw(a, siteDrawing(options)), tcaption)
 
 template nbFigure*(tcaption: string, body: untyped) =
-  ## A drawing with its caption and, folded under them, the code that drew it, as it is written in the page. A name in it is
-  ## declared there, or in code the page shows: a reader cannot follow `draw(a)` without `a`, and the page does not build. The code is Nim whose last line gives the SVG text of a drawing, such as
+  ## A drawing with its caption and, above the figure and outside its frame, the code that drew
+  ## it, as it is written in the page: a code block like nimib's own. A name in it is declared there, or in code the page
+  ## shows: a reader cannot follow `draw(a)` without `a`, and the page does not build. The code is Nim whose last line gives the SVG text of a drawing, such as
   ## `draw(a, memory = true)`; the page takes the drawing's own colours away and gives it the
   ## colours of the look (`withoutStyle`).
   let figureCode = getCode(body)
   let unseen = hiddenNames(figureCode, readFile(nb.doc.thisFile.string))
   doAssert unseen.len == 0, "nbFigure: the reader cannot see " & unseen.join(", ") & ": declare it in the figure or in a block of code"
+  let figureSvg: string = block:
+    body
+  nb.addSvg(withoutStyle(figureSvg), tcaption, figureCode)
+
+template nbFigureCode*(tcaption: string, body: untyped) =
+  ## `nbFigure`, showing the whole call as it is written in the page, `nbFigure` and its caption included, as nimib's
+  ## `nimibCode` does: for a post that shows how its own pictures are asked for.
+  let figureCode = "nbFigure " & astToStr(tcaption) & ":\n" & getCode(body).strip(chars = {'\n'}).indent(2)
   let figureSvg: string = block:
     body
   nb.addSvg(withoutStyle(figureSvg), tcaption, figureCode)
@@ -919,7 +920,7 @@ template nbPipeline*(tstages: openArray[(string, Status, string)], label = "", k
 
 # ---------------------------------------------------------------------------------------- phases
 
-const postKinds* = ["research", "plan", "build", "tooling", "performance", "side"]
+const postKinds* = ["research", "plan", "build", "tooling", "performance", "side", "release"]
   ## `side` is a side quest (the page Side quests has the guidelines)
 
 type PhaseTile* = object
@@ -1081,7 +1082,7 @@ newNbBlock(NbKinds):
 const kindMeanings* = [("research", "what exists, and what it teaches"), ("plan", "what comes next"),
   ("build", "a piece of the library"), ("tooling", "what the work stands on"),
   ("performance", "how fast it is, and why"),
-  ("side", "a side quest")]
+  ("side", "a side quest"), ("release", "a version to install")]
   ## The kinds a post can have (`postKinds`), each with what it means, in a few words.
 
 template nbKinds*() =

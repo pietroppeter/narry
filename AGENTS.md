@@ -107,7 +107,13 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   passed over leaves (Pietro, 26 December 2026). What leaves goes to `docs/data/side_quests_gone.json`, with its reason.
 - **A release** (decision 0077): bump `narry.nimble`, `src/narry/version.nim` and `tests/test_version.nim`, add the
   section of `CHANGELOG.md`, run `nim r tools/installcheck.nim` and `sh tools/lengi.sh`, and merge. `vX.Y.Z` is tagged on a green
-  `main` when Pietro says so.
+  `main` when Pietro says so: he publishes the release on GitHub, which makes the tag. Send him the address of the release page with only the tag and the title in it,
+  and the notes apart, as a block to copy (an address that holds the notes too does not work).
+- **A release comes with its post** (Pietro, 27 December 2026), of kind `release`: one for each `0.x`, called `narry_0_x.nim`, and a patch such as 0.2.1 updates it. The first is the announcement: what narry is, and why. Every later
+  one says what happened since the release before: what a user can do now, with something to play with, what to change in a program, and what is missing. It is dated on the day and at the hour the release was published
+  (`gh api repos/pietroppeter/narry/releases`), also when it is written later, and says only what was true then: it keeps its numbers, counted on the tag, in its data folder. On the roadmap a release is a step of the phase it closes, and the post is that
+  step's `post`, so it has its place in the devlog and on the home page. What it says about Pietro is in his words, asked for and
+  never guessed. It is merged after his yes on a private preview.
 - **A thread's title follows its goal** (Pietro asked, 26 December 2026): it changes when the goal does, not at every step. A step keeps
   the `owner` it was claimed with, so the title a thread had before goes in the `was` column of `docs/devlog/data/what_two_releases_took/sessions.tsv`.
 - **The effort is counted, not logged** (the post *What two releases took*). What was done is in the roadmap, the pull requests and the posts. To count again, bring `sessions.tsv` and `said.json`
@@ -440,10 +446,11 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   drawing. It writes its own digits for a float, so the three targets draw the same text:
   keep it free of `$` on a float. A drawing has classes and no colour for its tiles;
   `drawCss()` has the rules, on CSS variables, and `docs/theme.nim` maps them to the tokens.
-- A page shows a drawing with `nbFigure "caption": draw(a, memory = true)`: the picture, the caption, and the code as it is
-  written in the page, folded (`showFigureCode()` keeps it open, for a page about drawing). **The reader must be able to follow the code**
+- A page shows a drawing with `nbFigure "caption": draw(a, memory = true)`: the code as it is
+  written in the page, as a code block like any other, then, under it, the picture with its caption in its
+  frame (Pietro, 25 December 2026: the code is never inside a figure, and it comes before what it draws). **The reader must be able to follow the code**
   (Pietro, 27 December 2026): an array it names is declared in the figure or in a block of code of the page, and the page does not build
-  otherwise. `nbArray(a, caption)` is the short form without the code. A post keeps a drawing of its
+  otherwise. `nbArray(a, caption)` is the short form without the code, for a page that is not about drawing. `nbFigureCode` shows the whole call, with `nbFigure` and its caption, as nimib's `nimibCode` does. A post keeps a drawing of its
   own only for what the library does not draw.
 - **A page can run Python** beside Nim: `import ../python`, then `nbPython` (the post *The last names*). It is for a post that shows narry and
   a Python library on the same numbers; the page's building then needs `python3` with NumPy, which `tools/setup.sh` installs. A block starts with
@@ -951,7 +958,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   the first three days have a letter in place of the hour. A post begun with a letter alone still builds if it is dated
   25 December 2026 or before, and gets its number in the next pull request that touches it. Two posts with one number fail the
   build.
-- Its second line is `## kind: research` (or `plan`, `build`, `tooling`, `performance` for one that is mainly about speed, `side` for a
+- Its second line is `## kind: research` (or `plan`, `build`, `tooling`, `performance` for one that is mainly about speed, `release`, `side` for a
   side quest). The kind is all a post has to say: the devlog list, the home page and the post
   itself show it as a tag with its word and its colour (`kindTag`, `nbPostCard`), and the
   roadmap does the same for a step.
