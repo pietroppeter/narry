@@ -353,6 +353,13 @@ jobs:
         with:
           path: _site
 
+  probe-safari:
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo safaridriver --enable && node tools/probe.mjs
+
   playground-safari:
     needs: pages
     runs-on: macos-15
