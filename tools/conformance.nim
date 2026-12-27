@@ -846,8 +846,7 @@ proc drawBefore(rng: RandomState; script: string) {.canFail.} =
 
 proc randoms(c: RefCase; backend: Backend; y: var Array; ok, notYet, lacking: var bool): bool {.canFail.} =
   ## The cases of the step Random numbers: a seed, what is drawn before, then one call of the
-  ## generator. True when the case is one of them. `notYet` when a number of the case does not
-  ## fit an `int` of the target (JavaScript's has 32 bits).
+  ## generator. True when the case is one of them.
   let f = c.function
   if not (f == "random_sample" or (f.len > 7 and f[0] == 'r' and f[1] == 'a' and f[2] == 'n' and
           f[3] == 'd' and f[4] == 'o' and f[5] == 'm' and f[6] == '_')):
@@ -892,11 +891,8 @@ proc randoms(c: RefCase; backend: Backend; y: var Array; ok, notYet, lacking: va
   elif f == "random_randint":
     let lo = arrayArg(c, "low").i[0]
     let hi = arrayArg(c, "high").i[0]
-    if not fitsInt(lo) or not fitsInt(hi):
-      notYet = true
-      return true
     let d = dtypeNamed(arg(c, "dtype").str, good)
-    if whole or d != dtInt64: y = rng.randint(int(lo), int(hi), dims, d, backend)
+    if whole or d != dtInt64 or not fitsInt(lo) or not fitsInt(hi): y = rng.randint(lo, hi, dims, d, backend)
     else: y = asarray(rng.randint(int(lo), int(hi)), backend = backend)
   elif f == "random_permutation":
     if hasArg(c, "n"): y = rng.permutation(arg(c, "n").intValue, backend)

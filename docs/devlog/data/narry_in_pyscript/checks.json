@@ -1,0 +1,2 @@
+{"about": "The package's tests on the wheel for a page, in Pyodide 314.0.8 under Node 22, on 27 December 2026; the seconds of the build of the wheel; bytes of the wheel, and of what the figure downloads (gzip -9).",
+ "tests": 217, "passed": 199, "gpu": 16, "compiled": 12.3, "wheel": 430667, "download": 6768975}

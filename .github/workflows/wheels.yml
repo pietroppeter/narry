@@ -76,6 +76,32 @@ jobs:
             build/suites/*.txt
             build/suites/told.json
 
+  # The wheel for a web page: Pyodide, which PyScript stands on (the post narry in PyScript). Its artifact is not called wheels-*, so a release
+  # does not publish it: that waits for Pietro's yes.
+  page:
+    name: pyodide
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      NIM_HOME: ${{ github.workspace }}/build/nim
+      NIM_NIGHTLY: 2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9   # as above
+      NIM_PREFIX: nim-2.4.4-
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh tools/setup.sh --only-nim
+      - name: Build the wheel, and run the package's tests in Pyodide
+        uses: pypa/cibuildwheel@v4.4.0
+        with:
+          package-dir: python
+        env:
+          CIBW_PLATFORM: pyodide
+          CIBW_BUILD: cp314-*
+          CIBW_ARCHS: wasm32
+      - uses: actions/upload-artifact@v4
+        with:
+          name: page-wheel
+          path: wheelhouse/*.whl
+
   release:
     if: github.event_name == 'release'
     needs: wheels

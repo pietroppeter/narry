@@ -1,0 +1,1 @@
+{"scikit-learn": "1.8.0", "numpy": "2.4.6", "answers": [{"model": "PCA", "apart": 8.881784197001252e-16}, {"model": "Ridge", "apart": 4.579669976578771e-16}]}

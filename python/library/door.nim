@@ -6,7 +6,8 @@
 import std/[json, tables]
 import narry
 import narry/dlpack
-from narry/backends/gpu as graphics import gpuLibrary, gpuName, gpuStrict, gpuCounts
+when declared(bkGpu):                                       # not in a web page: hatch_build.py leaves the backend out there
+  from narry/backends/gpu as graphics import gpuLibrary, gpuName, gpuStrict, gpuCounts
 import narry/draw as drawings
 import narry/defaults
 import narry/compat/cpubackend
@@ -297,7 +298,15 @@ proc call*(name: string; xs: seq[Array]; p: JsonNode): Answer =
 # ---- Random numbers: a generator is a handle too
 
 proc generator*(seed: JsonNode): RandomState =
-  if seed.kind == JInt: randomState(seed.getInt) else: randomState(seed.ints)
+  # a seed has 32 bits with no sign, more than an `int` holds in a web page
+  proc word(seed: JsonNode): uint32 =
+    let n = seed.getBiggestInt
+    if n < 0 or n > 4294967295: fail("a seed is between 0 and 4294967295, not " & $n)
+    uint32(n)
+  if seed.kind == JInt: return randomState(word(seed))
+  var words: seq[uint32]
+  for s in seed: words.add word(s)
+  randomState(words)
 
 proc random*(rng: RandomState; name: string; xs: seq[Array]; p: JsonNode): Answer =
   ## A draw. Without a `size` the shape has no axes, which takes the same numbers from the generator as a draw of one number.
@@ -311,7 +320,7 @@ proc random*(rng: RandomState; name: string; xs: seq[Array]; p: JsonNode): Answe
   of "standard_normal": @[rng.standardNormal(size, on)]
   of "normal": @[rng.normal(f"loc", f"scale", size, on)]
   of "exponential": @[rng.exponential(f"scale", size, on)]
-  of "randint": @[rng.randint(p["low"].getInt, p["high"].getInt, size, if p["dtype"].kind == JNull: fitted(dtInt64, on) else: dtypeOf(p["dtype"].getStr), on)]
+  of "randint": @[rng.randint(p["low"].getBiggestInt, p["high"].getBiggestInt, size, if p["dtype"].kind == JNull: fitted(dtInt64, on) else: dtypeOf(p["dtype"].getStr), on)]
   of "permutation": @[if xs.len > 0: rng.permutation(xs[0]) else: rng.permutation(p["n"].getInt, on)]
   of "shuffle": (rng.shuffle(xs[0]); @[])
   of "choice":
@@ -323,6 +332,18 @@ proc random*(rng: RandomState; name: string; xs: seq[Array]; p: JsonNode): Answe
   else: fail("narry's generator has no " & name)
 
 # ---- What answers with words: a drawing, and what an array says of its memory
+
+proc sayOfGpu(name: string; p: JsonNode): string =
+  when declared(bkGpu):
+    case name
+    of "open_gpu":
+      gpuLibrary(p["library"].getStr)
+      result = gpuName()
+    of "gpu_strict": gpuStrict(p["on"].getBool)
+    else:
+      let c = gpuCounts()
+      result = $(%*{"kernels": c.kernels, "lists": c.lists, "waits": c.waits, "rooms": c.rooms, "by_processor": c.byProcessor, "compiled": c.compiled})
+  else: fail("this narry was built without the GPU")
 
 proc say*(name: string; xs: seq[Array]; p: JsonNode): string =
   case name
@@ -338,13 +359,7 @@ proc say*(name: string; xs: seq[Array]; p: JsonNode): string =
     var there: seq[string]
     for d in DType: (if held(d, on): there.add name(d))
     $(%*{"held": there, "float": name(fitted(dtFloat64, on)), "complex": name(fitted(dtComplex128, on)), "int": name(fitted(dtInt64, on))})
-  of "open_gpu":
-    gpuLibrary(p["library"].getStr)
-    gpuName()
-  of "gpu_strict": (gpuStrict(p["on"].getBool); "")
-  of "gpu_counts":
-    let c = gpuCounts()
-    $(%*{"kernels": c.kernels, "lists": c.lists, "waits": c.waits, "rooms": c.rooms, "by_processor": c.byProcessor, "compiled": c.compiled})
+  of "open_gpu", "gpu_strict", "gpu_counts": sayOfGpu(name, p)
   else: fail("narry has no " & name)
 
 # ---- Numbers through the door

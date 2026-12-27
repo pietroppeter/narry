@@ -59,6 +59,8 @@ def _on(device):
     global _gpu
     if device is None:
         return _default
+    if device == "gpu" and "gpu" not in _backends:
+        raise RuntimeError("no array on a GPU here: in a web page narry for Python computes on the processor")
     if device not in _backends:
         raise ValueError(f"narry has no device {device!r}: it has {', '.join(_backends)}")
     if device == "gpu" and _gpu is None:

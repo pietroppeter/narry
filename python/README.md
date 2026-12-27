@@ -131,6 +131,7 @@ print(y.to_device("cpu"))       # or np.asarray(y)
   inverse, is an `xp.linalg.LinAlgError`, which is a `ValueError` too.
 - It has no dependencies but the one of the extra `gpu`, and one wheel serves every Python from 3.10 on its system, the free-threaded one included. Several
   threads may use the same arrays; one call computes at a time.
+- It runs in a web page too, with PyScript: [a page to copy](https://pietroppeter.github.io/narry/devlog/narry-in-pyscript/#in-your-own-page).
 - For a few numbers it is slower than NumPy, because each call goes through `ctypes`.
 
 ## Build it

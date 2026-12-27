@@ -691,6 +691,9 @@ TOWN
 .app-paint { display: block; width: 100%; aspect-ratio: 3 / 2; margin: 0 0 .6rem; border-radius: var(--sheet); }
 .app-line { display: block; width: 100%; min-height: 44px; margin-top: .3rem; padding: .45rem .6rem; resize: none; font: 500 16px/1.45 var(--mono); color: var(--ink); background: var(--paper);
   border: 1px solid var(--neutral-5); border-radius: var(--sheet); }
+/* a program typed in the page (the post narry in PyScript): its lines scroll sideways rather than fold */
+.app-program { white-space: pre; overflow-x: auto; resize: vertical; margin: .6rem 0 0; }
+.app-said { margin: .6rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .app-console { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .8rem 1.2rem; }
 .app-screen { flex: 1 1 280px; min-width: 0; max-width: 480px; width: 100%; height: auto; border: 6px solid var(--neutral-8); border-radius: var(--sheet); }
 .app-crank { flex: 0 0 132px; width: 132px; touch-action: none; cursor: grab; }
