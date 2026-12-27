@@ -40,6 +40,8 @@ type
 const sitePages* = [
   SitePage(group: "Use it", title: "User guide", href: "guide/", kind: nkNim,
            what: "Where to start: make an array, read and change it with brackets, compute with operators and functions, and why the syntax is what it is. Its examples run on Nim 2, on JavaScript and on Nimony."),
+  SitePage(group: "Use it", title: "For agents using narry", href: "for-agents/", kind: nkNim,
+           what: "What a coding agent reads before it writes a program with narry: how to work, what stops a program, and how to port one from NumPy."),
   SitePage(group: "Use it", title: "Reference", href: "api/", kind: nkNim,
            what: "Every name narry exports, with its signature and a small example, read from the source."),
   SitePage(group: "Use it", title: "narry in Python", href: "in-python/", kind: nkNim,
@@ -67,7 +69,7 @@ const sitePages* = [
   SitePage(group: "How it is made", title: "Switches", href: "switches/", kind: nkDone,
            what: "The compile switches the library reads, and the combinations that are tested."),
   SitePage(group: "How it is made", title: "For agents building narry", href: "agents/", kind: nkDone,
-           what: "The working rules of the repository, as the coding agents that build the library read them. A guide for agents that use narry is on the roadmap."),
+           what: "The working rules of the repository, as the coding agents that build the library read them."),
 ]
   ## The living pages, in the order of the home page. A new living page adds its line here.
 

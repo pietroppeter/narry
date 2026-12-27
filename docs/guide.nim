@@ -547,6 +547,10 @@ example "own/vectorize"
 say """
 Here it costs no more than the loop you would type, so it is the way to write a formula with a choice in
 it, or one that stops when it is close enough. A formula made of a few additions is faster with the operators.
+A formula that your program only learns while it runs, because somebody types it, is faster too when it is read once
+and each of its steps is done on whole arrays: [this figure](../devlog/type-a-formula/) does it.
+
+In your own function a NaN is your business: Nim's `min(NaN, 0.5)` is 0.5, where narry's `minimum` gives NaN.
 
 Your function and its form for arrays can share a name:
 """
