@@ -121,7 +121,7 @@ A program that compiles may still be wrong. QEMU, an emulator, has a board with 
 | pieces of memory asked for in a step | {int(narrow["pieces"].getFloat)} | {int(wide["pieces"].getFloat)} |
 | deepest stack | {narrow["stack"].getFloat / 1000:.1f} KB | {wide["stack"].getFloat / 1000:.1f} KB |
 
-Both grow the same crystal, with {ice} tiles of ice. An emulator counts instructions; it does not say how long they take, since a real processor also waits for its memory. Seconds need the console.
+Both grow the same crystal, with {ice} tiles of ice. An emulator counts instructions; it does not say how long they take, since a real processor also waits for its memory. The console [said it later](../a-snowflake-with-a-crank/): 402 ms for a step at first, and 8 ms once it was written for that processor.
 
 {int(narrow["pieces"].getFloat)} pieces of memory in a step is a lot of asking. An array has its shape, its strides and its numbers in separate pieces, and every view makes a few more. On a computer it is not seen. On a device that has little memory, it is the next thing to look at.
 """

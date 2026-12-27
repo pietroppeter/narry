@@ -1,6 +1,6 @@
 ## devlog: 25 Dec 2026 AR side.17 | A snowflake with a crank | A snow crystal that grows as you turn a crank, on a screen of black and white pixels. The same code runs in this page and on a Playdate, a small game console, and the crystal is NumPy's to the last bit.
 ## kind: side
-import std/[json, math, strformat, strutils]
+import std/[base64, json, math, strformat, strutils]
 import nimib
 import ../blocks
 import data/a_snowflake_with_a_crank/[check, still]
@@ -9,6 +9,17 @@ nbInit
 nb.usePost(toc = false)      # the crank comes first, then the contents
 let measured = parseFile(docsDir / "devlog" / "data" / "how_small_can_narry_get" / "measured.json")["crystal"]
 proc millions(dtype: string): string = formatFloat(measured[dtype]["instructions"].getFloat / 1e6, ffDecimal, 1)
+proc photo(file, label: string; wide, high: int): string =
+  ## A JPEG file as an SVG of its own.
+  let jpeg = readFile(docsDir / "devlog" / "data" / "a_snowflake_with_a_crank" / file)
+  &"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {wide} {high}\" width=\"{wide}\" role=\"img\" aria-label=\"{label}\">" &
+    &"<image width=\"{wide}\" height=\"{high}\" href=\"data:image/jpeg;base64,{encode(jpeg)}\"/></svg>"
+let console = parseFile(docsDir / "devlog" / "data" / "a_snowflake_with_a_crank" / "on_the_console.json")
+proc timings(): string =
+  result = "| A step | On the console | Instructions |\n|---|---|---|\n"
+  for row in console["steps"]:
+    result.add &"| {row[\"step\"].getStr} | {row[\"ms\"].getFloat:g} ms | {row[\"instructions\"].getFloat:g} million |\n"
+  result.add &"\nThe instructions are counted on the emulated processor. Painting takes another {console[\"paint\"].getInt} ms."
 nb.builtWith("docs/devlog/data/how_small_can_narry_get/start.c", "What an emulated processor needs before a program starts, and the counters this post reads.")
 
 nbText: """
@@ -96,23 +107,43 @@ nbText: """
 
 The crank says how many degrees it has moved since the last time, and six degrees are a step. If the hand is quicker than the processor, the steps wait their turn. With the crank folded in, the crystal grows by itself.
 
-The whole program, narry included, is a file of 231 KB as a Mac made it with Nim 2.4.2 and the SDK's own C compiler. In the Simulator a step takes 5 ms, on a Mac. How long a step takes on a real console is not known yet: the program writes it on the screen, under the
-number of steps.
+The whole program, narry included, is a file of 231 KB as a Mac made it with Nim 2.4.2 and the SDK's own C compiler. In the Simulator a step takes 5 ms, on a Mac. On a real console it took much longer.
+"""
+
+nbSvg(photo("console.jpg", "A yellow Playdate in a hand, its crank out. On the screen a white crystal with six arms, and beside it: narry, 510 steps, 8.2 ms a step, 5 ms to paint", 1100, 952),
+  "The crystal of *narry*, complete, on Pietro's Playdate. The photograph is Pietro's.")
+
+nbText: """
+### 402 milliseconds, then 8
+
+The game first ran on a real Playdate on 27 December, and a step took 402 ms: a crystal of 510 steps would have needed more than three minutes. The program writes the time on the screen, so each repair could be read there:
+
+""" & timings() & "\n\n" & """
+**The sums went the long way round.** narry wrote a sum of two `float32` as a sum of two `float64`, rounded at the end. The answer is the same, and a recent C compiler turns it into the one instruction it is. gcc 9, which built the game on the Mac, did not. This processor has no `float64`, so every sum became
+two conversions, a small program that adds, and a conversion back. Our emulator had not seen it, because we had built for it with gcc 13. narry now [writes the sum as `float32`](https://github.com/pietroppeter/narry/pull/392), and no compiler has anything to guess.
+
+**The memory is slow.** With that repaired, a step still cost some 1,400 cycles for each tile, for about ten sums. An operation on whole arrays walks over all of them, and the step had some twenty walks. The arrays do not fit in the processor's cache, so each walk waits for the memory again. Other developers
+[found the same](https://devforum.play.date/t/dirty-optimization-secrets-c-for-playdate/23011): a quick processor with slow memory.
+
+**So the console runs a loop.** It is the same step in one walk, three rows at a time, in the part of the memory that is fast, and it gives the same water in every tile, to the last bit. narry still draws the seed and the weather. The formulas on arrays are what this page runs. The game of today is in
+[a repository of its own](https://github.com/pietroppeter/playdate-snowflake); the code in this post is its first version.
+
+### One trap in the Simulator
 
 The Simulator taught us one thing. The first time it said *The game "Snowflake" could not be loaded*, and nothing more. For the Simulator, playdate-nim turns every check of Nim on, also the two that stop a program at an infinity or a NaN. narry starts from an infinity
 on purpose, to look for the largest number, so the program stopped before its first step. Two lines in the settings turn those two checks off. The build for the console never had them.
 
 ### Put it on yours
 
-You need the [Playdate SDK](https://play.date/dev/), which is free and has its own licence, [Nim](https://nim-lang.org) 2.4 or later, and a Mac (on Linux, change `dylib` to `so` in the script).
+You need the [Playdate SDK](https://play.date/dev/), which is free and has its own licence, [Nim](https://nim-lang.org) 2.4 or later, and a Mac.
 
 ```sh
-git clone https://github.com/pietroppeter/narry
-git clone https://github.com/samdze/playdate-nim
-sh narry/docs/devlog/data/a_snowflake_with_a_crank/console/build.sh "$PWD/playdate-nim"
+git clone https://github.com/pietroppeter/playdate-snowflake
+nimble install narry playdate
+sh playdate-snowflake/build.sh
 ```
 
-That makes `Snowflake.pdx` in the folder of the script. Open it with the Playdate Simulator. To move it to the console, connect it with its cable, unlock it, and choose *Upload Game to Device*: on a Mac under the Playdate button that appears in the lower right corner of the Simulator, on Linux in the *Device* menu.
+That makes `Snowflake.pdx` in the folder of the script. Open it with the Playdate Simulator. To move it to the console, connect it with its cable, unlock it, and choose *Upload Game to Device*, under the Playdate button that appears in the lower right corner of the Simulator.
 Without a cable, [play.date takes a zip of it](https://help.play.date/games/sideloading/) for a console registered to your account, and sends it over Wi-Fi.
 
 ## Why the page is not the console
@@ -122,7 +153,8 @@ and we found none ready for a program of ours. [One site](https://emulators.org/
 
 ## What this taught narry
 
-- **A program written for a computer runs on a console as it is.** What had to be chosen was the dtype, and that is one argument.
+- **A program written for a computer runs on a console as it is, but not at once quickly.** The dtype is one argument. For the speed, the step had to become one walk over the memory: a formula that narry runs in one loop would do that by itself, and today only Nimony can ([one loop](../a-plugin-that-knows-arrays/)).
+- **Look at what the user's compiler makes, not only ours.** The slow sums were invisible with a newer gcc.
 - **`float32` is worth keeping good.** It was the dtype for large data; it is also the one for small machines. That it agrees with NumPy to the last bit, over hundreds of steps, was not a given.
 - **It cannot run under Nim's checks for infinities and NaNs** (`--infChecks:on`, `--nanChecks:on`). They are off unless a program asks, and an array library needs both numbers. The [user guide](../../guide/) now says so.
 - **It is large for what it does**, and why is in [How small can narry get?](../how-small-can-narry-get/), which also has the step that would make it smaller.
