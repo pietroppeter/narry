@@ -1,6 +1,6 @@
 ## A snow crystal that grows on a hexagonal grid, and the weather that a name makes: the model of
 ## Clifford Reiter's "A Local Cellular Model for Snow Crystal Growth" (2005), written with narry.
-## The post nimarray 0.1 shows it; app.nim is the figure to press, check.nim checks it.
+## The post narry 0.1 shows it; app.nim is the figure to press, check.nim checks it.
 import narry
 
 const

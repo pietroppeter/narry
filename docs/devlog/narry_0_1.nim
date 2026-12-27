@@ -140,7 +140,7 @@ nbText: &"""
 **Where it goes**: linear algebra and Fourier transforms are the next phase of the [roadmap](../../roadmap/). Then SciPy, then scikit-learn: those are the goals. 
 
 **And from Python**, as a preview: scikit-learn's own logistic regression already runs on narry arrays, with Arraymancer behind them if you like, and finds the same coefficients as with NumPy. It was run from a build made by hand: there is no Python package yet, but
-[here is how it works](../nimarray-for-python/#with-arraymancer-behind-it).
+[here is how it works](../narry-for-python/#with-arraymancer-behind-it).
 
 It is an experiment, and it is young: [section 7](#what-it-cannot-do-yet) says what is missing.
 

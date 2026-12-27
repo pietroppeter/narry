@@ -1,5 +1,5 @@
 ## Snow in the air: where every flake is, in arrays. One step moves them all, with gusts from Perlin's
-## noise. app.nim draws them where this says; the post nimarray 0.1 explains it.
+## noise. app.nim draws them where this says; the post narry 0.1 explains it.
 import narry
 
 type Snow* = object

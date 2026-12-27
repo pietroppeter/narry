@@ -1,4 +1,4 @@
-## The snowflake to press of the post *nimarray 0.1*, compiled with `nim js` when the page is built:
+## The snowflake to press of the post *narry 0.1*, compiled with `nim js` when the page is built:
 ## flake.nim and snowfall.nim on real arrays, in the reader's browser. states.nim says what comes after what.
 ## The page calls `firstPanel` for what is shown before.
 import std/strutils
