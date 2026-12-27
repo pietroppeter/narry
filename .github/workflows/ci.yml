@@ -265,6 +265,37 @@ jobs:
       - name: narry's tests in ${{ matrix.browsers }}
         run: sh tools/browser.sh ${{ matrix.browsers }}
 
+  wide:   # for the step wide-elsewhere, once: removed before the merge
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      NIM_HOME: ${{ github.workspace }}/build/nim
+      NIM_NIGHTLY: 2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9
+      NIM_PREFIX: nim-2.4.4-
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sh tools/setup.sh --only-nim
+          echo "$NIM_HOME/bin" >> "$GITHUB_PATH"
+          mkdir -p build
+      - uses: astral-sh/setup-uv@v6
+      - name: The same bits
+        run: nim c -r --hints:off --warnings:off -d:release tests/test_wide.nim && nim c -r --hints:off --warnings:off tests/test_wide.nim
+      - name: The times
+        run: |
+          D=docs/devlog/data/a_product_as_wide_as_the_processor
+          cp $D/sweep.nim $D/sweep_numpy.py build/
+          cd build && nim c -d:release --hints:off --warnings:off --path:../src sweep.nim
+          S="8x8x8 12x12x12 16x16x16 24x24x24 48x48x48 100x100x100 200x200x200 400x400x400 1000x1000x1000 400x400x400T 1797x64x10 12x500x500 500x2x500 20x20x2000 2000x20x20 100000x20x8"
+          F="float32 16x16x16 48x48x48 100x100x100 400x400x400 1000x1000x1000"
+          export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+          for p in 1 2 3; do ./sweep $S | sed "s/^/ours | /"; ./sweep $F | sed "s/^/ours | /"
+            uv run -q --with numpy==2.5.5 python sweep_numpy.py $S | sed "s/^/numpy | /"; uv run -q --with numpy==2.5.5 python sweep_numpy.py $F | sed "s/^/numpy | /"; done
+
   pages:
     runs-on: ubuntu-24.04
     steps:
