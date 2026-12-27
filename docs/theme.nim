@@ -723,7 +723,16 @@ svg.orbit { display: block; width: 100%; max-width: 480px; height: auto; margin:
 .app-axis-name small { display: block; font-weight: 500; font-size: .76rem; color: var(--neutral-8); }
 .app-axis .app-step { flex: 0 0 44px; padding: 0; font-size: 1.05rem; }
 .app-axis .app-value { flex: 0 0 5.4rem; text-align: center; font: 500 .8rem/1.2 var(--mono); color: var(--ink); }
-.app-axis button:disabled { opacity: .35; cursor: default; }
+.app-axis button:disabled, .app-buttons button:disabled { opacity: .35; cursor: default; }
+/* a guessing game (the post A walk in the snow, made from numbers): a square for each guess, by what it was and what was said */
+.app-guesses { width: 100%; max-width: 420px; margin: .3rem 0 .6rem; border-collapse: collapse; table-layout: fixed; font: 500 .84rem/1.4 var(--display); }
+.app-guesses th { padding: .3rem .4rem .3rem 0; text-align: left; font-weight: 600; color: var(--ink); }
+.app-guesses tr > :first-child { width: 5.6rem; }
+.app-guesses tr + tr td { height: 4.2rem; padding: .35rem .45rem; vertical-align: top; border: 1px solid var(--line); color: var(--neutral-8); }
+.app-guesses b { font-family: var(--mono); font-weight: 600; color: var(--ink); }
+.app-squares { display: flex; flex-wrap: wrap; gap: 3px; margin-top: .3rem; }
+.app-squares i { width: 12px; height: 12px; background: var(--success); }
+.app-squares .fooled { background: var(--secondary); } .app-squares .doubted { background: var(--warning); }
 /* a picture painted pixel by pixel on a canvas, two of them side by side, and a slider between − and + */
 .app-greys { margin: .5rem 0; }
 .app-greys svg, .app-greys canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
