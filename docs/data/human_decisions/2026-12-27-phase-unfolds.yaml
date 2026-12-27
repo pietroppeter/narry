@@ -1,0 +1,19 @@
+# A phase on the home page unfolds its posts.
+- at: 2026-12-27 07:29
+  phase: 6
+  about: look
+  context: "Pressing a phase on the home page led to its section of the roadmap. He follows the work through the devlog."
+  decision: "The roadmap is too wordy there: a phase unfolds its posts, with an animation. He pressed a preview before it was merged."
+  kind: steer
+  weight: own
+  toward: simple
+  source: HGAxRnpiryPMFmMW4AJWg2
+- at: 2026-12-27 07:41
+  phase: 6
+  about: look
+  context: "In the first preview the newest post of a phase came first, and a row had only its number and its title."
+  decision: "The posts in the order they were written, and the devlog's summary within reach, since a title alone can be cryptic. How was left open: a press on a row shows it. The Devlog page stays as it is."
+  kind: review
+  weight: own
+  corrects: "newest first, and titles alone"
+  source: HuzvWAg93RQzwSuQs8PEUV

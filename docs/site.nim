@@ -148,21 +148,27 @@ func status*(p: Phase): Status =
     if s.status != stPlanned: return stStarted
   stPlanned
 
-proc atAGlance*(phases: seq[Phase], roadmap = ""): seq[PhaseTile] =
-  ## The phases for `nbPhases`, each linked to its section of the roadmap page (`roadmap` is the way there).
+proc atAGlance*(phases: seq[Phase], roadmap = "", unfold = false): seq[PhaseTile] =
+  ## The phases for `nbPhases`, each linked to its section of the roadmap page (`roadmap` is the way there);
+  ## with `unfold`, each has its posts too, as the devlog counts them (`postPhases`).
   ## A tile has the kind of the step's post, as in the devlog: a step planned as `build` may end in a post on `performance`.
   ## Not when the post is a side quest: a step of a phase was planned, and the side quests are counted beside them.
+  let posts = devlogPosts()
   var written: Table[string, string]
-  for post in devlogPosts():
+  for post in posts:
     if post.kind != "side": written[post.slug] = post.kind
-  var quests: CountTable[string]
-  for quest in loadAlong().steps:
-    if quest.status == stDone: quests.inc quest.beside
+  let phaseOf = if unfold: postPhases() else: initTable[string, string]()
+  let along = loadAlong().steps
   for p in phases:
     doAssert p.gives.len > 0, "roadmap.json: phase " & p.id & " needs `gives`: what it gives a reader, in a line"
-    var tile = PhaseTile(title: p.title, gives: p.gives, status: p.status, side: quests.getOrDefault(p.id),
+    var tile = PhaseTile(title: p.title, gives: p.gives, status: p.status,
                          href: roadmap & "#" & slugify("Phase " & p.id & ": " & p.title))
+    for quest in along:
+      if quest.status == stDone and quest.beside == p.id: tile.quests.add quest.post
     for s in p.steps:
-      tile.steps.add (written.getOrDefault(s.post, s.kind), s.status)
+      tile.steps.add (written.getOrDefault(s.post, s.kind), s.status, s.post)
       if s.status == stStarted: tile.now.add s.title
+    for i in countdown(posts.high, 0):   # they come newest first; a phase is told from its start
+      let post = posts[i]
+      if phaseOf.getOrDefault(post.slug) == p.id: tile.posts.add (post.slug, post.title, post.lede, post.kind, post.reference)
     result.add tile

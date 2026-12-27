@@ -217,12 +217,12 @@ body > header { padding: .5rem 0 0; }
 /* the kind of a post or of a step (kindTag, nbPostCard in blocks.nim): its word on a tag, with
    a small tile in the colour of the kind; the same colour edges the card of a post. The word is
    always there, so the colour is never the only sign. */
-.kind, .kind-tile, .note.post, .mosaic i, .phase-kinds i { --kind: var(--neutral-6); }
-.kind.build, .kind-tile.build, .mosaic i.build, .phase-kinds i.build, .note.post.build { --kind: var(--primary); }          /* the library grows: the colour of what is built */
-.kind.research, .kind-tile.research, .mosaic i.research, .phase-kinds i.research, .note.post.research { --kind: var(--secondary); }  /* what exists, and what it teaches */
-.kind.side, .kind-tile.side, .mosaic i.side, .phase-kinds i.side, .note.post.side { --kind: var(--warning); }            /* a side quest */
-.kind.performance, .kind-tile.performance, .mosaic i.performance, .phase-kinds i.performance, .note.post.performance { --kind: color-mix(in oklab, var(--primary) 45%, var(--warning)); }  /* how fast, and why: between the purple and the gold */
-.kind.tooling, .kind-tile.tooling, .mosaic i.tooling, .phase-kinds i.tooling, .note.post.tooling { --kind: var(--success); }      /* what the work stands on; plan stays grey until there is a plan post */
+.kind, .kind-tile, .note.post, .mosaic i, .phase-kinds i, .posts i { --kind: var(--neutral-6); }
+.kind.build, .kind-tile.build, .mosaic i.build, .phase-kinds i.build, .posts i.build, .note.post.build { --kind: var(--primary); }          /* the library grows: the colour of what is built */
+.kind.research, .kind-tile.research, .mosaic i.research, .phase-kinds i.research, .posts i.research, .note.post.research { --kind: var(--secondary); }  /* what exists, and what it teaches */
+.kind.side, .kind-tile.side, .mosaic i.side, .phase-kinds i.side, .posts i.side, .note.post.side { --kind: var(--warning); }            /* a side quest */
+.kind.performance, .kind-tile.performance, .mosaic i.performance, .phase-kinds i.performance, .posts i.performance, .note.post.performance { --kind: color-mix(in oklab, var(--primary) 45%, var(--warning)); }  /* how fast, and why: between the purple and the gold */
+.kind.tooling, .kind-tile.tooling, .mosaic i.tooling, .phase-kinds i.tooling, .posts i.tooling, .note.post.tooling { --kind: var(--success); }      /* what the work stands on; plan stays grey until there is a plan post */
 .kind { display: inline-flex; align-items: center; gap: .4em; padding: .1rem .5rem; white-space: nowrap; vertical-align: .05em;
   font: 600 .72rem/1.5 var(--display); letter-spacing: .07em; text-transform: uppercase; color: var(--ink);
   background: color-mix(in oklab, var(--kind) 16%, var(--paper)); border-radius: var(--sheet); }
@@ -387,28 +387,47 @@ details.fold[open] > summary { border-bottom: 1px dashed var(--line); margin-bot
 
 /* the phases at a glance: a sheet each, with a small tile for every step */
 .phases { display: grid; gap: .6rem; margin: 1.4rem 0; padding: 0; list-style: none; }
-.phases li { position: relative; margin: 0; padding: .7rem 1rem .75rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--sheet); }
-.phases li.started { border: 2px solid var(--primary); }   /* no purple behind the tiles: purple is a kind */
-.phases p { margin: 0; }
+.phases > li { position: relative; margin: 0; padding: .7rem 1rem .75rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--sheet); }
+.phases > li.started { border: 2px solid var(--primary); }   /* no purple behind the tiles: purple is a kind */
+.phases .name, .phases .gives, .phases .now { display: block; margin: 0; }
 .phases .name { font: 650 1.02rem/1.3 var(--display); }
 .phases .name a { color: var(--ink); text-decoration: none; }
 .phases .name a::before { content: ""; position: absolute; inset: 0; }   /* the whole sheet is the link */
 .phases .name a::after { content: " →"; color: var(--secondary); }
-.phases li:hover { border-color: var(--secondary); }
-.phases li:focus-within { outline: 2px solid var(--secondary); outline-offset: 2px; }
+.phases > li:hover { border-color: var(--secondary); }
+.phases > li:focus-within:not(:has(details)), .phases summary:focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
 .phases .name a:focus-visible { outline: none; }
 .phases .gives { font-size: .92rem; line-height: 1.45; margin-top: .15rem; }
 .phases .now { font: 600 .84rem/1.4 var(--display); margin-top: .3rem; }
 .phases .steps { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-top: .5rem; }
 .phases .mosaic { display: flex; flex-wrap: wrap; gap: 3px; }
-.mosaic i, .phase-kinds i { box-sizing: border-box; width: .82rem; height: .82rem; flex: none; border: 1.5px solid var(--kind); }
-.mosaic i.done, .phase-kinds i.done { background: var(--kind); }
+.mosaic i, .phase-kinds i, .posts i { box-sizing: border-box; width: .82rem; height: .82rem; flex: none; border: 1.5px solid var(--kind); }
+.mosaic i.done, .phase-kinds i.done, .posts i.done { background: var(--kind); }
 .mosaic i.started { background: linear-gradient(to top, var(--kind) 50%, transparent 50%); }
 .mosaic i.blocked { border-style: dashed; }
 .phase-kinds { display: flex; flex-wrap: wrap; gap: .3rem .95rem; margin: 1.2rem 0 -.6rem; padding: 0; list-style: none; }
 .phase-kinds li { display: flex; align-items: center; gap: .4rem; margin: 0; font: 600 .82rem/1.4 var(--display); color: var(--neutral-8); }
 .phases .steps + .steps { margin-top: .4rem; }   /* the side quests, on a row of their own */
 .phases .count { flex: none; color: var(--muted); font: 600 .78rem/1 var(--display); font-variant-numeric: tabular-nums; }
+/* a phase that unfolds its posts: the whole sheet is pressed, and the squares fly to their rows (phases_app.nim) */
+.phases > li:has(details) { padding: 0; }
+.phases > li > details > summary { display: block; padding: .7rem 1rem .75rem; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.phases summary::-webkit-details-marker { display: none; }
+.phases summary .name::after { content: "▸"; display: inline-block; margin-left: .45em; color: var(--secondary); transition: transform .3s ease; }
+.phases > li > details[open]:not(.closing) .name::after { transform: rotate(90deg); }
+.phases .mosaic i[data-post] { transition: opacity .3s ease; }
+.phases > li > details[open]:not(.closing) .mosaic i[data-post] { opacity: .28; }   /* the square has gone to its row */
+.phases .posts { margin: 0; padding: 0; list-style: none; border-top: 1px dashed var(--line); }
+.phases .posts li { margin: 0; }
+.phases .posts summary { display: flex; align-items: baseline; gap: .7rem; padding: .5rem 1rem; color: var(--ink); font: 600 .95rem/1.4 var(--display); cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.phases .posts .words { position: relative; flex: 1; padding-right: 1.3rem; }
+.phases .posts .words::after { content: "▸"; position: absolute; right: 0; top: .15rem; color: var(--secondary); font-size: .8rem; transition: transform .2s ease; }
+.phases .posts details[open] .words::after { transform: rotate(90deg); }
+.phases .posts p { margin: 0; padding: 0 1rem .8rem calc(1rem + .82rem + .7rem); font-size: .92rem; line-height: 1.5; }
+.phases .posts summary:hover { background: var(--secondary-soft); }
+.phases .posts i { position: relative; z-index: 2; top: .08em; }
+.phases .posts .ref { margin-right: .35em; color: var(--muted); font: 500 .8rem var(--mono); }
+.phases .more { margin: 0; padding: .5rem 1rem .8rem; font: 600 .84rem var(--display); }
 
 /* a status, in words and a colour */
 .status { font: 600 .76rem var(--display); letter-spacing: .03em; padding: .1rem .5rem; white-space: nowrap; background: var(--shade); border-radius: 999px; }
@@ -442,7 +461,7 @@ details.built-file > p, p.built-file { font-size: .86rem; overflow-wrap: anywher
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .cards .note, details.fold > summary::before { transition: none; }
+  .cards .note, details.fold > summary::before, .phases summary .name::after, .phases .posts .words::after, .phases .mosaic i { transition: none; }
 }
 @media print {
   .look, .masthead .repo, .rv-enter .rv-toggle { display: none; }
