@@ -90,9 +90,9 @@ nbCode:
   echo t.blockAt(@[2, 0], @[3, 0])  # rows 2 and 0, then their columns 3 and 0
   echo t[…, 0]                    # every axis not named, then the first item
 
-var picked: seq[int]
-for k in 0 ..< 3: picked.add toInt(t.pointsAt(rows, cols)[k])   # in `arange` the items are their own places
 nbFigure "The three items that `t.pointsAt(rows, cols)` reads are marked: one in each row, not a block.":
+  var picked: seq[int]
+  for k in 0 ..< 3: picked.add toInt(t.pointsAt(rows, cols)[k])   # in `arange` the items are their own places
   draw(t, mark = picked)
 
 nbText: """

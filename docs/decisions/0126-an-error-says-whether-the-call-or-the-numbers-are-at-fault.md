@@ -4,14 +4,14 @@ domain: The design of the library
 status: proposed
 date: 2026-12-26
 touches: what a user types
-look: "One type of error, as before, with a new field: `e.kind` is `aeCall` or `aeNoAnswer`. The other way is a second type of error, as NumPy has (`LinAlgError`), which a program catches by its name."
+look: "One type of error, as before, with a new field: `e.kind` is `aeCall` or `aeNoAnswer`. The other way, which we now recommend, is a second type of error that is an `ArrayError` too, as NumPy has `LinAlgError`: a program catches it by its name."
 ---
 
 ## Context
 
 narry raises one error, `ArrayError`, with a message (decision 0019). A program that catches it could tell what had happened only by reading the message. scikit-learn needs to know one thing: when a table has no inverse it tries another way, and any other error is a mistake to show. The Python try-out looked for the words *has no inverse* in the message, so a better sentence would have broken it.
 
-NumPy has a type of its own for that, `LinAlgError`. On Nimony a procedure that can fail names the error it raises, `{.raises: ArrayError.}`, and it names one: a second type would have to be declared by everything that calls `inv`.
+NumPy has a type of its own for that, `LinAlgError`. This record first said that a second type would have to be named, on Nimony, by everything that calls `inv`. That was wrong (27 December 2026): a type that inherits from `ArrayError` is covered by `{.raises: ArrayError.}` on both compilers. So a second type, `NoAnswerError`, is possible, and it is what we now recommend to Pietro: the errors a program does not catch go on by themselves, where with a field it has to raise them again. The post [*The last names*](https://pietroppeter.github.io/narry/devlog/the-last-names/) has the two side by side.
 
 ## Decision
 

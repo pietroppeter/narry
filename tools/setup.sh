@@ -9,7 +9,7 @@
 #    latest-version-2-4) goes into $NIM_HOME (default ~/.local/nim). GitHub, not nim-lang.org,
 #    because sandboxes often block nim-lang.org.
 # 2. PCRE, which nimib's markdown loads at run time (Debian/Ubuntu, with apt).
-# 3. The pages' dependencies at the commits of deps.lock, into deps/ (not committed).
+# 3. The pages' dependencies at the commits of deps.lock, into deps/ (not committed), and NumPy for python3.
 # 4. Nimony at the commit of reference/PIN, built from source into $NIMONY_HOME (default
 #    ~/.local/nimony); about five minutes the first time, skipped when that commit is built.
 #
@@ -75,6 +75,16 @@ grep -v '^#' deps.lock | while read -r name url commit _; do
   fi
   log "  $name $(echo "$commit" | cut -c1-7)"
 done
+# NumPy, for a page that shows Python beside narry (docs/python.nim). DLPack as such a page uses it came with NumPy 2.1
+if command -v python3 >/dev/null 2>&1; then
+  if ! python3 -c 'import sys, numpy; sys.exit(tuple(map(int, numpy.__version__.split(".")[:2])) < (2, 1))' >/dev/null 2>&1; then
+    log "NumPy 2.1 or later not found for python3: installing it with pip"
+    python3 -m pip install -q --user --break-system-packages 'numpy>=2.1' >/dev/null 2>&1 || python3 -m pip install -q --user 'numpy>=2.1' ||
+      log "WARNING: could not install NumPy; the pages need it"
+  fi
+else
+  log "WARNING: python3 not found; a page runs some Python"
+fi
 # 4. Nimony at the pin
 nimonyCommit=$(grep '^NIMONY=' reference/PIN | cut -d= -f2)
 if [ "$withNimony" = 1 ]; then
