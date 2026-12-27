@@ -47,6 +47,8 @@ proc cloud(way: string): float = parseFloat(found("cloud.txt", "", "processor", 
 proc page(who: string; side: int): float = parseFloat(found("mac.txt", "Chrome", who, $side)[0])
 proc probe(who: string; together: int): seq[string] = found("mac.txt", "Chrome, one generation", who, $together)
 
+proc machine(who: string): float = parseFloat(found("turing_mac.txt", "", who)[0]) / 1000    # seconds for a step of the Turing machine
+proc golly(what: string): float = parseFloat(found("golly.txt", "", what)[0]) / 1000
 proc largest(who: string): string =
   ## The largest side that a run could play at 60 generations a second, and "or more" when no larger one was tried.
   var fits, last = ""
@@ -84,6 +86,18 @@ proc gunPicture(): string =
 let speedup = page(byHand, 1024) / page(oneCell, 1024)
 let mostCells = 16384 * 16384
 
+const
+  pageKernel = "the kernel in a page, 32 cells in a number"
+  tunedLoop = "a tuned loop on one core, 32 cells in a number"
+  billion = 32768                    ## the side of the largest board that turing_page.nim played
+  computer = (78_000.0, 51_000.0)    ## where the cells of Loizeau's computer are dense: the rest is gliders that got away
+  instruction = 2_003_880.0          ## generations, from its document
+  lispStep = 3_724_032_866_304 div 4425   ## generations of print.lisp, by the instructions it runs
+
+let billionMs = parseFloat(found("turing_mac.txt", "", "a generation of 32768 by 32768 cells")[0])
+let hours = computer[0] * computer[1] / float(billion * billion) * billionMs * instruction / 3.6e6    # worked out, not run
+let screen = 960.0 * 640.0 / (1024.0 * 1024.0)       # the board of the first figure, beside one of 1,024 by 1,024
+
 nbText: &"""
 ## The short version
 
@@ -92,6 +106,9 @@ nbText: &"""
 - **The boards are the same as narry's**, every cell, after 100 generations and six ways to compute them.
 - **The largest board is a matter of packing.** With one cell in each number, a Mac's GPU played {largest(oneCell).replace(" or more", "")} by {largest(oneCell).replace(" or more", "")} cells, 60 generations a second, in a browser. With 32 cells in each number it
   played {insertSep($mostCells, ',')} cells, and took {digits(page(manyCells, 16384))} milliseconds for a generation.
+- **What can we do now that we could not?** Watch, and touch, boards that were too large to move. In a page a processor keeps up with a board of 512 by 512 cells, and the GPU with one of
+  {insertSep($billion, ',')} by {insertSep($billion, ',')}, over a billion. Nothing became possible that a processor cannot do more slowly. [More below](#what-can-we-do-now-that-we-could-not-before).
+- **Does it run a computer?** Yes: people have built computers out of these cells, and one step of the oldest we found took {digits(machine(pageKernel))} seconds on the Mac's GPU. But the GPU is not what makes it possible. [An idea of 1984 does it far better](#can-it-run-a-computer).
 - For narry it found one weak point, the memory of arrays in a web page, and it answers an old question: a special request to count neighbours is **not** worth having.
 
 ## Play it
@@ -244,6 +261,47 @@ All the boards were the same, with 6,378 cells alive at the end.
 
 **The kernel is {int(round(speedup))} times as fast as a loop in the same page**, and with 32 cells in a number there is no contest at all. The side of 16,384 is where we stopped asking, not where the GPU did. Each of those two boards takes 32 megabytes, and as single cells they would take a gigabyte each.
 
+## What can we do now that we could not before?
+
+Nothing that a processor cannot do more slowly: it gives the same cells, only later. What changes is which boards you can watch, and touch, while they live. That is a large change in a page, and a smaller one outside it.
+
+**In a page.** The board of [the first figure](#figure-1) has 614,400 cells, and at its top speed it asks for 960 generations a second. On the Mac, the loop in JavaScript could give {int(1000.0 / (page(byHand, 1024) * screen))}, and the kernel over {int(1000.0 / (page(oneCell, 1024) * screen) / 1000.0)},000.
+So there is time left for the trail, for the picture and for your finger. With 32 cells in a number the same GPU also played a board of {insertSep($billion, ',')} by {insertSep($billion, ',')} cells, over a billion, in {digits(billionMs)} milliseconds a generation. The loop in the page keeps up with {largest(byHand)} by {largest(byHand)}, four thousand times fewer.
+
+**With narry's arrays, less.** Compiled with C, on a board of a million cells the GPU backend is behind the CPU backend with one cell in a number, and about level with 32. On four million cells it is {digits(machine("narry on the processor, 32 cells in a number") / machine("narry on the GPU, 32 cells in a number"))} times as fast. So for this game the backend saves time, and it is the kernel written by hand that opens the door.
+Where each number needs more arithmetic, the arrays gain more: [a model that learns from 100,000 rows and 8 classes](../a-model-that-learns-on-a-gpu/) takes about a quarter of the time.
+
+**Against the best a processor can do, less again.** A loop in C with 32 cells in a number, tuned for the compiler, is only {digits(machine(tunedLoop) / machine(pageKernel))} times slower than the kernel on a board of 2,048 by 2,048, on one core.
+
+## Can it run a computer?
+
+Yes, and people have built several, out of nothing but living cells. A glider is a bit: a stream of gliders is a wire, where a glider that comes is a 1 and one that is missing is a 0. Guns that shoot them are the clock. Where two streams cross, the gliders destroy each other, and that is enough to make *and*, *or* and *not*.
+
+| who built it | the board, in cells | generations for one step |
+| --- | ---: | ---: |
+| Paul Rendell, 2000: a Turing machine, the simplest computer there is | 1,714 by 1,647 | 11,040 |
+| Nicolas Loizeau, 2016: 8 bits, with a memory and a program to write | about 78,000 by 51,000 | 2,003,880 |
+| Hikaru Ikuta, 2022: runs Lisp, on a computer that grew out of one made for Tetris | 1,982,464 by 86,740,992 | about {lispStep div 1_000_000} million |
+
+We ran the oldest. One step of it, with narry and with the kernel, leaves 36,658 cells alive, and Golly, the program that people use for this game, says the same number.
+
+| one step of the Turing machine | seconds |
+| --- | ---: |
+| narry on the processor, 32 cells in a number, C | {digits(machine("narry on the processor, 32 cells in a number"))} |
+| narry on the GPU, 32 cells in a number, C | {digits(machine("narry on the GPU, 32 cells in a number"))} |
+| a tuned loop on one core, C | {digits(machine(tunedLoop))} |
+| the kernel, in a page | {digits(machine(pageKernel))} |
+| Golly's HashLife, on one core of another machine | {digits(golly("Turing machine, 1 step, HashLife"))} |
+
+**So it is doable here, and it is not the GPU that unlocks it.** Rendell's machine ran on the processors of 2000. What the GPU adds is the machine in a page, at a speed where you can watch it work: with a loop in JavaScript a step would take about {int(round(page(byHand, 1024) * 4 * 11040 / 60000))} minutes.
+
+**The last line of that table is a better idea, not a better chip.** Bill Gosper published HashLife in 1984. It cuts the board into squares, and remembers for every square it has met what becomes of its middle. When the same square turns up again, anywhere and at any time, the answer is already there. A computer made of cells repeats itself all day.
+So a hundred steps take Golly {digits(golly("Turing machine, 100 steps, HashLife"))} seconds, hardly more than one.
+
+With Loizeau's computer the gap is enormous. Our kernel would need about {int(round(hours))} hours for one instruction, which we worked out from the board of a billion cells and did not run. Golly took {int(round(golly("the computer, 1 instruction, HashLife")))} seconds. The Lisp computer is out of reach for a kernel that visits every cell, and even Golly took over six hours, on the author's own machine, to print 3 times 14.
+
+HashLife has nothing to remember where nothing repeats, such as a board of random cells or one that you draw on. There the GPU is at home.
+
 ## Why arrays are slow in a page
 
 One line of that table is strange. narry on the GPU takes {digits(page(arrayOnGpu, 1024))} milliseconds in the page. Compiled with C, on the same GPU and with the same kernels, it takes {digits(onC("GPU", "sums") * 1.048576)}.
@@ -266,6 +324,8 @@ So **pausing more often made the arrays faster**, about three times. It does not
 nbNote("""
 **Checked:** the ways of narry against a plain loop, 60 generations of a random board, on Nim 2 with C and with JavaScript, on Nimony, and on the GPU backend. The kernels against the same loop in a browser, on a Mac's GPU and on a program that plays one. Nothing went back to the processor on the way.
 
+**Also checked:** a step of the Turing machine, by the number of cells alive, on narry with both backends, in a tuned loop and in the kernel, against Golly. Its 11,040 generations are Rendell's number, which we found quoted and could not read in his paper.
+
 **Not checked:** a phone, Safari and Firefox. The times come from one run on a shared Mac, and an earlier run was often half as fast or slower. The least steady was narry on the GPU in the page: with a side of 512 it took ten times as long. So read them as sizes, not as records.
 """, nkDone, "What was checked, and what was not")
 
@@ -284,6 +344,11 @@ No new side quest is proposed.
 - The [WebGPU Shading Language](https://www.w3.org/TR/WGSL/) and [WebGPU](https://www.w3.org/TR/webgpu/), W3C.
 - The rules, the glider gun and the five cells: Martin Gardner, [*Mathematical Games*](https://www.ibiblio.org/lifepatterns/october1970.html), October 1970, and the sources of [Game of Life on an array](../game-of-life-on-an-array/).
 - Counting many cells at once with the bits of a number is an old trick of programs for this game. We worked out these lines ourselves, and did not look for who had it first.
+- Paul Rendell, [*A Turing machine in Conway's Game of Life*](http://rendell-attic.org/gol/tm.htm). We could not open the page, and have its 11,040 from a search. The pattern comes with [Golly](http://golly.sourceforge.net/).
+- Nicolas Loizeau, [*A computer in Conway's game of life*](https://github.com/nicolasloizeau/gol-computer): the pattern, and the document that explains the gates and the clock.
+- Hikaru Ikuta, [*Lisp in Conway's Game of Life*](https://github.com/woodrush/lisp-in-life), with its running times, and [The Quest for Tetris](https://github.com/QuestForTetris/QFT), where that computer began. We measured the boards on the patterns.
+- Bill Gosper, [*Exploiting regularities in large cellular spaces*](https://gwern.net/doc/cs/cellular-automaton/1984-gosper.pdf), Physica 10D, 1984: HashLife.
+- `turing_mac.txt` and `turing_cloud.txt` are the runs of the Turing machine (`turing.sh`), and `golly.txt` those of Golly (`golly.sh`). The patterns are fetched by the scripts and not kept here.
 - `mac.txt` is the run of GitHub's Mac (`measure.sh`), `cloud.txt` the one of our own machine, `browser.txt` what the figures said in the browser we test with, and `targets.txt` what the check printed.
 """
 
