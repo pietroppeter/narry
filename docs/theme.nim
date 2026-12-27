@@ -719,7 +719,7 @@ TOWN
 .bench .line.ours { stroke: var(--secondary); } .bench .line.theirs { stroke: var(--primary); }
 .bench .grid { stroke: var(--neutral-3); stroke-width: 1; } .bench .axis { stroke: var(--neutral-6); stroke-width: 1; }
 .bench text.lab { font-size: 10.5px; } .bench text.name { font: 600 11.5px var(--mono); fill: var(--ink); }
-/* whole programs: a cell says how many times faster or slower than NumPy, the deeper the colour the more */
+/* whole programs (the post How fast is narry?, and the page Benchmark): a cell says how many times faster or slower than NumPy, the deeper the colour the more */
 .board text.col { font: 600 10.5px var(--font); fill: var(--ink); } .board text.num { font: 500 11px var(--mono); fill: var(--ink); } .board text.name { font: 600 11px var(--font); }
 .board .e { fill: var(--neutral-2); }
 .board .f1 { fill: color-mix(in srgb, var(--secondary) 16%, var(--paper)); } .board .f2 { fill: color-mix(in srgb, var(--secondary) 32%, var(--paper)); } .board .f3 { fill: color-mix(in srgb, var(--secondary) 50%, var(--paper)); }
