@@ -1547,7 +1547,8 @@
           "title": "Ready-made libraries in a release",
           "what": "Pietro, on 25 December 2026, said yes to libraries to download with each release, as nanuq has them, once the C interface is stable (the post What a first build costs). A workflow that runs when a release is published, builds `libnarry.a` and `narry.h` for Linux and macOS, on Intel and on ARM, runs the C program of `tests/library/` against each, and attaches them. Windows needs another way to keep the two Nim runtimes apart. A nimble package should be able to build the library too: today `tools/library.nim` is only in a checkout. Then look at decision 0087 again: whether the library becomes the default, as decision 0003 has it.",
           "done_when": "A release has the files, each tested on its own system, and the page Backends says how a program uses one.",
-          "status": "planned"
+          "status": "started",
+          "owner": "Set up the narry stage"
         },
         {
           "id": "browser-test",
