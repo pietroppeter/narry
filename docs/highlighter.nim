@@ -69,10 +69,54 @@ func langOf(name: string): int =
     if name in l.names: return i
   -1
 
+func highlightOther*(code, lang: string): string
+
+func highlightHtml(code: string): string =
+  ## A page in HTML: the names of the tags, the attributes, their values, the comments; and what stands in a `script`, in its own language
+  ## (`type="py"` is PyScript's).
+  func span(cls, s: string): string = "<span class=\"hljs-" & cls & "\">" & esc(s) & "</span>"
+  const nameChars = {'a'..'z', 'A'..'Z', '0'..'9', '-', '_', ':'}
+  var i = 0
+  while i < code.len:
+    if code.continuesWith("<!--", i):
+      let close = code.find("-->", i)
+      let j = if close < 0: code.len else: close + 3
+      result.add span("comment", code[i ..< j]); i = j
+    elif code[i] == '<' and i + 1 < code.len and code[i + 1] in Letters + {'/', '!'}:
+      var j = i + 2
+      while j < code.len and code[j] in nameChars: inc j
+      let tag = code[i ..< j]
+      let isScript = tag[1 .. ^1] == "script"
+      result.add span("keyword", tag); i = j
+      var inside = "js"
+      while i < code.len and code[i] != '>':
+        j = i
+        if code[i] in {'"', '\''}:
+          let close = code.find(code[i], i + 1)
+          j = if close < 0: code.len else: close + 1
+          result.add span("string", code[i ..< j])
+        elif code[i] in nameChars:
+          while j < code.len and code[j] in nameChars: inc j
+          result.add span("built_in", code[i ..< j])
+        else:
+          inc j
+          result.add esc(code[i ..< j])
+        if isScript and code[i ..< j] in ["\"py\"", "\"mpy\""]: inside = "python"
+        i = j
+      if i < code.len:
+        result.add span("keyword", ">"); inc i
+      if isScript:
+        let close = code.find("</script", i)
+        let to = if close < 0: code.len else: close
+        result.add highlightOther(code[i ..< to], inside); i = to
+    else:
+      result.add esc($code[i]); inc i
+
 func highlightOther*(code, lang: string): string =
   ## A small highlighter for the code that pages show but do not run: keywords, literals,
   ## strings, numbers, comments, types and function calls, with the classes of the Nim code.
   ## An unknown language is shown plain.
+  if lang == "html": return highlightHtml(code)
   let li = langOf(lang)
   if li < 0: return esc(code)
   let l = langs[li]

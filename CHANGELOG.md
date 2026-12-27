@@ -12,6 +12,7 @@ site's Decisions page).
 - **A guide for coding agents that use narry** (the page *For agents using narry*, which is also a skill an agent installs): how to work, what stops a program, and how to port one from NumPy.
 - **The product of two tables is two to three times as fast on Nimony**, as on Nim 2, and up to 1.6 times on a Mac; twice for thin tables there.
 - **`max` and `min` of `float32` are two to three times as fast** on long rows, and those of `float64` a little faster.
+- `full(5, 0.5)` makes a row, as `zeros(5)` does: one number in place of a shape.
 - **narry's tests pass in Chrome, Firefox and Safari**, and run there on every change.
 - **`ny.bincount`**, with NumPy's name and answers.
 - A Nim program can open WebGPU's library while it runs in place of linking it (`-d:narryWgpuLater`, `gpuLibrary(path)`; the page *Switches*).

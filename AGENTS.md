@@ -121,6 +121,15 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
 - The work must survive a session reset. What a later session needs is in the repository (this
   file, the roadmap, the devlog, decision records), not in a chat.
 
+## The stage
+
+- `tools/stage.nim` writes a new repository from this one (the post *A stage for the next library*): it copies the framework (the list is at its
+  top), and fills in the files of `stage/`. `sh tools/stagetest.sh` writes one and does there what its first CI run would; CI runs it in every pull request.
+- **What is shared names no library.** The name, the address, the icon, the pin and the words of the framework pages about narry alone are in
+  `docs/library.nim`, the list of the pages in `docs/pages.nim`. A line of a copied file that is only for narry goes between `>>> only narry` and
+  `<<< only narry`, and a group of rules in `docs/theme.nim` made for one post starts with a comment that says *(the post ...)*.
+- A rule of this file that would hold for any library goes in `stage/AGENTS.md` too.
+
 ## The referee
 
 - NumPy's values are in `reference/values/`, one Nim module per function, written by
@@ -665,7 +674,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   in Markdown; the Reference as Markdown and JSON, an index of one line per name and a file per
   module (`api/index.md`, `api/narry-functions.md`, and `.json` beside each); the coverage
   map as `coverage/index.md`. `docs/llms.nim` writes them when the site is built, from the
-  source, `sitePages` (`docs/site.nim`), the posts, `reference/PIN` and the coverage map.
+  source, `sitePages` (`docs/pages.nim`), the posts, `reference/PIN` and the coverage map.
 - **`llms.txt` is kept up to date as the library moves** (Pietro, 24 December 2026). Most of
   it follows by being rebuilt. What is written by hand is `lede` and `toKnow` in
   `docs/llms.nim`, the few things a user's agent must know first: a pull request that changes
@@ -921,12 +930,16 @@ tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drif
   guide.nim             runs the examples of guide/ on the three targets; the same examples as a program for a browser
   agentfiles.nim        checks llms.txt and the files it leads to: links, length, every page named
   humandecisions.nim    reads the human decisions with yammy; --check checks every entry
+  stage.nim             writes a new repository with this one's framework; stagetest.sh writes one and checks it
+stage/                  what a new repository starts from: its rules, its CI, its first pages, with @NAME@ to fill in
 docs/                   the site: every page is a nimib notebook, built by Nim 2
   all.nim               builds every page in one program; a new page adds its import here, a post nothing
   theme.nim             the look: fonts, colours, every CSS rule
   blocks.nim            the blocks of the pages, the pin, and usePage / usePost
   highlighter.nim       the colours of code in other languages than Nim, when a page is built and inside a page
-  site.nim              the data the living pages share; sitePages, the list of the living pages
+  library.nim           whose site this is: name, address, the pin, and what the framework pages say about narry alone
+  pages.nim             sitePages, the list of the living pages
+  site.nim              the data the living pages share
   llms.nim              writes llms.txt, the Reference in Markdown and JSON, the coverage map in Markdown
   review.nim            the review mode (tabelline's, changed here), assets/review.js
   assets/katex/         KaTeX, for nbMath: its VERSION says where it comes from
@@ -1108,7 +1121,7 @@ nbSave
 - No remote assets: fonts, scripts and styles are in `docs/assets/`. `-d:singleFile` inlines
   them, for a page that must work alone.
 - A living page (home, user guide, narry in Python, playground, roadmap, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, decisions, human decisions, this one)
-  is kept up to date and reads its data from `docs/data/`. A new living page gets a line in `sitePages` (`docs/site.nim`): its card on the home page and its line in `llms.txt`, in the group of the question a reader brings: *Use it*, *Follow the work* or *How it is made*.
+  is kept up to date and reads its data from `docs/data/`. A new living page gets a line in `sitePages` (`docs/pages.nim`): its card on the home page and its line in `llms.txt`, in the group of the question a reader brings: *Use it*, *Follow the work* or *How it is made*.
 - Every link leads somewhere. Pages are served as `<name>/index.html`, so a post links the
   roadmap as `../../roadmap/` and another post as `../<slug>/`. After building the pages,
   `nim r tools/links.nim` checks every link inside the site (files and `#anchors`) and to files

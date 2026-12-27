@@ -14,18 +14,19 @@
 ##   fetch tool hands over the start of a page and drops the rest, so a longer file is read
 ##   without its end. Split it (a module of the Reference: by section);
 ## - a page of the site is not in `llms.txt`: a new page adds its line to `sitePages`
-##   (docs/site.nim), a post is found by itself;
+##   (docs/pages.nim), a post is found by itself;
 ## - a page does not name `llms.txt` in its head, or has a twin in Markdown beside it
 ##   (`index.md`) that its head does not name.
 ##
 ## It prints one `ERROR` line per problem and a summary last.
 import std/[os, strutils, sets, unicode, algorithm, uri]
+import ../docs/library
 
 const
   root = currentSourcePath().parentDir.parentDir
   site = root / "docs"
-  base = "https://pietroppeter.github.io/narry/"
-  ownRaw = "https://raw.githubusercontent.com/pietroppeter/narry/main/"
+  base = siteUrl
+  ownRaw = rawUrl
   limit* = 80_000
     ## The longest a file for agents may be, in characters. The one fetch tool that was tried
     ## (the post Docs that agents can read) hands a model 100,000 characters of a page; the
@@ -99,7 +100,7 @@ proc main() =
     inc nPages
     let html = readFile(path)
     if rel != "index.html" and rel notin pages:
-      problems.add rel & ": the page is not in llms.txt (a living page adds its line to sitePages in docs/site.nim)"
+      problems.add rel & ": the page is not in llms.txt (a living page adds its line to sitePages in docs/pages.nim)"
     if "rel=\"describedby\"" notin html:
       problems.add rel & ": the head does not name llms.txt (rel=\"describedby\")"
     if fileExists(path.changeFileExt("md")) and "rel=\"alternate\" type=\"text/markdown\" href=\"index.md\"" notin html:

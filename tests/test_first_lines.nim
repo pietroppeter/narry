@@ -84,6 +84,10 @@ proc places() {.canFail.} =
     says full([2], 7, dtype = dtFloat32), "[7.0, 7.0]", dtFloat32
     says full([2], 0.5, dtype = dtFloat32, backend = b), "[0.5, 0.5]", dtFloat32, b
     says full([2], fillValue = true, backend = b), "[true, true]", dtBool, b
+    says full(2, 0.5, backend = b), "[0.5, 0.5]", dtFloat64, b
+    says full(2, 7, b), "[7, 7]", dtInt64, b
+    says full(2, 7, dtype = dtInt8, backend = b), "[7, 7]", dtInt8, b
+    says full(n = 2, fillValue = true, backend = b), "[true, true]", dtBool, b
     says arange(3, b), "[0, 1, 2]", dtInt64, b
     says arange(3, backend = b), "[0, 1, 2]", dtInt64, b
     says arange(3, dtype = dtInt8, backend = b), "[0, 1, 2]", dtInt8, b
@@ -106,6 +110,7 @@ proc beside() {.canFail.} =
     says empty([2], like = x), "[0.0, 0.0]", dtFloat32, b
     says full([2], 7, like = x), "[7.0, 7.0]", dtFloat32, b
     says full([2], fillValue = 0.5, like = x), "[0.5, 0.5]", dtFloat32, b
+    says full(2, 7, like = x), "[7.0, 7.0]", dtFloat32, b
     says arange(2, like = x), "[0.0, 1.0]", dtFloat32, b
     says arange(1, 3, like = x), "[1.0, 2.0]", dtFloat32, b
     says arange(0.0, 1.0, 0.5, like = x), "[0.0, 0.5]", dtFloat32, b
