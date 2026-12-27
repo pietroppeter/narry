@@ -115,7 +115,6 @@ nbText: """
 ## Sources
 
 - C. Reiter, *A local cellular model for snow crystal growth*, 2005, and the sources of the posts that each program comes from.
-- Pyodide on [using it in a web worker](https://pyodide.org/en/stable/usage/webworker.html). This address was not read from here; what we do was tried in the browsers above.
-- MDN on [web workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API) and on [the canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API), known from before and not read again.
+- What we know of browsers is from before, and MDN explains it: [web workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API) and on [the canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API). We did not read them again.
 """
 nbSave
