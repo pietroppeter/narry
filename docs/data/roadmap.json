@@ -2405,10 +2405,12 @@
       {
         "id": "side-deep-zoom",
         "kind": "side",
-        "title": "How deep can a picture go?",
-        "what": "Proposed by A Mandelbrot set, broadcast. Zoom into the Mandelbrot set until two neighbouring points are the same float64, and see the picture break; then the same with float32, which breaks far sooner. What a dtype holds, seen instead of told. It takes in the quest The paths of the points that leave: mark every place a point passes through on its way out, and the marks make another picture, the Buddhabrot.",
-        "done_when": "The post ships, its code runs when the page is built, and it says what it taught narry.",
-        "status": "planned",
+        "title": "A map of Julia sets, and how deep it goes",
+        "what": "Proposed by A Mandelbrot set, broadcast. Widened by Pietro on 27 December 2026 to a full explorer, of Julia sets as well as the Mandelbrot set, with a look first at the good explorers there are, for what to take from them. Zoom until two neighbouring points are the same float64, and see the picture break; then the same with float32, which breaks far sooner. What a dtype holds, seen instead of told. It takes in the quest The paths of the points that leave: mark every place a point passes through on its way out, and the marks make another picture, the Buddhabrot.",
+        "gives": "An explorer for a finger: the Mandelbrot set, the Julia set of every point of it, and a zoom that goes on after the numbers run out of digits.",
+        "done_when": "The post ships, the explorer works with a finger on a phone, its code runs when the page is built, and it says what it taught narry.",
+        "owner": "Explore fractals, Mandelbrot and Julia sets",
+        "status": "started",
         "next": 6
       },
       {
