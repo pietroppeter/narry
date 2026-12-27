@@ -9,7 +9,10 @@
 ##    So a module that is not installed, or is found only because of our settings, fails here.
 ## 3. On Nimony it also runs a formula in a module that asks for one loop (`oneLoop()`, decision 0062) and counts the
 ##    loops: its plugin has to be found in the installed package too.
-## 4. It runs on each target (all three when none is named) and compares every value with NumPy's.
+## 4. The examples of the user guide run with the installed package, and print what the guide says.
+## 5. It does so on each target (all three when none is named), and compares every value with NumPy's.
+##
+## The workflow *Rehearsal* runs it on five systems, before a release.
 ##
 ## Prints a line for each target and a summary; `ERROR ...` lines and exit code 1 when something fails.
 import std/[os, osproc, strutils, parseopt]
@@ -89,8 +92,11 @@ for target in targets:
     let (joined, said) = run("nimony c -r -d:narryCountLoops" & flags & "oneloopcheck.nim", user / "tools")
     ok = joined and "one loop" in said
     if ok: echo target, ": a formula ran as one loop"
-  if ok: discard
-  else: inc failed
+  if ok:
+    let (same, said) = run("nim r --hints:off --warnings:off tools/guide.nim --package:" & quoteShell(installed) & " --target:" & target, repoDir)
+    ok = same
+    if ok: echo target, ": ", said.strip.splitLines[^1]
+  if not ok: inc failed
 echo "installcheck: ", installed.extractFilename.rsplit('-', 1)[0], " installed by nimble, ",
   targets.len - failed, " of ", targets.len, " targets agree with NumPy", (if failed == 0: " (ok)" else: " (FAILED)")
 quit(if failed == 0: 0 else: 1)
