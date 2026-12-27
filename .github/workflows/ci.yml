@@ -267,7 +267,7 @@ jobs:
 
       - name: Rows, for the post, once
         if: always()
-        run: TEST=docs/devlog/data/the_tests_in_real_browsers/rows.nim sh tools/browser.sh chrome firefox ${{ runner.os == 'macOS' && 'safari' || '' }}
+        run: for k in 1 2 3; do ONE_BY_ONE=1 TEST=docs/devlog/data/the_tests_in_real_browsers/rows.nim sh tools/browser.sh chrome firefox ${{ runner.os == 'macOS' && 'safari' || '' }}; done
 
   pages:
     runs-on: ubuntu-24.04

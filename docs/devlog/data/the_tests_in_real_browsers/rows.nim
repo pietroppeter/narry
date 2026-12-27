@@ -1,6 +1,6 @@
 ## An ordinary array of JavaScript or a typed one for an array's numbers, asked in browsers: adds two rows of float64 held each way, into a row that
 ## exists and into a new one, made as narry makes it (`unwritten`). Prints one line of JSON, nanoseconds for each number, the best of five.
-##   TEST=docs/devlog/data/the_tests_in_real_browsers/rows.nim sh tools/browser.sh chrome firefox safari
+##   ONE_BY_ONE=1 TEST=docs/devlog/data/the_tests_in_real_browsers/rows.nim sh tools/browser.sh chrome firefox safari
 import std/[monotimes, times]
 import narry/compat/rows
 
