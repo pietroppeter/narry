@@ -2000,6 +2000,7 @@
         "kind": "side",
         "title": "Three arrays from first principles: classic, GPU, tracer",
         "what": "What an array is, built three times from nothing: a classic array (a buffer, a shape, strides), a GPU array (the data lives elsewhere and every operation is a request), and a tracer (no data at all: operations are recorded and compiled later). Small enough to read whole, and the reason narry's concepts are split as they are.",
+        "gives": "What an array is, built three times from nothing: in memory, on a GPU, and as a recording with no numbers at all.",
         "done_when": "The post ships, each of the three runs on the page as far as a page can run it, and it says what it taught narry.",
         "status": "planned",
         "next": 1
@@ -2443,6 +2444,7 @@
         "kind": "side",
         "title": "Seven products instead of eight",
         "what": "Proposed by A matrix product that fits the cache. In 1969 Volker Strassen found that two tables of 2 by 2 need seven multiplications, not eight, and so can large tables, cut in four again and again. The story and the trick from scratch, on narry's views; from which size it wins, and what it does to the last digits.",
+        "gives": "Strassen's trick of 1969: two tables multiplied with fewer products, from which size it wins, and what it costs in digits.",
         "done_when": "The post ships, its code runs when the page is built, and it says what it taught narry.",
         "status": "planned",
         "next": 5

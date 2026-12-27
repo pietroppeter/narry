@@ -181,7 +181,7 @@ nbText: &"""
 ### Next up
 
 The short list, in the order they will be taken. A quest that waits for a step of a phase is
-passed over until that step is done.
+passed over until that step is done. The home page shows them in the phase under way.
 """
 questTable(nextUp, numbered = true)
 
