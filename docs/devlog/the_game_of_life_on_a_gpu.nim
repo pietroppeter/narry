@@ -4,7 +4,7 @@ import std/[strutils, strformat, os, math]
 import nimib
 import narry
 import ../blocks
-import data/the_game_of_life_on_a_gpu/[ways, inplace]
+import data/the_game_of_life_on_a_gpu/[ways, inplace, gates]
 import data/what_is_a_shader/picture
 from data/game_of_life_on_an_array/life import gliderGun
 
@@ -108,7 +108,7 @@ nbText: &"""
   played {insertSep($mostCells, ',')} cells, and took {digits(page(manyCells, 16384))} milliseconds for a generation.
 - **What can we do now that we could not?** Watch, and touch, boards that were too large to move. In a page a processor keeps up with a board of 512 by 512 cells, and the GPU with one of
   {insertSep($billion, ',')} by {insertSep($billion, ',')}, over a billion. Nothing became possible that a processor cannot do more slowly. [More below](#what-can-we-do-now-that-we-could-not-before).
-- **Does it run a computer?** Yes: people have built computers out of these cells, and one step of the oldest we found took {digits(machine(pageKernel))} seconds on the Mac's GPU. But the GPU is not what makes it possible. [An idea of 1984 does it far better](#can-it-run-a-computer).
+- **Does it run a computer?** Yes: people have built computers out of these cells, and one step of the oldest we found took {digits(machine(pageKernel))} seconds on the Mac's GPU. But the GPU is not what makes it possible. [Build a gate, and watch one run](#can-it-run-a-computer): an idea of 1984 does it far better.
 - For narry it found one weak point, the memory of arrays in a web page, and it answers an old question: a special request to count neighbours is **not** worth having.
 
 ## Play it
@@ -275,7 +275,106 @@ Where each number needs more arithmetic, the arrays gain more: [a model that lea
 
 ## Can it run a computer?
 
-Yes, and people have built several, out of nothing but living cells. A glider is a bit: a stream of gliders is a wire, where a glider that comes is a 1 and one that is missing is a 0. Guns that shoot them are the clock. Where two streams cross, the gliders destroy each other, and that is enough to make *and*, *or* and *not*.
+Yes, and people have built several, out of nothing but living cells. This is how it starts: a clock, a bit, and a gate that answers a question about two bits. **Press *A sends*** and watch what arrives at the end. Then choose *and*, where there are two bits.
+"""
+
+proc stillGate(): string =
+  ## The gate, with all four pairs of bits on their way.
+  var g = newGate(sAnd)
+  for k in 0 ..< 13:
+    for q in 1 .. beat: g.advance(k mod 4 >= 2, k mod 2 == 1)
+  g.drawing
+
+nbInteractive("gates", stillGate(), "**A gate made of gliders.** Purple is the clock, blue are the bits. Choose what to look at above the board, and what is sent below it.")
+
+nbHowMade """
+The clock is Gosper's gun, which nobody has to feed. **The gliders of A and B are put on the board by the page**, one at the start of each beat when the switch says 1. In a real machine they come out of another gate.
+
+Two gliders that meet at a right angle can leave all sorts of rubbish behind. It depends on the moment and on the cell. `gates_search.nim` tried 9,000 ways to send A and B into the clock's line, and in 438 of them every answer was right and nothing was left over. This is one of those.
+Then `gates.nim` sent a thousand pairs of bits through it, chosen by chance, and compared each answer with *and* and with *neither*.
+
+A cell that is born takes the colour that most of its three parents have. This is only for us: the game does not know about colours.
+""" & codeOf("gates.nim", "next", "advance", "newGate") & codeOf("app.nim", "gatesFigure")
+
+nbText: """
+### From one gate to a machine
+
+The purple line that comes out at the end is a 1 only when **neither** A nor B is. This gate is called *nor*, and it is all you need: every other gate can be made of it. Here it is with narry, for whole arrays of bits:
+"""
+
+nbCode:
+  var used = 0
+  proc nor(a, b: Array): Array =
+    inc used
+    not (a or b)
+
+  proc flip(a: Array): Array = nor(a, a)
+  proc either(a, b: Array): Array = flip(nor(a, b))
+  proc both(a, b: Array): Array = nor(flip(a), flip(b))
+  proc differ(a, b: Array): Array = nor(nor(a, b), both(a, b))
+
+nbText: """
+`flip` is *not*, `either` is *or*, and `both` is *and*. `differ` is a 1 when exactly one of the two bits is, and `used` counts the gates.
+
+**Adding** is done as on paper, from the right, with a carry. In a column of bits, the digit is 1 when an odd number of them is, and there is a carry when at least two are. So we can add two numbers of 8 bits with *nor* alone. An array lets us do it for all pairs of numbers at once, `a` down and `b` across. In the loop, `x` and `y` are bit `k` of each:
+"""
+
+nbCode:
+  let a = reshape(arange(256), [256, 1])
+  let b = reshape(arange(256), [1, 256])
+  var total = zeros([256, 256], dtInt64)
+  var carry = zeros([256, 256], dtBool)
+  for k in 0 .. 7:
+    let x = ((a shr k) and 1) == 1
+    let y = ((b shr k) and 1) == 1
+    let one = differ(x, y)
+    total += astype(differ(one, carry), dtInt64) * (1 shl k)
+    carry = either(both(x, y), both(one, carry))
+  total += astype(carry, dtInt64) * 256
+  echo "gates in the adder: ", used
+  echo "wrong sums: ", sum(total != a + b), " of ", size(total)
+
+nbText: """
+**Remembering** takes two gates that listen to each other. One says *it is on*, the other says *it is off*, and each keeps the other quiet. A signal can turn them over, and when the signal stops they stay as they are. The inner loop asks each gate twice, so that the news goes round:
+"""
+
+nbCode:
+  proc nor(a, b: bool): bool = not (a or b)
+
+  var on, off = false
+  for what in ["turn it off", "nothing", "turn it on", "nothing", "turn it off", "nothing"]:
+    let turnOn = what == "turn it on"
+    let turnOff = what == "turn it off"
+    for k in 1 .. 2:
+      on = nor(turnOff, off)
+      off = nor(turnOn, on)
+    echo what, " -> remembers ", int(on)
+
+nbText: """
+A bit is kept that way in Loizeau's computer. In Rendell's machine, gliders that run round in a loop do it.
+
+With a clock, an adder and a memory, the rest is a question of patience. This is how Loizeau's computer goes round, once for each instruction:
+"""
+
+nbMermaid("""flowchart TD
+  L[Which line are we at?] --> P[The program: 32 lines of 21 bits]
+  P --> C{The control: what does the line ask for?}
+  C -->|two addresses| M[The memory: 8 numbers of 8 bits]
+  M -->|two numbers| A[The unit that computes: add, and, or, xor, not]
+  A -->|the answer| M
+  C -->|the next line, or a jump| L""", "One instruction of Loizeau's computer. Every arrow is a bundle of glider streams.")
+
+nbText: &"""
+Each box is made of gates like the one above. What makes it hard is the order: the bits of two streams have to arrive at a crossing at the right moment, so many detours are there only to lose time.
+
+### Watch one run
+
+- **On a phone, start here:** [Rendell's Turing machine in the browser](https://copy.sh/life/?pattern=turingmachine), in Fabian Hemmer's program. Press *Run*, then *»* six times to go 64 times as fast. One step of the machine is 11,040 generations, and *Gen* at the bottom counts them. Look for the two long arms, which are its tape, and for the square of nine cells of memory, which are its program.
+- **On a computer:** [Lisp in Life](https://woodrush.github.io/lisp-in-life/), the whole Lisp machine, 118 billion living cells. Look first and run it later: it opens on a small screen too, but every picture took our browser more than a second. Its author also [filmed it](https://www.youtube.com/watch?v=foAJTAu_gyE).
+- **To read, with pictures of every part:** [Nicolas Loizeau's page](https://www.nicolasloizeau.com/gol-computer), with a film of his computer. It shows the gates, the adder, the memory and a program that finds the greatest common divisor.
+- **To build with:** [Golly](http://golly.sourceforge.net/), the free program that players of this game use. Rendell's machine is among its patterns.
+
+### How fast is that here?
 
 | who built it | the board, in cells | generations for one step |
 | --- | ---: | ---: |
@@ -324,7 +423,9 @@ So **pausing more often made the arrays faster**, about three times. It does not
 nbNote("""
 **Checked:** the ways of narry against a plain loop, 60 generations of a random board, on Nim 2 with C and with JavaScript, on Nimony, and on the GPU backend. The kernels against the same loop in a browser, on a Mac's GPU and on a program that plays one. Nothing went back to the processor on the way.
 
-**Also checked:** a step of the Turing machine, by the number of cells alive, on narry with both backends, in a tuned loop and in the kernel, against Golly. Its 11,040 generations are Rendell's number, which we found quoted and could not read in his paper.
+**Also checked:** a step of the Turing machine, by the number of cells alive, on narry with both backends, in a tuned loop and in the kernel, against Golly. Its 11,040 generations are the number in Rendell's paper. The gate, with a thousand pairs of bits.
+
+**Of the pages to watch**, we opened the first three in a browser with the screen of a phone, and ran the Turing machine and the Lisp computer there. We did not watch the films.
 
 **Not checked:** a phone, Safari and Firefox. The times come from one run on a shared Mac, and an earlier run was often half as fast or slower. The least steady was narry on the GPU in the page: with a side of 512 it took ten times as long. So read them as sizes, not as records.
 """, nkDone, "What was checked, and what was not")
@@ -344,8 +445,8 @@ No new side quest is proposed.
 - The [WebGPU Shading Language](https://www.w3.org/TR/WGSL/) and [WebGPU](https://www.w3.org/TR/webgpu/), W3C.
 - The rules, the glider gun and the five cells: Martin Gardner, [*Mathematical Games*](https://www.ibiblio.org/lifepatterns/october1970.html), October 1970, and the sources of [Game of Life on an array](../game-of-life-on-an-array/).
 - Counting many cells at once with the bits of a number is an old trick of programs for this game. We worked out these lines ourselves, and did not look for who had it first.
-- Paul Rendell, [*A Turing machine in Conway's Game of Life*](http://rendell-attic.org/gol/tm.htm). We could not open the page, and have its 11,040 from a search. The pattern comes with [Golly](http://golly.sourceforge.net/).
-- Nicolas Loizeau, [*A computer in Conway's game of life*](https://github.com/nicolasloizeau/gol-computer): the pattern, and the document that explains the gates and the clock.
+- Paul Rendell, [*A Turing Machine in Conway's Game Life*](https://www.cs.unibo.it/~babaoglu/courses/cas00-01/papers/Cellular_Automata/Turing-Machine-Life.pdf), 2001: the tape, the memory of gliders in a loop, and the 11,040 generations. The pattern comes with [Golly](http://golly.sourceforge.net/).
+- Nicolas Loizeau, [*A computer in Conway's game of life*](https://github.com/nicolasloizeau/gol-computer): the pattern, and the document that explains the gates and the clock. Also [his page](https://www.nicolasloizeau.com/gol-computer), which the diagram follows. His streams have a glider every 60 generations, so that two of them can also cross without touching.
 - Hikaru Ikuta, [*Lisp in Conway's Game of Life*](https://github.com/woodrush/lisp-in-life), with its running times, and [The Quest for Tetris](https://github.com/QuestForTetris/QFT), where that computer began. We measured the boards on the patterns.
 - Bill Gosper, [*Exploiting regularities in large cellular spaces*](https://gwern.net/doc/cs/cellular-automaton/1984-gosper.pdf), Physica 10D, 1984: HashLife.
 - `turing_mac.txt` and `turing_cloud.txt` are the runs of the Turing machine (`turing.sh`), and `golly.txt` those of Golly (`golly.sh`). The patterns are fetched by the scripts and not kept here.
