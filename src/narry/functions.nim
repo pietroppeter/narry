@@ -1243,14 +1243,17 @@ proc empty*(n: int; like: Array): Array {.canFail.} =
 proc full*(shape: openArray[int]; fillValue: float; backend: Backend = defaultBackend): Array {.canFail.} =
   ## An array of a shape with every element the value given: the standard's `full`. The dtype
   ## follows the value, as in NumPy: a float gives `float64`, a whole number `int64`, a bool
-  ## bools. A value that the dtype asked for cannot hold fails.
+  ## bools. A value that the dtype asked for cannot hold fails. One number in place of the shape is
+  ## a row of that length, as in `zeros`.
   ##
   ## ```nim
   ## echo full([2, 2], 2.5), " ", full([3], 7), " ", full([2], true)
+  ## echo full(3, 0.5)
   ## echo full([3], 7, dtFloat32), " ", fails(full([3], 300, dtInt8))
   ## ```
   ## ```text
   ## [[2.5, 2.5], [2.5, 2.5]] [7, 7, 7] [true, true]
+  ## [0.5, 0.5, 0.5]
   ## [7.0, 7.0, 7.0] true
   ## ```
   result = filled(fitted(dtFloat64, backend), @shape, scalar(fillValue), backend)
@@ -1287,6 +1290,42 @@ proc full*(shape: openArray[int]; fillValue: bool; dtype: DType; backend: Backen
 
 proc full*(shape: openArray[int]; fillValue: bool; like: Array): Array {.canFail.} =
   result = filled(dtype(like), @shape, scalar(fillValue), backend(like))
+
+proc full*(n: int; fillValue: float; backend: Backend = defaultBackend): Array {.canFail.} =
+  result = filled(fitted(dtFloat64, backend), @[n], scalar(fillValue), backend)
+
+proc full*(n: int; fillValue: float; dtype: DType; backend: Backend = defaultBackend): Array {.canFail.} =
+  result = filled(dtype, @[n], scalar(fillValue), backend)
+
+proc full*(n: int; fillValue: float; like: Array): Array {.canFail.} =
+  result = filled(dtype(like), @[n], scalar(fillValue), backend(like))
+
+proc full*(n: int; fillValue: int; backend: Backend = defaultBackend): Array {.canFail.} =
+  result = filled(fitted(dtInt64, backend), @[n], scalar(fillValue), backend)
+
+proc full*(n: int; fillValue: int; dtype: DType; backend: Backend = defaultBackend): Array {.canFail.} =
+  result = filled(dtype, @[n], scalar(fillValue), backend)
+
+proc full*(n: int; fillValue: int; like: Array): Array {.canFail.} =
+  result = filled(dtype(like), @[n], scalar(fillValue), backend(like))
+
+proc full*(n: int; fillValue: Complex[float]; backend: Backend = defaultBackend): Array {.canFail.} =
+  result = filled(fitted(dtComplex128, backend), @[n], scalar(fillValue), backend)
+
+proc full*(n: int; fillValue: Complex[float]; dtype: DType; backend: Backend = defaultBackend): Array {.canFail.} =
+  result = filled(dtype, @[n], scalar(fillValue), backend)
+
+proc full*(n: int; fillValue: Complex[float]; like: Array): Array {.canFail.} =
+  result = filled(dtype(like), @[n], scalar(fillValue), backend(like))
+
+proc full*(n: int; fillValue: bool; backend: Backend = defaultBackend): Array {.canFail.} =
+  result = filled(dtBool, @[n], scalar(fillValue), backend)
+
+proc full*(n: int; fillValue: bool; dtype: DType; backend: Backend = defaultBackend): Array {.canFail.} =
+  result = filled(dtype, @[n], scalar(fillValue), backend)
+
+proc full*(n: int; fillValue: bool; like: Array): Array {.canFail.} =
+  result = filled(dtype(like), @[n], scalar(fillValue), backend(like))
 
 proc zerosLike*(x: Array): Array {.canFail.} =
   ## An array of zeros with the shape, the dtype and the backend of `x`: the standard's
