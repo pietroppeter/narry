@@ -316,7 +316,7 @@ proc walkToTriangle(a: var Grid; q: var Grid; sizes: seq[float]; vectors: bool) 
       sweeps = 0
     else:
       sweeps = sweeps + 1
-      if sweeps > 60: fail("eig: the eigenvalues did not settle", aeNoAnswer)
+      if sweeps > 60: failNoAnswer("eig: the eigenvalues did not settle")
       var shiftRe = 0.0
       var shiftIm = 0.0
       if sweeps == 10 or sweeps == 20 or sweeps == 40:

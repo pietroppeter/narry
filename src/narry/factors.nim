@@ -496,7 +496,7 @@ proc walkEigenvalues(d, e: var seq[float]; z: var Grid; vectors: bool) {.canFail
     if m == l:
       l = l + 1
     else:
-      if left == 0: fail("the eigenvalues of a table were not found: its turns did not settle", aeNoAnswer)
+      if left == 0: failNoAnswer("the eigenvalues of a table were not found: its turns did not settle")
       left = left - 1
       var g = (d[l + 1] - d[l]) / (2.0 * e[l])
       let far = abs(g) > 1.0e8              # then the square of g hides the one
@@ -696,7 +696,7 @@ proc walkSingularValues(d, e: var seq[float]; ut, vh: var Grid; vectors: bool) {
     var l = m - 1
     while l > 0 and not gone(d, e, l - 1, nothing): l = l - 1
     if l > 0: e[l - 1] = 0.0
-    if left == 0: fail("the singular values of a table were not found: its turns did not settle", aeNoAnswer)
+    if left == 0: failNoAnswer("the singular values of a table were not found: its turns did not settle")
     left = left - 1
     var shift = smallestOfTwo(d[m - 1], e[m - 1], d[m])
     let first = abs(d[l])

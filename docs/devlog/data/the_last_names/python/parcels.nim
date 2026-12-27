@@ -1,5 +1,5 @@
 
-# ---- DLPack, and the kind of an error: everywhere.sh adds these lines to the capi.nim of the post *narry for Python*
+# ---- DLPack, and whether an error is about the numbers: everywhere.sh adds these lines to the capi.nim of the post *narry for Python*
 
 import narry/dlpack
 

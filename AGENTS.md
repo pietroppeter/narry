@@ -241,7 +241,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   A check that can fail has a twin that answers (`promote` beside `resultType`, `has`,
   `supports`). A test asserts a failure with `fails(expression)`, and its body is a procedure
   marked `canFail`, called inside a `try` (`tests/test_backends.nim` shows how).
-- A failure of the numbers, where the call was right, is `fail(message, aeNoAnswer)` (decision 0126): no inverse, not positive, did not settle. Everything else is a plain `fail(message)`.
+- A failure of the numbers, where the call was right, is `failNoAnswer(message)`, which raises `NoAnswerError`, an `ArrayError` too (decision 0126): no inverse, not positive, did not settle. Everything else is a plain `fail(message)`.
 - Run the tests on Nimony both ways before pushing a change to what can fail:
   `sh tools/nimonytest.sh` and `NIMONY_FLAGS=-d:narryStop sh tools/nimonytest.sh`.
 - **A backend answers a few requests, and the functions are written with them.** Beyond

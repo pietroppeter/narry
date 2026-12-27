@@ -1,4 +1,4 @@
-## DLPack, an array's numbers handed to somebody else and back, and the kinds of an error, and corners of a sign. The parcels are read here as another library would, in C's
+## DLPack, an array's numbers handed to somebody else and back, and the two errors, and corners of a sign. The parcels are read here as another library would, in C's
 ## own terms; NumPy and PyTorch read them in the Python layer's tests. Not on JavaScript, whose arrays have no address.
 import std/assertions
 import narry
@@ -7,21 +7,33 @@ when not defined(js):
 
 include narry/compat/canfail
 
-proc kindOfFailure(table: Array): ArrayErrorKind {.canFail.} =
-  ## What `inv` says of a table; `aeCall` when it answers, which no test here counts on.
-  result = aeCall
+proc inverseSays(table: Array): string {.canFail.} =
+  ## What `inv` says of a table.
+  result = "an answer"
   when failuresCanBeCaught:
     try: discard inv(table)
-    except ArrayError as e: result = e.kind
+    except NoAnswerError: result = "no answer"
+    except ArrayError: result = "a wrong call"
 
-proc checkKinds(backend: Backend) {.canFail.} =
+proc nearest(table: Array): Array {.canFail.} =
+  ## Goes another way for one of the two errors, and lets the other go on: with the mark that names only `ArrayError`.
+  result = table
   when failuresCanBeCaught:
-    assert kindOfFailure(zeros([2, 2], backend = backend)) == aeNoAnswer
-    assert kindOfFailure(zeros([2, 3], backend = backend)) == aeCall
-    var kind = aeCall
+    try: result = inv(table)
+    except NoAnswerError: result = pinv(table)
+
+proc checkErrors(backend: Backend) {.canFail.} =
+  when failuresCanBeCaught:
+    assert inverseSays(eye(2, backend = backend)) == "an answer"
+    assert inverseSays(zeros([2, 2], backend = backend)) == "no answer"
+    assert inverseSays(zeros([2, 3], backend = backend)) == "a wrong call"
+    assert values(nearest(zeros([2, 2], backend = backend))).f == @[0.0, 0.0, 0.0, 0.0]
+    assert fails(nearest(zeros([2, 3], backend = backend)))      # not caught by the branch for the other
+    assert fails(inv(zeros([2, 2], backend = backend)))          # who catches `ArrayError` catches both
+    var positive = true
     try: discard cholesky(eye(2, backend = backend) * -1.0)
-    except ArrayError as e: kind = e.kind
-    assert kind == aeNoAnswer
+    except NoAnswerError: positive = false
+    assert not positive
 
 proc checkNanSign(backend: Backend) {.canFail.} =
   ## The bit of the sign, where the target shows it.
@@ -149,7 +161,7 @@ when not defined(js):
 proc main() {.canFail.} =
   checkZero()
   for backend in Backend:
-    checkKinds(backend)
+    checkErrors(backend)
     checkNanSign(backend)
   when not defined(js):
     checkRoundTrips()
