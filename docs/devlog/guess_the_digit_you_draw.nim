@@ -97,7 +97,7 @@ scikit-learn comes with 1797 handwritten digits, in just this form. It is the ob
 
 Then we gave it digits drawn as you draw them, stroke by stroke. It got {percent("oldAsDrawn")} of 100 right.
 
-The answer was in a text file that comes with the data. The digits had gone through programs of NIST, an American institute for measures, before they became 8 by 8. Every digit was made the same height and about the same width. The average digit in the data also stands upright, so we do the same to a drawing:
+The answer was in a text file that comes with the data. The digits had gone through programs of NIST, an American institute for measures, before they became 8 by 8. In the pictures, nearly every digit is as tall as the sheet and narrower than it. We guessed that they had been set upright too, and it helped, so we do the same to a drawing:
 
 ```python
 {part("def upright", "def in_the_box")}
@@ -168,7 +168,7 @@ How much a piece counts is measured in odds: from 98 to 99 in 100 is as large a 
 nbText: &"""
 Read the colours with some care. They say what happens when one piece is missing. If two pieces say the same thing, each alone looks unimportant. That is why a clear digit is often mostly grey.
 
-## It has no word for "none of these"
+## It always gives an answer
 
 We drew a heart. It said 9, with {chance("heart", 9)} in 100, or 8, with {chance("heart", 8)}. It only knows ten answers, and its ten chances always add up to 100. A line lying down is worse: it says 4, and is sure.
 
@@ -193,7 +193,7 @@ Python runs in a *worker*, a second program beside the page. So you can draw whi
 ## What this taught narry
 
 - **Nothing was missing.** The model, the correction and the drawing use only what narry has, and scikit-learn needed no change. A logistic regression would have been the first choice, but in scikit-learn 1.8, the one Pyodide has, it does not take other libraries' arrays yet.
-- **Learning is where narry is slower than NumPy here.** The step after 0.3 that looks for speed in Python has a real program to start from: `speed.mjs`, at the end of the page.
+- **Learning is where narry is slower than NumPy here.** The step that measures narry before 0.3 has a real program to start from: `speed.mjs`, at the end of the page.
 - **Test on data from somewhere else.** {percent("oldAtHome")} of 100 at home was {percent("oldAsDrawn")} abroad. This is now a guideline for [side quests](../../side-quests/).
 - **What was checked, and where.** The recipe was chosen on 2000 digits, and the numbers above come from {checked["asked"].getInt} others. Those are digits written with a pen. Nobody has yet measured how it does with fingers on glass.
 

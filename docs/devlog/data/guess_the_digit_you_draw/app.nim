@@ -25,9 +25,9 @@ proc plain(svg: cstring): cstring {.importjs: "(#).replace(/[<]style>[^]*?<\\/st
 proc fill(root: Element) =
   root.innerHTML = cstring("<div class=\"app-touch\">" & board(welcome) & "</div>" &
     "<p class=\"app-guess\" aria-live=\"polite\">" & asleep & "</p><div class=\"app-chances\">" & ten(Answer(), -1) & "</div><p class=\"app-note\"></p>" &
-    "<div class=\"app-buttons\"><button type=\"button\" class=\"app-on app-wake\">Wake it up (30 MB)</button><button type=\"button\" class=\"app-undo\">Undo</button>" &
+    "<div class=\"app-buttons\"><button type=\"button\" class=\"app-on app-wake\">Wake it up</button><button type=\"button\" class=\"app-undo\">Undo</button>" &
     "<button type=\"button\" class=\"app-wipe\">New sheet</button></div>" &
-    "<p class=\"app-where\" role=\"status\">Waking it up downloads Python and scikit-learn from this site. You can draw meanwhile.</p>" &
+    "<p class=\"app-where\" role=\"status\">Waking it up downloads about 30 MB from this site: Python and scikit-learn. You can draw meanwhile.</p>" &
     "<div class=\"app-sees\" hidden><div></div><p>This is all it sees: your drawing, set upright, stretched to one size, in 64 squares.</p></div>")
   let sheet = root.querySelector(".app-board")
   let wake = root.querySelector(".app-wake")
