@@ -1591,7 +1591,10 @@
           "gives": "`xp.asarray(x, device=\"gpu\")`: scikit-learn on arrays that are on a GPU.",
           "what": "The GPU backend (decision 0121) in the Python package: `xp.asarray(x, device=\"gpu\")`. It needs wgpu-native, which is many times larger than narry, so it is an extra that is installed by who wants it, and the ordinary package stays small (decision 0130). To find out: how the two are packed, what a machine without a GPU is told, how float32 only meets scikit-learn, and whether Windows can have it.",
           "done_when": "On a Mac and on Linux scikit-learn fits a model on arrays that are on the GPU, and a machine without one gets an error that says so.",
-          "status": "planned"
+          "status": "done",
+          "post": "arrays-on-a-gpu-from-python",
+          "pr": 363,
+          "owner": "Set up the narry stage"
         },
         {
           "id": "browser-test",

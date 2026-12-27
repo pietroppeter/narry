@@ -6,7 +6,9 @@
 import std/[json, tables]
 import narry
 import narry/dlpack
+from narry/backends/gpu as graphics import gpuLibrary, gpuName, gpuStrict, gpuCounts
 import narry/draw as drawings
+import narry/defaults
 import narry/compat/cpubackend
 export narry, dlpack
 
@@ -160,6 +162,27 @@ proc fourier(name: string; xs: seq[Array]; p: JsonNode; known: var bool): Answer
     known = false
     @[]
 
+proc bincount(x: Array; weights: seq[Array]; minlength: int): Array =
+  ## How many times each whole number comes, from 0 on, or the sum of the weights beside it: NumPy's `bincount`. narry has no request that adds at places, so
+  ## the numbers are counted here, on the processor, and the answer goes back to where `x` is.
+  if ndim(x) != 1 or kind(dtype(x)) notin {dkSigned, dkUnsigned}: fail("bincount counts whole numbers in one row")
+  if minlength < 0: fail("bincount: minlength is " & $minlength)
+  let at = values(astype(to(x, bkCpu), dtInt64)).i
+  var most = minlength
+  for n in at:
+    if n < 0: fail("bincount: " & $n & " is less than 0")
+    most = max(most, int(n) + 1)
+  if weights.len == 0:
+    var counts = newSeq[int](most)
+    for n in at: inc counts[n]
+    to(asarray(counts, fitted(dtInt64, backend(x)), bkCpu), backend(x))
+  else:
+    if shape(weights[0]) != shape(x): fail("bincount: one weight for each number")
+    let w = values(astype(to(weights[0], bkCpu), dtFloat64)).f
+    var sums = newSeq[float](most)
+    for k, n in at: sums[n] += w[k]
+    to(asarray(sums, fitted(dtFloat64, backend(x)), bkCpu), backend(x))
+
 proc call*(name: string; xs: seq[Array]; p: JsonNode): Answer =
   ## Calls a function of the standard. Fails with `ArrayError`, as narry does.
   if name in oneArray: return @[oneArray[name](xs[0])]
@@ -171,7 +194,7 @@ proc call*(name: string; xs: seq[Array]; p: JsonNode): Answer =
   template x: Array = xs[0]
   template axis(default: int): int = (if axes.kind == JInt: axes.getInt else: default)
   template dt(default: DType): DType =
-    (if p{"dtype"}.isNil or p["dtype"].kind == JNull: default else: dtypeOf(p["dtype"].getStr))
+    (if p{"dtype"}.isNil or p["dtype"].kind == JNull: fitted(default, on) else: dtypeOf(p["dtype"].getStr))
   case name
   # folds
   of "sum": @[foldedAs(sum)]
@@ -246,6 +269,7 @@ proc call*(name: string; xs: seq[Array]; p: JsonNode): Answer =
   of "sort": @[sort(x, axis(-1), p["descending"].getBool)]
   of "argsort": @[argsort(x, axis(-1), p["descending"].getBool)]
   of "diff": @[diff(x, axis(-1), p["n"].getInt)]
+  of "bincount": @[bincount(x, xs[1 .. ^1], p["minlength"].getInt)]
   of "isin": @[isin(x, xs[1], p["invert"].getBool)]
   of "unique_all":
     let u = uniqueAll(x)
@@ -287,7 +311,7 @@ proc random*(rng: RandomState; name: string; xs: seq[Array]; p: JsonNode): Answe
   of "standard_normal": @[rng.standardNormal(size, on)]
   of "normal": @[rng.normal(f"loc", f"scale", size, on)]
   of "exponential": @[rng.exponential(f"scale", size, on)]
-  of "randint": @[rng.randint(p["low"].getInt, p["high"].getInt, size, dtypeOf(p["dtype"].getStr), on)]
+  of "randint": @[rng.randint(p["low"].getInt, p["high"].getInt, size, if p["dtype"].kind == JNull: fitted(dtInt64, on) else: dtypeOf(p["dtype"].getStr), on)]
   of "permutation": @[if xs.len > 0: rng.permutation(xs[0]) else: rng.permutation(p["n"].getInt, on)]
   of "shuffle": (rng.shuffle(xs[0]); @[])
   of "choice":
@@ -309,6 +333,18 @@ proc say*(name: string; xs: seq[Array]; p: JsonNode): string =
   of "draw_text": drawings.drawText(xs[0], memory = p["memory"].getBool)
   of "strides": $(%strides(xs[0]))
   of "shares_memory": $(%sharesMemory(xs[0], xs[1]))
+  of "dtypes":                                             # those that a backend holds, and what narry chooses there for a float, a complex number and a whole one
+    let on = backendNamed(p["backend"].getStr)
+    var there: seq[string]
+    for d in DType: (if held(d, on): there.add name(d))
+    $(%*{"held": there, "float": name(fitted(dtFloat64, on)), "complex": name(fitted(dtComplex128, on)), "int": name(fitted(dtInt64, on))})
+  of "open_gpu":
+    gpuLibrary(p["library"].getStr)
+    gpuName()
+  of "gpu_strict": (gpuStrict(p["on"].getBool); "")
+  of "gpu_counts":
+    let c = gpuCounts()
+    $(%*{"kernels": c.kernels, "lists": c.lists, "waits": c.waits, "rooms": c.rooms, "by_processor": c.byProcessor, "compiled": c.compiled})
   else: fail("narry has no " & name)
 
 # ---- Numbers through the door

@@ -254,8 +254,8 @@
          "what": "How many times does each whole number appear, and what do its weights add up to? `uniqueCounts` answers the first by sorting, and nothing answers the second. It is also what multiplying from the left by a table of categories does (the post [Are sparse tables worth it?](../devlog/are-sparse-tables-worth-it/)), and what counts the walkers on each path of [A town of arrays](../devlog/a-town-of-arrays/), and what lets many flakes push one in [What happens in a snow globe](../devlog/what-happens-in-a-snow-globe/).",
          "needed": "scikit-learn calls `bincount` in about sixty places. `_bincount` in [`_array_api.py`](https://github.com/scikit-learn/scikit-learn/blob/1.10.0/sklearn/utils/_array_api.py) carries the numbers to NumPy and back when a library has none.",
          "talk": "Proposed in June 2024, [812](https://github.com/data-apis/array-api/issues/812), and written as a change to the standard in June 2025, [960](https://github.com/data-apis/array-api/pull/960). Still open.",
-         "gives": "Class weights, histograms and trees without leaving the array's library.",
-         "here": ["docs/devlog/data/are_sparse_tables_worth_it/positions.nim"]},
+         "gives": "Class weights, histograms and trees without leaving the array's library. In Python narry has `xp.bincount` until then, because scikit-learn uses a library's own when there is one.",
+         "here": ["python/library/door.nim", "docs/devlog/data/are_sparse_tables_worth_it/positions.nim"]},
         {"title": "Tables that are nearly all zeros", "kind": "question", "state": "noted",
          "what": "The standard says nothing about sparse arrays, and leaves how an array is stored to each library. narry has none, and leaves them to the library after it, by the door of two products (decision 0118).",
          "needed": "scikit-learn, for words in texts. It takes SciPy's sparse tables, on the processor only: the array standard's part of it is for full ones.",
@@ -326,6 +326,16 @@
          "what": "When a trial point gives infinity, the search can stop where it was and report success. On `x - log(x)` from 10 it stops at 5; the minimum is at 1. A report is drafted, and the post [An optimiser beside SciPy's](../devlog/an-optimiser-beside-scipys/) tells the story.",
          "gives": "One wanted difference less between our steps and SciPy's (decision 0075).",
          "here": ["examples/scipy/search.nim"]}
+      ]
+    },
+    {
+      "name": "scikit-learn", "url": "https://github.com/scikit-learn/scikit-learn",
+      "why": "Its models learn on our arrays, through the array standard, also on a GPU (the post [Arrays on a GPU, from Python](../devlog/arrays-on-a-gpu-from-python/)).",
+      "items": [
+        {"title": "A device without float64 is known by its name", "kind": "gap", "state": "noted",
+         "what": "`confusion_matrix` in [`_classification.py`](https://github.com/scikit-learn/scikit-learn/blob/1.10.0/sklearn/metrics/_classification.py) counts on the processor in `float64`, and hands the table back to the device, unless the device's name starts with `mps`, PyTorch's for a Mac's GPU. The standard has a question for this, `__array_namespace_info__().dtypes(device=...)`, which scikit-learn asks in other places.",
+         "gives": "12 of the 15 tests that fail with our arrays on a GPU.",
+         "here": ["python/suites/gpu.sh"]}
       ]
     },
     {

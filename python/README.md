@@ -96,6 +96,30 @@ And three small ones: `x[xp.ix_(rows, columns)]` is the block where some rows cr
 `xp.strides(x)` says how far each axis steps through memory, counted in items and not in bytes; `xp.shares_memory(x, y)` whether
 two arrays read the same piece of memory.
 
+## Arrays on a GPU
+
+From version 0.3.0 on, for who asks: `pip install "narry[gpu]"` also brings the library that reaches the GPU, about 4 MB, through the
+package [wgpu](https://pypi.org/project/wgpu/). It uses Metal on a Mac, Vulkan on Linux, DirectX on Windows.
+
+```python
+import narry as xp
+
+x = xp.asarray([[2.0, 1.0], [1.0, 3.0]], dtype=xp.float32, device="gpu")
+y = xp.exp(-x) @ x.T            # on the GPU, and stays there
+print(y.to_device("cpu"))       # or np.asarray(y)
+```
+
+- `xp.__array_namespace_info__().devices()` has `"gpu"` in it when there is one that works. Where there is none, asking for it is a
+  `RuntimeError` that says why.
+- **Numbers have 32 bits there**: `float32`, `int32`, `uint32` and `bool`. `float64` is an error, so that no digit is lost without
+  a word. A whole dtype it lacks, such as `int64`, becomes the one of 32 bits, and a number too large for it is an `OverflowError`.
+- Arrays on two devices do not mix: `x.to_device("gpu")` moves one.
+- It pays on large arrays, a million numbers or a product of tables a thousand wide, and costs on small ones. What the GPU has no way
+  to do, such as sorting, the processor does, and the numbers travel there and back: `xp.gpu_strict(True)` makes that an error, and
+  `xp.gpu_counts()` counts it.
+- scikit-learn works on such arrays, as on any other library's: `sklearn.set_config(array_api_dispatch=True)`, then `fit(X, y)` with
+  both on the GPU. The few functions that insist on 64 bits, such as `confusion_matrix`, fail with that error.
+
 ## What to know
 
 - The names, the arguments and the dtypes are the standard's: there is `xp.permute_dims`, and no `xp.transpose`. The extensions
@@ -105,10 +129,9 @@ two arrays read the same piece of memory.
   scikit-learn's own array API tests and the standard's too.
 - A wrong call is a `ValueError`, an `IndexError` or a `TypeError`. A right call on numbers that have no answer, as a table with no
   inverse, is an `xp.linalg.LinAlgError`, which is a `ValueError` too.
-- It has no dependencies, and one wheel serves every Python from 3.10 on its system, the free-threaded one included. Several
+- It has no dependencies but the one of the extra `gpu`, and one wheel serves every Python from 3.10 on its system, the free-threaded one included. Several
   threads may use the same arrays; one call computes at a time.
 - For a few numbers it is slower than NumPy, because each call goes through `ctypes`.
-- Not here yet, and in narry for Nim: arrays on a GPU.
 
 ## Build it
 

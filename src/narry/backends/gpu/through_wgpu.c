@@ -11,6 +11,89 @@
 #include <time.h>
 #include "wgpu.h"
 
+#ifdef NARRY_WGPU_LATER          /* the library of WebGPU is not linked: whoever wants a GPU says where it is while the program runs (the Python package) */
+#ifdef _WIN32
+#include <windows.h>
+static void *opened(const char *path) {
+  wchar_t wide[4096];
+  if (MultiByteToWideChar(CP_UTF8, 0, path, -1, wide, 4096) == 0) return NULL;
+  return (void *)LoadLibraryW(wide);
+}
+#define found(library, name) ((void *)GetProcAddress((HMODULE)(library), name))
+#else
+#include <dlfcn.h>
+#define opened(path) dlopen(path, RTLD_NOW | RTLD_LOCAL)
+#define found(library, name) dlsym(library, name)
+#endif
+
+/* The calls this file makes, each a pointer that is filled when the library is opened. */
+#define EACH(W) \
+  W(AdapterGetInfo) W(AdapterGetLimits) W(AdapterInfoFreeMembers) W(AdapterRequestDevice) W(BindGroupRelease) W(BufferGetConstMappedRange) \
+  W(BufferMapAsync) W(BufferRelease) W(BufferUnmap) W(CommandBufferRelease) W(CommandEncoderBeginComputePass) \
+  W(CommandEncoderCopyBufferToBuffer) W(CommandEncoderFinish) W(CommandEncoderRelease) W(ComputePassEncoderDispatchWorkgroups) \
+  W(ComputePassEncoderEnd) W(ComputePassEncoderRelease) W(ComputePassEncoderSetBindGroup) W(ComputePassEncoderSetPipeline) \
+  W(ComputePipelineGetBindGroupLayout) W(CreateInstance) W(DeviceCreateBindGroup) W(DeviceCreateBuffer) W(DeviceCreateCommandEncoder) \
+  W(DeviceCreateComputePipeline) W(DeviceCreateShaderModule) W(DeviceGetQueue) W(DevicePoll) W(InstanceProcessEvents) \
+  W(InstanceRequestAdapter) W(QueueSubmit) W(QueueWriteBuffer) W(ShaderModuleRelease)
+#define POINTER(name) static __typeof__(wgpu##name) *later##name;
+EACH(POINTER)
+static uint32_t (*laterGetVersion)(void);
+
+/* 1 when the library at the path is the one these calls were written for, the version of wgpu.h: another may order its records otherwise. */
+int32_t narry_gpu_library(const char *path, uint32_t version, char *why, int32_t room) {
+  void *library;
+  if (laterGetVersion != NULL) return 1;
+  library = opened(path);
+  if (library == NULL) { snprintf(why, (size_t)room, "%s cannot be loaded", path); return 0; }
+#define FILL(name) \
+  *(void **)&later##name = found(library, "wgpu" #name); \
+  if (later##name == NULL) { snprintf(why, (size_t)room, "%s has no wgpu" #name, path); return 0; }
+  EACH(FILL)
+  uint32_t (*version_of)(void);
+  *(void **)&version_of = found(library, "wgpuGetVersion");
+  uint32_t got = version_of == NULL ? 0 : version_of();
+  if (got >> 16 != version >> 16) {
+    snprintf(why, (size_t)room, "%s is version %u.%u of wgpu-native, and narry needs %u.%u", path, got >> 24, got >> 16 & 255, version >> 24, version >> 16 & 255);
+    return 0;
+  }
+  laterGetVersion = version_of;
+  return 1;
+}
+#define wgpuAdapterGetInfo laterAdapterGetInfo
+#define wgpuAdapterGetLimits laterAdapterGetLimits
+#define wgpuAdapterInfoFreeMembers laterAdapterInfoFreeMembers
+#define wgpuAdapterRequestDevice laterAdapterRequestDevice
+#define wgpuBindGroupRelease laterBindGroupRelease
+#define wgpuBufferGetConstMappedRange laterBufferGetConstMappedRange
+#define wgpuBufferMapAsync laterBufferMapAsync
+#define wgpuBufferRelease laterBufferRelease
+#define wgpuBufferUnmap laterBufferUnmap
+#define wgpuCommandBufferRelease laterCommandBufferRelease
+#define wgpuCommandEncoderBeginComputePass laterCommandEncoderBeginComputePass
+#define wgpuCommandEncoderCopyBufferToBuffer laterCommandEncoderCopyBufferToBuffer
+#define wgpuCommandEncoderFinish laterCommandEncoderFinish
+#define wgpuCommandEncoderRelease laterCommandEncoderRelease
+#define wgpuComputePassEncoderDispatchWorkgroups laterComputePassEncoderDispatchWorkgroups
+#define wgpuComputePassEncoderEnd laterComputePassEncoderEnd
+#define wgpuComputePassEncoderRelease laterComputePassEncoderRelease
+#define wgpuComputePassEncoderSetBindGroup laterComputePassEncoderSetBindGroup
+#define wgpuComputePassEncoderSetPipeline laterComputePassEncoderSetPipeline
+#define wgpuComputePipelineGetBindGroupLayout laterComputePipelineGetBindGroupLayout
+#define wgpuCreateInstance laterCreateInstance
+#define wgpuDeviceCreateBindGroup laterDeviceCreateBindGroup
+#define wgpuDeviceCreateBuffer laterDeviceCreateBuffer
+#define wgpuDeviceCreateCommandEncoder laterDeviceCreateCommandEncoder
+#define wgpuDeviceCreateComputePipeline laterDeviceCreateComputePipeline
+#define wgpuDeviceCreateShaderModule laterDeviceCreateShaderModule
+#define wgpuDeviceGetQueue laterDeviceGetQueue
+#define wgpuDevicePoll laterDevicePoll
+#define wgpuInstanceProcessEvents laterInstanceProcessEvents
+#define wgpuInstanceRequestAdapter laterInstanceRequestAdapter
+#define wgpuQueueSubmit laterQueueSubmit
+#define wgpuQueueWriteBuffer laterQueueWriteBuffer
+#define wgpuShaderModuleRelease laterShaderModuleRelease
+#endif
+
 #define SLOT 256                 /* what the kernels are told comes in pieces of so many bytes: what WebGPU allows two to be apart */
 #define SLOTS 512                /* the pieces of one list */
 #define LONG 256                 /* how many kernels are written on the list before it is handed over */
@@ -92,6 +175,9 @@ static WGPUBuffer newBuffer(uint64_t bytes, WGPUBufferUsage usage) {
 int32_t narry_gpu_open(void) {
   int done = 0;
   if (device != NULL) return 1;
+#ifdef NARRY_WGPU_LATER
+  if (laterGetVersion == NULL) { snprintf(problem, sizeof problem, "the library of WebGPU was not opened"); return 0; }
+#endif
   instance = wgpuCreateInstance(NULL);
   if (instance == NULL) { snprintf(problem, sizeof problem, "WebGPU does not start"); return 0; }
   WGPURequestAdapterOptions which;

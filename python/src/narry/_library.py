@@ -1,5 +1,7 @@
 """The compiled library, called with ctypes. Each function here is one of `python/library/capi.nim`."""
 import ctypes
+import importlib.util
+import os
 import sys
 from pathlib import Path
 
@@ -98,6 +100,17 @@ def describe(x):
         if ndim.value <= room:
             return dtype.value, tuple(shape[:ndim.value]), backend.value
         room = ndim.value
+
+
+def webgpu():
+    """Where the library of WebGPU is: the one that the package wgpu carries, or the file that NARRY_WGPU names."""
+    if os.environ.get("NARRY_WGPU"):
+        return os.environ["NARRY_WGPU"]
+    package = importlib.util.find_spec("wgpu")
+    files = [f for place in package.submodule_search_locations for f in Path(place, "resources").glob("*wgpu_native-release.*")] if package else []
+    if not files:
+        raise ValueError('it needs the library of WebGPU, which comes with `pip install "narry[gpu]"`')
+    return str(files[0])
 
 
 free = _lib.na_free

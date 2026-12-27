@@ -8,13 +8,15 @@ case "$(uname -s)" in MINGW*|MSYS*) bin=Scripts/python.exe; here=$(cygpath -m "$
 # the versions of reference/PIN, and the commit of the standard's tests
 pin() { sed -n "s/^$1=//p" "$here/../../reference/PIN" | tr -d '\r"'; }
 uv venv -q --clear --python 3.13 "$out/venv"; py="$out/venv/$bin"
-uv pip install -q --python "$py" "$wheel" "numpy==$(pin NUMPY)" "scipy==$(pin SCIPY)" "scikit-learn==$(pin SCIKIT_LEARN)" \
+uv pip install -q --python "$py" "$wheel[gpu]" "numpy==$(pin NUMPY)" "scipy==$(pin SCIPY)" "scikit-learn==$(pin SCIKIT_LEARN)" \
   pytest pytest-json-report "hypothesis>=6.151.0" "ndindex>=1.8"
 if [ ! -d "$out/standard" ]; then
   git clone -q https://github.com/data-apis/array-api-tests "$out/standard"
   (cd "$out/standard" && git checkout -q a25c14f && git submodule update --init -q)
 fi
 : > "$out/none.ini"
+# the GPU, where there is one: the runners have none, but Windows can play one with the processor
+"$py" -m pytest -q -rs -p no:cacheprovider "$here/../tests/test_gpu.py"
 quiet="-q -p no:cacheprovider --disable-warnings --json-report"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 cd "$out/standard"

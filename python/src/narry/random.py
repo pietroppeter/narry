@@ -8,7 +8,7 @@ There is no generator hidden in the module, so there is no `xp.random.normal`: a
 import json
 import os
 
-from . import Array, _backends, _library, _name, _shape, asarray, int64
+from . import Array, _library, _name, _on, _shape, asarray
 
 __all__ = ["RandomState"]
 
@@ -19,9 +19,7 @@ class RandomState:
 
     def __init__(self, seed=None, *, device=None):
         self._h = None
-        if device not in (None, *_backends):
-            raise ValueError(f"narry has no backend {device!r}")
-        self._device = device
+        self._device = device and _on(device)
         self._h = _library.generator(json.dumps(self._words(seed)))
 
     def __del__(self, free=_library.free_generator):
@@ -42,9 +40,8 @@ class RandomState:
         self._draw("seed", seed=self._words(seed))
 
     def _draw(self, name, *xs, size=None, **params):
-        from . import _default
         got = _library.random(self._h, name, [x._h for x in xs], json.dumps(dict(
-            params, size=[] if size is None else _shape(size), backend=self._device or _default), default=int))
+            params, size=[] if size is None else _shape(size), backend=_on(self._device)), default=int))
         if got is None:
             return None
         got = Array(got)
@@ -83,7 +80,7 @@ class RandomState:
     def randint(self, low, high=None, size=None, dtype=None):
         """Whole numbers from `low` to `high`, without `high`. With one argument, from 0 to it."""
         low, high = (0, low) if high is None else (low, high)
-        return self._draw("randint", low=low, high=high, size=size, dtype=_name(dtype or int64))
+        return self._draw("randint", low=low, high=high, size=size, dtype=_name(dtype, self._device))
 
     def permutation(self, x):
         """The numbers below `x` in a random order, or the rows of an array."""

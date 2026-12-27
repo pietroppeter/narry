@@ -11,6 +11,10 @@ license = "MIT"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.10"
 
+# Arrays on a GPU: the package that brings WebGPU's library, in the version the backend is written for.
+[project.optional-dependencies]
+gpu = ["wgpu==0.33.*; python_version >= '3.11'"]
+
 [project.urls]
 Documentation = "https://pietroppeter.github.io/narry/"
 Repository = "https://github.com/pietroppeter/narry"
