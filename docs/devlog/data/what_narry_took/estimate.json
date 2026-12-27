@@ -1,0 +1,13 @@
+{
+ "about": "The estimate made on 23 December 2026, before the first line: https://pietroppeter.github.io/claude-artifacts/scipy-sklearn-nim/. A thread-day is one Claude thread working for a day with tests; the lines are of Nim, tests included. Very rough, it said: plus or minus 50%.",
+ "lines_a_day": 3000,
+ "pieces": [
+  {"piece": "The array library", "lines": [12000, 18000], "days": [6, 10]},
+  {"piece": "A binding to BLAS and LAPACK", "lines": [3000, 5000], "days": [2, 3]},
+  {"piece": "The part of SciPy that scikit-learn uses", "lines": [45000, 55000], "days": [15, 20]},
+  {"piece": "The core of scikit-learn", "lines": [35000, 45000], "days": [12, 15]},
+  {"piece": "The rest of scikit-learn", "lines": [55000, 65000], "days": [18, 25]},
+  {"piece": "Special functions", "lines": [50000, 60000], "days": [15, 20]},
+  {"piece": "The rest of SciPy", "lines": [150000, 180000], "days": [50, 65]}
+ ]
+}

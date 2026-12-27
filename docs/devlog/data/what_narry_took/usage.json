@@ -1,0 +1,88 @@
+{
+ "about": "What the sessions used, from sessions.tsv. Written by collect.py. The cost is each session's own; the split by model and by part is worked out from it.",
+ "prices": {
+  "Fable 5.2": {
+   "input": 8,
+   "output": 40,
+   "cache_read": 0.2,
+   "cache_write": 16
+  },
+  "Opus 5.6": {
+   "input": 4,
+   "output": 20,
+   "cache_read": 0.2,
+   "cache_write": 8
+  }
+ },
+ "threads": 108,
+ "coordinators": 10,
+ "cost_usd": 2273.03,
+ "tokens": {
+  "input": 8783574,
+  "cache_read": 3526968416,
+  "cache_write": 111099480,
+  "output": 16719413
+ },
+ "kinds": {
+  "side quest": {
+   "sessions": 42,
+   "cost_usd": 566.19
+  },
+  "build": {
+   "sessions": 25,
+   "cost_usd": 440.79
+  },
+  "the main line": {
+   "sessions": 1,
+   "cost_usd": 375.81
+  },
+  "research": {
+   "sessions": 20,
+   "cost_usd": 304.79
+  },
+  "tools and site": {
+   "sessions": 15,
+   "cost_usd": 263.81
+  },
+  "coordination": {
+   "sessions": 10,
+   "cost_usd": 194.18
+  },
+  "release": {
+   "sessions": 5,
+   "cost_usd": 127.46
+  }
+ },
+ "models": {
+  "Fable 5.2": 886.47,
+  "Opus 5.6": 1404.01
+ },
+ "parts": {
+  "input": 40.2,
+  "cache_read": 705.39,
+  "cache_write": 1111.13,
+  "output": 433.76
+ },
+ "largest": [
+  {
+   "title": "Build narry, phase by phase",
+   "cost_usd": 375.81
+  },
+  {
+   "title": "Write a post for each release",
+   "cost_usd": 82.62
+  },
+  {
+   "title": "Research GPUs for narry",
+   "cost_usd": 43.14
+  },
+  {
+   "title": "Number posts and their sections",
+   "cost_usd": 41.61
+  },
+  {
+   "title": "Research how snow crystals grow",
+   "cost_usd": 37.76
+  }
+ ]
+}
