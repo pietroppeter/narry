@@ -1,0 +1,17 @@
+{
+  "name": "narry",
+  "owner": {
+    "name": "Pietro Peterlongo",
+    "url": "https://github.com/pietroppeter"
+  },
+  "metadata": {
+    "description": "The skill that ships with narry, an array library for Nim."
+  },
+  "plugins": [
+    {
+      "name": "narry",
+      "source": "./",
+      "description": "Write programs with narry, NumPy's array for Nim, and port NumPy programs to it."
+    }
+  ]
+}
