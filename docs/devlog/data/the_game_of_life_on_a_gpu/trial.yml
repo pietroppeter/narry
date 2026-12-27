@@ -1,4 +1,4 @@
-# The workflow that ran measure.sh on GitHub's Mac, which has Apple's GPU, on 26 December 2026. It was removed after the trial:
+# The workflow that ran measure.sh on GitHub's Mac, which has Apple's GPU, on 26 December 2026, and turing.sh on the 27th. It was removed after each trial:
 # GitHub ran it from .github/workflows/.
 name: Life on a Mac
 on:
