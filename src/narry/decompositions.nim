@@ -533,7 +533,7 @@ proc triangleAt(q: Sides; t: int; lower, ones: bool; name: string): Grid {.canFa
     if not ones and result.at[d] == 0.0 and (q.w == 1 or result.at[d + 1] == 0.0):
       var which = ""
       if q.s.count > 1: which = " (table " & $t & " of the stack)"
-      fail(name & ": there is a zero on the diagonal" & which & ", so the system has no answer or many")
+      failNoAnswer(name & ": there is a zero on the diagonal" & which & ", so the system has no answer or many")
     r = r + 1
 
 proc solveTriangular*(a, b: Array; upper: bool = false; trans: int = 0; unitDiagonal: bool = false): Array {.canFail.} =

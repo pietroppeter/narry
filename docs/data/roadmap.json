@@ -1561,9 +1561,11 @@
           "kind": "build",
           "title": "What narry has beyond the standard, in Python",
           "gives": "Random numbers, drawings in a notebook and two solvers, for who uses narry from Python.",
-          "what": "Pietro, 27 December 2026: \"add all that can be useful\" to the Python package (decision 0130). Random numbers (`xp.random`, with NumPy's names and numbers), drawings (`xp.draw`, `xp.draw_text`, an array as a picture in a notebook), `xp.linalg.solve_triangular` and `cho_solve`, `xp.block_at`, the strides of an array and whether two share memory.",
+          "what": "Pietro, 27 December 2026: \"add all that can be useful\" to the Python package (decision 0130). Random numbers (`xp.random`, with NumPy's names and numbers), drawings (`xp.draw`, `xp.draw_text`, an array as a picture in a notebook), `xp.linalg.solve_triangular` and `cho_solve`, blocks (`xp.ix_`, NumPy's name), the strides of an array and whether two share memory.",
           "done_when": "Each has its tests from Python on every system, the referee's cases of the random numbers among them, and the page narry in Python lists them as narry's own.",
-          "status": "started",
+          "status": "done",
+          "post": "more-of-narry-in-python",
+          "pr": 0,
           "owner": "Set up the narry stage"
         },
         {

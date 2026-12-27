@@ -67,6 +67,18 @@ template turn(body: untyped): cint =
   endTurn()
   code
 
+proc arraysOf(xs: ptr UncheckedArray[int]; n: cint): seq[Array] =
+  for i in 0 ..< n: result.add held(xs[i])
+
+proc given(got: Answer; answers: ptr UncheckedArray[int]; room: cint): cint =
+  if got.len > room: fail("too many answers")
+  for i, a in got: answers[i] = handle(a)
+  cint(got.len)
+
+proc written(text: string; target: ptr UncheckedArray[char]; room: cint): cint =
+  for i in 0 ..< min(text.len, int(room)): target[i] = text[i]
+  cint(text.len)
+
 {.push exportc, cdecl, dynlib.}
 proc na_error(): cstring = cast[cstring](addr lastError[0])
 proc na_version(): cstring = cstring(narryVersion)
@@ -75,12 +87,20 @@ proc na_backends(): cstring = everyBackend.cstring
 proc na_call(name: cstring; xs: ptr UncheckedArray[int]; n: cint; params: cstring; answers: ptr UncheckedArray[int]; room: cint): cint =
   ## Calls a function of the standard. Gives the number of answers, and their handles in `answers`.
   turn:
-    var arrays: seq[Array]
-    for i in 0 ..< n: arrays.add held(xs[i])
-    let got = call($name, arrays, if params.isNil: newJObject() else: parseJson($params))
-    if got.len > room: fail("too many answers")
-    for i, a in got: answers[i] = handle(a)
-    cint(got.len)
+    given(call($name, arraysOf(xs, n), if params.isNil: newJObject() else: parseJson($params)), answers, room)
+
+proc na_generator(seed: cstring; answer: ptr int): cint =
+  ## A generator of random numbers, from a whole number or a list of them.
+  turn:
+    answer[] = handle(generator(parseJson($seed)))
+    0
+
+proc na_random(rng: int; name: cstring; xs: ptr UncheckedArray[int]; n: cint; params: cstring; answers: ptr UncheckedArray[int]; room: cint): cint =
+  ## A draw from a generator: `na_call` with a generator in front.
+  turn: given(random(held(rng, RandomState), $name, arraysOf(xs, n), parseJson($params)), answers, room)
+
+proc na_free_generator(rng: int) =
+  discard turn((release(rng, RandomState); 0.cint))
 
 proc na_from(dtype: cstring; ndim: cint; shape, strides: ptr UncheckedArray[int]; address: int; backend: cstring; answer: ptr int): cint =
   ## An array from the numbers at an address, which are copied.
@@ -100,10 +120,11 @@ proc na_read(x: int; target: pointer): cint =
 
 proc na_text(x: int; target: ptr UncheckedArray[char]; room: cint): cint =
   ## The array as `echo` prints it. Gives its length, and writes what fits.
-  turn:
-    let text = $held(x)
-    for i in 0 ..< min(text.len, int(room)): target[i] = text[i]
-    cint(text.len)
+  turn: written($held(x), target, room)
+
+proc na_say(name: cstring; xs: ptr UncheckedArray[int]; n: cint; params: cstring; target: ptr UncheckedArray[char]; room: cint): cint =
+  ## Calls a function that answers with words, such as a drawing. Gives their length, and writes what fits.
+  turn: written(say($name, arraysOf(xs, n), parseJson($params)), target, room)
 
 proc na_about(x: int; dtype, backend, ndim: ptr cint; shape: ptr UncheckedArray[int]; room: cint): cint =
   ## What an array is. Its shape is written when it fits.

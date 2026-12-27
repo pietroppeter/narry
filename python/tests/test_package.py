@@ -167,12 +167,115 @@ def test_eight_threads_on_the_same_arrays():
     assert not wrong, wrong[:5]
 
 
-def test_the_examples_of_the_readme():
+def test_the_examples_of_the_readme(tmp_path, monkeypatch):
     readme = (Path(__file__).parents[1] / "README.md").read_text(encoding="utf-8")
     examples = re.findall(r"```python\n(.*?)```\n```text\n(.*?)```", readme, re.S)
-    assert len(examples) == 2
+    assert len(examples) == 5
+    monkeypatch.chdir(tmp_path)
     for code, printed in examples:
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             exec(code, {})
         assert out.getvalue() == printed
+
+
+# ---- beyond the standard
+
+def test_a_generator_starts_again_and_is_one_object():
+    rng = xp.random.RandomState([3, 4])
+    first = rng.normal(size=5).tolist()
+    assert rng.normal(size=5).tolist() != first
+    rng.seed([3, 4])
+    assert rng.normal(size=5).tolist() == first == np.random.RandomState([3, 4]).normal(size=5).tolist()
+    assert xp.random.RandomState().random() != xp.random.RandomState().random()
+    for copied in (copy.copy, copy.deepcopy, pickle.dumps):
+        with pytest.raises(TypeError):
+            copied(rng)
+
+
+def test_draws_as_numpys_other_spellings():
+    ours, theirs = xp.random.RandomState(8), np.random.RandomState(8)
+    for draw in [lambda r: r.rand(), lambda r: r.rand(2, 3), lambda r: r.randn(), lambda r: r.randn(4), lambda r: r.random(3), lambda r: r.randint(9), lambda r: r.randint(3, 9),
+                 lambda r: r.randint(9, size=(2, 2)), lambda r: r.choice([5, 6, 7]), lambda r: r.choice([5, 6, 7], 2, p=[0.5, 0.25, 0.25]), lambda r: r.permutation([[1, 2], [3, 4], [5, 6]]),
+                 lambda r: r.uniform(size=3), lambda r: r.exponential()]:
+        got, want = draw(ours), draw(theirs)
+        assert isinstance(got, xp.Array) == isinstance(want, np.ndarray)
+        assert np.allclose(np.asarray(got), want, rtol=1e-14, atol=0)
+
+
+def test_wrong_draws():
+    rng = xp.random.RandomState(0)
+    for wrong in [lambda: rng.randint(5, 5), lambda: rng.choice(3, 4, replace=False), lambda: rng.normal(scale=-1), lambda: xp.random.RandomState(-1), lambda: xp.random.RandomState([]),
+                  lambda: xp.random.RandomState(1, device="abacus")]:
+        with pytest.raises(ValueError):
+            wrong()
+    with pytest.raises(TypeError):
+        rng.shuffle([1, 2])
+
+
+def test_many_threads_draw_from_one_generator():
+    rng, seen = xp.random.RandomState(1), []
+
+    def work():
+        for _ in range(200):
+            seen.append(rng.random())
+            if len(seen) % 50 == 0: rng.seed(len(seen))
+    threads = [threading.Thread(target=work) for _ in range(8)]
+    for t in threads: t.start()
+    for t in threads: t.join()
+    assert len(seen) == 1600 and all(0 <= x < 1 for x in seen)
+
+
+def test_drawings(tmp_path):
+    x = xp.reshape(xp.arange(6), (2, 3))
+    picture = xp.draw(x, memory=True, mark=x[:, 1], legend="six numbers")
+    assert picture.startswith("<svg") and "six numbers" in picture and picture != xp.draw(x)
+    assert xp.draw(x, mark=[1, 4]) == xp.draw(x, mark=x[:, 1])
+    assert x._repr_svg_() == picture._repr_svg_().__class__(xp.draw(x))
+    picture.save(tmp_path / "x.svg")
+    assert (tmp_path / "x.svg").read_text(encoding="utf-8") == picture
+    assert xp.draw_text(x).split()[-6:] == list("012345")
+    assert len(xp.draw(xp.zeros((2000, 2000)))) < 200_000                          # a long axis is its two ends
+    for y in [xp.zeros(()), xp.zeros((0, 3)), xp.asarray([1 + 2j]), xp.asarray([True]), xp.asarray(xp.nan), x.to_device("tape")]:
+        assert y._repr_svg_().startswith("<svg")
+    with pytest.raises(ValueError):
+        xp.draw(x, mark=x + 1)
+
+
+@pytest.mark.parametrize("dtype", ["float32", "float64", "complex128"])
+def test_triangles_and_factors(dtype):
+    rng = np.random.RandomState(2)
+    a = rng.normal(size=(20, 20)).astype(dtype) + (1j * rng.normal(size=(20, 20)) if dtype == "complex128" else 0) + 20 * np.eye(20, dtype=dtype)
+    b, near = rng.normal(size=(20, 3)).astype(dtype), 1e-4 if dtype == "float32" else 1e-12
+    for lower in (False, True):
+        half = np.tril(a) if lower else np.triu(a)
+        for trans, turned in [(0, half), (1, half.T), ("T", half.T), ("C", half.conj().T)]:
+            x = np.asarray(xp.linalg.solve_triangular(xp.asarray(a), xp.asarray(b), trans=trans, lower=lower))
+            assert np.abs(turned @ x - b).max() < near
+    unit = np.triu(a, 1) / 20 + np.eye(20)
+    assert np.abs(unit @ np.asarray(xp.linalg.solve_triangular(xp.asarray(a / 20), xp.asarray(b), unit_diagonal=True)) - b).max() < near * 10
+    whole = a @ a.conj().T
+    for upper in (False, True):
+        x = np.asarray(xp.linalg.cho_solve((xp.linalg.cholesky(xp.asarray(whole), upper=upper), not upper), xp.asarray(b)))
+        assert np.abs(whole @ x - b).max() < near * 100
+    with pytest.raises(xp.linalg.LinAlgError):
+        xp.linalg.solve_triangular(xp.zeros((2, 2)), xp.ones((2,)))
+
+
+def test_strides_and_shared_memory():
+    x = xp.reshape(xp.arange(12), (3, 4))
+    assert xp.strides(x) == (4, 1) and xp.strides(x.T) == (1, 4) and xp.strides(x[::-1, ::2]) == (-4, 2)
+    assert xp.shares_memory(x, x[1:]) is True and xp.shares_memory(x, x + 0) is False
+    with pytest.raises(ValueError):
+        xp.strides(x.to_device("tape"))
+
+
+def test_a_block_is_read_and_written():
+    a = np.arange(12).reshape(3, 4)
+    x = xp.asarray(a)
+    assert (np.asarray(x[xp.ix_([2, 0], [1, 3])]) == a[np.ix_([2, 0], [1, 3])]).all()
+    x[xp.ix_([True, False, True], [0, 1])] += 100
+    a[np.ix_([True, False, True], [0, 1])] += 100
+    assert (np.asarray(x) == a).all()
+    with pytest.raises(ValueError):
+        xp.ix_([[1, 2]], [0])

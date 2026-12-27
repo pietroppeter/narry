@@ -6,6 +6,7 @@
 import std/[json, tables]
 import narry
 import narry/dlpack
+import narry/draw as drawings
 import narry/compat/cpubackend
 export narry, dlpack
 
@@ -96,6 +97,9 @@ proc linearAlgebra(name: string; xs: seq[Array]; p: JsonNode; known: var bool): 
   of "qr":
     let f = qr(x, p["mode"].getStr)
     @[f.Q, f.R]
+  of "solve_triangular":
+    @[solveTriangular(x, xs[1], upper = p["upper"].getBool, trans = p["trans"].getInt, unitDiagonal = p["unit_diagonal"].getBool)]
+  of "cho_solve": @[choSolve(x, xs[1], upper = p["upper"].getBool)]
   of "slogdet":
     let d = slogdet(x)
     @[d.sign, d.logabsdet]
@@ -266,6 +270,47 @@ proc call*(name: string; xs: seq[Array]; p: JsonNode): Answer =
     if not known: fail("narry has no " & name)
     got
 
+# ---- Random numbers: a generator is a handle too
+
+proc generator*(seed: JsonNode): RandomState =
+  if seed.kind == JInt: randomState(seed.getInt) else: randomState(seed.ints)
+
+proc random*(rng: RandomState; name: string; xs: seq[Array]; p: JsonNode): Answer =
+  ## A draw. Without a `size` the shape has no axes, which takes the same numbers from the generator as a draw of one number.
+  let on = (if p{"backend"}.isNil: defaultBackend else: backendNamed(p["backend"].getStr))
+  template size: seq[int] = p["size"].ints
+  proc f(key: string): float = p[key].getFloat
+  case name
+  of "seed": (rng[] = generator(p["seed"])[]; @[])
+  of "random_sample": @[rng.randomSample(size, on)]
+  of "uniform": @[rng.uniform(f"low", f"high", size, on)]
+  of "standard_normal": @[rng.standardNormal(size, on)]
+  of "normal": @[rng.normal(f"loc", f"scale", size, on)]
+  of "exponential": @[rng.exponential(f"scale", size, on)]
+  of "randint": @[rng.randint(p["low"].getInt, p["high"].getInt, size, dtypeOf(p["dtype"].getStr), on)]
+  of "permutation": @[if xs.len > 0: rng.permutation(xs[0]) else: rng.permutation(p["n"].getInt, on)]
+  of "shuffle": (rng.shuffle(xs[0]); @[])
+  of "choice":
+    let replace = p["replace"].getBool
+    let weighed = p["weighed"].getBool                     # the last array has the probabilities
+    if p{"n"}.isNil: @[if weighed: rng.choice(xs[0], size, xs[^1], replace) else: rng.choice(xs[0], size, replace)]
+    elif weighed: @[to(rng.choice(p["n"].getInt, size, xs[^1], replace), on)]
+    else: @[rng.choice(p["n"].getInt, size, replace, on)]
+  else: fail("narry's generator has no " & name)
+
+# ---- What answers with words: a drawing, and what an array says of its memory
+
+proc say*(name: string; xs: seq[Array]; p: JsonNode): string =
+  case name
+  of "draw":
+    let mark = (if xs.len > 1: itemsReadBy(xs[0], xs[1]) else: p["mark"].ints)
+    drawings.draw(xs[0], memory = p["memory"].getBool, header = p["header"].getBool, notes = p["notes"].getBool, arrows = p["arrows"].getBool,
+      numbers = p["numbers"].getBool, edge = p["edge"].getInt, mark = mark, legend = p["legend"].getStr)
+  of "draw_text": drawings.drawText(xs[0], memory = p["memory"].getBool)
+  of "strides": $(%strides(xs[0]))
+  of "shares_memory": $(%sharesMemory(xs[0], xs[1]))
+  else: fail("narry has no " & name)
+
 # ---- Numbers through the door
 
 proc releasedByPython(owner: pointer) {.cdecl, raises: [].} = discard
@@ -290,15 +335,15 @@ proc toBytes*(a: Array; target: pointer) =
 
 # ---- An array as a handle: a number the other language keeps and gives back
 
-type Box = object
-  a: Array
+type Box[T] = object
+  it: T
 
-proc handle*(a: Array): int =
-  let b = createShared(Box)
-  b.a = a
+proc handle*[T](it: T): int =
+  let b = createShared(Box[T])
+  b.it = it
   cast[int](b)
-proc held*(h: int): Array = cast[ptr Box](h).a
-proc release*(h: int) =
-  let b = cast[ptr Box](h)
+proc held*(h: int; T: typedesc = Array): T = cast[ptr Box[T]](h).it
+proc release*(h: int; T: typedesc = Array) =
+  let b = cast[ptr Box[T]](h)
   `=destroy`(b[])
   deallocShared(b)

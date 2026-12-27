@@ -20,6 +20,9 @@ site's Decisions page).
   They were the last three names of the standard still missing (the post *The last names*).
 - **A Python package** (`python/`, not published yet; the page *narry in Python*; decision 0128, proposed): every name of the Array API standard, `linalg` and `fft`, arrays shared with NumPy without a
   copy, and one wheel for each system. scikit-learn's own array API tests pass on it.
+- **In Python, what narry has beyond the standard**: `xp.random.RandomState`, `xp.draw` and an array that shows itself in a notebook, `xp.linalg.solve_triangular` and `cho_solve`, `xp.ix_`,
+  `xp.strides` and `xp.shares_memory`.
+- A triangle with a zero on its diagonal is a `NoAnswerError` in `solveTriangular` and `choSolve`, as it is in `solve`.
 - **Ready-made libraries in every release**, for Linux, macOS and Windows: `libnarry-<version>-<system>.tar.gz`, to link with `-d:narryLibrary` (the page *Backends*). An installed narry can build
   the library too, with `narry/buildlibrary.nim`.
 - **narry works on Windows**: its tests pass there, from source and with the library.

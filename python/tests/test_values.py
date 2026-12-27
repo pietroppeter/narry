@@ -9,7 +9,7 @@ import narry as xp
 from reader import VALUES, cases, made
 
 SKIP = {  # what the standard does not have, or says another way
-    "block_at", "set_block_at", "iadd_block_at", "index_array", "complex", "sum_tiled", "setitem_overlap"}
+    "index_array", "complex", "sum_tiled", "setitem_overlap"}
 SPREAD = {"concat", "stack"}                        # their arrays come as one argument
 SEVERAL = {"meshgrid", "broadcast_arrays", "result_type_many"}   # theirs one after the other
 IN_PLACE = {"iadd": "__iadd__", "isub": "__isub__", "imul": "__imul__", "itruediv": "__itruediv__", "ifloordiv": "__ifloordiv__", "imod": "__imod__", "ipow": "__ipow__"}
@@ -31,12 +31,12 @@ def key(text, shape, arrays):
     covers = lambda k: arrays[k].ndim if arrays[k].dtype is xp.bool else 1
     for part in parts:
         if part == "new": out.append(None)
-        elif part in ("a", "b"):
+        elif part in ("a", "b", "c"):
             out.append(arrays[part])
             axis += covers(part)
         elif part == "rest":
             out.append(...)
-            axis = len(shape) - sum(covers(k) if k in ("a", "b") else k != "new" for k in parts[parts.index("rest") + 1:])
+            axis = len(shape) - sum(covers(k) if k in ("a", "b", "c") else k != "new" for k in parts[parts.index("rest") + 1:])
         else:
             n = shape[axis]
             axis += 1
@@ -54,14 +54,42 @@ def key(text, shape, arrays):
     return tuple(out)
 
 
+def drawn(f, a):
+    """A draw from a generator, after the ones that a case made before it."""
+    seed = a.pop("seed")
+    rng = xp.random.RandomState(int(seed) if seed.ndim == 0 else seed.tolist())
+    for step in filter(None, a.pop("before", "").split(",")):
+        name, n = step.split(":")
+        if name == "one_normal":
+            for _ in range(int(n)): rng.standard_normal()
+        elif name == "randint": rng.randint(0, 100, int(n))
+        elif name == "bytes8": rng.randint(0, 200, int(n), dtype=xp.uint8)
+        elif name == "shuffle": rng.shuffle(xp.arange(int(n)))
+        else: getattr(rng, name)(int(n))
+    if f == "shuffle":
+        rng.shuffle(a["x"])
+        return a["x"]
+    whole = [a.pop(n) for n in ("a", "x", "n", "low", "high") if n in a]
+    got = getattr(rng, f)(*(map(int, whole) if f == "randint" else whole), **a)
+    return got if isinstance(got, xp.Array) else xp.asarray(got, dtype=a.get("dtype"))
+
+
 def answer(case):
     """The call in Python, and its answer."""
     f = case.function
     a = {n: made(v) if isinstance(v, tuple) and len(v) == 3 and isinstance(v[0], str) else v for n, v in case.args.items()}
     part, view = a.pop("part", None), a.pop("view", None)
     if "dtype" in a: a["dtype"] = getattr(xp, a["dtype"])
+    if f.startswith("random_"): return drawn(f if f == "random_sample" else f[7:], a)
     first = next((n for n in ("x", "x1") if n in a), None)
     if view: a[first] = viewed(a[first], view)
+    if f.endswith("block_at"):                         # NumPy's spelling of a block
+        f = {"block_at": "getitem", "set_block_at": "setitem", "iadd_block_at": "iadd"}[f]
+        if a["index"] == "a,_,b":                      # with an axis between, that one is named whole
+            a["a"], a["_"], a["b"] = xp.ix_(a["a"], range(a["x"].shape[1]), a["b"])
+            a["index"] = "a,c,b"
+            a["c"] = a.pop("_")
+        else: a["a"], a["b"] = xp.ix_(a["a"], a["b"])
     if f == "getitem": return a["x"][key(a["index"], a["x"].shape, a)]
     if f == "setitem":
         a["x"][key(a["index"], a["x"].shape, a)] = a["value"]
@@ -147,7 +175,7 @@ def same(case, got):
         return f"[{i}] {h!r}, NumPy's is {w!r}"
 
 
-FILES = [p for p in sorted(VALUES.glob("*_values.nim")) if not p.name.startswith("random_") and p.name[:-len("_values.nim")] not in SKIP | {
+FILES = [p for p in sorted(VALUES.glob("*_values.nim")) if p.name[:-len("_values.nim")] not in SKIP | {
     "dtypes", "default_dtypes", "finfo", "iinfo", "isdtype", "can_cast", "broadcast_shapes"}]
 
 
@@ -164,4 +192,4 @@ def test_values(path):
 
 
 def test_there_are_files():
-    assert len(FILES) > 120
+    assert len(FILES) > 130

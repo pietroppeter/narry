@@ -1,0 +1,30 @@
+{
+ "about": "Milliseconds for a million numbers from Python, and for the picture of an array of a million numbers: draws.py, the best of 15.",
+ "draws": [
+  {
+   "draw": "random_sample",
+   "narry": 11.81,
+   "numpy": 7.82
+  },
+  {
+   "draw": "normal",
+   "narry": 26.36,
+   "numpy": 18.86
+  },
+  {
+   "draw": "randint",
+   "narry": 20.39,
+   "numpy": 8.11
+  },
+  {
+   "draw": "permutation",
+   "narry": 29.93,
+   "numpy": 14.89
+  }
+ ],
+ "one": {
+  "narry": 13.0,
+  "numpy": 0.25
+ },
+ "drawing": 17.2
+}

@@ -156,6 +156,8 @@ class Array:
             return self._number()
         return [x.tolist() for x in self]
 
+    def _repr_svg_(self): return draw(self)              # what a notebook shows
+
     def __str__(self): return _door.text(self._h)
     def __repr__(self): return f"narry.Array({self}, dtype={self.dtype.name})"
 
@@ -752,4 +754,48 @@ class __array_namespace_info__:
         return {d.name: d for d in _dtypes if kind is None or isdtype(d, kind)}
 
 
-from . import fft, linalg  # noqa: E402  (they need the names above)
+# ---- beyond the standard
+class Drawing(str):
+    """The text of an SVG picture. A notebook shows the picture; `save("x.svg")` writes it to a file."""
+    def _repr_svg_(self): return builtins.str(self)
+    def save(self, path):
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(self)
+
+
+def _say(name, *xs, **params):
+    return _door.say(name, [x._h for x in xs], json.dumps(params, default=int))
+
+
+def draw(x, /, *, memory=False, header=True, notes=False, arrows=True, numbers=True, edge=0, mark=(), legend=""):
+    """A picture of an array: a grid of tiles, shaded by their numbers. `memory` draws the memory over it, with an arc for each stride, `notes` says in words what is
+    where, `edge` is how many steps of a long axis are drawn at each end, and `mark` marks some items: a view of the array, or places counted in reading order."""
+    view = [mark] if isinstance(mark, Array) else []
+    return Drawing(_say("draw", x, *view, memory=memory, header=header, notes=notes, arrows=arrows, numbers=numbers, edge=edge,
+                        mark=[] if view else list(mark), legend=legend))
+
+
+def draw_text(x, /, *, memory=False):
+    """The same picture in letters, for a terminal."""
+    return _say("draw_text", x, memory=memory)
+
+
+def strides(x, /):
+    """How far a step along each axis goes in memory, counted in items. (NumPy's `x.strides` counts bytes.)"""
+    return tuple(json.loads(_say("strides", x)))
+
+
+def shares_memory(x1, x2, /):
+    """Whether two arrays read the same piece of memory, so that a write through one may be seen through the other."""
+    return json.loads(_say("shares_memory", x1, x2))
+
+
+def ix_(*places):
+    """The crossing of some rows and some columns, to go between brackets: `x[xp.ix_([0, 2], [1, 3])]` is a table of 2 by 2. NumPy's name."""
+    rows = [nonzero(p)[0] if p.dtype is _bool else p for p in map(asarray, places)]
+    if builtins.any(r.ndim != 1 for r in rows):
+        raise ValueError("ix_ takes lists of places, with one axis each")
+    return tuple(reshape(r, [r.size if i == k else 1 for i in range(len(rows))]) for k, r in enumerate(rows))
+
+
+from . import fft, linalg, random  # noqa: E402  (they need the names above)

@@ -34,6 +34,10 @@ proc checkErrors(backend: Backend) {.canFail.} =
     try: discard cholesky(eye(2, backend = backend) * -1.0)
     except NoAnswerError: positive = false
     assert not positive
+    var solved = true
+    try: discard solveTriangular(zeros([2, 2], backend = backend), ones([2], backend = backend))
+    except NoAnswerError: solved = false
+    assert not solved
 
 proc checkNanSign(backend: Backend) {.canFail.} =
   ## The bit of the sign, where the target shows it.
