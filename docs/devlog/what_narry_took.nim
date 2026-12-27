@@ -16,12 +16,14 @@ let prs = parseFile(data / "prs.json")
 let said = parseFile(data / "said.json")
 let counted = parseFile(data / "phases.json")
 let estimate = parseFile(data / "estimate.json")
+let attention = parseFile(data / "attention.json")
 let phases = counted["phases"].getElems
 
 func th(n: int): string = insertSep($n, ',')
 func usd(x: float): string = "$" & th(int(round(x)))
 func usd(j: JsonNode): string = usd(j.getFloat)
 func percent(part, whole: float): string = $int(round(100 * part / whole)) & "%"
+func whole(j: JsonNode): string = $int(round(j.getFloat))
 func one(x: float): string = formatFloat(x, ffDecimal, 1)
 proc lines(p: JsonNode, part: string): int = p{"lines_" & part}.getInt
 proc clock(s: string): string = s[8 .. 9] & " Dec, " & s[11 .. 15]
@@ -70,7 +72,7 @@ nbNote(&"""
 - **Time:** {hoursTo(until)} hours, from the first message on 23 December to the last phase, which is still open.
 - **Work:** {threads} threads, {merged} pull requests merged, {posts} posts, and {repo["coverage"]["done"].getInt} of the {repo["coverage"]["total"].getInt} names of the standard.
 - **Tokens:** worth about **{usd(cost)} at list price**, which is not what was paid.
-- **Pietro:** at least {messages} messages and {human["total"].getInt} decisions on record.
+- **Pietro:** at least {messages} messages and {human["total"].getInt} decisions on record, and about {whole(attention["likely"]["hours"])} hours of attention, by our estimate.
 - **Beside the estimate:** about twice the lines we had guessed for an array library, in fewer days of work. SciPy and scikit-learn, more than nine tenths of the estimate, are still ahead.
 """, nkDone, "What it took")
 
@@ -213,6 +215,38 @@ Of the {human["total"].getInt} decisions on the page [Human decisions](../../hum
 Those corrections weigh more than their number. He asked how other libraries write a matrix product before we fixed ours, and the answer changed. He said to use the library before doing linear algebra, and the awkward lines of the interface were
 found while they could still change. He could not follow a post about eigenvalues, and he was right: it was written for people who know them.
 
+### His attention, in hours
+
+Nobody measured it. Pietro asked for an estimate, then for the least it could be, and for what it would have been if he had read everything.
+"""
+
+block:
+  type Row = object
+    name, hours, how: string
+  let likely = attention["likely"]
+  let least = attention["least"]
+  let rows = @[
+    Row(name: "the least", hours: whole(least["hours"]),
+        how: &"only pauses of up to {least[\"pause\"].getInt} minutes between two messages, and {least[\"before\"].getInt} minute before each stretch"),
+    Row(name: "our estimate", hours: whole(likely["hours"]),
+        how: &"pauses of up to {likely[\"pause\"].getInt} minutes, and {likely[\"before\"].getInt} minutes of reading before each of {likely[\"sittings\"].getInt} sittings"),
+    Row(name: "the most", hours: whole(attention["most_hours"]),
+        how: &"every post ({whole(attention[\"posts_hours\"])} hours), everything we wrote to him in the chats ({whole(attention[\"chat_hours\"])}), and writing his own messages ({whole(attention[\"writing_hours\"])})")]
+  let t = tabella(rows, rownameCol = "name"):
+    tabHeader "Hours of Pietro's attention", "three estimates"
+    colsLabel {"hours": "hours", "how": "what is counted"}
+    tabSourceNote "attention.json, written by attention.py. The times of his messages are private, and only the totals are here."
+    optCssTheme()
+  nbTable t
+
+nbText: &"""
+The first two come from {attention["times_known"].getInt} messages, reviews and taps whose time we know. A pause between two of them is either attention or something else, and nobody can tell which. So the answer depends on the pause we accept: with 10 minutes our estimate would be
+{whole(attention["likely_if_pause_is_10"])} hours, and with 20 it would be {whole(attention["likely_if_pause_is_20"])}. Posts he read without writing to us are missed.
+
+The third is a count of words. The {attention["posts"].getInt} posts on the site have about {th(int(round(attention["words_in_posts"].getInt / 1000)) * 1000)}, without the code and what is folded, and at [{attention["reading_speed"].getInt} words a minute](https://www.gwern.net/doc/psychology/linguistics/2019-brysbaert.pdf), the average for adults who read
+in English, they take {whole(attention["posts_hours"])} hours. The words of the chats are partly a guess: we counted the project's chat and the two longest threads, {th(attention["words_in_chat_counted"].getInt)} words, and took about 1,000 for each of the other threads, from the nine we looked at. That he writes {attention["writing_speed"].getInt} words
+a minute is an assumption. Reading code and playing with the figures would come on top.
+
 ## Beside the estimate
 
 The project began with [an estimate](https://pietroppeter.github.io/claude-artifacts/scipy-sklearn-nim/) of what SciPy and scikit-learn in Nim would take. It counted in thread-days: one thread at work for a day, tests included, at {th(estimate["lines_a_day"].getInt)} lines a day.
@@ -306,7 +340,7 @@ The looks back are where most of these came from. Each milestone post lists what
 - **The phases are worked out, not read.** A session has one total. We split it evenly among its commits, and each commit belongs to a phase through its pull request. A conversation with no commit is spread over its hours.
 - **A thread-day is generous or strict, as you like.** Counting only the threads that built, from first sign to last, gives {one(libraryDays)}, with their waiting included. All the threads together give {one(counted["thread_days"]["spans"].getFloat)}.
 - **His messages are a minimum.** They were counted in the project's chat, whole, and in the threads where we knew he wrote. The counts are here and the messages are not, because they are private.
-- **His hours are not measured.** A message says when he wrote, and not how long he read.
+- **His hours are estimated, not measured.** A message says when he wrote, and not how long he read, so the least and the most in the table above are far apart.
 - **Other repositories are left out**, though some threads worked there too, so their tokens are in the total.
 
 ## What this changes for narry
@@ -320,6 +354,7 @@ The looks back are where most of these came from. Each milestone post lists what
 - The repository at commit `{repo["head"].getStr}` with this post added, and its [pull requests](https://github.com/pietroppeter/narry/pulls?q=is%3Apr).
 - The usage that Claude Code records for each session, read on 27 December 2026.
 - [The estimate](https://pietroppeter.github.io/claude-artifacts/scipy-sklearn-nim/) of 23 December 2026.
+- [How many words do we read per minute?](https://www.gwern.net/doc/psychology/linguistics/2019-brysbaert.pdf), Marc Brysbaert, 2019, a review of 190 studies. We read its summary.
 - The looks back of the five milestone posts, linked above.
 - [What it took](https://pietroppeter.github.io/gleam-in-nim/devlog/what-it-took/), the same question asked of gleam-in-nim, whose way of counting we follow.
 """
