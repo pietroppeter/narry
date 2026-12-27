@@ -44,6 +44,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   `status` to `started`, in a small pull request merged first, so no step is done twice. A step
   that is not on the roadmap is added there the same way, with `gives`: what it will give, in a line, which the home page shows until it is done.
 - One branch and one pull request per step, with the code and the post together. Before a push, read `git diff --stat origin/main`: every file in it is one you meant (a compiler's cache of ten million lines was nearly merged).
+- **A pull request that changes only `docs/` runs only the jobs of the site** (the coverage map counts as the library: a check reads it), and is green when those are; the skipped ones tested the same library the time before.
 - **Who merges** (decision 0007): a thread merges its own pull request when CI is green on
   both compilers and it has rebased on `main`. Tags, releases, a new pin and a decision record
   that changes the public interface wait for Pietro.
@@ -107,7 +108,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   passed over leaves (Pietro, 26 December 2026). What leaves goes to `docs/data/side_quests_gone.json`, with its reason.
 - **A release** (decision 0077): bump `narry.nimble`, `src/narry/version.nim`, `.claude-plugin/plugin.json` and `tests/test_version.nim`, add the
   section of `CHANGELOG.md`, run `nim r tools/installcheck.nim` and `sh tools/lengi.sh`, and merge. The pull request that raises the version rehearses the release: the workflow *Rehearsal* installs the package with nimble on five systems, and
-  *Python wheels* each wheel. `vX.Y.Z` is tagged on a green
+  *Python wheels* each wheel, and *Ready-made libraries* builds and tries the library for C. `vX.Y.Z` is tagged on a green
   `main` when Pietro says so: he publishes the release on GitHub, which makes the tag. Send him the address of the release page with only the tag and the title in it,
   and the notes apart, as a block to copy (an address that holds the notes too does not work).
 - **A release comes with its post** (Pietro, 27 December 2026), of kind `release`: one for each `0.x`, called `narry_0_x.nim`, and a patch such as 0.2.1 updates it. The first is the announcement: what narry is, and why. Every later
@@ -978,6 +979,8 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   What concerns one example is said in its post. Such a choice does not wait for Pietro: the thread makes it, and he can reverse it (he asked on 25 December 2026 whether to skip these or set them apart).
 - When Pietro decides something in a chat, the thread that hears it writes the record in its
   next pull request.
+- **A reason against the other way is tried before Pietro reads it**, with a small program that shows it fails; otherwise the reason says *not tried*. We once advised against a second type of error because it would not work on
+  Nimony. It works, and nobody had tried (the look back at phase 6).
 - **A hard decision is made with a decision quiz** (decision 0013): one that is costly to
   reverse, such as the public interface, a dependency or what the reference is. A round gives
   Pietro one fact with enough context to judge it without having read the code, then asks what

@@ -10,7 +10,9 @@ on:
       - "src/narry/capi.nim"
       - "src/narry/narry.h"
       - "src/narry/backends/linked.nim"
+      - "src/narry/backends/cpu/kernels.c"
       - "tests/library/**"
+      - "narry.nimble"   # the pull request that raises the version rehearses the release
       - "tools/library.nim"
       - "tools/librarytest.sh"
       - ".github/workflows/libraries.yml"

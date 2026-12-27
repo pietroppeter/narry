@@ -5,6 +5,8 @@ name: CI
 # must use "GitHub Actions" as its source (Settings > Pages).
 #
 # The jobs run side by side:
+# - changes: says whether anything but the site changed. When nothing did, the library is the one tested the time before, and the
+#   jobs that test it (nim, nimony, gpu, browsers) are skipped. Once a week, and by hand, everything runs.
 # - nim: the tests on the Nim of reference/PIN, built for C and for JavaScript.
 # - nimony: the tests on the Nimony of reference/PIN, built from source (about six minutes) and
 #   kept in a cache, so only a new pin builds it again.
@@ -32,7 +34,27 @@ env:
   NIM_VERSION: "2.4.4"   # the NIM of reference/PIN (the step "The pin" checks they agree)
 
 jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    outputs:
+      library: ${{ steps.what.outputs.library }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2   # on main the commit before; in a pull request what is checked out is the merge, and its first parent is main
+      # docs/data/coverage.json is read by the check of the Reference, in the job nim
+      - id: what
+        run: |
+          library=true
+          if [ "$GITHUB_EVENT_NAME" = push ] || [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            git diff --name-only HEAD^1 HEAD | tee changed.txt
+            if [ -s changed.txt ] && ! grep -v '^docs/' changed.txt && ! grep -x 'docs/data/coverage.json' changed.txt; then library=false; fi
+          fi
+          echo "library=$library" | tee -a "$GITHUB_OUTPUT"
+
   nim:
+    needs: changes
+    if: needs.changes.outputs.library == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -114,6 +136,8 @@ jobs:
         run: nim r --hints:off tools/guide.nim --target:nim --target:js
 
   nimony:
+    needs: changes
+    if: needs.changes.outputs.library == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -193,6 +217,8 @@ jobs:
   # with the processor; the Mac has Apple's own, whose functions and memory are what a user has. Both, because they fail
   # in different places (the post "A right answer in float32")
   gpu:
+    needs: changes
+    if: needs.changes.outputs.library == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -244,6 +270,8 @@ jobs:
 
   # decision 0008: JavaScript is for the browser. Node has Chrome's engine; Firefox and Safari have others
   browsers:
+    needs: changes
+    if: needs.changes.outputs.library == 'true'
     strategy:
       fail-fast: false
       matrix:
