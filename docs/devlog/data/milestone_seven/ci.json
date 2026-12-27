@@ -1,0 +1,236 @@
+{
+ "about": "The runs of CI in the phase of the complete library, in seconds. Written by ci.py.",
+ "since": "2026-12-26T22:33",
+ "until": "2026-12-27T19:40",
+ "runs": 202,
+ "finished": 148,
+ "cancelled": 52,
+ "run_again": 0,
+ "failed": [
+  {
+   "at": "2026-12-27T09:17:19Z",
+   "title": "Ready-made libraries in a release",
+   "on": "a pull request",
+   "jobs": [
+    "pages"
+   ],
+   "steps": [
+    "Links"
+   ]
+  },
+  {
+   "at": "2026-12-27T10:34:52Z",
+   "title": "Arrays on a GPU, from Python",
+   "on": "a pull request",
+   "jobs": [
+    "gpu (macos-15)",
+    "pages"
+   ],
+   "steps": [
+    "Build the pages",
+    "The Python package on the GPU, with scikit-learn's tests"
+   ]
+  },
+  {
+   "at": "2026-12-27T10:43:37Z",
+   "title": "Arrays on a GPU, from Python",
+   "on": "a pull request",
+   "jobs": [
+    "pages"
+   ],
+   "steps": [
+    "Build the pages"
+   ]
+  },
+  {
+   "at": "2026-12-27T11:07:56Z",
+   "title": "narry in PyScript: the Python package for a web page (side.36)",
+   "on": "a pull request",
+   "jobs": [
+    "pages"
+   ],
+   "steps": [
+    "Build the pages"
+   ]
+  },
+  {
+   "at": "2026-12-27T11:48:14Z",
+   "title": "The largest number, quickly with both compilers",
+   "on": "a pull request",
+   "jobs": [
+    "nim (variants)",
+    "gpu (macos-15)",
+    "nimony (variants)",
+    "gpu (ubuntu-24.04)"
+   ],
+   "steps": [
+    "Tests on Nimony, with two backends from outside",
+    "Tests with the GPU backend",
+    "Tests with two backends from outside, on Nim and on JavaScript"
+   ]
+  },
+  {
+   "at": "2026-12-27T12:23:47Z",
+   "title": "The wide product on Nimony and on a Mac",
+   "on": "a pull request",
+   "jobs": [
+    "pages"
+   ],
+   "steps": [
+    "Build the pages"
+   ]
+  },
+  {
+   "at": "2026-12-27T13:19:40Z",
+   "title": "A playground in Python (side.37)",
+   "on": "a pull request",
+   "jobs": [
+    "playground-safari"
+   ],
+   "steps": [
+    "Run mkdir _site && tar -xf artifact.tar -C _site"
+   ]
+  },
+  {
+   "at": "2026-12-27T13:56:25Z",
+   "title": "A playground in Python (side.37)",
+   "on": "a pull request",
+   "jobs": [
+    "playground-safari"
+   ],
+   "steps": [
+    "Run mkdir _site && tar -xf artifact.tar -C _site"
+   ]
+  },
+  {
+   "at": "2026-12-27T18:14:08Z",
+   "title": "How fast is narry? A performance review before 0.3 (perf.19)",
+   "on": "a pull request",
+   "jobs": [
+    "browsers (safari)"
+   ],
+   "steps": [
+    "narry's tests in safari"
+   ]
+  }
+ ],
+ "first_twenty": {
+  "deploy": {
+   "median": 15.0,
+   "longest": 16.0,
+   "runs": 9
+  },
+  "gpu (macos-15)": {
+   "median": 248.0,
+   "longest": 320.0,
+   "runs": 20
+  },
+  "gpu (ubuntu-24.04)": {
+   "median": 156.0,
+   "longest": 233.0,
+   "runs": 20
+  },
+  "nim (backends)": {
+   "median": 166.0,
+   "longest": 215.0,
+   "runs": 20
+  },
+  "nim (library)": {
+   "median": 71.0,
+   "longest": 122.0,
+   "runs": 20
+  },
+  "nim (memory)": {
+   "median": 195.0,
+   "longest": 259.0,
+   "runs": 20
+  },
+  "nim (variants)": {
+   "median": 109.0,
+   "longest": 152.0,
+   "runs": 20
+  },
+  "nimony (library)": {
+   "median": 135.5,
+   "longest": 281.0,
+   "runs": 20
+  },
+  "nimony (variants)": {
+   "median": 316.0,
+   "longest": 418.0,
+   "runs": 20
+  },
+  "pages": {
+   "median": 291.5,
+   "longest": 368.0,
+   "runs": 20
+  }
+ },
+ "last_twenty": {
+  "browsers (chrome firefox)": {
+   "median": 66.5,
+   "longest": 88.0,
+   "runs": 20
+  },
+  "browsers (safari)": {
+   "median": 79.0,
+   "longest": 94.0,
+   "runs": 20
+  },
+  "deploy": {
+   "median": 15.0,
+   "longest": 16.0,
+   "runs": 7
+  },
+  "gpu (macos-15)": {
+   "median": 456.5,
+   "longest": 528.0,
+   "runs": 20
+  },
+  "gpu (ubuntu-24.04)": {
+   "median": 250.5,
+   "longest": 362.0,
+   "runs": 20
+  },
+  "nim (backends)": {
+   "median": 164.5,
+   "longest": 223.0,
+   "runs": 20
+  },
+  "nim (library)": {
+   "median": 81.0,
+   "longest": 166.0,
+   "runs": 20
+  },
+  "nim (memory)": {
+   "median": 179.0,
+   "longest": 253.0,
+   "runs": 20
+  },
+  "nim (variants)": {
+   "median": 117.0,
+   "longest": 155.0,
+   "runs": 20
+  },
+  "nimony (library)": {
+   "median": 169.0,
+   "longest": 225.0,
+   "runs": 20
+  },
+  "nimony (variants)": {
+   "median": 330.0,
+   "longest": 554.0,
+   "runs": 20
+  },
+  "pages": {
+   "median": 321.0,
+   "longest": 429.0,
+   "runs": 20
+  },
+  "stage": {
+   "median": 75.5,
+   "longest": 160.0,
+   "runs": 8
+  }
+ }
+}

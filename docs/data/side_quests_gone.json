@@ -379,6 +379,19 @@
    "status": "planned",
    "into": "side-whose-picture",
    "on": "2026-12-26"
+  },
+  {
+   "id": "side-big-drum",
+   "needs": [
+    "linalg-factor"
+   ],
+   "kind": "side",
+   "title": "The lowest tones of a big drum",
+   "what": "Proposed by Two drums that sound the same. The table of a drum of 825 points has 680,625 numbers, nearly all 0, and eigh finds all 825 tones when a dozen are wanted. Lanczos' walk finds the lowest few and never writes the table: it only asks what the table does to a vector, which for a skin is four slices and a subtraction. It is what SciPy's eigsh does. How large a drum can a browser tune, and how many roundings does the walk forgive?",
+   "done_when": "The post ships, its code runs when the page is built, its tones agree with eigh on the drums small enough for both, it reads the sources it names before it tells their story, and it says what it taught narry.",
+   "status": "planned",
+   "into": "side-sand-on-a-plate",
+   "on": "2026-12-27"
   }
  ]
 }

@@ -1,0 +1,633 @@
+{
+ "about": "The phase of the complete library as git has it: its steps when it opened and when it ended, and every merge between. Written by history.py.",
+ "at_the_start": [
+  "plan-6",
+  "homes",
+  "all-forms",
+  "sparse-research",
+  "random-new",
+  "python-doors",
+  "only-needed-loops",
+  "ready-made-libraries",
+  "python-package",
+  "browser-test",
+  "site-search",
+  "markdown-pages",
+  "agents-guide",
+  "every-number",
+  "largest-on-a-mac",
+  "loops-in-webassembly",
+  "wide-elsewhere",
+  "home-for-users",
+  "build-up-replayed"
+ ],
+ "at_the_end": [
+  "plan-6",
+  "homes",
+  "sparse-research",
+  "last-names",
+  "python-package",
+  "ready-made-libraries",
+  "python-extras",
+  "python-gpu",
+  "browser-test",
+  "largest-on-a-mac",
+  "wide-elsewhere",
+  "every-number",
+  "agents-guide",
+  "build-up-replayed",
+  "home-for-users",
+  "effort-article",
+  "the-stage",
+  "page-words",
+  "performance-review",
+  "milestone-7",
+  "complete-release"
+ ],
+ "merges": [
+  {
+   "when": "2026-12-26T22:46:18+00:00",
+   "title": "Claim the plan of phase 6",
+   "pr": 337,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-26T22:48:39+00:00",
+   "title": "The game of life, on a GPU (side.33)",
+   "pr": 336,
+   "claim": false,
+   "library": false,
+   "files": 26
+  },
+  {
+   "when": "2026-12-26T22:58:49+00:00",
+   "title": "Side quest: A rainbow from one drop (side.34)",
+   "pr": 334,
+   "claim": false,
+   "library": false,
+   "files": 16
+  },
+  {
+   "when": "2026-12-26T23:17:17+00:00",
+   "title": "The plan for the complete library (plan.10)",
+   "pr": 338,
+   "claim": false,
+   "library": false,
+   "files": 13
+  },
+  {
+   "when": "2026-12-26T23:27:40+00:00",
+   "title": "Claim the last names",
+   "pr": 339,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-27T00:07:49+00:00",
+   "title": "The last names: DLPack, and an error that says its kind (build.34)",
+   "pr": 340,
+   "claim": false,
+   "library": true,
+   "files": 59
+  },
+  {
+   "when": "2026-12-27T07:13:40+00:00",
+   "title": "Drawing with distances (side.32)",
+   "pr": 341,
+   "claim": false,
+   "library": false,
+   "files": 24
+  },
+  {
+   "when": "2026-12-27T07:24:28+00:00",
+   "title": "Review of The last names: Python on the page, whole code under figures, and the answers to the plan",
+   "pr": 343,
+   "claim": false,
+   "library": false,
+   "files": 20
+  },
+  {
+   "when": "2026-12-27T07:27:34+00:00",
+   "title": "The game of life, on a GPU: two questions from the review (side.33)",
+   "pr": 344,
+   "claim": false,
+   "library": false,
+   "files": 11
+  },
+  {
+   "when": "2026-12-27T07:34:19+00:00",
+   "title": "The header is one line, without how the page lives",
+   "pr": 0,
+   "claim": false,
+   "library": false,
+   "files": 20
+  },
+  {
+   "when": "2026-12-27T07:34:19+00:00",
+   "title": "Merge remote-tracking branch 'origin/main' into claude/project-thread-e4hq0o",
+   "pr": 0,
+   "claim": false,
+   "library": false,
+   "files": 5
+  },
+  {
+   "when": "2026-12-27T07:35:14+00:00",
+   "title": "Two sentences of the rainbow post, made clear",
+   "pr": 342,
+   "claim": false,
+   "library": false,
+   "files": 2
+  },
+  {
+   "when": "2026-12-27T07:41:34+00:00",
+   "title": "NoAnswerError in place of the field kind, phase 6 at size B, and what waits for what drawn and checked on the Roadmap",
+   "pr": 345,
+   "claim": false,
+   "library": true,
+   "files": 20
+  },
+  {
+   "when": "2026-12-27T07:41:56+00:00",
+   "title": "Merge remote-tracking branch 'origin/main' into claude/project-thread-e4hq0o",
+   "pr": 0,
+   "claim": false,
+   "library": false,
+   "files": 3
+  },
+  {
+   "when": "2026-12-27T07:48:23+00:00",
+   "title": "Phase 7 is The first months, and the Python package is claimed",
+   "pr": 348,
+   "claim": false,
+   "library": false,
+   "files": 3
+  },
+  {
+   "when": "2026-12-27T07:51:35+00:00",
+   "title": "Drawing with distances: two times above the valley, each with its name",
+   "pr": 349,
+   "claim": false,
+   "library": false,
+   "files": 5
+  },
+  {
+   "when": "2026-12-27T08:52:48+01:00",
+   "title": "Merge pull request #346 from pietroppeter/claude/project-thread-e4hq0o",
+   "pr": 0,
+   "claim": false,
+   "library": false,
+   "files": 0
+  },
+  {
+   "when": "2026-12-27T08:06:19+00:00",
+   "title": "The made walk: the guessing game comes first, plays again, shows which way you were wrong",
+   "pr": 351,
+   "claim": false,
+   "library": false,
+   "files": 5
+  },
+  {
+   "when": "2026-12-27T08:13:36+00:00",
+   "title": "A phase on the home page unfolds its posts",
+   "pr": 347,
+   "claim": false,
+   "library": false,
+   "files": 6
+  },
+  {
+   "when": "2026-12-27T08:17:14+00:00",
+   "title": "The game of life on a GPU: a gate made of gliders, the way from a gate to a computer, and where to watch one",
+   "pr": 352,
+   "claim": false,
+   "library": false,
+   "files": 5
+  },
+  {
+   "when": "2026-12-27T08:37:30+00:00",
+   "title": "narry for Python: the package, its tests and its wheels",
+   "pr": 350,
+   "claim": false,
+   "library": false,
+   "files": 33
+  },
+  {
+   "when": "2026-12-27T08:49:04+00:00",
+   "title": "Claim the step ready-made-libraries",
+   "pr": 355,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-27T10:08:09+01:00",
+   "title": "Drawing with distances: the two times keep a line each",
+   "pr": 353,
+   "claim": false,
+   "library": false,
+   "files": 2
+  },
+  {
+   "when": "2026-12-27T10:08:20+01:00",
+   "title": "The steps to do, among the posts of a phase on the home page",
+   "pr": 354,
+   "claim": false,
+   "library": false,
+   "files": 8
+  },
+  {
+   "when": "2026-12-27T09:51:31+00:00",
+   "title": "Ready-made libraries in a release",
+   "pr": 356,
+   "claim": false,
+   "library": true,
+   "files": 20
+  },
+  {
+   "when": "2026-12-27T09:54:54+00:00",
+   "title": "Upstream debt: what tabelline lacks for the devlog's calendar",
+   "pr": 357,
+   "claim": false,
+   "library": false,
+   "files": 2
+  },
+  {
+   "when": "2026-12-27T10:13:48+00:00",
+   "title": "A post for each release: 0.1 and 0.2",
+   "pr": 181,
+   "claim": false,
+   "library": false,
+   "files": 30
+  },
+  {
+   "when": "2026-12-27T10:19:41+00:00",
+   "title": "Claim the step page-words: names for using the GPU from a web page",
+   "pr": 359,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-27T10:20:19+00:00",
+   "title": "More of narry in Python",
+   "pr": 358,
+   "claim": false,
+   "library": true,
+   "files": 19
+  },
+  {
+   "when": "2026-12-27T10:34:07+00:00",
+   "title": "Release 0.2.1: narry for Python",
+   "pr": 360,
+   "claim": false,
+   "library": true,
+   "files": 15
+  },
+  {
+   "when": "2026-12-27T10:54:01+00:00",
+   "title": "The post on 0.2, updated for 0.2.1",
+   "pr": 362,
+   "claim": false,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-27T11:20:31+00:00",
+   "title": "Arrays on a GPU, from Python",
+   "pr": 363,
+   "claim": false,
+   "library": true,
+   "files": 27
+  },
+  {
+   "when": "2026-12-27T11:38:53+00:00",
+   "title": "narry in PyScript: the Python package for a web page",
+   "pr": 364,
+   "claim": false,
+   "library": true,
+   "files": 30
+  },
+  {
+   "when": "2026-12-27T11:47:42+00:00",
+   "title": "narry's tests in Chrome, Firefox and Safari",
+   "pr": 365,
+   "claim": false,
+   "library": false,
+   "files": 12
+  },
+  {
+   "when": "2026-12-27T12:00:32+00:00",
+   "title": "A page fetches its numbers: await fetch(y), and the research behind the word",
+   "pr": 361,
+   "claim": false,
+   "library": true,
+   "files": 22
+  },
+  {
+   "when": "2026-12-27T12:23:33+00:00",
+   "title": "The largest number, quickly with both compilers",
+   "pr": 366,
+   "claim": false,
+   "library": true,
+   "files": 10
+  },
+  {
+   "when": "2026-12-27T12:49:20+00:00",
+   "title": "The wide product on Nimony and on a Mac",
+   "pr": 367,
+   "claim": false,
+   "library": true,
+   "files": 18
+  },
+  {
+   "when": "2026-12-27T12:51:11+00:00",
+   "title": "The wheel for a web page goes to PyPI with the next release (Pietro)",
+   "pr": 368,
+   "claim": false,
+   "library": false,
+   "files": 5
+  },
+  {
+   "when": "2026-12-27T12:53:39+00:00",
+   "title": "Claim: how fast is narry, before 0.3",
+   "pr": 369,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-27T13:05:29+00:00",
+   "title": "Claim: a playground in Python (side quest)",
+   "pr": 371,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-27T13:10:00+00:00",
+   "title": "Claim: a map of Julia sets, and how deep it goes",
+   "pr": 372,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-27T13:13:45+00:00",
+   "title": "Claim: type a formula, see its landscape (side quest)",
+   "pr": 374,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-27T13:25:13+00:00",
+   "title": "vectorize: a function of one number over a whole array",
+   "pr": 375,
+   "claim": false,
+   "library": true,
+   "files": 21
+  },
+  {
+   "when": "2026-12-27T13:29:02+00:00",
+   "title": "The performance review is of kind performance (Pietro)",
+   "pr": 377,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-27T13:30:52+00:00",
+   "title": "The home page shows the side quests that come next",
+   "pr": 370,
+   "claim": false,
+   "library": false,
+   "files": 8
+  },
+  {
+   "when": "2026-12-27T13:38:19+00:00",
+   "title": "The post that ends phase 6 comes before the release, and a claim: a guide for agents",
+   "pr": 378,
+   "claim": false,
+   "library": false,
+   "files": 3
+  },
+  {
+   "when": "2026-12-27T13:57:08+00:00",
+   "title": "A guide for agents that use narry: a skill, its page, and three programs to try it",
+   "pr": 381,
+   "claim": false,
+   "library": false,
+   "files": 38
+  },
+  {
+   "when": "2026-12-27T13:58:41+00:00",
+   "title": "Type a formula, see its landscape (side.39)",
+   "pr": 379,
+   "claim": false,
+   "library": false,
+   "files": 17
+  },
+  {
+   "when": "2026-12-27T14:07:20+00:00",
+   "title": "A map of Julia sets, and how deep it goes (side.40)",
+   "pr": 380,
+   "claim": false,
+   "library": false,
+   "files": 37
+  },
+  {
+   "when": "2026-12-27T14:10:07+00:00",
+   "title": "The build-up, replayed: a slider through the history of the project",
+   "pr": 382,
+   "claim": false,
+   "library": false,
+   "files": 9
+  },
+  {
+   "when": "2026-12-27T14:17:41+00:00",
+   "title": "Guess the digit you draw (side.38)",
+   "pr": 373,
+   "claim": false,
+   "library": false,
+   "files": 19
+  },
+  {
+   "when": "2026-12-27T14:21:03+00:00",
+   "title": "In Python narry is ny",
+   "pr": 383,
+   "claim": false,
+   "library": false,
+   "files": 16
+  },
+  {
+   "when": "2026-12-27T14:36:00+00:00",
+   "title": "Claim the step effort-article",
+   "pr": 384,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-27T14:36:05+00:00",
+   "title": "A playground in Python (side.37)",
+   "pr": 376,
+   "claim": false,
+   "library": false,
+   "files": 25
+  },
+  {
+   "when": "2026-12-27T14:59:36+00:00",
+   "title": "A stage for the next library (tool.16)",
+   "pr": 387,
+   "claim": false,
+   "library": false,
+   "files": 52
+  },
+  {
+   "when": "2026-12-27T15:02:30+00:00",
+   "title": "Python in colour in the PyScript post",
+   "pr": 386,
+   "claim": false,
+   "library": false,
+   "files": 2
+  },
+  {
+   "when": "2026-12-27T15:04:50+00:00",
+   "title": "The playground in the iPhone simulator",
+   "pr": 389,
+   "claim": false,
+   "library": false,
+   "files": 2
+  },
+  {
+   "when": "2026-12-27T15:34:15+00:00",
+   "title": "full(5, 0.5) makes a row, as zeros(5) does",
+   "pr": 390,
+   "claim": false,
+   "library": true,
+   "files": 3
+  },
+  {
+   "when": "2026-12-27T15:46:43+00:00",
+   "title": "A rehearsal of the release: nimble installs narry on five systems, and the guide's examples run there",
+   "pr": 391,
+   "claim": false,
+   "library": false,
+   "files": 4
+  },
+  {
+   "when": "2026-12-27T19:33:25+00:00",
+   "title": "How fast is narry? A performance review before 0.3",
+   "pr": 388,
+   "claim": false,
+   "library": false,
+   "files": 21
+  },
+  {
+   "when": "2026-12-27T19:53:46+00:00",
+   "title": "float32 arithmetic is written as float32, for a compiler that does not shorten it",
+   "pr": 392,
+   "claim": false,
+   "library": true,
+   "files": 1
+  },
+  {
+   "when": "2026-12-27T19:59:05+00:00",
+   "title": "What narry took: the long version, by phase and beside the estimate",
+   "pr": 385,
+   "claim": false,
+   "library": false,
+   "files": 10
+  }
+ ],
+ "steps": [
+  {
+   "id": "homes",
+   "started": "",
+   "done": "2026-12-26T22:33:13+00:00"
+  },
+  {
+   "id": "sparse-research",
+   "started": "",
+   "done": "2026-12-26T22:33:13+00:00"
+  },
+  {
+   "id": "last-names",
+   "started": "2026-12-26T23:27:40+00:00",
+   "done": "2026-12-27T00:07:49+00:00"
+  },
+  {
+   "id": "python-package",
+   "started": "2026-12-27T07:48:23+00:00",
+   "done": "2026-12-27T08:37:30+00:00"
+  },
+  {
+   "id": "ready-made-libraries",
+   "started": "2026-12-27T08:49:04+00:00",
+   "done": "2026-12-27T09:51:31+00:00"
+  },
+  {
+   "id": "python-extras",
+   "started": "2026-12-27T09:51:31+00:00",
+   "done": "2026-12-27T10:20:19+00:00"
+  },
+  {
+   "id": "page-words",
+   "started": "2026-12-27T10:19:41+00:00",
+   "done": "2026-12-27T12:00:32+00:00"
+  },
+  {
+   "id": "python-gpu",
+   "started": "",
+   "done": "2026-12-27T11:20:31+00:00"
+  },
+  {
+   "id": "browser-test",
+   "started": "",
+   "done": "2026-12-27T11:47:42+00:00"
+  },
+  {
+   "id": "largest-on-a-mac",
+   "started": "",
+   "done": "2026-12-27T12:23:33+00:00"
+  },
+  {
+   "id": "wide-elsewhere",
+   "started": "",
+   "done": "2026-12-27T12:49:20+00:00"
+  },
+  {
+   "id": "performance-review",
+   "started": "2026-12-27T12:53:39+00:00",
+   "done": "2026-12-27T19:33:25+00:00"
+  },
+  {
+   "id": "every-number",
+   "started": "",
+   "done": "2026-12-27T13:25:13+00:00"
+  },
+  {
+   "id": "agents-guide",
+   "started": "2026-12-27T13:38:19+00:00",
+   "done": "2026-12-27T13:57:08+00:00"
+  },
+  {
+   "id": "build-up-replayed",
+   "started": "2026-12-27T13:57:08+00:00",
+   "done": "2026-12-27T14:10:07+00:00"
+  },
+  {
+   "id": "effort-article",
+   "started": "2026-12-27T14:36:00+00:00",
+   "done": "2026-12-27T19:59:05+00:00"
+  },
+  {
+   "id": "the-stage",
+   "started": "",
+   "done": "2026-12-27T14:59:36+00:00"
+  }
+ ],
+ "library_changed": "31 files changed, 1123 insertions(+), 297 deletions(-)"
+}

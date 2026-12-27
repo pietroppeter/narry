@@ -1,0 +1,309 @@
+{
+ "about": "The phase of the complete library on the day it closed: its steps and side quests as the roadmap had them. Written by phase.py.",
+ "steps": [
+  {
+   "id": "plan-6",
+   "kind": "plan",
+   "title": "The plan for phase 6",
+   "post": "the-plan-for-the-complete-library",
+   "pr": "338"
+  },
+  {
+   "id": "homes",
+   "kind": "research",
+   "title": "Where each function lives",
+   "post": "where-each-function-lives",
+   "pr": "287"
+  },
+  {
+   "id": "sparse-research",
+   "kind": "research",
+   "title": "Are sparse tables worth it?",
+   "post": "are-sparse-tables-worth-it",
+   "pr": "294"
+  },
+  {
+   "id": "last-names",
+   "kind": "build",
+   "title": "The last names, and errors with a kind",
+   "post": "the-last-names",
+   "pr": "340"
+  },
+  {
+   "id": "python-package",
+   "kind": "build",
+   "title": "The Python package",
+   "post": "narry-in-python",
+   "pr": "350"
+  },
+  {
+   "id": "ready-made-libraries",
+   "kind": "tooling",
+   "title": "Ready-made libraries in a release",
+   "post": "the-library-ready-made",
+   "pr": "356"
+  },
+  {
+   "id": "python-extras",
+   "kind": "build",
+   "title": "What narry has beyond the standard, in Python",
+   "post": "more-of-narry-in-python",
+   "pr": "358"
+  },
+  {
+   "id": "python-gpu",
+   "kind": "build",
+   "title": "Arrays on a GPU, from Python",
+   "post": "arrays-on-a-gpu-from-python",
+   "pr": "363"
+  },
+  {
+   "id": "browser-test",
+   "kind": "tooling",
+   "title": "The tests in a real browser",
+   "post": "the-tests-in-real-browsers",
+   "pr": "365"
+  },
+  {
+   "id": "largest-on-a-mac",
+   "kind": "build",
+   "title": "The largest number, quickly with both compilers",
+   "post": "the-largest-number",
+   "pr": "366"
+  },
+  {
+   "id": "wide-elsewhere",
+   "kind": "build",
+   "title": "The wide product on Nimony and on a Mac",
+   "post": "the-wide-product-elsewhere",
+   "pr": "367"
+  },
+  {
+   "id": "every-number",
+   "kind": "build",
+   "title": "A function of one number, for a whole array",
+   "post": "every-number",
+   "pr": "375"
+  },
+  {
+   "id": "agents-guide",
+   "kind": "tooling",
+   "title": "A guide for agents that use narry",
+   "post": "a-guide-for-agents",
+   "pr": "381"
+  },
+  {
+   "id": "build-up-replayed",
+   "kind": "tooling",
+   "title": "The build-up, replayed",
+   "post": "the-build-up-replayed",
+   "pr": "382"
+  },
+  {
+   "id": "home-for-users",
+   "kind": "tooling",
+   "title": "A home page for users",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "effort-article",
+   "kind": "research",
+   "title": "What the whole experiment took",
+   "post": "what-narry-took",
+   "pr": "385"
+  },
+  {
+   "id": "the-stage",
+   "kind": "tooling",
+   "title": "A stage for the next library",
+   "post": "a-stage-for-the-next-library",
+   "pr": "387"
+  },
+  {
+   "id": "page-words",
+   "kind": "research",
+   "title": "Names for using the GPU from a web page",
+   "post": "words-for-a-gpu-in-a-page",
+   "pr": "361"
+  },
+  {
+   "id": "performance-review",
+   "kind": "performance",
+   "title": "How fast is narry, before 0.3",
+   "post": "how-fast-is-narry",
+   "pr": "388"
+  },
+  {
+   "id": "complete-release",
+   "kind": "release",
+   "title": "The release of the complete library, 0.3.0",
+   "post": "",
+   "pr": ""
+  }
+ ],
+ "quests": [
+  {
+   "id": "side-formula-landscape",
+   "kind": "side",
+   "title": "Type a formula, see its landscape",
+   "post": "type-a-formula",
+   "pr": "379"
+  },
+  {
+   "id": "side-draw-a-digit",
+   "kind": "side",
+   "title": "Guess the digit you draw",
+   "post": "guess-the-digit-you-draw",
+   "pr": "373"
+  },
+  {
+   "id": "side-deep-zoom",
+   "kind": "side",
+   "title": "A map of Julia sets, and how deep it goes",
+   "post": "a-map-of-julia-sets",
+   "pr": "380"
+  },
+  {
+   "id": "side-pyscript",
+   "kind": "side",
+   "title": "narry in PyScript",
+   "post": "narry-in-pyscript",
+   "pr": "364"
+  },
+  {
+   "id": "side-playground",
+   "kind": "side",
+   "title": "A playground in Python",
+   "post": "a-playground-in-python",
+   "pr": "376"
+  }
+ ],
+ "next_phase": [
+  {
+   "id": "python-doors",
+   "kind": "research",
+   "title": "The ways to offer a library to Python",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "random-new",
+   "kind": "build",
+   "title": "NumPy's newer random numbers",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "all-forms",
+   "kind": "build",
+   "title": "Every form of a name in narry",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "page-memory",
+   "kind": "build",
+   "title": "Memory used again in a page",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "roll-in-a-kernel",
+   "kind": "build",
+   "title": "A roll inside a kernel",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "loops-in-webassembly",
+   "kind": "build",
+   "title": "The product and the sort of a page, in WebAssembly",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "only-needed-loops",
+   "kind": "build",
+   "title": "Only the loops a program needs",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "site-search",
+   "kind": "tooling",
+   "title": "Search on the site",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "markdown-pages",
+   "kind": "tooling",
+   "title": "Pages in Markdown, with a button to copy them",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "guide-tried",
+   "kind": "tooling",
+   "title": "The guide for agents, tried by newcomers",
+   "post": "",
+   "pr": ""
+  },
+  {
+   "id": "shorter-rules",
+   "kind": "tooling",
+   "title": "Shorter rules for agents",
+   "post": "",
+   "pr": ""
+  }
+ ],
+ "waiting": 44,
+ "waiting_now": 43,
+ "merged": [
+  [
+   "The lowest tones of a big drum",
+   "Sand on a plate"
+  ]
+ ],
+ "by_the_rule": [
+  "The record beside the array",
+  "Sums that do not forget",
+  "Graphs in a matrix",
+  "Where does a magnet melt?",
+  "A diagonal, and other skewed views",
+  "Broadcasting, as a game",
+  "What an array cannot hold",
+  "Axes with names",
+  "The street without the people",
+  "A picture as a sound",
+  "Settle faster",
+  "The number that was too low to believe",
+  "A formula that knows its slope",
+  "A step too big",
+  "Let it find its own columns",
+  "A picture made of small pictures",
+  "Things that move: an eight for three stars",
+  "Snow in three dimensions",
+  "Sand on a plate",
+  "Snap back",
+  "Which page matters most?",
+  "The first chain: vowels and consonants",
+  "Lights Out",
+  "Every place where a curve crosses zero",
+  "A machine that knew the tide",
+  "The X of a helix",
+  "A photograph, eight by eight",
+  "Whose picture is it?",
+  "A product of a million digits",
+  "Stir it",
+  "A map of these posts",
+  "What random tables have in common",
+  "A picture from its shadows",
+  "Follow the finger",
+  "A steady hand, afterwards",
+  "Gauss had it in 1805",
+  "How a phone knows where it is",
+  "A line that forgives"
+ ]
+}
