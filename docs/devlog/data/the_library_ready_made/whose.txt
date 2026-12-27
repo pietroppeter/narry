@@ -1,0 +1,19 @@
+== the library built with: no option
+pieces called .refptr.count in the library: 2, in the program: 2
+                 U .refptr.count
+0000000140003000 D count
+0000000140003010 d count
+00000001400044e0 R .refptr.count
+0000000140001480 <library_reads>:
+   140001480: 48 8b 05 00 00 00 00  mov    0x0(%rip),%rax        # 140001487 <library_reads+0x7>
+   140001487: 8b 00                 mov    (%rax),%eax
+   140001489: c3                    ret
+== the library built with: -mcmodel=small
+pieces called .refptr.count in the library: 0, in the program: 2
+0000000140003000 D count
+0000000140003010 d count
+00000001400044e0 R .refptr.count
+0000000140001480 <library_reads>:
+   140001480: 8b 05 8a 1b 00 00     mov    0x1b8a(%rip),%eax        # 140003010 <count>
+   140001486: c3                    ret
+   140001487: 90                    nop

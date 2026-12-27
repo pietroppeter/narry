@@ -223,11 +223,21 @@ costs before and after, and [decision 0037](../decisions/) is the choice.
 ## The CPU backend as a library
 
 The loops of the CPU backend are most of what a first build compiles. They can be compiled once, into a static library with a C
-interface, and linked into every program after that. In a checkout of narry:
+interface, and linked into every program after that. There are two ways to have the file, `libnarry.a`:
+
+- **Download it.** From version 0.3.0 on, [each release](https://github.com/pietroppeter/narry/releases) has one for each system, `libnarry-<version>-<system>.tar.gz`, with `narry.h`
+  beside it: Linux and macOS on Intel's processors and on ARM, Windows on Intel's. Take the one of the narry you have installed.
+- **Build it**, in a quarter of a minute, with the narry that nimble installed or in a checkout:
 
 ```sh
-nim r tools/library.nim                    # writes build/libnarry.a and build/narry.h
-nim c -r -d:narryLibrary=$PWD/build/libnarry.a myprogram.nim
+nim r "$(nimble path narry)/narry/buildlibrary.nim"      # writes libnarry.a and narry.h in this folder
+nim r tools/library.nim                                  # in a checkout: writes them in build/
+```
+
+Then a program names the file, on the command line or once for all in its `config.nims`:
+
+```sh
+nim c -r -d:narryLibrary=$PWD/libnarry.a myprogram.nim
 ```
 
 Nothing in the program changes, and the same file serves Nim 2 and Nimony. When to use it:
@@ -238,8 +248,9 @@ Nothing in the program changes, and the same file serves Nim 2 and Nimony. When 
 - **From C**, or from any language that calls C: `narry.h` says what each function does, who gives what back, and what is promised about change. An
   array can stand on memory that you already have, without a copy. `tests/library/client.c` uses all of it.
 
-[Decision 0087](../decisions/) has the choices behind the interface. Linux is tested on every change; macOS is written for and not
-tried yet; Windows is not there. Releases do not have ready-made libraries yet: that is a later step of the [roadmap](../roadmap/).
+[Decision 0087](../decisions/) has the choices behind the interface, and [decision 0129](../decisions/) why a program builds from source when it names no library. Each release's files are
+tested on their own system before they are attached, with a C program and with narry's own tests, and on Linux the same file serves Alpine too (the post [The library, ready made](../devlog/the-library-ready-made/)).
+
 
 ## Arraymancer's tensors, as a backend
 

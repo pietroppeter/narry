@@ -30,7 +30,7 @@ Pietro asked for narry in Python early in the project. [A try-out](../narry-for-
 - **Each file is checked on the system it is for**, with {insertSep($questions, ',')} questions to which we have NumPy's answers, and with two suites of tests that are not ours: scikit-learn's and the standard's.
 - **Several threads can use the same arrays.** The try-out crashed when four of them did on the new Python that runs threads side by side.
 - **Asking from Python found mistakes that no test in Nim could see**, all in the thin layer between the two languages.
-- **It is not published.** That is Pietro's to do, and it takes a few minutes: [the steps are below](#to-publish-it).
+- **It is not published.** It will be with the next release, which is Pietro's to make: [how that works](#to-publish-it).
 
 ## What it looks like
 
@@ -190,7 +190,7 @@ The price of a call can come down. A number beside an array, as in `x + 1`, beco
 
 [PyPI](https://pypi.org) is where `pip` and `uv` find packages. The name `narry` was free there on 27 December 2026. The workflow that builds the wheels also uploads them when a release is published, with what PyPI calls a *trusted publisher*: PyPI trusts that workflow of this repository, and no password is kept anywhere. nimaki is published the same way.
 
-Pietro does this once, on [PyPI's page for publishers](https://pypi.org/manage/account/publishing/), under *Add a new pending publisher*:
+Pietro did this once, on 27 December 2026, on [PyPI's page for publishers](https://pypi.org/manage/account/publishing/), under *Add a new pending publisher*:
 
 | Field | What to write |
 | --- | --- |
@@ -206,13 +206,15 @@ After that, every release of narry on GitHub is a release for Python too, with t
 nbNote(&"""
 - {insertSep($questions, ',')} calls with NumPy's answers, brackets of one to three parts read and written beside NumPy's, sharing both ways, errors, pickling, and eight threads: on five systems, on Python 3.10, 3.14 and the free-threaded 3.14.
 - scikit-learn 1.10.0's array API tests and the standard's own, on the wheel, on each system, on Python 3.13.
-- The upload to PyPI has not been tried: it cannot be, before the publisher is set up.
+- The upload to PyPI has not been tried: it needs a release.
 - Not checked: Windows on ARM, for which we make no wheel, and Pythons that are not CPython.
 - Not in the package: random numbers, the drawings of arrays, arrays on a GPU.
 """, nkDone, "What was checked, and what was not")
 
 nbNote("""
 [Decision 0128](../../decisions/#0128-the-python-package-has-the-standard-s-names-one-lock-and-one-wheel-for-each-system) is proposed: the package has the names of the standard and no others. So there is no `xp.random`, although narry has random numbers in Nim. Should the first release have only the standard's names?
+
+**Pietro's answer**, 27 December 2026: no, add all that can be useful. It is [decision 0130](../../decisions/#0130-the-python-package-has-everything-in-narry-that-is-useful-from-python), and two steps on the [roadmap](../../roadmap/#phase-6-the-complete-library-for-nim-and-for-python).
 """, nkQuestion, "For Pietro")
 
 nbText: """

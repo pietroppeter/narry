@@ -1546,10 +1546,37 @@
           "kind": "tooling",
           "title": "Ready-made libraries in a release",
           "gives": "The CPU backend as a compiled library to download with each release, for whoever calls it from C.",
-          "what": "Pietro, on 25 December 2026, said yes to libraries to download with each release, as nanuq has them, once the C interface is stable (the post What a first build costs). A workflow that runs when a release is published, builds `libnarry.a` and `narry.h` for Linux and macOS, on Intel and on ARM, runs the C program of `tests/library/` against each, and attaches them. Windows needs another way to keep the two Nim runtimes apart. A nimble package should be able to build the library too: today `tools/library.nim` is only in a checkout. Then look at decision 0087 again: whether the library becomes the default, as decision 0003 has it.",
+          "what": "Libraries to download with each release, as nanuq has them (Pietro, 25 December 2026). A workflow that runs when a release is published builds `libnarry.a` and `narry.h` for Linux and macOS, on Intel and on ARM, and for Windows on Intel, tests each on its own system, and attaches them. An installed narry can build the library too. Whether the library becomes the default is decision 0129, proposed: it does not.",
           "done_when": "A release has the files, each tested on its own system, and the page Backends says how a program uses one.",
+          "status": "done",
+          "owner": "Set up the narry stage",
+          "post": "the-library-ready-made",
+          "pr": 356
+        },
+        {
+          "id": "python-extras",
+          "needs": [
+            "python-package"
+          ],
+          "kind": "build",
+          "title": "What narry has beyond the standard, in Python",
+          "gives": "Random numbers, drawings in a notebook and two solvers, for who uses narry from Python.",
+          "what": "Pietro, 27 December 2026: \"add all that can be useful\" to the Python package (decision 0130). Random numbers (`xp.random`, with NumPy's names and numbers), drawings (`xp.draw`, `xp.draw_text`, an array as a picture in a notebook), `xp.linalg.solve_triangular` and `cho_solve`, `xp.block_at`, the strides of an array and whether two share memory.",
+          "done_when": "Each has its tests from Python on every system, the referee's cases of the random numbers among them, and the page narry in Python lists them as narry's own.",
           "status": "started",
           "owner": "Set up the narry stage"
+        },
+        {
+          "id": "python-gpu",
+          "needs": [
+            "python-extras"
+          ],
+          "kind": "build",
+          "title": "Arrays on a GPU, from Python",
+          "gives": "`xp.asarray(x, device=\"gpu\")`: scikit-learn on arrays that are on a GPU.",
+          "what": "The GPU backend (decision 0121) in the Python package: `xp.asarray(x, device=\"gpu\")`. It needs wgpu-native, which is many times larger than narry, so it is an extra that is installed by who wants it, and the ordinary package stays small (decision 0130). To find out: how the two are packed, what a machine without a GPU is told, how float32 only meets scikit-learn, and whether Windows can have it.",
+          "done_when": "On a Mac and on Linux scikit-learn fits a model on arrays that are on the GPU, and a machine without one gets an error that says so.",
+          "status": "planned"
         },
         {
           "id": "browser-test",
@@ -1651,6 +1678,8 @@
           "needs": [
             "python-package",
             "ready-made-libraries",
+            "python-extras",
+            "python-gpu",
             "browser-test",
             "largest-on-a-mac",
             "wide-elsewhere",
@@ -1696,6 +1725,8 @@
           "steps": [
             "python-package",
             "ready-made-libraries",
+            "python-extras",
+            "python-gpu",
             "browser-test"
           ],
           "side": [
