@@ -691,6 +691,19 @@ TOWN
 .app-paint { display: block; width: 100%; aspect-ratio: 3 / 2; margin: 0 0 .6rem; border-radius: var(--sheet); }
 .app-line { display: block; width: 100%; min-height: 44px; margin-top: .3rem; padding: .45rem .6rem; resize: none; font: 500 16px/1.45 var(--mono); color: var(--ink); background: var(--paper);
   border: 1px solid var(--neutral-5); border-radius: var(--sheet); }
+/* a formula typed on a phone, and the map it becomes (the post Type a formula, see its landscape) */
+.app-signs.app-buttons { display: grid; grid-template-columns: repeat(6, 1fr); max-width: 30rem; }
+.app-signs button { padding: 0; font-size: 1rem; }
+.app-line[aria-invalid="true"] { border-color: var(--warning); border-width: 2px; }
+.app-read { min-height: 2.9em; overflow-wrap: anywhere; }
+.app-read u { text-decoration: underline wavy; text-underline-offset: .2em; background: var(--warning-soft); }
+.app-land { max-width: 30rem; margin: .5rem auto; }
+.app-land canvas { aspect-ratio: 1; }
+.app-land .app-dim { opacity: .35; }
+.app-heights { max-width: 30rem; margin: 0 auto; }
+.app-heights canvas { display: block; width: 100%; height: 12px; }
+.app-heights [data-mid] { position: absolute; }
+.app-heights p { position: relative; display: flex; justify-content: space-between; margin: .15rem 0 0; font: 500 .8rem/1.4 var(--mono); color: var(--neutral-8); }
 /* a program typed in the page (the post narry in PyScript): its lines scroll sideways rather than fold */
 .app-program { white-space: pre; overflow-x: auto; resize: vertical; margin: .6rem 0 0; }
 .app-said { margin: .6rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }

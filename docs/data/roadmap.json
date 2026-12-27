@@ -2357,8 +2357,10 @@
         "gives": "Type a formula of x and y, and see its hills and valleys in colour, to move and zoom with a finger.",
         "done_when": "The post ships, a formula typed on a phone becomes a picture that moves and zooms with a finger, a formula with a mistake says where the mistake is, the ways to run a typed formula are timed, and it says what it taught narry.",
         "owner": "Type a formula, see its landscape",
-        "status": "planned",
-        "next": 4
+        "status": "done",
+        "beside": "6",
+        "post": "type-a-formula",
+        "pr": "376"
       },
       {
         "id": "side-formula-slope",
