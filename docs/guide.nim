@@ -59,11 +59,11 @@ let nFormulas = parseFile(docsDir.parentDir / "formulas" / "formulas.json")["for
 
 nbInit
 nb.doc.filename = docsDir / "guide" / "index.html"
-nb.usePage(section = "User guide", cadence = "kept up to date", title = "User guide · narry", homeHref = "../", markdown = "index.md",
+nb.usePage(section = "User guide", title = "User guide · narry", homeHref = "../", markdown = "index.md",
            description = "How to use narry: make an array, read and change it with brackets, compute with operators and functions, and why the syntax is what it is.")
 showFigureCode()
 
-nbTitle "User guide · kept up to date", "From import narry to a formula", &"""
+nbTitle "", "From import narry to a formula", &"""
 How to make an array, read it, change it and compute with it, in about fifteen minutes.
 Every example on this page ({nExamples} of them) is run on Nim 2, on JavaScript and on Nimony
 each time the library changes, and what you see under each is what it printed.

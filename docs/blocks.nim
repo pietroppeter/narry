@@ -1164,7 +1164,7 @@ const bodyScript = """<script>
   if (!b) return;
   function show() {
     var dark = root.dataset.look === 'dark';
-    b.textContent = dark ? '☀ light' : '☾ dark';
+    b.textContent = dark ? '☀' : '☾';
     b.setAttribute('aria-label', dark ? 'Switch to the light look' : 'Switch to the dark look');
   }
   b.hidden = false;
@@ -1197,21 +1197,18 @@ func pageText(blk: JsonNode, nb: Nb): string =
                                                 nb.doc.context{"numbered"}.getBool))))
 
 func pageHeader(blk: JsonNode, nb: Nb): string =
+  ## One line: the mark and the name, a link home on every page but home; the part of the site,
+  ## a link to its page when the page is inside it (a post); the mode switch and GitHub.
   let c = nb.doc.context
-  let home = c{"home_href"}.getStr
-  let backLabel = esc(c{"back_label"}.getStr)
-  let back = if home.len > 0: &"""<a href="{home}">← {backLabel}</a>""" else: ""
-  let wordmark = wordmarkSvg & "narry"      # the mark: four tiles, a 2 by 2 array (theme.nim)
-  let wordmarkHref = c{"wordmark_href"}.getStr
-  let mark = if wordmarkHref.len > 0: &"""<a class="wordmark" href="{wordmarkHref}">{wordmark}</a>"""
-             else: &"""<span class="wordmark">{wordmark}</span>"""
+  func linked(class, href, inner: string): string =
+    if href.len > 0: &"""<a class="{class}" href="{href}">{inner}</a>"""
+    else: &"""<span class="{class}">{inner}</span>"""
   let section = c{"section"}.getStr
-  let cadence = c{"cadence"}.getStr
-  &"""<header>
-<nav class="crumbs">{back}<span class="grow"></span><button type="button" class="look" hidden>☾ dark</button><a href="{repoUrl}">GitHub ↗</a></nav>
-<div class="masthead">{mark}""" &
-    (if section.len > 0: &"""<span class="section">{esc(section)}</span>""" else: "") &
-    (if cadence.len > 0: &"""<span class="cadence">{esc(cadence)}</span>""" else: "") & "</div>\n</header>"
+  "<header>\n<nav class=\"masthead\">" &
+    linked("wordmark", c{"home_href"}.getStr, wordmarkSvg & "narry") &   # the mark: four tiles, a 2 by 2 array (theme.nim)
+    (if section.len > 0: linked("section", c{"section_href"}.getStr, esc(section)) else: "") &
+    &"""<span class="grow"></span><button type="button" class="look" hidden>☾</button><a class="repo" href="{repoUrl}">GitHub</a></nav>""" &
+    "\n</header>"
 
 # ------------------------------------------------------------------------------------ built with
 # Every post ends with everything else it was built with (Pietro, 24 December 2026; yammy's docs
@@ -1382,13 +1379,13 @@ proc agentLinks(pageFile, markdown: string): string =
   if markdown.len > 0:
     result.add &"""<link rel="alternate" type="text/markdown" href="{markdown}">""" & "\n"
 
-proc usePage*(nb: var Nb, section = "", cadence = "", title = "", description = "",
-              homeHref = "", backLabel = "narry", wordmarkHref = "", review = true,
+proc usePage*(nb: var Nb, section = "", title = "", description = "",
+              homeHref = "", sectionHref = "", review = true,
               reviewPage = "", markdown = "", library = "") =
-  ## The page: the look (`theme.nim`), the header (a way back, the mode switch, the wordmark,
-  ## then `section`, the part of the site the page belongs to, and `cadence`, how the page lives:
-  ## kept up to date, or dated) and the footer. `homeHref` links back, with `backLabel` as its
-  ## text; `wordmarkHref` makes the wordmark a link. Every page has the review mode
+  ## The page: the look (`theme.nim`), the header, in one line (the wordmark,
+  ## `section`, the part of the site the page belongs to, in a word or two, the mode switch and
+  ## GitHub), and the footer. `homeHref` makes the wordmark the way home, and `sectionHref` the
+  ## section a link, for a page inside it. Every page has the review mode
   ## (`review.nim`): its version line under the lede and **✎ Review**; `review = false` leaves
   ## it out, `reviewPage` keeps the key its comments are stored under when the file is renamed.
   ## `library`, such as `"narry " & narryVersion`, adds *Written for narry 0.1.0* beside
@@ -1407,8 +1404,7 @@ proc usePage*(nb: var Nb, section = "", cadence = "", title = "", description = 
   let file = nb.doc.thisFile.string
   if file.isRelativeTo(repoDir):
     nb.doc.context["source_path"] = %file.relativePath(repoDir).replace('\\', '/')
-  for (key, value) in [("section", section), ("cadence", cadence), ("home_href", homeHref),
-                       ("back_label", backLabel), ("wordmark_href", wordmarkHref)]:
+  for (key, value) in [("section", section), ("section_href", sectionHref), ("home_href", homeHref)]:
     nb.doc.context[key] = %value
   nb.doc.context["numbered"] = %true   # every section of every page has its number: Roadmap, section 2.1
   nb.backend.partials["header"] = pageHeader
@@ -1429,8 +1425,8 @@ proc usePost*(nb: var Nb, toc = true) =
   let p = readPost(nb.doc.thisFile.string)
   doAssert p.slug.len > 0, nb.doc.thisFile.string & ": " & firstLine
   nb.doc.filename = docsDir / "devlog" / p.slug / "index.html"
-  nb.usePage(section = "Devlog", cadence = "dated post", title = p.title & " · narry",
-             description = p.lede, homeHref = "../", backLabel = "Devlog", wordmarkHref = "../../")
+  nb.usePage(section = "Devlog", title = p.title & " · narry",
+             description = p.lede, homeHref = "../../", sectionHref = "../")
   nb.add newNbTitle(kicker = &"""{refTag(p.reference, p.kind)} · {p.longDate}""",
                     title = p.title, lede = p.lede)
   if toc: nb.addToc()   # with numbers, as on every page: `side.19`, section 2.1

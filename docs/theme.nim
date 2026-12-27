@@ -191,26 +191,25 @@ hr { border: 0; height: 8px; margin: 2.2rem 0; background: var(--line);
   -webkit-mask: var(--rod-line) 0 50% / 32px 8px repeat-x; mask: var(--rod-line) 0 50% / 32px 8px repeat-x; }
 strong { font-weight: 650; }
 
-/* the header: a way back, the mode switch, the wordmark and where the page belongs */
-body > header { padding: .7rem 0 0; }
-.crumbs { display: flex; align-items: center; gap: .8rem; font: 500 .88rem var(--display); }
-.crumbs a { color: var(--muted); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
-.crumbs a:hover { color: var(--ink); }
-.crumbs .grow { flex: 1; }
-.look { font: inherit; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px;
-  min-width: 44px; min-height: 34px; padding: 0 .8rem; cursor: pointer; }
+/* the header, one line on a phone too: the wordmark (the way home), the part of the site, the mode switch, GitHub */
+body > header { padding: .5rem 0 0; }
+.masthead { position: relative; display: flex; align-items: center; gap: .7rem; padding-bottom: .8rem; font: 500 .95rem var(--display); }
+.masthead .grow { flex: 1 1 0; }
+.masthead a, .masthead .section { color: var(--muted); text-decoration: none; white-space: nowrap; }
+.masthead .section { min-width: 0; overflow: hidden; text-overflow: ellipsis; }   /* on a very narrow screen the section gives way */
+.masthead a { flex: none; min-height: 44px; display: inline-flex; align-items: center; }
+.masthead a:hover { color: var(--ink); }
+.look { font: inherit; line-height: 1; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px;
+  width: 44px; height: 36px; flex: none; padding: 0; cursor: pointer; }
 .look:hover { color: var(--ink); border-color: var(--ink); }
-.masthead { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .8rem; margin: .4rem 0 0;
-  padding-bottom: 1rem; font-family: var(--display); }
 .masthead::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--ink);
   -webkit-mask: var(--rod-line) 0 50% / 32px 8px repeat-x; mask: var(--rod-line) 0 50% / 32px 8px repeat-x; }
-.wordmark { display: inline-flex; align-items: center; gap: .45rem; font-weight: 750; font-size: 1.3rem;
+.wordmark, .masthead a.wordmark { display: inline-flex; align-items: center; gap: .45rem; font-weight: 750; font-size: 1.3rem;
   letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
 .wordmark svg { width: 1.6rem; height: 1.6rem; flex: none; }
 .wordmark .bead { fill: var(--secondary); }
 .wordmark .bead.one { fill: var(--primary); }
 .wordmark .frame { fill: none; stroke: var(--ink); stroke-width: 2; }
-.masthead .section { color: var(--muted); font-size: .95rem; }
 .masthead .cadence { color: var(--muted); font-size: .74rem; margin-left: auto; text-transform: uppercase; letter-spacing: .08em; }
 
 /* the title of a page */
@@ -245,7 +244,8 @@ body > header { padding: .7rem 0 0; }
   font: 600 .74rem/1 var(--display); color: var(--ink); text-decoration: none; border-bottom: 5px solid var(--kind);
   background: color-mix(in oklab, var(--kind) 26%, var(--paper)); }
 .kind-tile:hover, .kind-tile:focus-visible { outline: 2px solid var(--secondary); outline-offset: 1px; }
-h1 { font: 760 2.35rem/1.08 var(--display); letter-spacing: -.03em; margin: .25rem 0 .7rem; text-wrap: balance; }
+h1 { font: 760 2.35rem/1.08 var(--display); letter-spacing: -.03em; margin: 1.7rem 0 .7rem; text-wrap: balance; }
+.kicker + h1 { margin-top: .25rem; }
 .lede { font-size: 1.16rem; line-height: 1.5; color: var(--neutral-8); font-style: italic; }
 .lede p { margin: 0 0 .6rem; }
 
@@ -457,14 +457,14 @@ details.built-file > p, p.built-file { font-size: .86rem; overflow-wrap: anywher
   body { font-size: 17px; padding: 0 .95rem 3rem; }
   h1 { font-size: 1.95rem; }
   h2 { font-size: 1.32rem; }
-  .masthead .cadence { margin-left: 0; }
+  .masthead { gap: .55rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .cards .note, details.fold > summary::before, .phases summary .name::after, .phases .posts .words::after, .phases .mosaic i { transition: none; }
 }
 @media print {
-  .crumbs, .rv-enter .rv-toggle { display: none; }
+  .look, .masthead .repo, .rv-enter .rv-toggle { display: none; }
   body { max-width: none; }
 }
 """
@@ -513,7 +513,7 @@ const lookRules = """
   background: var(--paper-image), var(--paper); color: var(--ink); font: 400 15px/1.5 var(--font);
   border: 1px solid var(--neutral-4); border-radius: 10px; padding: .2rem .9rem .9rem; min-width: 0; color-scheme: light; }
 .specimen.dark { color-scheme: dark; }
-.specimen .masthead { margin-top: .5rem; padding-bottom: .8rem; }
+.specimen .masthead { flex-wrap: wrap; gap: .2rem .8rem; margin-top: .5rem; padding-bottom: .8rem; }
 .specimen .wordmark { font-size: 1.1rem; }
 .specimen h2 { font-size: 1.22rem; margin: 1rem 0 .45rem; padding: 0; }
 .specimen p { margin: 0 0 .6rem; }
@@ -742,7 +742,16 @@ svg.orbit { display: block; width: 100%; max-width: 480px; height: auto; margin:
 .app-axis-name small { display: block; font-weight: 500; font-size: .76rem; color: var(--neutral-8); }
 .app-axis .app-step { flex: 0 0 44px; padding: 0; font-size: 1.05rem; }
 .app-axis .app-value { flex: 0 0 5.4rem; text-align: center; font: 500 .8rem/1.2 var(--mono); color: var(--ink); }
-.app-axis button:disabled { opacity: .35; cursor: default; }
+.app-axis button:disabled, .app-buttons button:disabled { opacity: .35; cursor: default; }
+/* a guessing game (the post A walk in the snow, made from numbers): a square for each guess, by what it was and what was said */
+.app-guesses { width: 100%; max-width: 420px; margin: .3rem 0 .6rem; border-collapse: collapse; table-layout: fixed; font: 500 .84rem/1.4 var(--display); }
+.app-guesses th { padding: .3rem .4rem .3rem 0; text-align: left; font-weight: 600; color: var(--ink); }
+.app-guesses tr > :first-child { width: 5.6rem; }
+.app-guesses tr + tr td { height: 4.2rem; padding: .35rem .45rem; vertical-align: top; border: 1px solid var(--line); color: var(--neutral-8); }
+.app-guesses b { font-family: var(--mono); font-weight: 600; color: var(--ink); }
+.app-squares { display: flex; flex-wrap: wrap; gap: 3px; margin-top: .3rem; }
+.app-squares i { width: 12px; height: 12px; background: var(--success); }
+.app-squares .fooled { background: var(--secondary); } .app-squares .doubted { background: var(--warning); }
 /* a picture painted pixel by pixel on a canvas, two of them side by side, and a slider between − and + */
 .app-greys { margin: .5rem 0; }
 .app-greys svg, .app-greys canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }

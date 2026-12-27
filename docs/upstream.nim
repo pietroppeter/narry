@@ -48,10 +48,10 @@ for path in walkDirRec(root / "src"):
 
 nbInit
 nb.doc.filename = docsDir / "upstream" / "index.html"
-nb.usePage(section = "Upstream debt", cadence = "kept up to date", title = "Upstream debt · narry", homeHref = "../",
+nb.usePage(section = "Upstream debt", title = "Upstream debt · narry", homeHref = "../",
            description = "What narry carries and another project could have: pieces to move, gaps and faults, and where each stands.")
 
-nbTitle "Upstream debt · kept up to date", "Upstream debt", """
+nbTitle "", "Upstream debt", """
 Some of what narry carries would be better somewhere else: a block that every nimib page could use, a
 workaround for something a compiler lacks, a copy of a copy. This page lists it by the project it
 could go to, so that it can be paid back.
