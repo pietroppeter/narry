@@ -20,6 +20,9 @@ site's Decisions page).
   They were the last three names of the standard still missing (the post *The last names*).
 - **A Python package** (`python/`, not published yet; the page *narry in Python*; decision 0128, proposed): every name of the Array API standard, `linalg` and `fft`, arrays shared with NumPy without a
   copy, and one wheel for each system. scikit-learn's own array API tests pass on it.
+- **Ready-made libraries in every release**, for Linux, macOS and Windows: `libnarry-<version>-<system>.tar.gz`, to link with `-d:narryLibrary` (the page *Backends*). An installed narry can build
+  the library too, with `narry/buildlibrary.nim`.
+- **narry works on Windows**: its tests pass there, from source and with the library.
 - **`NoAnswerError`, for numbers that have no answer**: a table with no inverse, or not positive. It is an `ArrayError` too, so programs that catch that one go on as they are (decision 0126).
 - **`pinv` and `matrixRank` take a tolerance for each table of a stack**: `rtol` can be an array.
 - **`signbit` and `copysign` read the sign of a NaN**, as NumPy does, except in JavaScript, which does not show it. A NaN counted as positive before.

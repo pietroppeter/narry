@@ -16,8 +16,8 @@ import std/[os, osproc, strutils, times]
 
 const here = currentSourcePath.parentDir
 
-# On Windows gcc reads a variable of another file through a pointer with a name of its own, `.refptr.<name>`, and the linker keeps one for each name:
-# the library would read the variables of the program's Nim. In the small model it reads the variable itself.
+# On Windows gcc reads a variable of another file through a pointer in a piece of its own, `.refptr.<name>`, and the linker keeps one piece for each name. The
+# program's Nim has the same names, so the library's pieces were thrown away, and it read an address where none was. In the small model there are none.
 const onWindows = (if defined(windows): "--passC:-mcmodel=small " else: "")
 
 proc run(command: string) =
