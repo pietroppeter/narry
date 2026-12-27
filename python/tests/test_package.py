@@ -293,7 +293,8 @@ def test_vectorize_as_numpys():
         f = (lambda a, b: a * b + 1) if np.iscomplexobj(x) else step
         want = np.vectorize(f)(x, y)
         got = xp.vectorize(f)(xp.asarray(x), xp.asarray(y) if isinstance(y, np.ndarray) else y)
-        assert got.dtype.name == want.dtype.name and (np.asarray(got) == want).all()
+        name = "int64" if want.dtype == np.dtype(int) else want.dtype.name       # NumPy's own whole number has 32 bits in a web page
+        assert got.dtype.name == name and (np.asarray(got) == want).all()
     assert xp.vectorize(step)(xp.asarray(b, dtype=xp.float32), 1.0).dtype is xp.float32
     assert xp.vectorize(lambda t: t > 1)(xp.asarray(b)).dtype is xp.bool
     with pytest.raises(ValueError):
