@@ -58,7 +58,7 @@ proc play(sheet: Element, back: bool, then: proc()) =
       row.querySelector("i").move(js{transform: [cstring(far), cstring(turned), cstring"rotate(180deg)"]}, wait, flight, back)
     # the words of a row come when its square is about to land, and never before the sheet has reached them
     let reached = flight * 0.5 * (b.y - top) / max(height, 1)
-    row.querySelector("a > span").move(js{opacity: [0, 1]}, max(wait + flight * 0.45, reached), flight * 0.5, back)
+    row.querySelector(".words").move(js{opacity: [0, 1]}, max(wait + flight * 0.45, reached), flight * 0.5, back)
   let foot = sheet.querySelector(".more")
   foot.move(js{opacity: [0, 1]}, spread + flight * 0.5, flight * 0.5, back)
   list.move(js{height: [cstring"0px", cstring($height & "px")]}, 0, flight + spread * 0.5, back)
@@ -86,4 +86,4 @@ proc wire(sheet: Element) =
         sheet.setOpen(false)
         sheet.classList.remove("closing")))
 
-for sheet in document.querySelectorAll(".phases details"): wire(sheet)
+for sheet in document.querySelectorAll(".phases > li > details"): wire(sheet)

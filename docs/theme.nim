@@ -411,16 +411,19 @@ details.fold[open] > summary { border-bottom: 1px dashed var(--line); margin-bot
 .phases .count { flex: none; color: var(--muted); font: 600 .78rem/1 var(--display); font-variant-numeric: tabular-nums; }
 /* a phase that unfolds its posts: the whole sheet is pressed, and the squares fly to their rows (phases_app.nim) */
 .phases > li:has(details) { padding: 0; }
-.phases summary { display: block; padding: .7rem 1rem .75rem; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.phases > li > details > summary { display: block; padding: .7rem 1rem .75rem; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
 .phases summary::-webkit-details-marker { display: none; }
 .phases summary .name::after { content: "▸"; display: inline-block; margin-left: .45em; color: var(--secondary); transition: transform .3s ease; }
-.phases details[open]:not(.closing) .name::after { transform: rotate(90deg); }
+.phases > li > details[open]:not(.closing) .name::after { transform: rotate(90deg); }
 .phases .mosaic i[data-post] { transition: opacity .3s ease; }
-.phases details[open]:not(.closing) .mosaic i[data-post] { opacity: .28; }   /* the square has gone to its row */
+.phases > li > details[open]:not(.closing) .mosaic i[data-post] { opacity: .28; }   /* the square has gone to its row */
 .phases .posts { margin: 0; padding: 0; list-style: none; border-top: 1px dashed var(--line); }
 .phases .posts li { margin: 0; }
-.phases .posts a { display: flex; align-items: baseline; gap: .7rem; padding: .5rem 1rem; color: var(--ink); font: 600 .95rem/1.4 var(--display); text-decoration: none; }
-.phases .posts a:hover { background: var(--secondary-soft); }
+.phases .posts summary { display: flex; align-items: baseline; gap: .7rem; padding: .5rem 1rem; color: var(--ink); font: 600 .95rem/1.4 var(--display); cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.phases .posts summary::after { content: "▸"; margin-left: auto; color: var(--secondary); font-size: .8rem; transition: transform .2s ease; }
+.phases .posts details[open] > summary::after { transform: rotate(90deg); }
+.phases .posts p { margin: 0; padding: 0 1rem .8rem calc(1rem + .82rem + .7rem); font-size: .92rem; line-height: 1.5; }
+.phases .posts summary:hover { background: var(--secondary-soft); }
 .phases .posts i { position: relative; z-index: 2; top: .08em; }
 .phases .posts .ref { margin-right: .35em; color: var(--muted); font: 500 .8rem var(--mono); }
 .phases .more { margin: 0; padding: .5rem 1rem .8rem; font: 600 .84rem var(--display); }
@@ -457,7 +460,7 @@ details.built-file > p, p.built-file { font-size: .86rem; overflow-wrap: anywher
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .cards .note, details.fold > summary::before, .phases summary .name::after, .phases .mosaic i { transition: none; }
+  .cards .note, details.fold > summary::before, .phases summary .name::after, .phases .posts summary::after, .phases .mosaic i { transition: none; }
 }
 @media print {
   .crumbs, .rv-enter .rv-toggle { display: none; }

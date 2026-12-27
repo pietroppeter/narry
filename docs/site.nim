@@ -168,6 +168,7 @@ proc atAGlance*(phases: seq[Phase], roadmap = "", unfold = false): seq[PhaseTile
     for s in p.steps:
       tile.steps.add (written.getOrDefault(s.post, s.kind), s.status, s.post)
       if s.status == stStarted: tile.now.add s.title
-    for post in posts:
-      if phaseOf.getOrDefault(post.slug) == p.id: tile.posts.add (post.slug, post.title, post.kind, post.reference)
+    for i in countdown(posts.high, 0):   # they come newest first; a phase is told from its start
+      let post = posts[i]
+      if phaseOf.getOrDefault(post.slug) == p.id: tile.posts.add (post.slug, post.title, post.lede, post.kind, post.reference)
     result.add tile

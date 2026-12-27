@@ -930,8 +930,8 @@ type PhaseTile* = object
     ## one for each step, in the order of the roadmap; the kind is its post's, `post` the post's slug or ""
   quests*: seq[string]  ## the posts (slugs) of the side quests that ran beside the phase: counted apart, since none was planned
   now*: seq[string]     ## the titles of the steps under way
-  posts*: seq[tuple[slug, title, kind, reference: string]]
-    ## what the sheet unfolds, newest first; empty for a sheet that is a link to `href`
+  posts*: seq[tuple[slug, title, lede, kind, reference: string]]
+    ## what the sheet unfolds, in the order they were written; empty for a sheet that is a link to `href`
 
 func count(n: int, what: string): string = $n & " " & what & (if n == 1: "" else: "s")
 
@@ -968,11 +968,12 @@ newNbBlock(NbPhases):
       if unfolds:
         var rows = ""
         for post in p.posts:
-          rows.add &"""<li data-post="{post.slug}"><a href="{blk.devlog}{post.slug}/"><i class="{post.kind} done"></i>""" &
-            &"""<span><span class="ref">{post.reference}</span> {inline(post.title)}</span></a></li>"""
+          rows.add &"""<li data-post="{post.slug}"><details><summary><i class="{post.kind} done"></i>""" &
+            &"""<span class="words"><span class="ref">{post.reference}</span> {inline(post.title)}</span></summary>""" &
+            &"""<p>{inline(post.lede)} <a href="{blk.devlog}{post.slug}/">Read the post</a></p></details></li>"""
         let todo = p.steps.len - done
         let more = if todo > 0: count(todo, "step") & " to do, in the roadmap" else: "This phase in the roadmap"
-        items.add &"""<li class="{p.status}"><details><summary>{sheet}</summary><ul class="posts" aria-label="The posts of this phase, newest first">{rows}</ul>""" &
+        items.add &"""<li class="{p.status}"><details><summary>{sheet}</summary><ul class="posts" aria-label="The posts of this phase, in the order they were written">{rows}</ul>""" &
           &"""<p class="more"><a href="{esc(p.href)}">{more}</a></p></details></li>"""
       else: items.add &"""<li class="{p.status}">{sheet}</li>"""
     var legend = ""
@@ -986,7 +987,7 @@ template nbPhases*(tphases: seq[PhaseTile], tdevlog = "devlog/") =
   ## The phases, a sheet each: its name, what it gives, the steps under way, and a mosaic with a
   ## small tile for every step, in the colour of its kind (full when done, half full under way, an
   ## outline before), under a legend of the kinds. A sheet with `posts` unfolds them when pressed, a row
-  ## each (`tdevlog` is the way to the devlog), and `nbAppScript "phases_app.nim"` makes the
+  ## each, which unfolds the post's lede and its link (`tdevlog` is the way to the devlog), and `nbAppScript "phases_app.nim"` makes the
   ## tiles fly to their rows; any other sheet is a link. `nbPhases loadRoadmap().atAGlance("roadmap/", unfold = true)`.
   nb.add newNbPhases(phases = tphases, devlog = tdevlog)
 

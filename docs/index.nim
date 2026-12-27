@@ -40,7 +40,7 @@ The [user guide](guide/) is where to start.
 
 The work goes in phases, and each gives the library something. A small tile is a step, in the
 colour its post has in the [devlog](devlog/): full when done, half full while it is built, an outline before. The side quests that ran beside a phase have a row of their own.
-Press a phase to unfold its posts.
+Press a phase to unfold its posts, and a post for what it is about.
 """
 
 nbPhases phases.atAGlance("roadmap/", unfold = true)
