@@ -15,10 +15,10 @@ proc hasPost(slug: string): bool =
 
 nbInit
 nb.doc.filename = docsDir / "side-quests" / "index.html"
-nb.usePage(section = "Side quests", cadence = "kept up to date", title = "Side quests · narry", homeHref = "../",
+nb.usePage(section = "Side quests", title = "Side quests · narry", homeHref = "../",
            description = "Side quests of narry: playful and historical detours beside the roadmap, their guidelines and the planned ones.")
 
-nbTitle "Side quests · kept up to date", "Side quests", """
+nbTitle "", "Side quests", """
 A side quest is a detour beside the [roadmap](../roadmap/): a post that uses the library for
 something interesting and playful, or that tells a piece of the history of arrays. This page
 proposes guidelines for them and lists the ones that are planned. Both change as we go.

@@ -51,7 +51,7 @@ On Freesound there is a lovely [walk in the snow](https://freesound.org/people/s
 - **It means keeping a description and throwing the recording away.** We measure how the walk goes, write down {kept} numbers, and a program makes a new walk from those numbers and from chance.
 - **Yes, it can be done.** Ten seconds of the made walk are as far from the real one as two pieces of the real one are from each other: {one(far(2))} decibels against {one(among)}, by the yardstick explained below.
 - **It takes three layers**: the wind, the crush of the snow, and small cracks. Each is noise with a shape.
-- **An ear can still tell, sometimes.** Pietro listened to the first version. It sounded like the same snow, but he told real from made 8 times out of 10. The cracks gave it away, so we measured them better and made them again.
+- **An ear can still tell, sometimes.** Pietro listened to the first version. It sounded like the same snow, but he told real from made 8 times out of 10. The cracks gave it away, so we measured them better and made them again. [Can you tell?](#can-you-tell)
 - **What you get is not a copy.** Every made walk is new, can go on for ever, and can walk faster.
 
 Nothing plays until you press it.
@@ -71,6 +71,16 @@ nbHowMade """
 
 **3. The pictures** show the pitches from 2000 to 11,000 hertz, where the steps stand out from the wind. They are drawn by `picture.nim` of the post [A sound as a picture](../a-sound-as-a-picture/), which explains spectrograms from the start.
 """
+
+nbText: """
+## Can you tell?
+
+Now without the names. Play a sound, hear it again as often as you like, then say what it was.
+"""
+
+nbInteractive("guess", guessPanel(), """
+**Four seconds, real or made.** Each time a coin decides. The real ones start anywhere in the ten seconds of figure 1, and every made one is new. Each guess leaves a square. The green ones are right. There are two ways to be wrong: a made walk that you took for real (blue), and a real one that you took for made (yellow). If you call everything real, the wrong ones are all blue. By luck alone you are right half of the time: eight or more of ten happen about once in eighteen.
+""")
 
 nbText: """
 ## What does it mean to make a sound?
@@ -128,7 +138,7 @@ Here is all that is kept. Loudness is in **decibels**, where 10 fewer is a tenth
 |---|---:|---|
 | the pace | 2 | a step every {formatFloat(recipe.gap, ffDecimal, 2)} seconds, give or take {formatFloat(recipe.gapSpread, ffDecimal, 2)} |
 | how loud a step is | 2 | give or take {one(recipe.loudSpread)} decibels |
-| the swell of a step | {recipe.shape.len} | the line in figure 2 |
+| the swell of a step | {recipe.shape.len} | the line in figure 3 |
 | how grainy the crush is | 1 | {whole(recipe.grain)} clicks a second |
 | the wind | 1 | {whole(recipe.loud - recipe.air)} decibels under a step |
 | the cracks | {recipe.cracks.len + recipe.crackLoud.len + 5} | when they come, how loud, how they grow and fade |
@@ -212,23 +222,13 @@ nbHowMade """
 nbNote("""
 The yardstick does not know what comes after what. Shuffle the real walk in pieces of a hundredth of a second and it finds almost no difference, while you would hear only noise. The rhythm is right because we put it there, not because the yardstick asked for it.
 
-And it is the ear that decides. So here is a test with ears.
+And it is the ear that decides. That is what the game of figure 2 is for.
 """, nkWarning, "What it cannot see")
 
 nbText: """
-## Can you tell?
-"""
-
-nbInteractive("guess", guessPanel(), """
-**Four seconds, real or made.** Each time a coin decides. The real ones start anywhere in the ten seconds of figure 1. By chance alone you are right half of the time: ten guesses with eight or more right happen by luck about once in eighteen.
-""")
-
-nbText: """
-What may still give the made one away: a real walker changes, and ours does not. In the recording a loud step is often followed by another loud one. Ours draws every step from the same recipe, one without memory of the other.
-
 ## What gave it away
 
-The first version of this page was no further from the real walk than this one, by the yardstick: 1.5 decibels too. Pietro listened. Figure 1 sounded like the same snow to him, but in figure 6 he told real from made **8 times out of 10**, and he said why: the cracks were sometimes not timed right, and did not sound quite the same.
+The first version of this page was no further from the real walk than this one, by the yardstick: 1.5 decibels too. Pietro listened. Figure 1 sounded like the same snow to him, but in the game of figure 2 he told real from made **8 times out of 10**, and he said why: the cracks were sometimes not timed right, and did not sound quite the same.
 
 So we asked the numbers about the cracks alone, and he was right on both.
 """
@@ -270,7 +270,9 @@ nbHowMade """
 """
 
 nbText: """
-Is it enough? Only ears can say. Figure 6 plays the new cracks.
+Is it enough? Only ears can say. Figure 2 plays the new cracks.
+
+What may still give the made one away: a real walker changes, and ours does not. In the recording a loud step is often followed by another loud one. Ours draws every step from the same recipe, one without memory of the other.
 
 ## Is it right?
 
@@ -279,7 +281,7 @@ Is it enough? Only ears can say. Figure 6 plays the new cracks.
 | **Measured** | the pace, the swell, the cracks, the colours, the grain, the distances |
 | **Chosen by us** | three layers, clicks as grains, a crack as a few clicks under a swell, the 28 numbers of the yardstick |
 | **Heard by one person** | the first version: the same snow, and 8 right of 10 |
-| **Not checked** | nobody has yet listened to the new cracks |
+| **Not checked** | how often somebody is right now, with the new cracks |
 
 The recording is the copy that Freesound plays, which is compressed, and both its channels are made one. `check.nim` makes a walk from a recipe that we know, takes it apart, and asks for the same recipe back: the number of steps, the pace, the loudness, the cracks, the colour. It runs when this page is built, and was run on the three targets:
 """

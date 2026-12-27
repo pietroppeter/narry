@@ -64,7 +64,7 @@ const fs = require('fs'), path = require('path');
     const f = p.locator(`[data-app=${name}]`);
     await f.scrollIntoViewIfNeeded();
     if (act) { await f.locator('[data-facts]').evaluate(e => { e.textContent = ''; }); await act(f); }
-    await p.waitForFunction(n => /ms/.test(document.querySelector(`[data-app=${n}] [data-facts]`).textContent), name, { timeout: 90000 });
+    await p.waitForFunction(n => /stops:.* ms/.test(document.querySelector(`[data-app=${n}] [data-facts]`).textContent), name, { timeout: 90000 });
     const mean = await f.locator('canvas').evaluate(c => shown(c));
     console.log(`${name} | ${await facts(name)} | mean ${mean} of 255 | hint ${await f.locator('.app-drag').isVisible() ? 'shown' : 'gone'}`);
     await save(name + (act ? '-2' : '-1'));

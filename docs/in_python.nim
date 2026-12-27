@@ -10,9 +10,9 @@ let intro = text[0 ..< cut]
 
 nbInit
 nb.doc.filename = docsDir / "in-python" / "index.html"
-nb.usePage(section = "narry in Python", cadence = "kept up to date", title = "narry in Python", homeHref = "../",
+nb.usePage(section = "narry in Python", title = "narry in Python", homeHref = "../",
            description = "The Python package of narry: what it is, how to start, and what to know.")
-nbTitle "narry in Python · kept up to date", "narry in Python", intro[intro.find('\n') .. ^1].strip
+nbTitle "", "narry in Python", intro[intro.find('\n') .. ^1].strip
 nbNote("The package is not on PyPI yet. Until it is, build it from a checkout, as [below](#build-it).", nkInfo, "Not published yet")
 nbText "## Start\n" & text[cut .. ^1]
 nbSave

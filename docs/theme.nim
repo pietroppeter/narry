@@ -191,26 +191,25 @@ hr { border: 0; height: 8px; margin: 2.2rem 0; background: var(--line);
   -webkit-mask: var(--rod-line) 0 50% / 32px 8px repeat-x; mask: var(--rod-line) 0 50% / 32px 8px repeat-x; }
 strong { font-weight: 650; }
 
-/* the header: a way back, the mode switch, the wordmark and where the page belongs */
-body > header { padding: .7rem 0 0; }
-.crumbs { display: flex; align-items: center; gap: .8rem; font: 500 .88rem var(--display); }
-.crumbs a { color: var(--muted); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
-.crumbs a:hover { color: var(--ink); }
-.crumbs .grow { flex: 1; }
-.look { font: inherit; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px;
-  min-width: 44px; min-height: 34px; padding: 0 .8rem; cursor: pointer; }
+/* the header, one line on a phone too: the wordmark (the way home), the part of the site, the mode switch, GitHub */
+body > header { padding: .5rem 0 0; }
+.masthead { position: relative; display: flex; align-items: center; gap: .7rem; padding-bottom: .8rem; font: 500 .95rem var(--display); }
+.masthead .grow { flex: 1 1 0; }
+.masthead a, .masthead .section { color: var(--muted); text-decoration: none; white-space: nowrap; }
+.masthead .section { min-width: 0; overflow: hidden; text-overflow: ellipsis; }   /* on a very narrow screen the section gives way */
+.masthead a { flex: none; min-height: 44px; display: inline-flex; align-items: center; }
+.masthead a:hover { color: var(--ink); }
+.look { font: inherit; line-height: 1; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px;
+  width: 44px; height: 36px; flex: none; padding: 0; cursor: pointer; }
 .look:hover { color: var(--ink); border-color: var(--ink); }
-.masthead { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .8rem; margin: .4rem 0 0;
-  padding-bottom: 1rem; font-family: var(--display); }
 .masthead::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--ink);
   -webkit-mask: var(--rod-line) 0 50% / 32px 8px repeat-x; mask: var(--rod-line) 0 50% / 32px 8px repeat-x; }
-.wordmark { display: inline-flex; align-items: center; gap: .45rem; font-weight: 750; font-size: 1.3rem;
+.wordmark, .masthead a.wordmark { display: inline-flex; align-items: center; gap: .45rem; font-weight: 750; font-size: 1.3rem;
   letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
 .wordmark svg { width: 1.6rem; height: 1.6rem; flex: none; }
 .wordmark .bead { fill: var(--secondary); }
 .wordmark .bead.one { fill: var(--primary); }
 .wordmark .frame { fill: none; stroke: var(--ink); stroke-width: 2; }
-.masthead .section { color: var(--muted); font-size: .95rem; }
 .masthead .cadence { color: var(--muted); font-size: .74rem; margin-left: auto; text-transform: uppercase; letter-spacing: .08em; }
 
 /* the title of a page */
@@ -218,12 +217,12 @@ body > header { padding: .7rem 0 0; }
 /* the kind of a post or of a step (kindTag, nbPostCard in blocks.nim): its word on a tag, with
    a small tile in the colour of the kind; the same colour edges the card of a post. The word is
    always there, so the colour is never the only sign. */
-.kind, .kind-tile, .note.post, .mosaic i, .phase-kinds i { --kind: var(--neutral-6); }
-.kind.build, .kind-tile.build, .mosaic i.build, .phase-kinds i.build, .note.post.build { --kind: var(--primary); }          /* the library grows: the colour of what is built */
-.kind.research, .kind-tile.research, .mosaic i.research, .phase-kinds i.research, .note.post.research { --kind: var(--secondary); }  /* what exists, and what it teaches */
-.kind.side, .kind-tile.side, .mosaic i.side, .phase-kinds i.side, .note.post.side { --kind: var(--warning); }            /* a side quest */
-.kind.performance, .kind-tile.performance, .mosaic i.performance, .phase-kinds i.performance, .note.post.performance { --kind: color-mix(in oklab, var(--primary) 45%, var(--warning)); }  /* how fast, and why: between the purple and the gold */
-.kind.tooling, .kind-tile.tooling, .mosaic i.tooling, .phase-kinds i.tooling, .note.post.tooling { --kind: var(--success); }      /* what the work stands on; plan stays grey until there is a plan post */
+.kind, .kind-tile, .note.post, .mosaic i, .phase-kinds i, .posts i { --kind: var(--neutral-6); }
+.kind.build, .kind-tile.build, .mosaic i.build, .phase-kinds i.build, .posts i.build, .note.post.build { --kind: var(--primary); }          /* the library grows: the colour of what is built */
+.kind.research, .kind-tile.research, .mosaic i.research, .phase-kinds i.research, .posts i.research, .note.post.research { --kind: var(--secondary); }  /* what exists, and what it teaches */
+.kind.side, .kind-tile.side, .mosaic i.side, .phase-kinds i.side, .posts i.side, .note.post.side { --kind: var(--warning); }            /* a side quest */
+.kind.performance, .kind-tile.performance, .mosaic i.performance, .phase-kinds i.performance, .posts i.performance, .note.post.performance { --kind: color-mix(in oklab, var(--primary) 45%, var(--warning)); }  /* how fast, and why: between the purple and the gold */
+.kind.tooling, .kind-tile.tooling, .mosaic i.tooling, .phase-kinds i.tooling, .posts i.tooling, .note.post.tooling { --kind: var(--success); }      /* what the work stands on; plan stays grey until there is a plan post */
 .kind { display: inline-flex; align-items: center; gap: .4em; padding: .1rem .5rem; white-space: nowrap; vertical-align: .05em;
   font: 600 .72rem/1.5 var(--display); letter-spacing: .07em; text-transform: uppercase; color: var(--ink);
   background: color-mix(in oklab, var(--kind) 16%, var(--paper)); border-radius: var(--sheet); }
@@ -245,7 +244,8 @@ body > header { padding: .7rem 0 0; }
   font: 600 .74rem/1 var(--display); color: var(--ink); text-decoration: none; border-bottom: 5px solid var(--kind);
   background: color-mix(in oklab, var(--kind) 26%, var(--paper)); }
 .kind-tile:hover, .kind-tile:focus-visible { outline: 2px solid var(--secondary); outline-offset: 1px; }
-h1 { font: 760 2.35rem/1.08 var(--display); letter-spacing: -.03em; margin: .25rem 0 .7rem; text-wrap: balance; }
+h1 { font: 760 2.35rem/1.08 var(--display); letter-spacing: -.03em; margin: 1.7rem 0 .7rem; text-wrap: balance; }
+.kicker + h1 { margin-top: .25rem; }
 .lede { font-size: 1.16rem; line-height: 1.5; color: var(--neutral-8); font-style: italic; }
 .lede p { margin: 0 0 .6rem; }
 
@@ -387,28 +387,47 @@ details.fold[open] > summary { border-bottom: 1px dashed var(--line); margin-bot
 
 /* the phases at a glance: a sheet each, with a small tile for every step */
 .phases { display: grid; gap: .6rem; margin: 1.4rem 0; padding: 0; list-style: none; }
-.phases li { position: relative; margin: 0; padding: .7rem 1rem .75rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--sheet); }
-.phases li.started { border: 2px solid var(--primary); }   /* no purple behind the tiles: purple is a kind */
-.phases p { margin: 0; }
+.phases > li { position: relative; margin: 0; padding: .7rem 1rem .75rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--sheet); }
+.phases > li.started { border: 2px solid var(--primary); }   /* no purple behind the tiles: purple is a kind */
+.phases .name, .phases .gives, .phases .now { display: block; margin: 0; }
 .phases .name { font: 650 1.02rem/1.3 var(--display); }
 .phases .name a { color: var(--ink); text-decoration: none; }
 .phases .name a::before { content: ""; position: absolute; inset: 0; }   /* the whole sheet is the link */
 .phases .name a::after { content: " →"; color: var(--secondary); }
-.phases li:hover { border-color: var(--secondary); }
-.phases li:focus-within { outline: 2px solid var(--secondary); outline-offset: 2px; }
+.phases > li:hover { border-color: var(--secondary); }
+.phases > li:focus-within:not(:has(details)), .phases summary:focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
 .phases .name a:focus-visible { outline: none; }
 .phases .gives { font-size: .92rem; line-height: 1.45; margin-top: .15rem; }
 .phases .now { font: 600 .84rem/1.4 var(--display); margin-top: .3rem; }
 .phases .steps { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-top: .5rem; }
 .phases .mosaic { display: flex; flex-wrap: wrap; gap: 3px; }
-.mosaic i, .phase-kinds i { box-sizing: border-box; width: .82rem; height: .82rem; flex: none; border: 1.5px solid var(--kind); }
-.mosaic i.done, .phase-kinds i.done { background: var(--kind); }
+.mosaic i, .phase-kinds i, .posts i { box-sizing: border-box; width: .82rem; height: .82rem; flex: none; border: 1.5px solid var(--kind); }
+.mosaic i.done, .phase-kinds i.done, .posts i.done { background: var(--kind); }
 .mosaic i.started { background: linear-gradient(to top, var(--kind) 50%, transparent 50%); }
 .mosaic i.blocked { border-style: dashed; }
 .phase-kinds { display: flex; flex-wrap: wrap; gap: .3rem .95rem; margin: 1.2rem 0 -.6rem; padding: 0; list-style: none; }
 .phase-kinds li { display: flex; align-items: center; gap: .4rem; margin: 0; font: 600 .82rem/1.4 var(--display); color: var(--neutral-8); }
 .phases .steps + .steps { margin-top: .4rem; }   /* the side quests, on a row of their own */
 .phases .count { flex: none; color: var(--muted); font: 600 .78rem/1 var(--display); font-variant-numeric: tabular-nums; }
+/* a phase that unfolds its posts: the whole sheet is pressed, and the squares fly to their rows (phases_app.nim) */
+.phases > li:has(details) { padding: 0; }
+.phases > li > details > summary { display: block; padding: .7rem 1rem .75rem; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.phases summary::-webkit-details-marker { display: none; }
+.phases summary .name::after { content: "▸"; display: inline-block; margin-left: .45em; color: var(--secondary); transition: transform .3s ease; }
+.phases > li > details[open]:not(.closing) .name::after { transform: rotate(90deg); }
+.phases .mosaic i[data-post] { transition: opacity .3s ease; }
+.phases > li > details[open]:not(.closing) .mosaic i[data-post] { opacity: .28; }   /* the square has gone to its row */
+.phases .posts { margin: 0; padding: 0; list-style: none; border-top: 1px dashed var(--line); }
+.phases .posts li { margin: 0; }
+.phases .posts summary { display: flex; align-items: baseline; gap: .7rem; padding: .5rem 1rem; color: var(--ink); font: 600 .95rem/1.4 var(--display); cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.phases .posts .words { position: relative; flex: 1; padding-right: 1.3rem; }
+.phases .posts .words::after { content: "▸"; position: absolute; right: 0; top: .15rem; color: var(--secondary); font-size: .8rem; transition: transform .2s ease; }
+.phases .posts details[open] .words::after { transform: rotate(90deg); }
+.phases .posts p { margin: 0; padding: 0 1rem .8rem calc(1rem + .82rem + .7rem); font-size: .92rem; line-height: 1.5; }
+.phases .posts summary:hover { background: var(--secondary-soft); }
+.phases .posts i { position: relative; z-index: 2; top: .08em; }
+.phases .posts .ref { margin-right: .35em; color: var(--muted); font: 500 .8rem var(--mono); }
+.phases .more { margin: 0; padding: .5rem 1rem .8rem; font: 600 .84rem var(--display); }
 
 /* a status, in words and a colour */
 .status { font: 600 .76rem var(--display); letter-spacing: .03em; padding: .1rem .5rem; white-space: nowrap; background: var(--shade); border-radius: 999px; }
@@ -438,14 +457,14 @@ details.built-file > p, p.built-file { font-size: .86rem; overflow-wrap: anywher
   body { font-size: 17px; padding: 0 .95rem 3rem; }
   h1 { font-size: 1.95rem; }
   h2 { font-size: 1.32rem; }
-  .masthead .cadence { margin-left: 0; }
+  .masthead { gap: .55rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .cards .note, details.fold > summary::before { transition: none; }
+  .cards .note, details.fold > summary::before, .phases summary .name::after, .phases .posts .words::after, .phases .mosaic i { transition: none; }
 }
 @media print {
-  .crumbs, .rv-enter .rv-toggle { display: none; }
+  .look, .masthead .repo, .rv-enter .rv-toggle { display: none; }
   body { max-width: none; }
 }
 """
@@ -494,7 +513,7 @@ const lookRules = """
   background: var(--paper-image), var(--paper); color: var(--ink); font: 400 15px/1.5 var(--font);
   border: 1px solid var(--neutral-4); border-radius: 10px; padding: .2rem .9rem .9rem; min-width: 0; color-scheme: light; }
 .specimen.dark { color-scheme: dark; }
-.specimen .masthead { margin-top: .5rem; padding-bottom: .8rem; }
+.specimen .masthead { flex-wrap: wrap; gap: .2rem .8rem; margin-top: .5rem; padding-bottom: .8rem; }
 .specimen .wordmark { font-size: 1.1rem; }
 .specimen h2 { font-size: 1.22rem; margin: 1rem 0 .45rem; padding: 0; }
 .specimen p { margin: 0 0 .6rem; }
@@ -723,7 +742,16 @@ svg.orbit { display: block; width: 100%; max-width: 480px; height: auto; margin:
 .app-axis-name small { display: block; font-weight: 500; font-size: .76rem; color: var(--neutral-8); }
 .app-axis .app-step { flex: 0 0 44px; padding: 0; font-size: 1.05rem; }
 .app-axis .app-value { flex: 0 0 5.4rem; text-align: center; font: 500 .8rem/1.2 var(--mono); color: var(--ink); }
-.app-axis button:disabled { opacity: .35; cursor: default; }
+.app-axis button:disabled, .app-buttons button:disabled { opacity: .35; cursor: default; }
+/* a guessing game (the post A walk in the snow, made from numbers): a square for each guess, by what it was and what was said */
+.app-guesses { width: 100%; max-width: 420px; margin: .3rem 0 .6rem; border-collapse: collapse; table-layout: fixed; font: 500 .84rem/1.4 var(--display); }
+.app-guesses th { padding: .3rem .4rem .3rem 0; text-align: left; font-weight: 600; color: var(--ink); }
+.app-guesses tr > :first-child { width: 5.6rem; }
+.app-guesses tr + tr td { height: 4.2rem; padding: .35rem .45rem; vertical-align: top; border: 1px solid var(--line); color: var(--neutral-8); }
+.app-guesses b { font-family: var(--mono); font-weight: 600; color: var(--ink); }
+.app-squares { display: flex; flex-wrap: wrap; gap: 3px; margin-top: .3rem; }
+.app-squares i { width: 12px; height: 12px; background: var(--success); }
+.app-squares .fooled { background: var(--secondary); } .app-squares .doubted { background: var(--warning); }
 /* a picture painted pixel by pixel on a canvas, two of them side by side, and a slider between − and + */
 .app-greys { margin: .5rem 0; }
 .app-greys svg, .app-greys canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }

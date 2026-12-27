@@ -204,15 +204,19 @@ func sunWords*(sun: int): string =
 
 func namesOf(a: openArray[(string, int)]): seq[string] =
   for (name, _) in a: result.add name
+func paintedIn*(moving, still: string): string =
+  ## The two times above the landscape. Both lines are always there, so that the picture does not jump under a finger.
+  "<span>while it moves: " & moving & "</span><span>once it stops: " & still & "</span>"
+
 func layerNames(): seq[string] =
   for i, (name, _) in layers: result.add $(i + 1) & " " & name
 
 proc landPanel*(still: string; sun: int): string =
-  "<p class=\"app-facts\" data-facts>&nbsp;</p><div class=\"app-photo\"><div data-still>" & still & "</div>" & dragLand & "</div>" &
+  "<p class=\"app-facts\" data-facts>" & paintedIn("…", "…") & "</p><div class=\"app-photo\"><div data-still>" & still & "</div>" & dragLand & "</div>" &
     scale("Height of the sun", sunWords(sun), -20, 50, sun, "night", "noon", "How high the sun stands, in degrees") & buttons("Go to", namesOf(suns), 2) &
     "<p class=\"app-note\" data-gpu></p>"
 
 proc layerPanel*(still: string; layer, steps: int): string =
-  "<p class=\"app-facts\" data-facts>&nbsp;</p><div class=\"app-photo\"><div data-still>" & still & "</div>" & dragLand & "</div>" & buttons("", layerNames(), layer - 1) &
+  "<p class=\"app-facts\" data-facts>" & paintedIn("…", "…") & "</p><div class=\"app-photo\"><div data-still>" & still & "</div>" & dragLand & "</div>" & buttons("", layerNames(), layer - 1) &
     "<p class=\"app-note\" data-note>" & layers[layer - 1][1] & "</p>" &
     scale("Steps a ray may take", $steps, 5, 160, steps, "5", "160", "How many steps a ray may take") & "<p class=\"app-note\" data-gpu></p>"

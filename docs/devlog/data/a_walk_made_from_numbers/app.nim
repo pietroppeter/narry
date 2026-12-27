@@ -8,6 +8,13 @@ import walk, recipes, panels
 proc now(): int {.importjs: "(Date.now() % 1000000007)".}
 proc value(node: Element): cstring {.importjs: "#.value".}
 
+proc `disabled=`(node: Element; off: bool) {.importjs: "#.disabled = #".}
+proc `hidden=`(node: Element; off: bool) {.importjs: "#.hidden = #".}
+proc setValue(node: Element; text: cstring) {.importjs: "#.value = #".}
+proc selectAll(node: Element) {.importjs: "#.select()".}
+proc copyText(text: cstring; done, refused: proc ()) {.importjs: "(navigator.clipboard ? navigator.clipboard.writeText(#) : Promise.reject()).then(#, #)".}
+  ## A page inside another one may not be allowed to copy: `refused` is called then.
+
 proc attr(node: Element; name: string): string =
   ## The attribute `name` of the element or of the nearest one around it that has it.
   var n = node
@@ -101,32 +108,65 @@ proc mountLayers(root: Element) =
     hear(root.part("view"), sound, "mine"))
 
 proc mountGuess(root: Element) =
-  var (right, asked, isReal, waiting) = (0, 0, false, false)
+  var guesses: seq[Guess]
+  var (isReal, waiting) = (false, false)
+  var number = 0                 # of the sound being heard, so that a new one is not taken for the same again
   var sound: Array
   proc say(text: string) = root.part("answer").innerHTML = text.cstring
+  proc button(which: string): Element = root.querySelector(cstring("[data-" & which & "]"))
+  proc refresh() =
+    ## Only the buttons that make sense now can be pressed: a sound waits for its answer before the next one comes.
+    button("game=next").disabled = waiting
+    button("game=next").innerHTML = if number == 0: cstring"▶ play a sound" else: cstring"▶ play the next"
+    button("game=again").disabled = number == 0
+    for which in ["guess=real", "guess=made"]: button(which).disabled = not waiting
+    for which in ["game=copy", "game=clear"]: button(which).disabled = guesses.len == 0
+    button("game=copy").innerHTML = "copy my result"
+    root.part("text").hidden = true
+    root.part("score").innerHTML = guessFacts(guesses).cstring
+  proc listen() =
+    playing = ""                 # so that a press while it plays starts it again
+    hear(nil, sound, "guess")
   root.addEventListener("click", proc (ev: Event) =
     let target = Element(ev.target)
     let guess = target.attr("data-guess")
     if guess.len > 0:
-      if not waiting: return
       waiting = false
-      inc asked
-      let ok = (guess == "real") == isReal
-      if ok: inc right
-      say((if ok: "Yes" else: "No") & ": it was <b>" & (if isReal: "the real walk" else: "made of numbers") & "</b>. Play another.")
-      root.part("score").innerHTML = guessFacts(right, asked).cstring
-    elif target.attr("data-play").len > 0:
-      if not waiting:
-        isReal = rng.randomSample() < 0.5
-        let long = int(excerpt * float(rate))
-        if isReal:
-          let first = int(rng.randomSample() * float(real.shape[0] - long))
-          sound = real[first ..< first + long]
-        else: sound = made(recipe, rng, excerpt)
-        waiting = true
-        say("Real snow, or made?")
+      guesses.add Guess(isReal: isReal, saidReal: guess == "real")
+      say((if (guess == "real") == isReal: "Yes" else: "No") & ": sound " & $number & " was <b>" & (if isReal: "real snow" else: "made of numbers") & "</b>.")
+      refresh()
+      return
+    case target.attr("data-game")
+    of "next":
+      isReal = rng.randomSample() < 0.5
+      let long = int(excerpt * float(rate))
+      if isReal:
+        let first = int(rng.randomSample() * float(real.shape[0] - long))
+        sound = real[first ..< first + long]
+      else: sound = made(recipe, rng, excerpt)
+      waiting = true
+      inc number
+      say("Sound " & $number & ": real snow, or made?")
+      refresh()
+      listen()
+    of "again": listen()
+    of "copy":
+      let text = shareText(guesses).cstring
+      copyText(text, proc () = button("game=copy").innerHTML = "copied ✓", proc () =
+        let box = root.part("text")
+        box.setValue(text)
+        box.hidden = false
+        box.selectAll()
+        button("game=copy").innerHTML = "copy it from below")
+    of "clear":
+      guesses = @[]
+      number = 0
+      waiting = false
+      silence()
       playing = ""
-      hear(nil, sound, "guess"))
+      say("Play a sound, then say what it was.")
+      refresh()
+    else: discard)
 
 # the script comes after the figures in the page, so they are there already
 for root in document.querySelectorAll(".app[data-app]"):

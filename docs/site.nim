@@ -33,39 +33,39 @@ type
     ## A living page of the site: one entry here gives it its card on the home page and its
     ## line in `llms.txt`, so the two cannot disagree.
     group*: string      ## the question a reader brings: Use it, Follow the work, How it is made
-    title*, href*, cadence*, what*: string
+    title*, href*, what*: string
     kind*: NoteKind     ## the colour of its card
 
 const sitePages* = [
-  SitePage(group: "Use it", title: "User guide", href: "guide/", cadence: "kept up to date", kind: nkNim,
+  SitePage(group: "Use it", title: "User guide", href: "guide/", kind: nkNim,
            what: "Where to start: make an array, read and change it with brackets, compute with operators and functions, and why the syntax is what it is. Its examples run on Nim 2, on JavaScript and on Nimony."),
-  SitePage(group: "Use it", title: "Reference", href: "api/", cadence: "kept up to date", kind: nkNim,
+  SitePage(group: "Use it", title: "Reference", href: "api/", kind: nkNim,
            what: "Every name narry exports, with its signature and a small example, read from the source."),
-  SitePage(group: "Use it", title: "narry in Python", href: "in-python/", cadence: "kept up to date", kind: nkNim,
+  SitePage(group: "Use it", title: "narry in Python", href: "in-python/", kind: nkNim,
            what: "The Python package: the names of the standard, arrays shared with NumPy, and scikit-learn on top of it."),
-  SitePage(group: "Use it", title: "Coverage map", href: "coverage/", cadence: "kept up to date", kind: nkNim,
+  SitePage(group: "Use it", title: "Coverage map", href: "coverage/", kind: nkNim,
            what: "Every function of the Array API standard, where narry stands on it, and the cases NumPy answered."),
-  SitePage(group: "Use it", title: "Backends", href: "backends/", cadence: "kept up to date", kind: nkNim,
+  SitePage(group: "Use it", title: "Backends", href: "backends/", kind: nkNim,
            what: "Where an array's numbers live: the backends there are, what each can do, and how a program adds its own."),
-  SitePage(group: "Use it", title: "Benchmark", href: "benchmark/", cadence: "kept up to date", kind: nkNim,
+  SitePage(group: "Use it", title: "Benchmark", href: "benchmark/", kind: nkNim,
            what: "How long every operation takes beside NumPy, on Nim 2, on Nimony and in JavaScript, and how that is measured."),
-  SitePage(group: "Follow the work", title: "Devlog", href: "devlog/", cadence: "dated posts", kind: nkReference,
+  SitePage(group: "Follow the work", title: "Devlog", href: "devlog/", kind: nkReference,
            what: "Every step, explained: research, the library itself, tooling, performance and side quests."),
-  SitePage(group: "Follow the work", title: "Roadmap", href: "roadmap/", cadence: "kept up to date", kind: nkReference,
+  SitePage(group: "Follow the work", title: "Roadmap", href: "roadmap/", kind: nkReference,
            what: "The phases, their steps, who is working on each and when each is done."),
-  SitePage(group: "Follow the work", title: "Side quests", href: "side-quests/", cadence: "kept up to date", kind: nkWarning,
+  SitePage(group: "Follow the work", title: "Side quests", href: "side-quests/", kind: nkWarning,
            what: "Playful and historical detours beside the roadmap: the guidelines, and the ones planned."),
-  SitePage(group: "How it is made", title: "Decisions", href: "decisions/", cadence: "kept up to date", kind: nkDone,
+  SitePage(group: "How it is made", title: "Decisions", href: "decisions/", kind: nkDone,
            what: "Every choice a later session could make another way, short and dated."),
-  SitePage(group: "How it is made", title: "Human decisions", href: "human-decisions/", cadence: "kept up to date", kind: nkDone,
+  SitePage(group: "How it is made", title: "Human decisions", href: "human-decisions/", kind: nkDone,
            what: "What Pietro decided while agents built the library: each decision in two lines, with its kind and how much of it was his."),
-  SitePage(group: "How it is made", title: "Nim 2 and Nimony", href: "two-compilers/", cadence: "kept up to date", kind: nkDone,
+  SitePage(group: "How it is made", title: "Nim 2 and Nimony", href: "two-compilers/", kind: nkDone,
            what: "What we found that differs between the two compilers, and what narry does about each."),
-  SitePage(group: "How it is made", title: "Upstream debt", href: "upstream/", cadence: "kept up to date", kind: nkDone,
+  SitePage(group: "How it is made", title: "Upstream debt", href: "upstream/", kind: nkDone,
            what: "What narry carries and another project could have: nimib, the two compilers, Arraymancer, SciPy. What each is, and where it stands."),
-  SitePage(group: "How it is made", title: "Switches", href: "switches/", cadence: "kept up to date", kind: nkDone,
+  SitePage(group: "How it is made", title: "Switches", href: "switches/", kind: nkDone,
            what: "The compile switches the library reads, and the combinations that are tested."),
-  SitePage(group: "How it is made", title: "For agents building narry", href: "agents/", cadence: "kept up to date", kind: nkDone,
+  SitePage(group: "How it is made", title: "For agents building narry", href: "agents/", kind: nkDone,
            what: "The working rules of the repository, as the coding agents that build the library read them. A guide for agents that use narry is on the roadmap."),
 ]
   ## The living pages, in the order of the home page. A new living page adds its line here.
@@ -150,21 +150,27 @@ func status*(p: Phase): Status =
     if s.status != stPlanned: return stStarted
   stPlanned
 
-proc atAGlance*(phases: seq[Phase], roadmap = ""): seq[PhaseTile] =
-  ## The phases for `nbPhases`, each linked to its section of the roadmap page (`roadmap` is the way there).
+proc atAGlance*(phases: seq[Phase], roadmap = "", unfold = false): seq[PhaseTile] =
+  ## The phases for `nbPhases`, each linked to its section of the roadmap page (`roadmap` is the way there);
+  ## with `unfold`, each has its posts too, as the devlog counts them (`postPhases`).
   ## A tile has the kind of the step's post, as in the devlog: a step planned as `build` may end in a post on `performance`.
   ## Not when the post is a side quest: a step of a phase was planned, and the side quests are counted beside them.
+  let posts = devlogPosts()
   var written: Table[string, string]
-  for post in devlogPosts():
+  for post in posts:
     if post.kind != "side": written[post.slug] = post.kind
-  var quests: CountTable[string]
-  for quest in loadAlong().steps:
-    if quest.status == stDone: quests.inc quest.beside
+  let phaseOf = if unfold: postPhases() else: initTable[string, string]()
+  let along = loadAlong().steps
   for p in phases:
     doAssert p.gives.len > 0, "roadmap.json: phase " & p.id & " needs `gives`: what it gives a reader, in a line"
-    var tile = PhaseTile(title: p.title, gives: p.gives, status: p.status, side: quests.getOrDefault(p.id),
+    var tile = PhaseTile(title: p.title, gives: p.gives, status: p.status,
                          href: roadmap & "#" & slugify("Phase " & p.id & ": " & p.title))
+    for quest in along:
+      if quest.status == stDone and quest.beside == p.id: tile.quests.add quest.post
     for s in p.steps:
-      tile.steps.add (written.getOrDefault(s.post, s.kind), s.status)
+      tile.steps.add (written.getOrDefault(s.post, s.kind), s.status, s.post)
       if s.status == stStarted: tile.now.add s.title
+    for i in countdown(posts.high, 0):   # they come newest first; a phase is told from its start
+      let post = posts[i]
+      if phaseOf.getOrDefault(post.slug) == p.id: tile.posts.add (post.slug, post.title, post.lede, post.kind, post.reference)
     result.add tile
