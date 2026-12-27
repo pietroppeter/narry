@@ -284,6 +284,8 @@ nbNote("""
 
 - *We suggest*: the release first, and the word on the Nim forum a day or two later, once you have read the home page and the post on your phone.
 - *The other way*: both on the same day.
+
+**Pietro's answer**, 27 December 2026: the release first, and the forum a day or two later. The step *The release of the complete library* of the [roadmap](../../roadmap/) carries it out.
 """, nkQuestion, "The release")
 
 nbNote(&"""
@@ -291,6 +293,8 @@ nbNote(&"""
 
 - *We suggest*: they all stay, and the rule stops counting. It was made so that the list would not grow for ever. Now a finished quest adds one at most, the site shows a short list of the next ones, and the others are ideas for whoever likes one.
 - *The other way*: they go to the list of dropped ones, where they can still be found.
+
+**Pietro's answer**, 27 December 2026: they all stay, and the rule stops counting. The [guidelines](../../side-quests/) say so now.
 """, nkQuestion, "The list of side quests")
 
 nbText: """
