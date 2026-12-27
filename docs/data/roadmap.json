@@ -2427,7 +2427,7 @@
         ],
         "kind": "side",
         "title": "Guess the digit you draw",
-        "what": "Proposed by A logistic regression like scikit-learn's; Pietro picked this form (27 December 2026). The reader draws a digit with a finger. scikit-learn, running on narry's arrays in Python in the page, says which digit it is, how sure it is of each of the ten, and which strokes counted. The 1797 digits it learns from are in docs/devlog/data/a_logistic_regression_like_scikit_learns/. It has to work on an iPhone, and to be tried on digits that other people drew.",
+        "what": "Proposed by A logistic regression like scikit-learn's; Pietro picked this form (27 December 2026). The reader draws a digit with a finger. scikit-learn, running on narry's arrays in Python in the page, says which digit it is, how sure it is of each of the ten, and which strokes counted. It learns from 4800 digits that people drew stroke by stroke. It has to work on an iPhone, and to be tried on digits that other people drew.",
         "gives": "You draw a digit with a finger, and Python in the page guesses it, says how sure it is, and shows which strokes counted.",
         "done_when": "The post ships, scikit-learn reads the reader's digit in the page from narry's arrays, and it says what it taught narry.",
         "owner": "Guess the digit you draw",

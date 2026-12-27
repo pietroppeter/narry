@@ -1,0 +1,9 @@
+# Which of the ideas for showing narry in a page is built first, heard while the digit side quest began.
+- at: 2026-12-27 12:50
+  phase: 6
+  about: side quests
+  context: "Five things a reader could play with in a page were proposed, now that Python runs there."
+  decision: "Build the digit the reader draws, among the four he picked of the five."
+  kind: steer
+  weight: chose
+  source: 67jAmY848jGde1zmAmpx2Z
