@@ -205,8 +205,8 @@ func sunWords*(sun: int): string =
 func namesOf(a: openArray[(string, int)]): seq[string] =
   for (name, _) in a: result.add name
 func paintedIn*(moving, still: string): string =
-  ## The two times above the landscape. Both lines are always there, so that the picture does not jump under a finger.
-  "<span>while it moves: " & moving & "</span><span>once it stops: " & still & "</span>"
+  ## The two times above the landscape. Each has a line of its own, also while it is only "…", so that the picture does not jump under a finger.
+  "<span class=\"app-row\">while it moves: " & moving & "</span><span class=\"app-row\">once it stops: " & still & "</span>"
 
 func layerNames(): seq[string] =
   for i, (name, _) in layers: result.add $(i + 1) & " " & name

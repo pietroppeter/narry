@@ -1,0 +1,10 @@
+# The steps to do, among the posts of a phase on the home page.
+- at: 2026-12-27 08:36
+  phase: 6
+  about: look
+  context: "A phase on the home page unfolded its posts, and the steps still to do were only a count with a link to the roadmap."
+  decision: "The planned steps are in the list too. The step under way, shown by its name on the sheet, stays: he likes it."
+  kind: review
+  weight: own
+  toward: show
+  corrects: "the posts alone"
