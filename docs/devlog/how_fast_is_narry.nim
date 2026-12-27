@@ -76,7 +76,7 @@ First Claude's machine in the cloud, with an Intel processor:
 
 nbSvg(board(cloud, [nim, nimony, page, python, tensors, cores]), "**In the cloud.** *Tensors* is narry with [Arraymancer's tensors](../arraymancer-as-a-backend/) inside, on one core and on all four. The last row is the typical program, a geometric mean. Rest the pointer on a cell for its milliseconds.")
 
-if hasMac: nbText: "Then Pietro's Mac, with a processor of Apple's. NumPy there multiplies tables with Apple's own library. The last two columns are in `float32`, numbers of half the size, the only ones a GPU takes, and NumPy too is timed in `float32` for them:"
+if hasMac: nbText: "Then Pietro's Mac, with a processor of Apple's. NumPy there multiplies tables with Apple's own library. The last two columns are in `float32`, numbers of half the size, the only ones a GPU takes, and NumPy too is timed in `float32` for them. A GPU has no complex numbers, so the spectrogram has a dash there:"
 
 if hasMac: nbSvg(board(mac, [nim, nimony, page, python, half, gpu]), "**On a Mac.** The same fourteen programs, from the same commit.")
 
