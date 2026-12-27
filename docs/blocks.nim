@@ -35,56 +35,22 @@
 
 import std/[json, os, osproc, strutils, strformat, tables, times, algorithm, sequtils, base64]
 import nimib
-import theme, review
-import highlighter
+import theme, review, library, highlighter
 import tabelline
 import nimaki
 import narry/backend
 import narry/draw
 import ../tools/humandecisions
-export theme, os   # os: every page builds paths with `/`
+export theme, library, os   # os: every page builds paths with `/`
 
 const
-  repoUrl* = "https://github.com/pietroppeter/narry"
-  siteUrl* = "https://pietroppeter.github.io/narry/"
   docsDir* = currentSourcePath().parentDir
   repoDir* = docsDir.parentDir
-
-type Pin* = object
-  ## What narry is measured against: `reference/PIN`, read when the pages are compiled, so
-  ## every page shows the same pin (in its footer) and a new pin is one file to change.
-  arrayApi*, numpy*, scipy*, scikitLearn*, nim*, nimony*, nimonyDate*: string
-
-proc readPin(text: string): Pin =
-  for line in text.splitLines:
-    let kv = line.split('=', maxsplit = 1)
-    if line.startsWith("#") or kv.len != 2: continue
-    case kv[0]
-    of "ARRAY_API": result.arrayApi = kv[1]
-    of "NUMPY": result.numpy = kv[1]
-    of "SCIPY": result.scipy = kv[1]
-    of "SCIKIT_LEARN": result.scikitLearn = kv[1]
-    of "NIM": result.nim = kv[1]
-    of "NIMONY": result.nimony = kv[1]
-    of "NIMONY_DATE": result.nimonyDate = kv[1]
-    else: discard
-
-const pin* = readPin(staticRead(repoDir / "reference" / "PIN"))
-
-const
-  arrayApiUrl* = "https://data-apis.org/array-api/"
-  nimonyUrl* = "https://github.com/nim-lang/nimony"
 
 func wholeNumber*(x: float): string =
   ## A float as a whole number in a sentence: `6`. Nim's `{x:.0f}` writes `6.`, with its point.
   let r = x + (if x < 0: -0.5 else: 0.5)
   $int(r)
-
-func shortNimony*(p: Pin): string = p.nimony[0 ..< min(7, p.nimony.len)]
-func link*(p: Pin): string =
-  ## The pin in a sentence, as Markdown.
-  "the [Array API standard](" & arrayApiUrl & p.arrayApi & "/) " & p.arrayApi & ", NumPy " & p.numpy &
-    ", Nim " & p.nim & " and [Nimony](" & nimonyUrl & "/tree/" & p.nimony & ") at `" & p.shortNimony & "`"
 
 # --------------------------------------------------------------------------------- colour swatches
 
@@ -294,7 +260,7 @@ type NoteKind* = enum
   nkPlain = "plain"        ## an aside
   nkInfo = "info"          ## information, a page to go to
   nkReference = "reference"  ## about the reference: what the Array API standard says, what NumPy does
-  nkNim = "nim"            ## about Nim and Nimony: how narry does it, and why
+  nkNim = "nim"            ## about Nim and Nimony: how the library does it, and why
   nkDone = "done"          ## what is done, what works, what was verified
   nkWarning = "warning"    ## something to watch out for
   nkQuestion = "question"  ## an open question, for Pietro or for a later step
@@ -653,7 +619,7 @@ newNbBlock(NbAppScript):
 
 proc compileJs*(nimFile: string): string =
   ## The JavaScript of a Nim program, compiled now with `nim js -d:release`.
-  let outFile = getTempDir() / ("narry_" & nimFile.extractFilename.changeFileExt("js"))
+  let outFile = getTempDir() / (libraryName & "_" & nimFile.extractFilename.changeFileExt("js"))
   let (output, code) = execCmdEx("nim js -d:release --hints:off --warnings:off " &
                                  "--out:" & quoteShell(outFile) & " " & quoteShell(nimFile))
   doAssert code == 0, "nbAppScript: nim js failed on " & nimFile & "\n" & output
@@ -694,7 +660,7 @@ template nbLooks*(looks: openArray[LookCandidate]) =
 func specimenPage(c: LookCandidate, mode: string): string =
   let nimCode = highlightNim("let a = arange(6).reshape(2, 3)\necho a.sum(axis = 0)  # [3, 5, 7]")
   &"""<div class="specimen colours-{c.id} shapes-{c.id} fonts-{c.id}{(if mode == "dark": " dark" else: "")}">""" &
-    &"""<div class="masthead"><span class="wordmark">{c.wordmark}narry</span>""" &
+    &"""<div class="masthead"><span class="wordmark">{c.wordmark}{libraryName}</span>""" &
     &"""<span class="section">{esc(c.name)}</span><span class="cadence">{mode}</span></div>""" &
     "<h2>Two shapes become one</h2>" &
     "<p>Broadcasting stretches a shape of <code>(3, 1)</code> over one of <code>(1, 4)</code>, " &
@@ -846,7 +812,7 @@ newNbBlock(NbPhases):
         if s.status == stDone: inc done
         else: waiting = true
         if s.kind notin met: met.add s.kind
-        if p.unfolds and s.status != stDone:
+        if p.unfolds and s.status != stDone and not p.posts.anyIt(it.slug == s.post):   # a step under way may have its post already
           let row = "step-" & $(i + 1)
           tiles.add tile(s.kind, s.status, row)
           ahead.add aheadRow(row, s.kind, s.title, s.gives, s.status)
@@ -1052,8 +1018,8 @@ const lookHeadScript = """<script>
   var look = 'light';
   try {
     var q = new URLSearchParams(location.search).get('look');
-    if (q === 'light' || q === 'dark') localStorage.setItem('narry-look', q);
-    var kept = localStorage.getItem('narry-look');
+    if (q === 'light' || q === 'dark') localStorage.setItem('""" & libraryName & """-look', q);
+    var kept = localStorage.getItem('""" & libraryName & """-look');
     look = q || kept ||
       (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   } catch (e) {}
@@ -1074,7 +1040,7 @@ const bodyScript = """<script>
   b.hidden = false;
   b.addEventListener('click', function () {
     root.dataset.look = root.dataset.look === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('narry-look', root.dataset.look); } catch (e) {}
+    try { localStorage.setItem('""" & libraryName & """-look', root.dataset.look); } catch (e) {}
     show();
   });
   show();
@@ -1109,7 +1075,7 @@ func pageHeader(blk: JsonNode, nb: Nb): string =
     else: &"""<span class="{class}">{inner}</span>"""
   let section = c{"section"}.getStr
   "<header>\n<nav class=\"masthead\">" &
-    linked("wordmark", c{"home_href"}.getStr, wordmarkSvg & "narry") &   # the mark: four tiles, a 2 by 2 array (theme.nim)
+    linked("wordmark", c{"home_href"}.getStr, wordmarkSvg & libraryName) &   # the mark: four tiles, a 2 by 2 array (theme.nim)
     (if section.len > 0: linked("section", c{"section_href"}.getStr, esc(section)) else: "") &
     &"""<span class="grow"></span><button type="button" class="look" hidden>☾</button><a class="repo" href="{repoUrl}">GitHub</a></nav>""" &
     "\n</header>"
@@ -1254,12 +1220,7 @@ func pageFooter(blk: JsonNode, nb: Nb): string =
   "<footer><p>Written in Nim with <a href=\"https://github.com/pietroppeter/nimib\">nimib</a> 🐳, tables by " &
     "<a href=\"https://github.com/pietroppeter/tabelline\">tabelline</a>. The code on this page ran when it was built" &
     (if source.len > 0: &""" from <a href="{repoUrl}/blob/main/{source}">{source}</a>.""" else: ".") & "</p>" &
-    &"<p>Measured against the <a href=\"{arrayApiUrl}{pin.arrayApi}/\">Array API standard</a> {pin.arrayApi} and " &
-    &"NumPy {pin.numpy}, on Nim {pin.nim} and <a href=\"{nimonyUrl}/tree/{pin.nimony}\">Nimony</a> at " &
-    &"<code>{pin.shortNimony}</code> ({pin.nimonyDate}). Programs written with it are measured against " &
-    &"scikit-learn {pin.scikitLearn} and SciPy {pin.scipy}.</p>" &
-    "<p>narry is an independent experiment by Pietro Peterlongo with Claude. It is not affiliated with " &
-    "the Consortium for Python Data API Standards, NumPy, SciPy, scikit-learn or the Nim project.</p>" &
+    markdownToHtml(measuredAgainst) & markdownToHtml(whoMakesIt) &
     nb.doc.context{"built_html"}.getStr &
     (if highlighted.len == 0: "" else:
       """<details class="fold source"><summary>Show the nimib source of this page</summary>""" &
@@ -1298,9 +1259,9 @@ proc usePage*(nb: var Nb, section = "", title = "", description = "",
   ## Markdown, `markdown`: the twin's file, beside the page (decision 0031).
   ## Set `nb.doc.filename` before calling it.
   let desc = if description.len > 0: "<meta name=\"description\" content=\"" & esc(description) & "\">\n" else: ""
-  nb.doc.context["title"] = %(if title.len > 0: title else: "narry")
+  nb.doc.context["title"] = %(if title.len > 0: title else: libraryName)
   nb.doc.context["stylesheet"] = %(desc & agentLinks(nb.doc.filename, markdown) &
-    """<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>❄️</text></svg>">""" &
+    """<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>""" & libraryIcon & """</text></svg>">""" &
     "\n" & lookHeadScript & "\n" & siteCss(nb.doc.filename, extra = reviewCss))
   nb.doc.context["highlight"] = %""
   nb.doc.context["nb_style"] = %""
@@ -1329,7 +1290,7 @@ proc usePost*(nb: var Nb, toc = true) =
   let p = readPost(nb.doc.thisFile.string)
   doAssert p.slug.len > 0, nb.doc.thisFile.string & ": " & firstLine
   nb.doc.filename = docsDir / "devlog" / p.slug / "index.html"
-  nb.usePage(section = "Devlog", title = p.title & " · narry",
+  nb.usePage(section = "Devlog", title = p.title & " · " & libraryName,
              description = p.lede, homeHref = "../../", sectionHref = "../")
   nb.add newNbTitle(kicker = &"""{refTag(p.reference, p.kind)} · {p.longDate}""",
                     title = p.title, lede = p.lede)

@@ -11,11 +11,10 @@ let posts = devlogPosts()
 
 nbInit
 nb.doc.filename = docsDir / "devlog" / "index.html"
-nb.usePage(section = "Devlog", title = "Devlog · narry", homeHref = "../",
-           description = "Every step of building narry, explained.")
+nb.usePage(section = "Devlog", title = "Devlog · " & libraryName, homeHref = "../",
+           description = "Every step of building " & libraryName & ", explained.")
 
-nbTitle "", "Every step, explained", """
-narry is built one well defined step at a time, and every step ships with a post that says
+nbTitle "", "Every step, explained", libraryName & """ is built one well defined step at a time, and every step ships with a post that says
 what was found and what was done. Some steps are research, some are plans, some are code. A post
 is dated and not rewritten afterwards (a typo or a link gets fixed); what must stay true lives
 in the [roadmap](../roadmap/) and the [decisions](../decisions/).

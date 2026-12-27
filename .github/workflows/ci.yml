@@ -11,6 +11,7 @@ name: CI
 # - each of the two on more than one machine, because the same tests are compiled again and again:
 #   `library` as it is, `variants` with what a program can add; for nim also `backends`, the CPU
 #   backend as a library and Arraymancer in its place, and `memory`, the tests under AddressSanitizer.
+# - stage: writes a new repository with tools/stage.nim, and checks it as its own first CI run would.
 # - pages: builds and checks the site. Deploy waits for this job only.
 on:
   push:
@@ -269,6 +270,27 @@ jobs:
 
       - name: narry's tests in ${{ matrix.browsers }}
         run: sh tools/browser.sh ${{ matrix.browsers }}
+
+  # A new repository made from this one works: its tests, its pages, its checks. Not on main, where what is merged was already
+  # tried in its pull request.
+  stage:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the stage names the commit of main it was written from
+      - uses: ./.github/actions/nim
+        with:
+          nim-version: ${{ env.NIM_VERSION }}
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/cache@v4
+        with:
+          path: deps
+          key: deps-${{ hashFiles('deps.lock') }}
+      - run: sh tools/setup.sh --no-nimony
+      - name: A new repository
+        run: sh tools/stagetest.sh
 
   pages:
     runs-on: ubuntu-24.04

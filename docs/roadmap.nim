@@ -51,8 +51,8 @@ proc hasPost(slug: string): bool =
 
 nbInit
 nb.doc.filename = docsDir / "roadmap" / "index.html"
-nb.usePage(section = "Roadmap", title = "Roadmap · narry", homeHref = "../",
-           description = "The phases of building narry, their steps, their owners and where each stands.")
+nb.usePage(section = "Roadmap", title = "Roadmap · " & libraryName, homeHref = "../",
+           description = "The phases of building " & libraryName & ", their steps, their owners and where each stands.")
 
 nbTitle "", "The roadmap", """
 The work goes in phases, each a list of steps. A step is a well defined task, small enough to

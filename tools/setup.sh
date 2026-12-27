@@ -81,6 +81,7 @@ grep -v '^#' deps.lock | while read -r name url commit _; do
   fi
   log "  $name $(echo "$commit" | cut -c1-7)"
 done
+# >>> only narry
 # NumPy, for a page that shows Python beside narry (docs/python.nim). DLPack as such a page uses it came with NumPy 2.1
 if command -v python3 >/dev/null 2>&1; then
   if ! python3 -c 'import sys, numpy; sys.exit(tuple(map(int, numpy.__version__.split(".")[:2])) < (2, 1))' >/dev/null 2>&1; then
@@ -91,6 +92,7 @@ if command -v python3 >/dev/null 2>&1; then
 else
   log "WARNING: python3 not found; a page runs some Python"
 fi
+# <<< only narry
 # 4. Nimony at the pin
 nimonyCommit=$(grep '^NIMONY=' reference/PIN | cut -d= -f2)
 if [ "$withNimony" = 1 ]; then

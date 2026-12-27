@@ -1,0 +1,84 @@
+{
+  "about": "The roadmap of @NAME@: phases, their steps, who owns each. Shown by docs/roadmap.nim. A thread claims a step by writing its title in `owner` and `started` in `status`, in a small pull request merged first.",
+  "milestones": [
+    {
+      "id": "M1",
+      "title": "Ready to start",
+      "after": "0",
+      "proof": "A function that compiles and passes its test on Nim, on Nimony and on JavaScript in CI, and a referee that fails when a value differs from the reference's."
+    }
+  ],
+  "phases": [
+    {
+      "id": "0",
+      "title": "Before the first function",
+      "gives": "What the library will be, what it is measured against, and why.",
+      "goal": "Research, the reference and the plan, before anything is built.",
+      "steps": [
+        {
+          "id": "plan-0",
+          "kind": "plan",
+          "title": "The plan for the library",
+          "gives": "What the library is for, and the steps to begin with.",
+          "what": "What the library is for, who does the same elsewhere, what says which answers are right, and the first phases.",
+          "done_when": "The post answers its own questions, and Pietro has read it.",
+          "status": "started",
+          "post": "the-plan-for-the-library"
+        },
+        {
+          "id": "neighbours",
+          "kind": "research",
+          "title": "Who does this elsewhere",
+          "gives": "The libraries of other languages and of Nim, their people, and what they learnt.",
+          "what": "An article in depth, from primary sources: what exists in Nim and in other languages, how users type it, what was tried and left. It ends with what it changes for the library.",
+          "done_when": "Every claim links its source, and the plan is changed by what was found.",
+          "status": "planned"
+        },
+        {
+          "id": "referee",
+          "kind": "build",
+          "title": "The referee",
+          "gives": "The right answers, asked of the reference and kept in the repository.",
+          "what": "The project whose answers are right is pinned in reference/PIN; a script asks it and writes the cases, and a program compares, on every target. It tests itself first: it must fail on a wrong value.",
+          "done_when": "The comparison runs in CI on every target, and fails when a stored value is changed.",
+          "needs": ["neighbours"],
+          "status": "planned"
+        },
+        {
+          "id": "look",
+          "kind": "tooling",
+          "title": "A look of its own",
+          "gives": "The name, the mark, the colours and the icon of the site.",
+          "what": "The site begins in narry's look. This step proposes a few others as data (`nbLookSpecimen`), Pietro chooses, and docs/theme.nim takes it.",
+          "done_when": "Pietro has chosen among looks seen on a phone.",
+          "status": "planned"
+        },
+        {
+          "id": "milestone-1",
+          "kind": "plan",
+          "title": "Milestone M1: ready to start",
+          "gives": "The proof, a look back, and the split into phases.",
+          "what": "The post that ends the phase: the milestone with its proof run on the page, the steps and side quests, what went well and what was messy, the human decisions, and the next phase with its goal, its milestone and its plan step.",
+          "done_when": "The proof runs on the page and the next phase has its plan step.",
+          "needs": ["plan-0", "neighbours", "referee"],
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "title": "The first functions",
+      "gives": "The smallest thing worth using.",
+      "goal": "The functions that one real program needs, chosen by the plan.",
+      "outline": true,
+      "open": ["Which program?"],
+      "steps": []
+    }
+  ],
+  "along": {
+    "id": "A",
+    "title": "Along the way",
+    "goal": "Side quests: steps beside the phases, never in their way.",
+    "steps": []
+  }
+}

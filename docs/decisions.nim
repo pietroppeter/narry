@@ -1,14 +1,10 @@
 ## The decision records, docs/decisions/index.html: every choice a later session could make
 ## another way, one Markdown file each in docs/decisions/ (`NNNN-slug.md`: a front matter with
-## title, domain, status and date, then Context, Decision, Consequences), grouped by domain. The page finds them itself.
+## title, domain (`decisionDomains` in library.nim), status and date, then Context, Decision, Consequences), grouped by domain. The page finds them itself.
 ## Kept up to date: a record is added in the pull request that makes the decision.
 import std/[os, strutils, algorithm]
 import nimib
 import blocks
-
-const domains = ["The design of the library", "The reference", "How we work", "The examples"]
-  ## What a decision is about, in the order the page shows them. A new domain is added here. "The examples" is last: what
-  ## the programs of examples/ do, which changes nothing in the library.
 
 const touched = ["what a user types", "what stays inside", "how we work"]
   ## What a proposed record changes, in the order the page lists them.
@@ -34,7 +30,7 @@ proc readRecord(path: string): Record =
       else: discard
   doAssert result.title.len > 0 and result.status.len > 0 and result.date.len > 0,
     path & ": the front matter needs title, status and date"
-  doAssert result.domain in domains, path & ": domain must be one of " & domains.join(", ")
+  doAssert result.domain in decisionDomains, path & ": domain must be one of " & decisionDomains.join(", ")
   doAssert result.touches.len == 0 or result.touches in touched,
     path & ": touches must be one of " & touched.join(", ")
   # The sections of a record sit one level below its title on the page.
@@ -50,17 +46,15 @@ func heading*(r: Record): string = r.number & " " & r.title
 
 nbInit
 nb.doc.filename = docsDir / "decisions" / "index.html"
-nb.usePage(section = "Decisions", title = "Decisions · narry",
-           homeHref = "../", description = "The decision records of narry.")
+nb.usePage(section = "Decisions", title = "Decisions · " & libraryName,
+           homeHref = "../", description = "The decision records of " & libraryName & ".")
 
 nbTitle "", "The decisions", """
 Every choice that a later session could reasonably make another way is written down once, short
 and dated: the context, the decision, what follows from it. They are grouped by what they are
 about. A record is *accepted* when Pietro decided it in his own words, and *proposed* until
 then; a record on `main` is not rewritten: a new one replaces it. The reasoning at length is in
-the [devlog](../devlog/). Records up to 0112 were written when the library was called nimarray: the name
-changed in them too, and nothing else ([0113](#0113-nimarray-is-renamed-narry)).
-"""
+the [devlog](../devlog/). """ & decisionsNote
 
 let all = records()
 
@@ -69,9 +63,9 @@ block:
   for r in all:
     if r.status == "accepted": inc accepted
   if accepted == all.len:
-    nbText: $all.len & " decisions, all accepted.\n"
+    nbText: $all.len & (if all.len == 1: " decision, " else: " decisions, all ") & "accepted.\n"
   else:
-    nbText: $all.len & " decisions: " & $accepted & " accepted, " & $(all.len - accepted) & " proposed and waiting for Pietro.\n"
+    nbText: $all.len & (if all.len == 1: " decision: " else: " decisions: ") & $accepted & " accepted, " & $(all.len - accepted) & " proposed and waiting for Pietro.\n"
 
 nbToc
 
@@ -100,7 +94,7 @@ could have gone. The library already works as each record says, and every one ca
       if r.touches.len == 0: rest.add entry(r)
     if rest.len > 0: nbText: "### Not sorted yet\n\n" & rest
 
-for domain in domains:
+for n, domain in decisionDomains:
   var list = "## " & domain & "\n\n| | Decision | Status |\n| --- | --- | --- |\n"
   var some = false
   for r in all:
@@ -109,8 +103,7 @@ for domain in domains:
       list.add "| " & r.number & " | [" & r.title & "](#" & slugify(r.heading) & ") | " &
         status(if r.status == "accepted": stDone else: stStarted).replace(">done<", ">accepted<").replace(">started<", ">proposed<") & " |\n"
   if not some: continue
-  if domain == "The examples":
-    list = list.replace("## The examples\n", "## The examples\n\nHow the programs written with narry are made. Nothing here changes the library. Only what the next example has to follow is written down.\n")
+  if decisionDomainNotes[n].len > 0: list = list.replace("## " & domain & "\n", "## " & domain & "\n\n" & decisionDomainNotes[n] & "\n")
   nbText: list
   for r in all:
     if r.domain == domain:

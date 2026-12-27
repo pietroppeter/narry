@@ -1,0 +1,349 @@
+{
+ "about": "Written by count.py: lines that are not empty, in the files of a repository written by tools/stage.nim and in the files three projects copied from each other.",
+ "on": "2026-12-27",
+ "assets": 59,
+ "framework": [
+  {
+   "file": ".claude/skills/nimib-review/SKILL.md",
+   "lines": 85,
+   "narry": 85
+  },
+  {
+   "file": ".github/actions/nim/action.yml",
+   "lines": 39,
+   "narry": 39
+  },
+  {
+   "file": "LICENSE",
+   "lines": 17,
+   "narry": 17
+  },
+  {
+   "file": "config.nims",
+   "lines": 4,
+   "narry": 4
+  },
+  {
+   "file": "deps.lock",
+   "lines": 17,
+   "narry": 19
+  },
+  {
+   "file": "docs/agents.nim",
+   "lines": 19,
+   "narry": 19
+  },
+  {
+   "file": "docs/assets/REVIEW_VERSION",
+   "lines": 1,
+   "narry": 1
+  },
+  {
+   "file": "docs/assets/review.js",
+   "lines": 677,
+   "narry": 677
+  },
+  {
+   "file": "docs/blocks.nim",
+   "lines": 1157,
+   "narry": 1157
+  },
+  {
+   "file": "docs/data/human_decisions/classes.yaml",
+   "lines": 101,
+   "narry": 101
+  },
+  {
+   "file": "docs/decisions.nim",
+   "lines": 98,
+   "narry": 98
+  },
+  {
+   "file": "docs/devlog/index.nim",
+   "lines": 78,
+   "narry": 78
+  },
+  {
+   "file": "docs/highlighter.nim",
+   "lines": 124,
+   "narry": 124
+  },
+  {
+   "file": "docs/human_decisions.nim",
+   "lines": 88,
+   "narry": 88
+  },
+  {
+   "file": "docs/phases_app.nim",
+   "lines": 82,
+   "narry": 82
+  },
+  {
+   "file": "docs/review.nim",
+   "lines": 203,
+   "narry": 203
+  },
+  {
+   "file": "docs/roadmap.nim",
+   "lines": 182,
+   "narry": 182
+  },
+  {
+   "file": "docs/site.nim",
+   "lines": 134,
+   "narry": 143
+  },
+  {
+   "file": "docs/theme.nim",
+   "lines": 652,
+   "narry": 935
+  },
+  {
+   "file": "nim.cfg",
+   "lines": 17,
+   "narry": 19
+  },
+  {
+   "file": "tools/agentfiles.nim",
+   "lines": 112,
+   "narry": 112
+  },
+  {
+   "file": "tools/drift.nim",
+   "lines": 99,
+   "narry": 99
+  },
+  {
+   "file": "tools/humandecisions.nim",
+   "lines": 176,
+   "narry": 176
+  },
+  {
+   "file": "tools/links.nim",
+   "lines": 156,
+   "narry": 156
+  },
+  {
+   "file": "tools/nimonytest.sh",
+   "lines": 16,
+   "narry": 16
+  },
+  {
+   "file": "tools/setup.sh",
+   "lines": 97,
+   "narry": 109
+  }
+ ],
+ "start": [
+  {
+   "file": ".github/workflows/ci.yml",
+   "lines": 113
+  },
+  {
+   "file": ".gitignore",
+   "lines": 19
+  },
+  {
+   "file": "AGENTS.md",
+   "lines": 109
+  },
+  {
+   "file": "CHANGELOG.md",
+   "lines": 3
+  },
+  {
+   "file": "CLAUDE.md",
+   "lines": 1
+  },
+  {
+   "file": "README.md",
+   "lines": 16
+  },
+  {
+   "file": "docs/all.nim",
+   "lines": 22
+  },
+  {
+   "file": "docs/data/roadmap.json",
+   "lines": 84
+  },
+  {
+   "file": "docs/data/side_quests_gone.json",
+   "lines": 4
+  },
+  {
+   "file": "docs/decisions/0001-record-decisions.md",
+   "lines": 18
+  },
+  {
+   "file": "docs/devlog/the_plan_for_the_library.nim",
+   "lines": 25
+  },
+  {
+   "file": "docs/index.nim",
+   "lines": 37
+  },
+  {
+   "file": "docs/library.nim",
+   "lines": 45
+  },
+  {
+   "file": "docs/llms.nim",
+   "lines": 26
+  },
+  {
+   "file": "docs/pages.nim",
+   "lines": 23
+  },
+  {
+   "file": "docs/side_quests.nim",
+   "lines": 38
+  },
+  {
+   "file": "reference/PIN",
+   "lines": 5
+  },
+  {
+   "file": "src/twig.nim",
+   "lines": 3
+  },
+  {
+   "file": "src/twig/version.nim",
+   "lines": 3
+  },
+  {
+   "file": "tests/all.nim",
+   "lines": 7
+  },
+  {
+   "file": "tests/test_version.nim",
+   "lines": 8
+  },
+  {
+   "file": "twig.nimble",
+   "lines": 8
+  }
+ ],
+ "chain": [
+  {
+   "file": "AGENTS.md",
+   "lines": [
+    254,
+    226,
+    1119
+   ],
+   "kept": [
+    78,
+    63
+   ]
+  },
+  {
+   "file": "docs/blocks.nim",
+   "lines": [
+    531,
+    690,
+    1157
+   ],
+   "kept": [
+    468,
+    397
+   ]
+  },
+  {
+   "file": "docs/theme.nim",
+   "lines": [
+    268,
+    386,
+    935
+   ],
+   "kept": [
+    145,
+    241
+   ]
+  },
+  {
+   "file": "docs/roadmap.nim",
+   "lines": [
+    90,
+    75,
+    182
+   ],
+   "kept": [
+    65,
+    62
+   ]
+  },
+  {
+   "file": "docs/devlog/index.nim",
+   "lines": [
+    22,
+    22,
+    78
+   ],
+   "kept": [
+    18,
+    12
+   ]
+  },
+  {
+   "file": "docs/decisions.nim",
+   "lines": [
+    50,
+    50,
+    98
+   ],
+   "kept": [
+    48,
+    36
+   ]
+  },
+  {
+   "file": "tools/setup.sh",
+   "lines": [
+    67,
+    80,
+    109
+   ],
+   "kept": [
+    63,
+    61
+   ]
+  },
+  {
+   "file": "docs/assets/review.js",
+   "lines": [
+    645,
+    645,
+    677
+   ],
+   "kept": [
+    645,
+    632
+   ]
+  },
+  {
+   "file": "tools/links.nim",
+   "lines": [
+    154,
+    154,
+    156
+   ],
+   "kept": [
+    150,
+    150
+   ]
+  },
+  {
+   "file": "tools/drift.nim",
+   "lines": [
+    99,
+    99,
+    99
+   ],
+   "kept": [
+    99,
+    99
+   ]
+  }
+ ]
+}

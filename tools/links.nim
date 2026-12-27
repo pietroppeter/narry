@@ -11,20 +11,21 @@
 ## link. CI runs the first on every pull request and the second once a week.
 ## After tabelline's tools/links.nim.
 import std/[os, osproc, strutils, sets, tables, uri, httpclient, asyncdispatch, algorithm, sequtils]
+import ../docs/library
 
 const
   root = currentSourcePath().parentDir.parentDir
   site = root / "docs"
   # the site's own address: a link to it is checked as a link inside the site
-  ownBase = "https://pietroppeter.github.io/narry/"
-  agent = "narry-links (+https://github.com/pietroppeter/narry)"
+  ownBase = siteUrl
+  agent = libraryName & "-links (+" & repoUrl & ")"
   parallel = 16
-  skipped = ["github.com/pietroppeter/narry/edit/", "github.com/pietroppeter/narry/new/",
+  skipped = [repoUrl[8 .. ^1] & "/edit/", repoUrl[8 .. ^1] & "/new/",
              "iquilezles.org/"]   # answers 404 to programs, also for pages that are there
   # a link to a file of this repository, on main or on the branch being built, is checked in the
   # checkout, without the network: a pull request that adds the file links it before
   # it is on main, and a link with no branch (blob//) or another branch is broken
-  ownBlob = "https://github.com/pietroppeter/narry/blob/"
+  ownBlob = repoUrl & "/blob/"
 
 type Link = object
   page, href: string

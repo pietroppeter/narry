@@ -1698,12 +1698,12 @@
           "kind": "tooling",
           "title": "A stage for the next library",
           "gives": "The rules, the tools and the site of this project, ready for another library to start from.",
-          "what": "The rules, the tools and the site of this repository, cleaned of what is narry's own, so that algy, learny or another library can start from them. Both parts of a project: the build-up that people follow, and the upkeep with users. To settle: a template to copy, or a post that says what to copy.",
+          "what": "The rules, the tools and the site of this repository, cleaned of what is narry's own, so that algy, learny or another library can start from them. Both parts of a project: the build-up that people follow, and the upkeep with users. It is a command that writes a new repository from this one, not a template to copy, so it is never older than narry. What the article on the whole experiment finds goes into its rules.",
           "done_when": "A new repository made from it builds its site and passes its checks on the first push, and a page says which parts are the framework and which are narry's.",
-          "needs": [
-            "effort-article"
-          ],
-          "status": "planned"
+          "owner": "Set up the narry stage",
+          "status": "done",
+          "post": "a-stage-for-the-next-library",
+          "pr": 387
         },
         {
           "id": "page-words",

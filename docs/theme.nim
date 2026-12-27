@@ -14,7 +14,7 @@
 ## - paper is marble, ink is basalt;
 ## - primary is porphyry purple, the colour of the reference: what is about the Array API
 ##   standard and NumPy, and what is being built now (it glows);
-## - secondary is blue glass, narry's colour: what is about Nim and Nimony, links and places;
+## - secondary is blue glass, the library's colour: what is about Nim and Nimony, links and places;
 ## - warning is gold leaf (never text), success is malachite: how a step went.
 ##
 ## Shape says the kind of thing: three tiles in a row are a place (a section heading); a row of
@@ -136,6 +136,7 @@ func tokensCss(): string =
   result.add "--dot: 18%;\n"     # the radius of a dot (a step, the kind of a note): a small tile
   result.add "--paper-image: none;\n"   # what is drawn on the paper, under everything: nothing
 
+# >>> only narry
 const townColours*: array[7, (string, string)] = [
   ## The colours of the post *A town of arrays*, the same in both modes, as a photograph: lists, that its program reads from the page.
   # snow, ice, path, rock, grass, water, earth, plaster, ochre, brick, timber, stone, slate, tiles, door, window, needles, trunk, metal, lamp
@@ -148,6 +149,8 @@ const townColours*: array[7, (string, string)] = [
   ("low", "#D9ECF6 #E6EDF0 #F7C59F #B27C91 #3C4C78 #24305A"),
   ("dim", "#8FA6BC #8CA0B8 #7F88AE #5F6B9C #46558A #38467A"),
   ("bright", "#7F7764 #968466 #A8683C #3A3040 #2A3558 #2E3C66")]
+
+# <<< only narry
 
 func lookCss*(l: Look): string =
   &"--paper: {l.paper}; --ink: {l.ink}; --primary: {l.primary}; --secondary: {l.secondary}; " &
@@ -408,7 +411,7 @@ details.fold[open] > summary { border-bottom: 1px dashed var(--line); margin-bot
 .mosaic i.done, .phase-kinds i.done, .posts i.done { background: var(--kind); }
 .mosaic i.started, .posts i.started { background: linear-gradient(to top, var(--kind) 50%, transparent 50%); }
 .mosaic i.blocked, .posts i.blocked { border-style: dashed; }
-/* a release is not a tile but a snowflake, narry's emoji: full once it is out, pale before */
+/* a release is not a tile but a snowflake: full once it is out, pale before */
 .mosaic i.release, .phase-kinds i.release, .posts i.release { display: flex; align-items: center; justify-content: center; overflow: visible; border: 0; background: none; color: color-mix(in oklab, var(--kind) 38%, var(--paper)); font: 700 .98rem/.82rem var(--display); font-style: normal; }
 .mosaic i.release::before, .phase-kinds i.release::before, .posts i.release::before { content: "\2744\FE0E"; }
 .mosaic i.release.done, .phase-kinds i.release.done, .posts i.release.done { color: var(--secondary); }
@@ -601,7 +604,7 @@ figure.interactive { padding: 1rem; background: var(--surface); border: 1px soli
 .app-drawing { overflow-x: auto; margin: .7rem 0; }
 .app-drawing svg { display: block; margin: 0 auto; }
 .app-drawing [data-i] { cursor: pointer; }
-/* a board to draw on with a finger, the pieces of the drawing in the colour of what they said, and ten chances side by side */
+/* a board to draw on with a finger, the pieces of the drawing in the colour of what they said, and ten chances side by side (the post Guess the digit you draw) */
 .app-board { display: block; width: 100%; max-width: 400px; aspect-ratio: 1; margin: 0 auto; background: var(--paper); border: 2px solid var(--neutral-8); border-radius: var(--sheet); box-sizing: border-box; }
 .app-touch .app-board { touch-action: none; cursor: crosshair; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .app-board > * { pointer-events: none; }
@@ -629,6 +632,7 @@ figure.interactive { padding: 1rem; background: var(--surface); border: 1px soli
 .app-sees > div { flex: 0 0 128px; }
 .app-sees > p { margin: 0; font-size: .92rem; line-height: 1.45; }
 .app-sees svg { display: block; width: 128px; height: auto; }
+/* what an interactive figure says, and its buttons */
 .app-note, .app-where { margin: .45rem 0; font-size: .92rem; line-height: 1.45; }
 .app-where { color: var(--neutral-8); }
 .app-buttons { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
@@ -734,7 +738,7 @@ TOWN
 .app-heights p { position: relative; display: flex; justify-content: space-between; margin: .15rem 0 0; font: 500 .8rem/1.4 var(--mono); color: var(--neutral-8); }
 /* a program typed in the page (the post narry in PyScript): its lines scroll sideways rather than fold */
 .app-program { white-space: pre; overflow-x: auto; resize: vertical; margin: .6rem 0 0; }
-/* the same with its Python in colour (docs/playground/pyeditor.nim): the coloured letters lie under a textarea whose own cannot be seen */
+/* the same with its Python in colour (docs/playground/pyeditor.nim, and the post narry in PyScript): the coloured letters lie under a textarea whose own cannot be seen */
 .app div.app-code { position: relative; margin: .6rem 0 0; }
 .app-code textarea { display: block; margin: 0; resize: none; }
 .app-code textarea { position: relative; background: transparent; color: transparent; -webkit-text-fill-color: transparent; caret-color: var(--ink); }
@@ -929,9 +933,11 @@ svg.orbit { display: block; width: 100%; max-width: 480px; height: auto; margin:
 .app-slide button { flex: 0 0 44px; padding: 0; font-size: 1.05rem; }
 .app-slide input { flex: 1 1 auto; min-width: 0; height: 44px; margin: 0; accent-color: var(--secondary); cursor: pointer; }
 """
+  # >>> only narry
   var town = ":root {"
   for (name, colours) in townColours: town.add " --town-" & name & ": " & colours & ";"
   result = result.replace("TOWN\n", town & " }\n")
+  # <<< only narry
   result = drawCss() & result   # the library's rules first: the page's own may add to them
 
 func filterRules(): string =
