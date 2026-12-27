@@ -1,0 +1,233 @@
+## devlog: 27 Dec 2026 09:30 build.35 | narry in Python | The library is now a Python package too: one file for each system, checked on each, and waiting to be published. What it took to let several threads in, and what asking 18,700 questions from Python found.
+## kind: build
+import std/[json, os, strformat, strutils, sequtils]
+import nimib
+import ../blocks
+
+nbInit
+nb.usePost()
+nb.builtWith("python/library/capi.nim", "The C interface: the lock, the parcels, the errors.")
+nb.builtWith("python/suites/run.sh", "Runs scikit-learn's tests and the standard's on a wheel.")
+nb.builtWith(".github/workflows/wheels.yml", "Builds and checks the wheels on GitHub's machines.")
+
+let here = docsDir / "devlog" / "data" / "narry_in_python"
+let speed = parseFile(here / "speed.json")
+let wheels = parseFile(here / "wheels.json")
+
+proc us(items: int; call, whose: string): float =
+  for c in speed["calls"]:
+    if c["items"].getInt == items and c["call"].getStr == call: return c[whose].getFloat
+  doAssert false, call
+proc short(x: float): string = (if x < 10: formatFloat(x, ffDecimal, 1) else: wholeNumber(x))
+let questions = wheels["questions"].getInt
+
+nbText: &"""
+Pietro asked for narry in Python on the second day of the project. [A try-out](../narry-for-python/) showed that it could be done, and scikit-learn learned from a Nim array. This step makes the package that people can install: the one that has to be right on a computer we have never seen.
+
+## In short
+
+- **`import narry as xp` works on five systems**: Linux on two kinds of processor, Macs with Apple's chips and with Intel's, and Windows. One file serves every version of Python from 3.10 on its system.
+- **Each file is checked on the system it is for**, with {insertSep($questions, ',')} questions to which we have NumPy's answers, and with two suites of tests that are not ours: scikit-learn's and the standard's.
+- **Several threads can use the same arrays.** The try-out crashed when four of them did on the new Python that runs threads side by side.
+- **Asking from Python found mistakes that no test in Nim could see**, all in the thin layer between the two languages.
+- **It is not published.** That is Pietro's to do, and it takes a few minutes: [the steps are below](#to-publish-it).
+
+## What it looks like
+
+```python
+import narry as xp
+import numpy as np
+
+x = xp.asarray([[2.0, 1.0], [1.0, 3.0]])
+xp.linalg.solve(x, xp.asarray([4.0, 7.0]))     # [1.0, 2.0]
+
+a = np.arange(4.0)
+y = xp.asarray(a, copy=False)                  # NumPy's own numbers, not a copy
+y[0] = 10                                      # so a[0] is 10 too
+```
+
+`xp` is the short name that programs written for the [Array API standard](https://data-apis.org/array-api/latest/) give to whichever array library they are handed. The package has the standard's names and no others. So it has `permute_dims`, and it does not have `transpose`, which is NumPy's. The page [narry in Python](../../in-python/) is where a user starts.
+
+## From one language to the other
+
+Python cannot call a Nim function directly. It can call one of C's, through `ctypes`, a module that comes with it. Nim compiles to C, so a Nim library can offer functions that look like C's, and that is [the door we chose](../../decisions/#0073-the-python-package-is-a-c-library-called-with-ctypes-and-one-package).
+"""
+
+nbMermaid("""flowchart TD
+  P["your program: x + y"] --> A["Python: narry.Array, brackets, dtypes"]
+  A -->|ctypes| C["C: na_call, by name"]
+  C --> D["Nim: the door finds the function"]
+  D --> L["narry"]""", "What a sum goes through. All the arithmetic is in the last box.")
+
+nbText: """
+The C part has twelve functions, and one does nearly everything. It takes the *name* of a function and the arrays:
+
+```nim
+proc na_call(name: cstring; xs: ptr UncheckedArray[int]; n: cint; params: cstring;
+             answers: ptr UncheckedArray[int]; room: cint): cint
+```
+
+An array travels as a number, its *handle*: like the ticket of a cloakroom, it says which array you mean, and the array stays in Nim. The other arguments, such as `axis=0`, are written as text in JSON. On the other side a long `case` finds the function:
+
+```nim
+  of "solve": @[solve(x, xs[1])]
+  of "trace": @[trace(x, p["offset"].getInt)]
+```
+
+This makes a new function one line in Nim and one in Python. It is also why a call costs a few microseconds, as we will see.
+
+## One at a time
+
+A *thread* is a part of a program that runs beside the others. narry was written for one. Every array remembers how many places in the program hold it, so that its memory can be given back when the count reaches zero. If two threads change that count at the same moment, one of the two changes is lost, and then either memory is never given back or it is given back while somebody still reads it.
+
+For most of its life Python hid this problem, because it has a lock of its own that lets one thread run at a time. But `ctypes` lets go of that lock during a call, on purpose, so that a long calculation does not stop the others. And since version 3.13 there is a Python with no such lock at all, called *free-threaded*.
+
+So the library has a lock too. A thread takes it on the way in and gives it back on the way out:
+
+```nim
+template turn(body: untyped): cint =
+  ## `body`, when no other thread is inside.
+  acquire turnLock
+  var code: cint
+  try: code = body
+  except NoAnswerError as e: ...    # remember the message, -2
+  except Exception as e: ...        # remember the message, -1
+  endTurn()
+  code
+```
+
+Counting with *atomic* numbers, which the processor changes in one step, would let several threads compute at once. It would also make every array slower for the programs in Nim that have one thread. We chose the lock.
+
+### Two locks can wait for each other
+
+One case needs more care. When narry [lends an array](../the-last-names/) to NumPy with no copy, NumPy tells narry when it has finished. It does so whenever Python throws NumPy's array away, and at that moment it holds *Python's* lock. If it then waited for ours, this could happen:
+"""
+
+nbMermaid("""sequenceDiagram
+  participant A as Thread A
+  participant B as Thread B
+  Note over A: holds narry's lock
+  Note over B: holds Python's lock
+  A->>A: needs Python's lock, waits for B
+  B->>B: brings an array back, waits for A
+  Note over A,B: both wait for ever""", "What must not happen. It has a name: a deadlock.")
+
+nbText: """
+The way out is that whoever brings an array back never waits. It leaves the array on a list, as one drops a key in the box of a hotel, and goes on. Whoever is inside empties the box before leaving:
+
+```nim
+proc comesBack(lent: ptr Lent) =
+  lent.next = returned.load
+  while not returned.compareExchange(lent.next, lent): discard   # put it on the list
+  if tryAcquire(turnLock): endTurn()                             # nobody inside? empty it now
+```
+
+`tryAcquire` takes the lock only if it is free, and says whether it did. The leaving thread looks at the list once more *after* it has given the lock back, because something may have been dropped between its last look and that moment.
+
+The test for this has eight threads that share one table. They read parts of it, lend parts to NumPy, throw away what other threads were lent, and make mistakes on purpose, to see that each gets its own error message. It runs on the free-threaded Python, too.
+
+## The same questions, asked from Python
+"""
+
+nbText: &"""
+narry is compared with NumPy by a *referee*: files of calls with the answers NumPy gave. Until now only Nim read them. A small reader in Python now asks the same questions through the package, {insertSep($questions, ',')} of them in {wheels["files"].getInt} files.
+
+We expected them to pass, because the arithmetic is the same. They did not, and every mistake was in the thin layer, where the try-out had been written quickly:
+
+| The call | What it did | What is right |
+| --- | --- | --- |
+| `x + 300`, with `x` of bytes (`uint8`) | added 44, without a word: 300 does not fit in a byte, and what was left was 44 | an error, `OverflowError`, as in NumPy |
+| `x < 300`, with the same `x` | compared with 44 | true for every item |
+| `x[[0, 1], :, [0, 1]]` | picked along the wrong axes | the picked axis comes first |
+| `x ** 2`, `x ** -1` | took the long way, and the last digit was another | a product, a division: exact |
+| `clip(x, 0, nan)` | gave the wrong dtype or number | NaN, in the dtype of the array |
+| `x[True] = 1`, a mask with no axis | failed | writes to the whole array |
+
+The first is the kind of mistake that worries us most, because nothing tells you. The whole suite now runs on each system before a wheel is accepted. **The rule that follows: no value is made in Python.** Where a number has to be made, Nim makes it.
+
+## One file for each system
+
+A Python package that holds compiled code is called a *wheel*, a file for one kind of computer. Ours are made on GitHub's machines, one for each system, and tested there: on the oldest Python we support, on the newest, and on the free-threaded one. Then come the two suites of others:
+"""
+
+block:
+  var t = "| System | Size of the wheel | scikit-learn's tests | The standard's tests | Fail with NumPy too | Only with narry |\n| --- | ---: | ---: | ---: | ---: | ---: |\n"
+  for w in wheels["systems"]:
+    doAssert w["ours"].getInt == 0
+    t.add &"| {w[\"name\"].getStr} | {w[\"kilobytes\"].getInt} kB | all {w[\"sklearn\"].getInt} | {insertSep($w[\"standard\"].getInt, ',')} pass | {w[\"numpy_too\"].getInt} | **0** |\n"
+  nbText t
+
+nbText: """
+The tests that fail with NumPy too are about corners where the standard and NumPy disagree, and there narry [follows NumPy](../the-last-names/). The standard's tests draw their numbers by chance, so on the Mac with Intel's processor narry met one more of these corners than elsewhere. Before a test counts as ours alone, NumPy now gets up to forty other draws of it.
+
+The files for Linux are really two for each processor. Most Linux systems use one C library (glibc) and Alpine, a small one that is common on servers, uses another (musl). The *C library* is the collection of basic functions that a system gives to every program, `exp` and `log` among them.
+
+**It also decides the last digit of an answer.** The first time the questions ran on a Mac and on Alpine, a few failed. `logaddexp(x, y)` is the logarithm of a sum, and its two parts can nearly cancel. Take 0.999 from 1.000 and one digit is left, the one that was in doubt. We had [met this on GPUs](../../decisions/#0117-what-a-right-float32-is) and in browsers, and the same rule holds here: the distance is measured beside the numbers that went in, not beside the little that is left.
+
+## What a call costs
+"""
+
+block:
+  var t = "| The call | narry, 10 numbers | NumPy | narry, a million numbers | NumPy |\n| --- | ---: | ---: | ---: | ---: |\n"
+  for call in ["x + x", "x + 1", "sum(x)", "exp(x)", "x[1:5]", "asarray(x)", "asarray(x, copy=False)"]:
+    t.add &"| `{call}` | {us(10, call, \"narry\").short} µs | {us(10, call, \"numpy\").short} µs | {us(1_000_000, call, \"narry\").short} µs | {us(1_000_000, call, \"numpy\").short} µs |\n"
+  nbText t
+  let small = speed["fits"][0]
+  let large = speed["fits"][2]
+  proc ms(x: JsonNode; whose: string): string = short(x[whose].getFloat / 1000)
+  nbText: &"""
+A µs is a millionth of a second. Both ran on one thread of the machine in the cloud where we work.
+
+A call of narry's takes from {us(10, "exp(x)", "narry").short} to about {us(10, "x + 1", "narry").short} µs before it computes anything. It goes through Python, JSON and C, where NumPy's goes through C alone. With ten numbers that is all the time there is, and NumPy is about ten times faster. With a million it no longer shows: a sum takes the same time in both. `exp` is slower there for another reason, which is that NumPy computes several at a time.
+
+In a whole program this is somewhere in between. scikit-learn fits a logistic regression on a table of 100 rows in {ms(small, "narry")} ms with narry's arrays and in {ms(small, "numpy")} ms with NumPy's. With 100,000 rows it is {ms(large, "narry")} and {ms(large, "numpy")}.
+
+The price of a call can come down. A number beside an array, as in `x + 1`, becomes an array of its own first, and that is a second call. We left it for when somebody needs it.
+
+## To publish it
+
+[PyPI](https://pypi.org) is where `pip` and `uv` find packages. The name `narry` was free there on 27 December 2026. The workflow that builds the wheels also uploads them when a release is published, with what PyPI calls a *trusted publisher*: PyPI trusts that workflow of this repository, and no password is kept anywhere. nimaki is published the same way.
+
+Pietro does this once, on [PyPI's page for publishers](https://pypi.org/manage/account/publishing/), under *Add a new pending publisher*:
+
+| Field | What to write |
+| --- | --- |
+| PyPI Project Name | `narry` |
+| Owner | `pietroppeter` |
+| Repository name | `narry` |
+| Workflow name | `wheels.yml` |
+| Environment name | `pypi` |
+
+After that, every release of narry on GitHub is a release for Python too, with the same version. The plan is to begin with 0.3.0, [the complete release](../../roadmap/#phase-6-the-complete-library-for-nim-and-for-python).
+"""
+
+nbNote(&"""
+- {insertSep($questions, ',')} calls with NumPy's answers, brackets of one to three parts read and written beside NumPy's, sharing both ways, errors, pickling, and eight threads: on five systems, on Python 3.10, 3.14 and the free-threaded 3.14.
+- scikit-learn 1.10.0's array API tests and the standard's own, on the wheel, on each system, on Python 3.13.
+- The upload to PyPI has not been tried: it cannot be, before the publisher is set up.
+- Not checked: Windows on ARM, for which we make no wheel, and Pythons that are not CPython.
+- Not in the package: random numbers, the drawings of arrays, arrays on a GPU.
+""", nkDone, "What was checked, and what was not")
+
+nbNote("""
+[Decision 0128](../../decisions/#0128-the-python-package-has-the-standard-s-names-one-lock-and-one-wheel-for-each-system) is proposed: the package has the names of the standard and no others. So there is no `xp.random`, although narry has random numbers in Nim. Should the first release have only the standard's names?
+""", nkQuestion, "For Pietro")
+
+nbText: """
+## What this changes for narry
+
+- **The package is in [`python/`](https://github.com/pietroppeter/narry/tree/main/python)**, with its tests, and a change to narry that breaks it is seen in the pull request that makes it.
+- narry itself is now tested on Macs, on Windows and on Alpine with every change, through Python. Until today most of its tests ran on one kind of Linux.
+- The page [narry in Python](../../in-python/) is for its users. PyPI will show the same text.
+- Next are the ready-made libraries for programs in Nim, which these machines can build in the same way.
+
+## Sources
+
+- [ctypes](https://docs.python.org/3/library/ctypes.html), and Python's page on [free threading](https://docs.python.org/3/howto/free-threading-python.html).
+- [cibuildwheel](https://cibuildwheel.pypa.io/), which builds and tests wheels for each system, and [auditwheel](https://github.com/pypa/auditwheel), which checks that a Linux one runs on older systems.
+- PyPI on [trusted publishers](https://docs.pypi.org/trusted-publishers/), and on [creating a project with one](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/).
+- [array-api-tests](https://github.com/data-apis/array-api-tests), the standard's tests, and scikit-learn's page on [array API support](https://scikit-learn.org/stable/modules/array_api.html).
+- [nimaki's Python package](https://github.com/pietroppeter/nimaki/tree/main/python), whose workflow this one follows.
+"""
+
+nbSave

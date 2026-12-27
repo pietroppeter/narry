@@ -1,0 +1,47 @@
+{
+ "about": "What the workflow Python wheels said on GitHub's machines on 27 December 2026 (its logs), and how many calls python/tests/test_values.py makes. The wheels of Linux are those for glibc.",
+ "questions": 18700,
+ "files": 160,
+ "systems": [
+  {
+   "name": "Linux, Intel and AMD",
+   "kilobytes": 957,
+   "standard": 1468,
+   "numpy_too": 24,
+   "ours": 0,
+   "sklearn": 770
+  },
+  {
+   "name": "Linux, ARM",
+   "kilobytes": 917,
+   "standard": 1468,
+   "numpy_too": 24,
+   "ours": 0,
+   "sklearn": 770
+  },
+  {
+   "name": "Mac, Apple's chips",
+   "kilobytes": 567,
+   "standard": 1468,
+   "numpy_too": 24,
+   "ours": 0,
+   "sklearn": 770
+  },
+  {
+   "name": "Mac, Intel",
+   "kilobytes": 656,
+   "standard": 1467,
+   "numpy_too": 25,
+   "ours": 0,
+   "sklearn": 770
+  },
+  {
+   "name": "Windows, Intel and AMD",
+   "kilobytes": 971,
+   "standard": 1468,
+   "numpy_too": 24,
+   "ours": 0,
+   "sklearn": 770
+  }
+ ]
+}
