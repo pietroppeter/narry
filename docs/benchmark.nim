@@ -13,6 +13,8 @@ let others = block:   # the last run of every other machine, by its label
     if path.extractFilename != "cloud.json": found.add readBench(path)
   found
 let about = run.data
+let whole = readBench(docsDir / "data" / "whole" / "cloud.json")   # whole programs, by tools/bench/whole.py
+let wholeMac = readBench(docsDir / "data" / "whole" / "mac.json")
 const million = 1_000_000
 
 # every function of the standard that computes is timed: a new one without a case stops the build
@@ -109,6 +111,20 @@ The machine: {about["cpu"].getStr}, a virtual machine with {about["cores"].getIn
 `{about["nimony"].getStr}`, Node {about["node"].getStr}; NumPy {about["numpy"].getStr} from pip on Python {about["python"].getStr}, one thread. narry at commit
 `{about["commit"].getStr}`.
 """
+
+nbText: """
+## Whole programs
+
+One operation at a time is not what a program does. These fourteen are what people do with an array, from a k-means step to a model that learns, on every way to run narry.
+**↑3** is three times faster than NumPy on the same machine, **↓3** three times slower, **=** within a quarter of it. The post
+[How fast is narry?](../devlog/how-fast-is-narry/) says what they are, which way to choose, and how they became fast.
+"""
+nbSvg(board(whole, [("nim", "float64", "numpy", "Nim", "float64"), ("nimony", "float64", "numpy", "Nimony", "float64"), ("js", "float64", "numpy", "Browser", "float64"),
+  ("python", "float64", "numpy", "Python", "float64"), ("arraymancer", "float64", "numpy", "Tensors", "1 core"), ("arraymancer threads", "float64", "numpy", "Tensors", "4 cores")]),
+  &"""In the cloud, at commit `{whole.data["commit"].getStr}`. *Tensors* is the Arraymancer backend.""")
+nbSvg(board(wholeMac, [("nim", "float64", "numpy", "Nim", "float64"), ("nimony", "float64", "numpy", "Nimony", "float64"), ("js", "float64", "numpy", "Browser", "float64"),
+  ("python", "float64", "numpy", "Python", "float64"), ("nim", "float32", "numpy", "Nim", "float32"), ("gpu", "float32", "numpy", "GPU", "float32")]),
+  &"""On a Mac, at commit `{wholeMac.data["commit"].getStr}`. The last two columns are in `float32`, beside NumPy in `float32`.""")
 
 if run.ran("arraymancer"):
   nbText: &"""

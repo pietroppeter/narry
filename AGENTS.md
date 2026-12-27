@@ -625,6 +625,9 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   ratios with NumPy, which ran in the same half hour, and not the nanoseconds of two machines.
 - **A machine is a label** (Pietro, 25 December 2026, after cicak's benchmark): `--label mac` writes a file of its own, and the page puts the machines side by side by their time beside NumPy's.
   The cloud's run is the one the page tells in detail. On a new machine run `--check` first (a minute). `--with arraymancer` times that backend too, with its threads only where the C compiler has OpenMP. A machine's name says what it is, never whose: the file has no host name.
+- **Whole programs** (the post *How fast is narry?*): `tools/bench/whole.py` runs the fourteen programs of `programs.nim` and `programs.py` on every way to run narry (Nim 2, Nimony, JavaScript, Arraymancer, Python,
+  and with `--gpu` a GPU), and writes `docs/data/whole/<label>.json`, which the page shows too. Run it with `run.py`, on the same commit. For a change to a loop, `whole.py --ways nim,js,numpy --out FILE`
+  takes a few minutes and says whether a program feels it. `docs/devlog/data/how_fast_is_narry/history.py` runs them on older versions of the library.
 - A new function of the standard that computes gets a case in both files; `docs/benchmark.nim` fails to build when a function
   of the coverage map is neither timed nor in its list of what is not.
 
@@ -891,7 +894,7 @@ tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drif
   conformance.nim       the referee's cases on every backend, and the promotion table
   coverage.py           writes docs/data/coverage.json from the standard's stubs (uv)
   installcheck.nim      installs the package with nimble and runs the referee on the installed copy, on the three targets
-  bench/                the benchmark: bench.nim (the cases), bench.py (the same in NumPy), run.py (builds, runs, writes docs/data/bench/<label>.json)
+  bench/                the benchmark: bench.nim (the cases), bench.py (the same in NumPy), run.py (builds, runs, writes docs/data/bench/<label>.json); programs.nim, programs.py and whole.py, the same for whole programs (docs/data/whole/)
   apidoc.nim            the API as data, from the source; --check keeps the Reference honest
   arraymancer.sh        nim with the Arraymancer backend: fetches Arraymancer, gives the flags
   gpu.sh                nim with the GPU backend: fetches wgpu-native, gives the flags

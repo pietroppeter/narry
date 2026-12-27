@@ -687,6 +687,12 @@ TOWN
 .bench .line.ours { stroke: var(--secondary); } .bench .line.theirs { stroke: var(--primary); }
 .bench .grid { stroke: var(--neutral-3); stroke-width: 1; } .bench .axis { stroke: var(--neutral-6); stroke-width: 1; }
 .bench text.lab { font-size: 10.5px; } .bench text.name { font: 600 11.5px var(--mono); fill: var(--ink); }
+/* whole programs: a cell says how many times faster or slower than NumPy, the deeper the colour the more */
+.board text.col { font: 600 10.5px var(--font); fill: var(--ink); } .board text.num { font: 500 11px var(--mono); fill: var(--ink); } .board text.name { font: 600 11px var(--font); }
+.board .e { fill: var(--neutral-2); }
+.board .f1 { fill: color-mix(in srgb, var(--secondary) 16%, var(--paper)); } .board .f2 { fill: color-mix(in srgb, var(--secondary) 32%, var(--paper)); } .board .f3 { fill: color-mix(in srgb, var(--secondary) 50%, var(--paper)); }
+.board .s1 { fill: color-mix(in srgb, var(--primary) 14%, var(--paper)); } .board .s2 { fill: color-mix(in srgb, var(--primary) 29%, var(--paper)); } .board .s3 { fill: color-mix(in srgb, var(--primary) 46%, var(--paper)); }
+.board .page { fill: var(--neutral-7); } .board .line.page { fill: none; stroke: var(--neutral-7); }
 /* a picture painted pixel by pixel, and the line of code that paints it (the post What is a shader?); below 16px an iPhone zooms in on a line that is typed */
 .app-paint { display: block; width: 100%; aspect-ratio: 3 / 2; margin: 0 0 .6rem; border-radius: var(--sheet); }
 .app-line { display: block; width: 100%; min-height: 44px; margin-top: .3rem; padding: .45rem .6rem; resize: none; font: 500 16px/1.45 var(--mono); color: var(--ink); background: var(--paper);
