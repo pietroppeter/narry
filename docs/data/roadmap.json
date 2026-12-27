@@ -2428,10 +2428,15 @@
           "linalg-factor"
         ],
         "kind": "side",
-        "title": "Draw a digit",
-        "what": "Proposed by A logistic regression like scikit-learn's. The reader draws a digit with a finger, and the regression fitted there says which it is and which pixels decided, with narry compiled for the browser. Draw a 1 one column farther right and watch it become a 9: a regression adds up pixels and knows nothing of shapes. The coefficients and the 1797 digits are in docs/devlog/data/a_logistic_regression_like_scikit_learns/. It takes in the quest Every digit from a few strokes: the same digits as sums of a few shared pictures (svd), with sliders to mix one of your own, and how few pictures are enough to tell a 3 from an 8.",
-        "done_when": "The post ships, the regression reads the reader's digit in the page, and it says what it taught narry.",
-        "status": "planned"
+        "title": "Guess the digit you draw",
+        "what": "Proposed by A logistic regression like scikit-learn's; Pietro picked this form (27 December 2026). The reader draws a digit with a finger. scikit-learn, running on narry's arrays in Python in the page, says which digit it is, how sure it is of each of the ten, and which strokes counted. It learns from 4800 digits that people drew stroke by stroke. It has to work on an iPhone, and to be tried on digits that other people drew.",
+        "gives": "You draw a digit with a finger, and Python in the page guesses it, says how sure it is, and shows which strokes counted.",
+        "done_when": "The post ships, scikit-learn reads the reader's digit in the page from narry's arrays, and it says what it taught narry.",
+        "owner": "Guess the digit you draw",
+        "status": "done",
+        "beside": "6",
+        "post": "guess-the-digit-you-draw",
+        "pr": "373"
       },
       {
         "id": "side-own-columns",

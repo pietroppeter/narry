@@ -14,7 +14,7 @@ cp "$here"/*.whl "$to/"
 work=$(mktemp -d)
 trap 'rm -r "$work"' EXIT
 curl -fsSL --retry 4 -o "$work/pyodide.tgz" "https://registry.npmjs.org/pyodide/-/pyodide-$version.tgz"
-echo "$sha  $work/pyodide.tgz" | sha256sum -c --quiet
+echo "$sha  $work/pyodide.tgz" | shasum -a 256 -c --quiet
 tar -xzf "$work/pyodide.tgz" -C "$work"
 for f in pyodide.mjs pyodide.asm.mjs pyodide.asm.wasm python_stdlib.zip pyodide-lock.json; do cp "$work/package/$f" "$to/"; done
 echo "$version" > "$to/VERSION"

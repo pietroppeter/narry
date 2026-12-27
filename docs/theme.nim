@@ -601,6 +601,34 @@ figure.interactive { padding: 1rem; background: var(--surface); border: 1px soli
 .app-drawing { overflow-x: auto; margin: .7rem 0; }
 .app-drawing svg { display: block; margin: 0 auto; }
 .app-drawing [data-i] { cursor: pointer; }
+/* a board to draw on with a finger, the pieces of the drawing in the colour of what they said, and ten chances side by side */
+.app-board { display: block; width: 100%; max-width: 400px; aspect-ratio: 1; margin: 0 auto; background: var(--paper); border: 2px solid var(--neutral-8); border-radius: var(--sheet); box-sizing: border-box; }
+.app-touch .app-board { touch-action: none; cursor: crosshair; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.app-board > * { pointer-events: none; }
+.app-board .pen { fill: none; stroke: var(--ink); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
+.app-board .even { stroke: var(--neutral-6); stroke-width: 10; }
+.app-board .for1 { stroke: color-mix(in oklab, var(--primary) 50%, var(--neutral-6)); stroke-width: 13; }
+.app-board .for2 { stroke: color-mix(in oklab, var(--primary) 80%, var(--neutral-6)); stroke-width: 18; }
+.app-board .for3 { stroke: var(--primary); stroke-width: 25; }
+.app-board .against1 { stroke: color-mix(in oklab, var(--secondary) 50%, var(--neutral-6)); stroke-width: 13; }
+.app-board .against2 { stroke: color-mix(in oklab, var(--secondary) 80%, var(--neutral-6)); stroke-width: 18; }
+.app-board .against3 { stroke: var(--secondary); stroke-width: 25; }
+.app-board text { font: 500 15px var(--display); fill: var(--neutral-8); text-anchor: middle; }
+.app-guess { min-height: 1.35em; margin: .5rem auto .2rem; max-width: 400px; font: 600 1.2rem/1.35 var(--display); color: var(--ink); }
+.app-ten { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; max-width: 400px; margin: .4rem auto; }
+.app-ten > * { display: block; min-width: 0; padding: 0 0 .2rem; text-align: center; color: var(--ink); background: none; border: 0; border-bottom: 3px solid transparent; }
+.app-ten button { cursor: pointer; }
+.app-ten svg { display: block; width: 100%; height: 60px; background: var(--neutral-2); }
+.app-ten rect { fill: var(--neutral-7); }
+.app-ten b { display: block; margin-top: .25rem; font: 600 1.1rem/1.2 var(--mono); }
+.app-ten small { display: block; font: 500 .74rem/1.2 var(--mono); color: var(--neutral-8); }
+.app-ten .on { border-bottom-color: var(--primary); }
+.app-ten .on rect { fill: var(--primary); }
+.app-sees { display: flex; align-items: center; gap: 1rem; max-width: 400px; margin: .6rem auto; }
+.app-sees[hidden] { display: none; }
+.app-sees > div { flex: 0 0 128px; }
+.app-sees > p { margin: 0; font-size: .92rem; line-height: 1.45; }
+.app-sees svg { display: block; width: 128px; height: auto; }
 .app-note, .app-where { margin: .45rem 0; font-size: .92rem; line-height: 1.45; }
 .app-where { color: var(--neutral-8); }
 .app-buttons { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
