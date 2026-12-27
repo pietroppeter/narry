@@ -236,6 +236,39 @@ jobs:
           (cd python && uv build --wheel -q -o ../build/wheel)
           bash python/suites/gpu.sh build/wheel/*.whl build/gpu-suite
 
+  # decision 0008: JavaScript is for the browser. Node has Chrome's engine; Firefox and Safari have others
+  browsers:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, browsers: chrome firefox }
+          - { os: macos-15, browsers: safari }
+    name: browsers (${{ matrix.browsers }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      NIM_HOME: ${{ github.workspace }}/build/nim
+      NIM_NIGHTLY: 2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9
+      NIM_PREFIX: nim-2.4.4-
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: |
+          sh tools/setup.sh --only-nim
+          echo "$NIM_HOME/bin" >> "$GITHUB_PATH"
+
+      - name: Safari may be driven
+        if: runner.os == 'macOS'
+        run: sudo safaridriver --enable
+
+      - name: narry's tests in ${{ matrix.browsers }}
+        run: sh tools/browser.sh ${{ matrix.browsers }}
+
+      - name: Rows, for the post, once
+        if: always()
+        run: TEST=docs/devlog/data/the_tests_in_real_browsers/rows.nim sh tools/browser.sh chrome firefox ${{ runner.os == 'macOS' && 'safari' || '' }}
+
   pages:
     runs-on: ubuntu-24.04
     steps:

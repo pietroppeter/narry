@@ -1,7 +1,7 @@
 // Opens a page in a browser of this machine, as a reader would, and prints what it says:
-//   node visit.mjs safari|chrome FILE.js [what globalThis.narryHow is] [seconds to wait]
+//   node visit.mjs safari|chrome|firefox FILE.js [what globalThis.narryHow is] [seconds to wait]
 // The page is served at localhost, because a browser gives the GPU only to a page it trusts. Safari is opened by Apple's safaridriver
-// (`sudo safaridriver --enable`), Chrome by its own program.
+// (`sudo safaridriver --enable`), the others by their own programs ($CHROME, $FIREFOX).
 import http from 'http';
 import fs from 'fs';
 import os from 'os';
@@ -34,7 +34,8 @@ const server = http.createServer((ask, answer) => {
     ask.on('data', d => t += d);
     ask.on('end', () => { answer.end(); if (t === 'over') over(); else console.log(t); });
   } else if (ask.url === '/program.js') answer.setHeader('content-type', 'text/javascript').end(fs.readFileSync(file));
-  else { opened = true; answer.setHeader('content-type', 'text/html').end(page); }
+  else if (ask.url !== '/') answer.writeHead(404).end();
+  else { if (!opened) console.log('browser | ' + ask.headers['user-agent']); opened = true; answer.setHeader('content-type', 'text/html').end(page); }
 }).listen(0, async () => {
   const url = `http://localhost:${server.address().port}/`;
   let close;
@@ -47,7 +48,9 @@ const server = http.createServer((ask, answer) => {
     await call('POST', `/session/${s.sessionId}/url`, { url });
     close = async () => { await call('DELETE', `/session/${s.sessionId}`); driver.kill(); };
   } else {
-    const start = () => spawn(process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', [...(process.env.CHROME_FLAGS || '').split(' ').filter(f => f), '--no-first-run', '--no-default-browser-check', '--user-data-dir=' + fs.mkdtempSync(os.tmpdir() + '/chrome-'), url], { stdio: 'ignore' });
+    const start = who === 'firefox'
+      ? () => spawn(process.env.FIREFOX || 'firefox', ['--headless', '--no-remote', '--profile', fs.mkdtempSync(os.tmpdir() + '/firefox-'), url], { stdio: 'ignore' })
+      : () => spawn(process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', [...(process.env.CHROME_FLAGS || '').split(' ').filter(f => f), '--no-first-run', '--no-default-browser-check', '--user-data-dir=' + fs.mkdtempSync(os.tmpdir() + '/chrome-'), url], { stdio: 'ignore' });
     let chrome = start();
     close = async () => chrome.kill();
     setTimeout(() => {                                                    // seen once in a few dozen: a browser that starts and opens nothing
