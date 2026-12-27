@@ -1666,8 +1666,10 @@
           "gives": "A slider that goes through the history of the project, while the parts of the library light up.",
           "what": "Proposed by Pietro (26 December 2026): a look back in which the reader moves through time and sees the parts of the library light up. The history is already there: every version of docs/data/roadmap.json and docs/data/coverage.json is in git, with its hour. A slider goes from the first commit to the release; the steps of each phase and the functions of the standard turn from planned to done, and the posts and the releases appear when they came. The figure is Nim compiled by nim js, as the others are, on data copied into the post's folder.",
           "done_when": "The post is on the site, the slider works at 390px in both modes, the last position agrees with the roadmap and the coverage map of that day, and the home page can hand its phases over to it.",
-          "status": "started",
-          "owner": "Set up the narry stage"
+          "status": "done",
+          "owner": "Set up the narry stage",
+          "post": "the-build-up-replayed",
+          "pr": 0
         },
         {
           "id": "home-for-users",
@@ -1760,7 +1762,7 @@
           "kind": "release",
           "title": "The release of the complete library, 0.3.0",
           "gives": "Version 0.3.0, one for Nim and for Python, rehearsed first on each system.",
-          "what": "One version for Nim and for Python, rehearsed in the milestone's post. The notes, and what is not done said plainly. Pietro publishes: the version is 0.3.0, 1.0 is kept for the end of the first months with users, and he has the account on PyPI (27 December 2026). Its post, `release.3`, comes with it and says what happened since 0.2, with the snow globe and the sound of snow; the Nim forum hears of narry then (27 December 2026).",
+          "what": "One version for Nim and for Python, rehearsed in the milestone's post. The notes, and what is not done said plainly. Pietro publishes: the version is 0.3.0, 1.0 is kept for the end of the first months with users, and he has the account on PyPI (27 December 2026). Its post, `release.3`, comes with it and says what happened since 0.2, with the snow globe and the sound of snow; the Nim forum hears of narry then (27 December 2026). The history of the post *The build-up, replayed* is read again (`history.py` in its data folder), so that its slider ends at this release.",
           "done_when": "`nimble install narry` and `uv add narry` give the same version in a clean folder, and the examples of the guide run on both.",
           "needs": [
             "milestone-7"
