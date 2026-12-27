@@ -95,7 +95,7 @@ What each program takes, for its first picture and for each one after:
 | | Tiles | First picture | Each after it |
 |---|---|---|---|
 {table}
-Each picture of the crystal is five steps of the model. The drum is slow once, when it finds all its tones with `xp.linalg.eigh`, and then quick. These were measured under Node, on the computer that built the page. A phone is slower.
+Each picture of the crystal is five steps of the model. The drum is slow once, when it finds all its tones with `ny.linalg.eigh`, and then quick. These were measured under Node, on the computer that built the page. A phone is slower.
 """
 
 nbHowMade """

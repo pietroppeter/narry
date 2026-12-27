@@ -6,7 +6,7 @@ import traceback
 import types
 from contextlib import redirect_stderr, redirect_stdout
 
-import narry as xp
+import narry as ny
 from pyodide.code import eval_code
 
 COLOURS = {  # from the lowest number to the highest
@@ -25,25 +25,25 @@ class Picture:
 def picture(x, colours="ice", low=None, high=None, hexagons=False):
     """A table of numbers as a picture, a tile for each. `colours` is a name (ice, fire, sea, grey) or a list such as ["#000000", "#ffffff"],
     from `low` to `high`, which are the smallest and the largest number unless you say. `hexagons=True` leans the rows, for a floor of six-sided tiles."""
-    x = xp.asarray(x)
+    x = ny.asarray(x)
     if x.ndim != 2: raise ValueError(f"a picture needs a table, with two axes: this array has {x.ndim}")
     if x.size == 0 or x.size > 1_000_000: raise ValueError(f"a picture has from 1 to 1,000,000 tiles: this one has {x.size}")
-    x = xp.astype(x, xp.float64)
-    fine = xp.isfinite(x)
-    if low is None: low = float(xp.min(xp.where(fine, x, xp.inf)))
-    if high is None: high = float(xp.max(xp.where(fine, x, -xp.inf)))
+    x = ny.astype(x, ny.float64)
+    fine = ny.isfinite(x)
+    if low is None: low = float(ny.min(ny.where(fine, x, ny.inf)))
+    if high is None: high = float(ny.max(ny.where(fine, x, -ny.inf)))
     stops = COLOURS.get(colours) if isinstance(colours, str) else colours
     if not stops: raise ValueError(f"the colours are {', '.join(COLOURS)}, or a list of your own")
     if len(stops) == 1: stops = [stops[0], stops[0]]
-    stops = xp.asarray([[int(c.lstrip("#")[k:k + 2], 16) for k in (0, 2, 4)] + [255] for c in stops], dtype=xp.float64)
+    stops = ny.asarray([[int(c.lstrip("#")[k:k + 2], 16) for k in (0, 2, 4)] + [255] for c in stops], dtype=ny.float64)
     # 256 colours between the stops, then a colour for each number
-    at = xp.linspace(0, stops.shape[0] - 1, 256)
-    left = xp.astype(xp.clip(xp.floor(at), 0, stops.shape[0] - 2), xp.int64)
-    part = (at - xp.astype(left, xp.float64))[:, None]
-    table = xp.take(stops, left, axis=0) * (1 - part) + xp.take(stops, left + 1, axis=0) * part
-    level = xp.clip((x - low) / (high - low), 0, 1) if high > low else xp.zeros_like(x)
-    level = xp.astype(xp.round(xp.where(fine, level, 0.0) * 255), xp.int64)
-    rgba = xp.take(xp.astype(xp.round(table), xp.uint8), xp.reshape(level, (-1,)), axis=0)
+    at = ny.linspace(0, stops.shape[0] - 1, 256)
+    left = ny.astype(ny.clip(ny.floor(at), 0, stops.shape[0] - 2), ny.int64)
+    part = (at - ny.astype(left, ny.float64))[:, None]
+    table = ny.take(stops, left, axis=0) * (1 - part) + ny.take(stops, left + 1, axis=0) * part
+    level = ny.clip((x - low) / (high - low), 0, 1) if high > low else ny.zeros_like(x)
+    level = ny.astype(ny.round(ny.where(fine, level, 0.0) * 255), ny.int64)
+    rgba = ny.take(ny.astype(ny.round(table), ny.uint8), ny.reshape(level, (-1,)), axis=0)
     return Picture(bytes(rgba._bytes()), x.shape[0], x.shape[1], hexagons)
 
 

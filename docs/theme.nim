@@ -693,6 +693,13 @@ TOWN
   border: 1px solid var(--neutral-5); border-radius: var(--sheet); }
 /* a program typed in the page (the post narry in PyScript): its lines scroll sideways rather than fold */
 .app-program { white-space: pre; overflow-x: auto; resize: vertical; margin: .6rem 0 0; }
+/* the same with its Python in colour (docs/playground/pyeditor.nim): the coloured letters lie under a textarea whose own cannot be seen */
+.app-code { position: relative; margin: .6rem 0 0; }
+.app-code textarea { display: block; margin: 0; resize: none; }
+.app-code textarea { position: relative; background: transparent; color: transparent; -webkit-text-fill-color: transparent; caret-color: var(--ink); }
+.app-code textarea::selection { background: color-mix(in srgb, var(--secondary) 30%, transparent); }
+.app-code .app-under { position: absolute; inset: 0; margin: 0; overflow: hidden; white-space: pre; pointer-events: none; }
+.app-code .app-under span { font-weight: inherit; font-style: normal; }
 .app-said { margin: .6rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .app-stage { margin: .7rem 0 0; }
 .app-stage canvas { display: block; width: 100%; height: auto; border-radius: var(--sheet); }

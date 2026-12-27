@@ -344,7 +344,8 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
     A release puts it on PyPI with the others (Pietro, 27 December 2026).
   - **A page that runs Python does it in a worker**, with `docs/playground/pyworker.nim`: the page still answers while Python computes, and a program that never ends can be stopped. The page *Playground* (`docs/playground.nim`) has its
     programs in `docs/playground/programs/`, a file each, listed in `app.nim`: short lines, for a phone, and `name = 0.40     # 0.30 to 0.90` makes a slider. A drawing that a program gives is cleaned before it enters the page (`drawing` in
-    `app.nim`), because a program may come with a link from anybody. After a change, run `node docs/devlog/data/a_playground_in_python/safari.mjs SITE` on a Mac: it presses everything in Safari.
+    `app.nim`), because a program may come with a link from anybody. After a change, run `node docs/devlog/data/a_playground_in_python/safari.mjs SITE` on a Mac: it presses everything in Safari, and with `iphone` after it, in the iPhone simulator.
+    A box where a reader types Python gets its colours from `docs/playground/pyeditor.nim`. A canvas that numbers are painted on asks for `willReadFrequently`: Safari on a machine without a GPU leaves any other one blank, and says nothing.
   - **What narry has beyond the standard goes there too** (decision 0130): a step that adds something of the kind says whether Python gets it. Its name and arguments are NumPy's or SciPy's where they have one,
     even where narry in Nim says it another way (`ix_` is `blockAt`), and it is listed in the README under *Beyond the standard*. A generator is a handle as an array is; `say` answers with text.
   - **The GPU backend is in every wheel but the one for a web page, and WebGPU's library in none**: `_library.py` finds it in the package `wgpu` (the extra `gpu`) and `gpuLibrary` opens it. When `tools/gpu.sh` moves to another version, `wgpu` moves
@@ -907,6 +908,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   all.nim               builds every page in one program; a new page adds its import here, a post nothing
   theme.nim             the look: fonts, colours, every CSS rule
   blocks.nim            the blocks of the pages, the pin, and usePage / usePost
+  highlighter.nim       the colours of code in other languages than Nim, when a page is built and inside a page
   site.nim              the data the living pages share; sitePages, the list of the living pages
   llms.nim              writes llms.txt, the Reference in Markdown and JSON, the coverage map in Markdown
   review.nim            the review mode (tabelline's, changed here), assets/review.js

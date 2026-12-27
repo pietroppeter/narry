@@ -1,7 +1,7 @@
 ## The playground: programs in Python that the reader changes and runs in the page, with narry in it. `pyworker.nim` runs Python, `playground.py` is
 ## what Python knows of the page, `programs/` has the programs. A line such as `water = 0.40     # 0.30 to 0.90` gets a slider, which writes in it.
 import std/[asyncjs, dom, jsffi, strutils]
-import pyworker
+import pyworker, pyeditor
 
 const
   setup = staticRead("playground.py")
@@ -147,6 +147,7 @@ proc fill(root: Element) =
     again = root.querySelector(".app-again")
     knobs = root.querySelector(".app-knobs")
     editor = root.querySelector("textarea")
+    colour = editor.coloured()
   var
     python: Python
     first = ""           # the program as it was picked, or as it came with the link
@@ -159,9 +160,10 @@ proc fill(root: Element) =
   proc program(): string = $editor.text
 
   proc changed() =
-    ## After any change of the program: the button that undoes it, and the program's size.
+    ## After any change of the program: the button that undoes it, the program's size, and its colours.
     again.hide(program() == first)
     editor.rows(min(60, program().countLines + 1))
+    colour()
 
   proc press() {.async.}
 

@@ -356,7 +356,7 @@ jobs:
   playground-safari:
     needs: pages
     runs-on: macos-15
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -364,7 +364,10 @@ jobs:
       - run: |
           mkdir _site && tar -xf artifact.tar -C _site
           sudo safaridriver --enable
-          node docs/devlog/data/a_playground_in_python/safari.mjs _site
+          node docs/devlog/data/a_playground_in_python/safari.mjs _site || no=1
+          xcrun simctl list devices available | grep iPhone | head -5
+          node docs/devlog/data/a_playground_in_python/safari.mjs _site iphone
+          test -z "$no"
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

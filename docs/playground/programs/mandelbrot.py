@@ -1,4 +1,4 @@
-import narry as xp
+import narry as ny
 from playground import picture
 
 x, y = -0.7436, 0.1318 # where to look
@@ -7,14 +7,14 @@ turns = 300        # 20 to 400
 size = 240
 
 wide = 3 / 2**closer
-across = xp.linspace(x - wide / 2, x + wide / 2, size)
-up = xp.linspace(y + wide / 2, y - wide / 2, size)
+across = ny.linspace(x - wide / 2, x + wide / 2, size)
+up = ny.linspace(y + wide / 2, y - wide / 2, size)
 c = across[None, :] + 1j * up[:, None]
 
-z = xp.zeros_like(c)
-stays = xp.zeros((size, size))
+z = ny.zeros_like(c)
+stays = ny.zeros((size, size))
 for turn in range(turns):
-    z = xp.where(abs(z) < 2, z * z + c, z)
+    z = ny.where(abs(z) < 2, z * z + c, z)
     stays += abs(z) < 2
 
-picture(xp.where(stays == turns, 0.0, xp.log(1 + stays)), "fire")
+picture(ny.where(stays == turns, 0.0, ny.log(1 + stays)), "fire")
