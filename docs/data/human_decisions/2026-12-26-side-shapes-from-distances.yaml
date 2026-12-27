@@ -1,0 +1,9 @@
+# The side quest side-shapes-from-distances.
+- at: 2026-12-26 22:04
+  phase: 5
+  about: side quests
+  context: "The coordinator listed the quests that wait and proposed three to start: landscapes from distances, the game of life on a GPU, and a rainbow from one drop."
+  decision: "Start the three of them."
+  kind: start
+  weight: ok
+  toward: play
