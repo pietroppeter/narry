@@ -930,7 +930,9 @@ type PhaseTile* = object
   steps*: seq[tuple[kind: string, status: Status, post, title, gives: string]]
     ## one for each step, in the order of the roadmap; the kind is its post's, `post` the post's slug or "",
     ## `gives` what a step that is not done will give, in a line, or ""
-  quests*: seq[string]  ## the posts (slugs) of the side quests that ran beside the phase: counted apart, since none was planned
+  quests*: seq[tuple[status: Status, post, title, gives: string]]
+    ## the side quests, counted apart: the ones that ran beside the phase and, in the phase under way, the ones that come next
+  ideas*: tuple[text, href: string]  ## a second link at the end of the sheet, to the side quests nobody has picked yet, or ""
   now*: seq[string]     ## the titles of the steps under way
   posts*: seq[tuple[slug, title, lede, kind, reference: string]]
     ## what the sheet unfolds, in the order they were written, before the steps that are not done
@@ -952,6 +954,12 @@ newNbBlock(NbPhases):
         let link = if row.len > 0: &""" data-row="{esc(row)}"""" else: ""
         &"""<i class="{kind} {($status).replace(' ', '-')}"{link}></i>"""
       func rowOf(post: string): string = (if post in slugs: post else: "")
+      func aheadRow(row, kind, title, gives: string, status: Status): string =
+        ## What is not done yet: its square, its title and, pressed, what it will give.
+        let words = &"""<i class="{kind} {($status).replace(' ', '-')}"></i><span class="words"><span class="ref">{kind}</span> {inline(title)}</span>"""
+        &"""<li class="ahead" data-row="{row}">""" & (
+          if gives.len > 0: &"""<details><summary>{words}</summary><p>{inline(gives)}</p></details></li>"""
+          else: &"""<div class="row">{words}</div></li>""")
       var tiles, quests, ahead = ""
       var done = 0
       for i, s in p.steps:
@@ -961,29 +969,36 @@ newNbBlock(NbPhases):
         if p.unfolds and s.status != stDone:
           let row = "step-" & $(i + 1)
           tiles.add tile(s.kind, s.status, row)
-          let words = &"""<i class="{s.kind} {($s.status).replace(' ', '-')}"></i><span class="words"><span class="ref">{s.kind}</span> {inline(s.title)}</span>"""
-          ahead.add &"""<li class="ahead" data-row="{row}">""" & (
-            if s.gives.len > 0: &"""<details><summary>{words}</summary><p>{inline(s.gives)}</p></details></li>"""
-            else: &"""<div class="row">{words}</div></li>""")
+          ahead.add aheadRow(row, s.kind, s.title, s.gives, s.status)
         else: tiles.add tile(s.kind, s.status, rowOf(s.post))
       if p.quests.len > 0:
         if "side" notin met: met.add "side"
-        for post in p.quests: quests.add tile("side", stDone, rowOf(post))
+        var ran = 0
+        for i, q in p.quests:
+          if q.status == stDone: inc ran
+          else: waiting = true
+          if p.unfolds and q.status != stDone:
+            let row = "quest-" & $(i + 1)
+            quests.add tile("side", q.status, row)
+            ahead.add aheadRow(row, "side", q.title, q.gives, q.status)
+          else: quests.add tile("side", q.status, rowOf(q.post))
+        let counted = (if ran < p.quests.len: $ran & " of " else: "") & count(p.quests.len, "side quest")
         quests = &"""<span class="steps"><span class="mosaic" aria-hidden="true">{quests}</span>""" &
-          &"""<span class="count">{count(p.quests.len, "side quest")}</span></span>"""
+          &"""<span class="count">{counted}</span></span>"""
       let now = if p.now.len > 0: &"""<span class="now">Now: {esc(p.now.join("; "))}</span>""" else: ""
       let name = if p.unfolds: esc(p.title) else: &"""<a href="{esc(p.href)}">{esc(p.title)}</a>"""
       let sheet = &"""<span class="name">{name}</span><span class="gives">{esc(p.gives)}</span>{now}""" &
         &"""<span class="steps"><span class="mosaic" aria-hidden="true">{tiles}</span>""" &
         &"""<span class="count">{done} of {p.steps.len} steps</span></span>{quests}"""
       if p.unfolds:
+        let ideas = if p.ideas.text.len > 0: &""" <a href="{esc(p.ideas.href)}">{esc(p.ideas.text)}</a>""" else: ""
         var rows = ""
         for post in p.posts:
           rows.add &"""<li data-row="{post.slug}"><details><summary><i class="{post.kind} done"></i>""" &
             &"""<span class="words"><span class="ref">{post.reference}</span> {inline(post.title)}</span></summary>""" &
             &"""<p>{inline(post.lede)} <a href="{blk.devlog}{post.slug}/">Read the post</a></p></details></li>"""
-        items.add &"""<li class="{p.status}"><details><summary>{sheet}</summary><ul class="posts" aria-label="The posts of this phase, in the order they were written, then the steps under way and to do">{rows}{ahead}</ul>""" &
-          &"""<p class="more"><a href="{esc(p.href)}">This phase in the roadmap</a></p></details></li>"""
+        items.add &"""<li class="{p.status}"><details><summary>{sheet}</summary><ul class="posts" aria-label="The posts of this phase, in the order they were written, then the steps and the side quests under way and to do">{rows}{ahead}</ul>""" &
+          &"""<p class="more"><a href="{esc(p.href)}">This phase in the roadmap</a>{ideas}</p></details></li>"""
       else: items.add &"""<li class="{p.status}">{sheet}</li>"""
     var legend = ""
     for kind in postKinds:
@@ -996,7 +1011,7 @@ template nbPhases*(tphases: seq[PhaseTile], tdevlog = "devlog/") =
   ## The phases, a sheet each: its name, what it gives, the steps under way, and a mosaic with a
   ## small tile for every step, in the colour of its kind (full when done, half full under way, an
   ## outline before), under a legend of the kinds. A sheet that `unfolds` shows its posts when pressed, a row
-  ## each, which unfolds the post's lede and its link (`tdevlog` is the way to the devlog), then the steps that are not done, with what each will give, and `nbAppScript "phases_app.nim"` makes the
+  ## each, which unfolds the post's lede and its link (`tdevlog` is the way to the devlog), then the steps and side quests that are not done, with what each will give, and `nbAppScript "phases_app.nim"` makes the
   ## tiles fly to their rows; any other sheet is a link. `nbPhases loadRoadmap().atAGlance("roadmap/", unfold = true)`.
   nb.add newNbPhases(phases = tphases, devlog = tdevlog)
 

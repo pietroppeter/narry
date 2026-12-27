@@ -437,7 +437,7 @@ details.fold[open] > summary { border-bottom: 1px dashed var(--line); margin-bot
 .phases .posts summary:hover { background: var(--secondary-soft); }
 .phases .posts i { position: relative; z-index: 2; top: .08em; }
 .phases .posts .ref { margin-right: .35em; color: var(--muted); font: 500 .8rem var(--mono); }
-.phases .more { margin: 0; padding: .5rem 1rem .8rem; font: 600 .84rem var(--display); }
+.phases .more { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: 0; padding: .5rem 1rem .8rem; font: 600 .84rem var(--display); }
 
 /* a status, in words and a colour */
 .status { font: 600 .76rem var(--display); letter-spacing: .03em; padding: .1rem .5rem; white-space: nowrap; background: var(--shade); border-radius: 999px; }

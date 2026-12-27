@@ -1,0 +1,9 @@
+# The home page shows the side quests that come next.
+- at: 2026-12-27 12:47
+  phase: 6
+  about: look
+  context: "The phases on the home page listed the steps still to do, and only the side quests that were done: one in the phase under way."
+  decision: "Show the planned side quests there too. Which ones was left open: the short list of the Side quests page, with a link to the ideas nobody has picked."
+  kind: steer
+  weight: own
+  source: 4KfT2fU89B6Jmqqkk4QG8j
