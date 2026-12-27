@@ -107,4 +107,4 @@ func reason*(a: Answer; digit: int): string =
   for d in 1 .. 9:
     if a.without[strongest][d] > a.without[strongest][now]: now = d
   result = "Purple pieces convinced it, the thicker the more. Blue ones made it doubt."
-  if now != digit: result.add &" Without the thickest one it would say {now}."
+  if now != digit: result.add &" Without the thickest purple one it would say {now}."
