@@ -2921,6 +2921,19 @@
         "beside": "6",
         "post": "narry-in-pyscript",
         "pr": "364"
+      },
+      {
+        "id": "side-playground",
+        "needs": [
+          "python-package"
+        ],
+        "kind": "side",
+        "title": "A playground in Python",
+        "what": "Asked by Pietro (27 December 2026), who likes the idea of the Python interpreter to play with things we have made. A page where the reader changes a few lines of Python and presses Run: a snow crystal first, then the game of life, the Mandelbrot set and others from earlier posts, each as a short program for narry. What the reader made can be sent as a link. The part that runs Python in the page is written so that other quests can use it.",
+        "gives": "A page where you change a few lines of Python, and a snow crystal, a game of life or a drum answers.",
+        "done_when": "The post and the page ship, every program runs with narry in a browser at the width of a phone, a link brings back the program it was made from, and the post says what it taught narry.",
+        "owner": "Build a Python playground for narry",
+        "status": "started"
       }
     ]
   }
