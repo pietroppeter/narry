@@ -80,6 +80,21 @@ proc main() {.canFail.} =
         checkWhole(astype(abs(numbers) * 30000000.0, dtUint32).T)
         checkWhole(astype(flip(numbers), dtInt8))
         checkWhole(astype(numbers, dtInt64))
+    # a long row of floats has a loop of its own on C, thirty-two numbers at a time: one NaN anywhere in it
+    for columns in [127, 128, 129, 160, 191, 300]:
+      for at in [0, 1, 31, 32, 100, 126, columns - 1]:
+        for dtype in [dtFloat64, dtFloat32]:
+          if not held(dtype, backend): continue
+          let row = astype(arange(columns, backend = backend), dtype) - 200.0
+          for (sign, high) in [(1.0, float(columns - 201)), (-1.0, 200.0)]:
+            let x = row * sign
+            assert toFloat(max(x)) == high and toFloat(min(-x)) == -high
+            let marked = where(row == float(at - 200), 0.0/0.0, x)
+            let endless = where(row == float(at - 200), sign/0.0, x)
+            for y in [max(marked), min(marked)]:
+              assert toFloat(y) != toFloat(y)
+            let end0 = (if at == 0: 199.0 else: 200.0)
+            assert toFloat(max(endless * sign)) == 1.0/0.0 and toFloat(min(endless * sign)) == -end0
     # two axes folded, one between them kept, and what comes back keeps its place
     let cube = astype(reshape(arange(6 * 5 * 7, backend = backend), [6, 5, 7]), dtInt32)
     assert toBool(all(max(cube, axis = [0, 2]) == max(max(cube, axis = 2), axis = 0)))

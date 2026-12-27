@@ -359,6 +359,8 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   the items one at a time: `single` without it made every `float32` loop up to seven times slower (the post *The slow loops, one reason each*).
 - **A question that depends on the numbers is dear in a loop**: write it as arithmetic, or ask it for a block of 128 items at a time (`asking` in `cpu.nim`).
   gcc does not negate bools many at a time: read them with `asBytes`. Time a loop with gcc and with clang, a Mac's compiler: the loop for `max` that is good for one is bad for the other.
+- **A loop that keeps something for each lane keeps 32 of them, in short loops with the length written in them** (`quickLargest`; the post *The largest number*): with 8, gcc makes the same loop slower than one number at a time. Try a new
+  loop first in C, with gcc and clang side by side, as `docs/devlog/data/the_largest_number/tries.c` does.
 - **A small procedure inside a loop may stay a call in a browser**: an engine writes only so much code into one function, and the matrix
   product was seven times slower for its eight calls to `plain`. There, `plain` is a template with the operation known at compile time, for every dtype. And there a 64-bit integer is a BigInt: a sum of
   narrower integers goes through a float first, a million items at a time (`narrowSum` in `folds.nim`), which is exact.
