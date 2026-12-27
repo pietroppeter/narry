@@ -110,7 +110,9 @@ nbText: """
 - **Nothing was missing to write the seven programs.** They use `roll`, `where`, masks, complex numbers, random numbers and `eigh`, and no detour.
 - **One thing was missing to show them.** To put an array in a picture its numbers must leave as bytes. With NumPy that is easy, but NumPy is not in this page, and narry has no public way of its own. Python's own words for it are `bytes(x)` and `memoryview(x)`. It is now part of the step *The ways to offer a library to Python* on the [roadmap](../../roadmap/).
 - **A page that runs Python does it in a worker.** That is now a rule for the next ones, with the module to do it.
-- **What was checked, and where.** CHECKHERE
+- **What was checked, and where.** Every program ran in Chrome at the width of an iPhone, and in Safari 27.2 on a Mac, where each picture was photographed and its colours counted. A program that never ends was stopped in both. Not tried: a real phone, and Firefox.
+- **Safari on a machine without a GPU leaves a canvas blank, and says nothing.** On GitHub's Mac Python ran, the page counted its pictures, and the screen stayed empty. Even one plain rectangle was not drawn there. A canvas that asks for `willReadFrequently` is kept in ordinary memory, and is drawn everywhere. The page only paints small pictures, so it asks for that. Counting pictures had not been a test: looking at them was.
+- **The colours of the program lie under the box you type in.** A box for typing has one colour for all its letters. So its own letters are invisible, and the same text lies under it in colours. It is a module of its own, `docs/playground/pyeditor.nim`, for the other pages where a reader types Python.
 
 ## Sources
 
