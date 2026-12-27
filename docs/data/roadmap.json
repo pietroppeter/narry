@@ -1531,6 +1531,7 @@
           ],
           "kind": "build",
           "title": "The Python package",
+          "gives": "`pip install narry`: the library and its names for Python, with wheels for Linux, macOS and Windows.",
           "what": "The release for Python that Pietro asked for (25 December 2026), not made yet: the article of the step `python-release` is research and a try-out. narry for Python as decision 0073 has it: a C library called with ctypes, the names of the Array API standard written in Python, wheels for each system. The try-out is in docs/devlog/data/narry_for_python/: its door, its Python layer and its checks are a start. Build with nimlang once it brings Nim 2.4 and takes Nim's flags, else with cibuildwheel. Nothing of NumPy's is lent any more: the plan of this phase completed the try-out (docs/devlog/data/the_plan_for_the_complete_library/python/) and ran it on Linux and macOS, on Intel and on ARM, and on Windows. On Windows the library must carry what the C compiler adds to it, or Python only says that it cannot load it. A wheel for Linux has to be built against an old C library. To look at: the free-threaded Python, which four threads still crash. The special cases of the standard and the kinds of error are in the step The last names.",
           "done_when": "The wheels pass scikit-learn's array API tests and the referee, each on its own system, and the package waits for Pietro to publish it.",
           "status": "started",
@@ -1543,6 +1544,7 @@
           ],
           "kind": "tooling",
           "title": "Ready-made libraries in a release",
+          "gives": "The CPU backend as a compiled library to download with each release, for whoever calls it from C.",
           "what": "Pietro, on 25 December 2026, said yes to libraries to download with each release, as nanuq has them, once the C interface is stable (the post What a first build costs). A workflow that runs when a release is published, builds `libnarry.a` and `narry.h` for Linux and macOS, on Intel and on ARM, runs the C program of `tests/library/` against each, and attaches them. Windows needs another way to keep the two Nim runtimes apart. A nimble package should be able to build the library too: today `tools/library.nim` is only in a checkout. Then look at decision 0087 again: whether the library becomes the default, as decision 0003 has it.",
           "done_when": "A release has the files, each tested on its own system, and the page Backends says how a program uses one.",
           "status": "planned"
@@ -1551,6 +1553,7 @@
           "id": "browser-test",
           "kind": "tooling",
           "title": "The tests in a real browser",
+          "gives": "The whole suite in real browsers, where today Node runs most of it.",
           "what": "JavaScript is for the browser (decision 0008), and Node runs most of the tests today. Since the post A GPU in a page, `sh tools/page.sh TEST.nim` runs a test in Chrome and CI runs three there, for the GPU backend. What is left: the whole suite on the CPU backend in a browser, and in Firefox and Safari too, with the cost of the job measured. The step The reference CPU backend measured a typed array against a seq on Node and kept the seq (faster only into an existing row): measure again in a real browser here, and when a page needs to hand a buffer to WebGL or a worker.",
           "done_when": "CI loads the compiled tests in a headless browser and fails when one fails.",
           "status": "planned"
@@ -1559,6 +1562,7 @@
           "id": "largest-on-a-mac",
           "kind": "build",
           "title": "The largest number, quickly with both compilers",
+          "gives": "`max` and `min` are several times slower than NumPy's. One loop that is fast with gcc and with clang, or one for each.",
           "what": "Left by slow-loops: `max` and `min` are five to nine times slower than NumPy on a Mac, and even in the cloud. A loop that keeps the NaNs apart from the comparison is up to twice as fast with clang and up to four times slower with gcc (the post The slow loops, one reason each, and its tried.json). Find a loop that is good with both, or choose it by the compiler in a compatibility module, and time it on a Mac, together with what slow-loops gained there. It wants a Mac, and this phase tries every file of a release on its own system.",
           "done_when": "max and min are within 1.25 of NumPy's time or close to it with both compilers at a million items, with the same bits, and the Mac's run on the page Benchmark is a new one.",
           "status": "planned"
@@ -1570,6 +1574,7 @@
             "wide-product"
           ],
           "title": "The wide product on Nimony and on a Mac",
+          "gives": "The fast matrix product is for Nim 2 on Intel's and AMD's processors. What Nimony and a Mac can have of it.",
           "what": "Left by A product as wide as the processor (decision 0096): the blocks and kernels of src/narry/backends/cpu/widebody.nim are for Nim 2 with gcc or clang on a processor of Intel's or AMD's. On Nimony the product of two tables is now two to three times slower than on Nim 2: find out whether Nimony can name a C compiler's vector types, or needs another way. On a Mac a register holds two float64, as the plain loop already uses: measure on one whether a tile kept in registers helps there, and add a kernel if it does.",
           "done_when": "The product of two tables takes the same time on Nimony as on Nim 2, the bits are the same, and a post has the times on a Mac, with a kernel there if it pays.",
           "status": "planned"
@@ -1578,6 +1583,7 @@
           "id": "every-number",
           "kind": "build",
           "title": "A function of one number, for a whole array",
+          "gives": "A way to carry your own function of one number over a whole array, as NumPy's `vectorize` does.",
           "what": "Found by Which piece of SciPy: a special function needs a formula of its own for each number, and written as a loop it was nine times as fast as with arrays, but narry has no way to carry a function of one number over an array. NumPy has the ufunc and `vectorize`. To decide: the name, whether the function is known when the program is built (then C can put it in the loop) or is a value, how many arrays it takes and how they broadcast, the dtype of the answer, and what a recording backend does. The special functions of SciPy that more models need, the logarithm of the gamma function first, stand on it. Pietro wants it in the library (27 December 2026): it is what other libraries call lifting, or mapping. A name that a user types is hard to change after the announcement, so the step first writes a few real functions with each way to say it, and its decision record waits for him.",
           "done_when": "The incomplete gamma function of docs/devlog/data/which_piece_of_scipy/ is written with it, as fast as the loop typed by hand within a tenth, with broadcasting, on the three targets.",
           "status": "planned"
@@ -1586,6 +1592,7 @@
           "id": "agents-guide",
           "kind": "tooling",
           "title": "A guide for agents that use narry",
+          "gives": "What a coding agent needs to know to write a program with narry: the idioms, the traps, and where the rest is.",
           "what": "A living page for a coding agent asked to write a program with narry, as the page For agents building narry is for one changing the library: how to add it to a project, the few idioms to follow, the traps agents meet, and where the Reference and the user guide answer the rest. It holds what those pages do not say and copies neither. From Docs that agents can read (decision 0031): it is written as a skill, skills/narry/SKILL.md; the page is that file rendered, as For agents building narry is AGENTS.md rendered, the same file installs in an agent (the repository as a plugin, as tabelline), and a rule enters it with a case that fails without it. A step down the road (Pietro, 24 December 2026): it comes after the user guide, when there is enough to use.",
           "done_when": "The page builds, its examples run in CI, an agent that has only the page writes a small program that compiles on Nim and on Nimony, and the page has its card on the home page under Use it.",
           "status": "planned"
@@ -1594,6 +1601,7 @@
           "id": "build-up-replayed",
           "kind": "tooling",
           "title": "The build-up, replayed",
+          "gives": "A slider that goes through the history of the project, while the parts of the library light up.",
           "what": "Proposed by Pietro (26 December 2026): a look back in which the reader moves through time and sees the parts of the library light up. The history is already there: every version of docs/data/roadmap.json and docs/data/coverage.json is in git, with its hour. A slider goes from the first commit to the release; the steps of each phase and the functions of the standard turn from planned to done, and the posts and the releases appear when they came. The figure is Nim compiled by nim js, as the others are, on data copied into the post's folder.",
           "done_when": "The post is on the site, the slider works at 390px in both modes, the last position agrees with the roadmap and the coverage map of that day, and the home page can hand its phases over to it.",
           "status": "planned"
@@ -1605,6 +1613,7 @@
           ],
           "kind": "tooling",
           "title": "A home page for users",
+          "gives": "When the library is complete, this page turns to who uses it: things built with narry, how to install it, where to start.",
           "what": "Proposed by Pietro (26 December 2026). While the library is built, the home page helps people follow along: it opens with the phases and how far each is. When the library is complete, it turns to who uses it. It opens with a hero that shows off the cool things built with narry, mostly side quests (Pietro, 27 December 2026): the snow globe, the drums, a planet found in a star's light, the game of life on a GPU, each a picture that moves or answers, and a link to how it was made. Then a few lines of code, how to install it and where to start, and where to send feedback. The phases leave the home page and stay on the Roadmap.",
           "done_when": "The home page shows what narry can do before it says how it was made, the hero shows at least three things built with it and is quick to load on a phone, the phases are only on the Roadmap, and Pietro has seen it on a phone. It goes live with the announcement.",
           "status": "planned"
@@ -1613,6 +1622,7 @@
           "id": "effort-article",
           "kind": "research",
           "title": "What the whole experiment took",
+          "gives": "The threads, the hours and the tokens of every phase, beside what was estimated.",
           "what": "The long version of What two releases took, asked by Pietro on the first day: the threads, the hours and the tokens of every phase, his own share, the estimates of the handoff beside what happened, and how the way of working with agents changed on the way.",
           "done_when": "The article is on the site, its numbers come from the logs every thread kept, and it says what we would do otherwise.",
           "status": "planned"
@@ -1621,6 +1631,7 @@
           "id": "the-stage",
           "kind": "tooling",
           "title": "A stage for the next library",
+          "gives": "The rules, the tools and the site of this project, ready for another library to start from.",
           "what": "The rules, the tools and the site of this repository, cleaned of what is narry's own, so that algy, learny or another library can start from them. Both parts of a project: the build-up that people follow, and the upkeep with users. To settle: a template to copy, or a post that says what to copy.",
           "done_when": "A new repository made from it builds its site and passes its checks on the first push, and a page says which parts are the framework and which are narry's.",
           "needs": [
@@ -1632,6 +1643,7 @@
           "id": "complete-release",
           "kind": "tooling",
           "title": "The release of the complete library, 0.3.0",
+          "gives": "Version 0.3.0, one for Nim and for Python, rehearsed first on each system.",
           "what": "One version for Nim and for Python. A rehearsal first: the wheels and the package installed in a clean folder on each system, the examples of the user guide run on both. Then the notes, and what is not done said plainly. Pietro publishes: the version is 0.3.0, 1.0 is kept for the end of the first months with users, and he has the account on PyPI (27 December 2026). The announcement is the post that waits in pull request 181, and goes out on his word, when everything is ready (26 December 2026).",
           "done_when": "`nimble install narry` and `uv add narry` give the same version in a clean folder, and the examples of the guide run on both.",
           "needs": [
@@ -1648,6 +1660,7 @@
           "id": "milestone-7",
           "kind": "plan",
           "title": "Milestone M7: complete, for Nim and for Python",
+          "gives": "The proof that the library is complete, the look back at the phase, and what comes after.",
           "what": "The post that closes the phase and the build-up (decision 0042): the proof, the steps and the side quests of the phase, the look back, and what the upkeep starts with.",
           "done_when": "The milestone is shown on the page, and the home page turns to its users.",
           "needs": [
@@ -1747,6 +1760,7 @@
           "id": "python-doors",
           "kind": "research",
           "title": "The ways to offer a library to Python",
+          "gives": "nimpy, ctypes, cffi, nanobind and others: what each way to call Nim from Python gives, and what it costs.",
           "what": "Asked by Pietro (25 December 2026), as research for uv-add-nimlang: what nimpy gives and costs beside ctypes, and the other ways there are (cffi, Python's stable ABI, HPy, nanobind and what they do that nimpy does not, a door for Nim written on the stable ABI). Also genny (https://github.com/treeform/genny; Pietro, 26 December 2026): from one description of a Nim library it writes a C interface and doors for Python (ctypes), Node, C, C++, Zig and Nim, and with -d:gennyPythonNative a Python extension module. Can it describe narry, whose door is a handle on an array, written by hand in src/narry/capi.nim? What does it do with borrowed memory, errors and Nimony? Does it save work for the libraries that come after narry? For each: what one writes, the time of a call, how it follows new versions of Python and the free-threaded one, how errors and arrays cross, how many wheels it takes. It starts from the two doors of the post narry for Python and from the two items on nimpy of the page Upstream debt, and looks for the cause of the crash.",
           "done_when": "The post ships with each way tried on the same small Nim library, says when to take which, and lists what nimlang and nimpy could gain. Nothing is sent without Pietro's yes.",
           "status": "planned"
@@ -1758,6 +1772,7 @@
           ],
           "kind": "build",
           "title": "NumPy's newer random numbers",
+          "gives": "NumPy's newer generator, `default_rng`, beside the legacy one.",
           "what": "NumPy's newer generator (`np.random.default_rng`, PCG64) beside the legacy one, which stays: Pietro agreed to it on 25 December 2026 (decision 0041). NumPy recommends it for new code: it is faster for normal and exponential draws, and seeds are turned into starting states with more care. scikit-learn still takes only the old one, and may switch one day. The names (`random`, `integers`, `standardNormal`) do not clash with the ones there are. NumPy may change this stream between versions, so the numbers follow the pin.",
           "done_when": "A seed gives the numbers of NumPy's `default_rng` at the pin on the three targets, within a measured tolerance where a draw goes through a logarithm, and a program can use both generators.",
           "status": "planned"
@@ -1766,6 +1781,7 @@
           "id": "all-forms",
           "kind": "build",
           "title": "Every form of a name in narry",
+          "gives": "The forms SciPy has and the standard lacks: a second table for `eigh`, pivoting for `qr`, and LU.",
           "what": "Decision 0114: a name lives in one library, with all its forms. SciPy has forms that the standard lacks: a second table for `eigh`, `eigvalsh`, `eig` and `eigvals`, and pivoting for `qr`. And LU (`lu_factor`, `lu_solve`), which `solve` has inside and keeps to itself. Each comes with the first example that calls it: linear discriminant analysis calls `eigh(a, b)`, spectral clustering `qr` with pivoting. To decide: the names of LU, and what a pivoted `qr` gives back.",
           "done_when": "The forms that an example calls are in the library, judged on hard tables as the other decompositions are, on the three targets.",
           "status": "planned"
@@ -1774,6 +1790,7 @@
           "id": "page-memory",
           "kind": "build",
           "title": "Memory used again in a page",
+          "gives": "Arrays on a GPU in a page ask for new memory at nearly every step. Can the library give it back by itself?",
           "needs": [
             "gpu-in-a-page"
           ],
@@ -1785,6 +1802,7 @@
           "id": "roll-in-a-kernel",
           "kind": "build",
           "title": "A roll inside a kernel",
+          "gives": "A `roll` splits a formula on the GPU into several kernels, where one would do.",
           "needs": [
             "one-kernel"
           ],
@@ -1796,6 +1814,7 @@
           "id": "loops-in-webassembly",
           "kind": "build",
           "title": "The product and the sort of a page, in WebAssembly",
+          "gives": "In a page, the matrix product and the sort handed to loops compiled to WebAssembly.",
           "needs": [
             "wasm-backend-research"
           ],
@@ -1807,6 +1826,7 @@
           "id": "only-needed-loops",
           "kind": "build",
           "title": "Only the loops a program needs",
+          "gives": "Smaller programs: a build that keeps only the dtypes it names.",
           "needs": [
             "c-abi"
           ],
@@ -1818,6 +1838,7 @@
           "id": "site-search",
           "kind": "tooling",
           "title": "Search on the site",
+          "gives": "Find a name of the Reference, a decision or a post by typing.",
           "what": "Proposed by Docs that agents can read: what a Great Docs site gives a person and ours lacks. A reader finds a name of the Reference, a decision or a post by typing. The index is made when the site is built and is a local asset, and the code that searches is Nim compiled by nim js, as the interactive figures are.",
           "done_when": "Every page has the search, it finds a name of the Reference and a word of a post, it works at 390px in both modes, and no asset is remote.",
           "status": "planned"
@@ -1830,6 +1851,7 @@
           ],
           "kind": "tooling",
           "title": "Pages in Markdown, with a button to copy them",
+          "gives": "The living pages as Markdown too, with a button to copy them.",
           "what": "Proposed by Docs that agents can read (option C, for the living pages; decision 0031 took option B and leaves this one open). The user guide and the other living pages are also served as Markdown, each named in the head of its page and linked from llms.txt, with a button on the page to copy it, as Great Docs, ExDoc and pkgdown do. Each block of docs/blocks.nim says how it is written in Markdown. The dated posts stay as they are.",
           "done_when": "The living pages have a Markdown twin that reads well without the page, the button copies it, and a new block cannot be added without its Markdown.",
           "status": "planned"

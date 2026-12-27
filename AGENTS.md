@@ -42,7 +42,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
 - **Claim before you start.** The roadmap (`docs/data/roadmap.json`, page *Roadmap*) lists the
   steps with an `owner` field. A thread claims a step by setting `owner` to its thread title and
   `status` to `started`, in a small pull request merged first, so no step is done twice. A step
-  that is not on the roadmap is added there the same way.
+  that is not on the roadmap is added there the same way, with `gives`: what it will give, in a line, which the home page shows until it is done.
 - One branch and one pull request per step, with the code and the post together. Before a push, read `git diff --stat origin/main`: every file in it is one you meant (a compiler's cache of ten million lines was nearly merged).
 - **Who merges** (decision 0007): a thread merges its own pull request when CI is green on
   both compilers and it has rebased on `main`. Tags, releases, a new pin and a decision record

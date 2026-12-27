@@ -8,6 +8,7 @@ type
   Step* = object
     ## A step of the roadmap: a well defined task that ships with an explainer.
     id*, kind*, title*, what*, post*, pr*: string
+    gives*: string      ## what the step will give a reader, in a line, for the home page while it is not done, or ""
     doneWhen*: string   ## the test the step must pass, or ""
     owner*: string      ## the thread that claimed the step, or ""
     needs*: seq[string] ## the steps of the phases that must be done first (a step's or a side quest's)
@@ -77,7 +78,7 @@ proc toPhase(p: JsonNode): Phase =
   for s in p["steps"]:
     let kind = s{"kind"}.getStr("build")
     doAssert kind in postKinds, "roadmap.json: step " & s["id"].getStr & ": kind must be one of " & postKinds.join(", ")
-    result.steps.add Step(id: s["id"].getStr, kind: kind, title: s["title"].getStr, what: s{"what"}.getStr,
+    result.steps.add Step(id: s["id"].getStr, kind: kind, title: s["title"].getStr, what: s{"what"}.getStr, gives: s{"gives"}.getStr,
                           post: s{"post"}.getStr, pr: s{"pr"}.getStr, status: toStatus(s{"status"}.getStr),
                           doneWhen: s{"done_when"}.getStr, owner: s{"owner"}.getStr,
                           beside: s{"beside"}.getStr, next: s{"next"}.getInt)
@@ -150,7 +151,7 @@ func status*(p: Phase): Status =
 
 proc atAGlance*(phases: seq[Phase], roadmap = "", unfold = false): seq[PhaseTile] =
   ## The phases for `nbPhases`, each linked to its section of the roadmap page (`roadmap` is the way there);
-  ## with `unfold`, each has its posts too, as the devlog counts them (`postPhases`).
+  ## with `unfold`, each has its posts too, as the devlog counts them (`postPhases`), and its steps that are not done.
   ## A tile has the kind of the step's post, as in the devlog: a step planned as `build` may end in a post on `performance`.
   ## Not when the post is a side quest: a step of a phase was planned, and the side quests are counted beside them.
   let posts = devlogPosts()
@@ -166,9 +167,10 @@ proc atAGlance*(phases: seq[Phase], roadmap = "", unfold = false): seq[PhaseTile
     for quest in along:
       if quest.status == stDone and quest.beside == p.id: tile.quests.add quest.post
     for s in p.steps:
-      tile.steps.add (written.getOrDefault(s.post, s.kind), s.status, s.post)
+      tile.steps.add (written.getOrDefault(s.post, s.kind), s.status, s.post, s.title, s.gives)
       if s.status == stStarted: tile.now.add s.title
     for i in countdown(posts.high, 0):   # they come newest first; a phase is told from its start
       let post = posts[i]
       if phaseOf.getOrDefault(post.slug) == p.id: tile.posts.add (post.slug, post.title, post.lede, post.kind, post.reference)
+    tile.unfolds = unfold and (tile.posts.len > 0 or p.done < p.steps.len)
     result.add tile
