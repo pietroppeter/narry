@@ -235,7 +235,6 @@ jobs:
         run: |
           (cd python && uv build --wheel -q -o ../build/wheel)
           bash python/suites/gpu.sh build/wheel/*.whl build/gpu-suite
-          build/gpu-suite/venv/bin/python docs/devlog/data/arrays_on_a_gpu_from_python/time.py  # for the post, once
 
   pages:
     runs-on: ubuntu-24.04

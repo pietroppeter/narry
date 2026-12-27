@@ -35,9 +35,9 @@ x = xp.asarray(table, dtype=xp.float32, device="gpu")
 ```
 
 - **It is an extra**: `pip install "narry[gpu]"`, from version 0.3.0 on. Who does not ask for it gets the same small package as before.
-- **scikit-learn follows**: a model that is given arrays on the GPU learns there. {checks["passed"].getInt} of its {checks["passed"].getInt + checks["wide"].getInt} tests of array libraries pass on a Mac's GPU.
+- **scikit-learn follows**: a model that is given arrays on the GPU learns there. {checks["passed"].getInt} of its {checks["passed"].getInt + checks["wide"].getInt + checks["last"].getInt} tests of array libraries pass on a Mac's GPU.
 - **Numbers have 32 bits there**, and what that means for a program that says `int64` needed [a decision](../../decisions/#0131-from-python-a-whole-number-on-a-gpu-has-32-bits-and-float64-is-an-error), which waits for Pietro.
-- **It pays on large products and long formulas**, and costs on small arrays.
+- **It pays on large products and long formulas**. On small arrays it costs, and a regression on 100,000 rows learns faster on the processor.
 
 ## How a small package gets to a GPU
 
@@ -96,7 +96,9 @@ model = LogisticRegression().fit(Xg, yg)
 model.coef_.device                              # 'gpu'
 ```
 
-We ran its own tests with every array on the GPU of a Mac at GitHub. {checks["passed"].getInt} pass. The other {checks["wide"].getInt} all stop at a number of 64 bits: 12 in functions that make a table on the processor and hand it back as `float64` (`confusion_matrix`, and the scores that start from it), 3 because they want complex numbers. scikit-learn does look for this case, but by name: it asks whether the device is called `mps`, PyTorch's word for a Mac's GPU. It is now a line in our [upstream debt](../../upstream/#scikit-learn).
+We ran its own tests with every array on the GPU of a Mac at GitHub. {checks["passed"].getInt} pass, and {checks["linux"].getInt} on Linux. {checks["wide"].getInt} stop at a number of 64 bits: 12 in functions that make a table on the processor and hand it back as `float64` (`confusion_matrix`, and the scores that start from it), 3 because they want complex numbers. scikit-learn does look for this case, but by name: it asks whether the device is called `mps`, PyTorch's word for a Mac's GPU. It is now a line in our [upstream debt](../../upstream/#scikit-learn).
+
+The last {checks["last"].getInt}, on the Mac only, stop for another reason. An optimiser walks downhill until the slope is nearly flat. With seven digits there comes a point where a step changes the loss by less than its last digit, and the optimiser cannot tell whether it went down. It gives up with a warning, which the test takes as a failure. The last digits of a GPU are [a little different from a processor's](../../decisions/#0121-a-gpu-is-a-backend-that-a-program-asks-for-and-only-reading-waits), so it happens on one machine and not on another. A comment in that test says that it is very sensitive there.
 
 One function was missing for a good many tests, and it is not in the standard: `bincount`, which counts how many times each whole number comes. scikit-learn carries the numbers to NumPy and back unless the library has one, and what came back was `float64`. narry's package has it now, with NumPy's name and answers.
 
@@ -108,16 +110,18 @@ On GitHub's Mac, {mac["cores"].getInt} cores and a virtual GPU, the middle of fi
 |---|---:|---:|---:|
 {timed}
 
-VERDICT
+**A product of two large tables is what a GPU is for**: {times("cpu", "gpu", "product")} times as fast as narry on the processor, and a little faster than NumPy, whose products on a Mac go to Apple's own library and a part of the chip made for them. A formula over 4 million numbers gains less. A sum of ten numbers takes {ms("gpu", "small")} ms, because the program sends the work, waits, and gets one number back, and that wait costs the same for ten numbers as for a million.
 
-NumPy is a hard one to beat there: its products go to Apple's own library, which uses a part of the chip made for them. Against narry on the processor, a product is {times("cpu", "gpu", "product")} times as fast on the GPU, and the regression {times("cpu", "gpu", "logistic")} times.
+**The regression learns more slowly on the GPU**, {times("gpu", "cpu", "logistic")} times as slowly as on the processor. The reason is that wait. The optimiser is SciPy's, and it works on the processor: at each of its {mac["ms"]["gpu"]["steps"].getInt} steps it asks for the loss and the slopes, hands back new coefficients, and the numbers travel each time. We counted 98 trips in one fit. Between two trips there is a table times a vector, 10 million products, too little to pay for them. In Nim, [our own regression](../a-model-that-learns-on-a-gpu/) shows the same on small tables, and from which size it turns.
+
+So the GPU is worth asking for when each step is heavy: products of tables, or long formulas over millions of numbers. For a model like this one, on a table like this one, the processor is the better place.
 """
 
 nbNote(&"""
-- Our tests of the GPU, and scikit-learn's {checks["passed"].getInt + checks["wide"].getInt}, on two of GitHub's machines: a Mac, and a Linux whose GPU is played by the processor. They run on every pull request from now on.
-- Without `wgpu`, and without a GPU, the error says so. That is the case on the machines that build the packages for the other systems.
+- Our tests of the GPU, and scikit-learn's {checks["passed"].getInt + checks["wide"].getInt + checks["last"].getInt}, on two of GitHub's machines: a Mac, and a Linux whose GPU is played by the processor. They run on every pull request from now on.
+- Without `wgpu`, and without a GPU, the error says so. That is the case where the packages for the other systems are built.
 - The answers of the regression are the same three ways: {checks["score"].getStr} of the rows right.
-- WINDOWS
+- Our 17 tests of the GPU pass on GitHub's Windows machine too, where Windows plays a GPU with the processor. The backend had never been tried on Windows. scikit-learn's tests were not run on the GPU there.
 - Not checked: a card of NVIDIA's or AMD's, and a Mac with an Intel processor.
 """, nkDone, "What was checked, and what was not")
 

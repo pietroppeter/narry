@@ -1,0 +1,41 @@
+{
+ "about": "What time.py printed on GitHub's Mac (macos-15, 27 December 2026), in milliseconds.",
+ "system": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+ "processor": "arm",
+ "cores": 3,
+ "ms": {
+  "numpy": {
+   "small": 0.002,
+   "formula": 14.775,
+   "product": 29.4,
+   "columns": 7.453,
+   "logistic": 123.945,
+   "score": 0.96939,
+   "steps": 15,
+   "ridge": 658.757,
+   "pca": 21.929
+  },
+  "cpu": {
+   "small": 0.033,
+   "formula": 22.744,
+   "product": 395.097,
+   "columns": 12.209,
+   "logistic": 187.346,
+   "score": 0.96939,
+   "steps": 15,
+   "ridge": 3240.341,
+   "pca": 87.959
+  },
+  "gpu": {
+   "small": 1.573,
+   "formula": 12.862,
+   "product": 23.505,
+   "columns": 14.038,
+   "logistic": 530.671,
+   "score": 0.96939,
+   "steps": 15,
+   "ridge": 4344.677,
+   "pca": 50.14
+  }
+ }
+}

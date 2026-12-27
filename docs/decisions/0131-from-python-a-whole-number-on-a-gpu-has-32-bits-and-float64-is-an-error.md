@@ -27,6 +27,6 @@ In Nim nothing changes: a dtype that is named and missing is an error there.
 
 ## Consequences
 
-- 755 of the 770 tests pass. Of the other 15, 12 are in functions of scikit-learn that hand back `float64` on any device but PyTorch's name for a Mac's GPU, and 3 want complex numbers.
+- 755 of the 770 tests pass on Linux, and 753 on a Mac, where two stop in the last digits of `float32`. Of the other 15, 12 are in functions of scikit-learn that hand back `float64` on any device but PyTorch's name for a Mac's GPU, and 3 want complex numbers.
 - A sum of whole numbers on the GPU may pass 2 billion and wrap around, as it does in Nim.
 - The package `wgpu` brings the library, and its version is tied to the one the backend is written for: the two move together.
