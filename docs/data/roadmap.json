@@ -1853,7 +1853,7 @@
           "kind": "research",
           "title": "The ways to offer a library to Python",
           "gives": "nimpy, ctypes, cffi, nanobind and others: what each way to call Nim from Python gives, and what it costs.",
-          "what": "Asked by Pietro (25 December 2026), as research for uv-add-nimlang: what nimpy gives and costs beside ctypes, and the other ways there are (cffi, Python's stable ABI, HPy, nanobind and what they do that nimpy does not, a door for Nim written on the stable ABI). Also genny (https://github.com/treeform/genny; Pietro, 26 December 2026): from one description of a Nim library it writes a C interface and doors for Python (ctypes), Node, C, C++, Zig and Nim, and with -d:gennyPythonNative a Python extension module. Can it describe narry, whose door is a handle on an array, written by hand in src/narry/capi.nim? What does it do with borrowed memory, errors and Nimony? With it, a JavaScript and a Node library of narry could come beside the Python one (Pietro, 27 December 2026: we'll see). Does it save work for the libraries that come after narry? For each: what one writes, the time of a call, how it follows new versions of Python and the free-threaded one, how errors and arrays cross, how many wheels it takes. It starts from the two doors of the post narry for Python and from the two items on nimpy of the page Upstream debt, and looks for the cause of the crash.",
+          "what": "Asked by Pietro (25 December 2026), as research for uv-add-nimlang: what nimpy gives and costs beside ctypes, and the other ways there are (cffi, Python's stable ABI, HPy, nanobind and what they do that nimpy does not, a door for Nim written on the stable ABI). Also genny (https://github.com/treeform/genny; Pietro, 26 December 2026): from one description of a Nim library it writes a C interface and doors for Python (ctypes), Node, C, C++, Zig and Nim, and with -d:gennyPythonNative a Python extension module. Can it describe narry, whose door is a handle on an array, written by hand in src/narry/capi.nim? What does it do with borrowed memory, errors and Nimony? With it, a JavaScript and a Node library of narry could come beside the Python one (Pietro, 27 December 2026: we'll see). Does it save work for the libraries that come after narry? For each: what one writes, the time of a call, how it follows new versions of Python and the free-threaded one, how errors and arrays cross, how many wheels it takes. It starts from the two doors of the post narry for Python and from the two items on nimpy of the page Upstream debt, and looks for the cause of the crash. Also, found by the side quest A playground in Python: a way to take an array's numbers out without NumPy, `bytes(x)` or `memoryview(x)`, which today needs a private method.",
           "done_when": "The post ships with each way tried on the same small Nim library, says when to take which, and lists what nimlang and nimpy could gain. Nothing is sent without Pietro's yes.",
           "status": "planned"
         },
@@ -2933,7 +2933,10 @@
         "gives": "A page where you change a few lines of Python, and a snow crystal, a game of life or a drum answers.",
         "done_when": "The post and the page ship, every program runs with narry in a browser at the width of a phone, a link brings back the program it was made from, and the post says what it taught narry.",
         "owner": "Build a Python playground for narry",
-        "status": "started"
+        "status": "done",
+        "beside": "6",
+        "post": "a-playground-in-python",
+        "pr": "PRNUM"
       }
     ]
   }

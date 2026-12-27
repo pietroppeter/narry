@@ -340,6 +340,9 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   - **It runs in a web page too**, in Pyodide, which PyScript stands on (the post *narry in PyScript*): `hatch_build.py` has a branch for it, and the job `pyodide` of `wheels.yml` builds that wheel and runs the
     tests on it. An address and an `int` have 32 bits there and nothing starts a thread: in `door.nim` read a number that may be larger with `getBiggestInt`, and mark a test that starts threads with `needs_threads`.
     A release puts it on PyPI with the others (Pietro, 27 December 2026).
+  - **A page that runs Python does it in a worker**, with `docs/playground/pyworker.nim`: the page still answers while Python computes, and a program that never ends can be stopped. The page *Playground* (`docs/playground.nim`) has its
+    programs in `docs/playground/programs/`, a file each, listed in `app.nim`: short lines, for a phone, and `name = 0.40     # 0.30 to 0.90` makes a slider. A drawing that a program gives is cleaned before it enters the page (`drawing` in
+    `app.nim`), because a program may come with a link from anybody. After a change, run `node docs/devlog/data/a_playground_in_python/safari.mjs SITE` on a Mac: it presses everything in Safari.
   - **What narry has beyond the standard goes there too** (decision 0130): a step that adds something of the kind says whether Python gets it. Its name and arguments are NumPy's or SciPy's where they have one,
     even where narry in Nim says it another way (`ix_` is `blockAt`), and it is listed in the README under *Beyond the standard*. A generator is a handle as an array is; `say` answers with text.
   - **The GPU backend is in every wheel but the one for a web page, and WebGPU's library in none**: `_library.py` finds it in the package `wgpu` (the extra `gpu`) and `gpuLibrary` opens it. When `tools/gpu.sh` moves to another version, `wgpu` moves
@@ -916,6 +919,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   side_quests.nim       the page Side quests: guidelines, and the planned ones
   two_compilers.nim     the page Nim 2 and Nimony: what differs, as we find it
   in_python.nim         the page narry in Python, from python/README.md
+  playground.nim        the page Playground; playground/ has its programs, what Python knows of the page, and the worker that runs it
   upstream.nim          the page Upstream debt: what could move to another project, from data/upstream.json
   switches.nim          the page Switches: the compile switches the library reads
   backends.nim          the page Backends: the ones there are, what each can do, how a program adds one
@@ -1079,7 +1083,7 @@ nbSave
   two, at most as long as *Nim 2 and Nimony*), the mode switch and GitHub. No page says that it is dated or kept up to date.
 - No remote assets: fonts, scripts and styles are in `docs/assets/`. `-d:singleFile` inlines
   them, for a page that must work alone.
-- A living page (home, user guide, narry in Python, roadmap, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, decisions, human decisions, this one)
+- A living page (home, user guide, narry in Python, playground, roadmap, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, decisions, human decisions, this one)
   is kept up to date and reads its data from `docs/data/`. A new living page gets a line in `sitePages` (`docs/site.nim`): its card on the home page and its line in `llms.txt`, in the group of the question a reader brings: *Use it*, *Follow the work* or *How it is made*.
 - Every link leads somewhere. Pages are served as `<name>/index.html`, so a post links the
   roadmap as `../../roadmap/` and another post as `../<slug>/`. After building the pages,

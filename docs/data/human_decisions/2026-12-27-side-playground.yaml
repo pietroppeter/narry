@@ -1,0 +1,9 @@
+# A place to play with narry in Python.
+- at: 2026-12-27 12:49
+  phase: 6
+  about: side quests
+  context: "Phase 6 had one side quest. Five ideas were offered, one of them a page where a few lines of Python grow a snow crystal."
+  decision: "Build the page with the Python interpreter in it, to play with things the project has made."
+  kind: steer
+  weight: own
+  source: 97YgUA6WVzznFa9Nctoexe
