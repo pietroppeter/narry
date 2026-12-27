@@ -1,0 +1,18 @@
+# How the guide for agents is tried.
+- at: 2026-12-27 13:12
+  phase: 6
+  about: docs
+  context: "The guide had to be tried by agents new to narry: helpers inside the thread, separate Claude processes, or none. The thread advised helpers."
+  decision: "Separate processes, the stricter test. They could not sign in on the cloud machine."
+  kind: grant
+  weight: chose
+  asked: "How should the guide for agents be tested with an agent that is new to narry?"
+  source: UqTDanMgN62dDvUXhSyG4C
+- at: 2026-12-27 13:15
+  phase: 6
+  about: docs
+  context: "Claude Code has no sign-in on the cloud machine, so separate processes stop at once."
+  decision: "Helpers in the thread now, and more ignorant agents later, on the Mac."
+  kind: grant
+  weight: own
+  source: Q7MFbVXXB1hkgpDryVQANT

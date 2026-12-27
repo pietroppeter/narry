@@ -1654,8 +1654,10 @@
           "gives": "What a coding agent needs to know to write a program with narry: the idioms, the traps, and where the rest is.",
           "what": "A living page for a coding agent asked to write a program with narry, as the page For agents building narry is for one changing the library: how to add it to a project, the few idioms to follow, the traps agents meet, and where the Reference and the user guide answer the rest. It holds what those pages do not say and copies neither. From Docs that agents can read (decision 0031): it is written as a skill, skills/narry/SKILL.md; the page is that file rendered, as For agents building narry is AGENTS.md rendered, the same file installs in an agent (the repository as a plugin, as tabelline), and a rule enters it with a case that fails without it. A step down the road (Pietro, 24 December 2026): it comes after the user guide, when there is enough to use. Tried first by helpers of the thread that writes it, which know the project's rules; agents that know nothing of narry try it on Pietro's Mac later (27 December 2026), and the guide does not wait for them.",
           "done_when": "The page builds, its examples run in CI, an agent that has only the page writes a small program that compiles on Nim and on Nimony, and the page has its card on the home page under Use it.",
-          "status": "started",
-          "owner": "Set up the narry stage"
+          "status": "done",
+          "owner": "Set up the narry stage",
+          "post": "a-guide-for-agents",
+          "pr": 381
         },
         {
           "id": "build-up-replayed",
@@ -1664,7 +1666,8 @@
           "gives": "A slider that goes through the history of the project, while the parts of the library light up.",
           "what": "Proposed by Pietro (26 December 2026): a look back in which the reader moves through time and sees the parts of the library light up. The history is already there: every version of docs/data/roadmap.json and docs/data/coverage.json is in git, with its hour. A slider goes from the first commit to the release; the steps of each phase and the functions of the standard turn from planned to done, and the posts and the releases appear when they came. The figure is Nim compiled by nim js, as the others are, on data copied into the post's folder.",
           "done_when": "The post is on the site, the slider works at 390px in both modes, the last position agrees with the roadmap and the coverage map of that day, and the home page can hand its phases over to it.",
-          "status": "planned"
+          "status": "started",
+          "owner": "Set up the narry stage"
         },
         {
           "id": "home-for-users",
@@ -2357,8 +2360,10 @@
         "gives": "Type a formula of x and y, and see its hills and valleys in colour, to move and zoom with a finger.",
         "done_when": "The post ships, a formula typed on a phone becomes a picture that moves and zooms with a finger, a formula with a mistake says where the mistake is, the ways to run a typed formula are timed, and it says what it taught narry.",
         "owner": "Type a formula, see its landscape",
-        "status": "planned",
-        "next": 4
+        "status": "done",
+        "beside": "6",
+        "post": "type-a-formula",
+        "pr": "379"
       },
       {
         "id": "side-formula-slope",
@@ -2438,12 +2443,23 @@
         "id": "side-deep-zoom",
         "kind": "side",
         "title": "A map of Julia sets, and how deep it goes",
-        "what": "Proposed by A Mandelbrot set, broadcast. Widened by Pietro on 27 December 2026 to a full explorer, of Julia sets as well as the Mandelbrot set, with a look first at the good explorers there are, for what to take from them. Zoom until two neighbouring points are the same float64, and see the picture break; then the same with float32, which breaks far sooner. What a dtype holds, seen instead of told. It takes in the quest The paths of the points that leave: mark every place a point passes through on its way out, and the marks make another picture, the Buddhabrot.",
+        "what": "Proposed by A Mandelbrot set, broadcast. Widened by Pietro on 27 December 2026 to a full explorer, of Julia sets as well as the Mandelbrot set, with a look first at the good explorers there are, for what to take from them. Zoom until two neighbouring points are the same float64, and see the picture break; then the same with float32, which breaks far sooner. What a dtype holds, seen instead of told.",
         "gives": "An explorer for a finger: the Mandelbrot set, the Julia set of every point of it, and a zoom that goes on after the numbers run out of digits.",
         "done_when": "The post ships, the explorer works with a finger on a phone, its code runs when the page is built, and it says what it taught narry.",
         "owner": "Explore fractals, Mandelbrot and Julia sets",
-        "status": "started",
-        "next": 6
+        "status": "done",
+        "beside": "6",
+        "post": "a-map-of-julia-sets",
+        "pr": "380"
+      },
+      {
+        "id": "side-buddhabrot",
+        "kind": "side",
+        "title": "The paths of the points that leave",
+        "what": "Proposed by A Mandelbrot set, broadcast, and again by A map of Julia sets, which left it out. For every point that leaves the Mandelbrot set, mark each place it passes through on its way out: the marks make another picture, the Buddhabrot. It adds many times at the same place, which a write at a list of places does not do and the standard has no name for (NumPy has `add.at` and `bincount`).",
+        "gives": "The other picture that hides in the Mandelbrot set, made of the paths of the points that leave.",
+        "done_when": "The post ships, the picture is made by narry, and it says how the marks are added up.",
+        "status": "planned"
       },
       {
         "id": "side-small-pictures",

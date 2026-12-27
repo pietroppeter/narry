@@ -48,6 +48,7 @@ functions exist and NumPy for the values they return (`reference/PIN` has the ve
 - [Switches](https://pietroppeter.github.io/narry/switches/): the compile switches, and what is tested.
 - [Decisions](https://pietroppeter.github.io/narry/decisions/): every choice, short and dated.
 - [Devlog](https://pietroppeter.github.io/narry/devlog/): every step, explained.
+- [For agents using narry](https://pietroppeter.github.io/narry/for-agents/): the skill in `skills/narry/`, for a coding agent that writes a program with narry. In Claude Code: `claude plugin marketplace add pietroppeter/narry`, then `claude plugin install narry@narry`.
 - [For agents building narry](https://pietroppeter.github.io/narry/agents/): the working rules (`AGENTS.md`).
 
 ## Working on it

@@ -154,6 +154,7 @@ standard's {total} names are done.
 To write a program with narry. These files are Markdown or JSON, made from the source, and
 each is short enough to be read whole.
 
+- [For agents using narry](for-agents/index.md): read this first; how to work, what stops a program from compiling and what to write in its place, and NumPy's functions that narry does not have
 - [User guide](guide/index.md): where to start; how to make an array, read and change it with brackets, compute with operators and functions, and why the syntax is what it is, with examples that are run on Nim 2, on JavaScript and on Nimony
 - [Reference, the index](api/index.md): every module and one line for each of the {nNames} exported names; start here to find a name
 """

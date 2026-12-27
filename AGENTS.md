@@ -105,7 +105,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   update the page in the pull request that learns something about side quests. **A finished quest proposes at most one new one**, only if it is
   better than one already in the pool, and **the list is cleaned up at the plan and at the milestone of each phase**: alike quests are merged, answered ones dropped, and one that the clean-ups of two different phases
   passed over leaves (Pietro, 26 December 2026). What leaves goes to `docs/data/side_quests_gone.json`, with its reason.
-- **A release** (decision 0077): bump `narry.nimble`, `src/narry/version.nim` and `tests/test_version.nim`, add the
+- **A release** (decision 0077): bump `narry.nimble`, `src/narry/version.nim`, `.claude-plugin/plugin.json` and `tests/test_version.nim`, add the
   section of `CHANGELOG.md`, run `nim r tools/installcheck.nim` and `sh tools/lengi.sh`, and merge. `vX.Y.Z` is tagged on a green
   `main` when Pietro says so: he publishes the release on GitHub, which makes the tag. Send him the address of the release page with only the tag and the title in it,
   and the notes apart, as a block to copy (an address that holds the notes too does not work).
@@ -678,6 +678,15 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   by a module that is in, with its doc comment under that line (`export dispatch.Backend` in
   `backend.nim`): it is how a name that a macro writes is documented.
 
+## The skill for agents that use narry
+
+- `skills/narry/SKILL.md` is what a coding agent reads before it writes a program with narry. The page *For agents using narry* (`docs/for_agents.nim`) is that file, and `.claude-plugin/`
+  makes the repository a plugin of Claude Code. **It holds only what the docs do not say**: how to work, what stops a program, how to port one from NumPy. A name's signature is in the Reference, a reason in the user guide.
+- **A rule enters it with evidence**: somebody, an agent or you, was stopped or got it wrong. Each says what to write, not only what to avoid. When narry stops needing a rule, the rule leaves in the same pull request.
+- Every ```` ```nim ```` block that imports narry is a whole program with its ```` ```text ```` block after it: `nim r tools/skillexamples.nim` (in CI) runs them on Nim, and on Nimony when the block says `nimony`.
+- `skills/narry/evals/` has a NumPy program for each case, the request, and the numbers it prints; `nim r tools/skillevals.nim <case> <folder>` judges the `program.nim` an agent wrote. The post *A guide for agents* says how agents new to narry
+  were asked. Such a test starts other Claude processes: ask Pietro first, each time.
+
 ## The user guide
 
 - The page *User guide* (`docs/guide.nim`, served at `guide/`) is where a user starts: a
@@ -875,6 +884,7 @@ reference/differences/  where Nim 2 and Nimony differ: a small program each, wit
 examples/               programs written with narry, a folder per library they follow: scipy/elementwise.nim (roots and minima), scipy/optimize.nim, scipy/special.nim, scipy/linalg.nim (triangles, a Cholesky factor, least squares), scikit_learn/logistic_regression.nim, scikit_learn/pca.nim, scikit_learn/linear_regression.nim
 formulas/               real formulas: formulas.nim (in narry), formulas.json (in NumPy, written by tools/formulas.py)
 guide/                  the examples of the user guide: a program per section, and what each example prints (.txt)
+skills/narry/           the skill for agents that use narry, and the cases it is tried on; .claude-plugin/ lets an agent install it
 tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drift.nim, sync_review.sh
   reference.py          asks NumPy and writes reference/values/ (uv)
   reference_complex.py  the cases of complex numbers, run by reference.py in a process of its own
@@ -901,6 +911,8 @@ tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drif
   gpu.sh                nim with the GPU backend: fetches wgpu-native, gives the flags
   browser.sh            runs the tests, or a program, in Chrome, Firefox and Safari, on the CPU backend
   page.sh               runs a test in a browser with the GPU backend (page/ opens the browser and says what the page says)
+  skillexamples.nim     runs the examples of skills/narry/SKILL.md, on Nim and on Nimony
+  skillevals.nim        judges a program an agent wrote for a case of skills/narry/evals/
   guide.nim             runs the examples of guide/ on the three targets; the same examples as a program for a browser
   agentfiles.nim        checks llms.txt and the files it leads to: links, length, every page named
   humandecisions.nim    reads the human decisions with yammy; --check checks every entry
@@ -916,6 +928,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   data/roadmap.json     the roadmap
   data/coverage.json    every function of the standard and its status; coverage.nim is its page
   decisions/NNNN-*.md   the decision records; decisions.nim is their page
+  for_agents.nim        the page For agents using narry: skills/narry/SKILL.md, for a person and as Markdown
   guide.nim             the page User guide: where a user starts; shows the examples of guide/
   benchmark.nim         the page Benchmark: narry beside NumPy, the last run of tools/bench/run.py on each machine
   benchmarks.nim        reads a run of the benchmark and draws it, for the page and for the posts

@@ -12,6 +12,7 @@ docs/llms.txt
 docs/api/
 docs/coverage/index.md
 docs/guide/index.md
+docs/for-agents/index.md
 _site/
 # compiled binaries
 docs/all

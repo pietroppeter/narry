@@ -1,0 +1,139 @@
+machine | Intel(R) Xeon(R) Processor @ 2.10GHz | Nim 2.4.4 | gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 | Node v22.24.0
+C | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1 | 4505.96
+C | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1 | 1312.71
+C | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1 | 1265.46
+C | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 9 | 537.81
+C | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 9 | 220.55
+C | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 9 | 176.26
+C | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 100 | 56.11
+C | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 100 | 64.77
+C | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 100 | 24.51
+C | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1024 | 11.50
+C | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1024 | 47.69
+C | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1024 | 10.05
+C | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 10000 | 7.26
+C | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 10000 | 44.42
+C | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 10000 | 8.29
+C | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 99856 | 6.57
+C | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 99856 | 44.87
+C | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 99856 | 8.33
+C | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1000000 | 9.28
+C | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1000000 | 60.44
+C | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1000000 | 17.58
+C | arrays | sin(x) * cos(y) | 99856 | 0.43
+C | each | sin(x) * cos(y) | 99856 | 26.17
+C | arrays | sin(x * y) | 99856 | 8.45
+C | each | sin(x * y) | 99856 | 20.07
+C | arrays | x^2 - y^2 | 99856 | 0.22
+C | each | x^2 - y^2 | 99856 | 13.52
+C | arrays | sin(5a) * r * e^(-r) | 99856 | 52.05
+C | each | sin(5a) * r * e^(-r) | 99856 | 75.91
+C | paint arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 99856 | 78.40
+C | paint each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 99856 | 36.39
+Node | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1 | 11583.76
+Node | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1 | 5745.46
+Node | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1 | 5664.66
+Node | engine | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1 | 6448.10
+Node | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 9 | 1526.86
+Node | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 9 | 895.36
+Node | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 9 | 749.00
+Node | engine | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 9 | 745.47
+Node | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 100 | 179.89
+Node | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 100 | 298.61
+Node | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 100 | 130.17
+Node | engine | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 100 | 106.92
+Node | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1024 | 48.32
+Node | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1024 | 284.97
+Node | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1024 | 59.20
+Node | engine | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1024 | 56.92
+Node | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 10000 | 41.98
+Node | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 10000 | 244.11
+Node | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 10000 | 50.81
+Node | engine | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 10000 | 49.45
+Node | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 99856 | 57.33
+Node | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 99856 | 292.02
+Node | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 99856 | 116.08
+Node | engine | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 99856 | 58.91
+Node | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1000000 | 61.50
+Node | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1000000 | 358.82
+Node | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1000000 | 78.61
+Node | engine | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1000000 | 90.71
+Node | arrays | sin(x) * cos(y) | 99856 | 4.88
+Node | each | sin(x) * cos(y) | 99856 | 238.17
+Node | arrays | sin(x * y) | 99856 | 26.23
+Node | each | sin(x * y) | 99856 | 116.11
+Node | arrays | x^2 - y^2 | 99856 | 4.67
+Node | each | x^2 - y^2 | 99856 | 97.94
+Node | arrays | sin(5a) * r * e^(-r) | 99856 | 166.62
+Node | each | sin(5a) * r * e^(-r) | 99856 | 353.12
+Node | paint arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 99856 | 730.80
+Node | paint each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 99856 | 182.97
+C | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1 | 6850.50
+C | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1 | 2015.75
+C | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1 | 1963.78
+C | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 9 | 871.82
+C | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 9 | 311.56
+C | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 9 | 278.12
+C | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 100 | 88.07
+C | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 100 | 83.57
+C | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 100 | 40.89
+C | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1024 | 18.79
+C | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1024 | 59.58
+C | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1024 | 17.42
+C | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 10000 | 10.70
+C | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 10000 | 55.99
+C | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 10000 | 15.19
+C | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 99856 | 10.46
+C | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 99856 | 56.15
+C | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 99856 | 14.29
+C | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1000000 | 12.60
+C | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1000000 | 61.55
+C | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1000000 | 16.89
+C | arrays | sin(x) * cos(y) | 99856 | 0.45
+C | each | sin(x) * cos(y) | 99856 | 44.09
+C | arrays | sin(x * y) | 99856 | 12.83
+C | each | sin(x * y) | 99856 | 29.56
+C | arrays | x^2 - y^2 | 99856 | 0.38
+C | each | x^2 - y^2 | 99856 | 19.89
+C | arrays | sin(5a) * r * e^(-r) | 99856 | 58.65
+C | each | sin(5a) * r * e^(-r) | 99856 | 99.86
+C | paint arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 99856 | 86.64
+C | paint each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 99856 | 45.31
+Node | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1 | 12541.07
+Node | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1 | 5707.64
+Node | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1 | 5618.57
+Node | engine | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1 | 5366.93
+Node | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 9 | 1572.30
+Node | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 9 | 1134.92
+Node | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 9 | 1154.62
+Node | engine | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 9 | 760.36
+Node | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 100 | 177.80
+Node | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 100 | 554.99
+Node | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 100 | 217.84
+Node | engine | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 100 | 218.92
+Node | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1024 | 51.57
+Node | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1024 | 280.38
+Node | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1024 | 64.56
+Node | engine | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1024 | 63.64
+Node | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 10000 | 43.00
+Node | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 10000 | 220.08
+Node | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 10000 | 90.32
+Node | engine | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 10000 | 83.83
+Node | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 99856 | 89.34
+Node | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 99856 | 478.41
+Node | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 99856 | 108.11
+Node | engine | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 99856 | 99.99
+Node | arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1000000 | 98.25
+Node | each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1000000 | 525.30
+Node | known | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1000000 | 80.18
+Node | engine | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 1000000 | 98.51
+Node | arrays | sin(x) * cos(y) | 99856 | 4.80
+Node | each | sin(x) * cos(y) | 99856 | 195.02
+Node | arrays | sin(x * y) | 99856 | 26.42
+Node | each | sin(x * y) | 99856 | 124.35
+Node | arrays | x^2 - y^2 | 99856 | 4.42
+Node | each | x^2 - y^2 | 99856 | 95.91
+Node | arrays | sin(5a) * r * e^(-r) | 99856 | 256.34
+Node | each | sin(5a) * r * e^(-r) | 99856 | 567.11
+Node | paint arrays | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 99856 | 733.17
+Node | paint each | log(1 + (x^2 + y - 11)^2 + (x + y^2 - 7)^2) | 99856 | 115.22

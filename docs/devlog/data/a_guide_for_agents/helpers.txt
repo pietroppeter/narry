@@ -1,0 +1,19 @@
+What each helper reported, in short, and what the guide did about it.
+
+kmeans, right at the first try on Nim and on Nimony
+  undefined reference to `vectorize_u0__program`, which it never called: three programs of one name were compiled at once -> the advice about --nimcache is for both compilers now
+  bincount was offered only without the empty ones, and the port needs them                                              -> a line with minlength
+  the example of the guide was k-means itself, so the case tried the guide weakly                                         -> the example is another program now, a ranking of pages
+  nothing about a group that stays empty                                                                                  -> a line: the mean of nothing is NaN
+
+signal, right at the first try on Nim and on Nimony
+  the same undefined reference                                                                                            -> the same line
+  a step in a range (x[::100]) was only in the user guide                                                                 -> in the table of spellings
+  a range that leaves the axis fails, where Python's stops at the end                                                     -> in the table
+  hanning is not in narry                                                                                                 -> a line with its formula
+  solve, rfft and rfftfreq were named nowhere, and the sign of the matrix product was used and not explained              -> in the table
+
+fit, right at the first try on Nim and on Nimony
+  it wrote a function of two numbers as one of one, because the guide spoke of one number                                 -> two and three are named
+  NoAnswerError, for a table without an inverse, was only in llms.txt                                                     -> in the table
+  the guide says 0.3 and the site 0.2.1, which has no vectorize                                                           -> the line on installing says it
