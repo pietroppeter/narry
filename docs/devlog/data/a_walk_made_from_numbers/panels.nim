@@ -85,10 +85,64 @@ proc layersPanel*(b: Board; sound: Array): string {.raises: ArrayError.} =
     "<p class=\"app-facts\" data-part=\"facts\">" & layersFacts(b) & "</p><div class=\"app-buttons\"><button type=\"button\" data-play=\"mine\">▶ listen</button></div>" &
     "<div data-part=\"view\">" & seen(sound, "The walk you made") & "</div>"
 
-func guessFacts*(right, asked: int): string =
-  if asked == 0: "<span>No guesses yet</span>" else: "<span><b>" & $right & "</b> right of <b>" & $asked & "</b></span>"
+type Guess* = object
+  ## One sound of the game: what it was, and what was said.
+  isReal*, saidReal*: bool
+
+const
+  gamePage = "https://pietroppeter.github.io/narry/devlog/a-walk-made-from-numbers/#can-you-tell"
+  wasNames = ["it was made", "it was real"]
+  # by what it was, then by what was said: right, or one of the two ways to be wrong
+  squareKinds = [["ok", "fooled"], ["doubted", "ok"]]
+  squareSigns = [["🟩", "🟦"], ["🟨", "🟩"]]
+
+func count(guesses: seq[Guess]; isReal, saidReal: bool): int =
+  for g in guesses:
+    if g.isReal == isReal and g.saidReal == saidReal: inc result
+
+func right*(guesses: seq[Guess]): int = count(guesses, true, true) + count(guesses, false, false)
+
+func byLuck*(right, asked: int): float =
+  ## The chance of at least this many right when every guess is the toss of a coin.
+  var ways = 1.0                # how many ways there are to be right k times
+  for k in 0 .. asked:
+    if k >= right: result += ways
+    ways = ways * float(asked - k) / float(k + 1)
+  result = result / pow(2.0, float(asked))
+
+func odds(chance: float): string =
+  if chance > 0.6: "most of the time" elif chance > 0.4: "about half of the time" else: "about once in " & $int(1.0 / chance + 0.5)
+
+func guessFacts*(guesses: seq[Guess]): string =
+  ## The score, and a square for each guess in one of four places: what it was, beside what was said.
+  result = "<p class=\"app-facts\">"
+  if guesses.len == 0: result.add "<span>No guesses yet: a square for each will come here</span>"
+  else: result.add "<span><b>" & $right(guesses) & "</b> right of <b>" & $guesses.len & "</b></span>"
+  if guesses.len >= 10: result.add "<span>a coin does this well " & odds(byLuck(right(guesses), guesses.len)) & "</span>"
+  result.add "</p><table class=\"app-guesses\"><tr><td></td><th scope=\"col\">you said real</th><th scope=\"col\">you said made</th></tr>"
+  for was in [1, 0]:
+    result.add "<tr><th scope=\"row\">" & wasNames[was] & "</th>"
+    for said in [1, 0]:
+      let n = count(guesses, was == 1, said == 1)
+      result.add "<td><b>" & $n & "</b> " & (if was == said: "right" else: "wrong") & "<span class=\"app-squares\">"
+      for i in 0 ..< n: result.add "<i class=\"" & squareKinds[was][said] & "\"></i>"
+      result.add "</span></td>"
+    result.add "</tr>"
+  result.add "</table>"
+
+func shareText*(guesses: seq[Guess]): string =
+  ## The game as a text to paste: a square for each guess in the order they came, ten in a line.
+  let (reals, mades) = (count(guesses, true, true) + count(guesses, true, false), count(guesses, false, true) + count(guesses, false, false))
+  result = "A walk in the snow: real or made? ❄️\n" & $right(guesses) & " right of " & $guesses.len & "\n"
+  for i, g in guesses:
+    if i mod 10 == 0: result.add "\n"
+    result.add squareSigns[ord(g.isReal)][ord(g.saidReal)]
+  result.add "\n\n🟩 right\n🟦 made, and I said real: " & $count(guesses, false, true) & " of " & $mades &
+    "\n🟨 real, and I said made: " & $count(guesses, true, false) & " of " & $reals & "\n" & gamePage
 
 func guessPanel*(): string =
-  "<div class=\"app-buttons\"><button type=\"button\" data-play=\"guess\">▶ play one</button></div><p class=\"app-note\">Was it…</p><div class=\"app-buttons\">" &
-    "<button type=\"button\" data-guess=\"real\">real snow</button><button type=\"button\" data-guess=\"made\">made</button></div>" &
-    "<p class=\"app-note\" data-part=\"answer\" aria-live=\"polite\">Press <b>play one</b> first.</p><p class=\"app-facts\" data-part=\"score\">" & guessFacts(0, 0) & "</p>"
+  "<div class=\"app-buttons\"><button type=\"button\" data-game=\"next\">▶ play a sound</button><button type=\"button\" data-game=\"again\" disabled>↻ hear it again</button></div>" &
+    "<p class=\"app-note\" data-part=\"answer\" aria-live=\"polite\">Play a sound, then say what it was.</p><div class=\"app-buttons\">" &
+    "<button type=\"button\" data-guess=\"real\" disabled>real snow</button><button type=\"button\" data-guess=\"made\" disabled>made</button></div>" &
+    "<div data-part=\"score\">" & guessFacts(@[]) & "</div><div class=\"app-buttons\"><button type=\"button\" data-game=\"copy\" disabled>copy my result</button>" &
+    "<button type=\"button\" data-game=\"clear\" disabled>start over</button></div><textarea class=\"app-line\" data-part=\"text\" rows=\"9\" readonly hidden aria-label=\"My result\"></textarea>"
