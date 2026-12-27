@@ -1,0 +1,33 @@
+{
+ "about": "Three estimates of Pietro's hours of attention, up to 27 December 2026, 19:40 UTC. Totals only: the times of his messages are private. attention.py says how each is made.",
+ "his_own": [
+  10,
+  20
+ ],
+ "times_known": 440,
+ "likely": {
+  "pause": 15,
+  "before": 5,
+  "sittings": 63,
+  "hours": 21.3
+ },
+ "likely_if_pause_is_10": 19.0,
+ "likely_if_pause_is_20": 23.8,
+ "least": {
+  "pause": 5,
+  "before": 1,
+  "sittings": 118,
+  "hours": 9.8
+ },
+ "words_he_wrote": 14500,
+ "writing_hours": 6.0,
+ "writing_speed": 40,
+ "reading_speed": 238,
+ "posts": 151,
+ "words_in_posts": 400220,
+ "posts_hours": 28.0,
+ "words_in_chat": 180000,
+ "words_in_chat_counted": 73782,
+ "chat_hours": 12.6,
+ "most_hours": 46.6
+}
