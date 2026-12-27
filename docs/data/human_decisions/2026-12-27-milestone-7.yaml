@@ -7,3 +7,23 @@
   kind: steer
   weight: own
   source: HMwPgCTSq8iUqW82AAVVmS
+
+# The two questions at the end of the post, answered on cards.
+- at: 2026-12-27 20:35
+  phase: 6
+  about: side quests
+  context: "43 side quests are planned. By the rule of 26 December, 38 of them would leave, passed over by the clean-ups of two phases that lasted hours."
+  decision: "They all stay, and the rule stops counting how often a quest is passed over."
+  kind: rule
+  weight: ok
+  asked: "Keep all 43 planned side quests on the list?"
+  source: W4LCdkovsaJ8MnXKUboaZB
+- at: 2026-12-27 20:35
+  phase: 6
+  about: roadmap
+  context: "Version 0.3.0 and the word on the Nim forum could come out on the same day, or one after the other."
+  decision: "The release first, and the forum a day or two later."
+  kind: steer
+  weight: ok
+  asked: "Announce 0.3.0 on the Nim forum after the release, or the same day?"
+  source: KamRDhkpmAb7CxKNEE9bVG
