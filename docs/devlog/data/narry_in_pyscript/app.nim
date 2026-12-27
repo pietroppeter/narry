@@ -1,6 +1,7 @@
 ## The figure of the post *narry in PyScript*: a line or a few of Python, run in the page by Pyodide with narry's wheel. Nothing is downloaded until the
 ## first press. Compiled with `nim js` when the page is built.
 import std/[asyncjs, dom, jsffi, strutils]
+import ../../../playground/pyeditor
 
 const
   shown = staticRead("shown.py")
@@ -64,9 +65,12 @@ proc fill(root: Element) =
   let said = root.querySelector(".app-said")
   let drawing = root.querySelector(".app-drawing")
 
+  let paint = editor.coloured()
+
   proc choose(program: string) =
     editor.setValue(program.cstring)
     editor.rows(program.countLines + 1)
+    paint()
   for (name, program) in programs:
     let b = document.createElement("button")
     b.setAttribute("type", "button")
