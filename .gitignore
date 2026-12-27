@@ -23,6 +23,7 @@ tests/arraymancer/test_arraymancer
 tests/gpu/test_gpu
 tests/*.js
 tools/*
+!tools/clips/
 !tools/*.nim
 !tools/*.sh
 !tools/*.py

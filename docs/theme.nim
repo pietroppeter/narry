@@ -363,6 +363,19 @@ h3.numbered::before { content: counter(section) "." counter(part) "\2002"; color
 .cards .note .head a::after { content: " →"; color: var(--secondary); }
 .cards .note p { font-size: .94rem; line-height: 1.45; }
 
+/* things built with narry, as short films: the first large, the others in a grid */
+.clips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem .9rem; margin: 1.4rem 0 .6rem; padding: 0; list-style: none; }
+.clips li { margin: 0; min-width: 0; }
+.clips li:first-child { grid-column: 1 / -1; width: 100%; max-width: 34rem; margin: 0 auto; }
+.clips a { display: block; color: var(--ink); text-decoration: none; }
+.clips video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--photo-dark); border: 1px solid var(--line); }
+.clips li:first-child video { aspect-ratio: 80 / 73; }
+.clips b { display: block; margin-top: .45rem; font: 600 .95rem/1.25 var(--display); }
+.clips b::after { content: " →"; color: var(--secondary); }
+.clips span { display: block; margin-top: .15rem; font-size: .88rem; line-height: 1.4; color: var(--muted); }
+.clips-still { margin: 0 0 1.2rem; }
+.clips-still button { min-height: 44px; padding: 0 .8rem; font: 500 .85rem var(--mono); color: var(--ink); background: transparent; border: 1px solid var(--line); cursor: pointer; }
+
 /* something folded away */
 details.fold { margin: 1rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 details.fold > summary { cursor: pointer; padding: .6rem 0; font: 600 .95rem var(--display); min-height: 44px;
@@ -471,6 +484,7 @@ details.built-file > p, p.built-file { font-size: .86rem; overflow-wrap: anywher
   h1 { font-size: 1.95rem; }
   h2 { font-size: 1.32rem; }
   .masthead { gap: .55rem; }
+  .clips { grid-template-columns: repeat(2, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

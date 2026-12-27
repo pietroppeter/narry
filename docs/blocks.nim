@@ -22,6 +22,7 @@
 ## - `nbShown code, printed`: Nim code and what it prints, run elsewhere (the user guide's examples)
 ## - `nbPipeline stages`: the parts of the library as tiles: purple while built, malachite when
 ##   done; with a link each, `(name, status, href)`, the whole tile is the link
+## - `nbClips what, clips`: things built with narry as short films, each a link to the post that tells how it was made
 ## - `nbPhases phases`: the phases of the roadmap, a sheet each, with a small tile for every step; pressed,
 ##   it unfolds the posts of the phase and the steps to do
 ## - `status(s)`: a status as Markdown-safe text for a table cell
@@ -852,6 +853,30 @@ newNbBlock(NbPhases):
     if waiting: legend.add """<li><i class="planned"></i>todo</li>"""
     &"""<ul class="phase-kinds" aria-label="What the colours of the tiles mean">{legend}</ul>""" &
       &"""<ol class="phases" aria-label="The phases of the work and how far each is">{items}</ol>"""
+
+# -------------------------------------------------------------------------------- the short films
+
+type Clip* = object
+  ## A short film of a figure: `docs/assets/hero/<name>.mp4`, its still `<name>.jpg`, and the post it leads to.
+  name*, title*, what*, href*: string
+
+newNbBlock(NbClips):
+  label: string
+  clips: seq[Clip]
+  folder: string
+  toHtml:
+    var items = ""
+    for c in blk.clips:
+      let (film, still) = (blk.folder & "/" & c.name & ".mp4", blk.folder & "/" & c.name & ".jpg")
+      items.add &"""<li><a href="{c.href}"><video src="{film}" poster="{still}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>""" &
+        &"""<b>{esc(c.title)}</b><span>{esc(c.what)}</span></a></li>"""
+    &"""<ul class="clips" aria-label="{esc(blk.label)}">{items}</ul><p class="clips-still" hidden><button type="button">stop the pictures</button></p>"""
+
+template nbClips*(what: string, tclips: seq[Clip]) =
+  ## Things built with narry, each a short silent film that is a link: the first one large, the others in a grid. The
+  ## stills are all that loads with the page; `nbAppScript "clips_app.nim"` plays a film while it is on the screen, and
+  ## not for a reader who asked for less motion.
+  nb.add newNbClips(label = what, clips = tclips, folder = assetHref("hero", nb.doc.filename.string))
 
 template nbPhases*(tphases: seq[PhaseTile], tdevlog = "devlog/") =
   ## The phases, a sheet each: its name, what it gives, the steps under way, and a mosaic with a
