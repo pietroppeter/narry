@@ -76,8 +76,8 @@ jobs:
             build/suites/*.txt
             build/suites/told.json
 
-  # The wheel for a web page: Pyodide, which PyScript stands on (the post narry in PyScript). Its artifact is not called wheels-*, so a release
-  # does not publish it: that waits for Pietro's yes.
+  # The wheel for a web page: Pyodide, which PyScript stands on (the post narry in PyScript). A release publishes it
+  # with the others.
   page:
     name: pyodide
     runs-on: ubuntu-24.04
