@@ -1,4 +1,4 @@
-## devlog: 27 Dec 2026 19:30 perf.18 | The wide product, elsewhere | The product of two tables was fast on one compiler and two makes of processor. Now it is fast on Nimony too, and on a Mac, and we know why not on Linux with an ARM processor.
+## devlog: 27 Dec 2026 12:45 perf.18 | The wide product, elsewhere | The product of two tables was fast on one compiler and two makes of processor. Now it is fast on Nimony too, and on a Mac, and we know why not on Linux with an ARM processor.
 ## kind: performance
 import std/[json, strformat, strutils]
 import nimib

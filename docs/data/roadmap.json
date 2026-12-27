@@ -41,7 +41,7 @@
       "id": "M7",
       "title": "Complete, for Nim and for Python",
       "after": "6",
-      "proof": "One version of the complete library installs in a clean project from Nim's package list and from Python's, runs the examples of the user guide, and passes scikit-learn's array API tests; the effort article and the retrospective are on the site; and the stage is in a form the next library can start from."
+      "proof": "The complete library, as it will be released, installs in a clean project as a Nim package and as a Python one, runs the examples of the user guide, and passes scikit-learn's array API tests; the effort article and the retrospective are on the site; and the stage is in a form the next library can start from."
     }
   ],
   "phases": [
@@ -1652,9 +1652,12 @@
           "kind": "tooling",
           "title": "A guide for agents that use narry",
           "gives": "What a coding agent needs to know to write a program with narry: the idioms, the traps, and where the rest is.",
-          "what": "A living page for a coding agent asked to write a program with narry, as the page For agents building narry is for one changing the library: how to add it to a project, the few idioms to follow, the traps agents meet, and where the Reference and the user guide answer the rest. It holds what those pages do not say and copies neither. From Docs that agents can read (decision 0031): it is written as a skill, skills/narry/SKILL.md; the page is that file rendered, as For agents building narry is AGENTS.md rendered, the same file installs in an agent (the repository as a plugin, as tabelline), and a rule enters it with a case that fails without it. A step down the road (Pietro, 24 December 2026): it comes after the user guide, when there is enough to use.",
+          "what": "A living page for a coding agent asked to write a program with narry, as the page For agents building narry is for one changing the library: how to add it to a project, the few idioms to follow, the traps agents meet, and where the Reference and the user guide answer the rest. It holds what those pages do not say and copies neither. From Docs that agents can read (decision 0031): it is written as a skill, skills/narry/SKILL.md; the page is that file rendered, as For agents building narry is AGENTS.md rendered, the same file installs in an agent (the repository as a plugin, as tabelline), and a rule enters it with a case that fails without it. A step down the road (Pietro, 24 December 2026): it comes after the user guide, when there is enough to use. Tried first by helpers of the thread that writes it, which know the project's rules; agents that know nothing of narry try it on Pietro's Mac later (27 December 2026), and the guide does not wait for them.",
           "done_when": "The page builds, its examples run in CI, an agent that has only the page writes a small program that compiles on Nim and on Nimony, and the page has its card on the home page under Use it.",
-          "status": "planned"
+          "status": "done",
+          "owner": "Set up the narry stage",
+          "post": "a-guide-for-agents",
+          "pr": 381
         },
         {
           "id": "build-up-replayed",
@@ -1663,7 +1666,10 @@
           "gives": "A slider that goes through the history of the project, while the parts of the library light up.",
           "what": "Proposed by Pietro (26 December 2026): a look back in which the reader moves through time and sees the parts of the library light up. The history is already there: every version of docs/data/roadmap.json and docs/data/coverage.json is in git, with its hour. A slider goes from the first commit to the release; the steps of each phase and the functions of the standard turn from planned to done, and the posts and the releases appear when they came. The figure is Nim compiled by nim js, as the others are, on data copied into the post's folder.",
           "done_when": "The post is on the site, the slider works at 390px in both modes, the last position agrees with the roadmap and the coverage map of that day, and the home page can hand its phases over to it.",
-          "status": "planned"
+          "status": "done",
+          "owner": "Set up the narry stage",
+          "post": "the-build-up-replayed",
+          "pr": 382
         },
         {
           "id": "home-for-users",
@@ -1684,7 +1690,8 @@
           "gives": "The threads, the hours and the tokens of every phase, beside what was estimated.",
           "what": "The long version of What two releases took, asked by Pietro on the first day: the threads, the hours and the tokens of every phase, his own share, the estimates of the handoff beside what happened, and how the way of working with agents changed on the way.",
           "done_when": "The article is on the site, its numbers come from the logs every thread kept, and it says what we would do otherwise.",
-          "status": "planned"
+          "status": "started",
+          "owner": "Recap what building narry took"
         },
         {
           "id": "the-stage",
@@ -1727,12 +1734,12 @@
           "status": "started"
         },
         {
-          "id": "complete-release",
-          "kind": "release",
-          "title": "The release of the complete library, 0.3.0",
-          "gives": "Version 0.3.0, one for Nim and for Python, rehearsed first on each system.",
-          "what": "One version for Nim and for Python. A rehearsal first: the wheels and the package installed in a clean folder on each system, the examples of the user guide run on both. Then the notes, and what is not done said plainly. Pietro publishes: the version is 0.3.0, 1.0 is kept for the end of the first months with users, and he has the account on PyPI (27 December 2026). Its post, `release.3`, comes with it and says what happened since 0.2, with the snow globe and the sound of snow; the Nim forum hears of narry then (27 December 2026).",
-          "done_when": "`nimble install narry` and `uv add narry` give the same version in a clean folder, and the examples of the guide run on both.",
+          "id": "milestone-7",
+          "kind": "plan",
+          "title": "Milestone M7: complete, for Nim and for Python",
+          "gives": "The proof that the library is complete, the look back at the phase, and what comes after, before the release goes out.",
+          "what": "The post that closes the phase's work and the build-up (decision 0042): the proof, the steps and the side quests of the phase, the look back, and what the upkeep starts with. It comes before the release (Pietro, 27 December 2026), so what it finds can still be mended in 0.3.0. So its proof is a rehearsal: the wheels and the package of the commit to release, installed in a clean folder on each system, with the examples of the user guide run on both. And the awkward lines that programs met, each changed or kept on purpose before the release: `full(5, 0.5)` is refused where `zeros(5)` is not.",
+          "done_when": "The milestone is shown on the page, with the rehearsal, and the home page turns to its users.",
           "needs": [
             "performance-review",
             "python-package",
@@ -1743,23 +1750,23 @@
             "largest-on-a-mac",
             "wide-elsewhere",
             "every-number",
-            "page-words"
+            "page-words",
+            "last-names",
+            "the-stage",
+            "home-for-users",
+            "agents-guide"
           ],
           "status": "planned"
         },
         {
-          "id": "milestone-7",
-          "kind": "plan",
-          "title": "Milestone M7: complete, for Nim and for Python",
-          "gives": "The proof that the library is complete, the look back at the phase, and what comes after.",
-          "what": "The post that closes the phase and the build-up (decision 0042): the proof, the steps and the side quests of the phase, the look back, and what the upkeep starts with.",
-          "done_when": "The milestone is shown on the page, and the home page turns to its users.",
+          "id": "complete-release",
+          "kind": "release",
+          "title": "The release of the complete library, 0.3.0",
+          "gives": "Version 0.3.0, one for Nim and for Python, rehearsed first on each system.",
+          "what": "One version for Nim and for Python, rehearsed in the milestone's post. The notes, and what is not done said plainly. Pietro publishes: the version is 0.3.0, 1.0 is kept for the end of the first months with users, and he has the account on PyPI (27 December 2026). Its post, `release.3`, comes with it and says what happened since 0.2, with the snow globe and the sound of snow; the Nim forum hears of narry then (27 December 2026). The history of the post *The build-up, replayed* is read again (`history.py` in its data folder), so that its slider ends at this release.",
+          "done_when": "`nimble install narry` and `uv add narry` give the same version in a clean folder, and the examples of the guide run on both.",
           "needs": [
-            "last-names",
-            "complete-release",
-            "the-stage",
-            "home-for-users",
-            "agents-guide"
+            "milestone-7"
           ],
           "status": "planned"
         }
@@ -1828,11 +1835,11 @@
         },
         {
           "title": "Everything ready",
-          "why": "The release, then the milestone; the announcement goes out on Pietro's word.",
+          "why": "The milestone, which looks back and rehearses the release, then the release itself; the announcement goes out with it, on Pietro's word.",
           "steps": [
             "performance-review",
-            "complete-release",
-            "milestone-7"
+            "milestone-7",
+            "complete-release"
           ],
           "side": [
             "side-town-under-a-finger"
@@ -1848,7 +1855,8 @@
       "outline": true,
       "open": [
         "How long the phase lasts: a number of months, or until a number of weeks pass without a name that had to change.",
-        "Which library comes next, algy or learny.", "Whether a plotting library comes after them, with Pixie (https://github.com/treeform/pixie) to draw: an idea of Pietro's for the future, not for now (27 December 2026). Plotting libraries are hard, and Pixie already has doors for Python and JavaScript."
+        "Which library comes next, algy or learny.",
+        "Whether a plotting library comes after them, with Pixie (https://github.com/treeform/pixie) to draw: an idea of Pietro's for the future, not for now (27 December 2026). Plotting libraries are hard, and Pixie already has doors for Python and JavaScript."
       ],
       "steps": [
         {
@@ -1856,7 +1864,7 @@
           "kind": "research",
           "title": "The ways to offer a library to Python",
           "gives": "nimpy, ctypes, cffi, nanobind and others: what each way to call Nim from Python gives, and what it costs.",
-          "what": "Asked by Pietro (25 December 2026), as research for uv-add-nimlang: what nimpy gives and costs beside ctypes, and the other ways there are (cffi, Python's stable ABI, HPy, nanobind and what they do that nimpy does not, a door for Nim written on the stable ABI). Also genny (https://github.com/treeform/genny; Pietro, 26 December 2026): from one description of a Nim library it writes a C interface and doors for Python (ctypes), Node, C, C++, Zig and Nim, and with -d:gennyPythonNative a Python extension module. Can it describe narry, whose door is a handle on an array, written by hand in src/narry/capi.nim? What does it do with borrowed memory, errors and Nimony? With it, a JavaScript and a Node library of narry could come beside the Python one (Pietro, 27 December 2026: we'll see). Does it save work for the libraries that come after narry? For each: what one writes, the time of a call, how it follows new versions of Python and the free-threaded one, how errors and arrays cross, how many wheels it takes. It starts from the two doors of the post narry for Python and from the two items on nimpy of the page Upstream debt, and looks for the cause of the crash.",
+          "what": "Asked by Pietro (25 December 2026), as research for uv-add-nimlang: what nimpy gives and costs beside ctypes, and the other ways there are (cffi, Python's stable ABI, HPy, nanobind and what they do that nimpy does not, a door for Nim written on the stable ABI). Also genny (https://github.com/treeform/genny; Pietro, 26 December 2026): from one description of a Nim library it writes a C interface and doors for Python (ctypes), Node, C, C++, Zig and Nim, and with -d:gennyPythonNative a Python extension module. Can it describe narry, whose door is a handle on an array, written by hand in src/narry/capi.nim? What does it do with borrowed memory, errors and Nimony? With it, a JavaScript and a Node library of narry could come beside the Python one (Pietro, 27 December 2026: we'll see). Does it save work for the libraries that come after narry? For each: what one writes, the time of a call, how it follows new versions of Python and the free-threaded one, how errors and arrays cross, how many wheels it takes. It starts from the two doors of the post narry for Python and from the two items on nimpy of the page Upstream debt, and looks for the cause of the crash. Also, found by the side quest A playground in Python: a way to take an array's numbers out without NumPy, `bytes(x)` or `memoryview(x)`, which today needs a private method.",
           "done_when": "The post ships with each way tried on the same small Nim library, says when to take which, and lists what nimlang and nimpy could gain. Nothing is sent without Pietro's yes.",
           "status": "planned"
         },
@@ -1950,6 +1958,18 @@
           "what": "Proposed by Docs that agents can read (option C, for the living pages; decision 0031 took option B and leaves this one open). The user guide and the other living pages are also served as Markdown, each named in the head of its page and linked from llms.txt, with a button on the page to copy it, as Great Docs, ExDoc and pkgdown do. Each block of docs/blocks.nim says how it is written in Markdown. The dated posts stay as they are.",
           "done_when": "The living pages have a Markdown twin that reads well without the page, the button copies it, and a new block cannot be added without its Markdown.",
           "status": "planned"
+        },
+        {
+          "id": "guide-tried",
+          "needs": [
+            "agents-guide"
+          ],
+          "kind": "tooling",
+          "title": "The guide for agents, tried by newcomers",
+          "gives": "What stops a coding agent that has never seen narry, and a guide that answers it.",
+          "what": "The helpers that tried the guide first knew the project's rules. Pietro wants to try more ignorant agents too, on his Mac, where Claude Code is signed in (27 December 2026). Three new processes, each in an empty folder with one program of skills/narry/evals/ and the guide, and the same three without the guide, so that what the guide is worth can be counted. `tools/skillevals.nim` judges what they write. What stops them goes into the guide or, better, out of the library.",
+          "done_when": "Six programs written by agents that knew nothing of narry are judged, with and without the guide, and each thing that stopped them has a line in the guide or a change in the library.",
+          "status": "planned"
         }
       ]
     }
@@ -2000,6 +2020,7 @@
         "kind": "side",
         "title": "Three arrays from first principles: classic, GPU, tracer",
         "what": "What an array is, built three times from nothing: a classic array (a buffer, a shape, strides), a GPU array (the data lives elsewhere and every operation is a request), and a tracer (no data at all: operations are recorded and compiled later). Small enough to read whole, and the reason narry's concepts are split as they are.",
+        "gives": "What an array is, built three times from nothing: in memory, on a GPU, and as a recording with no numbers at all.",
         "done_when": "The post ships, each of the three runs on the page as far as a page can run it, and it says what it taught narry.",
         "status": "planned",
         "next": 1
@@ -2342,8 +2363,10 @@
         "gives": "Type a formula of x and y, and see its hills and valleys in colour, to move and zoom with a finger.",
         "done_when": "The post ships, a formula typed on a phone becomes a picture that moves and zooms with a finger, a formula with a mistake says where the mistake is, the ways to run a typed formula are timed, and it says what it taught narry.",
         "owner": "Type a formula, see its landscape",
-        "status": "planned",
-        "next": 4
+        "status": "done",
+        "beside": "6",
+        "post": "type-a-formula",
+        "pr": "379"
       },
       {
         "id": "side-formula-slope",
@@ -2406,10 +2429,15 @@
           "linalg-factor"
         ],
         "kind": "side",
-        "title": "Draw a digit",
-        "what": "Proposed by A logistic regression like scikit-learn's. The reader draws a digit with a finger, and the regression fitted there says which it is and which pixels decided, with narry compiled for the browser. Draw a 1 one column farther right and watch it become a 9: a regression adds up pixels and knows nothing of shapes. The coefficients and the 1797 digits are in docs/devlog/data/a_logistic_regression_like_scikit_learns/. It takes in the quest Every digit from a few strokes: the same digits as sums of a few shared pictures (svd), with sliders to mix one of your own, and how few pictures are enough to tell a 3 from an 8.",
-        "done_when": "The post ships, the regression reads the reader's digit in the page, and it says what it taught narry.",
-        "status": "planned"
+        "title": "Guess the digit you draw",
+        "what": "Proposed by A logistic regression like scikit-learn's; Pietro picked this form (27 December 2026). The reader draws a digit with a finger. scikit-learn, running on narry's arrays in Python in the page, says which digit it is, how sure it is of each of the ten, and which strokes counted. It learns from 4800 digits that people drew stroke by stroke. It has to work on an iPhone, and to be tried on digits that other people drew.",
+        "gives": "You draw a digit with a finger, and Python in the page guesses it, says how sure it is, and shows which strokes counted.",
+        "done_when": "The post ships, scikit-learn reads the reader's digit in the page from narry's arrays, and it says what it taught narry.",
+        "owner": "Guess the digit you draw",
+        "status": "done",
+        "beside": "6",
+        "post": "guess-the-digit-you-draw",
+        "pr": "373"
       },
       {
         "id": "side-own-columns",
@@ -2423,12 +2451,23 @@
         "id": "side-deep-zoom",
         "kind": "side",
         "title": "A map of Julia sets, and how deep it goes",
-        "what": "Proposed by A Mandelbrot set, broadcast. Widened by Pietro on 27 December 2026 to a full explorer, of Julia sets as well as the Mandelbrot set, with a look first at the good explorers there are, for what to take from them. Zoom until two neighbouring points are the same float64, and see the picture break; then the same with float32, which breaks far sooner. What a dtype holds, seen instead of told. It takes in the quest The paths of the points that leave: mark every place a point passes through on its way out, and the marks make another picture, the Buddhabrot.",
+        "what": "Proposed by A Mandelbrot set, broadcast. Widened by Pietro on 27 December 2026 to a full explorer, of Julia sets as well as the Mandelbrot set, with a look first at the good explorers there are, for what to take from them. Zoom until two neighbouring points are the same float64, and see the picture break; then the same with float32, which breaks far sooner. What a dtype holds, seen instead of told.",
         "gives": "An explorer for a finger: the Mandelbrot set, the Julia set of every point of it, and a zoom that goes on after the numbers run out of digits.",
         "done_when": "The post ships, the explorer works with a finger on a phone, its code runs when the page is built, and it says what it taught narry.",
         "owner": "Explore fractals, Mandelbrot and Julia sets",
-        "status": "started",
-        "next": 6
+        "status": "done",
+        "beside": "6",
+        "post": "a-map-of-julia-sets",
+        "pr": "380"
+      },
+      {
+        "id": "side-buddhabrot",
+        "kind": "side",
+        "title": "The paths of the points that leave",
+        "what": "Proposed by A Mandelbrot set, broadcast, and again by A map of Julia sets, which left it out. For every point that leaves the Mandelbrot set, mark each place it passes through on its way out: the marks make another picture, the Buddhabrot. It adds many times at the same place, which a write at a list of places does not do and the standard has no name for (NumPy has `add.at` and `bincount`).",
+        "gives": "The other picture that hides in the Mandelbrot set, made of the paths of the points that leave.",
+        "done_when": "The post ships, the picture is made by narry, and it says how the marks are added up.",
+        "status": "planned"
       },
       {
         "id": "side-small-pictures",
@@ -2443,6 +2482,7 @@
         "kind": "side",
         "title": "Seven products instead of eight",
         "what": "Proposed by A matrix product that fits the cache. In 1969 Volker Strassen found that two tables of 2 by 2 need seven multiplications, not eight, and so can large tables, cut in four again and again. The story and the trick from scratch, on narry's views; from which size it wins, and what it does to the last digits.",
+        "gives": "Strassen's trick of 1969: two tables multiplied with fewer products, from which size it wins, and what it costs in digits.",
         "done_when": "The post ships, its code runs when the page is built, and it says what it taught narry.",
         "status": "planned",
         "next": 5
@@ -2952,7 +2992,10 @@
         "gives": "A page where you change a few lines of Python, and a snow crystal, a game of life or a drum answers.",
         "done_when": "The post and the page ship, every program runs with narry in a browser at the width of a phone, a link brings back the program it was made from, and the post says what it taught narry.",
         "owner": "Build a Python playground for narry",
-        "status": "started"
+        "status": "done",
+        "beside": "6",
+        "post": "a-playground-in-python",
+        "pr": "376"
       }
     ]
   }

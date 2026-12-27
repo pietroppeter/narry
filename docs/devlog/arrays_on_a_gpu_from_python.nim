@@ -1,4 +1,4 @@
-## devlog: 27 Dec 2026 14:00 build.37 | Arrays on a GPU, from Python | One word moves an array to the graphics card, and scikit-learn follows it there. How a package of one megabyte gets to a GPU, and what a number of 64 bits means on a chip that has none.
+## devlog: 27 Dec 2026 11:15 build.37 | Arrays on a GPU, from Python | One word moves an array to the graphics card, and scikit-learn follows it there. How a package of one megabyte gets to a GPU, and what a number of 64 bits means on a chip that has none.
 ## kind: build
 import std/[json, os, strformat, strutils]
 import nimib
@@ -30,8 +30,8 @@ A *GPU*, the chip that draws a computer's screen, is also good at doing one smal
 ## In short
 
 ```python
-import narry as xp
-x = xp.asarray(table, dtype=xp.float32, device="gpu")
+import narry as ny
+x = ny.asarray(table, dtype=ny.float32, device="gpu")
 ```
 
 - **It is an extra**: `pip install "narry[gpu]"`, from version 0.3.0 on. Who does not ask for it gets the same small package as before.
@@ -61,17 +61,17 @@ The backend itself, compiled into every package, adds a tenth to it: from 1.0 to
 
 WebGPU's chips count in 32 bits. A whole number there goes up to 2,147,483,647, and a fraction has about seven digits, where Python and NumPy have 64 bits for both by default.
 
-In narry, [asking a device for a dtype it lacks is an error](../../decisions/#0115-a-backend-without-64-bits-makes-float32-when-no-dtype-is-asked-for). We began with that rule, ran scikit-learn's tests, and 502 of 770 failed, nearly all on the same thing: `dtype=xp.int64`. Nobody there needs large numbers. They count labels and rows, and `int64` is simply the word for *whole number*.
+In narry, [asking a device for a dtype it lacks is an error](../../decisions/#0115-a-backend-without-64-bits-makes-float32-when-no-dtype-is-asked-for). We began with that rule, ran scikit-learn's tests, and 502 of 770 failed, nearly all on the same thing: `dtype=ny.int64`. Nobody there needs large numbers. They count labels and rows, and `int64` is simply the word for *whole number*.
 
 So whole numbers and fractions now go separate ways:
 
 | A program writes, with `device="gpu"` | It gets | Why |
 |---|---|---|
-| `xp.zeros(3)` | `float32` | it did not say |
-| `xp.zeros(3, dtype=xp.int64)` | `int32` | labels and counts fit |
-| `xp.asarray([2**40]).to_device("gpu")` | `OverflowError` | this one does not fit |
-| `xp.zeros(3, dtype=xp.float64)` | `ValueError` | digits would be lost without a word |
-| `xp.zeros(3, dtype=xp.float32)` | `float32` | it said so |
+| `ny.zeros(3)` | `float32` | it did not say |
+| `ny.zeros(3, dtype=ny.int64)` | `int32` | labels and counts fit |
+| `ny.asarray([2**40]).to_device("gpu")` | `OverflowError` | this one does not fit |
+| `ny.zeros(3, dtype=ny.float64)` | `ValueError` | digits would be lost without a word |
+| `ny.zeros(3, dtype=ny.float32)` | `float32` | it said so |
 
 A whole number that fits loses nothing in 32 bits. A fraction always loses digits, so there the program has to say it. PyTorch, on a Mac, [refuses `float64` too](https://docs.pytorch.org/docs/main/notes/mps.html). JAX turns [everything into 32 bits](https://docs.jax.dev/en/latest/101/default_dtypes.html), fractions included, with a warning when a program named the other.
 """
@@ -88,12 +88,12 @@ nbText: &"""
 scikit-learn does not know narry. It asks an array which functions go with it, and calls those: that is what the [Array API standard](https://data-apis.org/array-api/latest/) is for. So nothing in this program is about a GPU but one word:
 
 ```python
-import narry as xp, sklearn
+import narry as ny, sklearn
 from sklearn.linear_model import LogisticRegression
 
 sklearn.set_config(array_api_dispatch=True)     # and SCIPY_ARRAY_API=1 in the environment
-Xg = xp.asarray(X, dtype=xp.float32, device="gpu")
-yg = xp.asarray(y, dtype=xp.float32, device="gpu")
+Xg = ny.asarray(X, dtype=ny.float32, device="gpu")
+yg = ny.asarray(y, dtype=ny.float32, device="gpu")
 model = LogisticRegression().fit(Xg, yg)
 model.coef_.device                              # 'gpu'
 ```

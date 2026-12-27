@@ -36,6 +36,7 @@
 import std/[json, os, osproc, strutils, strformat, tables, times, algorithm, sequtils, base64]
 import nimib
 import theme, review
+import highlighter
 import tabelline
 import nimaki
 import narry/backend
@@ -85,7 +86,6 @@ func link*(p: Pin): string =
   "the [Array API standard](" & arrayApiUrl & p.arrayApi & "/) " & p.arrayApi & ", NumPy " & p.numpy &
     ", Nim " & p.nim & " and [Nimony](" & nimonyUrl & "/tree/" & p.nimony & ") at `" & p.shortNimony & "`"
 
-func esc*(s: string): string = s.multiReplace(("&", "&amp;"), ("<", "&lt;"), (">", "&gt;"), ("\"", "&quot;"))
 # --------------------------------------------------------------------------------- colour swatches
 
 const colourFunctions = ["rgb(", "rgba(", "hsl(", "hsla(", "hwb(", "lab(", "lch(", "oklab(", "oklch(", "color("]
@@ -199,126 +199,6 @@ func addHeadingIds(html: string, up = false, numbered = false): string =
 
 # --------------------------------------------------------------------------------- highlighting
 
-
-type Lang = object
-  names: seq[string]       ## the tags of a fence
-  keywords, literals: seq[string]
-  comments: seq[string]    ## what starts a comment that runs to the end of the line
-  types: bool              ## Capitalised words are types (or constructors)
-  atSign: bool             ## @words are meta (attributes, decorators, module attributes)
-
-const langs = [
-  Lang(names: @["rust", "rs"], comments: @["//"], types: true,
-       keywords: @["as", "async", "await", "break", "const", "continue", "crate", "dyn", "else", "enum", "extern",
-                   "fn", "for", "if", "impl", "in", "let", "loop", "match", "mod", "move", "mut", "pub", "ref",
-                   "return", "self", "Self", "static", "struct", "super", "trait", "type", "unsafe", "use",
-                   "where", "while"],
-       literals: @["true", "false", "None", "Some", "Ok", "Err"]),
-  Lang(names: @["wgsl"], comments: @["//"], atSign: true,
-       keywords: @["const", "else", "fn", "for", "if", "let", "return", "struct", "var", "while"],
-       literals: @["true", "false"]),
-  Lang(names: @["js", "javascript", "ts", "typescript", "mjs"], comments: @["//"],
-       keywords: @["async", "await", "break", "case", "catch", "class", "const", "continue", "default", "else",
-                   "export", "extends", "for", "from", "function", "if", "import", "in", "instanceof", "let",
-                   "new", "of", "return", "static", "switch", "this", "throw", "try", "typeof", "var", "while", "yield",
-                   "interface", "type", "enum", "readonly", "as", "implements", "private", "public", "keyof"],
-       literals: @["true", "false", "null", "undefined", "Infinity", "NaN"]),
-  Lang(names: @["mermaid", "mmd"], comments: @["%%"],
-       keywords: @["flowchart", "graph", "subgraph", "end", "pie", "title", "showData", "sequenceDiagram",
-                   "participant", "actor", "classDiagram", "stateDiagram", "stateDiagram-v2", "erDiagram",
-                   "gantt", "section", "timeline", "mindmap", "gitGraph", "journey", "quadrantChart", "xychart-beta",
-                   "sankey-beta", "packet-beta", "block-beta", "architecture-beta", "kanban", "radar-beta",
-                   "treemap-beta", "requirementDiagram", "C4Context", "accTitle", "accDescr", "classDef", "class",
-                   "style", "linkStyle", "click", "direction", "note", "loop", "alt", "else", "opt", "par"],
-       literals: @["TB", "TD", "BT", "LR", "RL"]),
-  Lang(names: @["python", "py"], comments: @["#"], atSign: true,
-       keywords: @["and", "as", "assert", "break", "class", "continue", "def", "del", "elif", "else", "except",
-                   "finally", "for", "from", "global", "if", "import", "in", "is", "lambda", "not", "or", "pass",
-                   "raise", "return", "try", "while", "with", "yield"],
-       literals: @["True", "False", "None"]),
-  Lang(names: @["sh", "bash", "shell", "console"], comments: @["#"],
-       keywords: @["if", "then", "else", "elif", "fi", "for", "in", "do", "done", "while", "case", "esac",
-                   "function", "export", "set", "cd"]),
-  Lang(names: @["toml", "yaml", "yml"], comments: @["#"], literals: @["true", "false", "null"]),
-  Lang(names: @["json"], literals: @["true", "false", "null"]),
-  Lang(names: @["julia", "jl"], comments: @["#"], types: true,
-       keywords: @["struct", "mutable", "function", "end", "for", "in", "if", "else", "return", "abstract", "type", "where"],
-       literals: @["true", "false", "nothing"]),
-  Lang(names: @["cpp", "c++"], comments: @["//"], types: true,
-       keywords: @["auto", "const", "for", "if", "else", "return", "template", "class", "struct", "using", "namespace",
-                   "int", "double", "float", "void"],
-       literals: @["true", "false", "nullptr"]),
-  Lang(names: @["fortran", "f90"], comments: @["!"],
-       keywords: @["program", "end", "real", "integer", "dimension", "allocatable", "do", "if", "then", "else", "print",
-                   "implicit", "none", "subroutine", "function", "intent", "in", "out"]),
-  Lang(names: @["r"], comments: @["#"],
-       keywords: @["function", "if", "else", "for", "in", "return"], literals: @["TRUE", "FALSE", "NULL", "NA"]),
-  Lang(names: @["c", "h"], comments: @["//"],
-       keywords: @["break", "case", "const", "continue", "default", "do", "else", "enum", "extern", "for", "goto",
-                   "if", "return", "sizeof", "static", "struct", "switch", "typedef", "union", "while",
-                   "int", "char", "void", "long", "short", "unsigned", "float", "double"],
-       literals: @["NULL", "true", "false"]),
-]
-
-func langOf(name: string): int =
-  for i, l in langs:
-    if name in l.names: return i
-  -1
-
-func highlightOther*(code, lang: string): string =
-  ## A small highlighter for the code that pages show but do not run: keywords, literals,
-  ## strings, numbers, comments, types and function calls, with the classes of the Nim code.
-  ## An unknown language is shown plain.
-  let li = langOf(lang)
-  if li < 0: return esc(code)
-  let l = langs[li]
-  func span(cls, s: string): string = "<span class=\"hljs-" & cls & "\">" & esc(s) & "</span>"
-  const wordStart = {'a'..'z', 'A'..'Z', '_'}
-  const wordChars = wordStart + {'0'..'9'}
-  var i = 0
-  while i < code.len:
-    let c = code[i]
-    var isComment = false
-    for m in l.comments:
-      # a shell `#` is a comment only at the start of a word: `$#` and `a#b` are not
-      if code.continuesWith(m, i) and (m != "#" or i == 0 or code[i - 1] in {' ', '\t', '\n'}): isComment = true
-    if isComment:
-      var j = i
-      while j < code.len and code[j] != '\n': inc j
-      result.add span("comment", code[i ..< j]); i = j
-    elif c == '"' or (c == '\'' and l.names[0] in ["js", "python", "sh", "toml"]):
-      var j = i + 1
-      while j < code.len and code[j] != c and (code[j] != '\n' or c == '"' and l.names[0] in ["rust"]):
-        if code[j] == '\\': inc j
-        inc j
-      j = min(j + 1, code.len)
-      result.add span("string", code[i ..< j]); i = j
-    elif c in {'0'..'9'} and (i == 0 or code[i - 1] notin wordChars):
-      var j = i
-      while j < code.len and (code[j] in {'0'..'9', '_', 'x', 'o', 'b', 'e', 'a'..'f', 'A'..'F'} or
-          (code[j] == '.' and j + 1 < code.len and code[j + 1] in {'0'..'9'})): inc j
-      result.add span("number", code[i ..< j]); i = j
-    elif c == '@' and l.atSign and i + 1 < code.len and code[i + 1] in wordStart:
-      var j = i + 1
-      while j < code.len and code[j] in wordChars: inc j
-      result.add span("meta", code[i ..< j]); i = j
-    elif c in wordStart:
-      var j = i
-      while j < code.len and code[j] in wordChars: inc j
-      let w = code[i ..< j]
-      if w in l.keywords: result.add span("keyword", w)
-      elif w in l.literals: result.add span("literal", w)
-      elif l.names[0] in ["toml"] and (code.continuesWith(":", j) or code.continuesWith(" =", j) or code.continuesWith("=", j)):
-        result.add span("keyword", w)
-      elif l.types and w[0] in {'A'..'Z'}: result.add span("type", w)
-      elif j < code.len and code[j] == '(': result.add span("built_in", w)
-      else: result.add esc(w)
-      i = j
-    elif (c == '|' and code.continuesWith("|>", i)) or (c == '-' and code.continuesWith("->", i)) or
-         (c == '<' and code.continuesWith("<-", i)):
-      result.add span("meta", code[i .. i + 1]); i += 2
-    else:
-      result.add esc($c); inc i
 
 func highlightFences(html: string): string =
   ## Code fences in Markdown, highlighted like the code that ran: Nim with nimib's highlighter,
@@ -930,7 +810,9 @@ type PhaseTile* = object
   steps*: seq[tuple[kind: string, status: Status, post, title, gives: string]]
     ## one for each step, in the order of the roadmap; the kind is its post's, `post` the post's slug or "",
     ## `gives` what a step that is not done will give, in a line, or ""
-  quests*: seq[string]  ## the posts (slugs) of the side quests that ran beside the phase: counted apart, since none was planned
+  quests*: seq[tuple[status: Status, post, title, gives: string]]
+    ## the side quests, counted apart: the ones that ran beside the phase and, in the phase under way, the ones that come next
+  ideas*: tuple[text, href: string]  ## a second link at the end of the sheet, to the side quests nobody has picked yet, or ""
   now*: seq[string]     ## the titles of the steps under way
   posts*: seq[tuple[slug, title, lede, kind, reference: string]]
     ## what the sheet unfolds, in the order they were written, before the steps that are not done
@@ -952,6 +834,12 @@ newNbBlock(NbPhases):
         let link = if row.len > 0: &""" data-row="{esc(row)}"""" else: ""
         &"""<i class="{kind} {($status).replace(' ', '-')}"{link}></i>"""
       func rowOf(post: string): string = (if post in slugs: post else: "")
+      func aheadRow(row, kind, title, gives: string, status: Status): string =
+        ## What is not done yet: its square, its title and, pressed, what it will give.
+        let words = &"""<i class="{kind} {($status).replace(' ', '-')}"></i><span class="words"><span class="ref">{kind}</span> {inline(title)}</span>"""
+        &"""<li class="ahead" data-row="{row}">""" & (
+          if gives.len > 0: &"""<details><summary>{words}</summary><p>{inline(gives)}</p></details></li>"""
+          else: &"""<div class="row">{words}</div></li>""")
       var tiles, quests, ahead = ""
       var done = 0
       for i, s in p.steps:
@@ -961,29 +849,36 @@ newNbBlock(NbPhases):
         if p.unfolds and s.status != stDone:
           let row = "step-" & $(i + 1)
           tiles.add tile(s.kind, s.status, row)
-          let words = &"""<i class="{s.kind} {($s.status).replace(' ', '-')}"></i><span class="words"><span class="ref">{s.kind}</span> {inline(s.title)}</span>"""
-          ahead.add &"""<li class="ahead" data-row="{row}">""" & (
-            if s.gives.len > 0: &"""<details><summary>{words}</summary><p>{inline(s.gives)}</p></details></li>"""
-            else: &"""<div class="row">{words}</div></li>""")
+          ahead.add aheadRow(row, s.kind, s.title, s.gives, s.status)
         else: tiles.add tile(s.kind, s.status, rowOf(s.post))
       if p.quests.len > 0:
         if "side" notin met: met.add "side"
-        for post in p.quests: quests.add tile("side", stDone, rowOf(post))
+        var ran = 0
+        for i, q in p.quests:
+          if q.status == stDone: inc ran
+          else: waiting = true
+          if p.unfolds and q.status != stDone:
+            let row = "quest-" & $(i + 1)
+            quests.add tile("side", q.status, row)
+            ahead.add aheadRow(row, "side", q.title, q.gives, q.status)
+          else: quests.add tile("side", q.status, rowOf(q.post))
+        let counted = (if ran < p.quests.len: $ran & " of " else: "") & count(p.quests.len, "side quest")
         quests = &"""<span class="steps"><span class="mosaic" aria-hidden="true">{quests}</span>""" &
-          &"""<span class="count">{count(p.quests.len, "side quest")}</span></span>"""
+          &"""<span class="count">{counted}</span></span>"""
       let now = if p.now.len > 0: &"""<span class="now">Now: {esc(p.now.join("; "))}</span>""" else: ""
       let name = if p.unfolds: esc(p.title) else: &"""<a href="{esc(p.href)}">{esc(p.title)}</a>"""
       let sheet = &"""<span class="name">{name}</span><span class="gives">{esc(p.gives)}</span>{now}""" &
         &"""<span class="steps"><span class="mosaic" aria-hidden="true">{tiles}</span>""" &
         &"""<span class="count">{done} of {p.steps.len} steps</span></span>{quests}"""
       if p.unfolds:
+        let ideas = if p.ideas.text.len > 0: &""" <a href="{esc(p.ideas.href)}">{esc(p.ideas.text)}</a>""" else: ""
         var rows = ""
         for post in p.posts:
           rows.add &"""<li data-row="{post.slug}"><details><summary><i class="{post.kind} done"></i>""" &
             &"""<span class="words"><span class="ref">{post.reference}</span> {inline(post.title)}</span></summary>""" &
             &"""<p>{inline(post.lede)} <a href="{blk.devlog}{post.slug}/">Read the post</a></p></details></li>"""
-        items.add &"""<li class="{p.status}"><details><summary>{sheet}</summary><ul class="posts" aria-label="The posts of this phase, in the order they were written, then the steps under way and to do">{rows}{ahead}</ul>""" &
-          &"""<p class="more"><a href="{esc(p.href)}">This phase in the roadmap</a></p></details></li>"""
+        items.add &"""<li class="{p.status}"><details><summary>{sheet}</summary><ul class="posts" aria-label="The posts of this phase, in the order they were written, then the steps and the side quests under way and to do">{rows}{ahead}</ul>""" &
+          &"""<p class="more"><a href="{esc(p.href)}">This phase in the roadmap</a>{ideas}</p></details></li>"""
       else: items.add &"""<li class="{p.status}">{sheet}</li>"""
     var legend = ""
     for kind in postKinds:
@@ -996,7 +891,7 @@ template nbPhases*(tphases: seq[PhaseTile], tdevlog = "devlog/") =
   ## The phases, a sheet each: its name, what it gives, the steps under way, and a mosaic with a
   ## small tile for every step, in the colour of its kind (full when done, half full under way, an
   ## outline before), under a legend of the kinds. A sheet that `unfolds` shows its posts when pressed, a row
-  ## each, which unfolds the post's lede and its link (`tdevlog` is the way to the devlog), then the steps that are not done, with what each will give, and `nbAppScript "phases_app.nim"` makes the
+  ## each, which unfolds the post's lede and its link (`tdevlog` is the way to the devlog), then the steps and side quests that are not done, with what each will give, and `nbAppScript "phases_app.nim"` makes the
   ## tiles fly to their rows; any other sheet is a link. `nbPhases loadRoadmap().atAGlance("roadmap/", unfold = true)`.
   nb.add newNbPhases(phases = tphases, devlog = tdevlog)
 

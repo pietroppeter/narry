@@ -1,8 +1,8 @@
 """narry: an array library written in Nim, with the names of the Python array API standard.
 
-    import narry as xp
-    x = xp.asarray([[1.0, 2.0], [3.0, 4.0]])
-    xp.sum(x, axis=0)
+    import narry as ny
+    x = ny.asarray([[1.0, 2.0], [3.0, 4.0]])
+    ny.sum(x, axis=0)
 
 Libraries that take arrays of the standard, such as scikit-learn and SciPy, take narry's. The functions are those of
 https://data-apis.org/array-api/latest/, with the extensions `narry.linalg` and `narry.fft`. The arithmetic is all in Nim: here
@@ -87,7 +87,7 @@ def _fitted(d, device):
 
 def _there(d, device):
     """A dtype that a program named, on a device. A GPU has whole numbers of 32 bits only, and other libraries ask for `int64` without a thought, for labels
-    and for places: there it means `int32` (decision 0131). `float64` is an error: `dtype=xp.float32` says that the last digits may go."""
+    and for places: there it means `int32` (decision 0131). `float64` is an error: `dtype=ny.float32` says that the last digits may go."""
     if d is None or device == "cpu" or d._letter not in "iu" or d.name in _held(device)["held"]:
         return d
     return _named["int32" if d._letter == "i" else "uint32"]
@@ -878,7 +878,7 @@ def gpu_strict(on=True):
 
 
 def ix_(*places):
-    """The crossing of some rows and some columns, to go between brackets: `x[xp.ix_([0, 2], [1, 3])]` is a table of 2 by 2. NumPy's name."""
+    """The crossing of some rows and some columns, to go between brackets: `x[ny.ix_([0, 2], [1, 3])]` is a table of 2 by 2. NumPy's name."""
     rows = [nonzero(p)[0] if p.dtype is _bool else p for p in map(asarray, places)]
     if builtins.any(r.ndim != 1 for r in rows):
         raise ValueError("ix_ takes lists of places, with one axis each")
@@ -912,7 +912,7 @@ class vectorize:
         columns = [_plain(broadcast_to(a, shape)) if isinstance(a, Array) else itertools.repeat(a, count) for a in args]
         answers = [self.f(*numbers) for numbers in zip(*columns)] if columns else [self.f()]
         if self.dtype is None and not answers:
-            raise ValueError("vectorize: no numbers went in, so say the dtype of the answer: otypes=[xp.float64]")
+            raise ValueError("vectorize: no numbers went in, so say the dtype of the answer: otypes=[ny.float64]")
         y = asarray(answers, dtype=self.dtype)
         floats = {a.dtype for a in arrays if a.dtype._letter in "fc"}
         if self.dtype is None and floats and floats <= {_named["float32"], _named["complex64"]} and y.dtype._letter in "fc":

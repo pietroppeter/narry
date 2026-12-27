@@ -96,6 +96,8 @@ pull request.
    ([Heal a picture](../devlog/heal-a-picture/)).
    A figure that moves by itself writes again only what changed, and never its buttons: one drawn anew between
    the finger's down and up is never pressed ([Watch a line learn](../devlog/watch-a-line-learn/)).
+   A figure that follows a finger waits for a tap first, or its reader cannot scroll past it, and it listens on its whole
+   frame: `fingers.nim` has the drag, the pinch and the wheel ([A map of Julia sets](../devlog/a-map-of-julia-sets/)).
    A quest that says why something is slow changes one thing at a time and keeps the rest: a matrix product built the
    whole recommended way looked like a gift of the cache, and most of it came from wider registers
    ([A matrix product that fits the cache](../devlog/a-product-that-fits-the-cache/)).
@@ -103,6 +105,8 @@ pull request.
    with a published value: a wrong edge moved two lists of tones by 1%, which looks like the error of a
    grid, and only their difference gave it away
    ([Two drums that sound the same](../devlog/two-drums-that-sound-the-same/)).
+   A quest that learns from data is tested on data from somewhere else, made the way a reader will make it: a model that read 96 of 100
+   digits of its own collection read 58 of 100 drawn with a finger's strokes ([Guess the digit you draw](../devlog/guess-the-digit-you-draw/)).
 7. **Nothing new in the library for it.** A side quest uses the library as it is. What it
    misses becomes a step of the roadmap, not a quick addition. A quest that needs an array the
    library does not have yet writes a toy in its own data folder
@@ -181,7 +185,7 @@ nbText: &"""
 ### Next up
 
 The short list, in the order they will be taken. A quest that waits for a step of a phase is
-passed over until that step is done.
+passed over until that step is done. The home page shows them in the phase under way.
 """
 questTable(nextUp, numbered = true)
 

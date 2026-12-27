@@ -1,0 +1,8 @@
+# The side quest on the zoom became an explorer.
+- at: 2026-12-27 12:50
+  phase: 6
+  about: side quests
+  context: "Five side quests were offered. One was a zoom into the Mandelbrot set until the numbers run out of digits."
+  decision: "Make it a full explorer, of Julia sets as well as the Mandelbrot set, and first look at the good explorers there are, for what to take from them."
+  kind: steer
+  weight: own

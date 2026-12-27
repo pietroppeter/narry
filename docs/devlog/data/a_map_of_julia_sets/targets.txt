@@ -1,0 +1,3 @@
+Nim 2.4.4, C | map of Julia sets: 979 of 980 points as with all the digits, 0 a turn away, 1 wrong; 0 of 800 differ with arrays
+Nim 2.4.4, JavaScript on Node | map of Julia sets: 979 of 980 points as with all the digits, 0 a turn away, 1 wrong; 0 of 800 differ with arrays
+Nimony fe50052 | map of Julia sets: 979 of 980 points as with all the digits, 0 a turn away, 1 wrong; 0 of 800 differ with arrays

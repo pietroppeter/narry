@@ -78,7 +78,7 @@ const toKnow = """
 - To share an array with another library with no copy, on C: `import narry/dlpack`, then `toDlpack(x)` and `fromDlpack(parcel)`.
 - In a web page (`nim js`), arrays on the GPU of the reader: `import narry/pages`, `await gpuReady()` once, and `await fetch(y)` before reading `y` so that the
   page does not stand still. It gives nothing back: read `y` as everywhere (the page Backends).
-- For Python there is a package, `pip install narry`, from 0.2.1 on (the page *narry in Python*; `import narry as xp`): there the names, the arguments and
+- For Python there is a package, `pip install narry`, from 0.2.1 on (the page *narry in Python*; `import narry as ny`): there the names, the arguments and
   the brackets are Python's and the standard's, and nothing of this list applies.
 - Where an array's numbers live is its backend, a value: `bkCpu` computes, `bkTape` records.
   A program adds its own when it is built (`-d:narryBackends=name`; the page Backends).
@@ -154,6 +154,7 @@ standard's {total} names are done.
 To write a program with narry. These files are Markdown or JSON, made from the source, and
 each is short enough to be read whole.
 
+- [For agents using narry](for-agents/index.md): read this first; how to work, what stops a program from compiling and what to write in its place, and NumPy's functions that narry does not have
 - [User guide](guide/index.md): where to start; how to make an array, read and change it with brackets, compute with operators and functions, and why the syntax is what it is, with examples that are run on Nim 2, on JavaScript and on Nimony
 - [Reference, the index](api/index.md): every module and one line for each of the {nNames} exported names; start here to find a name
 """

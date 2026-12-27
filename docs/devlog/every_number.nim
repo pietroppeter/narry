@@ -1,4 +1,4 @@
-## devlog: 27 Dec 2026 20:30 build.38 | Every number | A function you wrote for one number, called for each number of an array. It is as fast as the loop you would type, and it lets narry have the gamma function at SciPy's speed.
+## devlog: 27 Dec 2026 13:00 build.38 | Every number | A function you wrote for one number, called for each number of an array. It is as fast as the loop you would type, and it lets narry have the gamma function at SciPy's speed.
 ## kind: build
 import std/[json, strformat, strutils, math]
 import nimib
@@ -46,7 +46,7 @@ nbText: &"""
 - **`vectorize(f, x)` calls your function once for each number of an array**, and gives an array of the answers. Two or three arrays broadcast, and a plain number can stand for any of them.
 - **It is as fast as a loop typed by hand**, on Nim 2, on Nimony and in JavaScript.
 - **A gamma function written this way is {t(ns("Nim 2", "gammainc, arrays") / ns("Nim 2", "gammainc, vectorize"))} times as fast as the one written with arrays**, and takes about the time of SciPy's, which is in C++.
-- **Python has it too**, as `xp.vectorize`, at Python's speed.
+- **Python has it too**, as `ny.vectorize`, at Python's speed.
 - **The name is NumPy's.** Pietro chose it.
 
 ## Why arrays are not enough
@@ -87,13 +87,13 @@ nbNote("""
 In Python the same thing is a decorator, as in NumPy:
 
 ```python
-import narry as xp
+import narry as ny
 
-@xp.vectorize
+@ny.vectorize
 def fare(km):
     return 0.0 if km <= 0 else 4 + 1.5 * km if km <= 10 else 19 + 1.1 * (km - 10)
 
-fare(xp.asarray([0.0, 2.0, 10.0, 30.0]))
+fare(ny.asarray([0.0, 2.0, 10.0, 30.0]))
 ```
 
 There each call is a call of Python, so it is a convenience and not a way to be fast. NumPy's own documentation says [the same of its own](https://numpy.org/doc/stable/reference/generated/numpy.vectorize.html).
@@ -116,7 +116,7 @@ The simpler the function, the less there is to gain. On Nim 2:
 
 The last line is the limit. For a few additions the operators win by four times, because they do several numbers with one instruction, and `vectorize` does one after the other.
 
-In Python, a bump on 100,000 numbers takes {t(ns("Python", "bump, xp.vectorize"))} nanoseconds a number with `xp.vectorize` and {t(ns("Python", "bump, np.vectorize"))} with NumPy's. Both are far from the {t(ns("Nim 2", "bump, vectorize"))} of Nim.
+In Python, a bump on 100,000 numbers takes {t(ns("Python", "bump, xp.vectorize"))} nanoseconds a number with `ny.vectorize` and {t(ns("Python", "bump, np.vectorize"))} with NumPy's. Both are far from the {t(ns("Nim 2", "bump, vectorize"))} of Nim.
 
 ## What others call it
 

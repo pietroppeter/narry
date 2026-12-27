@@ -301,3 +301,10 @@ https://doi.org/10.24432/C50P49, Creative Commons Attribution 4.0 International 
 
   docs/devlog/data/a_logistic_regression_like_scikit_learns/digits.txt
     has the 1797 pictures that come with scikit-learn, written as text, one a line.
+
+MNIST digits stroke sequence data, by Edwin D. de Jong (2016), https://github.com/edwin-de-jong/mnist-digits-stroke-sequence-data, made from the
+MNIST digits of Yann LeCun, Corinna Cortes and Christopher J.C. Burges, Creative Commons Attribution-ShareAlike 3.0
+(https://creativecommons.org/licenses/by-sa/3.0/)
+
+  docs/devlog/data/guess_the_digit_you_draw/drawings.txt
+    has 4800 of the digits, drawn again as pictures of 8 by 8. This file, unlike the rest of the repository, is under the same licence, CC BY-SA 3.0.

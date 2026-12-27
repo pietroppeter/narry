@@ -64,7 +64,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   the work has a side quest beside it. The plan checks that everything the phase's milestone
   counts belongs to a step: seven names of the core belonged to none in phase 2. The order is the phase's `order` in the roadmap; a step
   added while the phase runs is added there too.
-- **A phase ends with its milestone step** (decision 0042; Pietro, 24 December 2026). The last step of a phase is of kind `plan` and is named
+- **A phase ends with its milestone step** (decision 0042; Pietro, 24 December 2026). The last step of a phase, before the release if it ends with one (Pietro, 27 December 2026), is of kind `plan` and is named
   after the milestone (`milestone-2`). Its post does four things: it shows the milestone
   reached, with the proof run on the page; it lists what the phase built, its steps and its side quests, each side
   quest with its link and a line on what it found; it looks back at the phase (what went well, what
@@ -105,7 +105,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   update the page in the pull request that learns something about side quests. **A finished quest proposes at most one new one**, only if it is
   better than one already in the pool, and **the list is cleaned up at the plan and at the milestone of each phase**: alike quests are merged, answered ones dropped, and one that the clean-ups of two different phases
   passed over leaves (Pietro, 26 December 2026). What leaves goes to `docs/data/side_quests_gone.json`, with its reason.
-- **A release** (decision 0077): bump `narry.nimble`, `src/narry/version.nim` and `tests/test_version.nim`, add the
+- **A release** (decision 0077): bump `narry.nimble`, `src/narry/version.nim`, `.claude-plugin/plugin.json` and `tests/test_version.nim`, add the
   section of `CHANGELOG.md`, run `nim r tools/installcheck.nim` and `sh tools/lengi.sh`, and merge. `vX.Y.Z` is tagged on a green
   `main` when Pietro says so: he publishes the release on GitHub, which makes the tag. Send him the address of the release page with only the tag and the title in it,
   and the notes apart, as a block to copy (an address that holds the notes too does not work).
@@ -334,6 +334,8 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
 - **Sharing with NumPy and PyTorch is checked from their side** by `docs/devlog/data/the_last_names/python/both_ways.py`, and the standard's own tests by `everywhere.sh` beside it: run both after a change to `dlpack.nim`.
 - **The Python package is in `python/`** (decisions 0073, 0128, 0130 and 0131; the posts *narry in Python*, *More of narry in Python* and *Arrays on a GPU, from Python*). `library/door.nim` calls a function by its name, `library/capi.nim` is the C around it, `src/narry/` is
   Python with ctypes. Its version is `narry.nimble`'s.
+  - **In Python narry is `ny`** (Pietro, 27 December 2026): `import narry as ny` in every page, post, example and doc comment. `xp` is only for code that works with any array library, where it is the standard's word
+    (the package's tests, which are written so, keep it). No example calls a variable `ny`, as programs with a grid do (`nx, ny`): it would hide the module.
   - **No arithmetic in Python**: a value is made in Nim, or it can be wrong there and right here. A new function of the standard is a name in `door.nim`, a line in `__init__.py`, and `tests/test_values.py`
     finds its cases in `reference/values/` by itself.
   - Run its tests with `uv run --project python pytest python/tests`, and `bash python/suites/run.sh WHEEL OUT` (scikit-learn's tests and the standard's; a minute) after a change to what a function answers.
@@ -342,6 +344,10 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   - **It runs in a web page too**, in Pyodide, which PyScript stands on (the post *narry in PyScript*): `hatch_build.py` has a branch for it, and the job `pyodide` of `wheels.yml` builds that wheel and runs the
     tests on it. An address and an `int` have 32 bits there and nothing starts a thread: in `door.nim` read a number that may be larger with `getBiggestInt`, and mark a test that starts threads with `needs_threads`.
     A release puts it on PyPI with the others (Pietro, 27 December 2026).
+  - **A page that runs Python does it in a worker**, with `docs/playground/pyworker.nim`: the page still answers while Python computes, and a program that never ends can be stopped. The page *Playground* (`docs/playground.nim`) has its
+    programs in `docs/playground/programs/`, a file each, listed in `app.nim`: short lines, for a phone, and `name = 0.40     # 0.30 to 0.90` makes a slider. A drawing that a program gives is cleaned before it enters the page (`drawing` in
+    `app.nim`), because a program may come with a link from anybody. After a change, run `node docs/devlog/data/a_playground_in_python/safari.mjs SITE` on a Mac: it presses everything in Safari, and with `iphone` after it, in the iPhone simulator.
+    A box where a reader types Python gets its colours from `docs/playground/pyeditor.nim`. A canvas that numbers are painted on asks for `willReadFrequently`: Safari on a machine without a GPU leaves any other one blank, and says nothing.
   - **What narry has beyond the standard goes there too** (decision 0130): a step that adds something of the kind says whether Python gets it. Its name and arguments are NumPy's or SciPy's where they have one,
     even where narry in Nim says it another way (`ix_` is `blockAt`), and it is listed in the README under *Beyond the standard*. A generator is a handle as an array is; `say` answers with text.
   - **The GPU backend is in every wheel but the one for a web page, and WebGPU's library in none**: `_library.py` finds it in the package `wgpu` (the extra `gpu`) and `gpuLibrary` opens it. When `tools/gpu.sh` moves to another version, `wgpu` moves
@@ -677,6 +683,15 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   by a module that is in, with its doc comment under that line (`export dispatch.Backend` in
   `backend.nim`): it is how a name that a macro writes is documented.
 
+## The skill for agents that use narry
+
+- `skills/narry/SKILL.md` is what a coding agent reads before it writes a program with narry. The page *For agents using narry* (`docs/for_agents.nim`) is that file, and `.claude-plugin/`
+  makes the repository a plugin of Claude Code. **It holds only what the docs do not say**: how to work, what stops a program, how to port one from NumPy. A name's signature is in the Reference, a reason in the user guide.
+- **A rule enters it with evidence**: somebody, an agent or you, was stopped or got it wrong. Each says what to write, not only what to avoid. When narry stops needing a rule, the rule leaves in the same pull request.
+- Every ```` ```nim ```` block that imports narry is a whole program with its ```` ```text ```` block after it: `nim r tools/skillexamples.nim` (in CI) runs them on Nim, and on Nimony when the block says `nimony`.
+- `skills/narry/evals/` has a NumPy program for each case, the request, and the numbers it prints; `nim r tools/skillevals.nim <case> <folder>` judges the `program.nim` an agent wrote. The post *A guide for agents* says how agents new to narry
+  were asked. Such a test starts other Claude processes: ask Pietro first, each time.
+
 ## The user guide
 
 - The page *User guide* (`docs/guide.nim`, served at `guide/`) is where a user starts: a
@@ -874,6 +889,7 @@ reference/differences/  where Nim 2 and Nimony differ: a small program each, wit
 examples/               programs written with narry, a folder per library they follow: scipy/elementwise.nim (roots and minima), scipy/optimize.nim, scipy/special.nim, scipy/linalg.nim (triangles, a Cholesky factor, least squares), scikit_learn/logistic_regression.nim, scikit_learn/pca.nim, scikit_learn/linear_regression.nim
 formulas/               real formulas: formulas.nim (in narry), formulas.json (in NumPy, written by tools/formulas.py)
 guide/                  the examples of the user guide: a program per section, and what each example prints (.txt)
+skills/narry/           the skill for agents that use narry, and the cases it is tried on; .claude-plugin/ lets an agent install it
 tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drift.nim, sync_review.sh
   reference.py          asks NumPy and writes reference/values/ (uv)
   reference_complex.py  the cases of complex numbers, run by reference.py in a process of its own
@@ -900,6 +916,8 @@ tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drif
   gpu.sh                nim with the GPU backend: fetches wgpu-native, gives the flags
   browser.sh            runs the tests, or a program, in Chrome, Firefox and Safari, on the CPU backend
   page.sh               runs a test in a browser with the GPU backend (page/ opens the browser and says what the page says)
+  skillexamples.nim     runs the examples of skills/narry/SKILL.md, on Nim and on Nimony
+  skillevals.nim        judges a program an agent wrote for a case of skills/narry/evals/
   guide.nim             runs the examples of guide/ on the three targets; the same examples as a program for a browser
   agentfiles.nim        checks llms.txt and the files it leads to: links, length, every page named
   humandecisions.nim    reads the human decisions with yammy; --check checks every entry
@@ -907,6 +925,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   all.nim               builds every page in one program; a new page adds its import here, a post nothing
   theme.nim             the look: fonts, colours, every CSS rule
   blocks.nim            the blocks of the pages, the pin, and usePage / usePost
+  highlighter.nim       the colours of code in other languages than Nim, when a page is built and inside a page
   site.nim              the data the living pages share; sitePages, the list of the living pages
   llms.nim              writes llms.txt, the Reference in Markdown and JSON, the coverage map in Markdown
   review.nim            the review mode (tabelline's, changed here), assets/review.js
@@ -914,6 +933,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   data/roadmap.json     the roadmap
   data/coverage.json    every function of the standard and its status; coverage.nim is its page
   decisions/NNNN-*.md   the decision records; decisions.nim is their page
+  for_agents.nim        the page For agents using narry: skills/narry/SKILL.md, for a person and as Markdown
   guide.nim             the page User guide: where a user starts; shows the examples of guide/
   benchmark.nim         the page Benchmark: narry beside NumPy, the last run of tools/bench/run.py on each machine
   benchmarks.nim        reads a run of the benchmark and draws it, for the page and for the posts
@@ -923,6 +943,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   side_quests.nim       the page Side quests: guidelines, and the planned ones
   two_compilers.nim     the page Nim 2 and Nimony: what differs, as we find it
   in_python.nim         the page narry in Python, from python/README.md
+  playground.nim        the page Playground; playground/ has its programs, what Python knows of the page, and the worker that runs it
   upstream.nim          the page Upstream debt: what could move to another project, from data/upstream.json
   switches.nim          the page Switches: the compile switches the library reads
   backends.nim          the page Backends: the ones there are, what each can do, how a program adds one
@@ -1086,7 +1107,7 @@ nbSave
   two, at most as long as *Nim 2 and Nimony*), the mode switch and GitHub. No page says that it is dated or kept up to date.
 - No remote assets: fonts, scripts and styles are in `docs/assets/`. `-d:singleFile` inlines
   them, for a page that must work alone.
-- A living page (home, user guide, narry in Python, roadmap, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, decisions, human decisions, this one)
+- A living page (home, user guide, narry in Python, playground, roadmap, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, decisions, human decisions, this one)
   is kept up to date and reads its data from `docs/data/`. A new living page gets a line in `sitePages` (`docs/site.nim`): its card on the home page and its line in `llms.txt`, in the group of the question a reader brings: *Use it*, *Follow the work* or *How it is made*.
 - Every link leads somewhere. Pages are served as `<name>/index.html`, so a post links the
   roadmap as `../../roadmap/` and another post as `../<slug>/`. After building the pages,

@@ -1,4 +1,4 @@
-## devlog: 27 Dec 2026 16:00 tool.13 | The tests in real browsers | narry's JavaScript is meant for web pages, and until today its tests ran in a program that is not a browser. Now they run in Chrome, Firefox and Safari.
+## devlog: 27 Dec 2026 11:45 tool.13 | The tests in real browsers | narry's JavaScript is meant for web pages, and until today its tests ran in a program that is not a browser. Now they run in Chrome, Firefox and Safari.
 ## kind: tooling
 import std/[json, os, strformat, strutils, algorithm]
 import nimib

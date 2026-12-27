@@ -1,4 +1,4 @@
-## devlog: 27 Dec 2026 18:00 perf.17 | The largest number | Finding the largest of a million numbers was five times slower than NumPy, because of a question asked a million times. Now it is asked beside the work.
+## devlog: 27 Dec 2026 12:20 perf.17 | The largest number | Finding the largest of a million numbers was five times slower than NumPy, because of a question asked a million times. Now it is asked beside the work.
 ## kind: performance
 import std/[json, strformat, strutils]
 import nimib
