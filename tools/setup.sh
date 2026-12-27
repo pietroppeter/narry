@@ -42,7 +42,7 @@ if ! command -v nim >/dev/null 2>&1; then
   curl -sSfL --retry 6 --retry-delay 15 --retry-all-errors -o "$tmp/nim.tar.xz" \
     "https://github.com/nim-lang/nightlies/releases/download/$NIM_NIGHTLY/${NIM_PREFIX:-}$nimArchive"
   case $nimArchive in
-    *.zip) unzip -q "$tmp/nim.tar.xz" -d "$tmp" ;;
+    *.zip) 7z x -y "-o$tmp" "$tmp/nim.tar.xz" >/dev/null ;;   # it goes by what the file is, not by its name
     *) tar -xf "$tmp/nim.tar.xz" -C "$tmp" ;;
   esac
   rm -rf "$NIM_HOME" && mkdir -p "$(dirname "$NIM_HOME")"

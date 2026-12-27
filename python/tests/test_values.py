@@ -116,6 +116,15 @@ def near_as_numbers(h, w, single, epsilons, eps):
     return size > 0 and abs(complex(h.real / size - w.real / size, h.imag / size - w.imag / size)) <= epsilons * eps * abs(complex(w.real / size, w.imag / size))
 
 
+TOP = {True: 3.4028234663852886e38, False: 1.7976931348623157e308}
+
+
+def _largest_beside(case):
+    """The largest size of the two arguments, for each number of the answer."""
+    x1, x2 = (xp.abs(made(v)) if isinstance(v, tuple) else abs(v) for v in case.args.values())
+    return xp.reshape(xp.broadcast_to(xp.maximum(x1, x2), case.out[1]), (-1,)).tolist()
+
+
 def same(case, got):
     dtype, shape, want = case.out
     if got.dtype.name != dtype or got.shape != shape: return f"{got.dtype.name} {got.shape}, NumPy's is {dtype} {shape}"
@@ -126,10 +135,15 @@ def same(case, got):
     parts = lambda row: [p for z in row for p in (z.real, z.imag)] if whole else row
     size = lambda v: abs(v) if math.isfinite(abs(v)) else 0.0
     most = max(map(size, parts(want)), default=0.0)
+    beside = _largest_beside(case) if case.function == "logaddexp" else None
     for i, (h, w) in enumerate(zip(parts(have), parts(want))):
         if ulps(h, w, single) <= case.near["tol"]: continue
         if case.near["signal"] and abs(h - w) <= case.near["signal"] * eps * most: continue
         if whole and case.near["whole"] and near_as_numbers(have[i // 2], want[i // 2], single, case.near["whole"], eps): continue
+        # the last digit of a function of the C library changes with the system, and two cases make it larger (`nearWithAnotherLibrary` in tools/conformance.nim):
+        # `logaddexp`, where a logarithm and the largest argument nearly cancel, and a number so near the end of the range that the next one is infinity
+        if beside and abs(h - w) <= case.near["tol"] * eps * beside[i]: continue
+        if case.near["tol"] and math.isinf(h) and math.isfinite(w) and h * w > 0 and ulps(w, math.copysign(TOP[single], w), single) <= case.near["tol"]: continue
         return f"[{i}] {h!r}, NumPy's is {w!r}"
 
 
