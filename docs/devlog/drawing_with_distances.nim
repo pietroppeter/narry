@@ -1,4 +1,4 @@
-## devlog: 26 Dec 2026 22:40 side.32 | Drawing with distances | A snowy valley to walk around in, with no model and no triangles: one function that says how far away things are, and rays that walk by it. From a circle up.
+## devlog: 26 Dec 2026 22:40 side.32 | Drawing with distances | A snowy valley to walk around in, with no model of it anywhere: one function that says how far away things are, and rays that walk by it. From a circle up.
 ## kind: side
 import std/[strutils, strformat, os, tables, base64]
 import nimib
@@ -40,10 +40,10 @@ block:
 proc ms(what: string): string = wholeNumber(took[what].ms)
 proc asked(what: string): string = insertSep($took[what].asked, ',')
 proc more(a, b: string): string = formatFloat(took[a].ms / took[b].ms, ffDecimal, 1)
-let perRay = took["C those"].asked / pixels["C"]
+let perRay = (took["C those"].asked + pixels["C"] div 2) div pixels["C"]
 
 nbText: """
-There is no model of a landscape in this page, and no picture of one. There is a function. Give it a point in space, and it answers with one number: how far it is to the nearest thing. That is enough to draw this.
+There is no model of a landscape in this page. There is a function. Give it a point in space, and it answers with one number: how far it is to the nearest thing. That is enough to draw this.
 """
 
 nbInteractive("land", landPanel(photo("land.jpg", "A snowman on a snowy plain, with a lake, a cabin, trees and mountains behind it", 960, 640), 14), """
@@ -133,7 +133,7 @@ A ray that skims past an edge is the expensive one. The edge is always near, so 
 
 ## One landscape, taken apart
 
-Here is the same valley, painted in seven stages. Every one of them asks only `land`.
+Here is the same valley, painted in seven stages. All of them ask the same thing: how far?
 """
 
 nbInteractive("layers", layerPanel(photo("layers.jpg", "The landscape in grey, lit by one lamp", 960, 640), 4, 160), """
@@ -177,7 +177,7 @@ One mistake is worth telling, because nothing about it looked like a mistake in 
 """
 
 nbSvg photo("shadows.jpg", "Two grey pictures of the snowman from behind. On the left the snow has dark swirls, on the right it is smooth", 972, 320),
-  "The stage *shadow*, . Left, the first version, with a grain on the snow that nothing casts. Right, as it is now."
+  "The stage *shadow*. Left, the first version, with a grain on the snow that nothing casts. Right, as it is now."
 
 nbText: """
 The culprit was the forest. A point is measured against the tree of its own square. A tree of the next square could be nearer, so we also keep a number that says how near another tree *could* be. For a step that is right: it is never too long.
@@ -201,12 +201,15 @@ let free = unsafe()
 let same = sameBits()
 doAssert same == 0.0
 doAssert free.inside < free.asked div 10_000
+proc inFull(said: string): string =
+  ## "half within 4.1e-6" as 0.000004.
+  formatFloat(parseFloat(said.split(' ')[^1]), ffDecimal, 6).strip(chars = {'0'}, leading = false)
 let gpuSaid = readFile(here / "gpu.txt").strip.split(" | ")
 
 nbText: &"""
-The table and the single point agree to the last bit, on both of narry's backends. The GPU computes with 32 bits, and in the software GPU we test with, half of {gpuSaid[1]} came out {gpuSaid[2].replace("half ", "")} metres and {gpuSaid[3]}.
+The table and the single point agree to the last bit, on both of narry's backends. The GPU computes with 32 bits, and in the software GPU we test with, half of {gpuSaid[1]} came out within {inFull(gpuSaid[2])} metres and all of them within {inFull(gpuSaid[3])}.
 
-There is one more thing to ask of a distance: is it safe? From {insertSep($free.asked, ',')} points we went as far as the number allows, in any direction. That ended inside something {(if free.inside == 1: "once" else: $free.inside & " times")}, by {free.deepest:.2f} metres, in the mountains, where a slope is steeper than we allowed for.
+There is one more thing to ask of a distance: is it safe? From {insertSep($free.asked, ',')} points we went as far as the number allows, in any direction. That ended inside something {(if free.inside == 1: "once" else: $free.inside & " times")}, by {free.deepest:.2f} metres. A slope in the mountains can be steeper than we allowed for.
 
 ### What a walk costs
 
@@ -224,7 +227,7 @@ and it works out each ray in one go, as a shader does. The GPU does the same wit
 ## What this taught narry
 
 - **A formula written for a point is a formula for an array.** The landscape is generic Nim: a hundred lines that take floats or arrays. It needed four small functions for one number, with the names narry has for arrays (`maximum`, `minimum`, `where`, `clip`).
-- **`x[mask]` is what makes a table bearable when its rows finish at different times.** That is already how [the solver of many small problems](../../roadmap/) in the examples works. Nothing to change.
+- **`x[mask]` is what makes a table bearable when its rows finish at different times.** That is already how the solver of many small problems in our examples (`examples/scipy/elementwise.nim`) works. Nothing to change.
 - **A number can be right for one use and wrong for another.** The forest's safe step was a fine step and a bad distance. When a function gives a bound and not the value, its name should say so.
 - The library lacked nothing, and no new quest is proposed. Two more of the same family are already on [the list](../../side-quests/).
 """
@@ -247,7 +250,7 @@ nbText: """
 - Inigo Quilez's articles, [the whole list](https://iquilezles.org/articles/): [flat shapes](https://iquilezles.org/articles/distfunctions2d/), [shapes in space](https://iquilezles.org/articles/distfunctions/),
   [walking along a ray](https://iquilezles.org/articles/raymarchingdf/), [smooth minimum](https://iquilezles.org/articles/smin/), [normals](https://iquilezles.org/articles/normalsSDF/), [soft shadows](https://iquilezles.org/articles/rmshadows/),
   [repetition](https://iquilezles.org/articles/sdfrepetition/), [terrain](https://iquilezles.org/articles/terrainmarching/), [fog](https://iquilezles.org/articles/fog/). They are here for you to read. **We did not read them for this post**: his site asks AI programs to stay out, and Claude, which wrote this, is one.
-  So the formulas were worked out again here, or are common knowledge, and a difference from his articles is our doing.
+  So the formulas were worked out again here, or are common knowledge, a difference from his articles is our doing, and the links to single articles are untried.
 - Wikipedia on [signed distance functions](https://en.wikipedia.org/wiki/Signed_distance_function) and on [ray marching](https://en.wikipedia.org/wiki/Ray_marching).
 - The posts [What is a shader?](../what-is-a-shader/) and [Rays through a glass ball](../rays-through-a-glass-ball/), for the frame around the shader and for the rays.
 - The times are of `measure.nim`, on one core of a shared machine in a cloud, the best of three.
