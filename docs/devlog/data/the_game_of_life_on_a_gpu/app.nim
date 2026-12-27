@@ -1,8 +1,8 @@
-## The three figures to press of the post *The game of life, on a GPU*, compiled with `nim js` when the page is built, with the flags
+## The four figures to press of the post *The game of life, on a GPU*, compiled with `nim js` when the page is built, with the flags
 ## of nim.cfg beside this file.
 import std/[asyncjs, dom, math, strformat, strutils]
 import narry, narry/pages
-import gpu, ways, inplace
+import gpu, ways, inplace, gates
 from loops import generation, randomBoard
 from ../game_of_life_on_an_array/life import gliderGun, rPentomino
 
@@ -242,6 +242,102 @@ proc placesFigure(root: Element) =
       show())
   show()
 
+# --------------------------------------------------------------------------------------------- a gate of gliders
+
+const
+  stages = [(sClock, "the clock"), (sNot, "a bit, and not"), (sAnd, "and")]
+  shownBits = 8                                   ## how many beats the table keeps
+
+proc stageSays(stage: Stage): string =
+  case stage
+  of sClock: "The gun sends a glider every 30 generations. This is the beat, a row of ones. The hook at the end swallows them, so that they do no harm."
+  of sNot: "A glider of A is a 1, and a gap is a 0. Where it meets a glider of the clock both are gone. So what arrives at the end is the opposite of A."
+  of sAnd: "The clock meets A first and then B. A glider of B gets through only where A has made a hole. So B goes on when A <b>and</b> B are 1, and the clock when neither is."
+
+proc gatesFigure(root: Element) =
+  var html = "<div class=\"app-buttons\">"
+  for (stage, text) in stages: html.add &"<button type=\"button\" data-stage=\"{ord(stage)}\">{text}</button>"
+  root.innerHTML = cstring(html & "</div><p class=\"app-note\" data-note></p><div class=\"app-drawing\"></div>" &
+    "<div class=\"app-buttons\"><button type=\"button\" data-bit=\"A\"></button><button type=\"button\" data-bit=\"B\"></button>" &
+    "<button type=\"button\" data-all></button><button type=\"button\" data-play></button></div><div data-table></div>")
+  var gate = newGate(sNot)
+  var (a, b, all, playing) = (true, false, false, not still())
+
+  proc labels() =
+    for e in root.querySelectorAll("[data-stage]"): e.className = (if $e.getAttribute("data-stage") == $ord(gate.stage): "app-on" else: "")
+    let (first, second) = (root.querySelector("[data-bit=\"A\"]"), root.querySelector("[data-bit=\"B\"]"))
+    first.innerHTML = cstring(if all: "A sends" else: &"A sends {int(a)}")
+    second.innerHTML = cstring(if all: "B sends" else: &"B sends {int(b)}")
+    first.className = (if a and not all: "app-on" else: "")
+    second.className = (if b and not all: "app-on" else: "")
+    first.hide(gate.stage == sClock)
+    second.hide(gate.stage != sAnd)
+    let every = root.querySelector("[data-all]")
+    every.hide(gate.stage != sAnd)
+    every.innerHTML = "all four pairs"
+    every.className = (if all: "app-on" else: "")
+    root.querySelector("[data-play]").innerHTML = (if playing: "pause" else: "play")
+    root.querySelector("[data-note]").innerHTML = cstring(stageSays(gate.stage))
+
+  proc table() =
+    ## The last bits that have an answer, one column for each beat.
+    if gate.stage == sClock:
+      root.querySelector("[data-table]").innerHTML = ""
+      return
+    let last = gate.answers
+    proc line(name: string; bits: seq[bool]; later: int): string =
+      result = &"<tr><td>{name}</td>"
+      for k in last - shownBits ..< last: result.add(if k < 0: "<td>&nbsp;</td>" else: &"<td>{int(bits[k + later])}</td>")
+      result.add "</tr>"
+    var rows = line("A", gate.sentA, 0)
+    if gate.stage == sAnd: rows.add line("B", gate.sentB, 0) & line("<b>A and B</b>", gate.aside, travel) & line("<b>neither</b>", gate.ahead, travel)
+    else: rows.add line("<b>not A</b>", gate.ahead, travel)
+    root.querySelector("[data-table]").innerHTML = cstring("<table><tbody>" & rows & "</tbody></table><p class=\"app-note\">One column for each beat, the newest on the right. A bit needs five beats to reach the end.</p>")
+
+  proc advance() =
+    let k = gate.generation div beat
+    if all: gate.advance(k mod 4 >= 2, k mod 2 == 1)
+    else: gate.advance(a, b)
+
+  proc show() = root.querySelector(".app-drawing").innerHTML = cstring(gate.drawing)
+  proc begin(stage: Stage) =
+    gate = newGate(stage)
+    all = stage == sAnd
+    for k in 1 .. (travel + shownBits) * beat: advance()
+    labels()
+    table()
+    show()
+
+  root.addEventListener("click", proc (ev: Event) =
+    let target = Element(ev.target)
+    let stage = target.closest("[data-stage]")
+    let bit = target.closest("[data-bit]")
+    if stage != nil: begin(Stage(parseInt($stage.getAttribute("data-stage"))))
+    elif bit != nil:
+      all = false
+      if $bit.getAttribute("data-bit") == "A": a = not a
+      else: b = not b
+    elif target.closest("[data-all]") != nil: all = true
+    elif target.closest("[data-play]") != nil: playing = not playing
+    labels())
+
+  var (before, owed) = (now(), 0.0)
+  proc picture() =
+    nextFrame(picture)
+    let t = now()
+    let passed = min(t - before, 100.0)
+    before = t
+    if not playing or not root.inView: return
+    owed += passed * 0.045                        # 45 generations a second, a beat and a half
+    if owed < 1.0: return
+    while owed >= 1.0:
+      advance()
+      owed -= 1.0
+      if gate.generation mod beat == 0: table()
+    show()
+  begin(sNot)
+  picture()
+
 # --------------------------------------------------------------------------------------- how large can it be
 
 type
@@ -425,6 +521,7 @@ proc measureOn(root: Element) {.async.} =
   else: await sizesFigure(root, g)
 
 for root in document.querySelectorAll(".app[data-app=\"places\"]"): placesFigure(root)
+for root in document.querySelectorAll(".app[data-app=\"gates\"]"): gatesFigure(root)
 for each in document.querySelectorAll(".app[data-app=\"sizes\"]"):
   let root = each
   root.innerHTML = "<div class=\"app-buttons\"><button type=\"button\">measure my device</button></div><p class=\"app-note\">It takes about a minute, and the page may stutter.</p>"
