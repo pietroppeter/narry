@@ -837,6 +837,37 @@ svg.orbit { display: block; width: 100%; max-width: 480px; height: auto; margin:
 .app-photo .app-lines { position: absolute; inset: 0; pointer-events: none; }
 .app-photo .app-lines svg { height: 100%; }
 .app-photo .app-lines text { font: 600 12.5px var(--display); fill: var(--photo-light); }
+/* two views of the plane, one in the corner of the other, or one above the other on the whole screen (the post A map of Julia sets) */
+.app-two-views { position: relative; aspect-ratio: 1; margin: 0 0 .6rem; overflow: hidden; border-radius: var(--sheet); background: var(--photo-dark); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+@media (min-width: 700px) { .app-two-views { aspect-ratio: 4 / 3; } }
+.app-map, .app-julia { position: absolute; inset: 0; overflow: hidden; }
+.app-two-views .app-julia, .app-two-views.swapped .app-map { inset: auto .5rem .5rem auto; width: 38%; aspect-ratio: 1; z-index: 2; border: 2px solid var(--photo-light); border-radius: var(--sheet); }
+.app-two-views.swapped .app-julia { inset: 0; width: auto; aspect-ratio: auto; z-index: auto; border: 0; }
+.app-map [data-still], .app-julia [data-still] { position: absolute; inset: 0; }
+.app-two-views [data-still] > * { display: block; width: 100%; height: 100%; }
+.app-two-views canvas { touch-action: pan-y; cursor: pointer; }
+.app-two-views.awake canvas { touch-action: none; cursor: grab; }
+.app-aim { position: absolute; left: 50%; top: 50%; width: 19px; height: 19px; margin: -10.5px 0 0 -10.5px; border: 1.5px solid var(--photo-light); border-radius: 50%; box-shadow: 0 0 0 1px var(--photo-dark), inset 0 0 0 1px var(--photo-dark); pointer-events: none; }
+.app-path { position: absolute; inset: 0; pointer-events: none; }
+.app-path svg { display: block; width: 100%; height: 100%; }
+.app-path polyline { fill: none; stroke: var(--photo-light); stroke-width: .5; opacity: .75; }
+.app-path circle { fill: var(--warning); stroke: var(--photo-dark); stroke-width: .3; }
+.app-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.app-three canvas, .app-three svg { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: var(--sheet); }
+.app-three p { margin: .3rem 0 0; font: 500 .8rem/1.35 var(--display); color: var(--neutral-8); }
+.app-three b { font-weight: 600; color: var(--ink); }
+.app-two-views .app-drag { z-index: 3; bottom: auto; top: .7rem; }
+.app-atlas [data-do=closer], .app-atlas [data-do=farther] { min-width: 52px; font-size: 1.2rem; touch-action: manipulation; }
+.app-facts .app-two { height: 3em; white-space: normal; }
+.app-atlas .app-facts .app-row { overflow: hidden; text-overflow: ellipsis; }
+.app-atlas.full { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; background: var(--paper); padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.app-atlas.full .app-two-views { flex: 1; min-height: 0; aspect-ratio: auto; margin: 0; display: flex; flex-direction: column; gap: 3px; border-radius: 0; background: var(--paper); }
+.app-atlas.full .app-two-views .app-map, .app-atlas.full .app-two-views .app-julia { position: relative; inset: auto; flex: 1; width: auto; min-width: 0; min-height: 0; aspect-ratio: auto; border: 0; border-radius: 0; }
+.app-atlas.full .app-under { padding: 0 .6rem .4rem; }
+.app-atlas.full .app-buttons { flex-wrap: nowrap; overflow-x: auto; margin-top: .4rem; }
+.app-atlas.full .app-buttons > * { flex: none; }
+.app-atlas.full .app-note, .app-atlas.full [data-do=swap] { display: none; }
+@media (orientation: landscape) { .app-atlas.full .app-two-views { flex-direction: row; } }
 .app-draw canvas { aspect-ratio: 3 / 2; touch-action: none; cursor: crosshair; }
 .app-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
 .app-pair .app-title { margin-top: .6rem; }
