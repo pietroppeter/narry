@@ -13,6 +13,9 @@ let others = block:   # the last run of every other machine, by its label
     if path.extractFilename != "cloud.json": found.add readBench(path)
   found
 let about = run.data
+let whole = readBench(docsDir / "data" / "whole" / "cloud.json")   # whole programs, by tools/bench/whole.py
+let hasWholeMac = fileExists(docsDir / "data" / "whole" / "mac.json")   # until the Mac has run them
+let wholeMac = if hasWholeMac: readBench(docsDir / "data" / "whole" / "mac.json") else: whole
 const million = 1_000_000
 
 # every function of the standard that computes is timed: a new one without a case stops the build
@@ -20,10 +23,7 @@ const notTimed = {
   "asarray": "from a sequence of ten numbers only", "emptyLike": "as `empty`", "fullLike": "as `full`", "onesLike": "as `ones`",
   "broadcastShapes": "arithmetic on two short lists", "canCast": "a look in a table", "finfo": "a look in a table",
   "iinfo": "a look in a table", "isdtype": "a look in a table", "resultType": "a look in a table",
-  "matrixTranspose": "`t.T`", "arrayNamespaceInfo": "no computation", "fromDlpack": "it copies no number", "uniqueAll": "",
-  # in tools/bench since the step Products, norms and what needs no decomposition: timed from the next run on
-  "diagonal": "next run", "trace": "next run", "outer": "next run", "cross": "next run", "matrixPower": "next run",
-  "vectorNorm": "next run", "matrixNorm": "next run"}
+  "matrixTranspose": "`t.T`", "arrayNamespaceInfo": "no computation", "fromDlpack": "it copies no number", "uniqueAll": ""}
 const asOperators = {"add": "a + b", "subtract": "a - b", "multiply": "a * b", "divide": "a / b", "floorDivide": "a // b",
   "remainder": "a % b", "pow": "a ^ b", "negative": "-a", "equal": "a == b", "notEqual": "a != b", "less": "a < b",
   "lessEqual": "a <= b", "greater": "a > b", "greaterEqual": "a >= b", "bitwiseAnd": "i and j", "bitwiseOr": "i or j",
@@ -109,6 +109,20 @@ The machine: {about["cpu"].getStr}, a virtual machine with {about["cores"].getIn
 `{about["nimony"].getStr}`, Node {about["node"].getStr}; NumPy {about["numpy"].getStr} from pip on Python {about["python"].getStr}, one thread. narry at commit
 `{about["commit"].getStr}`.
 """
+
+nbText: """
+## Whole programs
+
+One operation at a time is not what a program does. These fourteen are what people do with an array, from a k-means step to a model that learns, on every way to run narry.
+**↑3** is three times faster than NumPy on the same machine, **↓3** three times slower, **=** within a quarter of it. The post
+[How fast is narry?](../devlog/how-fast-is-narry/) says what they are, which way to choose, and how they became fast.
+"""
+nbSvg(board(whole, [("nim", "float64", "numpy", "Nim", "float64"), ("nimony", "float64", "numpy", "Nimony", "float64"), ("js", "float64", "numpy", "Browser", "float64"),
+  ("python", "float64", "numpy", "Python", "float64"), ("arraymancer", "float64", "numpy", "Tensors", "1 core"), ("arraymancer threads", "float64", "numpy", "Tensors", "4 cores")]),
+  &"""In the cloud, at commit `{whole.data["commit"].getStr}`. *Tensors* is the Arraymancer backend.""")
+if hasWholeMac: nbSvg(board(wholeMac, [("nim", "float64", "numpy", "Nim", "float64"), ("nimony", "float64", "numpy", "Nimony", "float64"), ("js", "float64", "numpy", "Browser", "float64"),
+  ("python", "float64", "numpy", "Python", "float64"), ("nim", "float32", "numpy", "Nim", "float32"), ("gpu", "float32", "numpy", "GPU", "float32")]),
+  &"""On a Mac, at commit `{wholeMac.data["commit"].getStr}`. The last two columns are in `float32`, beside NumPy in `float32`.""")
 
 if run.ran("arraymancer"):
   nbText: &"""
@@ -305,7 +319,7 @@ With all of NumPy's threads, {about["cores"].getInt} here, the product of side 4
 
 `qr`, `eigh`, `svd` and what stands on them. The size is the side of a square table, and what is compared is what has one right answer: the values, or
 the numbers without their signs. NumPy calls LAPACK, which works in blocks; narry's are plain Nim, the same on every backend
-([QR, eigenvalues and singular values](../devlog/qr-eigenvalues-and-singular-values/)). This group was timed by itself, after the rest of the run.
+([QR, eigenvalues and singular values](../devlog/qr-eigenvalues-and-singular-values/)).
 """
 compared "decompositions", @[10, 50, 200]
 nbText: """
@@ -313,7 +327,7 @@ nbText: """
 ## Fourier transforms
 
 One signal of so many numbers: `z` complex, `a` real; and the same numbers as a table of ten columns, `w` and `t`. NumPy calls PocketFFT, in C++; narry's are plain Nim, the same on every backend
-([Fourier transforms](../devlog/fourier-transforms/)). This group was timed by itself, after the rest of the run and on a slightly slower processor: read the times beside NumPy's, which ran next to them.
+([Fourier transforms](../devlog/fourier-transforms/)).
 """
 compared "transforms", @threeSizes
 nbText: """
@@ -374,6 +388,7 @@ nbText: """
 sh tools/setup.sh
 python3 tools/bench/run.py --check       # a minute: does it build here, and are the answers NumPy's?
 python3 tools/bench/run.py --label mac   # half an hour, writes docs/data/bench/mac.json
+python3 tools/bench/whole.py --label mac # a quarter of an hour, the whole programs; --gpu adds the graphics card
 ```
 
 `--with arraymancer` adds the Arraymancer backend to either, on one thread and, where the C compiler has OpenMP, on all cores. Apple's has none.

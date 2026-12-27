@@ -160,3 +160,173 @@ proc curves*(b: Bench): string =
     """<circle class="theirs" cx="128" cy="7.5" r="3.5"/>""" & label(136, 11, "start", "NumPy, one thread") & label(350, 11, "end", "ns an item")
   let height = 24 + (i + 1) div 2 * int(panelHeight + 8)
   &"""<svg class="arr bench" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 {height}" width="350" height="{height}" role="img" aria-label="Ten operations at five sizes, narry beside NumPy">{legend}{panels}</svg>"""
+
+# --------------------------------------------------------------------------------- whole programs
+# A run of `tools/bench/whole.py` (docs/data/whole/, a file for each machine): what people do with an array, on every way to
+# run narry. And the same programs on the library as it was, for the post How fast is narry?
+
+type
+  Way* = tuple[name, dtype, beside, title, under: string]
+    ## A column of `board`: a way to run and its dtype, the way it is compared with in the same dtype, and what stands over the column, in two lines.
+  Moment* = tuple[commit, name: string]   ## a version of the library in the history
+
+const programs* = [("planets", "Five planets, 200 steps"), ("bell", "One long formula"), ("standardise", "Standardise a table"), ("chances", "Scores to chances"),
+  ("clusters", "A step of k-means"), ("over", "Pick with a mask"), ("orders", "Sort and count"), ("life", "Game of life"), ("learn", "Regression by hand"),
+  ("product", "Matrix product"), ("solve", "500 equations"), ("spectrogram", "Spectrogram"), ("fit", "Fit ten classes"), ("pca", "PCA")]
+  ## The programs of tools/bench/programs.nim, and their names for a reader.
+
+proc hasWhole*(b: Bench; way, dtype, program: string): bool = b.data["times"]{way, dtype, program} != nil
+
+proc bestOf(passes: JsonNode): float =
+  result = Inf
+  for p in passes: result = min(result, p[0].getFloat)
+
+proc ms*(b: Bench; way, dtype, program: string): float =
+  ## Milliseconds of a whole program, in the fastest run of all.
+  doAssert b.hasWhole(way, dtype, program), &"the run has no {way}, {dtype}, {program}"
+  bestOf(b.data["times"][way][dtype][program])
+
+proc wholeRatio*(b: Bench; program: string; w: Way): float = b.ms(w.name, w.dtype, program) / b.ms(w.beside, w.dtype, program)
+
+proc wholeTypical*(b: Bench; w: Way): float =
+  ## The geometric mean over the programs.
+  var logs, n = 0.0
+  for (p, _) in programs:
+    if b.hasWhole(w.name, w.dtype, p): (logs += ln(b.wholeRatio(p, w)); n += 1)
+  exp(logs / n)
+
+proc wholeSpread*(b: Bench): tuple[middle, nine: float] =
+  ## How far apart the passes are, the slowest over the fastest: the middle program, and the one at nine tenths.
+  var all: seq[float]
+  for way, by in b.data["times"]:
+    for dtype, its in by:
+      for p, passes in its:
+        var most = 0.0
+        for one in passes: most = max(most, one[0].getFloat)
+        all.add most / bestOf(passes)
+  sort(all)
+  (all[all.len div 2], all[all.len * 9 div 10])
+
+func tone(ratio: float): string =
+  ## The class of a cell: `f` for faster and `s` for slower, 1 to 3 for how much.
+  let far = max(ratio, 1 / ratio)
+  if verdict(ratio) == vEven: "e" else: (if ratio < 1: "f" else: "s") & (if far < 2: "1" elif far < 5: "2" else: "3")
+
+func cell(ratio: float): string =
+  case verdict(ratio)
+  of vEven: "="
+  of vFaster: "↑" & short(1 / ratio)
+  of vSlower: "↓" & short(ratio)
+
+proc board*(b: Bench; ways: openArray[Way]): string =
+  ## A row for each program, a column for each way to run, and in a cell how many times faster (↑, the sea) or slower (↓, the purple) than NumPy.
+  const (width, names, rowHeight, top) = (350.0, 118.0, 23.0, 34.0)
+  let ways = @ways   # what `row` below holds on to
+  let w = (width - names) / float(ways.len)
+  var s = ""
+  for i, way in ways:
+    s.add label(names + (float(i) + 0.5) * w, 11, "middle", way.title, "col")
+    s.add label(names + (float(i) + 0.5) * w, 24, "middle", way.under)
+  proc row(y: float; title: string; ratio: proc (w: Way): float; tip: proc (w: Way): string; class = "lab") =
+    s.add label(0, y + 15, "start", title, class)
+    for i, way in ways:
+      let r = ratio(way)
+      let x = names + float(i) * w
+      if r > 0:
+        s.add &"""<g><title>{esc(tip(way))}</title><rect class="{tone(r)}" x="{x + 1:.1f}" y="{y:.1f}" width="{w - 2:.1f}" height="{rowHeight - 2}" rx="2"/>{label(x + w / 2, y + 15, "middle", cell(r), "num")}</g>"""
+      else: s.add label(x + w / 2, y + 15, "middle", "–")
+  var y = top
+  for i in 0 ..< programs.len:
+    let (p, title) = programs[i]
+    row(y, title, proc (w: Way): float = (if b.hasWhole(w.name, w.dtype, p): b.wholeRatio(p, w) else: 0.0),
+        proc (w: Way): string = &"{title}, {w.title} {w.under}: {short(b.ms(w.name, w.dtype, p))} ms, NumPy {short(b.ms(w.beside, w.dtype, p))} ms")
+    y += rowHeight
+  y += 6
+  row(y, "The typical program", proc (w: Way): float = b.wholeTypical(w), proc (w: Way): string = &"the typical program, {w.title} {w.under}: {short(b.wholeTypical(w))} times NumPy's time", "name")
+  let height = int(y + rowHeight + 1)
+  &"""<svg class="arr bench board" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 {height}" width="350" height="{height}" role="img" aria-label="Whole programs on {ways.len} ways to run narry, beside NumPy">{s}</svg>"""
+
+proc kinds*(runs: openArray[Bench]; program = "nim"): string =
+  ## A row for each kind of operation of the benchmark, and for each machine a column for each of the three sizes: the typical time beside NumPy's.
+  const (width, names, rowHeight, top) = (350.0, 118.0, 23.0, 34.0)
+  const titles = [("elementwise", "Number by number"), ("comparisons", "Comparisons, bits"), ("reductions", "Sums, largest, means"), ("picking", "Masks and positions"),
+    ("sorting", "Sorting and sets"), ("making", "Making arrays"), ("dtypes", "Other dtypes"), ("views", "Views"), ("formulas", "Formulas")]
+  let w = (width - names) / float(runs.len * 3)
+  var s = ""
+  for m, b in runs:
+    let left = names + float(m * 3) * w
+    s.add label(left + 1.5 * w, 11, "middle", b.label, "col")
+    for i, n in threeSizes: s.add label(left + (float(i) + 0.5) * w, 24, "middle", ["10", "1,000", "1M"][i])
+  var y = top
+  for (group, title) in titles:
+    s.add label(0, y + 15, "start", title)
+    for m, b in runs:
+      for i, n in threeSizes:
+        var logs, count = 0.0
+        for name in b.cases(group): (logs += ln(b.ratio(group, name, n, program)); count += 1)
+        let r = exp(logs / count)
+        let x = names + float(m * 3 + i) * w
+        s.add &"""<g><title>{title}, {b.label}, {items(n)} items: {short(r)} times NumPy's time</title><rect class="{tone(r)}" x="{x + 1:.1f}" y="{y:.1f}" width="{w - 2:.1f}" height="{rowHeight - 2}" rx="2"/>{label(x + w / 2, y + 15, "middle", cell(r), "num")}</g>"""
+    y += rowHeight
+  &"""<svg class="arr bench board" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 {int(y + 1)}" width="350" height="{int(y + 1)}" role="img" aria-label="Kinds of operations at three sizes, beside NumPy">{s}</svg>"""
+
+proc moments*(h: Bench): seq[Moment] =
+  for v in h.data["versions"]: result.add (v["commit"].getStr, v["name"].getStr)
+
+proc then*(h: Bench; commit, way, program: string): float =
+  ## Milliseconds of a program on a version of the library, 0 when it could not run it yet. The way is `c float64`, `c float32` or `js float64`.
+  let passes = h.data["times"][commit][way]{program}
+  if passes == nil: 0.0 else: bestOf(passes)
+
+proc climb*(h: Bench; way: string; names: openArray[string] = []): seq[float] =
+  ## For each version, how many times faster than the first one the typical program is, among those the first could run (or `names`).
+  let all = h.moments
+  for (commit, _) in all:
+    var logs, n = 0.0
+    for (p, _) in programs:
+      if h.then(all[0].commit, way, p) > 0 and (names.len == 0 or p in names):
+        logs += ln(h.then(all[0].commit, way, p) / h.then(commit, way, p))
+        n += 1
+    result.add exp(logs / n)
+
+proc ladder*(h: Bench): string =
+  ## A row for each version, with a bar for C and one for a browser: how many times faster than at the start.
+  let (c, js) = (h.climb("c float64"), h.climb("js float64"))
+  let most = max(max(c), max(js))
+  const (left, right, rowHeight) = (152.0, 318.0, 30.0)
+  func x(v: float): float = left + (right - left) * v / most
+  var s = &"""<rect class="ours" x="{left}" y="3" width="9" height="9"/>{label(left + 13, 11, "start", "compiled to C")}<rect class="page" x="{left + 92}" y="3" width="9" height="9"/>{label(left + 105, 11, "start", "in a browser")}"""
+  var y = 22.0
+  for i, (_, name) in h.moments:
+    let release = name[0] in Digits or name == "now"
+    s.add label(left - 8, y + 16, "end", (if release and name != "now": "release " & name else: name), (if release: "name" else: "lab"))
+    for k, (v, class) in [(c[i], "ours"), (js[i], "page")]:
+      s.add &"""<g><title>{esc(name)}: {short(v)} times faster than at the start</title><rect class="{class}" x="{left}" y="{y + 1 + float(k) * 12:.1f}" width="{x(v) - left:.1f}" height="10" rx="1"/>{label(x(v) + 4, y + 9.5 + float(k) * 12, "start", "×" & short(v))}</g>"""
+    y += rowHeight
+  &"""<svg class="arr bench board" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 {int(y)}" width="350" height="{int(y)}" role="img" aria-label="How many times faster the typical program became, version by version">{s}</svg>"""
+
+proc paths*(h: Bench; numpy: Bench): string =
+  ## A small panel for each program: its time on every version, on C and in a browser, beside NumPy's time today, which is the line at 1. Logarithmic.
+  const (panelWidth, panelHeight, plotLeft, plotRight, plotTop, plotBottom) = (168.0, 104.0, 26.0, 166.0, 20.0, 90.0)
+  const (low, high) = (-1.0, 2.6)     # from ten times faster to four hundred times slower
+  let all = h.moments
+  var panels = ""
+  func y(r: float): float = plotBottom - (clamp(log10(r), low, high) - low) / (high - low) * (plotBottom - plotTop)
+  func x(i: int): float = plotLeft + float(i) / float(all.len - 1) * (plotRight - plotLeft - 4)
+  for i, (p, title) in programs:
+    var one = label(0, 10, "start", title, "name")
+    for (r, s) in [(0.1, "0.1"), (1.0, "1"), (10.0, "10"), (100.0, "100")]:
+      one.add &"""<line class="{(if r == 1.0: "axis" else: "grid")}" x1="{plotLeft}" y1="{y(r):.1f}" x2="{plotRight}" y2="{y(r):.1f}"/>{label(plotLeft - 4, y(r) + 3.5, "end", s)}"""
+    for (way, class) in [("js float64", "page"), ("c float64", "ours")]:
+      var path, dots = ""
+      for k, (commit, name) in all:
+        let t = h.then(commit, way, p)
+        if t == 0: continue
+        let r = t / numpy.ms("numpy", "float64", p)
+        path.add &"""{(if path.len == 0: "M" else: "L")}{x(k):.1f} {y(r):.1f}"""
+        dots.add &"""<rect class="{class}" x="{x(k) - 2:.1f}" y="{y(r) - 2:.1f}" width="4" height="4"><title>{esc(title)}, {esc(name)}, {(if class == "page": "browser" else: "C")}: {short(t)} ms, {short(r)} times NumPy's</title></rect>"""
+      one.add &"""<path class="line {class}" d="{path}"/>{dots}"""
+    panels.add &"""<g transform="translate({i mod 2 * int(panelWidth + 14)} {22 + i div 2 * int(panelHeight)})">{one}</g>"""
+  let legend = """<rect class="ours" x="0" y="4" width="9" height="9"/>""" & label(13, 12, "start", "compiled to C") & """<rect class="page" x="92" y="4" width="9" height="9"/>""" & label(105, 12, "start", "in a browser") & label(350, 12, "end", "1 is NumPy today")
+  let height = 22 + (programs.len + 1) div 2 * int(panelHeight)
+  &"""<svg class="arr bench board" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 {height}" width="350" height="{height}" role="img" aria-label="Every program on every version of the library, beside NumPy">{legend}{panels}</svg>"""

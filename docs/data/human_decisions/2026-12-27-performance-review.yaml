@@ -1,0 +1,19 @@
+# The performance review before 0.3: asked for, and set right.
+- at: 2026-12-27 12:35
+  phase: 6
+  about: speed
+  context: "Release 0.3.0 was near. The library's speed was told in a dozen posts, each about one change."
+  decision: "One performance post that reviews everything before the release, on fresh benchmarks, also of his Mac: a synthetic view across backends, targets and uses, and the history of the improvements."
+  kind: start
+  weight: own
+  toward: show
+  source: KpzqLLeqDYpD9A9hBY3LUa
+- at: 2026-12-27 13:14
+  phase: 6
+  about: speed
+  context: "The roadmap had the step as research."
+  decision: "The post is of kind performance."
+  kind: review
+  corrects: "the kind of the step, research"
+  weight: own
+  source: HMwPgCTSq8iUqW82AAVVmS
