@@ -1531,10 +1531,12 @@
           ],
           "kind": "build",
           "title": "The Python package",
-          "what": "The release for Python that Pietro asked for (25 December 2026), not made yet: the article of the step `python-release` is research and a try-out. narry for Python as decision 0073 has it: a C library called with ctypes, the names of the Array API standard written in Python, wheels for each system. The try-out is in docs/devlog/data/narry_for_python/: its door, its Python layer and its checks are a start. Build with nimlang once it brings Nim 2.4 and takes Nim's flags, else with cibuildwheel. Nothing of NumPy's is lent any more: the plan of this phase completed the try-out (docs/devlog/data/the_plan_for_the_complete_library/python/) and ran it on Linux and macOS, on Intel and on ARM, and on Windows. On Windows the library must carry what the C compiler adds to it, or Python only says that it cannot load it. A wheel for Linux has to be built against an old C library. To look at: the free-threaded Python, which four threads still crash. The special cases of the standard and the kinds of error are in the step The last names.",
+          "what": "narry for Python, the release that Pietro asked for (25 December 2026): a C library called with ctypes (decision 0073), the names of the Array API standard written in Python, and a wheel for each system, made with cibuildwheel. It is in python/, with its tests and the two suites that are not ours. Several threads may use the same arrays, also on the Python without a global lock, which crashed the try-out. nimlang could build the wheels once it brings Nim 2.4 and takes Nim's flags. Publishing it is Pietro's: the post says how.",
           "done_when": "The wheels pass scikit-learn's array API tests and the referee, each on its own system, and the package waits for Pietro to publish it.",
-          "status": "started",
-          "owner": "Set up the narry stage"
+          "status": "done",
+          "owner": "Set up the narry stage",
+          "post": "narry-in-python",
+          "pr": 350
         },
         {
           "id": "ready-made-libraries",

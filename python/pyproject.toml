@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "narry"
+dynamic = ["version"]
+description = "An array library written in Nim, with the functions of the Python array API standard and NumPy's values"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+
+[project.urls]
+Documentation = "https://pietroppeter.github.io/narry/"
+Repository = "https://github.com/pietroppeter/narry"
+
+[dependency-groups]
+dev = ["pytest", "numpy>=2.1"]
+
+# One version for the Nim and the Python package.
+[tool.hatch.version]
+path = "../narry.nimble"
+pattern = 'version\s+= "(?P<version>[^"]+)"'
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/narry"]
+
+# hatch_build.py compiles the Nim library into the package.
+[tool.hatch.build.targets.wheel.hooks.custom]
+
+# uv builds the package again when the Nim changes, not only the Python.
+[tool.uv]
+cache-keys = [
+  { file = "pyproject.toml" },
+  { file = "hatch_build.py" },
+  { file = "../narry.nimble" },
+  { file = "library/*.nim" },
+  { file = "../src/**/*.nim" },
+]
+
+# The wheels of every system (.github/workflows/wheels.yml). One wheel serves every Python 3 of its system: the oldest builds
+# it, then the oldest, the newest and the one without a global lock test it.
+[tool.cibuildwheel]
+build = ["cp310-*", "cp314-*", "cp314t-*"]
+archs = ["auto64"]
+test-requires = ["pytest", "numpy>=2.1"]
+test-command = "pytest -q -p no:cacheprovider {project}/python/tests"
+
+# Linux builds in containers with an old C library, on a copy of the checkout: wheels.yml puts Nim inside it
+[tool.cibuildwheel.linux]
+environment = { NIM_HOME = "/project/build/nim" }
+
+[tool.cibuildwheel.macos]
+environment = { MACOSX_DEPLOYMENT_TARGET = "11.0" }

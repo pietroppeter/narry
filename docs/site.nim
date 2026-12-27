@@ -41,6 +41,8 @@ const sitePages* = [
            what: "Where to start: make an array, read and change it with brackets, compute with operators and functions, and why the syntax is what it is. Its examples run on Nim 2, on JavaScript and on Nimony."),
   SitePage(group: "Use it", title: "Reference", href: "api/", kind: nkNim,
            what: "Every name narry exports, with its signature and a small example, read from the source."),
+  SitePage(group: "Use it", title: "narry in Python", href: "in-python/", kind: nkNim,
+           what: "The Python package: the names of the standard, arrays shared with NumPy, and scikit-learn on top of it."),
   SitePage(group: "Use it", title: "Coverage map", href: "coverage/", kind: nkNim,
            what: "Every function of the Array API standard, where narry stands on it, and the cases NumPy answered."),
   SitePage(group: "Use it", title: "Backends", href: "backends/", kind: nkNim,
