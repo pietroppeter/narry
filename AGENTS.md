@@ -106,7 +106,8 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   better than one already in the pool, and **the list is cleaned up at the plan and at the milestone of each phase**: alike quests are merged, answered ones dropped, and one that the clean-ups of two different phases
   passed over leaves (Pietro, 26 December 2026). What leaves goes to `docs/data/side_quests_gone.json`, with its reason.
 - **A release** (decision 0077): bump `narry.nimble`, `src/narry/version.nim`, `.claude-plugin/plugin.json` and `tests/test_version.nim`, add the
-  section of `CHANGELOG.md`, run `nim r tools/installcheck.nim` and `sh tools/lengi.sh`, and merge. `vX.Y.Z` is tagged on a green
+  section of `CHANGELOG.md`, run `nim r tools/installcheck.nim` and `sh tools/lengi.sh`, and merge. The pull request that raises the version rehearses the release: the workflow *Rehearsal* installs the package with nimble on five systems, and
+  *Python wheels* each wheel. `vX.Y.Z` is tagged on a green
   `main` when Pietro says so: he publishes the release on GitHub, which makes the tag. Send him the address of the release page with only the tag and the title in it,
   and the notes apart, as a block to copy (an address that holds the notes too does not work).
 - **A release comes with its post** (Pietro, 27 December 2026), of kind `release`: one for each `0.x`, called `narry_0_x.nim`, and a patch such as 0.2.1 updates it. The first is the announcement: what narry is, and why. Every later
@@ -915,7 +916,7 @@ tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drif
   differences.nim       asks both compilers the programs of reference/differences/ again, and says what changed
   conformance.nim       the referee's cases on every backend, and the promotion table
   coverage.py           writes docs/data/coverage.json from the standard's stubs (uv)
-  installcheck.nim      installs the package with nimble and runs the referee on the installed copy, on the three targets
+  installcheck.nim      installs the package with nimble and runs the referee and the guide's examples on the installed copy, on the three targets
   bench/                the benchmark: bench.nim (the cases), bench.py (the same in NumPy), run.py (builds, runs, writes docs/data/bench/<label>.json)
   apidoc.nim            the API as data, from the source; --check keeps the Reference honest
   arraymancer.sh        nim with the Arraymancer backend: fetches Arraymancer, gives the flags
