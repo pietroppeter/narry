@@ -47,9 +47,60 @@ _default = "cpu"
 def set_backend(name):
     """Which of narry's backends a new array is made on: one of `__array_namespace_info__().devices()`."""
     global _default
-    if name not in _backends:
-        raise ValueError(f"narry has no backend {name!r}: it has {', '.join(_backends)}")
-    _default = name
+    _default = _on(name)
+
+
+_gpu = None                                              # its name, once it has been opened
+_holds = {}
+
+
+def _on(device):
+    """The backend a call names, or the one of who names none. The first time it is the GPU, that is opened."""
+    global _gpu
+    if device is None:
+        return _default
+    if device == "gpu" and "gpu" not in _backends:
+        raise RuntimeError("no array on a GPU here: in a web page narry for Python computes on the processor")
+    if device not in _backends:
+        raise ValueError(f"narry has no device {device!r}: it has {', '.join(_backends)}")
+    if device == "gpu" and _gpu is None:
+        try:
+            _gpu = _door.say("open_gpu", [], json.dumps({"library": _door.webgpu()}))
+        except ValueError as e:
+            raise RuntimeError(f"no array on a GPU here: {e}") from None
+    return device
+
+
+def _held(device):
+    """What a device holds: the dtypes by name, and what stands there for a float, a complex and a whole number that came without a dtype."""
+    if device not in _holds:
+        _holds[device] = json.loads(_door.say("dtypes", [], json.dumps({"backend": device})))
+    return _holds[device]
+
+
+def _fitted(d, device):
+    """A dtype nobody named, or the one that a device without it uses in its place: a GPU has no `float64`."""
+    if device == "cpu" or d.name in _held(device)["held"]:
+        return d
+    return _named[_held(device)[{"f": "float", "c": "complex"}.get(d._letter, "int")]]
+
+
+def _there(d, device):
+    """A dtype that a program named, on a device. A GPU has whole numbers of 32 bits only, and other libraries ask for `int64` without a thought, for labels
+    and for places: there it means `int32` (decision 0131). `float64` is an error: `dtype=xp.float32` says that the last digits may go."""
+    if d is None or device == "cpu" or d._letter not in "iu" or d.name in _held(device)["held"]:
+        return d
+    return _named["int32" if d._letter == "i" else "uint32"]
+
+
+def _moved(x, device):
+    """An array on another device. Whole numbers that would not fit there are an error, before they are lost."""
+    d = _there(x.dtype, device)
+    if d is not x.dtype:
+        if x.size and d._bits < x.dtype._bits and not (_fits(int(min(x)), d) and _fits(int(max(x)), d)):
+            raise OverflowError(f"whole numbers that {device} cannot hold: there they have 32 bits, up to {iinfo(d).max}")
+        x = _one("astype", x, dtype=d.name)
+    return _one("to", x, backend=device)
 
 
 def _call(name, *xs, **params):
@@ -89,7 +140,7 @@ class Array:
         return _here
 
     def to_device(self, device, /, *, stream=None):
-        return _one("to", self, backend=device)
+        return _moved(self, _on(device))
 
     # ---- numbers out: NumPy, a Python number, text
     def _bytes(self):
@@ -128,6 +179,8 @@ class Array:
     def _number(self):
         if self.size != 1:
             raise TypeError("only an array of one item is a number")
+        if self.device != "cpu":
+            self = self.to_device("cpu")
         kind = {"b": ctypes.c_bool, "i": ctypes.c_int64, "u": ctypes.c_uint64, "f": ctypes.c_double}
         wide = {"b": _bool, "i": _int64, "u": _named["uint64"], "f": _float64, "c": _complex128}[self.dtype._letter]
         raw = (self if self.dtype is wide else astype(self, wide))._bytes()
@@ -168,7 +221,7 @@ class Array:
         key = list(key) if isinstance(key, tuple) else [key]
         for i, k in enumerate(key):
             if isinstance(k, builtins.bool) or isinstance(k, (list, range)) or type(k).__module__ == "numpy" and hasattr(k, "__array_interface__"):
-                key[i] = asarray(k)
+                key[i] = asarray(k, device=self.device)
         used = builtins.sum(k.ndim if isinstance(k, Array) and k.dtype is _bool else 1 for k in key if k is not None and k is not Ellipsis)
         if used > self.ndim:
             raise IndexError(f"{used} indices for an array with {self.ndim} axes")
@@ -220,7 +273,7 @@ class Array:
             x = permute_dims(x, axes + [a for a in range(x.ndim) if a not in axes])
         lengths = x.shape[first:first + len(axes)]
         flat = 0
-        for n, k in zip(lengths, broadcast_arrays(*(astype(each[a], _int64) for a in axes))):
+        for n, k in zip(lengths, broadcast_arrays(*(astype(each[a], _fitted(_int64, self.device)) for a in axes))):
             if k.size > 0 and _bool_of(any((k < -n) | (k >= n))):
                 raise IndexError(f"an index on an axis of length {n} is outside it")
             flat = flat * n + where(k < 0, k + n, k)
@@ -317,7 +370,7 @@ def _beside(x, value):
     if not isinstance(value, (int, float, complex)):
         return asarray(value)
     d = _bool if isinstance(value, builtins.bool) and x.dtype is _bool else _with(x.dtype, value)
-    return full((), value, dtype=d, device=x.device)
+    return full((), value, dtype=_fitted(d, x.device), device=x.device)
 
 
 def _fits(value, d):
@@ -430,34 +483,33 @@ for _n in "max min any all mean argmax argmin count_nonzero".split():
     globals()[_n] = _fold(_n)
 
 
-def _name(dtype):
-    return None if dtype is None else dtype.name
+def _name(dtype, device=None):
+    return None if dtype is None else _there(dtype, _on(device)).name
 
 
 def sum(x, /, *, axis=None, dtype=None, keepdims=False):
-    return _one("sum", x, axis=_axis(axis), dtype=_name(dtype), keepdims=keepdims)
+    return _one("sum", x, axis=_axis(axis), dtype=_name(dtype, x.device), keepdims=keepdims)
 def prod(x, /, *, axis=None, dtype=None, keepdims=False):
-    return _one("prod", x, axis=_axis(axis), dtype=_name(dtype), keepdims=keepdims)
+    return _one("prod", x, axis=_axis(axis), dtype=_name(dtype, x.device), keepdims=keepdims)
 def var(x, /, *, axis=None, correction=0.0, keepdims=False):
     return _one("var", x, axis=_axis(axis), correction=float(correction), keepdims=keepdims)
 def std(x, /, *, axis=None, correction=0.0, keepdims=False):
     return _one("std", x, axis=_axis(axis), correction=float(correction), keepdims=keepdims)
 def cumulative_sum(x, /, *, axis=None, dtype=None, include_initial=False):
-    a = _one("cumulative_sum", x, axis=axis, dtype=_name(dtype), include_initial=include_initial)
-    return a if dtype in (None, a.dtype) else astype(a, dtype)
+    a = _one("cumulative_sum", x, axis=axis, dtype=_name(dtype, x.device), include_initial=include_initial)
+    return a if _there(dtype, x.device) in (None, a.dtype) else astype(a, dtype)
 def cumulative_prod(x, /, *, axis=None, dtype=None, include_initial=False):
-    a = _one("cumulative_prod", x, axis=axis, dtype=_name(dtype), include_initial=include_initial)
-    return a if dtype in (None, a.dtype) else astype(a, dtype)
+    a = _one("cumulative_prod", x, axis=axis, dtype=_name(dtype, x.device), include_initial=include_initial)
+    return a if _there(dtype, x.device) in (None, a.dtype) else astype(a, dtype)
 
 
 # ---- making arrays
 def asarray(obj, /, *, dtype=None, device=None, copy=None):
     if isinstance(obj, Array):
-        if device not in (None, obj.device):
-            obj = obj.to_device(device)
-        if dtype not in (None, obj.dtype):
-            return astype(obj, dtype)
-        return _one("copy", obj) if copy else obj
+        moved = obj if device in (None, obj.device) else obj.to_device(device)
+        if _there(dtype, moved.device) not in (None, moved.dtype):
+            return astype(moved, dtype)
+        return _one("copy", obj) if copy and moved is obj else moved
     if not hasattr(obj, "__array_interface__"):
         flat, shape = [], []
 
@@ -494,8 +546,13 @@ def asarray(obj, /, *, dtype=None, device=None, copy=None):
         elif dtype is not None and dtype.name == "uint64" and guess is _int64:
             guess, c = dtype, ctypes.c_uint64
         row = (c * builtins.max(1, len(flat)))(*flat)
-        a = Array(_door.from_address(guess.name, shape, _rows(shape), ctypes.addressof(row), device or _default))
-        return a if dtype in (None, guess) else astype(a, dtype)
+        a = Array(_door.from_address(guess.name, shape, _rows(shape), ctypes.addressof(row), "cpu"))
+        device = _on(device)
+        dtype = _there(dtype, device) or _fitted(guess, device)
+        if guess is _int64 and dtype.name == "int32" and flat and not builtins.all(_fits(v, dtype) for v in (builtins.min(flat), builtins.max(flat))):
+            raise OverflowError(f"a whole number that {device} cannot hold: its largest is {iinfo(dtype).max}")
+        a = a if dtype is guess else astype(a, dtype)
+        return a if device == "cpu" else a.to_device(device)
     if copy is False:
         a = from_dlpack(obj)
         if dtype not in (None, a.dtype) or device not in (None, a.device):
@@ -515,8 +572,9 @@ def asarray(obj, /, *, dtype=None, device=None, copy=None):
         about = obj.__array_interface__
         address, steps = about["data"][0], None
     shape = list(about["shape"])
-    a = Array(_door.from_address(d.name, shape, _rows(shape) if steps is None else [n // width for n in steps], address, device or _default))
-    return a if dtype in (None, d) else astype(a, dtype)
+    a = Array(_door.from_address(d.name, shape, _rows(shape) if steps is None else [n // width for n in steps], address, "cpu"))
+    a = a if dtype in (None, d) else astype(a, dtype)    # still on the processor, where every dtype is
+    return a if _on(device) == "cpu" else a.to_device(_on(device))
 
 
 def from_dlpack(x, /, *, device=None, copy=None):
@@ -544,29 +602,31 @@ def full(shape, fill_value, *, dtype=None, device=None):
         fill_value = fill_value._number()
     if dtype is None:
         dtype = {builtins.bool: _bool, int: _int64, complex: _complex128}.get(type(fill_value), _float64)
+        dtype = _fitted(dtype, _on(device))
+    dtype = _there(dtype, _on(device))
     if dtype._letter == "c":
         z = complex(fill_value)
         row = (ctypes.c_double * 2)(z.real, z.imag)
-        one = Array(_door.from_address("complex128", [], [], ctypes.addressof(row), device or _default))
-        return _one("copy", broadcast_to(astype(one, dtype), tuple(_shape(shape))))
+        one = Array(_door.from_address("complex128", [], [], ctypes.addressof(row), "cpu"))
+        return _one("copy", broadcast_to(astype(one, dtype).to_device(_on(device)), tuple(_shape(shape))))
     if dtype._letter == "f":
         v = float(fill_value)
         if v != v or v in (inf, -inf):  # JSON has no word for these
             row = ctypes.c_double(v)
-            one = Array(_door.from_address("float64", [], [], ctypes.addressof(row), device or _default))
-            return _one("copy", broadcast_to(astype(one, dtype), tuple(_shape(shape))))
-        return _one("full", shape=_shape(shape), value=v, dtype=dtype.name, backend=device or _default)
+            one = Array(_door.from_address("float64", [], [], ctypes.addressof(row), "cpu"))
+            return _one("copy", broadcast_to(astype(one, dtype).to_device(_on(device)), tuple(_shape(shape))))
+        return _one("full", shape=_shape(shape), value=v, dtype=dtype.name, backend=_on(device))
     if not _fits(int(fill_value), dtype):
         raise OverflowError(f"{int(fill_value)} does not fit in {dtype.name}")
     if int(fill_value) > 2**63 - 1:
         row = ctypes.c_uint64(int(fill_value))
-        one = Array(_door.from_address("uint64", [], [], ctypes.addressof(row), device or _default))
-        return _one("copy", broadcast_to(one, tuple(_shape(shape))))
-    return _one("full_int", shape=_shape(shape), value=int(fill_value), dtype=dtype.name, backend=device or _default)
+        one = Array(_door.from_address("uint64", [], [], ctypes.addressof(row), "cpu"))
+        return _one("copy", broadcast_to(astype(one, dtype).to_device(_on(device)), tuple(_shape(shape))))
+    return _one("full_int", shape=_shape(shape), value=int(fill_value), dtype=dtype.name, backend=_on(device))
 
 
-def zeros(shape, *, dtype=None, device=None): return full(shape, 0, dtype=dtype or _float64, device=device)
-def ones(shape, *, dtype=None, device=None): return full(shape, 1, dtype=dtype or _float64, device=device)
+def zeros(shape, *, dtype=None, device=None): return full(shape, 0.0 if dtype is None else 0, dtype=dtype, device=device)
+def ones(shape, *, dtype=None, device=None): return full(shape, 1.0 if dtype is None else 1, dtype=dtype, device=device)
 def empty(shape, *, dtype=None, device=None): return zeros(shape, dtype=dtype, device=device)
 def zeros_like(x, /, *, dtype=None, device=None): return zeros(x.shape, dtype=dtype or x.dtype, device=device or x.device)
 def ones_like(x, /, *, dtype=None, device=None): return ones(x.shape, dtype=dtype or x.dtype, device=device or x.device)
@@ -579,16 +639,15 @@ def arange(start, /, stop=None, step=1, *, dtype=None, device=None):
     if stop is None:
         start, stop = 0, start
     whole = builtins.all(isinstance(n, int) for n in (start, stop, step))
-    d = dtype or (_int64 if whole else _float64)
-    return _one("arange_int" if whole else "arange", start=start, stop=stop, step=step, dtype=d.name, backend=device or _default)
+    return _one("arange_int" if whole else "arange", start=start, stop=stop, step=step, dtype=_name(dtype, device), backend=_on(device))
 
 
 def linspace(start, stop, /, num, *, dtype=None, device=None, endpoint=True):
-    return _one("linspace", start=float(start), stop=float(stop), num=num, endpoint=endpoint, dtype=_name(dtype or _float64),
-                backend=device or _default)
+    return _one("linspace", start=float(start), stop=float(stop), num=num, endpoint=endpoint, dtype=_name(dtype, device),
+                backend=_on(device))
 def eye(n_rows, n_cols=None, /, *, k=0, dtype=None, device=None):
-    return _one("eye", n_rows=n_rows, n_cols=n_rows if n_cols is None else n_cols, k=k, dtype=_name(dtype or _float64),
-                backend=device or _default)
+    return _one("eye", n_rows=n_rows, n_cols=n_rows if n_cols is None else n_cols, k=k, dtype=_name(dtype, device),
+                backend=_on(device))
 def tril(x, /, *, k=0): return _one("tril", x, k=k)
 def triu(x, /, *, k=0): return _one("triu", x, k=k)
 def meshgrid(*arrays, indexing="xy"): return tuple(_call("meshgrid", *arrays, indexing=indexing))
@@ -596,6 +655,7 @@ def meshgrid(*arrays, indexing="xy"): return tuple(_call("meshgrid", *arrays, in
 
 # ---- dtypes
 def astype(x, dtype, /, *, copy=True, device=None):
+    dtype = _fitted(_there(dtype, x.device), x.device)  # what is on a GPU already has 32 bits: more of them would add nothing
     if not copy and x.dtype is dtype:
         return x
     return _one("astype", x, dtype=dtype.name)
@@ -747,11 +807,20 @@ class __array_namespace_info__:
     def capabilities(self):
         return {"boolean indexing": True, "data-dependent shapes": True, "max dimensions": None}
     def default_device(self): return _default
-    def devices(self): return tuple(_backends)
+    def devices(self):
+        """`"gpu"` is among them when it can be used here."""
+        def works(name):
+            try:
+                return _on(name) is not None
+            except RuntimeError:
+                return False
+        return tuple(b for b in _backends if works(b))
     def default_dtypes(self, *, device=None):
-        return {"real floating": _float64, "complex floating": _complex128, "integral": _int64, "indexing": _int64}
+        whole = _fitted(_int64, _on(device))
+        return {"real floating": _fitted(_float64, _on(device)), "complex floating": _fitted(_complex128, _on(device)), "integral": whole, "indexing": whole}
     def dtypes(self, *, device=None, kind=None):
-        return {d.name: d for d in _dtypes if kind is None or isdtype(d, kind)}
+        held = _held(_on(device))["held"]
+        return {d.name: d for d in _dtypes if d.name in held and (kind is None or isdtype(d, kind))}
 
 
 # ---- beyond the standard
@@ -788,6 +857,21 @@ def strides(x, /):
 def shares_memory(x1, x2, /):
     """Whether two arrays read the same piece of memory, so that a write through one may be seen through the other."""
     return json.loads(_say("shares_memory", x1, x2))
+
+
+def bincount(x, /, weights=None, minlength=0):
+    """How many times each whole number comes in a row of them, from 0 on, or the sum of the weights beside it. NumPy's name; scikit-learn asks for it."""
+    return _one("bincount", x, *([] if weights is None else [weights]), minlength=minlength)
+
+
+def gpu_counts():
+    """What the GPU was asked so far: how many `kernels` it ran, how many times a program `waits`, and how many requests were answered `by_processor`."""
+    return json.loads(_say("gpu_counts"))
+
+
+def gpu_strict(on=True):
+    """Whether what the GPU has no kernel for is an error. Otherwise the processor answers it, and `gpu_counts` counts it."""
+    _say("gpu_strict", on=on)
 
 
 def ix_(*places):

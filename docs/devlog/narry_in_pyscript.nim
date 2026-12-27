@@ -41,7 +41,7 @@ Pietro asked: "can we release the library also for PyScript? This could be a fun
 ## In short
 
 - **Yes, and it took little.** The Python package compiles for a web page from the same source, in about {wholeNumber(checks["compiled"].getFloat)} seconds, into a file of {megabytes} MB.
-- **Of its {checks["tests"].getInt} tests, {checks["passed"].getInt} pass there.** The other two start several threads, and a page has one.
+- **Of its {checks["tests"].getInt} tests, {checks["passed"].getInt} pass there.** Of the others, {checks["gpu"].getInt} need a GPU, and two start several threads where a page has one.
 - **scikit-learn learns from narry's arrays in the page too.**
 - **On large arrays narry is close to NumPy there**, and multiplies two tables {formatFloat(faster, ffDecimal, 1)} times faster. On an ordinary computer NumPy is ahead.
 - **PyPI takes such files**, since April 2026. Ours is built and tested, and waits for Pietro's yes to go out with a release.
@@ -97,7 +97,7 @@ This is a whole page for PyScript. It takes narry's file from this site, because
 
 ## What had to change
 
-**The build.** An ordinary wheel holds a library for one kind of computer. For a page the compiler is another, `emcc`, and the library has no threads. This is the whole difference:
+**The build.** An ordinary wheel holds a library for one kind of computer. For a page the compiler is another, `emcc`, and the library has no threads. These are its settings:
 
 ```python
 if PAGE:  # Emscripten compiles, and a page has one thread
@@ -105,6 +105,8 @@ if PAGE:  # Emscripten compiles, and a page has one thread
     more = ["--os:linux", "--cpu:wasm32", "--cc:clang", "--clang.exe:emcc", "--clang.linkerexe:emcc", "--threads:off",
             "--passC:-fPIC -msimd128", "--passL:-sSIDE_MODULE=2"]
 ```
+
+The [GPU backend](../arrays-on-a-gpu-from-python/) of the other wheels is left out: it opens a library of the system, and a page has none. `device="gpu"` is an error there that says so.
 
 narry is reached from Python with *ctypes*, which calls functions of a C library by their names. We did not expect that to work in a page, where there are no C libraries in the usual sense. It does, with no change.
 

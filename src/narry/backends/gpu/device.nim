@@ -2,6 +2,8 @@
 ## in C (`through_wgpu.c`), over wgpu-native, the C library of WebGPU, which is Metal on a Mac, Vulkan on Linux and DirectX on Windows.
 ##
 ## `-d:narryWgpu=<folder>` says where wgpu-native is, the folder with its `include` and `lib` (`tools/gpu.sh` fetches it).
+##
+## With `-d:narryWgpuLater` nothing is linked, and only `include` is needed: the program calls `gpuLibrary(path)` before its first array on the GPU.
 import ../../compat/failing
 include ../../compat/canfail
 
@@ -9,19 +11,23 @@ when defined(js):
   {.error: "in a page the GPU is reached through the browser: `page.nim`".}
 
 const narryWgpu {.strdefine.} = "wgpu"
+const later = defined(narryWgpuLater)
 when defined(wasm32): discard        # a program compiled to WebAssembly: the page that runs it answers the calls
 elif defined(nimony):
   {.passC: "-I" & narryWgpu & "/include/webgpu".}
   {.compile: "through_wgpu.c".}
 else:
-  {.compile("through_wgpu.c", "-I" & narryWgpu & "/include/webgpu").}
+  {.compile("through_wgpu.c", "-I" & narryWgpu & "/include/webgpu" & (if later: " -DNARRY_WGPU_LATER" else: "")).}
 when defined(wasm32): discard
+elif later:
+  when not defined(windows): {.passL: "-lm -ldl".}
 elif defined(windows):
   {.passL: narryWgpu & "/lib/libwgpu_native.dll.a".}      # and wgpu_native.dll beside the program
 else:
   {.passL: narryWgpu & "/lib/libwgpu_native.a".}
   {.passL: "-lm".}
-when defined(macosx):
+when later: discard
+elif defined(macosx):
   {.passL: "-framework Metal -framework QuartzCore -framework Foundation -framework CoreFoundation -framework CoreGraphics -framework IOKit -lobjc".}
 elif not defined(windows) and not defined(wasm32):
   {.passL: "-ldl -lpthread".}
@@ -77,6 +83,14 @@ proc complain() {.canFail.} =
   ## Fails when something went wrong on the way: the GPU says it later than it happens.
   let what = $narry_gpu_problem()
   if what.len > 0: fail("the GPU: " & what)
+
+when later:
+  proc narry_gpu_library(path: cstring; version: uint32; why: cstring; room: int32): int32 {.importc, cdecl.}
+
+  proc gpuLibrary*(path: string) {.canFail.} =
+    ## Opens the library of WebGPU, wgpu-native 29.0, from a file. For a program that was built with `-d:narryWgpuLater`.
+    var why = newString(1024)
+    if narry_gpu_library(path.cstring, 0x1D000101'u32, why.cstring, 1024'i32) == 0'i32: fail("the library of WebGPU: " & $why.cstring)
 
 proc gpuName*(): string {.canFail.} =
   ## The GPU of this machine, and what it is reached through.

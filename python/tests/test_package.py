@@ -284,3 +284,18 @@ def test_a_block_is_read_and_written():
     assert (np.asarray(x) == a).all()
     with pytest.raises(ValueError):
         xp.ix_([[1, 2]], [0])
+
+
+@pytest.mark.parametrize("weighed", [False, True])
+def test_bincount_as_numpys(weighed):
+    rng = np.random.RandomState(4)
+    for n, minlength in [(0, 0), (0, 3), (50, 0), (50, 20)]:
+        a, w = rng.randint(0, 9, n), rng.random_sample(n)
+        got = np.asarray(xp.bincount(xp.asarray(a), xp.asarray(w) if weighed else None, minlength=minlength))
+        want = np.bincount(a, w if weighed else None, minlength)
+        counted = np.dtype('int64') if want.dtype == np.intp else want.dtype  # NumPy counts in the machine's own whole number, which has 32 bits in a web page
+        assert n == 0 or got.dtype == counted  # of no numbers at all NumPy counts in int64, whatever the weights
+        assert got.tolist() == want.tolist()
+    for wrong in [xp.asarray([1, -1]), xp.asarray([1.0]), xp.asarray([[1]])]:
+        with pytest.raises(ValueError):
+            xp.bincount(wrong)

@@ -330,7 +330,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
     JavaScript is never given back while a page computes without a pause**: say who frees it before building such a backend, or copy the numbers in and out for the few requests that do much work on each (decision 0119).
 - **Borrowed memory belongs to its lender**: `buf.lent` keeps `isFree` false, so an answer is never written over it. An address is an `int` in `firstNumber` and `borrow`, because a `pointer` of Nimony's is never nil.
 - **Sharing with NumPy and PyTorch is checked from their side** by `docs/devlog/data/the_last_names/python/both_ways.py`, and the standard's own tests by `everywhere.sh` beside it: run both after a change to `dlpack.nim`.
-- **The Python package is in `python/`** (decisions 0073, 0128 and 0130; the posts *narry in Python* and *More of narry in Python*). `library/door.nim` calls a function by its name, `library/capi.nim` is the C around it, `src/narry/` is
+- **The Python package is in `python/`** (decisions 0073, 0128, 0130 and 0131; the posts *narry in Python*, *More of narry in Python* and *Arrays on a GPU, from Python*). `library/door.nim` calls a function by its name, `library/capi.nim` is the C around it, `src/narry/` is
   Python with ctypes. Its version is `narry.nimble`'s.
   - **No arithmetic in Python**: a value is made in Nim, or it can be wrong there and right here. A new function of the standard is a name in `door.nim`, a line in `__init__.py`, and `tests/test_values.py`
     finds its cases in `reference/values/` by itself.
@@ -342,6 +342,9 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
     Its artifact is not called `wheels-*`, so no release publishes it before Pietro says yes.
   - **What narry has beyond the standard goes there too** (decision 0130): a step that adds something of the kind says whether Python gets it. Its name and arguments are NumPy's or SciPy's where they have one,
     even where narry in Nim says it another way (`ix_` is `blockAt`), and it is listed in the README under *Beyond the standard*. A generator is a handle as an array is; `say` answers with text.
+  - **The GPU backend is in every wheel but the one for a web page, and WebGPU's library in none**: `_library.py` finds it in the package `wgpu` (the extra `gpu`) and `gpuLibrary` opens it. When `tools/gpu.sh` moves to another version, `wgpu` moves
+    in `pyproject.toml` and in `hatch_build.py`, which takes the two headers from its source. A new call of WebGPU in `through_wgpu.c` goes in its list `EACH`. `bash python/suites/gpu.sh WHEEL OUT` runs scikit-learn's tests on the GPU.
+  - Every function that takes a dtype or a device passes both through `_there` or `_fitted` (`__init__.py`), or an `int64` that nobody thought about fails on a GPU.
   - `python/README.md` is also the page *narry in Python*, and what PyPI shows: its examples run in the tests.
 - **New memory is not zeros.** `newBuffer(dtype, n)` gives numbers the caller must write, every one; ask for
   `zeros = true` when some stay as they are.

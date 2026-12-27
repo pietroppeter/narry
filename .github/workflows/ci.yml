@@ -228,6 +228,14 @@ jobs:
         if: runner.os == 'macOS'
         run: sh tools/page.sh tests/gpu/test_page.nim tests/test_float32.nim tests/test_half_the_digits.nim
 
+      # decision 0131: the Python package finds WebGPU's library by itself, and scikit-learn works on arrays on the GPU
+      - uses: astral-sh/setup-uv@v6
+
+      - name: The Python package on the GPU, with scikit-learn's tests
+        run: |
+          (cd python && uv build --wheel -q -o ../build/wheel)
+          bash python/suites/gpu.sh build/wheel/*.whl build/gpu-suite
+
   pages:
     runs-on: ubuntu-24.04
     steps:

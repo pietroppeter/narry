@@ -43,6 +43,13 @@
       "ci": "the job *gpu*, on Linux and on a Mac, and the job *nimony*, a run of the tests with the GPU backend"
     },
     {
+      "name": "narryWgpuLater",
+      "set": "`-d:narryWgpuLater`, by `python/hatch_build.py`",
+      "chooses": "Nothing of wgpu-native is linked, and only its `include` is needed: the program opens the library while it runs, with `gpuLibrary(path)`. The Python package is built so, and stays small for who has no use for a GPU.",
+      "read": "`src/narry/backends/gpu/device.nim`, `src/narry/backends/gpu.nim`",
+      "ci": "the wheels of the Python package, on five systems, and the job *gpu*"
+    },
+    {
       "name": "narryCountLoops",
       "set": "`-d:narryCountLoops`, by the tests",
       "chooses": "On Nimony, whether the formulas of a module that says `oneLoop()` (decision 0062) are counted: how many ran as one loop, and how many step by step. A plugin that stopped joining would still give the right answers, and nobody would notice.",
