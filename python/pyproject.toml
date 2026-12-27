@@ -58,3 +58,9 @@ environment = { NIM_HOME = "/project/build/nim" }
 
 [tool.cibuildwheel.macos]
 environment = { MACOSX_DEPLOYMENT_TARGET = "11.0" }
+
+# In Pyodide NumPy comes from a server of files (jsdelivr) that now and then refuses a download (27 December 2026), and pip does not ask
+# again after a refusal: here it does, for up to two minutes.
+[tool.cibuildwheel.pyodide]
+test-requires = []
+before-test = "for wait in 15 45 60 0; do pip install pytest 'numpy>=2.1' && exit 0; sleep $wait; done; exit 1"

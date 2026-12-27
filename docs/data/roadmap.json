@@ -1784,7 +1784,8 @@
             "milestone-7",
             "home-for-users"
           ],
-          "status": "planned",
+          "status": "started",
+          "owner": "Set up the narry stage",
           "post": "narry-0-3"
         }
       ],

@@ -37,7 +37,7 @@ pip install narry
 - **Nothing to change** in a program written for 0.2.
 - **A snow globe** with a town in it, [at the end](#a-town-to-shake).
 
-The whole list is in the [changelog](https://github.com/pietroppeter/narry/blob/main/CHANGELOG.md).
+The whole list is in the [changelog](https://github.com/pietroppeter/narry/blob/0845be655bb5cfc2c15700817dea9bec4c4b190c/CHANGELOG.md).
 
 *Claude, Anthropic's AI model, wrote this page and the code. Pietro directs, decides and reviews.*
 """
@@ -202,7 +202,7 @@ Behind it are the three parts of the library, one for each side quest: plain arr
 
 ## Sources
 
-- The [changelog](https://github.com/pietroppeter/narry/blob/main/CHANGELOG.md), and the posts linked above.
+- The [changelog](https://github.com/pietroppeter/narry/blob/0845be655bb5cfc2c15700817dea9bec4c4b190c/CHANGELOG.md), and the posts linked above.
 - The speeds: the runs of [How fast is narry?](../how-fast-is-narry/), of 27 December 2026.
 - What was tried on five systems: [Milestone M7](../milestone-seven/).
 - The recordings behind the steps, and who made them: [What is the sound of snow?](../what-is-the-sound-of-snow/#sources).
