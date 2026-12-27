@@ -24,6 +24,7 @@ when defined(narryLibrary):
   {.error: "with -d:narryLibrary the CPU backend is in the library: import narry/compat/cpubackend, which is right with and without it".}
 
 export buffers.CpuArray
+when not defined(js): export buffers.firstNumber, buffers.borrow     # for `dlpack.nim`
 ## The CPU backend's array: a buffer and how to read it. It is never changed once made (a view is a new one), and it is a
 ## `ref` so that handing it on copies nothing.
 
@@ -299,7 +300,7 @@ proc isFree*(a: CpuArray): bool =
   ## ```text
   ## false
   ## ```
-  result = alone(a) and alone(a.buf) and not a.buf.frozen and not a.readOnly
+  result = alone(a) and alone(a.buf) and not a.buf.frozen and not a.buf.lent and not a.readOnly
 
 proc liesAs(a: CpuArray; shape, order: seq[int]): bool =
   ## Whether the array lies in memory as a new answer of that shape and order would: the same

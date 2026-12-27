@@ -838,6 +838,13 @@ each raises `ArrayError`, with a message that says what did not fit.
 example "failing/catch"
 
 say """
+There are two kinds, in the error's `kind`. With `aeCall` the program asked for something that cannot be, and has to change.
+With `aeNoAnswer` the call was right and these numbers have no answer, such as a table with no inverse: a program can go another way.
+"""
+
+example "failing/kind"
+
+say """
 `fails(expression)` answers instead of raising, for a test or a check.
 """
 

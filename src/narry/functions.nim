@@ -840,8 +840,8 @@ proc isinf*(x: Array): Array {.canFail.} =
 
 proc signbit*(x: Array): Array {.canFail.} =
   ## Whether each element has a minus sign, for floats: an array of bools. It is `x < 0`, but
-  ## for -0.0, which has the sign and is not less than zero. A NaN counts as positive (NumPy
-  ## reads the bit of its sign, which not every target can).
+  ## for -0.0, which has the sign and is not less than zero. A NaN has a sign too, as in the standard and in NumPy, and means nothing by it:
+  ## two processors give the same calculation NaNs of different signs, and JavaScript does not show it (there the answer is false).
   ##
   ## ```nim
   ## let x = asarray([-1.5, -0.0, 0.0])

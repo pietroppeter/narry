@@ -86,6 +86,8 @@ pull request.
    ([Fortran 90](../devlog/fortran-90-in-plain-sight/)).
    Best of all is a case whose answer is nothing: a ball of glass that does not bend light must be invisible, and asking for
    that found two mistakes on which two programs agreed ([Rays through a glass ball](../devlog/rays-through-a-glass-ball/)).
+   Such a case can be made on purpose, by switching off the one cause of what is seen: water that bends every colour alike must
+   give a rainbow with no colour ([A rainbow from one drop](../devlog/a-rainbow-from-one-drop/)).
    A quest that makes a sound plays it only when its button is pressed, and a line on its picture
    says where the sound is ([A sound as a picture](../devlog/a-sound-as-a-picture/)).
    Every sound goes through `playSamples` of that post's `loudspeaker.nim`, an audio element: Web Audio stayed silent on an iPhone, with no error.

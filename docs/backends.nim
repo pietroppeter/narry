@@ -317,11 +317,32 @@ What to know before choosing it:
 - **It pays on large arrays whose numbers stay there.** Moving numbers in and out costs more than most operations; the post [An array in a GPU's memory](../devlog/an-array-in-a-gpu/) has the size where each one wins.
 - **A formula becomes one kernel** when it goes item by item, with the sum at its end, and gives the same bits as one operation after the other ([decision 0122](../decisions/#0122-on-a-gpu-a-formula-is-one-kernel-with-the-bits-of-its-steps); the post [One kernel for a whole formula](../devlog/one-kernel-for-a-whole-formula/)). `gpuTogether(1)` turns it off.
 - Item by item operations, sums, the largest and the smallest, the matrix product, `concat`, every view and every write are done by the GPU. `sort`, `argsort`, `take`, `argmax`, `cumulativeSum` and a few more
-  go back to the processor, and `gpuCounts().byProcessor` counts them.
+  go back to the processor, and `gpuCounts().byProcessor` counts them. After `gpuStrict(true)` each of them fails instead and says which it was, so that you find the slow line.
 - The matrix product is made in blocks, and a long one with a small answer in pieces ([decision 0123](../decisions/#0123-on-a-gpu-a-product-is-made-in-blocks-and-a-long-one-in-pieces); the post [A matrix product in blocks](../devlog/a-product-in-blocks/)). `gpuPlainProducts(true)` gives each number of the answer a worker of its own again.
 - A program that looks at a number after every step waits after every step. The logistic regression of `examples/` keeps its rows on the GPU and its optimiser on `bkCpu`, and waits once for each step (the post [A model that learns on a GPU](../devlog/a-model-that-learns-on-a-gpu/)).
 - A long sum, or a long product, may differ from NumPy's in its last digit, because the GPU adds in another order.
 - Windows is written for (DirectX), and only its functions were tried there.
+
+### The same backend in a web page
+
+A program compiled with `nim js` gets the same `bkGpu`, on the GPU of whoever reads the page, with no library to fetch. It is an experiment until
+[decision 0125](../decisions/#0125-in-a-page-the-gpu-is-the-same-backend-and-numbers-come-at-once-or-later) is taken. A page asks for the GPU once, and may let the numbers come while it goes on:
+
+```nim
+import narry, narry/pages
+
+proc main() {.async.} =
+  await gpuReady()                  # fails when the browser has no GPU
+  let y = exp(-(linspace(-3.0, 3.0, 1_000_000, backend = bkGpu) ^ 2))
+  await arrive(y)                   # without it the next line stops the page until the numbers are there
+  echo y
+
+discard main()
+```
+
+- A browser may take the GPU back. Reading an array that was on it then fails; `await gpuReady()` asks again, and the arrays are made again.
+- In a long loop, pause now and then with `arrive`: only then does the browser find the arrays that nobody uses, and their memory.
+- The post [A GPU in a page](../devlog/a-gpu-in-a-page/) has it running, and what it costs.
 
 ## A library of JavaScript, as a backend
 

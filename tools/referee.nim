@@ -155,7 +155,7 @@ proc floatFromParts(negative: bool; exponent: int; mantissa: float;
                     maxExponent, mantissaBits, bias: int): float =
   if exponent == maxExponent:
     if mantissa == 0.0: result = infinity()
-    else: return notANumber()
+    else: result = NaN                     # not `notANumber()`: what a processor makes of inf - inf may hold the sign of a minus
   elif exponent == 0:
     result = scale2(mantissa, -(bias + mantissaBits - 1))             # subnormal, or zero
   else:

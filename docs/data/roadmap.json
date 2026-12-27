@@ -1383,7 +1383,10 @@
             "gpu-first",
             "wasm-backend-research"
           ],
-          "status": "planned"
+          "status": "done",
+          "owner": "Set up the narry stage",
+          "post": "a-gpu-in-a-page",
+          "pr": 329
         },
         {
           "id": "milestone-6",
@@ -1394,7 +1397,10 @@
           "needs": [
             "fit-on-a-gpu"
           ],
-          "status": "planned"
+          "status": "done",
+          "owner": "Set up the narry stage",
+          "post": "milestone-six",
+          "pr": 335
         }
       ],
       "order": [
@@ -1464,14 +1470,27 @@
       "id": "6",
       "title": "The complete library, for Nim and for Python",
       "gives": "One release for both, checked with scikit-learn's own tests.",
-      "outline": true,
       "goal": "The first release of the whole library: the standard with its two extensions and the backends of the phases before, as a Nim package and as a Python one, released together. The versions 0.1 came out on 25 December 2026, in phases 3 and 4, before the library was complete. With this one comes the checking: scikit-learn's own tests on the Python package, the tests in a real browser, each file of the release tried on its own system, the user guide and the reference complete for what is exported, and what is not done said plainly. And what was learnt: what the experiment took (the effort article, from the usage every thread recorded, with the estimates of the handoff beside what happened), how the way of working with agents changed along the way, and an updated stage (the rules, the tools and the site of this repository, cleaned of what is narry's own) that the next libraries can start from. This phase ends the first of the two parts such a project has (Pietro, 26 December 2026): the build-up, which people follow along and which ends with an announcement. Upkeep comes after it: users are encouraged, their first feedback comes in, and for a first period what a user types can still change.",
       "open": [
-        "For Pietro: the number of the version, and whether narry moves to SciNim (the handoff says: if the experiment works). Both wait for him, and nothing here assumes the answer.",
-        "What the updated stage is: a template repository, a post that says what to copy, or the operetta sketched in another project. It should cover both parts, the build-up and the upkeep. And which library comes next.",
-        "How long the first period of the upkeep lasts, in which what a user types can still change, and how a user is told that it is over."
+        "For Pietro: how much of the last stretch comes before the announcement, the number of the version, and whether narry moves to SciNim (the handoff says: if the experiment works). None of them stops the first three stretches.",
+        "How long the first period of the upkeep lasts, in which what a user types can still change. The plan proposes that version 1.0 ends it.",
+        "Which library comes next, algy or learny."
       ],
       "steps": [
+        {
+          "id": "plan-6",
+          "kind": "plan",
+          "title": "The plan for phase 6",
+          "what": "The step that opens the phase (decision 0050): what the phase will do, in which order, and why. The outline has collected sixteen planned steps from the phases before, too many for one phase. Ask of each whether the milestone needs it: the Python package, the ways to offer a library to Python, the ready-made files and the pages for users do; the speed on a Mac and on Nimony, the newer random numbers and the other forms of a name may belong to the upkeep that comes after. Say what the announcement needs, which of Pietro's open questions stop a step, and which side quests run beside.",
+          "done_when": "The article ships, every planned step is in the phase or has another place, and the roadmap shows the order it argues for.",
+          "needs": [
+            "milestone-6"
+          ],
+          "owner": "Set up the narry stage",
+          "status": "done",
+          "post": "the-plan-for-the-complete-library",
+          "pr": "338"
+        },
         {
           "id": "homes",
           "kind": "research",
@@ -1482,14 +1501,6 @@
           "status": "done",
           "post": "where-each-function-lives",
           "pr": "287"
-        },
-        {
-          "id": "all-forms",
-          "kind": "build",
-          "title": "Every form of a name in narry",
-          "what": "Decision 0114: a name lives in one library, with all its forms. SciPy has forms that the standard lacks: a second table for `eigh`, `eigvalsh`, `eig` and `eigvals`, and pivoting for `qr`. And LU (`lu_factor`, `lu_solve`), which `solve` has inside and keeps to itself. Each comes with the first example that calls it: linear discriminant analysis calls `eigh(a, b)`, spectral clustering `qr` with pivoting. To decide: the names of LU, and what a pivoted `qr` gives back.",
-          "done_when": "The forms that an example calls are in the library, judged on hard tables as the other decompositions are, on the three targets.",
-          "status": "planned"
         },
         {
           "id": "sparse-research",
@@ -1503,33 +1514,27 @@
           "pr": "294"
         },
         {
-          "id": "random-new",
-          "needs": [
-            "random"
-          ],
+          "id": "last-names",
           "kind": "build",
-          "title": "NumPy's newer random numbers",
-          "what": "NumPy's newer generator (`np.random.default_rng`, PCG64) beside the legacy one, which stays: Pietro agreed to it on 25 December 2026 (decision 0041). NumPy recommends it for new code: it is faster for normal and exponential draws, and seeds are turned into starting states with more care. scikit-learn still takes only the old one, and may switch one day. The names (`random`, `integers`, `standardNormal`) do not clash with the ones there are. NumPy may change this stream between versions, so the numbers follow the pin.",
-          "done_when": "A seed gives the numbers of NumPy's `default_rng` at the pin on the three targets, within a measured tolerance where a draw goes through a logarithm, and a program can use both generators.",
-          "status": "planned"
+          "title": "The last names, and errors with a kind",
+          "what": "Found by the plan of this phase, which ran the tests of the Array API standard on the Python try-out on five systems. What fails there and passes with NumPy: the names of DLPack, by which two array libraries hand memory to each other (`__dlpack__`, `__dlpack_device__`, `from_dlpack`: the last three planned names of the coverage map); `pinv` and `matrixRank` with a tolerance for each table; the sign of a NaN; and corners of `tanh` and `acosh` of complex numbers. On some systems NumPy misses the same corners, because it asks the C library of the system for them, so the count changes with the system; narry's formulas are its own. And one thing scikit-learn needs: a kind of error of its own for a table that has no inverse, today told only by its words. DLPack has no meaning in JavaScript: say there what a program gets.",
+          "done_when": "On every system the standard's own tests fail only where NumPy's do, the cases are in the referee, a program can ask which kind of error it caught on the three targets, and the coverage map has no planned name left.",
+          "owner": "Set up the narry stage",
+          "status": "done",
+          "post": "the-last-names",
+          "pr": 340
         },
         {
-          "id": "python-doors",
-          "kind": "research",
-          "title": "The ways to offer a library to Python",
-          "what": "Asked by Pietro (25 December 2026), as research for uv-add-nimlang: what nimpy gives and costs beside ctypes, and the other ways there are (cffi, Python's stable ABI, HPy, nanobind and what they do that nimpy does not, a door for Nim written on the stable ABI). Also genny (https://github.com/treeform/genny; Pietro, 26 December 2026): from one description of a Nim library it writes a C interface and doors for Python (ctypes), Node, C, C++, Zig and Nim, and with -d:gennyPythonNative a Python extension module. Can it describe narry, whose door is a handle on an array, written by hand in src/narry/capi.nim? What does it do with borrowed memory, errors and Nimony? Does it save work for the libraries that come after narry? For each: what one writes, the time of a call, how it follows new versions of Python and the free-threaded one, how errors and arrays cross, how many wheels it takes. It starts from the two doors of the post narry for Python and from the two items on nimpy of the page Upstream debt, and looks for the cause of the crash.",
-          "done_when": "The post ships with each way tried on the same small Nim library, says when to take which, and lists what nimlang and nimpy could gain. Nothing is sent without Pietro's yes.",
-          "status": "planned"
-        },
-        {
-          "id": "only-needed-loops",
-          "kind": "build",
-          "title": "Only the loops a program needs",
+          "id": "python-package",
           "needs": [
-            "c-abi"
+            "c-abi",
+            "release-0-1",
+            "last-names"
           ],
-          "what": "Found by How small can narry get?: a program with every dtype is 344 KB on a Cortex-M7, and 137 KB with only float32, because a loop is chosen when the program runs and so all of them are linked. A switch with the list of dtypes a build keeps (-d:narryDtypes=float32), tried there with a script; one check where an array gets its memory, so that a missing loop can never be asked for. Then see whether a list of operations is worth it. In the same step: asarray takes a list of float32, which today goes through float64.",
-          "done_when": "The switch is on the page Switches and tested on both compilers, a build with every dtype is the same as before, a dtype left out fails with a message that says so, and the sizes are measured again.",
+          "kind": "build",
+          "title": "The Python package",
+          "what": "The release for Python that Pietro asked for (25 December 2026), not made yet: the article of the step `python-release` is research and a try-out. narry for Python as decision 0073 has it: a C library called with ctypes, the names of the Array API standard written in Python, wheels for each system. The try-out is in docs/devlog/data/narry_for_python/: its door, its Python layer and its checks are a start. Build with nimlang once it brings Nim 2.4 and takes Nim's flags, else with cibuildwheel. Nothing of NumPy's is lent any more: the plan of this phase completed the try-out (docs/devlog/data/the_plan_for_the_complete_library/python/) and ran it on Linux and macOS, on Intel and on ARM, and on Windows. On Windows the library must carry what the C compiler adds to it, or Python only says that it cannot load it. A wheel for Linux has to be built against an old C library. To look at: the free-threaded Python, which four threads still crash. The special cases of the standard and the kinds of error are in the step The last names.",
+          "done_when": "The wheels pass scikit-learn's array API tests and the referee, each on its own system, and the package waits for Pietro to publish it.",
           "status": "planned"
         },
         {
@@ -1544,23 +1549,183 @@
           "status": "planned"
         },
         {
-          "id": "python-package",
-          "needs": [
-            "c-abi",
-            "release-0-1"
-          ],
-          "kind": "build",
-          "title": "The Python package",
-          "what": "The release for Python that Pietro asked for (25 December 2026), not made yet: the article of the step `python-release` is research and a try-out. narry for Python as decision 0073 has it: a C library called with ctypes, the names of the Array API standard written in Python, wheels for each system. The try-out is in docs/devlog/data/narry_for_python/: its door, its Python layer and its checks are a start. Build with nimlang once it brings Nim 2.4 and takes Nim's flags, else with cibuildwheel. Until phase 4 it may lend NumPy's linear algebra, said plainly. To look at: four special cases of the standard that NumPy passes and the try-out does not (the sign of a NaN, `tanh` and `acosh` of complex numbers with a NaN or an infinity), and the free-threaded Python. From the post A PCA and a line: scikit-learn's Ridge catches LinAlgError when a system has no single answer, and goes another way; narry has one kind of error, so the package has to tell that one from the others (a kind of ArrayError, or a field in it), and not by its words.",
-          "done_when": "The wheels pass scikit-learn's array API tests and the referee, each on its own system, and the package waits for Pietro to publish it.",
-          "status": "planned"
-        },
-        {
           "id": "browser-test",
           "kind": "tooling",
           "title": "The tests in a real browser",
-          "what": "JavaScript is for the browser (decision 0008), and today Node runs the tests. Run them in a headless browser too, in CI, with the cost of the job measured. The step The reference CPU backend measured a typed array against a seq on Node and kept the seq (faster only into an existing row): measure again in a real browser here, and when a page needs to hand a buffer to WebGL or a worker.",
+          "what": "JavaScript is for the browser (decision 0008), and Node runs most of the tests today. Since the post A GPU in a page, `sh tools/page.sh TEST.nim` runs a test in Chrome and CI runs three there, for the GPU backend. What is left: the whole suite on the CPU backend in a browser, and in Firefox and Safari too, with the cost of the job measured. The step The reference CPU backend measured a typed array against a seq on Node and kept the seq (faster only into an existing row): measure again in a real browser here, and when a page needs to hand a buffer to WebGL or a worker.",
           "done_when": "CI loads the compiled tests in a headless browser and fails when one fails.",
+          "status": "planned"
+        },
+        {
+          "id": "agents-guide",
+          "kind": "tooling",
+          "title": "A guide for agents that use narry",
+          "what": "A living page for a coding agent asked to write a program with narry, as the page For agents building narry is for one changing the library: how to add it to a project, the few idioms to follow, the traps agents meet, and where the Reference and the user guide answer the rest. It holds what those pages do not say and copies neither. From Docs that agents can read (decision 0031): it is written as a skill, skills/narry/SKILL.md; the page is that file rendered, as For agents building narry is AGENTS.md rendered, the same file installs in an agent (the repository as a plugin, as tabelline), and a rule enters it with a case that fails without it. A step down the road (Pietro, 24 December 2026): it comes after the user guide, when there is enough to use.",
+          "done_when": "The page builds, its examples run in CI, an agent that has only the page writes a small program that compiles on Nim and on Nimony, and the page has its card on the home page under Use it.",
+          "status": "planned"
+        },
+        {
+          "id": "build-up-replayed",
+          "kind": "tooling",
+          "title": "The build-up, replayed",
+          "what": "Proposed by Pietro (26 December 2026): a look back in which the reader moves through time and sees the parts of the library light up. The history is already there: every version of docs/data/roadmap.json and docs/data/coverage.json is in git, with its hour. A slider goes from the first commit to the release; the steps of each phase and the functions of the standard turn from planned to done, and the posts and the releases appear when they came. The figure is Nim compiled by nim js, as the others are, on data copied into the post's folder.",
+          "done_when": "The post is on the site, the slider works at 390px in both modes, the last position agrees with the roadmap and the coverage map of that day, and the home page can hand its phases over to it.",
+          "status": "planned"
+        },
+        {
+          "id": "home-for-users",
+          "needs": [
+            "build-up-replayed"
+          ],
+          "kind": "tooling",
+          "title": "A home page for users",
+          "what": "Proposed by Pietro (26 December 2026). While the library is built, the home page helps people follow along: it opens with the phases and how far each is. When the library is complete, it turns to who uses it: a small showcase of what narry does, how to install it and where to start, and where to send feedback. The phases leave the home page and stay on the Roadmap.",
+          "done_when": "The home page shows what narry can do before it says how it was made, its showcase runs on the page or links a program that does, the phases are only on the Roadmap, and Pietro has seen it on a phone. It goes live with the announcement.",
+          "status": "planned"
+        },
+        {
+          "id": "effort-article",
+          "kind": "research",
+          "title": "What the whole experiment took",
+          "what": "The long version of What two releases took, asked by Pietro on the first day: the threads, the hours and the tokens of every phase, his own share, the estimates of the handoff beside what happened, and how the way of working with agents changed on the way.",
+          "done_when": "The article is on the site, its numbers come from the logs every thread kept, and it says what we would do otherwise.",
+          "status": "planned"
+        },
+        {
+          "id": "the-stage",
+          "kind": "tooling",
+          "title": "A stage for the next library",
+          "what": "The rules, the tools and the site of this repository, cleaned of what is narry's own, so that algy, learny or another library can start from them. Both parts of a project: the build-up that people follow, and the upkeep with users. To settle: a template to copy, or a post that says what to copy.",
+          "done_when": "A new repository made from it builds its site and passes its checks on the first push, and a page says which parts are the framework and which are narry's.",
+          "needs": [
+            "effort-article"
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "complete-release",
+          "kind": "tooling",
+          "title": "The release of the complete library",
+          "what": "One version for Nim and for Python. A rehearsal first: the wheels and the package installed in a clean folder on each system, the examples of the user guide run on both. Then the notes, and what is not done said plainly. Pietro publishes: he names the version, and has the account on PyPI. The announcement is the post that waits in pull request 181, and goes out on his word, when everything is ready (26 December 2026).",
+          "done_when": "`nimble install narry` and `uv add narry` give the same version in a clean folder, and the examples of the guide run on both.",
+          "needs": [
+            "python-package",
+            "ready-made-libraries",
+            "browser-test"
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "milestone-7",
+          "kind": "plan",
+          "title": "Milestone M7: complete, for Nim and for Python",
+          "what": "The post that closes the phase and the build-up (decision 0042): the proof, the steps and the side quests of the phase, the look back, and what the upkeep starts with.",
+          "done_when": "The milestone is shown on the page, and the home page turns to its users.",
+          "needs": [
+            "last-names",
+            "complete-release",
+            "the-stage",
+            "home-for-users",
+            "agents-guide"
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "python-doors",
+          "kind": "research",
+          "title": "The ways to offer a library to Python",
+          "what": "Asked by Pietro (25 December 2026), as research for uv-add-nimlang: what nimpy gives and costs beside ctypes, and the other ways there are (cffi, Python's stable ABI, HPy, nanobind and what they do that nimpy does not, a door for Nim written on the stable ABI). Also genny (https://github.com/treeform/genny; Pietro, 26 December 2026): from one description of a Nim library it writes a C interface and doors for Python (ctypes), Node, C, C++, Zig and Nim, and with -d:gennyPythonNative a Python extension module. Can it describe narry, whose door is a handle on an array, written by hand in src/narry/capi.nim? What does it do with borrowed memory, errors and Nimony? Does it save work for the libraries that come after narry? For each: what one writes, the time of a call, how it follows new versions of Python and the free-threaded one, how errors and arrays cross, how many wheels it takes. It starts from the two doors of the post narry for Python and from the two items on nimpy of the page Upstream debt, and looks for the cause of the crash.",
+          "done_when": "The post ships with each way tried on the same small Nim library, says when to take which, and lists what nimlang and nimpy could gain. Nothing is sent without Pietro's yes.",
+          "status": "planned"
+        },
+        {
+          "id": "random-new",
+          "needs": [
+            "random"
+          ],
+          "kind": "build",
+          "title": "NumPy's newer random numbers",
+          "what": "NumPy's newer generator (`np.random.default_rng`, PCG64) beside the legacy one, which stays: Pietro agreed to it on 25 December 2026 (decision 0041). NumPy recommends it for new code: it is faster for normal and exponential draws, and seeds are turned into starting states with more care. scikit-learn still takes only the old one, and may switch one day. The names (`random`, `integers`, `standardNormal`) do not clash with the ones there are. NumPy may change this stream between versions, so the numbers follow the pin.",
+          "done_when": "A seed gives the numbers of NumPy's `default_rng` at the pin on the three targets, within a measured tolerance where a draw goes through a logarithm, and a program can use both generators.",
+          "status": "planned"
+        },
+        {
+          "id": "all-forms",
+          "kind": "build",
+          "title": "Every form of a name in narry",
+          "what": "Decision 0114: a name lives in one library, with all its forms. SciPy has forms that the standard lacks: a second table for `eigh`, `eigvalsh`, `eig` and `eigvals`, and pivoting for `qr`. And LU (`lu_factor`, `lu_solve`), which `solve` has inside and keeps to itself. Each comes with the first example that calls it: linear discriminant analysis calls `eigh(a, b)`, spectral clustering `qr` with pivoting. To decide: the names of LU, and what a pivoted `qr` gives back.",
+          "done_when": "The forms that an example calls are in the library, judged on hard tables as the other decompositions are, on the three targets.",
+          "status": "planned"
+        },
+        {
+          "id": "every-number",
+          "kind": "build",
+          "title": "A function of one number, for a whole array",
+          "what": "Found by Which piece of SciPy: a special function needs a formula of its own for each number, and written as a loop it was nine times as fast as with arrays, but narry has no way to carry a function of one number over an array. NumPy has the ufunc and `vectorize`. To decide: the name, whether the function is known when the program is built (then C can put it in the loop) or is a value, how many arrays it takes and how they broadcast, the dtype of the answer, and what a recording backend does. The special functions of SciPy that more models need, the logarithm of the gamma function first, stand on it. Moved here from phase 4 when that phase closed: no step of linear algebra needed it, and the special functions of SciPy, which do, belong to the checking of the whole library.",
+          "done_when": "The incomplete gamma function of docs/devlog/data/which_piece_of_scipy/ is written with it, as fast as the loop typed by hand within a tenth, with broadcasting, on the three targets.",
+          "status": "planned"
+        },
+        {
+          "id": "largest-on-a-mac",
+          "kind": "build",
+          "title": "The largest number, quickly with both compilers",
+          "what": "Left by slow-loops: `max` and `min` are five to nine times slower than NumPy on a Mac, and even in the cloud. A loop that keeps the NaNs apart from the comparison is up to twice as fast with clang and up to four times slower with gcc (the post The slow loops, one reason each, and its tried.json). Find a loop that is good with both, or choose it by the compiler in a compatibility module, and time it on a Mac, together with what slow-loops gained there. Moved here from phase 4 when that phase closed: it wants a Mac, and this phase tries every file of a release on its own system.",
+          "done_when": "max and min are within 1.25 of NumPy's time or close to it with both compilers at a million items, with the same bits, and the Mac's run on the page Benchmark is a new one.",
+          "status": "planned"
+        },
+        {
+          "id": "wide-elsewhere",
+          "kind": "build",
+          "needs": [
+            "wide-product"
+          ],
+          "title": "The wide product on Nimony and on a Mac",
+          "what": "Left by A product as wide as the processor (decision 0096): the blocks and kernels of src/narry/backends/cpu/widebody.nim are for Nim 2 with gcc or clang on a processor of Intel's or AMD's. On Nimony the product of two tables is now two to three times slower than on Nim 2: find out whether Nimony can name a C compiler's vector types, or needs another way. On a Mac a register holds two float64, as the plain loop already uses: measure on one whether a tile kept in registers helps there, and add a kernel if it does. Moved here from phase 4 when that phase closed, for the same reason as the largest number on a Mac.",
+          "done_when": "The product of two tables takes the same time on Nimony as on Nim 2, the bits are the same, and a post has the times on a Mac, with a kernel there if it pays.",
+          "status": "planned"
+        },
+        {
+          "id": "page-memory",
+          "kind": "build",
+          "title": "Memory used again in a page",
+          "needs": [
+            "gpu-in-a-page"
+          ],
+          "what": "Found by the side quest The game of life, on a GPU: compiled with nim js, an array of the GPU backend that nobody uses keeps its memory until the browser looks for it, so nearly every step of a program asks for a new piece. On a Mac a generation of a million cells took 11 to 35 ms in Chrome, and 1 ms with C on the same GPU, and the kernel alone was three times slower with new memory each time. A function of the library knows which of its inner arrays nobody will see again: try whether it can give them back itself, without a new word for the user, and find out where the rest of the time goes (probe.nim of that post measures it).",
+          "done_when": "The probe of the post makes fewer new pieces of memory and is faster in Chrome on a Mac, no array that is still used is given back (the tests say so), or a post says why it cannot be done.",
+          "status": "planned"
+        },
+        {
+          "id": "roll-in-a-kernel",
+          "kind": "build",
+          "title": "A roll inside a kernel",
+          "needs": [
+            "one-kernel"
+          ],
+          "what": "Found by the side quest The game of life, on a GPU: a concat, and so a roll, ends a formula on the GPU backend, and a generation of the game is 8 kernels with slices and 18 with rolls where one would do. Try reading a rolled array as a slice is read, with a rule for the index in the kernel, and see what it gains on the ways of that post.",
+          "done_when": "A generation written with rolls is one or two kernels with the same boards, timed on a Mac before and after, or the step says why it is not worth it.",
+          "status": "planned"
+        },
+        {
+          "id": "loops-in-webassembly",
+          "kind": "build",
+          "title": "The product and the sort of a page, in WebAssembly",
+          "needs": [
+            "wasm-backend-research"
+          ],
+          "what": "Decided by the research Our loops in WebAssembly (decision 0119): compiled with nim js, the CPU backend hands the matrix product and the sort (and argsort) of float64 and float32 to loops of ours compiled to WebAssembly, carried in the program as text, and copies the numbers in and out. Start from heavy.nim in the post's data folder, 1.5 KB. To find out: from which size it pays for each shape (a table times a vector reads each number once, so it does not); how much solve, eigh and svd gain, since they spend their time in products; whether an array that is read again and again should stay there for the length of one call of a decomposition. The plain loops answer when a page forbids WebAssembly.",
+          "done_when": "The referee and the identities pass on JavaScript with the loops and without, the bits are the same, CI compiles the file again and compares it, and the benchmark has the times in a browser.",
+          "status": "planned"
+        },
+        {
+          "id": "only-needed-loops",
+          "kind": "build",
+          "title": "Only the loops a program needs",
+          "needs": [
+            "c-abi"
+          ],
+          "what": "Found by How small can narry get?: a program with every dtype is 344 KB on a Cortex-M7, and 137 KB with only float32, because a loop is chosen when the program runs and so all of them are linked. A switch with the list of dtypes a build keeps (-d:narryDtypes=float32), tried there with a script; one check where an array gets its memory, so that a missing loop can never be asked for. Then see whether a list of operations is worth it. In the same step: asarray takes a list of float32, which today goes through float64.",
+          "done_when": "The switch is on the page Switches and tested on both compilers, a build with every dtype is the same as before, a dtype left out fails with a message that says so, and the sizes are measured again.",
           "status": "planned"
         },
         {
@@ -1582,71 +1747,86 @@
           "what": "Proposed by Docs that agents can read (option C, for the living pages; decision 0031 took option B and leaves this one open). The user guide and the other living pages are also served as Markdown, each named in the head of its page and linked from llms.txt, with a button on the page to copy it, as Great Docs, ExDoc and pkgdown do. Each block of docs/blocks.nim says how it is written in Markdown. The dated posts stay as they are.",
           "done_when": "The living pages have a Markdown twin that reads well without the page, the button copies it, and a new block cannot be added without its Markdown.",
           "status": "planned"
-        },
+        }
+      ],
+      "order": [
         {
-          "id": "agents-guide",
-          "kind": "tooling",
-          "title": "A guide for agents that use narry",
-          "what": "A living page for a coding agent asked to write a program with narry, as the page For agents building narry is for one changing the library: how to add it to a project, the few idioms to follow, the traps agents meet, and where the Reference and the user guide answer the rest. It holds what those pages do not say and copies neither. From Docs that agents can read (decision 0031): it is written as a skill, skills/narry/SKILL.md; the page is that file rendered, as For agents building narry is AGENTS.md rendered, the same file installs in an agent (the repository as a plugin, as tabelline), and a rule enters it with a case that fails without it. A step down the road (Pietro, 24 December 2026): it comes after the user guide, when there is enough to use.",
-          "done_when": "The page builds, its examples run in CI, an agent that has only the page writes a small program that compiles on Nim and on Nimony, and the page has its card on the home page under Use it.",
-          "status": "planned"
-        },
-        {
-          "id": "every-number",
-          "kind": "build",
-          "title": "A function of one number, for a whole array",
-          "what": "Found by Which piece of SciPy: a special function needs a formula of its own for each number, and written as a loop it was nine times as fast as with arrays, but narry has no way to carry a function of one number over an array. NumPy has the ufunc and `vectorize`. To decide: the name, whether the function is known when the program is built (then C can put it in the loop) or is a value, how many arrays it takes and how they broadcast, the dtype of the answer, and what a recording backend does. The special functions of SciPy that more models need, the logarithm of the gamma function first, stand on it. Moved here from phase 4 when that phase closed: no step of linear algebra needed it, and the special functions of SciPy, which do, belong to the checking of the whole library.",
-          "done_when": "The incomplete gamma function of docs/devlog/data/which_piece_of_scipy/ is written with it, as fast as the loop typed by hand within a tenth, with broadcasting, on the three targets.",
-          "status": "planned"
-        },
-        {
-          "id": "largest-on-a-mac",
-          "kind": "build",
-          "title": "The largest number, quickly with both compilers",
-          "what": "Left by slow-loops: `max` and `min` are five to nine times slower than NumPy on a Mac, and even in the cloud. A loop that keeps the NaNs apart from the comparison is up to twice as fast with clang and up to four times slower with gcc (the post The slow loops, one reason each, and its tried.json). Find a loop that is good with both, or choose it by the compiler in a compatibility module, and time it on a Mac, together with what slow-loops gained there. Moved here from phase 4 when that phase closed: it wants a Mac, and this phase tries every file of a release on its own system.",
-          "done_when": "max and min are within 1.25 of NumPy's time or close to it with both compilers at a million items, with the same bits, and the Mac's run on the page Benchmark is a new one.",
-          "status": "planned"
-        },
-        {
-          "id": "loops-in-webassembly",
-          "kind": "build",
-          "title": "The product and the sort of a page, in WebAssembly",
-          "needs": [
-            "wasm-backend-research"
+          "title": "The last names",
+          "why": "What the standard's own tests still find, before anything is packed.",
+          "steps": [
+            "plan-6",
+            "homes",
+            "sparse-research",
+            "last-names"
           ],
-          "what": "Decided by the research Our loops in WebAssembly (decision 0119): compiled with nim js, the CPU backend hands the matrix product and the sort (and argsort) of float64 and float32 to loops of ours compiled to WebAssembly, carried in the program as text, and copies the numbers in and out. Start from heavy.nim in the post's data folder, 1.5 KB. To find out: from which size it pays for each shape (a table times a vector reads each number once, so it does not); how much solve, eigh and svd gain, since they spend their time in products; whether an array that is read again and again should stay there for the length of one call of a decomposition. The plain loops answer when a page forbids WebAssembly.",
-          "done_when": "The referee and the identities pass on JavaScript with the loops and without, the bits are the same, CI compiles the file again and compares it, and the benchmark has the times in a browser.",
-          "status": "planned"
+          "side": [
+            "side-array-record",
+            "side-sums-that-remember"
+          ]
         },
         {
-          "id": "wide-elsewhere",
-          "kind": "build",
-          "needs": [
-            "wide-product"
+          "title": "The files of a release",
+          "why": "A package for Python, libraries ready to download, and the tests where people will run them. They do not touch each other.",
+          "steps": [
+            "python-package",
+            "ready-made-libraries",
+            "browser-test"
           ],
-          "title": "The wide product on Nimony and on a Mac",
-          "what": "Left by A product as wide as the processor (decision 0096): the blocks and kernels of src/narry/backends/cpu/widebody.nim are for Nim 2 with gcc or clang on a processor of Intel's or AMD's. On Nimony the product of two tables is now two to three times slower than on Nim 2: find out whether Nimony can name a C compiler's vector types, or needs another way. On a Mac a register holds two float64, as the plain loop already uses: measure on one whether a tile kept in registers helps there, and add a kernel if it does. Moved here from phase 4 when that phase closed, for the same reason as the largest number on a Mac.",
-          "done_when": "The product of two tables takes the same time on Nimony as on Nim 2, the bits are the same, and a post has the times on a Mac, with a kernel there if it pays.",
-          "status": "planned"
+          "side": [
+            "side-draw-a-digit"
+          ]
         },
         {
-          "id": "home-for-users",
-          "needs": [
-            "build-up-replayed"
+          "title": "A reader who has never seen narry",
+          "why": "Until now the site was for who follows the work. These are for who only wants an array.",
+          "steps": [
+            "agents-guide",
+            "build-up-replayed",
+            "home-for-users"
           ],
-          "kind": "tooling",
-          "title": "A home page for users",
-          "what": "Proposed by Pietro (26 December 2026). While the library is built, the home page helps people follow along: it opens with the phases and how far each is. When the library is complete, it turns to who uses it: a small showcase of what narry does, how to install it and where to start, and where to send feedback. The phases leave the home page and stay on the Roadmap.",
-          "done_when": "The home page shows what narry can do before it says how it was made, its showcase runs on the page or links a program that does, the phases are only on the Roadmap, and Pietro has seen it on a phone. It goes live with the announcement.",
-          "status": "planned"
+          "side": [
+            "side-broadcast-game",
+            "side-map-of-the-posts"
+          ]
         },
         {
-          "id": "build-up-replayed",
-          "kind": "tooling",
-          "title": "The build-up, replayed",
-          "what": "Proposed by Pietro (26 December 2026): a look back in which the reader moves through time and sees the parts of the library light up. The history is already there: every version of docs/data/roadmap.json and docs/data/coverage.json is in git, with its hour. A slider goes from the first commit to the release; the steps of each phase and the functions of the standard turn from planned to done, and the posts and the releases appear when they came. The figure is Nim compiled by nim js, as the others are, on data copied into the post's folder.",
-          "done_when": "The post is on the site, the slider works at 390px in both modes, the last position agrees with the roadmap and the coverage map of that day, and the home page can hand its phases over to it.",
-          "status": "planned"
+          "title": "What was learnt",
+          "why": "For the libraries that come next.",
+          "steps": [
+            "effort-article",
+            "the-stage"
+          ],
+          "side": []
+        },
+        {
+          "title": "Everything ready",
+          "why": "The release, then the milestone; the announcement goes out on Pietro's word.",
+          "steps": [
+            "complete-release",
+            "milestone-7"
+          ],
+          "side": [
+            "side-town-under-a-finger"
+          ]
+        },
+        {
+          "title": "After the announcement, if Pietro agrees",
+          "why": "Good work that the milestone does not ask for. This is what the plan proposes for the upkeep; until he answers, the steps stay in the phase.",
+          "steps": [
+            "python-doors",
+            "random-new",
+            "all-forms",
+            "every-number",
+            "largest-on-a-mac",
+            "wide-elsewhere",
+            "page-memory",
+            "roll-in-a-kernel",
+            "loops-in-webassembly",
+            "only-needed-loops",
+            "site-search",
+            "markdown-pages"
+          ],
+          "side": []
         }
       ]
     }
@@ -2303,24 +2483,13 @@
         "status": "planned"
       },
       {
-        "id": "side-circles-that-draw",
-        "needs": [
-          "fft"
-        ],
-        "kind": "side",
-        "title": "Circles that draw",
-        "what": "Proposed by What linear algebra and Fourier transforms are for. Any closed line a finger can draw is a sum of circles turning at whole speeds, each riding on the one before: Ptolemy's epicycles, with Fourier's recipe for their sizes. The reader draws, the transform finds the circles, and the page draws the line again with 2, 5, 20 or all of them. What the largest circles say, and why a corner needs so many. It takes in the quest The overshoot that never goes away: beside a jump the sum of waves goes too far by about a tenth, however many are added (Wilbraham 1848, Gibbs 1899), measured with the same slider.",
-        "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
-        "status": "planned"
-      },
-      {
         "id": "side-tides",
         "needs": [
           "fft"
         ],
         "kind": "side",
         "title": "A machine that knew the tide",
-        "what": "Proposed by What linear algebra and Fourier transforms are for. The tide in a harbour is a sum of a few waves whose periods come from the moon and the sun, and only their sizes belong to the harbour. Kelvin's machine of the 1870s added them with wheels and a wire; Doodson's machines at Bidston, by Liverpool, gave the tables for 6 June 1944. A year of heights from a harbour, the waves a transform finds in it, the wheels turning on the page, and next month predicted. The data are chosen by their licence.",
+        "what": "Proposed by What linear algebra and Fourier transforms are for. The tide in a harbour is a sum of a few waves whose periods come from the moon and the sun, and only their sizes belong to the harbour. Kelvin's machine of the 1870s added them with wheels and a wire; Doodson's machines at Bidston, by Liverpool, gave the tables for 6 June 1944. A year of heights from a harbour, the waves a transform finds in it, the wheels turning on the page, and next month predicted. The data are chosen by their licence. It takes in the quest Circles that draw: any closed line a finger can draw is a sum of circles turning at whole speeds, each riding on the one before: the same kind of sum as the tide.",
         "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
         "status": "planned"
       },
@@ -2353,7 +2522,7 @@
         ],
         "kind": "side",
         "title": "Whose picture is it?",
-        "what": "Proposed by What linear algebra and Fourier transforms are for. A transform gives each wave a size and a place to start, its phase. Take the sizes from one picture and the phases from another, as Oppenheim and Lim did in 1981: what comes back is the picture the phases came from. Two pictures, a slider between them for the sizes and one for the phases, and why the edges of things live in the phases.",
+        "what": "Proposed by What linear algebra and Fourier transforms are for. A transform gives each wave a size and a place to start, its phase. Take the sizes from one picture and the phases from another, as Oppenheim and Lim did in 1981: what comes back is the picture the phases came from. Two pictures, a slider between them for the sizes and one for the phases, and why the edges of things live in the phases. It takes in the quest Mountains from noise: give the waves of a random picture sizes that fall with their pitch, and the picture is a landscape.",
         "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
         "status": "planned"
       },
@@ -2450,17 +2619,6 @@
         "status": "planned"
       },
       {
-        "id": "side-mountains",
-        "needs": [
-          "fft"
-        ],
-        "kind": "side",
-        "title": "Mountains from noise",
-        "what": "Proposed by What linear algebra and Fourier transforms are for. Give every wave of a random picture a size that falls with its pitch, and the picture is a landscape; how fast the sizes fall is how rough it is. Voss made his fractal forgeries this way in the 1980s. A slider for the roughness, a sea level, and the same in one dimension, played as a sound: white, pink and brown noise.",
-        "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
-        "status": "planned"
-      },
-      {
         "id": "side-what-is-a-shader",
         "needs": [
           "gpu-research"
@@ -2518,7 +2676,7 @@
         "status": "done",
         "beside": "5",
         "post": "drawing-with-distances",
-        "pr": "PRNUM"
+        "pr": "341"
       },
       {
         "id": "side-life-on-a-gpu",
@@ -2529,8 +2687,11 @@
         "title": "The game of life, on a GPU",
         "what": "It follows What is a shader? Proposed beside the shader posts that Pietro asked for (26 December 2026). The step from pictures back to arrays: the game of the post on life, which narry plays with slices, as a kernel where every cell looks at its neighbours. It needs two buffers that change places at each round, which no picture needs and every array program does. How large the board can be on each, in the reader's browser. It takes in the quest Neighbours in one walk: the sum of the neighbours written three ways (rolls, slices of a padded array, a loop by hand), timed, and whether a request for it earns its place.",
         "done_when": "The post ships, the game runs in the reader's browser on the GPU, its boards are the same as narry's, and it says what it taught narry.",
-        "status": "planned",
-        "next": 4
+        "owner": "Play the game of life on a GPU",
+        "status": "done",
+        "beside": "5",
+        "post": "the-game-of-life-on-a-gpu",
+        "pr": "336"
       },
       {
         "id": "side-gauss-and-the-fft",
@@ -2600,7 +2761,11 @@
         "title": "A rainbow from one drop",
         "what": "Proposed by Rays through a glass ball. A drop of rain is a ball of water, and blue light bends in it a little more than red. The procedure `meet` of that post, with an index for each colour and light from the sun: where the rays crowd together after one bounce inside, there is the rainbow, at 42 degrees, and after two bounces the second one, with its colours turned round. Move the sun and see how much of the arc stands above the ground.",
         "done_when": "The post ships, its code runs when the page is built, the angles of both rainbows come out where they were measured, the reader moves the sun in the browser, and it says what it taught narry.",
-        "status": "planned"
+        "owner": "Make a rainbow from one drop",
+        "status": "done",
+        "beside": "5",
+        "post": "a-rainbow-from-one-drop",
+        "pr": "334"
       },
       {
         "id": "side-town-under-a-finger",
@@ -2617,7 +2782,10 @@
         "what": "Asked by Pietro (26 December 2026), who shook a first globe on a phone and found it a little jerky, and without real gravity. How snow moves in a ball of water: why a flake falls at one speed, why pushing a full globe in a straight line hardly stirs it and a twist does, how the water comes to rest, and how snow piles up on whichever side is down. A globe computed with narry that feels how the phone is held, turned and shaken, and what makes its motion smooth.",
         "done_when": "The post ships, the snow falls where the phone says down is and a shake or a twist stirs it, what the water does is checked against formulas that are known, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
         "owner": "Make snow globe gravity feel real",
-        "status": "done", "beside": "5", "post": "what-happens-in-a-snow-globe", "pr": "315"
+        "status": "done",
+        "beside": "5",
+        "post": "what-happens-in-a-snow-globe",
+        "pr": "315"
       }
     ]
   }

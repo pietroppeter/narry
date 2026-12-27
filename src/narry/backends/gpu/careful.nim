@@ -18,9 +18,10 @@ fn is_nan(x: f32) -> bool { return size_bits(x) > 0x7f800000u; }
 fn is_inf(x: f32) -> bool { return size_bits(x) == 0x7f800000u; }
 fn is_zero(x: f32) -> bool { return size_bits(x) == 0u; }
 fn minus(x: f32) -> bool { return (bits(x) >> 31u) == 1u; }
+fn seen_minus(x: f32) -> bool { return minus(x) && !is_nan(x); }        // in a page, where nobody can say what sign a NaN arrived with
 fn sign_of(y: f32, x: f32) -> f32 { return num((bits(y) & 0x7fffffffu) | (bits(x) & 0x80000000u)); }
-fn has_minus(x: f32) -> bool { return minus(x) && !is_nan(x); }        // of what is not a number the sign says nothing
-fn c_copysign(x: f32, y: f32) -> f32 { return num(size_bits(x) | select(0u, 0x80000000u, has_minus(y))); }
+fn c_copysign(x: f32, y: f32) -> f32 { return num(size_bits(x) | select(0u, 0x80000000u, minus(y))); }
+fn seen_copysign(x: f32, y: f32) -> f32 { return num(size_bits(x) | select(0u, 0x80000000u, seen_minus(y))); }
 fn nan() -> f32 { return num(not_a_number); }
 fn inf() -> f32 { return num(infinite); }
 
@@ -109,13 +110,14 @@ fn c_sqrt(x: f32) -> f32 {
 
 fn exp_poly(r: f32) -> f32 { return r + r * r * (0.5 + r * (0.166665183 + r * (0.0416662042 + r * (0.00836895371 + r * 0.00139506003)))); }
 
-// e^x times 2^j
+// e^x times 2^j. The logarithm of 2 is taken away in two parts, one after the other: a compiler that joins them loses the digits they are
+// for (Chrome's on a Mac does, and `kept`, of `kernels.nim`, stands between them)
 fn exp_up(x: f32, j: i32) -> f32 {
   if (is_nan(x)) { return x; }
   if (x > 90.0) { return inf(); }
   if (x < -105.0) { return 0.0; }
   let k = floor(x * 1.44269504 + 0.5);
-  let r = (x - k * 0.693145752) - k * 1.42860677e-6;
+  let r = kept(x - k * 0.693145752) - k * 1.42860677e-6;
   let n = i32(k) + j;
   if (n > 128) { return inf(); }
   return up(1.0 + exp_poly(r), n);
@@ -127,7 +129,7 @@ fn c_expm1(x: f32) -> f32 {
   if (x > 90.0) { return inf(); }
   if (x < -18.0) { return -1.0; }
   let k = floor(x * 1.44269504 + 0.5);
-  let r = (x - k * 0.693145752) - k * 1.42860677e-6;
+  let r = kept(x - k * 0.693145752) - k * 1.42860677e-6;
   let m = r + r * r * (0.5 + r * (0.166666668 + r * (0.0416663533 + r * (0.00833327392 + r * (0.00139411161 + r * 0.000199137065)))));
   let n = i32(k);
   if (n == 0) { return m; }

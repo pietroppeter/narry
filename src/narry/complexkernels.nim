@@ -276,8 +276,8 @@ proc tanhOf(z: Number): Number =
   let (x, y) = (z.re, z.im)
   if not isFinite(x):
     if isNan(x): return Number(re: x, im: (if y == 0.0: y else: x))
-    return Number(re: signed(1.0, x), im: signed(0.0, (if isFinite(y): sin(y) * cos(y) else: y)))
-  if not isFinite(y): return Number(re: notANumber, im: notANumber)
+    return Number(re: signed(1.0, x), im: signed(0.0, y))        # NumPy's zero has the sign of sin(2 y) on some systems (decision 0127)
+  if not isFinite(y): return Number(re: (if x == 0.0: x else: notANumber), im: notANumber)
   if fabs(x) >= 22.0:
     let small = exp(-fabs(x))
     return Number(re: signed(1.0, x), im: 4.0 * sin(y) * cos(y) * small * small)
@@ -382,7 +382,7 @@ proc acoshOf(z: Number): Number =
   let w = acosOf(z)
   if isNan(w.re) and isNan(w.im): hand(result, Number(re: notANumber, im: notANumber))
   elif isNan(w.re): hand(result, Number(re: fabs(w.im), im: w.re))
-  elif isNan(w.im): hand(result, Number(re: w.im, im: w.im))
+  elif isNan(w.im): hand(result, Number(re: w.im, im: w.re))     # 0 + NaN i: the angle is known, a quarter of a turn
   else: hand(result, Number(re: fabs(w.im), im: signed(w.re, z.im)))
 
 proc asinhOf(z: Number): Number =

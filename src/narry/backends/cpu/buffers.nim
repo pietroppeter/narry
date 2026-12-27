@@ -11,6 +11,7 @@ type
     ## `frozen` is the read-only mark, on the
     ## numbers and not on an array, so that it holds through every name (decision 0020).
     frozen*: bool
+    lent*: bool              ## the numbers are somebody else's memory, so no answer is ever written over them unasked
     case dtype*: DType
     of dtBool: b*: Numbers[bool]
     of dtInt8: i8*: Numbers[int8]
@@ -81,6 +82,44 @@ when not defined(js):
     of dtFloat64: result = Buffer(frozen: false, dtype: dtFloat64, f64: borrowedNumbers[float64](first, n, release, owner))
     of dtComplex64: result = Buffer(frozen: false, dtype: dtFloat32, f32: borrowedNumbers[float32](first, n, release, owner))
     of dtComplex128: result = Buffer(frozen: false, dtype: dtFloat64, f64: borrowedNumbers[float64](first, n, release, owner))
+
+  proc firstNumber*(a: CpuArray): int =
+    ## The address of the array's first item; 0 when it has none.
+    if size(a.shape) == 0: return 0
+    let first = (if isComplex(a.dt): 2 * a.offset else: a.offset)
+    let b = a.buf
+    case b.dtype
+    of dtBool: result = cast[int](at(b.b, first))
+    of dtInt8: result = cast[int](at(b.i8, first))
+    of dtInt16: result = cast[int](at(b.i16, first))
+    of dtInt32: result = cast[int](at(b.i32, first))
+    of dtInt64: result = cast[int](at(b.i64, first))
+    of dtUint8: result = cast[int](at(b.u8, first))
+    of dtUint16: result = cast[int](at(b.u16, first))
+    of dtUint32: result = cast[int](at(b.u32, first))
+    of dtUint64: result = cast[int](at(b.u64, first))
+    of dtFloat32: result = cast[int](at(b.f32, first))
+    of dtFloat64: result = cast[int](at(b.f64, first))
+    of dtComplex64, dtComplex128: result = 0          # a buffer is never complex
+
+  proc borrow*(d: DType; shape, strides: seq[int]; numbers: int; writeable: bool; release: Release; owner: pointer): CpuArray =
+    ## An array on memory that somebody else has made: nothing is copied. `numbers` is the address of the first item (0 for an array with none), and
+    ## `release(owner)` is called when nobody reads the memory any more.
+    # the numbers from the lowest place that is read to the highest, which strides below zero put before the first
+    var low = 0
+    var high = 0
+    if size(shape) == 0: high = -1
+    else:
+      for k in 0 ..< shape.len:
+        let far = (shape[k] - 1) * strides[k]
+        if far < 0: low = low + far
+        else: high = high + far
+    let parts = (if isComplex(d): 2 else: 1)
+    let start = cast[pointer](numbers + low * (bits(d) div 8))
+    let buf = borrowedBuffer(d, start, (high - low + 1) * parts, release, owner)
+    buf.frozen = not writeable
+    buf.lent = true
+    result = CpuArray(buf: buf, dt: d, shape: shape, strides: strides, offset: -low, readOnly: false)
 
 proc fresh*(buf: Buffer; shape: seq[int]): CpuArray =
   result = CpuArray(buf: buf, dt: buf.dtype, shape: shape, strides: rowStrides(shape), offset: 0, readOnly: false)
