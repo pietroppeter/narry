@@ -2431,8 +2431,10 @@
         "gives": "You draw a digit with a finger, and Python in the page guesses it, says how sure it is, and shows which strokes counted.",
         "done_when": "The post ships, scikit-learn reads the reader's digit in the page from narry's arrays, and it says what it taught narry.",
         "owner": "Guess the digit you draw",
-        "next": 2,
-        "status": "started"
+        "status": "done",
+        "beside": "6",
+        "post": "guess-the-digit-you-draw",
+        "pr": "373"
       },
       {
         "id": "side-own-columns",
