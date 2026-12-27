@@ -1,0 +1,9 @@
+# The post that ends the phase comes before the release.
+- at: 2026-12-27 13:14
+  phase: 6
+  about: roadmap
+  context: "The roadmap had the release of 0.3.0 first, and the post of milestone M7, with the look back at the phase, after it."
+  decision: "The post that ends the phase comes before the release."
+  kind: steer
+  weight: own
+  source: HMwPgCTSq8iUqW82AAVVmS
