@@ -27,7 +27,16 @@ console.log('Safari', session.capabilities.browserVersion, session.capabilities.
 const here = '/session/' + session.sessionId;
 const page = script => call('POST', here + '/execute/sync', { script, args: [] });
 // How many colours a part of the page has, counted on a photograph of it that the browser takes: what a reader sees, not what the page thinks it drew.
-const photograph = async element => pixels(Buffer.from(await call('GET', here + '/element/' + Object.values(element)[0] + '/screenshot'), 'base64'));
+const photograph = async element => {
+  const name = Object.values(element)[0];
+  if (process.argv[3] !== 'iphone') return pixels(Buffer.from(await call('GET', here + '/element/' + name + '/screenshot'), 'base64'));
+  // the phone photographs only what is on its screen, so the piece is cut out of that
+  const [left, top, right, bottom, across] = await call('POST', here + '/execute/sync', { script: 'arguments[0].scrollIntoView({ block: "start", behavior: "instant" }); const r = arguments[0].getBoundingClientRect(); return [r.left, Math.max(0, r.top), r.right, Math.min(innerHeight, r.bottom), innerWidth]', args: [element] });
+  await wait(500);
+  const all = pixels(Buffer.from(await call('GET', here + '/screenshot'), 'base64')), scale = all.wide / across, at = x => Math.round(x * scale);
+  const rows = all.rows.slice(at(top), at(bottom)).map(r => r.subarray(at(left) * all.each, at(right) * all.each));
+  return { rows, each: all.each, wide: at(right) - at(left), high: rows.length };
+};
 const colours = async element => { const { rows, each } = await photograph(element); return new Set(rows.flatMap(r => Array.from({ length: r.length / each }, (_, i) => r.readUIntBE(i * each, 3)))).size; };
 function pixels(png) {
   const wide = png.readUInt32BE(16), high = png.readUInt32BE(20), each = (png[24] / 8) * (png[25] === 6 ? 4 : 3), data = [];

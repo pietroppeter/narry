@@ -13,6 +13,6 @@ jobs:
           export PHONE=$(xcrun simctl list devices available | grep 'iPhone 16 (' | head -1 | grep -oE '[0-9A-F-]{36}')
           time xcrun simctl bootstatus $PHONE -b | tail -2
           for k in 1 2 3 4; do xcrun simctl openurl $PHONE https://pietroppeter.github.io/narry/ && break; sleep 20; done
-          sleep 40
-          for k in 1 2 3; do node docs/devlog/data/a_playground_in_python/safari.mjs https://pietroppeter.github.io/narry/ iphone && exit 0; echo again; pkill safaridriver; sleep 20; done
+          sleep 60
+          for k in 1 2 3; do node docs/devlog/data/a_playground_in_python/safari.mjs https://pietroppeter.github.io/narry/ iphone && exit 0; echo again; pkill safaridriver; sleep 30; done
           exit 1
