@@ -353,6 +353,19 @@ jobs:
         with:
           path: _site
 
+  playground-safari:
+    needs: pages
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: github-pages }
+      - run: |
+          mkdir _site && tar -xf artifact.tar -C _site
+          sudo safaridriver --enable
+          node docs/devlog/data/a_playground_in_python/safari.mjs _site
+
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: pages

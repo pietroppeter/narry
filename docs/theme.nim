@@ -694,6 +694,18 @@ TOWN
 /* a program typed in the page (the post narry in PyScript): its lines scroll sideways rather than fold */
 .app-program { white-space: pre; overflow-x: auto; resize: vertical; margin: .6rem 0 0; }
 .app-said { margin: .6rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.app-stage { margin: .7rem 0 0; }
+.app-stage canvas { display: block; width: 100%; height: auto; border-radius: var(--sheet); }
+.app-stage canvas[hidden], .app-stage .app-drawing[hidden] { display: none; }
+.app-stage .app-drawing { margin: 0; }
+.app-stage .app-drawing > svg { max-width: 100%; height: auto; }
+.app-programs button[aria-pressed="true"] { background: var(--secondary-soft); border-color: var(--secondary); }
+.app-does .app-run { flex: 1 1 7rem; max-width: 14rem; color: var(--paper); background: var(--secondary); border-color: var(--secondary); }
+.app-does .app-run:hover { color: var(--ink); }
+.app-knobs { margin: .6rem 0; }
+.app-knob { margin: 0; max-width: none; }
+.app-knob span { flex: 0 0 4.2rem; font: 600 .84rem var(--mono); color: var(--ink); }
+.app-knob output { flex: 0 0 3.4rem; text-align: right; font: 500 .84rem var(--mono); color: var(--ink); }
 .app-console { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .8rem 1.2rem; }
 .app-screen { flex: 1 1 280px; min-width: 0; max-width: 480px; width: 100%; height: auto; border: 6px solid var(--neutral-8); border-radius: var(--sheet); }
 .app-crank { flex: 0 0 132px; width: 132px; touch-action: none; cursor: grab; }
