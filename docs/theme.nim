@@ -403,8 +403,8 @@ details.fold[open] > summary { border-bottom: 1px dashed var(--line); margin-bot
 .phases .mosaic { display: flex; flex-wrap: wrap; gap: 3px; }
 .mosaic i, .phase-kinds i, .posts i { box-sizing: border-box; width: .82rem; height: .82rem; flex: none; border: 1.5px solid var(--kind); }
 .mosaic i.done, .phase-kinds i.done, .posts i.done { background: var(--kind); }
-.mosaic i.started { background: linear-gradient(to top, var(--kind) 50%, transparent 50%); }
-.mosaic i.blocked { border-style: dashed; }
+.mosaic i.started, .posts i.started { background: linear-gradient(to top, var(--kind) 50%, transparent 50%); }
+.mosaic i.blocked, .posts i.blocked { border-style: dashed; }
 .phase-kinds { display: flex; flex-wrap: wrap; gap: .3rem .95rem; margin: 1.2rem 0 -.6rem; padding: 0; list-style: none; }
 .phase-kinds li { display: flex; align-items: center; gap: .4rem; margin: 0; font: 600 .82rem/1.4 var(--display); color: var(--neutral-8); }
 .phases .steps + .steps { margin-top: .4rem; }   /* the side quests, on a row of their own */
@@ -415,15 +415,18 @@ details.fold[open] > summary { border-bottom: 1px dashed var(--line); margin-bot
 .phases summary::-webkit-details-marker { display: none; }
 .phases summary .name::after { content: "▸"; display: inline-block; margin-left: .45em; color: var(--secondary); transition: transform .3s ease; }
 .phases > li > details[open]:not(.closing) .name::after { transform: rotate(90deg); }
-.phases .mosaic i[data-post] { transition: opacity .3s ease; }
-.phases > li > details[open]:not(.closing) .mosaic i[data-post] { opacity: .28; }   /* the square has gone to its row */
+.phases .mosaic i[data-row] { transition: opacity .3s ease; }
+.phases > li > details[open]:not(.closing) .mosaic i[data-row] { opacity: .28; }   /* the square has gone to its row */
 .phases .posts { margin: 0; padding: 0; list-style: none; border-top: 1px dashed var(--line); }
 .phases .posts li { margin: 0; }
-.phases .posts summary { display: flex; align-items: baseline; gap: .7rem; padding: .5rem 1rem; color: var(--ink); font: 600 .95rem/1.4 var(--display); cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.phases .posts summary, .phases .posts .row { display: flex; align-items: baseline; gap: .7rem; padding: .5rem 1rem; color: var(--ink); font: 600 .95rem/1.4 var(--display); list-style: none; -webkit-tap-highlight-color: transparent; }
+.phases .posts summary { cursor: pointer; }
+.phases .posts .row .words::after { content: none; }
 .phases .posts .words { position: relative; flex: 1; padding-right: 1.3rem; }
 .phases .posts .words::after { content: "▸"; position: absolute; right: 0; top: .15rem; color: var(--secondary); font-size: .8rem; transition: transform .2s ease; }
 .phases .posts details[open] .words::after { transform: rotate(90deg); }
 .phases .posts p { margin: 0; padding: 0 1rem .8rem calc(1rem + .82rem + .7rem); font-size: .92rem; line-height: 1.5; }
+.phases .posts .ahead .words { color: var(--neutral-8); }   /* not written yet */
 .phases .posts summary:hover { background: var(--secondary-soft); }
 .phases .posts i { position: relative; z-index: 2; top: .08em; }
 .phases .posts .ref { margin-right: .35em; color: var(--muted); font: 500 .8rem var(--mono); }

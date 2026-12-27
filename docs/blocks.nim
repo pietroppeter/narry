@@ -23,7 +23,7 @@
 ## - `nbPipeline stages`: the parts of the library as tiles: purple while built, malachite when
 ##   done; with a link each, `(name, status, href)`, the whole tile is the link
 ## - `nbPhases phases`: the phases of the roadmap, a sheet each, with a small tile for every step; pressed,
-##   it unfolds the posts of the phase
+##   it unfolds the posts of the phase and the steps to do
 ## - `status(s)`: a status as Markdown-safe text for a table cell
 ## - colour swatches: a small dot of the colour beside a CSS colour, written `#205ea6`
 ##   (or `rgb(...)`, `hsl(...)`...) as inline code in any Markdown of a page; in a tabelline
@@ -926,12 +926,14 @@ type PhaseTile* = object
   ## A phase of the roadmap at a glance: `atAGlance` in `site.nim` makes them.
   title*, gives*, href*: string
   status*: Status
-  steps*: seq[tuple[kind: string, status: Status, post: string]]
-    ## one for each step, in the order of the roadmap; the kind is its post's, `post` the post's slug or ""
+  steps*: seq[tuple[kind: string, status: Status, post, title, gives: string]]
+    ## one for each step, in the order of the roadmap; the kind is its post's, `post` the post's slug or "",
+    ## `gives` what a step that is not done will give, in a line, or ""
   quests*: seq[string]  ## the posts (slugs) of the side quests that ran beside the phase: counted apart, since none was planned
   now*: seq[string]     ## the titles of the steps under way
   posts*: seq[tuple[slug, title, lede, kind, reference: string]]
-    ## what the sheet unfolds, in the order they were written; empty for a sheet that is a link to `href`
+    ## what the sheet unfolds, in the order they were written, before the steps that are not done
+  unfolds*: bool        ## or the sheet is a link to `href`
 
 func count(n: int, what: string): string = $n & " " & what & (if n == 1: "" else: "s")
 
@@ -943,38 +945,44 @@ newNbBlock(NbPhases):
     var met: seq[string]   # the kinds the legend names
     var waiting = false
     for p in blk.phases:
-      let unfolds = p.posts.len > 0
       let slugs = p.posts.mapIt(it.slug)
-      func tile(kind: string, status: Status, post: string): string =
-        let link = if post in slugs: &""" data-post="{esc(post)}"""" else: ""
+      func tile(kind: string, status: Status, row: string): string =
+        ## `row` names the row of the list that the tile flies to.
+        let link = if row.len > 0: &""" data-row="{esc(row)}"""" else: ""
         &"""<i class="{kind} {($status).replace(' ', '-')}"{link}></i>"""
-      var tiles, quests = ""
+      func rowOf(post: string): string = (if post in slugs: post else: "")
+      var tiles, quests, ahead = ""
       var done = 0
-      for s in p.steps:
+      for i, s in p.steps:
         if s.status == stDone: inc done
         else: waiting = true
         if s.kind notin met: met.add s.kind
-        tiles.add tile(s.kind, s.status, s.post)
+        if p.unfolds and s.status != stDone:
+          let row = "step-" & $(i + 1)
+          tiles.add tile(s.kind, s.status, row)
+          let words = &"""<i class="{s.kind} {($s.status).replace(' ', '-')}"></i><span class="words"><span class="ref">{s.kind}</span> {inline(s.title)}</span>"""
+          ahead.add &"""<li class="ahead" data-row="{row}">""" & (
+            if s.gives.len > 0: &"""<details><summary>{words}</summary><p>{inline(s.gives)}</p></details></li>"""
+            else: &"""<div class="row">{words}</div></li>""")
+        else: tiles.add tile(s.kind, s.status, rowOf(s.post))
       if p.quests.len > 0:
         if "side" notin met: met.add "side"
-        for post in p.quests: quests.add tile("side", stDone, post)
+        for post in p.quests: quests.add tile("side", stDone, rowOf(post))
         quests = &"""<span class="steps"><span class="mosaic" aria-hidden="true">{quests}</span>""" &
           &"""<span class="count">{count(p.quests.len, "side quest")}</span></span>"""
       let now = if p.now.len > 0: &"""<span class="now">Now: {esc(p.now.join("; "))}</span>""" else: ""
-      let name = if unfolds: esc(p.title) else: &"""<a href="{esc(p.href)}">{esc(p.title)}</a>"""
+      let name = if p.unfolds: esc(p.title) else: &"""<a href="{esc(p.href)}">{esc(p.title)}</a>"""
       let sheet = &"""<span class="name">{name}</span><span class="gives">{esc(p.gives)}</span>{now}""" &
         &"""<span class="steps"><span class="mosaic" aria-hidden="true">{tiles}</span>""" &
         &"""<span class="count">{done} of {p.steps.len} steps</span></span>{quests}"""
-      if unfolds:
+      if p.unfolds:
         var rows = ""
         for post in p.posts:
-          rows.add &"""<li data-post="{post.slug}"><details><summary><i class="{post.kind} done"></i>""" &
+          rows.add &"""<li data-row="{post.slug}"><details><summary><i class="{post.kind} done"></i>""" &
             &"""<span class="words"><span class="ref">{post.reference}</span> {inline(post.title)}</span></summary>""" &
             &"""<p>{inline(post.lede)} <a href="{blk.devlog}{post.slug}/">Read the post</a></p></details></li>"""
-        let todo = p.steps.len - done
-        let more = if todo > 0: count(todo, "step") & " to do, in the roadmap" else: "This phase in the roadmap"
-        items.add &"""<li class="{p.status}"><details><summary>{sheet}</summary><ul class="posts" aria-label="The posts of this phase, in the order they were written">{rows}</ul>""" &
-          &"""<p class="more"><a href="{esc(p.href)}">{more}</a></p></details></li>"""
+        items.add &"""<li class="{p.status}"><details><summary>{sheet}</summary><ul class="posts" aria-label="The posts of this phase, in the order they were written, then the steps under way and to do">{rows}{ahead}</ul>""" &
+          &"""<p class="more"><a href="{esc(p.href)}">This phase in the roadmap</a></p></details></li>"""
       else: items.add &"""<li class="{p.status}">{sheet}</li>"""
     var legend = ""
     for kind in postKinds:
@@ -986,8 +994,8 @@ newNbBlock(NbPhases):
 template nbPhases*(tphases: seq[PhaseTile], tdevlog = "devlog/") =
   ## The phases, a sheet each: its name, what it gives, the steps under way, and a mosaic with a
   ## small tile for every step, in the colour of its kind (full when done, half full under way, an
-  ## outline before), under a legend of the kinds. A sheet with `posts` unfolds them when pressed, a row
-  ## each, which unfolds the post's lede and its link (`tdevlog` is the way to the devlog), and `nbAppScript "phases_app.nim"` makes the
+  ## outline before), under a legend of the kinds. A sheet that `unfolds` shows its posts when pressed, a row
+  ## each, which unfolds the post's lede and its link (`tdevlog` is the way to the devlog), then the steps that are not done, with what each will give, and `nbAppScript "phases_app.nim"` makes the
   ## tiles fly to their rows; any other sheet is a link. `nbPhases loadRoadmap().atAGlance("roadmap/", unfold = true)`.
   nb.add newNbPhases(phases = tphases, devlog = tdevlog)
 

@@ -1,5 +1,5 @@
 ## The movement of the phases on the home page: press a phase, and each of its small squares flies to
-## its post in the list that unfolds; press again, and they fly back. Compiled with `nim js` when the page
+## its post, or its step, in the list that unfolds; press again, and they fly back. Compiled with `nim js` when the page
 ## is built. The list itself is a `<details>`, so without this script, or for a reader who asked for
 ## less motion, it opens and closes at once.
 import std/dom
@@ -36,14 +36,14 @@ proc play(sheet: Element, back: bool, then: proc()) =
   ## Every place is measured first, with the list open and nothing moving, and then all moves at once.
   sheet.cancelAll()
   let list = sheet.querySelector(".posts")
-  let tiles = sheet.querySelectorAll(".mosaic i[data-post]")
+  let tiles = sheet.querySelectorAll(".mosaic i[data-row]")
   let rows = sheet.querySelectorAll(".posts li")
   let height = list.box.height
   var starts, ends: seq[Box]
   for row in rows:
     var start = Box()
     for tile in tiles:
-      if tile.attr("data-post") == row.attr("data-post"):
+      if tile.attr("data-row") == row.attr("data-row"):
         start = tile.box
         break
     starts.add start
@@ -54,8 +54,9 @@ proc play(sheet: Element, back: bool, then: proc()) =
     let wait = spread * i.float / max(rows.len, 8).float
     if a.width > 0:
       let far = "translate(" & $(a.x - b.x) & "px, " & $(a.y - b.y) & "px)"
-      let turned = "translate(" & $((a.x - b.x) * 0.45 + 26) & "px, " & $((a.y - b.y) * 0.45) & "px) rotate(90deg) scale(1.5)"
-      row.querySelector("i").move(js{transform: [cstring(far), cstring(turned), cstring"rotate(180deg)"]}, wait, flight, back)
+      let half = row.querySelector("i.started") != nil   # half full: it lands on its feet only after a whole turn
+      let turned = "translate(" & $((a.x - b.x) * 0.45 + 26) & "px, " & $((a.y - b.y) * 0.45) & "px) rotate(" & (if half: "180" else: "90") & "deg) scale(1.5)"
+      row.querySelector("i").move(js{transform: [cstring(far), cstring(turned), (if half: cstring"rotate(360deg)" else: cstring"rotate(180deg)")]}, wait, flight, back)
     # the words of a row come when its square is about to land, and never before the sheet has reached them
     let reached = flight * 0.5 * (b.y - top) / max(height, 1)
     row.querySelector(".words").move(js{opacity: [0, 1]}, max(wait + flight * 0.45, reached), flight * 0.5, back)
