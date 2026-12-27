@@ -1,0 +1,6 @@
+{
+ "about": "scikit-learn 1.10.0's array API tests with every array on the GPU of GitHub's Mac (python/suites/gpu.sh), and the score of the regression of time.py.",
+ "passed": 755,
+ "wide": 15,
+ "score": "0.96939"
+}

@@ -1593,7 +1593,7 @@
           "done_when": "On a Mac and on Linux scikit-learn fits a model on arrays that are on the GPU, and a machine without one gets an error that says so.",
           "status": "done",
           "post": "arrays-on-a-gpu-from-python",
-          "pr": 361,
+          "pr": 363,
           "owner": "Set up the narry stage"
         },
         {

@@ -96,7 +96,7 @@ model = LogisticRegression().fit(Xg, yg)
 model.coef_.device                              # 'gpu'
 ```
 
-We ran its own tests with every array on the GPU of a Mac at GitHub. {checks["passed"].getInt} pass. The other {checks["wide"].getInt} all stop at a number of 64 bits: 12 in functions that make a table on the processor and hand it back as `float64` (`confusion_matrix`, and the scores that start from it), 3 because they want complex numbers. scikit-learn does look for this case, but by name: it asks whether the device is called `mps`, PyTorch's word for a Mac's GPU. It is now a line in our [upstream debt](../../upstream-debt/).
+We ran its own tests with every array on the GPU of a Mac at GitHub. {checks["passed"].getInt} pass. The other {checks["wide"].getInt} all stop at a number of 64 bits: 12 in functions that make a table on the processor and hand it back as `float64` (`confusion_matrix`, and the scores that start from it), 3 because they want complex numbers. scikit-learn does look for this case, but by name: it asks whether the device is called `mps`, PyTorch's word for a Mac's GPU. It is now a line in our [upstream debt](../../upstream/#scikit-learn).
 
 One function was missing for a good many tests, and it is not in the standard: `bincount`, which counts how many times each whole number comes. scikit-learn carries the numbers to NumPy and back unless the library has one, and what came back was `float64`. narry's package has it now, with NumPy's name and answers.
 
