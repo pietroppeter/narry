@@ -1,4 +1,4 @@
-## devlog: 27 Dec 2026 23:00 perf.19 | How fast is narry? | Fourteen whole programs on every way to run narry, on two machines, beside NumPy. Which way to choose, what is still slow, and the day in which it became fast.
+## devlog: 27 Dec 2026 15:00 perf.19 | How fast is narry? | Fourteen whole programs on every way to run narry, beside NumPy. Which way to choose, what is still slow, and the day in which it became fast.
 ## kind: performance
 import std/[json, math, os, strformat, strutils]
 import nimib
