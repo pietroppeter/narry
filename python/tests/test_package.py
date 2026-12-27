@@ -183,10 +183,10 @@ def test_the_examples_of_the_readme(tmp_path, monkeypatch):
 
 def test_a_generator_starts_again_and_is_one_object():
     rng = xp.random.RandomState([3, 4])
-    first = rng.normal(size=5).tolist()
-    assert rng.normal(size=5).tolist() != first
+    first = rng.random_sample(5).tolist()
+    assert rng.random_sample(5).tolist() != first
     rng.seed([3, 4])
-    assert rng.normal(size=5).tolist() == first == np.random.RandomState([3, 4]).normal(size=5).tolist()
+    assert rng.random_sample(5).tolist() == first == np.random.RandomState([3, 4]).random_sample(5).tolist()                  # to the bit: no logarithm, whose last digit is the system's
     assert xp.random.RandomState().random() != xp.random.RandomState().random()
     for copied in (copy.copy, copy.deepcopy, pickle.dumps):
         with pytest.raises(TypeError):
