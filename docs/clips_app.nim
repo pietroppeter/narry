@@ -10,9 +10,9 @@ type Seen = ref object
 proc stillness(): bool {.importjs: "matchMedia('(prefers-reduced-motion: reduce)').matches@".}
 proc play(film: Element) {.importjs: "#.play().catch(() => {})".}      # a browser may refuse, to save power: the still stays
 proc pause(film: Element) {.importjs: "#.pause()".}
-proc watch(film: Element, changed: proc (seen: seq[Seen])) {.importjs: "((film, changed) => new IntersectionObserver(changed, {threshold: .35}).observe(film))(#, #)".}
+proc watch(film: Element, changed: proc (seen: seq[Seen])) {.importjs: "((film, changed) => new IntersectionObserver(changed, {threshold: .2}).observe(film))(#, #)".}
 
-let films = document.querySelectorAll(".clips video")
+let films = document.querySelectorAll(".wall video, .clips video")
 var onScreen = newSeq[bool](films.len)
 var moving = not stillness()
 

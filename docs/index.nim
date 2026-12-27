@@ -2,6 +2,7 @@
 import std/[json, os, strformat]
 import nimib
 import blocks, site
+from review import nbVersion, newNbVersion
 import narry
 
 let posts = devlogPosts()
@@ -17,37 +18,43 @@ nb.usePage(title = "narry",
 nb.builtWith("docs/clips_app.nim")
 nb.builtWith("tools/clips", "how the films were made")
 
-nbTitle "An array for scientific Nim", "❄️ narry: arrays for Nim, from a web page to a GPU", """
-narry is an array library for [Nim](https://nim-lang.org): tables of numbers of any shape, and the functions
-that Python's array libraries share, with the values NumPy gives. The same program runs on a processor, on a GPU and in a web page.
-Everything below was made with it. Press a picture to play with it, and to read how it works.
-"""
-
-nbClips "Made with narry", @[
-  Clip(name: "globe", title: "A snow globe", href: "devlog/what-happens-in-a-snow-globe/",
-       what: "Shake it: every flake is a row of a table, pushed by the water and by its neighbours."),
-  Clip(name: "valley", title: "A valley to walk in", href: "devlog/drawing-with-distances/",
-       what: "No model of it anywhere: one function says how far things are."),
-  Clip(name: "town", title: "A town of arrays", href: "devlog/a-town-of-arrays/",
-       what: "Houses, firs and mountains, all of them tables of points."),
-  Clip(name: "crystal", title: "A snow crystal", href: "devlog/how-snow-crystals-grow/",
-       what: "It grows from one tile of ice, by a few rules."),
-  Clip(name: "drums", title: "Two drums, one sound", href: "devlog/two-drums-that-sound-the-same/",
-       what: "Different shapes, the same pitches. Hit them and listen."),
-  Clip(name: "life", title: "The game of life", href: "devlog/game-of-life-on-an-array/",
-       what: "The whole board moves at once, with no loop over the cells."),
-  Clip(name: "roots", title: "Roots that fly", href: "devlog/roots-that-fly/",
-       what: "Change a number in its seventh decimal, and ten answers leave the line."),
+const d = "devlog/"
+nbHero "Arrays for Nim, from a web page to a GPU", """
+The functions that Python's array libraries share, with the answers NumPy gives. Every picture here was made with it.
+""", {"Get started": "guide/", "What is narry?": "#what-is-narry", "Play": "#things-to-play-with"},
+  Tile(name: "mark", title: "A snow crystal that narry grew", href: d & "how-snow-crystals-grow/"), @[
+  Tile(name: "rings", title: "Drawing with distances", href: d & "drawing-with-distances/"),
+  Tile(name: "julia", title: "A map of Julia sets", href: d & "a-map-of-julia-sets/"),
+  Tile(name: "life", title: "The game of life", href: d & "game-of-life-on-an-array/", moves: true),
+  Tile(name: "town", title: "A town of arrays", href: d & "a-town-of-arrays/", moves: true),
+  Tile(name: "formula", title: "Type a formula, see its landscape", href: d & "type-a-formula/"),
+  Tile(name: "roots", title: "Roots that fly", href: d & "roots-that-fly/", moves: true),
+  Tile(name: "mandelbrot", title: "A Mandelbrot set, broadcast", href: d & "a-mandelbrot-set-broadcast/"),
+  Tile(name: "valley", title: "A valley drawn with distances", href: d & "drawing-with-distances/"),
+  Tile(name: "ball", title: "Rays through a glass ball", href: d & "rays-through-a-glass-ball/"),
+  Tile(name: "floor", title: "A crystal's first tiles", href: d & "how-snow-crystals-grow/"),
+  Tile(name: "membrane", title: "How a drum bends", href: d & "two-drums-that-sound-the-same/"),
+  Tile(name: "deep", title: "A Mandelbrot set inside another", href: d & "a-map-of-julia-sets/"),
+  Tile(name: "stars", title: "Name that tune", href: d & "name-that-tune/"),
+  Tile(name: "land", title: "A land made of waves", href: d & "a-town-of-arrays/"),
+  Tile(name: "digit", title: "Guess the digit you draw", href: d & "guess-the-digit-you-draw/"),
+  Tile(name: "heal", title: "Heal a picture", href: d & "heal-a-picture/"),
+  Tile(name: "rainbow", title: "A rainbow from one drop", href: d & "a-rainbow-from-one-drop/"),
+  Tile(name: "modes", title: "Two drums, one sound", href: d & "two-drums-that-sound-the-same/"),
+  Tile(name: "crystal", title: "How snow crystals grow", href: d & "how-snow-crystals-grow/"),
+  Tile(name: "drop", title: "Light in a drop of water", href: d & "a-rainbow-from-one-drop/"),
+  Tile(name: "twins", title: "Where the digits run out", href: d & "a-map-of-julia-sets/"),
+  Tile(name: "globe", title: "What happens in a snow globe", href: d & "what-happens-in-a-snow-globe/"),
+  Tile(name: "sound", title: "A sound as a picture", href: d & "a-sound-as-a-picture/"),
+  Tile(name: "packard", title: "Packard's crystal of 1984", href: d & "how-snow-crystals-grow/"),
 ]
-nbAppScript "clips_app.nim"
 
-nbFold "How these films were made":
-  nbText """
-Six are films of the figures of the posts, playing by themselves in a browser. The valley in its post is drawn by your GPU; the film is a walk around the snowman that narry
-drew on a processor, with a table of 110,592 rays for each picture. The script that made them is below, in *Everything else this page was built with*.
+nbText: """
+## What is narry?
+
+narry is an array library for [Nim](https://nim-lang.org): tables of numbers of any shape, and what you do with them. The same program
+runs on a processor, on a GPU and in a web page, and from Python too.
 """
-
-nbText: "## A few lines"
 
 nbCode:
   import narry
@@ -105,6 +112,36 @@ template cardsOf(groupName: string) =
 
 cardsOf "Use it"
 
+nbText: """
+## Things to play with
+
+Press a picture to play with it, and to read how it works.
+"""
+
+nbClips "Made with narry", @[
+  Clip(name: "globe", title: "A snow globe", href: "devlog/what-happens-in-a-snow-globe/",
+       what: "Shake it: every flake is a row of a table, pushed by the water and by its neighbours."),
+  Clip(name: "valley", title: "A valley to walk in", href: "devlog/drawing-with-distances/",
+       what: "No model of it anywhere: one function says how far things are."),
+  Clip(name: "town", title: "A town of arrays", href: "devlog/a-town-of-arrays/",
+       what: "Houses, firs and mountains, all of them tables of points."),
+  Clip(name: "crystal", title: "A snow crystal", href: "devlog/how-snow-crystals-grow/",
+       what: "It grows from one tile of ice, by a few rules."),
+  Clip(name: "drums", title: "Two drums, one sound", href: "devlog/two-drums-that-sound-the-same/",
+       what: "Different shapes, the same pitches. Hit them and listen."),
+  Clip(name: "life", title: "The game of life", href: "devlog/game-of-life-on-an-array/",
+       what: "The whole board moves at once, with no loop over the cells."),
+  Clip(name: "roots", title: "Roots that fly", href: "devlog/roots-that-fly/",
+       what: "Change a number in its seventh decimal, and ten answers leave the line."),
+]
+nbAppScript "clips_app.nim"
+
+nbFold "How these pictures were made":
+  nbText """
+Six are films of the figures of the posts, playing by themselves in a browser. The valley in its post is drawn by your GPU; the film is a walk around the snowman that narry
+drew on a processor, with a table of 110,592 rays for each picture. The tiles at the top are pictures of the posts' figures, and the blue crystal is one that narry grew, without its background. The scripts that made them are below, in *Everything else this page was built with*.
+"""
+
 nbText: &"""
 ## What to expect
 
@@ -135,4 +172,5 @@ if posts.len > 0:
     for i, p in posts:
       if i >= 3: break
       nbPostCard(p, "devlog/")
+nbVersion()
 nbSave

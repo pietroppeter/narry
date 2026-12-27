@@ -856,6 +856,37 @@ newNbBlock(NbPhases):
 
 # -------------------------------------------------------------------------------- the short films
 
+type Tile* = object
+  ## A picture of the wall under a hero: `docs/assets/wall/<name>.webp`, what it shows, and the post it leads to. One that
+  ## `moves` plays the film `docs/assets/hero/<name>.mp4` over its picture.
+  name*, title*, href*: string
+  moves*: bool
+
+newNbBlock(NbHero):
+  title: string
+  sub: string
+  doors: seq[(string, string)]
+  mark: Tile
+  tiles: seq[Tile]
+  wall: string
+  films: string
+  toHtml:
+    var doors, tiles = ""
+    for i, (words, href) in blk.doors: doors.add &"""<a href="{href}"{(if i == 0: " class=\"first\"" else: "")}>{esc(words)}</a>"""
+    for t in blk.tiles:
+      let film = if t.moves: &"""<video src="{blk.films}/{t.name}.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>""" else: ""
+      tiles.add &"""<li><a href="{t.href}"><img src="{blk.wall}/{t.name}.webp" width="360" height="360" alt="{esc(t.title)}">{film}<span aria-hidden="true">{esc(t.title)}</span></a></li>"""
+    &"""<div class="hero"><div class="words"><h1>{inline(blk.title)}</h1><div class="sub">{markdownToHtml(blk.sub)}</div><p class="doors">{doors}</p></div>""" &
+      &"""<a class="mark" href="{blk.mark.href}"><img src="{blk.wall}/{blk.mark.name}.webp" width="720" height="720" alt="{esc(blk.mark.title)}"></a></div>""" &
+      &"""<div class="wall"><ul aria-label="Made with narry">{tiles}</ul></div>"""
+
+template nbHero*(ttitle, tsub: string, tdoors: openArray[(string, string)], tmark: Tile, ttiles: seq[Tile]) =
+  ## The top of the home page, as wide as the window: a large title, a line under it, the ways in (the first one full), a
+  ## picture beside them, and a wall of tiles, each a picture that leads to its post. Its page asks for `nbVersion`
+  ## where the version line may stand, and `clips_app.nim` plays the tiles that move.
+  nb.add newNbHero(title = ttitle, sub = tsub, doors = @tdoors, mark = tmark, tiles = ttiles,
+                   wall = assetHref("wall", nb.doc.filename.string), films = assetHref("hero", nb.doc.filename.string))
+
 type Clip* = object
   ## A short film of a figure: `docs/assets/hero/<name>.mp4`, its still `<name>.jpg`, and the post it leads to.
   name*, title*, what*, href*: string
