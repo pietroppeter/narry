@@ -1725,14 +1725,15 @@
           "kind": "performance",
           "title": "How fast is narry, before 0.3",
           "gives": "One picture of how fast narry is, for each way to run it and each kind of work, and how it got there.",
-          "what": "Asked by Pietro (27 December 2026): a big performance post that reviews everything before the release, with the benchmarks run again, also on his Mac, and a high level view of the backends, the targets and the use cases. And the history of what got faster, and what made it so. The backends are the CPU's, Arraymancer's tensors and the GPU; the targets Nim 2, Nimony, JavaScript and Python. Beside the operations of the page Benchmark it times whole programs, on the same commit, and runs the same programs on the library as it was at each release and at the steps that changed its speed. The page Benchmark gets the new runs. The final runs wait for the last change of speed of the phase, every-number.",
+          "what": "Asked by Pietro (27 December 2026): a big performance post that reviews everything before the release, with the benchmarks run again, also on his Mac, and a high level view of the backends, the targets and the use cases. And the history of what got faster, and what made it so. The backends are the CPU's, Arraymancer's tensors and the GPU; the targets Nim 2, Nimony, JavaScript and Python. Beside the operations of the page Benchmark it times whole programs, on the same commit, and runs the same programs on the library as it was at each release and at the steps that changed its speed. The page Benchmark gets the new runs.",
           "done_when": "The post opens with one picture that a reader can use to choose a backend, every number of it comes from one commit and says how sure it is, the history runs the same programs on every release, and the page Benchmark shows new runs of the cloud and of the Mac.",
           "needs": [
             "largest-on-a-mac"
           ],
           "owner": "Review narry's performance before 0.3",
-          "status": "started",
-          "post": "how-fast-is-narry"
+          "status": "done",
+          "post": "how-fast-is-narry",
+          "pr": 388
         },
         {
           "id": "milestone-7",

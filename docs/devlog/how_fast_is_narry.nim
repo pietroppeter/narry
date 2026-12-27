@@ -1,4 +1,4 @@
-## devlog: 27 Dec 2026 15:00 perf.19 | How fast is narry? | Fourteen whole programs on every way to run narry, beside NumPy. Which way to choose, what is still slow, and the day in which it became fast.
+## devlog: 27 Dec 2026 15:00 perf.19 | How fast is narry? | Fourteen whole programs on every way to run narry, on two machines, beside NumPy. Which way to choose, what is still slow, and the day in which it became fast.
 ## kind: performance
 import std/[json, math, os, strformat, strutils]
 import nimib
@@ -40,7 +40,11 @@ proc said(b: Bench; program: string; w: Way): string =
   let x = b.wholeRatio(program, w)
   if verdict(x) == vEven: "even" else: words(x).replace(" ", " times ")
 proc ms(b: Bench; program: string; w: Way): string = short(b.ms(w.name, w.dtype, program))
+proc titleOf(program: string): string =
+  for (p, title) in programs: (if p == program: return title)
 proc typical(b: Bench; w: Way): string = short(b.wholeTypical(w))
+let sinhMac = if hasMac: " On the Mac, whose registers hold two numbers of 64 bits, `sinh` is " & words(macOps.ratio("elementwise", "sinh(s)", million)).replace(" ", " times ") & "." else: ""
+let millionMac = if hasMac: " On the Mac, whose registers are narrower, the typical operation of ours takes " & short(macOps.typical(million)) & " times NumPy's time." else: ""
 proc count(b: Bench; w: Way; v: Verdict): int =
   for (p, _) in programs: (if verdict(b.wholeRatio(p, w)) == v: inc result)
 proc at(name: string): string =
@@ -56,13 +60,13 @@ proc gain(name, way, program: string): string =
 let (cSpeed, jsSpeed) = (old.climb("c float64"), old.climb("js float64"))
 let (loose, looser) = cloud.wholeSpread
 
-let gpuShort = if hasMac: "- **A GPU pays for large work only**, and costs dearly for small.\n" else: ""
+let gpuShort = if hasMac: "- **A GPU pays for large work only**, and costs dearly for small. On the Mac's, one long formula takes " & ms(mac, "bell", gpu) & " ms and " & ms(mac, "bell", half) & " on the processor, five planets " & ms(mac, "planets", gpu) & " and " & ms(mac, "planets", half) & ". The typical program takes " & typical(mac, gpu) & " times NumPy's time.\n" else: ""
 nbNote &"""
 We wrote fourteen small programs that do what people do with arrays: a formula, a k-means step, a sort, a game of life, a spectrogram, a model that learns. We ran each on every way to run narry, beside NumPy on one thread.
 
 - **Compiled with Nim, narry is close to NumPy.** The typical program takes {typical(cloud, nim)} times NumPy's time in the cloud{(if hasMac: " and " & typical(mac, nim) & " times on Pietro's Mac" else: "")}.
 - **The other ways cost more, for a reason each.** In the cloud Nimony takes {typical(cloud, nimony)} times NumPy's time, narry in Python {typical(cloud, python)}, a browser {typical(cloud, page)}.
-- **Small arrays are where narry wins**, large sorts are where it loses most.
+- **Small arrays are where narry wins**, large sorts are where it loses most{(if hasMac: ", and on the Mac products of tables" else: "")}.
 - **It was not born fast.** The same programs, on the library as it was on its second day, take {short(cSpeed[^1])} times as long as now on C, and {short(jsSpeed[^1])} times in a browser.
 {gpuShort}""", nkDone, "In short"
 
@@ -139,12 +143,12 @@ Four things, and the first picture shows three of them.
 
 **Sorting.** *Sort and count* is {said(cloud, "orders", nim)} than NumPy in the cloud. NumPy has a sort [written for the wide registers](https://github.com/numpy/x86-simd-sort) of Intel's and AMD's processors, which moves eight numbers at a time. Ours moves one.{(if hasMac: " On the Mac it is " & said(mac, "orders", nim) & "." else: "")}
 
-**Mathematical functions.** `exp` of a million numbers takes {short(cloudOps.ratio("elementwise", "exp(s)", million))} times NumPy's time, `sinh` {short(cloudOps.ratio("elementwise", "sinh(s)", million))}, `tanh` {short(cloudOps.ratio("elementwise", "tanh(s)", million))} and `atan` {short(cloudOps.ratio("elementwise", "atan(s)", million))}. NumPy has them [written for registers of eight numbers](https://github.com/numpy/SVML). With those turned off, NumPy takes {short(cloudOps.ns("numpy sse", "elementwise", "sinh(s)", million))} nanoseconds for a `sinh`, and narry {short(cloudOps.ns("nim", "elementwise", "sinh(s)", million))}. The programs above need only `exp`, so the picture shows little of this.
+**Mathematical functions.** In the cloud, `exp` of a million numbers takes {short(cloudOps.ratio("elementwise", "exp(s)", million))} times NumPy's time, `sinh` {short(cloudOps.ratio("elementwise", "sinh(s)", million))}, `tanh` {short(cloudOps.ratio("elementwise", "tanh(s)", million))} and `atan` {short(cloudOps.ratio("elementwise", "atan(s)", million))}. NumPy has them [written for registers of eight numbers](https://github.com/numpy/SVML). With those turned off, NumPy takes {short(cloudOps.ns("numpy sse", "elementwise", "sinh(s)", million))} nanoseconds for a `sinh`, and narry {short(cloudOps.ns("nim", "elementwise", "sinh(s)", million))}.{sinhMac} The programs above need only `exp`, so the picture shows little of this.
 
 **Fourier transforms.** The *Spectrogram* is {said(cloud, "spectrogram", nim)}. NumPy's transforms are C++ that works on several signals at once in wide registers. Ours are plain Nim, [the same on every backend](../fourier-transforms/).
 
 **Small arrays from Python.** The planets take {ms(cloud, "planets", python)} ms in Python, and {ms(cloud, "planets", nim)} in Nim. The 200 steps are about two thousand calls on ten numbers, and each call crosses from Python to Nim. The numbers themselves take almost none of that time.
-{(if hasMac: "\nAnd one on a Mac only: the **matrix product**, " & said(mac, "product", nim) & " than NumPy, which hands it to a part of Apple's processors that only Apple's library can reach.\n" else: "")}
+{(if hasMac: "\nAnd one on a Mac only: the **matrix product**, " & said(mac, "product", nim) & " than NumPy, which hands it to a part of Apple's processors that only Apple's library can reach. What stands on that product feels it: *" & titleOf("solve") & "* is " & said(mac, "solve", nim) & ", *" & titleOf("pca") & "* " & said(mac, "pca", nim) & ".\n" else: "")}
 ## Kind by kind
 
 The programs mix operations. The page [Benchmark](../../benchmark/) times {cloudOps.ratios(1000).len} operations alone, at three sizes, and ran again for this post. Here they are by kind:
@@ -153,7 +157,7 @@ The programs mix operations. The page [Benchmark](../../benchmark/) times {cloud
 nbSvg(kinds(if hasMac: @[cloudOps, macOps] else: @[cloudOps]), "Kinds of operations on arrays of 10, 1,000 and a million numbers, narry compiled with Nim beside NumPy. Each cell is the typical operation of its kind.")
 
 nbText: &"""
-The columns say more than the rows. At **ten** numbers what counts is the price of a call, and a call in compiled Nim is cheaper than one from Python. At **a thousand** the loops count, and ours are close. At **a million** NumPy's wide registers and years of care show: the typical operation of ours takes {short(cloudOps.typical(million))} times as long, and only {short(cloudOps.typical(million, beside = "numpy sse"))} times when NumPy may not use them.
+The columns say more than the rows. At **ten** numbers what counts is the price of a call, and a call in compiled Nim is cheaper than one from Python. At **a thousand** the loops count, and ours are close. At **a million**, in the cloud, NumPy's wide registers and years of care show: the typical operation of ours takes {short(cloudOps.typical(million))} times as long, and only {short(cloudOps.typical(million, beside = "numpy sse"))} times when NumPy may not use them.{millionMac}
 
 ## How it became fast
 
@@ -237,7 +241,7 @@ Benchmarks easily lie, so here is what we did about it, and what is left.
 - **One commit.** Everything on this page except the history ran on commit `{cloud.data["commit"].getStr}`, with nothing else running.
 - **Turns.** The ways take turns, {cloud.data["passes"].getInt} times over, so a slow minute hits all of them.
 - **The passes differ.** For the typical program the slowest pass took {wholeNumber((loose - 1) * 100)}% longer than the fastest, and for one in ten more than {wholeNumber((looser - 1) * 100)}%. That is why a cell takes the fastest run of each side, and why a difference under a quarter is written **=**.
-- **Few machines are not all machines.** The cloud's machine is shared with strangers, and another day gives another processor.
+- **Two machines are not all machines.** The cloud's machine is shared with strangers, and another day gives another processor.
 - **One thread for NumPy**, as narry has one. With all its threads the *Matrix product* takes {short(cloud.ms("numpy threads", "float64", "product"))} ms, in place of {short(cloud.ms("numpy", "float64", "product"))}, and the fit takes {short(cloud.ms("numpy threads", "float64", "fit"))}, in place of {short(cloud.ms("numpy", "float64", "fit"))}: for small products the threads cost more than they give. The other programs hardly change.
 - **The programs are ours.** We chose them to be things people do. Other programs give other averages.
 
