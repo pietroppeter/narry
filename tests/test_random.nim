@@ -50,6 +50,8 @@ proc main() {.canFail.} =
   # the three ways to give a seed agree where they mean the same
   assert sameNumbers(randomState(7).rand(5), randomState(7'u32).rand(5))
   assert not sameNumbers(randomState(7).rand(5), randomState(@[7]).rand(5))     # NumPy's too differ
+  assert sameNumbers(randomState([7, 8]).rand(5), randomState([7'u32, 8'u32]).rand(5))
+  assert sameNumbers(randomState(7).randint(0, 100, [5], dtInt64), randomState(7).randint(0'i64, 100'i64, [5], dtInt64))
 
   # a generator is a reference: a copy of the variable is the same generator, and a
   # procedure that is given one moves it on

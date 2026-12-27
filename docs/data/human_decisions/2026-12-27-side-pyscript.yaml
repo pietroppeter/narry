@@ -1,0 +1,10 @@
+# narry for PyScript, and two ideas for later.
+- at: 2026-12-27 10:39
+  phase: 6
+  about: side quests
+  context: "The Python package was ready for five systems. A web page can run Python too, with PyScript."
+  decision: "Find out whether narry can be released for PyScript, as a side quest. For later and not now: doors for JavaScript and Node written by genny, and a plotting library that draws with Pixie."
+  kind: steer
+  weight: own
+  toward: wider
+  source: 7EER7BRnmDu9NoLWRuDDS9

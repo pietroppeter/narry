@@ -337,6 +337,9 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   - Run its tests with `uv run --project python pytest python/tests`, and `bash python/suites/run.sh WHEEL OUT` (scikit-learn's tests and the standard's; a minute) after a change to what a function answers.
   - A new call of `capi.nim` goes inside `turn`, and **nothing that Python may call while it holds its lock waits for `turnLock`** except through `ctypes.CDLL`, which lets go of Python's: a parcel that comes back is left on a list.
   - `.github/workflows/wheels.yml` builds the wheels of five systems and checks each on its own. On a release they go to PyPI, which trusts that workflow (Pietro, 27 December 2026).
+  - **It runs in a web page too**, in Pyodide, which PyScript stands on (the post *narry in PyScript*): `hatch_build.py` has a branch for it, and the job `pyodide` of `wheels.yml` builds that wheel and runs the
+    tests on it. An address and an `int` have 32 bits there and nothing starts a thread: in `door.nim` read a number that may be larger with `getBiggestInt`, and mark a test that starts threads with `needs_threads`.
+    Its artifact is not called `wheels-*`, so no release publishes it before Pietro says yes.
   - **What narry has beyond the standard goes there too** (decision 0130): a step that adds something of the kind says whether Python gets it. Its name and arguments are NumPy's or SciPy's where they have one,
     even where narry in Nim says it another way (`ix_` is `blockAt`), and it is listed in the README under *Beyond the standard*. A generator is a handle as an array is; `say` answers with text.
   - `python/README.md` is also the page *narry in Python*, and what PyPI shows: its examples run in the tests.

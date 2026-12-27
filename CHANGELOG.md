@@ -4,6 +4,11 @@ Every release of narry, newest first. A version is `MAJOR.MINOR.PATCH` and its t
 `vMAJOR.MINOR.PATCH`; how the numbers move is decision 0077 (*Versions and releases*, on the
 site's Decisions page).
 
+## Unreleased
+
+- **narry in a web page, from Python**: the package also builds for Pyodide, the Python that PyScript runs, and its tests run there. The file is on the site and not on PyPI (the post *narry in PyScript*).
+- Seeds and the ends of `randint` have their full size where an `int` has 32 bits, in a browser: `randint` with a dtype takes its ends as `int64`, and `randomState` takes a list of `uint32`.
+
 ## 0.2.1 (27 December 2026)
 
 narry for Python, and arrays on a GPU for who asks. A program written for 0.2.0 needs no edit; a few answers in the corners are

@@ -1816,7 +1816,7 @@
       "outline": true,
       "open": [
         "How long the phase lasts: a number of months, or until a number of weeks pass without a name that had to change.",
-        "Which library comes next, algy or learny."
+        "Which library comes next, algy or learny.", "Whether a plotting library comes after them, with Pixie (https://github.com/treeform/pixie) to draw: an idea of Pietro's for the future, not for now (27 December 2026). Plotting libraries are hard, and Pixie already has doors for Python and JavaScript."
       ],
       "steps": [
         {
@@ -1824,7 +1824,7 @@
           "kind": "research",
           "title": "The ways to offer a library to Python",
           "gives": "nimpy, ctypes, cffi, nanobind and others: what each way to call Nim from Python gives, and what it costs.",
-          "what": "Asked by Pietro (25 December 2026), as research for uv-add-nimlang: what nimpy gives and costs beside ctypes, and the other ways there are (cffi, Python's stable ABI, HPy, nanobind and what they do that nimpy does not, a door for Nim written on the stable ABI). Also genny (https://github.com/treeform/genny; Pietro, 26 December 2026): from one description of a Nim library it writes a C interface and doors for Python (ctypes), Node, C, C++, Zig and Nim, and with -d:gennyPythonNative a Python extension module. Can it describe narry, whose door is a handle on an array, written by hand in src/narry/capi.nim? What does it do with borrowed memory, errors and Nimony? Does it save work for the libraries that come after narry? For each: what one writes, the time of a call, how it follows new versions of Python and the free-threaded one, how errors and arrays cross, how many wheels it takes. It starts from the two doors of the post narry for Python and from the two items on nimpy of the page Upstream debt, and looks for the cause of the crash.",
+          "what": "Asked by Pietro (25 December 2026), as research for uv-add-nimlang: what nimpy gives and costs beside ctypes, and the other ways there are (cffi, Python's stable ABI, HPy, nanobind and what they do that nimpy does not, a door for Nim written on the stable ABI). Also genny (https://github.com/treeform/genny; Pietro, 26 December 2026): from one description of a Nim library it writes a C interface and doors for Python (ctypes), Node, C, C++, Zig and Nim, and with -d:gennyPythonNative a Python extension module. Can it describe narry, whose door is a handle on an array, written by hand in src/narry/capi.nim? What does it do with borrowed memory, errors and Nimony? With it, a JavaScript and a Node library of narry could come beside the Python one (Pietro, 27 December 2026: we'll see). Does it save work for the libraries that come after narry? For each: what one writes, the time of a call, how it follows new versions of Python and the free-threaded one, how errors and arrays cross, how many wheels it takes. It starts from the two doors of the post narry for Python and from the two items on nimpy of the page Upstream debt, and looks for the cause of the crash.",
           "done_when": "The post ships with each way tried on the same small Nim library, says when to take which, and lists what nimlang and nimpy could gain. Nothing is sent without Pietro's yes.",
           "status": "planned"
         },
@@ -2877,6 +2877,21 @@
         "beside": "5",
         "post": "what-happens-in-a-snow-globe",
         "pr": "315"
+      },
+      {
+        "id": "side-pyscript",
+        "needs": [
+          "python-package"
+        ],
+        "kind": "side",
+        "title": "narry in PyScript",
+        "what": "Asked by Pietro (27 December 2026): can the library also be released for PyScript, which runs Python in a web page? The Python package compiled for Pyodide, its tests run there, a page that uses it from PyScript, a figure where the reader types a program, and what is needed to put the file on PyPI.",
+        "done_when": "The post ships, its figure runs Python with narry in a browser, the package's tests ran in Pyodide, and it says what it taught narry.",
+        "owner": "Run narry in PyScript",
+        "status": "done",
+        "beside": "6",
+        "post": "narry-in-pyscript",
+        "pr": "PRNUM"
       }
     ]
   }

@@ -107,6 +107,7 @@ two arrays read the same piece of memory.
   inverse, is an `xp.linalg.LinAlgError`, which is a `ValueError` too.
 - It has no dependencies, and one wheel serves every Python from 3.10 on its system, the free-threaded one included. Several
   threads may use the same arrays; one call computes at a time.
+- It runs in a web page too, with PyScript: [a page to copy](https://pietroppeter.github.io/narry/devlog/narry-in-pyscript/#in-your-own-page).
 - For a few numbers it is slower than NumPy, because each call goes through `ctypes`.
 - Not here yet, and in narry for Nim: arrays on a GPU.
 

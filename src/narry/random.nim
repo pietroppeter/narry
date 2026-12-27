@@ -241,7 +241,7 @@ proc seed*(rng: RandomState; seed: int) {.canFail.} =
 proc randomState*(seed: int): RandomState {.canFail.} =
   ## A generator of random numbers that draws what NumPy's `np.random.RandomState(seed)`
   ## draws. The seed is a whole number from 0 to 4294967295 (32 bits), or several of them
-  ## in a seq; a `uint32` is taken too, for a seed above what an `int` holds in a browser.
+  ## in a seq; `uint32` is taken too, for a seed above what an `int` holds in a browser.
   ## A generator always has a seed: the same program draws the same numbers every time.
   ##
   ## ```nim
@@ -259,6 +259,11 @@ proc randomState*(seed: int): RandomState {.canFail.} =
 proc randomState*(seed: uint32): RandomState =
   result = emptyState()
   seedWord(result, seed)
+
+proc randomState*(seed: openArray[uint32]): RandomState {.canFail.} =
+  if seed.len == 0: fail("a seed of several numbers has at least one")
+  result = emptyState()
+  seedWords(result, @seed)
 
 proc randomState*(seed: openArray[int]): RandomState {.canFail.} =
   if seed.len == 0: fail("a seed of several numbers has at least one")
@@ -558,9 +563,10 @@ proc randint*(rng: RandomState; low, high: int; size: openArray[int]; backend: B
   settled(v, backend)
   result = asarray(v, backend)
 
-proc randint*(rng: RandomState; low, high: int; size: openArray[int]; dtype: DType;
+proc randint*(rng: RandomState; low, high: int64; size: openArray[int]; dtype: DType;
               backend: Backend = defaultBackend): Array {.canFail.} =
-  result = asarray(integers(rng, int64(low), int64(high), @size, dtype), backend)
+  # the ends are `int64`, because an `int` has 32 bits in a browser, and `dtUint32` ends beyond them
+  result = asarray(integers(rng, low, high, @size, dtype), backend)
 
 proc randint*(rng: RandomState; low, high: int; size: int; backend: Backend = defaultBackend): Array {.canFail.} =
   var v = integers(rng, int64(low), int64(high), @[size], dtInt64)

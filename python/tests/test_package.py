@@ -8,6 +8,7 @@ import itertools
 import pickle
 import random
 import re
+import sys
 import threading
 from pathlib import Path
 
@@ -15,6 +16,8 @@ import numpy as np
 import pytest
 
 import narry as xp
+
+needs_threads = pytest.mark.skipif(sys.platform == "emscripten", reason="a web page has one thread")
 
 
 def test_version():
@@ -138,6 +141,7 @@ def test_the_backend_that_records():
         xp.set_backend("mars")
 
 
+@needs_threads
 def test_eight_threads_on_the_same_arrays():
     """Views, answers, errors, and parcels given back by a thread that did not make them. One count of owners gone wrong is a crash, or a number that is not ours."""
     shared, wrong = xp.reshape(xp.arange(64.0), (8, 8)), []
@@ -213,6 +217,7 @@ def test_wrong_draws():
         rng.shuffle([1, 2])
 
 
+@needs_threads
 def test_many_threads_draw_from_one_generator():
     rng, seen = xp.random.RandomState(1), []
 

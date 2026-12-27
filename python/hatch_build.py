@@ -9,7 +9,8 @@ from pathlib import Path
 
 from hatchling.builders.hooks.plugin.interface import BuildHookInterface
 
-LIBRARY = {"darwin": "libnarry.dylib", "win32": "narry.dll"}.get(sys.platform, "libnarry.so")
+PAGE = os.environ.get("PYODIDE") == "1"      # Pyodide, the Python of a web page (PyScript stands on it)
+LIBRARY = {"darwin": "libnarry.dylib", "win32": "narry.dll"}.get("page" if PAGE else sys.platform, "libnarry.so")
 
 
 class NimLibrary(BuildHookInterface):
@@ -22,7 +23,11 @@ class NimLibrary(BuildHookInterface):
             raise RuntimeError("narry's Python package compiles from its repository, with Nim 2.4: run `sh tools/setup.sh` there first")
         env = {**os.environ, "PATH": path}
         tag, more = sysconfig.get_platform().replace("-", "_").replace(".", "_"), []
-        if sys.platform == "darwin":
+        if PAGE:  # Emscripten compiles, and a page has one thread
+            tag = f"pyemscripten_{os.environ['PYODIDE_ABI_VERSION']}_wasm32"
+            more = ["--os:linux", "--cpu:wasm32", "--cc:clang", "--clang.exe:emcc", "--clang.linkerexe:emcc", "--threads:off",
+                    "--passC:-fPIC -msimd128", "--passL:-sSIDE_MODULE=2"]
+        elif sys.platform == "darwin":
             env["MACOSX_DEPLOYMENT_TARGET"] = "11.0"
             tag = f"macosx_11_0_{platform.machine()}"
         elif sys.platform == "win32":
