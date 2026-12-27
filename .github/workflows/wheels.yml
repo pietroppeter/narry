@@ -1,0 +1,111 @@
+name: Python wheels
+
+# Builds the Python package (python/) for every system with cibuildwheel, and checks each wheel as it would be installed: the
+# package's tests (NumPy's values, asked from Python) on three Pythons, then two suites that are not ours (python/suites/).
+# The wheels are kept with the run. When Pietro publishes a release, they are attached to it and published on PyPI.
+on:
+  pull_request:
+    paths:
+      - "python/**"
+      - "src/**"
+      - "reference/PIN"
+      - "tools/setup.sh"
+      - "narry.nimble"
+      - ".github/workflows/wheels.yml"
+  release:
+    types: [published]
+  workflow_dispatch:
+
+concurrency:
+  group: wheels-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  wheels:
+    name: ${{ matrix.system }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: linux-x86_64, runner: ubuntu-24.04 }       # glibc and musl (Alpine)
+          - { system: linux-aarch64, runner: ubuntu-24.04-arm }  # glibc and musl (Alpine)
+          - { system: macos-arm64, runner: macos-26 }
+          - { system: macos-x86_64, runner: macos-15-intel }
+          - { system: windows-x86_64, runner: windows-2025 }
+    defaults:
+      run:
+        shell: bash
+    env:
+      NIM_HOME: ${{ github.workspace }}/build/nim   # in the checkout, which the Linux containers copy
+      # the build of Nim 2.4.4, the NIM of reference/PIN, so that a tag always gives the same wheels
+      NIM_NIGHTLY: 2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9
+      NIM_PREFIX: nim-2.4.4-
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - run: sh tools/setup.sh --only-nim
+
+      - name: Build and test the wheels
+        uses: pypa/cibuildwheel@v4.4.0
+        with:
+          package-dir: python
+
+      - name: scikit-learn's tests and the standard's
+        run: |
+          wheel=$(ls wheelhouse/*.whl | grep -v musllinux)
+          bash python/suites/run.sh "$wheel" ../suites
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-${{ matrix.system }}
+          path: wheelhouse/*.whl
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: suites-${{ matrix.system }}
+          path: |
+            ../suites/*.txt
+            ../suites/told.json
+
+  release:
+    if: github.event_name == 'release'
+    needs: wheels
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write   # to attach files to the release
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wheels-*
+          merge-multiple: true
+      - run: gh release upload "$TAG" *.whl --clobber --repo "$GITHUB_REPOSITORY"
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # PyPI's trusted publishing: PyPI trusts this workflow, in the environment pypi, and gives it a token for a few minutes; no
+  # password is kept. It works once Pietro has named this workflow as the publisher of narry on pypi.org.
+  pypi:
+    if: github.event_name == 'release'
+    needs: wheels
+    runs-on: ubuntu-24.04
+    environment:
+      name: pypi
+      url: https://pypi.org/project/narry/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wheels-*
+          merge-multiple: true
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1

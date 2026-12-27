@@ -4,6 +4,7 @@
 #
 #   sh tools/setup.sh              # everything
 #   sh tools/setup.sh --no-nimony  # without Nimony (the pages need only Nim)
+#   sh tools/setup.sh --only-nim   # Nim and nothing else (the Python package needs no more)
 #
 # 1. Nim: when `nim` is not on the PATH, the GitHub nightly $NIM_NIGHTLY (default
 #    latest-version-2-4) goes into $NIM_HOME (default ~/.local/nim). GitHub, not nim-lang.org,
@@ -32,6 +33,7 @@ if ! command -v nim >/dev/null 2>&1; then
     Linux-aarch64) nimArchive=linux_arm64.tar.xz ;;
     Darwin-arm64) nimArchive=macosx_arm64.tar.xz ;;
     Darwin-*) nimArchive=macosx_x64.tar.xz ;;
+    MINGW*-x86_64|MSYS*-x86_64) nimArchive=windows_x64.zip ;;   # the bash of GitHub's Windows
     *) log "no Nim nightly for $(uname -sm): install Nim 2.4 and rerun"; exit 1 ;;
   esac
   tmp=$(mktemp -d)
@@ -39,12 +41,16 @@ if ! command -v nim >/dev/null 2>&1; then
   log "nim not found: downloading the $NIM_NIGHTLY nightly into $NIM_HOME"
   curl -sSfL --retry 6 --retry-delay 15 --retry-all-errors -o "$tmp/nim.tar.xz" \
     "https://github.com/nim-lang/nightlies/releases/download/$NIM_NIGHTLY/${NIM_PREFIX:-}$nimArchive"
-  tar -xf "$tmp/nim.tar.xz" -C "$tmp"
+  case $nimArchive in
+    *.zip) unzip -q "$tmp/nim.tar.xz" -d "$tmp" ;;
+    *) tar -xf "$tmp/nim.tar.xz" -C "$tmp" ;;
+  esac
   rm -rf "$NIM_HOME" && mkdir -p "$(dirname "$NIM_HOME")"
   mv "$tmp"/nim-*/ "$NIM_HOME"
   log "put it on the PATH of your shell: export PATH=\"$NIM_HOME/bin:\$PATH\""
 fi
 log "$(nim -v | head -1)"
+case " $* " in *" --only-nim "*) exit 0 ;; esac
 
 # 2. PCRE (nim's std/re, used by nimib's markdown, loads libpcre.so.3 or libpcre.so.1)
 if [ "$(uname -s)" = Linux ] && ! PATH="$PATH:/sbin:/usr/sbin" ldconfig -p 2>/dev/null | grep 'libpcre\.so\.[13]' >/dev/null; then
