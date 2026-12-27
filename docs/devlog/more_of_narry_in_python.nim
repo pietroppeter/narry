@@ -23,7 +23,7 @@ The Python package was ready this morning with the names of the [Array API stand
 
 ## In short
 
-- **Random numbers**: `xp.random.RandomState(42)` gives the numbers that NumPy's gives, from the same seed.
+- **Random numbers**: `ny.random.RandomState(42)` gives the numbers that NumPy's gives, from the same seed.
 - **Pictures**: in a notebook, an array on the last line of a cell is shown as a drawing.
 - **Solvers for triangles**: `solve_triangular` and `cho_solve`, with SciPy's names and arguments.
 - **Small tools**: blocks, strides, and whether two arrays share memory.
@@ -34,7 +34,7 @@ The Python package was ready this morning with the names of the [Array API stand
 A *generator* makes numbers that look random and are not: each comes from the ones before, and the first from a *seed*. The same seed gives the same numbers, which is how an experiment can be repeated. narry has [NumPy's older generator](../../decisions/#0041-random-numbers-are-numpy-s-legacy-ones-drawn-from-a-generator-the-program-makes), the one that scikit-learn uses, copied step by step. Now Python has it too:
 
 ```python
-rng = xp.random.RandomState(42)
+rng = ny.random.RandomState(42)
 rng.normal(size=(4, 5))
 rng.randint(0, 10, size=3)
 rng.choice([10, 20, 30])
@@ -67,10 +67,10 @@ let x = reshape(arange(12), [3, 4])
 nbSvg(draw(x, siteDrawing(drawOptions())), "An array of 3 by 4 as a notebook shows it, in the colours of this site.", "let x = reshape(arange(12), [3, 4])\ndraw(x)")
 
 nbText: """
-`xp.draw` asks for more. With the memory, it shows the row of numbers as the computer holds it, and how far a step along each axis jumps. Here a column is marked:
+`ny.draw` asks for more. With the memory, it shows the row of numbers as the computer holds it, and how far a step along each axis jumps. Here a column is marked:
 
 ```python
-xp.draw(x, memory=True, mark=x[:, 1]).save("x.svg")
+ny.draw(x, memory=True, mark=x[:, 1]).save("x.svg")
 ```
 """
 
@@ -79,7 +79,7 @@ nbSvg(draw(x, siteDrawing(drawOptions(memory = true, mark = itemsReadBy(x, colum
   "let column = slice(x, 1, 1, 2)\ndraw(x, memory = true, mark = itemsReadBy(x, column))")
 
 nbText: &"""
-A large array is drawn by its two ends, with dots between them, so the picture stays small. For a million numbers it takes {wholeNumber(times["drawing"].getFloat)} milliseconds. In a terminal, `xp.draw_text(x)` draws with letters.
+A large array is drawn by its two ends, with dots between them, so the picture stays small. For a million numbers it takes {wholeNumber(times["drawing"].getFloat)} milliseconds. In a terminal, `ny.draw_text(x)` draws with letters.
 
 ## Whose name for it?
 
@@ -88,9 +88,9 @@ Three of the new functions exist in SciPy or NumPy under a name that people know
 **A triangle.** Some systems of equations have a table that is zero above its diagonal, or below it. They can be solved an unknown at a time, far faster than others. narry's function reads the lower half unless told otherwise, because that is the half that `cholesky` gives. SciPy's reads the *upper* one. In Python ours does as SciPy's:
 
 ```python
-L = xp.linalg.cholesky(a)
-xp.linalg.solve_triangular(L, b, lower=True)
-xp.linalg.cho_solve((L, True), b)
+L = ny.linalg.cholesky(a)
+ny.linalg.solve_triangular(L, b, lower=True)
+ny.linalg.cho_solve((L, True), b)
 ```
 """
 
@@ -102,13 +102,13 @@ nbText: &"""
 **A block.** In narry, `P.blockAt(rows, cols)` is the table where some rows cross some columns. We had told Pietro that Python would get `block_at`. But NumPy has had a word for it for years, `ix_`, which goes between the brackets, so that one word reads a block, writes it and adds to it:
 
 ```python
-x[xp.ix_([0, 2], [1, 3])]            # read
-x[xp.ix_([0, 2], [1, 3])] += 100     # and write
+x[ny.ix_([0, 2], [1, 3])]            # read
+x[ny.ix_([0, 2], [1, 3])] += 100     # and write
 ```
 
 So `ix_` it is, in four lines of Python, right on the {checks["blocks"].getInt} questions we had for blocks.
 
-**Strides.** `xp.strides(x)` counts items, as narry does, while NumPy's `x.strides` counts bytes. It is a function and not an attribute of the array, so that nobody takes one for the other.
+**Strides.** `ny.strides(x)` counts items, as narry does, while NumPy's `x.strides` counts bytes. It is a function and not an attribute of the array, so that nobody takes one for the other.
 
 ## A mistake it found
 

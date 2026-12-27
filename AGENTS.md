@@ -334,6 +334,8 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
 - **Sharing with NumPy and PyTorch is checked from their side** by `docs/devlog/data/the_last_names/python/both_ways.py`, and the standard's own tests by `everywhere.sh` beside it: run both after a change to `dlpack.nim`.
 - **The Python package is in `python/`** (decisions 0073, 0128, 0130 and 0131; the posts *narry in Python*, *More of narry in Python* and *Arrays on a GPU, from Python*). `library/door.nim` calls a function by its name, `library/capi.nim` is the C around it, `src/narry/` is
   Python with ctypes. Its version is `narry.nimble`'s.
+  - **In Python narry is `ny`** (Pietro, 27 December 2026): `import narry as ny` in every page, post, example and doc comment. `xp` is only for code that works with any array library, where it is the standard's word
+    (the package's tests, which are written so, keep it). No example calls a variable `ny`, as programs with a grid do (`nx, ny`): it would hide the module.
   - **No arithmetic in Python**: a value is made in Nim, or it can be wrong there and right here. A new function of the standard is a name in `door.nim`, a line in `__init__.py`, and `tests/test_values.py`
     finds its cases in `reference/values/` by itself.
   - Run its tests with `uv run --project python pytest python/tests`, and `bash python/suites/run.sh WHEEL OUT` (scikit-learn's tests and the standard's; a minute) after a change to what a function answers.

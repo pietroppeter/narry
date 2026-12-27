@@ -1,9 +1,9 @@
 """Random numbers, beyond the standard: NumPy's `RandomState`, with its names, its arguments and its numbers. A seed gives the numbers that NumPy gives.
 
-    rng = xp.random.RandomState(42)
+    rng = ny.random.RandomState(42)
     rng.normal(size=(2, 3))
 
-There is no generator hidden in the module, so there is no `xp.random.normal`: a program makes its own, and says with which seed.
+There is no generator hidden in the module, so there is no `ny.random.normal`: a program makes its own, and says with which seed.
 """
 import json
 import os

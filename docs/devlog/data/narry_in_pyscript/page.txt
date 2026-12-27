@@ -8,12 +8,12 @@
   <body>
     <div id="answer"></div>
     <script type="py" config='{"packages": ["https://pietroppeter.github.io/narry/assets/pyodide/narry-0.2.1-py3-none-pyemscripten_2026_0_wasm32.whl"]}'>
-      import narry as xp
+      import narry as ny
       from pyscript import display
 
-      table = xp.asarray([[2.0, 1.0], [1.0, 3.0]])
-      right = xp.asarray([4.0, 7.0])
-      display(xp.linalg.solve(table, right), target="answer")
+      table = ny.asarray([[2.0, 1.0], [1.0, 3.0]])
+      right = ny.asarray([4.0, 7.0])
+      display(ny.linalg.solve(table, right), target="answer")
     </script>
   </body>
 </html>

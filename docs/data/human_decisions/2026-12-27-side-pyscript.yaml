@@ -17,3 +17,11 @@
   weight: ok
   asked: "Put the PyScript file on PyPI with the next narry release?"
   source: 7EER7BRnmDu9NoLWRuDDS9
+- at: 2026-12-27 13:50
+  phase: 6
+  about: docs
+  context: "The examples in Python said `import narry as xp`, the word of programs that work with any array library."
+  decision: "In Python narry is `ny`: `import narry as ny`. And Python code on the site is to be in colour."
+  kind: rule
+  weight: own
+  source: Pfj2vYGcUy1rgx7jRVAV8o
