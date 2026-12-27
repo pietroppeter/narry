@@ -1,0 +1,327 @@
+## devlog: 27 Dec 2026 19:50 research.27 | What narry took | Four days, seven phases and a hundred threads: the time and the tokens of each, beside what we had guessed on the first evening, and what we would do otherwise.
+## kind: research
+import std/[json, math, strformat, strutils]
+import nimib
+import tabelline, tabelline/nimib
+import ../blocks
+import data/what_does_a_plus_b_times_c_cost/chart
+
+nbInit
+nb.usePost()
+
+const data = docsDir / "devlog" / "data" / "what_narry_took"
+let usage = parseFile(data / "usage.json")
+let repo = parseFile(data / "repo.json")
+let prs = parseFile(data / "prs.json")
+let said = parseFile(data / "said.json")
+let counted = parseFile(data / "phases.json")
+let estimate = parseFile(data / "estimate.json")
+let phases = counted["phases"].getElems
+
+func th(n: int): string = insertSep($n, ',')
+func usd(x: float): string = "$" & th(int(round(x)))
+func usd(j: JsonNode): string = usd(j.getFloat)
+func percent(part, whole: float): string = $int(round(100 * part / whole)) & "%"
+func one(x: float): string = formatFloat(x, ffDecimal, 1)
+proc lines(p: JsonNode, part: string): int = p{"lines_" & part}.getInt
+proc clock(s: string): string = s[8 .. 9] & " Dec, " & s[11 .. 15]
+proc minutes(s: string): int = parseInt(s[8 .. 9]) * 1440 + parseInt(s[11 .. 12]) * 60 + parseInt(s[14 .. 15])
+let begun = said["first"].getStr
+let until = said["until"].getStr
+proc hoursTo(s: string): int = int(round((minutes(s) - minutes(begun)) / 60))
+
+var messages, reviews, taps: int
+for _, d in said["by_day"]:
+  messages += d["messages"].getInt
+  reviews += d["reviews"].getInt
+  taps += d["taps"].getInt
+let cost = usage["cost_usd"].getFloat
+let merged = prs["merged"].getInt
+let threads = usage["threads"].getInt
+let posts = repo["posts"]["total"].getInt
+let human = repo["human_decisions"]
+var split: float   # the cost worked out from the tokens
+for _, x in usage["models"]: split += x.getFloat
+var allTokens: float
+for _, n in usage["tokens"]: allTokens += n.getFloat
+proc part(name: string): string = percent(usage["parts"][name].getFloat, split)
+proc kindCost(name: string): float = usage["kinds"][name]["cost_usd"].getFloat
+let libraryCost = kindCost("build") + kindCost("the main line")
+let src = repo["nim"]["src"]["lines"].getInt
+let tests = repo["nim"]["tests"]["lines"].getInt
+let docs = repo["nim"]["docs"]["lines"].getInt
+let written = src + tests
+let libraryDays = counted["thread_days"]["library"].getFloat
+let pieces = estimate["pieces"].getElems
+proc sumOf(which: Slice[int]; field: string; at: int): int =
+  for i in which: result += pieces[i][field][at].getInt
+proc between(which: Slice[int]; field: string): string =
+  th(sumOf(which, field, 0)) & " to " & th(sumOf(which, field, 1))
+let ahead = 2 .. pieces.high
+
+nbText: &"""
+On the first evening Pietro asked us to keep track of the effort, because at the end there would be an article about it. This is the article. A shorter one,
+[What two releases took](../what-two-releases-took/), stopped on the morning of 26 December. This one goes on to {clock(until)} UTC, tells the project phase by phase, and puts it beside the estimate made before the first line of code.
+
+## In short
+"""
+
+nbNote(&"""
+- **Time:** {hoursTo(until)} hours, from the first message on 23 December to the last phase, which is still open.
+- **Work:** {threads} threads, {merged} pull requests merged, {posts} posts, and {repo["coverage"]["done"].getInt} of the {repo["coverage"]["total"].getInt} names of the standard.
+- **Tokens:** worth about **{usd(cost)} at list price**, which is not what was paid.
+- **Pietro:** at least {messages} messages and {human["total"].getInt} decisions on record.
+- **Beside the estimate:** about twice the lines we had guessed for an array library, in fewer days of work. SciPy and scikit-learn, more than nine tenths of the estimate, are still ahead.
+""", nkDone, "What it took")
+
+nbText: """
+## The phases
+
+A thread is one conversation with Claude that has a goal, such as a step of the roadmap. Many run at the same time. The work was split into phases, each with a milestone, and this is what each of them took.
+"""
+
+block:
+  type Row = object
+    phase, hours, cost: string
+    threads, lines: int
+  const short = ["0 · research", "1 · the array", "2 · the standard", "3 · using it", "4 · linear algebra", "5 · the GPU", "6 · the last names"]
+  doAssert short.len == phases.len
+  var rows: seq[Row]
+  for p in phases:
+    rows.add Row(phase: short[p["id"].getInt], hours: one(p["hours"].getFloat), threads: p["threads"].getInt,
+                 lines: p.lines("src"), cost: usd(p["cost_usd"]))
+  let t = tabella(rows, rownameCol = "phase"):
+    tabHeader "Seven phases", "cost at list price; the last phase is still open"
+    fmtInteger cols("lines")
+    colsLabel {"hours": "hours", "threads": "threads", "lines": "lines in src/", "cost": "cost"}
+    tabSourceNote "phases.json. A thread that worked in two phases is counted in both. Lines are those added to src/, less those removed."
+    optCssTheme()
+  nbTable t
+
+block:
+  var bars: seq[Bar]
+  for p in phases:
+    let perHour = p["cost_usd"].getFloat / p["hours"].getFloat
+    bars.add Bar(name: $p["id"].getInt & " · " & p["title"].getStr, value: perHour, colour: (if p["id"].getInt == 3: 1 else: 2))
+  nbSvg(barChart(bars, "dollars an hour, at list price", "Bar chart: the tokens of each phase, for each hour it was open"),
+    "How dense the work was: the tokens of each phase, for each hour it was open, nights included.")
+
+nbText: &"""
+What the table cannot say is what each phase was like.
+
+- **Phase 0** wrote almost no library. It read: the arrays of Nim, the standard, thirteen other ecosystems. It also built the site, and the referee that asks NumPy for the right answers. It cost {usd(phases[0]["cost_usd"])}, and every later phase stood on it.
+- **Phase 1** made the array, and grew while it ran, from 5 steps to 19. It has the most lines, because an array needs its dtypes, its backends, its operators and its brackets before it does anything.
+- **Phase 2** filled in the standard in one night: {phases[2]["merged"].getInt} pull requests in {one(phases[2]["hours"].getFloat)} hours. The answers were already in files, so nobody had to discuss what was right.
+- **Phase 3** used the library, and is the densest. {phases[3]["threads"].getInt} threads worked in {one(phases[3]["hours"].getFloat)} hours, on examples, on version 0.1 and on Christmas morning.
+- **Phase 4** is the longest and the dearest. Linear algebra is part of it. The rest is what a library needs once it exists: a benchmark, a faster product, a C interface, a new name, and many side quests.
+- **Phase 5** put arrays on a GPU for {usd(phases[5]["cost_usd"])}, less than half of phase 4. Three steps had prepared the interface before the first kernel was written.
+- **Phase 6** finishes the last names and brings the library to Python. It has few lines of Nim in `src/`, because most of its work is packages, guides, measurements and pages.
+
+## What the work was made of
+
+Each thread is counted under the one kind that describes it best. *The main line* is the thread that planned the phases and built many of the steps. *Coordination* is Pietro's conversation with the whole project.
+"""
+
+block:
+  type Row = object
+    kind: string
+    sessions: int
+    cost, share: string
+  var rows: seq[Row]
+  for name, k in usage["kinds"]:
+    rows.add Row(kind: name, sessions: k["sessions"].getInt, cost: usd(k["cost_usd"]), share: percent(k["cost_usd"].getFloat, cost))
+  let t = tabella(rows, rownameCol = "kind"):
+    tabHeader "Where the tokens went", "at list price"
+    colsLabel {"sessions": "sessions", "cost": "cost", "share": "share"}
+    tabSourceNote "usage.json, from the running total of each session."
+    optCssTheme()
+  nbTable t
+
+nbText: &"""
+Building the library, the main line included, is {percent(libraryCost, cost)} of the whole. The rest is finding out, explaining and playing. The same can be read in the repository: there are {th(src)} lines of Nim in the library, {th(tests)} in its tests, and {th(docs)}
+under `docs/`, where the posts keep their pages, their figures and their data. For each line of library there are between three and four of that.
+
+We think it is the right proportion for this project, for one reason: Pietro judges the work from the posts, with the code they show, and not from the pull requests. The posts are how he steers. Somebody who reviews every change would need fewer of them.
+
+## Tokens
+
+The sessions handled {th(int(allTokens / 1e6))} million tokens. {percent(usage["tokens"]["cache_read"].getFloat, allTokens)} of them are the same text read again, because a model reads the whole conversation at every step, and what it has already read is cheap.
+"""
+
+block:
+  type Row = object
+    part, tokens, share: string
+  var rows: seq[Row]
+  for (key, name) in {"cache_write": "text read for the first time, and kept", "cache_read": "the same text, read again",
+                      "output": "text written", "input": "text read and not kept"}:
+    rows.add Row(part: name, tokens: th(int(round(usage["tokens"][key].getFloat / 1e6))), share: part(key))
+  let t = tabella(rows, rownameCol = "part"):
+    tabHeader "What is paid for"
+    colsLabel {"tokens": "million tokens", "share": "share of the cost"}
+    optCssTheme()
+  nbTable t
+
+nbText: &"""
+Writing is {part("output")} of the cost. Reading is nearly all the rest. So a thread is dear when it is long and when it reads a lot, and much less when it writes a lot: the main line alone, open for the whole project, is {percent(kindCost("the main line"), cost)}.
+
+Part of what every thread reads is ours to choose. The working rules in `AGENTS.md` are read by each thread before it begins:
+"""
+
+block:
+  type Row = object
+    day: string
+    lines, words: int
+  var rows: seq[Row]
+  for day, r in repo["rules_by_day"]:
+    rows.add Row(day: day[8 .. 9] & " Dec", lines: r["lines"].getInt, words: r["words"].getInt)
+  let t = tabella(rows, rownameCol = "day"):
+    tabHeader "How long the working rules were", "at the end of each day"
+    fmtInteger cols("lines", "words")
+    tabSourceNote "repo.json, from the history of AGENTS.md."
+    optCssTheme()
+  nbTable t
+
+let rulesFirst = repo["rules_by_day"]["2026-12-23"]["words"].getInt
+let rulesLast = repo["rules_by_day"]["2026-12-27"]["words"].getInt
+
+nbText: &"""
+They are now about {rulesLast div rulesFirst} times as long as on the first evening. Many of the lines were earned by a mistake, and lines are added far more often than they are taken out.
+
+## Pietro's share
+
+He wrote at least {messages} messages. {reviews} of them are reviews of a page, with {said["review_comments"].getInt} comments in all; of the others, the middle one in length has {said["median_words"].getInt} words. He tapped {taps} times on a card that asked him to choose, and one conversation was a voice call.
+"""
+
+block:
+  type Row = object
+    day: string
+    messages, decisions, merged, posts: int
+  var rows: seq[Row]
+  for day, d in said["by_day"]:
+    rows.add Row(day: day[8 .. 9] & " Dec", messages: d["messages"].getInt, decisions: human["by_day"][day].getInt,
+                 merged: prs["merged_by_day"][day].getInt, posts: repo["posts"]["by_day"][day].getInt)
+  let t = tabella(rows, rownameCol = "day"):
+    tabHeader "Day by day"
+    colsLabel {"messages": "his messages", "decisions": "his decisions", "merged": "PRs merged", "posts": "posts"}
+    tabSourceNote &"UTC. The first day starts at {begun[11 .. 15]}, the last stops at {until[11 .. 15]}."
+    optCssTheme()
+  nbTable t
+
+nbText: &"""
+Of the {human["total"].getInt} decisions on the page [Human decisions](../../human-decisions/), {human["weight"]["own"].getInt} are his own idea or his answer in his own words, and {human["weight"]["ok"].getInt} are a yes to what we recommended. {human["corrects"].getInt} corrected something we had done.
+
+Those corrections weigh more than their number. He asked how other libraries write a matrix product before we fixed ours, and the answer changed. He said to use the library before doing linear algebra, and the awkward lines of the interface were
+found while they could still change. He could not follow a post about eigenvalues, and he was right: it was written for people who know them.
+
+## Beside the estimate
+
+The project began with [an estimate](https://pietroppeter.github.io/claude-artifacts/scipy-sklearn-nim/) of what SciPy and scikit-learn in Nim would take. It counted in thread-days: one thread at work for a day, tests included, at {th(estimate["lines_a_day"].getInt)} lines a day.
+It said of itself that it was very rough, 50% either way.
+"""
+
+block:
+  type Row = object
+    piece, lines, days, now: string
+  const now = ["done, and more than was asked", "not needed: ours are in plain Nim", "a few examples", "three models, as examples", "ahead", "ahead", "ahead"]
+  doAssert now.len == pieces.len
+  var rows: seq[Row]
+  for i, p in pieces:
+    rows.add Row(piece: p["piece"].getStr, lines: between(i .. i, "lines"), days: between(i .. i, "days"), now: now[i])
+  let t = tabella(rows, rownameCol = "piece"):
+    tabHeader "The estimate of 23 December, and where each piece is"
+    colsLabel {"lines": "lines, guessed", "days": "thread-days, guessed", "now": "today"}
+    tabSourceNote "estimate.json, copied from the estimate's page."
+    optCssTheme()
+  nbTable t
+
+nbText: &"""
+Only the first two pieces can be compared with something that exists. A binding to BLAS and LAPACK turned out not to be needed yet ([decision 0093](../../decisions/#0093-nothing-is-borrowed-for-speed-yet)), and what it would have given is written in Nim. So we compare them together.
+"""
+
+block:
+  type Row = object
+    what, guessed, happened: string
+  let rows = @[
+    Row(what: "lines, tests included", guessed: between(0 .. 1, "lines"), happened: th(written)),
+    Row(what: "thread-days", guessed: between(0 .. 1, "days"), happened: one(libraryDays)),
+    Row(what: "lines in a thread-day", guessed: th(estimate["lines_a_day"].getInt), happened: th(int(round(written.float / libraryDays / 100)) * 100)),
+    Row(what: "a first array, both compilers", guessed: "a week", happened: $hoursTo(phases[1]["ends"].getStr) & " hours"),
+    Row(what: "one model of scikit-learn, checked", guessed: "not said", happened: $hoursTo(phases[3]["ends"].getStr) & " hours")]
+  let t = tabella(rows, rownameCol = "what"):
+    tabHeader "The array library, guessed and done"
+    colsLabel {"guessed": "guessed", "happened": "happened"}
+    tabSourceNote "Thread-days: the main line and the threads that built, each from its first sign to its last. Hours are from the first message."
+    optCssTheme()
+  nbTable t
+
+nbText: &"""
+**We guessed too few lines.** The estimate had no GPU in it, no library in C and no recording backend. The backends beside the CPU one are {th(repo["other_backends"].getInt)} lines by themselves. The solvers of linear algebra are ours too, where a binding would have been short.
+
+**We guessed too many days.** A thread at work writes faster than {th(estimate["lines_a_day"].getInt)} lines a day, when the right answers are in a file before it starts. And days of a thread are not days of a calendar: up to {phases[4]["threads"].getInt} threads worked in the same phase.
+
+**One guess was about Pietro.** The estimate said that his time to review would be the bottleneck. It mostly was not, because the work was arranged around it. A thread merges its own pull request when the tests pass, half of them within {prs["median_minutes_to_merge"].getInt} minutes; what can be undone is done
+first and shown after; and there is always a side quest to take while a question waits for him. What did wait were names, releases, the last run of the benchmark, which needed his Mac, and a step about dtypes, three hours long, with the GPU waiting behind it.
+"""
+
+nbNote(&"""
+What is still ahead was guessed at {between(ahead, "lines")} lines and {between(ahead, "days")} thread-days. It is tempting to divide by our speed. We would not trust the result. A function of the standard is a page long and NumPy has its answer. An optimiser, a sparse solver or a tree of scikit-learn
+has many right answers, and in the linear algebra phase, the nearest thing we have done, the hard part was knowing which answers are right. The estimate stands until a second piece of SciPy has been built whole.
+""", nkQuestion, "And the rest?")
+
+nbText: &"""
+## How the way of working changed
+
+On the first evening there were {repo["rules_by_day"]["2026-12-23"]["lines"].getInt} lines of rules, taken from an earlier project. These are the changes that mattered, each with what led to it.
+
+| What led to it | What we do since |
+| --- | --- |
+| Threads that ran together gave their posts the same letter, and three took the same decision number within a minute | Numbers of posts and decisions are given with the task |
+| In an earlier project nothing merged without Pietro, who reads hours later | A thread merges its own work when the tests are green ([0007](../../decisions/#0007-a-thread-merges-its-own-pull-request-when-ci-is-green-releases-wait-for-pietro)) |
+| Two open questions were too hard to answer as we had asked them | A hard one is a [decision quiz](../../decisions/#0013-a-hard-decision-is-made-with-a-decision-quiz): one fact, one question, at most three rounds |
+| A post described a design without its code, and nobody could judge it | A post about code shows the code |
+| The matrix product was given a name before anyone had read how others write it | Research comes before a choice that is hard to reverse |
+| Phase 1 went from 5 steps to 19 | A phase opens with [a plan](../../decisions/#0050-a-phase-opens-with-a-step-for-its-plan-whose-article-discusses-what-the-phase-will-do) and closes with [a milestone and a look back](../../decisions/#0042-a-phase-ends-with-a-step-for-its-milestone-whose-post-looks-back-and-plans-ahead) |
+| A design tried only on easy cases gave wrong numbers, with no error | Research tries its proposal on the cases most likely to break it |
+| `a + b` became six times slower in a browser, and every test passed | A change to a shared loop runs the whole benchmark |
+| Ideas for side quests went from 28 to 81 in two days | A finished quest proposes at most one, and the list is cleaned at each phase |
+| Old posts stopped building when the library moved | A dated post keeps its own copy of what it shows |
+
+The table has a pattern. At first the rules were about **not colliding**: who owns a step, who merges, which number is free. Then they were about **not drifting**: plans, milestones, a goal for each phase. The latest are about **not fooling ourselves**: a judge
+that is itself tested, a benchmark for what tests cannot see, readers who do not know the subject.
+
+The looks back are where most of these came from. Each milestone post lists what went badly, and changes the rules in the same pull request. They are in [M2](../milestone-two/), [M3](../milestone-three/), [M4](../milestone-four/), [M5](../milestone-five/) and [M6](../milestone-six/).
+
+## What we would do otherwise
+
+1. **Plan the phases on the first day.** Phase 1 had no owner for its milestone, and took in whatever was found.
+2. **Let a newcomer try it earlier.** Version 0.1 went out with six awkward lines that we already knew about. Until then only our own threads had used the library. They had helped to build it, or could open its source when something did not work. A newcomer has only the guide, and gets stuck where we do not.
+3. **Have the benchmark earlier, and run all of it.** It came in phase 4, when most of the loops existed. Even then a loop became several times slower twice, and we saw it late, because nobody had run the part that would have told us.
+4. **Claim a step without a pull request.** {repo["claims"].getInt} commits did nothing but write a name beside a step. No step was done twice, so claiming works, but every claim waits for all the tests.
+5. **Keep the rules short.** {th(rulesLast)} words are too many to read before a small task. Rules that concern one part of the library could live beside that part.
+6. **Fewer side quests at once.** They found real problems and gave the project its charm. They also took {percent(kindCost("side quest"), cost)} of the tokens, more than the build threads, and Pietro is one reader for {posts} posts.
+
+## What the numbers do not say
+
+- **List prices are not a bill.** They are what the tokens would cost if each were bought one by one. What was paid is not in the record we read.
+- **The phases are worked out, not read.** A session has one total. We split it evenly among its commits, and each commit belongs to a phase through its pull request. A conversation with no commit is spread over its hours.
+- **A thread-day is generous or strict, as you like.** Counting only the threads that built, from first sign to last, gives {one(libraryDays)}, with their waiting included. All the threads together give {one(counted["thread_days"]["spans"].getFloat)}.
+- **His messages are a minimum.** They were counted in the project's chat, whole, and in the threads where we knew he wrote. The counts are here and the messages are not, because they are private.
+- **His hours are not measured.** A message says when he wrote, and not how long he read.
+- **Other repositories are left out**, though some threads worked there too, so their tokens are in the total.
+
+## What this changes for narry
+
+- **The next estimate counts differently**: lines, judged answers and calendar hours apart, because they moved in different directions here.
+- **The count can be made again.** `collect.py` now counts by phase too. It needs two small files brought up to date, and its first comment says how.
+- **Two things to try in the next phase** come from the list above: a claim that costs no run of the tests, and rules that are split by the part they are about.
+
+## Sources
+
+- The repository at commit `{repo["head"].getStr}` with this post added, and its [pull requests](https://github.com/pietroppeter/narry/pulls?q=is%3Apr).
+- The usage that Claude Code records for each session, read on 27 December 2026.
+- [The estimate](https://pietroppeter.github.io/claude-artifacts/scipy-sklearn-nim/) of 23 December 2026.
+- The looks back of the five milestone posts, linked above.
+- [What it took](https://pietroppeter.github.io/gleam-in-nim/devlog/what-it-took/), the same question asked of gleam-in-nim, whose way of counting we follow.
+"""
+
+nbSave

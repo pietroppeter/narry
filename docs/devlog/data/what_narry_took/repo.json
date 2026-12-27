@@ -1,0 +1,167 @@
+{
+ "about": "What is in the repository at `head`. Written by collect.py.",
+ "head": "f9fddbf",
+ "commits": {
+  "total": 458,
+  "by_day": {
+   "2026-12-23": 34,
+   "2026-12-24": 155,
+   "2026-12-25": 105,
+   "2026-12-26": 111,
+   "2026-12-27": 53
+  },
+  "hours_by_day": {
+   "2026-12-23": 6,
+   "2026-12-24": 16,
+   "2026-12-25": 20,
+   "2026-12-26": 20,
+   "2026-12-27": 11
+  }
+ },
+ "nim": {
+  "src": {
+   "files": 82,
+   "lines": 27962
+  },
+  "tests": {
+   "files": 63,
+   "lines": 6825
+  },
+  "tools": {
+   "files": 19,
+   "lines": 5506
+  },
+  "docs": {
+   "files": 759,
+   "lines": 105440
+  },
+  "examples": {
+   "files": 10,
+   "lines": 1253
+  },
+  "guide": {
+   "files": 19,
+   "lines": 633
+  },
+  "formulas": {
+   "files": 1,
+   "lines": 357
+  }
+ },
+ "posts": {
+  "total": 150,
+  "kinds": {
+   "side": 39,
+   "build": 38,
+   "research": 26,
+   "performance": 19,
+   "tooling": 16,
+   "plan": 10,
+   "release": 2
+  },
+  "by_day": {
+   "2026-12-23": 6,
+   "2026-12-24": 26,
+   "2026-12-25": 52,
+   "2026-12-26": 48,
+   "2026-12-27": 18
+  }
+ },
+ "decisions": {
+  "accepted": 93,
+  "proposed": 1
+ },
+ "human_decisions": {
+  "total": 365,
+  "corrects": 34,
+  "reverses": 6,
+  "by_day": {
+   "2026-12-23": 27,
+   "2026-12-24": 100,
+   "2026-12-25": 112,
+   "2026-12-26": 82,
+   "2026-12-27": 44
+  },
+  "kind": {
+   "design": 136,
+   "steer": 88,
+   "start": 52,
+   "review": 43,
+   "rule": 40,
+   "grant": 6
+  },
+  "weight": {
+   "own": 207,
+   "ok": 105,
+   "handed": 36,
+   "chose": 17
+  },
+  "about": {
+   "side quests": 44,
+   "framework": 38,
+   "roadmap": 31,
+   "backends": 29,
+   "posts": 27,
+   "functions": 21,
+   "speed": 20,
+   "docs": 17,
+   "look": 17,
+   "scope": 15,
+   "research": 13,
+   "figures": 13,
+   "operators": 11,
+   "dtypes": 10,
+   "targets": 10,
+   "brackets": 9,
+   "arrays": 8,
+   "reference": 7,
+   "dependencies": 7,
+   "drawing": 6,
+   "access": 5,
+   "goal": 5,
+   "errors": 2
+  }
+ },
+ "steps": {
+  "done": 111,
+  "total": 124,
+  "along_done": 42,
+  "owned_by_an_old_title": {
+   "Build narry, phase by phase": 45,
+   "Research GPUs for narry": 2,
+   "Release narry 0.2.0": 2,
+   "Iterate on the site's look": 1,
+   "Write a post for each release": 1,
+   "Wrap a JavaScript array library as backend": 1,
+   "Recap what building narry took": 1
+  }
+ },
+ "claims": 62,
+ "rules_by_day": {
+  "2026-12-23": {
+   "lines": 292,
+   "words": 3092
+  },
+  "2026-12-24": {
+   "lines": 730,
+   "words": 9155
+  },
+  "2026-12-25": {
+   "lines": 959,
+   "words": 13725
+  },
+  "2026-12-26": {
+   "lines": 1091,
+   "words": 17543
+  },
+  "2026-12-27": {
+   "lines": 1173,
+   "words": 19708
+  }
+ },
+ "other_backends": 5131,
+ "coverage": {
+  "done": 225,
+  "total": 226
+ }
+}

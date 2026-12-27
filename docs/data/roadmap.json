@@ -1690,8 +1690,10 @@
           "gives": "The threads, the hours and the tokens of every phase, beside what was estimated.",
           "what": "The long version of What two releases took, asked by Pietro on the first day: the threads, the hours and the tokens of every phase, his own share, the estimates of the handoff beside what happened, and how the way of working with agents changed on the way.",
           "done_when": "The article is on the site, its numbers come from the logs every thread kept, and it says what we would do otherwise.",
-          "status": "started",
-          "owner": "Recap what building narry took"
+          "status": "done",
+          "owner": "Recap what building narry took",
+          "post": "what-narry-took",
+          "pr": "385"
         },
         {
           "id": "the-stage",
