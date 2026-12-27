@@ -96,6 +96,7 @@ proc landFigure(root: Element; g: Gpu; p: Program; ofLayers: bool) =
   if g == nil or p.wrong != "":
     said.innerHTML = cstring(if g == nil: noGpu else: "The GPU's compiler said: " & p.wrong)
     root.querySelector(".app-drag").setAttribute("hidden", "")
+    root.querySelector("[data-facts]").innerHTML = ""
     return
   privateAccess(Gpu)
   said.innerHTML = ""
@@ -117,18 +118,22 @@ proc landFigure(root: Element; g: Gpu; p: Program; ofLayers: bool) =
     let sun = (if ofLayers: 18 else: input.valueOf)
     for i, v in [float(w), float(h), turn, 2.6, float(sun), float(layer), float(steps), 0.25, float(rays)]: result[i] = v
 
-  proc say(rays: int; ms: float) =
-    root.querySelector("[data-facts]").innerHTML = cstring("<span><b>" & insertSep($rays, ',') & "</b> rays, painted by your GPU in <b>" &
-      (if ms < 9.95: formatFloat(ms, ffDecimal, 1) else: $int(ms + 0.5)) & "</b> ms</span>")
+  var moving = ""                 # what the latest picture of a moving scene took
 
-  proc paint(w, rays: int): Future[float] {.async.} =
+  proc say(rays: int; ms: float; still: bool) =
+    ## Two pictures, two times: the quick one that follows a finger, and the fine one that is painted once when it stops.
+    let took = "<b>" & (if ms < 9.95: formatFloat(ms, ffDecimal, 1) else: $int(ms + 0.5)) & "</b> ms for <b>" & insertSep($rays, ',') & "</b> rays"
+    if not still: moving = took
+    root.querySelector("[data-facts]").innerHTML = cstring(paintedIn(moving, if still: took else: "…"))
+
+  proc paint(w, rays: int; still: bool): Future[float] {.async.} =
     let h = w * 2 div 3
     canvas.size(w, h)
     let start = now()
     g.paint(canvas, p, numbers(w, h, rays))
     await g.device.whenDone
     let ms = now() - start
-    say(w * h * rays, ms)
+    say(w * h * rays, ms, still)
     return ms
 
   proc show() {.async.} =
@@ -142,7 +147,7 @@ proc landFigure(root: Element; g: Gpu; p: Program; ofLayers: bool) =
     var ms = 0.0
     while again:
       again = false
-      ms = await paint(480, 1)
+      ms = await paint(480, 1, false)
     busy = false
     inc latest
     let mine = latest
@@ -152,7 +157,7 @@ proc landFigure(root: Element; g: Gpu; p: Program; ofLayers: bool) =
         # four rays for a pixel, unless that would hold the page up for long
         let cost = ms * float(w * w) / (480.0 * 480.0)
         busy = true
-        discard paint(w, (if cost < 150.0 and layer > 2: 4 else: 1)).then(proc (ms: float) =
+        discard paint(w, (if cost < 150.0 and layer > 2: 4 else: 1), true).then(proc (ms: float) =
           busy = false
           if again: discard show()), 220)
 

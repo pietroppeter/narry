@@ -47,7 +47,7 @@ There is no model of a landscape in this page. There is a function. Give it a po
 """
 
 nbInteractive("land", landPanel(photo("land.jpg", "A snowman on a snowy plain, with a lake, a cabin, trees and mountains behind it", 960, 640), 14), """
-**Drag the picture** to walk around the snowman. **The slider** moves the sun: below the horizon it is night, and the cabin has its lights on. Your GPU works out every pixel from the function.
+**Drag the picture** to walk around the snowman. **The slider** moves the sun: below the horizon it is night, and the cabin has its lights on. Your GPU works out every pixel from the function. Above the picture are two times: of the quick picture that follows your finger, and of the finer one painted once when you stop.
 """)
 
 nbText: &"""
@@ -204,6 +204,7 @@ doAssert free.inside < free.asked div 10_000
 proc inFull(said: string): string =
   ## "half within 4.1e-6" as 0.000004.
   formatFloat(parseFloat(said.split(' ')[^1]), ffDecimal, 6).strip(chars = {'0'}, leading = false)
+let phone = readFile(here / "iphone.txt").strip.splitLines[^1].split("from ")[1].replace(" ms", "").split(" to ")
 let gpuSaid = readFile(here / "gpu.txt").strip.split(" | ")
 
 nbText: &"""
@@ -222,7 +223,7 @@ The rays do not take the same number of steps, and that is hard on a table:
 | a loop, one ray after the other | {asked("C loop")} | {ms("C loop")} ms | {ms("JavaScript loop")} ms |
 
 The picture has {insertSep($pixels["C"], ',')} rays, and a quarter of that in JavaScript; the counts are of the larger one. Taking out the rays that have arrived makes the table {more("C all", "C those")} times faster. The loop is still ahead, {more("C those", "C loop")} times in C and {more("JavaScript those", "JavaScript loop")} in JavaScript,
-and it works out each ray in one go, as a shader does. The GPU does the same with many rays at once. The figures above say how long yours takes.
+and it works out each ray in one go, as a shader does. The GPU does the same with many rays at once. On an iPhone the valley follows the finger well, and the fine picture, painted once when the finger stops, takes {phone[0]} to {phone[1]} ms. The figures above say how long yours takes.
 
 ## What this taught narry
 
@@ -237,7 +238,7 @@ That a table and a single point give the same bits, on narry's two backends. Tha
 """, nkDone, "Checked")
 
 nbNote("""
-A real GPU. The machine that built this has none, so how fast the valley is on a phone is for the figure to say.
+The time of a picture while a finger moves, on a real GPU. The machine that built this page has none, so that is for the figure to say on yours.
 
 And the landscape does not compile on Nimony as it is written: there a generic function must say in advance [what its type can do](../../two-compilers/), and ours takes "a number or a table" without saying more.
 """, nkWarning, "Not checked, or not there")
