@@ -120,7 +120,14 @@ The tracer was never told. For all 36 colours and both bows, its angle and the f
 
 An angle for each colour gives thin lines. A real rainbow is soft, with white light inside it. To get that, ask how much light lands in each tenth of a degree of the sky.
 
-That is a histogram, and the Array API standard has no function for one. Four that it has do the job. Sort the rays by where they land, and keep a running total of their light. Then ask, for each edge of a cell, how much light lands before it. The difference between two edges is what is in the cell:
+That is a histogram: cut the sky into narrow cells, and add up the light that lands in each. NumPy has a function for it, `histogram`, but the Array API standard, which narry follows, has none. It can be built from four functions that the standard does have, one for each step:
+
+1. `argsort` puts the rays in order, by where they land.
+2. `cumulativeSum` keeps a running total of their light, in that order.
+3. `searchsorted` finds, for each edge between two cells, how many rays land before it. The running total there is the light that lands before that edge.
+4. `diff` takes the difference between each edge and the next, which is the light in the cell between them.
+
+In the code:
 """ & codeOf("rainbow.nim", "brightness") & """
 
 The loop in the middle is the sun. It is not a point but a disc half a degree wide, so each ray is spread over nine slices of it. Dividing by the difference of two cosines says how large a piece of sky each cell is.
@@ -201,8 +208,9 @@ nbText: """
 - **Nothing was missing.** The standard has no histogram, but `argsort`, `cumulativeSum`, `searchsorted` and `diff` make one, with weights, and it can blur by the sun's disc on the way.
 - **A number that every ray shares may become a table one day.** `meet` takes the index as one number, so the 36 colours are a loop around it. Had it taken an array, all the colours would have bent in one call. A program for others to use should take an array there.
 - **A mean taken too early is a quiet mistake.** The picture looked right with it. The question that finds it is: will this number be multiplied by another one that depends on the same thing?
-- **A case whose answer is nothing can be made on purpose**: switch off the one cause of an effect, and the effect must go. No difference between colours, no colour.
-- It is now a line of the [guidelines for side quests](../../side-quests/). No new quest proposed: the list is long enough.
+- **A case whose answer is nothing can be made on purpose**: switch off the one cause of an effect, and the effect must go. Here the cause is that water bends each colour by its own amount. When every colour bends alike, the rainbow must come out white, and it does. Side quests to come can test themselves in the same way, so this advice is now in the [guidelines for side quests](../../side-quests/#guidelines), under *It runs*.
+
+This side quest proposes no new one: the list is long enough.
 
 ## Sources
 

@@ -1470,7 +1470,7 @@
       "id": "6",
       "title": "The complete library, for Nim and for Python",
       "gives": "One release for both, checked with scikit-learn's own tests.",
-      "goal": "The first release of the whole library: the standard with its two extensions and the backends of the phases before, as a Nim package and as a Python one, released together. The versions 0.1 came out on 25 December 2026, in phases 3 and 4, before the library was complete. With this one comes the checking: scikit-learn's own tests on the Python package, the tests in a real browser, each file of the release tried on its own system, the user guide and the reference complete for what is exported, and what is not done said plainly. And what was learnt: what the experiment took (the effort article, from the usage every thread recorded, with the estimates of the handoff beside what happened), how the way of working with agents changed along the way, and an updated stage (the rules, the tools and the site of this repository, cleaned of what is narry's own) that the next libraries can start from. The release is version 0.3.0 (Pietro, 27 December 2026). This phase ends the first of the two parts such a project has (Pietro, 26 December 2026): the build-up, which people follow along and which ends with an announcement. Upkeep comes after it: users are encouraged, their first feedback comes in, and for a first period what a user types can still change.",
+      "goal": "The first release of the whole library: the standard with its two extensions and the backends of the phases before, as a Nim package and as a Python one, released together. The versions 0.1 came out on 25 December 2026, in phases 3 and 4, before the library was complete. With this one comes the checking: scikit-learn's own tests on the Python package, the tests in a real browser, each file of the release tried on its own system, the user guide and the reference complete for what is exported, and what is not done said plainly. And what was learnt: what the experiment took (the effort article, from the usage every thread recorded, with the estimates of the handoff beside what happened), how the way of working with agents changed along the way, and an updated stage (the rules, the tools and the site of this repository, cleaned of what is narry's own) that the next libraries can start from. The release is version 0.3.0 (Pietro, 27 December 2026). This phase ends the first of the two parts such a project has (Pietro, 26 December 2026): the build-up, which people follow along and which ends with an announcement. Upkeep comes after it, and its first phase is phase 7, the first users.",
       "open": [
         "Whether narry moves to SciNim (the handoff says: if the experiment works). It stops nothing, and we ask again after the first months with users."
       ],
@@ -1555,6 +1555,33 @@
           "status": "planned"
         },
         {
+          "id": "largest-on-a-mac",
+          "kind": "build",
+          "title": "The largest number, quickly with both compilers",
+          "what": "Left by slow-loops: `max` and `min` are five to nine times slower than NumPy on a Mac, and even in the cloud. A loop that keeps the NaNs apart from the comparison is up to twice as fast with clang and up to four times slower with gcc (the post The slow loops, one reason each, and its tried.json). Find a loop that is good with both, or choose it by the compiler in a compatibility module, and time it on a Mac, together with what slow-loops gained there. It wants a Mac, and this phase tries every file of a release on its own system.",
+          "done_when": "max and min are within 1.25 of NumPy's time or close to it with both compilers at a million items, with the same bits, and the Mac's run on the page Benchmark is a new one.",
+          "status": "planned"
+        },
+        {
+          "id": "wide-elsewhere",
+          "kind": "build",
+          "needs": [
+            "wide-product"
+          ],
+          "title": "The wide product on Nimony and on a Mac",
+          "what": "Left by A product as wide as the processor (decision 0096): the blocks and kernels of src/narry/backends/cpu/widebody.nim are for Nim 2 with gcc or clang on a processor of Intel's or AMD's. On Nimony the product of two tables is now two to three times slower than on Nim 2: find out whether Nimony can name a C compiler's vector types, or needs another way. On a Mac a register holds two float64, as the plain loop already uses: measure on one whether a tile kept in registers helps there, and add a kernel if it does.",
+          "done_when": "The product of two tables takes the same time on Nimony as on Nim 2, the bits are the same, and a post has the times on a Mac, with a kernel there if it pays.",
+          "status": "planned"
+        },
+        {
+          "id": "every-number",
+          "kind": "build",
+          "title": "A function of one number, for a whole array",
+          "what": "Found by Which piece of SciPy: a special function needs a formula of its own for each number, and written as a loop it was nine times as fast as with arrays, but narry has no way to carry a function of one number over an array. NumPy has the ufunc and `vectorize`. To decide: the name, whether the function is known when the program is built (then C can put it in the loop) or is a value, how many arrays it takes and how they broadcast, the dtype of the answer, and what a recording backend does. The special functions of SciPy that more models need, the logarithm of the gamma function first, stand on it. Pietro wants it in the library (27 December 2026): it is what other libraries call lifting, or mapping. A name that a user types is hard to change after the announcement, so the step first writes a few real functions with each way to say it, and its decision record waits for him.",
+          "done_when": "The incomplete gamma function of docs/devlog/data/which_piece_of_scipy/ is written with it, as fast as the loop typed by hand within a tenth, with broadcasting, on the three targets.",
+          "status": "planned"
+        },
+        {
           "id": "agents-guide",
           "kind": "tooling",
           "title": "A guide for agents that use narry",
@@ -1577,8 +1604,8 @@
           ],
           "kind": "tooling",
           "title": "A home page for users",
-          "what": "Proposed by Pietro (26 December 2026). While the library is built, the home page helps people follow along: it opens with the phases and how far each is. When the library is complete, it turns to who uses it: a small showcase of what narry does, how to install it and where to start, and where to send feedback. The phases leave the home page and stay on the Roadmap.",
-          "done_when": "The home page shows what narry can do before it says how it was made, its showcase runs on the page or links a program that does, the phases are only on the Roadmap, and Pietro has seen it on a phone. It goes live with the announcement.",
+          "what": "Proposed by Pietro (26 December 2026). While the library is built, the home page helps people follow along: it opens with the phases and how far each is. When the library is complete, it turns to who uses it. It opens with a hero that shows off the cool things built with narry, mostly side quests (Pietro, 27 December 2026): the snow globe, the drums, a planet found in a star's light, the game of life on a GPU, each a picture that moves or answers, and a link to how it was made. Then a few lines of code, how to install it and where to start, and where to send feedback. The phases leave the home page and stay on the Roadmap.",
+          "done_when": "The home page shows what narry can do before it says how it was made, the hero shows at least three things built with it and is quick to load on a phone, the phases are only on the Roadmap, and Pietro has seen it on a phone. It goes live with the announcement.",
           "status": "planned"
         },
         {
@@ -1609,7 +1636,10 @@
           "needs": [
             "python-package",
             "ready-made-libraries",
-            "browser-test"
+            "browser-test",
+            "largest-on-a-mac",
+            "wide-elsewhere",
+            "every-number"
           ],
           "status": "planned"
         },
@@ -1657,6 +1687,16 @@
           ]
         },
         {
+          "title": "What a first user tries",
+          "why": "Somebody will time `max` on a Mac on the first day, and somebody will want their own function on every number. They can run beside the files.",
+          "steps": [
+            "largest-on-a-mac",
+            "wide-elsewhere",
+            "every-number"
+          ],
+          "side": []
+        },
+        {
           "title": "A reader who has never seen narry",
           "why": "Until now the site was for who follows the work. These are for who only wants an array.",
           "steps": [
@@ -1693,12 +1733,12 @@
     },
     {
       "id": "7",
-      "title": "The upkeep",
-      "gives": "What the first users ask for, and what the announcement did not wait for.",
-      "goal": "The second of the two parts a project has: after the announcement, people use the library and say what hurts, and that decides what is next better than a plan made before. The steps here are good work that the complete library does not need, and Pietro chose to announce without them (27 December 2026). None is dropped, and none is promised before the others.",
+      "title": "The first users",
+      "gives": "What the first users ask for, a name that stops changing (1.0), and what the announcement did not wait for.",
+      "goal": "The first phase after the announcement, and the first of the upkeep, the second of the two parts a project has. People use the library and say what hurts, and that decides what is next better than a plan made before. What a user types can still change here; version 1.0 ends the phase and says that it no longer does. After it the upkeep has no phases planned: it goes on for as long as there are users. The steps here are good work that the complete library does not need, and Pietro chose to announce without them (27 December 2026). None is dropped, and none is promised before what users ask.",
       "outline": true,
       "open": [
-        "How long the first period lasts, in which what a user types can still change. Version 1.0 is kept for its end.",
+        "How long the phase lasts: a number of months, or until a number of weeks pass without a name that had to change.",
         "Which library comes next, algy or learny."
       ],
       "steps": [
@@ -1727,33 +1767,6 @@
           "title": "Every form of a name in narry",
           "what": "Decision 0114: a name lives in one library, with all its forms. SciPy has forms that the standard lacks: a second table for `eigh`, `eigvalsh`, `eig` and `eigvals`, and pivoting for `qr`. And LU (`lu_factor`, `lu_solve`), which `solve` has inside and keeps to itself. Each comes with the first example that calls it: linear discriminant analysis calls `eigh(a, b)`, spectral clustering `qr` with pivoting. To decide: the names of LU, and what a pivoted `qr` gives back.",
           "done_when": "The forms that an example calls are in the library, judged on hard tables as the other decompositions are, on the three targets.",
-          "status": "planned"
-        },
-        {
-          "id": "every-number",
-          "kind": "build",
-          "title": "A function of one number, for a whole array",
-          "what": "Found by Which piece of SciPy: a special function needs a formula of its own for each number, and written as a loop it was nine times as fast as with arrays, but narry has no way to carry a function of one number over an array. NumPy has the ufunc and `vectorize`. To decide: the name, whether the function is known when the program is built (then C can put it in the loop) or is a value, how many arrays it takes and how they broadcast, the dtype of the answer, and what a recording backend does. The special functions of SciPy that more models need, the logarithm of the gamma function first, stand on it. Moved here from phase 4 when that phase closed: no step of linear algebra needed it, and the special functions of SciPy, which do, belong to the checking of the whole library.",
-          "done_when": "The incomplete gamma function of docs/devlog/data/which_piece_of_scipy/ is written with it, as fast as the loop typed by hand within a tenth, with broadcasting, on the three targets.",
-          "status": "planned"
-        },
-        {
-          "id": "largest-on-a-mac",
-          "kind": "build",
-          "title": "The largest number, quickly with both compilers",
-          "what": "Left by slow-loops: `max` and `min` are five to nine times slower than NumPy on a Mac, and even in the cloud. A loop that keeps the NaNs apart from the comparison is up to twice as fast with clang and up to four times slower with gcc (the post The slow loops, one reason each, and its tried.json). Find a loop that is good with both, or choose it by the compiler in a compatibility module, and time it on a Mac, together with what slow-loops gained there. Moved here from phase 4 when that phase closed: it wants a Mac, and this phase tries every file of a release on its own system.",
-          "done_when": "max and min are within 1.25 of NumPy's time or close to it with both compilers at a million items, with the same bits, and the Mac's run on the page Benchmark is a new one.",
-          "status": "planned"
-        },
-        {
-          "id": "wide-elsewhere",
-          "kind": "build",
-          "needs": [
-            "wide-product"
-          ],
-          "title": "The wide product on Nimony and on a Mac",
-          "what": "Left by A product as wide as the processor (decision 0096): the blocks and kernels of src/narry/backends/cpu/widebody.nim are for Nim 2 with gcc or clang on a processor of Intel's or AMD's. On Nimony the product of two tables is now two to three times slower than on Nim 2: find out whether Nimony can name a C compiler's vector types, or needs another way. On a Mac a register holds two float64, as the plain loop already uses: measure on one whether a tile kept in registers helps there, and add a kernel if it does. Moved here from phase 4 when that phase closed, for the same reason as the largest number on a Mac.",
-          "done_when": "The product of two tables takes the same time on Nimony as on Nim 2, the bits are the same, and a post has the times on a Mac, with a kernel there if it pays.",
           "status": "planned"
         },
         {

@@ -186,29 +186,32 @@ The example with NumPy shows that it works once. [A longer program](https://gith
 
 ## An error that says whose fault it was
 
-narry has one error, `ArrayError`, with a message. That is enough for a person. A program sometimes needs one thing more: scikit-learn tries another way when a table has no inverse, but a wrong shape is a mistake to show. Until now it had to look for the words *has no inverse* in the message.
+narry had one error, `ArrayError`, with a message. That is enough for a person. A program sometimes needs one thing more: scikit-learn tries another way when a table has no inverse, but a wrong shape is a mistake to show. Until now it had to look for the words *has no inverse* in the message.
 
 An *inverse* undoes what a table does to a vector. Some tables cannot be undone, such as this one, whose second row is twice the first:
 """
 
 nbCode:
   let twins = asarray([[1.0, 2.0], [2.0, 4.0]])
-  try:
-    echo inv(twins)
-  except ArrayError as e:
-    echo e.kind
-    if e.kind == aeNoAnswer: echo "the nearest thing: ", round(pinv(twins) * 100.0) / 100.0
 
-  try: echo inv(ones([2, 3]))
-  except ArrayError as e: echo e.kind, ": ", e.msg
+  proc nearestInverse(x: Array): Array =
+    try: result = inv(x)
+    except NoAnswerError: result = pinv(x)      # the nearest thing to an inverse
+
+  echo round(nearestInverse(twins) * 100.0) / 100.0
 
 nbText: """
-There are two kinds and no more:
+**`NoAnswerError` is new.** It says that the call was right and these numbers have no answer. A shape that does not fit is still a plain `ArrayError`, and the procedure above does not hide it:
+"""
 
-- **`aeCall`**: what was asked for cannot be. The program has to change. It is what every error is unless it says otherwise.
-- **`aeNoAnswer`**: the call was right, and these numbers have no answer.
+nbCode:
+  try: echo nearestInverse(ones([2, 3]))
+  except ArrayError as e: echo e.msg
 
-### A field, or a second type
+nbText: """
+A `NoAnswerError` is an `ArrayError` too, so a program that catches that one catches both, and programs written before go on as they are.
+
+### A second type, or a field
 
 NumPy has a type of error for this, `LinAlgError`, and scikit-learn shows what it is good for. Its ridge regression solves a system of equations the fast way. If the table has no inverse it takes a slower way that always works. In [its code](https://github.com/scikit-learn/scikit-learn/blob/1.10.0/sklearn/linear_model/_ridge.py), shortened:
 
@@ -219,49 +222,26 @@ except linalg.LinAlgError:
     solver = "svd"          # use SVD solver if matrix is singular
 ```
 
-Only that error is caught. Any other goes on up and is seen, and nobody had to think of it. With a field, the program has to send the others on by itself, in the last line here:
-"""
+Only that error is caught. Any other goes on up and is seen, and nobody had to think of it.
 
-nbCode:
-  proc withField(x: Array): Array =
-    try: result = inv(x)
-    except ArrayError as e:
-      if e.kind == aeNoAnswer: result = pinv(x)
-      else: raise                                  # forget this line, and a wrong shape goes unseen
+We first built it another way, as a field of the one error, `kind`. Then the program has to send the others on by itself, in the last line here:
 
-  echo round(withField(twins) * 100.0) / 100.0
-
-nbText: """
-That line is what we miss without a second type. This is how the same program would read with one. narry does not have it, so the page makes it here:
-"""
-
-nbCode:
-  type NoAnswerError = object of ArrayError        # an ArrayError too: who catches that one catches both
-
-  proc inverse(x: Array): Array =                  # what `inv` would be
-    try: result = inv(x)
-    except ArrayError as e:
-      if e.kind == aeNoAnswer: raise (ref NoAnswerError)(msg: e.msg)
-      else: raise
-
-  proc withType(x: Array): Array =
-    try: result = inverse(x)
-    except NoAnswerError: result = pinv(x)
-
-  echo round(withType(twins) * 100.0) / 100.0
-  try: echo withType(ones([2, 3]))
-  except ArrayError as e: echo "seen: ", e.msg
-
-nbText: """
-NumPy's own type is less exact than it looks. `np.linalg.inv` of a table of 2 by 3 raises `LinAlgError` too, *Last 2 dimensions of the array must be square*. It says that the error comes from linear algebra, and not whose fault it was. Ours would say that.
+```nim
+try: result = inv(x)
+except ArrayError as e:
+  if e.kind == aeNoAnswer: result = pinv(x)
+  else: raise                 # forget this line, and a wrong shape goes unseen
+```
 
 We had a reason for the field, and it was wrong. On Nimony a procedure names the error it can raise, `{.raises: ArrayError.}`, and we wrote that with two types everything that calls `inv` would have to name both. It does not, when the second is a kind of the first: [a small program](https://github.com/pietroppeter/narry/blob/main/docs/devlog/data/the_last_names/two_errors.nim) that names only the first compiles and runs on Nimony, on Nim 2 and in JavaScript.
+
+NumPy's own type is less exact than it looks. `np.linalg.inv` of a table of 2 by 3 raises `LinAlgError` too, *Last 2 dimensions of the array must be square*. It says that the error comes from linear algebra, and not whose fault it was. Ours says that.
 """
 
 nbNote("""
-Shall narry have a second type, `NoAnswerError`, which is an `ArrayError` too? We now recommend it: a program catches what it can handle, and the rest is seen without a line that can be forgotten. Programs that catch `ArrayError` go on as they are.
+Shall narry have a second type of error in place of the field?
 
-The field is what is built, and no release has it yet, so changing it costs nobody anything today. It is [decision 0126](../../decisions/#0126-an-error-says-whether-the-call-or-the-numbers-are-at-fault).
+**Pietro's answer**, 27 December 2026: yes, a second type. It is what this page shows, and [decision 0126](../../decisions/#0126-an-error-says-whether-the-call-or-the-numbers-are-at-fault). No release had the field.
 """, nkQuestion, "For Pietro")
 
 nbText: """
