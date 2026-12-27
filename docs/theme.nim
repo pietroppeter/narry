@@ -735,7 +735,7 @@ TOWN
 /* a program typed in the page (the post narry in PyScript): its lines scroll sideways rather than fold */
 .app-program { white-space: pre; overflow-x: auto; resize: vertical; margin: .6rem 0 0; }
 /* the same with its Python in colour (docs/playground/pyeditor.nim): the coloured letters lie under a textarea whose own cannot be seen */
-.app-code { position: relative; margin: .6rem 0 0; }
+.app div.app-code { position: relative; margin: .6rem 0 0; }
 .app-code textarea { display: block; margin: 0; resize: none; }
 .app-code textarea { position: relative; background: transparent; color: transparent; -webkit-text-fill-color: transparent; caret-color: var(--ink); }
 .app-code textarea::selection { background: color-mix(in srgb, var(--secondary) 30%, transparent); }
