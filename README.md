@@ -12,6 +12,8 @@ on Nimony and in a web page. Names and syntax can still change ([changelog](CHAN
 nimble install narry
 ```
 
+For Python there is [a package](https://pietroppeter.github.io/narry/in-python/) too: `pip install narry`.
+
 ```nim
 import narry
 
@@ -35,7 +37,7 @@ functions exist and NumPy for the values they return (`reference/PIN` has the ve
 <https://pietroppeter.github.io/narry/>
 
 - [User guide](https://pietroppeter.github.io/narry/guide/): where to start, with examples that run on Nim 2, on JavaScript and on Nimony, and the reasons for the syntax.
-- [narry in Python](https://pietroppeter.github.io/narry/in-python/): the Python package (`python/`), not published yet.
+- [narry in Python](https://pietroppeter.github.io/narry/in-python/): the Python package (`python/`), `pip install narry`.
 - [Roadmap](https://pietroppeter.github.io/narry/roadmap/): the steps, and where each stands.
 - [Coverage map](https://pietroppeter.github.io/narry/coverage/): every function of the standard, and where narry stands on it.
 - [Side quests](https://pietroppeter.github.io/narry/side-quests/): playful and historical detours, and their guidelines.

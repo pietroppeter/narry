@@ -1,10 +1,8 @@
 ---
 title: A program builds the CPU backend from source unless it names a library
 domain: The design of the library
-status: proposed
+status: accepted
 date: 2026-12-27
-touches: what a user types
-look: "Whether a first build of 15 seconds, once, is a price worth a program that needs nothing but Nim. The other way is decision 0003's: the library is the default, and narry downloads it at the first build."
 ---
 
 ## Context
@@ -31,3 +29,4 @@ This takes the place of the second point of decision 0003 ("by default a backend
 - The 15 seconds are paid once for each program and each set of options.
 - Who works on many programs, or teaches a class, downloads one file and names it in `config.nims`.
 - A release's library works with the narry of that release: a program checks the number of the interface when it starts.
+- **Pietro accepted it on 27 December 2026.** The first thought was the library, and the reasons for and against, side by side, turned it round. The seconds that a side quest would gain while it is written were weighed too, and are not a big deal: so the library is an option, and we start from source.

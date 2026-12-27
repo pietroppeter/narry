@@ -54,7 +54,7 @@ if installed.len == 0: quit "ERROR nimble installed no narry", 1
 
 let user = work / "user"
 createDir user / "tools"
-for file in ["difftest", "referee", "conformance"]: copyFile(repoDir / "tools" / file & ".nim", user / "tools" / file & ".nim")
+for file in ["difftest", "referee", "conformance", "judge32"]: copyFile(repoDir / "tools" / file & ".nim", user / "tools" / file & ".nim")
 copyDir(repoDir / "reference" / "values", user / "reference" / "values")
 
 let flags = " --path:" & quoteShell(installed) & " "

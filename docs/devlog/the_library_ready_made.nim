@@ -101,6 +101,8 @@ For it speaks the first build. Against it: narry would have to download a file w
 
 nbNote("""
 [Decision 0129](../../decisions/#0129-a-program-builds-the-cpu-backend-from-source-unless-it-names-a-library) is proposed: a program builds from source unless it names a library, and narry never downloads anything while a program compiles. It takes the place of one line of decision 0003, which you accepted. Is that right?
+
+**Pietro's answer**, 27 December 2026: from source, with the library as an option. The first thought was the library, and the reasons for and against turned it round. It is in [decision 0129](../../decisions/#0129-a-program-builds-the-cpu-backend-from-source-unless-it-names-a-library).
 """, nkQuestion, "For Pietro")
 
 nbNote("""
