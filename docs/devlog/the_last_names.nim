@@ -6,9 +6,12 @@ import narry
 import narry/dlpack
 import narry/draw
 import ../blocks
+import ../python
+import data/the_last_names/between
 
 nbInit
 nb.usePost()
+nb.builtWith("docs/python.nim", "How a page runs Python.")
 
 let here = docsDir / "devlog" / "data" / "the_last_names"
 
@@ -24,6 +27,8 @@ for (file, name) in {"Linux-x86_64": "Linux, Intel and AMD", "Linux-aarch64": "L
   systems.add System(name: name, passed: now["standard"]["passed"].getInt, alike: now["standard"]["numpy_too"].getInt, ours: now["standard"]["ours"].len,
                      before: then["standard"]["ours"].len, learn: now["sklearn"]["passed"].getInt)
 doAssert systems.allIt(it.ours == 0)
+let speed = readFile(here / "systems" / "Darwin-arm64.txt").splitLines.filterIt("ten million" in it)[0].split({' ', ','})   # a copy N ms, DLPack N ms
+let (copied, lent) = (speed[speed.find("copy") + 1], speed[speed.find("DLPack") + 1])
 let fewest = systems.mapIt(it.before).min
 let most = systems.mapIt(it.before).max
 
@@ -42,12 +47,18 @@ The Array API standard is a list of functions that array libraries agree on. nar
 An array is a row of numbers in memory and a few more that say how to read it: the shape, and the *strides*, how many places to step for the next item along each axis. So a transpose copies nothing. It is the same row, read in another order:
 """
 
-let a = arange(6).reshape([2, 3])
 nbFigure "The transpose of a table of 2 by 3. Its numbers are still in the order of the first table, and only the strides say otherwise.":
-  draw(a.T, memory = true)
+  let table = arange(6).reshape([2, 3])
+  draw(table.T, memory = true)
 
-nbText: """
-If that is all an array is, another library needs only the same few facts to read it: where the first number is, what kind of numbers they are, the shape and the strides. **DLPack** is an agreement on how to write those facts down, in a few lines of C. NumPy, PyTorch, JAX and others keep it. The standard asks for it under three names, and here they are in Nim:
+nbText: &"""
+If that is all an array is, another library needs only the same few facts to read it: where the first number is, what kind of numbers they are, the shape and the strides.
+
+Why would it want to? Because nobody does everything in one library. A table is read with one, a model learns from it with another, and a third draws the result. Without an agreement there are two bad ways. Each library learns to read each of the others, or the numbers are copied at every border. A copy of ten million numbers took {copied} ms on GitHub's Mac, and lending them {lent}. For narry this is the way into Python: scikit-learn and the libraries that draw can take our arrays as they are.
+
+**DLPack** is that agreement, a few lines of C that say how to write the facts down. NumPy, PyTorch, JAX and others keep it. *DL* is for *deep learning*: its [authors](https://github.com/dmlc/dlpack) wanted the libraries for neural networks to share their operations. They do not spell the two letters out, so that is our reading. Nothing in it is about learning, and it serves any array.
+
+The standard asks for it under three names, and here they are in Nim:
 
 - **`toDlpack(x)`** writes the facts down, in a *parcel*. In Python it is `x.__dlpack__()`.
 - **`fromDlpack(parcel)`** makes an array from them. In Python, `from_dlpack(x)`.
@@ -61,6 +72,7 @@ nbCode:
 
   let table = arange(6).reshape([2, 3])
   let parcel = toDlpack(table.T)
+  echo typeof(parcel)
   echo "axes ", parcel.tensor.ndim, ", strides ", parcel.tensor.strides[0], " and ", parcel.tensor.strides[1]
 
   let same = fromDlpack(parcel)       # as another library would do
@@ -69,6 +81,67 @@ nbCode:
 
 nbText: """
 We wrote into `same`, and `table` changed: there is only one row of numbers.
+
+The parcel is a `ptr DLParcel`, the address of a small object laid out as C lays it out, because the other library may be written in anything. These are its parts:
+
+| Part | What it says |
+| --- | --- |
+| `tensor.data`, `tensor.byteOffset` | where the first number is |
+| `tensor.dtype` | what a number is: a float of 64 bits, for example |
+| `tensor.ndim`, `tensor.shape`, `tensor.strides` | how to read the row as a table |
+| `tensor.device` | which memory: the processor's, or that of a GPU |
+| `flags` | whether the numbers are only to be read |
+| `major`, `minor` | the version of the agreement |
+| `owner`, `deleter` | for giving it back, the next section |
+
+*Tensor* is the word for an array in deep learning.
+
+## The same numbers in Nim and in Python
+
+This page is a Nim program, and it can run Python too, with nimib's `nbPython`. So both can hold the same array at once. First narry lends, and NumPy writes:
+"""
+
+discard runPython(capsules)
+
+nbCode:
+  let ours = arange(6.0).reshape([2, 3])
+  lend("ours", ours)
+
+nbPython """
+# Python
+import numpy as np
+
+n = np.from_dlpack(ours)
+n[0, 1] = 50
+print(n)
+"""
+
+nbCode:
+  echo ours
+
+nbText: """
+The 50 that NumPy wrote is in narry's array. Now the other way round. NumPy lends, and narry writes:
+"""
+
+nbPython """
+# Python
+theirs = np.arange(6.0).reshape(2, 3)
+"""
+
+nbCode:
+  let borrowed = borrow("theirs")
+  borrowed[1, 2] = -1.0
+
+nbPython """
+# Python
+print(theirs)
+"""
+
+nbFold "What `lend` and `borrow` do":
+  nbText "They are not in the library. They carry the address of a parcel between the two languages, and the Python package will do the same. In Python a parcel travels in a *capsule*, a box for an address." &
+    codeOf("between.nim", "lend", "borrow", "capsules")
+
+nbText: """
 
 ## Who throws it away
 
@@ -105,7 +178,7 @@ With `fromDlpack(p) + 1` that array is NumPy's. Nobody in our program can name i
 """, nkWarning, "The mistake it found")
 
 nbText: &"""
-We checked it from the other side, with [a program in Python](https://github.com/pietroppeter/narry/blob/main/docs/devlog/data/the_last_names/python/both_ways.py) that has the same numbers open in both libraries. This is what it printed on GitHub's Mac:
+The example with NumPy shows that it works once. [A longer program](https://github.com/pietroppeter/narry/blob/main/docs/devlog/data/the_last_names/python/both_ways.py) asks the harder questions, with PyTorch too: does an array stay while the other library reads it, and is it freed afterwards? It holds arrays of both libraries, throws one away, and looks at the other. We ran it on five systems. This is what it printed on GitHub's Mac:
 
 ```text
 {readFile(here / "systems" / "Darwin-arm64.txt").strip}
@@ -135,26 +208,82 @@ There are two kinds and no more:
 - **`aeCall`**: what was asked for cannot be. The program has to change. It is what every error is unless it says otherwise.
 - **`aeNoAnswer`**: the call was right, and these numbers have no answer.
 
-NumPy uses a second type of error, `LinAlgError`. We kept one type because on Nimony a procedure names the error it can raise, `{.raises: ArrayError.}`, and with two types everything that calls `inv` would have to name both. A field works the same on Nim 2, in a web page and on Nimony. It is [decision 0126](../../decisions/#0126-an-error-says-whether-the-call-or-the-numbers-are-at-fault).
+### A field, or a second type
+
+NumPy has a type of error for this, `LinAlgError`, and scikit-learn shows what it is good for. Its ridge regression solves a system of equations the fast way. If the table has no inverse it takes a slower way that always works. In [its code](https://github.com/scikit-learn/scikit-learn/blob/1.10.0/sklearn/linear_model/_ridge.py), shortened:
+
+```python
+try:
+    coef = _solve_cholesky(X, y, alpha)
+except linalg.LinAlgError:
+    solver = "svd"          # use SVD solver if matrix is singular
+```
+
+Only that error is caught. Any other goes on up and is seen, and nobody had to think of it. With a field, the program has to send the others on by itself, in the last line here:
+"""
+
+nbCode:
+  proc withField(x: Array): Array =
+    try: result = inv(x)
+    except ArrayError as e:
+      if e.kind == aeNoAnswer: result = pinv(x)
+      else: raise                                  # forget this line, and a wrong shape goes unseen
+
+  echo round(withField(twins) * 100.0) / 100.0
+
+nbText: """
+That line is what we miss without a second type. This is how the same program would read with one. narry does not have it, so the page makes it here:
+"""
+
+nbCode:
+  type NoAnswerError = object of ArrayError        # an ArrayError too: who catches that one catches both
+
+  proc inverse(x: Array): Array =                  # what `inv` would be
+    try: result = inv(x)
+    except ArrayError as e:
+      if e.kind == aeNoAnswer: raise (ref NoAnswerError)(msg: e.msg)
+      else: raise
+
+  proc withType(x: Array): Array =
+    try: result = inverse(x)
+    except NoAnswerError: result = pinv(x)
+
+  echo round(withType(twins) * 100.0) / 100.0
+  try: echo withType(ones([2, 3]))
+  except ArrayError as e: echo "seen: ", e.msg
+
+nbText: """
+NumPy's own type is less exact than it looks. `np.linalg.inv` of a table of 2 by 3 raises `LinAlgError` too, *Last 2 dimensions of the array must be square*. It says that the error comes from linear algebra, and not whose fault it was. Ours would say that.
+
+We had a reason for the field, and it was wrong. On Nimony a procedure names the error it can raise, `{.raises: ArrayError.}`, and we wrote that with two types everything that calls `inv` would have to name both. It does not, when the second is a kind of the first: [a small program](https://github.com/pietroppeter/narry/blob/main/docs/devlog/data/the_last_names/two_errors.nim) that names only the first compiles and runs on Nimony, on Nim 2 and in JavaScript.
 """
 
 nbNote("""
-Is one error with a `kind` right, or would you rather catch a second type by its name, as in NumPy? The first is built. Changing it later would break programs that ask for the kind.
+Shall narry have a second type, `NoAnswerError`, which is an `ArrayError` too? We now recommend it: a program catches what it can handle, and the rest is seen without a line that can be forgotten. Programs that catch `ArrayError` go on as they are.
+
+The field is what is built, and no release has it yet, so changing it costs nobody anything today. It is [decision 0126](../../decisions/#0126-an-error-says-whether-the-call-or-the-numbers-are-at-fault).
 """, nkQuestion, "For Pietro")
 
 nbText: """
 ## A tolerance for each table
 
-`matrixRank` counts how many directions a table really has, and `pinv` gives the nearest thing to an inverse. Both have to decide when a number is so small that it counts as zero, and `rtol` says so, as a part of the table's largest. For a stack of tables, the standard allows one tolerance for each:
+`matrixRank` counts how many directions a table really has, and `pinv` gives the nearest thing to an inverse. narry had both. They have to decide when a number is so small that it counts as zero, and the argument `rtol`, a *relative tolerance*, says so: with 0.5, whatever is below half of the table's largest number is nothing.
+
+Until now `rtol` was one number, the same for every table of a stack. **What is new is that it can be an array, with a tolerance for each table**, as the standard asks. To see it, we stack a table on a copy of itself:
 """
 
+nbFigure "Two tables in one array, and they are the same. Each has a 1 and a 0.1 on its diagonal.":
+  let one = asarray([[1.0, 0.0], [0.0, 0.1]])
+  draw(stack([one, one]))
+
 nbCode:
-  let two = asarray([[[1.0, 0.0], [0.0, 0.001]],
-                     [[1.0, 0.0], [0.0, 0.001]]])
-  echo matrixRank(two, rtol = asarray([1e-6, 0.01]))
+  let one = asarray([[1.0, 0.0], [0.0, 0.1]])
+  let two = stack([one, one])
+  echo matrixRank(two, rtol = 0.5)                      # as before: one tolerance for both
+  echo matrixRank(two, rtol = asarray([0.01, 0.5]))     # new: the first table has its own
 
 nbText: """
-The two tables are the same. With the first tolerance 0.001 is a number, and with the second it is nothing.
+With a tolerance of a hundredth, 0.1 is a number, and the table has two directions. With a half it is nothing, and one direction is left.
 
 ## Half an answer is better than none
 
@@ -202,11 +331,13 @@ nbText: """
 
 - **No name of the standard is planned any more.** The [coverage map](../../coverage/) has one that is left out, `__array_namespace__`, a question that only Python asks.
 - The Python package can hand arrays over without copying them. That is the next step, with files that install on each system.
-- An array on a GPU goes to the processor before it can be lent. DLPack has a way to lend it where it is, for libraries that use the same GPU through the same system. We have not tried.
+- An array on a GPU goes to the processor before it can be lent. DLPack has a way to lend it where it is, and **we should not build that now**, because nobody could take it. Our GPU backend speaks WebGPU. DLPack has a number for that, 15, but [PyTorch](https://github.com/pytorch/pytorch/blob/main/aten/src/ATen/DLConvertor.cpp) refuses it unless a plug-in brings such a device, and [JAX](https://github.com/jax-ml/jax/blob/main/jax/_src/dlpack.py) has no place for it in its list of devices. A GPU's memory in WebGPU also belongs to the program's own connection to the GPU, which another library would have to share. When somebody has two libraries that could, it becomes a step.
 
 ## Sources
 
 - [DLPack](https://dmlc.github.io/dlpack/latest/): its [C part](https://dmlc.github.io/dlpack/latest/c_api.html), what each field means and who frees what, and its [Python part](https://dmlc.github.io/dlpack/latest/python_spec.html), the two kinds of parcel.
+- [nimpy](https://github.com/yglukhov/nimpy) by Yuriy Glukhov, which lets a Nim program run Python: it is under the blocks of Python on this page.
+- NumPy's [`linalg`](https://github.com/numpy/numpy/blob/main/numpy/linalg/_linalg.py), for where `LinAlgError` is raised.
 - The Array API standard on [data interchange](https://data-apis.org/array-api/latest/design_topics/data_interchange.html), and why it chose DLPack.
 - [array-api-tests](https://github.com/data-apis/array-api-tests), the standard's own tests.
 - `everywhere.sh`, `both_ways.py` and the workflow that ran them on GitHub's machines are at the foot of this page.

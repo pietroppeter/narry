@@ -103,15 +103,14 @@ nbCode:
   let noisyCall = call + 2.0 * loudness(call) * randomState(1).randn(call.shape[0])
   echo numberIn(noisyCall)
 
-let strongest = block:
-  let s = sevenPitches(noisyCall)
-  var all: seq[int]
-  for i in 0 ..< 7:
-    all.add 7 * i + toInt(argmax(s[i, 0 ..< 4]))
-    all.add 7 * i + 4 + toInt(argmax(s[i, 4 .. _]))
-  all
-
 nbFigure "**A number, read from its sound.** A row for each key pressed, 5 5 5 0 1 4 2, and a column for each pitch: 697, 770, 852, 941, then 1209, 1336, 1477. The marked tiles are the strongest of each group. The first row has 770 and 1336: a 5.":
+  let strongest = block:
+    let s = sevenPitches(noisyCall)
+    var all: seq[int]
+    for i in 0 ..< 7:
+      all.add 7 * i + toInt(argmax(s[i, 0 ..< 4]))
+      all.add 7 * i + 4 + toInt(argmax(s[i, 4 .. _]))
+    all
   draw(round(sevenPitches(noisyCall) * 100.0) / 100.0, mark = strongest)
 
 nbInteractive("dial", dialPanel(Dialled(strength: newSeq[float](7))), """

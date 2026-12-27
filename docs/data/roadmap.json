@@ -1470,11 +1470,9 @@
       "id": "6",
       "title": "The complete library, for Nim and for Python",
       "gives": "One release for both, checked with scikit-learn's own tests.",
-      "goal": "The first release of the whole library: the standard with its two extensions and the backends of the phases before, as a Nim package and as a Python one, released together. The versions 0.1 came out on 25 December 2026, in phases 3 and 4, before the library was complete. With this one comes the checking: scikit-learn's own tests on the Python package, the tests in a real browser, each file of the release tried on its own system, the user guide and the reference complete for what is exported, and what is not done said plainly. And what was learnt: what the experiment took (the effort article, from the usage every thread recorded, with the estimates of the handoff beside what happened), how the way of working with agents changed along the way, and an updated stage (the rules, the tools and the site of this repository, cleaned of what is narry's own) that the next libraries can start from. This phase ends the first of the two parts such a project has (Pietro, 26 December 2026): the build-up, which people follow along and which ends with an announcement. Upkeep comes after it: users are encouraged, their first feedback comes in, and for a first period what a user types can still change.",
+      "goal": "The first release of the whole library: the standard with its two extensions and the backends of the phases before, as a Nim package and as a Python one, released together. The versions 0.1 came out on 25 December 2026, in phases 3 and 4, before the library was complete. With this one comes the checking: scikit-learn's own tests on the Python package, the tests in a real browser, each file of the release tried on its own system, the user guide and the reference complete for what is exported, and what is not done said plainly. And what was learnt: what the experiment took (the effort article, from the usage every thread recorded, with the estimates of the handoff beside what happened), how the way of working with agents changed along the way, and an updated stage (the rules, the tools and the site of this repository, cleaned of what is narry's own) that the next libraries can start from. The release is version 0.3.0 (Pietro, 27 December 2026). This phase ends the first of the two parts such a project has (Pietro, 26 December 2026): the build-up, which people follow along and which ends with an announcement. Upkeep comes after it: users are encouraged, their first feedback comes in, and for a first period what a user types can still change.",
       "open": [
-        "For Pietro: how much of the last stretch comes before the announcement, the number of the version, and whether narry moves to SciNim (the handoff says: if the experiment works). None of them stops the first three stretches.",
-        "How long the first period of the upkeep lasts, in which what a user types can still change. The plan proposes that version 1.0 ends it.",
-        "Which library comes next, algy or learny."
+        "Whether narry moves to SciNim (the handoff says: if the experiment works). It stops nothing, and we ask again after the first months with users."
       ],
       "steps": [
         {
@@ -1605,8 +1603,8 @@
         {
           "id": "complete-release",
           "kind": "tooling",
-          "title": "The release of the complete library",
-          "what": "One version for Nim and for Python. A rehearsal first: the wheels and the package installed in a clean folder on each system, the examples of the user guide run on both. Then the notes, and what is not done said plainly. Pietro publishes: he names the version, and has the account on PyPI. The announcement is the post that waits in pull request 181, and goes out on his word, when everything is ready (26 December 2026).",
+          "title": "The release of the complete library, 0.3.0",
+          "what": "One version for Nim and for Python. A rehearsal first: the wheels and the package installed in a clean folder on each system, the examples of the user guide run on both. Then the notes, and what is not done said plainly. Pietro publishes: the version is 0.3.0, 1.0 is kept for the end of the first months with users, and he has the account on PyPI (27 December 2026). The announcement is the post that waits in pull request 181, and goes out on his word, when everything is ready (26 December 2026).",
           "done_when": "`nimble install narry` and `uv add narry` give the same version in a clean folder, and the examples of the guide run on both.",
           "needs": [
             "python-package",
@@ -1629,7 +1627,81 @@
             "agents-guide"
           ],
           "status": "planned"
+        }
+      ],
+      "order": [
+        {
+          "title": "The last names",
+          "why": "What the standard's own tests still find, before anything is packed.",
+          "steps": [
+            "plan-6",
+            "homes",
+            "sparse-research",
+            "last-names"
+          ],
+          "side": [
+            "side-array-record",
+            "side-sums-that-remember"
+          ]
         },
+        {
+          "title": "The files of a release",
+          "why": "A package for Python, libraries ready to download, and the tests where people will run them. They do not touch each other.",
+          "steps": [
+            "python-package",
+            "ready-made-libraries",
+            "browser-test"
+          ],
+          "side": [
+            "side-draw-a-digit"
+          ]
+        },
+        {
+          "title": "A reader who has never seen narry",
+          "why": "Until now the site was for who follows the work. These are for who only wants an array.",
+          "steps": [
+            "agents-guide",
+            "build-up-replayed",
+            "home-for-users"
+          ],
+          "side": [
+            "side-broadcast-game",
+            "side-map-of-the-posts"
+          ]
+        },
+        {
+          "title": "What was learnt",
+          "why": "For the libraries that come next.",
+          "steps": [
+            "effort-article",
+            "the-stage"
+          ],
+          "side": []
+        },
+        {
+          "title": "Everything ready",
+          "why": "The release, then the milestone; the announcement goes out on Pietro's word.",
+          "steps": [
+            "complete-release",
+            "milestone-7"
+          ],
+          "side": [
+            "side-town-under-a-finger"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "title": "The upkeep",
+      "gives": "What the first users ask for, and what the announcement did not wait for.",
+      "goal": "The second of the two parts a project has: after the announcement, people use the library and say what hurts, and that decides what is next better than a plan made before. The steps here are good work that the complete library does not need, and Pietro chose to announce without them (27 December 2026). None is dropped, and none is promised before the others.",
+      "outline": true,
+      "open": [
+        "How long the first period lasts, in which what a user types can still change. Version 1.0 is kept for its end.",
+        "Which library comes next, algy or learny."
+      ],
+      "steps": [
         {
           "id": "python-doors",
           "kind": "research",
@@ -1747,86 +1819,6 @@
           "what": "Proposed by Docs that agents can read (option C, for the living pages; decision 0031 took option B and leaves this one open). The user guide and the other living pages are also served as Markdown, each named in the head of its page and linked from llms.txt, with a button on the page to copy it, as Great Docs, ExDoc and pkgdown do. Each block of docs/blocks.nim says how it is written in Markdown. The dated posts stay as they are.",
           "done_when": "The living pages have a Markdown twin that reads well without the page, the button copies it, and a new block cannot be added without its Markdown.",
           "status": "planned"
-        }
-      ],
-      "order": [
-        {
-          "title": "The last names",
-          "why": "What the standard's own tests still find, before anything is packed.",
-          "steps": [
-            "plan-6",
-            "homes",
-            "sparse-research",
-            "last-names"
-          ],
-          "side": [
-            "side-array-record",
-            "side-sums-that-remember"
-          ]
-        },
-        {
-          "title": "The files of a release",
-          "why": "A package for Python, libraries ready to download, and the tests where people will run them. They do not touch each other.",
-          "steps": [
-            "python-package",
-            "ready-made-libraries",
-            "browser-test"
-          ],
-          "side": [
-            "side-draw-a-digit"
-          ]
-        },
-        {
-          "title": "A reader who has never seen narry",
-          "why": "Until now the site was for who follows the work. These are for who only wants an array.",
-          "steps": [
-            "agents-guide",
-            "build-up-replayed",
-            "home-for-users"
-          ],
-          "side": [
-            "side-broadcast-game",
-            "side-map-of-the-posts"
-          ]
-        },
-        {
-          "title": "What was learnt",
-          "why": "For the libraries that come next.",
-          "steps": [
-            "effort-article",
-            "the-stage"
-          ],
-          "side": []
-        },
-        {
-          "title": "Everything ready",
-          "why": "The release, then the milestone; the announcement goes out on Pietro's word.",
-          "steps": [
-            "complete-release",
-            "milestone-7"
-          ],
-          "side": [
-            "side-town-under-a-finger"
-          ]
-        },
-        {
-          "title": "After the announcement, if Pietro agrees",
-          "why": "Good work that the milestone does not ask for. This is what the plan proposes for the upkeep; until he answers, the steps stay in the phase.",
-          "steps": [
-            "python-doors",
-            "random-new",
-            "all-forms",
-            "every-number",
-            "largest-on-a-mac",
-            "wide-elsewhere",
-            "page-memory",
-            "roll-in-a-kernel",
-            "loops-in-webassembly",
-            "only-needed-loops",
-            "site-search",
-            "markdown-pages"
-          ],
-          "side": []
         }
       ]
     }

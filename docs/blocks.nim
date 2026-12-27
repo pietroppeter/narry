@@ -579,16 +579,35 @@ newNbBlock(NbSvg):
   svg: string
   caption: string
   code: string
+  codeOpen: bool
   number: int
   toHtml:
-    figureOpen("diagram", blk.number) & blk.svg &
-      (if blk.code.len > 0: "<pre class=\"drawn\"><code class=\"nohighlight nim hljs\">" & highlightNim(blk.code) & "</code></pre>"
-       else: "") & figureCaption(blk.caption, blk.number) & "</figure>"
+    figureOpen("diagram", blk.number) & blk.svg & figureCaption(blk.caption, blk.number) &
+      (if blk.code.len > 0: "<details class=\"fold drawn\"" & (if blk.codeOpen: " open" else: "") & "><summary>The code of this figure</summary>" &
+                            "<pre><code class=\"nohighlight nim hljs\">" & highlightNim(blk.code) & "</code></pre></details>"
+       else: "") & "</figure>"
+
+template showFigureCode*() =
+  ## For a page about drawing: the code of each figure from here on is open, where other pages keep it folded.
+  nb.doc.context["figureCode"] = %true
+
+proc hiddenNames(code, source: string): seq[string] =
+  ## The names in a figure's code that the notebook declares out of the reader's sight: at the start of a line, and so in no block of code.
+  var hidden, shown: seq[string] = @[]
+  for line in source.splitLines:
+    let start = line.strip(trailing = false)
+    for word in ["let ", "var ", "const "]:
+      if start.startsWith(word):
+        for name in start[word.len .. ^1].split({'=', ':'})[0].split({'(', ')', ',', ' ', '*'}):
+          if name.len > 0: (if start.len == line.len: hidden.add name else: shown.add name)
+  for token in code.split(AllChars - IdentChars):
+    if token in hidden and token notin shown and token notin result: result.add token
 
 proc addSvg*(nb: var Nb, svg: string, caption = "", code = "") =
   doAssert svg.strip.startsWith("<svg"), "nbSvg: the text must be one <svg> element"
   doAssert "<script" notin svg.toLowerAscii, "nbSvg: no scripts in a drawing"
-  nb.add newNbSvg(svg = svg.strip, caption = caption, code = code.strip, number = nb.nextFigure)
+  nb.add newNbSvg(svg = svg.strip, caption = caption, code = code.strip, codeOpen = nb.doc.context{"figureCode"}.getBool,
+                  number = nb.nextFigure)
 
 template nbSvg*(tsvg: string, tcaption = "", tcode = "") =
   ## A drawing made by the page itself: SVG text written by code, shown inline with a caption in
@@ -608,11 +627,13 @@ template nbArray*(a: Array, tcaption = "", options = drawOptions()) =
   nb.addSvg(draw(a, siteDrawing(options)), tcaption)
 
 template nbFigure*(tcaption: string, body: untyped) =
-  ## A drawing with, under it, the code that drew it, as it is written in the page, and then
-  ## the caption. The code is Nim whose last line gives the SVG text of a drawing, such as
+  ## A drawing with its caption and, folded under them, the code that drew it, as it is written in the page. A name in it is
+  ## declared there, or in code the page shows: a reader cannot follow `draw(a)` without `a`, and the page does not build. The code is Nim whose last line gives the SVG text of a drawing, such as
   ## `draw(a, memory = true)`; the page takes the drawing's own colours away and gives it the
   ## colours of the look (`withoutStyle`).
   let figureCode = getCode(body)
+  let unseen = hiddenNames(figureCode, readFile(nb.doc.thisFile.string))
+  doAssert unseen.len == 0, "nbFigure: the reader cannot see " & unseen.join(", ") & ": declare it in the figure or in a block of code"
   let figureSvg: string = block:
     body
   nb.addSvg(withoutStyle(figureSvg), tcaption, figureCode)
@@ -667,7 +688,7 @@ newNbBlock(NbShown):
   code: string
   printed: string
   toHtml:
-    "<pre><code class=\"nohighlight nim hljs\">" & highlightNim(blk.code) & "</code></pre>" &
+    (if blk.code.len > 0: "<pre><code class=\"nohighlight nim hljs\">" & highlightNim(blk.code) & "</code></pre>" else: "") &
       (if blk.printed.len > 0: "<pre class=\"nb-output\">" & esc(blk.printed) & "</pre>" else: "")
 
 template nbShown*(tcode, tprinted: string) =

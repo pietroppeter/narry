@@ -1,0 +1,37 @@
+# The review of the post The last names, and the answers to the plan of phase 6.
+- at: 2026-12-27 06:59
+  phase: 6
+  about: figures
+  context: "Under a figure of The last names stood the line draw(a.T, memory = true), and the page showed no a. He had asked for the code as it is written in the page before (24 December)."
+  decision: "He still sees it, and thinks he was not clear. We read it so: the whole code of a figure, folded under its caption, and no page builds when a name in it is hidden."
+  kind: review
+  weight: own
+  toward: show
+  corrects: "a line of code under a figure that cannot be followed"
+  source: Ua35z3B5yN6feB51SivKWG
+- at: 2026-12-27 06:59
+  phase: 6
+  about: posts
+  context: "The post said that lending and borrowing were checked by a program in Python, and linked it."
+  decision: "Show a small example of both directions on the page, with nimib's Python blocks."
+  kind: review
+  weight: own
+  toward: show
+  corrects: "a check that the reader has to take on trust"
+  source: Ua35z3B5yN6feB51SivKWG
+- at: 2026-12-27 07:03
+  phase: 6
+  about: roadmap
+  context: "Three sizes for phase 6: 11, 13 or 23 steps before the announcement."
+  decision: "The small one, 11 steps. The other 12 wait for the upkeep."
+  kind: steer
+  weight: ok
+  toward: simple
+- at: 2026-12-27 07:04
+  phase: 6
+  about: goal
+  context: "Which number the complete release has: 0.3.0, or 1.0 at once."
+  decision: "0.3.0, and 1.0 is kept for the end of the first months with users. He has an account on PyPI to publish with."
+  kind: steer
+  weight: ok
+  source: 34814FCLJQCVq9q8ALpW3t
