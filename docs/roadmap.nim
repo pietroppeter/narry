@@ -22,10 +22,10 @@ proc hasPost(slug: string): bool =
 
 nbInit
 nb.doc.filename = docsDir / "roadmap" / "index.html"
-nb.usePage(section = "Roadmap", cadence = "kept up to date", title = "Roadmap · narry", homeHref = "../",
+nb.usePage(section = "Roadmap", title = "Roadmap · narry", homeHref = "../",
            description = "The phases of building narry, their steps, their owners and where each stands.")
 
-nbTitle "Roadmap · kept up to date", "The roadmap", """
+nbTitle "", "The roadmap", """
 The work goes in phases, each a list of steps. A step is a well defined task, small enough to
 verify, and it ships with a [devlog](../devlog/) post. The plan is revised after every step.
 The phase under way and at least the one after it have their steps. The later ones are outlines: where the road goes, and the steps that already wait there. Each phase opens with a step whose article discusses the plan, and ends with a step for its milestone.

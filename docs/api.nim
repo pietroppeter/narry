@@ -27,11 +27,11 @@ func plural(n: int, one, many: string): string = $n & " " & (if n == 1: one else
 
 nbInit
 nb.doc.filename = docsDir / "api" / "index.html"
-nb.usePage(section = "Reference", cadence = "kept up to date", title = "Reference · narry", homeHref = "../",
+nb.usePage(section = "Reference", title = "Reference · narry", homeHref = "../",
            description = "Every name narry exports: its signature, what it does, and a small example that is run on every push.",
            markdown = "index.md")
 
-nbTitle "Reference · kept up to date", "Reference", """
+nbTitle "", "Reference", """
 Every name narry exports, module by module: its signature, what it does, and a small
 example with what it prints. The page is made from the source when the site is built, so it
 says what the code says.

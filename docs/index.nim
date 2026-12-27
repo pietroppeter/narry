@@ -13,7 +13,7 @@ for f in parseFile(docsDir / "data" / "coverage.json")["functions"]:
 
 nbInit
 nb.doc.filename = docsDir / "index.html"
-nb.usePage(title = "narry", cadence = "kept up to date",
+nb.usePage(title = "narry",
            description = "narry: an array for Nim and Nimony, with the functions of the Array API standard and a reference implementation.")
 
 nbTitle "An array for scientific Nim", "❄️ narry: one array interface and a reference implementation, for two compilers", """
@@ -74,7 +74,7 @@ template cardsOf(groupName: string) =
   nbCards "the pages of the group " & groupName:
     for p in sitePages:
       if p.group == groupName:
-        nbCard(p.title, p.href, p.cadence, p.kind):
+        nbCard(p.title, p.href, "", p.kind):
           nbText p.what
 
 cardsOf "Use it"
