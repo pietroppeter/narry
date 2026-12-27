@@ -1,0 +1,10 @@
+# The calendar of the devlog, and what tabelline lacks to draw it.
+- at: 2026-12-27 09:40
+  phase: 6
+  about: docs
+  context: "Saw that the calendar of the devlog, a tile for each post, is not a tabelline table."
+  decision: "Find out what tabelline lacks to make a table like it, and put what is missing on the page Upstream debt."
+  kind: steer
+  weight: own
+  toward: factory
+  source: D3v8PEE6ezsEsTRPq7viXh

@@ -5,17 +5,19 @@
 #   sh tools/librarytest.sh                  all three
 #   sh tools/librarytest.sh c nim            some of them: c, nim, nimony
 #
-# The library is the quick build (--debug), with every check of Nim's in it.
+# The library is the quick build (--debug), with every check of Nim's in it. LIBRARY=<folder> tests the one in that folder instead.
 set -eu
 here=$(cd "$(dirname "$0")/.." && pwd)
 cd "$here"
 out="$here/build/debug"
-library="$out/libnarry.a"
-nim r --hints:off tools/library.nim --debug --out:"$out"
+mkdir -p "$out"
+if [ -n "${LIBRARY:-}" ]; then built=$(cd "$LIBRARY" && pwd)
+else built=$out; nim r --hints:off tools/library.nim --debug --out:"$out"; fi
+library="$built/libnarry.a"
 for client in ${*:-c nim nimony}; do
   case "$client" in
     c)
-      ${CC:-cc} -std=gnu11 -Wall -Wextra -Werror -g -I "$out" tests/library/client.c "$library" -o "$out/client" -lm -lpthread
+      ${CC:-cc} -std=gnu11 -Wall -Wextra -Werror -g -I "$built" tests/library/client.c "$library" -o "$out/client" -lm -lpthread
       "$out/client"
       # with valgrind, where there is one: no piece of memory lost, none read after it was given back
       if command -v valgrind >/dev/null 2>&1; then valgrind -q --leak-check=full --error-exitcode=9 "$out/client"; fi ;;

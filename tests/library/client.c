@@ -110,7 +110,7 @@ static void borrowed(void) {
 /* Threads that share one array, make views of it and give them back, and fail now and then. */
 static narry shared;
 static void *work(void *id) {
-  long me = (long)id;
+  intptr_t me = (intptr_t)id;
   int64_t n = 1000, other = 7;
   double x[7] = {0};
   for (int k = 0; k < 3000; k++) {
@@ -139,7 +139,7 @@ int main(void) {
   shared = narry_fill(NARRY_FLOAT64, 1, &n, &one);
   told = 0;
   pthread_t t[4];
-  for (long k = 0; k < 4; k++) pthread_create(&t[k], NULL, work, (void *)k);
+  for (intptr_t k = 0; k < 4; k++) pthread_create(&t[k], NULL, work, (void *)k);
   for (int k = 0; k < 4; k++) pthread_join(t[k], NULL);
   CHECK(told == 240 && sum(shared) == 1000);
   narry_free(shared);

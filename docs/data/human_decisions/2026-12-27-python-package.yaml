@@ -1,0 +1,22 @@
+# The question of the post narry in Python.
+- at: 2026-12-27 09:14
+  phase: 6
+  about: scope
+  context: "The Python package was ready with the names of the standard and no others, and we recommended to publish it so."
+  decision: "No: everything in narry that can be useful from Python goes in. It makes two steps more before the release."
+  kind: design
+  weight: own
+  toward: wider
+  asked: "Should the first Python release have only the standard's names?"
+  record: "0130"
+  source: Koq5CniQQVqEkPPqvdNFD7
+- at: 2026-12-27 09:29
+  phase: 6
+  about: scope
+  context: "Our list of what goes into the Python package: random numbers, drawings, two solvers, small tools, a GPU as an extra. The examples stay out."
+  decision: "The list is right."
+  kind: review
+  weight: ok
+  asked: "What goes into the Python package, and what stays out?"
+  record: "0130"
+  source: 23prE4sLQFkuf93ezWrx8B

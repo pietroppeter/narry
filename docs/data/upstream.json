@@ -50,6 +50,18 @@
         {"title": "A column of colours", "kind": "piece", "state": "noted",
          "what": "`fmtSwatch` shows each colour of a column with a small dot of it. nimaki has the same procedure.",
          "gives": "One copy in place of two.",
+         "here": ["docs/blocks.nim"]},
+        {"title": "A list as a row of tiles", "kind": "gap", "state": "noted",
+         "what": "The calendar of the [Devlog](../devlog/#the-posts-in-numbers) has a row for each day and a small tile for each post: its number, on the colour of its kind, a link, its title when pointed at, and as many tiles in a line as fit. tabelline can keep the posts of a day in one cell, as a list, and `fmtUrl` makes each a link, but they come out as text with commas between. What is missing is a format, say `fmtTiles`, that draws each item as a tile and takes its colour from a palette by category, its link and its title from the fields of a record. gtExtras has `gt_badge`, for one value in a cell.",
+         "gives": "The calendar as a tabelline table, in place of a block of our own with its CSS. The rest of it can be done today: the date over the count, no column labels, the thin rules.",
+         "here": ["docs/blocks.nim", "docs/theme.nim"]},
+        {"title": "A format that gets the whole list", "kind": "gap", "state": "noted",
+         "what": "`fmt` with a procedure of your own gets the items of a list one at a time, and tabelline joins the answers with commas. So a drawing of the whole list, such as the tiles above, needs the list packed in one text first, or `wholeValue` set on the rule by hand, as tabelline's own flags do inside. It is in [tabelline's backlog](https://github.com/pietroppeter/tabelline/blob/main/BACKLOG.md) already (*`fmt` for a whole list*).",
+         "gives": "Any drawing of a list in a cell, without waiting for a format made for it.",
+         "here": ["docs/blocks.nim"]},
+        {"title": "Column widths without column labels", "kind": "fault", "state": "ready",
+         "what": "`colsWidth {\"day\": \"27%\"}` does nothing, and says nothing, in a table with `tabOptions(columnLabelsHidden = true)`: the width is written on the label's cell, which is not there. On a phone the dates of the calendar were squeezed to four lines. A width in the style of the body's cells gets around it.",
+         "gives": "Widths that hold in a table without labels, such as the calendar.",
          "here": ["docs/blocks.nim"]}
       ]
     },
