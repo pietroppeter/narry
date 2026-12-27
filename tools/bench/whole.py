@@ -72,6 +72,8 @@ if "arraymancer" in left_out:
     left_out.append("arraymancer threads")
 if "python" in left_out:
     left_out.append("python gpu")
+# a program that a way cannot run: a GPU has no complex numbers, and a spectrogram needs them
+cannot = {("gpu", "spectrogram"), ("python gpu", "spectrogram")}
 ways = {name: way for name, way in ways.items() if name not in left_out and (not asked.ways or name in asked.ways.split(","))}
 pin = dict(line.strip().split("=", 1) for line in open(root / "reference" / "PIN") if "=" in line and line[0] != "#")
 if mac:
@@ -103,6 +105,8 @@ for again in range(asked.passes):
     for program in programs:
         answers = {}
         for name, (_, start, extra, dtypes) in ways.items():
+            if (name, program) in cannot:
+                continue
             for dtype in dtypes:
                 place = start[2:]      # programs.py takes the library after the program
                 ran = subprocess.run([*start[:2 if len(start) > 2 else len(start)], program, dtype, *place], cwd=root, env=os.environ | extra, capture_output=True, text=True)
@@ -121,7 +125,7 @@ for again in range(asked.passes):
 
 if asked.check:
     for program in programs:
-        print(f"{program:12}", "  ".join(f"{n} {d[5:]}: {its[program][0][0]:.3g}" for n, by in times.items() for d, its in by.items()))
+        print(f"{program:12}", "  ".join(f"{n} {d[5:]}: {its[program][0][0]:.3g}" for n, by in times.items() for d, its in by.items() if program in its))
     sys.exit()
 
 
