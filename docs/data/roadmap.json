@@ -42,6 +42,12 @@
       "title": "Complete, for Nim and for Python",
       "after": "6",
       "proof": "The complete library, as it will be released, installs in a clean project as a Nim package and as a Python one, runs the examples of the user guide, and passes scikit-learn's array API tests; the effort article and the retrospective are on the site; and the stage is in a form the next library can start from."
+    },
+    {
+      "id": "M8",
+      "title": "Names that stop changing",
+      "after": "7",
+      "proof": "Version 1.0: people who are not its makers have written programs with narry, what stopped them is mended or answered in the guide, and a program written for the last 0.x compiles unchanged. From then on what a user types does not change."
     }
   ],
   "phases": [
@@ -1743,7 +1749,7 @@
           "title": "Milestone M7: complete, for Nim and for Python",
           "gives": "The proof that the library is complete, the look back at the phase, and what comes after, before the release goes out.",
           "what": "The post that closes the phase's work and the build-up (decision 0042): the proof, the steps and the side quests of the phase, the look back, and what the upkeep starts with. It comes before the release (Pietro, 27 December 2026), so what it finds can still be mended in 0.3.0. So its proof is a rehearsal: the wheels and the package of the commit to release, installed in a clean folder on each system, with the examples of the user guide run on both. And the awkward lines that programs met, each changed or kept on purpose before the release: `full(5, 0.5)` is refused where `zeros(5)` is not.",
-          "done_when": "The milestone is shown on the page, with the rehearsal, and the home page turns to its users.",
+          "done_when": "The milestone is shown on the page, with the rehearsal, and the phase after has a goal, a milestone and a plan step.",
           "needs": [
             "performance-review",
             "python-package",
@@ -1757,10 +1763,13 @@
             "page-words",
             "last-names",
             "the-stage",
-            "home-for-users",
-            "agents-guide"
+            "agents-guide",
+            "effort-article"
           ],
-          "status": "planned"
+          "status": "done",
+          "owner": "Set up the narry stage",
+          "post": "milestone-seven",
+          "pr": 393
         },
         {
           "id": "complete-release",
@@ -1770,7 +1779,8 @@
           "what": "One version for Nim and for Python, rehearsed in the milestone's post. The notes, and what is not done said plainly. Pietro publishes: the version is 0.3.0, 1.0 is kept for the end of the first months with users, and he has the account on PyPI (27 December 2026). Its post, `release.3`, comes with it and says what happened since 0.2, with the snow globe and the sound of snow; the Nim forum hears of narry then (27 December 2026). The history of the post *The build-up, replayed* is read again (`history.py` in its data folder), so that its slider ends at this release.",
           "done_when": "`nimble install narry` and `uv add narry` give the same version in a clean folder, and the examples of the guide run on both.",
           "needs": [
-            "milestone-7"
+            "milestone-7",
+            "home-for-users"
           ],
           "status": "planned"
         }
@@ -1863,6 +1873,18 @@
         "Whether a plotting library comes after them, with Pixie (https://github.com/treeform/pixie) to draw: an idea of Pietro's for the future, not for now (27 December 2026). Plotting libraries are hard, and Pixie already has doors for Python and JavaScript."
       ],
       "steps": [
+        {
+          "id": "plan-7",
+          "needs": [
+            "complete-release"
+          ],
+          "kind": "plan",
+          "title": "The plan for the first months",
+          "gives": "What people said about narry in its first weeks, and what is done about it.",
+          "what": "The step that opens the phase (decision 0050), and it waits: it is written when people have had some weeks with 0.3.0, or when Pietro asks for it. It reads what they said, on the forum, in issues and in their programs, and chooses among the steps that wait here, and new ones. It says what still stands between narry and 1.0, name by name. It looks at the list of side quests too.",
+          "done_when": "The post says what was asked for and by how many, which steps are done next and which are dropped, and what 1.0 waits for.",
+          "status": "planned"
+        },
         {
           "id": "python-doors",
           "kind": "research",
@@ -1973,6 +1995,15 @@
           "gives": "What stops a coding agent that has never seen narry, and a guide that answers it.",
           "what": "The helpers that tried the guide first knew the project's rules. Pietro wants to try more ignorant agents too, on his Mac, where Claude Code is signed in (27 December 2026). Three new processes, each in an empty folder with one program of skills/narry/evals/ and the guide, and the same three without the guide, so that what the guide is worth can be counted. `tools/skillevals.nim` judges what they write. What stops them goes into the guide or, better, out of the library.",
           "done_when": "Six programs written by agents that knew nothing of narry are judged, with and without the guide, and each thing that stopped them has a line in the guide or a change in the library.",
+          "status": "planned"
+        },
+        {
+          "id": "shorter-rules",
+          "kind": "tooling",
+          "title": "Shorter rules for agents",
+          "gives": "The rules every thread reads, a third as long, with the rest where it is needed.",
+          "what": "Found by the look back at phase 6. AGENTS.md is read whole by every thread, and it grew to six times the length of its first evening. What every step needs stays there: how a step goes, who merges, what waits for Pietro, what never to do. What only some need (a loop of the CPU backend, the referee, a post, the benchmark) moves to files of their own that it names, one for each kind of work, as `docs/porting.nim` is for nimaki. A rule that a check already enforces becomes the name of the check. The stage gets the same shape.",
+          "done_when": "AGENTS.md is under 6,000 words, no rule is lost without being named, and three steps made afterwards did not miss one that had moved.",
           "status": "planned"
         }
       ]
@@ -2576,7 +2607,7 @@
         ],
         "kind": "side",
         "title": "Sand on a plate",
-        "what": "Proposed by What linear algebra and Fourier transforms are for. Chladni drew a bow along a plate strewn with sand in 1787, and the sand ran to the lines that stay still. Napoleon's academy offered a prize for the mathematics, which Sophie Germain won in 1816, and Ritz computed the figures in 1909. The lines are where an eigenvector of the plate is zero. A slider for the pitch, the figure for each, and why two notes of the same pitch can give many figures.",
+        "what": "Proposed by What linear algebra and Fourier transforms are for. Chladni drew a bow along a plate strewn with sand in 1787, and the sand ran to the lines that stay still. Napoleon's academy offered a prize for the mathematics, which Sophie Germain won in 1816, and Ritz computed the figures in 1909. The lines are where an eigenvector of the plate is zero. A slider for the pitch, the figure for each, and why two notes of the same pitch can give many figures. It takes in the quest The lowest tones of a big drum: a plate has thousands of points and eigh finds every tone when a dozen are wanted, and Lanczos' walk finds the lowest few without writing the table down, as SciPy's eigsh does. How large a plate can a browser tune?",
         "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
         "status": "planned"
       },
@@ -2885,17 +2916,6 @@
         "title": "Gauss had it in 1805",
         "what": "Proposed by What linear algebra and Fourier transforms are for. The fast transform is known from Cooley and Tukey's paper of 1965. Heideman, Johnson and Burrus found it in a text Gauss wrote about 1805, to follow the asteroids Pallas and Juno, printed only after his death and in Latin. What Gauss did, on his own numbers, what the others between him and 1965 did, and why it was found so many times: a history, for the step that builds narry's own.",
         "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
-        "status": "planned"
-      },
-      {
-        "id": "side-big-drum",
-        "needs": [
-          "linalg-factor"
-        ],
-        "kind": "side",
-        "title": "The lowest tones of a big drum",
-        "what": "Proposed by Two drums that sound the same. The table of a drum of 825 points has 680,625 numbers, nearly all 0, and eigh finds all 825 tones when a dozen are wanted. Lanczos' walk finds the lowest few and never writes the table: it only asks what the table does to a vector, which for a skin is four slices and a subtraction. It is what SciPy's eigsh does. How large a drum can a browser tune, and how many roundings does the walk forgive?",
-        "done_when": "The post ships, its code runs when the page is built, its tones agree with eigh on the drums small enough for both, it reads the sources it names before it tells their story, and it says what it taught narry.",
         "status": "planned"
       },
       {
