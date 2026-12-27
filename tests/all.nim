@@ -14,6 +14,7 @@ import test_orders
 import test_functions
 import test_operators
 import test_withnumbers
+import test_vectorize
 import test_indexing
 import test_elementwise
 import test_complex

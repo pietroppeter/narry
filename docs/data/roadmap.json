@@ -41,7 +41,7 @@
       "id": "M7",
       "title": "Complete, for Nim and for Python",
       "after": "6",
-      "proof": "One version of the complete library installs in a clean project from Nim's package list and from Python's, runs the examples of the user guide, and passes scikit-learn's array API tests; the effort article and the retrospective are on the site; and the stage is in a form the next library can start from."
+      "proof": "The complete library, as it will be released, installs in a clean project as a Nim package and as a Python one, runs the examples of the user guide, and passes scikit-learn's array API tests; the effort article and the retrospective are on the site; and the stage is in a form the next library can start from."
     }
   ],
   "phases": [
@@ -1642,16 +1642,20 @@
           "gives": "A way to carry your own function of one number over a whole array, as NumPy's `vectorize` does.",
           "what": "Found by Which piece of SciPy: a special function needs a formula of its own for each number, and written as a loop it was nine times as fast as with arrays, but narry has no way to carry a function of one number over an array. NumPy has the ufunc and `vectorize`. To decide: the name, whether the function is known when the program is built (then C can put it in the loop) or is a value, how many arrays it takes and how they broadcast, the dtype of the answer, and what a recording backend does. The special functions of SciPy that more models need, the logarithm of the gamma function first, stand on it. Pietro wants it in the library (27 December 2026): it is what other libraries call lifting, or mapping. A name that a user types is hard to change after the announcement, so the step first writes a few real functions with each way to say it, and its decision record waits for him.",
           "done_when": "The incomplete gamma function of docs/devlog/data/which_piece_of_scipy/ is written with it, as fast as the loop typed by hand within a tenth, with broadcasting, on the three targets.",
-          "status": "planned"
+          "status": "done",
+          "owner": "Set up the narry stage",
+          "post": "every-number",
+          "pr": 375
         },
         {
           "id": "agents-guide",
           "kind": "tooling",
           "title": "A guide for agents that use narry",
           "gives": "What a coding agent needs to know to write a program with narry: the idioms, the traps, and where the rest is.",
-          "what": "A living page for a coding agent asked to write a program with narry, as the page For agents building narry is for one changing the library: how to add it to a project, the few idioms to follow, the traps agents meet, and where the Reference and the user guide answer the rest. It holds what those pages do not say and copies neither. From Docs that agents can read (decision 0031): it is written as a skill, skills/narry/SKILL.md; the page is that file rendered, as For agents building narry is AGENTS.md rendered, the same file installs in an agent (the repository as a plugin, as tabelline), and a rule enters it with a case that fails without it. A step down the road (Pietro, 24 December 2026): it comes after the user guide, when there is enough to use.",
+          "what": "A living page for a coding agent asked to write a program with narry, as the page For agents building narry is for one changing the library: how to add it to a project, the few idioms to follow, the traps agents meet, and where the Reference and the user guide answer the rest. It holds what those pages do not say and copies neither. From Docs that agents can read (decision 0031): it is written as a skill, skills/narry/SKILL.md; the page is that file rendered, as For agents building narry is AGENTS.md rendered, the same file installs in an agent (the repository as a plugin, as tabelline), and a rule enters it with a case that fails without it. A step down the road (Pietro, 24 December 2026): it comes after the user guide, when there is enough to use. Tried first by helpers of the thread that writes it, which know the project's rules; agents that know nothing of narry try it on Pietro's Mac later (27 December 2026), and the guide does not wait for them.",
           "done_when": "The page builds, its examples run in CI, an agent that has only the page writes a small program that compiles on Nim and on Nimony, and the page has its card on the home page under Use it.",
-          "status": "planned"
+          "status": "started",
+          "owner": "Set up the narry stage"
         },
         {
           "id": "build-up-replayed",
@@ -1712,7 +1716,7 @@
         },
         {
           "id": "performance-review",
-          "kind": "research",
+          "kind": "performance",
           "title": "How fast is narry, before 0.3",
           "gives": "One picture of how fast narry is, for each way to run it and each kind of work, and how it got there.",
           "what": "Asked by Pietro (27 December 2026): a big performance post that reviews everything before the release, with the benchmarks run again, also on his Mac, and a high level view of the backends, the targets and the use cases. And the history of what got faster, and what made it so. The backends are the CPU's, Arraymancer's tensors and the GPU; the targets Nim 2, Nimony, JavaScript and Python. Beside the operations of the page Benchmark it times whole programs, on the same commit, and runs the same programs on the library as it was at each release and at the steps that changed its speed. The page Benchmark gets the new runs. The final runs wait for the last change of speed of the phase, every-number.",
@@ -1724,12 +1728,12 @@
           "status": "started"
         },
         {
-          "id": "complete-release",
-          "kind": "release",
-          "title": "The release of the complete library, 0.3.0",
-          "gives": "Version 0.3.0, one for Nim and for Python, rehearsed first on each system.",
-          "what": "One version for Nim and for Python. A rehearsal first: the wheels and the package installed in a clean folder on each system, the examples of the user guide run on both. Then the notes, and what is not done said plainly. Pietro publishes: the version is 0.3.0, 1.0 is kept for the end of the first months with users, and he has the account on PyPI (27 December 2026). Its post, `release.3`, comes with it and says what happened since 0.2, with the snow globe and the sound of snow; the Nim forum hears of narry then (27 December 2026).",
-          "done_when": "`nimble install narry` and `uv add narry` give the same version in a clean folder, and the examples of the guide run on both.",
+          "id": "milestone-7",
+          "kind": "plan",
+          "title": "Milestone M7: complete, for Nim and for Python",
+          "gives": "The proof that the library is complete, the look back at the phase, and what comes after, before the release goes out.",
+          "what": "The post that closes the phase's work and the build-up (decision 0042): the proof, the steps and the side quests of the phase, the look back, and what the upkeep starts with. It comes before the release (Pietro, 27 December 2026), so what it finds can still be mended in 0.3.0. So its proof is a rehearsal: the wheels and the package of the commit to release, installed in a clean folder on each system, with the examples of the user guide run on both. And the awkward lines that programs met, each changed or kept on purpose before the release: `full(5, 0.5)` is refused where `zeros(5)` is not.",
+          "done_when": "The milestone is shown on the page, with the rehearsal, and the home page turns to its users.",
           "needs": [
             "performance-review",
             "python-package",
@@ -1740,23 +1744,23 @@
             "largest-on-a-mac",
             "wide-elsewhere",
             "every-number",
-            "page-words"
+            "page-words",
+            "last-names",
+            "the-stage",
+            "home-for-users",
+            "agents-guide"
           ],
           "status": "planned"
         },
         {
-          "id": "milestone-7",
-          "kind": "plan",
-          "title": "Milestone M7: complete, for Nim and for Python",
-          "gives": "The proof that the library is complete, the look back at the phase, and what comes after.",
-          "what": "The post that closes the phase and the build-up (decision 0042): the proof, the steps and the side quests of the phase, the look back, and what the upkeep starts with.",
-          "done_when": "The milestone is shown on the page, and the home page turns to its users.",
+          "id": "complete-release",
+          "kind": "release",
+          "title": "The release of the complete library, 0.3.0",
+          "gives": "Version 0.3.0, one for Nim and for Python, rehearsed first on each system.",
+          "what": "One version for Nim and for Python, rehearsed in the milestone's post. The notes, and what is not done said plainly. Pietro publishes: the version is 0.3.0, 1.0 is kept for the end of the first months with users, and he has the account on PyPI (27 December 2026). Its post, `release.3`, comes with it and says what happened since 0.2, with the snow globe and the sound of snow; the Nim forum hears of narry then (27 December 2026).",
+          "done_when": "`nimble install narry` and `uv add narry` give the same version in a clean folder, and the examples of the guide run on both.",
           "needs": [
-            "last-names",
-            "complete-release",
-            "the-stage",
-            "home-for-users",
-            "agents-guide"
+            "milestone-7"
           ],
           "status": "planned"
         }
@@ -1825,11 +1829,11 @@
         },
         {
           "title": "Everything ready",
-          "why": "The release, then the milestone; the announcement goes out on Pietro's word.",
+          "why": "The milestone, which looks back and rehearses the release, then the release itself; the announcement goes out with it, on Pietro's word.",
           "steps": [
             "performance-review",
-            "complete-release",
-            "milestone-7"
+            "milestone-7",
+            "complete-release"
           ],
           "side": [
             "side-town-under-a-finger"
@@ -1845,7 +1849,8 @@
       "outline": true,
       "open": [
         "How long the phase lasts: a number of months, or until a number of weeks pass without a name that had to change.",
-        "Which library comes next, algy or learny.", "Whether a plotting library comes after them, with Pixie (https://github.com/treeform/pixie) to draw: an idea of Pietro's for the future, not for now (27 December 2026). Plotting libraries are hard, and Pixie already has doors for Python and JavaScript."
+        "Which library comes next, algy or learny.",
+        "Whether a plotting library comes after them, with Pixie (https://github.com/treeform/pixie) to draw: an idea of Pietro's for the future, not for now (27 December 2026). Plotting libraries are hard, and Pixie already has doors for Python and JavaScript."
       ],
       "steps": [
         {
@@ -1947,6 +1952,18 @@
           "what": "Proposed by Docs that agents can read (option C, for the living pages; decision 0031 took option B and leaves this one open). The user guide and the other living pages are also served as Markdown, each named in the head of its page and linked from llms.txt, with a button on the page to copy it, as Great Docs, ExDoc and pkgdown do. Each block of docs/blocks.nim says how it is written in Markdown. The dated posts stay as they are.",
           "done_when": "The living pages have a Markdown twin that reads well without the page, the button copies it, and a new block cannot be added without its Markdown.",
           "status": "planned"
+        },
+        {
+          "id": "guide-tried",
+          "needs": [
+            "agents-guide"
+          ],
+          "kind": "tooling",
+          "title": "The guide for agents, tried by newcomers",
+          "gives": "What stops a coding agent that has never seen narry, and a guide that answers it.",
+          "what": "The helpers that tried the guide first knew the project's rules. Pietro wants to try more ignorant agents too, on his Mac, where Claude Code is signed in (27 December 2026). Three new processes, each in an empty folder with one program of skills/narry/evals/ and the guide, and the same three without the guide, so that what the guide is worth can be counted. `tools/skillevals.nim` judges what they write. What stops them goes into the guide or, better, out of the library.",
+          "done_when": "Six programs written by agents that knew nothing of narry are judged, with and without the guide, and each thing that stopped them has a line in the guide or a change in the library.",
+          "status": "planned"
         }
       ]
     }
@@ -1997,6 +2014,7 @@
         "kind": "side",
         "title": "Three arrays from first principles: classic, GPU, tracer",
         "what": "What an array is, built three times from nothing: a classic array (a buffer, a shape, strides), a GPU array (the data lives elsewhere and every operation is a request), and a tracer (no data at all: operations are recorded and compiled later). Small enough to read whole, and the reason narry's concepts are split as they are.",
+        "gives": "What an array is, built three times from nothing: in memory, on a GPU, and as a recording with no numbers at all.",
         "done_when": "The post ships, each of the three runs on the page as far as a page can run it, and it says what it taught narry.",
         "status": "planned",
         "next": 1
@@ -2329,6 +2347,20 @@
         "status": "planned"
       },
       {
+        "id": "side-formula-landscape",
+        "needs": [
+          "every-number"
+        ],
+        "kind": "side",
+        "title": "Type a formula, see its landscape",
+        "what": "Asked by Pietro (27 December 2026). The reader types a formula of x and y and sees it as a coloured picture, to move and zoom with a finger. It is the first real use of the step A function of one number, for a whole array. The question to settle first: Nim compiles a program before it is run, so how does a formula typed in a page become a function? A small parser gives a tree, and the tree can be walked once for whole arrays, or once for every number; the post builds both and times them.",
+        "gives": "Type a formula of x and y, and see its hills and valleys in colour, to move and zoom with a finger.",
+        "done_when": "The post ships, a formula typed on a phone becomes a picture that moves and zooms with a finger, a formula with a mistake says where the mistake is, the ways to run a typed formula are timed, and it says what it taught narry.",
+        "owner": "Type a formula, see its landscape",
+        "status": "planned",
+        "next": 4
+      },
+      {
         "id": "side-formula-slope",
         "kind": "side",
         "title": "A formula that knows its slope",
@@ -2426,6 +2458,7 @@
         "kind": "side",
         "title": "Seven products instead of eight",
         "what": "Proposed by A matrix product that fits the cache. In 1969 Volker Strassen found that two tables of 2 by 2 need seven multiplications, not eight, and so can large tables, cut in four again and again. The story and the trick from scratch, on narry's views; from which size it wins, and what it does to the last digits.",
+        "gives": "Strassen's trick of 1969: two tables multiplied with fewer products, from which size it wins, and what it costs in digits.",
         "done_when": "The post ships, its code runs when the page is built, and it says what it taught narry.",
         "status": "planned",
         "next": 5

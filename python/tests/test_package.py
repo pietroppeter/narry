@@ -174,7 +174,7 @@ def test_eight_threads_on_the_same_arrays():
 def test_the_examples_of_the_readme(tmp_path, monkeypatch):
     readme = (Path(__file__).parents[1] / "README.md").read_text(encoding="utf-8")
     examples = re.findall(r"```python\n(.*?)```\n```text\n(.*?)```", readme, re.S)
-    assert len(examples) == 5
+    assert len(examples) == 6
     monkeypatch.chdir(tmp_path)
     for code, printed in examples:
         out = io.StringIO()
@@ -284,6 +284,22 @@ def test_a_block_is_read_and_written():
     assert (np.asarray(x) == a).all()
     with pytest.raises(ValueError):
         xp.ix_([[1, 2]], [0])
+
+
+def test_vectorize_as_numpys():
+    def step(a, b): return a - b if a > b else a + b
+    a, b = np.arange(12).reshape(3, 4), np.linspace(-1, 1, 4)
+    for x, y in [(a, b), (a.T, 2), (b, 0.5), (a % 3 == 0, a), (a.astype(np.uint8), a), (b * 1j + b, b)]:
+        f = (lambda a, b: a * b + 1) if np.iscomplexobj(x) else step
+        want = np.vectorize(f)(x, y)
+        got = xp.vectorize(f)(xp.asarray(x), xp.asarray(y) if isinstance(y, np.ndarray) else y)
+        name = "int64" if want.dtype == np.dtype(int) else want.dtype.name       # NumPy's own whole number has 32 bits in a web page
+        assert got.dtype.name == name and (np.asarray(got) == want).all()
+    assert xp.vectorize(step)(xp.asarray(b, dtype=xp.float32), 1.0).dtype is xp.float32
+    assert xp.vectorize(lambda t: t > 1)(xp.asarray(b)).dtype is xp.bool
+    with pytest.raises(ValueError):
+        xp.vectorize(step)(xp.zeros((0, 2)), 1.0)
+    assert xp.vectorize(step, otypes=[xp.float64])(xp.zeros((0, 2)), 1.0).shape == (0, 2)
 
 
 @pytest.mark.parametrize("weighed", [False, True])

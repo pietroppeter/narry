@@ -64,7 +64,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   the work has a side quest beside it. The plan checks that everything the phase's milestone
   counts belongs to a step: seven names of the core belonged to none in phase 2. The order is the phase's `order` in the roadmap; a step
   added while the phase runs is added there too.
-- **A phase ends with its milestone step** (decision 0042; Pietro, 24 December 2026). The last step of a phase is of kind `plan` and is named
+- **A phase ends with its milestone step** (decision 0042; Pietro, 24 December 2026). The last step of a phase, before the release if it ends with one (Pietro, 27 December 2026), is of kind `plan` and is named
   after the milestone (`milestone-2`). Its post does four things: it shows the milestone
   reached, with the proof run on the page; it lists what the phase built, its steps and its side quests, each side
   quest with its link and a line on what it found; it looks back at the phase (what went well, what
@@ -159,6 +159,8 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   one adds its tables to `tools/decompositions.py` first. **Put back, a wrong small value passes** when the table has far larger numbers: `eig`'s tables hold their exact eigenvalues and how far a
   rounding moves each (`exact_eigenvalues`), and a rounding is counted beside the part of the table it belongs to, never beside the whole. A walk that looks for values that are nothing asks beside its neighbours as well as beside the whole
   table, or it never ends on a table whose values are all equal.
+- **`vectorize` is in `src/narry/everynumber.nim`** (decision 0132), plain Nim outside the backends too. Its body is a template for each count of arguments, because Nimony has another type for a
+  function that holds something, and checks a generic before it knows the types. The overloads for floats alone are what lets `vectorize(sin, x)` choose among functions of one name: keep them.
 - **Systems of equations are in `src/narry/systems.nim`**: `solve`, `inv`, `det`, `slogdet` and `cholesky` cut a table in halves, down to 16 columns, and what stands between
   the halves is one product (`minusProduct`), the library's own on the CPU backend. So a faster product makes them faster, and their speed is looked for there first. A new solver on triangles uses `down` and `up`. They are
   judged by `tests/test_systems.nim`: an answer is put back and must give what was asked, and a determinant is compared with the exact one, made with fractions, within how far
@@ -815,6 +817,7 @@ src/narry/              the library; version.nim has the version
   complexkernels.nim    the same for complex numbers (ported)
   complexnumbers.nim    one complex number in a program: `1 + 2'j`, its arithmetic, its text
   functions.nim         the functions of the standard, written once
+  everynumber.nim       vectorize: a function of one number over whole arrays
   linalg.nim            the linalg extension's sums and products: outer, cross, trace, matrixPower, the norms
   decompositions.nim    qr, eigh, svd, cholesky, the values alone, pinv and matrixRank, solve, inv, det and slogdet: plain Nim, for every backend
   factors.nim           the solvers under them, on one table (ported in part from LAPACK)
@@ -842,6 +845,7 @@ narry.nimble            the package, for Nim 2; CHANGELOG.md the releases
 tests/                  tests; tests/all.nim runs them all: Nim, Nimony, JavaScript
 tests/test_withnumbers.nim  a number in every function of two arrays, on every backend
 tests/test_dlpack.nim   parcels there and back and as C would fill them, the kinds of an error, the sign of a NaN
+tests/test_vectorize.nim  a function of one number over an array, on every backend
 tests/test_copies.nim   on JavaScript: no operation copies the numbers it has just made
 tests/test_short_rows.nim  the largest, smallest and sum of rows of 1 to 40 numbers, against one number at a time
 tests/test_triangles.nim  solveTriangular and choSolve beside SciPy's cases and the plain version, on every backend

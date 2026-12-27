@@ -1,7 +1,7 @@
 ## The data the living pages share: the roadmap (`docs/data/roadmap.json`). Pages read it here,
 ## so the home page, the roadmap and the side quests always agree. The coverage map joins it with the reference
 ## (step `reference` of the roadmap).
-import std/[json, os, strutils, tables]
+import std/[algorithm, json, os, strutils, tables]
 import blocks
 
 type
@@ -153,23 +153,38 @@ func status*(p: Phase): Status =
     if s.status != stPlanned: return stStarted
   stPlanned
 
-proc atAGlance*(phases: seq[Phase], roadmap = "", unfold = false): seq[PhaseTile] =
+proc atAGlance*(phases: seq[Phase], roadmap = "", sideQuests = "", unfold = false): seq[PhaseTile] =
   ## The phases for `nbPhases`, each linked to its section of the roadmap page (`roadmap` is the way there);
   ## with `unfold`, each has its posts too, as the devlog counts them (`postPhases`), and its steps that are not done.
   ## A tile has the kind of the step's post, as in the devlog: a step planned as `build` may end in a post on `performance`.
   ## Not when the post is a side quest: a step of a phase was planned, and the side quests are counted beside them.
+  ## A side quest gets its phase when it is done (`beside`). Until then it is shown in the phase under way when it is
+  ## under way too, or on the short list (`next`), in that order; the others are ideas, and with `sideQuests`, the way
+  ## to their page, that phase says how many there are.
   let posts = devlogPosts()
   var written: Table[string, string]
   for post in posts:
     if post.kind != "side": written[post.slug] = post.kind
   let phaseOf = if unfold: postPhases() else: initTable[string, string]()
   let along = loadAlong().steps
+  var underWay = ""     # the first phase that has begun and is not done
+  for p in phases:
+    if underWay.len == 0 and p.status == stStarted: underWay = p.id
+  var coming: seq[Step]
+  var ideas = 0
+  for quest in along:
+    if quest.status == stPlanned and quest.next == 0: inc ideas
+    elif quest.status != stDone: coming.add quest
+  coming.sort(proc (a, b: Step): int = cmp((a.status == stPlanned, a.next), (b.status == stPlanned, b.next)))
   for p in phases:
     doAssert p.gives.len > 0, "roadmap.json: phase " & p.id & " needs `gives`: what it gives a reader, in a line"
     var tile = PhaseTile(title: p.title, gives: p.gives, status: p.status,
                          href: roadmap & "#" & slugify("Phase " & p.id & ": " & p.title))
     for quest in along:
-      if quest.status == stDone and quest.beside == p.id: tile.quests.add quest.post
+      if quest.status == stDone and quest.beside == p.id: tile.quests.add (stDone, quest.post, quest.title, "")
+    if p.id == underWay:
+      for quest in coming: tile.quests.add (quest.status, "", quest.title, quest.gives)
+      if sideQuests.len > 0 and ideas > 0: tile.ideas = ($ideas & " more ideas for side quests", sideQuests)
     for s in p.steps:
       tile.steps.add (written.getOrDefault(s.post, s.kind), s.status, s.post, s.title, s.gives)
       if s.status == stStarted: tile.now.add s.title

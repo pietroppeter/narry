@@ -1,0 +1,11 @@
+# The name of the function that calls yours for every number.
+- at: 2026-12-27 12:52
+  phase: 6
+  about: functions
+  context: "A function of one number over a whole array worked on the three targets. NumPy, JAX and R call it vectorize, Nim's lists and Arraymancer map."
+  decision: "It is vectorize(f, x, y), and xp.vectorize(f)(x, y) in Python."
+  kind: design
+  weight: ok
+  asked: "Call the function that runs yours on every number `vectorize`, or `map`?"
+  record: "0132"
+  source: T7BxXdcyr9bH6HiaSu9cwp

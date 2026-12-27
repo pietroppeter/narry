@@ -1,0 +1,132 @@
+{
+ "about": "Nanoseconds a number, by target, function and size, the best of three passes. Written by measure.sh.",
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "Nim 2": {
+  "gammainc, vectorize": {
+   "100": 32.63,
+   "100000": 44.577
+  },
+  "gammainc, by hand": {
+   "100": 42.76,
+   "100000": 44.29
+  },
+  "gammainc, arrays": {
+   "100": 2600.11,
+   "100000": 363.615
+  },
+  "bump, vectorize": {
+   "100": 9.12,
+   "100000": 5.878
+  },
+  "bump, by hand": {
+   "100": 9.62,
+   "100000": 5.933
+  },
+  "bump, arrays": {
+   "100": 39.14,
+   "100000": 7.16
+  },
+  "polynomial, vectorize": {
+   "100": 6.48,
+   "100000": 2.439
+  },
+  "polynomial, by hand": {
+   "100": 5.84,
+   "100000": 2.607
+  },
+  "polynomial, arrays": {
+   "100": 12.19,
+   "100000": 0.614
+  }
+ },
+ "Nimony": {
+  "gammainc, vectorize": {
+   "100": 54.34,
+   "100000": 60.827
+  },
+  "gammainc, by hand": {
+   "100": 58.39,
+   "100000": 58.767
+  },
+  "gammainc, arrays": {
+   "100": 1817.49,
+   "100000": 449.58
+  },
+  "bump, vectorize": {
+   "100": 9.33,
+   "100000": 5.709
+  },
+  "bump, by hand": {
+   "100": 7.71,
+   "100000": 6.719
+  },
+  "bump, arrays": {
+   "100": 25.34,
+   "100000": 7.351
+  },
+  "polynomial, vectorize": {
+   "100": 4.88,
+   "100000": 2.377
+  },
+  "polynomial, by hand": {
+   "100": 4.23,
+   "100000": 2.628
+  },
+  "polynomial, arrays": {
+   "100": 6.56,
+   "100000": 0.752
+  }
+ },
+ "JavaScript": {
+  "gammainc, vectorize": {
+   "100": 172.11,
+   "100000": 185.925
+  },
+  "gammainc, by hand": {
+   "100": 177.18,
+   "100000": 258.095
+  },
+  "gammainc, arrays": {
+   "100": 9823.47,
+   "100000": 3851.472
+  },
+  "bump, vectorize": {
+   "100": 64.89,
+   "100000": 42.998
+  },
+  "bump, by hand": {
+   "100": 68.7,
+   "100000": 55.682
+  },
+  "bump, arrays": {
+   "100": 107.88,
+   "100000": 48.881
+  },
+  "polynomial, vectorize": {
+   "100": 58.96,
+   "100000": 36.76
+  },
+  "polynomial, by hand": {
+   "100": 55.15,
+   "100000": 51.419
+  },
+  "polynomial, arrays": {
+   "100": 38.63,
+   "100000": 11.141
+  }
+ },
+ "Python": {
+  "gammainc, SciPy": {
+   "100": 40.35,
+   "100000": 41.965
+  },
+  "bump, np.vectorize": {
+   "100": 144.98,
+   "100000": 120.741
+  },
+  "bump, xp.vectorize": {
+   "100": 476.72,
+   "100000": 250.977
+  }
+ }
+}
