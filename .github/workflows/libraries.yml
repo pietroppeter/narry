@@ -1,0 +1,101 @@
+name: Ready-made libraries
+
+# Builds narry's CPU backend as a static library (src/narry/buildlibrary.nim) for each system, and checks it there: a C program that uses
+# all of it, and the whole suite of narry linked to it in place of compiling the backend. When Pietro publishes a release, the
+# files are attached to it (the page Backends says how a program uses one).
+on:
+  pull_request:
+    paths:
+      - "src/narry/buildlibrary.nim"
+      - "src/narry/capi.nim"
+      - "src/narry/narry.h"
+      - "src/narry/backends/linked.nim"
+      - "tests/library/**"
+      - "tools/library.nim"
+      - "tools/librarytest.sh"
+      - ".github/workflows/libraries.yml"
+  release:
+    types: [published]
+  workflow_dispatch:
+
+concurrency:
+  group: libraries-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  library:
+    name: library, ${{ matrix.system }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: linux-x86_64, runner: ubuntu-24.04 }
+          - { system: linux-aarch64, runner: ubuntu-24.04-arm }
+          - { system: macos-arm64, runner: macos-26 }
+          - { system: macos-x86_64, runner: macos-15-intel }
+          - { system: windows-x86_64, runner: windows-2025 }
+    defaults:
+      run:
+        shell: bash
+    env:
+      NIM_HOME: ${{ github.workspace }}/build/nim
+      # the build of Nim 2.4.4, the NIM of reference/PIN, so that a tag always gives the same files
+      NIM_NIGHTLY: 2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9
+      NIM_PREFIX: nim-2.4.4-
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: |
+          sh tools/setup.sh --only-nim
+          echo "$NIM_HOME/bin" >> "$GITHUB_PATH"
+
+      - name: Build the library
+        run: |
+          version=$(sed -n 's/^version *= "\(.*\)"/\1/p' narry.nimble)
+          name=libnarry-$version-${{ matrix.system }}
+          nim r --hints:off tools/library.nim --out:"build/$name"
+          cp LICENSE NOTICE "build/$name"
+          mkdir -p build/files
+          tar -czf "build/files/$name.tar.gz" -C build "$name"
+          ls -l build/files
+          echo "LIBRARY=build/$name" >> "$GITHUB_ENV"
+
+      - name: A C program with it
+        run: sh tools/librarytest.sh c
+
+      - name: narry's tests with it
+        run: sh tools/librarytest.sh nim
+
+      # Alpine has another C library (musl): the same file serves it
+      - name: The C program on Alpine
+        if: runner.os == 'Linux'
+        run: |
+          docker run --rm -v "$PWD:/narry" -w /narry alpine:3 sh -c "apk add -q gcc musl-dev && \
+            gcc -std=gnu11 -I $LIBRARY tests/library/client.c $LIBRARY/libnarry.a -o /tmp/client -lm && /tmp/client"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: library-${{ matrix.system }}
+          path: build/files/*.tar.gz
+
+  release:
+    if: github.event_name == 'release'
+    needs: library
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write   # to attach files to the release
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: library-*
+          merge-multiple: true
+      - run: gh release upload "$TAG" *.tar.gz --clobber --repo "$GITHUB_REPOSITORY"
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

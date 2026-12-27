@@ -1,0 +1,5 @@
+way build first again kilobytes
+source debug 5.0 2.9 2700
+source release 15.4 2.8 1847
+library debug 1.6 1.2 2216
+library release 2.6 1.2 2007
