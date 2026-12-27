@@ -16,6 +16,13 @@ site's Decisions page).
 - **`gpuStrict(true)`** makes an operation that the GPU backend has no kernel for fail, with its name, where it is otherwise done by the processor without a word (decision 0121, accepted).
 - **The same backend in a web page**, on the GPU of the reader, for a program compiled with `nim js` (`narry/pages`: `await gpuReady()`, `await arrive(y)`; decision 0125, proposed; the post *A GPU in a page*). An experiment: its words may change.
 - **The examples keep the dtype of their data**: a logistic regression or an optimiser given `float32` computes and answers in `float32`, where it turned everything into `float64`.
+- **DLPack** (`import narry/dlpack`, for programs in C): `toDlpack` hands an array to another library, and `fromDlpack` takes one, with no number copied; `dlpackDevice` says where the numbers are.
+  They were the last three names of the standard still missing (the post *The last names*).
+- **An error says whether the call or the numbers are at fault**: `e.kind` is `aeCall`, or `aeNoAnswer` for a table with no inverse or not positive (decision 0126, proposed).
+- **`pinv` and `matrixRank` take a tolerance for each table of a stack**: `rtol` can be an array.
+- **`signbit` and `copysign` read the sign of a NaN**, as NumPy does, except in JavaScript, which does not show it. A NaN counted as positive before.
+- **`tanh` and `tan` of a complex number with a zero and an infinity or a NaN, and `acosh` of `0 + NaN j`**, keep the half of the answer that is known, as the standard asks. The zero in `tanh(∞ + 2j)` has the sign of the 2 (decision 0127, proposed).
+- **An answer is never written over memory that was borrowed.** `f(x) + 1` could reuse the numbers of an array that C had lent through `narry_borrow`.
 - **An operation that fails gives back all its memory on Nim 2.** One that a backend refused, such as `n ^ -1` with whole numbers, kept 32 bytes each time.
 - **`acosh` of a number below -1 is NaN with every C library.** On Alpine Linux, whose C library is musl, it was a number.
 

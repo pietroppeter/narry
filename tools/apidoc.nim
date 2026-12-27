@@ -438,7 +438,7 @@ func indexJson*(api: seq[ApiModule]): JsonNode =
   for m in api:
     var names = newJArray()
     for s in m.symbols:
-      names.add %*{"name": s.name, "kind": s.kind, "summary": s.doc.firstSentence}
+      names.add %*{"name": s.name, "summary": s.doc.firstSentence}      # its kind is in the module's file: with it, this one is too long for an agent
     result.add %*{"name": m.name, "path": m.path, "summary": m.doc.firstSentence,
                   "markdown": m.name.fileName & ".md", "json": m.name.fileName & ".json", "symbols": names}
 

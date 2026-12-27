@@ -241,6 +241,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   A check that can fail has a twin that answers (`promote` beside `resultType`, `has`,
   `supports`). A test asserts a failure with `fails(expression)`, and its body is a procedure
   marked `canFail`, called inside a `try` (`tests/test_backends.nim` shows how).
+- A failure of the numbers, where the call was right, is `fail(message, aeNoAnswer)` (decision 0126): no inverse, not positive, did not settle. Everything else is a plain `fail(message)`.
 - Run the tests on Nimony both ways before pushing a change to what can fail:
   `sh tools/nimonytest.sh` and `NIMONY_FLAGS=-d:narryStop sh tools/nimonytest.sh`.
 - **A backend answers a few requests, and the functions are written with them.** Beyond
@@ -320,6 +321,8 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   - No exception leaves `capi.nim`, and no call works outside its `turn`. Run `sh tools/librarytest.sh` after a change to it: a C program, and the suite on Nim and on Nimony.
   - It also compiles to WebAssembly, without threads (`docs/devlog/data/our_loops_in_webassembly/build.sh`; the post *Our loops in WebAssembly*). **An array whose numbers live outside
     JavaScript is never given back while a page computes without a pause**: say who frees it before building such a backend, or copy the numbers in and out for the few requests that do much work on each (decision 0119).
+- **Borrowed memory belongs to its lender**: `buf.lent` keeps `isFree` false, so an answer is never written over it. An address is an `int` in `firstNumber` and `borrow`, because a `pointer` of Nimony's is never nil.
+- **Sharing with NumPy and PyTorch is checked from their side** by `docs/devlog/data/the_last_names/python/both_ways.py`, and the standard's own tests by `everywhere.sh` beside it: run both after a change to `dlpack.nim`.
 - **New memory is not zeros.** `newBuffer(dtype, n)` gives numbers the caller must write, every one; ask for
   `zeros = true` when some stay as they are.
 - **What `nim js` copies.** `result = f(x)` copies the seq or the object `f` has just made, field by field; so does an `if`
@@ -793,6 +796,7 @@ src/narry/              the library; version.nim has the version
   brackets.nim          indexing with brackets, as Nim writes it, with masks and positions: read and written
   random.nim            random numbers: NumPy's RandomState, the same draws from the same seed (ported)
   oneloop.nim           oneLoop(): one loop for a whole formula, on Nimony, for a module that asks (not imported by the entry point)
+  dlpack.nim            toDlpack, fromDlpack: an array's numbers shared with another library, on C (not imported by the entry point)
   draw.nim              draw and drawText: an array as SVG or as text (not imported by the entry point)
   compat/               what differs by compiler or target: failing.nim, single.nim, syntax.nim, printing.nim, floattext.nim,
                         maths.nim (expm1, log1p, a power as C says it), backends.nim (the macro declareBackends; its body is backendsbody.nim),
@@ -804,6 +808,7 @@ src/narry/              the library; version.nim has the version
 narry.nimble            the package, for Nim 2; CHANGELOG.md the releases
 tests/                  tests; tests/all.nim runs them all: Nim, Nimony, JavaScript
 tests/test_withnumbers.nim  a number in every function of two arrays, on every backend
+tests/test_dlpack.nim   parcels there and back and as C would fill them, the kinds of an error, the sign of a NaN
 tests/test_copies.nim   on JavaScript: no operation copies the numbers it has just made
 tests/test_short_rows.nim  the largest, smallest and sum of rows of 1 to 40 numbers, against one number at a time
 tests/test_triangles.nim  solveTriangular and choSolve beside SciPy's cases and the plain version, on every backend

@@ -65,7 +65,7 @@ proc binaryFloat*(op: BinaryOp; a, b: float): float {.inline.} =
   of bAtan2: result = arctan2(a, b)
   of bHypot: result = hypot(a, b)
   of bLogaddexp: result = logAddExp(a, b)
-  of bCopysign: result = withSignOf(a, (if hasMinus(b): -1.0 else: 1.0))
+  of bCopysign: result = withSignOf(a, (if signBit(b): -1.0 else: 1.0))
   else: result = 0.0
 
 # Three operations whose answer for two float32 is not the float64 answer rounded: they take
@@ -218,7 +218,7 @@ proc askFloat*(op: UnaryOp; a: float): bool {.inline.} =
   ## ```
   if op == uIsnan: result = a != a
   elif op == uIsinf: result = abs(a) == Inf
-  elif op == uSignbit: result = hasMinus(a)
+  elif op == uSignbit: result = signBit(a)
   else: result = a - a == 0.0
 
 # --- signed integers, held in an int64 -------------------------------------------------------

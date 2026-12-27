@@ -6,6 +6,7 @@
 ## program changes. Compiled by Nim 2 and by Nimony, for C only.
 import ../dtypes, ../values, ../scalars, ../ops, ../shapes, ../concepts, ../version
 import ../compat/[failing, rows, owners]
+from ../compat/numbers import Release
 include ../compat/canfail
 
 when defined(nimony):
@@ -38,6 +39,8 @@ proc narry_strides(a: Handle; answer: Ints) {.importc, cdecl.}
 proc narry_offset(a: Handle): int64 {.importc, cdecl.}
 proc narry_load(dtype, ndim: cint; shape: Ints; numbers: pointer): Handle {.importc, cdecl.}
 proc narry_values(a: Handle; numbers: pointer): cint {.importc, cdecl.}
+proc narry_data(a: Handle): int {.importc, cdecl.}
+proc narry_borrow(dtype, ndim: cint; shape, strides: Ints; numbers: int; writeable: cint; release: Release; owner: pointer): Handle {.importc, cdecl.}
 proc narry_copy(a: Handle): Handle {.importc, cdecl.}
 proc narry_fill(dtype, ndim: cint; shape: Ints; s: ptr Scalar): Handle {.importc, cdecl.}
 proc narry_unary(op: cint; a: Handle): Handle {.importc, cdecl.}
@@ -199,6 +202,10 @@ proc scatter*(a: var CpuArray; places: CpuArray; axis, axes: int; b: CpuArray) {
   done(narry_scatter(h(a), h(places), cint(axis), cint(axes), h(b)))
 proc writeable*(a: CpuArray): bool = narry_writeable(h(a)) == 1'i32
 proc lock*(a: var CpuArray) = narry_lock(h(a))
+
+proc firstNumber*(a: CpuArray): int = narry_data(h(a))
+proc borrow*(d: DType; shape, strides: seq[int]; numbers: int; writeable: bool; release: Release; owner: pointer): CpuArray {.canFail.} =
+  taken(narry_borrow(cint(ord(d)), cint(shape.len), ints(shape), ints(strides), numbers, code(writeable), release, owner))
 
 # ---- Viewed
 

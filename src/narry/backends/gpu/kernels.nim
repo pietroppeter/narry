@@ -69,7 +69,9 @@ proc formula*(op: UnaryOp; d: DType): string =
     of uIsnan: result = "u32(is_nan(a))"
     of uIsinf: result = "u32(is_inf(a))"
     of uIsfinite: result = "u32(size_bits(a) < 0x7f800000u)"
-    of uSignbit: result = "u32(has_minus(a))"
+    of uSignbit:
+      when defined(js): result = "u32(seen_minus(a))"
+      else: result = "u32(minus(a))"
     else: discard
   else:
     case op
@@ -99,7 +101,9 @@ proc formula*(op: BinaryOp; d: DType): string =
     of bAtan2: result = "c_atan2(a, b)"
     of bHypot: result = "c_hypot(a, b)"
     of bLogaddexp: result = "c_logaddexp(a, b)"
-    of bCopysign: result = "c_copysign(a, b)"
+    of bCopysign:
+      when defined(js): result = "seen_copysign(a, b)"
+      else: result = "c_copysign(a, b)"
     of bNextafter: result = "c_nextafter(a, b)"
     of bMaximum: result = "c_maximum(a, b)"
     of bMinimum: result = "c_minimum(a, b)"

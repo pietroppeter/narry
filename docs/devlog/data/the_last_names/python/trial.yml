@@ -1,0 +1,36 @@
+# The workflow that ran everywhere.sh and both_ways.py on GitHub's machines for the post; it was in .github/workflows for an hour.
+name: The Python try-out on each system
+on:
+  push:
+    branches: [claude/project-thread-qu1sg0]
+jobs:
+  trial:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04-arm, nim: linux_arm64.tar.xz}
+          - {os: macos-15, nim: macosx_arm64.tar.xz}
+          - {os: macos-15-intel, nim: macosx_x64.tar.xz}
+          - {os: windows-2025, nim: windows_x64.zip}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults: {run: {shell: bash}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: |
+          url=https://github.com/nim-lang/nightlies/releases/download/2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9
+          mkdir -p nimdir; cd nimdir
+          curl -sSfL --retry 5 --retry-all-errors -o nim.archive "$url/nim-2.4.4-${{ matrix.nim }}"
+          case "${{ matrix.nim }}" in *.zip) 7z x -y nim.archive > /dev/null;; *) tar -xJf nim.archive;; esac
+          export PATH="$PWD/$(ls -d nim-*/ | head -1)bin:$PATH"
+          cd ..; nim --version | head -1; gcc --version | head -1
+          bash docs/devlog/data/the_last_names/python/everywhere.sh "$PWD/../ev"
+          py=../ev/venv/bin/python; [ -f "$py" ] || py=../ev/venv/Scripts/python.exe
+          uv pip install -q --python "$py" torch || echo "no PyTorch for this system"
+          export PYTHONPATH="$PWD/../ev/pkg" PYTHONIOENCODING=utf-8
+          "$py" docs/devlog/data/the_last_names/python/corners.py
+          "$py" docs/devlog/data/the_last_names/python/both_ways.py
+      - if: always()
+        run: tail -n 25 ../ev/*.txt || true

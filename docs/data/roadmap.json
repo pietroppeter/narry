@@ -1517,10 +1517,12 @@
           "id": "last-names",
           "kind": "build",
           "title": "The last names, and errors with a kind",
-          "what": "Found by the plan of this phase, which ran the tests of the Array API standard on the Python try-out on five systems. What fails there and passes with NumPy: the names of DLPack, by which two array libraries hand memory to each other (`__dlpack__`, `__dlpack_device__`, `from_dlpack`: the last three planned names of the coverage map); `pinv` and `matrixRank` with a tolerance for each table; the sign of a NaN; and corners of `tanh`, `acosh` and `expm1` of complex numbers, which are right on one system and wrong on another, because they come from the C library of the system. And one thing scikit-learn needs: a kind of error of its own for a table that has no inverse, today told only by its words. DLPack has no meaning in JavaScript: say there what a program gets.",
+          "what": "Found by the plan of this phase, which ran the tests of the Array API standard on the Python try-out on five systems. What fails there and passes with NumPy: the names of DLPack, by which two array libraries hand memory to each other (`__dlpack__`, `__dlpack_device__`, `from_dlpack`: the last three planned names of the coverage map); `pinv` and `matrixRank` with a tolerance for each table; the sign of a NaN; and corners of `tanh` and `acosh` of complex numbers. On some systems NumPy misses the same corners, because it asks the C library of the system for them, so the count changes with the system; narry's formulas are its own. And one thing scikit-learn needs: a kind of error of its own for a table that has no inverse, today told only by its words. DLPack has no meaning in JavaScript: say there what a program gets.",
           "done_when": "On every system the standard's own tests fail only where NumPy's do, the cases are in the referee, a program can ask which kind of error it caught on the three targets, and the coverage map has no planned name left.",
           "owner": "Set up the narry stage",
-          "status": "started"
+          "status": "done",
+          "post": "the-last-names",
+          "pr": 340
         },
         {
           "id": "python-package",

@@ -20,7 +20,7 @@ const notTimed = {
   "asarray": "from a sequence of ten numbers only", "emptyLike": "as `empty`", "fullLike": "as `full`", "onesLike": "as `ones`",
   "broadcastShapes": "arithmetic on two short lists", "canCast": "a look in a table", "finfo": "a look in a table",
   "iinfo": "a look in a table", "isdtype": "a look in a table", "resultType": "a look in a table",
-  "matrixTranspose": "`t.T`", "arrayNamespaceInfo": "no computation", "uniqueAll": "",
+  "matrixTranspose": "`t.T`", "arrayNamespaceInfo": "no computation", "fromDlpack": "it copies no number", "uniqueAll": "",
   # in tools/bench since the step Products, norms and what needs no decomposition: timed from the next run on
   "diagonal": "next run", "trace": "next run", "outer": "next run", "cross": "next run", "matrixPower": "next run",
   "vectorNorm": "next run", "matrixNorm": "next run"}

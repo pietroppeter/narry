@@ -34,6 +34,11 @@ proc hasMinus*(x: float): bool {.inline.} =
     # both questions are asked of every number, as bytes, so that a loop has nothing to jump over
     result = (uint8(x == x) and uint8(copySign(1.0, x) < 0.0)) == 1'u8
 
+proc signBit*(x: float): bool {.inline.} =
+  ## The bit of the sign of `x`, a NaN's included. JavaScript does not show the sign of a NaN: there the answer is false.
+  when defined(js): result = hasMinus(x)
+  else: result = copySign(1.0, x) < 0.0
+
 proc withSignOf*(x, y: float): float {.inline.} =
   ## `x` with the sign of `y`, a zero's included. On C it moves one bit, with no test to jump over.
   when defined(js): result = (if hasMinus(x) == hasMinus(y): x else: -x)

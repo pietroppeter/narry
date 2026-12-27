@@ -18,9 +18,10 @@ fn is_nan(x: f32) -> bool { return size_bits(x) > 0x7f800000u; }
 fn is_inf(x: f32) -> bool { return size_bits(x) == 0x7f800000u; }
 fn is_zero(x: f32) -> bool { return size_bits(x) == 0u; }
 fn minus(x: f32) -> bool { return (bits(x) >> 31u) == 1u; }
+fn seen_minus(x: f32) -> bool { return minus(x) && !is_nan(x); }        // in a page, where nobody can say what sign a NaN arrived with
 fn sign_of(y: f32, x: f32) -> f32 { return num((bits(y) & 0x7fffffffu) | (bits(x) & 0x80000000u)); }
-fn has_minus(x: f32) -> bool { return minus(x) && !is_nan(x); }        // of what is not a number the sign says nothing
-fn c_copysign(x: f32, y: f32) -> f32 { return num(size_bits(x) | select(0u, 0x80000000u, has_minus(y))); }
+fn c_copysign(x: f32, y: f32) -> f32 { return num(size_bits(x) | select(0u, 0x80000000u, minus(y))); }
+fn seen_copysign(x: f32, y: f32) -> f32 { return num(size_bits(x) | select(0u, 0x80000000u, seen_minus(y))); }
 fn nan() -> f32 { return num(not_a_number); }
 fn inf() -> f32 { return num(infinite); }
 
