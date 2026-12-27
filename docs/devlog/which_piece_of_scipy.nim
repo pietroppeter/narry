@@ -123,13 +123,13 @@ nbCode:
   echo found.x[20, _]            # half way through: the five are not in the same place
   echo sum(found.nfev, axis = 0) # how often each orbit asked
 
-let still = found.nit[20, _][_, newaxis] > arange(toInt(max(found.nit)))
 nbText: """
 where `kepler` is
 """ & code("questions.nim", "proc kepler") & """
 The problems that are done are taken out of every array, and the others go on:
 """
 nbFigure "**Half way through the year on the five orbits, one a row, the Earth's on top; a column is a look.** Dark tiles are problems still open. After the last dark tile of a row the problem has left the arrays.":
+  let still = found.nit[20, _][_, newaxis] > arange(toInt(max(found.nit)))
   draw(still, numbers = false, header = false)
 
 nbText: &"""

@@ -184,16 +184,22 @@ Until Pietro answers, nothing moves. The first three stretches are the same in a
 
 nbNote("""
 **1. How large is the phase?** A, B or C, in [Three sizes](#three-sizes). We suggest A.
+
+**Pietro's answer**, 27 December 2026: A. The other steps are now [phase 7, the upkeep](../../roadmap/#phase-7-the-upkeep).
 """, nkQuestion, "The size of the phase")
 
 nbNote("""
 **2. Which number has the complete release?** We suggest **0.3.0**, and to keep **1.0** for the end of the first months with users, in which what one types can still change. Then the number itself says when that is over.
 
 The other way: 1.0 now, because the standard is complete. Then a change of a name after it needs a 2.0.
+
+**Pietro's answer**, 27 December 2026: yes, 0.3.0. It is in the step for [the release](../../roadmap/#phase-6-the-complete-library-for-nim-and-for-python).
 """, nkQuestion, "The version")
 
 nbNote("""
 **3. An account on PyPI**, Python's list of packages, where narry will be published. The name `narry` is free there today, as are `algy` and `learny`. Only the person who has the account can take it, and nothing is needed before the package is ready.
+
+**Pietro's answer**, 27 December 2026: he has an account.
 """, nkQuestion, "The name in Python's list")
 
 nbText: """
