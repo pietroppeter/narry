@@ -1,12 +1,12 @@
 // Opens the playground in Safari on a Mac, runs every program, and prints what the page says of each:
-//   sudo safaridriver --enable; node safari.mjs FOLDER_OF_THE_SITE [iphone]
-// With `iphone` it is the Safari of the iPhone simulator that comes with Xcode.
+//   sudo safaridriver --enable; node safari.mjs FOLDER_OF_THE_SITE [iphone]     # or the site's address in place of the folder
+// With `iphone` it is the Safari of the iPhone simulator that comes with Xcode, which must have started: xcrun simctl bootstatus 'iPhone 16' -b
 import http from 'http';
 import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
 import { spawn } from 'child_process';
-const site = path.resolve(process.argv[2]);
+const live = /^http/.test(process.argv[2]), site = path.resolve(process.argv[2]);
 const kinds = { html: 'text/html', mjs: 'text/javascript', js: 'text/javascript', wasm: 'application/wasm', css: 'text/css', json: 'application/json' };
 const server = http.createServer((ask, answer) => {
   let file = path.join(site, decodeURIComponent(ask.url.split(/[?#]/)[0]));
@@ -22,7 +22,7 @@ const call = async (method, where, body) => {
   if (answer.value && answer.value.error) throw new Error(answer.value.message);
   return answer.value;
 };
-const session = await call('POST', '/session', { capabilities: { alwaysMatch: process.argv[3] === 'iphone' ? { browserName: 'safari', platformName: 'iOS', 'safari:useSimulator': true, 'safari:deviceType': 'iPhone' } : { browserName: 'safari' } } });
+const session = await call('POST', '/session', { capabilities: { alwaysMatch: process.argv[3] === 'iphone' ? { browserName: 'safari', platformName: 'iOS', 'safari:useSimulator': true, 'safari:deviceType': 'iPhone', ...(process.env.PHONE ? { 'safari:deviceUDID': process.env.PHONE } : {}) } : { browserName: 'safari' } } });
 console.log('Safari', session.capabilities.browserVersion, session.capabilities.platformName, session.capabilities['safari:deviceName'] || '');
 const here = '/session/' + session.sessionId;
 const page = script => call('POST', here + '/execute/sync', { script, args: [] });
@@ -64,7 +64,7 @@ async function apart() {
 }
 let failed = false;
 try {
-  await call('POST', here + '/url', { url: 'http://localhost:8124/playground/' });
+  await call('POST', here + '/url', { url: (live ? process.argv[2] : 'http://localhost:8124/') + 'playground/' });
   const names = await page('return [...document.querySelectorAll(".app-programs button")].map(b => b.textContent)');
   const text = () => page('return document.querySelector(".app-where").textContent');
   const until = async test => { for (let k = 0; k < 150; k++) { const t = await text(); if (test(t)) return t; await wait(200); } return 'nothing after 30 s: ' + await text(); };
