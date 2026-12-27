@@ -1687,7 +1687,9 @@
           "gives": "When the library is complete, this page turns to who uses it: things built with narry, how to install it, where to start.",
           "what": "Proposed by Pietro (26 December 2026). While the library is built, the home page helps people follow along: it opens with the phases and how far each is. When the library is complete, it turns to who uses it. It opens with a hero that shows off the cool things built with narry, mostly side quests (Pietro, 27 December 2026): the snow globe, the drums, a planet found in a star's light, the game of life on a GPU, each a picture that moves or answers, and a link to how it was made. Then a few lines of code, how to install it and where to start, and where to send feedback. The phases leave the home page and stay on the Roadmap.",
           "done_when": "The home page shows what narry can do before it says how it was made, the hero shows at least three things built with it and is quick to load on a phone, the phases are only on the Roadmap, and Pietro has seen it on a phone. It goes live with the release.",
-          "status": "planned"
+          "status": "done",
+          "owner": "Set up the narry stage",
+          "pr": 397
         },
         {
           "id": "effort-article",
