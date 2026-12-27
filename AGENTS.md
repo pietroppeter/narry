@@ -431,10 +431,14 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   drawing. It writes its own digits for a float, so the three targets draw the same text:
   keep it free of `$` on a float. A drawing has classes and no colour for its tiles;
   `drawCss()` has the rules, on CSS variables, and `docs/theme.nim` maps them to the tokens.
-- A page shows a drawing with `nbFigure "caption": draw(a, memory = true)`: the picture, then
-  the code as it is written in the page, then the caption. `nbArray(a, caption)` is the short
-  form without the code, for a page that is not about drawing. A post keeps a drawing of its
+- A page shows a drawing with `nbFigure "caption": draw(a, memory = true)`: the picture, the caption, and the code as it is
+  written in the page, folded (`showFigureCode()` keeps it open, for a page about drawing). **The reader must be able to follow the code**
+  (Pietro, 27 December 2026): an array it names is declared in the figure or in a block of code of the page, and the page does not build
+  otherwise. `nbArray(a, caption)` is the short form without the code. A post keeps a drawing of its
   own only for what the library does not draw.
+- **A page can run Python** beside Nim: `import ../python`, then `nbPython` (the post *The last names*). It is for a post that shows narry and
+  a Python library on the same numbers; the page's building then needs `python3` with NumPy, which `tools/setup.sh` installs. A block starts with
+  the line `# Python`, so that a reader sees which language it is.
 - **An operator is a function under another name** (`src/narry/operators.nim`): `a + b`
   is `add(a, b)`, and it adds nothing but the spelling. A number on either side becomes an
   array with no axes of the dtype NumPy gives it (`beside`): the array's own, `float64` for a

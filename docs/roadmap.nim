@@ -77,7 +77,7 @@ for phase in phases & @[along]:
       text.add "Open:\n\n"
       for q in phase.open: text.add &"- {q}\n"
     nbText: text
-    nbNote("A goal and a milestone (Pietro agreed to the outlines on 24 December 2026, and gave phases 5 and 6 a new subject on 26 December). Its steps are written when the phase before it nears its end, and the outline itself is looked at again whenever the roadmap is. A step listed here was planned earlier and moved to this phase: it waits for the phase to start.", nkInfo, "An outline")
+    nbNote("A goal, and the questions it leaves open. The outline is looked at again whenever the roadmap is. A step listed here was planned earlier and moved to this phase: it waits for the phase to start.", nkInfo, "An outline")
     if phase.steps.len == 0: continue
     nbText: "Already planned for this phase:\n"
   else:

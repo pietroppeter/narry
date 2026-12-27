@@ -61,6 +61,7 @@ nbInit
 nb.doc.filename = docsDir / "guide" / "index.html"
 nb.usePage(section = "User guide", title = "User guide · narry", homeHref = "../", markdown = "index.md",
            description = "How to use narry: make an array, read and change it with brackets, compute with operators and functions, and why the syntax is what it is.")
+showFigureCode()
 
 nbTitle "", "From import narry to a formula", &"""
 How to make an array, read it, change it and compute with it, in about fifteen minutes.

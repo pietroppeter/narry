@@ -8,6 +8,7 @@ import narry/draw
 
 nbInit
 nb.usePost()
+showFigureCode()
 nb.builtWith("src/narry/draw.nim", "The drawing module itself, whole, as it is today.")
 nb.builtWith("tests/test_draw.nim", "Its tests, run on Nim, on Nimony and on JavaScript.")
 
