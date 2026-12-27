@@ -1,14 +1,16 @@
 ## The matrix product in blocks, at each width of register the processor has, gives the bits of the plain loops: on
-## floats that are not whole numbers, where the order of the additions shows. Only where the product can be wide
-## (Nim 2 on C with gcc or clang, a processor of Intel's or AMD's) and is compiled with the program; elsewhere this
-## file has nothing to run.
+## floats that are not whole numbers, where the order of the additions shows. Only where the product can be wide (C, on
+## a processor of 64 bits of Intel's, AMD's or ARM's) and is compiled with the program; elsewhere this file has nothing
+## to run.
+import std/assertions
+import narry
 import narry/backends/cpu/product
 when wideHere and not defined(narryLibrary):
-  import narry
+  include narry/compat/canfail
 
-  proc same(a, b: Array): bool = a.dtype == b.dtype and a.shape == b.shape and toBool(all(a == b))
+  proc same(a, b: Array): bool {.canFail.} = a.dtype == b.dtype and a.shape == b.shape and toBool(all(a == b))
 
-  proc check() =
+  proc check() {.canFail.} =
     let rng = randomState(1968)
     let widest = wideLanes()
     var products = 0
@@ -26,8 +28,8 @@ when wideHere and not defined(narryLibrary):
             let plain = left ∙ right
             for lanes in [4, 8]:
               setWideLanes(lanes)
-              doAssert same(plain, left ∙ right), $dtype & " " & $shape & " at " & $wideLanes() & " lanes"
-              products += 1
+              assert same(plain, left ∙ right), $dtype & " " & $shape & " at " & $wideLanes() & " lanes"
+              products = products + 1
     # a number that is not one: where it lands in a block or a tile must not matter
     let a = rng.uniform(-2.0, 2.0, [30, 20])
     let b = rng.uniform(-2.0, 2.0, [20, 25])
@@ -37,7 +39,10 @@ when wideHere and not defined(narryLibrary):
     let plain = a ∙ b
     setWideLanes(widest)
     let wide = a ∙ b
-    doAssert toBool(all((plain == wide) or (isnan(plain) and isnan(wide))))
-    doAssert products > 0
+    assert toBool(all((plain == wide) or (isnan(plain) and isnan(wide))))
+    assert products > 0
 
-  check()
+  when failuresCanBeCaught:
+    try: check()
+    except ArrayError as e: assert false, e.msg
+  else: check()
