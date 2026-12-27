@@ -1,12 +1,12 @@
 // Opens the playground in Safari on a Mac, runs every program, and prints what the page says of each:
-//   sudo safaridriver --enable; node safari.mjs FOLDER_OF_THE_SITE [iphone]
-// With `iphone` it is the Safari of the iPhone simulator that comes with Xcode.
+//   sudo safaridriver --enable; node safari.mjs FOLDER_OF_THE_SITE [iphone]     # or the site's address in place of the folder
+// With `iphone` it is the Safari of the iPhone simulator that comes with Xcode, which must have started: xcrun simctl bootstatus 'iPhone 16' -b
 import http from 'http';
 import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
 import { spawn } from 'child_process';
-const site = path.resolve(process.argv[2]);
+const live = /^http/.test(process.argv[2]), site = path.resolve(process.argv[2]);
 const kinds = { html: 'text/html', mjs: 'text/javascript', js: 'text/javascript', wasm: 'application/wasm', css: 'text/css', json: 'application/json' };
 const server = http.createServer((ask, answer) => {
   let file = path.join(site, decodeURIComponent(ask.url.split(/[?#]/)[0]));
@@ -22,12 +22,21 @@ const call = async (method, where, body) => {
   if (answer.value && answer.value.error) throw new Error(answer.value.message);
   return answer.value;
 };
-const session = await call('POST', '/session', { capabilities: { alwaysMatch: process.argv[3] === 'iphone' ? { browserName: 'safari', platformName: 'iOS', 'safari:useSimulator': true, 'safari:deviceType': 'iPhone' } : { browserName: 'safari' } } });
+const session = await call('POST', '/session', { capabilities: { alwaysMatch: process.argv[3] === 'iphone' ? { browserName: 'safari', platformName: 'iOS', 'safari:useSimulator': true, 'safari:deviceType': 'iPhone', ...(process.env.PHONE ? { 'safari:deviceUDID': process.env.PHONE } : {}) } : { browserName: 'safari' } } });
 console.log('Safari', session.capabilities.browserVersion, session.capabilities.platformName, session.capabilities['safari:deviceName'] || '');
 const here = '/session/' + session.sessionId;
 const page = script => call('POST', here + '/execute/sync', { script, args: [] });
 // How many colours a part of the page has, counted on a photograph of it that the browser takes: what a reader sees, not what the page thinks it drew.
-const photograph = async element => pixels(Buffer.from(await call('GET', here + '/element/' + Object.values(element)[0] + '/screenshot'), 'base64'));
+const photograph = async element => {
+  const name = Object.values(element)[0];
+  if (process.argv[3] !== 'iphone') return pixels(Buffer.from(await call('GET', here + '/element/' + name + '/screenshot'), 'base64'));
+  // the phone photographs only what is on its screen, so the piece is cut out of that
+  const [left, top, right, bottom, across] = await call('POST', here + '/execute/sync', { script: 'arguments[0].scrollIntoView({ block: "start", behavior: "instant" }); const r = arguments[0].getBoundingClientRect(); return [r.left, Math.max(0, r.top), r.right, Math.min(innerHeight, r.bottom), innerWidth]', args: [element] });
+  await wait(500);
+  const all = pixels(Buffer.from(await call('GET', here + '/screenshot'), 'base64')), scale = all.wide / across, at = x => Math.round(x * scale);
+  const rows = all.rows.slice(at(top), at(bottom)).map(r => r.subarray(at(left) * all.each, at(right) * all.each));
+  return { rows, each: all.each, wide: at(right) - at(left), high: rows.length };
+};
 const colours = async element => { const { rows, each } = await photograph(element); return new Set(rows.flatMap(r => Array.from({ length: r.length / each }, (_, i) => r.readUIntBE(i * each, 3)))).size; };
 function pixels(png) {
   const wide = png.readUInt32BE(16), high = png.readUInt32BE(20), each = (png[24] / 8) * (png[25] === 6 ? 4 : 3), data = [];
@@ -64,7 +73,7 @@ async function apart() {
 }
 let failed = false;
 try {
-  await call('POST', here + '/url', { url: 'http://localhost:8124/playground/' });
+  await call('POST', here + '/url', { url: (live ? process.argv[2] : 'http://localhost:8124/') + 'playground/' });
   const names = await page('return [...document.querySelectorAll(".app-programs button")].map(b => b.textContent)');
   const text = () => page('return document.querySelector(".app-where").textContent');
   const until = async test => { for (let k = 0; k < 150; k++) { const t = await text(); if (test(t)) return t; await wait(200); } return 'nothing after 30 s: ' + await text(); };
