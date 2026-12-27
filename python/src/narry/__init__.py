@@ -524,6 +524,9 @@ def asarray(obj, /, *, dtype=None, device=None, copy=None):
                     shape.append(len(o))
                 if shape[depth] != len(o):
                     raise ValueError("rows of different lengths")
+                if set(map(type, o)) <= {builtins.bool, int, float, complex}:
+                    flat.extend(o)
+                    return
                 for i in o:
                     walk(i, depth + 1)
             else:
@@ -880,6 +883,41 @@ def ix_(*places):
     if builtins.any(r.ndim != 1 for r in rows):
         raise ValueError("ix_ takes lists of places, with one axis each")
     return tuple(reshape(r, [r.size if i == k else 1 for i in range(len(rows))]) for k, r in enumerate(rows))
+
+
+def _plain(x):
+    """The numbers of an array in reading order, as Python's."""
+    raw, letter = memoryview(x._bytes()), x.dtype._letter
+    width = x.dtype._bits // (16 if letter == "c" else 8)
+    form = "?" if letter == "b" else {4: "f", 8: "d"}[width] if letter in "fc" else {1: "b", 2: "h", 4: "i", 8: "q"}[width]
+    row = raw.cast(form.upper() if letter == "u" else form).tolist() if x.size else []
+    return [complex(*z) for z in zip(row[::2], row[1::2])] if letter == "c" else row
+
+
+class vectorize:
+    """A function of numbers, for whole arrays: `vectorize(f)(x, y)` calls `f` once for each pair of numbers, in reading order. NumPy's name, and as with
+    NumPy it is Python's speed, not the library's. What `f` gives says the dtype, or `otypes` with one dtype in a list; floats are as precise as
+    the arrays that went in. Also a decorator."""
+    def __init__(self, f, otypes=None):
+        self.f, self.dtype = f, None if otypes is None else otypes[0]
+        self.__doc__, self.__name__ = getattr(f, "__doc__", None), getattr(f, "__name__", "vectorize")
+
+    def __call__(self, *args):
+        arrays = [a for a in args if isinstance(a, Array)]
+        device = arrays[0].device if arrays else None
+        if builtins.any(a.device != device for a in arrays):
+            raise ValueError("vectorize: the arrays are on more than one device")
+        shape = broadcast_shapes(*(a.shape for a in arrays))
+        count = math.prod(shape)
+        columns = [_plain(broadcast_to(a, shape)) if isinstance(a, Array) else itertools.repeat(a, count) for a in args]
+        answers = [self.f(*numbers) for numbers in zip(*columns)] if columns else [self.f()]
+        if self.dtype is None and not answers:
+            raise ValueError("vectorize: no numbers went in, so say the dtype of the answer: otypes=[xp.float64]")
+        y = asarray(answers, dtype=self.dtype)
+        floats = {a.dtype for a in arrays if a.dtype._letter in "fc"}
+        if self.dtype is None and floats and floats <= {_named["float32"], _named["complex64"]} and y.dtype._letter in "fc":
+            y = astype(y, _named["float32" if y.dtype._letter == "f" else "complex64"])
+        return reshape(y if device in (None, "cpu") else y.to_device(device), shape)
 
 
 from . import fft, linalg, random  # noqa: E402  (they need the names above)

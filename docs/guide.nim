@@ -537,6 +537,26 @@ front there are as many steps as items.
 example "functions/move"
 
 say """
+A function of your own that takes one number goes over a whole array with `vectorize`, as in NumPy.
+It is called once for each number, in reading order, and what it gives says the dtype of the answer. A function
+of two or three numbers takes two or three arrays, which broadcast.
+"""
+
+example "own/vectorize"
+
+say """
+Here it costs no more than the loop you would type, so it is the way to write a formula with a choice in
+it, or one that stops when it is close enough. A formula made of a few additions is faster with the operators.
+
+Your function and its form for arrays can share a name:
+"""
+
+example "own/same-name"
+
+say """
+The line with `one` is there because two functions are now called `steps`, and the compiler asks which. For a function
+of floats that gives a float it does not need to ask: `vectorize(sin, x)`.
+
 The [Reference](../api/) lists every function with an example, and the
 [Coverage map](../coverage/) says which functions of the standard are there.
 
@@ -1132,6 +1152,7 @@ there are, where Arraymancer divides by one less. Write `correction = 1` for tha
 | `np.linalg.solve(A, b)`, `np.linalg.inv(A)` | `solve(A, b)`, `inv(A)` |
 | `scipy.linalg.solve_triangular(L, b, lower=True)` | `solveTriangular(L, b)` |
 | `scipy.linalg.cho_solve((L, True), b)` | `choSolve(L, b)` |
+| `np.vectorize(f)(x, y)` | `vectorize(f, x, y)`, as fast as a loop |
 | `x ** 2` | `x ^ 2` |
 | `-x ** 2` is `-(x ** 2)` | `-x ^ 2` is `(-x) ^ 2`: write `-(x ^ 2)` |
 | `(a > 1) & (a < 4)` | `a > 1 and a < 4` |
