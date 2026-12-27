@@ -16,6 +16,10 @@ import std/[os, osproc, strutils, times]
 
 const here = currentSourcePath.parentDir
 
+# On Windows gcc reads a variable of another file through a pointer with a name of its own, `.refptr.<name>`, and the linker keeps one for each name:
+# the library would read the variables of the program's Nim. In the small model it reads the variable itself.
+const onWindows = (if defined(windows): "--passC:-mcmodel=small " else: "")
+
 proc run(command: string) =
   let (output, code) = execCmdEx(command)
   if code != 0: quit("ERROR " & command & "\n" & output)
@@ -32,7 +36,7 @@ proc buildLibrary*(folder: string; debug = false) =
   # noSignalHandler: what happens at a crash is the program's business, not the library's
   # U_FORTIFY_SOURCE: with it, some systems replace memcpy with a function that only their C library has
   run("nim c --hints:off --warnings:off --skipParentCfg:on --skipProjCfg:on --app:staticlib --noMain:on --nimMainPrefix:inside_narry_ " &
-    "-d:useMalloc -d:noSignalHandler --mm:orc --threads:on --passC:-fPIC --passC:-U_FORTIFY_SOURCE " & (if debug: "" else: "-d:release ") &
+    "-d:useMalloc -d:noSignalHandler --mm:orc --threads:on --passC:-fPIC --passC:-U_FORTIFY_SOURCE " & (if debug: "" else: "-d:release ") & onWindows &
     "--nimcache:" & q(cache) & " --path:" & q(here.parentDir) & " -o:" & q(cache / "whole.a") & " " & q(here / "capi.nim"))
   let whole = cache / "narry.o"
   var objects = ""

@@ -1150,7 +1150,7 @@ proc answer*(c: RefCase; backend: Backend; got: var RefArray; notYet, lacking: v
   else:
     result = compute(c, backend, got, notYet, lacking)
 
-const anotherLibrary = defined(macosx) or defined(js)
+const anotherLibrary = defined(macosx) or defined(windows) or defined(js)
   ## Whether `exp`, `log1p` and `pow` are not those of the C library that NumPy's answers were made with: Apple's have another last
   ## digit, and so has a browser, whose engine brings its own (Chrome's changed between two versions).
 
