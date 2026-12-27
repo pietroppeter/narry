@@ -1,6 +1,6 @@
 {
   "name": "narry",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "A skill for coding agents that write programs with narry, NumPy's array for Nim: how to work, what stops a program, and where the rest is.",
   "author": {
     "name": "Pietro Peterlongo",

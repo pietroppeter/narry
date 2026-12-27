@@ -6,20 +6,53 @@ site's Decisions page).
 
 ## Unreleased
 
-- **Arrays on a GPU from Python** (`pip install "narry[gpu]"`, then `ny.asarray(x, device="gpu")`; the page *narry in Python*; decision 0131): on a Mac, on Linux and on Windows. scikit-learn's array API tests
+## 0.3.0 (27 December 2026)
+
+The complete library, for Nim and for Python. A program written for 0.2.1 needs no edit, unless it brings numbers over from a GPU in a
+web page, which was an experiment there: `arrive` is now `fetch`.
+
+**Measured against:** the Array API standard 2025.12 and NumPy 2.5.5. **Compiles on:** Nim 2.4 or later, for C
+and for a web page (`nim js`), and Nimony at commit `fe50052` (26 December 2026).
+
+### For Nim
+
+- **`vectorize(f, x, y)`**: a function of your own that takes numbers, over whole arrays, as fast as a loop (decision 0132; the user guide).
+- **In a web page, `await fetch(y)`** brings the numbers of an array over from the GPU while the page goes on (`narry/pages`, no longer an experiment; decision 0125).
+- `full(5, 0.5)` makes a row, as `zeros(5)` does: one number in place of a shape.
+- A program can open WebGPU's library while it runs in place of linking it (`-d:narryWgpuLater`, `gpuLibrary(path)`; the page *Switches*).
+
+### For Python
+
+- **Arrays on a GPU**: `pip install "narry[gpu]"`, then `ny.asarray(x, device="gpu")`, on a Mac, on Linux and on Windows (the page *narry in Python*; decision 0131). scikit-learn's array API tests
   pass there, but the 15 that ask for numbers of 64 bits and, on a Mac, two that stop in the last digits of 32.
-- **`vectorize(f, x, y)`**: a function of your own that takes numbers, over whole arrays, as fast as a loop (decision 0132). In Python `ny.vectorize(f)(x, y)`, at Python's speed.
-- **A guide for coding agents that use narry** (the page *For agents using narry*, which is also a skill an agent installs): how to work, what stops a program, and how to port one from NumPy.
+- **narry in a web page**: the package is built for Pyodide too, the Python that PyScript runs, so a page asks for it with `"packages": ["narry"]` (the post *narry in PyScript*).
+- **`ny.vectorize(f)(x, y)`**, at Python's speed, and **`ny.bincount`**, with NumPy's name and answers.
+
+### For coding agents
+
+- **A guide for agents that write programs with narry** (the page *For agents using narry*, which is also a skill an agent installs): how to work, what stops a program, and how to port one from NumPy.
+
+### What is faster
+
+The faster loops give the same answers as before, to the last bit. How narry stands beside NumPy, on each processor and in each browser, is in the post *How fast is narry?*.
+
 - **The product of two tables is two to three times as fast on Nimony**, as on Nim 2, and up to 1.6 times on a Mac; twice for thin tables there.
 - **`max` and `min` of `float32` are two to three times as fast** on long rows, and those of `float64` a little faster.
-- **The arithmetic of `float32` is written as `float32`**, not as `float64` rounded at the end: the same bits, and about eight times fewer instructions with an older C compiler on a processor that has no `float64`, such as a Playdate's.
-- `full(5, 0.5)` makes a row, as `zeros(5)` does: one number in place of a shape.
+- **The arithmetic of `float32` is written as `float32`**, not as `float64` rounded at the end: about eight times fewer instructions with an older C compiler on a processor that has no `float64`, such as a Playdate's.
+
+### Checked in more places
+
 - **narry's tests pass in Chrome, Firefox and Safari**, and run there on every change.
-- **`ny.bincount`**, with NumPy's name and answers.
-- A Nim program can open WebGPU's library while it runs in place of linking it (`-d:narryWgpuLater`, `gpuLibrary(path)`; the page *Switches*).
-- **narry in a web page, from Python**: the package also builds for Pyodide, the Python that PyScript runs, and its tests run there. From this release on it is on PyPI with the others, so a page asks for it with `"packages": ["narry"]` (the post *narry in PyScript*).
+- Before the release, the package was installed on five systems (Linux and macOS, each on two processors, and Windows), and the examples of the user guide ran on each.
+
+### Corrected
+
 - Seeds and the ends of `randint` have their full size where an `int` has 32 bits, in a browser: `randint` with a dtype takes its ends as `int64`, and `randomState` takes a list of `uint32`.
-- **In a web page, `await fetch(y)`** brings the numbers of an array over from the GPU while the page goes on (`narry/pages`, no longer an experiment; decision 0125, accepted). In 0.2.1 it was `await arrive(y)`.
+
+### What is not done
+
+- Names and syntax can still change before 1.0, which comes at the end of the first months.
+- On a GPU, numbers have 32 bits, and what has no kernel there is done by the processor.
 
 ## 0.2.1 (27 December 2026)
 
