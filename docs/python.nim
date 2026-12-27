@@ -1,6 +1,7 @@
 ## Python in a page, for a post that shows narry and a Python library side by side: `nbPython` runs its code when the page is built, in the page's
 ## own program, and shows it with what it printed. It is nimib's `nbPython`, in the colours of the site. Python runs through
-## [nimpy](https://github.com/yglukhov/nimpy), so this module is imported only by a page that needs it; `tools/setup.sh` installs NumPy.
+## [nimpy](https://github.com/yglukhov/nimpy), so this module is imported only by a page that needs it; `tools/setup.sh` installs NumPy. A page whose Python
+## imports narry calls `narryInPython()` first.
 import std/[os, osproc, strutils]
 import nimib
 import nimpy, nimpy/py_lib
@@ -40,6 +41,16 @@ proc runPython*(code: string): string =
   ## What some Python prints. Its names stay for the next.
   let run = python()["run"]
   callObject(run, code).to(string)
+
+proc narryInPython*() =
+  ## Lets the page's Python `import narry`: this repository's, compiled when the page is built (about six seconds), not the one on PyPI.
+  const repo = currentSourcePath().parentDir.parentDir
+  let library = repo / "python/src/narry" / (when defined(macosx): "libnarry.dylib" else: "libnarry.so")
+  let (told, code) = execCmdEx(quoteShellCommand(["nim", "c", "--app:lib", "--mm:arc", "--threads:on", "-d:useMalloc", "-d:noSignalHandler",
+    "--hints:off", "--warnings:off", "--stackTrace:off", "--lineTrace:off", "--path:" & repo / "src",
+    "--nimcache:" & repo / "build/pages-python", "-o:" & library, repo / "python/library/capi.nim"]))
+  doAssert code == 0, "narry's library for Python does not compile:\n" & told
+  discard runPython("import sys; sys.path.insert(0, " & escape(repo / "python/src") & ")")
 
 proc pythonValue*(code: string): int =
   ## A whole number that Python computes.

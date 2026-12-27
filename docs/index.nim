@@ -1,7 +1,7 @@
 ## The home page, docs/index.html: what narry can do, how to start, and where to go. Where the work stands is on the Roadmap.
 import std/[json, os, strformat]
 import nimib
-import blocks, site
+import blocks, site, python
 from review import nbVersion, newNbVersion
 import narry
 
@@ -87,13 +87,17 @@ For Python, where narry's arrays work with scikit-learn, as the page [narry in P
 pip install narry
 ```
 
-```python
+"""
+
+narryInPython()
+nbPython """
 import narry as ny
 
 x = ny.linspace(0, 1, 5)
 print(ny.sum(x ** 2))
-```
+"""
 
+nbText: """
 If a coding agent writes the program, give it [the guide for agents](for-agents/).
 
 ## Where to start
