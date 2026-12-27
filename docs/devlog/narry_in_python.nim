@@ -26,7 +26,7 @@ Pietro asked for narry in Python early in the project. [A try-out](../narry-for-
 
 ## In short
 
-- **`import narry as xp` works on five systems**: Linux on two kinds of processor, Macs with Apple's chips and with Intel's, and Windows. One file serves every version of Python from 3.10 on its system.
+- **`import narry as ny` works on five systems**: Linux on two kinds of processor, Macs with Apple's chips and with Intel's, and Windows. One file serves every version of Python from 3.10 on its system.
 - **Each file is checked on the system it is for**, with {insertSep($questions, ',')} questions to which we have NumPy's answers, and with two suites of tests that are not ours: scikit-learn's and the standard's.
 - **Several threads can use the same arrays.** The try-out crashed when four of them did on the new Python that runs threads side by side.
 - **Asking from Python found mistakes that no test in Nim could see**, all in the thin layer between the two languages.
@@ -35,20 +35,20 @@ Pietro asked for narry in Python early in the project. [A try-out](../narry-for-
 ## What it looks like
 
 ```python
-import narry as xp
+import narry as ny
 import numpy as np
 
-x = xp.asarray([[2.0, 1.0], [1.0, 3.0]])
-b = xp.asarray([4.0, 7.0])
-xp.linalg.solve(x, b)       # [1.0, 2.0]
+x = ny.asarray([[2.0, 1.0], [1.0, 3.0]])
+b = ny.asarray([4.0, 7.0])
+ny.linalg.solve(x, b)       # [1.0, 2.0]
 
 a = np.arange(4.0)
 # NumPy's own numbers, not a copy
-y = xp.asarray(a, copy=False)
+y = ny.asarray(a, copy=False)
 y[0] = 10                   # a[0] is 10 too
 ```
 
-`xp` is the short name that programs written for the [Array API standard](https://data-apis.org/array-api/latest/) give to whichever array library they are handed. The package has the standard's names and no others. So it has `permute_dims`, and it does not have `transpose`, which is NumPy's. The page [narry in Python](../../in-python/) is where a user starts.
+`ny` is narry's short name, as `np` is NumPy's. Programs written for the [Array API standard](https://data-apis.org/array-api/latest/) say `xp`, for whichever array library they are handed, and narry can be that one. The package has the standard's names and no others. So it has `permute_dims`, and it does not have `transpose`, which is NumPy's. The page [narry in Python](../../in-python/) is where a user starts.
 
 ## From one language to the other
 
@@ -212,7 +212,7 @@ nbNote(&"""
 """, nkDone, "What was checked, and what was not")
 
 nbNote("""
-[Decision 0128](../../decisions/#0128-the-python-package-has-the-standard-s-names-one-lock-and-one-wheel-for-each-system) is proposed: the package has the names of the standard and no others. So there is no `xp.random`, although narry has random numbers in Nim. Should the first release have only the standard's names?
+[Decision 0128](../../decisions/#0128-the-python-package-has-the-standard-s-names-one-lock-and-one-wheel-for-each-system) is proposed: the package has the names of the standard and no others. So there is no `ny.random`, although narry has random numbers in Nim. Should the first release have only the standard's names?
 
 **Pietro's answer**, 27 December 2026: no, add all that can be useful. It is [decision 0130](../../decisions/#0130-the-python-package-has-everything-in-narry-that-is-useful-from-python), and two steps on the [roadmap](../../roadmap/#phase-6-the-complete-library-for-nim-and-for-python).
 """, nkQuestion, "For Pietro")

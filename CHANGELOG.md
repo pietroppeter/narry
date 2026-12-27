@@ -6,14 +6,14 @@ site's Decisions page).
 
 ## Unreleased
 
-- **Arrays on a GPU from Python** (`pip install "narry[gpu]"`, then `xp.asarray(x, device="gpu")`; the page *narry in Python*; decision 0131): on a Mac, on Linux and on Windows. scikit-learn's array API tests
+- **Arrays on a GPU from Python** (`pip install "narry[gpu]"`, then `ny.asarray(x, device="gpu")`; the page *narry in Python*; decision 0131): on a Mac, on Linux and on Windows. scikit-learn's array API tests
   pass there, but the 15 that ask for numbers of 64 bits and, on a Mac, two that stop in the last digits of 32.
-- **`vectorize(f, x, y)`**: a function of your own that takes numbers, over whole arrays, as fast as a loop (decision 0132). In Python `xp.vectorize(f)(x, y)`, at Python's speed.
+- **`vectorize(f, x, y)`**: a function of your own that takes numbers, over whole arrays, as fast as a loop (decision 0132). In Python `ny.vectorize(f)(x, y)`, at Python's speed.
 - **A guide for coding agents that use narry** (the page *For agents using narry*, which is also a skill an agent installs): how to work, what stops a program, and how to port one from NumPy.
 - **The product of two tables is two to three times as fast on Nimony**, as on Nim 2, and up to 1.6 times on a Mac; twice for thin tables there.
 - **`max` and `min` of `float32` are two to three times as fast** on long rows, and those of `float64` a little faster.
 - **narry's tests pass in Chrome, Firefox and Safari**, and run there on every change.
-- **`xp.bincount`**, with NumPy's name and answers.
+- **`ny.bincount`**, with NumPy's name and answers.
 - A Nim program can open WebGPU's library while it runs in place of linking it (`-d:narryWgpuLater`, `gpuLibrary(path)`; the page *Switches*).
 - **narry in a web page, from Python**: the package also builds for Pyodide, the Python that PyScript runs, and its tests run there. From this release on it is on PyPI with the others, so a page asks for it with `"packages": ["narry"]` (the post *narry in PyScript*).
 - Seeds and the ends of `randint` have their full size where an `int` has 32 bits, in a browser: `randint` with a dtype takes its ends as `int64`, and `randomState` takes a list of `uint32`.
@@ -31,8 +31,8 @@ and for a web page (`nim js`), and Nimony at commit `fe50052` (26 December 2026)
 
 - **`pip install narry`**, for Linux, macOS and Windows and any Python from 3.10 on (the page *narry in Python*; decision 0128, proposed): every name of the Array API standard, `linalg` and `fft`
   included, and arrays shared with NumPy without a copy. scikit-learn's own array API tests pass on it, on five systems.
-- **In Python, what narry has beyond the standard**: `xp.random.RandomState`, `xp.draw` and an array that shows itself in a notebook, `xp.linalg.solve_triangular` and `cho_solve`, `xp.ix_`,
-  `xp.strides` and `xp.shares_memory`.
+- **In Python, what narry has beyond the standard**: `ny.random.RandomState`, `ny.draw` and an array that shows itself in a notebook, `ny.linalg.solve_triangular` and `cho_solve`, `ny.ix_`,
+  `ny.strides` and `ny.shares_memory`.
 
 ### For Nim
 

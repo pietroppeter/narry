@@ -93,7 +93,7 @@ This is a whole page for PyScript. It takes narry's file from this site, because
 {readFile(here / "page.txt").split("-->\n", 1)[1].strip}
 ```
 
-`display` shows an array as its picture, because PyScript asks an object to draw itself, as notebooks do. There is one catch: for `xp.draw(x)`, write `display(HTML(xp.draw(x)))`, with `HTML` from `pyscript` too. What `draw` gives is also a text, and PyScript shows a text as text.
+`display` shows an array as its picture, because PyScript asks an object to draw itself, as notebooks do. There is one catch: for `ny.draw(x)`, write `display(HTML(ny.draw(x)))`, with `HTML` from `pyscript` too. What `draw` gives is also a text, and PyScript shows a text as text.
 
 ## What had to change
 
@@ -110,7 +110,7 @@ The [GPU backend](../arrays-on-a-gpu-from-python/) of the other wheels is left o
 
 narry is reached from Python with *ctypes*, which calls functions of a C library by their names. We did not expect that to work in a page, where there are no C libraries in the usual sense. It does, with no change.
 
-**Whole numbers of 32 bits.** The first run of the tests found one mistake. In a page an address has 32 bits, so Nim's `int` has 32 too, and holds numbers up to 2,147,483,647. A seed for random numbers goes up to twice that. `xp.random.RandomState()` picks a seed by itself, so it failed about every second time. Seeds, and the ends of `randint`, now have their full size everywhere. This also mended narry in JavaScript, where an `int` is as small: the cases of `randint` that we had set aside there now pass.
+**Whole numbers of 32 bits.** The first run of the tests found one mistake. In a page an address has 32 bits, so Nim's `int` has 32 too, and holds numbers up to 2,147,483,647. A seed for random numbers goes up to twice that. `ny.random.RandomState()` picks a seed by itself, so it failed about every second time. Seeds, and the ends of `randint`, now have their full size everywhere. This also mended narry in JavaScript, where an `int` is as small: the cases of `randint` that we had set aside there now pass.
 
 ## How fast
 

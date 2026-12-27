@@ -53,11 +53,11 @@ pip install narry
 ```
 
 ```python
-import narry as xp
+import narry as ny
 
-x = xp.asarray([[2.0, 1.0], [1.0, 3.0]])
-b = xp.asarray([4.0, 7.0])
-print(xp.linalg.solve(x, b))        # [1.0, 2.0]
+x = ny.asarray([[2.0, 1.0], [1.0, 3.0]])
+b = ny.asarray([4.0, 7.0])
+print(ny.linalg.solve(x, b))        # [1.0, 2.0]
 ```
 
 It has every name of the standard, takes arrays from NumPy and gives them back without a copy, and passes scikit-learn's own tests for such libraries ([narry in Python](../../in-python/), and [how it is made](../narry-in-python/)).

@@ -7,35 +7,35 @@ const
   home = "../../assets/pyodide/"
   wheel = "narry-0.2.1-py3-none-pyemscripten_2026_0_wasm32.whl"
   programs = {
-    "An array": """import narry as xp
+    "An array": """import narry as ny
 
-x = xp.reshape(xp.arange(12), (3, 4))
-print(xp.sum(x, axis=0))
+x = ny.reshape(ny.arange(12), (3, 4))
+print(ny.sum(x, axis=0))
 x * x""",
-    "Two unknowns": """import narry as xp
+    "Two unknowns": """import narry as ny
 
-table = xp.asarray([[2.0, 1.0], [1.0, 3.0]])
-right = xp.asarray([4.0, 7.0])
-xp.linalg.solve(table, right)""",
+table = ny.asarray([[2.0, 1.0], [1.0, 3.0]])
+right = ny.asarray([4.0, 7.0])
+ny.linalg.solve(table, right)""",
     "A glider": """# Run it again and again: the names stay
-import narry as xp
+import narry as ny
 
 def step(b):
-    near = sum(xp.roll(b, (i, j), axis=(0, 1))
+    near = sum(ny.roll(b, (i, j), axis=(0, 1))
                for i in (-1, 0, 1) for j in (-1, 0, 1)) - b
     born = (near == 3) | ((near == 2) & (b == 1))
-    return xp.astype(born, xp.int64)
+    return ny.astype(born, ny.int64)
 
 if "board" in globals():
     board = step(board)
 else:
-    board = xp.zeros((8, 8), dtype=xp.int64)
+    board = ny.zeros((8, 8), dtype=ny.int64)
     for i, j in [(0, 1), (1, 2), (2, 0), (2, 1), (2, 2)]:
         board[i, j] = 1
-xp.draw(board, header=False, numbers=False)""",
-    "A mistake": """import narry as xp
+ny.draw(board, header=False, numbers=False)""",
+    "A mistake": """import narry as ny
 
-xp.linalg.inv(xp.asarray([[1.0, 2.0], [2.0, 4.0]]))"""}
+ny.linalg.inv(ny.asarray([[1.0, 2.0], [2.0, 4.0]]))"""}
 
 proc load(address: cstring): Future[JsObject] {.importjs: "import(new URL(#, document.baseURI).href)".}
 proc start(module: JsObject): Future[JsObject] {.importjs: "#.loadPyodide()".}
