@@ -60,9 +60,9 @@ nbText: """
 
 - **narry's GPU backend runs in a web page**, on the GPU of the device you are reading on. It is the same backend as on a Mac, with the same kernels.
 - A page may never stop and wait, and a GPU answers later. So a page has **two ways to read numbers**: at once, while the page stands still, or later, while it goes on. Both give the same bits.
-- **A program types two new words.** `await gpuReady()` comes once, at the start. `await arrive(y)` comes before reading `y`, where the page should stay alive.
+- **A program types two new words.** `await gpuReady()` comes once, at the start. `await fetch(y)` comes before reading `y`, where the page should stay alive.
 - **Memory is the weak point.** In JavaScript a long loop that never pauses keeps every array it made. A program compiled to WebAssembly does not, and it can sleep while the page goes on.
-- The proposal is to keep it as a backend. It is [decision 0125](../../decisions/#0125-in-a-page-the-gpu-is-the-same-backend-and-numbers-come-at-once-or-later), and it waits for Pietro.
+- The proposal is to keep it as a backend. It is [decision 0125](../../decisions/#0125-in-a-page-the-gpu-is-the-same-backend-and-numbers-come-at-once-or-later), and Pietro accepted it on 27 December 2026.
 
 ## Try it
 
@@ -73,7 +73,7 @@ nbInteractive("stones", stillWater, "**Waves from two stones, computed by narry 
 
 nbHowMade """
 The formula is the whole of `waves.nim`, and it knows nothing about a page or a GPU. The arrays `x` and `y` were made on `bkGpu`, so the rest happens there, in one kernel. `stones` is the loop of the figure: it asks for the picture, waits for it with
-`arrive`, and turns the numbers into colours.
+`fetch`, and turns the numbers into colours.
 """ & codeOf("waves.nim", "ring", "water") & codeOf("app.nim", "stones")
 
 nbText: """
@@ -153,13 +153,13 @@ proc main() {.async.} =
   await gpuReady()                       # once; it fails when there is no GPU
   let x = linspace(-3.0, 3.0, 1_000_000, backend = bkGpu)
   let y = exp(-(x ^ 2))
-  await arrive(y)                        # the page goes on meanwhile
+  await fetch(y)                         # the page goes on meanwhile
   echo y                                 # the numbers are here
 
 discard main()
 ```
 
-Without the line `await arrive(y)` the program prints the same, and the page stands still until the numbers are there. So nothing written with narry has to change to run in a page. A program becomes polite with one line, where it matters.
+Without the line `await fetch(y)` the program prints the same, and the page stands still until the numbers are there. So nothing written with narry has to change to run in a page. A program becomes polite with one line, where it matters.
 
 How long does each way take? Press the button. The formula is `exp(-(x ^ 2)) * sin(3.0 * x)`.
 """
@@ -194,7 +194,7 @@ for k in 1 .. 1000:
 | the same loop | pieces of memory asked for | together | time | the page meanwhile |
 | --- | --- | --- | --- | --- |
 | `nim js`, reading at once | {once[3]} | {whole(once[4])} MB | {once[5]} ms | stands still |
-| `nim js`, with `await arrive` | {later[3]} | {whole(later[4])} MB | {later[5]} ms | goes on |
+| `nim js`, with `await fetch` | {later[3]} | {whole(later[4])} MB | {later[5]} ms | goes on |
 | WebAssembly, reading at once | {still[3]} | {whole(still[4])} MB | {still[5]} ms | stands still |
 | WebAssembly, sleeping | {sleeps[3]} | {whole(sleeps[4])} MB | {sleeps[5]} ms | goes on |
 
@@ -250,7 +250,7 @@ nbText: """
 ## What this changes for narry
 
 - `bkGpu` works in a page: `gpu.nim` takes `gpu/page.nim` there in place of wgpu-native. It is a backend like the others, and the side quests with shaders can use it.
-- The two words, `gpuReady` and `arrive`, are proposed in [decision 0125](../../decisions/#0125-in-a-page-the-gpu-is-the-same-backend-and-numbers-come-at-once-or-later). Until it is taken they are in `narry/pages`, which the Reference leaves out.
+- The two words, `gpuReady` and `fetch`, are in [decision 0125](../../decisions/#0125-in-a-page-the-gpu-is-the-same-backend-and-numbers-come-at-once-or-later). A program finds them in `narry/pages`. The second was `arrive` until [Pietro chose `fetch`](../words-for-a-gpu-in-a-page/).
 - `sh tools/page.sh TEST.nim` runs a test in a browser. Three run on every change, on the Mac that already runs the GPU tests.
 - `exp` and `expm1` in 32 bits keep their digits whatever a driver's compiler does.
 - WebAssembly for whole programs stays an idea, with its numbers written down here.

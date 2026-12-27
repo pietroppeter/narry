@@ -1,0 +1,31 @@
+# The words a page types to use the GPU.
+- at: 2026-12-27 10:05
+  phase: 6
+  about: research
+  context: "Decision 0125 proposes `await arrive(y)` to bring numbers back from the GPU in a page, and he was asked for a yes."
+  decision: "Not sure of the name, `fetch` sounds better: look first at what three.js and the other important libraries on the web call it. It is a step of this phase."
+  kind: start
+  weight: own
+  toward: research
+  asked: "Should a page read the GPU's numbers both at once and later, with `arrive`?"
+  source: JQCJtUZshV8LcMsMhXSEQw
+- at: 2026-12-27 10:31
+  phase: 6
+  about: backends
+  context: "Of nine libraries that use a GPU on the web none says `arrive`, and four say `read`, which gives the numbers back, where narry's word gives nothing back."
+  decision: "`await fetch(y)`, and not `read` or `ready`."
+  kind: design
+  weight: ok
+  asked: "Which word brings an array's numbers back from the GPU in a page?"
+  record: "0125"
+  source: JQCJtUZshV8LcMsMhXSEQw
+- at: 2026-12-27 10:36
+  phase: 6
+  about: backends
+  context: "Read at once, the GPU's numbers freeze a page for a moment; read after `await fetch(y)`, they do not. The other way was to allow only the second."
+  decision: "Both ways, so that a program runs in a page unchanged."
+  kind: design
+  weight: ok
+  asked: "Accept the rest of decision 0125, how a page reads the GPU's numbers?"
+  record: "0125"
+  source: JQCJtUZshV8LcMsMhXSEQw

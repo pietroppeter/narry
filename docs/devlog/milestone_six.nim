@@ -263,6 +263,8 @@ nbNote("""
 
 - *We suggest* both ways, so that every program written with narry runs in a page as it is.
 - *The other way*: only the second, so that nobody writes a page that stutters.
+
+**Pietro's answer** (27 December 2026): both ways. The word is now `fetch`, `await fetch(y)`, after [a look at what the others say](../words-for-a-gpu-in-a-page/).
 """, nkQuestion, "A proposed decision: a GPU in a page")
 
 nbText: """

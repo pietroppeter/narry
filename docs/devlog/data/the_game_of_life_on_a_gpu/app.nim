@@ -389,13 +389,13 @@ proc byNarry(way: proc (a: Array): Array; bits: bool; backend: Backend; side, ti
   var tile = reshape(asarray(cellsOf(small), (if bits: dtUint32 else: dtInt32), backend), [small, small])
   if bits: tile = packed(tile)
   var a = astype(tile(tile, [side div small, side div small]), dtype(tile), copy = true)
-  await arrive(a[0 .. 0, 0 .. 0])
+  await fetch(a[0 .. 0, 0 .. 0])
   let t = now()
   for k in 1 .. times:
     a = way(a)
     if k mod together == 0 or k == times:
       let one = a[0 .. 0, 0 .. 0]
-      await arrive(one)
+      await fetch(one)
       discard values(one)
   return ((now() - t) / float(times), a)
 
@@ -456,12 +456,12 @@ proc sizesFigure(root: Element; g: Gpu) {.async.} =
     var boards: seq[seq[int]]
     for b in [bkGpu, bkCpu]:
       let a = (await byNarry(bySums, false, b, 256, 100, 10))[1]
-      await arrive(a)
+      await fetch(a)
       boards.add toInts(a)
     for b in [bkGpu, bkCpu]:
       let a = (await byNarry(byBits, true, b, 256, 100, 10))[1]
       let one = unpacked(a, zeros([256, 256], dtInt32, b))
-      await arrive(one)
+      await fetch(one)
       boards.add toInts(one)
     var wrong, alive = 0
     for i in 0 ..< cells.len:

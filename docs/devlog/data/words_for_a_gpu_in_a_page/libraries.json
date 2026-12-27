@@ -1,0 +1,14 @@
+{
+  "about": "What each library calls the same two actions, read in the package it publishes on npm on 27 December 2026. `file` is where the words are written, inside the package; `week` the downloads from npm from 20 to 26 December 2026 (api.npmjs.org).",
+  "libraries": [
+    {"name": "three.js", "package": "three", "version": "0.188.0", "week": 49633995, "home": "https://github.com/mrdoob/three.js", "open": "await renderer.init()", "later": "await renderer.getArrayBufferAsync(b)", "once": "", "file": "src/renderers/common/Renderer.js"},
+    {"name": "ONNX Runtime Web", "package": "onnxruntime-web", "version": "1.31.1", "week": 9629032, "home": "https://github.com/microsoft/onnxruntime", "open": "", "later": "await t.getData()", "once": "", "file": "onnxruntime-common: dist/cjs/tensor.d.ts"},
+    {"name": "luma.gl", "package": "@luma.gl/core", "version": "10.0.7", "week": 1743202, "home": "https://github.com/visgl/luma.gl", "open": "await luma.createDevice()", "later": "await b.readAsync()", "once": "b.readSyncWebGL()", "file": "dist/api/adapter/resources/buffer.d.ts"},
+    {"name": "TensorFlow.js", "package": "@tensorflow/tfjs-core", "version": "4.22.0", "week": 1367231, "home": "https://github.com/tensorflow/tfjs", "open": "await tf.ready()", "later": "await t.data()", "once": "t.dataSync()", "file": "dist/tensor.d.ts"},
+    {"name": "Babylon.js", "package": "@babylonjs/core", "version": "9.40.0", "week": 512727, "home": "https://github.com/BabylonJS/Babylon.js", "open": "await engine.initAsync()", "later": "await b.read()", "once": "", "file": "Buffers/storageBuffer.d.ts"},
+    {"name": "TypeGPU", "package": "typegpu", "version": "0.12.12", "week": 297098, "home": "https://github.com/software-mansion/TypeGPU", "open": "await tgpu.init()", "later": "await b.read()", "once": "", "file": "core/buffer/buffer.d.ts"},
+    {"name": "PlayCanvas", "package": "playcanvas", "version": "2.25.0", "week": 182130, "home": "https://github.com/playcanvas/engine", "open": "await createGraphicsDevice(c)", "later": "await b.read()", "once": "", "file": "build/playcanvas.d.ts"},
+    {"name": "GPU.js", "package": "gpu.js", "version": "2.24.1", "week": 24036, "home": "https://github.com/gpujs/gpu.js", "open": "", "later": "await kernel(x)", "once": "kernel(x)", "file": "README.md"},
+    {"name": "jax-js", "package": "@jax-js/jax", "version": "0.1.30", "week": 1198, "home": "https://github.com/ekzhang/jax-js", "open": "await init()", "later": "await x.jsAsync()", "once": "x.js()", "file": "dist/index.d.ts"}
+  ]
+}

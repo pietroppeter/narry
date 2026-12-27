@@ -1700,7 +1700,9 @@
             "gpu-in-a-page"
           ],
           "owner": "Research names for GPU functions on the web",
-          "status": "started"
+          "status": "done",
+          "post": "words-for-a-gpu-in-a-page",
+          "pr": "361"
         },
         {
           "id": "complete-release",
