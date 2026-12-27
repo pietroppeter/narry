@@ -2329,6 +2329,20 @@
         "status": "planned"
       },
       {
+        "id": "side-formula-landscape",
+        "needs": [
+          "every-number"
+        ],
+        "kind": "side",
+        "title": "Type a formula, see its landscape",
+        "what": "Asked by Pietro (27 December 2026). The reader types a formula of x and y and sees it as a coloured picture, to move and zoom with a finger. It is the first real use of the step A function of one number, for a whole array. The question to settle first: Nim compiles a program before it is run, so how does a formula typed in a page become a function? A small parser gives a tree, and the tree can be walked once for whole arrays, or once for every number; the post builds both and times them.",
+        "gives": "Type a formula of x and y, and see its hills and valleys in colour, to move and zoom with a finger.",
+        "done_when": "The post ships, a formula typed on a phone becomes a picture that moves and zooms with a finger, a formula with a mistake says where the mistake is, the ways to run a typed formula are timed, and it says what it taught narry.",
+        "owner": "Type a formula, see its landscape",
+        "status": "planned",
+        "next": 4
+      },
+      {
         "id": "side-formula-slope",
         "kind": "side",
         "title": "A formula that knows its slope",
