@@ -1,35 +1,79 @@
 {
  "about": "The pull requests of the repository. Written by collect.py.",
- "until": "2026-12-27T14:05",
- "total": 384,
- "merged": 378,
+ "until": "2026-12-27T19:40",
+ "total": 392,
+ "merged": 390,
  "open": [
-  373,
-  376,
-  380,
-  382,
-  383,
-  384
+  385,
+  392
  ],
  "closed": [],
  "list": [
   {
-   "number": 384,
-   "created": "2026-12-27T14:03:18Z",
+   "number": 392,
+   "created": "2026-12-27T19:38:52Z",
    "merged": null,
    "closed": null
+  },
+  {
+   "number": 391,
+   "created": "2026-12-27T15:37:09Z",
+   "merged": "2026-12-27T15:46:44Z",
+   "closed": "2026-12-27T15:46:44Z"
+  },
+  {
+   "number": 390,
+   "created": "2026-12-27T14:59:44Z",
+   "merged": "2026-12-27T15:34:15Z",
+   "closed": "2026-12-27T15:34:15Z"
+  },
+  {
+   "number": 389,
+   "created": "2026-12-27T14:54:58Z",
+   "merged": "2026-12-27T15:04:50Z",
+   "closed": "2026-12-27T15:04:50Z"
+  },
+  {
+   "number": 388,
+   "created": "2026-12-27T14:54:53Z",
+   "merged": "2026-12-27T19:33:26Z",
+   "closed": "2026-12-27T19:33:26Z"
+  },
+  {
+   "number": 387,
+   "created": "2026-12-27T14:43:48Z",
+   "merged": "2026-12-27T14:59:36Z",
+   "closed": "2026-12-27T14:59:36Z"
+  },
+  {
+   "number": 386,
+   "created": "2026-12-27T14:37:46Z",
+   "merged": "2026-12-27T15:02:31Z",
+   "closed": "2026-12-27T15:02:31Z"
+  },
+  {
+   "number": 385,
+   "created": "2026-12-27T14:36:15Z",
+   "merged": null,
+   "closed": null
+  },
+  {
+   "number": 384,
+   "created": "2026-12-27T14:03:18Z",
+   "merged": "2026-12-27T14:36:00Z",
+   "closed": "2026-12-27T14:36:00Z"
   },
   {
    "number": 383,
    "created": "2026-12-27T14:02:49Z",
-   "merged": null,
-   "closed": null
+   "merged": "2026-12-27T14:21:04Z",
+   "closed": "2026-12-27T14:21:04Z"
   },
   {
    "number": 382,
    "created": "2026-12-27T13:57:24Z",
-   "merged": null,
-   "closed": null
+   "merged": "2026-12-27T14:10:07Z",
+   "closed": "2026-12-27T14:10:07Z"
   },
   {
    "number": 381,
@@ -40,8 +84,8 @@
   {
    "number": 380,
    "created": "2026-12-27T13:37:01Z",
-   "merged": null,
-   "closed": null
+   "merged": "2026-12-27T14:07:21Z",
+   "closed": "2026-12-27T14:07:21Z"
   },
   {
    "number": 379,
@@ -64,8 +108,8 @@
   {
    "number": 376,
    "created": "2026-12-27T13:08:08Z",
-   "merged": null,
-   "closed": null
+   "merged": "2026-12-27T14:36:06Z",
+   "closed": "2026-12-27T14:36:06Z"
   },
   {
    "number": 375,
@@ -82,8 +126,8 @@
   {
    "number": 373,
    "created": "2026-12-27T12:57:56Z",
-   "merged": null,
-   "closed": null
+   "merged": "2026-12-27T14:17:42Z",
+   "closed": "2026-12-27T14:17:42Z"
   },
   {
    "number": 372,
@@ -2324,6 +2368,6 @@
   "2026-12-24": 110,
   "2026-12-25": 105,
   "2026-12-26": 110,
-  "2026-12-27": 40
+  "2026-12-27": 52
  }
 }

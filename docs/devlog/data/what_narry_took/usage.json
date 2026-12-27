@@ -15,18 +15,18 @@
   }
  },
  "threads": 108,
- "coordinators": 10,
- "cost_usd": 2273.03,
+ "coordinators": 11,
+ "cost_usd": 2348.8,
  "tokens": {
-  "input": 8783574,
-  "cache_read": 3526968416,
-  "cache_write": 111099480,
-  "output": 16719413
+  "input": 8903149,
+  "cache_read": 3680400367,
+  "cache_write": 115540565,
+  "output": 17229913
  },
  "kinds": {
   "side quest": {
    "sessions": 42,
-   "cost_usd": 566.19
+   "cost_usd": 583.85
   },
   "build": {
    "sessions": 25,
@@ -34,19 +34,19 @@
   },
   "the main line": {
    "sessions": 1,
-   "cost_usd": 375.81
+   "cost_usd": 400.13
   },
   "research": {
    "sessions": 20,
-   "cost_usd": 304.79
+   "cost_usd": 318.62
   },
   "tools and site": {
    "sessions": 15,
-   "cost_usd": 263.81
+   "cost_usd": 275.49
   },
   "coordination": {
-   "sessions": 10,
-   "cost_usd": 194.18
+   "sessions": 11,
+   "cost_usd": 202.47
   },
   "release": {
    "sessions": 5,
@@ -54,19 +54,19 @@
   }
  },
  "models": {
-  "Fable 5.2": 886.47,
-  "Opus 5.6": 1404.01
+  "Fable 5.2": 883.93,
+  "Opus 5.6": 1482.32
  },
  "parts": {
-  "input": 40.2,
-  "cache_read": 705.39,
-  "cache_write": 1111.13,
-  "output": 433.76
+  "input": 40.61,
+  "cache_read": 736.08,
+  "cache_write": 1145.97,
+  "output": 443.58
  },
  "largest": [
   {
    "title": "Build narry, phase by phase",
-   "cost_usd": 375.81
+   "cost_usd": 400.13
   },
   {
    "title": "Write a post for each release",

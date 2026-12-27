@@ -1,6 +1,6 @@
 """Counts what narry took, for the post *What narry took*: the same count as for *What two releases took*, and by phase.
 
-    python3 docs/devlog/data/what_narry_took/collect.py [--until 2026-12-27T14:05] [--no-github]
+    python3 docs/devlog/data/what_narry_took/collect.py [--until 2026-12-27T19:40] [--no-github]
 
 It writes, beside itself:
   usage.json   what the sessions used, by kind of work, by model and by part, from sessions.tsv

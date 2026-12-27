@@ -1,4 +1,4 @@
-## devlog: 27 Dec 2026 14:40 research.27 | What narry took | Four days, seven phases and a hundred threads: the time and the tokens of each, beside what we had guessed on the first evening, and what we would do otherwise.
+## devlog: 27 Dec 2026 19:50 research.27 | What narry took | Four days, seven phases and a hundred threads: the time and the tokens of each, beside what we had guessed on the first evening, and what we would do otherwise.
 ## kind: research
 import std/[json, math, strformat, strutils]
 import nimib
@@ -115,7 +115,7 @@ What the table cannot say is what each phase was like.
 - **Phase 3** used the library, and is the densest. {phases[3]["threads"].getInt} threads worked in {one(phases[3]["hours"].getFloat)} hours, on examples, on version 0.1 and on Christmas morning.
 - **Phase 4** is the longest and the dearest. Linear algebra is part of it. The rest is what a library needs once it exists: a benchmark, a faster product, a C interface, a new name, and many side quests.
 - **Phase 5** put arrays on a GPU for {usd(phases[5]["cost_usd"])}, less than half of phase 4. Three steps had prepared the interface before the first kernel was written.
-- **Phase 6** finishes the last names and brings the library to Python. It has few lines of Nim in `src/`, because most of its work is packages, guides and pages.
+- **Phase 6** finishes the last names and brings the library to Python. It has few lines of Nim in `src/`, because most of its work is packages, guides, measurements and pages.
 
 ## What the work was made of
 
@@ -260,7 +260,7 @@ nbText: &"""
 **We guessed too many days.** A thread at work writes faster than {th(estimate["lines_a_day"].getInt)} lines a day, when the right answers are in a file before it starts. And days of a thread are not days of a calendar: up to {phases[4]["threads"].getInt} threads worked in the same phase.
 
 **One guess was about Pietro.** The estimate said that his time to review would be the bottleneck. It mostly was not, because the work was arranged around it. A thread merges its own pull request when the tests pass, half of them within {prs["median_minutes_to_merge"].getInt} minutes; what can be undone is done
-first and shown after; and there is always a side quest to take while a question waits for him. What did wait were names, releases, and a step about dtypes, three hours long, with the GPU waiting behind it.
+first and shown after; and there is always a side quest to take while a question waits for him. What did wait were names, releases, the last run of the benchmark, which needed his Mac, and a step about dtypes, three hours long, with the GPU waiting behind it.
 """
 
 nbNote(&"""
@@ -294,7 +294,7 @@ The looks back are where most of these came from. Each milestone post lists what
 ## What we would do otherwise
 
 1. **Plan the phases on the first day.** Phase 1 had no owner for its milestone, and took in whatever was found.
-2. **Let a stranger use it earlier.** Version 0.1 went out with six awkward lines that we already knew about. The agents who tested the library had written it, or could read all of it.
+2. **Let a newcomer try it earlier.** Version 0.1 went out with six awkward lines that we already knew about. Until then only our own threads had used the library. They had helped to build it, or could open its source when something did not work. A newcomer has only the guide, and gets stuck where we do not.
 3. **Have the benchmark earlier, and run all of it.** It came in phase 4, when most of the loops existed. Even then a loop became several times slower twice, and we saw it late, because nobody had run the part that would have told us.
 4. **Claim a step without a pull request.** {repo["claims"].getInt} commits did nothing but write a name beside a step. No step was done twice, so claiming works, but every claim waits for all the tests.
 5. **Keep the rules short.** {th(rulesLast)} words are too many to read before a small task. Rules that concern one part of the library could live beside that part.
@@ -317,7 +317,7 @@ The looks back are where most of these came from. Each milestone post lists what
 
 ## Sources
 
-- The repository at commit `{repo["head"].getStr}`, and its [pull requests](https://github.com/pietroppeter/narry/pulls?q=is%3Apr).
+- The repository at commit `{repo["head"].getStr}` with this post added, and its [pull requests](https://github.com/pietroppeter/narry/pulls?q=is%3Apr).
 - The usage that Claude Code records for each session, read on 27 December 2026.
 - [The estimate](https://pietroppeter.github.io/claude-artifacts/scipy-sklearn-nim/) of 23 December 2026.
 - The looks back of the five milestone posts, linked above.
