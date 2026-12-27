@@ -1,0 +1,12 @@
+built | C
+picture | 120 | 180
+all | 1656.4 | 3456000
+those | 423.2 | 868939
+loop | 272.5 | 868939
+apart | 0.0 | 0.0
+built | JavaScript
+picture | 60 | 90
+all | 3656.3 | 864000
+those | 973.6 | 217535
+loop | 312.7 | 217535
+apart | 0.0 | 0.0

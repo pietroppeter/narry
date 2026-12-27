@@ -1,0 +1,27 @@
+## Shapes as distances, in the plane: each takes a point and says how far it is from the shape, less than 0 inside. The same text
+## works on one point, two floats, and on a whole picture of them, a row `x` and a column `y` of narry's. Written for the post
+## *Drawing with distances*.
+from std/math import sqrt
+import narry
+
+# what narry has for arrays, for one number
+func maximum*(a, b: float): float = (if a > b: a else: b)
+func minimum*(a, b: float): float = (if a < b: a else: b)
+
+proc circle*[T](x, y: T; r: float): T = sqrt(x * x + y * y) - r
+
+proc box*[T](x, y: T; wide, high: float): T =
+  ## A rectangle from -wide to wide and from -high to high.
+  let right = abs(x) - wide
+  let up = abs(y) - high
+  let (outRight, outUp) = (maximum(right, 0.0), maximum(up, 0.0))
+  sqrt(outRight * outRight + outUp * outUp) + minimum(maximum(right, up), 0.0)
+
+proc join*[T](a, b: T): T = minimum(a, b)
+
+proc cut*[T](a, b: T): T = maximum(a, -b)      ## the first without the second
+
+proc softJoin*[T](a, b: T; k: float): T =
+  ## Where the two distances are less than k apart, a little is taken off the smaller one: most, k/4, where they are equal.
+  let near = maximum(k - abs(a - b), 0.0) / k
+  minimum(a, b) - near * near * k / 4.0
