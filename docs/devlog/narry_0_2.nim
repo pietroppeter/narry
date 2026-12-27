@@ -1,4 +1,4 @@
-## devlog: 26 Dec 2026 12:39 release.2 | narry 0.2: parts, waves and a new name | What happened in the nineteen hours after 0.1.2: linear algebra, Fourier transforms, shorter first lines, faster products, and nimarray became narry.
+## devlog: 26 Dec 2026 12:39 release.2 | narry 0.2: unboxing linear algebra and Fourier transforms | What happened in the nineteen hours after 0.1.2: linear algebra, Fourier transforms, shorter first lines, faster products, and nimarray became narry.
 ## kind: release
 import std/[strutils, strformat, json, os]
 import nimib
@@ -46,7 +46,7 @@ nbToc("Contents", true)
 nbText: """
 ## Parts and waves
 
-The two largest pieces of 0.2 do a similar thing: they take an array apart into simple pieces that add up to it again. If a few pieces are nearly enough, the rest can be left out.
+The two largest boxes of 0.2 hold linear algebra and the Fourier transforms, and both do a similar thing: they take an array apart into simple pieces that add up to it again. If a few pieces are nearly enough, the rest can be left out.
 
 The crystal in the figure is grown as in [the post on 0.1](../narry-0-1/#a-snowflake-line-by-line), on a smaller floor. It is an array of 61 by 61 numbers: how bright each cell is.
 
