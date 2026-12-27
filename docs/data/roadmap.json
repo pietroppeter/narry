@@ -1682,6 +1682,19 @@
           "status": "planned"
         },
         {
+          "id": "page-words",
+          "kind": "research",
+          "title": "Names for using the GPU from a web page",
+          "gives": "What three.js and the others call reading numbers back from the GPU, and the names narry will use.",
+          "what": "Asked by Pietro (27 December 2026) about `arrive`, one of the two words that decision 0125 proposes for a page: what do the important libraries that use a GPU on the web call the same thing? three.js, Babylon.js, TensorFlow.js, jax-js, ONNX Runtime Web, TypeGPU and WebGPU itself, read in the code they publish: opening the GPU, reading numbers back later, reading them at once, giving memory back. Then two or three candidates for narry's words, each in a real program. Pietro chooses, and the words become public with the complete release.",
+          "done_when": "The post ships with the names of each library and where they are written, Pietro has chosen, and the choice is carried out in `narry/pages`.",
+          "needs": [
+            "gpu-in-a-page"
+          ],
+          "owner": "Research names for GPU functions on the web",
+          "status": "started"
+        },
+        {
           "id": "complete-release",
           "kind": "release",
           "title": "The release of the complete library, 0.3.0",
@@ -1696,7 +1709,8 @@
             "browser-test",
             "largest-on-a-mac",
             "wide-elsewhere",
-            "every-number"
+            "every-number",
+            "page-words"
           ],
           "status": "planned"
         },
@@ -1748,11 +1762,12 @@
         },
         {
           "title": "What a first user tries",
-          "why": "Somebody will time `max` on a Mac on the first day, and somebody will want their own function on every number. They can run beside the files.",
+          "why": "Somebody will time `max` on a Mac on the first day, and somebody will want their own function on every number. They can run beside the files. The words a page types are settled here, because the release makes them public.",
           "steps": [
             "largest-on-a-mac",
             "wide-elsewhere",
-            "every-number"
+            "every-number",
+            "page-words"
           ],
           "side": []
         },
