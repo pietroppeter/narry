@@ -1,0 +1,9 @@
+# The review of the post of the side quest side-rainbow.
+- at: 2026-12-27 07:09
+  phase: 6
+  about: side quests
+  context: "Read the post on the rainbow, with the review mode."
+  decision: "Two sentences are not clear: how four functions make a histogram, and what was added to the guidelines for side quests."
+  kind: review
+  weight: own
+  toward: show
