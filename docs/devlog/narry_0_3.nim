@@ -147,9 +147,9 @@ Side quests since 0.2. Most of them answer a finger:
 | [A town of arrays](../a-town-of-arrays/) | seven trades build a town from one number |
 | [Drawing with distances](../drawing-with-distances/) | a snowy valley, and no model of it anywhere |
 | [What happens in a snow globe](../what-happens-in-a-snow-globe/) | why you shake a globe from the wrist |
-| [Rays through a glass ball](../rays-through-a-glass-ball/) | the world upside down in a ball, one ray at a time |
+| [Rays through a glass ball](../rays-through-a-glass-ball/) | why a ball of glass turns the world upside down |
 | [What is a shader?](../what-is-a-shader/) | a small function that is asked for the colour of every point |
-| [A walk made from numbers](../a-walk-made-from-numbers/) | a figure that walks, and what a walk is made of |
+| [A walk in the snow, made from numbers](../a-walk-made-from-numbers/) | steps in the snow from 130 numbers, and a real one among them: can you tell? |
 | [Not a number, a biography](../not-a-number-a-biography/) | the number that is not equal to itself |
 | [The game of life, on a GPU](../the-game-of-life-on-a-gpu/) | 600,000 cells to draw on |
 | [A rainbow from one drop](../a-rainbow-from-one-drop/) | bend every ray, and count where they land |
