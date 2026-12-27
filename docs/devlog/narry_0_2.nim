@@ -44,6 +44,33 @@ It is still an experiment, and names and syntax can still move. The whole list i
 nbToc("Contents", true)
 
 nbText: """
+## 0.2.1, a day later: Python and a GPU
+
+This page is about 0.2.0. The day after, 0.2.1 brought narry to Python, on Linux, macOS and Windows:
+
+```sh
+pip install narry
+```
+
+```python
+import narry as xp
+
+x = xp.asarray([[2.0, 1.0], [1.0, 3.0]])
+b = xp.asarray([4.0, 7.0])
+print(xp.linalg.solve(x, b))        # [1.0, 2.0]
+```
+
+It has every name of the standard, takes arrays from NumPy and gives them back without a copy, and passes scikit-learn's own tests for such libraries ([narry in Python](../../in-python/), and [how it is made](../narry-in-python/)).
+
+For Nim, 0.2.1 has:
+
+- **A GPU as a backend**, for a program that asks, with numbers of 32 bits ([An array in a GPU's memory](../an-array-in-a-gpu/)).
+- **Memory shared with other libraries** through DLPack. That makes 225 names of 226, and the last makes no sense in Nim ([The last names](../the-last-names/)).
+- **Ready-made libraries** to link, for Linux, macOS and Windows ([how](../../backends/)).
+- **Some corners corrected**: the [changelog](https://github.com/pietroppeter/narry/blob/main/CHANGELOG.md) lists them.
+
+A program written for 0.2.0 needs no change. From here on, the page is as it was for 0.2.0.
+
 ## Parts and waves
 
 The two largest boxes of 0.2 hold linear algebra and the Fourier transforms, and both do a similar thing: they take an array apart into simple pieces that add up to it again. If a few pieces are nearly enough, the rest can be left out.
@@ -190,11 +217,11 @@ Side quests of these nineteen hours, each explained from scratch:
 nbText: &"""
 ## What it cannot do yet
 
-- **Four names of the standard.** Three hand an array's memory to another library, and one makes no sense in Nim.
+- **Four names of the standard** (in 0.2.1, one). Three hand an array's memory to another library, and one makes no sense in Nim.
 - **Large decompositions quickly.** With 200 columns, `eigh` and `svd` take {slower("eigh(h)")} and {slower("svd(s)")} times as long as in NumPy, and `eig` {slower("eig(s)")} times.
 - **Threads**: narry's own backend uses one.
 - **Your own function** of one number, over a whole array.
-- **A GPU, and Python.** The GPU is the next phase of the [roadmap](../../roadmap/), and a Python package comes after it.
+- **A GPU, and Python**: both came [with 0.2.1](#0-2-1-a-day-later-python-and-a-gpu).
 
 ## In numbers
 
