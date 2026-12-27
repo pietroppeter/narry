@@ -46,6 +46,8 @@ const sitePages* = [
            what: "Every name narry exports, with its signature and a small example, read from the source."),
   SitePage(group: "Use it", title: "narry in Python", href: "in-python/", kind: nkNim,
            what: "The Python package: the names of the standard, arrays shared with NumPy, and scikit-learn on top of it."),
+  SitePage(group: "Use it", title: "Playground", href: "playground/", kind: nkNim,
+           what: "Change a few lines of Python and run them in the page: a snow crystal, the game of life, a drum. Nothing to install, and what you make can be sent as a link."),
   SitePage(group: "Use it", title: "Coverage map", href: "coverage/", kind: nkNim,
            what: "Every function of the Array API standard, where narry stands on it, and the cases NumPy answered."),
   SitePage(group: "Use it", title: "Backends", href: "backends/", kind: nkNim,
