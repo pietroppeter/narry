@@ -13,7 +13,7 @@ site's Decisions page).
 - **narry's tests pass in Chrome, Firefox and Safari**, and run there on every change.
 - **`xp.bincount`**, with NumPy's name and answers.
 - A Nim program can open WebGPU's library while it runs in place of linking it (`-d:narryWgpuLater`, `gpuLibrary(path)`; the page *Switches*).
-- **narry in a web page, from Python**: the package also builds for Pyodide, the Python that PyScript runs, and its tests run there. The file is on the site and not on PyPI (the post *narry in PyScript*).
+- **narry in a web page, from Python**: the package also builds for Pyodide, the Python that PyScript runs, and its tests run there. From this release on it is on PyPI with the others, so a page asks for it with `"packages": ["narry"]` (the post *narry in PyScript*).
 - Seeds and the ends of `randint` have their full size where an `int` has 32 bits, in a browser: `randint` with a dtype takes its ends as `int64`, and `randomState` takes a list of `uint32`.
 - **In a web page, `await fetch(y)`** brings the numbers of an array over from the GPU while the page goes on (`narry/pages`, no longer an experiment; decision 0125, accepted). In 0.2.1 it was `await arrive(y)`.
 

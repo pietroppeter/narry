@@ -139,7 +139,7 @@ One wheel serves one yearly version of Pyodide. `2026_0` is for Python 3.14, whi
 With narry on PyPI, the long address in the page above becomes one word: `"packages": ["narry"]`.
 """
 
-nbNote("Should the next release put this file on PyPI beside the others? It is built and tested with them from now on, and kept apart until you say so. The other way is to leave it on this site only.", nkQuestion, "For Pietro")
+nbNote("Should the next release put this file on PyPI beside the others? It is built and tested with them from now on, and kept apart until you say so. The other way is to leave it on this site only.\n\n**Pietro's answer** (27 December 2026): yes, with the next release. The [workflow that builds the wheels](https://github.com/pietroppeter/narry/blob/main/.github/workflows/wheels.yml) sends it with the others.", nkQuestion, "For Pietro")
 
 nbText: &"""
 ## What this taught narry

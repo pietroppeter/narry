@@ -99,12 +99,12 @@ jobs:
           CIBW_ARCHS: wasm32
       - uses: actions/upload-artifact@v4
         with:
-          name: page-wheel
+          name: wheels-pyodide
           path: wheelhouse/*.whl
 
   release:
     if: github.event_name == 'release'
-    needs: wheels
+    needs: [wheels, page]
     runs-on: ubuntu-24.04
     permissions:
       contents: write   # to attach files to the release
@@ -122,7 +122,7 @@ jobs:
   # password is kept. It works once Pietro has named this workflow as the publisher of narry on pypi.org.
   pypi:
     if: github.event_name == 'release'
-    needs: wheels
+    needs: [wheels, page]
     runs-on: ubuntu-24.04
     environment:
       name: pypi
