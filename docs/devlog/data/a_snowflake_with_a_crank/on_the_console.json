@@ -1,0 +1,9 @@
+{
+  "about": "How long a step of the crystal takes on Pietro's Playdate, read off the console's screen on 27 December 2026, and how many instructions it is on the emulated Cortex-M7. The first number is of one step, step 36 of the crystal nimarray; the last is the average over the 510 steps of the crystal narry.",
+  "steps": [
+    {"step": "The first version", "ms": 402, "instructions": 30.1},
+    {"step": "The sums repaired, half the walks", "ms": 120, "instructions": 1.9},
+    {"step": "One walk over the tiles", "ms": 8.2, "instructions": 0.82}
+  ],
+  "paint": 5
+}
