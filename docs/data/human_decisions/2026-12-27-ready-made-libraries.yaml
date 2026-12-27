@@ -1,0 +1,11 @@
+# Decision 0129, asked on a card and answered after a talk about its two sides.
+- at: 2026-12-27 10:01
+  phase: 6
+  about: backends
+  context: "Decision 0003 said that a program links the library by default. Now that a release will have one, we proposed to stay with building from source."
+  decision: "From source, with the library as an option. The first thought was the library; the reasons for and against, written side by side, turned it round."
+  kind: design
+  weight: chose
+  asked: "Keep building narry from source when a program names no library?"
+  record: "0129"
+  source: 1CwZuNEfsuHgn3mTm3rScm

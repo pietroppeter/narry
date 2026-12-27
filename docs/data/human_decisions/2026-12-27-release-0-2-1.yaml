@@ -1,0 +1,20 @@
+# The release 0.2.1, and decision 0127.
+- at: 2026-12-27 10:04
+  phase: 6
+  about: roadmap
+  context: "The Python package was to go to PyPI first with 0.3.0, the complete release. We proposed a small 0.2.1 now: it tries the whole way to PyPI, and takes the name there."
+  decision: "Yes, a 0.2.1 with Python, on our recommendation. The first thought was that Python need not be in it."
+  kind: steer
+  weight: ok
+  asked: "Shall we make a small 0.2.1, so that Python gets narry now?"
+  source: 12JwuNHenYa5ffKEYMKhJx
+- at: 2026-12-27 10:06
+  phase: 6
+  about: reference
+  context: "For some complex numbers with infinities or NaN in them, NumPy's answer changes with the system it runs on, so it cannot say what is right."
+  decision: "There narry gives the standard's answer, the same on every system. Where NumPy says the same everywhere, NumPy still wins."
+  kind: design
+  weight: ok
+  asked: "Where NumPy's answers differ between systems, is ours the standard's?"
+  record: "0127"
+  source: UPFUFu33zSV67K2uRPoZdz

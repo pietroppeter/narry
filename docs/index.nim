@@ -34,6 +34,8 @@ The last release is {narryVersion}. Until 0.1.2 the library was called nimarray.
 nimble install narry
 ```
 
+For Python: `pip install narry`, and the page [narry in Python](in-python/).
+
 It has {done} of the {wanted} names of the Array API standard, with NumPy's values, and operators, brackets, random numbers
 and drawings. Names and syntax can still change.
 The [user guide](guide/) is where to start.

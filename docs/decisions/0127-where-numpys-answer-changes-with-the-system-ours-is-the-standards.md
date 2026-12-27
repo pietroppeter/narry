@@ -1,7 +1,7 @@
 ---
 title: "Where NumPy's answer changes with the system, ours is the standard's"
 domain: The design of the library
-status: proposed
+status: accepted
 date: 2026-12-26
 touches: what stays inside
 look: "It is about signs of zero and NaNs in corners of complex functions, such as `tanh(∞ + 2j)`. The other way is to copy what NumPy says on Linux, where the referee's files are written."

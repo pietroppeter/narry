@@ -225,7 +225,7 @@ costs before and after, and [decision 0037](../decisions/) is the choice.
 The loops of the CPU backend are most of what a first build compiles. They can be compiled once, into a static library with a C
 interface, and linked into every program after that. There are two ways to have the file, `libnarry.a`:
 
-- **Download it.** From version 0.3.0 on, [each release](https://github.com/pietroppeter/narry/releases) has one for each system, `libnarry-<version>-<system>.tar.gz`, with `narry.h`
+- **Download it.** From version 0.2.1 on, [each release](https://github.com/pietroppeter/narry/releases) has one for each system, `libnarry-<version>-<system>.tar.gz`, with `narry.h`
   beside it: Linux and macOS on Intel's processors and on ARM, Windows on Intel's. Take the one of the narry you have installed.
 - **Build it**, in a quarter of a minute, with the narry that nimble installed or in a checkout:
 
