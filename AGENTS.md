@@ -701,7 +701,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
 ## Writing for two compilers
 
 - Run the tests the three ways before pushing: `nim r tests/all.nim`, `sh tools/nimonytest.sh`
-  and `nim js -d:nodejs -r tests/all.nim` (needs Node, which only runs the tests: the target
+  and `nim js -d:nodejs -r tests/all.nim` (needs Node, which has every check of Nim's on; CI also runs the suite in Chrome, Firefox and Safari, and `sh tools/browser.sh chrome` does it here: the target
   of the JavaScript is the browser). `nim r tools/guide.nim` runs the user guide's examples
   the same three ways. After a change to `backend.nim`, `dispatch.nim`, the concepts or the
   macro, run the tests also with the backend from outside: add
@@ -889,6 +889,7 @@ tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drif
   apidoc.nim            the API as data, from the source; --check keeps the Reference honest
   arraymancer.sh        nim with the Arraymancer backend: fetches Arraymancer, gives the flags
   gpu.sh                nim with the GPU backend: fetches wgpu-native, gives the flags
+  browser.sh            runs the tests, or a program, in Chrome, Firefox and Safari, on the CPU backend
   page.sh               runs a test in a browser with the GPU backend (page/ opens the browser and says what the page says)
   guide.nim             runs the examples of guide/ on the three targets; the same examples as a program for a browser
   agentfiles.nim        checks llms.txt and the files it leads to: links, length, every page named
