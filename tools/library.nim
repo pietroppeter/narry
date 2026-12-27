@@ -47,7 +47,7 @@ proc codes[T: enum](what, prefix: string; drop: int): string =
 
 let written = codes[DType]("dtype_code", "", 2) & codes[UnaryOp]("unary_op", "", 1) & codes[BinaryOp]("binary_op", "", 1) &
   codes[ReduceOp]("reduce_op", "REDUCE_", 1) & codes[CopyMode]("copy_mode", "", 0) & codes[Place]("place", "", 0)
-var text = readFile(header)
+var text = readFile(header).replace("\r\n", "\n")      # git gives Windows other line ends
 let first = text.find(codesFrom) + codesFrom.len
 let last = text.find(codesTo)
 if rewrite:
@@ -78,7 +78,7 @@ proc withoutComments(c: string): string =
   result.add rest
 
 let inHeader = sorted(withoutComments(text[last .. ^1].replace(codesTo)).split(';').filterIt("narry_" in it and '(' in it).mapIt(signature(it)))
-let inLibrary = sorted(readFile(root / "src/narry/capi.nim").split("\nproc narry_")[1 .. ^1].mapIt(signature("narry_" & it)))
+let inLibrary = sorted(readFile(root / "src/narry/capi.nim").replace("\r\n", "\n").split("\nproc narry_")[1 .. ^1].mapIt(signature("narry_" & it)))
 if inHeader != inLibrary:
   quit("ERROR narry.h and capi.nim have other functions:\n  only in narry.h: " &
     inHeader.filterIt(it notin inLibrary).join(", ") & "\n  only in capi.nim: " & inLibrary.filterIt(it notin inHeader).join(", "))
