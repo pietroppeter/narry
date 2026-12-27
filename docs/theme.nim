@@ -583,6 +583,8 @@ figure.interactive { padding: 1rem; background: var(--surface); border: 1px soli
 .app .app-code { margin: 0 0 .7rem; }
 .app-facts { display: flex; flex-wrap: wrap; gap: .25rem .9rem; margin: .5rem 0; font: 500 .84rem/1.5 var(--display); color: var(--neutral-8); }
 .app-facts b { font-family: var(--mono); font-weight: 600; color: var(--ink); }
+/* a fact that keeps a line of its own, of one height, whatever it says: what is under it never moves */
+.app-facts .app-row { flex: 0 0 100%; height: 1.5em; white-space: nowrap; }
 .app-view, .app-copy { padding: 0 .45rem; color: var(--ink); }
 .app-view { background: var(--success-soft); }
 .app-copy { background: var(--warning-soft); }
