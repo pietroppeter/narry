@@ -8,3 +8,12 @@
   weight: own
   toward: wider
   source: 7EER7BRnmDu9NoLWRuDDS9
+- at: 2026-12-27 12:34
+  phase: 6
+  about: targets
+  context: "The file for PyScript was built and tested, and kept out of the releases until he said so."
+  decision: "Put it on PyPI beside the others with the next release."
+  kind: steer
+  weight: ok
+  asked: "Put the PyScript file on PyPI with the next narry release?"
+  source: 7EER7BRnmDu9NoLWRuDDS9
