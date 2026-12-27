@@ -97,6 +97,10 @@
       "command": "nim js -d:nodejs --path:tests/outside -d:narryBackends=tally -r tests/all.nim"
     },
     {
+      "what": "Nim 2, JavaScript, in Chrome, Firefox and Safari",
+      "command": "sh tools/browser.sh chrome firefox safari"
+    },
+    {
       "what": "Nimony, C, with a backend from outside",
       "command": "NIMONY_FLAGS=\"--path:$PWD/tests/outside -d:narryBackends=tally\" sh tools/nimonytest.sh"
     },

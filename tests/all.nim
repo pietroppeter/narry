@@ -49,4 +49,4 @@ import test_systems
 import test_one_loop
 import test_dlpack
 
-echo "ok: 44 test files"
+echo "ok: 45 test files"

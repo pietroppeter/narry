@@ -8,6 +8,7 @@ site's Decisions page).
 
 - **Arrays on a GPU from Python** (`pip install "narry[gpu]"`, then `xp.asarray(x, device="gpu")`; the page *narry in Python*; decision 0131, proposed): on a Mac, on Linux and on Windows. scikit-learn's array API tests
   pass there, but the 15 that ask for numbers of 64 bits and, on a Mac, two that stop in the last digits of 32.
+- **narry's tests pass in Chrome, Firefox and Safari**, and run there on every change.
 - **`xp.bincount`**, with NumPy's name and answers.
 - A Nim program can open WebGPU's library while it runs in place of linking it (`-d:narryWgpuLater`, `gpuLibrary(path)`; the page *Switches*).
 - **narry in a web page, from Python**: the package also builds for Pyodide, the Python that PyScript runs, and its tests run there. The file is on the site and not on PyPI (the post *narry in PyScript*).

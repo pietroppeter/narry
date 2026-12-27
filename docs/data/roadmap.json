@@ -1603,7 +1603,9 @@
           "gives": "The whole suite in real browsers, where today Node runs most of it.",
           "what": "JavaScript is for the browser (decision 0008), and Node runs most of the tests today. Since the post A GPU in a page, `sh tools/page.sh TEST.nim` runs a test in Chrome and CI runs three there, for the GPU backend. What is left: the whole suite on the CPU backend in a browser, and in Firefox and Safari too, with the cost of the job measured. The step The reference CPU backend measured a typed array against a seq on Node and kept the seq (faster only into an existing row): measure again in a real browser here, and when a page needs to hand a buffer to WebGL or a worker.",
           "done_when": "CI loads the compiled tests in a headless browser and fails when one fails.",
-          "status": "started",
+          "status": "done",
+          "post": "the-tests-in-real-browsers",
+          "pr": 365,
           "owner": "Set up the narry stage"
         },
         {
