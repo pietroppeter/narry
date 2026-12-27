@@ -1,3 +1,4 @@
+## The blocks and the kernels as they were in the library on 26 December 2026 (src/narry/backends/cpu/widebody.nim), for Nim 2 alone.
 ## Internal: the body of `wide.nim`, which says what it is. A file of its own because Nimony reads a module that is
 ## imported under a `when`, whatever the `when` says, and this one is for Nim 2 on C.
 import ../../compat/[rows, contraction]

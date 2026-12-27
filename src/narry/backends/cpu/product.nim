@@ -10,9 +10,10 @@ when not defined(js) and not defined(nimony):
   # square roots at a time. No value changes.
   {.localPassC: "-fno-math-errno -fno-trapping-math".}
 
-const wideHere* = defined(amd64) and (defined(gcc) or defined(clang)) and not defined(js) and not defined(nimony) and
-                 not defined(narryPlainProduct)
-  ## Whether the product of two tables can go in blocks with a kernel as wide as the processor (`wide.nim`).
+const wideHere* = (defined(amd64) or defined(arm64) and defined(macosx)) and not defined(js) and not defined(nimNativeBackend) and
+                 (defined(nimony) or defined(gcc) or defined(clang)) and not defined(narryPlainProduct)
+  ## Whether the product of two tables can go in blocks with a kernel as wide as the processor (`wide.nim`). On
+  ## Linux with an ARM processor the plain loops are as fast (measured: the post The wide product, elsewhere).
 when wideHere:
   import wide
   export wide.wideLanes, wide.setWideLanes
@@ -295,7 +296,11 @@ proc rowsMultiplied*[T: Plain](p: MatPlan; x, y, z: Row[T]; none: T) =
     else:
       when wideHere and (T is float64 or T is float32):
         if p.n >= wideTall() and p.k >= 2 and p.n * p.k * m >= wideFrom:
-          wideProduct(p.n, p.k, m, x, p.xs[t], p.xr, p.xc, y, p.ys[t], p.yr, p.yc, z, t * p.n * m)
+          # the casts are for Nimony, which checks this line before it knows what `T` is
+          when T is float32:
+            wideProduct(p.n, p.k, m, cast[Row[float32]](x), p.xs[t], p.xr, p.xc, cast[Row[float32]](y), p.ys[t], p.yr, p.yc, cast[Row[float32]](z), t * p.n * m)
+          else:
+            wideProduct(p.n, p.k, m, cast[Row[float64]](x), p.xs[t], p.xr, p.xc, cast[Row[float64]](y), p.ys[t], p.yr, p.yc, cast[Row[float64]](z), t * p.n * m)
         else: rowsTogether(p, t, t * p.n * m, x, y, z, none)
       else: rowsTogether(p, t, t * p.n * m, x, y, z, none)
     t = t + 1

@@ -66,7 +66,7 @@
     {
       "name": "narryPlainProduct",
       "set": "`-d:narryPlainProduct`, by whoever builds the program",
-      "chooses": "The matrix product without the processor's wide registers (decision 0096). Without it, on Nim 2 for C with gcc or clang on a processor of Intel's or AMD's, the product of two tables of floats goes in blocks, with a kernel chosen when the program runs. With it, the plain loops are the only ones. The answers are the same bits either way.",
+      "chooses": "The matrix product without the processor's wide registers (decision 0096). Without it, for C with gcc or clang, on Nim 2 and on Nimony, on a processor of Intel's or AMD's and on a Mac, the product of two tables of floats goes in blocks, with a kernel chosen when the program runs. With it, the plain loops are the only ones. The answers are the same bits either way.",
       "read": "`src/narry/backends/cpu/product.nim`",
       "ci": "not run: `tests/test_wide.nim` compares the two ways inside one program"
     }

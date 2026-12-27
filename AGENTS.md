@@ -339,7 +339,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   - `.github/workflows/wheels.yml` builds the wheels of five systems and checks each on its own. On a release they go to PyPI, which trusts that workflow (Pietro, 27 December 2026).
   - **It runs in a web page too**, in Pyodide, which PyScript stands on (the post *narry in PyScript*): `hatch_build.py` has a branch for it, and the job `pyodide` of `wheels.yml` builds that wheel and runs the
     tests on it. An address and an `int` have 32 bits there and nothing starts a thread: in `door.nim` read a number that may be larger with `getBiggestInt`, and mark a test that starts threads with `needs_threads`.
-    Its artifact is not called `wheels-*`, so no release publishes it before Pietro says yes.
+    A release puts it on PyPI with the others (Pietro, 27 December 2026).
   - **What narry has beyond the standard goes there too** (decision 0130): a step that adds something of the kind says whether Python gets it. Its name and arguments are NumPy's or SciPy's where they have one,
     even where narry in Nim says it another way (`ix_` is `blockAt`), and it is listed in the README under *Beyond the standard*. A generator is a handle as an array is; `say` answers with text.
   - **The GPU backend is in every wheel but the one for a web page, and WebGPU's library in none**: `_library.py` finds it in the package `wgpu` (the extra `gpu`) and `gpuLibrary` opens it. When `tools/gpu.sh` moves to another version, `wgpu` moves
@@ -371,7 +371,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   loops are for `float64` and up to 16 columns: a long loop is slow there until the engine has warmed up, so time a product from its first call too (the benchmark's
   rounds of 10 ms do), and the other dtypes as well.
 - **The product of two tables of floats may use the processor's wide registers** (decision 0096, an exception to 0088 for this one request; `backends/cpu/wide.nim`, whose
-  code is in `widebody.nim`; the post *A product as wide as the processor*). Nim 2 on C with gcc or clang, on Intel's and AMD's processors: blocks of 256 steps and 96 rows, a tile
+  kernels are in `kernels.c`; the posts *A product as wide as the processor* and *The wide product, elsewhere*). Nim 2 and Nimony, with gcc or clang, on Intel's and AMD's processors and on a Mac: blocks of 256 steps and 96 rows, a tile
   of 6 by 8 or 12 by 16 items in registers, the kernel chosen when the program starts. The order of each item's additions is the plain loops', so the bits are. After a change
   there, run `tests/test_wide.nim` with `-d:release` too (a build without optimisation never fuses a product and its sum, and hides that mistake), with gcc and with clang, and the
   post's `measure.sh`: its page fails to build when a shape is slower than the plain loop. `setWideLanes(0)` gives the plain loops in a test or a measurement.

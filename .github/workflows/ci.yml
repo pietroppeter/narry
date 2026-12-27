@@ -56,7 +56,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: nimcache/apidoc
-          key: apidoc-${{ env.NIM_VERSION }}-${{ hashFiles('src/**/*.nim') }}
+          key: apidoc-${{ env.NIM_VERSION }}-${{ hashFiles('src/**') }}
 
       # decision 0008: the reference implementation also runs on Nim's JavaScript backend (Node
       # is on the runner). The two builds run at once, each in a cache folder of its own
@@ -296,14 +296,14 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cache/nim
-          key: nimcache-pages-${{ env.NIM_VERSION }}-${{ hashFiles('src/**/*.nim', 'docs/**/*.nim', 'tools/*.nim', '*.nims', 'nim.cfg', 'deps.lock') }}
+          key: nimcache-pages-${{ env.NIM_VERSION }}-${{ hashFiles('src/**', 'docs/**/*.nim', 'tools/*.nim', '*.nims', 'nim.cfg', 'deps.lock') }}
           restore-keys: nimcache-pages-${{ env.NIM_VERSION }}-
 
       # the Reference is made from what `nim jsondoc` says: the same cache as in the job nim
       - uses: actions/cache@v4
         with:
           path: nimcache/apidoc
-          key: apidoc-${{ env.NIM_VERSION }}-${{ hashFiles('src/**/*.nim') }}
+          key: apidoc-${{ env.NIM_VERSION }}-${{ hashFiles('src/**') }}
 
       # compiled and run as two steps, so the timings show which of the two is slow
       # Without stack traces the pages build in two thirds of the time (128 s became 78 s where it was

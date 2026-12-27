@@ -1,10 +1,8 @@
 ---
 title: From Python, a whole number on a GPU has 32 bits, and float64 is an error
 domain: The design of the library
-status: proposed
+status: accepted
 date: 2026-12-27
-touches: what a user types
-look: "`xp.zeros(3, dtype=xp.int64, device=\"gpu\")` gives `int32` without a word. The other way is an error, as for `float64`, and then two thirds of scikit-learn's tests fail."
 ---
 
 ## Context
