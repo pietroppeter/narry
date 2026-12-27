@@ -72,7 +72,7 @@ func langOf(name: string): int =
 func highlightOther*(code, lang: string): string
 
 func highlightHtml(code: string): string =
-  ## A page in HTML: the names of the tags, the attributes, their values, the comments; and what stands in a `<script>`, in its own language
+  ## A page in HTML: the names of the tags, the attributes, their values, the comments; and what stands in a `script`, in its own language
   ## (`type="py"` is PyScript's).
   func span(cls, s: string): string = "<span class=\"hljs-" & cls & "\">" & esc(s) & "</span>"
   const nameChars = {'a'..'z', 'A'..'Z', '0'..'9', '-', '_', ':'}
@@ -86,6 +86,7 @@ func highlightHtml(code: string): string =
       var j = i + 2
       while j < code.len and code[j] in nameChars: inc j
       let tag = code[i ..< j]
+      let isScript = tag[1 .. ^1] == "script"
       result.add span("keyword", tag); i = j
       var inside = "js"
       while i < code.len and code[i] != '>':
@@ -100,11 +101,11 @@ func highlightHtml(code: string): string =
         else:
           inc j
           result.add esc(code[i ..< j])
-        if tag == "<script" and code[i ..< j] in ["\"py\"", "\"mpy\""]: inside = "python"
+        if isScript and code[i ..< j] in ["\"py\"", "\"mpy\""]: inside = "python"
         i = j
       if i < code.len:
         result.add span("keyword", ">"); inc i
-      if tag == "<script":
+      if isScript:
         let close = code.find("</script", i)
         let to = if close < 0: code.len else: close
         result.add highlightOther(code[i ..< to], inside); i = to
