@@ -246,19 +246,6 @@
    "on": "2026-12-26"
   },
   {
-   "id": "side-buddhabrot",
-   "needs": [
-    "masks"
-   ],
-   "kind": "side",
-   "title": "The paths of the points that leave",
-   "what": "Proposed by A Mandelbrot set, broadcast. For every point that leaves the Mandelbrot set, mark each place it passes through on its way out: the marks make another picture, the Buddhabrot. It adds many times at the same place, which a write at a list of places does not do and the standard has no name for (NumPy has `add.at` and `bincount`).",
-   "done_when": "The post ships, its code runs when the page is built, and it says what it taught narry.",
-   "status": "planned",
-   "into": "side-deep-zoom",
-   "on": "2026-12-26"
-  },
-  {
    "id": "side-falling-crystal",
    "kind": "side",
    "title": "A crystal that falls",
