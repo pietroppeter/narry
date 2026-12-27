@@ -90,7 +90,7 @@ nbText: &"""
 This is a whole page for PyScript. It takes narry's file from this site, because PyPI does not have it yet:
 
 ```html
-{readFile(here / "page.html").split("-->\n", 1)[1].strip}
+{readFile(here / "page.txt").split("-->\n", 1)[1].strip}
 ```
 
 `display` shows an array as its picture, because PyScript asks an object to draw itself, as notebooks do. There is one catch: for `xp.draw(x)`, write `display(HTML(xp.draw(x)))`, with `HTML` from `pyscript` too. What `draw` gives is also a text, and PyScript shows a text as text.

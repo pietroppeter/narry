@@ -1,0 +1,19 @@
+<!-- A whole page that runs narry in PyScript: save it as index.html and open it from a web server, such as `python -m http.server`. -->
+<!doctype html>
+<html>
+  <head>
+    <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css">
+    <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
+  </head>
+  <body>
+    <div id="answer"></div>
+    <script type="py" config='{"packages": ["https://pietroppeter.github.io/narry/assets/pyodide/narry-0.2.1-py3-none-pyemscripten_2026_0_wasm32.whl"]}'>
+      import narry as xp
+      from pyscript import display
+
+      table = xp.asarray([[2.0, 1.0], [1.0, 3.0]])
+      right = xp.asarray([4.0, 7.0])
+      display(xp.linalg.solve(table, right), target="answer")
+    </script>
+  </body>
+</html>
