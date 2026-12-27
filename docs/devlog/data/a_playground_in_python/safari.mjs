@@ -4,6 +4,7 @@
 import http from 'http';
 import fs from 'fs';
 import path from 'path';
+import zlib from 'zlib';
 import { spawn } from 'child_process';
 const site = path.resolve(process.argv[2]);
 const kinds = { html: 'text/html', mjs: 'text/javascript', js: 'text/javascript', wasm: 'application/wasm', css: 'text/css', json: 'application/json' };
@@ -25,6 +26,28 @@ const session = await call('POST', '/session', { capabilities: { alwaysMatch: { 
 console.log('Safari', session.capabilities.browserVersion);
 const here = '/session/' + session.sessionId;
 const page = script => call('POST', here + '/execute/sync', { script, args: [] });
+// How many colours a part of the page has, counted on a photograph of it that the browser takes: what a reader sees, not what the page thinks it drew.
+const colours = async element => {
+  const png = Buffer.from(await call('GET', here + '/element/' + Object.values(element)[0] + '/screenshot'), 'base64');
+  return distinct(png);
+};
+function distinct(png) {
+  const wide = png.readUInt32BE(16), high = png.readUInt32BE(20), each = (png[24] / 8) * (png[25] === 6 ? 4 : 3), data = [];
+  for (let at = 8; at < png.length; at += 12 + png.readUInt32BE(at)) if (png.toString('latin1', at + 4, at + 8) === 'IDAT') data.push(png.subarray(at + 8, at + 8 + png.readUInt32BE(at)));
+  const raw = zlib.inflateSync(Buffer.concat(data)), line = wide * each, seen = new Set();
+  let above = Buffer.alloc(line);
+  for (let y = 0; y < high; y++) {
+    const filter = raw[y * (line + 1)], row = Buffer.from(raw.subarray(y * (line + 1) + 1, (y + 1) * (line + 1)));
+    for (let i = 0; i < line; i++) {
+      const a = i < each ? 0 : row[i - each], b = above[i], c = i < each ? 0 : above[i - each], p = a + b - c;
+      const nearest = Math.abs(p - a) <= Math.abs(p - b) && Math.abs(p - a) <= Math.abs(p - c) ? a : Math.abs(p - b) <= Math.abs(p - c) ? b : c;
+      row[i] += [0, a, b, (a + b) >> 1, nearest][filter];
+    }
+    for (let i = 0; i < line; i += each) seen.add(row.toString('hex', i, i + each));
+    above = row;
+  }
+  return seen.size;
+}
 let failed = false;
 try {
   await call('POST', here + '/url', { url: 'http://localhost:8124/playground/' });
@@ -39,10 +62,10 @@ try {
     await page(`[...document.querySelectorAll(".app-programs button")].find(b => b.textContent === ${JSON.stringify(name)}).click()`);
     await wait(3000);
     if (/Playing/.test(await text())) await page('document.querySelector(".app-run").click()');
-    const drawn = await page('const c = document.querySelector(".app-stage canvas"); return c.hidden ? document.querySelector(".app-drawing svg") ? "a drawing" : "nothing" : new Set(c.getContext("2d").getImageData(0, 0, c.width, c.height).data).size + " shades"');
+    const drawn = await colours(await page('return document.querySelector(".app-stage")'));
     const said = await text();
-    console.log(name, '|', said, '|', drawn);
-    if (drawn === 'nothing' || /mistake|not start/.test(said)) failed = true;
+    console.log(name, '|', said, '|', drawn, 'colours on the screen');
+    if (drawn < 3 || /mistake|not start/.test(said)) failed = true;
   }
   if (!/Playing|pictures/.test(first)) failed = true;
   await page('const e = document.querySelector(".app-program"); e.value = "while True: pass"; document.querySelector(".app-run").click()');

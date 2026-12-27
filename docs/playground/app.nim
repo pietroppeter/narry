@@ -40,8 +40,8 @@ proc send(address: cstring): Future[cstring] {.importjs: """(async address => {
 })(#)""".}
 
 proc paint(canvas: Element; numbers: JsObject; high, wide: int; leaning: bool) {.importjs: """((canvas, numbers, high, wide, leaning) => {
-  const small = document.createElement('canvas');
-  small.width = wide; small.height = high;
+  const small = canvas.small ||= document.createElement('canvas'); // one for all the pictures: Safari allows a page only so much canvas
+  if (small.width !== wide || small.height !== high) { small.width = wide; small.height = high; }
   small.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(numbers.buffer, numbers.byteOffset, numbers.length), wide, high), 0, 0);
   const across = wide, down = leaning ? high * Math.sqrt(3) / 2 : high;
   const side = Math.round(Math.min(720, canvas.parentNode.clientWidth) * Math.min(3, devicePixelRatio || 1));

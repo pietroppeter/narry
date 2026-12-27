@@ -115,6 +115,6 @@ nbText: """
 ## Sources
 
 - C. Reiter, *A local cellular model for snow crystal growth*, 2005, and the sources of the posts that each program comes from.
-- What we know of browsers is from before, and MDN explains it: [web workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API) and on [the canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API). We did not read them again.
+- What we know of browsers is from before, and MDN explains it: [web workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API) and [the canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API). We did not read them again.
 """
 nbSave
