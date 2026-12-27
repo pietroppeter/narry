@@ -33,12 +33,15 @@ proc plain*(op: BinaryOp; a, b: float64): float64 {.inline.} =
   else: result = (if a < b or a != a: a else: b)
 
 proc plain*(op: BinaryOp; a, b: float32): float32 {.inline.} =
-  # each operation as a float64, then rounded: on C it is the float32 operation itself
+  # As float32 operations, never as float64 ones that are rounded: the bits are the same, but gcc 9, which builds for a
+  # Playdate, kept the detour, and on a processor without float64 it is a call to a slow routine (402 ms a step).
+  # On JavaScript a float32 is a 64-bit number, so there it is rounded by hand.
+  template rounded(answer: float32): float32 = (when defined(js): single(float(answer)) else: answer)
   case op
-  of bAdd: result = single(float(a) + float(b))
-  of bSubtract: result = single(float(a) - float(b))
-  of bMultiply: result = single(float(a) * float(b))
-  of bDivide: result = single(float(a) / float(b))
+  of bAdd: result = rounded(a + b)
+  of bSubtract: result = rounded(a - b)
+  of bMultiply: result = rounded(a * b)
+  of bDivide: result = rounded(a / b)
   of bMaximum: result = (if a > b or a != a: a else: b)
   else: result = (if a < b or a != a: a else: b)
 
