@@ -18,7 +18,7 @@ site's Decisions page).
 - **The examples keep the dtype of their data**: a logistic regression or an optimiser given `float32` computes and answers in `float32`, where it turned everything into `float64`.
 - **DLPack** (`import narry/dlpack`, for programs in C): `toDlpack` hands an array to another library, and `fromDlpack` takes one, with no number copied; `dlpackDevice` says where the numbers are.
   They were the last three names of the standard still missing (the post *The last names*).
-- **An error says whether the call or the numbers are at fault**: `e.kind` is `aeCall`, or `aeNoAnswer` for a table with no inverse or not positive (decision 0126, proposed).
+- **`NoAnswerError`, for numbers that have no answer**: a table with no inverse, or not positive. It is an `ArrayError` too, so programs that catch that one go on as they are (decision 0126).
 - **`pinv` and `matrixRank` take a tolerance for each table of a stack**: `rtol` can be an array.
 - **`signbit` and `copysign` read the sign of a NaN**, as NumPy does, except in JavaScript, which does not show it. A NaN counted as positive before.
 - **`tanh` and `tan` of a complex number with a zero and an infinity or a NaN, and `acosh` of `0 + NaN j`**, keep the half of the answer that is known, as the standard asks. The zero in `tanh(∞ + 2j)` has the sign of the 2 (decision 0127, proposed).
