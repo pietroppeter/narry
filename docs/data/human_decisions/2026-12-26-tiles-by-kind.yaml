@@ -1,0 +1,19 @@
+# The tiles of the phases, coloured by the kind of their post.
+- at: 2026-12-26 20:27
+  phase: 5
+  about: look
+  context: "In the sheets of the phases a tile was green when its step was done, and grey before."
+  decision: "Colour the tiles by the kind of post, as in the devlog. How full a tile is now says how far the step is, and the legend calls what is not started todo. He looked at a preview before it was merged."
+  kind: steer
+  weight: own
+  toward: simple
+  source: 4P55oEvTT385MBrincBeVL
+- at: 2026-12-26 20:55
+  phase: 5
+  about: look
+  context: "The phases showed no side quests, except for one gold tile: a step whose post was a side quest."
+  decision: "A side quest among the steps is odd; track the side quests in the phases. Of three ways he took the recommended one: a row of their own, with a count of their own."
+  kind: steer
+  weight: own
+  corrects: "a side quest counted as a step of a phase"
+  source: Mk3kyCkzERUkM4tLZh8U6r

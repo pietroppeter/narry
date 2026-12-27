@@ -319,23 +319,35 @@ proc eigvals*(x: Array): Array {.canFail.} =
 proc floor(x: Array; rtol: float; given: bool): float {.canFail.} =
   ## The part of the largest singular value under which a value counts as zero: the standard's default is the epsilon of
   ## the dtype times the larger side of the table.
-  if given: return rtol
+  if given or ndim(x) < 2: return rtol              # what is not a table is refused where its values are asked
   let s = shape(x)
   let d = dtype(x)
   let eps = if d == dtFloat32 or d == dtComplex64: 1.1920928955078125e-07 else: 2.220446049250313e-16
   result = eps * float(max(s[s.len - 2], s[s.len - 1]))
 
-proc counted(x: Array; rtol: float; given: bool): Array {.canFail.} =
+proc leastOf(s, rtol: Array; name: string): Array {.canFail.} =
+  ## What a singular value has to pass to count: `rtol` times the largest of its table. `rtol` is one number, or one for each table.
+  if not isRealFloat(dtype(rtol)): fail(name & ": rtol is " & $dtype(rtol) & ", and has to be a float")
+  let largest = max(s, ndim(s) - 1, true)
+  let each = (if ndim(rtol) == 0: rtol else: expandDims(rtol, ndim(rtol)))
+  result = multiply(largest, astype(each, dtype(s), copy = false))
+
+proc one(x: Array; rtol: float; given: bool): Array {.canFail.} =
+  ## A tolerance as an array with no axes, in the float the singular values have.
+  let d = dtype(x)
+  result = asarray(floor(x, rtol, given), (if d == dtFloat32 or d == dtComplex64: dtFloat32 else: fitted(dtFloat64, backend(x))), backend(x))
+
+proc counted(x, rtol: Array): Array {.canFail.} =
   let s = svdvals(x)
   let n = shape(s)
   if n[n.len - 1] == 0: return zeros(n[0 ..< n.len - 1], fitted(dtInt64, backend(x)), backend(x))
-  let least = multiply(max(s, n.len - 1, true), asarray(floor(x, rtol, given), dtype(s), backend(x)))
+  let least = leastOf(s, rtol, "matrixRank")
   result = countNonzero(greater(s, least), n.len - 1)
 
 proc matrixRank*(x: Array): Array {.canFail.} =
   ## How many directions a table really has: the number of its singular values that are not nothing beside the largest. The
   ## standard's `matrix_rank`. With `rtol`, a value counts when it is more than `rtol` times the largest; without, `rtol` is the
-  ## epsilon of the dtype times the larger side of the table.
+  ## epsilon of the dtype times the larger side of the table. For a stack of tables, `rtol` can be an array with a number for each.
   ##
   ## ```nim
   ## echo matrixRank(asarray(@[@[1.0, 2.0], @[2.0, 4.0]])), " ", matrixRank(eye(3))
@@ -345,12 +357,15 @@ proc matrixRank*(x: Array): Array {.canFail.} =
   ## 1 3
   ## 1
   ## ```
-  result = counted(x, 0.0, false)
+  result = counted(x, one(x, 0.0, false))
 
 proc matrixRank*(x: Array; rtol: float): Array {.canFail.} =
-  result = counted(x, rtol, true)
+  result = counted(x, one(x, rtol, true))
 
-proc inverted(x: Array; rtol: float; given: bool): Array {.canFail.} =
+proc matrixRank*(x, rtol: Array): Array {.canFail.} =
+  result = counted(x, rtol)
+
+proc inverted(x, rtol: Array): Array {.canFail.} =
   let d = svd(x, fullMatrices = false)
   let n = shape(d.S)
   let last = n.len - 1
@@ -359,7 +374,7 @@ proc inverted(x: Array; rtol: float; given: bool): Array {.canFail.} =
   turned[turned.len - 2] = turned[turned.len - 1]
   turned[turned.len - 1] = rows
   if n[last] == 0: return zeros(turned, dtype(d.U), backend(x))
-  let least = multiply(max(d.S, last, true), asarray(floor(x, rtol, given), dtype(d.S), backend(x)))
+  let least = leastOf(d.S, rtol, "pinv")
   let one = asarray(1.0, dtype(d.S), backend(x))
   let kept = greater(d.S, least)
   let back = where(kept, divide(one, where(kept, d.S, one)), zerosLike(d.S))
@@ -370,7 +385,7 @@ proc pinv*(x: Array): Array {.canFail.} =
   ## The pseudo-inverse of a table: for a square table that has an inverse, that inverse; for any other, the table that comes
   ## nearest to one, which solves a least squares problem. The standard's `pinv`. It is made from the singular value decomposition, with
   ## the values that are nothing beside the largest left out: those below `rtol` times the largest (without `rtol`: the epsilon of the
-  ## dtype times the larger side of the table).
+  ## dtype times the larger side of the table). For a stack of tables, `rtol` can be an array with a number for each.
   ##
   ## ```nim
   ## let a = asarray(@[@[1.0, 2.0], @[3.0, 4.0], @[5.0, 6.0]])
@@ -379,17 +394,20 @@ proc pinv*(x: Array): Array {.canFail.} =
   ## ```text
   ## @[2, 3] [[1.0, 0.0], [0.0, 1.0]]
   ## ```
-  result = inverted(x, 0.0, false)
+  result = inverted(x, one(x, 0.0, false))
 
 proc pinv*(x: Array; rtol: float): Array {.canFail.} =
-  result = inverted(x, rtol, true)
+  result = inverted(x, one(x, rtol, true))
+
+proc pinv*(x, rtol: Array): Array {.canFail.} =
+  result = inverted(x, rtol)
 
 # ---- Systems of equations
 
 proc needsAnInverse(name: string; s: Stack; k: int) {.canFail.} =
   var which = ""
   if s.count > 1: which = " (table " & $k & " of the stack)"
-  fail(name & ": the table has no inverse" & which & ": one of its rows is a sum of multiples of the others, so a system has no answer or many. " &
+  failNoAnswer(name & ": the table has no inverse" & which & ": one of its rows is a sum of multiples of the others, so a system has no answer or many. " &
        "`pinv` gives the nearest thing to an inverse")
 
 type
@@ -736,7 +754,7 @@ proc cholesky*(x: Array; upper: bool = false): Array {.canFail.} =
     if not halved(a):
       var which = ""
       if s.count > 1: which = " (table " & $k & " of the stack)"
-      fail("cholesky: the table is not positive" & which & ": it has an eigenvalue that is zero or less")
+      failNoAnswer("cholesky: the table is not positive" & which & ": it has an eigenvalue that is zero or less")
     if upper: hand(a, turnedOver(a, true))
     put(ls, a, sqrt(by))
     k = k + 1

@@ -37,10 +37,10 @@ doAssert concepts.len == 10, "concepts.nim has " & $concepts.len & " concepts: t
 
 nbInit
 nb.doc.filename = docsDir / "backends" / "index.html"
-nb.usePage(section = "Backends", cadence = "kept up to date", title = "Backends · narry", homeHref = "../",
+nb.usePage(section = "Backends", title = "Backends · narry", homeHref = "../",
            description = "The backends of narry, what each can do, and how a program adds its own when it is built.")
 
-nbTitle "Backends · kept up to date", "Backends", """
+nbTitle "", "Backends", """
 An array says what it holds, its dtype, and where its numbers live, its backend. Both are
 values. This page lists the backends, says what a backend has to be able to do, and shows how
 a program adds one of its own.
@@ -139,6 +139,7 @@ that lists it, and a switch.
 | `emptyTallyArray()` | an array with no item, to load values into |
 | `tallyCapabilities` | a set of `Capability`: the concepts it says it satisfies |
 | `tallyDTypes` | only if it lacks some dtypes: the set of the ones it has |
+| `tallyToCpu(a)`, `tallyFromCpu(c)` | only if it has a quick way to and from a `CpuArray`: `to` uses the two, both or neither, and otherwise goes through `values` and `load` |
 | the requests | the procedures of those concepts, on `TallyArray` |
 
 The module imports the library's modules it needs (`narry/dtypes`, `narry/values`,
@@ -282,6 +283,66 @@ What to know before choosing it:
 - `-d:openmp` needs `-d:danger`: with Nim's checks on, the C that Arraymancer gives does not compile.
 - A tensor has at most 6 axes. `-d:LASER_MAXRANK=8` allows more.
 - It does not run on Nimony or in a browser, because Arraymancer does not.
+
+## A GPU, as a backend
+
+`src/narry/backends/gpu.nim` keeps its arrays in the memory of the machine's GPU and computes there, on Nim 2 and on Nimony, for C. It goes through WebGPU: the same program
+uses Metal on a Mac and Vulkan on Linux. The library does not import it ([decision 0121](../decisions/#0121-a-gpu-is-a-backend-that-a-program-asks-for-and-only-reading-waits)). The module that lists it:
+
+```nim
+import narry/backends/gpu
+export gpu
+```
+
+In a checkout of narry a script fetches wgpu-native, the C library of WebGPU, and gives the flags. On a Linux with no GPU, Mesa plays one with the processor (`apt install mesa-vulkan-drivers`):
+
+```sh
+sh tools/gpu.sh c -d:danger -r myprogram.nim
+```
+
+```nim
+import narry
+from narry/backends/gpu import gpuName, gpuCounts
+
+echo gpuName()
+let x = linspace(0.0, 1.0, 10_000_000, backend = bkGpu)
+let y = sqrt(mean(sin(x) ^ 2))      # written down: nothing waits
+echo y                              # reading a number computes the formula, and waits
+echo gpuCounts()                    # kernels, lists, waits, and what the processor had to answer
+```
+
+What to know before choosing it:
+
+- **It has numbers of 32 bits only**: `bool`, `int32`, `uint32` and `float32`. A program that names no dtype gets those; one that names `float64` fails ([decision 0115](../decisions/#0115-a-backend-without-64-bits-makes-float32-when-no-dtype-is-asked-for)).
+- **It pays on large arrays whose numbers stay there.** Moving numbers in and out costs more than most operations; the post [An array in a GPU's memory](../devlog/an-array-in-a-gpu/) has the size where each one wins.
+- **A formula becomes one kernel** when it goes item by item, with the sum at its end, and gives the same bits as one operation after the other ([decision 0122](../decisions/#0122-on-a-gpu-a-formula-is-one-kernel-with-the-bits-of-its-steps); the post [One kernel for a whole formula](../devlog/one-kernel-for-a-whole-formula/)). `gpuTogether(1)` turns it off.
+- Item by item operations, sums, the largest and the smallest, the matrix product, `concat`, every view and every write are done by the GPU. `sort`, `argsort`, `take`, `argmax`, `cumulativeSum` and a few more
+  go back to the processor, and `gpuCounts().byProcessor` counts them. After `gpuStrict(true)` each of them fails instead and says which it was, so that you find the slow line.
+- The matrix product is made in blocks, and a long one with a small answer in pieces ([decision 0123](../decisions/#0123-on-a-gpu-a-product-is-made-in-blocks-and-a-long-one-in-pieces); the post [A matrix product in blocks](../devlog/a-product-in-blocks/)). `gpuPlainProducts(true)` gives each number of the answer a worker of its own again.
+- A program that looks at a number after every step waits after every step. The logistic regression of `examples/` keeps its rows on the GPU and its optimiser on `bkCpu`, and waits once for each step (the post [A model that learns on a GPU](../devlog/a-model-that-learns-on-a-gpu/)).
+- A long sum, or a long product, may differ from NumPy's in its last digit, because the GPU adds in another order.
+- Windows is written for (DirectX), and only its functions were tried there.
+
+### The same backend in a web page
+
+A program compiled with `nim js` gets the same `bkGpu`, on the GPU of whoever reads the page, with no library to fetch. It is an experiment until
+[decision 0125](../decisions/#0125-in-a-page-the-gpu-is-the-same-backend-and-numbers-come-at-once-or-later) is taken. A page asks for the GPU once, and may let the numbers come while it goes on:
+
+```nim
+import narry, narry/pages
+
+proc main() {.async.} =
+  await gpuReady()                  # fails when the browser has no GPU
+  let y = exp(-(linspace(-3.0, 3.0, 1_000_000, backend = bkGpu) ^ 2))
+  await arrive(y)                   # without it the next line stops the page until the numbers are there
+  echo y
+
+discard main()
+```
+
+- A browser may take the GPU back. Reading an array that was on it then fails; `await gpuReady()` asks again, and the arrays are made again.
+- In a long loop, pause now and then with `arrive`: only then does the browser find the arrays that nobody uses, and their memory.
+- The post [A GPU in a page](../devlog/a-gpu-in-a-page/) has it running, and what it costs.
 
 ## A library of JavaScript, as a backend
 

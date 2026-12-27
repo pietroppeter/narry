@@ -526,6 +526,18 @@
       ]
     },
     {
+      "id": "constructor-that-fails",
+      "area": "Memory",
+      "title": "A call that fails inside the constructor of a `ref object`",
+      "nim2": "In `Outer(inner: made())`, the new `Outer` is made before `made` is called. If `made` raises and the program catches it, that object is never given back: 32 bytes each time. Seen with `--mm:orc` and `--mm:arc`.",
+      "nimony": "Nothing is kept.",
+      "do": "Give a call that can fail a line of its own: `let inner = made()`, then `Outer(inner: inner)`.",
+      "checked": "here, at the pin (26 December 2026), after lengi, a tool that looks for memory errors, found it in our own requests",
+      "programs": [
+        "constructor_that_fails"
+      ]
+    },
+    {
       "id": "overload-by-call",
       "area": "Metaprogramming",
       "title": "An overload for an argument that is written as a call",
@@ -848,6 +860,18 @@
    "checked": "here, at the pin, in Are sparse tables worth it? (26 December 2026)",
    "programs": [
     "lone_underscore"
+   ]
+  },
+  {
+   "id": "short-text-inside",
+   "area": "Memory",
+   "title": "Where the letters of a short text are",
+   "nim2": "In a piece of memory of their own: their address stays good while the text lives.",
+   "nimony": "A text of a few letters is inside the variable that holds it, so a procedure that is given a text and returns the address of its letters returns an address that is no longer good.",
+   "do": "Ask for the address where the variable lives: a template in place of a procedure (`textStart` in `src/narry/backends/gpu/device.nim`). No compiler warns: kernels with short names were not found again, and compiled each time.",
+   "checked": "here, at the pin, in A matrix product in blocks (26 December 2026)",
+   "programs": [
+    "short_text_inside"
    ]
   }
  ]

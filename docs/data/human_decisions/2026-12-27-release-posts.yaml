@@ -1,0 +1,25 @@
+# A post for each release, and when the forum hears of the library.
+- at: 2026-12-26 18:50
+  phase: 5
+  about: posts
+  context: "A finished announcement waited, and 0.2.0 was out."
+  decision: "Announce when everything is ready, and not with 0.2."
+  kind: steer
+  weight: own
+  source: 2MHBJKz768vJkMAnWMAKca
+- at: 2026-12-27 09:33
+  phase: 6
+  about: posts
+  context: "The post on 0.1 had never gone out, and 0.2.0 had none."
+  decision: "Every release comes with its post, in the devlog at its own date: one for each 0.x, which a patch updates. The first is the announcement, the later ones say what happened since."
+  kind: steer
+  weight: own
+  source: UK1MH5q6RKvPTRe58NYhWF
+- at: 2026-12-27 09:35
+  phase: 6
+  about: posts
+  context: "The plan for the three posts: the snow globe, the sound of snow and the Nim forum wait for 0.3; on the home page a release is a snowflake among the tiles."
+  decision: "Yes to both the plan and the wait."
+  kind: steer
+  weight: ok
+  source: QJeS96ZQYjNB77V3gMefGe

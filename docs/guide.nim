@@ -59,10 +59,10 @@ let nFormulas = parseFile(docsDir.parentDir / "formulas" / "formulas.json")["for
 
 nbInit
 nb.doc.filename = docsDir / "guide" / "index.html"
-nb.usePage(section = "User guide", cadence = "kept up to date", title = "User guide · narry", homeHref = "../", markdown = "index.md",
+nb.usePage(section = "User guide", title = "User guide · narry", homeHref = "../", markdown = "index.md",
            description = "How to use narry: make an array, read and change it with brackets, compute with operators and functions, and why the syntax is what it is.")
 
-nbTitle "User guide · kept up to date", "From import narry to a formula", &"""
+nbTitle "", "From import narry to a formula", &"""
 How to make an array, read it, change it and compute with it, in about fifteen minutes.
 Every example on this page ({nExamples} of them) is run on Nim 2, on JavaScript and on Nimony
 each time the library changes, and what you see under each is what it printed.
@@ -838,6 +838,13 @@ each raises `ArrayError`, with a message that says what did not fit.
 example "failing/catch"
 
 say """
+Sometimes the call is right and the numbers have no answer, such as a table with no inverse. That is an error with a name of its own,
+`NoAnswerError`, so a program can catch it and go another way, while a wrong shape is still seen. It is an `ArrayError` too: catching that one catches both.
+"""
+
+example "failing/noanswer"
+
+say """
 `fails(expression)` answers instead of raising, for a test or a check.
 """
 
@@ -1176,7 +1183,9 @@ One source compiles three ways.
 **For speed**, build with `-d:release`: without it the library's loops are several times slower. `-d:lto` beside it lets the C
 compiler look at the whole program at once, which takes a little off every operation on a small array.
 
-Leave `--infChecks` and `--nanChecks` off, as Nim has them: they stop a program at an infinity or a NaN, and arrays compute with both.
+Leave `--infChecks` and `--nanChecks` off, as Nim has them: they stop a program at an infinity or a NaN, and arrays compute with both. And never
+add `--passC:-ffast-math`: it tells the C compiler that there are no NaNs, and then `isnan` finds none, with no error
+([what changes](../devlog/not-a-number-a-biography/#a-compiler-that-was-told-so)).
 
 **In a browser.** `nim js hello.nim` writes `hello.js` for a web page;
 `echo` goes to the browser's console. [The examples of this page run that way](#run-the-examples-here).

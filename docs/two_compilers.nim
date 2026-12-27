@@ -22,10 +22,10 @@ proc program(name: string): string =
 
 nbInit
 nb.doc.filename = docsDir / "two-compilers" / "index.html"
-nb.usePage(section = "Nim 2 and Nimony", cadence = "kept up to date", title = "Nim 2 and Nimony · narry", homeHref = "../",
+nb.usePage(section = "Nim 2 and Nimony", title = "Nim 2 and Nimony · narry", homeHref = "../",
            description = "What narry found that differs between Nim 2 and Nimony, and what it does about each.")
 
-nbTitle "Nim 2 and Nimony · kept up to date", "Nim 2 and Nimony", """
+nbTitle "", "Nim 2 and Nimony", """
 narry is one source for two compilers. This page keeps every difference we met between
 them, what the library does about it, and how it was checked. Both compilers move, Nimony
 every day: a finding is true for the pin in the footer, and is checked again when the pin moves.

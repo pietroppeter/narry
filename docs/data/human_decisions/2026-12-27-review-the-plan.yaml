@@ -1,0 +1,56 @@
+# The review of the post The plan for the complete library, and the second type of error.
+- at: 2026-12-27 07:19
+  phase: 6
+  about: roadmap
+  context: "Reading the three sizes of phase 6 again, a quarter of an hour after choosing the small one."
+  decision: "Take his choice back: size B. The two steps on speed on a Mac are done before the announcement."
+  kind: steer
+  weight: own
+  toward: wider
+  reverses: "size A, 11 steps, tapped at 07:03"
+  source: GJyBQdj8aZn8qa4ySp3qRu
+- at: 2026-12-27 07:19
+  phase: 6
+  about: functions
+  context: "The plan left for later a way to carry a function of one number over a whole array. He thought narry had it: other languages call it lifting."
+  decision: "narry should have it. We read it as before the announcement, and put the step in phase 6."
+  kind: design
+  weight: own
+  toward: wider
+  source: GJyBQdj8aZn8qa4ySp3qRu
+- at: 2026-12-27 07:19
+  phase: 6
+  about: docs
+  context: "The step for a home page that turns to its users."
+  decision: "It opens with a hero that shows off the cool things built with narry, mostly side quests."
+  kind: design
+  weight: own
+  toward: show
+  source: GJyBQdj8aZn8qa4ySp3qRu
+- at: 2026-12-27 07:19
+  phase: 6
+  about: framework
+  context: "The diagram What waits for what, drawn by hand in the plan of phase 6."
+  decision: "He likes it: Operetta should have it as a feature, and enforce it somehow."
+  kind: steer
+  weight: own
+  toward: factory
+  source: GJyBQdj8aZn8qa4ySp3qRu
+- at: 2026-12-27 07:21
+  phase: 6
+  about: errors
+  context: "One error with a field that says whose fault it was, or a second type of error, as NumPy has. Our reason against the second had been wrong."
+  decision: "A second type, NoAnswerError, which is an ArrayError too."
+  kind: design
+  weight: ok
+  toward: familiar
+  reverses: "the field kind, built the day before and in no release"
+  record: "0126"
+- at: 2026-12-27 07:35
+  phase: 6
+  about: roadmap
+  context: "A name for the first phase after the announcement: The first users, which we suggested, or The first months."
+  decision: "The first months: let us not assume that there are users."
+  kind: steer
+  weight: chose
+  source: 4tEXKaG2uNY3ng7GmUi2BF

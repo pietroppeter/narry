@@ -42,8 +42,8 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
 - **Claim before you start.** The roadmap (`docs/data/roadmap.json`, page *Roadmap*) lists the
   steps with an `owner` field. A thread claims a step by setting `owner` to its thread title and
   `status` to `started`, in a small pull request merged first, so no step is done twice. A step
-  that is not on the roadmap is added there the same way.
-- One branch and one pull request per step, with the code and the post together.
+  that is not on the roadmap is added there the same way, with `gives`: what it will give, in a line, which the home page shows until it is done.
+- One branch and one pull request per step, with the code and the post together. Before a push, read `git diff --stat origin/main`: every file in it is one you meant (a compiler's cache of ten million lines was nearly merged).
 - **Who merges** (decision 0007): a thread merges its own pull request when CI is green on
   both compilers and it has rebased on `main`. Tags, releases, a new pin and a decision record
   that changes the public interface wait for Pietro.
@@ -106,11 +106,14 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   better than one already in the pool, and **the list is cleaned up at the plan and at the milestone of each phase**: alike quests are merged, answered ones dropped, and one that the clean-ups of two different phases
   passed over leaves (Pietro, 26 December 2026). What leaves goes to `docs/data/side_quests_gone.json`, with its reason.
 - **A release** (decision 0077): bump `narry.nimble`, `src/narry/version.nim` and `tests/test_version.nim`, add the
-  section of `CHANGELOG.md`, run `nim r tools/installcheck.nim`, and merge. `vX.Y.Z` is tagged on a green
+  section of `CHANGELOG.md`, run `nim r tools/installcheck.nim` and `sh tools/lengi.sh`, and merge. `vX.Y.Z` is tagged on a green
   `main` when Pietro says so: he publishes the release on GitHub, which makes the tag. Send him the address of the release page with only the tag and the title in it,
-  and the notes apart, as a block to copy (an address that holds the notes too does not work). Its post, of kind `release`, can come after the tag: what a user
-  can do now, with something to play with, and what is missing. What it says about Pietro is in his words, asked for and
-  never guessed, and he sees it as a private preview before it is on the devlog.
+  and the notes apart, as a block to copy (an address that holds the notes too does not work).
+- **A release comes with its post** (Pietro, 27 December 2026), of kind `release`: one for each `0.x`, called `narry_0_x.nim`, and a patch such as 0.2.1 updates it. The first is the announcement: what narry is, and why. Every later
+  one says what happened since the release before: what a user can do now, with something to play with, what to change in a program, and what is missing. It is dated on the day and at the hour the release was published
+  (`gh api repos/pietroppeter/narry/releases`), also when it is written later, and says only what was true then: it keeps its numbers, counted on the tag, in its data folder. On the roadmap a release is a step of the phase it closes, and the post is that
+  step's `post`, so it has its place in the devlog and on the home page. What it says about Pietro is in his words, asked for and
+  never guessed. It is merged after his yes on a private preview.
 - **A thread's title follows its goal** (Pietro asked, 26 December 2026): it changes when the goal does, not at every step. A step keeps
   the `owner` it was claimed with, so the title a thread had before goes in the `was` column of `docs/devlog/data/what_two_releases_took/sessions.tsv`.
 - **The effort is counted, not logged** (the post *What two releases took*). What was done is in the roadmap, the pull requests and the posts. To count again, bring `sessions.tsv` and `said.json`
@@ -141,6 +144,8 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   `tools/reference.py` and commits the files it writes, then writes the function against them.
   A function is done when difftest finds NumPy's values on the three targets; its row in
   `docs/data/coverage.json` (the page *Coverage map*) then says `done`.
+- **A NaN gets a test of its own** (`tests/test_nan.nim`; the post *Not a number, a biography*): random numbers seldom hold one, and a shortcut in a loop (skip the zeros, ask only `<`) loses it.
+  A new reduction, sort or product adds its line there. Nothing here is built with `-ffast-math`, which makes `isnan` false for everything.
 - The same value is the same bits, the sign of a zero included. A case may carry a tolerance
   in units in the last place (`tol`) only for a function whose NumPy value moves between
   machines, with the measurement kept in the repository (decision 0009).
@@ -211,6 +216,25 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   arrays are Arraymancer's tensors. `sh tools/arraymancer.sh r tests/all.nim` fetches Arraymancer at its commit and runs the whole suite on it, as CI
   does. A new request is written there too: `fromCpu(request(onCpu(a)))` is always a right answer. In a module that `forEach` loops fill, count what is
   written for C: each is two loops, for each operation and dtype (the first version made a C file of 74 MB).
+- **The GPU backend** (`src/narry/backends/gpu.nim`; decision 0121) is imported by nothing too. `sh tools/gpu.sh r tests/all.nim` fetches wgpu-native and runs the suite on it, and
+  `NIMONY_FLAGS="$(sh tools/gpu.sh --flags)" sh tools/nimonytest.sh` does on Nimony. Without a GPU it needs `mesa-vulkan-drivers`. In `gpu/`: `through_wgpu.c` has every call to WebGPU and all the state (Nimony refuses a global that
+  is not synchronised), `kernels.nim` the text of the kernels, `careful.nim` the functions that pass the judge (decision 0117).
+  - **An operation is written down, not run** (decision 0122): `Numbers` is either a room or the operation that gives it, and `compute` turns a formula into one kernel (`Plan`, `Recipe`). Before anything touches a room, `compute` the numbers; before
+    a write, `ownRoom`. What reads `x.room` without it reads whatever was there.
+  - A step hands a float to the next through `kept` (`kernels.nim`), or the driver's compiler rewrites the formula and its last bit moves. A number of the program is told, never written in a kernel's text. A change there runs `randomPrograms` in `tests/gpu/test_gpu.nim`, on a Mac too (CI does):
+    it found a zero of the wrong sign on its first run.
+  - **A matrix product has two kernels** (decision 0123): `blockKernel`, and `productKernel`, the plain one, kept as its check (`gpuPlainProducts(true)`). A change to the first runs `products` in `tests/gpu/test_gpu.nim`, on a Mac too, and is timed there with
+    `docs/devlog/data/a_product_in_blocks/products.nim`: what wins on the Linux stand-in says nothing about a GPU. A new kernel is tried first on its own, with `gen.py` and `try.c` of that folder.
+  - `to` between this backend and the CPU backend is `gpuToCpu` and `gpuFromCpu`, straight from memory to memory; other pairs of backends go through `Values`.
+  - The address of a text's letters is good only while the variable lives: Nimony keeps a short text inside it (`textStart` is a template for that).
+  - **In a page** (decision 0125) `gpu/page.nim` and `gpu/page.js` stand in for `device.nim` and `through_wgpu.c`, with the same names: a new call to the GPU goes in both. `sh tools/page.sh TEST.nim` runs a test in Chrome
+    (`NO_GPU=1` for a machine without one), and `tests/gpu/test_page.nim` has what only a page does. A driver's compiler there is another one: it joined two subtractions of `exp` that must stay apart, so put `kept` between them. So a change to `careful.nim` is tried in Chrome on a Mac too, which CI does.
+  - `nim js` writes a long constant out again wherever it is named, and copies it each time: read `carefulText` through a variable (each kernel took 12 seconds).
+  - A new elementwise operation is a line in `formula` there, and an empty text sends it to the processor. A new request is `sent(request(byProcessor(a)))` until it has a kernel.
+  - In a page, wait for the GPU at each picture (`await arrive`, or `onSubmittedWorkDone` for a kernel of a post's own), or the work piles up behind it. Arrays there cost new memory at almost every step: pause often, and time a loop with
+    pauses (the post *The game of life, on a GPU*).
+  - A kernel never reads and writes one room under two names (`writeOver`), is told everything in one row of whole numbers, so that it is compiled once and not for each shape, and cannot fail: what must fail is checked before.
+  - WGSL has reserved words (`as`), no constant for a NaN, and drivers that take NaN for impossible: look at the bits (`is_nan`).
 - A test does not name a backend where it means a capability: `has(backend, capViews)`, not
   `backend == bkCpu`, so that it holds for a backend it has never heard of.
 - A function of the standard is written once, in `src/narry/functions.nim`: it promotes its
@@ -223,6 +247,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   A check that can fail has a twin that answers (`promote` beside `resultType`, `has`,
   `supports`). A test asserts a failure with `fails(expression)`, and its body is a procedure
   marked `canFail`, called inside a `try` (`tests/test_backends.nim` shows how).
+- A failure of the numbers, where the call was right, is `failNoAnswer(message)`, which raises `NoAnswerError`, an `ArrayError` too (decision 0126): no inverse, not positive, did not settle. Everything else is a plain `fail(message)`.
 - Run the tests on Nimony both ways before pushing a change to what can fail:
   `sh tools/nimonytest.sh` and `NIMONY_FLAGS=-d:narryStop sh tools/nimonytest.sh`.
 - **A backend answers a few requests, and the functions are written with them.** Beyond
@@ -302,6 +327,16 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   - No exception leaves `capi.nim`, and no call works outside its `turn`. Run `sh tools/librarytest.sh` after a change to it: a C program, and the suite on Nim and on Nimony.
   - It also compiles to WebAssembly, without threads (`docs/devlog/data/our_loops_in_webassembly/build.sh`; the post *Our loops in WebAssembly*). **An array whose numbers live outside
     JavaScript is never given back while a page computes without a pause**: say who frees it before building such a backend, or copy the numbers in and out for the few requests that do much work on each (decision 0119).
+- **Borrowed memory belongs to its lender**: `buf.lent` keeps `isFree` false, so an answer is never written over it. An address is an `int` in `firstNumber` and `borrow`, because a `pointer` of Nimony's is never nil.
+- **Sharing with NumPy and PyTorch is checked from their side** by `docs/devlog/data/the_last_names/python/both_ways.py`, and the standard's own tests by `everywhere.sh` beside it: run both after a change to `dlpack.nim`.
+- **The Python package is in `python/`** (decisions 0073 and 0128; the post *narry in Python*). `library/door.nim` calls a function by its name, `library/capi.nim` is the C around it, `src/narry/` is
+  Python with ctypes. Its version is `narry.nimble`'s.
+  - **No arithmetic in Python**: a value is made in Nim, or it can be wrong there and right here. A new function of the standard is a name in `door.nim`, a line in `__init__.py`, and `tests/test_values.py`
+    finds its cases in `reference/values/` by itself.
+  - Run its tests with `uv run --project python pytest python/tests`, and `bash python/suites/run.sh WHEEL OUT` (scikit-learn's tests and the standard's; a minute) after a change to what a function answers.
+  - A new call of `capi.nim` goes inside `turn`, and **nothing that Python may call while it holds its lock waits for `turnLock`** except through `ctypes.CDLL`, which lets go of Python's: a parcel that comes back is left on a list.
+  - `.github/workflows/wheels.yml` builds the wheels of five systems and checks each on its own. On a release they go to PyPI, once Pietro has named that workflow there.
+  - `python/README.md` is also the page *narry in Python*, and what PyPI shows: its examples run in the tests.
 - **New memory is not zeros.** `newBuffer(dtype, n)` gives numbers the caller must write, every one; ask for
   `zeros = true` when some stay as they are.
 - **What `nim js` copies.** `result = f(x)` copies the seq or the object `f` has just made, field by field; so does an `if`
@@ -331,6 +366,11 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   post's `measure.sh`: its page fails to build when a shape is slower than the plain loop. `setWideLanes(0)` gives the plain loops in a test or a measurement.
 - **To see where a program's time goes**, build it with the backend that holds a stopwatch,
   `docs/devlog/data/where_a_fit_spends_its_time/watch.nim` (its first comment says how): it times every request, on C and on JavaScript.
+- **Errors of memory are looked for with lengi** (the post *A memory checker, and the bytes a failure kept*): `sh tools/lengi.sh` runs every test file under it, on Nim 2, on Nimony, and the library as C uses it.
+  Run it before a release and after a change to code that handles memory (`numbers.nim`, `rows.nim`, `owners.nim`, `capi.nim`, `linked.nim`, a walk or a view), first on the files that touch it: `sh tools/lengi.sh nim reuse views`. An `ERROR`
+  is a bug to fix, not to mark. The script holds lengi's commit: read what changed in lengi before moving it. On Nimony no other tool sees inside the allocator.
+  On Nim 2 CI also runs the tests under AddressSanitizer on every push: `sh tools/asan.sh tests/test_reuse.nim` does the same for one file. In its report, the first line with `src/narry/` is where to look.
+- **A call that can fail has a line of its own**, never between the brackets of a `ref object`'s constructor: `let made = f()`, then `Array(cpu: made)`. Nim 2 loses the new object when `f` fails.
 - **Pieces of memory are counted** (`tests/test_pieces.nim`, Nim 2 on C): a new array is six, a view four. A change that
   asks for more fails there.
 - **A change to a loop that others share runs the whole benchmark**, on C and in JavaScript (`tools/bench/bench.nim`, each group on the version before and after), before its post is written. The tests cannot see it: the answers are the same (the look back at phase 4: `-a` became three times slower that way,
@@ -407,9 +447,13 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   `drawCss()` has the rules, on CSS variables, and `docs/theme.nim` maps them to the tokens.
 - A page shows a drawing with `nbFigure "caption": draw(a, memory = true)`: the code as it is
   written in the page, as a code block like any other, then, under it, the picture with its caption in its
-  frame (Pietro, 25 December 2026: the code is never inside a figure, and it comes before what it draws). `nbArray(a, caption)` is the short
-  form without the code, for a page that is not about drawing. `nbFigureCode` shows the whole call, with `nbFigure` and its caption, as nimib's `nimibCode` does. A post keeps a drawing of its
+  frame (Pietro, 25 December 2026: the code is never inside a figure, and it comes before what it draws). **The reader must be able to follow the code**
+  (Pietro, 27 December 2026): an array it names is declared in the figure or in a block of code of the page, and the page does not build
+  otherwise. `nbArray(a, caption)` is the short form without the code, for a page that is not about drawing. `nbFigureCode` shows the whole call, with `nbFigure` and its caption, as nimib's `nimibCode` does. A post keeps a drawing of its
   own only for what the library does not draw.
+- **A page can run Python** beside Nim: `import ../python`, then `nbPython` (the post *The last names*). It is for a post that shows narry and
+  a Python library on the same numbers; the page's building then needs `python3` with NumPy, which `tools/setup.sh` installs. A block starts with
+  the line `# Python`, so that a reader sees which language it is.
 - **An operator is a function under another name** (`src/narry/operators.nim`): `a + b`
   is `add(a, b)`, and it adds nothing but the spelling. A number on either side becomes an
   array with no axes of the dtype NumPy gives it (`beside`): the array's own, `float64` for a
@@ -538,6 +582,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   `tell(value, slopes)` while `why` is `walking`. It takes SciPy's steps, so another number of steps is a bug, except where the function has
   no finite number (decision 0075). Its search along a direction is `search.nim`, a port: change it only with SciPy's C beside it.
   `fitOf` in `tests/answers.nim` fits a regression with scikit-learn's settings.
+- **Rows where the caller put them, the optimiser on `bkCpu`** (decision 0124): the coefficients go to the rows with `to`, and the slopes and the loss come back in one array, so on a GPU a look is one wait (`aFitWaitsOnceALook` in `tests/gpu/test_gpu.nim`). In `float32`, and only there, the walk asks the slopes when the loss cannot tell a small step, so its steps are not always SciPy's.
 - `examples/scikit_learn/pca.nim` and `linear_regression.nim` stand on the decompositions; `checks.nim` has what every model asks of `X` first. A direction may point either way: `pointed` turns it as scikit-learn
   does (`svd_flip`), and only then is it compared with the exact one. The value of an enum of an example must not be the name of a function of the library: on Nimony `full` is then taken for the other.
 - **scikit-learn's own tests** run on our arrays with `bash docs/devlog/data/a_pca_and_a_line/python/again.sh OUT` (a minute; needs uv). All 770 pass; run it after a change to what a function of the standard answers.
@@ -750,7 +795,7 @@ src/narry/              the library; version.nim has the version
   defaults.nim          which dtypes a backend holds, and what becomes of one nobody named
   backend.nim           every request to a backend under its name, documented; exports Backend and Array
   dispatch.nim          what a macro writes from the list of backends: Backend, Array, a branch per backend
-  backends/             cpu.nim (the reference implementation; its loops in cpu/, a file per family), linked.nim (the same names, from the library), tape.nim (records, then runs on cpu.nim), arraymancer.nim (Arraymancer's tensors, for a program that asks)
+  backends/             cpu.nim (the reference implementation; its loops in cpu/, a file per family), linked.nim (the same names, from the library), tape.nim (records, then runs on cpu.nim), arraymancer.nim (Arraymancer's tensors, for a program that asks), gpu.nim (arrays in a GPU's memory, for a program that asks; gpu/ has its kernels and the C over WebGPU)
   kernels.nim           each operation on one number, with NumPy's answers
   plain.nim             the cheapest operations and the sum in pairs, over plain rows, at a dtype's own width
   complexkernels.nim    the same for complex numbers (ported)
@@ -770,6 +815,7 @@ src/narry/              the library; version.nim has the version
   brackets.nim          indexing with brackets, as Nim writes it, with masks and positions: read and written
   random.nim            random numbers: NumPy's RandomState, the same draws from the same seed (ported)
   oneloop.nim           oneLoop(): one loop for a whole formula, on Nimony, for a module that asks (not imported by the entry point)
+  dlpack.nim            toDlpack, fromDlpack: an array's numbers shared with another library, on C (not imported by the entry point)
   draw.nim              draw and drawText: an array as SVG or as text (not imported by the entry point)
   compat/               what differs by compiler or target: failing.nim, single.nim, syntax.nim, printing.nim, floattext.nim,
                         maths.nim (expm1, log1p, a power as C says it), backends.nim (the macro declareBackends; its body is backendsbody.nim),
@@ -781,17 +827,21 @@ src/narry/              the library; version.nim has the version
 narry.nimble            the package, for Nim 2; CHANGELOG.md the releases
 tests/                  tests; tests/all.nim runs them all: Nim, Nimony, JavaScript
 tests/test_withnumbers.nim  a number in every function of two arrays, on every backend
+tests/test_dlpack.nim   parcels there and back and as C would fill them, the kinds of an error, the sign of a NaN
 tests/test_copies.nim   on JavaScript: no operation copies the numbers it has just made
 tests/test_short_rows.nim  the largest, smallest and sum of rows of 1 to 40 numbers, against one number at a time
 tests/test_triangles.nim  solveTriangular and choSolve beside SciPy's cases and the plain version, on every backend
 tests/test_systems.nim  solve, inv, det, slogdet and cholesky on the hard tables, on every backend
 tests/test_factors.nim  the decompositions of the library on the hard tables, on every backend
 tests/test_fourier.nim   the transforms: the definition, the way back, every length to 130, stacks, what fails
+tests/test_nan.nim      one NaN in every place where a loop could lose it, on every backend
 tests/test_identities.nim  what holds whatever the numbers are, on random arrays of any size
 tests/test_wide.nim     the product in blocks gives the bits of the plain loops, at each width of register the processor has
 tests/test_float32.nim  every elementwise function in float32, on every backend, within the limits of decision 0117
 tests/arraymancer/      the module that lists the Arraymancer backend, and its own test
-tests/library/          a C program that uses the library
+tests/gpu/              the module that lists the GPU backend, and its own test: when it waits, what becomes of its memory
+python/                 the Python package: library/ (the C interface, in Nim), src/narry/ (Python), tests/, suites/ (two suites that are not ours)
+tests/library/          a C program that uses the library, and checked.nim, the same for lengi
 tests/outside/          two backends that live outside src/ (tally.nim; half.nim, with no number of 64 bits) and the module that lists them
 tests/test_half_the_digits.nim  float32 in, float32 out in the examples; the default dtypes of each backend
 reference/PIN           what narry is measured against
@@ -815,6 +865,8 @@ tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drif
   fits.py               asks scikit-learn and SciPy for whole programs, writes reference/scikit_learn/ and reference/scipy/ (uv)
   library.nim           builds the static library; checks that narry.h agrees with it
   librarytest.sh        uses the library from C, Nim and Nimony
+  lengi.sh              runs the tests under lengi, which looks for errors of memory
+  asan.sh               runs the tests on Nim 2 under AddressSanitizer, as CI does
   decompositions.py     asks NumPy for the decompositions of hard tables, writes reference/decompositions/ (uv)
   decompositions.nim    judges a decomposition by what it must satisfy, on the three targets
   referee.nim           reads the values and compares, on the three targets
@@ -827,6 +879,8 @@ tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drif
   bench/                the benchmark: bench.nim (the cases), bench.py (the same in NumPy), run.py (builds, runs, writes docs/data/bench/<label>.json)
   apidoc.nim            the API as data, from the source; --check keeps the Reference honest
   arraymancer.sh        nim with the Arraymancer backend: fetches Arraymancer, gives the flags
+  gpu.sh                nim with the GPU backend: fetches wgpu-native, gives the flags
+  page.sh               runs a test in a browser with the GPU backend (page/ opens the browser and says what the page says)
   guide.nim             runs the examples of guide/ on the three targets; the same examples as a program for a browser
   agentfiles.nim        checks llms.txt and the files it leads to: links, length, every page named
   humandecisions.nim    reads the human decisions with yammy; --check checks every entry
@@ -849,6 +903,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   data/human_decisions/ his decisions, in YAML: classes.yaml, and a file per step that recorded some
   side_quests.nim       the page Side quests: guidelines, and the planned ones
   two_compilers.nim     the page Nim 2 and Nimony: what differs, as we find it
+  in_python.nim         the page narry in Python, from python/README.md
   upstream.nim          the page Upstream debt: what could move to another project, from data/upstream.json
   switches.nim          the page Switches: the compile switches the library reads
   backends.nim          the page Backends: the ones there are, what each can do, how a program adds one
@@ -928,7 +983,7 @@ nbSave
 
 - A post tells one step as it happened. It is dated and not rewritten afterwards; typos, links
   and small corrections are fine. What must stay true goes in a living page or in this file.
-- **A dated post reads its numbers, and quotes the code of `src/`, from its own data folder**: copy them there on the day. A post that reads the coverage map or a procedure of the library stops building, or says something untrue, when they
+- **A dated post reads its numbers, and quotes the code of `src/` and of `examples/`, from its own data folder**: copy them there on the day. A post that reads the coverage map or a procedure of the library stops building, or says something untrue, when they
   change. Only what must stay true, such as a proof, runs on the library of today.
 - **When Pietro answers a question a post asks** (an `nkQuestion` note), the post records the
   answer in that note: **Pietro's answer**, the date, what he chose, and a link to where it is
@@ -971,7 +1026,7 @@ nbSave
 
 - **Blocks, not HTML.** A page is Markdown in `nbText`, nimib's blocks, tabelline's `nbTable`
   and the blocks of `docs/blocks.nim`: `nbTitle`, `nbToc`, `nbNote(text, kind, title)`,
-  `nbCards`/`nbCard`, `nbFold`, `nbHumanDecisions`, `nbSvg`, `nbArray`, `nbFigure`, `nbMermaid`, `nbPipeline`, `status`,
+  `nbCards`/`nbCard`, `nbFold`, `nbHumanDecisions`, `nbSvg`, `nbArray`, `nbFigure`, `nbMermaid`, `nbPipeline`, `nbPhases`, `status`,
   `nbMath(latex, caption)` for a formula on a line of its own (KaTeX from `docs/assets/katex/`, never nimib's `useLatex`, which takes it from another site), and
   `nbInteractive` with `nbAppScript` for a figure that answers when pressed: its code is Nim,
   compiled with `nim js` when the page is built and inlined, never JavaScript written by hand. No HTML tags in `nbText`, no CSS
@@ -1008,9 +1063,11 @@ nbSave
   so a reader can say *side.19, figure 3*. Every drawing counts (`nbSvg`, `nbFigure`, `nbArray`, `nbMermaid`) and every
   interactive figure (`nbInteractive`); a table and a formula do not. A new block that shows a figure takes its number from `nb.nextFigure`.
 - Every page shows its own notebook, folded in the footer, and the pin: `usePage` does it.
+- **The header is one line, on a phone too** (Pietro, 27 December 2026): the mark and the name (the way home), the part of the site (`section`, a word or
+  two, at most as long as *Nim 2 and Nimony*), the mode switch and GitHub. No page says that it is dated or kept up to date.
 - No remote assets: fonts, scripts and styles are in `docs/assets/`. `-d:singleFile` inlines
   them, for a page that must work alone.
-- A living page (home, user guide, roadmap, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, decisions, human decisions, this one)
+- A living page (home, user guide, narry in Python, roadmap, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, decisions, human decisions, this one)
   is kept up to date and reads its data from `docs/data/`. A new living page gets a line in `sitePages` (`docs/site.nim`): its card on the home page and its line in `llms.txt`, in the group of the question a reader brings: *Use it*, *Follow the work* or *How it is made*.
 - Every link leads somewhere. Pages are served as `<name>/index.html`, so a post links the
   roadmap as `../../roadmap/` and another post as `../<slug>/`. After building the pages,
@@ -1059,3 +1116,4 @@ nbSave
   URL after merge; before, a published preview), and links the pull request.
 - A visual change comes with a phone-width screenshot.
 - A change to CI comes with what it costs on every run (measured) and what it catches.
+- **Proposed decisions, and other asks, go to him as a numbered list**: a sentence each, with the other way it could go (Pietro, 26 December 2026: "Number the feedback you want"). Seven that had piled up were answered in two messages that way.

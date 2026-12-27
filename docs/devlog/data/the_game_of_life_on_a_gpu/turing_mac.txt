@@ -1,0 +1,9 @@
+# turing.sh on GitHub's Mac, Apple M1 (Virtual), 3 cores, on 27 December 2026: who | ms for 11,040 generations of 2,048 by 2,048 cells | cells alive after them
+at the start | 0 | 36549
+a tuned loop on one core, 32 cells in a number | 2213 | 36658
+narry on the processor, 32 cells in a number | 17708 | 36658
+narry on the GPU, 32 cells in a number | 6326 | 36658
+the kernel in a page, 32 cells in a number | 1105 | 36658
+the kernel in a page, 32 cells in a number | 1133 | 36658
+the kernel in a page, 32 cells in a number | 1047 | 36658
+a generation of 32768 by 32768 cells | 12.92 | 

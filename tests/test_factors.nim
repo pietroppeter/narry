@@ -82,13 +82,14 @@ proc testSingleAnswers(backend: Backend): int {.raises: ArrayError.} =
       if not heldBy(c, backend): continue
       let x = given(c, "x", backend)
       let want = answer(c, "out")
+      let limits = (if hasArg(c, "rtol"): arg(c, "rtol").kind == "array" else: false)      # one for each table
       if file.function == "matrix_rank":
-        let got = if hasArg(c, "rtol"): matrixRank(x, rtol = arg(c, "rtol").floatValue) else: matrixRank(x)
+        let got = if limits: matrixRank(x, given(c, "rtol", backend)) elif hasArg(c, "rtol"): matrixRank(x, rtol = arg(c, "rtol").floatValue) else: matrixRank(x)
         let r = toRef(values(got))
         if r.i != want.i or r.shape != want.shape: echo "ERROR matrix_rank " & c.label
         assert r.i == want.i and r.shape == want.shape and r.dtype == name(fitted(dtInt64, backend))
       else:
-        let got = if hasArg(c, "rtol"): pinv(x, rtol = arg(c, "rtol").floatValue) else: pinv(x)
+        let got = if limits: pinv(x, given(c, "rtol", backend)) elif hasArg(c, "rtol"): pinv(x, rtol = arg(c, "rtol").floatValue) else: pinv(x)
         var r = toRef(values(got))
         var w = want
         # `apart` is for real numbers: a complex table is compared as its parts
@@ -124,7 +125,7 @@ for backend in Backend:
   assert n == 152 or (n > 5 and not held(dtFloat64, backend))
   try:
     let single = testSingleAnswers(backend)
-    assert single == 44 or not held(dtFloat64, backend)
+    assert single == 48 or not held(dtFloat64, backend)
     testRefusals(backend)
   except ArrayError as e:
     echo "ERROR " & e.msg

@@ -1,0 +1,25 @@
+# The side quest side-make-a-walk.
+- at: 2026-12-26 20:50
+  phase: 5
+  about: side quests
+  context: "The post on the sound of snow had made steps out of random clicks. Pietro found a walk in the snow on Freesound that he likes better than ours."
+  decision: "Make that walk, and explain what it means to make a sound artificially."
+  kind: steer
+  weight: own
+  toward: play
+- at: 2026-12-26 21:57
+  phase: 5
+  about: side quests
+  context: "Pietro listened to the made walk: the same snow, but 8 right of 10 at telling real from made."
+  decision: "Sent back: the cracks are not always timed right and do not sound alike enough."
+  kind: review
+  weight: own
+  toward: play
+- at: 2026-12-27 07:56
+  phase: 5
+  about: side quests
+  context: "Pietro reviewed the post with the new cracks: real and made are now so alike that he could not tell if a sound was a new one or the same again."
+  decision: "The guessing game comes right after the two walks, can play a sound again, shows in squares which way a guess was wrong, and copies the result as a text to share."
+  kind: review
+  weight: own
+  toward: play

@@ -1,0 +1,5 @@
+# milliseconds, one core of Intel(R) Xeon(R) Processor @ 2.10GHz
+Turing machine, 1 step, HashLife | 323 | 36,658
+Turing machine, 1 step, QuickLife | 1450 | 36,658
+Turing machine, 100 steps, HashLife | 503 | 36,814
+the computer, 1 instruction, HashLife | 20271 | 1,612,390

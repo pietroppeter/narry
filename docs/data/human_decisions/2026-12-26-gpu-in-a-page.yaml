@@ -1,0 +1,28 @@
+# What he decided about the GPU backend while it learnt to run in a page.
+- at: 2026-12-26 22:00
+  phase: 5
+  about: backends
+  context: "A model that learns goes through all its rows, and then takes twenty small decisions. The other option was to do both on the GPU, and wait for each small answer."
+  decision: "The rows stay on the GPU, and the small decisions are taken by the processor."
+  kind: design
+  weight: ok
+  record: "0124"
+  source: 9x27YYv9SCHYpKQEczSQcA
+- at: 2026-12-26 22:00
+  phase: 5
+  about: backends
+  context: "How the GPU backend behaves. The other options were that narry picks the GPU by itself, and that every operation waits."
+  decision: "A program asks for the GPU, and only reading a number waits. He wanted to understand the errors better first."
+  kind: design
+  weight: ok
+  record: "0121"
+  source: 9x27YYv9SCHYpKQEczSQcA
+- at: 2026-12-26 22:01
+  phase: 5
+  about: backends
+  context: "Sorting on the GPU goes to the processor and back, right and slow, and nothing says so. The other options were to leave it quiet, or to make it always an error."
+  decision: "Quiet by default, with a strict switch that makes each trip an error."
+  kind: design
+  weight: ok
+  record: "0121"
+  source: 5TobNDgqsz7XfE5xQ8yiHR

@@ -16,16 +16,45 @@ var byId: Table[string, Step]
 for phase in phases & @[along]:
   for s in phase.steps: byId[s.id] = s
 
+# what waits for what is enforced: a step does not start before the ones it needs, and needs none of a later phase
+block:
+  var place: Table[string, int]
+  for i, phase in phases:
+    for s in phase.steps: place[s.id] = i
+  for i, phase in phases & @[along]:
+    for s in phase.steps:
+      for n in s.needs:
+        doAssert n in byId, "roadmap.json: " & s.id & " needs " & n & ", which is not a step"
+        doAssert s.status == stPlanned or byId[n].status == stDone, "roadmap.json: " & s.id & " is started or done, and it needs " & n & ", which is not done"
+        doAssert place.getOrDefault(n, -1) <= i, "roadmap.json: " & s.id & " needs " & n & ", which is in a later phase"
+
+proc waiting(phase: Phase): tuple[diagram: string, free: seq[string]] =
+  ## The steps of a phase that are not done, as Mermaid text with an arrow from each to the ones that need it, and the titles of those that no arrow touches.
+  let left = phase.steps.filterIt(it.status != stDone)
+  var arrows = ""
+  var touched: seq[string]
+  for s in left:
+    for n in s.needs:
+      if left.anyIt(it.id == n):
+        arrows.add "  " & n & " --> " & s.id & "\n"
+        touched.add [n, s.id]
+  if arrows.len == 0: return ("", @[])
+  result.diagram = "flowchart LR\n"      # few steps wait in a row and many side by side: it fits a phone this way
+  for s in left:
+    if s.id in touched: result.diagram.add "  " & s.id & "[\"" & s.id.replace("-", " ") & "\"]\n"
+    else: result.free.add s.title
+  result.diagram.add arrows
+
 proc hasPost(slug: string): bool =
   for p in posts:
     if p.slug == slug: return true
 
 nbInit
 nb.doc.filename = docsDir / "roadmap" / "index.html"
-nb.usePage(section = "Roadmap", cadence = "kept up to date", title = "Roadmap · narry", homeHref = "../",
+nb.usePage(section = "Roadmap", title = "Roadmap · narry", homeHref = "../",
            description = "The phases of building narry, their steps, their owners and where each stands.")
 
-nbTitle "Roadmap · kept up to date", "The roadmap", """
+nbTitle "", "The roadmap", """
 The work goes in phases, each a list of steps. A step is a well defined task, small enough to
 verify, and it ships with a [devlog](../devlog/) post. The plan is revised after every step.
 The phase under way and at least the one after it have their steps. The later ones are outlines: where the road goes, and the steps that already wait there. Each phase opens with a step whose article discusses the plan, and ends with a step for its milestone.
@@ -35,8 +64,16 @@ nbToc
 
 proc phaseStatus(id: string): Status =
   for p in phases:
-    if p.id == id:
-      return (if p.steps.len > 0 and p.done == p.steps.len: stDone elif p.done > 0: stStarted else: stPlanned)
+    if p.id == id: return p.status
+
+nbText: """
+## The phases at a glance
+
+A small tile is a step, in the
+colour its post has in the [devlog](../devlog/): full when done, half full while it is built, an outline before. The side quests that ran beside a phase have a row of their own.
+"""
+
+nbPhases phases.atAGlance
 
 if milestones.len > 0:
   nbText: """
@@ -69,7 +106,7 @@ for phase in phases & @[along]:
       text.add "Open:\n\n"
       for q in phase.open: text.add &"- {q}\n"
     nbText: text
-    nbNote("A goal and a milestone (Pietro agreed to the outlines on 24 December 2026, and gave phases 5 and 6 a new subject on 26 December). Its steps are written when the phase before it nears its end, and the outline itself is looked at again whenever the roadmap is. A step listed here was planned earlier and moved to this phase: it waits for the phase to start.", nkInfo, "An outline")
+    nbNote("A goal, and the questions it leaves open. The outline is looked at again whenever the roadmap is. A step listed here was planned earlier and moved to this phase: it waits for the phase to start.", nkInfo, "An outline")
     if phase.steps.len == 0: continue
     nbText: "Already planned for this phase:\n"
   else:
@@ -100,7 +137,12 @@ for phase in phases & @[along]:
       text.add &" {stretch.why}\n"
     for s in phase.steps:
       doAssert sequtils.count(placed, s.id) == 1, "roadmap.json: step " & s.id & " must be once in the order of phase " & phase.id
-    nbText: text & "\n### The steps of phase " & phase.id & "\n"
+    nbText: text
+    let (diagram, free) = waiting(phase)
+    if diagram.len > 0:
+      nbMermaid(diagram, "**What waits for what**, among the steps that are not done: an arrow goes from a step to the one that needs it." &
+                (if free.len > 0: " Not here, because they wait for nothing and nothing waits for them: " & free.join("; ") & "." else: ""))
+    nbText: "### The steps of phase " & phase.id & "\n"
   block:
     type Row = object
       step, kind, status: string
@@ -112,7 +154,6 @@ for phase in phases & @[along]:
       let owner = if s.owner.len > 0: &"<br>*Thread:* {s.owner}" else: ""
       var waits: seq[string]
       for n in s.needs:
-        doAssert n in byId, "roadmap.json: " & s.id & " needs " & n & ", which is not a step"
         if byId[n].status != stDone: waits.add byId[n].title
       # the side quests page says what a side quest waits for
       let after = if waits.len > 0 and s.status == stPlanned and phase.id != along.id: "<br>*Waits for:* " & waits.join("; ") else: ""
@@ -141,6 +182,8 @@ nbText: """
   thread that does it asks of every planned step and every outline whether it is still worth
   doing, still in the right place and still the right size, changes what is not, and says in
   its pull request what changed and why. A change of goal goes to Pietro first.
+- **What waits for what is checked.** A step that needs another says so (`needs`), and the drawing under the order of a phase is made from that. This page does not
+  build when a step is started or done before one it needs, or needs one of a later phase.
 - **A phase opens with a step for its plan** (decision 0050). Its article discusses what the
   phase will do and why: the steps, their order, the research before the build steps it
   informs, and the side quests beside them. The order is `order` in the phase's data. A step

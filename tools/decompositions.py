@@ -409,6 +409,14 @@ def calls():
             yield "pinv", label, {"x": a}, ("out",), lambda x: (la.pinv(x, rtol=None),)
     yield "matrix_rank", "a-looser-limit", {"x": np.diag([1.0, 1e-3, 1e-9]), "rtol": 1e-6}, ("out",), lambda x, rtol: (la.matrix_rank(x, rtol=rtol),)
     yield "pinv", "a-looser-limit", {"x": np.diag([1.0, 1e-3, 1e-9]), "rtol": 1e-6}, ("out",), lambda x, rtol: (la.pinv(x, rtol=rtol),)
+    # a stack, with a tolerance for each of its tables
+    stack = np.stack([np.diag([1.0, 1e-3, 1e-9]) @ (np.eye(3) + 0.1), np.diag([2.0, 1e-3, 1e-9]) @ (np.eye(3) + 0.2)])
+    each = np.array([1e-6, 1e-2])
+    yield "matrix_rank", "a-limit-for-each", {"x": stack, "rtol": each}, ("out",), lambda x, rtol: (la.matrix_rank(x, rtol=rtol),)
+    yield "pinv", "a-limit-for-each", {"x": stack, "rtol": each}, ("out",), lambda x, rtol: (la.pinv(x, rtol=rtol),)
+    grid = np.stack([stack, stack[::-1]])
+    yield "matrix_rank", "a-limit-for-each-of-a-row", {"x": grid, "rtol": each}, ("out",), lambda x, rtol: (la.matrix_rank(x, rtol=rtol),)
+    yield "pinv", "a-limit-for-each-of-a-row", {"x": grid, "rtol": each}, ("out",), lambda x, rtol: (la.pinv(x, rtol=rtol),)
     for label, a in cholesky_tables().items():
         for upper in (False, True):
             yield "cholesky", label + ("-upper" if upper else ""), {"x": a, "upper": upper}, ("L",), la.cholesky

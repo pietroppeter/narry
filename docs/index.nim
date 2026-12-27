@@ -13,8 +13,10 @@ for f in parseFile(docsDir / "data" / "coverage.json")["functions"]:
 
 nbInit
 nb.doc.filename = docsDir / "index.html"
-nb.usePage(title = "narry", cadence = "kept up to date",
+nb.usePage(title = "narry",
            description = "narry: an array for Nim and Nimony, with the functions of the Array API standard and a reference implementation.")
+
+nb.builtWith("docs/phases_app.nim")
 
 nbTitle "An array for scientific Nim", "❄️ narry: one array interface and a reference implementation, for two compilers", """
 narry is an array library for [Nim](https://nim-lang.org): an interface that many backends
@@ -36,10 +38,13 @@ It has {done} of the {wanted} names of the Array API standard, with NumPy's valu
 and drawings. Names and syntax can still change.
 The [user guide](guide/) is where to start.
 
-Each step below is a tile: grey when planned, purple while it is built, green when done.
+The work goes in phases, and each gives the library something. A small tile is a step, in the
+colour its post has in the [devlog](devlog/): full when done, half full while it is built, an outline before. The side quests that ran beside a phase have a row of their own.
+Press a phase to unfold its posts and the steps still to do, and a row for what it is about.
 """
 
-nbPipeline phases.pipeline("roadmap/")
+nbPhases phases.atAGlance("roadmap/", unfold = true)
+nbAppScript "phases_app.nim"
 
 nbText: &"""
 The [roadmap](roadmap/) says what each step does and when it is done.
@@ -73,7 +78,7 @@ template cardsOf(groupName: string) =
   nbCards "the pages of the group " & groupName:
     for p in sitePages:
       if p.group == groupName:
-        nbCard(p.title, p.href, p.cadence, p.kind):
+        nbCard(p.title, p.href, "", p.kind):
           nbText p.what
 
 cardsOf "Use it"

@@ -50,10 +50,10 @@ func heading*(r: Record): string = r.number & " " & r.title
 
 nbInit
 nb.doc.filename = docsDir / "decisions" / "index.html"
-nb.usePage(section = "Decisions", cadence = "kept up to date", title = "Decisions · narry",
+nb.usePage(section = "Decisions", title = "Decisions · narry",
            homeHref = "../", description = "The decision records of narry.")
 
-nbTitle "Decisions · kept up to date", "The decisions", """
+nbTitle "", "The decisions", """
 Every choice that a later session could reasonably make another way is written down once, short
 and dated: the context, the decision, what follows from it. They are grouped by what they are
 about. A record is *accepted* when Pietro decided it in his own words, and *proposed* until

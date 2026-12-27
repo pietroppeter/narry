@@ -1,11 +1,11 @@
 {
-  "about": "The numbers of the release post, counted on the tree of the tag v0.1.2 (the posts on the day the post went on the devlog), so that the post keeps saying what was true of 0.1 when the library moves on.",
+  "about": "The numbers of the release post, counted on the tree of the tag v0.1.2, so that the post keeps saying what was true of 0.1 when the library moves on.",
   "version": "0.1.2",
   "done": 185,
   "wanted": 226,
   "cases": 14157,
   "loose": 386,
-  "posts": 83,
+  "posts": 68,
   "differences": 74,
   "programs": 51,
   "nim": "2.4.4",

@@ -1,6 +1,7 @@
 deps/
 build/
-nimcache/
+nimcache*/
+nimcache-gpu/
 # every page is generated (docs/all.nim) and built by CI (.github/workflows/ci.yml)
 *.html
 docs/assets/site.css
@@ -16,12 +17,21 @@ tests/all
 tests/test_*
 !tests/test_*.nim
 tests/arraymancer/test_arraymancer
+tests/gpu/test_gpu
 tests/*.js
 tools/*
 !tools/*.nim
 !tools/*.sh
 !tools/*.py
 !tools/bench/
+!tools/page/
 __pycache__/
 # the standard's stubs, fetched by tools/coverage.py
 reference/array-api/
+
+# the Python package: its compiled library, and what uv makes
+python/src/narry/*.so
+python/src/narry/*.dylib
+python/src/narry/*.dll
+python/.venv/
+python/dist/

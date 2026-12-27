@@ -1,0 +1,37 @@
+{
+ "system": "Linux aarch64",
+ "seconds_to_build": 19,
+ "kilobytes": 2436,
+ "standard": {
+  "passed": 1452,
+  "failed": 40,
+  "skipped": 5,
+  "error": 0,
+  "numpy_too": 25,
+  "ours": [
+   "test_dlpack.py::test_dlpack_device",
+   "test_dlpack.py::test_dunder_dlpack",
+   "test_dlpack.py::test_from_dlpack",
+   "test_has_names.py::test_has_names[array_method-__dlpack__]",
+   "test_has_names.py::test_has_names[array_method-__dlpack_device__]",
+   "test_has_names.py::test_has_names[creation-from_dlpack]",
+   "test_linalg.py::test_pinv",
+   "test_signatures.py::test_array_method_signature[__dlpack__]",
+   "test_signatures.py::test_array_method_signature[__dlpack_device__]",
+   "test_signatures.py::test_func_signature[from_dlpack]",
+   "test_special_cases.py::test_unary[acosh(real(x_i) is +0 and imag(x_i) is NaN) -> NaN \\xb1 \\u03c0j/2]",
+   "test_special_cases.py::test_unary[signbit(x_i is -NaN) -> True]",
+   "test_special_cases.py::test_unary[tanh(real(x_i) is +0 and imag(x_i) is +infinity) -> +0 + NaN j]",
+   "test_special_cases.py::test_unary[tanh(real(x_i) is +0 and imag(x_i) is NaN) -> +0 + NaN j]",
+   "test_special_cases.py::test_unary[tanh(real(x_i) is +infinity and isfinite(imag(x_i)) and imag(x_i) > 0) -> 1 + 0j]"
+  ]
+ },
+ "sklearn": {
+  "passed": 770,
+  "failed": 0,
+  "skipped": 29,
+  "error": 0,
+  "numpy_too": 0,
+  "ours": []
+ }
+}

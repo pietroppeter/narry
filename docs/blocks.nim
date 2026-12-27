@@ -22,6 +22,8 @@
 ## - `nbShown code, printed`: Nim code and what it prints, run elsewhere (the user guide's examples)
 ## - `nbPipeline stages`: the parts of the library as tiles: purple while built, malachite when
 ##   done; with a link each, `(name, status, href)`, the whole tile is the link
+## - `nbPhases phases`: the phases of the roadmap, a sheet each, with a small tile for every step; pressed,
+##   it unfolds the posts of the phase and the steps to do
 ## - `status(s)`: a status as Markdown-safe text for a table cell
 ## - colour swatches: a small dot of the colour beside a CSS colour, written `#205ea6`
 ##   (or `rgb(...)`, `hsl(...)`...) as inline code in any Markdown of a page; in a tabelline
@@ -580,9 +582,20 @@ newNbBlock(NbSvg):
   code: string
   number: int
   toHtml:
-    figureOpen("diagram", blk.number) & blk.svg &
-      (if blk.code.len > 0: "<pre class=\"drawn\"><code class=\"nohighlight nim hljs\">" & highlightNim(blk.code) & "</code></pre>"
-       else: "") & figureCaption(blk.caption, blk.number) & "</figure>"
+    (if blk.code.len > 0: "<pre class=\"drawn\"><code class=\"nohighlight nim hljs\">" & highlightNim(blk.code) & "</code></pre>" else: "") &
+      figureOpen("diagram", blk.number) & blk.svg & figureCaption(blk.caption, blk.number) & "</figure>"
+
+proc hiddenNames(code, source: string): seq[string] =
+  ## The names in a figure's code that the notebook declares out of the reader's sight: at the start of a line, and so in no block of code.
+  var hidden, shown: seq[string] = @[]
+  for line in source.splitLines:
+    let start = line.strip(trailing = false)
+    for word in ["let ", "var ", "const "]:
+      if start.startsWith(word):
+        for name in start[word.len .. ^1].split({'=', ':'})[0].split({'(', ')', ',', ' ', '*'}):
+          if name.len > 0: (if start.len == line.len: hidden.add name else: shown.add name)
+  for token in code.split(AllChars - IdentChars):
+    if token in hidden and token notin shown and token notin result: result.add token
 
 proc addSvg*(nb: var Nb, svg: string, caption = "", code = "") =
   doAssert svg.strip.startsWith("<svg"), "nbSvg: the text must be one <svg> element"
@@ -608,10 +621,13 @@ template nbArray*(a: Array, tcaption = "", options = drawOptions()) =
 
 template nbFigure*(tcaption: string, body: untyped) =
   ## A drawing with its caption and, above the figure and outside its frame, the code that drew
-  ## it, as it is written in the page: a code block like nimib's own. The code is Nim whose last line gives the SVG text of a drawing, such as
+  ## it, as it is written in the page: a code block like nimib's own. A name in it is declared there, or in code the page
+  ## shows: a reader cannot follow `draw(a)` without `a`, and the page does not build. The code is Nim whose last line gives the SVG text of a drawing, such as
   ## `draw(a, memory = true)`; the page takes the drawing's own colours away and gives it the
   ## colours of the look (`withoutStyle`).
   let figureCode = getCode(body)
+  let unseen = hiddenNames(figureCode, readFile(nb.doc.thisFile.string))
+  doAssert unseen.len == 0, "nbFigure: the reader cannot see " & unseen.join(", ") & ": declare it in the figure or in a block of code"
   let figureSvg: string = block:
     body
   nb.addSvg(withoutStyle(figureSvg), tcaption, figureCode)
@@ -674,7 +690,7 @@ newNbBlock(NbShown):
   code: string
   printed: string
   toHtml:
-    "<pre><code class=\"nohighlight nim hljs\">" & highlightNim(blk.code) & "</code></pre>" &
+    (if blk.code.len > 0: "<pre><code class=\"nohighlight nim hljs\">" & highlightNim(blk.code) & "</code></pre>" else: "") &
       (if blk.printed.len > 0: "<pre class=\"nb-output\">" & esc(blk.printed) & "</pre>" else: "")
 
 template nbShown*(tcode, tprinted: string) =
@@ -902,6 +918,88 @@ template nbPipeline*(tstages: openArray[(string, Status, string)], label = "", k
   ## with a caption above them (`label`); `kind` is a class for the list.
   nb.addPipeline(tstages, label, kind)
 
+# ---------------------------------------------------------------------------------------- phases
+
+const postKinds* = ["research", "plan", "build", "tooling", "performance", "side", "release"]
+  ## `side` is a side quest (the page Side quests has the guidelines)
+
+type PhaseTile* = object
+  ## A phase of the roadmap at a glance: `atAGlance` in `site.nim` makes them.
+  title*, gives*, href*: string
+  status*: Status
+  steps*: seq[tuple[kind: string, status: Status, post, title, gives: string]]
+    ## one for each step, in the order of the roadmap; the kind is its post's, `post` the post's slug or "",
+    ## `gives` what a step that is not done will give, in a line, or ""
+  quests*: seq[string]  ## the posts (slugs) of the side quests that ran beside the phase: counted apart, since none was planned
+  now*: seq[string]     ## the titles of the steps under way
+  posts*: seq[tuple[slug, title, lede, kind, reference: string]]
+    ## what the sheet unfolds, in the order they were written, before the steps that are not done
+  unfolds*: bool        ## or the sheet is a link to `href`
+
+func count(n: int, what: string): string = $n & " " & what & (if n == 1: "" else: "s")
+
+newNbBlock(NbPhases):
+  phases: seq[PhaseTile]
+  devlog: string
+  toHtml:
+    var items = ""
+    var met: seq[string]   # the kinds the legend names
+    var waiting = false
+    for p in blk.phases:
+      let slugs = p.posts.mapIt(it.slug)
+      func tile(kind: string, status: Status, row: string): string =
+        ## `row` names the row of the list that the tile flies to.
+        let link = if row.len > 0: &""" data-row="{esc(row)}"""" else: ""
+        &"""<i class="{kind} {($status).replace(' ', '-')}"{link}></i>"""
+      func rowOf(post: string): string = (if post in slugs: post else: "")
+      var tiles, quests, ahead = ""
+      var done = 0
+      for i, s in p.steps:
+        if s.status == stDone: inc done
+        else: waiting = true
+        if s.kind notin met: met.add s.kind
+        if p.unfolds and s.status != stDone:
+          let row = "step-" & $(i + 1)
+          tiles.add tile(s.kind, s.status, row)
+          let words = &"""<i class="{s.kind} {($s.status).replace(' ', '-')}"></i><span class="words"><span class="ref">{s.kind}</span> {inline(s.title)}</span>"""
+          ahead.add &"""<li class="ahead" data-row="{row}">""" & (
+            if s.gives.len > 0: &"""<details><summary>{words}</summary><p>{inline(s.gives)}</p></details></li>"""
+            else: &"""<div class="row">{words}</div></li>""")
+        else: tiles.add tile(s.kind, s.status, rowOf(s.post))
+      if p.quests.len > 0:
+        if "side" notin met: met.add "side"
+        for post in p.quests: quests.add tile("side", stDone, rowOf(post))
+        quests = &"""<span class="steps"><span class="mosaic" aria-hidden="true">{quests}</span>""" &
+          &"""<span class="count">{count(p.quests.len, "side quest")}</span></span>"""
+      let now = if p.now.len > 0: &"""<span class="now">Now: {esc(p.now.join("; "))}</span>""" else: ""
+      let name = if p.unfolds: esc(p.title) else: &"""<a href="{esc(p.href)}">{esc(p.title)}</a>"""
+      let sheet = &"""<span class="name">{name}</span><span class="gives">{esc(p.gives)}</span>{now}""" &
+        &"""<span class="steps"><span class="mosaic" aria-hidden="true">{tiles}</span>""" &
+        &"""<span class="count">{done} of {p.steps.len} steps</span></span>{quests}"""
+      if p.unfolds:
+        var rows = ""
+        for post in p.posts:
+          rows.add &"""<li data-row="{post.slug}"><details><summary><i class="{post.kind} done"></i>""" &
+            &"""<span class="words"><span class="ref">{post.reference}</span> {inline(post.title)}</span></summary>""" &
+            &"""<p>{inline(post.lede)} <a href="{blk.devlog}{post.slug}/">Read the post</a></p></details></li>"""
+        items.add &"""<li class="{p.status}"><details><summary>{sheet}</summary><ul class="posts" aria-label="The posts of this phase, in the order they were written, then the steps under way and to do">{rows}{ahead}</ul>""" &
+          &"""<p class="more"><a href="{esc(p.href)}">This phase in the roadmap</a></p></details></li>"""
+      else: items.add &"""<li class="{p.status}">{sheet}</li>"""
+    var legend = ""
+    for kind in postKinds:
+      if kind in met: legend.add &"""<li><i class="{kind} done"></i>{(if kind == "side": "side quest" else: kind)}</li>"""
+    if waiting: legend.add """<li><i class="planned"></i>todo</li>"""
+    &"""<ul class="phase-kinds" aria-label="What the colours of the tiles mean">{legend}</ul>""" &
+      &"""<ol class="phases" aria-label="The phases of the work and how far each is">{items}</ol>"""
+
+template nbPhases*(tphases: seq[PhaseTile], tdevlog = "devlog/") =
+  ## The phases, a sheet each: its name, what it gives, the steps under way, and a mosaic with a
+  ## small tile for every step, in the colour of its kind (full when done, half full under way, an
+  ## outline before), under a legend of the kinds. A sheet that `unfolds` shows its posts when pressed, a row
+  ## each, which unfolds the post's lede and its link (`tdevlog` is the way to the devlog), then the steps that are not done, with what each will give, and `nbAppScript "phases_app.nim"` makes the
+  ## tiles fly to their rows; any other sheet is a link. `nbPhases loadRoadmap().atAGlance("roadmap/", unfold = true)`.
+  nb.add newNbPhases(phases = tphases, devlog = tdevlog)
+
 # ---------------------------------------------------------------------------------- devlog posts
 
 type Post* = object
@@ -911,9 +1009,6 @@ type Post* = object
   reference*: string  ## `research.14`: the code of its kind and its number; never changes (decision 0098)
   hour*: string       ## what orders the posts of a day, never shown: `17:45` (UTC), or the letter of a post of the first three days
   day*: DateTime
-
-const postKinds* = ["research", "plan", "build", "tooling", "performance", "side", "release"]
-  ## `side` is a side quest (the page Side quests has the guidelines)
 
 const firstLine = "the first line must be `## devlog: 26 Dec 2026 17:45 side.17 | title | lede`: the day, the hour (UTC) and the post's number"
 let lastLettered = parse("25 Dec 2026", "d MMM yyyy")
@@ -1078,7 +1173,7 @@ const bodyScript = """<script>
   if (!b) return;
   function show() {
     var dark = root.dataset.look === 'dark';
-    b.textContent = dark ? '☀ light' : '☾ dark';
+    b.textContent = dark ? '☀' : '☾';
     b.setAttribute('aria-label', dark ? 'Switch to the light look' : 'Switch to the dark look');
   }
   b.hidden = false;
@@ -1111,21 +1206,18 @@ func pageText(blk: JsonNode, nb: Nb): string =
                                                 nb.doc.context{"numbered"}.getBool))))
 
 func pageHeader(blk: JsonNode, nb: Nb): string =
+  ## One line: the mark and the name, a link home on every page but home; the part of the site,
+  ## a link to its page when the page is inside it (a post); the mode switch and GitHub.
   let c = nb.doc.context
-  let home = c{"home_href"}.getStr
-  let backLabel = esc(c{"back_label"}.getStr)
-  let back = if home.len > 0: &"""<a href="{home}">← {backLabel}</a>""" else: ""
-  let wordmark = wordmarkSvg & "narry"      # the mark: four tiles, a 2 by 2 array (theme.nim)
-  let wordmarkHref = c{"wordmark_href"}.getStr
-  let mark = if wordmarkHref.len > 0: &"""<a class="wordmark" href="{wordmarkHref}">{wordmark}</a>"""
-             else: &"""<span class="wordmark">{wordmark}</span>"""
+  func linked(class, href, inner: string): string =
+    if href.len > 0: &"""<a class="{class}" href="{href}">{inner}</a>"""
+    else: &"""<span class="{class}">{inner}</span>"""
   let section = c{"section"}.getStr
-  let cadence = c{"cadence"}.getStr
-  &"""<header>
-<nav class="crumbs">{back}<span class="grow"></span><button type="button" class="look" hidden>☾ dark</button><a href="{repoUrl}">GitHub ↗</a></nav>
-<div class="masthead">{mark}""" &
-    (if section.len > 0: &"""<span class="section">{esc(section)}</span>""" else: "") &
-    (if cadence.len > 0: &"""<span class="cadence">{esc(cadence)}</span>""" else: "") & "</div>\n</header>"
+  "<header>\n<nav class=\"masthead\">" &
+    linked("wordmark", c{"home_href"}.getStr, wordmarkSvg & "narry") &   # the mark: four tiles, a 2 by 2 array (theme.nim)
+    (if section.len > 0: linked("section", c{"section_href"}.getStr, esc(section)) else: "") &
+    &"""<span class="grow"></span><button type="button" class="look" hidden>☾</button><a class="repo" href="{repoUrl}">GitHub</a></nav>""" &
+    "\n</header>"
 
 # ------------------------------------------------------------------------------------ built with
 # Every post ends with everything else it was built with (Pietro, 24 December 2026; yammy's docs
@@ -1197,7 +1289,7 @@ proc builtFileHtml(path, what: string): string =
   let url = &"{repoUrl}/blob/main/{path}"
   let name = path.extractFilename
   let ext = path.splitFile.ext.toLowerAscii
-  if ext in [".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf", ".woff2"]:
+  if ext in [".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf", ".woff2", ".wav"]:
     return &"""<p class="built-file"><a href="{url}"><code>{esc(name)}</code></a>""" &
       (if what.len > 0: " " & inline(what) else: "") & "</p>"
   let text = readFile(full)
@@ -1296,13 +1388,13 @@ proc agentLinks(pageFile, markdown: string): string =
   if markdown.len > 0:
     result.add &"""<link rel="alternate" type="text/markdown" href="{markdown}">""" & "\n"
 
-proc usePage*(nb: var Nb, section = "", cadence = "", title = "", description = "",
-              homeHref = "", backLabel = "narry", wordmarkHref = "", review = true,
+proc usePage*(nb: var Nb, section = "", title = "", description = "",
+              homeHref = "", sectionHref = "", review = true,
               reviewPage = "", markdown = "", library = "") =
-  ## The page: the look (`theme.nim`), the header (a way back, the mode switch, the wordmark,
-  ## then `section`, the part of the site the page belongs to, and `cadence`, how the page lives:
-  ## kept up to date, or dated) and the footer. `homeHref` links back, with `backLabel` as its
-  ## text; `wordmarkHref` makes the wordmark a link. Every page has the review mode
+  ## The page: the look (`theme.nim`), the header, in one line (the wordmark,
+  ## `section`, the part of the site the page belongs to, in a word or two, the mode switch and
+  ## GitHub), and the footer. `homeHref` makes the wordmark the way home, and `sectionHref` the
+  ## section a link, for a page inside it. Every page has the review mode
   ## (`review.nim`): its version line under the lede and **✎ Review**; `review = false` leaves
   ## it out, `reviewPage` keeps the key its comments are stored under when the file is renamed.
   ## `library`, such as `"narry " & narryVersion`, adds *Written for narry 0.1.0* beside
@@ -1321,8 +1413,7 @@ proc usePage*(nb: var Nb, section = "", cadence = "", title = "", description = 
   let file = nb.doc.thisFile.string
   if file.isRelativeTo(repoDir):
     nb.doc.context["source_path"] = %file.relativePath(repoDir).replace('\\', '/')
-  for (key, value) in [("section", section), ("cadence", cadence), ("home_href", homeHref),
-                       ("back_label", backLabel), ("wordmark_href", wordmarkHref)]:
+  for (key, value) in [("section", section), ("section_href", sectionHref), ("home_href", homeHref)]:
     nb.doc.context[key] = %value
   nb.doc.context["numbered"] = %true   # every section of every page has its number: Roadmap, section 2.1
   nb.backend.partials["header"] = pageHeader
@@ -1343,8 +1434,8 @@ proc usePost*(nb: var Nb, toc = true) =
   let p = readPost(nb.doc.thisFile.string)
   doAssert p.slug.len > 0, nb.doc.thisFile.string & ": " & firstLine
   nb.doc.filename = docsDir / "devlog" / p.slug / "index.html"
-  nb.usePage(section = "Devlog", cadence = "dated post", title = p.title & " · narry",
-             description = p.lede, homeHref = "../", backLabel = "Devlog", wordmarkHref = "../../")
+  nb.usePage(section = "Devlog", title = p.title & " · narry",
+             description = p.lede, homeHref = "../../", sectionHref = "../")
   nb.add newNbTitle(kicker = &"""{refTag(p.reference, p.kind)} · {p.longDate}""",
                     title = p.title, lede = p.lede)
   if toc: nb.addToc()   # with numbers, as on every page: `side.19`, section 2.1

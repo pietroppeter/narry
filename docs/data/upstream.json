@@ -135,6 +135,10 @@
          "what": "In `f(t, g(t))`, with a `sink` in `g`, `f` can read what `g` has already written over. No error, a wrong number.",
          "gives": "An operator could reuse the memory of any array that is not used again, as on Nimony (decision 0058).",
          "here": ["src/narry/compat/owners.nim", "src/narry/operators.nim"]},
+        {"title": "An object that is lost when its constructor fails", "kind": "fault", "state": "ready", "findings": ["constructor-that-fails"],
+         "what": "In `Outer(inner: made())`, with `Outer` a `ref object`, the new object is never given back when `made` raises.",
+         "gives": "A constructor could hold a call that can fail.",
+         "here": ["src/narry/compat/backendsbody.nim"]},
         {"title": "`concept of` forgets the parent", "kind": "fault", "state": "ready", "findings": ["concept-of"],
          "what": "A type that lacks what the parent concept asks for is accepted, without a word.",
          "gives": "Shorter concepts: today each one spells out everything.",
@@ -235,7 +239,7 @@
          "gives": "Each library's own fast and careful version, under one name.",
          "here": ["examples/scipy/special.nim"]},
         {"title": "Counting into bins", "kind": "gap", "state": "noted",
-         "what": "How many times does each whole number appear, and what do its weights add up to? `uniqueCounts` answers the first by sorting, and nothing answers the second. It is also what multiplying from the left by a table of categories does (the post [Are sparse tables worth it?](../devlog/are-sparse-tables-worth-it/)).",
+         "what": "How many times does each whole number appear, and what do its weights add up to? `uniqueCounts` answers the first by sorting, and nothing answers the second. It is also what multiplying from the left by a table of categories does (the post [Are sparse tables worth it?](../devlog/are-sparse-tables-worth-it/)), and what counts the walkers on each path of [A town of arrays](../devlog/a-town-of-arrays/), and what lets many flakes push one in [What happens in a snow globe](../devlog/what-happens-in-a-snow-globe/).",
          "needed": "scikit-learn calls `bincount` in about sixty places. `_bincount` in [`_array_api.py`](https://github.com/scikit-learn/scikit-learn/blob/1.10.0/sklearn/utils/_array_api.py) carries the numbers to NumPy and back when a library has none.",
          "talk": "Proposed in June 2024, [812](https://github.com/data-apis/array-api/issues/812), and written as a change to the standard in June 2025, [960](https://github.com/data-apis/array-api/pull/960). Still open.",
          "gives": "Class weights, histograms and trees without leaving the array's library.",
@@ -253,7 +257,7 @@
          "gives": "One pass over the numbers in place of two.",
          "here": []},
         {"title": "A border around an array", "kind": "gap", "state": "noted",
-         "what": "NumPy's `pad`. A border is a `concat` of zeros here, twice for a table: the [Game of Life](../devlog/game-of-life-on-an-array/) and [Name that tune](../devlog/name-that-tune/) both wrote it.",
+         "what": "NumPy's `pad`. A border is a `concat` of zeros here, twice for a table: the [Game of Life](../devlog/game-of-life-on-an-array/) and [Name that tune](../devlog/name-that-tune/) both wrote it, and [A town of arrays](../devlog/a-town-of-arrays/) writes a table into a larger one.",
          "needed": "SciPy, in four places, through array-api-extra.",
          "talk": "In a list of what most libraries share, [187](https://github.com/data-apis/array-api/issues/187), since 2021. We found no proposal of its own.",
          "gives": "A line where there are three.",
@@ -313,6 +317,21 @@
       ]
     },
     {
+      "name": "wgpu-native",
+      "url": "https://github.com/gfx-rs/wgpu-native",
+      "why": "The C library of WebGPU that the GPU backend stands on.",
+      "items": [
+        {"title": "wgpuDevicePoll answers with 8 bits, and its header says 32", "kind": "fault", "state": "ready",
+         "what": "`wgpu.h` declares the answer as a `WGPUBool`, a whole number of 32 bits, and the library gives a `bool` of Rust, which fills 8. On Intel's processors the rest is whatever was in the register, so *not done yet* can be read as a yes. Seen in v29.0.1.1 on Linux, and still so on its main branch on 26 December 2026. The post [One kernel for a whole formula](../devlog/one-kernel-for-a-whole-formula/#the-times) says how it showed.",
+         "gives": "One line of care less in our C, and a wait that waits for everybody else.",
+         "here": ["src/narry/backends/gpu/through_wgpu.c"]},
+        {"title": "The GPU's own small products cannot be asked for", "kind": "question", "state": "noted",
+         "what": "`wgpu.h` lists `WGPUNativeFeature_CooperativeMatrix` and a Mac says it has it, but asking for it always fails: the library passes on that experimental features are off, and a program cannot say otherwise. With that one word changed it worked. The post [A matrix product in blocks](../devlog/a-product-in-blocks/#what-we-tried) has the times: here it helped at side 1,024 and not at 2,048.",
+         "gives": "A way to try them on an NVIDIA card, where they may matter more.",
+         "here": ["docs/devlog/data/a_product_in_blocks/try.c"]}
+      ]
+    },
+    {
       "name": "Operetta", "url": "https://pietroppeter.github.io/claude-artifacts/a-month-with-claude/",
       "why": "Pietro's name for the parts that his projects with agents share. It is mostly about how the work goes, and documentation is a key ingredient of it: it asks what the pages of a project must do, and nimib owns how. It has no repository yet, so these are copied from one project to the next.",
       "items": [
@@ -327,7 +346,13 @@
         {"title": "This page", "kind": "piece", "state": "noted",
          "what": "An optional part, for a project that borrows, works around or copies: a data file, a page that reads it, and a build that fails when a marked file is not listed.",
          "gives": "The next project starts with it.",
-         "here": ["docs/upstream.nim", "docs/data/upstream.json"]}
+         "here": ["docs/upstream.nim", "docs/data/upstream.json"]},
+        {
+         "title": "What waits for what, drawn and enforced", "kind": "piece", "state": "noted",
+         "what": "Pietro liked the diagram of a phase in a post, *What waits for what*, and asked for it as a part of Operetta, with something that enforces it (27 December 2026). In a post it was drawn by hand. The Roadmap here now draws it from the roadmap's own data, the `needs` of each step, for the phase under way. The site does not build when a step is started or done before one it needs, or needs one of a later phase.",
+         "gives": "A project's plan has a picture that is never out of date, and nobody starts a step too early without noticing.",
+         "here": ["docs/roadmap.nim", "docs/data/roadmap.json"]
+        }
       ]
     }
   ],

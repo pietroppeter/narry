@@ -1,0 +1,11 @@
+{
+  "about": "The numbers of the post on 0.2, counted on the tree of the tag v0.2.0 and, under before, on v0.1.2: the names done in the coverage map, the cases tools/conformance.nim compares, the posts in docs/devlog/ and the commits on main between the two tags. So the post keeps saying what was true of 0.2 when the library moves on. bench.json beside it is the benchmark's run of that day.",
+  "version": "0.2.0",
+  "done": 222,
+  "wanted": 226,
+  "cases": 19356,
+  "loose": 2815,
+  "posts": 104,
+  "commits": 86,
+  "before": {"version": "0.1.2", "done": 185, "cases": 14157, "posts": 68}
+}

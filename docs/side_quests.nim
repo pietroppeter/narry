@@ -15,10 +15,10 @@ proc hasPost(slug: string): bool =
 
 nbInit
 nb.doc.filename = docsDir / "side-quests" / "index.html"
-nb.usePage(section = "Side quests", cadence = "kept up to date", title = "Side quests · narry", homeHref = "../",
+nb.usePage(section = "Side quests", title = "Side quests · narry", homeHref = "../",
            description = "Side quests of narry: playful and historical detours beside the roadmap, their guidelines and the planned ones.")
 
-nbTitle "Side quests · kept up to date", "Side quests", """
+nbTitle "", "Side quests", """
 A side quest is a detour beside the [roadmap](../roadmap/): a post that uses the library for
 something interesting and playful, or that tells a piece of the history of arrays. This page
 proposes guidelines for them and lists the ones that are planned. Both change as we go.
@@ -84,6 +84,10 @@ pull request.
    Two programs that agree can still be wrong together: when a text says what a program is for,
    check that too, with a picture or a count
    ([Fortran 90](../devlog/fortran-90-in-plain-sight/)).
+   Best of all is a case whose answer is nothing: a ball of glass that does not bend light must be invisible, and asking for
+   that found two mistakes on which two programs agreed ([Rays through a glass ball](../devlog/rays-through-a-glass-ball/)).
+   Such a case can be made on purpose, by switching off the one cause of what is seen: water that bends every colour alike must
+   give a rainbow with no colour ([A rainbow from one drop](../devlog/a-rainbow-from-one-drop/)).
    A quest that makes a sound plays it only when its button is pressed, and a line on its picture
    says where the sound is ([A sound as a picture](../devlog/a-sound-as-a-picture/)).
    Every sound goes through `playSamples` of that post's `loudspeaker.nim`, an audio element: Web Audio stayed silent on an iPhone, with no error.

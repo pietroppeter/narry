@@ -37,6 +37,7 @@ import test_reuse
 import test_tape
 import test_pieces
 import test_copies
+import test_nan
 import test_identities
 import test_float32
 import test_half_the_digits
@@ -46,5 +47,6 @@ import test_linalg
 import test_fourier
 import test_systems
 import test_one_loop
+import test_dlpack
 
-echo "ok: 43 test files"
+echo "ok: 44 test files"

@@ -1,0 +1,4 @@
+at the start | 0 | 36549
+a tuned loop on one core, 32 cells in a number | 2184. | 36658
+narry on the processor, 32 cells in a number | 20558. | 36658
+# Golly itself: 11,040: 36,658

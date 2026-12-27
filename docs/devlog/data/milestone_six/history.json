@@ -1,0 +1,524 @@
+{
+ "about": "The phase about a GPU as git has it: its steps when it opened and when it ended, and every merge between. Written by history.py.",
+ "at_the_start": [
+  "plan-5",
+  "wasm-backend-research",
+  "gpu-research",
+  "gpu-first"
+ ],
+ "at_the_end": [
+  "plan-5",
+  "gpu-research",
+  "recording-remembers",
+  "no-64-bits",
+  "float32-answers",
+  "wasm-backend-research",
+  "memory-checker",
+  "gpu-first",
+  "one-kernel",
+  "gpu-product",
+  "fit-on-a-gpu",
+  "gpu-in-a-page",
+  "milestone-6"
+ ],
+ "merges": [
+  {
+   "when": "2026-12-26T10:43:37+00:00",
+   "title": "The rename, everywhere",
+   "pr": 284,
+   "claim": false,
+   "library": false,
+   "files": 158
+  },
+  {
+   "when": "2026-12-26T10:50:29+00:00",
+   "title": "Release 0.2.0",
+   "pr": 278,
+   "claim": false,
+   "library": true,
+   "files": 7
+  },
+  {
+   "when": "2026-12-26T10:57:22+00:00",
+   "title": "What two releases took: a recap of the effort up to 0.2.0",
+   "pr": 282,
+   "claim": false,
+   "library": false,
+   "files": 10
+  },
+  {
+   "when": "2026-12-26T11:02:49+00:00",
+   "title": "The benchmark on 26 December, with Arraymancer's tensors",
+   "pr": 285,
+   "claim": false,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-26T11:07:55+00:00",
+   "title": "Claim the plan for phase 5",
+   "pr": 286,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-26T11:53:41+00:00",
+   "title": "The plan for phase 5: an array on a GPU (plan.8)",
+   "pr": 288,
+   "claim": false,
+   "library": false,
+   "files": 16
+  },
+  {
+   "when": "2026-12-26T12:06:58+00:00",
+   "title": "Claim the recording that remembers",
+   "pr": 289,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-26T12:09:06+00:00",
+   "title": "The tape remembers what it computed, and records every write",
+   "pr": 0,
+   "claim": false,
+   "library": true,
+   "files": 9
+  },
+  {
+   "when": "2026-12-26T12:33:00+00:00",
+   "title": "The post on a recording that remembers, decision 0116, and posts that keep their own copy of the code",
+   "pr": 0,
+   "claim": false,
+   "library": true,
+   "files": 20
+  },
+  {
+   "when": "2026-12-26T13:40:00+01:00",
+   "title": "Merge pull request #290 from pietroppeter/claude/project-thread-qu1sg0",
+   "pr": 0,
+   "claim": false,
+   "library": false,
+   "files": 0
+  },
+  {
+   "when": "2026-12-26T12:48:06+00:00",
+   "title": "Claim the step float32-answers",
+   "pr": 291,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-26T12:48:36+00:00",
+   "title": "Upstream debt: the mechanics of our pages are nimib's",
+   "pr": 283,
+   "claim": false,
+   "library": false,
+   "files": 2
+  },
+  {
+   "when": "2026-12-26T12:56:43+00:00",
+   "title": "Where each function lives: one home for narry, algy and learny",
+   "pr": 287,
+   "claim": false,
+   "library": false,
+   "files": 26
+  },
+  {
+   "when": "2026-12-26T13:08:05+00:00",
+   "title": "Claim the step sparse-research",
+   "pr": 292,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-26T13:37:26+00:00",
+   "title": "A right answer in float32",
+   "pr": 293,
+   "claim": false,
+   "library": false,
+   "files": 27
+  },
+  {
+   "when": "2026-12-26T13:48:33+00:00",
+   "title": "Claim the step wasm-backend-research",
+   "pr": 295,
+   "claim": false,
+   "library": false,
+   "files": 0
+  },
+  {
+   "when": "2026-12-26T13:52:51+00:00",
+   "title": "Are sparse tables worth it? (research.23)",
+   "pr": 294,
+   "claim": false,
+   "library": false,
+   "files": 42
+  },
+  {
+   "when": "2026-12-26T14:00:28+00:00",
+   "title": "Section numbers on every page, and the tiles stay at a heading",
+   "pr": 296,
+   "claim": false,
+   "library": false,
+   "files": 4
+  },
+  {
+   "when": "2026-12-26T14:19:50+00:00",
+   "title": "Our loops in WebAssembly (research.24)",
+   "pr": 297,
+   "claim": false,
+   "library": true,
+   "files": 21
+  },
+  {
+   "when": "2026-12-26T14:25:31+00:00",
+   "title": "Claim the step no-64-bits",
+   "pr": 298,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-26T17:21:25+00:00",
+   "title": "A backend with no float64 (build.29)",
+   "pr": 299,
+   "claim": false,
+   "library": true,
+   "files": 72
+  },
+  {
+   "when": "2026-12-26T17:33:44+00:00",
+   "title": "Decision 0118 accepted: a few models take a sparse table, as a start",
+   "pr": 300,
+   "claim": false,
+   "library": false,
+   "files": 5
+  },
+  {
+   "when": "2026-12-26T18:01:12+00:00",
+   "title": "Claim the side quest on NaN",
+   "pr": 303,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-26T18:02:20+00:00",
+   "title": "Claim the side quest What is a shader?",
+   "pr": 304,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-26T18:10:36+00:00",
+   "title": "A first backend on a GPU",
+   "pr": 301,
+   "claim": false,
+   "library": true,
+   "files": 34
+  },
+  {
+   "when": "2026-12-26T18:11:29+00:00",
+   "title": "Claim the side quest on the sound of snow",
+   "pr": 305,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-26T18:11:41+00:00",
+   "title": "Claim the side quest A town where every trade is an array",
+   "pr": 306,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-26T18:17:35+00:00",
+   "title": "Claim the step One kernel for a whole formula",
+   "pr": 308,
+   "claim": false,
+   "library": false,
+   "files": 0
+  },
+  {
+   "when": "2026-12-26T18:20:32+00:00",
+   "title": "An operation that fails gives back its memory on Nim 2",
+   "pr": 309,
+   "claim": false,
+   "library": true,
+   "files": 6
+  },
+  {
+   "when": "2026-12-26T18:26:35+00:00",
+   "title": "Claim the side quest Rays through a glass ball",
+   "pr": 311,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-26T18:47:38+00:00",
+   "title": "Side quest: what is the sound of snow (side.27)",
+   "pr": 312,
+   "claim": false,
+   "library": false,
+   "files": 18
+  },
+  {
+   "when": "2026-12-26T18:50:10+00:00",
+   "title": "Seven phases on the home page, not a tile for every step",
+   "pr": 302,
+   "claim": false,
+   "library": false,
+   "files": 10
+  },
+  {
+   "when": "2026-12-26T18:58:36+00:00",
+   "title": "A town of arrays: seven trades build a town in the browser (side.28)",
+   "pr": 313,
+   "claim": false,
+   "library": false,
+   "files": 20
+  },
+  {
+   "when": "2026-12-26T18:58:44+00:00",
+   "title": "The sound of snow: why cold snow may sing, and people who heard snow in clicks",
+   "pr": 314,
+   "claim": false,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-26T18:59:47+00:00",
+   "title": "Side quest: Not a number, a biography (side.26)",
+   "pr": 307,
+   "claim": false,
+   "library": false,
+   "files": 22
+  },
+  {
+   "when": "2026-12-26T19:03:43+00:00",
+   "title": "What is a shader? (side.25)",
+   "pr": 310,
+   "claim": false,
+   "library": false,
+   "files": 20
+  },
+  {
+   "when": "2026-12-26T19:22:48+00:00",
+   "title": "Side quest: Rays through a glass ball (side.29)",
+   "pr": 316,
+   "claim": false,
+   "library": false,
+   "files": 27
+  },
+  {
+   "when": "2026-12-26T19:45:02+00:00",
+   "title": "One kernel for a whole formula on the GPU",
+   "pr": 317,
+   "claim": false,
+   "library": true,
+   "files": 25
+  },
+  {
+   "when": "2026-12-26T20:02:59+00:00",
+   "title": "What is a shader: an iPhone's numbers, and its GPU named once",
+   "pr": 318,
+   "claim": false,
+   "library": false,
+   "files": 3
+  },
+  {
+   "when": "2026-12-26T20:14:02+00:00",
+   "title": "A matrix product in blocks on a GPU",
+   "pr": 319,
+   "claim": false,
+   "library": true,
+   "files": 26
+  },
+  {
+   "when": "2026-12-26T20:20:07+00:00",
+   "title": "Side quest: What happens in a snow globe (side.30)",
+   "pr": 315,
+   "claim": false,
+   "library": false,
+   "files": 20
+  },
+  {
+   "when": "2026-12-26T20:28:46+00:00",
+   "title": "A memory checker (tool.11), and the script that runs lengi",
+   "pr": 320,
+   "claim": false,
+   "library": false,
+   "files": 15
+  },
+  {
+   "when": "2026-12-26T20:45:31+00:00",
+   "title": "The sound of snow: somebody has listened to the steps",
+   "pr": 323,
+   "claim": false,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-26T20:54:35+00:00",
+   "title": "The tests under AddressSanitizer, on every push",
+   "pr": 325,
+   "claim": false,
+   "library": false,
+   "files": 4
+  },
+  {
+   "when": "2026-12-26T20:58:54+00:00",
+   "title": "Claim the side quest: a walk in the snow, made from numbers",
+   "pr": 326,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-26T21:02:11+00:00",
+   "title": "Colour the tiles of the phases by the kind of their post",
+   "pr": 321,
+   "claim": false,
+   "library": false,
+   "files": 6
+  },
+  {
+   "when": "2026-12-26T21:05:50+00:00",
+   "title": "The side quests of each phase, on a row of their own",
+   "pr": 327,
+   "claim": false,
+   "library": false,
+   "files": 6
+  },
+  {
+   "when": "2026-12-26T21:15:34+00:00",
+   "title": "A walk in the snow, made from numbers (side.31)",
+   "pr": 328,
+   "claim": false,
+   "library": false,
+   "files": 15
+  },
+  {
+   "when": "2026-12-26T21:17:20+00:00",
+   "title": "The glass ball's figures say what a drag and the slider do",
+   "pr": 324,
+   "claim": false,
+   "library": false,
+   "files": 4
+  },
+  {
+   "when": "2026-12-26T21:28:08+00:00",
+   "title": "A model that learns on a GPU",
+   "pr": 322,
+   "claim": false,
+   "library": true,
+   "files": 41
+  },
+  {
+   "when": "2026-12-26T22:12:33+00:00",
+   "title": "The made walk: cracks that fall where the real ones do",
+   "pr": 330,
+   "claim": false,
+   "library": false,
+   "files": 12
+  },
+  {
+   "when": "2026-12-26T22:17:37+00:00",
+   "title": "Claim the side quest: drawing with distances",
+   "pr": 331,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-26T22:18:51+00:00",
+   "title": "Claim the side quest: the game of life, on a GPU",
+   "pr": 333,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-26T22:19:08+00:00",
+   "title": "Claim the side quest: a rainbow from one drop",
+   "pr": 332,
+   "claim": true,
+   "library": false,
+   "files": 1
+  },
+  {
+   "when": "2026-12-26T22:20:26+00:00",
+   "title": "A GPU in a page (research.25)",
+   "pr": 329,
+   "claim": false,
+   "library": true,
+   "files": 42
+  }
+ ],
+ "steps": [
+  {
+   "id": "gpu-research",
+   "started": "",
+   "done": "2026-12-26T10:24:29+00:00"
+  },
+  {
+   "id": "recording-remembers",
+   "started": "2026-12-26T12:06:58+00:00",
+   "done": "2026-12-26T12:33:00+00:00"
+  },
+  {
+   "id": "float32-answers",
+   "started": "2026-12-26T12:48:06+00:00",
+   "done": "2026-12-26T13:37:26+00:00"
+  },
+  {
+   "id": "wasm-backend-research",
+   "started": "",
+   "done": "2026-12-26T14:19:50+00:00"
+  },
+  {
+   "id": "no-64-bits",
+   "started": "2026-12-26T14:25:31+00:00",
+   "done": "2026-12-26T17:21:25+00:00"
+  },
+  {
+   "id": "gpu-first",
+   "started": "2026-12-26T17:21:25+00:00",
+   "done": "2026-12-26T18:10:36+00:00"
+  },
+  {
+   "id": "one-kernel",
+   "started": "",
+   "done": "2026-12-26T19:45:02+00:00"
+  },
+  {
+   "id": "gpu-product",
+   "started": "",
+   "done": "2026-12-26T20:14:02+00:00"
+  },
+  {
+   "id": "memory-checker",
+   "started": "",
+   "done": "2026-12-26T20:28:46+00:00"
+  },
+  {
+   "id": "fit-on-a-gpu",
+   "started": "",
+   "done": "2026-12-26T21:28:08+00:00"
+  },
+  {
+   "id": "gpu-in-a-page",
+   "started": "",
+   "done": "2026-12-26T22:20:26+00:00"
+  }
+ ],
+ "library_changed": "30 files changed, 3741 insertions(+), 345 deletions(-)"
+}

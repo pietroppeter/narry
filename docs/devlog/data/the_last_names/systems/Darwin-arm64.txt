@@ -1,0 +1,10 @@
+yes  NumPy sees a number that narry changes, through a transpose
+yes  narry's numbers stay while NumPy reads them, when the array is gone
+yes  narry sees a number that NumPy changes, from the last row up
+yes  a sum is not written over NumPy's memory
+yes  NumPy's array stays while narry reads it, and goes when narry has finished
+yes  numbers that are only to be read stay so
+yes  capsules that nobody opens are given back
+ten million numbers from NumPy: a copy 134.0 ms, DLPack 0.139 ms
+yes  PyTorch writes over narry's numbers
+yes  narry reads PyTorch's

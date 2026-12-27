@@ -19,7 +19,8 @@ const
   ownBase = "https://pietroppeter.github.io/narry/"
   agent = "narry-links (+https://github.com/pietroppeter/narry)"
   parallel = 16
-  skipped = ["github.com/pietroppeter/narry/edit/", "github.com/pietroppeter/narry/new/"]
+  skipped = ["github.com/pietroppeter/narry/edit/", "github.com/pietroppeter/narry/new/",
+             "iquilezles.org/"]   # answers 404 to programs, also for pages that are there
   # a link to a file of this repository, on main or on the branch being built, is checked in the
   # checkout, without the network: a pull request that adds the file links it before
   # it is on main, and a link with no branch (blob//) or another branch is broken

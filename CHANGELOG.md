@@ -10,7 +10,22 @@ site's Decisions page).
   write sees it too, where it failed before. It also keeps the numbers of every array the program holds, so a loop that carries arrays computes each round once.
 - **A backend can have fewer dtypes** (decision 0115), as a GPU does: it names them in one constant. What a program makes there without naming a dtype is `float32` or `int32`, and a dtype it names fails when
   the backend lacks it, with the ones it has. Nothing changes on the backends of the library.
+- **A GPU as a backend**, for a program that asks for it (`import narry/backends/gpu`, built with `tools/gpu.sh`; the page *Backends*; decision 0121): arrays in the GPU's memory, through WebGPU, on a Mac and on Linux, with Nim 2 and
+  with Nimony. Numbers of 32 bits only. It pays on large arrays that stay there (the post *An array in a GPU's memory*). A formula such as
+  `mean((x - y) ^ 2)` is joined into as few kernels as possible, with the same bits (decision 0122). A matrix product is made in blocks (decision 0123), and `to` between it and the CPU backend goes straight.
+- **`gpuStrict(true)`** makes an operation that the GPU backend has no kernel for fail, with its name, where it is otherwise done by the processor without a word (decision 0121, accepted).
+- **The same backend in a web page**, on the GPU of the reader, for a program compiled with `nim js` (`narry/pages`: `await gpuReady()`, `await arrive(y)`; decision 0125, proposed; the post *A GPU in a page*). An experiment: its words may change.
 - **The examples keep the dtype of their data**: a logistic regression or an optimiser given `float32` computes and answers in `float32`, where it turned everything into `float64`.
+- **DLPack** (`import narry/dlpack`, for programs in C): `toDlpack` hands an array to another library, and `fromDlpack` takes one, with no number copied; `dlpackDevice` says where the numbers are.
+  They were the last three names of the standard still missing (the post *The last names*).
+- **A Python package** (`python/`, not published yet; the page *narry in Python*; decision 0128, proposed): every name of the Array API standard, `linalg` and `fft`, arrays shared with NumPy without a
+  copy, and one wheel for each system. scikit-learn's own array API tests pass on it.
+- **`NoAnswerError`, for numbers that have no answer**: a table with no inverse, or not positive. It is an `ArrayError` too, so programs that catch that one go on as they are (decision 0126).
+- **`pinv` and `matrixRank` take a tolerance for each table of a stack**: `rtol` can be an array.
+- **`signbit` and `copysign` read the sign of a NaN**, as NumPy does, except in JavaScript, which does not show it. A NaN counted as positive before.
+- **`tanh` and `tan` of a complex number with a zero and an infinity or a NaN, and `acosh` of `0 + NaN j`**, keep the half of the answer that is known, as the standard asks. The zero in `tanh(∞ + 2j)` has the sign of the 2 (decision 0127, proposed).
+- **An answer is never written over memory that was borrowed.** `f(x) + 1` could reuse the numbers of an array that C had lent through `narry_borrow`.
+- **An operation that fails gives back all its memory on Nim 2.** One that a backend refused, such as `n ^ -1` with whole numbers, kept 32 bytes each time.
 - **`acosh` of a number below -1 is NaN with every C library.** On Alpine Linux, whose C library is musl, it was a number.
 
 ## 0.2.0 (26 December 2026)

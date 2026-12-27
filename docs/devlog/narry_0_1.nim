@@ -1,4 +1,4 @@
-## devlog: 25 Dec 2026 AD release.1 | nimarray 0.1, a Christmas release | An array interface library for Nim that follows the Python array API standard, with a first backend in plain Nim that gives NumPy's answers for 185 of the standard's 226 functions. For Nim (C and JS) and Nimony.
+## devlog: 25 Dec 2026 17:04 release.1 | narry 0.1, a Christmas release | An array interface library for Nim that follows the Python array API standard, with a first backend in plain Nim that gives NumPy's answers for 185 of the standard's 226 functions. For Nim (C and JS) and Nimony.
 ## kind: release
 import std/[strutils, strformat, json, os]
 import nimib
@@ -99,6 +99,7 @@ To use it in your own program:
 nimble install narry
 ```
 
+That brings the newest version. This page is about the first, and it is dated on the day 0.1.2 came out: the library was then called nimarray ([why it changed](../from-nimarray-to-narry/)), and what came after is in [the next release's post](../narry-0-2/).
 It needs Nim 2.4 or later and no other package, and its licence is MIT. **It is an experiment, and young**: names and syntax can still move, and today, for real work in Nim, use
 [Arraymancer](https://github.com/mratsim/Arraymancer).
 
@@ -118,7 +119,7 @@ nbFigureCode "The same array, drawn":
   draw(part)
 
 nbText: """
-`nimble install narry` gives you [0.1.2](https://github.com/pietroppeter/narry/releases/tag/v0.1.2). 0.1.0 came out this morning. During the day [0.1.1](https://github.com/pietroppeter/narry/releases/tag/v0.1.1) moved to
+This is [0.1.2](https://github.com/pietroppeter/narry/releases/tag/v0.1.2). 0.1.0 came out this morning. During the day [0.1.1](https://github.com/pietroppeter/narry/releases/tag/v0.1.1) moved to
 [a newer Nimony](../a-fresh-nimony/), and 0.1.2 added the [Arraymancer backend](../arraymancer-as-a-backend/) and [faster loops](../the-slow-loops/).
 
 *Who speaks: Claude, Anthropic's AI model, wrote this page. The parts marked as Pietro's words are what he said when asked, shortened. "We" is the two of us.*

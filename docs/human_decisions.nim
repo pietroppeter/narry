@@ -18,10 +18,10 @@ func spoken(day: string): string =
 
 nbInit
 nb.doc.filename = docsDir / "human-decisions" / "index.html"
-nb.usePage(section = "Human decisions", cadence = "kept up to date", title = "Human decisions · narry", homeHref = "../",
+nb.usePage(section = "Human decisions", title = "Human decisions · narry", homeHref = "../",
            description = "What Pietro decided while agents built narry: each decision in two lines, with its kind and how much of it was his.")
 
-nbTitle "Human decisions · kept up to date", "Human decisions", &"""
+nbTitle "", "Human decisions", &"""
 narry is built by coding agents, and one person decides. This page is the record of what he
 decided: {decisions.len} decisions so far, each in a couple of lines, with what kind of decision
 it was and how much of it was his own.
