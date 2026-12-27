@@ -809,6 +809,13 @@ svg.orbit { display: block; width: 100%; max-width: 480px; height: auto; margin:
 .app-guesses tr > :first-child { width: 5.6rem; }
 .app-guesses tr + tr td { height: 4.2rem; padding: .35rem .45rem; vertical-align: top; border: 1px solid var(--line); color: var(--neutral-8); }
 .app-guesses b { font-family: var(--mono); font-weight: 600; color: var(--ink); }
+.app-replay .mosaic { display: flex; flex-wrap: wrap; gap: 3px; }                 /* the post The build-up, replayed: a tile appears when it was planned, and fills when it was done */
+.app-replay .mosaic i { cursor: pointer; transition: background .25s; }
+.app-replay .mosaic i.later { visibility: hidden; }
+.app-replay .app-two { min-height: 2.9em; }                                  /* room for two lines, so that the tiles under it do not jump */
+.app-replay .app-names { gap: 2px; }
+.app-replay .app-names i { --kind: var(--primary); width: .62rem; height: .62rem; border-width: 1px; }
+.app-replay .app-title { margin-top: .8rem; font-size: .88rem; }
 .app-squares { display: flex; flex-wrap: wrap; gap: 3px; margin-top: .3rem; }
 .app-squares i { width: 12px; height: 12px; background: var(--success); }
 .app-squares .fooled { background: var(--secondary); } .app-squares .doubted { background: var(--warning); }
