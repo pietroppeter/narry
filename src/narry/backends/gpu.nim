@@ -676,7 +676,7 @@ proc fetched(n: Numbers): Buffer {.canFail.} =
   if count <= keptHere: n.here = @[result]
 
 when defined(js):
-  proc gpuArrive*(a: GpuArray): Future[void] {.async.} =
+  proc gpuFetch*(a: GpuArray): Future[void] {.async.} =
     ## Brings the numbers over while the page goes on: afterwards whoever reads them finds them here. Without it `values` gets them at
     ## once, and the page stands still meanwhile. The pause is also when the browser finds the arrays that nobody uses any more.
     let n = a.buf.numbers          # a write gives the array other `Numbers` (`ownRoom`), so these do not change on the way
@@ -690,12 +690,12 @@ when defined(js):
     of dtBool:
       var wide = newSeq[uint32](n.items)
       let x = rowToWrite(wide)
-      await arrive(n.room, 0, x, 4 * n.items)
+      await fetch(n.room, 0, x, 4 * n.items)
       let z = rowToWrite(b.b)
       for k in 0 ..< n.items: z[k] = x[k] != 0'u32
-    of dtInt32: await arrive(n.room, 0, rowToWrite(b.i32), 4 * n.items)
-    of dtUint32: await arrive(n.room, 0, rowToWrite(b.u32), 4 * n.items)
-    else: await arrive(n.room, 0, rowToWrite(b.f32), 4 * n.items)
+    of dtInt32: await fetch(n.room, 0, rowToWrite(b.i32), 4 * n.items)
+    of dtUint32: await fetch(n.room, 0, rowToWrite(b.u32), 4 * n.items)
+    else: await fetch(n.room, 0, rowToWrite(b.f32), 4 * n.items)
     n.here = @[b]
 
 proc onCpu(a: GpuArray): CpuArray {.canFail.} =

@@ -89,7 +89,7 @@ proc stones(root: Element) {.async.} =
       try:
         let t = now()
         let heights = water(x, y, parseFloat($slide.valueText) / 10.0, (if still(): 0.0 else: (now() - start) / 1000.0))
-        await arrive(heights)
+        await fetch(heights)
         took = took + now() - t
         paint(context, image, values(heights))
       except CatchableError as e:                 # the browser took the GPU back: ask again, and make the arrays again
@@ -145,7 +145,7 @@ proc ways(root: Element) {.async.} =
         await pause()
         t = now()
         let y = formula(there)
-        await arrive(y)
+        await fetch(y)
         second = values(y)
         if round > 0: times[2].add now() - t
         await pause()

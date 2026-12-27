@@ -1,0 +1,6 @@
+What names.nim said, in Chromium 1243 on Linux with SwiftShader in place of a GPU (27 December 2026).
+== docs/devlog/data/words_for_a_gpu_in_a_page/names.nim
+[0.00012340980174485594, 0.1053992211818695, 1.0, 0.1053992211818695, 0.00012340980174485594]
+times the page stood still to print: after fetch 0, after read 0, after ready 0, with none of them 1
+the browser's own fetch, in the same program: it brought a file
+passes, in 0.1 s; the GPU ran 4 kernels, and was waited for 4 times

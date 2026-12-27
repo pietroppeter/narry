@@ -10,12 +10,12 @@ proc message(a: Array): string =
   except ArrayError as e: result = e.msg
 
 proc later() {.async.} =
-  ## The numbers are the same ones, bit for bit, whichever way they come, and after `arrive` nobody waits for them.
+  ## The numbers are the same ones, bit for bit, whichever way they come, and after `fetch` nobody waits for them.
   for n in [1, 7, 256, 257, 4097, 300_000]:
     let x = linspace(-3.0, 3.0, n, dtype = dtFloat32, backend = bkGpu)
     let atOnce = values(exp(-(x ^ 2)))
     let y = exp(-(x ^ 2))
-    await arrive(y)
+    await fetch(y)
     let waits = gpuCounts().waits
     let after = values(y)
     assert gpuCounts().waits == waits
@@ -23,17 +23,17 @@ proc later() {.async.} =
   # bools and whole numbers too, a view, an array of another backend, and one that was read before
   let k = arange(12, backend = bkGpu).reshape([3, 4])
   let small = k < 5
-  await arrive(k.T)
-  await arrive(small)
-  await arrive(arange(3))
-  await arrive(k)
+  await fetch(k.T)
+  await fetch(small)
+  await fetch(arange(3))
+  await fetch(k)
   assert $k.T[1] == "[1, 5, 9]"
   assert values(small).i == @[1'i64, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]
 
 proc aWriteOnTheWay() {.async.} =
   ## What is written while the numbers travel is in the array, and not lost.
   let x = zeros([5], backend = bkGpu)
-  let coming = arrive(x)
+  let coming = fetch(x)
   x[2] = 7.0
   await coming
   assert toFloat(item(x, [2])) == 7.0
@@ -50,7 +50,7 @@ proc takenBack() {.async.} =
   assert message(again + 1.0) == "" and toFloat(item(again + 1.0, [4])) == 2.0
   takeItBack()
   var told = ""
-  try: await arrive(again + 5.0)
+  try: await fetch(again + 5.0)
   except ArrayError as e: told = e.msg
   assert told != ""
   await gpuReady()

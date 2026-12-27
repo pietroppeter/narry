@@ -336,8 +336,8 @@ What to know before choosing it:
 
 ### The same backend in a web page
 
-A program compiled with `nim js` gets the same `bkGpu`, on the GPU of whoever reads the page, with no library to fetch. It is an experiment until
-[decision 0125](../decisions/#0125-in-a-page-the-gpu-is-the-same-backend-and-numbers-come-at-once-or-later) is taken. A page asks for the GPU once, and may let the numbers come while it goes on:
+A program compiled with `nim js` gets the same `bkGpu`, on the GPU of whoever reads the page, with no library to fetch
+([decision 0125](../decisions/#0125-in-a-page-the-gpu-is-the-same-backend-and-numbers-come-at-once-or-later)). A page asks for the GPU once, and may let the numbers come while it goes on:
 
 ```nim
 import narry, narry/pages
@@ -345,14 +345,14 @@ import narry, narry/pages
 proc main() {.async.} =
   await gpuReady()                  # fails when the browser has no GPU
   let y = exp(-(linspace(-3.0, 3.0, 1_000_000, backend = bkGpu) ^ 2))
-  await arrive(y)                   # without it the next line stops the page until the numbers are there
+  await fetch(y)                    # without it the next line stops the page until the numbers are there
   echo y
 
 discard main()
 ```
 
 - A browser may take the GPU back. Reading an array that was on it then fails; `await gpuReady()` asks again, and the arrays are made again.
-- In a long loop, pause now and then with `arrive`: only then does the browser find the arrays that nobody uses, and their memory.
+- In a long loop, pause now and then with `fetch`: only then does the browser find the arrays that nobody uses, and their memory.
 - The post [A GPU in a page](../devlog/a-gpu-in-a-page/) has it running, and what it costs.
 
 ## A library of JavaScript, as a backend

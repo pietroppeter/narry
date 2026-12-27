@@ -22,12 +22,12 @@ proc main(root: Element) {.async.} =
   for c in cells: ints.add int(c)
   let start = reshape(asarray(ints, dtInt32, bkGpu), [side, side])
   let words = packed(start)
-  await arrive(start[0 .. 0, 0 .. 0])
+  await fetch(start[0 .. 0, 0 .. 0])
   block:                                            # a wait alone
     var t = 0.0
     for k in 0 .. 20:
       if k == 1: t = now()
-      await arrive(start[0 .. 0, k .. k] + 1)
+      await fetch(start[0 .. 0, k .. k] + 1)
     log.add &"a wait | 1 | {(now() - t) / 20.0:.2f} | 0"
   for (name, way, first) in [("a cell in a number", bySums, start), ("32 cells in a number", byBits, words)]:
     for together in [1, 2, 5, 20]:
@@ -39,7 +39,7 @@ proc main(root: Element) {.async.} =
           t = now()
           rooms = gpuCounts().rooms
         for k in 1 .. together: a = way(a)
-        await arrive(a[0 .. 0, 0 .. 0])
+        await fetch(a[0 .. 0, 0 .. 0])
       let done = float(60 div together * together)
       log.add &"{name} | {together} | {(now() - t) / done:.2f} | {float(gpuCounts().rooms - rooms) / done:.1f}"
   let firsts = newWords(side * side)

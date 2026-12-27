@@ -17,7 +17,7 @@ proc main() {.async.} =
     for k in 1 .. turns:
       x = x * 0.5 + 1.0
       if k mod 10 == 0:
-        if wait == "later": await arrive(sum(x))        # read a number, and let the page go on
+        if wait == "later": await fetch(sum(x))        # read a number, and let the page go on
         discard toFloat(item(sum(x), []))
       done = k
   except CatchableError as e: why = e.msg
