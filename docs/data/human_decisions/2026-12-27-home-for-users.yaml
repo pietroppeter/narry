@@ -1,0 +1,24 @@
+# The home page for who uses narry.
+- at: 2026-12-27 20:20
+  phase: 6
+  about: look
+  context: "The first preview of the new home page opened with a film of the snow globe and six smaller ones, all dark."
+  decision: "A real hero at the top, and less dark. Take inspiration from d3's page, and look at other projects with a nice one."
+  kind: steer
+  weight: own
+  source: 8TMua1mbpM4b1sc5wyq86k
+- at: 2026-12-27 20:37
+  phase: 6
+  about: docs
+  context: "The Python example on the new home page was only shown, without what it prints."
+  decision: "Run it when the page is built, so that its output is there."
+  kind: review
+  weight: own
+- at: 2026-12-27 20:42
+  phase: 6
+  about: goal
+  context: "The new home page was the last thing that waited before version 0.3.0, the complete library."
+  decision: "Prepare the release; the new home page goes online with it."
+  kind: start
+  weight: own
+  source: 1ddtQWmtdhwkc9PC3gW2oD

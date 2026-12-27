@@ -42,7 +42,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
 - **Claim before you start.** The roadmap (`docs/data/roadmap.json`, page *Roadmap*) lists the
   steps with an `owner` field. A thread claims a step by setting `owner` to its thread title and
   `status` to `started`, in a small pull request merged first, so no step is done twice. A step
-  that is not on the roadmap is added there the same way, with `gives`: what it will give, in a line, which the home page shows until it is done.
+  that is not on the roadmap is added there the same way, with `gives`: what it will give, in a line, which the Roadmap shows until it is done.
 - One branch and one pull request per step, with the code and the post together. Before a push, read `git diff --stat origin/main`: every file in it is one you meant (a compiler's cache of ten million lines was nearly merged).
 - **A pull request that changes only `docs/` runs only the jobs of the site** (the coverage map counts as the library: a check reads it), and is green when those are; the skipped ones tested the same library the time before.
 - **Who merges** (decision 0007): a thread merges its own pull request when CI is green on
@@ -483,7 +483,11 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   own only for what the library does not draw.
 - **A page can run Python** beside Nim: `import ../python`, then `nbPython` (the post *The last names*). It is for a post that shows narry and
   a Python library on the same numbers; the page's building then needs `python3` with NumPy, which `tools/setup.sh` installs. A block starts with
-  the line `# Python`, so that a reader sees which language it is.
+  the line `# Python`, so that a reader sees which language it is. When the Python imports narry, call `narryInPython()` first: it compiles
+  this repository's (six seconds).
+- **The home page is for who uses narry** (Pietro, 27 December 2026): what it can do before how it was made. Its top is `nbHero`, a wall of pictures from
+  the posts, in light colours; a side quest with a good picture gets a tile there (`tools/clips/tiles.js`, `crop.py`) and a figure that moves a
+  film (`films.sh`). A tile shows what narry computed. Where the work stands is on the Roadmap.
 - **An operator is a function under another name** (`src/narry/operators.nim`): `a + b`
   is `add(a, b)`, and it adds nothing but the spelling. A number on either side becomes an
   array with no axes of the dtype NumPy gives it (`beside`): the array's own, `float64` for a
@@ -921,6 +925,7 @@ tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drif
   conformance.nim       the referee's cases on every backend, and the promotion table
   coverage.py           writes docs/data/coverage.json from the standard's stubs (uv)
   installcheck.nim      installs the package with nimble and runs the referee and the guide's examples on the installed copy, on the three targets
+  clips/                the pictures and the short films of the home page: tiles.js and crop.py, films.sh, film.js, valley.nim
   bench/                the benchmark: bench.nim (the cases), bench.py (the same in NumPy), run.py (builds, runs, writes docs/data/bench/<label>.json); programs.nim, programs.py and whole.py, the same for whole programs (docs/data/whole/)
   apidoc.nim            the API as data, from the source; --check keeps the Reference honest
   arraymancer.sh        nim with the Arraymancer backend: fetches Arraymancer, gives the flags
