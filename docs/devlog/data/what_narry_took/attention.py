@@ -44,6 +44,7 @@ wrote = round(sum(counted) / len(counted) * messages, -2)
 
 out = {
     "about": "Three estimates of Pietro's hours of attention, up to 27 December 2026, 19:40 UTC. Totals only: the times of his messages are private. attention.py says how each is made.",
+    "his_own": [10, 20],  # what Pietro answered when he saw the three, on 27 December 2026
     "times_known": len(times),
     "likely": sittings(times, 15, 5),
     "likely_if_pause_is_10": sittings(times, 10, 5)["hours"],
