@@ -1,4 +1,4 @@
-## devlog: 27 Dec 2026 20:30 build.38 | Every number | A function you wrote for one number, called for each number of an array. It is as fast as the loop you would type, and it lets narry have the gamma function at SciPy's speed.
+## devlog: 27 Dec 2026 13:00 build.38 | Every number | A function you wrote for one number, called for each number of an array. It is as fast as the loop you would type, and it lets narry have the gamma function at SciPy's speed.
 ## kind: build
 import std/[json, strformat, strutils, math]
 import nimib

@@ -1,4 +1,4 @@
-## devlog: 27 Dec 2026 14:00 build.37 | Arrays on a GPU, from Python | One word moves an array to the graphics card, and scikit-learn follows it there. How a package of one megabyte gets to a GPU, and what a number of 64 bits means on a chip that has none.
+## devlog: 27 Dec 2026 11:15 build.37 | Arrays on a GPU, from Python | One word moves an array to the graphics card, and scikit-learn follows it there. How a package of one megabyte gets to a GPU, and what a number of 64 bits means on a chip that has none.
 ## kind: build
 import std/[json, os, strformat, strutils]
 import nimib

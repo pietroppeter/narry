@@ -1654,8 +1654,10 @@
           "gives": "What a coding agent needs to know to write a program with narry: the idioms, the traps, and where the rest is.",
           "what": "A living page for a coding agent asked to write a program with narry, as the page For agents building narry is for one changing the library: how to add it to a project, the few idioms to follow, the traps agents meet, and where the Reference and the user guide answer the rest. It holds what those pages do not say and copies neither. From Docs that agents can read (decision 0031): it is written as a skill, skills/narry/SKILL.md; the page is that file rendered, as For agents building narry is AGENTS.md rendered, the same file installs in an agent (the repository as a plugin, as tabelline), and a rule enters it with a case that fails without it. A step down the road (Pietro, 24 December 2026): it comes after the user guide, when there is enough to use. Tried first by helpers of the thread that writes it, which know the project's rules; agents that know nothing of narry try it on Pietro's Mac later (27 December 2026), and the guide does not wait for them.",
           "done_when": "The page builds, its examples run in CI, an agent that has only the page writes a small program that compiles on Nim and on Nimony, and the page has its card on the home page under Use it.",
-          "status": "started",
-          "owner": "Set up the narry stage"
+          "status": "done",
+          "owner": "Set up the narry stage",
+          "post": "a-guide-for-agents",
+          "pr": 0
         },
         {
           "id": "build-up-replayed",
@@ -1664,7 +1666,8 @@
           "gives": "A slider that goes through the history of the project, while the parts of the library light up.",
           "what": "Proposed by Pietro (26 December 2026): a look back in which the reader moves through time and sees the parts of the library light up. The history is already there: every version of docs/data/roadmap.json and docs/data/coverage.json is in git, with its hour. A slider goes from the first commit to the release; the steps of each phase and the functions of the standard turn from planned to done, and the posts and the releases appear when they came. The figure is Nim compiled by nim js, as the others are, on data copied into the post's folder.",
           "done_when": "The post is on the site, the slider works at 390px in both modes, the last position agrees with the roadmap and the coverage map of that day, and the home page can hand its phases over to it.",
-          "status": "planned"
+          "status": "started",
+          "owner": "Set up the narry stage"
         },
         {
           "id": "home-for-users",
