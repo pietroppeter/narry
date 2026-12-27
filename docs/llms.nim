@@ -74,6 +74,8 @@ const toKnow = """
   unless `upper = true` (SciPy: the upper one). `solve` and `inv` raise `NoAnswerError` for a table without an inverse, and `cholesky` for one that is not positive:
   catch that one to go another way. It is an `ArrayError` too, the one that any mistake in the call raises.
 - To share an array with another library with no copy, on C: `import narry/dlpack`, then `toDlpack(x)` and `fromDlpack(parcel)`.
+- For Python there is a package, not published yet (the page *narry in Python*; `import narry as xp`): there the names, the arguments and
+  the brackets are Python's and the standard's, and nothing of this list applies.
 - Where an array's numbers live is its backend, a value: `bkCpu` computes, `bkTape` records.
   A program adds its own when it is built (`-d:narryBackends=name`; the page Backends).
 - The Reference is made from the source and its examples are run on every push: trust it over

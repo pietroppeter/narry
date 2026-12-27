@@ -28,3 +28,10 @@ tools/*
 __pycache__/
 # the standard's stubs, fetched by tools/coverage.py
 reference/array-api/
+
+# the Python package: its compiled library, and what uv makes
+python/src/narry/*.so
+python/src/narry/*.dylib
+python/src/narry/*.dll
+python/.venv/
+python/dist/

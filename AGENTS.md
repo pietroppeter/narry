@@ -323,6 +323,14 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
     JavaScript is never given back while a page computes without a pause**: say who frees it before building such a backend, or copy the numbers in and out for the few requests that do much work on each (decision 0119).
 - **Borrowed memory belongs to its lender**: `buf.lent` keeps `isFree` false, so an answer is never written over it. An address is an `int` in `firstNumber` and `borrow`, because a `pointer` of Nimony's is never nil.
 - **Sharing with NumPy and PyTorch is checked from their side** by `docs/devlog/data/the_last_names/python/both_ways.py`, and the standard's own tests by `everywhere.sh` beside it: run both after a change to `dlpack.nim`.
+- **The Python package is in `python/`** (decisions 0073 and 0128; the post *narry in Python*). `library/door.nim` calls a function by its name, `library/capi.nim` is the C around it, `src/narry/` is
+  Python with ctypes. Its version is `narry.nimble`'s.
+  - **No arithmetic in Python**: a value is made in Nim, or it can be wrong there and right here. A new function of the standard is a name in `door.nim`, a line in `__init__.py`, and `tests/test_values.py`
+    finds its cases in `reference/values/` by itself.
+  - Run its tests with `uv run --project python pytest python/tests`, and `bash python/suites/run.sh WHEEL OUT` (scikit-learn's tests and the standard's; a minute) after a change to what a function answers.
+  - A new call of `capi.nim` goes inside `turn`, and **nothing that Python may call while it holds its lock waits for `turnLock`** except through `ctypes.CDLL`, which lets go of Python's: a parcel that comes back is left on a list.
+  - `.github/workflows/wheels.yml` builds the wheels of five systems and checks each on its own. On a release they go to PyPI, once Pietro has named that workflow there.
+  - `python/README.md` is also the page *narry in Python*, and what PyPI shows: its examples run in the tests.
 - **New memory is not zeros.** `newBuffer(dtype, n)` gives numbers the caller must write, every one; ask for
   `zeros = true` when some stay as they are.
 - **What `nim js` copies.** `result = f(x)` copies the seq or the object `f` has just made, field by field; so does an `if`
@@ -825,6 +833,7 @@ tests/test_wide.nim     the product in blocks gives the bits of the plain loops,
 tests/test_float32.nim  every elementwise function in float32, on every backend, within the limits of decision 0117
 tests/arraymancer/      the module that lists the Arraymancer backend, and its own test
 tests/gpu/              the module that lists the GPU backend, and its own test: when it waits, what becomes of its memory
+python/                 the Python package: library/ (the C interface, in Nim), src/narry/ (Python), tests/, suites/ (two suites that are not ours)
 tests/library/          a C program that uses the library, and checked.nim, the same for lengi
 tests/outside/          two backends that live outside src/ (tally.nim; half.nim, with no number of 64 bits) and the module that lists them
 tests/test_half_the_digits.nim  float32 in, float32 out in the examples; the default dtypes of each backend
@@ -887,6 +896,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   data/human_decisions/ his decisions, in YAML: classes.yaml, and a file per step that recorded some
   side_quests.nim       the page Side quests: guidelines, and the planned ones
   two_compilers.nim     the page Nim 2 and Nimony: what differs, as we find it
+  in_python.nim         the page narry in Python, from python/README.md
   upstream.nim          the page Upstream debt: what could move to another project, from data/upstream.json
   switches.nim          the page Switches: the compile switches the library reads
   backends.nim          the page Backends: the ones there are, what each can do, how a program adds one
@@ -1050,7 +1060,7 @@ nbSave
   two, at most as long as *Nim 2 and Nimony*), the mode switch and GitHub. No page says that it is dated or kept up to date.
 - No remote assets: fonts, scripts and styles are in `docs/assets/`. `-d:singleFile` inlines
   them, for a page that must work alone.
-- A living page (home, user guide, roadmap, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, decisions, human decisions, this one)
+- A living page (home, user guide, narry in Python, roadmap, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, decisions, human decisions, this one)
   is kept up to date and reads its data from `docs/data/`. A new living page gets a line in `sitePages` (`docs/site.nim`): its card on the home page and its line in `llms.txt`, in the group of the question a reader brings: *Use it*, *Follow the work* or *How it is made*.
 - Every link leads somewhere. Pages are served as `<name>/index.html`, so a post links the
   roadmap as `../../roadmap/` and another post as `../<slug>/`. After building the pages,
