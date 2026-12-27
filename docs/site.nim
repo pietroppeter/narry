@@ -9,7 +9,7 @@ type
   Step* = object
     ## A step of the roadmap: a well defined task that ships with an explainer.
     id*, kind*, title*, what*, post*, pr*: string
-    gives*: string      ## what the step will give a reader, in a line, for the home page while it is not done, or ""
+    gives*: string      ## what the step will give a reader, in a line, for the Roadmap while it is not done, or ""
     doneWhen*: string   ## the test the step must pass, or ""
     owner*: string      ## the thread that claimed the step, or ""
     needs*: seq[string] ## the steps of the phases that must be done first (a step's or a side quest's)

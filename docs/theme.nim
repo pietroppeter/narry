@@ -363,6 +363,41 @@ h3.numbered::before { content: counter(section) "." counter(part) "\2002"; color
 .cards .note .head a::after { content: " →"; color: var(--secondary); }
 .cards .note p { font-size: .94rem; line-height: 1.45; }
 
+/* things built with narry, as short films: the first large, the others in a grid */
+.hero, .wall { width: 100vw; margin-left: calc(50% - 50vw); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem 3vw; padding: 3.2rem max(1.1rem, calc(50vw - 36rem)) 0; }
+.hero h1 { font-size: clamp(2.5rem, 5.4vw, 4.5rem); line-height: 1; letter-spacing: -.045em; margin: 0 0 1.1rem; }
+.hero .sub { max-width: 33rem; font-size: 1.24rem; line-height: 1.45; color: var(--neutral-8); }
+.hero .doors { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.3rem 0 0; }
+.hero .doors a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.15rem; font: 650 1rem var(--display); color: var(--ink); text-decoration: none; background: var(--shade); }
+.hero .doors a.first { color: var(--paper); background: var(--secondary-text); }
+.hero .doors a:hover { box-shadow: inset 0 -4px 0 var(--warning); }
+.hero .mark img { display: block; width: clamp(15rem, 27vw, 24rem); animation: turn 240s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+/* the wall: a floor of tiles, laid askew and running out of the window on both sides; every size in it follows the window */
+.wall { --tile: 15.5vw; height: calc(4.35 * var(--tile)); margin-top: -3.2vw; overflow: hidden; position: relative; pointer-events: none; }
+.wall ul { position: absolute; left: 50%; top: 50%; display: grid; grid-template-columns: repeat(8, var(--tile)); gap: .55vw; margin: 0; padding: 0; list-style: none;
+  pointer-events: auto; transform: translate(-50%, -50%) rotate(-9deg); }
+.wall li { margin: 0; }
+.wall a { position: relative; display: block; aspect-ratio: 1; overflow: hidden; color: var(--ink); background: var(--shade); outline: 1px solid var(--line); }
+.wall img, .wall video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+.wall video { position: absolute; inset: 0; }
+.wall span { position: absolute; left: 0; right: 0; bottom: 0; padding: .35rem .6rem; font: 600 .9rem/1.25 var(--display); background: var(--paper); opacity: 0; transition: opacity .2s; }
+.wall a:hover span, .wall a:focus-visible span { opacity: 1; }
+.wall a:hover img, .wall a:hover video { transform: scale(1.06); }
+.wall a:focus-visible { outline: 3px solid var(--secondary); z-index: 1; }
+.clips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem .9rem; margin: 1.4rem 0 .6rem; padding: 0; list-style: none; }
+.clips li { margin: 0; min-width: 0; }
+.clips li:first-child { grid-column: 1 / -1; width: 100%; max-width: 34rem; margin: 0 auto; }
+.clips a { display: block; color: var(--ink); text-decoration: none; }
+.clips video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--photo-light); border: 1px solid var(--line); }
+.clips li:first-child video { aspect-ratio: 80 / 73; }
+.clips b { display: block; margin-top: .45rem; font: 600 .95rem/1.25 var(--display); }
+.clips b::after { content: " →"; color: var(--secondary); }
+.clips span { display: block; margin-top: .15rem; font-size: .88rem; line-height: 1.4; color: var(--muted); }
+.clips-still { margin: 0 0 1.2rem; }
+.clips-still button { min-height: 44px; padding: 0 .8rem; font: 500 .85rem var(--mono); color: var(--ink); background: transparent; border: 1px solid var(--line); cursor: pointer; }
+
 /* something folded away */
 details.fold { margin: 1rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 details.fold > summary { cursor: pointer; padding: .6rem 0; font: 600 .95rem var(--display); min-height: 44px;
@@ -471,9 +506,22 @@ details.built-file > p, p.built-file { font-size: .86rem; overflow-wrap: anywher
   h1 { font-size: 1.95rem; }
   h2 { font-size: 1.32rem; }
   .masthead { gap: .55rem; }
+  .clips { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding-top: 1.6rem; text-align: center; justify-items: center; }
+  .hero h1 { font-size: clamp(2.5rem, 11.6vw, 3.6rem); }
+  .hero .sub { font-size: 1.1rem; }
+  .hero .doors { justify-content: center; gap: .45rem; }
+  .hero .doors a { padding: 0 .8rem; font-size: .95rem; }
+  .hero .mark { order: -1; }
+  .hero .mark img { width: 9.5rem; }
+  .wall { --tile: 31vw; height: calc(6.95 * var(--tile)); margin-top: .4rem; }
+  .wall ul { grid-template-columns: repeat(4, var(--tile)); gap: 1.4vw; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .hero .mark img { animation: none; }
   .cards .note, details.fold > summary::before, .phases summary .name::after, .phases .posts .words::after, .phases .mosaic i { transition: none; }
 }
 @media print {

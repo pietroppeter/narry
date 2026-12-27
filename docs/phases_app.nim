@@ -1,4 +1,4 @@
-## The movement of the phases on the home page: press a phase, and each of its small squares flies to
+## The movement of the phases on the Roadmap: press a phase, and each of its small squares flies to
 ## its post, or its step, in the list that unfolds; press again, and they fly back. Compiled with `nim js` when the page
 ## is built. The list itself is a `<details>`, so without this script, or for a reader who asked for
 ## less motion, it opens and closes at once.

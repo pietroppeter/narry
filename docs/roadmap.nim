@@ -54,6 +54,8 @@ nb.doc.filename = docsDir / "roadmap" / "index.html"
 nb.usePage(section = "Roadmap", title = "Roadmap · " & libraryName, homeHref = "../",
            description = "The phases of building " & libraryName & ", their steps, their owners and where each stands.")
 
+nb.builtWith("docs/phases_app.nim")
+
 nbTitle "", "The roadmap", """
 The work goes in phases, each a list of steps. A step is a well defined task, small enough to
 verify, and it ships with a [devlog](../devlog/) post. The plan is revised after every step.
@@ -71,9 +73,11 @@ nbText: """
 
 A small tile is a step, in the
 colour its post has in the [devlog](../devlog/): full when done, half full while it is built, an outline before. The side quests that ran beside a phase have a row of their own, and in the phase under way also the ones that come next.
+Press a phase to unfold its posts and the steps still to do, and a row for what it is about.
 """
 
-nbPhases phases.atAGlance
+nbPhases phases.atAGlance(sideQuests = "../side-quests/", unfold = true), "../devlog/"
+nbAppScript "phases_app.nim"
 
 if milestones.len > 0:
   nbText: """
