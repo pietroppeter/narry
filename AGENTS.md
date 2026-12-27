@@ -330,13 +330,15 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
     JavaScript is never given back while a page computes without a pause**: say who frees it before building such a backend, or copy the numbers in and out for the few requests that do much work on each (decision 0119).
 - **Borrowed memory belongs to its lender**: `buf.lent` keeps `isFree` false, so an answer is never written over it. An address is an `int` in `firstNumber` and `borrow`, because a `pointer` of Nimony's is never nil.
 - **Sharing with NumPy and PyTorch is checked from their side** by `docs/devlog/data/the_last_names/python/both_ways.py`, and the standard's own tests by `everywhere.sh` beside it: run both after a change to `dlpack.nim`.
-- **The Python package is in `python/`** (decisions 0073 and 0128; the post *narry in Python*). `library/door.nim` calls a function by its name, `library/capi.nim` is the C around it, `src/narry/` is
+- **The Python package is in `python/`** (decisions 0073, 0128 and 0130; the posts *narry in Python* and *More of narry in Python*). `library/door.nim` calls a function by its name, `library/capi.nim` is the C around it, `src/narry/` is
   Python with ctypes. Its version is `narry.nimble`'s.
   - **No arithmetic in Python**: a value is made in Nim, or it can be wrong there and right here. A new function of the standard is a name in `door.nim`, a line in `__init__.py`, and `tests/test_values.py`
     finds its cases in `reference/values/` by itself.
   - Run its tests with `uv run --project python pytest python/tests`, and `bash python/suites/run.sh WHEEL OUT` (scikit-learn's tests and the standard's; a minute) after a change to what a function answers.
   - A new call of `capi.nim` goes inside `turn`, and **nothing that Python may call while it holds its lock waits for `turnLock`** except through `ctypes.CDLL`, which lets go of Python's: a parcel that comes back is left on a list.
-  - `.github/workflows/wheels.yml` builds the wheels of five systems and checks each on its own. On a release they go to PyPI, once Pietro has named that workflow there.
+  - `.github/workflows/wheels.yml` builds the wheels of five systems and checks each on its own. On a release they go to PyPI, which trusts that workflow (Pietro, 27 December 2026).
+  - **What narry has beyond the standard goes there too** (decision 0130): a step that adds something of the kind says whether Python gets it. Its name and arguments are NumPy's or SciPy's where they have one,
+    even where narry in Nim says it another way (`ix_` is `blockAt`), and it is listed in the README under *Beyond the standard*. A generator is a handle as an array is; `say` answers with text.
   - `python/README.md` is also the page *narry in Python*, and what PyPI shows: its examples run in the tests.
 - **New memory is not zeros.** `newBuffer(dtype, n)` gives numbers the caller must write, every one; ask for
   `zeros = true` when some stay as they are.

@@ -5,7 +5,8 @@ from . import _Answers, _call, _one, Array, astype, matmul, matrix_transpose, te
 from ._library import LinAlgError
 
 __all__ = """cholesky cross det diagonal eig eigh eigvals eigvalsh inv matmul matrix_norm matrix_power matrix_rank matrix_transpose outer pinv qr
-slogdet solve svd svdvals tensordot trace vecdot vector_norm LinAlgError""".split()
+slogdet solve svd svdvals tensordot trace vecdot vector_norm LinAlgError
+solve_triangular cho_solve""".split()
 
 
 def _named(names, name, *xs, **p):
@@ -40,6 +41,19 @@ def solve(x1, x2, /): return _one("solve", x1, x2)
 def svd(x, /, *, full_matrices=True): return _named(("U", "S", "Vh"), "svd", x, full_matrices=full_matrices)
 def svdvals(x, /): return _one("svdvals", x)
 def vector_norm(x, /, *, axis=None, keepdims=False, ord=2): return _one("vector_norm", x, axis=axis, keepdims=keepdims, ord=_order(ord))
+
+
+# ---- beyond the standard, with SciPy's names and arguments
+def solve_triangular(a, b, /, trans=0, lower=False, unit_diagonal=False):
+    """The `x` for which `a @ x` is `b`, for a triangle `a`. As SciPy's, it reads the upper half unless `lower=True`, and `cholesky` gives a lower one."""
+    trans = {"N": 0, "T": 1, "C": 2}.get(trans, trans)
+    return _one("solve_triangular", a, b, upper=not lower, trans=trans, unit_diagonal=unit_diagonal)
+
+
+def cho_solve(c_and_lower, b, /):
+    """The `x` for which `a @ x` is `b`, from the pair `(cholesky(a), True)`: the factor of `a`, and whether it is the lower one."""
+    c, lower = c_and_lower
+    return _one("cho_solve", c, b, upper=not lower)
 
 
 def trace(x, /, *, offset=0, dtype=None):

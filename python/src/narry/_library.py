@@ -10,6 +10,9 @@ _room, _axes = 64, 32
 for _name, _takes, _gives in [
         ("na_error", [], ctypes.c_char_p), ("na_version", [], ctypes.c_char_p), ("na_backends", [], ctypes.c_char_p),
         ("na_call", [ctypes.c_char_p, _address, _int, ctypes.c_char_p, _address, _int], _int),
+        ("na_say", [ctypes.c_char_p, _address, _int, ctypes.c_char_p, _address, _int], _int),
+        ("na_generator", [ctypes.c_char_p, _address], _int), ("na_free_generator", [_handle], None),
+        ("na_random", [_handle, ctypes.c_char_p, _address, _int, ctypes.c_char_p, _address, _int], _int),
         ("na_from", [ctypes.c_char_p, _int, _address, _address, _handle, ctypes.c_char_p, _address], _int),
         ("na_read", [_handle, _address], _int), ("na_text", [_handle, _address, _int], _int),
         ("na_about", [_handle, _address, _address, _address, _address, _int], _int), ("na_free", [_handle], None),
@@ -43,6 +46,20 @@ def call(name, handles, params):
     return answers[:n]
 
 
+def generator(seed):
+    """A generator of random numbers. The seed is a whole number or a list of them, as JSON."""
+    answer = _handle()
+    _checked(_lib.na_generator(seed.encode(), ctypes.byref(answer)))
+    return answer.value
+
+
+def random(rng, name, handles, params):
+    """A draw from a generator, called as `call` is."""
+    answers = (_handle * 1)()
+    n = _checked(_lib.na_random(rng, name.encode(), (_handle * len(handles))(*handles), len(handles), params.encode(), answers, 1))
+    return answers[0] if n else None
+
+
 def from_address(dtype, shape, steps, address, backend):
     """An array with its own copy of the numbers at an address. The strides count items."""
     answer, sizes = _handle(), _handle * len(shape)
@@ -54,14 +71,23 @@ def read(x, address):
     _checked(_lib.na_read(x, address))
 
 
-def text(x):
-    room = 1024
+def _words(ask, room=1024):
+    """The words that a function writes. When there is no room for all of them, it is asked again with more."""
     while True:
         target = ctypes.create_string_buffer(room)
-        n = _checked(_lib.na_text(x, target, room))
+        n = _checked(ask(target, room))
         if n <= room:
             return target.raw[:n].decode()
         room = n
+
+
+def text(x):
+    return _words(lambda target, room: _lib.na_text(x, target, room))
+
+
+def say(name, handles, params):
+    """What a function answers with words, such as a drawing."""
+    return _words(lambda target, room: _lib.na_say(name.encode(), (_handle * len(handles))(*handles), len(handles), params.encode(), target, room), 65536)
 
 
 def describe(x):
@@ -75,6 +101,7 @@ def describe(x):
 
 
 free = _lib.na_free
+free_generator = _lib.na_free_generator
 
 
 # ---- DLPack: a parcel travels in a capsule, Python's box for an address, whose name says what is in it: "used_" in front once

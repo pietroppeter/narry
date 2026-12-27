@@ -2,6 +2,8 @@
 ## python/tests/test_package.py runs its examples.
 import std/[os, strutils]
 import nimib
+import narry
+import narry/draw
 import blocks
 
 let text = readFile(repoDir / "python" / "README.md")
@@ -14,5 +16,10 @@ nb.usePage(section = "narry in Python", title = "narry in Python", homeHref = ".
            description = "The Python package of narry: what it is, how to start, and what to know.")
 nbTitle "", "narry in Python", intro[intro.find('\n') .. ^1].strip
 nbNote("The package is not on PyPI yet. Until it is, build it from a checkout, as [below](#build-it).", nkInfo, "Not published yet")
-nbText "## Start\n" & text[cut .. ^1]
+let shown = text.find("\nSystems of equations whose table")
+doAssert shown > cut, "python/README.md has no paragraph on systems of equations: the picture goes before it"
+nbText "## Start\n" & text[cut ..< shown]
+let x = reshape(arange(6), [2, 3])
+nbSvg(draw(x, siteDrawing(drawOptions(memory = true, mark = itemsReadBy(x, slice(x, 1, 1, 2))))), "The picture of `x.svg`, in the colours of this site: the marked column is every third number in memory.")
+nbText text[shown .. ^1]
 nbSave
