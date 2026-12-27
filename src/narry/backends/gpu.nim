@@ -78,6 +78,7 @@ when defined(js):
   export page.gpuCounts, page.GpuCounts, page.gpuName, page.gpuPatience, page.gpuReady
 else:
   export device.gpuCounts, device.GpuCounts, device.gpuName, device.gpuPatience
+  when defined(narryWgpuLater): export device.gpuLibrary
 
 # ---- Ways to read numbers that are elsewhere
 

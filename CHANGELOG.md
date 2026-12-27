@@ -4,6 +4,13 @@ Every release of narry, newest first. A version is `MAJOR.MINOR.PATCH` and its t
 `vMAJOR.MINOR.PATCH`; how the numbers move is decision 0077 (*Versions and releases*, on the
 site's Decisions page).
 
+## Unreleased
+
+- **Arrays on a GPU from Python** (`pip install "narry[gpu]"`, then `xp.asarray(x, device="gpu")`; the page *narry in Python*; decision 0131, proposed): on a Mac, on Linux and on Windows. scikit-learn's array API tests
+  pass there, but the 15 that ask for numbers of 64 bits.
+- **`xp.bincount`**, with NumPy's name and answers.
+- A Nim program can open WebGPU's library while it runs in place of linking it (`-d:narryWgpuLater`, `gpuLibrary(path)`; the page *Switches*).
+
 ## 0.2.1 (27 December 2026)
 
 narry for Python, and arrays on a GPU for who asks. A program written for 0.2.0 needs no edit; a few answers in the corners are
