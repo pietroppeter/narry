@@ -41,6 +41,8 @@ const toKnow = """
   write `-(x ^ 2)`. `not`, `and`, `or`, `xor`, `shl`, `shr` work on bools and on the bits of
   integers; a comparison goes before `and`: write `(flags and 4) == 4`.
 - `/` on integers gives `float64`. `sqrt`, `exp` and the like take floats only: `astype` first.
+- A function of your own that takes one number (or two, or three): `vectorize(f, x, y)`. It costs what a loop costs, so use it for a formula with
+  an `if` or a `while` in it, instead of taking the numbers out. Operators are faster for plain arithmetic.
 - Several arrays go in a list, `concat([a, b])`, `meshgrid([x, y])`. Several answers come back as
   a seq (`meshgrid`, `unstack`, `broadcastArrays`, `nonzero`) or as a tuple with names:
   `uniqueCounts(x).counts`, `uniqueAll(x).inverseIndices`.

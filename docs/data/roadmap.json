@@ -1642,7 +1642,10 @@
           "gives": "A way to carry your own function of one number over a whole array, as NumPy's `vectorize` does.",
           "what": "Found by Which piece of SciPy: a special function needs a formula of its own for each number, and written as a loop it was nine times as fast as with arrays, but narry has no way to carry a function of one number over an array. NumPy has the ufunc and `vectorize`. To decide: the name, whether the function is known when the program is built (then C can put it in the loop) or is a value, how many arrays it takes and how they broadcast, the dtype of the answer, and what a recording backend does. The special functions of SciPy that more models need, the logarithm of the gamma function first, stand on it. Pietro wants it in the library (27 December 2026): it is what other libraries call lifting, or mapping. A name that a user types is hard to change after the announcement, so the step first writes a few real functions with each way to say it, and its decision record waits for him.",
           "done_when": "The incomplete gamma function of docs/devlog/data/which_piece_of_scipy/ is written with it, as fast as the loop typed by hand within a tenth, with broadcasting, on the three targets.",
-          "status": "planned"
+          "status": "done",
+          "owner": "Set up the narry stage",
+          "post": "every-number",
+          "pr": 375
         },
         {
           "id": "agents-guide",

@@ -96,6 +96,24 @@ And three small ones: `x[xp.ix_(rows, columns)]` is the block where some rows cr
 `xp.strides(x)` says how far each axis steps through memory, counted in items and not in bytes; `xp.shares_memory(x, y)` whether
 two arrays read the same piece of memory.
 
+A function of your own that takes numbers, for whole arrays, with NumPy's `vectorize`. It calls the function once for each number, so it
+runs at Python's speed; from Nim [the same thing](https://pietroppeter.github.io/narry/guide/) runs at the speed of a loop.
+
+```python
+import narry as xp
+
+@xp.vectorize
+def common(a, b):  # the largest number that divides both
+    while b:
+        a, b = b, a % b
+    return a
+
+print(common(xp.asarray([[12], [35]]), xp.asarray([8, 10])))
+```
+```text
+[[4, 2], [1, 5]]
+```
+
 ## Arrays on a GPU
 
 From version 0.3.0 on, for who asks: `pip install "narry[gpu]"` also brings the library that reaches the GPU, about 4 MB, through the
