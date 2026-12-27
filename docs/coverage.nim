@@ -41,11 +41,11 @@ for f in functions:
 
 nbInit
 nb.doc.filename = docsDir / "coverage" / "index.html"
-nb.usePage(section = "Coverage map", cadence = "kept up to date", title = "Coverage map · narry", homeHref = "../",
+nb.usePage(section = "Coverage map", title = "Coverage map · narry", homeHref = "../",
            description = "Every function of the Array API standard, and where narry stands on it.",
            markdown = "index.md")
 
-nbTitle "Coverage map · kept up to date", "Coverage map", &"""
+nbTitle "", "Coverage map", &"""
 The [Array API standard](https://data-apis.org/array-api/{data["standard"].getStr}/) says which
 functions an array library has. This page lists every one, and where narry stands on it.
 """

@@ -37,10 +37,10 @@ doAssert concepts.len == 10, "concepts.nim has " & $concepts.len & " concepts: t
 
 nbInit
 nb.doc.filename = docsDir / "backends" / "index.html"
-nb.usePage(section = "Backends", cadence = "kept up to date", title = "Backends · narry", homeHref = "../",
+nb.usePage(section = "Backends", title = "Backends · narry", homeHref = "../",
            description = "The backends of narry, what each can do, and how a program adds its own when it is built.")
 
-nbTitle "Backends · kept up to date", "Backends", """
+nbTitle "", "Backends", """
 An array says what it holds, its dtype, and where its numbers live, its backend. Both are
 values. This page lists the backends, says what a backend has to be able to do, and shows how
 a program adds one of its own.

@@ -55,10 +55,10 @@ func spread(b: Bench; program: string; i: int): string = $int(round((b.data["spr
 
 nbInit
 nb.doc.filename = docsDir / "benchmark" / "index.html"
-nb.usePage(section = "Benchmark", cadence = "kept up to date", title = "Benchmark · narry", homeHref = "../",
+nb.usePage(section = "Benchmark", title = "Benchmark · narry", homeHref = "../",
            description = "How long narry takes beside NumPy, operation by operation, and how it is measured.")
 
-nbTitle "Benchmark · kept up to date", "Is narry as fast as NumPy?", &"""
+nbTitle "", "Is narry as fast as NumPy?", &"""
 {nCases} operations at three sizes, on the same machine, in the same hour, with the same answers. The numbers are the
 last run, of {day}; [the posts about speed](#history) say why they are what they are.
 """
