@@ -1711,6 +1711,19 @@
           "pr": "361"
         },
         {
+          "id": "performance-review",
+          "kind": "research",
+          "title": "How fast is narry, before 0.3",
+          "gives": "One picture of how fast narry is, for each way to run it and each kind of work, and how it got there.",
+          "what": "Asked by Pietro (27 December 2026): a big performance post that reviews everything before the release, with the benchmarks run again, also on his Mac, and a high level view of the backends, the targets and the use cases. And the history of what got faster, and what made it so. The backends are the CPU's, Arraymancer's tensors and the GPU; the targets Nim 2, Nimony, JavaScript and Python. Beside the operations of the page Benchmark it times whole programs, on the same commit, and runs the same programs on the library as it was at each release and at the steps that changed its speed. The page Benchmark gets the new runs. The final runs wait for the last change of speed of the phase, every-number.",
+          "done_when": "The post opens with one picture that a reader can use to choose a backend, every number of it comes from one commit and says how sure it is, the history runs the same programs on every release, and the page Benchmark shows new runs of the cloud and of the Mac.",
+          "needs": [
+            "largest-on-a-mac"
+          ],
+          "owner": "Review narry's performance before 0.3",
+          "status": "started"
+        },
+        {
           "id": "complete-release",
           "kind": "release",
           "title": "The release of the complete library, 0.3.0",
@@ -1718,6 +1731,7 @@
           "what": "One version for Nim and for Python. A rehearsal first: the wheels and the package installed in a clean folder on each system, the examples of the user guide run on both. Then the notes, and what is not done said plainly. Pietro publishes: the version is 0.3.0, 1.0 is kept for the end of the first months with users, and he has the account on PyPI (27 December 2026). Its post, `release.3`, comes with it and says what happened since 0.2, with the snow globe and the sound of snow; the Nim forum hears of narry then (27 December 2026).",
           "done_when": "`nimble install narry` and `uv add narry` give the same version in a clean folder, and the examples of the guide run on both.",
           "needs": [
+            "performance-review",
             "python-package",
             "ready-made-libraries",
             "python-extras",
@@ -1813,6 +1827,7 @@
           "title": "Everything ready",
           "why": "The release, then the milestone; the announcement goes out on Pietro's word.",
           "steps": [
+            "performance-review",
             "complete-release",
             "milestone-7"
           ],
