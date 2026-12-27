@@ -18,18 +18,18 @@ func spoken(day: string): string =
 
 nbInit
 nb.doc.filename = docsDir / "human-decisions" / "index.html"
-nb.usePage(section = "Human decisions", title = "Human decisions · narry", homeHref = "../",
-           description = "What Pietro decided while agents built narry: each decision in two lines, with its kind and how much of it was his.")
+nb.usePage(section = "Human decisions", title = "Human decisions · " & libraryName, homeHref = "../",
+           description = "What Pietro decided while agents built " & libraryName & ": each decision in two lines, with its kind and how much of it was his.")
 
 nbTitle "", "Human decisions", &"""
-narry is built by coding agents, and one person decides. This page is the record of what he
+{libraryName} is built by coding agents, and one person decides. This page is the record of what he
 decided: {decisions.len} decisions so far, each in a couple of lines, with what kind of decision
 it was and how much of it was his own.
 """
 
 nbToc
 
-nbText: """
+nbText: &"""
 ## What this page is
 
 The [decision records](../decisions/) say what was chosen about the library and why; the
@@ -39,17 +39,11 @@ context and what, in a summary and not in his words. Read together, the entries 
 judgment pushes the project.
 
 The entries are data: files of YAML in
-[docs/data/human_decisions](https://github.com/pietroppeter/narry/tree/main/docs/data/human_decisions),
-read with [yammy](https://github.com/pietroppeter/yammy). The post
-[The human decisions](../devlog/the-human-decisions/) tells how the record started and looks
-back at the first two phases.
+[docs/data/human_decisions]({repoUrl}/tree/main/docs/data/human_decisions),
+read with [yammy](https://github.com/pietroppeter/yammy). {humanDecisionsNote}
 """
 
-nbNote("""
-Pietro chose the classes on 24 December 2026, and accepted the next day that each thread records
-the decisions it hears ([decision 0044](../decisions/)). The post that ends a phase lists and
-reviews the decisions of that phase.
-""", nkDone, "How it is kept")
+nbNote(humanDecisionsKept, nkDone, "How it is kept")
 
 nbText: """
 ## The classes

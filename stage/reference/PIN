@@ -1,0 +1,5 @@
+# What @NAME@ is measured against, and the compilers it is built with. Every page shows it in its footer (docs/library.nim), the
+# setup script builds the Nimony named here, and CI uses the same versions. Add the project whose answers are the right ones.
+NIM=@NIM@
+NIMONY=@NIMONY@
+NIMONY_DATE=@NIMONY_DATE@

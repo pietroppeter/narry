@@ -131,7 +131,7 @@ from the place that already has it.
 | the standard and NumPy it is measured against | `reference/PIN` |
 | how many names of the standard are done | `docs/data/coverage.json` |
 | the modules and what each is | the source, by `tools/apidoc.nim` |
-| the living pages | `sitePages` in `docs/site.nim` |
+| the living pages | `sitePages` in `docs/pages.nim` |
 | the posts | the first two lines of each post |
 | the summary and the things to know first | written by hand, in `docs/llms.nim` |
 
@@ -142,7 +142,7 @@ have needed the same list again. Now both read `sitePages`:
 """
 
 block:
-  let source = readFile(docsDir / "site.nim")
+  let source = readFile(docsDir / "pages.nim")
   let a = source.find("  SitePage* = object")
   let b = source.find("const sitePages*")
   let c = source.find("\n", source.find("SitePage(group: \"Use it\", title: \"Coverage map\""))

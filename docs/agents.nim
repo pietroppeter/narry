@@ -1,4 +1,4 @@
-## For agents building narry, docs/agents/index.html: AGENTS.md as a page, read when the page is built,
+## The working rules, docs/agents/index.html: AGENTS.md as a page, read when the page is built,
 ## so the rules Pietro reviews on his phone are the rules the agents follow.
 import std/[os, strutils]
 import nimib
@@ -13,9 +13,9 @@ for line in intro.splitLines:
 
 nbInit
 nb.doc.filename = docsDir / "agents" / "index.html"
-nb.usePage(section = "Working rules", title = "For agents building narry · narry", homeHref = "../",
-           description = "The working rules for the coding agents (and people) that build narry.")
-nbTitle "For agents building narry", "The working rules", lede.join("\n").strip
+nb.usePage(section = "Working rules", title = "For agents building " & libraryName & " · " & libraryName, homeHref = "../",
+           description = "The working rules for the coding agents (and people) that build " & libraryName & ".")
+nbTitle "For agents building " & libraryName, "The working rules", lede.join("\n").strip
 nbToc
 nbText body
 nbSave
