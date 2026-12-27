@@ -39,9 +39,9 @@ def seen(name):
 def as_drawn(name):
     """The same picture without setting the digit upright or stretching it: only moved to the middle and made as large as the sheet."""
     lines = segments(strokes(name))
-    low, high = xp.min(lines, axis=(0, 1)), xp.max(lines, axis=(0, 1))
-    size = (HIGH - PEN) / max(float(xp.max(high - low)), 1e-9)
-    return [float(v) for v in np.asarray(pictures(xp.any(near((lines - (low + high) / 2) * size + 16), axis=0)[None, :]))[0]]
+    low, high = ny.min(lines, axis=(0, 1)), ny.max(lines, axis=(0, 1))
+    size = (HIGH - PEN) / max(float(ny.max(high - low)), 1e-9)
+    return [float(v) for v in np.asarray(pictures(ny.any(near((lines - (low + high) / 2) * size + 16), axis=0)[None, :]))[0]]
 
 
 def digits(kind, first, n, seen=seen, whole=16):
@@ -52,7 +52,7 @@ def digits(kind, first, n, seen=seen, whole=16):
 
 
 def score(model, X, y):
-    return float(np.mean(np.asarray(model.predict(xp.asarray(X))) == y))
+    return float(np.mean(np.asarray(model.predict(ny.asarray(X))) == y))
 
 
 if __name__ == "__main__":
@@ -61,8 +61,8 @@ if __name__ == "__main__":
     (here / "drawings.txt").write_text(head + "".join(
         f"{c} " + "".join("0123456789abcdefg"[round(16 * v)] for v in row) + "\n" for row, c in zip(X, y)))
     asked, right = digits("test", SKIP, ASK)
-    model = learn(xp.asarray(X), xp.asarray(y))
-    chances = np.asarray(model.predict_proba(xp.asarray(asked)))
+    model = learn(ny.asarray(X), ny.asarray(y))
+    chances = np.asarray(model.predict_proba(ny.asarray(asked)))
     answers, sure = chances.argmax(1), chances.max(1)
     bands = []
     for low, high in [(0, 0.5), (0.5, 0.8), (0.8, 0.95), (0.95, 0.99), (0.99, 1.01)]:
@@ -72,8 +72,8 @@ if __name__ == "__main__":
     from sklearn.datasets import load_digits
     old = load_digits()
     order = np.random.RandomState(0).permutation(len(old.target))
-    theirs = learn(xp.asarray(old.data[order] / 16), xp.asarray(old.target[order]), last=300)
-    home = learn(xp.asarray(old.data[:1200] / 16), xp.asarray(old.target[:1200]), last=200)
+    theirs = learn(ny.asarray(old.data[order] / 16), ny.asarray(old.target[order]), last=300)
+    home = learn(ny.asarray(old.data[:1200] / 16), ny.asarray(old.target[:1200]), last=200)
     plain, _ = digits("test", SKIP, ASK, as_drawn, 1)
     confused = np.zeros((10, 10), int)
     np.add.at(confused, (right, answers), 1)

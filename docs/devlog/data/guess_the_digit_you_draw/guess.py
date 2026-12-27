@@ -3,7 +3,7 @@ import json
 import os
 
 os.environ["SCIPY_ARRAY_API"] = "1"  # lets scikit-learn and SciPy work on arrays that are not NumPy's
-import narry as xp
+import narry as ny
 import sklearn
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.decomposition import PCA
@@ -20,42 +20,42 @@ PEN, HIGH, WIDE = 5.0, 32.0, 20.0  # in small squares: how thick the line is, an
 def upright(lines):
     """The same lines, leaned so that the left end of the top is above the left end of the bottom. `lines` is (n, 2, 2): from and to, x and y."""
     x, y = lines[:, :, 0], lines[:, :, 1]
-    top, tall = xp.min(y), xp.max(y) - xp.min(y)
+    top, tall = ny.min(y), ny.max(y) - ny.min(y)
     if float(tall) == 0:
         return lines
-    far = float(xp.max(xp.abs(x))) + 1
-    left = lambda near: float(xp.min(xp.where(near, x, 2 * far)))
+    far = float(ny.max(ny.abs(x))) + 1
+    left = lambda near: float(ny.min(ny.where(near, x, 2 * far)))
     lean = (left(y >= top + 0.98 * tall) - left(y <= top + 0.02 * tall)) / float(tall)
     lean = min(0.8, max(-0.8, lean))
-    return xp.stack([x - lean * y, y], axis=2)
+    return ny.stack([x - lean * y, y], axis=2)
 
 
 def in_the_box(lines):
     """The lines, moved and stretched into the middle of a sheet of 32 by 32."""
-    low, high = xp.min(lines, axis=(0, 1)), xp.max(lines, axis=(0, 1))
+    low, high = ny.min(lines, axis=(0, 1)), ny.max(lines, axis=(0, 1))
     wide, tall = (max(float(v), 1e-9) for v in (high - low))
     down = (HIGH - PEN) / tall
     across = min((WIDE - PEN) / wide, 1.5 * down)  # a 1 stays narrow
     down = min(down, 4 * across)
-    return (lines - (low + high) / 2) * xp.asarray([across, down]) + 16
+    return (lines - (low + high) / 2) * ny.asarray([across, down]) + 16
 
 
 def near(lines):
     """Which of the 1024 small squares the pen touches, for each line: (n, 1024)."""
-    at = xp.arange(32, dtype=xp.float64) + 0.5
-    x, y = xp.meshgrid(at, at)
-    squares = xp.reshape(xp.stack([x, y], axis=2), (1, 1024, 2))
+    at = ny.arange(32, dtype=ny.float64) + 0.5
+    x, y = ny.meshgrid(at, at)
+    squares = ny.reshape(ny.stack([x, y], axis=2), (1, 1024, 2))
     start, way = lines[:, None, 0, :], lines[:, None, 1, :] - lines[:, None, 0, :]
-    length = xp.sum(way * way, axis=2)
-    along = xp.clip(xp.sum((squares - start) * way, axis=2) / xp.where(length == 0, 1.0, length), 0, 1)
+    length = ny.sum(way * way, axis=2)
+    along = ny.clip(ny.sum((squares - start) * way, axis=2) / ny.where(length == 0, 1.0, length), 0, 1)
     apart = squares - start - along[:, :, None] * way
-    return xp.sum(apart * apart, axis=2) <= PEN * PEN / 4
+    return ny.sum(apart * apart, axis=2) <= PEN * PEN / 4
 
 
 def pictures(touched):
     """Sheets of 32 by 32 squares, true where there is ink, as pictures of 8 by 8: how much of each block of 16 is covered."""
-    blocks = xp.reshape(xp.astype(touched, xp.float64), (-1, 8, 4, 8, 4))
-    return xp.reshape(xp.sum(blocks, axis=(2, 4)) / 16, (-1, 64))
+    blocks = ny.reshape(ny.astype(touched, ny.float64), (-1, 8, 4, 8, 4))
+    return ny.reshape(ny.sum(blocks, axis=(2, 4)) / 16, (-1, 64))
 
 
 def segments(strokes):
@@ -63,18 +63,18 @@ def segments(strokes):
     steps = []
     for s in strokes:
         steps += [[a, b] for a, b in zip(s, s[1:])] or [[s[0], s[0]]]
-    return xp.asarray(steps, dtype=xp.float64)
+    return ny.asarray(steps, dtype=ny.float64)
 
 
 def picture(strokes):
-    return pictures(xp.any(near(in_the_box(upright(segments(strokes)))), axis=0)[None, :])
+    return pictures(ny.any(near(in_the_box(upright(segments(strokes)))), axis=0)[None, :])
 
 
 def read(text):
     """Pictures and their digits: a line is a digit, a space, and 64 letters for 0 to 16."""
     lines = [l for l in text.splitlines() if l and not l.startswith("#")]
     pixels = [["0123456789abcdefg".index(c) for c in l[2:]] for l in lines]
-    return xp.asarray(pixels, dtype=xp.float64) / 16, xp.asarray([int(l[0]) for l in lines])
+    return ny.asarray(pixels, dtype=ny.float64) / 16, ny.asarray([int(l[0]) for l in lines])
 
 
 def learn(X, y, last=800):
@@ -120,9 +120,9 @@ def answer(text):
     lines = segments(strokes)
     touched = near(in_the_box(upright(lines)))
     n = piece[-1] + 1
-    of = xp.asarray(piece)
-    kept = xp.concat([xp.ones((1, len(piece)), dtype=xp.bool), xp.arange(n)[:, None] != of[None, :]])  # everything, then all but one piece
-    sheets = xp.astype(kept, xp.float64) @ xp.astype(touched, xp.float64) > 0
+    of = ny.asarray(piece)
+    kept = ny.concat([ny.ones((1, len(piece)), dtype=ny.bool), ny.arange(n)[:, None] != of[None, :]])  # everything, then all but one piece
+    sheets = ny.astype(kept, ny.float64) @ ny.astype(touched, ny.float64) > 0
     seen = pictures(sheets)
     chances = model.predict_proba(seen)
     cut = [[] for _ in range(n)]
@@ -130,7 +130,7 @@ def answer(text):
     for k, (a, b) in zip(piece, steps):
         cut[k] += [a, b] if not cut[k] else [b]
     return json.dumps({"chances": chances[0, :].tolist(), "without": chances[1:, :].tolist(), "pieces": cut,
-                       "seen": xp.draw(xp.reshape(seen[0, :], (8, 8)), header=False, numbers=False)})
+                       "seen": ny.draw(ny.reshape(seen[0, :], (8, 8)), header=False, numbers=False)})
 
 
 def begin(text):
