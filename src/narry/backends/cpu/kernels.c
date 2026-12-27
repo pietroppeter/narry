@@ -49,7 +49,7 @@ static intptr_t registers(void) {
 #else
 
 /* ARM with 64 bits has 32 registers of two float64. The tile of six rows by eight is 24 of them, so it is the one
-   above, in registers half as wide. */
+   above, in registers half as wide. The larger tile is never asked for there. */
 KERNEL(narryTileFour, , double, 16, 6, 4)
 KERNEL(narryTileFour32, , float, 16, 6, 4)
 KERNEL(narryTileEight, , double, 16, 12, 8)

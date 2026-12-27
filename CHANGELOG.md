@@ -6,8 +6,9 @@ site's Decisions page).
 
 ## Unreleased
 
-- **Arrays on a GPU from Python** (`pip install "narry[gpu]"`, then `xp.asarray(x, device="gpu")`; the page *narry in Python*; decision 0131, proposed): on a Mac, on Linux and on Windows. scikit-learn's array API tests
+- **Arrays on a GPU from Python** (`pip install "narry[gpu]"`, then `xp.asarray(x, device="gpu")`; the page *narry in Python*; decision 0131): on a Mac, on Linux and on Windows. scikit-learn's array API tests
   pass there, but the 15 that ask for numbers of 64 bits and, on a Mac, two that stop in the last digits of 32.
+- **The product of two tables is two to three times as fast on Nimony**, as on Nim 2, and up to 1.6 times on a Mac; twice for thin tables there.
 - **`max` and `min` of `float32` are two to three times as fast** on long rows, and those of `float64` a little faster.
 - **narry's tests pass in Chrome, Firefox and Safari**, and run there on every change.
 - **`xp.bincount`**, with NumPy's name and answers.

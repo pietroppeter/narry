@@ -41,6 +41,7 @@ cache-keys = [
   { file = "../narry.nimble" },
   { file = "library/*.nim" },
   { file = "../src/**/*.nim" },
+  { file = "../src/**/*.c" },
 ]
 
 # The wheels of every system (.github/workflows/wheels.yml). One wheel serves every Python 3 of its system: the oldest builds

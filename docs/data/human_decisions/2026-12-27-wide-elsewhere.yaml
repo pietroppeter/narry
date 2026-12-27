@@ -1,0 +1,11 @@
+# What a whole number is on a GPU, heard while the wide product went to Nimony and the Mac.
+- at: 2026-12-27 12:33
+  phase: 6
+  about: dtypes
+  context: "A GPU reached through WebGPU has numbers of 32 bits. Python programs name int64 all the time, and with an error there most of scikit-learn stops."
+  decision: "From Python, a program that asks for int64 on a GPU gets int32, and float64 stays an error."
+  kind: design
+  weight: ok
+  asked: "On a GPU, should a program that asks for int64 get int32?"
+  record: "0131"
+  source: NS6wezdY4gzYYgCC4WmSgc

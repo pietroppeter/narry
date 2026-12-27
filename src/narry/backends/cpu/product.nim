@@ -10,9 +10,10 @@ when not defined(js) and not defined(nimony):
   # square roots at a time. No value changes.
   {.localPassC: "-fno-math-errno -fno-trapping-math".}
 
-const wideHere* = (defined(amd64) or defined(arm64)) and not defined(js) and not defined(nimNativeBackend) and
+const wideHere* = (defined(amd64) or defined(arm64) and defined(macosx)) and not defined(js) and not defined(nimNativeBackend) and
                  (defined(nimony) or defined(gcc) or defined(clang)) and not defined(narryPlainProduct)
-  ## Whether the product of two tables can go in blocks with a kernel as wide as the processor (`wide.nim`).
+  ## Whether the product of two tables can go in blocks with a kernel as wide as the processor (`wide.nim`). On
+  ## Linux with an ARM processor the plain loops are as fast (measured: the post The wide product, elsewhere).
 when wideHere:
   import wide
   export wide.wideLanes, wide.setWideLanes

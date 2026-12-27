@@ -1,12 +1,13 @@
 ## Internal: the matrix product of two tables in blocks, with a kernel as wide as the processor's registers. On C with
-## gcc or clang, for Nim 2 and Nimony, on a processor of 64 bits of Intel's, AMD's or ARM's; everything else keeps the
-## loops of `product.nim`.
+## gcc or clang, for Nim 2 and Nimony, on a processor of 64 bits of Intel's or AMD's, and on Apple's; everything else
+## keeps the loops of `product.nim`.
 ##
 ## The way is Goto's, as BLIS and Mamy Ratsimbazafy's Laser tell it (the posts A matrix product that fits the cache and
 ## A product as wide as the processor): the steps of `k` go a block at a time, a block of each table is copied in the
 ## order in which it will be read, and a small kernel makes a tile of the answer at a time, which stays in the
 ## processor's registers for all the steps of the block. The kernels are in `kernels.c`. A register holds four `float64`
 ## on a processor with AVX2 and eight on one with AVX-512, and the program asks the processor it runs on which it has.
+## Apple's has registers of two, and more of them.
 ##
 ## Every item of the answer still takes its products from the first to the last, each one rounded and each sum rounded,
 ## so the bits are the ones of the other loops.

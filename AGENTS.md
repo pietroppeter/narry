@@ -371,7 +371,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   loops are for `float64` and up to 16 columns: a long loop is slow there until the engine has warmed up, so time a product from its first call too (the benchmark's
   rounds of 10 ms do), and the other dtypes as well.
 - **The product of two tables of floats may use the processor's wide registers** (decision 0096, an exception to 0088 for this one request; `backends/cpu/wide.nim`, whose
-  code is in `widebody.nim`; the post *A product as wide as the processor*). Nim 2 on C with gcc or clang, on Intel's and AMD's processors: blocks of 256 steps and 96 rows, a tile
+  kernels are in `kernels.c`; the posts *A product as wide as the processor* and *The wide product, elsewhere*). Nim 2 and Nimony, with gcc or clang, on Intel's and AMD's processors and on a Mac: blocks of 256 steps and 96 rows, a tile
   of 6 by 8 or 12 by 16 items in registers, the kernel chosen when the program starts. The order of each item's additions is the plain loops', so the bits are. After a change
   there, run `tests/test_wide.nim` with `-d:release` too (a build without optimisation never fuses a product and its sum, and hides that mistake), with gcc and with clang, and the
   post's `measure.sh`: its page fails to build when a shape is slower than the plain loop. `setWideLanes(0)` gives the plain loops in a test or a measurement.

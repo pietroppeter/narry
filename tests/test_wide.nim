@@ -1,6 +1,6 @@
 ## The matrix product in blocks, at each width of register the processor has, gives the bits of the plain loops: on
 ## floats that are not whole numbers, where the order of the additions shows. Only where the product can be wide (C, on
-## a processor of 64 bits of Intel's, AMD's or ARM's) and is compiled with the program; elsewhere this file has nothing
+## Intel's and AMD's processors of 64 bits and on a Mac's) and is compiled with the program; elsewhere this file has nothing
 ## to run.
 import std/assertions
 import narry
