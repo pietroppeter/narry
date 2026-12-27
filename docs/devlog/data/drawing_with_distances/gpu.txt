@@ -1,0 +1,1 @@
+the GPU's distances | 4096 points | half within 4.1e-6 | all within 3.0e-3
