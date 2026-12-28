@@ -94,3 +94,27 @@
   kind: review
   weight: own
   source: 5d87EwTUtgRda1LHqGmfRK
+- at: 2026-12-28 04:20
+  phase: 6
+  about: side quests
+  context: "The section Play with it of the home page had only two cards that lead to other pages."
+  decision: "Put the snowflake app of release 0.1 in it."
+  kind: steer
+  weight: own
+  source: HM62Z1WnGSdcFmXoZTBjRQ
+- at: 2026-12-28 04:22
+  phase: 6
+  about: docs
+  context: "The home page said how narry was built, and not why."
+  decision: "Suggested a short section before it, Why I made it, that links to the post of the first release."
+  kind: steer
+  weight: own
+  source: 3u75k4aKRnb3NK1HRWAjGe
+- at: 2026-12-28 04:25
+  phase: 6
+  about: docs
+  context: "With Tell us gone, the home page did not say what a reader who likes narry can do next."
+  decision: "A section I like it, what now?, just before the latest posts: make something playful and share it, on the Nim forum what works, in an issue what does not."
+  kind: steer
+  weight: own
+  source: 4t2euNDEF7MQ9RLR969K9Z

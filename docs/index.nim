@@ -2,6 +2,7 @@
 import std/[json, os, strformat, strutils]
 import nimib
 import blocks, site, python, benchmarks
+import devlog/data/narry_0_1/app as flake
 from review import nbVersion, newNbVersion
 import narry
 
@@ -225,8 +226,11 @@ doAssert execShellCmd("cd " & quoteShell(docsDir.parentDir) & " && sh docs/devlo
 nbText: """
 ## Play with it
 
-The side quests are what we made with narry for fun, and each page also explains how the thing works. In the playground you change a program and see what happens.
+The side quests are what we made with narry for fun, and each page also explains how the thing works. In the playground you change a program and see what happens. And here is one to start with, from the post of the first release:
 """
+
+nbInteractive "flake", flake.firstPanel(), "A snow crystal grown from your text. [narry 0.1, a Christmas release](devlog/narry-0-1/#a-snowflake-line-by-line) explains how it grows, line by line."
+nbAppScriptLater "devlog/data/narry_0_1/app.nim", "flake"
 
 # the living pages, from the list that also writes llms.txt (site.nim)
 template cardsOf(groupName: string) =
@@ -255,6 +259,22 @@ After four days of work, on fourteen small programs that people write with array
 
 The last row counts NumPy as 1. NumPy and narry use one core, on a machine in the cloud: tables of side 500, and a million numbers. [How fast is narry?](devlog/how-fast-is-narry/) has the rest: a Mac, a GPU, a web page, and what is still slow.
 
+"""
+
+nbText: """
+## Why I made it
+
+*In Pietro's words, shortened from [the post of the first release](devlog/narry-0-1/#why-i-made-it).*
+
+Nim already has array libraries. The main one is [Arraymancer](https://github.com/mratsim/Arraymancer), by Mamy Ratsimbazafy. One more was not something I particularly cared about. Two things changed that.
+
+**A standard.** At the end of November, at [Compute! Paris](https://compute.events/paris2026/schedule.html), Lucas Colley gave a talk on
+[the road to SciPy 2.0](https://pretalx.com/compute-paris-2026/talk/RUCENH/), and I discovered the [Python array API standard](https://data-apis.org/array-api/latest/).
+So an array *interface* library has a perfect reference to build on, and its first backend has one too: NumPy.
+
+**The way I program now**: [automatic programming](https://antirez.com/news/159), as Salvatore Sanfilippo calls it.
+
+So I can be very ambitious now, and a niche language like Nim can get an ecosystem. I said, okay, let's try to do scikit-learn. It depends on SciPy, and SciPy depends on NumPy. That's the gist.
 """
 
 nbText: """
@@ -315,6 +335,15 @@ nbText: &"""
 - **Two compilers.** One source for Nim 2 and for [Nimony](https://github.com/nim-lang/nimony), the new Nim compiler.
 - **Young.** The last release is {narryVersion}. Names and syntax can still change before 1.0.
 
+"""
+
+nbText: &"""
+## I like it, what now?
+
+Make something playful with narry, and share it. A drawing, a sound, a game, an old puzzle: the [side quests](side-quests/) may give you an idea.
+
+- **What you made, and what works for you**: tell it on the [Nim forum](https://forum.nim-lang.org/).
+- **What does not work**, or is missing, or is hard to understand: write it in [an issue]({repoUrl}/issues), with what you typed and what you expected.
 """
 
 if posts.len > 0:

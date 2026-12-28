@@ -631,6 +631,21 @@ template nbAppScript*(nimFile: string) =
   ## the page, once, after the figures it fills.
   nb.add newNbAppScript(js = compileJs(nb.doc.thisFile.string.parentDir / nimFile))
 
+newNbBlock(NbAppLater):
+  source: string
+  toHtml:
+    "<div><i hidden data-later=\"" & blk.source & "\"></i></div>"
+
+template nbAppScriptLater*(nimFile, name: string) =
+  ## `nbAppScript` for a large figure on a page that many open: its JavaScript goes in a file of its own, `docs/assets/apps/<name>.js`
+  ## (not committed), which the page asks for when the reader comes near. It goes right after its figure.
+  when defined(singleFile): nbAppScript(nimFile)
+  else:
+    createDir(docsDir / "assets" / "apps")
+    writeFile(docsDir / "assets" / "apps" / name & ".js", compileJs(nb.doc.thisFile.string.parentDir / nimFile))
+    nb.add newNbAppLater(source = assetHref("apps/" & name & ".js", nb.doc.filename.string))
+    nb.add newNbAppScript(js = compileJs(docsDir / "later_app.nim"))
+
 # ------------------------------------------------------------------------ a look beside another
 #
 # The blocks of the post *The look, iterated*: a look is data (`LookCandidate`, theme.nim), shown
