@@ -1784,9 +1784,10 @@
             "milestone-7",
             "home-for-users"
           ],
-          "status": "started",
+          "status": "done",
           "owner": "Set up the narry stage",
-          "post": "narry-0-3"
+          "post": "narry-0-3",
+          "pr": 399
         }
       ],
       "order": [
