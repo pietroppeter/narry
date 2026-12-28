@@ -2019,6 +2019,16 @@
           "what": "Found by the look back at phase 6. AGENTS.md is read whole by every thread, and it grew to six times the length of its first evening. What every step needs stays there: how a step goes, who merges, what waits for Pietro, what never to do. What only some need (a loop of the CPU backend, the referee, a post, the benchmark) moves to files of their own that it names, one for each kind of work, as `docs/porting.nim` is for nimaki. A rule that a check already enforces becomes the name of the check. The stage gets the same shape.",
           "done_when": "AGENTS.md is under 6,000 words, no rule is lost without being named, and three steps made afterwards did not miss one that had moved.",
           "status": "planned"
+        },
+        {
+          "id": "fast-ci",
+          "kind": "tooling",
+          "title": "Fast checks again",
+          "gives": "A pull request that waits about four minutes for its checks, and less when only pages changed.",
+          "what": "A pull request waited less than a minute on the first day and about eight in the last ones (Pietro asked why, 28 December 2026). The site's build is compiled with optimisation and its figures' programs all at once; the longest jobs are split; and the library is not tested again when a run already passed on the same files. The post tells the history of the checks and how much machine time they took.",
+          "done_when": "The site is the same byte for byte, no check is gone, and the runs after the change are measured beside the ones before.",
+          "status": "started",
+          "owner": "Make CI fast again"
         }
       ]
     }

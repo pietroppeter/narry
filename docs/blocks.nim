@@ -34,7 +34,7 @@
 ## goes in `theme.nim`, from the tokens. Code fences in Markdown are highlighted at build time
 ## (Nim, Python, C, shell, TOML, YAML, JSON and more).
 
-import std/[json, os, osproc, strutils, strformat, tables, times, algorithm, sequtils, base64]
+import std/[json, os, osproc, strutils, strformat, tables, times, algorithm, sequtils, base64, hashes, sets]
 import nimib
 import theme, review, library, highlighter
 import tabelline
@@ -618,13 +618,38 @@ newNbBlock(NbAppScript):
   toHtml:
     "<script>\n" & blk.js.replace("</script", "<\\/script") & "\n</script>"
 
+func jsOf(nimFile: string): string =
+  ## Where the JavaScript of a program goes: a name of its own, because most of them are called app.nim.
+  getTempDir() / (libraryName & "_" & toHex(hash(nimFile.normalizedPath)) & "_" & nimFile.extractFilename.changeFileExt("js"))
+
+proc jsCommand(nimFile: string): string =
+  "nim js -d:release --hints:off --warnings:off --nimcache:" & quoteShell(jsOf(nimFile) & ".cache") &
+    " --out:" & quoteShell(jsOf(nimFile)) & " " & quoteShell(nimFile.normalizedPath)
+
+var compiledJs: HashSet[string]   ## the programs that `compileAllJs` compiled in this build
+
 proc compileJs*(nimFile: string): string =
-  ## The JavaScript of a Nim program, compiled now with `nim js -d:release`.
-  let outFile = getTempDir() / (libraryName & "_" & nimFile.extractFilename.changeFileExt("js"))
-  let (output, code) = execCmdEx("nim js -d:release --hints:off --warnings:off " &
-                                 "--out:" & quoteShell(outFile) & " " & quoteShell(nimFile))
-  doAssert code == 0, "nbAppScript: nim js failed on " & nimFile & "\n" & output
-  result = readFile(outFile)
+  ## The JavaScript of a Nim program, compiled now with `nim js -d:release`, unless `compileAllJs` has just done it.
+  if nimFile.normalizedPath notin compiledJs:
+    let (output, code) = execCmdEx(jsCommand(nimFile))
+    doAssert code == 0, "nbAppScript: nim js failed on " & nimFile & "\n" & output
+  result = readFile(jsOf(nimFile))
+
+proc compileAllJs*(docs: string) =
+  ## Compiles the program of every `nbAppScript "..."` under `docs` at once, one for each core, before the pages ask for them one
+  ## at a time. One that fails is left to its page, which compiles it again and says what is wrong.
+  var programs: seq[string]
+  for page in walkDirRec(docs):
+    if not page.endsWith(".nim"): continue
+    for line in lines(page):
+      if not line.startsWith("nbAppScript"): continue
+      let parts = line.split('"')
+      if parts.len < 3: continue
+      let program = normalizedPath(page.parentDir / parts[1])
+      if fileExists(program) and program notin programs: programs.add program
+  discard execProcesses(programs.mapIt(jsCommand(it) & " > /dev/null 2>&1"), options = {poUsePath, poEvalCommand}, n = countProcessors(),
+    afterRunEvent = proc (i: int, p: Process) =
+      if p.peekExitCode == 0: compiledJs.incl programs[i])
 
 template nbAppScript*(nimFile: string) =
   ## Compiles `nimFile` (a path beside the notebook) with `nim js` and puts its JavaScript in
