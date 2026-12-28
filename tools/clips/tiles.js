@@ -1,4 +1,4 @@
-// Takes the pictures of the wall on the home page from the built pages of the site, in the light look: each is a figure of a post, or a part of one.
+// Takes the pictures of the band on the home page from the built pages of the site, in the light look: each is a figure of a post, or a part of one.
 //   node tiles.js SITE FOLDER [NAME ...]     SITE is docs/devlog of a built site; writes FOLDER/NAME.png
 const { chromium } = require('playwright');
 const [, , site, out, ...only] = process.argv;

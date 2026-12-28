@@ -485,9 +485,11 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   a Python library on the same numbers; the page's building then needs `python3` with NumPy, which `tools/setup.sh` installs. A block starts with
   the line `# Python`, so that a reader sees which language it is. When the Python imports narry, call `narryInPython()` first: it compiles
   this repository's (six seconds).
-- **The home page is for who uses narry** (Pietro, 27 December 2026): what it can do before how it was made. Its top is `nbHero`, a wall of pictures from
-  the posts, in light colours; a side quest with a good picture gets a tile there (`tools/clips/tiles.js`, `crop.py`) and a figure that moves a
-  film (`films.sh`). A tile shows what narry computed. Where the work stands is on the Roadmap.
+- **The home page is for who uses narry** (Pietro, 27 and 28 December 2026). Its top wastes no height: a title, a line of plain facts, no buttons, and `nbHero`'s
+  band of squares, which moves slowly; a tap makes a square large, with its words and the way to its page. A side quest with a good picture gets a square
+  there (`tools/clips/tiles.js`, `crop.py`; `films.sh` for one that moves), which shows what narry computed, in light colours. Then what narry is, by what each phase brought, with
+  arrays drawn by `draw`: a phase that brings something new to a user adds its section. Then how to install it, and how it was built, with the
+  phases and their coloured squares, as on the Roadmap.
 - **An operator is a function under another name** (`src/narry/operators.nim`): `a + b`
   is `add(a, b)`, and it adds nothing but the spelling. A number on either side becomes an
   array with no axes of the dtype NumPy gives it (`beside`): the array's own, `float64` for a
@@ -925,7 +927,7 @@ tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drif
   conformance.nim       the referee's cases on every backend, and the promotion table
   coverage.py           writes docs/data/coverage.json from the standard's stubs (uv)
   installcheck.nim      installs the package with nimble and runs the referee and the guide's examples on the installed copy, on the three targets
-  clips/                the pictures and the short films of the home page: tiles.js and crop.py, films.sh, film.js, valley.nim
+  clips/                the pictures and the short films of the home page's band: tiles.js and crop.py, films.sh, film.js
   bench/                the benchmark: bench.nim (the cases), bench.py (the same in NumPy), run.py (builds, runs, writes docs/data/bench/<label>.json); programs.nim, programs.py and whole.py, the same for whole programs (docs/data/whole/)
   apidoc.nim            the API as data, from the source; --check keeps the Reference honest
   arraymancer.sh        nim with the Arraymancer backend: fetches Arraymancer, gives the flags

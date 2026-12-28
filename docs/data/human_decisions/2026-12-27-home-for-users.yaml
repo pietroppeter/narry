@@ -22,3 +22,19 @@
   kind: start
   weight: own
   source: 1ddtQWmtdhwkc9PC3gW2oD
+- at: 2026-12-28 02:25
+  phase: 6
+  about: look
+  context: "The new home page was online: a large title with a turning crystal, three buttons, and a tilted wall of pictures."
+  decision: "Use less height: the title Fun with arrays everywhere after a snowflake, a line of plain facts, no buttons for now. The gallery is straight, two or three rows of squares that move slowly; a tap makes one large, with words and a way to its page."
+  kind: design
+  weight: own
+  source: SaP8NN5nxNaATTgh9KHKrs
+- at: 2026-12-28 02:25
+  phase: 6
+  about: docs
+  context: "The page showed one example and seven films, and the phases of the work were only on the Roadmap."
+  decision: "Show what narry is by what each phase brought: arrays, one interface, Fourier transforms, linear algebra. Feature the drawings of arrays, and bring back the phases with their coloured squares, because how it was built matters."
+  kind: review
+  weight: own
+  source: SaP8NN5nxNaATTgh9KHKrs
