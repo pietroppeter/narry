@@ -30,11 +30,13 @@ let
   linuxPrice = billed["linux"].number * 0.006
   macPrice = billed["macos"].number * 0.062
   price = linuxPrice + macPrice + billed["windows"].number * 0.010
-  (both, siteOnly) = (after["runs"][0], after["runs"][^1])
+  (firstRun, siteOnly, both) = (after["runs"][0], after["runs"][1], after["runs"][2])
 proc longest(run: JsonNode): JsonNode =
   result = run["jobs"][0]
   for j in run["jobs"]:
     if j["minutes"].number > result["minutes"].number: result = j
+proc queued(run: JsonNode): float =
+  for j in run["jobs"]: result = max(result, j["queued"].number)
 proc runs(key: string): string = wholeNumber(ofAll(key))
 
 const (first, dayCount) = (23, 6)
@@ -92,7 +94,7 @@ Four things had:
 3. **We tested the same files again and again.** {percent(again, library)} of the machine time spent on testing the library went to files that had already passed.
 4. **At busy hours we waited for a free machine**, because several pull requests asked for more of them than GitHub gives to one account.
 
-The last three are mended, and no check was dropped. The first run after the change waited {one(both["wait"].number)} minutes, and one that changes only pages waits {one(siteOnly["wait"].number)}.
+The second and the third are mended, the fourth should come up less, and no check was dropped. A pull request that changes only pages now waits {one(siteOnly["wait"].number)} minutes, and one that changes the library {one(both["wait"].number)}.
 
 ## Five days of waiting
 """
@@ -170,7 +172,7 @@ This has a price. GitHub gives an account [20 machines at once, and 5 Macs](http
 
 nbNote(&"""
 - **One run of each kind**, so the second column is a first look. GitHub's machines differ from hour to hour by a third.
-- **The first of the two was a slow case**: nothing was in the pages' cache, because the way they are compiled had just changed, and it shared the machines with another pull request. Its longest job took {one(longest(both)["minutes"].number)} minutes.
+- **The very first run after the change waited {one(firstRun["wait"].number)} minutes, as before.** Its longest job took {one(longest(firstRun)["minutes"].number)}, but the Mac for the GPU came only after {one(queued(firstRun))}, because another pull request was using the machines. Busy hours will still be slow when two pull requests change the library at once.
 - On the evening of the 27th the checks had already learnt to skip the library when a change was only in the folder of the site. The marks replace that rule and cover more.
 - For {history["known_commits"][1].getInt - history["known_commits"][0].getInt} of the {thousands(history["known_commits"][1].getInt)} commits the files are gone, because the branch was rewritten. They count as never tested before, so the share that was repeated is a little higher than the one above.
 """, nkWarning, "What these numbers leave out")
@@ -180,7 +182,7 @@ nbText: """
 
 - A pull request that changes only pages, and the merge of one that was green, run the site's jobs alone. The working rules say so.
 - A program of a figure is found by `docs/scripts.nim` from its `nbAppScript` line. A post does nothing for it.
-- A new check should be asked two things before it is added: does it make the longest job longer, and does it need a Mac? The rule that a change to the checks comes with its cost was there already, and each cost was small when it was measured. Nobody was adding them up.
+- A new check should be asked two things before it is added: does it make the longest job longer, and does it need a Mac? The rule that a change to the checks comes with its cost was there already, and each cost was small when it was measured. Nobody was adding them up. The working rules now ask both.
 
 ## Sources
 

@@ -1179,5 +1179,5 @@ nbSave
 - He reviews mostly on his phone. A reply that delivers a page links it rendered (the GitHub Pages
   URL after merge; before, a published preview), and links the pull request.
 - A visual change comes with a phone-width screenshot.
-- A change to CI comes with what it costs on every run (measured) and what it catches.
+- A change to CI comes with what it costs on every run (measured) and what it catches. Say also whether it makes the longest job longer and whether it needs a Mac (five at once, for every pull request together).
 - **Proposed decisions, and other asks, go to him as a numbered list**: a sentence each, with the other way it could go (Pietro, 26 December 2026: "Number the feedback you want"). Seven that had piled up were answered in two messages that way.
