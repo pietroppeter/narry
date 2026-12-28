@@ -2030,7 +2030,7 @@
           "status": "done",
           "owner": "Make CI fast again",
           "post": "why-the-checks-took-ten-minutes",
-          "pr": 405
+          "pr": "405"
         }
       ]
     }

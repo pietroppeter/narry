@@ -88,6 +88,29 @@
      "minutes": 0.1
     }
    ]
+  },
+  {
+   "run": 52230226481,
+   "what": "only the pages",
+   "wait": 2.7,
+   "machine": 3.9,
+   "jobs": [
+    {
+     "name": "changes",
+     "queued": 0.1,
+     "minutes": 0.1
+    },
+    {
+     "name": "stage",
+     "queued": 0.1,
+     "minutes": 1.2
+    },
+    {
+     "name": "pages",
+     "queued": 0.1,
+     "minutes": 2.6
+    }
+   ]
   }
  ]
 }

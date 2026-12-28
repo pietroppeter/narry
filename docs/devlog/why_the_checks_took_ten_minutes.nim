@@ -87,7 +87,7 @@ Every change to narry is proposed as a *pull request*, and before it is merged G
 
 Four things had:
 
-1. **We added checks**, about three a day, and each found something the others could not.
+1. **We added checks**, about three a day, most of them the same tests compiled in one more way.
 2. **The site was built the slow way.** Many posts compute something while their page is built, and they were compiled without optimisation.
 3. **We tested the same files again and again.** {percent(again, library)} of the machine time spent on testing the library went to files that had already passed.
 4. **At busy hours we waited for a free machine**, because several pull requests asked for more of them than GitHub gives to one account.
@@ -140,7 +140,7 @@ Building the pages took five minutes, and three and a half of them were one prog
 - **The page of [the snow crystals](../how-snow-crystals-grow/) took 43 seconds, and [the digit you draw](../guess-the-digit-you-draw/) 33.** They grow a crystal and teach a model while the page is built. The program was compiled without asking the C compiler to optimise, which is what `nim c` does unless told otherwise. That was right when pages held text. With `-O1`, the lightest optimisation, the crystals take 8 seconds.
 - **The programs of the interactive figures were compiled one at a time.** Each figure you can press is a Nim program that becomes JavaScript when its page is built. There are 45, each takes one to three seconds, and three of the four cores had nothing to do. Now the first thing `docs/all` does is to compile them all at once.
 
-I also tried `-O3`, the strongest. The pages were built 13 seconds sooner and the program took 76 seconds longer to compile, so the light one wins.
+I also tried `-O3`, the strongest. The pages were built 16 seconds sooner and the program took 76 seconds longer to compile, so the light one wins.
 
 Together the build went from 344 seconds to 89 on that machine. About 60 of the 344 went into the pages of the Reference, which GitHub's machines usually find ready from the run before. All 852 files that came out were the same as before, byte for byte.
 
