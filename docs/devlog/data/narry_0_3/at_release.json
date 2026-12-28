@@ -1,0 +1,12 @@
+{
+  "about": "The numbers of the post on 0.3, counted on the tree of the release and, under before, on v0.2.0: the names done in the coverage map, the cases tools/conformance.nim compares, the posts in docs/devlog/ with this one, the commits on main between the two tags, and the examples of the user guide of 0.2.0 that run unchanged on 0.3.0 (tools/guide.nim, on C and on JavaScript). So the post keeps saying what was true of 0.3 when the library moves on.",
+  "version": "0.3.0",
+  "done": 225,
+  "wanted": 226,
+  "cases": 19356,
+  "posts": 153,
+  "commits": 119,
+  "learn": 770,
+  "old_examples": 97,
+  "before": {"version": "0.2.0", "done": 222, "posts": 105}
+}

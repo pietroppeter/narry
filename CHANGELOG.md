@@ -6,7 +6,7 @@ site's Decisions page).
 
 ## Unreleased
 
-## 0.3.0 (27 December 2026)
+## 0.3.0 (28 December 2026)
 
 The complete library, for Nim and for Python. A program written for 0.2.1 needs no edit, unless it brings numbers over from a GPU in a
 web page, which was an experiment there: `arrive` is now `fetch`.

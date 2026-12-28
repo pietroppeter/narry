@@ -5,7 +5,7 @@
   "wanted": 226,
   "cases": 19356,
   "loose": 2815,
-  "posts": 104,
+  "posts": 105,
   "commits": 86,
   "before": {"version": "0.1.2", "done": 185, "cases": 14157, "posts": 68}
 }
