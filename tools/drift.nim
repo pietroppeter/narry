@@ -4,7 +4,8 @@
 ##
 ## PATH is a .nim file or a folder (searched recursively). For each file it counts calls of
 ## nbRawHtml, nbText blocks whose triple-quoted text holds an HTML tag, <style and <script,
-## inline style=" and distinct #RRGGBB colours. Files given with --allow (the style module, the
+## inline style=" and distinct #RRGGBB colours. A style=" that starts with a custom property (`style="--at:.5"`) hands a number to a rule of the
+## style module, so it is not counted. Files given with --allow (the style module, the
 ## blocks module) are where CSS and HTML belong: they are listed but never counted as drift.
 ## With --fail it exits with 1 when any other file has drift. Code shown in prose is not drift:
 ## Markdown code (`spans` and fences) inside nbText and Nim comments are left out of the count.
@@ -63,7 +64,7 @@ proc count(src: string): Count =
     i = s.find("nbText:", b)
   result.style = s.countOf("<style")
   result.script = s.countOf("<script")
-  result.inline = s.countOf("style=\\\"") + s.countOf("style=\"")
+  result.inline = s.countOf("style=\\\"") + s.countOf("style=\"") - s.countOf("style=\\\"--") - s.countOf("style=\"--")
   var found: seq[string]
   var k = 0
   while k < s.len - 6:

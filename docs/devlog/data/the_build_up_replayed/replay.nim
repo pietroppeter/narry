@@ -1,7 +1,7 @@
 ## The script of the figure, compiled with `nim js`: it moves the tiles of `tiles.nim` through time, and changes the class of a tile and nothing else.
 import std/[dom, strutils]
 import moment
-
+import ../../../figures/controls
 
 proc number(s: string): int = (if s.len == 0: high(int32).int else: parseInt(s))       # never: later than every moment
 proc attr(el: Element; name: cstring): string = $el.getAttribute(name)
@@ -55,11 +55,11 @@ proc show(r: Replay; moment: int) =
   r.put("data-size", $r.lines.at(r.now))
   r.root.querySelector("[data-said]").innerHTML = "The last post: <b></b>"
   r.root.querySelector("[data-said] b").textContent = cstring(title)
-  r.slider.value = cstring($r.now)
+  r.slider.moveTo(float(r.now))
 
 proc pause(r: Replay; playing: bool) =
   r.playing = playing
-  r.play.textContent = if playing: "■ stop" else: "▶ play"
+  r.play.textContent = cstring(playName(playing))
 
 proc describe(r: Replay; el: Element) =
   ## What a tile is, when it is pressed.
@@ -82,15 +82,12 @@ proc start(root: Element) =
   r.show(r.last)
   r.slider.addEventListener("input", proc (ev: Event) =
     r.pause(false)
-    r.show(parseInt($r.slider.value)))
+    r.show(r.slider.wholeValue))
   root.addEventListener("click", proc (ev: Event) =
     let el = Element(ev.target)
     if el == r.play:
       if not r.playing and r.now >= r.last: r.show(0)
       r.pause(not r.playing)
-    elif el.hasAttribute("data-to"):
-      r.pause(false)
-      r.show(number(attr(el, "data-to")))
     elif el.hasAttribute("data-t"):
       r.pause(false)
       r.describe(el))

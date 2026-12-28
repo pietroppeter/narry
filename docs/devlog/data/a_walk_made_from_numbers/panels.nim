@@ -3,6 +3,7 @@
 import std/[strutils, base64, math]
 import narry
 import walk
+import ../../../figures/controls
 from first_walk as first import nil
 from ../a_sound_as_a_picture/picture import picture, plotLeft, plotRight
 
@@ -48,13 +49,6 @@ proc strengths(sound: Array): Array {.raises: ArrayError.} =
 proc seen*(sound: Array; label: string; height = 110.0): string {.raises: ArrayError.} =
   "<div class=\"app-drawing\">" & picture(strengths(hiss(sound)), 11000.0, float(sound.shape[0]) / float(rate), rate, label, height = height) & "</div>"
 
-func button(label, attrs: string; on = false): string =
-  "<button type=\"button\" " & attrs & (if on: " class=\"app-on\"" else: "") & " aria-pressed=\"" & $on & "\">" & label & "</button>"
-
-func slider(name, first, last: string; low, high, step, value: int): string =
-  "<label class=\"app-slide\"><span>" & first & "</span><input type=\"range\" data-slide=\"" & name & "\" min=\"" & $low & "\" max=\"" & $high &
-    "\" step=\"" & $step & "\" value=\"" & $value & "\"><span>" & last & "</span></label>"
-
 proc twoPanel*(real, new: Array): string {.raises: ArrayError.} =
   "<div class=\"app-buttons\"><button type=\"button\" data-play=\"real\">▶ the real walk</button></div><div data-part=\"real\">" & seen(real, "The real walk") &
     "</div><div class=\"app-buttons\"><button type=\"button\" data-play=\"made\">▶ the made walk</button><button type=\"button\" data-play=\"new\">make another</button></div>" &
@@ -79,9 +73,10 @@ func layersFacts*(b: Board): string =
   "<span><b>" & $b.pace & "</b> steps a minute</span> <span>cracks × <b>" & formatFloat(float(b.more) / 100.0, ffDecimal, 1) & "</b></span>"
 
 proc layersPanel*(b: Board; sound: Array): string {.raises: ArrayError.} =
-  result = "<p class=\"app-note\">Press to switch each part on or off:</p><div class=\"app-buttons\">"
-  for k, name in layerNames: result.add button(name, "data-layer=\"" & $k & "\"", b.isOn(k))
-  result.add "</div>" & slider("pace", "slow", "fast", 40, 150, 1, b.pace) & slider("more", "no cracks", "many", 0, 500, 20, b.more) &
+  result = "<div class=\"app-buttons\">"
+  for k, name in layerNames: result.add switchButton("data-layer=\"" & $k & "\"", name, b.isOn(k))
+  result.add "</div>" & slider("Steps a minute", 40, 150, float(b.pace), left = "slow", right = "fast", data = "data-slide=\"pace\"") &
+    slider("Cracks", 0, 500, float(b.more), step = 20, left = "none", right = "many", data = "data-slide=\"more\"") &
     "<p class=\"app-facts\" data-part=\"facts\">" & layersFacts(b) & "</p><div class=\"app-buttons\"><button type=\"button\" data-play=\"mine\">▶ listen</button></div>" &
     "<div data-part=\"view\">" & seen(sound, "The walk you made") & "</div>"
 

@@ -2046,6 +2046,18 @@
           "status": "done",
           "owner": "Recap what building narry took",
           "pr": "412"
+        },
+        {
+          "id": "look-page",
+          "kind": "tooling",
+          "title": "A page about the look, and one set of controls",
+          "gives": "A page with every piece the site is made of, and sliders and buttons that look and work the same in every figure.",
+          "what": "Pietro asked for a page about the look that is kept up to date, with the parts made for figures and side quests too, and for research on what is shared and could be better (28 December 2026). The page The look reads the colours and the blocks from their files, and does not build when a block is missing. Every slider, choice and switch of the site's figures comes from docs/figures/controls.nim, and a slider's buttons hang from the values they name.",
+          "done_when": "The page shows every block and shared part, every figure uses the shared controls, and a program that presses each of them finds nothing wrong.",
+          "status": "done",
+          "owner": "Show the site's look on a page",
+          "post": "one-slider-for-every-figure",
+          "pr": "413"
         }
       ]
     }

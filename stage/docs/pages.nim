@@ -19,6 +19,8 @@ const sitePages* = [
            what: "Every choice a later session could make another way, short and dated."),
   SitePage(group: "How it is made", title: "Human decisions", href: "human-decisions/", kind: nkDone,
            what: "What Pietro decided while agents built the library: each decision in two lines, with its kind and how much weight it had."),
+  SitePage(group: "How it is made", title: "The look", href: "look/", kind: nkDone,
+           what: "The colours, the typefaces and every piece the pages are made of, each at work."),
   SitePage(group: "How it is made", title: "Working rules", href: "agents/", kind: nkDone,
            what: "The working rules of the repository, as the coding agents that build the library read them."),
 ]

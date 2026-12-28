@@ -5,7 +5,7 @@
 ## a post do not meet in this file.
 import std/[macros, os, algorithm, strutils]
 {.warning[UnusedImport]: off.}
-import index, roadmap, side_quests, agents, decisions, human_decisions
+import index, roadmap, side_quests, look, agents, decisions, human_decisions
 import llms   # not a page: the map of the site for agents (llms.txt)
 import devlog/index as devlogIndex
 

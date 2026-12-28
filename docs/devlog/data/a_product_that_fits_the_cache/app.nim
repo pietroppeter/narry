@@ -1,6 +1,7 @@
 ## The product to step through of the post *A matrix product that fits the cache*, compiled with `nim js` when the page is
 ## built. The page calls `firstPanel` too, for what is shown before the script runs.
 import toy, board
+import ../../../figures/controls
 
 type Player* = object
   m*: Machine
@@ -42,12 +43,11 @@ proc note*(p: Player): string =
   else: "Done: " & $p.m.fetched & " lines fetched, in " & $p.m.at & " steps."
 
 proc buttons*(p: Player): string =
-  proc button(what, label: string; on = false): string =
-    "<button type=\"button\" data-do=\"" & what & "\"" & (if on: " class=\"app-on\" aria-pressed=\"true\"" else: "") & ">" & label & "</button>"
+  proc button(what, label: string): string =
+    "<button type=\"button\" data-do=\"" & what & "\">" & label & "</button>"
   proc row(inside: string): string = "<div class=\"app-buttons\">" & inside & "</div>"
-  row(button("way0", "definition", p.m.way == wDefinition) & button("way1", "by rows", p.m.way == wRows) &
-      button("way2", "in tiles", p.m.way == wTiles)) &
-    row(button("play", if p.playing: "◼ stop" else: "▶ play", p.playing) & button("one", "step") & button("end", "to the end") &
+  choice("do", {"way0": "definition", "way1": "by rows", "way2": "in tiles"}, "way" & $ord(p.m.way)) &
+    row(button("play", playName(p.playing)) & button("one", "step") & button("end", "to the end") &
         button("again", "again"))
 
 proc panel*(p: Player): string =

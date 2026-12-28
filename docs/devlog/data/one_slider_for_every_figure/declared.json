@@ -1,0 +1,19 @@
+{
+ "about": "How many files of docs/ declare each of these for themselves, before and after the step; written by survey.py.",
+ "before": {
+  "read an attribute": 17,
+  "find the element around": 11,
+  "read a slider": 12,
+  "move a slider": 11,
+  "copy a text": 10,
+  "the clock": 39
+ },
+ "after": {
+  "read an attribute": 4,
+  "find the element around": 1,
+  "read a slider": 3,
+  "move a slider": 7,
+  "copy a text": 10,
+  "the clock": 39
+ }
+}

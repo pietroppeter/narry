@@ -5,6 +5,7 @@ import std/strutils
 import std/dom except Window   # the window here is a piece of the plane
 import narry
 import mandelbrot, picture
+import ../../../figures/controls
 
 const
   rows = 105
@@ -48,14 +49,6 @@ proc render(e: Explorer) =
   html.add "<div class=\"app-buttons\">" & button("whole", "whole set") & button("seahorses", "seahorse valley") &
     button("small", "a small copy") & "</div>"
   e.root.innerHTML = html.cstring
-
-proc attr(node: Element; name: string): string =
-  ## The attribute `name` of the element or of the nearest one around it that has it.
-  var n = node
-  while n != nil and n != document.documentElement:
-    if n.hasAttribute(name.cstring): return $n.getAttribute(name.cstring)
-    n = Element(n.parentNode)
-  result = ""
 
 const zoomed = "Tap again to go closer. Purple points have not left yet: when the edge looks swollen, ask for more turns."
 

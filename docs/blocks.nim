@@ -757,6 +757,43 @@ template nbFontSample*(c: LookCandidate) =
   ## The three typefaces of a look (headings, text, code) in the colours the page wears.
   nb.add newNbFontSample(id = c.id, who = c.name & ": " & c.fontNames.join(", "))
 
+# ------------------------------------------------------------------------ the look, shown on its page
+
+type PaletteRow* = object
+  ## A colour of the look for `nbPalette`: its name in the rules (`primary` is `var(--primary)`), what it is for, and its value in each mode
+  ## as a CSS colour, such as `light.primary` of `theme.nim`.
+  name*, what*, light*, dark*: string
+
+newNbBlock(NbPalette):
+  rows: seq[PaletteRow]
+  toHtml:
+    var items = ""
+    for r in blk.rows:
+      items.add "<li><span class=\"chips\">"
+      for (mode, value) in [("light", r.light), ("dark", r.dark)]:
+        items.add &"""<i class="{mode}" style="--chip:{esc(value)}"></i>"""
+      items.add &"""</span><span class="words"><b>{esc(r.name)}</b> {inline(r.what)} """
+      if r.light.startsWith("#"): items.add &"""<code>{esc(r.light)}</code> <code>{esc(r.dark)}</code>"""
+      items.add "</span></li>"
+    &"""<ul class="palette" style="{lookCss(theme.light).replace("--", "--light-")}{lookCss(theme.dark).replace("--", "--dark-")}">{items}</ul>"""
+
+template nbPalette*(trows: seq[PaletteRow]) =
+  ## Colours, a row each: the one of the light mode and the one of the dark mode side by side, whatever the page itself wears, the name and what
+  ## it is for. In a value, `var(--light-ink)` is the ink of the light mode and `var(--dark-ink)` the one of the dark.
+  nb.add newNbPalette(rows = trows)
+
+newNbBlock(NbTypefaces):
+  rows: seq[tuple[variable, name, what, sample: string]]
+  toHtml:
+    var items = ""
+    for r in blk.rows:
+      items.add &"""<li><p class="face" style="font-family:var(--{esc(r.variable)})">{esc(r.sample)}</p><p class="who"><b>{esc(r.name)}</b> {inline(r.what)}</p></li>"""
+    &"""<ul class="typefaces">{items}</ul>"""
+
+template nbTypefaces*(trows: seq[tuple[variable, name, what, sample: string]]) =
+  ## Typefaces, one under the other: a line set in each (`variable` is `display`, `font` or `mono`), its name and what it is for.
+  nb.add newNbTypefaces(rows = trows)
+
 # -------------------------------------------------------------------------------------- pipeline
 
 type Status* = enum
@@ -1292,7 +1329,8 @@ proc renderBuiltWith(nb: var Nb) =
     &"""<details class="fold built" id="built-with"><summary>Everything else this page was built with ({count})</summary>""" &
     "<p>Data, scripts and code beside the notebook, read from the repository when the page was built. " &
     &"""The blocks and the look every page shares are in <a href="{repoUrl}/blob/main/docs/blocks.nim">docs/blocks.nim</a> """ &
-    &"""and <a href="{repoUrl}/blob/main/docs/theme.nim">docs/theme.nim</a>.</p>""" &
+    &"""and <a href="{repoUrl}/blob/main/docs/theme.nim">docs/theme.nim</a>, and what figures share, such as a slider, in """ &
+    &"""<a href="{repoUrl}/tree/main/docs/figures">docs/figures</a>.</p>""" &
     html & "</details>")
 
 proc builtWith*(nb: var Nb, path: string, what = "") =

@@ -4,6 +4,7 @@
 ## app.nim calls them again after every press.
 import std/strutils
 import nd, draw, scenes, slicer
+import ../../../figures/controls
 
 proc esc(s: string): string =
   for c in s:
@@ -54,9 +55,9 @@ proc sheetPicture*(sheet: Sheet; sel = -1; tap = true): Picture =
   else: Picture(a: whole.pick(2, ord(sheet) - 1), axes: axes[0 .. 1], look: lkGrey, tint: ord(sheet) - 1, sel: sel, tap: tap)
 
 proc picturePanel*(sheet: Sheet; sel: int): string =
-  result = "<p class=\"app-note\">Show:</p><div class=\"app-buttons\">"
-  for s in Sheet: result.add button(sheetNames[ord(s)], "data-sheet=\"" & $ord(s) & "\"", s == sheet)
-  result.add "</div><pre class=\"app-code\"><code>" & esc(sheetCode(sheet)) & "</code></pre>"
+  var names: seq[(string, string)]
+  for s in Sheet: names.add ($ord(s), sheetNames[ord(s)])
+  result = choice("sheet", names, $ord(sheet), "Show") & "<pre class=\"app-code\"><code>" & esc(sheetCode(sheet)) & "</code></pre>"
   result.add "<p class=\"app-note\">" & sheetNote(sheet) & "</p>"
   result.add "<div class=\"app-drawing\">" & drawNd(sheetPicture(sheet, sel)) & "</div>"
   if sel < 0:
@@ -85,7 +86,7 @@ proc slicerPanel*(s: Scene; choice: seq[int]; playing = false): string =
   result.add "</div><p class=\"app-note\">" & s.words(choice) & "</p>" & facts(p.a, s.a)
   result.add "<div class=\"app-drawing\">" & (if p.look == lkColour and p.a.shape.len == 1: drawPixel(p.a.values) else: drawNd(p)) & "</div>"
   if s.colour:
-    result.add "<div class=\"app-buttons\">" & button((if playing: "stop" else: "play the frames"), "data-do=\"play\"", playing) & "</div>"
+    result.add "<div class=\"app-buttons\">" & button(playName(playing, "play the frames"), "data-do=\"play\"") & "</div>"
 
 # -------------------------------------------------------------------------------- the sound
 type Take* = enum tkBoth, tkLeft, tkRight, tkSkip, tkBack

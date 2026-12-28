@@ -3,6 +3,7 @@
 import std/[asyncjs, dom, math, strformat, strutils]
 import narry, narry/pages
 import gpu, ways, inplace, gates
+import ../../../figures/controls
 from loops import generation, randomBoard
 from ../game_of_life_on_an_array/life import gliderGun, rPentomino
 
@@ -23,9 +24,6 @@ proc byteOf(c: Context; i: int): float {.importjs: "#.getImageData(0, 0, 1, 1).d
 proc token(name: cstring): cstring {.importjs: "getComputedStyle(document.documentElement).getPropertyValue(#).trim()".}
 proc size(canvas: Element; w, h: int) {.importjs: "((c, w, h) => { if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } })(#, #, #)".}
 proc screenWide(canvas: Element): int {.importjs: "((c) => Math.min(1920, Math.round(c.clientWidth * (window.devicePixelRatio || 1))))(#)".}
-proc closest(e: Element; what: cstring): Element {.importjs: "#.closest(#)".}
-proc valueOf(e: Element): int {.importjs: "Number(#.value)".}
-proc setValue(e: Element; x: int) {.importjs: "#.value = #".}
 proc hide(e: Element; hidden: bool) {.importjs: "#.hidden = #".}
 proc now(): float {.importjs: "performance.now()".}
 proc nextFrame(f: proc ()) {.importjs: "requestAnimationFrame(#)".}
@@ -70,17 +68,14 @@ proc sentence(what: string): string =
   of "line": "A line of 800 cells, one cell thick. The rule does the rest."
   else: "Nobody is alive. Draw something."
 
-proc slider(name, title, value: string; at, last: int; low, high: string): string =
-  &"<div class=\"app-scale\"><p><b>{title}</b> <span data-says=\"{name}\">{value}</span></p><input type=\"range\" min=\"0\" max=\"{last}\" value=\"{at}\" data-slide=\"{name}\" aria-label=\"{title}\">" &
-    &"<p class=\"app-ends\"><span>{low}</span><span>{high}</span></p></div>"
-
 proc boardFigure(root: Element; g: Gpu) {.async.} =
-  var html = "<p class=\"app-facts\" data-facts>&nbsp;</p><div class=\"app-photo app-draw\"><canvas role=\"img\" aria-label=\"The board\"></canvas><span class=\"app-drag\">draw here with a finger</span></div>" &
+  let html = "<p class=\"app-facts\" data-facts>&nbsp;</p><div class=\"app-photo app-draw\"><canvas role=\"img\" aria-label=\"The board\"></canvas><span class=\"app-drag\">draw here with a finger</span></div>" &
     "<div class=\"app-buttons\"><button type=\"button\" data-play></button><button type=\"button\" data-one>one generation</button></div>" &
-    slider("speed", "Speed", "", 3, speeds.high, "slow", "fast") & slider("close", "How close you look", "", 0, closeness.high, "the whole board", "a few cells") &
-    "<div class=\"app-buttons app-of\"><span>Start from</span>"
-  for (name, text, _, _) in starts: html.add &"<button type=\"button\" data-start=\"{name}\">{text}</button>"
-  root.innerHTML = cstring(html & "</div><p class=\"app-note\" data-note></p>")
+    slider("Speed", 0, float(speeds.high), 3, left = "slow", right = "fast", data = "data-slide=\"speed\"") &
+    slider("How close you look", 0, float(closeness.high), 0, left = "the whole board", right = "a few cells", data = "data-slide=\"close\"")
+  var boards: seq[(string, string)]
+  for (name, text, _, _) in starts: boards.add (name, text)
+  root.innerHTML = cstring(html & choice("start", boards, "random", "Start from") & "<p class=\"app-note\" data-note></p>")
   let canvas = root.querySelector("canvas")
   let life = await g.kernel(oneCell)
   let glowing = await g.kernel(trail)
@@ -95,14 +90,14 @@ proc boardFigure(root: Element; g: Gpu) {.async.} =
   var last: array[2, float]
   var fresh = true
 
-  proc speed(): int = speeds[root.querySelector("[data-slide=\"speed\"]").valueOf]
-  proc closer(): int = closeness[root.querySelector("[data-slide=\"close\"]").valueOf]
+  proc speed(): int = speeds[root.querySelector("[data-slide=\"speed\"]").wholeValue]
+  proc closer(): int = closeness[root.querySelector("[data-slide=\"close\"]").wholeValue]
 
   proc labels() =
-    root.querySelector("[data-play]").innerHTML = (if playing: "pause" else: "play")
-    root.querySelector("[data-says=\"speed\"]").innerHTML = cstring(&"up to <b>{speed()}</b> generations a second")
+    root.querySelector("[data-play]").innerHTML = cstring(playName(playing))
+    root.querySelector("[data-slide=\"speed\"]").say(&"up to <b>{speed()}</b> generations a second")
     let c = closer()
-    root.querySelector("[data-says=\"close\"]").innerHTML = cstring(&"<b>{columns div c}</b> by <b>{rows div c}</b> cells")
+    root.querySelector("[data-slide=\"close\"]").say(&"<b>{columns div c}</b> by <b>{rows div c}</b> cells")
     fresh = true
 
   proc advance(times: int) =
@@ -134,9 +129,9 @@ proc boardFigure(root: Element; g: Gpu) {.async.} =
     generations = 0
     for (name, _, close, fast) in starts:
       if name == what:
-        root.querySelector("[data-slide=\"close\"]").setValue(close)
-        root.querySelector("[data-slide=\"speed\"]").setValue(fast)
-    for b in root.querySelectorAll("[data-start]"): b.className = (if $b.getAttribute("data-start") == what: "app-on" else: "")
+        root.querySelector("[data-slide=\"close\"]").moveTo(float(close))
+        root.querySelector("[data-slide=\"speed\"]").moveTo(float(fast))
+    root.choose("start", what)
     root.querySelector("[data-note]").innerHTML = cstring(sentence(what))
     labels()
 
@@ -228,18 +223,12 @@ proc boardFigure(root: Element; g: Gpu) {.async.} =
 
 proc placesFigure(root: Element) =
   root.innerHTML = cstring("<p class=\"app-facts\" data-facts></p><div class=\"app-drawing\"></div>" &
-    "<div class=\"app-scale\"><p><b>Cells worked out so far</b></p><input type=\"range\" min=\"0\" max=\"" & $work & "\" value=\"9\" aria-label=\"Cells worked out so far\"><p class=\"app-ends\"><span>none</span><span>all 25</span></p></div>" &
-    "<div class=\"app-buttons\"><button type=\"button\" data-step=\"-1\">one back</button><button type=\"button\" data-step=\"1\">next cell</button></div>")
+    slider("Cells worked out so far", 0, float(work), 9, left = "none", right = "all 25", steps = true))
   let slide = root.querySelector("input")
   proc show() =
-    root.querySelector(".app-drawing").innerHTML = cstring(boards(slide.valueOf))
-    root.querySelector("[data-facts]").innerHTML = cstring(said(slide.valueOf))
+    root.querySelector(".app-drawing").innerHTML = cstring(boards(slide.wholeValue))
+    root.querySelector("[data-facts]").innerHTML = cstring(said(slide.wholeValue))
   root.addEventListener("input", proc (ev: Event) = show())
-  root.addEventListener("click", proc (ev: Event) =
-    let b = Element(ev.target).closest("[data-step]")
-    if b != nil:
-      slide.setValue(slide.valueOf + parseInt($b.getAttribute("data-step")))
-      show())
   show()
 
 # --------------------------------------------------------------------------------------------- a gate of gliders
@@ -255,28 +244,27 @@ proc stageSays(stage: Stage): string =
   of sAnd: "The clock meets A first and then B. A glider of B gets through only where A has made a hole. So B goes on when A <b>and</b> B are 1, and the clock when neither is."
 
 proc gatesFigure(root: Element) =
-  var html = "<div class=\"app-buttons\">"
-  for (stage, text) in stages: html.add &"<button type=\"button\" data-stage=\"{ord(stage)}\">{text}</button>"
-  root.innerHTML = cstring(html & "</div><p class=\"app-note\" data-note></p><div class=\"app-drawing\"></div>" &
-    "<div class=\"app-buttons\"><button type=\"button\" data-bit=\"A\"></button><button type=\"button\" data-bit=\"B\"></button>" &
-    "<button type=\"button\" data-all></button><button type=\"button\" data-play></button></div><div data-table></div>")
+  var names: seq[(string, string)]
+  for (stage, text) in stages: names.add ($ord(stage), text)
+  root.innerHTML = cstring(choice("stage", names, "") & "<p class=\"app-note\" data-note></p><div class=\"app-drawing\"></div>" &
+    "<div class=\"app-buttons\">" & switchButton("data-bit=\"A\"", "", true) & switchButton("data-bit=\"B\"", "", false) &
+    switchButton("data-all", "all four pairs", false) & "<button type=\"button\" data-play></button></div><div data-table></div>")
   var gate = newGate(sNot)
   var (a, b, all, playing) = (true, false, false, not still())
 
   proc labels() =
-    for e in root.querySelectorAll("[data-stage]"): e.className = (if $e.getAttribute("data-stage") == $ord(gate.stage): "app-on" else: "")
+    root.choose("stage", $ord(gate.stage))
     let (first, second) = (root.querySelector("[data-bit=\"A\"]"), root.querySelector("[data-bit=\"B\"]"))
     first.innerHTML = cstring(if all: "A sends" else: &"A sends {int(a)}")
     second.innerHTML = cstring(if all: "B sends" else: &"B sends {int(b)}")
-    first.className = (if a and not all: "app-on" else: "")
-    second.className = (if b and not all: "app-on" else: "")
+    first.turn(a and not all)
+    second.turn(b and not all)
     first.hide(gate.stage == sClock)
     second.hide(gate.stage != sAnd)
     let every = root.querySelector("[data-all]")
     every.hide(gate.stage != sAnd)
-    every.innerHTML = "all four pairs"
-    every.className = (if all: "app-on" else: "")
-    root.querySelector("[data-play]").innerHTML = (if playing: "pause" else: "play")
+    every.turn(all)
+    root.querySelector("[data-play]").innerHTML = cstring(playName(playing))
     root.querySelector("[data-note]").innerHTML = cstring(stageSays(gate.stage))
 
   proc table() =
@@ -314,6 +302,7 @@ proc gatesFigure(root: Element) =
     let bit = target.closest("[data-bit]")
     if stage != nil: begin(Stage(parseInt($stage.getAttribute("data-stage"))))
     elif bit != nil:
+      if all: (a, b) = (false, false)        # both tiles are empty while it tries all four pairs
       all = false
       if $bit.getAttribute("data-bit") == "A": a = not a
       else: b = not b

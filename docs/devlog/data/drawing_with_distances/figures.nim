@@ -4,6 +4,7 @@ import std/[strformat, strutils]
 from std/math import sqrt, sin, cos, arctan2
 import narry
 import shapes
+import ../../../figures/controls
 
 # ------------------------------------------------------------------------------------------------ a map of distances
 
@@ -90,16 +91,14 @@ const dragPoint* = "<span class=\"app-drag\">drag the point</span>"
 const dragRay* = "<span class=\"app-drag\">↑ drag to aim the ray ↓</span>"
 const dragLand* = "<span class=\"app-drag\">← drag to walk around →</span>"
 
-proc scale*(name, now: string; least, most, value: int; left, right, spoken: string): string =
-  ## A slider that says what it changes, where it stands and what its two ends are.
-  &"<div class=\"app-scale\"><p><b>{name}</b> <span data-now>{now}</span></p><input type=\"range\" min=\"{least}\" max=\"{most}\" value=\"{value}\" " &
-    &"aria-label=\"{spoken}\"><p class=\"app-ends\"><span>{left}</span><span>{right}</span></p></div>"
+proc scale*(name, now: string; least, most, value: int; left, right, spoken: string; marks: openArray[Mark] = []): string =
+  slider(name, float(least), float(most), float(value), now = now, left = left, right = right, marks = marks, spoken = spoken)
 
-proc buttons*(before: string; names: openArray[string]; on: int): string =
-  result = "<div class=\"app-buttons app-of\">" & (if before == "": "" else: &"<span>{before}</span>")
-  for i, name in names:
-    result.add &"<button type=\"button\" data-choose=\"{i}\"" & (if i == on: " class=\"app-on\" aria-pressed=\"true\"" else: " aria-pressed=\"false\"") & &">{name}</button>"
-  result.add "</div>"
+proc buttons*(names: openArray[string]; on: int): string =
+  ## The names to choose from, called by their numbers.
+  var all: seq[(string, string)]
+  for i, name in names: all.add ($i, name)
+  choice("choose", all, $on)
 
 func softly*(k: int): string = &"{float(k) / 100.0:.2f}"
 
@@ -109,7 +108,7 @@ proc planePanel*(shape: Shape; k: int; x, y: float): string =
   let soft = float(k) / 100.0
   "<p class=\"app-facts\" data-facts>" & pointFacts(shape, soft, x, y) & "</p><div class=\"app-photo app-free\">" &
     frame("<g data-map>" & mapOf(shape, soft) & "</g><g data-point>" & pointOf(shape, soft, x, y) & "</g>", "A map of distances, and a point with the largest free circle around it") &
-    dragPoint & "</div>" & buttons("", names, ord(shape)) &
+    dragPoint & "</div>" & buttons(names, ord(shape)) &
     scale("Softness of the join", softly(k), 2, 120, k, "a sharp fold", "one lump", "How softly the two shapes are joined") &
     "<p class=\"app-note\" data-note>" & shapeNote(shape) & "</p>"
 
@@ -202,8 +201,9 @@ func sunWords*(sun: int): string =
   let what = if sun < -8: "night" elif sun < 0: "just under the horizon" elif sun < 8: "low" elif sun < 25: "morning" else: "high"
   if sun < 0: &"{what}, <b>{-sun}°</b> below" else: &"{what}, <b>{sun}°</b>"
 
-func namesOf(a: openArray[(string, int)]): seq[string] =
-  for (name, _) in a: result.add name
+func sunMarks(): seq[Mark] =
+  for (name, height) in suns: result.add (name, float(height))
+
 func paintedIn*(moving, still: string): string =
   ## The two times above the landscape. Each has a line of its own, also while it is only "…", so that the picture does not jump under a finger.
   "<span class=\"app-row\">while it moves: " & moving & "</span><span class=\"app-row\">once it stops: " & still & "</span>"
@@ -213,10 +213,10 @@ func layerNames(): seq[string] =
 
 proc landPanel*(still: string; sun: int): string =
   "<p class=\"app-facts\" data-facts>" & paintedIn("…", "…") & "</p><div class=\"app-photo\"><div data-still>" & still & "</div>" & dragLand & "</div>" &
-    scale("Height of the sun", sunWords(sun), -20, 50, sun, "night", "noon", "How high the sun stands, in degrees") & buttons("Go to", namesOf(suns), 2) &
+    scale("Height of the sun", sunWords(sun), -20, 50, sun, "", "", "How high the sun stands, in degrees", marks = sunMarks()) &
     "<p class=\"app-note\" data-gpu></p>"
 
 proc layerPanel*(still: string; layer, steps: int): string =
-  "<p class=\"app-facts\" data-facts>" & paintedIn("…", "…") & "</p><div class=\"app-photo\"><div data-still>" & still & "</div>" & dragLand & "</div>" & buttons("", layerNames(), layer - 1) &
+  "<p class=\"app-facts\" data-facts>" & paintedIn("…", "…") & "</p><div class=\"app-photo\"><div data-still>" & still & "</div>" & dragLand & "</div>" & buttons(layerNames(), layer - 1) &
     "<p class=\"app-note\" data-note>" & layers[layer - 1][1] & "</p>" &
     scale("Steps a ray may take", $steps, 5, 160, steps, "5", "160", "How many steps a ray may take") & "<p class=\"app-note\" data-gpu></p>"

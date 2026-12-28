@@ -4,15 +4,8 @@
 ## file only keeps what was pressed, and plays the sound.
 import std/[dom, strutils]
 import nd, scenes, slicer, panels
-import ../a_sound_as_a_picture/loudspeaker
-
-proc attr(node: Element; name: string): string =
-  ## The attribute `name` of the element or of the nearest one around it that has it.
-  var n = node
-  while n != nil and n != document.documentElement:
-    if n.hasAttribute(name.cstring): return $n.getAttribute(name.cstring)
-    n = Element(n.parentNode)
-  result = ""
+import ../../../figures/loudspeaker
+import ../../../figures/controls
 
 # ------------------------------------------------------------------------------ the picture
 type PictureApp = ref object

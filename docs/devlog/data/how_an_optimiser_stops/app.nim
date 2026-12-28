@@ -4,6 +4,7 @@
 import std/strutils
 import narry
 import walk, check, chart
+import ../../../figures/controls
 
 type Hiker* = object
   w: Walk
@@ -31,8 +32,8 @@ proc fresh*(start = (-1.2, 1.0); memory = 10): Hiker {.raises: ArrayError.} =
 proc short(x: float): string = (if x >= 0.01 or x == 0.0: formatFloat(x, ffDecimal, 2) else: formatFloat(x, ffScientific, 0))
 
 proc panel*(h: Hiker): string {.raises: ArrayError.} =
-  proc button(what, label: string; on = false): string =
-    "<button type=\"button\" data-do=\"" & what & "\"" & (if on: " class=\"app-on\"" else: "") & ">" & label & "</button>"
+  proc button(what, label: string): string =
+    "<button type=\"button\" data-do=\"" & what & "\">" & label & "</button>"
   let over = h.w.why != walking
   let (a, b) = h.path[h.path.len - 1]
   let (v, g) = valleyAt(asarray(@[a, b]))
@@ -43,22 +44,14 @@ proc panel*(h: Hiker): string {.raises: ArrayError.} =
     else: "It stopped: " & $h.w.why & "."
   result = "<p class=\"app-facts\"><span>steps <b>" & $h.w.steps & "</b></span> <span>looks <b>" & $h.w.calls & "</b></span> <span>height <b>" & short(v) &
     "</b></span> <span>slope <b>" & short(largest(g)) & "</b></span></p><div class=\"app-drawing\">" & valleyMap(h.path, place(h.w.x), not over) &
-    "</div><p class=\"app-note\">" & note & "</p><div class=\"app-buttons\">" & button("walk", if h.playing: "■ stop" else: "▶ walk", h.playing) &
-    button("one", "one look") & button("again", "start again") & "</div><div class=\"app-buttons\">" & button("m0", "remembers nothing", h.memory == 0) &
-    button("m1", "1 step", h.memory == 1) & button("m10", "10 steps", h.memory == 10) & "</div>"
+    "</div><p class=\"app-note\">" & note & "</p><div class=\"app-buttons\">" & button("walk", playName(h.playing, "walk")) &
+    button("one", "one look") & button("again", "start again") & "</div>" &
+    choice("do", {"m0": "nothing", "m1": "1 step", "m10": "10 steps"}, "m" & $h.memory, "It remembers")
 
 proc firstPanel*(): string {.raises: ArrayError.} = panel(fresh())
 
 when defined(js) and isMainModule:
   import std/dom
-
-  proc attr(node: Element; name: cstring): string =
-    ## The attribute `name` of the element or of the nearest one around it that has it.
-    var n = node
-    while n != nil and n != document.documentElement:
-      if n.hasAttribute(name): return $n.getAttribute(name)
-      n = Element(n.parentNode)
-    ""
 
   type Figure = ref object
     root: Element

@@ -8,8 +8,6 @@ import data/two_drums_that_sound_the_same/[drums, pairs, carry, picture, panels,
 
 nbInit
 nb.usePost()
-nb.builtWith("docs/devlog/data/a_sound_as_a_picture/audio.nim", "The browser's loudspeaker for an array, from the post A sound as a picture.")
-nb.builtWith("docs/devlog/data/a_sound_as_a_picture/loudspeaker.nim", "The loudspeaker itself, from the same post.")
 
 let here = docsDir / "devlog" / "data" / "two_drums_that_sound_the_same"
 let fine = parseFile(here / "fine.json")

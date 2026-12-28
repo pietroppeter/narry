@@ -1,6 +1,7 @@
 ## The words, places and buttons of the explorer, for the page when it is built and for the script that runs in it.
 import std/[math, strformat, strutils]
 import digits, deep, spots
+import ../../../figures/controls
 export spots
 
 func power*(x: float): string =
@@ -55,6 +56,6 @@ proc atlasPanel*(map, julia: string; factsNow: string): string =
     "<p class=\"app-facts\" data-facts>" & factsNow & "</p>" &
     "<div class=\"app-buttons app-of\"><span>Fly to</span>" & button("home", "Start")
   for i, p in places: result.add &"<button type=\"button\" data-place=\"{i}\">{p.name}</button>"
-  result.add "</div><p class=\"app-note\" data-note></p><div class=\"app-buttons\">" & button("path", "Show the path", " aria-pressed=\"false\"") &
-    button("same", "Same place in both", " aria-pressed=\"false\"") & button("colours", "Colours: dusk") & button("copy", "Copy a link") & "</div>" &
+  result.add "</div><p class=\"app-note\" data-note></p><div class=\"app-buttons\">" & switchButton("data-do=\"path\"", "Show the path", false) &
+    switchButton("data-do=\"same\"", "Same place in both", false) & button("colours", "Colours: dusk") & button("copy", "Copy a link") & "</div>" &
     "<p class=\"app-note\" data-gpu></p></div></div>"

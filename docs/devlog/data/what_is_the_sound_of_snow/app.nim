@@ -2,19 +2,11 @@
 ## the pictures, the clicks, the bubbles and the snow over a sound are computed there. A sound plays only when its button is pressed.
 import std/[dom, strutils]
 import narry
-import ../a_sound_as_a_picture/audio
+import ../../../figures/audio
 import snow, panels
+import ../../../figures/controls
 
 proc now(): int {.importjs: "(Date.now() % 1000000007)".}
-proc value(node: Element): cstring {.importjs: "#.value".}
-
-proc attr(node: Element; name: string): string =
-  ## The attribute `name` of the element or of the nearest one around it that has it.
-  var n = node
-  while n != nil and n != document.documentElement:
-    if n.hasAttribute(name.cstring): return $n.getAttribute(name.cstring)
-    n = Element(n.parentNode)
-  result = ""
 
 proc part(root: Element; name: string): Element = root.querySelector(cstring("[data-part=\"" & name & "\"]"))
 
@@ -47,7 +39,7 @@ proc mountSteps(root: Element) =
   var playing = -1
   proc names() =
     for i, node in root.querySelectorAll("[data-clip]"):
-      node.textContent = cstring((if i == playing: "■ " else: "▶ ") & clipNames[i])
+      node.textContent = cstring(playName(i == playing, clipNames[i]))
   root.addEventListener("click", proc (ev: Event) =
     let clip = Element(ev.target).attr("data-clip")
     if clip.len == 0: return
@@ -72,14 +64,14 @@ proc mountMade(root: Element) =
     root.part("view").innerHTML = madeView(b, clips, sound).cstring
   root.addEventListener("input", proc (ev: Event) =
     silence()
-    b.cold = parseInt($Element(ev.target).value)
+    b.cold = Element(ev.target).wholeValue
     root.part("view").innerHTML = madeView(b, clips, sound).cstring)
   root.addEventListener("click", proc (ev: Event) =
     let target = Element(ev.target)
     let crowd = target.attr("data-crowd")
     if crowd.len > 0:
       b.crowd = parseInt(crowd)
-      root.press("crowd", b.crowd)
+      root.choose("crowd", crowd)
     elif target.attr("data-walk").len == 0: return
     again()
     root.hear(sound, headFrom, headTo, proc () = discard))
@@ -92,7 +84,7 @@ proc mountWater(root: Element) =
     if many.len > 0: b.many = many == "1"
     elif slower.len > 0:
       b.slower = parseInt(slower)
-      root.press("slower", b.slower)
+      root.choose("slower", slower)
     else: return
     silence()
     let sound = onWater(b, rng)
@@ -103,7 +95,7 @@ proc mountDeep(root: Element) =
   var b = Board(deep: 20)
   root.addEventListener("input", proc (ev: Event) =
     silence()
-    b.deep = parseInt($Element(ev.target).value)
+    b.deep = Element(ev.target).wholeValue
     root.part("view").innerHTML = deepView(b, clips).cstring)
   root.addEventListener("click", proc (ev: Event) =
     if Element(ev.target).attr("data-deep").len == 0: return

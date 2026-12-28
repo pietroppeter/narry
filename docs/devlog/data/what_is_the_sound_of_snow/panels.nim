@@ -3,6 +3,7 @@
 import std/[strutils, base64]
 import narry
 import snow, pictures, flakes
+import ../../../figures/controls
 from ../a_sound_as_a_picture/picture import picture, plotLeft, plotRight
 
 type
@@ -27,9 +28,8 @@ const
 func button(label, attrs: string; on = false): string =
   "<button type=\"button\" " & attrs & (if on: " class=\"app-on\"" else: "") & " aria-pressed=\"" & $on & "\">" & label & "</button>"
 
-func slider(name, first, last: string; low, high, step, value: int): string =
-  "<label class=\"app-slide\"><span>" & first & "</span><input type=\"range\" data-slide=\"" & name & "\" min=\"" & $low & "\" max=\"" & $high &
-    "\" step=\"" & $step & "\" value=\"" & $value & "\"><span>" & last & "</span></label>"
+func numbered(values: openArray[float]): seq[(string, string)] =
+  for i, x in values: result.add ($i, $int(x))
 
 proc samples*(wav: string): Array {.raises: ArrayError.} =
   ## The sound of a WAV file with 8 bits a sample.
@@ -75,10 +75,9 @@ proc madeView*(b: Board; c: Clips; sound: Array): string {.raises: ArrayError.} 
     spectra(@[bandLine(between(c, b.cold), "the snow you made, at " & (if b.cold == 0: "0" else: "−" & $b.cold) & " °C", 1)], "How loud each pitch of the made snow is") & "</div>"
 
 proc madePanel*(b: Board; c: Clips; sound: Array): string {.raises: ArrayError.} =
-  result = "<div class=\"app-buttons\"><button type=\"button\" data-walk=\"1\">▶ take four steps</button></div>" & slider("cold", "0 °C", "−20 °C", 0, 20, 1, b.cold) &
-    "<p class=\"app-note\">Clicks a second:</p><div class=\"app-buttons\" data-part=\"crowds\">"
-  for i, x in crowds: result.add button($int(x), "data-crowd=\"" & $i & "\"", i == b.crowd)
-  result.add "</div><div data-part=\"view\">" & madeView(b, c, sound) & "</div>"
+  result = "<div class=\"app-buttons\"><button type=\"button\" data-walk=\"1\">▶ take four steps</button></div>" & slider("How cold the snow is", 0, 20, float(b.cold), left = "0 °C", right = "−20 °C") &
+    choice("crowd", numbered(crowds), $b.crowd, "Clicks a second")
+  result.add "<div data-part=\"view\">" & madeView(b, c, sound) & "</div>"
 
 # ---- flakes on water
 
@@ -106,9 +105,8 @@ proc waterView*(b: Board; sound: Array): string {.raises: ArrayError.} =
 
 proc waterPanel*(b: Board; sound: Array): string {.raises: ArrayError.} =
   result = "<div class=\"app-buttons\"><button type=\"button\" data-flakes=\"0\">▶ two flakes of 1987</button><button type=\"button\" data-flakes=\"1\">▶ a snowfall</button></div>" &
-    "<p class=\"app-note\">How many times slower:</p><div class=\"app-buttons\" data-part=\"slowers\">"
-  for i, x in slowers: result.add button($int(x), "data-slower=\"" & $i & "\"", i == b.slower)
-  result.add "</div><div data-part=\"view\">" & waterView(b, sound) & "</div>"
+    choice("slower", numbered(slowers), $b.slower, "How many times slower")
+  result.add "<div data-part=\"view\">" & waterView(b, sound) & "</div>"
 
 # ---- under the snow
 
@@ -120,7 +118,7 @@ proc deepView*(b: Board; c: Clips): string {.raises: ArrayError.} =
     " dB</b></span> <span>3000 lose <b>" & formatFloat(at[1], ffDecimal, 1) & " dB</b></span></p>"
 
 proc deepPanel*(b: Board; c: Clips): string {.raises: ArrayError.} =
-  "<div class=\"app-buttons\"><button type=\"button\" data-deep=\"1\">▶ listen through the snow</button></div>" & slider("deep", "0 cm", "60 cm", 0, 60, 2, b.deep) &
+  "<div class=\"app-buttons\"><button type=\"button\" data-deep=\"1\">▶ listen through the snow</button></div>" & slider("How deep the snow is", 0, 60, float(b.deep), step = 2, left = "0 cm", right = "60 cm") &
     "<div data-part=\"view\">" & deepView(b, c) & "</div>"
 
 proc packed*(wav: string): string = encode(wav)

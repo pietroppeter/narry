@@ -2,18 +2,11 @@
 ## tune, the hiss, the stars and the votes are computed there. A sound plays only when its button is pressed.
 import std/[dom, strutils]
 import narry
-import ../a_sound_as_a_picture/audio
+import ../../../figures/audio
 import tunes, shazam, telephone, boards
+import ../../../figures/controls
 
 proc now(): int {.importjs: "(Date.now() % 1000000007)".}
-
-proc attr(node: Element; name: string): string =
-  ## The attribute `name` of the element or of the nearest one around it that has it.
-  var n = node
-  while n != nil and n != document.documentElement:
-    if n.hasAttribute(name.cstring): return $n.getAttribute(name.cstring)
-    n = Element(n.parentNode)
-  result = ""
 
 proc mountListen(root: Element) =
   let sky = constellations($root.querySelector("[data-sky]").getAttribute("data-sky"))

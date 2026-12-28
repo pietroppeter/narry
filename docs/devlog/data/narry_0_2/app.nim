@@ -3,6 +3,7 @@
 import std/[math, strutils]
 import narry
 import few
+import ../../../figures/controls
 
 const
   most = 30                    ## how many parts the slider goes to
@@ -41,32 +42,23 @@ proc facts(k: int): string =
 
 proc panel(c: Crystal; text: string; k: int): string {.raises: ArrayError.} =
   "<p class=\"app-facts\" data-facts>" & facts(k) & "</p><div class=\"app-pair\" data-pair>" & pair(c, k) & "</div>" &
-    "<div class=\"app-slide app-buttons\"><button type=\"button\" data-step=\"-1\" aria-label=\"less\">−</button><input type=\"range\" min=\"1\" max=\"" & $most &
-    "\" value=\"" & $k & "\" aria-label=\"how many parts\"><button type=\"button\" data-step=\"1\" aria-label=\"more\">+</button></div>" &
+    slider("Parts in the sum", 1, float(most), float(k), steps = true) &
     "<form class=\"app-buttons\"><input class=\"app-name\" maxlength=\"40\" autocomplete=\"off\" aria-label=\"The text that chooses the crystal\" value=\"" & text & "\"><button type=\"submit\">Grow</button></form>"
 
 proc firstPanel*(): string {.raises: ArrayError.} = panel(crystal("narry"), "narry", 4)
 
 when defined(js) and isMainModule:
   import std/dom
-  proc valueOf(e: Element): int {.importjs: "(+#.value)".}
   proc textOf(e: Element): cstring {.importjs: "#.value".}
-  proc setValue(e: Element; x: int) {.importjs: "#.value = #".}
-  proc closest(e: Element; what: cstring): Element {.importjs: "#.closest(#)".}
 
   proc start(root: Element) =
     var c = crystal("narry")
     let slide = root.querySelector("input[type=range]")
     proc show() =
-      let k = slide.valueOf
+      let k = slide.wholeValue
       root.querySelector("[data-facts]").innerHTML = cstring(facts(k))
       root.querySelector("[data-pair]").innerHTML = cstring(pair(c, k))
     slide.addEventListener("input", proc (ev: Event) = show())
-    root.addEventListener("click", proc (ev: Event) =
-      let button = Element(ev.target).closest("[data-step]")
-      if button != nil:
-        slide.setValue(slide.valueOf + parseInt($button.getAttribute("data-step")))
-        show())
     root.querySelector("form").addEventListener("submit", proc (ev: Event) =
       ev.preventDefault()
       let field = root.querySelector(".app-name")

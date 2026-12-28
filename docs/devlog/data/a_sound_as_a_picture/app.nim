@@ -3,15 +3,9 @@
 ## sound.nim. A sound plays only when its button is pressed.
 import std/[dom, strutils]
 import narry
-import audio, panels, picture, tune
-
-proc attr(node: Element; name: string): string =
-  ## The attribute `name` of the element or of the nearest one around it that has it.
-  var n = node
-  while n != nil and n != document.documentElement:
-    if n.hasAttribute(name.cstring): return $n.getAttribute(name.cstring)
-    n = Element(n.parentNode)
-  result = ""
+import panels, picture, tune
+import ../../../figures/audio
+import ../../../figures/controls
 
 proc follow(root: Element): proc (part: float) =
   ## Moves the line over the picture to the moment that is heard.

@@ -4,6 +4,7 @@
 import std/strutils
 import narry
 import pictures, parts, draw
+import ../../../figures/controls
 
 type
   Subject* = object
@@ -48,22 +49,17 @@ proc place(id, label: string; g: Greys; still: bool): string =
   "<div class=\"app-greys\">" & (if still: svgOf(g, label)
     else: "<canvas data-canvas=\"" & id & "\" role=\"img\" aria-label=\"" & label & "\"></canvas>") & "</div>"
 
-proc slider(name, label: string; least, most, value: int): string =
-  "<div class=\"app-slide app-buttons\"><button type=\"button\" data-step=\"-1\" aria-label=\"less\">−</button>" &
-    "<input type=\"range\" data-slide=\"" & name & "\" min=\"" & $least & "\" max=\"" & $most & "\" value=\"" & $value & "\" aria-label=\"" & label &
-    "\"><button type=\"button\" data-step=\"1\" aria-label=\"more\">+</button></div>"
-
 proc panel(s: Subject; k: int; still: bool): string {.raises: ArrayError.} =
   let sum = s.apart.first(k)
   result = "<p class=\"app-facts\" data-facts>" & facts(s, k) & "</p>" & place("sum", "The sum of the first parts", greys(sum), still) &
-    slider("parts", "how many parts", 1, s.apart.count, k) & "<p class=\"app-note\" data-note>" & note(s, k) & "</p>" &
+    slider("Parts in the sum", 1, float(s.apart.count), float(k), steps = true) & "<p class=\"app-note\" data-note>" & note(s, k) & "</p>" &
     "<div class=\"app-pair\"><div><p class=\"app-title\">The last part added</p>" &
     place("part", "The last part: a column times a row", partGreys(s.apart, k - 1), still) &
     "</div><div><p class=\"app-title\">Still missing</p>" & place("missing", "The picture less the sum", missingGreys(s.picture, sum), still) &
-    "</div></div><div class=\"app-buttons\">"
-  for name in names:
-    result.add "<button type=\"button\" data-choose=\"" & name & "\"" & (if name == s.name: " class=\"app-on\"" else: "") & ">" & name & "</button>"
-  result.add "</div>"
+    "</div></div>"
+  var pictures: seq[(string, string)]
+  for name in names: pictures.add (name, name)
+  result.add choice("choose", pictures, s.name)
 
 proc firstPanel*(): string {.raises: ArrayError.} = panel(choose("a drawing"), 5, still = true)
 
@@ -79,7 +75,7 @@ proc turnPanel(degrees: int; still: bool): string {.raises: ArrayError.} =
   "<p class=\"app-facts\" data-facts>" & turnFacts(degrees, apart) & "</p><div class=\"app-pair\"><div><p class=\"app-title\">The bar</p>" &
     place("bar", "A white bar on black", greys(picture), still) & "</div><div><p class=\"app-title\">Its first " & $kept & " parts</p>" &
     place("few", "The sum of the first parts of the bar", greys(apart.first(kept)), still) & "</div></div>" &
-    slider("degrees", "how far the bar is turned, in degrees", 0, 90, degrees)
+    slider("How far the bar is turned", 0, 90, float(degrees), left = "0°", right = "90°", steps = true)
 
 proc firstTurn*(): string {.raises: ArrayError.} = turnPanel(30, still = true)
 
@@ -101,9 +97,6 @@ when defined(js) and isMainModule:
   proc fill(c: Context; colour: cstring) {.importjs: "#.fillStyle = #".}
   proc fillRect(c: Context; x, y, w, h: int) {.importjs: "#.fillRect(#, #, #, #)".}
   proc getImageData(c: Context; x, y, w, h: int): ImageData {.importjs: "#.getImageData(#, #, #, #)".}
-  proc valueOf(e: Element): int {.importjs: "(+#.value)".}
-  proc setValue(e: Element; x: int) {.importjs: "#.value = #".}
-  proc closest(e: Element; what: cstring): Element {.importjs: "#.closest(#)".}
 
   proc colour(name: cstring): array[3, int] =
     ## Red, green and blue of a colour of the look, asked of a canvas, which knows every way to write one.
@@ -128,18 +121,10 @@ when defined(js) and isMainModule:
       bytes[4 * i + 3] = 255
     c.putImageData(image, 0, 0)
 
-  proc step(root: Element; target: Element): bool =
-    ## A press on − or +: moves the slider by one, and says if it was one of the two.
-    let button = target.closest("[data-step]")
-    if button == nil: return false
-    let slide = root.querySelector("input")
-    slide.setValue(slide.valueOf + parseInt($button.getAttribute("data-step")))
-    true
-
   proc sums(root: Element) =
     var s = choose("a drawing")
     proc show() =
-      let k = root.querySelector("input").valueOf
+      let k = root.querySelector("input").wholeValue
       let sum = s.apart.first(k)
       root.querySelector("[data-facts]").innerHTML = cstring(facts(s, k))
       root.querySelector("[data-note]").innerHTML = cstring(note(s, k))
@@ -151,19 +136,14 @@ when defined(js) and isMainModule:
       show()
     draw(5)
     root.addEventListener("input", proc (ev: Event) = show())
-    root.addEventListener("click", proc (ev: Event) =
-      let target = Element(ev.target)
-      if root.step(target): show()
-      else:
-        let button = target.closest("[data-choose]")
-        if button != nil:
-          let k = root.querySelector("input").valueOf
-          s = choose($button.getAttribute("data-choose"))
-          draw(k))
+    root.whenChosen("choose", proc (name: string) =
+      let k = root.querySelector("input").wholeValue
+      s = choose(name)
+      draw(k))
 
   proc turns(root: Element) =
     proc show() =
-      let degrees = root.querySelector("input").valueOf
+      let degrees = root.querySelector("input").wholeValue
       let picture = bar(float(degrees))
       let apart = takeApart(picture)
       root.querySelector("[data-facts]").innerHTML = cstring(turnFacts(degrees, apart))
@@ -172,8 +152,6 @@ when defined(js) and isMainModule:
     root.innerHTML = cstring(turnPanel(30, still = false))
     show()
     root.addEventListener("input", proc (ev: Event) = show())
-    root.addEventListener("click", proc (ev: Event) =
-      if root.step(Element(ev.target)): show())
 
   for root in document.querySelectorAll(".app[data-app=\"sums\"]"): sums(root)
   for root in document.querySelectorAll(".app[data-app=\"turn\"]"): turns(root)

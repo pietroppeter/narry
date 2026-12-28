@@ -45,6 +45,7 @@ functions exist and NumPy for the values they return (`reference/PIN` has the ve
 - [Reference](https://pietroppeter.github.io/narry/api/): every exported name, with a small example; made from the source.
 - [llms.txt](https://pietroppeter.github.io/narry/llms.txt): a map of the site for coding agents, which leads to the Reference in Markdown and JSON.
 - [Upstream debt](https://pietroppeter.github.io/narry/upstream/): what we carry here and another project could have.
+- [The look](https://pietroppeter.github.io/narry/look/): the colours, the typefaces and every piece the pages are made of.
 - [Switches](https://pietroppeter.github.io/narry/switches/): the compile switches, and what is tested.
 - [Decisions](https://pietroppeter.github.io/narry/decisions/): every choice, short and dated.
 - [Devlog](https://pietroppeter.github.io/narry/devlog/): every step, explained.

@@ -6,9 +6,10 @@ import narry except round
 import ../a_town_of_arrays/[town, view]
 import ../what_happens_in_a_snow_globe/[water, heap, globe, feel]
 import ../what_is_the_sound_of_snow/snow as steps
-import ../a_sound_as_a_picture/loudspeaker
+import ../../../figures/loudspeaker
 import plate, shakes
 import "steps.nim" as measured
+import ../../../figures/controls
 
 type
   Canvas {.importc.} = ref object of Element
@@ -50,7 +51,6 @@ proc paintFaces(p: Pen; order: seq[int]; xy: seq[float]; colours: seq[cstring]) 
 proc boxOf(e: Element): Box {.importjs: "#.getBoundingClientRect()".}
 proc hold(e: Element; ev: Event) {.importjs: "#.setPointerCapture(#.pointerId)".}
 proc at(ev: Event; axis: cstring): float {.importjs: "#['client' + #]".}
-proc valueOf(e: Element): float {.importjs: "(+#.value)".}
 proc token(name: cstring): cstring {.importjs: "getComputedStyle(document.documentElement).getPropertyValue(#).trim()".}
 proc calm(): bool {.importjs: "(matchMedia('(prefers-reduced-motion: reduce)').matches && (() => true)(@))".}
 proc now(): int {.importjs: "(Date.now() % 1000000007)".}
@@ -312,8 +312,8 @@ proc tread(s: Show) {.raises: ArrayError.} =
 proc walk(s: Show) =
   if s.sound.len == 0: return
   let button = s.part("walk")
-  button.setAttribute("class", "app-on")
-  playSamples(@[s.sound], steps.rate, proc (part: float) = discard, proc () = button.setAttribute("class", ""))
+  button.textContent = cstring(playName(true))
+  playSamples(@[s.sound], steps.rate, proc (part: float) = discard, proc () = button.textContent = cstring(playName(false, "Walk in the snow")))
 
 proc mount(root: Element) =
   let s = Show(root: root, seen: true, hour: 17.0, seed: 7)
@@ -321,8 +321,7 @@ proc mount(root: Element) =
   root.innerHTML = cstring("<canvas class=\"app-globe\" role=\"img\" aria-label=\"A snow globe with a small town in it\"></canvas><div class=\"app-buttons\">" &
     (if canFeel(): button("data-part=\"phone\"", "Feel my phone") else: "") & button("data-do=\"1\"", $shake) & button("data-do=\"2\"", $over) &
     button("data-part=\"walk\"", "▶ Walk in the snow") & button("data-part=\"another\"", "Another town") & "</div>" &
-    "<div class=\"app-buttons app-slide app-named\"><label data-part=\"clock\">" & clock(s.hour) & "</label>" &
-    "<input type=\"range\" aria-label=\"the hour\" min=\"13\" max=\"21\" step=\"0.1\" value=\"17\"></div>" &
+    slider("The hour", 13, 21, 17, now = clock(s.hour), step = 0.1) &
     "<p class=\"app-note\" data-part=\"hint\" aria-live=\"polite\">Building the town, then finding how the water can swirl…</p>")
   s.canvas = Canvas(root.querySelector("canvas"))
   (s.bare, s.white) = (newCanvas(), newCanvas())
@@ -378,7 +377,7 @@ proc mount(root: Element) =
       else: discard)
   root.addEventListener("input", proc (ev: Event) =
     s.hour = Element(ev.target).valueOf
-    s.part("clock").textContent = cstring(clock(s.hour))
+    Element(ev.target).say(clock(s.hour))
     # the town is painted when the finger rests
     inc s.asked
     let mine = s.asked

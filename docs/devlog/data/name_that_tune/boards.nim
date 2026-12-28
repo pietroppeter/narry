@@ -3,6 +3,7 @@
 import std/strutils
 import narry
 import tunes, shazam, telephone, pictures
+import ../../../figures/controls
 
 const
   seconds* = 4                                       ## how long the telephone listens
@@ -20,6 +21,9 @@ type Listening* = object
 
 func button(label, attrs: string; on = false): string =
   "<button type=\"button\" " & attrs & (if on: " class=\"app-on\"" else: "") & " aria-pressed=\"" & $on & "\">" & label & "</button>"
+
+func numbered(names: openArray[string]): seq[(string, string)] =
+  for i, name in names: result.add ($i, name)
 
 proc listen*(song, noise: int; rng: RandomState): Listening {.raises: ArrayError.} =
   ## Four seconds from somewhere in a song, in a noisy room.
@@ -67,10 +71,9 @@ proc listenPanel*(b: Listening; lib: Library; sky: seq[Stars]): string {.raises:
   if best >= 0: same = toBools(agreeing(heard, sky[best], toInt(v.start[best])))
   let done = not b.playing
   result = "<div class=\"app-buttons\">" & button("▶ play me a tune", "data-new=\"1\"") &
-    button(if b.playing: "■ stop" else: "▶ again", "data-again=\"1\"") & button("▶ without the hiss", "data-bare=\"1\"") & "</div>"
-  result.add "<p class=\"app-note\">Hiss, beside the tune:</p><div class=\"app-buttons\">"
-  for i, name in noiseNames: result.add button(name, "data-noise=\"" & $i & "\"", i == b.noise)
-  result.add "</div><div class=\"app-drawing\">" & starSheet(Sky(start: 0.0, seconds: float(seconds), top: 2500.0, tall: 150.0), heard, same,
+    button(playName(b.playing, "again"), "data-again=\"1\"") & button("▶ without the hiss", "data-bare=\"1\"") & "</div>"
+  result.add choice("noise", numbered(noiseNames), $b.noise, "Hiss, beside the tune")
+  result.add "<div class=\"app-drawing\">" & starSheet(Sky(start: 0.0, seconds: float(seconds), top: 2500.0, tall: 150.0), heard, same,
     "The stars heard so far", "a star of the song that is named", "any other star", (if b.playing: b.heard * columnsPer - 2.0 else: -1.0)) & "</div>"
   let say =
     if best >= 0: "<b>" & songs[best].name & "</b>"
@@ -112,11 +115,10 @@ proc press*(d: var Dialled; key: char; rng: RandomState): Array {.raises: ArrayE
 proc dialPanel*(d: Dialled): string =
   result = "<div class=\"app-keys app-buttons\">"
   for k in keys: result.add button($k, "data-key=\"" & $k & "\"")
-  result.add "</div><p class=\"app-note\">Hiss, beside the key:</p><div class=\"app-buttons\">"
-  for i, name in ["none", "2 times", "5 times", "10 times"]: result.add button(name, "data-hiss=\"" & $i & "\"", i == d.noise)
+  result.add "</div>" & choice("hiss", numbered(["none", "2 times", "5 times", "10 times"]), $d.noise, "Hiss, beside the key")
   var read = ""
   for i, c in d.read: read.add (if c == d.keys[i]: $c else: "<u>" & $c & "</u>")
-  result.add "</div><p class=\"app-facts\"><span>you pressed <b>" & d.keys & "</b></span> <span>it read <b>" & read & "</b></span></p>"
+  result.add "<p class=\"app-facts\"><span>you pressed <b>" & d.keys & "</b></span> <span>it read <b>" & read & "</b></span></p>"
   if d.keys.len > 0:
     result.add "<div class=\"app-buttons\">" & button("▶ play the whole number", "data-number=\"1\"") & "</div>"
   var names: seq[string]

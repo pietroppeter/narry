@@ -3,6 +3,7 @@
 ## the same question three ways. The drawing is week.nim's, the one of the page.
 import std/dom
 import week
+import ../../../figures/controls
 
 type Figure = ref object
   root: Element
@@ -10,10 +11,10 @@ type Figure = ref object
   question: Question
 
 proc render(f: Figure) =
-  var html = "<div class=\"app-drawing\">" & drawWeek(f.lost, f.question) & "</div><div class=\"app-buttons\">"
-  for q in Question:
-    html.add "<button type=\"button\" data-q=\"" & $ord(q) & "\"" & (if q == f.question: " class=\"app-on\"" else: "") & ">" & $q & "</button>"
-  f.root.innerHTML = (html & "</div>").cstring
+  let html = "<div class=\"app-drawing\">" & drawWeek(f.lost, f.question) & "</div>"
+  var questions: seq[(string, string)]
+  for q in Question: questions.add ($ord(q), $q)
+  f.root.innerHTML = cstring(html & choice("q", questions, $ord(f.question)))
 
 proc number(node: Element; name: cstring): int =
   ## The number in the attribute `name` of the element or of the nearest one around it, or -1.

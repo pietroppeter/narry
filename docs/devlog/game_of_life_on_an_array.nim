@@ -165,8 +165,8 @@ block:
   nbInteractive("life", draw(gun[1 .. ^2, 1 .. ^2], drawOptions(numbers = false, style = false, header = false, arrows = false)), """
 **A board of 40 by 40 cells, run by narry compiled with `nim js`.** Press *play*, or *one
 generation* to go slowly. Tap a cell to change it. The buttons of the second row put a
-pattern on the board. *edges* chooses what is past the edge of the board: dead cells, or the
-opposite edge, as on a world that is round.
+pattern on the board. Past the edge of the board there are dead cells or, with *round world*,
+the opposite edge.
 """)
 
   nbHowMade """

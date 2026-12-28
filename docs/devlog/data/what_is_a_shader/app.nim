@@ -1,8 +1,10 @@
 ## The three figures to press of the post *What is a shader?*, compiled with `nim js` when the page is built. The GPU is reached
-## through gpu.nim, and narry computes in the same page.
+## through docs/figures/paint.nim, and narry computes in the same page.
 import std/[asyncjs, dom, strformat, strutils]
 import narry
-import waves, formulas, order, gpu
+import waves, formulas, order
+import ../../../figures/paint
+import ../../../figures/controls
 
 const
   head = staticRead("waves.wgsl") & staticRead("shader.wgsl")
@@ -32,7 +34,6 @@ proc screenWide(canvas: Element): int {.importjs: "((c) => Math.min(1600, Math.r
 proc token(name: cstring): cstring {.importjs: "getComputedStyle(document.documentElement).getPropertyValue(#).trim()".}
 proc fill(c: Context; colour: cstring) {.importjs: "#.fillStyle = #".}
 proc fillRect(c: Context; x, y, w, h: int) {.importjs: "#.fillRect(#, #, #, #)".}
-proc closest(e: Element; what: cstring): Element {.importjs: "#.closest(#)".}
 proc valueText(e: Element): cstring {.importjs: "#.value".}
 proc setValue(e: Element; x: cstring) {.importjs: "#.value = #".}
 proc hide(e: Element; hidden: bool) {.importjs: "#.hidden = #".}
@@ -78,12 +79,13 @@ const noGpu = "This browser gives a page no GPU, so narry draws. Safari has WebG
 # ------------------------------------------------------------------------------- a line, and its picture
 
 proc lineFigure(root: Element; g: Gpu) {.async.} =
-  var html = "<canvas class=\"app-paint\" data-by=\"gpu\" role=\"img\" aria-label=\"The picture of the formula\"></canvas>" &
+  let html = "<canvas class=\"app-paint\" data-by=\"gpu\" role=\"img\" aria-label=\"The picture of the formula\"></canvas>" &
     "<canvas class=\"app-paint\" data-by=\"narry\" role=\"img\" aria-label=\"The picture of the formula\" hidden></canvas>" &
     "<label class=\"app-title\">The colour of the pixel at x, y is<textarea class=\"app-line\" rows=\"2\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\" autocomplete=\"off\"></textarea></label>" &
-    "<p class=\"app-note\" data-note></p><div class=\"app-buttons\">"
-  for i, f in offered: html.add &"<button type=\"button\" data-choose=\"{i}\">{f.name}</button>"
-  root.innerHTML = cstring(html & "</div>")
+    "<p class=\"app-note\" data-note></p>"
+  var names: seq[(string, string)]
+  for i, f in offered: names.add ($i, f.name)
+  root.innerHTML = cstring(html & choice("pick", names, ""))
   let canvas = root.querySelector("[data-by=\"gpu\"]")
   let other = root.querySelector("[data-by=\"narry\"]")
   let input = root.querySelector("textarea")
@@ -105,17 +107,14 @@ proc lineFigure(root: Element; g: Gpu) {.async.} =
   proc choose(i: int) =
     let f = offered[i]
     input.setValue(f.line.cstring)
-    for b in root.querySelectorAll("[data-choose]"):
-      b.className = (if $b.getAttribute("data-choose") == $i: "app-on" else: "")
+    root.choose("pick", $i)
     if g != nil: discard use(f.line, f.note)
     else:
       note.innerHTML = cstring(f.note & " " & noGpu)
       let (x, y) = (across(rows, columns), up(rows, columns))
       other.show(toFloats(broadcastTo(f.picture(x, y, 0.0, 5), [rows, columns])), columns, rows, colours())
 
-  root.addEventListener("click", proc (ev: Event) =
-    let b = Element(ev.target).closest("[data-choose]")
-    if b != nil: choose(parseInt($b.getAttribute("data-choose"))))
+  root.whenChosen("pick", proc (value: string) = choose(parseInt(value)))
   if g == nil:
     canvas.hide(true)
     other.hide(false)
@@ -123,7 +122,7 @@ proc lineFigure(root: Element; g: Gpu) {.async.} =
     choose(5)
     return
   input.addEventListener("input", proc (ev: Event) =
-    for b in root.querySelectorAll("[data-choose]"): b.className = ""
+    root.choose("pick", "")
     discard use($input.valueText, "Your own formula. Try a number in place of another, or x where there is y."))
   choose(1)
   var c = colours()
@@ -142,22 +141,16 @@ proc lineFigure(root: Element; g: Gpu) {.async.} =
 # ----------------------------------------------------------------------------------- the same work in two orders
 
 proc orderFigure(root: Element) =
-  root.innerHTML = cstring("<div class=\"app-drawing\" data-both></div><div class=\"app-slide app-buttons\"><button type=\"button\" data-step=\"-1\" aria-label=\"less\">−</button>" &
-    "<input type=\"range\" min=\"0\" max=\"" & $work & "\" value=\"60\" aria-label=\"how many waves have been added\"><button type=\"button\" data-step=\"1\" aria-label=\"more\">+</button></div>" &
+  root.innerHTML = cstring("<div class=\"app-drawing\" data-both></div>" & slider("Waves added so far", 0, float(work), 60, left = "none", right = "all " & $work, steps = true) &
     "<p class=\"app-facts\" data-facts></p>")
   let slide = root.querySelector("input")
   proc show() =
-    let done = parseInt($slide.valueText)
+    let done = slide.wholeValue
     let f = finished(done)
     root.querySelector("[data-both]").innerHTML = cstring(bothOrders(done))
     root.querySelector("[data-facts]").innerHTML = cstring(&"<span>waves added on each side <b>{done}</b> of {work}</span> " &
       &"<span>finished pixels: array <b>{f.array}</b>, shader <b>{f.shader}</b></span> <span>unfinished numbers kept: array <b>{f.kept}</b>, shader <b>{(if done mod 5 == 0: 0 else: 1)}</b></span>")
   root.addEventListener("input", proc (ev: Event) = show())
-  root.addEventListener("click", proc (ev: Event) =
-    let b = Element(ev.target).closest("[data-step]")
-    if b != nil:
-      slide.setValue(cstring($(parseInt($slide.valueText) + parseInt($b.getAttribute("data-step")))))
-      show())
   show()
 
 # ------------------------------------------------------------------------------------ the same picture twice
@@ -174,10 +167,8 @@ proc ms(x: float): string = (if x < 0.095: &"{x:.3f}" elif x < 9.95: &"{x:.1f}" 
 proc twiceFigure(root: Element; g: Gpu) {.async.} =
   root.innerHTML = cstring("<canvas class=\"app-paint\" data-by=\"gpu\" role=\"img\" aria-label=\"The waves, drawn by the GPU\"></canvas>" &
     "<canvas class=\"app-paint\" data-by=\"narry\" role=\"img\" aria-label=\"The waves, drawn by narry\" hidden></canvas>" &
-    "<p class=\"app-facts\" data-facts></p><div class=\"app-buttons\"><button type=\"button\" data-draw=\"gpu\">the GPU draws</button>" &
-    "<button type=\"button\" data-draw=\"narry\">narry draws</button><button type=\"button\" data-play></button></div>" &
-    "<div class=\"app-slide app-buttons\"><button type=\"button\" data-step=\"-1\" aria-label=\"fewer waves\">−</button><span data-many></span><button type=\"button\" data-step=\"1\" aria-label=\"more waves\">+</button></div>" &
-    "<div class=\"app-buttons\"><button type=\"button\" data-compare>compare the two</button></div><div data-answer></div>")
+    "<p class=\"app-facts\" data-facts></p>" & choice("draw", {"gpu": "the GPU draws", "narry": "narry draws"}, "") & slider("Waves", 1, 12, 5, now = "<b>5</b>", steps = true) &
+    "<div class=\"app-buttons\"><button type=\"button\" data-play></button><button type=\"button\" data-compare>compare the two</button></div><div data-answer></div>")
   let facts = root.querySelector("[data-facts]")
   let answer = root.querySelector("[data-answer]")
   var many = 5
@@ -195,9 +186,9 @@ proc twiceFigure(root: Element; g: Gpu) {.async.} =
     kernel = await g.compile(shaderOf(wavesLine) & tail, kernel = true)
 
   proc labels() =
-    root.querySelector("[data-play]").innerHTML = (if playing: "pause" else: "play")
-    root.querySelector("[data-many]").innerHTML = cstring($many & (if many == 1: " wave" else: " waves"))
-    for b in root.querySelectorAll("[data-draw]"): b.className = (if $b.getAttribute("data-draw") == by: "app-on" else: "")
+    root.querySelector("[data-play]").innerHTML = cstring(playName(playing))
+    root.querySelector("input").say("<b>" & $many & "</b>")
+    root.choose("draw", by)
     root.querySelector("[data-by=\"gpu\"]").hide(by != "gpu")
     root.querySelector("[data-by=\"narry\"]").hide(by == "gpu")
     dirty = true
@@ -283,17 +274,18 @@ proc twiceFigure(root: Element; g: Gpu) {.async.} =
   root.addEventListener("click", proc (ev: Event) =
     let target = Element(ev.target)
     let whose = target.closest("[data-draw]")
-    let step = target.closest("[data-step]")
     if whose != nil:
       let next = $whose.getAttribute("data-draw")
       if next == "gpu" and g == nil: answer.innerHTML = cstring("<p class=\"app-note\">" & noGpu & "</p>")
       else:
         by = next
         (counted, since, rate) = (0, now(), 0.0)
-    elif step != nil: many = min(max(many + parseInt($step.getAttribute("data-step")), 1), 12)
     elif target.closest("[data-play]") != nil: playing = not playing
     elif target.closest("[data-compare]") != nil: discard compare()
     else: return
+    labels())
+  root.addEventListener("input", proc (ev: Event) =
+    many = root.querySelector("input").wholeValue
     labels())
   labels()
   draw()

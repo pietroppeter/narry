@@ -6,6 +6,7 @@ import std/[dom, strutils]
 import narry
 import narry/draw
 import life
+import ../../../figures/controls
 
 const
   side = 40           ## cells on each side, inside the border
@@ -45,8 +46,8 @@ proc advance(g: Game) =
   g.board = if g.round: stepRound(g.board) else: step(g.board)
   inc g.generation
 
-proc button(what, label: string; on = false): string =
-  "<button type=\"button\" data-do=\"" & what & "\"" & (if on: " class=\"app-on\"" else: "") & ">" & label & "</button>"
+proc button(what, label: string): string =
+  "<button type=\"button\" data-do=\"" & what & "\">" & label & "</button>"
 
 proc render(g: Game) =
   let inside = g.board[1 .. ^2, 1 .. ^2]
@@ -57,19 +58,11 @@ proc render(g: Game) =
     draw(inside, drawOptions(numbers = false, style = false, tap = true, header = false, arrows = false)) & "</div>"
   html.add "<p class=\"app-note\">" & g.note & "</p>"
   html.add "<div class=\"app-buttons\">" & button("step", "one generation") &
-    button("play", if g.playing: "pause" else: "play", g.playing) &
-    button("round", if g.round: "edges: none (round world)" else: "edges: dead border", g.round) & "</div>"
+    button("play", playName(g.playing)) &
+    switchButton("data-do=\"round\"", "round world", g.round) & "</div>"
   html.add "<div class=\"app-buttons\">" & button("glider", "glider") & button("gun", "glider gun") &
     button("pentomino", "R-pentomino") & button("random", "random") & button("clear", "clear") & "</div>"
   g.root.innerHTML = html.cstring
-
-proc attr(node: Element; name: string): string =
-  ## The attribute `name` of the element or of the nearest one around it that has it.
-  var n = node
-  while n != nil and n != document.documentElement:
-    if n.hasAttribute(name.cstring): return $n.getAttribute(name.cstring)
-    n = Element(n.parentNode)
-  result = ""
 
 proc press(g: Game; target: Element) =
   let what = target.attr("data-do")

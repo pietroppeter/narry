@@ -8,7 +8,6 @@ import data/drawing_with_distances/[shapes, figures, check]
 
 nbInit
 nb.usePost()
-nb.builtWith("docs/devlog/data/what_is_a_shader/gpu.nim", "The few calls to the GPU of a web page, from the post What is a shader?")
 
 let here = docsDir / "devlog" / "data" / "drawing_with_distances"
 
