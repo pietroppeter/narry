@@ -96,24 +96,31 @@ Tables of numbers of any shape, and what you do with them: cut them, combine the
 
 ### Arrays, and pictures of them
 
-An array is a row of numbers in memory and a way to read it. A part of it is another way to read the same numbers, so nothing is copied:
+An array is a row of numbers in memory and a way to read it. narry draws its own arrays:
 """
 
 nbCode:
   import narry
+  import narry/draw
 
   let table = reshape(arange(24), [4, 6])
 
+nbFigure "Twenty-four numbers, read as four rows of six.":
+  draw(table)
+
+nbText: """
+A part of an array is another way to read the same numbers, so nothing is copied:
+"""
+
+nbCode:
   # rows 1 and 2, every second column
   let part = table[1 .. 2, _ | 2]
   echo part
   echo mean(table, axis = 0)
 
 nbText: """
-narry draws its own arrays: `draw` shows which numbers an array reads, and how it jumps from one to the next.
+`draw` can also show the memory: which numbers an array reads, and how it jumps from one to the next.
 """
-
-import narry/draw
 
 nbFigure "Two rows and every second column of the table, drawn by narry: the memory, with the numbers it reads in colour, and under it the array they make.":
   draw(part, memory = true)
@@ -315,8 +322,10 @@ pip install narry
 
 """
 
-nbText: """
+nbText: &"""
 If a coding agent writes the program, give it [the guide for agents](for-agents/).
+
+The last release is {narryVersion}. Names and syntax can still change before 1.0.
 """
 
 nbText: """
@@ -326,16 +335,6 @@ When you want to write a program of your own, the [user guide](guide/) goes from
 """
 
 cardsOf "Use it"
-
-nbText: &"""
-## What to expect
-
-- **Checked against others.** The tests compare narry with what NumPy {pin.numpy} answered, and whole programs, such as a regression, with
-  scikit-learn {pin.scikitLearn} and SciPy {pin.scipy}.
-- **Two compilers.** One source for Nim 2 and for [Nimony](https://github.com/nim-lang/nimony), the new Nim compiler.
-- **Young.** The last release is {narryVersion}. Names and syntax can still change before 1.0.
-
-"""
 
 nbText: &"""
 ## I like it, what now?

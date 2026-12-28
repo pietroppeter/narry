@@ -118,3 +118,11 @@
   kind: steer
   weight: own
   source: 4t2euNDEF7MQ9RLR969K9Z
+- at: 2026-12-28 04:30
+  phase: 6
+  about: docs
+  context: "Fourth look at the preview of the home page: three comments."
+  decision: "Draw the first table too, without its memory. Take out What to expect: not needed now, and not a strong message. The spacing around the signs of a drawing can be fixed later."
+  kind: review
+  weight: own
+  source: RGGFRuSLfSxtn5CJXT4fSm
