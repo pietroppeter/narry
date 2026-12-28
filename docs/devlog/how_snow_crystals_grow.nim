@@ -616,7 +616,7 @@ recording backend. Nothing to change.
 **A symmetric model is not symmetric to the last bit.** We first checked the crystal's six-fold symmetry on its
 masses, and the check failed by one part in a million billion: sums of six floats in a fixed order. The check now
 compares what the model decides (which tiles are crystal) and reports the difference of the masses beside it.
-Carried out: a line in the guidelines of the [Side quests](../../side-quests/) page.
+Carried out: a line in the guidelines of the [Side quests](../../about-side-quests/) page.
 
 **A step of a model like this is about a hundred walks over the floor.** On C a step of Gravner and Griffeath's
 model on {tiles} tiles takes {wholeNumber(micro("c", "step"))} microseconds: `around`, six rolls and five additions, takes

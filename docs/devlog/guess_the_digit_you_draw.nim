@@ -194,7 +194,7 @@ Python runs in a *worker*, a second program beside the page. So you can draw whi
 
 - **Nothing was missing.** The model, the correction and the drawing use only what narry has, and scikit-learn needed no change. A logistic regression would have been the first choice, but in scikit-learn 1.8, the one Pyodide has, it does not take other libraries' arrays yet.
 - **Learning is where narry is slower than NumPy here.** The step that measures narry before 0.3 has a real program to start from: `speed.mjs`, at the end of the page.
-- **Test on data from somewhere else.** {percent("oldAtHome")} of 100 at home was {percent("oldAsDrawn")} abroad. This is now a guideline for [side quests](../../side-quests/).
+- **Test on data from somewhere else.** {percent("oldAtHome")} of 100 at home was {percent("oldAsDrawn")} abroad. This is now a guideline for [side quests](../../about-side-quests/).
 - **What was checked, and where.** The recipe was chosen on 2000 digits, and the numbers above come from {checked["asked"].getInt} others. The figure was tried in Chromium, in the size of a phone, and in Safari on a Mac. The digits it was asked were written with a pen. Nobody has yet measured how it does with fingers on glass.
 
 ## Sources

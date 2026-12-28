@@ -362,7 +362,7 @@ Nothing changes in `src/`. The lessons are filed in the steps of the [roadmap](.
 4. **The names are the ones you guess.** `stack`, `tile`, `linspace`, `logaddexp(0.0, z)` with a plain number: written as in NumPy, and right the first time. One
    was not: `stack([a, b])` takes the brackets alone, `asarray([1.0, 2.0])` wants `@[1.0, 2.0]`. It is in the step that gathers what the phase found awkward.
 5. **A figure that moves must not replace its own buttons.** A button drawn anew between the finger's down and up is never pressed. Here only the
-   picture and the numbers are written again. It is in the [guidelines](../../side-quests/) for side quests.
+   picture and the numbers are written again. It is in the [guidelines](../../about-side-quests/) for side quests.
 
 Two side quests are proposed:
 

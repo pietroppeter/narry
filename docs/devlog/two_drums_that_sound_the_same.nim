@@ -388,7 +388,7 @@ Nothing changes in `src/`. The decompositions had their first use by a program t
    [User guide](../../guide/) says so now.
 3. **A table of a skin is nearly all zeros.** For 825 points it has 680,625 numbers, and at most five in a row are not 0. `eigh` works through all of them and finds all 825 tones, when we wanted a few. SciPy has `eigsh` for this, which only asks what the table does to a
    vector, and that needs no table at all: four slices and a subtraction. It is a good next piece of SciPy, and a side quest below.
-4. **An equality is a better test than a tolerance.** The wrong edge gave tones within 1% of the right ones, and only two things that must be equal could show it. It is now in the guidelines of the [Side quests](../../side-quests/).
+4. **An equality is a better test than a tolerance.** The wrong edge gave tones within 1% of the right ones, and only two things that must be equal could show it. It is now in the guidelines of the [Side quests](../../about-side-quests/).
 
 One side quest is proposed, **The lowest tones of a big drum**: Lanczos' walk finds a few modes without ever writing the table. How large a drum can a browser tune?
 
