@@ -36,6 +36,8 @@ const sitePages* = [
            what: "The design choices behind narry: for each one, what we chose, why, and what follows from it."),
   SitePage(group: "How it is made", title: "Human decisions", href: "human-decisions/", kind: nkDone,
            what: "Coding agents write narry and Pietro directs them. This is the list of what Pietro decided, and of what was left to the agents."),
+  SitePage(group: "How it is made", title: "Effort", href: "effort/", kind: nkDone,
+           what: "What each release of narry took: the tokens the coding agents used, and the hours of attention Pietro gave. Counted again after each release."),
   SitePage(group: "How it is made", title: "How side quests work", href: "about-side-quests/", kind: nkDone,
            what: "A side quest is a post that plays with narry, or tells a piece of the history of arrays. How we choose them, and which come next."),
   SitePage(group: "How it is made", title: "Nim 2 and Nimony", href: "two-compilers/", kind: nkDone,

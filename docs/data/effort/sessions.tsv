@@ -1,0 +1,126 @@
+# The sessions that built narry, one a line. `session` is the end of the address that its commits name; a session without a commit has its title there. `was` holds earlier titles. Read by tools/effort.py.
+kind	title	was	session	start
+coordination	Project coordinator 1		Project coordinator 1	2026-12-23T18:43
+the main line	Build narry, phase by phase	Set up the narry stage; Propose narry project setup	01YPMoangLnsPBQm4jpxo1ZB	2026-12-23T18:50
+research	Research arrays in other languages		01YPMoajLkUwPSRrWzPzXVjR	2026-12-23T21:47
+research	Research the Array API standard		01YPMoajXVANXYMYxSfPAN2F	2026-12-23T21:47
+research	Research arrays and tensors in Nim		01YPMoakD2gSkyPc29XS5tHZ	2026-12-23T21:47
+tools and site	Build the NumPy referee		01YPMoanbPPQ88jZVGJiQdwg	2026-12-23T21:47
+tools and site	Iterate on the site's look	Iterate on the Abaco look	01YPMoanaBhj58oSKcmZ2nDu	2026-12-23T21:47
+coordination	Project coordinator 2		Project coordinator 2	2026-12-24T04:53
+build	Design the array concepts		01YPMoakXvjEUqAJ3k3UPwgQ	2026-12-24T05:15
+side quest	Visualize how arrays work		01YPMoaid5ixUmfJX3L1AfCQ	2026-12-24T07:06
+side quest	Explain why arrays exist		01YPMoaka8RdXmLkuPw98hpQ	2026-12-24T07:49
+build	Build the reference CPU backend		01YPMoajTRKsYxG8uvL3m5ww	2026-12-24T08:30
+research	Research where arrays are used		01YPMoak1vCE2Sn9j3dBwGN8	2026-12-24T08:45
+side quest	Show why arrays have many dimensions		01YPMoajuF6tJCWJk4vQimzw	2026-12-24T08:45
+research	Assess xarray and Zarr for narry		01YPMoam5RoWxPgEC4qbMGFp	2026-12-24T09:52
+build	Add a standard way to draw arrays		01YPMoanYFNrQDLXqBQvrQMB	2026-12-24T10:30
+build	Build the first thirty functions		01YPMoakLm2AyuWdpGaV2iUd	2026-12-24T10:30
+build	Build operators and brackets		01YPMoaj6PnbSGAQeGsi7psj	2026-12-24T11:37
+research	Research docs for agents		01YPMoanWnKjrioC1czPpfc1	2026-12-24T12:18
+research	Research how array formulas are written		01YPMoamTHxDxiVdBSbtsFgw	2026-12-24T12:36
+coordination	Project coordinator 3		Project coordinator 3	2026-12-24T12:58
+side quest	Tell the history of the first arrays		01YPMoamW8r6qoTSXijKwFL3	2026-12-24T13:04
+side quest	Measure whether smaller strides are faster		01YPMoajdTaJ1uYQ94xTPqGB	2026-12-24T13:04
+side quest	Tell how NumPy started		01YPMoakT3Y7D8uka7vMq6E7	2026-12-24T13:04
+tools and site	Build llms.txt and Markdown Reference		01YPMoamzPiRSekfvcjAHahu	2026-12-24T15:15
+build	Open the set of backends		01YPMoakDNGhQt86crKys8Rn	2026-12-24T15:32
+tools and site	Write the user guide		01YPMoanKmnEDiV1LztM64FL	2026-12-24T15:33
+side quest	Measure what a + b * c costs		01YPMoaj7zHik4B1zjK12en2	2026-12-24T15:34
+side quest	Play Game of Life on an array		01YPMoam8myHxB1pGD1agiDd	2026-12-24T16:14
+build	Build random numbers		01YPMoakDvWEVxWCt2NUTiib	2026-12-24T16:29
+tools and site	Track the human decisions		01YPMoamFGt7jYAMB1PtZUSs	2026-12-24T16:56
+build	Finish random numbers		Finish random numbers	2026-12-24T20:50
+coordination	Project coordinator 4		Project coordinator 4	2026-12-24T21:01
+build	Build the remaining elementwise functions		01YPMoanq2BPaXyo6nG4DutG	2026-12-24T22:20
+build	Fill the gaps formulas need		01YPMoan12R3MBZCuanCGf1d	2026-12-24T22:20
+side quest	Draw the Mandelbrot set with arrays		01YPMoaijg6ykeuznA66TaHk	2026-12-24T22:21
+build	Build casts and dtype limits		01YPMoaiQqGtEFdtzxg8NzK1	2026-12-24T22:21
+research	Research indexing with masks		01YPMoajj6ueMfPUYqa4mxBd	2026-12-24T22:21
+research	Research complex numbers for arrays		01YPMoanQmR9j7dBymrnNAVi	2026-12-24T22:46
+build	Build shapes, sets and searching		01YPMoaiM9HCe2KtRLBRDFoG	2026-12-24T22:46
+build	Build indexing with masks and arrays		01YPMoanW2RpfJk4DY4FMj3w	2026-12-24T22:51
+research	Research how array loops get fast		01YPMoakQNoB1TGFrdZuSbSj	2026-12-24T23:03
+side quest	Measure what a small array costs		01YPMoamyEGU6NZ5V2vTrmMV	2026-12-24T23:03
+build	Build complex numbers		01YPMoakk2kM8STAW5PUya62	2026-12-24T23:14
+side quest	Show how arrays handle missing values		01YPMoaiobzMr79uYzhS58D3	2026-12-24T23:29
+build	Remove temporaries from array expressions		01YPMoanRAEwSgBg3nsHpCuM	2026-12-24T23:34
+side quest	Run Iverson's examples again		01YPMoamD2StWQ3j7S4oSbym	2026-12-24T23:44
+side quest	Draw a spectrogram of a sound		01YPMoajk3x7TELjuQYsNup3	2026-12-25T00:01
+build	Speed up array loops		01YPMoam5eTNizcY9WS1eMrk	2026-12-25T00:46
+side quest	Try a plugin that sees whole expressions		01YPMoak7n9zuDprLx69e5Cp	2026-12-25T00:46
+side quest	Show Fortran 90's array language		01YPMoaiSS1yVE7CfvkCwisS	2026-12-25T01:57
+side quest	Heal a picture with missing pixels		01YPMoanDhubP4BSUMd23XoY	2026-12-25T01:58
+research	Research how an optimiser stops		01YPMoakcgyRzywFPSwf96P2	2026-12-25T05:30
+research	Choose a first piece of SciPy		01YPMoan9nWYaBQQURgpmo8Q	2026-12-25T05:30
+tools and site	Keep scikit-learn and SciPy answers		01YPMoajReAvaqXHGgxLx2J8	2026-12-25T05:30
+side quest	Watch a line learn from points		01YPMoajCqV4FfnFjpixPCVL	2026-12-25T05:30
+side quest	Run Iverson's proofs on random arrays		01YPMoaktr55isQicCbiL2zk	2026-12-25T05:30
+coordination	Project coordinator 5		Project coordinator 5	2026-12-25T05:47
+research	Research GPUs for narry	Research releasing narry for Python	01YPMoamdHiVeRttgLkv9ZA9	2026-12-25T06:14
+build	Build SciPy's root finder family		01YPMoaiTcD5kqc3HEY53oDh	2026-12-25T06:21
+build	Build the optimiser for a fit		01YPMoak5J5cdv4RSkNstr1a	2026-12-25T06:37
+release	Write a post for each release	Release narry 0.1 with a Christmas post	01YPMoakGv5wxnBrvrM2NsXW	2026-12-25T06:55
+build	Build a logistic regression like scikit-learn's		01YPMoakpf3RQ39hUg44avyi	2026-12-25T07:13
+research	Measure where a fit spends time		01YPMoaif14dRn9ou5YTQf9U	2026-12-25T07:53
+tools and site	Benchmark narry against NumPy		01YPMoajT4FhsPyNu1PoSgaZ	2026-12-25T09:15
+release	Update Nimony for narry 0.1.1		01YPMoak9oxASGaZcdFFF5bG	2026-12-25T09:58
+tools and site	Show page revisions in review mode		01YPMoanLgrUGnAmB8Y1aRWb	2026-12-25T10:02
+tools and site	Track our upstream debt		01YPMoaiVz6VATbTcZDLHLgD	2026-12-25T12:01
+build	Try Arraymancer as a backend		01YPMoakDmagPviczNRfmbjR	2026-12-25T12:37
+coordination	Project coordinator 6		Project coordinator 6	2026-12-25T14:16
+side quest	Show how a fast matrix product works		01YPMoajBLwR5jjqQU5fLKNJ	2026-12-25T14:40
+build	Build narry as a static library		01YPMoakS6EXsQ8mFkQe3Ge4	2026-12-25T16:23
+side quest	Try narry on a Playdate		01YPMoam2DabQGaotm5GVH94	2026-12-25T17:08
+research	Research array libraries on small devices		01YPMoajnBwXMxFsssMKTMp7	2026-12-25T17:09
+research	Research what to borrow for speed		01YPMoaks2BfDxZH1WpvoRc3	2026-12-25T17:50
+build	Smooth the first lines users type		01YPMoaiVbmnCk4HZUGrHFDK	2026-12-25T17:50
+build	Build the matrix products and views		01YPMoaiW4YopqBFThUMqcQS	2026-12-25T18:09
+build	Speed up table times vector		01YPMoanjaFxQn6Jqf6fcRaX	2026-12-25T18:09
+tools and site	Number posts and their sections		01YPMoaktD7ZyKjXZKaS2eFU	2026-12-25T18:09
+release	Review the Christmas post as a newcomer		Review the Christmas post as a newcomer	2026-12-25T18:19
+side quest	Publish the Playdate snowflake repo		Publish the Playdate snowflake repo	2026-12-25T18:32
+tools and site	Add the Nim forum skill		Add the Nim forum skill	2026-12-25T18:39
+side quest	Research how snow crystals grow		01YPMoaifYoMzEFXQ9BF2WN2	2026-12-25T18:57
+coordination	Project coordinator 7		Project coordinator 7	2026-12-25T22:42
+tools and site	Make the snowflake narry's emoji		01YPMoajS4EE6gFcorMgUSED	2026-12-25T23:21
+side quest	Wrap a JavaScript array library as backend	Research array libraries in JavaScript	01YPMoamgRiywtZ7cmgFkEbn	2026-12-26T00:16
+build	Build the Fourier transforms		01YPMoannqxhchEp8LZdDx7W	2026-12-26T04:38
+side quest	Show two drums that sound alike		01YPMoaimie1v1rw6TYdC3Lh	2026-12-26T04:48
+side quest	Find a lost planet with least squares		01YPMoaiqZa8sqy6N2nxJzn1	2026-12-26T04:48
+side quest	Watch the roots of a polynomial fly		01YPMoajXkHaYtcmk6CikRf8	2026-12-26T04:48
+side quest	Draw a picture in few numbers		01YPMoaik6uEDhY5YX8XGUdP	2026-12-26T04:48
+release	Shorten the install line everywhere		01YPMoanpWRKzSNSQJcwem9a	2026-12-26T05:13
+side quest	Name a song from its sound		01YPMoanxXNXkpYRc8Eo4N2t	2026-12-26T05:48
+coordination	Project coordinator 8		Project coordinator 8	2026-12-26T06:46
+release	Release narry 0.2.0	Rename nimarray to narry	01YPMoandSAg1VuCQgj82c4m	2026-12-26T07:32
+tools and site	Recap what building narry took	Recap the effort up to 0.2.0	01YPMoajzBm71gQd7HqXDi1L	2026-12-26T09:03
+research	Decide where each function lives		01YPMoakfXsUCak9F99rJVRS	2026-12-26T10:45
+research	Research if sparse tables are worth it		01YPMoamQyHmh7rBDGFde1Li	2026-12-26T12:57
+coordination	Project coordinator 9		Project coordinator 9	2026-12-26T15:00
+tools and site	Check narry for memory errors		01YPMoaiumaay1wrw8rqwVSw	2026-12-26T17:34
+tools and site	Group the home page's step tiles		01YPMoaiYUekeSpZzA5a3Did	2026-12-26T17:38
+side quest	Explain what a shader is		01YPMoanbbHgEvxsJsKZYtcs	2026-12-26T17:50
+side quest	Tell the life story of NaN		01YPMoaju3CBuURotVZXCEat	2026-12-26T17:50
+side quest	Research the sound of snow		01YPMoakUT7zKGb3p98sXZpC	2026-12-26T17:59
+side quest	Build a town for the snow globe		01YPMoajmuag1GyffJWAmpzh	2026-12-26T17:59
+side quest	Trace rays through a glass ball		01YPMoao9QUgepAa55y2Bb8Z	2026-12-26T18:08
+side quest	Make snow globe gravity feel real		01YPMoakLg4NUWCWYMhxW1Vd	2026-12-26T18:50
+side quest	Play the game of life on a GPU		01YPMoamJStBkVAqogBqDgbv	2026-12-26T22:04
+side quest	Draw landscapes with distances		01YPMoankmCRQ996K1i1FGv8	2026-12-26T22:04
+side quest	Make a rainbow from one drop		01YPMoanAHmkuoKnNYSz1QVw	2026-12-26T22:04
+coordination	Project coordinator 10		Project coordinator 10	2026-12-27T07:56
+research	Research names for GPU functions on the web		01YPMoanSNRFHSt8fKStHKZE	2026-12-27T10:05
+side quest	Run narry in PyScript		01YPMoakvMc1seEjP5joycf8	2026-12-27T10:39
+research	Review narry's performance before 0.3		01YPMoaiy6FaaU8hhT898MAp	2026-12-27T12:35
+side quest	Build a Python playground for narry		01YPMoajcpsSWyMQAiAqrpSL	2026-12-27T12:49
+side quest	Guess the digit you draw		01YPMoake9GuMWjJ7dGkpkvG	2026-12-27T12:50
+side quest	Type a formula, see its landscape		01YPMoaj42ABznfssiGapQip	2026-12-27T12:50
+side quest	Explore fractals, Mandelbrot and Julia sets		01YPMoakcUp5uaohAcurFnXT	2026-12-27T12:50
+coordination	Project coordinator 11		Project coordinator 11	2026-12-27T16:07
+build	Find why Arraymancer trails NumPy		01YPMoajB3LfffQsqcngWLQ4	2026-12-28T03:40
+tools and site	Make CI fast again		01YPMoakJ9kc6ebJRW9qR3pF	2026-12-28T04:38
+tools and site	Understand why sentences sound like slogans		01YPMoanMSk4G9TgPAs7egPX	2026-12-28T02:09
+tools and site	Check when artifact comments reached Claude		01YPMoanAccmWnpRBwnNQcT3	2026-12-27T19:49
+coordination	Project coordinator 12		Project coordinator 12	2026-12-28T02:07

@@ -1,0 +1,153 @@
+{
+ "about": "What each release of narry took. Written by tools/effort.py, whose first comment says how. Times are UTC. Pietro's part has totals only.",
+ "counted": "2026-12-28T08:00",
+ "commit": "11561f8",
+ "releases": [
+  {
+   "version": "0.1.0",
+   "begins": "2026-12-23T18:43",
+   "ends": "2026-12-25T09:06",
+   "hours": 38.4,
+   "agents": {
+    "threads": 59,
+    "cost_usd": 1085.34,
+    "tokens": {
+     "input": 3425574,
+     "cache_read": 1581490310,
+     "cache_write": 46554459,
+     "output": 7802573
+    },
+    "kinds": {
+     "build": 319.26,
+     "side quest": 228.96,
+     "research": 187.76,
+     "the main line": 111.93,
+     "tools and site": 95.31,
+     "coordination": 83.96,
+     "release": 58.16
+    }
+   },
+   "pietro": {
+    "messages": 135,
+    "reviews": 9,
+    "taps": 11,
+    "hours": {
+     "likely": 8.9,
+     "least": 3.5
+    },
+    "decisions": 180
+   },
+   "merged": 181,
+   "machine_minutes": 1798
+  },
+  {
+   "version": "0.2.0",
+   "begins": "2026-12-25T09:06",
+   "ends": "2026-12-26T12:39",
+   "hours": 27.6,
+   "agents": {
+    "threads": 32,
+    "cost_usd": 708.84,
+    "tokens": {
+     "input": 2729952,
+     "cache_read": 1132099552,
+     "cache_write": 36312878,
+     "output": 4881933
+    },
+    "kinds": {
+     "side quest": 168.8,
+     "the main line": 125.31,
+     "build": 121.53,
+     "tools and site": 97.89,
+     "coordination": 77.14,
+     "research": 73.34,
+     "release": 44.84
+    }
+   },
+   "pietro": {
+    "messages": 131,
+    "reviews": 10,
+    "taps": 6,
+    "hours": {
+     "likely": 6.7,
+     "least": 3.2
+    },
+    "decisions": 107
+   },
+   "merged": 105,
+   "machine_minutes": 5055
+  },
+  {
+   "version": "0.3.0",
+   "begins": "2026-12-26T12:39",
+   "ends": "2026-12-28T03:08",
+   "hours": 38.5,
+   "agents": {
+    "threads": 31,
+    "cost_usd": 623.26,
+    "tokens": {
+     "input": 3476479,
+     "cache_read": 1083225302,
+     "cache_write": 37320781,
+     "output": 4987571
+    },
+    "kinds": {
+     "side quest": 194.36,
+     "the main line": 184.59,
+     "tools and site": 105.44,
+     "research": 58.38,
+     "coordination": 48.49,
+     "release": 32.0
+    }
+   },
+   "pietro": {
+    "messages": 150,
+    "reviews": 6,
+    "taps": 8,
+    "hours": {
+     "likely": 7.4,
+     "least": 3.7
+    },
+    "decisions": 87
+   },
+   "merged": 114,
+   "machine_minutes": 11352
+  },
+  {
+   "version": "since",
+   "begins": "2026-12-28T03:08",
+   "ends": "2026-12-28T08:00",
+   "hours": 4.9,
+   "agents": {
+    "threads": 5,
+    "cost_usd": 69.46,
+    "tokens": {
+     "input": 180953,
+     "cache_read": 134320141,
+     "cache_write": 3955517,
+     "output": 535810
+    },
+    "kinds": {
+     "the main line": 26.04,
+     "build": 14.69,
+     "release": 7.53,
+     "coordination": 7.3,
+     "side quest": 7.05,
+     "tools and site": 6.86
+    }
+   },
+   "pietro": {
+    "messages": 43,
+    "reviews": 3,
+    "taps": 0,
+    "hours": {
+     "likely": 2.0,
+     "least": 0.9
+    },
+    "decisions": 25
+   },
+   "merged": 11,
+   "machine_minutes": 967
+  }
+ ]
+}
