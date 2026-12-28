@@ -332,6 +332,11 @@ pre.drawn + figure.diagram { margin-top: -.6rem; }
 /* a page whose sections have numbers (nbToc numbered): 2, 2.1 */
 .toc.numbered ol { list-style: none; padding-left: 0; }
 .toc.numbered ol ol { padding-left: 1.6rem; }
+/* the contents as one line to open (nbToc folded): the line is a fold's */
+.toc.folded { padding: 0; background: none; border-width: 1px 0; border-radius: 0; }
+.toc.folded ol { columns: 10rem; column-gap: 1.2rem; padding-bottom: .6rem; }
+.toc.folded li { margin: 0; padding: .25rem 0 .25rem 1.6rem; text-indent: -1.6rem; break-inside: avoid; }
+.toc.folded .number { display: inline-block; width: 1.2rem; margin-right: .12rem; text-indent: 0; }
 .toc .number { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: .25rem; }
 main { counter-reset: section; }
 h2.numbered { counter-increment: section; counter-reset: part; }

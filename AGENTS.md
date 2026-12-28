@@ -1123,7 +1123,7 @@ nbSave
   data (`docs/devlog/data/the_look_iterated/looks.json`), with the blocks `nbLooks`,
   `nbLookSpecimen` and `nbFontSample`; the typefaces of the other three (`postFaces` in
   `docs/theme.nim`) are kept for that page only.
-- Every page has a table of contents when it has sections (`nbToc`; `usePost` adds it).
+- Every page has a table of contents when it has sections (`nbToc`; `usePost` adds it). On the home page it is folded, `nbToc(tfolded = true)` (Pietro, 28 December 2026).
 - **The sections of every page are numbered** (Pietro, 26 December 2026: "They should be everywhere"): 2 for a `##` heading, 2.1 for a `###` under it, in the contents
   and at the heading, after its three tiles, so a reader can say *side.19, section 2.1* or *Roadmap, section 3*. `usePage` does it when the page is built: never type a number in
   a heading. The anchors do not change (`#the-memory`). On a living page a number moves when a section is added: link the anchor, and say the number.
