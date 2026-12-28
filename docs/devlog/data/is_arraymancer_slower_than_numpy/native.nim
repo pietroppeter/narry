@@ -100,14 +100,7 @@ proc planetsFused(start, speed: Tensor[T]): float =
   sum(x *. x)
 
 proc bellFused(t: Tensor[T]): float =
-  template at(v: float): float = exp(-0.5 * square((v - 0.1) / 0.7)) / 1.7546
-  let total = t.fold_inline() do:
-    x = at(y)
-  do:
-    x += at(y)
-  do:
-    x += y
-  total / float(t.size)
+  mean(t.map_inline(exp(-0.5 * square((x - 0.1) / 0.7)) / 1.7546))
 
 proc standardiseFused(t: Tensor[T]): float =
   let n = float(t.shape[0])

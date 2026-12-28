@@ -7,7 +7,7 @@ site's Decisions page).
 ## Unreleased
 
 - **The Arraymancer backend is faster**, with the same answers: arrays are no longer copied between it and the CPU backend, a row beside a table takes a faster loop, and
-  with `-d:openmp` a few numbers no longer start every thread. A program needs no edit. Add `-d:avx512` to its flags for a faster matrix product (`tools/arraymancer.sh` does).
+  with `-d:openmp` a few numbers no longer start every thread. A program needs no edit.
 
 ## 0.3.0 (28 December 2026)
 

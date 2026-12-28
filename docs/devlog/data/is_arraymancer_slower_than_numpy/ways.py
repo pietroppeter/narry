@@ -34,10 +34,13 @@ ways = {
     "narry": ([str(built / "narry"), "NAME"], one),
     "bridge": ([str(built / "bridge"), "NAME"], one),
     "bridge mended": ([str(built / "mended"), "NAME"], one),
+    "bridge wide": ([str(built / "mended_wide"), "NAME"], one),      # with -d:avx512, only for processors that have it
     "bridge four": ([str(built / "bridgeopenmp"), "NAME"], awake),
     "bridge mended four": ([str(built / "mended_threads"), "NAME"], awake),
     "plain": ([str(built / "plain_native"), "NAME", "plain"], one),
     "plain fused": ([str(built / "plain_native"), "NAME", "fused"], one),
+    "plain four": ([str(built / "cores_native"), "NAME", "plain"], four),
+    "plain four fused": ([str(built / "cores_native"), "NAME", "fused"], four),
     "native": ([str(built / "native_native"), "NAME", "plain"], one),
     "native fused": ([str(built / "native_native"), "NAME", "fused"], one),
     "fast": ([str(built / "fast_native"), "NAME", "plain"], one),

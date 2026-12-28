@@ -27,11 +27,12 @@ fetch nimlapack https://github.com/SciNim/nimlapack 231430b3d2156f5cbe8fe16bb896
 command=$1
 shift
 # LASER_MAXRANK: a tensor has 6 axes at most, and `tile` in the referee's cases asks for 8.
-# avx512: Arraymancer's product takes in its widest kernels too. It asks the processor before it uses them, so the program runs on any.
+# Not here: -d:avx512, which adds Arraymancer's widest product. It also builds every file of the program for such processors, and on another
+# the program stops with an illegal instruction. Give it for a program that stays on a machine that has AVX-512.
 # gemm_ukernel_*: a file of Arraymancer's product for each family of vector instructions, and the flag its C needs.
 # They are in Arraymancer's own nim.cfg, which a program that uses Arraymancer does not read.
 exec nim "$command" "--path:$deps/Arraymancer/src" "--path:$deps/nimblas" "--path:$deps/nimlapack" \
-  "--path:$here/src" "--path:$here/tests/arraymancer" -d:narryBackends=arraymancer -d:LASER_MAXRANK=8 -d:avx512 \
+  "--path:$here/src" "--path:$here/tests/arraymancer" -d:narryBackends=arraymancer -d:LASER_MAXRANK=8 \
   --gemm_ukernel_sse.always:-msse --gemm_ukernel_sse2.always:-msse2 --gemm_ukernel_sse4_1.always:-msse4.1 \
   --gemm_ukernel_avx.always:-mavx "--gemm_ukernel_avx_fma.always:-mavx -mfma" --gemm_ukernel_avx2.always:-mavx2 \
   "--gemm_ukernel_avx512.always:-mavx512f -mavx512dq" "$@"

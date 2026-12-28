@@ -53,9 +53,9 @@ nbNote &"""
 Pietro asked whether narry's interface is at fault, or the benchmark, because he expected Arraymancer to be the faster one. In short:
 
 1. **By itself, Arraymancer keeps up with NumPy, except in two of our programs.** We wrote twelve of our fourteen programs again with Arraymancer and without narry. On one core the typical one takes {typical("plain")} times NumPy's time when it is written as in NumPy,
-{typical("plain fused")} when it is written as Arraymancer's documentation advises, and {typical("four fused")} with four cores and faster flags as well. The two are a sort and a game of life.
+{typical("plain fused")} when it is written as Arraymancer's documentation advises, {typical("plain four fused")} if it may also use four cores, and {typical("four fused")} with faster flags on top. The two are a sort and a game of life.
 2. **Our benchmark was not fair to it.** The 1.6 on our home page was the time of narry with Arraymancer inside, and in most of those programs the work is done by narry's own code. Only in two of the fourteen does Arraymancer do nearly all of it. Our pages now show only those two under its name.
-3. **Our interface was at fault too.** It copied arrays for no reason, was built without a flag, used a slow loop, and started threads for ten numbers. This is mended.
+3. **Our interface was at fault too.** It copied arrays for no reason, used a slow loop, and started threads for ten numbers. This is mended: the typical program with narry's Arraymancer backend went from {typical("bridge")} times NumPy's time to {typical("bridge mended")} on one core, and from {typical("bridge four")} to {typical("bridge mended four")} on four.
 4. **The claims are true for what they measured**: threads, whole formulas in one loop, and products of whole numbers, in 2020 and before. Since then NumPy has got new code for `exp`, `tanh`, sorting and more.
 """, nkDone, "What we found"
 
@@ -83,20 +83,13 @@ mean(exp(-0.5 * square((x -. 0.1) / 0.7)) / 1.7546)
 Each operation reads a million numbers and writes a million new ones, then the next one starts. The second way is the one that Arraymancer's documentation advises: say what happens to one number, and go over the array once.
 
 ```nim
-template at(v: float): float = exp(-0.5 * square((v - 0.1) / 0.7)) / 1.7546
-let total = x.fold_inline() do:
-  x = at(y)
-do:
-  x += at(y)
-do:
-  x += y
-total / float(x.size)
+mean(x.map_inline(exp(-0.5 * square((x - 0.1) / 0.7)) / 1.7546))
 ```
 
-Nothing is written to memory but the sum. Its author calls it *You Only Loop Once*.
+Now one array is written in place of six. Its author calls it *You Only Loop Once*.
 """
-nbSvg(twelve.board([way("plain", "Plain", "1 core"), way("plain fused", "One loop", "1 core"), way("fast fused", "+ Flags", "1 core"), way("four fused", "+ Flags", "4 cores"), way("numpy four", "NumPy", "4 cores")]),
-  "Arraymancer without narry, beside NumPy on one core: ↑2 is twice as fast, ↓2 takes twice as long, = is within a quarter. *Plain*: one operation after another, as in NumPy. *One loop*: a loop for each whole formula. *+ Flags*: one loop, with -march=native and -ffast-math. The last column is NumPy allowed four cores.")
+nbSvg(twelve.board([way("plain", "Plain", "1 core"), way("plain fused", "One loop", "1 core"), way("plain four fused", "One loop", "4 cores"), way("four fused", "+ Flags", "4 cores"), way("numpy four", "NumPy", "4 cores")]),
+  "Arraymancer without narry, beside NumPy on one core: ↑2 is twice as fast, ↓2 takes twice as long, = is within a quarter. *Plain*: one operation after another, as in NumPy. *One loop*: a loop for each whole formula. *+ Flags*: also with -march=native and -ffast-math. The last column is NumPy allowed four cores.")
 nbHowMade: """
 The programs are in `native.nim`. `build.sh` builds each way, and `ways.py` runs them in turns and stops if two answers differ. The drawing is the one of the page *Benchmark*, on the times in `ways.json`.
 """ & codeOf("native.nim", "bellFused") & codeOf("docs/benchmarks.nim", "board")
@@ -107,7 +100,7 @@ On one core Arraymancer and NumPy are close in most programs. Two are far off, a
 - **The sort** takes {x("plain", "orders")} times as long. Arraymancer calls the sort of Nim's standard library, which compares two numbers at a time. NumPy sorts eight at a time on this processor. narry has the same trouble ({x("narry", "orders")} times).
 - **The game of life** takes {x("plain", "life")} times as long. It shifts a board by one place, twice in each direction, and we wrote that with Arraymancer's `roll`, which cuts the board in slices and puts them together again. Somebody who knows Arraymancer well may write it another way.
 
-Without these two, the typical program takes {typical("plain", ["orders", "life", "spectrogram", "fit"])} times NumPy's time as it is, {typical("plain fused", ["orders", "life"])} in one loop, and {typical("four fused", ["orders", "life"])} with everything. NumPy uses more than one core only for products of tables and
+Without these two, the typical program takes {typical("plain", ["orders", "life", "spectrogram", "fit"])} times NumPy's time as it is, {typical("plain fused", ["orders", "life"])} in one loop, and {typical("plain four fused", ["orders", "life"])} on four cores. NumPy uses more than one core only for products of tables and
 what is built on them, and Arraymancer for every large loop. So Pietro's expectation is right for much of what people do with arrays, if they write it Arraymancer's way.
 
 ## What our benchmark measured
@@ -127,30 +120,27 @@ in a way that gives other digits than NumPy. We put a stopwatch around each side
 
 What is missing to a hundred is the way from one operation to the next, which is most of the time when the arrays hold ten numbers, and work that narry does on plain numbers without asking the backend, as for the 500 equations.
 
-So the 1.6 was mostly about narry. In two programs Arraymancer does more than nine tenths of the work, and only for those does it make sense to put its name on a time. Here they are, with the backend as it was in narry 0.3.0 and as it is now, in milliseconds:
+So the 1.6 was mostly about narry. In two programs Arraymancer does more than nine tenths of the work, and only for those does it make sense to put its name on a time. Here they are, in milliseconds, and beside them Arraymancer without narry, with one loop for the formula:
 
-| | NumPy | 0.3.0, 1 core | now, 1 core | now, 4 cores | narry without it |
+| | NumPy, 1 core | through narry, 1 core | through narry, 4 cores | alone, 1 core | alone, 4 cores |
 |---|---:|---:|---:|---:|---:|
-| One long formula | {ms("numpy", "bell")} | {ms("bridge", "bell")} | {ms("bridge mended", "bell")} | {ms("bridge mended four", "bell")} | {ms("narry", "bell")} |
-| Matrix product | {ms("numpy", "product")} | {ms("bridge", "product")} | {ms("bridge mended", "product")} | {ms("bridge mended four", "product")} | {ms("narry", "product")} |
+| One long formula | {ms("numpy", "bell")} | {ms("bridge mended", "bell")} | {ms("bridge mended four", "bell")} | {ms("plain fused", "bell")} | {ms("plain four fused", "bell")} |
+| Matrix product | {ms("numpy", "product")} | {ms("bridge mended", "product")} | {ms("bridge mended four", "product")} | {ms("plain fused", "product")} | {ms("plain four fused", "product")} |
 
-Even here it is not all that Arraymancer can do. Three things are not available to our backend:
+So even here Arraymancer can do more alone. Three things are not available to our backend:
 
 - **The one loop.** A program that uses narry says `exp(a) / b`, and each operation is asked for by itself. narry has an experiment that joins them, `oneLoop()`, but only on Nimony, where Arraymancer does not run.
-- **The flags.** `-ffast-math` lets the C compiler change the order of additions, use an `exp` that is less exact, and forget that some results are not numbers. narry does not allow it, because it promises NumPy's answers. This flag is most of the difference for the formula when it is in one loop: {ms("plain fused", "bell")} ms without, {ms("fast fused", "bell")} with it.
+- **The flags.** `-ffast-math` lets the C compiler change the order of additions, use an `exp` that is less exact, and forget that some results are not numbers. narry does not allow it, because it promises NumPy's answers. This flag is most of the difference for the formula when it is in one loop: {ms("native fused", "bell")} ms without, {ms("fast fused", "bell")} with it.
 - **OpenBLAS**, a library in assembly for tables of numbers, which NumPy brings along. Above we gave it to Arraymancer, as it expects. The backend does without, so that there is nothing to install, and uses the product that Arraymancer has in Nim.
 
 ## What was wrong in our interface
 
-Looking for the reasons we found four mistakes, all of them ours to avoid. The times are those of narry's programs on this backend.
+Looking for the reasons we found three mistakes, all of them ours to avoid. The times are those of narry's programs on this backend.
 
 **Arrays were copied on the way.** Arraymancer does not do all that narry needs, or does it with other answers than NumPy's, so the backend hands some requests to narry's own CPU backend: sorting, shifting, whole numbers of 32 bits, and more. It copied each array into the memory of the
 CPU backend, and the answer back into a tensor. Now the CPU backend reads the tensor where it is, and the tensor takes over the memory of the answer. Nothing is copied. The game of life is made of such requests, and went from {ms("bridge", "life")} ms to {ms("bridge mended", "life")}.
 
 For the second half, the memory has to be where Arraymancer wants it. Its loops assume that numbers start at an address that is a multiple of 64, because a processor reads those faster. So in a program with this backend, narry's own arrays start there too.
-
-**A flag was missing.** Arraymancer has its own matrix product, written for several kinds of processor. The newest kind it knows has registers that hold eight numbers (AVX-512), and Arraymancer takes that code in only if the program is built with `-d:avx512`. We did not know. When the program runs, it asks the
-processor whether it has such registers, so the flag is safe on any. The product of two tables went from {ms("bridge", "product")} ms to {ms("bridge mended", "product")}.
 
 **One of the loops is slow, and we used it.** To take the mean of each column away from a table, a row has to stand beside every row of the table. Arraymancer's loop for arrays that do not lie in memory one number after the other finds the place of each number by itself, and takes four times as long as narry's. The backend
 now uses narry's loop there. The program that standardises a table went from {ms("bridge", "standardise")} ms to {ms("bridge mended", "standardise")}, and the k-means step from {ms("bridge", "clusters")} to {ms("bridge mended", "clusters")}.
@@ -174,6 +164,9 @@ The template writes a line of C. The author wanted three pieces, a text, the val
 
 The condition is now a piece of text in quotation marks. In C a text counts as true, so all threads start, always. We found this line in the C file of our own program. It cannot give a wrong answer, only a slow one. Our backend asked for an empty tensor each time a number stood beside an array, and each of those started four
 threads. The program with five planets, whose arrays hold ten numbers, took {ms("bridge four", "planets")} ms on four cores and {ms("bridge", "planets")} on one. Now it takes {ms("bridge mended four", "planets")} on four: below 8,192 numbers the backend stays away from those loops.
+
+**One more flag would help, and we left it out.** Arraymancer has a matrix product for processors whose registers hold eight numbers (AVX-512). It is built in only with the flag `-d:avx512`, and with it our product goes from {ms("bridge mended", "product")} ms to {ms("bridge wide", "product")}. We first added the flag for everybody,
+because the program asks the processor before it uses that product. Then the checks of our pull request ran on a processor without such registers, and the program stopped with *illegal instruction*. The flag also reaches the C compiler for all other files, which then uses the wide registers without asking. So it is for programs that stay on a machine that has them.
 
 ## What people say, and when they said it
 
@@ -227,10 +220,10 @@ We made most of these mistakes on the way.
 
 ## What this changes for narry
 
-- The Arraymancer backend is faster, with the same answers: every test passes on it, on one thread and on several, and a checker of memory finds nothing. A program needs no edit. It has to be built with the flags of `tools/arraymancer.sh`, which now has `-d:avx512`.
+- The Arraymancer backend is faster, with the same answers: every test passes on it, on one thread and on several, and a checker of memory finds nothing. A program needs no edit and no new flag.
 - **Under Arraymancer's name our pages show only what Arraymancer computes.** The page [Benchmark](../../benchmark/), the home page and the post [How fast is narry?](../how-fast-is-narry/) had a column for the backend with all fourteen programs, and it is gone.
-- The [page on backends](../../backends/#arraymancers-tensors-as-a-backend) says when to choose it, and how much of the work stays narry's.
-- The line with the quotation marks is on the page [Upstream debt](../../upstream/), with the product of whole numbers. We sent nothing: that is Pietro's choice.
+- The [page on backends](../../backends/) says when to choose it, and how much of the work stays narry's.
+- The line with the quotation marks is on the page [Upstream debt](../../upstream/), with the flag for wide registers and the product of whole numbers. We sent nothing: that is Pietro's choice.
 - What would bring narry closer to NumPy, with or without Arraymancer, is now clear: a sort and an `exp` that take several numbers at a time.
 
 Not checked: other processors. On an Apple one Arraymancer has no fast product, and NumPy uses other code, so the pictures would look different.

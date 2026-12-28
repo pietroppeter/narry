@@ -9,11 +9,13 @@ build() {
   name=$1; shift
   for file in native claims; do $alone "$@" --nimcache:build/am/${name}_${file}_c -o:build/am/${name}_$file $here/$file.nim; done
 }
-build plain & build native -d:native & build fast -d:native --passC:-ffast-math & build threads -d:native --passC:-ffast-math -d:openmp & wait
+build plain & build cores -d:openmp & wait
+build native -d:native & build fast -d:native --passC:-ffast-math & build threads -d:native --passC:-ffast-math -d:openmp & wait
 ours="--hints:off --warnings:off -d:danger tools/bench/programs.nim"
 nim c -o:build/am/narry --nimcache:build/am/narry_c $ours &
 sh tools/arraymancer.sh c -d:onArraymancer -o:build/am/mended --nimcache:build/am/mended_c $ours &
-sh tools/arraymancer.sh c -d:onArraymancer -d:openmp -o:build/am/mended_threads --nimcache:build/am/mended_threads_c $ours & wait
+sh tools/arraymancer.sh c -d:onArraymancer -d:openmp -o:build/am/mended_threads --nimcache:build/am/mended_threads_c $ours &
+sh tools/arraymancer.sh c -d:onArraymancer -d:avx512 -o:build/am/mended_wide --nimcache:build/am/mended_wide_c $ours & wait
 if [ ! -d build/am/before ]; then mkdir -p build/am/before && git archive v0.3.0 | tar -x -C build/am/before; fi
 (cd build/am/before && for flag in "" -d:openmp; do
   sh tools/arraymancer.sh c --skipParentCfg:on -d:onArraymancer $flag -o:../bridge${flag#-d:} --nimcache:../bridge${flag#-d:}_c $ours; done)

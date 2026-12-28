@@ -1,19 +1,19 @@
 {
  "about": "Written by share.sh: for each program on the Arraymancer backend, the part of its time in Arraymancer's own code, and the part in the code of narry that the backend calls.",
  "share": {
-  "planets": {"arraymancer": 0.15331302277945927, "narry": 0.07124564707945744}
-,  "bell": {"arraymancer": 0.9483708268718842, "narry": 0.043898636117464425}
-,  "standardise": {"arraymancer": 0.22147073374517154, "narry": 0.7728747614390319}
-,  "chances": {"arraymancer": 0.524038506133298, "narry": 0.46333465595082535}
-,  "clusters": {"arraymancer": 0.3875399535242909, "narry": 0.6051851696963086}
-,  "over": {"arraymancer": 0.17179873250404426, "narry": 0.8177409699627015}
-,  "orders": {"arraymancer": 0.0070746261632563725, "narry": 0.980522433540185}
-,  "life": {"arraymancer": 0.0, "narry": 0.9742532441764079}
-,  "learn": {"arraymancer": 0.2633965615448846, "narry": 0.7220502835699839}
-,  "product": {"arraymancer": 0.9813975712692454, "narry": 0.014949187044349112}
-,  "solve": {"arraymancer": 0.0, "narry": 0.00027968396771690956}
-,  "spectrogram": {"arraymancer": 0.032164582015367225, "narry": 0.5341900245030308}
-,  "fit": {"arraymancer": 0.7797860176707168, "narry": 0.16773592751342112}
-,  "pca": {"arraymancer": 0.8066046115831559, "narry": 0.18109997484531798}
+  "planets": {"arraymancer": 0.21431479004468457, "narry": 0.05714240992281041}
+,  "bell": {"arraymancer": 0.9483147581908875, "narry": 0.04540247088068967}
+,  "standardise": {"arraymancer": 0.24907484152436868, "narry": 0.7465764236509254}
+,  "chances": {"arraymancer": 0.5618536349843689, "narry": 0.4236406210517976}
+,  "clusters": {"arraymancer": 0.42887708437539995, "narry": 0.5641267322766592}
+,  "over": {"arraymancer": 0.20092092712622678, "narry": 0.7906556651634976}
+,  "orders": {"arraymancer": 0.008582192290887032, "narry": 0.9802812480471823}
+,  "life": {"arraymancer": 0.0, "narry": 0.9726497565514391}
+,  "learn": {"arraymancer": 0.23619107611071546, "narry": 0.749240897909432}
+,  "product": {"arraymancer": 0.9851908218945192, "narry": 0.012173512208922268}
+,  "solve": {"arraymancer": 0.0, "narry": 0.0005479814095569497}
+,  "spectrogram": {"arraymancer": 0.03429438892216644, "narry": 0.5490217572456891}
+,  "fit": {"arraymancer": 0.7985315511016785, "narry": 0.15298899332585403}
+,  "pca": {"arraymancer": 0.8484607432469108, "narry": 0.1398819920591555}
  }
 }
