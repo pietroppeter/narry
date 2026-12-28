@@ -1,0 +1,9 @@
+# The post of 0.3.0, before the release.
+- at: 2026-12-28 02:45
+  phase: 6
+  about: posts
+  context: "The post of 0.3.0 was ready in a preview, with the snow globe at its end, and the release waited for it."
+  decision: "Merge it."
+  kind: grant
+  weight: ok
+  source: 3Df2rKpKuiRTYh9HvqAwXN
