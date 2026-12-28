@@ -27,3 +27,11 @@
   weight: ok
   asked: "Announce 0.3.0 on the Nim forum after the release, or the same day?"
   source: KamRDhkpmAb7CxKNEE9bVG
+- at: 2026-12-28 02:07
+  phase: 6
+  about: posts
+  context: "The post on milestone M7 called GitHub's machines mysterious names, spoke of awkward lines nobody had introduced, and showed code without its output."
+  decision: "Say what the rehearsal is beside CI, explain the change to `full` from the start and show what it prints, and mend an unclear sentence on the home page."
+  kind: review
+  weight: own
+  source: JEnY9Z3Te5HmG93fLkdEC9
