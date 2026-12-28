@@ -1,6 +1,6 @@
-## devlog: 28 Dec 2026 05:45 perf.20 | Is Arraymancer slower than NumPy? | Our home page said that programs with Arraymancer's tensors take 1.6 times NumPy's time, and people expect Arraymancer to be the faster one. Most of that time was spent in our own code. Used by itself, it keeps up with NumPy, and often wins.
+## devlog: 28 Dec 2026 06:15 perf.20 | Is Arraymancer slower than NumPy? | Our home page said that programs with Arraymancer's tensors take 1.6 times NumPy's time, and people expect Arraymancer to be the faster one. Most of that time was spent in our own code. Used by itself, it keeps up with NumPy, and often wins.
 ## kind: performance
-import std/[algorithm, json, math, strformat, strutils]
+import std/[algorithm, json, math, sequtils, strformat, strutils]
 import nimib
 import ../blocks, ../benchmarks
 
@@ -20,9 +20,10 @@ let
     for way, its in timed:
       var by = newJObject()
       for program, passes in its:
-        var rows = newJArray()
-        for ms in passes: rows.add %[ms]
-        by[program] = rows
+        # the middle pass, not the best: the processor has fast moments, and the best is whoever met one
+        var each = passes.mapIt(it.getFloat)
+        sort(each)
+        by[program] = %*[[(each[(each.len - 1) div 2] + each[each.len div 2]) / 2]]
       times[way] = %*{"float64": by}
     Bench(data: %*{"times": times}))
 const tripled = "\"\"\""
@@ -67,7 +68,7 @@ nbText: """
 The home page of narry shows fourteen small programs, each timed beside the same program in NumPy: a game of life, a sort, a step of k-means, a formula over a million numbers. For *the typical program* we divide our time by NumPy's, for
 each program, and take the mean of the ratios (the geometric mean, in which twice as fast and twice as slow cancel out). Below 1, we are faster. On the home page this number was 1.6 with the Arraymancer backend on one core, and 1.25 without it. So Pietro asked why.
 
-Everything here was timed on one machine in the cloud with an Intel processor of 2023 and four cores, with NumPy 2.5.5. Each time is the best of three or four passes, in which the ways to run took turns. Two passes can differ by a tenth or two, so small
+Everything here was timed on one machine in the cloud with an Intel processor of 2023 and four cores, with NumPy 2.5.5. Each time is the middle one of three passes, and of twelve for the matrix product, in which the ways to run took turns. Two passes can differ by a tenth or two, so small
 differences below mean nothing.
 
 ## Arraymancer by itself

@@ -1,6 +1,7 @@
 """Times the programs of the post on one core (and once on four), every way in turn, and writes ways.json beside this file.
 
     python3 ways.py [--passes 3] [--ways a,b]     # after build.sh; three minutes a pass, nothing else running
+    python3 ways.py --more product --passes 12    # more passes of one program, beside the ones there are
 
 A way is a program that prints `name | best ms | middle ms | runs | answer`. The ways take turns and the whole is repeated, so that
 a slow minute of the machine is nobody's. It stops when two ways give different answers."""
@@ -17,6 +18,7 @@ built = root / "build" / "am"
 options = argparse.ArgumentParser()
 options.add_argument("--passes", type=int, default=3)
 options.add_argument("--ways", default="")
+options.add_argument("--more", default="")
 asked = options.parse_args()
 one = {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"}
 four = {"OPENBLAS_NUM_THREADS": "4", "OMP_NUM_THREADS": "4", "OMP_WAIT_POLICY": "passive"}
@@ -57,8 +59,11 @@ programs = "planets bell standardise chances clusters over orders life learn pro
 ours = ["numpy", "numpy four", "narry", "bridge", "bridge mended", "bridge four", "bridge mended four"]
 file = here / "ways.json"
 times = json.loads(file.read_text())["times"] if file.exists() else {}
-for name in ways:
-    times[name] = {}
+if asked.more:
+    programs = asked.more.split(",")
+else:
+    for name in ways:
+        times[name] = {}
 answers = {}
 for again in range(asked.passes):
     for program in programs:
