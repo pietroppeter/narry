@@ -1,0 +1,17 @@
+# The announcement of 0.3.0 on the Nim forum, and the home page beside it.
+- at: 2026-12-28 13:28
+  phase: 7
+  about: docs
+  context: "How it was built, on the home page, counted the steps and the side quests of each phase, and not all of them together."
+  decision: "Say there too how many steps and how many side quests are done in all."
+  kind: steer
+  weight: own
+  source: 21Y2DxdSLPQcjG1Qm6v1HU
+- at: 2026-12-28 13:29
+  phase: 7
+  about: roadmap
+  context: "The line under the phase The first months said that names stop changing with version 1.0."
+  decision: "Do not mention 1.0 there."
+  kind: steer
+  weight: own
+  source: U6pKgUHbpFgEyMzitTn6Aq
