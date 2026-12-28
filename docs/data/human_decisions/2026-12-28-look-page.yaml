@@ -14,3 +14,11 @@
   kind: steer
   weight: own
   source: K4LataYf1hdeEzFb9QbHS9
+- at: 2026-12-28 12:36
+  phase: 7
+  about: look
+  context: "The look showed a phase of the roadmap as an example that did not unfold, and said that it does on other pages."
+  decision: "The example unfolds as on the home page."
+  kind: steer
+  weight: own
+  source: Jm7RZTmEnFMCVS5KJr7HRf

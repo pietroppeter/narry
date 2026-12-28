@@ -5,7 +5,7 @@
 import std/[algorithm, os, sequtils, sets, strformat, strutils, tables]
 import nimib
 import tabelline, tabelline/nimib
-import blocks, theme, library, highlighter
+import blocks, site, theme, library, highlighter
 import narry, narry/draw
 
 # The blocks this page does not show, and where to see each.
@@ -288,11 +288,10 @@ block:
 
 nbText: """
 The home page and the [Roadmap](../roadmap/) draw a phase of the work as a sheet with a small tile for each step (`nbPhases`): full when it is done, half full while somebody
-works on it, an outline before. On those pages a press unfolds the sheet.
+works on it, an outline before. A press unfolds the sheet, and each tile flies to its row. This is the latest phase of the roadmap.
 """
-nbPhases @[PhaseTile(title: "A phase, for example", gives: "What it gives", href: "../roadmap/", status: stStarted,
-  steps: @[("research", stDone, "", "", ""), ("plan", stDone, "", "", ""), ("build", stDone, "", "", ""), ("build", stStarted, "", "", ""),
-           ("tooling", stPlanned, "", "", ""), ("release", stPlanned, "", "", "")])]
+nbPhases loadRoadmap().filterIt(it.steps.len > 0)[^1 .. ^1].atAGlance("../roadmap/", unfold = true), "../devlog/"
+nbAppScript "phases_app.nim"
 
 # >>> only narry
 nbText "The page [Side quests](../side-quests/) shows posts with a picture each (`nbGallery`)."
@@ -427,8 +426,7 @@ block:
 
 # >>> only narry
 nbText: """
-Four more are seen on pages of their own: the band of squares that moves at the top of the [home page](../) (`docs/band_app.nim`), the tiles of a phase that fly to their
-place in the list (`docs/phases_app.nim`, on the [Roadmap](../roadmap/)), a figure that fills the whole screen of a phone
+Three more are seen on pages of their own: the band of squares that moves at the top of the [home page](../) (`docs/band_app.nim`), a figure that fills the whole screen of a phone
 ([A map of Julia sets](../devlog/a-map-of-julia-sets/)), and Python that runs in the page (the [Playground](../playground/)).
 """
 # <<< only narry
