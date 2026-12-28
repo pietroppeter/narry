@@ -1,0 +1,17 @@
+# Why the checks were slow, and the post that tells it.
+- at: 2026-12-28 04:38
+  phase: 7
+  about: framework
+  context: "A pull request waited about eight minutes for its automatic checks, and less than one on the first day."
+  decision: "Have a thread find out what happened to the checks."
+  kind: start
+  weight: own
+  source: 5eFX4shXMh9LQUKAZNbpjF
+- at: 2026-12-28 05:05
+  phase: 7
+  about: posts
+  context: "The checks were being made faster, and the plan was to say it in the pull request."
+  decision: "Write a tooling post about it, with the history of the checks, what happened, and how much machine time they used."
+  kind: start
+  weight: own
+  source: UNU63PUM3fZAweCxq2cQhU

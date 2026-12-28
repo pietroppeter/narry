@@ -5,7 +5,8 @@
 ## a post do not meet in this file.
 import std/[macros, os, algorithm, strutils]
 {.warning[UnusedImport]: off.}
-import index, guide, for_agents, in_python, playground, roadmap, coverage, benchmark, api, backends, side_quests, two_compilers, upstream, switches, agents, decisions, human_decisions
+import scripts   # not a page: compiles the programs of the interactive figures, all at once, before the pages need them
+import index, guide, for_agents, in_python, playground, roadmap, coverage, benchmark, api, backends, side_quests, about_side_quests, two_compilers, upstream, switches, agents, decisions, human_decisions
 import llms   # not a page: the files for agents (llms.txt, the Reference in Markdown and JSON)
 import devlog/index as devlogIndex
 

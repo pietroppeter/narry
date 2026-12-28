@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const docs = fileURLToPath(new URL("../../../", import.meta.url));
 const { loadPyodide } = await import(docs + "assets/pyodide/pyodide.mjs");
 const python = await loadPyodide();
-await python.loadPackage(docs + "assets/pyodide/narry-0.2.1-py3-none-pyemscripten_2026_0_wasm32.whl", { messageCallback() {}, checkIntegrity: false });
+await python.loadPackage(docs + "assets/pyodide/narry-0.3.0-py3-none-pyemscripten_2026_0_wasm32.whl", { messageCallback() {}, checkIntegrity: false });
 python.runPython(readFileSync(docs + "playground/playground.py", "utf8"));
 const start = python.globals.get("start"), more = python.globals.get("more");
 const rows = [];

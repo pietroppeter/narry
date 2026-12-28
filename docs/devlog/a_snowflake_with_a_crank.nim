@@ -1,6 +1,6 @@
 ## devlog: 25 Dec 2026 AR side.17 | A snowflake with a crank | A snow crystal that grows as you turn a crank, on a screen of black and white pixels. The same code runs in this page and on a Playdate, a small game console, and the crystal is NumPy's to the last bit.
 ## kind: side
-import std/[base64, json, math, strformat, strutils]
+import std/[json, math, strformat, strutils]
 import nimib
 import ../blocks
 import data/a_snowflake_with_a_crank/[check, still]
@@ -9,11 +9,6 @@ nbInit
 nb.usePost(toc = false)      # the crank comes first, then the contents
 let measured = parseFile(docsDir / "devlog" / "data" / "how_small_can_narry_get" / "measured.json")["crystal"]
 proc millions(dtype: string): string = formatFloat(measured[dtype]["instructions"].getFloat / 1e6, ffDecimal, 1)
-proc photo(file, label: string; wide, high: int): string =
-  ## A JPEG file as an SVG of its own.
-  let jpeg = readFile(docsDir / "devlog" / "data" / "a_snowflake_with_a_crank" / file)
-  &"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {wide} {high}\" width=\"{wide}\" role=\"img\" aria-label=\"{label}\">" &
-    &"<image width=\"{wide}\" height=\"{high}\" href=\"data:image/jpeg;base64,{encode(jpeg)}\"/></svg>"
 let console = parseFile(docsDir / "devlog" / "data" / "a_snowflake_with_a_crank" / "on_the_console.json")
 proc timings(): string =
   result = "| A step | On the console | Instructions |\n|---|---|---|\n"
@@ -110,7 +105,7 @@ The crank says how many degrees it has moved since the last time, and six degree
 The whole program, narry included, is a file of 231 KB as a Mac made it with Nim 2.4.2 and the SDK's own C compiler. In the Simulator a step takes 5 ms, on a Mac. On a real console it took much longer.
 """
 
-nbSvg(photo("console.jpg", "A yellow Playdate in a hand, its crank out. On the screen a white crystal with six arms, and beside it: narry, 510 steps, 8.2 ms a step, 5 ms to paint", 1100, 952),
+nbSvg(photoSvg("a_snowflake_with_a_crank/console.jpg", "A yellow Playdate in a hand, its crank out. On the screen a white crystal with six arms, and beside it: narry, 510 steps, 8.2 ms a step, 5 ms to paint", 1100, 952),
   "The crystal of *narry*, complete, on Pietro's Playdate. The photograph is Pietro's.")
 
 nbText: """

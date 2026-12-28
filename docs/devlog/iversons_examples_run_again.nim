@@ -441,7 +441,7 @@ Nothing changes in `src/`. The lessons are carried out or filed:
    agree with this one, and be faster.
 4. **No operators that take functions.** A `reduce` or an inner product with any Nim function would follow APL, but it
    would not be in the standard, and a backend could not run a function it does not know. We leave it out.
-5. **A text that prints its answers is a referee.** The [guidelines of side quests](../../side-quests/) say so now.
+5. **A text that prints its answers is a referee.** The [guidelines of side quests](../../about-side-quests/) say so now.
 
 Two side quests are proposed:
 

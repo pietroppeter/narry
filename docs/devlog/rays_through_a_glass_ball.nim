@@ -291,7 +291,7 @@ The Mac is a slice of a shared machine, and its times move from run to run. An i
 nbText: """
 ## What this taught narry
 
-- **Look for a case whose answer is nothing.** A second program written by the same hand agrees with the mistakes of the first. A ball that must be invisible does not. It is now in the [guidelines for side quests](../../side-quests/).
+- **Look for a case whose answer is nothing.** A second program written by the same hand agrees with the mistakes of the first. A ball that must be invisible does not. It is now in the [guidelines for side quests](../../about-side-quests/).
 - **A formula with many steps is where whole arrays lose**: every step goes through memory. The step that joins a formula into one kernel, first for the GPU, is the one to try this tracer on again.
 - **Vectors go in columns**, a row for all the x. A program that keeps its points as rows of three, as most data comes, takes from two to four times as long on narry's own backend. Arraymancer minds much less.
 - Nothing was missing from the library: the tracer needed no function that narry does not have.
