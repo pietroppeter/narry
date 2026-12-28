@@ -92,7 +92,7 @@ nbAppScript "band_app.nim"
 nbText: """
 ## What is narry?
 
-Tables of numbers of any shape, and what you do with them: cut them, combine them, solve them, listen to them. If you know NumPy, you know most of the names already.
+An array is a table of numbers: a photo, a sound, the results of an experiment. narry has the functions to cut arrays, combine them and compute with them. Most have the same names as in NumPy, and they give the same results.
 
 ### Arrays, and pictures of them
 
