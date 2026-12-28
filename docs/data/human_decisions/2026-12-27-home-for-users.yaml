@@ -158,3 +158,11 @@
   kind: design
   weight: own
   source: 36hTeKiuHMU1CKWzp6f26k
+- at: 2026-12-28 05:16
+  phase: 6
+  about: speed
+  context: "In the table of speed NumPy ran on one core beside Arraymancer on four, and the header had several horizontal lines."
+  decision: "Show NumPy on four cores too, and make the table lighter: no lines in the header."
+  kind: design
+  weight: own
+  source: 2sBEDsxTWZ4UoUX3pYvsMx
