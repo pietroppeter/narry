@@ -126,3 +126,11 @@
   kind: review
   weight: own
   source: RGGFRuSLfSxtn5CJXT4fSm
+- at: 2026-12-28 04:42
+  phase: 6
+  about: docs
+  context: "The first paragraph of the home page told readers that if they know NumPy, they know most names already."
+  decision: "The point is not that readers know NumPy: most people who use Nim do not, and most who use Python will not look for narry. The point is that narry builds on a standard and on a reference."
+  kind: steer
+  weight: own
+  source: UPpV2JzfB9vwksVWLA4y5G

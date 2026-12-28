@@ -92,7 +92,12 @@ nbAppScript "band_app.nim"
 nbText: """
 ## What is narry?
 
-An array is a table of numbers: a photo, a sound, the results of an experiment. narry has the functions to cut arrays, combine them and compute with them. Most have the same names as in NumPy, and they give the same results.
+An array is a table of numbers: a photo, a sound, the results of an experiment. narry has the functions to cut arrays, combine them and compute with them.
+
+We did not have to invent these functions, or guess what they should answer:
+
+- **A standard to follow.** NumPy, PyTorch, JAX and other Python libraries agreed on one list of functions, with their names and what each must do: the [Python array API standard](https://data-apis.org/array-api/latest/). narry follows it.
+- **A reference to check against.** NumPy has computed with arrays for twenty years. The tests compare narry with NumPy's answers to thousands of calls, and when the two differ, narry is wrong.
 
 ### Arrays, and pictures of them
 
@@ -203,9 +208,7 @@ narry's loops can also be compiled once, into a static library with a C interfac
 
 `pip install narry` gives Python the same arrays, with no need of Nim.
 
-NumPy, PyTorch, JAX and other Python libraries agreed on one list of functions, with their names and what each must do: the
-[Python array API standard](https://data-apis.org/array-api/latest/). narry follows that list, in Nim and in Python, and has {done} of its {wanted} names. So a program you know how to write
-in Python is written the same way in Nim. And it gives the same values as NumPy: when the two differ, narry is wrong. The tests compare them, function by function:
+The standard was written for Python, so the names are the same there. narry has {done} of its {wanted} functions and other names. Here are NumPy and narry on the same lines:
 """
 
 narryInPython()
