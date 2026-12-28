@@ -150,3 +150,11 @@
   kind: steer
   weight: own
   source: 5GZjdQbTHhT3oou8NUoGAM
+- at: 2026-12-28 05:07
+  phase: 6
+  about: speed
+  context: "The table of speed had two columns, 1 core and 4 cores, and only the text above said that they were Arraymancer."
+  decision: "Name Arraymancer in the table's header, over the two columns, with tabelline."
+  kind: design
+  weight: own
+  source: 36hTeKiuHMU1CKWzp6f26k

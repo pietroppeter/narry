@@ -1,6 +1,7 @@
 ## The home page, docs/index.html: what narry is, by what each phase of the work brought, how to start, and how it was built.
 import std/[json, os, strformat, strutils]
 import nimib
+import tabelline, tabelline/nimib
 import blocks, site, python, benchmarks
 import devlog/data/narry_0_1/app as flake
 from review import nbVersion, newNbVersion
@@ -19,12 +20,14 @@ const
   cores: Way = ("arraymancer threads", "float64", "numpy", "", "")
 let speed = readBench(docsDir / "data" / "whole" / "cloud.json")
 proc x(w: Way): string = short(speed.wholeTypical(w))
-proc row(program: string, ways = @[own]): string =
-  ## A program under each way to run it. Arraymancer's columns stay empty where narry's own code does the work on its
-  ## backend (Pietro, 28 December 2026: be fair to Arraymancer).
-  var cells = @[short(speed.ms("numpy", "float64", program))]
-  for w in [own, tensors, cores]: cells.add (if w in ways: short(speed.ms(w.name, w.dtype, program)) else: "")
-  cells.join(" | ")
+type Speed = object
+  program, numpy, narry, one, four: string
+proc row(title, program: string, inside = false): Speed =
+  ## A program under each way to run it. Arraymancer's columns have a figure where its own code does the work (`inside`), and
+  ## stay empty where narry's does on its backend (Pietro, 28 December 2026: be fair to Arraymancer).
+  proc ms(w: Way): string = short(speed.ms(w.name, w.dtype, program))
+  result = Speed(program: title, numpy: short(speed.ms("numpy", "float64", program)), narry: ms(own))
+  if inside: (result.one, result.four) = (ms(tensors), ms(cores))
 
 nbInit
 nb.doc.filename = docsDir / "index.html"
@@ -262,16 +265,20 @@ nbText: &"""
 
 Being the fastest is not a goal of narry: its own loops stay small, and need no other library. It can be the goal of a backend that you plug in.
 
-After four days of work, on fourteen small programs that people write with arrays, a program with narry typically takes {x(own)} times NumPy's time. Here are four of them, in milliseconds. The last two columns are narry with [Arraymancer as its backend](devlog/arraymancer-as-a-backend/), on one core and on four. They are empty where the work is still done by narry's own code:
+After four days of work, on fourteen small programs that people write with arrays, a program with narry typically takes {x(own)} times NumPy's time. Here are four of them, in milliseconds. The columns under *Arraymancer* are narry with [Arraymancer as its backend](devlog/arraymancer-as-a-backend/), on one core and on four. They are empty where the work is still done by narry's own code:
+"""
 
-| | NumPy | narry | 1 core | 4 cores |
-|---|---|---|---|---|
-| Matrix product | {row("product", @[own, tensors, cores])} |
-| Long formula | {row("bell", @[own, tensors, cores])} |
-| 500 equations | {row("solve")} |
-| Sort and count | {row("orders")} |
-| **All fourteen** | **1** | **{x(own)}** | | |
+let speeds = @[row("Matrix product", "product", inside = true), row("Long formula", "bell", inside = true), row("500 equations", "solve"),
+  row("Sort and count", "orders"), Speed(program: "**All fourteen**", numpy: "**1**", narry: "**" & x(own) & "**")]
+let speedTable = tabella(speeds):
+  colsLabel {"program": "", "numpy": "NumPy", "narry": "narry", "one": "1 core", "four": "4 cores"}
+  tabSpanner("Arraymancer", columns = ["one", "four"])
+  colsAlign(alRight, ["numpy", "narry", "one", "four"])
+  fmtMarkdown ["program", "numpy", "narry"]
+  optCssTheme()
+nbTable speedTable
 
+nbText: """
 The last row counts NumPy as 1. NumPy and narry use one core, on a machine in the cloud: tables of side 500, and a million numbers. [How fast is narry?](devlog/how-fast-is-narry/) has the rest: a Mac, a GPU, a web page, and what is still slow.
 
 """
