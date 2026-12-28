@@ -109,7 +109,7 @@ array is turned, so that time runs to the right, and equal neighbours become one
 """ & codeOf("picture.nim", "levels", "picture") & """
 
 **4. The sound you hear** is the same array, written as a WAV file in memory and handed to the browser. The line over the picture asks the sound how far it is:
-""" & codeOf("loudspeaker.nim", "wav", "playSamples") & """
+""" & codeOf("docs/figures/loudspeaker.nim", "wav", "playSamples") & """
 
 The picture with names and the equalizer, further down, are made by the same `picture`.
 

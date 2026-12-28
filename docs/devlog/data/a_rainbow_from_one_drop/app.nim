@@ -6,6 +6,7 @@ from std/math import sin, cos, tan, sqrt, PI
 import narry
 import ../rays_through_a_glass_ball/tracer
 import rainbow
+import ../../../figures/controls
 
 proc one(x: float): string = formatFloat(x, ffDecimal, 1)
 proc whole(x: float): string = $int(x + 0.5)
@@ -114,14 +115,9 @@ proc whereItEnters(percent: int): string =
   if percent < 15: "through the middle" elif percent > 985: "at the very rim" else: "<b>" & $(percent div 10) & "%</b> of the way to the rim"
 
 proc dropPanel*(percent, bounces: int): string {.raises: ArrayError.} =
-  result = "<div class=\"app-buttons app-of\"><span>The light bounces</span>"
-  for (k, name) in [(1, "once"), (2, "twice")]:
-    result.add "<button type=\"button\" data-bounces=\"" & $k & "\"" & (if k == bounces: " class=\"app-on\" aria-pressed=\"true\"" else: " aria-pressed=\"false\"") &
-      ">" & name & "</button>"
-  result.add "</div><div class=\"app-drawing\" data-drop>" & dropDrawing(percent, bounces) & "</div>" &
-    "<div class=\"app-scale\"><p><b>Where the ray enters the drop</b> <span data-now>" & whereItEnters(percent) & "</span></p>" &
-    "<input type=\"range\" min=\"0\" max=\"1000\" step=\"5\" value=\"" & $percent & "\" aria-label=\"Where the ray enters the drop\">" &
-    "<p class=\"app-ends\"><span>middle</span><span>rim</span></p></div>" &
+  choice("bounces", {"1": "once", "2": "twice"}, $bounces, "The light bounces") &
+    "<div class=\"app-drawing\" data-drop>" & dropDrawing(percent, bounces) & "</div>" &
+    slider("Where the ray enters the drop", 0, 1000, float(percent), now = whereItEnters(percent), step = 5, left = "middle", right = "rim") &
     "<p class=\"app-facts\" data-facts>" & dropFacts(percent, bounces) & "</p>" &
     "<p class=\"app-title\">Where each ray is seen <span>degrees from the shadow of your head</span></p>" &
     "<div class=\"app-drawing\" data-graph>" & turnGraph(percent, bounces) & "</div>" &
@@ -161,15 +157,10 @@ proc skyFacts*(sun: int): string {.raises: ArrayError.} =
 
 proc skyPanel*(sun: int; still: string): string {.raises: ArrayError.} =
   ## `still` is the picture for that sun, made when the page is built.
-  result = "<p class=\"app-facts\" data-facts>" & skyFacts(sun) & "</p><div class=\"app-photo\"><div data-sky>" & still & "</div><div class=\"app-lines\" data-over>" & overSky(sun) &
-    "</div></div><div class=\"app-scale\"><p><b>The sun behind you: how high it stands</b> <span data-now>" & sunWords(sun) & "</span></p>" &
-    "<input type=\"range\" min=\"0\" max=\"60\" value=\"" & $sun & "\" aria-label=\"How high the sun stands, in degrees\">" &
-    "<p class=\"app-ends\"><span>sunset</span><span>high</span></p></div>" &
-    "<div class=\"app-buttons app-of\"><span>Show</span>"
-  for (name, words) in [("both", "both"), ("once", "one bounce"), ("twice", "two bounces")]:
-    result.add "<button type=\"button\" data-light=\"" & name & "\"" & (if name == "both": " class=\"app-on\" aria-pressed=\"true\"" else: " aria-pressed=\"false\"") &
-      ">" & words & "</button>"
-  result.add "</div>"
+  "<p class=\"app-facts\" data-facts>" & skyFacts(sun) & "</p><div class=\"app-photo\"><div data-sky>" & still & "</div><div class=\"app-lines\" data-over>" & overSky(sun) &
+    "</div></div>" & slider("The sun behind you: how high it stands", 0, 60, float(sun), now = sunWords(sun), left = "sunset", right = "high",
+                            spoken = "How high the sun stands, in degrees") &
+    choice("light", {"both": "both", "once": "one bounce", "twice": "two bounces"}, "both", "Show")
 
 # ---- The two bows, straightened
 
@@ -210,16 +201,8 @@ when defined(js) and isMainModule:
   proc put(b: Bytes; i: int; x: float) {.importjs: "#[#] = #".}
   proc size(canvas: Element; w, h: int) {.importjs: "(function(c, w, h) { c.width = w; c.height = h; })(#, #, #)".}
   proc drawScaled(c: Context; other: Element; w, h: int) {.importjs: "#.drawImage(#, 0, 0, #, #)".}
-  proc valueOf(e: Element): int {.importjs: "(+#.value)".}
-  proc closest(e: Element; what: cstring): Element {.importjs: "#.closest(#)".}
 
   proc part(root: Element; name: string): Element = root.querySelector(cstring("[data-" & name & "]"))
-  proc press(root, button: Element; kind: string) =
-    ## Marks one button of a row, and no other.
-    for other in root.querySelectorAll(cstring("[data-" & kind & "]")):
-      let on = other == button
-      other.setAttribute("class", if on: cstring"app-on" else: cstring"")
-      other.setAttribute("aria-pressed", if on: cstring"true" else: cstring"false")
   proc soon(waiting: ref bool; show: proc ()) =
     ## Draws once before the next picture of the screen, however often it was asked.
     if not waiting[]:
@@ -232,19 +215,16 @@ when defined(js) and isMainModule:
     var bounces = 1
     let waiting = new bool
     proc show() =
-      let percent = root.querySelector("input").valueOf
+      let percent = root.querySelector("input").wholeValue
       root.part("now").innerHTML = cstring(whereItEnters(percent))
       root.part("drop").innerHTML = cstring(dropDrawing(percent, bounces))
       root.part("graph").innerHTML = cstring(turnGraph(percent, bounces))
       root.part("facts").innerHTML = cstring(dropFacts(percent, bounces))
       root.part("note").innerHTML = cstring(dropNote(percent, bounces))
     root.addEventListener("input", proc (ev: Event) = soon(waiting, show))
-    root.addEventListener("click", proc (ev: Event) =
-      let button = Element(ev.target).closest("[data-bounces]")
-      if button != nil:
-        bounces = parseInt($button.getAttribute("data-bounces"))
-        root.press(button, "bounces")
-        show())
+    root.whenChosen("bounces", proc (value: string) =
+      bounces = parseInt(value)
+      show())
 
   proc skies(root: Element) =
     const rows = 320
@@ -280,7 +260,7 @@ when defined(js) and isMainModule:
         place.innerHTML = ""
         place.appendChild(canvas)
         ready = true
-      let sun = root.querySelector("input").valueOf
+      let sun = root.querySelector("input").wholeValue
       paint(small, quick, float(sun))
       canvas.getContext().drawScaled(small, columns, rows)
       inc latest
@@ -291,16 +271,13 @@ when defined(js) and isMainModule:
       root.part("now").innerHTML = cstring(sunWords(sun))
       root.part("facts").innerHTML = cstring(skyFacts(sun))
     root.addEventListener("input", proc (ev: Event) = soon(waiting, show))
-    root.addEventListener("click", proc (ev: Event) =
-      let button = Element(ev.target).closest("[data-light]")
-      if button != nil:
-        if not ready: show()
-        table = skyTable((case $button.getAttribute("data-light")
-          of "once": {oneBounce}
-          of "twice": {twoBounces}
-          else: {offTheDrop, oneBounce, twoBounces}), like, rays = 1500)
-        root.press(button, "light")
-        show())
+    root.whenChosen("light", proc (value: string) =
+      if not ready: show()
+      table = skyTable((case value
+        of "once": {oneBounce}
+        of "twice": {twoBounces}
+        else: {offTheDrop, oneBounce, twoBounces}), like, rays = 1500)
+      show())
 
   for root in document.querySelectorAll(".app[data-app=\"drop\"]"): drops(root)
   for root in document.querySelectorAll(".app[data-app=\"sky\"]"): skies(root)

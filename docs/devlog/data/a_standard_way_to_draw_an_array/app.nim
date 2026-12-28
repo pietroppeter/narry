@@ -5,6 +5,7 @@
 import std/[dom, strutils]
 import narry
 import narry/draw
+import ../../../figures/controls
 
 type
   Choice = object
@@ -92,14 +93,6 @@ proc render(e: Explorer) =
       "<button type=\"button\" class=\"app-back\" data-do=\"reset\">start over</button>"
   html.add "</div>"
   e.root.innerHTML = html.cstring
-
-proc attr(node: Element; name: string): string =
-  ## The attribute `name` of the element or of the nearest one around it that has it.
-  var n = node
-  while n != nil and n != document.documentElement:
-    if n.hasAttribute(name.cstring): return $n.getAttribute(name.cstring)
-    n = Element(n.parentNode)
-  result = ""
 
 proc press(e: Explorer; target: Element) =
   let what = target.attr("data-do")

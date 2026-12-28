@@ -3,6 +3,7 @@
 import std/[dom, math]
 import narry
 import crystal, screen
+import ../../../figures/controls
 
 const
   edge = 60
@@ -87,7 +88,7 @@ proc tick(c: Console) =
     c.owed = 0
     if c.alone:
       c.alone = false
-      c.root.querySelector("[data-do=\"alone\"]").classList.remove("app-on")
+      c.root.querySelector("[data-do=\"alone\"]").turn(false)
   if c.dirty: c.show()
   c.dirty = false
 
@@ -103,19 +104,19 @@ proc press(c: Console; what: string) =
     if what == "air": c.air = not c.air
     else: c.alone = not c.alone and not c.flake.done
     c.dirty = true
-    let button = c.root.querySelector(cstring("[data-do=\"" & what & "\"]"))
-    if (if what == "air": c.air else: c.alone): button.classList.add("app-on") else: button.classList.remove("app-on")
+    c.root.querySelector(cstring("[data-do=\"" & what & "\"]")).turn(if what == "air": c.air else: c.alone)
   else: discard
 
 proc main() =
   for root in document.querySelectorAll(".app[data-app=\"crank\"]"):
     let c = Console(root: root)
-    root.innerHTML = """<div class="app-console"><canvas class="app-screen" width="400" height="240" role="img"
+    root.innerHTML = cstring("""<div class="app-console"><canvas class="app-screen" width="400" height="240" role="img"
 aria-label="A snow crystal on a black and white screen"></canvas><svg class="app-crank" viewBox="0 0 120 120" role="slider" tabindex="0"
 aria-label="The crank: turn it to grow the crystal" aria-valuemin="0" aria-valuemax="4000" aria-valuenow="0"><circle cx="60" cy="60" r="54"/><g><path
 d="M60 60V20"/><circle cx="60" cy="20" r="14"/></g><circle cx="60" cy="60" r="7"/></svg></div><div class="app-buttons"><button type="button" data-do="before"
 aria-label="The name before">◀</button><button type="button" data-do="next" aria-label="The next name">▶</button><button type="button"
-data-do="new">A: a new one</button><button type="button" data-do="air">B: the water</button><button type="button" data-do="alone">turn it for me</button></div>"""
+data-do="new">A: a new one</button>""" &
+      switchButton("data-do=\"air\"", "B: the water", false) & switchButton("data-do=\"alone\"", "turn it for me", false) & "</div>")
     c.crank = root.querySelector(".app-crank")
     c.arm = c.crank.querySelector("g")
     c.context = root.querySelector("canvas").getContext()

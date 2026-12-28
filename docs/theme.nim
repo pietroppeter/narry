@@ -497,6 +497,30 @@ details.fold[open] > summary { border-bottom: 1px dashed var(--line); margin-bot
 .phases .posts .ref { margin-right: .35em; color: var(--muted); font: 500 .8rem var(--mono); }
 .phases .more { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: 0; padding: .5rem 1rem .8rem; font: 600 .84rem var(--display); }
 
+/* the page The look: a colour in both modes, each on its own paper, and a line in each typeface */
+.palette, .typefaces { list-style: none; margin: 1rem 0; padding: 0; }
+.palette li { display: flex; gap: .9rem; align-items: center; padding: .45rem 0; border-top: 1px solid var(--line); }
+.palette li:last-child, .typefaces li:last-child { border-bottom: 1px solid var(--line); }
+.palette .chips { flex: none; display: flex; }
+.palette i { width: 3.1rem; height: 3.1rem; border: solid var(--around); border-width: .5rem; background: var(--chip); outline: 1px solid var(--line); outline-offset: -1px; }
+.palette i.light { --around: var(--light-paper); } .palette i.dark { --around: var(--dark-paper); }
+.palette .words { min-width: 0; font-size: .92rem; line-height: 1.45; }
+.palette .words b { margin-right: .3rem; font: 600 .95rem var(--mono); }
+.palette .words code { margin-right: .2rem; font-size: .8rem; }
+.typefaces li { padding: .7rem 0; border-top: 1px solid var(--line); }
+.typefaces p { margin: 0; }
+.typefaces .face { font-size: 1.35rem; line-height: 1.35; }
+.typefaces .who { font-size: .92rem; line-height: 1.45; color: var(--neutral-8); }
+.typefaces .who b { color: var(--ink); }
+/* its figure of a colour mixed, its floor of tiles, and the floor that moves under a finger */
+.app-mix { display: grid; place-items: center; min-height: 6rem; padding: .8rem; background: var(--mixed); border: 1px solid var(--line); border-radius: var(--sheet); }
+.app-mix span { font: 600 1.1rem var(--display); color: var(--ink); }
+.app-floor { display: flex; flex-wrap: wrap; gap: var(--gap); min-height: 5.4rem; margin: .3rem 0; align-content: flex-start; }
+.app-floor i { width: 2.4rem; height: 2.4rem; background: var(--secondary); border-radius: var(--round); }
+.app-floor i:nth-child(3n + 1) { background: var(--primary); } .app-floor i:nth-child(5n) { background: var(--success); } .app-floor i:nth-child(7n) { background: var(--warning); }
+.app-moving { overflow: hidden; border: 1px solid var(--line); touch-action: pan-y; cursor: grab; }
+.app-moving.awake { touch-action: none; }
+.app-moving svg { display: block; width: 100%; height: auto; }
 /* a status, in words and a colour */
 .status { font: 600 .76rem var(--display); letter-spacing: .03em; padding: .1rem .5rem; white-space: nowrap; background: var(--shade); border-radius: 999px; }
 .status.done { background: var(--success-soft); }
@@ -747,12 +771,9 @@ figure.interactive { padding: 1rem; background: var(--surface); border: 1px soli
 .arr .ptr text { fill: var(--primary-text); font-size: 13px; }
 .arr .dim { opacity: .5; }
 .arr text.mark { font-size: 14px; }
-.app-slide { display: flex; align-items: center; gap: .6rem; max-width: 420px; margin: .3rem auto; font: 500 .84rem var(--display); color: var(--neutral-8); }
 /* the town (the post A town of arrays): its colours are read by the program that paints it */
 TOWN
 .app-town svg, .app-town canvas { display: block; width: 100%; height: auto; aspect-ratio: 720 / 560; touch-action: pan-y; cursor: grab; }
-.app-slide.app-named label { flex: 0 0 5.6rem; font: 600 .84rem/1.2 var(--display); color: var(--ink); }
-.app-slide input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--primary); cursor: pointer; }
 .app-legend { list-style: none; margin: .5rem 0; padding: 0; display: grid; gap: .45rem; font-size: .9rem; line-height: 1.4; }
 .app-legend li { display: flex; gap: .6rem; align-items: flex-start; }
 .app-legend svg { flex: none; }
@@ -790,7 +811,7 @@ TOWN
 .board .f1 { fill: color-mix(in srgb, var(--secondary) 16%, var(--paper)); } .board .f2 { fill: color-mix(in srgb, var(--secondary) 32%, var(--paper)); } .board .f3 { fill: color-mix(in srgb, var(--secondary) 50%, var(--paper)); }
 .board .s1 { fill: color-mix(in srgb, var(--primary) 14%, var(--paper)); } .board .s2 { fill: color-mix(in srgb, var(--primary) 29%, var(--paper)); } .board .s3 { fill: color-mix(in srgb, var(--primary) 46%, var(--paper)); }
 .board .page { fill: var(--neutral-7); } .board .line.page { fill: none; stroke: var(--neutral-7); }
-/* a picture painted pixel by pixel, and the line of code that paints it (the post What is a shader?); below 16px an iPhone zooms in on a line that is typed */
+/* a picture painted pixel by pixel, and the line of code that paints it (What is a shader?); below 16px an iPhone zooms in on a line that is typed */
 .app-paint { display: block; width: 100%; aspect-ratio: 3 / 2; margin: 0 0 .6rem; border-radius: var(--sheet); }
 .app-line { display: block; width: 100%; min-height: 44px; margin-top: .3rem; padding: .45rem .6rem; resize: none; font: 500 16px/1.45 var(--mono); color: var(--ink); background: var(--paper);
   border: 1px solid var(--neutral-5); border-radius: var(--sheet); }
@@ -807,9 +828,9 @@ TOWN
 .app-heights canvas { display: block; width: 100%; height: 12px; }
 .app-heights [data-mid] { position: absolute; }
 .app-heights p { position: relative; display: flex; justify-content: space-between; margin: .15rem 0 0; font: 500 .8rem/1.4 var(--mono); color: var(--neutral-8); }
-/* a program typed in the page (the post narry in PyScript): its lines scroll sideways rather than fold */
+/* a program typed in the page (narry in PyScript): its lines scroll sideways rather than fold */
 .app-program { white-space: pre; overflow-x: auto; resize: vertical; margin: .6rem 0 0; }
-/* the same with its Python in colour (docs/playground/pyeditor.nim, and the post narry in PyScript): the coloured letters lie under a textarea whose own cannot be seen */
+/* the same with its Python in colour (docs/playground/pyeditor.nim): the coloured letters lie under a textarea whose own cannot be seen */
 .app div.app-code { position: relative; margin: .6rem 0 0; }
 .app-code textarea { display: block; margin: 0; resize: none; }
 .app-code textarea { position: relative; background: transparent; color: transparent; -webkit-text-fill-color: transparent; caret-color: var(--ink); }
@@ -822,13 +843,10 @@ TOWN
 .app-stage canvas[hidden], .app-stage .app-drawing[hidden] { display: none; }
 .app-stage .app-drawing { margin: 0; }
 .app-stage .app-drawing > svg { max-width: 100%; height: auto; }
-.app-programs button[aria-pressed="true"] { background: var(--secondary-soft); border-color: var(--secondary); }
 .app-does .app-run { flex: 1 1 7rem; max-width: 14rem; color: var(--paper); background: var(--secondary); border-color: var(--secondary); }
 .app-does .app-run:hover { color: var(--ink); }
 .app-knobs { margin: .6rem 0; }
-.app-knob { margin: 0; max-width: none; }
-.app-knob span { flex: 0 0 4.2rem; font: 600 .84rem var(--mono); color: var(--ink); }
-.app-knob output { flex: 0 0 3.4rem; text-align: right; font: 500 .84rem var(--mono); color: var(--ink); }
+.app-knobs b { font-family: var(--mono); }
 .app-console { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .8rem 1.2rem; }
 .app-screen { flex: 1 1 280px; min-width: 0; max-width: 480px; width: 100%; height: auto; border: 6px solid var(--neutral-8); border-radius: var(--sheet); }
 .app-crank { flex: 0 0 132px; width: 132px; touch-action: none; cursor: grab; }
@@ -941,20 +959,62 @@ svg.orbit { display: block; width: 100%; max-width: 480px; height: auto; margin:
 .app-squares { display: flex; flex-wrap: wrap; gap: 3px; margin-top: .3rem; }
 .app-squares i { width: 12px; height: 12px; background: var(--success); }
 .app-squares .fooled { background: var(--secondary); } .app-squares .doubted { background: var(--warning); }
-/* a picture painted pixel by pixel on a canvas, two of them side by side, and a slider between − and + */
+/* a picture painted pixel by pixel on a canvas, and two of them side by side */
 .app-greys { margin: .5rem 0; }
 .app-greys svg, .app-greys canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
-/* a photograph with its own colours, that turns under a finger (the post Rays through a glass ball) */
+/* a photograph with its own colours, that turns under a finger (Rays through a glass ball) */
 .app-photo { position: relative; margin: .5rem 0; }
 .app-drag { position: absolute; left: 50%; bottom: .7rem; transform: translateX(-50%); padding: .35rem .8rem; border-radius: var(--sheet); white-space: nowrap;
   font: 600 .84rem/1.3 var(--display); color: var(--paper); background: var(--ink); opacity: .88; pointer-events: none; }
 .app-drag[hidden] { display: none; }
-/* a slider that says what it changes, where it stands, and what its two ends are */
+/* the controls of docs/figures/controls.nim. A slider: its thumb is a tile, inside a box as large as a fingertip that does not show */
+.app input[type="range"] { -webkit-appearance: none; appearance: none; display: block; box-sizing: border-box; flex: 1 1 auto; min-width: 0; width: calc(100% + 18px); height: 44px;
+  margin: 0 -9px; padding: 0; border: 0; background: linear-gradient(var(--neutral-4), var(--neutral-4)) center / calc(100% - 18px) 4px no-repeat; cursor: pointer; }
+.app input[type="range"]::-webkit-slider-runnable-track { height: 44px; background: none; border: 0; }
+.app input[type="range"]::-moz-range-track { height: 44px; background: none; border: 0; }
+.app input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 40px; height: 44px; border: solid transparent; border-width: 11px 9px;
+  border-radius: 0; background: var(--secondary) content-box; box-shadow: none; }
+.app input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: 40px; height: 44px; border: solid transparent; border-width: 11px 9px; border-radius: 0; background: var(--secondary) content-box; }
+.app input[type="range"]:focus { outline: none; }
+.app input[type="range"]:focus-visible { outline: 2px solid var(--secondary); outline-offset: -2px; }
 .app-scale { max-width: 420px; margin: .7rem 0 0; font: 500 .84rem/1.4 var(--display); color: var(--neutral-8); }
 .app-scale p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .8rem; margin: 0; }
 .app-scale b { font-weight: 600; color: var(--ink); }
-.app-scale input { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--secondary); cursor: pointer; }
+.app-scale input { position: relative; z-index: 1; }
 .app-scale .app-ends { margin-top: -.5rem; }
+.app-marks + .app-ends { margin-top: .1rem !important; }
+.app-stepped { display: grid; grid-template-columns: 44px 1fr 44px; column-gap: 8px; align-items: center; }
+.app-stepped > p { grid-column: 1 / -1; }
+.app-stepped > .app-marks, .app-stepped > .app-ends { grid-column: 2; }
+.app-by { width: 44px; height: 44px; padding: 0; font: 500 1.05rem var(--mono); color: var(--ink); background: var(--paper); border: 1px solid var(--neutral-5); border-radius: var(--sheet); cursor: pointer; touch-action: manipulation; }
+/* the marks of a slider: a line comes down from the value, and the name hangs on it. --at is where along the slider, --off how far left of the line the name begins, --wide how wide it is */
+.app-marks { position: relative; height: calc(24px + 32px * var(--rows)); margin-top: -22px; pointer-events: none; }
+.app-marks button { position: absolute; left: calc(11px + (100% - 22px) * var(--at)); top: 0; width: 0; height: calc(52px + 32px * var(--row)); padding: 0; border: 0; background: none; }
+.app-marks button { font: 500 .8rem/26px var(--display); color: var(--ink); white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.app-marks button::before { content: ""; position: absolute; left: -.5px; top: 0; bottom: 28px; width: 1px; background: var(--neutral-6); }
+.app-marks span { position: absolute; left: var(--off); bottom: 0; width: var(--wide); height: 28px; box-sizing: border-box; padding: 0; text-align: center; pointer-events: auto; background: var(--paper); border: 1px solid var(--neutral-5); border-radius: 7px; }
+.app-marks span::after { content: ""; position: absolute; inset: -4px -2px -8px; }
+.app-marks button:hover span { border-color: var(--secondary); }
+.app-marks .app-on span { background: var(--secondary-soft); border-color: var(--secondary); box-shadow: inset 0 0 0 1px var(--secondary); }
+.app-marks .app-on::before { width: 2px; left: -1px; background: var(--secondary); }
+.app-marks button:focus-visible { outline: none; } .app-marks button:focus-visible span { outline: 2px solid var(--secondary); outline-offset: 1px; }
+/* a slider on one line: its name, the slider, where it stands */
+.app-line-slider { display: flex; align-items: center; gap: .9rem; max-width: 420px; margin: 0; font: 500 .84rem/1.2 var(--display); color: var(--neutral-8); }
+.app-line-slider b { flex: 0 0 5rem; font-weight: 600; color: var(--ink); }
+.app-line-slider span { flex: 0 0 3.6rem; text-align: right; font: 500 .84rem var(--mono); color: var(--ink); }
+.app-line-slider span:empty { display: none; }
+/* one of several: the names share a tray, and the chosen one lies on top of it */
+.app-choice { display: flex; flex-wrap: wrap; align-items: stretch; gap: 2px; width: fit-content; max-width: 100%; box-sizing: border-box; margin: .6rem 0 0; padding: 3px; background: var(--neutral-2); border-radius: 7px; }
+.app-choice button { min-height: 38px; padding: 0 .65rem; font: 500 .84rem/1.2 var(--display); color: var(--ink); background: none; border: 1px solid transparent; border-radius: 5px; cursor: pointer; touch-action: manipulation; }
+.app-choice button:hover { background: var(--neutral-3); }
+.app-choice [aria-pressed="true"], .app-choice [aria-pressed="true"]:hover { background: var(--paper); border-color: var(--secondary); box-shadow: inset 0 0 0 1px var(--secondary); }
+.app-choice button:disabled { opacity: .35; cursor: default; }
+.app-choice > span { align-self: center; padding: 0 .5rem; font: 500 .84rem var(--display); color: var(--neutral-8); }
+/* a part that is there or not: its tile is full when it is */
+.app-buttons .app-switch { display: inline-flex; align-items: center; gap: .5rem; }
+.app-buttons .app-switch::before { content: ""; flex: none; box-sizing: border-box; width: .8rem; height: .8rem; border: 2px solid var(--neutral-6); }
+.app-buttons .app-switch.app-on { color: var(--ink); background: var(--paper); border: 1px solid var(--neutral-5); }
+.app-buttons .app-switch.app-on::before { background: var(--secondary); border-color: var(--secondary); }
 .app-of { align-items: center; gap: .4rem .3rem; }
 .app-of button { padding: 0 .5rem; }
 .app-of span { font: 500 .84rem var(--display); color: var(--neutral-8); }
@@ -1000,9 +1060,6 @@ svg.orbit { display: block; width: 100%; max-width: 480px; height: auto; margin:
 .app-draw canvas { aspect-ratio: 3 / 2; touch-action: none; cursor: crosshair; }
 .app-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
 .app-pair .app-title { margin-top: .6rem; }
-.app-slide { flex-wrap: nowrap; align-items: center; }
-.app-slide button { flex: 0 0 44px; padding: 0; font-size: 1.05rem; }
-.app-slide input { flex: 1 1 auto; min-width: 0; height: 44px; margin: 0; accent-color: var(--secondary); cursor: pointer; }
 """
   # >>> only narry
   var town = ":root {"

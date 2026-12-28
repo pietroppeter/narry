@@ -4,6 +4,7 @@
 import std/strutils
 import narry
 import heal, scene, picture
+import ../../../figures/controls
 
 type Patient* = object
   p*, hole*: Array             ## the picture now, and the pixels lost since it was whole
@@ -56,8 +57,8 @@ proc turn*(e: var Patient; most = 1) {.raises: ArrayError.} =
       return
 
 proc panel*(e: Patient): string {.raises: ArrayError.} =
-  proc button(what, label: string; on = false): string =
-    "<button type=\"button\" data-do=\"" & what & "\"" & (if on: " class=\"app-on\"" else: "") & ">" & label & "</button>"
+  proc button(what, label: string): string =
+    "<button type=\"button\" data-do=\"" & what & "\">" & label & "</button>"
   let missing = toInt(sum(isnan(e.p)))
   let lost = toInt(sum(e.hole))
   result = "<p class=\"app-facts\"><span>missing <b>" & $missing & "</b> of " & $(rows * columns) & "</span> <span>turn <b>" &
@@ -66,7 +67,7 @@ proc panel*(e: Patient): string {.raises: ArrayError.} =
     result.add " <span>off by <b>" & formatFloat(offBy(e.p, scene(), e.hole), ffDecimal, 1) & "</b> greys of 256</span>"
   result.add "</p><div class=\"app-drawing\">" & picture(e.p, "A bay with a lighthouse; " & $missing & " pixels are missing") & "</div>" &
     "<p class=\"app-note\">" & e.note & "</p><div class=\"app-buttons\">" &
-    button("heal", if e.playing: "■ stop" else: "▶ heal", e.playing) & button("one", "one turn") & button("whole", "whole again") &
+    button("heal", playName(e.playing, "heal")) & button("one", "one turn") & button("whole", "whole again") &
     "</div><div class=\"app-buttons\">" & button("scratch", "two scratches") & button("half", "lose half") &
     button("nine", "lose 9 in 10") & "</div>"
 
@@ -78,14 +79,6 @@ proc firstPanel*(): string {.raises: ArrayError.} =
 
 when defined(js) and isMainModule:
   import std/dom
-
-  proc attr(node: Element; name: cstring): string =
-    ## The attribute `name` of the element or of the nearest one around it that has it.
-    var n = node
-    while n != nil and n != document.documentElement:
-      if n.hasAttribute(name): return $n.getAttribute(name)
-      n = Element(n.parentNode)
-    ""
 
   type Figure = ref object
     root: Element

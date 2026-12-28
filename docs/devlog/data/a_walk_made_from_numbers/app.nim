@@ -2,11 +2,11 @@
 ## the browser: every made walk is computed there, from the recipe and chance. A sound plays only when its button is pressed.
 import std/[dom, strutils]
 import narry
-import ../a_sound_as_a_picture/audio
+import ../../../figures/audio
 import walk, recipes, panels
+import ../../../figures/controls
 
 proc now(): int {.importjs: "(Date.now() % 1000000007)".}
-proc value(node: Element): cstring {.importjs: "#.value".}
 
 proc `disabled=`(node: Element; off: bool) {.importjs: "#.disabled = #".}
 proc `hidden=`(node: Element; off: bool) {.importjs: "#.hidden = #".}
@@ -14,14 +14,6 @@ proc setValue(node: Element; text: cstring) {.importjs: "#.value = #".}
 proc selectAll(node: Element) {.importjs: "#.select()".}
 proc copyText(text: cstring; done, refused: proc ()) {.importjs: "(navigator.clipboard ? navigator.clipboard.writeText(#) : Promise.reject()).then(#, #)".}
   ## A page inside another one may not be allowed to copy: `refused` is called then.
-
-proc attr(node: Element; name: string): string =
-  ## The attribute `name` of the element or of the nearest one around it that has it.
-  var n = node
-  while n != nil and n != document.documentElement:
-    if n.hasAttribute(name.cstring): return $n.getAttribute(name.cstring)
-    n = Element(n.parentNode)
-  result = ""
 
 proc part(root: Element; name: string): Element = root.querySelector(cstring("[data-part=\"" & name & "\"]"))
 
@@ -86,7 +78,7 @@ proc mountLayers(root: Element) =
   var b = Board(parts: everything, pace: paceOf(recipe), more: 100)
   root.addEventListener("input", proc (ev: Event) =
     let target = Element(ev.target)
-    let v = parseInt($target.value)
+    let v = target.wholeValue
     if target.attr("data-slide") == "pace": b.pace = v else: b.more = v
     root.part("facts").innerHTML = layersFacts(b).cstring)
   root.addEventListener("click", proc (ev: Event) =
@@ -94,10 +86,7 @@ proc mountLayers(root: Element) =
     let layer = target.attr("data-layer")
     if layer.len > 0:
       b.turn(parseInt(layer))
-      let on = b.isOn(parseInt(layer))
-      let button = root.querySelector(cstring("[data-layer=\"" & layer & "\"]"))
-      button.setAttribute("aria-pressed", cstring($on))
-      button.setAttribute("class", if on: cstring"app-on" else: cstring"")
+      root.querySelector(cstring("[data-layer=\"" & layer & "\"]")).turn(b.isOn(parseInt(layer)))
       playing = ""
     elif target.attr("data-play").len == 0: return
     if playing == "mine":

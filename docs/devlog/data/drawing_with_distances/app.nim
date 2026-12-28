@@ -3,13 +3,11 @@
 import std/[asyncjs, dom, jsffi, strutils, importutils, sugar]
 import narry
 import figures
-import ../what_is_a_shader/gpu
+import ../../../figures/paint
+import ../../../figures/controls
 
 const land = staticRead("land.wgsl")
 
-proc closest(e: Element; what: cstring): Element {.importjs: "#.closest(#)".}
-proc valueOf(e: Element): int {.importjs: "(+#.value)".}
-proc setValue(e: Element; x: int) {.importjs: "#.value = #".}
 proc now(): float {.importjs: "performance.now(@)".}
 proc capture(e: Element; ev: Event) {.importjs: "#.setPointerCapture(#.pointerId)".}
 proc xOfPointer(ev: Event): float {.importjs: "#.clientX".}
@@ -20,13 +18,6 @@ proc size(canvas: Element; w, h: int) {.importjs: "((c, w, h) => { if (c.width !
 proc whenDone(d: JsObject): Future[void] {.importjs: "#.queue.onSubmittedWorkDone()".}
 
 proc seenOnce(e: Element; f: proc ()) {.importjs: "((e, f) => new IntersectionObserver((a, o) => { if (a.some(x => x.isIntersecting)) { o.disconnect(); f(); } }, {rootMargin: '200px'}).observe(e))(#, #)".}
-
-proc press(root: Element; on: int) =
-  ## Marks the button that is on, or none for -1.
-  for b in root.querySelectorAll("[data-choose]"):
-    let mine = parseInt($b.getAttribute("data-choose")) == on
-    b.setAttribute("class", if mine: cstring"app-on" else: cstring"")
-    b.setAttribute("aria-pressed", if mine: cstring"true" else: cstring"false")
 
 proc dragged(on, hint: Element; start, move: proc (ev: Event)) =
   ## Follows a finger or a mouse that went down on `on`. The words that say so go away at the first drag.
@@ -49,15 +40,15 @@ proc planeFigure(root: Element) =
   var (x, y) = (0.55, 0.45)
   let input = root.querySelector("input")
   let svg = root.querySelector(".app-photo svg")
-  proc soft(): float = float(input.valueOf) / 100.0
+  proc soft(): float = float(input.wholeValue) / 100.0
   proc point() =
     root.querySelector("[data-point]").innerHTML = cstring(pointOf(shape, soft(), x, y))
     root.querySelector("[data-facts]").innerHTML = cstring(pointFacts(shape, soft(), x, y))
   proc map() =
     root.querySelector("[data-map]").innerHTML = cstring(mapOf(shape, soft()))
     root.querySelector("[data-note]").innerHTML = cstring(shapeNote(shape))
-    root.querySelector("[data-now]").innerHTML = cstring(softly(input.valueOf))
-    root.press(ord(shape))
+    root.querySelector("[data-now]").innerHTML = cstring(softly(input.wholeValue))
+    root.choose("choose", $ord(shape))
     point()
   proc move(ev: Event) =
     x = min(max(svg.xIn(ev, wide) / unit - 1.5, -1.45), 1.45)
@@ -67,20 +58,18 @@ proc planeFigure(root: Element) =
   root.addEventListener("input", proc (ev: Event) =
     shape = shSoft              # the slider is about the soft join, so moving it shows one
     map())
-  root.addEventListener("click", proc (ev: Event) =
-    let b = Element(ev.target).closest("[data-choose]")
-    if b != nil:
-      shape = Shape(parseInt($b.getAttribute("data-choose")))
-      map())
+  root.whenChosen("choose", proc (value: string) =
+    shape = Shape(parseInt(value))
+    map())
 
 proc walkFigure(root: Element) =
   var angle = 0.06
   let input = root.querySelector("input")
   let side = root.querySelector("[data-side]")
   proc show() =
-    side.innerHTML = cstring(walkDrawing(angle, input.valueOf))
-    root.querySelector("[data-facts]").innerHTML = cstring(walkFacts(angle, input.valueOf))
-    root.querySelector("[data-now]").innerHTML = cstring($input.valueOf)
+    side.innerHTML = cstring(walkDrawing(angle, input.wholeValue))
+    root.querySelector("[data-facts]").innerHTML = cstring(walkFacts(angle, input.wholeValue))
+    root.querySelector("[data-now]").innerHTML = cstring($input.wholeValue)
   proc move(ev: Event) =
     angle = aimAt(side.xIn(ev, wide), side.yIn(ev, sideHigh))
     show()
@@ -114,8 +103,8 @@ proc landFigure(root: Element; g: Gpu; p: Program; ofLayers: bool) =
   proc numbers(w, h, rays: int): Floats =
     ## What the page sends for a picture, in the order of `Frame` in land.wgsl.
     result = newFloats(16)
-    let steps = (if ofLayers: input.valueOf else: 160)
-    let sun = (if ofLayers: 18 else: input.valueOf)
+    let steps = (if ofLayers: input.wholeValue else: 160)
+    let sun = (if ofLayers: 18 else: input.wholeValue)
     for i, v in [float(w), float(h), turn, 2.6, float(sun), float(layer), float(steps), 0.25, float(rays)]: result[i] = v
 
   var moving = ""                 # what the latest picture of a moving scene took
@@ -175,21 +164,12 @@ proc landFigure(root: Element; g: Gpu; p: Program; ofLayers: bool) =
       turn = turnThen + (ev.xOfPointer - grabbedAt) / 140.0
       changed())
   root.addEventListener("input", proc (ev: Event) =
-    root.querySelector("[data-now]").innerHTML = cstring(if ofLayers: $input.valueOf else: sunWords(input.valueOf))
-    if not ofLayers: root.press(-1)
+    root.querySelector("[data-now]").innerHTML = cstring(if ofLayers: $input.wholeValue else: sunWords(input.wholeValue))
     changed())
-  root.addEventListener("click", proc (ev: Event) =
-    let b = Element(ev.target).closest("[data-choose]")
-    if b != nil:
-      let i = parseInt($b.getAttribute("data-choose"))
-      if ofLayers:
-        layer = i + 1
-        root.querySelector("[data-note]").innerHTML = cstring(layers[i][1])
-      else:
-        input.setValue(suns[i][1])
-        root.querySelector("[data-now]").innerHTML = cstring(sunWords(suns[i][1]))
-      root.press(i)
-      changed())
+  root.whenChosen("choose", proc (value: string) =
+    layer = parseInt(value) + 1
+    root.querySelector("[data-note]").innerHTML = cstring(layers[layer - 1][1])
+    changed())
   changed()
 
 proc empty(root: Element; html: cstring): Element {.importjs: "((r, h) => { const n = r.cloneNode(false); n.innerHTML = h; r.replaceWith(n); return n; })(#, #)".}

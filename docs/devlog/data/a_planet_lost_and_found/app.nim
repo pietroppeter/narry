@@ -5,6 +5,7 @@ import std/strutils
 from std/math import `mod`
 import narry
 import orbit, sightings, pictures
+import ../../../figures/controls except Mark
 
 type Board* = object
   first, now: Sky              ## the sightings as they were, and as the reader has them
@@ -89,10 +90,10 @@ proc marks(b: Board): seq[Mark] {.raises: ArrayError.} =
 proc orbits(b: Board): string {.raises: ArrayError.} = ellipse(b.best, "was") & onOrbit(b.orbit, "ours")
 
 proc buttons*(b: Board): string =
-  proc button(what, label: string; on = false): string =
-    "<button type=\"button\" data-do=\"" & what & "\"" & (if on: " class=\"app-on\"" else: "") & ">" & label & "</button>"
-  "<div class=\"app-buttons\">" & button("wild", "a wild one") & button("back", "put it back") & "</div><div class=\"app-buttons\">" &
-    button("squares", "least squares", b.rule == squares) & button("sizes", "least sizes", b.rule == sizes) & "</div>"
+  proc button(what, label: string): string =
+    "<button type=\"button\" data-do=\"" & what & "\">" & label & "</button>"
+  "<div class=\"app-buttons\">" & button("wild", "a wild one") & button("back", "put it back") & "</div>" &
+    choice("do", {"squares": "least squares", "sizes": "least sizes"}, $b.rule)
 
 proc panel*(b: Board): string {.raises: ArrayError.} =
   "<p class=\"app-title\">1. The sightings, January and February 1801</p>" &

@@ -210,7 +210,7 @@ nbAppScript "data/what_is_a_shader/app.nim"
 nbHowMade """
 The GPU is reached with a few calls of WebGPU, from Nim compiled to JavaScript. Every picture sends sixteen numbers to the GPU, and *compare* runs the
 kernel described below, so that the answers can be read back as numbers:
-""" & codeOf("app.nim", "frameOf", "byNarry") & codeOf("gpu.nim", "paintOn")
+""" & codeOf("app.nim", "frameOf", "byNarry") & codeOf("docs/figures/paint.nim", "paintOn")
 
 nbText: &"""
 The two agree, and not to the last digit. On an iPhone the largest difference was {onPhone("Largest difference between two pixels: ")}, and

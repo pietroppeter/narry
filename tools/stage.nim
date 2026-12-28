@@ -14,6 +14,7 @@ const
   framework = [
     "docs/blocks.nim", "docs/highlighter.nim", "docs/theme.nim", "docs/site.nim", "docs/review.nim", "docs/phases_app.nim",
     "docs/roadmap.nim", "docs/decisions.nim", "docs/human_decisions.nim", "docs/agents.nim", "docs/devlog/index.nim",
+    "docs/look.nim", "docs/figures", "docs/playground/pyeditor.nim", "docs/playground/pyworker.nim",
     "docs/data/human_decisions/classes.yaml",
     "docs/assets/fonts", "docs/assets/katex", "docs/assets/review.js", "docs/assets/REVIEW_VERSION",
     "tools/setup.sh", "tools/nimonytest.sh", "tools/links.nim", "tools/drift.nim", "tools/agentfiles.nim", "tools/humandecisions.nim",

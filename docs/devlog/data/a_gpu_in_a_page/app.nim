@@ -3,6 +3,7 @@
 import std/[algorithm, dom, strformat, strutils]
 import narry, narry/pages
 import waves
+import ../../../figures/controls
 
 type
   Context {.importjs: "CanvasRenderingContext2D".} = ref object
@@ -20,7 +21,6 @@ proc size(canvas: Element; w, h: int) {.importjs: "((c, w, h) => { c.width = w; 
 proc token(name: cstring): cstring {.importjs: "getComputedStyle(document.documentElement).getPropertyValue(#).trim()".}
 proc fill(c: Context; colour: cstring) {.importjs: "#.fillStyle = #".}
 proc fillRect(c: Context; x, y, w, h: int) {.importjs: "#.fillRect(#, #, #, #)".}
-proc valueText(e: Element): cstring {.importjs: "#.value".}
 proc now(): float {.importjs: "performance.now()".}
 proc frame(): Future[void] {.importjs: "new Promise(f => requestAnimationFrame(f))".}
 proc pause(): Future[void] {.importjs: "new Promise(f => setTimeout(f, 20))".}
@@ -61,7 +61,7 @@ proc paint(context: Context; image: ImageData; heights: Values) =
 
 proc stones(root: Element) {.async.} =
   root.innerHTML = cstring("<canvas class=\"app-paint\" role=\"img\" aria-label=\"Waves from two stones in the water\"></canvas>" &
-    "<label class=\"app-title\">How far apart the stones fall <input type=\"range\" min=\"0\" max=\"40\" value=\"20\"></label>" &
+    slider("How far apart the stones fall", 0, 40, 20, left = "together", right = "far apart") &
     "<p class=\"app-note\" data-note>Asking the browser for a GPU…</p>")
   let canvas = root.querySelector("canvas")
   let slide = root.querySelector("input")
@@ -88,7 +88,7 @@ proc stones(root: Element) {.async.} =
     if canvas.inView:
       try:
         let t = now()
-        let heights = water(x, y, parseFloat($slide.valueText) / 10.0, (if still(): 0.0 else: (now() - start) / 1000.0))
+        let heights = water(x, y, slide.valueOf / 10.0, (if still(): 0.0 else: (now() - start) / 1000.0))
         await fetch(heights)
         took = took + now() - t
         paint(context, image, values(heights))

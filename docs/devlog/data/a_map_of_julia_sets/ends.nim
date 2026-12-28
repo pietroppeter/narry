@@ -1,6 +1,7 @@
 ## Where float32 and float64 end: the same place of the map, computed three ways, at any depth.
 import std/[math, strformat, strutils]
 import digits, deep, colours, panel
+import ../../../figures/controls
 
 const
   side* = 96                 ## pixels of a picture, each way
@@ -67,5 +68,4 @@ proc endsPanel*(k: int; stills: array[3, string]): string =
   result = "<p class=\"app-facts\" data-facts>" & endsFacts(k) & "</p><div class=\"app-three\">"
   for way in 0 .. 2:
     result.add &"<div><div data-way=\"{way}\">{stills[way]}</div><p data-label=\"{way}\">{endsLabel(way, k)}</p></div>"
-  result.add "</div><div class=\"app-scale\"><p><b>How deep</b></p><input type=\"range\" min=\"0\" max=\"52\" value=\"" & $k &
-    "\" aria-label=\"How much closer, in half powers of ten\"><p class=\"app-ends\"><span>1</span><span>10²⁶ times closer</span></p></div>"
+  result.add "</div>" & slider("How deep", 0, 52, float(k), left = "1", right = "10²⁶ times closer", spoken = "How much closer, in half powers of ten")

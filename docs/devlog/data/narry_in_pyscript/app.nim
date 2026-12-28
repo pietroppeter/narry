@@ -2,6 +2,7 @@
 ## first press. Compiled with `nim js` when the page is built.
 import std/[asyncjs, dom, jsffi, strutils]
 import ../../../playground/pyeditor
+import ../../../figures/controls
 
 const
   shown = staticRead("shown.py")
@@ -57,7 +58,7 @@ let home = $assets() & "pyodide/"
 var python: JsObject
 
 proc fill(root: Element) =
-  root.innerHTML = "<div class=\"app-buttons app-programs\"></div><textarea class=\"app-line app-program\" aria-label=\"A program in Python\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\" autocomplete=\"off\"></textarea>" &
+  root.innerHTML = "<div class=\"app-choice app-programs\"></div><textarea class=\"app-line app-program\" aria-label=\"A program in Python\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\" autocomplete=\"off\"></textarea>" &
     "<div class=\"app-buttons\"><button type=\"button\" class=\"app-run\">Run</button></div><p class=\"app-where\" role=\"status\">The first press downloads Python, about 7 MB, from this site.</p>" &
     "<pre class=\"nb-output app-said\" hidden></pre><div class=\"app-drawing\"></div>"
   let choices = root.querySelector(".app-programs")
@@ -78,9 +79,12 @@ proc fill(root: Element) =
     b.setAttribute("type", "button")
     b.textContent = name.cstring
     closureScope:
-      let chosen = program
-      b.addEventListener("click", proc (e: Event) = choose(chosen))
+      let (chosen, own) = (program, b)
+      b.addEventListener("click", proc (e: Event) =
+        choices.mark("button", own)
+        choose(chosen))
     choices.appendChild(b)
+  choices.mark("button", choices.querySelector("button"))
   choose(programs[0][1])
 
   proc press() {.async.} =

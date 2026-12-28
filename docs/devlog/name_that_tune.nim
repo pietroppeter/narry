@@ -11,8 +11,6 @@ from data/a_sound_as_a_picture/picture import picture
 nbInit
 nb.usePost()
 nb.builtWith("docs/devlog/data/a_sound_as_a_picture/picture.nim", "Draws a spectrogram, from the post A sound as a picture")
-nb.builtWith("docs/devlog/data/a_sound_as_a_picture/audio.nim", "The browser's loudspeaker for an array, from the same post")
-nb.builtWith("docs/devlog/data/a_sound_as_a_picture/loudspeaker.nim", "The loudspeaker itself, from the same post")
 
 let here = docsDir / "devlog" / "data" / "name_that_tune"
 let study = parseFile(here / "study.json")

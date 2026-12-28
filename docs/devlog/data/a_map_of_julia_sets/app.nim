@@ -2,7 +2,9 @@
 ## plane: the map, whose middle is c, and the Julia set of that c. Each shows at once the latest picture it has, moved to where it belongs,
 ## then a quick picture, and when nothing has moved for a moment a fine one.
 import std/[asyncjs, dom, jsffi, math, strformat, strutils, sugar]
-import digits, deep, colours, engine, fingers, panel, ends
+import digits, deep, colours, engine, panel, ends
+import ../../../figures/fingers
+import ../../../figures/controls
 
 type View = ref object
   julia: bool
@@ -18,7 +20,6 @@ proc clientWide(e: Element): float {.importjs: "#.clientWidth".}
 proc clientHigh(e: Element): float {.importjs: "#.clientHeight".}
 proc density(): float {.importjs: "(window.devicePixelRatio || 1)".}
 proc size(canvas: Element; w, h: int) {.importjs: "((c, w, h) => { if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } })(#, #, #)".}
-proc closest(e: Element; what: cstring): Element {.importjs: "#.closest(#)".}
 proc toggle(e: Element; name: cstring; on: bool) {.importjs: "#.classList.toggle(#, #)".}
 proc onFrame(f: proc ()) {.importjs: "requestAnimationFrame(#)".}
 proc onResize(e: Element; f: proc ()) {.importjs: "((e, f) => new ResizeObserver(f).observe(e))(#, #)".}
@@ -185,9 +186,7 @@ proc explorer(root: Element; e: Engine) =
   proc big(): View = (if swapped: set else: map)
 
   proc mark(name: string; on: bool) =
-    let b = find("[data-do=" & name & "]")
-    b.setAttribute("class", if on: cstring"app-on" else: cstring"")
-    b.setAttribute("aria-pressed", if on: cstring"true" else: cstring"false")
+    find("[data-do=" & name & "]").turn(on)
 
   proc wake() =
     awake = true

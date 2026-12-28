@@ -2,6 +2,7 @@
 ## was done, shown as it is at the last moment. `replay.nim` then moves it through time.
 import std/[json, strutils]
 import moment
+import ../../../figures/controls
 
 func esc(s: string): string = s.multiReplace(("&", "&amp;"), ("\"", "&quot;"), ("<", "&lt;"))
 func minute(x: JsonNode): string = (if x.kind == JNull: "" else: $x.getInt)
@@ -26,9 +27,10 @@ func still*(h: JsonNode): string =
     "\" data-lines=\"" & series(h["lines"]) & "\" data-posts=\"" & esc(posts) & "\">"
   result.add "<p class=\"app-facts\"><span class=\"app-row\"><b data-now>" & clock(last, startOfDay(h)) & "</b></span>" &
     "<span>steps <b data-steps></b></span> <span>functions <b data-functions></b></span> <span>posts <b data-count></b></span> <span>lines <b data-size></b></span></p>"
-  result.add "<div class=\"app-slide\"><input type=\"range\" min=\"0\" max=\"" & $last & "\" step=\"1\" value=\"" & $last & "\" aria-label=\"The moment\"></div>"
-  result.add "<div class=\"app-buttons\"><button type=\"button\" data-play>▶ play</button>"
-  for r in h["releases"]: result.add "<button type=\"button\" data-to=\"" & $r[0].getInt & "\">" & r[1].getStr[1 .. ^1] & "</button>"
+  var releases: seq[Mark]
+  for r in h["releases"]: releases.add (r[1].getStr[1 .. ^1], float(r[0].getInt))
+  result.add slider("", 0, float(last), float(last), marks = releases, spoken = "The moment")
+  result.add "<div class=\"app-buttons\"><button type=\"button\" data-play>" & playName(false) & "</button>"
   result.add "</div><p class=\"app-note app-two\" data-said>The last post: <b>" & esc(h["posts"][^1][1].getStr.replace("`", "")) & "</b></p>"
   for p in h["phases"]:
     if p["steps"].len == 0: continue

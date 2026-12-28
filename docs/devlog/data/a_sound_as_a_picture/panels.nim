@@ -3,6 +3,7 @@
 import std/strutils
 import narry
 import sound, picture, tune
+import ../../../figures/controls
 
 const
   windows* = [128, 512, 2048]
@@ -30,11 +31,10 @@ proc lensPanel*(s: Array; climbing: bool; which: int; playing = false): string {
   let size = windows[which]
   let strength = spectrogram(padded(s, size), size, hop)
   let top = if climbing: 4000.0 else: 2000.0
-  result = "<div class=\"app-buttons\">" & button("the tune", "data-sound=\"0\"", not climbing) &
-    button("a climbing tone", "data-sound=\"1\"", climbing) & "</div>"
-  result.add "<p class=\"app-note\">Listen to pieces of:</p><div class=\"app-buttons\">"
-  for i, w in windows: result.add button(ms(w), "data-window=\"" & $i & "\"", i == which)
-  result.add "</div><div class=\"app-drawing\">" &
+  result = choice("sound", {"0": "the tune", "1": "a climbing tone"}, $ord(climbing))
+  var sizes: seq[(string, string)]
+  for i, w in windows: sizes.add ($i, ms(w))
+  result.add choice("window", sizes, $which, "In pieces of") & "<div class=\"app-drawing\">" &
     picture(strength, top, seconds, rate, "Spectrogram of " & (if climbing: "a climbing tone" else: "the tune") & ", pieces of " & ms(size)) & "</div>"
   result.add "<p class=\"app-facts\"><span>array <b>(" & $strength.shape[0] & ", " & $strength.shape[1] & ")</b></span> <span>rows <b>" &
     formatFloat(float(rate) / float(size), ffDecimal, 1) & "</b> hertz apart</span></p>"
@@ -43,7 +43,7 @@ proc lensPanel*(s: Array; climbing: bool; which: int; playing = false): string {
     elif which == 0: "Short pieces: each note starts at a sharp moment, but its pitch is a thick smear."
     elif which == 1: "A compromise: eight steps for the short notes, two lines below them for the long ones."
     else: "Long pieces: each pitch is a thin line, but a piece is as long as a short note, so the notes run into each other.") & "</p>"
-  result.add "<div class=\"app-buttons\">" & button(if playing: "■ stop" else: "▶ play it", "data-play=\"1\"") & "</div>"
+  result.add "<div class=\"app-buttons\">" & button(playName(playing, "play it"), "data-play=\"1\"") & "</div>"
 
 proc kept*(s: Array; what: Kept): Array {.raises: ArrayError.} =
   case what

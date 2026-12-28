@@ -6,6 +6,7 @@
 import std/[dom, math, strutils]
 import narry
 import hexgrid, packard, gravner_griffeath, recipes, reiter, floors
+import ../../../figures/controls
 
 type
   Context {.importjs: "CanvasRenderingContext2D".} = ref object
@@ -39,7 +40,6 @@ const
   half = 0.8660254037844386     ## how tall a row of hexagons is, in tiles
   small = 0.75                  ## the array is drawn smaller, so that its corners stay in the round window
 
-proc closest(e: Element; what: cstring): Element {.importjs: "#.closest(#)".}
 proc targetOf(ev: Event): Element {.importjs: "#.target".}
 
 var painters: seq[tuple[figure: Element; paint: proc ()]]    ## the canvases, and how each is painted again
@@ -66,7 +66,7 @@ proc setLean(figure: Element; lean: float) =
   for p in painters:
     if p.figure == figure: p.paint()
 
-proc switchButton(figure: Element) =
+proc leanButton(figure: Element) =
   ## The button of a figure: it turns the hexagons into the array and back, in two thirds of a second.
   let row = document.createElement("div")
   row.setAttribute("class", "app-buttons floor-switch")
@@ -109,10 +109,6 @@ proc paint(c: Context; shade: seq[float]; side, shown: int; lean = 1.0) =
           c.fillRect(view / 2 + (float(start - edge) + lean * float(row - edge) / 2 - 0.5) * pitch, y, float(col - start) * pitch + 0.3, up + 0.3)
         start = col
 
-proc buttonOn(b: Element; on: bool) =
-  if on: b.classList.add("app-on") else: b.classList.remove("app-on")
-  b.setAttribute("aria-pressed", if on: "true" else: "false")
-
 # ---- Packard's rule
 
 const ruleEdge = 44
@@ -148,11 +144,11 @@ proc tick(g: RuleFigure) =
 
 proc wire(g: RuleFigure; b: Element; n: int) =
   ## What a button does: a number goes in or out of the rule, and the crystal starts again.
-  if n > 0: b.buttonOn(g.rule[n])
+  if n > 0: b.turn(g.rule[n])
   b.addEventListener("click", proc (ev: Event) =
     if n > 0:
       g.rule[n] = not g.rule[n]
-      b.buttonOn(g.rule[n])
+      b.turn(g.rule[n])
     g.restart())
 
 proc ruleFigure(root: Element) =
@@ -160,7 +156,7 @@ proc ruleFigure(root: Element) =
   var html = "<canvas class=\"app-sky\" role=\"img\" aria-label=\"A crystal grown by the chosen rule\"></canvas>" &
     "<p class=\"app-note\">A tile of air freezes when the number of its neighbours that are ice is one of these. Press a number to put it in or take it out.</p>" &
     "<div class=\"app-buttons\">"
-  for n in 1 .. 6: html.add "<button type=\"button\" data-n=\"" & $n & "\">" & $n & "</button>"
+  for n in 1 .. 6: html.add switchButton("data-n=\"" & $n & "\"", $n, false)
   html.add "<button type=\"button\" class=\"app-back\" data-n=\"0\">grow it again</button></div><p class=\"app-facts\" aria-live=\"off\"></p>"
   root.innerHTML = cstring(html)
   g.context = canvasOf(root)
@@ -294,7 +290,7 @@ proc wire(g: SmallFigure; b: Element; what: string) =
       g.r = after(0, noises[g.noise][0], g.coins)
     else:
       g.noise = parseInt(what)
-      for other in g.root.querySelectorAll("button[data-noise]"): other.buttonOn(other == b)
+      g.root.choose("noise", what)
       g.r = after(0, noises[g.noise][0], g.coins)
     g.show())
 
@@ -303,14 +299,14 @@ proc smallFigure(root: Element) =
   var html = "<div class=\"app-drawing\"></div><p class=\"app-note\">Every tile shows its water. Dark is ice (1 or more), pale are the tiles that touch ice " &
     "and keep their water, the rest is free air, whose water spreads.</p><div class=\"app-buttons\">" &
     "<button type=\"button\" data-do=\"step\">one step</button><button type=\"button\" data-do=\"five\">five steps</button>" &
-    "<button type=\"button\" class=\"app-back\" data-do=\"again\">start again</button></div><div class=\"app-buttons\">"
-  for i, (sigma, name) in noises: html.add "<button type=\"button\" data-noise=\"" & $i & "\" data-do=\"" & $i & "\">" & name & "</button>"
-  html.add "<button type=\"button\" class=\"app-back\" data-do=\"coins\">toss other coins</button></div><p class=\"app-facts\" aria-live=\"off\"></p>"
+    "<button type=\"button\" class=\"app-back\" data-do=\"again\">start again</button></div>"
+  var names: seq[(string, string)]
+  for i, (sigma, name) in noises: names.add ($i, name)
+  html.add choice("noise", names, "0") & "<div class=\"app-buttons\"><button type=\"button\" class=\"app-back\" data-do=\"coins\">toss other coins</button></div><p class=\"app-facts\" aria-live=\"off\"></p>"
   root.innerHTML = cstring(html)
   g.drawing = root.querySelector(".app-drawing")
   g.facts = root.querySelector(".app-facts")
-  for button in root.querySelectorAll("button"): g.wire(button, $button.getAttribute("data-do"))
-  root.querySelector("button[data-noise=\"0\"]").buttonOn(true)
+  for button in root.querySelectorAll("button"): g.wire(button, $button.getAttribute(if button.hasAttribute("data-do"): cstring"data-do" else: cstring"data-noise"))
   g.restart()
 
 proc main() =
@@ -319,7 +315,7 @@ proc main() =
   for root in document.querySelectorAll(".app[data-app=\"rule\"]"): ruleFigure(root)
   for root in document.querySelectorAll(".app[data-app=\"grow\"]"): growFigure(root)
   for figure in document.querySelectorAll("figure"):       # every figure with a floor in it gets the button
-    if not figure.querySelector("svg.floor:not(.still), .snow-floor, .app-sky, .app[data-app=\"floor\"], .app[data-app=\"small\"]").isNil: switchButton(figure)
+    if not figure.querySelector("svg.floor:not(.still), .snow-floor, .app-sky, .app[data-app=\"floor\"], .app[data-app=\"small\"]").isNil: leanButton(figure)
 
 # the script comes after the figures in the page, so they are there already
 when isMainModule: main()

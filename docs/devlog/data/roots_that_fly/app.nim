@@ -3,6 +3,7 @@
 import std/[strutils, math]
 import narry
 import starts, plane
+import ../../../figures/controls
 
 const
   lowest = -40.0                ## the smallest change on the slider is 2 to the -40
@@ -85,19 +86,15 @@ func note*(f: Flight): string =
   of evenly: "No polynomial here: a symmetric table with the eigenvalues 1 to 20, and the change made in one of its places."
 
 func buttons*(f: Flight): string =
-  func button(what, label: string; on = false): string =
-    "<button type=\"button\" data-do=\"" & what & "\"" & (if on: " class=\"app-on\"" else: "") & ">" & label & "</button>"
-  func row(inside: string): string = "<div class=\"app-buttons\">" & inside & "</div>"
-  row(button("fly", if f.flying: "◼ stop" else: "▶ fly", f.flying) & button("wilkinson", "Wilkinson's change") &
-      button("sign", "the other way", f.up)) &
-    row(button("oneToTwenty", "1 to 20", f.start == oneToTwenty) & button("centred", "around zero", f.start == centred) &
-        button("circle", "on a circle", f.start == circle) & button("evenly", "in a table", f.start == evenly))
+  choice("do", {"oneToTwenty": "1 to 20", "centred": "around zero", "circle": "on a circle", "evenly": "in a table"}, $f.start) &
+    "<div class=\"app-buttons\"><button type=\"button\" data-do=\"fly\">" & playName(f.flying, "fly") & "</button>" &
+    switchButton("data-do=\"sign\"", "the other way", f.up) & "</div>"
 
 proc panel*(f: var Flight): string {.raises: ArrayError.} =
   "<p class=\"app-facts\">" & f.facts & "</p><div class=\"app-drawing\">" &
     plane("<g data-part=\"picture\">" & f.picture & "</g>", "Twenty roots on the plane of complex numbers, where they started and where they are") &
-    "</div><label class=\"app-slide\"><span>smaller</span><input type=\"range\" min=\"0\" max=\"" & $(stops - 1) & "\" value=\"" & $f.stop &
-    "\" aria-label=\"Size of the change\"><span>larger</span></label><p class=\"app-note\">" & f.note & "</p><div data-part=\"buttons\">" & f.buttons & "</div>"
+    "</div>" & slider("Size of the change", 0, float(stops - 1), float(f.stop), left = "smaller", right = "larger", marks = [("Wilkinson's change", float(wilkinson))]) &
+    "<p class=\"app-note\">" & f.note & "</p><div data-part=\"buttons\">" & f.buttons & "</div>"
 
 proc firstPanel*(): string {.raises: ArrayError.} =
   var f = fresh()
@@ -118,7 +115,7 @@ when defined(js) and isMainModule:
     g.root.querySelector(".app-note").innerHTML = cstring(g.f.note)
 
   proc renderButtons(g: Figure) = g.root.querySelector("[data-part=\"buttons\"]").innerHTML = cstring(g.f.buttons)
-  proc slider(g: Figure): InputElement = InputElement(g.root.querySelector("input"))
+  proc slide(g: Figure): Element = g.root.querySelector("input")
 
   proc press(g: Figure; what: string) =
     case what
@@ -139,7 +136,7 @@ when defined(js) and isMainModule:
       g.f.start = parseEnum[Start](what)
       g.f.begin()
     else: return
-    g.slider.value = cstring($g.f.stop)
+    g.slide.moveTo(float(g.f.stop))
     g.render()
     g.renderButtons()
 
@@ -148,9 +145,10 @@ when defined(js) and isMainModule:
     root.innerHTML = cstring(g.f.panel)
     root.addEventListener("click", proc (ev: Event) =
       let button = Element(ev.target).closest("[data-do]")
+      if Element(ev.target).closest("[data-slide-to]") != nil: g.press("wilkinson")     # his change was made to 1 to 20, and downwards
       if button != nil: g.press($button.getAttribute("data-do")))
     root.addEventListener("input", proc (ev: Event) =
-      g.f.stop = parseInt($g.slider.value)
+      g.f.stop = g.slide.wholeValue
       if g.f.flying:
         g.f.flying = false
         g.renderButtons()
@@ -164,7 +162,7 @@ when defined(js) and isMainModule:
         g.render()
       elif g.f.flying:
         inc g.f.stop
-        g.slider.value = cstring($g.f.stop)
+        g.slide.moveTo(float(g.f.stop))
         if g.f.stop == stops - 1:
           g.f.flying = false
           g.renderButtons()

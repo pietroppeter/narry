@@ -81,6 +81,8 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   pages.nim             sitePages, the list of the living pages
   theme.nim             the look: fonts, colours, every CSS rule
   blocks.nim            the blocks of the pages, and usePage / usePost
+  look.nim              the page The look: colours, typefaces, every block and every part figures share, at work
+  figures/              what interactive figures share: controls.nim (sliders, choices, switches), a loudspeaker, a picture under a finger
   highlighter.nim       the colours of code in other languages than Nim
   site.nim              the data the living pages share
   review.nim            the review mode, assets/review.js
@@ -113,6 +115,8 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   `nkQuestion` (what is open), `nkInfo`, `nkPlain`.
 - Diagrams are `nbMermaid`, tables tabelline (`optCssTheme()`), a figure to press is Nim compiled with `nim js` (`nbInteractive`, `nbAppScript`).
 - Sections and figures are numbered by themselves. Check a new block in both modes and at 390px wide.
+- **A figure takes its controls from `docs/figures/controls.nim`** and never draws its own. What a second figure needs moves to `docs/figures/`. A new block or shared part gets its place on the page *The look*
+  (`docs/look.nim`) in the same pull request: the page does not build when a block is missing.
 - No remote assets. A living page is kept up to date, and has its line in `sitePages`.
 - Every link leads somewhere: `nim r -d:ssl tools/links.nim` after building the pages; `--external` asks other sites too.
 

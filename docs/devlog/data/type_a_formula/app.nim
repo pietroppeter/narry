@@ -4,7 +4,8 @@ import std/dom except Window   # the window here is a piece of the plane
 import std/[math, strutils]
 import narry
 import formula, ways, picture
-import ../a_map_of_julia_sets/fingers
+import ../../../figures/fingers
+import ../../../figures/controls
 
 type
   Context {.importjs: "CanvasRenderingContext2D".} = ref object
@@ -24,7 +25,6 @@ proc screenWide(canvas: Element): int {.importjs: "((c) => Math.round(c.clientWi
 proc valueText(e: Element): cstring {.importjs: "#.value".}
 proc setValue(e: Element; x: cstring) {.importjs: "#.value = #".}
 proc hide(e: Element; hidden: bool) {.importjs: "#.hidden = #".}
-proc closest(e: Element; what: cstring): Element {.importjs: "#.closest(#)".}
 proc type_in(e: Element; what: cstring) {.importjs: "((e, s) => { const a = e.selectionStart ?? e.value.length, b = e.selectionEnd ?? a; e.setRangeText(s, a, b, 'end'); })(#, #)".}
 proc letGo(e: Element) {.importjs: "#.blur()".}
 proc key(ev: Event): cstring {.importjs: "(#.key || '')".}
@@ -106,10 +106,10 @@ proc figure(root: Element) =
     "<div class=\"app-heights\"><canvas></canvas><p><span data-low></span><span data-mid></span><span data-high></span></p></div>" &
     "<p class=\"app-facts\" data-facts></p><p class=\"app-note\" data-note></p>" &
     "<div class=\"app-buttons\"><button type=\"button\" data-zoom=\"0.5\">closer</button><button type=\"button\" data-zoom=\"2\">further</button>" &
-    "<button type=\"button\" data-back>back to the start</button><button type=\"button\" data-play hidden></button><button type=\"button\" data-link>copy a link</button></div>" &
-    "<div class=\"app-buttons app-of\"><span>Try</span>"
-  for i, e in examples: html.add "<button type=\"button\" data-example=\"" & $i & "\">" & e.name & "</button>"
-  root.innerHTML = cstring(html & "</div>")
+    "<button type=\"button\" data-back>back to the start</button><button type=\"button\" data-play hidden></button><button type=\"button\" data-link>copy a link</button></div>"
+  var names: seq[(string, string)]
+  for i, e in examples: names.add ($i, e.name)
+  root.innerHTML = cstring(html & choice("example", names, "", "Try"))
 
   let line = root.querySelector("input")
   let canvas = root.querySelector(".app-land canvas")
@@ -241,8 +241,8 @@ proc figure(root: Element) =
     clock = 0.0
     playing = false
     note.innerHTML = cstring(e.note)
-    for b in root.querySelectorAll("[data-example]"):
-      b.className = (if examples[parseInt($b.getAttribute("data-example"))].name == e.name: "app-on" else: "")
+    for i, other in examples:
+      if other.name == e.name: root.choose("example", $i)
     understand()
 
   proc wake() =

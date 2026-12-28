@@ -3,6 +3,7 @@
 import std/[dom, strutils]
 import narry except round
 import town, view, stages
+import ../../../figures/controls
 
 type
   Context {.importjs: "CanvasRenderingContext2D".} = ref object
@@ -11,8 +12,6 @@ type
 proc getContext(canvas: Element): Context {.importjs: "#.getContext('2d')".}
 proc token(name: cstring): cstring {.importjs: "getComputedStyle(document.documentElement).getPropertyValue(#).trim()".}
 proc fit(canvas: Element): float {.importjs: "(function(c) { const w = Math.min(1440, Math.round(c.clientWidth * Math.min(window.devicePixelRatio || 1, 2))) || 720; if (c.width !== w) { c.width = w; c.height = Math.round(w * 560 / 720); } return w / 720; })(#)".}
-proc valueOf(e: Element): float {.importjs: "(+#.value)".}
-proc closest(e: Element; what: cstring): Element {.importjs: "#.closest(#)".}
 proc soon(f: proc ()) {.importjs: "requestAnimationFrame(#)".}
 proc capture(e: Element; ev: Event) {.importjs: "#.setPointerCapture(#.pointerId)".}
 proc clientX(ev: Event): float {.importjs: "#.clientX".}
@@ -105,12 +104,12 @@ proc mountTown(root: Element) =
   let f = Figure(root: root, hour: 17.3, snowing: 1.0, turned: 0.3, stage: -1)
   var seed = 7
   root.innerHTML = cstring("<div class=\"app-town\">" & canvasHtml & "</div><p class=\"app-note\" data-facts></p>" &
-    "<div class=\"app-buttons app-slide app-named\"><label data-clock></label><input type=\"range\" data-do=\"hour\" aria-label=\"the hour\" min=\"12\" max=\"21\" step=\"0.1\" value=\"17.3\"></div>" &
-    "<div class=\"app-buttons app-slide app-named\"><label>snow</label><input type=\"range\" data-do=\"snow\" aria-label=\"how much snow\" min=\"0\" max=\"1\" step=\"0.05\" value=\"1\"></div>" &
+    sliderLine("the hour", 12, 21, 17.3, step = 0.1, data = "data-do=\"hour\"") &
+    sliderLine("snow", 0, 1, 1, step = 0.05, spoken = "how much snow", data = "data-do=\"snow\"") &
     "<div class=\"app-buttons\"><button type=\"button\" data-do=\"another\">another town</button></div>")
   f.handle()
   proc say() =
-    root.querySelector("[data-clock]").innerHTML = cstring(clock(f.hour))
+    root.querySelector("[data-do=hour]").say(clock(f.hour))
     root.querySelector("[data-facts]").innerHTML = cstring("Town number <b>" & $seed & "</b>: " & $f.town.homes.size & " houses, " &
       $f.town.trees.size.size & " firs, " & $shape(f.scene.mesh.faces)[0] & " polygons.")
   f.move(seed)

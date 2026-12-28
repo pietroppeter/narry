@@ -971,6 +971,8 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   in_python.nim         the page narry in Python, from python/README.md
   playground.nim        the page Playground; playground/ has its programs, what Python knows of the page, and the worker that runs it
   upstream.nim          the page Upstream debt: what could move to another project, from data/upstream.json
+  look.nim              the page The look: colours, typefaces, every block and every part figures share, at work
+  figures/              what the interactive figures share: controls.nim (sliders, choices, switches), loudspeaker.nim and audio.nim, fingers.nim, paint.nim (a picture by the GPU), look_app.nim (the figures of The look)
   switches.nim          the page Switches: the compile switches the library reads
   backends.nim          the page Backends: the ones there are, what each can do, how a program adds one
   devlog/<slug>.nim     a post; devlog/data/<slug>/ its data and images
@@ -1134,9 +1136,14 @@ nbSave
 - A figure's program is named on a line that starts with `nbAppScript "`: `docs/scripts.nim` finds it there and compiles them all at once, before the pages.
 - **The header is one line, on a phone too** (Pietro, 27 December 2026): the mark and the name (the way home), the part of the site (`section`, a word or
   two, at most as long as *Nim 2 and Nimony*), the mode switch and GitHub. No page says that it is dated or kept up to date.
+- **The page *The look*** (`docs/look.nim`; Pietro, 28 December 2026) shows the colours, the typefaces, every block and every part that figures share, each at work. A new block of `docs/blocks.nim` gets its
+  place there in the same pull request, or the page does not build; so does a new shared part of figures.
+- **A figure takes its controls from `docs/figures/controls.nim`** and never draws its own: `slider` (with `marks`, the small buttons that hang from the values they name, and `steps` for − and +), `sliderLine` where there are several,
+  `choice` for one of several, `switchButton` for a part that is there or not, `playName` for *▶ play* and *■ stop*. A plain button starts something. If its name still says what is shown after it was pressed, it is a choice. What a second figure needs moves to
+  `docs/figures/`, out of the folder of the post that had it first. After a change there, `node docs/devlog/data/one_slider_for_every_figure/browser.mjs press docs` presses every control of the built site (a minute).
 - No remote assets: fonts, scripts and styles are in `docs/assets/`. `-d:singleFile` inlines
   them, for a page that must work alone.
-- A living page (home, user guide, narry in Python, playground, roadmap, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, decisions, human decisions, this one)
+- A living page (home, user guide, narry in Python, playground, roadmap, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, the look, decisions, human decisions, this one)
   is kept up to date and reads its data from `docs/data/`. A new living page gets a line in `sitePages` (`docs/pages.nim`): its card on the home page and its line in `llms.txt`, in the group of the question a reader brings: *Play with it*, *Use it*, *Follow the work* or *How it is made*.
 - Every link leads somewhere. Pages are served as `<name>/index.html`, so a post links the
   roadmap as `../../roadmap/` and another post as `../<slug>/`. After building the pages,

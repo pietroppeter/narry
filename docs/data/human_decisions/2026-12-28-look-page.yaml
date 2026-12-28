@@ -1,0 +1,16 @@
+# The page The look, and the controls of the figures.
+- at: 2026-12-28 07:37
+  phase: 7
+  about: look
+  context: "The site had a dated post on how its look was chosen, and no page that shows the look of today."
+  decision: "Make a page about the look that is kept up to date, with every component, also the ones made for apps and side quests."
+  kind: start
+  weight: own
+- at: 2026-12-28 07:39
+  phase: 7
+  about: look
+  context: "In many figures a slider had large buttons under it, each for one of its values."
+  decision: "Research what the pages share and improve it, in a devlog post. The buttons of a slider become smaller and rounded, with a vertical line to the value they stand for, as a component of their own."
+  kind: steer
+  weight: own
+  source: K4LataYf1hdeEzFb9QbHS9

@@ -3,6 +3,7 @@
 import std/[strutils, math]
 import narry
 import drums, pairs, strike, picture, surface
+import ../../../figures/controls
 
 type
   Pair* = object
@@ -69,8 +70,8 @@ proc bars(p: Pair): string {.raises: ArrayError.} =
     hertz += 200
   result.add label(170, 139, "pitch, in hertz", "drum-small") & "</svg>"
 
-func button(words, attrs: string; on = false): string =
-  "<button type=\"button\" " & attrs & (if on: " class=\"app-on\"" else: "") & ">" & words & "</button>"
+func button(words, attrs: string): string =
+  "<button type=\"button\" " & attrs & ">" & words & "</button>"
 
 proc hitPanel*(p: Pair; twins: bool): string {.raises: ArrayError.} =
   var inside = ""
@@ -88,10 +89,9 @@ proc hitPanel*(p: Pair; twins: bool): string {.raises: ArrayError.} =
     else: "The same pitches, each louder or softer. At its worst moment one sound is <b>" & $int(round(100 * apart / 0.8)) & "%</b> of a full swing from the other.") & "</p>"
 
 proc membranePanel*(t: Tuned; terms: int): string {.raises: ArrayError.} =
-  result = "<div class=\"app-buttons\">"
-  for n in [1, 2, 3, 4, allTerms]:
-    result.add button($n & (if n == 1: " wave" else: " waves"), "data-terms=\"" & $n & "\"", n == terms)
-  result.add "</div><div class=\"app-drawing\">" & surface(t, terms) & "</div><p class=\"app-note\">" & (case terms
+  var sums: seq[(string, string)]
+  for n in [1, 2, 3, 4, allTerms]: sums.add ($n, $n & (if n == 1: " wave" else: " waves"))
+  result = choice("terms", sums, $terms) & "<div class=\"app-drawing\">" & surface(t, terms) & "</div><p class=\"app-note\">" & (case terms
     of 1: "One wave. It is still along the two sides of the inner corner, and nowhere else."
     of 2: "Two waves: the shape of the logo. The outer edge waves in the air."
     of 3: "Three waves, and the outer edge comes down."

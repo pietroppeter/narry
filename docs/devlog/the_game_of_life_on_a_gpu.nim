@@ -150,7 +150,7 @@ A program that a GPU runs for each item of an array is called a **kernel**. This
 Three cells in a row turn into three in a column. Work it out cell by cell, from the top left. Above, there is one board, and each answer is written over it. Below there are two.
 """
 
-nbInteractive("places", boards(9), "**One board, and two.** Press *next cell*, or drag the slider. The blue frame is what the cell looks at, and the thick edge is the cell being written. Purple is alive.")
+nbInteractive("places", boards(9), "**One board, and two.** Press *+*, or drag the slider. The blue frame is what the cell looks at, and the thick edge is the cell being written. Purple is alive.")
 
 nbHowMade """
 Both boards are worked out by the same few lines, with the rule above. The only difference is which board `around` looks at.

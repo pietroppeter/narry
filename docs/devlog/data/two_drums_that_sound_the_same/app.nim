@@ -2,16 +2,9 @@
 ## the browser: the drums are tuned there (`eigh`) at the first press, and every sound is a matrix product. A drum sounds only when it is hit.
 import std/[dom, strutils]
 import narry
-import ../a_sound_as_a_picture/audio
+import ../../../figures/audio
 import panels, strike, surface
-
-proc attr(node: Element; name: string): string =
-  ## The attribute `name` of the element or of the nearest one around it that has it.
-  var n = node
-  while n != nil and n != document.documentElement:
-    if n.hasAttribute(name.cstring): return $n.getAttribute(name.cstring)
-    n = Element(n.parentNode)
-  result = ""
+import ../../../figures/controls
 
 type Box = ref object
   left, top, width, height: float

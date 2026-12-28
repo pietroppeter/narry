@@ -5,6 +5,7 @@ import std/strutils
 from std/math import sqrt, `^`
 import narry
 import tracer
+import ../../../figures/controls
 
 proc two(x: float): string = formatFloat(x, ffDecimal, 2)
 
@@ -22,15 +23,10 @@ proc standsAt*(value: int): string =
   likeWhat(value) & ", index <b>" & two(float(value) / 100.0) & "</b>"
 
 proc controls*(value: int): string =
-  ## A slider that says what it changes, what its two ends are and where it stands, and a button for each stuff.
-  result = "<div class=\"app-scale\"><p><b>Refraction: how much the ball bends light</b> <span data-now>" & standsAt(value) & "</span></p>" &
-    "<input type=\"range\" min=\"100\" max=\"250\" value=\"" & $value & "\" aria-label=\"How much the ball bends light\">" &
-    "<p class=\"app-ends\"><span>not at all</span><span>a lot</span></p></div>" &
-    "<div class=\"app-buttons app-of\"><span>A ball of</span>"
-  for (name, index) in stuffs:
-    result.add "<button type=\"button\" data-index=\"" & $index & "\"" & (if index == value: " class=\"app-on\" aria-pressed=\"true\"" else: " aria-pressed=\"false\"") &
-      ">" & name & "</button>"
-  result.add "</div>"
+  ## A slider that says what it changes and where it stands, with a mark for each stuff.
+  var marks: seq[Mark]
+  for (name, index) in stuffs: marks.add (name, float(index))
+  slider("Refraction: how much the ball bends light", 100, 250, float(value), now = standsAt(value), marks = marks)
 
 const dragMe* = "<span class=\"app-drag\">← drag to walk around →</span>"
   ## Lies on the picture until it has been dragged once.
@@ -112,39 +108,22 @@ when defined(js) and isMainModule:
   proc put(b: Bytes; i: int; x: float) {.importjs: "#[#] = #".}
   proc size(canvas: Element; w, h: int) {.importjs: "(function(c, w, h) { c.width = w; c.height = h; })(#, #, #)".}
   proc drawScaled(c: Context; other: Element; w, h: int) {.importjs: "#.drawImage(#, 0, 0, #, #)".}
-  proc valueOf(e: Element): int {.importjs: "(+#.value)".}
-  proc setValue(e: Element; x: int) {.importjs: "#.value = #".}
-  proc closest(e: Element; what: cstring): Element {.importjs: "#.closest(#)".}
   proc now(): float {.importjs: "performance.now(@)".}
   proc capture(e: Element; ev: Event) {.importjs: "#.setPointerCapture(#.pointerId)".}
   proc xOfPointer(ev: Event): float {.importjs: "#.clientX".}
 
-  proc pressed(root, target: Element): bool =
-    ## A press on the name of a stuff moves the slider, and says so.
-    let input = root.querySelector("input")
-    let name = target.closest("[data-index]")
-    if name != nil: input.setValue(parseInt($name.getAttribute("data-index")))
-    name != nil
-
   proc mark(root: Element) =
-    ## Says in words where the slider stands, and marks the stuff it is on.
-    let value = root.querySelector("input").valueOf
-    root.querySelector("[data-now]").innerHTML = cstring(standsAt(value))
-    for button in root.querySelectorAll("[data-index]"):
-      let on = parseInt($button.getAttribute("data-index")) == value
-      button.setAttribute("class", if on: cstring"app-on" else: cstring"")
-      button.setAttribute("aria-pressed", if on: cstring"true" else: cstring"false")
+    ## Says in words where the slider stands.
+    root.querySelector("[data-now]").innerHTML = cstring(standsAt(root.querySelector("input").wholeValue))
 
   proc bends(root: Element) =
     proc show() =
-      let index = float(root.querySelector("input").valueOf) / 100.0
+      let index = float(root.querySelector("input").wholeValue) / 100.0
       mark(root)
       root.querySelector("[data-facts]").innerHTML = cstring(bendFacts(index))
       root.querySelector(".app-drawing").innerHTML = cstring(cutBall(index))
       root.querySelector("[data-note]").innerHTML = cstring(bendNote(index))
     root.addEventListener("input", proc (ev: Event) = show())
-    root.addEventListener("click", proc (ev: Event) =
-      if root.pressed(Element(ev.target)): show())
 
   proc looks(root: Element) =
     const rows = 240
@@ -167,7 +146,7 @@ when defined(js) and isMainModule:
       c.putImageData(image, 0, first)
 
     proc ask(high, wide, finer, first, last: int): seq[float] =
-      let index = float(root.querySelector("input").valueOf) / 100.0
+      let index = float(root.querySelector("input").wholeValue) / 100.0
       toFloats(picture(camera(turn), scene(index), high, wide, zeros([1]), finer = finer, first = first, last = last))
 
     proc say(text: string) = root.querySelector("[data-facts]").innerHTML = cstring(text)
@@ -179,7 +158,7 @@ when defined(js) and isMainModule:
       const strip = 12
       paint(canvas, first, strip, columns, ask(rows, columns, finer, first, first + strip))
       let total = spent + now() - start
-      let index = float(root.querySelector("input").valueOf) / 100.0
+      let index = float(root.querySelector("input").wholeValue) / 100.0
       if first + strip < rows:
         discard window.setTimeout(proc () = finish(mine, finer, first + strip, total), 0)
       else:
@@ -228,8 +207,6 @@ when defined(js) and isMainModule:
     for name in ["pointerup", "pointercancel"]:
       canvas.addEventListener(cstring(name), proc (ev: Event) = grabbed = false)
     root.addEventListener("input", proc (ev: Event) = soon())
-    root.addEventListener("click", proc (ev: Event) =
-      if root.pressed(Element(ev.target)): soon())
     show()
 
   for root in document.querySelectorAll(".app[data-app=\"bend\"]"): bends(root)

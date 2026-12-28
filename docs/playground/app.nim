@@ -130,7 +130,7 @@ proc button(name: string; class = ""): Element =
 
 proc fill(root: Element) =
   let still = root.innerHTML
-  root.innerHTML = cstring("<div class=\"app-buttons app-programs\" role=\"group\" aria-label=\"Programs\"></div>" &
+  root.innerHTML = cstring("<div class=\"app-choice app-programs\" role=\"group\" aria-label=\"Programs\"></div>" &
     "<div class=\"app-stage\"><div class=\"app-drawing\">" & $still & "</div><canvas role=\"img\" aria-label=\"The program's picture\" hidden></canvas></div>" &
     "<p class=\"app-where\" role=\"status\"></p><pre class=\"nb-output app-said\" hidden></pre>" &
     "<div class=\"app-buttons app-does\"><button type=\"button\" class=\"app-run\">Run</button><button type=\"button\" class=\"app-send\">Share</button><button type=\"button\" class=\"app-again\" hidden>Undo my changes</button></div>" &
@@ -175,11 +175,11 @@ proc fill(root: Element) =
       let k = knobOf(line, i)
       if k.name.len == 0: continue
       let row = document.createElement("label")
-      row.setAttribute("class", "app-slide app-knob")
-      let name = document.createElement("span")
+      row.setAttribute("class", "app-line-slider")
+      let name = document.createElement("b")
       name.textContent = k.name.cstring
       let input = document.createElement("input")
-      let number = document.createElement("output")
+      let number = document.createElement("span")
       number.textContent = k.now.cstring
       for (key, value) in {"type": "range", "min": k.low, "max": k.high, "step": formatFloat(1 / [1, 10, 100, 1000, 10000][min(4, k.decimals)], ffDecimal, k.decimals).strip(leading = false, chars = {'.'}), "value": k.now}:
         input.setAttribute(key.cstring, value.cstring)
