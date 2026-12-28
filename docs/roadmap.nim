@@ -49,6 +49,11 @@ proc hasPost(slug: string): bool =
   for p in posts:
     if p.slug == slug: return true
 
+# where the guidelines of the side quests are, and the ideas that wait: a young library has them on the page Side quests itself
+var guidelines = "../side-quests/"
+for p in sitePages:
+  if p.href == "about-side-quests/": guidelines = "../" & p.href
+
 nbInit
 nb.doc.filename = docsDir / "roadmap" / "index.html"
 nb.usePage(section = "Roadmap", title = "Roadmap · " & libraryName, homeHref = "../",
@@ -76,7 +81,7 @@ colour its post has in the [devlog](../devlog/): full when done, half full while
 Press a phase to unfold its posts and the steps still to do, and a row for what it is about.
 """
 
-nbPhases phases.atAGlance(sideQuests = "../about-side-quests/", unfold = true), "../devlog/"
+nbPhases phases.atAGlance(sideQuests = guidelines, unfold = true), "../devlog/"
 nbAppScript "phases_app.nim"
 
 if milestones.len > 0:
@@ -102,7 +107,7 @@ Each is reached at the end of a phase.
 
 for phase in phases & @[along]:
   if phase.id == along.id:
-    nbText: &"## {phase.title}\n\n{phase.goal} The finished ones are on the page [Side quests](../side-quests/), and [How side quests work](../about-side-quests/) has the guidelines.\n\n{phase.done} of {phase.steps.len} done.\n"
+    nbText: &"## {phase.title}\n\n{phase.goal} The guidelines are [on a page of their own]({guidelines}).\n\n{phase.done} of {phase.steps.len} done.\n"
   elif phase.outline:
     # a phase that is only an outline: its goal, what it leaves open, and the steps moved to it, if any
     var text = &"## Phase {phase.id}: {phase.title}\n\n{phase.goal}\n\n"
