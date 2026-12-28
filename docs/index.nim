@@ -16,17 +16,19 @@ for f in parseFile(docsDir / "data" / "coverage.json")["functions"]:
 # the speed of whole programs, from the run that the page Benchmark reads
 const
   own: Way = ("nim", "float64", "numpy", "", "")
+  numpy: Way = ("numpy", "float64", "numpy", "", "")
+  theirCores: Way = ("numpy threads", "float64", "numpy", "", "")
   tensors: Way = ("arraymancer", "float64", "numpy", "", "")
   cores: Way = ("arraymancer threads", "float64", "numpy", "", "")
 let speed = readBench(docsDir / "data" / "whole" / "cloud.json")
 proc x(w: Way): string = short(speed.wholeTypical(w))
 type Speed = object
-  program, numpy, narry, one, four: string
+  program, numpy, numpyFour, narry, one, four: string
 proc row(title, program: string, inside = false): Speed =
   ## A program under each way to run it. Arraymancer's columns have a figure where its own code does the work (`inside`), and
   ## stay empty where narry's does on its backend (Pietro, 28 December 2026: be fair to Arraymancer).
   proc ms(w: Way): string = short(speed.ms(w.name, w.dtype, program))
-  result = Speed(program: title, numpy: short(speed.ms("numpy", "float64", program)), narry: ms(own))
+  result = Speed(program: title, numpy: ms(numpy), numpyFour: ms(theirCores), narry: ms(own))
   if inside: (result.one, result.four) = (ms(tensors), ms(cores))
 
 nbInit
@@ -269,17 +271,21 @@ After four days of work, on fourteen small programs that people write with array
 """
 
 let speeds = @[row("Matrix product", "product", inside = true), row("Long formula", "bell", inside = true), row("500 equations", "solve"),
-  row("Sort and count", "orders"), Speed(program: "**All fourteen**", numpy: "**1**", narry: "**" & x(own) & "**")]
+  row("Sort and count", "orders"), Speed(program: "**All fourteen**", numpy: "**1.0**", numpyFour: "**" & x(theirCores) & "**", narry: "**" & x(own) & "**")]
 let speedTable = tabella(speeds):
-  colsLabel {"program": "", "numpy": "NumPy", "narry": "narry", "one": "1 core", "four": "4 cores"}
+  colsLabel {"program": "Cores", "numpy": "1", "numpyFour": "4", "narry": "1", "one": "1", "four": "4"}
+  tabSpanner("NumPy", columns = ["numpy", "numpyFour"])
+  tabSpanner("narry", columns = ["narry"])
   tabSpanner("Arraymancer", columns = ["one", "four"])
-  colsAlign(alRight, ["numpy", "narry", "one", "four"])
-  fmtMarkdown ["program", "numpy", "narry"]
+  colsAlign(alRight, ["numpy", "numpyFour", "narry", "one", "four"])
+  fmtMarkdown ["program", "numpy", "numpyFour", "narry"]
   optCssTheme()
+  tabOptions(tableBorderTopStyle = "none", tableBorderBottomStyle = "none", columnLabelsBorderBottomStyle = "none",
+    columnLabelsBorderBottomColor = "transparent")
 nbTable speedTable
 
 nbText: """
-The last row counts NumPy as 1. NumPy and narry use one core, on a machine in the cloud: tables of side 500, and a million numbers. [How fast is narry?](devlog/how-fast-is-narry/) has the rest: a Mac, a GPU, a web page, and what is still slow.
+The last row counts NumPy on one core as 1. narry's own code always uses one core. The programs were timed on a machine in the cloud, with tables of side 500 and a million numbers. [How fast is narry?](devlog/how-fast-is-narry/) has the rest: a Mac, a GPU, a web page, and what is still slow.
 
 """
 

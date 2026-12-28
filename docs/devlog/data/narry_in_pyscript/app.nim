@@ -5,7 +5,7 @@ import ../../../playground/pyeditor
 
 const
   shown = staticRead("shown.py")
-  wheel = "narry-0.2.1-py3-none-pyemscripten_2026_0_wasm32.whl"
+  wheel = "narry-0.3.0-py3-none-pyemscripten_2026_0_wasm32.whl"
   programs = {
     "An array": """import narry as ny
 
