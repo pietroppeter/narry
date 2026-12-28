@@ -182,3 +182,11 @@
   kind: design
   weight: own
   source: 77rAMM7SsdByLEkqXj1HkU
+- at: 2026-12-28 06:57
+  phase: 6
+  about: docs
+  context: "The contents that came back to the home page had a look of their own, one line with columns under it."
+  decision: "One look for the contents everywhere, that of the posts, with an option to fold and one for how it starts. Every page can fold them; only the home page starts folded."
+  kind: design
+  weight: own
+  source: 5RD4VkvPmPd6zV2e4gyY9u

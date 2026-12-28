@@ -218,6 +218,7 @@ template nbTitle*(tkicker, ttitle: string, tlede = "") =
 newNbBlock(NbToc):
   title: string
   numbered: bool
+  foldable: bool
   folded: bool
   toHtml:
     var items = ""
@@ -229,7 +230,6 @@ newNbBlock(NbToc):
       for (level, text) in headingsOf(b.NbText.text):
         if level == 2: (inc section; part = 0)
         else: inc part
-        if blk.folded and level > 2: continue
         let number = if not numbered: ""
                      elif level == 2: &"""<span class="number">{section}</span> """
                      else: &"""<span class="number">{section}.{part}</span> """
@@ -244,22 +244,22 @@ newNbBlock(NbToc):
     if openSub: items.add "</ol>"
     if items.len > 0: items.add "</li>"
     let sort = if numbered: " numbered" else: ""
-    if blk.folded:   # the script of every page opens it for a reader who comes back by an arrow
-      &"""<details class="fold toc folded{sort}" id="contents"><summary>{blk.title}</summary><nav aria-label="{blk.title}"><ol>{items}</ol></nav></details>"""
+    if blk.foldable:   # the script of every page opens it for a reader who comes back by an arrow
+      &"""<details class="toc{sort}" id="contents"{(if blk.folded: "" else: " open")}><summary class="toc-title">{blk.title}</summary><nav aria-label="{blk.title}"><ol>{items}</ol></nav></details>"""
     else:
       &"""<nav class="toc{sort}" id="contents" aria-label="{blk.title}"><p class="toc-title">{blk.title}</p><ol>{items}</ol></nav>"""
 
-proc addToc*(nb: var Nb, title = "Contents", numbered = false, folded = false) =
+proc addToc*(nb: var Nb, title = "Contents", numbered = false, foldable = true, folded = false) =
   nb.doc.context["toc"] = %true   # the headings get their arrow back to it (`addHeadingIds`)
   if numbered: nb.doc.context["numbered"] = %true
-  nb.add newNbToc(title = title, numbered = numbered, folded = folded)
+  nb.add newNbToc(title = title, numbered = numbered, foldable = foldable, folded = folded)
 
-template nbToc*(ttitle = "Contents", tnumbered = false, tfolded = false) =
+template nbToc*(ttitle = "Contents", tnumbered = false, tfoldable = true, tfolded = false) =
   ## The contents of the page: its `##` and `###` headings, found when the page is saved, each
   ## with its number (2, 2.1), as at its heading. Every page is numbered (`usePage`), so
-  ## `tnumbered` no longer changes anything. `tfolded` shows one line
-  ## to open, with only the `##` headings, in columns: for a page that opens with something else.
-  nb.addToc(ttitle, tnumbered, tfolded)
+  ## `tnumbered` no longer changes anything. With `tfoldable` a press on its
+  ## title folds the list away, and another brings it back; `tfolded` starts with it folded.
+  nb.addToc(ttitle, tnumbered, tfoldable, tfolded)
 
 # ----------------------------------------------------------------------------------------- notes
 
@@ -1147,13 +1147,14 @@ const bodyScript = """<script>
   show();
 })();
 (function () {
-  // a link to something inside a closed fold (nbFold) opens the fold, then goes there
+  // a link to something inside a closed fold (nbFold), or to the folded contents, opens it, then goes there
+  var folds = 'details.fold, details.toc';
   function reveal() {
     var id = decodeURIComponent(location.hash.slice(1));
     var el = id && document.getElementById(id);
     if (!el) return;
     var shut = false;
-    for (var d = el.closest('details.fold'); d; d = d.parentElement && d.parentElement.closest('details.fold')) {
+    for (var d = el.closest(folds); d; d = d.parentElement && d.parentElement.closest(folds)) {
       if (!d.open) { d.open = true; shut = true; }
     }
     if (shut) el.scrollIntoView();
