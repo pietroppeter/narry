@@ -239,7 +239,7 @@ At side 1000 that costs {times("blocksOfEight", "fusedEight")} times on this pro
 - **What it would cost:** about 200 lines, with a kernel for each width and one for `float32`. A question to the processor when the program runs. A second way through the code, only for gcc and clang. And a rule for when a product is too small or too thin.
 - **A choice inside it:** one rounding would add another {times("blocksOfEight", "fusedEight")} times, and the last digits would depend on the processor. We suggest keeping the bits. Who wants the most speed has Arraymancer's backend.
 - **It matters for [What to borrow](../../roadmap/).** Plain Nim can take more of the product than we thought, so a borrowed BLAS has less to add.
-- **A guideline for [side quests](../../side-quests/):** to say why something is slow, change one thing and keep the rest. We were about to thank the cache for what the registers did.
+- **A guideline for [side quests](../../about-side-quests/):** to say why something is slow, change one thing and keep the rest. We were about to thank the cache for what the registers did.
 
 Three side quests are proposed:
 

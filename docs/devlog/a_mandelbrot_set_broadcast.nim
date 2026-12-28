@@ -442,7 +442,7 @@ the [roadmap](../../roadmap/).
 4. **No temporaries** gets its best example yet: {operations} operations in a chain, {perOperation(90)} ns each when
    the arrays are small and {perOperation(750)} when they are large.
 5. **For the side quests**: when the work depends on the numbers, a timing at several sizes
-   must keep the same picture. The [guidelines](../../side-quests/) say so now.
+   must keep the same picture. The [guidelines](../../about-side-quests/) say so now.
 
 Three side quests are proposed:
 

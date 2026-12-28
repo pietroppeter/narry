@@ -1,11 +1,10 @@
-## The figure of the post *narry in PyScript*: a line or a few of Python, run in the page by Pyodide with narry's wheel. Nothing is downloaded until the
+## The figure of the post *narry in PyScript*, which the home page shows too: a line or a few of Python, run in the page by Pyodide with narry's wheel. Nothing is downloaded until the
 ## first press. Compiled with `nim js` when the page is built.
 import std/[asyncjs, dom, jsffi, strutils]
 import ../../../playground/pyeditor
 
 const
   shown = staticRead("shown.py")
-  home = "../../assets/pyodide/"
   wheel = "narry-0.2.1-py3-none-pyemscripten_2026_0_wasm32.whl"
   programs = {
     "An array": """import narry as ny
@@ -38,6 +37,8 @@ ny.draw(board, header=False, numbers=False)""",
 
 ny.linalg.inv(ny.asarray([[1.0, 2.0], [2.0, 4.0]]))"""}
 
+proc assets(): cstring {.importjs: "(document.querySelector('link[href*=\"site.css\"]')?.href ?? new URL('../../assets/site.css', document.baseURI).href).replace('site.css', '')@".}
+  ## The folder of the site's files, from the page that asks: the home page and a post are not at the same depth.
 proc load(address: cstring): Future[JsObject] {.importjs: "import(new URL(#, document.baseURI).href)".}
 proc start(module: JsObject): Future[JsObject] {.importjs: "#.loadPyodide()".}
 proc add(python: JsObject; address: cstring): Future[JsObject] {.importjs: "#.loadPackage(new URL(#, document.baseURI).href, {messageCallback() {}, checkIntegrity: false})".}
@@ -52,6 +53,7 @@ proc message(e: JsObject): cstring {.importjs: "String((#).message || '')".}
 proc plain(svg: cstring): cstring {.importjs: "(#).replace(/[<]style>[^]*?<\\/style>/, '').replace('arr alone', 'arr')".}
   ## The picture without its own colours: inside the page it wears the page's.
 
+let home = $assets() & "pyodide/"
 var python: JsObject
 
 proc fill(root: Element) =
@@ -88,9 +90,9 @@ proc fill(root: Element) =
       if python.isNil:
         let begun = now()
         status.textContent = "Python is on its way."
-        let made = await start(await load(home & "pyodide.mjs"))
+        let made = await start(await load(cstring(home & "pyodide.mjs")))
         status.textContent = "Python is here. Now narry."
-        discard await made.add(home & wheel)
+        discard await made.add(cstring(home & wheel))
         made.run(shown)
         python = made
         ready = " Python and narry were ready in " & formatFloat((now() - begun) / 1000, ffDecimal, 1) & " s."

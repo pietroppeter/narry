@@ -208,7 +208,7 @@ nbText: """
 - **Nothing was missing.** The standard has no histogram, but `argsort`, `cumulativeSum`, `searchsorted` and `diff` make one, with weights, and it can blur by the sun's disc on the way.
 - **A number that every ray shares may become a table one day.** `meet` takes the index as one number, so the 36 colours are a loop around it. Had it taken an array, all the colours would have bent in one call. A program for others to use should take an array there.
 - **A mean taken too early is a quiet mistake.** The picture looked right with it. The question that finds it is: will this number be multiplied by another one that depends on the same thing?
-- **A case whose answer is nothing can be made on purpose**: switch off the one cause of an effect, and the effect must go. Here the cause is that water bends each colour by its own amount. When every colour bends alike, the rainbow must come out white, and it does. Side quests to come can test themselves in the same way, so this advice is now in the [guidelines for side quests](../../side-quests/#guidelines), under *It runs*.
+- **A case whose answer is nothing can be made on purpose**: switch off the one cause of an effect, and the effect must go. Here the cause is that water bends each colour by its own amount. When every colour bends alike, the rainbow must come out white, and it does. Side quests to come can test themselves in the same way, so this advice is now in the [guidelines for side quests](../../about-side-quests/#guidelines), under *It runs*.
 
 This side quest proposes no new one: the list is long enough.
 

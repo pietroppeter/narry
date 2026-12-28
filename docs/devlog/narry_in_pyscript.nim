@@ -44,7 +44,7 @@ Pietro asked: "can we release the library also for PyScript? This could be a fun
 - **Of its {checks["tests"].getInt} tests, {checks["passed"].getInt} pass there.** Of the others, {checks["gpu"].getInt} need a GPU, and two start several threads where a page has one.
 - **scikit-learn learns from narry's arrays in the page too.**
 - **On large arrays narry is close to NumPy there**, and multiplies two tables {formatFloat(faster, ffDecimal, 1)} times faster. On an ordinary computer NumPy is ahead.
-- **PyPI takes such files**, since April 2026. Ours is built and tested, and waits for Pietro's yes to go out with a release.
+- **PyPI takes such files**, since April 2026. Ours went there with version 0.3.0.
 
 ## Try it
 
@@ -87,7 +87,7 @@ nbMermaid """flowchart TD
 nbText: &"""
 ## In your own page
 
-This is a whole page for PyScript. It takes narry's file from this site, because PyPI does not have it yet:
+This is a whole page for PyScript. narry comes from PyPI, which has it for PyScript since version 0.3.0:
 
 ```html
 {readFile(here / "page.txt").split("-->\n", 1)[1].strip}
@@ -136,7 +136,7 @@ Until this year the files of Pyodide's packages had to be built by Pyodide's own
 
 One wheel serves one yearly version of Pyodide. `2026_0` is for Python 3.14, which is what PyScript uses today. Python 3.15 will need another.
 
-With narry on PyPI, the long address in the page above becomes one word: `"packages": ["narry"]`.
+With narry on PyPI, one word in the page above is enough: `"packages": ["narry"]`.
 """
 
 nbNote("Should the next release put this file on PyPI beside the others? It is built and tested with them from now on, and kept apart until you say so. The other way is to leave it on this site only.\n\n**Pietro's answer** (27 December 2026): yes, with the next release. The [workflow that builds the wheels](https://github.com/pietroppeter/narry/blob/main/.github/workflows/wheels.yml) sends it with the others.", nkQuestion, "For Pietro")

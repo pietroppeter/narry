@@ -101,8 +101,9 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   library for something interesting and playful, or tells a piece of the history of arrays. It
   is its own step in *Along the way* (`along` in `docs/data/roadmap.json`), added and claimed
   there first, and it never holds up a step of a phase. It adds nothing to `src/`: what it
-  needs and the library lacks is a toy in the post's own data folder. The page *Side quests*
-  (`docs/side_quests.nim`) has the guidelines and the planned ones; both change as we learn:
+  needs and the library lacks is a toy in the post's own data folder. **A finished quest gets a square on the page *Side quests***: a picture (`tools/clips/tiles.js`, `crop.py`)
+  and a line in `docs/made.nim`, or the site does not build. The page *How side quests work*
+  (`docs/about_side_quests.nim`) has the guidelines and the planned ones; both change as we learn:
   update the page in the pull request that learns something about side quests. **A finished quest proposes at most one new one**, only if it is
   better than one already in the pool, and **the list is cleaned up at the plan and at the milestone of each phase**: alike quests are merged and answered ones dropped
   (Pietro, 26 December 2026). A planned quest does not leave for having waited (Pietro, 27 December 2026). What leaves goes to `docs/data/side_quests_gone.json`, with its reason.
@@ -485,9 +486,11 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   a Python library on the same numbers; the page's building then needs `python3` with NumPy, which `tools/setup.sh` installs. A block starts with
   the line `# Python`, so that a reader sees which language it is. When the Python imports narry, call `narryInPython()` first: it compiles
   this repository's (six seconds).
-- **The home page is for who uses narry** (Pietro, 27 December 2026): what it can do before how it was made. Its top is `nbHero`, a wall of pictures from
-  the posts, in light colours; a side quest with a good picture gets a tile there (`tools/clips/tiles.js`, `crop.py`) and a figure that moves a
-  film (`films.sh`). A tile shows what narry computed. Where the work stands is on the Roadmap.
+- **The home page is for who uses narry** (Pietro, 27 and 28 December 2026). Its top wastes no height: a title, a line of plain facts, no buttons, and `nbHero`'s
+  band of squares, which moves slowly; a tap makes a square large, with its words and the way to its page. A side quest with a good picture gets a square
+  there (`tools/clips/tiles.js`, `crop.py`; `films.sh` for one that moves), which shows what narry computed, in light colours. Then what narry is, by what each phase brought, with
+  arrays drawn by `draw`: a phase that brings something new to a user adds its section. Then how to install it, and how it was built, with the
+  phases and their coloured squares, as on the Roadmap. A short part on speed says that being the fastest is not narry's goal, and gives the numbers of the last run.
 - **An operator is a function under another name** (`src/narry/operators.nim`): `a + b`
   is `add(a, b)`, and it adds nothing but the spelling. A number on either side becomes an
   array with no axes of the dtype NumPy gives it (`beside`): the array's own, `float64` for a
@@ -925,7 +928,7 @@ tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drif
   conformance.nim       the referee's cases on every backend, and the promotion table
   coverage.py           writes docs/data/coverage.json from the standard's stubs (uv)
   installcheck.nim      installs the package with nimble and runs the referee and the guide's examples on the installed copy, on the three targets
-  clips/                the pictures and the short films of the home page: tiles.js and crop.py, films.sh, film.js, valley.nim
+  clips/                the pictures and the short films of the home page's band: tiles.js and crop.py, films.sh, film.js
   bench/                the benchmark: bench.nim (the cases), bench.py (the same in NumPy), run.py (builds, runs, writes docs/data/bench/<label>.json); programs.nim, programs.py and whole.py, the same for whole programs (docs/data/whole/)
   apidoc.nim            the API as data, from the source; --check keeps the Reference honest
   arraymancer.sh        nim with the Arraymancer backend: fetches Arraymancer, gives the flags
@@ -960,7 +963,8 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   api.nim               the page Reference: every exported name, its doc comment and examples
   human_decisions.nim   the page Human decisions: what Pietro decided, from data/human_decisions/
   data/human_decisions/ his decisions, in YAML: classes.yaml, and a file per step that recorded some
-  side_quests.nim       the page Side quests: guidelines, and the planned ones
+  side_quests.nim       the page Side quests: what they made, a picture each, on the shelves of made.nim
+  about_side_quests.nim the page How side quests work: guidelines, and the planned ones
   two_compilers.nim     the page Nim 2 and Nimony: what differs, as we find it
   in_python.nim         the page narry in Python, from python/README.md
   playground.nim        the page Playground; playground/ has its programs, what Python knows of the page, and the worker that runs it
@@ -1130,7 +1134,7 @@ nbSave
 - No remote assets: fonts, scripts and styles are in `docs/assets/`. `-d:singleFile` inlines
   them, for a page that must work alone.
 - A living page (home, user guide, narry in Python, playground, roadmap, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, decisions, human decisions, this one)
-  is kept up to date and reads its data from `docs/data/`. A new living page gets a line in `sitePages` (`docs/pages.nim`): its card on the home page and its line in `llms.txt`, in the group of the question a reader brings: *Use it*, *Follow the work* or *How it is made*.
+  is kept up to date and reads its data from `docs/data/`. A new living page gets a line in `sitePages` (`docs/pages.nim`): its card on the home page and its line in `llms.txt`, in the group of the question a reader brings: *Play with it*, *Use it*, *Follow the work* or *How it is made*.
 - Every link leads somewhere. Pages are served as `<name>/index.html`, so a post links the
   roadmap as `../../roadmap/` and another post as `../<slug>/`. After building the pages,
   `nim r tools/links.nim` checks every link inside the site (files and `#anchors`) and to files

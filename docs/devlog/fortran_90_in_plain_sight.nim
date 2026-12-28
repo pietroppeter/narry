@@ -415,7 +415,7 @@ Nothing changes in `src/`. The lessons are filed or carried out:
 3. **`Z (U, W)` as a block has old company**: Burroughs, Fortran 90, and then Julia and R. It was one more fact against pairs in the review of decision 0048, which now gives the block a name, `blockAt`.
 4. **A roll is not a `CSHIFT`.** The guide now says which way `roll` turns.
 5. **Run the example, then look at the picture.** The numbers of the Ising program agreed between two languages at every turn, and both were wrong
-   about magnets. The [guidelines of side quests](../../side-quests/) say so now.
+   about magnets. The [guidelines of side quests](../../about-side-quests/) say so now.
 
 Two side quests are proposed:
 
