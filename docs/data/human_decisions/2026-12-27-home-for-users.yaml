@@ -142,3 +142,11 @@
   kind: steer
   weight: own
   source: 4xkU4B2vN4FJYTL1tXUfS4
+- at: 2026-12-28 04:53
+  phase: 6
+  about: speed
+  context: "The table of speed on the home page gave figures for narry with Arraymancer as its backend, also for programs where narry's own code does the work."
+  decision: "Be fair to Arraymancer: what narry's own code runs is not in the table under its name."
+  kind: steer
+  weight: own
+  source: 5GZjdQbTHhT3oou8NUoGAM

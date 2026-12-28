@@ -19,9 +19,11 @@ const
   cores: Way = ("arraymancer threads", "float64", "numpy", "", "")
 let speed = readBench(docsDir / "data" / "whole" / "cloud.json")
 proc x(w: Way): string = short(speed.wholeTypical(w))
-proc row(program: string): string =
+proc row(program: string, ways = @[own]): string =
+  ## A program under each way to run it. Arraymancer's columns stay empty where narry's own code does the work on its
+  ## backend (Pietro, 28 December 2026: be fair to Arraymancer).
   var cells = @[short(speed.ms("numpy", "float64", program))]
-  for w in [own, tensors, cores]: cells.add short(speed.ms(w.name, w.dtype, program))
+  for w in [own, tensors, cores]: cells.add (if w in ways: short(speed.ms(w.name, w.dtype, program)) else: "")
   cells.join(" | ")
 
 nbInit
@@ -260,15 +262,15 @@ nbText: &"""
 
 Being the fastest is not a goal of narry: its own loops stay small, and need no other library. It can be the goal of a backend that you plug in.
 
-After four days of work, on fourteen small programs that people write with arrays, a program with narry typically takes {x(own)} times NumPy's time. Here are four of them, in milliseconds. The last two columns are narry with [Arraymancer as its backend](devlog/arraymancer-as-a-backend/), on one core and on four:
+After four days of work, on fourteen small programs that people write with arrays, a program with narry typically takes {x(own)} times NumPy's time. Here are four of them, in milliseconds. The last two columns are narry with [Arraymancer as its backend](devlog/arraymancer-as-a-backend/), on one core and on four. They are empty where the work is still done by narry's own code:
 
 | | NumPy | narry | 1 core | 4 cores |
 |---|---|---|---|---|
-| Matrix product | {row("product")} |
-| Long formula | {row("bell")} |
+| Matrix product | {row("product", @[own, tensors, cores])} |
+| Long formula | {row("bell", @[own, tensors, cores])} |
 | 500 equations | {row("solve")} |
 | Sort and count | {row("orders")} |
-| **All fourteen** | **1** | **{x(own)}** | **{x(tensors)}** | **{x(cores)}** |
+| **All fourteen** | **1** | **{x(own)}** | | |
 
 The last row counts NumPy as 1. NumPy and narry use one core, on a machine in the cloud: tables of side 500, and a million numbers. [How fast is narry?](devlog/how-fast-is-narry/) has the rest: a Mac, a GPU, a web page, and what is still slow.
 
