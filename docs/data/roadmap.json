@@ -1896,8 +1896,10 @@
           "gives": "Why narry with Arraymancer took longer than NumPy, what of it was our own doing, and that part mended.",
           "what": "Asked by Pietro (28 December 2026), after the home page showed that fourteen programs take narry with Arraymancer 1.6 times NumPy's time on one core: is it the interface, or a benchmark that is not representative, when Arraymancer is said to be faster? The post finds the claims and when they were made, writes the programs with Arraymancer alone, times each way to run them beside NumPy and beside the NumPy of those years, and says what each gap is made of. What our backend does wrong is mended in the same pull request.",
           "done_when": "The post answers his three questions with measurements, the backend gives the same answers as before in every test, and the page Benchmark has the new times.",
-          "status": "started",
-          "owner": "Find why Arraymancer trails NumPy"
+          "status": "done",
+          "owner": "Find why Arraymancer trails NumPy",
+          "post": "is-arraymancer-slower-than-numpy",
+          "pr": 403
         },
         {
           "id": "python-doors",

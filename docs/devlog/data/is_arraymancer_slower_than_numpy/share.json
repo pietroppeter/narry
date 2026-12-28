@@ -1,0 +1,19 @@
+{
+ "about": "Written by share.sh: for each program on the Arraymancer backend, the part of its time in Arraymancer's own code, and the part in the code of narry that the backend calls.",
+ "share": {
+  "planets": {"arraymancer": 0.15331302277945927, "narry": 0.07124564707945744}
+,  "bell": {"arraymancer": 0.9483708268718842, "narry": 0.043898636117464425}
+,  "standardise": {"arraymancer": 0.22147073374517154, "narry": 0.7728747614390319}
+,  "chances": {"arraymancer": 0.524038506133298, "narry": 0.46333465595082535}
+,  "clusters": {"arraymancer": 0.3875399535242909, "narry": 0.6051851696963086}
+,  "over": {"arraymancer": 0.17179873250404426, "narry": 0.8177409699627015}
+,  "orders": {"arraymancer": 0.0070746261632563725, "narry": 0.980522433540185}
+,  "life": {"arraymancer": 0.0, "narry": 0.9742532441764079}
+,  "learn": {"arraymancer": 0.2633965615448846, "narry": 0.7220502835699839}
+,  "product": {"arraymancer": 0.9813975712692454, "narry": 0.014949187044349112}
+,  "solve": {"arraymancer": 0.0, "narry": 0.00027968396771690956}
+,  "spectrogram": {"arraymancer": 0.032164582015367225, "narry": 0.5341900245030308}
+,  "fit": {"arraymancer": 0.7797860176707168, "narry": 0.16773592751342112}
+,  "pca": {"arraymancer": 0.8066046115831559, "narry": 0.18109997484531798}
+ }
+}

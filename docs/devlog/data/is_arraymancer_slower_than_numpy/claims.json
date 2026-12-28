@@ -1,0 +1,16 @@
+{
+ "about": "Written by claims_of_then.py: milliseconds, the best run of two passes, for each operation and each way to run it. The ways are explained there.",
+ "times": {
+  "sigmoid": {"numpy 1.17.3": 8.328, "numpy 1.22.4": 5.005, "numpy": 3.699, "plain": 5.746, "fast": 3.829, "four": 1.038},
+  "sigmoid in one loop": {"plain": 3.7, "fast": 1.187, "four": 0.2974},
+  "a + b": {"numpy 1.17.3": 0.8037, "numpy 1.22.4": 0.8561, "numpy": 0.8942, "plain": 0.8609, "fast": 0.8212, "four": 0.2203},
+  "exp(a)": {"numpy 1.17.3": 4.828, "numpy 1.22.4": 1.93, "numpy": 0.7208, "plain": 3.451, "fast": 1.95, "four": 0.489},
+  "tanh(a)": {"numpy 1.17.3": 16.35, "numpy 1.22.4": 1.852, "numpy": 1.566, "plain": 14.16, "fast": 4.497, "four": 1.235},
+  "sin(a)": {"numpy 1.17.3": 7.197, "numpy 1.22.4": 0.8433, "numpy": 7.025, "plain": 6.477, "fast": 2.404, "four": 0.7014},
+  "sum(a)": {"numpy 1.17.3": 0.3506, "numpy 1.22.4": 0.3571, "numpy": 0.3398, "plain": 0.5724, "fast": 0.2754, "four": 0.274},
+  "max(a)": {"numpy 1.17.3": 0.3841, "numpy 1.22.4": 0.3444, "numpy": 0.2816, "plain": 0.52, "fast": 0.3323, "four": 0.3049},
+  "a < b": {"numpy 1.17.3": 0.6278, "numpy 1.22.4": 0.6354, "numpy": 0.6059, "plain": 0.5785, "fast": 0.6085, "four": 0.1591},
+  "sort(a)": {"numpy 1.17.3": 78.82, "numpy 1.22.4": 85.96, "numpy": 7.866, "plain": 127.7, "fast": 144.3, "four": 144.3},
+  "integers": {"numpy 1.17.3": 3027.0, "numpy 1.22.4": 3080.0, "numpy": 3130.0, "plain": 360.2, "four": 94.16}
+ }
+}

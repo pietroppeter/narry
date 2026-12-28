@@ -192,7 +192,15 @@
         {"title": "Threads with Nim's checks on", "kind": "fault", "state": "noted",
          "what": "With `-d:release -d:openmp` gcc refuses the C: *invalid branch to/from OpenMP structured block*. With `-d:danger` it compiles. We did not look for the cause.",
          "gives": "Every core, with the checks still on.",
-         "here": []}
+         "here": []},
+        {"title": "A threshold that is always passed", "kind": "fault", "state": "noted",
+         "what": "`omp_parallel_if` in `laser/openmp.nim` writes `#pragma omp parallel if (\", predicate, \")` into the C: the quotation marks meant to end the text are inside a text with three of them. The condition is a text, which is true, so its copy, `newTensor` and its loop over items that are apart start every thread even for ten numbers (the post [Is Arraymancer slower than NumPy?](../devlog/is-arraymancer-slower-than-numpy/)). Seen with `-d:openmp`, in the C of our own program.",
+         "gives": "Small arrays stay on one thread. Our program with arrays of ten numbers took three times as long on four cores as on one.",
+         "here": ["src/narry/backends/arraymancer.nim"]},
+        {"title": "A matrix product of whole numbers", "kind": "fault", "state": "noted",
+         "what": "`a * b` on two tensors of `int64` does not compile with Nim 2.4.4: *cannot bind another '=destroy' to: Tiles*, the message of the first line here. It is the product of Arraymancer's page on speed, 33 times faster than NumPy on four cores once two lines are changed.",
+         "gives": "narry's whole numbers could use it too.",
+         "here": ["docs/devlog/data/is_arraymancer_slower_than_numpy/integers.sh"]}
       ]
     },
     {

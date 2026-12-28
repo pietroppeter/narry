@@ -1,0 +1,185 @@
+--- a/src/narry/backends/arraymancer.nim
++++ b/src/narry/backends/arraymancer.nim
+@@ -281,12 +281,30 @@
+ 
+ proc giveBack(memory: pointer) {.noconv, gcsafe, raises: [].} = deallocShared(memory)
+ 
+-proc fromCpu(c: CpuArray): ArraymancerArray {.canFail.} =
++import std/monotimes
++var depth = 0
++var narryTime*: int64
++var amTime*: int64
++template am(e: untyped): untyped =
++  block:
++    let t0 = getMonoTime()
++    let r = e
++    if depth == 0: amTime += ticks(getMonoTime()) - ticks(t0)
++    r
++template timedNarry(body: untyped) =
++  if depth == 0:
++    inc depth
++    let t0 = getMonoTime()
++    body
++    narryTime += ticks(getMonoTime()) - ticks(t0)
++    dec depth
++  else: body
++proc fromCpuPlain(c: CpuArray): ArraymancerArray {.canFail.} =
+   ## An answer of the CPU backend as a tensor, with the strides it has there. The tensor takes the memory over, and nothing is copied, unless
+   ## somebody else reads it or it is a part of something larger.
+   let n = size(c.shape)
+   let width = (if isComplex(c.dt): 2 else: 1)
+-  if c.offset != 0 or bufferLen(c.buf) != n * width or c.buf.lent or not alone(c.buf): return fromCpu(copy(c))
++  if c.offset != 0 or bufferLen(c.buf) != n * width or c.buf.lent or not alone(c.buf): return fromCpuPlain(copy(c))
+   perType(c.dt):
+     if n == 0: result = fresh(uninit[T](c.shape))
+     else:
+@@ -298,6 +316,12 @@
+       cpuStorageFromBuffer(t.storage, first, handOver(c.buf), giveBack)
+       result = fresh(t)
+ 
++template fromCpu(e: untyped): ArraymancerArray =
++  block:
++    var r: ArraymancerArray
++    timedNarry: r = fromCpuPlain(e)
++    r
++
+ proc load*(a: var ArraymancerArray; v: Values) {.canFail.} =
+   var c = emptyCpuArray()
+   load(c, v)
+@@ -609,8 +633,8 @@
+   perFloat(a.dt):
+     let t = loops(tensorOf(a, T), order)
+     if size(shape) < few and not is_C_contiguous(t): result = fromCpu(unary(op, onCpu(a)))
+-    elif isQuestion(op): result = answered(floatsAsked(op, t), shape, order)
+-    else: result = answered(floatsMapped(op, t), shape, order)
++    elif isQuestion(op): result = answered(am(floatsAsked(op, t)), shape, order)
++    else: result = answered(am(floatsMapped(op, t)), shape, order)
+ 
+ proc isOurs(op: BinaryOp; d: DType): bool =
+   ## Whether Arraymancer's loops do the operation here.
+@@ -632,10 +656,10 @@
+     let t = loops(tensorOf(x, T), order)
+     let u = loops(tensorOf(y, T), order)
+     if (isShort or size(shape) < few) and not (isInOnePiece(t) and isInOnePiece(u)): result = fromCpu(binary(op, onCpu(a), onCpu(b)))
+-    elif isPlain(op, a.dt): result = answered(combined(op, t, u), shape, order)
+-    elif isComparison(op): result = answered(compared(op, t, u), shape, order)
++    elif isPlain(op, a.dt): result = answered(am(combined(op, t, u)), shape, order)
++    elif isComparison(op): result = answered(am(compared(op, t, u)), shape, order)
+     else:
+-      when T is SomeFloat: result = answered(floatsCombined(op, t, u), shape, order)
++      when T is SomeFloat: result = answered(am(floatsCombined(op, t, u)), shape, order)
+ 
+ proc astype*(a: ArraymancerArray; to: DType; copy: bool): ArraymancerArray {.canFail.} =
+   if a.dt == to:
+@@ -646,7 +670,7 @@
+   let order = memoryOrder(shape, [strides(a)])
+   template into(S: typedesc) =
+     let t = loops(tensorOf(a, S), order)
+-    perLooped(to): result = answered(casted(t, T), shape, order)
++    perLooped(to): result = answered(am(casted(t, T)), shape, order)
+   case a.dt
+   of dtBool: into(bool)
+   of dtInt64: into(int64)
+@@ -663,7 +687,7 @@
+   let y = stretched(b, shape)
+   let order = memoryOrder(shape, [strides(cond), strides(x), strides(y)])
+   perType(a.dt):
+-    result = answered(chosen(loops(cond.b, order), loops(tensorOf(x, T), order), loops(tensorOf(y, T), order)), shape, order)
++    result = answered(am(chosen(loops(cond.b, order), loops(tensorOf(x, T), order), loops(tensorOf(y, T), order))), shape, order)
+ 
+ # ---- Written in place
+ 
+@@ -678,7 +702,7 @@
+   let source = stretched((if sharesMemory(a, b): copy(b) else: b), shape)
+   if size(shape) < few:
+     var over = lentToCpu(a, true)
+-    write(over, onCpu(source))
++    timedNarry: write(over, onCpu(source))
+     return
+   let order = memoryOrder(shape, [strides(a), strides])
+   perType(a.dt):
+@@ -700,7 +724,7 @@
+   let source = stretched((if sharesMemory(a, b): copy(b) else: b), shape)
+   if size(shape) < few:
+     var over = lentToCpu(a, true)
+-    writeWhere(over, onCpu(cond), onCpu(source))
++    timedNarry: writeWhere(over, onCpu(cond), onCpu(source))
+     return
+   perType(a.dt):
+     var t = loops(tensorOf(a, T), @[])
+@@ -711,7 +735,7 @@
+   var over = lentToCpu(a, true)
+   let there = (if sharesMemory(a, places): copy(places) else: places)
+   let source = (if sharesMemory(a, b): copy(b) else: b)
+-  scatter(over, onCpu(there), axis, axes, onCpu(source))
++  timedNarry: scatter(over, onCpu(there), axis, axes, onCpu(source))
+ 
+ proc update*(op: BinaryOp; a: var ArraymancerArray; b: ArraymancerArray): bool {.canFail.} =
+   if a.dt != b.dt or not isLooped(a.dt) or not isPlain(op, a.dt) or not writeable(a): return false
+@@ -726,10 +750,13 @@
+   perLooped(a.dt):
+     var t = loops(tensorOf(a, T), order)
+     let u = loops(tensorOf(source, T), order)
+-    if is_C_contiguous(t) and isInOnePiece(u): combinedOver(op, t, u)
++    if is_C_contiguous(t) and isInOnePiece(u):
++      let t9 = getMonoTime()
++      combinedOver(op, t, u)
++      amTime += ticks(getMonoTime()) - ticks(t9)
+     else:
+       var over = lentToCpu(a, true)
+-      discard update(op, over, onCpu(source))
++      timedNarry: discard update(op, over, onCpu(source))
+   result = true
+ 
+ proc isFree(a: ArraymancerArray): bool =
+@@ -777,8 +804,8 @@
+     let z = tensorOf(result, T).storage.raw_buffer
+     if op == rSum:
+       var wide = unwritten[T](g.core.len * min(g.chunk, g.rows))
+-      rowsSummed(w, g, x, z, wide, T(0))
+-    else: rowsLargest((if op == rMax: bMaximum else: bMinimum), w, x, z)
++      timedNarry: rowsSummed(w, g, x, z, wide, T(0))
++    else: timedNarry: rowsLargest((if op == rMax: bMaximum else: bMinimum), w, x, z)
+     var kept = 0
+     for k in 0 ..< steps.len:
+       if not reduced[k]: tensorOf(result, T).strides[kept] = steps[k]
+@@ -842,7 +869,7 @@
+     # narry's own loop, on the tensors' memory
+     perFloat(a.dt):
+       var t = uninit[T](shape)
+-      rowsMultiplied(p, tensorOf(a, T).storage.raw_buffer, tensorOf(b, T).storage.raw_buffer, t.storage.raw_buffer, T(0))
++      timedNarry: rowsMultiplied(p, tensorOf(a, T).storage.raw_buffer, tensorOf(b, T).storage.raw_buffer, t.storage.raw_buffer, T(0))
+       return fresh(t)
+   if not vectorProduct: return fromCpu(matrixProduct(onCpu(a), onCpu(b)))
+   if a.dt == dtFloat32:
+@@ -853,7 +880,9 @@
+   let x = a.f64.storage.raw_buffer
+   let y = b.f64.storage.raw_buffer
+   let z = t.storage.raw_buffer
++  let t9 = getMonoTime()
+   for s in 0 ..< p.xs.len:
+     gemm_strided(p.n, p.m, p.k, 1.0, addr x[p.xs[s]], p.xr, p.xc, addr y[p.ys[s]], p.yr, p.yc, 0.0,
+                  addr z[s * p.n * p.m], p.m, 1)
++  amTime += ticks(getMonoTime()) - ticks(t9)
+   result = fresh(t)
+--- a/tools/bench/programs.nim
++++ b/tools/bench/programs.nim
+@@ -55,13 +55,18 @@
+     var answer = float(body)
+     var times: seq[float] = @[]
+     let whole = getMonoTime()
++    narryTime = 0
++    amTime = 0
++    var total = 0'i64
+     while times.len < most and (times.len < fewest or ticks(getMonoTime()) - ticks(whole) < longest):
+       let start = getMonoTime()
+       answer = float(body)
++      total += ticks(getMonoTime()) - ticks(start)
+       times.add float(ticks(getMonoTime()) - ticks(start)) / 1e6
+     var best = times[0]
+     for t in times:
+       if t < best: best = t
++    echo name, " share ", float(amTime) / float(total), " ", float(narryTime) / float(total)
+     echo name, " | ", best, " | ", middleOf(times), " | ", times.len, " | ", answer
+ 
+ proc table(rows, columns, seed: int): Array {.canFail.} =

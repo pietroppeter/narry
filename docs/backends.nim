@@ -266,7 +266,7 @@ export arraymancer
 ```
 
 The program is built with `-d:narryBackends=arraymancer` and a few flags for the C compiler, which are in `tools/arraymancer.sh`:
-Arraymancer keeps them in a file that a program using it does not read. In a checkout of narry the script does all of it:
+Arraymancer keeps them in a file that a program using it does not read. One of them, `-d:avx512`, takes in its fastest matrix product, which it uses only where the processor can. In a checkout of narry the script does all of it:
 
 ```sh
 sh tools/arraymancer.sh c -d:danger -d:openmp myprogram.nim
@@ -288,6 +288,9 @@ let u = asTensor(own(a.T, ArraymancerArray), float64)   # and a tensor on the ar
 
 What to know before choosing it:
 
+- Arraymancer does the operations that go number by number, and the products of tables. For the rest, such as sums, sorting and systems of equations, the backend calls narry's own code, on the tensors' memory.
+- So choose it for programs that multiply tables, or that work number by number on large arrays with several cores. With arrays of a few numbers `bkCpu` is faster. Arraymancer used without narry
+  can do more, because a program can then write one loop for a whole formula (the post [Is Arraymancer slower than NumPy?](../devlog/is-arraymancer-slower-than-numpy/)).
 - On an Intel or AMD processor its matrix product is faster than `bkCpu`'s: about 3 times for `float64` and 1.5 times for `float32`, at side 400 on one thread. `-d:openmp` spreads it over
   the cores. The page [Benchmark](../benchmark/) has the times.
 - On another processor, such as Apple's, Arraymancer has no fast code for the product, and the backend uses narry's own. Apple's C compiler has no OpenMP either.
