@@ -7,3 +7,12 @@
   kind: start
   weight: own
   source: LdZuHnGXXqckNw46n5DQxu
+- at: 2026-12-28 08:58
+  phase: 7
+  about: framework
+  context: "The preview of the page was ready, with his earlier answer of 10 to 20 hours of attention."
+  decision: "The page goes online, and his attention is now between 15 and 25 hours."
+  kind: review
+  weight: ok
+  corrects: "10 to 20 hours, his answer of the evening before"
+  source: TeycGTgxtF85seXqkaPqrr

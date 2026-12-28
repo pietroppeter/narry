@@ -156,7 +156,7 @@ attention, and we add 5 minutes before the first message of each sitting. For th
 minute. Some hours are missing: the posts he read without writing to us, and some messages whose time we don't have.
 
 His own answer is the best we have, because he was there: between {answer["from"].getInt} and {answer["to"].getInt} hours, up to
-the evening of {day(answer["until"].getStr)}. We ask him again at each release.
+{day(answer["until"].getStr)}. We ask him again at each release.
 
 ## GitHub's computers
 
