@@ -5,7 +5,7 @@ import pyworker, pyeditor
 
 const
   setup = staticRead("playground.py")
-  wheel = "narry-0.2.1-py3-none-pyemscripten_2026_0_wasm32.whl"
+  wheel = "narry-0.3.0-py3-none-pyemscripten_2026_0_wasm32.whl"
   programs = [
     ("snow", "Crystal", staticRead("programs/snow.py")),
     ("lace", "Lace", staticRead("programs/lace.py")),
