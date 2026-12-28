@@ -343,14 +343,22 @@ So an array *interface* library has a perfect reference to build on, and its fir
 So I can be very ambitious now, and a niche language like Nim can get an ecosystem. I said, okay, let's try to do scikit-learn. It depends on SciPy, and SciPy depends on NumPy. That's the gist.
 """
 
-nbText: """
+let phases = loadRoadmap().atAGlance("roadmap/", sideQuests = "about-side-quests/", unfold = true)
+var stepsDone, questsDone = 0
+for phase in phases:
+  for step in phase.steps: stepsDone += ord(step.status == stDone)
+  for quest in phase.quests: questsDone += ord(quest.status == stDone)
+
+nbText: &"""
 ## How it was built
 
 narry is written in the open by coding agents and the person who directs them, one explained step at a time. It is the first step of an experiment:
 how much of SciPy and scikit-learn can be written in Nim. Each small square is a step, and has a post that explains it. Press a phase to see them.
+
+So far, **{stepsDone} steps** and **{questsDone} side quests** are done.
 """
 
-nbPhases loadRoadmap().atAGlance("roadmap/", sideQuests = "about-side-quests/", unfold = true)
+nbPhases phases
 nbAppScript "phases_app.nim"
 
 nbText: """
