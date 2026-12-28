@@ -1,5 +1,5 @@
 ## The home page, docs/index.html: what narry is, by what each phase of the work brought, how to start, and how it was built.
-import std/[json, os, strformat, strutils]
+import std/[algorithm, json, os, strformat, strutils]
 import nimib
 import tabelline, tabelline/nimib
 import blocks, site, python, benchmarks
@@ -17,19 +17,34 @@ for f in parseFile(docsDir / "data" / "coverage.json")["functions"]:
 const
   own: Way = ("nim", "float64", "numpy", "", "")
   numpy: Way = ("numpy", "float64", "numpy", "", "")
-  theirCores: Way = ("numpy threads", "float64", "numpy", "", "")
-  tensors: Way = ("arraymancer", "float64", "numpy", "", "")
-  cores: Way = ("arraymancer threads", "float64", "numpy", "", "")
+  numpyFour: Way = ("numpy threads", "float64", "numpy", "", "")
 let speed = readBench(docsDir / "data" / "whole" / "cloud.json")
 proc x(w: Way): string = short(speed.wholeTypical(w))
 type Speed = object
-  program, numpy, numpyFour, narry, one, four: string
-proc row(title, program: string, inside = false): Speed =
-  ## A program under each way to run it. Arraymancer's columns have a figure where its own code does the work (`inside`), and
-  ## stay empty where narry's does on its backend (Pietro, 28 December 2026: be fair to Arraymancer).
+  program, numpy, numpyFour, narry: string
+proc row(title, program: string): Speed =
   proc ms(w: Way): string = short(speed.ms(w.name, w.dtype, program))
-  result = Speed(program: title, numpy: ms(numpy), numpyFour: ms(theirCores), narry: ms(own))
-  if inside: (result.one, result.four) = (ms(tensors), ms(cores))
+  Speed(program: title, numpy: ms(numpy), numpyFour: ms(numpyFour), narry: ms(own))
+
+# Arraymancer, only in the programs where its own code does the work (Pietro, 28 December 2026: be fair to Arraymancer),
+# from the runs of the post that asks if it is slower than NumPy: another session, so its numbers stand in a table of their own
+let ways = parseFile(docsDir / "devlog" / "data" / "is_arraymancer_slower_than_numpy" / "ways.json")["times"]
+type Tensors = object
+  program, numpy, numpyFour, through, throughFour, alone, aloneFour: string
+proc middle(way, program: string): string =
+  ## The median: the smallest time of the product is that of a lucky moment of the processor (the post says so).
+  var runs: seq[float]
+  for t in ways[way][program]: runs.add t.getFloat
+  runs.sort()
+  short((runs[(runs.len - 1) div 2] + runs[runs.len div 2]) / 2)
+proc tensors(title, program, alone, aloneFour: string): Tensors =
+  Tensors(program: title, numpy: middle("numpy", program), numpyFour: middle("numpy four", program), through: middle("bridge mended", program),
+          throughFour: middle("bridge mended four", program), alone: middle(alone, program), aloneFour: middle(aloneFour, program))
+
+proc light(t: sink Tabella): Tabella =
+  ## A table without the lines of its header and its edges (Pietro, 28 December 2026).
+  t.optCssTheme().tabOptions(tableBorderTopStyle = "none", tableBorderBottomStyle = "none", columnLabelsBorderBottomStyle = "none",
+    columnLabelsBorderBottomColor = "transparent")
 
 nbInit
 nb.doc.filename = docsDir / "index.html"
@@ -267,25 +282,46 @@ nbText: &"""
 
 Being the fastest is not a goal of narry: its own loops stay small, and need no other library. It can be the goal of a backend that you plug in.
 
-After four days of work, on fourteen small programs that people write with arrays, a program with narry typically takes {x(own)} times NumPy's time. Here are four of them, in milliseconds. The columns under *Arraymancer* are narry with [Arraymancer as its backend](devlog/arraymancer-as-a-backend/), on one core and on four. They are empty where the work is still done by narry's own code:
+After four days of work, on fourteen small programs that people write with arrays, a program with narry typically takes {x(own)} times NumPy's time. Here are four of them, in milliseconds. NumPy ran on one core and on four; narry's own code always uses one:
 """
 
-let speeds = @[row("Matrix product", "product", inside = true), row("Long formula", "bell", inside = true), row("500 equations", "solve"),
-  row("Sort and count", "orders"), Speed(program: "**All fourteen**", numpy: "**1.0**", numpyFour: "**" & x(theirCores) & "**", narry: "**" & x(own) & "**")]
+let speeds = @[row("Matrix product", "product"), row("Long formula", "bell"), row("500 equations", "solve"), row("Sort and count", "orders"),
+  Speed(program: "**All fourteen**", numpy: "**1.0**", numpyFour: "**" & x(numpyFour) & "**", narry: "**" & x(own) & "**")]
 let speedTable = tabella(speeds):
-  colsLabel {"program": "Cores", "numpy": "1", "numpyFour": "4", "narry": "1", "one": "1", "four": "4"}
+  colsLabel {"program": "Cores", "numpy": "1", "numpyFour": "4", "narry": "1"}
   tabSpanner("NumPy", columns = ["numpy", "numpyFour"])
   tabSpanner("narry", columns = ["narry"])
-  tabSpanner("Arraymancer", columns = ["one", "four"])
-  colsAlign(alRight, ["numpy", "numpyFour", "narry", "one", "four"])
-  fmtMarkdown ["program", "numpy", "numpyFour", "narry"]
-  optCssTheme()
-  tabOptions(tableBorderTopStyle = "none", tableBorderBottomStyle = "none", columnLabelsBorderBottomStyle = "none",
-    columnLabelsBorderBottomColor = "transparent")
+  colsAlign(alRight, ["numpy", "numpyFour", "narry"])
+  fmtMarkdown everything()
+  light()
 nbTable speedTable
 
 nbText: """
-The last row counts NumPy on one core as 1. narry's own code always uses one core. The programs were timed on a machine in the cloud, with tables of side 500 and a million numbers. [How fast is narry?](devlog/how-fast-is-narry/) has the rest: a Mac, a GPU, a web page, and what is still slow.
+The last row counts NumPy on one core as 1. The programs were timed on a machine in the cloud, with tables of side 500 and a million numbers. [How fast is narry?](devlog/how-fast-is-narry/) has the rest: a Mac, a GPU, a web page, and what is still slow.
+
+### With Arraymancer
+
+A narry program can hand its work to [Arraymancer](devlog/arraymancer-as-a-backend/), Nim's main library for arrays, without changing its formulas. Here is Arraymancer used via narry, and used alone, in the two of the fourteen programs where its own code does nearly all of the work. The times are in milliseconds, each the middle one of several runs, where the table above has the fastest one:
+"""
+
+var one = tensors("as one loop", "bell", "plain fused", "plain four fused")
+one.through = ""; one.throughFour = ""; one.numpy = ""; one.numpyFour = ""      # only Arraymancer by itself can be asked for that
+let tensorTable = tabella(@[tensors("Product", "product", "plain fused", "plain four fused"), tensors("Formula", "bell", "plain", "plain four"), one]):
+  colsLabel {"program": "Cores", "numpy": "1", "numpyFour": "4", "through": "1", "throughFour": "4", "alone": "1", "aloneFour": "4"}
+  tabSpanner("NumPy", columns = ["numpy", "numpyFour"])
+  tabSpanner("via narry", columns = ["through", "throughFour"])
+  tabSpanner("alone", columns = ["alone", "aloneFour"])
+  colsAlign(alRight, ["numpy", "numpyFour", "through", "throughFour", "alone", "aloneFour"])
+  light()
+nbTable tensorTable
+
+nbText: """
+Arraymancer can do more alone, for two reasons:
+
+- **The product.** Alone it calls OpenBLAS, a library tuned by hand for each processor, which NumPy uses too. Via narry it uses a product of its own, written in Nim, so that there is nothing else to install.
+- **The formula.** narry asks for one operation at a time, and each one writes a million numbers for the next to read. Alone, Arraymancer can also run the whole formula in one loop, if you write it that way.
+
+[Is Arraymancer slower than NumPy?](devlog/is-arraymancer-slower-than-numpy/) has all the programs, and what we had to mend in narry on the way.
 
 """
 

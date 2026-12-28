@@ -166,3 +166,11 @@
   kind: design
   weight: own
   source: 2sBEDsxTWZ4UoUX3pYvsMx
+- at: 2026-12-28 05:18
+  phase: 6
+  about: speed
+  context: "Arraymancer by itself is faster than Arraymancer used through narry, and the home page showed only the second."
+  decision: "A second table for Arraymancer, with more explanations of why the two differ."
+  kind: design
+  weight: own
+  source: P5ztDYKjXSvTpKGG8jw4Mk
