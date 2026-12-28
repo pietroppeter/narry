@@ -93,8 +93,7 @@ block:
   proc cell(program: string; n: int): string =
     &"{run.count(n, vFaster, program)} · {run.count(n, vEven, program)} · {run.count(n, vSlower, program)}<br>× {short(run.typical(n, program))}"
   var rows: seq[Row]
-  for (program, name) in {"nim": "Nim 2", "nimony": "Nimony", "js": "JavaScript", "arraymancer": "Arraymancer",
-      "arraymancer threads": "Arraymancer, all cores"}:
+  for (program, name) in {"nim": "Nim 2", "nimony": "Nimony", "js": "JavaScript"}:
     if run.ran(program): rows.add Row(program: name, ten: cell(program, 10), thousand: cell(program, 1000), million: cell(program, million))
   let t = tabella(rows, rownameCol = "program"):
     colsLabel {"ten": "10", "thousand": "1,000", "million": "a million"}
@@ -118,8 +117,8 @@ One operation at a time is not what a program does. These fourteen are what peop
 [How fast is narry?](../devlog/how-fast-is-narry/) says what they are, which way to choose, and how they became fast.
 """
 nbSvg(board(whole, [("nim", "float64", "numpy", "Nim", "float64"), ("nimony", "float64", "numpy", "Nimony", "float64"), ("js", "float64", "numpy", "Browser", "float64"),
-  ("python", "float64", "numpy", "Python", "float64"), ("arraymancer", "float64", "numpy", "Tensors", "1 core"), ("arraymancer threads", "float64", "numpy", "Tensors", "4 cores")]),
-  &"""In the cloud, at commit `{whole.data["commit"].getStr}`. *Tensors* is the Arraymancer backend.""")
+  ("python", "float64", "numpy", "Python", "float64")]),
+  &"""In the cloud, at commit `{whole.data["commit"].getStr}`.""")
 if hasWholeMac: nbSvg(board(wholeMac, [("nim", "float64", "numpy", "Nim", "float64"), ("nimony", "float64", "numpy", "Nimony", "float64"), ("js", "float64", "numpy", "Browser", "float64"),
   ("python", "float64", "numpy", "Python", "float64"), ("nim", "float32", "numpy", "Nim", "float32"), ("gpu", "float32", "numpy", "GPU", "float32")]),
   &"""On a Mac, at commit `{wholeMac.data["commit"].getStr}`. The last two columns are in `float32`, beside NumPy in `float32`.""")
@@ -129,10 +128,9 @@ if run.ran("arraymancer"):
 ## With Arraymancer's tensors
 
 An array can also live on the [Arraymancer backend](../backends/), for a program on Nim 2 that asks for it: the numbers are then a tensor of
-[Arraymancer](https://github.com/mratsim/Arraymancer). The two last rows above are that backend, on one thread and with OpenMP on all {about["cores"].getInt} cores, always beside
-NumPy on one. On this machine, beside our own CPU backend, the matrix product gains the most, and large arrays gain from the cores; small arrays lose. The post
-[Arraymancer as a backend](../devlog/arraymancer-as-a-backend/) says why. Nanoseconds for each
-item of a million, and in the products, of side 400, for each multiplication and addition; *ours* is the CPU backend:
+[Arraymancer](https://github.com/mratsim/Arraymancer). For much of what a program asks, sums and sorting among it, that backend calls narry's own code. So here are only operations and programs where Arraymancer does the work
+(more than nine tenths of the time), and nothing in this table says how fast Arraymancer is when a program is written for it: the post [Is Arraymancer slower than NumPy?](../devlog/is-arraymancer-slower-than-numpy/) does.
+Nanoseconds for each item of a million, in the product, of side 400, for each multiplication and addition, and milliseconds for a whole program. *Ours* is the CPU backend, and NumPy runs on one thread:
 """
   block:
     type Row = object
@@ -142,22 +140,17 @@ item of a million, and in the products, of side 400, for each multiplication and
       proc cell(program: string): string = (if run.ran(program): short(run.ns(program, group, name, n)) else: "")
       rows.add Row(name: title, own: cell("nim"), tensor: cell("arraymancer"), cores: cell("arraymancer threads"), numpy: cell("numpy"))
     add "product", "product", "matmul(s, r)", 400
-    add "product, `float32`", "product", "float32: matmul(f, f)", 400
-    for (group, name) in {"elementwise": "a + b", "elementwise": "sqrt(a)", "elementwise": "exp(s)", "reductions": "sum(a)", "sorting": "sort(a)",
-        "views": "v + v", "formulas": "softmax"}:
-      add &"`{name}`", group, name, million
+    for name in ["a + b", "sqrt(a)", "exp(s)"]: add &"`{name}`", "elementwise", name, million
+    for (program, title) in programs:
+      if program in ["bell", "product"]:
+        proc cell(way: string): string = short(whole.ms(way, "float64", program)) & " ms"
+        rows.add Row(name: title & ", whole", own: cell("nim"), tensor: cell("arraymancer"), cores: cell("arraymancer threads"), numpy: cell("numpy"))
     let t = tabella(rows):
       colsLabel {"name": "", "own": "ours", "tensor": "tensors", "cores": "all cores", "numpy": "NumPy"}
       fmtMarkdown "name"
       optCssTheme()
     nbTable t
-  for b in others:
-    if b.ran("arraymancer"):
-      proc beside(name: string): string = short(b.ratio("product", name, 400, "arraymancer", "nim"))
-      nbText: &"""
-On the machine *{b.label}* ({b.data["cpu"].getStr}), one thread, the same products take {beside("matmul(s, r)")} times the time of ours, and {beside("float32: matmul(f, f)")} times for `float32`: Arraymancer's fast
-ones are written for the processors of Intel and AMD ([Two machines, one benchmark](../devlog/two-machines-one-benchmark/)).
-"""
+  nbText: "Arraymancer's fast product is written for the processors of Intel and AMD. On another, such as a Mac's, the backend multiplies with narry's own code."
 
 if others.len > 0:
   nbText: """

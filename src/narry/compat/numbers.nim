@@ -36,6 +36,13 @@ when defined(js):
 else:
   when defined(nimony):
     import std/assertions          # `assert` lives there
+    const alignment = 1
+  else:
+    from std/strutils import contains
+    const narryBackends {.strdefine.} = ""
+    const alignment = (if "arraymancer" in narryBackends: 64 else: 1)
+      ## Arraymancer's numbers start at a multiple of 64 bytes. In a program with that backend ours do too, so that a tensor can take them
+      ## over (`handOver`). Then `owner` is where the memory starts.
 
   type
     Release* = proc (owner: pointer) {.cdecl, raises: [].}
@@ -58,6 +65,7 @@ else:
     if x.lent: x.release(x.owner)
     elif x.count > 0:
       when defined(nimony): dealloc(cast[pointer](x.first))
+      elif alignment > 1: deallocShared(x.owner)
       else: deallocShared(x.first)
   proc `=copy`*[T](dest: var Numbers[T]; source: Numbers[T]) {.error.}
   proc `=dup`*[T](x: Numbers[T]): Numbers[T] {.error.}
@@ -68,19 +76,28 @@ else:
     result = Numbers[T](first: cast[Row[T]](nowhere), count: 0, lent: false, release: nobody, owner: cast[pointer](nowhere))
 
   proc newNumbers*[T](n: int; zeros = false): Numbers[T] {.inline, canFail.} =
-    let bytes = n * sizeof(T)
+    let bytes = n * sizeof(T) + alignment - 1
     var place = nowhere
+    var start = nowhere
     if n > 0:
       when defined(nimony): place = (if zeros: cast[int](alloc0(bytes)) else: cast[int](alloc(bytes)))
       else: place = (if zeros: cast[int](allocShared0(bytes)) else: cast[int](allocShared(bytes)))
       if place == 0: fail("no memory for " & $n & " numbers")
-    result = Numbers[T](first: cast[Row[T]](place), count: n, lent: false, release: nobody, owner: cast[pointer](nowhere))
+      start = place
+      when alignment > 1: place = (place + alignment - 1) and not (alignment - 1)
+    result = Numbers[T](first: cast[Row[T]](place), count: n, lent: false, release: nobody, owner: cast[pointer](start))
 
   proc borrowedNumbers*[T](first: pointer; n: int; release: Release; owner: pointer): Numbers[T] =
     ## Numbers that are already there, at `first`: nothing is copied. `release(owner)` is called when nobody reads them
     ## any more.
     result = Numbers[T](first: (if n > 0: cast[Row[T]](first) else: cast[Row[T]](nowhere)), count: n, lent: true,
                         release: release, owner: owner)
+
+  when alignment > 1:
+    proc handOver*[T](x: var Numbers[T]): pointer =
+      ## The memory of the numbers, for a new owner, who gives it back with `deallocShared`. Nothing is left here.
+      result = (if x.count > 0 and not x.lent: x.owner else: nil)
+      if result != nil: x.count = 0
 
   proc len*[T](x: Numbers[T]): int {.inline.} = x.count
     ## How many there are.

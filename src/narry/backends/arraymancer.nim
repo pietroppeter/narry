@@ -12,7 +12,7 @@
 ## - **Arraymancer's matrix product** (`gemm_strided`, plain Nim, no BLAS to install) multiplies floats, on Intel and AMD processors.
 ## - **narry's own folds** run on the tensor's memory for the sum of floats, whose last bits depend on
 ##   the order (`reduce` in `cpu.nim`), and for `max` and `min`.
-## - **The CPU backend** answers the rest, on a copy: `onCpu` and `fromCpu` carry the numbers there and back.
+## - **The CPU backend** answers the rest: it reads the tensors' own memory (`onCpu`), and its answer goes into a tensor (`fromCpu`).
 import std/complex
 import ".."/[dtypes, values, scalars, ops, kernels, plain, shapes, reshaping, concepts]
 import ../compat/[failing, single, numbers, rows, owners]
@@ -197,7 +197,7 @@ proc offset*(a: ArraymancerArray): int =
 
 proc emptyArraymancerArray*(): ArraymancerArray =
   ## An array with no item, to `load` values into.
-  result = fresh(newTensor[float64]([0]))
+  result = fresh(newTensorUninit[float64]([0]))
 
 proc asTensor*[U](a: ArraymancerArray; numbers: typedesc[U]): Tensor[U] {.canFail.} =
   ## The array as an Arraymancer tensor, on the same numbers: nothing is copied, and a write into one
@@ -244,30 +244,59 @@ proc address(b: Buffer): pointer =
   of dtFloat64: result = first(b.f64)
   of dtComplex64, dtComplex128: result = nil
 
-proc onCpu(a: ArraymancerArray): CpuArray {.canFail.} =
-  ## The array on the CPU backend. What is copied is the stretch of memory between its first item and
-  ## its last, so that it keeps its strides: the order a sum adds in depends on them.
+const few = 8192
+  ## With `-d:openmp`, Arraymancer's copy, and its loop over items that do not follow each other, start every thread even for ten numbers:
+  ## the `#pragma omp parallel if (...)` it writes has a text for its condition, which is always true. So below this many the CPU backend
+  ## does them, on the thread that asked.
+
+proc nobody(owner: pointer) {.cdecl, raises: [].} = discard
+
+proc lentToCpu(a: ArraymancerArray; writeable: bool): CpuArray {.canFail.} =
+  ## The array on the CPU backend, on the tensor's own memory: nothing is copied. It is for the length of one call, which holds `a`
+  ## meanwhile, so nobody has to be told when it is over.
   let shape = shape(a)
-  let strides = strides(a)
-  var first, last = 0
-  reach(shape, strides, offset(a), first, last)
-  let n = (if size(shape) == 0: 0 else: last - first + 1)
-  let buf = newBuffer(a.dt, n)
-  if n > 0:
-    perType(a.dt): copyMem(address(buf), addr tensorOf(a, T).storage.raw_buffer[first], n * sizeof(T))
-  result = CpuArray(buf: buf, dt: a.dt, shape: shape, strides: strides, offset: (if n == 0: 0 else: offset(a) - first),
-                    readOnly: a.readOnly)
+  var start = 0
+  if size(shape) > 0:
+    perType(a.dt): start = cast[int](addr tensorOf(a, T).storage.raw_buffer[offset(a)])
+  result = borrow(a.dt, shape, strides(a), start, writeable, nobody, nil)
+
+proc onCpu(a: ArraymancerArray): CpuArray {.canFail.} = lentToCpu(a, false)
+  ## The same, only to be read. It keeps its strides: the order a sum adds in depends on them.
+
+proc handOver(b: Buffer): pointer =
+  ## The memory of a buffer, which nobody else reads, for a tensor to own.
+  case b.dtype
+  of dtBool: result = handOver(b.b)
+  of dtInt8: result = handOver(b.i8)
+  of dtInt16: result = handOver(b.i16)
+  of dtInt32: result = handOver(b.i32)
+  of dtInt64: result = handOver(b.i64)
+  of dtUint8: result = handOver(b.u8)
+  of dtUint16: result = handOver(b.u16)
+  of dtUint32: result = handOver(b.u32)
+  of dtUint64: result = handOver(b.u64)
+  of dtFloat32: result = handOver(b.f32)
+  of dtFloat64: result = handOver(b.f64)
+  of dtComplex64, dtComplex128: result = nil
+
+proc giveBack(memory: pointer) {.noconv, gcsafe, raises: [].} = deallocShared(memory)
 
 proc fromCpu(c: CpuArray): ArraymancerArray {.canFail.} =
-  ## An answer of the CPU backend, in a tensor, with the strides it has there.
+  ## An answer of the CPU backend as a tensor, with the strides it has there. The tensor takes the memory over, and nothing is copied, unless
+  ## somebody else reads it or it is a part of something larger.
   let n = size(c.shape)
   let width = (if isComplex(c.dt): 2 else: 1)
-  if c.offset != 0 or bufferLen(c.buf) != n * width: return fromCpu(copy(c))
+  if c.offset != 0 or bufferLen(c.buf) != n * width or c.buf.lent or not alone(c.buf): return fromCpu(copy(c))
   perType(c.dt):
-    var t = uninit[T](c.shape)
-    t.strides.copyFrom(c.strides)
-    if n > 0: copyMem(addr t.storage.raw_buffer[0], address(c.buf), n * sizeof(T))
-    result = fresh(t)
+    if n == 0: result = fresh(uninit[T](c.shape))
+    else:
+      checkAxes(c.shape.len)
+      var t: Tensor[T]
+      t.shape.copyFrom(c.shape)
+      t.strides.copyFrom(c.strides)
+      let first = address(c.buf)
+      cpuStorageFromBuffer(t.storage, first, handOver(c.buf), giveBack)
+      result = fresh(t)
 
 proc load*(a: var ArraymancerArray; v: Values) {.canFail.} =
   var c = emptyCpuArray()
@@ -316,6 +345,7 @@ proc empty(d: DType; shape: seq[int]): ArraymancerArray {.canFail.} =
 proc copy*(a: ArraymancerArray): ArraymancerArray {.canFail.} =
   let shape = shape(a)
   if size(shape) == 0: return empty(a.dt, shape)
+  if size(shape) < few: return fromCpu(copy(onCpu(a)))
   perType(a.dt):
     var t: Tensor[T]
     deepCopy(t, loops(tensorOf(a, T), @[]))
@@ -473,6 +503,10 @@ proc isOneNumber[T](t: Tensor[T]): bool =
     if t.shape[k] != 1 and t.strides[k] != 0: return false
   result = true
 
+proc isInOnePiece[T](t: Tensor[T]): bool = is_C_contiguous(t) or isOneNumber(t)
+  ## Whether a loop reads the items one after the other. Where they do not follow each other, such as a row beside every row of a table,
+  ## Arraymancer's loop works out the place of each item, and takes four times the time of the CPU backend's.
+
 template mapped(R: typedesc; t: untyped; body: untyped) =
   ## A new tensor from each item `x` of one.
   var r = uninit[R](numbers(t.shape))
@@ -574,7 +608,8 @@ proc unary*(op: UnaryOp; a: ArraymancerArray): ArraymancerArray {.canFail.} =
   let order = memoryOrder(shape, [strides(a)])
   perFloat(a.dt):
     let t = loops(tensorOf(a, T), order)
-    if isQuestion(op): result = answered(floatsAsked(op, t), shape, order)
+    if size(shape) < few and not is_C_contiguous(t): result = fromCpu(unary(op, onCpu(a)))
+    elif isQuestion(op): result = answered(floatsAsked(op, t), shape, order)
     else: result = answered(floatsMapped(op, t), shape, order)
 
 proc isOurs(op: BinaryOp; d: DType): bool =
@@ -592,10 +627,12 @@ proc binary*(op: BinaryOp; a, b: ArraymancerArray): ArraymancerArray {.canFail.}
   let x = stretched(a, shape)
   let y = stretched(b, shape)
   let order = memoryOrder(shape, [strides(x), strides(y)])
+  let isShort = isPlain(op, a.dt) or isComparison(op)
   perLooped(a.dt):
     let t = loops(tensorOf(x, T), order)
     let u = loops(tensorOf(y, T), order)
-    if isPlain(op, a.dt): result = answered(combined(op, t, u), shape, order)
+    if (isShort or size(shape) < few) and not (isInOnePiece(t) and isInOnePiece(u)): result = fromCpu(binary(op, onCpu(a), onCpu(b)))
+    elif isPlain(op, a.dt): result = answered(combined(op, t, u), shape, order)
     elif isComparison(op): result = answered(compared(op, t, u), shape, order)
     else:
       when T is SomeFloat: result = answered(floatsCombined(op, t, u), shape, order)
@@ -605,7 +642,7 @@ proc astype*(a: ArraymancerArray; to: DType; copy: bool): ArraymancerArray {.can
     if copy: return copy(a)
     return a
   let shape = shape(a)
-  if not (isLooped(a.dt) or a.dt == dtBool) or not isLooped(to) or size(shape) == 0: return fromCpu(astype(onCpu(a), to, copy))
+  if not (isLooped(a.dt) or a.dt == dtBool) or not isLooped(to) or size(shape) < few: return fromCpu(astype(onCpu(a), to, copy))
   let order = memoryOrder(shape, [strides(a)])
   template into(S: typedesc) =
     let t = loops(tensorOf(a, S), order)
@@ -620,7 +657,7 @@ proc select*(c, a, b: ArraymancerArray): ArraymancerArray {.canFail.} =
   if c.dt != dtBool: fail("the condition of where holds " & name(c.dt) & ", not bools")
   if a.dt != b.dt: fail("where of " & name(a.dt) & " and " & name(b.dt) & " without promotion")
   let shape = broadcastShapes(broadcastShapes(shape(c), shape(a)), shape(b))
-  if size(shape) == 0: return empty(a.dt, shape)
+  if size(shape) < few: return fromCpu(select(onCpu(c), onCpu(a), onCpu(b)))
   let cond = stretched(c, shape)
   let x = stretched(a, shape)
   let y = stretched(b, shape)
@@ -639,6 +676,10 @@ proc write*(a: var ArraymancerArray; b: ArraymancerArray) {.canFail.} =
   if not ok: fail("a shape " & shapeText(shape(b)) & " cannot be written into a shape " & shapeText(shape))
   if size(shape) == 0: return
   let source = stretched((if sharesMemory(a, b): copy(b) else: b), shape)
+  if size(shape) < few:
+    var over = lentToCpu(a, true)
+    write(over, onCpu(source))
+    return
   let order = memoryOrder(shape, [strides(a), strides])
   perType(a.dt):
     var t = loops(tensorOf(a, T), order)
@@ -657,15 +698,20 @@ proc writeWhere*(a: var ArraymancerArray; mask, b: ArraymancerArray) {.canFail.}
   if size(shape) == 0: return
   let cond = stretched((if sharesMemory(a, mask): copy(mask) else: mask), shape)
   let source = stretched((if sharesMemory(a, b): copy(b) else: b), shape)
+  if size(shape) < few:
+    var over = lentToCpu(a, true)
+    writeWhere(over, onCpu(cond), onCpu(source))
+    return
   perType(a.dt):
     var t = loops(tensorOf(a, T), @[])
     carriedWhere(t, loops(cond.b, @[]), loops(tensorOf(source, T), @[]))
 
 proc scatter*(a: var ArraymancerArray; places: ArraymancerArray; axis, axes: int; b: ArraymancerArray) {.canFail.} =
   refuseReadOnly(a)
-  var c = onCpu(a)
-  scatter(c, onCpu(places), axis, axes, onCpu(b))
-  write(a, fromCpu(c))
+  var over = lentToCpu(a, true)
+  let there = (if sharesMemory(a, places): copy(places) else: places)
+  let source = (if sharesMemory(a, b): copy(b) else: b)
+  scatter(over, onCpu(there), axis, axes, onCpu(source))
 
 proc update*(op: BinaryOp; a: var ArraymancerArray; b: ArraymancerArray): bool {.canFail.} =
   if a.dt != b.dt or not isLooped(a.dt) or not isPlain(op, a.dt) or not writeable(a): return false
@@ -679,7 +725,11 @@ proc update*(op: BinaryOp; a: var ArraymancerArray; b: ArraymancerArray): bool {
   let order = memoryOrder(shape, [strides(a), strides(source)])
   perLooped(a.dt):
     var t = loops(tensorOf(a, T), order)
-    combinedOver(op, t, loops(tensorOf(source, T), order))
+    let u = loops(tensorOf(source, T), order)
+    if is_C_contiguous(t) and isInOnePiece(u): combinedOver(op, t, u)
+    else:
+      var over = lentToCpu(a, true)
+      discard update(op, over, onCpu(source))
   result = true
 
 proc isFree(a: ArraymancerArray): bool =
