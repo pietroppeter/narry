@@ -455,6 +455,12 @@ template nbSvg*(tsvg: string, tcaption = "", tcode = "") =
   ## `tcode` is the Nim that drew it, shown above the figure, outside its frame.
   nb.addSvg(tsvg, tcaption, tcode)
 
+proc photoSvg*(file, label: string; wide, high: int): string =
+  ## A photograph for `nbSvg`: a JPEG file of `docs/devlog/data/`, inside an SVG. `label` says what it shows, for who cannot see it.
+  let jpeg = readFile(docsDir / "devlog" / "data" / file)
+  &"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {wide} {high}\" width=\"{wide}\" role=\"img\" aria-label=\"{label}\">" &
+    &"<image width=\"{wide}\" height=\"{high}\" href=\"data:image/jpeg;base64,{encode(jpeg)}\"/></svg>"
+
 proc siteDrawing*(options = drawOptions()): DrawOptions =
   ## The options of a drawing of an array on this site: the pages have the colours, so the
   ## drawing carries none of its own.
@@ -655,6 +661,21 @@ template nbAppScript*(nimFile: string) =
   ## Compiles `nimFile` (a path beside the notebook) with `nim js` and puts its JavaScript in
   ## the page, once, after the figures it fills.
   nb.add newNbAppScript(js = compileJs(nb.doc.thisFile.string.parentDir / nimFile))
+
+newNbBlock(NbAppLater):
+  source: string
+  toHtml:
+    "<div><i hidden data-later=\"" & blk.source & "\"></i></div>"
+
+template nbAppScriptLater*(nimFile, name: string) =
+  ## `nbAppScript` for a large figure on a page that many open: its JavaScript goes in a file of its own, `docs/assets/apps/<name>.js`
+  ## (not committed), which the page asks for when the reader comes near. It goes right after its figure.
+  when defined(singleFile): nbAppScript(nimFile)
+  else:
+    createDir(docsDir / "assets" / "apps")
+    writeFile(docsDir / "assets" / "apps" / name & ".js", compileJs(nb.doc.thisFile.string.parentDir / nimFile))
+    nb.add newNbAppLater(source = assetHref("apps/" & name & ".js", nb.doc.filename.string))
+    nb.add newNbAppScript(js = compileJs(docsDir / "later_app.nim"))
 
 # ------------------------------------------------------------------------ a look beside another
 #
@@ -879,60 +900,36 @@ newNbBlock(NbPhases):
     &"""<ul class="phase-kinds" aria-label="What the colours of the tiles mean">{legend}</ul>""" &
       &"""<ol class="phases" aria-label="The phases of the work and how far each is">{items}</ol>"""
 
-# -------------------------------------------------------------------------------- the short films
+# -------------------------------------------------------------------------------- the band of the home page
 
 type Tile* = object
-  ## A picture of the wall under a hero: `docs/assets/wall/<name>.webp`, what it shows, and the post it leads to. One that
-  ## `moves` plays the film `docs/assets/hero/<name>.mp4` over its picture.
-  name*, title*, href*: string
+  ## A picture of the band at the top of the home page: `docs/assets/band/<name>.webp`, what it shows, a sentence or two that say what the reader finds
+  ## there (at most 150 characters: they stand beside the picture on a phone), and the post it leads to. One that `moves` plays the film `docs/assets/band/<name>.mp4` over its picture.
+  name*, title*, what*, href*: string
   moves*: bool
 
 newNbBlock(NbHero):
   title: string
   sub: string
-  doors: seq[(string, string)]
-  mark: Tile
+  hint: string
   tiles: seq[Tile]
-  wall: string
-  films: string
-  toHtml:
-    var doors, tiles = ""
-    for i, (words, href) in blk.doors: doors.add &"""<a href="{href}"{(if i == 0: " class=\"first\"" else: "")}>{esc(words)}</a>"""
-    for t in blk.tiles:
-      let film = if t.moves: &"""<video src="{blk.films}/{t.name}.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>""" else: ""
-      tiles.add &"""<li><a href="{t.href}"><img src="{blk.wall}/{t.name}.webp" width="360" height="360" alt="{esc(t.title)}">{film}<span aria-hidden="true">{esc(t.title)}</span></a></li>"""
-    &"""<div class="hero"><div class="words"><h1>{inline(blk.title)}</h1><div class="sub">{markdownToHtml(blk.sub)}</div><p class="doors">{doors}</p></div>""" &
-      &"""<a class="mark" href="{blk.mark.href}"><img src="{blk.wall}/{blk.mark.name}.webp" width="720" height="720" alt="{esc(blk.mark.title)}"></a></div>""" &
-      &"""<div class="wall"><ul aria-label="Made with narry">{tiles}</ul></div>"""
-
-template nbHero*(ttitle, tsub: string, tdoors: openArray[(string, string)], tmark: Tile, ttiles: seq[Tile]) =
-  ## The top of the home page, as wide as the window: a large title, a line under it, the ways in (the first one full), a
-  ## picture beside them, and a wall of tiles, each a picture that leads to its post. Its page asks for `nbVersion`
-  ## where the version line may stand, and `clips_app.nim` plays the tiles that move.
-  nb.add newNbHero(title = ttitle, sub = tsub, doors = @tdoors, mark = tmark, tiles = ttiles,
-                   wall = assetHref("wall", nb.doc.filename.string), films = assetHref("hero", nb.doc.filename.string))
-
-type Clip* = object
-  ## A short film of a figure: `docs/assets/hero/<name>.mp4`, its still `<name>.jpg`, and the post it leads to.
-  name*, title*, what*, href*: string
-
-newNbBlock(NbClips):
-  label: string
-  clips: seq[Clip]
   folder: string
   toHtml:
-    var items = ""
-    for c in blk.clips:
-      let (film, still) = (blk.folder & "/" & c.name & ".mp4", blk.folder & "/" & c.name & ".jpg")
-      items.add &"""<li><a href="{c.href}"><video src="{film}" poster="{still}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>""" &
-        &"""<b>{esc(c.title)}</b><span>{esc(c.what)}</span></a></li>"""
-    &"""<ul class="clips" aria-label="{esc(blk.label)}">{items}</ul><p class="clips-still" hidden><button type="button">stop the pictures</button></p>"""
+    var tiles = ""
+    for t in blk.tiles:
+      let film = if t.moves: &"""<video src="{blk.folder}/{t.name}.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>""" else: ""
+      tiles.add &"""<li><a href="{t.href}" title="{esc(t.title)}" data-title="{esc(t.title)}" data-what="{esc(t.what)}"><img src="{blk.folder}/{t.name}.webp" width="360" height="360" alt="{esc(t.title)}">{film}</a></li>"""
+    &"""<div class="hero"><h1>{inline(blk.title)}</h1><div class="sub">{markdownToHtml(blk.sub)}</div></div>""" &
+      &"""<div class="band"><ul aria-label="Made with narry">{tiles}</ul>""" &
+      """<div class="card" hidden aria-live="polite"><div class="picture"><img alt=""><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" hidden></video></div><div class="words"><b></b><p></p><a href="">Open the page</a></div></div></div>""" &
+      &"""<p class="band-hint"><em>{inline(blk.hint)}</em> <button type="button" hidden>pause</button></p>"""
 
-template nbClips*(what: string, tclips: seq[Clip]) =
-  ## Things built with narry, each a short silent film that is a link: the first one large, the others in a grid. The
-  ## stills are all that loads with the page; `nbAppScript "clips_app.nim"` plays a film while it is on the screen, and
-  ## not for a reader who asked for less motion.
-  nb.add newNbClips(label = what, clips = tclips, folder = assetHref("hero", nb.doc.filename.string))
+template nbHero*(ttitle, tsub, thint: string, ttiles: seq[Tile]) =
+  ## The top of the home page: a title, a line under it, and a band as wide as the window, two rows of squares that move slowly
+  ## sideways. A press makes a square as tall as the band, with its words and the way to its page; `thint`, in italics under
+  ## the band, says so. `nbAppScript "band_app.nim"` does the moving. Its page asks for `nbVersion` where the version line may stand.
+  for t in ttiles: doAssert t.what.len in 1 .. 150, "nbHero: the words of " & t.name & " are " & $t.what.len & " characters"
+  nb.add newNbHero(title = ttitle, sub = tsub, hint = thint, tiles = ttiles, folder = assetHref("band", nb.doc.filename.string))
 
 template nbPhases*(tphases: seq[PhaseTile], tdevlog = "devlog/") =
   ## The phases, a sheet each: its name, what it gives, the steps under way, and a mosaic with a
@@ -951,6 +948,22 @@ type Post* = object
   reference*: string  ## `research.14`: the code of its kind and its number; never changes (decision 0098)
   hour*: string       ## what orders the posts of a day, never shown: `17:45` (UTC), or the letter of a post of the first three days
   day*: DateTime
+
+newNbBlock(NbGallery):
+  label: string
+  folder: string
+  shown: seq[tuple[picture, slug, title, lede: string]]
+  devlog: string
+  toHtml:
+    var items = ""
+    for (picture, slug, title, lede) in blk.shown:
+      items.add &"""<li><a href="{blk.devlog}{slug}/"><img src="{blk.folder}/{picture}.webp" width="360" height="360" alt="" loading="lazy"><span><b>{inline(title)}</b><span>{inline(lede)}</span></span></a></li>"""
+    &"""<ul class="gallery" aria-label="{esc(blk.label)}">{items}</ul>"""
+
+template nbGallery*(what: string, tshown: seq[tuple[picture, slug, title, lede: string]], tdevlog = "../devlog/") =
+  ## Posts with a picture each: a square of `docs/assets/band/`, the title and the lede of the post, all of it a link. The
+  ## page Side quests shows its shelves so (`docs/made.nim`).
+  nb.add newNbGallery(label = what, shown = tshown, devlog = tdevlog, folder = assetHref("band", nb.doc.filename.string))
 
 const firstLine = "the first line must be `## devlog: 26 Dec 2026 17:45 side.17 | title | lede`: the day, the hour (UTC) and the post's number"
 let lastLettered = parse("25 Dec 2026", "d MMM yyyy")

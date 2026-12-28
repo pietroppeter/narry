@@ -40,7 +40,7 @@ functions exist and NumPy for the values they return (`reference/PIN` has the ve
 - [narry in Python](https://pietroppeter.github.io/narry/in-python/): the Python package (`python/`), `pip install narry`.
 - [Roadmap](https://pietroppeter.github.io/narry/roadmap/): the steps, and where each stands.
 - [Coverage map](https://pietroppeter.github.io/narry/coverage/): every function of the standard, and where narry stands on it.
-- [Side quests](https://pietroppeter.github.io/narry/side-quests/): playful and historical detours, and their guidelines.
+- [Side quests](https://pietroppeter.github.io/narry/side-quests/): what was made with narry for fun, with a picture each, and [how they work](https://pietroppeter.github.io/narry/about-side-quests/).
 - [Nim 2 and Nimony](https://pietroppeter.github.io/narry/two-compilers/): what differs between the two compilers, as we find it.
 - [Reference](https://pietroppeter.github.io/narry/api/): every exported name, with a small example; made from the source.
 - [llms.txt](https://pietroppeter.github.io/narry/llms.txt): a map of the site for coding agents, which leads to the Reference in Markdown and JSON.

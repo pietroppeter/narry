@@ -413,7 +413,7 @@ Nothing changes in `src/` here. The findings are in the [roadmap](../../roadmap/
    same on every machine, so a test can hold them: *`a + b` on one row asks for no more than so many*. It costs CI next to nothing
    and says what a timing on a shared runner never could.
 3. **For the side quests**: on a machine that is not quiet, a count (pieces, instructions) is worth having beside every time. In this
-   post the count is what showed that a first measurement of the patch was wrong. The [guidelines](../../side-quests/) say so now.
+   post the count is what showed that a first measurement of the patch was wrong. The [guidelines](../../about-side-quests/) say so now.
 4. **An array is six pieces**, and the roadmap no longer says four.
 
 Two side quests are proposed:

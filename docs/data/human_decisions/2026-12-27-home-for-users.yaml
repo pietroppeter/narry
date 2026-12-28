@@ -22,3 +22,139 @@
   kind: start
   weight: own
   source: 1ddtQWmtdhwkc9PC3gW2oD
+- at: 2026-12-28 02:25
+  phase: 6
+  about: look
+  context: "The new home page was online: a large title with a turning crystal, three buttons, and a tilted wall of pictures."
+  decision: "Use less height: the title Fun with arrays everywhere after a snowflake, a line of plain facts, no buttons for now. The gallery is straight, two or three rows of squares that move slowly; a tap makes one large, with words and a way to its page."
+  kind: design
+  weight: own
+  source: SaP8NN5nxNaATTgh9KHKrs
+- at: 2026-12-28 02:25
+  phase: 6
+  about: docs
+  context: "The page showed one example and seven films, and the phases of the work were only on the Roadmap."
+  decision: "Show what narry is by what each phase brought: arrays, one interface, Fourier transforms, linear algebra. Feature the drawings of arrays, and bring back the phases with their coloured squares, because how it was built matters."
+  kind: review
+  weight: own
+  source: SaP8NN5nxNaATTgh9KHKrs
+- at: 2026-12-28 03:20
+  phase: 6
+  about: side quests
+  context: "The home page sent a new reader to the user guide, and the page Side quests was mostly guidelines, with many words."
+  decision: "Start a reader from the playful things. Give the side quests a page of their own that shows them with more details; the guidelines can be another page."
+  kind: steer
+  weight: own
+  source: MtWDBYNABChPjdD4FppBMU
+- at: 2026-12-28 03:20
+  phase: 6
+  about: docs
+  context: "The home page had a section on whole programs that was hard to follow, and nothing on speed."
+  decision: "In its place, the Python array standard, narry as a Python library with NumPy's results, and the static library. Add a short part on speed: being the fastest is not narry's goal, though it can be a backend's, with numbers for the Arraymancer backend."
+  kind: review
+  weight: own
+  source: MtWDBYNABChPjdD4FppBMU
+- at: 2026-12-28 03:20
+  phase: 6
+  about: look
+  context: "The new top of the home page had a small title on the left and one line of facts."
+  decision: "A larger title in the centre, the facts in italics, and where narry runs: Nim 2 to C and JavaScript, Nimony, Python, soon PyScript. Six latest posts in place of three."
+  kind: review
+  weight: own
+  source: MtWDBYNABChPjdD4FppBMU
+- at: 2026-12-28 03:41
+  phase: 6
+  about: look
+  context: "On the phone, a pressed square of the home page grew into its card in a way that stumbled."
+  decision: "Make the movement smooth and pleasant. Say on the page that narry is a Python library, and that it is meant for PyScript too, with a link."
+  kind: review
+  weight: own
+  source: 6NPd2tzsmcYiZ5CsU3PwrW
+- at: 2026-12-28 03:45
+  phase: 6
+  about: side quests
+  context: "On the home page the card of the side quests was the first of the group Use it."
+  decision: "Give what is there to play with a section of its own, Get inspired to play, apart from Use it."
+  kind: steer
+  weight: own
+  source: KjUTPkSfzkSbAWEALYs2cp
+- at: 2026-12-28 03:47
+  phase: 6
+  about: docs
+  context: "On the home page, how the library was built came after how to use it."
+  decision: "How it was built comes first. The goal now is to be transparent and earn trust."
+  kind: steer
+  weight: own
+  source: 8JXvn81MTjBn9SkQ5wkKYw
+- at: 2026-12-28 04:15
+  phase: 6
+  about: docs
+  context: "Third look at the preview of the home page, with eight comments: hopefully the last round."
+  decision: "A comma and a crown in the title. The Python program to change and run goes on the home page. Then Play with it (its new name), how fast it is, how it was built, Install it, Use it. Say early that values are NumPy's. No Tell us for now."
+  kind: review
+  weight: own
+  source: 5d87EwTUtgRda1LHqGmfRK
+- at: 2026-12-28 04:20
+  phase: 6
+  about: side quests
+  context: "The section Play with it of the home page had only two cards that lead to other pages."
+  decision: "Put the snowflake app of release 0.1 in it."
+  kind: steer
+  weight: own
+  source: HM62Z1WnGSdcFmXoZTBjRQ
+- at: 2026-12-28 04:22
+  phase: 6
+  about: docs
+  context: "The home page said how narry was built, and not why."
+  decision: "Suggested a short section before it, Why I made it, that links to the post of the first release."
+  kind: steer
+  weight: own
+  source: 3u75k4aKRnb3NK1HRWAjGe
+- at: 2026-12-28 04:25
+  phase: 6
+  about: docs
+  context: "With Tell us gone, the home page did not say what a reader who likes narry can do next."
+  decision: "A section I like it, what now?, just before the latest posts: make something playful and share it, on the Nim forum what works, in an issue what does not."
+  kind: steer
+  weight: own
+  source: 4t2euNDEF7MQ9RLR969K9Z
+- at: 2026-12-28 04:30
+  phase: 6
+  about: docs
+  context: "Fourth look at the preview of the home page: three comments."
+  decision: "Draw the first table too, without its memory. Take out What to expect: not needed now, and not a strong message. The spacing around the signs of a drawing can be fixed later."
+  kind: review
+  weight: own
+  source: RGGFRuSLfSxtn5CJXT4fSm
+- at: 2026-12-28 04:42
+  phase: 6
+  about: docs
+  context: "The first paragraph of the home page told readers that if they know NumPy, they know most names already."
+  decision: "The point is not that readers know NumPy: most people who use Nim do not, and most who use Python will not look for narry. The point is that narry builds on a standard and on a reference."
+  kind: steer
+  weight: own
+  source: UPpV2JzfB9vwksVWLA4y5G
+- at: 2026-12-28 04:44
+  phase: 6
+  about: side quests
+  context: "Play with it on the home page had the snowflake app and two cards."
+  decision: "Show the photograph of narry on the Playdate there too."
+  kind: steer
+  weight: own
+  source: 4xkU4B2vN4FJYTL1tXUfS4
+- at: 2026-12-28 04:53
+  phase: 6
+  about: speed
+  context: "The table of speed on the home page gave figures for narry with Arraymancer as its backend, also for programs where narry's own code does the work."
+  decision: "Be fair to Arraymancer: what narry's own code runs is not in the table under its name."
+  kind: steer
+  weight: own
+  source: 5GZjdQbTHhT3oou8NUoGAM
+- at: 2026-12-28 05:07
+  phase: 6
+  about: speed
+  context: "The table of speed had two columns, 1 core and 4 cores, and only the text above said that they were Arraymancer."
+  decision: "Name Arraymancer in the table's header, over the two columns, with tabelline."
+  kind: design
+  weight: own
+  source: 36hTeKiuHMU1CKWzp6f26k

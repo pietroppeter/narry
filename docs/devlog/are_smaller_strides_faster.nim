@@ -546,7 +546,7 @@ Nanoseconds for one item, with NumPy {numpy["target"].getStr.split(" ")[1]} aske
 - **Time on sizes that are not powers of two, and on some that are.** A benchmark with a side
   of 1024 would have said that walking by columns costs
   {times(colsNs(onC, 1024), rowsNs(onC, 1024))} times; with 1000 it says {times(colsNs(onC, 1000), rowsNs(onC, 1000))}
-  times. Both are true and neither is the answer. The [side quests' guidelines](../../side-quests/)
+  times. Both are true and neither is the answer. The [side quests' guidelines](../../about-side-quests/)
   now say so beside the rule on timings, and the step *Faster loops* too.
 - **Nothing changes in the interface.** Strides stay something the user does not see. What a
   user should know is one sentence for the user guide: a transpose is free, reading across it

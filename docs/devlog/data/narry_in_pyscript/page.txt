@@ -7,7 +7,7 @@
   </head>
   <body>
     <div id="answer"></div>
-    <script type="py" config='{"packages": ["https://pietroppeter.github.io/narry/assets/pyodide/narry-0.2.1-py3-none-pyemscripten_2026_0_wasm32.whl"]}'>
+    <script type="py" config='{"packages": ["narry"]}'>
       import narry as ny
       from pyscript import display
 
