@@ -76,7 +76,7 @@ colour its post has in the [devlog](../devlog/): full when done, half full while
 Press a phase to unfold its posts and the steps still to do, and a row for what it is about.
 """
 
-nbPhases phases.atAGlance(sideQuests = "../side-quests/", unfold = true), "../devlog/"
+nbPhases phases.atAGlance(sideQuests = "../about-side-quests/", unfold = true), "../devlog/"
 nbAppScript "phases_app.nim"
 
 if milestones.len > 0:
@@ -102,7 +102,7 @@ Each is reached at the end of a phase.
 
 for phase in phases & @[along]:
   if phase.id == along.id:
-    nbText: &"## {phase.title}\n\n{phase.goal} The [side quests](../side-quests/) page has the guidelines.\n\n{phase.done} of {phase.steps.len} done.\n"
+    nbText: &"## {phase.title}\n\n{phase.goal} The finished ones are on the page [Side quests](../side-quests/), and [How side quests work](../about-side-quests/) has the guidelines.\n\n{phase.done} of {phase.steps.len} done.\n"
   elif phase.outline:
     # a phase that is only an outline: its goal, what it leaves open, and the steps moved to it, if any
     var text = &"## Phase {phase.id}: {phase.title}\n\n{phase.goal}\n\n"

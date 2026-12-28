@@ -1,7 +1,7 @@
 ## The home page, docs/index.html: what narry is, by what each phase of the work brought, how to start, and how it was built.
-import std/[json, os, strformat]
+import std/[algorithm, json, os, strformat, strutils]
 import nimib
-import blocks, site, python
+import blocks, site, python, benchmarks
 from review import nbVersion, newNbVersion
 import narry
 
@@ -10,6 +10,18 @@ var done, wanted = 0
 for f in parseFile(docsDir / "data" / "coverage.json")["functions"]:
   inc wanted
   if f["status"].getStr == "done": inc done
+
+# the speed of whole programs, from the run that the page Benchmark reads
+const
+  own: Way = ("nim", "float64", "numpy", "", "")
+  tensors: Way = ("arraymancer", "float64", "numpy", "", "")
+  cores: Way = ("arraymancer threads", "float64", "numpy", "", "")
+let speed = readBench(docsDir / "data" / "whole" / "cloud.json")
+proc x(w: Way): string = short(speed.wholeTypical(w))
+proc row(program: string): string =
+  var cells = @[short(speed.ms("numpy", "float64", program))]
+  for w in [own, tensors, cores]: cells.add short(speed.ms(w.name, w.dtype, program))
+  cells.join(" | ")
 
 nbInit
 nb.doc.filename = docsDir / "index.html"
@@ -21,7 +33,9 @@ nb.builtWith("tools/clips", "how the pictures of the band were made")
 
 const d = "devlog/"
 nbHero "❄️ Fun with arrays everywhere", """
-A [Nim](https://nim-lang.org) array library that follows the [Python array API standard](https://data-apis.org/array-api/latest/) and lets you plug in any backend (for example [Arraymancer](https://github.com/mratsim/Arraymancer)).
+*A [Nim](https://nim-lang.org) array library that follows the [Python array API standard](https://data-apis.org/array-api/latest/) and lets you plug in any backend (for example [Arraymancer](https://github.com/mratsim/Arraymancer)).*
+
+*Runs with Nim 2 (to C and to JavaScript), with [Nimony](https://github.com/nim-lang/nimony), and as a [Python library](in-python/), in [PyScript](devlog/narry-in-pyscript/) too.*
 """, "All of these were made with narry. Tap a square to see what it is, then its button to open the page. Tap anywhere else to make it small again.", @[
   Tile(name: "rings", title: "Drawing with distances", href: d & "drawing-with-distances/",
        what: "Shapes from one function: how far is the nearest edge? The rings are the answer, point by point."),
@@ -172,9 +186,47 @@ nbFigure "On the left three waves, eight moments of each. On the right what the 
              @["→"], drawOptions())
 
 nbText: &"""
-### Whole programs
+### The same names in Python
 
-Three pieces of scikit-learn are [written with narry]({repoUrl}/tree/main/examples/scikit_learn) and checked against scikit-learn: a logistic regression, a linear regression and [the main directions of a cloud of points](devlog/a-pca-and-a-line/). From Python, scikit-learn's own tests of arrays pass on [narry's arrays](in-python/).
+NumPy, PyTorch, JAX and other Python libraries agreed on one list of functions, with their names and what each must do: the
+[Python array API standard](https://data-apis.org/array-api/latest/). narry follows that list, and has {done} of its {wanted} names. So a program you know how to write
+in Python is written the same way in Nim, and narry is also a library for Python. The tests compare its answers with NumPy's, function by function:
+"""
+
+narryInPython()
+nbPython """
+import numpy as np
+import narry as ny
+
+for xp in (np, ny):
+    x = xp.reshape(xp.arange(12), (3, 4))
+    print(xp.mean(x, axis=0), xp.std(x))
+"""
+
+nbText: &"""
+A library that accepts any array of the standard accepts narry's. scikit-learn is one: the page [narry in Python](in-python/) shows it at work.
+
+### A library without Nim
+
+narry's loops can also be compiled once, into a static library with a C interface. A program in C can use it, and a Nim program that links it compiles much faster. Each
+[release]({repoUrl}/releases/latest) has it ready for Linux, macOS and Windows, and [Backends](backends/#the-cpu-backend-as-a-library) says how to use it.
+
+## How fast is it?
+
+Being the fastest is not a goal of narry: its own loops stay small, and need no other library. It can be the goal of a backend that you plug in.
+
+After four days of work, on fourteen small programs that people write with arrays, a program with narry typically takes {x(own)} times NumPy's time. Here are four of them, in milliseconds. The last two columns are narry with [Arraymancer as its backend](devlog/arraymancer-as-a-backend/), on one core and on four:
+
+| | NumPy | narry | 1 core | 4 cores |
+|---|---|---|---|---|
+| Matrix product | {row("product")} |
+| Long formula | {row("bell")} |
+| 500 equations | {row("solve")} |
+| Sort and count | {row("orders")} |
+| **All fourteen** | **1** | **{x(own)}** | **{x(tensors)}** | **{x(cores)}** |
+
+The last row counts NumPy as 1. NumPy and narry use one core, on a machine in the cloud: tables of side 500, and a million numbers. [How fast is narry?](devlog/how-fast-is-narry/) has the rest: a Mac, a GPU, a web page, and what is still slow.
+
 """
 
 nbText: &"""
@@ -194,27 +246,20 @@ pip install narry
 
 """
 
-narryInPython()
-nbPython """
-import narry as ny
-
-x = ny.linspace(0, 1, 5)
-print(ny.sum(x ** 2))
-"""
-
 nbText: """
 If a coding agent writes the program, give it [the guide for agents](for-agents/).
 
 ## Where to start
 
-The [user guide](guide/) goes from the first array to linear algebra, with examples that run on its page.
+With something to play with. The [side quests](side-quests/) are what we made with narry for fun, and each page also explains how the thing works. When you want to write
+a program of your own, the [user guide](guide/) goes from the first array to linear algebra, with examples that run on its page.
 """
 
 # the living pages, from the list that also writes llms.txt (site.nim)
 template cardsOf(groupName: string) =
   nbText: "### " & groupName
   nbCards "the pages of the group " & groupName:
-    for p in sitePages:
+    for p in sitePages.sortedByIt(it.href != "side-quests/"):      # what is fun comes first
       if p.group == groupName:
         nbCard(p.title, p.href, "", p.kind):
           nbText p.what
@@ -228,7 +273,7 @@ narry is written in the open by coding agents and the person who directs them, o
 how much of SciPy and scikit-learn can be written in Nim. Each small square is a step, and has a post that explains it. Press a phase to see them.
 """
 
-nbPhases loadRoadmap().atAGlance("roadmap/", sideQuests = "side-quests/", unfold = true)
+nbPhases loadRoadmap().atAGlance("roadmap/", sideQuests = "about-side-quests/", unfold = true)
 nbAppScript "phases_app.nim"
 
 nbText: """
@@ -244,8 +289,7 @@ for p in sitePages:
 nbText: &"""
 ## What to expect
 
-- **The names you know.** narry has {done} of the {wanted} names of the [Array API standard](https://data-apis.org/array-api/latest/), the list
-  of functions that NumPy, PyTorch and others agreed on. When narry and NumPy give different values, narry is wrong.
+- **NumPy's values.** When narry and NumPy give different values, narry is wrong.
 - **Checked against others.** The tests compare narry with what NumPy {pin.numpy} answered, and whole programs, such as a regression, with
   scikit-learn {pin.scikitLearn} and SciPy {pin.scipy}.
 - **Two compilers.** One source for Nim 2 and for [Nimony](https://github.com/nim-lang/nimony), the new Nim compiler.
@@ -260,7 +304,7 @@ if posts.len > 0:
   nbText: "## Latest posts"
   nbCards "the latest posts":
     for i, p in posts:
-      if i >= 3: break
+      if i >= 6: break
       nbPostCard(p, "devlog/")
 nbFold "How the pictures at the top were made":
   nbText """

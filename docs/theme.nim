@@ -364,9 +364,9 @@ h3.numbered::before { content: counter(section) "." counter(part) "\2002"; color
 .cards .note p { font-size: .94rem; line-height: 1.45; }
 
 /* the top of the home page: a title, a line, and a band of squares as wide as the window (band_app.nim moves it) */
-.hero { margin: 1.5rem 0 1.1rem; }
-.hero h1 { font-size: clamp(1.75rem, 6.4vw, 2.7rem); line-height: 1.08; letter-spacing: -.035em; margin: 0 0 .5rem; }
-.hero .sub p { margin: 0; font-size: 1.08rem; line-height: 1.45; color: var(--neutral-8); }
+.hero { margin: 1.5rem 0 1.2rem; text-align: center; text-wrap: balance; }
+.hero h1 { font-size: clamp(2.05rem, 7.4vw, 3.3rem); line-height: 1.08; letter-spacing: -.035em; margin: 0 0 .5rem; }
+.hero .sub p { margin: 0 0 .35rem; font-size: 1.08rem; line-height: 1.45; color: var(--neutral-8); }
 .band { --tile: max(12rem, 9.6vw); --gap: .4rem; position: relative; width: 100vw; margin-left: calc(50% - 50vw); height: calc(2 * var(--tile) + var(--gap)); overflow: auto hidden; }
 .band ul { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, var(--tile)); grid-auto-columns: var(--tile); gap: var(--gap); width: max-content; margin: 0; padding: 0; list-style: none; }
 .band.live { overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
@@ -387,6 +387,14 @@ h3.numbered::before { content: counter(section) "." counter(part) "\2002"; color
 .band .words p { margin: 0; font-size: 1rem; line-height: 1.4; }
 .band .words a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; font: 650 .95rem var(--display); color: var(--paper); background: var(--secondary-text); text-decoration: none; }
 .band .words a::after { content: "→"; margin-left: .45rem; }
+.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem 1.3rem; margin: 1.1rem 0 2rem; padding: 0; list-style: none; }
+.gallery li { margin: 0; min-width: 0; }
+.gallery a { display: grid; grid-template-columns: 7.2rem 1fr; gap: .9rem; align-items: start; color: var(--ink); text-decoration: none; }
+.gallery img { display: block; width: 100%; height: auto; outline: 1px solid var(--line); }
+.gallery b { display: block; font: 650 1.05rem/1.2 var(--display); }
+.gallery b::after { content: " →"; color: var(--secondary); }
+.gallery a > span > span { display: block; margin-top: .3rem; font-size: .88rem; line-height: 1.42; color: var(--neutral-8); }
+.gallery a:hover b { text-decoration: underline; }
 .band-hint { margin: .55rem 0 1.6rem; font-size: .9rem; line-height: 1.45; color: var(--muted); }
 .band-hint button { margin: -.6rem 0; padding: .6rem .3rem; line-height: 1; font: inherit; color: var(--secondary-text); background: none; border: 0; text-decoration: underline; cursor: pointer; }
 
@@ -500,6 +508,7 @@ details.built-file > p, p.built-file { font-size: .86rem; overflow-wrap: anywher
   .masthead { gap: .55rem; }
 }
 @media (max-width: 720px) {
+  .gallery { grid-template-columns: 1fr; }
   .band { --tile: 10.2rem; }
   .band .card { flex-direction: column; width: min(calc(2 * var(--tile) + var(--gap)), 100vw - .8rem); }
   .band .picture { flex: 1 1 0; width: 100%; height: auto; min-height: 0; aspect-ratio: auto; }

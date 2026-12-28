@@ -11,7 +11,6 @@ type
     clientX: float
     pointerId, button: int
     pointerType: cstring
-    ctrlKey, metaKey, shiftKey: bool
   Wheel = ref object of Event
     deltaX, deltaY: float
   Box = object
@@ -112,7 +111,7 @@ proc open(square: Element) =
     if moving: film.play()
   card.querySelector("b").textContent = link.attr("data-title")
   card.querySelector("p").textContent = link.attr("data-what")
-  card.querySelector("a").setAttribute("href", link.attr("href"))
+  card.querySelector("a").setAttribute("href", link.attr("data-href"))
   card.removeAttribute("hidden")
   band.classList.add("open")
   # the card stands over its square, and inside the window
@@ -124,6 +123,13 @@ proc open(square: Element) =
   films()
   card.querySelector("a").focusQuietly()
 
+# While this script runs a square is a button, not a link: an app that opens every pressed link by itself, whatever the page
+# answers, would leave the page before the square has grown.
+for link in track.querySelectorAll("a"):
+  link.setAttribute("data-href", link.attr("href"))
+  link.removeAttribute("href")
+  link.setAttribute("role", "button")
+  link.setAttribute("tabindex", "0")
 band.classList.add("live")
 measure()
 window.addEventListener("resize", proc (ev: Event) = shut(); measure())
@@ -180,7 +186,6 @@ track.addEventListener("focusin", proc (ev: Event) =
 track.addEventListener("focusout", proc (ev: Event) = over = false)
 
 document.addEventListener("click", proc (ev: Event) =
-  let p = Pointer(ev)
   let on = Element(ev.target)
   if dragged and not on.within(".band").isNil:       # the end of a push is not a press
     dragged = false
@@ -192,11 +197,16 @@ document.addEventListener("click", proc (ev: Event) =
       shut()
     return
   let link = on.within(".band li a")
-  if link.isNil or p.ctrlKey or p.metaKey or p.shiftKey: return
+  if link.isNil: return
   ev.preventDefault()
   open(link.within("li")))
 document.addEventListener("keydown", proc (ev: Event) =
-  if KeyboardEvent(ev).key == "Escape": shut(back = true))
+  let key = KeyboardEvent(ev).key
+  let square = Element(ev.target).within(".band li")
+  if key == "Escape": shut(back = true)
+  elif opened.isNil and not square.isNil and (key == "Enter" or key == " "):
+    ev.preventDefault()
+    open(square))
 
 proc name() = stopper.textContent = if moving: "pause" else: "move"
 name()

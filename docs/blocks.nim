@@ -903,6 +903,22 @@ type Post* = object
   hour*: string       ## what orders the posts of a day, never shown: `17:45` (UTC), or the letter of a post of the first three days
   day*: DateTime
 
+newNbBlock(NbGallery):
+  label: string
+  folder: string
+  shown: seq[tuple[picture, slug, title, lede: string]]
+  devlog: string
+  toHtml:
+    var items = ""
+    for (picture, slug, title, lede) in blk.shown:
+      items.add &"""<li><a href="{blk.devlog}{slug}/"><img src="{blk.folder}/{picture}.webp" width="360" height="360" alt="" loading="lazy"><span><b>{inline(title)}</b><span>{inline(lede)}</span></span></a></li>"""
+    &"""<ul class="gallery" aria-label="{esc(blk.label)}">{items}</ul>"""
+
+template nbGallery*(what: string, tshown: seq[tuple[picture, slug, title, lede: string]], tdevlog = "../devlog/") =
+  ## Posts with a picture each: a square of `docs/assets/band/`, the title and the lede of the post, all of it a link. The
+  ## page Side quests shows its shelves so (`docs/made.nim`).
+  nb.add newNbGallery(label = what, shown = tshown, devlog = tdevlog, folder = assetHref("band", nb.doc.filename.string))
+
 const firstLine = "the first line must be `## devlog: 26 Dec 2026 17:45 side.17 | title | lede`: the day, the hour (UTC) and the post's number"
 let lastLettered = parse("25 Dec 2026", "d MMM yyyy")
   ## until this day a letter ordered the posts, and pull requests were open with one

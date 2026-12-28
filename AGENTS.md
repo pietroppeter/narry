@@ -101,8 +101,9 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   library for something interesting and playful, or tells a piece of the history of arrays. It
   is its own step in *Along the way* (`along` in `docs/data/roadmap.json`), added and claimed
   there first, and it never holds up a step of a phase. It adds nothing to `src/`: what it
-  needs and the library lacks is a toy in the post's own data folder. The page *Side quests*
-  (`docs/side_quests.nim`) has the guidelines and the planned ones; both change as we learn:
+  needs and the library lacks is a toy in the post's own data folder. **A finished quest gets a square on the page *Side quests***: a picture (`tools/clips/tiles.js`, `crop.py`)
+  and a line in `docs/made.nim`, or the site does not build. The page *How side quests work*
+  (`docs/about_side_quests.nim`) has the guidelines and the planned ones; both change as we learn:
   update the page in the pull request that learns something about side quests. **A finished quest proposes at most one new one**, only if it is
   better than one already in the pool, and **the list is cleaned up at the plan and at the milestone of each phase**: alike quests are merged and answered ones dropped
   (Pietro, 26 December 2026). A planned quest does not leave for having waited (Pietro, 27 December 2026). What leaves goes to `docs/data/side_quests_gone.json`, with its reason.
@@ -489,7 +490,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   band of squares, which moves slowly; a tap makes a square large, with its words and the way to its page. A side quest with a good picture gets a square
   there (`tools/clips/tiles.js`, `crop.py`; `films.sh` for one that moves), which shows what narry computed, in light colours. Then what narry is, by what each phase brought, with
   arrays drawn by `draw`: a phase that brings something new to a user adds its section. Then how to install it, and how it was built, with the
-  phases and their coloured squares, as on the Roadmap.
+  phases and their coloured squares, as on the Roadmap. A short part on speed says that being the fastest is not narry's goal, and gives the numbers of the last run.
 - **An operator is a function under another name** (`src/narry/operators.nim`): `a + b`
   is `add(a, b)`, and it adds nothing but the spelling. A number on either side becomes an
   array with no axes of the dtype NumPy gives it (`beside`): the array's own, `float64` for a
@@ -962,7 +963,8 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   api.nim               the page Reference: every exported name, its doc comment and examples
   human_decisions.nim   the page Human decisions: what Pietro decided, from data/human_decisions/
   data/human_decisions/ his decisions, in YAML: classes.yaml, and a file per step that recorded some
-  side_quests.nim       the page Side quests: guidelines, and the planned ones
+  side_quests.nim       the page Side quests: what they made, a picture each, on the shelves of made.nim
+  about_side_quests.nim the page How side quests work: guidelines, and the planned ones
   two_compilers.nim     the page Nim 2 and Nimony: what differs, as we find it
   in_python.nim         the page narry in Python, from python/README.md
   playground.nim        the page Playground; playground/ has its programs, what Python knows of the page, and the worker that runs it
