@@ -1,5 +1,5 @@
 ## The home page, docs/index.html: what narry is, by what each phase of the work brought, how to start, and how it was built.
-import std/[algorithm, json, os, strformat, strutils]
+import std/[json, os, strformat, strutils]
 import nimib
 import blocks, site, python, benchmarks
 from review import nbVersion, newNbVersion
@@ -186,11 +186,18 @@ nbFigure "On the left three waves, eight moments of each. On the right what the 
              @["→"], drawOptions())
 
 nbText: &"""
-### The same names in Python
+### A library without Nim
+
+narry's loops can also be compiled once, into a static library with a C interface. A program in C can use it, and a Nim program that links it compiles much faster. Each
+[release]({repoUrl}/releases/latest) has it ready for Linux, macOS and Windows, and [Backends](backends/#the-cpu-backend-as-a-library) says how to use it.
+
+## A Python library too
+
+`pip install narry` gives Python the same arrays, with no need of Nim.
 
 NumPy, PyTorch, JAX and other Python libraries agreed on one list of functions, with their names and what each must do: the
-[Python array API standard](https://data-apis.org/array-api/latest/). narry follows that list, and has {done} of its {wanted} names. So a program you know how to write
-in Python is written the same way in Nim, and narry is also a library for Python. The tests compare its answers with NumPy's, function by function:
+[Python array API standard](https://data-apis.org/array-api/latest/). narry follows that list, in Nim and in Python, and has {done} of its {wanted} names. So a program you know how to write
+in Python is written the same way in Nim. The tests compare its answers with NumPy's, function by function:
 """
 
 narryInPython()
@@ -206,10 +213,8 @@ for xp in (np, ny):
 nbText: &"""
 A library that accepts any array of the standard accepts narry's. scikit-learn is one: the page [narry in Python](in-python/) shows it at work.
 
-### A library without Nim
-
-narry's loops can also be compiled once, into a static library with a C interface. A program in C can use it, and a Nim program that links it compiles much faster. Each
-[release]({repoUrl}/releases/latest) has it ready for Linux, macOS and Windows, and [Backends](backends/#the-cpu-backend-as-a-library) says how to use it.
+It also runs in a web page, with [PyScript](https://pyscript.net/), which puts Python between two tags of the page: name `narry` in the page's `packages`, and it comes from PyPI.
+[narry in PyScript](devlog/narry-in-pyscript/) has a page to copy, and a Python program you can change and run there.
 
 ## How fast is it?
 
@@ -249,22 +254,20 @@ pip install narry
 nbText: """
 If a coding agent writes the program, give it [the guide for agents](for-agents/).
 
-## Where to start
+## Get inspired to play
 
-With something to play with. The [side quests](side-quests/) are what we made with narry for fun, and each page also explains how the thing works. When you want to write
-a program of your own, the [user guide](guide/) goes from the first array to linear algebra, with examples that run on its page.
+The side quests are what we made with narry for fun, and each page also explains how the thing works. In the playground you change a program and see what happens.
 """
 
 # the living pages, from the list that also writes llms.txt (site.nim)
 template cardsOf(groupName: string) =
-  nbText: "### " & groupName
   nbCards "the pages of the group " & groupName:
-    for p in sitePages.sortedByIt(it.href != "side-quests/"):      # what is fun comes first
+    for p in sitePages:
       if p.group == groupName:
         nbCard(p.title, p.href, "", p.kind):
           nbText p.what
 
-cardsOf "Use it"
+cardsOf "Get inspired to play"
 
 nbText: """
 ## How it was built
@@ -280,11 +283,20 @@ nbText: """
 [The build-up, replayed](devlog/the-build-up-replayed/) shows narry growing day by day, and [What narry took](devlog/what-narry-took/) counts the work.
 """
 
+nbText: "### Follow the work"
 cardsOf "Follow the work"
 
 nbText: "### How it is made"
 for p in sitePages:
   if p.group == "How it is made": nbText: &"- [{p.title}]({p.href}): {p.what}"
+
+nbText: """
+## Use it
+
+When you want to write a program of your own, the [user guide](guide/) goes from the first array to linear algebra, with examples that run on its page.
+"""
+
+cardsOf "Use it"
 
 nbText: &"""
 ## What to expect

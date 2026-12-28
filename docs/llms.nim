@@ -167,6 +167,10 @@ each is short enough to be read whole.
   for p in sitePages:
     if p.group == "Use it": text.add &"- [{p.title}, the page for people]({p.href}): {p.what}\n"
 
+  text.add "\n## Get inspired to play\n\nPages for people, with things to press.\n\n"
+  for p in sitePages:
+    if p.group == "Get inspired to play": text.add &"- [{p.title}]({p.href}): {p.what}\n"
+
   text.add "\n" & """
 ## How it is made
 

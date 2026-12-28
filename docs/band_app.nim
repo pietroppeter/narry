@@ -28,9 +28,8 @@ proc focusQuietly(el: Element) {.importjs: "#.focus({preventScroll: true})".}
 proc unscroll(el: Element) {.importjs: "(#.scrollLeft = 0)".}
 proc keyboardFocus(el: Element): bool {.importjs: "#.matches(':focus-visible')".}
 proc place(el: Element, name, value: cstring) {.importjs: "#.style.setProperty(#, #)".}
-proc grow(el: Element, a, b: Box, lasts: float, then: proc ()) {.importjs: """((el, a, b, lasts, then) => {
-  const at = q => ({left: q.x + 'px', top: q.y + 'px', width: q.width + 'px', height: q.height + 'px'});
-  el.animate([at(a), at(b)], {duration: lasts, easing: 'cubic-bezier(.3,.75,.25,1)'}).finished.then(then, then) })(#, #, #, #, #)""".}
+proc ready(picture: Element, then: proc ()) {.importjs: "#.decode().then(#, () => {})".}
+proc layOut(el: Element) {.importjs: "#.offsetWidth".}               # reading a size makes the browser apply what was set before
 
 const
   cruise = 18.0      ## how fast the band goes by itself, in pixels a second
@@ -50,6 +49,8 @@ var
   column, round = 1.0                # the width of a column with its gap, and of all of them
   fromX, lastX, lastTime = 0.0
   opened: Element = nil
+  lifted: Element = nil              # the square whose picture the card shows: it leaves its place, until the card is back in it
+  sent = newSeq[bool](squares.len)   # which squares are drawn one round further on
 
 proc box(el: Element): Box =
   ## Where an element is inside the band.
@@ -61,12 +62,16 @@ proc lay() =
   at = floorMod(at, round)
   track.place("transform", cstring("translate3d(" & $(-at) & "px,0,0)"))
   for i, square in squares:
-    let left = float(i div 2) * column
-    square.place("transform", if left + column <= at: cstring("translateX(" & $round & "px)") else: cstring"")
+    let further = float(i div 2 + 1) * column <= at
+    if further != sent[i]:                          # a square is touched only when it changes side, not at every frame
+      sent[i] = further
+      square.place("transform", if further: cstring("translateX(" & $round & "px)") else: cstring"")
 
 proc measure() =
   track.place("transform", "")
-  for square in squares: square.place("transform", "")
+  for i, square in squares:
+    square.place("transform", "")
+    sent[i] = false
   column = squares[2].box.x - squares[0].box.x      # to a fraction of a pixel: twelve roundings would close a gap
   round = column * float((squares.len + 1) div 2)
   lay()
@@ -86,42 +91,64 @@ proc tick(now: float) =
     if abs(speed) > 0.05: lay()
   if onScreen: eachFrame(tick) else: ticking = false
 
+proc letGo() =
+  ## The picture is back in its square.
+  if not lifted.isNil: lifted.classList.remove("lifted")
+  lifted = nil
+
 proc shut(back = false) =
   if opened.isNil: return
   let small = opened
   opened = nil
   band.classList.remove("open")
+  card.querySelector("video").setAttribute("hidden", "")
   let done = proc () =
-    if opened.isNil: card.setAttribute("hidden", "")
-    films()
-  if stillness(): done() else: card.grow(card.box, small.box, 220, done)
+    if opened.isNil:
+      card.setAttribute("hidden", "")
+      letGo()
+      films()
+  if stillness(): done() else: discard setTimeout(done, 340)      # as long as the way back takes (theme.nim)
   if back: small.querySelector("a").focusQuietly()
 
 proc open(square: Element) =
+  ## The square's own picture grows out of its place, and the words come from behind it. Only `transform` moves, which the
+  ## graphics chip does alone: the card has its last size from the start, and nothing is laid out again on the way.
   opened = square
   speed = 0
   let link = square.querySelector("a")
-  card.querySelector("img").setAttribute("src", square.querySelector("img").attr("src"))
-  let film = card.querySelector("video")
-  let source = square.querySelector("video")
-  if source.isNil: film.setAttribute("hidden", "")
-  else:
-    film.removeAttribute("hidden")
-    film.setAttribute("src", source.attr("src"))
-    if moving: film.play()
+  let picture = card.querySelector("img")
+  picture.setAttribute("src", square.querySelector("img").attr("src"))
   card.querySelector("b").textContent = link.attr("data-title")
   card.querySelector("p").textContent = link.attr("data-what")
   card.querySelector("a").setAttribute("href", link.attr("data-href"))
-  card.removeAttribute("hidden")
-  band.classList.add("open")
-  # the card stands over its square, and inside the window
-  let (small, room) = (square.box, band.getBoundingClientRect())
-  var big = card.box
-  big.x = clamp(small.x + small.width / 2 - big.width / 2, 0.0, max(0.0, room.width - big.width))
-  card.place("left", cstring($big.x & "px"))
-  if not stillness(): card.grow(small, big, 320, proc () = discard)
-  films()
-  card.querySelector("a").focusQuietly()
+  picture.ready(proc () =
+    if opened != square: return
+    letGo()
+    card.classList.add("still")
+    band.classList.remove("open")
+    card.removeAttribute("hidden")
+    # the card stands over its square, and inside the window
+    let (small, room) = (square.box, band.clientWidth.float)
+    let x = clamp(small.x + small.width / 2 - card.offsetWidth.float / 2, 0.0, max(0.0, room - card.offsetWidth.float))
+    card.place("left", cstring($x & "px"))
+    let size = small.width / card.querySelector(".picture").offsetWidth.float
+    card.place("--from", cstring("translate(" & $(small.x - x) & "px," & $small.y & "px) scale(" & $size & ")"))
+    card.place("--words", cstring($card.querySelector(".words").offsetHeight & "px"))
+    card.layOut()
+    card.classList.remove("still")
+    band.classList.add("open")
+    lifted = square
+    square.classList.add("lifted")
+    films()
+    card.querySelector("a").focusQuietly()
+    # its film starts when the card has arrived: a film that starts on the way makes it stumble
+    discard setTimeout(proc () =
+      let source = square.querySelector("video")
+      if opened != square or source.isNil or not moving: return
+      let film = card.querySelector("video")
+      if film.attr("src") != source.attr("src"): film.setAttribute("src", source.attr("src"))
+      film.removeAttribute("hidden")
+      film.play(), 500))
 
 # While this script runs a square is a button, not a link: an app that opens every pressed link by itself, whatever the page
 # answers, would leave the page before the square has grown.

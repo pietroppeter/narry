@@ -371,18 +371,29 @@ h3.numbered::before { content: counter(section) "." counter(part) "\2002"; color
 .band ul { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, var(--tile)); grid-auto-columns: var(--tile); gap: var(--gap); width: max-content; margin: 0; padding: 0; list-style: none; }
 .band.live { overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .band.live ul { will-change: transform; }
-.band li { margin: 0; transition: opacity .25s; }
-.band.open li { opacity: .3; }
+.band li { margin: 0; }
+.band li.lifted { visibility: hidden; }
+.band.live::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--paper); opacity: 0; pointer-events: none; transition: opacity .34s ease; }
+.band.open::after { opacity: .72; }
 .band li a { position: relative; display: block; width: 100%; height: 100%; background: var(--shade); -webkit-touch-callout: none; }
 .band li a:hover { box-shadow: 0 0 0 3px var(--warning); }
 .band li a:focus-visible { outline: 4px solid var(--secondary); outline-offset: -4px; }
 .band img, .band video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .band li a:focus-visible img { padding: 4px; }
 .band video { position: absolute; inset: 0; }
-.band .card { position: absolute; top: 0; left: 0; z-index: 2; display: flex; width: calc(3.7 * var(--tile)); height: 100%; overflow: hidden; cursor: zoom-out; color: var(--ink); background: var(--paper); box-shadow: inset 0 0 0 2px var(--ink); }
+/* the card has its last size and place at once; --from is the way back to its square, --words how tall the words are */
+.band .card { position: absolute; top: 0; left: 0; z-index: 2; display: flex; height: 100%; cursor: zoom-out; color: var(--ink); transform: var(--from); transform-origin: 0 0; }
+.band .card, .band .picture, .band .words { will-change: transform; transition: transform .34s cubic-bezier(.4,0,.2,1); }
+.band.open .card, .band.open .picture, .band.open .words { transition: transform .48s cubic-bezier(.35,0,.12,1); }
+.band.open .card { transform: none; }
 .band .card[hidden], .band .card video[hidden] { display: none; }
-.band .picture { position: relative; flex: 0 0 auto; height: 100%; aspect-ratio: 1; }
-.band .words { flex: 1 0 14rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .6rem; padding: 1rem 1.2rem; }
+.band .picture { position: relative; z-index: 1; flex: 0 0 auto; height: 100%; aspect-ratio: 1; background: var(--shade); }
+.band .words { flex: 0 0 auto; box-sizing: border-box; width: calc(1.75 * var(--tile)); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .6rem; padding: 1rem 1.2rem; background: var(--paper); transform: translateX(-101%); }
+.band .card::after { content: ""; position: absolute; inset: 0; z-index: 3; box-shadow: inset 0 0 0 2px var(--ink); opacity: 0; pointer-events: none; transition: opacity .08s; }
+.band.open .card::after { opacity: 1; transition: opacity .2s .3s; }
+.band.open .words { transform: none; }
+.band .card.still, .band .card.still * { transition: none; }
+@media (prefers-reduced-motion: reduce) { .band .card, .band .card *, .band .card::after, .band.live::after { transition: none !important; } }
 .band .words b { font: 650 1.3rem/1.15 var(--display); }
 .band .words p { margin: 0; font-size: 1rem; line-height: 1.4; }
 .band .words a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; font: 650 .95rem var(--display); color: var(--paper); background: var(--secondary-text); text-decoration: none; }
@@ -510,10 +521,10 @@ details.built-file > p, p.built-file { font-size: .86rem; overflow-wrap: anywher
 @media (max-width: 720px) {
   .gallery { grid-template-columns: 1fr; }
   .band { --tile: 10.2rem; }
-  .band .card { flex-direction: column; width: min(calc(2 * var(--tile) + var(--gap)), 100vw - .8rem); }
-  .band .picture { flex: 1 1 0; width: 100%; height: auto; min-height: 0; aspect-ratio: auto; }
-  .band .picture img { position: absolute; inset: 0; }
-  .band .words { flex: 0 0 auto; gap: .3rem; padding: .55rem .8rem .7rem; }
+  .band .card { width: min(calc(2 * var(--tile) + var(--gap)), 100vw - .8rem); height: auto; aspect-ratio: 1; overflow: hidden; }
+  .band .picture { width: 100%; }
+  .band.open .picture { transform: translateY(calc(var(--words) / -2)); }
+  .band .words { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; width: auto; gap: .3rem; padding: .55rem .8rem .7rem; transform: translateY(101%); }
   .band .words b { font-size: 1.1rem; }
   .band .words p { font-size: .9rem; line-height: 1.35; }
 }

@@ -62,3 +62,27 @@
   kind: review
   weight: own
   source: MtWDBYNABChPjdD4FppBMU
+- at: 2026-12-28 03:41
+  phase: 6
+  about: look
+  context: "On the phone, a pressed square of the home page grew into its card in a way that stumbled."
+  decision: "Make the movement smooth and pleasant. Say on the page that narry is a Python library, and that it is meant for PyScript too, with a link."
+  kind: review
+  weight: own
+  source: 6NPd2tzsmcYiZ5CsU3PwrW
+- at: 2026-12-28 03:45
+  phase: 6
+  about: side quests
+  context: "On the home page the card of the side quests was the first of the group Use it."
+  decision: "Give what is there to play with a section of its own, Get inspired to play, apart from Use it."
+  kind: steer
+  weight: own
+  source: KjUTPkSfzkSbAWEALYs2cp
+- at: 2026-12-28 03:47
+  phase: 6
+  about: docs
+  context: "On the home page, how the library was built came after how to use it."
+  decision: "How it was built comes first. The goal now is to be transparent and earn trust."
+  kind: steer
+  weight: own
+  source: 8JXvn81MTjBn9SkQ5wkKYw

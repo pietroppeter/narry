@@ -5,11 +5,15 @@ type
   SitePage* = object
     ## A living page of the site: one entry here gives it its card on the home page and its
     ## line in `llms.txt`, so the two cannot disagree.
-    group*: string      ## the question a reader brings: Use it, Follow the work, How it is made
+    group*: string      ## the question a reader brings: Get inspired to play, Use it, Follow the work, How it is made
     title*, href*, what*: string
     kind*: NoteKind     ## the colour of its card
 
 const sitePages* = [
+  SitePage(group: "Get inspired to play", title: "Side quests", href: "side-quests/", kind: nkWarning,
+           what: "Things made with narry, to play with, to listen to or to read: snow globes, rainbows, old songs, the history of arrays."),
+  SitePage(group: "Get inspired to play", title: "Playground", href: "playground/", kind: nkWarning,
+           what: "Change a few lines of Python and run them in the page: a snow crystal, the game of life, a drum. Nothing to install, and what you make can be sent as a link."),
   SitePage(group: "Use it", title: "User guide", href: "guide/", kind: nkNim,
            what: "Where to start: make an array, read and change it with brackets, compute with operators and functions, and why the syntax is what it is. Its examples run on Nim 2, on JavaScript and on Nimony."),
   SitePage(group: "Use it", title: "For agents using narry", href: "for-agents/", kind: nkNim,
@@ -18,10 +22,6 @@ const sitePages* = [
            what: "Every name narry exports, with its signature and a small example, read from the source."),
   SitePage(group: "Use it", title: "narry in Python", href: "in-python/", kind: nkNim,
            what: "The Python package: the names of the standard, arrays shared with NumPy, and scikit-learn on top of it."),
-  SitePage(group: "Use it", title: "Side quests", href: "side-quests/", kind: nkWarning,
-           what: "Things made with narry, to play with, to listen to or to read: snow globes, rainbows, old songs, the history of arrays."),
-  SitePage(group: "Use it", title: "Playground", href: "playground/", kind: nkNim,
-           what: "Change a few lines of Python and run them in the page: a snow crystal, the game of life, a drum. Nothing to install, and what you make can be sent as a link."),
   SitePage(group: "Use it", title: "Coverage map", href: "coverage/", kind: nkNim,
            what: "Every function of the Array API standard, where narry stands on it, and the cases NumPy answered."),
   SitePage(group: "Use it", title: "Backends", href: "backends/", kind: nkNim,
