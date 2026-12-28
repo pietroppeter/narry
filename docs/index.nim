@@ -111,6 +111,8 @@ Runs with Nim 2 (to C and to JavaScript), with [Nimony](https://github.com/nim-l
 ]
 nbAppScript "band_app.nim"
 
+nbToc(tfolded = true)
+
 nbText: """
 ## What is narry?
 

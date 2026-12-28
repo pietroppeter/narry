@@ -174,3 +174,11 @@
   kind: design
   weight: own
   source: P5ztDYKjXSvTpKGG8jw4Mk
+- at: 2026-12-28 06:43
+  phase: 6
+  about: docs
+  context: "The new home page had lost its table of contents and the arrows back to it."
+  decision: "Bring them back, with the contents folded until the reader opens them, on the home page only."
+  kind: design
+  weight: own
+  source: 77rAMM7SsdByLEkqXj1HkU

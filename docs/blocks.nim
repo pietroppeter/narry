@@ -218,6 +218,7 @@ template nbTitle*(tkicker, ttitle: string, tlede = "") =
 newNbBlock(NbToc):
   title: string
   numbered: bool
+  folded: bool
   toHtml:
     var items = ""
     var openSub = false
@@ -228,6 +229,7 @@ newNbBlock(NbToc):
       for (level, text) in headingsOf(b.NbText.text):
         if level == 2: (inc section; part = 0)
         else: inc part
+        if blk.folded and level > 2: continue
         let number = if not numbered: ""
                      elif level == 2: &"""<span class="number">{section}</span> """
                      else: &"""<span class="number">{section}.{part}</span> """
@@ -241,18 +243,23 @@ newNbBlock(NbToc):
           items.add "<li>" & link & "</li>"
     if openSub: items.add "</ol>"
     if items.len > 0: items.add "</li>"
-    &"""<nav class="toc{(if numbered: " numbered" else: "")}" id="contents" aria-label="{blk.title}"><p class="toc-title">{blk.title}</p><ol>{items}</ol></nav>"""
+    let sort = if numbered: " numbered" else: ""
+    if blk.folded:   # the script of every page opens it for a reader who comes back by an arrow
+      &"""<details class="fold toc folded{sort}" id="contents"><summary>{blk.title}</summary><nav aria-label="{blk.title}"><ol>{items}</ol></nav></details>"""
+    else:
+      &"""<nav class="toc{sort}" id="contents" aria-label="{blk.title}"><p class="toc-title">{blk.title}</p><ol>{items}</ol></nav>"""
 
-proc addToc*(nb: var Nb, title = "Contents", numbered = false) =
+proc addToc*(nb: var Nb, title = "Contents", numbered = false, folded = false) =
   nb.doc.context["toc"] = %true   # the headings get their arrow back to it (`addHeadingIds`)
   if numbered: nb.doc.context["numbered"] = %true
-  nb.add newNbToc(title = title, numbered = numbered)
+  nb.add newNbToc(title = title, numbered = numbered, folded = folded)
 
-template nbToc*(ttitle = "Contents", tnumbered = false) =
+template nbToc*(ttitle = "Contents", tnumbered = false, tfolded = false) =
   ## The contents of the page: its `##` and `###` headings, found when the page is saved, each
   ## with its number (2, 2.1), as at its heading. Every page is numbered (`usePage`), so
-  ## `tnumbered` no longer changes anything.
-  nb.addToc(ttitle, tnumbered)
+  ## `tnumbered` no longer changes anything. `tfolded` shows one line
+  ## to open, with only the `##` headings, in columns: for a page that opens with something else.
+  nb.addToc(ttitle, tnumbered, tfolded)
 
 # ----------------------------------------------------------------------------------------- notes
 
