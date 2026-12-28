@@ -170,6 +170,8 @@ and we found none ready for a program of ours. [One site](https://emulators.org/
 
 **Next quests it suggests**: Life on the console, where the board is `uint8` and the crank goes *back* in time too, with the generations kept in an array; and the microphone as a picture of sound, once there are Fourier transforms.
 
+**And an idea of Pietro's, for later**: a backend made for a console like this one, which turns the formulas into one walk over the memory by itself. Two ways to it, neither tried. Nimony already [writes a formula as one loop](../a-plugin-that-knows-arrays/), but we don't know yet whether its programs can be built for a Playdate at all. Or narry records the formulas first, and computes them a few rows at a time in the fast part of the memory, which would work on Nim 2 too. It waits on the [roadmap](../../roadmap/), without a date.
+
 ## Sources
 
 - Clifford A. Reiter, [*A Local Cellular Model for Snow Crystal Growth*](https://webbox.lafayette.edu/~reiterc/mvp/sfn/index.html), 2005.

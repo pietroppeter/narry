@@ -1874,7 +1874,8 @@
       "open": [
         "How long the phase lasts: a number of months, or until a number of weeks pass without a name that had to change.",
         "Which library comes next, algy or learny.",
-        "Whether a plotting library comes after them, with Pixie (https://github.com/treeform/pixie) to draw: an idea of Pietro's for the future, not for now (27 December 2026). Plotting libraries are hard, and Pixie already has doors for Python and JavaScript."
+        "Whether a plotting library comes after them, with Pixie (https://github.com/treeform/pixie) to draw: an idea of Pietro's for the future, not for now (27 December 2026). Plotting libraries are hard, and Pixie already has doors for Python and JavaScript.",
+        "Whether narry gets a backend for a small device such as the Playdate: an idea of Pietro's, with no date (28 December 2026). A step of the snowflake there took 120 ms with formulas on arrays and 8 ms as one walk over the memory, so the backend has to turn a formula into one walk. Two ways, neither tried. Nimony's oneLoop() compiled for the console: to find out first is whether what Nimony makes can be built for a Playdate at all. Or a backend that records a formula, as the tape does, and computes it a few rows at a time in the fast part of the memory; that would work on Nim 2 too, but the tape's blocks go item by item, and a step also reads the neighbours in the rows above and below."
       ],
       "steps": [
         {
