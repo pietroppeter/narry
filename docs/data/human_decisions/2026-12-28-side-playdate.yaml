@@ -1,0 +1,9 @@
+# After the snowflake ran on a real Playdate.
+- at: 2026-12-28 04:51
+  phase: 6
+  about: backends
+  context: "On the console a plain loop replaced narry's formulas, which walk over the memory once for each operation; on Nimony a formula can be one loop."
+  decision: "A backend specialised for the Playdate is an interesting direction: put it somewhere as an idea."
+  kind: steer
+  weight: own
+  source: 1CYJf7nyRAA3Nn8QPyht2W
