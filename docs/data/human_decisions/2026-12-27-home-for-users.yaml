@@ -190,3 +190,11 @@
   kind: design
   weight: own
   source: 5RD4VkvPmPd6zV2e4gyY9u
+- at: 2026-12-28 07:35
+  phase: 6
+  about: docs
+  context: "The new home page showed the pages on how narry is made as a list of links, where the old one had green cards."
+  decision: "Cards again, green as before."
+  kind: design
+  weight: own
+  source: WTSXoZsXxcN2Guc5rC4boN

@@ -361,8 +361,7 @@ nbText: "### Follow the work"
 cardsOf "Follow the work"
 
 nbText: "### How it is made"
-for p in sitePages:
-  if p.group == "How it is made": nbText: &"- [{p.title}]({p.href}): {p.what}"
+cardsOf "How it is made"
 
 nbText: &"""
 ## Install it
