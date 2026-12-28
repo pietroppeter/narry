@@ -1,0 +1,203 @@
+## Effort, docs/effort/index.html: what narry takes, from the agents and from Pietro, release by release. Its numbers are in
+## docs/data/effort/, written by tools/effort.py, which runs after a release (AGENTS.md, Steps).
+import std/[algorithm, json, math, os, sequtils, strformat, strutils, times]
+import nimib
+import tabelline, tabelline/nimib
+import blocks
+import devlog/data/what_does_a_plus_b_times_c_cost/chart
+
+const data = docsDir / "data" / "effort"
+let
+  told = parseFile(data / "effort.json")
+  answer = parseFile(data / "answers.json")["answers"].getElems[^1]
+  releases = told["releases"].getElems.filterIt(it["version"].getStr != "since")
+  since = told["releases"].getElems[^1]
+  newest = releases[^1]["version"].getStr
+
+func th(x: float): string = insertSep($int(round(x)), ',')
+func usd(x: float): string = "$" & th(x)
+func one(x: float): string = formatFloat(x, ffDecimal, 1)
+proc day(at: string): string = parse(at[0 .. 9], "yyyy-MM-dd").format("d MMMM")
+proc tokens(r: JsonNode): float =
+  for _, n in r["agents"]["tokens"]: result += n.getFloat
+proc cost(r: JsonNode): float = r["agents"]["cost_usd"].getFloat
+proc attention(r: JsonNode; which: string): float = r["pietro"]["hours"][which].getFloat
+proc total(of1: proc (r: JsonNode): float): float =
+  for r in releases: result += of1(r)
+
+let
+  allTokens = total(tokens)
+  allCost = total(cost)
+  likely = total(proc (r: JsonNode): float = attention(r, "likely"))
+  least = total(proc (r: JsonNode): float = attention(r, "least"))
+  machines = total(proc (r: JsonNode): float = r["machine_minutes"].getFloat / 60)
+  hours = total(proc (r: JsonNode): float = r["hours"].getFloat)
+  billion = one(allTokens / 1e9) & " billion"
+proc saidTotal(what: string): float = total(proc (r: JsonNode): float = r["pietro"][what].getFloat)
+proc tokenTotal(what: string): float = total(proc (r: JsonNode): float = r["agents"]["tokens"][what].getFloat)
+
+nbInit
+nb.doc.filename = docsDir / "effort" / "index.html"
+nb.usePage(section = "Effort", title = "Effort · narry", homeHref = "../",
+           description = "What narry takes, release by release: the tokens its coding agents use, and the hours of attention Pietro gives.")
+
+nbTitle "", "Effort", &"""
+Coding agents write narry, and Pietro directs them. This page counts what each side has put in: the agents'
+tokens and Pietro's hours of attention. We count again after each release. The last count is of
+{day(told["counted"].getStr)} and goes up to narry {newest}.
+"""
+
+nbToc
+
+nbText: &"""
+## Up to narry {newest}
+
+- **The agents** used {billion} tokens in {th(hours)} hours, from the first message of the project to the release. At
+  list price they cost {usd(allCost)}.
+- **Pietro** gave between {answer["from"].getInt} and {answer["to"].getInt} hours of attention, by his own estimate of
+  {day(answer["on"].getStr)}. Ours, from the times of his messages, is about {th(likely)} hours, and at least {th(least)}.
+- **GitHub's computers** ran our tests and built this site for {th(machines)} hours.
+
+## Release by release
+
+Each row begins when the release before it was published. The first begins with the first message of the project, on
+{day(releases[0]["begins"].getStr)} 2026. A patch, such as 0.1.1, counts in the row after it.
+"""
+
+block:
+  type Row = object
+    release, published, tokens, cost, attention: string
+  var rows: seq[Row]
+  for r in releases:
+    rows.add Row(release: r["version"].getStr, published: parse(r["ends"].getStr[0 .. 9], "yyyy-MM-dd").format("d MMM"), tokens: th(tokens(r) / 1e6),
+                 cost: usd(cost(r)), attention: one(attention(r, "likely")))
+  rows.add Row(release: "all", published: "", tokens: th(allTokens / 1e6), cost: usd(allCost),
+               attention: one(likely))
+  let t = tabella(rows, rownameCol = "release"):
+    colsLabel {"tokens": "million tokens", "cost": "at list price", "attention": "Pietro's hours"}
+    colsAlign alRight, cols("tokens", "cost", "attention")
+    tabSourceNote "Pietro's hours are our estimate."
+    optCssTheme()
+  nbTable t
+
+nbSvg(barChart(releases.mapIt(Bar(name: "narry " & it["version"].getStr, value: tokens(it) / 1e6, colour: 1)),
+               "million tokens", "The tokens the agents used for each release"),
+      "The agents' effort: tokens used for each release.")
+nbSvg(barChart(releases.mapIt(Bar(name: "narry " & it["version"].getStr, value: attention(it, "likely"), colour: 0)),
+               "hours", "Pietro's hours of attention for each release"),
+      "Pietro's effort: hours of attention for each release, by our estimate.")
+
+nbText: &"""
+Since narry {newest} the agents have used {th(tokens(since) / 1e6)} million tokens more, up to the count. They will be in
+the row of the next release.
+
+## The agents
+
+A token is a piece of a word: what a model reads and writes is counted in tokens. Nearly all of these were read, not written. At
+each step an agent reads its whole conversation again, and that is {th(100 * tokenTotal("cache_read") / allTokens)}% of the
+tokens. They cost little each, because the model has kept them from the step before. The agents wrote
+{one(tokenTotal("output") / 1e6)} million tokens, which is {one(100 * tokenTotal("output") / allTokens)}% of all.
+
+The cost is what the tokens would cost at the public price of the models. It is not a bill.
+
+This is what the agents worked on:
+"""
+
+block:
+  const named = {"the main line": "the thread that leads the work, from the first day", "build": "building the library",
+                 "side quest": "side quests", "research": "research", "tools and site": "tools and this site",
+                 "coordination": "coordination between the threads", "release": "the releases and their posts"}
+  type Row = object
+    work, cost, share: string
+    sort: float
+  var rows: seq[Row]
+  var seen: float
+  for (kind, name) in named:
+    let c = total(proc (r: JsonNode): float = r["agents"]["kinds"]{kind}.getFloat)
+    seen += c
+    rows.add Row(work: name, cost: usd(c), share: th(100 * c / allCost) & "%", sort: c)
+  doAssert abs(seen - allCost) < 1, "effort.json has a kind of work that this page does not name"
+  rows = rows.sortedByIt(-it.sort)
+  let t = tabella(rows, rownameCol = "work"):
+    colsHide "sort"
+    colsLabel {"cost": "at list price", "share": "share"}
+    colsAlign alRight, cols("cost", "share")
+    optCssTheme()
+  nbTable t
+
+nbText: &"""
+## Pietro
+
+Pietro decides what is built, answers questions, and reviews the pages, mostly on his phone. Up to narry {newest} we have the time of
+{th(saidTotal("messages"))} messages, {th(saidTotal("reviews"))} reviews of a page and {th(saidTotal("taps"))} taps on a question.
+{th(saidTotal("decisions"))} of his decisions are on the page [Human decisions](../human-decisions/).
+"""
+
+block:
+  type Row = object
+    release: string
+    messages, reviews, decisions: int
+    attention: string
+  var rows: seq[Row]
+  for r in releases:
+    let p = r["pietro"]
+    rows.add Row(release: r["version"].getStr, messages: p["messages"].getInt, reviews: p["reviews"].getInt,
+                 decisions: p["decisions"].getInt, attention: one(attention(r, "least")) & " to " & one(attention(r, "likely")))
+  let t = tabella(rows, rownameCol = "release"):
+    colsLabel {"attention": "hours"}
+    colsAlign alRight, "attention"
+    tabSourceNote "Hours: the lowest figure, and our estimate. Totals only: the messages and their times are private."
+    optCssTheme()
+  nbTable t
+
+nbText: &"""
+We estimate the hours from the times of his messages. If he writes twice within 15 minutes, we count the time between as
+attention, and we add 5 minutes before the first message of each sitting. For the lowest figure these are 5 minutes and 1
+minute. Some hours are missing: the posts he read without writing to us, and some messages whose time we don't have.
+
+His own answer is the best we have, because he was there: between {answer["from"].getInt} and {answer["to"].getInt} hours, up to
+the evening of {day(answer["until"].getStr)}. We ask him again at each release.
+
+## GitHub's computers
+
+Every change is tested on GitHub's computers, on Linux, on a Mac and on Windows, and each change merged builds this site
+again. The hours grew with each release, because we kept adding tests:
+"""
+
+block:
+  type Row = object
+    release, hours, each: string
+  var rows: seq[Row]
+  for r in releases:
+    let h = r["machine_minutes"].getFloat / 60
+    rows.add Row(release: r["version"].getStr, hours: th(h), each: th(60 * h / r["merged"].getFloat))
+  let t = tabella(rows, rownameCol = "release"):
+    colsLabel {"hours": "hours", "each": "minutes for each change"}
+    colsAlign alRight, cols("hours", "each")
+    optCssTheme()
+  nbTable t
+
+nbText: &"""
+A change is a pull request that was merged. The computers cost nothing, because narry is public. [Why the checks took ten minutes](../devlog/why-the-checks-took-ten-minutes/)
+tells what we did about it after 0.3.0.
+
+## How we count
+
+An agent's session only tells how much it has used so far. So we read every session after a release, and take away what it had used
+at the count before. A thread that worked on two releases is split between them by its commits, evenly, so its share in each is an
+approximation. The rows of 0.1.0 and 0.2.0 depend on this more, because no count was made just after those
+releases.
+
+Who counts next brings the readings up to date and runs
+[tools/effort.py](https://github.com/pietroppeter/narry/blob/main/tools/effort.py), whose first comment says how. This page
+then changes by itself.
+
+## Read more
+
+- [What two releases took](../devlog/what-two-releases-took/): the first count, up to 0.2.0.
+- [What narry took](../devlog/what-narry-took/): the seven phases up to 0.3.0, what we had guessed on the first evening, and
+  what we would do otherwise.
+- [Why the checks took ten minutes](../devlog/why-the-checks-took-ten-minutes/): the machine time, day by day.
+"""
+
+nbSave

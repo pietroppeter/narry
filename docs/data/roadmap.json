@@ -2035,6 +2035,17 @@
           "owner": "Make CI fast again",
           "post": "why-the-checks-took-ten-minutes",
           "pr": "405"
+        },
+        {
+          "id": "effort-page",
+          "kind": "tooling",
+          "title": "The effort of each release",
+          "gives": "A page on what each release took: the agents' tokens and Pietro's hours of attention.",
+          "what": "Asked by Pietro (28 December 2026). The posts What two releases took and What narry took counted the effort once each. The page Effort gathers what they found and is brought up to date after each release, not at each step: the agents' tokens, Pietro's attention and the machine time of the checks, release by release. tools/effort.py does the counting.",
+          "done_when": "The page has a row for each release up to 0.3.0 and a card on the home page, one script writes its numbers, and the rules for a release say when to run it.",
+          "status": "done",
+          "owner": "Recap what building narry took",
+          "pr": "412"
         }
       ]
     }
