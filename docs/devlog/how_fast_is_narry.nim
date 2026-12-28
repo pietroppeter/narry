@@ -29,7 +29,6 @@ const
   nimony: Way = ("nimony", "float64", "numpy", "Nimony", "float64")
   page: Way = ("js", "float64", "numpy", "Browser", "float64")
   python: Way = ("python", "float64", "numpy", "Python", "float64")
-  tensors: Way = ("arraymancer", "float64", "numpy", "Tensors", "1 core")
   cores: Way = ("arraymancer threads", "float64", "numpy", "Tensors", "4 cores")
   half: Way = ("nim", "float32", "numpy", "Nim", "float32")
   gpu: Way = ("gpu", "float32", "numpy", "GPU", "float32")
@@ -78,7 +77,7 @@ Read a row to see one program on every way to run it, and a column to see what o
 First Claude's machine in the cloud, with an Intel processor:
 """
 
-nbSvg(board(cloud, [nim, nimony, page, python, tensors, cores]), "**In the cloud.** *Tensors* is narry with [Arraymancer's tensors](../arraymancer-as-a-backend/) inside, on one core and on all four. The last row is the typical program, a geometric mean. Rest the pointer on a cell for its milliseconds.")
+nbSvg(board(cloud, [nim, nimony, page, python]), "**In the cloud.** The last row is the typical program, a geometric mean. Rest the pointer on a cell for its milliseconds.")
 
 if hasMac: nbText: "Then Pietro's Mac, with a processor of Apple's. NumPy there multiplies tables with Apple's own library. The last two columns are in `float32`, numbers of half the size, the only ones a GPU takes, and NumPy too is timed in `float32` for them. A GPU has no complex numbers, so the spectrogram has a dash there:"
 
@@ -132,7 +131,7 @@ nbText: &"""
 | The same, on Nimony | nothing else to do | Often Nim 2's time, sometimes nearly twice: *One long formula* takes {ms(cloud, "bell", nimony)} ms, and {ms(cloud, "bell", nim)} on Nim 2. We have not looked into why |
 | Something in a web page | `nim js` | {typical(cloud, page)} times NumPy's time. A few milliseconds for a hundred thousand numbers, so a page can move |
 | scikit-learn or NumPy code in Python | `pip install narry` | Large arrays cost what they cost in Nim. Each call costs a few microseconds more, so many small calls are slow |
-| Large products, many cores | the Arraymancer backend | On four cores a product takes {ms(cloud, "product", cores)} ms, in place of {ms(cloud, "product", nim)}, and *One long formula* {ms(cloud, "bell", cores)}, in place of {ms(cloud, "bell", nim)}. Small arrays lose |
+| Large products, many cores | the Arraymancer backend | On four cores a product takes {ms(cloud, "product", cores)} ms, in place of {ms(cloud, "product", nim)}, and *One long formula* {ms(cloud, "bell", cores)}, in place of {ms(cloud, "bell", nim)}. Small arrays lose. In most programs that backend runs narry's own code, so it has no column above ([why, and how fast Arraymancer is by itself](../is-arraymancer-slower-than-numpy/)) |
 {gpuRow}| The fastest sort, or Apple's matrix product | NumPy | See the next section |
 
 Narry computes on one core, on purpose: [our own backends stay small](../../decisions/#0088-our-own-backends-need-nothing-and-stay-small), and reach for others when a program needs more.

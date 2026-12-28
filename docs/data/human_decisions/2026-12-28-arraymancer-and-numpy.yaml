@@ -1,0 +1,10 @@
+# Why narry with Arraymancer took longer than NumPy: asked for.
+- at: 2026-12-28 03:40
+  phase: 7
+  about: speed
+  context: "The new home page said that fourteen programs take narry with Arraymancer 1.6 times NumPy's time on one core, and he expected Arraymancer to be the faster one."
+  decision: "Find out why, in a performance post: the interface, the benchmark, or the claims. It goes in the new phase, or closes the old one with a patch release: the agents pick."
+  kind: start
+  weight: own
+  toward: research
+  source: L5rgyo6q5nwzWaMppWytpV

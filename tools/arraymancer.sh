@@ -27,6 +27,8 @@ fetch nimlapack https://github.com/SciNim/nimlapack 231430b3d2156f5cbe8fe16bb896
 command=$1
 shift
 # LASER_MAXRANK: a tensor has 6 axes at most, and `tile` in the referee's cases asks for 8.
+# Not here: -d:avx512, which adds Arraymancer's widest product. It also builds every file of the program for such processors, and on another
+# the program stops with an illegal instruction. Give it for a program that stays on a machine that has AVX-512.
 # gemm_ukernel_*: a file of Arraymancer's product for each family of vector instructions, and the flag its C needs.
 # They are in Arraymancer's own nim.cfg, which a program that uses Arraymancer does not read.
 exec nim "$command" "--path:$deps/Arraymancer/src" "--path:$deps/nimblas" "--path:$deps/nimlapack" \

@@ -56,4 +56,42 @@ for dtype in [dtFloat32, dtFloat64]:
   let (part, same) = (flip(m)[_, 0 .. 39 | 1, 0 .. 49 | 2], flip(there)[_, 0 .. 39 | 1, 0 .. 49 | 2])
   doAssert $sum(part ∙ part.mT, axis = 2) == $sum(same ∙ same.mT, axis = 2)
 
+# what the CPU backend works out becomes a tensor where it lies, and lies where Arraymancer's loops want it
+for n in [1, 3, 1000]:
+  let sorted = asTensor(own(sort(flip(arange(float(n)).to(bkArraymancer))), ArraymancerArray), float64)
+  doAssert cast[int](sorted.get_data_ptr) mod 64 == 0
+  doAssert sorted[n - 1] == float(n - 1)
+
+# an answer that the CPU backend gives on the memory it was lent is a copy: a write into it does not reach the array
+block:
+  let x = arange(6.0).to(bkArraymancer)
+  var y = astype(x, dtFloat64)
+  y += 1.0
+  var z = repeat(x, 1)
+  z += 1.0
+  doAssert toFloat(sum(x)) == 15.0 and toFloat(sum(y)) == 21.0 and toFloat(sum(z)) == 21.0
+
+# a row and a column beside a table, new and in place, and in place over part of a table from the table itself
+for dtype in [dtFloat32, dtFloat64, dtInt64]:
+  proc beside(t: Array): string {.canFail.} =
+    let row = t[1, _]
+    let column = t[_, 2 .. 2]
+    var inPlace = copy(t)
+    inPlace += row
+    inPlace *= column
+    inPlace[_, 0] += inPlace[_, 1]
+    inPlace[1 .. _, _] -= inPlace[0 .. ^2, _]
+    $(t - row) & $(column * t) & $(t < row) & $(t.T + t[_, 0]) & $inPlace
+  let t = arange(12.0).reshape(@[4, 3]).astype(dtype)
+  doAssert beside(t) == beside(t.to(bkArraymancer))
+
+# writes at positions, from the array itself too
+proc placed(t: Array): string {.canFail.} =
+  var a = copy(t)
+  let places = asarray(@[2, 0], dtInt64, backend(t))
+  a[places] = a[0 .. 1]
+  a[places] += 1.0
+  $a
+doAssert placed(arange(4.0)) == placed(arange(4.0).to(bkArraymancer))
+
 echo "ok: the Arraymancer backend"
