@@ -58,7 +58,9 @@ A release that fails does so on somebody else's computer, on the first day. So P
 
 ## The rehearsal
 
-GitHub lends computers with nothing of ours on them. On each of five systems we ask for three things:
+The rehearsal runs on GitHub Actions, the service that also runs our CI: the tests that start by themselves at every change. It is the same service, but another set of checks. CI tests the code in the repository, mostly on Linux. The rehearsal tests what a user will download, and runs before a release.
+
+GitHub starts a new machine for each check, with no copy of narry installed. On five systems, the rehearsal tries three things:
 
 1. **As a Nim package.** nimble installs narry in an empty folder. The installed copy, not ours, is compared with NumPy's answers, on C and on JavaScript, and runs the {examples} examples of the [user guide](../../guide/) on both.
 2. **As a Python package.** A *wheel*, the file that `pip` downloads, is built, and installed in a clean environment for each version of Python we try. There it runs our {ourTests} tests. Then come two suites that are not ours: the standard's own, and the tests in which scikit-learn hands its models arrays that are not NumPy's.
@@ -91,18 +93,18 @@ nbText: """
 
 **A door left open.** The library for C was tested when its own files changed, and when a release was already published. Since the last release the matrix product has [a file in C](../the-wide-product-elsewhere/), which that library must hold too, and nobody would have built it before the day itself. It does build. Now a pull request that raises the version tries it as well.
 
-**The line that surprised people.** `zeros(5)` makes a row of five, and `full(5, 0.5)` was an error: it asked for `full([5], 0.5)`. It was the last of the awkward lines that programs had met. After a release a spelling is hard to change, so it was settled now: both make a row.
-
-```nim
-import narry
-echo full(5, 0.5)
-```
+**Two functions that did not agree.** `zeros(5)` makes a row of five zeros. `full` makes an array filled with a number you choose, so `full(5, 0.5)` should make a row of five halves. It did not compile: the length had to be in brackets, `full([5], 0.5)`. We changed it before the release, and now both functions take a plain number:
 """
+
+nbCode:
+  import narry
+  echo zeros(5)
+  echo full(5, 0.5)
 
 nbText: &"""
 ## What the phase built
 
-It opened with {history["at_the_start"].len} steps on the roadmap, and Pietro chose which of them come before the announcement. {built.len} are done, and two are left for the release: the new home page and the release itself. {built.countIt(it["id"].getStr notin history["at_the_start"].getElems.mapIt(it.getStr))} of the ones done were not there when it opened: some came from its plan, and the others from what Pietro asked or answered on the way.
+It opened with {history["at_the_start"].len} steps on the roadmap, and Pietro chose which of them come before the announcement. {built.len} are done. Two were left when this post was written: the new home page and the release itself. {built.countIt(it["id"].getStr notin history["at_the_start"].getElems.mapIt(it.getStr))} of the ones done were not there when it opened: some came from its plan, and the others from what Pietro asked or answered on the way.
 
 """
 
@@ -133,7 +135,7 @@ block:
     t.add &"| [{s[\"title\"].getStr}](../{s[\"post\"].getStr}/) | {s[\"kind\"].getStr} | {said[0][1]} |\n"
   nbText: t & &"""
 
-**One step is built and not on the site**: the home page for users. Today the home page tells how narry is made, for who follows the work. The new one opens with things made with narry that move under a finger, and then says how to install it. It goes live with the release.
+**The new home page** is not in the table, because it went online a few hours after this post. The old one told how narry is made, for who follows the work. [The new one](../../) is for who wants to use narry: it opens with pictures made with it, then says what narry is and how to install it.
 
 In git the phase is {merges.len} merges, {claims} of them claims (a small change that says *this step is mine*) and {merges.countIt(it["library"].getBool)} with a change to the library. This is what stands on what:
 """
