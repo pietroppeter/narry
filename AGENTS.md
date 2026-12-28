@@ -44,7 +44,8 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   `status` to `started`, in a small pull request merged first, so no step is done twice. A step
   that is not on the roadmap is added there the same way, with `gives`: what it will give, in a line, which the Roadmap shows until it is done.
 - One branch and one pull request per step, with the code and the post together. Before a push, read `git diff --stat origin/main`: every file in it is one you meant (a compiler's cache of ten million lines was nearly merged).
-- **A pull request that changes only `docs/` runs only the jobs of the site** (the coverage map counts as the library: a check reads it), and is green when those are; the skipped ones tested the same library the time before.
+- **The library's jobs run only when a file they read changed** since a run where they all passed: a pull request that changes only pages is green when the jobs of the site are, and so is the
+  merge of one that was green on top of `main`. The job `changes` lists what they do not read (`docs/` without the coverage map, `stage/`, `tools/clips/`, the Markdown files at the root). A test that starts to read one of those takes it off the list.
 - **Who merges** (decision 0007): a thread merges its own pull request when CI is green on
   both compilers and it has rebased on `main`. Tags, releases, a new pin and a decision record
   that changes the public interface wait for Pietro.
@@ -1129,6 +1130,7 @@ nbSave
   so a reader can say *side.19, figure 3*. Every drawing counts (`nbSvg`, `nbFigure`, `nbArray`, `nbMermaid`) and every
   interactive figure (`nbInteractive`); a table and a formula do not. A new block that shows a figure takes its number from `nb.nextFigure`.
 - Every page shows its own notebook, folded in the footer, and the pin: `usePage` does it.
+- A figure's program is named on a line that starts with `nbAppScript "`: `docs/scripts.nim` finds it there and compiles them all at once, before the pages.
 - **The header is one line, on a phone too** (Pietro, 27 December 2026): the mark and the name (the way home), the part of the site (`section`, a word or
   two, at most as long as *Nim 2 and Nimony*), the mode switch and GitHub. No page says that it is dated or kept up to date.
 - No remote assets: fonts, scripts and styles are in `docs/assets/`. `-d:singleFile` inlines
@@ -1181,5 +1183,5 @@ nbSave
 - He reviews mostly on his phone. A reply that delivers a page links it rendered (the GitHub Pages
   URL after merge; before, a published preview), and links the pull request.
 - A visual change comes with a phone-width screenshot.
-- A change to CI comes with what it costs on every run (measured) and what it catches.
+- A change to CI comes with what it costs on every run (measured) and what it catches. Say also whether it makes the longest job longer and whether it needs a Mac (five at once, for every pull request together).
 - **Proposed decisions, and other asks, go to him as a numbered list**: a sentence each, with the other way it could go (Pietro, 26 December 2026: "Number the feedback you want"). Seven that had piled up were answered in two messages that way.
