@@ -125,8 +125,17 @@ two conversions, a small program that adds, and a conversion back. Our emulator 
 **The memory is slow.** With that repaired, a step still cost some 1,400 cycles for each tile, for about ten sums. An operation on whole arrays walks over all of them, and the step had some twenty walks. The arrays do not fit in the processor's cache, so each walk waits for the memory again. Other developers
 [found the same](https://devforum.play.date/t/dirty-optimization-secrets-c-for-playdate/23011): a quick processor with slow memory.
 
-**So the console runs a loop.** It is the same step in one walk, three rows at a time, in the part of the memory that is fast, and it gives the same water in every tile, to the last bit. narry still draws the seed and the weather. The formulas on arrays are what this page runs. The game of today is in
-[a repository of its own](https://github.com/pietroppeter/playdate-snowflake); the code in this post is its first version.
+**So the console runs a loop.** It is the same step in one walk, three rows at a time, in the part of the memory that is fast, and it gives the same water in every tile, to the last bit. The game of today is in [a repository of its own](https://github.com/pietroppeter/playdate-snowflake); the code in this post is its first version.
+
+### So what is narry good for there?
+
+**For the steps, nothing.** A game that has 33 ms for each picture cannot spend 120 of them on a step, and that is what narry's formulas took at their best. The plain loop is the right tool for the part that runs hundreds of times.
+
+**In the game, for the start.** When a name is chosen, narry turns it into the weather, with NumPy's own random numbers, and lays out the first grid with the seed in the middle. That happens once for each crystal, so its speed does not matter, and it is why a name grows the same crystal here, on the console and in Python.
+
+**On the way there, for a good deal.** The model was first a few formulas, quick to write and to compare with NumPy's. The loop is longer and easier to get wrong: its first version was, on one row at the border. A check that compares it with the formulas in every tile found that at once, and it still runs at every change of the game.
+
+This page still grows its crystals with the formulas: a computer or a phone has the speed to spare.
 
 ### One trap in the Simulator
 
