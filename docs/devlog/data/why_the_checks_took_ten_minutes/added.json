@@ -1,0 +1,17 @@
+{"about": "When each check was added (git log of .github/workflows/ci.yml, in UTC) and how long it took on 27 December after 17:00 (the median of the runs that passed, in seconds; from GitHub's jobs).",
+ "added": [
+ ["23 Dec, 19:03", "The tests on Nim and on Nimony, and the pages", "66 s + 78 s + 205 s"],
+ ["23 Dec, 19:48", "The tests in JavaScript, on Node", "beside the ones on Nim"],
+ ["24 Dec, 06:28", "The tests on Nimony where a failure stops the program", "40 s"],
+ ["24 Dec, 16:03", "The user guide's examples, three ways", "22 s + 44 s"],
+ ["24 Dec, 16:48", "The tests with a backend from outside, three ways", "80 s + 72 s"],
+ ["25 Dec, 07:43", "The tests with one loop per formula", "69 s"],
+ ["25 Dec, 14:26", "The tests on Arraymancer", "91 s"],
+ ["25 Dec, 18:08", "The tests linked to the library for C, two ways", "66 s + 71 s"],
+ ["26 Dec, 18:10", "The tests on a GPU, on Linux and on a Mac, and on Nimony", "78 s + 167 s + 106 s"],
+ ["26 Dec, 20:54", "The tests under a memory checker, AddressSanitizer", "183 s"],
+ ["26 Dec, 22:20", "The GPU backend in Chrome, on a Mac", "34 s"],
+ ["27 Dec, 11:20", "scikit-learn's tests on a GPU, from Python, on both", "87 s + 200 s"],
+ ["27 Dec, 11:47", "The tests in Chrome, Firefox and Safari", "60 s + 66 s"],
+ ["27 Dec, 14:59", "A new repository written from the stage, and checked", "42 s"]
+ ]}

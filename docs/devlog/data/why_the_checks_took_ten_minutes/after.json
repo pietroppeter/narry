@@ -1,0 +1,93 @@
+{
+ "about": "Runs of the checks after the change, on pull request 405, from GitHub. Times in minutes; `queued` is the wait for a free machine.",
+ "runs": [
+  {
+   "run": 52229000838,
+   "what": "the library and the pages",
+   "wait": 7.8,
+   "machine": 39.0,
+   "jobs": [
+    {
+     "name": "stage",
+     "queued": 0.1,
+     "minutes": 1.4
+    },
+    {
+     "name": "pages",
+     "queued": 0.4,
+     "minutes": 4.2
+    },
+    {
+     "name": "changes",
+     "queued": 0.3,
+     "minutes": 0.1
+    },
+    {
+     "name": "nimony (variants)",
+     "queued": 2.5,
+     "minutes": 3.4
+    },
+    {
+     "name": "browsers (chrome firefox)",
+     "queued": 0.7,
+     "minutes": 1.2
+    },
+    {
+     "name": "browsers (safari)",
+     "queued": 2.3,
+     "minutes": 1.1
+    },
+    {
+     "name": "gpu (ubuntu-24.04, all)",
+     "queued": 0.6,
+     "minutes": 3.8
+    },
+    {
+     "name": "nimony (library)",
+     "queued": 1.5,
+     "minutes": 2.4
+    },
+    {
+     "name": "gpu (macos-15, python)",
+     "queued": 1.3,
+     "minutes": 4.2
+    },
+    {
+     "name": "nim (variants)",
+     "queued": 1.0,
+     "minutes": 2.0
+    },
+    {
+     "name": "nimony (loops)",
+     "queued": 1.2,
+     "minutes": 3.9
+    },
+    {
+     "name": "nim (memory)",
+     "queued": 2.2,
+     "minutes": 4.0
+    },
+    {
+     "name": "gpu (macos-15, nim)",
+     "queued": 3.4,
+     "minutes": 3.8
+    },
+    {
+     "name": "nim (backends)",
+     "queued": 3.1,
+     "minutes": 2.4
+    },
+    {
+     "name": "nim (library)",
+     "queued": 2.2,
+     "minutes": 1.1
+    },
+    {
+     "name": "tested",
+     "queued": 0.1,
+     "minutes": 0.1
+    }
+   ]
+  }
+ ]
+}

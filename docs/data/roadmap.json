@@ -2027,8 +2027,10 @@
           "gives": "A pull request that waits about four minutes for its checks, and less when only pages changed.",
           "what": "A pull request waited less than a minute on the first day and about eight in the last ones (Pietro asked why, 28 December 2026). The site's build is compiled with optimisation and its figures' programs all at once; the longest jobs are split; and the library is not tested again when a run already passed on the same files. The post tells the history of the checks and how much machine time they took.",
           "done_when": "The site is the same byte for byte, no check is gone, and the runs after the change are measured beside the ones before.",
-          "status": "started",
-          "owner": "Make CI fast again"
+          "status": "done",
+          "owner": "Make CI fast again",
+          "post": "why-the-checks-took-ten-minutes",
+          "pr": 405
         }
       ]
     }
