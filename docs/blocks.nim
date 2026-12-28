@@ -455,6 +455,12 @@ template nbSvg*(tsvg: string, tcaption = "", tcode = "") =
   ## `tcode` is the Nim that drew it, shown above the figure, outside its frame.
   nb.addSvg(tsvg, tcaption, tcode)
 
+proc photoSvg*(file, label: string; wide, high: int): string =
+  ## A photograph for `nbSvg`: a JPEG file of `docs/devlog/data/`, inside an SVG. `label` says what it shows, for who cannot see it.
+  let jpeg = readFile(docsDir / "devlog" / "data" / file)
+  &"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {wide} {high}\" width=\"{wide}\" role=\"img\" aria-label=\"{label}\">" &
+    &"<image width=\"{wide}\" height=\"{high}\" href=\"data:image/jpeg;base64,{encode(jpeg)}\"/></svg>"
+
 proc siteDrawing*(options = drawOptions()): DrawOptions =
   ## The options of a drawing of an array on this site: the pages have the colours, so the
   ## drawing carries none of its own.

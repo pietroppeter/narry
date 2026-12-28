@@ -242,6 +242,9 @@ The side quests are what we made with narry for fun, and each page also explains
 nbInteractive "flake", flake.firstPanel(), "A snow crystal grown from your text. [narry 0.1, a Christmas release](devlog/narry-0-1/#a-snowflake-line-by-line) explains how it grows, line by line."
 nbAppScriptLater "devlog/data/narry_0_1/app.nim", "flake"
 
+nbSvg(photoSvg("a_snowflake_with_a_crank/console.jpg", "A yellow Playdate in a hand, its crank out. On the screen a white crystal with six arms, and beside it: narry, 510 steps, 8.2 ms a step, 5 ms to paint", 1100, 952),
+  "The crystal of *narry* on a [Playdate](https://play.date/), a small game console: it grows as you turn the crank. [A snowflake with a crank](devlog/a-snowflake-with-a-crank/) tells how narry got there, and has a crank to turn in the page.")
+
 # the living pages, from the list that also writes llms.txt (site.nim)
 template cardsOf(groupName: string) =
   nbCards "the pages of the group " & groupName:
