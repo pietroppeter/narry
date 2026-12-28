@@ -86,3 +86,11 @@
   kind: steer
   weight: own
   source: 8JXvn81MTjBn9SkQ5wkKYw
+- at: 2026-12-28 04:15
+  phase: 6
+  about: docs
+  context: "Third look at the preview of the home page, with eight comments: hopefully the last round."
+  decision: "A comma and a crown in the title. The Python program to change and run goes on the home page. Then Play with it (its new name), how fast it is, how it was built, Install it, Use it. Say early that values are NumPy's. No Tell us for now."
+  kind: review
+  weight: own
+  source: 5d87EwTUtgRda1LHqGmfRK

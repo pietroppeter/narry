@@ -1134,7 +1134,7 @@ nbSave
 - No remote assets: fonts, scripts and styles are in `docs/assets/`. `-d:singleFile` inlines
   them, for a page that must work alone.
 - A living page (home, user guide, narry in Python, playground, roadmap, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, decisions, human decisions, this one)
-  is kept up to date and reads its data from `docs/data/`. A new living page gets a line in `sitePages` (`docs/pages.nim`): its card on the home page and its line in `llms.txt`, in the group of the question a reader brings: *Get inspired to play*, *Use it*, *Follow the work* or *How it is made*.
+  is kept up to date and reads its data from `docs/data/`. A new living page gets a line in `sitePages` (`docs/pages.nim`): its card on the home page and its line in `llms.txt`, in the group of the question a reader brings: *Play with it*, *Use it*, *Follow the work* or *How it is made*.
 - Every link leads somewhere. Pages are served as `<name>/index.html`, so a post links the
   roadmap as `../../roadmap/` and another post as `../<slug>/`. After building the pages,
   `nim r tools/links.nim` checks every link inside the site (files and `#anchors`) and to files

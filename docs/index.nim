@@ -32,10 +32,10 @@ nb.builtWith("docs/phases_app.nim")
 nb.builtWith("tools/clips", "how the pictures of the band were made")
 
 const d = "devlog/"
-nbHero "❄️ Fun with arrays everywhere", """
-*A [Nim](https://nim-lang.org) array library that follows the [Python array API standard](https://data-apis.org/array-api/latest/) and lets you plug in any backend (for example [Arraymancer](https://github.com/mratsim/Arraymancer)).*
+nbHero "❄️ Fun with arrays, everywhere 👑", """
+A [Nim](https://nim-lang.org) array library that follows the [Python array API standard](https://data-apis.org/array-api/latest/) and lets you plug in any backend (for example [Arraymancer](https://github.com/mratsim/Arraymancer)).
 
-*Runs with Nim 2 (to C and to JavaScript), with [Nimony](https://github.com/nim-lang/nimony), and as a [Python library](in-python/), in [PyScript](devlog/narry-in-pyscript/) too.*
+Runs with Nim 2 (to C and to JavaScript), with [Nimony](https://github.com/nim-lang/nimony), and as a [Python library](in-python/), in [PyScript](devlog/narry-in-pyscript/) too.
 """, "All of these were made with narry. Tap a square to see what it is, then its button to open the page. Tap anywhere else to make it small again.", @[
   Tile(name: "rings", title: "Drawing with distances", href: d & "drawing-with-distances/",
        what: "Shapes from one function: how far is the nearest edge? The rings are the answer, point by point."),
@@ -197,7 +197,7 @@ narry's loops can also be compiled once, into a static library with a C interfac
 
 NumPy, PyTorch, JAX and other Python libraries agreed on one list of functions, with their names and what each must do: the
 [Python array API standard](https://data-apis.org/array-api/latest/). narry follows that list, in Nim and in Python, and has {done} of its {wanted} names. So a program you know how to write
-in Python is written the same way in Nim. The tests compare its answers with NumPy's, function by function:
+in Python is written the same way in Nim. And it gives the same values as NumPy: when the two differ, narry is wrong. The tests compare them, function by function:
 """
 
 narryInPython()
@@ -214,8 +214,31 @@ nbText: &"""
 A library that accepts any array of the standard accepts narry's. scikit-learn is one: the page [narry in Python](in-python/) shows it at work.
 
 It also runs in a web page, with [PyScript](https://pyscript.net/), which puts Python between two tags of the page: name `narry` in the page's `packages`, and it comes from PyPI.
-[narry in PyScript](devlog/narry-in-pyscript/) has a page to copy, and a Python program you can change and run there.
 
+This is narry in Python, running in this page. Change the program, or pick another, and press *Run*:
+"""
+
+nbInteractive "python", "This figure needs JavaScript.", "Python and narry in your browser. The glider moves one step each time you press *Run*. How it works, and a page to copy: [narry in PyScript](devlog/narry-in-pyscript/)."
+nbAppScript "devlog/data/narry_in_pyscript/app.nim"
+doAssert execShellCmd("cd " & quoteShell(docsDir.parentDir) & " && sh docs/devlog/data/narry_in_pyscript/fetch.sh") == 0, "Pyodide could not be fetched"
+
+nbText: """
+## Play with it
+
+The side quests are what we made with narry for fun, and each page also explains how the thing works. In the playground you change a program and see what happens.
+"""
+
+# the living pages, from the list that also writes llms.txt (site.nim)
+template cardsOf(groupName: string) =
+  nbCards "the pages of the group " & groupName:
+    for p in sitePages:
+      if p.group == groupName:
+        nbCard(p.title, p.href, "", p.kind):
+          nbText p.what
+
+cardsOf "Play with it"
+
+nbText: &"""
 ## How fast is it?
 
 Being the fastest is not a goal of narry: its own loops stay small, and need no other library. It can be the goal of a backend that you plug in.
@@ -233,41 +256,6 @@ After four days of work, on fourteen small programs that people write with array
 The last row counts NumPy as 1. NumPy and narry use one core, on a machine in the cloud: tables of side 500, and a million numbers. [How fast is narry?](devlog/how-fast-is-narry/) has the rest: a Mac, a GPU, a web page, and what is still slow.
 
 """
-
-nbText: &"""
-## Install it
-
-For Nim 2.4 or later:
-
-```sh
-nimble install narry
-```
-
-For Python, where narry's arrays work with scikit-learn, as the page [narry in Python](in-python/) shows:
-
-```sh
-pip install narry
-```
-
-"""
-
-nbText: """
-If a coding agent writes the program, give it [the guide for agents](for-agents/).
-
-## Get inspired to play
-
-The side quests are what we made with narry for fun, and each page also explains how the thing works. In the playground you change a program and see what happens.
-"""
-
-# the living pages, from the list that also writes llms.txt (site.nim)
-template cardsOf(groupName: string) =
-  nbCards "the pages of the group " & groupName:
-    for p in sitePages:
-      if p.group == groupName:
-        nbCard(p.title, p.href, "", p.kind):
-          nbText p.what
-
-cardsOf "Get inspired to play"
 
 nbText: """
 ## How it was built
@@ -290,6 +278,27 @@ nbText: "### How it is made"
 for p in sitePages:
   if p.group == "How it is made": nbText: &"- [{p.title}]({p.href}): {p.what}"
 
+nbText: &"""
+## Install it
+
+For Nim 2.4 or later:
+
+```sh
+nimble install narry
+```
+
+For Python, where narry's arrays work with scikit-learn, as the page [narry in Python](in-python/) shows:
+
+```sh
+pip install narry
+```
+
+"""
+
+nbText: """
+If a coding agent writes the program, give it [the guide for agents](for-agents/).
+"""
+
 nbText: """
 ## Use it
 
@@ -301,15 +310,11 @@ cardsOf "Use it"
 nbText: &"""
 ## What to expect
 
-- **NumPy's values.** When narry and NumPy give different values, narry is wrong.
 - **Checked against others.** The tests compare narry with what NumPy {pin.numpy} answered, and whole programs, such as a regression, with
   scikit-learn {pin.scikitLearn} and SciPy {pin.scipy}.
 - **Two compilers.** One source for Nim 2 and for [Nimony](https://github.com/nim-lang/nimony), the new Nim compiler.
 - **Young.** The last release is {narryVersion}. Names and syntax can still change before 1.0.
 
-## Tell us
-
-Something is wrong, missing or hard to understand? Write it in [an issue]({repoUrl}/issues): what you typed, and what you expected.
 """
 
 if posts.len > 0:

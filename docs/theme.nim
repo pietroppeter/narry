@@ -366,7 +366,9 @@ h3.numbered::before { content: counter(section) "." counter(part) "\2002"; color
 /* the top of the home page: a title, a line, and a band of squares as wide as the window (band_app.nim moves it) */
 .hero { margin: 1.5rem 0 1.2rem; text-align: center; text-wrap: balance; }
 .hero h1 { font-size: clamp(2.05rem, 7.4vw, 3.3rem); line-height: 1.08; letter-spacing: -.035em; margin: 0 0 .5rem; }
-.hero .sub p { margin: 0 0 .35rem; font-size: 1.08rem; line-height: 1.45; color: var(--neutral-8); }
+.hero .sub { text-align: left; text-wrap: wrap; }
+.hero .sub p { margin: 0 0 .5rem; font-size: .98rem; line-height: 1.5; color: var(--neutral-8); }
+.hero .sub p:first-child { font-size: 1.16rem; font-style: italic; }
 .band { --tile: max(12rem, 9.6vw); --gap: .4rem; position: relative; width: 100vw; margin-left: calc(50% - 50vw); height: calc(2 * var(--tile) + var(--gap)); overflow: auto hidden; }
 .band ul { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, var(--tile)); grid-auto-columns: var(--tile); gap: var(--gap); width: max-content; margin: 0; padding: 0; list-style: none; }
 .band.live { overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
