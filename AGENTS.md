@@ -126,6 +126,9 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
 - **The effort is counted after each release, not at each step** (Pietro, 28 December 2026), on the page *Effort*: the agents' tokens and Pietro's attention. Soon after a release is published, add a
   count to `docs/data/effort/` (the running total of each session that worked since the last one), ask Pietro how many hours he gave, and run `tools/effort.py`, whose first comment says how. Pietro's messages are
   counted, never copied: only totals are committed, no times. The posts *What two releases took* and *What narry took* keep the numbers of their day.
+- **The weight is measured after each release too**, on the page *Weight*: `python3 tools/weigh.py --site FOLDER`, whose first comment says how. Everything in the repository is downloaded by
+  whoever installs narry with nimble, the site included. So a file over 1 MB fails CI (`tools/bigfiles.py`) unless `tools/bigfiles.txt` names it with the reason: before you add a line there, try to make the file
+  smaller. A film is an MP4, not a GIF, wherever an MP4 plays.
 - The work must survive a session reset. What a later session needs is in the repository (this
   file, the roadmap, the devlog, decision records), not in a chat.
 
@@ -947,6 +950,8 @@ tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drif
   guide.nim             runs the examples of guide/ on the three targets; the same examples as a program for a browser
   agentfiles.nim        checks llms.txt and the files it leads to: links, length, every page named
   effort.py             counts what each release took, for the page Effort: run after a release
+  weigh.py              weighs what somebody downloads, for the page Weight: run after a release
+  bigfiles.py           fails on a file over 1 MB that bigfiles.txt does not name, with the reason
   humandecisions.nim    reads the human decisions with yammy; --check checks every entry
   stage.nim             writes a new repository with this one's framework; stagetest.sh writes one and checks it
 stage/                  what a new repository starts from: its rules, its CI, its first pages, with @NAME@ to fill in
@@ -973,6 +978,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   changelog.nim         the page Changelog: CHANGELOG.md and every merged pull request, with a search (changelog_app.nim)
   changes.nim           reads the merged pull requests from git, with their release and their kind; data/changelog.json corrects them
   effort.nim            the page Effort: what each release took, the agents and Pietro, from data/effort/ (written by tools/effort.py)
+  weight.nim            the page Weight: what somebody downloads, release by release, from data/weight.json (written by tools/weigh.py)
   data/human_decisions/ his decisions, in YAML: classes.yaml, and a file per step that recorded some
   side_quests.nim       the page Side quests: what they made, a picture each, on the shelves of made.nim
   about_side_quests.nim the page How side quests work: guidelines, and the planned ones
@@ -1156,7 +1162,7 @@ nbSave
   `docs/figures/`, out of the folder of the post that had it first. After a change there, `node docs/devlog/data/one_slider_for_every_figure/browser.mjs press docs` presses every control of the built site (a minute).
 - No remote assets: fonts, scripts and styles are in `docs/assets/`. `-d:singleFile` inlines
   them, for a page that must work alone.
-- A living page (home, user guide, narry in Python, playground, roadmap, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, the look, how the home page is made, how to review a page, decisions, human decisions, effort, changelog, this one)
+- A living page (home, user guide, narry in Python, playground, roadmap, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, the look, how the home page is made, how to review a page, decisions, human decisions, effort, weight, changelog, this one)
   is kept up to date and reads its data from `docs/data/`. A new living page gets a line in `sitePages` (`docs/pages.nim`): its card on the home page and its line in `llms.txt`, in the group of the question a reader brings: *Play with it*, *Use it*, *Follow the work* or *How it is made*.
 - Every link leads somewhere. Pages are served as `<name>/index.html`, so a post links the
   roadmap as `../../roadmap/` and another post as `../<slug>/`. After building the pages,

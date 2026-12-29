@@ -63,3 +63,11 @@
   kind: steer
   weight: own
   source: SdR9ARJrS1gZebMhhWiUPJ
+- at: 2026-12-29 23:09
+  phase: 7
+  about: look
+  context: "Tried on his phone, on a copy of the home page: speaking, tapping, and dragging the squares."
+  decision: "Talk works, and goes on every page."
+  kind: review
+  weight: own
+  source: PrtxzMh4ecU1kx83GfZML2
