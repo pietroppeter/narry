@@ -1,6 +1,6 @@
 // How long each part takes in a page, with narry's arrays and with NumPy's: writes speed.json. Under Node, beside an installed pyodide@314.0.8:
 //   node docs/devlog/data/guess_the_digit_you_draw/speed.mjs path/to/node_modules/pyodide/pyodide.mjs
-import { readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url)), files = resolve(here, "../../../assets/pyodide") + "/";
@@ -9,7 +9,7 @@ const laps = {}; let then = performance.now();
 const lap = name => { const now = performance.now(); laps[name] = now - then; then = now; };
 const wheels = readFileSync(files + "packages.sha256", "utf8").trim().split("\n").map(l => files + l.split("  ")[1]);
 const python = await loadPyodide(); lap("python");
-await python.loadPackage([...wheels, files + "narry-0.2.1-py3-none-pyemscripten_2026_0_wasm32.whl"], { messageCallback() {}, checkIntegrity: false }); lap("packages");
+await python.loadPackage([...wheels, files + readdirSync(files).find(f => f.startsWith("narry-"))], { messageCallback() {}, checkIntegrity: false }); lap("packages");
 python.runPython(readFileSync(here + "/guess.py", "utf8")); lap("imports");
 python.globals.set("text", readFileSync(here + "/drawings.txt", "utf8"));
 python.runPython("X, y = read(text)"); lap("read");
