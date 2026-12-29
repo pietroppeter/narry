@@ -315,6 +315,8 @@ Every picture stands in a frame with its number and a caption, and takes its col
 | a diagram written as Mermaid text | `nbMermaid` | its text, folded |
 | a program that answers when it is pressed | `nbInteractive` | how it was made, folded |
 
+What belongs to a picture is joined to it, with no gap and one border around: the code that made it, or a fold with its text or how it was made. Code and what it prints are joined in the same way.
+
 The four share one count, from the top of the page to the bottom. Each block asks for the next number when the page is built, writes it before the caption, and
 gives the figure an address, such as `#figure-3`. Nobody types a number, so with a new figure in the middle of a page the later ones move by one. Tables, formulas and
 code that prints text have no number.

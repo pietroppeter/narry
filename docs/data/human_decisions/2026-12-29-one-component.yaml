@@ -1,0 +1,17 @@
+# What belongs together looks like one component.
+- at: 2026-12-29 08:52
+  phase: 7
+  about: look
+  context: "A diagram, the fold with its Mermaid text and the text inside stood apart, and so did a picture and the fold that says how it was made."
+  decision: "No gap between them: things that are the same block are the same component. Other places like these are looked for and proposed."
+  kind: rule
+  weight: own
+  source: 6S3n6cCbdcQemx2GqaPUV8
+- at: 2026-12-29 09:28
+  phase: 7
+  about: look
+  context: "Three more places were proposed: a fence of code and the fence with its output, folds in a row, and a table with the fold under it. Code followed by a figure that has code of its own would stay apart."
+  decision: "All three are done, and code before a figure stays apart."
+  kind: review
+  weight: ok
+  source: Cce4E9QfbYd3M31yDUd7L2

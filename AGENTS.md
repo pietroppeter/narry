@@ -1106,6 +1106,8 @@ nbSave
   and no colours in a page. What is needed a second time becomes a block in `docs/blocks.nim`,
   and its CSS goes in `docs/theme.nim`, from the tokens. `nbRawHtml` is a last resort, with a
   comment saying why.
+- **What belongs together looks like one component** (Pietro, 29 December 2026): one border around it and no gap inside, as a picture with its code or with the fold under it, and code with what it prints. `docs/theme.nim` joins
+  them because they follow each other on the page, so a new block of the kind gets its rule there.
 - Notes have kinds: `nkReference` for what the standard says or NumPy does (primary colour),
   `nkNim` for how narry does it in Nim and Nimony (secondary), `nkDone` for what was
   verified, `nkWarning`, `nkQuestion` for what is open (for Pietro or a later step), `nkInfo`,
