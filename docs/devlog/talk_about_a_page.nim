@@ -34,7 +34,7 @@ but this title [tap 1] is long.
 ```
 
 A new part begins when another section or figure comes to the middle of the screen. In a drawing, a tap is written down with the text nearest to the finger, such as the number in a tile, and with how far it is from the left and the top.
-A slider is written down with the value it was moved to. Every tap leaves a purple square with its number, which one can see through, and a tap on the square takes it back. While Talk listens, a tap on a link does not open it.
+A slider is written down with the value it was moved to. Every tap leaves a purple square with its number, which one can see through, A tap on the square takes it back, and a drag moves it to what was meant. While Talk listens, a tap on a link does not open it.
 
 ## How the words and the taps meet
 
@@ -65,7 +65,7 @@ Pietro had three more remarks about the review mode, and they are in the same ch
   The box is now placed inside the part of the page that is really in sight, which the browser reports as the [visual viewport](https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport), and it follows when that part changes.
 - **It was heavy.** A bar with six buttons covered the bottom of the screen. Now there is a small one with *Note* and *Talk*, and the other buttons appear when there is something to count or to copy. Previous, next and delete are on the comment's box.
   Both can be dragged to another place, and stay there on the next page.
-- **It was far away.** The button to open it is at the top of the page. We first let a small ✎ float over every page for whoever had opened a review before. Pietro liked it, but there was no way to remove it, and a reader who had pressed *Review* once would have it on every page. Now it is off for everybody. While a review is open, a box to tick at the top of the page, *Keep ✎ on every page*, turns it on in that browser, and turns it off again.
+- **It was far away.** The button to open it is at the top of the page. We first let a small ✎ float over every page for whoever had opened a review before. Pietro liked it, but there was no way to remove it, and a reader who had pressed *Review* once would have it on every page. Now it is off for everybody. While a review is open, a box to tick at the top of the page, *✎ on every page*, turns it on in that browser, and turns it off again.
 
 After that try he asked for one thing more. *Export* used to open a window with the text, where it could be edited, and with a list of earlier revisions of the page. Now a press on *Export* copies every comment and every talk, and no window opens. He edits the text where he pastes it.
 After a copy a *Clear* button appears, to start the next round with an empty page. A comment made on an older revision of the page, and never copied, comes along by itself.

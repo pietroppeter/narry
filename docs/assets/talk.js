@@ -14,7 +14,9 @@
 //     done: function (talk, problem) {}        it ended; talk is null when nothing was said or tapped
 //   });
 //   talker.start(); talker.stop(); talker.talking(); talker.language(); talker.nextLanguage();
-//   talker.point(what, where)                  something else the reader pointed at, such as a selection
+//   talker.point(what, where, { x, y })        something else the reader pointed at, such as a selection
+//
+// A tap inside an element with data-no-talk, such as the buttons of the tool that uses this, is not noted.
 //
 // Chrome and Safari may send the sound to their maker's service to recognise it. This file sends nothing.
 (function () {
@@ -298,52 +300,99 @@
     var still = 0;
     window.addEventListener('scroll', function () { clearTimeout(still); if (on) still = setTimeout(function () { look(true); }, 250); }, { passive: true });
 
-    function point(what, where, t) {
+    function point(what, where, at, t, over) {
       if (!on) return null;
-      var n = 1 + talk.marks.reduce(function (most, m) { return m.kind === 'tap' ? Math.max(most, m.n) : most; }, 0);
-      var m = { t: t || Date.now(), kind: 'tap', n: n, where: where, what: what };
+      var m = { t: t || Date.now(), kind: 'tap', n: 0, where: where, what: what };
       talk.marks.push(m);
+      if (at) square(m, at, over);
+      count();
       keep();
       return m;
     }
+    function count() {   // 1, 2, 3, with no gap, also after one was taken back
+      var n = 0;
+      talk.marks.forEach(function (m) { if (m.kind === 'tap') { m.n = ++n; if (m.dot) m.dot.firstChild.textContent = n; } });
+    }
+    function square(m, at, over) {   // the square around the place, with its number
+      var dot = m.dot = document.createElement('span');
+      dot.mark = m; dot.setAttribute('aria-hidden', 'true');
+      dot.appendChild(document.createElement('b'));
+      document.body.appendChild(dot);
+      stand(dot, at, over);
+    }
+    function stand(dot, at, over) {
+      dot.className = 'rv-dot' + (over ? ' rv-over' : '');
+      dot.style.left = (at.x + window.scrollX) + 'px'; dot.style.top = (at.y + window.scrollY) + 'px';
+    }
 
     // Safari on a phone gives no click for a tap on plain text, so a tap is read from the finger: down
-    // and up in one place, quickly. It leaves a square with its number around the place, and a tap on that
-    // square takes the tap back. Over something that answers a finger only the number takes it back, so that
-    // a slider or a figure can still be used.
+    // and up in one place, quickly. It leaves a square with its number around the place. A tap on that
+    // square takes the tap back, and a drag moves it to what was meant. Over something that answers a finger
+    // only the number does, so that a slider or a figure can still be used.
     var USED = 'button, a, input, select, textarea, summary, label, svg, canvas, video';
     function takeBack(dot) {
       talk.marks = talk.marks.filter(function (m) { return m !== dot.mark; });
       if (latest && latest.mark === dot.mark) latest = null;
       dot.remove();
+      count();
       kept = 0; keep();
+    }
+    function under(x, y) {   // the page's own element there, below the squares
+      return document.elementsFromPoint(x, y).filter(function (el) { return root.contains(el) && !el.closest('[data-no-talk]'); })[0];
+    }
+    function meant(dot, x, y) {   // a square was dragged: its tap is about what is there now
+      var el = under(x, y);
+      if (!el) return false;
+      dot.style.visibility = 'hidden';   // the word is looked for under it
+      dot.mark.what = whatIs(el, x, y); dot.mark.where = options.where(el, y);
+      dot.style.visibility = '';
+      stand(dot, { x: x, y: y }, !!el.closest(USED));
+      kept = 0; keep();
+      return true;
     }
     var down = null, latest = null;
     document.addEventListener('pointerdown', function (e) {
       var dot = e.target.closest && e.target.closest('.rv-dot');
-      if (on && e.isPrimary && dot) { down = { x: e.clientX, y: e.clientY, t: Date.now(), dot: dot }; return; }
-      down = on && e.isPrimary && root.contains(e.target) ? { x: e.clientX, y: e.clientY, t: Date.now(), el: e.target } : null;
+      if (on && e.isPrimary && dot) {
+        var b = dot.getBoundingClientRect();
+        down = { x: e.clientX, y: e.clientY, t: Date.now(), dot: dot, from: { x: b.left + b.width / 2, y: b.top + b.height / 2 } };
+        e.preventDefault();
+        return;
+      }
+      down = on && e.isPrimary && root.contains(e.target) && !e.target.closest('[data-no-talk]') ? { x: e.clientX, y: e.clientY, t: Date.now(), el: e.target } : null;
       if (down) { down.what = whatIs(e.target, e.clientX, e.clientY); down.where = options.where(e.target, e.clientY); }   // before the press changes it
     }, true);
-    document.addEventListener('pointercancel', function () { down = null; }, true);
+    document.addEventListener('pointermove', function (e) {
+      if (!down || !down.dot || !e.isPrimary || !on) return;
+      var dx = e.clientX - down.x, dy = e.clientY - down.y;
+      if (!down.moved && Math.hypot(dx, dy) < 8) return;
+      down.moved = true;
+      stand(down.dot, { x: down.from.x + dx, y: down.from.y + dy }, down.dot.classList.contains('rv-over'));
+    }, true);
+    document.addEventListener('pointercancel', function () {
+      if (down && down.moved) stand(down.dot, down.from, down.dot.classList.contains('rv-over'));
+      down = null;
+    }, true);
     document.addEventListener('pointerup', function (e) {
       var d = down; down = null;
+      if (d && d.dot && d.moved && on) {   // dropped off the page's text, it goes back
+        if (!meant(d.dot, d.from.x + e.clientX - d.x, d.from.y + e.clientY - d.y)) stand(d.dot, d.from, d.dot.classList.contains('rv-over'));
+        return;
+      }
       if (!d || !on || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 12 || Date.now() - d.t > 500) return;
       if (d.dot) { takeBack(d.dot); return; }
-      latest = { mark: point(d.what, d.where, d.t), el: d.el, t: Date.now() };
-      var dot = document.createElement('span');
-      dot.className = 'rv-dot' + (d.el.closest(USED) ? ' rv-over' : ''); dot.mark = latest.mark; dot.setAttribute('aria-hidden', 'true');
-      dot.appendChild(document.createElement('b')).textContent = latest.mark.n;
-      dot.style.left = (d.x + window.scrollX) + 'px'; dot.style.top = (d.y + window.scrollY) + 'px';
-      document.body.appendChild(dot);
+      latest = { mark: point(d.what, d.where, d, d.t, !!d.el.closest(USED)), el: d.el, t: Date.now() };
     }, true);
     root.addEventListener('change', function (e) {   // a slider that was moved, a choice that was made
       var el = e.target;
-      if (!on || !el.matches('input, select')) return;
+      if (!on || !el.matches('input, select') || el.closest('[data-no-talk]')) return;
       var chosen = el.tagName === 'SELECT' ? flat(el.selectedOptions[0] && el.selectedOptions[0].textContent) : /checkbox|radio/.test(el.type) ? (el.checked ? 'on' : 'off') : el.value;
       var what = whatIs(el, 0, 0) + ', now at ' + chosen;
-      if (latest && latest.mark && latest.el === el && Date.now() - latest.t < 1000) latest.mark.what = what;
-      else point(what, options.where(el, el.getBoundingClientRect().top));
+      if (latest && latest.mark && (latest.el === el || (latest.el.closest('label') || {}).control === el) && Date.now() - latest.t < 1000) latest.mark.what = what;
+      else {
+        var b = el.getBoundingClientRect();
+        point(what, options.where(el, b.top), { x: b.left + b.width / 2, y: b.top + b.height / 2 }, 0, true);
+      }
     }, true);
     document.addEventListener('click', function (e) {   // while talking, a link is pointed at, not followed
       if (on && root.contains(e.target) && e.target.closest('a')) e.preventDefault();

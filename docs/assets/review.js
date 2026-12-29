@@ -203,14 +203,18 @@
   var toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.className = 'rv-toggle';
-  slot.appendChild(toggle);
+  var doors = document.createElement('span');   // the button and, while a review is open, the box to tick: one block
+  doors.className = 'rv-doors';
+  doors.setAttribute('data-no-talk', '');
+  slot.appendChild(doors);
+  doors.appendChild(toggle);
   toggle.addEventListener('click', function () { setMode(!on); });
   var PENCIL = 'nimib-review-pencil', pencil = false;
   try { pencil = localStorage.getItem(PENCIL) === '1'; } catch (e) {}
   var keep = document.createElement('label');
   keep.className = 'rv-keep';
-  keep.innerHTML = '<input type="checkbox"> Keep ✎ on every page';
-  slot.appendChild(keep);
+  keep.innerHTML = '<input type="checkbox"> ✎ on every page';
+  doors.appendChild(keep);
   keep.firstChild.checked = pencil;
   keep.firstChild.addEventListener('change', function () {
     pencil = keep.firstChild.checked;
@@ -415,9 +419,10 @@
   function pointAtSelection(sel) {   // words selected while talking are pointed at, once the selection rests
     clearTimeout(choosing);
     if (!sel.rangeCount || sel.isCollapsed || !root.contains(sel.getRangeAt(0).commonAncestorContainer)) return;
-    var d = describe(sel.getRangeAt(0));
+    var d = describe(sel.getRangeAt(0)), at = sel.getRangeAt(0);
     if (d) choosing = setTimeout(function () {
-      talker.point('selected “' + flat(d.quote).trim() + '”', place(d.section, d.figure));
+      var b = at.getClientRects()[0] || at.getBoundingClientRect();
+      talker.point('selected “' + flat(d.quote).trim() + '”', place(d.section, d.figure), { x: b.left + b.width / 2, y: b.top + b.height / 2 });
     }, 900);
   }
   function talkText(list) {

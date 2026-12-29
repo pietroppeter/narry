@@ -85,8 +85,17 @@ await hear('I like the top but this title'); await rest(200);
 await page.tap(h2, { position: { x: 60, y: 14 } }); await rest(1400);
 await hear('I like the top but this title is long'); await shot('4-talking');
 await page.tap(h2, { position: { x: 200, y: 14 } }); assert.equal(await page.locator('.rv-dot').count(), 2);
-const second = await box('.rv-dot >> nth=1'); await page.touchscreen.tap(second.x + 24, second.y + 24);
+const second = await box('.rv-dot >> nth=1'); await page.touchscreen.tap(second.x + 22, second.y + 22);
 assert.equal(await page.locator('.rv-dot').count(), 1, 'a tap on its square takes a tap back');
+const p2 = await box('main h2 >> nth=1 >> xpath=following::p[1]'); await page.touchscreen.tap(p2.x + 60, p2.y + 12);   // the next is 2 again
+assert.equal(await page.textContent('.rv-dot >> nth=1'), '2');
+const told = () => page.evaluate(() => JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k => k.startsWith('nimib-talks:')))).at(-1).text);
+const was = await told(); await drag({ x: p2.x + 60, y: p2.y + 12 }, 90, 27); await shot('4-dragged');
+assert.equal(await page.locator('.rv-dot').count(), 2); assert.notEqual(await told(), was, 'a dragged square is about other words');
+const moved = await box('.rv-dot >> nth=1'); await page.touchscreen.tap(moved.x + 22, moved.y + 22);
+assert.equal(await page.locator('.rv-dot').count(), 1);
+await page.evaluate(() => document.querySelector('.rv-keep').click()); await page.evaluate(() => document.querySelector('.rv-keep').click());
+assert.equal(await page.locator('.rv-dot').count(), 1, 'the review mode’s own buttons are not noted');
 await hear('I like the top, but this title is long.', true);
 await page.evaluate(() => window.voices.at(-1).onend()); await rest(300);
 assert.equal(await page.evaluate(() => window.voices.length), 2, 'it listens again after it stopped');
