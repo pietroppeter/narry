@@ -44,7 +44,7 @@ matmul(circle, m)
 let (w, v) = eigh(m)                                 # w is 0.53 and 1.87
 ```
 
-**Which pitches are there?** The towers are the absolute values of `rfft`, a tile for every 16: 128 for the slow sine and 64 for the quick one, which is half as strong. The line on the screen is `s`, all its 256 samples.
+**Which pitches are there?** In this scene the line is a wave `s` of 256 samples, the sum of a slow sine and of a quick one that is half as strong. `rfft(s)` has a number for each pitch, and only two of them are not zero. Under the line, two towers of tiles show their absolute values, 128 for the slow sine and 64 for the quick one. A tile stands for 16, so the towers have 8 tiles and 4.
 
 **What is a picture made of?** The bay is from the side quest [A picture in few numbers](https://pietroppeter.github.io/narry/devlog/a-picture-in-few-numbers/). `svd` takes it apart into 36 simple pictures, the strongest first, and the film shows the sum of the first `k`:
 
@@ -70,7 +70,7 @@ p = lerp(p, at(turned[k], 6, 4), easeInOut(ramp(t, tT + 0.35 + wave, 0.85)))
 panel("tile", k, p[0] - Cell / 2, p[1] - Cell / 2, Cell, Cell, fill.alpha(a), radius = 5)
 ```
 
-**The Mandelbrot set** is the code you read in the film, which leaves out three lines before the loop: they set `zr`, `zi` and `stayed` to zero. It runs before the first frame, and keeps the array of counts of every turn: a tile is purple while its point has not left.
+**The Mandelbrot set** is the code you read in the film, which leaves out three lines before the loop: they set `zr`, `zi` and `stayed` to zero. Each tile is a point of the plane, and the loop computes a number `z` for it again and again. For some points `z` stays small, and for the others it grows without end: once its size is over 2 it never comes back. `stayed` counts the turns in which it was not over 2. The program runs the loop before the first frame and keeps `stayed` as it was after every turn. In the film a tile is purple as long as its point has not gone over 2.
 
 ```nim
 let x = linspace(-2.2, 1.0, 56)
@@ -84,7 +84,7 @@ for turn in 1 .. 24:
 
 VIDEO clay.mp4
 
-Three blue tiles make an array of 2 by 2, and one is missing. The last one is away on side quests, and it is yellow, the colour of side quests on this site: it grows a snow crystal, follows a glider in the Game of Life, and becomes the head of a snowman. 39 side quests later it comes home, with the carrot, turns purple as it lands, and the four are the logo.
+Three blue tiles make an array of 2 by 2, and one is missing. The last one is away on side quests, and it is yellow, the colour of side quests on this site: it grows a snow crystal, follows a glider in the Game of Life, and becomes the head of a snowman, with a carrot for a nose. These are three of the 42 side quests, and the film says that the other 39 go by before the tile comes home. It still has the carrot, it turns purple as it lands, and the four tiles are the logo.
 
 The film is made with [claymation](https://github.com/fournarin/claymation), a kit for clay scenes in JavaScript, and plastilina, a Nim wrapper of about 200 lines. `nim js` compiles each scene.
 

@@ -20,7 +20,7 @@ nbInit
 nb.usePost()
 
 nbText: """
-Pietro will announce narry on the [Nim forum](https://forum.nim-lang.org/) and will probably write the text without us. This post holds the material: the things to say, the pictures, and
+narry is made by Pietro, who decides and reviews, and by Claude, an AI, which writes the code and these pages. Pietro will announce narry on the [Nim forum](https://forum.nim-lang.org/), and will probably write that text without Claude's help. This post holds the material: the things to say, the pictures, and
 the lines to paste for each picture. When the announcement is on the forum, its text and its link come here in place of the draft.
 
 ## What to say
@@ -31,13 +31,13 @@ These are Pietro's points, as dictated:
 nbText: &"""
 - **What it is.** narry is an array library for Nim, Nimony and Python.
 - **Where it works.** With Nim 2, compiled to C or to JavaScript, so also in the browser. With Nimony, compiled to C, from the same source. From Python. And from Python in the browser: with [PyScript](../narry-in-pyscript/), or in the [playground](../../playground/).
-- **Fun with arrays.** There are already 42 side quests made with narry, scientific, playful and historical. Pietro likes the number for the announcement.
-- **Four days.** It was done in basically four days, and then a bit more for some polish. The first commit is of 23 December at 18:51 UTC, and version 0.3.0 was published on 28 December at 03:08.
-- **Still a lot to polish**, above all the prose of the articles, which sometimes cannot be understood. Going this fast it could not be better for now; the hope is to polish it later.
+- **Fun with arrays.** There are already 42 side quests: small projects that use narry for something scientific, playful or historical, each with a post of its own. Pietro likes the number for the announcement.
+- **Four days.** Pietro and Claude did it in basically four days, and then a bit more for some polish. From the first commit, on 23 December at 18:51 UTC, to the release of version 0.3.0, on 28 December at 03:08, it is four days and eight hours.
+- **Still a lot to polish**, above all the prose of the articles, which sometimes cannot be understood. Claude wrote {release["posts"].getInt} of them before the release of 0.3.0, and going this fast Pietro could not do better for now. The hope is to polish them later.
 
 Some facts that may help, all counted at the release of 0.3.0:
 
-- narry follows the [Python array API standard](https://data-apis.org/array-api/latest/), and has {release["done"].getInt} of its {release["wanted"].getInt} names.
+- narry follows the [Python array API standard](https://data-apis.org/array-api/latest/), and has {release["done"].getInt} of the {release["wanted"].getInt} functions, constants and operators that it lists. The one left out, `__array_namespace__`, only makes sense in Python: a program calls it to learn which library an array comes from.
 - The tests compare it with NumPy's answers to {release["cases"].getInt} calls. All {release["learn"].getInt} of scikit-learn's own tests for array libraries pass on it.
 - The devlog had {release["posts"].getInt} posts.
 - It is `nimble install narry` for Nim and `pip install narry` for Python.
@@ -79,15 +79,15 @@ nbFold "Two pictures beside each other":
 nbText: """
 ## Three side quests
 
-**The snowflake.** You type a name, and it becomes a snow crystal: the letters choose the weather it grows in. It is on the [home page](../../#play-with-it), and the post
-[A Christmas release](../narry-0-1/) explains it.
+**The snowflake.** You type a name, and it becomes a snow crystal: the letters decide how damp the air is while the crystal grows, so each name has a crystal of its own. You can type a name on the [home page](../../#play-with-it), and the post
+[A Christmas release](../narry-0-1/) explains how the crystal grows.
 """
 nbFilm "telling_the_forum/flake.gif", "The words nim forum are typed, and a snow crystal with six arms grows", "The snowflake of *nim forum*.", 421
 nbText film("flake.gif", "A snow crystal grows from the words nim forum", 300)
 
 nbText: """
-**The snowman.** There is no model of this valley. One function says how far each point is from the nearest thing, and that is enough to draw it. The film starts
-at noon. The sun goes down until the lights are on in the hut, and then a morning comes. The side quest is [Drawing with distances](../drawing-with-distances/), where you can walk around.
+**The snowman.** The film shows a snowman in a valley with mountains and a hut. Their shapes are not kept in a file. A function takes a point in space and says how far the nearest surface is. To find the colour of a pixel, the program walks from the eye in the direction of that pixel,
+each time as far as the function says is free, until it touches something. The film starts at noon. The sun goes down until the lights are on in the hut, and then a morning comes. The side quest is [Drawing with distances](../drawing-with-distances/), where you can walk around.
 """
 nbFilm "telling_the_forum/snowman.mp4", "A snowman in a snowy valley with mountains and a hut, from noon to the night, and from the morning to noon", "The snowman's day.", 480, true
 nbText film("snowman.mp4", "A snowman in a snowy valley, while a day goes by")
@@ -103,8 +103,8 @@ nbText film("atlas.mp4", "A finger moves the Mandelbrot set, the Julia set besid
 nbText: """
 ## How narry was built
 
-This is the part *How it was built* of the home page, played from the first commit to the release of 0.3.0. Each square is a step of the work, a yellow one is a side quest, and it
-appears at the moment the step was done. The last phase, *The first months*, has only begun, so it is left out. At the end one phase
+This is the part *How it was built* of the home page, played from the first commit to the release of 0.3.0. The work was divided into phases, each with a goal, such as linear algebra or the GPU, and each phase into steps. Each square is a step, a yellow one is a side quest, and it
+appears at the moment the step was done. The phase after the release, called *The first months*, has only begun, so it is not in the film. At the end one phase
 is pressed, and its squares fly to the posts of its steps, as they do on the site.
 """
 nbFilm "telling_the_forum/built.gif", "Seven phases light up one after the other and fill with coloured squares, while the date goes from 23 to 28 December; then one phase opens and shows its posts", "Four days and some hours.", 420
@@ -132,13 +132,13 @@ nbText """
 Some of both. Pietro dictated a few sentences: a clay film and a technical one, for this announcement. Claude wrote a storyboard and the code from them, and then corrected each film by looking at still pictures of it.
 The prompts folded under the two videos were written afterwards, from the finished films, for whoever wants to make one like them. Neither film was made from its prompt.
 
-- **Tiles** began with two rounds, each with still pictures first. On the way the code on the left became larger, the code of the Mandelbrot set became complete, copies of the yellow row were drawn going down to each row, and the snow behind the code became fainter.
+- **Tiles** began with two rounds, each with still pictures first. They made the code on the left larger, and the snow that falls behind it fainter.
   After watching it, Pietro asked for the view and its memory, some linear algebra, a Fourier transform and a new ending. The first linear algebra, a matrix that moved some points, was not clear, so two side quests took its place: the picture taken apart by `svd`, and the two drums.
   Everything became slower, and the wave became a line that the eye can follow.
-  Then he went through the film scene by scene. The reversed columns and the row added to every row went, for two squares that sum to a third, and a circle that a matrix stretches now comes before the picture.
+  Then Pietro went through the film scene by scene. The film then had a scene that put the columns of the array in reverse order, and one that added a row of numbers to every row. Both were taken out, and the scene with the two squares and their sum took their place. The scene of the circle that a matrix stretches was added before the one with the picture taken apart by `svd`.
 - **Side quests** had its five shots written in one go, then two rounds of stills. They changed the framing, because some letters were cut, made the glider twice as fast, and moved the firs of the last shot out of the way.
   Its first music had bells. They were too sharp for things made of clay, so the music was made again, and the picture stayed as it was.
-  Then three ideas of Pietro's: the captions name the side quests; the tile that goes on them is yellow, and purple only at home; and while the others sleep, we read how many side quests go by.
+  Then three ideas of Pietro's: the captions name the side quests; the tile that goes on them is yellow, and purple only when it is back with the others; and while the three blue tiles sleep, the film says on the screen that 39 more side quests go by.
 """
 
 nbText """
