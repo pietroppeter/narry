@@ -67,7 +67,7 @@ const does = {
       const phases = [...document.querySelectorAll('.phases > li')], line = [...document.querySelectorAll('p')].find(e => e.textContent.startsWith('So far, '));
       phases.slice(when.phases.length).forEach(e => e.remove());
       document.querySelector('.phase-kinds li:last-child').remove();                  // nothing here is still to do
-      document.head.insertAdjacentHTML('beforeend', '<style>.phases > li{transition:none} .phases .name::after{content:none!important}</style>');
+      document.head.insertAdjacentHTML('beforeend', '<style>.phases > li{transition:none}</style>');
       const rows = when.phases.map((w, k) => {
         const sheet = phases[k].querySelector('summary') || phases[k];
         const [a, b] = [...sheet.querySelectorAll('.steps')].map(r => [[...r.querySelectorAll('i')], r.querySelector('.count')]);
@@ -95,12 +95,44 @@ const does = {
     await p.setViewportSize({ width: 480, height: Math.ceil(clip.height) + 40 });
     await p.evaluate(y => window.scrollTo({ top: y, behavior: 'instant' }), clip.y);
     const y = clip.y - await p.evaluate(() => scrollY);
+    // a large date over the squares each time the day changes: it comes up, stays about a second and fades
+    await p.evaluate(({ x, y, w, h }) => {
+      document.body.insertAdjacentHTML('beforeend', `<div id="day" style="position:fixed;z-index:9;left:${x}px;top:${y}px;width:${w}px;height:${h}px;display:grid;place-items:center;pointer-events:none;opacity:0">
+        <span style="font:700 3.1rem/1 var(--display);color:var(--ink);background:color-mix(in srgb,var(--paper) 90%,transparent);padding:1.5rem 2rem;border-radius:4px;white-space:nowrap"></span></div>
+        <div id="tap" style="position:fixed;z-index:9;width:44px;height:44px;margin:-22px;border-radius:50%;background:#1e1f22;opacity:0;pointer-events:none"></div>`);
+      window.day = (text, seen) => { const d = document.getElementById('day'); d.firstElementChild.textContent = text; d.style.opacity = seen; d.firstElementChild.style.transform = `translateY(${(1 - seen) * 14}px)`; };
+      window.tap = (x, y, seen, size) => Object.assign(document.getElementById('tap').style, { left: x + 'px', top: y + 'px', opacity: seen, transform: `scale(${size})` });
+    }, { x: 0, y, w: clip.width, h: Math.min(clip.height, 1100) });
+    let n = 0;
+    const shot = () => p.screenshot({ path: path.join(out, String(n++).padStart(4, '0') + '.png'), clip: { x: 0, y, width: clip.width, height: clip.height } });
+    const dayOf = m => new Date(Date.parse(when.start + 'Z') + Math.max(m, 0) * 60000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+    const seen = [.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, .8, .6, .4, .2, 0];
     const moments = [-1, ...new Set(minutes)];
-    for (let i = 0; i < moments.length; i++) {
-      await p.evaluate(m => at(m), moments[i]);
-      await p.screenshot({ path: path.join(out, String(i).padStart(4, '0') + '.png'), clip: { x: 0, y, width: clip.width, height: clip.height } });
+    let shown = '', since = 99;
+    for (const m of moments) {
+      const today = dayOf(m), fresh = today !== shown;
+      if (fresh) { shown = today; since = 0; }
+      await p.evaluate(m => at(m), m);
+      // the squares wait while a new date comes up, and go on under it
+      for (let k = 0; k < (fresh ? 6 : 1); k++) { await p.evaluate(([t, o]) => day(t, o), [shown, seen[since] ?? 0]); since++; await shot(); }
     }
-    console.log(moments.length + ' frames', clip);
+    for (let k = 0; k < 16; k++) { await p.evaluate(([t, o]) => day(t, o), [shown, seen[since] ?? 0]); since++; await shot(); }
+    // a press on a phase, and its squares fly to their rows; then a press on one of the rows
+    const press = async el => {
+      const r = await el.boundingBox(), [x, t] = [r.x + Math.min(r.width * .55, 260), r.y + Math.min(r.height / 2, 40)];
+      for (const [o, z] of [[.15, 1.5], [.3, 1.2], [.4, 1], [.4, .8], [.4, .8]]) { await p.evaluate(a => tap(...a), [x, t, o, z]); await shot(); }
+      await p.evaluate(() => tap(0, 0, 0, 1));
+      await el.evaluate(e => { e.click(); document.getAnimations().forEach(a => a.pause()); });
+    };
+    const phase = p.locator('.phases > li').nth(1);
+    await press(phase.locator('> details > summary'));
+    for (let t = 0; t <= 1500; t += 1000 / 12) { await p.evaluate(t => document.getAnimations().forEach(a => { a.currentTime = Math.min(t, a.effect.getComputedTiming().endTime - 1); }), t); await shot(); }
+    await p.evaluate(() => document.getAnimations().forEach(a => a.finish()));
+    for (let k = 0; k < 14; k++) await shot();
+    await press(phase.locator('.posts summary').nth(+process.env.ROW || 3));
+    await p.evaluate(() => document.getAnimations().forEach(a => a.finish()));
+    await shot();
+    console.log(n + ' frames', clip);
   },
 };
 (async () => { const b = await chromium.launch(); await does[what](b); await b.close(); })();
