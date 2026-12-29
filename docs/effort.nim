@@ -9,6 +9,8 @@ import devlog/data/what_does_a_plus_b_times_c_cost/chart
 const data = docsDir / "data" / "effort"
 let
   told = parseFile(data / "effort.json")
+  made = parseFile(data / "releases.json")
+  usage = parseFile(data / "release_usage.json")["releases"]
   answer = parseFile(data / "answers.json")["answers"].getElems[^1]
   releases = told["releases"].getElems.filterIt(it["version"].getStr != "since")
   since = told["releases"].getElems[^1]
@@ -33,8 +35,28 @@ let
   machines = total(proc (r: JsonNode): float = r["machine_minutes"].getFloat / 60)
   hours = total(proc (r: JsonNode): float = r["hours"].getFloat)
   billion = one(allTokens / 1e9) & " billion"
+let
+  eachRelease = made["releases"].getElems      # patches too
+  lastMade = eachRelease[^1]
+  usualSite = made["usual"]["site"]
+  usualLibrary = made["usual"]{"library"}
+proc minutes(x: JsonNode): string = th(x.getFloat)
+proc between(r: JsonNode; a, b: string): float =
+  proc at(s: string): DateTime = parse(s, "yyyy-MM-dd'T'HH:mm:ss'Z'", utc())
+  float((at(r[b].getStr) - at(r[a].getStr)).inMinutes)
+proc span(minutes: float): string =
+  if minutes < 100: th(minutes) & " min" else: one(minutes / 60) & " h"
 proc saidTotal(what: string): float = total(proc (r: JsonNode): float = r["pietro"][what].getFloat)
 proc tokenTotal(what: string): float = total(proc (r: JsonNode): float = r["agents"]["tokens"][what].getFloat)
+
+proc usualText(): string =
+  result = &"For comparison, the usual checks take {minutes(usualSite[\"wait\"])} minutes for a pull request that changes only this site"
+  if usualLibrary != nil: result.add &", and {minutes(usualLibrary[\"wait\"])} for one that changes the library"
+  result.add &". These are the middle values of the last {made[\"usual\"][\"runs\"].getInt} pull requests checked before {day(made[\"read\"].getStr)}."
+proc usageText(): string =
+  var parts: seq[string]
+  for version, u in usage: parts.add &"at most {usd(u[\"at_most_usd\"].getFloat)} at list price for {version}, with {u[\"with\"].getStr}"
+  parts.join("; ")
 
 nbInit
 nb.doc.filename = docsDir / "effort" / "index.html"
@@ -90,6 +112,56 @@ nbSvg(barChart(releases.mapIt(Bar(name: "narry " & it["version"].getStr, value: 
 nbText: &"""
 Since narry {newest} the agents have used {th(tokens(since) / 1e6)} million tokens more, up to the count. They will be in
 the row of the next release.
+
+## What a release takes
+
+The rows above count all the work between two releases. This section is about the release itself: raising the version, checking
+that it installs, and publishing it. Patches have a row here too.
+
+**What we do.** An agent opens a pull request that raises the version and completes the list of changes. Since 0.3.0 its
+checks also rehearse the release: they install narry on five systems, and build and try every file that the
+release will have. The agent then writes the notes, and Pietro gets a link and the notes to paste. After the release an agent installs it from
+where a user would.
+
+**What Pietro does.** He says when, and publishes the release on GitHub, which makes the tag. A release such as 0.3.0 also has a post, which he reads
+before it goes online; a patch only adds to the post there is. Two things were needed once and are done: narry's entry in the list
+of Nim packages, and the permission to publish on PyPI, where Python packages are.
+
+**What GitHub's computers do.** When the release is published they build its files, try each on its own system, attach them to the release and
+send the Python package to PyPI. For {lastMade["version"].getStr} they made {lastMade["tag"]["wheels"].getInt} files
+for Python and {lastMade["tag"]["libraries"].getInt} compiled libraries for C, and everything was ready
+{minutes(lastMade["tag"]["wait"])} minutes after the tag.
+"""
+
+block:
+  type Row = object
+    release, checks, open, wait, tag: string
+  var rows: seq[Row]
+  for r in eachRelease:
+    let built = r["tag"]["jobs"].getInt > 0
+    rows.add Row(release: r["version"].getStr, open: span(between(r, "opened", "merged")), checks: minutes(r["checks"]["wait"]) & " min",
+                 wait: span(between(r, "merged", "published")), tag: if built: minutes(r["tag"]["wait"]) & " min" else: "–")
+  let t = tabella(rows, rownameCol = "release"):
+    colsMove cols("open", "checks", "wait", "tag"), after = "release"
+    colsLabel {"open": "pull request open", "checks": "its checks", "wait": "merged to published", "tag": "build at the tag"}
+    colsAlign alRight, cols("open", "checks", "wait", "tag")
+    tabSourceNote "Read from GitHub. The checks are those of the last version of the pull request. Up to 0.2.0 nothing was built at the tag."
+    optCssTheme()
+  nbTable t
+
+nbText: &"""
+*Pull request open* and *merged to published* are mostly time spent waiting: for the checks, for other work to be merged, for the post, or for
+Pietro's yes. They don't say how long anybody worked.
+
+{usualText()}
+
+The build at a tag takes longer because it covers five systems, and the slowest is the Mac with an Intel processor. The computers work on
+all of them at once, so for {lastMade["version"].getStr} those {minutes(lastMade["tag"]["wait"])} minutes were
+{minutes(lastMade["tag"]["machines"])} minutes of machine time, and all the checks of its pull request took {minutes(lastMade["all_checks_machines"])} more.
+
+**What we can't tell.** We don't know how much of Pietro's time a release takes: his messages about it are mixed with those
+about everything else. We know what the agents used for two releases only, and only as a highest figure, because the same threads did other
+work: {usageText()}. From the next release on, the thread that makes it notes its total before and after.
 
 ## The agents
 
@@ -188,7 +260,8 @@ at the count before. A thread that worked on two releases is split between them 
 approximation. The rows of 0.1.0 and 0.2.0 depend on this more, because no count was made just after those
 releases.
 
-Who counts next brings the readings up to date and runs
+What a release takes is read from GitHub by [tools/releases.py](https://github.com/pietroppeter/narry/blob/main/tools/releases.py),
+also after a patch. For the rest, who counts next brings the readings up to date and runs
 [tools/effort.py](https://github.com/pietroppeter/narry/blob/main/tools/effort.py), whose first comment says how. This page
 then changes by itself.
 

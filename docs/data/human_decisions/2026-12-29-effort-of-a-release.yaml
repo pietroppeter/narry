@@ -1,0 +1,8 @@
+- at: 2026-12-29 20:29
+  phase: 7
+  about: framework
+  context: "He was thinking about 0.3.1 and asked what a release takes. The page Effort counted the work between two releases, not the release itself."
+  decision: "The effort of a release goes on the page Effort, with the time that the computers take at a tag, so that he can refer to it and see whether it changes."
+  kind: start
+  weight: own
+  source: W3jSZAU7SVRGPtF7G6CVrs

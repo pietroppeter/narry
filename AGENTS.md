@@ -125,7 +125,8 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   `docs/data/changelog.json` corrects it. A pull request that only claims a step is counted and not shown, so its title starts with *Claim*; a commit without a pull request is shown and marked. What changes for a program still goes in `CHANGELOG.md`, under *Unreleased*, in the same pull request.
 - **The effort is counted after each release, not at each step** (Pietro, 28 December 2026), on the page *Effort*: the agents' tokens and Pietro's attention. Soon after a release is published, add a
   count to `docs/data/effort/` (the running total of each session that worked since the last one), ask Pietro how many hours he gave, and run `tools/effort.py`, whose first comment says how. Pietro's messages are
-  counted, never copied: only totals are committed, no times. The posts *What two releases took* and *What narry took* keep the numbers of their day.
+  counted, never copied: only totals are committed, no times. After every release, a patch too, `python3 tools/releases.py` reads from GitHub what the release itself took (Pietro, 29 December 2026), and the thread that makes it notes
+  its own running total before and after, in `docs/data/effort/release_usage.json`. The posts *What two releases took* and *What narry took* keep the numbers of their day.
 - The work must survive a session reset. What a later session needs is in the repository (this
   file, the roadmap, the devlog, decision records), not in a chat.
 
@@ -947,6 +948,7 @@ tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drif
   guide.nim             runs the examples of guide/ on the three targets; the same examples as a program for a browser
   agentfiles.nim        checks llms.txt and the files it leads to: links, length, every page named
   effort.py             counts what each release took, for the page Effort: run after a release
+  releases.py           reads from GitHub what each release itself took, patches too: run once its workflows have ended
   humandecisions.nim    reads the human decisions with yammy; --check checks every entry
   stage.nim             writes a new repository with this one's framework; stagetest.sh writes one and checks it
 stage/                  what a new repository starts from: its rules, its CI, its first pages, with @NAME@ to fill in
