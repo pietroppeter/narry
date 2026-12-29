@@ -66,3 +66,19 @@
   weight: own
   toward: living
   source: LNAWvaeos2TTabniGpuoP3
+- at: 2026-12-29 20:49
+  phase: 7
+  about: look
+  context: "One film of the home page went from dark to light and back about four times a second."
+  decision: "Nothing on the page blinks, so that it needs no warning; the fast film is slowed down."
+  kind: rule
+  weight: own
+  source: FwcY5TZMu3TiPLzNpvV4Uq
+- at: 2026-12-29 20:50
+  phase: 7
+  about: look
+  context: "The squares always came in the order of our list, and an odd number would leave a hole."
+  decision: "Shuffle the squares at every visit, and go on shuffling as they pass, so that nobody picks an order."
+  kind: design
+  weight: own
+  source: VXe6KsRqhsvh6pQmnoaWju

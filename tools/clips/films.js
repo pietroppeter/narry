@@ -1,6 +1,6 @@
 // The films of the band, one line or a few for each: read by film.js, which says what the words mean.
 module.exports = ({ press, slide, there, ease, finger }) => ({
-  town: { u: 'a-town-of-arrays', a: 'town', n: 180, fps: 15, on: 'canvas',   // a finger that crosses the canvas turns the town by 3.6 radians: 75 degrees to each side, never the back
+  town: { u: 'a-town-of-arrays', a: 'town', n: 180, fps: 12, on: 'canvas',   // a finger that crosses the canvas turns the town by 3.6 radians: 75 degrees to each side, never the back
     start: async (p, f) => { await slide(f, 14); await finger(f, 'pointerdown', 0, .5, 'canvas'); }, step: (p, f, t) => finger(f, 'pointermove', 1.3 / 3.6 * Math.sin(2 * Math.PI * t), .5, 'canvas') },
   life: { u: 'game-of-life-on-an-array', a: 'life', n: 150, fps: 12, ms: 170, start: (p, f) => press(f, /play/) },
   roots: { u: 'roots-that-fly', a: 'roots', n: 144, fps: 24, start: (p, f) => press(f, /fly/) },
@@ -15,15 +15,15 @@ module.exports = ({ press, slide, there, ease, finger }) => ({
   crank: { u: 'a-snowflake-with-a-crank', a: 'crank', n: 100, fps: 15, ms: 85, on: 'canvas', cut: [.1, .02, .96], start: (p, f) => press(f, /turn it/) },
   globe: { u: 'what-happens-in-a-snow-globe', a: 'globe', n: 75, fps: 15, ms: 22, on: 'canvas', start: (p, f) => press(f, /shake/i) },
   crystal: { u: 'how-snow-crystals-grow', a: 'grow', n: 80, fps: 15, ms: 60, each: 9, on: 'canvas', start: (p, f) => press(f, '▶') },
-  formula: { u: 'type-a-formula', a: 'landscape', n: 90, fps: 15, real: 80, on: 'canvas', start: (p, f) => press(f, 'a stone in water') },
-  shader: { u: 'what-is-a-shader', a: 'line', n: 90, fps: 15, gpu: true, real: 70, on: 'canvas', start: (p, f) => press(f, 'five waves') },
+  formula: { u: 'type-a-formula', a: 'landscape', n: 45, twice: true, fps: 15, real: 80, pace: 1000 * Math.PI / 90, on: 'canvas', start: (p, f) => press(f, 'a stone in water') },
+  shader: { u: 'what-is-a-shader', a: 'line', n: 90, fps: 15, gpu: true, real: 70, pace: 33, on: 'canvas', start: (p, f) => press(f, 'five waves') },
   // stopped, and one generation for each picture: the gun is back where it was after thirty
   guns: { u: 'the-game-of-life-on-a-gpu', a: 'board', n: 60, fps: 12, gpu: true, real: 60, on: 'canvas', cut: [.46, .4, .6], start: async (p, f, tick) => { await press(f, 'glider gun'); await tick(5000); await press(f, /stop/); await tick(500); },
     step: (p, f) => press(f, 'one generation') },
   // the small picture is the map: the finger moves it under the ring, and the large one is the Julia set of the place in the ring
   julia: { u: 'a-map-of-julia-sets', a: 'atlas', n: 60, fps: 12, gpu: true, real: 200, on: 'canvas', which: 'large', start: async (p, f, tick) => { await tick(1500); await press(f, /Swap/); await tick(500); await press(f, /Full screen/); await tick(1500); await finger(f, 'pointerdown', .5, .5, 'canvas:visible', 0); },
     step: (p, f, t) => finger(f, 'pointermove', .5 + .2 * Math.sin(2 * Math.PI * t), .5 + .2 * there(t), 'canvas:visible', 0) },
-  modes: { u: 'two-drums-that-sound-the-same', a: 'drums', n: 75, fps: 15, ms: 50, hide: 'svg text', cut: [-.03, .04, .95], start: (p, f) => press(f, /hit A/) },
+  modes: { u: 'two-drums-that-sound-the-same', a: 'drums', n: 40, fps: 5, ms: 50, hide: 'svg text', cut: [-.03, .04, .95], start: (p, f) => press(f, /hit A/) },
   stars: { u: 'name-that-tune', a: 'listen', n: 50, fps: 12, real: 80, cut: [.3, .05, .74], start: (p, f) => press(f, /again/) },
   sound: { u: 'a-sound-as-a-picture', a: 'lens', n: 72, fps: 12, cut: [.3, .06, .74], step: (p, f, t, i) => (i % 24 === 0 ? press(f, ['256 ms', '64 ms', '16 ms'][i / 24]) : 0) },
   flakes: { u: 'what-is-the-sound-of-snow', a: 'steps', n: 30, fps: 12, real: 40, cut: [.3, .09, .68], start: async (p, f, tick) => { await press(f, /20 °C/); await tick(1000); } },

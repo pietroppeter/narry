@@ -385,6 +385,8 @@ h3.numbered::before { content: counter(section) "." counter(part) "\2002"; color
 .band ul { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, var(--tile)); grid-auto-columns: var(--tile); gap: var(--gap); width: max-content; margin: 0; padding: 0; list-style: none; }
 .band.live { overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .band.live ul { will-change: transform; }
+@media (scripting: enabled) { .band:not(.live) ul { visibility: hidden; animation: band-shown 0s 5s forwards; } }   /* until the script has shuffled the squares; after five seconds as they are */
+@keyframes band-shown { to { visibility: visible; } }
 .band li { margin: 0; }
 .band li.lifted { visibility: hidden; }
 .band.live::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--paper); opacity: 0; pointer-events: none; transition: opacity .34s ease; }

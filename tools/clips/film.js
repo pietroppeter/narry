@@ -19,7 +19,9 @@ const finger = (f, kind, x, y, on = 'canvas:visible, svg:visible', which = 0) =>
 // on, which: the drawing (else the first canvas or svg; 'large' is the largest); cut: the square, [left, top, side] in parts of the drawing's smaller side (else the middle);
 // start: what is done before the first frame; step: what is done before frame i, where t goes from 0 to 1; each: every time the page asks what time it is, it is this many ms later: for a figure that computes for as long as it has time;
 // gpu: a figure painted by WebGPU; hide: what is not shown, a selector; real: for a page that computes beside
-// its clock (a graphics card, a worker): the clock runs by itself, and the film waits this many ms for each frame
+// its clock (a graphics card, a worker): the clock runs by itself, and the film waits this many ms for each frame;
+// pace: with `real`, what performance.now tells the page goes on by this many ms for each frame, however long the frame took: without it a slow computer makes a fast film (30 ms of each are real, so a page can still time its own work)
+// twice: the frames are one full turn, and the film shows it two times
 const plans = require('./films.js')({ press, slide, there, ease, finger });
 
 if (process.argv[2] === '--list') { for (const [k, q] of Object.entries(plans)) console.log(k, q.fps); process.exit(); }
@@ -42,6 +44,7 @@ async function film(browser, name) {
   await tick(500);
   const f = p.locator(`[data-app="${q.a}"]`).first();
   await f.scrollIntoViewIfNeeded(); await p.waitForTimeout(400); await tick(200);
+  if (q.pace) await p.evaluate(() => { const real = performance.now.bind(performance); let at = real(), from = at; performance.now = () => at + Math.min(real() - from, 30); window.goOn = (ms) => { at += ms; from = real(); }; });
   if (q.start) await q.start(p, f, tick);
   fs.rmSync(folder, { recursive: true, force: true }); fs.mkdirSync(folder, { recursive: true });
   const n = +(process.env.FRAMES || q.n), t0 = Date.now();
@@ -55,10 +58,12 @@ async function film(browser, name) {
   for (let k = 0; k < n; k++) {
     const i = Math.floor(k * q.n / n), before = k ? Math.floor((k - 1) * q.n / n) : -1;     // FRAMES=8 makes a quick sample of the whole
     if (q.step) for (let j = before + 1; j <= i; j++) if (j === i || q.every) await q.step(p, f, j / q.n, j, tick);
+    if (q.pace) await p.evaluate((ms) => window.goOn(ms), q.pace * (i - before));
     await tick(q.real || (q.ms || 42) * (i - before));
     const b = await drawing(), m = Math.min(b.width, b.height), [x, y, s] = q.cut || [(b.width - m) / 2 / m, (b.height - m) / 2 / m, 1];
     await p.screenshot({ path: path.join(folder, String(k).padStart(4, '0') + '.jpg'), type: 'jpeg', quality: 92, clip: { x: b.x + x * m, y: b.y + y * m, width: s * m, height: s * m } });
   }
+  if (q.twice) for (let k = 0; k < n; k++) fs.copyFileSync(path.join(folder, String(k).padStart(4, '0') + '.jpg'), path.join(folder, String(n + k).padStart(4, '0') + '.jpg'));
   console.log(name, n, 'frames', Math.round((Date.now() - t0) / 1000) + ' s');
   await p.close();
 }

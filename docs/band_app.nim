@@ -1,4 +1,5 @@
-## The band of pictures at the top of the home page: two rows of squares that move slowly sideways, round and round. A finger
+## The band of pictures at the top of the home page: two rows of squares that move slowly sideways, in an order that
+## is drawn at random at every visit, and never ends. A finger
 ## or the wheel pushes them. A press on a square makes it as tall as the band, with what it is and a link to its page; a
 ## press anywhere else makes it small again. Some squares have a film: a few of those on the screen play at a time, chosen at random, and when
 ## one ends another starts; under a mouse only that square plays. Nothing moves by itself for a reader who asked for less motion, and without
@@ -41,7 +42,13 @@ const
 let
   band = document.querySelector(".band")
   track = band.querySelector("ul")
-  squares = track.querySelectorAll("li")
+  squares = block:             # in the order of this visit, which is also the order of the tabulator key
+    randomize()
+    var all: seq[Element]
+    for square in track.querySelectorAll("li"): all.add square
+    shuffle(all)
+    for square in all: track.appendChild(square)
+    all
   card = band.querySelector(".card")
   stopper = document.querySelector(".band-hint button")
 
@@ -49,11 +56,13 @@ var
   moving = not stillness()
   onScreen, over, held, dragged = false
   at, speed = 0.0                    # how far the band has gone, and how fast it goes now
-  column, round = 1.0                # the width of a column with its gap, and of all of them
+  column = 1.0                       # the width of a column with its gap
   fromX, lastX, lastTime = 0.0
   opened: Element = nil
   lifted: Element = nil              # the square whose picture the card shows: it leaves its place, until the card is back in it
-  sent = newSeq[bool](squares.len)   # which squares are drawn one round further on
+  ahead, behind: seq[int]            # which square stands in each place of the band: two places are a column, `ahead` from column 0 on, `behind` from column -1 back
+  deck, deckBehind: seq[int]         # the squares that still have to be dealt, on either side, before all are dealt again
+  spotOf = newSeq[int](squares.len)   # the place where each square was drawn last
   playing: seq[int]                  # the squares whose films have their turn, playing or held
   waiting: seq[int]                  # the squares whose films wait for theirs, in a random order: all have a turn before one has two
   under = -1                         # the square under the mouse
@@ -64,23 +73,59 @@ proc box(el: Element): Box =
   let (r, b) = (el.getBoundingClientRect(), band.getBoundingClientRect())
   Box(x: r.left - b.left, y: r.top - b.top, width: r.width, height: r.height)
 
+let apart = min(28, squares.len - 2)
+  ## Two places with the same square are more than this many places apart: more than a window shows, since a column is at least 9.6 hundredths of
+  ## it wide. So a square is never wanted in two places at once, also when their number is odd, and one is always free to be dealt.
+
+proc deal(deck: var seq[int]; row: seq[int]; other: seq[int] = @[]) : int =
+  ## The next square of a row: any that was not dealt a moment ago. All are dealt once before one is dealt twice.
+  if deck.len == 0:
+    for i in 0 ..< squares.len: deck.add i
+  shuffle(deck)
+  for k, i in deck:
+    var near = false
+    for back in 1 .. apart:
+      let j = row.len - back
+      if j >= 0: near = near or row[j] == i
+      elif -j - 1 < other.len: near = near or other[-j - 1] == i      # `behind` starts beside the first squares of `ahead`
+    if not near:
+      result = i
+      deck.delete(k)
+      return
+  result = deck.pop()       # only when a page has a handful of squares
+
+proc squareAt(spot: int): int =
+  ## Which square stands in a place. What was dealt stays, so a reader who pushes the band back finds what was there.
+  while spot >= ahead.len: ahead.add deal(deck, ahead)
+  while -spot - 1 >= behind.len: behind.add deal(deckBehind, behind, ahead)
+  if spot >= 0: ahead[spot] else: behind[-spot - 1]
+
+proc put(i, spot: int) =
+  ## Draws a square in a place, by moving it from where the page has it.
+  spotOf[i] = spot
+  let (columns, rows) = (floorDiv(spot, 2) - i div 2, floorMod(spot, 2) - i mod 2)
+  squares[i].place("transform", if columns == 0 and rows == 0: cstring"" else: cstring("translate(" & $(columns.float * column) & "px," & $(rows.float * column) & "px)"))
+
 proc lay() =
-  ## Moves the track, and sends each column that has left on one side round to the other.
-  at = floorMod(at, round)
+  ## Moves the track, and draws the squares of the columns that come into the window. A square is touched only then, not at every frame.
   track.place("transform", cstring("translate3d(" & $(-at) & "px,0,0)"))
-  for i, square in squares:
-    let further = float(i div 2 + 1) * column <= at
-    if further != sent[i]:                          # a square is touched only when it changes side, not at every frame
-      sent[i] = further
-      square.place("transform", if further: cstring("translateX(" & $round & "px)") else: cstring"")
+  let first = int(floor(at / column))
+  for spot in 2 * (first - 1) .. 2 * (first + int(ceil(band.clientWidth.float / column)) + 1) + 1:
+    let i = squareAt(spot)
+    if spotOf[i] != spot: put(i, spot)
 
 proc measure() =
+  let before = column
   track.place("transform", "")
-  for i, square in squares:
-    square.place("transform", "")
-    sent[i] = false
+  for square in squares: square.place("transform", "")
   column = squares[2].box.x - squares[0].box.x      # to a fraction of a pixel: twelve roundings would close a gap
-  round = column * float((squares.len + 1) div 2)
+  if ahead.len == 0:
+    for i in 0 ..< squares.len:                     # the page already has them in this order
+      ahead.add i
+      spotOf[i] = i
+  else:
+    at = at / before * column
+    for i in 0 ..< squares.len: put(i, spotOf[i])
   lay()
 
 proc film(i: int): Element = squares[i].querySelector("video")
@@ -223,7 +268,6 @@ measure()
 proc give(i: int) =
   waiting.add i
   film(i).addEventListener("ended", proc (ev: Event) = ended(i))
-randomize()
 for i in 0 ..< squares.len:
   if not film(i).isNil: give(i)
 shuffle(waiting)
@@ -286,6 +330,13 @@ track.addEventListener("focusin", proc (ev: Event) =
   let square = Element(ev.target).within("li")
   if not Element(ev.target).keyboardFocus: return
   over = true
+  # a square that is out of the window may have been drawn long ago: its nearest place from here
+  let i = squares.find(square)
+  let middle = 2 * int(floor((at + band.clientWidth.float / 2) / column))
+  for far in 0 .. 4 * squares.len:
+    if squareAt(middle + far) == i or squareAt(middle - far) == i:
+      put(i, if squareAt(middle + far) == i: middle + far else: middle - far)
+      break
   let b = square.box
   at += b.x + b.width / 2 - band.clientWidth.float / 2
   lay()

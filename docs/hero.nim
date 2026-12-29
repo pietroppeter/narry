@@ -88,7 +88,9 @@ nbText: &"""
 
 There are {squares} squares in two rows, one for each finished [side quest](../side-quests/). A new side quest gets a square, or this page does not build.
 
-- **It moves by itself**, 18 pixels a second, round and round. A finger or a wheel pushes it, and a mouse over it stops it.
+- **It moves by itself**, 18 pixels a second. A finger or a wheel pushes it, and a mouse over it stops it.
+- **The order is drawn at random**, at every visit, so no side quest is always first. All the squares pass before one comes back, in a new order each time. The same square never stands in two places in sight,
+  and an odd number of squares leaves no hole at the end, because there is no end.
 - **A few films play at a time.** {films.len} squares have a short film without sound. A third of the squares in sight play, about four on a computer and two on a phone. They are chosen
   at random. When a film ends, its square shows its picture again and another one starts, and every film has a turn before one plays twice.
 - **Under a mouse only one plays.** The film of the square under it starts, and the others stop where they are. They go on when the mouse leaves.
@@ -111,6 +113,9 @@ The films weigh {moving.toInt} kB together, the heaviest {heaviest} kB, and the 
 after ten seconds has loaded a few of them. Under each film lies a picture, for most of them its last moment, so nothing jumps when the film ends. The reader sees that picture
 while the film loads, and when a browser refuses to play it: an iPhone in Low Power Mode does.
 
+No film blinks. `films.sh` measures each one after the [rule of the web's accessibility guidelines](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html), which allows three flashes in a second,
+and stops when more than a tenth of the picture flashes more often than that.
+
 ## What was decided, and why
 
 | Decision | Why |
@@ -123,6 +128,8 @@ while the film loads, and when a browser refuses to play it: an iPhone in Low Po
 | A square is a real picture of a figure of its post, never a drawing made for the band | What the reader sees is what narry computed |
 | The snowman is seen from the front, with the mountains and the cabin | From behind it had no face |
 | One square for each side quest | Some had three squares and 26 had none |
+| A new order at every visit | Any order we picked would be unfair to somebody |
+| No film blinks | It disturbs, and can harm some readers. So the page needs no warning |
 | A few films at a time, at random, and only the one under a mouse | When everything moves, nothing stands out, and it would be too much to load |
 
 They follow what Pietro asked for: his decisions, one by one, are in [Human decisions](../human-decisions/). The agents chose the numbers, such as the four films at most.

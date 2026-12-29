@@ -67,6 +67,14 @@ a square, the others stop.
 
 The picture under a film is its last moment, for most of them. So a crystal grows, the film ends, and the grown crystal stays there.
 
+## A new order at every visit
+
+At first the squares always came in the same order, the one of our list, so the first ones were seen by everybody and the last ones by few. Pietro asked for a new order at every visit.
+
+He also asked what happens when their number is odd. With two rows, 41 squares would leave a hole in the last column, and it came round with the others: we took a square away and saw it. So the band
+has no last column any more. It deals the squares like cards: each new column takes two from the deck, and when the deck is empty, all are shuffled again. A square that was dealt a moment ago has to wait, so it is
+never in sight twice. What was dealt is remembered, so a reader who pushes the band back finds the same squares.
+
 ## How to film a page
 
 Every film shows a figure of a post that does what a reader would do with it. A program opens the page, presses the buttons, moves the slider or draws with a finger, and takes
@@ -100,6 +108,15 @@ Three figures needed more care:
 - **A figure that computes for as long as it has time.** The snow crystal grows for 40 milliseconds, then shows itself. With a stopped clock those 40 milliseconds never ended, and it was fully grown in
   the first picture. For this film the clock moves a little each time the page looks at it.
 - **Python.** Three posts run Python in the page. The film waits until it has woken up, then draws, types or presses *Run*.
+
+## A film that blinked
+
+Pietro saw that the film of [Type a formula, see its landscape](../type-a-formula/) was too fast. Its waves went from dark to light and back about four times a second, over nearly the whole picture. Such flashes disturb, and in some people they can
+start a seizure: the [accessibility guidelines of the web](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html) allow at most three in a second.
+
+On its own page the figure is calm. We had made it fast: it moves with the computer's clock, and our program needed longer to take a picture than the film shows it for. Now the program decides what time the figure sees, and a wave takes three seconds.
+
+`blink.py` measures every film after that rule. This one flashed in 94% of its picture, the two drums in 21% and the town in 13%, and all three are slower now. The largest of all films is at 6%, and the tool that makes them stops above 10%.
 
 ## The films found a broken page
 
