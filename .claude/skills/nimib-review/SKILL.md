@@ -33,13 +33,12 @@ text into changes.
     sentence around it.
   A `/3` to `/5` export may still hold one of these, from a comment written on an older version.
 - `From page revision 7 (commit a1b2c3d).` (`From version 7` in older exports) under a heading (`/5`): the comment was written on an older
-  version than the export's, and kept in the browser (History's **Export** or **Export
-  everything**). Check it before you apply it: see step 2.
+  version than the export's, and kept in the browser. An export brings along what older versions left there and no export had copied. Check it before you apply it: see step 2.
 - `> quote` is the exact text the reader selected, as the page shows it, whitespace collapsed.
   `Around it: “…before ⟦quote⟧ after…”` gives the words around it, to tell apart a quote found
   more than once. `(#id)` is the anchor of the heading the quote is under.
 - `Screenshots: review-r2-3-1.jpg, ...` (`review-v2-...` in older exports) names images that go with the export: the reviewer
-  pastes the text, then attaches each image (copied with *Copy image* in the export, or from
+  pastes the text, then attaches each image (a tap on it in the comment's box shows it large, with *Copy image*, or from
   the phone's photos), in the same message or the next ones. Look at them before changing
   anything: they often show what the words can't (a layout, a zoom, a colour). If they are
   named but missing, ask for them. An export of version 3 may end with `## Screenshots, small`

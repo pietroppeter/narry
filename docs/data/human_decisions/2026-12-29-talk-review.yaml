@@ -23,3 +23,19 @@
   kind: review
   weight: own
   source: 1QadahhjBvJ2bhfa2QMtR2
+- at: 2026-12-29 22:30
+  phase: 7
+  about: look
+  context: "Export opened a window with the text to edit, and a small pencil floated over every page to open the review mode from anywhere."
+  decision: "Export copies everything at once, and the text is edited where it is pasted. The lighter bar and the parts that move stay."
+  kind: review
+  weight: own
+  source: 4Tmp4Br1icuDNXrNDv1Ntv
+- at: 2026-12-29 22:31
+  phase: 7
+  about: look
+  context: "The small pencil could not be removed, and a reader who had opened a review once would see it on every page."
+  decision: "It stays, because it is easy to reach, but readers should not see it and there must be a way to remove it."
+  kind: steer
+  weight: own
+  source: BkyKq2TYCMHPricdzVjup3

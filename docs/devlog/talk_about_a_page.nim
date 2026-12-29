@@ -63,15 +63,18 @@ Pietro had three more remarks about the review mode, and they are in the same ch
 
 - **The comment box was hidden.** On a phone, the box at the top of the page went out of sight when the keyboard opened. Safari moves the page up to make room, and what is fixed to the top of the page goes with it.
   The box is now placed inside the part of the page that is really in sight, which the browser reports as the [visual viewport](https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport), and it follows when that part changes.
-- **It was heavy.** A bar with six buttons covered the bottom of the screen. Now there is a small one with *Note* and *Talk*, and the other buttons appear when there is something to count or to export. Previous, next and delete are on the comment's box.
+- **It was heavy.** A bar with six buttons covered the bottom of the screen. Now there is a small one with *Note* and *Talk*, and the other buttons appear when there is something to count or to copy. Previous, next and delete are on the comment's box.
   Both can be dragged to another place, and stay there on the next page.
-- **It was far away.** The button to open it is at the top of the page. A browser that has opened a review before now shows a small ✎ on every page of the site. Other readers do not see it.
+- **It was far away.** The button to open it is at the top of the page. We first let a small ✎ float over every page for whoever had opened a review before. Pietro liked it, but there was no way to remove it, and a reader who had pressed *Review* once would have it on every page. Now it is off for everybody. While a review is open, a box to tick at the top of the page, *Keep ✎ on every page*, turns it on in that browser, and turns it off again.
+
+After that try he asked for one thing more. *Export* used to open a window with the text, where it could be edited, and with a list of earlier revisions of the page. Now a press on *Export* copies every comment and every talk, and no window opens. He edits the text where he pastes it.
+After a copy a *Clear* button appears, to start the next round with an empty page. A comment made on an older revision of the page, and never copied, comes along by itself.
 
 He also suggested shaking the phone. We did not build that: an iPhone lets a page feel its motion only after asking for permission, and shaking already means *undo* while typing.
 
 ## What was checked
 
-A program opens a built page at the size of an iPhone, in Chromium, and does what a reviewer does: it comments, drags the bar and the box, talks, changes language, refuses the microphone, and reads the export.
+A program opens a built page at the size of an iPhone, in Chromium, and does what a reviewer does: it comments, drags the bar and the box, talks, changes language, refuses the microphone, copies everything, and clears the page.
 A real voice was tried only by Pietro, in Safari on his iPhone, on a first page made for it. The comment box above a real keyboard was not tried before this post was written.
 
 ## What this changes for narry

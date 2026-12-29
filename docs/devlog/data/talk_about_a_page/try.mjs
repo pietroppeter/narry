@@ -7,7 +7,7 @@ import assert from 'node:assert';
 const { chromium, devices } = createRequire(import.meta.url)('playwright');
 const [file, shots] = process.argv.slice(2), url = 'file://' + path.resolve(file);
 const browser = await chromium.launch();
-const context = await browser.newContext({ ...devices['iPhone 13'] });
+const context = await browser.newContext({ ...devices['iPhone 13'], permissions: ['clipboard-read', 'clipboard-write'] });
 const page = await context.newPage(), errors = [];
 page.on('pageerror', e => errors.push(e.message));
 await context.addInitScript(() => {
@@ -24,11 +24,11 @@ const shot = async n => { if (shots) await page.screenshot({ path: path.join(sho
 const hear = (t, f = false) => page.evaluate(([t, f]) => window.voices.at(-1).hear(0, t, f), [t, f]);
 const does = what => `.rv-bar [data-do="${what}"]`;
 const box = s => page.locator(s).boundingBox();
-const text = () => page.inputValue('.rv-export textarea');
+const text = () => page.evaluate(() => navigator.clipboard.readText());
 
-// a reader who never reviewed sees no ✎
+// nothing floats over a page that is not being reviewed
 await page.goto(url);
-assert.equal(await page.isVisible('.rv-bar'), false, 'nothing floats for a new reader');
+assert.equal(await page.isVisible('.rv-bar'), false, 'nothing floats');
 await page.tap('.rv-toggle');
 assert.ok(await page.isVisible(does('add'))); await shot('1-open');
 assert.equal(await page.isVisible(does('export')), false, 'nothing to export yet');
@@ -58,9 +58,23 @@ await drag({ x: before.x + 20, y: before.y + 20 }, 0, -300);
 assert.ok(Math.abs((await box('.rv-bar')).y - before.y + 300) < 4 && await page.isVisible(does('add')), 'the bar moved and is still open');
 await page.reload();
 assert.ok(Math.abs((await box('.rv-bar')).y - before.y + 300) < 30, 'it is where it was left');
-await page.tap(does('mode')); assert.equal(await page.isVisible(does('add')), false); await rest(50);
-const small = await box('.rv-bar'); assert.ok(small.width < 60); await shot('3-small');
-await page.tap(does('mode'));
+await page.tap(does('mode')); assert.equal(await page.isVisible('.rv-bar'), false, 'closed, nothing is left'); await shot('3-closed');
+await page.reload(); assert.equal(await page.isVisible('.rv-bar'), false, 'nor on the next visit');
+await page.evaluate(() => scrollTo(0, 0)); assert.equal(await page.isVisible('.rv-keep'), false); await page.tap('.rv-toggle');
+
+// the small ✎ on every page, for a browser that ticks the box, until it is ticked off
+await page.tap('.rv-keep'); await shot('3-keep'); await page.tap(does('mode'));
+const small = await box('.rv-bar'); assert.ok(small.width < 60, 'only ✎'); await shot('3-small');
+await page.reload(); await page.tap(does('mode')); assert.ok(await page.isVisible(does('add')), '✎ opens the review');
+await page.evaluate(() => scrollTo(0, 0)); await page.tap('.rv-keep'); await page.tap(does('mode'));
+assert.equal(await page.isVisible('.rv-bar'), false, 'ticked off, it is gone');
+await page.tap('.rv-toggle');
+
+// a comment that an older revision left behind, never copied
+await page.evaluate(() => {
+  const key = Object.keys(localStorage).find(k => k.startsWith('nimib-review:'));
+  localStorage.setItem(key.replace(/@v.*/, '@v0'), JSON.stringify([{ id: 'old', at: '2026-01-01T00:00:00Z', quote: '', prefix: '', suffix: '', section: { title: '', id: '' }, text: 'Left behind.' }]));
+});
 
 // Talk
 const link = 'main p a >> nth=0', h2 = 'main h2 >> nth=1';
@@ -78,13 +92,27 @@ assert.equal(await page.evaluate(() => window.voices.at(-1).lang), 'it-IT');
 await hear('e adesso premo questo'); await page.locator(link).scrollIntoViewIfNeeded(); await page.tap(link); await rest(1500);
 await hear('mi piace'); await rest(100); await hear('mi piace molto'); await rest(100);
 assert.equal(page.url(), url, 'the link was not followed');
-await page.tap(does('talk')); await rest(300); await shot('5-export');
+await page.tap(does('talk')); await rest(300);
+assert.equal(await page.isVisible('dialog'), false, 'nothing opens');
+assert.equal(await page.isVisible(does('clear')), false, 'nothing to clear before it is copied');
+await page.tap(does('export')); await rest(100); await shot('5-copied');
+assert.equal(await page.textContent(does('export')), 'Copied ✓'); assert.equal(await page.isVisible('dialog'), false);
 const out = await text(); console.log(out);
-assert.match(out, /format: nimib-review\/6/); assert.match(out, /comments: 1\ntalks: 1/);
+assert.match(out, /format: nimib-review\/6/); assert.match(out, /comments: 2\ntalks: 1/);
 assert.match(out, /but this title \[tap 1\] is long\./); assert.match(out, /tap 1, at 0:\d\d: the words “.*⟦/);
 assert.match(out, /e adesso premo questo[\s\S]*\[tap 2\]/); assert.match(out, /mi piace molto/); assert.match(out, /tap 2.*the link/);
-await page.tap('.rv-export [value="history"]'); assert.match(await page.textContent('.rv-n'), /1 comment, 1 talk/); await shot('6-history');
-await page.tap('.rv-history [value="close"]');
+assert.match(out, /From page revision 0\.\n\nLeft behind\./);
+await page.tap(does('export')); await rest(100);
+assert.match(await text(), /comments: 1\ntalks: 1/, 'what an older revision left is copied once');
+await page.tap(does('clear')); assert.equal(await page.textContent(does('clear')), 'Clear all?'); await shot('6-clear');
+await page.tap(does('clear')); assert.equal(await page.isVisible(does('export')), false); assert.equal(await page.isVisible('mark.rv-mark'), false);
+assert.equal(await page.evaluate(() => Object.keys(localStorage).filter(k => /@v/.test(k)).length), 0, 'the page is empty');
+
+// a browser that lets the page copy nothing
+await page.tap(does('add')); await page.keyboard.type('One more.'); await page.tap('.rv-head [data-do="done"]');
+await page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(); document.execCommand = () => false; });
+await page.tap(does('export')); await rest(100);
+assert.match(await page.inputValue('.rv-export textarea'), /One more\./, 'the text opens instead'); await page.tap('.rv-export .rv-save');
 
 // refused, and a browser without speech
 await page.tap(does('talk')); await rest(60);

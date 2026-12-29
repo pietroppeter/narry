@@ -1179,11 +1179,13 @@ nbSave
 - **Talk** (Pietro, 29 December 2026), in the same bar: he speaks, scrolls and taps, and the export says what he said, what was on the screen and what each tap was.
   It is `docs/assets/talk.js`, which knows nothing of narry nor of the review mode, so that it can move to nimib: keep it so.
 - The bar and the comment's box float, can be dragged, and are placed in what is really in sight (`movable`): on a phone the keyboard covers half the page and Safari
-  pushes what is fixed at its top out of sight. A browser that has opened a review before shows a small ✎ on every page.
+  pushes what is fixed at its top out of sight. Nothing floats over a page that is not being reviewed, except in a browser where
+  *Keep ✎ on every page*, beside the button of an open review, was ticked: it is off for every reader.
+- **Export copies everything in one press** (Pietro, 29 December 2026): no window opens, and he edits the text where he pastes it. *Clear* then appears, to empty the page. What an older revision of the page left in the browser and was never copied comes along.
 - After a change there, `node docs/devlog/data/talk_about_a_page/try.mjs PAGE.html` tries all of it at a phone's size, with a stand-in for the voice (15 seconds). A real voice is tried on a phone.
 - `docs/review.nim` and `docs/assets/review.js` come from tabelline (`docs/assets/REVIEW_VERSION`
   has the commit) with changes made here: the words *page revision* with the library's name, the numbers of the section and of the figure
-  in an export (`In “The memory” (#the-memory), section 2.1, figure 3`), Talk, and the bar and the box that move.
+  in an export (`In “The memory” (#the-memory), section 2.1, figure 3`), Talk, the bar and the box that move, and an export without a window.
   Make other changes in tabelline, then `sh tools/sync_review.sh`, which stops, and copies
   nothing, while tabelline's copy lacks them. A single review mode in nimib is planned to replace
   the copies.

@@ -19,7 +19,7 @@ const reviewRules = """
   --muted: #6b675f; --secondary: #6aa9d6; --secondary-soft: #d6e8f5; --primary-text: #8a3550;
   --neutral-1: #ece8df; --font: system-ui, sans-serif; --mono: ui-monospace, monospace; }
 /* the review mode (review.nim, nbReview): a Review button, then marks on the text, a small bar and the
-   comment's box, which float and can be moved, export and history */
+   comment's box, which float and can be moved */
 .rv-only { display: none; }
 body.rv-on .rv-only { display: block; }
 .rv-bar[hidden], .rv-panel[hidden] { display: none; }
@@ -28,6 +28,9 @@ body.rv-on .rv-only { display: block; }
 .rv-toggle { font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 0;
   min-height: 44px; padding: 0 .8rem; cursor: pointer; }
 .rv-toggle[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 -3px 0 var(--secondary); }
+.rv-keep { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; cursor: pointer; }
+.rv-keep[hidden] { display: none; }
+.rv-keep input { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--ink); }
 body.rv-on { padding-bottom: 5rem; }
 mark.rv-mark { background: var(--secondary-soft); color: inherit; box-shadow: 0 2px 0 var(--secondary); cursor: pointer; }
 mark.rv-mark.rv-current { background: var(--secondary); }
@@ -40,6 +43,7 @@ mark.rv-mark.rv-current { background: var(--secondary); }
 .rv-bar button { font: inherit; color: var(--ink); background: transparent; border: 0; border-radius: 0; min-height: 44px; min-width: 44px;
   padding: 0 .65rem; cursor: pointer; white-space: nowrap; touch-action: none; }
 .rv-bar button[data-do="mode"] { font-size: 1.2rem; padding: 0; }
+.rv-bar .rv-clear { color: var(--primary-text); }
 .rv-bar .rv-count { color: var(--secondary-text, var(--ink)); font-weight: 700; }
 .rv-sheet button { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line);
   border-radius: 0; min-height: 44px; min-width: 44px; padding: 0 .7rem; cursor: pointer; white-space: nowrap; }
@@ -54,8 +58,6 @@ dialog.rv-sheet::backdrop { background: color-mix(in oklab, var(--ink) 30%, tran
   background: var(--paper); border: 1px solid var(--line); border-radius: 0; padding: .5rem; }
 .rv-export textarea { font: 16px/1.45 var(--mono); white-space: pre-wrap; }   /* 16px: a phone zooms on smaller fields */
 .rv-sheet .rv-actions { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: flex-end; }
-.rv-sheet .rv-left { margin-right: auto; }
-.rv-sheet .rv-danger { color: var(--primary-text); }
 /* the comment's box: small, not modal, so the bar and the page stay in reach; dragged by its head */
 .rv-panel { position: fixed; z-index: 60; width: min(30rem, calc(100vw - 20px)); background: var(--paper); border: 1px solid var(--ink);
   color: var(--ink); font: 400 16px/1.45 var(--font); }
@@ -71,22 +73,16 @@ dialog.rv-sheet::backdrop { background: color-mix(in oklab, var(--ink) 30%, tran
 .rv-panel .rv-note { border-width: 1px 0 0; min-height: 3.4rem; }
 .rv-panel .rv-note:focus { outline: 0; box-shadow: inset 3px 0 0 var(--secondary); }
 .rv-panel .rv-thumbs { padding: .5rem; }
-/* history: one line per version */
-.rv-versions { list-style: none; margin: 0 0 .8rem; padding: 0; }
-.rv-versions li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; min-height: 48px; padding: .3rem 0; border-bottom: 1px solid var(--shade); }
-.rv-versions .rv-old { display: flex; gap: .4rem; }
-.rv-versions .rv-old[hidden] { display: none; }
-.rv-versions a { color: var(--ink); }
-.rv-versions .rv-date { flex: 1; color: var(--muted); font-size: .9rem; }
-.rv-versions .rv-n { font-size: .85rem; }
 /* a screenshot, as large as the screen allows */
 dialog.rv-zoom { width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; margin: 0; padding: 0; border: 0; background: transparent; }
 dialog.rv-zoom[open] { display: flex; align-items: center; justify-content: center; }
 dialog.rv-zoom::backdrop { background: color-mix(in oklab, var(--ink) 88%, transparent); }
+dialog.rv-zoom .rv-copy-image { top: auto; right: auto; bottom: max(1rem, env(safe-area-inset-bottom, 0px)); padding: 0 1rem; font: 400 16px/1.2 var(--font); }
+dialog.rv-zoom .rv-copy-image[hidden] { display: none; }
 dialog.rv-zoom img { max-width: 100%; max-height: 100%; object-fit: contain; }
 dialog.rv-zoom button { position: fixed; top: max(.5rem, env(safe-area-inset-top, 0px)); right: .5rem; min-width: 44px; min-height: 44px;
   font-size: 1.5rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 0; }
-.rv-thumb img, .rv-shot img { cursor: zoom-in; }
+.rv-thumb img { cursor: zoom-in; }
 dialog.rv-sheet[open] { animation: rv-down .2s ease-out; }
 @keyframes rv-down { from { transform: translateY(-100%); } }
 /* the note: an editable box, so a phone offers to paste a screenshot in it */
@@ -108,11 +104,6 @@ dialog.rv-sheet[open] { animation: rv-down .2s ease-out; }
 body.rv-pointing { touch-action: manipulation; }
 .rv-dot { position: absolute; z-index: 40; transform: translate(20%, -120%); min-width: 1.6rem; height: 1.6rem; padding: 0 .3rem;
   background: var(--ink); color: var(--paper); border: 2px solid var(--paper); font: 700 .85rem/1.35rem var(--font); text-align: center; pointer-events: none; }
-/* the export: each screenshot with its own Copy */
-.rv-shotlist { display: flex; flex-direction: column; gap: .35rem; margin: 0 0 .6rem; }
-.rv-shot { display: flex; align-items: center; gap: .5rem; font-size: .85rem; color: var(--muted); }
-.rv-shot img { height: 2.75rem; width: auto; border: 1px solid var(--line); }
-.rv-shot span { flex: 1; overflow-wrap: anywhere; }
 """
 
 const reviewQuaderno = """

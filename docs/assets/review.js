@@ -156,6 +156,7 @@
     try { return JSON.parse(localStorage.getItem(key)) || []; } catch (e) { return []; }
   }
   function save() {
+    copiedAll = false;
     try {
       localStorage.setItem(KEY, JSON.stringify(notes.map(function (n) {
         return { id: n.id, kind: n.kind, quote: n.quote, prefix: n.prefix, suffix: n.suffix,
@@ -170,15 +171,16 @@
   }
   var notes = read(KEY);
   var current = -1, full = false, on = false;
+  var copiedAll = false;   // nothing changed since the last export
 
   // part: mode
   // Reading is the default: no bar, no marks, nothing of the review mode but its version line,
   // *Page revision 12 · edited 10 Nov 2026* (and *Written for narry 0.1.0*, on a page that
   // names its library), and one button beside it, Review, under the lede or the
   // title (or where the page put `.rv-enter`). It opens the review mode, and closes it. Blocks
-  // that only matter while reviewing (`.rv-only`) show only then. In a browser that has opened a
-  // review before, on any page of the site, a small ✎ floats on every page: it opens the review from
-  // anywhere, and a reader who never reviewed does not see it.
+  // that only matter while reviewing (`.rv-only`) show only then. Nothing floats over a page
+  // that is not being reviewed, unless this browser asked for it: while a review is open, a box to
+  // tick beside the button keeps a small ✎ on every page of the site, to open a review from anywhere.
   var slot = document.querySelector('.rv-enter');
   if (!slot) {
     slot = document.createElement('p');
@@ -198,21 +200,30 @@
       line.insertAdjacentElement('afterend', library);
     }
   }
-  var USED = 'nimib-review-used', used = false;
-  try { used = localStorage.getItem(USED) === '1' || Object.keys(localStorage).some(function (k) { return k.indexOf(PREFIX) === 0; }); } catch (e) {}
   var toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.className = 'rv-toggle';
   slot.appendChild(toggle);
   toggle.addEventListener('click', function () { setMode(!on); });
+  var PENCIL = 'nimib-review-pencil', pencil = false;
+  try { pencil = localStorage.getItem(PENCIL) === '1'; } catch (e) {}
+  var keep = document.createElement('label');
+  keep.className = 'rv-keep';
+  keep.innerHTML = '<input type="checkbox"> Keep ✎ on every page';
+  slot.appendChild(keep);
+  keep.firstChild.checked = pencil;
+  keep.firstChild.addEventListener('change', function () {
+    pencil = keep.firstChild.checked;
+    try { if (pencil) localStorage.setItem(PENCIL, '1'); else localStorage.removeItem(PENCIL); } catch (e) {}
+  });
   function setMode(open) {
     on = open;
     remember(on);
     document.body.classList.toggle('rv-on', on);
     toggle.textContent = on ? 'Close review' : '✎ Review';
     toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
-    if (on && !used) { used = true; try { localStorage.setItem(USED, '1'); } catch (e) {} }
-    bar.hidden = !used;
+    keep.hidden = !on;
+    bar.hidden = !on && !pencil;
     bar.classList.toggle('rv-small', !on);
     var b = bar.querySelector('[data-do="mode"]');
     b.textContent = on ? '×' : '✎';
@@ -278,10 +289,10 @@
   }
 
   // part: bar
-  // A small bar floats over the page, at the bottom right until it is moved. Closed, it is only ✎.
-  // Open: × closes the review, *Note* writes one on the whole page (*Comment ✓* on the words
-  // selected), Talk listens, the count opens the first comment, and Export is there when there is
-  // something to export. A selection is kept as soon as it is made, because tapping a button can clear it.
+  // A small bar floats over the page, at the bottom right until it is moved.
+  // Closed, it is ✎ or nothing. Open: × closes the review, *Note* writes one on the whole page (*Comment ✓* on the words
+  // selected), Talk listens, the count opens the first comment, and Export, there when there is
+  // something to export, copies everything at once; after it, Clear can empty the page for the next round. A selection is kept as soon as it is made, because tapping a button can clear it.
   var bar = document.createElement('div');
   bar.className = 'rv-bar';
   bar.hidden = true;
@@ -289,13 +300,14 @@
   bar.setAttribute('aria-label', 'Review mode');
   bar.innerHTML =
     '<span class="rv-heard" aria-live="polite"></span>' +
-    '<button type="button" data-do="mode">✎</button>' +
+    '<button type="button" data-do="mode" aria-label="Close review">×</button>' +
     '<button type="button" data-do="add" class="rv-add">Note</button>' +
     '<button type="button" data-do="language" class="rv-while"></button>' +
     '<button type="button" data-do="told" class="rv-while">OK</button>' +
     '<button type="button" data-do="talk" aria-label="Talk about the page while you read it">Talk</button>' +
     '<button type="button" data-do="next" class="rv-count"></button>' +
-    '<button type="button" data-do="export">Export</button>';
+    '<button type="button" data-do="export">Export</button>' +
+    '<button type="button" data-do="clear" class="rv-clear">Clear</button>';
   document.body.appendChild(bar);
   movable(bar, 'nimib-review-bar', 1, 1, '*');
   var pending = null;
@@ -317,7 +329,8 @@
     if (act === 'mode') setMode(!on);
     if (act === 'next') step(1);
     if (act === 'add') add();
-    if (act === 'export') openExport();
+    if (act === 'export') copyAll(b);
+    if (act === 'clear') { if (b.dataset.sure) clearAll(); else { b.dataset.sure = 'yes'; b.textContent = 'Clear all?'; } }
     if (act === 'talk') { if (talker.talking()) talker.stop(); else startTalk(); }
     if (act === 'language') { talker.nextLanguage(); showTalk(); }
     if (act === 'told') { told = ''; showTalk(); }
@@ -335,7 +348,11 @@
     c.textContent = full ? 'Storage full: export' : notes.length;
     c.hidden = !full && !notes.length;
     c.setAttribute('aria-label', counted(notes.length, 'comment') + ': open the first');
-    bar.querySelector('[data-do="export"]').hidden = !Object.keys(stored()).length && !notes.length && !talks.length;
+    bar.querySelector('[data-do="export"]').hidden = !notes.length && !talks.length && !waiting().length;
+    var clear = bar.querySelector('.rv-clear');
+    clear.hidden = !copiedAll;
+    clear.textContent = 'Clear';
+    delete clear.dataset.sure;
     bar.querySelector('[data-do="talk"]').hidden = !talker;
     var add = bar.querySelector('.rv-add');
     add.textContent = pending ? 'Comment ✓' : 'Note';   // says what it will do: on the words, or on the page
@@ -366,11 +383,11 @@
       if (t) keepTalk(t);
       told = problem;
       showTalk(); show();
-      if (t && on) openExport();
     }
   });
   function counted(n, what) { return n + ' ' + what + (n === 1 ? '' : 's'); }
   function keepTalk(t) {   // the talk that is going on takes its own place in the list
+    copiedAll = false;
     talks = talks.filter(function (x) { return x.at !== t.at; }).concat([t]);
     try { localStorage.setItem(TALKS + page.version, JSON.stringify(talks)); full = false; } catch (e) { full = true; }
   }
@@ -407,7 +424,7 @@
     var out = [];
     list.forEach(function (t, i) {
       out.push('## Talk ' + (i + 1) + ', ' + t.at.slice(0, 16).replace('T', ' ') + ' UTC, ' + t.lasted + ' long', '');
-      if (t.from && t.from !== page.version) out.push('From page revision ' + t.from + '.', '');
+      if (t.from) out.push('From page revision ' + t.from + '.', '');
       out.push(t.text, '');
     });
     return out;
@@ -571,117 +588,26 @@
   noteBox.addEventListener('drop', function (e) { e.preventDefault(); });   // no images inside the text
 
   // part: zoom
-  // A tap on a screenshot, in the sheet or in the export, shows it as large as the screen allows.
+  // A tap on a screenshot shows it as large as the screen allows, with Copy image: an export is text
+  // and only names the screenshots, so each is pasted after it.
   var lens = document.createElement('dialog');
   lens.className = 'rv-zoom';
-  lens.innerHTML = '<button type="button" aria-label="Close">×</button><img alt="screenshot">';
+  lens.innerHTML = '<button type="button" aria-label="Close">×</button><img alt="screenshot"><button type="button" class="rv-copy-image">Copy image</button>';
   document.body.appendChild(lens);
   lens.addEventListener('click', function () { lens.close(); });
-  function zoom(src) { lens.querySelector('img').src = src; lens.showModal(); }
-
-  // part: export
-  // The comments as one text, for a person and for an agent: a title, a YAML block that says which
-  // page, version and source they are on, then one Markdown section per comment, in page order.
-  // The text can be edited before it is copied. Copy copies the text only, short enough for a
-  // chat message; each screenshot has a Copy of its own, to paste after it. Close review ends the
-  // review here too, so a long page need not be scrolled back to its top.
-  function yaml(s) { return JSON.stringify(String(s)); }   // a JSON string is a YAML string
-  function flat(s) { return s.replace(/\s+/g, ' '); }
-  function quoted(s) { return flat(s).trim(); }
-  function fence(s) {
-    var f = '~~~';
-    while (s.indexOf(f) >= 0) f += '~';
-    return f + 'text\n' + s.trim() + '\n' + f;
-  }
-  var exportVersion = '';   // the version being exported, when it is not this one
-  function shotName(i, k) { return 'review-r' + (exportVersion || page.version) + '-' + (i + 1) + '-' + (k + 1) + '.jpg'; }
-  function place(section, figure) {   // 'In “The memory” (#the-memory), section 2.1, figure 3'
-    var number = section ? sectionNumber(section.id) : '';
-    return (section && section.title ? 'In “' + section.title + '”' + (section.id ? ' (#' + section.id + ')' : '') : 'At the top') +
-      (number ? ', section ' + number : '') + (figure ? ', figure ' + figure : '');
-  }
-  function exportText(list, version, commit, spoken) {
-    // a chat shows a pasted text as Markdown: a yaml fence is a tidy box under the title.
-    // By default the comments of this version; History exports those of an older one, with the
-    // commit they were written on, and says which of them this version no longer has.
-    list = list || notes; version = version || page.version;
-    commit = commit === undefined ? page.commit || '' : commit;
-    spoken = spoken || talks;
-    var out = ['# Review of “' + page.title + '”, page revision ' + version, '',
-      '```yaml',
-      'format: nimib-review/6',
-      'title: ' + yaml(page.title),
-      'page: ' + yaml(location.origin + location.pathname),
-      'source: ' + yaml(page.source),
-      'version: ' + yaml(version),
-      'commit: ' + yaml(commit),
-      'exported: ' + yaml(new Date().toISOString()),
-      'comments: ' + list.length,
-      'talks: ' + spoken.length,
-      '```', ''];
-    list.forEach(function (n, i) {
-      var where = n.quote ? place(n.section, n.figure) : 'On the whole page';
-      out.push('## ' + (i + 1) + '. ' + where, '');
-      if (n.from && n.from !== version) out.push('From page revision ' + n.from + (n.commit ? ' (commit ' + n.commit + ')' : '') + '.', '');
-      if (n.quote) {
-        out.push('> ' + quoted(n.quote), '');
-        out.push('Around it: “…' + flat(n.prefix) + '⟦' + flat(n.quote) + '⟧' + flat(n.suffix) + '…”', '');
-        if (n.found === false) out.push('(Not found on the page any more.)', '');
-      }
-      // a comment kept from version 6 or before may still have a kind of its own
-      if (n.kind === 'cut' || (n.kind === 'replace' && !(n.replacement || '').trim())) out.push('Remove these words.', '');
-      else if (n.kind === 'replace') out.push('Replace with:', '', fence(n.replacement), '');
-      if (n.text) out.push(n.text, '');
-      if (n.images) out.push('Screenshots: ' + n.images.map(function (src, k) { return shotName(i, k); }).join(', '), '');
-    });
-    return out.concat(talkText(spoken)).join('\n');
-  }
-  var box = document.createElement('dialog');
-  box.className = 'rv-sheet rv-export';
-  box.innerHTML =
-    '<form method="dialog"><p class="rv-where">Export: edit it if you like, then copy it</p>' +
-    '<textarea rows="12" spellcheck="false"></textarea><div class="rv-shotlist"></div>' +
-    '<div class="rv-actions"><button value="history" class="rv-left">History</button>' +
-    '<button value="leave">Close review</button><button value="close">Close</button>' +
-    '<button value="copy" class="rv-save" autofocus>Copy</button></div></form>';
-  document.body.appendChild(box);
-  var area = box.querySelector('textarea');
-  var exportList = null;
-  function openExport(list, version, commit, spoken) {
-    if (current >= 0) leave();
-    exportList = list || null; exportVersion = list ? version : '';
-    area.value = exportText(list, version, commit, spoken);
-    shotList();
-    noZoom(true);
-    box.showModal();
-    area.scrollTop = 0;
-  }
-  box.addEventListener('close', function () { noZoom(false); });
-  function allShots() {
-    var all = [];
-    (exportList || notes).forEach(function (n, i) { (n.images || []).forEach(function (src, k) { all.push({ name: shotName(i, k), src: src }); }); });
-    return all;
-  }
-  function shotList() {   // each screenshot, with its own Copy: paste it in the chat after the text
-    var list = box.querySelector('.rv-shotlist');
-    var canCopy = !!(navigator.clipboard && window.ClipboardItem);
-    list.innerHTML = '';
-    var all = allShots();
-    list.hidden = !all.length;
-    all.forEach(function (shot) {
-      var row = document.createElement('div');
-      row.className = 'rv-shot';
-      row.innerHTML = '<img alt=""><span></span><button type="button">Copy image</button>';
-      row.querySelector('img').src = shot.src;
-      row.querySelector('img').addEventListener('click', function () { zoom(shot.src); });
-      row.querySelector('span').textContent = shot.name;
-      var b = row.querySelector('button');
-      b.hidden = !canCopy;
-      b.addEventListener('click', function () {
-        copied(b, navigator.clipboard.write([new ClipboardItem({ 'image/png': png(shot.src) })]));
-      });
-      list.appendChild(row);
-    });
+  lens.querySelector('.rv-copy-image').hidden = !(navigator.clipboard && window.ClipboardItem);
+  lens.querySelector('.rv-copy-image').addEventListener('click', function (e) {
+    e.stopPropagation();
+    var b = e.target, src = lens.querySelector('img').src;
+    navigator.clipboard.write([new ClipboardItem({ 'image/png': png(src) })])
+      .then(function () { say(b, 'Copied ✓'); }, function () { say(b, 'Blocked'); });
+  });
+  function say(button, word) {   // a button answers in its own place, for a moment
+    var label = button.dataset.label || button.textContent;
+    button.dataset.label = label;
+    button.textContent = word;
+    clearTimeout(button.saying);
+    button.saying = setTimeout(function () { button.textContent = label; }, 2000);
   }
   function png(src) {   // the clipboard takes PNG images everywhere, JPEG not always
     return new Promise(function (ok, ko) {
@@ -696,164 +622,124 @@
       img.src = src;
     });
   }
-  function copied(button, promise) {
-    var label = button.textContent;
-    return promise.then(function () {
-      button.textContent = 'Copied ✓';
-      setTimeout(function () { button.textContent = label; }, 1500);
-    }, function () { button.textContent = 'Blocked'; });
-  }
-  box.querySelector('form').addEventListener('submit', function (e) {
-    var act = e.submitter && e.submitter.value;
-    if (act === 'copy') {
-      e.preventDefault();
-      var button = e.submitter;
-      var fallback = function () { area.select(); document.execCommand('copy'); };
-      copied(button, navigator.clipboard ? navigator.clipboard.writeText(area.value).catch(fallback)
-                                         : Promise.resolve().then(fallback));
-    } else if (act === 'history') {
-      e.preventDefault();
-      box.close();
-      openHistory();
-    } else if (act === 'leave') {   // the end of a review: back to reading, from the bottom of the page too
-      setMode(false);
-    }
-  });
+  function zoom(src) { lens.querySelector('img').src = src; lens.showModal(); }
 
-  // part: history
-  // The versions of the page that have comments in this browser, this one first. The comments
-  // of an older version can be brought here (those whose words this version still has) or
-  // exported, with the commit they were written on; Export everything exports the comments of
-  // every version. Old versions are not pages: git keeps them. Clearing the comments of a
-  // version asks twice, with a second tap (confirm() is blocked inside an artifact).
-  var hist = document.createElement('dialog');
-  hist.className = 'rv-sheet rv-history';
-  hist.innerHTML =
-    '<form method="dialog"><p class="rv-where">History: the revisions of this page</p>' +
-    '<ol class="rv-versions"></ol>' +
-    '<div class="rv-actions"><button value="all" class="rv-left">Export everything</button>' +
-    '<button value="export">Export</button><button value="close" class="rv-save" autofocus>Close</button></div></form>';
-  document.body.appendChild(hist);
-  function stored() {   // the versions of this page that have comments in this browser
-    var found = {};
-    try {
-      for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i), m = k.match(/@v([^@]+)$/);
-        if (m && k.indexOf(PREFIX + page.page + '@v') === 0) found[m[1]] = read(k).length;
-        else if (m && k.indexOf(TALKS) === 0) found[m[1]] = found[m[1]] || 0;
+  // part: export
+  // The comments as one text, for a person and for an agent: a title, a YAML block that says which
+  // page, version and source they are on, then one Markdown section per comment, in page order.
+  // A press on Export copies all of it, and nothing opens: the reader edits it where it is pasted.
+  // The comments and talks of an older revision of the page that were never copied come along, each
+  // with the revision it was made on. Only when the browser refuses to copy does the text open, to
+  // be copied by hand.
+  function yaml(s) { return JSON.stringify(String(s)); }   // a JSON string is a YAML string
+  function flat(s) { return s.replace(/\s+/g, ' '); }
+  function quoted(s) { return flat(s).trim(); }
+  function fence(s) {
+    var f = '~~~';
+    while (s.indexOf(f) >= 0) f += '~';
+    return f + 'text\n' + s.trim() + '\n' + f;
+  }
+  function shotName(i, k) { return 'review-r' + page.version + '-' + (i + 1) + '-' + (k + 1) + '.jpg'; }
+  function place(section, figure) {   // 'In “The memory” (#the-memory), section 2.1, figure 3'
+    var number = section ? sectionNumber(section.id) : '';
+    return (section && section.title ? 'In “' + section.title + '”' + (section.id ? ' (#' + section.id + ')' : '') : 'At the top') +
+      (number ? ', section ' + number : '') + (figure ? ', figure ' + figure : '');
+  }
+  function exportText(list, spoken) {
+    // a chat shows a pasted text as Markdown: a yaml fence is a tidy box under the title.
+    var out = ['# Review of “' + page.title + '”, page revision ' + page.version, '',
+      '```yaml',
+      'format: nimib-review/6',
+      'title: ' + yaml(page.title),
+      'page: ' + yaml(location.origin + location.pathname),
+      'source: ' + yaml(page.source),
+      'version: ' + yaml(page.version),
+      'commit: ' + yaml(page.commit || ''),
+      'exported: ' + yaml(new Date().toISOString()),
+      'comments: ' + list.length,
+      'talks: ' + spoken.length,
+      '```', ''];
+    list.forEach(function (n, i) {
+      var where = n.quote ? place(n.section, n.figure) : 'On the whole page';
+      out.push('## ' + (i + 1) + '. ' + where, '');
+      if (n.from) out.push('From page revision ' + n.from + (n.commit ? ' (commit ' + n.commit + ')' : '') + '.', '');
+      if (n.quote) {
+        out.push('> ' + quoted(n.quote), '');
+        out.push('Around it: “…' + flat(n.prefix) + '⟦' + flat(n.quote) + '⟧' + flat(n.suffix) + '…”', '');
+        if (n.found === false) out.push('(Not found on the page any more.)', '');
       }
-    } catch (e) {}
-    return found;
-  }
-  function twice(button, label, act) {   // the first tap asks, the second does
-    if (button.dataset.sure === 'yes') { act(); return; }
-    button.dataset.sure = 'yes';
-    button.textContent = label;
-  }
-  function bringHere(version) {
-    // the comments of an old version that this version still has (their words, found with their
-    // context, or a comment on the whole page) move here; the others stay where they were
-    var key = PREFIX + page.page + '@v' + version, old = read(key), stay = [], moved = 0;
-    unmarkAll();
-    var idx = textIndex(), ids = notes.map(function (n) { return n.id; });
-    old.forEach(function (n) {
-      if (n.quote && !locate(n, idx)) { stay.push(n); return; }
-      while (ids.indexOf(n.id) >= 0) n.id = n.id + 'x';   // two ids made in the same millisecond
-      ids.push(n.id);
-      notes.push(n); moved++;
+      // a comment kept from version 6 or before may still have a kind of its own
+      if (n.kind === 'cut' || (n.kind === 'replace' && !(n.replacement || '').trim())) out.push('Remove these words.', '');
+      else if (n.kind === 'replace') out.push('Replace with:', '', fence(n.replacement), '');
+      if (n.text) out.push(n.text, '');
+      if (n.images) out.push('Screenshots: ' + n.images.map(function (src, k) { return shotName(i, k); }).join(', '), '');
     });
-    save();
+    return out.concat(talkText(spoken)).join('\n');
+  }
+  var COPIED = 'nimib-review-copied:' + page.page;   // when the last export of this page was copied
+  function waiting() {
+    // what older revisions of this page left in this browser and no export has copied yet, the
+    // newest revision first: [{ version, notes, talks }]
+    var since = '', found = {};
     try {
-      if (stay.length) localStorage.setItem(key, JSON.stringify(stay)); else localStorage.removeItem(key);
-    } catch (e) {}
-    drawAll(); show();
-    return { moved: moved, left: stay.length };
-  }
-  function talksOf(version) {
-    return read(TALKS + version).map(function (t) { t.from = version; return t; });
-  }
-  function exportAll() {
-    // every comment of this page in this browser, this version's first, then the older ones,
-    // newest first, each saying the version it was written on and whether it is still found
-    var counts = stored(), idx = textIndex(), list = [], spoken = talks.slice();
-    var versions = Object.keys(counts).filter(function (v) { return v !== page.version; })
-      .sort(function (a, b) { return (parseInt(b, 10) || 0) - (parseInt(a, 10) || 0); });
-    notes.forEach(function (n) { list.push(n); });
-    versions.forEach(function (v) {
-      read(PREFIX + page.page + '@v' + v).forEach(function (n) {
-        n.from = v;
-        if (n.quote) n.found = !!locate(n, idx);
-        list.push(n);
-      });
-      spoken = spoken.concat(talksOf(v));
-    });
-    hist.close();
-    openExport(list, page.version, page.commit || '', spoken);
-  }
-  function exportOld(version) {
-    var list = read(PREFIX + page.page + '@v' + version);
-    var idx = textIndex();
-    list.forEach(function (n) { n.from = version; if (n.quote) n.found = !!locate(n, idx); });
-    var commits = list.map(function (n) { return n.commit || ''; }).filter(function (c) { return c; });
-    hist.close();
-    openExport(list, version, commits.length ? commits[commits.length - 1] : '', talksOf(version));
-  }
-  function openHistory() {
-    var list = hist.querySelector('.rv-versions'), counts = stored();
-    var all = [{ n: page.version }];
-    Object.keys(counts).forEach(function (n) { if (n !== page.version) all.push({ n: n }); });
-    // this one first, then the others, newest first (a number from git, `12+` for a local build)
-    all.sort(function (a, b) {
-      if (a.n === page.version) return -1;
-      if (b.n === page.version) return 1;
-      return (parseInt(b.n, 10) || 0) - (parseInt(a.n, 10) || 0);
-    });
-    list.innerHTML = '';
-    all.forEach(function (v) {
-      var li = document.createElement('li'), n = counts[v.n] || 0, here = v.n === page.version;
-      var s = here ? talks.length : read(TALKS + v.n).length;
-      li.innerHTML = '<b></b> <span class="rv-date"></span> <span class="rv-n"></span>' +
-        '<span class="rv-old"><button type="button" value="bring">Bring here</button>' +
-        '<button type="button" value="export">Export</button></span>' +
-        '<button type="button" class="rv-danger">Clear</button>';
-      var old = li.querySelector('.rv-old');
-      old.hidden = here || !(n || s);
-      old.querySelector('[value="bring"]').hidden = !n;
-      old.querySelector('[value="bring"]').addEventListener('click', function (e) {
-        var r = bringHere(v.n);
-        openHistory();
-        var said = r.moved + ' brought here' + (r.left ? ', ' + r.left + ' not found: they stay on page revision ' + v.n : '');
-        hist.querySelector('.rv-where').textContent = 'History: ' + said;
-      });
-      old.querySelector('[value="export"]').addEventListener('click', function () { exportOld(v.n); });
-      li.querySelector('b').textContent = 'Page revision ' + v.n;
-      li.querySelector('.rv-date').textContent = here ? (page.updated || '') + ' · this one' : '';
-      li.querySelector('.rv-n').textContent = [n ? counted(n, 'comment') : '', s ? counted(s, 'talk') : ''].filter(Boolean).join(', ');
-      var b = li.querySelector('.rv-danger');
-      b.hidden = !(n || s);
-      b.addEventListener('click', function () {
-        twice(b, 'Delete ' + (n + s) + '?', function () {
-          try { localStorage.removeItem(PREFIX + page.page + '@v' + v.n); localStorage.removeItem(TALKS + v.n); } catch (e) {}
-          if (here) { notes = []; talks = []; leave(); drawAll(); show(); }
-          openHistory();
+      since = localStorage.getItem(COPIED) || '';
+      Object.keys(localStorage).forEach(function (k) {
+        [PREFIX + page.page + '@v', TALKS].forEach(function (start, i) {
+          var v = k.slice(start.length);
+          if (k.indexOf(start) !== 0 || v === page.version) return;
+          var fresh = read(k).filter(function (x) { return x.at > since; });
+          fresh.forEach(function (x) { x.from = v; });
+          if (!fresh.length) return;
+          found[v] = found[v] || { version: v, notes: [], talks: [] };
+          found[v][i ? 'talks' : 'notes'] = fresh;
         });
       });
-      list.appendChild(li);
-    });
-    hist.querySelector('.rv-where').textContent = 'History: the revisions of this page';
-    if (!hist.open) hist.showModal();
+    } catch (e) {}
+    return Object.keys(found).map(function (v) { return found[v]; })
+      .sort(function (a, b) { return (parseInt(b.version, 10) || 0) - (parseInt(a.version, 10) || 0); });
   }
-  hist.querySelector('form').addEventListener('submit', function (e) {
-    var act = e.submitter && e.submitter.value;
-    if (act === 'all') {
-      e.preventDefault();
-      exportAll();
-    } else if (act === 'export') {
-      e.preventDefault();
-      hist.close();
-      openExport();
+  function copyAll(button) {
+    if (current >= 0) leave();
+    var idx = textIndex(), list = notes.slice(), spoken = talks.slice();
+    waiting().forEach(function (old) {
+      old.notes.forEach(function (n) { if (n.quote) n.found = !!locate(n, idx); });
+      list = list.concat(old.notes);
+      spoken = spoken.concat(old.talks);
+    });
+    var text = exportText(list, spoken);
+    function done() {
+      try { localStorage.setItem(COPIED, new Date().toISOString()); } catch (e) {}
+      copiedAll = true;
+      show();
+      say(button, 'Copied ✓');
     }
-  });
+    function byHand() {   // no clipboard here (a page inside another may have none): the old way, then the text itself
+      area.value = text;
+      box.showModal();
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      if (ok) { box.close(); done(); }
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, byHand); else byHand();
+  }
+  function clearAll() {   // every comment and talk on this page, those of older revisions too
+    if (current >= 0) leave();
+    notes = []; talks = [];
+    try {
+      Object.keys(localStorage).forEach(function (k) {
+        if (k.indexOf(PREFIX + page.page + '@v') === 0 || k.indexOf(TALKS) === 0) localStorage.removeItem(k);
+      });
+    } catch (e) {}
+    full = false; copiedAll = false;
+    drawAll(); show();
+  }
+  var box = document.createElement('dialog');
+  box.className = 'rv-sheet rv-export';
+  box.innerHTML = '<form method="dialog"><p class="rv-where">This browser did not let the page copy. Copy the text from here.</p>' +
+    '<textarea rows="12" spellcheck="false" readonly></textarea><div class="rv-actions"><button class="rv-save">Close</button></div></form>';
+  document.body.appendChild(box);
+  var area = box.querySelector('textarea');
 
   var wasOn = false;
   try { wasOn = localStorage.getItem(MODE) === '1'; } catch (e) {}
