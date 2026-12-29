@@ -2181,9 +2181,11 @@
           "kind": "tooling",
           "title": "Four tools move to Nim",
           "gives": "The checks of big files and the counts of a release in the language of the library.",
-          "what": "The first moves that decision 0133 asks for: bigfiles, weigh, releases and effort, today in Python. bigfiles is written in the data folder of the post Which tools should be in Nim. releases and effort share the code that asks GitHub. The other four (the two that run the benchmark, crop and blink) wait until they need a change.",
+          "what": "The first moves that decision 0133 asks for: bigfiles, weigh, releases and effort, which were in Python. Each was run beside its Python version before that one went, and gave the same numbers. releases, effort and weigh share a module, asking.nim, which starts programs and asks GitHub. The other four (the two that run the benchmark, crop and blink) wait until they need a change.",
           "done_when": "Each of the four gives what the Python one gave: bigfiles the same lines on a repository with mistakes in it, effort the same effort.json with --no-github, weigh and releases the same numbers for the releases there were.",
-          "status": "started",
+          "status": "done",
+          "post": "which-tools-should-be-in-nim",
+          "pr": 432,
           "owner": "Decide which tools move to Nim"
         }
       ]

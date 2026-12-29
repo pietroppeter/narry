@@ -1,5 +1,5 @@
 ## Weight, docs/weight/index.html: what somebody downloads to use narry or to read its site, release by release. Its numbers are in
-## docs/data/weight.json, written by tools/weigh.py, which runs after a release (AGENTS.md, Steps).
+## docs/data/weight.json, written by tools/weigh.nim, which runs after a release (AGENTS.md, Steps).
 import std/[json, math, sequtils, strformat, strutils, times]
 import nimib
 import tabelline, tabelline/nimib
@@ -135,7 +135,7 @@ block:
 nbText: """
 ## How we weigh
 
-[tools/weigh.py](https://github.com/pietroppeter/narry/blob/main/tools/weigh.py) does it, in less than a minute. For each release it
+[tools/weigh.nim](https://github.com/pietroppeter/narry/blob/main/tools/weigh.nim) does it, in less than a minute. For each release it
 repeats the commands that nimble gives to git, on a copy that has only the tags of that day. We checked it against the real
 `nimble install narry` for 0.3.0, and the two agree within 1%. The sizes of the wheels are PyPI's.
 
