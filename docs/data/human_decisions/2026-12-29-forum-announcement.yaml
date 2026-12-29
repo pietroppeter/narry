@@ -1,0 +1,10 @@
+# A post for the announcement on the Nim forum: the material first.
+- at: 2026-12-29 17:40
+  phase: 7
+  about: posts
+  context: "The announcement of 0.3.0 had a draft and no films."
+  decision: "A devlog post that first holds the material: what to say, two screenshots of a phone, films of side quests and of how narry was built, and a place for two longer films. Pietro writes the announcement, and the post then shows it with its link."
+  kind: start
+  weight: own
+  toward: show
+  source: LXXjzXcJDXMUKWkKLHAW79

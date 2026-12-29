@@ -13,11 +13,13 @@ var elsewhere = {
   "nbHero": ("", "the top of a home page"), "nbPostDays": ("../devlog/", "the Devlog"), "nbKindFilter": ("../devlog/", "the Devlog"),
   "nbAppScriptJs": ("", "a figure whose JavaScript is compiled already"), "nbAppScriptLater": ("", "a large figure that few readers reach"),
   "nbHumanDecisions": ("../decisions/", "the post that ends a phase"),
+  "nbFilm": ("", "a post with a film or a screenshot"),
   "nbGallery": ("../side-quests/", "Side quests"),
   "nbLooks": ("", "a page that compares looks"), "nbLookSpecimen": ("", "a page that compares looks"), "nbFontSample": ("", "a page that compares looks"),
 }.toTable
 # >>> only narry
 elsewhere["nbHero"] = ("../", "the home page")
+elsewhere["nbFilm"] = ("../devlog/telling-the-forum/", "the post for the Nim forum")
 elsewhere["nbAppScriptLater"] = ("../", "the home page, for the snowflake")
 for name in ["nbLooks", "nbLookSpecimen", "nbFontSample"]: elsewhere[name] = ("../devlog/the-look-iterated/", "The look, iterated")
 # <<< only narry
