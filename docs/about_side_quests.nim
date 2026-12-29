@@ -1,7 +1,7 @@
 ## How side quests work, docs/about-side-quests/index.html: the guidelines for side quests, and the ones that
-## are planned (`along` in docs/data/roadmap.json). Kept up to date: the guidelines are a
+## are done (`along` in docs/data/roadmap.json); the planned ones are on the page Ideas. Kept up to date: the guidelines are a
 ## proposal that changes as side quests are done, in the pull request that learns something.
-import std/[strformat, strutils, tables, algorithm]
+import std/strformat
 import nimib
 import tabelline, tabelline/nimib
 import blocks, site
@@ -16,12 +16,12 @@ proc hasPost(slug: string): bool =
 nbInit
 nb.doc.filename = docsDir / "about-side-quests" / "index.html"
 nb.usePage(section = "How side quests work", title = "How side quests work · narry", homeHref = "../",
-           description = "Side quests of narry: playful and historical detours beside the roadmap, their guidelines and the planned ones.")
+           description = "Side quests of narry: playful and historical detours beside the roadmap, their guidelines, and the ones that are done.")
 
 nbTitle "", "How side quests work", """
 A side quest is a detour beside the [roadmap](../roadmap/): a post that uses the library for
 something interesting and playful, or that tells a piece of the history of arrays. The finished ones are
-on the page [Side quests](../side-quests/), with a picture each. This page has the guidelines, and the ones that are planned.
+on the page [Side quests](../side-quests/), with a picture each, and the planned ones on the page [Ideas](../ideas/#side-quests). This page has the guidelines.
 """
 
 nbToc
@@ -119,11 +119,11 @@ pull request.
    is carried out in the same pull request or filed: a rule in `AGENTS.md`, a decision record,
    a step of the roadmap that says which post found it, or a tool. "Nothing to change" is a fine
    answer, said plainly.
-9. **It may propose one more.** At most one side quest, added to the list below as planned, and only if it is better
+9. **It may propose one more.** At most one side quest, added as planned with its `idea` (where it comes from, why, what speaks for it and against it), and only if it is better
    than one that already waits there. Proposing none is a fine end.
 10. **How the next one is picked.** Five are *next up*, in order (`next` in the
     roadmap); the others wait in the pool. A quest says which steps of the phases it needs
-    (`needs`), and this page says whether it can start. The order prefers, in this order: a
+    (`needs`), and the page Ideas says whether it can start. The order prefers, in this order: a
     quest whose answer a coming build step needs; one that uses the library as a stranger
     would; one Pietro asked for; then variety, a historical one after two playful ones. The
     plan that opens a phase (decision 0050) picks the ones that run beside its steps. The
@@ -141,29 +141,14 @@ pull request.
 ## Planned, and done
 """
 
-# the status of every step of the phases, to say what a quest still waits for
-var stepStatus: Table[string, Status]
-for phase in loadRoadmap():
-  for s in phase.steps: stepStatus[s.id] = s.status
-
-proc waits(s: Step): string =
-  ## What the quest still waits for, or that it can start.
-  var open: seq[string]
-  for n in s.needs:
-    doAssert n in stepStatus, "roadmap.json: " & s.id & " needs " & n & ", which is not a step of a phase"
-    if stepStatus[n] != stDone: open.add "`" & n & "`"
-  if open.len == 0: "can start now" else: "waits for " & open.join(", ")
-
-proc questTable(steps: seq[Step], numbered = false) =
+proc questTable(steps: seq[Step]) =
   type Row = object
     quest, status: string
   var rows: seq[Row]
-  for i, s in steps:
+  for s in steps:
     let title = if s.post.len > 0 and hasPost(s.post): &"[**{s.title}**](../devlog/{s.post}/)" else: &"**{s.title}**"
     let owner = if s.owner.len > 0: &"<br>*Thread:* {s.owner}" else: ""
-    let place = if numbered: $(i + 1) & ". " else: ""
-    let wait = if s.status == stPlanned: &"<br>*{waits(s)}*" else: ""
-    rows.add Row(quest: &"{place}{title} · `{s.id}`<br>{s.what}{wait}{owner}", status: status(s.status))
+    rows.add Row(quest: &"{title} · `{s.id}`<br>{s.what}{owner}", status: status(s.status))
   let t = tabella(rows):
     colsLabel {"quest": "side quest, and what it does"}
     fmtMarkdown "quest"
@@ -172,32 +157,16 @@ proc questTable(steps: seq[Step], numbered = false) =
     optCssTheme()
   nbTable t
 
-var nextUp, pool, finished: seq[Step]
+var planned = 0
+var finished: seq[Step]
 for s in along.steps:
-  if s.status == stPlanned and s.next > 0: nextUp.add s
-  elif s.status == stPlanned: pool.add s
+  if s.status == stPlanned: inc planned
   else: finished.add s
-nextUp.sort(proc (a, b: Step): int = cmp(a.next, b.next))
 
 nbText: &"""
-{along.steps.len} side quests: {finished.len} done or under way, {nextUp.len} next, {pool.len} in the pool.
+{along.steps.len} side quests: {finished.len} done or under way, and {planned} planned. The planned ones are on the page [Ideas](../ideas/#side-quests):
+the short list first, then the pool, where ideas wait and from which the next list is picked. Most of the pool will not be done.
 
-### Next up
-
-The short list, in the order they will be taken. A quest that waits for a step of a phase is
-passed over until that step is done. The [Roadmap](../roadmap/) shows them in the phase under way.
-"""
-questTable(nextUp, numbered = true)
-
-nbText: """
-### The pool
-
-Proposed and not yet chosen, in no order. Most will not be done: the pool is where ideas wait,
-and where the next list is picked from.
-"""
-questTable(pool)
-
-nbText: """
 ### Done, or under way
 """
 questTable(finished)
