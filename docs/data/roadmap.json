@@ -2056,7 +2056,7 @@
           "done_when": "The page has a row for each release up to 0.3.0 and a card on the home page, one script writes its numbers, and a big file that nobody chose fails CI.",
           "status": "done",
           "owner": "Check how heavy narry's repository is",
-          "pr": "PRNUMBER"
+          "pr": "428"
         },
         {
           "id": "look-page",
