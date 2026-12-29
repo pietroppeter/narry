@@ -104,7 +104,7 @@ Three figures needed more care:
 
 The film of [Guess the digit you draw](../guess-the-digit-you-draw/) never began: the figure did not wake up. It was not the film's fault. The page asked for the file of narry 0.2.1, and since
 28 December the site has only the one of 0.3.0. So on the real site the figure had not worked for a day, and none of our checks saw it, because a missing file inside a figure is not
-a broken link. Changing one number mended it.
+a broken link. It works again, and every figure now takes the file's name from one place, so the next release cannot leave one behind.
 
 ## What it costs
 """
