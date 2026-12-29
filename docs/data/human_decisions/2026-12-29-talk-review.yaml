@@ -55,3 +55,11 @@
   kind: review
   weight: own
   source: JDGLQyo7Dr4btjA7iZDGPZ
+- at: 2026-12-29 22:41
+  phase: 7
+  about: docs
+  context: "The review mode was explained only to the agents. A reader's comments on a page are a way to contribute."
+  decision: "A page explains the review mode, and the home page links it. A review goes in a GitHub issue, which an agent can read. Signing in with GitHub from the page, to send it by itself, comes later."
+  kind: steer
+  weight: own
+  source: SdR9ARJrS1gZebMhhWiUPJ

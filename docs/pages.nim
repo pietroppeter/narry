@@ -34,6 +34,8 @@ const sitePages* = [
            what: "Every change to narry, release by release: what is new for a program, and every pull request, with a search."),
   SitePage(group: "Follow the work", title: "Roadmap", href: "roadmap/", kind: nkReference,
            what: "The phases, their steps, who is working on each and when each is done."),
+  SitePage(group: "Follow the work", title: "How to review a page", href: "review-a-page/", kind: nkReference,
+           what: "Every page of this site can be commented on, in writing or by voice. How to do it, and where to send your comments."),
   SitePage(group: "How it is made", title: "Decisions", href: "decisions/", kind: nkDone,
            what: "The design choices behind narry: for each one, what we chose, why, and what follows from it."),
   SitePage(group: "How it is made", title: "Human decisions", href: "human-decisions/", kind: nkDone,
