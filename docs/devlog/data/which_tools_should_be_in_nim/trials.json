@@ -1,0 +1,5 @@
+{
+ "about": "Two tools tried in Nim beside the Python ones, on the cloud machine with 4 cores, 29 December 2026. Seconds. bigfiles: the middle of 5 runs, and of 3 for the first run in Nim, which compiles into an empty folder. blink: all 32 films of the home page, the middle of 3 runs; its compiling, with -d:release into an empty folder, was timed once.",
+ "bigfiles": {"python": 0.10, "nim_first": 1.37, "nim_again": 0.43},
+ "blink": {"python": 5.56, "nim": 6.96, "compile": 13.9, "films": 32}
+}

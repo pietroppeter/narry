@@ -104,10 +104,13 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   there first, and it never holds up a step of a phase. It adds nothing to `src/`: what it
   needs and the library lacks is a toy in the post's own data folder. **A finished quest gets a square on the page *Side quests***: a picture (`tools/clips/tiles.js`, `crop.py`)
   and a line in `docs/made.nim`, or the site does not build. The page *How side quests work*
-  (`docs/about_side_quests.nim`) has the guidelines and the planned ones; both change as we learn:
+  (`docs/about_side_quests.nim`) has the guidelines, and the page *Ideas* the planned ones; both change as we learn:
   update the page in the pull request that learns something about side quests. **A finished quest proposes at most one new one**, only if it is
   better than one already in the pool, and **the list is cleaned up at the plan and at the milestone of each phase**: alike quests are merged and answered ones dropped
   (Pietro, 26 December 2026). A planned quest does not leave for having waited (Pietro, 27 December 2026). What leaves goes to `docs/data/side_quests_gone.json`, with its reason.
+- **An idea is written down when somebody has it** (Pietro, 29 December 2026), once, in `docs/data/roadmap.json`: under `ideas` when it has no place on the roadmap, or as a planned step or side quest.
+  Its `idea` has `on`, `from`, `why`, `good` and `bad`: where it comes from, why it came up, and what speaks for it and against it, in plain words. Leave `why` out when nobody wrote it down: never guess it.
+  `part` is `site` for an idea about the pages or the way we work. The page *Ideas* (`docs/ideas.nim`) shows what is not started. An idea that starts moves into a phase, with its text.
 - **A release** (decision 0077): bump `narry.nimble`, `src/narry/version.nim`, `.claude-plugin/plugin.json` and `tests/test_version.nim`, add the
   section of `CHANGELOG.md`, read the lines of the page *Changelog* since the release before and rewrite the ones that are not clear alone, run `nim r tools/installcheck.nim` and `sh tools/lengi.sh`, and merge. The pull request that raises the version rehearses the release: the workflow *Rehearsal* installs the package with nimble on five systems, and
   *Python wheels* each wheel, and *Ready-made libraries* builds and tries the library for C. `vX.Y.Z` is tagged on a green
@@ -137,6 +140,9 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   smaller. A film is an MP4, not a GIF, wherever an MP4 plays.
 - The work must survive a session reset. What a later session needs is in the repository (this
   file, the roadmap, the devlog, decision records), not in a chat.
+- **A tool is written in Nim, unless it needs something that Nim cannot reach** (decision 0133; the post *Which tools should be in Nim*). Python, when it asks a Python library (NumPy, SciPy, scikit-learn) or reads Python code; JavaScript, when it
+  works inside a browser; shell, when it only starts other programs, or runs before Nim is installed. A tool that is not in Nim says why in its first comment. One that this rule would put in Nim moves when it next needs a real change, and the old
+  one goes only when both give the same output. This is about `tools/`: a script in a post's data folder can be in any language.
 
 ## The stage
 
@@ -988,7 +994,8 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   weight.nim            the page Weight: what somebody downloads, release by release, from data/weight.json (written by tools/weigh.py)
   data/human_decisions/ his decisions, in YAML: classes.yaml, and a file per step that recorded some
   side_quests.nim       the page Side quests: what they made, a picture each, on the shelves of made.nim
-  about_side_quests.nim the page How side quests work: guidelines, and the planned ones
+  about_side_quests.nim the page How side quests work: guidelines, and the ones that are done
+  ideas.nim             the page Ideas: what could be done and is not started, from data/roadmap.json
   two_compilers.nim     the page Nim 2 and Nimony: what differs, as we find it
   in_python.nim         the page narry in Python, from python/README.md
   playground.nim        the page Playground; playground/ has its programs, what Python knows of the page, and the worker that runs it
@@ -1168,7 +1175,7 @@ nbSave
   `docs/figures/`, out of the folder of the post that had it first. After a change there, `node docs/devlog/data/one_slider_for_every_figure/browser.mjs press docs` presses every control of the built site (a minute).
 - No remote assets: fonts, scripts and styles are in `docs/assets/`. `-d:singleFile` inlines
   them, for a page that must work alone.
-- A living page (home, user guide, narry in Python, playground, roadmap, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, the look, how the home page is made, decisions, human decisions, effort, weight, changelog, this one)
+- A living page (home, user guide, narry in Python, playground, roadmap, ideas, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, the look, how the home page is made, decisions, human decisions, effort, weight, changelog, this one)
   is kept up to date and reads its data from `docs/data/`. A new living page gets a line in `sitePages` (`docs/pages.nim`): its card on the home page and its line in `llms.txt`, in the group of the question a reader brings: *Play with it*, *Use it*, *Follow the work* or *How it is made*.
 - Every link leads somewhere. Pages are served as `<name>/index.html`, so a post links the
   roadmap as `../../roadmap/` and another post as `../<slug>/`. After building the pages,
