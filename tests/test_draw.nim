@@ -154,6 +154,16 @@ proc run() {.canFail.} =
   assert occurrences(beside, "class=\"sign\"") == 2 and occurrences(beside, "<g class=\"ghost") == 12
   assert occurrences(beside, "<g class=\"tile t11") == 1   # only 23 is the strongest
 
+  # they stand on one middle line: the tiles of a table of 2 rows start half a tile lower than those of 3,
+  # and the sign is in the middle of the higher one
+  let table = reshape(arange(6), @[2, 3])
+  let level = drawBeside(@[strided(table), strided(matrixTranspose(table))], @["∙"], drawOptions(arrows = false))
+  assert has(level, "<rect x=\"4\" y=\"13\"") and has(level, "<rect x=\"115\" y=\"1\"")
+  assert has(level, "<text x=\"100\" y=\"46\" class=\"sign\"")
+  # the name of the axis over one column is wider than the column, and has its place
+  assert has(drawBeside(@[strided(column)], @[], drawOptions()), "viewBox=\"0 0 200 ")
+  assert has(drawBeside(@[strided(table), strided(table), strided(column)], @["+", "="], drawOptions()), "viewBox=\"0 0 331 ")
+
 try:
   run()
 except ArrayError as e:

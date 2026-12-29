@@ -133,6 +133,11 @@ nbCode:
   import narry/draw
 
   let table = reshape(arange(24), [4, 6])
+  echo drawText(table)
+
+nbText: """
+`drawText` answers with plain text, for a terminal. `draw` answers with a picture, as SVG. On this site a block called `nbFigure` shows that picture, with a caption and the code that made it: [The look](look/#pictures) has more about it.
+"""
 
 nbFigure "Twenty-four numbers, read as four rows of six.":
   draw(table)

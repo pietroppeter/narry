@@ -8,6 +8,7 @@ site's Decisions page).
 
 - **The Arraymancer backend is faster**, with the same answers: arrays are no longer copied between it and the CPU backend, a row beside a table takes a faster loop, and
   with `-d:openmp` a few numbers no longer start every thread. A program needs no edit.
+- **`drawBeside` puts arrays and signs on one middle line**, with the same space on both sides of a sign, and no longer cuts the name of the axis over an array of one column.
 
 ## 0.3.0 (28 December 2026)
 
