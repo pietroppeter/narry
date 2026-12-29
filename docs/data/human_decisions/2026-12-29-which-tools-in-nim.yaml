@@ -1,0 +1,29 @@
+# Small tools in Python, and a rule for the language of a tool.
+- at: 2026-12-29 23:00
+  phase: 7
+  about: framework
+  context: "Reading the code that weighs the repository, he saw that it is in Python, as other small tools are."
+  decision: "Find out whether there is a reason or it was only convenient, list all the tools in a post, and prefer Nim for a small tool where it is as good."
+  kind: start
+  weight: own
+  toward: nim
+  source: 57DEa3oeC7LzshyeZYYcDg
+- at: 2026-12-29 23:00
+  phase: 7
+  about: framework
+  context: "The analysis had just been started."
+  decision: "There should be a rule that says when a tool is in Python and when in Nim."
+  kind: rule
+  weight: own
+  record: "0133"
+  source: NP8PY6wMWPPjpJtGtuuC2Y
+- at: 2026-12-29 23:29
+  phase: 7
+  about: framework
+  context: "The post listed the tools and proposed the rule, with four of the eight moves now and the others at their next change."
+  decision: "Yes to the rule, and the four move to Nim now."
+  kind: rule
+  weight: ok
+  toward: nim
+  record: "0133"
+  source: XnZxz1EXGxXnrSTiD4ja9M

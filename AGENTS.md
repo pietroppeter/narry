@@ -140,6 +140,9 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   smaller. A film is an MP4, not a GIF, wherever an MP4 plays.
 - The work must survive a session reset. What a later session needs is in the repository (this
   file, the roadmap, the devlog, decision records), not in a chat.
+- **A tool is written in Nim, unless it needs something that Nim cannot reach** (decision 0133; the post *Which tools should be in Nim*). Python, when it asks a Python library (NumPy, SciPy, scikit-learn) or reads Python code; JavaScript, when it
+  works inside a browser; shell, when it only starts other programs, or runs before Nim is installed. A tool that is not in Nim says why in its first comment. One that this rule would put in Nim moves when it next needs a real change, and the old
+  one goes only when both give the same output. This is about `tools/`: a script in a post's data folder can be in any language.
 
 ## The stage
 
