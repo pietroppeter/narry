@@ -7,7 +7,7 @@ import board
 const
   recipe = staticRead("guess.py")
   home = "../../assets/pyodide/"
-  wheels = ["scikit-learn", "narry-0.2.1-py3-none-pyemscripten_2026_0_wasm32.whl"]   # scikit-learn brings NumPy, SciPy, joblib and threadpoolctl
+  wheels = ["scikit-learn", "narry-0.3.0-py3-none-pyemscripten_2026_0_wasm32.whl"]   # scikit-learn brings NumPy, SciPy, joblib and threadpoolctl
   welcome = "<text x=\"160\" y=\"165\">Draw a digit here, as large as you like</text>"
   asleep = "It is still asleep."
 

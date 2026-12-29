@@ -490,8 +490,8 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   the line `# Python`, so that a reader sees which language it is. When the Python imports narry, call `narryInPython()` first: it compiles
   this repository's (six seconds).
 - **The home page is for who uses narry** (Pietro, 27 and 28 December 2026). Its top wastes no height: a title, a line of plain facts, no buttons, and `nbHero`'s
-  band of squares, which moves slowly; a tap makes a square large, with its words and the way to its page. A side quest with a good picture gets a square
-  there (`tools/clips/tiles.js`, `crop.py`; `films.sh` for one that moves), which shows what narry computed, in light colours. The page *How the home page is made* (`docs/hero.nim`) has the decisions behind the band and how to change it: a change to the top of the page changes it too. Then what narry is, by what each phase brought, with
+  band of squares, which moves slowly; a tap makes a square large, with its words and the way to its page. Each finished side quest has one square there
+  (`docs/index.nim`; a picture by `tools/clips/tiles.js` and `crop.py`), which shows what narry computed, and a short film when it has a figure that moves (a few words in `tools/clips/films.js`, then `films.sh NAME`). A few films play at a time, at random. The page *How the home page is made* (`docs/hero.nim`) has the decisions behind the band and how to change it: a change to the top of the page changes it too. Then what narry is, by what each phase brought, with
   arrays drawn by `draw`: a phase that brings something new to a user adds its section. Then how to install it, and how it was built, with the
   phases and their coloured squares, as on the Roadmap. A short part on speed says that being the fastest is not narry's goal, and gives the numbers of the last run.
 - **An operator is a function under another name** (`src/narry/operators.nim`): `a + b`
@@ -931,7 +931,7 @@ tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drif
   conformance.nim       the referee's cases on every backend, and the promotion table
   coverage.py           writes docs/data/coverage.json from the standard's stubs (uv)
   installcheck.nim      installs the package with nimble and runs the referee and the guide's examples on the installed copy, on the three targets
-  clips/                the pictures and the short films of the home page's band: tiles.js and crop.py, films.sh, film.js, snowman.js
+  clips/                the pictures and the short films of the home page's band: tiles.js and crop.py, films.js (what each film does), film.js, films.sh, snowman.js
   bench/                the benchmark: bench.nim (the cases), bench.py (the same in NumPy), run.py (builds, runs, writes docs/data/bench/<label>.json); programs.nim, programs.py and whole.py, the same for whole programs (docs/data/whole/)
   apidoc.nim            the API as data, from the source; --check keeps the Reference honest
   arraymancer.sh        nim with the Arraymancer backend: fetches Arraymancer, gives the flags

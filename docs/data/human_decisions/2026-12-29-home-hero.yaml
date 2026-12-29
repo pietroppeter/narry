@@ -34,3 +34,18 @@
   weight: own
   reverses: "the full turn around the snowman"
   source: 9q1nmeDUU6a5Si5BY8XuMp
+- at: 2026-12-29 19:13
+  phase: 7
+  about: look
+  context: "The band had 24 squares from 16 of the 42 side quests, and four of them moved."
+  decision: "Animate about all the side quests, but only some at a time, at random; with a mouse over a square, the others stop."
+  kind: design
+  weight: own
+- at: 2026-12-29 19:13
+  phase: 7
+  about: docs
+  context: "The top of the home page had a page that explains it, still a draft, and no article."
+  decision: "Yes to the page that is kept up to date, and an article on making the top of the home page better."
+  kind: steer
+  weight: own
+  toward: living

@@ -9,7 +9,7 @@ const laps = {}; let then = performance.now();
 const lap = name => { const now = performance.now(); laps[name] = now - then; then = now; };
 const wheels = readFileSync(files + "packages.sha256", "utf8").trim().split("\n").map(l => files + l.split("  ")[1]);
 const python = await loadPyodide(); lap("python");
-await python.loadPackage([...wheels, files + "narry-0.2.1-py3-none-pyemscripten_2026_0_wasm32.whl"], { messageCallback() {}, checkIntegrity: false }); lap("packages");
+await python.loadPackage([...wheels, files + "narry-0.3.0-py3-none-pyemscripten_2026_0_wasm32.whl"], { messageCallback() {}, checkIntegrity: false }); lap("packages");
 python.runPython(readFileSync(here + "/guess.py", "utf8")); lap("imports");
 python.globals.set("text", readFileSync(here + "/drawings.txt", "utf8"));
 python.runPython("X, y = read(text)"); lap("read");

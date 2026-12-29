@@ -395,6 +395,8 @@ h3.numbered::before { content: counter(section) "." counter(part) "\2002"; color
 .band img, .band video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .band li a:focus-visible img { padding: 4px; }
 .band video { position: absolute; inset: 0; }
+.band li video { opacity: 0; transition: opacity .4s; }
+.band li video.on { opacity: 1; }
 /* the card has its last size and place at once; --from is the way back to its square, --words how tall the words are */
 .band .card { position: absolute; top: 0; left: 0; z-index: 2; display: flex; height: 100%; cursor: zoom-out; color: var(--ink); transform: var(--from); transform-origin: 0 0; }
 .band .card, .band .picture, .band .words { will-change: transform; transition: transform .34s cubic-bezier(.4,0,.2,1); }
