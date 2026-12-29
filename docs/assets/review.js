@@ -748,5 +748,6 @@
 
   var wasOn = false;
   try { wasOn = localStorage.getItem(MODE) === '1'; } catch (e) {}
+  if (new URLSearchParams(location.search).has('review')) wasOn = true;   // a link to page/?review opens the review
   setMode(wasOn);
 })();

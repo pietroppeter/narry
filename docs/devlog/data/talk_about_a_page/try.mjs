@@ -131,6 +131,13 @@ await page.tap(does('talk')); await rest(60);
 await page.evaluate(() => { const v = window.voices.at(-1); v.onerror({ error: 'not-allowed' }); v.onend(); });
 assert.match(await page.textContent('.rv-heard'), /refused/); await shot('7-refused');
 await page.tap(does('told')); assert.ok(await page.isVisible(does('add')));
+// a link that opens the review at a heading: words that come at once belong to that section
+const heading = await page.evaluate(() => [...document.querySelectorAll('main h2[id], h2[id]')].at(1).id);
+await page.goto(url + '?review#' + heading); await rest(300);
+assert.ok(await page.isVisible(does('talk')), 'the review is open'); await page.tap(does('talk')); await rest(40);
+await hear('at once'); await hear('at once I speak', true); await page.tap(does('talk')); await rest(300);
+await page.tap(does('export')); await rest(100);
+const placed = (await text()).split('### 1. ')[1]; assert.ok(placed && !placed.startsWith('At the top'), placed);
 const wide = await page.evaluate(() => [...document.querySelectorAll('.rv-bar, .rv-panel')].every(e => e.hidden || e.getBoundingClientRect().right <= innerWidth));
 assert.ok(wide); assert.deepEqual(errors, []);
 await browser.close(); console.log('all passed');

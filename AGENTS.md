@@ -1183,6 +1183,7 @@ nbSave
 - The bar and the comment's box float, can be dragged, and are placed in what is really in sight (`movable`): on a phone the keyboard covers half the page and Safari
   pushes what is fixed at its top out of sight. Nothing floats over a page that is not being reviewed, except in a browser where
   *✎ on every page*, beside the button of an open review, was ticked: it is off for every reader.
+- A link to `page/?review` opens the page with its review open: use it for a preview Pietro is to comment on.
 - The page *How to review a page* (`docs/reviewing.nim`) explains all this to a reader, and the home page's *I like it, what now?* links it. A review is sent as a GitHub issue (Pietro, 29 December 2026). A change to the review mode changes that page too.
 - **Export copies everything in one press** (Pietro, 29 December 2026): no window opens, and he edits the text where he pastes it. *Clear* then appears, to empty the page. What an older revision of the page left in the browser and was never copied comes along.
 - After a change there, `node docs/devlog/data/talk_about_a_page/try.mjs PAGE.html` tries all of it at a phone's size, with a stand-in for the voice (15 seconds). A real voice is tried on a phone.

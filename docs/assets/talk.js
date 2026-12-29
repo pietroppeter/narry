@@ -63,7 +63,10 @@
         parts.push(now);
         return;
       }
-      if (!now) { now = { where: 'At the top', sees: '', t: talk.began, text: [], taps: [] }; parts.push(now); }
+      if (!now) {   // words that came before the first look was placed belong to what was on the screen when it began
+        var first = talk.marks.filter(function (m) { return m.kind === 'view'; })[0] || { where: 'At the top', sees: '' };
+        now = { where: first.where, sees: first.sees, t: talk.began, text: [], taps: [] }; parts.push(now);
+      }
       if (piece.words) now.text.push(piece.words);
       else { now.text.push('[tap ' + piece.mark.n + ']'); now.taps.push(piece.mark); }
     });
