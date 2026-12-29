@@ -59,7 +59,7 @@ nbHero "❄️ Fun with arrays, everywhere 👑", """
 A [Nim](https://nim-lang.org) array library that follows the [Python array API standard](https://data-apis.org/array-api/latest/) and lets you plug in any backend (for example [Arraymancer](https://github.com/mratsim/Arraymancer)).
 
 Runs with Nim 2 (to C and to JavaScript), with [Nimony](https://github.com/nim-lang/nimony), and as a [Python library](in-python/), in [PyScript](devlog/narry-in-pyscript/) too.
-""", "All of these were made with narry. Tap a square to see what it is, then its button to open the page. Tap anywhere else to make it small again.", @[
+""", "Scientific, playful, historical side quests made with narry. Tap a square to see what it is, then its button to open the page. Tap anywhere else to make it small again.", @[
   Tile(name: "julia", title: "A map of Julia sets", href: d & "a-map-of-julia-sets/", moves: true,
        what: "Put a finger on the Mandelbrot set: every point of it has a picture of its own, and this is one of them."),
   Tile(name: "life", title: "The game of life", href: d & "game-of-life-on-an-array/", moves: true,
@@ -150,9 +150,26 @@ nbAppScript "band_app.nim"
 nbToc(tfolded = true)
 
 nbText: """
+## What are arrays?
+
+Arrays are the foundation of scientific computing. An array is a table of numbers with one or more axes: a sound has one, a grey picture has two, colour adds a third and a film a fourth
+([Why so many dimensions?](devlog/why-many-dimensions/)).
+
+Some of our side quests asked where arrays come from, and what they are good for:
+
+- **They have two beginnings.** In 1956 Fortran gave an array its place in memory. In 1962 Kenneth Iverson's notation, which became the language APL, treated a whole array as one value, to add or to sum
+  ([The first arrays](devlog/the-first-arrays/)).
+- **You write an operation once, for all the numbers.** In Python that is also faster: to multiply a million numbers by another million, a list took 35 times longer than an array ([Why arrays?](devlog/why-arrays/)).
+- **Python got its array in 1995, and then had two that did not work together.** Travis Oliphant joined them in NumPy, whose version 1.0 came out in 2006 ([How NumPy started](devlog/how-numpy-started/)). Today one in nine of the
+  most downloaded Python packages needs NumPy ([Where arrays are used](devlog/where-arrays-are-used/)).
+- **The old programs still work.** We wrote the examples of [Iverson's lecture of 1979](devlog/iversons-examples-run-again/) and of the [Fortran standard of 1991](devlog/fortran-90-in-plain-sight/) again with narry, and got the same
+  answers.
+
+The others are among the side quests, under [What an array is, and who had the idea](side-quests/#what-an-array-is-and-who-had-the-idea).
+
 ## What is narry?
 
-An array is a table of numbers: a photo, a sound, the results of an experiment. narry has the functions to cut arrays, combine them and compute with them.
+narry is a library of arrays for Nim. It has the functions to cut arrays, combine them and compute with them.
 
 We did not have to invent these functions, or guess what they should answer:
 

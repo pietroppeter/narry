@@ -143,7 +143,7 @@ the page does not build.
 
 ## The rest of the page
 
-Under the band the sections go from what narry is to how to use it: what it is, with arrays drawn by narry itself; Python; things to play with; how fast it is; why and how it was built;
+Under the band the sections go from what an array is to how to use narry: what arrays are and where they come from, with links to the historical side quests; what narry is, with arrays drawn by narry itself; Python; things to play with; how fast it is; why and how it was built;
 how to install it; the pages for users; what to do next. How it was built comes before how to use it because the aim today is to earn trust by being transparent.
 """
 

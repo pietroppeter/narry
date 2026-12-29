@@ -49,3 +49,11 @@
   kind: steer
   weight: own
   toward: living
+- at: 2026-12-29 20:04
+  phase: 7
+  about: docs
+  context: "The home page opened with what narry is, and gave an array one sentence."
+  decision: "Start with a short section on what arrays are, with what the historical side quests taught and links to them; the words under the squares say that they are side quests."
+  kind: review
+  weight: own
+  source: Vr9tS5qfzsPLAFHyNsdKuh
