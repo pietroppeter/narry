@@ -15,6 +15,8 @@ const sitePages* = [
            what: "The phases, their steps, who is working on each and when each is done."),
   SitePage(group: "Follow the work", title: "Side quests", href: "side-quests/", kind: nkWarning,
            what: "Playful and historical detours beside the roadmap: the guidelines, and the ones planned."),
+  SitePage(group: "Follow the work", title: "Changelog", href: "changelog/", kind: nkReference,
+           what: "Every change, release by release: what is new for a program, and every pull request, with a search."),
   SitePage(group: "How it is made", title: "Decisions", href: "decisions/", kind: nkDone,
            what: "Every choice a later session could make another way, short and dated."),
   SitePage(group: "How it is made", title: "Human decisions", href: "human-decisions/", kind: nkDone,

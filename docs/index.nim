@@ -2,7 +2,7 @@
 import std/[algorithm, json, os, strformat, strutils]
 import nimib
 import tabelline, tabelline/nimib
-import blocks, site, python, benchmarks
+import blocks, site, made, python, benchmarks
 import devlog/data/narry_0_1/app as flake
 from review import nbVersion, newNbVersion
 import narry
@@ -59,64 +59,117 @@ nbHero "❄️ Fun with arrays, everywhere 👑", """
 A [Nim](https://nim-lang.org) array library that follows the [Python array API standard](https://data-apis.org/array-api/latest/) and lets you plug in any backend (for example [Arraymancer](https://github.com/mratsim/Arraymancer)).
 
 Runs with Nim 2 (to C and to JavaScript), with [Nimony](https://github.com/nim-lang/nimony), and as a [Python library](in-python/), in [PyScript](devlog/narry-in-pyscript/) too.
-""", "All of these were made with narry. Tap a square to see what it is, then its button to open the page. Tap anywhere else to make it small again.", @[
-  Tile(name: "rings", title: "Drawing with distances", href: d & "drawing-with-distances/",
-       what: "Shapes from one function: how far is the nearest edge? The rings are the answer, point by point."),
-  Tile(name: "julia", title: "A map of Julia sets", href: d & "a-map-of-julia-sets/",
+""", &"Scientific, playful, historical side quests ({finishedQuests().len} of them) made with narry. Tap a square to see what it is, then its button to open the page. Tap anywhere else to make it small again.", @[
+  Tile(name: "julia", title: "A map of Julia sets", href: d & "a-map-of-julia-sets/", moves: true,
        what: "Put a finger on the Mandelbrot set: every point of it has a picture of its own, and this is one of them."),
   Tile(name: "life", title: "The game of life", href: d & "game-of-life-on-an-array/", moves: true,
        what: "Cells that live and die by two rules. The whole board moves at once, with no loop over the cells. Play it on the page."),
   Tile(name: "town", title: "A town of arrays", href: d & "a-town-of-arrays/", moves: true,
        what: "Houses, firs and mountains, all of them tables of points, built in your browser from one number. Turn the town around."),
-  Tile(name: "formula", title: "Type a formula, see its landscape", href: d & "type-a-formula/",
+  Tile(name: "first", title: "The first arrays", href: d & "the-first-arrays/",
+       what: "Fortran gave the array a place in memory in 1956, and Iverson gave it a meaning in 1962. Each word we use has a date."),
+  Tile(name: "formula", title: "Type a formula, see its landscape", href: d & "type-a-formula/", moves: true,
        what: "Write a formula of x and y, and it becomes a land with hills and seas, which moves under your fingers."),
   Tile(name: "roots", title: "Roots that fly", href: d & "roots-that-fly/", moves: true,
        what: "Twenty numbers in a row, and one tiny change that makes ten of them leave the line. Move the slider and watch."),
-  Tile(name: "mandelbrot", title: "A Mandelbrot set, broadcast", href: d & "a-mandelbrot-set-broadcast/",
-       what: "The most famous picture in mathematics, from a row, a column and two lines of narry. Tap to go into it."),
-  Tile(name: "valley", title: "A valley drawn with distances", href: d & "drawing-with-distances/",
-       what: "A snowy valley to walk around in. There is no model of it anywhere: one function says how far things are."),
-  Tile(name: "ball", title: "Rays through a glass ball", href: d & "rays-through-a-glass-ball/",
-       what: "Why does a ball of glass turn the world upside down? Follow the light, and go around it with a finger."),
-  Tile(name: "floor", title: "A crystal's first tiles", href: d & "how-snow-crystals-grow/",
-       what: "How much water each tile of a growing snow crystal holds. At 1 it freezes."),
-  Tile(name: "membrane", title: "How a drum bends", href: d & "two-drums-that-sound-the-same/",
-       what: "A drum's skin, bent in one of the ways it likes to swing. You may know it: it is the logo of MATLAB."),
-  Tile(name: "deep", title: "A Mandelbrot set inside another", href: d & "a-map-of-julia-sets/",
-       what: "Go on zooming and there is a small one inside. The page goes on after the computer's numbers run out of digits."),
-  Tile(name: "stars", title: "Name that tune", href: d & "name-that-tune/",
-       what: "A few seconds of an old song under noise, and a program that says which one. It keeps the brightest points, like stars."),
-  Tile(name: "land", title: "A land made of waves", href: d & "a-town-of-arrays/",
-       what: "Many waves, long and short, added up: that makes mountains, a lake and the valley where the town stands."),
-  Tile(name: "digit", title: "Guess the digit you draw", href: d & "guess-the-digit-you-draw/",
-       what: "Draw a digit with a finger. Python, in the page, says which one it is and which strokes convinced it."),
-  Tile(name: "heal", title: "Heal a picture", href: d & "heal-a-picture/",
-       what: "Lose nine pixels in ten and get most of the picture back: each missing one becomes the mean of its neighbours."),
-  Tile(name: "rainbow", title: "A rainbow from one drop", href: d & "a-rainbow-from-one-drop/",
-       what: "Bend each ray in a drop of rain, count where they land, and there is the rainbow, with the second one above it."),
-  Tile(name: "modes", title: "Two drums, one sound", href: d & "two-drums-that-sound-the-same/",
+  Tile(name: "modes", title: "Two drums, one sound", href: d & "two-drums-that-sound-the-same/", moves: true,
        what: "Two drums of different shapes that make the same sound. Hit them on the page and listen."),
-  Tile(name: "crystal", title: "How snow crystals grow", href: d & "how-snow-crystals-grow/",
+  Tile(name: "guns", title: "The game of life, on a GPU", href: d & "the-game-of-life-on-a-gpu/", moves: true,
+       what: "The same game on 600,000 cells, where all of them ask their neighbours at the same moment. Draw on it."),
+  Tile(name: "ball", title: "Rays through a glass ball", href: d & "rays-through-a-glass-ball/", moves: true,
+       what: "Why does a ball of glass turn the world upside down? Follow the light, and go around it with a finger."),
+  Tile(name: "iverson", title: "Iverson's examples, run again", href: d & "iversons-examples-run-again/",
+       what: "In 1979 Kenneth Iverson hoped that others would try his examples in other languages. Here are twenty-four of them."),
+  Tile(name: "shader", title: "What is a shader?", href: d & "what-is-a-shader/", moves: true,
+       what: "A function that is told where a pixel is and answers with its colour. Type one, and your graphics card paints it."),
+  Tile(name: "line", title: "Watch a line learn", href: d & "watch-a-line-learn/", moves: true,
+       what: "Put points on the page, and a line learns to part them, one small step at a time."),
+  Tile(name: "mandelbrot", title: "A Mandelbrot set, broadcast", href: d & "a-mandelbrot-set-broadcast/", moves: true,
+       what: "The most famous picture in mathematics, from a row, a column and two lines of narry. Tap to go into it."),
+  Tile(name: "pictures", title: "Pictures of an array", href: d & "pictures-of-an-array/", moves: true,
+       what: "How people have drawn an array and its memory, and the same pictures made in Nim. Three of them answer when pressed."),
+  Tile(name: "valley", title: "A valley drawn with distances", href: d & "drawing-with-distances/", moves: true,
+       what: "A snowy valley to walk around in. There is no model of it anywhere: one function says how far things are."),
+  Tile(name: "stars", title: "Name that tune", href: d & "name-that-tune/", moves: true,
+       what: "A few seconds of an old song under noise, and a program that says which one. It keeps the brightest points, like stars."),
+  Tile(name: "crystal", title: "How snow crystals grow", href: d & "how-snow-crystals-grow/", moves: true,
        what: "It grows from one tile of ice, by a few rules. Grow one of your own on the page."),
-  Tile(name: "drop", title: "Light in a drop of water", href: d & "a-rainbow-from-one-drop/",
-       what: "Light goes in, bounces once and comes back, mostly at the same angle. That angle is where you see the rainbow."),
-  Tile(name: "twins", title: "Where the digits run out", href: d & "a-map-of-julia-sets/",
-       what: "Zoom far enough, and a computer's numbers run out of digits: the picture falls into blocks. The post shows a way on."),
-  Tile(name: "globe", title: "What happens in a snow globe", href: d & "what-happens-in-a-snow-globe/",
+  Tile(name: "cache", title: "A product that fits the cache", href: d & "a-product-that-fits-the-cache/", moves: true,
+       what: "How to multiply two tables fast: cut them in blocks that fit the processor's own small memory. Step through it."),
+  Tile(name: "rainbow", title: "A rainbow from one drop", href: d & "a-rainbow-from-one-drop/", moves: true,
+       what: "Bend each ray in a drop of rain, count where they land, and there is the rainbow, with the second one above it."),
+  Tile(name: "digit", title: "Guess the digit you draw", href: d & "guess-the-digit-you-draw/", moves: true,
+       what: "Draw a digit with a finger. Python, in the page, says which one it is and which strokes convinced it."),
+  Tile(name: "magnets", title: "Fortran 90, in plain sight", href: d & "fortran-90-in-plain-sight/",
+       what: "The examples printed in its standard of 1991, next to narry. One of them, about magnets, does not do what it says."),
+  Tile(name: "planet", title: "A planet lost, and found", href: d & "a-planet-lost-and-found/", moves: true,
+       what: "In 1801 a new planet was lost behind the sun. Find its orbit from its nineteen sightings, and where to look for it."),
+  Tile(name: "globe", title: "What happens in a snow globe", href: d & "what-happens-in-a-snow-globe/", moves: true,
        what: "Shake it: every flake is a row of a table, pushed by the water. On a phone it feels how you hold it."),
-  Tile(name: "sound", title: "A sound as a picture", href: d & "a-sound-as-a-picture/",
+  Tile(name: "ladybird", title: "Why so many dimensions?", href: d & "why-many-dimensions/", moves: true,
+       what: "A grey picture has two axes, colour adds a third, a film a fourth. Press each one and see what it is for."),
+  Tile(name: "few", title: "A picture in few numbers", href: d & "a-picture-in-few-numbers/", moves: true,
+       what: "Every picture is a sum of simple ones, a column times a row each. Add them one at a time until you see the lighthouse."),
+  Tile(name: "numpy", title: "How NumPy started", href: d & "how-numpy-started/",
+       what: "Python had two kinds of array that could not work together, until one person spent a year and a half joining them."),
+  Tile(name: "crank", title: "A snowflake with a crank", href: d & "a-snowflake-with-a-crank/", moves: true,
+       what: "Turn a crank and a snow crystal grows, in black and white pixels. The same program runs on a Playdate, a small game console."),
+  Tile(name: "missing", title: "A number that is not there", href: d & "a-number-that-is-not-there/", moves: true,
+       what: "Three ways to say that a value is missing. Tap a day of the week to lose its temperature, and see what each mean says."),
+  Tile(name: "why", title: "Why arrays?", href: d & "why-arrays/", moves: true,
+       what: "What a list of numbers cannot do, and an array built from nothing on three days of temperatures."),
+  Tile(name: "flakes", title: "What is the sound of snow?", href: d & "what-is-the-sound-of-snow/", moves: true,
+       what: "It squeaks, it rings and it hushes. Three old studies done again with arrays, and you can listen to each."),
+  Tile(name: "heal", title: "Heal a picture", href: d & "heal-a-picture/", moves: true,
+       what: "Lose nine pixels in ten and get most of the picture back: each missing one becomes the mean of its neighbours."),
+  Tile(name: "strides", title: "Are smaller strides faster?", href: d & "are-smaller-strides-faster/",
+       what: "The same numbers added by rows and by columns. Which is faster depends on how many there are."),
+  Tile(name: "playground", title: "A playground in Python", href: d & "a-playground-in-python/", moves: true,
+       what: "Short programs in Python, to change and run in the page. One of them grows this crystal."),
+  Tile(name: "webassembly", title: "A backend in WebAssembly", href: d & "a-backend-in-webassembly/",
+       what: "NumPy's functions for JavaScript, wrapped to work under narry. They pass every test that narry has."),
+  Tile(name: "sound", title: "A sound as a picture", href: d & "a-sound-as-a-picture/", moves: true,
        what: "Two seconds of music as a table of time by pitch, to see and to hear. Then erase the bass."),
-  Tile(name: "packard", title: "Packard's crystal of 1984", href: d & "how-snow-crystals-grow/",
-       what: "One of the first snow crystals ever grown in a computer: a tile freezes when exactly one neighbour is ice."),
+  Tile(name: "proofs", title: "Proofs that run", href: d & "proofs-that-run/",
+       what: "Proofs whose every line is a program. We ran them on random arrays, to see where a computer gives another answer."),
+  Tile(name: "nan", title: "Not a number, a biography", href: d & "not-a-number-a-biography/", moves: true,
+       what: "The only number that is not equal to itself: where it comes from, and what it does to a sort."),
+  Tile(name: "walk", title: "A walk made from numbers", href: d & "a-walk-made-from-numbers/", moves: true,
+       what: "Steps in the snow, made from 130 numbers of a recording. Can you hear which walk is real?"),
+  Tile(name: "oneloop", title: "A plugin that knows arrays", href: d & "a-plugin-that-knows-arrays/",
+       what: "A small program that the compiler runs on our formulas: it turns twelve operations into one loop."),
+  Tile(name: "temporary", title: "What does a + b * c cost?", href: d & "what-does-a-plus-b-times-c-cost/",
+       what: "A library makes a whole new array at each step. We measured what that costs, and three ways around it."),
+  Tile(name: "pyscript", title: "narry in PyScript", href: d & "narry-in-pyscript/", moves: true,
+       what: "Python runs in a web page too, and narry with it. Type a program and press Run."),
+  Tile(name: "small", title: "The price of a small array", href: d & "the-price-of-a-small-array/",
+       what: "Adding ten numbers to ten numbers takes seventy times longer than the loop alone. Where does the time go?"),
 ]
 nbAppScript "band_app.nim"
 
 nbToc(tfolded = true)
 
 nbText: """
+## What are arrays?
+
+Arrays are the foundation of scientific computing. An array is a table of numbers with one or more axes: a sound has one, a grey picture has two, colour adds a third and a film a fourth
+([Why so many dimensions?](devlog/why-many-dimensions/)).
+
+Some of our side quests asked where arrays come from, and what they are good for:
+
+- **They have two beginnings.** In 1956 Fortran gave an array its place in memory. In 1962 Kenneth Iverson's notation, which became the language APL, treated a whole array as one value, to add or to sum
+  ([The first arrays](devlog/the-first-arrays/)).
+- **You write an operation once, for all the numbers.** In Python that is also faster: to multiply a million numbers by another million, a list took 35 times longer than an array ([Why arrays?](devlog/why-arrays/)).
+- **Python got its array in 1995, and then had two that did not work together.** Travis Oliphant joined them in NumPy, whose version 1.0 came out in 2006 ([How NumPy started](devlog/how-numpy-started/)). Today one in nine of the
+  most downloaded Python packages needs NumPy ([Where arrays are used](devlog/where-arrays-are-used/)).
+- **The old programs still work.** We wrote the examples of [Iverson's lecture of 1979](devlog/iversons-examples-run-again/) and of the [Fortran standard of 1991](devlog/fortran-90-in-plain-sight/) again with narry, and got the same
+  answers.
+
+The others are among the side quests, under [What an array is, and who had the idea](side-quests/#what-an-array-is-and-who-had-the-idea).
+
 ## What is narry?
 
-An array is a table of numbers: a photo, a sound, the results of an experiment. narry has the functions to cut arrays, combine them and compute with them.
+narry is a library of arrays for Nim. It has the functions to cut arrays, combine them and compute with them.
 
 We did not have to invent these functions, or guess what they should answer:
 

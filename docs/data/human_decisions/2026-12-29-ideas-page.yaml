@@ -16,3 +16,11 @@
   kind: design
   weight: own
   source: 6e8wkzUwimADBb4KN4D315
+- at: 2026-12-29 22:58
+  phase: 7
+  about: scope
+  context: "nimble downloads the whole repository, 25 MB with the site, to install less than 2 MB of code."
+  decision: "Better fixed in nimble itself; a second repository with only the package if we need it. Keep one repository for now, and write it down as an idea."
+  kind: steer
+  weight: own
+  source: QN5A6m79wpqubZ6Z5AMWNB
