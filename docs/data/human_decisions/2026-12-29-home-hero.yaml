@@ -57,3 +57,12 @@
   kind: review
   weight: own
   source: Vr9tS5qfzsPLAFHyNsdKuh
+- at: 2026-12-29 20:06
+  phase: 7
+  about: docs
+  context: "The words under the squares said that they are side quests, and not how many."
+  decision: "Say how many side quests there are, and count them when the page is built."
+  kind: review
+  weight: own
+  toward: living
+  source: LNAWvaeos2TTabniGpuoP3

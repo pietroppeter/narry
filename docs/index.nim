@@ -2,7 +2,7 @@
 import std/[algorithm, json, os, strformat, strutils]
 import nimib
 import tabelline, tabelline/nimib
-import blocks, site, python, benchmarks
+import blocks, site, made, python, benchmarks
 import devlog/data/narry_0_1/app as flake
 from review import nbVersion, newNbVersion
 import narry
@@ -59,7 +59,7 @@ nbHero "❄️ Fun with arrays, everywhere 👑", """
 A [Nim](https://nim-lang.org) array library that follows the [Python array API standard](https://data-apis.org/array-api/latest/) and lets you plug in any backend (for example [Arraymancer](https://github.com/mratsim/Arraymancer)).
 
 Runs with Nim 2 (to C and to JavaScript), with [Nimony](https://github.com/nim-lang/nimony), and as a [Python library](in-python/), in [PyScript](devlog/narry-in-pyscript/) too.
-""", "Scientific, playful, historical side quests made with narry. Tap a square to see what it is, then its button to open the page. Tap anywhere else to make it small again.", @[
+""", &"Scientific, playful, historical side quests ({finishedQuests().len} of them) made with narry. Tap a square to see what it is, then its button to open the page. Tap anywhere else to make it small again.", @[
   Tile(name: "julia", title: "A map of Julia sets", href: d & "a-map-of-julia-sets/", moves: true,
        what: "Put a finger on the Mandelbrot set: every point of it has a picture of its own, and this is one of them."),
   Tile(name: "life", title: "The game of life", href: d & "game-of-life-on-an-array/", moves: true,

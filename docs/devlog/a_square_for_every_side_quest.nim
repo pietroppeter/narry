@@ -49,7 +49,8 @@ each, and 26 side quests had none.
 
 ## One square each
 
-Now there are {squares} squares, one for each finished side quest. The page about the band compares the two lists when it is built, and stops when a finished quest is missing.
+Now there are {squares} squares, one for each finished side quest. The page about the band compares the two lists when it is built, and stops when a finished quest is missing. The line under the squares says how many side quests
+there are, and that number is counted from the same list.
 
 The side quests about history or about speed have drawings and no figure to press: a family tree of arrays, a chart of times. Their squares stay still. They stand between squares that move,
 which helps both.
