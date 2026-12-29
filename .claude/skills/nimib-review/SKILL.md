@@ -1,6 +1,6 @@
 ---
 name: nimib-review
-description: Use when a review export from a nimib page is pasted in the chat (Markdown with a YAML block or front matter holding `format: nimib-review/1` to `/6`), to apply each comment to the page's source and close the review round.
+description: Use when a review export from a nimib page is pasted in the chat (Markdown with a YAML block or front matter holding `format: nimib-review/1` to `/5`), to apply each comment to the page's source and close the review round.
 metadata:
   status: draft
 ---
@@ -33,24 +33,17 @@ text into changes.
     sentence around it.
   A `/3` to `/5` export may still hold one of these, from a comment written on an older version.
 - `From page revision 7 (commit a1b2c3d).` (`From version 7` in older exports) under a heading (`/5`): the comment was written on an older
-  version than the export's, and kept in the browser. An export brings along what older versions left there and no export had copied. Check it before you apply it: see step 2.
+  version than the export's, and kept in the browser (History's **Export** or **Export
+  everything**). Check it before you apply it: see step 2.
 - `> quote` is the exact text the reader selected, as the page shows it, whitespace collapsed.
   `Around it: “…before ⟦quote⟧ after…”` gives the words around it, to tell apart a quote found
   more than once. `(#id)` is the anchor of the heading the quote is under.
 - `Screenshots: review-r2-3-1.jpg, ...` (`review-v2-...` in older exports) names images that go with the export: the reviewer
-  pastes the text, then attaches each image (a tap on it in the comment's box shows it large, with *Copy image*, or from
+  pastes the text, then attaches each image (copied with *Copy image* in the export, or from
   the phone's photos), in the same message or the next ones. Look at them before changing
   anything: they often show what the words can't (a layout, a zoom, a colour). If they are
   named but missing, ask for them. An export of version 3 may end with `## Screenshots, small`
   (data-URL images): decode them to look, and don't keep that section in the saved round.
-- `talks: 1` (`/6`) says that the reviewer also spoke. Each talk is a section `## Talk n`, after the comments, with a part for each
-  place they looked at: the words as the browser heard them, `[tap 2]` where they tapped or selected something, and a line that says
-  what tap 2 was. Read it so:
-  - The words are speech recognition: names come out wrong (*nimarray* for narry, *memory* for Nimony) and there are few full stops. Read for
-    the meaning, and ask when a wish is unclear.
-  - A tap may stand a few words early or late. Match "this" and "here" with the nearest tap that makes sense, and the place likewise.
-  - A talk holds thinking aloud, reading aloud and changes of mind: the last word on a thing counts. Take out each wish, list them
-    numbered in the reply with the words they came from, and then do them as you would comments.
 - The text may have been edited by hand before it was sent: trust what it says over the format.
 - `(Not found on the page any more.)`: the text changed after the comment was written. Apply it
   where it still makes sense, or ask.

@@ -41,6 +41,8 @@ page. It began as [narry](https://github.com/pietroppeter/narry)'s, without what
 - **The title of a pull request is its line on the page *Changelog***, so it says what changed. The page reads the merged pull requests from git
   (`docs/changes.nim`); `docs/data/changelog.json` corrects a title or a kind. A title is read alone: say what is different now, and for whom; if answers were wrong, say so. Read it again just before the merge, and all of them before a release. What changes for a program also goes in `CHANGELOG.md`, under *Unreleased*.
 - The work must survive a session reset: what a later session needs is in the repository, not in a chat.
+- **A tool is written in Nim, unless it needs something that Nim cannot reach**: Python, when it asks a Python library or reads Python code; JavaScript, when it works inside a
+  browser; shell, when it only starts other programs, or runs before Nim is installed. A tool that is not in Nim says why in its first comment.
 
 ## Decisions
 
@@ -125,9 +127,8 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
 
 ## Review mode
 
-- Every page has **✎ Review**: Pietro selects text, comments, and exports the comments as Markdown with a YAML block (`format: nimib-review/6`).
-  When such an export is pasted in a chat, follow the skill `.claude/skills/nimib-review/`. In a talk, speech comes out with wrong words, so read it for the sense, and a mark such as `[tap 2]` can stand a few words
-  away from what was meant: the list of taps says what was tapped.
+- Every page has **✎ Review**: Pietro selects text, comments, and exports the comments as Markdown with a YAML block (`format: nimib-review/5`).
+  When such an export is pasted in a chat, follow the skill `.claude/skills/nimib-review/`.
 
 ## Tone, privacy, and handing work over
 

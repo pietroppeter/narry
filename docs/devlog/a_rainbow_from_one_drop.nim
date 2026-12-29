@@ -80,7 +80,7 @@ nbHowMade """
 nbText: &"""
 What came out of it:
 
-- **The rainbow is a crowd.** Light comes back from a drop at every angle up to {one(red1)} degrees. At the end of that range many rays go nearly the same way, and there the sky is bright.
+- **The rainbow is where many rays leave the drop at nearly the same angle.** Light comes back from a drop at every angle up to {one(red1)} degrees, but most of it close to that largest angle, so the sky is bright there.
 - **Each colour has its own circle.** Blue bends a little more than red, so its circle is smaller: {one(blue1)} degrees against {one(red1)}.
 - **The second bow comes from two bounces.** It stands at {one(red2)} degrees for red and {one(blue2)} for blue, so its colours are turned round, and between the two bows the sky is darker.
 - **It is one short program of formulas on whole tables**, the same on Nim, in the browser and on Nimony, and it needed nothing that narry does not have.
@@ -114,7 +114,7 @@ There is a formula for the edge, too. With *k* bounces, the ray that turns back 
 nbMath("h = \\sqrt{1 - \\frac{n^2 - 1}{k\\,(k + 2)}}", "*n* is the index and *k* the number of bounces. For water and one bounce, *h* is 0.86.")
 
 nbText: """
-The tracer was never told. For all 36 colours and both bows, its angle and the formula's agree to a ten-thousandth of a degree.
+The tracer does not use this formula: it only follows the rays. Still, for all 36 colours and both bows, its angle and the formula's agree to a ten-thousandth of a degree.
 
 ## Counting where the light lands
 

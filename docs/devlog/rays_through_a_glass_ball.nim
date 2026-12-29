@@ -123,7 +123,7 @@ The eye is on the right, beyond the points.
 nbText: &"""
 Straight through the middle nothing bends, so the ray from the top of the tree goes on downwards, and the one from the foot goes on upwards. The ball gathers the other rays around these two. So behind the ball there is a small picture of the tree on its head, hanging in the air, and that is what we look at.
 
-How far behind? Optics books have a formula for rays near the axis: `n / (2 (n - 1))` radii from the middle. For glass that is 1.5, half a radius outside the ball. The tracer was never told, so we can ask it:
+How far behind? Optics books have a formula for rays near the axis: `n / (2 (n - 1))` radii from the middle. For glass that is 1.5, half a radius outside the ball. The tracer does not use this formula: it only follows the rays. So we can check one against the other:
 """
 
 nbCode:
