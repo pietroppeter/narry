@@ -1,0 +1,18 @@
+# The page Ideas.
+- at: 2026-12-29 19:08
+  phase: 7
+  about: targets
+  context: "Choosing the words at the end of a video: narry runs in a browser, but has no package for JavaScript or TypeScript."
+  decision: "There should probably be a package for TypeScript: an idea, with no date."
+  kind: steer
+  weight: own
+  toward: wider
+  source: E9xiE5aoi1xi7jfU52P3nP
+- at: 2026-12-29 19:09
+  phase: 7
+  about: docs
+  context: "Ideas were spread over the roadmap: open questions of a phase, steps that wait, side quests not chosen."
+  decision: "Track the ideas in one place, each with where it comes from, why it came up, why it could be good and why it could be bad. Keep the ideas for the library apart from the pool of side quests."
+  kind: design
+  weight: own
+  source: 6e8wkzUwimADBb4KN4D315

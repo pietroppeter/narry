@@ -348,7 +348,7 @@ So an array *interface* library has a perfect reference to build on, and its fir
 So I can be very ambitious now, and a niche language like Nim can get an ecosystem. I said, okay, let's try to do scikit-learn. It depends on SciPy, and SciPy depends on NumPy. That's the gist.
 """
 
-let phases = loadRoadmap().atAGlance("roadmap/", sideQuests = "about-side-quests/", unfold = true)
+let phases = loadRoadmap().atAGlance("roadmap/", sideQuests = "ideas/#side-quests", unfold = true)
 var stepsDone, questsDone = 0
 for phase in phases:
   for step in phase.steps: stepsDone += ord(step.status == stDone)

@@ -104,10 +104,13 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   there first, and it never holds up a step of a phase. It adds nothing to `src/`: what it
   needs and the library lacks is a toy in the post's own data folder. **A finished quest gets a square on the page *Side quests***: a picture (`tools/clips/tiles.js`, `crop.py`)
   and a line in `docs/made.nim`, or the site does not build. The page *How side quests work*
-  (`docs/about_side_quests.nim`) has the guidelines and the planned ones; both change as we learn:
+  (`docs/about_side_quests.nim`) has the guidelines, and the page *Ideas* the planned ones; both change as we learn:
   update the page in the pull request that learns something about side quests. **A finished quest proposes at most one new one**, only if it is
   better than one already in the pool, and **the list is cleaned up at the plan and at the milestone of each phase**: alike quests are merged and answered ones dropped
   (Pietro, 26 December 2026). A planned quest does not leave for having waited (Pietro, 27 December 2026). What leaves goes to `docs/data/side_quests_gone.json`, with its reason.
+- **An idea is written down when somebody has it** (Pietro, 29 December 2026), once, in `docs/data/roadmap.json`: under `ideas` when it has no place on the roadmap, or as a planned step or side quest.
+  Its `idea` has `on`, `from`, `why`, `good` and `bad`: where it comes from, why it came up, and what speaks for it and against it, in plain words. Leave `why` out when nobody wrote it down: never guess it.
+  `part` is `site` for an idea about the pages or the way we work. The page *Ideas* (`docs/ideas.nim`) shows what is not started. An idea that starts moves into a phase, with its text.
 - **A release** (decision 0077): bump `narry.nimble`, `src/narry/version.nim`, `.claude-plugin/plugin.json` and `tests/test_version.nim`, add the
   section of `CHANGELOG.md`, run `nim r tools/installcheck.nim` and `sh tools/lengi.sh`, and merge. The pull request that raises the version rehearses the release: the workflow *Rehearsal* installs the package with nimble on five systems, and
   *Python wheels* each wheel, and *Ready-made libraries* builds and tries the library for C. `vX.Y.Z` is tagged on a green
@@ -969,7 +972,8 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   effort.nim            the page Effort: what each release took, the agents and Pietro, from data/effort/ (written by tools/effort.py)
   data/human_decisions/ his decisions, in YAML: classes.yaml, and a file per step that recorded some
   side_quests.nim       the page Side quests: what they made, a picture each, on the shelves of made.nim
-  about_side_quests.nim the page How side quests work: guidelines, and the planned ones
+  about_side_quests.nim the page How side quests work: guidelines, and the ones that are done
+  ideas.nim             the page Ideas: what could be done and is not started, from data/roadmap.json
   two_compilers.nim     the page Nim 2 and Nimony: what differs, as we find it
   in_python.nim         the page narry in Python, from python/README.md
   playground.nim        the page Playground; playground/ has its programs, what Python knows of the page, and the worker that runs it
