@@ -284,6 +284,9 @@ pre:has(+ pre.nb-output) { margin-bottom: 0; border: 1px solid var(--line); bord
 body pre + pre.nb-output { margin-top: 0; border-radius: 0 0 var(--sheet) var(--sheet); }
 figure.diagram:has(+ pre.drawn) { margin-bottom: 0; border-radius: var(--sheet) var(--sheet) 0 0; }
 pre.drawn { margin-top: 0; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 var(--sheet) var(--sheet); }
+/* the same when both are typed in Markdown: a fence of code, then a fence of `text` with what it prints */
+pre:has(> code:not(.text)):has(+ pre > code.text) { margin-bottom: 0; border: 1px solid var(--line); border-bottom: 0; border-radius: var(--sheet) var(--sheet) 0 0; }
+pre:has(> code:not(.text)) + pre:has(> code.text) { margin-top: 0; border: 1px solid var(--line); border-radius: 0 0 var(--sheet) var(--sheet); background: var(--surface); }
 /* the colours of code: a role's colour, `--code-share` of it in the ink (more at night) */
 .hljs-keyword, .hljs-meta { color: color-mix(in oklab, var(--secondary) var(--code-share), var(--ink)); font-weight: 600; }
 .hljs-string { color: color-mix(in oklab, var(--success) var(--code-share), var(--ink)); }
@@ -428,6 +431,9 @@ details.fold > summary::-webkit-details-marker { display: none; }
 details.fold > summary::before { content: "▸"; color: var(--secondary); transition: transform .15s ease; }
 details.fold[open] > summary::before { transform: rotate(90deg); }
 details.fold[open] > summary { border-bottom: 1px dashed var(--line); margin-bottom: .8rem; }
+/* folds in a row are one list, and a fold right under a table hangs from it: one line between the two, no gap */
+:is(details.fold, .tabella):has(+ details.fold) { margin-bottom: 0; }
+:is(details.fold, .tabella) + details.fold { margin-top: 0; border-top: 0; }
 /* a fold right under a picture says something about that picture (nbHowMade, nbMermaid), so the two are one sheet: no gap, one border around,
    words with the picture's own margin, and code from edge to edge. The program of an interactive figure (nbAppScript) may stand between the two. */
 figure:is(.diagram, .interactive):is(:has(+ details.fold), :has(+ script + details.fold)) { margin-bottom: 0; border-radius: var(--sheet) var(--sheet) 0 0; }
@@ -440,6 +446,8 @@ figure + details.fold > pre, figure + script + details.fold > pre { margin: 0; m
 figure + details.fold > summary + pre, figure + script + details.fold > summary + pre { border-top: 0; }
 figure + details.fold > pre:last-child, figure + script + details.fold > pre:last-child { border-bottom: 0; }
 figure + details.fold > :is(summary, pre) + :not(pre), figure + script + details.fold > :is(summary, pre) + :not(pre) { padding-top: .75rem; margin-top: 0; }
+figure + details.fold:has(+ details.fold), figure + script + details.fold:has(+ details.fold) { margin-bottom: 1rem; }
+figure + details.fold + details.fold, figure + script + details.fold + details.fold { border-top: 1px solid var(--line); }
 
 /* the chain: one tile per step; it glows purple while it is built and turns to malachite when done */
 .pipeline { display: flex; flex-wrap: wrap; gap: .5rem .35rem; margin: 1.4rem 0; padding: 0; list-style: none; font: 600 .82rem var(--display); }
