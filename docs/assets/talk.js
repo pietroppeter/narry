@@ -11,10 +11,16 @@
 //     where: function (element, y) -> string,  the words for a place: a section, a figure
 //     say: function (text) {},                 what to show while it listens
 //     change: function (talk) {},              the talk so far, to keep: { at, language, lasted, taps, text }
-//     done: function (talk, problem) {}        it ended; talk is null when nothing was said or tapped
+//     done: function (talk, problem) {},       it stopped; talk is null when nothing was said or tapped
+//     before: function () -> number            how many taps earlier talks of this page have, to count on from there
 //   });
 //   talker.start(); talker.stop(); talker.talking(); talker.language(); talker.nextLanguage();
+//   talker.listening()                         false while it waits for the last words after stop()
+//   talker.forget()                            the next start begins a new talk
 //   talker.point(what, where, { x, y })        something else the reader pointed at, such as a selection
+//
+// After stop(), start() goes on with the same talk, as often as one likes: its taps keep their squares and
+// their numbers. A talk ends with forget(), or when the page is left.
 //
 // A tap inside an element with data-no-talk, such as the buttons of the tool that uses this, is not noted.
 //
@@ -156,12 +162,15 @@
     var KEY = 'nimib-talk-language', language = languages[0];
     try { if (languages.indexOf(localStorage.getItem(KEY)) >= 0) language = localStorage.getItem(KEY); } catch (e) {}
     var talk = null, rec = null, on = false, session = null, failures = 0, waiting = 0, ending = 0, kept = 0;
+    var worked = false, tries = 0, any = false;   // the microphone has worked on this page; starts that gave nothing; words since the last start
 
-    function wrong(what) { if (talk) talk.trouble.push({ t: Date.now(), what: what }); }
+    function now(t) { return (t || Date.now()) - talk.away; }   // the talk's own time, without its pauses
+
+    function wrong(what) { if (talk) talk.trouble.push({ t: now(), what: what }); }
     function made() {
       if (!talk.phrases.length && !talk.marks.some(function (m) { return m.kind === 'tap'; })) return null;
       return { at: new Date(talk.began).toISOString(), language: talk.languages.join(', '),
-        lasted: clock((talk.ended || Date.now()) - talk.began),
+        lasted: clock((talk.ended || now()) - talk.began),
         taps: talk.marks.filter(function (m) { return m.kind === 'tap'; }).length, text: compose(talk) };
     }
     function keep() {   // now and then, so that a reload does not lose what was said
@@ -173,7 +182,7 @@
 
     function heard(s, i, text, final) {
       text = text.trim();
-      var p = s.phrases[i], t = Date.now();
+      var p = s.phrases[i], t = now();
       if (!text) return;   // Safari sometimes ends a phrase with nothing: keep the last guess
       if (p && !final) {
         // Safari may start a phrase over after a pause and drop what it had: keep both
@@ -214,11 +223,15 @@
       session = mine;
       var r = rec = new Recognition();
       r.lang = language; r.continuous = true; r.interimResults = true;
-      r.onstart = function () { if (on && !talk.phrases.length) options.say('Listening: scroll, speak, tap'); };
+      r.onstart = r.onaudiostart = function () {
+        if (mine !== session) return;
+        mine.started = worked = true;
+        if (on && !any) options.say('Listening: scroll, speak, tap');
+      };
       r.onresult = function (e) {
         if (!talk || mine !== session) return;
-        mine.results++;
-        failures = 0;
+        mine.results++; mine.started = worked = any = true;
+        failures = tries = 0;
         for (var i = e.resultIndex; i < e.results.length; i++) heard(mine, i, e.results[i][0].transcript, e.results[i].isFinal);
         keep();
       };
@@ -233,44 +246,82 @@
           'network': 'The speech service did not answer. Is the phone online?',
           'language-not-supported': 'This language is not available for speech here.'
         }[e.error] || '';
-        if (mine.help && e.error !== 'network') on = false;
+        if (mine.help && e.error !== 'network') {
+          on = false;
+          setTimeout(function () { if (mine === session) finish(mine.help); }, 1000);   // when no end follows
+        }
       };
       r.onend = function () {   // it may stop by itself, after a silence: then it starts again
         if (mine !== session) return;
         if (!on) return finish(mine.help);
         if (!mine.results && Date.now() - mine.began < 1000) failures++;
-        if (failures >= 4) return finish(mine.help || 'The browser keeps stopping the microphone.');
+        if (failures >= 4) return finish(mine.help || 'The browser keeps stopping the microphone. ' + AGAIN);
         setTimeout(function () { if (mine === session) { if (on) listen(); else finish(mine.help); } }, 150);
       };
-      try { r.start(); } catch (e) { finish('The microphone could not start: ' + e.message); }
+      try { r.start(); } catch (e) { return finish('The microphone could not start: ' + e.message + '. ' + AGAIN); }
+      // On an iPhone a later start may give nothing: no start, no words, no error, no end. Then a new
+      // recogniser is tried, and if that is silent too the reader is told. The first start of a page
+      // is left alone, because the browser may be asking for the microphone.
+      if (worked) setTimeout(function () { if (mine === session && on && !mine.started) stuck(); }, 4000);
+    }
+    var AGAIN = 'Press Talk to try again. If it stays silent, reload the page: what you said is kept.';
+    function stuck() {
+      wrong('the microphone did not answer');
+      if (++tries >= 2) return finish('The microphone did not start. ' + AGAIN);
+      options.say('The microphone did not answer. Trying again…');
+      drop();
+      setTimeout(function () { if (on && !session) listen(); }, 300);
+    }
+    function drop() {   // let go of a recogniser, so that the next one finds the microphone free
+      var r = rec; session = null; rec = null;
+      if (!r) return;
+      r.onstart = r.onaudiostart = r.onresult = r.onerror = r.onend = null;
+      try { r.abort(); } catch (e) {}
     }
 
     function start() {
       if (talk && !talk.ended) return;
-      talk = { began: Date.now(), ended: 0, languages: [language], phrases: [], marks: [], trouble: [] };
-      failures = 0; kept = 0;
+      if (talk) {   // go on: a pause counts two seconds, however long it was, which keeps the taps before it from the words after it
+        talk.away += Date.now() - talk.stopped - 2000;
+        talk.ended = 0;
+        if (talk.languages.indexOf(language) < 0) talk.languages.push(language);
+      } else {
+        talk = { began: Date.now(), away: 0, ended: 0, stopped: 0, languages: [language], phrases: [], marks: [], trouble: [],
+                 before: options.before ? options.before() : 0 };
+      }
+      failures = 0; kept = 0; tries = 0; any = false;
       if (!Recognition) return finish('This browser cannot turn speech into text. Try the page in Safari or Chrome itself, not inside another app.');
       on = true;
       look();
-      options.say('Asking for the microphone…');
-      waiting = setTimeout(function () { if (on && !talk.phrases.length) options.say('No words yet. Is the microphone on?'); }, 10000);
+      options.say('Starting the microphone…');
+      waiting = setTimeout(function () { if (on && !any) options.say('No words yet. If you are speaking, press Stop, then Talk.'); }, 10000);
       listen();
     }
 
     function stop() {
-      if (!on) return;
+      if (!on) {   // pressed again while it waits for the last words: go on at once
+        if (talk && !talk.ended) { finish(); start(); }
+        return;
+      }
       on = false;
+      if (!session) return finish();   // between two recognisers there are no last words to wait for
       options.say('Waiting for the last words…');
       try { rec.stop(); } catch (e) {}
-      ending = setTimeout(function () { var r = rec; finish(); try { r.abort(); } catch (e) {} }, 3000);
+      ending = setTimeout(function () { finish(); }, 2000);
     }
 
     function finish(problem) {
       if (!talk || talk.ended) return;
       clearTimeout(ending); clearTimeout(waiting);
-      on = false; session = null; talk.ended = Date.now();
-      document.querySelectorAll('.rv-dot').forEach(function (d) { d.remove(); });
+      on = false; talk.ended = now(); talk.stopped = Date.now();
+      drop();
       options.done(made(), problem || '');
+    }
+
+    function forget() {
+      if (on || (talk && !talk.ended)) finish();
+      if (talk) talk.marks.forEach(function (m) { if (m.dot) m.dot.remove(); });
+      talk = null; latest = null;
     }
 
     function nextLanguage() {   // also in the middle of a talk: it goes on in the other language
@@ -280,7 +331,7 @@
         var old = rec, was = session;
         session = null;   // the last guess of the old one is already kept
         if (talk.languages.indexOf(language) < 0) talk.languages.push(language);
-        was.help = '';
+        if (was) was.help = '';
         old.onend = function () { if (on && !session) listen(); };
         try { old.abort(); } catch (e) {}
         setTimeout(function () { if (on && !session) listen(); }, 1500);
@@ -298,22 +349,22 @@
       talk.marks.forEach(function (m) { if (m.kind === 'view') last = m; });
       if (last && last.where === where) return;
       var figure = el.closest('figure'), block = figure ? figure.querySelector('figcaption') || figure : el.closest('p, li, pre, h1, h2, h3, table');
-      talk.marks.push({ t: Date.now() - (settled ? 250 : 0), kind: 'view', where: where, sees: block && root.contains(block) ? short(block.textContent, 90) : '' });
+      talk.marks.push({ t: now() - (settled ? 250 : 0), kind: 'view', where: where, sees: block && root.contains(block) ? short(block.textContent, 90) : '' });
     }
     var still = 0;
     window.addEventListener('scroll', function () { clearTimeout(still); if (on) still = setTimeout(function () { look(true); }, 250); }, { passive: true });
 
     function point(what, where, at, t, over) {
       if (!on) return null;
-      var m = { t: t || Date.now(), kind: 'tap', n: 0, where: where, what: what };
+      var m = { t: now(t), kind: 'tap', n: 0, where: where, what: what };
       talk.marks.push(m);
       if (at) square(m, at, over);
       count();
       keep();
       return m;
     }
-    function count() {   // 1, 2, 3, with no gap, also after one was taken back
-      var n = 0;
+    function count() {   // 1, 2, 3, with no gap, also after one was taken back, and on from the taps of earlier talks
+      var n = talk.before;
       talk.marks.forEach(function (m) { if (m.kind === 'tap') { m.n = ++n; if (m.dot) m.dot.firstChild.textContent = n; } });
     }
     function square(m, at, over) {   // the square around the place, with its number
@@ -401,7 +452,7 @@
       if (on && root.contains(e.target) && e.target.closest('a')) e.preventDefault();
     }, true);
 
-    return { start: start, stop: stop, point: point, nextLanguage: nextLanguage,
+    return { start: start, stop: stop, forget: forget, point: point, listening: function () { return on; }, nextLanguage: nextLanguage,
       talking: function () { return !!talk && !talk.ended; }, language: function () { return language; } };
   };
 })();

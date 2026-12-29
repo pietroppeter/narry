@@ -30,7 +30,7 @@ nbText: """
 ## Where they come from
 
 Each uses the library as a stranger would, so it finds what is awkward and says so at its end. [How side quests work](../about-side-quests/) has the
-guidelines, and the ideas that still wait for somebody.
+guidelines, and the page [Ideas](../ideas/#side-quests) the ones that still wait for somebody.
 """
 
 nbSave

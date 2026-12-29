@@ -36,7 +36,8 @@ Press **Talk** in the bar, allow the microphone, and say what you think while yo
 
 - Each tap leaves a square with a number. Tap the square to remove it, or drag it to the right place.
 - The two letters beside *Stop* are the language it listens for. Press them to change it.
-- **Stop** ends the talk. You can start another one on the same page.
+- Press **Stop** for a pause, and **Talk** to go on, as often as you like. The squares stay on the page and the numbers go on, until you press *Clear*.
+- If the microphone does not start again, the page says so. Press *Talk* once more, or reload the page: what you said is kept.
 
 *Talk* needs a browser with speech recognition, such as Safari or Chrome. In any other the page tells you so when you press the button.
 

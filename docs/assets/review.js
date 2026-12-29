@@ -232,7 +232,7 @@
     var b = bar.querySelector('[data-do="mode"]');
     b.textContent = on ? '×' : '✎';
     b.setAttribute('aria-label', on ? 'Close review' : 'Review this page');
-    if (on) drawAll(); else { if (talker) talker.stop(); leave(); unmarkAll(); pending = null; }
+    if (on) drawAll(); else { if (talker && talker.listening()) talker.stop(); leave(); unmarkAll(); pending = null; }
     show();
   }
 
@@ -335,7 +335,7 @@
     if (act === 'add') add();
     if (act === 'export') copyAll(b);
     if (act === 'clear') { if (b.dataset.sure) clearAll(); else { b.dataset.sure = 'yes'; b.textContent = 'Clear all?'; } }
-    if (act === 'talk') { if (talker.talking()) talker.stop(); else startTalk(); }
+    if (act === 'talk') { if (talker.talking()) { talker.stop(); showTalk(); } else startTalk(); }
     if (act === 'language') { talker.nextLanguage(); showTalk(); }
     if (act === 'told') { told = ''; showTalk(); }
   });
@@ -383,6 +383,7 @@
     },
     say: function (text) { bar.querySelector('.rv-heard').textContent = text; },
     change: function (t) { keepTalk(t); },
+    before: function () { return talks.reduce(function (n, t) { return n + t.taps; }, 0); },
     done: function (t, problem) {
       if (t) keepTalk(t); else talks = talks.filter(function (x) { return x.at !== going; });   // every tap was taken back
       told = problem;
@@ -406,8 +407,8 @@
     var talking = talker.talking();
     bar.classList.toggle('rv-talking', talking || !!told);
     document.body.classList.toggle('rv-pointing', talking);
-    bar.querySelector('[data-do="talk"]').textContent = talking ? 'Stop' : 'Talk';
-    bar.querySelector('[data-do="talk"]').classList.toggle('rv-stop', talking);
+    bar.querySelector('[data-do="talk"]').textContent = talker.listening() ? 'Stop' : 'Talk';
+    bar.querySelector('[data-do="talk"]').classList.toggle('rv-stop', talker.listening());
     bar.querySelector('[data-do="told"]').hidden = talking;
     var b = bar.querySelector('[data-do="language"]'), language = talker.language();
     b.hidden = !talking || (page.talkLanguages || '').indexOf(' ') < 0;
@@ -731,6 +732,8 @@
   function clearAll() {   // every comment and talk on this page, those of older revisions too
     if (current >= 0) leave();
     notes = []; talks = [];
+    if (talker) talker.forget();
+    talks = [];   // stopping it may have kept it once more
     try {
       Object.keys(localStorage).forEach(function (k) {
         if (k.indexOf(PREFIX + page.page + '@v') === 0 || k.indexOf(TALKS) === 0) localStorage.removeItem(k);

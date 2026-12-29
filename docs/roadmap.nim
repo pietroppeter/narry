@@ -51,8 +51,10 @@ proc hasPost(slug: string): bool =
 
 # where the guidelines of the side quests are, and the ideas that wait: a young library has them on the page Side quests itself
 var guidelines = "../side-quests/"
+var ideas = ""     # the page Ideas, when the site has one
 for p in sitePages:
   if p.href == "about-side-quests/": guidelines = "../" & p.href
+  if p.href == "ideas/": ideas = "../" & p.href
 
 nbInit
 nb.doc.filename = docsDir / "roadmap" / "index.html"
@@ -81,7 +83,7 @@ colour its post has in the [devlog](../devlog/): full when done, half full while
 Press a phase to unfold its posts and the steps still to do, and a row for what it is about.
 """
 
-nbPhases phases.atAGlance(sideQuests = guidelines, unfold = true), "../devlog/"
+nbPhases phases.atAGlance(sideQuests = (if ideas.len > 0: ideas & "#side-quests" else: guidelines), unfold = true), "../devlog/"
 nbAppScript "phases_app.nim"
 
 if milestones.len > 0:
@@ -114,6 +116,7 @@ for phase in phases & @[along]:
     if phase.open.len > 0:
       text.add "Open:\n\n"
       for q in phase.open: text.add &"- {q}\n"
+    if ideas.len > 0: text.add &"\nWhat could be done and has no place here yet is on the page [Ideas]({ideas}).\n"
     nbText: text
     nbNote("A goal, and the questions it leaves open. The outline is looked at again whenever the roadmap is. A step listed here was planned earlier and moved to this phase: it waits for the phase to start.", nkInfo, "An outline")
     if phase.steps.len == 0: continue

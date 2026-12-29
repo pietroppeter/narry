@@ -152,20 +152,14 @@ nbToc(tfolded = true)
 nbText: """
 ## What are arrays?
 
-Arrays are the foundation of scientific computing. An array is a table of numbers with one or more axes: a sound has one, a grey picture has two, colour adds a third and a film a fourth
-([Why so many dimensions?](devlog/why-many-dimensions/)).
+An array is a grid of numbers, all of one type. With one dimension it is a vector, such as a sound. With two it is a matrix, or a grey picture. With more it is often called a tensor: a film, or the
+temperature everywhere in a room.
 
-Some of our side quests asked where arrays come from, and what they are good for:
+Most of scientific computing stands on them. Equations, simulations, pictures and machine learning all come down to grids of numbers, and `a + b` adds two whole grids at once, which computers do fast.
+Not everything fits: a network with few links, or a table of names and dates, is better kept in another way.
 
-- **They have two beginnings.** In 1956 Fortran gave an array its place in memory. In 1962 Kenneth Iverson's notation, which became the language APL, treated a whole array as one value, to add or to sum
-  ([The first arrays](devlog/the-first-arrays/)).
-- **You write an operation once, for all the numbers.** In Python that is also faster: to multiply a million numbers by another million, a list took 35 times longer than an array ([Why arrays?](devlog/why-arrays/)).
-- **Python got its array in 1995, and then had two that did not work together.** Travis Oliphant joined them in NumPy, whose version 1.0 came out in 2006 ([How NumPy started](devlog/how-numpy-started/)). Today one in nine of the
-  most downloaded Python packages needs NumPy ([Where arrays are used](devlog/where-arrays-are-used/)).
-- **The old programs still work.** We wrote the examples of [Iverson's lecture of 1979](devlog/iversons-examples-run-again/) and of the [Fortran standard of 1991](devlog/fortran-90-in-plain-sight/) again with narry, and got the same
-  answers.
-
-The others are among the side quests, under [What an array is, and who had the idea](side-quests/#what-an-array-is-and-who-had-the-idea).
+Three of our side quests explain more: [Why arrays?](devlog/why-arrays/), [Why so many dimensions?](devlog/why-many-dimensions/) and [How NumPy started](devlog/how-numpy-started/). The others are
+under [What an array is, and who had the idea](side-quests/#what-an-array-is-and-who-had-the-idea).
 
 ## What is narry?
 
@@ -401,7 +395,7 @@ So an array *interface* library has a perfect reference to build on, and its fir
 So I can be very ambitious now, and a niche language like Nim can get an ecosystem. I said, okay, let's try to do scikit-learn. It depends on SciPy, and SciPy depends on NumPy. That's the gist.
 """
 
-let phases = loadRoadmap().atAGlance("roadmap/", sideQuests = "about-side-quests/", unfold = true)
+let phases = loadRoadmap().atAGlance("roadmap/", sideQuests = "ideas/#side-quests", unfold = true)
 var stepsDone, questsDone = 0
 for phase in phases:
   for step in phase.steps: stepsDone += ord(step.status == stDone)

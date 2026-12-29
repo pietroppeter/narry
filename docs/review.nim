@@ -109,6 +109,8 @@ body.rv-pointing { touch-action: manipulation; }
   border: 2px solid color-mix(in oklab, var(--tap) 60%, transparent); background: color-mix(in oklab, var(--tap) 14%, transparent); }
 .rv-dot b { position: absolute; right: 0; top: 0; padding: 2px 3px; color: var(--tap); font: 700 11px/1 var(--font); }
 .rv-dot.rv-over { pointer-events: none; }
+body:not(.rv-on) .rv-dot { display: none; }
+body:not(.rv-pointing) .rv-dot, body:not(.rv-pointing) .rv-dot b { pointer-events: none; }   /* after Stop they only show what was tapped */
 .rv-dot.rv-over b { pointer-events: auto; }
 .rv-dot.rv-over b::after { content: ""; position: absolute; right: -14px; top: -14px; width: 36px; height: 36px; }   /* room for a finger */
 """

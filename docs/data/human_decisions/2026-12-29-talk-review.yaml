@@ -79,3 +79,11 @@
   kind: rule
   weight: ok
   source: VrYdBLjeGcch6gAHpmQeQM
+- at: 2026-12-29 23:25
+  phase: 7
+  about: look
+  context: "He talked, stopped and talked again on one page: the microphone did not start again, and the numbers of the taps began again from 1."
+  decision: "One can stop and go on as often as one likes on a page, with one count for the taps."
+  kind: review
+  weight: own
+  source: 9im5CfUSG1hrYYLDW1rPBA
