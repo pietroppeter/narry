@@ -52,6 +52,8 @@ const sitePages* = [
            what: "The options you can give the compiler to change how narry is built, and which combinations we test."),
   SitePage(group: "How it is made", title: "The look", href: "look/", kind: nkDone,
            what: "The colours, the typefaces and every piece the pages are made of, each at work: notes, tables, pictures, and the sliders and buttons of the figures."),
+  SitePage(group: "How it is made", title: "How the home page is made", href: "home-page/", kind: nkDone,
+           what: "The band of moving squares at the top of the home page: what was decided about it, and how a square or a film is made."),
   SitePage(group: "How it is made", title: "For agents building narry", href: "agents/", kind: nkDone,
            what: "The instructions the coding agents follow when they work on narry itself: how a step is done, tested and explained."),
 ]

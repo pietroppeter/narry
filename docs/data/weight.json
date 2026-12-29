@@ -36,7 +36,7 @@
    "version": "0.1.2",
    "pip": null,
    "date": "2026-12-25",
-   "nimble": 10289477,
+   "nimble": 10289691,
    "installed": 708917,
    "history": 4622673,
    "files": 19963624,
@@ -51,7 +51,7 @@
    "version": "0.2.0",
    "pip": null,
    "date": "2026-12-26",
-   "nimble": 16128968,
+   "nimble": 16125582,
    "installed": 959781,
    "history": 13967201,
    "files": 30717054,
@@ -103,22 +103,22 @@
  ],
  "main": {
   "date": "2026-12-29",
-  "nimble": 26615212,
+  "nimble": 29423299,
   "installed": 1163894,
-  "history": 21705358,
-  "files": 38680495,
+  "history": 24874487,
+  "files": 41385103,
   "parts": {
-   "rest": 1475413,
-   "site": 14501321,
-   "media": 2668516,
+   "rest": 1498550,
+   "site": 14543612,
+   "media": 5307696,
    "answers": 18871852,
    "library": 1163393
   }
  },
- "clone": 49298194,
+ "clone": 59367230,
  "home": {
-  "bytes": 960635,
-  "files": 37
+  "bytes": 1338506,
+  "files": 54
  },
- "site": 205766747
+ "site": 208849232
 }

@@ -497,8 +497,8 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   the line `# Python`, so that a reader sees which language it is. When the Python imports narry, call `narryInPython()` first: it compiles
   this repository's (six seconds).
 - **The home page is for who uses narry** (Pietro, 27 and 28 December 2026). Its top wastes no height: a title, a line of plain facts, no buttons, and `nbHero`'s
-  band of squares, which moves slowly; a tap makes a square large, with its words and the way to its page. A side quest with a good picture gets a square
-  there (`tools/clips/tiles.js`, `crop.py`; `films.sh` for one that moves), which shows what narry computed, in light colours. Then what narry is, by what each phase brought, with
+  band of squares, which moves slowly; a tap makes a square large, with its words and the way to its page. Each finished side quest has one square there
+  (`docs/index.nim`; a picture by `tools/clips/tiles.js` and `crop.py`), which shows what narry computed, and a short film when it has a figure that moves (a few words in `tools/clips/films.js`, then `films.sh NAME`). A few films play at a time, at random. The page *How the home page is made* (`docs/hero.nim`) has the decisions behind the band and how to change it: a change to the top of the page changes it too. Then what narry is, by what each phase brought, with
   arrays drawn by `draw`: a phase that brings something new to a user adds its section. Then how to install it, and how it was built, with the
   phases and their coloured squares, as on the Roadmap. A short part on speed says that being the fastest is not narry's goal, and gives the numbers of the last run.
 - **An operator is a function under another name** (`src/narry/operators.nim`): `a + b`
@@ -938,7 +938,7 @@ tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drif
   conformance.nim       the referee's cases on every backend, and the promotion table
   coverage.py           writes docs/data/coverage.json from the standard's stubs (uv)
   installcheck.nim      installs the package with nimble and runs the referee and the guide's examples on the installed copy, on the three targets
-  clips/                the pictures and the short films of the home page's band: tiles.js and crop.py, films.sh, film.js
+  clips/                the pictures and the short films of the home page's band: tiles.js and crop.py, films.js (what each film does), film.js, films.sh, snowman.js
   bench/                the benchmark: bench.nim (the cases), bench.py (the same in NumPy), run.py (builds, runs, writes docs/data/bench/<label>.json); programs.nim, programs.py and whole.py, the same for whole programs (docs/data/whole/)
   apidoc.nim            the API as data, from the source; --check keeps the Reference honest
   arraymancer.sh        nim with the Arraymancer backend: fetches Arraymancer, gives the flags
@@ -986,6 +986,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   in_python.nim         the page narry in Python, from python/README.md
   playground.nim        the page Playground; playground/ has its programs, what Python knows of the page, and the worker that runs it
   upstream.nim          the page Upstream debt: what could move to another project, from data/upstream.json
+  hero.nim              the page How the home page is made: the band of squares at its top, its films, what was decided
   look.nim              the page The look: colours, typefaces, every block and every part figures share, at work
   figures/              what the interactive figures share: controls.nim (sliders, choices, switches), loudspeaker.nim and audio.nim, fingers.nim, paint.nim (a picture by the GPU), look_app.nim (the figures of The look)
   switches.nim          the page Switches: the compile switches the library reads
@@ -1160,7 +1161,7 @@ nbSave
   `docs/figures/`, out of the folder of the post that had it first. After a change there, `node docs/devlog/data/one_slider_for_every_figure/browser.mjs press docs` presses every control of the built site (a minute).
 - No remote assets: fonts, scripts and styles are in `docs/assets/`. `-d:singleFile` inlines
   them, for a page that must work alone.
-- A living page (home, user guide, narry in Python, playground, roadmap, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, the look, decisions, human decisions, effort, weight, changelog, this one)
+- A living page (home, user guide, narry in Python, playground, roadmap, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, the look, how the home page is made, decisions, human decisions, effort, weight, changelog, this one)
   is kept up to date and reads its data from `docs/data/`. A new living page gets a line in `sitePages` (`docs/pages.nim`): its card on the home page and its line in `llms.txt`, in the group of the question a reader brings: *Play with it*, *Use it*, *Follow the work* or *How it is made*.
 - Every link leads somewhere. Pages are served as `<name>/index.html`, so a post links the
   roadmap as `../../roadmap/` and another post as `../<slug>/`. After building the pages,
