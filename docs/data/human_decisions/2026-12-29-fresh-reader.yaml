@@ -1,0 +1,10 @@
+# Who reads a post before it is published.
+- at: 2026-12-29 23:52
+  phase: 7
+  about: posts
+  context: "Two agents who read only the finished page had listed six sentences, and he had found all six unclear. The question was whether every new post gets such a reader."
+  decision: "Yes: a fresh reader checks every new post before it is published."
+  kind: rule
+  weight: ok
+  record: "0134"
+  source: 7QVVxDasfe7iy2WuUfoWTv

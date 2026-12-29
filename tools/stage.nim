@@ -17,8 +17,8 @@ const
     "docs/look.nim", "docs/changelog.nim", "docs/changelog_app.nim", "docs/changes.nim", "docs/figures", "docs/playground/pyeditor.nim", "docs/playground/pyworker.nim",
     "docs/data/human_decisions/classes.yaml",
     "docs/assets/fonts", "docs/assets/katex", "docs/assets/review.js", "docs/assets/talk.js", "docs/assets/REVIEW_VERSION",
-    "tools/setup.sh", "tools/nimonytest.sh", "tools/links.nim", "tools/drift.nim", "tools/agentfiles.nim", "tools/humandecisions.nim",
-    ".github/actions/nim/action.yml", ".claude/skills/nimib-review/SKILL.md",
+    "tools/setup.sh", "tools/nimonytest.sh", "tools/links.nim", "tools/drift.nim", "tools/agentfiles.nim", "tools/humandecisions.nim", "tools/pagetext.nim",
+    ".github/actions/nim/action.yml", ".claude/skills/nimib-review/SKILL.md", ".claude/skills/fresh-reader/SKILL.md",
     "deps.lock", "nim.cfg", "config.nims", "LICENSE"]
   renamed = [("library.nimble", "@NAME@.nimble"), ("src/library.nim", "src/@NAME@.nim"), ("src/library/", "src/@NAME@/"),
              ("github/", ".github/"), ("gitignore", ".gitignore")]
