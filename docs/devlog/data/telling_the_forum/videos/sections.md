@@ -1,0 +1,121 @@
+## Two videos
+
+Both are programs in Nim, and in both narry computes what moves. They end in the same place: narry's logo, an array of 2 by 2 with one tile of another colour.
+
+### Tiles
+
+VIDEO tiles.mp4
+
+Each line of narry is typed, and small tiles do what it says. An array of 24 is transposed while its memory stays still. Two squares of it are views, and their sum is a new array with a memory of its own: a number written through a square is in the big array too, and not in the sum. Then a matrix makes a circle an ellipse, a Fourier transform finds the two pitches of a wave and takes one away, a picture comes back from its strongest parts, and two drums of different shapes move with the same tones. At the end 2,240 tiles become a Mandelbrot set, and all of them fold into the four of the logo.
+
+The film is made with [Bloodshot](https://github.com/anomalyco/bloodshot), a film studio where a film is code, and nimshot, a small Nim wrapper for it (a proof of concept). A film in nimshot is a function from the time to a list of shapes, so it can import narry like any other Nim program.
+
+**Where does a tile go?** The tile `k` carries the number `k`, so its place in a new array is wherever that number is. `argsort` finds the place of all the tiles at once:
+
+```nim
+let a = arange(24).reshape([4, 6])
+
+proc places(m: Array): Places =
+  let at = argsort(reshape(m, [-1]))
+  let columns = m.shape[1]
+  for p in numbers(at): result.add (float(p.int div columns), float(p.int mod columns))
+
+let turned = places(a.T)
+```
+
+**What is a view, and what is new?** `a.T`, `x` and `y` are views: they read the numbers of `a`, with other strides or from another place. The sum is a new array. That is why the 99 shows up in one memory and not in the other:
+
+```nim
+let x = a[0 .. 1, 0 .. 1]
+let y = a[0 .. 1, 2 .. 3]
+let c = x + y
+x[0, 0] = 99
+echo a[0, 0], " ", c[0, 0]                           # 99 2
+echo sharesMemory(a, x), " ", sharesMemory(a, c)     # true false
+```
+
+**What does a matrix do to a circle?** Each row of `circle` is a point, so one `matmul` moves all 72. Most points also change direction, but along two directions they only move out or in. Those are the eigenvectors `v`, and `w` says by how much:
+
+```nim
+let t = 2*pi * arange(72) / 72
+let circle = stack([cos(t), sin(t)], axis = 1)
+let m = asarray([[1.5, 0.6], [0.6, 0.9]])
+matmul(circle, m)
+let (w, v) = eigh(m)                                 # w is 0.53 and 1.87
+```
+
+**Which pitches are there?** The towers are the absolute values of `rfft`, a tile for every 16: 128 for the slow sine and 64 for the quick one, which is half as strong. The line on the screen is `s`, all its 256 samples.
+
+**What is a picture made of?** The bay is from the side quest [A picture in few numbers](https://pietroppeter.github.io/narry/devlog/a-picture-in-few-numbers/). `svd` takes it apart into 36 simple pictures, the strongest first, and the film shows the sum of the first `k`:
+
+```nim
+let (u, s, vt) = svd(picture, fullMatrices = false)
+for k in [1, 2, 3, 5, 8, 14, 36]:
+  let p = u[_, 0 ..< k] * s[0 ..< k]
+  matmul(p, vt[0 ..< k, _])
+```
+
+**What do the drums have to do with it?** They are from the side quest [Two drums that sound the same](https://pietroppeter.github.io/narry/devlog/two-drums-that-sound-the-same/). A drum is a matrix as well, which says how every point pulls on the ones beside it. Its eigenvectors are the shapes in which the drum moves, and its eigenvalues give the tones: the gold marks are their square roots, and they are the same for both drums.
+
+```nim
+let (i, j) = (drum.i, drum.j)
+let far = abs(i[_, newaxis] - i) + abs(j[_, newaxis] - j)
+let (w, v) = eigh(4.0*(far == 0) - 1.0*(far == 1))
+```
+
+**How does it move?** At the time `t`, a tile is part of the way between two places. This is the transpose, for the tile `k`:
+
+```nim
+p = lerp(p, at(turned[k], 6, 4), easeInOut(ramp(t, tT + 0.35 + wave, 0.85)))
+panel("tile", k, p[0] - Cell / 2, p[1] - Cell / 2, Cell, Cell, fill.alpha(a), radius = 5)
+```
+
+**The Mandelbrot set** is the code you read in the film, which leaves out three lines before the loop: they set `zr`, `zi` and `stayed` to zero. It runs before the first frame, and keeps the array of counts of every turn: a tile is purple while its point has not left.
+
+```nim
+let x = linspace(-2.2, 1.0, 56)
+let y = linspace(1.14, -1.14, 40).reshape([40, 1])
+for turn in 1 .. 24:
+  (zr, zi) = (zr*zr - zi*zi + x, 2.0*zr*zi + y)
+  stayed = stayed + (zr*zr + zi*zi <= 4.0)
+```
+
+### Side quests
+
+VIDEO clay.mp4
+
+Three blue tiles make an array of 2 by 2, and one is missing. The last one is away on side quests, and it is yellow, the colour of side quests on this site: it grows a snow crystal, follows a glider in the Game of Life, and becomes the head of a snowman. 39 side quests later it comes home, with the carrot, turns purple as it lands, and the four are the logo.
+
+The film is made with [claymation](https://github.com/fournarin/claymation), a kit for clay scenes in JavaScript, and plastilina, a Nim wrapper of about 200 lines. `nim js` compiles each scene.
+
+**A tile** is a box with round edges, pressed by the kit until it looks like clay, and two eyes:
+
+```nim
+let h = side / 2
+result.body.add piece(box(0, h, 0, h, h, 0.2, 0.1), [-h - 0.1, -0.08, -0.32, h + 0.1, side + 0.1, 0.32], color,
+                      opts(seed = seed, dents = 3, detail = 56, floating = true))
+for x in [-0.15, 0.15]:
+  let e = eye(0.105)
+  e.at = [x, 0.5, 0.2]
+  result.body.add e
+```
+
+**A scene** is a list of hops: when, how long, where to, how high. This is the way home:
+
+```nim
+last.body.follow([4.4, 0.0, 0.0], [leap(0.0, 0.5, [2.6, 0.0, 0.0], 0.6), leap(0.5, 0.5, [0.9, 0.0, 0.0], 0.6),
+                                   leap(1.0, 0.25, [0.5, 0.0, 0.0], 0.15), leap(1.25, lands - 1.25, [right, pitch, 0.0], 0.7),
+                                   leap(4.5, 0.5, [right, pitch, 0.0], 0.35)], t)
+```
+
+**The Game of Life is played by narry**, inside the scene. `step` is the code of the side quest [Game of Life on an array](https://pietroppeter.github.io/narry/devlog/game-of-life-on-an-array/), and a snowball stands where a cell is alive:
+
+```nim
+proc step*(board: Array): Array =
+  let around = neighbours(board)
+  let alive = board[1 .. ^2, 1 .. ^2] == 1
+  result = zerosLike(board)
+  result[1 .. ^2, 1 .. ^2] = (around == 3) or (alive and (around == 2))
+```
+
+The music is Nim too, invented for this film and played on things of clay: pots tapped with a finger, a jug that hums below, and an ocarina, the flute made of clay, where the tiles have something to say. Every note is something you see: a hop, a landing, a crystal that grows, a cell that is born. It stops while the blue tiles sleep, and only the ocarina breathes. No recording is in it: each instrument is a few lines of arithmetic, in `instruments.nim`.
