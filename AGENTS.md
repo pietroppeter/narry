@@ -479,11 +479,11 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   drawing. It writes its own digits for a float, so the three targets draw the same text:
   keep it free of `$` on a float. A drawing has classes and no colour for its tiles;
   `drawCss()` has the rules, on CSS variables, and `docs/theme.nim` maps them to the tokens.
-- A page shows a drawing with `nbFigure "caption": draw(a, memory = true)`: the code as it is
-  written in the page, as a code block like any other, then, under it, the picture with its caption in its
-  frame (Pietro, 25 December 2026: the code is never inside a figure, and it comes before what it draws). **The reader must be able to follow the code**
+- A page shows a drawing with `nbFigure "caption": draw(a, memory = true)`: the picture
+  with its caption in its frame and, joined under it with no gap, the code as it is written in the page (Pietro, 29 December 2026; code and
+  what it prints are joined too). **The reader must be able to follow the code**
   (Pietro, 27 December 2026): an array it names is declared in the figure or in a block of code of the page, and the page does not build
-  otherwise. `nbArray(a, caption)` is the short form without the code, for a page that is not about drawing. `nbFigureCode` shows the whole call, with `nbFigure` and its caption, as nimib's `nimibCode` does. A post keeps a drawing of its
+  otherwise. `nbFigure("caption", code = false): draw(a)` shows the picture alone, for a page that is not about drawing. `nbFigureCode` shows the whole call, with `nbFigure` and its caption, as nimib's `nimibCode` does. A post keeps a drawing of its
   own only for what the library does not draw.
 - **A page can run Python** beside Nim: `import ../python`, then `nbPython` (the post *The last names*). It is for a post that shows narry and
   a Python library on the same numbers; the page's building then needs `python3` with NumPy, which `tools/setup.sh` installs. A block starts with
@@ -1099,7 +1099,7 @@ nbSave
 
 - **Blocks, not HTML.** A page is Markdown in `nbText`, nimib's blocks, tabelline's `nbTable`
   and the blocks of `docs/blocks.nim`: `nbTitle`, `nbToc`, `nbNote(text, kind, title)`,
-  `nbCards`/`nbCard`, `nbFold`, `nbHumanDecisions`, `nbSvg`, `nbArray`, `nbFigure`, `nbMermaid`, `nbPipeline`, `nbPhases`, `status`,
+  `nbCards`/`nbCard`, `nbFold`, `nbHumanDecisions`, `nbSvg`, `nbFigure`, `nbMermaid`, `nbPipeline`, `nbPhases`, `status`,
   `nbMath(latex, caption)` for a formula on a line of its own (KaTeX from `docs/assets/katex/`, never nimib's `useLatex`, which takes it from another site), and
   `nbInteractive` with `nbAppScript` for a figure that answers when pressed: its code is Nim,
   compiled with `nim js` when the page is built and inlined, never JavaScript written by hand. No HTML tags in `nbText`, no CSS
@@ -1114,7 +1114,7 @@ nbSave
   struggle. Tables: a Markdown table for a few rows of text; tabelline (`tabella(rows): ...`
   with `optCssTheme()`, then `nbTable t`) for data. Diagrams: `nbMermaid(text, caption)`, Mermaid
   text drawn by [nimaki](https://github.com/pietroppeter/nimaki) when the page is built, in
-  the colours of the look, with its text folded under it; `nbFigure` (or `nbArray(a, caption)`) for a
+  the colours of the look, with its text folded under it; `nbFigure` for a
   narry array, drawn by the library; `nbSvg(svgText, caption)` for a drawing the page
   makes itself.
 - The look is Tessere, the tiles of a mosaic (`docs/theme.nim`; decision 0010), in two modes,
@@ -1133,7 +1133,7 @@ nbSave
   and at the heading, after its three tiles, so a reader can say *side.19, section 2.1* or *Roadmap, section 3*. `usePage` does it when the page is built: never type a number in
   a heading. The anchors do not change (`#the-memory`). On a living page a number moves when a section is added: link the anchor, and say the number.
 - **The figures of every page are numbered too**, straight through the page: *Figure 3*, before the caption, with the anchor `#figure-3`,
-  so a reader can say *side.19, figure 3*. Every drawing counts (`nbSvg`, `nbFigure`, `nbArray`, `nbMermaid`) and every
+  so a reader can say *side.19, figure 3*. Every drawing counts (`nbSvg`, `nbFigure`, `nbMermaid`) and every
   interactive figure (`nbInteractive`); a table and a formula do not. A new block that shows a figure takes its number from `nb.nextFigure`.
 - Every page shows its own notebook, folded in the footer, and the pin: `usePage` does it.
 - A figure's program is named on a line that starts with `nbAppScript "`: `docs/scripts.nim` finds it there and compiles them all at once, before the pages.

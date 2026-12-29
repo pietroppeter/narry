@@ -1,0 +1,26 @@
+# Small changes to the look: code and what it gives are one sheet.
+- at: 2026-12-29 07:18
+  phase: 7
+  about: look
+  context: "A piece of code and what it prints were two boxes with a gap between them."
+  decision: "Code and its output are joined, with no gap."
+  kind: rule
+  weight: own
+  source: CLnBM9tkhGqK7hamYfxGrz
+- at: 2026-12-29 07:38
+  phase: 7
+  about: figures
+  context: "The code of a drawing stood above it since 25 December, because with a gap between the two he could not tell that they belong together."
+  decision: "The code goes under the drawing, joined to it with no gap."
+  kind: rule
+  weight: own
+  corrects: "nbFigure, which had the code above the picture"
+  source: 9wBM1YVL6og6GqDoGLYu7A
+- at: 2026-12-29 07:38
+  phase: 7
+  about: figures
+  context: "Two blocks drew an array on a page, nbFigure with its code and nbArray without."
+  decision: "One block with a parameter, if nothing stands in the way. Nothing did: nbFigure takes code = false, and nbArray is gone."
+  kind: steer
+  weight: own
+  source: 9wBM1YVL6og6GqDoGLYu7A

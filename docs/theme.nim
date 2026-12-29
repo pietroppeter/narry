@@ -279,9 +279,11 @@ body pre > code { display: block; overflow-x: auto; padding: .8rem .95rem; backg
   font: 400 13px/1.55 var(--mono); white-space: pre; tab-size: 2; }
 body pre.nb-output { padding: .65rem .95rem; font: 400 12.5px/1.5 var(--mono); white-space: pre; background: var(--surface);
   border: 1px solid var(--line); }
-/* code and what it gives, a text or a drawing (nbFigure), are one sheet: no gap, one line between them and one border around */
-pre:has(+ pre.nb-output), pre.drawn:has(+ figure.diagram) { margin-bottom: 0; border: 1px solid var(--line); border-bottom: 0; border-radius: var(--sheet) var(--sheet) 0 0; }
-body pre + pre.nb-output, pre.drawn + figure.diagram { margin-top: 0; border-radius: 0 0 var(--sheet) var(--sheet); }
+/* code and what it prints under it, or a drawing and its code under it (nbFigure), are one sheet: no gap, one line between them, one border around */
+pre:has(+ pre.nb-output) { margin-bottom: 0; border: 1px solid var(--line); border-bottom: 0; border-radius: var(--sheet) var(--sheet) 0 0; }
+body pre + pre.nb-output { margin-top: 0; border-radius: 0 0 var(--sheet) var(--sheet); }
+figure.diagram:has(+ pre.drawn) { margin-bottom: 0; border-radius: var(--sheet) var(--sheet) 0 0; }
+pre.drawn { margin-top: 0; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 var(--sheet) var(--sheet); }
 /* the colours of code: a role's colour, `--code-share` of it in the ink (more at night) */
 .hljs-keyword, .hljs-meta { color: color-mix(in oklab, var(--secondary) var(--code-share), var(--ink)); font-weight: 600; }
 .hljs-string { color: color-mix(in oklab, var(--success) var(--code-share), var(--ink)); }

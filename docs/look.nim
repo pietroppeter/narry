@@ -322,12 +322,13 @@ nbSvg mosaic(), "Four colours of the look, each mixed into the paper in twelve s
 nbHowMade "The page writes one `rect` for each tile, and the browser mixes the colours:\n" & codeOf("", "mosaic")
 
 nbText: """
-An array is drawn by [narry](https://github.com/pietroppeter/narry). `nbFigure` shows the code first, and `nbArray` only the drawing.
+An array is drawn by [narry](https://github.com/pietroppeter/narry). `nbFigure` shows the drawing with its code under it, and with `code = false` the drawing alone.
 """
 nbFigure "An array of 2 rows and 3 columns, with the memory it reads.":
   let a = arange(6).reshape([2, 3])
   draw(a, memory = true)
-nbArray arange(4), "The same drawing, without the code."
+nbFigure("Four numbers, without the code.", code = false):
+  draw(arange(4))
 
 nbText "A diagram is Mermaid text, drawn by [nimaki](https://github.com/pietroppeter/nimaki) when the page is built (`nbMermaid`)."
 nbMermaid """flowchart LR

@@ -15,8 +15,8 @@
 ## - `nb.builtWith(path, what)`: one more file in *Everything else this page was built with*, the
 ##   fold at the end of a post (its data folder is already there)
 ## - `nbSvg svg, caption`: a drawing the page made itself (SVG text), with a caption
-## - `nbArray a, caption`: a narry array, drawn by the library
-## - `nbFigure caption: code`: a drawing and, under the figure, the code that drew it, as written
+## - `nbFigure caption: code`: a drawing, such as a narry array drawn by the library, and, joined under it, the code that drew it,
+##   as written; `nbFigure(caption, code = false): code` shows the drawing alone
 ## - `nbHowMade text`: the fold *How this picture was made* under a drawing: the steps in words, the
 ##   code (`codeOf(file, names)` takes it from the file that has it) and the references
 ## - `nbShown code, printed`: Nim code and what it prints, run elsewhere (the user guide's examples)
@@ -436,8 +436,8 @@ newNbBlock(NbSvg):
   code: string
   number: int
   toHtml:
-    (if blk.code.len > 0: "<pre class=\"drawn\"><code class=\"nohighlight nim hljs\">" & highlightNim(blk.code) & "</code></pre>" else: "") &
-      figureOpen("diagram", blk.number) & blk.svg & figureCaption(blk.caption, blk.number) & "</figure>"
+    figureOpen("diagram", blk.number) & blk.svg & figureCaption(blk.caption, blk.number) & "</figure>" &
+      (if blk.code.len > 0: "<pre class=\"drawn\"><code class=\"nohighlight nim hljs\">" & highlightNim(blk.code) & "</code></pre>" else: "")
 
 proc hiddenNames(code, source: string): seq[string] =
   ## The names in a figure's code that the notebook declares out of the reader's sight: at the start of a line, and so in no block of code.
@@ -459,7 +459,7 @@ proc addSvg*(nb: var Nb, svg: string, caption = "", code = "") =
 template nbSvg*(tsvg: string, tcaption = "", tcode = "") =
   ## A drawing made by the page itself: SVG text written by code, shown inline with a caption in
   ## Markdown. A drawing takes its colours from the tokens (`currentColor`, `var(--primary)`).
-  ## `tcode` is the Nim that drew it, shown above the figure, outside its frame.
+  ## `tcode` is the Nim that drew it, shown under the figure and joined to it.
   nb.addSvg(tsvg, tcaption, tcode)
 
 proc photoSvg*(file, label: string; wide, high: int): string =
@@ -474,23 +474,22 @@ proc siteDrawing*(options = drawOptions()): DrawOptions =
   result = options
   result.style = false
 
-template nbArray*(a: Array, tcaption = "", options = drawOptions()) =
-  ## A narry array, drawn by the library (`draw` of `narry/draw`) in the colours of the
-  ## look, with a caption. For a page that is not about drawing; one that is uses `nbFigure`.
-  nb.addSvg(draw(a, siteDrawing(options)), tcaption)
-
-template nbFigure*(tcaption: string, body: untyped) =
-  ## A drawing with its caption and, above the figure and outside its frame, the code that drew
-  ## it, as it is written in the page: a code block like nimib's own. A name in it is declared there, or in code the page
-  ## shows: a reader cannot follow `draw(a)` without `a`, and the page does not build. The code is Nim whose last line gives the SVG text of a drawing, such as
+template nbFigure*(tcaption: string, code: bool, body: untyped) =
+  ## A drawing with its caption and, joined under it, the code that drew it, as it is written in the page. `code = false` shows
+  ## the drawing alone, for a page that is not about drawing. The code is Nim whose last line gives the SVG text of a drawing, such as
   ## `draw(a, memory = true)`; the page takes the drawing's own colours away and gives it the
-  ## colours of the look (`withoutStyle`).
-  let figureCode = getCode(body)
+  ## colours of the look (`withoutStyle`). A name in code that is shown is declared there, or in code the page
+  ## shows: a reader cannot follow `draw(a)` without `a`, and the page does not build.
+  let figureCode = if code: getCode(body) else: ""
   let unseen = hiddenNames(figureCode, readFile(nb.doc.thisFile.string))
   doAssert unseen.len == 0, "nbFigure: the reader cannot see " & unseen.join(", ") & ": declare it in the figure or in a block of code"
   let figureSvg: string = block:
     body
   nb.addSvg(withoutStyle(figureSvg), tcaption, figureCode)
+
+template nbFigure*(tcaption: string, body: untyped) =
+  ## `nbFigure` with its code.
+  nbFigure(tcaption, true, body)
 
 template nbFigureCode*(tcaption: string, body: untyped) =
   ## `nbFigure`, showing the whole call as it is written in the page, `nbFigure` and its caption included, as nimib's

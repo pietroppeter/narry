@@ -65,7 +65,7 @@ page. It began as [narry](https://github.com/pietroppeter/narry)'s, without what
 
 - In a fresh checkout or sandbox, run `sh tools/setup.sh` first: Nim, PCRE, the pages' dependencies at the commits of `deps.lock` (into `deps/`,
   not committed; `nim.cfg` puts them on the path) and the pinned Nimony (about five minutes the first time; `--no-nimony` skips it). Safe to rerun.
-- narry is a dependency of the pages: it draws the arrays of `nbArray` and `nbFigure`.
+- narry is a dependency of the pages: it draws the arrays of `nbFigure`.
 - Network: GitHub is enough. If a step needs another host, ask Pietro for it by its exact name, and carry on meanwhile.
 
 ## Layout

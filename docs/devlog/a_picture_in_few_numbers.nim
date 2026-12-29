@@ -94,7 +94,8 @@ nbCode:
   let row = asarray([1, 0, 2, 1])
   echo outer(column, row)
 
-nbArray(outer(column, row), "**Every row is the same row**, 1 0 2 1, taken once, twice and three times. And every column is the same column. That is all such a table can do.")
+nbFigure("**Every row is the same row**, 1 0 2 1, taken once, twice and three times. And every column is the same column. That is all such a table can do.", code = false):
+  draw(outer(column, row))
 
 nbText: """
 So it cannot draw much. Add a second outer product to it, though, and rows no longer have to be alike:
