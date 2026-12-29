@@ -12,7 +12,7 @@ import narry, narry/draw
 var elsewhere = {
   "nbHero": ("", "the top of a home page"), "nbPostDays": ("../devlog/", "the Devlog"), "nbKindFilter": ("../devlog/", "the Devlog"),
   "nbAppScriptJs": ("", "a figure whose JavaScript is compiled already"), "nbAppScriptLater": ("", "a large figure that few readers reach"),
-  "nbHumanDecisions": ("../decisions/", "the post that ends a phase"), "nbFigureCode": ("", "`nbFigure` with the call itself shown"),
+  "nbHumanDecisions": ("../decisions/", "the post that ends a phase"),
   "nbGallery": ("../side-quests/", "Side quests"),
   "nbLooks": ("", "a page that compares looks"), "nbLookSpecimen": ("", "a page that compares looks"), "nbFontSample": ("", "a page that compares looks"),
 }.toTable
@@ -306,7 +306,20 @@ block:
 nbText: """
 ## Pictures
 
-Every picture stands in a frame with its number and a caption, and takes its colours from the page, so it follows the mode. A drawing that a page makes itself is SVG text, and `nbSvg` shows it.
+Every picture stands in a frame with its number and a caption, and takes its colours from the page, so it follows the mode. There are four blocks for a picture, and which one to take depends on where the picture comes from:
+
+| the picture is | block | what the reader sees under it |
+|---|---|---|
+| made by a few lines of Nim, such as `draw(a)` for an array | `nbFigure` | the lines that made it |
+| SVG text that the page has made already, such as a chart | `nbSvg` | nothing, or how it was made (`nbHowMade`), folded |
+| a diagram written as Mermaid text | `nbMermaid` | its text, folded |
+| a program that answers when it is pressed | `nbInteractive` | how it was made, folded |
+
+The four share one count, from the top of the page to the bottom. Each block asks for the next number when the page is built, writes it before the caption, and
+gives the figure an address, such as `#figure-3`. Nobody types a number, so with a new figure in the middle of a page the later ones move by one. Tables, formulas and
+code that prints text have no number.
+
+This one is SVG text that the page makes:
 """
 
 func mosaic(): string =
@@ -322,7 +335,7 @@ nbSvg mosaic(), "Four colours of the look, each mixed into the paper in twelve s
 nbHowMade "The page writes one `rect` for each tile, and the browser mixes the colours:\n" & codeOf("", "mosaic")
 
 nbText: """
-An array is drawn by [narry](https://github.com/pietroppeter/narry). `nbFigure` shows the drawing with its code under it, and with `code = false` the drawing alone.
+And this is an array, drawn by [narry](https://github.com/pietroppeter/narry). `nbFigure` shows the drawing with its code under it, and with `code = false` the drawing alone.
 """
 nbFigure "An array of 2 rows and 3 columns, with the memory it reads.":
   let a = arange(6).reshape([2, 3])

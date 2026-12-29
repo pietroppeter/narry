@@ -24,3 +24,19 @@
   kind: steer
   weight: own
   source: 9wBM1YVL6og6GqDoGLYu7A
+- at: 2026-12-29 07:55
+  phase: 7
+  about: look
+  context: "Four blocks make a numbered figure, and no page said which one to take or where the numbers come from. A table on The look was proposed."
+  decision: "The table is added."
+  kind: steer
+  weight: ok
+  source: 8QdBgHgbQAVH1d1kNcYBuf
+- at: 2026-12-29 07:55
+  phase: 7
+  about: figures
+  context: "nbFigureCode showed the call of a figure as it is written in the page. It was made for the 0.1 post on 25 December, when the code stood apart from its picture, and no other page used it."
+  decision: "He doubts that it is needed. It is removed: the code is now joined to its drawing."
+  kind: steer
+  weight: own
+  source: 8QdBgHgbQAVH1d1kNcYBuf

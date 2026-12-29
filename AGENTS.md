@@ -483,7 +483,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   with its caption in its frame and, joined under it with no gap, the code as it is written in the page (Pietro, 29 December 2026; code and
   what it prints are joined too). **The reader must be able to follow the code**
   (Pietro, 27 December 2026): an array it names is declared in the figure or in a block of code of the page, and the page does not build
-  otherwise. `nbFigure("caption", code = false): draw(a)` shows the picture alone, for a page that is not about drawing. `nbFigureCode` shows the whole call, with `nbFigure` and its caption, as nimib's `nimibCode` does. A post keeps a drawing of its
+  otherwise. `nbFigure("caption", code = false): draw(a)` shows the picture alone, for a page that is not about drawing. A post keeps a drawing of its
   own only for what the library does not draw.
 - **A page can run Python** beside Nim: `import ../python`, then `nbPython` (the post *The last names*). It is for a post that shows narry and
   a Python library on the same numbers; the page's building then needs `python3` with NumPy, which `tools/setup.sh` installs. A block starts with

@@ -112,10 +112,10 @@ nbCode:
   echo part
 
 nbText: """
-With `import narry/draw` an array draws itself. This page is a [nimib](https://github.com/pietroppeter/nimib) notebook, and the code under the figure is all it writes for it:
+With `import narry/draw` an array draws itself. This page is a [nimib](https://github.com/pietroppeter/nimib) notebook, and shows the drawing with the code that made it under it:
 """
 
-nbFigureCode "The same array, drawn":
+nbFigure "The same array, drawn":
   draw(part)
 
 nbText: """
