@@ -1,0 +1,25 @@
+# Arrays side by side, and the first array of the home page.
+- at: 2026-12-29 08:43
+  phase: 7
+  about: figures
+  context: "On the home page the signs between arrays stood too low and too near the array on their right, and arrays of different heights were aligned at the top."
+  decision: "He asks whether to centre them and to widen the gaps, and whether an option is needed, and wants a proposal made from every use."
+  kind: steer
+  weight: own
+  source: UXcVYNaWwDzjDWtSH47arU
+- at: 2026-12-29 08:46
+  phase: 7
+  about: figures
+  context: "The first array on the home page was made in a block of code that printed nothing, and the drawing under it came from a block the page did not explain."
+  decision: "The block prints the array with drawText, and a short text says what draw gives and what nbFigure is, with a link to The look."
+  kind: steer
+  weight: own
+  source: KM9p48B5n5ZWkrSSrgRTAn
+- at: 2026-12-29 08:49
+  phase: 7
+  about: figures
+  context: "Proposed: one middle line for arrays and signs, the same space on both sides of a sign, and no option."
+  decision: "Accepted as proposed."
+  kind: review
+  weight: ok
+  source: 5snZuQtW7DnaRCJ4mzWWKH
