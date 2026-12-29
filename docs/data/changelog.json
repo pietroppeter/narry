@@ -1,5 +1,6 @@
 {
- "about": "What git cannot say of a pull request, for the page Changelog (docs/changes.nim). `titles`: for one whose commit has no title. `kinds`: where its files mislead (library, posts, edits, site, tools, plans, claims).",
+ "about": "What git cannot say of a pull request, for the page Changelog (docs/changes.nim). `titles`: for one whose commit has no title. `kinds`: where its files mislead (library, posts, edits, site, tools, plans, claims). `notPosts`: a pull request that touches the files of a post and is not about it.",
+ "notPosts": [284],
  "titles": {
   "1": "The stage: rules, setup, CI on two compilers, the site",
   "42": "Side quest: Why so many dimensions?",

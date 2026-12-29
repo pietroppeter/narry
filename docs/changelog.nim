@@ -1,6 +1,6 @@
 ## The changelog, docs/changelog/index.html: every release and every pull request merged. The notes of a release are its section of
 ## CHANGELOG.md, and the pull requests are read from git's history (changes.nim), so the page is complete whenever it is built.
-import std/[algorithm, os, sequtils, strformat, strutils, tables, times]
+import std/[os, sequtils, strformat, strutils, tables, times]
 import nimib
 import tabelline, tabelline/nimib
 import blocks, changes
@@ -40,7 +40,12 @@ let waiting = notes.filterIt(it.version != "Unreleased" and it.version notin all
 doAssert waiting.len <= 1, "CHANGELOG.md has releases without a tag: " & waiting.mapIt(it.version).join(", ") & ". Fetch the tags: git fetch --tags"
 if waiting.len == 1: all[0].version = waiting[0].version
 
-let total = all.mapIt(it.changes.len).foldl(a + b, 0)
+# a claim says who takes a step and changes nothing for a reader: they are counted, and left out
+let merged = all.mapIt(it.changes.countIt(it.number > 0)).foldl(a + b, 0)
+let claimed = all.mapIt(it.changes.filterIt(it.kind == claims)).concat
+let direct = all.mapIt(it.changes.filterIt(it.number == 0)).concat
+for r in all.mitems: r.changes.keepItIf(it.kind != claims)
+let total = merged - claimed.len
 
 nbInit
 nb.doc.filename = docsDir / "changelog" / "index.html"
@@ -48,8 +53,9 @@ nb.usePage(section = "Changelog", title = "Changelog · " & libraryName, homeHre
            description = "Every release of " & libraryName & " and every pull request merged, with a search.")
 
 nbTitle "", "Changelog", &"""
-Every change to {libraryName}, release by release: first the notes for who uses it, then every pull request, {total} so far.
+Every change to {libraryName}, release by release: first the notes for who uses it, then the pull requests, {total} so far.
 Many are small and have no post in the [devlog](../devlog/).
+Every change goes through a pull request: [how this page works](#how-this-page-works) says more.
 """
 
 nbToc
@@ -60,19 +66,35 @@ proc count(r: Release; kind: string): int = r.changes.countIt(it.kind == kind)
 nbText: "## Look for a change"
 nbChangeSearch changeKinds.mapIt((it[0], it[1]))
 
+# in paragraphs, not in a list: the search takes every item of a list after it for a change
+nbText: "## How this page works\n\n" &
+  "**Where the lines come from.** The page is made from git's history each time the site is built, and nobody writes it by hand. " &
+  "A line is the title of a pull request, with its number, its day, and the posts it brought (*new*) or edited (*changed*). " &
+  "It stands under the first release that has it, and the release notes there are written for who uses the library.\n\n" &
+  "**The two rows of filters.** The first row says what a change is about. Each change has one kind, given by the files it touches, and corrected by hand where they mislead. " &
+  "The second row is for the posts, with the tags of the [devlog](../devlog/): *side* leaves the changes that brought a side quest or edited one. " &
+  &"A pull request that goes through more than {mostEdited} posts at once, for a new name or a new look, is not counted as a change to them. " &
+  "The two rows and the words you type work together: a line stays when it fits all of them.\n\n" &
+  "**What is left out.** " & (if claimed.len == 0: "Nothing. " else: &"{claimed.len} of the {merged} pull requests merged so far, because they only claim a step: " &
+     "they write on the [roadmap](../roadmap/) who takes it, so that two agents don't do the same work. " &
+     &"Claims are still in use, and the last one is of {claimed[0].at.format(\"d MMMM\")}. ") &
+  (if direct.len == 0: "Every change went through a pull request."
+   elif direct.len == 1: "Every change went through a pull request, except *" & direct[0].title & "* of " & direct[0].at.format("d MMMM") & "."
+   else: $direct.len & " changes did not go through a pull request.") &
+  " One that does not gets a line too, marked *no pull request*."
+
 let postOf = block:
   var t: Table[string, Post]
   for p in posts: t[p.slug] = p
   t
 
+func linkTo(p: Post): (string, string, string) = ("../devlog/" & p.slug & "/", p.reference, p.kind)
+
 proc asLines(changes: seq[Change]): seq[ChangeLine] =
   for c in changes:
-    var l = ChangeLine(number: c.number, title: c.title, kind: c.kind, date: c.at.format("d MMM"))
-    if c.post.len > 0:
-      let p = postOf[c.post]
-      l.post = "../devlog/" & p.slug & "/"
-      l.reference = p.reference
-      l.postKind = p.kind
+    var l = ChangeLine(number: c.number, commit: c.commit, title: c.title, kind: c.kind, date: c.at.format("d MMM"))
+    for slug in c.brought: l.brought.add linkTo(postOf[slug])
+    for slug in c.edited: l.edited.add linkTo(postOf[slug])
     result.add l
 
 for i, r in all:
@@ -94,17 +116,17 @@ for i, r in all:
 nbText: """
 ## How many changes
 
-What each pull request was about. A claim only says on the [roadmap](../roadmap/) who takes the next step.
+What each change was about.
 """
 
 block:
   type Row = object
     release: string
-    all, library, posts, edits, site, tools, plans, claims: int
+    all, library, posts, edits, site, tools, plans: int
   proc row(name: string; changes: seq[Change]): Row =
     func n(kind: string): int = changes.countIt(it.kind == kind)
     Row(release: name, all: changes.len, library: n("library"), posts: n("posts"), edits: n("edits"), site: n("site"), tools: n("tools"),
-        plans: n("plans"), claims: n("claims"))
+        plans: n("plans"))
   var rows: seq[Row]
   for r in all:
     if r.changes.len > 0: rows.add row("[" & (if r.version.len == 0: "next" else: r.version) & "](#" & slugify(r.heading) & ")", r.changes)
@@ -114,7 +136,7 @@ block:
     tabOptions(columnLabelsFontSize = "80%")
     colsLabel {"posts": "new posts", "edits": "post edits"}
     fmtMarkdown "release"
-    colsWidth {"release": "12%", "all": "11%", "library": "12%", "posts": "11%", "edits": "10%", "site": "9%", "tools": "10%", "plans": "10%", "claims": "15%"}
+    colsWidth {"release": "14%", "all": "12%", "library": "15%", "posts": "13%", "edits": "12%", "site": "11%", "tools": "12%", "plans": "11%"}
     subZero zeroText = "·"
     optCssTheme()
   nbTable t

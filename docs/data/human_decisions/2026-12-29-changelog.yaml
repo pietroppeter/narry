@@ -7,3 +7,19 @@
   kind: start
   weight: own
   source: WSvoTjRTULJfaZHgYKunBS
+- at: 2026-12-29 19:49
+  phase: 7
+  about: docs
+  context: "The preview of the page showed the pull requests that only claim a step, as a kind of their own."
+  decision: "It is not clear what a claim is: explain why it helps a reader, or remove it. They are left out, and the page says how many. It also says that every change goes through a pull request, and marks one that does not."
+  kind: review
+  weight: own
+  source: AGzvx8zbh9oPDCtFDWyxm9
+- at: 2026-12-29 19:51
+  phase: 7
+  about: docs
+  context: "He had asked to filter the side quests, both the new ones and the changed ones."
+  decision: "A filter for every kind of post, in the style the site already uses, and a short explanation of how the changelog and its filters work."
+  kind: start
+  weight: own
+  source: XCMJnBArQsmrsHQ7bniNwn

@@ -1144,11 +1144,11 @@ template nbPostDays*(tposts: seq[Post]) =
 # ----------------------------------------------------------------------------- the pull requests
 
 type ChangeLine* = object
-  ## A pull request as a line of the page Changelog.
-  number*: int
+  ## A pull request, or a commit that went to `main` without one, as a line of the page Changelog.
+  number*: int                    ## 0 for a commit without a pull request
+  commit*: string
   title*, kind*, date*: string    ## `kind` is what the row of `nbChangeSearch` chooses by
-  post*, reference*: string       ## the post it brought or edits, a link and its number, or nothing
-  postKind*: string
+  brought*, edited*: seq[tuple[href, reference, kind: string]]   ## the posts it brought, and the ones it changed
 
 newNbBlock(NbChanges):
   items: string
@@ -1156,22 +1156,31 @@ newNbBlock(NbChanges):
     &"""<ul class="changes">{blk.items}</ul>"""
 
 template nbChanges*(tchanges: seq[ChangeLine]) =
-  ## Pull requests, a line each: what changed, then its number (a link to it on GitHub), its day and the post that tells it.
+  ## Pull requests, a line each: what changed, then its number (a link to it on GitHub), its day, and the posts that are new
+  ## with it or changed by it.
   var items = ""
   for c in tchanges:
-    items.add "<li data-kind=\"" & c.kind & "\">" & inline(esc(c.title)) & " <span class=\"of\"><a href=\"" & repoUrl & "/pull/" & $c.number & "\">#" & $c.number &
-      "</a> · " & c.date & (if c.post.len > 0: " · <a href=\"" & c.post & "\">" & (if c.reference.len > 0: refTag(c.reference, c.postKind) else: "the post") & "</a>" else: "") & "</span></li>"
+    items.add "<li data-kind=\"" & c.kind & "\"" & " data-new=\"" & c.brought.mapIt(it.kind).join(" ") & "\" data-changed=\"" & c.edited.mapIt(it.kind).join(" ") & "\">" & inline(esc(c.title)) & " <span class=\"of\">" &
+      (if c.number > 0: "<a href=\"" & repoUrl & "/pull/" & $c.number & "\">#" & $c.number & "</a>"
+       else: "<a href=\"" & repoUrl & "/commit/" & c.commit & "\">" & c.commit[0 .. 6] & "</a> · no pull request") & " · " & c.date
+    for (what, posts) in [("new", c.brought), ("changed", c.edited)]:
+      if posts.len > 0: items.add " · <b>" & what & "</b>"
+      for p in posts: items.add " <a href=\"" & p.href & "\">" & refTag(p.reference, p.kind) & "</a>"
+    items.add "</span></li>"
   nb.add newNbChanges(items = items)
 
 newNbBlock(NbChangeSearch):
   kinds: string
+  codes: string
   toHtml:
-    &"""<div class="app change-search" data-app="changes" data-kinds="{esc(blk.kinds)}"></div>"""
+    &"""<div class="app change-search" data-app="changes" data-kinds="{esc(blk.kinds)}" data-codes="{esc(blk.codes)}"></div>"""
 
 template nbChangeSearch*(tkinds: openArray[(string, string)]) =
-  ## A field to search the lists after it on the page, and a row to choose one kind of change, each `(kind, name)`. Its program is
+  ## A field to search the lists after it on the page, a row to choose one kind of change, each `(kind, name)`, and the kinds of
+  ## post as tags to press, as in `nbKindFilter`, for the changes that brought or edited a post of that kind. Its program is
   ## docs/changelog_app.nim, so the page calls `nbAppScript` too; without JavaScript nothing is shown here, and the lists are whole.
-  nb.add newNbChangeSearch(kinds = tkinds.mapIt(it[0] & "=" & it[1]).join(";"))
+  nb.add newNbChangeSearch(kinds = tkinds.mapIt(it[0] & "=" & it[1]).join(";"),
+    codes = kindMeanings.mapIt(it[0] & "=" & kindCode(it[0])).join(";"))
 
 # -------------------------------------------------------------------------------------- the page
 

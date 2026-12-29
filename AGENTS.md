@@ -122,7 +122,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   the `owner` it was claimed with, so the title a thread had before goes in the `was` column of `docs/data/effort/sessions.tsv`.
 - **The title of a pull request is its line on the page *Changelog*** (Pietro, 29 December 2026), so it says what changed, in words that a reader of narry understands. The page reads the
   merged pull requests from git's history when it is built (`docs/changes.nim`): there is nothing to add by hand. It sorts them by the files they changed; where that misleads, or the title is unclear,
-  `docs/data/changelog.json` corrects it. What changes for a program still goes in `CHANGELOG.md`, under *Unreleased*, in the same pull request.
+  `docs/data/changelog.json` corrects it. A pull request that only claims a step is counted and not shown, so its title starts with *Claim*; a commit without a pull request is shown and marked. What changes for a program still goes in `CHANGELOG.md`, under *Unreleased*, in the same pull request.
 - **The effort is counted after each release, not at each step** (Pietro, 28 December 2026), on the page *Effort*: the agents' tokens and Pietro's attention. Soon after a release is published, add a
   count to `docs/data/effort/` (the running total of each session that worked since the last one), ask Pietro how many hours he gave, and run `tools/effort.py`, whose first comment says how. Pietro's messages are
   counted, never copied: only totals are committed, no times. The posts *What two releases took* and *What narry took* keep the numbers of their day.
