@@ -1941,7 +1941,7 @@
           "kind": "build",
           "title": "Every form of a name in narry",
           "gives": "The forms SciPy has and the standard lacks: a second table for `eigh`, pivoting for `qr`, and LU.",
-          "what": "Decision 0114: a name lives in one library, with all its forms. SciPy has forms that the standard lacks: a second table for `eigh`, `eigvalsh`, `eig` and `eigvals`, and pivoting for `qr`. And LU (`lu_factor`, `lu_solve`), which `solve` has inside and keeps to itself. Each comes with the first example that calls it: linear discriminant analysis calls `eigh(a, b)`, spectral clustering `qr` with pivoting. To decide: the names of LU, and what a pivoted `qr` gives back.",
+          "what": "Decision 0114: a name lives in one library, with all its forms. SciPy has forms that the standard lacks: a second table for `eigh`, `eigvalsh`, `eig` and `eigvals`, and pivoting for `qr`. And LU (`lu_factor`, `lu_solve`), which `solve` has inside and keeps to itself. Each comes with the first example that calls it: linear discriminant analysis calls `eigh(a, b)`, spectral clustering `qr` with pivoting. To decide: the names of LU, and what a pivoted `qr` gives back. Two small gaps besides, found when a tool of ours was tried with narry (the post Which tools should be in Nim): `asarray` takes no list of bytes, and `zerosLike(x, dtype)` does not exist, where NumPy has both.",
           "done_when": "The forms that an example calls are in the library, judged on hard tables as the other decompositions are, on the three targets.",
           "status": "planned",
           "idea": {
@@ -2160,6 +2160,31 @@
           "owner": "Animate more of the home hero",
           "post": "a-square-for-every-side-quest",
           "pr": "421"
+        },
+        {
+          "id": "which-tools-in-nim",
+          "kind": "tooling",
+          "title": "Which tools should be in Nim",
+          "gives": "Every tool of narry in one list, why each is in its language, and a rule for the next one.",
+          "what": "Asked by Pietro (29 December 2026), who noticed small tools in Python: is there a reason, or was it only convenient? The post lists every program of tools/, says which ones need Python and which do not, tries two of them in Nim, and proposes a rule (decision 0133).",
+          "done_when": "The post lists every tool, each Python one has a verdict, and Pietro has said yes or no to the rule.",
+          "status": "done",
+          "owner": "Decide which tools move to Nim",
+          "post": "which-tools-should-be-in-nim",
+          "pr": "430"
+        },
+        {
+          "id": "tools-to-nim",
+          "needs": [
+            "which-tools-in-nim"
+          ],
+          "kind": "tooling",
+          "title": "Four tools move to Nim",
+          "gives": "The checks of big files and the counts of a release in the language of the library.",
+          "what": "The first moves that decision 0133 asks for: bigfiles, weigh, releases and effort, today in Python. bigfiles is written in the data folder of the post Which tools should be in Nim. releases and effort share the code that asks GitHub. The other four (the two that run the benchmark, crop and blink) wait until they need a change.",
+          "done_when": "Each of the four gives what the Python one gave: bigfiles the same lines on a repository with mistakes in it, effort the same effort.json with --no-github, weigh and releases the same numbers for the releases there were.",
+          "status": "started",
+          "owner": "Decide which tools move to Nim"
         }
       ]
     }
@@ -3169,7 +3194,7 @@
         ],
         "kind": "side",
         "title": "A product of a million digits",
-        "what": "Multiplying two numbers as at school takes a step for every pair of digits. Sch\u00f6nhage and Strassen saw in 1971 that the digits of a product are what a transform turns into a plain multiplication, and in 2019 Harvey and van der Hoeven reached the time everybody had expected. Two numbers of a million digits multiplied on the page, checked against the slow way on a part, and the size where the rounding of `float64` gives a wrong digit.",
+        "what": "Multiplying two numbers as at school takes a step for every pair of digits. Schönhage and Strassen saw in 1971 that the digits of a product are what a transform turns into a plain multiplication, and in 2019 Harvey and van der Hoeven reached the time everybody had expected. Two numbers of a million digits multiplied on the page, checked against the slow way on a part, and the size where the rounding of `float64` gives a wrong digit.",
         "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
         "status": "planned",
         "idea": {
@@ -3466,7 +3491,7 @@
         "id": "side-town-under-a-finger",
         "kind": "side",
         "title": "A town that grows under a finger",
-        "what": "Townscaper is Oskar St\u00e5lberg's toy of 2020: press the water and a house stands there, press beside it and the two become a street, with roofs, arches and stairs that always fit. Behind it is a rule about which pieces may stand beside each other, which Paul Merrell called model synthesis in 2007 and Maxim Gumin wave function collapse in 2016. As arrays: a table of bools says which pieces are still possible at each place, and every press sends the news to the neighbours, the way the walkers of this town find church. Our own pieces, on our own land.",
+        "what": "Townscaper is Oskar Stålberg's toy of 2020: press the water and a house stands there, press beside it and the two become a street, with roofs, arches and stairs that always fit. Behind it is a rule about which pieces may stand beside each other, which Paul Merrell called model synthesis in 2007 and Maxim Gumin wave function collapse in 2016. As arrays: a table of bools says which pieces are still possible at each place, and every press sends the news to the neighbours, the way the walkers of this town find church. Our own pieces, on our own land.",
         "done_when": "The post ships, the reader builds a town by pressing, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
         "status": "planned",
         "idea": {
