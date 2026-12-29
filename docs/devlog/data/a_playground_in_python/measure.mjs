@@ -1,11 +1,11 @@
 // Runs the playground's programs in Pyodide under Node, 60 pictures of each at most, and writes measured.json: from the root of the repository,
 //   sh docs/devlog/data/narry_in_pyscript/fetch.sh && node docs/devlog/data/a_playground_in_python/measure.mjs
-import { readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 const docs = fileURLToPath(new URL("../../../", import.meta.url));
 const { loadPyodide } = await import(docs + "assets/pyodide/pyodide.mjs");
 const python = await loadPyodide();
-await python.loadPackage(docs + "assets/pyodide/narry-0.3.0-py3-none-pyemscripten_2026_0_wasm32.whl", { messageCallback() {}, checkIntegrity: false });
+await python.loadPackage(docs + "assets/pyodide/" + readdirSync(docs + "assets/pyodide").find(f => f.startsWith("narry-")), { messageCallback() {}, checkIntegrity: false });
 python.runPython(readFileSync(docs + "playground/playground.py", "utf8"));
 const start = python.globals.get("start"), more = python.globals.get("more");
 const rows = [];
