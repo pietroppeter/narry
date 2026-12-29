@@ -5,7 +5,7 @@ import blocks
 nbInit
 nb.doc.filename = docsDir / "clear-sentences" / "index.html"
 nb.usePage(section = "Reading test", title = "Are these sentences clear? · narry", homeHref = "../",
-           description = "Six sentences and three passages from the posts, to say which are clear.")
+           description = "Five sentences and three passages from the posts, to say which are clear.")
 
 nbTitle "", "Are these sentences clear?", """
 Some sentences in narry's posts sound good and do not tell you what happened. This page helps us find out which ones, so that we can write the next posts better.
@@ -14,28 +14,18 @@ Some sentences in narry's posts sound good and do not tell you what happened. Th
 nbText: """
 **What to do**
 
-1. Press **Talk** in the bar at the bottom, and keep reading and speaking.
-2. Sections 1 to 6 each show one sentence **in bold**, with the text around it. Say if it is clear. If it is not, say which words stop you, or what you would like to know.
-3. Sections 7 to 9 are a second, longer part. Stop before them if you like.
+1. Press **Talk** in the bar at the bottom, and keep reading and speaking. You can stop, and press **Talk** again later.
+2. Sections 1 to 5 each show one sentence **in bold**, with the text around it. Say if it is clear. If it is not, say which words stop you, or what you would like to know.
+3. Sections 6 to 8 are a second, longer part. Stop before them if you like.
 4. At the end press **Stop**, then **Export**, and paste the text in the chat.
 
-There are no right answers. If you have to guess what a sentence means, it is not clear.
+The sentence you have already answered is no longer here. There are no right answers. If you have to guess what a sentence means, it is not clear.
 """
-
-nbText: """
-## The rainbow post, its first finding
-
-The post *A rainbow from one drop* follows a hundred thousand rays of sunlight through a drop of water. Under its first picture it lists what came out. This is the first point of the list:
-
-> **The rainbow is a crowd.** Light comes back from a drop at every angle up to 42.3 degrees. At the end of that range many rays go nearly the same way, and there the sky is bright.
-"""
-
-nbNote "Is the sentence in bold clear to you?", nkQuestion, "Question"
 
 nbText: """
 ## The rainbow post, after a formula
 
-The same post has just given a formula for the edge of the rainbow. The *tracer* is the post's program, which follows the rays. The next paragraph is:
+The post *A rainbow from one drop* follows a hundred thousand rays of sunlight through a drop of water. The *tracer* is its program, which follows the rays. The post has just given a formula for the edge of the rainbow. The next paragraph is:
 
 > **The tracer was never told.** For all 36 colours and both bows, its angle and the formula's agree to a ten-thousandth of a degree.
 """
