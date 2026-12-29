@@ -1,7 +1,8 @@
 // Review mode for a nimib page: open it with the Review button, select text, comment on it, keep
 // the comments in this browser, export them as Markdown with a YAML block for a coding agent.
 // No dependencies. The page gives its settings on
-// <div id="review" data-page data-title data-source data-version data-commit data-updated data-library>
+// <div id="review" data-page data-title data-source data-version data-commit data-updated data-library
+// data-talk-languages>
 // (the version, its commit and its date come from git, when the page is built; data-library, such
 // as "narry 0.1.0", is there only on a page that sets it).
 // A reader sees the version as the "page revision", so that it is not taken for the library's. The
@@ -175,7 +176,9 @@
   // *Page revision 12 · edited 10 Nov 2026* (and *Written for narry 0.1.0*, on a page that
   // names its library), and one button beside it, Review, under the lede or the
   // title (or where the page put `.rv-enter`). It opens the review mode, and closes it. Blocks
-  // that only matter while reviewing (`.rv-only`) show only then.
+  // that only matter while reviewing (`.rv-only`) show only then. In a browser that has opened a
+  // review before, on any page of the site, a small ✎ floats on every page: it opens the review from
+  // anywhere, and a reader who never reviewed does not see it.
   var slot = document.querySelector('.rv-enter');
   if (!slot) {
     slot = document.createElement('p');
@@ -195,6 +198,8 @@
       line.insertAdjacentElement('afterend', library);
     }
   }
+  var USED = 'nimib-review-used', used = false;
+  try { used = localStorage.getItem(USED) === '1' || Object.keys(localStorage).some(function (k) { return k.indexOf(PREFIX) === 0; }); } catch (e) {}
   var toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.className = 'rv-toggle';
@@ -206,33 +211,98 @@
     document.body.classList.toggle('rv-on', on);
     toggle.textContent = on ? 'Close review' : '✎ Review';
     toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
-    bar.hidden = !on;
-    if (on) drawAll(); else { leave(); unmarkAll(); pending = null; }
+    if (on && !used) { used = true; try { localStorage.setItem(USED, '1'); } catch (e) {} }
+    bar.hidden = !used;
+    bar.classList.toggle('rv-small', !on);
+    var b = bar.querySelector('[data-do="mode"]');
+    b.textContent = on ? '×' : '✎';
+    b.setAttribute('aria-label', on ? 'Close review' : 'Review this page');
+    if (on) drawAll(); else { if (talker) talker.stop(); leave(); unmarkAll(); pending = null; }
     show();
   }
 
+  // part: move
+  // The bar and the comment's box float over the page and can be dragged, from anywhere that is not
+  // text. Where they are is kept as a share of the free room, 0 to 1 each way, so that 1, 1 is the
+  // bottom right corner of any screen, however wide the bar is. The room is what is really in sight
+  // (visualViewport): on a phone the keyboard takes half of it, and Safari pushes what is fixed to the
+  // top of the page out of sight when it opens.
+  var ROOM = 10, movers = [];
+  function movable(el, key, x, y, grip) {
+    var at = { x: x, y: y }, drag = null, moved = false;
+    try { at = JSON.parse(localStorage.getItem(key)) || at; } catch (e) {}
+    function sight() {
+      var v = window.visualViewport;
+      return v ? { x: v.offsetLeft, y: v.offsetTop, w: v.width, h: v.height } : { x: 0, y: 0, w: window.innerWidth, h: window.innerHeight };
+    }
+    function free(s) { return { w: Math.max(1, s.w - el.offsetWidth - 2 * ROOM), h: Math.max(1, s.h - el.offsetHeight - 2 * ROOM) }; }
+    function put() {
+      if (el.hidden) return;
+      var s = sight(), f = free(s);
+      el.style.left = Math.round(s.x + ROOM + at.x * f.w) + 'px';
+      el.style.top = Math.round(s.y + ROOM + at.y * f.h) + 'px';
+    }
+    el.addEventListener('pointerdown', function (e) {
+      moved = false;
+      if (!e.isPrimary || !e.target.closest(grip)) return;
+      e.preventDefault();   // and a selection on the page stays
+      drag = { x: e.clientX, y: e.clientY, at: at };
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag || !e.isPrimary) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!moved && Math.hypot(dx, dy) < 8) return;
+      moved = true;
+      var f = free(sight());
+      at = { x: Math.min(1, Math.max(0, drag.at.x + dx / f.w)), y: Math.min(1, Math.max(0, drag.at.y + dy / f.h)) };
+      put();
+    });
+    function drop() {
+      if (drag && moved) { try { localStorage.setItem(key, JSON.stringify(at)); } catch (e) {} }
+      drag = null;
+    }
+    window.addEventListener('pointerup', drop);
+    window.addEventListener('pointercancel', drop);
+    el.addEventListener('click', function (e) {   // the end of a drag is not a press
+      if (moved) { e.stopImmediatePropagation(); e.preventDefault(); moved = false; }
+    }, true);
+    if (window.ResizeObserver) new ResizeObserver(put).observe(el);
+    movers.push(put);
+    return put;
+  }
+  function putAll() { movers.forEach(function (put) { put(); }); }
+  window.addEventListener('resize', putAll);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', putAll);
+    window.visualViewport.addEventListener('scroll', putAll);
+  }
+
   // part: bar
-  // While reviewing, a bar stays at the bottom of the screen, where a thumb reaches on a phone:
-  // the previous and next comment and which one this is, delete it, a new one (*Page note* when
-  // nothing is selected, a note on the whole page; *Comment ✓* on the words selected), and
-  // export. A selection is kept as soon as it is made, because tapping a button can clear it.
+  // A small bar floats over the page, at the bottom right until it is moved. Closed, it is only ✎.
+  // Open: × closes the review, *Note* writes one on the whole page (*Comment ✓* on the words
+  // selected), Talk listens, the count opens the first comment, and Export is there when there is
+  // something to export. A selection is kept as soon as it is made, because tapping a button can clear it.
   var bar = document.createElement('div');
   bar.className = 'rv-bar';
   bar.hidden = true;
   bar.setAttribute('role', 'toolbar');
   bar.setAttribute('aria-label', 'Review mode');
   bar.innerHTML =
-    '<button type="button" data-do="prev" aria-label="Previous comment">‹</button>' +
-    '<span class="rv-count" aria-live="polite"></span>' +
-    '<button type="button" data-do="next" aria-label="Next comment">›</button>' +
-    '<button type="button" data-do="delete" aria-label="Delete this comment">Delete</button>' +
-    '<button type="button" data-do="add" class="rv-add">Page note</button>' +
+    '<span class="rv-heard" aria-live="polite"></span>' +
+    '<button type="button" data-do="mode">✎</button>' +
+    '<button type="button" data-do="add" class="rv-add">Note</button>' +
+    '<button type="button" data-do="language" class="rv-while"></button>' +
+    '<button type="button" data-do="told" class="rv-while">OK</button>' +
+    '<button type="button" data-do="talk" aria-label="Talk about the page while you read it">Talk</button>' +
+    '<button type="button" data-do="next" class="rv-count"></button>' +
     '<button type="button" data-do="export">Export</button>';
   document.body.appendChild(bar);
+  movable(bar, 'nimib-review-bar', 1, 1, '*');
   var pending = null;
   document.addEventListener('selectionchange', function () {
     if (!on) return;
     var sel = document.getSelection();
+    if (talker && talker.talking()) { pointAtSelection(sel); return; }
     if (sel.rangeCount && !sel.isCollapsed && root.contains(sel.getRangeAt(0).commonAncestorContainer)) {
       pending = describe(sel.getRangeAt(0));
     } else {
@@ -240,18 +310,20 @@
     }
     show();
   });
-  bar.addEventListener('pointerdown', function (e) { e.preventDefault(); });   // keep the selection
   bar.addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b) return;
     var act = b.dataset.do;
-    if (act === 'prev' || act === 'next') step(act === 'next' ? 1 : -1);
-    if (act === 'delete' && notes[current]) remove(notes[current]);
+    if (act === 'mode') setMode(!on);
+    if (act === 'next') step(1);
     if (act === 'add') add();
     if (act === 'export') openExport();
+    if (act === 'talk') { if (talker.talking()) talker.stop(); else startTalk(); }
+    if (act === 'language') { talker.nextLanguage(); showTalk(); }
+    if (act === 'told') { told = ''; showTalk(); }
   });
   root.addEventListener('click', function (e) {   // a tap on marked words opens them, anywhere else closes
-    if (!on || !document.getSelection().isCollapsed) return;
+    if (!on || (talker && talker.talking()) || !document.getSelection().isCollapsed) return;
     var m = e.target.closest('mark.rv-mark');
     if (m) {
       var n = notes.find(function (x) { return x.id === m.dataset.id; });
@@ -260,22 +332,92 @@
   });
   function show() {
     var c = bar.querySelector('.rv-count');
-    c.textContent = full ? 'storage full: export'
-                  : notes.length ? (current >= 0 ? (current + 1) + '/' : '') + notes.length : 'none';
-    bar.querySelector('[data-do="prev"]').disabled = !notes.length;
-    bar.querySelector('[data-do="next"]').disabled = !notes.length;
-    bar.querySelector('[data-do="delete"]').disabled = current < 0;
+    c.textContent = full ? 'Storage full: export' : notes.length;
+    c.hidden = !full && !notes.length;
+    c.setAttribute('aria-label', counted(notes.length, 'comment') + ': open the first');
+    bar.querySelector('[data-do="export"]').hidden = !Object.keys(stored()).length && !notes.length && !talks.length;
+    bar.querySelector('[data-do="talk"]').hidden = !talker;
     var add = bar.querySelector('.rv-add');
-    add.textContent = pending ? 'Comment ✓' : 'Page note';   // says what it will do: on the words, or on the page
+    add.textContent = pending ? 'Comment ✓' : 'Note';   // says what it will do: on the words, or on the page
     add.classList.toggle('rv-selected', !!pending);
     add.setAttribute('aria-label', pending ? 'Comment on the selected text' : 'Comment on the whole page');
+    sheet.querySelector('.rv-which').textContent = (current + 1) + ' of ' + notes.length;
+    sheet.querySelectorAll('[data-do="prev"], [data-do="next"]').forEach(function (b) { b.disabled = notes.length < 2; });
+  }
+
+  // part: talk
+  // Talk, in the bar, listens while the reader scrolls and points at things (talk.js, beside this
+  // file; without it there is no Talk). The bar then shows the last words heard, the language, and
+  // Stop. A talk is kept like the comments, one list per page and version, and goes in the same export.
+  var TALKS = 'nimib-talks:' + page.page + '@v', talks = read(TALKS + page.version), told = '';
+  var talker = !window.nimibTalk ? null : window.nimibTalk({
+    root: root,
+    languages: (page.talkLanguages || 'en-US').split(' '),
+    where: function (el, y) {   // the last heading above this height, and the figure this is in
+      var found = null;
+      root.querySelectorAll('h2, h3').forEach(function (h) {
+        if (h.getClientRects().length && h.getBoundingClientRect().top <= y) found = h;
+      });
+      return place({ title: found ? found.textContent.trim() : '', id: found ? found.id : '' }, figureOf(el));
+    },
+    say: function (text) { bar.querySelector('.rv-heard').textContent = text; },
+    change: function (t) { keepTalk(t); },
+    done: function (t, problem) {
+      if (t) keepTalk(t);
+      told = problem;
+      showTalk(); show();
+      if (t && on) openExport();
+    }
+  });
+  function counted(n, what) { return n + ' ' + what + (n === 1 ? '' : 's'); }
+  function keepTalk(t) {   // the talk that is going on takes its own place in the list
+    talks = talks.filter(function (x) { return x.at !== t.at; }).concat([t]);
+    try { localStorage.setItem(TALKS + page.version, JSON.stringify(talks)); full = false; } catch (e) { full = true; }
+  }
+  function startTalk() {
+    if (current >= 0) leave();
+    document.getSelection().removeAllRanges();
+    pending = null; told = '';
+    talker.start();
+    showTalk();
+  }
+  function showTalk() {
+    var talking = talker.talking();
+    bar.classList.toggle('rv-talking', talking || !!told);
+    document.body.classList.toggle('rv-pointing', talking);
+    bar.querySelector('[data-do="talk"]').textContent = talking ? 'Stop' : 'Talk';
+    bar.querySelector('[data-do="talk"]').classList.toggle('rv-stop', talking);
+    bar.querySelector('[data-do="told"]').hidden = talking;
+    var b = bar.querySelector('[data-do="language"]'), language = talker.language();
+    b.hidden = !talking || (page.talkLanguages || '').indexOf(' ') < 0;
+    b.textContent = language.slice(0, 2).toUpperCase();
+    b.setAttribute('aria-label', 'Listening for ' + language + '. Change the language');
+    if (told) bar.querySelector('.rv-heard').textContent = told;
+  }
+  var choosing = 0;
+  function pointAtSelection(sel) {   // words selected while talking are pointed at, once the selection rests
+    clearTimeout(choosing);
+    if (!sel.rangeCount || sel.isCollapsed || !root.contains(sel.getRangeAt(0).commonAncestorContainer)) return;
+    var d = describe(sel.getRangeAt(0));
+    if (d) choosing = setTimeout(function () {
+      talker.point('selected “' + flat(d.quote).trim() + '”', place(d.section, d.figure));
+    }, 900);
+  }
+  function talkText(list) {
+    var out = [];
+    list.forEach(function (t, i) {
+      out.push('## Talk ' + (i + 1) + ', ' + t.at.slice(0, 16).replace('T', ' ') + ' UTC, ' + t.lasted + ' long', '');
+      if (t.from && t.from !== page.version) out.push('From page revision ' + t.from + '.', '');
+      out.push(t.text, '');
+    });
+    return out;
   }
 
   // part: sheet
-  // The comment that ‹ and › stop on is open in a sheet at the top of the screen: there is no
-  // Edit, no Save and no Cancel. What is typed is kept as it is typed; ‹ and › keep working and
-  // take the sheet to the next comment; a tap on the page closes it. A comment left empty is
-  // dropped. The sheet is small, so the words it is about stay in view under it, marked. There
+  // The comment that is open is in a small box, at the top of what is in sight until it is moved, by
+  // the line of buttons on it: ‹ and › for the comment before and after, Delete, and Done, which a tap
+  // on the page does too. There is no Save and no Cancel: what is typed is kept as it is typed, and a
+  // comment left empty is dropped. The words it is about stay in view under it, marked. There
   // are no kinds: to replace the words, the note says so ("Replace with: ..."), or "Remove". A
   // screenshot is pasted in the note, like text: the note is an editable box, so a phone offers
   // to paste an image there. While the sheet is open the page may not zoom.
@@ -288,13 +430,31 @@
   sheet.className = 'rv-panel';
   sheet.hidden = true;
   sheet.innerHTML =
-    '<p class="rv-whole">On the whole page</p>' +
+    '<div class="rv-head"><button type="button" data-do="prev" aria-label="Previous comment">‹</button>' +
+    '<span class="rv-which" aria-live="polite"></span>' +
+    '<button type="button" data-do="next" aria-label="Next comment">›</button>' +
+    '<span class="rv-whole">whole page</span>' +
+    '<button type="button" data-do="delete" class="rv-danger" aria-label="Delete this comment">Delete</button>' +
+    '<button type="button" data-do="done">Done</button></div>' +
     '<div class="rv-note" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Comment"' +
     ' data-placeholder="What should change, and why. To replace the words: Replace with: and the new text; ' +
     'to drop them: Remove. Paste a screenshot here too."></div>' +
     '<div class="rv-thumbs"></div>';
   document.body.appendChild(sheet);
   var noteBox = sheet.querySelector('.rv-note');
+  var putSheet = movable(sheet, 'nimib-review-box', 0.5, 0, '.rv-head');
+  sheet.querySelector('.rv-head').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.do === 'prev') step(-1);
+    if (b.dataset.do === 'next') step(1);
+    if (b.dataset.do === 'delete' && notes[current]) remove(notes[current]);
+    if (b.dataset.do === 'done') leave();
+  });
+  noteBox.addEventListener('focus', function () {   // the keyboard takes a moment to rise: follow it, then show the words
+    var until = Date.now() + 700;
+    (function follow() { putAll(); if (Date.now() < until) requestAnimationFrame(follow); else keepInView(); })();
+  });
   function add() {
     var n = Object.assign({ text: '', quote: '', prefix: '', suffix: '', section: { title: '', id: '' } }, pending || {});
     n.id = 'c' + Date.now().toString(36);
@@ -303,7 +463,7 @@
     document.getSelection().removeAllRanges();
     pending = null;
     select(n);
-    noteBox.focus();
+    noteBox.focus({ preventScroll: true });
   }
   function select(n) {
     var was = notes[current];
@@ -317,6 +477,7 @@
     noteBox.textContent = n.text || '';
     thumbs();
     sheet.hidden = false;
+    putSheet();
     noZoom(true);
     keepInView();
     show();
@@ -346,11 +507,14 @@
     drawAll();
     show();
   }
-  function keepInView() {   // the marked words, just under the sheet
-    var m = root.querySelector('mark.rv-current');
-    if (!m) return;
-    var under = sheet.offsetHeight + 24;
-    window.scrollBy({ top: m.getBoundingClientRect().top - under, behavior: 'smooth' });
+  function keepInView() {   // the marked words, where the box and the keyboard do not cover them
+    var m = root.querySelector('mark.rv-current'), v = window.visualViewport;
+    if (!m || sheet.hidden) return;
+    var top = v ? v.offsetTop : 0, bottom = top + (v ? v.height : window.innerHeight);
+    var box = sheet.getBoundingClientRect(), words = m.getBoundingClientRect();
+    if (box.top - top < bottom - box.bottom) top = box.bottom; else bottom = box.top;
+    if (words.top >= top + 8 && words.bottom <= bottom - 8) return;
+    window.scrollBy({ top: words.top - top - 24, behavior: 'smooth' });
   }
   noteBox.addEventListener('input', function () {
     var n = notes[current];
@@ -431,15 +595,21 @@
   }
   var exportVersion = '';   // the version being exported, when it is not this one
   function shotName(i, k) { return 'review-r' + (exportVersion || page.version) + '-' + (i + 1) + '-' + (k + 1) + '.jpg'; }
-  function exportText(list, version, commit) {
+  function place(section, figure) {   // 'In “The memory” (#the-memory), section 2.1, figure 3'
+    var number = section ? sectionNumber(section.id) : '';
+    return (section && section.title ? 'In “' + section.title + '”' + (section.id ? ' (#' + section.id + ')' : '') : 'At the top') +
+      (number ? ', section ' + number : '') + (figure ? ', figure ' + figure : '');
+  }
+  function exportText(list, version, commit, spoken) {
     // a chat shows a pasted text as Markdown: a yaml fence is a tidy box under the title.
     // By default the comments of this version; History exports those of an older one, with the
     // commit they were written on, and says which of them this version no longer has.
     list = list || notes; version = version || page.version;
     commit = commit === undefined ? page.commit || '' : commit;
+    spoken = spoken || talks;
     var out = ['# Review of “' + page.title + '”, page revision ' + version, '',
       '```yaml',
-      'format: nimib-review/5',
+      'format: nimib-review/6',
       'title: ' + yaml(page.title),
       'page: ' + yaml(location.origin + location.pathname),
       'source: ' + yaml(page.source),
@@ -447,14 +617,10 @@
       'commit: ' + yaml(commit),
       'exported: ' + yaml(new Date().toISOString()),
       'comments: ' + list.length,
+      'talks: ' + spoken.length,
       '```', ''];
     list.forEach(function (n, i) {
-      var where = !n.quote ? 'On the whole page'
-                : n.section && n.section.title ? 'In “' + n.section.title + '”' + (n.section.id ? ' (#' + n.section.id + ')' : '')
-                : 'At the top';
-      var number = n.quote && n.section ? sectionNumber(n.section.id) : '';
-      if (number) where += ', section ' + number;
-      if (n.quote && n.figure) where += ', figure ' + n.figure;
+      var where = n.quote ? place(n.section, n.figure) : 'On the whole page';
       out.push('## ' + (i + 1) + '. ' + where, '');
       if (n.from && n.from !== version) out.push('From page revision ' + n.from + (n.commit ? ' (commit ' + n.commit + ')' : '') + '.', '');
       if (n.quote) {
@@ -468,7 +634,7 @@
       if (n.text) out.push(n.text, '');
       if (n.images) out.push('Screenshots: ' + n.images.map(function (src, k) { return shotName(i, k); }).join(', '), '');
     });
-    return out.join('\n');
+    return out.concat(talkText(spoken)).join('\n');
   }
   var box = document.createElement('dialog');
   box.className = 'rv-sheet rv-export';
@@ -481,13 +647,14 @@
   document.body.appendChild(box);
   var area = box.querySelector('textarea');
   var exportList = null;
-  function openExport(list, version, commit) {
+  function openExport(list, version, commit, spoken) {
     if (current >= 0) leave();
     exportList = list || null; exportVersion = list ? version : '';
-    area.value = exportText(list, version, commit);
+    area.value = exportText(list, version, commit, spoken);
     shotList();
     noZoom(true);
     box.showModal();
+    area.scrollTop = 0;
   }
   box.addEventListener('close', function () { noZoom(false); });
   function allShots() {
@@ -573,6 +740,7 @@
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i), m = k.match(/@v([^@]+)$/);
         if (m && k.indexOf(PREFIX + page.page + '@v') === 0) found[m[1]] = read(k).length;
+        else if (m && k.indexOf(TALKS) === 0) found[m[1]] = found[m[1]] || 0;
       }
     } catch (e) {}
     return found;
@@ -601,10 +769,13 @@
     drawAll(); show();
     return { moved: moved, left: stay.length };
   }
+  function talksOf(version) {
+    return read(TALKS + version).map(function (t) { t.from = version; return t; });
+  }
   function exportAll() {
     // every comment of this page in this browser, this version's first, then the older ones,
     // newest first, each saying the version it was written on and whether it is still found
-    var counts = stored(), idx = textIndex(), list = [];
+    var counts = stored(), idx = textIndex(), list = [], spoken = talks.slice();
     var versions = Object.keys(counts).filter(function (v) { return v !== page.version; })
       .sort(function (a, b) { return (parseInt(b, 10) || 0) - (parseInt(a, 10) || 0); });
     notes.forEach(function (n) { list.push(n); });
@@ -614,9 +785,10 @@
         if (n.quote) n.found = !!locate(n, idx);
         list.push(n);
       });
+      spoken = spoken.concat(talksOf(v));
     });
     hist.close();
-    openExport(list, page.version, page.commit || '');
+    openExport(list, page.version, page.commit || '', spoken);
   }
   function exportOld(version) {
     var list = read(PREFIX + page.page + '@v' + version);
@@ -624,7 +796,7 @@
     list.forEach(function (n) { n.from = version; if (n.quote) n.found = !!locate(n, idx); });
     var commits = list.map(function (n) { return n.commit || ''; }).filter(function (c) { return c; });
     hist.close();
-    openExport(list, version, commits.length ? commits[commits.length - 1] : '');
+    openExport(list, version, commits.length ? commits[commits.length - 1] : '', talksOf(version));
   }
   function openHistory() {
     var list = hist.querySelector('.rv-versions'), counts = stored();
@@ -639,12 +811,14 @@
     list.innerHTML = '';
     all.forEach(function (v) {
       var li = document.createElement('li'), n = counts[v.n] || 0, here = v.n === page.version;
+      var s = here ? talks.length : read(TALKS + v.n).length;
       li.innerHTML = '<b></b> <span class="rv-date"></span> <span class="rv-n"></span>' +
         '<span class="rv-old"><button type="button" value="bring">Bring here</button>' +
         '<button type="button" value="export">Export</button></span>' +
         '<button type="button" class="rv-danger">Clear</button>';
       var old = li.querySelector('.rv-old');
-      old.hidden = here || !n;
+      old.hidden = here || !(n || s);
+      old.querySelector('[value="bring"]').hidden = !n;
       old.querySelector('[value="bring"]').addEventListener('click', function (e) {
         var r = bringHere(v.n);
         openHistory();
@@ -654,13 +828,13 @@
       old.querySelector('[value="export"]').addEventListener('click', function () { exportOld(v.n); });
       li.querySelector('b').textContent = 'Page revision ' + v.n;
       li.querySelector('.rv-date').textContent = here ? (page.updated || '') + ' · this one' : '';
-      li.querySelector('.rv-n').textContent = n ? n + (n === 1 ? ' comment' : ' comments') : '';
+      li.querySelector('.rv-n').textContent = [n ? counted(n, 'comment') : '', s ? counted(s, 'talk') : ''].filter(Boolean).join(', ');
       var b = li.querySelector('.rv-danger');
-      b.hidden = !n;
+      b.hidden = !(n || s);
       b.addEventListener('click', function () {
-        twice(b, 'Delete ' + n + '?', function () {
-          try { localStorage.removeItem(PREFIX + page.page + '@v' + v.n); } catch (e) {}
-          if (here) { notes = []; leave(); drawAll(); show(); }
+        twice(b, 'Delete ' + (n + s) + '?', function () {
+          try { localStorage.removeItem(PREFIX + page.page + '@v' + v.n); localStorage.removeItem(TALKS + v.n); } catch (e) {}
+          if (here) { notes = []; talks = []; leave(); drawAll(); show(); }
           openHistory();
         });
       });

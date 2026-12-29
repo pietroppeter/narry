@@ -1,0 +1,25 @@
+# Talk about a page, and a lighter review mode.
+- at: 2026-12-29 20:14
+  phase: 7
+  about: look
+  context: "Comments on a page are typed, one selection at a time, and the reviewer is on a phone."
+  decision: "A way to look at a post and say what comes to mind, with the things he taps written down as references. He chose a button in the page over a recording of the screen."
+  kind: start
+  weight: own
+  source: 9azRkaoGFTb5Qe41zoSoY8
+- at: 2026-12-29 20:35
+  phase: 7
+  about: look
+  context: "A button to share the text was proposed beside Copy."
+  decision: "Pasting at the end is fine. Talk goes on the list of what could move to nimib, as the review mode does."
+  kind: steer
+  weight: own
+  source: WRQr7wMBPv3QnZyWXw9duT
+- at: 2026-12-29 20:37
+  phase: 7
+  about: look
+  context: "The review mode had a full bar at the bottom and a box at the top that a phone hid when its keyboard opened."
+  decision: "Easier to open, lighter, with parts that can be moved, and a box that stays in sight."
+  kind: review
+  weight: own
+  source: 1QadahhjBvJ2bhfa2QMtR2

@@ -125,7 +125,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
 
 ## Review mode
 
-- Every page has **✎ Review**: Pietro selects text, comments, and exports the comments as Markdown with a YAML block (`format: nimib-review/5`).
+- Every page has **✎ Review**: Pietro selects text, comments, and exports the comments as Markdown with a YAML block (`format: nimib-review/6`).
   When such an export is pasted in a chat, follow the skill `.claude/skills/nimib-review/`.
 
 ## Tone, privacy, and handing work over

@@ -16,7 +16,7 @@ const
     "docs/roadmap.nim", "docs/decisions.nim", "docs/human_decisions.nim", "docs/agents.nim", "docs/devlog/index.nim",
     "docs/look.nim", "docs/changelog.nim", "docs/changelog_app.nim", "docs/changes.nim", "docs/figures", "docs/playground/pyeditor.nim", "docs/playground/pyworker.nim",
     "docs/data/human_decisions/classes.yaml",
-    "docs/assets/fonts", "docs/assets/katex", "docs/assets/review.js", "docs/assets/REVIEW_VERSION",
+    "docs/assets/fonts", "docs/assets/katex", "docs/assets/review.js", "docs/assets/talk.js", "docs/assets/REVIEW_VERSION",
     "tools/setup.sh", "tools/nimonytest.sh", "tools/links.nim", "tools/drift.nim", "tools/agentfiles.nim", "tools/humandecisions.nim",
     ".github/actions/nim/action.yml", ".claude/skills/nimib-review/SKILL.md",
     "deps.lock", "nim.cfg", "config.nims", "LICENSE"]

@@ -1,0 +1,342 @@
+// Talk: speak about a page while reading it, and point at things with a finger. The browser turns
+// the speech into words (SpeechRecognition); this file puts beside them what was on the screen and
+// what was tapped, in the order it happened, as Markdown for a coding agent.
+//
+// It knows nothing of the page it is on, nor of the review mode that uses it (review.js), so it can
+// move to nimib with it. No dependencies. It gives one function:
+//
+//   var talker = nimibTalk({
+//     root: the element that holds the page's text,
+//     languages: ['en-US', 'it-IT'],           the first is the default
+//     where: function (element, y) -> string,  the words for a place: a section, a figure
+//     say: function (text) {},                 what to show while it listens
+//     change: function (talk) {},              the talk so far, to keep: { at, language, lasted, taps, text }
+//     done: function (talk, problem) {}        it ended; talk is null when nothing was said or tapped
+//   });
+//   talker.start(); talker.stop(); talker.talking(); talker.language(); talker.nextLanguage();
+//   talker.point(what, where)                  something else the reader pointed at, such as a selection
+//
+// Chrome and Safari may send the sound to their maker's service to recognise it. This file sends nothing.
+(function () {
+  'use strict';
+
+  // ---- the text, from what was heard and what happened
+
+  // A phrase is { shots: [{ t, text }], text }: the browser's guesses while it was spoken, and its last
+  // word on it. A mark is { t, kind: 'tap' | 'view', ... }. Words reach the page after they are said, so a
+  // mark goes after the words that had arrived LAG later. On an iPhone, in the first trial, half a
+  // second left the marks a few words early.
+  var LAG = 1200;
+  function words(s) { return s.trim().split(/\s+/).filter(Boolean); }
+
+  function weave(phrases, marks) {
+    var out = [], left = marks.slice().sort(function (a, b) { return a.t - b.t; });
+    phrases.slice().sort(function (a, b) { return a.shots[0].t - b.shots[0].t; }).forEach(function (p) {
+      var said = words(p.text), from = 0, last = p.shots[p.shots.length - 1].t;
+      while (left.length && left[0].t <= last) {
+        var m = left.shift(), n = 0;
+        p.shots.forEach(function (s) { if (s.t <= m.t + LAG) n = words(s.text).length; });
+        n = Math.max(from, Math.min(n, said.length));
+        if (n > from) out.push({ words: said.slice(from, n).join(' ') });
+        out.push({ mark: m });
+        from = n;
+      }
+      if (from < said.length) out.push({ words: said.slice(from).join(' ') });
+    });
+    left.forEach(function (m) { out.push({ mark: m }); });
+    return out;
+  }
+
+  function clock(ms) {
+    var s = Math.max(0, Math.round(ms / 1000));
+    return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2);
+  }
+
+  function compose(talk) {
+    var parts = [], now = null;
+    weave(talk.phrases, talk.marks).forEach(function (piece) {
+      if (piece.mark && piece.mark.kind === 'view') {
+        if (now && now.where === piece.mark.where) return;
+        now = { where: piece.mark.where, sees: piece.mark.sees, t: piece.mark.t, text: [], taps: [] };
+        parts.push(now);
+        return;
+      }
+      if (!now) { now = { where: 'At the top', sees: '', t: talk.began, text: [], taps: [] }; parts.push(now); }
+      if (piece.words) now.text.push(piece.words);
+      else { now.text.push('[tap ' + piece.mark.n + ']'); now.taps.push(piece.mark); }
+    });
+    var out = [];
+    parts.filter(function (p) { return p.text.length; }).forEach(function (p, i) {   // not a place only scrolled past
+      out.push('### ' + (i + 1) + '. ' + p.where + ', at ' + clock(p.t - talk.began), '');
+      if (p.sees) out.push('On the screen: “' + p.sees + '”', '');
+      out.push(p.text.join(' '), '');
+      p.taps.forEach(function (m) {
+        out.push('- tap ' + m.n + ', at ' + clock(m.t - talk.began) + ': ' + m.what + (m.where !== p.where ? ' (' + m.where + ')' : ''));
+      });
+      if (p.taps.length) out.push('');
+    });
+    if (talk.trouble.length) {
+      out.push('What went wrong: ' + talk.trouble.map(function (l) { return 'at ' + clock(l.t - talk.began) + ', ' + l.what; }).join('; ') + '.', '');
+    }
+    return out.join('\n').trim();
+  }
+
+  // ---- what is under a finger
+
+  function flat(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
+  function short(s, n) { s = flat(s); return s.length > n ? s.slice(0, n).replace(/\s\S*$/, '') + '…' : s; }
+
+  function wordAt(x, y) {   // the word under the finger, between ⟦ ⟧, with some words around it
+    var node, at, r;
+    if (document.caretPositionFromPoint) {
+      r = document.caretPositionFromPoint(x, y); if (r) { node = r.offsetNode; at = r.offset; }
+    } else if (document.caretRangeFromPoint) {
+      r = document.caretRangeFromPoint(x, y); if (r) { node = r.startContainer; at = r.startOffset; }
+    }
+    if (!node || node.nodeType !== 3) return '';
+    var s = node.data, a = at, b = at;
+    while (a > 0 && /\S/.test(s[a - 1])) a--;
+    while (b < s.length && /\S/.test(s[b])) b++;
+    if (a === b) return '';
+    var range = document.createRange(); range.setStart(node, a); range.setEnd(node, b);
+    var box = range.getBoundingClientRect();
+    if (x < box.left - 12 || x > box.right + 12 || y < box.top - 12 || y > box.bottom + 12) return '';
+    var block = node.parentElement.closest('p, li, h1, h2, h3, td, th, pre, figcaption, blockquote, div') || node.parentElement;
+    var pre = document.createRange(); pre.setStart(block, 0); pre.setEnd(node, a);
+    var post = document.createRange(); post.setStart(node, b); post.setEnd(block, block.childNodes.length);
+    return '“…' + pre.toString().replace(/\s+/g, ' ').slice(-40) + '⟦' + s.slice(a, b) + '⟧' +
+      post.toString().replace(/\s+/g, ' ').slice(0, 40) + '…”';
+  }
+
+  function nameOf(control) {
+    var img = control.querySelector('img[alt]');
+    return short(control.getAttribute('aria-label') || control.textContent || (img && img.alt) || control.title || control.name || control.type, 60);
+  }
+
+  function writtenNear(svg, x, y) {   // what a drawing says at this place, such as the number in a tile
+    var best = '', least = 30;
+    svg.querySelectorAll('text').forEach(function (t) {
+      var b = t.getBoundingClientRect();
+      var far = Math.hypot(Math.max(b.left - x, 0, x - b.right), Math.max(b.top - y, 0, y - b.bottom));
+      if (far < least && flat(t.textContent)) { least = far; best = flat(t.textContent); }
+    });
+    return best;
+  }
+
+  function whatIs(el, x, y) {
+    var control = el.closest('button, a, input, select, textarea, summary, label');
+    if (control) {
+      return (control.tagName === 'A' ? 'the link' : control.tagName === 'BUTTON' ? 'the button' :
+        control.type === 'range' ? 'the slider' : control.tagName === 'SUMMARY' ? 'the fold' : 'the control') + ' “' + nameOf(control) + '”';
+    }
+    var picture = el.closest('svg, canvas, img, video');
+    if (picture) {
+      while (picture.parentElement && picture.parentElement.closest('svg')) picture = picture.parentElement.closest('svg');
+      var box = picture.getBoundingClientRect(), name = short(picture.getAttribute('aria-label') || picture.alt, 60);
+      var near = picture.tagName.toLowerCase() === 'svg' ? short(writtenNear(picture, x, y), 60) : '';
+      return (near ? '“' + near + '” in ' : '') + 'the picture' + (name ? ' “' + name + '”' : '') + ', ' +
+        Math.round(100 * (x - box.left) / box.width) + '% from its left and ' + Math.round(100 * (y - box.top) / box.height) + '% from its top';
+    }
+    var word = wordAt(x, y);
+    if (word) return (el.closest('pre') ? 'the code ' : 'the words ') + word;
+    var block = el.closest('p, li, h1, h2, h3, pre, table, figure');
+    return block ? 'beside “' + short(block.textContent, 60) + '”' : 'an empty place';
+  }
+
+  // ---- listening
+
+  window.nimibTalk = function (options) {
+    var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var root = options.root, languages = options.languages && options.languages.length ? options.languages : ['en-US'];
+    var KEY = 'nimib-talk-language', language = languages[0];
+    try { if (languages.indexOf(localStorage.getItem(KEY)) >= 0) language = localStorage.getItem(KEY); } catch (e) {}
+    var talk = null, rec = null, on = false, session = null, failures = 0, waiting = 0, ending = 0, kept = 0;
+
+    function wrong(what) { if (talk) talk.trouble.push({ t: Date.now(), what: what }); }
+    function made() {
+      if (!talk.phrases.length && !talk.marks.some(function (m) { return m.kind === 'tap'; })) return null;
+      return { at: new Date(talk.began).toISOString(), language: talk.languages.join(', '),
+        lasted: clock((talk.ended || Date.now()) - talk.began),
+        taps: talk.marks.filter(function (m) { return m.kind === 'tap'; }).length, text: compose(talk) };
+    }
+    function keep() {   // now and then, so that a reload does not lose what was said
+      if (Date.now() - kept < 2000) return;
+      kept = Date.now();
+      var t = made();
+      if (t && options.change) options.change(t);
+    }
+
+    function heard(s, i, text, final) {
+      text = text.trim();
+      var p = s.phrases[i], t = Date.now();
+      if (!text) return;   // Safari sometimes ends a phrase with nothing: keep the last guess
+      if (p && !final) {
+        // Safari may start a phrase over after a pause and drop what it had: keep both
+        var had = words(p.text), has = words(text);
+        if (had.length >= 4 && has.length <= had.length / 2 && had[0].toLowerCase() !== has[0].toLowerCase()) {
+          (s.kept[i] = s.kept[i] || []).push(p);
+          p = null;
+        }
+      }
+      if (final && s.kept[i]) {   // the final text may hold the kept words again
+        var start = words(text).slice(0, 3).join(' ').toLowerCase();
+        if (words(s.kept[i][0].text).slice(0, 3).join(' ').toLowerCase() === start) {
+          var all = s.kept[i].concat(p ? [p] : []), shots = [], before = 0;
+          all.forEach(function (k) {   // the guesses of each piece, counted from the start of the whole
+            var most = 0;
+            k.shots.forEach(function (shot) {
+              var n = words(shot.text).length; most = Math.max(most, n);
+              shots.push({ t: shot.t, text: words(text).slice(0, before + n).join(' ') });
+            });
+            before += most;
+            talk.phrases = talk.phrases.filter(function (q) { return q !== k; });
+          });
+          p = { shots: shots, text: text };
+          talk.phrases.push(p);
+          s.kept[i] = null;
+        }
+      }
+      if (!p) { p = { shots: [], text: '' }; talk.phrases.push(p); }
+      s.phrases[i] = p;
+      // a final text that comes long after the last guess must not swallow the marks in between
+      if (!final || !p.shots.length) p.shots.push({ t: t, text: text });
+      p.text = text;
+      options.say(words(text).slice(-12).join(' '));
+    }
+
+    function listen() {
+      var mine = { phrases: [], kept: [], results: 0, began: Date.now(), help: '' };
+      session = mine;
+      var r = rec = new Recognition();
+      r.lang = language; r.continuous = true; r.interimResults = true;
+      r.onstart = function () { if (on && !talk.phrases.length) options.say('Listening: scroll, speak, tap'); };
+      r.onresult = function (e) {
+        if (!talk || mine !== session) return;
+        mine.results++;
+        failures = 0;
+        for (var i = e.resultIndex; i < e.results.length; i++) heard(mine, i, e.results[i][0].transcript, e.results[i].isFinal);
+        keep();
+      };
+      r.onerror = function (e) {
+        if (mine !== session || e.error === 'no-speech' || e.error === 'aborted') return;
+        wrong('the browser said ' + e.error);
+        failures++;
+        mine.help = {
+          'not-allowed': 'The microphone was refused. Allow it for this site in the browser’s settings, then tap Talk again.',
+          'service-not-allowed': 'Speech is not available here. Open the page in Safari itself, with Dictation on (Settings, General, Keyboard).',
+          'audio-capture': 'No microphone answered. Is another app using it?',
+          'network': 'The speech service did not answer. Is the phone online?',
+          'language-not-supported': 'This language is not available for speech here.'
+        }[e.error] || '';
+        if (mine.help && e.error !== 'network') on = false;
+      };
+      r.onend = function () {   // it may stop by itself, after a silence: then it starts again
+        if (mine !== session) return;
+        if (!on) return finish(mine.help);
+        if (!mine.results && Date.now() - mine.began < 1000) failures++;
+        if (failures >= 4) return finish(mine.help || 'The browser keeps stopping the microphone.');
+        setTimeout(function () { if (mine === session) { if (on) listen(); else finish(mine.help); } }, 150);
+      };
+      try { r.start(); } catch (e) { finish('The microphone could not start: ' + e.message); }
+    }
+
+    function start() {
+      if (talk && !talk.ended) return;
+      talk = { began: Date.now(), ended: 0, languages: [language], phrases: [], marks: [], trouble: [] };
+      failures = 0; kept = 0;
+      if (!Recognition) return finish('This browser cannot turn speech into text. Try the page in Safari or Chrome itself, not inside another app.');
+      on = true;
+      look();
+      options.say('Asking for the microphone…');
+      waiting = setTimeout(function () { if (on && !talk.phrases.length) options.say('No words yet. Is the microphone on?'); }, 10000);
+      listen();
+    }
+
+    function stop() {
+      if (!on) return;
+      on = false;
+      options.say('Waiting for the last words…');
+      try { rec.stop(); } catch (e) {}
+      ending = setTimeout(function () { var r = rec; finish(); try { r.abort(); } catch (e) {} }, 3000);
+    }
+
+    function finish(problem) {
+      if (!talk || talk.ended) return;
+      clearTimeout(ending); clearTimeout(waiting);
+      on = false; session = null; talk.ended = Date.now();
+      document.querySelectorAll('.rv-dot').forEach(function (d) { d.remove(); });
+      options.done(made(), problem || '');
+    }
+
+    function nextLanguage() {   // also in the middle of a talk: it goes on in the other language
+      language = languages[(languages.indexOf(language) + 1) % languages.length];
+      try { localStorage.setItem(KEY, language); } catch (e) {}
+      if (on) {
+        var old = rec, was = session;
+        session = null;   // the last guess of the old one is already kept
+        if (talk.languages.indexOf(language) < 0) talk.languages.push(language);
+        was.help = '';
+        old.onend = function () { if (on && !session) listen(); };
+        try { old.abort(); } catch (e) {}
+        setTimeout(function () { if (on && !session) listen(); }, 1500);
+      }
+      return language;
+    }
+
+    // ---- what is on the screen, and what is tapped
+
+    function look(settled) {
+      if (!talk || talk.ended) return;
+      var y = window.innerHeight * 0.4, el = document.elementFromPoint(window.innerWidth / 2, y);
+      if (!el) return;
+      var where = options.where(el, y), last = null;
+      talk.marks.forEach(function (m) { if (m.kind === 'view') last = m; });
+      if (last && last.where === where) return;
+      var figure = el.closest('figure'), block = figure ? figure.querySelector('figcaption') || figure : el.closest('p, li, pre, h1, h2, h3, table');
+      talk.marks.push({ t: Date.now() - (settled ? 250 : 0), kind: 'view', where: where, sees: block && root.contains(block) ? short(block.textContent, 90) : '' });
+    }
+    var still = 0;
+    window.addEventListener('scroll', function () { clearTimeout(still); if (on) still = setTimeout(function () { look(true); }, 250); }, { passive: true });
+
+    function point(what, where, t) {
+      if (!on) return null;
+      var n = talk.marks.filter(function (m) { return m.kind === 'tap'; }).length + 1;
+      var m = { t: t || Date.now(), kind: 'tap', n: n, where: where, what: what };
+      talk.marks.push(m);
+      keep();
+      return m;
+    }
+
+    // Safari on a phone gives no click for a tap on plain text, so a tap is read from the finger: down
+    // and up in one place, quickly.
+    var down = null, latest = null;
+    document.addEventListener('pointerdown', function (e) {
+      down = on && e.isPrimary && root.contains(e.target) ? { x: e.clientX, y: e.clientY, t: Date.now(), el: e.target } : null;
+      if (down) { down.what = whatIs(e.target, e.clientX, e.clientY); down.where = options.where(e.target, e.clientY); }   // before the press changes it
+    }, true);
+    document.addEventListener('pointercancel', function () { down = null; }, true);
+    document.addEventListener('pointerup', function (e) {
+      var d = down; down = null;
+      if (!d || !on || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 12 || Date.now() - d.t > 500) return;
+      latest = { mark: point(d.what, d.where, d.t), el: d.el, t: Date.now() };
+      var dot = document.createElement('span');
+      dot.className = 'rv-dot'; dot.textContent = latest.mark.n; dot.setAttribute('aria-hidden', 'true');
+      dot.style.left = (d.x + window.scrollX) + 'px'; dot.style.top = (d.y + window.scrollY) + 'px';
+      document.body.appendChild(dot);
+    }, true);
+    root.addEventListener('change', function (e) {   // a slider that was moved, a choice that was made
+      var el = e.target;
+      if (!on || !el.matches('input, select')) return;
+      var chosen = el.tagName === 'SELECT' ? flat(el.selectedOptions[0] && el.selectedOptions[0].textContent) : /checkbox|radio/.test(el.type) ? (el.checked ? 'on' : 'off') : el.value;
+      var what = whatIs(el, 0, 0) + ', now at ' + chosen;
+      if (latest && latest.mark && latest.el === el && Date.now() - latest.t < 1000) latest.mark.what = what;
+      else point(what, options.where(el, el.getBoundingClientRect().top));
+    }, true);
+    document.addEventListener('click', function (e) {   // while talking, a link is pointed at, not followed
+      if (on && root.contains(e.target) && e.target.closest('a')) e.preventDefault();
+    }, true);
+
+    return { start: start, stop: stop, point: point, nextLanguage: nextLanguage,
+      talking: function () { return !!talk && !talk.ended; }, language: function () { return language; } };
+  };
+})();

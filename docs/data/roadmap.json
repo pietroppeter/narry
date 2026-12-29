@@ -2080,6 +2080,18 @@
         "pr": "25"
       },
       {
+        "id": "talk-review",
+        "kind": "tooling",
+        "title": "Talk about a page, in a lighter review mode",
+        "gives": "Speak about a page while you read it and point at things with a finger.",
+        "what": "Pietro asked for a way to look at a post, say what he thinks and tap what he means, with the references written down for the agent (29 December 2026). A first page tried it on his iPhone. The same day he asked for a quicker way to open the review mode, a lighter one that can be moved, and a comment box that does not hide behind the phone's keyboard.",
+        "done_when": "The review mode of every page listens and writes down what was said, seen and tapped; its bar and its box can be moved; a program tries all of it at a phone's size.",
+        "status": "done",
+        "owner": "Talk while reading a post",
+        "post": "talk-about-a-page",
+        "pr": "PRNUMBER"
+      },
+      {
         "id": "side-why-arrays",
         "kind": "side",
         "title": "Why arrays? What a sequence cannot do",
