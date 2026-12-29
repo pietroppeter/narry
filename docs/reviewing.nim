@@ -52,8 +52,6 @@ nbText: &"""
 
 The text says which page and which revision you read, and quotes the words each comment is about. A coding agent can find the place in the source from that, and Pietro decides what to change.
 
-If you don't have a GitHub account, you can paste the text in a thread on the [Nim forum](https://forum.nim-lang.org/).
-
 After the export a button **Clear** appears in the bar. It deletes your comments from the page, so you can start again.
 """
 

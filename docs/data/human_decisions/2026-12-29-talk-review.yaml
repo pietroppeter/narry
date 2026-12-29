@@ -87,3 +87,11 @@
   kind: review
   weight: own
   source: 9im5CfUSG1hrYYLDW1rPBA
+- at: 2026-12-29 23:41
+  phase: 7
+  about: docs
+  context: "The page How to review a page also said where to send a review without a GitHub account: a thread on the Nim forum."
+  decision: "Take that out for the moment: a review is sent as an issue on GitHub."
+  kind: review
+  weight: own
+  source: 3iEuxUuUFd3iDynfFNJLHu
