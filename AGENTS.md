@@ -1184,6 +1184,8 @@ nbSave
 - Pietro selects text, comments, and exports the comments as Markdown with a YAML block
   (`format: nimib-review/6`). When such an export is pasted in a chat, follow the skill
   `.claude/skills/nimib-review/`.
+- **Reading a review with a talk in it** (Pietro, 29 December 2026). `source` is the file to change. Speech comes out with wrong words (*the top* was *the tap*), so read it for the sense. A mark such as `[tap 2]` can stand
+  a few words away from what he meant: the list of taps under the text says what was tapped. What is not clear after that is a question to him, not a guess.
 - **Talk** (Pietro, 29 December 2026), in the same bar: he speaks, scrolls and taps, and the export says what he said, what was on the screen and what each tap was.
   It is `docs/assets/talk.js`, which knows nothing of narry nor of the review mode, so that it can move to nimib: keep it so.
 - The bar and the comment's box float, can be dragged, and are placed in what is really in sight (`movable`): on a phone the keyboard covers half the page and Safari

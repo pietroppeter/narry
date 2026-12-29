@@ -71,3 +71,11 @@
   kind: review
   weight: own
   source: PrtxzMh4ecU1kx83GfZML2
+- at: 2026-12-29 23:09
+  phase: 7
+  about: docs
+  context: "Whether an agent needs instructions to read a pasted talk, in a skill or in the rules of the repository."
+  decision: "A few lines in AGENTS.md."
+  kind: rule
+  weight: ok
+  source: VrYdBLjeGcch6gAHpmQeQM
