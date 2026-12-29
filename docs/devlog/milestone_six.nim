@@ -190,7 +190,7 @@ The record of the phase has {own + ok + handed} entries. Pietro decided {own} al
 
 - **Fast may cost a last digit, and has to say so.** Long sums, products in pieces, functions written by us: each time the choice was between NumPy's exact digits and a GPU that works. Pietro took the second, with a limit that is tested.
 - **Nothing happens behind the program's back.** The GPU is asked for by name. What it cannot do is done by the processor, quietly, but a program can ask to be told: that switch, `gpuStrict(true)`, was the third of three ways.
-- **One name, one home.** `eigh` with two tables stays where `eigh` is. The library for algorithms and the one for learning have working names, algy and learny.
+- **Each function is in one library only.** `eigh` with two tables stays where `eigh` is. The library for algorithms and the one for learning have working names, algy and learny.
 - **Less, where it is a detour.** Sparse tables are a start and no more.
 - **The side quests may be about nothing but themselves.** The snow globe asked what snow does, before it was an app.
 - **A project has two parts**, a build-up that people follow and an upkeep with users. The home page and the next phase follow from it.

@@ -1,0 +1,8 @@
+# Sentences in published posts that a reader could not follow.
+- at: 2026-12-29 23:37
+  phase: 7
+  about: posts
+  context: "Six short sentences from published posts, picked by two agents who had read only the finished pages, were put on a page for him to judge."
+  decision: "None of the six is clear. They are rewritten to say what they mean."
+  kind: review
+  weight: own
