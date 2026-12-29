@@ -111,7 +111,7 @@ It opened with {history["at_the_start"].len} steps on the roadmap, and Pietro ch
 block:
   let lines = {
     "plan-6": "The order, and what may wait until after the announcement.",
-    "homes": "One name, one home: what is the array's, what is SciPy's.",
+    "homes": "Which library each function of NumPy, SciPy and scikit-learn goes in, so that none is written twice.",
     "sparse-research": "Tables that are nearly all zeros: a small start, one day.",
     "last-names": "Arrays lent to PyTorch and back without a copy, and an error that says there is no answer.",
     "python-package": "`import narry as ny`, with scikit-learn's tests passing.",
@@ -152,7 +152,7 @@ flowchart TD
   E --> G
   H[max, products, vectorize] --> G
   G --> I[the release]
-""", "Most of it stands on the Python package. The last names came first because a package makes names public.")
+""", "Most of it stands on the Python package. *The last names* came first: it added the last three functions of the standard and corrected some answers, and the package was built on that.")
 
 nbText: """
 ## The side quests
@@ -163,7 +163,7 @@ nbText: """
   let found = {
     "side-pyscript": "narry runs in a web page written in Python. On the way it found seeds that were wrong where an `int` has 32 bits.",
     "side-playground": "Seven short programs to change and run in the page. narry had no way to hand over its numbers as bytes.",
-    "side-draw-a-digit": "Draw a digit and Python guesses it. What was right at home was wrong abroad, until it learnt from digits written by others.",
+    "side-draw-a-digit": "Draw a digit and Python guesses it. The first model did well on its own test but often failed on digits drawn in the page, until it learnt from pictures drawn the same way as yours.",
     "side-formula-landscape": "Type a formula and move over its hills. A function of your own can lose a NaN that narry keeps.",
     "side-deep-zoom": "A map of Julia sets, and what to do when a number runs out of digits."}
   var t = ""
@@ -178,7 +178,7 @@ who do not write Nim a way in, and the side quests went there first.
 
 **The clean-up.** {phase["waiting"].getInt} quests were waiting when it began. One joined another that asks for the same thing:
 
-""" & phase["merged"].getElems.mapIt(&"- *{it[0].getStr}* is now in *{it[1].getStr}*. Both need the few lowest tones of something large.\n").join("") & &"""
+""" & phase["merged"].getElems.mapIt(&"- *{it[0].getStr}* is now in *{it[1].getStr}*. Both ask how to find the few lowest tones of a drum or a plate described by thousands of points, without computing all the others.\n").join("") & &"""
 
 By the rule, a quest that the clean-ups of two different phases passed over leaves the list. That is {phase["by_the_rule"].len} of them now. We think the rule has done its work, and that is the second question for Pietro.
 
