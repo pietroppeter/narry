@@ -358,7 +358,8 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   - `.github/workflows/wheels.yml` builds the wheels of five systems and checks each on its own. On a release they go to PyPI, which trusts that workflow (Pietro, 27 December 2026).
   - **It runs in a web page too**, in Pyodide, which PyScript stands on (the post *narry in PyScript*): `hatch_build.py` has a branch for it, and the job `pyodide` of `wheels.yml` builds that wheel and runs the
     tests on it. An address and an `int` have 32 bits there and nothing starts a thread: in `door.nim` read a number that may be larger with `getBiggestInt`, and mark a test that starts threads with `needs_threads`.
-    A release puts it on PyPI with the others (Pietro, 27 December 2026).
+    A release puts it on PyPI with the others (Pietro, 27 December 2026). The site's own copy is the one wheel in `docs/devlog/data/narry_in_pyscript/`: after a release, replace that file, and every figure takes its name from it
+    (`docs/playground/wheel.nim`). Then wake the figures that run Python, the digit you draw too.
   - **A page that runs Python does it in a worker**, with `docs/playground/pyworker.nim`: the page still answers while Python computes, and a program that never ends can be stopped. The page *Playground* (`docs/playground.nim`) has its
     programs in `docs/playground/programs/`, a file each, listed in `app.nim`: short lines, for a phone, and `name = 0.40     # 0.30 to 0.90` makes a slider. A drawing that a program gives is cleaned before it enters the page (`drawing` in
     `app.nim`), because a program may come with a link from anybody. After a change, run `node docs/devlog/data/a_playground_in_python/safari.mjs SITE` on a Mac: it presses everything in Safari, and with `iphone` after it, in the iPhone simulator.
