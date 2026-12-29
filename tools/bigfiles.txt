@@ -1,0 +1,4 @@
+# The files over 1 MB that may be in the repository, a line each: the path, then why it is worth its weight.
+# Read by tools/bigfiles.py. Whoever installs narry with nimble downloads them too (the page Weight).
+reference/values/mean_values.nim  NumPy's means of large arrays, which the tests compare narry's with. Text, which git packs small.
+reference/values/sum_values.nim  NumPy's sums of large arrays, for the same reason.

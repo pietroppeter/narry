@@ -1,0 +1,124 @@
+{
+ "about": "Written by tools/weigh.py: what somebody downloads, in bytes.",
+ "weighed": "2026-12-29",
+ "releases": [
+  {
+   "version": "0.1.0",
+   "pip": null,
+   "date": "2026-12-25",
+   "nimble": 5666058,
+   "installed": 668989,
+   "history": 4390681,
+   "files": 18718120,
+   "parts": {
+    "rest": 733523,
+    "site": 5599592,
+    "answers": 11716517,
+    "library": 668488
+   }
+  },
+  {
+   "version": "0.1.1",
+   "pip": null,
+   "date": "2026-12-25",
+   "nimble": 10054218,
+   "installed": 669661,
+   "history": 4499926,
+   "files": 19256112,
+   "parts": {
+    "rest": 789590,
+    "site": 6068934,
+    "answers": 11728428,
+    "library": 669160
+   }
+  },
+  {
+   "version": "0.1.2",
+   "pip": null,
+   "date": "2026-12-25",
+   "nimble": 10289477,
+   "installed": 708917,
+   "history": 4622673,
+   "files": 19963624,
+   "parts": {
+    "rest": 804611,
+    "site": 6722169,
+    "answers": 11728428,
+    "library": 708416
+   }
+  },
+  {
+   "version": "0.2.0",
+   "pip": null,
+   "date": "2026-12-26",
+   "nimble": 16128968,
+   "installed": 959781,
+   "history": 13967201,
+   "files": 30717054,
+   "parts": {
+    "rest": 1052456,
+    "site": 9839535,
+    "answers": 18865783,
+    "library": 959280
+   }
+  },
+  {
+   "version": "0.2.1",
+   "pip": [
+    628565,
+    1047355
+   ],
+   "date": "2026-12-27",
+   "nimble": 21525307,
+   "installed": 1135646,
+   "history": 16098402,
+   "files": 34408814,
+   "parts": {
+    "rest": 1303401,
+    "site": 12189826,
+    "media": 908590,
+    "answers": 18871852,
+    "library": 1135145
+   }
+  },
+  {
+   "version": "0.3.0",
+   "pip": [
+    716999,
+    1160479
+   ],
+   "date": "2026-12-28",
+   "nimble": 25342077,
+   "installed": 1158690,
+   "history": 19559723,
+   "files": 38906226,
+   "parts": {
+    "rest": 1454257,
+    "site": 14183201,
+    "media": 3238727,
+    "answers": 18871852,
+    "library": 1158189
+   }
+  }
+ ],
+ "main": {
+  "date": "2026-12-29",
+  "nimble": 26615212,
+  "installed": 1163894,
+  "history": 21705358,
+  "files": 38680495,
+  "parts": {
+   "rest": 1475413,
+   "site": 14501321,
+   "media": 2668516,
+   "answers": 18871852,
+   "library": 1163393
+  }
+ },
+ "clone": 49298194,
+ "home": {
+  "bytes": 960635,
+  "files": 37
+ },
+ "site": 205766747
+}
