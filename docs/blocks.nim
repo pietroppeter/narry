@@ -468,21 +468,23 @@ proc photoSvg*(file, label: string; wide, high: int): string =
   &"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {wide} {high}\" width=\"{wide}\" role=\"img\" aria-label=\"{label}\">" &
     &"<image width=\"{wide}\" height=\"{high}\" href=\"data:image/jpeg;base64,{encode(jpeg)}\"/></svg>"
 
-proc addFilm*(nb: var Nb, file, label, caption: string, wide: int) =
+proc addFilm*(nb: var Nb, file, label, caption: string, wide: int, loops: bool) =
   doAssert '"' notin label, "nbFilm: no quotes in what it shows"
   doAssert fileExists(docsDir / "devlog" / "data" / file), "nbFilm: no file " & file
   let src = (if "devlog" in nb.doc.filename.string: "../" else: "../devlog/") & "data/" & file
   let still = file.changeFileExt("jpg")
   let poster = if fileExists(docsDir / "devlog" / "data" / still): " poster=\"" & src.changeFileExt("jpg") & "\"" else: ""
-  let el = if file.endsWith(".mp4"): &"""<video src="{src}" width="{wide}" aria-label="{label}"{poster} controls playsinline preload="none"></video>"""
+  let how = if loops: "autoplay muted loop playsinline" else: "controls playsinline preload=\"none\""
+  let el = if file.endsWith(".mp4"): &"""<video src="{src}" width="{wide}" aria-label="{label}"{poster} {how}></video>"""
            else: &"""<img src="{src}" width="{wide}" alt="{label}" loading="lazy">"""
   nb.add newNbSvg(svg = el, caption = caption, number = nb.nextFigure)
 
-template nbFilm*(tfile, tlabel: string, tcaption = "", twide = 420) =
+template nbFilm*(tfile, tlabel: string, tcaption = "", twide = 420, tloops = false) =
   ## A film or a picture in a file of its own: a GIF, a PNG or an MP4 of `docs/devlog/data/`, `twide` pixels wide or as wide as the page.
   ## A JPEG of the same name beside an MP4 is what shows before it is played.
+  ## `tloops`: an MP4 that plays by itself, silent, again and again, as a GIF does, and weighs a fifth of one.
   ## `tlabel` says what it shows, for who cannot see it.
-  nb.addFilm(tfile, tlabel, tcaption, twide)
+  nb.addFilm(tfile, tlabel, tcaption, twide, tloops)
 
 proc siteDrawing*(options = drawOptions()): DrawOptions =
   ## The options of a drawing of an array on this site: the pages have the colours, so the
