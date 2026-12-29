@@ -104,12 +104,11 @@ block:
   for (key, name) in named:
     let part = now["parts"][key]
     seen += part.getFloat
-    rows.add Row(what: name, size: mb(part), share: percent(part, now["files"]) & "%")
+    rows.add Row(what: name, size: $int(round(part.getFloat / 1e6)), share: percent(part, now["files"]) & "%")
   doAssert seen == now["files"].getFloat, "weight.json has a part that this page does not name"
   let t = tabella(rows, rownameCol = "what"):
     colsLabel {"size": "MB", "share": "share"}
     colsAlign alRight, cols("size", "share")
-    colsWidth {"size": "3.5em", "share": "4em"}
     optCssTheme()
   nbTable t
 
