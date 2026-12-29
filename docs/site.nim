@@ -6,6 +6,10 @@ import blocks, pages
 export pages
 
 type
+  Idea* = object
+    ## What we know of an idea, and think of it: where it comes from, why it came up, what speaks for it and against it.
+    on*, origin*, why*, good*, bad*: string   ## `why` is "" when nobody wrote it down
+    part*: string       ## the part of the page Ideas it is in: library, site, or side for a side quest
   Step* = object
     ## A step of the roadmap: a well defined task that ships with an explainer.
     id*, kind*, title*, what*, post*, pr*: string
@@ -16,6 +20,7 @@ type
     beside*: string     ## a side quest with a post: the id of the phase it ran beside
     next*: int          ## a side quest: its place in the short list of the next ones, or 0
     status*: Status
+    idea*: Idea         ## where the step comes from, for the page Ideas; `on` is "" for a step without it
   Stretch* = object
     ## A part of a phase whose steps can run at the same time, with the side quests beside them.
     title*, why*: string
@@ -33,6 +38,18 @@ type
 
 const dataDir = docsDir / "data"
 
+const ideaParts = ["library", "site", "side"]
+
+proc toIdea(s: JsonNode, part: string): Idea =
+  ## The `idea` of a step, or of an entry of `ideas`. The text for it and the text against it are both asked for.
+  let j = s{"idea"}
+  if j == nil: return
+  result = Idea(on: j{"on"}.getStr, origin: j{"from"}.getStr, why: j{"why"}.getStr, good: j{"good"}.getStr, bad: j{"bad"}.getStr,
+                part: j{"part"}.getStr(part))
+  for (name, text) in {"on": result.on, "from": result.origin, "good": result.good, "bad": result.bad}:
+    doAssert text.len > 0, "roadmap.json: the idea of " & s["id"].getStr & " needs `" & name & "`"
+  doAssert result.part in ideaParts, "roadmap.json: the idea of " & s["id"].getStr & ": part must be one of " & ideaParts.join(", ")
+
 proc toPhase(p: JsonNode): Phase =
   result = Phase(id: p["id"].getStr, title: p["title"].getStr, goal: p{"goal"}.getStr, gives: p{"gives"}.getStr,
                  outline: p{"outline"}.getBool)
@@ -45,6 +62,7 @@ proc toPhase(p: JsonNode): Phase =
                           doneWhen: s{"done_when"}.getStr, owner: s{"owner"}.getStr,
                           beside: s{"beside"}.getStr, next: s{"next"}.getInt)
     for n in s{"needs"}.getElems: result.steps[^1].needs.add n.getStr
+    result.steps[^1].idea = toIdea(s, if kind == "side": "side" else: "library")
   for o in p{"order"}.getElems:
     result.order.add Stretch(title: o["title"].getStr, why: o{"why"}.getStr,
                              steps: o["steps"].to(seq[string]), side: o{"side"}.to(seq[string]))
@@ -56,6 +74,22 @@ proc loadRoadmap*(): seq[Phase] =
 proc loadAlong*(): Phase =
   ## The side quests (`along` in roadmap.json): steps beside the phases, never in their way.
   toPhase(parseFile(dataDir / "roadmap.json")["along"])
+
+proc loadIdeas*(): seq[tuple[step: Step, phase: string]] =
+  ## Every idea nobody has started, for the page Ideas, the newest first: the ones with no place on the roadmap yet (`ideas` in
+  ## roadmap.json), the steps that wait in a phase and say where they come from (with the phase's id), and the side quests.
+  let j = parseFile(dataDir / "roadmap.json")
+  for s in j{"ideas"}.getElems:
+    result.add (Step(id: s["id"].getStr, title: s["title"].getStr, what: s["what"].getStr, idea: toIdea(s, "library")), "")
+    doAssert result[^1].step.idea.on.len > 0, "roadmap.json: " & s["id"].getStr & " needs its `idea`"
+  for p in loadRoadmap():
+    for s in p.steps:
+      if s.status == stPlanned and s.idea.on.len > 0: result.add (s, p.id)
+  for s in loadAlong().steps:
+    if s.status != stPlanned: continue
+    doAssert s.idea.on.len > 0, "roadmap.json: the side quest " & s.id & " needs its `idea`: on, from, why, good and bad"
+    result.add (s, "")
+  result.sort(proc (a, b: tuple[step: Step, phase: string]): int = cmp(b.step.idea.on, a.step.idea.on))
 
 proc loadGoneQuests*(): seq[tuple[step: Step, reason, on: string]] =
   ## The side quests that a clean-up took off the roadmap (docs/data/side_quests_gone.json): merged into another, or dropped.

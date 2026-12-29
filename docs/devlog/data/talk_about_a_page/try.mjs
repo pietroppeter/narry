@@ -13,9 +13,10 @@ page.on('pageerror', e => errors.push(e.message));
 await context.addInitScript(() => {
   window.voices = [];
   window.SpeechRecognition = window.webkitSpeechRecognition = class {
-    start() { window.voices.push(this); this.res = []; setTimeout(() => this.onstart(), 20); }
-    stop() { setTimeout(() => this.onend(), 50); }
-    abort() { setTimeout(() => this.onend(), 20); }
+    // window.mute: what an iPhone may do from the second start on, no start, no words, no error and no end
+    start() { window.voices.push(this); this.res = []; this.mute = window.mute; if (!this.mute) setTimeout(() => this.onstart?.(), 20); }
+    stop() { if (!this.mute && !window.endless) setTimeout(() => this.onend?.(), 50); }
+    abort() { this.gone = true; if (!this.mute) setTimeout(() => this.onend?.(), 20); }
     hear(i, transcript, isFinal) { this.res[i] = Object.assign([{ transcript }], { isFinal }); this.onresult({ resultIndex: i, results: this.res }); }
   };
 });
@@ -138,6 +139,39 @@ assert.ok(await page.isVisible(does('talk')), 'the review is open'); await page.
 await hear('at once'); await hear('at once I speak', true); await page.tap(does('talk')); await rest(300);
 await page.tap(does('export')); await rest(100);
 const placed = (await text()).split('### 1. ')[1]; assert.ok(placed && !placed.startsWith('At the top'), placed);
+// talk, stop, and talk again, as often as one likes: one talk, one count, and the squares stay
+await page.tap(does('clear')); await page.tap(does('clear'));
+const said = () => page.textContent('.rv-heard'), dots = () => page.locator('.rv-dot b').allTextContents();
+const spot = async i => { const b = await page.locator('main p').nth(i).boundingBox(); await page.touchscreen.tap(b.x + 40, b.y + 8); await rest(60); };
+await page.evaluate(() => scrollTo(0, 0)); await rest(300);
+for (let i = 0; i < 4; i++) {
+  await page.tap(does('talk')); await rest(60); assert.match(await said(), /Listening/, 'talk ' + (i + 1) + ' listens');
+  await hear('this is time ' + (i + 1), true); await rest(1300); await spot(1);
+  if (i === 3) { await page.touchscreen.tap(...await page.locator('.rv-dot').last().boundingBox().then(b => [b.x + 22, b.y + 22])); assert.equal((await dots()).length, 3, 'a square of now can be taken back'); }
+  else { const b = await page.locator('.rv-dot').last().boundingBox(); await drag({ x: b.x + 22, y: b.y + 22 }, 60 * (i + 1) + 10, 0); }   // out of the way of the next
+  await page.tap(does('talk')); await rest(150); assert.equal(await page.textContent(does('talk')), 'Talk');
+}
+assert.deepEqual(await dots(), ['1', '2', '3']); await shot('8-again');
+// no end after Stop: Talk pressed again at once goes on
+await page.evaluate(() => { window.endless = true; }); await page.tap(does('talk')); await rest(60); await page.tap(does('talk'));
+assert.equal(await page.textContent(does('talk')), 'Talk'); await page.tap(does('talk')); await rest(60);
+assert.match(await said(), /Listening/); assert.equal(await page.textContent(does('talk')), 'Stop'); await page.evaluate(() => { window.endless = false; });
+await page.tap(does('talk')); await rest(150);
+// a recogniser that stays silent is replaced once
+const count0 = await page.evaluate(() => { window.mute = true; return window.voices.length; }); await page.tap(does('talk')); await rest(200);
+await page.evaluate(() => { window.mute = false; }); await rest(4300);
+assert.equal(await page.evaluate(() => window.voices.length), count0 + 2); assert.match(await said(), /Listening/);
+assert.ok(await page.evaluate(() => window.voices.at(-2).gone), 'the silent one was let go');
+await hear('back again', true); await page.tap(does('talk')); await rest(150);
+// and when the new one is silent too, the page says so and Talk can be pressed again
+await page.evaluate(() => { window.mute = true; }); await page.tap(does('talk')); await rest(8800);
+assert.match(await said(), /did not start.*Press Talk/); assert.equal(await page.textContent(does('talk')), 'Talk'); await shot('9-silent');
+await page.evaluate(() => { window.mute = false; }); await page.tap(does('talk')); await rest(60); assert.match(await said(), /Listening/);
+await page.tap(does('talk')); await rest(150); await page.tap(does('export')); await rest(100);
+const again = await text(); assert.match(again, /talks: 1/); assert.match(again, /time 1[\s\S]*\[tap 1\][\s\S]*time 2[\s\S]*\[tap 2\][\s\S]*time 3[\s\S]*\[tap 3\][\s\S]*time 4[\s\S]*back again/, again);
+// after a reload the count goes on
+await page.reload(); await rest(300); await page.tap(does('talk')); await rest(60); await hear('later', true); await page.evaluate(() => scrollTo(0, 0)); await rest(300); await spot(1);
+assert.deepEqual(await dots(), ['4']); await page.tap(does('talk')); await rest(150);
 const wide = await page.evaluate(() => [...document.querySelectorAll('.rv-bar, .rv-panel')].every(e => e.hidden || e.getBoundingClientRect().right <= innerWidth));
 assert.ok(wide); assert.deepEqual(errors, []);
 await browser.close(); console.log('all passed');

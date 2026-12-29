@@ -82,3 +82,27 @@
   kind: design
   weight: own
   source: VXe6KsRqhsvh6pQmnoaWju
+- at: 2026-12-29 22:25
+  phase: 7
+  about: docs
+  context: "He saw the new home page, with a first section on what arrays are."
+  decision: "Put the home page online, and rework the section on arrays, which is too long."
+  kind: review
+  weight: own
+  source: MjKsRYTMTXMvjXhTgViCUH
+- at: 2026-12-29 22:54
+  phase: 7
+  about: docs
+  context: "The section on arrays was being written again, with other links."
+  decision: "Link three posts, Why arrays, Why so many dimensions and How NumPy started, then the section of the side quests by its title."
+  kind: review
+  weight: own
+  source: JFik2MJATWLZyXP2h8PwWq
+- at: 2026-12-29 23:09
+  phase: 7
+  about: docs
+  context: "The section on arrays was three short paragraphs, and he read it with Talk."
+  decision: "The section is good as it is."
+  kind: review
+  weight: ok
+  source: PrtxzMh4ecU1kx83GfZML2

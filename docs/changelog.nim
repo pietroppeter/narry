@@ -69,7 +69,7 @@ nbChangeSearch changeKinds.mapIt((it[0], it[1]))
 # in paragraphs, not in a list: the search takes every item of a list after it for a change
 nbText: "## How this page works\n\n" &
   "**Where the lines come from.** The page is made from git's history each time the site is built, and nobody writes it by hand. " &
-  "A line is the title of a pull request, with its number, its day, and the posts it brought (*new*) or edited (*changed*). " &
+  "A line is the title of a pull request, with its number, its day, and the posts it brought (*new*) or edited (*changed*). Where a title was not clear, a better one is shown in its place. To report one, select it with *Review*. " &
   "It stands under the first release that has it, and the release notes there are written for who uses the library.\n\n" &
   "**The two rows of filters.** The first row says what a change is about. Each change has one kind, given by the files it touches, and corrected by hand where they mislead. " &
   "The second row is for the posts, with the tags of the [devlog](../devlog/): *side* leaves the changes that brought a side quest or edited one. " &
@@ -88,7 +88,7 @@ let postOf = block:
   for p in posts: t[p.slug] = p
   t
 
-func linkTo(p: Post): (string, string, string) = ("../devlog/" & p.slug & "/", p.reference, p.kind)
+func linkTo(p: Post): (string, string, string, string) = ("../devlog/" & p.slug & "/", p.reference, p.kind, p.title)
 
 proc asLines(changes: seq[Change]): seq[ChangeLine] =
   for c in changes:

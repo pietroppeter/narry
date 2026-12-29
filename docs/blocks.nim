@@ -1148,24 +1148,31 @@ type ChangeLine* = object
   number*: int                    ## 0 for a commit without a pull request
   commit*: string
   title*, kind*, date*: string    ## `kind` is what the row of `nbChangeSearch` chooses by
-  brought*, edited*: seq[tuple[href, reference, kind: string]]   ## the posts it brought, and the ones it changed
+  brought*, edited*: seq[tuple[href, reference, kind, title: string]]   ## the posts it brought, and the ones it changed
 
 newNbBlock(NbChanges):
   items: string
   toHtml:
     &"""<ul class="changes">{blk.items}</ul>"""
 
+proc titleHtml(title: string): string =
+  ## A title with its Markdown. What stands between backticks is escaped by the Markdown too, so it is escaped once here.
+  inline(esc(title)).multiReplace(("&amp;quot;", "&quot;"), ("&amp;lt;", "&lt;"), ("&amp;gt;", "&gt;"), ("&amp;amp;", "&amp;"))
+
 template nbChanges*(tchanges: seq[ChangeLine]) =
   ## Pull requests, a line each: what changed, then its number (a link to it on GitHub), its day, and the posts that are new
-  ## with it or changed by it.
+  ## with it or changed by it. A new post is there by its title too, so the line above says only what changed.
   var items = ""
   for c in tchanges:
-    items.add "<li data-kind=\"" & c.kind & "\"" & " data-new=\"" & c.brought.mapIt(it.kind).join(" ") & "\" data-changed=\"" & c.edited.mapIt(it.kind).join(" ") & "\">" & inline(esc(c.title)) & " <span class=\"of\">" &
+    items.add "<li data-kind=\"" & c.kind & "\"" & " data-new=\"" & c.brought.mapIt(it.kind).join(" ") & "\" data-changed=\"" & c.edited.mapIt(it.kind).join(" ") & "\">" & titleHtml(c.title) & " <span class=\"of\">" &
       (if c.number > 0: "<a href=\"" & repoUrl & "/pull/" & $c.number & "\">#" & $c.number & "</a>"
        else: "<a href=\"" & repoUrl & "/commit/" & c.commit & "\">" & c.commit[0 .. 6] & "</a> · no pull request") & " · " & c.date
     for (what, posts) in [("new", c.brought), ("changed", c.edited)]:
       if posts.len > 0: items.add " · <b>" & what & "</b>"
       for p in posts: items.add " <a href=\"" & p.href & "\">" & refTag(p.reference, p.kind) & "</a>"
+    for p in c.brought:   # the post by its own name, unless the line above has it already
+      if p.title.multiReplace(("`", ""), ("?", "")).toLowerAscii notin c.title.multiReplace(("`", ""), ("?", "")).toLowerAscii:
+        items.add " <a class=\"post\" href=\"" & p.href & "\">" & titleHtml(p.title) & "</a>"
     items.add "</span></li>"
   nb.add newNbChanges(items = items)
 

@@ -52,10 +52,12 @@ The browser may send the sound to its maker to recognise it: Apple for Safari, G
 """, nkWarning, "Where the voice goes")
 
 nbText: """
-Two things in this code are there because of phones:
+Three things in this code are there because of phones:
 
 - **Taps.** Safari on an iPhone does not report a click on plain text, only on things that can be pressed. So Talk reads the finger itself: down and up at the same place, within half a second.
 - **Silence.** Speech recognition may stop by itself after a pause. Talk then starts it again. On the iPhone it listened for the whole 90 seconds of the trial without stopping.
+- **Talking again.** Pietro talked, stopped and talked again, and after a few times the microphone did not start. [Others report](https://github.com/Niekes/aicn/issues/34) that a later start in Safari on an iPhone can give nothing at all: no words, no error, no end. We could not make it happen here, so the cause is not confirmed.
+  Talk now lets go of the old recogniser before it asks for a new one, tries once more when the new one is silent for four seconds, and says so on the page if that fails too. The talks of a page are now one talk with pauses, so the taps have one count.
 
 ## A lighter review mode
 
@@ -87,6 +89,7 @@ A real voice was tried only by Pietro, in Safari on his iPhone, on a first page 
 
 - [SpeechRecognition](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition) and [VisualViewport](https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport), MDN.
 - [iOS Safari keyboard shifts entire viewport and moves fixed header](https://developer.apple.com/forums/thread/824765), Apple's developer forum, read through a search engine.
+- [Browser fallback can hang when the browser never fires onend](https://github.com/Niekes/aicn/issues/34), an issue of the project aicn.
 """
 
 nbSave

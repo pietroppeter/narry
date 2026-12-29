@@ -3,7 +3,7 @@
 ## commit. Its release is the first tag that holds it, and its kind follows from the files it changed. A commit that went to `main`
 ## without a pull request is in the list too, with its hash in place of a number.
 ##
-## `docs/data/changelog.json` corrects what git cannot say: `titles` for a pull request whose commit has no title, `kinds` where the files mislead,
+## `docs/data/changelog.json` corrects what git cannot say: `titles` for a pull request whose title is missing or not clear, `kinds` where the files mislead,
 ## `notPosts` for one that touches the files of a post and changes nothing a reader of it would see.
 import std/[algorithm, json, os, osproc, sequtils, sets, strutils, tables, times]
 import blocks
@@ -77,6 +77,15 @@ proc numbered(subject, body: string): (int, string) =
     let digits = subject[open + 3 .. ^2]
     if digits.len > 0 and digits.allCharsInSet(Digits): return (parseInt(digits), subject[0 ..< open])
 
+func trimmed(title: string): string =
+  ## Without what the line says elsewhere: the number of the post, ` (side.34)`, and the words `Side quest: ` before its name.
+  result = title
+  let open = result.rfind(" (")
+  if open > 0 and result.endsWith(")"):
+    let parts = result[open + 2 .. ^2].split('.')
+    if parts.len == 2 and parts[1].len > 0 and parts[1].allCharsInSet(Digits) and postCodes.anyIt(it[1] == parts[0]): result.setLen open
+  if result.startsWith("Side quest: "): result = capitalizeAscii(result["Side quest: ".len .. ^1])
+
 proc straightToMain(): HashSet[string] =
   ## The commits on `main` that no pull request brought. While a branch is built, its own commits are not on `main` yet.
   var main = "HEAD"
@@ -124,7 +133,7 @@ proc releases*(): seq[Release] =
       if f.len < 2: continue
       files.add f[^1]
       if f[0] == "A": added.add f[^1]
-    var c = Change(number: number, commit: parts[0], title: title, at: parts[1].parseInt.fromUnix.utc)
+    var c = Change(number: number, commit: parts[0], title: title.trimmed, at: parts[1].parseInt.fromUnix.utc)
     c.kind = if key in corrected["kinds"]: corrected["kinds"][key].getStr else: kindOf(title, files, added, posts)
     c.brought = added.filterIt(it.isPost and it.slugOf in posts).mapIt(it.slugOf)
     let edited = files.mapIt(it.postOf).filterIt(it in posts and it notin c.brought).deduplicate
