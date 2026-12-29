@@ -6,7 +6,7 @@ compiler.
 
 **It is an experiment, and young.** Version 0.2 has nearly all the names of the
 [Array API standard](https://data-apis.org/array-api/latest/), linear algebra and Fourier transforms included, with NumPy's values, on Nim,
-on Nimony and in a web page. Names and syntax can still change ([changelog](CHANGELOG.md)).
+on Nimony and in a web page. Names and syntax can still change ([changelog](https://pietroppeter.github.io/narry/changelog/)).
 
 ```sh
 nimble install narry

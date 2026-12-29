@@ -424,6 +424,18 @@ h3.numbered::before { content: counter(section) "." counter(part) "\2002"; color
 .band-hint button { margin: -.6rem 0; padding: .6rem .3rem; line-height: 1; font: inherit; color: var(--secondary-text); background: none; border: 0; text-decoration: underline; cursor: pointer; }
 
 /* something folded away */
+.changes { list-style: none; margin: 0 0 1rem; padding: 0; }
+.changes li { margin: 0; padding: .5rem 0; line-height: 1.45; }
+/* a search hides some lines, so the first one left has no line above it */
+.changes li:not([hidden]) ~ li { border-top: 1px solid var(--line); }
+.changes .of { display: block; color: var(--muted); font: 500 .8rem/1.7 var(--mono); }
+.changes .of b { color: var(--ink); font-weight: 600; }
+.change-search ~ h2[hidden] { display: block !important; position: absolute; visibility: hidden; }   /* still there, so the numbers of the sections do not move */
+.change-search .kinds { margin: .4rem 0 .6rem; }
+.change-search button.kind { min-height: 1.9rem; margin: 0; padding: .1rem .7rem; border: 1px solid transparent; cursor: pointer; }
+.change-search button.kind[aria-pressed="true"] { border-color: var(--ink); }
+.change-search:not(:empty) { margin: 1rem 0 1.5rem; }
+.change-search .app-clear { height: 100%; }
 details.fold { margin: 1rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 details.fold > summary { cursor: pointer; padding: .6rem 0; font: 600 .95rem var(--display); min-height: 44px;
   display: flex; align-items: center; gap: .45rem; list-style: none; }
