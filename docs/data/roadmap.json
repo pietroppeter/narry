@@ -2127,6 +2127,17 @@
           "pr": "412"
         },
         {
+          "id": "weight-page",
+          "kind": "tooling",
+          "title": "The weight of narry",
+          "gives": "A page on what you download to use narry or to read its site, and a check that stops big files.",
+          "what": "Pietro asked whether the repository and the home page are getting too heavy, and where to track it (29 December 2026). The page Weight shows what the installs, a clone, the home page and the whole site weigh, release by release where that can be measured; tools/weigh.py measures it after each release. CI stops a file over 1 MB unless tools/bigfiles.txt names it with the reason.",
+          "done_when": "The page has a row for each release up to 0.3.0 and a card on the home page, one script writes its numbers, and a big file that nobody chose fails CI.",
+          "status": "done",
+          "owner": "Check how heavy narry's repository is",
+          "pr": "428"
+        },
+        {
           "id": "look-page",
           "kind": "tooling",
           "title": "A page about the look, and one set of controls",
@@ -2161,7 +2172,7 @@
       "idea": {
         "on": "2026-12-29",
         "from": "Pietro",
-        "why": "Pietro asked whether the repository had become too big. We measured it, and found that everybody who installs narry with nimble pays for the site too. With pip it is 1.2 MB.",
+        "why": "Pietro asked whether the repository had become too big. We [measured it](../weight/), and found that everybody who installs narry with nimble pays for the site too. With pip it is 1.2 MB.",
         "good": "A quick install for everybody, also on a slow connection. Fixed in nimble itself, it would help every Nim library that keeps its documentation beside its code.",
         "bad": "The fix in nimble depends on another project. A second repository is ours to make, but it is one more place to keep up to date and one more step at each release, and Pietro would rather keep the library and its site together."
       }
