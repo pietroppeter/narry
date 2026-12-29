@@ -1,5 +1,6 @@
 // Films narry's home page for the forum, and takes its pictures, on a phone's width:
 //   node page.js FOLDER shots|flake|built|home     SITE is the site to film, the published one by default
+// `home` needs BAND, the folder docs/assets/band of a built site, and keeps the frames of its films in REELS, when given
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const site = process.env.SITE || 'https://pietroppeter.github.io/narry/';
@@ -10,7 +11,7 @@ const open = async (b, width, scale) => {
   return p;
 };
 const does = {
-  // the top of the page, the same with the contents open, and the two halves of that one side by side
+  // the contents of the page, open. The top of the page is a picture of the film `home`
   shots: async b => {
     const p = await open(b, 390, 2);
     await p.goto(site); await p.waitForTimeout(2500);
@@ -20,8 +21,6 @@ const does = {
     await p.click('.toc summary'); await p.waitForTimeout(800);
     const toc = await bottom('.toc');
     const cut = (name, y, height) => p.screenshot({ path: path.join(out, name + '.png'), fullPage: true, clip: { x: 0, y, width: 390, height } });
-    await cut('home-top', 0, hint + 14);
-    await cut('home-long', 0, toc + 16);
     await cut('home-contents', hint + 10, toc - hint + 6);
     console.log({ hint, toc });
   },
@@ -57,32 +56,55 @@ const does = {
     }
     console.log(n + ' frames, ' + (await app.innerText()).slice(-160).replace(/\n/g, ' | '));
   },
-  // the top of the page, with its band of pictures that moves. The page's own clock is turned by hand, and the films in the band are laid
-  // over it picture by picture: BAND is the folder with their files (docs/assets/band)
+  // the top of the page, with its band of pictures that moves. The page's own clock is turned by hand. Chromium here plays no MP4, so the
+  // films get their turns from the page and their pictures from us: BAND is the folder with their files (docs/assets/band). The page draws
+  // the order of the squares at random at every visit: here the ones of `first` change places with whatever came first
   home: async b => {
-    const p = await open(b, 390, 2), fps = 25, seconds = 14, pace = 2;       // the band goes at twice its speed on the page
+    const p = await open(b, 390, 2), fps = 25, seconds = 9.6, pace = 2;      // the band goes at twice its speed on the page
+    await p.addInitScript(() => {
+      Object.assign(HTMLMediaElement.prototype, { play() { this.runs = true; return Promise.resolve(); }, pause() { this.runs = false; } });
+      Object.defineProperty(HTMLMediaElement.prototype, 'currentTime', { set(t) { this.at = 0; }, get() { return 0; } });
+    });
     await p.clock.install();
-    await p.goto(site); await p.clock.runFor(200);
+    const first = ['mandelbrot', 'julia', 'town', 'valley', 'life', 'ball', 'roots', 'rainbow', 'formula', 'crystal', 'globe', 'shader'];
+    await p.goto(site); await p.clock.runFor(200); await p.waitForTimeout(300);
     const films = {};
     for (const name of await p.evaluate(() => [...document.querySelectorAll('.band ul video')].map(v => v.getAttribute('src').match(/(\w+)\.mp4/)[1]))) {
-      const at = path.join(out, name); fs.mkdirSync(at, { recursive: true });
-      execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(process.env.BAND, name + '.mp4'), '-r', fps, '-vf', 'scale=300:-1', '-q:v', '2', path.join(at, '%04d.jpg')]);
-      films[name] = fs.readdirSync(at).sort().map(f => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(at, f)).toString('base64'));
+      const at = path.join(process.env.REELS || out, name);
+      if (!fs.existsSync(at)) {
+        fs.mkdirSync(at, { recursive: true });
+        execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(process.env.BAND, name + '.mp4'), '-r', fps, '-vf', 'scale=340:-1', '-q:v', '2', path.join(at, '%04d.jpg')]);
+      }
+      films[name] = fs.readdirSync(at).length;
     }
-    await p.evaluate(async films => {
-      window.reels = await Promise.all([...document.querySelectorAll('.band ul video')].map(async v => {
-        const frames = await Promise.all(films[v.getAttribute('src').match(/(\w+)\.mp4/)[1]].map(async src => { const i = new Image(); i.src = src; await i.decode(); return i; }));
-        const c = Object.assign(document.createElement('canvas'), { width: frames[0].width, height: frames[0].height });
-        c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
-        v.parentNode.style.position = 'relative'; v.replaceWith(c);
-        return { c: c.getContext('2d'), frames };
+    await p.route('**/reel/**', r => r.fulfill({ path: path.join(process.env.REELS || out, ...new URL(r.request().url()).pathname.split('/').slice(-2)) }));
+    await p.evaluate(([films, first]) => {
+      const reels = [...document.querySelectorAll('.band ul video')].map(v => {
+        const c = document.createElement('canvas');
+        c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none';
+        v.parentNode.style.position = 'relative'; v.style.visibility = 'hidden'; v.after(c);
+        return { v, c, name: v.getAttribute('src').match(/(\w+)\.mp4/)[1], seen: 0 };
+      });
+      first.forEach((name, i) => {
+        const a = reels[i], b = reels.find(r => r.name === name), [x, y] = [a, b].map(r => r.v.parentNode.querySelector('img'));
+        [a.name, b.name] = [b.name, a.name]; [x.src, y.src] = [y.src, x.src];
+      });
+      window.reel = () => Promise.all(reels.map(async r => {
+        const on = r.v.runs && r.v.classList.contains('on');
+        r.seen = Math.min(1, Math.max(0, r.seen + (on ? 0.12 : -0.12)));
+        r.c.style.opacity = r.seen;
+        if (!on) { if (!r.seen) r.v.at = 0; return; }
+        const i = new Image(); i.src = 'reel/' + r.name + '/' + String((r.v.at || 0) + 1).padStart(4, '0') + '.jpg'; await i.decode();
+        if (r.c.width !== i.width) { r.c.width = i.width; r.c.height = i.height; }
+        r.c.getContext('2d').drawImage(i, 0, 0);
+        r.v.at = (r.v.at || 0) + 1;
+        if (r.v.at >= films[r.name]) r.v.dispatchEvent(new Event('ended'));
       }));
-      window.reel = n => reels.forEach(({ c, frames }) => c.drawImage(frames[n % frames.length], 0, 0));
-    }, films);
+    }, [films, first]);
     const height = await p.evaluate(() => Math.ceil(document.querySelector('.band-hint').getBoundingClientRect().bottom)) + 14;
     await p.clock.runFor(3000);                                              // the band has found its speed
     for (let n = 0; n < fps * seconds; n++) {
-      await p.evaluate(n => reel(n), n);
+      await p.evaluate(() => reel());
       await p.clock.runFor(1000 / fps * pace);
       await p.screenshot({ path: path.join(out, String(n).padStart(4, '0') + '.png'), clip: { x: 0, y: 0, width: 390, height } });
     }

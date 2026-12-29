@@ -23,11 +23,12 @@ mp4 atlas 15 "tpad=stop_mode=clone:stop_duration=2" 24 atlas &
 ( ffmpeg -v error -y -framerate 25 -i "$W/home/%04d.png" -filter_complex "[0]split=3[a][b][c];[a]trim=start_frame=15:end_frame=225,setpts=PTS-STARTPTS[m];[b]trim=start_frame=225:end_frame=240,setpts=PTS-STARTPTS[e];[c]trim=start_frame=0:end_frame=15,setpts=PTS-STARTPTS[s];[e][s]xfade=transition=fade:duration=0.56:offset=0[x];[m][x]concat=n=2,format=yuv420p[o]" \
     -map "[o]" -c:v libx264 -crf 24 -preset slow -movflags +faststart "$here/home.mp4"
   ffmpeg -v error -y -i "$here/home.mp4" -frames:v 1 -q:v 4 "$here/home.jpg"
-  ffmpeg -v error -y -i "$here/home.mp4" -vf "fps=10,scale=360:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" -loop 0 "$here/home.gif" ) &
+  ffmpeg -v error -y -i "$here/home.mp4" -vf "fps=10,scale=360:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=224:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" -loop 0 "$here/home.gif" ) &
 wait
-for k in home-top home-long; do cp "$W/shots/$k.png" "$here/"; done
+cp "$W/home/0015.png" "$here/home-top.png"
+ffmpeg -v error -y -i "$W/home/0015.png" -i "$W/shots/home-contents.png" -filter_complex "[1]crop=iw:ih-8:0:8[c];[0][c]vstack" -frames:v 1 "$here/home-long.png"
 # the top of the page and its contents beside each other, in one picture
-ffmpeg -v error -y -i "$W/shots/home-top.png" -i "$W/shots/home-contents.png" -filter_complex "[1]pad=iw:max(ih\,1488):0:0:color=0xf3f2ee[r];[0]pad=iw:max(ih\,1488):0:0:color=0xf3f2ee[l];[l][r]hstack" -frames:v 1 "$here/home-side-by-side.png"
+ffmpeg -v error -y -i "$here/home-top.png" -i "$W/shots/home-contents.png" -filter_complex "[1]pad=iw:max(ih\,1530):0:0:color=0xf3f2ee[r];[0]pad=iw:max(ih\,1530):0:0:color=0xf3f2ee[l];[l][r]hstack" -frames:v 1 "$here/home-side-by-side.png"
 # 256 colours are enough for a picture of a page, which is then four times lighter
 for k in home-top home-long home-side-by-side; do ffmpeg -v error -y -i "$here/$k.png" -vf "split[a][b];[a]palettegen=max_colors=256[p];[b][p]paletteuse=dither=sierra2_4a" "$W/$k.png"; mv "$W/$k.png" "$here/$k.png"; done
 ls -l "$here"/*.gif "$here"/*.png "$here"/*.mp4
