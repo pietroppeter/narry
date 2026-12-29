@@ -178,6 +178,23 @@
       ]
     },
     {
+      "name": "nimble",
+      "url": "https://github.com/nim-lang/nimble",
+      "why": "Nim's package manager, which installs narry.",
+      "items": [
+        {
+          "title": "An install that downloads the whole repository",
+          "kind": "gap",
+          "state": "noted",
+          "what": "`nimble install narry` downloads 25 MB for narry 0.3.0 and installs 1.2 MB. It clones the repository at the release, with the site and the tests in it, and then fetches the tags of all the older releases, which is 11 MB of the 25. nimble can also download the archive that GitHub makes of a release, but `nimble install` turns that off (seen in nimble 0.28.1). With the archive, a package could leave out what a user does not need, with `export-ignore` in its `.gitattributes`: narry's would be about 0.5 MB.",
+          "gives": "A small install for every package that keeps its site or its test data beside its code. The way around it is a second repository with only the library, which we would rather not have.",
+          "here": [
+            "tools/bigfiles.txt"
+          ]
+        }
+      ]
+    },
+    {
       "name": "Arraymancer", "url": "https://github.com/mratsim/Arraymancer",
       "why": "Found while making it a backend of narry (the post [Arraymancer as a backend](../devlog/arraymancer-as-a-backend/)), with Arraymancer 0.7.33, Nim 2.4.5 and gcc 13 on an Intel machine with Linux.",
       "items": [

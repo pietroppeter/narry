@@ -38,6 +38,8 @@ page. It began as [narry](https://github.com/pietroppeter/narry)'s, without what
 - **Side quests** are steps of `along`; the page *Side quests* has the guidelines.
 - **A release** bumps `@NAME@.nimble` and `src/@NAME@/version.nim`, and adds its section to `CHANGELOG.md`. `vX.Y.Z` is tagged on a green
   `main` when Pietro says so.
+- **The title of a pull request is its line on the page *Changelog***, so it says what changed. The page reads the merged pull requests from git
+  (`docs/changes.nim`); `docs/data/changelog.json` corrects a title or a kind. A title is read alone: say what is different now, and for whom; if answers were wrong, say so. Read it again just before the merge, and all of them before a release. What changes for a program also goes in `CHANGELOG.md`, under *Unreleased*.
 - The work must survive a session reset: what a later session needs is in the repository, not in a chat.
 
 ## Decisions
@@ -83,6 +85,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   blocks.nim            the blocks of the pages, and usePage / usePost
   look.nim              the page The look: colours, typefaces, every block and every part figures share, at work
   figures/              what interactive figures share: controls.nim (sliders, choices, switches), a loudspeaker, a picture under a finger
+  changelog.nim         the page Changelog; changes.nim reads the merged pull requests from git
   highlighter.nim       the colours of code in other languages than Nim
   site.nim              the data the living pages share
   review.nim            the review mode, assets/review.js

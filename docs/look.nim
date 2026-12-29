@@ -10,7 +10,7 @@ import narry, narry/draw
 
 # The blocks this page does not show, and where to see each.
 var elsewhere = {
-  "nbHero": ("", "the top of a home page"), "nbPostDays": ("../devlog/", "the Devlog"), "nbKindFilter": ("../devlog/", "the Devlog"),
+  "nbHero": ("", "the top of a home page"), "nbPostDays": ("../devlog/", "the Devlog"), "nbKindFilter": ("../devlog/", "the Devlog"), "nbChanges": ("../changelog/", "the Changelog"), "nbChangeSearch": ("../changelog/", "the Changelog"),
   "nbAppScriptJs": ("", "a figure whose JavaScript is compiled already"), "nbAppScriptLater": ("", "a large figure that few readers reach"),
   "nbHumanDecisions": ("../decisions/", "the post that ends a phase"),
   "nbFilm": ("", "a post with a film or a screenshot"),

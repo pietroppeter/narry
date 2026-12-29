@@ -1,0 +1,33 @@
+# The page Changelog.
+- at: 2026-12-29 19:00
+  phase: 7
+  about: docs
+  context: "CHANGELOG.md tells what each release changes for a program. No page of the site showed it, and small pull requests without a post were listed nowhere."
+  decision: "A changelog of all the pull requests, the small ones too, organised so that it is useful to read and to look around in."
+  kind: start
+  weight: own
+  source: WSvoTjRTULJfaZHgYKunBS
+- at: 2026-12-29 19:49
+  phase: 7
+  about: docs
+  context: "The preview of the page showed the pull requests that only claim a step, as a kind of their own."
+  decision: "It is not clear what a claim is: explain why it helps a reader, or remove it. They are left out, and the page says how many. It also says that every change goes through a pull request, and marks one that does not."
+  kind: review
+  weight: own
+  source: AGzvx8zbh9oPDCtFDWyxm9
+- at: 2026-12-29 19:51
+  phase: 7
+  about: docs
+  context: "He had asked to filter the side quests, both the new ones and the changed ones."
+  decision: "A filter for every kind of post, in the style the site already uses, and a short explanation of how the changelog and its filters work."
+  kind: start
+  weight: own
+  source: XCMJnBArQsmrsHQ7bniNwn
+- at: 2026-12-29 20:28
+  phase: 7
+  about: docs
+  context: "The page Changelog was shown to him for the second time. A line on the Arraymancer backend, which had become faster, read as if its answers had been wrong."
+  decision: "The page goes online. The lines have to be clear and stay clear, and there has to be a way to correct one: the unclear titles are rewritten, and a rule says how to write one."
+  kind: review
+  weight: own
+  source: BPmdCHe2Vm8ARj5aFQW5Df

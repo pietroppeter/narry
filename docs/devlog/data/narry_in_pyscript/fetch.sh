@@ -9,6 +9,7 @@ sha=9a52704e0ae5b07aaacb8e4fed9f1658e8024694a078695ea45ac79dee4cefcb
 here=$(dirname "$0")
 to=docs/assets/pyodide
 mkdir -p "$to"
+rm -f "$to"/narry-*.whl     # the one of the release before
 cp "$here"/*.whl "$to/"
 [ "$(cat "$to/VERSION" 2>/dev/null)" = "$version" ] && exit 0
 work=$(mktemp -d)

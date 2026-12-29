@@ -2048,6 +2048,17 @@
           "pr": "412"
         },
         {
+          "id": "weight-page",
+          "kind": "tooling",
+          "title": "The weight of narry",
+          "gives": "A page on what you download to use narry or to read its site, and a check that stops big files.",
+          "what": "Pietro asked whether the repository and the home page are getting too heavy, and where to track it (29 December 2026). The page Weight shows what the installs, a clone, the home page and the whole site weigh, release by release where that can be measured; tools/weigh.py measures it after each release. CI stops a file over 1 MB unless tools/bigfiles.txt names it with the reason.",
+          "done_when": "The page has a row for each release up to 0.3.0 and a card on the home page, one script writes its numbers, and a big file that nobody chose fails CI.",
+          "status": "done",
+          "owner": "Check how heavy narry's repository is",
+          "pr": "428"
+        },
+        {
           "id": "look-page",
           "kind": "tooling",
           "title": "A page about the look, and one set of controls",
@@ -2069,6 +2080,18 @@
           "status": "started",
           "owner": "Write the snowy release announcement",
           "post": "telling-the-forum"
+         },
+         {
+          "id": "every-quest-in-the-hero",
+          "kind": "tooling",
+          "title": "A square for every side quest at the top of the home page",
+          "gives": "Every side quest at the top of the home page, most of them moving, and a page that says how it is made.",
+          "what": "Asked by Pietro (29 December 2026). The band had 24 squares from 16 of the 42 finished side quests, and four of them moved. Now each has one square, and those with a figure that moves have a short film. A few films play at a time, chosen at random, and only the one under a mouse. A page kept up to date, How the home page is made, says what the band is, what was decided and how to change it.",
+          "done_when": "Each finished side quest has a square, the page does not build when one is missing, and no reader loads all the films at once.",
+          "status": "done",
+          "owner": "Animate more of the home hero",
+          "post": "a-square-for-every-side-quest",
+          "pr": "421"
         }
       ]
     }
