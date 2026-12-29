@@ -132,11 +132,11 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   - Read it again just before the merge: the work may have become something else, and git keeps the title of that moment.
   - When Pietro says that a line is not clear, write a better one in `docs/data/changelog.json`, under `titles`, by the pull request's number. The page takes it from there.
 - **The effort is counted after each release, not at each step** (Pietro, 28 December 2026), on the page *Effort*: the agents' tokens and Pietro's attention. Soon after a release is published, add a
-  count to `docs/data/effort/` (the running total of each session that worked since the last one), ask Pietro how many hours he gave, and run `tools/effort.py`, whose first comment says how. Pietro's messages are
-  counted, never copied: only totals are committed, no times. After every release, a patch too, `python3 tools/releases.py` reads from GitHub what the release itself took (Pietro, 29 December 2026), and the thread that makes it notes
+  count to `docs/data/effort/` (the running total of each session that worked since the last one), ask Pietro how many hours he gave, and run `tools/effort.nim`, whose first comment says how. Pietro's messages are
+  counted, never copied: only totals are committed, no times. After every release, a patch too, `nim r tools/releases.nim` reads from GitHub what the release itself took (Pietro, 29 December 2026), and the thread that makes it notes
   its own running total before and after, in `docs/data/effort/release_usage.json`. The posts *What two releases took* and *What narry took* keep the numbers of their day.
-- **The weight is measured after each release too**, on the page *Weight*: `python3 tools/weigh.py --site FOLDER`, whose first comment says how. Everything in the repository is downloaded by
-  whoever installs narry with nimble, the site included. So a file over 1 MB fails CI (`tools/bigfiles.py`) unless `tools/bigfiles.txt` names it with the reason: before you add a line there, try to make the file
+- **The weight is measured after each release too**, on the page *Weight*: `nim r tools/weigh.nim --site FOLDER`, whose first comment says how. Everything in the repository is downloaded by
+  whoever installs narry with nimble, the site included. So a file over 1 MB fails CI (`tools/bigfiles.nim`) unless `tools/bigfiles.txt` names it with the reason: before you add a line there, try to make the file
   smaller. A film is an MP4, not a GIF, wherever an MP4 plays.
 - The work must survive a session reset. What a later session needs is in the repository (this
   file, the roadmap, the devlog, decision records), not in a chat.
@@ -961,10 +961,11 @@ tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drif
   skillevals.nim        judges a program an agent wrote for a case of skills/narry/evals/
   guide.nim             runs the examples of guide/ on the three targets; the same examples as a program for a browser
   agentfiles.nim        checks llms.txt and the files it leads to: links, length, every page named
-  effort.py             counts what each release took, for the page Effort: run after a release
-  releases.py           reads from GitHub what each release itself took, patches too: run once its workflows have ended
-  weigh.py              weighs what somebody downloads, for the page Weight: run after a release
-  bigfiles.py           fails on a file over 1 MB that bigfiles.txt does not name, with the reason
+  effort.nim            counts what each release took, for the page Effort: run after a release
+  releases.nim          reads from GitHub what each release itself took, patches too: run once its workflows have ended
+  weigh.nim             weighs what somebody downloads, for the page Weight: run after a release
+  bigfiles.nim          fails on a file over 1 MB that bigfiles.txt does not name, with the reason
+  asking.nim            what effort, releases and weigh share: starting a program, asking GitHub, moments in UTC
   humandecisions.nim    reads the human decisions with yammy; --check checks every entry
   stage.nim             writes a new repository with this one's framework; stagetest.sh writes one and checks it
 stage/                  what a new repository starts from: its rules, its CI, its first pages, with @NAME@ to fill in
@@ -990,8 +991,8 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   human_decisions.nim   the page Human decisions: what Pietro decided, from data/human_decisions/
   changelog.nim         the page Changelog: CHANGELOG.md and every merged pull request, with a search (changelog_app.nim)
   changes.nim           reads the merged pull requests from git, with their release and their kind; data/changelog.json corrects them
-  effort.nim            the page Effort: what each release took, the agents and Pietro, from data/effort/ (written by tools/effort.py)
-  weight.nim            the page Weight: what somebody downloads, release by release, from data/weight.json (written by tools/weigh.py)
+  effort.nim            the page Effort: what each release took, the agents and Pietro, from data/effort/ (written by tools/effort.nim)
+  weight.nim            the page Weight: what somebody downloads, release by release, from data/weight.json (written by tools/weigh.nim)
   data/human_decisions/ his decisions, in YAML: classes.yaml, and a file per step that recorded some
   side_quests.nim       the page Side quests: what they made, a picture each, on the shelves of made.nim
   about_side_quests.nim the page How side quests work: guidelines, and the ones that are done
