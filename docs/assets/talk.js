@@ -37,6 +37,13 @@
   var LAG = 1200;
   function words(s) { return s.trim().split(/\s+/).filter(Boolean); }
 
+  function plain(s) { return words(s.toLowerCase().replace(/[.,;:!?“”"’']/g, '')); }
+  function holds(text, guess) {   // is at least half of a guess in this text? One or two words are too few to tell
+    var there = plain(text), asked = plain(guess);
+    var found = asked.filter(function (w) { var i = there.indexOf(w); if (i >= 0) there.splice(i, 1); return i >= 0; }).length;
+    return asked.length < 3 || found >= asked.length / 2;
+  }
+
   function weave(phrases, marks) {
     var out = [], left = marks.slice().sort(function (a, b) { return a.t - b.t; });
     phrases.slice().sort(function (a, b) { return a.shots[0].t - b.shots[0].t; }).forEach(function (p) {
@@ -161,7 +168,7 @@
     var root = options.root, languages = options.languages && options.languages.length ? options.languages : ['en-US'];
     var KEY = 'nimib-talk-language', language = languages[0];
     try { if (languages.indexOf(localStorage.getItem(KEY)) >= 0) language = localStorage.getItem(KEY); } catch (e) {}
-    var talk = null, rec = null, on = false, session = null, failures = 0, waiting = 0, ending = 0, kept = 0;
+    var talk = null, rec = null, on = false, session = null, failures = 0, waiting = 0, ending = 0, kept = 0, last = 0;
     var worked = false, tries = 0, any = false;   // the microphone has worked on this page; starts that gave nothing; words since the last start
 
     function now(t) { return (t || Date.now()) - talk.away; }   // the talk's own time, without its pauses
@@ -187,27 +194,30 @@
       if (p && !final) {
         // Safari may start a phrase over after a pause and drop what it had: keep both
         var had = words(p.text), has = words(text);
-        if (had.length >= 4 && has.length <= had.length / 2 && had[0].toLowerCase() !== has[0].toLowerCase()) {
+        if ((had.length >= 4 && has.length <= had.length / 2 && had[0].toLowerCase() !== has[0].toLowerCase()) || !holds(text, p.text)) {
           (s.kept[i] = s.kept[i] || []).push(p);
           p = null;
         }
       }
-      if (final && s.kept[i]) {   // the final text may hold the kept words again
-        var start = words(text).slice(0, 3).join(' ').toLowerCase();
-        if (words(s.kept[i][0].text).slice(0, 3).join(' ').toLowerCase() === start) {
-          var all = s.kept[i].concat(p ? [p] : []), shots = [], before = 0;
-          all.forEach(function (k) {   // the guesses of each piece, counted from the start of the whole
+      if (final && p) {
+        // The browser's last word may be about only a part of what it guessed: the pieces it holds become
+        // one phrase, and a piece it does not hold stays as it was guessed, or its words would be lost.
+        var pieces = (s.kept[i] || []).concat([p]), inside = pieces.filter(function (k) { return holds(text, k.text); });
+        s.kept[i] = null;
+        p = inside[0];
+        if (inside.length > 1) {
+          var shots = [], before = 0;
+          inside.forEach(function (k) {   // the guesses of each piece, counted from the start of the whole
             var most = 0;
             k.shots.forEach(function (shot) {
               var n = words(shot.text).length; most = Math.max(most, n);
               shots.push({ t: shot.t, text: words(text).slice(0, before + n).join(' ') });
             });
             before += most;
-            talk.phrases = talk.phrases.filter(function (q) { return q !== k; });
           });
+          talk.phrases = talk.phrases.filter(function (q) { return inside.indexOf(q) < 0; });
           p = { shots: shots, text: text };
           talk.phrases.push(p);
-          s.kept[i] = null;
         }
       }
       if (!p) { p = { shots: [], text: '' }; talk.phrases.push(p); }
@@ -231,7 +241,7 @@
       r.onresult = function (e) {
         if (!talk || mine !== session) return;
         mine.results++; mine.started = worked = any = true;
-        failures = tries = 0;
+        failures = tries = 0; last = Date.now();
         for (var i = e.resultIndex; i < e.results.length; i++) heard(mine, i, e.results[i][0].transcript, e.results[i].isFinal);
         keep();
       };
@@ -289,7 +299,7 @@
         talk = { began: Date.now(), away: 0, ended: 0, stopped: 0, languages: [language], phrases: [], marks: [], trouble: [],
                  before: options.before ? options.before() : 0 };
       }
-      failures = 0; kept = 0; tries = 0; any = false;
+      failures = 0; kept = 0; tries = 0; any = false; last = Date.now();
       if (!Recognition) return finish('This browser cannot turn speech into text. Try the page in Safari or Chrome itself, not inside another app.');
       on = true;
       look();
@@ -313,6 +323,9 @@
     function finish(problem) {
       if (!talk || talk.ended) return;
       clearTimeout(ending); clearTimeout(waiting);
+      // said in the text, so that a microphone that stopped hearing is not taken for a reader who was silent
+      var silent = Math.round((Date.now() - last) / 1000);
+      if (!problem && silent >= 10) wrong('no words had come for ' + silent + ' seconds');
       on = false; talk.ended = now(); talk.stopped = Date.now();
       drop();
       options.done(made(), problem || '');

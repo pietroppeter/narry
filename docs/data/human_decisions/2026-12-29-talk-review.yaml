@@ -95,3 +95,12 @@
   kind: review
   weight: own
   source: 3iEuxUuUFd3iDynfFNJLHu
+- at: 2026-12-29 23:42
+  phase: 7
+  about: docs
+  context: "The page How to review a page said that a post of narry tells how the review mode was made."
+  decision: "Say that the review mode was made in tabelline, and that Talk was added to it in that post."
+  kind: review
+  weight: own
+  corrects: "the review mode was made in a post of narry"
+  source: 9HoyoSyVmPP68R3EHdyeNw

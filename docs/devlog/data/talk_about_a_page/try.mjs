@@ -169,6 +169,19 @@ assert.match(await said(), /did not start.*Press Talk/); assert.equal(await page
 await page.evaluate(() => { window.mute = false; }); await page.tap(does('talk')); await rest(60); assert.match(await said(), /Listening/);
 await page.tap(does('talk')); await rest(150); await page.tap(does('export')); await rest(100);
 const again = await text(); assert.match(again, /talks: 1/); assert.match(again, /time 1[\s\S]*\[tap 1\][\s\S]*time 2[\s\S]*\[tap 2\][\s\S]*time 3[\s\S]*\[tap 3\][\s\S]*time 4[\s\S]*back again/, again);
+// a phrase that starts over after a pause, and a last word of the browser that is only about the first one: nothing is lost
+await page.tap(does('clear')); await page.tap(does('clear')); await page.tap(does('talk')); await rest(60);
+await hear('please remove this'); await hear('please remove this sentence from the page'); await rest(300);
+await hear('no the review'); await hear('no the review mode was made elsewhere'); await hear('please remove this sentence from the page', true);
+await page.tap(does('talk')); await rest(150); await page.tap(does('talk')); await rest(60);
+await hear('first a short one', true); await hear('then something else entirely', true); await page.tap(does('talk')); await rest(150);
+await page.tap(does('export')); await rest(100); const whole = await text();
+for (const part of ['please remove this sentence from the page', 'no the review mode was made elsewhere', 'first a short one', 'then something else entirely'])
+  assert.equal(whole.split(part).length, 2, part + ' is there once: ' + whole);
+await page.tap(does('clear')); await page.tap(does('clear'));
+await page.tap(does('talk')); await rest(60); await hear('one two three', true); await rest(1300);
+for (let i = 0; i < 3; i++) { await page.evaluate(i => scrollTo(0, 100 * i), i); await rest(300); await page.locator('main p').nth(1).evaluate(p => p.scrollIntoView({ block: 'center' })); await rest(300); await spot(1); const b = await page.locator('.rv-dot').last().boundingBox(); await drag({ x: b.x + 22, y: b.y + 22 }, 60 * (i + 1) + 10, 0); }
+await page.tap(does('talk')); await rest(150);
 // after a reload the count goes on
 await page.reload(); await rest(300); await page.tap(does('talk')); await rest(60); await hear('later', true); await page.evaluate(() => scrollTo(0, 0)); await rest(300); await spot(1);
 assert.deepEqual(await dots(), ['4']); await page.tap(does('talk')); await rest(150);

@@ -52,10 +52,11 @@ The browser may send the sound to its maker to recognise it: Apple for Safari, G
 """, nkWarning, "Where the voice goes")
 
 nbText: """
-Three things in this code are there because of phones:
+Four things in this code are there because of phones:
 
 - **Taps.** Safari on an iPhone does not report a click on plain text, only on things that can be pressed. So Talk reads the finger itself: down and up at the same place, within half a second.
 - **Silence.** Speech recognition may stop by itself after a pause. Talk then starts it again. On the iPhone it listened for the whole 90 seconds of the trial without stopping.
+- **Words that vanished.** In one of Pietro's talks the second half was missing. Safari can start a phrase over after a pause, and then the final text can be about the first part only. Talk threw the second part away in that case, which we could repeat with a stand-in for the voice. It now keeps every part that the final text does not hold. We do not know if this is what happened on his phone, so the export also says when no words had come for ten seconds or more before *Stop*.
 - **Talking again.** Pietro talked, stopped and talked again, and after a few times the microphone did not start. [Others report](https://github.com/Niekes/aicn/issues/34) that a later start in Safari on an iPhone can give nothing at all: no words, no error, no end. We could not make it happen here, so the cause is not confirmed.
   Talk now lets go of the old recogniser before it asks for a new one, tries once more when the new one is silent for four seconds, and says so on the page if that fails too. The talks of a page are now one talk with pauses, so the taps have one count.
 

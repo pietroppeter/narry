@@ -69,7 +69,7 @@ It is only for your browser, and unticking the box removes it. The bar and the c
 
 A link that ends in `?review` opens the page with the review already open, such as [this page](?review).
 
-How the review mode was made is told in the post [Talk about a page while you read it](../devlog/talk-about-a-page/).
+The review mode was made for the pages of [tabelline](https://github.com/pietroppeter/tabelline), a library for tables, and its post [Review mode](https://pietroppeter.github.io/tabelline/devlog/review-mode/) tells how. Talk was added to it here: see the post [Talk about a page](../devlog/talk-about-a-page/).
 """
 
 nbSave
