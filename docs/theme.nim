@@ -278,8 +278,12 @@ pre { margin: 1rem 0; overflow-x: auto; max-width: 100%; background: var(--shade
 body pre > code { display: block; overflow-x: auto; padding: .8rem .95rem; background: transparent; border-radius: 0;
   font: 400 13px/1.55 var(--mono); white-space: pre; tab-size: 2; }
 body pre.nb-output { padding: .65rem .95rem; font: 400 12.5px/1.5 var(--mono); white-space: pre; background: var(--surface);
-  border: 1px solid var(--line); border-radius: 0 0 var(--sheet) var(--sheet); margin-top: -.75rem; }
-pre:has(+ pre.nb-output) { border-radius: var(--sheet) var(--sheet) 0 0; }
+  border: 1px solid var(--line); }
+/* code and what it prints under it, or a drawing and its code under it (nbFigure), are one sheet: no gap, one line between them, one border around */
+pre:has(+ pre.nb-output) { margin-bottom: 0; border: 1px solid var(--line); border-bottom: 0; border-radius: var(--sheet) var(--sheet) 0 0; }
+body pre + pre.nb-output { margin-top: 0; border-radius: 0 0 var(--sheet) var(--sheet); }
+figure.diagram:has(+ pre.drawn) { margin-bottom: 0; border-radius: var(--sheet) var(--sheet) 0 0; }
+pre.drawn { margin-top: 0; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 var(--sheet) var(--sheet); }
 /* the colours of code: a role's colour, `--code-share` of it in the ink (more at night) */
 .hljs-keyword, .hljs-meta { color: color-mix(in oklab, var(--secondary) var(--code-share), var(--ink)); font-weight: 600; }
 .hljs-string { color: color-mix(in oklab, var(--success) var(--code-share), var(--ink)); }
@@ -304,8 +308,6 @@ figcaption { color: var(--muted); font: 500 .86rem/1.4 var(--display); margin-to
 .figure-number:hover { text-decoration: underline; }
 figure.diagram { padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--sheet); overflow-x: auto; }
 figure.diagram svg { display: block; margin: 0 auto; }
-/* a drawing and, under its frame, the code that drew it (nbFigure): a code block like any other */
-pre.drawn + figure.diagram { margin-top: -.6rem; }
 /* a diagram drawn by nimaki (nbMermaid): its --pele-* variables read the tokens of the look */
 .pele {
   --pele-bg: var(--surface); --pele-fg: var(--ink); --pele-muted: var(--muted); --pele-line: var(--neutral-7);

@@ -96,7 +96,7 @@ proc main() =
 
   # narry draws the arrays of the pages
   proc more(path, text: string) = writeFile(folder / path, readFile(folder / path).strip & "\n" & text)
-  more("deps.lock", "# narry draws the arrays of the pages (nbArray, nbFigure).\nnarry      https://github.com/pietroppeter/narry      " & commit.strip & " src\n")
+  more("deps.lock", "# narry draws the arrays of the pages (nbFigure).\nnarry      https://github.com/pietroppeter/narry      " & commit.strip & " src\n")
   more("nim.cfg", "# narry draws the arrays of the pages.\n--path:\"deps/narry/src\"\n")
   echo nCopied, " files of the framework and ", nWritten, " to start from, in ", folder
   echo "next: cd ", folder, " && git init && git add -A && git commit && sh tools/setup.sh && nim r docs/all.nim"

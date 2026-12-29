@@ -139,9 +139,9 @@ doAssert toInt(sum(isnan(first))) == 1 and toInt(sum(isnan(second))) == 0
 proc turnsOf(names: seq[string]): DrawOptions =
   result = drawOptions(header = false)
   result.axes = @[Axis(name: "turns", one: "turn", labels: names), Axis(name: "rows", one: "row"), Axis(name: "columns", one: "column")]
-nbArray(stack(@[small, first, second]), """**Two turns close it.** In the first, the eight missing numbers at the edge of the hole each get the mean of
-the neighbours that are there: the 6 is the mean of the 2 above it and the 10 on its left. The one in the middle has no neighbour yet, and waits a turn.""",
-  turnsOf(@["missing", "after 1 turn", "after 2 turns"]))
+nbFigure("""**Two turns close it.** In the first, the eight missing numbers at the edge of the hole each get the mean of
+the neighbours that are there: the 6 is the mean of the 2 above it and the 10 on its left. The one in the middle has no neighbour yet, and waits a turn.""", code = false):
+  draw(stack(@[small, first, second]), turnsOf(@["missing", "after 1 turn", "after 2 turns"]))
 
 nbText: &"""
 The mean of *those that are there* is a sum that skips, and a count. Both come from one procedure,
@@ -166,8 +166,8 @@ do not move:
 
 let rested = heal(small, still = 1e-9)
 doAssert toFloat(max(abs(rested.settled - slope))) < 1e-6
-nbArray(stack(@[second, round(rested.settled * 1e6) / 1e6]), &"**The slope finds itself.** On the left, closed. On the right, after {rested.settling} more turns: every number is the mean of its four neighbours, and they are the ones that were lost.",
-  turnsOf(@["closed", "settled"]))
+nbFigure(&"**The slope finds itself.** On the left, closed. On the right, after {rested.settling} more turns: every number is the mean of its four neighbours, and they are the ones that were lost.", code = false):
+  draw(stack(@[second, round(rested.settled * 1e6) / 1e6]), turnsOf(@["closed", "settled"]))
 
 nbText: &"""
 This is where lists of positions are at home. `nonzero` says at which rows and columns the hole is, and the neighbours are one away:
