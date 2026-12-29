@@ -1,0 +1,9 @@
+# The page Changelog.
+- at: 2026-12-29 19:00
+  phase: 7
+  about: docs
+  context: "CHANGELOG.md tells what each release changes for a program. No page of the site showed it, and small pull requests without a post were listed nowhere."
+  decision: "A changelog of all the pull requests, the small ones too, organised so that it is useful to read and to look around in."
+  kind: start
+  weight: own
+  source: WSvoTjRTULJfaZHgYKunBS

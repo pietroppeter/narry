@@ -30,6 +30,8 @@ const sitePages* = [
            what: "How long every operation takes beside NumPy, on Nim 2, on Nimony and in JavaScript, and how that is measured."),
   SitePage(group: "Follow the work", title: "Devlog", href: "devlog/", kind: nkReference,
            what: "Every step, explained: research, the library itself, tooling, performance and side quests."),
+  SitePage(group: "Follow the work", title: "Changelog", href: "changelog/", kind: nkReference,
+           what: "Every change to narry, release by release: what is new for a program, and every pull request, with a search."),
   SitePage(group: "Follow the work", title: "Roadmap", href: "roadmap/", kind: nkReference,
            what: "The phases, their steps, who is working on each and when each is done."),
   SitePage(group: "How it is made", title: "Decisions", href: "decisions/", kind: nkDone,

@@ -10,6 +10,7 @@
 ##   card of a devlog post, `kindTag(kind)` the tag of its kind, `nbKinds` their legend
 ## - `nbKindFilter posts`: the kinds of post as tags to press, which show only the posts of one kind
 ## - `nbPostDays posts`: the posts day by day, a tile each, with its number, in the colour of its kind
+## - `nbChanges changes`: pull requests, a line each; `nbChangeSearch kinds` is the field and the row that sift them
 ## - `nbFold label: ...`: blocks folded away under a line to press
 ## - `nbHumanDecisions phase`: the decisions Pietro took in a phase, for the post that ends it
 ## - `nb.builtWith(path, what)`: one more file in *Everything else this page was built with*, the
@@ -1139,6 +1140,38 @@ template nbPostDays*(tposts: seq[Post]) =
   ## The posts as a timeline, for the devlog page: a row per day, the oldest first, and a tile per
   ## post with its number, in the colour of its kind and a link to it. Days without a post are one line.
   nb.addPostDays(tposts)
+
+# ----------------------------------------------------------------------------- the pull requests
+
+type ChangeLine* = object
+  ## A pull request as a line of the page Changelog.
+  number*: int
+  title*, kind*, date*: string    ## `kind` is what the row of `nbChangeSearch` chooses by
+  post*, reference*: string       ## the post it brought or edits, a link and its number, or nothing
+  postKind*: string
+
+newNbBlock(NbChanges):
+  items: string
+  toHtml:
+    &"""<ul class="changes">{blk.items}</ul>"""
+
+template nbChanges*(tchanges: seq[ChangeLine]) =
+  ## Pull requests, a line each: what changed, then its number (a link to it on GitHub), its day and the post that tells it.
+  var items = ""
+  for c in tchanges:
+    items.add "<li data-kind=\"" & c.kind & "\">" & inline(esc(c.title)) & " <span class=\"of\"><a href=\"" & repoUrl & "/pull/" & $c.number & "\">#" & $c.number &
+      "</a> · " & c.date & (if c.post.len > 0: " · <a href=\"" & c.post & "\">" & (if c.reference.len > 0: refTag(c.reference, c.postKind) else: "the post") & "</a>" else: "") & "</span></li>"
+  nb.add newNbChanges(items = items)
+
+newNbBlock(NbChangeSearch):
+  kinds: string
+  toHtml:
+    &"""<div class="app change-search" data-app="changes" data-kinds="{esc(blk.kinds)}"></div>"""
+
+template nbChangeSearch*(tkinds: openArray[(string, string)]) =
+  ## A field to search the lists after it on the page, and a row to choose one kind of change, each `(kind, name)`. Its program is
+  ## docs/changelog_app.nim, so the page calls `nbAppScript` too; without JavaScript nothing is shown here, and the lists are whole.
+  nb.add newNbChangeSearch(kinds = tkinds.mapIt(it[0] & "=" & it[1]).join(";"))
 
 # -------------------------------------------------------------------------------------- the page
 
