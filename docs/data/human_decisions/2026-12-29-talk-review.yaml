@@ -1,0 +1,106 @@
+# Talk about a page, and a lighter review mode.
+- at: 2026-12-29 20:14
+  phase: 7
+  about: look
+  context: "Comments on a page are typed, one selection at a time, and the reviewer is on a phone."
+  decision: "A way to look at a post and say what comes to mind, with the things he taps written down as references. He chose a button in the page over a recording of the screen."
+  kind: start
+  weight: own
+  source: 9azRkaoGFTb5Qe41zoSoY8
+- at: 2026-12-29 20:35
+  phase: 7
+  about: look
+  context: "A button to share the text was proposed beside Copy."
+  decision: "Pasting at the end is fine. Talk goes on the list of what could move to nimib, as the review mode does."
+  kind: steer
+  weight: own
+  source: WRQr7wMBPv3QnZyWXw9duT
+- at: 2026-12-29 20:37
+  phase: 7
+  about: look
+  context: "The review mode had a full bar at the bottom and a box at the top that a phone hid when its keyboard opened."
+  decision: "Easier to open, lighter, with parts that can be moved, and a box that stays in sight."
+  kind: review
+  weight: own
+  source: 1QadahhjBvJ2bhfa2QMtR2
+- at: 2026-12-29 22:30
+  phase: 7
+  about: look
+  context: "Export opened a window with the text to edit, and a small pencil floated over every page to open the review mode from anywhere."
+  decision: "Export copies everything at once, and the text is edited where it is pasted. The lighter bar and the parts that move stay."
+  kind: review
+  weight: own
+  source: 4Tmp4Br1icuDNXrNDv1Ntv
+- at: 2026-12-29 22:31
+  phase: 7
+  about: look
+  context: "The small pencil could not be removed, and a reader who had opened a review once would see it on every page."
+  decision: "It stays, because it is easy to reach, but readers should not see it and there must be a way to remove it."
+  kind: steer
+  weight: own
+  source: BkyKq2TYCMHPricdzVjup3
+- at: 2026-12-29 22:34
+  phase: 7
+  about: look
+  context: "Said with Talk itself, on a real post: the numbers that taps leave were small, opaque and could not be removed."
+  decision: "They are bigger, purple and can be seen through, and a tap on one removes it. The rest works well."
+  kind: review
+  weight: own
+  source: K3jWpbejyPMNVsaJaTJaPP
+- at: 2026-12-29 22:39
+  phase: 7
+  about: look
+  context: "Said with Talk: the numbers of the taps covered the text and skipped some, and the line with the box for the pencil did not look right."
+  decision: "Small numbers that can be seen through too, and squares that can be dragged. The switch for the pencil stays, laid out better."
+  kind: review
+  weight: own
+  source: JDGLQyo7Dr4btjA7iZDGPZ
+- at: 2026-12-29 22:41
+  phase: 7
+  about: docs
+  context: "The review mode was explained only to the agents. A reader's comments on a page are a way to contribute."
+  decision: "A page explains the review mode, and the home page links it. A review goes in a GitHub issue, which an agent can read. Signing in with GitHub from the page, to send it by itself, comes later."
+  kind: steer
+  weight: own
+  source: SdR9ARJrS1gZebMhhWiUPJ
+- at: 2026-12-29 23:09
+  phase: 7
+  about: look
+  context: "Tried on his phone, on a copy of the home page: speaking, tapping, and dragging the squares."
+  decision: "Talk works, and goes on every page."
+  kind: review
+  weight: own
+  source: PrtxzMh4ecU1kx83GfZML2
+- at: 2026-12-29 23:09
+  phase: 7
+  about: docs
+  context: "Whether an agent needs instructions to read a pasted talk, in a skill or in the rules of the repository."
+  decision: "A few lines in AGENTS.md."
+  kind: rule
+  weight: ok
+  source: VrYdBLjeGcch6gAHpmQeQM
+- at: 2026-12-29 23:25
+  phase: 7
+  about: look
+  context: "He talked, stopped and talked again on one page: the microphone did not start again, and the numbers of the taps began again from 1."
+  decision: "One can stop and go on as often as one likes on a page, with one count for the taps."
+  kind: review
+  weight: own
+  source: 9im5CfUSG1hrYYLDW1rPBA
+- at: 2026-12-29 23:41
+  phase: 7
+  about: docs
+  context: "The page How to review a page also said where to send a review without a GitHub account: a thread on the Nim forum."
+  decision: "Take that out for the moment: a review is sent as an issue on GitHub."
+  kind: review
+  weight: own
+  source: 3iEuxUuUFd3iDynfFNJLHu
+- at: 2026-12-29 23:42
+  phase: 7
+  about: docs
+  context: "The page How to review a page said that a post of narry tells how the review mode was made."
+  decision: "Say that the review mode was made in tabelline, and that Talk was added to it in that post."
+  kind: review
+  weight: own
+  corrects: "the review mode was made in a post of narry"
+  source: 9HoyoSyVmPP68R3EHdyeNw

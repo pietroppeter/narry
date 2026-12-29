@@ -17,12 +17,15 @@ git -C "$tmp" fetch -q --depth 1 origin "$ref"
 git -C "$tmp" -c advice.detachedHead=false checkout -q FETCH_HEAD
 if ! grep -q "'Page revision '" "$tmp/docs/assets/review.js" ||
    ! grep -q "data-library" "$tmp/docs/review.nim" ||
-   ! grep -q "function sectionNumber" "$tmp/docs/assets/review.js"; then
-  echo "not synced: tabelline ($ref) does not have the page revision, the library's name and the numbers of sections and figures yet." >&2
+   ! grep -q "function sectionNumber" "$tmp/docs/assets/review.js" ||
+   ! grep -q "function movable" "$tmp/docs/assets/review.js" ||
+   ! test -f "$tmp/docs/assets/talk.js"; then
+  echo "not synced: tabelline ($ref) does not have the page revision, the library's name and the numbers of sections and figures, Talk and the bar that moves yet." >&2
   echo "Copying it would undo them here: add them to tabelline first (AGENTS.md, Review mode)." >&2
   exit 1
 fi
 cp "$tmp/docs/review.nim" "$here/docs/review.nim"
 cp "$tmp/docs/assets/review.js" "$here/docs/assets/review.js"
+cp "$tmp/docs/assets/talk.js" "$here/docs/assets/talk.js"
 git -C "$tmp" rev-parse HEAD > "$here/docs/assets/REVIEW_VERSION"
 echo "review mode from tabelline $(cut -c1-7 "$here/docs/assets/REVIEW_VERSION"): rebuild the pages (nim r docs/all.nim)"

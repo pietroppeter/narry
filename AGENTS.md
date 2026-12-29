@@ -1002,6 +1002,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   playground.nim        the page Playground; playground/ has its programs, what Python knows of the page, and the worker that runs it
   upstream.nim          the page Upstream debt: what could move to another project, from data/upstream.json
   hero.nim              the page How the home page is made: the band of squares at its top, its films, what was decided
+  reviewing.nim         the page How to review a page: the review mode for a reader, and where to send a review
   look.nim              the page The look: colours, typefaces, every block and every part figures share, at work
   figures/              what the interactive figures share: controls.nim (sliders, choices, switches), loudspeaker.nim and audio.nim, fingers.nim, paint.nim (a picture by the GPU), look_app.nim (the figures of The look)
   switches.nim          the page Switches: the compile switches the library reads
@@ -1176,7 +1177,7 @@ nbSave
   `docs/figures/`, out of the folder of the post that had it first. After a change there, `node docs/devlog/data/one_slider_for_every_figure/browser.mjs press docs` presses every control of the built site (a minute).
 - No remote assets: fonts, scripts and styles are in `docs/assets/`. `-d:singleFile` inlines
   them, for a page that must work alone.
-- A living page (home, user guide, narry in Python, playground, roadmap, ideas, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, the look, how the home page is made, decisions, human decisions, effort, weight, changelog, this one)
+- A living page (home, user guide, narry in Python, playground, roadmap, ideas, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, the look, how the home page is made, how to review a page, decisions, human decisions, effort, weight, changelog, this one)
   is kept up to date and reads its data from `docs/data/`. A new living page gets a line in `sitePages` (`docs/pages.nim`): its card on the home page and its line in `llms.txt`, in the group of the question a reader brings: *Play with it*, *Use it*, *Follow the work* or *How it is made*.
 - Every link leads somewhere. Pages are served as `<name>/index.html`, so a post links the
   roadmap as `../../roadmap/` and another post as `../<slug>/`. After building the pages,
@@ -1196,11 +1197,22 @@ nbSave
 - A page can name the library beside it, *Written for narry 0.1.0*:
   `usePage(library = "narry " & narryVersion)`. Without it, nothing is shown.
 - Pietro selects text, comments, and exports the comments as Markdown with a YAML block
-  (`format: nimib-review/5`). When such an export is pasted in a chat, follow the skill
+  (`format: nimib-review/6`). When such an export is pasted in a chat, follow the skill
   `.claude/skills/nimib-review/`.
+- **Reading a review with a talk in it** (Pietro, 29 December 2026). `source` is the file to change. Speech comes out with wrong words (*the top* was *the tap*), so read it for the sense. A mark such as `[tap 2]` can stand
+  a few words away from what he meant: the list of taps under the text says what was tapped. What is not clear after that is a question to him, not a guess.
+- **Talk** (Pietro, 29 December 2026), in the same bar: he speaks, scrolls and taps, and the export says what he said, what was on the screen and what each tap was.
+  It is `docs/assets/talk.js`, which knows nothing of narry nor of the review mode, so that it can move to nimib: keep it so.
+- The bar and the comment's box float, can be dragged, and are placed in what is really in sight (`movable`): on a phone the keyboard covers half the page and Safari
+  pushes what is fixed at its top out of sight. Nothing floats over a page that is not being reviewed, except in a browser where
+  *✎ on every page*, beside the button of an open review, was ticked: it is off for every reader.
+- A link to `page/?review` opens the page with its review open: use it for a preview Pietro is to comment on.
+- The page *How to review a page* (`docs/reviewing.nim`) explains all this to a reader, and the home page's *I like it, what now?* links it. A review is sent as a GitHub issue (Pietro, 29 December 2026). A change to the review mode changes that page too.
+- **Export copies everything in one press** (Pietro, 29 December 2026): no window opens, and he edits the text where he pastes it. *Clear* then appears, to empty the page. What an older revision of the page left in the browser and was never copied comes along.
+- After a change there, `node docs/devlog/data/talk_about_a_page/try.mjs PAGE.html` tries all of it at a phone's size, with a stand-in for the voice (15 seconds). A real voice is tried on a phone.
 - `docs/review.nim` and `docs/assets/review.js` come from tabelline (`docs/assets/REVIEW_VERSION`
-  has the commit) with two changes made here: the words *page revision* with the library's name, and the numbers of the section and of the figure
-  in an export (`In “The memory” (#the-memory), section 2.1, figure 3`).
+  has the commit) with changes made here: the words *page revision* with the library's name, the numbers of the section and of the figure
+  in an export (`In “The memory” (#the-memory), section 2.1, figure 3`), Talk, the bar and the box that move, and an export without a window.
   Make other changes in tabelline, then `sh tools/sync_review.sh`, which stops, and copies
   nothing, while tabelline's copy lacks them. A single review mode in nimib is planned to replace
   the copies.
