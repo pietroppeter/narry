@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A small array, to talk about</title>
+<style>
+@font-face{font-family:"Space Grotesk";src:url(../../docs/assets/fonts/space-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:300 700}
+@font-face{font-family:"Atkinson";src:url(../../docs/assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2) format("woff2");font-weight:200 800}
+@font-face{font-family:"Atkinson Mono";src:url(../../docs/assets/fonts/atkinson-hyperlegible-mono-latin-wght-normal.woff2) format("woff2");font-weight:200 800}
+:root{color-scheme:light dark;--paper:light-dark(#F3F2EE,#15161A);--ink:light-dark(#1F2024,#ECEAE4);--primary:light-dark(#8E3A93,#D68BE0);
+--line:color-mix(in oklab,var(--ink) 22%,var(--paper));--sheet:color-mix(in oklab,var(--ink) 5%,var(--paper));--tint:color-mix(in oklab,var(--primary) 16%,var(--paper))}
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0 auto;max-width:42rem;padding:1.2rem 1.1rem 12rem;background:var(--paper);color:var(--ink);font:17px/1.6 Atkinson,system-ui,sans-serif}
+h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.15;letter-spacing:-.01em} h1{font-size:2rem;margin:.6rem 0} h2{font-size:1.4rem;margin:2.6rem 0 .6rem}
+a{color:var(--primary)} code,pre{font-family:"Atkinson Mono",ui-monospace,monospace}
+figure{margin:1.4rem 0;border:1px solid var(--line);background:var(--sheet)} figure>svg{display:block;width:100%;margin:0 auto;padding:1rem}
+figcaption{border-top:1px solid var(--line);padding:.6rem .9rem;font-size:15px}
+pre{overflow-x:auto;background:var(--sheet);border:1px solid var(--line);padding:.8rem .9rem;font-size:14px;line-height:1.5}
+svg rect{fill:var(--paper);stroke:var(--line)} svg .k1{fill:var(--tint)} svg text{fill:var(--ink);font:17px "Atkinson Mono",monospace}
+button,select{font:600 16px/1 Atkinson,system-ui,sans-serif;min-height:44px;padding:0 1rem;border:1px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink)}
+.press{padding:0 .9rem .9rem} .privacy{border:1px solid var(--line);background:var(--sheet);padding:.7rem .9rem;font-size:15px}
+div.talk{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:.6rem 1.1rem calc(.7rem + env(safe-area-inset-bottom));background:var(--paper);border-top:2px solid var(--ink);touch-action:manipulation}
+.talk-says{margin:0 auto .5rem;max-width:40rem;font-size:15px;line-height:1.35;min-height:2.7em;display:flex;align-items:center}
+.talk-row{display:flex;gap:.5rem;max-width:40rem;margin:0 auto} .talk-go,.talk-copy{flex:1;background:var(--ink);color:var(--paper)}
+.talk-on{border-top-color:var(--primary)!important} .talk-on .talk-go{background:var(--primary);border-color:var(--primary)}
+.talk [hidden]{display:none}
+.talk-dot{position:absolute;z-index:4;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:var(--primary);color:var(--paper);font:700 14px/26px Atkinson,sans-serif;text-align:center;pointer-events:none;opacity:.9}
+.talk-sheet{width:min(40rem,calc(100vw - 1.5rem));border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:1rem} .talk-sheet::backdrop{background:#0008}
+.talk-sheet p{margin:0 0 .7rem;font-size:16px} .talk-sheet textarea{width:100%;height:50vh;font:16px/1.45 "Atkinson Mono",monospace;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:0;padding:.6rem;margin-bottom:.6rem}
+</style>
+</head>
+<body>
+<h1>A small array, to talk about</h1>
+<p>This page is a test. It shows whether you can talk about a post while you read it, and point at things with a finger.</p>
+<ol>
+<li>Tap <b>Talk</b> at the bottom and allow the microphone.</li>
+<li>Scroll down and say what comes to mind. Leave a silence of ten seconds somewhere.</li>
+<li>Say “this” and tap something: a tile, a word, the button, the link. A number appears where you tapped.</li>
+<li>Tap <b>Stop</b>, then <b>Copy</b>, and paste the text in the chat.</li>
+</ol>
+<p class="privacy">Safari turns speech into text with Apple’s speech recognition, which may send the sound to Apple. This page sends nothing anywhere: the text stays in your browser until you copy it.</p>
+
+<h2 id="twelve-numbers">1. Twelve numbers in a table</h2>
+<p>An array with two axes is a table. This one has three rows and four columns, and it was made from the numbers 0 to 11, one row after the other.</p>
+<figure><svg viewBox="0 0 192 144" style="max-width:269px" role="img" aria-label="Twelve numbers"><g data-talk="the tile 0 in “Twelve numbers”, row 0, column 0"><rect x="2" y="2" width="44" height="44" class="k0"/><text x="24" y="30" text-anchor="middle">0</text></g><g data-talk="the tile 1 in “Twelve numbers”, row 0, column 1"><rect x="50" y="2" width="44" height="44" class="k0"/><text x="72" y="30" text-anchor="middle">1</text></g><g data-talk="the tile 2 in “Twelve numbers”, row 0, column 2"><rect x="98" y="2" width="44" height="44" class="k0"/><text x="120" y="30" text-anchor="middle">2</text></g><g data-talk="the tile 3 in “Twelve numbers”, row 0, column 3"><rect x="146" y="2" width="44" height="44" class="k0"/><text x="168" y="30" text-anchor="middle">3</text></g><g data-talk="the tile 4 in “Twelve numbers”, row 1, column 0"><rect x="2" y="50" width="44" height="44" class="k1"/><text x="24" y="78" text-anchor="middle">4</text></g><g data-talk="the tile 5 in “Twelve numbers”, row 1, column 1"><rect x="50" y="50" width="44" height="44" class="k1"/><text x="72" y="78" text-anchor="middle">5</text></g><g data-talk="the tile 6 in “Twelve numbers”, row 1, column 2"><rect x="98" y="50" width="44" height="44" class="k1"/><text x="120" y="78" text-anchor="middle">6</text></g><g data-talk="the tile 7 in “Twelve numbers”, row 1, column 3"><rect x="146" y="50" width="44" height="44" class="k1"/><text x="168" y="78" text-anchor="middle">7</text></g><g data-talk="the tile 8 in “Twelve numbers”, row 2, column 0"><rect x="2" y="98" width="44" height="44" class="k2"/><text x="24" y="126" text-anchor="middle">8</text></g><g data-talk="the tile 9 in “Twelve numbers”, row 2, column 1"><rect x="50" y="98" width="44" height="44" class="k2"/><text x="72" y="126" text-anchor="middle">9</text></g><g data-talk="the tile 10 in “Twelve numbers”, row 2, column 2"><rect x="98" y="98" width="44" height="44" class="k2"/><text x="120" y="126" text-anchor="middle">10</text></g><g data-talk="the tile 11 in “Twelve numbers”, row 2, column 3"><rect x="146" y="98" width="44" height="44" class="k2"/><text x="168" y="126" text-anchor="middle">11</text></g></svg>
+<figcaption>Figure 1. Twelve numbers, three rows of four.</figcaption></figure>
+<p>In narry the first line makes the numbers and gives them their shape:</p>
+<pre><code>let a = reshape(arange(12), [3, 4])
+echo a</code></pre>
+
+<h2 id="adding-an-axis-away">2. Adding an axis away</h2>
+<p>A sum over an axis makes that axis disappear. Summing each row leaves three numbers, and summing each column leaves four.</p>
+<figure><svg viewBox="0 0 192 48" style="max-width:269px" role="img" aria-label="The sums"><g data-talk="the tile 12 in “The sums”, row 0, column 0"><rect x="2" y="2" width="44" height="44" class="k0"/><text x="24" y="30" text-anchor="middle">12</text></g><g data-talk="the tile 15 in “The sums”, row 0, column 1"><rect x="50" y="2" width="44" height="44" class="k0"/><text x="72" y="30" text-anchor="middle">15</text></g><g data-talk="the tile 18 in “The sums”, row 0, column 2"><rect x="98" y="2" width="44" height="44" class="k0"/><text x="120" y="30" text-anchor="middle">18</text></g><g data-talk="the tile 21 in “The sums”, row 0, column 3"><rect x="146" y="2" width="44" height="44" class="k0"/><text x="168" y="30" text-anchor="middle">21</text></g></svg>
+<figcaption>Figure 2. <span id="cap">The sum of each column.</span></figcaption>
+<div class="press"><button type="button" id="turn">Show the sum of each row</button></div></figure>
+<p>The button changes the picture while you talk, so you can also say something about what happens when you press it.</p>
+
+<h2 id="somewhere-else">3. A way out</h2>
+<p>The rest is in the <a href="https://pietroppeter.github.io/narry/guide/">user guide</a>. While you are talking, a tap on a link is written down and the link does not open.</p>
+<p>If you read this far with the microphone on, wait a little, say one last sentence, and tap Stop.</p>
+<script>
+{
+  const button = document.getElementById('turn'), columns = document.querySelectorAll('figure svg')[1].outerHTML;
+  const rows = `<svg viewBox="0 0 144 48" style="max-width:202px" role="img" aria-label="The sums"><g data-talk="the tile 6 in “The sums”, row 0, column 0"><rect x="2" y="2" width="44" height="44" class="k1"/><text x="24" y="30" text-anchor="middle">6</text></g><g data-talk="the tile 22 in “The sums”, row 0, column 1"><rect x="50" y="2" width="44" height="44" class="k1"/><text x="72" y="30" text-anchor="middle">22</text></g><g data-talk="the tile 38 in “The sums”, row 0, column 2"><rect x="98" y="2" width="44" height="44" class="k1"/><text x="120" y="30" text-anchor="middle">38</text></g></svg>`;
+  let byRow = false;
+  button.addEventListener('click', () => {
+    byRow = !byRow;
+    document.querySelectorAll('figure svg')[1].outerHTML = byRow ? rows : columns;
+    document.getElementById('cap').textContent = byRow ? 'The sum of each row.' : 'The sum of each column.';
+    button.textContent = byRow ? 'Show the sum of each column' : 'Show the sum of each row';
+  });
+}
+</script>
+<script src="talk.js"></script>
+</body>
+</html>
