@@ -109,7 +109,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   better than one already in the pool, and **the list is cleaned up at the plan and at the milestone of each phase**: alike quests are merged and answered ones dropped
   (Pietro, 26 December 2026). A planned quest does not leave for having waited (Pietro, 27 December 2026). What leaves goes to `docs/data/side_quests_gone.json`, with its reason.
 - **A release** (decision 0077): bump `narry.nimble`, `src/narry/version.nim`, `.claude-plugin/plugin.json` and `tests/test_version.nim`, add the
-  section of `CHANGELOG.md`, run `nim r tools/installcheck.nim` and `sh tools/lengi.sh`, and merge. The pull request that raises the version rehearses the release: the workflow *Rehearsal* installs the package with nimble on five systems, and
+  section of `CHANGELOG.md`, read the lines of the page *Changelog* since the release before and rewrite the ones that are not clear alone, run `nim r tools/installcheck.nim` and `sh tools/lengi.sh`, and merge. The pull request that raises the version rehearses the release: the workflow *Rehearsal* installs the package with nimble on five systems, and
   *Python wheels* each wheel, and *Ready-made libraries* builds and tries the library for C. `vX.Y.Z` is tagged on a green
   `main` when Pietro says so: he publishes the release on GitHub, which makes the tag. Send him the address of the release page with only the tag and the title in it,
   and the notes apart, as a block to copy (an address that holds the notes too does not work).
@@ -123,6 +123,11 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
 - **The title of a pull request is its line on the page *Changelog*** (Pietro, 29 December 2026), so it says what changed, in words that a reader of narry understands. The page reads the
   merged pull requests from git's history when it is built (`docs/changes.nim`): there is nothing to add by hand. It sorts them by the files they changed; where that misleads, or the title is unclear,
   `docs/data/changelog.json` corrects it. A pull request that only claims a step is counted and not shown, so its title starts with *Claim*; a commit without a pull request is shown and marked. What changes for a program still goes in `CHANGELOG.md`, under *Unreleased*, in the same pull request.
+  How to write one: it is read alone, by somebody who did not follow the work.
+  - Say what is different now, for whom: *The Arraymancer backend is faster, with the same answers*. If answers were wrong, say so: *Wrong answers corrected: ...*. A word such as *mended* leaves both open.
+  - A new post is on the line by its own title already, so the title says what else changed. Where the post is all there is, the post's title is enough. Leave out its number, the numbers of decisions and the names of steps.
+  - Read it again just before the merge: the work may have become something else, and git keeps the title of that moment.
+  - When Pietro says that a line is not clear, write a better one in `docs/data/changelog.json`, under `titles`, by the pull request's number. The page takes it from there.
 - **The effort is counted after each release, not at each step** (Pietro, 28 December 2026), on the page *Effort*: the agents' tokens and Pietro's attention. Soon after a release is published, add a
   count to `docs/data/effort/` (the running total of each session that worked since the last one), ask Pietro how many hours he gave, and run `tools/effort.py`, whose first comment says how. Pietro's messages are
   counted, never copied: only totals are committed, no times. The posts *What two releases took* and *What narry took* keep the numbers of their day.

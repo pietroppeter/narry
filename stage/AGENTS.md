@@ -39,7 +39,7 @@ page. It began as [narry](https://github.com/pietroppeter/narry)'s, without what
 - **A release** bumps `@NAME@.nimble` and `src/@NAME@/version.nim`, and adds its section to `CHANGELOG.md`. `vX.Y.Z` is tagged on a green
   `main` when Pietro says so.
 - **The title of a pull request is its line on the page *Changelog***, so it says what changed. The page reads the merged pull requests from git
-  (`docs/changes.nim`); `docs/data/changelog.json` corrects a title or a kind. What changes for a program also goes in `CHANGELOG.md`, under *Unreleased*.
+  (`docs/changes.nim`); `docs/data/changelog.json` corrects a title or a kind. A title is read alone: say what is different now, and for whom; if answers were wrong, say so. Read it again just before the merge, and all of them before a release. What changes for a program also goes in `CHANGELOG.md`, under *Unreleased*.
 - The work must survive a session reset: what a later session needs is in the repository, not in a chat.
 
 ## Decisions
