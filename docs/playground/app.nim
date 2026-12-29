@@ -1,11 +1,10 @@
 ## The playground: programs in Python that the reader changes and runs in the page, with narry in it. `pyworker.nim` runs Python, `playground.py` is
 ## what Python knows of the page, `programs/` has the programs. A line such as `water = 0.40     # 0.30 to 0.90` gets a slider, which writes in it.
 import std/[asyncjs, dom, jsffi, strutils]
-import pyworker, pyeditor
+import pyworker, pyeditor, wheel
 
 const
   setup = staticRead("playground.py")
-  wheel = "narry-0.3.0-py3-none-pyemscripten_2026_0_wasm32.whl"
   programs = [
     ("snow", "Crystal", staticRead("programs/snow.py")),
     ("lace", "Lace", staticRead("programs/lace.py")),
@@ -233,7 +232,7 @@ proc fill(root: Element) =
     run.textContent = "Stop"
     said.hide(true)
     said.textContent = ""
-    if python == nil or python.gone: python = newPython([wheel], setup, started, $root() & "assets/pyodide/")
+    if python == nil or python.gone: python = newPython([narryWheel], setup, started, $root() & "assets/pyodide/")
     elif python.ready: say "Running."
     let py = python
     try:

@@ -1,12 +1,11 @@
 ## The figure of the post *narry in PyScript*, which the home page shows too: a line or a few of Python, run in the page by Pyodide with narry's wheel. Nothing is downloaded until the
 ## first press. Compiled with `nim js` when the page is built.
 import std/[asyncjs, dom, jsffi, strutils]
-import ../../../playground/pyeditor
+import ../../../playground/[pyeditor, wheel]
 import ../../../figures/controls
 
 const
   shown = staticRead("shown.py")
-  wheel = "narry-0.3.0-py3-none-pyemscripten_2026_0_wasm32.whl"
   programs = {
     "An array": """import narry as ny
 
@@ -96,7 +95,7 @@ proc fill(root: Element) =
         status.textContent = "Python is on its way."
         let made = await start(await load(cstring(home & "pyodide.mjs")))
         status.textContent = "Python is here. Now narry."
-        discard await made.add(cstring(home & wheel))
+        discard await made.add(cstring(home & narryWheel))
         made.run(shown)
         python = made
         ready = " Python and narry were ready in " & formatFloat((now() - begun) / 1000, ffDecimal, 1) & " s."
