@@ -13,7 +13,7 @@ fi
 gif() { ffmpeg -v error -y -framerate $2 -i "$W/$1/%04d.$3" -vf "$4,split[a][b];[a]palettegen=max_colors=$5:stats_mode=full[p];[b][p]paletteuse=dither=$6:diff_mode=rectangle" -loop 0 "$here/$1.gif"; }
 gif flake 14 png "tpad=stop_mode=clone:stop_duration=2" 96 none &
 gif built 12 png "tpad=stop_mode=clone:stop_duration=3" 64 none &
-gif atlas 15 png "scale=360:-1:flags=lanczos,tpad=stop_mode=clone:stop_duration=2" 64 none &
+gif atlas 15 png "scale=360:-1:flags=lanczos,tpad=stop_mode=clone:stop_duration=2" 128 none &
 gif snowman 12 png "null" 160 bayer:bayer_scale=5 &
 wait
 for k in home-top home-long; do cp "$W/shots/$k.png" "$here/"; done
