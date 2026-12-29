@@ -1,0 +1,199 @@
+{
+ "about": "The films of the band on 29 December 2026, written by weigh.py",
+ "squares": 42,
+ "pictures_kB": 780.9,
+ "films": [
+  {
+   "name": "julia",
+   "title": "A map of Julia sets",
+   "kB": 79.0,
+   "seconds": 5.0
+  },
+  {
+   "name": "life",
+   "title": "The game of life",
+   "kB": 125.2,
+   "seconds": 12.5
+  },
+  {
+   "name": "town",
+   "title": "A town of arrays",
+   "kB": 215.4,
+   "seconds": 15.0
+  },
+  {
+   "name": "formula",
+   "title": "Type a formula, see its landscape",
+   "kB": 142.6,
+   "seconds": 6.0
+  },
+  {
+   "name": "roots",
+   "title": "Roots that fly",
+   "kB": 24.7,
+   "seconds": 6.0
+  },
+  {
+   "name": "modes",
+   "title": "Two drums, one sound",
+   "kB": 123.4,
+   "seconds": 8.0
+  },
+  {
+   "name": "guns",
+   "title": "The game of life, on a GPU",
+   "kB": 54.3,
+   "seconds": 5.0
+  },
+  {
+   "name": "ball",
+   "title": "Rays through a glass ball",
+   "kB": 177.3,
+   "seconds": 8.0
+  },
+  {
+   "name": "shader",
+   "title": "What is a shader?",
+   "kB": 71.2,
+   "seconds": 6.0
+  },
+  {
+   "name": "line",
+   "title": "Watch a line learn",
+   "kB": 104.4,
+   "seconds": 8.0
+  },
+  {
+   "name": "mandelbrot",
+   "title": "A Mandelbrot set, broadcast",
+   "kB": 43.8,
+   "seconds": 6.7
+  },
+  {
+   "name": "pictures",
+   "title": "Pictures of an array",
+   "kB": 73.9,
+   "seconds": 8.0
+  },
+  {
+   "name": "valley",
+   "title": "A valley drawn with distances",
+   "kB": 297.2,
+   "seconds": 6.7
+  },
+  {
+   "name": "stars",
+   "title": "Name that tune",
+   "kB": 13.5,
+   "seconds": 4.2
+  },
+  {
+   "name": "crystal",
+   "title": "How snow crystals grow",
+   "kB": 50.1,
+   "seconds": 5.3
+  },
+  {
+   "name": "cache",
+   "title": "A product that fits the cache",
+   "kB": 52.0,
+   "seconds": 10.0
+  },
+  {
+   "name": "rainbow",
+   "title": "A rainbow from one drop",
+   "kB": 53.2,
+   "seconds": 7.5
+  },
+  {
+   "name": "digit",
+   "title": "Guess the digit you draw",
+   "kB": 9.6,
+   "seconds": 5.8
+  },
+  {
+   "name": "planet",
+   "title": "A planet lost, and found",
+   "kB": 71.1,
+   "seconds": 7.3
+  },
+  {
+   "name": "globe",
+   "title": "What happens in a snow globe",
+   "kB": 163.2,
+   "seconds": 5.0
+  },
+  {
+   "name": "ladybird",
+   "title": "Why so many dimensions?",
+   "kB": 41.6,
+   "seconds": 8.0
+  },
+  {
+   "name": "few",
+   "title": "A picture in few numbers",
+   "kB": 43.5,
+   "seconds": 9.0
+  },
+  {
+   "name": "crank",
+   "title": "A snowflake with a crank",
+   "kB": 76.0,
+   "seconds": 6.7
+  },
+  {
+   "name": "missing",
+   "title": "A number that is not there",
+   "kB": 38.7,
+   "seconds": 7.0
+  },
+  {
+   "name": "why",
+   "title": "Why arrays?",
+   "kB": 33.7,
+   "seconds": 8.0
+  },
+  {
+   "name": "flakes",
+   "title": "What is the sound of snow?",
+   "kB": 31.9,
+   "seconds": 2.5
+  },
+  {
+   "name": "heal",
+   "title": "Heal a picture",
+   "kB": 77.6,
+   "seconds": 4.0
+  },
+  {
+   "name": "playground",
+   "title": "A playground in Python",
+   "kB": 80.5,
+   "seconds": 7.3
+  },
+  {
+   "name": "sound",
+   "title": "A sound as a picture",
+   "kB": 31.4,
+   "seconds": 6.0
+  },
+  {
+   "name": "nan",
+   "title": "Not a number, a biography",
+   "kB": 39.5,
+   "seconds": 8.0
+  },
+  {
+   "name": "walk",
+   "title": "A walk made from numbers",
+   "kB": 97.6,
+   "seconds": 6.0
+  },
+  {
+   "name": "pyscript",
+   "title": "narry in PyScript",
+   "kB": 23.8,
+   "seconds": 7.5
+  }
+ ]
+}

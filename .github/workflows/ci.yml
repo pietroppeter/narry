@@ -380,6 +380,10 @@ jobs:
             exit 1
           fi
 
+      # whoever installs narry with nimble downloads the whole repository (the page Weight). It takes a tenth of a second
+      - name: No big file that nobody chose
+        run: python3 tools/bigfiles.py
+
       - uses: ./.github/actions/nim
         with:
           nim-version: ${{ env.NIM_VERSION }}

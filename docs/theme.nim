@@ -385,6 +385,8 @@ h3.numbered::before { content: counter(section) "." counter(part) "\2002"; color
 .band ul { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, var(--tile)); grid-auto-columns: var(--tile); gap: var(--gap); width: max-content; margin: 0; padding: 0; list-style: none; }
 .band.live { overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .band.live ul { will-change: transform; }
+@media (scripting: enabled) { .band:not(.live) ul { visibility: hidden; animation: band-shown 0s 5s forwards; } }   /* until the script has shuffled the squares; after five seconds as they are */
+@keyframes band-shown { to { visibility: visible; } }
 .band li { margin: 0; }
 .band li.lifted { visibility: hidden; }
 .band.live::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--paper); opacity: 0; pointer-events: none; transition: opacity .34s ease; }
@@ -395,6 +397,8 @@ h3.numbered::before { content: counter(section) "." counter(part) "\2002"; color
 .band img, .band video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .band li a:focus-visible img { padding: 4px; }
 .band video { position: absolute; inset: 0; }
+.band li video { opacity: 0; transition: opacity .4s; }
+.band li video.on { opacity: 1; }
 /* the card has its last size and place at once; --from is the way back to its square, --words how tall the words are */
 .band .card { position: absolute; top: 0; left: 0; z-index: 2; display: flex; height: 100%; cursor: zoom-out; color: var(--ink); transform: var(--from); transform-origin: 0 0; }
 .band .card, .band .picture, .band .words { will-change: transform; transition: transform .34s cubic-bezier(.4,0,.2,1); }
