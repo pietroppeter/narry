@@ -2048,6 +2048,17 @@
           "pr": "412"
         },
         {
+          "id": "weight-page",
+          "kind": "tooling",
+          "title": "The weight of narry",
+          "gives": "A page on what you download to use narry or to read its site, and a check that stops big files.",
+          "what": "Pietro asked whether the repository and the home page are getting too heavy, and where to track it (29 December 2026). The page Weight shows what the installs, a clone, the home page and the whole site weigh, release by release where that can be measured; tools/weigh.py measures it after each release. CI stops a file over 1 MB unless tools/bigfiles.txt names it with the reason.",
+          "done_when": "The page has a row for each release up to 0.3.0 and a card on the home page, one script writes its numbers, and a big file that nobody chose fails CI.",
+          "status": "done",
+          "owner": "Check how heavy narry's repository is",
+          "pr": "428"
+        },
+        {
           "id": "look-page",
           "kind": "tooling",
           "title": "A page about the look, and one set of controls",
