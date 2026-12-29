@@ -40,6 +40,8 @@ const sitePages* = [
            what: "Coding agents write narry and Pietro directs them. This is the list of what Pietro decided, and of what was left to the agents."),
   SitePage(group: "How it is made", title: "Effort", href: "effort/", kind: nkDone,
            what: "What each release of narry took: the tokens the coding agents used, and the hours of attention Pietro gave. Counted again after each release."),
+  SitePage(group: "How it is made", title: "Weight", href: "weight/", kind: nkDone,
+           what: "What you download to use narry or to read this site: the installs, the repository and the home page, weighed again after each release."),
   SitePage(group: "How it is made", title: "How side quests work", href: "about-side-quests/", kind: nkDone,
            what: "A side quest is a post that plays with narry, or tells a piece of the history of arrays. How we choose them, and which come next."),
   SitePage(group: "How it is made", title: "Nim 2 and Nimony", href: "two-compilers/", kind: nkDone,
@@ -50,6 +52,8 @@ const sitePages* = [
            what: "The options you can give the compiler to change how narry is built, and which combinations we test."),
   SitePage(group: "How it is made", title: "The look", href: "look/", kind: nkDone,
            what: "The colours, the typefaces and every piece the pages are made of, each at work: notes, tables, pictures, and the sliders and buttons of the figures."),
+  SitePage(group: "How it is made", title: "How the home page is made", href: "home-page/", kind: nkDone,
+           what: "The band of moving squares at the top of the home page: what was decided about it, and how a square or a film is made."),
   SitePage(group: "How it is made", title: "For agents building narry", href: "agents/", kind: nkDone,
            what: "The instructions the coding agents follow when they work on narry itself: how a step is done, tested and explained."),
 ]

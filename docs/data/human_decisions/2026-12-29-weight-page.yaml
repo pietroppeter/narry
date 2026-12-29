@@ -1,0 +1,17 @@
+# The page Weight, and what nimble downloads.
+- at: 2026-12-29 22:58
+  phase: 7
+  about: framework
+  context: "He had asked whether the repository was too heavy, and leaned to a page of its own, apart from Effort. The preview of the page was ready."
+  decision: "The page is good. It has to be easy to find, with the card of a tooling page."
+  kind: review
+  weight: ok
+  source: QN5A6m79wpqubZ6Z5AMWNB
+- at: 2026-12-29 22:58
+  phase: 7
+  about: dependencies
+  context: "nimble downloads 25 MB to install 1.2 MB of narry. A second repository with only the library would make it 0.3 MB."
+  decision: "It should be fixed in nimble. One repository stays for now, with the library and the site together. A second one is the last resort, and goes among the ideas."
+  kind: steer
+  weight: own
+  source: QN5A6m79wpqubZ6Z5AMWNB

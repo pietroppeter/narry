@@ -267,6 +267,7 @@ then changes by itself.
 
 ## Read more
 
+- [Weight](../weight/): what narry and this site weigh for who downloads them.
 - [What two releases took](../devlog/what-two-releases-took/): the first count, up to 0.2.0.
 - [What narry took](../devlog/what-narry-took/): the seven phases up to 0.3.0, what we had guessed on the first evening, and
   what we would do otherwise.

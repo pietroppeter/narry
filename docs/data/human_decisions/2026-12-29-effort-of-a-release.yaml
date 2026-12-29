@@ -6,3 +6,11 @@
   kind: start
   weight: own
   source: W3jSZAU7SVRGPtF7G6CVrs
+- at: 2026-12-29 23:13
+  phase: 7
+  about: framework
+  context: "The preview of the section on what a release takes was ready."
+  decision: "It goes online."
+  kind: review
+  weight: ok
+  source: V7PAE5GY9AbTvNubMg2zMb
