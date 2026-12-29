@@ -1,13 +1,13 @@
 ## The figure of the post *Guess the digit you draw*: a board for a finger, and scikit-learn on narry's arrays, in Python in a worker, that looks at it.
 ## Nothing is downloaded until *Wake it up* is pressed; the board can be drawn on before, and while Python is on its way. Compiled with `nim js`.
 import std/[asyncjs, dom, json, jsffi, strformat, strutils]
-import ../../../playground/pyworker
+import ../../../playground/[pyworker, wheel]
 import board
 
 const
   recipe = staticRead("guess.py")
   home = "../../assets/pyodide/"
-  wheels = ["scikit-learn", "narry-0.3.0-py3-none-pyemscripten_2026_0_wasm32.whl"]   # scikit-learn brings NumPy, SciPy, joblib and threadpoolctl
+  wheels = ["scikit-learn", narryWheel]   # scikit-learn brings NumPy, SciPy, joblib and threadpoolctl
   welcome = "<text x=\"160\" y=\"165\">Draw a digit here, as large as you like</text>"
   asleep = "It is still asleep."
 
