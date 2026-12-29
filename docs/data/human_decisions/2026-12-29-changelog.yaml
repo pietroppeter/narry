@@ -23,3 +23,11 @@
   kind: start
   weight: own
   source: XCMJnBArQsmrsHQ7bniNwn
+- at: 2026-12-29 20:28
+  phase: 7
+  about: docs
+  context: "The page Changelog was shown to him for the second time. A line on the Arraymancer backend, which had become faster, read as if its answers had been wrong."
+  decision: "The page goes online. The lines have to be clear and stay clear, and there has to be a way to correct one: the unclear titles are rewritten, and a rule says how to write one."
+  kind: review
+  weight: own
+  source: BPmdCHe2Vm8ARj5aFQW5Df
