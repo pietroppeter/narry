@@ -35,6 +35,7 @@ const
   margin = 4
   gap = 8           # between two grids
   gapWidth = 14     # where steps of an axis are skipped
+  signWidth = 30    # between two arrays on a line, with the sign in the middle
   levels = 12       # shades a number can take: `t0` .. `t11`
   drawingWidth* = perRow * pitch + 2 * margin
     ## The width of a drawing, in the units of its `viewBox`: it fits a phone.
@@ -537,7 +538,7 @@ proc drawGrid(d: var Drawing; s: Strided; o: DrawOptions; lo, hi: float; x0, ava
   let across = p.perLine * gridW + (p.perLine - 1) * gap
   var left = x0 + padLeft
   if centre and avail - padLeft > across: left = left + (avail - padLeft - across) div 2
-  let padTop = if arrows and g >= 1: 16 else: 0
+  let padTop = if arrows and g >= 1: 16 elif d.height == 0: 1 else: 0    # 1: the edge of a tile is not cut
   let caption = if g >= 3: 13 else: 0
   let heading = if g >= 4: 15 else: 0
   let gridLines = if g == 3: (p.gs.len + p.perLine - 1) div p.perLine else: p.ls.len
@@ -907,9 +908,30 @@ proc withoutStyle*(svg: string): string =
     result.add svg[k]
   for k in last + 2 ..< svg.len: result.add svg[k]
 
+type Box = object
+  # the place an array takes on a line of arrays: the arrows, then the tiles
+  before, top: int      # what stands left of the tiles and over them
+  wide, high: int       # the tiles
+  named: int            # how far right the name of their axis goes, over them
+
+proc box(s: Strided; o: DrawOptions; avail: int): Box =
+  ## The place that `drawGrid` will take, for the same options and the same `avail`.
+  let before = if o.arrows and s.shape.len >= 2: 24 else: 0
+  let p = plan(s, o, avail - before)
+  let rowsCut = p.rs.len < p.rows
+  let gridW = p.cs.len * p.t + gaps(p.cs) * gapWidth + (if rowsCut: 20 else: 0)
+  let gridH = p.rs.len * p.t + gaps(p.rs) * gapWidth + (if p.cs.len < p.cols: 10 else: 0)
+  let lines = if p.g == 3: (p.gs.len + p.perLine - 1) div p.perLine else: p.ls.len
+  let names = (if p.g >= 4: 15 else: 0) + (if p.g >= 3: 13 else: 0)
+  result = Box(before: before, top: (if o.arrows and p.g >= 1: 16 else: 1),
+               wide: p.perLine * gridW + (p.perLine - 1) * gap, high: lines * (names + gridH + 8) - 8)
+  if o.arrows and p.g >= 1:
+    result.named = min(gridW - 2, 40) + 4 + 6 * axisName(o, p.first + p.g - 1).len
+
 proc drawBeside*(arrays: seq[Strided]; between: seq[string]; options: DrawOptions): string =
   ## Arrays on one line, with a sign between each two: `a + b = c`. Each is drawn as its shape
-  ## says, without its memory, all shaded on one scale, so a broadcast shows as ghosts.
+  ## says, without its memory, all shaded on one scale, so a broadcast shows as ghosts. A lower
+  ## array stands in the middle of the line, and so do the signs.
   ##
   ## ```nim
   ## import narry/draw
@@ -938,23 +960,34 @@ proc drawBeside*(arrays: seq[Strided]; between: seq[string]; options: DrawOption
   var o = options
   o.sel = -1
   o.mark = @[]
+  let each = if arrays.len > 0: (drawingWidth - 2 * margin - signWidth * (arrays.len - 1)) div arrays.len else: 0
+  var boxes: seq[Box] = @[]
+  var high = 0
+  for k in 0 ..< arrays.len:
+    boxes.add box(arrays[k], o, each)
+    high = max(high, boxes[k].high)
   var x = margin
   var bottom = 0
-  let each = if arrays.len > 0: (drawingWidth - 2 * margin - 22 * (arrays.len - 1)) div arrays.len else: 0
   for k in 0 ..< arrays.len:
-    d.height = 0
-    var own: seq[string] = @[]
+    let b = boxes[k]
     if k > 0:
-      let rows = if arrays[k].shape.len >= 2: arrays[k].shape[arrays[k].shape.len - 2] else: 1
-      d.text(x + 8, 16 + pitch * rows div 2 + 6, (if k - 1 < between.len: between[k - 1] else: ""), "sign", "middle")
-      x += 16
-    x += drawGrid(d, arrays[k], o, lo, hi, x, each, false, own) + 6
+      # from the tiles before to what the next array starts with; more when a name needs it
+      let last = boxes[k - 1]
+      let space = max(signWidth, last.named + 4 - last.wide)
+      d.text(x + space div 2, b.top + high div 2 + 5, (if k - 1 < between.len: between[k - 1] else: ""), "sign", "middle")
+      x += space
+    var own: seq[string] = @[]
+    d.height = (high - b.high) div 2
+    discard drawGrid(d, arrays[k], o, lo, hi, x, each, false, own)
+    x += b.before + b.wide
     bottom = max(bottom, d.height)
     for note in own:
       var seen = false
       for old in notes:
         if old == note: seen = true
       if not seen: notes.add note
+  if boxes.len > 0: x += max(0, boxes[boxes.len - 1].named - boxes[boxes.len - 1].wide)
+  x += margin
   d.height = bottom
   var words: seq[string] = @[]
   if options.notes: words = notes
