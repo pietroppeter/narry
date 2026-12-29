@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <title>Talk about a page · narry</title>
+  <meta content="text/html; charset=utf-8" http-equiv="content-type">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <meta content="nimib 0.4.3" name="generator">
+  <meta name="description" content="Press Talk, then read, speak and tap. The page writes down what you said and what you pointed at. The review mode around it is lighter, and it can be moved.">
+<link rel="describedby" type="text/markdown" href="../../llms.txt" title="llms.txt">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>❄️</text></svg>">
+<script>
+(function () {
+  var look = 'light';
+  try {
+    var q = new URLSearchParams(location.search).get('look');
+    if (q === 'light' || q === 'dark') localStorage.setItem('narry-look', q);
+    var kept = localStorage.getItem('narry-look');
+    look = q || kept ||
+      (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  } catch (e) {}
+  document.documentElement.dataset.look = (look === 'dark') ? 'dark' : 'light';
+})();
+</script>
+<link rel="stylesheet" href="../../assets/site.css">
+  
+  
+  
+    
+</head>
+<body>
+<header>
+<nav class="masthead"><a class="wordmark" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="bead" x="3" y="3" width="12" height="12" rx="1.6"/><rect class="bead one" x="17" y="3" width="12" height="12" rx="1.6"/><rect class="bead" x="3" y="17" width="12" height="12" rx="1.6"/><rect class="bead" x="17" y="17" width="12" height="12" rx="1.6"/></svg>narry</a><a class="section" href="../">Devlog</a><span class="grow"></span><button type="button" class="look" hidden>☾</button><a class="repo" href="https://github.com/pietroppeter/narry">GitHub</a></nav>
+</header>
+<main>
+<div id="review" hidden data-page="docs/devlog/talk_about_a_page.nim" data-title="Talk about a page · narry" data-source="docs/devlog/talk_about_a_page.nim" data-version="2+" data-commit="6711502e" data-updated="29 Dec 2026" data-talk-languages="en-US it-IT"></div><script src="../../assets/talk.js" defer></script><script src="../../assets/review.js" defer></script>
+<p class="kicker"><span class="kind ref tooling">tool.21</span> · 29 December 2026</p>
+<h1>Talk about a page</h1>
+<div class="lede"><p>Press Talk, then read, speak and tap. The page writes down what you said and what you pointed at. The review mode around it is lighter, and it can be moved.</p>
+</div>
+<details class="toc numbered" id="contents" open><summary class="toc-title">Contents</summary><nav aria-label="Contents"><ol><li><a href="#what-talk-writes"><span class="number">1</span> What Talk writes</a></li><li><a href="#how-the-words-and-the-taps-meet"><span class="number">2</span> How the words and the taps meet</a></li><li><a href="#a-lighter-review-mode"><span class="number">3</span> A lighter review mode</a></li><li><a href="#what-was-checked"><span class="number">4</span> What was checked</a></li><li><a href="#what-this-changes-for-narry"><span class="number">5</span> What this changes for narry</a></li><li><a href="#sources"><span class="number">6</span> Sources</a></li></ol></nav></details>
+<p>Every page of this site has a review mode: press <strong>✎ Review</strong>, select some words, write a comment, and copy all the comments as one text for the agent that works on the page. Pietro reviews on his phone, where selecting and typing are slow.
+He asked for a way to look at a post, say what he thinks and tap what he means, so that the agent gets his words together with the things they are about.</p>
+<p>The review mode now has a button for that, <strong>Talk</strong>. This post says what it writes, how it works, and what else changed in the review mode on the same day.</p>
+<h2 class="numbered" id="what-talk-writes"><span class="num"></span>What Talk writes<a class="up" href="#contents" aria-label="Back to the contents"></a></h2>
+<p>This is a talk of eight seconds about another post of this site. The voice was a program that stands in for one, and the taps were real.</p>
+<pre><code class="nohighlight text hljs">## Talk 1, 2026-12-29 20:41 UTC, 0:08 long
+
+### 1. At the top, at 0:00
+
+I like the top,
+
+### 2. In “One square each” (#one-square-each), section 2, at 0:02
+
+On the screen: “The side quests about history or about speed have drawings and no figure to press: a…”
+
+but this title [tap 1] is long.
+
+- tap 1, at 0:03: the words “…⟦One⟧ square each…”</code></pre>
+<p>A new part begins when another section or figure comes to the middle of the screen. In a drawing, a tap is written down with the text nearest to the finger, such as the number in a tile, and with how far it is from the left and the top.
+A slider is written down with the value it was moved to. Every tap leaves a purple square with its number, which one can see through, and a tap on the square takes it back. While Talk listens, a tap on a link does not open it.</p>
+<h2 class="numbered" id="how-the-words-and-the-taps-meet"><span class="num"></span>How the words and the taps meet<a class="up" href="#contents" aria-label="Back to the contents"></a></h2>
+<p>The words come from the browser. Safari and Chrome have <a href="https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition">speech recognition</a> that a page can use after the reader allows the microphone.
+It gives guesses while the person speaks, and corrects them: first <em>I like</em>, then <em>I like the top</em>, then <em>I like the top, but this title</em>. Talk keeps every guess with the time it came.</p>
+<p>A tap has a time too. To place it in the sentence, Talk looks up how many words had arrived by then, and puts the mark after as many words of the final text.</p>
+<p>Words arrive a little after they are spoken, so Talk counts the words that arrived up to a moment after the tap. In the first trial on an iPhone that moment was half a second, and several marks stood a few words too early.
+It is now 1.2 seconds. That is a guess from one trial, so a mark may still be off by a few words, and the instructions for agents say so.</p>
+<div class="note warning"><span class="head">Where the voice goes</span><p>The browser may send the sound to its maker to recognise it: Apple for Safari, Google for Chrome. The page itself sends nothing. The text stays in the browser until the reader copies it.</p>
+</div>
+<p>Two things in this code are there because of phones:</p>
+<ul>
+<li><strong>Taps.</strong> Safari on an iPhone does not report a click on plain text, only on things that can be pressed. So Talk reads the finger itself: down and up at the same place, within half a second.</li>
+<li><strong>Silence.</strong> Speech recognition may stop by itself after a pause. Talk then starts it again. On the iPhone it listened for the whole 90 seconds of the trial without stopping.</li>
+</ul>
+<h2 class="numbered" id="a-lighter-review-mode"><span class="num"></span>A lighter review mode<a class="up" href="#contents" aria-label="Back to the contents"></a></h2>
+<p>Pietro had three more remarks about the review mode, and they are in the same change.</p>
+<ul>
+<li><strong>The comment box was hidden.</strong> On a phone, the box at the top of the page went out of sight when the keyboard opened. Safari moves the page up to make room, and what is fixed to the top of the page goes with it.
+The box is now placed inside the part of the page that is really in sight, which the browser reports as the <a href="https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport">visual viewport</a>, and it follows when that part changes.</li>
+<li><strong>It was heavy.</strong> A bar with six buttons covered the bottom of the screen. Now there is a small one with <em>Note</em> and <em>Talk</em>, and the other buttons appear when there is something to count or to copy. Previous, next and delete are on the comment's box.
+Both can be dragged to another place, and stay there on the next page.</li>
+<li><strong>It was far away.</strong> The button to open it is at the top of the page. We first let a small ✎ float over every page for whoever had opened a review before. Pietro liked it, but there was no way to remove it, and a reader who had pressed <em>Review</em> once would have it on every page. Now it is off for everybody. While a review is open, a box to tick at the top of the page, <em>Keep ✎ on every page</em>, turns it on in that browser, and turns it off again.</li>
+</ul>
+<p>After that try he asked for one thing more. <em>Export</em> used to open a window with the text, where it could be edited, and with a list of earlier revisions of the page. Now a press on <em>Export</em> copies every comment and every talk, and no window opens. He edits the text where he pastes it.
+After a copy a <em>Clear</em> button appears, to start the next round with an empty page. A comment made on an older revision of the page, and never copied, comes along by itself.</p>
+<p>He also suggested shaking the phone. We did not build that: an iPhone lets a page feel its motion only after asking for permission, and shaking already means <em>undo</em> while typing.</p>
+<h2 class="numbered" id="what-was-checked"><span class="num"></span>What was checked<a class="up" href="#contents" aria-label="Back to the contents"></a></h2>
+<p>A program opens a built page at the size of an iPhone, in Chromium, and does what a reviewer does: it comments, drags the bar and the box, talks, changes language, refuses the microphone, copies everything, and clears the page.
+A real voice was tried only by Pietro, in Safari on his iPhone, on a first page made for it. The comment box above a real keyboard was not tried before this post was written.</p>
+<h2 class="numbered" id="what-this-changes-for-narry"><span class="num"></span>What this changes for narry<a class="up" href="#contents" aria-label="Back to the contents"></a></h2>
+<ul>
+<li>Every page of the site can be talked about, in English or Italian.</li>
+<li>The export is <code>nimib-review/6</code>, and the skill for agents says how to read a talk.</li>
+<li>Talk is a file of its own that knows nothing of narry. It is on the page <a href="../../upstream/">Upstream debt</a>, next to the review mode, as something for nimib.</li>
+</ul>
+<h2 class="numbered" id="sources"><span class="num"></span>Sources<a class="up" href="#contents" aria-label="Back to the contents"></a></h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition">SpeechRecognition</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport">VisualViewport</a>, MDN.</li>
+<li><a href="https://developer.apple.com/forums/thread/824765">iOS Safari keyboard shifts entire viewport and moves fixed header</a>, Apple's developer forum, read through a search engine.</li>
+</ul>
+</main>
+<footer><p>Written in Nim with <a href="https://github.com/pietroppeter/nimib">nimib</a> 🐳, tables by <a href="https://github.com/pietroppeter/tabelline">tabelline</a>. The code on this page ran when it was built from <a href="https://github.com/pietroppeter/narry/blob/main/docs/devlog/talk_about_a_page.nim">docs/devlog/talk_about_a_page.nim</a>.</p><p>Measured against the <a href="https://data-apis.org/array-api/2025.12/">Array API standard</a> 2025.12 and NumPy 2.5.5, on Nim 2.4.4 and <a href="https://github.com/nim-lang/nimony/tree/fe5005270c3d59d462bc16711a6221a18c73f2ae">Nimony</a> at <code>fe50052</code> (26 December 2026). Programs written with it are measured against scikit-learn 1.10.0 and SciPy 1.18.1.</p>
+<p>narry is an independent experiment by Pietro Peterlongo with Claude. It is not affiliated with the Consortium for Python Data API Standards, NumPy, SciPy, scikit-learn or the Nim project.</p>
+<details class="fold built" id="built-with"><summary>Everything else this page was built with (2 files)</summary><p>Data, scripts and code beside the notebook, read from the repository when the page was built. The blocks and the look every page shares are in <a href="https://github.com/pietroppeter/narry/blob/main/docs/blocks.nim">docs/blocks.nim</a> and <a href="https://github.com/pietroppeter/narry/blob/main/docs/theme.nim">docs/theme.nim</a>, and what figures share, such as a slider, in <a href="https://github.com/pietroppeter/narry/tree/main/docs/figures">docs/figures</a>.</p><details class="fold built-file"><summary><code>try.mjs</code><span class="lines">127 lines</span></summary><p>Tries the review mode on a built page, in Chromium at a phone's size. <a href="https://github.com/pietroppeter/narry/blob/main/docs/devlog/data/talk_about_a_page/try.mjs">docs/devlog/data/talk_about_a_page/try.mjs</a></p><pre><code class="nohighlight  hljs">// Tries the review mode on a built page, in Chromium at a phone's size: the small bar, the comment's box, both
+// moved, and Talk with a stand-in for the voice that stops by itself and starts a phrase over, as Safari may.
+//   node docs/devlog/data/talk_about_a_page/try.mjs PAGE.html [FOLDER FOR PICTURES]
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import assert from 'node:assert';
+const { chromium, devices } = createRequire(import.meta.url)('playwright');
+const [file, shots] = process.argv.slice(2), url = 'file://' + path.resolve(file);
+const browser = await chromium.launch();
+const context = await browser.newContext({ ...devices['iPhone 13'], permissions: ['clipboard-read', 'clipboard-write'] });
+const page = await context.newPage(), errors = [];
+page.on('pageerror', e =&gt; errors.push(e.message));
+await context.addInitScript(() =&gt; {
+  window.voices = [];
+  window.SpeechRecognition = window.webkitSpeechRecognition = class {
+    start() { window.voices.push(this); this.res = []; setTimeout(() =&gt; this.onstart(), 20); }
+    stop() { setTimeout(() =&gt; this.onend(), 50); }
+    abort() { setTimeout(() =&gt; this.onend(), 20); }
+    hear(i, transcript, isFinal) { this.res[i] = Object.assign([{ transcript }], { isFinal }); this.onresult({ resultIndex: i, results: this.res }); }
+  };
+});
+const rest = ms =&gt; page.waitForTimeout(ms);
+const shot = async n =&gt; { if (shots) await page.screenshot({ path: path.join(shots, n + '.png') }); };
+const hear = (t, f = false) =&gt; page.evaluate(([t, f]) =&gt; window.voices.at(-1).hear(0, t, f), [t, f]);
+const does = what =&gt; `.rv-bar [data-do=&quot;${what}&quot;]`;
+const box = s =&gt; page.locator(s).boundingBox();
+const text = () =&gt; page.evaluate(() =&gt; navigator.clipboard.readText());
+
+// nothing floats over a page that is not being reviewed
+await page.goto(url);
+assert.equal(await page.isVisible('.rv-bar'), false, 'nothing floats');
+await page.tap('.rv-toggle');
+assert.ok(await page.isVisible(does('add'))); await shot('1-open');
+assert.equal(await page.isVisible(does('export')), false, 'nothing to export yet');
+
+// a comment on selected words, then the box
+await page.evaluate(() =&gt; {
+  const p = [...document.querySelectorAll('main &gt; p, main p')].filter(p =&gt; p.textContent.length &gt; 120)[2];
+  p.scrollIntoView({ block: 'center' });
+  const t = document.createTreeWalker(p, NodeFilter.SHOW_TEXT).nextNode(), r = document.createRange();
+  r.setStart(t, 0); r.setEnd(t, Math.min(20, t.length)); getSelection().removeAllRanges(); getSelection().addRange(r);
+});
+await rest(100);
+assert.equal(await page.textContent(does('add')), 'Comment ✓');
+await page.tap(does('add')); await page.keyboard.type('Clearer words here.'); await rest(1500); await shot('2-comment');
+const sheet = await box('.rv-panel'), mark = await box('mark.rv-current &gt;&gt; nth=0');
+assert.ok(sheet.y &gt;= 0 &amp;&amp; sheet.y + sheet.height &lt; 664, 'the box is in sight');
+assert.ok(mark.y &gt;= sheet.y + sheet.height &amp;&amp; mark.y &lt; 664, 'the words are in sight under it');
+const drag = async (from, dx, dy) =&gt; { await page.mouse.move(from.x, from.y); await page.mouse.down(); await page.mouse.move(from.x + dx / 2, from.y + dy / 2); await page.mouse.move(from.x + dx, from.y + dy); await page.mouse.up(); await rest(50); };
+await drag({ x: sheet.x + 150, y: sheet.y + 20 }, 0, 200);
+assert.ok(Math.abs((await box('.rv-panel')).y - sheet.y - 200) &lt; 4, 'the box moved');
+await page.tap('.rv-head [data-do=&quot;done&quot;]');
+assert.equal(await page.textContent(does('next')), '1');
+
+// the bar, moved and remembered; a drag is not a press
+const before = await box('.rv-bar');
+await drag({ x: before.x + 20, y: before.y + 20 }, 0, -300);
+assert.ok(Math.abs((await box('.rv-bar')).y - before.y + 300) &lt; 4 &amp;&amp; await page.isVisible(does('add')), 'the bar moved and is still open');
+await page.reload();
+assert.ok(Math.abs((await box('.rv-bar')).y - before.y + 300) &lt; 30, 'it is where it was left');
+await page.tap(does('mode')); assert.equal(await page.isVisible('.rv-bar'), false, 'closed, nothing is left'); await shot('3-closed');
+await page.reload(); assert.equal(await page.isVisible('.rv-bar'), false, 'nor on the next visit');
+await page.evaluate(() =&gt; scrollTo(0, 0)); assert.equal(await page.isVisible('.rv-keep'), false); await page.tap('.rv-toggle');
+
+// the small ✎ on every page, for a browser that ticks the box, until it is ticked off
+await page.tap('.rv-keep'); await shot('3-keep'); await page.tap(does('mode'));
+const small = await box('.rv-bar'); assert.ok(small.width &lt; 60, 'only ✎'); await shot('3-small');
+await page.reload(); await page.tap(does('mode')); assert.ok(await page.isVisible(does('add')), '✎ opens the review');
+await page.evaluate(() =&gt; scrollTo(0, 0)); await page.tap('.rv-keep'); await page.tap(does('mode'));
+assert.equal(await page.isVisible('.rv-bar'), false, 'ticked off, it is gone');
+await page.tap('.rv-toggle');
+
+// a comment that an older revision left behind, never copied
+await page.evaluate(() =&gt; {
+  const key = Object.keys(localStorage).find(k =&gt; k.startsWith('nimib-review:'));
+  localStorage.setItem(key.replace(/@v.*/, '@v0'), JSON.stringify([{ id: 'old', at: '2026-01-01T00:00:00Z', quote: '', prefix: '', suffix: '', section: { title: '', id: '' }, text: 'Left behind.' }]));
+});
+
+// Talk
+const link = 'main p a &gt;&gt; nth=0', h2 = 'main h2 &gt;&gt; nth=1';
+await page.tap(does('talk')); await rest(100);
+await hear('I like the top'); await rest(1500);
+await page.evaluate(() =&gt; document.querySelectorAll('main h2')[1].scrollIntoView()); await rest(2300);
+await hear('I like the top but this title'); await rest(200);
+await page.tap(h2, { position: { x: 60, y: 14 } }); await rest(1400);
+await hear('I like the top but this title is long'); await shot('4-talking');
+await page.tap(h2, { position: { x: 200, y: 14 } }); assert.equal(await page.locator('.rv-dot').count(), 2);
+const second = await box('.rv-dot &gt;&gt; nth=1'); await page.touchscreen.tap(second.x + 24, second.y + 24);
+assert.equal(await page.locator('.rv-dot').count(), 1, 'a tap on its square takes a tap back');
+await hear('I like the top, but this title is long.', true);
+await page.evaluate(() =&gt; window.voices.at(-1).onend()); await rest(300);
+assert.equal(await page.evaluate(() =&gt; window.voices.length), 2, 'it listens again after it stopped');
+await page.tap(does('language')); await rest(200);
+assert.equal(await page.evaluate(() =&gt; window.voices.at(-1).lang), 'it-IT');
+await hear('e adesso premo questo'); await page.locator(link).scrollIntoViewIfNeeded(); await page.tap(link); await rest(1500);
+await hear('mi piace'); await rest(100); await hear('mi piace molto'); await rest(100);
+assert.equal(page.url(), url, 'the link was not followed');
+await page.tap(does('talk')); await rest(300);
+assert.equal(await page.isVisible('dialog'), false, 'nothing opens');
+assert.equal(await page.isVisible(does('clear')), false, 'nothing to clear before it is copied');
+await page.tap(does('export')); await rest(100); await shot('5-copied');
+assert.equal(await page.textContent(does('export')), 'Copied ✓'); assert.equal(await page.isVisible('dialog'), false);
+const out = await text(); console.log(out);
+assert.match(out, /format: nimib-review\/6/); assert.match(out, /comments: 2\ntalks: 1/);
+assert.match(out, /but this title \[tap 1\] is long\./); assert.match(out, /tap 1, at 0:\d\d: the words “.*⟦/);
+assert.match(out, /e adesso premo questo[\s\S]*\[tap 2\]/); assert.match(out, /mi piace molto/); assert.match(out, /tap 2.*the link/);
+assert.match(out, /From page revision 0\.\n\nLeft behind\./);
+await page.tap(does('export')); await rest(100);
+assert.match(await text(), /comments: 1\ntalks: 1/, 'what an older revision left is copied once');
+await page.tap(does('clear')); assert.equal(await page.textContent(does('clear')), 'Clear all?'); await shot('6-clear');
+await page.tap(does('clear')); assert.equal(await page.isVisible(does('export')), false); assert.equal(await page.isVisible('mark.rv-mark'), false);
+assert.equal(await page.evaluate(() =&gt; Object.keys(localStorage).filter(k =&gt; /@v/.test(k)).length), 0, 'the page is empty');
+
+// a browser that lets the page copy nothing
+await page.tap(does('add')); await page.keyboard.type('One more.'); await page.tap('.rv-head [data-do=&quot;done&quot;]');
+await page.evaluate(() =&gt; { navigator.clipboard.writeText = () =&gt; Promise.reject(); document.execCommand = () =&gt; false; });
+await page.tap(does('export')); await rest(100);
+assert.match(await page.inputValue('.rv-export textarea'), /One more\./, 'the text opens instead'); await page.tap('.rv-export .rv-save');
+
+// refused, and a browser without speech
+await page.tap(does('talk')); await rest(60);
+await page.evaluate(() =&gt; { const v = window.voices.at(-1); v.onerror({ error: 'not-allowed' }); v.onend(); });
+assert.match(await page.textContent('.rv-heard'), /refused/); await shot('7-refused');
+await page.tap(does('told')); assert.ok(await page.isVisible(does('add')));
+const wide = await page.evaluate(() =&gt; [...document.querySelectorAll('.rv-bar, .rv-panel')].every(e =&gt; e.hidden || e.getBoundingClientRect().right &lt;= innerWidth));
+assert.ok(wide); assert.deepEqual(errors, []);
+await browser.close(); console.log('all passed');</code></pre></details><details class="fold built-file"><summary><code>talk.js</code><span class="lines">355 lines</span></summary><p>The part that listens and notes the taps. <a href="https://github.com/pietroppeter/narry/blob/main/docs/assets/talk.js">docs/assets/talk.js</a></p><pre><code class="nohighlight  hljs">// Talk: speak about a page while reading it, and point at things with a finger. The browser turns
+// the speech into words (SpeechRecognition); this file puts beside them what was on the screen and
+// what was tapped, in the order it happened, as Markdown for a coding agent.
+//
+// It knows nothing of the page it is on, nor of the review mode that uses it (review.js), so it can
+// move to nimib with it. No dependencies. It gives one function:
+//
+//   var talker = nimibTalk({
+//     root: the element that holds the page's text,
+//     languages: ['en-US', 'it-IT'],           the first is the default
+//     where: function (element, y) -&gt; string,  the words for a place: a section, a figure
+//     say: function (text) {},                 what to show while it listens
+//     change: function (talk) {},              the talk so far, to keep: { at, language, lasted, taps, text }
+//     done: function (talk, problem) {}        it ended; talk is null when nothing was said or tapped
+//   });
+//   talker.start(); talker.stop(); talker.talking(); talker.language(); talker.nextLanguage();
+//   talker.point(what, where)                  something else the reader pointed at, such as a selection
+//
+// Chrome and Safari may send the sound to their maker's service to recognise it. This file sends nothing.
+(function () {
+  'use strict';
+
+  // ---- the text, from what was heard and what happened
+
+  // A phrase is { shots: [{ t, text }], text }: the browser's guesses while it was spoken, and its last
+  // word on it. A mark is { t, kind: 'tap' | 'view', ... }. Words reach the page after they are said, so a
+  // mark goes after the words that had arrived LAG later. On an iPhone, in the first trial, half a
+  // second left the marks a few words early.
+  var LAG = 1200;
+  function words(s) { return s.trim().split(/\s+/).filter(Boolean); }
+
+  function weave(phrases, marks) {
+    var out = [], left = marks.slice().sort(function (a, b) { return a.t - b.t; });
+    phrases.slice().sort(function (a, b) { return a.shots[0].t - b.shots[0].t; }).forEach(function (p) {
+      var said = words(p.text), from = 0, last = p.shots[p.shots.length - 1].t;
+      while (left.length &amp;&amp; left[0].t &lt;= last) {
+        var m = left.shift(), n = 0;
+        p.shots.forEach(function (s) { if (s.t &lt;= m.t + LAG) n = words(s.text).length; });
+        n = Math.max(from, Math.min(n, said.length));
+        if (n &gt; from) out.push({ words: said.slice(from, n).join(' ') });
+        out.push({ mark: m });
+        from = n;
+      }
+      if (from &lt; said.length) out.push({ words: said.slice(from).join(' ') });
+    });
+    left.forEach(function (m) { out.push({ mark: m }); });
+    return out;
+  }
+
+  function clock(ms) {
+    var s = Math.max(0, Math.round(ms / 1000));
+    return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2);
+  }
+
+  function compose(talk) {
+    var parts = [], now = null;
+    weave(talk.phrases, talk.marks).forEach(function (piece) {
+      if (piece.mark &amp;&amp; piece.mark.kind === 'view') {
+        if (now &amp;&amp; now.where === piece.mark.where) return;
+        now = { where: piece.mark.where, sees: piece.mark.sees, t: piece.mark.t, text: [], taps: [] };
+        parts.push(now);
+        return;
+      }
+      if (!now) { now = { where: 'At the top', sees: '', t: talk.began, text: [], taps: [] }; parts.push(now); }
+      if (piece.words) now.text.push(piece.words);
+      else { now.text.push('[tap ' + piece.mark.n + ']'); now.taps.push(piece.mark); }
+    });
+    var out = [];
+    parts.filter(function (p) { return p.text.length; }).forEach(function (p, i) {   // not a place only scrolled past
+      out.push('### ' + (i + 1) + '. ' + p.where + ', at ' + clock(p.t - talk.began), '');
+      if (p.sees) out.push('On the screen: “' + p.sees + '”', '');
+      out.push(p.text.join(' '), '');
+      p.taps.forEach(function (m) {
+        out.push('- tap ' + m.n + ', at ' + clock(m.t - talk.began) + ': ' + m.what + (m.where !== p.where ? ' (' + m.where + ')' : ''));
+      });
+      if (p.taps.length) out.push('');
+    });
+    if (talk.trouble.length) {
+      out.push('What went wrong: ' + talk.trouble.map(function (l) { return 'at ' + clock(l.t - talk.began) + ', ' + l.what; }).join('; ') + '.', '');
+    }
+    return out.join('\n').trim();
+  }
+
+  // ---- what is under a finger
+
+  function flat(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
+  function short(s, n) { s = flat(s); return s.length &gt; n ? s.slice(0, n).replace(/\s\S*$/, '') + '…' : s; }
+
+  function wordAt(x, y) {   // the word under the finger, between ⟦ ⟧, with some words around it
+    var node, at, r;
+    if (document.caretPositionFromPoint) {
+      r = document.caretPositionFromPoint(x, y); if (r) { node = r.offsetNode; at = r.offset; }
+    } else if (document.caretRangeFromPoint) {
+      r = document.caretRangeFromPoint(x, y); if (r) { node = r.startContainer; at = r.startOffset; }
+    }
+    if (!node || node.nodeType !== 3) return '';
+    var s = node.data, a = at, b = at;
+    while (a &gt; 0 &amp;&amp; /\S/.test(s[a - 1])) a--;
+    while (b &lt; s.length &amp;&amp; /\S/.test(s[b])) b++;
+    if (a === b) return '';
+    var range = document.createRange(); range.setStart(node, a); range.setEnd(node, b);
+    var box = range.getBoundingClientRect();
+    if (x &lt; box.left - 12 || x &gt; box.right + 12 || y &lt; box.top - 12 || y &gt; box.bottom + 12) return '';
+    var block = node.parentElement.closest('p, li, h1, h2, h3, td, th, pre, figcaption, blockquote, div') || node.parentElement;
+    var pre = document.createRange(); pre.setStart(block, 0); pre.setEnd(node, a);
+    var post = document.createRange(); post.setStart(node, b); post.setEnd(block, block.childNodes.length);
+    return '“…' + pre.toString().replace(/\s+/g, ' ').slice(-40) + '⟦' + s.slice(a, b) + '⟧' +
+      post.toString().replace(/\s+/g, ' ').slice(0, 40) + '…”';
+  }
+
+  function nameOf(control) {
+    var img = control.querySelector('img[alt]');
+    return short(control.getAttribute('aria-label') || control.textContent || (img &amp;&amp; img.alt) || control.title || control.name || control.type, 60);
+  }
+
+  function writtenNear(svg, x, y) {   // what a drawing says at this place, such as the number in a tile
+    var best = '', least = 30;
+    svg.querySelectorAll('text').forEach(function (t) {
+      var b = t.getBoundingClientRect();
+      var far = Math.hypot(Math.max(b.left - x, 0, x - b.right), Math.max(b.top - y, 0, y - b.bottom));
+      if (far &lt; least &amp;&amp; flat(t.textContent)) { least = far; best = flat(t.textContent); }
+    });
+    return best;
+  }
+
+  function whatIs(el, x, y) {
+    var control = el.closest('button, a, input, select, textarea, summary, label');
+    if (control) {
+      return (control.tagName === 'A' ? 'the link' : control.tagName === 'BUTTON' ? 'the button' :
+        control.type === 'range' ? 'the slider' : control.tagName === 'SUMMARY' ? 'the fold' : 'the control') + ' “' + nameOf(control) + '”';
+    }
+    var picture = el.closest('svg, canvas, img, video');
+    if (picture) {
+      while (picture.parentElement &amp;&amp; picture.parentElement.closest('svg')) picture = picture.parentElement.closest('svg');
+      var box = picture.getBoundingClientRect(), name = short(picture.getAttribute('aria-label') || picture.alt, 60);
+      var near = picture.tagName.toLowerCase() === 'svg' ? short(writtenNear(picture, x, y), 60) : '';
+      return (near ? '“' + near + '” in ' : '') + 'the picture' + (name ? ' “' + name + '”' : '') + ', ' +
+        Math.round(100 * (x - box.left) / box.width) + '% from its left and ' + Math.round(100 * (y - box.top) / box.height) + '% from its top';
+    }
+    var word = wordAt(x, y);
+    if (word) return (el.closest('pre') ? 'the code ' : 'the words ') + word;
+    var block = el.closest('p, li, h1, h2, h3, pre, table, figure');
+    return block ? 'beside “' + short(block.textContent, 60) + '”' : 'an empty place';
+  }
+
+  // ---- listening
+
+  window.nimibTalk = function (options) {
+    var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var root = options.root, languages = options.languages &amp;&amp; options.languages.length ? options.languages : ['en-US'];
+    var KEY = 'nimib-talk-language', language = languages[0];
+    try { if (languages.indexOf(localStorage.getItem(KEY)) &gt;= 0) language = localStorage.getItem(KEY); } catch (e) {}
+    var talk = null, rec = null, on = false, session = null, failures = 0, waiting = 0, ending = 0, kept = 0;
+
+    function wrong(what) { if (talk) talk.trouble.push({ t: Date.now(), what: what }); }
+    function made() {
+      if (!talk.phrases.length &amp;&amp; !talk.marks.some(function (m) { return m.kind === 'tap'; })) return null;
+      return { at: new Date(talk.began).toISOString(), language: talk.languages.join(', '),
+        lasted: clock((talk.ended || Date.now()) - talk.began),
+        taps: talk.marks.filter(function (m) { return m.kind === 'tap'; }).length, text: compose(talk) };
+    }
+    function keep() {   // now and then, so that a reload does not lose what was said
+      if (Date.now() - kept &lt; 2000) return;
+      kept = Date.now();
+      var t = made();
+      if (t &amp;&amp; options.change) options.change(t);
+    }
+
+    function heard(s, i, text, final) {
+      text = text.trim();
+      var p = s.phrases[i], t = Date.now();
+      if (!text) return;   // Safari sometimes ends a phrase with nothing: keep the last guess
+      if (p &amp;&amp; !final) {
+        // Safari may start a phrase over after a pause and drop what it had: keep both
+        var had = words(p.text), has = words(text);
+        if (had.length &gt;= 4 &amp;&amp; has.length &lt;= had.length / 2 &amp;&amp; had[0].toLowerCase() !== has[0].toLowerCase()) {
+          (s.kept[i] = s.kept[i] || []).push(p);
+          p = null;
+        }
+      }
+      if (final &amp;&amp; s.kept[i]) {   // the final text may hold the kept words again
+        var start = words(text).slice(0, 3).join(' ').toLowerCase();
+        if (words(s.kept[i][0].text).slice(0, 3).join(' ').toLowerCase() === start) {
+          var all = s.kept[i].concat(p ? [p] : []), shots = [], before = 0;
+          all.forEach(function (k) {   // the guesses of each piece, counted from the start of the whole
+            var most = 0;
+            k.shots.forEach(function (shot) {
+              var n = words(shot.text).length; most = Math.max(most, n);
+              shots.push({ t: shot.t, text: words(text).slice(0, before + n).join(' ') });
+            });
+            before += most;
+            talk.phrases = talk.phrases.filter(function (q) { return q !== k; });
+          });
+          p = { shots: shots, text: text };
+          talk.phrases.push(p);
+          s.kept[i] = null;
+        }
+      }
+      if (!p) { p = { shots: [], text: '' }; talk.phrases.push(p); }
+      s.phrases[i] = p;
+      // a final text that comes long after the last guess must not swallow the marks in between
+      if (!final || !p.shots.length) p.shots.push({ t: t, text: text });
+      p.text = text;
+      options.say(words(text).slice(-12).join(' '));
+    }
+
+    function listen() {
+      var mine = { phrases: [], kept: [], results: 0, began: Date.now(), help: '' };
+      session = mine;
+      var r = rec = new Recognition();
+      r.lang = language; r.continuous = true; r.interimResults = true;
+      r.onstart = function () { if (on &amp;&amp; !talk.phrases.length) options.say('Listening: scroll, speak, tap'); };
+      r.onresult = function (e) {
+        if (!talk || mine !== session) return;
+        mine.results++;
+        failures = 0;
+        for (var i = e.resultIndex; i &lt; e.results.length; i++) heard(mine, i, e.results[i][0].transcript, e.results[i].isFinal);
+        keep();
+      };
+      r.onerror = function (e) {
+        if (mine !== session || e.error === 'no-speech' || e.error === 'aborted') return;
+        wrong('the browser said ' + e.error);
+        failures++;
+        mine.help = {
+          'not-allowed': 'The microphone was refused. Allow it for this site in the browser’s settings, then tap Talk again.',
+          'service-not-allowed': 'Speech is not available here. Open the page in Safari itself, with Dictation on (Settings, General, Keyboard).',
+          'audio-capture': 'No microphone answered. Is another app using it?',
+          'network': 'The speech service did not answer. Is the phone online?',
+          'language-not-supported': 'This language is not available for speech here.'
+        }[e.error] || '';
+        if (mine.help &amp;&amp; e.error !== 'network') on = false;
+      };
+      r.onend = function () {   // it may stop by itself, after a silence: then it starts again
+        if (mine !== session) return;
+        if (!on) return finish(mine.help);
+        if (!mine.results &amp;&amp; Date.now() - mine.began &lt; 1000) failures++;
+        if (failures &gt;= 4) return finish(mine.help || 'The browser keeps stopping the microphone.');
+        setTimeout(function () { if (mine === session) { if (on) listen(); else finish(mine.help); } }, 150);
+      };
+      try { r.start(); } catch (e) { finish('The microphone could not start: ' + e.message); }
+    }
+
+    function start() {
+      if (talk &amp;&amp; !talk.ended) return;
+      talk = { began: Date.now(), ended: 0, languages: [language], phrases: [], marks: [], trouble: [] };
+      failures = 0; kept = 0;
+      if (!Recognition) return finish('This browser cannot turn speech into text. Try the page in Safari or Chrome itself, not inside another app.');
+      on = true;
+      look();
+      options.say('Asking for the microphone…');
+      waiting = setTimeout(function () { if (on &amp;&amp; !talk.phrases.length) options.say('No words yet. Is the microphone on?'); }, 10000);
+      listen();
+    }
+
+    function stop() {
+      if (!on) return;
+      on = false;
+      options.say('Waiting for the last words…');
+      try { rec.stop(); } catch (e) {}
+      ending = setTimeout(function () { var r = rec; finish(); try { r.abort(); } catch (e) {} }, 3000);
+    }
+
+    function finish(problem) {
+      if (!talk || talk.ended) return;
+      clearTimeout(ending); clearTimeout(waiting);
+      on = false; session = null; talk.ended = Date.now();
+      document.querySelectorAll('.rv-dot').forEach(function (d) { d.remove(); });
+      options.done(made(), problem || '');
+    }
+
+    function nextLanguage() {   // also in the middle of a talk: it goes on in the other language
+      language = languages[(languages.indexOf(language) + 1) % languages.length];
+      try { localStorage.setItem(KEY, language); } catch (e) {}
+      if (on) {
+        var old = rec, was = session;
+        session = null;   // the last guess of the old one is already kept
+        if (talk.languages.indexOf(language) &lt; 0) talk.languages.push(language);
+        was.help = '';
+        old.onend = function () { if (on &amp;&amp; !session) listen(); };
+        try { old.abort(); } catch (e) {}
+        setTimeout(function () { if (on &amp;&amp; !session) listen(); }, 1500);
+      }
+      return language;
+    }
+
+    // ---- what is on the screen, and what is tapped
+
+    function look(settled) {
+      if (!talk || talk.ended) return;
+      var y = window.innerHeight * 0.4, el = document.elementsFromPoint(window.innerWidth / 2, y).filter(function (x) { return !x.closest('.rv-dot'); })[0];
+      if (!el) return;
+      var where = options.where(el, y), last = null;
+      talk.marks.forEach(function (m) { if (m.kind === 'view') last = m; });
+      if (last &amp;&amp; last.where === where) return;
+      var figure = el.closest('figure'), block = figure ? figure.querySelector('figcaption') || figure : el.closest('p, li, pre, h1, h2, h3, table');
+      talk.marks.push({ t: Date.now() - (settled ? 250 : 0), kind: 'view', where: where, sees: block &amp;&amp; root.contains(block) ? short(block.textContent, 90) : '' });
+    }
+    var still = 0;
+    window.addEventListener('scroll', function () { clearTimeout(still); if (on) still = setTimeout(function () { look(true); }, 250); }, { passive: true });
+
+    function point(what, where, t) {
+      if (!on) return null;
+      var n = 1 + talk.marks.reduce(function (most, m) { return m.kind === 'tap' ? Math.max(most, m.n) : most; }, 0);
+      var m = { t: t || Date.now(), kind: 'tap', n: n, where: where, what: what };
+      talk.marks.push(m);
+      keep();
+      return m;
+    }
+
+    // Safari on a phone gives no click for a tap on plain text, so a tap is read from the finger: down
+    // and up in one place, quickly. It leaves a square with its number around the place, and a tap on that
+    // square takes the tap back. Over something that answers a finger only the number takes it back, so that
+    // a slider or a figure can still be used.
+    var USED = 'button, a, input, select, textarea, summary, label, svg, canvas, video';
+    function takeBack(dot) {
+      talk.marks = talk.marks.filter(function (m) { return m !== dot.mark; });
+      if (latest &amp;&amp; latest.mark === dot.mark) latest = null;
+      dot.remove();
+      kept = 0; keep();
+    }
+    var down = null, latest = null;
+    document.addEventListener('pointerdown', function (e) {
+      var dot = e.target.closest &amp;&amp; e.target.closest('.rv-dot');
+      if (on &amp;&amp; e.isPrimary &amp;&amp; dot) { down = { x: e.clientX, y: e.clientY, t: Date.now(), dot: dot }; return; }
+      down = on &amp;&amp; e.isPrimary &amp;&amp; root.contains(e.target) ? { x: e.clientX, y: e.clientY, t: Date.now(), el: e.target } : null;
+      if (down) { down.what = whatIs(e.target, e.clientX, e.clientY); down.where = options.where(e.target, e.clientY); }   // before the press changes it
+    }, true);
+    document.addEventListener('pointercancel', function () { down = null; }, true);
+    document.addEventListener('pointerup', function (e) {
+      var d = down; down = null;
+      if (!d || !on || Math.hypot(e.clientX - d.x, e.clientY - d.y) &gt; 12 || Date.now() - d.t &gt; 500) return;
+      if (d.dot) { takeBack(d.dot); return; }
+      latest = { mark: point(d.what, d.where, d.t), el: d.el, t: Date.now() };
+      var dot = document.createElement('span');
+      dot.className = 'rv-dot' + (d.el.closest(USED) ? ' rv-over' : ''); dot.mark = latest.mark; dot.setAttribute('aria-hidden', 'true');
+      dot.appendChild(document.createElement('b')).textContent = latest.mark.n;
+      dot.style.left = (d.x + window.scrollX) + 'px'; dot.style.top = (d.y + window.scrollY) + 'px';
+      document.body.appendChild(dot);
+    }, true);
+    root.addEventListener('change', function (e) {   // a slider that was moved, a choice that was made
+      var el = e.target;
+      if (!on || !el.matches('input, select')) return;
+      var chosen = el.tagName === 'SELECT' ? flat(el.selectedOptions[0] &amp;&amp; el.selectedOptions[0].textContent) : /checkbox|radio/.test(el.type) ? (el.checked ? 'on' : 'off') : el.value;
+      var what = whatIs(el, 0, 0) + ', now at ' + chosen;
+      if (latest &amp;&amp; latest.mark &amp;&amp; latest.el === el &amp;&amp; Date.now() - latest.t &lt; 1000) latest.mark.what = what;
+      else point(what, options.where(el, el.getBoundingClientRect().top));
+    }, true);
+    document.addEventListener('click', function (e) {   // while talking, a link is pointed at, not followed
+      if (on &amp;&amp; root.contains(e.target) &amp;&amp; e.target.closest('a')) e.preventDefault();
+    }, true);
+
+    return { start: start, stop: stop, point: point, nextLanguage: nextLanguage,
+      talking: function () { return !!talk &amp;&amp; !talk.ended; }, language: function () { return language; } };
+  };
+})();</code></pre></details></details><details class="fold source"><summary>Show the nimib source of this page</summary><pre><code class="nohighlight nim hljs"><span class="hljs-comment">## devlog: 29 Dec 2026 20:55 tool.21 | Talk about a page | Press Talk, then read, speak and tap. The page writes down what you said and what you pointed at. The review mode around it is lighter, and it can be moved.</span>
+<span class="hljs-comment">## kind: tooling</span>
+<span class="hljs-keyword">import</span> nimib
+<span class="hljs-keyword">import</span> ../blocks
+
+nbInit
+nb.usePost()
+nb.builtWith(<span class="hljs-string">&quot;docs/assets/talk.js&quot;</span>, <span class="hljs-string">&quot;The part that listens and notes the taps.&quot;</span>)
+
+nbText: <span class="hljs-string">&quot;&quot;&quot;
+Every page of this site has a review mode: press **✎ Review**, select some words, write a comment, and copy all the comments as one text for the agent that works on the page. Pietro reviews on his phone, where selecting and typing are slow.
+He asked for a way to look at a post, say what he thinks and tap what he means, so that the agent gets his words together with the things they are about.
+
+The review mode now has a button for that, **Talk**. This post says what it writes, how it works, and what else changed in the review mode on the same day.
+
+## What Talk writes
+
+This is a talk of eight seconds about another post of this site. The voice was a program that stands in for one, and the taps were real.
+
+```text
+## Talk 1, 2026-12-29 20:41 UTC, 0:08 long
+
+### 1. At the top, at 0:00
+
+I like the top,
+
+### 2. In “One square each” (#one-square-each), section 2, at 0:02
+
+On the screen: “The side quests about history or about speed have drawings and no figure to press: a…”
+
+but this title [tap 1] is long.
+
+- tap 1, at 0:03: the words “…⟦One⟧ square each…”
+```
+
+A new part begins when another section or figure comes to the middle of the screen. In a drawing, a tap is written down with the text nearest to the finger, such as the number in a tile, and with how far it is from the left and the top.
+A slider is written down with the value it was moved to. Every tap leaves a purple square with its number, which one can see through, and a tap on the square takes it back. While Talk listens, a tap on a link does not open it.
+
+## How the words and the taps meet
+
+The words come from the browser. Safari and Chrome have [speech recognition](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition) that a page can use after the reader allows the microphone.
+It gives guesses while the person speaks, and corrects them: first *I like*, then *I like the top*, then *I like the top, but this title*. Talk keeps every guess with the time it came.
+
+A tap has a time too. To place it in the sentence, Talk looks up how many words had arrived by then, and puts the mark after as many words of the final text.
+
+Words arrive a little after they are spoken, so Talk counts the words that arrived up to a moment after the tap. In the first trial on an iPhone that moment was half a second, and several marks stood a few words too early.
+It is now 1.2 seconds. That is a guess from one trial, so a mark may still be off by a few words, and the instructions for agents say so.
+&quot;&quot;&quot;</span>
+
+nbNote(<span class="hljs-string">&quot;&quot;&quot;
+The browser may send the sound to its maker to recognise it: Apple for Safari, Google for Chrome. The page itself sends nothing. The text stays in the browser until the reader copies it.
+&quot;&quot;&quot;</span>, nkWarning, <span class="hljs-string">&quot;Where the voice goes&quot;</span>)
+
+nbText: <span class="hljs-string">&quot;&quot;&quot;
+Two things in this code are there because of phones:
+
+- **Taps.** Safari on an iPhone does not report a click on plain text, only on things that can be pressed. So Talk reads the finger itself: down and up at the same place, within half a second.
+- **Silence.** Speech recognition may stop by itself after a pause. Talk then starts it again. On the iPhone it listened for the whole 90 seconds of the trial without stopping.
+
+## A lighter review mode
+
+Pietro had three more remarks about the review mode, and they are in the same change.
+
+- **The comment box was hidden.** On a phone, the box at the top of the page went out of sight when the keyboard opened. Safari moves the page up to make room, and what is fixed to the top of the page goes with it.
+  The box is now placed inside the part of the page that is really in sight, which the browser reports as the [visual viewport](https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport), and it follows when that part changes.
+- **It was heavy.** A bar with six buttons covered the bottom of the screen. Now there is a small one with *Note* and *Talk*, and the other buttons appear when there is something to count or to copy. Previous, next and delete are on the comment's box.
+  Both can be dragged to another place, and stay there on the next page.
+- **It was far away.** The button to open it is at the top of the page. We first let a small ✎ float over every page for whoever had opened a review before. Pietro liked it, but there was no way to remove it, and a reader who had pressed *Review* once would have it on every page. Now it is off for everybody. While a review is open, a box to tick at the top of the page, *Keep ✎ on every page*, turns it on in that browser, and turns it off again.
+
+After that try he asked for one thing more. *Export* used to open a window with the text, where it could be edited, and with a list of earlier revisions of the page. Now a press on *Export* copies every comment and every talk, and no window opens. He edits the text where he pastes it.
+After a copy a *Clear* button appears, to start the next round with an empty page. A comment made on an older revision of the page, and never copied, comes along by itself.
+
+He also suggested shaking the phone. We did not build that: an iPhone lets a page feel its motion only after asking for permission, and shaking already means *undo* while typing.
+
+## What was checked
+
+A program opens a built page at the size of an iPhone, in Chromium, and does what a reviewer does: it comments, drags the bar and the box, talks, changes language, refuses the microphone, copies everything, and clears the page.
+A real voice was tried only by Pietro, in Safari on his iPhone, on a first page made for it. The comment box above a real keyboard was not tried before this post was written.
+
+## What this changes for narry
+
+- Every page of the site can be talked about, in English or Italian.
+- The export is `nimib-review/6`, and the skill for agents says how to read a talk.
+- Talk is a file of its own that knows nothing of narry. It is on the page [Upstream debt](../../upstream/), next to the review mode, as something for nimib.
+
+## Sources
+
+- [SpeechRecognition](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition) and [VisualViewport](https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport), MDN.
+- [iOS Safari keyboard shifts entire viewport and moves fixed header](https://developer.apple.com/forums/thread/824765), Apple's developer forum, read through a search engine.
+&quot;&quot;&quot;</span>
+
+nbSave
+</code></pre></details></footer><script>
+(function () {
+  var root = document.documentElement;
+  var b = document.querySelector('button.look');
+  if (!b) return;
+  function show() {
+    var dark = root.dataset.look === 'dark';
+    b.textContent = dark ? '☀' : '☾';
+    b.setAttribute('aria-label', dark ? 'Switch to the light look' : 'Switch to the dark look');
+  }
+  b.hidden = false;
+  b.addEventListener('click', function () {
+    root.dataset.look = root.dataset.look === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('narry-look', root.dataset.look); } catch (e) {}
+    show();
+  });
+  show();
+})();
+(function () {
+  // a link to something inside a closed fold (nbFold), or to the folded contents, opens it, then goes there
+  var folds = 'details.fold, details.toc';
+  function reveal() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    var shut = false;
+    for (var d = el.closest(folds); d; d = d.parentElement && d.parentElement.closest(folds)) {
+      if (!d.open) { d.open = true; shut = true; }
+    }
+    if (shut) el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', reveal);
+  reveal();
+})();
+</script>
+</body>
