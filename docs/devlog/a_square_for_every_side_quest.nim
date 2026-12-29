@@ -110,12 +110,7 @@ a broken link. It works again, and every figure now takes the file's name from o
 """
 
 block:
-  var heavy = films[0 ..< 6]
-  heavy.add Film(title: &"the other {films.len - 6}", seconds: 0, kB: 0)
-  for f in films[6 .. ^1]:
-    heavy[^1].seconds += f.seconds
-    heavy[^1].kB += f.kB
-  let t = tabella(heavy):
+  let t = tabella(films[0 ..< 6]):
     tabHeader("The heaviest films")
     colsLabel {"title": "square", "seconds": "seconds", "kB": "kB"}
     fmtNumber(@["seconds", "kB"], decimals = 0, useSeps = false)
