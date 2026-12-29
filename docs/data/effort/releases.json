@@ -1,0 +1,165 @@
+{
+ "about": "What each release of narry took on GitHub, in minutes. Written by tools/releases.py, whose first comment says how. Times are UTC.",
+ "read": "2026-12-29T20:38",
+ "usual": {
+  "site": {
+   "runs": 23,
+   "wait": 3.0,
+   "machines": 4.3
+  },
+  "library": {
+   "runs": 7,
+   "wait": 5.7,
+   "machines": 37.7
+  },
+  "runs": 30,
+  "from": "2026-12-28T05:30:01Z",
+  "to": "2026-12-29T19:56:55Z"
+ },
+ "releases": [
+  {
+   "version": "0.1.0",
+   "pull": 177,
+   "files": 14,
+   "opened": "2026-12-25T07:22:51Z",
+   "merged": "2026-12-25T07:56:06Z",
+   "published": "2026-12-25T09:06:21Z",
+   "checks": {
+    "wait": 4.8,
+    "machines": 10.2,
+    "jobs": 3
+   },
+   "all_checks_machines": 18.9,
+   "tag": {
+    "wait": 0,
+    "machines": 0,
+    "jobs": 0,
+    "workflows": [],
+    "failed": [],
+    "wheels": 0,
+    "libraries": 0
+   }
+  },
+  {
+   "version": "0.1.1",
+   "pull": 188,
+   "files": 4,
+   "opened": "2026-12-25T10:28:51Z",
+   "merged": "2026-12-25T10:41:37Z",
+   "published": "2026-12-25T14:20:17Z",
+   "checks": {
+    "wait": 9.3,
+    "machines": 22.1,
+    "jobs": 5
+   },
+   "all_checks_machines": 22.1,
+   "tag": {
+    "wait": 0,
+    "machines": 0,
+    "jobs": 0,
+    "workflows": [],
+    "failed": [],
+    "wheels": 0,
+    "libraries": 0
+   }
+  },
+  {
+   "version": "0.1.2",
+   "pull": 193,
+   "files": 4,
+   "opened": "2026-12-25T14:27:36Z",
+   "merged": "2026-12-25T14:33:59Z",
+   "published": "2026-12-25T17:04:17Z",
+   "checks": {
+    "wait": 3.7,
+    "machines": 13.7,
+    "jobs": 5
+   },
+   "all_checks_machines": 13.7,
+   "tag": {
+    "wait": 0,
+    "machines": 0,
+    "jobs": 0,
+    "workflows": [],
+    "failed": [],
+    "wheels": 0,
+    "libraries": 0
+   }
+  },
+  {
+   "version": "0.2.0",
+   "pull": 278,
+   "files": 7,
+   "opened": "2026-12-26T09:03:52Z",
+   "merged": "2026-12-26T10:50:29Z",
+   "published": "2026-12-26T12:39:00Z",
+   "checks": {
+    "wait": 5.7,
+    "machines": 21.4,
+    "jobs": 6
+   },
+   "all_checks_machines": 93.2,
+   "tag": {
+    "wait": 0,
+    "machines": 0,
+    "jobs": 0,
+    "workflows": [],
+    "failed": [],
+    "wheels": 0,
+    "libraries": 0
+   }
+  },
+  {
+   "version": "0.2.1",
+   "pull": 360,
+   "files": 15,
+   "opened": "2026-12-27T10:20:25Z",
+   "merged": "2026-12-27T10:34:08Z",
+   "published": "2026-12-27T10:36:15Z",
+   "checks": {
+    "wait": 13.1,
+    "machines": 72.1,
+    "jobs": 14
+   },
+   "all_checks_machines": 72.1,
+   "tag": {
+    "wait": 15.7,
+    "machines": 48.9,
+    "jobs": 13,
+    "workflows": [
+     "Python wheels",
+     "Ready-made libraries"
+    ],
+    "failed": [],
+    "wheels": 7,
+    "libraries": 5
+   }
+  },
+  {
+   "version": "0.3.0",
+   "pull": 399,
+   "files": 8,
+   "opened": "2026-12-27T21:02:20Z",
+   "merged": "2026-12-27T21:37:00Z",
+   "published": "2026-12-28T03:08:13Z",
+   "checks": {
+    "wait": 12.7,
+    "machines": 102.8,
+    "jobs": 29
+   },
+   "all_checks_machines": 204.3,
+   "tag": {
+    "wait": 14.1,
+    "machines": 54.0,
+    "jobs": 14,
+    "workflows": [
+     "Python wheels",
+     "Ready-made libraries"
+    ],
+    "failed": [],
+    "wheels": 8,
+    "libraries": 5
+   }
+  }
+ ]
+}

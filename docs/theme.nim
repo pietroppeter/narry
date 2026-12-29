@@ -433,6 +433,7 @@ h3.numbered::before { content: counter(section) "." counter(part) "\2002"; color
 /* a search hides some lines, so the first one left has no line above it */
 .changes li:not([hidden]) ~ li { border-top: 1px solid var(--line); }
 .changes .of { display: block; color: var(--muted); font: 500 .8rem/1.7 var(--mono); }
+.changes .of .post { display: block; font: italic 400 .95rem/1.4 var(--font); }
 .changes .of b { color: var(--ink); font-weight: 600; }
 .change-search ~ h2[hidden] { display: block !important; position: absolute; visibility: hidden; }   /* still there, so the numbers of the sections do not move */
 .change-search .kinds { margin: .4rem 0 .6rem; }
