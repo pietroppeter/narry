@@ -1,0 +1,36 @@
+# The moving squares at the top of the home page.
+- at: 2026-12-29 17:48
+  phase: 7
+  about: look
+  context: "In the band of the home page the snowman was a still picture, seen from behind, and the town's film changed the hour and did not turn."
+  decision: "The snowman from the front with the mountains, as in its post, and moving; the town turns."
+  kind: steer
+  weight: own
+  toward: show
+  source: XyFEMYprr84Q4iCErfz3Sh
+- at: 2026-12-29 17:48
+  phase: 7
+  about: docs
+  context: "How the top of the home page is made was only in comments of scripts and in a few lines for the agents."
+  decision: "Asked for a document that is kept up to date, with the decisions behind it."
+  kind: steer
+  weight: own
+  toward: living
+  source: XyFEMYprr84Q4iCErfz3Sh
+- at: 2026-12-29 17:55
+  phase: 7
+  about: look
+  context: "The first film of the snowman, made for the forum, went from night to noon and was too dark."
+  decision: "The sun goes from dawn to dusk while the camera goes around, and at noon the snowman is seen from the front."
+  kind: design
+  weight: own
+  source: MQfmv2xMPtuaduFXvAPafw
+- at: 2026-12-29 17:56
+  phase: 7
+  about: look
+  context: "The camera was going to make a full turn, and start and end behind the snowman."
+  decision: "Never from behind: a little around the front, with the mountains and the cabin, whose windows are lit at night."
+  kind: design
+  weight: own
+  reverses: "the full turn around the snowman"
+  source: 9q1nmeDUU6a5Si5BY8XuMp

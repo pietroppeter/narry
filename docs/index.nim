@@ -74,7 +74,7 @@ Runs with Nim 2 (to C and to JavaScript), with [Nimony](https://github.com/nim-l
        what: "Twenty numbers in a row, and one tiny change that makes ten of them leave the line. Move the slider and watch."),
   Tile(name: "mandelbrot", title: "A Mandelbrot set, broadcast", href: d & "a-mandelbrot-set-broadcast/",
        what: "The most famous picture in mathematics, from a row, a column and two lines of narry. Tap to go into it."),
-  Tile(name: "valley", title: "A valley drawn with distances", href: d & "drawing-with-distances/",
+  Tile(name: "valley", title: "A valley drawn with distances", href: d & "drawing-with-distances/", moves: true,
        what: "A snowy valley to walk around in. There is no model of it anywhere: one function says how far things are."),
   Tile(name: "ball", title: "Rays through a glass ball", href: d & "rays-through-a-glass-ball/",
        what: "Why does a ball of glass turn the world upside down? Follow the light, and go around it with a finger."),
