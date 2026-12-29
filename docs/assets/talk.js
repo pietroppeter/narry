@@ -287,7 +287,7 @@
 
     function look(settled) {
       if (!talk || talk.ended) return;
-      var y = window.innerHeight * 0.4, el = document.elementFromPoint(window.innerWidth / 2, y);
+      var y = window.innerHeight * 0.4, el = document.elementsFromPoint(window.innerWidth / 2, y).filter(function (x) { return !x.closest('.rv-dot'); })[0];
       if (!el) return;
       var where = options.where(el, y), last = null;
       talk.marks.forEach(function (m) { if (m.kind === 'view') last = m; });
@@ -300,7 +300,7 @@
 
     function point(what, where, t) {
       if (!on) return null;
-      var n = talk.marks.filter(function (m) { return m.kind === 'tap'; }).length + 1;
+      var n = 1 + talk.marks.reduce(function (most, m) { return m.kind === 'tap' ? Math.max(most, m.n) : most; }, 0);
       var m = { t: t || Date.now(), kind: 'tap', n: n, where: where, what: what };
       talk.marks.push(m);
       keep();
@@ -308,9 +308,20 @@
     }
 
     // Safari on a phone gives no click for a tap on plain text, so a tap is read from the finger: down
-    // and up in one place, quickly.
+    // and up in one place, quickly. It leaves a square with its number around the place, and a tap on that
+    // square takes the tap back. Over something that answers a finger only the number takes it back, so that
+    // a slider or a figure can still be used.
+    var USED = 'button, a, input, select, textarea, summary, label, svg, canvas, video';
+    function takeBack(dot) {
+      talk.marks = talk.marks.filter(function (m) { return m !== dot.mark; });
+      if (latest && latest.mark === dot.mark) latest = null;
+      dot.remove();
+      kept = 0; keep();
+    }
     var down = null, latest = null;
     document.addEventListener('pointerdown', function (e) {
+      var dot = e.target.closest && e.target.closest('.rv-dot');
+      if (on && e.isPrimary && dot) { down = { x: e.clientX, y: e.clientY, t: Date.now(), dot: dot }; return; }
       down = on && e.isPrimary && root.contains(e.target) ? { x: e.clientX, y: e.clientY, t: Date.now(), el: e.target } : null;
       if (down) { down.what = whatIs(e.target, e.clientX, e.clientY); down.where = options.where(e.target, e.clientY); }   // before the press changes it
     }, true);
@@ -318,9 +329,11 @@
     document.addEventListener('pointerup', function (e) {
       var d = down; down = null;
       if (!d || !on || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 12 || Date.now() - d.t > 500) return;
+      if (d.dot) { takeBack(d.dot); return; }
       latest = { mark: point(d.what, d.where, d.t), el: d.el, t: Date.now() };
       var dot = document.createElement('span');
-      dot.className = 'rv-dot'; dot.textContent = latest.mark.n; dot.setAttribute('aria-hidden', 'true');
+      dot.className = 'rv-dot' + (d.el.closest(USED) ? ' rv-over' : ''); dot.mark = latest.mark; dot.setAttribute('aria-hidden', 'true');
+      dot.appendChild(document.createElement('b')).textContent = latest.mark.n;
       dot.style.left = (d.x + window.scrollX) + 'px'; dot.style.top = (d.y + window.scrollY) + 'px';
       document.body.appendChild(dot);
     }, true);

@@ -39,3 +39,11 @@
   kind: steer
   weight: own
   source: BkyKq2TYCMHPricdzVjup3
+- at: 2026-12-29 22:34
+  phase: 7
+  about: look
+  context: "Said with Talk itself, on a real post: the numbers that taps leave were small, opaque and could not be removed."
+  decision: "They are bigger, purple and can be seen through, and a tap on one removes it. The rest works well."
+  kind: review
+  weight: own
+  source: K3jWpbejyPMNVsaJaTJaPP

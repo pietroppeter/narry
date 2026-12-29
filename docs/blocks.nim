@@ -940,7 +940,7 @@ newNbBlock(NbPhases):
 
 type Tile* = object
   ## A picture of the band at the top of the home page: `docs/assets/band/<name>.webp`, what it shows, a sentence or two that say what the reader finds
-  ## there (at most 150 characters: they stand beside the picture on a phone), and the post it leads to. One that `moves` plays the film `docs/assets/band/<name>.mp4` over its picture.
+  ## there (at most 150 characters: they stand beside the picture on a phone), and the post it leads to. One that `moves` plays the film `docs/assets/band/<name>.mp4` over its picture, when its turn comes.
   name*, title*, what*, href*: string
   moves*: bool
 
@@ -953,7 +953,7 @@ newNbBlock(NbHero):
   toHtml:
     var tiles = ""
     for t in blk.tiles:
-      let film = if t.moves: &"""<video src="{blk.folder}/{t.name}.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>""" else: ""
+      let film = if t.moves: &"""<video src="{blk.folder}/{t.name}.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>""" else: ""
       tiles.add &"""<li><a href="{t.href}" title="{esc(t.title)}" data-title="{esc(t.title)}" data-what="{esc(t.what)}"><img src="{blk.folder}/{t.name}.webp" width="360" height="360" alt="{esc(t.title)}">{film}</a></li>"""
     &"""<div class="hero"><h1>{inline(blk.title)}</h1><div class="sub">{markdownToHtml(blk.sub)}</div></div>""" &
       &"""<div class="band"><ul aria-label="Made with narry">{tiles}</ul>""" &

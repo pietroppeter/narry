@@ -34,7 +34,7 @@ but this title [tap 1] is long.
 ```
 
 A new part begins when another section or figure comes to the middle of the screen. In a drawing, a tap is written down with the text nearest to the finger, such as the number in a tile, and with how far it is from the left and the top.
-A slider is written down with the value it was moved to. While Talk listens, a tap on a link does not open it.
+A slider is written down with the value it was moved to. Every tap leaves a purple square with its number, which one can see through, and a tap on the square takes it back. While Talk listens, a tap on a link does not open it.
 
 ## How the words and the taps meet
 

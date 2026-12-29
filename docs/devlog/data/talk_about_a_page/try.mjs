@@ -84,6 +84,9 @@ await page.evaluate(() => document.querySelectorAll('main h2')[1].scrollIntoView
 await hear('I like the top but this title'); await rest(200);
 await page.tap(h2, { position: { x: 60, y: 14 } }); await rest(1400);
 await hear('I like the top but this title is long'); await shot('4-talking');
+await page.tap(h2, { position: { x: 200, y: 14 } }); assert.equal(await page.locator('.rv-dot').count(), 2);
+const second = await box('.rv-dot >> nth=1'); await page.touchscreen.tap(second.x + 24, second.y + 24);
+assert.equal(await page.locator('.rv-dot').count(), 1, 'a tap on its square takes a tap back');
 await hear('I like the top, but this title is long.', true);
 await page.evaluate(() => window.voices.at(-1).onend()); await rest(300);
 assert.equal(await page.evaluate(() => window.voices.length), 2, 'it listens again after it stopped');

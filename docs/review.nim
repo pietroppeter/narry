@@ -95,15 +95,20 @@ dialog.rv-sheet[open] { animation: rv-down .2s ease-out; }
 .rv-thumb { position: relative; }
 .rv-thumb img { display: block; height: 4.5rem; width: auto; border: 1px solid var(--line); }
 .rv-thumb button { position: absolute; top: 0; right: 0; min-height: 32px; min-width: 32px; padding: 0; font-size: 1.1rem; }
-/* Talk (talk.js): the bar shows the last words heard, the language and Stop; a tap leaves its number */
+/* Talk (talk.js): the bar shows the last words heard, the language and Stop; a tap leaves a square one can see
+   through, with its number, and a tap on it takes the tap back */
 .rv-bar [hidden], .rv-bar:not(.rv-talking) .rv-heard, .rv-bar:not(.rv-talking) .rv-while { display: none; }
 .rv-bar.rv-talking > :not(.rv-heard):not(.rv-while):not([data-do="talk"]) { display: none; }
 .rv-bar.rv-talking { width: min(22rem, calc(100vw - 20px)); flex-wrap: nowrap; }
 .rv-bar .rv-heard { flex: 1; padding: .4rem 0 .4rem .7rem; line-height: 1.3; }
 .rv-bar .rv-stop { background: var(--ink); color: var(--paper); font-weight: 700; }
 body.rv-pointing { touch-action: manipulation; }
-.rv-dot { position: absolute; z-index: 40; transform: translate(20%, -120%); min-width: 1.6rem; height: 1.6rem; padding: 0 .3rem;
-  background: var(--ink); color: var(--paper); border: 2px solid var(--paper); font: 700 .85rem/1.35rem var(--font); text-align: center; pointer-events: none; }
+.rv-dot { position: absolute; z-index: 40; width: 48px; height: 48px; margin: -24px 0 0 -24px; cursor: pointer; touch-action: manipulation;
+  border: 2px solid var(--primary, var(--primary-text)); background: color-mix(in oklab, var(--primary, var(--primary-text)) 22%, transparent); }
+.rv-dot b { position: absolute; right: -14px; top: -20px; min-width: 28px; height: 28px; padding: 0 .35rem; background: var(--primary, var(--primary-text));
+  color: var(--paper); font: 700 1rem/28px var(--font); text-align: center; }
+.rv-dot.rv-over { pointer-events: none; }
+.rv-dot.rv-over b { pointer-events: auto; }
 """
 
 const reviewQuaderno = """

@@ -2060,6 +2060,18 @@
           "pr": "413"
         },
         {
+          "id": "every-quest-in-the-hero",
+          "kind": "tooling",
+          "title": "A square for every side quest at the top of the home page",
+          "gives": "Every side quest at the top of the home page, most of them moving, and a page that says how it is made.",
+          "what": "Asked by Pietro (29 December 2026). The band had 24 squares from 16 of the 42 finished side quests, and four of them moved. Now each has one square, and those with a figure that moves have a short film. A few films play at a time, chosen at random, and only the one under a mouse. A page kept up to date, How the home page is made, says what the band is, what was decided and how to change it.",
+          "done_when": "Each finished side quest has a square, the page does not build when one is missing, and no reader loads all the films at once.",
+          "status": "done",
+          "owner": "Animate more of the home hero",
+          "post": "a-square-for-every-side-quest",
+          "pr": "421"
+        },
+        {
           "id": "talk-review",
           "kind": "tooling",
           "title": "Talk about a page, in a lighter review mode",

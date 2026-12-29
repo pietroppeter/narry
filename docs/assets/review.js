@@ -366,7 +366,7 @@
   // Talk, in the bar, listens while the reader scrolls and points at things (talk.js, beside this
   // file; without it there is no Talk). The bar then shows the last words heard, the language, and
   // Stop. A talk is kept like the comments, one list per page and version, and goes in the same export.
-  var TALKS = 'nimib-talks:' + page.page + '@v', talks = read(TALKS + page.version), told = '';
+  var TALKS = 'nimib-talks:' + page.page + '@v', talks = read(TALKS + page.version), told = '', going = '';
   var talker = !window.nimibTalk ? null : window.nimibTalk({
     root: root,
     languages: (page.talkLanguages || 'en-US').split(' '),
@@ -380,14 +380,14 @@
     say: function (text) { bar.querySelector('.rv-heard').textContent = text; },
     change: function (t) { keepTalk(t); },
     done: function (t, problem) {
-      if (t) keepTalk(t);
+      if (t) keepTalk(t); else talks = talks.filter(function (x) { return x.at !== going; });   // every tap was taken back
       told = problem;
       showTalk(); show();
     }
   });
   function counted(n, what) { return n + ' ' + what + (n === 1 ? '' : 's'); }
   function keepTalk(t) {   // the talk that is going on takes its own place in the list
-    copiedAll = false;
+    copiedAll = false; going = t.at;
     talks = talks.filter(function (x) { return x.at !== t.at; }).concat([t]);
     try { localStorage.setItem(TALKS + page.version, JSON.stringify(talks)); full = false; } catch (e) { full = true; }
   }
