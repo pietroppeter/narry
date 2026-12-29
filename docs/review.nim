@@ -18,8 +18,8 @@ const reviewRules = """
 :where(html) { --paper: #fffdf8; --ink: #1f1f1f; --surface: #f6f3ec; --line: #c9c4ba; --shade: #e7e2d8;
   --muted: #6b675f; --secondary: #6aa9d6; --secondary-soft: #d6e8f5; --primary-text: #8a3550;
   --neutral-1: #ece8df; --font: system-ui, sans-serif; --mono: ui-monospace, monospace; }
-/* the review mode (review.nim, nbReview): a Review button, then marks on the text, a bar at
-   the bottom, the comment's sheet at the top, export and history */
+/* the review mode (review.nim, nbReview): a Review button, then marks on the text, a small bar and the
+   comment's box, which float and can be moved */
 .rv-only { display: none; }
 body.rv-on .rv-only { display: block; }
 .rv-bar[hidden], .rv-panel[hidden] { display: none; }
@@ -28,23 +28,30 @@ body.rv-on .rv-only { display: block; }
 .rv-toggle { font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 0;
   min-height: 44px; padding: 0 .8rem; cursor: pointer; }
 .rv-toggle[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 -3px 0 var(--secondary); }
-body.rv-on { padding-bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px)); }
+.rv-doors { display: inline-flex; white-space: nowrap; }
+.rv-keep { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 .8rem; border: 1px solid var(--ink); border-left: 0; color: var(--ink); cursor: pointer; }
+.rv-keep[hidden] { display: none; }
+.rv-keep input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--ink); }
+body.rv-on { padding-bottom: 5rem; }
 mark.rv-mark { background: var(--secondary-soft); color: inherit; box-shadow: 0 2px 0 var(--secondary); cursor: pointer; }
 mark.rv-mark.rv-current { background: var(--secondary); }
-.rv-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; gap: .3rem;
-  justify-content: center; padding: .45rem max(.5rem, env(safe-area-inset-right, 0px)) calc(.45rem + env(safe-area-inset-bottom, 0px)) max(.5rem, env(safe-area-inset-left, 0px));
-  background: var(--surface); border-top: 3px solid var(--ink); font: 400 15px/1.2 var(--font); }
-.rv-bar button, .rv-sheet button { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line);
+/* the bar: placed by the script; a drag anywhere on it moves it */
+.rv-bar { position: fixed; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; width: max-content;
+  max-width: calc(100vw - 20px); background: var(--paper); border: 1px solid var(--ink); font: 400 15px/1.2 var(--font); touch-action: none; cursor: grab;
+  -webkit-user-select: none; user-select: none; }
+.rv-bar.rv-small { opacity: .75; }
+.rv-bar.rv-small > :not([data-do="mode"]) { display: none; }
+.rv-bar button { font: inherit; color: var(--ink); background: transparent; border: 0; border-radius: 0; min-height: 44px; min-width: 44px;
+  padding: 0 .65rem; cursor: pointer; white-space: nowrap; touch-action: none; }
+.rv-bar button[data-do="mode"] { font-size: 1.2rem; padding: 0; }
+.rv-bar .rv-clear { color: var(--primary-text); }
+.rv-bar .rv-count { color: var(--secondary-text, var(--ink)); font-weight: 700; }
+.rv-sheet button { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line);
   border-radius: 0; min-height: 44px; min-width: 44px; padding: 0 .7rem; cursor: pointer; white-space: nowrap; }
-.rv-bar button { padding: 0 .55rem; }
-.rv-bar button[data-do="delete"] { color: var(--primary-text); }
-.rv-bar button:disabled { color: var(--muted); border-color: var(--shade); cursor: default; }
-.rv-bar button[data-do="prev"], .rv-bar button[data-do="next"] { font-size: 1.4rem; padding: 0; }
-.rv-bar .rv-count { min-width: 3.2rem; text-align: center; color: var(--muted); font-size: .85rem; }
-.rv-bar .rv-add, .rv-sheet .rv-save { background: var(--ink); color: var(--paper); border-color: var(--ink); font-weight: 700; }
-.rv-bar .rv-add.rv-selected { background: var(--secondary); color: var(--ink); border-color: var(--ink); }
+.rv-sheet .rv-save { background: var(--ink); color: var(--paper); border-color: var(--ink); font-weight: 700; }
+.rv-bar .rv-add.rv-selected { background: var(--secondary); color: var(--ink); font-weight: 700; }
 dialog.rv-sheet { width: 100%; max-width: 40rem; margin: 0 auto auto; padding: 1rem max(1rem, env(safe-area-inset-right, 0px)) 1rem max(1rem, env(safe-area-inset-left, 0px));
-  border: 0; border-bottom: 3px solid var(--ink); background: var(--surface); color: var(--ink); font: 400 16px/1.45 var(--font);
+  border: 0; border-bottom: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 400 16px/1.45 var(--font);
   max-height: 90vh; overflow-y: auto; }
 dialog.rv-sheet::backdrop { background: color-mix(in oklab, var(--ink) 30%, transparent); }
 .rv-sheet .rv-where { margin: 0 0 .4rem; font-weight: 700; }
@@ -52,33 +59,31 @@ dialog.rv-sheet::backdrop { background: color-mix(in oklab, var(--ink) 30%, tran
   background: var(--paper); border: 1px solid var(--line); border-radius: 0; padding: .5rem; }
 .rv-export textarea { font: 16px/1.45 var(--mono); white-space: pre-wrap; }   /* 16px: a phone zooms on smaller fields */
 .rv-sheet .rv-actions { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: flex-end; }
-.rv-sheet .rv-left { margin-right: auto; }
-.rv-sheet .rv-danger { color: var(--primary-text); }
-/* the comment's sheet: at the top, small, not modal: the bar and the page stay in reach */
-.rv-panel { position: fixed; top: 0; left: 0; right: 0; z-index: 60; max-width: 40rem; margin: 0 auto;
-  padding: .5rem max(.6rem, env(safe-area-inset-right, 0px)) .6rem max(.6rem, env(safe-area-inset-left, 0px));
-  background: var(--surface); border-bottom: 3px solid var(--ink); color: var(--ink); font: 400 16px/1.45 var(--font);
-  animation: rv-down .2s ease-out; }
-.rv-panel .rv-whole { margin: 0 0 .3rem; color: var(--muted); font-size: .85rem; }
-.rv-panel .rv-note { margin: 0; }
-.rv-panel .rv-thumbs { margin-top: .45rem; }
-.rv-panel button { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 0; cursor: pointer; }
-/* history: one line per version */
-.rv-versions { list-style: none; margin: 0 0 .8rem; padding: 0; }
-.rv-versions li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; min-height: 48px; padding: .3rem 0; border-bottom: 1px solid var(--shade); }
-.rv-versions .rv-old { display: flex; gap: .4rem; }
-.rv-versions .rv-old[hidden] { display: none; }
-.rv-versions a { color: var(--ink); }
-.rv-versions .rv-date { flex: 1; color: var(--muted); font-size: .9rem; }
-.rv-versions .rv-n { font-size: .85rem; }
+/* the comment's box: small, not modal, so the bar and the page stay in reach; dragged by its head */
+.rv-panel { position: fixed; z-index: 60; width: min(30rem, calc(100vw - 20px)); background: var(--paper); border: 1px solid var(--ink);
+  color: var(--ink); font: 400 16px/1.45 var(--font); }
+.rv-panel[hidden] { display: none; }
+.rv-head { display: flex; align-items: center; min-height: 40px; font-size: .9rem; touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; }
+.rv-head button { min-width: 40px; min-height: 40px; padding: 0 .6rem; font: inherit; color: var(--ink); background: transparent; border: 0; cursor: pointer; touch-action: none; }
+.rv-head [data-do="prev"], .rv-head [data-do="next"] { font-size: 1.3rem; }
+.rv-head button:disabled { color: var(--line); cursor: default; }
+.rv-head .rv-which, .rv-head .rv-whole { color: var(--muted); white-space: nowrap; }
+.rv-head .rv-whole { margin-left: .4rem; }
+.rv-head .rv-danger { margin-left: auto; color: var(--primary-text); }
+.rv-head [data-do="done"] { font-weight: 700; }
+.rv-panel .rv-note { border-width: 1px 0 0; min-height: 3.4rem; }
+.rv-panel .rv-note:focus { outline: 0; box-shadow: inset 3px 0 0 var(--secondary); }
+.rv-panel .rv-thumbs { padding: .5rem; }
 /* a screenshot, as large as the screen allows */
 dialog.rv-zoom { width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; margin: 0; padding: 0; border: 0; background: transparent; }
 dialog.rv-zoom[open] { display: flex; align-items: center; justify-content: center; }
 dialog.rv-zoom::backdrop { background: color-mix(in oklab, var(--ink) 88%, transparent); }
+dialog.rv-zoom .rv-copy-image { top: auto; right: auto; bottom: max(1rem, env(safe-area-inset-bottom, 0px)); padding: 0 1rem; font: 400 16px/1.2 var(--font); }
+dialog.rv-zoom .rv-copy-image[hidden] { display: none; }
 dialog.rv-zoom img { max-width: 100%; max-height: 100%; object-fit: contain; }
 dialog.rv-zoom button { position: fixed; top: max(.5rem, env(safe-area-inset-top, 0px)); right: .5rem; min-width: 44px; min-height: 44px;
   font-size: 1.5rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 0; }
-.rv-thumb img, .rv-shot img { cursor: zoom-in; }
+.rv-thumb img { cursor: zoom-in; }
 dialog.rv-sheet[open] { animation: rv-down .2s ease-out; }
 @keyframes rv-down { from { transform: translateY(-100%); } }
 /* the note: an editable box, so a phone offers to paste a screenshot in it */
@@ -86,21 +91,33 @@ dialog.rv-sheet[open] { animation: rv-down .2s ease-out; }
   background: var(--paper); border: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; }
 .rv-note:empty::before { content: attr(data-placeholder); color: var(--muted); }
 .rv-note:focus { outline: 2px solid var(--secondary); outline-offset: -1px; }
+.rv-thumbs[hidden] { display: none; }
 .rv-thumbs { display: flex; flex-wrap: wrap; gap: .5rem; }
 .rv-thumb { position: relative; }
 .rv-thumb img { display: block; height: 4.5rem; width: auto; border: 1px solid var(--line); }
 .rv-thumb button { position: absolute; top: 0; right: 0; min-height: 32px; min-width: 32px; padding: 0; font-size: 1.1rem; }
-/* the export: each screenshot with its own Copy */
-.rv-shotlist { display: flex; flex-direction: column; gap: .35rem; margin: 0 0 .6rem; }
-.rv-shot { display: flex; align-items: center; gap: .5rem; font-size: .85rem; color: var(--muted); }
-.rv-shot img { height: 2.75rem; width: auto; border: 1px solid var(--line); }
-.rv-shot span { flex: 1; overflow-wrap: anywhere; }
+/* Talk (talk.js): the bar shows the last words heard, the language and Stop; a tap leaves a square one can see
+   through, with its number; a tap on it takes the tap back, a drag moves it */
+.rv-bar [hidden], .rv-bar:not(.rv-talking) .rv-heard, .rv-bar:not(.rv-talking) .rv-while { display: none; }
+.rv-bar.rv-talking > :not(.rv-heard):not(.rv-while):not([data-do="talk"]) { display: none; }
+.rv-bar.rv-talking { width: min(22rem, calc(100vw - 20px)); flex-wrap: nowrap; }
+.rv-bar .rv-heard { flex: 1; padding: .4rem 0 .4rem .7rem; line-height: 1.3; }
+.rv-bar .rv-stop { background: var(--ink); color: var(--paper); font-weight: 700; }
+body.rv-pointing { touch-action: manipulation; }
+.rv-dot { --tap: var(--primary, var(--primary-text)); position: absolute; z-index: 40; width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  border: 2px solid color-mix(in oklab, var(--tap) 60%, transparent); background: color-mix(in oklab, var(--tap) 14%, transparent); }
+.rv-dot b { position: absolute; right: 0; top: 0; padding: 2px 3px; color: var(--tap); font: 700 11px/1 var(--font); }
+.rv-dot.rv-over { pointer-events: none; }
+body:not(.rv-on) .rv-dot { display: none; }
+body:not(.rv-pointing) .rv-dot, body:not(.rv-pointing) .rv-dot b { pointer-events: none; }   /* after Stop they only show what was tapped */
+.rv-dot.rv-over b { pointer-events: auto; }
+.rv-dot.rv-over b::after { content: ""; position: absolute; right: -14px; top: -14px; width: 36px; height: 36px; }   /* room for a finger */
 """
 
 const reviewQuaderno = """
 mark.rv-mark { background: var(--highlight); box-shadow: 0 2px 0 var(--red-pen); }
 mark.rv-mark.rv-current { background: var(--postit); box-shadow: 0 2px 0 var(--red-pen), 0 0 0 2px var(--red-pen); }
-.rv-bar { font-family: var(--font); }
 """
 
 const reviewCss* = reviewRules & scoped(reviewQuaderno, "html[data-tema=\"quaderno\"]")
@@ -110,6 +127,10 @@ const reviewCss* = reviewRules & scoped(reviewQuaderno, "html[data-tema=\"quader
 
 const reviewJs* = staticRead(currentSourcePath().parentDir / "assets" / "review.js")
   ## The script, kept as a file of its own (`assets/review.js`) so it can be read and shown.
+const talkJs* = staticRead(currentSourcePath().parentDir / "assets" / "talk.js")
+  ## Talk: the reader speaks and points, the page writes it down. It stands beside `review.js`, and loads before it.
+const talkLanguages* = "en-US it-IT"
+  ## The languages a reader can speak, the default first: a button changes them when there are several.
 
 type ReviewVersion* = object
   ## The version of a page: `number` (the commits that touched its source, `+` when the page was
@@ -146,7 +167,7 @@ func reviewTag*(page, title, source: string, v: ReviewVersion, library = ""): st
   ## The settings the script reads: an empty `<div id="review">` with them as data attributes.
   let written = if library.len > 0: &" data-library=\"{esc(library)}\"" else: ""
   &"""<div id="review" hidden data-page="{esc(page)}" data-title="{esc(title)}" data-source="{esc(source)}" """ &
-    &"""data-version="{esc(v.number)}" data-commit="{esc(v.commit)}" data-updated="{esc(v.updated)}"{written}></div>"""
+    &"""data-version="{esc(v.number)}" data-commit="{esc(v.commit)}" data-updated="{esc(v.updated)}" data-talk-languages="{talkLanguages}"{written}></div>"""
 
 newNbBlock(NbReview):
   page: string
@@ -159,8 +180,8 @@ newNbBlock(NbReview):
   script: string     ## the script's address, or "" to inline it
   toHtml:
     reviewTag(blk.page, blk.title, blk.source, ReviewVersion(number: blk.number, commit: blk.commit, updated: blk.updated), blk.library) &
-      (if blk.script.len > 0: &"""<script src="{esc(blk.script)}" defer></script>"""
-       else: "<script>\ndocument.addEventListener('DOMContentLoaded', function () {\n" & reviewJs & "});\n</script>")
+      (if blk.script.len > 0: &"""<script src="{esc(blk.script.replace("review.js", "talk.js"))}" defer></script><script src="{esc(blk.script)}" defer></script>"""
+       else: "<script>\ndocument.addEventListener('DOMContentLoaded', function () {\n" & talkJs & reviewJs & "});\n</script>")
 
 func `$`*(v: ReviewVersion): string =
   &"version: {v.number}, commit: {v.commit}, updated: {v.updated}"
@@ -200,8 +221,8 @@ template nbReview*(tpage = "", ttitle = "", tsource = "", tscript = "", tlibrary
   ## which opens and closes the review mode. With no arguments, everything comes from the
   ## notebook: its source file (named in the export, and the key the comments are kept under in
   ## the browser), its title and its version. `tpage` keeps the key when the file is renamed;
-  ## `tscript` is the address of a shared `review.js`: empty, the script is inlined and the page
-  ## stays one file. `tlibrary`, such as `"narry 0.1.0"`, adds *Written for narry 0.1.0*:
+  ## `tscript` is the address of a shared `review.js`, with `talk.js` beside it: empty, both are inlined
+  ## and the page stays one file. `tlibrary`, such as `"narry 0.1.0"`, adds *Written for narry 0.1.0*:
   ## empty, nothing is shown.
   nb.review(tpage, ttitle, tsource, tscript, library = tlibrary)
 

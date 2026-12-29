@@ -1,5 +1,5 @@
 {
- "about": "Written by tools/weigh.py: what somebody downloads, in bytes.",
+ "about": "Written by tools/weigh.nim: what somebody downloads, in bytes.",
  "weighed": "2026-12-29",
  "releases": [
   {

@@ -1,5 +1,5 @@
 # The files over 1 MB that may be in the repository, a line each: the path, then why it is worth its weight.
-# Read by tools/bigfiles.py. Whoever installs narry with nimble downloads them too (the page Weight).
+# Read by tools/bigfiles.nim. Whoever installs narry with nimble downloads them too (the page Weight).
 reference/values/mean_values.nim  NumPy's means of large arrays, which the tests compare narry's with. Text, which git packs small.
 reference/values/sum_values.nim  NumPy's sums of large arrays, for the same reason.
 docs/devlog/data/telling_the_forum/videos/tiles.mp4  The film made with nimshot, 79 seconds with sound, for the announcement on the Nim forum. Encoded again it saves a fifth and shows it.

@@ -2173,6 +2173,18 @@
           "pr": "421"
         },
         {
+          "id": "talk-review",
+          "kind": "tooling",
+          "title": "Talk about a page, in a lighter review mode",
+          "gives": "Speak about a page while you read it and point at things with a finger.",
+          "what": "Pietro asked for a way to look at a post, say what he thinks and tap what he means, with the references written down for the agent (29 December 2026). A first page tried it on his iPhone. The same day he asked for a quicker way to open the review mode, a lighter one that can be moved, and a comment box that does not hide behind the phone's keyboard.",
+          "done_when": "The review mode of every page listens and writes down what was said, seen and tapped; its bar and its box can be moved; a program tries all of it at a phone's size.",
+          "status": "done",
+          "owner": "Talk while reading a post",
+          "post": "talk-about-a-page",
+          "pr": "426"
+        },
+        {
           "id": "which-tools-in-nim",
           "kind": "tooling",
           "title": "Which tools should be in Nim",
@@ -2192,9 +2204,11 @@
           "kind": "tooling",
           "title": "Four tools move to Nim",
           "gives": "The checks of big files and the counts of a release in the language of the library.",
-          "what": "The first moves that decision 0133 asks for: bigfiles, weigh, releases and effort, today in Python. bigfiles is written in the data folder of the post Which tools should be in Nim. releases and effort share the code that asks GitHub. The other four (the two that run the benchmark, crop and blink) wait until they need a change.",
+          "what": "The first moves that decision 0133 asks for: bigfiles, weigh, releases and effort, which were in Python. Each was run beside its Python version before that one went, and gave the same numbers. releases, effort and weigh share a module, asking.nim, which starts programs and asks GitHub. The other four (the two that run the benchmark, crop and blink) wait until they need a change.",
           "done_when": "Each of the four gives what the Python one gave: bigfiles the same lines on a repository with mistakes in it, effort the same effort.json with --no-github, weigh and releases the same numbers for the releases there were.",
-          "status": "started",
+          "status": "done",
+          "post": "which-tools-should-be-in-nim",
+          "pr": 432,
           "owner": "Decide which tools move to Nim"
         }
       ]

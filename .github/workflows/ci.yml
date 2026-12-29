@@ -380,14 +380,14 @@ jobs:
             exit 1
           fi
 
-      # whoever installs narry with nimble downloads the whole repository (the page Weight). It takes a tenth of a second
-      - name: No big file that nobody chose
-        run: python3 tools/bigfiles.py
-
       - uses: ./.github/actions/nim
         with:
           nim-version: ${{ env.NIM_VERSION }}
           repo-token: ${{ secrets.GITHUB_TOKEN }}
+
+      # whoever installs narry with nimble downloads the whole repository (the page Weight). It takes a second or two, to compile
+      - name: No big file that nobody chose
+        run: nim r --hints:off tools/bigfiles.nim
 
       # the same setup as a laptop or a coding-agent sandbox: PCRE for nimib's markdown and the
       # pages' dependencies at the commits of deps.lock. The pages do not need Nimony.

@@ -1,4 +1,4 @@
-# What each session had used, as its own running total, each time we counted. A session that had not moved since the count before has no new line. `last` is its last sign of work. Read by tools/effort.py.
+# What each session had used, as its own running total, each time we counted. A session that had not moved since the count before has no new line. `last` is its last sign of work. Read by tools/effort.nim.
 count	session	last	cost_usd	input	cache_read	cache_write	output
 2026-12-23T21:41	01YPMoangLnsPBQm4jpxo1ZB	2026-12-23T21:41	24.87	8086	40954208	605292	173247
 2026-12-26T09:05	Project coordinator 1	2026-12-23T23:13	12.3705	6495	26813726	301140	66932

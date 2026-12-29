@@ -1,5 +1,5 @@
 ## Effort, docs/effort/index.html: what narry takes, from the agents and from Pietro, release by release. Its numbers are in
-## docs/data/effort/, written by tools/effort.py, which runs after a release (AGENTS.md, Steps).
+## docs/data/effort/, written by tools/effort.nim, which runs after a release (AGENTS.md, Steps).
 import std/[algorithm, json, math, os, sequtils, strformat, strutils, times]
 import nimib
 import tabelline, tabelline/nimib
@@ -260,9 +260,9 @@ at the count before. A thread that worked on two releases is split between them 
 approximation. The rows of 0.1.0 and 0.2.0 depend on this more, because no count was made just after those
 releases.
 
-What a release takes is read from GitHub by [tools/releases.py](https://github.com/pietroppeter/narry/blob/main/tools/releases.py),
+What a release takes is read from GitHub by [tools/releases.nim](https://github.com/pietroppeter/narry/blob/main/tools/releases.nim),
 also after a patch. For the rest, who counts next brings the readings up to date and runs
-[tools/effort.py](https://github.com/pietroppeter/narry/blob/main/tools/effort.py), whose first comment says how. This page
+[tools/effort.nim](https://github.com/pietroppeter/narry/blob/main/tools/effort.nim), whose first comment says how. This page
 then changes by itself.
 
 ## Read more

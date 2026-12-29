@@ -1,4 +1,4 @@
-# The sessions that built narry, one a line. `session` is the end of the address that its commits name; a session without a commit has its title there. `was` holds earlier titles. Read by tools/effort.py.
+# The sessions that built narry, one a line. `session` is the end of the address that its commits name; a session without a commit has its title there. `was` holds earlier titles. Read by tools/effort.nim.
 kind	title	was	session	start
 coordination	Project coordinator 1		Project coordinator 1	2026-12-23T18:43
 the main line	Build narry, phase by phase	Set up the narry stage; Propose narry project setup	01YPMoangLnsPBQm4jpxo1ZB	2026-12-23T18:50

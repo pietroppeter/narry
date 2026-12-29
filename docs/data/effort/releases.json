@@ -1,5 +1,5 @@
 {
- "about": "What each release of narry took on GitHub, in minutes. Written by tools/releases.py, whose first comment says how. Times are UTC.",
+ "about": "What each release of narry took on GitHub, in minutes. Written by tools/releases.nim, whose first comment says how. Times are UTC.",
  "read": "2026-12-29T20:38",
  "usual": {
   "site": {
