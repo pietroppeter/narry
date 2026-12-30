@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <title>Three posts, before and after · narry</title>
+  <meta content="text/html; charset=utf-8" http-equiv="content-type">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <meta content="nimib 0.4.3" name="generator">
+  <meta name="description" content="The passages that changed most in three rewritten posts, with comments.">
+<link rel="describedby" type="text/markdown" href="../llms.txt" title="llms.txt">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>❄️</text></svg>">
+<script>
+(function () {
+  var look = 'light';
+  try {
+    var q = new URLSearchParams(location.search).get('look');
+    if (q === 'light' || q === 'dark') localStorage.setItem('narry-look', q);
+    var kept = localStorage.getItem('narry-look');
+    look = q || kept ||
+      (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  } catch (e) {}
+  document.documentElement.dataset.look = (look === 'dark') ? 'dark' : 'light';
+})();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+  
+  
+  
+    
+</head>
+<body>
+<header>
+<nav class="masthead"><a class="wordmark" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="bead" x="3" y="3" width="12" height="12" rx="1.6"/><rect class="bead one" x="17" y="3" width="12" height="12" rx="1.6"/><rect class="bead" x="3" y="17" width="12" height="12" rx="1.6"/><rect class="bead" x="17" y="17" width="12" height="12" rx="1.6"/></svg>narry</a><span class="section">Review</span><span class="grow"></span><button type="button" class="look" hidden>☾</button><a class="repo" href="https://github.com/pietroppeter/narry">GitHub</a></nav>
+</header>
+<main>
+<div id="review" hidden data-page="docs/three_rewrites.nim" data-title="Three posts, before and after · narry" data-source="docs/three_rewrites.nim" data-version="7a70814" data-commit="" data-updated="" data-talk-languages="en-US it-IT"></div><script src="../assets/talk.js" defer></script><script src="../assets/review.js" defer></script>
+<h1>Three posts, before and after</h1>
+<div class="lede"><p>The passages that changed most in the three rewritten posts, the old text above the new, each with a comment by Claude. The new texts are not on the site yet.</p>
+</div>
+<p><strong>How to use this page.</strong> Press <strong>Talk</strong> in the bar at the bottom and say what you think while you scroll, or select a text and comment on it. At the end press <strong>Export</strong> and paste the text in the chat. You can name a passage by its number, such as <em>2.3</em>.</p>
+<p>The colour of a comment says what I think of the change: <em>Clearer now</em>, <em>The old text is better here</em>, <em>I am not sure</em>, or a plain <em>Comment</em>.</p>
+<p>This is a choice, not everything: 185 paragraphs, captions and table cells changed at least a little, and here are 19 passages. I looked for the largest changes, and for the ones that may be worse.</p>
+<h2 class="numbered" id="guess-the-digit-you-draw"><span class="num"></span>Guess the digit you draw</h2>
+<p><a href="https://pietroppeter.github.io/narry/devlog/guess-the-digit-you-draw/">The page now on the site</a> · <a href="https://raw.githack.com/pietroppeter/narry/1a52fbef1c45dd8fef58cf958fc5252c2ce17813/docs/devlog/guess-the-digit-you-draw/index.html?review">the new page</a></p>
+<h3 class="numbered" id="why-the-first-version-failed">Why the first version failed</h3>
+<p><strong>Before</strong></p>
+<blockquote>
+<p>scikit-learn comes with 1797 handwritten digits, in just this form. It is the obvious place to learn from, and a model does well there: it learns from 1200 of them and gets 96 of 100 of the others right.</p>
+<p>Then we gave it digits drawn as you draw them, stroke by stroke. It got 58 of 100 right.</p>
+</blockquote>
+<p><strong>After</strong></p>
+<blockquote>
+<p>scikit-learn comes with 1797 handwritten digits. They are 8 by 8 pictures too, so they were the obvious choice. A model that learnt from 1200 of them got 96 of 100 of the others right.</p>
+<p>Then the same kind of model learnt from all 1797, and we tested it on digits drawn stroke by stroke, like yours. They come from MNIST: Edwin de Jong turned its pictures back into pen strokes, each a list of points. We drew 8000 of these digits with the code that draws yours, and the model got 58 of 100 right.</p>
+</blockquote>
+<div class="note done"><span class="head">Clearer now</span><p>&quot;In just this form&quot; pointed at an earlier section, and the old text did not say where the drawn digits came from. The new text says both. It also corrects a fact: the 96 and the 58 came from two models of the same kind, not from one. The price is a longer passage, and the drop from 96 to 58 is less sudden.</p>
+</div>
+<h3 class="numbered" id="the-two-reasons-that-were-left">The two reasons that were left</h3>
+<p><strong>Before</strong></p>
+<blockquote>
+<p>One in five is still wrong. Those 1797 digits were written by only 13 people, in Istanbul, in the 1990s. Others write their 1 and their 7 in other ways. And our pen is not their scanner.</p>
+</blockquote>
+<p><strong>After</strong></p>
+<blockquote>
+<p>The other 20 were still wrong, and two differences were left. The 1797 digits were written by only 13 people, in Istanbul, in the 1990s, and other people may write their 1 and their 7 in other ways. Also, they were scanned from paper, while the page draws your strokes itself.</p>
+</blockquote>
+<div class="note done"><span class="head">Clearer now</span><p>&quot;Our pen is not their scanner&quot; was an image that the reader had to work out. &quot;May write&quot; is weaker on purpose: nobody measured it.</p>
+</div>
+<h3 class="numbered" id="what-the-model-adds-with-products">What the model adds with products</h3>
+<p><strong>Before</strong></p>
+<blockquote>
+<p><strong>PolynomialFeatures</strong> adds every product of two of them. Now the model can say <em>ink here and ink there</em>, not only <em>ink here</em>.</p>
+</blockquote>
+<p><strong>After</strong></p>
+<blockquote>
+<p><strong>PolynomialFeatures</strong> adds every product of two of these numbers. So the model can use that two patterns appear together, and not only each one alone.</p>
+</blockquote>
+<div class="note warning"><span class="head">The old text is better here</span><p>The new text is more exact, because the products are of patterns and not of squares. But &quot;can use that two patterns appear together&quot; is clumsy, and the old picture was easy to remember. I would write: &quot;So the model can react when two patterns appear together, and not only to each one alone.&quot;</p>
+</div>
+<h3 class="numbered" id="how-a-drawing-becomes-numbers">How a drawing becomes numbers</h3>
+<p><strong>Before</strong></p>
+<blockquote>
+<p>There is no loop. The 1024 squares have shape <code>(1, 1024, 2)</code> and the lines <code>(n, 1, 2)</code>, so broadcasting compares every square with every line. <code>along</code> is how far along the line the nearest point is, from 0 to 1.</p>
+</blockquote>
+<p><strong>After</strong></p>
+<blockquote>
+<p>The 1024 squares have shape <code>(1, 1024, 2)</code> and the starts of the lines <code>(n, 1, 2)</code>, so broadcasting compares every square with every line. <code>way</code> goes from the start of a line to its end, and <code>along</code> says how far along it the nearest point is, from 0 to 1.</p>
+</blockquote>
+<div class="note warning"><span class="head">The old text is better here</span><p>The new text explains <code>way</code>, which the old one did not. But it lost &quot;There is no loop&quot;, which was the point of the code for somebody who knows NumPy. I would put it back: &quot;The code has no loop.&quot;</p>
+</div>
+<h3 class="numbered" id="can-its-doubts-be-trusted">Can its doubts be trusted?</h3>
+<p><strong>Before</strong></p>
+<blockquote>
+<p>Its doubts can be trusted. When it says 9 in 10, it is right about 9 times in 10.</p>
+</blockquote>
+<p><strong>After</strong></p>
+<blockquote>
+<p>You can trust how sure it says it is. When it gives its guess a chance of about 9 in 10, the guess is right about 9 times in 10.</p>
+</blockquote>
+<div class="note info"><span class="head">Comment</span><p>The old first sentence is shorter and easy to remember. The new one says what is meant literally. &quot;It&quot; is still the model, named two lines above.</p>
+</div>
+<h3 class="numbered" id="a-lesson-at-the-end">A lesson at the end</h3>
+<p><strong>Before</strong></p>
+<blockquote>
+<p><strong>Test on data from somewhere else.</strong> 96 of 100 at home was 58 abroad. This is now a guideline for side quests.</p>
+</blockquote>
+<p><strong>After</strong></p>
+<blockquote>
+<p><strong>Test a model on data from another source.</strong> Two fits of the same kind of model got 96 of 100 right on digits from their own collection, and 58 on drawn ones. The guidelines for our side quests, playful projects such as this one, now ask for such a test.</p>
+</blockquote>
+<div class="note done"><span class="head">Clearer now</span><p>You marked a sentence with the same &quot;at home&quot; and &quot;abroad&quot; as not clear in the milestone post.</p>
+</div>
+<h3 class="numbered" id="why-not-a-logistic-regression">Why not a logistic regression</h3>
+<p><strong>Before</strong></p>
+<blockquote>
+<p><strong>Nothing was missing.</strong> The model, the correction and the drawing use only what narry has, and scikit-learn needed no change. A logistic regression would have been the first choice, but in scikit-learn 1.8, the one Pyodide has, it does not take other libraries' arrays yet.</p>
+</blockquote>
+<p><strong>After</strong></p>
+<blockquote>
+<p><strong>narry had every function that this needed</strong>, for the model, the correction and the drawing, and scikit-learn needed no change. The idea for this page came from our logistic regression, a model that gives each square a weight for each digit, so it would have been the first choice. But Pyodide, the page's Python, has scikit-learn 1.8, where it does not take other libraries' arrays yet.</p>
+</blockquote>
+<div class="note question"><span class="head">I am not sure</span><p>The old text gave no reason for &quot;the first choice&quot;. The new one gives one, from the roadmap: this page was proposed by the post on logistic regression. That this was <em>the</em> reason is a guess of the agent that rewrote the post, and the text does not say so. I would take the reason out and keep what a logistic regression is.</p>
+</div>
+<h2 class="numbered" id="how-fast-is-narry"><span class="num"></span>How fast is narry?</h2>
+<p><a href="https://pietroppeter.github.io/narry/devlog/how-fast-is-narry/">The page now on the site</a> · <a href="https://raw.githack.com/pietroppeter/narry/1a52fbef1c45dd8fef58cf958fc5252c2ce17813/docs/devlog/how-fast-is-narry/index.html?review">the new page</a></p>
+<h3 class="numbered" id="the-first-lines">The first lines</h3>
+<p><strong>Before</strong></p>
+<blockquote>
+<p><strong>It was not born fast.</strong> The same programs, on the library as it was on its second day, take 5.2 times as long as now on C, and 4.9 times in a browser.</p>
+</blockquote>
+<p><strong>After</strong></p>
+<blockquote>
+<p><strong>narry was slow at first.</strong> Of the 10 programs that the library of its second day could run, the typical one took 5.2 times as long as now when compiled to C, and 4.9 times as long in a browser.</p>
+</blockquote>
+<div class="note info"><span class="head">Comment</span><p>The new text is literal, and corrects a fact: only ten of the fourteen programs ran on the library of the second day. It is also heavier to read than the old one.</p>
+</div>
+<h3 class="numbered" id="kinds-of-operations">Kinds of operations</h3>
+<p><strong>Before</strong></p>
+<blockquote>
+<p>The columns say more than the rows. At ten numbers what counts is the price of a call, and a call in compiled Nim is cheaper than one from Python. At a thousand the loops count, and ours are close. At a million, in the cloud, NumPy's wide registers and years of care show: the typical operation of ours takes 1.4 times as long, and only 1.1 times when NumPy may not use them.</p>
+</blockquote>
+<p><strong>After</strong></p>
+<blockquote>
+<p>How narry compares with NumPy depends on the size of the array and on the kind of operation. On arrays of 10 numbers, the typical operation is faster in narry. Almost all the time is then the cost of calling the function, and a call in compiled Nim costs less than one from Python. On arrays of 1,000 numbers, most of the time is spent in the loops that do the arithmetic. There the typical operation takes narry 0.99 times as long as NumPy in the cloud, and 0.79 times on the Mac.</p>
+<p>On arrays of 1,000,000 numbers, the result depends on the machine. In the cloud, the typical operation takes narry 1.4 times as long as NumPy. The difference comes mostly from the processor's wide registers, which hold eight numbers there, and NumPy has loops made for them. With those turned off, narry took 1.1 times as long as NumPy.</p>
+</blockquote>
+<div class="note done"><span class="head">Clearer now</span><p>This is the passage that you ranked, and the version you liked best (A3) is the base of the new text. It is not word for word that version any more. Its first sentence said that the size matters more than the kind of operation, as the old text does, and the data of the post says otherwise. &quot;Loops written by hand over many years&quot; is gone too, because we have no source for it.</p>
+</div>
+<h3 class="numbered" id="two-of-the-six-steps">Two of the six steps</h3>
+<p><strong>Before</strong></p>
+<blockquote>
+<p><strong>Every loop over plain rows.</strong> Check the whole walk once, before it starts, and then let the loop run over plain numbers with no question inside.</p>
+<p><strong>A table times a vector.</strong> A sum waits for itself. Take several rows together, each with its own sum.</p>
+</blockquote>
+<p><strong>After</strong></p>
+<blockquote>
+<p><strong>Every loop over plain rows.</strong> This step rewrote the loops of the library. narry now checks once, before a loop starts, that every place it will visit is inside the array. Nothing is checked inside it.</p>
+<p><strong>A table times a vector.</strong> This product makes one sum for each row of the table. In a sum, each addition needs the result of the one before, so the processor waits. narry now computes the sums of several rows together, and works on one while another waits.</p>
+</blockquote>
+<div class="note done"><span class="head">Clearer now</span><p>&quot;The walk&quot;, &quot;no question inside&quot; and &quot;a sum waits for itself&quot; were clear only to whoever wrote those loops. The bold names stay, because they are the titles of other posts.</p>
+</div>
+<h3 class="numbered" id="the-ideas-under-the-steps">The ideas under the steps</h3>
+<p><strong>Before</strong></p>
+<blockquote>
+<p><strong>Do not make what nobody will keep.</strong> Memory that is new costs more than the arithmetic done in it.</p>
+<p><strong>Ask before the loop, not in it.</strong> A check, a guess or a call for every number keeps the processor from taking several at once.</p>
+<p><strong>Do not wait.</strong> A sum that needs the sum before it leaves most of the processor idle.</p>
+<p><strong>Use what is near.</strong> Numbers in the first cache come many times sooner than numbers in memory.</p>
+</blockquote>
+<p><strong>After</strong></p>
+<blockquote>
+<p><strong>Make no array that will not be kept.</strong> New memory costs more than the arithmetic done in it.</p>
+<p><strong>Check before the loop, not inside it.</strong> A check, a choice or a call for every number keeps the processor from computing several numbers at once.</p>
+<p><strong>Give the processor something to do while it waits.</strong> One long sum leaves most of it idle.</p>
+<p><strong>Work on numbers that are already in the cache.</strong> Reading them from the main memory takes many times longer.</p>
+</blockquote>
+<div class="note question"><span class="head">I am not sure</span><p>The old lines in bold are slogans, and here they may do their work: they are rules to remember, and each has its explanation beside it. The new ones say more by themselves and are harder to remember. I would keep the new ones, but this one is a matter of taste.</p>
+</div>
+<h3 class="numbered" id="on-a-gpu">On a GPU</h3>
+<p><strong>Before</strong></p>
+<blockquote>
+<p>The last column of the Mac's picture has all there is to know. A GPU likes one large piece of work, and dislikes being asked often:</p>
+</blockquote>
+<p><strong>After</strong></p>
+<blockquote>
+<p>A GPU is fast with one large piece of work. On the Mac:</p>
+</blockquote>
+<div class="note done"><span class="head">Clearer now</span><p>A GPU does not like or dislike anything. The second half of the old sentence is now beside the example that shows it: &quot;Asking the GPU many times takes longer than computing ten numbers each time.&quot;</p>
+</div>
+<h3 class="numbered" id="why-the-fastest-run-counts">Why the fastest run counts</h3>
+<p><strong>Before</strong></p>
+<blockquote>
+<p><strong>The passes differ.</strong> For the typical program the slowest pass took 29% longer than the fastest, and for one in ten more than 74%. That is why a cell takes the fastest run of each side, and why a difference under a quarter is written <em>=</em>.</p>
+</blockquote>
+<p><strong>After</strong></p>
+<blockquote>
+<p><strong>Times vary.</strong> In the cloud, over all the timings, the slowest of the 5 passes took 29% longer than the fastest in the middle case, and over 74% longer in one case of ten. A cell compares only the fastest runs, because the slower ones may have been held up by other people's work on the machine. Differences under a quarter may still be chance, so we write them <em>=</em>.</p>
+</blockquote>
+<div class="note question"><span class="head">I am not sure</span><p>The numbers are right now: the 29% was over all the timings, not for the typical program. But no source says why the limit is a quarter. &quot;May still be chance&quot; is the rewriter's reading of the old &quot;that is why&quot;.</p>
+</div>
+<h2 class="numbered" id="a-memory-checker-and-the-bytes-a-failure-kept"><span class="num"></span>A memory checker, and the bytes a failure kept</h2>
+<p><a href="https://pietroppeter.github.io/narry/devlog/a-memory-checker/">The page now on the site</a> · <a href="https://raw.githack.com/pietroppeter/narry/1a52fbef1c45dd8fef58cf958fc5252c2ce17813/docs/devlog/a-memory-checker/index.html?review">the new page</a></p>
+<h3 class="numbered" id="how-the-post-begins">How the post begins</h3>
+<p><strong>Before</strong></p>
+<blockquote>
+<p>Pietro found lengi, a new tool by Jan Mojzisek that looks for errors of memory in Nimony programs, and asked whether narry should be checked with it. It should.</p>
+<p><strong>It found a leak in narry.</strong> On Nim 2, an operation that a backend refuses kept 32 bytes, every time. It is fixed.</p>
+</blockquote>
+<p><strong>After</strong></p>
+<blockquote>
+<p>narry, our array library for Nim, had a memory leak on Nim 2: when an operation was refused, 32 bytes of memory were never given back. We found the leak with lengi, a new tool by Jan Mojzisek. It checks programs in Nim 2 and in Nimony, the new Nim compiler, and narry compiles with both. Pietro, narry's author, asked whether we should use it.</p>
+<p>The leak is fixed. Its cause was one line, repeated in 19 procedures, and a test now checks that failures keep no memory.</p>
+</blockquote>
+<div class="note question"><span class="head">I am not sure</span><p>The new text tells a stranger what narry, lengi and Nimony are, and begins with what happened. The old one is a better story: you found a tool, asked a question, and got a short answer. &quot;It should.&quot; is lost.</p>
+</div>
+<h3 class="numbered" id="why-the-memory-was-lost">Why the memory was lost</h3>
+<p><strong>Before</strong></p>
+<blockquote>
+<p>In one line, Nim 2 first asks for the memory of <code>Outer</code>, then calls <code>made</code> to fill it. When <code>made</code> raises, the procedure is left at once, and the new <code>Outer</code> has no name yet: nothing is there to give it back. In two lines, <code>made</code> comes first, and when it fails there is no <code>Outer</code> to lose.</p>
+</blockquote>
+<p><strong>After</strong></p>
+<blockquote>
+<p>In <code>inOneLine</code>, Nim 2 first reserves the memory for the new <code>Outer</code>, and then calls <code>made</code> to get the value of its field. When <code>made</code> raises the error, the program leaves <code>inOneLine</code> at once. The new <code>Outer</code> has not been assigned to any variable yet, so Nim 2 does not give its memory back.</p>
+<p>In <code>inTwoLines</code>, <code>made</code> is called first. When it fails, no <code>Outer</code> has been made yet, so there is nothing to lose.</p>
+</blockquote>
+<div class="note done"><span class="head">Clearer now</span><p>&quot;Has no name yet: nothing is there to give it back&quot; was a puzzle. The new text says which step comes first, and names the two procedures of the example.</p>
+</div>
+<h3 class="numbered" id="nineteen-procedures">Nineteen procedures</h3>
+<p><strong>Before</strong></p>
+<blockquote>
+<p>narry writes one procedure for each request to a backend, and 19 of them had the one line. This is one of them, before and after:</p>
+</blockquote>
+<p><strong>After</strong></p>
+<blockquote>
+<p>For each kind of request to a backend, such as an operation on two arrays, narry has one procedure. In 19 of these procedures, the call to the backend was inside a constructor. This is one of them, before the change. <code>Array</code>, the type of narry's arrays, is a <code>ref object</code>, as <code>Outer</code> is. Its field <code>bk</code> says which backend the array uses, here the CPU's, and <code>cpu</code> holds that backend's own array. <code>binaryOn</code> computes the operation <code>op</code> on the arrays <code>a</code> and <code>b</code>, and it is the call that can fail:</p>
+</blockquote>
+<div class="note question"><span class="head">I am not sure</span><p>Every name in the code is explained now. It is also seven sentences in a row before two lines of code, the heaviest place of the three posts. A reader who has understood the small example may not need all of it.</p>
+</div>
+<h3 class="numbered" id="what-a-leak-does">What a leak does</h3>
+<p><strong>Before</strong></p>
+<blockquote>
+<p>A leak never gives a wrong number. The program grows, until the computer has no more to give.</p>
+</blockquote>
+<p><strong>After</strong></p>
+<blockquote>
+<p>A leak gives no wrong number, but the program uses more and more memory.</p>
+</blockquote>
+<div class="note warning"><span class="head">The old text is better here</span><p>Nothing was unclear in the old text, and it said how the story ends. The new one is flatter. I would write: &quot;A leak gives no wrong number, but the program uses more and more memory, until there is none left.&quot;</p>
+</div>
+<h3 class="numbered" id="bugs-on-purpose">Bugs on purpose</h3>
+<p><strong>Before</strong></p>
+<blockquote>
+<p>A tool that finds nothing may be a good sign, or a blind tool. So we changed one line of narry at a time, on Nim 2, and ran the same tests under each.</p>
+</blockquote>
+<p><strong>After</strong></p>
+<blockquote>
+<p>A tool that finds nothing may miss errors. So we put bugs into copies of narry, one small change at a time, on Nim 2, and ran three of narry's test files without a tool and under each one. For the fourth bug we ran a short program instead.</p>
+</blockquote>
+<div class="note info"><span class="head">Comment</span><p>The second sentence is better, and is now correct: they were three test files, and for one bug a short program. The first lost something. I would write: &quot;When a tool finds nothing, either there is nothing to find, or the tool misses errors.&quot;</p>
+</div>
+<h3 class="numbered" id="the-two-older-tools-on-nimony">The two older tools on Nimony</h3>
+<p><strong>Before</strong></p>
+<blockquote>
+<p><strong>On Nimony only lengi sees anything.</strong> Nimony has an allocator of its own, and the other two cannot look inside it.</p>
+</blockquote>
+<p><strong>After</strong></p>
+<blockquote>
+<p>On Nimony, only lengi saw a write past the end of a piece of memory, an error that we put in to try the tools. The other two learn about pieces of memory only from calls to <code>malloc</code>, C's function to ask for memory, and a Nimony program does not call it for each piece. Nim 2 has a switch that makes it do so.</p>
+</blockquote>
+<div class="note done"><span class="head">Clearer now</span><p>&quot;Only lengi sees anything&quot; said more than we tried, which was one error. &quot;Cannot look inside it&quot; is now a reason that can be checked. This is a lot of detail for the first lines of a post, though.</p>
+</div>
+<h2 class="numbered" id="the-corrected-facts"><span class="num"></span>The corrected facts</h2>
+<p>In the chat I said about fifteen. Counted one by one they are more. Here are 20, and some of them were only imprecise words. The agents that rewrote and checked the posts found them, by comparing the texts with the data. The files are in the folder of each post, <code>docs/devlog/data/&lt;post&gt;/</code>, unless the table says otherwise.</p>
+<h3 class="numbered" id="in-guess-the-digit-you-draw">In Guess the digit you draw</h3>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>The old text said</th>
+<th>The new text says</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One model got 96 of 100 on its own digits, then 58 on drawn ones</td>
+<td>Two models of the same kind: the first learnt from 1200 digits, the second from all 1797</td>
+<td><code>draw_them.py</code></td>
+</tr>
+<tr>
+<td>The digit is stretched &quot;to one size&quot;</td>
+<td>A very narrow digit, such as a 1, stays narrow</td>
+<td><code>guess.py</code></td>
+</tr>
+<tr>
+<td>&quot;It needs 338 MB of memory&quot;</td>
+<td>Python was using 338 MB after learning twice, from narry's arrays and from NumPy's</td>
+<td><code>speed.mjs</code></td>
+</tr>
+<tr>
+<td>&quot;The lines&quot; have shape <code>(n, 1, 2)</code></td>
+<td>The starts of the lines do</td>
+<td>the code on the page</td>
+</tr></tbody></table></div>
+<h3 class="numbered" id="in-how-fast-is-narry">In How fast is narry?</h3>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>The old text said</th>
+<th>The new text says</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The size of the array matters more than the kind of operation</td>
+<td>Both matter</td>
+<td><code>cloud.json</code></td>
+</tr>
+<tr>
+<td>At a thousand numbers narry is close to NumPy</td>
+<td>0.99 times NumPy's time in the cloud, 0.79 on the Mac</td>
+<td><code>cloud.json</code>, <code>mac.json</code></td>
+</tr>
+<tr>
+<td>Large arrays in Python cost what they cost in Nim</td>
+<td>For some programs: <em>Matrix product</em> 6.0 and 5.9 ms, but <em>Standardise a table</em> 35 and 14</td>
+<td><code>whole_cloud.json</code></td>
+</tr>
+<tr>
+<td>With all of NumPy's threads, only two programs change</td>
+<td><em>500 equations</em> and <em>Scores to chances</em> become faster too, <em>Regression by hand</em> slower</td>
+<td><code>whole_cloud.json</code></td>
+</tr>
+<tr>
+<td>The programs give the same answers on all twelve versions</td>
+<td>Within rounding, on the versions that could run them, and <em>Fit ten classes</em> was not compared</td>
+<td><code>history.py</code></td>
+</tr>
+<tr>
+<td>The history has &quot;each release&quot;</td>
+<td>It has four: 0.1.1 is missing</td>
+<td><code>history.py</code>, <code>CHANGELOG.md</code></td>
+</tr>
+<tr>
+<td>Nimony takes &quot;sometimes nearly twice&quot; Nim 2's time</td>
+<td>Sometimes about twice, and on the Mac 3.4 times for <em>Game of life</em></td>
+<td><code>whole_cloud.json</code>, <code>whole_mac.json</code></td>
+</tr>
+<tr>
+<td>29% between passes is for the typical program</td>
+<td>It is the middle case over all the timings</td>
+<td><code>whole_cloud.json</code></td>
+</tr>
+<tr>
+<td>5.2 times as long on the second day, for &quot;the same programs&quot;</td>
+<td>For the ten programs that could run then</td>
+<td><code>history.json</code></td>
+</tr>
+<tr>
+<td>0.92 times NumPy's time on the GPU, for &quot;the typical program&quot;</td>
+<td>For the thirteen that a GPU can run, in <code>float32</code></td>
+<td><code>whole_mac.json</code></td>
+</tr>
+<tr>
+<td>&quot;The other ways cost more, for a reason each&quot;</td>
+<td>Nimony, Python and a browser are slower. For Nimony nobody has looked into the reason</td>
+<td>the post itself</td>
+</tr></tbody></table></div>
+<h3 class="numbered" id="in-a-memory-checker">In A memory checker</h3>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>The old text said</th>
+<th>The new text says</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lengi's guide says 20 to 90 times slower</td>
+<td>lengi's README says it</td>
+<td>lengi at commit <code>f9f19b7</code></td>
+</tr>
+<tr>
+<td>We changed one line at a time and ran the same tests</td>
+<td>One small change at a time, three test files, and for one bug a short program</td>
+<td><code>planted.py</code></td>
+</tr>
+<tr>
+<td>The comparison with NumPy finds the wrong diagonal</td>
+<td>One of narry's own tests, on where a diagonal lies in memory</td>
+<td><code>planted.json</code></td>
+</tr>
+<tr>
+<td>The program fails a thousand times</td>
+<td>Once, and then a thousand times more</td>
+<td><code>leak.nim</code></td>
+</tr>
+<tr>
+<td>&quot;One of them is faster&quot;</td>
+<td>AddressSanitizer is faster on the whole suite: 3 minutes and 6</td>
+<td><code>suite.txt</code>, <code>every_test.txt</code></td>
+</tr></tbody></table></div>
+<h2 class="numbered" id="three-questions"><span class="num"></span>Three questions</h2>
+<ol>
+<li><strong>Are the new pages clearer to you?</strong> Say also where they are not.</li>
+<li><strong>Is 25 to 29% longer fine?</strong> I recommend yes. The other way is a limit of about 10%, which leaves some explanations out.</li>
+<li><strong>Shall I do the other 157 posts in this way?</strong> I recommend yes, in groups, with one more rule that comes from this page: a sentence that is already clear stays as it is, also when it is playful.</li>
+</ol>
+</main>
+<footer><p>Written in Nim with <a href="https://github.com/pietroppeter/nimib">nimib</a> 🐳, tables by <a href="https://github.com/pietroppeter/tabelline">tabelline</a>. The code on this page ran when it was built from <a href="https://github.com/pietroppeter/narry/blob/main/docs/three_rewrites.nim">docs/three_rewrites.nim</a>.</p><p>Measured against the <a href="https://data-apis.org/array-api/2025.12/">Array API standard</a> 2025.12 and NumPy 2.5.5, on Nim 2.4.4 and <a href="https://github.com/nim-lang/nimony/tree/fe5005270c3d59d462bc16711a6221a18c73f2ae">Nimony</a> at <code>fe50052</code> (26 December 2026). Programs written with it are measured against scikit-learn 1.10.0 and SciPy 1.18.1.</p>
+<p>narry is an independent experiment by Pietro Peterlongo with Claude. It is not affiliated with the Consortium for Python Data API Standards, NumPy, SciPy, scikit-learn or the Nim project.</p>
+<details class="fold source"><summary>Show the nimib source of this page</summary><pre><code class="nohighlight nim hljs"><span class="hljs-comment">## Three posts, before and after, docs/three-rewrites/index.html: a page to review, with the review open. Not part of the site.</span>
+<span class="hljs-keyword">import</span> std/strutils
+<span class="hljs-keyword">import</span> nimib
+<span class="hljs-keyword">import</span> blocks
+
+nbInit
+nb.doc.filename = docsDir / <span class="hljs-string">&quot;three-rewrites&quot;</span> / <span class="hljs-string">&quot;index.html&quot;</span>
+nb.usePage(section = <span class="hljs-string">&quot;Review&quot;</span>, title = <span class="hljs-string">&quot;Three posts, before and after · narry&quot;</span>, homeHref = <span class="hljs-string">&quot;../&quot;</span>,
+           description = <span class="hljs-string">&quot;The passages that changed most in three rewritten posts, with comments.&quot;</span>)
+
+<span class="hljs-keyword">const</span> preview = <span class="hljs-string">&quot;https://raw.githack.com/pietroppeter/narry/1a52fbef1c45dd8fef58cf958fc5252c2ce17813/docs/devlog/&quot;</span>
+<span class="hljs-keyword">const</span> live = <span class="hljs-string">&quot;https://pietroppeter.github.io/narry/devlog/&quot;</span>
+
+<span class="hljs-keyword">proc</span> quoted(s: <span class="hljs-built_in">string</span>): <span class="hljs-built_in">string</span> =
+  <span class="hljs-keyword">for</span> line <span class="hljs-keyword">in</span> s.strip.splitLines: <span class="hljs-literal">result</span>.add <span class="hljs-string">&quot;&gt; &quot;</span> &amp; line &amp; <span class="hljs-string">&quot;</span><span class="hljs-meta">\n</span><span class="hljs-string">&quot;</span>
+
+<span class="hljs-keyword">template</span> compare(title, old, now: <span class="hljs-built_in">string</span>) =
+  nbText: <span class="hljs-string">&quot;### &quot;</span> &amp; title &amp; <span class="hljs-string">&quot;</span><span class="hljs-meta">\n</span><span class="hljs-meta">\n</span><span class="hljs-string">**Before**</span><span class="hljs-meta">\n</span><span class="hljs-meta">\n</span><span class="hljs-string">&quot;</span> &amp; quoted(old) &amp; <span class="hljs-string">&quot;</span><span class="hljs-meta">\n</span><span class="hljs-string">**After**</span><span class="hljs-meta">\n</span><span class="hljs-meta">\n</span><span class="hljs-string">&quot;</span> &amp; quoted(now)
+
+<span class="hljs-keyword">template</span> better(s: <span class="hljs-built_in">string</span>) = nbNote s, nkDone, <span class="hljs-string">&quot;Clearer now&quot;</span>
+<span class="hljs-keyword">template</span> same(s: <span class="hljs-built_in">string</span>) = nbNote s, nkInfo, <span class="hljs-string">&quot;Comment&quot;</span>
+<span class="hljs-keyword">template</span> worse(s: <span class="hljs-built_in">string</span>) = nbNote s, nkWarning, <span class="hljs-string">&quot;The old text is better here&quot;</span>
+<span class="hljs-keyword">template</span> unsure(s: <span class="hljs-built_in">string</span>) = nbNote s, nkQuestion, <span class="hljs-string">&quot;I am not sure&quot;</span>
+
+nbTitle <span class="hljs-string">&quot;&quot;</span>, <span class="hljs-string">&quot;Three posts, before and after&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+The passages that changed most in the three rewritten posts, the old text above the new, each with a comment by Claude. The new texts are not on the site yet.
+&quot;&quot;&quot;</span>
+
+nbText: <span class="hljs-string">&quot;&quot;&quot;
+**How to use this page.** Press **Talk** in the bar at the bottom and say what you think while you scroll, or select a text and comment on it. At the end press **Export** and paste the text in the chat. You can name a passage by its number, such as *2.3*.
+
+The colour of a comment says what I think of the change: *Clearer now*, *The old text is better here*, *I am not sure*, or a plain *Comment*.
+
+This is a choice, not everything: 185 paragraphs, captions and table cells changed at least a little, and here are 19 passages. I looked for the largest changes, and for the ones that may be worse.
+&quot;&quot;&quot;</span>
+
+nbText: <span class="hljs-string">&quot;## Guess the digit you draw</span><span class="hljs-meta">\n</span><span class="hljs-meta">\n</span><span class="hljs-string">[The page now on the site](&quot;</span> &amp; live &amp; <span class="hljs-string">&quot;guess-the-digit-you-draw/) · [the new page](&quot;</span> &amp; preview &amp; <span class="hljs-string">&quot;guess-the-digit-you-draw/index.html?review)&quot;</span>
+
+compare <span class="hljs-string">&quot;Why the first version failed&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+scikit-learn comes with 1797 handwritten digits, in just this form. It is the obvious place to learn from, and a model does well there: it learns from 1200 of them and gets 96 of 100 of the others right.
+
+Then we gave it digits drawn as you draw them, stroke by stroke. It got 58 of 100 right.
+&quot;&quot;&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+scikit-learn comes with 1797 handwritten digits. They are 8 by 8 pictures too, so they were the obvious choice. A model that learnt from 1200 of them got 96 of 100 of the others right.
+
+Then the same kind of model learnt from all 1797, and we tested it on digits drawn stroke by stroke, like yours. They come from MNIST: Edwin de Jong turned its pictures back into pen strokes, each a list of points. We drew 8000 of these digits with the code that draws yours, and the model got 58 of 100 right.
+&quot;&quot;&quot;</span>
+better <span class="hljs-string">&quot;&quot;&quot;
+&quot;In just this form&quot; pointed at an earlier section, and the old text did not say where the drawn digits came from. The new text says both. It also corrects a fact: the 96 and the 58 came from two models of the same kind, not from one. The price is a longer passage, and the drop from 96 to 58 is less sudden.
+&quot;&quot;&quot;</span>
+
+compare <span class="hljs-string">&quot;The two reasons that were left&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+One in five is still wrong. Those 1797 digits were written by only 13 people, in Istanbul, in the 1990s. Others write their 1 and their 7 in other ways. And our pen is not their scanner.
+&quot;&quot;&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+The other 20 were still wrong, and two differences were left. The 1797 digits were written by only 13 people, in Istanbul, in the 1990s, and other people may write their 1 and their 7 in other ways. Also, they were scanned from paper, while the page draws your strokes itself.
+&quot;&quot;&quot;</span>
+better <span class="hljs-string">&quot;&quot;&quot;
+&quot;Our pen is not their scanner&quot; was an image that the reader had to work out. &quot;May write&quot; is weaker on purpose: nobody measured it.
+&quot;&quot;&quot;</span>
+
+compare <span class="hljs-string">&quot;What the model adds with products&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+**PolynomialFeatures** adds every product of two of them. Now the model can say *ink here and ink there*, not only *ink here*.
+&quot;&quot;&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+**PolynomialFeatures** adds every product of two of these numbers. So the model can use that two patterns appear together, and not only each one alone.
+&quot;&quot;&quot;</span>
+worse <span class="hljs-string">&quot;&quot;&quot;
+The new text is more exact, because the products are of patterns and not of squares. But &quot;can use that two patterns appear together&quot; is clumsy, and the old picture was easy to remember. I would write: &quot;So the model can react when two patterns appear together, and not only to each one alone.&quot;
+&quot;&quot;&quot;</span>
+
+compare <span class="hljs-string">&quot;How a drawing becomes numbers&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+There is no loop. The 1024 squares have shape `(1, 1024, 2)` and the lines `(n, 1, 2)`, so broadcasting compares every square with every line. `along` is how far along the line the nearest point is, from 0 to 1.
+&quot;&quot;&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+The 1024 squares have shape `(1, 1024, 2)` and the starts of the lines `(n, 1, 2)`, so broadcasting compares every square with every line. `way` goes from the start of a line to its end, and `along` says how far along it the nearest point is, from 0 to 1.
+&quot;&quot;&quot;</span>
+worse <span class="hljs-string">&quot;&quot;&quot;
+The new text explains `way`, which the old one did not. But it lost &quot;There is no loop&quot;, which was the point of the code for somebody who knows NumPy. I would put it back: &quot;The code has no loop.&quot;
+&quot;&quot;&quot;</span>
+
+compare <span class="hljs-string">&quot;Can its doubts be trusted?&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+Its doubts can be trusted. When it says 9 in 10, it is right about 9 times in 10.
+&quot;&quot;&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+You can trust how sure it says it is. When it gives its guess a chance of about 9 in 10, the guess is right about 9 times in 10.
+&quot;&quot;&quot;</span>
+same <span class="hljs-string">&quot;&quot;&quot;
+The old first sentence is shorter and easy to remember. The new one says what is meant literally. &quot;It&quot; is still the model, named two lines above.
+&quot;&quot;&quot;</span>
+
+compare <span class="hljs-string">&quot;A lesson at the end&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+**Test on data from somewhere else.** 96 of 100 at home was 58 abroad. This is now a guideline for side quests.
+&quot;&quot;&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+**Test a model on data from another source.** Two fits of the same kind of model got 96 of 100 right on digits from their own collection, and 58 on drawn ones. The guidelines for our side quests, playful projects such as this one, now ask for such a test.
+&quot;&quot;&quot;</span>
+better <span class="hljs-string">&quot;&quot;&quot;
+You marked a sentence with the same &quot;at home&quot; and &quot;abroad&quot; as not clear in the milestone post.
+&quot;&quot;&quot;</span>
+
+compare <span class="hljs-string">&quot;Why not a logistic regression&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+**Nothing was missing.** The model, the correction and the drawing use only what narry has, and scikit-learn needed no change. A logistic regression would have been the first choice, but in scikit-learn 1.8, the one Pyodide has, it does not take other libraries' arrays yet.
+&quot;&quot;&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+**narry had every function that this needed**, for the model, the correction and the drawing, and scikit-learn needed no change. The idea for this page came from our logistic regression, a model that gives each square a weight for each digit, so it would have been the first choice. But Pyodide, the page's Python, has scikit-learn 1.8, where it does not take other libraries' arrays yet.
+&quot;&quot;&quot;</span>
+unsure <span class="hljs-string">&quot;&quot;&quot;
+The old text gave no reason for &quot;the first choice&quot;. The new one gives one, from the roadmap: this page was proposed by the post on logistic regression. That this was *the* reason is a guess of the agent that rewrote the post, and the text does not say so. I would take the reason out and keep what a logistic regression is.
+&quot;&quot;&quot;</span>
+
+nbText: <span class="hljs-string">&quot;## How fast is narry?</span><span class="hljs-meta">\n</span><span class="hljs-meta">\n</span><span class="hljs-string">[The page now on the site](&quot;</span> &amp; live &amp; <span class="hljs-string">&quot;how-fast-is-narry/) · [the new page](&quot;</span> &amp; preview &amp; <span class="hljs-string">&quot;how-fast-is-narry/index.html?review)&quot;</span>
+
+compare <span class="hljs-string">&quot;The first lines&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+**It was not born fast.** The same programs, on the library as it was on its second day, take 5.2 times as long as now on C, and 4.9 times in a browser.
+&quot;&quot;&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+**narry was slow at first.** Of the 10 programs that the library of its second day could run, the typical one took 5.2 times as long as now when compiled to C, and 4.9 times as long in a browser.
+&quot;&quot;&quot;</span>
+same <span class="hljs-string">&quot;&quot;&quot;
+The new text is literal, and corrects a fact: only ten of the fourteen programs ran on the library of the second day. It is also heavier to read than the old one.
+&quot;&quot;&quot;</span>
+
+compare <span class="hljs-string">&quot;Kinds of operations&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+The columns say more than the rows. At ten numbers what counts is the price of a call, and a call in compiled Nim is cheaper than one from Python. At a thousand the loops count, and ours are close. At a million, in the cloud, NumPy's wide registers and years of care show: the typical operation of ours takes 1.4 times as long, and only 1.1 times when NumPy may not use them.
+&quot;&quot;&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+How narry compares with NumPy depends on the size of the array and on the kind of operation. On arrays of 10 numbers, the typical operation is faster in narry. Almost all the time is then the cost of calling the function, and a call in compiled Nim costs less than one from Python. On arrays of 1,000 numbers, most of the time is spent in the loops that do the arithmetic. There the typical operation takes narry 0.99 times as long as NumPy in the cloud, and 0.79 times on the Mac.
+
+On arrays of 1,000,000 numbers, the result depends on the machine. In the cloud, the typical operation takes narry 1.4 times as long as NumPy. The difference comes mostly from the processor's wide registers, which hold eight numbers there, and NumPy has loops made for them. With those turned off, narry took 1.1 times as long as NumPy.
+&quot;&quot;&quot;</span>
+better <span class="hljs-string">&quot;&quot;&quot;
+This is the passage that you ranked, and the version you liked best (A3) is the base of the new text. It is not word for word that version any more. Its first sentence said that the size matters more than the kind of operation, as the old text does, and the data of the post says otherwise. &quot;Loops written by hand over many years&quot; is gone too, because we have no source for it.
+&quot;&quot;&quot;</span>
+
+compare <span class="hljs-string">&quot;Two of the six steps&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+**Every loop over plain rows.** Check the whole walk once, before it starts, and then let the loop run over plain numbers with no question inside.
+
+**A table times a vector.** A sum waits for itself. Take several rows together, each with its own sum.
+&quot;&quot;&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+**Every loop over plain rows.** This step rewrote the loops of the library. narry now checks once, before a loop starts, that every place it will visit is inside the array. Nothing is checked inside it.
+
+**A table times a vector.** This product makes one sum for each row of the table. In a sum, each addition needs the result of the one before, so the processor waits. narry now computes the sums of several rows together, and works on one while another waits.
+&quot;&quot;&quot;</span>
+better <span class="hljs-string">&quot;&quot;&quot;
+&quot;The walk&quot;, &quot;no question inside&quot; and &quot;a sum waits for itself&quot; were clear only to whoever wrote those loops. The bold names stay, because they are the titles of other posts.
+&quot;&quot;&quot;</span>
+
+compare <span class="hljs-string">&quot;The ideas under the steps&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+**Do not make what nobody will keep.** Memory that is new costs more than the arithmetic done in it.
+
+**Ask before the loop, not in it.** A check, a guess or a call for every number keeps the processor from taking several at once.
+
+**Do not wait.** A sum that needs the sum before it leaves most of the processor idle.
+
+**Use what is near.** Numbers in the first cache come many times sooner than numbers in memory.
+&quot;&quot;&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+**Make no array that will not be kept.** New memory costs more than the arithmetic done in it.
+
+**Check before the loop, not inside it.** A check, a choice or a call for every number keeps the processor from computing several numbers at once.
+
+**Give the processor something to do while it waits.** One long sum leaves most of it idle.
+
+**Work on numbers that are already in the cache.** Reading them from the main memory takes many times longer.
+&quot;&quot;&quot;</span>
+unsure <span class="hljs-string">&quot;&quot;&quot;
+The old lines in bold are slogans, and here they may do their work: they are rules to remember, and each has its explanation beside it. The new ones say more by themselves and are harder to remember. I would keep the new ones, but this one is a matter of taste.
+&quot;&quot;&quot;</span>
+
+compare <span class="hljs-string">&quot;On a GPU&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+The last column of the Mac's picture has all there is to know. A GPU likes one large piece of work, and dislikes being asked often:
+&quot;&quot;&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+A GPU is fast with one large piece of work. On the Mac:
+&quot;&quot;&quot;</span>
+better <span class="hljs-string">&quot;&quot;&quot;
+A GPU does not like or dislike anything. The second half of the old sentence is now beside the example that shows it: &quot;Asking the GPU many times takes longer than computing ten numbers each time.&quot;
+&quot;&quot;&quot;</span>
+
+compare <span class="hljs-string">&quot;Why the fastest run counts&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+**The passes differ.** For the typical program the slowest pass took 29% longer than the fastest, and for one in ten more than 74%. That is why a cell takes the fastest run of each side, and why a difference under a quarter is written *=*.
+&quot;&quot;&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+**Times vary.** In the cloud, over all the timings, the slowest of the 5 passes took 29% longer than the fastest in the middle case, and over 74% longer in one case of ten. A cell compares only the fastest runs, because the slower ones may have been held up by other people's work on the machine. Differences under a quarter may still be chance, so we write them *=*.
+&quot;&quot;&quot;</span>
+unsure <span class="hljs-string">&quot;&quot;&quot;
+The numbers are right now: the 29% was over all the timings, not for the typical program. But no source says why the limit is a quarter. &quot;May still be chance&quot; is the rewriter's reading of the old &quot;that is why&quot;.
+&quot;&quot;&quot;</span>
+
+nbText: <span class="hljs-string">&quot;## A memory checker, and the bytes a failure kept</span><span class="hljs-meta">\n</span><span class="hljs-meta">\n</span><span class="hljs-string">[The page now on the site](&quot;</span> &amp; live &amp; <span class="hljs-string">&quot;a-memory-checker/) · [the new page](&quot;</span> &amp; preview &amp; <span class="hljs-string">&quot;a-memory-checker/index.html?review)&quot;</span>
+
+compare <span class="hljs-string">&quot;How the post begins&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+Pietro found lengi, a new tool by Jan Mojzisek that looks for errors of memory in Nimony programs, and asked whether narry should be checked with it. It should.
+
+**It found a leak in narry.** On Nim 2, an operation that a backend refuses kept 32 bytes, every time. It is fixed.
+&quot;&quot;&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+narry, our array library for Nim, had a memory leak on Nim 2: when an operation was refused, 32 bytes of memory were never given back. We found the leak with lengi, a new tool by Jan Mojzisek. It checks programs in Nim 2 and in Nimony, the new Nim compiler, and narry compiles with both. Pietro, narry's author, asked whether we should use it.
+
+The leak is fixed. Its cause was one line, repeated in 19 procedures, and a test now checks that failures keep no memory.
+&quot;&quot;&quot;</span>
+unsure <span class="hljs-string">&quot;&quot;&quot;
+The new text tells a stranger what narry, lengi and Nimony are, and begins with what happened. The old one is a better story: you found a tool, asked a question, and got a short answer. &quot;It should.&quot; is lost.
+&quot;&quot;&quot;</span>
+
+compare <span class="hljs-string">&quot;Why the memory was lost&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+In one line, Nim 2 first asks for the memory of `Outer`, then calls `made` to fill it. When `made` raises, the procedure is left at once, and the new `Outer` has no name yet: nothing is there to give it back. In two lines, `made` comes first, and when it fails there is no `Outer` to lose.
+&quot;&quot;&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+In `inOneLine`, Nim 2 first reserves the memory for the new `Outer`, and then calls `made` to get the value of its field. When `made` raises the error, the program leaves `inOneLine` at once. The new `Outer` has not been assigned to any variable yet, so Nim 2 does not give its memory back.
+
+In `inTwoLines`, `made` is called first. When it fails, no `Outer` has been made yet, so there is nothing to lose.
+&quot;&quot;&quot;</span>
+better <span class="hljs-string">&quot;&quot;&quot;
+&quot;Has no name yet: nothing is there to give it back&quot; was a puzzle. The new text says which step comes first, and names the two procedures of the example.
+&quot;&quot;&quot;</span>
+
+compare <span class="hljs-string">&quot;Nineteen procedures&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+narry writes one procedure for each request to a backend, and 19 of them had the one line. This is one of them, before and after:
+&quot;&quot;&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+For each kind of request to a backend, such as an operation on two arrays, narry has one procedure. In 19 of these procedures, the call to the backend was inside a constructor. This is one of them, before the change. `Array`, the type of narry's arrays, is a `ref object`, as `Outer` is. Its field `bk` says which backend the array uses, here the CPU's, and `cpu` holds that backend's own array. `binaryOn` computes the operation `op` on the arrays `a` and `b`, and it is the call that can fail:
+&quot;&quot;&quot;</span>
+unsure <span class="hljs-string">&quot;&quot;&quot;
+Every name in the code is explained now. It is also seven sentences in a row before two lines of code, the heaviest place of the three posts. A reader who has understood the small example may not need all of it.
+&quot;&quot;&quot;</span>
+
+compare <span class="hljs-string">&quot;What a leak does&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+A leak never gives a wrong number. The program grows, until the computer has no more to give.
+&quot;&quot;&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+A leak gives no wrong number, but the program uses more and more memory.
+&quot;&quot;&quot;</span>
+worse <span class="hljs-string">&quot;&quot;&quot;
+Nothing was unclear in the old text, and it said how the story ends. The new one is flatter. I would write: &quot;A leak gives no wrong number, but the program uses more and more memory, until there is none left.&quot;
+&quot;&quot;&quot;</span>
+
+compare <span class="hljs-string">&quot;Bugs on purpose&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+A tool that finds nothing may be a good sign, or a blind tool. So we changed one line of narry at a time, on Nim 2, and ran the same tests under each.
+&quot;&quot;&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+A tool that finds nothing may miss errors. So we put bugs into copies of narry, one small change at a time, on Nim 2, and ran three of narry's test files without a tool and under each one. For the fourth bug we ran a short program instead.
+&quot;&quot;&quot;</span>
+same <span class="hljs-string">&quot;&quot;&quot;
+The second sentence is better, and is now correct: they were three test files, and for one bug a short program. The first lost something. I would write: &quot;When a tool finds nothing, either there is nothing to find, or the tool misses errors.&quot;
+&quot;&quot;&quot;</span>
+
+compare <span class="hljs-string">&quot;The two older tools on Nimony&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+**On Nimony only lengi sees anything.** Nimony has an allocator of its own, and the other two cannot look inside it.
+&quot;&quot;&quot;</span>, <span class="hljs-string">&quot;&quot;&quot;
+On Nimony, only lengi saw a write past the end of a piece of memory, an error that we put in to try the tools. The other two learn about pieces of memory only from calls to `malloc`, C's function to ask for memory, and a Nimony program does not call it for each piece. Nim 2 has a switch that makes it do so.
+&quot;&quot;&quot;</span>
+better <span class="hljs-string">&quot;&quot;&quot;
+&quot;Only lengi sees anything&quot; said more than we tried, which was one error. &quot;Cannot look inside it&quot; is now a reason that can be checked. This is a lot of detail for the first lines of a post, though.
+&quot;&quot;&quot;</span>
+
+nbText: <span class="hljs-string">&quot;&quot;&quot;
+## The corrected facts
+
+In the chat I said about fifteen. Counted one by one they are more. Here are 20, and some of them were only imprecise words. The agents that rewrote and checked the posts found them, by comparing the texts with the data. The files are in the folder of each post, `docs/devlog/data/&lt;post&gt;/`, unless the table says otherwise.
+
+### In Guess the digit you draw
+
+| The old text said | The new text says | Source |
+|---|---|---|
+| One model got 96 of 100 on its own digits, then 58 on drawn ones | Two models of the same kind: the first learnt from 1200 digits, the second from all 1797 | `draw_them.py` |
+| The digit is stretched &quot;to one size&quot; | A very narrow digit, such as a 1, stays narrow | `guess.py` |
+| &quot;It needs 338 MB of memory&quot; | Python was using 338 MB after learning twice, from narry's arrays and from NumPy's | `speed.mjs` |
+| &quot;The lines&quot; have shape `(n, 1, 2)` | The starts of the lines do | the code on the page |
+
+### In How fast is narry?
+
+| The old text said | The new text says | Source |
+|---|---|---|
+| The size of the array matters more than the kind of operation | Both matter | `cloud.json` |
+| At a thousand numbers narry is close to NumPy | 0.99 times NumPy's time in the cloud, 0.79 on the Mac | `cloud.json`, `mac.json` |
+| Large arrays in Python cost what they cost in Nim | For some programs: *Matrix product* 6.0 and 5.9 ms, but *Standardise a table* 35 and 14 | `whole_cloud.json` |
+| With all of NumPy's threads, only two programs change | *500 equations* and *Scores to chances* become faster too, *Regression by hand* slower | `whole_cloud.json` |
+| The programs give the same answers on all twelve versions | Within rounding, on the versions that could run them, and *Fit ten classes* was not compared | `history.py` |
+| The history has &quot;each release&quot; | It has four: 0.1.1 is missing | `history.py`, `CHANGELOG.md` |
+| Nimony takes &quot;sometimes nearly twice&quot; Nim 2's time | Sometimes about twice, and on the Mac 3.4 times for *Game of life* | `whole_cloud.json`, `whole_mac.json` |
+| 29% between passes is for the typical program | It is the middle case over all the timings | `whole_cloud.json` |
+| 5.2 times as long on the second day, for &quot;the same programs&quot; | For the ten programs that could run then | `history.json` |
+| 0.92 times NumPy's time on the GPU, for &quot;the typical program&quot; | For the thirteen that a GPU can run, in `float32` | `whole_mac.json` |
+| &quot;The other ways cost more, for a reason each&quot; | Nimony, Python and a browser are slower. For Nimony nobody has looked into the reason | the post itself |
+
+### In A memory checker
+
+| The old text said | The new text says | Source |
+|---|---|---|
+| lengi's guide says 20 to 90 times slower | lengi's README says it | lengi at commit `f9f19b7` |
+| We changed one line at a time and ran the same tests | One small change at a time, three test files, and for one bug a short program | `planted.py` |
+| The comparison with NumPy finds the wrong diagonal | One of narry's own tests, on where a diagonal lies in memory | `planted.json` |
+| The program fails a thousand times | Once, and then a thousand times more | `leak.nim` |
+| &quot;One of them is faster&quot; | AddressSanitizer is faster on the whole suite: 3 minutes and 6 | `suite.txt`, `every_test.txt` |
+
+## Three questions
+
+1. **Are the new pages clearer to you?** Say also where they are not.
+2. **Is 25 to 29% longer fine?** I recommend yes. The other way is a limit of about 10%, which leaves some explanations out.
+3. **Shall I do the other 157 posts in this way?** I recommend yes, in groups, with one more rule that comes from this page: a sentence that is already clear stays as it is, also when it is playful.
+&quot;&quot;&quot;</span>
+
+nbSave
+</code></pre></details></footer><script>
+(function () {
+  var root = document.documentElement;
+  var b = document.querySelector('button.look');
+  if (!b) return;
+  function show() {
+    var dark = root.dataset.look === 'dark';
+    b.textContent = dark ? '☀' : '☾';
+    b.setAttribute('aria-label', dark ? 'Switch to the light look' : 'Switch to the dark look');
+  }
+  b.hidden = false;
+  b.addEventListener('click', function () {
+    root.dataset.look = root.dataset.look === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('narry-look', root.dataset.look); } catch (e) {}
+    show();
+  });
+  show();
+})();
+(function () {
+  // a link to something inside a closed fold (nbFold), or to the folded contents, opens it, then goes there
+  var folds = 'details.fold, details.toc';
+  function reveal() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    var shut = false;
+    for (var d = el.closest(folds); d; d = d.parentElement && d.parentElement.closest(folds)) {
+      if (!d.open) { d.open = true; shut = true; }
+    }
+    if (shut) el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', reveal);
+  reveal();
+})();
+</script>
+</body>
