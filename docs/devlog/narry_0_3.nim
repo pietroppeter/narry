@@ -17,6 +17,8 @@ let before = release["before"]
 let (done, wanted) = (release["done"].getInt, release["wanted"].getInt)
 const speeds = docsDir / "devlog" / "data" / "how_fast_is_narry"
 let (cloud, mac) = (readBench(speeds / "whole_cloud.json"), readBench(speeds / "whole_mac.json"))
+let gpuTimes = parseFile(docsDir / "devlog" / "data" / "arrays_on_a_gpu_from_python" / "mac.json")["ms"]
+proc gpuMs(where, what: string): string = wholeNumber(gpuTimes[where][what].getFloat)
 proc typical(b: Bench; way: string; dtype = "float64"): string = short(b.wholeTypical((way, dtype, "numpy", "", "")))
 
 nbText: &"""
@@ -30,8 +32,8 @@ nimble install narry
 pip install narry
 ```
 
-- **It is complete**: {done} of the {wanted} names of the standard, linear algebra and Fourier transforms included. The last one makes no sense in Nim.
-- **One version for Nim and for Python**, tried on five systems before it was released. scikit-learn's {release["learn"].getInt} tests for arrays that are not NumPy's pass on it.
+- **It is complete**: {done} of the {wanted} names of the standard, linear algebra and Fourier transforms included. The last one, `__array_namespace__`, makes no sense in Nim: a Python program uses it to ask an array for its library.
+- **One release for Nim and for Python**, with one number, tried before it came out on five systems: Linux and macOS, each on Intel and on ARM processors, and Windows. The machine learning library scikit-learn has {release["learn"].getInt} tests with arrays that are not NumPy's, and they pass with narry's.
 - **Arrays on a GPU**, from Nim, from Python and in a web page.
 - **Your own function** of one number, for every number of an array: `vectorize`.
 - **Nothing to change** in a program written for 0.2.
@@ -47,9 +49,9 @@ nbToc("Contents", true)
 nbText: &"""
 ## Complete
 
-*Complete* means two things here. Every function of the standard is there, and somebody who wants an array can have it without knowing how narry is made.
+*Complete* means two things here. Every function of the standard is there, and anybody can install narry with one command, for Nim or for Python, and use it without knowing how it is made.
 
-It does not mean finished. Names can still change until 1.0, and what changes them now is what people say who use it. The milestone's post, [Complete, for Nim and for Python](../milestone-seven/), has the proof: narry installed from nothing on Linux, macOS and Windows.
+It does not mean finished. Names can still change until 1.0, and from now on that depends first on what the people who use narry tell us. The post [Complete, for Nim and for Python](../milestone-seven/) has the proof: narry installed on Linux, macOS and Windows machines that had no copy of it.
 
 ## Python
 
@@ -61,11 +63,11 @@ b = ny.asarray([4.0, 7.0])
 print(ny.linalg.solve(x, b))        # [1.0, 2.0]
 ```
 
-It is the same library behind it, compiled from Nim, and it came with [0.2.1](../narry-0-2/#0-2-1-a-day-later-python-and-a-gpu). New since then:
+It is the same library behind it, compiled from Nim. The Python package came with [0.2.1](../narry-0-2/#0-2-1-a-day-later-python-and-a-gpu), a day after 0.2. What there is for Python now:
 
-- **More than the standard**: random numbers that are NumPy's for the same seed, `ny.draw`, two solvers for triangles, `ny.bincount` ([More of narry in Python](../more-of-narry-in-python/)).
-- **It runs in a web page**, in [PyScript](https://pyscript.net/), with `"packages": ["narry"]` ([narry in PyScript](../narry-in-pyscript/)).
-- **A [playground](../../playground/)**: seven short programs to change and run, with nothing to install.
+- **More than the standard**: 0.2.1 already had random numbers that are NumPy's for the same seed, `ny.draw`, which makes a picture of an array, and two solvers for systems of equations, `solve_triangular` and `cho_solve` ([More of narry in Python](../more-of-narry-in-python/)). New in 0.3 is `ny.bincount`, which counts how many times each whole number comes.
+- **It runs in a web page**, new in 0.3, in [PyScript](https://pyscript.net/), which runs Python in the browser. The page asks for narry with `"packages": ["narry"]` ([narry in PyScript](../narry-in-pyscript/)).
+- **A [playground](../../playground/)**, new in 0.3: seven short programs to change and run, with nothing to install.
 
 [narry in Python](../../in-python/) has the rest.
 
@@ -77,10 +79,10 @@ A *GPU* is the chip that draws the screen, and it is good at doing one small thi
 x = ny.asarray(table, device="gpu", dtype=ny.float32)
 ```
 
-This needs `pip install "narry[gpu]"`. After that, scikit-learn can learn from arrays that never leave the GPU ([Arrays on a GPU, from Python](../arrays-on-a-gpu-from-python/)). In Nim it is the backend `bkGpu` ([An array in a GPU's memory](../an-array-in-a-gpu/)). In a web page it is the reader's own GPU, and `await fetch(y)` brings the numbers back while the page goes on
+This needs `pip install "narry[gpu]"`. After that, scikit-learn can learn from arrays that never leave the GPU ([Arrays on a GPU, from Python](../arrays-on-a-gpu-from-python/)). In Nim, a program built with the GPU backend chooses it with `backend = bkGpu`: a *backend* is the part of narry that holds the numbers and computes with them ([An array in a GPU's memory](../an-array-in-a-gpu/)). In a web page it is the reader's own GPU, and `await fetch(y)` brings the numbers back while the page goes on
 ([A GPU in a page](../a-gpu-in-a-page/)).
 
-It pays for large arrays and costs for small ones, and its numbers have 32 bits.
+The GPU is worth it for products of large tables: on a Mac, the product of two tables of 1,500 by 1,500 takes {gpuMs("gpu", "product")} ms on the GPU and {gpuMs("cpu", "product")} on the processor. It also helps with long formulas on large arrays. With small arrays it is slower than the processor, because the program waits for the GPU each time it reads an answer. Its numbers have 32 bits.
 
 ## Your own function
 
@@ -96,11 +98,11 @@ nbCode:
   echo vectorize(fare, asarray([0.0, 2.0, 10.0, 30.0]))
 
 nbText: &"""
-It is as fast as a loop typed by hand, on Nim 2, on Nimony and in a browser ([Every number](../every-number/)). Python has it too, as `ny.vectorize`, at Python's speed.
+It is as fast as a loop typed by hand, on Nim 2, on Nimony (the new Nim compiler) and in a browser ([Every number](../every-number/)). Python has it too, as `ny.vectorize`, at Python's speed.
 
 ## How fast it is
 
-We wrote fourteen small programs that do what people do with arrays, and ran each on every way to run narry. This is the time of the typical one, when NumPy on one thread takes 1:
+We wrote fourteen small programs that do what people do with arrays, and ran each on every way to run narry. For each program we divided narry's time by NumPy's on one thread. The table has the geometric mean of these ratios, so below 1 narry is faster. All use `float64` but the GPU, which has only `float32`. It also lacks complex numbers, so it ran thirteen programs:
 
 | | In the cloud | On a Mac |
 |---|---:|---:|
@@ -110,18 +112,18 @@ We wrote fourteen small programs that do what people do with arrays, and ran eac
 | a browser | {cloud.typical("js")} | {mac.typical("js")} |
 | the Mac's GPU, beside NumPy in `float32` | | {mac.typical("gpu", "float32")} |
 
-Small arrays are where narry wins, and large sorts are where it loses most. [How fast is narry?](../how-fast-is-narry/) has every program, and why.
+Compiled with Nim, narry is faster than NumPy on small arrays. It loses most when it sorts a large array and, on the Mac, when it multiplies two tables, which NumPy hands to Apple's own library. From Python small arrays are slow, because each call has to cross from Python to Nim. [How fast is narry?](../how-fast-is-narry/) has every program, and why.
 
 Two things became faster since 0.2:
 
-- **The product of two tables** is two to three times as fast with Nimony, and up to 1.6 times on a Mac ([The wide product, elsewhere](../the-wide-product-elsewhere/)).
+- **The product of two large tables** is two to three times as fast with Nimony on an Intel processor. With Nim 2 on a Mac it is up to 1.6 times as fast, and 2.4 times for a tall table with few columns ([The wide product, elsewhere](../the-wide-product-elsewhere/)).
 - **The largest number** of a long row of `float32` is found two to three times as fast ([The largest number](../the-largest-number/)).
 
 ## What to change in a 0.2 program
 
 **Nothing that we know of.** We ran the {release["old_examples"].getInt} examples of the user guide of 0.2.0 on this version, compiled to C and to JavaScript, and they print what they printed.
 
-One line that used to fail works now. `zeros(5)` made a row of five, and `full` wanted a list:
+One line that used to fail works now. `zeros(5)` already made a row of five zeros, but `full` wanted a list, `full([5], 0.5)`. Now a plain 5 will do:
 """
 
 nbCode:
@@ -133,13 +135,13 @@ Who tried the GPU in a web page with 0.2.1 writes `fetch` where it was `arrive`.
 ## For who does not follow the work
 
 - **[For agents using narry](../../for-agents/)**: much code is typed by a coding agent now. This is the short page one should read first, and it can be installed as a skill ([A guide for agents](../a-guide-for-agents/)).
-- **[Ready-made libraries](../../backends/)** to link, for five systems, from Nim or from C ([The library, ready made](../the-library-ready-made/)).
-- **[The build-up, replayed](../the-build-up-replayed/)**: four days in half a minute, on a slider.
-- **[What narry took](../what-narry-took/)**: the hours and the tokens, beside what we had guessed.
+- **[Ready-made libraries](../../backends/)**: narry's loops already compiled, for five systems, to link from Nim or from C ([The library, ready made](../the-library-ready-made/)).
+- **[The build-up, replayed](../the-build-up-replayed/)**: four days in half a minute, on a slider. The steps of the plan appear in the order in which they were made.
+- **[What narry took](../what-narry-took/)**: the hours and the tokens of the whole work, beside what we had guessed.
 
 ## And play
 
-Side quests since 0.2. Most of them answer a finger:
+A side quest is a small project, made for fun, that uses narry for something. These are the ones since 0.2. Most of them answer a finger:
 
 | | |
 |---|---|
@@ -149,22 +151,22 @@ Side quests since 0.2. Most of them answer a finger:
 | [What happens in a snow globe](../what-happens-in-a-snow-globe/) | why you shake a globe from the wrist |
 | [Rays through a glass ball](../rays-through-a-glass-ball/) | why a ball of glass turns the world upside down |
 | [What is a shader?](../what-is-a-shader/) | a small function that is asked for the colour of every point |
-| [A walk in the snow, made from numbers](../a-walk-made-from-numbers/) | steps in the snow from 130 numbers, and a real one among them: can you tell? |
+| [A walk in the snow, made from numbers](../a-walk-made-from-numbers/) | the sound of a walk, made from 130 numbers: can you tell it from a real recording? |
 | [Not a number, a biography](../not-a-number-a-biography/) | the number that is not equal to itself |
 | [The game of life, on a GPU](../the-game-of-life-on-a-gpu/) | 600,000 cells to draw on |
 | [A rainbow from one drop](../a-rainbow-from-one-drop/) | bend every ray, and count where they land |
 | [A playground in Python](../a-playground-in-python/) | what we made, in short programs to change |
-| [Guess the digit you draw](../guess-the-digit-you-draw/) | and which strokes convinced it |
+| [Guess the digit you draw](../guess-the-digit-you-draw/) | a model says which digit it is, and which strokes convinced it |
 | [Type a formula, see its landscape](../type-a-formula/) | hills and seas from a line of text |
-| [A map of Julia sets](../a-map-of-julia-sets/) | an explorer that goes on when the digits run out |
+| [A map of Julia sets](../a-map-of-julia-sets/) | a zoom that goes on where a `float64` runs out of digits, because one point is followed with many more |
 
 ## What it cannot do yet
 
-- **Threads.** narry's own backend uses one.
-- **Large decompositions and large sorts quickly.** NumPy borrows decades of fast code for the first, and we do not.
-- **64 bits on a GPU.** The chips we reach have none.
-- **Labels, and sparse tables**: not planned as part of the array.
-- **Newcomers' eyes.** The pages were read by the people and the programs that made them. What they leave out, only somebody new can say.
+- **Threads.** narry's own backend uses one, on purpose.
+- **Large decompositions and large sorts quickly.** A decomposition takes a table apart into simpler ones. NumPy hands that work to LAPACK, a library with decades of work in it, and narry's versions are plain Nim.
+- **64 bits on a GPU.** We reach the GPU through WebGPU, the way browsers do, and WebGPU has no numbers of 64 bits.
+- **Labels** (names for rows and columns) and **sparse tables** (which keep only the numbers that are not zero): not planned as part of the array.
+- **Newcomers' eyes.** This is about the documentation. The pages were read by the people and the programs that made them. What the pages leave out, only somebody new can say.
 
 ## In numbers
 
@@ -175,30 +177,30 @@ Side quests since 0.2. Most of them answer a finger:
 | systems it is tried on | 1 | 5 |
 | posts in the devlog | {before["posts"].getInt} | {release["posts"].getInt} |
 
-In between lie {release["commits"].getInt} changes to `main`. NumPy is still the judge: {insertSep($release["cases"].getInt, ',')} calls are compared with its answers, on every backend.
+Between the two releases lie {release["commits"].getInt} commits. NumPy is still the judge: narry's tests compare {insertSep($release["cases"].getInt, ',')} calls with NumPy's answers. Each backend, narry's own or the GPU's for example, is tried on all the calls that it supports.
 
 ## A town to shake
 
-Three of the side quests are about snow, and here they are in one glass: [the town](../a-town-of-arrays/), [the water](../what-happens-in-a-snow-globe/) and [the steps](../what-is-the-sound-of-snow/).
+Three of the side quests about snow are here in one glass: [the town](../a-town-of-arrays/), [the water](../what-happens-in-a-snow-globe/) and [the steps](../what-is-the-sound-of-snow/).
 """
 
-nbInteractive("snowtown", """<p class="app-note">This figure needs JavaScript.</p>""", """**Shake it.** On a phone, press *Feel my phone* and allow it: then the phone is the glass. The snow you see falling is the snow on the roofs. The slider makes it later and colder, and *Walk in the snow* lets you hear how cold it is.""")
+nbInteractive("snowtown", """<p class="app-note">This figure needs JavaScript.</p>""", """**Shake it.** On a phone, press *Feel my phone* and allow it: then the phone is the glass. The snow you see falling is the snow on the roofs. The slider moves the evening on, and the later it is, the colder. *Walk in the snow* plays steps at that temperature: colder snow squeaks more.""")
 
 nbHowMade """
-All of it is computed in your browser by narry: the town from one number, the water, 1,600 flakes, and the sound of the steps. Nothing is a recording.
+All of it is computed in your browser, by narry and by some plain loops in Nim for the flakes: the town, which grows from one number, the water, 1,600 flakes, and the sound of the steps. Nothing is a recording.
 
-**The snow finds the roofs.** The land and what stands on it become one table of heights. After each step of the water, a flake that is lower than the table says comes out by the shortest way, and friction holds it there:
+**The snow finds the roofs.** The land and what stands on it become one table of heights. After each step of the water, a flake that is lower than the table says is inside the ground or a house. It is moved out by the shortest way, and friction holds it there:
 """ & codeOf("plate.nim", "catch") & """
 
-**The town is painted twice**, bare and under snow, because ten thousand faces are too many to paint for each picture. The more flakes lie still, the more of the white one shows. A flake at rest fades into it.
+**The town is painted twice**, bare and under snow, because ten thousand faces are too many to paint for each picture. The more flakes lie still, the more the white picture covers the bare one. A flake at rest fades, because by then it is part of the white.
 
-**The steps** are random clicks, coloured with the loudness of each pitch that was measured in two real recordings, one at −20 degrees and one at 0. In between we mix the two. That evenings get 2.5 degrees colder each hour is made up.
+**The steps** are random clicks, filtered so that each pitch is as loud as in a real step. We measured that in two recordings, one at −20 degrees and one at 0, and for the temperatures in between we mix the two. That evenings get 2.5 degrees colder each hour is made up.
 
 **What is not true**: the water does not know that the town is there, and flows through the houses.
 """
 
 nbText: """
-Behind it are the three parts of the library, one for each side quest: plain array arithmetic for the town, a Fourier transform for its hills and for the steps, and linear algebra for the water, whose fifty swirls are the eigenvectors of a table.
+The globe uses three parts of the library. The town is plain array arithmetic. Its hills and the sound of the steps come from Fourier transforms. The water comes from linear algebra: its movement is a sum of fifty swirls, which are found as the eigenvectors of a table.
 
 ## Sources
 

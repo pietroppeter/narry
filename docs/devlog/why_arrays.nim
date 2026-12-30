@@ -52,14 +52,15 @@ nbNote(&"""
 - **In Nim that reason mostly goes away.** A `seq[float]` already is one block of plain numbers,
   and its loop is compiled. Summing four million numbers row by row takes
   {ms(onC, "nested_rows")} ms in a seq of seqs and {ms(onC, "flat_rows")} ms in one block. Only
-  walking by columns shows a difference, {times(onC, "nested_columns", "flat_columns")} times.
+  summing them column by column shows a difference: there one block is {times(onC, "nested_columns", "flat_columns")} times faster.
 - So in Nim an array is for **four other things**: a shape that is always a rectangle, saying
   an operation once for the whole array, taking a part without copying it, and handing the
   numbers to code somebody else wrote. Each is built below from nothing, on three days of
   temperatures, in {readFile(here / "grid.nim").strip.splitLines.len} lines of Nim that run on this page.
-- The people who explained it best gave these reasons one each: Jake VanderPlas the memory,
-  NumPy's guide the loop, Stéfan van der Walt and colleagues the views, Kenneth Iverson the
-  notation, and the NumPy team of 2020 the common currency.
+- The people who explained it best gave these reasons, one each: Jake VanderPlas the memory,
+  NumPy's guide the compiled loop, Stéfan van der Walt and colleagues the views (parts of an
+  array that are not copied), Kenneth Iverson the notation, and the NumPy team of 2020 the
+  common currency, an array that libraries can exchange.
 """, nkDone, "What was found")
 
 nbText: """
@@ -115,7 +116,7 @@ nbText: &"""
 Three things to see:
 
 1. Start with **one reading**, day 1 in the evening. Python follows two pointers to find
-   one number, Nim one, the array one. Nobody is slow yet.
+   one number, Nim one, the array one. For a single reading the three walks are almost equally short.
 2. Ask for **everything**. Python follows {pyHeap.ask(quAll).hops} pointers into
    {pyHeap.ask(quAll).blocksVisited} blocks. The array follows one, then reads straight on.
 3. Ask for **every evening**, a column. In the two nested layouts a column does not exist:
@@ -128,12 +129,14 @@ seqs {seqHeap.cellCount}, the array {oneHeap.cellCount}.
 nbFold "What the model leaves out":
   nbText: """
 The drawing is a model (`memory.nim`), simple on purpose. A real CPython list keeps its
-pointers in a second block, so every question has one more pointer to follow than drawn.
-CPython also keeps one shared object for each small whole number, so twelve whole degrees
+pointers in a second block, so there is one more pointer to follow than drawn for each list
+that a question reads. (CPython is the usual Python, the one written in C.) CPython also keeps one shared object for each small whole number, so twelve whole degrees
 would not be twelve objects; with tenths of a degree, which are floats, they would. A Nim seq
-has a length and a pointer where the drawing has one header and one pointer. And the model
+is a length and a pointer to its block. The drawing shows them for each day, but not for
+`temps` itself, so Nim too has one more pointer to follow than drawn. And the model
 counts pointers and blocks, not time: what a pointer costs depends on whether the block it
-leads to is already in the processor's cache.
+leads to is already in the processor's cache, the small, fast memory that holds what was read
+lately.
 """
 
 nbText: """
@@ -143,8 +146,8 @@ The question is old, and the answers are good. Five of them, each with the reaso
 
 ### The loop, written three times
 
-NumPy's own guide opens with it, in [What is NumPy?](https://numpy.org/doc/stable/user/whatisnumpy.html).
-Multiply two sequences item by item. In Python it is a loop that is slow. In C it is a loop
+NumPy's own guide explains it with one example, in [What is NumPy?](https://numpy.org/doc/stable/user/whatisnumpy.html):
+multiply two sequences item by item. In Python it is a loop that is slow. In C it is a loop
 that is fast, and that has to be written again, one level deeper, for every dimension. Then:
 
 > NumPy gives us the best of both worlds: element-by-element operations are the "default
@@ -169,8 +172,8 @@ is one. A list of them is this:
 > of pointers, each of which in turn points to a full Python object.
 
 His drawing of the two is the one the figure above redraws. It is the clearest explanation
-that was found, because it shows the cause and not only the timing. The reason given: where
-the numbers are.
+that was found, because it shows the cause and not only the timing. The reason given: an
+array keeps the numbers themselves in one block, and a list keeps pointers to objects.
 
 ### A view on memory
 
@@ -182,19 +185,22 @@ in 2011. Their sentence is the shortest definition there is:
 > blocks of computer memory, so that the numbers represented may be easily manipulated.
 
 They name three techniques: "vectorizing calculations, avoiding copying data in memory, and
-minimizing operation counts". The second is the new reason: a part of an array, every other
+minimizing operation counts". The second, not copying, is a reason that the first two
+explanations do not give: a part of an array, every other
 row, a column, is a new description of the same memory. The post
-[Pictures of an array](../pictures-of-an-array/) draws how.
+[Pictures of an array](../pictures-of-an-array/) draws how. Such a part is called a *view*.
 
 ### Notation as a tool of thought
 
 Kenneth Iverson made APL, the first language where the array is the thing you talk about. His
 Turing lecture of 1979, [Notation as a Tool of Thought](https://www.jsoftware.com/papers/tot.htm),
-says nothing about speed. It says that programming languages are "decidedly inferior to
+does not argue from speed: near its end it warns against "premature emphasis on efficiency in
+computer execution". It says that most programming languages are "decidedly inferior to
 mathematical notation" as tools to think with, and that a good notation has, among other
-things, the "ability to subordinate detail". His first example adds the numbers from one
-to five to themselves reversed, and gets five sixes: the trick the young Gauss is said to
-have used, as one line.
+things, the "ability to subordinate detail". One of his first examples adds the numbers from one
+to five to themselves reversed, and gets five sixes. They make 30, so the sum from one to five is
+half of that, 15: the trick the young Gauss is said to have used, as one line. In APL `⍳5` is
+the numbers from 1 to 5, and `⌽` reverses them.
 
 ```
       (⍳5)+(⌽⍳5)
@@ -204,25 +210,29 @@ have used, as one line.
 The reason given: you say what you mean for the whole array, and the loop, a detail, is gone.
 Nicolas Rougier's book [From Python to NumPy](https://www.labri.fr/perso/nrougier/from-python-to-numpy/)
 is about the same change, "you'll need to change your way of thinking", and is honest about
-its price: taken too far, "this comes at the price of readability".
+its price: "most of the time, this comes at the price of readability".
 
 ### The common currency
 
 The [NumPy paper of 2020](https://arxiv.org/abs/2006.10256), by Charles Harris and many
-others, adds the last reason. Because every library takes and gives the same array, the array
-"is the de facto exchange format for array data in Python", and NumPy "increasingly plays the
-role of an interoperability layer". This is the reason the
-[Array API standard](../the-array-api-standard/) exists.
+others, adds the last reason: libraries can work together when they take and give the same array.
+In Python the NumPy array "is the de facto exchange format for array data". Some newer libraries
+have arrays of their own, and between them NumPy "increasingly plays the
+role of an interoperability layer". The
+[Array API standard](../the-array-api-standard/) exists for the same reason: it is a list of
+functions and their rules that several array libraries share, so that one program can take the
+arrays of any of them.
 
 ### A witness for the other side
 
-Julia compiles its loops, as Nim does. Its
-[manual](https://github.com/JuliaLang/julia/blob/master/doc/src/manual/arrays.md) says so:
+Julia compiles its loops, as Nim does, so a loop written by hand is fast there too. Its
+[manual](https://github.com/JuliaLang/julia/blob/master/doc/src/manual/arrays.md) says that
+nobody has to write whole-array operations to get speed:
 
 > Julia does not expect programs to be written in a vectorized style for performance.
 
-And still Julia has arrays of any number of dimensions at its core. So did Fortran, whose
-loops were the fastest there were when, in 1991, Fortran 90 added the
+And still Julia has arrays of any number of dimensions at its core. Fortran is another case.
+Its loops were compiled, by compilers made to give fast programs, long before 1991, when Fortran 90 added the
 [ability to operate on arrays as a whole](https://en.wikipedia.org/wiki/Fortran#Fortran_90).
 Languages with fast loops want arrays too. So speed cannot be the whole answer.
 """
@@ -240,7 +250,8 @@ nbText: &"""
 
 The first two rows are what a Python programmer hears first. For Nim they are the two that
 do not hold. The rest of this post builds the other three, and one more that hides in the
-first row: more than one dimension.
+first row. A `seq[float]` is one block for a single row of numbers. An array is one block for a
+table too, with two dimensions or more.
 
 ## From first principles
 
@@ -274,7 +285,8 @@ Multiplying two such lists item by item took {ms(py, "multiply_list_ms")} ms, an
 ### A second dimension: where it starts to hurt
 
 Three days are rows. The first idea is a sequence of sequences, and it works, until someone
-asks for a column, or writes a reading where there is no room.
+asks for a column, or adds a fifth reading to a day, for which the notebook has no place. In the code of this post,
+`Nested` is a `seq[seq[int]]`.
 """
 
 nbCode:
@@ -316,7 +328,7 @@ That is an array: **one block and a shape**. Finding a reading is a multiplicati
 addition, not a pointer to follow, and twelve numbers cannot be read as three rows of five.
 
 What it buys in time, measured on four million numbers ({onC["n"].getInt} rows of {onC["n"].getInt}), in
-milliseconds:
+milliseconds. Nim compiles a program through C, or to JavaScript for a browser, so we measured both:
 
 | the sum of everything | seq of seqs | one block |
 |---|---|---|
@@ -328,9 +340,11 @@ milliseconds:
 Row by row there is nothing to gain: a row of a seq of seqs is a block too. Column by column
 the one block is {times(onC, "nested_columns", "flat_columns")} times faster on C, because
 the next number is a fixed jump ahead in the same block and not in another row somewhere
-else. On JavaScript the one block is not even faster row by row: Nim's JavaScript backend
-keeps a `seq[float]` as an ordinary JavaScript array, not as a typed one. The same list of
-lists in Python took {ms(py, "columns_list_ms")} ms by columns, and NumPy {ms(py, "columns_numpy_ms")} ms.
+else, whose pointer has to be read first. On JavaScript one block is faster by columns too, but
+slower row by row, and we do not know why. In both layouts Nim's
+JavaScript backend keeps a `seq[float]` as an ordinary JavaScript array, and not as a typed array,
+which is JavaScript's block of plain numbers. We did not measure whether a typed array would be faster.
+The same list of lists in Python took {ms(py, "columns_list_ms")} ms by columns, and NumPy {ms(py, "columns_numpy_ms")} ms.
 """
 
 nbFold "How it was measured":
@@ -375,8 +389,8 @@ nbCode:
 
 nbText: """
 There is a second gain, which matters later. A program that says `a + b` has not said how to
-do it. The library may run it on four cores, on a graphics card, or record it and compile it
-with what comes next. A program that wrote the loop has decided all of that already.
+do it. The library may run it on four cores, on a graphics card, or only write it down,
+and later compile it into one loop with the operations that come next. A program that wrote the loop has decided all of that already.
 
 ### A part, without a copy
 
@@ -420,21 +434,23 @@ nbText: """
 A seq of seqs cannot be handed over: its rows are in three places, and C would have to be
 told about each. The same holds for a file on disk, a graphics card, a Python program, or
 another Nim library: a block, a shape and the type of the numbers are the three things all
-of them agree on. An array library is first of all that agreement.
+of them agree on. An array library is first of all that agreement:
+code that uses it takes and gives numbers in this one form.
 """
 
 nbText: &"""
 ### What was checked
 
-The toy and the memory model have a check of their own (`check.nim`), run on the three
-targets by `targets.sh`:
+The toy array (`grid.nim`) and the memory model have a check of their own (`check.nim`).
+`targets.sh` runs it in three ways: with Nim on C, with Nim on JavaScript, and with Nimony, the new
+Nim compiler that is being written:
 
 ```text
 {readFile(here / "targets.txt").strip}
 ```
 
-The figure is the same `memory.nim` and `draw.nim`, compiled with `nim js` when this page is
-built. It was pressed in a headless Chromium at a phone's width, in both modes, and not in
+The figure is the same memory model, `memory.nim`, with `draw.nim`, which draws it, compiled with `nim js` when this page is
+built. It was pressed in a headless Chromium at a phone's width, in the light and the dark colours of the page, and not in
 other browsers. The toy holds whole numbers in two dimensions and nothing else: it is here
 to be read, and it is not the library.
 """
@@ -455,33 +471,38 @@ would add nothing. The moment to reach for an array is when one of these appears
 
 1. **Speed over a seq is not narry's reason to exist, and its pages should not say it is.**
    In Nim, a seq of seqs summed row by row is as fast as one block. What narry gives is a
-   shape, whole-array operations, views and a common currency. The step `explainer` on the
-   [roadmap](../../roadmap/) now says that the explainer leads with these four.
+   shape, whole-array operations, views and a common currency. The
+   [roadmap](../../roadmap/) is the list of the project's planned work, in steps. On the day of this post
+   we wrote into its step `explainer`, for a lasting page that explains arrays in Nim, that the page leads with these four.
 2. **Coming in from a seq has to be one call, and it has to refuse a ragged one.** A Nim
-   programmer arrives with a `seq[float]` or a `seq[seq[float]]`. The step `cpu-backend` now
-   says: an array is made from either in one call, a row of another length is an error, and
+   programmer arrives with a `seq[float]` or a `seq[seq[float]]`. The step `cpu-backend`, for the code
+   that will keep narry's numbers in memory and compute with them on the processor, now says: an array is made from either in one call, a row of another length is an error, and
    going back to a seq is one call too.
-3. **On JavaScript, where the numbers are kept is still open.** One block in a `seq[float]`
-   was not faster there than a seq of seqs, because it is not a typed array. The step
-   `cpu-backend` now says to measure a typed array before choosing the buffer for the browser.
+3. **On JavaScript, where the numbers are kept is still open.** Row by row, one block in a `seq[float]`
+   was not faster there than a seq of seqs, and it is not a typed array. The step
+   `cpu-backend` now says to measure a typed array before choosing how narry keeps its
+   numbers in a browser.
 4. **Nimony has no `add` of a seq to a seq.** `xs.add ys` with two seqs compiles on Nim 2 and
-   is a type mismatch on Nimony at the pin; `xs & ys` works on both. The page
+   is a type mismatch on Nimony, in the version of it that we use; `xs & ys` works on both. The page
    [Nim 2 and Nimony](../../two-compilers/) has a new row.
-5. **A timing belongs in a file.** The page reads `measured.json`, written by a script with
-   the machine it ran on, and does not time anything when it is built. The page
-   [Side quests](../../side-quests/) says so now.
+5. **A timing belongs in a file.** Taken while the page is built, it would change with the machine. The page reads `measured.json`, written by a script with
+   the machine it ran on, and does not time anything when it is built. The
+   [guidelines for side quests](../../about-side-quests/) say so now.
 
-Two side quests this one proposes, added to the list as planned:
+Two side quests this one proposes, added to the list as planned (a side quest is a playful post beside
+the work on the library):
 
 - **What does `a + b * c` cost?** Saying it once has a price: every operation makes a whole
-  new array before the next one starts. Measure it against the one loop, and see what
-  recording the operations would save.
+  new array before the next one starts. Measure it against the one loop that a
+  programmer would write by hand, and see what it would save to write the operations down first and run
+  them together.
 - **What an array cannot hold**: rows of different lengths, text, a value that is missing.
   How Awkward Array, Arrow and masked arrays answered, and what narry says to someone who
   arrives with such data.
 
-The quest [Are smaller strides faster?](../../side-quests/) already on the list now has a
-first number to start from: the column walk above.
+The quest [Are smaller strides faster?](../../side-quests/), already on the list, asks whether short
+jumps through memory are faster than long ones. It now has a first number to start from: in one block, on C, the
+sum by columns above took about three times as long as the sum by rows.
 
 ## Sources
 
@@ -496,8 +517,8 @@ first number to start from: the column walk above.
   [The NumPy array: a structure for efficient numerical computation](https://arxiv.org/abs/1102.1523)
   (Computing in Science and Engineering, 2011).
 - Kenneth E. Iverson, [Notation as a Tool of Thought](https://www.jsoftware.com/papers/tot.htm),
-  the Turing Award lecture of 1979 (Communications of the ACM, August 1980). The introduction
-  and section 1 were read.
+  the Turing Award lecture of 1979 (Communications of the ACM, August 1980). The introduction,
+  section 1 and the end of the conclusion were read.
 - Nicolas P. Rougier, [From Python to NumPy](https://www.labri.fr/perso/nrougier/from-python-to-numpy/)
   (2017), the introduction, read in [its repository](https://github.com/rougier/from-python-to-numpy/blob/master/02-introduction.rst).
 - Charles R. Harris and others, [Array programming with NumPy](https://arxiv.org/abs/2006.10256)
@@ -505,7 +526,7 @@ first number to start from: the column walk above.
 - The Julia manual, [Single- and multi-dimensional Arrays](https://github.com/JuliaLang/julia/blob/master/doc/src/manual/arrays.md).
 - Python's documentation: [How are lists implemented in CPython?](https://github.com/python/cpython/blob/main/Doc/faq/design.rst)
   and the module [`array`](https://github.com/python/cpython/blob/main/Doc/library/array.rst).
-- Wikipedia, [Fortran](https://en.wikipedia.org/wiki/Fortran#Fortran_90), for what Fortran 90
+- Wikipedia, [Fortran](https://en.wikipedia.org/wiki/Fortran#Fortran_90), for its first compilers and for what Fortran 90
   added; the standard itself was not read.
 - Not read: Jim Hugunin's paper of 1995 on Numeric, the first array for Python.
 - The code of this post: [`docs/devlog/data/why_arrays/`](https://github.com/pietroppeter/narry/tree/main/docs/devlog/data/why_arrays).
