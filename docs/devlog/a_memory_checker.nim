@@ -1,4 +1,4 @@
-## devlog: 26 Dec 2026 20:30 tool.11 | A memory checker, and the bytes a failure kept | lengi runs a program one instruction at a time and watches every byte. It found a leak in narry. How it does it, and what else would have found it.
+## devlog: 26 Dec 2026 20:30 tool.11 | A memory checker, and the bytes a failure kept | lengi runs a program one instruction at a time and checks how it uses memory. It found a leak in narry, on Nim 2. How lengi works, and which other tools find the same leak.
 ## kind: tooling
 import std/[json, os, strformat, strutils]
 import nimib
@@ -37,45 +37,58 @@ proc lengiSeconds(target: string): int =
   doAssert false, target
 
 nbText: &"""
-Pietro found [lengi](https://github.com/MojzisekJan/lengi), a new tool by Jan Mojzisek that looks for errors of memory in Nimony
-programs, and asked whether narry should be checked with it. It should.
+narry, our array library for Nim, had a memory leak on Nim 2: when an operation was refused, 32 bytes of memory were never given back. We found the leak with
+[lengi](https://github.com/MojzisekJan/lengi), a new tool by Jan Mojzisek. It checks programs in Nim 2 and in Nimony, the new Nim compiler, and narry compiles with
+both. Pietro, narry's author, asked whether we should use it.
 
-- **It found a leak in narry.** On Nim 2, an operation that a backend refuses kept 32 bytes, every time. It is fixed.
-- **Nothing else.** {programs("nim")} test files on Nim 2, {programs("nimony")} on Nimony and the library as a C program uses it run without an error.
-- **Two older tools find the same leak on Nim 2, and one of them is faster**: valgrind and AddressSanitizer.
-- **On Nimony only lengi sees anything.** Nimony has an allocator of its own, and the other two cannot look inside it.
+- **The leak is fixed.** Its cause was one line, repeated in 19 procedures, and a test now checks that failures keep no memory.
+- **lengi found no other error.** It ran {programs("nim")} test files on Nim 2, {programs("nimony")} on Nimony, and the C program that tests narry's library for C.
+- **Two older tools, valgrind and AddressSanitizer, find the same leak on Nim 2.** AddressSanitizer is also faster than lengi. It checks the whole test suite in
+  {minutes(seconds("compile with AddressSanitizer") + seconds("run with AddressSanitizer"))}, one test file after the other. lengi takes {minutes(lengiSeconds("nim"))}, with three files at a time.
+- **On Nimony, only lengi saw a write past the end of a piece of memory**, an error that we put in to try the tools. The other two learn about pieces of memory only
+  from calls to `malloc`, C's function to ask for memory, and a Nimony program does not call it for each piece. Nim 2 has a switch that makes it do so.
 
 ## What can go wrong with memory
 
-A program asks for a piece of memory, uses it, and gives it back. Nim does the asking and the giving back by itself,
-so most programs never think about it. narry has to: its loops read the numbers straight from their address, with no check on each
-index (decision 0061), and a view reads numbers that belong to another array. Four things can then go wrong:
+A program asks for a piece of memory, uses it, and gives it back. Nim does both by itself, so most programmers never think about it. In narry we have to. The loops
+read the numbers straight from their address, and no index is checked inside them. Only the first and the last position that a loop will reach are checked, before it
+starts ([decision 0061](../../decisions/#0061-one-check-for-a-whole-walk-and-a-mask-where-positions-go) has the reasons). And a view reads numbers that belong to
+another array. A mistake in this code can cause four kinds of error:
 
-- **out of bounds**: reading or writing past the end of a piece;
-- **use after free**: reading a piece that was given back;
-- **not initialised**: using a number that nobody has written yet;
-- **a leak**: a piece that nobody can reach any more, and nobody gave back.
+- **out of bounds**: the program reads or writes past the end of a piece;
+- **use after free**: the program uses a piece that was already given back;
+- **not initialised**: the program uses a number that was never written;
+- **a leak**: a piece was not given back, and no variable leads to it any more.
 
-The first three may give a wrong number, or stop the program, or do nothing at all that day. A leak never gives a wrong number.
-The program grows, until the computer has no more to give.
+The first three may give a wrong number, stop the program, or have no visible effect that day. A leak gives no wrong number, but the program uses more and more
+memory.
 
-## The leak
+## A refused operation lost 32 bytes
 
-A whole number cannot be raised to a negative power and stay whole, so narry refuses. A program may catch the error and go on:
+A backend is the part of narry that holds an array's numbers and computes with them. Nim 2 reserved memory for the answer before it asked the backend, and lost it
+when the backend raised an error. Now the backend is asked first.
+
+For example, narry refuses to raise a whole number to a negative power, because the result would not be a whole number. A program may catch the error and continue:
 
 ```nim
 try: discard asarray([2, 3]) ^ asarray([1, -1])
 except ArrayError: discard
 ```
 
-Each time, 32 bytes stayed behind. This is what lengi said about a program that does it a thousand times:
+We wrote a small program in which this operation fails once, and then a thousand times more. lengi reported (a "heap block" is a piece of memory):
 
 ```text
 lengi: error: leak: heap block of 32 bytes is not reachable and was not freed;
        1000 more leaks of the same origin, 32000 bytes in total
 ```
 
-The reason fits in a few lines, without narry. An object is made with a call inside its brackets, and the call fails:
+### The memory is lost when a call fails inside a constructor
+
+A few lines without narry show the same leak. In Nim, `Outer(inner: ...)` is a constructor: it makes a new object of type `Outer` and fills its field `inner`. The
+leak appears when that value comes from a call, and the call fails.
+
+In the program below, `made` raises an error when its argument is negative. `inOneLine` calls `made` inside the constructor. `inTwoLines` calls `made` first and
+constructs the object afterwards. `kept` makes one of the two fail a thousand times, and returns how many more bytes are then in use:
 """
 
 nbCode:
@@ -107,39 +120,54 @@ nbCode:
   echo "in two lines: ", kept(inTwoLines)
 
 nbText: """
-In one line, Nim 2 first asks for the memory of `Outer`, then calls `made` to fill it. When `made` raises, the procedure is left
-at once, and the new `Outer` has no name yet: nothing is there to give it back. In two lines, `made` comes first, and when it fails there is no
-`Outer` to lose. Nimony gives the memory back in both.
+The order of the steps matters:
 
-narry writes one procedure for each request to a backend, and 19 of them had the one line. This is one of them, before and after:
+- In `inOneLine`, Nim 2 first reserves the memory for the new `Outer`, and then calls `made` to get the value of its field. When `made` raises the error, the program
+  leaves `inOneLine` at once. The new `Outer` has not been assigned to any variable yet, so Nim 2 does not give its memory back.
+- In `inTwoLines`, `made` is called first. When it fails, no `Outer` has been made yet, so there is nothing to lose.
+
+Nimony gives the memory back in both cases.
+
+### We split the line in 19 procedures
+
+For each kind of request to a backend, such as an operation on two arrays, narry has one procedure. In 19 of these procedures, the call to the backend was inside a
+constructor. This is one of them, before the change. `Array`, the type of narry's arrays, is a `ref object`, as `Outer` is. Its field `bk` says which backend the
+array uses, here the CPU's, and `cpu` holds that backend's own array. `binaryOn` computes the operation `op` on the arrays `a` and `b`, and it is the call that can
+fail:
 
 ```nim
 result = Array(bk: bkCpu, cpu: binaryOn(op, a.cpu, b.cpu))
 ```
+
+Now the call comes first, on a line of its own:
 
 ```nim
 let made = binaryOn(op, a.cpu, b.cpu)
 result = Array(bk: bkCpu, cpu: made)
 ```
 
-A test now makes six operations fail a hundred times each, and wants no byte kept (`tests/test_pieces.nim`). The difference between the two compilers is on the page
-[Nim 2 and Nimony](../../two-compilers/), and on [Upstream debt](../../upstream/) as something Nim could have. Nothing was sent.
+A new test, in `tests/test_pieces.nim`, makes six operations fail a hundred times each, as examples, and reports an error if any leaves memory in use.
+
+The difference between the two compilers is now on the page [Nim 2 and Nimony](../../two-compilers/), and on [Upstream debt](../../upstream/), which lists what other
+projects could improve. We have not reported it to the Nim project.
 
 ## How lengi finds an error
 
-A compiled program hands an address to the processor, and the processor reads what is there. It does not know which piece of memory the address was
-meant for. lengi does not hand the program to the processor. It **interprets** it: it takes the code that Nimony makes just before C (or, for Nim 2, the C itself),
-turns each procedure into a list of small instructions, and carries them out one by one, on a memory that it simulates.
+When a compiled program reads from an address, the processor returns whatever is there. It does not know which piece of memory the address was meant for. So lengi
+**interprets** the program instead: it reads the code that the compiler produces (for Nimony the last form before C, for Nim 2 the C itself), turns each procedure
+into a list of small instructions, and carries them out one by one, on a memory that it simulates.
 
-That memory knows more than a real one. These are the three things that matter, from its
+The simulated memory keeps more information than a real one. Three things matter here, from lengi's
 [`memory.nim`](https://github.com/MojzisekJan/lengi/blob/f9f19b7/src/memory.nim):
 
-- **A pointer is an address and the piece it belongs to.** The two stay together when the pointer is copied or stored. An access outside of the
-  piece is an error, even when the address falls inside another good piece.
-- **Each byte knows whether it was written.** Copying an unwritten byte is fine. Computing with it is an error.
-- **A piece that was given back keeps its entry**, with size 0, so that no access fits. And an address is never used twice.
+- **A pointer is an address together with the piece it belongs to.** The two stay together when the pointer is copied or stored. An access outside of that piece is
+  an error, even when the address falls inside another piece that is in use.
+- **For each byte, lengi knows whether it was written.** Copying a byte that was never written is allowed. Computing with it is an error.
+- **A piece that was given back stays in lengi's list for a long time**, with size 0, so any access to it is an error. Its address is never used again, so an old
+  pointer cannot reach a newer piece by mistake.
 
-A toy with the same three ideas is short. Ours has pieces of whole numbers in place of bytes:
+This toy uses the same three ideas. Its pieces hold whole numbers in place of bytes. `ask` reserves a piece, `giveBack` gives it back, and `problem` says what is
+wrong with a pointer, if anything. The last lines make the first three errors of our list:
 """
 
 nbCode:
@@ -186,12 +214,13 @@ nbCode:
   read(a)
 
 nbText: """
-Every read asks these questions, which is why it is slow: lengi's guide says about 20 times for a simple loop, and up to 90 for others.
+lengi makes such checks at every read, so it is slow. Its [README](https://github.com/MojzisekJan/lengi/blob/f9f19b7/README.md) says that a simple loop takes about
+20 times as long as in the compiled program, and code with strings or tables 50 to 90 times.
 
-## How it finds a leak
+## How lengi finds a leak
 
-When the program ends, lengi follows every pointer. It starts from the variables that are still there, goes to the pieces they point to, then to the pieces those
-point to, and so on. A piece that was not given back, and that no path reaches, is a leak.
+When the program ends, lengi follows every pointer, from the variables that still exist to the pieces they point to, then to the pieces those point to, and so on. A
+piece that was not given back, and that lengi did not reach, is a leak.
 """
 
 nbMermaid("""flowchart LR
@@ -199,10 +228,10 @@ nbMermaid("""flowchart LR
   a --> s[its shape]
   a --> n[its numbers]
   l[a lost array]:::lost --> m[its shape]
-""", "The program can still get to three of these pieces. No path leads to the last two: they are lost. lengi reports the lost array and only counts what hangs from it.")
+""", "The variable leads to three of these pieces: an array, its shape and its numbers. No path leads to the last two, so they are lost. lengi reports the lost array, and gives only the number and size of the pieces that hang from it.")
 
 nbText: """
-On our toy it is a short loop. `points` says which piece points to which:
+`lost` does the same search on the five pieces of the figure. `points` says which piece points to which, and `variables` which pieces the variables point to:
 """
 
 nbCode:
@@ -224,12 +253,12 @@ nbCode:
   echo lost(5, @[(0, 1), (0, 2), (3, 4)], variables = @[0])
 
 nbText: &"""
-lengi also remembers which line asked for each piece, and says it when asked (`--track`). And it groups what comes from the same place: one
-report for our thousand and one lost objects.
+lengi also remembers which line asked for each piece (the option `--track` shows it), and reports the leaks from one place together.
 
-## What else would have found it
+## Two older tools find the same leak
 
-We gave the same small program, on narry as it was, to the other tools at hand (ASan is short for AddressSanitizer). All of them see it:
+We ran the same small program, on narry before the fix, under the other tools we had. All of them found the leak. The table shows how long each run took (ASan is
+short for AddressSanitizer):
 """
 
 block:
@@ -246,25 +275,34 @@ block:
   nbTable t
 
 nbText: &"""
-Alone, the program takes {inSeconds("alone")} seconds. lengi's time includes the compilation; the others' does not.
+Without any tool, the program takes {inSeconds("alone")} seconds. Only lengi's time includes the compilation.
 
-- **Nim's count** (`getOccupiedMem()`) needs no tool, and it is what our new test uses. But it answers only where somebody thought of asking.
-- **AddressSanitizer** comes with the C compiler. It leaves a forbidden strip around each piece and checks every access against a map of what may be
-  touched. At the end it looks for lost pieces, as lengi does. It does not see a number that nobody wrote.
-  Its page says that it makes a program about twice as slow. It names the chain of calls that led to our leak only when C is asked to
-  keep track of it (`-fno-omit-frame-pointer`); without that, it named only Nim's own allocator.
-- **valgrind** needs no special build of the program: it translates the machine code while it runs, and follows whether each bit was written.
-  Its manual says 20 to 30 times slower. It does not run on the Macs of today. It named the whole chain of calls that led to our leak.
-- Neither sees a wrong address that lands in another good piece.
-- Both need `-d:useMalloc` on Nim 2. By default Nim asks the system for large rooms and divides them itself, and a tool
-  that watches `malloc` sees only the rooms.
+- **Nim's count** is `getOccupiedMem()`, a procedure of Nim that returns how many bytes are in use. Our new test uses it. But it finds a leak only where somebody
+  thought of measuring.
+- **AddressSanitizer** comes with the C compiler, which adds checks to the program. It leaves a forbidden area around each piece, and compares every access with a
+  map of what may be touched. At the end it looks for lost pieces, as lengi does. It does not notice a number that was never written. Its page says that programs
+  become about twice as slow. It names the calls in narry that led to our leak only when the C compiler is told to keep track of them (`-fno-omit-frame-pointer`).
+  Without that, it named only Nim's own procedures for memory.
+- **valgrind** needs no added checks in the program: it translates the machine code while the program runs, and keeps track of whether each bit was written. Its
+  manual says that a program runs 20 to 30 times slower. It does not run on the Macs of today: it supports only Intel ones, up to macOS 13. It named all the calls
+  that led to our leak.
 
-We did not try MemorySanitizer (clang's own tool for unwritten numbers), heaptrack, or the tools of a Mac.
+Both tools have two limits:
 
-## Bugs on purpose
+- Neither notices a wrong address inside another piece in use.
+- On Nim 2, both need the program to be compiled with `-d:useMalloc`. By default, Nim asks the system for large blocks of memory and divides them into pieces itself,
+  and the two tools do not see the pieces. With the switch, Nim calls `malloc` for each piece.
 
-A tool that finds nothing may be a good sign, or a blind tool. So we changed one line of narry at a time, on Nim 2, and ran the same tests under each. The last
-line of the table is a bug that is not about memory: the address is good, and the number is the wrong one. *Yes* means that the tool reported an error of memory, *test* that only a test noticed.
+We did not try MemorySanitizer (clang's tool for numbers that were never written), heaptrack, or the tools of a Mac.
+
+## lengi and valgrind found all four memory errors we planted
+
+A tool that finds nothing may miss errors. So we put bugs into copies of narry, one small change at a time, on Nim 2, and ran three of narry's test files without a
+tool and under each one. For the fourth bug we ran a short program instead. The first four bugs are the four kinds of error from the start of this post. The fifth is
+not an error of memory: the program reads the wrong number of the right piece.
+
+*Yes* means that the tool reported an error of memory, *test* that only a test of narry's noticed the bug, *crash* that the program crashed, and *no* that nothing
+noticed:
 """
 
 block:
@@ -299,19 +337,23 @@ block:
   nbTable t
 
 nbText: """
-- lengi and valgrind found all four errors of memory. AddressSanitizer missed the numbers that nobody wrote, as expected.
-- The tests alone say nothing about a leak. For the first two bugs they fail, but a crash does not say where.
-- The view of freed numbers is a diagonal that outlives its table. It is shown with a short program, because a test of ours names that very mistake. The program printed
-  `[140627648835648, 0, 0]` in place of `[0, 4, 8]`, and went on.
-- For the last one no tool helps, and the comparison with NumPy does.
+- **AddressSanitizer** missed the zeros that were never written, as expected.
+- **Without a tool**, the first bug crashed the tests, and a test noticed the second. The leak and the view of freed numbers went unnoticed.
+- **The view of freed numbers** is a diagonal that is still used after its table was given back. One of narry's tests checks for this mistake directly, and would
+  find it without any tool. The short program shows what a user would see: without a tool it printed `[140627648835648, 0, 0]` in place of `[0, 4, 8]`, and
+  continued.
+- **The diagonal that starts one item late** was found only by a test of narry's, which checks where a diagonal lies in memory.
 
-## Why only lengi, on Nimony
+## On Nimony, only lengi saw a write past the end
 
-The table is about Nim 2. On Nimony we wrote one number past the end of a piece of 80 bytes. lengi stopped at the line. AddressSanitizer
-and valgrind said nothing, with Nimony's default allocator and with the other one it offers (`-d:useMimalloc`, `-d:useLibc`): both ask the system for
-large rooms and divide them inside the program. A piece from C's own `malloc` is seen.
+On Nimony we wrote one number past the end of a piece of 80 bytes. lengi stopped at the line. AddressSanitizer and valgrind reported nothing. The code of Nimony that
+reserves memory, its allocator, also divides large blocks itself, so the two tools do not see the pieces. Nimony has a second allocator, mimalloc, and either of the
+switches `-d:useMimalloc` and `-d:useLibc` turns it on. It divides large blocks too, and the result was the same. The two tools do see a piece when the program asks
+C's `malloc` for it directly.
 
-## What it costs, and when we run it
+## lengi is too slow for every push, so it runs before a release
+
+This is how long the whole test suite takes, with the compilation. The first three use one core:
 """
 
 block:
@@ -328,7 +370,11 @@ block:
   nbTable t
 
 nbText: """
-The times include the compilation. The first three use one core. We stopped valgrind after 20 minutes, in the 35th of the 43 test files: it had reported no error until then. lengi is too slow for every push, so it has a script, and a rule in [For agents building narry](../../agents/): it runs before each release, and after a change to code that handles memory.
+All these runs were made after the repair. We stopped valgrind after 20 minutes, in the 35th of the 43 test files. It had reported no error, but it reports leaks
+only when the program ends.
+
+So lengi is not part of CI, the checks that GitHub runs at every push. A script runs it, and the page [For agents building narry](../../agents/) has the rule: before
+each release, and after a change to code that handles memory.
 
 ```sh
 # both compilers, and the library from C
@@ -337,36 +383,41 @@ sh tools/lengi.sh
 sh tools/lengi.sh nim reuse
 ```
 
-lengi is a young project by one person, and its code runs on our machine. So the script takes one commit, which we looked through for
-what it starts, writes and connects to; a newer one is looked at first.
+lengi is a young project by one person, and its code runs on our machine. So the script always takes the same commit, which we looked through for the programs it
+starts, the files it writes and the connections it opens. We will read a newer one before we use it.
 """
 
 nbNote("""
-Is AddressSanitizer worth a job in CI? It would have caught this leak on the day it was written, and three of the four planted errors. 
+Should CI run the tests under AddressSanitizer? It would have caught this leak as soon as a test made a refused operation fail, and it found three of the four errors
+we planted.
 
-**Yes**, 26 December 2026: the tests run under it on every push, beside the other jobs. It is an agent's choice, and Pietro can take it out again. With
-the leak put back, three of the test files that make operations fail were run, and it stopped all three. The command is in
-[For agents building narry](../../agents/).
+**Yes**, 26 December 2026: the tests run under it on every push, beside the other jobs. Claude, the coding agent that does the work here, made this choice, and
+Pietro can reverse it. We put the leak back and ran three of the test files that make operations fail, and AddressSanitizer stopped all three. The page [For agents
+building narry](../../agents/) has the command.
 """, nkQuestion, "On every push?")
 
 nbNote(&"""
-The whole suite runs without a report on both compilers, and so does the C program of `tests/library/`, with its four threads. **Not checked:** the GPU backend, because lengi does not know
-the functions of the GPU's library and stops at the first; the Arraymancer backend; a build with `-d:release`, which gcc arranges in its own way.
+With lengi, the test suite on both compilers, and the C program of `tests/library/`, which uses narry from four threads. **Not checked:** the GPU backend, because
+lengi does not know the functions of the GPU's library and stops at the first one; the backend that uses the library Arraymancer; and a build with `-d:release`,
+which the C compiler optimises.
 """, nkDone, "What was checked")
 
 nbText: """
 ## What this changes for narry
 
-- **A failure costs no memory** on Nim 2, and a test keeps it so.
-- **A call that can fail has a line of its own**, never inside the constructor of a `ref object`.
-- **`tools/lengi.sh`** runs before a release and after a change to code that handles memory.
+- **A refused operation keeps no memory** on Nim 2, and a test checks it.
+- **A call that can fail has a line of its own**, never inside the constructor of a `ref object`, for which Nim reserves memory. This is now a rule for narry's code.
+- **`tools/lengi.sh`** runs before each release.
 
 ## Sources
 
-- [lengi](https://github.com/MojzisekJan/lengi), its [guide](https://github.com/MojzisekJan/lengi/blob/f9f19b7/doc/guide.md) (how it works, its limits, its own comparison with other tools) and its source, at commit `f9f19b7`.
+- [lengi](https://github.com/MojzisekJan/lengi), its [guide](https://github.com/MojzisekJan/lengi/blob/f9f19b7/doc/guide.md) (how it works, its limits, its own
+  comparison with other tools), its [README](https://github.com/MojzisekJan/lengi/blob/f9f19b7/README.md) (how much slower) and its source, at commit `f9f19b7`.
 - The pull request of the fix: [309](https://github.com/pietroppeter/narry/pull/309).
-- valgrind: the [manual of Memcheck](https://valgrind.org/docs/manual/mc-manual.html), the [quick start](https://valgrind.org/docs/manual/quick-start.html) (how much slower) and the [list of platforms](https://valgrind.org/info/platforms.html).
-- clang: [AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html), [LeakSanitizer](https://clang.llvm.org/docs/LeakSanitizer.html), [MemorySanitizer](https://clang.llvm.org/docs/MemorySanitizer.html).
+- valgrind: the [manual of Memcheck](https://valgrind.org/docs/manual/mc-manual.html), the [quick start](https://valgrind.org/docs/manual/quick-start.html) (how much
+  slower) and the [list of platforms](https://valgrind.org/info/platforms.html).
+- clang: [AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html), [LeakSanitizer](https://clang.llvm.org/docs/LeakSanitizer.html),
+  [MemorySanitizer](https://clang.llvm.org/docs/MemorySanitizer.html).
 - Nimony's allocators: the first lines of `lib/std/system/memory.nim`, at our pin.
 """
 
