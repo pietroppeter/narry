@@ -11,18 +11,19 @@
 ##          asks for every tag (`git fetch --tags`), so this does the same from a copy that has only the tags of that day, and
 ##          weighs what git received. For main, a tag is put on it.
 ## installed  what stays: src/ and narry.nimble.
-## history  the clone of main, with all its history.
+## history  the main branch with all its history until then, as GitHub sends it to `git clone --single-branch`.
 ## files    the files of the checkout, and `parts` how they split.
 ## pip      the smallest and the largest wheel on PyPI, for the releases that have some.
 ##
 ## And as they are today: `clone`, a clone with every branch; `home`, what a browser receives when it opens the home page of the
-## site, before the reader moves; `site`, the whole site. The site needs FOLDER, the site as CI puts it together (the job
+## site, before the reader moves; `media`, a clone of narry-media, the repository with the films, and how many files are in it; `site`, the whole site. The site needs FOLDER, the site as CI puts it together (the job
 ## `pages`, step *Assemble site*); without it, the number there is stays.
 import std/[algorithm, json, os, parseopt, sequtils, strutils, tables, times]
 import asking
 
 const
   address = "https://github.com/pietroppeter/narry"
+  films = "https://github.com/pietroppeter/narry-media"
   site = "https://pietroppeter.github.io/narry/"
   pictures = [".gif", ".mp4", ".jpg", ".png", ".webp", ".wav"]
   # opens the home page as a phone does, and counts what arrives. JavaScript, because Playwright is
@@ -72,7 +73,7 @@ proc asNimble(reference: string, tags: seq[string], at: string): string =
     quoteShellCommand(["git", "-c", "advice.detachedHead=false", "clone", "-q", "--depth", "1", "-b", "this", "file://" & shop, at / "home"]),
     quoteShellCommand(["git", "-C", at / "home", "fetch", "-q", "--tags", "--force"])].join(" && ")
 
-proc weigh(reference: string, nimble: int): JsonNode =
+proc weigh(reference: string, nimble, history: int): JsonNode =
   var parts: OrderedTable[string, int]
   var installed, files = 0
   for line in run("git", "ls-tree", "-r", "-l", reference).strip.splitLines:
@@ -82,7 +83,7 @@ proc weigh(reference: string, nimble: int): JsonNode =
     parts.mgetOrPut(part(path), 0) += size
     if path.startsWith("src/") or path.endsWith("narry.nimble") or path == "nimarray.nimble": installed += size
   %*{"date": run("git", "log", "-1", "--format=%cs", reference).strip, "nimble": nimble, "installed": installed,
-     "history": parseInt(run("git", "rev-list", "--objects", "--disk-usage", reference).strip), "files": files, "parts": parts}
+     "history": history, "files": files, "parts": parts}
 
 proc wheels(version: string): JsonNode =
   ## The smallest and the largest, or null for a release that is not on PyPI.
@@ -106,13 +107,15 @@ var commands: seq[string]
 for i, reference in weighed:
   createDir temporary / $i
   commands.add asNimble(reference, tags[0 ..< i], temporary / $i)
+  commands.add quoteShellCommand(["git", "clone", "-q", "--bare", "--single-branch", "--no-tags", "-b", reference.replace("origin/", ""), address, temporary / $i / "history"])
 commands.add quoteShellCommand(["git", "clone", "-q", "--bare", address, temporary / "all"])
+commands.add quoteShellCommand(["git", "clone", "-q", films, temporary / "films"])
 runAll(commands, 4)
 
 var releases = newJArray()
 var main: JsonNode
 for i, reference in weighed:
-  let weight = weigh(reference, folder(temporary / $i / "home", ".pack"))
+  let weight = weigh(reference, folder(temporary / $i / "home", ".pack"), folder(temporary / $i / "history", ".pack"))
   echo reference, " ", weight
   if i == tags.len: main = weight
   else:
@@ -120,10 +123,12 @@ for i, reference in weighed:
     for key, value in weight: release[key] = value
     releases.add release
 let clone = folder(temporary / "all", ".pack")
+let media = %*{"bytes": folder(temporary / "films" / ".git", ".pack"),
+               "files": run("git", "-C", temporary / "films", "ls-files").splitLines.countIt('/' in it)}
 removeDir temporary
 let opened = parseJson(run("node", "-e", home, site))
 let whole = if siteFolder != "": %folder(siteFolder) else: before{"site"}
 if siteFolder != "" and whole.getInt == 0: quit "ERROR no site in " & siteFolder
 save output, %*{"about": "Written by tools/weigh.nim: what somebody downloads, in bytes.", "weighed": now().utc.format("yyyy-MM-dd"),
-                "releases": releases, "main": main, "clone": clone, "home": opened, "site": whole}
-echo "clone ", clone, " home ", opened, " site ", whole
+                "releases": releases, "main": main, "clone": clone, "home": opened, "media": media, "site": whole}
+echo "clone ", clone, " home ", opened, " films ", media, " site ", whole

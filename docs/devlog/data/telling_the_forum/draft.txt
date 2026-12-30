@@ -9,7 +9,7 @@ narry is an array library that follows the [Python array API standard](https://d
 
 ```sh
 nimble install narry     # Nim 2.4 or later
-pip install narry        # Python, no Nim needed
+uv add narry             # Python, no Nim needed
 ```
 
 It works with Nim 2, compiled to C or to JavaScript, so also in the browser, and with [Nimony](https://github.com/nim-lang/nimony), from the same source. It works from Python, and from [Python in the browser](https://pietroppeter.github.io/narry/playground/) too, where you can try it without installing anything.
