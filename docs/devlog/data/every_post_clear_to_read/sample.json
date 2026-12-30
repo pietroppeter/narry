@@ -1,0 +1,279 @@
+{
+ "about": "What the final evaluation looks at, picked by sample.py before the posts were rewritten.",
+ "before": "920cfca",
+ "seed": 30122026,
+ "posts": 158,
+ "judged": [
+  {
+   "post": "arrays_on_small_devices",
+   "section": 9,
+   "heading": "What was checked and what was not"
+  },
+  {
+   "post": "an_open_set_of_backends",
+   "section": 11,
+   "heading": "For Pietro"
+  },
+  {
+   "post": "a_gpu_in_a_page",
+   "section": 1,
+   "heading": "The short version"
+  },
+  {
+   "post": "a_planet_lost_and_found",
+   "section": 3,
+   "heading": "The orbit that misses least"
+  },
+  {
+   "post": "complex_arrays",
+   "section": 3,
+   "heading": "Two floats a number, and parts that are views"
+  },
+  {
+   "post": "the_last_names",
+   "section": 2,
+   "heading": "Two libraries, one row of numbers"
+  },
+  {
+   "post": "an_llms_txt",
+   "section": 7,
+   "heading": "The test: an agent with only the address"
+  },
+  {
+   "post": "a_mandelbrot_set_broadcast",
+   "section": 7,
+   "heading": "What it costs"
+  },
+  {
+   "post": "not_a_number_a_biography",
+   "section": 8,
+   "heading": "What was checked, and what was not"
+  },
+  {
+   "post": "indexing_with_masks",
+   "section": 5,
+   "heading": "When the shape depends on the numbers"
+  },
+  {
+   "post": "two_drums_that_sound_the_same",
+   "section": 7,
+   "heading": "What can be heard after all"
+  },
+  {
+   "post": "a_square_for_every_side_quest",
+   "section": 8,
+   "heading": "What it costs"
+  },
+  {
+   "post": "a_map_of_julia_sets",
+   "section": 4,
+   "heading": "One rule, two pictures"
+  },
+  {
+   "post": "what_happens_in_a_snow_globe",
+   "section": 3,
+   "heading": "The water, as fifty swirls"
+  },
+  {
+   "post": "the_plan_for_the_complete_library",
+   "section": 7,
+   "heading": "What waits for Pietro"
+  },
+  {
+   "post": "what_is_a_shader",
+   "section": 9,
+   "heading": "Where it comes from"
+  },
+  {
+   "post": "two_machines_one_benchmark",
+   "section": 1,
+   "heading": "The two pictures"
+  },
+  {
+   "post": "milestone_seven",
+   "section": 6,
+   "heading": "The checks"
+  },
+  {
+   "post": "a_plugin_that_knows_arrays",
+   "section": 7,
+   "heading": "What was checked, and what was not"
+  },
+  {
+   "post": "an_optimiser_beside_scipys",
+   "section": 4,
+   "heading": "Where there is no number"
+  },
+  {
+   "post": "the_first_arrays",
+   "section": 3,
+   "heading": "1960: Algol makes it a word"
+  },
+  {
+   "post": "docs_that_cannot_lie",
+   "section": 3,
+   "heading": "What a doc comment is"
+  },
+  {
+   "post": "how_other_languages_do_arrays",
+   "section": 1,
+   "heading": "The findings, first"
+  },
+  {
+   "post": "tensors_and_arrays_in_nim",
+   "section": 1,
+   "heading": "The findings, first"
+  },
+  {
+   "post": "pictures_of_an_array",
+   "section": 4,
+   "heading": "A mosaic, reshaped"
+  },
+  {
+   "post": "a_backend_with_no_float64",
+   "section": 5,
+   "heading": "Learning in half the digits"
+  },
+  {
+   "post": "a_playground_in_python",
+   "section": 5,
+   "heading": "A program from a stranger"
+  },
+  {
+   "post": "name_that_tune",
+   "section": 3,
+   "heading": "Stars"
+  },
+  {
+   "post": "the_referee",
+   "section": 11,
+   "heading": "A question for Pietro"
+  },
+  {
+   "post": "as_fast_as_numpy",
+   "section": 1,
+   "heading": "What is compared"
+  }
+ ],
+ "pietro": [
+  "a_backend_with_no_float64",
+  "milestone_seven",
+  "two_machines_one_benchmark",
+  "a_square_for_every_side_quest",
+  "what_happens_in_a_snow_globe"
+ ],
+ "readers": [
+  "complex_arrays",
+  "two_drums_that_sound_the_same",
+  "tensors_and_arrays_in_nim",
+  "not_a_number_a_biography",
+  "docs_that_cannot_lie",
+  "a_gpu_in_a_page",
+  "an_optimiser_beside_scipys",
+  "two_machines_one_benchmark",
+  "what_is_a_shader",
+  "how_other_languages_do_arrays"
+ ],
+ "facts": [
+  {
+   "post": "iversons_examples_run_again",
+   "section": 9,
+   "heading": "The way back: from the coefficients to the roots"
+  },
+  {
+   "post": "arrays_on_a_gpu_from_python",
+   "section": 2,
+   "heading": "How a small package gets to a GPU"
+  },
+  {
+   "post": "a_town_of_arrays",
+   "section": 3,
+   "heading": "The painter: turning is multiplying"
+  },
+  {
+   "post": "milestone_six",
+   "section": 9,
+   "heading": "What waits for Pietro"
+  },
+  {
+   "post": "the_largest_number",
+   "section": 4,
+   "heading": "Why it took so many tries"
+  },
+  {
+   "post": "how_an_optimiser_stops",
+   "section": 8,
+   "heading": "What was checked, and what was not"
+  },
+  {
+   "post": "how_small_can_narry_get",
+   "section": 2,
+   "heading": "The smallest program"
+  },
+  {
+   "post": "milestone_two",
+   "section": 6,
+   "heading": "The split into phases"
+  },
+  {
+   "post": "what_the_formulas_waited_for",
+   "section": 1,
+   "heading": "The findings, first"
+  },
+  {
+   "post": "a_sound_as_a_picture",
+   "section": 10,
+   "heading": "The tone that turns back"
+  },
+  {
+   "post": "which_piece_of_scipy",
+   "section": 8,
+   "heading": "Where the formulas that skip a missing number live"
+  },
+  {
+   "post": "two_answers_for_every_fit",
+   "section": 2,
+   "heading": "How far from the bottom scikit-learn stops"
+  },
+  {
+   "post": "a_recording_that_remembers",
+   "section": 5,
+   "heading": "Is it worth recording on the processor?"
+  },
+  {
+   "post": "a_fresh_nimony",
+   "section": 4,
+   "heading": "Is it as fast?"
+  },
+  {
+   "post": "milestone_three",
+   "section": 9,
+   "heading": "What changes in the rules"
+  },
+  {
+   "post": "proofs_that_run",
+   "section": 2,
+   "heading": "A proof you can run"
+  },
+  {
+   "post": "narry_0_2",
+   "section": 1,
+   "heading": "0.2.1, a day later: Python and a GPU"
+  },
+  {
+   "post": "how_array_formulas_are_written",
+   "section": 5,
+   "heading": "Brackets, side by side"
+  },
+  {
+   "post": "the_same_random_numbers",
+   "section": 1,
+   "heading": "What was found"
+  },
+  {
+   "post": "casts_and_limits",
+   "section": 7,
+   "heading": "What the library says of itself"
+  }
+ ]
+}

@@ -60,8 +60,7 @@ another array. A mistake in this code can cause four kinds of error:
 - **not initialised**: the program uses a number that was never written;
 - **a leak**: a piece was not given back, and no variable leads to it any more.
 
-The first three may give a wrong number, stop the program, or have no visible effect that day. A leak gives no wrong number, but the program uses more and more
-memory.
+The first three may give a wrong number, stop the program, or have no visible effect that day. A leak gives no wrong number, but the program uses more and more memory, until there is none left.
 
 ## A refused operation lost 32 bytes
 
@@ -297,7 +296,7 @@ We did not try MemorySanitizer (clang's tool for numbers that were never written
 
 ## lengi and valgrind found all four memory errors we planted
 
-A tool that finds nothing may miss errors. So we put bugs into copies of narry, one small change at a time, on Nim 2, and ran three of narry's test files without a
+When a tool finds nothing, either there is nothing to find, or the tool misses errors. So we put bugs into copies of narry, one small change at a time, on Nim 2, and ran three of narry's test files without a
 tool and under each one. For the fourth bug we ran a short program instead. The first four bugs are the four kinds of error from the start of this post. The fifth is
 not an error of memory: the program reads the wrong number of the right piece.
 

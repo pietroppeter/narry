@@ -103,8 +103,10 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   number of that code, also counting the open pull requests. It never changes.
 - After `nbInit`, call `nb.usePost()`; then Markdown and blocks, then `nbSave`. The post of the plan is an example.
 - A post tells one step as it happened. It is dated and not rewritten afterwards; what must stay true goes in a living page or in this file.
-- **A fresh reader checks every new post before it is published** (Pietro, 29 December 2026): one new agent, who gets only the words of the finished page, lists the sentences it cannot follow, and you rewrite them before
-  the merge or the preview. Follow the skill `.claude/skills/fresh-reader/`. It has the request to give and how to rewrite, and it is the one case where you start another agent without being asked.
+- **A finished post is rewritten to be clear before it is published** (Pietro, 30 December 2026). You write the draft; a new agent rewrites it with the guidelines, the code and the data at hand, and leaves alone every sentence that is already clear; a second
+  new agent checks each statement against its source; a third, who gets only the words of the page, lists what it cannot follow, and that is repaired. Follow the skills `.claude/skills/clear-post/` and `.claude/skills/fresh-reader/`. These are the only
+  agents you start without being asked.
+- **Every post has its content as plain Markdown too**, `docs/devlog/data/<the notebook's name>/content.md`: what the post says, in at most 500 words, for agents and for whoever rewrites it.
 - Lead with the findings. Readable on a phone in ten to fifteen minutes; long listings go in `nbFold`. End with `## What this changes for the
   library` and `## Sources`.
 - Explain each concept from scratch, with a small example that runs on the page. A post about code shows the code, and why it is built that way.

@@ -85,7 +85,7 @@ Next, the page finds which squares the pen touches, on a sheet of 32 by 32. The 
 {part("def near", "def pictures")}
 ```
 
-The {32 * 32} squares have shape `(1, 1024, 2)` and the starts of the lines `(n, 1, 2)`, so [broadcasting](../a-mandelbrot-set-broadcast/) compares every square with every line. `way` goes from the start of a line to its end, and `along` says how far along it the nearest point is, from 0 to 1.
+The code has no loop. The {32 * 32} squares have shape `(1, 1024, 2)` and the starts of the lines `(n, 1, 2)`, so [broadcasting](../a-mandelbrot-set-broadcast/) compares every square with every line. `way` goes from the start of a line to its end, and `along` says how far along it the nearest point is, from 0 to 1.
 
 The last step counts the touched squares in each block of 4 by 4 and divides by 16, which leaves 8 by 8 squares:
 
@@ -136,7 +136,7 @@ This function makes the model. `X` holds a picture in each row, and `y` the digi
 All its parts are scikit-learn's:
 
 1. **PCA**, principal component analysis, finds the 30 patterns of ink that tell most about how the pictures differ. Each picture becomes 30 numbers, one for each pattern.
-2. **PolynomialFeatures** adds every product of two of these numbers. So the model can use that two patterns appear together, and not only each one alone.
+2. **PolynomialFeatures** adds every product of two of these numbers. So the model can react when two patterns appear together, and not only to each one alone.
 3. **LinearDiscriminantAnalysis** treats the pictures of each digit as a cloud of points, and finds which of the ten clouds a drawing is closest to.
 
 The correction is needed because these steps alone are far too sure. So the three steps learn from only the first {checked["learnt"].getInt - 800} of the {checked["learnt"].getInt} digits. On the last 800, `CalibratedClassifierCV` finds one number, called a *temperature*. The model's scores are divided by it before they become chances, which moves the chances closer together or further apart but keeps their order. `FrozenEstimator` keeps the three steps unchanged meanwhile.
@@ -202,7 +202,7 @@ Python runs in a *worker*, a second program beside the page. So you can draw whi
 
 ## What this taught narry
 
-- **narry had every function that this needed**, for the model, the correction and the drawing, and scikit-learn needed no change. The idea for this page came from [our logistic regression](../a-logistic-regression-like-scikit-learns/), a model that gives each square a weight for each digit, so it would have been the first choice. But Pyodide, the page's Python, has scikit-learn 1.8, where it does not take other libraries' arrays yet.
+- **narry had every function that this needed**, for the model, the correction and the drawing, and scikit-learn needed no change. [A logistic regression](../a-logistic-regression-like-scikit-learns/), a model that gives each square a weight for each digit, would have been the first choice. But Pyodide, the page's Python, has scikit-learn 1.8, where it does not take other libraries' arrays yet.
 - **narry is slower than NumPy when this model learns.** When this post was written, we planned to measure narry's speed before version 0.3. That work can start from `speed.mjs`, the script behind the table of times, in the fold at the foot of this page.
 - **Test a model on data from another source.** Two fits of the same kind of model got {percent("oldAtHome")} of 100 right on digits from their own collection, and {percent("oldAsDrawn")} on drawn ones. The guidelines for our [side quests](../../about-side-quests/), playful projects such as this one, now ask for such a test.
 - **What was checked, and where.** MNIST keeps 10,000 digits apart for tests. We used the first 2000 to choose the steps of the model, and the other {checked["asked"].getInt} to test it. We tried the figure in Chromium, in the size of a phone, and in Safari on a Mac. All the test digits were written with a pen. Nobody has measured yet how well the model reads fingers on glass.
