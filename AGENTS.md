@@ -138,6 +138,8 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
 - **The weight is measured after each release too**, on the page *Weight*: `nim r tools/weigh.nim --site FOLDER`, whose first comment says how. Everything in the repository is downloaded by
   whoever installs narry with nimble, the site included. So a file over 1 MB fails CI (`tools/bigfiles.nim`) unless `tools/bigfiles.txt` names it with the reason: before you add a line there, try to make the file
   smaller. A film is an MP4, not a GIF, wherever an MP4 plays.
+- **Films and GIFs are in another repository, [narry-media](https://github.com/pietroppeter/narry-media)** (decision 0135; Pietro, 30 December 2026), and CI refuses one here. Put it there in a folder named after the notebook,
+  push, run `nim r tools/media.nim` here, and commit the list it writes, `docs/data/media.json`: then `nbFilm "folder/name.mp4"` finds it. A film that a dated post shows is not replaced: a new version has a new name.
 - The work must survive a session reset. What a later session needs is in the repository (this
   file, the roadmap, the devlog, decision records), not in a chat.
 - **A tool is written in Nim, unless it needs something that Nim cannot reach** (decision 0133; the post *Which tools should be in Nim*). Python, when it asks a Python library (NumPy, SciPy, scikit-learn) or reads Python code; JavaScript, when it
@@ -510,7 +512,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   this repository's (six seconds).
 - **The home page is for who uses narry** (Pietro, 27 and 28 December 2026). Its top wastes no height: a title, a line of plain facts, no buttons, and `nbHero`'s
   band of squares, which moves slowly; a tap makes a square large, with its words and the way to its page. Each finished side quest has one square there
-  (`docs/index.nim`; a picture by `tools/clips/tiles.js` and `crop.py`), which shows what narry computed, and a short film when it has a figure that moves (a few words in `tools/clips/films.js`, then `films.sh NAME`). A few films play at a time, at random. The page *How the home page is made* (`docs/hero.nim`) has the decisions behind the band and how to change it: a change to the top of the page changes it too. Then what narry is, by what each phase brought, with
+  (`docs/index.nim`; a picture by `tools/clips/tiles.js` and `crop.py`), which shows what narry computed, and a short film when it has a figure that moves (a few words in `tools/clips/films.js`, then `films.sh NAME`, which writes it into a checkout of narry-media). A few films play at a time, at random. The page *How the home page is made* (`docs/hero.nim`) has the decisions behind the band and how to change it: a change to the top of the page changes it too. Then what narry is, by what each phase brought, with
   arrays drawn by `draw`: a phase that brings something new to a user adds its section. Then how to install it, and how it was built, with the
   phases and their coloured squares, as on the Roadmap. A short part on speed says that being the fastest is not narry's goal, and gives the numbers of the last run.
 - **An operator is a function under another name** (`src/narry/operators.nim`): `a + b`
@@ -965,7 +967,8 @@ tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drif
   effort.nim            counts what each release took, for the page Effort: run after a release
   releases.nim          reads from GitHub what each release itself took, patches too: run once its workflows have ended
   weigh.nim             weighs what somebody downloads, for the page Weight: run after a release
-  bigfiles.nim          fails on a file over 1 MB that bigfiles.txt does not name, with the reason
+  bigfiles.nim          fails on a file over 1 MB that bigfiles.txt does not name, with the reason, and on a film or a GIF
+  media.nim             the files of narry-media: writes their list, docs/data/media.json; --check asks whether each is online
   asking.nim            what effort, releases and weigh share: starting a program, asking GitHub, moments in UTC
   humandecisions.nim    reads the human decisions with yammy; --check checks every entry
   stage.nim             writes a new repository with this one's framework; stagetest.sh writes one and checks it
@@ -1178,7 +1181,7 @@ nbSave
 - **A figure takes its controls from `docs/figures/controls.nim`** and never draws its own: `slider` (with `marks`, the small buttons that hang from the values they name, and `steps` for − and +), `sliderLine` where there are several,
   `choice` for one of several, `switchButton` for a part that is there or not, `playName` for *▶ play* and *■ stop*. A plain button starts something. If its name still says what is shown after it was pressed, it is a choice. What a second figure needs moves to
   `docs/figures/`, out of the folder of the post that had it first. After a change there, `node docs/devlog/data/one_slider_for_every_figure/browser.mjs press docs` presses every control of the built site (a minute).
-- No remote assets: fonts, scripts and styles are in `docs/assets/`. `-d:singleFile` inlines
+- No remote assets: fonts, scripts and styles are in `docs/assets/`. Only films and GIFs come from elsewhere, from narry-media. `-d:singleFile` inlines
   them, for a page that must work alone.
 - A living page (home, user guide, narry in Python, playground, roadmap, ideas, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, the look, how the home page is made, how to review a page, decisions, human decisions, effort, weight, changelog, this one)
   is kept up to date and reads its data from `docs/data/`. A new living page gets a line in `sitePages` (`docs/pages.nim`): its card on the home page and its line in `llms.txt`, in the group of the question a reader brings: *Play with it*, *Use it*, *Follow the work* or *How it is made*.

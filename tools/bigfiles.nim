@@ -1,14 +1,15 @@
-## Fails when a file of the repository is over 1 MB and tools/bigfiles.txt does not name it.
+## Fails when a file of the repository is over 1 MB and tools/bigfiles.txt does not name it, and when there is a film or a GIF of any size.
 ##
 ##   nim r tools/bigfiles.nim
 ##
 ## Everything in the repository is downloaded by whoever clones it and by whoever installs narry with nimble (the page *Weight*), and
-## git keeps it for good, also after the file is deleted. So a big file goes in on purpose: make it smaller (a film as an MP4 is a
-## fraction of the same film as a GIF), or add its line to tools/bigfiles.txt, with the reason. A line whose file is gone, or is
-## no longer big, fails too. It looks at the files git tracks, so `git add` a new one first.
+## git keeps it for good, also after the file is deleted. So a big file goes in on purpose: make it smaller, or add its line to tools/bigfiles.txt, with the reason. A line whose file is gone, or is
+## no longer big, fails too. Films and GIFs go to narry-media (tools/media.nim; decision 0135). It looks at the files git tracks, so `git add` a new one first.
 import std/[algorithm, os, osproc, strformat, strutils, tables]
 
-const limit = 1_000_000
+const
+  limit = 1_000_000
+  films = [".mp4", ".gif", ".webm", ".mov"]
 let root = currentSourcePath.parentDir.parentDir
 
 var allowed: OrderedTable[string, string]
@@ -20,12 +21,15 @@ for line in lines(root / "tools/bigfiles.txt"):
 let (tracked, code) = execCmdEx("git -C " & quoteShell(root) & " ls-files -z", options = {poUsePath})
 if code != 0: quit "ERROR git ls-files: " & tracked
 var big: OrderedTable[string, int]
+var errors: seq[string]
 for path in sorted(tracked.split('\0')):
   if path.len > 0 and fileExists(root / path):
+    if path.splitFile.ext.toLowerAscii in films:
+      errors.add &"{path} is a film or a GIF: put it in narry-media, and run nim r tools/media.nim"
+      continue
     let size = getFileSize(root / path).int
     if size > limit: big[path] = size
 
-var errors: seq[string]
 for path, size in big:
   if path notin allowed:
     errors.add &"{path} is {size.float / 1e6:.1f} MB: make it smaller, or add it to tools/bigfiles.txt with the reason"

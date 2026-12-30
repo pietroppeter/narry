@@ -1,5 +1,7 @@
 # The two films of the announcement
 
+The films themselves are in [narry-media](https://github.com/pietroppeter/narry-media/tree/main/telling_the_forum/videos).
+
 - `tiles.mp4` (79 s) and `tiles.jpg`: made with [Bloodshot](https://github.com/anomalyco/bloodshot) through nimshot, from `tiles/tiles.nim`.
 - `clay.mp4` (31 s) and `clay.jpg`: made with [claymation](https://github.com/fournarin/claymation) through plastilina, from `clay/scenes/`.
 - `sections.md`: the two sections of the post; `tiles/screen.md` and `clay/screen.md`: what each film shows, scene by scene.
