@@ -110,6 +110,9 @@ nim r tools/agentfiles.nim   # checks those files: links, length, every page nam
 
 The working rules are in [AGENTS.md](AGENTS.md), and `reference/PIN` has the versions narry is measured against.
 
+The films and the GIFs of the site are in a repository of their own, [narry-media](https://github.com/pietroppeter/narry-media), so that whoever
+installs narry does not download them.
+
 ## How it is made
 
 narry is written by Pietro Peterlongo with Claude, an AI model by Anthropic: Claude writes

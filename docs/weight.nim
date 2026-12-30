@@ -113,8 +113,7 @@ block:
   nbTable t
 
 nbText: """
-Films and pictures hardly compress, and git keeps every version of a file, also after it is deleted. So a check
-runs on every pull request and stops a file over 1 MB, unless
+Git keeps every version of a file, also after it is deleted. So a check runs on every pull request and stops a file over 1 MB, unless
 [this list](https://github.com/pietroppeter/narry/blob/main/tools/bigfiles.txt) names it and says why. These are the ones
 it names today:
 """
@@ -132,6 +131,18 @@ block:
     optCssTheme()
   nbTable t
 
+nbText: &"""
+## The films, in narry-media
+
+The films, the GIFs and some pictures of this site are in a repository of their own,
+[narry-media](https://github.com/pietroppeter/narry-media): {told["media"]["files"].getInt} files, and a clone of it is {mb(told["media"]["bytes"])} MB. Films hardly
+compress, so in narry's repository they would add nearly as much to every install with nimble. The same check stops a film or a GIF in narry, of any size. A reader of this
+site downloads a film only when a page plays it.
+
+They moved there on 30 December 2026. The post [The films move out](../devlog/the-films-move-out/) tells how, and what it took to get them out of narry's
+history too.
+"""
+
 nbText: """
 ## How we weigh
 
@@ -139,7 +150,7 @@ nbText: """
 repeats the commands that nimble gives to git, on a copy that has only the tags of that day. We checked it against the real
 `nimble install narry` for 0.3.0, and the two agree within 1%. The sizes of the wheels are PyPI's.
 
-The home page, the clone and the site have no history here: we first weighed them on 29 December 2026.
+The home page, the clone, the site and narry-media have no history here: we first weighed them on 29 and 30 December 2026.
 
 What narry costs to make is on another page, [Effort](../effort/), and how long it takes to compute is on
 [Benchmark](../benchmark/).

@@ -1,5 +1,5 @@
 {
- "about": "The posts of the devlog by kind, counted from the second line of each notebook in docs/devlog/: at the release of 0.3.0 (the tag v0.3.0), and on 30 December 2026 (commit ae18c50f). Three side quests have a post of kind performance: are_smaller_strides_faster, what_does_a_plus_b_times_c_cost, the_price_of_a_small_array.",
+ "about": "The posts of the devlog by kind, counted from the second line of each notebook in docs/devlog/: at the release of 0.3.0 (the tag v0.3.0), and on 30 December 2026 (with the post on moving the films out). Three side quests have a post of kind performance: are_smaller_strides_faster, what_does_a_plus_b_times_c_cost, the_price_of_a_small_array.",
  "kinds": [
   {
    "kind": "side",
@@ -24,7 +24,7 @@
   {
    "kind": "tooling",
    "release": 16,
-   "now": 22
+   "now": 23
   },
   {
    "kind": "plan",

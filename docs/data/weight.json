@@ -1,14 +1,14 @@
 {
  "about": "Written by tools/weigh.nim: what somebody downloads, in bytes.",
- "weighed": "2026-12-29",
+ "weighed": "2026-12-30",
  "releases": [
   {
    "version": "0.1.0",
    "pip": null,
    "date": "2026-12-25",
-   "nimble": 5666058,
+   "nimble": 5658515,
    "installed": 668989,
-   "history": 4390681,
+   "history": 7164841,
    "files": 18718120,
    "parts": {
     "rest": 733523,
@@ -21,9 +21,9 @@
    "version": "0.1.1",
    "pip": null,
    "date": "2026-12-25",
-   "nimble": 10054218,
+   "nimble": 10046091,
    "installed": 669661,
-   "history": 4499926,
+   "history": 7351206,
    "files": 19256112,
    "parts": {
     "rest": 789590,
@@ -36,9 +36,9 @@
    "version": "0.1.2",
    "pip": null,
    "date": "2026-12-25",
-   "nimble": 10289691,
+   "nimble": 10283065,
    "installed": 708917,
-   "history": 4622673,
+   "history": 7549309,
    "files": 19963624,
    "parts": {
     "rest": 804611,
@@ -51,9 +51,9 @@
    "version": "0.2.0",
    "pip": null,
    "date": "2026-12-26",
-   "nimble": 16125582,
+   "nimble": 16052820,
    "installed": 959781,
-   "history": 13967201,
+   "history": 12466004,
    "files": 30717054,
    "parts": {
     "rest": 1052456,
@@ -69,9 +69,9 @@
     1047355
    ],
    "date": "2026-12-27",
-   "nimble": 21525307,
+   "nimble": 21471910,
    "installed": 1135646,
-   "history": 16098402,
+   "history": 15242609,
    "files": 34408814,
    "parts": {
     "rest": 1303401,
@@ -88,9 +88,9 @@
     1160479
    ],
    "date": "2026-12-28",
-   "nimble": 25342077,
+   "nimble": 25342735,
    "installed": 1158690,
-   "history": 19559723,
+   "history": 18964503,
    "files": 38906226,
    "parts": {
     "rest": 1454257,
@@ -102,23 +102,27 @@
   }
  ],
  "main": {
-  "date": "2026-12-29",
-  "nimble": 29423299,
+  "date": "2026-12-30",
+  "nimble": 27242723,
   "installed": 1163894,
-  "history": 24874487,
-  "files": 41385103,
+  "history": 24712052,
+  "files": 39236320,
   "parts": {
-   "rest": 1498550,
-   "site": 14543612,
-   "media": 5307696,
+   "rest": 1536925,
+   "site": 14917629,
+   "media": 2746521,
    "answers": 18871852,
    "library": 1163393
   }
  },
- "clone": 59367230,
+ "clone": 26148880,
  "home": {
-  "bytes": 1338506,
-  "files": 54
+  "bytes": 1420118,
+  "files": 55
  },
- "site": 208849232
+ "media": {
+  "bytes": 20464831,
+  "files": 50
+ },
+ "site": 207046552
 }
