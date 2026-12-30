@@ -66,6 +66,9 @@ nim r docs/all.nim        # the pages, and the files for agents (llms.txt, the R
 nim r tools/agentfiles.nim   # checks those files: links, length, every page named
 ```
 
+The films and the GIFs of the site are in a repository of their own, [narry-media](https://github.com/pietroppeter/narry-media), so that whoever
+installs narry does not download them.
+
 ## How it is made
 
 narry is written by Pietro Peterlongo with Claude, an AI model by Anthropic: Claude writes

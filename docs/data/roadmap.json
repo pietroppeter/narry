@@ -2221,7 +2221,9 @@
           "gives": "An install that no longer downloads the films of the site.",
           "what": "Pietro asked whether the videos are too big for the repository (30 December 2026). The films and GIFs go to narry-media, and the pages load them from there (decision 0135). CI refuses a new one in narry. The commit that brought 18 MB of them is replaced on main by the same commit without them.",
           "done_when": "Every film plays on the site from its new address, no film or GIF is in narry, a fresh clone and an install are weighed before and after, and the page Weight shows narry-media too.",
-          "status": "started",
+          "status": "done",
+          "post": "the-films-move-out",
+          "pr": 436,
           "owner": "Move narry's films to narry-media"
         }
       ]

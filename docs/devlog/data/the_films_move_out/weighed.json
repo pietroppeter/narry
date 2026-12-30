@@ -1,0 +1,12 @@
+{
+ "about": "What was weighed on 30 December 2026, in bytes: as_nimble.sh for the three commits, measure.sh on GitHub before main was replaced, and after that and after the old branch was deleted.",
+ "commits": [
+  {"name": "before the films", "commit": "1826288", "files": 16625018, "nimble": 29550173},
+  {"name": "with the films", "commit": "7c269cf", "files": 34625246, "nimble": 47551532},
+  {"name": "films in narry-media", "commit": "ae18c50", "files": 14166933, "nimble": 27240353}
+ ],
+ "before": {"commit": "d1370a6", "all": 72496283, "main": 42662329, "nimble": 27179913},
+ "after": {"commit": "ae18c50", "all": 26148880, "main": 24712052, "nimble": 27179261},
+ "film_files": 41,
+ "film_bytes": 19651805
+}
