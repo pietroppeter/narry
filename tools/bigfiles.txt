@@ -2,9 +2,3 @@
 # Read by tools/bigfiles.nim. Whoever installs narry with nimble downloads them too (the page Weight).
 reference/values/mean_values.nim  NumPy's means of large arrays, which the tests compare narry's with. Text, which git packs small.
 reference/values/sum_values.nim  NumPy's sums of large arrays, for the same reason.
-docs/devlog/data/telling_the_forum/videos/tiles.mp4  The film made with nimshot, 79 seconds with sound, for the announcement on the Nim forum. Encoded again it saves a fifth and shows it.
-docs/devlog/data/telling_the_forum/videos/clay.mp4  The film in clay, 31 seconds with sound, for the same post.
-docs/devlog/data/telling_the_forum/home.gif  The home page's band for the forum, which shows a GIF and may not play an MP4 on an iPhone. In fewer pixels and colours than the film beside it.
-docs/devlog/data/telling_the_forum/built.gif  How narry was built, for the forum: a GIF for the same reason, in 64 colours.
-docs/devlog/data/telling_the_forum/atlas.mp4  A finger on the Mandelbrot set, 444 pixels wide: a picture full of detail, which packs badly.
-docs/devlog/data/telling_the_forum/home.mp4  The same band as a film, for the page of the post: just over the limit.

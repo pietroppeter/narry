@@ -1,6 +1,6 @@
 ## How the home page is made, docs/home-page/index.html: the band of moving squares at its top, what was decided about it and why, how a square
 ## or a film is made, and the order of the sections under it. It counts the squares of docs/index.nim and weighs the files of
-## docs/assets/band/ when it is built. Kept up to date: a pull request that changes the top of the home page changes this page too.
+## docs/assets/band/ and of narry-media when it is built. Kept up to date: a pull request that changes the top of the home page changes this page too.
 import std/[math, os, sequtils, strformat, strutils]
 import nimib
 import blocks, made
@@ -46,7 +46,8 @@ const shows = {
 }
 
 proc after(line, mark: string): string = line.split(mark, 1)[1].split('"')[0]
-proc kilobytesOf(name: string): float = getFileSize(docsDir / "assets" / "band" / name).float / 1000
+proc kilobytesOf(name: string): float =
+  if name.endsWith(".mp4"): mediaSize("band/" & name).float / 1000 else: getFileSize(docsDir / "assets" / "band" / name).float / 1000
 
 var films: seq[Film]
 var squares, still = 0
@@ -140,7 +141,8 @@ The post [A square for every side quest](../devlog/a-square-for-every-side-quest
 1. **The list** is in `docs/index.nim`, a `Tile` for each square: its name, title, the words of its card (at most 150 characters), the link, and `moves: true` when it has a film.
 2. **A picture** is taken from the built page of the post by `tools/clips/tiles.js`, cut by `crop.py`, and saved as `docs/assets/band/<name>.webp`, 360 pixels wide.
 3. **A film** of a figure is a few words in `tools/clips/films.js`: which figure, which buttons to press, how a slider or a finger moves. `film.js` does it on the built page, moves the page's
-   clock one picture at a time and saves each one, so a slow computer makes the same film. `bash tools/clips/films.sh NAME` joins them into `docs/assets/band/<name>.mp4`, and makes the picture under it.
+   clock one picture at a time and saves each one, so a slow computer makes the same film. `bash tools/clips/films.sh NAME` joins them into `band/<name>.mp4` in a checkout of [narry-media](https://github.com/pietroppeter/narry-media), the repository with the films, and makes the picture under it.
+   Push the film there first, then run `nim r tools/media.nim` here, which writes down that it exists.
    With `FRAMES=8`, `film.js` takes a quick sample of eight pictures.
 4. **The snowman** has a script of its own, `snowman.js`, because its picture is painted by a program for a graphics card. Without such a card it takes about ten minutes: `bash tools/clips/films.sh valley`.
 5. **The movement** is `docs/band_app.nim`, and the look is in `docs/theme.nim`, under `.band`.

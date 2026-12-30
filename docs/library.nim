@@ -9,6 +9,8 @@ const
   repoUrl* = "https://github.com/" & libraryOwner & "/" & libraryName
   siteUrl* = "https://" & libraryOwner & ".github.io/" & libraryName & "/"
   rawUrl* = "https://raw.githubusercontent.com/" & libraryOwner & "/" & libraryName & "/main/"
+  mediaUrl* = "https://" & libraryOwner & ".github.io/" & libraryName & "-media/"
+    ## where the films, GIFs and heavy pictures are: another repository, whose files docs/data/media.json lists
   libraryIcon* = "❄️"      ## the icon in a browser's tab: one emoji
 
 # ---- what it is measured against

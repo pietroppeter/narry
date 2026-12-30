@@ -6,13 +6,11 @@ import ../blocks
 
 let here = docsDir / "devlog" / "data" / "telling_the_forum"
 let release = parseFile(docsDir / "devlog" / "data" / "narry_0_3" / "at_release.json")
-const raw = "https://raw.githubusercontent.com/pietroppeter/narry/main/docs/devlog/data/telling_the_forum/"
+const media = mediaUrl & "telling_the_forum/"
 
 proc film(name, alt: string, width = 0): string =
   ## The lines that show a picture in a post of the forum.
-  # GitHub sends an MP4 from there as plain bytes, so a film comes from the site
-  let home = if name.endsWith(".mp4"): "https://pietroppeter.github.io/narry/devlog/data/telling_the_forum/" else: raw
-  result = "```text\n.. image:: " & home & name & "\n   :alt: " & alt
+  result = "```text\n.. image:: " & media & name & "\n   :alt: " & alt
   if width > 0: result.add &"\n   :width: {width}"
   result.add "\n```"
 
@@ -69,9 +67,9 @@ nbText film("home-side-by-side.png", "The top of narry's home page, and its cont
 nbFold "Two pictures beside each other":
   nbText &"""
 ```text
-.. image:: {raw}home-top.png
+.. image:: {media}home-top.png
    :width: 48%
-.. image:: {raw}home-long.png
+.. image:: {media}home-long.png
    :width: 48%
 ```
 """
@@ -172,7 +170,7 @@ that turns them into a page:
 | Two `.. image::` with `:width: 48%` | the two pictures beside each other |
 | The address of a YouTube video | a link |
 
-The forum keeps no files: a picture has to be on another site. The ones here are in narry's repository and on its site, and are kept small: whoever clones narry gets them too. A GIF is the safe choice
+The forum keeps no files: a picture has to be on another site. The ones here are in a repository of their own, [narry-media](https://github.com/pietroppeter/narry-media), so whoever installs narry does not download them. A GIF is the safe choice
 for a short film. For the two longer ones an MP4 is much smaller, but we have not tried it on the forum, and an iPhone may not play it inside the page.
 
 We found no post on the forum with a film in it. The ones that announce something with a film, such as [Enu](https://forum.nim-lang.org/t/6858), give a link to YouTube.

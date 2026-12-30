@@ -469,19 +469,32 @@ proc photoSvg*(file, label: string; wide, high: int): string =
   &"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {wide} {high}\" width=\"{wide}\" role=\"img\" aria-label=\"{label}\">" &
     &"<image width=\"{wide}\" height=\"{high}\" href=\"data:image/jpeg;base64,{encode(jpeg)}\"/></svg>"
 
+let media = (if fileExists(docsDir / "data" / "media.json"): parseFile(docsDir / "data" / "media.json")["files"] else: newJObject())
+
+proc mediaSize*(file: string): int =
+  ## The bytes of a file of the repository with the films (`mediaUrl`), or 0 when docs/data/media.json does not name it.
+  media{file}.getInt
+
 proc addFilm*(nb: var Nb, file, label, caption: string, wide: int, loops: bool) =
   doAssert '"' notin label, "nbFilm: no quotes in what it shows"
-  doAssert fileExists(docsDir / "devlog" / "data" / file), "nbFilm: no file " & file
-  let src = (if "devlog" in nb.doc.filename.string: "../" else: "../devlog/") & "data/" & file
+  let up = if "devlog" in nb.doc.filename.string: "../" else: "../devlog/"
+  proc here(name: string): bool = fileExists(docsDir / "devlog" / "data" / name)
+  proc address(name: string): string =
+    if mediaSize(name) > 0: mediaUrl & name
+    elif here(name): up & "data/" & name
+    else: ""
+  let src = address(file)
+  doAssert src.len > 0, "nbFilm: no file " & file & " in docs/data/media.json, nor in docs/devlog/data/"
   let still = file.changeFileExt("jpg")
-  let poster = if fileExists(docsDir / "devlog" / "data" / still): " poster=\"" & src.changeFileExt("jpg") & "\"" else: ""
+  let poster = if address(still).len > 0: " poster=\"" & address(still) & "\"" else: ""
   let how = if loops: "autoplay muted loop playsinline" else: "controls playsinline preload=\"none\""
   let el = if file.endsWith(".mp4"): &"""<video src="{src}" width="{wide}" aria-label="{label}"{poster} {how}></video>"""
            else: &"""<img src="{src}" width="{wide}" alt="{label}" loading="lazy">"""
   nb.add newNbSvg(svg = el, caption = caption, number = nb.nextFigure)
 
 template nbFilm*(tfile, tlabel: string, tcaption = "", twide = 420, tloops = false) =
-  ## A film or a picture in a file of its own: a GIF, a PNG or an MP4 of `docs/devlog/data/`, `twide` pixels wide or as wide as the page.
+  ## A film or a picture in a file of its own: a GIF, a PNG or an MP4, `twide` pixels wide or as wide as the page. Films and GIFs are in
+  ## the repository narry-media, and `docs/data/media.json` lists them (decision 0135); a picture may also be in `docs/devlog/data/`.
   ## A JPEG of the same name beside an MP4 is what shows before it is played.
   ## `tloops`: an MP4 that plays by itself, silent, again and again, as a GIF does, and weighs a fifth of one.
   ## `tlabel` says what it shows, for who cannot see it.
@@ -958,7 +971,7 @@ newNbBlock(NbPhases):
 
 type Tile* = object
   ## A picture of the band at the top of the home page: `docs/assets/band/<name>.webp`, what it shows, a sentence or two that say what the reader finds
-  ## there (at most 150 characters: they stand beside the picture on a phone), and the post it leads to. One that `moves` plays the film `docs/assets/band/<name>.mp4` over its picture, when its turn comes.
+  ## there (at most 150 characters: they stand beside the picture on a phone), and the post it leads to. One that `moves` plays the film `band/<name>.mp4` of narry-media over its picture, when its turn comes.
   name*, title*, what*, href*: string
   moves*: bool
 
@@ -971,7 +984,7 @@ newNbBlock(NbHero):
   toHtml:
     var tiles = ""
     for t in blk.tiles:
-      let film = if t.moves: &"""<video src="{blk.folder}/{t.name}.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>""" else: ""
+      let film = if t.moves: &"""<video src="{mediaUrl}band/{t.name}.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>""" else: ""
       tiles.add &"""<li><a href="{t.href}" title="{esc(t.title)}" data-title="{esc(t.title)}" data-what="{esc(t.what)}"><img src="{blk.folder}/{t.name}.webp" width="360" height="360" alt="{esc(t.title)}">{film}</a></li>"""
     &"""<div class="hero"><h1>{inline(blk.title)}</h1><div class="sub">{markdownToHtml(blk.sub)}</div></div>""" &
       &"""<div class="band"><ul aria-label="Made with narry">{tiles}</ul>""" &
@@ -982,7 +995,9 @@ template nbHero*(ttitle, tsub, thint: string, ttiles: seq[Tile]) =
   ## The top of the home page: a title, a line under it, and a band as wide as the window, two rows of squares that move slowly
   ## sideways. A press makes a square as tall as the band, with its words and the way to its page; `thint`, in italics under
   ## the band, says so. `nbAppScript "band_app.nim"` does the moving. Its page asks for `nbVersion` where the version line may stand.
-  for t in ttiles: doAssert t.what.len in 1 .. 150, "nbHero: the words of " & t.name & " are " & $t.what.len & " characters"
+  for t in ttiles:
+    doAssert t.what.len in 1 .. 150, "nbHero: the words of " & t.name & " are " & $t.what.len & " characters"
+    doAssert not t.moves or mediaSize("band/" & t.name & ".mp4") > 0, "nbHero: docs/data/media.json has no film band/" & t.name & ".mp4"
   nb.add newNbHero(title = ttitle, sub = tsub, hint = thint, tiles = ttiles, folder = assetHref("band", nb.doc.filename.string))
 
 template nbPhases*(tphases: seq[PhaseTile], tdevlog = "devlog/") =

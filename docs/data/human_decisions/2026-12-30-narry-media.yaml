@@ -1,0 +1,17 @@
+# The films and the GIFs leave the repository.
+- at: 2026-12-30 00:14
+  phase: 7
+  about: dependencies
+  context: "The post for the Nim forum had added 18 MB of films, GIFs and pictures, which everybody who installs narry with nimble would download."
+  decision: "The films and GIFs go to a repository of their own, narry-media, and the pages load them from there."
+  kind: steer
+  weight: own
+  record: "0135"
+- at: 2026-12-30 00:16
+  phase: 7
+  about: dependencies
+  context: "The 18 MB came in with one commit that no release holds. Pietro noted that there are hardly any links to it and no clones."
+  decision: "Yes to replacing that commit on main and deleting the branch with the older films. It becomes a devlog post and a decision, and the size is tracked."
+  kind: steer
+  weight: ok
+  record: "0135"

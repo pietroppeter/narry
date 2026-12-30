@@ -1,6 +1,6 @@
 Hi all, I'd like to share [narry](https://pietroppeter.github.io/narry/) ❄️👑: fun with arrays, for Nim, Nimony and Python.
 
-.. image:: https://raw.githubusercontent.com/pietroppeter/narry/main/docs/devlog/data/telling_the_forum/home.gif
+.. image:: https://pietroppeter.github.io/narry-media/telling_the_forum/home.gif
    :alt: The top of narry's home page, where two rows of pictures move slowly
    :target: https://pietroppeter.github.io/narry/
    :width: 360
@@ -18,7 +18,7 @@ I say fun because there are already 42 side quests made with it: scientific, pla
 
 Claude writes the code and the pages, I direct and review. It took basically four days, and a bit more for some polish. This is how it went, a square for each step (yellow is a side quest):
 
-.. image:: https://raw.githubusercontent.com/pietroppeter/narry/main/docs/devlog/data/telling_the_forum/built.gif
+.. image:: https://pietroppeter.github.io/narry-media/telling_the_forum/built.gif
    :alt: The phases of the work light up one after the other, and fill with squares
    :width: 400
 

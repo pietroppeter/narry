@@ -389,6 +389,11 @@ jobs:
       - name: No big file that nobody chose
         run: nim r --hints:off tools/bigfiles.nim
 
+      # decision 0135: the films of the pages are in narry-media. Every one that the pages may show is online, with the size the
+      # list says: a page whose film is missing builds without an error (a few seconds, to compile and to ask for about fifty files)
+      - name: The films of narry-media are online
+        run: nim r --hints:off tools/media.nim --check
+
       # the same setup as a laptop or a coding-agent sandbox: PCRE for nimib's markdown and the
       # pages' dependencies at the commits of deps.lock. The pages do not need Nimony.
       - uses: actions/cache@v4
