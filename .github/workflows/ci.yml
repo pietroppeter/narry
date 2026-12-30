@@ -454,8 +454,8 @@ jobs:
           # the files for agents: llms.txt, the Reference in Markdown and JSON, the coverage map
           cp docs/llms.txt _site/
           (cd docs && find api coverage guide for-agents -type f \( -name '*.md' -o -name '*.json' \) | tar -c -T - | tar -x -C ../_site)
-          # images that posts link to
-          if [ -d docs/devlog/data ]; then (cd docs && find devlog/data -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.svg' -o -name '*.gif' -o -name '*.webp' \) | tar -c -T - | tar -x -C ../_site); fi
+          # pictures and films that posts show
+          if [ -d docs/devlog/data ]; then (cd docs && find devlog/data -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.svg' -o -name '*.gif' -o -name '*.webp' -o -name '*.mp4' \) | tar -c -T - | tar -x -C ../_site); fi
           touch _site/.nojekyll
           find _site \( -name '*.html' -o -name '*.md' -o -name '*.json' -o -name '*.txt' \) | sort
           du -sh _site
