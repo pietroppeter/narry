@@ -1,0 +1,34 @@
+# How posts become clear to read.
+- at: 2026-12-30 00:35
+  phase: 7
+  about: posts
+  context: "Agents who did not know which text was which had ranked three passages as he had, and a process for new posts was proposed."
+  decision: "Try more ways of writing and judge them without him, then apply the best one to all the past posts, not only to the new ones."
+  kind: start
+  weight: own
+  record: "0136"
+- at: 2026-12-30 00:37
+  phase: 7
+  about: posts
+  context: "Writing a list of the content before the prose had not given clearer texts."
+  decision: "Keep the content of a post as a plain Markdown file beside it all the same, because it is useful for agents."
+  kind: steer
+  weight: own
+  record: "0136"
+- at: 2026-12-30 01:17
+  phase: 7
+  about: posts
+  context: "Three published posts were put before him, before and after the rewrite, with a comment on each passage. The new texts are 25 to 29% longer."
+  decision: "They are clearer, the length is fine, and all the other posts follow, with the rule that a clear sentence stays as it is."
+  kind: review
+  weight: ok
+  record: "0136"
+  source: 1T4QsFuMZxemtDtsC5ZsH1
+- at: 2026-12-30 01:18
+  phase: 7
+  about: posts
+  context: "All the posts are about to be rewritten."
+  decision: "A devlog post documents the change, with an analysis and a summary of the discussion, and at the end a new evaluation reviews how it went."
+  kind: start
+  weight: own
+  source: HNkDADuusxFtPgwbJcC1su

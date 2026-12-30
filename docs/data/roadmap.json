@@ -2225,6 +2225,16 @@
           "post": "the-films-move-out",
           "pr": 436,
           "owner": "Move narry's films to narry-media"
+        },
+        {
+          "id": "clear-posts",
+          "kind": "tooling",
+          "title": "Every post clear to read",
+          "gives": "Posts that somebody who did not follow the work can read from the first line to the last.",
+          "what": "Every published post is rewritten to be clear, by the process of decision 0136: the same content, checked against the code and the data, with a plain Markdown file of its content beside it. In groups, the posts a newcomer reads first come first, and the post on the forum last.",
+          "done_when": "Every post of the devlog has been through the process and has its content.md.",
+          "status": "started",
+          "owner": "Make every post clear to read"
         }
       ]
     }

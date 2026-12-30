@@ -1092,8 +1092,8 @@ Markdown here.
 nbSave
 ```
 
-- A post tells one step as it happened. It is dated and not rewritten afterwards; typos, links
-  and small corrections are fine. What must stay true goes in a living page or in this file.
+- A post tells one step as it happened. It is dated and what it says is not changed afterwards; typos, links
+  and small corrections are fine, and so is saying the same more clearly (decision 0136). What must stay true goes in a living page or in this file.
 - **A dated post reads its numbers, and quotes the code of `src/` and of `examples/`, from its own data folder**: copy them there on the day. A post that reads the coverage map or a procedure of the library stops building, or says something untrue, when they
   change. Only what must stay true, such as a proof, runs on the library of today.
 - **When Pietro answers a question a post asks** (an `nkQuestion` note), the post records the
@@ -1117,8 +1117,11 @@ nbSave
   interactive figures; `nbFigure` shows its code already, `nbMermaid` its text, and a plain bar or line
   chart of timings needs none (the post says how they were measured). The fold *Everything else
   this page was built with* does not replace it. *Fortran 90, the array language in plain sight* has an example.
-- **A fresh reader checks every new post before it is published** (decision 0134; Pietro, 29 December 2026): one new agent, who gets only the words of the finished page, lists the sentences it cannot follow, and you rewrite them before
-  the merge or the preview. Follow the skill `.claude/skills/fresh-reader/`. It has the request to give and how to rewrite, and it is the one case where you start another agent without being asked.
+- **A finished post is rewritten to be clear before it is published** (decisions 0134 and 0136; Pietro, 30 December 2026). You write the draft; a new agent rewrites it with the guidelines, the code and the data at hand, and leaves alone every sentence that is
+  already clear; a second new agent checks each statement against its source; a third, who gets only the words of the page, lists what it cannot follow, and that is repaired. Follow the skill `.claude/skills/clear-post/`, and for the last reader
+  `.claude/skills/fresh-reader/`. These are the only agents you start without being asked.
+- **Every post has its content as plain Markdown too**, `docs/devlog/data/<the notebook's name>/content.md`: what the post says, without its style, in at most 500 words, for agents and for whoever rewrites it. It is written from the finished text, and a pull
+  request that changes what the post says changes it too.
 - Lead with the findings. Readable on a phone in ten to fifteen minutes; long listings and raw
   data go in `nbFold`. End with `## What this changes for narry` (in a side quest, `## What
   this taught narry`) and `## Sources`.
