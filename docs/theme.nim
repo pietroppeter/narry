@@ -311,6 +311,7 @@ figcaption { color: var(--muted); font: 500 .86rem/1.4 var(--display); margin-to
 .figure-number:hover { text-decoration: underline; }
 figure.diagram { padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--sheet); overflow-x: auto; }
 figure.diagram svg { display: block; margin: 0 auto; }
+figure.diagram > img, figure.diagram > video { display: block; margin: 0 auto; max-width: 100%; height: auto; }
 /* a diagram drawn by nimaki (nbMermaid): its --pele-* variables read the tokens of the look */
 .pele {
   --pele-bg: var(--surface); --pele-fg: var(--ink); --pele-muted: var(--muted); --pele-line: var(--neutral-7);
@@ -454,17 +455,16 @@ details.fold[open] > summary { border-bottom: 1px dashed var(--line); margin-bot
 /* a fold right under a picture says something about that picture (nbHowMade, nbMermaid), so the two are one sheet: no gap, one border around,
    words with the picture's own margin, and code from edge to edge. The program of an interactive figure (nbAppScript) may stand between the two. */
 figure:is(.diagram, .interactive):is(:has(+ details.fold), :has(+ script + details.fold)) { margin-bottom: 0; border-radius: var(--sheet) var(--sheet) 0 0; }
-figure:is(.diagram, .interactive) + details.fold, figure.interactive + script + details.fold {
+figure:is(.diagram, .interactive) + details.fold, figure.interactive + script + details.fold, figure + details.fold + details.fold, figure + script + details.fold + details.fold {
   margin-top: 0; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 var(--sheet) var(--sheet); background: var(--surface); overflow: hidden; }
-figure + details.fold > *, figure + script + details.fold > * { margin-left: 1rem; margin-right: 1rem; }
-figure + details.fold > summary, figure + script + details.fold > summary { margin: 0; padding: .3rem 1rem; }
-figure + details.fold[open] > summary, figure + script + details.fold[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 0; }
-figure + details.fold > pre, figure + script + details.fold > pre { margin: 0; max-width: none; border-radius: 0; border: solid var(--line); border-width: 1px 0; }
-figure + details.fold > summary + pre, figure + script + details.fold > summary + pre { border-top: 0; }
-figure + details.fold > pre:last-child, figure + script + details.fold > pre:last-child { border-bottom: 0; }
-figure + details.fold > :is(summary, pre) + :not(pre), figure + script + details.fold > :is(summary, pre) + :not(pre) { padding-top: .75rem; margin-top: 0; }
-figure + details.fold:has(+ details.fold), figure + script + details.fold:has(+ details.fold) { margin-bottom: 1rem; }
-figure + details.fold + details.fold, figure + script + details.fold + details.fold { border-top: 1px solid var(--line); }
+:is(figure + details.fold, figure + script + details.fold, figure + details.fold + details.fold, figure + script + details.fold + details.fold):has(+ details.fold) { margin-bottom: 0; border-radius: 0; }   /* a second fold is on the same sheet */
+:is(figure + details.fold, figure + script + details.fold, figure + details.fold + details.fold, figure + script + details.fold + details.fold) > * { margin-left: 1rem; margin-right: 1rem; }
+:is(figure + details.fold, figure + script + details.fold, figure + details.fold + details.fold, figure + script + details.fold + details.fold) > summary { margin: 0; padding: .3rem 1rem; }
+:is(figure + details.fold, figure + script + details.fold, figure + details.fold + details.fold, figure + script + details.fold + details.fold)[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 0; }
+:is(figure + details.fold, figure + script + details.fold, figure + details.fold + details.fold, figure + script + details.fold + details.fold) > pre { margin: 0; max-width: none; border-radius: 0; border: solid var(--line); border-width: 1px 0; }
+:is(figure + details.fold, figure + script + details.fold, figure + details.fold + details.fold, figure + script + details.fold + details.fold) > summary + pre { border-top: 0; }
+:is(figure + details.fold, figure + script + details.fold, figure + details.fold + details.fold, figure + script + details.fold + details.fold) > pre:last-child { border-bottom: 0; }
+:is(figure + details.fold, figure + script + details.fold, figure + details.fold + details.fold, figure + script + details.fold + details.fold) > :is(summary, pre) + :not(pre) { padding-top: .75rem; margin-top: 0; }
 
 /* the chain: one tile per step; it glows purple while it is built and turns to malachite when done */
 .pipeline { display: flex; flex-wrap: wrap; gap: .5rem .35rem; margin: 1.4rem 0; padding: 0; list-style: none; font: 600 .82rem var(--display); }
