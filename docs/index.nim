@@ -282,7 +282,7 @@ narry's loops can also be compiled once, into a static library with a C interfac
 
 ## A Python library too
 
-`pip install narry` gives Python the same arrays, with no need of Nim.
+`uv add narry` gives Python the same arrays, with no need of Nim.
 
 The standard was written for Python, so the names are the same there. narry has {done} of its {wanted} functions and other names. Here are NumPy and narry on the same lines:
 """
@@ -435,7 +435,7 @@ nimble install narry
 For Python, where narry's arrays work with scikit-learn, as the page [narry in Python](in-python/) shows:
 
 ```sh
-pip install narry
+uv add narry
 ```
 
 """

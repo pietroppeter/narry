@@ -2,10 +2,12 @@
 ## kind: tooling
 import std/[json, os, strformat, strutils]
 import nimib
+import tabelline, tabelline/nimib
 import ../blocks
 
 let here = docsDir / "devlog" / "data" / "telling_the_forum"
 let release = parseFile(docsDir / "devlog" / "data" / "narry_0_3" / "at_release.json")
+let posts = parseFile(here / "posts.json")
 const media = mediaUrl & "telling_the_forum/"
 
 proc film(name, alt: string, width = 0): string =
@@ -13,6 +15,8 @@ proc film(name, alt: string, width = 0): string =
   result = "```text\n.. image:: " & media & name & "\n   :alt: " & alt
   if width > 0: result.add &"\n   :width: {width}"
   result.add "\n```"
+
+let sideThen = posts["kinds"][0]["release"].getInt
 
 nbInit
 nb.usePost()
@@ -37,8 +41,34 @@ Some facts that may help, all counted at the release of 0.3.0:
 
 - narry follows the [Python array API standard](https://data-apis.org/array-api/latest/), and has {release["done"].getInt} of the {release["wanted"].getInt} functions, constants and operators that it lists. The one left out, `__array_namespace__`, only makes sense in Python: a program calls it to learn which library an array comes from.
 - The tests compare it with NumPy's answers to {release["cases"].getInt} calls. All {release["learn"].getInt} of scikit-learn's own tests for array libraries pass on it.
-- The devlog had {release["posts"].getInt} posts.
-- It is `nimble install narry` for Nim and `pip install narry` for Python.
+- The devlog had {release["posts"].getInt} posts: {sideThen} on side quests and {release["posts"].getInt - sideThen} on the rest of the work.
+- It is `nimble install narry` for Nim and `uv add narry` for Python.
+
+These are the posts by kind, at the release and two days later:
+"""
+
+block:
+  type Row = object
+    kind, about: string
+    release, now: int
+  var rows: seq[Row]
+  for k in posts["kinds"]:
+    for (name, meaning) in kindMeanings:
+      if name == k["kind"].getStr: rows.add Row(kind: name, about: meaning, release: k["release"].getInt, now: k["now"].getInt)
+  var then, now: int
+  for r in rows:
+    then += r.release
+    now += r.now
+  doAssert then == release["posts"].getInt
+  rows.add Row(kind: "all", release: then, now: now)
+  let t = tabella(rows, rownameCol = "kind"):
+    colsLabel {"about": "What it is about", "release": "At 0.3.0", "now": "30 December"}
+    colsAlign alRight, cols("release", "now")
+    optCssTheme()
+  nbTable t
+
+nbText: &"""
+There are 42 side quests and {sideThen} posts of that kind, because {posts["quests_elsewhere"].getInt} quests were about speed, and their posts count under *performance*.
 
 ## The home page, on a phone
 

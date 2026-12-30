@@ -1,0 +1,41 @@
+{
+ "about": "The posts of the devlog by kind, counted from the second line of each notebook in docs/devlog/: at the release of 0.3.0 (the tag v0.3.0), and on 30 December 2026 (commit ae18c50f). Three side quests have a post of kind performance: are_smaller_strides_faster, what_does_a_plus_b_times_c_cost, the_price_of_a_small_array.",
+ "kinds": [
+  {
+   "kind": "side",
+   "release": 39,
+   "now": 39
+  },
+  {
+   "kind": "build",
+   "release": 38,
+   "now": 38
+  },
+  {
+   "kind": "research",
+   "release": 27,
+   "now": 27
+  },
+  {
+   "kind": "performance",
+   "release": 19,
+   "now": 20
+  },
+  {
+   "kind": "tooling",
+   "release": 16,
+   "now": 22
+  },
+  {
+   "kind": "plan",
+   "release": 11,
+   "now": 11
+  },
+  {
+   "kind": "release",
+   "release": 3,
+   "now": 3
+  }
+ ],
+ "quests_elsewhere": 3
+}

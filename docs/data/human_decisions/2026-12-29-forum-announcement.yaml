@@ -34,3 +34,21 @@
   decision: "Both films are fine as they are. Merging the post with them was no problem for Pietro, as long as the branch with the older ones is deleted afterwards."
   kind: review
   weight: ok
+
+- at: 2026-12-30 00:49
+  phase: 7
+  about: docs
+  context: "The pages said `pip install narry`, and only one of them gave `uv add narry` as the other way."
+  decision: "`uv add narry` is the default everywhere."
+  kind: rule
+  weight: own
+  toward: familiar
+
+- at: 2026-12-30 00:52
+  phase: 7
+  about: docs
+  context: "The README on GitHub still spoke of version 0.2, two days after 0.3.0."
+  decision: "The README is kept up to date, with a rule that it is read at every release at least."
+  kind: rule
+  weight: own
+  toward: living

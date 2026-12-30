@@ -42,7 +42,7 @@ block:
     what, size: string
   let rows = @[
     Row(what: "Open the home page", size: mb(told["home"]["bytes"])),
-    Row(what: "pip install narry", size: wheels(last)),
+    Row(what: "uv add narry", size: wheels(last)),
     Row(what: "nimble install narry", size: mb(last["nimble"])),
     Row(what: "Clone the repository", size: mb(told["clone"])),
     Row(what: "This whole site", size: mb(told["site"]))]
@@ -76,9 +76,9 @@ block:
   for r in releases:
     rows.add Row(release: r["version"].getStr, nimble: mb(r["nimble"]), pip: wheels(r), history: mb(r["history"]))
   let t = tabella(rows, rownameCol = "release"):
-    colsLabel {"nimble": "nimble install", "pip": "pip install", "history": "main branch"}
+    colsLabel {"nimble": "nimble install", "pip": "uv add", "history": "main branch"}
     colsAlign alRight, cols("nimble", "pip", "history")
-    tabSourceNote "In MB. Where pip has no number, there was no Python package."
+    tabSourceNote "In MB. Where uv has no number, there was no Python package."
     optCssTheme()
   nbTable t
 

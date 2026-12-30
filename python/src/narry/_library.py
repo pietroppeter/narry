@@ -109,7 +109,7 @@ def webgpu():
     package = importlib.util.find_spec("wgpu")
     files = [f for place in package.submodule_search_locations for f in Path(place, "resources").glob("*wgpu_native-release.*")] if package else []
     if not files:
-        raise ValueError('it needs the library of WebGPU, which comes with `pip install "narry[gpu]"`')
+        raise ValueError('it needs the library of WebGPU, which comes with `uv add "narry[gpu]"`')
     return str(files[0])
 
 

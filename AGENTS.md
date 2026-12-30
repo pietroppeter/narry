@@ -112,10 +112,12 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   Its `idea` has `on`, `from`, `why`, `good` and `bad`: where it comes from, why it came up, and what speaks for it and against it, in plain words. Leave `why` out when nobody wrote it down: never guess it.
   `part` is `site` for an idea about the pages or the way we work. The page *Ideas* (`docs/ideas.nim`) shows what is not started. An idea that starts moves into a phase, with its text.
 - **A release** (decision 0077): bump `narry.nimble`, `src/narry/version.nim`, `.claude-plugin/plugin.json` and `tests/test_version.nim`, add the
-  section of `CHANGELOG.md`, read the lines of the page *Changelog* since the release before and rewrite the ones that are not clear alone, run `nim r tools/installcheck.nim` and `sh tools/lengi.sh`, and merge. The pull request that raises the version rehearses the release: the workflow *Rehearsal* installs the package with nimble on five systems, and
+  section of `CHANGELOG.md`, read the whole `README.md` and rewrite what is no longer true (the rule below), read the lines of the page *Changelog* since the release before and rewrite the ones that are not clear alone, run `nim r tools/installcheck.nim` and `sh tools/lengi.sh`, and merge. The pull request that raises the version rehearses the release: the workflow *Rehearsal* installs the package with nimble on five systems, and
   *Python wheels* each wheel, and *Ready-made libraries* builds and tries the library for C. `vX.Y.Z` is tagged on a green
   `main` when Pietro says so: he publishes the release on GitHub, which makes the tag. Send him the address of the release page with only the tag and the title in it,
   and the notes apart, as a block to copy (an address that holds the notes too does not work).
+- **`README.md` is kept up to date, and read whole at every release at least** (Pietro, 30 December 2026). It is the first thing seen on GitHub, and it still said 0.2 after 0.3.0 was out. `nim r tools/readme.nim` (in CI) fails when its version, what its
+  example prints or its list of pages is behind; `--update` writes the three. Whether the words are true, only a reader can say: ask of each sentence whether it holds for the narry that is released. A pull request that makes one untrue changes it too.
 - **A release comes with its post** (Pietro, 27 December 2026), of kind `release`: one for each `0.x`, called `narry_0_x.nim`, and a patch such as 0.2.1 updates it. The first is the announcement: what narry is, and why. Every later
   one says what happened since the release before: what a user can do now, with something to play with, what to change in a program, and what is missing. It is dated on the day and at the hour the release was published
   (`gh api repos/pietroppeter/narry/releases`), also when it is written later, and says only what was true then: it keeps its numbers, counted on the tag, in its data folder. On the roadmap a release is a step of the phase it closes, and the post is that
@@ -371,6 +373,8 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   Python with ctypes. Its version is `narry.nimble`'s.
   - **In Python narry is `ny`** (Pietro, 27 December 2026): `import narry as ny` in every page, post, example and doc comment. `xp` is only for code that works with any array library, where it is the standard's word
     (the package's tests, which are written so, keep it). No example calls a variable `ny`, as programs with a grid do (`nx, ny`): it would hide the module.
+  - **It is installed with `uv add narry`** (Pietro, 30 December 2026), and with `uv add "narry[gpu]"` for the GPU: on every living page, in the README and in a message. `pip install narry` is said once, on the page *narry in Python*, for who
+    has no uv. A dated post keeps what it says.
   - **No arithmetic in Python**: a value is made in Nim, or it can be wrong there and right here. A new function of the standard is a name in `door.nim`, a line in `__init__.py`, and `tests/test_values.py`
     finds its cases in `reference/values/` by itself.
   - Run its tests with `uv run --project python pytest python/tests`, and `bash python/suites/run.sh WHEEL OUT` (scikit-learn's tests and the standard's; a minute) after a change to what a function answers.
@@ -963,6 +967,7 @@ tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drif
   skillevals.nim        judges a program an agent wrote for a case of skills/narry/evals/
   guide.nim             runs the examples of guide/ on the three targets; the same examples as a program for a browser
   pagetext.nim          writes the words of a built page as a reader meets them, for the fresh reader of a post
+  readme.nim            checks README.md: its version, its example, its list of pages; --update writes them
   agentfiles.nim        checks llms.txt and the files it leads to: links, length, every page named
   effort.nim            counts what each release took, for the page Effort: run after a release
   releases.nim          reads from GitHub what each release itself took, patches too: run once its workflows have ended

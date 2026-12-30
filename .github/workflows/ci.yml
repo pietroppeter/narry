@@ -438,6 +438,10 @@ jobs:
       - name: The files for agents
         run: nim r --hints:off tools/agentfiles.nim
 
+      # README.md names this version, its example prints what it says, and it lists every page of the site (about half a minute, to compile; a second when only the words changed)
+      - name: The README
+        run: nim r --hints:off tools/readme.nim
+
       # every entry of docs/data/human_decisions/ is well made (about four seconds, to compile)
       - name: The human decisions
         run: nim r --hints:off tools/humandecisions.nim --check
