@@ -116,7 +116,7 @@ print(common(ny.asarray([[12], [35]]), ny.asarray([8, 10])))
 
 ## Arrays on a GPU
 
-From version 0.3.0 on, for who asks: `pip install "narry[gpu]"` also brings the library that reaches the GPU, about 4 MB, through the
+From version 0.3.0 on, for who asks: `uv add "narry[gpu]"` also brings the library that reaches the GPU, about 4 MB, through the
 package [wgpu](https://pypi.org/project/wgpu/). It uses Metal on a Mac, Vulkan on Linux, DirectX on Windows.
 
 ```python

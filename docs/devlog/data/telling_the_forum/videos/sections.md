@@ -82,7 +82,7 @@ for turn in 1 .. 24:
 
 ### Side quests
 
-VIDEO clay.mp4
+VIDEO clay-mountains.mp4
 
 Three blue tiles make an array of 2 by 2, and one is missing. The last one is away on side quests, and it is yellow, the colour of side quests on this site: it grows a snow crystal, follows a glider in the Game of Life, and becomes the head of a snowman, with a carrot for a nose. These are three of the 42 side quests, and the film says that the other 39 go by before the tile comes home. It still has the carrot, it turns purple as it lands, and the four tiles are the logo.
 

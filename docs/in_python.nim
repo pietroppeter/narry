@@ -15,7 +15,7 @@ nb.doc.filename = docsDir / "in-python" / "index.html"
 nb.usePage(section = "narry in Python", title = "narry in Python", homeHref = "../",
            description = "The Python package of narry: what it is, how to start, and what to know.")
 nbTitle "", "narry in Python", intro[intro.find('\n') .. ^1].strip
-nbNote("`pip install narry`, or `uv add narry`. The package is on [PyPI](https://pypi.org/project/narry/) from version 0.2.1 on, with the same number as the Nim library. To try it first, with nothing to install, there is [the playground](../playground/).", nkInfo, "Install it")
+nbNote("`uv add narry` in a project of [uv](https://docs.astral.sh/uv/) (`uv init` makes one), or `pip install narry`. The package is on [PyPI](https://pypi.org/project/narry/) from version 0.2.1 on, with the same number as the Nim library. To try it first, with nothing to install, there is [the playground](../playground/).", nkInfo, "Install it")
 let shown = text.find("\nSystems of equations whose table")
 doAssert shown > cut, "python/README.md has no paragraph on systems of equations: the picture goes before it"
 nbText "## Start\n" & text[cut ..< shown]

@@ -34,3 +34,39 @@
   decision: "Both films are fine as they are. Merging the post with them was no problem for Pietro, as long as the branch with the older ones is deleted afterwards."
   kind: review
   weight: ok
+
+- at: 2026-12-30 00:49
+  phase: 7
+  about: docs
+  context: "The pages said `pip install narry`, and only one of them gave `uv add narry` as the other way."
+  decision: "`uv add narry` is the default everywhere."
+  kind: rule
+  weight: own
+  toward: familiar
+
+- at: 2026-12-30 00:52
+  phase: 7
+  about: docs
+  context: "The README on GitHub still spoke of version 0.2, two days after 0.3.0."
+  decision: "The README is kept up to date, with a rule that it is read at every release at least."
+  kind: rule
+  weight: own
+  toward: living
+
+- at: 2026-12-30 00:49
+  phase: 7
+  about: posts
+  context: "Another agent had made a clay film from the prompt of ours, and some of its details were better."
+  decision: "Our film takes the grid of the board, the closed eyes with the Zs, the scarf and the layered firs, and loses nothing it had. The post tells a bit of the story of these changes."
+  kind: review
+  weight: own
+  toward: show
+
+- at: 2026-12-30 00:55
+  phase: 7
+  about: posts
+  context: "In the new clay film the firs and the background changed from scene to scene, and only the number of `39 side quests later` was yellow."
+  decision: "Firs in every scene, one consistent background, and all of the words in yellow."
+  kind: review
+  weight: own
+  toward: show

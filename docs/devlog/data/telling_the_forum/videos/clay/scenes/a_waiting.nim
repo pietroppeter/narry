@@ -4,7 +4,7 @@ import ../troupe
 proc build(ctx: Ctx): Live =
   let fit = proc (a: float) = ctx.camera.frame(a, target = [0.1, 0.95, 0], dir = [0.0, 0.22, 1], width = 5.0, height = 2.8)
   fit(ctx.aspect)
-  firs(ctx.scene, [(-2.6, -1.7, 1.3), (-1.5, -2.3, 1.7), (1.6, -2.2, 1.5), (2.7, -1.6, 1.2)])
+  home(ctx.scene, [(-3.05, -1.9, 1.35), (-3.0, -3.3, 1.75), (3.1, -3.3, 1.75), (3.15, -1.9, 1.35)])
   let flakes = snowfall(ctx.scene)
 
   let left = -pitch / 2

@@ -27,7 +27,9 @@ func crystal(size: float): Shape =
 proc build(ctx: Ctx): Live =
   let fit = proc (a: float) = ctx.camera.frame(a, target = [0.05, 0.85, 0], dir = [0.0, 0.22, 1], width = 5.4, height = 3.05)
   fit(ctx.aspect)
-  firs(ctx.scene, [(-2.5, -2.0, 1.6), (2.8, -1.8, 1.3)])
+  snowField(ctx.scene)
+  hills(ctx.scene)
+  firs(ctx.scene, [(-2.7, -1.9, 1.5), (-1.7, -3.4, 1.4), (3.0, -1.9, 1.3)])
   let flakes = snowfall(ctx.scene)
   let sign = text("GROWING A SNOWFLAKE", [glass], size = 0.22, style = "slab", seed = 5, spacing = 0.18)
   sign.at = [0.0, 0.0, 0.9]
