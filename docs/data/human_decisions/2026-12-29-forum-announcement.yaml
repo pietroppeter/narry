@@ -1,0 +1,36 @@
+# A post for the announcement on the Nim forum: the material first.
+- at: 2026-12-29 17:40
+  phase: 7
+  about: posts
+  context: "The announcement of 0.3.0 had a draft and no films."
+  decision: "A devlog post that first holds the material: what to say, two screenshots of a phone, films of side quests and of how narry was built, and a place for two longer films. Pietro writes the announcement, and the post then shows it with its link."
+  kind: start
+  weight: own
+  toward: show
+  source: LXXjzXcJDXMUKWkKLHAW79
+
+- at: 2026-12-29 18:58
+  phase: 7
+  about: posts
+  context: "The music of the film in clay had bells, which were too sharp. Three others were made: a little tune, pots and ocarina, and a piece by Grieg."
+  decision: "Pots and an ocarina, both things of clay. The captions name the side quests, and the tile is yellow while it is away and purple at home."
+  kind: steer
+  weight: own
+  toward: show
+
+- at: 2026-12-29 23:20
+  phase: 7
+  about: posts
+  context: "The technical film reversed the columns of an array and added a row to every row, and its linear algebra began with a picture taken apart."
+  decision: "Two squares that sum to a third in their place, something simpler before the picture, and under each video its text scene by scene and its prompt."
+  kind: review
+  weight: own
+  toward: simple
+
+- at: 2026-12-29 23:45
+  phase: 7
+  about: posts
+  context: "Both films were done, and the post waited for them to be merged once."
+  decision: "Both films are fine as they are. Merging the post with them was no problem for Pietro, as long as the branch with the older ones is deleted afterwards."
+  kind: review
+  weight: ok
