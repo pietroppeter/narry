@@ -960,6 +960,7 @@ tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drif
   skillexamples.nim     runs the examples of skills/narry/SKILL.md, on Nim and on Nimony
   skillevals.nim        judges a program an agent wrote for a case of skills/narry/evals/
   guide.nim             runs the examples of guide/ on the three targets; the same examples as a program for a browser
+  pagetext.nim          writes the words of a built page as a reader meets them, for the fresh reader of a post
   agentfiles.nim        checks llms.txt and the files it leads to: links, length, every page named
   effort.nim            counts what each release took, for the page Effort: run after a release
   releases.nim          reads from GitHub what each release itself took, patches too: run once its workflows have ended
@@ -1108,6 +1109,8 @@ nbSave
   interactive figures; `nbFigure` shows its code already, `nbMermaid` its text, and a plain bar or line
   chart of timings needs none (the post says how they were measured). The fold *Everything else
   this page was built with* does not replace it. *Fortran 90, the array language in plain sight* has an example.
+- **A fresh reader checks every new post before it is published** (decision 0134; Pietro, 29 December 2026): one new agent, who gets only the words of the finished page, lists the sentences it cannot follow, and you rewrite them before
+  the merge or the preview. Follow the skill `.claude/skills/fresh-reader/`. It has the request to give and how to rewrite, and it is the one case where you start another agent without being asked.
 - Lead with the findings. Readable on a phone in ten to fifteen minutes; long listings and raw
   data go in `nbFold`. End with `## What this changes for narry` (in a side quest, `## What
   this taught narry`) and `## Sources`.
