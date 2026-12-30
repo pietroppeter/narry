@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <title>A memory checker, and the bytes a failure kept · narry</title>
+  <meta content="text/html; charset=utf-8" http-equiv="content-type">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <meta content="nimib 0.4.3" name="generator">
+  <meta name="description" content="lengi runs a program one instruction at a time and checks how it uses memory. It found a leak in narry, on Nim 2. How lengi works, and which other tools find the same leak.">
+<link rel="describedby" type="text/markdown" href="../../llms.txt" title="llms.txt">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>❄️</text></svg>">
+<script>
+(function () {
+  var look = 'light';
+  try {
+    var q = new URLSearchParams(location.search).get('look');
+    if (q === 'light' || q === 'dark') localStorage.setItem('narry-look', q);
+    var kept = localStorage.getItem('narry-look');
+    look = q || kept ||
+      (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  } catch (e) {}
+  document.documentElement.dataset.look = (look === 'dark') ? 'dark' : 'light';
+})();
+</script>
+<link rel="stylesheet" href="../../assets/site.css">
+  
+  
+  
+    
+</head>
+<body>
+<header>
+<nav class="masthead"><a class="wordmark" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="bead" x="3" y="3" width="12" height="12" rx="1.6"/><rect class="bead one" x="17" y="3" width="12" height="12" rx="1.6"/><rect class="bead" x="3" y="17" width="12" height="12" rx="1.6"/><rect class="bead" x="17" y="17" width="12" height="12" rx="1.6"/></svg>narry</a><a class="section" href="../">Devlog</a><span class="grow"></span><button type="button" class="look" hidden>☾</button><a class="repo" href="https://github.com/pietroppeter/narry">GitHub</a></nav>
+</header>
+<main>
+<div id="review" hidden data-page="docs/devlog/a_memory_checker.nim" data-title="A memory checker, and the bytes a failure kept · narry" data-source="docs/devlog/a_memory_checker.nim" data-version="2+" data-commit="c9ca866" data-updated="26 Dec 2026" data-talk-languages="en-US it-IT"></div><script src="../../assets/talk.js" defer></script><script src="../../assets/review.js" defer></script>
+<p class="kicker"><span class="kind ref tooling">tool.11</span> · 26 December 2026</p>
+<h1>A memory checker, and the bytes a failure kept</h1>
+<div class="lede"><p>lengi runs a program one instruction at a time and checks how it uses memory. It found a leak in narry, on Nim 2. How lengi works, and which other tools find the same leak.</p>
+</div>
+<details class="toc numbered" id="contents" open><summary class="toc-title">Contents</summary><nav aria-label="Contents"><ol><li><a href="#what-can-go-wrong-with-memory"><span class="number">1</span> What can go wrong with memory</a></li><li><a href="#a-refused-operation-lost-32-bytes"><span class="number">2</span> A refused operation lost 32 bytes</a><ol><li><a href="#the-memory-is-lost-when-a-call-fails-inside-a-constructor"><span class="number">2.1</span> The memory is lost when a call fails inside a constructor</a></li><li><a href="#we-split-the-line-in-19-procedures"><span class="number">2.2</span> We split the line in 19 procedures</a></li></ol></li><li><a href="#how-lengi-finds-an-error"><span class="number">3</span> How lengi finds an error</a></li><li><a href="#how-lengi-finds-a-leak"><span class="number">4</span> How lengi finds a leak</a></li><li><a href="#two-older-tools-find-the-same-leak"><span class="number">5</span> Two older tools find the same leak</a></li><li><a href="#lengi-and-valgrind-found-all-four-memory-errors-we-planted"><span class="number">6</span> lengi and valgrind found all four memory errors we planted</a></li><li><a href="#on-nimony-only-lengi-saw-a-write-past-the-end"><span class="number">7</span> On Nimony, only lengi saw a write past the end</a></li><li><a href="#lengi-is-too-slow-for-every-push-so-it-runs-before-a-release"><span class="number">8</span> lengi is too slow for every push, so it runs before a release</a></li><li><a href="#what-this-changes-for-narry"><span class="number">9</span> What this changes for narry</a></li><li><a href="#sources"><span class="number">10</span> Sources</a></li></ol></nav></details>
+<p>narry, our array library for Nim, had a memory leak on Nim 2: when an operation was refused, 32 bytes of memory were never given back. We found the leak with
+<a href="https://github.com/MojzisekJan/lengi">lengi</a>, a new tool by Jan Mojzisek. It checks programs in Nim 2 and in Nimony, the new Nim compiler, and narry compiles with
+both. Pietro, narry's author, asked whether we should use it.</p>
+<ul>
+<li><strong>The leak is fixed.</strong> Its cause was one line, repeated in 19 procedures, and a test now checks that failures keep no memory.</li>
+<li><strong>lengi found no other error.</strong> It ran 43 test files on Nim 2, 43 on Nimony, and the C program that tests narry's library for C.</li>
+<li><strong>Two older tools, valgrind and AddressSanitizer, find the same leak on Nim 2.</strong> AddressSanitizer is also faster than lengi. It checks the whole test suite in
+3 minutes, one test file after the other. lengi takes 6 minutes, with three files at a time.</li>
+<li><strong>On Nimony, only lengi saw a write past the end of a piece of memory</strong>, an error that we put in to try the tools. The other two learn about pieces of memory only
+from calls to <code>malloc</code>, C's function to ask for memory, and a Nimony program does not call it for each piece. Nim 2 has a switch that makes it do so.</li>
+</ul>
+<h2 class="numbered" id="what-can-go-wrong-with-memory"><span class="num"></span>What can go wrong with memory<a class="up" href="#contents" aria-label="Back to the contents"></a></h2>
+<p>A program asks for a piece of memory, uses it, and gives it back. Nim does both by itself, so most programmers never think about it. In narry we have to. The loops
+read the numbers straight from their address, and no index is checked inside them. Only the first and the last position that a loop will reach are checked, before it
+starts (<a href="../../decisions/#0061-one-check-for-a-whole-walk-and-a-mask-where-positions-go">decision 0061</a> has the reasons). And a view reads numbers that belong to
+another array. A mistake in this code can cause four kinds of error:</p>
+<ul>
+<li><strong>out of bounds</strong>: the program reads or writes past the end of a piece;</li>
+<li><strong>use after free</strong>: the program uses a piece that was already given back;</li>
+<li><strong>not initialised</strong>: the program uses a number that was never written;</li>
+<li><strong>a leak</strong>: a piece was not given back, and no variable leads to it any more.</li>
+</ul>
+<p>The first three may give a wrong number, stop the program, or have no visible effect that day. A leak gives no wrong number, but the program uses more and more
+memory.</p>
+<h2 class="numbered" id="a-refused-operation-lost-32-bytes"><span class="num"></span>A refused operation lost 32 bytes<a class="up" href="#contents" aria-label="Back to the contents"></a></h2>
+<p>A backend is the part of narry that holds an array's numbers and computes with them. Nim 2 reserved memory for the answer before it asked the backend, and lost it
+when the backend raised an error. Now the backend is asked first.</p>
+<p>For example, narry refuses to raise a whole number to a negative power, because the result would not be a whole number. A program may catch the error and continue:</p>
+<pre><code class="nohighlight nim hljs"><span class="hljs-keyword">try</span>: <span class="hljs-keyword">discard</span> asarray([<span class="hljs-number">2</span>, <span class="hljs-number">3</span>]) ^ asarray([<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>])
+<span class="hljs-keyword">except</span> <span class="hljs-type">ArrayError</span>: <span class="hljs-keyword">discard</span></code></pre>
+<p>We wrote a small program in which this operation fails once, and then a thousand times more. lengi reported (a &quot;heap block&quot; is a piece of memory):</p>
+<pre><code class="nohighlight text hljs">lengi: error: leak: heap block of 32 bytes is not reachable and was not freed;
+       1000 more leaks of the same origin, 32000 bytes in total</code></pre>
+<h3 class="numbered" id="the-memory-is-lost-when-a-call-fails-inside-a-constructor">The memory is lost when a call fails inside a constructor<a class="up" href="#contents" aria-label="Back to the contents"></a></h3>
+<p>A few lines without narry show the same leak. In Nim, <code>Outer(inner: ...)</code> is a constructor: it makes a new object of type <code>Outer</code> and fills its field <code>inner</code>. The
+leak appears when that value comes from a call, and the call fails.</p>
+<p>In the program below, <code>made</code> raises an error when its argument is negative. <code>inOneLine</code> calls <code>made</code> inside the constructor. <code>inTwoLines</code> calls <code>made</code> first and
+constructs the object afterwards. <code>kept</code> makes one of the two fail a thousand times, and returns how many more bytes are then in use:</p>
+<pre><code class="nohighlight nim hljs"><span class="hljs-keyword">type</span>
+  <span class="hljs-type">Inner</span> = <span class="hljs-keyword">ref</span> <span class="hljs-keyword">object</span>
+    n: <span class="hljs-built_in">int</span>
+  <span class="hljs-type">Outer</span> = <span class="hljs-keyword">ref</span> <span class="hljs-keyword">object</span>
+    inner: <span class="hljs-type">Inner</span>
+
+<span class="hljs-keyword">proc</span> made(n: <span class="hljs-built_in">int</span>): <span class="hljs-type">Inner</span> =
+  <span class="hljs-keyword">if</span> n &lt; <span class="hljs-number">0</span>: <span class="hljs-keyword">raise</span> newException(<span class="hljs-type">ValueError</span>, <span class="hljs-string">&quot;no&quot;</span>)
+  <span class="hljs-literal">result</span> = <span class="hljs-type">Inner</span>(n: n)
+
+<span class="hljs-keyword">proc</span> inOneLine(n: <span class="hljs-built_in">int</span>): <span class="hljs-type">Outer</span> = <span class="hljs-type">Outer</span>(inner: made(n))
+
+<span class="hljs-keyword">proc</span> inTwoLines(n: <span class="hljs-built_in">int</span>): <span class="hljs-type">Outer</span> =
+  <span class="hljs-keyword">let</span> inner = made(n)
+  <span class="hljs-literal">result</span> = <span class="hljs-type">Outer</span>(inner: inner)
+
+<span class="hljs-keyword">proc</span> kept(f: <span class="hljs-keyword">proc</span> (n: <span class="hljs-built_in">int</span>): <span class="hljs-type">Outer</span> {.nimcall.}): <span class="hljs-built_in">int</span> =
+  <span class="hljs-comment">## How many bytes are still in use after a thousand failures.</span>
+  <span class="hljs-keyword">let</span> before = getOccupiedMem()
+  <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-number">1</span> .. <span class="hljs-number">1000</span>:
+    <span class="hljs-keyword">try</span>: <span class="hljs-keyword">discard</span> f(-<span class="hljs-number">1</span>)
+    <span class="hljs-keyword">except</span> <span class="hljs-type">ValueError</span>: <span class="hljs-keyword">discard</span>
+  <span class="hljs-literal">result</span> = getOccupiedMem() - before
+
+<span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;in one line:  &quot;</span>, kept(inOneLine)
+<span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;in two lines: &quot;</span>, kept(inTwoLines)</code></pre>
+<pre class="nb-output">in one line:  32000
+in two lines: 0
+</pre>
+<p>The order of the steps matters:</p>
+<ul>
+<li>In <code>inOneLine</code>, Nim 2 first reserves the memory for the new <code>Outer</code>, and then calls <code>made</code> to get the value of its field. When <code>made</code> raises the error, the program
+leaves <code>inOneLine</code> at once. The new <code>Outer</code> has not been assigned to any variable yet, so Nim 2 does not give its memory back.</li>
+<li>In <code>inTwoLines</code>, <code>made</code> is called first. When it fails, no <code>Outer</code> has been made yet, so there is nothing to lose.</li>
+</ul>
+<p>Nimony gives the memory back in both cases.</p>
+<h3 class="numbered" id="we-split-the-line-in-19-procedures">We split the line in 19 procedures<a class="up" href="#contents" aria-label="Back to the contents"></a></h3>
+<p>For each kind of request to a backend, such as an operation on two arrays, narry has one procedure. In 19 of these procedures, the call to the backend was inside a
+constructor. This is one of them, before the change. <code>Array</code>, the type of narry's arrays, is a <code>ref object</code>, as <code>Outer</code> is. Its field <code>bk</code> says which backend the
+array uses, here the CPU's, and <code>cpu</code> holds that backend's own array. <code>binaryOn</code> computes the operation <code>op</code> on the arrays <code>a</code> and <code>b</code>, and it is the call that can
+fail:</p>
+<pre><code class="nohighlight nim hljs"><span class="hljs-literal">result</span> = <span class="hljs-type">Array</span>(bk: bkCpu, cpu: binaryOn(op, a.cpu, b.cpu))</code></pre>
+<p>Now the call comes first, on a line of its own:</p>
+<pre><code class="nohighlight nim hljs"><span class="hljs-keyword">let</span> made = binaryOn(op, a.cpu, b.cpu)
+<span class="hljs-literal">result</span> = <span class="hljs-type">Array</span>(bk: bkCpu, cpu: made)</code></pre>
+<p>A new test, in <code>tests/test_pieces.nim</code>, makes six operations fail a hundred times each, as examples, and reports an error if any leaves memory in use.</p>
+<p>The difference between the two compilers is now on the page <a href="../../two-compilers/">Nim 2 and Nimony</a>, and on <a href="../../upstream/">Upstream debt</a>, which lists what other
+projects could improve. We have not reported it to the Nim project.</p>
+<h2 class="numbered" id="how-lengi-finds-an-error"><span class="num"></span>How lengi finds an error<a class="up" href="#contents" aria-label="Back to the contents"></a></h2>
+<p>When a compiled program reads from an address, the processor returns whatever is there. It does not know which piece of memory the address was meant for. So lengi
+<strong>interprets</strong> the program instead: it reads the code that the compiler produces (for Nimony the last form before C, for Nim 2 the C itself), turns each procedure
+into a list of small instructions, and carries them out one by one, on a memory that it simulates.</p>
+<p>The simulated memory keeps more information than a real one. Three things matter here, from lengi's
+<a href="https://github.com/MojzisekJan/lengi/blob/f9f19b7/src/memory.nim"><code>memory.nim</code></a>:</p>
+<ul>
+<li><strong>A pointer is an address together with the piece it belongs to.</strong> The two stay together when the pointer is copied or stored. An access outside of that piece is
+an error, even when the address falls inside another piece that is in use.</li>
+<li><strong>For each byte, lengi knows whether it was written.</strong> Copying a byte that was never written is allowed. Computing with it is an error.</li>
+<li><strong>A piece that was given back stays in lengi's list for a long time</strong>, with size 0, so any access to it is an error. Its address is never used again, so an old
+pointer cannot reach a newer piece by mistake.</li>
+</ul>
+<p>This toy uses the same three ideas. Its pieces hold whole numbers in place of bytes. <code>ask</code> reserves a piece, <code>giveBack</code> gives it back, and <code>problem</code> says what is
+wrong with a pointer, if anything. The last lines make the first three errors of our list:</p>
+<pre><code class="nohighlight nim hljs"><span class="hljs-keyword">type</span>
+  <span class="hljs-type">Piece</span> = <span class="hljs-keyword">object</span>
+    numbers: <span class="hljs-built_in">seq</span>[<span class="hljs-built_in">int</span>]
+    written: <span class="hljs-built_in">seq</span>[<span class="hljs-built_in">bool</span>]
+    live: <span class="hljs-built_in">bool</span>
+  <span class="hljs-type">Pointer</span> = <span class="hljs-keyword">object</span>      <span class="hljs-comment"># a piece, and where in it</span>
+    piece, offset: <span class="hljs-built_in">int</span>
+
+<span class="hljs-keyword">var</span> memory: <span class="hljs-built_in">seq</span>[<span class="hljs-type">Piece</span>]
+
+<span class="hljs-keyword">proc</span> ask(n: <span class="hljs-built_in">int</span>): <span class="hljs-type">Pointer</span> =
+  memory.add <span class="hljs-type">Piece</span>(numbers: newSeq[<span class="hljs-built_in">int</span>](n), written: newSeq[<span class="hljs-built_in">bool</span>](n), live: <span class="hljs-literal">true</span>)
+  <span class="hljs-literal">result</span> = <span class="hljs-type">Pointer</span>(piece: memory.<span class="hljs-keyword">high</span>, offset: <span class="hljs-number">0</span>)
+
+<span class="hljs-keyword">proc</span> giveBack(p: <span class="hljs-type">Pointer</span>) = memory[p.piece].live = <span class="hljs-literal">false</span>
+
+<span class="hljs-keyword">proc</span> `+`(p: <span class="hljs-type">Pointer</span>; n: <span class="hljs-built_in">int</span>): <span class="hljs-type">Pointer</span> = <span class="hljs-type">Pointer</span>(piece: p.piece, offset: p.offset + n)
+
+<span class="hljs-keyword">proc</span> problem(p: <span class="hljs-type">Pointer</span>): <span class="hljs-built_in">string</span> =
+  <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> memory[p.piece].live: <span class="hljs-string">&quot;use after free&quot;</span>
+  <span class="hljs-keyword">elif</span> p.offset <span class="hljs-keyword">notin</span> <span class="hljs-number">0</span> .. memory[p.piece].numbers.<span class="hljs-keyword">high</span>: <span class="hljs-string">&quot;out of bounds&quot;</span>
+  <span class="hljs-keyword">else</span>: <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-keyword">proc</span> write(p: <span class="hljs-type">Pointer</span>; v: <span class="hljs-built_in">int</span>) =
+  <span class="hljs-keyword">if</span> problem(p) != <span class="hljs-string">&quot;&quot;</span>: <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;write: &quot;</span>, problem(p); <span class="hljs-keyword">return</span>
+  memory[p.piece].numbers[p.offset] = v
+  memory[p.piece].written[p.offset] = <span class="hljs-literal">true</span>
+
+<span class="hljs-keyword">proc</span> read(p: <span class="hljs-type">Pointer</span>) =
+  <span class="hljs-keyword">if</span> problem(p) != <span class="hljs-string">&quot;&quot;</span>: <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;read: &quot;</span>, problem(p)
+  <span class="hljs-keyword">elif</span> <span class="hljs-keyword">not</span> memory[p.piece].written[p.offset]: <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;read: not initialised&quot;</span>
+  <span class="hljs-keyword">else</span>: <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;read: &quot;</span>, memory[p.piece].numbers[p.offset]
+
+<span class="hljs-keyword">let</span> a = ask(<span class="hljs-number">3</span>)
+<span class="hljs-keyword">let</span> b = ask(<span class="hljs-number">3</span>)  <span class="hljs-comment"># another good piece</span>
+write(a, <span class="hljs-number">7</span>)
+read(a)
+read(a + <span class="hljs-number">1</span>)     <span class="hljs-comment"># nobody wrote it</span>
+read(a + <span class="hljs-number">3</span>)     <span class="hljs-comment"># past the end, in `b`?</span>
+giveBack(a)
+read(a)</code></pre>
+<pre class="nb-output">read: 7
+read: not initialised
+read: out of bounds
+read: use after free
+</pre>
+<p>lengi makes such checks at every read, so it is slow. Its <a href="https://github.com/MojzisekJan/lengi/blob/f9f19b7/README.md">README</a> says that a simple loop takes about
+20 times as long as in the compiled program, and code with strings or tables 50 to 90 times.</p>
+<h2 class="numbered" id="how-lengi-finds-a-leak"><span class="num"></span>How lengi finds a leak<a class="up" href="#contents" aria-label="Back to the contents"></a></h2>
+<p>When the program ends, lengi follows every pointer, from the variables that still exist to the pieces they point to, then to the pieces those point to, and so on. A
+piece that was not given back, and that lengi did not reach, is a leak.</p>
+<figure class="diagram" id="figure-1"><svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 453 196" width="453" height="196" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_v_a_0"><path d="M129.36,76L173.03,76"/><path class="pele-marker" d="M180.03,76L172.03,79.36L172.03,72.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_a_s_0"><path d="M274.72,68C293.56,68 293.56,32 312.39,32L318.39,32"/><path class="pele-marker" d="M325.39,32L317.39,35.36L317.39,28.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_a_n_0"><path d="M274.72,84C293.56,84 293.56,120 312.39,120L318.39,120"/><path class="pele-marker" d="M325.39,120L317.39,123.36L317.39,116.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_l_m_0"><path d="M129.36,164L170.36,164"/><path class="pele-marker" d="M177.36,164L169.36,167.36L169.36,160.64Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-stadium" data-id="v" transform="translate(68.68,76)"><rect x="-60.68" y="-24" width="121.36" height="48" rx="24" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">a variable</text></g><g class="pele-node pele-shape-rect" data-id="a" transform="translate(227.38,76)"><rect x="-47.34" y="-24" width="94.69" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">an array</text></g><g class="pele-node pele-shape-rect" data-id="s" transform="translate(375.41,32)"><rect x="-50.02" y="-24" width="100.03" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">its shape</text></g><g class="pele-node pele-shape-rect" data-id="n" transform="translate(384.74,120)"><rect x="-59.34" y="-24" width="118.69" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">its numbers</text></g><g class="pele-node pele-shape-rect lost" data-id="l" transform="translate(71.79,164)"><rect x="-57.57" y="-24" width="115.14" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">a lost array</text></g><g class="pele-node pele-shape-rect" data-id="m" transform="translate(227.38,164)"><rect x="-50.02" y="-24" width="100.03" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">its shape</text></g></g></svg><figcaption><a class="figure-number" href="#figure-1">Figure 1</a> The variable leads to three of these pieces: an array, its shape and its numbers. No path leads to the last two, so they are lost. lengi reports the lost array, and gives only the number and size of the pieces that hang from it.</figcaption></figure>
+<details class="fold"><summary>The Mermaid text of this diagram</summary><pre><code class="nohighlight mermaid hljs"><span class="hljs-keyword">flowchart</span> <span class="hljs-literal">LR</span>
+  <span class="hljs-built_in">v</span>([a variable]) -<span class="hljs-meta">-&gt;</span> a[an array]
+  a -<span class="hljs-meta">-&gt;</span> s[its shape]
+  a -<span class="hljs-meta">-&gt;</span> n[its numbers]
+  l[a lost array]:::lost -<span class="hljs-meta">-&gt;</span> m[its shape]</code></pre></details>
+<p><code>lost</code> does the same search on the five pieces of the figure. <code>points</code> says which piece points to which, and <code>variables</code> which pieces the variables point to:</p>
+<pre><code class="nohighlight nim hljs"><span class="hljs-keyword">import</span> std/sets
+
+<span class="hljs-keyword">proc</span> lost(pieces: <span class="hljs-built_in">int</span>; points: <span class="hljs-built_in">seq</span>[(<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>)]; variables: <span class="hljs-built_in">seq</span>[<span class="hljs-built_in">int</span>]): <span class="hljs-built_in">seq</span>[<span class="hljs-built_in">int</span>] =
+  <span class="hljs-keyword">var</span> reached = variables.toHashSet
+  <span class="hljs-keyword">var</span> todo = variables
+  <span class="hljs-keyword">while</span> todo.len &gt; <span class="hljs-number">0</span>:
+    <span class="hljs-keyword">let</span> here = todo.pop
+    <span class="hljs-keyword">for</span> (source, target) <span class="hljs-keyword">in</span> points:
+      <span class="hljs-keyword">if</span> source == here <span class="hljs-keyword">and</span> target <span class="hljs-keyword">notin</span> reached:
+        reached.incl target
+        todo.add target
+  <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> <span class="hljs-number">0</span> ..&lt; pieces:
+    <span class="hljs-keyword">if</span> p <span class="hljs-keyword">notin</span> reached: <span class="hljs-literal">result</span>.add p
+
+<span class="hljs-comment"># 0 is an array, 1 its shape, 2 its numbers; 3 is a lost array and 4 its shape</span>
+<span class="hljs-keyword">echo</span> lost(<span class="hljs-number">5</span>, @[(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>), (<span class="hljs-number">0</span>, <span class="hljs-number">2</span>), (<span class="hljs-number">3</span>, <span class="hljs-number">4</span>)], variables = @[<span class="hljs-number">0</span>])</code></pre>
+<pre class="nb-output">@[3, 4]
+</pre>
+<p>lengi also remembers which line asked for each piece (the option <code>--track</code> shows it), and reports the leaks from one place together.</p>
+<h2 class="numbered" id="two-older-tools-find-the-same-leak"><span class="num"></span>Two older tools find the same leak<a class="up" href="#contents" aria-label="Back to the contents"></a></h2>
+<p>We ran the same small program, on narry before the fix, under the other tools we had. All of them found the leak. The table shows how long each run took (ASan is
+short for AddressSanitizer):</p>
+<div id="tabella-1ba1e101" class="tabella tb_css_theme">
+<style>
+:where(.tabella):not(#_) { overflow-x: var(--tb-container-overflow-x, auto); overflow-y: var(--tb-container-overflow-y, auto); width: var(--tb-container-width, auto);
+  height: var(--tb-container-height, auto); padding: var(--tb-container-padding-y, 0px) var(--tb-container-padding-x, 0px); }
+:where(.tabella):not(#_) table, :where(.tabella):not(#_) thead, :where(.tabella):not(#_) tbody, :where(.tabella):not(#_) tfoot, :where(.tabella):not(#_) tr, :where(.tabella):not(#_) td, :where(.tabella):not(#_) th { border-style: none; }
+:where(.tabella):not(#_) .tb_table { display: table; border-collapse: collapse; line-height: normal;
+  margin-left: var(--tb-table-margin-left, auto); margin-right: var(--tb-table-margin-right, auto); width: var(--tb-table-width, auto);
+  color: var(--tb-table-font-color, #333333); font-family: var(--tb-table-font-names, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif); font-size: var(--tb-table-font-size, 16px);
+  background-color: var(--tb-table-background-color, #FFFFFF); table-layout: var(--tb-table-layout, auto);
+  font-weight: var(--tb-table-font-weight, normal); font-style: var(--tb-table-font-style, normal);
+  border-top: var(--tb-table-border-top-width, 2px) var(--tb-table-border-top-style, solid) var(--tb-table-border-top-color, #A8A8A8);
+  border-bottom: var(--tb-table-border-bottom-width, 2px) var(--tb-table-border-bottom-style, solid) var(--tb-table-border-bottom-color, #A8A8A8);
+  border-left: var(--tb-table-border-left-width, 2px) var(--tb-table-border-left-style, none) var(--tb-table-border-left-color, #D3D3D3);
+  border-right: var(--tb-table-border-right-width, 2px) var(--tb-table-border-right-style, none) var(--tb-table-border-right-color, #D3D3D3); }
+:where(.tabella):not(#_) .tb_caption { caption-side: top; padding: 4px 5px; color: var(--tb-table-font-color, #333333); font-style: italic; }
+:where(.tabella):not(#_) .tb_heading { background-color: var(--tb-heading-background-color, var(--tb-table-background-color, #FFFFFF)); text-align: var(--tb-heading-align, center); color: var(--tb-heading-color, var(--tb-table-font-color, #333333)); }
+:where(.tabella):not(#_) .tb_heading th { border-left: var(--tb-heading-border-lr-width, 1px) var(--tb-heading-border-lr-style, none) var(--tb-heading-border-lr-color, #D3D3D3);
+  border-right: var(--tb-heading-border-lr-width, 1px) var(--tb-heading-border-lr-style, none) var(--tb-heading-border-lr-color, #D3D3D3); }
+:where(.tabella):not(#_) .tb_title { font-size: var(--tb-heading-title-font-size, 125%); font-weight: var(--tb-heading-title-font-weight, initial);
+  padding: var(--tb-heading-padding, 4px) var(--tb-heading-padding-horizontal, 5px); }
+:where(.tabella):not(#_) .tb_subtitle { font-size: var(--tb-heading-subtitle-font-size, 85%); font-weight: var(--tb-heading-subtitle-font-weight, normal); padding: 0 var(--tb-heading-padding-horizontal, 5px) var(--tb-heading-padding, 4px) var(--tb-heading-padding-horizontal, 5px); }
+:where(.tabella):not(#_) .tb_heading_last { border-bottom: var(--tb-heading-border-bottom-width, 2px) var(--tb-heading-border-bottom-style, solid) var(--tb-heading-border-bottom-color, #D3D3D3); }
+:where(.tabella):not(#_) .tb_col_headings th { background-color: var(--tb-column-labels-background-color, var(--tb-table-background-color, #FFFFFF)); color: var(--tb-column-labels-color, var(--tb-table-font-color, #333333));
+  font-size: var(--tb-column-labels-font-size, 100%); font-weight: var(--tb-column-labels-font-weight, normal);
+  text-transform: var(--tb-column-labels-text-transform, inherit); vertical-align: bottom;
+  padding: var(--tb-column-labels-padding, 5px) var(--tb-column-labels-padding-horizontal, 5px); overflow-x: hidden; }
+:where(.tabella):not(#_) .tb_col_headings_last th { border-bottom: var(--tb-column-labels-border-bottom-width, 2px) var(--tb-column-labels-border-bottom-style, solid) var(--tb-column-labels-border-bottom-color, #D3D3D3); }
+:where(.tabella):not(#_) .tb_heading + .tb_col_headings th, :where(.tabella):not(#_) thead > .tb_col_headings:first-child th {
+  border-top: var(--tb-column-labels-border-top-width, 2px) var(--tb-column-labels-border-top-style, none) var(--tb-column-labels-border-top-color, #D3D3D3); }
+:where(.tabella):not(#_) .tb_col_headings th:first-child { border-left: var(--tb-column-labels-border-lr-width, 1px) var(--tb-column-labels-border-lr-style, none) var(--tb-column-labels-border-lr-color, #D3D3D3); }
+:where(.tabella):not(#_) .tb_col_headings th:last-child { border-right: var(--tb-column-labels-border-lr-width, 1px) var(--tb-column-labels-border-lr-style, none) var(--tb-column-labels-border-lr-color, #D3D3D3); }
+:where(.tabella):not(#_) .tb_col_headings th + th { border-left: var(--tb-column-labels-vlines-width, 1px) var(--tb-column-labels-vlines-style, none) var(--tb-column-labels-vlines-color, #D3D3D3); }
+:where(.tabella):not(#_) .tb_spanner { display: inline-block; width: 100%; padding-bottom: 4px;
+  border-bottom: 2px solid var(--tb-column-labels-border-bottom-color, #D3D3D3); }
+:where(.tabella):not(#_) .tb_spanner_empty { border-bottom: none; }
+:where(.tabella):not(#_) .tb_group_heading { background-color: var(--tb-row-group-background-color, var(--tb-table-background-color, #FFFFFF)); font-weight: var(--tb-row-group-font-weight, initial);
+  font-size: var(--tb-row-group-font-size, 100%); text-transform: var(--tb-row-group-text-transform, inherit);
+  padding: var(--tb-row-group-padding, 8px) var(--tb-row-group-padding-horizontal, 5px); text-align: left;
+  border-top: var(--tb-row-group-border-top-width, 2px) var(--tb-row-group-border-top-style, solid) var(--tb-row-group-border-top-color, var(--tb-row-group-border-color, #D3D3D3));
+  border-bottom: var(--tb-row-group-border-bottom-width, 2px) var(--tb-row-group-border-bottom-style, solid) var(--tb-row-group-border-bottom-color, var(--tb-row-group-border-color, #D3D3D3));
+  border-left: var(--tb-row-group-border-left-width, 1px) var(--tb-row-group-border-left-style, none) var(--tb-row-group-border-left-color, #D3D3D3);
+  border-right: var(--tb-row-group-border-right-width, 1px) var(--tb-row-group-border-right-style, none) var(--tb-row-group-border-right-color, #D3D3D3); }
+:where(.tabella):not(#_) .tb_row { padding: var(--tb-data-row-padding, 8px) var(--tb-data-row-padding-horizontal, 5px); margin: 10px;
+  border-top: var(--tb-table-body-hlines-width, 1px) var(--tb-table-body-hlines-style, solid) var(--tb-table-body-hlines-color, #D3D3D3); vertical-align: middle; overflow-x: hidden; }
+:where(.tabella):not(#_) tbody { border-top: var(--tb-table-body-border-top-width, 2px) var(--tb-table-body-border-top-style, none) var(--tb-table-body-border-top-color, #D3D3D3);
+  border-bottom: var(--tb-table-body-border-bottom-width, 2px) var(--tb-table-body-border-bottom-style, none) var(--tb-table-body-border-bottom-color, #D3D3D3); }
+:where(.tabella):not(#_) .tb_stub { background-color: var(--tb-stub-background-color, transparent); font-weight: var(--tb-stub-font-weight, initial); text-align: left;
+  font-size: var(--tb-stub-font-size, 100%); text-transform: var(--tb-stub-text-transform, inherit);
+  border-right: var(--tb-stub-border-width, 2px) var(--tb-stub-border-style, solid) var(--tb-stub-border-color, var(--tb-table-body-hlines-color, #D3D3D3)); }
+:where(.tabella):not(#_) tbody tr:first-child .tb_row { border-top: none; }
+:where(.tabella):not(#_) .tb_indent_1 { text-indent: var(--tb-stub-indent-length, 1em); } :where(.tabella):not(#_) .tb_indent_2 { text-indent: calc(2 * var(--tb-stub-indent-length, 1em)); }
+:where(.tabella):not(#_) .tb_indent_3 { text-indent: calc(3 * var(--tb-stub-indent-length, 1em)); } :where(.tabella):not(#_) .tb_indent_4 { text-indent: calc(4 * var(--tb-stub-indent-length, 1em)); }
+:where(.tabella):not(#_) .tb_indent_5 { text-indent: calc(5 * var(--tb-stub-indent-length, 1em)); }
+:where(.tabella):not(#_) .tb_stub.tb_stub_level { border-right: none; vertical-align: top; }
+:where(.tabella):not(#_) .tb_stub_row_group { font-size: var(--tb-stub-row-group-font-size, 100%); font-weight: var(--tb-stub-row-group-font-weight, initial);
+  text-transform: var(--tb-stub-row-group-text-transform, inherit); vertical-align: top;
+  border-right: var(--tb-stub-row-group-border-width, 2px) var(--tb-stub-row-group-border-style, solid) var(--tb-stub-row-group-border-color, #D3D3D3); }
+:where(.tabella):not(#_) .tb_no_data { color: var(--tb-table-font-color, #333333); font-style: italic; }
+:where(.tabella):not(#_) sup, :where(.tabella):not(#_) sub { line-height: 0; }
+:where(.tabella):not(#_) .tb_supsub { display: inline-flex; flex-direction: column; font-size: 70%; line-height: 1.05;
+  vertical-align: -0.4em; text-align: left; }
+:where(.tabella):not(#_) .tb_supsub sup, :where(.tabella):not(#_) .tb_supsub sub { font-size: inherit; vertical-align: baseline; line-height: inherit; }
+:where(.tabella):not(#_) .tb_frac { white-space: nowrap; } :where(.tabella):not(#_) .tb_frac sup, :where(.tabella):not(#_) .tb_frac sub { font-size: 70%; }
+:where(.tabella):not(#_) .tb_striped { background-color: var(--tb-row-striping-background-color, rgba(128,128,128,0.05)); }
+:where(.tabella):not(#_) .tb_summary_row { background-color: var(--tb-summary-row-background-color, transparent); text-transform: var(--tb-summary-row-text-transform, inherit);
+  padding: var(--tb-summary-row-padding, 8px) var(--tb-summary-row-padding-horizontal, 5px); vertical-align: middle; }
+:where(.tabella):not(#_) .tb_first_summary_row { border-top: var(--tb-summary-row-border-width, 2px) var(--tb-summary-row-border-style, solid) var(--tb-summary-row-border-color, #D3D3D3); }
+:where(.tabella):not(#_) .tb_last_summary_row_top { border-bottom: var(--tb-summary-row-border-width, 2px) var(--tb-summary-row-border-style, solid) var(--tb-summary-row-border-color, #D3D3D3); }
+:where(.tabella):not(#_) .tb_grand_summary_row { background-color: var(--tb-grand-summary-row-background-color, transparent); text-transform: var(--tb-grand-summary-row-text-transform, inherit);
+  padding: var(--tb-grand-summary-row-padding, 8px) var(--tb-grand-summary-row-padding-horizontal, 5px); vertical-align: middle; }
+:where(.tabella):not(#_) .tb_first_grand_summary_row { border-top: var(--tb-grand-summary-row-border-width, 6px) var(--tb-grand-summary-row-border-style, double) var(--tb-grand-summary-row-border-color, #D3D3D3); }
+:where(.tabella):not(#_) .tb_last_grand_summary_row_top { border-bottom: var(--tb-grand-summary-row-border-width, 6px) var(--tb-grand-summary-row-border-style, double) var(--tb-grand-summary-row-border-color, #D3D3D3); }
+:where(.tabella):not(#_) .tb_left { text-align: left; } :where(.tabella):not(#_) .tb_center { text-align: center; } :where(.tabella):not(#_) .tb_right { text-align: right; font-variant-numeric: tabular-nums; }
+:where(.tabella):not(#_) .tb_footnotes { color: var(--tb-table-font-color, #333333); background-color: var(--tb-footnotes-background-color, var(--tb-table-background-color, #FFFFFF)); }
+:where(.tabella):not(#_) .tb_sourcenotes { color: var(--tb-table-font-color, #333333); background-color: var(--tb-source-notes-background-color, var(--tb-table-background-color, #FFFFFF)); }
+:where(.tabella):not(#_) .tb_footnote { font-size: var(--tb-footnotes-font-size, 90%); padding: var(--tb-footnotes-padding, 4px) var(--tb-footnotes-padding-horizontal, 5px); text-align: left;
+  border-left: var(--tb-footnotes-border-lr-width, 2px) var(--tb-footnotes-border-lr-style, none) var(--tb-footnotes-border-lr-color, #D3D3D3);
+  border-right: var(--tb-footnotes-border-lr-width, 2px) var(--tb-footnotes-border-lr-style, none) var(--tb-footnotes-border-lr-color, #D3D3D3); }
+:where(.tabella):not(#_) .tb_footnotes:not(:has(+ .tb_footnotes)) .tb_footnote { border-bottom: var(--tb-footnotes-border-bottom-width, 2px) var(--tb-footnotes-border-bottom-style, none) var(--tb-footnotes-border-bottom-color, #D3D3D3); }
+:where(.tabella):not(#_) .tb_sourcenote { font-size: var(--tb-source-notes-font-size, 90%); padding: var(--tb-source-notes-padding, 4px) var(--tb-source-notes-padding-horizontal, 5px); text-align: left;
+  border-left: var(--tb-source-notes-border-lr-width, 2px) var(--tb-source-notes-border-lr-style, none) var(--tb-source-notes-border-lr-color, #D3D3D3);
+  border-right: var(--tb-source-notes-border-lr-width, 2px) var(--tb-source-notes-border-lr-style, none) var(--tb-source-notes-border-lr-color, #D3D3D3); }
+:where(.tabella):not(#_) .tb_sourcenotes:last-child .tb_sourcenote { border-bottom: var(--tb-source-notes-border-bottom-width, 2px) var(--tb-source-notes-border-bottom-style, none) var(--tb-source-notes-border-bottom-color, #D3D3D3); }
+:where(.tabella):not(#_) tfoot tr:first-child td { padding-top: 8px; }
+:where(.tabella):not(#_) .tb_footnote_marks { font-size: 75%; vertical-align: 0.4em; font-weight: normal; font-style: normal; }
+:where(.tabella):not(#_) .tb_nanoplot text { font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace; stroke-width: 0.15em; paint-order: stroke; stroke-linejoin: round; cursor: default; }
+:where(.tabella):not(#_) .tb_nanoplot .vert-line:hover rect { fill: var(--tb-guide); fill-opacity: 40%; stroke: #FFFFFF60; }
+:where(.tabella):not(#_) .tb_nanoplot .vert-line:hover text, :where(.tabella):not(#_) .tb_nanoplot .horizontal-line:hover text, :where(.tabella):not(#_) .tb_nanoplot .ref-line:hover text, :where(.tabella):not(#_) .tb_nanoplot .boxplot-line:hover text { stroke: white; fill: #212427; }
+:where(.tabella):not(#_) .tb_nanoplot .ref-line:hover rect { stroke: #FFFFFF60; }
+:where(.tabella):not(#_) .tb_nanoplot .ref-line:hover line { stroke: #FF0000; }
+:where(.tabella):not(#_) .tb_nanoplot .y-axis-line:hover rect { fill: #EDEDED; fill-opacity: 60%; stroke: #FFFFFF60; }
+:where(.tabella):not(#_) .tb_nanoplot .y-axis-line:hover text { stroke: white; stroke-width: 0.20em; fill: #1A1C1F; }
+:where(.tabella):not(#_) .tb_nanoplot_static .vert-line text, :where(.tabella):not(#_) .tb_nanoplot_static .horizontal-line text, :where(.tabella):not(#_) .tb_nanoplot_static .ref-line text, :where(.tabella):not(#_) .tb_nanoplot_static .boxplot-line text { stroke: white; fill: #212427; }
+:where(.tabella):not(#_) .tb_nanoplot_static .y-axis-line rect { fill: #EDEDED; fill-opacity: 60%; }
+:where(.tabella):not(#_) .tb_nanoplot_static .y-axis-line text { stroke: white; stroke-width: 0.20em; fill: #1A1C1F; }
+:where(.tabella.tb_css_theme) { --tb-table-font-color: var(--ink, #1C1C1C); --tb-table-font-names: var(--font, system-ui, sans-serif); --tb-table-background-color: var(--paper, #FFFFFF); --tb-table-border-top-width: 3px; --tb-table-border-top-color: var(--ink, #1C1C1C); --tb-table-border-bottom-width: 3px; --tb-table-border-bottom-color: var(--ink, #1C1C1C); --tb-heading-border-bottom-color: var(--primary, var(--ink, #1C1C1C)); --tb-column-labels-font-weight: bold; --tb-column-labels-border-bottom-color: var(--ink, #1C1C1C); --tb-row-group-background-color: var(--shade, color-mix(in oklab, var(--ink, #1C1C1C) 4%, var(--paper, #FFFFFF))); --tb-row-group-border-color: var(--ink, #1C1C1C); --tb-table-body-hlines-color: var(--line, color-mix(in oklab, var(--ink, #1C1C1C) 14%, var(--paper, #FFFFFF))); --tb-row-striping-background-color: var(--shade, color-mix(in oklab, var(--ink, #1C1C1C) 4%, var(--paper, #FFFFFF))); --tb-summary-row-border-width: 1px; --tb-summary-row-border-color: var(--ink, #1C1C1C); --tb-grand-summary-row-border-width: 4px; --tb-grand-summary-row-border-color: var(--ink, #1C1C1C); }
+</style>
+<table class="tb_table">
+<thead>
+<tr class="tb_col_headings tb_col_headings_last"><th class="tb_col_heading tb_left" scope="col" id="tool">tool</th><th class="tb_col_heading tb_left" scope="col" id="how">how it works</th><th class="tb_col_heading tb_left" scope="col" id="time">seconds</th></tr>
+</thead>
+<tbody class="tb_table_body">
+<tr><td class="tb_row tb_left">Nim's count</td><td class="tb_row tb_left">the bytes in use, before and after</td><td class="tb_row tb_left">0.01</td></tr>
+<tr><td class="tb_row tb_left">ASan</td><td class="tb_row tb_left">gcc or clang adds checks to the program</td><td class="tb_row tb_left">0.23</td></tr>
+<tr><td class="tb_row tb_left">valgrind</td><td class="tb_row tb_left">runs the compiled program and watches it</td><td class="tb_row tb_left">0.79</td></tr>
+<tr><td class="tb_row tb_left">lengi</td><td class="tb_row tb_left">interprets the program</td><td class="tb_row tb_left">4.25</td></tr>
+</tbody>
+</table>
+</div>
+<p>Without any tool, the program takes 0.01 seconds. Only lengi's time includes the compilation.</p>
+<ul>
+<li><strong>Nim's count</strong> is <code>getOccupiedMem()</code>, a procedure of Nim that returns how many bytes are in use. Our new test uses it. But it finds a leak only where somebody
+thought of measuring.</li>
+<li><strong>AddressSanitizer</strong> comes with the C compiler, which adds checks to the program. It leaves a forbidden area around each piece, and compares every access with a
+map of what may be touched. At the end it looks for lost pieces, as lengi does. It does not notice a number that was never written. Its page says that programs
+become about twice as slow. It names the calls in narry that led to our leak only when the C compiler is told to keep track of them (<code>-fno-omit-frame-pointer</code>).
+Without that, it named only Nim's own procedures for memory.</li>
+<li><strong>valgrind</strong> needs no added checks in the program: it translates the machine code while the program runs, and keeps track of whether each bit was written. Its
+manual says that a program runs 20 to 30 times slower. It does not run on the Macs of today: it supports only Intel ones, up to macOS 13. It named all the calls
+that led to our leak.</li>
+</ul>
+<p>Both tools have two limits:</p>
+<ul>
+<li>Neither notices a wrong address inside another piece in use.</li>
+<li>On Nim 2, both need the program to be compiled with <code>-d:useMalloc</code>. By default, Nim asks the system for large blocks of memory and divides them into pieces itself,
+and the two tools do not see the pieces. With the switch, Nim calls <code>malloc</code> for each piece.</li>
+</ul>
+<p>We did not try MemorySanitizer (clang's tool for numbers that were never written), heaptrack, or the tools of a Mac.</p>
+<h2 class="numbered" id="lengi-and-valgrind-found-all-four-memory-errors-we-planted"><span class="num"></span>lengi and valgrind found all four memory errors we planted<a class="up" href="#contents" aria-label="Back to the contents"></a></h2>
+<p>A tool that finds nothing may miss errors. So we put bugs into copies of narry, one small change at a time, on Nim 2, and ran three of narry's test files without a
+tool and under each one. For the fourth bug we ran a short program instead. The first four bugs are the four kinds of error from the start of this post. The fifth is
+not an error of memory: the program reads the wrong number of the right piece.</p>
+<p><em>Yes</em> means that the tool reported an error of memory, <em>test</em> that only a test of narry's noticed the bug, <em>crash</em> that the program crashed, and <em>no</em> that nothing
+noticed:</p>
+<div id="tabella-68e67ebe" class="tabella tb_css_theme">
+<table class="tb_table">
+<thead>
+<tr class="tb_col_headings tb_col_headings_last"><th class="tb_col_heading tb_left" scope="col" id="bug">the bug</th><th class="tb_col_heading tb_left" scope="col" id="alone">no tool</th><th class="tb_col_heading tb_left" scope="col" id="asan">ASan</th><th class="tb_col_heading tb_left" scope="col" id="valgrind">valgrind</th><th class="tb_col_heading tb_left" scope="col" id="lengi">lengi</th></tr>
+</thead>
+<tbody class="tb_table_body">
+<tr><td class="tb_row tb_left">a loop does one item too many</td><td class="tb_row tb_left">crash</td><td class="tb_row tb_left">yes</td><td class="tb_row tb_left">yes</td><td class="tb_row tb_left">yes</td></tr>
+<tr><td class="tb_row tb_left">zeros nobody wrote</td><td class="tb_row tb_left">test</td><td class="tb_row tb_left">test</td><td class="tb_row tb_left">yes</td><td class="tb_row tb_left">yes</td></tr>
+<tr><td class="tb_row tb_left">small arrays never given back</td><td class="tb_row tb_left">no</td><td class="tb_row tb_left">yes</td><td class="tb_row tb_left">yes</td><td class="tb_row tb_left">yes</td></tr>
+<tr><td class="tb_row tb_left">a view of freed numbers</td><td class="tb_row tb_left">no</td><td class="tb_row tb_left">yes</td><td class="tb_row tb_left">yes</td><td class="tb_row tb_left">yes</td></tr>
+<tr><td class="tb_row tb_left">a diagonal starts one item late</td><td class="tb_row tb_left">test</td><td class="tb_row tb_left">test</td><td class="tb_row tb_left">test</td><td class="tb_row tb_left">test</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>AddressSanitizer</strong> missed the zeros that were never written, as expected.</li>
+<li><strong>Without a tool</strong>, the first bug crashed the tests, and a test noticed the second. The leak and the view of freed numbers went unnoticed.</li>
+<li><strong>The view of freed numbers</strong> is a diagonal that is still used after its table was given back. One of narry's tests checks for this mistake directly, and would
+find it without any tool. The short program shows what a user would see: without a tool it printed <code>[140627648835648, 0, 0]</code> in place of <code>[0, 4, 8]</code>, and
+continued.</li>
+<li><strong>The diagonal that starts one item late</strong> was found only by a test of narry's, which checks where a diagonal lies in memory.</li>
+</ul>
+<h2 class="numbered" id="on-nimony-only-lengi-saw-a-write-past-the-end"><span class="num"></span>On Nimony, only lengi saw a write past the end<a class="up" href="#contents" aria-label="Back to the contents"></a></h2>
+<p>On Nimony we wrote one number past the end of a piece of 80 bytes. lengi stopped at the line. AddressSanitizer and valgrind reported nothing. The code of Nimony that
+reserves memory, its allocator, also divides large blocks itself, so the two tools do not see the pieces. Nimony has a second allocator, mimalloc, and either of the
+switches <code>-d:useMimalloc</code> and <code>-d:useLibc</code> turns it on. It divides large blocks too, and the result was the same. The two tools do see a piece when the program asks
+C's <code>malloc</code> for it directly.</p>
+<h2 class="numbered" id="lengi-is-too-slow-for-every-push-so-it-runs-before-a-release"><span class="num"></span>lengi is too slow for every push, so it runs before a release<a class="up" href="#contents" aria-label="Back to the contents"></a></h2>
+<p>This is how long the whole test suite takes, with the compilation. The first three use one core:</p>
+<div id="tabella-3bdc2cf0" class="tabella tb_css_theme">
+<table class="tb_table">
+<thead>
+<tr class="tb_col_headings tb_col_headings_last"><th class="tb_col_heading tb_left" scope="col" id="what">the whole suite</th><th class="tb_col_heading tb_left" scope="col" id="compiler">compiler</th><th class="tb_col_heading tb_left" scope="col" id="time">time</th></tr>
+</thead>
+<tbody class="tb_table_body">
+<tr><td class="tb_row tb_left">the tests alone</td><td class="tb_row tb_left">Nim 2</td><td class="tb_row tb_left">51 seconds</td></tr>
+<tr><td class="tb_row tb_left">ASan</td><td class="tb_row tb_left">Nim 2</td><td class="tb_row tb_left">3 minutes</td></tr>
+<tr><td class="tb_row tb_left">valgrind</td><td class="tb_row tb_left">Nim 2</td><td class="tb_row tb_left">over 20 minutes</td></tr>
+<tr><td class="tb_row tb_left">lengi, 3 at a time</td><td class="tb_row tb_left">Nim 2</td><td class="tb_row tb_left">6 minutes</td></tr>
+<tr><td class="tb_row tb_left">lengi, 3 at a time</td><td class="tb_row tb_left">Nimony</td><td class="tb_row tb_left">14 minutes</td></tr>
+</tbody>
+</table>
+</div>
+<p>All these runs were made after the repair. We stopped valgrind after 20 minutes, in the 35th of the 43 test files. It had reported no error, but it reports leaks
+only when the program ends.</p>
+<p>So lengi is not part of CI, the checks that GitHub runs at every push. A script runs it, and the page <a href="../../agents/">For agents building narry</a> has the rule: before
+each release, and after a change to code that handles memory.</p>
+<pre><code class="nohighlight sh hljs"><span class="hljs-comment"># both compilers, and the library from C</span>
+sh tools/lengi.sh
+<span class="hljs-comment"># one test file on Nim 2, a few seconds</span>
+sh tools/lengi.sh nim reuse</code></pre>
+<p>lengi is a young project by one person, and its code runs on our machine. So the script always takes the same commit, which we looked through for the programs it
+starts, the files it writes and the connections it opens. We will read a newer one before we use it.</p>
+<div class="note question"><span class="head">On every push?</span><p>Should CI run the tests under AddressSanitizer? It would have caught this leak as soon as a test made a refused operation fail, and it found three of the four errors
+we planted.</p>
+<p><strong>Yes</strong>, 26 December 2026: the tests run under it on every push, beside the other jobs. Claude, the coding agent that does the work here, made this choice, and
+Pietro can reverse it. We put the leak back and ran three of the test files that make operations fail, and AddressSanitizer stopped all three. The page <a href="../../agents/">For agents
+building narry</a> has the command.</p>
+</div>
+<div class="note done"><span class="head">What was checked</span><p>With lengi, the test suite on both compilers, and the C program of <code>tests/library/</code>, which uses narry from four threads. <strong>Not checked:</strong> the GPU backend, because
+lengi does not know the functions of the GPU's library and stops at the first one; the backend that uses the library Arraymancer; and a build with <code>-d:release</code>,
+which the C compiler optimises.</p>
+</div>
+<h2 class="numbered" id="what-this-changes-for-narry"><span class="num"></span>What this changes for narry<a class="up" href="#contents" aria-label="Back to the contents"></a></h2>
+<ul>
+<li><strong>A refused operation keeps no memory</strong> on Nim 2, and a test checks it.</li>
+<li><strong>A call that can fail has a line of its own</strong>, never inside the constructor of a <code>ref object</code>, for which Nim reserves memory. This is now a rule for narry's code.</li>
+<li><strong><code>tools/lengi.sh</code></strong> runs before each release.</li>
+</ul>
+<h2 class="numbered" id="sources"><span class="num"></span>Sources<a class="up" href="#contents" aria-label="Back to the contents"></a></h2>
+<ul>
+<li><a href="https://github.com/MojzisekJan/lengi">lengi</a>, its <a href="https://github.com/MojzisekJan/lengi/blob/f9f19b7/doc/guide.md">guide</a> (how it works, its limits, its own
+comparison with other tools), its <a href="https://github.com/MojzisekJan/lengi/blob/f9f19b7/README.md">README</a> (how much slower) and its source, at commit <code>f9f19b7</code>.</li>
+<li>The pull request of the fix: <a href="https://github.com/pietroppeter/narry/pull/309">309</a>.</li>
+<li>valgrind: the <a href="https://valgrind.org/docs/manual/mc-manual.html">manual of Memcheck</a>, the <a href="https://valgrind.org/docs/manual/quick-start.html">quick start</a> (how much
+slower) and the <a href="https://valgrind.org/info/platforms.html">list of platforms</a>.</li>
+<li>clang: <a href="https://clang.llvm.org/docs/AddressSanitizer.html">AddressSanitizer</a>, <a href="https://clang.llvm.org/docs/LeakSanitizer.html">LeakSanitizer</a>,
+<a href="https://clang.llvm.org/docs/MemorySanitizer.html">MemorySanitizer</a>.</li>
+<li>Nimony's allocators: the first lines of <code>lib/std/system/memory.nim</code>, at our pin.</li>
+</ul>
+</main>
+<footer><p>Written in Nim with <a href="https://github.com/pietroppeter/nimib">nimib</a> 🐳, tables by <a href="https://github.com/pietroppeter/tabelline">tabelline</a>. The code on this page ran when it was built from <a href="https://github.com/pietroppeter/narry/blob/main/docs/devlog/a_memory_checker.nim">docs/devlog/a_memory_checker.nim</a>.</p><p>Measured against the <a href="https://data-apis.org/array-api/2025.12/">Array API standard</a> 2025.12 and NumPy 2.5.5, on Nim 2.4.4 and <a href="https://github.com/nim-lang/nimony/tree/fe5005270c3d59d462bc16711a6221a18c73f2ae">Nimony</a> at <code>fe50052</code> (26 December 2026). Programs written with it are measured against scikit-learn 1.10.0 and SciPy 1.18.1.</p>
+<p>narry is an independent experiment by Pietro Peterlongo with Claude. It is not affiliated with the Consortium for Python Data API Standards, NumPy, SciPy, scikit-learn or the Nim project.</p>
+<details class="fold built" id="built-with"><summary>Everything else this page was built with (12 files)</summary><p>Data, scripts and code beside the notebook, read from the repository when the page was built. The blocks and the look every page shares are in <a href="https://github.com/pietroppeter/narry/blob/main/docs/blocks.nim">docs/blocks.nim</a> and <a href="https://github.com/pietroppeter/narry/blob/main/docs/theme.nim">docs/theme.nim</a>, and what figures share, such as a slider, in <a href="https://github.com/pietroppeter/narry/tree/main/docs/figures">docs/figures</a>.</p><details class="fold built-file"><summary><code>constructor.nim</code><span class="lines">31 lines</span></summary><p>nim 2. <a href="https://github.com/pietroppeter/narry/blob/main/docs/devlog/data/a_memory_checker/constructor.nim">docs/devlog/data/a_memory_checker/constructor.nim</a></p><pre><code class="nohighlight nim hljs"><span class="hljs-comment">## nim 2: prints 32000 bytes kept</span>
+<span class="hljs-comment">## nimony: prints 0 bytes kept</span>
+<span class="hljs-comment">## A call that raises, written inside the constructor of a `ref object`: is the new object given back?</span>
+<span class="hljs-keyword">when</span> <span class="hljs-keyword">defined</span>(nimony): <span class="hljs-keyword">import</span> std/syncio
+<span class="hljs-keyword">type</span>
+  <span class="hljs-type">Inner</span> = <span class="hljs-keyword">ref</span> <span class="hljs-keyword">object</span>
+    n: <span class="hljs-built_in">int</span>
+  <span class="hljs-type">Outer</span> = <span class="hljs-keyword">ref</span> <span class="hljs-keyword">object</span>
+    inner: <span class="hljs-type">Inner</span>
+
+<span class="hljs-keyword">when</span> <span class="hljs-keyword">defined</span>(nimony):
+  {.pragma: mayFail, raises.}
+  <span class="hljs-keyword">proc</span> stop() {.raises.} = <span class="hljs-keyword">raise</span> <span class="hljs-type">ValueError</span>
+<span class="hljs-keyword">else</span>:
+  {.pragma: mayFail.}
+  <span class="hljs-keyword">proc</span> stop() = <span class="hljs-keyword">raise</span> newException(<span class="hljs-type">ValueError</span>, <span class="hljs-string">&quot;no&quot;</span>)
+
+<span class="hljs-keyword">proc</span> made(n: <span class="hljs-built_in">int</span>): <span class="hljs-type">Inner</span> {.mayFail.} =
+  <span class="hljs-keyword">if</span> n &lt; <span class="hljs-number">0</span>: stop()
+  <span class="hljs-literal">result</span> = <span class="hljs-type">Inner</span>(n: n)
+
+<span class="hljs-keyword">proc</span> wrapped(n: <span class="hljs-built_in">int</span>): <span class="hljs-type">Outer</span> {.mayFail.} = <span class="hljs-type">Outer</span>(inner: made(n))
+
+<span class="hljs-keyword">proc</span> attempt() =
+  <span class="hljs-keyword">try</span>: <span class="hljs-keyword">discard</span> wrapped(-<span class="hljs-number">1</span>)
+  <span class="hljs-keyword">except</span>: <span class="hljs-keyword">discard</span>
+
+attempt()
+<span class="hljs-keyword">let</span> before = getOccupiedMem()
+<span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-number">1</span> .. <span class="hljs-number">1000</span>: attempt()
+<span class="hljs-keyword">echo</span> getOccupiedMem() - before, <span class="hljs-string">&quot; bytes kept&quot;</span></code></pre></details><details class="fold built-file"><summary><code>content.md</code><span class="lines">39 lines</span></summary><p><a href="https://github.com/pietroppeter/narry/blob/main/docs/devlog/data/a_memory_checker/content.md">docs/devlog/data/a_memory_checker/content.md</a></p><pre><code class="nohighlight  hljs">&lt;!-- What this post says, in short, for agents and for whoever rewrites it. --&gt;
+# A memory checker, and the bytes a failure kept
+
+## Point
+
+narry was checked with lengi, an interpreter that watches every access to memory. It found one leak, on Nim 2 only. It is fixed. AddressSanitizer now runs on every push, lengi before each release.
+
+## Facts
+
+- The leak: 32 bytes for each operation that a backend refused, such as a whole number to a negative power. 1001 failures lost 32,032 bytes.
+- The cause: in `Outer(inner: made())`, with `Outer` a `ref object`, Nim 2 reserves the new object before it calls `made`. If `made` raises, no variable holds the object, and it is never given back. Nimony gives it back.
+- The fix: in 19 procedures, one for each kind of request to a backend, the call now has a line of its own before the constructor. `tests/test_pieces.nim` makes six operations fail 100 times each, as examples.
+- No other error: 43 test files on Nim 2, 43 on Nimony, and the C program that uses the library.
+- How lengi works: it interprets the program on a simulated memory. A pointer keeps the piece it belongs to, each byte knows whether it was written, and no address is used again. At the end, a piece that no variable leads to is a leak.
+- The same leak under other tools, in seconds: Nim's `getOccupiedMem()` 0.01, AddressSanitizer 0.23, valgrind 0.79, lengi 4.25 (with the compilation, the others without).
+- Bugs planted on Nim 2: lengi and valgrind found all four errors of memory. AddressSanitizer found three: it does not see numbers that were never written. Without a tool, a leak and a view of freed numbers went unnoticed. A diagonal that starts one item late is no error of memory: only a test noticed it.
+- On Nim 2, valgrind and AddressSanitizer need `-d:useMalloc`: otherwise Nim divides large blocks itself, and they see only the blocks.
+- On Nimony, one write past the end of a piece was seen by lengi alone, with both of Nimony's allocators (default and mimalloc), for the same reason.
+- The whole suite, with compilation (lower is better): no tool 51 seconds, AddressSanitizer 3 minutes, one file after the other; lengi 6 on Nim 2 and 14 on Nimony, three files at a time; valgrind stopped after 20, in file 35 of 43.
+- `tools/lengi.sh` takes a fixed commit of lengi (`f9f19b7`).
+
+## Terms
+
+- Leak: memory that was not given back and that no variable leads to.
+- Backend: the part of narry that holds an array's numbers and computes with them.
+- Allocator: the code that reserves memory for a program.
+
+## Not known
+
+- Not checked under lengi: the GPU backend, the Arraymancer backend, a `-d:release` build.
+- Not tried: MemorySanitizer, heaptrack, the tools of a Mac.
+- The fault was not reported to the Nim project.
+
+## Links
+
+- [lengi](https://github.com/MojzisekJan/lengi)
+- [The fix, pull request 309](https://github.com/pietroppeter/narry/pull/309)
+- `tools/lengi.sh`, `tools/asan.sh`, `reference/differences/constructor_that_fails.nim`
+- [Nim 2 and Nimony](../../../two-compilers/), [Upstream debt](../../../upstream/)</code></pre></details><details class="fold built-file"><summary><code>every_test.txt</code><span class="lines">90 lines</span></summary><p><a href="https://github.com/pietroppeter/narry/blob/main/docs/devlog/data/a_memory_checker/every_test.txt">docs/devlog/data/a_memory_checker/every_test.txt</a></p><pre><code class="nohighlight  hljs">What tools/lengi.sh printed on 26 December 2026, three files at a time, on four cores. The library was run apart.
+ok nim test_backends 3 s
+ok nim test_casting 5 s
+ok nim test_copies 1 s
+ok nim test_complex 5 s
+ok nim test_draw 11 s
+ok nim test_dtypes 4 s
+ok nim test_elementwise 8 s
+ok nim test_factors 8 s
+ok nim test_first_lines 4 s
+ok nim test_fits 6 s
+ok nim test_decompositions 47 s
+ok nim test_formulas 5 s
+ok nim test_float32 13 s
+ok nim test_fourier 7 s
+ok nim test_functions 5 s
+ok nim test_attributes 70 s
+ok nim test_half_the_digits 9 s
+ok nim test_indexing 4 s
+ok nim test_linalg 5 s
+ok nim test_linear_models 6 s
+ok nim test_one_loop 5 s
+ok nim test_logistic_regression 9 s
+ok nim test_open 4 s
+ok nim test_operators 4 s
+ok nim test_orders 5 s
+ok nim test_pieces 1 s
+ok nim test_random 3 s
+ok nim test_optimize 15 s
+ok nim test_reuse 5 s
+ok nim test_scipy_elementwise 52 s
+ok nim test_identities 100 s
+ok nim test_scipy_linalg 7 s
+ok nim test_shapes 4 s
+ok nim test_short_rows 6 s
+ok nim test_systems 20 s
+ok nim test_triangles 11 s
+ok nim test_two_compilers 1 s
+ok nim test_version 2 s
+ok nim test_views 6 s
+ok nim test_referee 147 s
+ok nim test_withnumbers 4 s
+ok nim test_wide 46 s
+ok nim test_tape 181 s
+wall nim 355
+ok library checked 6 s
+ok nimony test_attributes 149 s
+ok nimony test_backends 50 s
+ok nimony test_casting 54 s
+ok nimony test_complex 35 s
+ok nimony test_copies 1 s
+ok nimony test_decompositions 62 s
+ok nimony test_draw 29 s
+ok nimony test_dtypes 19 s
+ok nimony test_elementwise 33 s
+ok nimony test_factors 66 s
+ok nimony test_first_lines 43 s
+ok nimony test_fits 57 s
+ok nimony test_float32 56 s
+ok nimony test_formulas 36 s
+ok nimony test_fourier 34 s
+ok nimony test_functions 31 s
+ok nimony test_half_the_digits 55 s
+ok nimony test_identities 222 s
+ok nimony test_indexing 36 s
+ok nimony test_linalg 28 s
+ok nimony test_linear_models 38 s
+ok nimony test_logistic_regression 44 s
+ok nimony test_one_loop 57 s
+ok nimony test_open 22 s
+ok nimony test_operators 26 s
+ok nimony test_optimize 47 s
+ok nimony test_orders 24 s
+ok nimony test_pieces 1 s
+ok nimony test_random 23 s
+ok nimony test_referee 202 s
+ok nimony test_reuse 36 s
+ok nimony test_scipy_elementwise 124 s
+ok nimony test_scipy_linalg 33 s
+ok nimony test_shapes 27 s
+ok nimony test_short_rows 20 s
+ok nimony test_systems 45 s
+ok nimony test_tape 239 s
+ok nimony test_triangles 33 s
+ok nimony test_two_compilers 1 s
+ok nimony test_version 12 s
+ok nimony test_views 28 s
+ok nimony test_wide 8 s
+ok nimony test_withnumbers 31 s
+wall nimony 833</code></pre></details><details class="fold built-file"><summary><code>leak.nim</code><span class="lines">16 lines</span></summary><p>The leak, a thousand times. <a href="https://github.com/pietroppeter/narry/blob/main/docs/devlog/data/a_memory_checker/leak.nim">docs/devlog/data/a_memory_checker/leak.nim</a></p><pre><code class="nohighlight nim hljs"><span class="hljs-comment">## The leak, a thousand times: a power that a backend refuses. `one_leak.sh` runs it under each tool, on narry as it was before the fix.</span>
+<span class="hljs-keyword">import</span> narry
+
+<span class="hljs-keyword">proc</span> attempt(n, down: <span class="hljs-type">Array</span>) =
+  <span class="hljs-keyword">try</span>: <span class="hljs-keyword">discard</span> n ^ down
+  <span class="hljs-keyword">except</span> <span class="hljs-type">ArrayError</span>: <span class="hljs-keyword">discard</span>
+
+<span class="hljs-keyword">proc</span> main() =
+  <span class="hljs-keyword">let</span> n = asarray([<span class="hljs-number">2</span>, <span class="hljs-number">3</span>])
+  <span class="hljs-keyword">let</span> down = asarray([<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>])
+  attempt(n, down)
+  <span class="hljs-keyword">let</span> before = getOccupiedMem()
+  <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-number">1</span> .. <span class="hljs-number">1000</span>: attempt(n, down)
+  <span class="hljs-keyword">when</span> <span class="hljs-keyword">defined</span>(showKept): <span class="hljs-keyword">echo</span> getOccupiedMem() - before, <span class="hljs-string">&quot; bytes kept&quot;</span>
+
+main()</code></pre></details><details class="fold built-file"><summary><code>one_leak.sh</code><span class="lines">18 lines</span></summary><p>One leak, every tool. <a href="https://github.com/pietroppeter/narry/blob/main/docs/devlog/data/a_memory_checker/one_leak.sh">docs/devlog/data/a_memory_checker/one_leak.sh</a></p><pre><code class="nohighlight sh hljs"><span class="hljs-comment">#!/bin/sh</span>
+<span class="hljs-comment"># One leak, every tool: sh one_leak.sh &lt;a checkout of narry from before the fix, e93ccda^&gt; &lt;lengi&gt;</span>
+<span class="hljs-comment"># Prints, for each tool, what it says about leak.nim (the last lines) and how long the run took, compilation left out.</span>
+<span class="hljs-keyword">set</span> -u
+src=$<span class="hljs-number">1</span>/src; lengi=$<span class="hljs-number">2</span>
+here=$(<span class="hljs-keyword">cd</span> <span class="hljs-string">&quot;$(dirname &quot;</span>$<span class="hljs-number">0</span><span class="hljs-string">&quot;)&quot;</span> &amp;&amp; pwd)
+work=$(mktemp -d); cp <span class="hljs-string">&quot;$here/leak.nim&quot;</span> <span class="hljs-string">&quot;$work&quot;</span>; <span class="hljs-keyword">cd</span> <span class="hljs-string">&quot;$work&quot;</span>   <span class="hljs-comment"># away from this repository, whose nim.cfg names its own src</span>
+nim=<span class="hljs-string">&quot;nim c --hints:off --warnings:off --path:$src&quot;</span>
+$nim --nimcache:c1 -d:showKept -d:nimAllocStats -o:counted leak.nim
+$nim --nimcache:c2 -d:useMalloc --debugger:native -o:malloc leak.nim
+$nim --nimcache:c3 -d:useMalloc --debugger:native --passC:-fsanitize=address --passL:-fsanitize=address -o:asan leak.nim
+<span class="hljs-built_in">say</span>() { echo <span class="hljs-string">&quot;== $1&quot;</span>; shift; began=$(date +%s%N); <span class="hljs-string">&quot;$@&quot;</span> &gt; out.txt <span class="hljs-number">2</span>&gt;&amp;<span class="hljs-number">1</span>; echo <span class="hljs-string">&quot;exit $?, $(( ($(date +%s%N) - began) / 1000000 )) ms&quot;</span>; cut -c1-<span class="hljs-number">170</span> out.txt | grep -v <span class="hljs-string">'^$'</span> | head -${LINES_OF:-<span class="hljs-number">14</span>}; }
+say <span class="hljs-string">&quot;Nim's own count&quot;</span> ./counted
+say <span class="hljs-string">&quot;alone&quot;</span> ./malloc
+say <span class="hljs-string">&quot;valgrind&quot;</span> valgrind --leak-check=full --error-exitcode=<span class="hljs-number">9</span> ./malloc
+say <span class="hljs-string">&quot;AddressSanitizer&quot;</span> ./asan
+say <span class="hljs-string">&quot;lengi (with the compilation)&quot;</span> <span class="hljs-string">&quot;$lengi&quot;</span> nim --leaks --path:<span class="hljs-string">&quot;$src&quot;</span> leak.nim
+rm -rf <span class="hljs-string">&quot;$work&quot;</span></code></pre></details><details class="fold built-file"><summary><code>one_leak.txt</code><span class="lines">46 lines</span></summary><p><a href="https://github.com/pietroppeter/narry/blob/main/docs/devlog/data/a_memory_checker/one_leak.txt">docs/devlog/data/a_memory_checker/one_leak.txt</a></p><pre><code class="nohighlight  hljs">== Nim's own count
+exit 0, 11 ms
+32000 bytes kept
+== alone
+exit 0, 7 ms
+== valgrind
+exit 9, 792 ms
+==7370== Memcheck, a memory error detector
+==7370== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==7370== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==7370== Command: ./malloc
+==7370== 
+==7370== 
+==7370== HEAP SUMMARY:
+==7370==     in use at exit: 32,032 bytes in 1,001 blocks
+==7370==   total heap usage: 9,035 allocs, 8,034 frees, 641,552 bytes allocated
+==7370== 
+==7370== 32 bytes in 1 blocks are definitely lost in loss record 1 of 2
+==7370==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==7370==    by 0x1115FC: system::allocImpl(range09223372036854775807) (malloc.nim:7)
+==7370==    by 0x111624: allocSharedImpl (malloc.nim:33)
+==7370==    by 0x11179F: system::alignedAlloc(range09223372036854775807, range09223372036854775807) (memalloc.nim:325)
+==7370==    by 0x115B41: nimNewObjUninit (arc.nim:143)
+==7370==    by 0x229994: dispatch::binaryAt(ops::BinaryOp, ref&lt;dispatch::ArraycolonObjectType_&gt;, ref&lt;dispatch::ArraycolonObjectType_&gt;) (&lt;stdin&gt;:105)
+==7370==    by 0x22ADCD: backend::binary(ops::BinaryOp, ref&lt;dispatch::ArraycolonObjectType_&gt;, ref&lt;dispatch::ArraycolonObjectType_&gt;) (backend.nim:193)
+==7370==    by 0x22BE61: functions::apply(ops::BinaryOp, ref&lt;dispatch::ArraycolonObjectType_&gt;, ref&lt;dispatch::ArraycolonObjectType_&gt;) (functions.nim:72)
+==7370==    by 0x22C165: functions::pow(ref&lt;dispatch::ArraycolonObjectType_&gt;, ref&lt;dispatch::ArraycolonObjectType_&gt;) (functions.nim:200)
+==7370==    by 0x22C2B9: operators::roof_(ref&lt;dispatch::ArraycolonObjectType_&gt;, ref&lt;dispatch::ArraycolonObjectType_&gt;) (operators.nim:303)
+==7370==    by 0x22C4FB: leak::attempt(ref&lt;dispatch::ArraycolonObjectType_&gt;, ref&lt;dispatch::ArraycolonObjectType_&gt;) (leak.nim:15)
+==7370==    by 0x22C700: leak::main (leak.nim:11)
+==7370== 
+==7370== 32,000 bytes in 1,000 blocks are definitely lost in loss record 2 of 2
+==7370==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+== AddressSanitizer
+exit 1, 235 ms
+=================================================================
+==7376==ERROR: LeakSanitizer: detected memory leaks
+Direct leak of 32032 byte(s) in 1001 object(s) allocated from:
+    #0 0x7fb41dcfd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x560048936d7a in system::allocImpl(range09223372036854775807) /opt/nim-2.4.4/lib/system/mm/malloc.nim:7
+SUMMARY: AddressSanitizer: 32032 byte(s) leaked in 1001 allocation(s).
+== lengi (with the compilation)
+exit 102, 4252 ms
+lengi: error: leak: heap block of 32 bytes is not reachable and was not freed; 1000 more leaks of the same origin, 32000 bytes in total
+  see its history with --track:27
+  help: the program cannot reach this block any more. Free it on every way out, or let a ref, seq or =destroy hook own it.</code></pre></details><details class="fold built-file"><summary><code>planted.json</code><span class="lines">161 lines</span></summary><p>Bugs planted in narry's CPU backend, and what each tool said on the same three test files. <a href="https://github.com/pietroppeter/narry/blob/main/docs/devlog/data/a_memory_checker/planted.json">docs/devlog/data/a_memory_checker/planted.json</a></p><pre><code class="nohighlight json hljs">{
+ <span class="hljs-string">&quot;about&quot;</span>: <span class="hljs-string">&quot;Bugs planted in narry's CPU backend, and what each tool said on the same three test files. Written by planted.py.&quot;</span>,
+ <span class="hljs-string">&quot;bugs&quot;</span>: [
+  {
+   <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;none&quot;</span>,
+   <span class="hljs-string">&quot;what&quot;</span>: <span class="hljs-string">&quot;Nothing is changed&quot;</span>,
+   <span class="hljs-string">&quot;tools&quot;</span>: {
+    <span class="hljs-string">&quot;the tests alone&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;nothing&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">0.5</span>
+    },
+    <span class="hljs-string">&quot;valgrind&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;nothing&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">13.1</span>
+    },
+    <span class="hljs-string">&quot;AddressSanitizer&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;nothing&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">1.2</span>
+    },
+    <span class="hljs-string">&quot;lengi&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;nothing&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">14.8</span>
+    }
+   }
+  },
+  {
+   <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;one-too-many&quot;</span>,
+   <span class="hljs-string">&quot;what&quot;</span>: <span class="hljs-string">&quot;A loop does one item more than there are&quot;</span>,
+   <span class="hljs-string">&quot;tools&quot;</span>: {
+    <span class="hljs-string">&quot;the tests alone&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;crash&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;SIGSEGV: Illegal storage access. (Attempt to read from nil?)&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">0.0</span>
+    },
+    <span class="hljs-string">&quot;valgrind&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;memory&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;Invalid read of size 2&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">1.8</span>
+    },
+    <span class="hljs-string">&quot;AddressSanitizer&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;memory&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;ERROR: AddressSanitizer: heap-buffer-overflow on&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">0.6</span>
+    },
+    <span class="hljs-string">&quot;lengi&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;memory&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;lengi: error: out-of-bounds: 2-byte read at offset 24 of heap block of 24 bytes&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">13.4</span>
+    }
+   }
+  },
+  {
+   <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;not-zeros&quot;</span>,
+   <span class="hljs-string">&quot;what&quot;</span>: <span class="hljs-string">&quot;New memory that should be zeros is not&quot;</span>,
+   <span class="hljs-string">&quot;tools&quot;</span>: {
+    <span class="hljs-string">&quot;the tests alone&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;test&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;Error: unhandled exception: tests/test_functions.nim(48, 5) `toInt(item(to(sum(table), bkCpu), newSeq[int](0))) == 21`  [AssertionDefect]&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">0.0</span>
+    },
+    <span class="hljs-string">&quot;valgrind&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;memory&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;Conditional jump or move depends on uninitialised value(s)&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">14.2</span>
+    },
+    <span class="hljs-string">&quot;AddressSanitizer&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;test&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;Error: unhandled exception: tests/test_functions.nim(48, 5) `toInt(item(to(sum(table), bkCpu), newSeq[int](0))) == 21`  [AssertionDefect]&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">0.2</span>
+    },
+    <span class="hljs-string">&quot;lengi&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;memory&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;lengi: error: uninit-use: arithmetic uses an uninitialised value&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">12.5</span>
+    }
+   }
+  },
+  {
+   <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;never-given-back&quot;</span>,
+   <span class="hljs-string">&quot;what&quot;</span>: <span class="hljs-string">&quot;Numbers of 8 bytes or less are never given back&quot;</span>,
+   <span class="hljs-string">&quot;tools&quot;</span>: {
+    <span class="hljs-string">&quot;the tests alone&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;nothing&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">0.3</span>
+    },
+    <span class="hljs-string">&quot;valgrind&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;memory&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;1 bytes in 1 blocks are definitely lost&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">27.0</span>
+    },
+    <span class="hljs-string">&quot;AddressSanitizer&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;memory&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;ERROR: LeakSanitizer: detected memory leaks&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">1.4</span>
+    },
+    <span class="hljs-string">&quot;lengi&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;memory&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;lengi: error: leak: heap block of 6 bytes is not reachable and was not freed; 28 more leaks of the same origin, 94 bytes in total&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">10.8</span>
+    }
+   }
+  },
+  {
+   <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;too-early&quot;</span>,
+   <span class="hljs-string">&quot;what&quot;</span>: <span class="hljs-string">&quot;A diagonal does not say that it uses the array's numbers&quot;</span>,
+   <span class="hljs-string">&quot;tools&quot;</span>: {
+    <span class="hljs-string">&quot;the tests alone&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;nothing&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;[140627648835648, 0, 0] 0&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">0.0</span>
+    },
+    <span class="hljs-string">&quot;valgrind&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;memory&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;Invalid read of size 8&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">0.6</span>
+    },
+    <span class="hljs-string">&quot;AddressSanitizer&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;memory&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;ERROR: AddressSanitizer: heap-use-after-free on&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">0.2</span>
+    },
+    <span class="hljs-string">&quot;lengi&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;memory&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;lengi: error: use-after-free: 8-byte read of released heap block of 72 bytes&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">4.8</span>
+    }
+   }
+  },
+  {
+   <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;neighbour&quot;</span>,
+   <span class="hljs-string">&quot;what&quot;</span>: <span class="hljs-string">&quot;A diagonal starts one number too far&quot;</span>,
+   <span class="hljs-string">&quot;tools&quot;</span>: {
+    <span class="hljs-string">&quot;the tests alone&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;test&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;Error: unhandled exception: tests/test_linalg.nim(20, 3) `sharesMemory(diagonal(a), a) and strides(diagonal(a)) == @[5] and&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">0.0</span>
+    },
+    <span class="hljs-string">&quot;valgrind&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;test&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;Error: unhandled exception: tests/test_linalg.nim(20, 3) `sharesMemory(diagonal(a), a) and strides(diagonal(a)) == @[5] and&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">3.5</span>
+    },
+    <span class="hljs-string">&quot;AddressSanitizer&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;test&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;Error: unhandled exception: tests/test_linalg.nim(20, 3) `sharesMemory(diagonal(a), a) and strides(diagonal(a)) == @[5] and&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">0.2</span>
+    },
+    <span class="hljs-string">&quot;lengi&quot;</span>: {
+     <span class="hljs-string">&quot;kind&quot;</span>: <span class="hljs-string">&quot;test&quot;</span>,
+     <span class="hljs-string">&quot;says&quot;</span>: <span class="hljs-string">&quot;Error: unhandled exception: tests/test_linalg.nim(20, 3) `sharesMemory(diagonal(a), a) and strides(diagonal(a)) == @[5] and&quot;</span>,
+     <span class="hljs-string">&quot;seconds&quot;</span>: <span class="hljs-number">8.0</span>
+    }
+   }
+  }
+ ]
+}</code></pre></details><details class="fold built-file"><summary><code>planted.py</code><span class="lines">82 lines</span></summary><p>Bugs planted in a copy of narry, and which tool sees each. <a href="https://github.com/pietroppeter/narry/blob/main/docs/devlog/data/a_memory_checker/planted.py">docs/devlog/data/a_memory_checker/planted.py</a></p><pre><code class="nohighlight python hljs"><span class="hljs-string">&quot;&quot;&quot;Bugs planted in a copy of narry, and which tool sees each. Run: python3 planted.py &lt;repository&gt; &lt;lengi&gt; &lt;results.json&gt;
+Each bug is one small change of a source file, made alone. The same tests (three files of narry's own, or a program of PROGRAMS) then run on Nim 2 as they
+are, under valgrind, with AddressSanitizer, and under lengi with --array-bounds. A tool sees
+a bug when it reports an error of memory. A test that fails is not the tool's doing, and what is lost because the program then stopped is
+no leak: both are written down as `test`.&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> json, os, re, shutil, subprocess, sys, tempfile, time
+<span class="hljs-keyword">from</span> concurrent.futures <span class="hljs-keyword">import</span> ThreadPoolExecutor
+
+repo, lengi, out = (os.path.<span class="hljs-built_in">abspath</span>(p) <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> sys.argv[<span class="hljs-number">1</span>:<span class="hljs-number">4</span>])
+buffers, numbers, cpu = <span class="hljs-string">&quot;backends/cpu/buffers.nim&quot;</span>, <span class="hljs-string">&quot;compat/numbers.nim&quot;</span>, <span class="hljs-string">&quot;backends/cpu.nim&quot;</span>
+allocate = <span class="hljs-string">&quot;place = (if zeros: cast[int](allocShared0(bytes)) else: cast[int](allocShared(bytes)))&quot;</span>
+BUGS = [
+    (<span class="hljs-string">&quot;none&quot;</span>, <span class="hljs-string">&quot;Nothing is changed&quot;</span>, <span class="hljs-literal">None</span>, <span class="hljs-literal">None</span>, <span class="hljs-literal">None</span>),
+    (<span class="hljs-string">&quot;one-too-many&quot;</span>, <span class="hljs-string">&quot;A loop does one item more than there are&quot;</span>, buffers, <span class="hljs-string">&quot;      let last = k + w.n\n&quot;</span>, <span class="hljs-string">&quot;      let last = k + w.n + 1\n&quot;</span>),
+    (<span class="hljs-string">&quot;not-zeros&quot;</span>, <span class="hljs-string">&quot;New memory that should be zeros is not&quot;</span>, numbers, allocate, <span class="hljs-string">&quot;place = cast[int](allocShared(bytes))&quot;</span>),
+    (<span class="hljs-string">&quot;never-given-back&quot;</span>, <span class="hljs-string">&quot;Numbers of 8 bytes or less are never given back&quot;</span>, numbers, <span class="hljs-string">&quot;elif x.count &gt; 0:&quot;</span>, <span class="hljs-string">&quot;elif x.count * sizeof(T) &gt; 8:&quot;</span>),
+    (<span class="hljs-string">&quot;too-early&quot;</span>, <span class="hljs-string">&quot;A diagonal does not say that it uses the array's numbers&quot;</span>, cpu, <span class="hljs-string">&quot;  strides[n - 2] = down + across\n  result = CpuArray(buf: a.buf,&quot;</span>,
+     <span class="hljs-string">&quot;  strides[n - 2] = down + across\n  proc nobody(owner: pointer) {.cdecl, raises: [].} = discard\n  var lent = a.buf\n&quot;</span>
+     <span class="hljs-string">&quot;  if a.dt == dtInt64 and not a.buf.frozen: lent = borrowedBuffer(dtInt64, cast[pointer](rowOf(a.buf.i64)), a.buf.i64.len, nobody, nil)\n  result = CpuArray(buf: lent,&quot;</span>),
+    (<span class="hljs-string">&quot;neighbour&quot;</span>, <span class="hljs-string">&quot;A diagonal starts one number too far&quot;</span>, cpu, <span class="hljs-string">&quot;a.offset + row * down + column * across&quot;</span>, <span class="hljs-string">&quot;a.offset + row * down + column * across + 1&quot;</span>),
+]
+LOST = re.<span class="hljs-built_in">compile</span>(<span class="hljs-string">&quot;lost|LeakSan|error: leak&quot;</span>)   <span class="hljs-comment"># a report of a leak</span>
+<span class="hljs-comment"># A bug that a test of ours names outright is shown by a program instead, as a user might write it</span>
+PROGRAMS = {<span class="hljs-string">&quot;too-early&quot;</span>: <span class="hljs-string">&quot;&quot;&quot;import narry
+proc corners(): Array =
+  let table = reshape(arange(9), [3, 3])
+  result = diagonal(table)                         # the table has no name out there, and only the diagonal needs it
+proc run() =
+  let d = corners()
+  let other = arange(9) * 100
+  echo d, &quot; &quot;, other[0]
+run()
+&quot;&quot;&quot;</span>}
+TESTS = [<span class="hljs-string">&quot;test_shapes&quot;</span>, <span class="hljs-string">&quot;test_functions&quot;</span>, <span class="hljs-string">&quot;test_linalg&quot;</span>]
+
+<span class="hljs-keyword">def</span> <span class="hljs-built_in">run</span>(command, folder, limit=<span class="hljs-number">400</span>):
+    began = time.<span class="hljs-built_in">time</span>()
+    p = subprocess.<span class="hljs-built_in">run</span>(command, cwd=folder, shell=<span class="hljs-literal">True</span>, capture_output=<span class="hljs-literal">True</span>, text=<span class="hljs-literal">True</span>, errors=<span class="hljs-string">&quot;replace&quot;</span>, timeout=limit)
+    <span class="hljs-keyword">return</span> p.returncode, p.stdout + p.stderr, <span class="hljs-built_in">round</span>(time.<span class="hljs-built_in">time</span>() - began, <span class="hljs-number">1</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-built_in">first</span>(text, *patterns):
+    <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> patterns:
+        m = re.<span class="hljs-built_in">search</span>(p, text, re.M)
+        <span class="hljs-keyword">if</span> m: <span class="hljs-keyword">return</span> m.<span class="hljs-built_in">group</span>(<span class="hljs-number">0</span>).<span class="hljs-built_in">strip</span>()[:<span class="hljs-number">200</span>]
+    <span class="hljs-keyword">return</span> text.<span class="hljs-built_in">strip</span>().<span class="hljs-built_in">splitlines</span>()[-<span class="hljs-number">1</span>][:<span class="hljs-number">200</span>] <span class="hljs-keyword">if</span> text.<span class="hljs-built_in">strip</span>() <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-built_in">ask</span>(bug):
+    name, what, file, old, new = bug
+    work = tempfile.<span class="hljs-built_in">mkdtemp</span>(prefix=<span class="hljs-string">&quot;planted-&quot;</span>)
+    <span class="hljs-keyword">for</span> part <span class="hljs-keyword">in</span> (<span class="hljs-string">&quot;src&quot;</span>, <span class="hljs-string">&quot;tests&quot;</span>, <span class="hljs-string">&quot;tools&quot;</span>, <span class="hljs-string">&quot;reference&quot;</span>, <span class="hljs-string">&quot;formulas&quot;</span>, <span class="hljs-string">&quot;examples&quot;</span>): shutil.<span class="hljs-built_in">copytree</span>(f<span class="hljs-string">&quot;{repo}/{part}&quot;</span>, f<span class="hljs-string">&quot;{work}/{part}&quot;</span>, ignore=shutil.<span class="hljs-built_in">ignore_patterns</span>(<span class="hljs-string">&quot;nimcache&quot;</span>, <span class="hljs-string">&quot;decompositions&quot;</span>, <span class="hljs-string">&quot;differences&quot;</span>))
+    <span class="hljs-keyword">if</span> file:
+        path = f<span class="hljs-string">&quot;{work}/src/narry/{file}&quot;</span>
+        text = <span class="hljs-built_in">open</span>(path).<span class="hljs-built_in">read</span>()
+        <span class="hljs-keyword">assert</span> text.<span class="hljs-built_in">count</span>(old) &gt;= <span class="hljs-number">1</span>, name
+        <span class="hljs-built_in">open</span>(path, <span class="hljs-string">&quot;w&quot;</span>).<span class="hljs-built_in">write</span>(text.<span class="hljs-built_in">replace</span>(old, new))
+    <span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(f<span class="hljs-string">&quot;{work}/tests/three.nim&quot;</span>, <span class="hljs-string">&quot;w&quot;</span>) <span class="hljs-keyword">as</span> f: f.<span class="hljs-built_in">write</span>(PROGRAMS.<span class="hljs-built_in">get</span>(name) <span class="hljs-keyword">or</span> <span class="hljs-string">&quot;&quot;</span>.<span class="hljs-built_in">join</span>(f<span class="hljs-string">&quot;import {t}\n&quot;</span> <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> TESTS))
+    nim = <span class="hljs-string">&quot;nim c --hints:off --warnings:off --path:src&quot;</span>
+    answer = {<span class="hljs-string">&quot;name&quot;</span>: name, <span class="hljs-string">&quot;what&quot;</span>: what, <span class="hljs-string">&quot;tools&quot;</span>: {}}
+    <span class="hljs-keyword">def</span> <span class="hljs-built_in">built</span>(kind, options):
+        code, text, _ = <span class="hljs-built_in">run</span>(f<span class="hljs-string">&quot;{nim} --nimcache:c-{kind} {options} -o:{work}/{kind} tests/three.nim&quot;</span>, work)
+        <span class="hljs-keyword">assert</span> code == <span class="hljs-number">0</span>, name + kind + text[-<span class="hljs-number">2000</span>:]
+    <span class="hljs-keyword">def</span> <span class="hljs-built_in">say</span>(tool, command, *patterns):
+        code, text, took = <span class="hljs-built_in">run</span>(command, work)
+        stopped = re.<span class="hljs-built_in">search</span>(r<span class="hljs-string">&quot;Error: unhandled.*&quot;</span>, text)
+        memory = <span class="hljs-built_in">next</span>((m.<span class="hljs-built_in">group</span>(<span class="hljs-number">0</span>).<span class="hljs-built_in">strip</span>()[:<span class="hljs-number">200</span>] <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> patterns <span class="hljs-keyword">if</span> (m := re.<span class="hljs-built_in">search</span>(p, text, re.M)) <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> (stopped <span class="hljs-keyword">and</span> LOST.<span class="hljs-built_in">search</span>(m.<span class="hljs-built_in">group</span>(<span class="hljs-number">0</span>)))), <span class="hljs-string">&quot;&quot;</span>)
+        kind = <span class="hljs-string">&quot;nothing&quot;</span> <span class="hljs-keyword">if</span> code == <span class="hljs-number">0</span> <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;memory&quot;</span> <span class="hljs-keyword">if</span> memory <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;test&quot;</span> <span class="hljs-keyword">if</span> stopped <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;crash&quot;</span>
+        answer[<span class="hljs-string">&quot;tools&quot;</span>][tool] = {<span class="hljs-string">&quot;kind&quot;</span>: kind, <span class="hljs-string">&quot;says&quot;</span>: memory <span class="hljs-keyword">or</span> (re.<span class="hljs-built_in">sub</span>(r<span class="hljs-string">&quot;/tmp/planted-\w+/&quot;</span>, <span class="hljs-string">&quot;&quot;</span>, stopped.<span class="hljs-built_in">group</span>(<span class="hljs-number">0</span>))[:<span class="hljs-number">200</span>] <span class="hljs-keyword">if</span> stopped <span class="hljs-keyword">else</span> <span class="hljs-built_in">first</span>(text, r<span class="hljs-string">&quot;SIGSEGV.*&quot;</span>) <span class="hljs-keyword">if</span> code <span class="hljs-keyword">else</span> text.<span class="hljs-built_in">strip</span>()[-<span class="hljs-number">200</span>:] <span class="hljs-keyword">if</span> name <span class="hljs-keyword">in</span> PROGRAMS <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;&quot;</span>), <span class="hljs-string">&quot;seconds&quot;</span>: took}
+    <span class="hljs-built_in">built</span>(<span class="hljs-string">&quot;plain&quot;</span>, <span class="hljs-string">&quot;&quot;</span>)
+    <span class="hljs-built_in">say</span>(<span class="hljs-string">&quot;the tests alone&quot;</span>, <span class="hljs-string">&quot;./plain&quot;</span>)
+    <span class="hljs-built_in">built</span>(<span class="hljs-string">&quot;malloc&quot;</span>, <span class="hljs-string">&quot;-d:useMalloc --debugger:native&quot;</span>)
+    <span class="hljs-built_in">say</span>(<span class="hljs-string">&quot;valgrind&quot;</span>, <span class="hljs-string">&quot;valgrind -q --leak-check=full --error-exitcode=9 ./malloc&quot;</span>, r<span class="hljs-string">&quot;Invalid (read|write|free).*&quot;</span>, r<span class="hljs-string">&quot;Conditional jump.*&quot;</span>, r<span class="hljs-string">&quot;Use of uninit.*&quot;</span>, r<span class="hljs-string">&quot;[\d,]+ bytes in .* definitely lost&quot;</span>)
+    <span class="hljs-built_in">built</span>(<span class="hljs-string">&quot;asan&quot;</span>, <span class="hljs-string">&quot;-d:useMalloc --debugger:native --passC:-fsanitize=address --passL:-fsanitize=address&quot;</span>)
+    <span class="hljs-built_in">say</span>(<span class="hljs-string">&quot;AddressSanitizer&quot;</span>, <span class="hljs-string">&quot;./asan&quot;</span>, r<span class="hljs-string">&quot;ERROR: \w+Sanitizer: .*?( on|$)&quot;</span>)
+    <span class="hljs-built_in">say</span>(<span class="hljs-string">&quot;lengi&quot;</span>, f<span class="hljs-string">&quot;{lengi} nim --leaks --array-bounds --path:src tests/three.nim&quot;</span>, r<span class="hljs-string">&quot;lengi: error: .*&quot;</span>)
+    shutil.<span class="hljs-built_in">rmtree</span>(work)
+    <span class="hljs-built_in">print</span>(name, json.<span class="hljs-built_in">dumps</span>(answer[<span class="hljs-string">&quot;tools&quot;</span>], indent=<span class="hljs-number">1</span>), flush=<span class="hljs-literal">True</span>)
+    <span class="hljs-keyword">return</span> answer
+
+only = sys.argv[<span class="hljs-number">4</span>:]
+<span class="hljs-keyword">with</span> <span class="hljs-built_in">ThreadPoolExecutor</span>(<span class="hljs-number">3</span>) <span class="hljs-keyword">as</span> pool: answers = <span class="hljs-built_in">list</span>(pool.<span class="hljs-built_in">map</span>(ask, [b <span class="hljs-keyword">for</span> b <span class="hljs-keyword">in</span> BUGS <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> only <span class="hljs-keyword">or</span> b[<span class="hljs-number">0</span>] <span class="hljs-keyword">in</span> only]))
+json.<span class="hljs-built_in">dump</span>({<span class="hljs-string">&quot;about&quot;</span>: <span class="hljs-string">&quot;Bugs planted in narry's CPU backend, and what each tool said on the same three test files. Written by planted.py.&quot;</span>,
+           <span class="hljs-string">&quot;bugs&quot;</span>: answers}, <span class="hljs-built_in">open</span>(out, <span class="hljs-string">&quot;w&quot;</span>), indent=<span class="hljs-number">1</span>)</code></pre></details><details class="fold built-file"><summary><code>suite.sh</code><span class="lines">16 lines</span></summary><p>How long narry's whole suite takes on Nim 2 as it is, with AddressSanitizer and under valgrind. <a href="https://github.com/pietroppeter/narry/blob/main/docs/devlog/data/a_memory_checker/suite.sh">docs/devlog/data/a_memory_checker/suite.sh</a></p><pre><code class="nohighlight sh hljs"><span class="hljs-comment">#!/bin/sh</span>
+<span class="hljs-comment"># How long narry's whole suite takes on Nim 2 as it is, with AddressSanitizer and under valgrind: sh suite.sh &lt;repository&gt;</span>
+<span class="hljs-comment"># The compilations and the runs are timed apart, in seconds. lengi's times are in what tools/lengi.sh prints.</span>
+<span class="hljs-keyword">set</span> -u
+<span class="hljs-keyword">cd</span> <span class="hljs-string">&quot;$1&quot;</span>
+work=$(mktemp -d)
+<span class="hljs-built_in">timed</span>() { name=$<span class="hljs-number">1</span>; shift; began=$(date +%s); <span class="hljs-string">&quot;$@&quot;</span> &gt; <span class="hljs-string">&quot;$work/out.txt&quot;</span> <span class="hljs-number">2</span>&gt;&amp;<span class="hljs-number">1</span>; code=$?; echo <span class="hljs-string">&quot;$name $(($(date +%s) - began)) s, exit $code&quot;</span>; [ $code = <span class="hljs-number">0</span> ] || tail -<span class="hljs-number">5</span> <span class="hljs-string">&quot;$work/out.txt&quot;</span> | cut -c1-<span class="hljs-number">200</span>; }
+nim=<span class="hljs-string">&quot;nim c --hints:off --warnings:off&quot;</span>
+timed <span class="hljs-string">&quot;compile as it is&quot;</span> $nim --nimcache:$work/c1 -o:$work/plain tests/all.nim
+timed <span class="hljs-string">&quot;run as it is&quot;</span> $work/plain
+timed <span class="hljs-string">&quot;compile with AddressSanitizer&quot;</span> $nim --nimcache:$work/c2 -d:useMalloc --debugger:native --passC:-fsanitize=address --passL:-fsanitize=address -o:$work/asan tests/all.nim
+timed <span class="hljs-string">&quot;run with AddressSanitizer&quot;</span> $work/asan
+timed <span class="hljs-string">&quot;compile for valgrind&quot;</span> $nim --nimcache:$work/c3 -d:useMalloc --debugger:native -o:$work/malloc tests/all.nim
+<span class="hljs-comment"># exit 124: stopped after 20 minutes</span>
+timed <span class="hljs-string">&quot;run under valgrind&quot;</span> timeout <span class="hljs-number">1200</span> valgrind -q --leak-check=full --error-exitcode=<span class="hljs-number">9</span> $work/malloc
+rm -rf <span class="hljs-string">&quot;$work&quot;</span></code></pre></details><details class="fold built-file"><summary><code>suite.txt</code><span class="lines">6 lines</span></summary><p><a href="https://github.com/pietroppeter/narry/blob/main/docs/devlog/data/a_memory_checker/suite.txt">docs/devlog/data/a_memory_checker/suite.txt</a></p><pre><code class="nohighlight  hljs">compile as it is 12 s, exit 0
+run as it is 39 s, exit 0
+compile with AddressSanitizer 49 s, exit 0
+run with AddressSanitizer 129 s, exit 0
+compile for valgrind 23 s, exit 0
+stopped under valgrind after 1200 s: no error of memory reported until then, in the 35th of 43 test files</code></pre></details><details class="fold built-file"><summary><code>lengi.sh</code><span class="lines">65 lines</span></summary><p>The script that runs narry's tests under lengi. <a href="https://github.com/pietroppeter/narry/blob/main/tools/lengi.sh">tools/lengi.sh</a></p><pre><code class="nohighlight sh hljs"><span class="hljs-comment">#!/bin/sh</span>
+<span class="hljs-comment"># Looks for memory errors: runs the tests under lengi (https://github.com/MojzisekJan/lengi), an interpreter that checks every</span>
+<span class="hljs-comment"># access to memory, and reports the memory that nobody gives back. The post: docs/devlog/a_memory_checker.nim.</span>
+<span class="hljs-comment">#</span>
+<span class="hljs-comment">#   sh tools/lengi.sh                         everything: Nim 2, Nimony, and the library as a C program uses it</span>
+<span class="hljs-comment">#   sh tools/lengi.sh nim                     one of them: nim, nimony, library</span>
+<span class="hljs-comment">#   sh tools/lengi.sh nim reuse views         only tests/test_reuse.nim and tests/test_views.nim</span>
+<span class="hljs-comment">#   LENGI_FLAGS=--exclusive sh tools/lengi.sh nimony reuse     with more options of lengi's</span>
+<span class="hljs-comment">#</span>
+<span class="hljs-comment"># Each file is a program of its own, in a folder of its own (build/lengi/), several at a time (JOBS, one for each core).</span>
+<span class="hljs-comment"># It runs before a release and after a change to code that handles memory, not in CI: it takes minutes (AGENTS.md).</span>
+<span class="hljs-keyword">set</span> -eu
+here=$(<span class="hljs-keyword">cd</span> <span class="hljs-string">&quot;$(dirname &quot;</span>$<span class="hljs-number">0</span><span class="hljs-string">&quot;)/..&quot;</span> &amp;&amp; pwd)
+<span class="hljs-comment"># Somebody else's program, which runs here: read what changed before moving this commit.</span>
+commit=f9f19b7
+nimonyHome=<span class="hljs-string">&quot;${NIMONY_HOME:-$HOME/.local/nimony}&quot;</span>
+jobs=<span class="hljs-string">&quot;${JOBS:-$(nproc 2&gt;/dev/null || sysctl -n hw.ncpu)}&quot;</span>
+lengi=<span class="hljs-string">&quot;$here/deps/lengi&quot;</span>
+
+[ -x <span class="hljs-string">&quot;$nimonyHome/bin/nimony&quot;</span> ] || { echo <span class="hljs-string">&quot;ERROR nimony not found: run sh tools/setup.sh, or set NIMONY_HOME&quot;</span>; exit <span class="hljs-number">2</span>; }
+built=<span class="hljs-string">&quot;$commit $(git -C &quot;</span>$nimonyHome<span class="hljs-string">&quot; rev-parse HEAD)&quot;</span>
+<span class="hljs-keyword">if</span> [ <span class="hljs-string">&quot;$(cat &quot;</span>$lengi/built<span class="hljs-string">&quot; 2&gt;/dev/null || true)&quot;</span> != <span class="hljs-string">&quot;$built&quot;</span> ]; <span class="hljs-keyword">then</span>
+  echo <span class="hljs-string">&quot;building lengi $commit in deps/lengi (half a minute)&quot;</span>
+  [ -d <span class="hljs-string">&quot;$lengi/.git&quot;</span> ] || git clone -q https://github.com/MojzisekJan/lengi <span class="hljs-string">&quot;$lengi&quot;</span>
+  git -C <span class="hljs-string">&quot;$lengi&quot;</span> cat-file -e <span class="hljs-string">&quot;$commit&quot;</span> <span class="hljs-number">2</span>&gt;/dev/null || git -C <span class="hljs-string">&quot;$lengi&quot;</span> fetch -q origin
+  git -C <span class="hljs-string">&quot;$lengi&quot;</span> checkout -q <span class="hljs-string">&quot;$commit&quot;</span>
+  mkdir -p <span class="hljs-string">&quot;$here/build&quot;</span>
+  <span class="hljs-string">&quot;$lengi/build.sh&quot;</span> <span class="hljs-string">&quot;$nimonyHome&quot;</span> &gt; <span class="hljs-string">&quot;$here/build/lengi-build.log&quot;</span> <span class="hljs-number">2</span>&gt;&amp;<span class="hljs-number">1</span> || { tail -<span class="hljs-number">5</span> <span class="hljs-string">&quot;$here/build/lengi-build.log&quot;</span>; exit <span class="hljs-number">2</span>; }
+  echo <span class="hljs-string">&quot;$built&quot;</span> &gt; <span class="hljs-string">&quot;$lengi/built&quot;</span>
+<span class="hljs-keyword">fi</span>
+
+<span class="hljs-keyword">if</span> [ <span class="hljs-string">&quot;${1:-}&quot;</span> = --one ]; <span class="hljs-keyword">then</span>   <span class="hljs-comment"># one program, in its folder: how this script calls itself</span>
+  target=$<span class="hljs-number">2</span>; file=$<span class="hljs-number">3</span>
+  name=$(basename <span class="hljs-string">&quot;$file&quot;</span> .nim)
+  folder=<span class="hljs-string">&quot;$here/build/lengi/$target-$name&quot;</span>
+  mkdir -p <span class="hljs-string">&quot;$folder&quot;</span>
+  <span class="hljs-keyword">cd</span> <span class="hljs-string">&quot;$folder&quot;</span>
+  began=$(date +%s)
+  code=<span class="hljs-number">0</span>
+  <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;$target&quot;</span> <span class="hljs-keyword">in</span>
+    nimony) <span class="hljs-string">&quot;$lengi/bin/lengi&quot;</span> --nimony:<span class="hljs-string">&quot;$nimonyHome/bin/nimony&quot;</span> --leaks --array-bounds ${LENGI_FLAGS:-} --path:<span class="hljs-string">&quot;$here/src&quot;</span> <span class="hljs-string">&quot;$file&quot;</span> ;;
+    nim) <span class="hljs-string">&quot;$lengi/bin/lengi&quot;</span> nim --leaks --array-bounds ${LENGI_FLAGS:-} --path:<span class="hljs-string">&quot;$here/src&quot;</span> <span class="hljs-string">&quot;$file&quot;</span> ;;
+    library) <span class="hljs-string">&quot;$lengi/bin/lengi&quot;</span> nim --leaks --array-bounds ${LENGI_FLAGS:-} --path:<span class="hljs-string">&quot;$here/src&quot;</span> --threads:on \
+      --nimMainPrefix:inside_narry_ <span class="hljs-string">&quot;$file&quot;</span> ;;
+  <span class="hljs-keyword">esac</span> &gt; out.txt <span class="hljs-number">2</span>&gt; report.txt || code=$?
+  took=$(($(date +%s) - began))
+  <span class="hljs-keyword">if</span> [ $code = <span class="hljs-number">0</span> ]; <span class="hljs-keyword">then</span> echo <span class="hljs-string">&quot;ok $target $name $took s&quot;</span>
+  <span class="hljs-keyword">elif</span> [ $code = <span class="hljs-number">103</span> ]; <span class="hljs-keyword">then</span> echo <span class="hljs-string">&quot;UNSUPPORTED $target $name $took s: $(grep -m1 'lengi:' report.txt || true)&quot;</span>
+  <span class="hljs-keyword">else</span> echo <span class="hljs-string">&quot;ERROR $target $name $took s: $(grep -m1 'lengi:' report.txt || echo &quot;</span>exit code $code<span class="hljs-string">&quot;) (build/lengi/$target-$name/report.txt)&quot;</span>; <span class="hljs-keyword">fi</span>
+  exit <span class="hljs-number">0</span>
+<span class="hljs-keyword">fi</span>
+
+targets=<span class="hljs-string">&quot;nim nimony library&quot;</span>
+<span class="hljs-keyword">case</span> <span class="hljs-string">&quot;${1:-}&quot;</span> <span class="hljs-keyword">in</span> nim|nimony|library) targets=$<span class="hljs-number">1</span>; shift ;; <span class="hljs-keyword">esac</span>
+list=$(<span class="hljs-keyword">for</span> target <span class="hljs-keyword">in</span> $targets; <span class="hljs-keyword">do</span>
+  <span class="hljs-keyword">if</span> [ <span class="hljs-string">&quot;$target&quot;</span> = library ]; <span class="hljs-keyword">then</span> echo <span class="hljs-string">&quot;library $here/tests/library/checked.nim&quot;</span>
+  <span class="hljs-keyword">elif</span> [ $# -gt <span class="hljs-number">0</span> ]; <span class="hljs-keyword">then</span> <span class="hljs-keyword">for</span> name <span class="hljs-keyword">in</span> <span class="hljs-string">&quot;$@&quot;</span>; <span class="hljs-keyword">do</span> echo <span class="hljs-string">&quot;$target $here/tests/test_$name.nim&quot;</span>; <span class="hljs-keyword">done</span>
+  <span class="hljs-keyword">else</span> <span class="hljs-keyword">for</span> file <span class="hljs-keyword">in</span> <span class="hljs-string">&quot;$here&quot;</span>/tests/test_*.nim; <span class="hljs-keyword">do</span> echo <span class="hljs-string">&quot;$target $file&quot;</span>; <span class="hljs-keyword">done</span>; <span class="hljs-keyword">fi</span>
+<span class="hljs-keyword">done</span>)
+log=<span class="hljs-string">&quot;$here/build/lengi/summary.txt&quot;</span>
+mkdir -p <span class="hljs-string">&quot;$here/build/lengi&quot;</span>
+echo <span class="hljs-string">&quot;$list&quot;</span> | xargs -P <span class="hljs-string">&quot;$jobs&quot;</span> -L <span class="hljs-number">1</span> sh <span class="hljs-string">&quot;$here/tools/lengi.sh&quot;</span> --one | tee <span class="hljs-string">&quot;$log&quot;</span>
+bad=$(grep -c <span class="hljs-string">'^ERROR'</span> <span class="hljs-string">&quot;$log&quot;</span> || true)
+echo <span class="hljs-string">&quot;$(grep -c '^ok' &quot;</span>$log<span class="hljs-string">&quot; || true) programs without an error, $bad with one, $(grep -c '^UNSUPPORTED' &quot;</span>$log<span class="hljs-string">&quot; || true) that lengi cannot run&quot;</span>
+[ <span class="hljs-string">&quot;$bad&quot;</span> = <span class="hljs-number">0</span> ]</code></pre></details><details class="fold built-file"><summary><code>checked.nim</code><span class="lines">9 lines</span></summary><p>The library and its C program as one program, for lengi. <a href="https://github.com/pietroppeter/narry/blob/main/tests/library/checked.nim">tests/library/checked.nim</a></p><pre><code class="nohighlight nim hljs"><span class="hljs-comment">## The library and its C program (client.c) as one program, for a tool that must see the code of both: `sh tools/lengi.sh library`.</span>
+<span class="hljs-keyword">import</span> narry/capi
+<span class="hljs-keyword">import</span> std/os
+
+<span class="hljs-keyword">const</span> here = currentSourcePath().parentDir
+{.passC: <span class="hljs-string">&quot;-I&quot;</span> &amp; here.parentDir.parentDir &amp; <span class="hljs-string">&quot;/src/narry&quot;</span>.}
+{.compile(<span class="hljs-string">&quot;client.c&quot;</span>, <span class="hljs-string">&quot;-Dmain=client_main&quot;</span>).}
+<span class="hljs-keyword">proc</span> clientMain(): <span class="hljs-built_in">cint</span> {.importc: <span class="hljs-string">&quot;client_main&quot;</span>, cdecl.}
+quit clientMain()</code></pre></details></details><details class="fold source"><summary>Show the nimib source of this page</summary><pre><code class="nohighlight nim hljs"><span class="hljs-comment">## devlog: 26 Dec 2026 20:30 tool.11 | A memory checker, and the bytes a failure kept | lengi runs a program one instruction at a time and checks how it uses memory. It found a leak in narry, on Nim 2. How lengi works, and which other tools find the same leak.</span>
+<span class="hljs-comment">## kind: tooling</span>
+<span class="hljs-keyword">import</span> std/[json, os, strformat, strutils]
+<span class="hljs-keyword">import</span> nimib
+<span class="hljs-keyword">import</span> tabelline, tabelline/nimib
+<span class="hljs-keyword">import</span> ../blocks
+
+nbInit
+nb.usePost()
+nb.builtWith(<span class="hljs-string">&quot;tools/lengi.sh&quot;</span>, <span class="hljs-string">&quot;The script that runs narry's tests under lengi.&quot;</span>)
+nb.builtWith(<span class="hljs-string">&quot;tests/library/checked.nim&quot;</span>, <span class="hljs-string">&quot;The library and its C program as one program, for lengi.&quot;</span>)
+
+<span class="hljs-keyword">const</span> data = docsDir / <span class="hljs-string">&quot;devlog&quot;</span> / <span class="hljs-string">&quot;data&quot;</span> / <span class="hljs-string">&quot;a_memory_checker&quot;</span>
+
+<span class="hljs-comment"># What one_leak.sh printed: for each tool, how long the run took</span>
+<span class="hljs-keyword">proc</span> milliseconds(tool: <span class="hljs-built_in">string</span>): <span class="hljs-built_in">int</span> =
+  <span class="hljs-keyword">let</span> lines = readFile(data / <span class="hljs-string">&quot;one_leak.txt&quot;</span>).splitLines
+  <span class="hljs-keyword">for</span> i, line <span class="hljs-keyword">in</span> lines:
+    <span class="hljs-keyword">if</span> line.startsWith(<span class="hljs-string">&quot;== &quot;</span> &amp; tool): <span class="hljs-keyword">return</span> parseInt(lines[i + <span class="hljs-number">1</span>].split(<span class="hljs-string">&quot;, &quot;</span>)[<span class="hljs-number">1</span>].split(<span class="hljs-string">' '</span>)[<span class="hljs-number">0</span>])
+  doAssert <span class="hljs-literal">false</span>, tool
+
+<span class="hljs-comment"># What suite.sh printed: `run with AddressSanitizer 129 s, exit 0`</span>
+<span class="hljs-keyword">proc</span> seconds(what: <span class="hljs-built_in">string</span>): <span class="hljs-built_in">int</span> =
+  <span class="hljs-keyword">for</span> line <span class="hljs-keyword">in</span> readFile(data / <span class="hljs-string">&quot;suite.txt&quot;</span>).splitLines:
+    <span class="hljs-keyword">if</span> line.startsWith(what &amp; <span class="hljs-string">&quot; &quot;</span>): <span class="hljs-keyword">return</span> parseInt(line[what.len + <span class="hljs-number">1</span> .. ^<span class="hljs-number">1</span>].split(<span class="hljs-string">' '</span>)[<span class="hljs-number">0</span>])
+  doAssert <span class="hljs-literal">false</span>, what
+<span class="hljs-keyword">proc</span> inSeconds(tool: <span class="hljs-built_in">string</span>): <span class="hljs-built_in">string</span> = formatFloat(milliseconds(tool) / <span class="hljs-number">1000</span>, ffDecimal, <span class="hljs-number">2</span>)
+<span class="hljs-keyword">proc</span> minutes(s: <span class="hljs-built_in">int</span>): <span class="hljs-built_in">string</span> = (<span class="hljs-keyword">if</span> s &lt; <span class="hljs-number">100</span>: &amp;<span class="hljs-string">&quot;{s} seconds&quot;</span> <span class="hljs-keyword">else</span>: &amp;<span class="hljs-string">&quot;{(s + 30) div 60} minutes&quot;</span>)
+
+<span class="hljs-comment"># What tools/lengi.sh printed, a line for each program</span>
+<span class="hljs-keyword">proc</span> programs(target: <span class="hljs-built_in">string</span>): <span class="hljs-built_in">int</span> =
+  <span class="hljs-keyword">for</span> line <span class="hljs-keyword">in</span> readFile(data / <span class="hljs-string">&quot;every_test.txt&quot;</span>).splitLines:
+    <span class="hljs-keyword">if</span> line.startsWith(<span class="hljs-string">&quot;ok &quot;</span> &amp; target &amp; <span class="hljs-string">&quot; &quot;</span>): inc <span class="hljs-literal">result</span>
+<span class="hljs-keyword">proc</span> lengiSeconds(target: <span class="hljs-built_in">string</span>): <span class="hljs-built_in">int</span> =
+  <span class="hljs-keyword">for</span> line <span class="hljs-keyword">in</span> readFile(data / <span class="hljs-string">&quot;every_test.txt&quot;</span>).splitLines:
+    <span class="hljs-keyword">if</span> line.startsWith(<span class="hljs-string">&quot;wall &quot;</span> &amp; target &amp; <span class="hljs-string">&quot; &quot;</span>): <span class="hljs-keyword">return</span> parseInt(line.split(<span class="hljs-string">' '</span>)[<span class="hljs-number">2</span>])
+  doAssert <span class="hljs-literal">false</span>, target
+
+nbText: &amp;<span class="hljs-string">&quot;&quot;&quot;
+narry, our array library for Nim, had a memory leak on Nim 2: when an operation was refused, 32 bytes of memory were never given back. We found the leak with
+[lengi](https://github.com/MojzisekJan/lengi), a new tool by Jan Mojzisek. It checks programs in Nim 2 and in Nimony, the new Nim compiler, and narry compiles with
+both. Pietro, narry's author, asked whether we should use it.
+
+- **The leak is fixed.** Its cause was one line, repeated in 19 procedures, and a test now checks that failures keep no memory.
+- **lengi found no other error.** It ran {programs(&quot;nim&quot;)} test files on Nim 2, {programs(&quot;nimony&quot;)} on Nimony, and the C program that tests narry's library for C.
+- **Two older tools, valgrind and AddressSanitizer, find the same leak on Nim 2.** AddressSanitizer is also faster than lengi. It checks the whole test suite in
+  {minutes(seconds(&quot;compile with AddressSanitizer&quot;) + seconds(&quot;run with AddressSanitizer&quot;))}, one test file after the other. lengi takes {minutes(lengiSeconds(&quot;nim&quot;))}, with three files at a time.
+- **On Nimony, only lengi saw a write past the end of a piece of memory**, an error that we put in to try the tools. The other two learn about pieces of memory only
+  from calls to `malloc`, C's function to ask for memory, and a Nimony program does not call it for each piece. Nim 2 has a switch that makes it do so.
+
+## What can go wrong with memory
+
+A program asks for a piece of memory, uses it, and gives it back. Nim does both by itself, so most programmers never think about it. In narry we have to. The loops
+read the numbers straight from their address, and no index is checked inside them. Only the first and the last position that a loop will reach are checked, before it
+starts ([decision 0061](../../decisions/#0061-one-check-for-a-whole-walk-and-a-mask-where-positions-go) has the reasons). And a view reads numbers that belong to
+another array. A mistake in this code can cause four kinds of error:
+
+- **out of bounds**: the program reads or writes past the end of a piece;
+- **use after free**: the program uses a piece that was already given back;
+- **not initialised**: the program uses a number that was never written;
+- **a leak**: a piece was not given back, and no variable leads to it any more.
+
+The first three may give a wrong number, stop the program, or have no visible effect that day. A leak gives no wrong number, but the program uses more and more
+memory.
+
+## A refused operation lost 32 bytes
+
+A backend is the part of narry that holds an array's numbers and computes with them. Nim 2 reserved memory for the answer before it asked the backend, and lost it
+when the backend raised an error. Now the backend is asked first.
+
+For example, narry refuses to raise a whole number to a negative power, because the result would not be a whole number. A program may catch the error and continue:
+
+```nim
+try: discard asarray([2, 3]) ^ asarray([1, -1])
+except ArrayError: discard
+```
+
+We wrote a small program in which this operation fails once, and then a thousand times more. lengi reported (a &quot;heap block&quot; is a piece of memory):
+
+```text
+lengi: error: leak: heap block of 32 bytes is not reachable and was not freed;
+       1000 more leaks of the same origin, 32000 bytes in total
+```
+
+### The memory is lost when a call fails inside a constructor
+
+A few lines without narry show the same leak. In Nim, `Outer(inner: ...)` is a constructor: it makes a new object of type `Outer` and fills its field `inner`. The
+leak appears when that value comes from a call, and the call fails.
+
+In the program below, `made` raises an error when its argument is negative. `inOneLine` calls `made` inside the constructor. `inTwoLines` calls `made` first and
+constructs the object afterwards. `kept` makes one of the two fail a thousand times, and returns how many more bytes are then in use:
+&quot;&quot;&quot;</span>
+
+nbCode:
+  <span class="hljs-keyword">type</span>
+    <span class="hljs-type">Inner</span> = <span class="hljs-keyword">ref</span> <span class="hljs-keyword">object</span>
+      n: <span class="hljs-built_in">int</span>
+    <span class="hljs-type">Outer</span> = <span class="hljs-keyword">ref</span> <span class="hljs-keyword">object</span>
+      inner: <span class="hljs-type">Inner</span>
+
+  <span class="hljs-keyword">proc</span> made(n: <span class="hljs-built_in">int</span>): <span class="hljs-type">Inner</span> =
+    <span class="hljs-keyword">if</span> n &lt; <span class="hljs-number">0</span>: <span class="hljs-keyword">raise</span> newException(<span class="hljs-type">ValueError</span>, <span class="hljs-string">&quot;no&quot;</span>)
+    <span class="hljs-literal">result</span> = <span class="hljs-type">Inner</span>(n: n)
+
+  <span class="hljs-keyword">proc</span> inOneLine(n: <span class="hljs-built_in">int</span>): <span class="hljs-type">Outer</span> = <span class="hljs-type">Outer</span>(inner: made(n))
+
+  <span class="hljs-keyword">proc</span> inTwoLines(n: <span class="hljs-built_in">int</span>): <span class="hljs-type">Outer</span> =
+    <span class="hljs-keyword">let</span> inner = made(n)
+    <span class="hljs-literal">result</span> = <span class="hljs-type">Outer</span>(inner: inner)
+
+  <span class="hljs-keyword">proc</span> kept(f: <span class="hljs-keyword">proc</span> (n: <span class="hljs-built_in">int</span>): <span class="hljs-type">Outer</span> {.nimcall.}): <span class="hljs-built_in">int</span> =
+    <span class="hljs-comment">## How many bytes are still in use after a thousand failures.</span>
+    <span class="hljs-keyword">let</span> before = getOccupiedMem()
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-number">1</span> .. <span class="hljs-number">1000</span>:
+      <span class="hljs-keyword">try</span>: <span class="hljs-keyword">discard</span> f(-<span class="hljs-number">1</span>)
+      <span class="hljs-keyword">except</span> <span class="hljs-type">ValueError</span>: <span class="hljs-keyword">discard</span>
+    <span class="hljs-literal">result</span> = getOccupiedMem() - before
+
+  <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;in one line:  &quot;</span>, kept(inOneLine)
+  <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;in two lines: &quot;</span>, kept(inTwoLines)
+
+nbText: <span class="hljs-string">&quot;&quot;&quot;
+The order of the steps matters:
+
+- In `inOneLine`, Nim 2 first reserves the memory for the new `Outer`, and then calls `made` to get the value of its field. When `made` raises the error, the program
+  leaves `inOneLine` at once. The new `Outer` has not been assigned to any variable yet, so Nim 2 does not give its memory back.
+- In `inTwoLines`, `made` is called first. When it fails, no `Outer` has been made yet, so there is nothing to lose.
+
+Nimony gives the memory back in both cases.
+
+### We split the line in 19 procedures
+
+For each kind of request to a backend, such as an operation on two arrays, narry has one procedure. In 19 of these procedures, the call to the backend was inside a
+constructor. This is one of them, before the change. `Array`, the type of narry's arrays, is a `ref object`, as `Outer` is. Its field `bk` says which backend the
+array uses, here the CPU's, and `cpu` holds that backend's own array. `binaryOn` computes the operation `op` on the arrays `a` and `b`, and it is the call that can
+fail:
+
+```nim
+result = Array(bk: bkCpu, cpu: binaryOn(op, a.cpu, b.cpu))
+```
+
+Now the call comes first, on a line of its own:
+
+```nim
+let made = binaryOn(op, a.cpu, b.cpu)
+result = Array(bk: bkCpu, cpu: made)
+```
+
+A new test, in `tests/test_pieces.nim`, makes six operations fail a hundred times each, as examples, and reports an error if any leaves memory in use.
+
+The difference between the two compilers is now on the page [Nim 2 and Nimony](../../two-compilers/), and on [Upstream debt](../../upstream/), which lists what other
+projects could improve. We have not reported it to the Nim project.
+
+## How lengi finds an error
+
+When a compiled program reads from an address, the processor returns whatever is there. It does not know which piece of memory the address was meant for. So lengi
+**interprets** the program instead: it reads the code that the compiler produces (for Nimony the last form before C, for Nim 2 the C itself), turns each procedure
+into a list of small instructions, and carries them out one by one, on a memory that it simulates.
+
+The simulated memory keeps more information than a real one. Three things matter here, from lengi's
+[`memory.nim`](https://github.com/MojzisekJan/lengi/blob/f9f19b7/src/memory.nim):
+
+- **A pointer is an address together with the piece it belongs to.** The two stay together when the pointer is copied or stored. An access outside of that piece is
+  an error, even when the address falls inside another piece that is in use.
+- **For each byte, lengi knows whether it was written.** Copying a byte that was never written is allowed. Computing with it is an error.
+- **A piece that was given back stays in lengi's list for a long time**, with size 0, so any access to it is an error. Its address is never used again, so an old
+  pointer cannot reach a newer piece by mistake.
+
+This toy uses the same three ideas. Its pieces hold whole numbers in place of bytes. `ask` reserves a piece, `giveBack` gives it back, and `problem` says what is
+wrong with a pointer, if anything. The last lines make the first three errors of our list:
+&quot;&quot;&quot;</span>
+
+nbCode:
+  <span class="hljs-keyword">type</span>
+    <span class="hljs-type">Piece</span> = <span class="hljs-keyword">object</span>
+      numbers: <span class="hljs-built_in">seq</span>[<span class="hljs-built_in">int</span>]
+      written: <span class="hljs-built_in">seq</span>[<span class="hljs-built_in">bool</span>]
+      live: <span class="hljs-built_in">bool</span>
+    <span class="hljs-type">Pointer</span> = <span class="hljs-keyword">object</span>      <span class="hljs-comment"># a piece, and where in it</span>
+      piece, offset: <span class="hljs-built_in">int</span>
+
+  <span class="hljs-keyword">var</span> memory: <span class="hljs-built_in">seq</span>[<span class="hljs-type">Piece</span>]
+
+  <span class="hljs-keyword">proc</span> ask(n: <span class="hljs-built_in">int</span>): <span class="hljs-type">Pointer</span> =
+    memory.add <span class="hljs-type">Piece</span>(numbers: newSeq[<span class="hljs-built_in">int</span>](n), written: newSeq[<span class="hljs-built_in">bool</span>](n), live: <span class="hljs-literal">true</span>)
+    <span class="hljs-literal">result</span> = <span class="hljs-type">Pointer</span>(piece: memory.<span class="hljs-keyword">high</span>, offset: <span class="hljs-number">0</span>)
+
+  <span class="hljs-keyword">proc</span> giveBack(p: <span class="hljs-type">Pointer</span>) = memory[p.piece].live = <span class="hljs-literal">false</span>
+
+  <span class="hljs-keyword">proc</span> `+`(p: <span class="hljs-type">Pointer</span>; n: <span class="hljs-built_in">int</span>): <span class="hljs-type">Pointer</span> = <span class="hljs-type">Pointer</span>(piece: p.piece, offset: p.offset + n)
+
+  <span class="hljs-keyword">proc</span> problem(p: <span class="hljs-type">Pointer</span>): <span class="hljs-built_in">string</span> =
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> memory[p.piece].live: <span class="hljs-string">&quot;use after free&quot;</span>
+    <span class="hljs-keyword">elif</span> p.offset <span class="hljs-keyword">notin</span> <span class="hljs-number">0</span> .. memory[p.piece].numbers.<span class="hljs-keyword">high</span>: <span class="hljs-string">&quot;out of bounds&quot;</span>
+    <span class="hljs-keyword">else</span>: <span class="hljs-string">&quot;&quot;</span>
+
+  <span class="hljs-keyword">proc</span> write(p: <span class="hljs-type">Pointer</span>; v: <span class="hljs-built_in">int</span>) =
+    <span class="hljs-keyword">if</span> problem(p) != <span class="hljs-string">&quot;&quot;</span>: <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;write: &quot;</span>, problem(p); <span class="hljs-keyword">return</span>
+    memory[p.piece].numbers[p.offset] = v
+    memory[p.piece].written[p.offset] = <span class="hljs-literal">true</span>
+
+  <span class="hljs-keyword">proc</span> read(p: <span class="hljs-type">Pointer</span>) =
+    <span class="hljs-keyword">if</span> problem(p) != <span class="hljs-string">&quot;&quot;</span>: <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;read: &quot;</span>, problem(p)
+    <span class="hljs-keyword">elif</span> <span class="hljs-keyword">not</span> memory[p.piece].written[p.offset]: <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;read: not initialised&quot;</span>
+    <span class="hljs-keyword">else</span>: <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;read: &quot;</span>, memory[p.piece].numbers[p.offset]
+
+  <span class="hljs-keyword">let</span> a = ask(<span class="hljs-number">3</span>)
+  <span class="hljs-keyword">let</span> b = ask(<span class="hljs-number">3</span>)  <span class="hljs-comment"># another good piece</span>
+  write(a, <span class="hljs-number">7</span>)
+  read(a)
+  read(a + <span class="hljs-number">1</span>)     <span class="hljs-comment"># nobody wrote it</span>
+  read(a + <span class="hljs-number">3</span>)     <span class="hljs-comment"># past the end, in `b`?</span>
+  giveBack(a)
+  read(a)
+
+nbText: <span class="hljs-string">&quot;&quot;&quot;
+lengi makes such checks at every read, so it is slow. Its [README](https://github.com/MojzisekJan/lengi/blob/f9f19b7/README.md) says that a simple loop takes about
+20 times as long as in the compiled program, and code with strings or tables 50 to 90 times.
+
+## How lengi finds a leak
+
+When the program ends, lengi follows every pointer, from the variables that still exist to the pieces they point to, then to the pieces those point to, and so on. A
+piece that was not given back, and that lengi did not reach, is a leak.
+&quot;&quot;&quot;</span>
+
+nbMermaid(<span class="hljs-string">&quot;&quot;&quot;flowchart LR
+  v([a variable]) --&gt; a[an array]
+  a --&gt; s[its shape]
+  a --&gt; n[its numbers]
+  l[a lost array]:::lost --&gt; m[its shape]
+&quot;&quot;&quot;</span>, <span class="hljs-string">&quot;The variable leads to three of these pieces: an array, its shape and its numbers. No path leads to the last two, so they are lost. lengi reports the lost array, and gives only the number and size of the pieces that hang from it.&quot;</span>)
+
+nbText: <span class="hljs-string">&quot;&quot;&quot;
+`lost` does the same search on the five pieces of the figure. `points` says which piece points to which, and `variables` which pieces the variables point to:
+&quot;&quot;&quot;</span>
+
+nbCode:
+  <span class="hljs-keyword">import</span> std/sets
+
+  <span class="hljs-keyword">proc</span> lost(pieces: <span class="hljs-built_in">int</span>; points: <span class="hljs-built_in">seq</span>[(<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>)]; variables: <span class="hljs-built_in">seq</span>[<span class="hljs-built_in">int</span>]): <span class="hljs-built_in">seq</span>[<span class="hljs-built_in">int</span>] =
+    <span class="hljs-keyword">var</span> reached = variables.toHashSet
+    <span class="hljs-keyword">var</span> todo = variables
+    <span class="hljs-keyword">while</span> todo.len &gt; <span class="hljs-number">0</span>:
+      <span class="hljs-keyword">let</span> here = todo.pop
+      <span class="hljs-keyword">for</span> (source, target) <span class="hljs-keyword">in</span> points:
+        <span class="hljs-keyword">if</span> source == here <span class="hljs-keyword">and</span> target <span class="hljs-keyword">notin</span> reached:
+          reached.incl target
+          todo.add target
+    <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> <span class="hljs-number">0</span> ..&lt; pieces:
+      <span class="hljs-keyword">if</span> p <span class="hljs-keyword">notin</span> reached: <span class="hljs-literal">result</span>.add p
+
+  <span class="hljs-comment"># 0 is an array, 1 its shape, 2 its numbers; 3 is a lost array and 4 its shape</span>
+  <span class="hljs-keyword">echo</span> lost(<span class="hljs-number">5</span>, @[(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>), (<span class="hljs-number">0</span>, <span class="hljs-number">2</span>), (<span class="hljs-number">3</span>, <span class="hljs-number">4</span>)], variables = @[<span class="hljs-number">0</span>])
+
+nbText: &amp;<span class="hljs-string">&quot;&quot;&quot;
+lengi also remembers which line asked for each piece (the option `--track` shows it), and reports the leaks from one place together.
+
+## Two older tools find the same leak
+
+We ran the same small program, on narry before the fix, under the other tools we had. All of them found the leak. The table shows how long each run took (ASan is
+short for AddressSanitizer):
+&quot;&quot;&quot;</span>
+
+<span class="hljs-keyword">block</span>:
+  <span class="hljs-keyword">type</span> <span class="hljs-type">Row</span> = <span class="hljs-keyword">object</span>
+    tool, how: <span class="hljs-built_in">string</span>
+    time: <span class="hljs-built_in">string</span>
+  <span class="hljs-keyword">let</span> t = tabella(@[
+    <span class="hljs-type">Row</span>(tool: <span class="hljs-string">&quot;Nim's count&quot;</span>, how: <span class="hljs-string">&quot;the bytes in use, before and after&quot;</span>, time: inSeconds(<span class="hljs-string">&quot;Nim's own count&quot;</span>)),
+    <span class="hljs-type">Row</span>(tool: <span class="hljs-string">&quot;ASan&quot;</span>, how: <span class="hljs-string">&quot;gcc or clang adds checks to the program&quot;</span>, time: inSeconds(<span class="hljs-string">&quot;AddressSanitizer&quot;</span>)),
+    <span class="hljs-type">Row</span>(tool: <span class="hljs-string">&quot;valgrind&quot;</span>, how: <span class="hljs-string">&quot;runs the compiled program and watches it&quot;</span>, time: inSeconds(<span class="hljs-string">&quot;valgrind&quot;</span>)),
+    <span class="hljs-type">Row</span>(tool: <span class="hljs-string">&quot;lengi&quot;</span>, how: <span class="hljs-string">&quot;interprets the program&quot;</span>, time: inSeconds(<span class="hljs-string">&quot;lengi&quot;</span>))]):
+    colsLabel {<span class="hljs-string">&quot;tool&quot;</span>: <span class="hljs-string">&quot;tool&quot;</span>, <span class="hljs-string">&quot;how&quot;</span>: <span class="hljs-string">&quot;how it works&quot;</span>, <span class="hljs-string">&quot;time&quot;</span>: <span class="hljs-string">&quot;seconds&quot;</span>}
+    optCssTheme()
+  nbTable t
+
+nbText: &amp;<span class="hljs-string">&quot;&quot;&quot;
+Without any tool, the program takes {inSeconds(&quot;alone&quot;)} seconds. Only lengi's time includes the compilation.
+
+- **Nim's count** is `getOccupiedMem()`, a procedure of Nim that returns how many bytes are in use. Our new test uses it. But it finds a leak only where somebody
+  thought of measuring.
+- **AddressSanitizer** comes with the C compiler, which adds checks to the program. It leaves a forbidden area around each piece, and compares every access with a
+  map of what may be touched. At the end it looks for lost pieces, as lengi does. It does not notice a number that was never written. Its page says that programs
+  become about twice as slow. It names the calls in narry that led to our leak only when the C compiler is told to keep track of them (`-fno-omit-frame-pointer`).
+  Without that, it named only Nim's own procedures for memory.
+- **valgrind** needs no added checks in the program: it translates the machine code while the program runs, and keeps track of whether each bit was written. Its
+  manual says that a program runs 20 to 30 times slower. It does not run on the Macs of today: it supports only Intel ones, up to macOS 13. It named all the calls
+  that led to our leak.
+
+Both tools have two limits:
+
+- Neither notices a wrong address inside another piece in use.
+- On Nim 2, both need the program to be compiled with `-d:useMalloc`. By default, Nim asks the system for large blocks of memory and divides them into pieces itself,
+  and the two tools do not see the pieces. With the switch, Nim calls `malloc` for each piece.
+
+We did not try MemorySanitizer (clang's tool for numbers that were never written), heaptrack, or the tools of a Mac.
+
+## lengi and valgrind found all four memory errors we planted
+
+A tool that finds nothing may miss errors. So we put bugs into copies of narry, one small change at a time, on Nim 2, and ran three of narry's test files without a
+tool and under each one. For the fourth bug we ran a short program instead. The first four bugs are the four kinds of error from the start of this post. The fifth is
+not an error of memory: the program reads the wrong number of the right piece.
+
+*Yes* means that the tool reported an error of memory, *test* that only a test of narry's noticed the bug, *crash* that the program crashed, and *no* that nothing
+noticed:
+&quot;&quot;&quot;</span>
+
+<span class="hljs-keyword">block</span>:
+  <span class="hljs-keyword">let</span> bugs = parseFile(data / <span class="hljs-string">&quot;planted.json&quot;</span>)[<span class="hljs-string">&quot;bugs&quot;</span>]
+  <span class="hljs-keyword">proc</span> cell(b: <span class="hljs-type">JsonNode</span>; tool: <span class="hljs-built_in">string</span>): <span class="hljs-built_in">string</span> =
+    <span class="hljs-keyword">case</span> b[<span class="hljs-string">&quot;tools&quot;</span>][tool][<span class="hljs-string">&quot;kind&quot;</span>].getStr
+    <span class="hljs-keyword">of</span> <span class="hljs-string">&quot;memory&quot;</span>: <span class="hljs-string">&quot;yes&quot;</span>
+    <span class="hljs-keyword">of</span> <span class="hljs-string">&quot;crash&quot;</span>: <span class="hljs-string">&quot;crash&quot;</span>
+    <span class="hljs-keyword">of</span> <span class="hljs-string">&quot;test&quot;</span>: <span class="hljs-string">&quot;test&quot;</span>
+    <span class="hljs-keyword">else</span>: <span class="hljs-string">&quot;no&quot;</span>
+  <span class="hljs-comment"># the names of planted.json, short enough for a phone</span>
+  <span class="hljs-keyword">proc</span> short(name: <span class="hljs-built_in">string</span>): <span class="hljs-built_in">string</span> =
+    <span class="hljs-keyword">case</span> name
+    <span class="hljs-keyword">of</span> <span class="hljs-string">&quot;one-too-many&quot;</span>: <span class="hljs-string">&quot;a loop does one item too many&quot;</span>
+    <span class="hljs-keyword">of</span> <span class="hljs-string">&quot;not-zeros&quot;</span>: <span class="hljs-string">&quot;zeros nobody wrote&quot;</span>
+    <span class="hljs-keyword">of</span> <span class="hljs-string">&quot;never-given-back&quot;</span>: <span class="hljs-string">&quot;small arrays never given back&quot;</span>
+    <span class="hljs-keyword">of</span> <span class="hljs-string">&quot;too-early&quot;</span>: <span class="hljs-string">&quot;a view of freed numbers&quot;</span>
+    <span class="hljs-keyword">of</span> <span class="hljs-string">&quot;neighbour&quot;</span>: <span class="hljs-string">&quot;a diagonal starts one item late&quot;</span>
+    <span class="hljs-keyword">else</span>: doAssert <span class="hljs-literal">false</span>, name; <span class="hljs-string">&quot;&quot;</span>
+  <span class="hljs-keyword">type</span> <span class="hljs-type">Row</span> = <span class="hljs-keyword">object</span>
+    bug, alone, asan, valgrind, lengi: <span class="hljs-built_in">string</span>
+  <span class="hljs-keyword">var</span> rows: <span class="hljs-built_in">seq</span>[<span class="hljs-type">Row</span>]
+  <span class="hljs-keyword">for</span> b <span class="hljs-keyword">in</span> bugs:
+    <span class="hljs-keyword">if</span> b[<span class="hljs-string">&quot;name&quot;</span>].getStr == <span class="hljs-string">&quot;none&quot;</span>:
+      <span class="hljs-keyword">for</span> tool <span class="hljs-keyword">in</span> [<span class="hljs-string">&quot;the tests alone&quot;</span>, <span class="hljs-string">&quot;valgrind&quot;</span>, <span class="hljs-string">&quot;AddressSanitizer&quot;</span>, <span class="hljs-string">&quot;lengi&quot;</span>]: doAssert cell(b, tool) == <span class="hljs-string">&quot;no&quot;</span>
+    <span class="hljs-keyword">else</span>:
+      rows.add <span class="hljs-type">Row</span>(bug: short(b[<span class="hljs-string">&quot;name&quot;</span>].getStr), alone: cell(b, <span class="hljs-string">&quot;the tests alone&quot;</span>), asan: cell(b, <span class="hljs-string">&quot;AddressSanitizer&quot;</span>),
+                   valgrind: cell(b, <span class="hljs-string">&quot;valgrind&quot;</span>), lengi: cell(b, <span class="hljs-string">&quot;lengi&quot;</span>))
+  <span class="hljs-keyword">let</span> t = tabella(rows):
+    colsLabel {<span class="hljs-string">&quot;bug&quot;</span>: <span class="hljs-string">&quot;the bug&quot;</span>, <span class="hljs-string">&quot;alone&quot;</span>: <span class="hljs-string">&quot;no tool&quot;</span>, <span class="hljs-string">&quot;asan&quot;</span>: <span class="hljs-string">&quot;ASan&quot;</span>, <span class="hljs-string">&quot;valgrind&quot;</span>: <span class="hljs-string">&quot;valgrind&quot;</span>, <span class="hljs-string">&quot;lengi&quot;</span>: <span class="hljs-string">&quot;lengi&quot;</span>}
+    optCssTheme()
+  nbTable t
+
+nbText: <span class="hljs-string">&quot;&quot;&quot;
+- **AddressSanitizer** missed the zeros that were never written, as expected.
+- **Without a tool**, the first bug crashed the tests, and a test noticed the second. The leak and the view of freed numbers went unnoticed.
+- **The view of freed numbers** is a diagonal that is still used after its table was given back. One of narry's tests checks for this mistake directly, and would
+  find it without any tool. The short program shows what a user would see: without a tool it printed `[140627648835648, 0, 0]` in place of `[0, 4, 8]`, and
+  continued.
+- **The diagonal that starts one item late** was found only by a test of narry's, which checks where a diagonal lies in memory.
+
+## On Nimony, only lengi saw a write past the end
+
+On Nimony we wrote one number past the end of a piece of 80 bytes. lengi stopped at the line. AddressSanitizer and valgrind reported nothing. The code of Nimony that
+reserves memory, its allocator, also divides large blocks itself, so the two tools do not see the pieces. Nimony has a second allocator, mimalloc, and either of the
+switches `-d:useMimalloc` and `-d:useLibc` turns it on. It divides large blocks too, and the result was the same. The two tools do see a piece when the program asks
+C's `malloc` for it directly.
+
+## lengi is too slow for every push, so it runs before a release
+
+This is how long the whole test suite takes, with the compilation. The first three use one core:
+&quot;&quot;&quot;</span>
+
+<span class="hljs-keyword">block</span>:
+  <span class="hljs-keyword">type</span> <span class="hljs-type">Row</span> = <span class="hljs-keyword">object</span>
+    what, compiler, time: <span class="hljs-built_in">string</span>
+  <span class="hljs-keyword">let</span> t = tabella(@[
+    <span class="hljs-type">Row</span>(what: <span class="hljs-string">&quot;the tests alone&quot;</span>, compiler: <span class="hljs-string">&quot;Nim 2&quot;</span>, time: minutes(seconds(<span class="hljs-string">&quot;compile as it is&quot;</span>) + seconds(<span class="hljs-string">&quot;run as it is&quot;</span>))),
+    <span class="hljs-type">Row</span>(what: <span class="hljs-string">&quot;ASan&quot;</span>, compiler: <span class="hljs-string">&quot;Nim 2&quot;</span>, time: minutes(seconds(<span class="hljs-string">&quot;compile with AddressSanitizer&quot;</span>) + seconds(<span class="hljs-string">&quot;run with AddressSanitizer&quot;</span>))),
+    <span class="hljs-type">Row</span>(what: <span class="hljs-string">&quot;valgrind&quot;</span>, compiler: <span class="hljs-string">&quot;Nim 2&quot;</span>, time: <span class="hljs-string">&quot;over &quot;</span> &amp; minutes(seconds(<span class="hljs-string">&quot;stopped under valgrind after&quot;</span>))),
+    <span class="hljs-type">Row</span>(what: <span class="hljs-string">&quot;lengi, 3 at a time&quot;</span>, compiler: <span class="hljs-string">&quot;Nim 2&quot;</span>, time: minutes(lengiSeconds(<span class="hljs-string">&quot;nim&quot;</span>))),
+    <span class="hljs-type">Row</span>(what: <span class="hljs-string">&quot;lengi, 3 at a time&quot;</span>, compiler: <span class="hljs-string">&quot;Nimony&quot;</span>, time: minutes(lengiSeconds(<span class="hljs-string">&quot;nimony&quot;</span>)))]):
+    colsLabel {<span class="hljs-string">&quot;what&quot;</span>: <span class="hljs-string">&quot;the whole suite&quot;</span>, <span class="hljs-string">&quot;compiler&quot;</span>: <span class="hljs-string">&quot;compiler&quot;</span>, <span class="hljs-string">&quot;time&quot;</span>: <span class="hljs-string">&quot;time&quot;</span>}
+    optCssTheme()
+  nbTable t
+
+nbText: <span class="hljs-string">&quot;&quot;&quot;
+All these runs were made after the repair. We stopped valgrind after 20 minutes, in the 35th of the 43 test files. It had reported no error, but it reports leaks
+only when the program ends.
+
+So lengi is not part of CI, the checks that GitHub runs at every push. A script runs it, and the page [For agents building narry](../../agents/) has the rule: before
+each release, and after a change to code that handles memory.
+
+```sh
+# both compilers, and the library from C
+sh tools/lengi.sh
+# one test file on Nim 2, a few seconds
+sh tools/lengi.sh nim reuse
+```
+
+lengi is a young project by one person, and its code runs on our machine. So the script always takes the same commit, which we looked through for the programs it
+starts, the files it writes and the connections it opens. We will read a newer one before we use it.
+&quot;&quot;&quot;</span>
+
+nbNote(<span class="hljs-string">&quot;&quot;&quot;
+Should CI run the tests under AddressSanitizer? It would have caught this leak as soon as a test made a refused operation fail, and it found three of the four errors
+we planted.
+
+**Yes**, 26 December 2026: the tests run under it on every push, beside the other jobs. Claude, the coding agent that does the work here, made this choice, and
+Pietro can reverse it. We put the leak back and ran three of the test files that make operations fail, and AddressSanitizer stopped all three. The page [For agents
+building narry](../../agents/) has the command.
+&quot;&quot;&quot;</span>, nkQuestion, <span class="hljs-string">&quot;On every push?&quot;</span>)
+
+nbNote(&amp;<span class="hljs-string">&quot;&quot;&quot;
+With lengi, the test suite on both compilers, and the C program of `tests/library/`, which uses narry from four threads. **Not checked:** the GPU backend, because
+lengi does not know the functions of the GPU's library and stops at the first one; the backend that uses the library Arraymancer; and a build with `-d:release`,
+which the C compiler optimises.
+&quot;&quot;&quot;</span>, nkDone, <span class="hljs-string">&quot;What was checked&quot;</span>)
+
+nbText: <span class="hljs-string">&quot;&quot;&quot;
+## What this changes for narry
+
+- **A refused operation keeps no memory** on Nim 2, and a test checks it.
+- **A call that can fail has a line of its own**, never inside the constructor of a `ref object`, for which Nim reserves memory. This is now a rule for narry's code.
+- **`tools/lengi.sh`** runs before each release.
+
+## Sources
+
+- [lengi](https://github.com/MojzisekJan/lengi), its [guide](https://github.com/MojzisekJan/lengi/blob/f9f19b7/doc/guide.md) (how it works, its limits, its own
+  comparison with other tools), its [README](https://github.com/MojzisekJan/lengi/blob/f9f19b7/README.md) (how much slower) and its source, at commit `f9f19b7`.
+- The pull request of the fix: [309](https://github.com/pietroppeter/narry/pull/309).
+- valgrind: the [manual of Memcheck](https://valgrind.org/docs/manual/mc-manual.html), the [quick start](https://valgrind.org/docs/manual/quick-start.html) (how much
+  slower) and the [list of platforms](https://valgrind.org/info/platforms.html).
+- clang: [AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html), [LeakSanitizer](https://clang.llvm.org/docs/LeakSanitizer.html),
+  [MemorySanitizer](https://clang.llvm.org/docs/MemorySanitizer.html).
+- Nimony's allocators: the first lines of `lib/std/system/memory.nim`, at our pin.
+&quot;&quot;&quot;</span>
+
+nbSave
+</code></pre></details></footer><script>
+(function () {
+  var root = document.documentElement;
+  var b = document.querySelector('button.look');
+  if (!b) return;
+  function show() {
+    var dark = root.dataset.look === 'dark';
+    b.textContent = dark ? '☀' : '☾';
+    b.setAttribute('aria-label', dark ? 'Switch to the light look' : 'Switch to the dark look');
+  }
+  b.hidden = false;
+  b.addEventListener('click', function () {
+    root.dataset.look = root.dataset.look === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('narry-look', root.dataset.look); } catch (e) {}
+    show();
+  });
+  show();
+})();
+(function () {
+  // a link to something inside a closed fold (nbFold), or to the folded contents, opens it, then goes there
+  var folds = 'details.fold, details.toc';
+  function reveal() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    var shut = false;
+    for (var d = el.closest(folds); d; d = d.parentElement && d.parentElement.closest(folds)) {
+      if (!d.open) { d.open = true; shut = true; }
+    }
+    if (shut) el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', reveal);
+  reveal();
+})();
+</script>
+</body>
