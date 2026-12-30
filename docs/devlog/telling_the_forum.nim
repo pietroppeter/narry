@@ -146,8 +146,8 @@ for part in readFile(here / "videos" / "sections.md").split("\nVIDEO "):
     if name == "tiles.mp4":
       nbFilm "telling_the_forum/videos/tiles.mp4", "Lines of narry are typed and small square tiles move as they say, until four of them make the mark of narry", "*Tiles*, 79 seconds.", 1280
     else:
-      nbFilm "telling_the_forum/videos/clay.mp4", "Three blue tiles of clay wait while a yellow one visits a snow crystal, the Game of Life and a snowman, comes home and turns purple", "*Side quests*, 31 seconds.", 1280
-    let film = name[0 ..< name.find('.')]
+      nbFilm "telling_the_forum/videos/clay-mountains.mp4", "Three blue tiles of clay wait while a yellow one visits a snow crystal, the Game of Life and a snowman, comes home and turns purple", "*Side quests*, 31 seconds.", 1280
+    let film = if name == "tiles.mp4": "tiles" else: "clay"
     nbFold "Everything this video shows, scene by scene":
       nbText readFile(here / "videos" / film / "screen.md")
     nbFold "The prompt that describes this video":
@@ -166,7 +166,7 @@ The prompts folded under the two videos were written afterwards, from the finish
   Then Pietro went through the film scene by scene. The film then had a scene that put the columns of the array in reverse order, and one that added a row of numbers to every row. Both were taken out, and the scene with the two squares and their sum took their place. The scene of the circle that a matrix stretches was added before the one with the picture taken apart by `svd`.
 - **Side quests** had its five shots written in one go, then two rounds of stills. They changed the framing, because some letters were cut, made the glider twice as fast, and moved the firs of the last shot out of the way.
   Its first music had bells. They were too sharp for things made of clay, so the music was made again, and the picture stayed as it was.
-  Then three ideas of Pietro's: the captions name the side quests; the tile that goes on them is yellow, and purple only when it is back with the others; and while the three blue tiles sleep, the film says on the screen that 39 more side quests go by.
+  Then three ideas of Pietro's: the captions name the side quests; the tile that goes on them is yellow, and purple only when it is back with the others; and while the three blue tiles sleep, the film says on the screen that 39 more side quests go by. The last changes came from another film, which is the next part of this story.
 """
 
 nbText """
@@ -179,10 +179,26 @@ nbText """
 It has the same story and the same five shots, and other details. The firs have layers, the crystal is blue, the board has a grid, and the sleeping tiles have a Z. The tile is purple from the start, as it was in our film then. When it gets home, the carrot falls into the snow.
 The prompt did not say what becomes of the carrot, so the agent had to decide.
 
-The prompt under our film was changed after this. It now names the three side quests in the captions, makes the tile yellow while it is away, has the pause with the number of side quests, says that the tile keeps the carrot, and describes the music.
-
 It did not start from nothing. The tools were already installed, and it had three of our files: the wrapper of the clay kit, narry's colours and the Game of Life. It was asked for no sound, and for at most two rounds of still pictures.
 It used both, with a few last touches after them.
+
+### What our film learned from it
+
+Pietro watched both films and liked some things better in the second: the grid, the way the tiles sleep, the scarf and the layered firs. So our film took them:
+
+- **The grid.** Before, the board was a smooth sheet. Now each cell is a pad of clay on a blue plate. Pietro found this one important: the board is an array, and now one sees its cells.
+- **The sleep.** The eyes were half white lines. Now each has a lid with lashes, and Zs rise from them, so that one sees from afar that they sleep.
+- **The scarf** of the snowman goes once around the neck, and one end hangs down in front.
+- **The firs** have three layers of branches and a trunk.
+
+Then Pietro watched the new film, and saw that the background was not the same from scene to scene: at the end there was one fir, and in *Playing life* none. So the last changes are about places. The first and the last scene are home, with the same mountains and the same firs. Each side quest is somewhere else, with quiet hills behind it, and the snowman has a small house. And *39 side quests later* is all in yellow, the colour of side quests, where only the number was.
+"""
+nbFilm "telling_the_forum/videos/clay-changes.jpg", "Four pictures of the film: above, a smooth board and tiles with thin white eyes; below, a board with a grid, firs and hills, and tiles with closed eyes and Zs in front of mountains", "Above, the film before these changes. Below, the same two moments now.", 1280
+nbText &"""
+What Pietro had asked for before stayed: the yellow tile, the names of the side quests, the pause with the 39 and the music. No scene became longer or shorter, so every note still falls on what it was written for.
+The film before these changes is [still here]({media}videos/clay.mp4).
+
+The prompt under our film changed each time the film did. It now asks for the grid, the closed eyes with the Zs, the scarf, the layers of the firs, and a background for each place. It also has what was missing when the other agent read it: the names in the captions, the yellow tile, the pause, the carrot that stays, and the music.
 """
 
 nbText: """

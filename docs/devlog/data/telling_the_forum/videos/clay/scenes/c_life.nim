@@ -9,13 +9,25 @@ const
   gap = 0.42
   beat = 0.25                    # a generation
 
-proc spot(r, c: int): Vec3 = [(c.float - (columns - 1) / 2) * gap, 0.14, (r.float - (rows - 1) / 2) * gap]
+proc spot(r, c: int): Vec3 = [(c.float - (columns - 1) / 2) * gap, 0.16, (r.float - (rows - 1) / 2) * gap]
 
 proc build(ctx: Ctx): Live =
-  let fit = proc (a: float) = ctx.camera.frame(a, target = [0.0, 0.3, 0.1], dir = [0.0, 0.8, 1], width = 6.6, height = 4.1)
+  let fit = proc (a: float) = ctx.camera.frame(a, target = [0.0, 0.5, 0.0], dir = [0.0, 0.55, 1], width = 6.6, height = 4.3)
   fit(ctx.aspect)
-  ctx.scene.add piece(box(0, 0.07, 0, 2.05, 0.07, 1.6, 0.06), [-2.25, -0.05, -1.8, 2.25, 0.3, 1.8], 0xc3d5e6,
-                      opts(seed = 3, dents = 3, flats = 6, detail = 40, wax = 0.3))
+  snowField(ctx.scene)
+  hills(ctx.scene)
+  firs(ctx.scene, [(-3.3, -1.5, 1.4), (-2.6, -3.3, 1.7), (2.9, -3.0, 1.6), (3.5, -1.2, 1.25)])
+  let flakes = snowfall(ctx.scene)
+  # the board: a blue plate, and a pale pad for each cell, so that the plate shows between them as a grid
+  ctx.scene.add piece(box(0, 0.06, 0, columns * gap / 2 + 0.09, 0.06, rows * gap / 2 + 0.09, 0.05), [-2.2, -0.05, -1.8, 2.2, 0.2, 1.8],
+                      mix(glass, sky, 0.45), opts(seed = 3, detail = 24, lumps = 0.4, dents = 0))
+  let pad = piece(box(0, 0, 0, gap * 0.455, 0.045, gap * 0.455, 0.04), [-0.27, -0.1, -0.27, 0.27, 0.1, 0.27], 0xc3dbea,
+                  opts(seed = 5, detail = 46, lumps = 0.5, dents = 0, floating = true))
+  for r in 0 ..< rows:
+    for c in 0 ..< columns:
+      let p = pad.clone
+      p.at = [spot(r, c)[0], 0.12, spot(r, c)[2]]
+      ctx.scene.add p
   let sign = text("PLAYING LIFE", [glass], size = 0.3, style = "slab", seed = 6, spacing = 0.18)
   sign.at = [0.0, 0.0, 2.05]
   ctx.scene.add sign
@@ -43,6 +55,7 @@ proc build(ctx: Ctx): Live =
   let tile = newTile(gold, 44)
   ctx.scene.add tile.body
   live(proc (t: float) =
+    flakes.fall(t + 10)
     let g = min(int(t / beat), generations.len - 2)
     let u = (t - g.float * beat) / beat
     for i, b in cells:

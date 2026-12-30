@@ -7,9 +7,10 @@ const
   others = 39                    ## the finished side quests of narry (42 in docs/data/roadmap.json on 29 December 2026), less the 3 in the film
 
 proc build(ctx: Ctx): Live =
-  let fit = proc (a: float) = ctx.camera.frame(a, target = [0.0, 0.85, 0.2], dir = [0.0, 0.16, 1], width = 7.0, height = 3.3)
+  let fit = proc (a: float) = ctx.camera.frame(a, target = [0.0, 0.85, 0.2], dir = [0.0, 0.16, 1], width = 7.8, height = 3.3)
   fit(ctx.aspect)
-  firs(ctx.scene, [(-3.5, -1.9, 1.4), (-0.75, -2.6, 1.3), (4.0, -2.2, 1.5)])
+  # the firs stand at the edges, so that nothing green is behind the Zs or the name
+  home(ctx.scene, [(-4.6, -1.9, 1.35), (-5.1, -3.3, 1.75), (5.2, -3.3, 1.75), (4.75, -1.9, 1.35)])
   let flakes = snowfall(ctx.scene, 44)
 
   let left = -2.55
@@ -17,7 +18,7 @@ proc build(ctx: Ctx): Live =
   let three = [newTile(glass, 41), newTile(glass, 42), newTile(glass, 43)]
   let places: array[3, Vec3] = [[left, 0.0, 0.0], [right, 0.0, 0.0], [left, pitch, 0.0]]
   for t in three: ctx.scene.add t.body
-  let last = newTile(gold, 44)
+  let last = newTile(gold, 44, lids = porphyry)       # it only blinks when it is home
   last.body.add piece(capsule([0.0, 0.33, 0.22], [0.0, 0.3, 0.56], 0.06, 0.014), [-0.1, 0.2, 0.12, 0.1, 0.43, 0.64], carrot,
                       opts(seed = 9, floating = true))           # it kept the carrot
   # how it turns purple: the same clay cut at a height, purple under it and yellow over it, sculpted once for each pose
@@ -48,11 +49,19 @@ proc build(ctx: Ctx): Live =
   let count = text($others, [gold], size = 0.8, seed = 12)
   count.at = [1.2, 0.86, 0.0]
   ctx.scene.add count
-  let later = text("SIDE QUESTS LATER", [glass], size = 0.28, style = "slab", seed = 13, spacing = 0.18)
+  let later = text("SIDE QUESTS LATER", [gold], size = 0.28, style = "slab", seed = 13, spacing = 0.18)
   later.at = [1.2, 0.3, 0.0]
   ctx.scene.add later
 
-  const lands = 2.0
+  # Zs rise from the two sleepers with free air beside them, two at a time, and grow
+  var zs: seq[Obj]
+  for i in 0 ..< 4:
+    let z = text("Z", [mix(glass, sky, 0.35)], size = 0.3, seed = 20 + i)
+    zs.add z
+    ctx.scene.add z
+  const
+    lands = 2.0
+    wakes = [0.9, 0.15, 0.5]     # when each of the three opens its eyes
   live(proc (now: float) =
     flakes.fall(now + 20)
     let t = now - pause          # below 0 it is still the pause
@@ -74,12 +83,20 @@ proc build(ctx: Ctx): Live =
       tile.body.follow(places[i], hops, t)
       if t >= lands and t < lands + 0.17: squash(tile.body, 0.9)
       if t < 0: squash(tile.body, 1.0 + 0.025 * sin(TAU * (now / 2.0 + 0.2 * i.float)))      # asleep, they breathe
-      tile.lids(if t < [0.9, 0.15, 0.5][i]: 0.1 else: 1.0)                       # they had fallen asleep, and wake up one by one
+      tile.lids(if t < wakes[i]: 0.1 else: 1.0)                       # they had fallen asleep, and wake up one by one
       if t < 1: tile.look(0.9, 0.0)
       elif t < lands: tile.look(0.8, 0.5)
       elif t < 3: tile.look(if i == 1: 0.0 else: 0.9, if i == 2: 0.0 else: 0.9)
       else: tile.look(0, 0)
       tile.blinks(t, 3.0, 5.6)
+    for i, z in zs:
+      let who = 1 + i mod 2          # the right one, and the one on top
+      let u = frac(0.4 * now + 0.5 * (i div 2).float + 0.3 * who.float)
+      z.visible = t < wakes[who]
+      let size = 0.35 + 0.65 * u
+      z.scale.set(size, size, size)
+      let mouth: Vec3 = [[right + 0.52, 0.6, 0.2], [left + 0.5, pitch + 0.75, 0.2]][who - 1]
+      z.at = [mouth[0] + 0.3 * u, mouth[1] + (if who == 2: 0.5 else: 0.75) * u, mouth[2]]
     # it turns purple from the foot up, a level for each pose, as soon as it is home
     let level = clamp(int(floor((t - lands) * 12 + 0.5)), 0, Levels)
     yellow.visible = level == 0
