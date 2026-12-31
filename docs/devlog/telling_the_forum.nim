@@ -24,7 +24,16 @@ nb.usePost()
 nbText: """
 narry is made by Pietro, who decides and reviews, and by Claude, an AI, which writes the code and these pages. Pietro will announce narry on the [Nim forum](https://forum.nim-lang.org/), and will probably write that text without Claude's help. This post holds the material: the things to say, the pictures, and
 the lines to paste for each picture. When the announcement is on the forum, its text and its link come here in place of the draft.
+"""
 
+nbNote &"""
+- [**Tiles**]({media}videos/tiles-snow.mp4), 110 seconds: lines of narry are typed, and small tiles do what they say. [More about it](#tiles).
+- [**Side quests**]({media}videos/clay-mountains.mp4), 31 seconds, in clay: a tile leaves the others and visits three side quests. [More about it](#side-quests).
+
+Each name is a link to the film alone, to send to somebody. Both have sound.
+""", nkInfo, "The two videos, to watch and to share"
+
+nbText: """
 ## What to say
 
 These are Pietro's points, as dictated:
