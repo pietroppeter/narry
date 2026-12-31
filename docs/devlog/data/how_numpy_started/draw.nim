@@ -9,7 +9,7 @@ type
     laNumeric = "numeric", laNumpy = "numpy", laNumarray = "numarray"
   Event* = object
     label*: string    ## the date as the drawing writes it: "Aug 1995"
-    lane*: Lane
+    lanes*: seq[Lane] ## the libraries it belongs to, from left to right
     short*: string    ## what happened, in a few words
   Month* = object
     month*: string    ## "2005-09"
@@ -43,8 +43,9 @@ proc splitDrawing*(events: openArray[Event]): string =
   var first, last: array[Lane, int]
   for lane in Lane: (first[lane], last[lane]) = (-1, -1)
   for i, e in events:
-    if first[e.lane] < 0: first[e.lane] = i
-    last[e.lane] = i
+    for lane in e.lanes:
+      if first[lane] < 0: first[lane] = i
+      last[lane] = i
   let height = top + events.len * rowHeight + 26
   result = &"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" role="img" aria-label="Numeric, numarray and NumPy as three lines, one row for each event from 1994 to 2006" font-family="inherit" font-size="12">"""
   # the legend: each line with its name
@@ -68,8 +69,11 @@ proc splitDrawing*(events: openArray[Event]): string =
     let y = rowY(i)
     result.add &"""<line x1="4" y1="{y - rowHeight div 2}" x2="{width - 4}" y2="{y - rowHeight div 2}" stroke="{muted}" stroke-width="0.5" opacity="0.5"/>"""
     result.add &"""<text x="78" y="{y + 4}" text-anchor="end" fill="{muted}">{esc(e.label)}</text>"""
-    let fill = if e.lane == laNumpy: primary else: ink
-    result.add &"""<rect x="{laneX[e.lane] - 5}" y="{y - 5}" width="10" height="10" fill="{fill}"/>"""
+    if e.lanes.len > 1:   # one event of two libraries: its squares are joined
+      result.add &"""<line x1="{laneX[e.lanes[0]]}" y1="{y}" x2="{laneX[e.lanes[^1]]}" y2="{y}" stroke="{ink}" stroke-width="2"/>"""
+    for lane in e.lanes:
+      let fill = if lane == laNumpy: primary else: ink
+      result.add &"""<rect x="{laneX[lane] - 5}" y="{y - 5}" width="10" height="10" fill="{fill}"/>"""
     result.add &"""<text x="{textX}" y="{y + 4}" fill="{ink}">{esc(e.short)}</text>"""
   result.add "</svg>"
 
