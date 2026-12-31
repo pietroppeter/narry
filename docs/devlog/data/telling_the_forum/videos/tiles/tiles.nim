@@ -298,7 +298,7 @@ proc lerp(a, b: (float, float); u: float): (float, float) = (a[0] + (b[0] - a[0]
 
 const
   Grain = 6.0                 ## how wide a tile of the settled snow is
-  Mountain {.strdefine.} = "Peaks"
+  Mountain {.strdefine.} = "Hills"
 let
   white = rgb(0xF6, 0xF9, 0xFC)      # fresh snow by night: white, and a little blue in its own shade, never grey
   snowBlue = rgb(0x9F, 0xC6, 0xE4)
@@ -323,8 +323,22 @@ proc invented(peaks: openArray[(float, float, float, float)]; seed: int): seq[fl
       let away = abs(k.float - at) / 160
       up = max(up, high - (if k.float < at: left else: right) * pow(away, 0.85))
     result.add clamp(up + rough[k] * (0.35 + 0.65 * min(1.0, up / 0.5)), 0.02, 1.0)
+proc rounded(tops: openArray[(float, float, float)]; seed: int): seq[float] =
+  ## Soft hills: each is (where, how high, how wide), a bell, and a slow random wave runs over all of them.
+  let wave = randomState(seed)
+  let (p, q) = (6 * wave.randomSample(), 6 * wave.randomSample())
+  for k in 0 ..< 160:
+    var up = 0.0
+    for (at, high, wide) in tops: up += pow(high * exp(-pow((k.float - at) / wide, 2)), 3)       # the higher one wins, and the valley between two stays soft
+    result.add clamp(pow(up, 1 / 3) + 0.018 * sin(k.float / 6.5 + p) + 0.010 * sin(k.float / 2.9 + q), 0.02, 1.0)
 let (farRidge, nearRidge) =
   case Mountain
+  of "Hills": (rounded([(-4.0, 0.52, 26.0), (38.0, 0.74, 25.0), (76.0, 0.46, 20.0), (112.0, 0.36, 24.0), (150.0, 0.44, 22.0)], 4),
+               rounded([(8.0, 0.52, 30.0), (62.0, 0.40, 30.0), (104.0, 0.20, 24.0), (150.0, 0.30, 30.0)], 9))
+  of "Domes": (rounded([(4.0, 0.60, 15.0), (30.0, 0.86, 17.0), (56.0, 0.66, 15.0), (80.0, 0.42, 16.0), (112.0, 0.34, 20.0), (146.0, 0.42, 18.0)], 7),
+               rounded([(18.0, 0.50, 22.0), (66.0, 0.36, 24.0), (108.0, 0.20, 24.0), (152.0, 0.28, 26.0)], 3))
+  of "Slope": (rounded([(0.0, 0.88, 34.0), (46.0, 0.58, 28.0), (90.0, 0.36, 26.0), (132.0, 0.32, 30.0)], 2),
+               rounded([(30.0, 0.46, 34.0), (92.0, 0.26, 30.0), (156.0, 0.28, 30.0)], 5))
   of "Peaks": (invented([(9.0, 0.62, 3.0, 2.6), (24.0, 0.74, 3.4, 3.4), (41.0, 1.0, 3.6, 3.0), (60.0, 0.66, 3.6, 3.2), (76.0, 0.42, 3.0, 2.0), (120.0, 0.30, 1.2, 1.2), (148.0, 0.36, 1.4, 1.4)], 5),
                invented([(0.0, 0.42, 1.0, 1.3), (52.0, 0.30, 1.0, 1.0), (100.0, 0.18, 0.7, 0.7), (155.0, 0.26, 0.8, 0.8)], 8))
   of "Needles": (invented([(6.0, 0.5, 5.0, 4.0), (17.0, 0.8, 8.0, 5.0), (27.0, 0.72, 8.0, 6.0), (38.0, 1.0, 8.5, 5.0), (49.0, 0.78, 7.0, 6.0), (59.0, 0.6, 6.0, 5.0), (70.0, 0.42, 5.0, 3.0), (118.0, 0.28, 1.6, 1.6), (144.0, 0.32, 1.6, 1.6), (40.0, 0.52, 0.9, 1.1)], 3),
@@ -336,12 +350,13 @@ proc mountains() =
   ## Two ridges in small columns, far behind everything: the outline of a real mountain, seen from a real place (ridges.py),
   ## drawn taller than it is, and lower towards the right, where the arrays are.
   const Step = 6.0
+  const SnowFrom = if Mountain in ["Hills", "Domes", "Slope"]: 0.55 else: 0.5
   for layer, ridge in [farRidge, nearRidge]:
     var tops, caps: seq[float]
     for k, up in ridge:
       let calm = 1 - (if layer == 0: 0.5 else: 0.4) * easeInOut(clamp((k.float * Step - 380) / 200, 0, 1))      # the right side stays low
       tops.add Step * round((if layer == 0: 285 * up * calm else: 34 + 170 * up * calm) / Step)
-      caps.add(if layer == 0 and up * calm > 0.5: Step * (1 + round((up * calm - 0.5) * 11 + 1.6 * rnd(k, 60))) else: 0.0)
+      caps.add(if layer == 0 and up * calm > SnowFrom: Step * (1 + round((up * calm - SnowFrom) * 11 + 1.6 * rnd(k, 60))) else: 0.0)
     # columns side by side that are alike are one shape: a frame holds at most 4,096
     for (kind, heights) in [("ridge" & $layer, tops), ("cap", caps)]:
       var k = 0
