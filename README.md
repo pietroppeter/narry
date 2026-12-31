@@ -70,6 +70,7 @@ The [user guide](https://pietroppeter.github.io/narry/guide/) goes on from here.
 - [Changelog](https://pietroppeter.github.io/narry/changelog/): Every change to narry, release by release: what is new for a program, and every pull request, with a search.
 - [Roadmap](https://pietroppeter.github.io/narry/roadmap/): The phases, their steps, who is working on each and when each is done.
 - [Ideas](https://pietroppeter.github.io/narry/ideas/): What we could do and have not started, for the library, for fun and for this site: where each idea comes from, and what speaks for it and against it.
+- [Visitors](https://pietroppeter.github.io/narry/visitors/): How many people read this site, which pages, and where they come from: the count is public. What is counted, and how to be left out.
 - [How to review a page](https://pietroppeter.github.io/narry/review-a-page/): Every page of this site can be commented on with Bubble Star, in writing or by voice. How to do it, and where to send your comments.
 
 **How it is made**

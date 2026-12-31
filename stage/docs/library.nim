@@ -13,6 +13,10 @@ const
     ## where the films, GIFs and heavy pictures are: another repository, whose files docs/data/media.json lists
   reviewHelpUrl* = "https://pietroppeter.github.io/narry/review-a-page/"
     ## the page that explains Bubble Star, with which a reader comments on a page; the small window behind its ? links there
+  plausibleSite* = ""
+    ## the site's name on Plausible (https://plausible.io), such as "@OWNER@.github.io/@NAME@", which then counts the visits to every page; "" counts nothing
+  plausibleShared* = ""
+    ## the shared link of its dashboard, for a page with `nbVisitors`
   libraryIcon* = "🌱"      ## the icon in a browser's tab: one emoji
   libraryWhat* = "@WHAT@"      ## what it is, in a sentence
 

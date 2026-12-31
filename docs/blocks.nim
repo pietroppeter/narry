@@ -739,6 +739,29 @@ template nbAppScriptLater*(nimFile, name: string) =
     nb.add newNbAppLater(source = assetHref("apps/" & name & ".js", nb.doc.filename.string))
     nb.add newNbAppScript(js = compileJs(docsDir / "later_app.nim"))
 
+# --------------------------------------------------------------------------- the visitors
+
+newNbBlock(NbVisitors):
+  shared: string
+  toHtml:
+    let address = blk.shared & (if '?' in blk.shared: "&" else: "?") & "embed=true&background=transparent&theme="
+    &"""<div class="visitors"><iframe plausible-embed title="The dashboard of this site's visitors" scrolling="no" data-src="{esc(address)}"></iframe></div>""" & """<script>
+(function () {
+  var frame = document.querySelector('.visitors iframe'), root = document.documentElement, shown = '';
+  function show() {
+    var look = root.dataset.look === 'dark' ? 'dark' : 'light';
+    if (look !== shown) frame.src = frame.dataset.src + (shown = look);
+  }
+  show();
+  new MutationObserver(show).observe(root, { attributes: true, attributeFilter: ['data-look'] });
+})();
+</script><script async src="https://plausible.io/js/embed.host.js"></script>"""
+
+template nbVisitors*() =
+  ## The dashboard of the site's visitors on Plausible, in the light or the dark mode of the page. It needs `plausibleShared` (docs/library.nim), a
+  ## shared link without a password, because Plausible lets no other site show its public address.
+  nb.add newNbVisitors(shared = plausibleShared)
+
 # ------------------------------------------------------------------------ a look beside another
 #
 # The blocks of the post *The look, iterated*: a look is data (`LookCandidate`, theme.nim), shown
@@ -1256,6 +1279,34 @@ template nbChangeSearch*(tkinds: openArray[(string, string)]) =
 
 # -------------------------------------------------------------------------------------- the page
 
+const visitScript = when plausibleSite.len == 0: "" else: """<script>
+(function () {
+  if (location.href.indexOf('""" & siteUrl & """') !== 0) return;   // only the site itself: no preview, no copy, no build on a laptop
+  window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };
+  // The address without what follows #: the playground keeps a reader's program there. Of the rest, only where a link was shared.
+  var kept = new URLSearchParams();
+  new URLSearchParams(location.search).forEach(function (value, name) { if (/^(ref|source|utm_\w+)$/.test(name)) kept.append(name, value); });
+  var here = location.origin + location.pathname + (kept.toString() ? '?' + kept : '');
+  window.plausible('pageview', { u: here });
+  // A film that a reader starts, once for each film and visit to the page. The ones that play by themselves have no controls.
+  var played = {};
+  document.addEventListener('play', function (e) {
+    var film = e.target;
+    if (film.tagName !== 'VIDEO' || !film.controls || played[film.currentSrc]) return;
+    played[film.currentSrc] = true;
+    window.plausible('Film', { u: here, props: { film: film.currentSrc.split('/').slice(-2).join('/') } });
+  }, true);
+  var s = document.createElement('script');
+  s.defer = true;
+  s.setAttribute('data-domain', '""" & plausibleSite & """');
+  s.src = 'https://plausible.io/js/script.manual.js';
+  document.head.appendChild(s);
+})();
+</script>
+"""
+  ## In the head of every page: Plausible's script, which counts a visit without cookies (decision 0139). `manual`, because this page
+  ## says itself which address to count.
+
 const lookHeadScript = """<script>
 (function () {
   var look = 'light';
@@ -1513,6 +1564,8 @@ func pageFooter(blk: JsonNode, nb: Nb): string =
     "<a href=\"https://github.com/pietroppeter/tabelline\">tabelline</a>. The code on this page ran when it was built" &
     (if source.len > 0: &""" from <a href="{repoUrl}/blob/main/{source}">{source}</a>.""" else: ".") & "</p>" &
     markdownToHtml(measuredAgainst) & markdownToHtml(whoMakesIt) &
+    (if plausibleSite.len == 0: "" else: "<p>We count visits without cookies, and <a href=\"" & nb.doc.context{"visitors_href"}.getStr &
+      "/\">everybody can see the count</a>.</p>") &
     nb.doc.context{"built_html"}.getStr &
     (if highlighted.len == 0: "" else:
       """<details class="fold source"><summary>Show the nimib source of this page</summary>""" &
@@ -1574,7 +1627,7 @@ proc usePage*(nb: var Nb, section = "", title = "", description = "",
   nb.doc.context["title"] = %(if title.len > 0: title else: libraryName)
   nb.doc.context["stylesheet"] = %(desc & agentLinks(nb.doc.filename, markdown) &
     """<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>""" & libraryIcon & """</text></svg>">""" &
-    "\n" & lookHeadScript & "\n" & siteCss(nb.doc.filename))
+    "\n" & visitScript & lookHeadScript & "\n" & siteCss(nb.doc.filename))
   nb.doc.context["highlight"] = %""
   nb.doc.context["nb_style"] = %""
   nb.doc.context["disableHighlightJs"] = %true
@@ -1583,6 +1636,7 @@ proc usePage*(nb: var Nb, section = "", title = "", description = "",
     nb.doc.context["source_path"] = %file.relativePath(repoDir).replace('\\', '/')
   for (key, value) in [("section", section), ("section_href", sectionHref), ("home_href", homeHref)]:
     nb.doc.context[key] = %value
+  nb.doc.context["visitors_href"] = %relativePath(docsDir / "visitors", absolutePath(nb.doc.filename.string).parentDir).replace('\\', '/')
   nb.doc.context["review"] = %review
   nb.doc.context["numbered"] = %true   # every section of every page has its number: Roadmap, section 2.1
   nb.backend.partials["header"] = pageHeader
