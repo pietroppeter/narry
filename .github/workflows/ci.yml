@@ -435,13 +435,13 @@ jobs:
         run: nim r --hints:off tools/humandecisions.nim --check
 
       - name: No HTML, styles or colours in the pages
-        run: nim r tools/drift.nim --fail --allow:docs/theme.nim --allow:docs/blocks.nim --allow:docs/review.nim docs/
+        run: nim r tools/drift.nim --fail --allow:docs/theme.nim --allow:docs/blocks.nim docs/
 
       - name: Assemble site
         run: |
           mkdir _site
           (cd docs && find . -name '*.html' | tar -c -T - | tar -x -C ../_site)
-          # the files every page shares: site.css (written by the build), the fonts, review.js
+          # the files every page shares: site.css (written by the build), the fonts, bubble-star.js
           cp -r docs/assets _site/assets
           # the files for agents: llms.txt, the Reference in Markdown and JSON, the coverage map
           cp docs/llms.txt _site/

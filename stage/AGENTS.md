@@ -90,7 +90,6 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   changelog.nim         the page Changelog; changes.nim reads the merged pull requests from git
   highlighter.nim       the colours of code in other languages than Nim
   site.nim              the data the living pages share
-  review.nim            the review mode, assets/review.js
   data/roadmap.json     the roadmap
   devlog/<slug>.nim     a post; devlog/data/<slug>/ its data and images
 ```
@@ -129,9 +128,9 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
 - No remote assets. A living page is kept up to date, and has its line in `sitePages`.
 - Every link leads somewhere: `nim r -d:ssl tools/links.nim` after building the pages; `--external` asks other sites too.
 
-## Review mode
+## Bubble Star, for reviews
 
-- Every page has the review mode, opened by the pencil in its header: Pietro selects text, comments, and exports the comments as Markdown with a YAML block (`format: nimib-review/6`).
+- Every page has [Bubble Star](https://github.com/pietroppeter/bubble-star), opened by the speech bubble in its header (`deps.lock` has its commit; change it in its own repository): Pietro selects text, comments, and exports the comments as Markdown with a YAML block (`format: bubble-star/1`).
   When such an export is pasted in a chat, follow the skill `.claude/skills/nimib-review/`. In a talk, speech comes out with wrong words, so read it for the sense, and a mark such as `[tap 2]` can stand a few words
   away from what was meant: the list of taps says what was tapped.
 

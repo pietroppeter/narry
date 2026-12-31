@@ -22,7 +22,7 @@ nim r -d:nimibQuiet --hints:off --warnings:off --stackTrace:off --lineTrace:off 
 nim r --hints:off -d:ssl tools/links.nim
 nim r --hints:off tools/agentfiles.nim
 nim r --hints:off tools/humandecisions.nim --check | tail -1
-nim r --hints:off tools/drift.nim --fail --allow:docs/theme.nim --allow:docs/blocks.nim --allow:docs/review.nim docs/ | tail -1
+nim r --hints:off tools/drift.nim --fail --allow:docs/theme.nim --allow:docs/blocks.nim docs/ | tail -1
 left=$(git status --short)
 [ -z "$left" ] || { echo "ERROR files the new repository does not ignore: $left"; exit 1; }
 echo "the stage works: $folder"

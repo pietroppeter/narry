@@ -1,3 +1,5 @@
+// talk.js as it was on 29 December 2026: the part that listens and notes the taps. It lives in the repository of Bubble Star now.
+//
 // Talk: speak about a page while reading it, and point at things with a finger. The browser turns
 // the speech into words (SpeechRecognition); this file puts beside them what was on the screen and
 // what was tapped, in the order it happened, as Markdown for a coding agent.

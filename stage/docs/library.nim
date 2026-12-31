@@ -11,6 +11,8 @@ const
   rawUrl* = "https://raw.githubusercontent.com/" & libraryOwner & "/" & libraryName & "/main/"
   mediaUrl* = "https://" & libraryOwner & ".github.io/" & libraryName & "-media/"
     ## where the films, GIFs and heavy pictures are: another repository, whose files docs/data/media.json lists
+  reviewHelpUrl* = "https://pietroppeter.github.io/narry/review-a-page/"
+    ## the page that explains Bubble Star, with which a reader comments on a page; the small window behind its ? links there
   libraryIcon* = "🌱"      ## the icon in a browser's tab: one emoji
   libraryWhat* = "@WHAT@"      ## what it is, in a sentence
 

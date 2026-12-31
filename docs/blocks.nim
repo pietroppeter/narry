@@ -38,7 +38,8 @@
 
 import std/[json, options, os, osproc, strutils, strformat, tables, times, algorithm, sequtils, base64, hashes, sets]
 import nimib
-import theme, review, library, highlighter
+import theme, library, highlighter
+from bubble_star import bubbleStarTag, bubbleStarJs
 import tabelline
 import nimaki
 import narry/backend
@@ -1306,7 +1307,7 @@ const bodyScript = """<script>
 (function () {
   // the link after the title of a section copies its address, and the page stays where it is
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a.here');
+    var a = !e.defaultPrevented && e.target.closest && e.target.closest('a.here');   // in Bubble Star, a link is pointed at, not pressed
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     var address = location.href.split(/[?#]/)[0] + a.getAttribute('href');
@@ -1338,7 +1339,7 @@ func pageText(blk: JsonNode, nb: Nb): string =
 func pageHeader(blk: JsonNode, nb: Nb): string =
   ## One line, always in sight: the mark and the name, a link home on every page but home; the part of the site,
   ## a link to its page when the page is inside it (a post); then an icon each for the contents, on a page that has them,
-  ## the review mode (`assets/review.js` finds its button), the light or the dark mode, and GitHub.
+  ## Bubble Star (its script finds the button), the light or the dark mode, and GitHub.
   let c = nb.doc.context
   func linked(class, href, inner: string): string =
     if href.len > 0: &"""<a class="{class}" href="{href}">{inner}</a>"""
@@ -1349,7 +1350,7 @@ func pageHeader(blk: JsonNode, nb: Nb): string =
     (if section.len > 0: linked("section", c{"section_href"}.getStr, esc(section)) else: "") &
     "<span class=\"grow\"></span>" &
     (if c{"toc"}.getBool: """<a class="tool contents" href="#contents" title="Contents" aria-label="Contents"></a>""" else: "") &
-    (if c{"review"}.getBool: """<button type="button" class="tool review" data-review-button hidden></button>""" else: "") &
+    (if c{"review"}.getBool: """<button type="button" class="tool review" data-bubble-star hidden></button>""" else: "") &
     """<button type="button" class="tool look" hidden></button>""" &
     &"""<a class="tool repo" href="{repoUrl}" title="GitHub" aria-label="The repository on GitHub"></a></nav>""" &
     "\n</header>"
@@ -1358,7 +1359,7 @@ newNbBlock(NbBarIcons):
   toHtml:
     const icons = [
       ("contents", "Contents", "goes to the contents of the page. A page without contents does not have it."),
-      ("review", "Pencil", "opens the review mode, and closes it. It is dark while the review is open."),
+      ("review", "Bubble Star", "opens a review of the page, to comment on it, and closes it. It is purple while the review is open."),
       ("look", "Moon or sun", "changes to the dark mode, or back to the light one."),
       ("repo", "GitHub", "leads to the repository.")]
     var items = ""
@@ -1520,10 +1521,25 @@ func pageFooter(blk: JsonNode, nb: Nb): string =
 
 func emptyPartial(blk: JsonNode, nb: Nb): string = ""
 
-proc sharedReviewScript*(nb: Nb): string =
-  ## The review mode's script: the shared copy, `docs/assets/review.js`, or "" (inlined) with
-  ## `-d:singleFile`.
-  when singleFile: "" else: assetHref("review.js", nb.doc.filename)
+proc sharedBubbleStar(nb: Nb): string =
+  ## The address of the script of Bubble Star: one copy for all the pages, `docs/assets/bubble-star.js`, written when it changed,
+  ## from the repository at the commit of `deps.lock`. With `-d:singleFile` it is "", and the script goes inside the page.
+  when singleFile: "" else:
+    let file = docsDir / "assets" / "bubble-star.js"
+    if not fileExists(file) or readFile(file) != bubbleStarJs: writeFile(file, bubbleStarJs)
+    assetHref("bubble-star.js", nb.doc.filename)
+
+newNbBlock(NbVersion):
+  toHtml:
+    """<p data-bubble-star-revision></p>"""
+
+template nbVersion*() =
+  ## Where the line with the page's revision goes, when not under the lede or the title: Bubble Star writes it here.
+  nb.add newNbVersion()
+
+newNbBlock(NbBubbleStar):
+  script: string
+  toHtml: blk.script
 
 proc agentLinks(pageFile, markdown: string): string =
   ## The two links of the llms.txt proposal in a page's head: `describedby` names the
@@ -1535,13 +1551,19 @@ proc agentLinks(pageFile, markdown: string): string =
   if markdown.len > 0:
     result.add &"""<link rel="alternate" type="text/markdown" href="{markdown}">""" & "\n"
 
+proc reviewHelp(nb: Nb): string =
+  ## Where the small window of Bubble Star leads: the page of this site that explains it, or the address of another site.
+  when "://" in reviewHelpUrl: reviewHelpUrl
+  elif singleFile: siteUrl & reviewHelpUrl
+  else: relativePath(docsDir / reviewHelpUrl, absolutePath(nb.doc.filename).parentDir).replace('\\', '/')
+
 proc usePage*(nb: var Nb, section = "", title = "", description = "",
               homeHref = "", sectionHref = "", review = true,
               reviewPage = "", markdown = "", library = "") =
   ## The page: the look (`theme.nim`), the header, in one line (the wordmark,
   ## `section`, the part of the site the page belongs to, in a word or two, and the icons of `pageHeader`), and the footer. `homeHref` makes the wordmark the way home, and `sectionHref` the
-  ## section a link, for a page inside it. Every page has the review mode
-  ## (`review.nim`): its version line under the lede and its button in the header; `review = false` leaves
+  ## section a link, for a page inside it. Every page has [Bubble Star](https://github.com/pietroppeter/bubble-star),
+  ## with which a reader comments on it: the page's revision under the lede and its button in the header; `review = false` leaves
   ## it out, `reviewPage` keeps the key its comments are stored under when the file is renamed.
   ## `library`, such as `"narry " & narryVersion`, adds *Written for narry 0.1.0* beside
   ## the page's revision, on a page that sets it.
@@ -1552,7 +1574,7 @@ proc usePage*(nb: var Nb, section = "", title = "", description = "",
   nb.doc.context["title"] = %(if title.len > 0: title else: libraryName)
   nb.doc.context["stylesheet"] = %(desc & agentLinks(nb.doc.filename, markdown) &
     """<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>""" & libraryIcon & """</text></svg>">""" &
-    "\n" & lookHeadScript & "\n" & siteCss(nb.doc.filename, extra = reviewCss))
+    "\n" & lookHeadScript & "\n" & siteCss(nb.doc.filename))
   nb.doc.context["highlight"] = %""
   nb.doc.context["nb_style"] = %""
   nb.doc.context["disableHighlightJs"] = %true
@@ -1568,7 +1590,12 @@ proc usePage*(nb: var Nb, section = "", title = "", description = "",
   nb.backend.partials["nbText"] = pageText
   nb.backend.partials["left"] = emptyPartial
   nb.backend.partials["right"] = emptyPartial
-  if review: nb.review(page = reviewPage, script = sharedReviewScript(nb), css = false, library = library)
+  if review:
+    let page = if reviewPage.len > 0: reviewPage else: nb.doc.context{"source_path"}.getStr(file.extractFilename)
+    # comments are kept in the browser under the library's name and the page's, because all the sites of one GitHub account share a
+    # storage; `oldPage` is the name before Bubble Star, so that what a reader wrote and never copied comes along
+    nb.add newNbBubbleStar(script = bubbleStarTag(file, src = sharedBubbleStar(nb), page = libraryName & "/" & page, oldPage = page,
+      title = nb.doc.context["title"].getStr, library = library, help = reviewHelp(nb), talkLanguages = "en-US it-IT"))
 
 func longDate*(p: Post): string =
   ## `12 November 2026`
