@@ -382,18 +382,17 @@ let speedTable = tabella(speeds):
   light()
   against("narry", (speeds.mapIt(it.narry), speeds.mapIt(it.numpy)))
   lineBefore("numpyFour")
+  tabSourceNote colourKey()
 nbTable speedTable
 
 nbText: """
-Purple is slower than NumPy on the same number of cores, blue is faster, and grey about the same. The stronger the colour, the larger the difference.
-
 Four cores help NumPy a lot with the matrix product, and little or not at all with the others; one of them, a fit, gets slower. *Sort and count* is where narry is slowest beside NumPy, whose sort moves several numbers with one instruction, while narry's moves one at a time.
 
 The programs were timed on a machine in the cloud, with tables of side 500 and a million numbers. [How fast is narry?](devlog/how-fast-is-narry/) has the rest: a Mac, a GPU, a web page, and what is still slow.
 
 ### With Arraymancer
 
-A narry program can hand its work to [Arraymancer](devlog/arraymancer-as-a-backend/), Nim's main library for arrays, without changing its formulas. Here is Arraymancer used via narry, and used alone, in the two of the fourteen programs where its own code does nearly all of the work. The times are in milliseconds, each the middle one of several runs, where the table above has the fastest one. The colours mean the same as above:
+A narry program can hand its work to [Arraymancer](devlog/arraymancer-as-a-backend/), Nim's main library for arrays, without changing its formulas. Here is Arraymancer used via narry, and used alone, in the two of the fourteen programs where its own code does nearly all of the work. The times are in milliseconds, each the middle one of several runs, where the table above has the fastest one:
 """
 
 let tensorRows = @[
@@ -417,6 +416,7 @@ let tensorTable = tabella(tensorRows):
   against("productFour", besideNumpy(tensorRows.mapIt(it.productFour)))
   against("formulaFour", besideNumpy(tensorRows.mapIt(it.formulaFour)))
   lineBefore("productFour")
+  tabSourceNote colourKey()
 nbTable tensorTable
 
 nbText: """

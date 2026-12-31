@@ -23,3 +23,12 @@
   kind: design
   weight: own
   toward: simple
+
+- at: 2026-12-31 23:42
+  phase: 7
+  about: docs
+  context: "The colours of the two tables of speeds on the home page were explained in the text, once, and not in the tables."
+  decision: "A footer under each table that explains the colours."
+  kind: design
+  weight: own
+  toward: simple
