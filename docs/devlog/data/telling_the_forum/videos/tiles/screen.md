@@ -1,6 +1,8 @@
-On the left there is code, typed a letter at a time: the line at work is bright, and the ones before it are dimmed. On the right, small tiles do what it says. A line of small text is under them, or over them.
+On the left there is code, typed a letter at a time: the line at work is bright, and the ones before it are dimmed. On the right, small tiles do what it says. A line of small grey text is under them. Over the code, in purple and always in the same place, a title in capitals says what the scene is about: small tiles fly in and become its letters, and scatter when the scene ends. The last two scenes have none.
 
 #### Scene 1, 0:00 to 0:21: one array of 24 numbers
+
+Title: **ARRAYS**
 
 The code grows line by line and stays on the screen until the end of the scene. All of it, when it is done:
 
@@ -41,7 +43,7 @@ let x = a[0 .. 1, 0 .. 1]
 let y = a[0 .. 1, 2 .. 3]
 ```
 
-On the right: the tiles go back to 4 rows of 6. The square in the top left corner becomes gold, and the square beside it purple. The same numbers get the same colours in the memory. Small text, now over the array: `x and y: shape [2, 2]  strides [6, 1]`
+On the right: the tiles go back to 4 rows of 6. The square in the top left corner becomes gold, and the square beside it purple. The same numbers get the same colours in the memory. Small text: `x and y: shape [2, 2]  strides [6, 1]`
 
 **0:12**
 
@@ -61,6 +63,8 @@ On the right: the first tile of `x` becomes 99, and at the same moment so do the
 
 #### Scene 2, 0:21 to 0:31: a matrix stretches a circle
 
+Title: **LINEAR ALGEBRA**
+
 ```nim
 let t = 2*pi * arange(72) / 72
 let circle = stack([cos(t), sin(t)],
@@ -75,6 +79,8 @@ On the right: 72 small blue tiles make a circle. With `matmul` they move into a 
 
 #### Scene 3, 0:31 to 0:43: Fourier
 
+Title: **FOURIER TRANSFORM**
+
 ```nim
 let t = arange(256) / 256
 let s = sin(2*pi * 2*t) +
@@ -87,6 +93,8 @@ On the right: a slow sine is drawn as one blue line, and the second half of `s` 
 
 #### Scene 4, 0:44 to 0:53: a picture from its strongest parts
 
+Title: **FUN WITH IMAGES**
+
 ```nim
 let (u, s, vt) =
   svd(picture, fullMatrices = false)
@@ -97,7 +105,9 @@ for k in [1, 2, 3, 5, 8, 14, 36]:
 
 On the right: a picture of 36 by 48 small tiles, from dark over blue to white. At first it is a blur, and with every `k` it gets sharper, until it is a bay with a sun, a lighthouse and hills. Small text: `1 part of 36`, then 2, 3, 5, 8 and 14 parts, and at the end `all 36 parts`
 
-#### Scene 5, 0:53 to 1:02: two drums
+#### Scene 5, 0:53 to 1:05: two drums
+
+Title: **FUN WITH SOUND**
 
 ```nim
 let (i, j) = (drum.i, drum.j)
@@ -107,9 +117,11 @@ let (w, v) = eigh(4.0*(far == 0) -
                   1.0*(far == 1))
 ```
 
-On the right: two drums beside each other, of different shapes, each made of small grey tiles. They move in three ways, purple up and blue down. Under them there are two rows of gold marks, one row for each drum: a mark is a tone, and the two rows have them at the same places. Small text over the drums: `eigenvectors v: the shapes in which a drum moves`. Small text under the marks, in gold: `eigenvalues w: its tones, the same for both`
+On the right: two drums beside each other, of different shapes, each made of small grey tiles. First each drum is hit once, the left one and then the right one, and they sound the same. Then both move in three ways, purple up and blue down. Under them there are two rows of gold marks, one row for each drum: a mark is a tone, and the two rows have them at the same places. Small text over the drums: `eigenvectors v: the shapes in which a drum moves`. Small text under the marks, in gold: `eigenvalues w: its tones, the same for both`
 
-#### Scene 6, 1:02 to 1:11: the Mandelbrot set
+#### Scene 6, 1:05 to 1:13: the Mandelbrot set
+
+Title: **FUN WITH MATH**
 
 ```nim
 let x = linspace(-2.2, 1.0, 56)
@@ -126,20 +138,52 @@ On the right: 2,240 small tiles, 40 rows of 56. The set comes out turn by turn, 
 
 The film does not show the three lines before the loop that set `zr`, `zi` and `stayed` to zero.
 
-#### Scene 7, 1:11 to 1:15: where narry runs
+#### Scene 7, 1:14 to 1:36: a snow crystal
 
-There is no code. In the middle of the screen, the small tiles fly together into four large ones, narry's logo. Each gets a word, in this order:
+Title: **FUN WITH SNOW**
+
+```nim
+var water = full([81, 81], 0.6)
+water[40, 40] = 1.0
+for step in 1 .. 181:
+  let ice = water >= 1.0
+  let edge = ice or around(ice) > 0
+  let air = where(edge, 0.0, water)
+  water = where(edge, water, 0.0) +
+    air/2 + around(air)/12
+```
+
+On the right, step by step:
+
+- **1:14**, the first two lines: 25 square tiles, seen from close, each with the number 0.60. The one in the middle becomes white, 1.00. Small text: `water: how much is in each cell`
+- **1:17**: the rows lean and the squares become hexagons, with the same numbers. Small text: `the same array, leaned: six neighbours`
+- **1:19**: the other six lines are typed.
+- **1:22**, the first step: white drops go from every cell of air to its six neighbours, and the numbers change. Small text: `air gives 0.05 to each neighbour`, and in gold, for a cell with a gold edge, `next to ice it stays: 0.60 + 3*0.05 = 0.75`
+- **1:25**, three more steps: 0.75, 0.87, 0.99, 1.10, and the six cells around the middle turn white. Small text: `at 1.00 water is ice`
+- **1:29**: the other steps go by faster and faster, and we go away from it. The numbers fade, and at 1:34 the whole snowflake is there.
+
+The film does not show `around`, the sum of the six neighbours of every cell. It is six `roll`s.
+
+#### Scene 8, 1:36 to 1:40: where narry runs
+
+There is no code. The air around the snowflake flies together into four large tiles, narry's logo, and the snowflake floats on at the right. A few smaller ones fall at the sides. Each tile gets a word, in this order:
 
 1. **Nim 2**, top left
 2. **Nimony**, bottom left
 3. **Python**, bottom right
 4. **Browser**, top right, on the purple tile
 
-#### Scene 8, 1:15 to 1:19: the name
+#### Scene 9, 1:40 to 1:50: the name, and what to do now
 
-The logo is on the left now, without its words. On the right:
+The logo is on the left now, without its words, and the snowflake is still there. Beside the logo:
 
 - **narry**
 - Fun with arrays, everywhere
 - `nimble install narry`
 - `uv add narry`
+
+At 1:43, under them: or just prompt your agent:
+
+And in a box, typed a letter at a time:
+
+> Do something fun and scientific with Nim and narry (use nimib ;)

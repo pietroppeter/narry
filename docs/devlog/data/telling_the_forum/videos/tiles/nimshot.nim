@@ -13,7 +13,7 @@ type
     r*, g*, b*: uint8
     a*: float32
   Time* = float          ## seconds since the start of the film
-  CmdKind = enum ckPanel = 0, ckText = 1
+  CmdKind = enum ckPanel = 0, ckText = 1, ckHex = 2
   Cmd {.bycopy.} = object  ## must match `NfCmd` in nimfilm.blood (@repr(C))
     kind, key, rgb, label: uint32
     x, y, w, h, r, a: float32
@@ -81,6 +81,11 @@ proc panel*(name: string; i: int; x, y, w, h: float; fill: Color; radius = 0.0) 
   cmds.add Cmd(kind: ckPanel.uint32, key: keyOf(name, i), rgb: packRgb(fill), x: x, y: y, w: w, h: h,
                r: radius, a: fill.a)
 
+proc hexagon*(name: string; i: int; cx, cy, w: float; fill: Color; morph = 1.0) =
+  ## A tile `w` wide, from a square (`morph` 0) to a hexagon that stands on a corner (1). At most about a thousand in a frame.
+  if fill.a <= 0.002 or w <= 0: return
+  let h = w * (1 + 0.1547 * morph)
+  cmds.add Cmd(kind: ckHex.uint32, key: keyOf(name, i), rgb: packRgb(fill), x: cx - w / 2, y: cy - h / 2, w: w, h: h, r: morph, a: fill.a)
 proc disc*(name: string; i: int; x, y, r: float; fill: Color) =
   panel(name, i, x - r, y - r, 2 * r, 2 * r, fill, r)
 

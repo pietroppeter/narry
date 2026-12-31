@@ -55,3 +55,21 @@ block drums:
                       1.0*(far == 1))
     echo v.shape, " ", round(w[0 ..< 6] * 1e6) / 1e6
 
+
+proc around(x: Array): Array =
+  ## The sum of the six neighbours. The film does not show it.
+  result = zeros(shape(x))
+  for (i, j) in [(0, 1), (0, -1), (1, 0), (-1, 0), (1, -1), (-1, 1)]:
+    result = result + roll(roll(x, i, 0), j, 1)
+
+block snow:
+  var water = full([81, 81], 0.6)
+  water[40, 40] = 1.0
+  for step in 1 .. 181:
+    let ice = water >= 1.0
+    let edge = ice or around(ice) > 0
+    let air = where(edge, 0.0, water)
+    water = where(edge, water, 0.0) +
+      air/2 + around(air)/12
+    if step in [1, 4]: echo "step ", step, ": ", water[40, 41]
+  echo "cells of ice: ", sum(water >= 1.0), ", all the water: ", sum(water), " of ", 0.6 * 81 * 81 + 0.4

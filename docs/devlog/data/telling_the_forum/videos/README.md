@@ -2,7 +2,7 @@
 
 The films themselves are in [narry-media](https://github.com/pietroppeter/narry-media/tree/main/telling_the_forum/videos).
 
-- `tiles.mp4` (79 s) and `tiles.jpg`: made with [Bloodshot](https://github.com/anomalyco/bloodshot) through nimshot, from `tiles/tiles.nim`.
+- `tiles-snow.mp4` (110 s) and `tiles-snow.jpg`: made with [Bloodshot](https://github.com/anomalyco/bloodshot) through nimshot, from `tiles/tiles.nim`. `tiles.mp4` is the film before the titles, the sound of the drums, the snow and the prompt at the end.
 - `clay-mountains.mp4` (31 s) and `clay-mountains.jpg`: made with [claymation](https://github.com/fournarin/claymation) through plastilina, from `clay/scenes/`. `clay.mp4` is the film before the grid, the Zs, the new scarf and firs, and the backgrounds.
 - `sections.md`: the two sections of the post; `tiles/screen.md` and `clay/screen.md`: what each film shows, scene by scene.
 
