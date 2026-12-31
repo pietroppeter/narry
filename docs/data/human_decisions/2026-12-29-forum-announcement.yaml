@@ -150,3 +150,39 @@
   kind: design
   weight: own
   toward: play
+
+- at: 2026-12-31 14:16
+  phase: 7
+  about: posts
+  context: "Four snowflakes were drawn for the technical film, each from another amount of water in the air."
+  decision: "The third one, lighter and with more branches. The snow that settles at the bottom of the film looked dirty in grey, so it is white with a little blue."
+  kind: review
+  weight: own
+  toward: show
+
+- at: 2026-12-31 14:18
+  phase: 7
+  about: posts
+  context: "The snow of the film settled only towards the end, in front of an empty night."
+  decision: "It snows behind the code from the first second, and settles from then on. On the last screen the name moves up when the prompt comes, so that everything has room and starts at the same left edge."
+  kind: steer
+  weight: own
+  toward: show
+
+- at: 2026-12-31 14:21
+  phase: 7
+  about: posts
+  context: "The first scene of the film added two squares side by side, a choice from when their sum had to be found in the big array too."
+  decision: "The purple square goes in the top right corner, and the yellow view has another shape, so that the scene also shows broadcasting between two views."
+  kind: steer
+  weight: own
+  toward: show
+
+- at: 2026-12-31 14:24
+  phase: 7
+  about: posts
+  context: "Two versions of the film, with and without dark mountains in the background."
+  decision: "With the mountains, high on the left behind the code and low on the right behind the tiles, in the outline of a real mountain."
+  kind: chose
+  weight: own
+  toward: show
