@@ -198,7 +198,7 @@ const
     ("air", "Far things fade into the sky. This is the whole picture.")]
 
 func sunWords*(sun: int): string =
-  let what = if sun < -8: "night" elif sun < 0: "just under the horizon" elif sun < 8: "low" elif sun < 25: "morning" else: "high"
+  let what = if sun < -8: "night" elif sun < 0: "twilight" elif sun < 8: "low" elif sun < 25: "morning" else: "high"
   if sun < 0: &"{what}, <b>{-sun}°</b> below" else: &"{what}, <b>{sun}°</b>"
 
 func sunMarks(): seq[Mark] =
