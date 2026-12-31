@@ -1,7 +1,7 @@
 {
  "about": "What each release of narry took. Written by tools/effort.nim, whose first comment says how. Times are UTC. Pietro's part has totals only.",
  "counted": "2026-12-28T08:00",
- "commit": "11561f8",
+ "commit": "183ae01",
  "releases": [
   {
    "version": "0.1.0",
@@ -38,7 +38,16 @@
     "decisions": 180
    },
    "merged": 181,
-   "machine_minutes": 1798
+   "machine_minutes": 1798,
+   "checks": {
+    "wait": 1.2,
+    "computers": 3,
+    "minutes": 2.3,
+    "pull_runs": 379,
+    "pull_minutes": 1164,
+    "merge_runs": 181,
+    "merge_minutes": 634
+   }
   },
   {
    "version": "0.2.0",
@@ -75,7 +84,16 @@
     "decisions": 107
    },
    "merged": 105,
-   "machine_minutes": 5055
+   "machine_minutes": 5055,
+   "checks": {
+    "wait": 4.4,
+    "computers": 5,
+    "minutes": 15.1,
+    "pull_runs": 259,
+    "pull_minutes": 3417,
+    "merge_runs": 105,
+    "merge_minutes": 1617
+   }
   },
   {
    "version": "0.3.0",
@@ -111,7 +129,16 @@
     "decisions": 87
    },
    "merged": 114,
-   "machine_minutes": 11352
+   "machine_minutes": 11352,
+   "checks": {
+    "wait": 6.8,
+    "computers": 9,
+    "minutes": 29.4,
+    "pull_runs": 265,
+    "pull_minutes": 6477,
+    "merge_runs": 114,
+    "merge_minutes": 3291
+   }
   },
   {
    "version": "since",
@@ -147,7 +174,16 @@
     "decisions": 25
    },
    "merged": 11,
-   "machine_minutes": 967
+   "machine_minutes": 967,
+   "checks": {
+    "wait": 4.0,
+    "computers": 3,
+    "minutes": 5.3,
+    "pull_runs": 34,
+    "pull_minutes": 698,
+    "merge_runs": 12,
+    "merge_minutes": 112
+   }
   }
  ]
 }
