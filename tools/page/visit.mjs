@@ -40,11 +40,20 @@ const server = http.createServer((ask, answer) => {
   const url = `http://localhost:${server.address().port}/`;
   let close;
   if (who === 'safari') {
-    const driver = spawn('safaridriver', ['-p', '4545'], { stdio: 'inherit' });
-    await new Promise(f => setTimeout(f, 3000));
     const call = async (method, path, body) => (await (await fetch('http://localhost:4545' + path, { method, body: body && JSON.stringify(body), headers: { 'content-type': 'application/json' } })).json()).value;
-    const s = await call('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'safari' } } });
-    console.log('browser |', s.capabilities ? s.capabilities.browserName + ' ' + s.capabilities.browserVersion : JSON.stringify(s));
+    let driver, s;
+    for (let go = 1; go <= 3; go++) {                                     // seen on a fresh machine: Safari's first start took longer than safaridriver waits
+      driver = spawn('safaridriver', ['-p', '4545'], { stdio: 'inherit' });
+      await new Promise(f => setTimeout(f, 3000));
+      s = await call('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'safari' } } });
+      if (s.capabilities) break;
+      console.log(`safari did not start (${go} of 3) |`, JSON.stringify(s));
+      const gone = new Promise(f => driver.on('exit', f));
+      driver.kill();
+      await gone;
+    }
+    if (!s.capabilities) process.exit(1);
+    console.log('browser |', s.capabilities.browserName + ' ' + s.capabilities.browserVersion);
     await call('POST', `/session/${s.sessionId}/url`, { url });
     close = async () => { await call('DELETE', `/session/${s.sessionId}`); driver.kill(); };
   } else {
