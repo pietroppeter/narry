@@ -11,7 +11,7 @@ nb.usePage(section = "Review a page", title = "How to review a page · narry", h
            description = "Every page of narry's site can be commented on, in writing or by voice. How it works, and how to send your comments.")
 
 nbTitle "", "How to review a page", """
-Every page of this site has a button, *✎ Review*. It lets you comment on the page while you read it, in writing or by voice.
+Every page of this site has a pencil at its top, which stays in sight while you scroll. It lets you comment on the page while you read it, in writing or by voice.
 Then you copy all your comments with one press and send them to us in an issue.
 """
 
@@ -19,11 +19,11 @@ nbToc
 
 nbText: """
 You don't need to know the library well to help. It is useful to hear that a sentence is hard to follow, that a figure does not work on your phone, or that a step is missing.
-You can try everything on this page: it has the button too.
+You can try everything on this page: it has the pencil too.
 
 ## Comment in writing
 
-1. Press **✎ Review** at the top of the page, or at the bottom of the [home page](../). A small bar appears at the bottom of the screen.
+1. Press the **pencil** at the top of the page. A small bar appears at the bottom of the screen. Another press on the pencil closes the review.
 2. Select the words you want to comment on, and press **Comment ✓** in the bar.
 3. Write what should change, and why, and press **Done**.
 
@@ -64,8 +64,7 @@ nbNote """
 nbText: """
 ## If you review often
 
-While a review is open there is a box to tick at the top of the page, **✎ on every page**. It keeps a small *✎* on the screen, on every page of the site, so that you can start a review without going back to the top.
-It is only for your browser, and unticking the box removes it. The bar and the comment's box can be dragged to another place, and they stay there on the next page.
+The bar and the comment's box can be dragged to another place, and they stay there on the next page.
 
 A link that ends in `?review` opens the page with the review already open, such as [this page](?review).
 

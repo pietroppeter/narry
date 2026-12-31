@@ -30,7 +30,8 @@ const text = () => page.evaluate(() => navigator.clipboard.readText());
 // nothing floats over a page that is not being reviewed
 await page.goto(url);
 assert.equal(await page.isVisible('.rv-bar'), false, 'nothing floats');
-await page.tap('.rv-toggle');
+const pencil = '[data-review-button]';   // in the header, which is always in sight
+await page.tap(pencil);
 assert.ok(await page.isVisible(does('add'))); await shot('1-open');
 assert.equal(await page.isVisible(does('export')), false, 'nothing to export yet');
 
@@ -59,17 +60,9 @@ await drag({ x: before.x + 20, y: before.y + 20 }, 0, -300);
 assert.ok(Math.abs((await box('.rv-bar')).y - before.y + 300) < 4 && await page.isVisible(does('add')), 'the bar moved and is still open');
 await page.reload();
 assert.ok(Math.abs((await box('.rv-bar')).y - before.y + 300) < 30, 'it is where it was left');
-await page.tap(does('mode')); assert.equal(await page.isVisible('.rv-bar'), false, 'closed, nothing is left'); await shot('3-closed');
+assert.equal(await page.locator(does('mode')).count(), 0, 'one button is enough'); await page.tap(pencil); assert.equal(await page.isVisible('.rv-bar'), false, 'closed, nothing is left'); await shot('3-closed');
 await page.reload(); assert.equal(await page.isVisible('.rv-bar'), false, 'nor on the next visit');
-await page.evaluate(() => scrollTo(0, 0)); assert.equal(await page.isVisible('.rv-keep'), false); await page.tap('.rv-toggle');
-
-// the small ✎ on every page, for a browser that ticks the box, until it is ticked off
-await page.tap('.rv-keep'); await shot('3-keep'); await page.tap(does('mode'));
-const small = await box('.rv-bar'); assert.ok(small.width < 60, 'only ✎'); await shot('3-small');
-await page.reload(); await page.tap(does('mode')); assert.ok(await page.isVisible(does('add')), '✎ opens the review');
-await page.evaluate(() => scrollTo(0, 0)); await page.tap('.rv-keep'); await page.tap(does('mode'));
-assert.equal(await page.isVisible('.rv-bar'), false, 'ticked off, it is gone');
-await page.tap('.rv-toggle');
+await page.evaluate(() => scrollTo(0, 2000)); await page.tap(pencil); assert.ok(await page.isVisible(does('add')), 'the pencil is in sight far down the page');
 
 // a comment that an older revision left behind, never copied
 await page.evaluate(() => {
@@ -95,8 +88,8 @@ const was = await told(); await drag({ x: p2.x + 60, y: p2.y + 12 }, 90, 27); aw
 assert.equal(await page.locator('.rv-dot').count(), 2); assert.notEqual(await told(), was, 'a dragged square is about other words');
 const moved = await box('.rv-dot >> nth=1'); await page.touchscreen.tap(moved.x + 22, moved.y + 22);
 assert.equal(await page.locator('.rv-dot').count(), 1);
-await page.evaluate(() => document.querySelector('.rv-keep').click()); await page.evaluate(() => document.querySelector('.rv-keep').click());
-assert.equal(await page.locator('.rv-dot').count(), 1, 'the review mode’s own buttons are not noted');
+await page.tap('.tool.look'); await page.tap('.tool.look');
+assert.equal(await page.locator('.rv-dot').count(), 1, 'the buttons of the header are not noted');
 await hear('I like the top, but this title is long.', true);
 await page.evaluate(() => window.voices.at(-1).onend()); await rest(300);
 assert.equal(await page.evaluate(() => window.voices.length), 2, 'it listens again after it stopped');

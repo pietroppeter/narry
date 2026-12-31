@@ -28,10 +28,6 @@ body.rv-on .rv-only { display: block; }
 .rv-toggle { font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 0;
   min-height: 44px; padding: 0 .8rem; cursor: pointer; }
 .rv-toggle[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 -3px 0 var(--secondary); }
-.rv-doors { display: inline-flex; white-space: nowrap; }
-.rv-keep { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 .8rem; border: 1px solid var(--ink); border-left: 0; color: var(--ink); cursor: pointer; }
-.rv-keep[hidden] { display: none; }
-.rv-keep input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--ink); }
 body.rv-on { padding-bottom: 5rem; }
 mark.rv-mark { background: var(--secondary-soft); color: inherit; box-shadow: 0 2px 0 var(--secondary); cursor: pointer; }
 mark.rv-mark.rv-current { background: var(--secondary); }
@@ -39,8 +35,6 @@ mark.rv-mark.rv-current { background: var(--secondary); }
 .rv-bar { position: fixed; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; width: max-content;
   max-width: calc(100vw - 20px); background: var(--paper); border: 1px solid var(--ink); font: 400 15px/1.2 var(--font); touch-action: none; cursor: grab;
   -webkit-user-select: none; user-select: none; }
-.rv-bar.rv-small { opacity: .75; }
-.rv-bar.rv-small > :not([data-do="mode"]) { display: none; }
 .rv-bar button { font: inherit; color: var(--ink); background: transparent; border: 0; border-radius: 0; min-height: 44px; min-width: 44px;
   padding: 0 .65rem; cursor: pointer; white-space: nowrap; touch-action: none; }
 .rv-bar button[data-do="mode"] { font-size: 1.2rem; padding: 0; }

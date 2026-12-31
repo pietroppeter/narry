@@ -1186,7 +1186,8 @@ nbSave
 - Every page shows its own notebook, folded in the footer, and the pin: `usePage` does it.
 - A figure's program is named on a line that starts with `nbAppScript "`: `docs/scripts.nim` finds it there and compiles them all at once, before the pages.
 - **The header is one line, on a phone too** (Pietro, 27 December 2026): the mark and the name (the way home), the part of the site (`section`, a word or
-  two, at most as long as *Nim 2 and Nimony*), the mode switch and GitHub. No page says that it is dated or kept up to date.
+  two, at most as long as *Nim 2 and Nimony*), then an icon each for the contents, the review mode, the light or dark mode and GitHub. It stays in sight while the page scrolls (Pietro, 31 December 2026), so
+  `scroll-padding-top` in `docs/theme.nim` keeps what a link leads to under it, and a title needs no way back to the contents. No page says that it is dated or kept up to date.
 - **The page *The look*** (`docs/look.nim`; Pietro, 28 December 2026) shows the colours, the typefaces, every block and every part that figures share, each at work. A new block of `docs/blocks.nim` gets its
   place there in the same pull request, or the page does not build; so does a new shared part of figures.
 - **A figure takes its controls from `docs/figures/controls.nim`** and never draws its own: `slider` (with `marks`, the small buttons that hang from the values they name, and `steps` for − and +), `sliderLine` where there are several,
@@ -1208,7 +1209,7 @@ nbSave
 ## Review mode
 
 - Every page has it (`usePage`, `usePost`): *Page revision N · edited D* under the lede,
-  and **✎ Review** beside it. The revision is the number of commits that changed the page's source,
+  and a pencil in the header, always in sight, opens and closes it (`data-review-button`; a page without such a button gets **✎ Review** beside the revision). The revision is the number of commits that changed the page's source,
   so CI checks out the whole history. Say *page revision* wherever a reader sees it: *version* is
   the library's (Pietro, 25 December 2026).
 - A page can name the library beside it, *Written for narry 0.1.0*:
@@ -1221,8 +1222,7 @@ nbSave
 - **Talk** (Pietro, 29 December 2026), in the same bar: he speaks, scrolls and taps, and the export says what he said, what was on the screen and what each tap was.
   It is `docs/assets/talk.js`, which knows nothing of narry nor of the review mode, so that it can move to nimib: keep it so.
 - The bar and the comment's box float, can be dragged, and are placed in what is really in sight (`movable`): on a phone the keyboard covers half the page and Safari
-  pushes what is fixed at its top out of sight. Nothing floats over a page that is not being reviewed, except in a browser where
-  *✎ on every page*, beside the button of an open review, was ticked: it is off for every reader.
+  pushes what is fixed at its top out of sight. Nothing floats over a page that is not being reviewed.
 - A link to `page/?review` opens the page with its review open: use it for a preview Pietro is to comment on.
 - The page *How to review a page* (`docs/reviewing.nim`) explains all this to a reader, and the home page's *I like it, what now?* links it. A review is sent as a GitHub issue (Pietro, 29 December 2026). A change to the review mode changes that page too.
 - **Export copies everything in one press** (Pietro, 29 December 2026): no window opens, and he edits the text where he pastes it. *Clear* then appears, to empty the page. What an older revision of the page left in the browser and was never copied comes along.

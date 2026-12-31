@@ -176,11 +176,11 @@
   // part: mode
   // Reading is the default: no bar, no marks, nothing of the review mode but its version line,
   // *Page revision 12 · edited 10 Nov 2026* (and *Written for narry 0.1.0*, on a page that
-  // names its library), and one button beside it, Review, under the lede or the
-  // title (or where the page put `.rv-enter`). It opens the review mode, and closes it. Blocks
+  // names its library), under the lede or the title (or where the page put `.rv-enter`), and one
+  // button, which opens the review mode and closes it. A page puts it where it wants, with the attribute
+  // `data-review-button`, such as in a header that is always in sight; without one, it stands beside the version line. Blocks
   // that only matter while reviewing (`.rv-only`) show only then. Nothing floats over a page
-  // that is not being reviewed, unless this browser asked for it: while a review is open, a box to
-  // tick beside the button keeps a small ✎ on every page of the site, to open a review from anywhere.
+  // that is not being reviewed.
   var slot = document.querySelector('.rv-enter');
   if (!slot) {
     slot = document.createElement('p');
@@ -200,38 +200,24 @@
       line.insertAdjacentElement('afterend', library);
     }
   }
-  var toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.className = 'rv-toggle';
-  var doors = document.createElement('span');   // the button and, while a review is open, the box to tick: one block
-  doors.className = 'rv-doors';
-  doors.setAttribute('data-no-talk', '');
-  slot.appendChild(doors);
-  doors.appendChild(toggle);
+  var toggle = document.querySelector('[data-review-button]'), own = !toggle;   // the page's own button, or one beside the version
+  if (own) {
+    toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'rv-toggle';
+    slot.appendChild(toggle);
+  }
+  toggle.hidden = false;
+  toggle.setAttribute('data-no-talk', '');
   toggle.addEventListener('click', function () { setMode(!on); });
-  var PENCIL = 'nimib-review-pencil', pencil = false;
-  try { pencil = localStorage.getItem(PENCIL) === '1'; } catch (e) {}
-  var keep = document.createElement('label');
-  keep.className = 'rv-keep';
-  keep.innerHTML = '<input type="checkbox"> ✎ on every page';
-  doors.appendChild(keep);
-  keep.firstChild.checked = pencil;
-  keep.firstChild.addEventListener('change', function () {
-    pencil = keep.firstChild.checked;
-    try { if (pencil) localStorage.setItem(PENCIL, '1'); else localStorage.removeItem(PENCIL); } catch (e) {}
-  });
   function setMode(open) {
     on = open;
     remember(on);
     document.body.classList.toggle('rv-on', on);
-    toggle.textContent = on ? 'Close review' : '✎ Review';
+    if (own) toggle.textContent = on ? 'Close review' : '✎ Review';
+    else { toggle.title = on ? 'Close review' : 'Review this page'; toggle.setAttribute('aria-label', toggle.title); }
     toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
-    keep.hidden = !on;
-    bar.hidden = !on && !pencil;
-    bar.classList.toggle('rv-small', !on);
-    var b = bar.querySelector('[data-do="mode"]');
-    b.textContent = on ? '×' : '✎';
-    b.setAttribute('aria-label', on ? 'Close review' : 'Review this page');
+    bar.hidden = !on;
     if (on) drawAll(); else { if (talker && talker.listening()) talker.stop(); leave(); unmarkAll(); pending = null; }
     show();
   }
@@ -294,7 +280,7 @@
 
   // part: bar
   // A small bar floats over the page, at the bottom right until it is moved.
-  // Closed, it is ✎ or nothing. Open: × closes the review, *Note* writes one on the whole page (*Comment ✓* on the words
+  // It is there only while the review is open: *Note* writes one on the whole page (*Comment ✓* on the words
   // selected), Talk listens, the count opens the first comment, and Export, there when there is
   // something to export, copies everything at once; after it, Clear can empty the page for the next round. A selection is kept as soon as it is made, because tapping a button can clear it.
   var bar = document.createElement('div');
@@ -304,7 +290,7 @@
   bar.setAttribute('aria-label', 'Review mode');
   bar.innerHTML =
     '<span class="rv-heard" aria-live="polite"></span>' +
-    '<button type="button" data-do="mode" aria-label="Close review">×</button>' +
+    (own ? '<button type="button" data-do="mode" aria-label="Close review">×</button>' : '') +   // a button of the page's own closes it too
     '<button type="button" data-do="add" class="rv-add">Note</button>' +
     '<button type="button" data-do="language" class="rv-while"></button>' +
     '<button type="button" data-do="told" class="rv-while">OK</button>' +

@@ -141,10 +141,9 @@ func headingsOf*(markdownText: string): seq[(int, string)] =
 func unescapeHtml(s: string): string =
   s.multiReplace(("&lt;", "<"), ("&gt;", ">"), ("&quot;", "\""), ("&#39;", "'"), ("&amp;", "&"))
 
-func addHeadingIds(html: string, up = false, numbered = false): string =
+func addHeadingIds(html: string, numbered = false): string =
   ## `<h2>Text</h2>` becomes `<h2 id="text">Text</h2>`, with a link to itself, which copies its own
-  ## address when it is pressed (`bodyScript`); on a page with contents (`up`), also a
-  ## way back to them, and its number on a `numbered` page: all drawn by CSS, so the heading's
+  ## address when it is pressed (`bodyScript`), and its number on a `numbered` page: both drawn by CSS, so the heading's
   ## text stays the same for anchors and quotes. An `h2` keeps its three tiles, so its number is
   ## drawn in an empty span after them.
   result = html
@@ -162,8 +161,7 @@ func addHeadingIds(html: string, up = false, numbered = false): string =
       let id = slugify(unescapeHtml(stripInline(inner)))
       res.add result[i ..< a] & "<" & tag & (if numbered: " class=\"numbered\"" else: "") & " id=\"" & id & "\">" &
         (if numbered and tag == "h2": "<span class=\"num\"></span>" else: "") & inner &
-        "<a class=\"here\" href=\"#" & id & "\" aria-label=\"Copy the link to this section\" title=\"Copy the link to this section\"></a>" &
-        (if up: "<a class=\"up\" href=\"#contents\" aria-label=\"Back to the contents\"></a>" else: "") & close
+        "<a class=\"here\" href=\"#" & id & "\" aria-label=\"Copy the link to this section\" title=\"Copy the link to this section\"></a>" & close
       i = b + close.len
     res.add result[i .. ^1]
     result = res
@@ -254,7 +252,7 @@ newNbBlock(NbToc):
       &"""<nav class="toc{sort}" id="contents" aria-label="{blk.title}"><p class="toc-title">{blk.title}</p><ol>{items}</ol></nav>"""
 
 proc addToc*(nb: var Nb, title = "Contents", numbered = false, foldable = true, folded = false) =
-  nb.doc.context["toc"] = %true   # the headings get their arrow back to it (`addHeadingIds`)
+  nb.doc.context["toc"] = %true   # the header gets its way to them (`pageHeader`)
   if numbered: nb.doc.context["numbered"] = %true
   nb.add newNbToc(title = title, numbered = numbered, foldable = foldable, folded = folded)
 
@@ -1248,8 +1246,8 @@ const bodyScript = """<script>
   if (!b) return;
   function show() {
     var dark = root.dataset.look === 'dark';
-    b.textContent = dark ? '☀' : '☾';
-    b.setAttribute('aria-label', dark ? 'Switch to the light look' : 'Switch to the dark look');
+    b.title = dark ? 'Switch to the light look' : 'Switch to the dark look';
+    b.setAttribute('aria-label', b.title);
   }
   b.hidden = false;
   b.addEventListener('click', function () {
@@ -1305,12 +1303,12 @@ const bodyScript = """<script>
 </script>"""
 
 func pageText(blk: JsonNode, nb: Nb): string =
-  wrapTables(highlightFences(swatchCodes(addHeadingIds(markdownToHtml(blk{"text"}.getStr), nb.doc.context{"toc"}.getBool,
-                                                nb.doc.context{"numbered"}.getBool))))
+  wrapTables(highlightFences(swatchCodes(addHeadingIds(markdownToHtml(blk{"text"}.getStr), nb.doc.context{"numbered"}.getBool))))
 
 func pageHeader(blk: JsonNode, nb: Nb): string =
-  ## One line: the mark and the name, a link home on every page but home; the part of the site,
-  ## a link to its page when the page is inside it (a post); the mode switch and GitHub.
+  ## One line, always in sight: the mark and the name, a link home on every page but home; the part of the site,
+  ## a link to its page when the page is inside it (a post); then an icon each for the contents, on a page that has them,
+  ## the review mode (`assets/review.js` finds its button), the light or the dark mode, and GitHub.
   let c = nb.doc.context
   func linked(class, href, inner: string): string =
     if href.len > 0: &"""<a class="{class}" href="{href}">{inner}</a>"""
@@ -1319,7 +1317,11 @@ func pageHeader(blk: JsonNode, nb: Nb): string =
   "<header>\n<nav class=\"masthead\">" &
     linked("wordmark", c{"home_href"}.getStr, wordmarkSvg & libraryName) &   # the mark: four tiles, a 2 by 2 array (theme.nim)
     (if section.len > 0: linked("section", c{"section_href"}.getStr, esc(section)) else: "") &
-    &"""<span class="grow"></span><button type="button" class="look" hidden>☾</button><a class="repo" href="{repoUrl}">GitHub</a></nav>""" &
+    "<span class=\"grow\"></span>" &
+    (if c{"toc"}.getBool: """<a class="tool contents" href="#contents" title="Contents" aria-label="Contents"></a>""" else: "") &
+    (if c{"review"}.getBool: """<button type="button" class="tool review" data-review-button hidden></button>""" else: "") &
+    """<button type="button" class="tool look" hidden></button>""" &
+    &"""<a class="tool repo" href="{repoUrl}" title="GitHub" aria-label="The repository on GitHub"></a></nav>""" &
     "\n</header>"
 
 # ------------------------------------------------------------------------------------ built with
@@ -1491,10 +1493,9 @@ proc usePage*(nb: var Nb, section = "", title = "", description = "",
               homeHref = "", sectionHref = "", review = true,
               reviewPage = "", markdown = "", library = "") =
   ## The page: the look (`theme.nim`), the header, in one line (the wordmark,
-  ## `section`, the part of the site the page belongs to, in a word or two, the mode switch and
-  ## GitHub), and the footer. `homeHref` makes the wordmark the way home, and `sectionHref` the
+  ## `section`, the part of the site the page belongs to, in a word or two, and the icons of `pageHeader`), and the footer. `homeHref` makes the wordmark the way home, and `sectionHref` the
   ## section a link, for a page inside it. Every page has the review mode
-  ## (`review.nim`): its version line under the lede and **✎ Review**; `review = false` leaves
+  ## (`review.nim`): its version line under the lede and its button in the header; `review = false` leaves
   ## it out, `reviewPage` keeps the key its comments are stored under when the file is renamed.
   ## `library`, such as `"narry " & narryVersion`, adds *Written for narry 0.1.0* beside
   ## the page's revision, on a page that sets it.
@@ -1514,6 +1515,7 @@ proc usePage*(nb: var Nb, section = "", title = "", description = "",
     nb.doc.context["source_path"] = %file.relativePath(repoDir).replace('\\', '/')
   for (key, value) in [("section", section), ("section_href", sectionHref), ("home_href", homeHref)]:
     nb.doc.context[key] = %value
+  nb.doc.context["review"] = %review
   nb.doc.context["numbered"] = %true   # every section of every page has its number: Roadmap, section 2.1
   nb.backend.partials["header"] = pageHeader
   nb.backend.partials["footer"] = pageFooter
