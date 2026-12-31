@@ -1,10 +1,10 @@
 #!/bin/bash
 # Makes the film: bash make.sh verify | still f600 | render
-#   MOUNTAIN=Hills (or Domes, Slope, Peaks, Giant, Needles, Monviso) NARRY=<narry checkout> BLOODSHOT=<Bloodshot checkout, setup done, src/package.blood linking nimfilm> LIB=<folder of libnimfilm.a> BLOOD_CC=<clang 16 or later>
+#   MOUNTAIN=First (or Hills, Domes, Slope, Peaks, Giant, Needles, Monviso) NARRY=<narry checkout> BLOODSHOT=<Bloodshot checkout, setup done, src/package.blood linking nimfilm> LIB=<folder of libnimfilm.a> BLOOD_CC=<clang 16 or later>
 # Needs Nim 2.4 and, on a Mac, no FFmpeg for Bloodshot itself; ffmpeg only makes the small MP4 and the poster.
 set -eu
 cd "$(dirname "$0")"; here=$PWD; mkdir -p out
-nim c --app:staticlib --noMain --mm:arc -d:release -d:Mountain="${MOUNTAIN:-Hills}" --hints:off --warnings:off --path:"$NARRY/src" --path:"$NARRY/docs/devlog/data" --nimcache:out/cache -o:"$LIB/libnimfilm.a" tiles.nim
+nim c --app:staticlib --noMain --mm:arc -d:release -d:Mountain="${MOUNTAIN:-First}" --hints:off --warnings:off --path:"$NARRY/src" --path:"$NARRY/docs/devlog/data" --nimcache:out/cache -o:"$LIB/libnimfilm.a" tiles.nim
 cp nimfilm.blood "$BLOODSHOT/src/examples/flagship/nimfilm.blood"
 cd "$BLOODSHOT"
 rm -f target/nimfilm

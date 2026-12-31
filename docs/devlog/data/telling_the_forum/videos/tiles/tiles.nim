@@ -298,7 +298,7 @@ proc lerp(a, b: (float, float); u: float): (float, float) = (a[0] + (b[0] - a[0]
 
 const
   Grain = 6.0                 ## how wide a tile of the settled snow is
-  Mountain {.strdefine.} = "Hills"
+  Mountain {.strdefine.} = "First"
 let
   white = rgb(0xF6, 0xF9, 0xFC)      # fresh snow by night: white, and a little blue in its own shade, never grey
   snowBlue = rgb(0x9F, 0xC6, 0xE4)
@@ -331,8 +331,18 @@ proc rounded(tops: openArray[(float, float, float)]; seed: int): seq[float] =
     var up = 0.0
     for (at, high, wide) in tops: up += pow(high * exp(-pow((k.float - at) / wide, 2)), 3)       # the higher one wins, and the valley between two stays soft
     result.add clamp(pow(up, 1 / 3) + 0.018 * sin(k.float / 6.5 + p) + 0.010 * sin(k.float / 2.9 + q), 0.02, 1.0)
+proc simple(tops: openArray[(float, float, float)]; lowest: float; layer: int): seq[float] =
+  ## Plain mountains: each is (where, how high, how steep), all in points of the screen, with a little roughness.
+  for k in 0 ..< 160:
+    let x = 960 - k.float * 6
+    var up = lowest
+    for (at, high, slope) in tops: up = max(up, high - abs(k.float * 6 - at) * slope)
+    let rough = 7 * sin(x / 23 + 2 * layer.float) + 5 * sin(x / 9.7) + 8 * rnd(k, 50 + layer)
+    result.add(if layer == 0: (up + rough) / 285 else: (up + rough - 34) / 170)
 let (farRidge, nearRidge) =
   case Mountain
+  of "First": (simple([(150.0, 236.0, 0.95), (268.0, 176.0, 0.8), (380.0, 196.0, 0.9), (560.0, 150.0, 0.6), (850.0, 168.0, 0.75)], 74, 0),
+               simple([(-15.0, 128.0, 0.42), (190.0, 96.0, 0.36), (400.0, 112.0, 0.4), (710.0, 92.0, 0.36), (970.0, 118.0, 0.42)], 52, 1))
   of "Hills": (rounded([(-4.0, 0.52, 26.0), (38.0, 0.74, 25.0), (76.0, 0.46, 20.0), (112.0, 0.36, 24.0), (150.0, 0.44, 22.0)], 4),
                rounded([(8.0, 0.52, 30.0), (62.0, 0.40, 30.0), (104.0, 0.20, 24.0), (150.0, 0.30, 30.0)], 9))
   of "Domes": (rounded([(4.0, 0.60, 15.0), (30.0, 0.86, 17.0), (56.0, 0.66, 15.0), (80.0, 0.42, 16.0), (112.0, 0.34, 20.0), (146.0, 0.42, 18.0)], 7),
