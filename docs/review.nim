@@ -96,6 +96,15 @@ dialog.rv-sheet[open] { animation: rv-down .2s ease-out; }
 .rv-bar.rv-talking > :not(.rv-heard):not(.rv-while):not([data-do="talk"]) { display: none; }
 .rv-bar.rv-talking { width: min(22rem, calc(100vw - 20px)); flex-wrap: nowrap; }
 .rv-bar .rv-heard { flex: 1; padding: .4rem 0 .4rem .7rem; line-height: 1.3; }
+.rv-bar.rv-deaf { border-width: 3px; border-color: var(--warning); }
+.rv-bar.rv-deaf .rv-heard { font-weight: 700; }
+.rv-bar .rv-ask { font-weight: 700; border-right: 1px solid var(--line); }
+dialog.rv-help { width: min(26rem, calc(100vw - 2rem)); margin: auto; border: 1px solid var(--ink); }
+dialog.rv-help h2 { margin: 0 0 .6rem; padding: 0; border: 0; font-size: 1.3rem; }
+dialog.rv-help p, dialog.rv-help ul { margin: 0 0 .8rem; }
+dialog.rv-help ul { padding-left: 1.2rem; }
+dialog.rv-help li { margin: 0 0 .4rem; }
+dialog.rv-help .rv-actions { align-items: center; justify-content: space-between; }
 .rv-bar .rv-stop { background: var(--ink); color: var(--paper); font-weight: 700; }
 body.rv-pointing { touch-action: manipulation; }
 .rv-dot { --tap: var(--primary, var(--primary-text)); position: absolute; z-index: 40; width: 44px; height: 44px; margin: -22px 0 0 -22px;
@@ -157,9 +166,9 @@ proc gitVersion*(file: string): ReviewVersion =
       return reviewVersion(log.strip.splitLines, dirty = status.strip.len > 0)
   reviewVersion([], source = (if fileExists(file): readFile(file) else: file))
 
-func reviewTag*(page, title, source: string, v: ReviewVersion, library = ""): string =
+func reviewTag*(page, title, source: string, v: ReviewVersion, library = "", help = ""): string =
   ## The settings the script reads: an empty `<div id="review">` with them as data attributes.
-  let written = if library.len > 0: &" data-library=\"{esc(library)}\"" else: ""
+  let written = (if library.len > 0: &" data-library=\"{esc(library)}\"" else: "") & (if help.len > 0: &" data-help=\"{esc(help)}\"" else: "")
   &"""<div id="review" hidden data-page="{esc(page)}" data-title="{esc(title)}" data-source="{esc(source)}" """ &
     &"""data-version="{esc(v.number)}" data-commit="{esc(v.commit)}" data-updated="{esc(v.updated)}" data-talk-languages="{talkLanguages}"{written}></div>"""
 
@@ -171,9 +180,10 @@ newNbBlock(NbReview):
   commit: string
   updated: string
   library: string    ## the library and its version, or ""
+  help: string       ## the address of a page that explains the review mode, or ""
   script: string     ## the script's address, or "" to inline it
   toHtml:
-    reviewTag(blk.page, blk.title, blk.source, ReviewVersion(number: blk.number, commit: blk.commit, updated: blk.updated), blk.library) &
+    reviewTag(blk.page, blk.title, blk.source, ReviewVersion(number: blk.number, commit: blk.commit, updated: blk.updated), blk.library, blk.help) &
       (if blk.script.len > 0: &"""<script src="{esc(blk.script.replace("review.js", "talk.js"))}" defer></script><script src="{esc(blk.script)}" defer></script>"""
        else: "<script>\ndocument.addEventListener('DOMContentLoaded', function () {\n" & talkJs & reviewJs & "});\n</script>")
 
@@ -196,7 +206,7 @@ proc reviewSettings*(file, root: string, title: string, page = "", source = ""):
   ReviewSettings(page: (if page.len > 0: page else: source), source: source, title: title)
 
 proc review*(nb: var Nb, page = "", title = "", source = "", script = "", css = true,
-             library = "") =
+             library = "", help = "") =
   ## See `nbReview`. `css = false` leaves the styles out, for a site that puts `reviewCss` in
   ## its shared style sheet.
   let file = nb.doc.thisFile.string
@@ -207,7 +217,7 @@ proc review*(nb: var Nb, page = "", title = "", source = "", script = "", css = 
     nb.doc.context["stylesheet"] = %(nb.doc.context["stylesheet"].getStr & "\n<style>\n" & reviewCss & "</style>")
   nb.add newNbReview(page = s.page, title = s.title, source = s.source,
                      number = v.number, commit = v.commit, updated = v.updated,
-                     library = library, script = script)
+                     library = library, help = help, script = script)
 
 template nbReview*(tpage = "", ttitle = "", tsource = "", tscript = "", tlibrary = "") =
   ## The review mode on this page. Reading is the default: the page shows its version, from git

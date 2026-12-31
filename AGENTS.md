@@ -1208,8 +1208,9 @@ nbSave
 
 ## Review mode
 
+- **Its name is Bubble Star** (Pietro, 31 December 2026), after the bubble with an asterisk that opens it. A reader meets that name on the pages; *a review* is what a reader writes and sends.
 - Every page has it (`usePage`, `usePost`): *Page revision N · edited D* under the lede,
-  and a pencil in the header, always in sight, opens and closes it (`data-review-button`; a page without such a button gets **✎ Review** beside the revision). The revision is the number of commits that changed the page's source,
+  and a speech bubble with an asterisk in the header (Pietro, 31 December 2026: anything you want to say), always in sight, opens and closes it (`data-review-button`; a page without such a button gets **✎ Review** beside the revision). The revision is the number of commits that changed the page's source,
   so CI checks out the whole history. Say *page revision* wherever a reader sees it: *version* is
   the library's (Pietro, 25 December 2026).
 - A page can name the library beside it, *Written for narry 0.1.0*:
@@ -1221,6 +1222,9 @@ nbSave
   a few words away from what he meant: the list of taps under the text says what was tapped. What is not clear after that is a question to him, not a guess.
 - **Talk** (Pietro, 29 December 2026), in the same bar: he speaks, scrolls and taps, and the export says what he said, what was on the screen and what each tap was.
   It is `docs/assets/talk.js`, which knows nothing of narry nor of the review mode, so that it can move to nimib: keep it so.
+  On an iPhone Safari may say that the microphone started and then give no words, with no error (reported to WebKit as bug 321436). Talk tries a new recogniser after 5 seconds, warns in the bar, and writes in the export
+  what each one said (*try 1: start audiostart*). Read that line first when words are missing.
+- **The ? in the bar opens a small window that says what the review is** (Pietro, 31 December 2026), with a link to the page *How to review a page*. It opens by itself the first time a review is opened in a browser, and never again.
 - The bar and the comment's box float, can be dragged, and are placed in what is really in sight (`movable`): on a phone the keyboard covers half the page and Safari
   pushes what is fixed at its top out of sight. Nothing floats over a page that is not being reviewed.
 - A link to `page/?review` opens the page with its review open: use it for a preview Pietro is to comment on.

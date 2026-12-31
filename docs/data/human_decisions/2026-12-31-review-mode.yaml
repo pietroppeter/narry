@@ -1,0 +1,33 @@
+# The review mode explains itself, and has a symbol of its own.
+- at: 2026-12-31 09:56
+  phase: 7
+  about: look
+  context: "The first time somebody opens a review, a small bar appears at the bottom right, and nothing says what it is."
+  decision: "A question mark in the bar opens a small window with a brief explanation and a link to the page that explains the review mode."
+  kind: design
+  weight: own
+  source: 1k4cnHpxtpvjrmRonTUxrv
+- at: 2026-12-31 09:56
+  phase: 7
+  about: look
+  context: "We proposed that the window opens by itself the first time a review is opened."
+  decision: "Yes, the first time, and after that it stays off."
+  kind: design
+  weight: ok
+  source: StgoJn18jTw4EuzHgPws2w
+- at: 2026-12-31 10:00
+  phase: 7
+  about: look
+  context: "The review was opened by a pencil, which suggests editing. He saw six signs that could go in a speech bubble."
+  decision: "A speech bubble with an asterisk: it can mean anything a reader wants to say, and will still fit when feedback can be sent to GitHub from the page."
+  kind: design
+  weight: chose
+  source: 56tJ9owcKYvCoW5bftNQq8
+- at: 2026-12-31 10:26
+  phase: 7
+  about: docs
+  context: "He tried a copy of the site with the new symbol, the bubble with an asterisk. The review mode had no name of its own."
+  decision: "The symbol is good, and the review mode is called Bubble Star. The name is to be in the small window that explains it."
+  kind: steer
+  weight: own
+  source: TSi5KWCGLhQRAEjRN8Mf7a

@@ -476,7 +476,7 @@ A screenshot of any page therefore shows where it was taken. Four icons follow:
 nbBarIcons
 
 nbText: """
-In the review mode a reader selects words, comments on them, and copies all the comments at once.
+In Bubble Star, the review mode, a reader selects words, comments on them, and copies all the comments at once.
 
 A link to a section stops just below the bar, so its title is not hidden.
 

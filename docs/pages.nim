@@ -37,7 +37,7 @@ const sitePages* = [
   SitePage(group: "Follow the work", title: "Ideas", href: "ideas/", kind: nkReference,
            what: "What we could do and have not started, for the library, for fun and for this site: where each idea comes from, and what speaks for it and against it."),
   SitePage(group: "Follow the work", title: "How to review a page", href: "review-a-page/", kind: nkReference,
-           what: "Every page of this site can be commented on, in writing or by voice. How to do it, and where to send your comments."),
+           what: "Every page of this site can be commented on with Bubble Star, in writing or by voice. How to do it, and where to send your comments."),
   SitePage(group: "How it is made", title: "Decisions", href: "decisions/", kind: nkDone,
            what: "The design choices behind narry: for each one, what we chose, why, and what follows from it."),
   SitePage(group: "How it is made", title: "Human decisions", href: "human-decisions/", kind: nkDone,

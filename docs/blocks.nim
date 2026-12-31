@@ -1306,7 +1306,7 @@ const bodyScript = """<script>
 (function () {
   // the link after the title of a section copies its address, and the page stays where it is
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a.here');
+    var a = !e.defaultPrevented && e.target.closest && e.target.closest('a.here');   // in Bubble Star, a link is pointed at, not pressed
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     var address = location.href.split(/[?#]/)[0] + a.getAttribute('href');
@@ -1358,7 +1358,7 @@ newNbBlock(NbBarIcons):
   toHtml:
     const icons = [
       ("contents", "Contents", "goes to the contents of the page. A page without contents does not have it."),
-      ("review", "Pencil", "opens the review mode, and closes it. It is dark while the review is open."),
+      ("review", "Bubble Star", "opens the review mode, which has the same name, and closes it. It is dark while the review is open."),
       ("look", "Moon or sun", "changes to the dark mode, or back to the light one."),
       ("repo", "GitHub", "leads to the repository.")]
     var items = ""
@@ -1535,6 +1535,12 @@ proc agentLinks(pageFile, markdown: string): string =
   if markdown.len > 0:
     result.add &"""<link rel="alternate" type="text/markdown" href="{markdown}">""" & "\n"
 
+proc reviewHelp(nb: Nb): string =
+  ## Where the small window of Bubble Star, the review mode, leads: the page of this site that explains it, or the address of another site.
+  when "://" in reviewHelpUrl: reviewHelpUrl
+  elif singleFile: siteUrl & reviewHelpUrl
+  else: relativePath(docsDir / reviewHelpUrl, absolutePath(nb.doc.filename).parentDir).replace('\\', '/')
+
 proc usePage*(nb: var Nb, section = "", title = "", description = "",
               homeHref = "", sectionHref = "", review = true,
               reviewPage = "", markdown = "", library = "") =
@@ -1568,7 +1574,7 @@ proc usePage*(nb: var Nb, section = "", title = "", description = "",
   nb.backend.partials["nbText"] = pageText
   nb.backend.partials["left"] = emptyPartial
   nb.backend.partials["right"] = emptyPartial
-  if review: nb.review(page = reviewPage, script = sharedReviewScript(nb), css = false, library = library)
+  if review: nb.review(page = reviewPage, script = sharedReviewScript(nb), css = false, library = library, help = reviewHelp(nb))
 
 func longDate*(p: Post): string =
   ## `12 November 2026`

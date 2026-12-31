@@ -12,9 +12,9 @@ const page = await context.newPage(), errors = [];
 page.on('pageerror', e => errors.push(e.message));
 await context.addInitScript(() => {
   window.voices = [];
-  window.SpeechRecognition = window.webkitSpeechRecognition = class {
+  window.SpeechRecognition = window.webkitSpeechRecognition = class extends EventTarget {
     // window.mute: what an iPhone may do from the second start on, no start, no words, no error and no end
-    start() { window.voices.push(this); this.res = []; this.mute = window.mute; if (!this.mute) setTimeout(() => this.onstart?.(), 20); }
+    start() { window.voices.push(this); this.res = []; this.mute = window.mute; if (!this.mute) setTimeout(() => { this.dispatchEvent(new Event('start')); this.onstart?.(); }, 20); }
     stop() { if (!this.mute && !window.endless) setTimeout(() => this.onend?.(), 50); }
     abort() { this.gone = true; if (!this.mute) setTimeout(() => this.onend?.(), 20); }
     hear(i, transcript, isFinal) { this.res[i] = Object.assign([{ transcript }], { isFinal }); this.onresult({ resultIndex: i, results: this.res }); }
@@ -30,9 +30,12 @@ const text = () => page.evaluate(() => navigator.clipboard.readText());
 // nothing floats over a page that is not being reviewed
 await page.goto(url);
 assert.equal(await page.isVisible('.rv-bar'), false, 'nothing floats');
-const pencil = '[data-review-button]';   // in the header, which is always in sight
-await page.tap(pencil);
+const bubble = '[data-review-button]';   // in the header, which is always in sight
+await page.tap(bubble);
+assert.ok(await page.isVisible('.rv-help'), 'the first time, a window says what this is'); await rest(200); await shot('0-help');
+await page.tap('.rv-help .rv-save'); assert.equal(await page.isVisible('.rv-help'), false);
 assert.ok(await page.isVisible(does('add'))); await shot('1-open');
+await page.tap(does('help')); assert.ok(await page.isVisible('.rv-help')); assert.match(await page.textContent('.rv-help h2'), /Bubble Star/); assert.match(await page.getAttribute('.rv-help a', 'href'), /review-a-page|index.html/); await page.tap('.rv-help .rv-save');
 assert.equal(await page.isVisible(does('export')), false, 'nothing to export yet');
 
 // a comment on selected words, then the box
@@ -58,11 +61,11 @@ assert.equal(await page.textContent(does('next')), '1');
 const before = await box('.rv-bar');
 await drag({ x: before.x + 20, y: before.y + 20 }, 0, -300);
 assert.ok(Math.abs((await box('.rv-bar')).y - before.y + 300) < 4 && await page.isVisible(does('add')), 'the bar moved and is still open');
-await page.reload();
+await rest(500); await page.reload();
 assert.ok(Math.abs((await box('.rv-bar')).y - before.y + 300) < 30, 'it is where it was left');
-assert.equal(await page.locator(does('mode')).count(), 0, 'one button is enough'); await page.tap(pencil); assert.equal(await page.isVisible('.rv-bar'), false, 'closed, nothing is left'); await shot('3-closed');
-await page.reload(); assert.equal(await page.isVisible('.rv-bar'), false, 'nor on the next visit');
-await page.evaluate(() => scrollTo(0, 2000)); await page.tap(pencil); assert.ok(await page.isVisible(does('add')), 'the pencil is in sight far down the page');
+assert.equal(await page.locator(does('mode')).count(), 0, 'one button is enough'); await page.tap(bubble); assert.equal(await page.isVisible('.rv-bar'), false, 'closed, nothing is left'); await shot('3-closed');
+await rest(500); await page.reload(); assert.equal(await page.isVisible('.rv-bar'), false, 'nor on the next visit');
+await page.evaluate(() => scrollTo(0, 2000)); await page.tap(bubble); assert.ok(await page.isVisible(does('add')), 'the pencil is in sight far down the page');
 
 // a comment that an older revision left behind, never copied
 await page.evaluate(() => {
@@ -128,6 +131,7 @@ await page.tap(does('told')); assert.ok(await page.isVisible(does('add')));
 // a link that opens the review at a heading: words that come at once belong to that section
 const heading = await page.evaluate(() => [...document.querySelectorAll('main h2[id], h2[id]')].at(1).id);
 await page.goto(url + '?review#' + heading); await rest(300);
+assert.equal(await page.isVisible('.rv-help'), false, 'it opens by itself only once');
 assert.ok(await page.isVisible(does('talk')), 'the review is open'); await page.tap(does('talk')); await rest(40);
 await hear('at once'); await hear('at once I speak', true); await page.tap(does('talk')); await rest(300);
 await page.tap(does('export')); await rest(100);
@@ -139,7 +143,7 @@ const spot = async i => { const b = await page.locator('main p').nth(i).bounding
 await page.evaluate(() => scrollTo(0, 0)); await rest(300);
 for (let i = 0; i < 4; i++) {
   await page.tap(does('talk')); await rest(60); assert.match(await said(), /Listening/, 'talk ' + (i + 1) + ' listens');
-  await hear('this is time ' + (i + 1), true); await rest(1300); await spot(1);
+  await hear('this is time ' + (i + 1), true); await rest(1300); await spot(0);
   if (i === 3) { await page.touchscreen.tap(...await page.locator('.rv-dot').last().boundingBox().then(b => [b.x + 22, b.y + 22])); assert.equal((await dots()).length, 3, 'a square of now can be taken back'); }
   else { const b = await page.locator('.rv-dot').last().boundingBox(); await drag({ x: b.x + 22, y: b.y + 22 }, 60 * (i + 1) + 10, 0); }   // out of the way of the next
   await page.tap(does('talk')); await rest(150); assert.equal(await page.textContent(does('talk')), 'Talk');
@@ -162,6 +166,18 @@ assert.match(await said(), /did not start.*Press Talk/); assert.equal(await page
 await page.evaluate(() => { window.mute = false; }); await page.tap(does('talk')); await rest(60); assert.match(await said(), /Listening/);
 await page.tap(does('talk')); await rest(150); await page.tap(does('export')); await rest(100);
 const again = await text(); assert.match(again, /talks: 1/); assert.match(again, /time 1[\s\S]*\[tap 1\][\s\S]*time 2[\s\S]*\[tap 2\][\s\S]*time 3[\s\S]*\[tap 3\][\s\S]*time 4[\s\S]*back again/, again);
+// it starts and hears nothing: a new recogniser is tried, the bar warns, Stop says so, and the next Talk opens the microphone again
+await page.tap(does('clear')); await page.tap(does('clear'));
+await page.evaluate(() => { window.opened = 0; navigator.mediaDevices.getUserMedia = async () => { window.opened++; return { getTracks: () => [{ stop() {} }] }; }; });
+const quiet = await page.evaluate(() => window.voices.length), warns = () => page.locator('.rv-bar.rv-deaf').count();
+await page.tap(does('talk')); await rest(4000); assert.equal(await warns(), 0); await spot(0); await rest(1800);
+assert.equal(await page.evaluate(() => window.voices.length), quiet + 2, 'a new one'); assert.equal(await warns(), 1); assert.match(await said(), /Trying the microphone again/);
+await rest(5000); assert.match(await said(), /No words are coming/); await shot('10-deaf');
+await page.tap(does('talk')); await rest(150); assert.match(await said(), /No words were heard/); assert.equal(await warns(), 1);
+await page.tap(does('talk')); assert.equal(await warns(), 0); await rest(900); assert.equal(await page.evaluate(() => window.opened), 1);
+assert.match(await said(), /Listening/); await hear('now it hears me', true); assert.match(await said(), /now it hears me/);
+await page.tap(does('talk')); await rest(150); await page.tap(does('export')); await rest(100);
+const deaf = await text(); assert.match(deaf, /\[tap 1\][\s\S]*now it hears me/); assert.match(deaf, /no words had come for 1\d seconds \([^)]*try 1: start, try 2: start\)/, deaf);
 // a phrase that starts over after a pause, and a last word of the browser that is only about the first one: nothing is lost
 await page.tap(does('clear')); await page.tap(does('clear')); await page.tap(does('talk')); await rest(60);
 await hear('please remove this'); await hear('please remove this sentence from the page'); await rest(300);
@@ -173,10 +189,10 @@ for (const part of ['please remove this sentence from the page', 'no the review 
   assert.equal(whole.split(part).length, 2, part + ' is there once: ' + whole);
 await page.tap(does('clear')); await page.tap(does('clear'));
 await page.tap(does('talk')); await rest(60); await hear('one two three', true); await rest(1300);
-for (let i = 0; i < 3; i++) { await page.evaluate(i => scrollTo(0, 100 * i), i); await rest(300); await page.locator('main p').nth(1).evaluate(p => p.scrollIntoView({ block: 'center' })); await rest(300); await spot(1); const b = await page.locator('.rv-dot').last().boundingBox(); await drag({ x: b.x + 22, y: b.y + 22 }, 60 * (i + 1) + 10, 0); }
+for (let i = 0; i < 3; i++) { await page.evaluate(i => scrollTo(0, 100 * i), i); await rest(300); await page.locator('main p').nth(0).evaluate(p => p.scrollIntoView({ block: 'center' })); await rest(300); await spot(0); const b = await page.locator('.rv-dot').last().boundingBox(); await drag({ x: b.x + 22, y: b.y + 22 }, 60 * (i + 1) + 10, 0); }
 await page.tap(does('talk')); await rest(150);
 // after a reload the count goes on
-await page.reload(); await rest(300); await page.tap(does('talk')); await rest(60); await hear('later', true); await page.evaluate(() => scrollTo(0, 0)); await rest(300); await spot(1);
+await rest(500); await page.reload(); await rest(300); await page.tap(does('talk')); await rest(60); await hear('later', true); await page.evaluate(() => scrollTo(0, 0)); await rest(300); await spot(0);
 assert.deepEqual(await dots(), ['4']); await page.tap(does('talk')); await rest(150);
 const wide = await page.evaluate(() => [...document.querySelectorAll('.rv-bar, .rv-panel')].every(e => e.hidden || e.getBoundingClientRect().right <= innerWidth));
 assert.ok(wide); assert.deepEqual(errors, []);

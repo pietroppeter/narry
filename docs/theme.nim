@@ -177,14 +177,15 @@ const
     ## two links of a chain: the address of a section, to copy
 
   contentsMark = svgUrl("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="3.4" height="3.4" rx=".6"/><rect x="3" y="10.3" width="3.4" height="3.4" rx=".6"/><rect x="3" y="16.1" width="3.4" height="3.4" rx=".6"/><rect x="9" y="5.1" width="12" height="2.2" rx=".6"/><rect x="9" y="10.9" width="12" height="2.2" rx=".6"/><rect x="9" y="16.7" width="12" height="2.2" rx=".6"/></svg>""")
-  pencilMark = svgUrl("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.2-4.8L16.4 4a2 2 0 0 1 2.8 0l.8.8a2 2 0 0 1 0 2.8L8.8 18.8 4 20z"/><path d="M14 6.4l3.6 3.6"/></svg>""")
+  reviewMark = svgUrl("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M12 6.4v7.2M8.9 8.2l6.2 3.6M15.1 8.2l-6.2 3.6"/></svg>""")
+    ## a speech bubble with an asterisk: anything you want to say about the page
   moonMark = svgUrl("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.4 14.6A8.8 8.8 0 0 1 9.4 3.6a8.8 8.8 0 1 0 11 11z"/></svg>""")
   sunMark = svgUrl("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="#000" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.4 5.4l1.4 1.4M17.2 17.2l1.4 1.4M5.4 18.6l1.4-1.4M17.2 6.8l1.4-1.4"/></svg>""")
   githubMark = svgUrl("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>""")
     ## the icons of the header; the last is GitHub's own mark, from its icons (Octicons, MIT), for the link that leads there
 
 const marks = &"""html {{ --beads-mark: {beadsMark}; --rod-line: {rodLine}; --link-mark: {linkMark};
-  --contents-mark: {contentsMark}; --pencil-mark: {pencilMark}; --moon-mark: {moonMark}; --sun-mark: {sunMark}; --github-mark: {githubMark}; }}
+  --contents-mark: {contentsMark}; --review-mark: {reviewMark}; --moon-mark: {moonMark}; --sun-mark: {sunMark}; --github-mark: {githubMark}; }}
 """
 
 # ------------------------------------------------------------------------------------- the rules
@@ -222,7 +223,7 @@ body > header { position: sticky; top: 0; z-index: 45; padding: .3rem 0 0; backg
 .tool::before { content: ""; width: 1.3rem; height: 1.3rem; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
 .tool:hover { color: var(--ink); }
 .tool.contents { --icon: var(--contents-mark); }
-.tool.review { --icon: var(--pencil-mark); }
+.tool.review { --icon: var(--review-mark); }
 .tool.look { --icon: var(--moon-mark); }
 html[data-look="dark"] .tool.look { --icon: var(--sun-mark); }
 .tool.repo { --icon: var(--github-mark); }

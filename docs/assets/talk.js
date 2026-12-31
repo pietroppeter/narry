@@ -9,7 +9,7 @@
 //     root: the element that holds the page's text,
 //     languages: ['en-US', 'it-IT'],           the first is the default
 //     where: function (element, y) -> string,  the words for a place: a section, a figure
-//     say: function (text) {},                 what to show while it listens
+//     say: function (text, warn) {},           what to show while it listens; warn when it hears nothing
 //     change: function (talk) {},              the talk so far, to keep: { at, language, lasted, taps, text }
 //     done: function (talk, problem) {},       it stopped; talk is null when nothing was said or tapped
 //     before: function () -> number            how many taps earlier talks of this page have, to count on from there
@@ -169,6 +169,7 @@
     var KEY = 'nimib-talk-language', language = languages[0];
     try { if (languages.indexOf(localStorage.getItem(KEY)) >= 0) language = localStorage.getItem(KEY); } catch (e) {}
     var talk = null, rec = null, on = false, session = null, failures = 0, waiting = 0, ending = 0, kept = 0, last = 0;
+    var deaf = false, seen = [];   // the last start gave no words; what each recogniser since this start told us
     var worked = false, tries = 0, any = false;   // the microphone has worked on this page; starts that gave nothing; words since the last start
 
     function now(t) { return (t || Date.now()) - talk.away; }   // the talk's own time, without its pauses
@@ -229,14 +230,21 @@
     }
 
     function listen() {
-      var mine = { phrases: [], kept: [], results: 0, began: Date.now(), help: '' };
+      var mine = { phrases: [], kept: [], results: 0, began: Date.now(), help: '', told: [] };
       session = mine;
+      seen.push(mine); if (seen.length > 6) seen.splice(1, 1);
       var r = rec = new Recognition();
       r.lang = language; r.continuous = true; r.interimResults = true;
+      ['start', 'audiostart', 'soundstart', 'speechstart', 'speechend', 'audioend', 'end', 'nomatch', 'error'].forEach(function (name) {
+        r.addEventListener(name, function (e) {   // for the export, when no words come: how far the microphone got
+          if (mine.told.length < 12) mine.told.push(name === 'error' ? e.error : name);
+          if (name === 'speechstart') mine.speech = true;
+        });
+      });
       r.onstart = r.onaudiostart = function () {
         if (mine !== session) return;
         mine.started = worked = true;
-        if (on && !any) options.say('Listening: scroll, speak, tap');
+        if (on && !any && !seen.renewed) options.say('Listening: scroll, speak, tap');
       };
       r.onresult = function (e) {
         if (!talk || mine !== session) return;
@@ -273,6 +281,18 @@
       // recogniser is tried, and if that is silent too the reader is told. The first start of a page
       // is left alone, because the browser may be asking for the microphone.
       if (worked) setTimeout(function () { if (mine === session && on && !mine.started) stuck(); }, 4000);
+      // It may also say that it started, and then give no words however long one speaks. Nothing tells
+      // that from a reader who is silent, so a new one is tried, once, and then the reader is told.
+      setTimeout(function check() {
+        if (mine !== session || !on || mine.results || !mine.started) return;
+        if (mine.speech && !mine.waited) { mine.waited = true; setTimeout(check, 3000); return; }   // words may be on their way
+        if (seen.renewed) { unheard(); return; }
+        seen.renewed = true;
+        if (!any) options.say('No words yet. Trying the microphone again…', true);
+        drop();
+        sessionFor('play-and-record');
+        setTimeout(function () { if (on && !session) listen(); }, 300);
+      }, 5000);
     }
     var AGAIN = 'Press Talk to try again. If it stays silent, reload the page: what you said is kept.';
     function stuck() {
@@ -281,6 +301,35 @@
       options.say('The microphone did not answer. Trying again…');
       drop();
       setTimeout(function () { if (on && !session) listen(); }, 300);
+    }
+    function unheard() {
+      if (any) { options.say('No new words for a while. If you are speaking, press Stop, then Talk.'); return; }
+      deaf = true;
+      options.say('No words are coming. If you are speaking, press Stop, then Talk.', true);
+    }
+    function sessionFor(type) {   // Safari's name for what the page does with sound; 'auto' leaves it to the browser
+      try { if (navigator.audioSession) navigator.audioSession.type = type; } catch (e) {}
+    }
+    function reopen(then) {   // after a start that heard nothing: open the microphone in another way and close it, so that the browser sets it up again
+      var over = false, go = function (what) {
+        if (over) return;
+        over = true; seen.reopened = what;
+        if (on && !session) then();
+      };
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return go('not possible');
+      setTimeout(function () { go('no answer'); }, 8000);   // the browser may be asking the reader
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+        setTimeout(function () {
+          var track = stream.getTracks()[0], what = track && track.muted ? 'muted' : 'open';
+          stream.getTracks().forEach(function (k) { k.stop(); });
+          setTimeout(function () { go(what); }, 200);
+        }, 300);
+      }, function (e) { go(e.name); });
+    }
+    function history() {   // what the recognisers of this start told us, in a line
+      var agent = /(Version|Chrome|CriOS|Firefox)\/[\d.]+/.exec(navigator.userAgent);
+      return (agent ? agent[0] + '; ' : '') + (seen.reopened ? 'microphone opened again: ' + seen.reopened + '; ' : '') +
+        seen.map(function (s, i) { return 'try ' + (i + 1) + ': ' + (s.told.join(' ') || 'nothing') + (s.results ? ' and ' + s.results + ' results' : ''); }).join(', ');
     }
     function drop() {   // let go of a recogniser, so that the next one finds the microphone free
       var r = rec; session = null; rec = null;
@@ -299,13 +348,13 @@
         talk = { began: Date.now(), away: 0, ended: 0, stopped: 0, languages: [language], phrases: [], marks: [], trouble: [],
                  before: options.before ? options.before() : 0 };
       }
-      failures = 0; kept = 0; tries = 0; any = false; last = Date.now();
+      failures = 0; kept = 0; tries = 0; any = false; last = Date.now(); seen = [];
       if (!Recognition) return finish('This browser cannot turn speech into text. Try the page in Safari or Chrome itself, not inside another app.');
       on = true;
       look();
       options.say('Starting the microphone…');
-      waiting = setTimeout(function () { if (on && !any) options.say('No words yet. If you are speaking, press Stop, then Talk.'); }, 10000);
-      listen();
+      waiting = setTimeout(function () { if (on && !any) options.say('No words yet. If you are speaking, press Stop, then Talk.', true); }, 11000);
+      if (deaf) { deaf = false; session = null; reopen(listen); } else listen();
     }
 
     function stop() {
@@ -325,9 +374,13 @@
       clearTimeout(ending); clearTimeout(waiting);
       // said in the text, so that a microphone that stopped hearing is not taken for a reader who was silent
       var silent = Math.round((Date.now() - last) / 1000);
-      if (!problem && silent >= 10) wrong('no words had come for ' + silent + ' seconds');
+      if (!problem && silent >= 10) wrong('no words had come for ' + silent + ' seconds (' + history() + ')');
+      if (!problem && silent >= 5 && !any && Recognition) {
+        deaf = true;
+        problem = 'No words were heard. If you were speaking, press Talk again. If that does not help, reload the page: your taps are kept.';
+      }
       on = false; talk.ended = now(); talk.stopped = Date.now();
-      drop();
+      drop(); sessionFor('auto');
       options.done(made(), problem || '');
     }
 

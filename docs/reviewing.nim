@@ -1,5 +1,5 @@
 ## How to review a page, docs/review-a-page/index.html: what a reader can do with the review mode that every page has, and where to send what
-## comes out of it. Kept up to date: a pull request that changes the review mode (docs/review.nim, docs/assets/review.js, docs/assets/talk.js)
+## comes out of it. Kept up to date: a pull request that changes Bubble Star, the review mode (docs/review.nim, docs/assets/review.js, docs/assets/talk.js)
 ## changes this page too.
 import std/strformat
 import nimib
@@ -7,11 +7,11 @@ import blocks
 
 nbInit
 nb.doc.filename = docsDir / "review-a-page" / "index.html"
-nb.usePage(section = "Review a page", title = "How to review a page · narry", homeHref = "../",
+nb.usePage(section = "Bubble Star", title = "How to review a page · narry", homeHref = "../",
            description = "Every page of narry's site can be commented on, in writing or by voice. How it works, and how to send your comments.")
 
-nbTitle "", "How to review a page", """
-Every page of this site has a pencil at its top, which stays in sight while you scroll. It lets you comment on the page while you read it, in writing or by voice.
+nbTitle "Bubble Star", "How to review a page", """
+Every page of this site has a speech bubble with a star at its top, which stays in sight while you scroll. It opens Bubble Star, which lets you comment on the page while you read it, in writing or by voice.
 Then you copy all your comments with one press and send them to us in an issue.
 """
 
@@ -19,11 +19,11 @@ nbToc
 
 nbText: """
 You don't need to know the library well to help. It is useful to hear that a sentence is hard to follow, that a figure does not work on your phone, or that a step is missing.
-You can try everything on this page: it has the pencil too.
+You can try everything on this page: it has the bubble too.
 
 ## Comment in writing
 
-1. Press the **pencil** at the top of the page. A small bar appears at the bottom of the screen. Another press on the pencil closes the review.
+1. Press the **bubble with a star** at the top of the page. A small bar appears at the bottom of the screen. The first time, a small window says what it is for, and later the **?** in the bar opens that window again. Another press on the bubble closes the review.
 2. Select the words you want to comment on, and press **Comment ✓** in the bar.
 3. Write what should change, and why, and press **Done**.
 
@@ -37,7 +37,7 @@ Press **Talk** in the bar, allow the microphone, and say what you think while yo
 - Each tap leaves a square with a number. Tap the square to remove it, or drag it to the right place.
 - The two letters beside *Stop* are the language it listens for. Press them to change it.
 - Press **Stop** for a pause, and **Talk** to go on, as often as you like. The squares stay on the page and the numbers go on, until you press *Clear*.
-- If the microphone does not start again, the page says so. Press *Talk* once more, or reload the page: what you said is kept.
+- **Look at the bar when you begin: it shows your words as you say them.** On an iPhone the microphone sometimes hears nothing. The page then tries again by itself, and the bar gets a thick yellow border and says that no words are coming. Press *Stop*, then *Talk*. If that does not help, reload the page: what you said and tapped is kept.
 
 *Talk* needs a browser with speech recognition, such as Safari or Chrome. In any other the page tells you so when you press the button.
 
@@ -68,7 +68,7 @@ The bar and the comment's box can be dragged to another place, and they stay the
 
 A link that ends in `?review` opens the page with the review already open, such as [this page](?review).
 
-The review mode was made for the pages of [tabelline](https://github.com/pietroppeter/tabelline), a library for tables, and its post [Review mode](https://pietroppeter.github.io/tabelline/devlog/review-mode/) tells how. Talk was added to it here: see the post [Talk about a page](../devlog/talk-about-a-page/).
+Bubble Star began as the review mode of the pages of [tabelline](https://github.com/pietroppeter/tabelline), a library for tables, and its post [Review mode](https://pietroppeter.github.io/tabelline/devlog/review-mode/) tells how. Talk was added to it here: see the post [Talk about a page](../devlog/talk-about-a-page/).
 """
 
 nbSave

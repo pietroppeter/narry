@@ -131,7 +131,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
 
 ## Review mode
 
-- Every page has the review mode, opened by the pencil in its header: Pietro selects text, comments, and exports the comments as Markdown with a YAML block (`format: nimib-review/6`).
+- Every page has Bubble Star, the review mode, opened by the speech bubble in its header: Pietro selects text, comments, and exports the comments as Markdown with a YAML block (`format: nimib-review/6`).
   When such an export is pasted in a chat, follow the skill `.claude/skills/nimib-review/`. In a talk, speech comes out with wrong words, so read it for the sense, and a mark such as `[tap 2]` can stand a few words
   away from what was meant: the list of taps says what was tapped.
 
