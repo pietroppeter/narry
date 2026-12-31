@@ -1,0 +1,69 @@
+# The trial of the proposed form: what the head of each of the fourteen content files would say. `kind` is one of added, fixed, faster, found, rule,
+# open; `part` is an id of parts.json. Written by the agent that did this step, from the content files and the posts.
+- post: a_memory_checker
+  did:
+    - {kind: fixed, part: requests, what: "A refused operation gives its memory back on Nim 2"}
+    - {kind: added, part: tests, what: "tools/lengi.sh runs the tests under a memory checker"}
+    - {kind: rule, part: rules, what: "A call that can fail has a line of its own, never inside a constructor"}
+- post: a_playground_in_python
+  did:
+    - {kind: added, part: guide, what: "The page Playground: seven Python programs to change and run"}
+    - {kind: rule, part: rules, what: "A page that runs Python does it in a worker"}
+    - {kind: open, part: python, what: "No public way to give an array's numbers as bytes"}
+- post: guess_the_digit_you_draw
+  did:
+    - {kind: added, part: posts, what: "A figure that reads the digit you draw"}
+    - {kind: found, part: python, what: "scikit-learn runs on narry's arrays in a page, with nothing missing"}
+    - {kind: rule, part: site, what: "Guideline for side quests: test a model on data from another source"}
+- post: how_fast_is_narry
+  did:
+    - {kind: added, part: bench, what: "Fourteen whole programs, timed on every way to run narry"}
+    - {kind: found, part: cpu, what: "Sorting takes 9 times NumPy's time in the cloud, because it moves one number at a time"}
+    - {kind: found, part: python, what: "A call from Python costs a few microseconds, so small arrays are slow"}
+    - {kind: found, part: gpu, what: "A large matrix product is ten times faster on a Mac's GPU than on its processor"}
+- post: milestone_seven
+  did:
+    - {kind: added, part: ci, what: "Installs of the package and of the library for C are tried on five systems before a release"}
+    - {kind: fixed, part: functions, what: "full(5, 0.5) compiles"}
+    - {kind: rule, part: rules, what: "A reason against an option is tried, or marked not tried"}
+    - {kind: faster, part: ci, what: "A change to the site alone skips the library's jobs"}
+- post: narry_0_1
+  did:
+    - {kind: added, part: entry, what: "Release 0.1: 185 names of the standard, three backends"}
+- post: narry_0_2
+  did:
+    - {kind: added, part: solvers, what: "Linear algebra and Fourier transforms"}
+    - {kind: faster, part: cpu, what: "The matrix product uses wide registers"}
+    - {kind: fixed, part: solvers, what: "eigvals gave wrong numbers without an error"}
+    - {kind: added, part: typed, what: "Lists in plain brackets, and like = x"}
+- post: narry_0_3
+  did:
+    - {kind: added, part: python, what: "GPU, random numbers and vectorize from Python"}
+    - {kind: added, part: functions, what: "vectorize"}
+    - {kind: faster, part: cpu, what: "Large products on Nimony and on a Mac"}
+    - {kind: open, part: cpu, what: "No threads, and slow large sorts"}
+- post: narry_in_pyscript
+  did:
+    - {kind: added, part: python, what: "A wheel for Pyodide"}
+    - {kind: fixed, part: beyond, what: "Seeds above 2,147,483,647 work in a page"}
+- post: narry_in_python
+  did:
+    - {kind: added, part: python, what: "The Python package, through ctypes"}
+    - {kind: added, part: ci, what: "Wheels for five systems, each tried there"}
+    - {kind: rule, part: rules, what: "No value is made in Python"}
+- post: rays_through_a_glass_ball
+  did:
+    - {kind: found, part: cpu, what: "A long formula loses to a loop, because every step goes through memory"}
+    - {kind: rule, part: site, what: "Guideline for side quests: look for a case whose answer is nothing"}
+- post: the_build_up_replayed
+  did:
+    - {kind: added, part: posts, what: "A slider over the history of the roadmap and of the functions"}
+    - {kind: found, part: records, what: "Half of the steps were done within five hours of being written down"}
+- post: what_narry_took
+  did:
+    - {kind: found, part: records, what: "97 hours, 108 threads, about 2,349 dollars at list price"}
+    - {kind: open, part: rules, what: "The working rules grew to 19,708 words, and should be shorter"}
+- post: why_arrays
+  did:
+    - {kind: found, part: guide, what: "In Nim, speed is not the reason for an array: do not sell it"}
+    - {kind: open, part: cpu, what: "Another way to store numbers in JavaScript, not timed yet"}

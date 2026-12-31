@@ -1,0 +1,123 @@
+{
+  "about": "Which project has which part of Operetta: what projects.nim found.",
+  "commits": {
+    "nanuq": "dae8ec2",
+    "tabelline": "47ba07b",
+    "gleam-in-nim": "3668a3b",
+    "nimaki": "0b210ad",
+    "yammy": "58e9704",
+    "narry": "88ba36f"
+  },
+  "has": {
+    "AGENTS.md": [
+      "nanuq",
+      "tabelline",
+      "gleam-in-nim",
+      "nimaki",
+      "narry"
+    ],
+    "A setup script": [
+      "tabelline",
+      "gleam-in-nim",
+      "nimaki",
+      "yammy",
+      "narry"
+    ],
+    "Pages from CI": [
+      "nanuq",
+      "tabelline",
+      "gleam-in-nim",
+      "nimaki",
+      "yammy",
+      "narry"
+    ],
+    "Devlog": [
+      "nanuq",
+      "tabelline",
+      "gleam-in-nim",
+      "nimaki",
+      "narry"
+    ],
+    "A look of its own": [
+      "nanuq",
+      "tabelline",
+      "gleam-in-nim",
+      "nimaki",
+      "yammy",
+      "narry"
+    ],
+    "Specs": [
+      "nanuq",
+      "tabelline"
+    ],
+    "Backlog, or a page of ideas": [
+      "nanuq",
+      "tabelline",
+      "narry"
+    ],
+    "Coverage map": [
+      "nanuq",
+      "tabelline",
+      "gleam-in-nim",
+      "nimaki",
+      "narry"
+    ],
+    "Roadmap": [
+      "tabelline",
+      "gleam-in-nim",
+      "nimaki",
+      "narry"
+    ],
+    "Book of ports": [
+      "tabelline"
+    ],
+    "Benchmarks": [
+      "nanuq",
+      "gleam-in-nim",
+      "nimaki",
+      "yammy",
+      "narry"
+    ],
+    "Skills for users' agents": [
+      "tabelline",
+      "narry"
+    ],
+    "Decision records": [
+      "gleam-in-nim",
+      "nimaki",
+      "yammy",
+      "narry"
+    ],
+    "A pinned reference": [
+      "gleam-in-nim",
+      "nimaki",
+      "narry"
+    ],
+    "Review mode": [
+      "nanuq",
+      "tabelline",
+      "gleam-in-nim",
+      "nimaki",
+      "yammy",
+      "narry"
+    ],
+    "Checks of links and of HTML": [
+      "tabelline",
+      "gleam-in-nim",
+      "nimaki",
+      "narry"
+    ],
+    "Human decisions": [
+      "narry"
+    ],
+    "Upstream debt": [
+      "narry"
+    ],
+    "Effort": [
+      "narry"
+    ],
+    "A stage for the next project": [
+      "narry"
+    ]
+  }
+}

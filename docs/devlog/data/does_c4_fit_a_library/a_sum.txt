@@ -1,0 +1,13 @@
+# What a_sum.nim prints: the message, then each procedure on the way from the program to the failure (nim r --path:src).
+the shapes (3) and (2) do not broadcast: lined up at the last axis, two lengths must be equal or one of them 1
+docs/devlog/data/does_c4_fit_a_library/a_sum.nim(4) a_sum
+src/narry/operators.nim(202) +
+src/narry/operators.nim(50) reusing
+src/narry/backend.nim(212) binaryOver
+(543)                    binaryOverAt
+src/narry/dispatch.nim binaryOverOn
+src/narry/backends/cpu.nim(411) binaryOver
+src/narry/backends/cpu.nim(352) computed
+src/narry/shapes.nim(100) broadcastShapes
+src/narry/compat/failing.nim(103) fail
+

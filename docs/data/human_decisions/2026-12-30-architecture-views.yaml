@@ -1,0 +1,25 @@
+# The research on a view of narry's architecture.
+- at: 2026-12-30 10:49
+  phase: 7
+  about: framework
+  context: "The posts are being rewritten, each with a short summary of its content beside it, and narry has no single view of all its components."
+  decision: "A research step on C4 or other methods, for narry and for Operetta. The pieces of a summary could have a kind, such as fix or feature, and say what they depend on."
+  kind: start
+  weight: own
+  source: NH2EwYn77KwvDDjPhZJkrN
+- at: 2026-12-30 10:51
+  phase: 7
+  about: research
+  context: "Two minutes after asking for the study of C4."
+  decision: "He doubts that C4 suits a library: it seems made for applications."
+  kind: steer
+  weight: own
+  source: CJ7NoNfsN8FgwKATT7Ces3
+- at: 2026-12-31 04:32
+  phase: 7
+  about: research
+  context: "The study of C4 and of other methods was nearly done, and named arc42 in one line."
+  decision: "Take inspiration from arc42 too, the template with twelve sections."
+  kind: steer
+  weight: own
+  source: EcovpZo3q4foZEJLueJZFV
