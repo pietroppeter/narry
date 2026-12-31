@@ -1,0 +1,9 @@
+# The side quests that were next in the phase A bit of polish.
+- at: 2026-12-31 06:33
+  phase: 7
+  about: side quests
+  context: "The roadmap showed two side quests as the next ones of phase 7: three arrays from first principles, and seven products instead of eight."
+  decision: "The phase has none. The one on three arrays is dropped, because it would not teach much; the other goes back among the ones that wait."
+  kind: steer
+  weight: own
+  source: UcaLx8LXJmXck33qDLmaMB
