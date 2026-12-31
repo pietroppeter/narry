@@ -59,7 +59,7 @@ It is there for us too: we open these pages often while we work on them, and wou
 
 Every page of the site has the same few lines in its head, which `usePage` gives to nimib as the partial `head_other` in
 [docs/blocks.nim]({repoUrl}/blob/main/docs/blocks.nim). They run only on the site itself. Why we count, and what we decided about it, is in
-[decision 0139](../decisions/#0139-every-page-counts-its-visits-and-the-count-is-public).
+[decision 0140](../decisions/#0140-every-page-counts-its-visits-and-the-count-is-public).
 
 Pietro keeps the count of his other sites public too, and some sites of the Nim community:
 [public-analytics](https://github.com/pietroppeter/public-analytics) lists them.

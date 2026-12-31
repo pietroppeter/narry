@@ -2109,7 +2109,7 @@
           "kind": "tooling",
           "title": "How many people read the site",
           "gives": "The count of the visitors, on a page that everybody can open.",
-          "what": "Every page counts its visits with Plausible, without cookies, and a film counts when a reader starts it (decision 0139). The page *Visitors* shows the public dashboard, says what is counted, and has a switch to be left out. That page takes the place of a post.",
+          "what": "Every page counts its visits with Plausible, without cookies, and a film counts when a reader starts it (decision 0140). The page *Visitors* shows the public dashboard, says what is counted, and has a switch to be left out. That page takes the place of a post.",
           "done_when": "The dashboard is on the page Visitors, and a visit to any page shows up in it.",
           "status": "done",
           "pr": 468,
