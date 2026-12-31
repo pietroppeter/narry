@@ -231,3 +231,12 @@
   kind: design
   weight: own
   toward: simple
+
+- at: 2026-12-31 19:52
+  phase: 7
+  about: docs
+  context: "The two films for the announcement were each in a post of their own."
+  decision: "The home page shows them too, before the announcement: the film of tiles towards the beginning, the clay one with the side quests."
+  kind: design
+  weight: own
+  toward: show
