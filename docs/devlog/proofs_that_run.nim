@@ -106,7 +106,7 @@ item of `c`, and `e←¯1+⍳⍴b` counts 0, 1, 2 along `b` and calls the list `
 the definition of `P`. The notes 1 to 3 say that × distributes over +, that products can be taken in another
 order, and that powers add up.
 
-In narry every line becomes an array, kept beside its text. Each `result.add` below has the array, the line in APL and the reason:
+In narry every line becomes an array, kept beside its text. Each `result.add` below has the array and the line in APL, and from the second on the reason too:
 """ & code("productOfPolynomials") & """
 Now give it numbers. Any will do, so let a generator choose:
 """
@@ -124,7 +124,7 @@ nbText: """
 Five programs, one answer. Nobody had to say what the answer is. That is the charm of this kind of test: the lines
 check each other, so we need neither NumPy nor a printed result, and can ask again with other numbers, as often as we like.
 
-Programmers know the idea as *property testing*: you write down something that must be true of every input, and a tool tries it on random ones. The best known tool for it is Haskell's
+Programmers know the idea as *property testing*: you write down something that must be true of every input, and a tool tries it on random ones. A well-known tool for it is Haskell's
 [QuickCheck](https://hackage.haskell.org/package/QuickCheck), "a library for random testing of program properties". Iverson's lecture has the
 properties already written: every line of a proof must equal the line above.
 

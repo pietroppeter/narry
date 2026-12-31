@@ -339,8 +339,8 @@ block:
 nbNote("""
 After phase 2, one phase builds linear algebra and Fourier transforms, and is next on the roadmap. Another, the usage phase, writes a scikit-learn estimator
 and a piece of SciPy with the library. Neither needs the other to be finished: the regression
-above learned with matrix products only, and scikit-learn's own uses an optimiser that is made of
-products too.
+above learned with matrix products only, and L-BFGS, the kind of optimiser that scikit-learn's own uses, can be written with
+products only too.
 
 If the usage phase came first, we would learn from it which decompositions (ways to split a matrix into simpler ones) somebody really calls. That
 answers a question that the phase of linear algebra leaves open: build all of them, in versions that are correct and slow, or only the ones in use.
