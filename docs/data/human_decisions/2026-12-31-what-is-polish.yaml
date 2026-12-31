@@ -1,0 +1,17 @@
+# Which phase the work after release 0.3.1 belongs to.
+- at: 2026-12-31 19:51
+  phase: 7
+  about: roadmap
+  context: "The count of the visitors, made after 0.3.1, had gone into phase 8, which waits for the people who try narry."
+  decision: "The work of these days, beside the announcement, belongs to the phase A bit of polish, which is not over."
+  kind: steer
+  weight: own
+  source: PVPoRnJwHqEYWErHvHHygy
+- at: 2026-12-31 19:58
+  phase: 7
+  about: roadmap
+  context: "The phase A bit of polish also holds the button to comment on a page. He wanted that in its name, and we suggested two titles."
+  decision: "It is called Polish and easier feedback."
+  kind: steer
+  weight: chose
+  source: AqjR4gqoUA7Q9ive3wcyek

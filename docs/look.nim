@@ -13,6 +13,7 @@ var elsewhere = {
   "nbHero": ("", "the top of a home page"), "nbPostDays": ("../devlog/", "the Devlog"), "nbKindFilter": ("../devlog/", "the Devlog"), "nbChanges": ("../changelog/", "the Changelog"), "nbChangeSearch": ("../changelog/", "the Changelog"),
   "nbAppScriptJs": ("", "a figure whose JavaScript is compiled already"), "nbAppScriptLater": ("", "a large figure that few readers reach"),
   "nbHumanDecisions": ("../decisions/", "the post that ends a phase"),
+  "nbOldAnchor": ("../roadmap/", "a page with a heading that was reworded"),
   "nbVersion": ("", "a page that says its revision at its end"),
   "nbFilm": ("", "a post with a film or a screenshot"), "nbVisitors": ("", "a page with the count of the visitors"),
   "nbGallery": ("../side-quests/", "Side quests"),
