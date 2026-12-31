@@ -45,8 +45,14 @@
     },
     {
       "id": "M8",
-      "title": "Names that stop changing",
+      "title": "A release that polishes",
       "after": "7",
+      "proof": "Version 0.3.1 installs in a clean project for Nim and for Python; the whole suite passes on Nim 2, on Nimony 6.0.0 and in a browser; and lengi finds no memory that is lost or used after it was freed."
+    },
+    {
+      "id": "M9",
+      "title": "Names that stop changing",
+      "after": "8",
       "proof": "Version 1.0: people who are not its makers have written programs with narry, what stopped them is mended or answered in the guide, and a program written for the last 0.x compiles unchanged. From then on what a user types does not change."
     }
   ],
@@ -1489,7 +1495,7 @@
       "id": "6",
       "title": "The complete library, for Nim and for Python",
       "gives": "One release for both, checked with scikit-learn's own tests.",
-      "goal": "The first release of the whole library: the standard with its two extensions and the backends of the phases before, as a Nim package and as a Python one, released together. The versions 0.1 came out on 25 December 2026, in phases 3 and 4, before the library was complete. With this one comes the checking: scikit-learn's own tests on the Python package, the tests in a real browser, each file of the release tried on its own system, the user guide and the reference complete for what is exported, and what is not done said plainly. And what was learnt: what the experiment took (the effort article, from the usage every thread recorded, with the estimates of the handoff beside what happened), how the way of working with agents changed along the way, and an updated stage (the rules, the tools and the site of this repository, cleaned of what is narry's own) that the next libraries can start from. The release is version 0.3.0 (Pietro, 27 December 2026). This phase ends the first of the two parts such a project has (Pietro, 26 December 2026): the build-up, which people follow along and which ends with an announcement. Upkeep comes after it, and its first phase is phase 7, the first months.",
+      "goal": "The first release of the whole library: the standard with its two extensions and the backends of the phases before, as a Nim package and as a Python one, released together. The versions 0.1 came out on 25 December 2026, in phases 3 and 4, before the library was complete. With this one comes the checking: scikit-learn's own tests on the Python package, the tests in a real browser, each file of the release tried on its own system, the user guide and the reference complete for what is exported, and what is not done said plainly. And what was learnt: what the experiment took (the effort article, from the usage every thread recorded, with the estimates of the handoff beside what happened), how the way of working with agents changed along the way, and an updated stage (the rules, the tools and the site of this repository, cleaned of what is narry's own) that the next libraries can start from. The release is version 0.3.0 (Pietro, 27 December 2026). This phase ends the first of the two parts such a project has (Pietro, 26 December 2026): the build-up, which people follow along and which ends with an announcement. Upkeep comes after it, and its first phase is phase 7, a bit of polish.",
       "open": [
         "Whether narry moves to SciNim (the handoff says: if the experiment works). It stops nothing, and we ask again after the first months with users."
       ],
@@ -1868,27 +1874,10 @@
     },
     {
       "id": "7",
-      "title": "The first months",
-      "gives": "What people who try it ask for, and what the announcement did not wait for.",
-      "goal": "The first phase after the announcement, and the first of the upkeep, the second of the two parts a project has. If people use the library and say what hurts, that decides what is next better than a plan made before. What a user types can still change here; version 1.0 ends the phase and says that it no longer does. After it the upkeep has no phases planned: it goes on for as long as the library is of use. The steps here are good work that the complete library does not need, and Pietro chose to announce without them (27 December 2026). None is dropped, and none is promised before what people ask.",
-      "outline": true,
-      "open": [
-        "How long the phase lasts: a number of months, or until a number of weeks pass without a name that had to change.",
-        "Which library comes next, algy or learny."
-      ],
+      "title": "A bit of polish",
+      "gives": "A better site, faster checks and a small release, after the big one.",
+      "goal": "What was made better right after 0.3.0: the pages, the checks, the tools, the announcement, and the few changes to the library that go out as version 0.3.1. Most of it was asked for one thing at a time while we looked at what we had built, so this phase had no plan step. On 30 December 2026 Pietro gave it a name and set it apart from the first months, which came right after 0.3.0 until then and now follow as phase 8.",
       "steps": [
-        {
-          "id": "plan-7",
-          "needs": [
-            "complete-release"
-          ],
-          "kind": "plan",
-          "title": "The plan for the first months",
-          "gives": "What people said about narry in its first weeks, and what is done about it.",
-          "what": "The step that opens the phase (decision 0050), and it waits: it is written when people have had some weeks with 0.3.0, or when Pietro asks for it. It reads what they said, on the forum, in issues and in their programs, and chooses among the steps that wait here, and new ones. It says what still stands between narry and 1.0, name by name. It looks at the list of side quests too.",
-          "done_when": "The post says what was asked for and by how many, which steps are done next and which are dropped, and what 1.0 waits for.",
-          "status": "planned"
-        },
         {
           "id": "arraymancer-and-numpy",
           "kind": "performance",
@@ -1900,6 +1889,208 @@
           "owner": "Find why Arraymancer trails NumPy",
           "post": "is-arraymancer-slower-than-numpy",
           "pr": 404
+        },
+        {
+          "id": "fast-ci",
+          "kind": "tooling",
+          "title": "Fast checks again",
+          "gives": "A pull request that waits about four minutes for its checks, and less when only pages changed.",
+          "what": "A pull request waited less than a minute on the first day and about eight in the last ones (Pietro asked why, 28 December 2026). The site's build is compiled with optimisation and its figures' programs all at once; the longest jobs are split; and the library is not tested again when a run already passed on the same files. The post tells the history of the checks and how much machine time they took.",
+          "done_when": "The site is the same byte for byte, no check is gone, and the runs after the change are measured beside the ones before.",
+          "status": "done",
+          "owner": "Make CI fast again",
+          "post": "why-the-checks-took-ten-minutes",
+          "pr": "405"
+        },
+        {
+          "id": "effort-page",
+          "kind": "tooling",
+          "title": "The effort of each release",
+          "gives": "A page on what each release took: the agents' tokens and Pietro's hours of attention.",
+          "what": "Asked by Pietro (28 December 2026). The posts What two releases took and What narry took counted the effort once each. The page Effort gathers what they found and is brought up to date after each release, not at each step: the agents' tokens, Pietro's attention and the machine time of the checks, release by release. tools/effort.py does the counting.",
+          "done_when": "The page has a row for each release up to 0.3.0 and a card on the home page, one script writes its numbers, and the rules for a release say when to run it.",
+          "status": "done",
+          "owner": "Recap what building narry took",
+          "pr": "412"
+        },
+        {
+          "id": "weight-page",
+          "kind": "tooling",
+          "title": "The weight of narry",
+          "gives": "A page on what you download to use narry or to read its site, and a check that stops big files.",
+          "what": "Pietro asked whether the repository and the home page are getting too heavy, and where to track it (29 December 2026). The page Weight shows what the installs, a clone, the home page and the whole site weigh, release by release where that can be measured; tools/weigh.py measures it after each release. CI stops a file over 1 MB unless tools/bigfiles.txt names it with the reason.",
+          "done_when": "The page has a row for each release up to 0.3.0 and a card on the home page, one script writes its numbers, and a big file that nobody chose fails CI.",
+          "status": "done",
+          "owner": "Check how heavy narry's repository is",
+          "pr": "428"
+        },
+        {
+          "id": "look-page",
+          "kind": "tooling",
+          "title": "A page about the look, and one set of controls",
+          "gives": "A page with every piece the site is made of, and sliders and buttons that look and work the same in every figure.",
+          "what": "Pietro asked for a page about the look that is kept up to date, with the parts made for figures and side quests too, and for research on what is shared and could be better (28 December 2026). The page The look reads the colours and the blocks from their files, and does not build when a block is missing. Every slider, choice and switch of the site's figures comes from docs/figures/controls.nim, and a slider's buttons hang from the values they name.",
+          "done_when": "The page shows every block and shared part, every figure uses the shared controls, and a program that presses each of them finds nothing wrong.",
+          "status": "done",
+          "owner": "Show the site's look on a page",
+          "post": "one-slider-for-every-figure",
+          "pr": "413"
+        },
+        {
+          "id": "forum-announcement",
+          "kind": "tooling",
+          "title": "Telling the Nim forum",
+          "gives": "The announcement of narry on the Nim forum, with its pictures and films, and how they were made.",
+          "what": "Pietro asked for a post that first holds the material for the announcement: what to say, two screenshots of a phone, short films of three side quests and of how narry was built, and what the forum can show (29 December 2026). Pietro writes the announcement. Two longer films, about how narry was built, come later. Then the post holds the announcement as it was sent, and its link.",
+          "done_when": "The announcement is on the forum, and the post shows it with its link and the two longer films.",
+          "status": "started",
+          "owner": "Write the snowy release announcement",
+          "post": "telling-the-forum"
+        },
+        {
+          "id": "every-quest-in-the-hero",
+          "kind": "tooling",
+          "title": "A square for every side quest at the top of the home page",
+          "gives": "Every side quest at the top of the home page, most of them moving, and a page that says how it is made.",
+          "what": "Asked by Pietro (29 December 2026). The band had 24 squares from 16 of the 42 finished side quests, and four of them moved. Now each has one square, and those with a figure that moves have a short film. A few films play at a time, chosen at random, and only the one under a mouse. A page kept up to date, How the home page is made, says what the band is, what was decided and how to change it.",
+          "done_when": "Each finished side quest has a square, the page does not build when one is missing, and no reader loads all the films at once.",
+          "status": "done",
+          "owner": "Animate more of the home hero",
+          "post": "a-square-for-every-side-quest",
+          "pr": "421"
+        },
+        {
+          "id": "talk-review",
+          "kind": "tooling",
+          "title": "Talk about a page, in a lighter review mode",
+          "gives": "Speak about a page while you read it and point at things with a finger.",
+          "what": "Pietro asked for a way to look at a post, say what he thinks and tap what he means, with the references written down for the agent (29 December 2026). A first page tried it on his iPhone. The same day he asked for a quicker way to open the review mode, a lighter one that can be moved, and a comment box that does not hide behind the phone's keyboard.",
+          "done_when": "The review mode of every page listens and writes down what was said, seen and tapped; its bar and its box can be moved; a program tries all of it at a phone's size.",
+          "status": "done",
+          "owner": "Talk while reading a post",
+          "post": "talk-about-a-page",
+          "pr": "426"
+        },
+        {
+          "id": "which-tools-in-nim",
+          "kind": "tooling",
+          "title": "Which tools should be in Nim",
+          "gives": "Every tool of narry in one list, why each is in its language, and a rule for the next one.",
+          "what": "Asked by Pietro (29 December 2026), who noticed small tools in Python: is there a reason, or was it only convenient? The post lists every program of tools/, says which ones need Python and which do not, tries two of them in Nim, and proposes a rule (decision 0133).",
+          "done_when": "The post lists every tool, each Python one has a verdict, and Pietro has said yes or no to the rule.",
+          "status": "done",
+          "owner": "Decide which tools move to Nim",
+          "post": "which-tools-should-be-in-nim",
+          "pr": "430"
+        },
+        {
+          "id": "tools-to-nim",
+          "needs": [
+            "which-tools-in-nim"
+          ],
+          "kind": "tooling",
+          "title": "Four tools move to Nim",
+          "gives": "The checks of big files and the counts of a release in the language of the library.",
+          "what": "The first moves that decision 0133 asks for: bigfiles, weigh, releases and effort, which were in Python. Each was run beside its Python version before that one went, and gave the same numbers. releases, effort and weigh share a module, asking.nim, which starts programs and asks GitHub. The other four (the two that run the benchmark, crop and blink) wait until they need a change.",
+          "done_when": "Each of the four gives what the Python one gave: bigfiles the same lines on a repository with mistakes in it, effort the same effort.json with --no-github, weigh and releases the same numbers for the releases there were.",
+          "status": "done",
+          "post": "which-tools-should-be-in-nim",
+          "pr": 432,
+          "owner": "Decide which tools move to Nim"
+        },
+        {
+          "id": "films-elsewhere",
+          "needs": [
+            "weight-page"
+          ],
+          "kind": "tooling",
+          "title": "The films move to a repository of their own",
+          "gives": "An install that no longer downloads the films of the site.",
+          "what": "Pietro asked whether the videos are too big for the repository (30 December 2026). The films and GIFs go to narry-media, and the pages load them from there (decision 0135). CI refuses a new one in narry. The commit that brought 18 MB of them is replaced on main by the same commit without them.",
+          "done_when": "Every film plays on the site from its new address, no film or GIF is in narry, a fresh clone and an install are weighed before and after, and the page Weight shows narry-media too.",
+          "status": "done",
+          "post": "the-films-move-out",
+          "pr": 436,
+          "owner": "Move narry's films to narry-media"
+        },
+        {
+          "id": "clear-posts",
+          "kind": "tooling",
+          "title": "Every post clear to read",
+          "gives": "Posts that somebody who did not follow the work can read from the first line to the last.",
+          "what": "Every published post is rewritten to be clear, by the process of decision 0136: the same content, checked against the code and the data, with a plain Markdown file of its content beside it. In groups, the posts a newcomer reads first come first, and the post on the forum last.",
+          "done_when": "Every post of the devlog has been through the process and has its content.md.",
+          "status": "started",
+          "owner": "Make every post clear to read"
+        },
+        {
+          "id": "nimony-6",
+          "kind": "tooling",
+          "title": "narry on Nimony 6.0.0",
+          "gives": "narry on the newest Nimony, and what the new version changes for it.",
+          "what": "Asked by Pietro (30 December 2026): move to Nimony 6.0.0, which has just come out, before the next release, and say in a post what it changes. The pin moves as the section Writing for two compilers of AGENTS.md says: every program of reference/differences/ is asked again, a workaround that is no longer needed leaves, and the speed is measured on the old version and on the new one.",
+          "done_when": "The checks pass on Nimony 6.0.0, the page Nim 2 and Nimony says what changed, and the post tells the effect on narry.",
+          "status": "started",
+          "owner": "Move narry to Nimony 6.0.0"
+        },
+        {
+          "id": "architecture-views",
+          "kind": "research",
+          "title": "How to show narry's architecture",
+          "gives": "A way to show the parts of narry and how they fit: C4 diagrams, or something better.",
+          "what": "Asked by Pietro (30 December 2026): research on C4, a way to draw a program at four levels of detail, and on its alternatives, for narry and for the projects that share its way of working.",
+          "done_when": "The post compares the ways on narry itself and recommends one, or none.",
+          "status": "started",
+          "owner": "Research an architecture view of narry"
+        },
+        {
+          "id": "milestone-8",
+          "needs": [
+            "nimony-6"
+          ],
+          "kind": "plan",
+          "title": "Milestone M8: a release that polishes",
+          "gives": "What was made better after 0.3.0, and what we learnt from it.",
+          "what": "The step that closes the phase (decision 0042). Its post shows what 0.3.1 has that 0.3.0 did not, tried before the release: a drawing of several arrays with the signs on one line, a faster Arraymancer backend, the new Nimony. It looks back at the phase, lists its human decisions, and looks at the phases that are left. It can be short.",
+          "done_when": "The proof of the milestone runs in the post, and the look back says what changes in the rules.",
+          "status": "planned"
+        },
+        {
+          "id": "release-0-3-1",
+          "needs": [
+            "milestone-8"
+          ],
+          "kind": "release",
+          "title": "narry 0.3.1",
+          "gives": "The polish in your hands: a better drawing, a faster Arraymancer backend, and the new Nimony.",
+          "what": "The release for Nim and for Python, made as the rules for a release say. After the move to Nimony 6.0.0 is merged, lengi looks for memory that is lost or used after it was freed (`tools/lengi.sh`, on both compilers and on the library in C), as before every release. Pietro publishes it, and says when.",
+          "done_when": "0.3.1 installs with nimble and with uv, lengi finds nothing, and the pages Effort and Weight have its row.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "title": "The first months",
+      "gives": "What people who try it ask for, and what the announcement did not wait for.",
+      "goal": "The phase that waits for the people who try narry. It is part of the upkeep, the second of the two parts a project has. If people use the library and say what hurts, that decides what is next better than a plan made before. What a user types can still change here; version 1.0 ends the phase and says that it no longer does. After it the upkeep has no phases planned: it goes on for as long as the library is of use. The steps here are good work that the complete library does not need, and Pietro chose to announce without them (27 December 2026). None is dropped, and none is promised before what people ask.",
+      "outline": true,
+      "open": [
+        "How long the phase lasts: a number of months, or until a number of weeks pass without a name that had to change.",
+        "Which library comes next, algy or learny."
+      ],
+      "steps": [
+        {
+          "id": "plan-8",
+          "needs": [
+            "release-0-3-1"
+          ],
+          "kind": "plan",
+          "title": "The plan for the first months",
+          "gives": "What people said about narry in its first weeks, and what is done about it.",
+          "what": "The step that opens the phase (decision 0050), and it waits: it is written when people have had some weeks with 0.3.0, or when Pietro asks for it. It reads what they said, on the forum, in issues and in their programs, and chooses among the steps that wait here, and new ones. It says what still stands between narry and 1.0, name by name. It looks at the list of side quests too.",
+          "done_when": "The post says what was asked for and by how many, which steps are done next and which are dropped, and what 1.0 waits for.",
+          "status": "planned"
         },
         {
           "id": "python-doors",
@@ -2102,139 +2293,6 @@
             "bad": "A rule moved to another file may not be read when it is needed, and a mistake we had stopped making comes back.",
             "part": "site"
           }
-        },
-        {
-          "id": "fast-ci",
-          "kind": "tooling",
-          "title": "Fast checks again",
-          "gives": "A pull request that waits about four minutes for its checks, and less when only pages changed.",
-          "what": "A pull request waited less than a minute on the first day and about eight in the last ones (Pietro asked why, 28 December 2026). The site's build is compiled with optimisation and its figures' programs all at once; the longest jobs are split; and the library is not tested again when a run already passed on the same files. The post tells the history of the checks and how much machine time they took.",
-          "done_when": "The site is the same byte for byte, no check is gone, and the runs after the change are measured beside the ones before.",
-          "status": "done",
-          "owner": "Make CI fast again",
-          "post": "why-the-checks-took-ten-minutes",
-          "pr": "405"
-        },
-        {
-          "id": "effort-page",
-          "kind": "tooling",
-          "title": "The effort of each release",
-          "gives": "A page on what each release took: the agents' tokens and Pietro's hours of attention.",
-          "what": "Asked by Pietro (28 December 2026). The posts What two releases took and What narry took counted the effort once each. The page Effort gathers what they found and is brought up to date after each release, not at each step: the agents' tokens, Pietro's attention and the machine time of the checks, release by release. tools/effort.py does the counting.",
-          "done_when": "The page has a row for each release up to 0.3.0 and a card on the home page, one script writes its numbers, and the rules for a release say when to run it.",
-          "status": "done",
-          "owner": "Recap what building narry took",
-          "pr": "412"
-        },
-        {
-          "id": "weight-page",
-          "kind": "tooling",
-          "title": "The weight of narry",
-          "gives": "A page on what you download to use narry or to read its site, and a check that stops big files.",
-          "what": "Pietro asked whether the repository and the home page are getting too heavy, and where to track it (29 December 2026). The page Weight shows what the installs, a clone, the home page and the whole site weigh, release by release where that can be measured; tools/weigh.py measures it after each release. CI stops a file over 1 MB unless tools/bigfiles.txt names it with the reason.",
-          "done_when": "The page has a row for each release up to 0.3.0 and a card on the home page, one script writes its numbers, and a big file that nobody chose fails CI.",
-          "status": "done",
-          "owner": "Check how heavy narry's repository is",
-          "pr": "428"
-        },
-        {
-          "id": "look-page",
-          "kind": "tooling",
-          "title": "A page about the look, and one set of controls",
-          "gives": "A page with every piece the site is made of, and sliders and buttons that look and work the same in every figure.",
-          "what": "Pietro asked for a page about the look that is kept up to date, with the parts made for figures and side quests too, and for research on what is shared and could be better (28 December 2026). The page The look reads the colours and the blocks from their files, and does not build when a block is missing. Every slider, choice and switch of the site's figures comes from docs/figures/controls.nim, and a slider's buttons hang from the values they name.",
-          "done_when": "The page shows every block and shared part, every figure uses the shared controls, and a program that presses each of them finds nothing wrong.",
-          "status": "done",
-          "owner": "Show the site's look on a page",
-          "post": "one-slider-for-every-figure",
-          "pr": "413"
-        },
-        {
-          "id": "forum-announcement",
-          "kind": "tooling",
-          "title": "Telling the Nim forum",
-          "gives": "The announcement of narry on the Nim forum, with its pictures and films, and how they were made.",
-          "what": "Pietro asked for a post that first holds the material for the announcement: what to say, two screenshots of a phone, short films of three side quests and of how narry was built, and what the forum can show (29 December 2026). Pietro writes the announcement. Two longer films, about how narry was built, come later. Then the post holds the announcement as it was sent, and its link.",
-          "done_when": "The announcement is on the forum, and the post shows it with its link and the two longer films.",
-          "status": "started",
-          "owner": "Write the snowy release announcement",
-          "post": "telling-the-forum"
-         },
-         {
-          "id": "every-quest-in-the-hero",
-          "kind": "tooling",
-          "title": "A square for every side quest at the top of the home page",
-          "gives": "Every side quest at the top of the home page, most of them moving, and a page that says how it is made.",
-          "what": "Asked by Pietro (29 December 2026). The band had 24 squares from 16 of the 42 finished side quests, and four of them moved. Now each has one square, and those with a figure that moves have a short film. A few films play at a time, chosen at random, and only the one under a mouse. A page kept up to date, How the home page is made, says what the band is, what was decided and how to change it.",
-          "done_when": "Each finished side quest has a square, the page does not build when one is missing, and no reader loads all the films at once.",
-          "status": "done",
-          "owner": "Animate more of the home hero",
-          "post": "a-square-for-every-side-quest",
-          "pr": "421"
-        },
-        {
-          "id": "talk-review",
-          "kind": "tooling",
-          "title": "Talk about a page, in a lighter review mode",
-          "gives": "Speak about a page while you read it and point at things with a finger.",
-          "what": "Pietro asked for a way to look at a post, say what he thinks and tap what he means, with the references written down for the agent (29 December 2026). A first page tried it on his iPhone. The same day he asked for a quicker way to open the review mode, a lighter one that can be moved, and a comment box that does not hide behind the phone's keyboard.",
-          "done_when": "The review mode of every page listens and writes down what was said, seen and tapped; its bar and its box can be moved; a program tries all of it at a phone's size.",
-          "status": "done",
-          "owner": "Talk while reading a post",
-          "post": "talk-about-a-page",
-          "pr": "426"
-        },
-        {
-          "id": "which-tools-in-nim",
-          "kind": "tooling",
-          "title": "Which tools should be in Nim",
-          "gives": "Every tool of narry in one list, why each is in its language, and a rule for the next one.",
-          "what": "Asked by Pietro (29 December 2026), who noticed small tools in Python: is there a reason, or was it only convenient? The post lists every program of tools/, says which ones need Python and which do not, tries two of them in Nim, and proposes a rule (decision 0133).",
-          "done_when": "The post lists every tool, each Python one has a verdict, and Pietro has said yes or no to the rule.",
-          "status": "done",
-          "owner": "Decide which tools move to Nim",
-          "post": "which-tools-should-be-in-nim",
-          "pr": "430"
-        },
-        {
-          "id": "tools-to-nim",
-          "needs": [
-            "which-tools-in-nim"
-          ],
-          "kind": "tooling",
-          "title": "Four tools move to Nim",
-          "gives": "The checks of big files and the counts of a release in the language of the library.",
-          "what": "The first moves that decision 0133 asks for: bigfiles, weigh, releases and effort, which were in Python. Each was run beside its Python version before that one went, and gave the same numbers. releases, effort and weigh share a module, asking.nim, which starts programs and asks GitHub. The other four (the two that run the benchmark, crop and blink) wait until they need a change.",
-          "done_when": "Each of the four gives what the Python one gave: bigfiles the same lines on a repository with mistakes in it, effort the same effort.json with --no-github, weigh and releases the same numbers for the releases there were.",
-          "status": "done",
-          "post": "which-tools-should-be-in-nim",
-          "pr": 432,
-          "owner": "Decide which tools move to Nim"
-        },
-        {
-          "id": "films-elsewhere",
-          "needs": [
-            "weight-page"
-          ],
-          "kind": "tooling",
-          "title": "The films move to a repository of their own",
-          "gives": "An install that no longer downloads the films of the site.",
-          "what": "Pietro asked whether the videos are too big for the repository (30 December 2026). The films and GIFs go to narry-media, and the pages load them from there (decision 0135). CI refuses a new one in narry. The commit that brought 18 MB of them is replaced on main by the same commit without them.",
-          "done_when": "Every film plays on the site from its new address, no film or GIF is in narry, a fresh clone and an install are weighed before and after, and the page Weight shows narry-media too.",
-          "status": "done",
-          "post": "the-films-move-out",
-          "pr": 436,
-          "owner": "Move narry's films to narry-media"
-        },
-        {
-          "id": "clear-posts",
-          "kind": "tooling",
-          "title": "Every post clear to read",
-          "gives": "Posts that somebody who did not follow the work can read from the first line to the last.",
-          "what": "Every published post is rewritten to be clear, by the process of decision 0136: the same content, checked against the code and the data, with a plain Markdown file of its content beside it. In groups, the posts a newcomer reads first come first, and the post on the forum last.",
-          "done_when": "Every post of the devlog has been through the process and has its content.md.",
-          "status": "started",
-          "owner": "Make every post clear to read"
         }
       ]
     }
@@ -3244,7 +3302,7 @@
         ],
         "kind": "side",
         "title": "A product of a million digits",
-        "what": "Multiplying two numbers as at school takes a step for every pair of digits. Schönhage and Strassen saw in 1971 that the digits of a product are what a transform turns into a plain multiplication, and in 2019 Harvey and van der Hoeven reached the time everybody had expected. Two numbers of a million digits multiplied on the page, checked against the slow way on a part, and the size where the rounding of `float64` gives a wrong digit.",
+        "what": "Multiplying two numbers as at school takes a step for every pair of digits. Sch\u00f6nhage and Strassen saw in 1971 that the digits of a product are what a transform turns into a plain multiplication, and in 2019 Harvey and van der Hoeven reached the time everybody had expected. Two numbers of a million digits multiplied on the page, checked against the slow way on a part, and the size where the rounding of `float64` gives a wrong digit.",
         "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
         "status": "planned",
         "idea": {
@@ -3541,7 +3599,7 @@
         "id": "side-town-under-a-finger",
         "kind": "side",
         "title": "A town that grows under a finger",
-        "what": "Townscaper is Oskar Stålberg's toy of 2020: press the water and a house stands there, press beside it and the two become a street, with roofs, arches and stairs that always fit. Behind it is a rule about which pieces may stand beside each other, which Paul Merrell called model synthesis in 2007 and Maxim Gumin wave function collapse in 2016. As arrays: a table of bools says which pieces are still possible at each place, and every press sends the news to the neighbours, the way the walkers of this town find church. Our own pieces, on our own land.",
+        "what": "Townscaper is Oskar St\u00e5lberg's toy of 2020: press the water and a house stands there, press beside it and the two become a street, with roofs, arches and stairs that always fit. Behind it is a rule about which pieces may stand beside each other, which Paul Merrell called model synthesis in 2007 and Maxim Gumin wave function collapse in 2016. As arrays: a table of bools says which pieces are still possible at each place, and every press sends the news to the neighbours, the way the walkers of this town find church. Our own pieces, on our own land.",
         "done_when": "The post ships, the reader builds a town by pressing, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
         "status": "planned",
         "idea": {
