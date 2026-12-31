@@ -173,7 +173,10 @@ const
   rodLine = svgUrl("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 8"><rect x="1" y="1.5" width="5" height="5" rx=".6"/><rect x="9" y="1.5" width="5" height="5" rx=".6"/><rect x="17" y="1.5" width="5" height="5" rx=".6"/><rect x="25" y="1.5" width="5" height="5" rx=".6"/></svg>""")
     ## a row of tiles, repeated: under the masthead, above the footer, as a rule
 
-const marks = &"""html {{ --beads-mark: {beadsMark}; --rod-line: {rodLine}; }}
+  linkMark = svgUrl("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a5 5 0 0 0 7.1.4l3-3a5 5 0 0 0-7.1-7.1L11.6 5.2"/><path d="M14 10.5a5 5 0 0 0-7.1-.4l-3 3a5 5 0 0 0 7.1 7.1l1.4-1.4"/></svg>""")
+    ## two links of a chain: the address of a section, to copy
+
+const marks = &"""html {{ --beads-mark: {beadsMark}; --rod-line: {rodLine}; --link-mark: {linkMark}; }}
 """
 
 # ------------------------------------------------------------------------------------- the rules
@@ -261,7 +264,13 @@ h2::before { content: ""; display: inline-block; width: 1.05em; height: .55em; m
   background: var(--secondary); -webkit-mask: var(--beads-mark) center / contain no-repeat; mask: var(--beads-mark) center / contain no-repeat; }
 h3 { font: 650 1.16rem/1.3 var(--display); letter-spacing: -.01em; margin: 1.9rem 0 .5rem; }
 h4 { font: 650 1rem/1.3 var(--display); margin: 1.4rem 0 .4rem; }
-h2 a.up, h3 a.up { margin-left: .5rem; text-decoration: none; color: var(--line); font-weight: 400; }
+h2 a.up, h3 a.up, a.here { display: inline-block; padding: .3rem .55rem; margin: -.3rem 0; text-decoration: none; color: var(--muted); font-weight: 400; }   /* room for a finger */
+a.here { margin-left: .1rem; white-space: nowrap; }
+a.here::before { content: ""; display: inline-block; width: 1.05rem; height: 1.05rem; vertical-align: -.1rem; background: currentColor;
+  -webkit-mask: var(--link-mark) center / contain no-repeat; mask: var(--link-mark) center / contain no-repeat; }
+a.here:hover, a.here[data-said] { color: var(--secondary); }
+h2:has(> a.here), h3:has(> a.here) { position: relative; }
+a.here[data-said]::after { content: attr(data-said); position: absolute; right: 0; bottom: 100%; font: 600 .85rem/1.2 var(--display); letter-spacing: 0; }   /* in the space above the title: nothing moves */
 h2 a.up::after, h3 a.up::after { content: "↑"; }
 h2 a.up:hover, h3 a.up:hover { color: var(--ink); }
 p { margin: 0 0 1rem; }
@@ -605,7 +614,7 @@ details.built-file > p, p.built-file { font-size: .86rem; overflow-wrap: anywher
   .cards .note, details.fold > summary::before, .phases summary .name::after, .phases .posts .words::after, .phases .mosaic i { transition: none; }
 }
 @media print {
-  .look, .masthead .repo, .rv-enter .rv-toggle { display: none; }
+  .look, .masthead .repo, .rv-enter .rv-toggle, a.here, a.up { display: none; }
   body { max-width: none; }
 }
 """
