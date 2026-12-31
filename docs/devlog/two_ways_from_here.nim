@@ -74,7 +74,7 @@ block:
       outside.add &"`{name}` {n}"
       outsideCalls += n
   nbText: &"""
-To see what a decomposition is wanted for, we counted the calls in scikit-learn's own Python, tests left out.
+To see what a decomposition is wanted for, we counted the calls in scikit-learn's own Python, tests left out, with a small program, `calls.py`, that reads its source.
 {calls["files_that_call"].getInt} of its {calls["files"].getInt} files call something from linear algebra or a Fourier transform, in NumPy or in SciPy.
 
 | | Calls | Which, and how often |
@@ -108,7 +108,15 @@ block:
 Yes. Our [collection of formulas](../how-array-formulas-are-written/), taken from scikit-learn, SciPy and textbooks, has 57, and 55 of them run with NumPy's values. Of the two left,
 one needs `solve` and the other a median.
 
-Speed is good enough to start. This is one step of a logistic regression on 20,000 rows of 50 numbers, on one thread. `∙` is the matrix product, NumPy's `@`. The last row is not
+Speed is good enough to start. We timed one step of a logistic regression, the work that an optimiser asks for again and again: the loss for the present coefficients, and its gradient. In Nim with narry it is this, where `∙` is the matrix product, NumPy's `@`:
+
+```nim
+let p = 1 / (1 + exp(-(X ∙ w)))
+let loss = -mean(y * log(p) + (1 - y) * log(1 - p))
+let gradient = X.T ∙ (p - y) / shape(y)[0]
+```
+
+`X` has 20,000 rows of 50 random numbers, `y` the class of each row, 0 or 1, and `w` the 50 coefficients. We ran the same formulas in NumPy, both on one thread of a shared virtual machine with 4 cores (Intel Xeon at 2.10 GHz), and kept the fastest times. The last row of the table is not
 part of the step: it is a product of two large tables, which is slow today.
 
 {table}

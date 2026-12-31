@@ -26,7 +26,7 @@ SciPy's `solve_triangular`, `cho_solve` and `lstsq`, which scikit-learn calls an
 
 ## Not known
 
-- Times on Nimony, and other machines than the cloud's.
+- Times on Nimony, and on other machines than the cloud one, whose processor was not written down.
 
 ## Links
 

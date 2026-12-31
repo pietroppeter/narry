@@ -58,7 +58,7 @@ nbInteractive "digit", board(example("three").judged(3)), "Your drawing, and the
 nbAppScript "data/guess_the_digit_you_draw/app.nim"
 
 nbText: &"""
-Your drawing stays in your browser: nothing is sent anywhere. The model is scikit-learn's, and its numbers are in arrays of narry, our array library.
+Your drawing stays in your browser: nothing is sent anywhere. The model is scikit-learn's, and its numbers are in arrays of narry, our array library for Nim, which Python can use too. It has not learnt anything when you arrive: after *Wake it up*, your browser downloads {checked["learnt"].getInt} pictures of digits and the model learns from them there.
 
 Things to try:
 
@@ -68,7 +68,7 @@ Things to try:
 
 ## In short
 
-- **The model reads {percent("right")} of 100 digits right.** It was tested on {checked["asked"].getInt} digits of MNIST, a well-known collection of handwritten digits, by people whose digits it did not learn from.
+- **The model reads {percent("right")} of 100 digits right.** It was tested on {checked["asked"].getInt} digits of MNIST, a well-known collection of handwritten digits, by people whose digits it did not learn from. That test ran on a computer and not in a browser, with the Python code that this page runs.
 - **You can trust how sure it says it is.** When it gives its guess a chance of about 9 in 10, the guess is right about 9 times in 10.
 - **The first version got {wholeNumber(100 - 100 * checked["oldAsDrawn"].getFloat)} of 100 wrong**, although such a model did well on pictures like the ones it had learnt from. Those pictures were made in another way than the picture of your drawing.
 - **scikit-learn runs unchanged on narry's arrays**, in Python, in a web page.
@@ -79,7 +79,7 @@ A model takes numbers, and always the same count of them. So the page turns your
 
 Your finger leaves a list of points, and each step from one to the next is a short line. The page keeps these lines in one narry array of shape `(n, 2, 2)`: `n` lines, start and end, x and y.
 
-Next, the page finds which squares the pen touches, on a sheet of 32 by 32. The pen is `PEN` = 5 squares thick, so a line touches a square if its nearest point is at most 2.5 from the middle of the square. In the code, `ny` is narry, with NumPy's names:
+Next, the page finds which squares the pen touches, on a sheet of 32 by 32. The pen is `PEN` = 5 squares thick, so a line touches a square if its nearest point is at most 2.5 from the middle of the square. The code of this page is Python, and `ny` is narry, with NumPy's names:
 
 ```python
 {part("def near", "def pictures")}
@@ -87,7 +87,7 @@ Next, the page finds which squares the pen touches, on a sheet of 32 by 32. The 
 
 The code has no loop. The {32 * 32} squares have shape `(1, 1024, 2)` and the starts of the lines `(n, 1, 2)`, so [broadcasting](../a-mandelbrot-set-broadcast/) compares every square with every line. `way` goes from the start of a line to its end, and `along` says how far along it the nearest point is, from 0 to 1.
 
-The last step counts the touched squares in each block of 4 by 4 and divides by 16, which leaves 8 by 8 squares:
+A square of the sheet has ink if any of the lines touches it. The last step counts the touched squares in each block of 4 by 4 and divides by 16, which leaves 8 by 8 squares:
 
 ```python
 {part("def pictures", "def segments")}
@@ -109,11 +109,11 @@ We guessed, without confirming it, that those programs had also removed the slan
 
 `upright` finds the leftmost point in the top 2% of the drawing and in the bottom 2%. (`y` grows downward, so the top has the smallest `y`.) `lean` is the horizontal distance between the two, divided by the height of the drawing, and kept between -0.8 and 0.8. The last line moves each point sideways in proportion to its `y`, which brings the top point above the bottom one, unless `lean` was cut off.
 
-After `upright`, another function stretches the digit to a fixed height and width, but leaves a very narrow one, such as a 1, narrow. With both steps, the same model got {percent("oldAbroad")} of 100 right.
+After `upright`, another function, `in_the_box` in the file `guess.py` at the foot of this page, stretches the digit to a fixed height and width, but leaves a very narrow one, such as a 1, narrow. With both steps, the same model got {percent("oldAbroad")} of 100 right.
 
 The other {wholeNumber(100 - 100 * checked["oldAbroad"].getFloat)} were still wrong, and two differences were left. The 1797 digits were written by only 13 people, in Istanbul, in the 1990s, and other people may write their 1 and their 7 in other ways. Also, they were scanned from paper, while the page draws your strokes itself.
 
-So the model now learns from {checked["learnt"].getInt} other digits of de Jong's, drawn with the page's code. Other people wrote them than wrote the test digits. The model gets {percent("right")} of 100 right.
+So the model now learns from {checked["learnt"].getInt} other digits of de Jong's, the first of the part of MNIST that is meant for learning, drawn with the page's code. Other people wrote them than wrote the test digits. The model gets {percent("right")} of 100 right.
 
 The second column of the table says how a drawing is prepared for the model:
 
@@ -196,7 +196,7 @@ Its chances were corrected and tested on digits. For any other drawing they mean
 | Read the digits and learn | {seconds("read", "learn")} |
 | **Answer once**, with every piece rubbed out in turn | {formatFloat(speed["twentyAnswers"].getFloat / 20000, ffDecimal, 3)} |
 
-We measured this in Node, which runs JavaScript with the same engine as Chrome. Learning took {seconds("learn")} seconds with narry's arrays and {seconds("learnFromNumPy")} with NumPy's, so narry is slower here. After both, Python was using {speed["megabytesOfMemory"].getInt} MB of memory.
+We measured this in Node, which runs JavaScript with the same engine as Chrome. Which processor it was, we did not write down. Learning took {seconds("learn")} seconds with narry's arrays and {seconds("learnFromNumPy")} with NumPy's, so narry is slower here. After both, Python was using {speed["megabytesOfMemory"].getInt} MB of memory.
 
 Python runs in a *worker*, a second program beside the page. So you can draw while Python starts or the model computes. The code that starts the worker is shared with [a playground for Python](../a-playground-in-python/), which was built at the same time.
 

@@ -50,7 +50,7 @@ nbText: &"""
 
 **M2 · {milestone("M2").title}.** {milestone("M2").proof}
 
-narry is an array library for Nim. It has to work in three ways, which we call the three targets: Nim 2 compiles it to C or to
+narry is an array library for Nim. Coding agents write it, and one person, Pietro, its author, decides. It has to work in three ways, which we call the three targets: Nim 2 compiles it to C or to
 JavaScript, and Nimony, the new Nim compiler, compiles the same source. A unit in the last place is the distance between a
 float and the next one that exists.
 
@@ -64,7 +64,7 @@ The short version:
 
 - **The milestone is reached.** The formulas of a logistic regression, typed as a user types
   them, give NumPy's values on Nim, on Nimony and on JavaScript. The random numbers are
-  NumPy's too. Both proofs run below.
+  NumPy's too. Both proofs run below. They are about values: speed is a part of phase 2.
 - **The phase was messy.** It started with {opening.len} steps and held {peak} at its largest.
   {movedOut.len} were moved to later phases on its last day. The reasons are few, and each
   has a change that follows from it.
@@ -75,7 +75,9 @@ The short version:
 
 A logistic regression needs four formulas: the linear predictor, the sigmoid, the loss, and
 the gradient of the loss. This is how they are written in `formulas/formulas.nim`, the file
-where real formulas are kept as a user would type them:
+where real formulas are kept as a user would type them. The first adds up the columns of the data `X` with the weights `w`, and a constant `b`; the second
+turns that number into a probability, the third says how far the probabilities `p` are from the right answers `y`, and the fourth says
+how the loss changes with each weight:
 
 ```nim
 proc linearPredictor*(X, w, b: Array): Array = X ∙ w + b
@@ -86,12 +88,14 @@ proc logisticGradient*(X, y, w: Array): Array =
   result = X.T ∙ (p - y) / shape(y)[0]
 ```
 
-`∙` is narry's matrix product, Python's `@`. NumPy computed the same four, and a fifth (one step of gradient descent), on the same
+`∙` is narry's matrix product, Python's `@`. NumPy computed the same four, and a fifth (one step of gradient descent: it copies `w`, then does `result -= rate * grad`), on the same
 numbers, and its answers are kept in a file, bit for bit. The code below reads that file,
 computes each formula with narry on every backend, and compares. A backend is the part of narry that stores the numbers and computes
 with them. There are two: `bkCpu` computes at once, and `bkTape` records the operations and runs them when the numbers are read.
+The second is there to keep the library from assuming that every backend computes at once.
 `canFail` marks a procedure that may raise an error. The fifth formula writes into an array, so it is skipped on a backend whose
-arrays cannot be written to (`capIndexed`). Both backends can.
+arrays cannot be written to (`capIndexed`). Both backends can. `RefArray` is an array as the file has it, `Values` is an array's numbers outside any
+backend, and `compute` calls the formula of a given name.
 """
 
 nbCode:
@@ -137,7 +141,8 @@ nbText: """
 
 A test in scikit-learn starts from a seed, and expects the numbers that seed gives in NumPy.
 Here are three draws from seed 0, compared with NumPy's file in the same way: five uniform
-floats, five normal ones, and ten numbers shuffled.
+floats, five normal ones, and ten numbers shuffled. narry's generator is a port of the C code of NumPy's old one, the Mersenne Twister, so it draws
+the same numbers in the same order. A name such as `0/5` is a case of the file: seed 0, five numbers.
 """
 
 nbCode:
@@ -203,6 +208,10 @@ nbCode:
     echo "right on ", sum(where(p > 0.5, onesLike(y), zerosLike(y)) == y), " of ", size(y)
 
   learn()
+
+nbText: """
+The point it gets wrong is 2.4: it is labelled 0, and lies just to the right of where the line crosses one half.
+"""
 
 nbText: &"""
 ## What phase 1 built
@@ -282,7 +291,7 @@ gave each thread its numbers and letters before it started. This worked, and lef
 How many merges had a conflict was not counted.
 
 **The milestone had no owner.** It was a row in a table. Nobody was asked to show it, so
-nobody noticed how far the phase had drifted from it until Pietro, narry's author, did.
+nobody noticed how far the phase had drifted from it until Pietro did.
 
 ### What Pietro decided
 

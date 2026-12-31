@@ -138,7 +138,8 @@ nbText: &"""
 ## The same line, other signs
 
 These are {count(sameLine)} of the {everyExample.len}; the last waits for the next section. In each row the first line is Iverson's, the second is narry's, and
-under them is what they are given and what both answer.
+under them is what they are given and what both answer. `oneTo(n)` is our `⍳n`, the whole numbers from 1 to `n`. All {everyExample.len} programs are in `examples.nim` and `iverson.nim`,
+in the fold *Everything else this page was built with* at the end.
 """
 lines({sameLine}, @["sumsOfSubsets"])
 
@@ -160,6 +161,11 @@ const of1967 = [("^/^/^/t[t;]=t[;t]", "isAssociative", "is `t` the table of an a
 nbText: "| in APL, and in narry | what it does |\n|---|---|\n" &
   of1967.mapIt("| " & cell(it[0]) & "<br>" & cell(body(it[1])[0]) & " | " & it[2] & " |").join("\n")
 
+nbText: """
+In the first row, item `[i, j, k]` of `t[t, _]` is `t[t[i, j], k]`, and that of `t[_, t]` is `t[i, t[j, k]]`: the two ways to put the brackets. We try it on
+two tables:
+"""
+
 nbCode:
   let clock = (arange(5)[_, newaxis] + arange(5)) % 5      # adding hours on a clock of five
   let back = (arange(5)[_, newaxis] - arange(5)) % 5       # taking them away
@@ -175,7 +181,8 @@ nbText: &"""
 
 `∘.×` is what the lecture calls an *outer product*: every item of one list with every item of the other. Any function
 can take the place of `×`. In narry a list becomes a column with `[_, newaxis]`, and
-[broadcasting](../../guide/) fills the table. Four of the {count(everyPair)} programs of this kind:
+[broadcasting](../../guide/) fills the table. Four of the {count(everyPair)} programs of this kind follow. In the last, `nub(a)` (`N a` in APL) gives the different items of `a`
+in the order in which they first come, and the program adds up the items of `c` that belong to each:
 """
 lines({everyPair}, @["coefficients", "polynomials", "productsOfSubsets"])
 
@@ -212,8 +219,10 @@ From the right: `T ⍴r` is the table of subsets, called `m`, and `(-r)×.*m` mu
 `~m` is `1 - m`, `+⌿` sums down the columns, and so `+⌿~m` is how many `x` each way takes. The comma joins 0 and
 `⍳⍴r` into the powers from 0 up, and `∘.=` marks which ways belong to each power. The last `+.×` adds them.
 
-And in narry, with the two halves on lines of their own:
-""" & code("coefficients") & """
+And in narry, with the two halves on lines of their own, after the program that multiplies the numbers of each subset:
+""" & code("productsOfSubsets", "coefficients") & """
+
+To check the answer, `polynomials(c, x)` gives the value at each item of `x` of the polynomial with coefficients `c`. Its body is `""" & body("polynomials")[0] & """`.
 """
 
 nbCode:
@@ -360,7 +369,7 @@ different numbers, and correct all four at once, again and again. This is its "e
 step:((⍺∘.*¯1+⍳⍴⍵)+.×⍵)÷×/0 1↓(¯1+⍳⍴⍺)⌽⍺∘.-⍺
 ```
 
-`step` answers how much to correct each guess, and it is a division. Before the `÷` is the polynomial at each guess `z`. After it is each guess
+`⍺` is what stands on the left of `step`, the guesses, and `⍵` what stands on its right, the coefficients. `step` answers how much to correct each guess, and it is a division. Before the `÷` is the polynomial at each guess `z`. After it is each guess
 minus every *other* guess, multiplied. APL turns each row and drops its first item to leave out "itself minus itself", which is zero. We add the identity matrix, so
 that this one zero is a 1 and does no harm. The lecture calls `step` a generalization of Newton's method, which divides the value of a
 function by its slope: at a root, that product of differences is the slope of the polynomial, and near the roots it is close to it.

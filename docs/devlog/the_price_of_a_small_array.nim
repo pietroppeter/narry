@@ -79,7 +79,7 @@ let
   cheaperPieces = m["pieces_cheaper"]["operations"]["a + b"].getInt
 
 nbNote(&"""
-- **Ten additions take {ns(loop)} ns, and `a + b` takes {ns(library)}.** For ten items,
+- **Ten additions take {ns(loop)} ns, and `a + b` takes {ns(library)}** in narry, an array library for Nim. For ten items,
   {less(library, loop)} of the time of an addition in narry, compiled to C, is not adding. NumPy, called
   from Python, takes {ns(numpyTen)}; C++'s xtensor, with its array that finds even the number of axes when the program runs, as ours does, {ns(num(m["cpp"]["xarray"]["10"]))}.
 - **An array is six pieces of memory, not four**, as we had written until now, and `a + b` asks for
@@ -112,12 +112,15 @@ nbCode:
   let b = asarray(@[10.0, 9.0, 8.0, 7.0, 6.0, 5.0, 4.0, 3.0, 2.0, 1.0])
   echo a + b
 
-nbText: """
+nbText: &"""
 ## How small is small?
 
 One addition, from one item to a thousand, in narry, in NumPy, in Julia and in two C++
 libraries. Every one of them makes a new array for its answer. *By hand* is a loop in Nim over plain
 `seq`s, which makes a new `seq`.
+
+Every time in this post is from one virtual machine, with an Intel Xeon processor at 2.1 GHz. It is not quiet, so the same `a + b`, compiled to C, takes
+between {ns(num(mine["10"]))} and {ns(cToday)} ns from one table or picture to another: compare the numbers inside one.
 """
 
 block:
@@ -191,8 +194,8 @@ in its source).
 
 ## A ladder, from the loop to the library
 
-To put a time on each piece, the post's folder has a toy that starts from the loop and adds one
-thing at a time, each written as the library writes it. The first two rungs:
+To put a time on each piece, the post's folder has a toy, `ladder.nim`, that starts from the loop and adds one
+thing at a time, each written in Nim as the library writes it. narry itself is only the last rung. The first two rungs:
 """
 
 nbText: code("ladder.nim", "proc loopInto", "proc newNumbers")
@@ -231,7 +234,7 @@ What each step of the ladder adds, on C:
   comparison; what is paid for is the `Array`, one more object around the backend's own array.
 - **The three copies**: {ns(rung("c", "copies") - rung("c", "backend"))} ns.
 - **The walk**: {ns(rung("c", "walk") - rung("c", "copies"))} ns. The library writes down how to visit the items in
-  a small object with four lists in it. For one straight row all four stay empty, and the object is made twice: once empty, and once more by the procedure that fills it.
+  a small object with four lists in it, for arrays that have to be visited in several straight rows. For one straight row all four stay empty, and the object is made twice: once empty, and once more by the procedure that fills it.
 - **What is left**: {ns(rung("c", "library") - rung("c", "walk"))} ns. The toy knows one operation and two dtypes. The
   library looks up whether the operation exists for the dtype, asks in which order the axes lie, and
   passes through five procedures between `+` and the loop. How much each of these takes was not measured.
@@ -382,7 +385,7 @@ would change what a backend is: today each has an array type of its own, which t
 - Checked: every way of adding gives the numbers of the loop. The pieces and the
   instructions are counts, the same on every run. The patch passed the library's tests on the three targets.
 - The library measured is the one of commit {m["commits"]["now"].getStr}. Since then it has grown.
-- The times come from one virtual machine that is not quiet: for seconds at a time everything takes one
+- On the virtual machine, for seconds at a time everything takes one
   and a half times as long. A ladder time is the smallest of three runs; the comparison with
   the patch is the median of twelve turns, taken alternately. Distrust a difference smaller than a tenth.
 - The C++ is compiled by g++ with `-O3` for any x86-64 processor; Julia compiles for the machine it runs on. NumPy

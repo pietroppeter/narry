@@ -155,7 +155,8 @@ nbFigure "**A blinker.** Three cells in a row become three cells in a column, an
 nbText: """
 `board`, `place` and `step` are the game of this post, and `stack` is narry's: three
 boards of 7 by 7, which are 5 by 5 cells and a border, become one array of shape (3, 7, 7), which the library draws as three
-grids. The outer ring of each grid is a border of cells that are always dead: more on it
+grids. `board(5, 5)` makes an array of zeros, a byte for each cell, and `place` writes a
+pattern on it from lines of text; the code of both is in the fold under the next board. The outer ring of each grid is a border of cells that are always dead: more on it
 below.
 
 ## Play it
@@ -204,13 +205,16 @@ them.
 
 The rule needs one number for each cell: how many of its eight neighbours are alive. A
 program without an array library gets it with two loops, over the rows and over the
-columns, and eight additions inside. This is the version this post checks itself against:
+columns, and eight additions inside. This is the version this post checks itself against,
+where a `Grid` is a seq of rows of whole numbers, and `grid` makes an empty one:
 
 {code("plain.nim", "proc step*")}
 
 With an array the question is asked of the whole board at once. The trick is old, and
 NumPy's tutorials teach it: Nicolas Rougier's book *From Python to NumPy* has it in its
 chapter on vectorization. Look at the board through a window that leaves out the border.
+In the code of the drawing, narry's `itemsReadBy` finds the items of the board that the window reads,
+and `mark` marks their tiles.
 """
 
 nbFigure "**The inside.** The board is 5 by 7; the marked tiles are what `board[1 .. ^2, 1 .. ^2]` reads: every row and every column but the first and the last. It is a view: the same memory, read from another start.":
@@ -240,6 +244,7 @@ neighbour. Add the eight views, and each item of the sum is a count of neighbour
 The ranges are Nim's, and they include their end: `0 .. ^3` goes from the first step to
 the third from the last, `1 .. ^2` from the second to the one before the last, `2 .. ^1`
 from the third to the last. No view copies anything; the seven additions make the counts.
+`{{.raises: ArrayError.}}` says which error the procedure can raise.
 """
 
 nbFigure "**The counts.** For each cell of the inside, how many neighbours are alive. The three cells of the blinker are in the middle row; the cells above and below its middle count three.":
@@ -345,7 +350,7 @@ six gliders among them, on their way out for ever. `pentomino.nim`
 runs it on a board of {pentomino["side"].getInt} by {pentomino["side"].getInt} cells, wide
 enough that no glider reaches the border, and counts:
 **{pentomino["alive"].getInt} cells at generation {pentomino["generations"].getInt}**, in
-{formatFloat(pentomino["seconds"].getFloat, ffDecimal, 1)} seconds on C.
+{formatFloat(pentomino["seconds"].getFloat, ffDecimal, 1)} seconds on C, on the machine of the [timings below](#what-a-generation-costs).
 
 ## What the game asked for
 

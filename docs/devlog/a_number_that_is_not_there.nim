@@ -57,7 +57,8 @@ proc carried(target, what: string): string =
 nbText: """
 A thermometer writes a number every day, and on Wednesday it breaks. An array is a box of
 numbers with no empty places in it, so what goes in Wednesday's place? There are three old
-answers. Tap a day to lose it, tap again to find it, and ask another question:
+answers. In the figure, narry, an array library for Nim, computes with all three. It is compiled to JavaScript and runs
+here in your browser. Tap a day to lose it, tap again to find it, and ask another question:
 """
 
 nbInteractive("week", drawWeek(@[false, false, true, false, false, false, false]), """
@@ -219,7 +220,7 @@ nbText: part("masked.nim", "proc filled", "# ----") & part("masked.nim", "proc c
 
 nbText: """
 Two weeks, one of them hard on the thermometer. The question is asked along an axis, and broadcasting
-and reductions work without a line about them in the toy:
+and reductions work without a line about them in the toy. `masked` takes the numbers and the mask, and `text` writes a row, with `--` for a hole:
 """
 
 nbCode:
@@ -268,7 +269,7 @@ nbText: """
 
 Here is a real file. Somebody in Milan wrote down the warmest and the coldest of every day, and an archive of the world's weather has
 the numbers since 1763, in tenths of a degree. For a missing one it writes -9999. These are the warmest of November and December
-1788, a cold winter. The first line printed has the last five places of each month, then come two ways to take the mean:
+1788, a cold winter; `TMAX` is the file's name for the warmest of a day. The first line printed has the last five places of each month, then come two ways to take the mean:
 """
 
 nbCode:
@@ -329,7 +330,11 @@ supports in some of its functions, puts a mask around *any* array of the standar
 **Memory**, for a million float64: 8 MB for the numbers. A sentinel and NaN add nothing, a mask of bools adds
 1 MB, and a mask of bits 0.125 MB.
 
-**Time.** A sum of a million numbers, one in ten missing. First as a plain loop, compiled for this one
+"""
+
+nbText: &"""
+**Time.** A sum of a million numbers, one in ten missing. narry was compiled with
+Nim 2 to C. All the timings were taken once, on {measured["machine"].getStr}. The machine is shared: read the ratios. First, the sum as a plain loop in Nim, compiled for this one
 job:
 """
 
@@ -401,8 +406,8 @@ nbText: &"""
   the sum, mean, largest and smallest along both axes of the first, which has a row of nothing but holes, on both of narry's backends, compiled to C, to JavaScript and with Nimony.
 - The table of the four libraries comes from running them: pandas {answers["versions"]["pandas"].getStr}, Polars {answers["versions"]["Polars"].getStr},
   SQLite {answers["versions"]["SQLite"].getStr}. R and Julia were not run: what is said of them is from their documentation, R's source and NEP 26.
-- The timings were taken once, on {measured["machine"].getStr}. The machine is shared: read the ratios. Why the loop with a mask is
-  slower on a million numbers and not on a thousand was not looked into. JavaScript was not timed.
+- Why the loop with a mask is
+  slower on a million numbers and not on a thousand was not looked into. The sum was not timed on JavaScript.
 
 ## What this taught narry
 

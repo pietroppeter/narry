@@ -51,7 +51,7 @@ nbText: &"""
 
 A *register* is one of the few places inside a processor where numbers must be to be added or multiplied. A *wide* one holds several, and one instruction works on all of them. Most Intel and AMD processors of the last ten years have registers of four `float64`, and some have registers of eight. Apple's have registers of two, but 32 of them, where a processor with registers of four has 16.
 
-A *kernel* is the small loop at the centre of a product. It makes a *tile* of the answer, such as six rows by eight columns, and keeps it in registers for a few hundred steps, so the memory is not asked for it each time. In one step, each number of the tile gets one more product added to it. The code around the kernel takes the two tables a *block* at a time, and copies each block so that the kernel finds its numbers one after the other. In the tables below, *blocks* is this whole way to make a product, kernel included.
+A *kernel* is the small loop at the centre of a product. It makes a *tile* of the answer, such as six rows by eight columns, and keeps it in registers for a few hundred steps, so the memory is not asked for it each time. In one step, each number of the tile gets one more product added to it. The code around the kernel takes the two tables a *block* at a time, and copies each block so that the kernel finds its numbers one after the other. In the tables below, *blocks* is this whole way to make a product, kernel included. Yesterday's post shows [the code of the blocks](../a-product-as-wide-as-the-processor/) and of the plain loops, and the fold at the end of this page has the blocks as they are now.
 
 ## Why Nimony was left out
 
@@ -63,12 +63,12 @@ What both compilers do have is a line that adds a C file to the program:
 {{.compile("kernels.c", "-O3 -ffp-contract=off").}}
 ```
 
-So the kernels moved to a C file, of about seventy lines with their comments, and everything around them is Nim again, one text for both compilers. This is the kernel. `KERNEL` is a macro of C: the kernel is written once in it, and each line at the end that starts with `KERNEL(` makes a function of it, for one width and one dtype. In the kernel `x` and `y` are the copies of the two tables, and `z` is the answer, where the next row starts `down` numbers further on. `t` is the tile: `tall` rows, each in `across` registers. The loop over `s` is the one over the steps. `lanes` is the type of a wide register, and `inMemory` the same numbers where they lie in memory:
+So the kernels moved to a C file, of about seventy lines with their comments, and everything around them is Nim again, one text for both compilers. This is the kernel. `KERNEL` is a macro of C: the kernel is written once in it, and each line at the end that starts with `KERNEL(` makes a function of it, for one width and one dtype. In the kernel `x` and `y` are the copies of the two tables, and `z` is the answer, where the next row starts `down` numbers further on. `t` is the tile: `tall` rows, each in `across` registers. The loop over `s` is the one over the steps. `lanes` is the type of a wide register, and `inMemory` the same numbers where they lie in memory. `intptr_t` is C's name for a whole number as large as an address, Nim's `int`:
 
 ```c
 {kernels}```
 
-There is no assembly and no name of an instruction in it. `vector_size(32)` tells gcc or clang that a type is 32 bytes wide, and `target("avx2")` that this one function may use the registers that hold it (AVX2 is the name of Intel's instructions for registers of four, and AVX-512 of those for eight). The program asks the processor which it has.
+There is no assembly and no name of an instruction in it. `vector_size(32)` tells gcc or clang that a type is 32 bytes wide, and `target("avx2")` that this one function may use the registers that hold it (AVX2 is the name of Intel's instructions for registers of four, and AVX-512 of those for eight). The program asks the processor which it has. Whether there are blocks at all is decided when the program is compiled: with gcc or clang, for Intel's and AMD's processors, and for ARM on a Mac only.
 
 `-ffp-contract=off`, in the line that adds the C file, is there for the bits. A processor can multiply and add with one rounding in place of two, which is faster and ends in other last digits. If the C compiler used that, the answer would depend on the machine.
 
@@ -76,12 +76,12 @@ Two rules of Nimony's shaped the Nim side. Nimony checks a generic procedure, on
 
 ## On Nimony
 
-Nanoseconds for each multiplication and its addition, on the cloud machine of the page [Benchmark](../../benchmark/), one thread; less is better. `matmul` is the matrix product, `s` and `r` are square tables of `float64`, and `f` is one of `float32`. The number after the name is the side of the tables.
+Nanoseconds for each multiplication and its addition, on the cloud machine of the page [Benchmark](../../benchmark/), an Intel Xeon, one thread; less is better. `matmul` is the matrix product, `s` and `r` are square tables of `float64`, and `f` is one of `float32`. `s.T` is `s` transposed. The number after the name is the side of the tables.
 
 | | Nimony before | Nimony now | Nim 2 | NumPy |
 |---|---:|---:|---:|---:|{nimonyRows}
 
-At side 10 the product is too small for blocks and keeps its loop. The two times on Nimony come from two runs, a day apart, and we take their difference there for that of the runs.
+At side 10 the product is too small for blocks and keeps its loop: blocks start at 12 rows on the left and 1,728 multiplications. The two times on Nimony come from two runs, a day apart, and we take their difference there for that of the runs.
 
 ## On a Mac
 
@@ -98,7 +98,7 @@ From side 100 up, the larger the tables, the more the blocks gain, because the p
 
 ## On Linux with an ARM processor
 
-The same C file, on GitHub's Linux machine with an ARM processor:
+The same C file, on GitHub's Linux machine with an ARM processor, in the same nanoseconds and on one thread:
 
 | | Plain loops | Blocks | NumPy |
 |---|---:|---:|---:|{onArm}

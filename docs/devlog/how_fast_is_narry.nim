@@ -92,12 +92,24 @@ nbText: """
 
 Each row is a program, and each column a way to run narry. A cell compares narry with NumPy on the same machine. **↑3** means that narry is three times faster, **↓3** three times slower, and **=** that the two times are within a quarter of each other.
 
-The first picture is from Claude's machine in the cloud, with an Intel processor:
+*One long formula*, for example, is one line, the mean of a bell curve over a million numbers. In Nim with narry, and in Python, where `xp` is NumPy, or narry for the column *Python*:
+
+```nim
+toFloat(mean(exp(-0.5 * square((x - 0.1) / 0.7)) / 1.7546))
+```
+
+```python
+xp.mean(xp.exp(-0.5 * xp.square((x - 0.1) / 0.7)) / 1.7546)
+```
+
+The clock starts when the arrays are already where they will be used, and stops when the program has its one number. So making the arrays, or moving them to a GPU, is not counted.
+
+The first picture is from Claude's machine in the cloud, with an Intel Xeon processor at 2.1 GHz. We timed the column *Browser* in Node, which runs JavaScript with the same engine as Chrome, and not in a real browser:
 """
 
 nbSvg(board(cloud, [nim, nimony, page, python]), "**In the cloud.** The last row is the typical program: the geometric mean, in which twice as fast and twice as slow cancel out. Rest the pointer on a cell for its milliseconds.")
 
-if hasMac: nbText: "The second is from Pietro's Mac, with a processor of Apple's. There NumPy multiplies tables with Apple's own library. The last two columns are in `float32`, the only ones that a GPU takes. NumPy is timed in `float32` for them too. The GPU has no complex numbers, which the spectrogram needs, so that cell has a dash:"
+if hasMac: nbText: "The second is from Pietro's Mac, with an Apple M3 Pro. There NumPy multiplies tables with Apple's own library. The last two columns are in `float32`, the only ones that a GPU takes. NumPy is timed in `float32` for them too. The GPU has no complex numbers, which the spectrogram needs, so that cell has a dash:"
 
 if hasMac: nbSvg(board(mac, [nim, nimony, page, python, half, gpu]), "**On a Mac.** The same fourteen programs, from the same commit.")
 
@@ -251,7 +263,7 @@ Not every large array gains. narry has no GPU program for some operations, such 
 nbText: &"""
 ## In a web page, narry takes about eight times NumPy's time
 
-We timed the column *Browser* in Node, which runs JavaScript with the same engine as Chrome. What costs most there are whole numbers of 64 bits, which JavaScript keeps in a slow form, and loops that compute one number at a time where C would compute several.
+What costs most in the column *Browser* are whole numbers of 64 bits, which JavaScript keeps in a slow form, and loops that compute one number at a time where C would compute several.
 
 Python runs in a web page too, and narry runs in it, compiled to WebAssembly, a kind of machine code for browsers. The post [narry in PyScript](../narry-in-pyscript/) has its speed. We did not time these programs there.
 

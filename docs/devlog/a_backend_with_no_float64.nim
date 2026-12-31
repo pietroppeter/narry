@@ -75,12 +75,12 @@ differently (`fitted`, below).
 nbText: """
 ## The same program twice
 
-Here is what a user sees. The program makes whole numbers, divides them, and asks a few questions. No line of it names a dtype:
+Here is what a user sees. The program, in Nim, makes whole numbers, divides them, and asks a few questions. No line of it names a dtype. It runs once on `bkCpu`, narry's usual backend, and once on `bkHalf`, which is `half`, both on the processor. Below it is what it printed on the day of this post:
 """
 nbText: "```nim\n" & part("same_program.nim", "proc show", "show(bkHalf)") & "\n```"
 nbText: "```text\n" & part("same_program.txt", "bkCpu", "  sum of bools") & "\n" & part("same_program.txt", "bkHalf", "  sum of bools") & "\n```"
 nbText: """
-The questions have the same answers. A seventh has fewer digits: `0.1428571492433548` is the `float32` nearest to 1/7, and only its first seven digits are right.
+The questions have the same answers. A seventh has fewer digits: `0.1428571492433548` is the `float32` nearest to 1/7, and only its first seven digits are right. narry gives no warning about this. A program can ask: `dtype(x)` is the dtype of an array, and `arrayNamespaceInfo().defaultDtypes(bkHalf)` lists the ones that `half` uses when nobody names one.
 
 And when a dtype *is* named (`to` moves an array to another backend):
 """
@@ -103,7 +103,7 @@ nbMermaid("""flowchart TD
   F -- no --> G[its 32-bit one:<br>float32, int32]
 """, "A dtype the program names stays as it is. One that narry picks is the backend's own.")
 nbText: """
-The code is as small as the drawing. A dtype that narry picks goes through the first procedure, and one that the program names through the second:
+The code is as small as the drawing. A dtype that narry picks goes through the first procedure, and one that the program names through the second. `held(d, b)` is true when the backend `b` has the dtype `d`, and `canFail` marks a procedure that can raise an error:
 """
 nbText: "```nim\n" & part("defaults_that_day.nim", "proc fitted", "  of dkComplex") & "\n\n" & part("defaults_that_day.nim", "proc checkHeld", "  fail(") & "\n```"
 nbText: """
@@ -159,7 +159,15 @@ The one that names `float64` turns classes into columns of zeros and ones, and s
 ## Learning in half the digits
 
 Our own examples had the same habit. The logistic regression and the optimiser under it turned everything they were given into `float64`, because SciPy's optimiser does. scikit-learn keeps the dtype of the data, and now ours do.
-The nine fits we compare with scikit-learn, given `float32` numbers:
+Where an example said `dtFloat64`, it now asks this procedure:
+
+```nim
+proc floatOf*(d: DType; b: Backend): DType {.raises: ArrayError.} =
+  ## The dtype itself when it is a real float, or else the float the backend gives to what names no dtype.
+  if isdtype(d, "real floating"): d else: arrayNamespaceInfo().defaultDtypes(b).realFloating
+```
+
+The table shows the nine fits we compare with scikit-learn, given `float32` numbers. They ran on the CPU backend:
 """
 
 block:
@@ -187,7 +195,7 @@ a graphics card.
 
 ## What it costs everyone else
 
-Every array is now made after a look at what its backend holds, also on the CPU backend, which holds everything. On arrays of three numbers, where nothing else hides it:
+Every array is now made after a look at what its backend holds, also on the CPU backend, which holds everything. On arrays of three numbers, where nothing else hides it (the machine was not written down, so compare the two columns and not the numbers with your own):
 """
 
 block:

@@ -75,6 +75,7 @@ for which in all:
 
 nbText: """
 Reading 1797 handwritten digits and learning to tell them apart takes our [logistic regression](../a-logistic-regression-like-scikit-learns/) a twentieth of a second on C. Where does it go?
+The regression is a program of ours, written with narry, this site's array library for Nim, and is not a part of narry. scikit-learn's is what we compare it with.
 We already knew that `exp`, the matrix product and `uniqueValues` (which finds the classes among the labels) are slower than NumPy's, each measured alone. A real program may hardly notice. So we put a stopwatch inside this one, and timed its *fit*, the part of the program that learns.
 """
 
@@ -104,7 +105,7 @@ block:
   nbText: t
 
 nbText: &"""
-Milliseconds for a whole fit. Before the arrow is version 0.1.0, after it is this step.
+Milliseconds for a whole fit. Before the arrow is version 0.1.0, after it is this step. All the times of this step were taken on 25 December 2026 on one virtual machine, an Intel Xeon at 2.30 GHz, on one thread unless we say otherwise. The JavaScript ran in Node 22.
 
 On a hundred rows scikit-learn is the slower one: it checks its input with care, and that takes a millisecond whatever the size. The larger the fit, the less that millisecond counts, and the loops decide.
 
@@ -146,7 +147,14 @@ nbHowMade """
 """ & codeOf("pictures.nim", "sharesPicture")
 
 nbText: &"""
-Each step of a fit has two matrix products. `X ∙ coef.T` gives a score for every row and class (`∙` is NumPy's `@`). `off` holds how wrong each probability is, and `off.T ∙ X` carries these errors back to the coefficients. Between them come the exponentials that turn scores into probabilities.
+Each step of a fit has two matrix products. `X ∙ coef.T` gives a score for every row and class (`∙` is NumPy's `@`). `off` holds how wrong each probability is, and `off.T ∙ X` carries these errors back to the coefficients. Between them come the exponentials that turn scores into probabilities. This is the heart of it for ten classes, in Nim, after the fixes below and without the intercept, the number added to each score. `Y` has a 1 where a row is of a class, `total` goes into the loss, `chances` are the probabilities, `s.alpha` is the weight of the penalty and `n` the number of rows:
+
+```nim
+var z = X ∙ coef.T
+let (total, chances) = logsumexpAndSoftmax(z, axis = 1)
+let off = chances - Y
+var slopes = (off.T ∙ X + s.alpha * coef) / n
+```
 
 **`uniqueValues` is not felt.** It sorts the classes once per fit, and on C all sorting is {percent(sorting("c_after", "2 20 100000"))} of the time in the worst case, two classes and 100,000 rows. With ten classes it does not reach one part in a hundred.
 
@@ -166,7 +174,7 @@ operation in the loop itself, for `float64`:
 {inBrowser}
 ```
 
-The operation is known when the program is built (`static`), and `when` is an `if` that the compiler decides, so only the line of that operation is left in the loop. A multiplication now takes {ns(perProduct("js_after", digits))} ns, and the digits {show(ms("js_after", digits))} ms where they took {show(ms("js_before", digits))}. Sums gained too. Not one value changed.
+The operation is known when the program is built (`static`), and `when` is an `if` that the compiler decides, so only the line of that operation is left in the loop. (`x != x` is true only for a NaN, which `max` and `min` must keep.) A multiplication now takes {ns(perProduct("js_after", digits))} ns, and the digits {show(ms("js_after", digits))} ms where they took {show(ms("js_before", digits))}. Sums gained too. Not one value changed.
 
 ## The same exponentials, twice
 
@@ -174,7 +182,7 @@ The loss needs `logsumexp` of the scores, the logarithm of the sum of their expo
 {codeOf("examples/scipy/special.nim", "logsumexpAndSoftmax", "logaddexpAndExpit")}
 scikit-learn also computes the two together, in one loop. We keep its answers for nine small fits in a file: ours still take as many steps, and the coefficients now agree a little better than before.
 
-This one was in our example and not in the library: the regression is a program written with narry. A backend that first records the requests, and sees both lines before it computes, could notice such double work by itself.
+This one was in our regression and not in the library. A backend that first records the requests, and sees both lines before it computes, could notice such double work by itself.
 
 ## What borrowing would bring
 
@@ -263,8 +271,8 @@ nbText: &"""
 ## What was checked, and what was not
 
 - We ran all the tests after both changes, on Nim, on Nimony (the new implementation of Nim) and in JavaScript, and also with a backend that is not part of the library.
-- Each time of a whole fit in the first table, and each of scikit-learn's, is the fastest of up to twenty runs in each of two passes. The others are the fastest of up to twenty runs. All are from one virtual machine. Times on another will differ; the ratios should move less.
-- JavaScript is Node 22, the engine of Chrome. Firefox and Safari have other limits, and were not tried.
+- Each time of a whole fit in the first table, and each of scikit-learn's, is the fastest of up to twenty runs in each of two passes. The others are the fastest of up to twenty runs. The version of the C compiler was not written down. Times on another machine will differ; the ratios should move less.
+- Node has the engine of Chrome. Firefox and Safari have other limits, and were not tried.
 - Nimony was not timed.
 - All the rows were `float64` and full. scikit-learn also takes sparse rows, where the product is another function.
 

@@ -3,7 +3,7 @@
 
 ## Point
 
-Cold snow squeaks under a boot, a flake that lands on water rings, and fresh snow absorbs sound. The post reads older studies of the three and does their sums again with narry.
+Cold snow squeaks under a boot, a flake that lands on water rings, and fresh snow absorbs sound. The post reads older studies of the three and does their sums again with narry: `snow.nim` runs once on the whole recordings, again when the page is built, and in the reader's browser for the sounds one presses.
 
 ## Facts
 
@@ -17,7 +17,7 @@ Cold snow squeaks under a boot, a flake that lands on water rings, and fresh sno
 - We read two flakes off a printed figure. They ring almost as long as the theory of a bubble says, a little less.
 - Miki's formula for foams and wools, with one measured number, comes close to Ishida's measurements (1965) for 4 cm of new snow. For 2 cm it says too much at the high pitches. Four centimetres keep about half of a sound of 1000 hertz and a twelfth of one of 200.
 - A centimetre of snow takes away 0.3 decibels at 500 hertz and 0.6 at 3000.
-- Nothing changes in narry. It has no function like NumPy's `interp`. In Nim `-x ^ 2` is `(-x) ^ 2`, which made the first steps wrong.
+- narry has no function like NumPy's `interp`.
 
 ## Terms
 

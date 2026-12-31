@@ -49,7 +49,7 @@ for (id, _) in systems:
 nbNote(&"""
 - **The milestone is reached.** narry, an array library for Nim and Python that follows NumPy, installs from nothing on five systems, as a Nim package and as a Python one. There it gives NumPy's numbers, runs the {examples} examples of the user guide, and passes scikit-learn's {learn} tests for arrays that are not NumPy's.
 - **This phase, phase 6 and the last before narry is announced on the Nim forum, took less than a day**, from the evening of 26 December to the next: {built.len} steps, two of which were finished before it opened, and {phase["quests"].len} side quests.
-- **The library is as fast as it needs to be.** A typical program takes {typical("whole_cloud.json")} times NumPy's time in the cloud and {typical("whole_mac.json")} on the Mac of Pietro, narry's author. Above 1, NumPy is faster.
+- **The library is as fast as it needs to be.** A typical program takes {typical("whole_cloud.json")} times NumPy's time in the cloud and {typical("whole_mac.json")} on the Mac of Pietro, narry's author. Above 1, NumPy is faster. *Typical* is a mean over the fourteen small programs of [How fast is narry?](../how-fast-is-narry/).
 - **What went badly is mostly about us and not the library**: our rules for agents grew too long to read, all the tests ran for changes that could not break the library, and we gave Pietro a wrong reason with confidence.
 - **Next** is the release, 0.3.0. For Pietro there is one question about it and one about the side quests, [near the end](#what-waits-for-pietro).
 """, nkDone, "In short")
@@ -67,7 +67,7 @@ The rehearsal runs on GitHub Actions, the service that also runs our CI: the tes
 
 GitHub starts a new machine for each check, with no copy of narry installed. On five systems, the rehearsal tries three things:
 
-1. **As a Nim package.** nimble, Nim's package manager, installs narry in an empty folder. The installed copy, and not the code in our repository, is compared with NumPy's answers, on C and on JavaScript (Nim can translate a program into either), and runs the {examples} examples of the [user guide](../../guide/) on both.
+1. **As a Nim package.** nimble, Nim's package manager, installs narry in an empty folder. The installed copy, and not the code in our repository, is compared with NumPy's answers, on C and on JavaScript (Nim can translate a program into either). The answers must be the same bits, except for functions such as `exp`, whose last digits change from machine to machine with NumPy too: there a [small difference is allowed](../../decisions/#0009-the-same-value-means-the-same-bits-except-where-numpy-itself-moves), as it is for Fourier transforms and some complex numbers. It also runs the {examples} examples of the [user guide](../../guide/) on both.
 2. **As a Python package.** A *wheel*, the file that `pip` downloads, is built, and installed in a clean environment for each version of Python we try. There it runs our {ourTests} tests. Then come two suites that are not ours: the standard's own, and the tests in which scikit-learn hands its models arrays that are not NumPy's.
 3. **As a library ready to link**: a file of compiled code, for programs that call narry from C, or that do not want to compile narry's loops. A C program uses the file, and then narry's own tests do.
 
@@ -85,7 +85,7 @@ The table shows how many examples and tests passed on each system:
 
 All of it passed, and the library for C on each of the five too. The longest of these runs, the Python package on the Mac with an Intel processor, took {wholeNumber(slowest)} minutes. *2 ×* is once on C and once on JavaScript; *3 ×* is three Pythons, the oldest we support, the newest, and the newest without its global lock, a Python in which several threads can run at once; and *6 ×* is the same three on two kinds of Linux, which differ in their C library.
 
-The standard's count differs by one between systems, because on some of them one test fails, with narry and with NumPy too, and we do not count it as passed. No test failed with narry alone.
+The standard's count differs by one between systems, because on some of them one test fails, with narry and with NumPy too, and we do not count it as passed. No test failed with narry alone. The tests of the standard that fail with both are mostly about dividing infinity with `//`, where NumPy and the standard disagree and narry [follows NumPy](../the-last-names/).
 """
 
 nbNote(&"""
@@ -100,7 +100,7 @@ nbText: """
 
 **The library for C was not tried on all five systems before a release.** CI tests it on Linux. The workflow that builds it on the five systems ran only when some of the library's own files changed, and when a release was already published. Since the last release the matrix product has [a file in C](../the-wide-product-elsewhere/), which must be compiled into that library too, and a change to that file did not start the workflow. On the other four systems a mistake would have been found on the day of the release. We tried it now, and the library builds on all five. From now on, a pull request that raises the version starts that workflow too.
 
-**Two functions that did not agree.** `zeros(5)` makes a row of five zeros. `full` makes an array filled with a number you choose, so `full(5, 0.5)` should make a row of five halves. It did not compile: the length had to be in brackets, `full([5], 0.5)`. We met this while we wrote the [guide for agents](../a-guide-for-agents/), not in the rehearsal. We changed it before the release, and now both functions take a plain number:
+**Two functions that did not agree.** `zeros(5)` makes a row of five zeros. `full` makes an array filled with a number you choose, so `full(5, 0.5)` should make a row of five halves. It did not compile: the length had to be in brackets, `full([5], 0.5)`. We met this while we wrote the [guide for agents](../a-guide-for-agents/), not in the rehearsal. We changed it before the release, and now both functions take a plain number, here in Nim:
 """
 
 nbCode:

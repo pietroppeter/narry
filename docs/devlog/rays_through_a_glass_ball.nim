@@ -80,7 +80,7 @@ it, strip by strip.
 nbText: &"""
 What came out of it:
 
-- **The tracer is about 150 lines, nearly all formulas**, with no loop over rays. It runs unchanged when it is compiled with Nim 2, with Nimony, the new Nim compiler, or to JavaScript for a browser. It also runs on four of narry's backends, one of them on a GPU. A backend is the part of narry that holds the numbers and computes.
+- **The tracer is about 150 lines, nearly all formulas**, with no loop over rays. It runs unchanged when it is compiled with Nim 2, with Nimony, the new Nim compiler, or to JavaScript for a browser. It also runs on four of narry's backends, one of them on a GPU. A backend is the part of narry that holds the numbers and computes. The figure above is this program compiled to JavaScript, on the backend that computes on your device's processor, not on its GPU. The still pictures of the ball further down were traced beforehand, by the same program.
 - **A ball that bends nothing must be invisible.** Asking for that found two mistakes that a comparison between two programs had not.
 - **Whole tables are not the fast way to trace rays on a processor.** With whole tables, the program does each step of the arithmetic for all the rays before the next step. A plain loop, which finishes one ray before the next, is about {times(mac.tables0("cpu", "bkCpu", 960) / mac.loop(960))} times faster on a Mac. In a browser the tables are faster, because there the loop spends most of its time copying small objects.
 - **Of the backends, narry's own was the fastest at this on the Mac**, on one core, ahead of the Mac's GPU and of Arraymancer, an array library for Nim that narry can compute with.
@@ -103,15 +103,19 @@ nbCode:
   echo round(rays.way[_, 0 .. 2] * 1000) / 1000
 
 nbText: """
-The last lines are the directions of the first three rays, at the top left of the picture (`_` is NumPy's `:`, and `0 .. 2` includes the 2). Every question about a ray becomes a formula on the tables. The first one: how far away is a ball?
+The last lines are the directions of the first three rays, at the top left of the picture (`_` is NumPy's `:`, and `0 .. 2` includes the 2). The array `zeros([1])` is there only for its dtype and its backend, which the new tables take, and `0, 240` are the rows of the picture to make rays for. For each pixel,
+`eye` starts from the direction straight ahead, adds how far the middle of the pixel lies to the right and upwards, and makes the result one long.
+
+Every question about a ray becomes a formula on the tables. The first one: how far away is a ball?
 
 A line passes a ball at some smallest distance from its centre. If that is more than the radius, it misses. Otherwise Pythagoras says how much of the line is inside, and half of that, taken back from the nearest point, is where the line goes in.
 """ & codeOf("tracer.nim", "distance") & """
 
 `dot` multiplies two tables and adds up each column, so it gives one number for each ray. The `maximum` keeps the square root away from negative numbers, for the rays that miss, and `where` then puts `never`, a very large number, in their place. There is no `if`: all rays go through all the
-arithmetic, and the choice comes last.
+arithmetic, and the choice comes last. A meeting nearer than `tiny`, 0.001, does not count, because that ray has only just left the surface of the ball. `centre` takes `rays.start` for its dtype and its backend, and `{.raises: ArrayError.}` says how the procedure can fail.
 
-The colours of the floor, of the painted balls and of the sky are more of the same, in the procedure `colours`. It is in the fold *How this picture was made*, further down.
+The colours of the floor, of the painted balls and of the sky are more of the same, in the procedure `colours`. It computes the distance to the floor and to each painted ball, and with `where` keeps the nearest for each ray. From the points found there, a second table of rays goes towards the sun: where one of them meets a painted ball, the point is in shadow.
+Last comes the haze: the farther a thing is from the middle of the scene, the more its colour is mixed with that of the sky. The code is in the fold *How this picture was made*, further down.
 
 ## The bend
 
@@ -161,7 +165,10 @@ block:
   let straight = ((1.0 - 1.5) / (1.0 + 1.5)) ^ 2
   nbText: &"""
 Straight on, glass mirrors {wholeNumber(straight * 100)}% of the light, and at the rim all of it. The tracer follows the light through one bounce inside the ball. After it a small part would bounce again, and the program lets that part out too, so that no light is lost. This is the code:
-""" & codeOf("tracer.nim", "seenInGlass")
+""" & codeOf("tracer.nim", "seenInGlass") & """
+
+The procedure `trace` puts the picture together. It computes the colours of all the rays as if the glass were not there. Then a mask, one bool for each ray, picks the columns of the rays that meet the glass before anything else. `seenInGlass` computes the colours of those, and `result[_, mask] = seen` writes them over the first ones.
+"""
 
 nbText: "With another index the same ball is made of something else:"
 

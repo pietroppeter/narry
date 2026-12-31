@@ -45,7 +45,9 @@ doAssert worst < 1e-12
 
 nbText: """
 scikit-learn comes with 1797 small pictures of handwritten digits: 8 by 8 pixels, each a number from 0 for paper to 1 for ink. `X` has a picture in each row, and `y`
-says which digit it is. A logistic regression learns from the first 1200, and is asked about the other 597:
+says which digit it is. A logistic regression learns from the first 1200, and is asked about the other 597.
+
+The regression is a program of ours in Nim, in the folder `examples/`, which uses narry as any program would: narry does the arithmetic on whole arrays, and the library itself has no regression in it. The code below ran when this page was built:
 """
 
 let (X, y) = digits(readFile(here / "digits.txt"))
@@ -92,20 +94,20 @@ The formulas fit in a line. What `largest` does is what makes them safe: `exp(10
 
 **Learning** is to look for the coefficients that make the known classes least surprising. A class is surprising when the model gave it a small probability: the surprise of a row is minus the logarithm of that probability. The post
 [Watch a line learn](../watch-a-line-learn/) explains it from the start, with points you can place. The search needs two things for each set of coefficients it tries: the **loss**, which is the mean surprise plus a penalty, and its
-**slope**, which says how the loss changes with each coefficient. Here they are, for any number of classes:
+**slope**, which says how the loss changes with each coefficient. Here they are, for any number of classes. (`{{.raises: ArrayError.}}` says that a procedure can fail, which Nimony wants to be told.)
 {codeOf("regression_that_day.nim", "lossAndSlope")}
 `surprise` is one number for each row. The last part of `value` is the **penalty**, which grows with the square of the coefficients and keeps them small; `alpha` says how much. The intercept is left out of it, as in scikit-learn.
 
 Two details are there because of what we found before:
 
-- The textbook writes the surprise with `log(p)`, and `p` can be 0. That gave NaN in [an ordinary fit](../watch-a-line-learn/) of an earlier post, where the minus infinity was multiplied by 0. For two classes `logaddexp(0.0, z) - Y * z` is the same quantity: `logaddexp(0.0, z)` is `log(1 + exp(z))`, computed so that a large `z` does no harm, and a logarithm of 1 or more is never minus infinity. The code above gets it together with the probabilities, from [one exponential](../where-a-fit-spends-its-time/).
+- The textbook writes the surprise with `log(p)`, and `p` can be 0. That gave NaN in [an ordinary fit](../watch-a-line-learn/) of an earlier post, where the minus infinity was multiplied by 0. For two classes `logaddexp(0.0, z) - Y * z` is the same quantity: `logaddexp(0.0, z)` is `log(1 + exp(z))`, computed so that a large `z` does no harm, and a logarithm of 1 or more is never minus infinity. The code above gets it together with the probabilities, from [one exponential](../where-a-fit-spends-its-time/): that is what `logaddexpAndExpit` does, and `logsumexpAndSoftmax` for more classes. Both are in `special.nim`.
 - The slope is `off`, how wrong each probability is, carried back to the coefficients by a matrix product. One line serves two classes and ten.
 
-**Fitting** checks what it was given, counts the classes and leaves the search to [the optimiser](../an-optimiser-beside-scipys/), `lbfgs`. It starts from zeros and goes step by step to where the loss is lower, in directions that it works out from the slopes of its last steps. At each turn of the loop
+**Fitting** checks what it was given, counts the classes and leaves the search to [the optimiser](../an-optimiser-beside-scipys/), `lbfgs`, an example written with narry too, which takes the steps of SciPy's L-BFGS. It starts from zeros and goes step by step to where the loss is lower, in directions that it works out from the slopes of its last steps. At each turn of the loop
 below, `w.x` has the coefficients it wants to try, and `w.tell` gives it the loss and the slope there:
 {codeOf("regression_that_day.nim", "fit")}
 `uniqueInverse` turns classes such as 10, 20, 30 into 0, 1, 2. Comparing that column with `arange` gives `Y`, a column for each class.
-For two classes, one column is enough. The settings of the optimiser are the ones scikit-learn passes to SciPy, since other ones would stop somewhere else: `ftol` stops it when a step hardly lowers the loss, and `maxls` lets it try at most
+For two classes, one column is enough. `like = rows` makes a new array with the dtype and the backend of `rows`, the backend being what holds the numbers and computes with them. The settings of the optimiser are the ones scikit-learn passes to SciPy, since other ones would stop somewhere else: `ftol` stops it when a step hardly lowers the loss, and `maxls` lets it try at most
 50 places along one direction.
 
 ## Beside scikit-learn
@@ -124,7 +126,7 @@ let closerApart = toFloat(max(abs(closer.coef - table(told["closeCoef"]))))
 doAssert closer.converged and closerApart < 1e-4 and changed <= 3
 
 nbText: &"""
-*Apart* is the largest difference from scikit-learn's numbers. The last column is the largest from the true lowest point, found with 50 digits: both programs stop well before it, at the same place,
+*Apart* is the largest difference from scikit-learn's numbers. The last column is the largest from the true lowest point, which `tools/fits.py` found with 50 digits, by Newton's method in Python: both programs stop well before it, at the same place,
 because the default tolerance says so, or, for the last fit, the limit of three steps. This is how [decision 0069](../../decisions/), one of the numbered records of our choices, compares a fit that converged.
 
 Does stopping early matter? We fitted the digits again with a tolerance ten thousand times smaller. It took {closer.nIter} steps instead of {model.nIter}, and scikit-learn {told["closeSteps"].getInt}: on so long a walk
@@ -234,7 +236,7 @@ nbText: &"""
 ## What the library lacked, or made awkward
 
 - **Classes with names.** `"cat"` and `"dog"` cannot be in an array, so `y` is numbers or bools, and the names stay in a list beside it. scikit-learn takes them as they are.
-- **Every new array must be told where it lives**, that is, its *backend*, which holds the numbers and computes with them: `zeros(@[k], backend = backend(X))`. Leave it out, and the program works when `X` is on the default backend. When `X` is on another, the program stops, and the error says that the two arrays are on different backends: *move one of them first*.
+- **Every new array must be told where it lives**, that is, its *backend*: `zeros(@[k], backend = backend(X))`. Leave it out, and the program works when `X` is on the default backend. When `X` is on another, the program stops, and the error says that the two arrays are on different backends: *move one of them first*.
 - **`asarray(x, bkTape)` does not compile**, because the second place is the dtype. It is `backend = bkTape` (the backend that records operations and runs them later), and the compiler's message lists every other way to call `asarray`.
 - **A program needs `include narry/compat/canfail`** when it should compile on Nimony both when failures raise and when they stop the program. Nimony wants a mark on each procedure that can fail, and that file defines one that is right in both cases. A user should not need a file from the folder `compat`. The optimiser had found it too.
 - **`expit`, `logsumexp`, `softmax`** were written here for the third time. They are SciPy's and not in the Array API standard, the list of functions that narry follows, so they are an example now, not a part of the library.

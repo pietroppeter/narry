@@ -39,7 +39,7 @@ proc row(n: int; way: string): JsonNode =
 proc times(n: int): float = row(n, "householder")["ms"].getFloat / row(n, "householder")["numpy_ms"].getFloat
 
 nbText: &"""
-narry is an array library for Nim, built in phases. The phase that [used the library](../milestone-four/) in programs is closed, and linear algebra is next. The [Array API standard](https://data-apis.org/array-api/latest/), which says what functions an array library has, has two extensions, one for linear algebra and one for Fourier transforms. Together they are {planned.len} names, {toBuild} of them still to build.
+narry is an array library for Nim, built in phases. The phase that [used the library](../milestone-four/) in programs is closed, and linear algebra is next. The [Array API standard](https://data-apis.org/array-api/latest/), which says what functions an array library has, has two extensions, one for linear algebra and one for Fourier transforms, which write a signal as a sum of waves. Together they are {planned.len} names, {toBuild} of them still to build.
 This is what we will do, in which order, and why. The work of a phase is cut into steps, and the page [Roadmap](../../roadmap/) lists them.
 
 ## In short
@@ -79,7 +79,7 @@ The drawing is SVG, written as text when the page is built:
 """
 
 nbText: &"""
-Those directions are the table's **eigenvectors**, and the amounts, {max(stretches):.2f} and {min(stretches):.2f}, its **eigenvalues**. Finding them is a *decomposition*: the table is written as simpler movements, one after the other. This one is called `eigh`, and it works for
+Those directions are the table's **eigenvectors**, and the amounts, {max(stretches):.2f} and {min(stretches):.2f}, its **eigenvalues**: for a point `v` on such a direction, `table ∙ v` is the eigenvalue times `v`. Finding them is a *decomposition*: the table is written as simpler movements, one after the other. This one is called `eigh`, and it works for
 a symmetric table, one that is equal to its transpose. These are four that we will build. A *turn* here moves every point and keeps all lengths and angles, as a rotation or a mirror does:
 
 | Name | Takes the table apart into | Who wants it |
@@ -93,10 +93,10 @@ A **triangle** is a table with zeros on one side of the diagonal. It is worth th
 
 ## What we tried
 
-How far does a plain version go? The [plan of the last phase](../two-ways-from-here/) could only ask. So we wrote `eigh` twice, in Nim with no library, and timed both beside NumPy on one thread:
+How far does a plain version go? The [plan of the last phase](../two-ways-from-here/) could only ask. So we wrote `eigh` twice, in Nim with no library, not even narry, and timed both beside NumPy on one thread. The times were taken once, before this page was built, on a shared machine whose processor was not written down, so read the ratios. The code of the second solver is in the fold under the picture above, and both are whole in `eigen.nim`, in the fold at the end of the page.
 
 - **Jacobi's turns**, of 1846. Pick a number off the diagonal and turn two axes until it is zero. Others come back, but smaller. Go round until nothing is left. It is thirty lines, and easy to believe.
-- **Householder's mirrors**, of 1958, then QL. A mirror is a table too. Multiplied with ours on both sides, it makes zeros in one column and one row. After about one mirror for each column, numbers are left only on the diagonal and beside it. What is left is quick to finish: QL goes round and round, as Jacobi's method does, until the numbers beside the diagonal are zero too. LAPACK starts the same way.
+- **Householder's mirrors**, of 1958, then QL. A mirror is a table too. Multiplied with ours on both sides, it makes zeros in one column and one row. After about one mirror for each column, numbers are left only on the diagonal and beside it. What is left is quick to finish: QL goes round and round, as Jacobi's method does, turning two neighbouring axes at a time, until the numbers beside the diagonal are zero too. LAPACK starts the same way.
 """
 
 block:
@@ -108,7 +108,7 @@ block:
   let fifty = row(50, "householder")
   nbText: &"""
 {t}
-The numbers are milliseconds, for the values and the vectors. The eigenvalues are NumPy's to {-int(floor(log10(row(500, "householder")["values_apart"].getFloat))) - 1} decimals, with 500 columns too. Jacobi is the slower of our two, so *ours* below is Householder.
+The numbers are milliseconds, for the values and the vectors; the JavaScript ran in Node. The eigenvalues are NumPy's to {-int(floor(log10(row(500, "householder")["values_apart"].getFloat))) - 1} decimals, with 500 columns too. Jacobi is the slower of our two, so *ours* below is Householder.
 
 - **At 10 columns ours takes less than half of NumPy's time, at 50 columns {times(50):.1f} times as long.** From there LAPACK pulls away: {times(200):.1f} times at 200, {times(500):.1f} at 500. It works in blocks that fit the small, fast memory inside the processor, and ours reads the
   whole table again for every mirror.
@@ -221,7 +221,7 @@ nbText: """
 
 ## Sources
 
-- The times and the agreement with NumPy 2.5.5 are from `eigen.nim` and `eigen.py`, below: one thread, the best of several runs, on a shared machine, so read the ratios. The solver is written from the textbook methods, and has not been compared line by line with
+- The times and the agreement with NumPy 2.5.5 are from `eigen.nim` and `eigen.py`, below: one thread, the best of several runs. The solver is written from the textbook methods, and has not been compared line by line with
   that of EISPACK, the older library for eigenvalues that LAPACK was made to replace. It is a trial, not the library's `eigh`.
 - What scikit-learn calls is counted in [Two ways from here](../two-ways-from-here/), and its tests were run in [narry for Python](../narry-for-python/), both on 25 December.
 - [The linalg extension](https://data-apis.org/array-api/2025.12/extensions/linear_algebra_functions.html) and [the fft extension](https://data-apis.org/array-api/2025.12/extensions/fourier_transform_functions.html) of the standard.

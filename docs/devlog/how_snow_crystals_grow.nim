@@ -125,6 +125,15 @@ nbText: """
   timing found that narry's plain loops, when compiled to JavaScript (measured on Node), had become six times slower a
   few hours before, without anybody noticing.
 
+narry holds the floor and computes the steps. The rules of the models, and the drawing of an array as
+hexagons, are the post's own code. The crystals reach this page in three ways:
+
+| Crystals | Grown when | Grown by |
+|---|---|---|
+| Packard's, the sticking particles, Reiter's | each time this page is built | the narry code shown in each section |
+| Gravner and Griffeath's | once, before; a crystal took from seconds to minutes | the same kind of code, run by `grow.nim`, which wrote each crystal to a file |
+| those in the figures you press | when you press | the same code, compiled to JavaScript, in your browser |
+
 The code that draws the first picture:
 """ & codeOf("", "fourModels")
 
@@ -325,7 +334,8 @@ between two arms, which is the runaway of the section *Why a crystal grows branc
 
 With an array there is no reason to send one particle at a time. Here {300} particles wander at once: their rows and
 columns are two arrays, a step adds a random one of the six directions to each, and `pointsAt` asks the floor,
-for all of them at once, whether they now stand beside ice:
+for all of them at once, whether they now stand beside ice. In the code `a.ice` is the floor, `rowMove` and `colMove`
+are the six directions, and `release` gives new places on a circle around the crystal:
 """ & codeOf("sticking.nim", "wander")
 
 nbSvg frame(iceDrawing(sticking.grown(300, 60).ice, 50), "An aggregate of sticking particles"), "A crystal of particles that stick where they touch. It has arms and side branches, but no six-fold order: nothing in the model tells the arms about each other, and nothing makes a side flat."
@@ -487,7 +497,8 @@ d' &= d + \mu\,b + \gamma\,c
 """, "Top: diffusion, where a neighbour that is crystal counts as the tile's own *d*. Middle: freezing. Bottom: melting. The last two happen only on the crystal's edge. No group makes mass. Diffusion moves vapour from tile to tile, so the sum over the whole floor stays. The other two move mass between the *d*, *b* and *c* of one tile: add their right-hand sides and the total is what it was.")
 
 nbText: """
-The whole step in narry:
+The whole step in narry. A `Snowfake` holds the floor as four arrays: `attached` (which tiles are crystal), `film`,
+`ice` and `vapour`.
 """ & codeOf("gravner_griffeath.nim", "Numbers", "grow") & """
 
 The paper's appendix gives the numbers of every crystal in its figures. `grow.nim` grew eleven of them on a floor
@@ -630,7 +641,7 @@ compares what the model decides (which tiles are crystal) and reports the differ
 We added this to the guidelines of the [Side quests](../../about-side-quests/) page.
 
 **A step of a model like this is about a hundred walks over the floor.** On C a step of Gravner and Griffeath's
-model on {tiles} tiles takes {wholeNumber(micro("c", "step"))} microseconds: `around`, eight rolls and five additions, takes
+model on {tiles} tiles takes {wholeNumber(micro("c", "step"))} microseconds (on an Intel Xeon at 2.10 GHz under Linux): `around`, eight rolls and five additions, takes
 {wholeNumber(micro("c", "around"))}, one `roll` {micro("c", "roll"):.1f} and one addition {micro("c", "add"):.1f}. So a
 step costs what {wholeNumber(micro("c", "step") / micro("c", "add"))} additions cost. Each is fast; a loop written by hand
 could do it in a few passes over the floor (we did not write one). `oneLoop()`, which on Nimony turns a formula of arrays into one loop, cannot

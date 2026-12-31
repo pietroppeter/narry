@@ -49,7 +49,7 @@ rebuilds it in about ninety lines written with narry, an array library for Nim, 
 
 - **It keeps almost nothing of the sound**: only the strongest points of its spectrogram, a picture of how strong each pitch is at each moment. We call them stars, as on a map of the sky. Noise adds false stars and hides some true ones, and enough are left.
 - **It looks up pairs of stars, and lets them vote.** Each pair that it finds in its library votes for a song and for a place in it. A song wins when many pairs agree on *where in the song* we are.
-- **In a library of {study["songs"].getInt} songs**, four seconds are named right {at("4", 3.0)} of the time under a hiss (random noise) three times as loud as the music.
+- **In a library of {study["songs"].getInt} songs**, {songs.len} old ones and {study["songs"].getInt - songs.len} made of random notes, four seconds are named right {at("4", 3.0)} of the time under a hiss (random noise) three times as loud as the music. A program counted this once, on {study["tries"].getInt} clips, before the page was built.
 - **It does not know a tune at all.** It knows a recording. Play the same notes a half tone higher and it is lost.
 """
 
@@ -57,6 +57,8 @@ nbText: """
 ## Try it
 
 Press **play me a tune**. You hear four seconds from the middle of one of twelve old songs, under a hiss. Name it before the program does.
+
+The sound is made here: a small program written with narry plays the notes of each melody on an imitation of a plucked string. It is compiled to JavaScript with the code shown on this page, so the tune, the hiss, the stars and the votes are all computed in your browser.
 """
 
 let first = listen(5, 2, randomState(5))
@@ -91,7 +93,7 @@ Before a song, something easier. Each key of a push-button telephone plays **two
 | **852** | 7 | 8 | 9 |
 | **941** | * | 0 | # |
 
-With only seven pitches to look for, there is no need to try them all. [A sound as a picture](../a-sound-as-a-picture/) explains how to ask a sound for one pitch: multiply it by a wave that turns at that speed, and add up. For all the keys pressed and all seven pitches, that is one matrix product:
+With only seven pitches to look for, there is no need to try them all. [A sound as a picture](../a-sound-as-a-picture/) explains how to ask a sound for one pitch: multiply it by a wave that turns at that speed, and add up. For all the keys pressed and all seven pitches, that is one matrix product, written `∙` in narry. In the code, all of it Nim, each key sounds for `pressed` samples, a tenth of a second, and `silent` more follow without sound:
 """
 
 nbText: codeOf("telephone.nim", "sevenPitches", "keysIn")
@@ -122,7 +124,9 @@ The hiss is spread over every pitch, and the key is in two. Looking only there l
 
 ## Stars
 
-So take the whole picture of the sound, a [spectrogram](../a-sound-as-a-picture/): time to the right, pitch upwards, darker where a pitch is stronger. Then keep only the points that are stronger than everything around them:
+So take the whole picture of the sound, a [spectrogram](../a-sound-as-a-picture/): time to the right, pitch upwards, darker where a pitch is stronger. Then keep only the points that are stronger than everything around them.
+
+In `strengths`, each column of the picture comes from a `piece` of {piece} samples ({1000 * piece div rate} ms), and starts `hop` samples ({1000 * hop div rate} ms) after the one before. `hill` fades a piece in and out, because a sudden edge sounds like a click, and `rfft` finds the strength of all its pitches at once:
 """
 
 nbText: codeOf("shazam.nim", "strengths", "starsOf")
@@ -240,7 +244,7 @@ The twelve songs make {insertSep($lib.key.shape[0], ',')} pairs. Wang's library 
 
 A pair that is found says two things: a song, and a time in it. Many of these are chance. The same two notes, the same time apart, come back in other songs, which is after all what music is made of.
 
-But if we are really hearing Greensleeves from second 3, then **every true pair says that the listening began at second 3**. Pairs found by chance say anything. So subtract the time in the clip from the time in the song, and count:
+But if we are really hearing Greensleeves from second 3, then **every true pair says that the listening began at second 3**. Pairs found by chance say anything. So subtract the time in the clip from the time in the song, and count. `vote` packs the song and the place into one number, `uniqueCounts` counts how often each number comes, and the last lines keep the best place of each song:
 """
 
 nbText: codeOf("shazam.nim", "vote")

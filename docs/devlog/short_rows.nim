@@ -41,7 +41,8 @@ nbNote(&"""
 
 nbText: &"""
 The post [Where a fit spends its time](../where-a-fit-spends-its-time/) put a stopwatch on a logistic regression written with narry, our array library for Nim, and left two of the library's slow loops for later: we could make both faster ourselves, without borrowing code from another library. This is later. All times are
-nanoseconds for one number (a billionth of a second; a processor does about three simple things in one), the best of many rounds, on one thread. The times on C are with the compiler gcc.
+nanoseconds for one number (a billionth of a second; a processor does about three simple things in one), the best of many rounds, on one thread. The times on C are with the compiler gcc. Those in a browser are from Node, which runs the JavaScript
+engine of Chrome; no browser was timed. The tables, except the one of the sorted rows, are from a run of 26 December 2026 on a virtual machine in the cloud, with an Intel Xeon processor at 2.1 GHz. All the code on the page is Nim.
 
 ## The largest of a short row
 
@@ -97,6 +98,7 @@ The new loop does the same comparisons as the old one, with the two loops swappe
 
 ```nim
 while k < n:                                          # the numbers of a row
+  var r = 0
   while r < rows:                                     # many rows
     z[r] = plain(bMaximum, z[r], x[k + r * step])     # the largest so far of row r
     r = r + 1
@@ -104,17 +106,24 @@ while k < n:                                          # the numbers of a row
 ```
 
 `plain(bMaximum, a, b)` gives the larger of two numbers, and still has the same two questions in it. But now neighbours in the loop have nothing to do with each other, and a C compiler can turn the whole line into instructions that compare two or four numbers at once and
-pick the larger without going one way or the other. There is no `if` left to guess.
+pick the larger without going one way or the other. There is no `if` left to guess. With clang, another C compiler, the rows of ten went from {t("clang_before", "max float64 10")} ns to {t("clang_after", "max float64 10")}.
 
 Each row still meets its numbers from the first to the last, so the answer is the same to the bit. That includes the two cases where the order shows: a NaN, and the two zeros, `0.0` and `-0.0`, which are equal and not the same. 128 rows are few enough to stay in the
-memory nearest to the processor. Longer rows had another loop already: from 16 numbers on, it kept eight running answers, one for every eighth number, and compared the eight at the end, so a number waited only for the one eight places before it. From 32 numbers in a row that loop is as good, and it stays.
+memory nearest to the processor: with 32 `float64` in each they take 32 KB. Longer rows had another loop already: from 16 numbers on, it kept eight running answers, one for every eighth number, and compared the eight at the end, so a number waited only for the one eight places before it. From 32 numbers in a row that loop is as good, and it stays.
 
 Something smaller helped the sums of floats too: going from one row to the next went through a general counter, made for any number of axes. Now a plain loop goes from row to row. A sum of each row of ten takes {t("gcc_after", "sum float64 10")} ns where it took {t("gcc_before", "sum float64 10")}.
 
 ## In a browser: the other dtypes
 
 JavaScript was the other slow place, and the same earlier post had found the reason. A loop of ours calls a small procedure for each operation. A JavaScript engine can write such a procedure into the loop and save the call, but only up to a limit for each function. Past the limit it leaves calls, and every number waits for them.
-For `float64` that post had cured it, with a *template* in place of the procedure: Nim copies the operation into the loop when it compiles the program, so there is no call left for the engine to remove. The other dtypes had not been cured. Now all of them are written that way.
+For `float64` that post had cured it, with a *template* in place of the procedure: Nim copies the operation into the loop when it compiles the program, so there is no call left for the engine to remove. The other dtypes had not been cured. Now all of them are written that way. For `float32` it is this, where `single` rounds to a `float32`, and `when` chooses while the program is compiled:
+
+```nim
+template plain(op: static BinaryOp; a, b: float32): float32 =
+  when op == bAdd: single(float(a) + float(b))
+  elif op == bMultiply: single(float(a) * float(b))
+  ...                                                 # and the others
+```
 
 | In JavaScript | Before | Now |
 |---|---:|---:|
@@ -132,7 +141,7 @@ The rows of twenty were slow for a small reason. They went through the loop with
 The plain loop that goes from row to row, the one that replaced the general counter, was so cheap that at first every operation got it. That included those that go item by item, such as `-a`, for which a thousand numbers are one long row. The answers were right and the timings of this post were good. Then the site's benchmark, which times every function, came back: `-a` on a thousand numbers took
 three times as long as before, and the root of a thousand `float32` twice. For a C compiler, one loop more around the numbers was enough to stop computing several of them at once in those two.
 
-So the loops that go item by item are back as they were, and only the largest, the smallest and the sum of floats have the new one. On C the sums of whole numbers do not, because with clang, another C compiler, the sum of a long row of `uint8` had become a third slower. `-a` and `sqrt` are now among the operations that this post times.
+So the loops that go item by item are back as they were, and only the largest, the smallest and the sum of floats have the new one. On C the sums of whole numbers do not, because with clang the sum of a long row of `uint8` had become a third slower. `-a` and `sqrt` are now among the operations that this post times.
 
 ## What it means for a fit
 

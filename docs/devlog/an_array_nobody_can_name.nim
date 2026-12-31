@@ -76,8 +76,10 @@ nbNote(&"""
   milliseconds to {formatFloat(lifeAfter, ffDecimal, 1)}.
 """, nkDone, "What changed")
 
-nbText: """
+nbText: &"""
 ## The plan
+
+narry is our array library for Nim, and this step makes its formulas faster. Except for those of the recording backend's programs, the times were all taken on one machine, {measured["machine"].getStr}, where narry before the step, narry after it and NumPy took turns. narry uses one thread.
 
 `a + b * c` makes an array for the product, reads it once and throws it away.
 [How array loops get fast](../how-array-loops-get-fast/) measured what others do about it, and
@@ -220,7 +222,13 @@ nbText: """
 answers with a loan (`lent Array`). For those the ordinary `+` is chosen, which makes a new array.
 
 A call can still answer with an array that somebody holds, as `keep(t)` does when it returns `t`. So the owners are
-counted too, when the program runs, for the array and for its numbers: a view is another owner of the numbers. And
+counted too, when the program runs, for the array and for its numbers (`a.buf`): a view is another owner of the numbers. This line of the CPU backend checks both, and refuses an array that is read-only:
+
+```nim
+result = alone(a) and alone(a.buf) and not a.buf.frozen and not a.readOnly
+```
+
+And
 the answer must lie in memory exactly as a new array would, or a later sum would add in another order and end in
 other last digits.
 """
@@ -323,7 +331,7 @@ nbSvg(barChart(@[
   "**A million floats, before and after the step.** Built as most programs are, with `-d:release`.")
 
 nbText: """
-The tables have all three targets, and NumPy. In each cell of narry's the time before the step comes first and the time now second; NumPy has one time. All are nanoseconds an item, so less is better.
+The tables have all three targets, and NumPy. JavaScript ran in Node, which has the engine of Chrome. In each cell of narry's the time before the step comes first and the time now second; NumPy has one time. All are nanoseconds an item, so less is better.
 """
 
 block:
@@ -362,7 +370,7 @@ C, Nimony and JavaScript (in Node), and runs them in turns with NumPy. {measured
 
 The table of the tape compares what the three posts measured in their own day with the same programs run now.
 
-Machine: {measured["machine"].getStr}. It is shared and not quiet: at ten items a number can move by half between two runs, at a million by a fifth.
+The machine is shared and not quiet: at ten items a number can move by half between two runs, at a million by a fifth.
 """
 
 nbText: """

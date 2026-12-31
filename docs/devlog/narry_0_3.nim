@@ -95,7 +95,7 @@ From here on, the page is about 0.3.0.
 
 *Complete* means two things here. Every function of the standard is there, and anybody can install narry with one command, for Nim or for Python, and use it without knowing how it is made.
 
-It does not mean finished. Names can still change until 1.0, and from now on that depends first on what the people who use narry tell us. The post [Complete, for Nim and for Python](../milestone-seven/) has the proof: narry installed on Linux, macOS and Windows machines that had no copy of it.
+It does not mean finished. Names can still change until 1.0: a new 0.x may ask for an edit in your program, and its changelog says which. What changes from now on depends first on what the people who use narry tell us. The post [Complete, for Nim and for Python](../milestone-seven/) has the proof: narry installed on Linux, macOS and Windows machines that had no copy of it.
 
 ## Python
 
@@ -123,14 +123,14 @@ A *GPU* is the chip that draws the screen, and it is good at doing one small thi
 x = ny.asarray(table, device="gpu", dtype=ny.float32)
 ```
 
-This needs `pip install "narry[gpu]"`. After that, scikit-learn can learn from arrays that never leave the GPU ([Arrays on a GPU, from Python](../arrays-on-a-gpu-from-python/)). In Nim, a program built with the GPU backend chooses it with `backend = bkGpu`: a *backend* is the part of narry that holds the numbers and computes with them ([An array in a GPU's memory](../an-array-in-a-gpu/)). In a web page it is the reader's own GPU, and `await fetch(y)` brings the numbers back while the page goes on
+This needs `pip install "narry[gpu]"`. After that, scikit-learn can learn from arrays that never leave the GPU ([Arrays on a GPU, from Python](../arrays-on-a-gpu-from-python/)). In Nim, a program built with the GPU backend ([how to build one](../../backends/#a-gpu-as-a-backend)) chooses it with `backend = bkGpu`: a *backend* is the part of narry that holds the numbers and computes with them ([An array in a GPU's memory](../an-array-in-a-gpu/)). In a web page it is the reader's own GPU, and in Nim `await fetch(y)` brings the numbers back while the page goes on
 ([A GPU in a page](../a-gpu-in-a-page/)).
 
 The GPU is worth it for products of large tables: on a Mac, the product of two tables of 1,500 by 1,500 takes {gpuMs("gpu", "product")} ms on the GPU and {gpuMs("cpu", "product")} on the processor. It also helps with long formulas on large arrays. With small arrays it is slower than the processor, because the program waits for the GPU each time it reads an answer. Its numbers have 32 bits.
 
 ## Your own function
 
-A taxi takes 4 to start, 1.5 for each of the first ten kilometres, and 1.1 for each one after. For one trip it is three lines. For an array of trips it is now the same three lines, and a word:
+A taxi takes 4 to start, 1.5 for each of the first ten kilometres, and 1.1 for each one after. For one trip it is three lines. For an array of trips it is now the same three lines, and a word. This is Nim, in a program that starts with `import narry`:
 """
 
 nbCode:
@@ -146,7 +146,7 @@ It is as fast as a loop typed by hand, on Nim 2, on Nimony (the new Nim compiler
 
 ## How fast it is
 
-We wrote fourteen small programs that do what people do with arrays, and ran each on every way to run narry. For each program we divided narry's time by NumPy's on one thread. The table has the geometric mean of these ratios, so below 1 narry is faster. All use `float64` but the GPU, which has only `float32`. It also lacks complex numbers, so it ran thirteen programs:
+We wrote fourteen small programs that do what people do with arrays, and ran each on every way to run narry. For each program we divided narry's time by NumPy's on one thread. The table has the geometric mean of these ratios, so below 1 narry is faster. All use `float64` but the GPU, which has only `float32`. It also lacks complex numbers, so it ran thirteen programs. The machine in the cloud has an Intel Xeon processor, and the Mac an {mac.data["cpu"].getStr}:
 
 | | In the cloud | On a Mac |
 |---|---:|---:|
@@ -225,7 +225,9 @@ Between the two releases lie {release["commits"].getInt} commits. NumPy is still
 
 ## A town to shake
 
-Three of the side quests about snow are here in one glass: [the town](../a-town-of-arrays/), [the water](../what-happens-in-a-snow-globe/) and [the steps](../what-is-the-sound-of-snow/).
+Three of the side quests about snow are here in one glass: [the town](../a-town-of-arrays/), [the water](../what-happens-in-a-snow-globe/) and [the steps](../what-is-the-sound-of-snow/). Your browser computes all three on this page, on the processor and not on the GPU.
+
+The globe uses three parts of narry. The town is plain array arithmetic. Its hills and the sound of the steps come from Fourier transforms. The water comes from linear algebra: its movement is a sum of fifty swirls, which are found as the eigenvectors of a table. How the flakes pile up, and the painting on the screen, are done without narry.
 """
 
 nbInteractive("snowtown", """<p class="app-note">This figure needs JavaScript.</p>""", """**Shake it.** On a phone, press *Feel my phone* and allow it: then the phone is the glass. The snow you see falling is the snow on the roofs. The slider moves the evening on, and the later it is, the colder. *Walk in the snow* plays steps at that temperature: colder snow squeaks more.""")
@@ -244,8 +246,6 @@ All of it is computed in your browser, by narry and by some plain loops in Nim f
 """
 
 nbText: """
-The globe uses three parts of the library. The town is plain array arithmetic. Its hills and the sound of the steps come from Fourier transforms. The water comes from linear algebra: its movement is a sum of fifty swirls, which are found as the eigenvectors of a table.
-
 ## Sources
 
 - The [changelog](https://github.com/pietroppeter/narry/blob/95206246439f9bbe4e0869c01b65203f3af73766/CHANGELOG.md), and the posts linked above.

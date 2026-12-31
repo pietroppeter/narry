@@ -7,7 +7,7 @@
 
 ## Facts
 
-Times are nanoseconds a number, lower is better; C is gcc.
+Times are nanoseconds a number, lower is better; C is gcc, JavaScript is Node, on an Intel Xeon in the cloud.
 
 - `max(z, axis = 1)`, `float64`: rows of two 5.48 before, 0.59 after; rows of ten 2.12 and 0.54, NumPy 3.44; rows of 200 0.56 and 0.43 (NumPy 0.46).
 - The sign of a guess is a time that depends on the numbers. Rows of ten: random 1.99, sorted 1.10 with the old loop; 0.55 and 0.52 with the new one.

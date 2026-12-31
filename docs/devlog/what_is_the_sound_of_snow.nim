@@ -41,7 +41,14 @@ Snow has more than one sound, and people have measured them with care: a Soviet 
 - **A flake that lands on water rings like a bell**, about six times too high for us. The first figure of a paper of 1999 shows the pressure of two of them, and we turned it back into numbers. You can hear them, slowed down.
 - **Fresh snow is a sound absorber**, at its best pitch as good as the foam of a studio. A formula made for such foams and wools comes close to what was measured in 1965 in 4 cm of new snow, and less close in 2 cm.
 
-Nothing plays until you press it.
+Nothing plays until you press it. The arithmetic on sounds is in one file of Nim, `snow.nim`, written with narry's arrays, and the page shows most of it. It runs in different places:
+
+| what | computed with | where and when |
+|---|---|---|
+| the six recordings, measured whole: figures 2 and 3, and the table between them | narry | once, before the post, by `study.nim` |
+| the pressure of the two flakes of 1987 | Python, NumPy | once, read off a printed figure by `read_trace.py` |
+| the numbers printed under the code, and the curves of figures 5, 7 and 8 | narry, compiled to C | when this page is built |
+| the sounds and the pictures that change when you press: figures 1, 4, 6 and 9 | narry, compiled to JavaScript | in your browser |
 """
 
 nbText: """
@@ -87,7 +94,10 @@ A **decibel** counts in ratios: 10 fewer is a tenth of the power, 20 fewer a hun
 The two recordings can be asked the same question. We cut them into pieces of an eighth of a second, keep the loudest quarter, where a boot is on the snow, and compare the power between 1000 and 1600 hertz with the power between 250 and 400:
 """
 
-nbText: codeOf("snow.nim", "power", "between", "stepping", "highOverLow")
+nbText: codeOf("snow.nim", "power", "between", "stepping", "highOverLow") & """
+
+`rate` is 16,000 samples a second and `piece` is 2048 samples. `hann` gives the weights that fade a piece in and out at its ends, `rfft` says how strong each pitch is in it, and `hertz` which pitch each column stands for. `∙` is the matrix product, NumPy's `@`. `{.raises: ArrayError.}` tells the compiler that a function can fail with that error, and no other.
+"""
 
 nbCode:
   for sound in clips.sound:
@@ -141,7 +151,7 @@ That is a recipe we can cook. Take silence, put clicks in it at random moments, 
 nbText: codeOf("snow.nim", "clicks", "foot", "coloured")
 
 nbText: """
-`rfft` takes the clicks apart into pitches, each is multiplied by what the measured curve says, and `irfft` puts them together again.
+`rfft` takes the clicks apart into pitches, each is multiplied by what the measured curve says, and `irfft` puts them together again. That curve is `db`: how many decibels the real walks have in each of 34 bands of pitch (`bands`).
 """
 
 block:
@@ -215,7 +225,7 @@ How long something rings is counted by a number called **Q**: the bigger, the lo
 nbText: codeOf("snow.nim", "spring", "ring")
 
 nbText: """
-`spring` gives a complex number. Its real part is how stiff the gas is, and its imaginary part how much of the ringing is lost by warming the water.
+`spring` gives a complex number. Its real part is how stiff the gas is, and its imaginary part how much of the ringing is lost by warming the water. `1'j` is the imaginary unit. The constants belong to air: 1.4 is the ratio of its two heat capacities, 0.4 is that number minus 1, and 2.08e-5 is how fast heat spreads in it, in square metres a second.
 
 And this measures the Q of the two flakes, with a straight line through the logarithm of the envelope:
 """

@@ -44,7 +44,7 @@ for r in native["rows"]: doAssert (r["narry"].getFloat < r["numpy"].getFloat) ==
 let megabytes = formatFloat(checks["wheel"].getFloat / 1e6, ffDecimal, 1)
 
 nbText: &"""
-Pietro asked: "can we release the library also for PyScript? This could be a fun side quest."
+Pietro asked: "can we release the library also for PyScript? This could be a fun side quest." PyScript runs Python in a web page, and narry is an array library written in Nim, with a package for Python. Pietro is its author.
 
 ## In short
 
@@ -105,7 +105,7 @@ This is a whole page for PyScript. narry comes from PyPI, which has it for PyScr
 
 ## What had to change
 
-**The build.** An ordinary wheel holds a library for one kind of computer. For a page the compiler is another, Emscripten's `emcc`, and the library has no threads. These are its settings, where `PAGE` is true when the wheel is for a page:
+**The build.** An ordinary wheel holds a library for one kind of computer. For a page the compiler is another, Emscripten's `emcc`, and the library has no threads. These are its settings, in the Python script that builds the wheel, where `PAGE` is true when the wheel is for a page:
 
 ```python
 if PAGE:  # Emscripten compiles, and a page has one thread
@@ -118,13 +118,13 @@ if PAGE:  # Emscripten compiles, and a page has one thread
 
 The [GPU backend](../arrays-on-a-gpu-from-python/) of the other wheels, the part of narry that computes on a graphics card, is left out: it opens a second library while it runs, WebGPU's, compiled for ordinary computers, which a page cannot open. `device="gpu"` is an error there that says so.
 
-Python calls narry through a few C functions, written by hand, with its module *ctypes*, which finds them by name. We did not expect that to work in a page, where there are no C libraries in the usual sense. It does, with no change.
+Python calls narry through a few C functions, written by hand, with its module *ctypes*, which finds them by name. We did not expect that to work in a page, where there are no C libraries in the usual sense. It does, with no change. Most calls go through one of those functions, `na_call`: `ny.sqrt(x)` hands it the name `sqrt` and the array, and it calls the `sqrt` of narry in Nim.
 
 **Whole numbers of 32 bits.** The first run of the tests found one mistake. In a page an address has 32 bits, so Nim's `int` has 32 too, and holds numbers up to 2,147,483,647. A seed for random numbers goes up to twice that. `ny.random.RandomState()` picks a seed by itself, so it failed about every second time. Seeds, and the ends of `randint`, now have their full size in Python, wherever it runs. The change also mended narry compiled to JavaScript, as a Nim program uses it in a page. An `int` is as small there, and our tests had set aside the calls of `randint` with larger ends. With a dtype, they now pass.
 
 ## How fast
 
-The same calls on the same computer: in Pyodide, and in an ordinary Python. Each number is the time of one call, so lower is better.
+The same calls on the same computer: in Pyodide, and in an ordinary Python. Each number is the time of one call, so lower is better. The program is `speed.py`, at the end of the page: the best of five rounds, with no limit on the threads that NumPy may use. narry has one thread. We did not write down which computer it was, so compare the columns and not the times with those of another page.
 
 | | narry, in a page | NumPy, in a page | narry | NumPy |
 |---|---|---|---|---|

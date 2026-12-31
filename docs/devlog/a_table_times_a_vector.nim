@@ -64,10 +64,10 @@ nbNote(&"""
 """, nkDone, "What we found")
 
 nbText: &"""
-The post [What a backend brings](../what-a-backend-brings/) ran scikit-learn's logistic regression on narry and asked why it was two to three times slower than on NumPy. The largest part of the answer was one line of the fit:
+The post [What a backend brings](../what-a-backend-brings/) ran scikit-learn's logistic regression on narry, our array library for Nim, and asked why it was two to three times slower than on NumPy. scikit-learn can run on narry because narry can be called from Python too, and has the functions of the Array API standard, which scikit-learn's code asks of any array. The largest part of the answer was one line of the fit:
 a tall table, turned on its side, times a vector. This step is that line, and the ones near it.
 
-All times are nanoseconds for one multiplication and its addition, the best of many rounds, on one thread. The table has 100,000 rows of 20 numbers unless it says otherwise.
+All times are nanoseconds for one multiplication and its addition, the best of many rounds, on one thread of an {parseFile(here / "measured.json")["cpu"].getStr}, with the library built by gcc unless a table says otherwise. NumPy was timed on the same machine, and `thin.nim`, at the foot of this page, is the program that timed narry (`columns.nim` for the table with one to 128 columns on the right). The table has 100,000 rows of 20 numbers unless it says otherwise.
 
 ## What a thin product is
 
@@ -111,7 +111,7 @@ that row and add each to its own sum. Then the next row. The memory is read once
 
 """ & codeOf("product_that_day.nim", "add", "sumsTogether") & &"""
 
-Here `x` is the table, `y` the vector `g` and `z` the answer, `k` counts the rows of `X`, and `add(v, a, b)` adds `a * b` to `v`. The innermost loop is over `c`, the sums, and all it reads lies side by side: `x[i + c]`, `z[at + c]`. A C compiler makes such a loop work on several numbers at a time, two `float64` in an ordinary build. Four rows are
+The library's code is Nim. `p` holds the lengths of the product (`p.n` sums of `p.k` products) and the steps in memory from one row or column to the next. `x` is the table, `y` the vector `g` and `z` the answer, `k` counts the rows of `X`, and `add(v, a, b)` adds `a * b` to `v`. The innermost loop is over `c`, the sums, and all it reads lies side by side: `x[i + c]`, `z[at + c]`. A C compiler makes such a loop work on several numbers at a time, two `float64` in an ordinary build. Four rows are
 taken in one walk, so that a sum is fetched and stored once for four products. And 1024 sums go together at most: a table may have a million columns, and its sums should stay in the processor's cache, the small memory close to it.
 
 The times are nanoseconds for each multiplication, so less is better. With three columns there are only three sums, and they take the loop of the next section.
@@ -182,7 +182,7 @@ the one with a sum for each row.
 
 ## A few columns, not one
 
-A fit that tells ten kinds apart has ten vectors of weights, side by side: a table of 20 by 10, and `X ∙ W` in place of `X ∙ w`. The loop for tables takes a row of the answer and works along it, which pays when the row is
+A fit that tells ten kinds apart has ten vectors of weights, side by side: a table of 20 by 10, and `X ∙ W` in place of `X ∙ w`. The loop for tables, `rowsTogether`, which [an earlier post](../a-product-that-fits-the-cache/) explains, takes a row of the answer and works along it, which pays when the row is
 long, because a C compiler can then take its numbers several at a time. In a row of three numbers there is next to nothing to take together. So up to a few columns on the right, each is taken as a vector by itself, eight rows together as above.
 
 How many is a few? We built the library a third time, with a sum for each item whatever the columns, and timed all three. With gcc, 20,000 rows of 20:
@@ -228,7 +228,7 @@ The tests of the library compare a product with NumPy's to the bit only on whole
 the sizes where the loops change (8 rows, 4 columns, 1024 sums), on tables that lie four ways in memory, in `float64` and `float32`. For every answer it prints one number made from all its bits. We built it with gcc on the library of before, and with gcc, with
 clang and for JavaScript on the library of after. It prints the same text each time: {parseFile(here / "measured.json")["bits"].getStr}.
 
-And [the identities](../proofs-that-run/), tests of what must hold whatever the numbers are, have new ones, on every dtype and every backend. They use whole numbers, for which no order of the additions changes the answer, so a product must be the same to the bit when it is made column by column, row by row, on a copy, with the rows backwards, and the other way round.
+And [the identities](../proofs-that-run/), tests of what must hold whatever the numbers are, have new ones, on every dtype and every backend (a backend is the part of narry that stores the numbers and computes with them). They use whole numbers, for which no order of the additions changes the answer, so a product must be the same to the bit when it is made column by column, row by row, on a copy, with the rows backwards, and the other way round.
 
 ## Other compilers, other numbers
 
@@ -329,7 +329,7 @@ alone, and can: they are done.
 
 ## Sources
 
-- The measurements are `measured.json`, `columns.json`, `fit_before.json` and `fit_after.json`, made by `measure.sh` and `columns.sh` on {parseFile(here / "measured.json")["cpu"].getStr}, with {parseFile(here / "measured.json")["gcc"].getStr}, {parseFile(here / "measured.json")["clang"].getStr} and Node {parseFile(here / "measured.json")["node"].getStr}, beside NumPy 2.5.5 on one thread.
+- The measurements are `measured.json`, `columns.json`, `fit_before.json` and `fit_after.json`, made by `measure.sh` and `columns.sh` on the machine named at the top, with {parseFile(here / "measured.json")["gcc"].getStr}, {parseFile(here / "measured.json")["clang"].getStr} and Node {parseFile(here / "measured.json")["node"].getStr}, beside NumPy 2.5.5 on one thread.
   A Mac was not timed: the page Benchmark will say, at its next run there.
 - [What a backend brings](../what-a-backend-brings/) found the slow product and why it mattered, and its scripts time the fit here.
 - [A matrix product that fits the cache](../a-product-that-fits-the-cache/) explains the loop for tables, which this step leaves as it was.

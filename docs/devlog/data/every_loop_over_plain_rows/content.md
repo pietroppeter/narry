@@ -7,7 +7,7 @@ Every loop of the CPU backend now reads plain rows, with one check for the whole
 
 ## Facts
 
-Nanoseconds an item, a million items, on C, before → after (NumPy); less is better.
+Nanoseconds an item, a million items, on C, narry on one core of a virtual machine (Intel Xeon, 2.1 GHz, 25 December 2026), before → after (NumPy); less is better.
 
 - `a < b` 2.3 → 0.62 (0.64). `sum` 0.79 → 0.33 (0.43). `a[mask]` 19 → 2.0 (4.1). `argmax` 19 → 0.57 (0.34), one pass in place of four.
 - The old loop followed references, checked every index and converted to 64 bits at each item. The check alone keeps C at one item at a time.

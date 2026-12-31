@@ -32,6 +32,8 @@ for s in plan["steps"]:
 nbText: &"""
 narry is an array library for Nim, built in phases. [The phase of linear algebra is closed](../milestone-five/), and the next one puts an array on a GPU, the graphics card of a computer. This is what we will do, in which order, and why. The steps are on the [roadmap](../../roadmap/).
 
+Three trials came before the plan. narry has no GPU backend yet, so the first trial and the third run narry on the processor. The second does not use narry's arrays: a Nim program, `trial.nim`, hands its own kernels, the small programs that a GPU runs, to two GPUs.
+
 ## In short
 
 - **No new word to type.** An array on a GPU computes late: it writes down what you ask, and works when a number is read. We feared a program would have to say *compute this now*. It does not, if the library keeps the numbers it has computed, and does not compute them again.
@@ -71,7 +73,7 @@ Only the array that was *read* kept its numbers, here the loss. The numbers of `
 The way out other libraries chose is a word. In MLX, Apple's library for its GPUs, you write `mx.eval(w)` once a round. The people of the Array API standard discuss such a word [too](https://github.com/data-apis/array-api/issues/839), and it is open.
 We tried something else: **while the tape runs, whatever it computes for an array that the program still holds, it keeps**. Whether somebody holds an array is a question Nim can answer, since it counts who refers to an object.
 
-We timed this on our own optimiser. L-BFGS is its method, the one that scikit-learn's logistic regression uses too. The numbers are microseconds for one step, on average, with the loss and its slopes, so less is better:
+We timed this on our own optimiser. L-BFGS is its method, the one that scikit-learn's logistic regression uses too. The numbers are microseconds for one step, on average, with the loss and its slopes, so less is better. The machine was not written down, so only the ratios count:
 
 | L-BFGS, 650 numbers to learn | The tape today | A tape that remembers | No tape |
 | --- | ---: | ---: | ---: |
@@ -142,7 +144,7 @@ So on Apple's GPU a kernel cannot find a NaN by comparing it with itself, as one
 
 ### Writing them ourselves
 
-A kernel is text, so a function of ours is a few lines more. This is our tanh: a formula with `exp` for the large numbers, and a short sum for the small ones, where the formula would lose its digits. In this language `f32` is `float32`, and `select(y, -y, x < 0.0)` gives `-y` when `x` is negative and `y` otherwise. The last terms of the sum are left out here.
+A kernel is text, so a function of ours is a few lines more. This is our tanh: a formula with `exp` for the large numbers, and a short sum for the small ones, where the formula would lose its digits. In WGSL, the language of the kernels, `f32` is `float32`, and `select(y, -y, x < 0.0)` gives `-y` when `x` is negative and `y` otherwise. The last terms of the sum are left out here. `is_nan` is ours too, and looks at the bits. Our `log` is in `trial.nim`, whole at the end of the page.
 """
 
 nbText: """
@@ -211,7 +213,7 @@ The other way is to fail in both cases, so that nobody gets seven digits without
 nbText: """
 ## The plan
 
-Five stretches. The steps of a stretch can run at the same time, and the side quests run beside them. In their titles, a *tracer* is an array with no numbers: it only records the operations.
+Five stretches. The steps of a stretch can run at the same time, and the side quests run beside them. In their titles, a *tracer* is an array with no numbers: it only records the operations. *M6* is the milestone that closes the phase.
 """
 
 block:

@@ -29,7 +29,7 @@ proc ended(way: Way): Machine =
 for way in Way: doAssert ended(way).products == 512
 
 nbNote(&"""
-Times are nanoseconds for one multiplication and its addition, on one thread, for two square tables of `float64` with a side of 1000.
+Times are nanoseconds for one multiplication and its addition, on one thread, for two square tables of `float64` with a side of 1000. They were measured before the page was built, on a virtual machine with an Intel Xeon at 2.30 GHz that has AVX-512 (instructions for eight numbers at a time), with gcc 13.3.
 
 - **Our product was already good to the cache.** Ours is the one of narry, an array library for Nim. It takes {ns("ours")} ns. The full recipe of this post, with tiles, blocks and copies, takes, with the instructions narry uses, {ns("blocksOfTwo")}: {100 - parseInt(speed("ours", "blocksOfTwo"))}% less.
 - **What we lack is width.** narry multiplies two numbers at a time. The same recipe with four at a time takes {ns("blocksOfFour")} ns, and with eight {ns("blocksOfEight")}: {times("ours", "blocksOfEight")} times faster than ours.
@@ -50,7 +50,7 @@ BLAS is the family of libraries that NumPy borrows its product from. So this pos
 
 ## The definition
 
-A number of the answer `z` is a row of `x` times a column of `y`: multiply them pair by pair, and add. In the code `x` has `n` rows and `k` columns, `y` has `k` and `m`. Each table is one long row of numbers in memory, so `x[r * k + i]` is number `i` of row `r`.
+A number of the answer `z` is a row of `x` times a column of `y`: multiply them pair by pair, and add. In the code `x` has `n` rows and `k` columns, `y` has `k` and `m`. Each table is one long row of numbers in memory (the type `Row`), so `x[r * k + i]` is number `i` of row `r`.
 """ & codeOf("product.nim", "byColumns") & &"""
 Two tables with a side of 1000 need a billion multiplications. This way takes {ns("byColumns")} ns for each, so {ns(t("byColumns"))} seconds in all.
 
@@ -175,7 +175,7 @@ Laser's kernels are written by a Nim macro. It is given the names of a processor
 
 We tried something in between. gcc and clang have a type for a few numbers that are computed together, on any processor. A tile is then a small table of those, and `target` says which processor a kernel is for. In the code, `V` is the type of a register and `lanes` how many numbers it holds. `take` brings `lanes` numbers from memory into a register, `put` writes them back, and `addTimes(t, a, b)` adds `a` times `b` to `t`:
 """ & codeOf("lanes.nim", "kernelOf") & &"""
-A program can ask the processor before it calls a kernel. So the program needs no compiler option that names a processor, and still runs everywhere. The tiles are 4 by 4 with two numbers at a time, 6 by 8 with four and 12 by 16 with eight. With two at a time the product takes {ns("blocksOfTwo")} ns, about what the kernel in plain Nim takes.
+A program can ask the processor before it calls a kernel. So the program needs no compiler option that names a processor, and still runs everywhere. The tiles are 4 by 4 with two numbers at a time, 6 by 8 with four and 12 by 16 with eight. Each row of a tile fills two registers, and a step needs two more for `y` and one for `x`: by this count the tile of 6 by 8 takes 15 of the 16 registers, the one of 12 by 16 takes 27 of 32. With two at a time the product takes {ns("blocksOfTwo")} ns, about what the kernel in plain Nim takes.
 """
 
 nbSvg(ladder(@[
@@ -227,7 +227,7 @@ At side 1000 the product of this post, with eight numbers at a time, takes {time
 
 ## What was checked, and what was not
 
-- Each time is the fastest of several runs in each of two passes, on one virtual machine whose processor has AVX-512. The programs take the same tables. NumPy and Arraymancer were kept to one thread.
+- Each time is the fastest of several runs in each of two passes, on the machine named at the top. The programs take the same tables. NumPy and Arraymancer were kept to one thread.
 - NumPy's rows with four at a time come from asking OpenBLAS for the kernel of an older processor (`OPENBLAS_CORETYPE=Haswell`).
 - **Not tried:** a processor from AMD, a Mac, `float32` and whole numbers, several cores, and the time on Nimony. On a Mac a register holds two numbers, so width has less to give there.
 - The named registers are for gcc and clang. Nimony compiled the plain version; we did not try the other.

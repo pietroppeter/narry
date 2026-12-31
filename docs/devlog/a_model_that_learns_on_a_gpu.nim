@@ -70,9 +70,9 @@ proc copied(first, last: string): string =
   doAssert false, "that_day.nim has no " & first
 
 nbText: &"""
-A logistic regression is a model that learns to tell classes apart: this mail is spam, that one is not. narry has one in `examples/`, written as a user would write it, and it now learns on a GPU too. It ran there from the start of narry's GPU backend, and badly: it was slow, and one of our test fits stopped before the answer.
+A logistic regression is a model that learns to tell classes apart: this mail is spam, that one is not. narry, our array library for Nim, has one in `examples/`, written in Nim as a user would write it, and it now learns on a GPU too. It ran there from the start of narry's GPU backend, and badly: it was slow, and one of our test fits stopped before the answer.
 
-What came out, on GitHub's Mac:
+This is what came out on GitHub's Mac, a shared machine that GitHub lends for tests. narry reaches its GPU, which calls itself "Apple Paravirtual device", through [WebGPU](../an-array-in-a-gpu/) and Metal, Apple's own system. Our program `fits.nim` timed narry, and `sklearns.py` scikit-learn; both are in the fold at the end.
 
 - **With 100,000 rows, 32 columns and 8 classes a fit takes {ms(middle)} ms.** It took {ms(middleBefore)} on the GPU before, and takes {ms(middleCpu)} with narry's own loops on the processor. scikit-learn takes {ms(middleTheirs)} on the processor, and {ms(middleTorch)} on the same GPU through PyTorch.
 - **The GPU was not slow. It was asked too often.** With 1,000 rows and 2 classes, nine steps waited for it {smallBefore.waits} times. Now they wait {small.waits} times.
@@ -107,13 +107,15 @@ flowchart TB
 """, "One look, now. The rows never move. What travels is as long as the coefficients.")
 
 nbText: &"""
-The table stays on the GPU, and the optimiser lives with the processor. In the code of the regression this is one word, `bkCpu`, and two calls of `to`, which takes an array from one backend to another. A backend is where an array's numbers live and who computes with them: `bkCpu` is the processor. In the code, `w` is the optimiser, `w.x` the coefficients it wants to try next, and `rows` the table:
+The table stays on the GPU, and the optimiser lives with the processor. In the code of the regression this is one word, `bkCpu`, and two calls of `to`, which takes an array from one backend to another. A backend is where an array's numbers live and who computes with them: `bkCpu` is the processor. In the code, `w` is the optimiser, `w.x` the coefficients it wants to try next, and `rows` the table. The coefficients have `k` rows and `p` columns, `Y` says which row is of which class, `s` holds the settings, and the options of `lbfgs` say when to stop:
 
 ```nim
 {copied("  # the optimiser reads", "# ---- examples/scipy")}
 ```
 
 `slopesAndLoss` returns one array, the slopes and then the loss, because two arrays would be two waits. When the rows are with the processor too, `to` has nothing to do.
+
+The work on the rows is in `slopesAndLoss`, which runs on the GPU: one product of the table with the coefficients gives each row its scores, and one product of the errors with the table gives the slopes.
 
 It is also what scikit-learn does. When it is given PyTorch arrays it computes the loss on the GPU, and SciPy walks on the processor. We read it in its source after we had arrived at the same place.
 """
@@ -131,6 +133,8 @@ nbText: &"""
 Whoever writes a backend can give it two such procedures, and narry finds them by their names, which start with the backend's: [the page Backends](../../backends/#adding-your-own) says how. Without them the numbers take the long way, which always works.
 
 **The labels went back and forth.** To find the classes the example called `uniqueInverse`, which gives the different classes and says for each row which of them it has. It sorts the labels, and then puts the answer for each row back in its place, and both are done by the processor. `uniqueValues`, which it calls now, gives only the classes. It sorts too, but the rest is a comparison, `y == classes`, that the GPU does.
+
+We timed the fits before and after all three changes, not after each one, so we cannot say how much each of them gave.
 
 ## When the loss stops moving
 

@@ -74,7 +74,8 @@ doAssert tower.average < tower.settled and tower.settled < tower.closed
 nbText: """
 A photograph has a scratch across it. A camera has a few dead pixels. What was there is gone, but the
 pixels around it are not, and a pixel is usually a lot like its neighbours. So give each missing
-one the mean of the neighbours that are there, and do it again until none is missing.
+one the mean of the neighbours that are there, and do it again until none is missing. The idea is old, and its name is
+*inpainting*: [how others do it](#how-others-heal-pictures) is near the end.
 
 Purple is missing. Press *heal*:
 """
@@ -155,7 +156,7 @@ neighbour. A turn is then:
 
 {part("proc close*")}
 `around(there)` counts the neighbours that are there, since true adds as 1. `edge` is a mask of the missing pixels that have at least one, and
-`total[edge] / count[edge]` divides only where there is something to divide by.
+`total[edge] / count[edge]` divides only where there is something to divide by. `{{.raises: ArrayError.}}` says that a procedure can fail only with narry's own error.
 
 ## Letting it settle
 
@@ -179,7 +180,12 @@ This is where lists of positions are at home. `nonzero` says at which rows and c
 {part("proc settle*")}
 `p.pointsAt(at.up, at.c)`, which NumPy writes `p[up, c]`, is one number for each missing pixel: the first row with the first column, the second with the second. And because
 `pointsAt` gives a *copy*, all of `next` is computed from the old picture before any of it is written.
-With loops you need a second list for that, or a pixel reads a neighbour that has already moved.
+With loops you need a second list for that, or a pixel reads a neighbour that has already moved. `settle` gives back how far the pixel that moved most has
+moved, and `toFloat` makes a plain number of it.
+
+The whole healing is the two turns. The first is repeated until no pixel is missing, the second until no pixel moves by more than `still`:
+
+{part("proc heal*")}
 
 ### What it settles to
 
@@ -219,10 +225,8 @@ block:
 torn paper: each pixel that is left spreads until it meets the next. Settled looks like fog with a bright or dark point at each of them.""")
 
   nbHowMade """
-These pictures and the three holes above come from the same runs. Each damage is healed once, when the page is built, and both halves of the healing are kept:
+These pictures and the three holes above come from the same runs. Each damage is healed once, when the page is built, and both halves of the healing are kept (`heal` is shown above):
 """ & codeOf("", "heals") & """
-
-""" & codeOf("heal.nim", "heal") & """
 
 For the three holes, a square of 22 by 22 pixels is cut out of each result with a slice. Then `panels` puts the pictures side by side, each under its words, with the `pixels` of the first figure:
 """ & codeOf("picture.nim", "panels") & """
@@ -286,7 +290,7 @@ nbText: &"""
 ## What a turn costs
 
 Nanoseconds for each missing pixel, in a picture of 1000 by 1000 with a round hole of {int(cost(c, 1000, "missing"))} pixels. "The whole picture" is
-the same turn written with `around` and `where`, which computes a million means and keeps those in the hole.
+the same turn written with `around` and `where`, which computes a million means and keeps those in the hole. The timings were taken once, before the page was built, on {measured["machine"].getStr}. Read the ratios.
 
 | | on C | in a browser | NumPy |
 |---|---:|---:|---:|
@@ -372,8 +376,8 @@ nbText: &"""
 - A small picture with 28 missing pixels, some in a corner, settles to what `numpy.linalg.solve` gives for the 28 equations, within 1e-10.
 - narry leaves the storing and the computing to a part that can be exchanged, a *backend*. The closing also runs on a second one, `bkTape`, which records the operations and runs them only when the numbers are read. The closing is written another way there, since `around` writes into an array and the arrays of that
   backend cannot be written to: rows of zeros are joined at the edges (`closeJoined`). The settling was not tried there.
-- The same check passes on Nim, with `nim js` and on Nimony.
-- The timings were taken once, on {measured["machine"].getStr}. Read the ratios. Why a read at pairs costs three or four times
+- The same check passes on Nim, on Nim compiled to JavaScript (`nim js`) and on Nimony, the new Nim compiler.
+- Why a read at pairs costs three or four times
   a `take` was not looked into.
 - One picture was healed, and a drawn one. A real photograph has grain, small random differences between one pixel and the next. A mean cannot bring them back, so the errors in the table would probably be larger.
 - The paper of 2000 was not read: what is said of it is from the paper of 2001 and from Wikipedia. The ways of others were read, not run, and the barrier was not tried.

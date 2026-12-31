@@ -42,18 +42,18 @@ for stretch in order[0 ..< ^1]: before += todo(stretch).len
 let after = todo(order[^1]).len
 
 nbText: &"""
-This is the last phase before narry is announced: one release of the whole library, for Nim and for Python. A plan is the first step of every phase, and this one had a surprise. The part that looked largest, a package for Python, is nearly there.
+narry is an array library for Nim, with the functions of the [Array API standard](../the-array-api-standard/). This is the last phase before it is announced: one release of the whole library, for Nim and for Python. A plan is the first step of every phase, and this one had a surprise. The part that looked largest, a package for Python, is nearly there.
 
 ## In short
 
 - **The Python package works.** With every function narry has today, a try-out of it passes all {systems[0].learn} of scikit-learn's own tests for other libraries' arrays, on Linux, on a Mac and on Windows.
 - **What the standard's tests still find is small**: DLPack, by which libraries lend each other memory, one tolerance, and a few corners of complex numbers.
-- **The phase had collected too many steps.** We propose {before} before the announcement, and {after} after it.
-- **For Pietro**: three questions [near the end](#what-waits-for-pietro).
+- **The phase had collected too many steps.** We propose {before} before the announcement, and {after} after it. Pietro chose three more the next day, so {before + 3} come before it and {after - 3} after.
+- **For Pietro**: three questions [near the end](#what-waits-for-pietro), with his answers.
 
 ## What the phase is for
 
-The milestone on the roadmap is one version that installs from Nim's list of packages and from Python's, runs the examples of the user guide, and passes scikit-learn's tests. Beside it, an article tells what the whole experiment took. And what we learnt is in a form that the next library can start from.
+The milestone on the roadmap, M7, is one version that installs from Nim's list of packages and from Python's, runs the examples of the user guide, and passes scikit-learn's tests. Beside it, an article tells what the whole experiment took. And what we learnt is in a form that the next library can start from.
 
 Pietro has added to it since:
 
@@ -66,8 +66,8 @@ These four are fixed here. The question is what *everything* means.
 
 ## Is the Python package far away?
 
-Python programs that work with arrays mostly expect NumPy's. Some, like scikit-learn, also take arrays from another library, if it has the functions of the [Array API standard](../the-array-api-standard/). A [first try](../narry-for-python/) packed narry for such programs: the library in Nim, compiled to a
-file that Python loads, and a thin layer in Python with the standard's names. The linear algebra was missing then. [It came later](../a-pca-and-a-line/), and the Fourier transforms after it.
+Python programs that work with arrays mostly expect NumPy's. Some, like scikit-learn, also take arrays from another library, if it has the functions of that standard. A [first try](../narry-for-python/) packed narry for such programs: the library in Nim, compiled to a
+file that Python loads, and a thin layer in Python with the standard's names, which calls it through `ctypes`. narry does the arithmetic, on the processor. The linear algebra was missing then. [It came later](../a-pca-and-a-line/), and the Fourier transforms after it.
 
 We added those last 14 functions to the layer, in 74 lines, and gave the package to two suites of tests that are not ours:
 
@@ -97,7 +97,7 @@ Windows was the only one that did not work at once. The library was built, and P
 """, nkWarning, "What only a trial finds")
 
 nbText: """
-What the trial does not say: whether the package is fast, how it installs, or what happens when several threads use it at once. There is a kind of Python without the global lock, where threads really run at once. There, four threads that call narry together crash the program, as we saw in the [first try](../narry-for-python/). The first release will have to say so, or mend it.
+What the trial does not say: whether the package is fast, how it installs, or what happens when several threads use it at once. There is a kind of Python without the global lock, where threads really run at once. There, four threads that call narry together crash the program, as we saw in the [first try](../narry-for-python/). The first release will have to say so, or mend it: the step *The Python package* has it on its list.
 
 ## The order
 

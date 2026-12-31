@@ -146,6 +146,8 @@ let nodeVersion = machine["node"]
 let browserVersion = machine["browser"]
 
 nbText: &"""
+narry is an array library for Nim, and Nim compiles to JavaScript too, so a narry program can run in a browser. narry's own loops are JavaScript there.
+
 Pietro, narry's author, asked for this one: *as a side quest we could also try to wrap one as an alternative backend for JS*. The
 research before it, [Array libraries in JavaScript](../array-libraries-in-javascript/), proposed
 [numpy-ts](https://github.com/dupontcyborg/numpy-ts), by Nicolas Dupont: 476 of NumPy's functions for JavaScript, with the loops
@@ -169,7 +171,7 @@ What came out:
 nbText: """
 ## A program that does not know
 
-This is what a user writes. The backend is chosen when the array is made, and everything after follows the array:
+This is what a user writes, in Nim. `rows` and `labels` are the data, and `w` is an array with the coefficients of a model. The backend is chosen when the array is made, and everything after follows the array:
 
 ```nim
 import narry
@@ -222,6 +224,8 @@ nbText: """
 **A call goes by name**: the backend finds numpy-ts's function by a text such as `"add"`. numpy-ts gets each array as a view of its own kind, with the axes in the order they lie in
 memory, so a transposed array is a plain block for its loops too. The answer is checked before it is ours: it must have
 the dtype that the Array API standard asks for, lie in one block, and share memory with nobody. If it does not, it is converted or copied.
+
+Below, `theirs` says whether numpy-ts answers this request. If not, `onCpu` and `fromCpu` take the arrays to narry's own loops and back. `stretched` broadcasts, `given` makes the view for numpy-ts, `ask` calls its function, and `answered` makes the checks:
 """
 nbText: codeOf("numpyts.nim", "binary")
 
@@ -314,7 +318,7 @@ timings("browser", "In a browser", "Nanoseconds an item (an item of a product is
 nbFold "The same in Node":
   timings("node", "In Node " & nodeVersion, "Nanoseconds an item, less is better")
 nbText: &"""
-Measured on {machine["machine"]}, one process or one page for each number.
+Measured with `bench.nim`, which is at the end of the page, on {machine["machine"]}, one process or one page for each number.
 
 - **The product is where WebAssembly pays**: {ns("browser", "cpu", "matmul", 100)} ns become {ns("browser", "numpyts", "matmul", 100)}. WebAssembly has vector
   instructions, which compute several numbers at once and which JavaScript has not, and a product does much work on each number it reads.

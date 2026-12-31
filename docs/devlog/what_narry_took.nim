@@ -67,6 +67,8 @@ nbText: &"""
 narry is an array library for Nim, written by agents: many conversations with Claude, steered by Pietro, its author. On the first evening he asked us to keep track of the effort, because at the end there would be an article about it. This is the article. A shorter one,
 [What two releases took](../what-two-releases-took/), stopped on the morning of 26 December. This one goes on to {clock(until)} UTC, tells the project phase by phase, and puts it beside the estimate made before the first line of code.
 
+The tokens and their cost are the running total that Claude Code keeps for each session, read on 27 December 2026. The rest was counted in the history of the repository, in its pull requests and, for what Pietro wrote, in the chats. A script, `collect.py`, puts the counts together. No record says which phase a token belongs to: we worked that out from the commits.
+
 ## In short
 """
 
@@ -75,7 +77,7 @@ nbNote(&"""
 - **Work:** {threads} threads, {merged} pull requests merged, {posts} posts, and {repo["coverage"]["done"].getInt} of the {repo["coverage"]["total"].getInt} names of the [Array API standard](https://data-apis.org/array-api/latest/), the names that array libraries for Python agreed on. The one left out, `__array_namespace__`, has a use only in Python.
 - **Tokens:** worth about **{usd(cost)} at list price**, which is not what was paid.
 - **Pietro:** at least {messages} messages and {human["total"].getInt} decisions on record, and between {hisLeast} and {hisMost} hours of attention, by his own estimate.
-- **Beside the estimate:** about twice the lines we had guessed for an array library, in fewer days of work. SciPy and scikit-learn, more than nine tenths of the estimate, are still ahead.
+- **Beside the estimate:** about twice the lines we had guessed for an array library and its linear algebra, in fewer days of work. SciPy and scikit-learn, more than nine tenths of the estimate, are still ahead.
 """, nkDone, "What it took")
 
 nbText: """
@@ -149,7 +151,7 @@ We think it is the right proportion for this project, for one reason: Pietro jud
 
 ## Tokens
 
-The sessions handled {th(int(allTokens / 1e6))} million tokens. {percent(usage["tokens"]["cache_read"].getFloat, allTokens)} of them are the same text read again, because a model reads the whole conversation at every step, and what it has already read is cheap.
+The sessions handled {th(int(allTokens / 1e6))} million tokens. {percent(usage["tokens"]["cache_read"].getFloat, allTokens)} of them are the same text read again, because a model reads the whole conversation at every step, and what it has already read is cheap. Two models did the work, Fable 5.2 and Opus 5.6. For Opus, a million tokens cost ${usage["prices"]["Opus 5.6"]["output"].getInt} to write, ${usage["prices"]["Opus 5.6"]["cache_write"].getInt} to read for the first time and keep, and $0.20 to read again. Fable costs twice as much, except for reading again.
 """
 
 block:
@@ -254,7 +256,7 @@ a minute is an assumption. Reading code and playing with the figures would come 
 
 ## Beside the estimate
 
-The project began with [an estimate](https://pietroppeter.github.io/claude-artifacts/scipy-sklearn-nim/) of what SciPy and scikit-learn in Nim would take. It counted in thread-days: one thread at work for a day, tests included, at {th(estimate["lines_a_day"].getInt)} lines a day.
+The project began with [an estimate](https://pietroppeter.github.io/claude-artifacts/scipy-sklearn-nim/) of what SciPy and scikit-learn in Nim would take. It counted in thread-days: one thread at work for a day, tests included, at {th(estimate["lines_a_day"].getInt)} lines a day, an assumption made after looking at how fast two earlier libraries of Pietro's, nanuq and tabelline, had been written.
 It said of itself that it was very rough, 50% either way.
 """
 

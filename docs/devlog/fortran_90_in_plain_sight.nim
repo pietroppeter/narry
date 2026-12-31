@@ -115,7 +115,8 @@ matrices, take every second column with `A (:, 1:N:2)`, and add only the positiv
 where its committee took the ideas from.
 
 This one opens the [final text of the standard](https://wg5-fortran.org/N001-N1100/N692.pdf). It has a long appendix of worked examples, and we
-ran them: in Fortran, with a compiler of today, and in narry, our array library for Nim.
+ran them: in Fortran, with a compiler of today, gfortran 13.3, and in narry, our array library for Nim. gfortran was run beforehand, and its answers are kept in a file. narry
+computes its own again whenever this page is built, compiled through C, and the build stops if the two disagree.
 
 ## What we found
 
@@ -132,7 +133,7 @@ ran them: in Fortran, with a compiler of today, and in narry, our array library 
 
 ## How to read Fortran 90, in one minute
 
-1. **Positions start from 1**, and a range includes its end: `B (9:1:-2)` is items 9, 7, 5, 3, 1. In narry that is `b[8 .. 0 | -2]`: it starts from 0, and includes its end too.
+1. **Positions start from 1**, and a range includes its end: `B (9:1:-2)` is items 9, 7, 5, 3, 1. In narry that is `b[8 .. 0 | -2]`: it starts from 0, and includes its end too. The step goes after the bar, and `^1` is the last position.
 2. **A bare `:` is a whole axis**, `_` in narry.
 3. **`DIM = 1` is axis 0.** Axes count from 1 as well.
 4. **`.GT.` is `>`**, `(/ 1, 2 /)` is a list, and `**` is a power.
@@ -166,7 +167,7 @@ Three differences are worth a stop.
 
 **A sum with a mask.** Fortran's `SUM`, `PRODUCT`, `MAXVAL` and their family take a `MASK`: add only these. In narry the mask goes
 between the brackets and `sum` never hears of it. For one total that is as short. For *a total per row* it is not, because
-the rows of a mask have different lengths, and there the way is `where`, with a zero in the empty places:
+the rows of a mask have different lengths, and there the way is `where`, with a zero in the empty places. In Nim, with narry:
 """
 
 nbCode:
@@ -335,7 +336,7 @@ says what it should do:
 - if four, five or six agree, it flips only by a small chance.
 
 "The rule seems to promote neighborhood alignments", says the text. Six neighbours for each arrow, and not one loop over them. Below is the heart of it in Fortran. `ISING` is the cube,
-true where an arrow is up, and `ONES` has a 1 there and a 0 elsewhere. `COUNT` becomes the number of neighbours that agree with each arrow, `P` holds the small chances, and `RAND (N)` is a cube of random numbers:
+true where an arrow is up, and `ONES` has a 1 there and a 0 elsewhere. `COUNT` becomes the number of neighbours that agree with each arrow, `P` holds the small chances, `THRESHOLD` is each arrow's chance to flip, and `RAND (N)` is a cube of random numbers. An `&` continues a line:
 
 ```text
 COUNT = CSHIFT (ONES, -1, 1) + CSHIFT (ONES, 1, 1) &
@@ -350,7 +351,7 @@ FLIPS = RAND (N) .LE. THRESHOLD
 WHERE (FLIPS) ISING = .NOT. ISING
 ```
 
-In narry the three lines with `P` become a look-up in a table, `chances[alike]`, where `alike` is Fortran's `COUNT`.
+In narry the three lines with `P` become a look-up in a table, `chances[alike]`, where `alike` is Fortran's `COUNT`, and `xor` turns over the arrows that flip. `{{.raises: ArrayError.}}` says that a procedure may fail.
 """ & nimCode("ising.nim", "flips", "transition") & &"""
 
 The program compiles today exactly as printed in 1991. We gave it a cube of 12 by 12 by 12 and chances of 1 in 8, 64 and 512 (for four, five and six neighbours that agree), and counted the pairs of neighbours that agree. At the start, at random, {share(printedTurns[0])}% do.
@@ -358,7 +359,7 @@ After 200 turns: **{share(printedTurns[1])}%**. The magnet has fallen apart into
 """
 
 nbSvg(slicesPicture(@[("As printed: all arrows at once", printedRun), ("Repaired: one colour of a chessboard, then the other", halvesRun)]),
-  &"One layer of a cube of {side} by {side} by {side}, in narry. A filled tile is an arrow up, an empty one is down. Under each: how many pairs of neighbours, in the whole cube, agree. Top row: from noise to a chessboard, and one turn later every tile has changed to its opposite. Bottom row: same start, same random numbers, and the arrows gather in regions.")
+  &"One layer of a cube of {side} by {side} by {side}, larger than the one of the numbers above, computed by narry. A filled tile is an arrow up, an empty one is down. Under each: how many pairs of neighbours, in the whole cube, agree. Top row: from noise to a chessboard, and one turn later every tile has changed to its opposite. Bottom row: same start, same random numbers, and the arrows gather in regions.")
 
 nbHowMade """
 Three steps: make the cube, turn it, and draw one layer of it.
@@ -393,11 +394,11 @@ Why? "All at the same moment" is the trap. Think of two neighbours that disagree
 decides to change, at the same moment as the other: they disagree again. A chessboard, where *everybody* disagrees with everybody, turns into its negative at every turn, for ever.
 This says why a chessboard stays once it is there. Why a random start ends in one, and not in agreement, we saw happen and did not work out.
 
-The cure is an old one for such models: colour the cube like a chessboard and let the white arrows decide first, then the black ones. No
+The cure is an old one for such models, and Norman Margolus describes it in [*Crystalline Computation*](https://arxiv.org/abs/comp-gas/9811002): colour the cube like a chessboard and let the white arrows decide first, then the black ones. No
 two neighbours have the same colour, so nobody decides while a neighbour is deciding.
 """ & nimCode("ising.nim", "chessboard", "transitionInHalves") & &"""
 
-Now {halvesRun[^1].note.replace(" alike", "")} of the pairs agree after 20 turns. The standard's text was careful: the rule "*seems* to". And as an
+Now {halvesRun[^1].note.replace(" alike", "")} of the pairs agree after 20 turns, in the cube of the picture. The standard's text was careful: the rule "*seems* to". And as an
 example of arrays the program is as good as ever. But "all at once" is what whole arrays are best at, so an array program walks into this trap where a
 plain loop, which changes one arrow at a time, does not.
 

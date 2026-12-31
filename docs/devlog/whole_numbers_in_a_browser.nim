@@ -42,10 +42,10 @@ nbNote(&"""
 """, nkDone, "What we found")
 
 nbText: &"""
-narry, our array library for Nim, is built in phases, and this is the last step on speed of the one about linear algebra. Its first plan was to borrow fast code from others. Since then we decided to borrow nothing for speed ([decision 0093](../../decisions/#0093-nothing-is-borrowed-for-speed-yet)): an answer three to five times
+narry is our array library for Nim, a language that compiles to C, and to JavaScript for a web page. It is built in phases, and this is the last step on speed of the one about linear algebra. Its first plan was to borrow fast code from others. Since then we decided to borrow nothing for speed ([decision 0093](../../decisions/#0093-nothing-is-borrowed-for-speed-yet)): an answer three to five times
 slower than NumPy's, from a library that needs nothing else installed, is what we want, and someone who needs more can use a stronger backend, another library that does the computing in place of narry's own loops. So this step asked only what our own code still wastes.
 
-Times are milliseconds, the best of many calls, on one thread, and lower is faster. The times for a browser are from Node, which runs JavaScript with Chrome's engine.
+Times are milliseconds, the best of many calls, on one thread, and lower is faster. The times for a browser are from Node, which runs JavaScript with Chrome's engine. We did not note down which processor it was, so compare the columns and not the milliseconds with your own.
 
 ## The words, first
 
@@ -68,7 +68,7 @@ We put a clock on the three pieces of `eigh`, for a table of 200 rows, in JavaSc
 | The same mirrors, on the eigenvectors | {stage("beforeeigh200", 1)} | {stage("aftereigh200", 1)} |
 | Turns | {stage("beforeeigh200", 2)} | {stage("aftereigh200", 2)} |
 
-The turns were the slow part, and a turn is a very small loop. This is all of it, as it is now. `a` is a row of floats that holds a whole table, `xo` and `yo` are the places where the two rows start, and `n` is how long they are:
+The turns were the slow part, and a turn is a very small loop. This is all of it, in Nim, as it is now. `a` is a row of floats that holds a whole table, `xo` and `yo` are the places where the two rows start, and `n` is how long they are:
 
 ```nim
 proc turn(a: Row[float]; xo, yo, n: int; c, s: float) {{.inline.}} =
@@ -100,10 +100,10 @@ $ node --trace-deopt bench.js eigh 200
 ```
 
 The float was `200.0`: a whole number that the engine happened to keep in the form of a float. V8's engineers tell [how that comes about](https://v8.dev/blog/react-cliff): once a field of an object has held a number that is not a small whole one, V8 may keep
-that field as a float in every object of the kind. A table of ours is such an object, and its numbers of rows and of columns are fields of it. The value is right, so the answer is right. But from then on the loop has `xo + k` as a
+that field as a float in every object of the kind. A table of ours is such an object, and its numbers of rows and of columns are fields of it. Our notes do not say which part of the program first puts such a number in one of them. The value is right, so the answer is right. But from then on the loop has `xo + k` as a
 float, and for each number it reads it must turn that float into a whole number and check that nothing was lost. For each number the loop does only two products and a sum, so the conversions cost more than the work.
 
-`x | 0` is JavaScript for "these bits, as a whole number of 32 bits". People have long used it to cut a number down to a whole one. In Nim it is one line, and on C it is nothing at all:
+`x | 0` is JavaScript for "these bits, as a whole number of 32 bits". People have long used it to cut a number down to a whole one. In Nim it is one line, where `importjs` gives the JavaScript to write in place of the call, and on C it is nothing at all:
 
 ```nim
 when defined(js):
@@ -112,7 +112,7 @@ else:
   template asPlace*(x: int): int = x
 ```
 
-We use `asPlace` in two places. A table (the type `Grid`) calls it on its number of rows and of columns when it is made, so that every place computed from them starts whole. And the three loops that do most of the work, `turn` and two that the mirrors use, call it again as they start.
+We use `asPlace` in two places. A table (the type `Grid`) calls it on its number of rows and of columns when it is made, so that every place computed from them starts whole. And the three loops that do most of the work, `turn` and two that the mirrors use (one adds a multiple of a row to another row, the other sums the products of two rows), call it again as they start.
 """
 
 nbNote("""A place above 2,147,483,647 would come out wrong from `x | 0`. No array in a browser is that long: 2³¹ floats are 16 gigabytes, and V8 stops far below that. On C, places are 64 bits and nothing is done to them.""", nkInfo, "Is it safe?")

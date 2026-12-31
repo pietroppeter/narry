@@ -29,6 +29,7 @@ nbAppScript("data/a_snowflake_with_a_crank/app.nim")
 nbText: """
 It is [narry](../../), an array library for Nim, that grows it, in this page. The code was written for a [Playdate](https://play.date): a small console by Panic with a black and white screen, two buttons and a real crank.
 A crank is a good way to grow something: you turn it, and time passes for the crystal.
+On a real console the formulas were too slow, 402 ms for a step at first and 120 at best. There narry now only prepares the crystal, and [one loop written by hand](#402-milliseconds-then-8) takes the steps, in 8.2 ms and with the same bits.
 """
 
 nbToc("Contents")
@@ -42,11 +43,14 @@ The model is Clifford Reiter's, from [a paper of 2005](https://webbox.lafayette.
 2. **All other water spreads**, each tile sharing with its six neighbours. The ice, and the tiles that touch it, take in what spreads to them and give nothing back.
 
 With arrays, a step is a sum over neighbours and a few choices, each a `where`. In the code, `f` is the crystal. `f.water` is the water in each tile, `f.far` how many tiles it is from the middle, and `f.edge` how many tiles there are from the middle to the border.
-`f.weather` is the weather of this crystal: it says how much water the air holds (`vapour`) and how much water the ice, and every tile that touches it, gets in a step (`extra`). There are twelve values of each, for twelve rings around the middle: when the ice reaches the next ring, the next two values are used:
+`f.weather` is the weather of this crystal: it says how much water the air holds (`vapour`) and how much water the ice, and every tile that touches it, gets in a step (`extra`). There are twelve values of each, for twelve rings around the middle: when the ice reaches the next ring, the next two values are used. `f.reach` is how far from the middle the ice has come, and `f.steps` counts the steps.
+`roll` gives a copy of an array moved along one axis, and `around` adds six moved copies, one for each neighbour.
 
 """ & codeOf("crystal.nim", "around", "grow") & """
 
-The name is the seed of the random numbers that draw the weather. narry's random numbers are NumPy's, so a name draws the same weather everywhere, and grows the same crystal here, on a console and in Python.
+The name is the seed of the random numbers that draw the weather. narry's random numbers are NumPy's, so a name draws the same weather everywhere, and grows the same crystal here, on a console and in Python. `uniform` draws twelve numbers between two limits:
+
+""" & codeOf("crystal.nim", "weatherOf") & """
 
 ## A screen with no grey
 
@@ -121,7 +125,7 @@ two conversions, a small program that adds, and a conversion back. We had not se
 **The memory is slow.** The second row of the table is the step with that repaired, and with formulas that walk over the memory half as often. Its 120 ms, shared among the 14,641 tiles, are some 1,400 cycles of the processor for each tile, where the arithmetic is about ten sums. The rest is walking: an operation on whole arrays walks over all the tiles, and the step still had some twenty walks. (The formulas shown above had about twice as many. Each `roll` there walks over all the tiles to make a moved copy of the array, and the new formulas read the neighbours in place, as views.) The arrays do not fit in the processor's cache, so each walk waits for the memory again. Other developers
 [found the same](https://devforum.play.date/t/dirty-optimization-secrets-c-for-playdate/23011): a quick processor with slow memory.
 
-**So the console runs a loop.** It is the same step in one walk. It copies three rows at a time, a row and the two beside it, where the neighbours are, to the part of the memory that is fast, and it gives the same water in every tile, to the last bit. The game of today is in [a repository of its own](https://github.com/pietroppeter/playdate-snowflake); the code in this post is its first version.
+**So the console runs a loop.** It is the same step in one walk. It copies three rows at a time, a row and the two beside it, where the neighbours are, to the part of the memory that is fast, and it gives the same water in every tile, to the last bit. The game of today is in [a repository of its own](https://github.com/pietroppeter/playdate-snowflake); the code in this post is its first version. The loop is [`loop.nim`](https://github.com/pietroppeter/playdate-snowflake/blob/main/src/loop.nim) there.
 
 ### So what is narry good for there?
 

@@ -57,7 +57,7 @@ let meanFirst = block:             # the same share, had the mean of the two bee
 nbText: """
 To see a rainbow, stand with the sun behind you and rain in front. Each drop sends some sunlight back, and that light is brightest at one angle: about 42 degrees from the way it came. All the drops that you see at that angle make a circle in the sky.
 
-This figure is computed in your browser, by bending sunlight in one drop of water. **Move the sun** and see how much of the circle stands above the ground:
+This figure is computed in your browser, by bending sunlight in one drop of water. **Move the sun** and see how much of the circle stands above the ground. The program is Nim, compiled to JavaScript, and narry, our array library for Nim, does its arithmetic. At your first touch it bends 1,500 rays in each of 36 colours. Until then you see a picture that the same program painted before, with 20,000 rays in each colour:
 """
 
 nbInteractive("sky", skyPanel(15, photoOf("sky.jpg", "A green field under a grey sky, with a bright rainbow and a fainter one above it, its colours turned round", 720, 480)), """
@@ -85,7 +85,7 @@ What came out of it:
 - **The rainbow is where many rays leave the drop at nearly the same angle.** After one bounce, red light comes back from a drop at every angle up to {one(red1)} degrees, but {wholeNumber(nearBow * 100)}% of it within five degrees of that largest angle, so the sky is bright there.
 - **Each colour has its own circle.** Blue bends a little more than red, so its circle is smaller: {one(blue1)} degrees against {one(red1)}.
 - **The second bow comes from two bounces.** It stands at {one(red2)} degrees for red and {one(blue2)} for blue, so its colours are turned round, and between the two bows the sky is darker.
-- **It is one short program of formulas on whole tables**, the same on Nim, in the browser and on Nimony, a new compiler for Nim. It needed nothing that narry, our array library for Nim, does not have.
+- **It is one short program of formulas on whole tables**, the same on Nim, in the browser and on Nimony, a new compiler for Nim. It needed nothing that narry does not have.
 
 ## One drop
 
@@ -99,7 +99,7 @@ Above, one ray of white light, of which the red and the blue part are drawn. The
 nbText: &"""
 A ray through the middle comes straight back. Further out the angle grows, but not for ever: at 86% of the way to the rim it reaches its largest value, and then it gets smaller again.
 
-Near a turning point a curve is nearly flat. So a whole ring of the drop sends its light nearly the same way: of the red light that bounces once, {wholeNumber(crowd * 100)}% comes out within one degree of the largest angle, which is the edge of the fan. That is the rainbow. René Descartes found it in 1637 with a pen, one ray at a time. Here it is with a hundred thousand rays:
+Near a turning point a curve is nearly flat. So a whole ring of the drop sends its light nearly the same way: of the red light that bounces once, {wholeNumber(crowd * 100)}% comes out within one degree of the largest angle, which is the edge of the fan. That is the rainbow. René Descartes found it in 1637 with a pen, one ray at a time. Here it is with a hundred thousand rays. `evenly` spreads them so that each stands for the same share of the light, and `seenAt` gives the angle at which each is seen, after one bounce or two:
 """
 
 nbCode:
@@ -116,7 +116,7 @@ There is a formula for the edge, too. With *k* bounces, the ray at the turning p
 nbMath("h = \\sqrt{1 - \\frac{n^2 - 1}{k\\,(k + 2)}}", "*n* is the index and *k* the number of bounces. For water and one bounce, *h* is 0.86.")
 
 nbText: """
-Our tracer does not use this formula. It is `meet`, the function from the post on the glass ball that bends a ray where it goes into a ball and where it comes out, and `seenAt` above calls it. It only follows the rays. Still, for all 36 colours and both bows, its angle and the formula's agree to a ten-thousandth of a degree.
+Our tracer does not use this formula. It is `meet`, the function from the post on the glass ball that bends a ray where it goes into a ball and where it comes out, and `seenAt` above calls it. It takes each ray through three steps, for all the rays at once. Going in, the ray bends by Snell's law: the sine of the angle between the ray and the perpendicular to the surface becomes *n* times smaller. At each bounce it turns as in a mirror. Coming out, the sine becomes *n* times larger again. `seenAt` then turns the direction in which the ray comes out into an angle from the shadow of your head. So `meet` only follows the rays. Still, for all 36 colours and both bows, its angle and the formula's agree to a ten-thousandth of a degree.
 
 ## Counting where the light lands
 
@@ -132,10 +132,14 @@ That is a histogram: cut the sky into narrow cells, and add up the light that la
 In the code:
 """ & codeOf("rainbow.nim", "brightness") & """
 
-The loop in the middle is the sun. It is not a point but a disc half a degree wide, so each ray is spread over nine slices of it. Each cell is a ring around the shadow of your head, and a ring further out covers more sky. The difference of two cosines in the last line is the size of that piece of sky, and dividing by it gives the brightness.
+The loop in the middle is the sun. It is not a point but a disc half a degree wide, so each ray is spread over nine slices of it. Each cell is a ring around the shadow of your head, and a ring further out covers more sky. The difference of two cosines in the last line is the size of that piece of sky, and dividing by it gives the brightness. `sunRadius` is 0.265 degrees, and `degree` is one degree in radians.
 
-One more thing goes in: at each meeting with the surface, some light is mirrored and the rest goes through. Light also swings as it travels, across or upright, and a surface mirrors the two differently. `share` says how much of a ray takes each way:
+One more thing goes in: at each meeting with the surface, some light is mirrored and the rest goes through. Light also swings as it travels, across or upright, and a surface mirrors the two differently. `share` says how much of a ray takes each way. Its two fractions are Fresnel's formulas for a mirror, one for each swing, and `heights` is where the rays enter:
 """ & codeOf("rainbow.nim", "share")
+
+nbText: """
+All this is done for each of 36 colours of light, from violet to deep red. A screen has only red, green and blue, so the brightness of each colour is multiplied by three numbers, which say how much red, green and blue an eye sees in that colour of daylight, and the 36 answers are added. The result is a table with a red, a green and a blue for each tenth of a degree. The sky at the top of the page is painted from it: every point of the picture takes the row for its angle from the shadow of your head.
+"""
 
 nbText: "And these are the two bows, straightened, from the inside of the first to the outside of the second:"
 

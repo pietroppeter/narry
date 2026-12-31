@@ -3,7 +3,7 @@
 
 ## Point
 
-Two models of scikit-learn, a PCA (principal component analysis) and a linear regression, were written with narry as a user would write them. Both give scikit-learn's answers, and nothing in the library had to be changed. True of 26 December 2026.
+Two models of scikit-learn, a PCA (principal component analysis) and a linear regression, were written with narry, an array library for Nim, as a user would write them. Both give scikit-learn's answers, and nothing in the library had to be changed. True of 26 December 2026.
 
 ## Facts
 

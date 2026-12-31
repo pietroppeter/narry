@@ -35,11 +35,15 @@ proc names(which: string): string = phase[which].getElems.mapIt("`" & it.getStr 
 proc beside(f: string): string = formatFloat(times["nim"][f].getFloat / times["numpy"][f].getFloat, ffDecimal, 1)
 proc browser(f: string): string = formatFloat(times["js"][f].getFloat / times["numpy"][f].getFloat, ffDecimal, 0).strip(leading = false, chars = {'.'})
 
+nbText: """
+narry is an array library for Nim. It has the functions of the [Array API standard](https://data-apis.org/array-api/latest/), a common list of functions for Python's array libraries, and NumPy decides what their answers are. This page closes the phase that added linear algebra and Fourier transforms: it shows that they work, and looks back at how they were built.
+"""
+
 nbNote(&"""
 - **The milestone is reached.** All {phase["linalg"].len} names of the standard's linear algebra and all {phase["fft"].len} of its Fourier transforms are here, in plain Nim, on every backend and in a browser. A PCA and a linear regression written with them give scikit-learn's answers: [the proof](#the-proof-run-on-this-page) runs below.
 - **{phase["done"].getInt} of the {phase["names"].getInt} names of the standard are done.** Three wait for a way to hand an array's memory to another library. The fourth, `__array_namespace__`, is how a Python program asks an array for its library, and a Nim program has no use for it.
 - **Nothing was borrowed.** We expected to need somebody else's fast code, and asked first what it would give. The answer was: less than it costs.
-- **The worst moment was a wrong answer.** `eig` lost eigenvalues without an error, and our judge, the program we had written to say whether such an answer is right, let it through. A side quest found it.
+- **The worst moment was a wrong answer.** `eig` lost eigenvalues without an error, and our judge, the program we had written to say whether such an answer is right, let it through. A side quest found it. The table held very large and very small numbers, and the small ones were lost in the rounding. `eig` now *balances* a table first: it rewrites it with numbers of similar size and the same eigenvalues ([how](../eigenvalues-that-were-lost/)).
 - **For Pietro:** two proposed decisions, and the tag of version 0.2.0. They are [near the end](#what-waits-for-pietro).
 """, nkDone, "In short")
 
@@ -67,7 +71,10 @@ nbText: """
 
 scikit-learn's answers are kept in files, with the exact answer beside them, computed with many more digits. First the **line**: for each case, how far our coefficients are from the exact ones, beside how far they may be. A float has about 16
 digits, and some tables lose more of them than others whoever does the sums; so the distance is counted in *roundings*. A rounding here is the relative step of a float, 2.2e-16, times how much that table can enlarge an error. That factor was worked out beforehand, with many digits, and is `reach` in the code.
-`given`, `wanted` and `answer` read a case from the file. The program goes through narry's two *backends*, two ways to store an array and compute: `bkCpu` computes at once, and `bkTape` records the operations and runs them when the numbers are read.
+
+The two models are not part of the library. They are programs written with it, in the folder `examples/`, and narry does all their arithmetic. `linearRegression` takes the means out of `X` and `y`, and finds the coefficients with a least squares that stands on `svd`. `pca` takes its directions from the `svd` of the table without its means, or from the `eigh` of its covariances when the table is tall. Both are in the fold at the end of the page. The ten tables of the line were made for this test, and some are awkward on purpose: a column that is there twice, more columns than rows, numbers far from zero.
+
+In the code, which is Nim, `parseReference` reads the file of scikit-learn's answers, `arg` a setting of a case, and `given`, `wanted` and `answer` its numbers. The program goes through narry's two *backends*, two ways to store an array and compute: `bkCpu` computes at once, and `bkTape` records the operations and runs them when the numbers are read.
 """
 
 nbCode:
@@ -111,12 +118,12 @@ nbCode:
   for backend in Backend: everyDirection(backend)
 
 nbNote(&"""
-This page is compiled to C. On every push the tests compare more, on Nim, on **Nimony** and in JavaScript: the predictions of the line, the share of the spread that each direction of the PCA explains, the way back from the directions to the original points, and every name of the two extensions. Where only one answer is right (a determinant, a transform), ours is compared with NumPy's or with the exact one. Where many are right (a decomposition), it is
+This page is compiled to C. On every push the tests compare more, on Nim, on **Nimony** (a new compiler for Nim) and in JavaScript: the predictions of the line, the share of the spread that each direction of the PCA explains, the way back from the directions to the original points, and every name of the two extensions. Where only one answer is right (a determinant, a transform), ours is compared with NumPy's or with the exact one. Where many are right (a decomposition), it is
 put back together and must give the table it came from. And [scikit-learn's own tests](../a-pca-and-a-line/) ran on our arrays: all 770 that use the array standard pass.
 """, nkDone, "What was checked, and where")
 
 nbText: &"""
-And how fast? Beside NumPy, on one thread, on tables of 200 rows and 200 columns (400 for the product), from today's run of the [benchmark](../../benchmark/). A number above 1 means that narry is slower:
+And how fast? Beside NumPy, on one thread, on tables of 200 rows and 200 columns (400 for the product), from today's run of the [benchmark](../../benchmark/) on a machine in the cloud. A number above 1 means that narry is slower:
 
 | Function | Nim 2, times NumPy's | In a browser, times NumPy's |
 | --- | ---: | ---: |

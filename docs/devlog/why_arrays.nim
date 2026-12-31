@@ -45,6 +45,11 @@ let pyHeap = build(loPyList, 3, 4, readings)
 let seqHeap = build(loSeqSeq, 3, 4, readings)
 let oneHeap = build(loBlock, 3, 4, readings)
 
+nbText: """
+narry, the project of this site, is an array library for Nim. On the day of this post it could not compute anything yet.
+So this post asks what an array adds to a `seq`, Nim's list, and answers with a toy written for it, not with narry.
+"""
+
 nbNote(&"""
 - The reason everybody gives is **speed and memory**, and in Python it is true: a million
   numbers in a list take {megabytes(py, "list_bytes")} MB, in an array {megabytes(py, "numpy_bytes")} MB,
@@ -92,7 +97,8 @@ read. The twelve temperatures are all different, so a number is easy to find aga
 nbInteractive("memories", panels(quItem), """
 The same notebook in three layouts of memory. Under each drawing, the walk that answers the
 question, step by step, and what it cost: how many pointers were followed, and how many
-separate blocks of memory were visited.""")
+separate blocks of memory were visited. The drawing is a small model of memory in Nim, compiled to JavaScript, so
+it answers in your browser.""")
 
 nbHowMade """
 **1. A small model of memory.** `memory.nim` builds the notebook three times, as blocks of cells: a header, a pointer or a number in each. The blocks of the nested layouts are put in a shuffled order, always the same, because a real program does not choose where they go.
@@ -269,8 +275,8 @@ nbCode:
 
 nbText: &"""
 The numbers are side by side, eight bytes each, and the loop is machine code. In Python the
-same list is a different thing, and this is where NumPy earns its place. Asked on this
-machine, with a million numbers:
+same list is a different thing, and this is where NumPy earns its place. This page's times, and the sizes of Python's objects, were
+measured once, before it was built, on a Linux machine with 4 cores. For a million numbers:
 
 | a million floats in | bytes | |
 |---|---|---|
@@ -328,7 +334,7 @@ That is an array: **one block and a shape**. Finding a reading is a multiplicati
 addition, not a pointer to follow, and twelve numbers cannot be read as three rows of five.
 
 What it buys in time, measured on four million numbers ({onC["n"].getInt} rows of {onC["n"].getInt}), in
-milliseconds. Nim compiles a program through C, or to JavaScript for a browser, so we measured both:
+milliseconds. Nim compiles a program through C, or to JavaScript for a browser, so we measured both (the JavaScript in Node):
 
 | the sum of everything | seq of seqs | one block |
 |---|---|---|
@@ -344,7 +350,7 @@ else, whose pointer has to be read first. On JavaScript one block is faster by c
 slower row by row, and we do not know why. In both layouts Nim's
 JavaScript backend keeps a `seq[float]` as an ordinary JavaScript array, and not as a typed array,
 which is JavaScript's block of plain numbers. We did not measure whether a typed array would be faster.
-The same list of lists in Python took {ms(py, "columns_list_ms")} ms by columns, and NumPy {ms(py, "columns_numpy_ms")} ms.
+The same list of lists in Python took {ms(py, "columns_list_ms")} ms by columns, and NumPy, with `grid.sum(axis=0)`, {ms(py, "columns_numpy_ms")} ms.
 """
 
 nbFold "How it was measured":
@@ -352,8 +358,7 @@ nbFold "How it was measured":
 `measure.sh` in the post's folder runs `measure.nim` on C (`-d:release`) and on Node, and
 `python_sizes.py` with uv, and writes `measured.json`, which this page reads. Each time is
 the fastest of several runs. Machine: {measured["machine"].getStr}. Python {py["python"].getStr},
-NumPy {py["numpy"].getStr}. The numbers move from machine to machine: read the ratios. The
-page does not time anything when it is built.
+NumPy {py["numpy"].getStr}. The processor was not written down. The numbers move from machine to machine: read the ratios.
 """
 
 nbText: """
@@ -398,7 +403,7 @@ The evenings again. In one block, column 2 is the places 2, 6 and 10: start at 2
 three times. So a column can be three small numbers that describe it, and no reading moves.
 """
 
-nbText: code("grid.nim", "type Strip*", "proc row*", "proc col*", "proc max*(t: Grid; s: Strip)")
+nbText: code("grid.nim", "type Strip*", "proc row*", "proc max*(t: Grid; s: Strip)")
 
 nbCode:
   let evenings = t.col(2)
@@ -417,7 +422,8 @@ its side. [Pictures of an array](../pictures-of-an-array/) has those to press.
 The last reason is the least visible. Fifty years of numerical code, in C and in Fortran,
 takes its numbers the same way: the address of the first one, and how many there are. One
 block can be handed over as it is. Here the readings are sorted, coldest first, by `qsort`, a function of C's
-standard library that knows nothing about Nim:
+standard library that knows nothing about Nim. `importc` says that a procedure is C's, `cdecl` that C can call ours,
+and `addr` gives the address of the first number:
 """
 
 nbCode:
@@ -449,8 +455,7 @@ Nim compiler that is being written:
 {readFile(here / "targets.txt").strip}
 ```
 
-The figure is the same memory model, `memory.nim`, with `draw.nim`, which draws it, compiled with `nim js` when this page is
-built. It was pressed in a headless Chromium at a phone's width, in the light and the dark colours of the page, and not in
+The figure was pressed in a headless Chromium at a phone's width, in the light and the dark colours of the page, and not in
 other browsers. The toy holds whole numbers in two dimensions and nothing else: it is here
 to be read, and it is not the library.
 """

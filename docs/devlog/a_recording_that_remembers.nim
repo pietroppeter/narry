@@ -26,13 +26,13 @@ proc ms(micro: float): string =
 const (fit, step, formula, down, life) = ("a logistic regression", "a step of the optimiser", "a formula and its sum", "a step down, in place", "a round of life")
 
 nbText: &"""
-This is the first building step of [the GPU phase](../the-plan-for-a-gpu/), the part of the work that is to end with narry computing on a GPU, and there is no GPU in it yet. A *backend* is the part of narry that holds the numbers of an array and computes with them. A GPU backend will write down what a program asks, and compute later. narry has a small backend that does this on the processor, `bkTape`, *the tape*. What is wrong
-with the tape would be wrong on a GPU, where it is harder to see.
+narry is an array library for Nim that follows NumPy. This is the first building step of [the GPU phase](../the-plan-for-a-gpu/), the part of the work that is to end with narry computing on a GPU, and there is no GPU in it yet. A *backend* is the part of narry that holds the numbers of an array and computes with them. A GPU backend will write down what a program asks, and compute later. narry has a small backend that does this on the processor, `bkTape`, *the tape*. It is there to try the idea, and not because a program would run faster on it. What is wrong
+with the tape would be wrong on a GPU, where it is harder to see. The code on this page is Nim.
 
 ## In short
 
 - **The tape forgot.** It kept the numbers of the array you read, and threw away what it had computed for the others. Now it keeps the numbers of every array your program still holds. A logistic regression on 10,000 rows took {ms(before[(fit, 10000)][1])} ms on it, and
-  takes {ms(now[(fit, 10000)][1])}.
+  takes {ms(now[(fit, 10000)][1])}, on one core of a shared machine in the cloud.
 - **It can be written to.** `w -= step`, `a[0] = 1` and a write into a slice failed there. Now they do what they do on the CPU backend, narry's usual one, which computes at once. 1,368 more of our cases from NumPy, calls stored with the answer NumPy gave, run on the tape. All pass.
 - **No program needs a new word.** The one we feared, *compute this now*, is not there. It would have been needed to stop a loop from computing its past again, and now the tape keeps what it computed by itself.
 - **As a way to be faster on the processor, recording does not pay.** It wins with one long formula on large arrays, and loses with a model.
@@ -53,7 +53,7 @@ Each operation is a **step**: what to do, and which steps it reads. An array is 
 
 ## Keep what somebody holds
 
-Here is a loop that learns, as an optimiser does:
+Here is a loop that learns, as an optimiser does. It is shorter than the optimiser that we timed, which had the same problem:
 
 ```nim
 for round in 1 .. 40:
@@ -65,7 +65,7 @@ for round in 1 .. 40:
 
 `w` is what the loop learns, `aim` is where it should arrive, and `speed` carries a part of the earlier rounds along. In every round the number that is read needs `w`, `w` needs the `speed` of the round before, and that needs the one before it. The old tape kept only the sum. So round 40 computed 40 rounds.
 
-When the tape runs, it knows how many steps on the tape read each step. After the last of these has used the numbers of a step, one question is left: **does the program still hold that step**, in a variable for example? Nim can answer, because it counts the references to an object. `alone` asks for that count: it says whether there is only one reference to a step, the one in the tape's own list. In this code `r` is the place of a step on the tape,
+When the tape runs, it knows how many steps on the tape read each step. After the last of these has used the numbers of a step, one question is left: **does the program still hold that step**, in a variable for example? Nim can answer, because it counts the references to an object. `alone` asks for that count: it says whether there is only one reference to a step, the one in the tape's own list. In this code `t` is the tape, `r` is the place of a step on the tape,
 `left[r]` how many times it is still to be read, and `done[r]` its numbers. A step marked `skHeld` has its numbers already:
 
 ```nim
@@ -101,9 +101,9 @@ block:
     t.add &"| {label} | {ms(before[(name, n)][1])} | {ms(now[(name, n)][1])} | {ms(now[(name, n)][0])} |\n"
   nbText: &"""
 {t}
-Milliseconds, so less is better. The optimiser is L-BFGS, from narry's examples. It takes 30 steps, and the table has the average of one. Before this change every further step cost more than the last. The logistic regression is a whole fit, on 10 columns.
+Milliseconds, so less is better. The optimiser is L-BFGS, a known method that carries what it saw in its last ten steps along. [Ours](../an-optimiser-beside-scipys/) is one of narry's examples, programs written with the library. It takes 30 steps, and the table has the average of one. Before this change every further step cost more than the last. The logistic regression, another example, learns with the same optimiser. The table has a whole fit, on 10 columns: 9 steps with 100 rows, and 15 with 10,000.
 
-In a browser nobody counts who holds an object, so `alone` always answers no. There every step keeps the numbers it has computed, as if the program held it, and JavaScript frees them later, when no array refers to the step any more. It runs one operation at a time, since each one's numbers are wanted. A step of the optimiser on
+In a browser nobody counts who holds an object, so `alone` always answers no. There every step keeps the numbers it has computed, as if the program held it, and JavaScript frees them later, when no array refers to the step any more. It runs one operation at a time, since each one's numbers are wanted. We timed this in Node, which runs JavaScript outside a browser: a step of the optimiser on
 10,000 numbers takes {ms(js[(step, 10000)][1])} ms on the tape, and {ms(js[(step, 10000)][0])} on the CPU backend.
 
 ## A write is recorded as a new array
@@ -219,7 +219,7 @@ A tape has a bad side too. Write one number, read one number, and so on, in an a
 ## Sources
 
 - The code is `src/narry/backends/tape.nim`, and the tests are below.
-- The times are from `speed.nim` and `measure.sh`, below: one core of a shared machine in the cloud, the best of a few runs, on 26 December 2026. *Before* is the library at commit `5d80d780`, built and run in the same minutes. Read the ratios.
+- The times are from `speed.nim` and `measure.sh`, below: the best of a few runs, on 26 December 2026. *Before* is the library at commit `5d80d780`, built and run in the same minutes. Read the ratios.
 - Not measured: the memory that the kept arrays take. A program that holds many arrays holds their numbers too, as on the CPU backend.
 - Decisions [0053, 0054 and 0058](../../decisions/) for what the tape did until today.
 """

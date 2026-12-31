@@ -3,7 +3,7 @@
 
 ## Point
 
-Wilkinson's polynomial has the roots 1 to 20. Changing its coefficient −210 by 0.00000012 makes ten of the roots complex. The same twenty numbers, kept as the eigenvalues of a symmetric table, hardly move. The quest also found that narry's `eigvals` gave a wrong answer here, without an error.
+Wilkinson's polynomial has the roots 1 to 20. Changing its coefficient −210 by 0.00000012 makes ten of the roots complex. The same twenty numbers, kept as the eigenvalues of a symmetric table, hardly move. narry's `eigvals`, compiled to JavaScript, computes every root of the figure in the reader's browser. The quest also found that narry's `eigvals` gave a wrong answer here, without an error.
 
 ## Facts
 

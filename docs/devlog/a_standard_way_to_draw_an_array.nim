@@ -103,7 +103,8 @@ nbCode:
 nbText: """
 That text is a picture. Written to a file it opens in any browser; here it is in the page.
 Under every drawing of this post is the code that drew it, as it is written in this page;
-the names in it are the ones of the code above it.
+the names in it are the ones of the code above it. narry, compiled to C with Nim 2, makes the drawings when the page is built;
+the figure in [Try it](#try-it) is drawn again in your browser.
 """
 
 nbFigure "Twelve numbers, read as three rows of four.":
@@ -485,9 +486,12 @@ memory as a row and the three things that say how to read it:
 
 {between("draw_that_day.txt", "Strided* = object", "backend*: string")}
 
-`strided(a)` fills it from an array:
+`Values` is the form in which numbers enter and leave a backend: a list of numbers with a dtype and a shape.
+`strided(a)` fills the record from an array. It first asks whether the backend has views (`capViews`):
 
 {code("draw_that_day.txt", "proc strided*")}
+
+`{{.canFail.}}` marks a procedure that can fail, which Nimony wants to be told.
 
 Why a record and not the array itself: the posts that came before have a toy array of their
 own, with integers and the same four fields. They fill a `Strided` by hand and get the
@@ -510,14 +514,15 @@ any view:
 
 {code("cpu_that_day.nim", "proc memory*")}
 
-It returns a copy, as `Values`, the form in which numbers enter and leave a backend, so a drawing can never change an array.
+It returns a copy, as `Values`, so a drawing can never change an array. The copy is of the whole memory, also when only the head and the tail of a large array are drawn.
 
 ### Where a tile goes
 
 The heart of the layout is small. `plan` decides how many columns, rows, grids and lines of
 grids are drawn and how wide a tile is; then four loops walk them, and each tile finds its
 number in memory with the sum that is all of strided indexing, the start plus each index
-times its stride:
+times its stride. When you give no `edge` and no `keep`, `plan` starts from at most 96 rows, 96 columns, 12 grids and 6 lines of grids, and halves them, one at a time,
+until no more than `maxTiles` tiles are left:
 
 {code("draw_that_day.txt", "proc position(")}
 

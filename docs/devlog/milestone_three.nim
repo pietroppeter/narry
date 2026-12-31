@@ -45,14 +45,14 @@ nbText: &"""
 
 **M3 · {milestone("M3").title}.** {milestone("M3").proof}
 
-narry is an array library for Nim. It follows the [Array API standard](https://data-apis.org/array-api/latest/), which says what the functions of an array library are called and what they do, and NumPy, for the values. M3 ends phase 2. The *core* is the standard without its two extensions, linear algebra and Fourier transforms, and the [coverage map](../../coverage/) is our page with a row for each name.
+narry is an array library for Nim. It follows the [Array API standard](https://data-apis.org/array-api/latest/), which says what the functions of an array library are called and what they do, and NumPy, for the values. M3 ends phase 2. Phase 0 was research and tools, and phase 1 a first, small array, enough for a logistic regression. The *core* is the standard without its two extensions, linear algebra and Fourier transforms, and the [coverage map](../../coverage/) is our page with a row for each name.
 
 - **Reached.** Of the {that["core"].getInt} names of the
   core, {that["core_done"].getInt} are done, and three are for DLPack, the standard's way to hand an array to another library without a copy, which the milestone leaves for later. The
   last one, `__array_namespace__`, is left out: it answers a question that only a Python program has.
 - **The phase itself went as planned.** Its {history["at_the_start"].len} steps are the ones it opened with: none was added,
   none was moved. {history["core_done_before"].getInt} names were done when it opened.
-- **In this phase the agents made {handed} choices for Pietro**, narry's author, and {that["proposed"].getInt} decision records waited for him. Four
+- **In this phase the agents**, each a conversation with Claude, **made {handed} choices for Pietro**, narry's author, and {that["proposed"].getInt} decision records waited for him. Four
   deserved a real look: he has answered them all, and they are below.
 - **What comes next: the library is used**, on a piece of scikit-learn and a piece of SciPy, and linear algebra comes after. Pietro chose
   this order ([decision 0066](../../decisions/)), and the plan is in [Two ways from here](../two-ways-from-here/).
@@ -77,8 +77,9 @@ belongs to an `Array` from its type, so nobody has to ask. We proposed to leave 
 nbText: """
 ## The proof, run on this page
 
-NumPy's answers are kept in files, bit for bit. The code below reads all of them, makes the same
+A Python script asked NumPy for its answers, and they are kept in files, bit for bit. The code below, in Nim, reads all of them, makes the same
 calls with narry on each backend, and compares every number. A backend is the part of narry that stores the arrays and computes with them. There are two: `bkCpu` computes at once, and `bkTape` records the operations and computes when a number is read.
+`conformance` does the work: for each stored case it makes narry's arrays from NumPy's arguments, and compares the dtype and the shape of the answer too.
 """
 
 nbCode:
@@ -92,7 +93,7 @@ nbCode:
 nbNote("""
 Some functions may differ from NumPy in the last digit or two: where NumPy's own answer changes
 from one machine to another, a case carries a tolerance
-([decision 0009](../../decisions/)). This page is built by Nim 2 and compiled to C. The same comparison runs on
+([decision 0009](../../decisions/)). On the day of this post that was so for 290 of the 14,228 stored cases, and the tolerance was two or four units in the last place. Another 96, of complex numbers, had one measured on the size of the whole number. (There are more cases today, and the page runs them all. Its 182 functions are not the 183 names of the core: the files also have the brackets and random numbers, for example, and the attributes of an array, such as `shape`, have a test of their own.) This page is built by Nim 2 and compiled to C. The same comparison runs on
 Nimony, the new Nim compiler, and on JavaScript, on every push (`tests/test_referee.nim`).
 """, nkDone, "What was checked, and where")
 
@@ -152,7 +153,7 @@ block:
     table.add &"| {title} | {ns(\"c_before\", what)} | {ns(\"c_after\", what)} | {ns(\"numpy\", what)} |\n"
   nbText: &"""
 And it is faster. Nanoseconds for each number, compiled to C, before and after
-[the last build step](../every-loop-over-plain-rows/) of the phase:
+[the last build step](../every-loop-over-plain-rows/) of the phase, which rewrote the library's loops. All three columns were timed on one machine, a virtual one with an Intel Xeon processor at 2.1 GHz:
 
 {table}
 The plain loops of `a + b` and `a < b` now take NumPy's time, and `a[mask]` takes half of it. The other rows are still slower than NumPy's, and the last three by five times or more. For `exp`, and for the sort with which it finds the different values of floats (`uniqueValues`), NumPy has vector code, which computes several numbers at once.

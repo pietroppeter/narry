@@ -3,7 +3,7 @@
 
 ## Point
 
-On 26 December 2026 narry had both extensions of the Array API standard, linear algebra (25 names) and Fourier transforms (14), in plain Nim, on every backend and in a browser. A linear regression and a PCA written with them give scikit-learn's answers.
+On 26 December 2026 narry, an array library for Nim, had both extensions of the Array API standard, linear algebra (25 names) and Fourier transforms (14), in plain Nim, on every backend and in a browser. A linear regression and a PCA, programs in `examples/` written with it, give scikit-learn's answers.
 
 ## Facts
 

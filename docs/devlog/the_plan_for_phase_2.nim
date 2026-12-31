@@ -25,12 +25,12 @@ nb.usePost()
 
 nbText: &"""
 narry is an array library for Nim. The [Array API standard](../the-array-api-standard/) lists the functions
-that array libraries agree on. In phase 2 we write the rest of its core for narry, then make our functions fast. This post says what we
+that array libraries agree on. Phase 1 made the smallest array on which a real program, a logistic regression, can be written. In phase 2 we write the rest of its core for narry, then make our functions fast. This post says what we
 plan to do and why, before most of it is built, so that the plan can be argued with.
 
 In short:
 
-- **{plural(kinds["build"], "build step", "build steps")}, {plural(kinds["research"], "research step", "research steps")} and {plural(plan["side"].len, "side quest", "side quests")}**, in {plan["order"].len} stretches. A side quest is a playful project, or a question to look into, that runs beside the steps and never holds them up. The steps of a stretch run at the same time. (The rest: this plan, the milestone, and one step of tooling.)
+- **{plural(kinds["build"], "build step", "build steps")}, {plural(kinds["research"], "research step", "research steps")} and {plural(plan["side"].len, "side quest", "side quests")}**, in {plan["order"].len} stretches. A side quest is a playful project, or a question to look into, that runs beside the steps and never holds them up. The steps of a stretch run at the same time. (The rest: this plan, the milestone, and one step of tooling: the [record of Pietro's decisions](../the-human-decisions/), already done.)
 - **Reading comes before each hard choice**: how to index with an array, how to store a complex number, how to make a loop fast.
 - **Functions first, speed last.** A kernel, the code that computes one operation, is made fast once, when all the functions that use it exist.
 

@@ -75,7 +75,7 @@ NumPy is written in, leaves all of them undefined, and NumPy's release notes say
 
 Undefined sounds like theory, so we asked. The same seven `float32` numbers, cast twice on
 one machine: each alone in an array of its own, then all at the start of a longer array, where
-NumPy uses instructions that convert several at a time.
+NumPy uses instructions that convert several at a time. NumPy's answers on this page come from a script that ran beforehand; narry's were computed when the page was built.
 """
 
 block:
@@ -95,6 +95,10 @@ block:
       together: "in a longer array"
     optCssTheme()
   nbTable t
+
+nbText: """
+Alone, -3e9 wraps around: its answer is -3e9 plus two to the 32. In the longer array the answer is two to the 31, the same as for minus infinity and for a NaN.
+"""
 
 nbFold "All the answers, for six integer dtypes":
   type Row = object
@@ -174,7 +178,7 @@ The first two need an `int32`, to hold both a minus one and 65535. A `float32` c
 `float32` holds every `int8` and every `uint16` exactly. NumPy looks at the three at once and says
 `float32`. `concat` joined its arrays' dtypes two at a time; it now asks for the whole list. The
 rule is short: once a float is in the list, the integers no longer need a dtype that holds them all,
-and each only asks for a float wide enough for itself. The answer is then a float, or complex, with the bits of the widest one asked for:
+and each only asks for a float wide enough for itself. The answer is then a float, or complex, with the bits of the widest one asked for. In this piece of the procedure `promote`, `dtypes` is the list and `result` the answer. `ok` becomes false when there is none. `floatBitsFor` gives the bits of the float that each dtype asks for: 32 for a bool and for an integer of 8 or 16 bits, 64 for a larger integer, and its own for a float:
 """
 
 nbText source("  # a float or a complex dtype decides alone", "# ----")
@@ -211,6 +215,10 @@ nbCode:
   let bytes = asarray(@[100, 100, 100], dtUint8)
   echo sum(bytes), " ", sum(bytes, dtype = dtUint8), " ", sum(bytes, dtype = dtFloat32)
 
+nbText: """
+Both are written with `foldAs`. In it `reduce` asks the backend, the part of narry that computes, for a whole sum or product, and `rSum` is the name of the sum:
+"""
+
 nbText source("proc foldAs", "# ----")
 
 nbText: """
@@ -235,7 +243,7 @@ becomes text one way in C and another in JavaScript.
 
 The digits are the same in every row: each target looks for the fewest digits that read back as
 the same float, and there is one answer. They only disagree on when to use an exponent. So an
-array now takes the digits from the target and lays them out itself, as Nim on C does, and nothing
+array now takes the digits from the target and lays them out itself, as Nim on C does: written out from 0.0000001 to just below 1e17, and with an exponent outside. The procedure is `floatText`, whole in the footer. Nothing
 changed for programs that do not
 run on JavaScript.
 """

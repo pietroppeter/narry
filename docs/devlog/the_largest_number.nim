@@ -32,6 +32,8 @@ nbText: &"""
 - **It is one loop, in plain Nim**, the same for both compilers of Nim that narry is written for, Nim 2 and Nimony, and for the C compilers gcc and clang.
 - **NumPy is still ahead**: `max` takes narry up to about twice as long. NumPy uses instructions of the processor that we chose not to write (*What NumPy does that we do not*, below).
 
+The times in the next two tables were taken on 27 December 2026 on one thread, with the program of the page [Benchmark](../../benchmark/), and the fastest round counts. The Intel machine is the one of that page, and the AMD one and the Mac are GitHub's. narry was compiled with gcc 13.3 on Linux and Apple's clang 17 on the Mac, and NumPy is version 2.5.5.
+
 Nanoseconds a number, for a million `float32` (the ratios above come from the times before they were rounded):
 
 | | Before | Now | NumPy |
@@ -46,7 +48,7 @@ And for a million `float64`:
 
 Among floats there is one that is not a number: NaN, what `0/0` gives. The rule, NumPy's and ours, is that a row with a NaN in it has NaN as its largest. It is a good rule: a mistake far up in a computation should not be hidden by a `max`.
 
-NaN is an odd thing to compare. It is not larger than anything, nor smaller, nor equal to itself. So keeping the larger of two numbers takes two questions, where `a` is what we keep and `b` the next one:
+NaN is an odd thing to compare. It is not larger than anything, nor smaller, nor equal to itself. So keeping the larger of two numbers takes two questions, where `a` is what we keep and `b` the next one. In Nim:
 
 ```nim
 if a > b or a != a: a else: b
@@ -60,14 +62,14 @@ A processor has one instruction for the larger of two numbers, several pairs at 
 
 So we ask the two questions apart. Go along the row 32 numbers at a time, and keep two lists of 32 notes, a note for each place in the group. The first list, `lanes`, has the largest so far at each place, found as if NaN did not exist. The second, `strange`, is there only to remember a NaN: a note in it becomes a NaN if one passes at its place, and otherwise does not change. It has to start with something, and starts with the first 32 numbers, as `lanes` does.
 
-In the code `manyLanes` is 32, `x` holds the numbers, the row starts at `i` and has `n` of them, and `first` is the largest from before this row. `laneLargest` is the old loop, which keeps eight notes and asks both questions of each number. `plain` is that comparison of two numbers, with both questions:
+In the code `manyLanes` is 32, `x` holds the numbers, the row starts at `i` and has `n` of them, and `first` is the largest from before this row. `laneLargest` is the old loop, which keeps eight notes and asks both questions of each number. `plain` is that comparison of two numbers, with both questions. `T` is the type of the numbers, `Row[T]` a row of them in memory, and the template `folding` is there to write the loop once for `max` and once for `min`:
 
 """
 
 nbText: codeOf("folds_that_day.nim", "quickLargest")
 
 nbText: &"""
-At the end we look at the second list. No NaN: the largest of the first list is the answer. A NaN: we go over the row again with the old, careful loop. Rows with a NaN take longer than before, then, and all others less.
+At the end we look at the second list. No NaN: the largest of the first list is the answer. A NaN: we go over the row again with the old, careful loop. Rows with a NaN take longer than before, then (how much longer, we did not time), and all others less.
 
 Neither list waits for the other, and a processor can work on both in the same moment. That is why asking twice costs so little when it is asked *beside* the work.
 
@@ -92,7 +94,7 @@ nbNote(&"""
 - **The answers**: a NaN and an infinity in seven places of rows of 127 to 300 numbers (the first and the last, on both sides of a group of 32, and further on), in `float64` and `float32`, on Nim 2 and Nimony, and on every backend, which is what narry calls each of the parts that can do its computing. The comparison with NumPy's values passes too.
 - **One thing may differ from before**: when the largest number is zero, and the row has both `0.0` and `-0.0`, which of the two comes back. They are equal, and NumPy does not promise one either.
 - **Rows shorter than 128 numbers**, whole numbers, JavaScript and WebAssembly keep their loops. On a short row the two lists cost more than they save: in C with gcc, 100 `float32` took {t(measured["tries"]["gcc on Linux"]["flags32f"][0].getFloat)} ns a number with the new loop and {t(measured["tries"]["gcc on Linux"]["carefulf"][0].getFloat)} with the old one.
-- **The Mac** is one of GitHub's, an M1 shared with others. The page [Benchmark](../../benchmark/) shows a Mac too, a laptop, and that run is from before this change.
+- **The Mac** is an M1 shared with others. The page Benchmark shows a Mac too, a laptop, and that run is from before this change.
 """, nkDone, "What was checked, and what was not")
 
 nbText: """

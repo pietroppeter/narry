@@ -47,7 +47,7 @@ let stopped = testsBefore["sklearn"]["plain"]["failed"].getInt
 doAssert before + stopped == nowPass and nowFail == 0 and tests["oneError"]["failed"].getInt == 2
 
 nbText: &"""
-The work on narry goes in phases, and this one built linear algebra into narry: ways to take a table of numbers apart and put it together again. The question of this step is whether somebody can *use* it. So we wrote two models of [scikit-learn](https://scikit-learn.org/), the library most people do machine learning with in Python, as a user of narry would write them.
+narry is an array library for Nim, as NumPy is one for Python. The work on it goes in phases, and this one built linear algebra into it: ways to take a table of numbers apart and put it together again. The question of this step is whether somebody can *use* it. So we wrote two models of [scikit-learn](https://scikit-learn.org/), the library most people do machine learning with in Python, as a user of narry would write them.
 
 - **A PCA** (principal component analysis) looks at rows with many numbers and finds the few directions that tell the rows apart best. Below, 178 wines with 13 measurements each become 178 points on a page, and the three growers who made them can be seen.
 - **A linear regression** draws the straight line that misses a cloud of points least. Below, it goes through 442 people with diabetes.
@@ -60,7 +60,7 @@ A chemist measured 178 wines from one region of Italy: the alcohol, the acids, t
 
 A **PCA** finds the best page. Think of the wines as a cloud of points and walk around it. From one side the points hide behind each other, from another they are spread out. The PCA finds the side from which they are spread the most, and gives each point its place in that view.
 
-Here are the first three wines, with their first five measurements:
+Here are the first three wines, with their first five measurements. The code is Nim, `wine` is the table as an array, and `_` between the brackets takes a whole axis, as `:` does in NumPy:
 """
 
 nbCode:
@@ -140,6 +140,10 @@ The line with `pointed` is there for the comparison with scikit-learn. A directi
 
 {codeOf("examples/scikit_learn/pca.nim", "pointed")}
 
+The places in the picture come from `transform`, which multiplies the rows by the directions (`∙` is the matrix product) and takes the mean away:
+
+{codeOf("examples/scikit_learn/pca.nim", "transform")}
+
 ## A line through 442 people
 
 The second table has 442 people with diabetes: age, sex, body mass index, blood pressure, six measures of the blood, and a number for how far the illness went in the year after. Can that number be guessed from the others?
@@ -194,13 +198,13 @@ The model itself is short, because the step of narry before this one, told in [A
 nbNote(&"""
 On these two tables everything the page prints and draws is scikit-learn's answer too, checked when the page is built: the numbers agree to {int(floor(-log10(farthest)))} digits.
 
-The tests ask harder questions. 22 small tables (few rows, many columns, columns that repeat each other, a single column) carry scikit-learn's answers and the exact ones, computed with 120 digits. A `float64` keeps about 16 digits, and a rounding is an error in the last of them. In some tables so small a change of the numbers given moves the answer a lot, and how much is worked out for each table together with its exact answer. The coefficients and the directions are within 8 roundings of the exact ones, times that. The tests pass on Nim 2, on Nimony and in JavaScript, on every backend of narry (the part that keeps an array's numbers and computes with them).
+The tests ask harder questions. 22 small tables (few rows, many columns, columns that repeat each other, a single column) carry scikit-learn's answers and the exact ones, computed with 120 digits by mpmath, a Python library (`tools/fits.py`). A `float64` keeps about 16 digits, and a rounding is an error in the last of them. In some tables so small a change of the numbers given moves the answer a lot, and how much is worked out for each table together with its exact answer. The coefficients and the directions are within 8 roundings of the exact ones, times that. The tests pass on Nim 2, on Nimony and in JavaScript, on every backend of narry (the part that keeps an array's numbers and computes with them).
 """, nkDone, "Checked")
 
 nbText: """
 ## How fast
 
-The time of one fit beside scikit-learn's, both on one processor core. narry is compiled to C here. Below 1 narry is faster:
+The time of one fit beside scikit-learn's, both on one processor core. narry is compiled to C here. We did not write down which processor it was, so read the ratios and not the milliseconds. Below 1 narry is faster:
 """
 
 type SpeedRow = object

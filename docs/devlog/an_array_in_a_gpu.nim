@@ -101,11 +101,11 @@ A **kernel** is run by a crowd of workers at the same time. Each worker knows on
 """
 nbText: "```c\n" & part("texts.txt", "@compute", "}") & "\n```"
 nbText: """
-`id` is the worker's number, `all_a` and `all_b` are the numbers of `x` and `y`, `zs` is the answer, and `told` is a row of 48 whole numbers that narry fills for each run: how many items there are, where each array starts and how far it steps. The kernel itself knows no size, so it is
+`id` is the worker's number, `all_a` and `all_b` are the numbers of `x` and `y`, `zs` is the answer, and `told` is a row of 48 whole numbers that narry fills for each run: how many items there are, where each array starts and how far it steps. The number of items is `told[0]`. The arrays `x` and `y` and the answer start at `told[4]`, `told[5]` and `told[7]`, and step by `told[8]`, `told[9]` and `told[11]`. The workers come in groups of 64, and when they stand in several rows, `told[1]` is how many are in a row. The kernel itself knows no size, so it is
 compiled once and serves every array. That matters, because compiling one takes longer than running it.
 
 [WebGPU](https://www.w3.org/TR/webgpu/) is a standard made for browsers, and [wgpu-native](https://github.com/gfx-rs/wgpu-native) is a library that offers it to ordinary programs. It speaks to a Mac through Metal and to
-Linux through Vulkan, so narry needs no code of its own for either. Nearly everything the backend does is one of four kernels with a formula put in: one that goes item by item, one that folds many numbers into one, such as a sum, one for the matrix product, and one that fills an array with a single number.
+Linux through Vulkan, so narry needs no code of its own for either. Nearly everything the backend does is one of four kernels with a formula put in: one that goes item by item, one that folds many numbers into one, such as a sum, one for the matrix product, and one that fills an array with a single number. The formula is a piece of text that narry writes into the kernel before the GPU compiles it. Here it is `a + b`, in the last line. For `tanh(x)` the last line is `zs[iz] = c_tanh(a);`, and our function `c_tanh` is written above the kernel.
 
 ## When does it compute?
 """
@@ -134,7 +134,7 @@ On the processor a narry array has always been two things: a row of numbers, and
 """
 nbText: "```nim\n" & part("gpu_that_day.nim", "type", "    way: CpuArray") & "\n```"
 nbText: """
-`way` is an array of the CPU backend *with no numbers in it*. All the rules of slices, transposes and broadcasting are in the CPU backend, tested with thousands of NumPy's answers, and the GPU backend calls them as they are. `withWay(a, way)` is an array on the same room as `a`, with another way to read it:
+`way` is an array of the CPU backend *with no numbers in it*. All the rules of slices, transposes and broadcasting are in the CPU backend, tested with thousands of NumPy's answers, and the GPU backend calls them as they are. `withWay(a, way)` is an array on the same room as `a`, with another way to read it, and `canFail` marks a procedure that may raise an error:
 """
 nbText: "```nim\n" & part("gpu_that_day.nim", "proc permute*", "proc permute*") & "\n" & part("gpu_that_day.nim", "proc slice*", "proc slice*") & "\n```"
 nbText: """
@@ -190,7 +190,7 @@ The rule for sums is a choice that a later step could make differently, so it is
 
 ## From which size does it win?
 
-We timed the same line of narry on the CPU backend, which uses one core, and on the GPU, in `float32`. There are three ways to count, and they tell different stories:
+We timed the same line of narry on the CPU backend, which uses one core, and on the GPU, in `float32`. The program is `sizes.nim`, in the fold at the end; it ran twice on GitHub's Mac, an Apple M1, before this page was built. There are three ways to count, and they tell different stories:
 
 - **there**: the numbers are in the GPU's memory already, and the program waits for the answer;
 - **copied**: they come from the processor and the answer goes back;
