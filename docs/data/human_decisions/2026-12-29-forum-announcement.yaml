@@ -105,3 +105,12 @@
   decision: "The film is good."
   kind: review
   weight: ok
+
+- at: 2026-12-31 08:48
+  phase: 7
+  about: posts
+  context: "The two videos were far down the post for the forum, and had no links of their own."
+  decision: "Links to the videos near the top, easy to share, because the videos are the highlight of the post."
+  kind: review
+  weight: own
+  toward: show
