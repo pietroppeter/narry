@@ -142,8 +142,9 @@ func unescapeHtml(s: string): string =
   s.multiReplace(("&lt;", "<"), ("&gt;", ">"), ("&quot;", "\""), ("&#39;", "'"), ("&amp;", "&"))
 
 func addHeadingIds(html: string, up = false, numbered = false): string =
-  ## `<h2>Text</h2>` becomes `<h2 id="text">Text</h2>`; on a page with contents (`up`), also a
-  ## way back to them, and its number on a `numbered` page: both drawn by CSS, so the heading's
+  ## `<h2>Text</h2>` becomes `<h2 id="text">Text</h2>`, with a link to itself, which copies its own
+  ## address when it is pressed (`bodyScript`); on a page with contents (`up`), also a
+  ## way back to them, and its number on a `numbered` page: all drawn by CSS, so the heading's
   ## text stays the same for anchors and quotes. An `h2` keeps its three tiles, so its number is
   ## drawn in an empty span after them.
   result = html
@@ -158,8 +159,10 @@ func addHeadingIds(html: string, up = false, numbered = false): string =
       let b = result.find(close, a)
       if b < 0: break
       let inner = result[a + open.len ..< b]
-      res.add result[i ..< a] & "<" & tag & (if numbered: " class=\"numbered\"" else: "") & " id=\"" & slugify(unescapeHtml(stripInline(inner))) & "\">" &
+      let id = slugify(unescapeHtml(stripInline(inner)))
+      res.add result[i ..< a] & "<" & tag & (if numbered: " class=\"numbered\"" else: "") & " id=\"" & id & "\">" &
         (if numbered and tag == "h2": "<span class=\"num\"></span>" else: "") & inner &
+        "<a class=\"here\" href=\"#" & id & "\" aria-label=\"Copy the link to this section\" title=\"Copy the link to this section\"></a>" &
         (if up: "<a class=\"up\" href=\"#contents\" aria-label=\"Back to the contents\"></a>" else: "") & close
       i = b + close.len
     res.add result[i .. ^1]
@@ -1271,6 +1274,33 @@ const bodyScript = """<script>
   }
   window.addEventListener('hashchange', reveal);
   reveal();
+})();
+(function () {
+  // the link after the title of a section copies its address, and the page stays where it is
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.here');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    var address = location.href.split(/[?#]/)[0] + a.getAttribute('href');
+    try { history.replaceState(null, '', a.getAttribute('href')); } catch (e) {}   // in the address bar too
+    function said(word) {
+      a.dataset.said = word;
+      clearTimeout(a.saying);
+      a.saying = setTimeout(function () { delete a.dataset.said; }, 2000);
+    }
+    function byHand() {   // a browser that does not let a page write to the clipboard
+      var area = document.createElement('textarea'), ok = false;
+      area.value = address;
+      area.style.cssText = 'position:fixed;top:0;opacity:0';
+      document.body.appendChild(area);
+      area.select();
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      area.remove();
+      said(ok ? 'link copied' : 'link in the address bar');
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(address).then(function () { said('link copied'); }, byHand);
+    else byHand();
+  });
 })();
 </script>"""
 

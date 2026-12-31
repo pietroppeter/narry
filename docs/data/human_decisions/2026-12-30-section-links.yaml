@@ -1,0 +1,9 @@
+# A link on every section title.
+- at: 2026-12-30 10:46
+  phase: 7
+  about: look
+  context: "Every section had an anchor and a number, but its address could only be copied from the contents."
+  decision: "Every section title has a link that is easy to copy. Easy navigation across a page, and pages that are easier to discover, are principles for Operetta too."
+  kind: start
+  weight: own
+  source: LGUvFieuxySvFqed9X1aMS

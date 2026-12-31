@@ -123,7 +123,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
 - Notes have kinds: `nkReference` (what the reference says), `nkNim` (how this library does it), `nkDone` (what was verified), `nkWarning`,
   `nkQuestion` (what is open), `nkInfo`, `nkPlain`.
 - Diagrams are `nbMermaid`, tables tabelline (`optCssTheme()`), a figure to press is Nim compiled with `nim js` (`nbInteractive`, `nbAppScript`).
-- Sections and figures are numbered by themselves. Check a new block in both modes and at 390px wide.
+- Sections and figures are numbered by themselves, and every section title has a link that copies its address. Check a new block in both modes and at 390px wide.
 - **A figure takes its controls from `docs/figures/controls.nim`** and never draws its own. What a second figure needs moves to `docs/figures/`. A new block or shared part gets its place on the page *The look*
   (`docs/look.nim`) in the same pull request: the page does not build when a block is missing.
 - No remote assets. A living page is kept up to date, and has its line in `sitePages`.

@@ -1177,6 +1177,7 @@ nbSave
 - **The sections of every page are numbered** (Pietro, 26 December 2026: "They should be everywhere"): 2 for a `##` heading, 2.1 for a `###` under it, in the contents
   and at the heading, after its three tiles, so a reader can say *side.19, section 2.1* or *Roadmap, section 3*. `usePage` does it when the page is built: never type a number in
   a heading. The anchors do not change (`#the-memory`). On a living page a number moves when a section is added: link the anchor, and say the number.
+- **Every section title has a link to itself**, which copies the section's address when it is pressed (Pietro, 30 December 2026). `addHeadingIds` in `docs/blocks.nim` writes it: a page has nothing to do.
 - **The figures of every page are numbered too**, straight through the page: *Figure 3*, before the caption, with the anchor `#figure-3`,
   so a reader can say *side.19, figure 3*. Every drawing counts (`nbSvg`, `nbFigure`, `nbMermaid`) and every
   interactive figure (`nbInteractive`); a table and a formula do not. A new block that shows a figure takes its number from `nb.nextFigure`.

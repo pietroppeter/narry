@@ -180,8 +180,8 @@ nbTypefaces @[
 nbText: """
 ## Text
 
-A heading has three tiles before it, and its number: every section and every figure can be pointed at, as in *The look, section 3*. A small
-arrow after it goes back to the contents. In a paragraph there are **strong words**, *words with a stress*, [links](../) and `code`.
+A heading has three tiles before it, and its number: every section and every figure can be pointed at, as in *The look, section 3*. After it, the two
+links of a chain copy the address of that section, ready to paste, and a small arrow goes back to the contents. In a paragraph there are **strong words**, *words with a stress*, [links](../) and `code`.
 A colour written as code gets a small dot of it: `""" & light.primary & """`.
 
 - An item of a list has a mark before it.
