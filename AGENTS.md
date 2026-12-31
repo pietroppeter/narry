@@ -80,7 +80,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   phase it belongs to, not to the one under way, unless the milestone needs it. A step of a later phase that is
   done early moves to the phase it was done in, and the later phase's goal and milestone are looked at again: they may be
   about something else by then (Pietro, 26 December 2026). Only the research a phase starts from stays with it.
-- **After a release, what comes up by itself goes into a phase of its own from the first day** (the look back at phase 7): the small things somebody notices while using what was released. It ends with a patch release and a short milestone post, and it needs no plan step, because nobody planned it.
+- **After a release, what comes up by itself goes into a phase of its own from the first day** (the look back at phase 7): the small things somebody notices while using what was released. It has a patch release and a short milestone post, and it needs no plan step, because nobody planned it. It goes on after them while the announcement and what comes up beside it are under way: such a step goes there, not into the phase that waits for users (Pietro, 31 December 2026).
 - **A decision that changes what a planned step will do rewrites that step** in the same pull request (the look back at phase 4: a step that was to borrow fast code kept its text for most of a day after decision 0093 chose to borrow nothing).
 - **No step collects leftovers.** What a step leaves undone is written into the step that will
   build it, or becomes a step of its own with a *done when* (the look back at phase 1).

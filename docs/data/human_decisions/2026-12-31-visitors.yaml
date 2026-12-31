@@ -1,6 +1,6 @@
 # Counting the visitors of the site.
 - at: 2026-12-31 19:05
-  phase: 8
+  phase: 7
   about: framework
   context: "narry is about to be announced on the Nim forum, and he asked how to know how many people will watch the films."
   decision: "Plausible on every page, as on his other sites."
@@ -9,7 +9,7 @@
   record: "0139"
   source: 1m8gYt6ps3pYjD5kr8gKox
 - at: 2026-12-31 19:06
-  phase: 8
+  phase: 7
   about: framework
   context: "He keeps the dashboards of his other sites public, in a list on GitHub."
   decision: "The count is documented, and its public dashboard is shown inside a page of the site."

@@ -381,6 +381,15 @@ template nbCard*(heading, link: string, body: untyped) =
 
 # ------------------------------------------------------------------------------------------ fold
 
+newNbBlock(NbOldAnchor):
+  heading: string
+  toHtml:
+    &"""<span id="{slugify(blk.heading)}"></span>"""
+
+template nbOldAnchor*(theading: string) =
+  ## The anchor that a heading had before it was reworded, put above it, so that links made then still lead there.
+  nb.add newNbOldAnchor(heading = theading)
+
 newNbBlock(NbFold of NbContainer):
   label: string
   toHtml:
@@ -393,8 +402,8 @@ template nbFold*(tlabel: string, body: untyped) =
     body
   nb.add fold
 
-proc phaseDecisions(phase: int): tuple[shown, folded: string, nFolded: int] =
-  let all = readDecisions()
+proc phaseDecisions(phase: int, until = ""): tuple[shown, folded: string, nFolded: int] =
+  let all = readDecisions().filterIt(until.len == 0 or it.at <= until)
   let n = all.count(phase = phase)
   doAssert n > 0, "no human decision is recorded for phase " & $phase
   let (own, chose, ok, handed) = (all.count(phase = phase, weight = dwOwn), all.count(phase = phase, weight = dwChose),
@@ -406,11 +415,12 @@ proc phaseDecisions(phase: int): tuple[shown, folded: string, nFolded: int] =
   if handed > 0: result.shown.add "\n**Left to the agents**\n\n" & all.ofPhase(phase, {dwHanded}, href)
   (result.folded, result.nFolded) = (all.ofPhase(phase, {dwOk}, href), ok)
 
-template nbHumanDecisions*(tphase: int) =
+template nbHumanDecisions*(tphase: int, tuntil = "") =
   ## The human decisions of a phase, one line each, read from the record: his own and the ones he
   ## left to the agents in sight, the ones he accepted as recommended folded. For the post that
-  ## ends the phase, which adds in words what they say together (decision 0044).
-  let decided = phaseDecisions(tphase)
+  ## ends the phase, which adds in words what they say together (decision 0044). `tuntil`, such as "2026-12-31 05:48"
+  ## in UTC, leaves out the later ones: for the post of a milestone after which its phase goes on.
+  let decided = phaseDecisions(tphase, tuntil)
   nbText decided.shown
   if decided.nFolded > 0:
     nbFold "Accepted as recommended (" & $decided.nFolded & ")":

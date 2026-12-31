@@ -27,6 +27,7 @@ type
     steps*, side*: seq[string]  ## the ids
   Phase* = object
     id*, title*, goal*: string
+    was*: string        ## the title it had before, whose links must keep working, or ""
     gives*: string      ## what the phase gives a reader, in a line: for the phases at a glance
     steps*: seq[Step]
     outline*: bool      ## a phase that is only a goal for now: proposed, with no steps yet
@@ -35,6 +36,7 @@ type
   Milestone* = object
     ## A point where the library can prove something about itself: reached `after` a phase, by `proof`.
     id*, title*, after*, proof*: string
+    reached*: string  ## the day it was reached, when its phase goes on after it; else it is reached when the phase is done
 
 const dataDir = docsDir / "data"
 
@@ -51,7 +53,7 @@ proc toIdea(s: JsonNode, part: string): Idea =
   doAssert result.part in ideaParts, "roadmap.json: the idea of " & s["id"].getStr & ": part must be one of " & ideaParts.join(", ")
 
 proc toPhase(p: JsonNode): Phase =
-  result = Phase(id: p["id"].getStr, title: p["title"].getStr, goal: p{"goal"}.getStr, gives: p{"gives"}.getStr,
+  result = Phase(id: p["id"].getStr, title: p["title"].getStr, goal: p{"goal"}.getStr, gives: p{"gives"}.getStr, was: p{"was"}.getStr,
                  outline: p{"outline"}.getBool)
   for q in p{"open"}.getElems: result.open.add q.getStr
   for s in p["steps"]:
@@ -132,7 +134,7 @@ proc loadMilestones*(): seq[Milestone] =
   ## The milestones of the roadmap (`milestones` in roadmap.json), or none.
   let j = parseFile(dataDir / "roadmap.json")
   for m in j{"milestones"}.getElems:
-    result.add Milestone(id: m["id"].getStr, title: m["title"].getStr, after: m{"after"}.getStr, proof: m{"proof"}.getStr)
+    result.add Milestone(id: m["id"].getStr, title: m["title"].getStr, after: m{"after"}.getStr, proof: m{"proof"}.getStr, reached: m{"reached"}.getStr)
 
 func done*(p: Phase): int =
   ## How many steps of the phase are done.
