@@ -204,3 +204,12 @@
   kind: review
   weight: own
   toward: show
+
+- at: 2026-12-31 16:10
+  phase: 7
+  about: posts
+  context: "Invented mountains with sharp peaks behind the code of the film."
+  decision: "Less sharp, more like hills than mountains."
+  kind: review
+  weight: own
+  toward: simple
