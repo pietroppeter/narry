@@ -47,7 +47,8 @@
       "id": "M8",
       "title": "A release that polishes",
       "after": "7",
-      "proof": "Version 0.3.1 installs in a clean project for Nim and for Python; the whole suite passes on Nim 2, on Nimony 6.0.0 and in a browser; and lengi finds no memory that is lost or used after it was freed."
+      "proof": "Version 0.3.1 installs in a clean project for Nim and for Python; the whole suite passes on Nim 2, on Nimony 6.0.0 and in a browser; and lengi finds no memory that is lost or used after it was freed.",
+      "reached": "2026-12-31"
     },
     {
       "id": "M9",
@@ -1874,8 +1875,8 @@
     {
       "id": "7",
       "title": "A bit of polish",
-      "gives": "A better site, faster checks and a small release, after the big one.",
-      "goal": "What was made better right after 0.3.0: the pages, the checks, the tools, the announcement, and the few changes to the library that go out as version 0.3.1. Most of it was asked for one thing at a time while we looked at what we had built, so this phase had no plan step. On 30 December 2026 Pietro gave it a name and set it apart from the first months, which came right after 0.3.0 until then and now follow as phase 8.",
+      "gives": "A better site, faster checks, a small release, and the announcement on the Nim forum.",
+      "goal": "What is made better after 0.3.0 while narry is announced: the pages, the checks, the tools, the films, and the few changes to the library that went out as version 0.3.1. Most of it is asked for one thing at a time, by whoever looks at what was built, so this phase has no plan step. On 30 December 2026 Pietro gave it a name and set it apart from the first months, which came right after 0.3.0 until then and now follow as phase 8. Its milestone, version 0.3.1, was reached on 31 December. The phase goes on after it, until the announcement is out and what Pietro wants beside it is done (Pietro, 31 December 2026).",
       "steps": [
         {
           "id": "arraymancer-and-numpy",
@@ -2101,6 +2102,17 @@
           "owner": "Set up the narry stage",
           "post": "narry-0-3",
           "pr": 448
+        },
+        {
+          "id": "visitors",
+          "kind": "tooling",
+          "title": "How many people read the site",
+          "gives": "The count of the visitors, on a page that everybody can open.",
+          "what": "Every page counts its visits with Plausible, without cookies, and a film counts when a reader starts it (decision 0139). The page *Visitors* shows the public dashboard, says what is counted, and has a switch to be left out. That page takes the place of a post.",
+          "done_when": "The dashboard is on the page Visitors, and a visit to any page shows up in it.",
+          "status": "done",
+          "pr": 468,
+          "owner": "Count narry's visitors with Plausible"
         }
       ]
     },
@@ -2115,17 +2127,6 @@
         "Which library comes next, algy or learny."
       ],
       "steps": [
-        {
-          "id": "visitors",
-          "kind": "tooling",
-          "title": "How many people read the site",
-          "gives": "The count of the visitors, on a page that everybody can open.",
-          "what": "Every page counts its visits with Plausible, without cookies, and a film counts when a reader starts it (decision 0139). The page *Visitors* shows the public dashboard, says what is counted, and has a switch to be left out. That page takes the place of a post.",
-          "done_when": "The dashboard is on the page Visitors, and a visit to any page shows up in it.",
-          "status": "done",
-          "pr": 468,
-          "owner": "Count narry's visitors with Plausible"
-        },
         {
           "id": "plan-8",
           "needs": [

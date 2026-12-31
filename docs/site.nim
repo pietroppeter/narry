@@ -35,6 +35,7 @@ type
   Milestone* = object
     ## A point where the library can prove something about itself: reached `after` a phase, by `proof`.
     id*, title*, after*, proof*: string
+    reached*: string  ## the day it was reached, when its phase goes on after it; else it is reached when the phase is done
 
 const dataDir = docsDir / "data"
 
@@ -132,7 +133,7 @@ proc loadMilestones*(): seq[Milestone] =
   ## The milestones of the roadmap (`milestones` in roadmap.json), or none.
   let j = parseFile(dataDir / "roadmap.json")
   for m in j{"milestones"}.getElems:
-    result.add Milestone(id: m["id"].getStr, title: m["title"].getStr, after: m{"after"}.getStr, proof: m{"proof"}.getStr)
+    result.add Milestone(id: m["id"].getStr, title: m["title"].getStr, after: m{"after"}.getStr, proof: m{"proof"}.getStr, reached: m{"reached"}.getStr)
 
 func done*(p: Phase): int =
   ## How many steps of the phase are done.

@@ -14,7 +14,8 @@ let phase = parseFile(here / "phase.json")
 let rehearsal = parseFile(here / "rehearsal.json")
 let steps = phase["steps"].getElems
 let open = steps.filterIt(it["status"].getStr != "done")
-let decisions = readDecisions()
+const released = "2026-12-31 05:48"   # 0.3.1; the phase went on after it, and its later decisions are not in this post
+let decisions = readDecisions().filterIt(it.at <= released)
 let (own, ok) = (decisions.count(phase = 7, weight = dwOwn) + decisions.count(phase = 7, weight = dwChose), decisions.count(phase = 7, weight = dwOk))
 const systems = [("linux-x86_64", "Linux, Intel"), ("linux-aarch64", "Linux, ARM"), ("macos-arm64", "Mac, Apple"),
                  ("macos-x86_64", "Mac, Intel"), ("windows-x86_64", "Windows")]
@@ -123,7 +124,7 @@ The record of the phase has {own + ok} decisions of Pietro's: {own} in his own w
 The list below has the short notes of our record, one for each decision. What each was about is on the page [Human decisions](../../human-decisions/). *A bit of polish* is phase 7. *Operetta* is Pietro's name for what his projects with agents share, and *tabelline* and *nimib* are two libraries that this site is made with.
 """
 
-nbHumanDecisions 7
+nbHumanDecisions(7, released)
 
 nbText: &"""
 ## What changes in the rules
@@ -140,6 +141,8 @@ nbText: &"""
 | Phase | What it is |
 | --- | --- |
 | **8.** The first months | {phase["next_phase"].len} steps that wait, and what people ask for. The milestone at its end is version 1.0, after which the names stop changing. |
+
+*A bit of polish* went on after this release, with the announcement on the Nim forum and what came up beside it: the [roadmap](../../roadmap/#phase-7-a-bit-of-polish) has the steps.
 
 Phase 8 has a goal, a milestone, M9, and a step that plans it. The plan waits on purpose until people have tried narry for some weeks. Until *A bit of polish* got its name and became phase 7, *The first months* was phase 7 and version 1.0 was milestone M8. The posts written before 30 December 2026 use those older numbers.
 

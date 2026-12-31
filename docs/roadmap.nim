@@ -98,7 +98,7 @@ Each is reached at the end of a phase.
       milestone, phase, status: string
     var rows: seq[Row]
     for m in milestones:
-      rows.add Row(milestone: &"**{m.id} · {m.title}**<br>{m.proof}", phase: m.after, status: status(phaseStatus(m.after)))
+      rows.add Row(milestone: &"**{m.id} · {m.title}**<br>{m.proof}", phase: m.after, status: status(if m.reached.len > 0: stDone else: phaseStatus(m.after)))
     let t = tabella(rows):
       colsLabel {"milestone": "milestone, and its proof", "phase": "after phase"}
       fmtMarkdown "milestone"

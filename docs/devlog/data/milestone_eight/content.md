@@ -17,6 +17,7 @@ narry 0.3.1 is ready to be released (31 December 2026). It is small: most of the
 - Went well: what Pietro noticed on the site was often corrected within hours, and his question on speed found our own mistake.
 - Went badly: the posts were not clear to readers; one post added 18 MB of films and pictures; the README still said 0.2 after 0.3.0; the phase was put together afterwards.
 - Rules: new posts are rewritten, checked and read by new agents; films and GIFs go to narry-media, and a check refuses them in narry; the README is read whole at every release. New: after a release, small things get a phase of their own from the first day, without a plan, which ends with a patch release.
+- The phase went on after the release, with the announcement on the Nim forum.
 - Next is phase 8, *The first months*, with milestone M9: version 1.0, names that stop changing. Its plan waits until people have tried narry for some weeks.
 
 ## Terms
