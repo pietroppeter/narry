@@ -5,7 +5,7 @@
 ## each point of the Mandelbrot set stays. The film only moves the tiles there.
 ## It ends on narry's logo, a 2 by 2 array with one tile of another colour.
 import std/[math, strutils, tables]
-import narry, nimshot
+import narry, nimshot, ridges
 from a_picture_in_few_numbers/pictures import bay          # two side quests of narry, from docs/devlog/data
 from two_drums_that_sound_the_same/pairs import sevens
 
@@ -37,15 +37,16 @@ let
   plain = numbers(a)
   # what is read first in the memory
   firstRows = [numbers(a[0 .. 0, _]), numbers(a.T[0 .. 0, _])]
-  # two squares side by side in a, which are views, and their sum, which is a new array
-  b = a[0 .. 1, 0 .. 1]
-  c = a[0 .. 1, 2 .. 3]
+  # two views of a, a column and the square in the corner: the column stretches over the square, and the sum is a new array
+  b = a[0 .. 1, 0 .. 0]
+  c = a[0 .. 1, 4 .. 5]
   d = b + c
   squares = [numbers(b), numbers(c), numbers(d)]
 proc said(m: Array): string = "shape " & ($m.shape)[1 .. ^1] & "  strides " & ($m.strides)[1 .. ^1]
 let sayA = said(a)
 let sayT = said(a.T)
-let sayB = "b and c: " & said(b)
+let sayB = "two views of a, shapes " & ($b.shape)[1 .. ^1] & " and " & ($c.shape)[1 .. ^1]
+let columns = [b.shape[1], c.shape[1], d.shape[1]]
 b[0, 0] = 99                                  # through the view, into the memory of a
 let written = numbers(a)
 doAssert written[0] == 99 and numbers(b)[0] == 99
@@ -172,8 +173,8 @@ const
   tDeal = 2.4         # the tiles come down
   tMemory = 3.7       # and a copy of each goes to its place in the memory
   tT = 5.7            # a.T: the memory stays still
-  tX = 8.7            # let b, a square of a
-  tY = 10.2           # let c, the one beside it
+  tX = 8.7            # let b, a column of a
+  tY = 10.2           # let c, the square in its corner
   tSum = 12.2         # let d, their sum
   tOwn = 15.0         # which has a memory of its own
   tWrite = 17.4       # b[0, 0] = 99, and a has it too, but not d
@@ -222,7 +223,7 @@ let orPrompt = label("or prompt your agent:", 18, FaceMedium)
 proc advance(size: int): float = letters[('0', size)].width
 
 proc square(k: int): int =
-  ## Which of the two squares number k is in: 0 for b, 1 for c, or -1.
+  ## Which of the two views number k is in: 0 for b, 1 for c, or -1.
   for q in 0 .. 1:
     for v in squares[q]:
       if v.int == k: return q
@@ -287,40 +288,71 @@ proc at(p: (float, float); rows, cols: int): (float, float) =
   (MidX + (p[1] - (cols - 1) / 2) * Pitch, MidY + (p[0] - (rows - 1) / 2) * Pitch)
 proc lerp(a, b: (float, float); u: float): (float, float) = (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
 
-proc snow(t: Time) =
-  ## Square flakes, far behind.
-  for i in 0 ..< 46:
-    let way = 600 * rnd(i, 1) + (9 + 15 * rnd(i, 2)) * t
-    let lap = int(way / 600)
-    let y = way - lap.float * 600 - 30
-    let size = 1.5 + 3.0 * rnd(i, 3)
-    let edge = clamp(min((y + 25) / 60, (565 - y) / 60), 0, 1)
-    let x = 960 * rnd(i + 7 * lap, 0) + 9 * sin(t * 0.5 + 6 * rnd(i, 4))
-    let quiet = if x < 500 and y in 50.0 .. 400.0: 0.7 * (1 - ramp(t, tFold, 0.5)) else: 0.0      # not between the letters of the code
-    panel("snow", i + 46 * lap, x, y, size, size, ink.alpha((0.05 + 0.12 * rnd(i, 5)) * edge * (1 - quiet)), radius = 0.6)
+const
+  Grain = 6.0                 ## how wide a tile of the settled snow is
+  Mountain {.strdefine.} = "Monviso"
+let
+  white = rgb(0xF6, 0xF9, 0xFC)      # fresh snow by night: white, and a little blue in its own shade, never grey
+  snowBlue = rgb(0x9F, 0xC6, 0xE4)
 
-const Grain = 6.0                 ## how wide a tile of the settled snow is
+let (farRidge, nearRidge) = ridges.ridges.toTable[Mountain]
+proc mountains() =
+  ## Two ridges in small columns, far behind everything: the outline of a real mountain, seen from a real place (ridges.py),
+  ## drawn taller than it is, and lower towards the right, where the arrays are.
+  const Step = 6.0
+  for layer, ridge in [farRidge, nearRidge]:
+    var tops, caps: seq[float]
+    for k, up in ridge:
+      let calm = 1 - (if layer == 0: 0.5 else: 0.4) * easeInOut(clamp((k.float * Step - 380) / 200, 0, 1))      # the right side stays low
+      tops.add Step * round((if layer == 0: 285 * up * calm else: 34 + 170 * up * calm) / Step)
+      caps.add(if layer == 0 and up * calm > 0.5: Step * (1 + round((up * calm - 0.5) * 11 + 1.6 * rnd(k, 60))) else: 0.0)
+    # columns side by side that are alike are one shape: a frame holds at most 4,096
+    for (kind, heights) in [("ridge" & $layer, tops), ("cap", caps)]:
+      var k = 0
+      while k < heights.len:
+        var stop = k + 1
+        while stop < heights.len and heights[stop] == heights[k] and tops[stop] == tops[k]: inc stop
+        panel(kind, k, k.float * Step, 540 - tops[k], (stop - k).float * Step, heights[k],
+              if kind == "cap": mix(paper, snowBlue, 0.13) else: mix(paper, glass, [0.05, 0.085][layer]))      # the snow on the tops, in the same dark blue
+        k = stop
+
 func depth(x: float): float =
   ## How many tiles of snow lie at x when the film ends: a few soft heaps, and never a flat line.
-  4.6 + 2.6 * sin(x / 118 + 0.9) + 1.5 * sin(x / 47 + 2.2) + 0.8 * sin(x / 21)
+  max(4.6 + 2.6 * sin(x / 118 + 0.9) + 1.5 * sin(x / 47 + 2.2) + 0.8 * sin(x / 21), 1.6)
 func settled(t: Time): float =
-  ## How much of it is there: a first dusting over most of the film, and the rest from the crystal on.
-  0.22 * ramp(t, tTri, tSnow - tTri) + 0.13 * ramp(t, tSnow, tFold - tSnow) + 0.65 * ramp(t, tFold, tEnd - 1.0 - tFold)
+  ## How much of it is there. It settles from the first second, and faster from the crystal on.
+  0.03 + 0.12 * ramp(t, 0.5, tTri) + 0.19 * ramp(t, tTri, tSnow - tTri) + 0.10 * ramp(t, tSnow, tFold - tSnow) + 0.56 * ramp(t, tFold, tEnd - 1.0 - tFold)
+
+proc snow(t: Time) =
+  ## It snows behind the code from the first frame to the last: square flakes, the larger ones nearer, brighter and faster.
+  for i in 0 ..< 110:
+    let near = rnd(i, 3)
+    let way = 580 * rnd(i, 1) + (16 + 26 * near) * (t + 30)
+    let lap = int(way / 580)
+    let x = 960 * rnd(i + 7 * lap, 0) + (4 + 8 * near) * sin(t * 0.5 + 6 * rnd(i, 4))
+    let y = way - lap.float * 580 - 20
+    let ground = 540 - Grain * depth(x) * settled(t)
+    let size = 1.6 + 2.6 * near
+    let edge = clamp(min((y + 20) / 40, (ground + 6 - y) / 8), 0, 1)
+    let quiet = if x < 500 and y in 50.0 .. 400.0: 0.55 * (1 - ramp(t, tFold, 0.5)) else: 0.0      # fainter between the letters of the code
+    panel("snow", i + 110 * lap, x, y, size, size, white.alpha((0.14 + 0.38 * near) * edge * (1 - quiet)), radius = 0.6)
+
 proc pile(t: Time) =
   ## The snow that has settled at the bottom. Each tile comes down the last few points and stays.
   let full = settled(t)
   for k in 0 ..< int(960 / Grain):
     let x = k.float * Grain
-    let all = max(depth(x), 1.6) + 0.9 * rnd(k, 31)
-    let now = all * full * 1.12 - 0.5 * rnd(k, 32)              # the columns do not grow together
+    let all = depth(x) + 0.9 * rnd(k, 31)
+    let now = all * full * 1.12 - 0.8 * rnd(k, 32)              # the columns do not grow together
     for n in 0 ..< int(ceil(max(now, 0))):
       if n.float > all: break
       let land = easeOutCubic(clamp((now - n.float) / 0.35, 0, 1))
-      let tone = 0.20 + 0.16 * rnd(k * 40 + n, 33) + 0.10 * n.float / all
-      panel("pile", k * 40 + n, x + 0.4, 540 - (n + 1).float * Grain - 14 * (1 - land), Grain - 0.8, Grain - 0.8, mix(paper, ink, tone).alpha(land), radius = 0.8)
+      let deep = clamp((min(now, all) - n.float - 1) / 6, 0, 1)
+      let tone = mix(white, snowBlue, 0.12 + 0.62 * deep + 0.16 * (rnd(k * 40 + n, 33) - 0.5))
+      panel("pile", k * 40 + n, x + 0.3, 540 - (n + 1).float * Grain - 14 * (1 - land), Grain - 0.6, Grain - 0.6, tone.alpha(min(1.0, 2.5 * land)), radius = 0.8)
 
-const lines = [("import narry", tCode), ("let a = arange(24).reshape([4, 6])", tA), ("a.T", tT), ("let b = a[0 .. 1, 0 .. 1]", tX),
-               ("let c = a[0 .. 1, 2 .. 3]", tY), ("let d = b + c", tSum), ("b[0, 0] = 99", tWrite)]
+const lines = [("import narry", tCode), ("let a = arange(24).reshape([4, 6])", tA), ("a.T", tT), ("let b = a[0 .. 1, 0 .. 0]", tX),
+               ("let c = a[0 .. 1, 4 .. 5]", tY), ("let d = b + c", tSum), ("b[0, 0] = 99", tWrite)]
 let
   snowLines = [("var water = full([81, 81], " & Damp & ")", tSnow), ("water[40, 40] = 1.0", tSnow + 1.3), ("for step in 1 .. " & $Steps & ":", tRule),
                ("  let ice = water >= 1.0", tRule + 0.4), ("  let edge = ice or around(ice) > 0", tRule + 0.9), ("  let air = where(edge, 0.0, water)", tRule + 1.5),
@@ -439,14 +471,20 @@ proc memory(t: Time) =
 
 const Up = 62.0
 proc sumStage(t: Time) =
-  ## b + c = their sum, under the array: copies of the squares come down, and the sum gets a memory of its own.
+  ## b + c = their sum, under the array: copies of the views come down, b stretches over the columns of c, and the sum gets a memory of its own.
   if t < tSum + 0.3 or t > tClear + 0.3: return
   let leave = 1 - ramp(t, tClear - 0.1, 0.3)
   let gone = 1 - ramp(t, tWrite - 0.1, 0.3)       # with 99 in b it is another sum
-  proc spot(q, n: int): (float, float) = (MidX + (q.float - 1) * 136 + ((n mod 2).float - 0.5) * 44, 372 + ((n div 2).float - 0.5) * 44)
+  let wide = easeInOut(ramp(t, tSum + 1.55, 0.6)) * gone       # how far b has stretched
+  proc spot(q, n: int): (float, float) = (MidX + (q.float - 1) * 136 + ((n mod columns[q]).float - 0.5) * 44, 372 + ((n div columns[q]).float - 0.5) * 44)
   proc inA(k: int): (float, float) =
     result = at(home[k], 4, 6)
     result[1] -= Up
+  if wide > 0.01:                                 # broadcasting: the same column again, paler, because nothing is copied
+    for n, v in squares[0]:
+      let p = spot(0, n)
+      panel("again", n, p[0] - 19 + 44 * wide, p[1] - 19, 38, 38, mix(paper, gold, 0.42).alpha(leave * wide), radius = 5)
+      number("againN", n, v, p[0] + 44 * wide, p[1], 15, mix(gold, ink, 0.4).alpha(leave * wide))
   for q in 0 .. 1:
     for n, v in squares[q]:
       let u = easeInOut(ramp(t, tSum + 0.4 + 0.5 * q.float + 0.04 * n.float, 0.7))
@@ -455,9 +493,9 @@ proc sumStage(t: Time) =
       let now = if t >= tHit: written[v.int] else: v
       panel("part", q * 4 + n, p[0] - 19, p[1] - 19, 38, 38, mix([gold, porphyry][q], ink, (if now != v: 0.9 * flash(t, tHit, 0.5) else: 0.0)).alpha(leave * (if q == 1: gone else: 1.0)), radius = 5)
       number("partN", q * 4 + n, now, p[0], p[1], 15, dark.alpha(0.92 * leave * (if q == 1: gone else: 1.0)))
-  for i, c in "+=": text("sign" & $i, letters[(c, Code)], MidX + (i.float - 0.5) * 136 - 6, 361, ink.alpha(ramp(t, tSum + 1.2 + 0.4 * i.float, 0.2) * leave * gone))
+  for i, c in "+=": text("sign" & $i, letters[(c, Code)], MidX + (i.float - 0.5) * 136 - 6, 361, ink.alpha(ramp(t, tSum + 1.2 + 0.8 * i.float, 0.2) * leave * gone))
   for n, v in squares[2]:
-    let a = ramp(t, tSum + 1.8 + 0.12 * n.float, 0.2) * leave
+    let a = ramp(t, tSum + 2.2 + 0.12 * n.float, 0.2) * leave
     let p = spot(2, n)
     panel("total", n, p[0] - 19, p[1] - 19, 38, 38, ink.alpha(a), radius = 5)
     number("totalN", n, v, p[0], p[1], 15, dark.alpha(0.92 * a))
@@ -472,7 +510,7 @@ proc sumStage(t: Time) =
   for i, d in "memory of d":
     if d != ' ': text("ownWord" & $i, letters[(d, 15)], 480 - 11.5 * 34 - 15 + i.float * advance(15), 384, muted.alpha(leave * ramp(t, tOwn + 0.5, 0.3)))
   for q, d in "bcd":
-    text("squareName" & $q, letters[(d, 15)], MidX + (q.float - 1) * 136 - advance(15) / 2, 417, muted.alpha(leave * ramp(t, tSum + 0.9 + 0.5 * q.float, 0.3) * (if q == 1: gone else: 1.0)))
+    text("squareName" & $q, letters[(d, 15)], MidX + (q.float - 1) * 136 - (if q == 0: 22 * (1 - wide) else: 0.0) - advance(15) / 2, 417, muted.alpha(leave * ramp(t, tSum + 0.9 + 0.5 * q.float, 0.3) * (if q == 1: gone else: 1.0)))
 
 proc tableau(t: Time) =
   ## The array of 24, from the deal to the number that is written into it.
@@ -580,12 +618,15 @@ const
   Dot = 8.0
   Side = 118.0        # a tile of the logo
   LogoGap = 14.0
+proc promptWide(): float = prompt.len.float * advance(17) + 40
+proc leftEdge(): float = 480 - promptWide() / 2          ## the logo, the line over the prompt and its box all start here
+proc lift(t: Time): float = 58 * easeInOut(ramp(t, tPrompt - 1.4, 0.8))    ## the logo and the name rise, to make room for the prompt
 proc logoCentre(q: int; t: Time): (float, float, float) =
   ## The centre and the side of tile q of the logo (0 1 / 2 3), which moves aside and shrinks when the name comes in.
   let u = easeInOut(ramp(t, tName, 0.8))
   let side = Side - 22 * u
   let step = side + LogoGap - 3 * u
-  let (cx, cy) = lerp((StageW / 2, 270.0), (264.0, 262.0), u)
+  let (cx, cy) = lerp((StageW / 2, 270.0), (leftEdge() + side + (LogoGap - 3) / 2, 262.0 - lift(t)), u)
   (cx + ((q mod 2).float - 0.5) * step, cy + ((q div 2).float - 0.5) * step, side)
 
 proc mandelbrot(t: Time) =
@@ -738,7 +779,7 @@ proc flakes(t: Time) =
   let u = easeInOut(ramp(t, tFold, 1.7))
   let v = easeInOut(ramp(t, tName - 0.1, 1.2))
   let float0 = (806.0 + 10 * sin(since * 0.7), 150.0 + 14 * since / 2 + 5 * sin(since * 1.3))
-  let (x, y) = lerp((SnowX, SnowY), lerp(float0, (812.0 + 8 * sin(since * 0.7), 118.0 + 5 * since), v), u)
+  let (x, y) = lerp((SnowX, SnowY), lerp(float0, (812.0 + 8 * sin(since * 0.7), 118.0 + 5 * since - 0.8 * lift(t)), v), u)
   flyingFlake("flake", crystal, x, y - 60 * sin(PI * u) * 0.5, Small + (2.7 - Small) * u, 0.32 * (since - 1.2 * (1 - exp(-since / 1.2))), ink)
   for i in 0 .. 4:
     let fall = t - tFour - 0.25 * i.float
@@ -763,31 +804,32 @@ proc name(t: Time) =
   let a = ramp(t, tName + 0.7, 0.4)
   if a <= 0: return
   let slide = 22 * (1 - easeOut(ramp(t, tName + 0.7, 0.6)))
-  text("wordmark", wordmark, 398 + slide, 138, ink.alpha(a))
+  text("wordmark", wordmark, leftEdge() + 235 + slide, 138 - lift(t), ink.alpha(a))
   let b = ramp(t, tName + 1.1, 0.4)
-  text("tagline", tagline, 405, 268, porphyry.alpha(b))
+  text("tagline", tagline, leftEdge() + 242, 268 - lift(t), porphyry.alpha(b))
   for i, l in installs:
-    text("install" & $i, l, 405 + i.float * (installs[0].width + 34), 322, (if i == 0: glass else: gold).alpha(ramp(t, tName + 1.6 + 0.3 * i.float, 0.4)))
+    text("install" & $i, l, leftEdge() + 242 + i.float * (installs[0].width + 34), 322 - lift(t), (if i == 0: glass else: gold).alpha(ramp(t, tName + 1.6 + 0.3 * i.float, 0.4)))
 
 proc callToAction(t: Time) =
   ## The last words: what to ask an agent, typed in a box.
   let a = ramp(t, tPrompt - 0.6, 0.4)
   if a <= 0: return
-  textCentered("orPrompt", orPrompt, 480, 388, ink.alpha(0.85 * a))
+  text("orPrompt", orPrompt, leftEdge(), 362, ink.alpha(0.85 * a))
   let b = ramp(t, tPrompt - 0.3, 0.3)
   let step = advance(17)
-  let wide = prompt.len.float * step + 40
-  let left = 480 - wide / 2
-  panel("boxEdge", 0, left - 1.5, 422.5, wide + 3, 49, mix(paper, porphyry, 0.75).alpha(b), radius = 11)
-  panel("box", 0, left, 424, wide, 46, mix(paper, ink, 0.06).alpha(min(1.0, 4 * b)), radius = 10)
+  let wide = promptWide()
+  let left = leftEdge()
+  panel("boxEdge", 0, left - 1.5, 394.5, wide + 3, 49, mix(paper, porphyry, 0.75).alpha(b), radius = 11)
+  panel("box", 0, left, 396, wide, 46, mix(paper, ink, 0.06).alpha(min(1.0, 4 * b)), radius = 10)
   let typedNow = int((t - tPrompt) * 26)
   for i, c in prompt:
-    if i < typedNow and c != ' ': text("prompt" & $i, letters[(c, 17)], left + 20 + i.float * step, 436, ink.alpha(ramp(t, tPrompt + (i + 1).float / 26, 0.06)))
+    if i < typedNow and c != ' ': text("prompt" & $i, letters[(c, 17)], left + 20 + i.float * step, 408, ink.alpha(ramp(t, tPrompt + (i + 1).float / 26, 0.06)))
   let n = clamp(typedNow, 0, prompt.len)
-  if n < prompt.len or (t - tPrompt) mod 1.0 < 0.55: panel("promptCursor", 0, left + 21 + n.float * step, 436, 2.5, 22, porphyry.alpha(b))
+  if n < prompt.len or (t - tPrompt) mod 1.0 < 0.55: panel("promptCursor", 0, left + 21 + n.float * step, 408, 2.5, 22, porphyry.alpha(b))
 
 proc draw(t: Time) =
   panel("paper", 0, 0, 0, StageW, StageH, paper)
+  mountains()
   snow(t)
   title(t)
   code(t)
@@ -800,8 +842,9 @@ proc draw(t: Time) =
   fourierStage(t)
   shapeLine(t, sayA, tDeal + 0.9, tT + 0.4)
   shapeLine(t, sayT, tT + 1.2, tX + 0.1)
-  caption(t, "views", sayB, 70, muted, tY + 1.2, tSum + 1.6)
-  caption(t, "own", "d is a new array, with a memory of its own", 70, ink, tSum + 2.0, tWrite + 0.1)
+  caption(t, "views", sayB, 70, muted, tY + 1.2, tSum + 0.9)
+  caption(t, "wide", "broadcasting: b stretches over the columns of c", 70, gold, tSum + 1.45, tOwn - 0.3)
+  caption(t, "own", "d is a new array, with a memory of its own", 70, ink, tOwn, tWrite + 0.1)
   caption(t, "wrote", "b is a view: a has the 99 too, and d does not", 70, ink, tHit + 0.2, tClear - 0.2)
   caption(t, "eigen", "eigenvectors v: two directions that only stretch", 396, ink, tTri + 6.9, tTriEnd - 0.3)
   caption(t, "eigenw", "eigenvalues w: by how much, " & formatFloat(factor[0], ffDecimal, 2) & " and " & formatFloat(factor[1], ffDecimal, 2), 424, gold, tTri + 7.4, tTriEnd - 0.3)
@@ -841,7 +884,7 @@ for (line, start) in snowLines: keys(line, start, setSpeed)
 for i, line in setLines: keys(line, setStart(i), setSpeed)
 for k in 0 ..< 24:
   if k mod 2 == 0: chime(tDeal + 0.035 * k.float + 0.25, note(k div 2), durMs = 450, pan = (k mod 6).float / 6 - 0.4, gain = 0.045)
-for (at, d) in [(tT + 1.3, 5), (tX + 1.1, 4), (tY + 1.1, 6), (tSum + 1.9, 7), (tOwn + 0.8, 8), (tHit, 9)]: chime(at, note(d), gain = 0.08)
+for (at, d) in [(tT + 1.3, 5), (tX + 1.1, 4), (tY + 1.1, 6), (tSum + 1.65, 5), (tSum + 2.3, 7), (tOwn + 0.8, 8), (tHit, 9)]: chime(at, note(d), gain = 0.08)
 for i, first in firstRows:       # the memory is read: one quiet note a number
   for n, v in first: chime(readAt[i] + 0.14 * n.float, note(v.int div 3 + 2), durMs = 300, pan = v / 24 - 0.5, gain = 0.035)
 for i in 0 ..< 6: chime(tTri + 1.95 + 0.12 * i.float, note(3 + i), durMs = 350, pan = 0.2, gain = 0.045)      # the circle

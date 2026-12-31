@@ -10,8 +10,8 @@ The code grows line by line and stays on the screen until the end of the scene. 
 import narry
 let a = arange(24).reshape([4, 6])
 a.T
-let b = a[0 .. 1, 0 .. 1]
-let c = a[0 .. 1, 2 .. 3]
+let b = a[0 .. 1, 0 .. 0]
+let c = a[0 .. 1, 4 .. 5]
 let d = b + c
 b[0, 0] = 99
 ```
@@ -39,11 +39,11 @@ On the right: the tiles move to 6 rows of 4, and the memory stays still. The fir
 **0:09**
 
 ```nim
-let b = a[0 .. 1, 0 .. 1]
-let c = a[0 .. 1, 2 .. 3]
+let b = a[0 .. 1, 0 .. 0]
+let c = a[0 .. 1, 4 .. 5]
 ```
 
-On the right: the tiles go back to 4 rows of 6. The square in the top left corner becomes gold, and the square beside it purple. The same numbers get the same colours in the memory. Small text: `b and c: shape [2, 2]  strides [6, 1]`
+On the right: the tiles go back to 4 rows of 6. The first two tiles of the first column become gold, and the square in the top right corner purple. The same numbers get the same colours in the memory. Small text: `two views of a, shapes [2, 1] and [2, 2]`
 
 **0:12**
 
@@ -51,7 +51,7 @@ On the right: the tiles go back to 4 rows of 6. The square in the top left corne
 let d = b + c
 ```
 
-On the right: copies of the two squares come down under the array, and their sum appears beside them, in white: 0, 1, 6, 7 plus 2, 3, 8, 9 is 2, 4, 14, 16. The letters b, c and d are under the three squares. Then a copy of the sum goes to a short row of its own, `memory of d`, over the long one. Small text: `d is a new array, with a memory of its own`
+On the right: copies of the two views come down under the array. `b` has one column and `c` has two, so the column of `b` stretches: a second, darker one slides out of it. Small text, in gold: `broadcasting: b stretches over the columns of c`. Then the sum appears beside them, in white: 0, 0, 6, 6 plus 4, 5, 10, 11 is 4, 5, 16, 17. The letters b, c and d are under the three squares. Then a copy of the sum goes to a short row of its own, `memory of d`, over the long one. Small text: `d is a new array, with a memory of its own`
 
 **0:17**
 
@@ -59,7 +59,7 @@ On the right: copies of the two squares come down under the array, and their sum
 b[0, 0] = 99
 ```
 
-On the right: the first tile of `b` becomes 99, and at the same moment so do the first tile of `a` and the first of its memory. `c` goes away. `d` and its memory stay as they were. Small text: `b is a view: a has the 99 too, and d does not`
+On the right: the first tile of `b` becomes 99, and at the same moment so do the first tile of `a` and the first of its memory. `c` and the second column of `b` go away. `d` and its memory stay as they were. Small text: `b is a view: a has the 99 too, and d does not`
 
 #### Scene 2, 0:21 to 0:31: a matrix stretches a circle
 
@@ -143,9 +143,9 @@ The film does not show the three lines before the loop that set `zr`, `zi` and `
 Title: **FUN WITH SNOW**
 
 ```nim
-var water = full([81, 81], 0.6)
+var water = full([81, 81], 0.70)
 water[40, 40] = 1.0
-for step in 1 .. 181:
+for step in 1 .. 109:
   let ice = water >= 1.0
   let edge = ice or around(ice) > 0
   let air = where(edge, 0.0, water)
@@ -155,11 +155,11 @@ for step in 1 .. 181:
 
 On the right, step by step:
 
-- **1:14**, the first two lines: 25 square tiles, seen from close, each with the number 0.60. The one in the middle becomes white, 1.00. Small text: `water: how much is in each cell`
+- **1:14**, the first two lines: 25 square tiles, seen from close, each with the number 0.70. The one in the middle becomes white, 1.00. Small text: `water: how much is in each cell`
 - **1:17**: the rows lean and the squares become hexagons, with the same numbers. Small text: `the same array, leaned: six neighbours`
 - **1:19**: the other six lines are typed.
-- **1:22**, the first step: white drops go from every cell of air to its six neighbours, and the numbers change. Small text: `air gives 0.05 to each neighbour`, and in gold, for a cell with a gold edge, `next to ice it stays: 0.60 + 3*0.05 = 0.75`
-- **1:25**, three more steps: 0.75, 0.87, 0.99, 1.10, and the six cells around the middle turn white. Small text: `at 1.00 water is ice`
+- **1:22**, the first step: white drops go from every cell of air to its six neighbours, and the numbers change. Small text: `air gives 0.058 to each neighbour`, and in gold, for a cell with a gold edge, `next to ice it stays: 0.70 + 3*0.058 = 0.875`
+- **1:25**, three more steps. In the first of them the six cells around the middle pass 1.00 and turn white. Small text: `at 1.00 water is ice`
 - **1:29**: the other steps go by faster and faster, and we go away from it. The numbers fade, and at 1:34 the whole snowflake is there.
 
 The film does not show `around`, the sum of the six neighbours of every cell. It is six `roll`s.
@@ -175,15 +175,15 @@ There is no code. The air around the snowflake flies together into four large ti
 
 #### Scene 9, 1:40 to 1:50: the name, and what to do now
 
-The logo is on the left now, without its words, and the snowflake is still there. Beside the logo:
+The logo is on the left now, without its words, and the snowflake is still there. The snow at the bottom is at its highest. Beside the logo:
 
 - **narry**
 - Fun with arrays, everywhere
 - `nimble install narry`
 - `uv add narry`
 
-At 1:43, under them: or prompt your agent:
+At 1:43 the logo, the name and the two lines move up, and under them comes: or prompt your agent:
 
-And in a box, typed a letter at a time:
+And in a box that starts where the logo starts, typed a letter at a time:
 
 > Do something fun and scientific with Nim and narry (use nimib ;)

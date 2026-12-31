@@ -6,7 +6,7 @@ Both are programs in Nim, and in both narry computes what moves. They end in the
 
 VIDEO tiles-snow.mp4
 
-Each line of narry is typed, and small tiles do what it says. An array of 24 is transposed while its memory stays still. Two squares of it are views, and their sum is a new array with a memory of its own: a number written through a square is in the big array too, and not in the sum. Then a matrix makes a circle an ellipse, a Fourier transform finds the two pitches of a wave and takes one away, a picture comes back from its strongest parts, and two drums of different shapes sound the same: the film hits each of them once. 2,240 tiles become a Mandelbrot set. Then water flows from cell to cell of an array and freezes, until there is a whole snow crystal. The air around it folds into the four tiles of the logo, and the film ends with something to try: a prompt for your agent.
+Each line of narry is typed, and small tiles do what it says. An array of 24 is transposed while its memory stays still. A column and a square of it are views. The column stretches over the square when they are added, and the sum is a new array with a memory of its own: a number written through a view is in the big array too, and not in the sum. Then a matrix makes a circle an ellipse, a Fourier transform finds the two pitches of a wave and takes one away, a picture comes back from its strongest parts, and two drums of different shapes sound the same: the film hits each of them once. 2,240 tiles become a Mandelbrot set. Then water flows from cell to cell of an array and freezes, until there is a whole snow crystal. The air around it folds into the four tiles of the logo, and the film ends with something to try: a prompt for your agent.
 
 Each scene has a title in capitals. A title is made of arrays too: every letter is 7 rows of 5, and each 1 in it is a small tile that flies in.
 
@@ -25,14 +25,14 @@ proc places(m: Array): Places =
 let turned = places(a.T)
 ```
 
-**What is a view, and what is new?** `a.T`, `b` and `c` are views: they read the numbers of `a`, with other strides or from another place. The sum is a new array. That is why the 99 shows up in one memory and not in the other:
+**What is a view, and what is new?** `a.T`, `b` and `c` are views: they read the numbers of `a`, with other strides or from another place. The sum is a new array. `b` has the shape [2, 1] and `c` the shape [2, 2], so `b` stretches over the two columns of `c`: this is called broadcasting. That the sum is new is why the 99 shows up in one memory and not in the other:
 
 ```nim
-let b = a[0 .. 1, 0 .. 1]
-let c = a[0 .. 1, 2 .. 3]
+let b = a[0 .. 1, 0 .. 0]
+let c = a[0 .. 1, 4 .. 5]
 let d = b + c
 b[0, 0] = 99
-echo a[0, 0], " ", d[0, 0]                           # 99 2
+echo a[0, 0], " ", d[0, 0]                           # 99 4
 echo sharesMemory(a, b), " ", sharesMemory(a, d)     # true false
 ```
 
@@ -86,9 +86,9 @@ for turn in 1 .. 24:
 At each step a cell of air keeps half of its water and gives a twelfth of it to each neighbour. Ice, and the cells that touch ice, only receive. So the cells beside the crystal fill up until they freeze:
 
 ```nim
-var water = full([81, 81], 0.6)
+var water = full([81, 81], 0.70)
 water[40, 40] = 1.0
-for step in 1 .. 181:
+for step in 1 .. 109:
   let ice = water >= 1.0
   let edge = ice or around(ice) > 0
   let air = where(edge, 0.0, water)
@@ -104,7 +104,7 @@ proc around(x: Array): Array =
     result = result + roll(roll(x, i, 0), j, 1)
 ```
 
-After the first step, a cell beside the ice has 0.60 + 3 * 0.05 = 0.75, because three of its neighbours are air. After the fourth step it has 1.10 and is ice. After 181 steps the crystal has 787 cells, and no water was lost on the way: the array still holds the 3,937 it began with.
+After the first step, a cell beside the ice has 0.70 + 3 * 0.70/12 = 0.875, because three of its neighbours are air. After the second step it has 1.03 and is ice. After 109 steps the crystal has 841 cells, and no water was lost on the way: the array still holds the 4,593 it began with.
 
 ### Side quests
 

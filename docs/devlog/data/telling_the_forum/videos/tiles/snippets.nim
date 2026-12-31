@@ -4,8 +4,8 @@ from two_drums_that_sound_the_same/pairs import sevens
 from a_picture_in_few_numbers/pictures import bay
 block arrays:
   let a = arange(24).reshape([4, 6])
-  let b = a[0 .. 1, 0 .. 1]
-  let c = a[0 .. 1, 2 .. 3]
+  let b = a[0 .. 1, 0 .. 0]
+  let c = a[0 .. 1, 4 .. 5]
   let d = b + c
   b[0, 0] = 99
   echo a
@@ -63,13 +63,13 @@ proc around(x: Array): Array =
     result = result + roll(roll(x, i, 0), j, 1)
 
 block snow:
-  var water = full([81, 81], 0.6)
+  var water = full([81, 81], 0.70)
   water[40, 40] = 1.0
-  for step in 1 .. 181:
+  for step in 1 .. 109:
     let ice = water >= 1.0
     let edge = ice or around(ice) > 0
     let air = where(edge, 0.0, water)
     water = where(edge, water, 0.0) +
       air/2 + around(air)/12
-    if step in [1, 4]: echo "step ", step, ": ", water[40, 41]
-  echo "cells of ice: ", sum(water >= 1.0), ", all the water: ", sum(water), " of ", 0.6 * 81 * 81 + 0.4
+    if step in [1, 2]: echo "step ", step, ": ", water[40, 41]
+  echo "cells of ice: ", sum(water >= 1.0), ", all the water: ", sum(water), " of ", 0.7 * 81 * 81 + 0.3
