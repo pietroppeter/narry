@@ -392,6 +392,23 @@
    "status": "planned",
    "into": "side-sand-on-a-plate",
    "on": "2026-12-27"
+  },
+  {
+   "id": "side-three-arrays",
+   "kind": "side",
+   "title": "Three arrays from first principles: classic, GPU, tracer",
+   "what": "What an array is, built three times from nothing: a classic array (a buffer, a shape, strides), a GPU array (the data lives elsewhere and every operation is a request), and a tracer (no data at all: operations are recorded and compiled later). Small enough to read whole, and the reason narry's concepts are split as they are.",
+   "gives": "What an array is, built three times from nothing: in memory, on a GPU, and as a recording with no numbers at all.",
+   "done_when": "The post ships, each of the three runs on the page as far as a page can run it, and it says what it taught narry.",
+   "status": "planned",
+   "idea": {
+    "on": "2026-12-23",
+    "from": "Pietro, in the first review of the home page",
+    "good": "It would explain the main idea of narry, one array with exchangeable backends, better than the pages that use it.",
+    "bad": "narry now has all three for real, so three small copies may teach less than they would have at the start."
+   },
+   "why": "Pietro does not expect it to teach much: narry now has all three for real.",
+   "on": "2026-12-31"
   }
  ]
 }
