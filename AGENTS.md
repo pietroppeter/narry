@@ -1144,7 +1144,7 @@ nbSave
 
 - **Blocks, not HTML.** A page is Markdown in `nbText`, nimib's blocks, tabelline's `nbTable`
   and the blocks of `docs/blocks.nim`: `nbTitle`, `nbToc`, `nbNote(text, kind, title)`,
-  `nbCards`/`nbCard`, `nbFold`, `nbHumanDecisions`, `nbSvg`, `nbFigure`, `nbMermaid`, `nbPipeline`, `nbPhases`, `status`,
+  `nbCards`/`nbCard`, `nbFold`, `nbHumanDecisions`, `nbSvg`, `nbFigure`, `nbMermaid`, `nbTimeline`, `nbPipeline`, `nbPhases`, `status`,
   `nbMath(latex, caption)` for a formula on a line of its own (KaTeX from `docs/assets/katex/`, never nimib's `useLatex`, which takes it from another site), and
   `nbInteractive` with `nbAppScript` for a figure that answers when pressed: its code is Nim,
   compiled with `nim js` when the page is built and inlined, never JavaScript written by hand. No HTML tags in `nbText`, no CSS
@@ -1161,7 +1161,7 @@ nbSave
   struggle. Tables: a Markdown table for a few rows of text; tabelline (`tabella(rows): ...`
   with `optCssTheme()`, then `nbTable t`) for data. Diagrams: `nbMermaid(text, caption)`, Mermaid
   text drawn by [nimaki](https://github.com/pietroppeter/nimaki) when the page is built, in
-  the colours of the look, with its text folded under it; `nbFigure` for a
+  the colours of the look, with its text folded under it; `nbTimeline(text, caption)` for a Mermaid timeline, drawn as a plain line that fits a phone; `nbFigure` for a
   narry array, drawn by the library; `nbSvg(svgText, caption)` for a drawing the page
   makes itself.
 - The look is Tessere, the tiles of a mosaic (`docs/theme.nim`; decision 0010), in two modes,

@@ -331,6 +331,19 @@ figure.diagram > img, figure.diagram > video { display: block; margin: 0 auto; m
   --pele-series-6: color-mix(in oklab, var(--primary) 50%, var(--paper));
   --pele-series-7: color-mix(in oklab, var(--success) 50%, var(--ink)); --pele-series-8: var(--neutral-5);
 }
+/* nbTimeline: a timeline of nimaki's as a plain line. The boxes are hidden, and the texts, centred in them, move
+   beside the line: a year ends at 188, a name starts at 224, and the line is at 204 */
+.plain { --pele-font: var(--font); }
+.plain .pele-node > rect, .plain .pele-edge { display: none; }
+.plain .pele-axis { stroke-width: 2; opacity: .45; }
+.plain .pele-marker { opacity: .45; }
+.plain .pele-period > text { text-anchor: end; transform: translateX(92px); fill: var(--ink); font-weight: 700; }
+.plain .pele-event > text { text-anchor: start; transform: translateX(-152px); }
+.plain .pele-event tspan:first-child { font-weight: 700; font-size: 15px; }
+.plain .pele-dot { r: 9px; stroke: none; }
+.plain .is-square .pele-dot { fill: var(--primary); clip-path: inset(3px); }
+.plain .is-diamond .pele-dot { fill: var(--secondary); clip-path: polygon(50% 1px, 17px 50%, 50% 17px, 1px 50%); }
+.plain .is-ring .pele-dot { r: 5.5px; fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
 /* a colour swatch (swatch, fmtSwatch and inline code holding a colour, in blocks.nim): a dot of
    the colour, round, ringed so a colour near the paper's still shows */
 .swatch { display: inline-block; width: .8em; height: .8em; margin: 0 .35em 0 0; vertical-align: -.08em;

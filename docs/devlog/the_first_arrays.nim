@@ -5,13 +5,12 @@ import nimib
 import tabelline, tabelline/nimib
 import ../blocks
 import narry
-import data/the_first_arrays/[fortran1956, timeline]
+import data/the_first_arrays/fortran1956
 
 nbInit
 nb.usePost()
 
 let here = docsDir / "devlog" / "data" / "the_first_arrays"
-let events = loadEvents(here / "timeline.json")
 let wordsFile = parseFile(here / "words.json")
 let sources = wordsFile["sources"]
 
@@ -37,7 +36,7 @@ for line in readFile(here / "targets.txt").strip.splitLines:
   targetRows.add "| " & line & " |\n"
 targetRows = targetRows.strip
 
-let firstYear = events[0].year
+let firstYear = 1954   # the preliminary report on Fortran, the first document
 
 nbNote(&"""
 - **The array has two beginnings, and we use both.** Fortran ({firstYear} to 1956) said where
@@ -74,14 +73,21 @@ document it comes from; the last section says what was not found.
 Each mark below is a document. The post walks down this line.
 """
 
-nbSvg timeline(events), "The documents this post reads, in order. A square is Fortran's family, a diamond is APL's, an open square is another language. Under each name is what the document brought."
-
-nbHowMade """
-The documents are data: a year, a family, who, what and what it brought, in `timeline.json`. `timeline` gives each one a row and a mark. The rows are in order and not to scale.
-""" & codeOf("timeline.nim", "loadEvents", "mark", "timeline") & """
-
-**References**: each document is linked where the post reads it, and again in the sources at the end.
-"""
+nbTimeline """
+timeline TD
+  ■ 1954 : Fortran, the preliminary report<br>variables with one, two or three subscripts
+  ■ 1956 : Fortran, the manual<br>DIMENSION, and storage by columns
+  ○ 1960 : Algol 60<br>array is a word of the language, any bounds
+  ◆ 1962 : A Programming Language<br>whole vectors and matrices, reduction, rank
+  ◆ 1967 : APL\360<br>arrays of any rank, a scalar meets any array
+  ◆ 1973 : Two APL manuals<br>shape is defined, the length of every axis
+  ◆ 1978 : Operators and Functions<br>a function has a rank too
+  ■ 1979 : MATLAB, written in Fortran<br>the only data type was the matrix
+  ■ 1991 : Fortran 90<br>whole arrays, with rank, shape, extent, stride
+  ○ 1995 : A matrix object for Python<br>any number of dimensions, reduction, rank
+  ○ 2005 : NumPy<br>shape, ndim, axis, strides, broadcasting
+  ○ 2026 : narry<br>the same words, in Nim
+""", "The documents this post reads, in order and not to scale. A square is Fortran's family, a diamond is APL's, a ring is another language. Under each name is what the document brought."
 
 nbText: &"""
 ## 1954 to 1956: Fortran gives the array a place

@@ -35,7 +35,7 @@
 ## goes in `theme.nim`, from the tokens. Code fences in Markdown are highlighted at build time
 ## (Nim, Python, C, shell, TOML, YAML, JSON and more).
 
-import std/[json, os, osproc, strutils, strformat, tables, times, algorithm, sequtils, base64, hashes, sets]
+import std/[json, options, os, osproc, strutils, strformat, tables, times, algorithm, sequtils, base64, hashes, sets]
 import nimib
 import theme, review, library, highlighter
 import tabelline
@@ -628,6 +628,34 @@ template nbMermaid*(text: string, caption = "") =
   let drawing = try: nimaki.render(text).svg
                 except CatchableError as e: raiseAssert "nbMermaid: nimaki cannot draw it: " & e.msg & "\n" & text
   nbSvg drawing, caption
+  nbFold "The Mermaid text of this diagram":
+    nbText "```mermaid\n" & text.strip & "\n```\n"
+
+proc plainTimeline*(text: string): string =
+  ## A Mermaid timeline as a plain line: years on the left, a mark for each on the line, and on the right a name in bold
+  ## with a phrase under it. nimaki draws it as it draws every timeline; `.plain` in theme.nim hides its boxes and moves
+  ## the texts, and here the mark typed before a year becomes a class, and the space where the boxes were is cut.
+  const
+    wide = 528   ## how wide nimaki draws a timeline that runs down the page
+    cut = 144    ## what is empty on its left once the boxes are hidden, and
+    keep = 376   ## what is left of it
+  let bad = "nbTimeline: "
+  doAssert text.strip.startsWith("timeline TD"), bad & "the text must start with `timeline TD`"
+  let drawing = try: nimaki.render(text, RenderOptions(fontSize: some(15.0)))
+                except CatchableError as e: raiseAssert bad & "nimaki cannot draw it: " & e.msg & "\n" & text
+  let size = " 0 " & $wide & " " & $drawing.height.int & "\" width=\"" & $wide & "\""
+  doAssert "viewBox=\"0" & size in drawing.svg, bad & "nimaki draws another width now: look at `wide`, `cut` and `.plain` in theme.nim"
+  result = drawing.svg.replace("viewBox=\"0" & size, "viewBox=\"" & $cut & " 0 " & $keep & " " & $drawing.height.int & "\" width=\"" & $keep & "\"")
+  result = result.replace("class=\"pele pele-timeline\"", "class=\"pele pele-timeline plain\"")
+  for (mark, name) in [("■", "square"), ("◆", "diamond"), ("○", "ring")]:
+    result = result.replace("pele-period\" data-id=\"" & mark & " ", "pele-period is-" & name & "\" data-id=\"").replace(">" & mark & " ", ">")
+  doAssert result.count("pele-period is-") == result.count("pele-period"), bad & "every year needs its mark before it: ■, ◆ or ○"
+
+template nbTimeline*(text: string, caption = "") =
+  ## A timeline written as Mermaid text and drawn by nimaki as a plain line that fits a phone. Its first line is
+  ## `timeline TD`, then one line for each event: a mark, a year, a name and a phrase, `■ 1956 : Fortran<br>DIMENSION`.
+  ## The mark is a square (■), a diamond (◆) or a ring (○), and the caption says what each means. No `section`.
+  nbSvg plainTimeline(text), caption
   nbFold "The Mermaid text of this diagram":
     nbText "```mermaid\n" & text.strip & "\n```\n"
 

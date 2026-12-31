@@ -315,11 +315,12 @@ Every picture stands in a frame with its number and a caption, and takes its col
 | made by a few lines of Nim, such as `draw(a)` for an array | `nbFigure` | the lines that made it |
 | SVG text that the page has made already, such as a chart | `nbSvg` | nothing, or how it was made (`nbHowMade`), folded |
 | a diagram written as Mermaid text | `nbMermaid` | its text, folded |
+| a timeline written as Mermaid text | `nbTimeline` | its text, folded |
 | a program that answers when it is pressed | `nbInteractive` | how it was made, folded |
 
 What belongs to a picture is joined to it, with no gap and one border around: the code that made it, or a fold with its text or how it was made. Code and what it prints are joined in the same way.
 
-The four share one count, from the top of the page to the bottom. Each block asks for the next number when the page is built, writes it before the caption, and
+They share one count, from the top of the page to the bottom. Each block asks for the next number when the page is built, writes it before the caption, and
 gives the figure an address, such as `#figure-3`. Nobody types a number, so with a new figure in the middle of a page the later ones move by one. Tables, formulas and
 code that prints text have no number.
 
@@ -353,6 +354,13 @@ nbMermaid """flowchart LR
   B[blocks.nim] --> P[every page]
   S --> P
 """, "Where the look of a page comes from."
+
+nbText "A timeline is Mermaid text too, drawn as a plain line that fits a phone (`nbTimeline`). The mark is typed before the year: ■, ◆ or ○."
+nbTimeline """timeline TD
+  ■ 1960 : A square<br>one kind of event
+  ◆ 1970 : A diamond<br>another kind
+  ○ 1980 : A ring<br>everything else
+""", "The three marks of a timeline."
 
 nbText: &"""
 ## Figures you can press
