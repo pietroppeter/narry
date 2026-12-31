@@ -1226,7 +1226,9 @@ example "nimony/program"
 
 say """
 Nimony does not look where nimble installs, so it needs a copy of the repository
-(`git clone https://github.com/pietroppeter/narry`) and its path: `nimony c -r --path:narry/src hello.nim`. A program that would rather stop
+(`git clone https://github.com/pietroppeter/narry`) and its path: `nimony c -r --path:narry/src hello.nim`. We test with Nimony """ & pin.nimonyVersion & """,
+which [Nimony's site](https://nimony.org/download.html) has ready to download. `nimony n` in place of `nimony c` needs no C compiler and builds sooner,
+but work on large arrays takes two to three times as long, and a matrix product 30 times or more. A program that would rather stop
 at the first failure than mark its procedures is built with `-d:narryStop`. A module with many
 procedures can say it once: `{.push raises: ArrayError.}` after its imports marks every procedure under it, until `{.pop.}`. The page
 [Nim 2 and Nimony](../two-compilers/) keeps every difference found between the two.

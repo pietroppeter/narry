@@ -68,7 +68,7 @@ page. It began as [narry](https://github.com/pietroppeter/narry)'s, without what
 ## Setup
 
 - In a fresh checkout or sandbox, run `sh tools/setup.sh` first: Nim, PCRE, the pages' dependencies at the commits of `deps.lock` (into `deps/`,
-  not committed; `nim.cfg` puts them on the path) and the pinned Nimony (about five minutes the first time; `--no-nimony` skips it). Safe to rerun.
+  not committed; `nim.cfg` puts them on the path) and the pinned Nimony (`tools/nimony.sh`: a download of seconds; `--no-nimony` skips it). Safe to rerun.
 - narry is a dependency of the pages: it draws the arrays of `nbFigure`.
 - Network: GitHub is enough. If a step needs another host, ask Pietro for it by its exact name, and carry on meanwhile.
 
@@ -78,7 +78,7 @@ page. It began as [narry](https://github.com/pietroppeter/narry)'s, without what
 src/@NAME@.nim           the entry point; src/@NAME@/ the library
 tests/                  tests; tests/all.nim runs them all
 reference/PIN           what the library is built with and measured against
-tools/                  setup.sh, nimonytest.sh, links.nim, drift.nim, agentfiles.nim, humandecisions.nim
+tools/                  setup.sh, nimony.sh, nimonytest.sh, links.nim, drift.nim, agentfiles.nim, humandecisions.nim
 docs/                   the site: every page is a nimib notebook, built by Nim 2
   all.nim               builds every page; a new page adds its import here, a post nothing
   library.nim           whose site this is: name, address, the pin, what the framework pages say about this library alone

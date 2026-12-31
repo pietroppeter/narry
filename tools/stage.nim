@@ -17,7 +17,7 @@ const
     "docs/look.nim", "docs/changelog.nim", "docs/changelog_app.nim", "docs/changes.nim", "docs/figures", "docs/playground/pyeditor.nim", "docs/playground/pyworker.nim",
     "docs/data/human_decisions/classes.yaml",
     "docs/assets/fonts", "docs/assets/katex", "docs/assets/review.js", "docs/assets/talk.js", "docs/assets/REVIEW_VERSION",
-    "tools/setup.sh", "tools/nimonytest.sh", "tools/links.nim", "tools/drift.nim", "tools/agentfiles.nim", "tools/humandecisions.nim", "tools/pagetext.nim",
+    "tools/setup.sh", "tools/nimony.sh", "tools/nimonytest.sh", "tools/links.nim", "tools/drift.nim", "tools/agentfiles.nim", "tools/humandecisions.nim", "tools/pagetext.nim",
     ".github/actions/nim/action.yml", ".claude/skills/nimib-review/SKILL.md", ".claude/skills/fresh-reader/SKILL.md", ".claude/skills/clear-post/SKILL.md",
     "deps.lock", "nim.cfg", "config.nims", "LICENSE"]
   renamed = [("library.nimble", "@NAME@.nimble"), ("src/library.nim", "src/@NAME@.nim"), ("src/library/", "src/@NAME@/"),
@@ -68,7 +68,8 @@ proc main() =
   let today = now().utc
   let filled = {"@NAME@": name, "@OWNER@": (if owners.len > 0: owners[0] else: "pietroppeter"), "@WHAT@": what, "@COMMIT@": commit.strip,
                 "@ISO@": today.format("yyyy-MM-dd"), "@DAY@": today.format("d MMM yyyy"),
-                "@NIM@": pinned("NIM"), "@NIMONY@": pinned("NIMONY"), "@NIMONY_DATE@": pinned("NIMONY_DATE")}
+                "@NIM@": pinned("NIM"), "@NIMONY@": pinned("NIMONY"), "@NIMONY_DATE@": pinned("NIMONY_DATE"),
+                "@NIMONY_VERSION@": pinned("NIMONY_VERSION"), "@NIMONY_RELEASE@": pinned("NIMONY_RELEASE")}
 
   var nCopied, nWritten = 0
   proc put(source, target: string) =

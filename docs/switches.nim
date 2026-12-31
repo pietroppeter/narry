@@ -77,7 +77,7 @@ JavaScript, but it is not a page. A test in a headless browser is a step of the
 [roadmap](../roadmap/).
 
 Nimony on JavaScript is not in the list: decision 0008 asks for Nim 2's `nim js`, and Nimony's
-own JavaScript backend was not tried.
+own JavaScript backend does not compile the library as it is ([why](../two-compilers/#targets)).
 """, nkWarning, "Not tested")
 
 nbText: """

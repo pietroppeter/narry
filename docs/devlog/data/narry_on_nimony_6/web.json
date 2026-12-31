@@ -1,0 +1,235 @@
+{
+ "about": "The 46 test files of narry compiled by Nimony 6.0.0 to WebAssembly (nimony w) and to JavaScript (nimony j) and run by Node, by web.sh, 31 December 2026. A file that does not pass has the first error.",
+ "rows": [
+  [
+   "test_attributes",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_backends",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_casting",
+   "jorogumo: internal: temporary plan mismatch in `n_casts_0_tes7h07pm_28` [sret] (planned 8, asked 0) 308:8 309:",
+   "jorogumo: internal: temporary plan mismatch in `n_casts_0_tes7h07pm_28` [sret] (planned 8, asked 0) 308:8 309:"
+  ],
+  [
+   "test_complex",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_copies",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_decompositions",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_dlpack",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_draw",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_dtypes",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_elementwise",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_factors",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_first_lines",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_fits",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_float32",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_formulas",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_fourier",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_functions",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_half_the_digits",
+   "jorogumo: internal: temporary plan mismatch in `n_testDefaults_0_tesj9bdp71_37` [sret] (planned 4, asked 0) 0:",
+   "jorogumo: internal: temporary plan mismatch in `n_testDefaults_0_tesj9bdp71_37` [sret] (planned 4, asked 0) 0:"
+  ],
+  [
+   "test_identities",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_indexing",
+   "jorogumo: internal: temporary plan mismatch in `n_recording_0_tesx0g0u9_20` [sret] (planned 8, asked 0) 1022:8",
+   "jorogumo: internal: temporary plan mismatch in `n_recording_0_tesx0g0u9_20` [sret] (planned 8, asked 0) 1022:8"
+  ],
+  [
+   "test_linalg",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_linear_models",
+   "jorogumo: internal: temporary plan mismatch in `n_floatOf_1_flo3nmwhj1_2922` [sret] (planned 4, asked 0) 0:2 1",
+   "jorogumo: internal: temporary plan mismatch in `n_floatOf_1_flo3nmwhj1_2922` [sret] (planned 4, asked 0) 0:2 1"
+  ],
+  [
+   "test_logistic_regression",
+   "jorogumo: internal: temporary plan mismatch in `n_floatOf_1_flo3nmwhj1_1255` [sret] (planned 4, asked 0) 0:2 1",
+   "jorogumo: internal: temporary plan mismatch in `n_floatOf_1_flo3nmwhj1_1255` [sret] (planned 4, asked 0) 0:2 1"
+  ],
+  [
+   "test_nan",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_one_loop",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_open",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_operators",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_optimize",
+   "jorogumo: internal: temporary plan mismatch in `n_floatOf_1_flo3nmwhj1_1884` [sret] (planned 4, asked 0) 0:2 1",
+   "jorogumo: internal: temporary plan mismatch in `n_floatOf_1_flo3nmwhj1_1884` [sret] (planned 4, asked 0) 0:2 1"
+  ],
+  [
+   "test_orders",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_pieces",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_random",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_referee",
+   "jorogumo: internal: temporary plan mismatch in `n_held_0_con0ljxz8_2327` [sret] (planned 8, asked 0) 0:8 1:8 2",
+   "jorogumo: internal: temporary plan mismatch in `n_held_0_con0ljxz8_2327` [sret] (planned 8, asked 0) 0:8 1:8 2"
+  ],
+  [
+   "test_reuse",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_scipy_elementwise",
+   "jorogumo: internal: temporary plan mismatch in `n_floatOf_1_flo3nmwhj1_4250` [sret] (planned 4, asked 0) 0:2 1",
+   "jorogumo: internal: temporary plan mismatch in `n_floatOf_1_flo3nmwhj1_4250` [sret] (planned 4, asked 0) 0:2 1"
+  ],
+  [
+   "test_scipy_linalg",
+   "jorogumo: internal: temporary plan mismatch in `n_floatOf_0_flo3nmwhj1_2901` [sret] (planned 4, asked 0) 0:2 1",
+   "jorogumo: internal: temporary plan mismatch in `n_floatOf_0_flo3nmwhj1_2901` [sret] (planned 4, asked 0) 0:2 1"
+  ],
+  [
+   "test_shapes",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_short_rows",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_systems",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_tape",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_triangles",
+   "jorogumo: internal: temporary plan mismatch in `n_floatOf_0_flo3nmwhj1_3700` [sret] (planned 4, asked 0) 0:2 1",
+   "jorogumo: internal: temporary plan mismatch in `n_floatOf_0_flo3nmwhj1_3700` [sret] (planned 4, asked 0) 0:2 1"
+  ],
+  [
+   "test_two_compilers",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_vectorize",
+   "RuntimeError: null function or function signature mismatch",
+   "FTAB[0] = () => { throw new Error(\"nil function pointer\"); };"
+  ],
+  [
+   "test_version",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_views",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_wide",
+   "passes",
+   "passes"
+  ],
+  [
+   "test_withnumbers",
+   "passes",
+   "passes"
+  ]
+ ]
+}

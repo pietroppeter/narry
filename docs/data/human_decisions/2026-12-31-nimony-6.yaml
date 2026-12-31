@@ -1,0 +1,9 @@
+# narry moves to Nimony 6.0.0.
+- at: 2026-12-30 08:18
+  phase: 7
+  about: dependencies
+  context: "Release 0.3.1 was being prepared, and Nimony 6.0.0, its first stable release, had just come out."
+  decision: "Update to Nimony 6.0.0 before the release, and say in a post what changed in it and what that means for narry."
+  kind: steer
+  weight: own
+  source: BzvD9TbgPPpv4hvDu6qezL

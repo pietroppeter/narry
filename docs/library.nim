@@ -18,7 +18,7 @@ const
 type Pin* = object
   ## What narry is measured against: `reference/PIN`, read when the pages are compiled, so
   ## every page shows the same pin (in its footer) and a new pin is one file to change.
-  arrayApi*, numpy*, scipy*, scikitLearn*, nim*, nimony*, nimonyDate*: string
+  arrayApi*, numpy*, scipy*, scikitLearn*, nim*, nimony*, nimonyDate*, nimonyVersion*: string
 
 proc readPin(text: string): Pin =
   for line in text.splitLines:
@@ -32,6 +32,7 @@ proc readPin(text: string): Pin =
     of "NIM": result.nim = kv[1]
     of "NIMONY": result.nimony = kv[1]
     of "NIMONY_DATE": result.nimonyDate = kv[1]
+    of "NIMONY_VERSION": result.nimonyVersion = kv[1]
     else: discard
 
 const pin* = readPin(staticRead("../reference/PIN"))
@@ -41,14 +42,17 @@ const
   nimonyUrl* = "https://github.com/nim-lang/nimony"
 
 func shortNimony*(p: Pin): string = p.nimony[0 ..< min(7, p.nimony.len)]
+func nimonyName*(p: Pin): string =
+  ## Which Nimony, in Markdown: its version when the pin is a release, or else its commit.
+  if p.nimonyVersion.len > 0: p.nimonyVersion else: "at `" & p.shortNimony & "`"
 func link*(p: Pin): string =
   ## The pin in a sentence, as Markdown.
   "the [Array API standard](" & arrayApiUrl & p.arrayApi & "/) " & p.arrayApi & ", NumPy " & p.numpy &
-    ", Nim " & p.nim & " and [Nimony](" & nimonyUrl & "/tree/" & p.nimony & ") at `" & p.shortNimony & "`"
+    ", Nim " & p.nim & " and [Nimony](" & nimonyUrl & "/tree/" & p.nimony & ") " & p.nimonyName
 
 const
   measuredAgainst* = "Measured against the [Array API standard](" & arrayApiUrl & pin.arrayApi & "/) " & pin.arrayApi & " and NumPy " & pin.numpy &
-    ", on Nim " & pin.nim & " and [Nimony](" & nimonyUrl & "/tree/" & pin.nimony & ") at `" & pin.shortNimony & "` (" & pin.nimonyDate &
+    ", on Nim " & pin.nim & " and [Nimony](" & nimonyUrl & "/tree/" & pin.nimony & ") " & pin.nimonyName & " (" & pin.nimonyDate &
     "). Programs written with it are measured against scikit-learn " & pin.scikitLearn & " and SciPy " & pin.scipy & "."
     ## the first line of every page's footer, in Markdown
   whoMakesIt* = "narry is an independent experiment by Pietro Peterlongo with Claude. It is not affiliated with " &

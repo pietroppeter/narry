@@ -1,0 +1,6 @@
+{
+ "about": "Seconds, one run each, on the machine of speed.json, 31 December 2026, Nimony 6.0.0. A build starts with nothing compiled before, Nimony's own library included, and has no -d:release. `c` goes through gcc, `n` writes the machine code itself. The small program is guide/nimony.nim.",
+ "tests": {"build c": 52.8, "build n": 30.8, "run c": 6.6, "run n": 15.5},
+ "small program": {"build c": 8.8, "build n": 5.6},
+ "nimony": {"download and unpack": 1.6, "megabytes": 13.0}
+}

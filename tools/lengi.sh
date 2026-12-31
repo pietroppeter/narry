@@ -18,7 +18,7 @@ jobs="${JOBS:-$(nproc 2>/dev/null || sysctl -n hw.ncpu)}"
 lengi="$here/deps/lengi"
 
 [ -x "$nimonyHome/bin/nimony" ] || { echo "ERROR nimony not found: run sh tools/setup.sh, or set NIMONY_HOME"; exit 2; }
-built="$commit $(git -C "$nimonyHome" rev-parse HEAD)"
+built="$commit $(sh "$here/tools/nimony.sh" --which)"
 if [ "$(cat "$lengi/built" 2>/dev/null || true)" != "$built" ]; then
   echo "building lengi $commit in deps/lengi (half a minute)"
   [ -d "$lengi/.git" ] || git clone -q https://github.com/MojzisekJan/lengi "$lengi"

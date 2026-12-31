@@ -93,7 +93,7 @@ A coding agent can also install the guide for agents. In Claude Code: `claude pl
 ## Working on it
 
 ```sh
-sh tools/setup.sh         # Nim, the pages' dependencies, and the pinned Nimony (built from source)
+sh tools/setup.sh         # Nim, the pages' dependencies, and the pinned Nimony
 nim r tests/all.nim       # the tests on Nim
 sh tools/nimonytest.sh    # the tests on Nimony
 nim js -d:nodejs -r tests/all.nim   # the tests on JavaScript (needs Node)

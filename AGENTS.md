@@ -287,6 +287,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   `supports`). A test asserts a failure with `fails(expression)`, and its body is a procedure
   marked `canFail`, called inside a `try` (`tests/test_backends.nim` shows how).
 - A failure of the numbers, where the call was right, is `failNoAnswer(message)`, which raises `NoAnswerError`, an `ArrayError` too (decision 0126): no inverse, not positive, did not settle. Everything else is a plain `fail(message)`.
+- `NIMONY_COMMAND=n sh tools/nimonytest.sh` runs the tests in half a minute, without a C compiler: Nimony writes the machine code itself. CI runs both.
 - Run the tests on Nimony both ways before pushing a change to what can fail:
   `sh tools/nimonytest.sh` and `NIMONY_FLAGS=-d:narryStop sh tools/nimonytest.sh`.
 - **A backend answers a few requests, and the functions are written with them.** Beyond
@@ -811,15 +812,15 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   the test of the fast one computes the same thing both ways and compares.
 - **The Nimony pin is kept fresh** (decision 0081; Pietro, 25 December 2026). It moves with every release, and
   when a phase opens. Nimony changes every day, and a difference that is gone is code we can remove. How:
-  1. Build the newest commit beside the pinned one: clone Nimony into a folder and run `nim c -r src/hastur/hastur build all`
-     there (about four minutes). Every tool here uses the one in `$NIMONY_HOME`.
+  1. Put the newest release beside the pinned one: change the four `NIMONY` lines of `reference/PIN`, then `NIMONY_HOME=<folder> sh tools/nimony.sh`. Every tool
+     here uses the one in `$NIMONY_HOME`. The pin is a release since 6.0.0 (decision 0137): Nimony promises that what compiles with one release of the 6 line compiles
+     with the next. `sh tools/nimony.sh --build` builds a commit that has no download, in about ten minutes.
   2. `NIMONY_HOME=<folder> nim r tools/differences.nim` asks both compilers every program of `reference/differences/` again
      (a minute) and prints the answers that changed. For each: its row in `docs/data/two_compilers.json`, the code that
      worked around it, then `--update` to write the new answer. A difference that is gone leaves with its program.
   3. Run what CI runs on Nimony with that `NIMONY_HOME`, and a benchmark on both. Empty `nimcache/` between two compilers.
   4. If something breaks and has no clean way around, take the newest commit that works, and say what broke in the post.
-  5. Tell a thread that is measuring speed before merging. Change `NIMONY` and `NIMONY_DATE` in `reference/PIN`, and the commit in the setup
-     script of the cloud environment, which Pietro approves.
+  5. Tell a thread that is measuring speed before merging. Change the release and the commit in the setup script of the cloud environment too, which Pietro approves.
 - **A compatibility piece is checked too when the pin moves**: one that upstream now has is removed (it becomes an
   ambiguous call otherwise). A new difference gets its program in `reference/differences/` in the pull request that finds it.
 - **What could go upstream is on the page *Upstream debt*** (decision 0082; `docs/data/upstream.json`), by the project it could go to. A pull request
@@ -837,16 +838,16 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
 
 - In a fresh checkout or sandbox, run `sh tools/setup.sh` first. It installs what is missing
   (Nim from GitHub nightlies, PCRE for the pages), clones the pages' dependencies (nimib, tabelline, nimaki,
-  yammy and what they need) at the commits of `deps.lock` into `deps/` (not committed; `nim.cfg` puts them on the path) and builds the
-  Nimony of `reference/PIN` into `~/.local/nimony` (about six minutes the first time). Safe to
+  yammy and what they need) at the commits of `deps.lock` into `deps/` (not committed; `nim.cfg` puts them on the path) and puts the
+  Nimony of `reference/PIN` in `~/.local/nimony` (`tools/nimony.sh`, a download of seconds). Safe to
   rerun. `--no-nimony` skips Nimony, when only the pages are needed.
 - `nim r tests/all.nim` runs the tests on Nim, `sh tools/nimonytest.sh` on Nimony,
   `nim js -d:nodejs -r tests/all.nim` on JavaScript.
   `nim r docs/all.nim` builds every page. The HTML is not committed: CI builds it and deploys
   `docs/` to GitHub Pages from `main`.
 - To change a dependency of the pages, change its commit in `deps.lock` (and `nim.cfg` for a new
-  one), rerun the setup, build the pages. To move Nimony, change `NIMONY` and `NIMONY_DATE` in
-  `reference/PIN`, in a pull request of its own.
+  one), rerun the setup, build the pages. To move Nimony, change its lines in
+  `reference/PIN`, in a pull request of its own (*Writing for two compilers* says how).
 - `uv run tools/reference.py`, `uv run tools/chains.py`, `uv run tools/orders.py`, `uv run tools/formulas.py`, `uv run tools/fits.py`, `uv run tools/decompositions.py` and `uv run tools/coverage.py` need uv, and pypi.org for NumPy.
   Only a step that adds cases or moves the pin runs them.
 - Network: GitHub is enough (and pypi.org, for the two Python scripts). If a step needs another host, ask Pietro for it by its
@@ -936,7 +937,7 @@ examples/               programs written with narry, a folder per library they f
 formulas/               real formulas: formulas.nim (in narry), formulas.json (in NumPy, written by tools/formulas.py)
 guide/                  the examples of the user guide: a program per section, and what each example prints (.txt)
 skills/narry/           the skill for agents that use narry, and the cases it is tried on; .claude-plugin/ lets an agent install it
-tools/                  setup.sh, nimonytest.sh, onelooptest.sh, links.nim, drift.nim, sync_review.sh
+tools/                  setup.sh, nimony.sh, nimonytest.sh, onelooptest.sh, links.nim, drift.nim, sync_review.sh
   reference.py          asks NumPy and writes reference/values/ (uv)
   reference_complex.py  the cases of complex numbers, run by reference.py in a process of its own
   chains.py             asks NumPy and writes reference/chains.nim (uv)
