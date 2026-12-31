@@ -1313,7 +1313,7 @@ const visitScript = when plausibleSite.len == 0: "" else: """<!-- Privacy-friend
   document.head.appendChild(s);
 })();
 </script>"""
-  ## At the end of the head of every page: Plausible's script, which counts a visit without cookies (decision 0139).
+  ## At the end of the head of every page: Plausible's script, which counts a visit without cookies (decision 0140).
 
 func headOther(blk: JsonNode, nb: Nb): string = visitScript
   ## What the site adds to nimib's head: the partial `head_other`, the name that nimib's own sites use for it.

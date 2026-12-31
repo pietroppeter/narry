@@ -41,6 +41,9 @@ proc records(): seq[Record] =
   for path in walkFiles(docsDir / "decisions" / "*.md"):
     result.add readRecord(path)
   result.sort(proc (a, b: Record): int = cmp(a.number, b.number))
+  for i in 1 .. result.high:
+    doAssert result[i].number != result[i - 1].number,
+      "two decision records have the number " & result[i].number & ": give the later one the next free number"
 
 func heading*(r: Record): string = r.number & " " & r.title
 
