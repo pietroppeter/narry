@@ -10,9 +10,11 @@ const docs = path.join(import.meta.dirname, '..', 'docs'), shots = process.argv[
 const pages = [['index.html', 'docs/index.nim'], ['review-a-page/index.html', 'docs/reviewing.nim'], ['look/index.html', 'docs/look.nim'],
                ['devlog/talk-about-a-page/index.html', 'docs/devlog/talk_about_a_page.nim'], ['api/index.html', 'docs/api.nim']];
 const browser = await chromium.launch();
+// the pages are checked side by side and would share the computer's clipboard: each gets one of its own
+const ownClipboard = () => Object.defineProperty(navigator, 'clipboard', { value: { writeText: async text => { window.copied = text; } } });
 
 async function check([file, source], colorScheme) {
-  const context = await browser.newContext({ ...devices['iPhone 13'], colorScheme, permissions: ['clipboard-read', 'clipboard-write'] });
+  const context = await browser.newContext({ ...devices['iPhone 13'], colorScheme });
   const page = await context.newPage(), errors = [], where = file + ', ' + colorScheme;
   page.on('pageerror', e => errors.push(e.message));
   const button = '.masthead [data-bubble-star]', does = what => `.bs-bar [data-do="${what}"]`;
@@ -22,6 +24,7 @@ async function check([file, source], colorScheme) {
     const purple = getComputedStyle(probe).color; probe.remove();
     return { line: style('.bs-icon > *', 'stroke'), inside: style('.bs-icon > *', 'fill'), beside: style('.repo', 'color'), behind: style('.review', 'backgroundColor'), purple };
   });
+  await page.addInitScript(ownClipboard);
   await page.goto('file://' + path.join(docs, file));
   assert.match(await page.textContent('[data-bubble-star-revision], .bs-line'), /^Page revision \d+/, where);
   assert.equal(await page.isVisible('.bs-bar'), false, where + ': closed, nothing floats');
@@ -41,7 +44,7 @@ async function check([file, source], colorScheme) {
   await page.waitForTimeout(150);
   await page.tap(does('add')); await page.keyboard.type('Clearer words here.'); await page.tap('.bs-head [data-do="done"]');
   await page.tap(does('export')); await page.waitForTimeout(150);
-  const out = await page.evaluate(() => navigator.clipboard.readText());
+  const out = await page.evaluate(() => window.copied);
   assert.match(out, /format: bubble-star\/1/, where); assert.ok(out.includes(`source: "${source}"`), out); assert.match(out, /Clearer words here\./);
   if (file.startsWith('devlog') || file.startsWith('review')) assert.match(out, /, section \d/, where + ': the number of the section');
   await page.tap(button); assert.equal(await page.isVisible('.bs-bar'), false, where);
@@ -51,14 +54,15 @@ async function check([file, source], colorScheme) {
 
 /** A comment kept by the review mode the pages had until 31 December 2026, and never copied: it is in the export. */
 async function oldComment() {
-  const context = await browser.newContext({ ...devices['iPhone 13'], permissions: ['clipboard-read', 'clipboard-write'] }), page = await context.newPage();
+  const context = await browser.newContext({ ...devices['iPhone 13'] }), page = await context.newPage();
+  await page.addInitScript(ownClipboard);
   await page.addInitScript(() => {
     localStorage.setItem('bubble-star-explained', '1');
     localStorage.setItem('nimib-review:docs/reviewing.nim@v3', JSON.stringify([{ id: '1', quote: '', prefix: '', suffix: '', section: null, text: 'From before.', at: '2026-12-30T10:00:00Z' }]));
   });
   await page.goto('file://' + path.join(docs, 'review-a-page/index.html')); await page.tap('.masthead [data-bubble-star]');
   await page.tap('.bs-bar [data-do="export"]'); await page.waitForTimeout(150);
-  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /From before\./, 'a comment written before comes along');
+  assert.match(await page.evaluate(() => window.copied), /From before\./, 'a comment written before comes along');
   await context.close();
 }
 
