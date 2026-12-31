@@ -80,6 +80,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   phase it belongs to, not to the one under way, unless the milestone needs it. A step of a later phase that is
   done early moves to the phase it was done in, and the later phase's goal and milestone are looked at again: they may be
   about something else by then (Pietro, 26 December 2026). Only the research a phase starts from stays with it.
+- **After a release, what comes up by itself goes into a phase of its own from the first day** (the look back at phase 7): the small things somebody notices while using what was released. It ends with a patch release and a short milestone post, and it needs no plan step, because nobody planned it.
 - **A decision that changes what a planned step will do rewrites that step** in the same pull request (the look back at phase 4: a step that was to borrow fast code kept its text for most of a day after decision 0093 chose to borrow nothing).
 - **No step collects leftovers.** What a step leaves undone is written into the step that will
   build it, or becomes a step of its own with a *done when* (the look back at phase 1).
@@ -428,7 +429,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   `docs/devlog/data/where_a_fit_spends_its_time/watch.nim` (its first comment says how): it times every request, on C and on JavaScript.
 - **Errors of memory are looked for with lengi** (the post *A memory checker, and the bytes a failure kept*): `sh tools/lengi.sh` runs every test file under it, on Nim 2, on Nimony, and the library as C uses it.
   Run it before a release and after a change to code that handles memory (`numbers.nim`, `rows.nim`, `owners.nim`, `capi.nim`, `linked.nim`, a walk or a view), first on the files that touch it: `sh tools/lengi.sh nim reuse views`. An `ERROR`
-  is a bug to fix, not to mark. The script holds lengi's commit: read what changed in lengi before moving it. On Nimony no other tool sees inside the allocator.
+  is a bug to fix, not to mark. The script holds lengi's commit: read what changed in lengi before moving it. On Nimony no other tool sees inside the allocator. With Nimony 6.0.0 the lengi of the script says UNSUPPORTED for the tests that print a float (31 December 2026): run those with an older Nimony in `NIMONY_HOME`, or move lengi to a commit after `70ec79d`, once somebody has read what changed.
   On Nim 2 CI also runs the tests under AddressSanitizer on every push: `sh tools/asan.sh tests/test_reuse.nim` does the same for one file. In its report, the first line with `src/narry/` is where to look.
 - **A call that can fail has a line of its own**, never between the brackets of a `ref object`'s constructor: `let made = f()`, then `Array(cpu: made)`. Nim 2 loses the new object when `f` fails.
 - **Pieces of memory are counted** (`tests/test_pieces.nim`, Nim 2 on C): a new array is six, a view four. A change that

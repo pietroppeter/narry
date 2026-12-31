@@ -15,3 +15,11 @@
   kind: steer
   weight: own
   source: BzvD9TbgPPpv4hvDu6qezL
+- at: 2026-12-31 04:08
+  phase: 7
+  about: roadmap
+  context: "Release 0.3.1 had been waiting since 29 December."
+  decision: "It is made now, after the move to Nimony 6.0.0, and the post on 0.3 is brought up to date with it."
+  kind: steer
+  weight: own
+  source: NbvQ3Nf6Z6Cz9xmDBDLYdR

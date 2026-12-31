@@ -1,0 +1,233 @@
+{
+ "about": "The phase A bit of polish on the day it closed: its steps as the roadmap had them, the ones that wait in the next phase, and the commits on main since 0.3.0. Written by phase.py.",
+ "steps": [
+  {
+   "id": "arraymancer-and-numpy",
+   "kind": "performance",
+   "title": "Is Arraymancer slower than NumPy?",
+   "post": "is-arraymancer-slower-than-numpy",
+   "pr": "404",
+   "status": "done"
+  },
+  {
+   "id": "fast-ci",
+   "kind": "tooling",
+   "title": "Fast checks again",
+   "post": "why-the-checks-took-ten-minutes",
+   "pr": "405",
+   "status": "done"
+  },
+  {
+   "id": "effort-page",
+   "kind": "tooling",
+   "title": "The effort of each release",
+   "post": "",
+   "pr": "412",
+   "status": "done"
+  },
+  {
+   "id": "weight-page",
+   "kind": "tooling",
+   "title": "The weight of narry",
+   "post": "",
+   "pr": "428",
+   "status": "done"
+  },
+  {
+   "id": "look-page",
+   "kind": "tooling",
+   "title": "A page about the look, and one set of controls",
+   "post": "one-slider-for-every-figure",
+   "pr": "413",
+   "status": "done"
+  },
+  {
+   "id": "forum-announcement",
+   "kind": "tooling",
+   "title": "Telling the Nim forum",
+   "post": "telling-the-forum",
+   "pr": "",
+   "status": "started"
+  },
+  {
+   "id": "every-quest-in-the-hero",
+   "kind": "tooling",
+   "title": "A square for every side quest at the top of the home page",
+   "post": "a-square-for-every-side-quest",
+   "pr": "421",
+   "status": "done"
+  },
+  {
+   "id": "talk-review",
+   "kind": "tooling",
+   "title": "Talk about a page, in a lighter review mode",
+   "post": "talk-about-a-page",
+   "pr": "426",
+   "status": "done"
+  },
+  {
+   "id": "which-tools-in-nim",
+   "kind": "tooling",
+   "title": "Which tools should be in Nim",
+   "post": "which-tools-should-be-in-nim",
+   "pr": "430",
+   "status": "done"
+  },
+  {
+   "id": "tools-to-nim",
+   "kind": "tooling",
+   "title": "Four tools move to Nim",
+   "post": "which-tools-should-be-in-nim",
+   "pr": "432",
+   "status": "done"
+  },
+  {
+   "id": "films-elsewhere",
+   "kind": "tooling",
+   "title": "The films move to a repository of their own",
+   "post": "the-films-move-out",
+   "pr": "436",
+   "status": "done"
+  },
+  {
+   "id": "clear-posts",
+   "kind": "tooling",
+   "title": "Every post clear to read",
+   "post": "",
+   "pr": "",
+   "status": "started"
+  },
+  {
+   "id": "nimony-6",
+   "kind": "tooling",
+   "title": "narry on Nimony 6.0.0",
+   "post": "narry-on-nimony-6",
+   "pr": "445",
+   "status": "done"
+  },
+  {
+   "id": "architecture-views",
+   "kind": "research",
+   "title": "How to show narry's architecture",
+   "post": "does-c4-fit-a-library",
+   "pr": "447",
+   "status": "done"
+  }
+ ],
+ "next_phase": [
+  {
+   "id": "plan-8",
+   "kind": "plan",
+   "title": "The plan for the first months",
+   "post": "",
+   "pr": "",
+   "status": "planned"
+  },
+  {
+   "id": "python-doors",
+   "kind": "research",
+   "title": "The ways to offer a library to Python",
+   "post": "",
+   "pr": "",
+   "status": "planned"
+  },
+  {
+   "id": "random-new",
+   "kind": "build",
+   "title": "NumPy's newer random numbers",
+   "post": "",
+   "pr": "",
+   "status": "planned"
+  },
+  {
+   "id": "all-forms",
+   "kind": "build",
+   "title": "Every form of a name in narry",
+   "post": "",
+   "pr": "",
+   "status": "planned"
+  },
+  {
+   "id": "page-memory",
+   "kind": "build",
+   "title": "Memory used again in a page",
+   "post": "",
+   "pr": "",
+   "status": "planned"
+  },
+  {
+   "id": "roll-in-a-kernel",
+   "kind": "build",
+   "title": "A roll inside a kernel",
+   "post": "",
+   "pr": "",
+   "status": "planned"
+  },
+  {
+   "id": "loops-in-webassembly",
+   "kind": "build",
+   "title": "The product and the sort of a page, in WebAssembly",
+   "post": "",
+   "pr": "",
+   "status": "planned"
+  },
+  {
+   "id": "only-needed-loops",
+   "kind": "build",
+   "title": "Only the loops a program needs",
+   "post": "",
+   "pr": "",
+   "status": "planned"
+  },
+  {
+   "id": "site-search",
+   "kind": "tooling",
+   "title": "Search on the site",
+   "post": "",
+   "pr": "",
+   "status": "planned"
+  },
+  {
+   "id": "markdown-pages",
+   "kind": "tooling",
+   "title": "Pages in Markdown, with a button to copy them",
+   "post": "",
+   "pr": "",
+   "status": "planned"
+  },
+  {
+   "id": "guide-tried",
+   "kind": "tooling",
+   "title": "The guide for agents, tried by newcomers",
+   "post": "",
+   "pr": "",
+   "status": "planned"
+  },
+  {
+   "id": "shorter-rules",
+   "kind": "tooling",
+   "title": "Shorter rules for agents",
+   "post": "",
+   "pr": "",
+   "status": "planned"
+  },
+  {
+   "id": "architecture-page",
+   "kind": "tooling",
+   "title": "A page that shows how narry is built up",
+   "post": "",
+   "pr": "",
+   "status": "planned"
+  },
+  {
+   "id": "gpu-with-library",
+   "kind": "build",
+   "title": "The GPU backend with the ready-made library",
+   "post": "",
+   "pr": "",
+   "status": "planned"
+  }
+ ],
+ "commits": 47,
+ "library": 2
+}

@@ -1,9 +1,10 @@
 ## devlog: 28 Dec 2026 03:08 release.3 | narry 0.3: the complete library | What happened in the day and a half after 0.2: the whole standard, one version for Nim and for Python, a GPU, functions of your own, and a snow globe to shake.
 ## kind: release
-import std/[json, math, os, strformat, strutils]
+import std/[algorithm, json, math, os, strformat, strutils]
 import nimib
 import ../blocks, ../benchmarks
-import narry except round
+import narry except round, sort
+import narry/draw
 
 nbInit
 nb.usePost(toc = false)     # what is new comes first, then the contents
@@ -19,6 +20,17 @@ const speeds = docsDir / "devlog" / "data" / "how_fast_is_narry"
 let (cloud, mac) = (readBench(speeds / "whole_cloud.json"), readBench(speeds / "whole_mac.json"))
 let gpuTimes = parseFile(docsDir / "devlog" / "data" / "arrays_on_a_gpu_from_python" / "mac.json")["ms"]
 proc gpuMs(where, what: string): string = wholeNumber(gpuTimes[where][what].getFloat)
+let arraymancer = parseFile(docsDir / "devlog" / "data" / "is_arraymancer_slower_than_numpy" / "ways.json")["times"]
+proc viaNarry(way: string): string =
+  ## The geometric mean, over the programs of that post, of the time of `way` divided by NumPy's on one core: the medians of the passes.
+  proc median(name, program: string): float =
+    var passes = arraymancer[name][program].to(seq[float])
+    passes.sort
+    (passes[(passes.len - 1) div 2] + passes[passes.len div 2]) / 2
+  var logs = 0.0
+  doAssert arraymancer[way].len == 14
+  for program in arraymancer[way].keys: logs += ln(median(way, program) / median("numpy", program))
+  short(exp(logs / float(arraymancer[way].len)))
 proc typical(b: Bench; way: string; dtype = "float64"): string = short(b.wholeTypical((way, dtype, "numpy", "", "")))
 
 nbText: &"""
@@ -47,6 +59,36 @@ The whole list is in the [changelog](https://github.com/pietroppeter/narry/blob/
 nbToc("Contents", true)
 
 nbText: &"""
+## 0.3.1, three days later: a tidier picture, and less time with Arraymancer
+
+This page is about 0.3.0. Three days after it, 0.3.1 brought a few improvements. No name changed, so a program written for 0.3.0 needs no edit:
+
+```sh
+nimble install narry
+```
+
+```sh
+uv add narry
+```
+
+**Arrays side by side stand on one line.** narry can draw arrays, and `drawBeside` makes one picture of several, with signs between them, such as *a column + a row = a table*. In 0.3.0 the signs stood too near the array on their right, a low array hung from the top of the picture, and the name of the axis over an array of one column was cut. Now each array and each sign is in the middle of the line, with the same space on both sides of a sign:
+"""
+
+nbFigure "A column of three numbers plus a row of three is a table of three by three. The faint tiles are numbers that narry repeats without storing them again.":
+  let column = reshape(asarray([0, 10, 20]), [3, 1])
+  let row = asarray([1, 2, 3])
+  drawBeside(@[strided(broadcastTo(column, [3, 3])), strided(broadcastTo(row, [3, 3])),
+               strided(column + row)], @["+", "="], drawOptions())
+
+nbText: &"""
+**Programs that use Arraymancer inside narry are faster on average, with the same answers.** [Arraymancer](https://github.com/mratsim/Arraymancer) is Nim's best known array library, and a program can ask narry to keep its arrays there. For what Arraymancer does not do, narry uses its own code, and 0.3.0 copied the arrays between the two for no reason. It also used a slow loop to add a row to a table. A program built to use several cores started all of them even for ten numbers. The three are corrected. We timed the same fourteen programs as [below](#how-fast-it-is). On one core they took, on average, {viaNarry("bridge")} times as long as NumPy, and now take {viaNarry("bridge mended")} times as long. When Arraymancer may use four cores, and NumPy one, they went from {viaNarry("bridge four")} to {viaNarry("bridge mended four")}. Not every program gained, and one is slower on four cores. The details are in [Is Arraymancer slower than NumPy?](../is-arraymancer-slower-than-numpy/).
+
+**narry is tested on Nimony 6.0.0.** Nimony is the new compiler from which Nim 3 will come, and 6.0.0 is its first stable release. narry works with it and with Nim 2, so you need only one of them. The library needed no change. With this Nimony, a program can also be built without a C compiler, by the command `nimony n`. Building takes less time, but the program usually takes about twice as long to run, and a product of large tables 30 times as long or more ([narry on Nimony 6](../narry-on-nimony-6/)).
+
+**One thing does not work, and did not in 0.3.0.** narry's loops can be compiled with your program, which is what happens by default, or come from a file that is already compiled, the [ready-made library](../../backends/). A Nim program that uses the GPU does not compile with that file. Without it, it does. Python is not affected.
+
+From here on, the page is about 0.3.0.
+
 ## Complete
 
 *Complete* means two things here. Every function of the standard is there, and anybody can install narry with one command, for Nim or for Python, and use it without knowing how it is made.
