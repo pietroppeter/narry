@@ -49,13 +49,16 @@ async function check([file, source], colorScheme) {
   await context.close();
 }
 
-/** A comment kept by the review mode the pages had until 31 December 2026, and never copied. */
+/** A comment kept by the review mode the pages had until 31 December 2026, and never copied: it is in the export. */
 async function oldComment() {
-  const context = await browser.newContext({ ...devices['iPhone 13'] }), page = await context.newPage();
-  await page.addInitScript(() => localStorage.getItem('bubble-star-explained') || (localStorage.setItem('bubble-star-explained', '1'),
-    localStorage.setItem('nimib-review:docs/reviewing.nim@v3', JSON.stringify([{ id: 1, kind: 'comment', quote: 'Bubble Star', before: '', after: '', section: '', anchor: '', note: 'From before.' }]))));
+  const context = await browser.newContext({ ...devices['iPhone 13'], permissions: ['clipboard-read', 'clipboard-write'] }), page = await context.newPage();
+  await page.addInitScript(() => {
+    localStorage.setItem('bubble-star-explained', '1');
+    localStorage.setItem('nimib-review:docs/reviewing.nim@v3', JSON.stringify([{ id: '1', quote: '', prefix: '', suffix: '', section: null, text: 'From before.', at: '2026-12-30T10:00:00Z' }]));
+  });
   await page.goto('file://' + path.join(docs, 'review-a-page/index.html')); await page.tap('.masthead [data-bubble-star]');
-  assert.equal(await page.textContent('.bs-bar [data-do="next"]'), '1', 'a comment written before comes along');
+  await page.tap('.bs-bar [data-do="export"]'); await page.waitForTimeout(150);
+  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /From before\./, 'a comment written before comes along');
   await context.close();
 }
 

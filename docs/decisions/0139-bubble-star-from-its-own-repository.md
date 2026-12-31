@@ -1,6 +1,6 @@
 ---
 title: narry's pages load Bubble Star from its own repository
-domain: The site
+domain: How we work
 status: accepted
 date: 2026-12-31
 ---
