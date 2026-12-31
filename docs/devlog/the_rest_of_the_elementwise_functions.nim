@@ -46,24 +46,32 @@ for f, far in farthest:
   most = max(most, far)
 
 nbText: &"""
-The Array API standard has 67 functions that work item by item. narry had about half. This
+narry is an array library for Nim, written by coding agents and directed by Pietro, its author. It follows
+the Array API standard, a list of functions that array libraries agree on, and takes its values from NumPy.
+The standard has 67 functions that work item by item. narry had about half. This
 step builds the others, for real numbers and for bools: a power, the inverse and hyperbolic
 functions, logarithms, signs, the bits of integers, and `/` between whole numbers. Only
 `conj`, `real` and `imag` are left, which wait for complex numbers.
+
+Most of the new functions call the maths library of C, or of JavaScript in a browser, for each number. The ones
+that need more care are written in Nim, and this post shows them. The Nim examples ran when this
+page was built, and under each is what it printed.
 
 ## The findings, first
 
 - **`-x ^ 2` is not what a Python user expects.** Nim gives the minus to the number first, so
   it is `(-x) ^ 2`. A bell curve copied from Python goes the wrong way up, without an error.
-- **`flags and mask == mask` is the other trap**, and this one now fails with a message that says
-  where the parentheses go.
+- **`flags and mask == mask` is the other trap**: Nim compares first, and only then takes the
+  `and`. narry stops this one with a message that says where the parentheses go.
 - **1.0 divided by 0.1, rounded down, is 9.** Three functions look like one line and are not:
   the division that rounds down, its remainder, and the next float.
-- **NumPy does not agree with itself on {moving.len} of these functions**: on another processor, or with
-  another C library, the last digits move by up to {most} units. The other {still.len} measured are the same
-  bits everywhere, and there narry must give the same bits too.
-- **{nCases} cases pass** for {nFunctions} functions, {nValues} values, on Nim, Nimony and JavaScript. The
-  referee caught one real mistake on the way, in a number near 10 to the -292.
+- **NumPy does not agree with itself on {moving.len} of these functions**: without some of the processor's
+  instructions, or with another C library, an answer moves by up to {most} units in the last place (one unit is the step
+  from a float to the next). We measured {moving.len + still.len} functions that answer with floats. The other {still.len} gave the same
+  bits each time, and there narry must give the same bits too.
+- **{nCases} cases pass** for {nFunctions} functions (all that narry had by then, operators included), {nValues} values, on Nim, Nimony (the second
+  compiler that narry is written for) and JavaScript. A case is a call with the answer that NumPy gave, and the
+  referee is our test that compares narry's answers with those. It caught one real mistake on the way, in [the next float](#the-next-float) of numbers near 10 to the -292.
 
 Everything here can be typed today:
 """
@@ -80,10 +88,10 @@ nbText: """
 ## A power, and the minus in front of it
 
 Python writes a power `**`. Nim lets a library define `**`, but it decides how strong an
-operator is from how it is spelled, and one that starts with `*` is as strong as `*`. Then
+operator is (which one of two goes first) from how it is spelled, and one that starts with `*` is as strong as `*`. Then
 `2 * x ** 2` would be read from the left, as `(2 * x) ** 2`. Nim's own operator is `^`, the
-strongest between two values, so `2 * x ^ 2` squares first, as it should. The survey of
-[How array formulas are written](../how-array-formulas-are-written/) had already pointed there.
+strongest between two values, so `2 * x ^ 2` squares first, as it should. An earlier post that compares
+how libraries spell their operators, [How array formulas are written](../how-array-formulas-are-written/), had already pointed to `^`.
 
 One thing differs from Python. An operator in front of a value (a minus, a `not`) goes before
 *every* operator between two values. Here on Nim's own numbers, with no array in sight:
@@ -128,7 +136,7 @@ an assistant reads before it writes the formula.
 
 With a number as exponent, three powers are not computed as powers. NumPy does the same: 2
 is a product, 0.5 a square root, -1 a division. They are faster, and exact where a general
-power may be off by one digit. The code is what it sounds like:
+power may be off in its last digit. The code is what it sounds like:
 
 ```nim
 proc powerOf(x: Array; n: float): Array {.canFail.} =
@@ -143,10 +151,10 @@ operator here does with a number.
 
 ### A power of whole numbers
 
-Between integers a power is products, and it wraps around as products do. Multiplying 13 times
-to get a 13th power is wasteful. Squaring is better: 13 is 8 + 4 + 1, so the 13th power is the
-8th times the 4th times the 1st, and each of those is the square of the one before. Five
-products instead of twelve:
+Between integers a power is products, and it wraps around as products do. Multiplying a number by itself
+twelve times to get its 13th power is wasteful. Squaring is better: 13 is 8 + 4 + 1, so the 13th power is the
+8th times the 4th times the 1st. Squaring again and again gives the 2nd, the 4th and the 8th. That makes three squares and
+two products, five instead of twelve (the code below does one more, because it starts from 1):
 
 ```nim
 proc powerSigned*(a, b: int64; bits: int): int64 =
@@ -195,7 +203,7 @@ The same words already combined arrays of bools, as in `x > 0 and x < 2`. That l
 parentheses, because in Nim `and` comes *after* a comparison. In Python `&` comes before it,
 and forgetting the parentheses is a mistake every NumPy user has made.
 
-But the price is on the other side. To ask which numbers have the third switch on:
+But the price is on the other side. To ask which numbers have the third switch on, take the `and` with 4, which is `100`, and compare what is left with 4:
 """
 
 nbCode:
@@ -207,8 +215,8 @@ nbCode:
 nbText: """
 Without the parentheses Nim reads `flags and (flags == 4)`: integers beside bools. NumPy's
 rule for that pair is to count true as 1 and go on, so a program would run and answer
-something else. Here the operator refuses the pair, in one small procedure that every one of
-these operators calls first:
+something else. In narry the operator refuses the pair, in one small procedure that `and`, `or`
+and `xor` call first:
 
 ```nim
 proc sameLogic(op: string; d1, d2: DType) {.canFail.} =
@@ -220,9 +228,10 @@ proc sameLogic(op: string; d1, d2: DType) {.canFail.} =
 Who means it calls the function: `bitwiseAnd` mixes the two as NumPy does, and the referee
 checks that it does.
 
-A shift hides one more difference between languages. Moving a row of 8 bits by 8 places or more
-leaves nothing, and NumPy says 0. C calls it undefined, and a processor often moves by the
-remainder instead, so 8 places become none. The kernel checks first:
+A shift hides one more difference between languages. Moving a row of 8 bits to the left by 8 places or more
+leaves nothing, and NumPy says 0. In C, moving a number by as many places as it has bits, or more, is undefined. A processor often divides
+the distance by the number of bits and moves by the remainder, so in a row of 64 bits 64 places become none, and Nim's own `shl` does
+the same. The kernel, the code that computes one number, checks first (`b` is the distance, `bits` the width of the row):
 
 ```nim
 of bBitwiseLeftShift: result = (if b >= uint64(bits): 0'u64 else: wrapUnsigned(a shl b, bits))
@@ -246,8 +255,8 @@ little *more* than a tenth, so it fits into 1.0 nine times, with almost a tenth 
 is 9.99999..., which rounds to the nearest float, 10, before `floor` sees it.
 
 NumPy answers 9, as Python does, and the way there is to take the remainder first. `mod`
-between floats is exact: no digit is lost. What is left after taking it away divides almost
-evenly, and a rounding in that last division is put right by going to the nearest whole number:
+between floats is exact: no digit is lost. `a - rest` is then a multiple of `b`, except that the subtraction may be rounded.
+So dividing it by `b` gives a whole number, or almost. Going to the nearest whole number then puts right what was rounded on the way:
 
 ```nim
 proc floorDivideFloat*(a, b: float; single: bool): float =
@@ -274,13 +283,13 @@ is about the sign of a zero, which the referee also compares.
 
 `nextafter(a, b)` is the float right after `a` on the way to `b`. A C library does it by
 reading the float's 64 bits as an integer and adding one. JavaScript has no such view of a
-number that is cheap and simple, and a `cast` is written another way on each target. A paper
+number that is cheap and simple, and a `cast`, which reads the same bits as another type, is written another way on each target. A paper
 of 2009 by Siegfried Rump, Paul Zimmermann, Sylvie Boldo and Guillaume Melquiond does it with
 one product and one sum.
 
 The idea: the distance from `a` to the next float is between one and two times `a` times 2 to
-the -53. Add a bit more than half of that distance and the sum falls between the two floats,
-nearer to the next one. The computer rounds to the nearest float, and that is the answer:
+the -53. So `a` times 2 to the -53 is at least half of the distance, and at most all of it. Add a tiny bit more than that, and the sum always falls
+nearer to the next float than to `a`. It may go past the next float, but by so little that no other float is nearer. The computer rounds to the nearest float, and that is the answer:
 
 ```nim
 result = size + up * (size * (half64 * (1.0 + 2.0 * half64)))
@@ -296,8 +305,8 @@ nbCode:
 nbText: """
 This works as long as the small product is itself a normal float. Below 2 to the -1022 floats
 lose digits (they are called *subnormal*), so for a tiny `a` the step is computed on a number
-scaled up, and scaled back. **The referee found my mistake here.** I had put the border one
-power of two too low, at 2 to the -970, and just above it the step had lost its last digit. Of
+scaled up, and scaled back. **The referee found my mistake here.** I had put the border between the two ways one
+power of two too low, at 2 to the -970. The product with 2 to the -53 was then about 2 to the -1023, already below 2 to the -1022, and had lost its last digit. Of
 the values NumPy gave for `nextafter`, chosen around the borders of the format, two came back
 wrong. The border is 2 to the -969, and with it all of them are right on the three targets. I would not have
 thought of testing that number by hand, but the list of cases had been written before the
@@ -306,8 +315,8 @@ code, from the places where floats change behaviour.
 ### The logarithm of a sum of exponentials
 
 `logaddexp(a, b)` is `log(exp(a) + exp(b))`, which is how probabilities are added when only
-their logarithms fit in a float. Computed as written it fails for any number above 709, where
-`exp` is infinite. Taking the larger one out of the sum avoids it: the answer is the larger, plus
+their logarithms fit in a float. Computed as written it fails for numbers above about 709, where
+`exp` is infinite, and for two numbers below about -745, where `exp` is 0. Taking the larger one out of the sum avoids it: the answer is the larger, plus
 `log(1 + exp(the difference))`, with a difference that is never positive.
 """
 
@@ -317,8 +326,8 @@ nbCode:
 
 nbText: """
 `log(1 + y)` for a tiny `y` loses `y`, so that part is `log1p`, a function of its own. C and
-JavaScript both have it, Nimony's library has it, and Nim 2's does not. It is borrowed on Nim 2
-in a module for such things, `compat/maths.nim`, with its companion `expm1`. The same module repairs one answer of
+JavaScript both have it, Nimony's library has it, and Nim 2's does not. So on Nim 2 narry calls the one of C or of JavaScript,
+from a module for such things, `compat/maths.nim`, with its companion `expm1` (`exp(x) - 1`). The same module repairs one answer of
 JavaScript: 1 to the power of a NaN is 1 in C and in NumPy, and NaN in a browser.
 
 ## Where a function lives
@@ -334,19 +343,19 @@ of uSinh: result = sinh(a)
 # cpu.nim: the branch that makes the operation a constant, so its loop holds nothing else
 of uSinh:
   const theOp {.inject.} = uSinh
-  body
+  body                       # the loop over the numbers, copied here by a template
 # functions.nim: the public name, with its documentation and an example that runs
 proc sinh*(x: Array): Array {.canFail.} =
   result = apply(uSinh, x)
 ```
 
-The third is there for speed: the choice among the operations is made once per call, not once
+The third is there for speed: each operation gets its own copy of the loop, so the choice among the operations is made once per call, not once
 per number ([The reference CPU backend](../the-reference-cpu-backend/) tells why). The tape,
-the backend that records, needed no change at all: it stores the name and runs it later on the
-CPU.
+narry's second backend (a backend holds the arrays and computes with them), needed no change at all: it records the name of the operation and runs it later on the
+CPU backend.
 
 Dividing whole numbers needed one new question in `ops.nim`: what the two arrays become
-*before* the operation.
+*before* the operation. It is `float64` when whole numbers or bools are divided.
 
 ```nim
 proc operandDType*(op: BinaryOp; d: DType): DType =
@@ -361,11 +370,11 @@ doAssert operandDType(bDivide, dtInt8) == dtFloat64 and operandDType(bDivide, dt
 
 nbText: &"""
 narry's values are NumPy's, to the bit, except where NumPy has more than one answer
-([decision 0009](../../decisions/)). `sin` is an approximation, and NumPy picks a different
+(decision 0009, in [our numbered records](../../decisions/) of what was chosen and why). `sin` is an approximation, and NumPy picks a different
 one according to the processor it runs on. So before allowing a function to be a little off, I
-asked the same NumPy the same questions on four machines: with all of this processor's
-instructions, without AVX-512, without AVX2 too, and with another C library, musl, in place of
-glibc. How many answers changed, at the most, and how far, counted in floats:
+asked the same NumPy the same questions on four machines, which are one computer set up in four ways (`machines.py`, below): with all of this x86 processor's
+instructions, without AVX-512, without AVX2 too (both are instructions that compute several numbers at once), and with another C library, musl, in place of
+glibc. The table compares the other three with the first: how many answers changed, at the most, and how far. A distance of 1 is the next float:
 """
 
 block:
@@ -375,7 +384,7 @@ block:
   var rows: seq[Row]
   for f in moving: rows.add Row(function: f, asked: asked[f], changed: changed[f], farthest: farthest[f])
   let t = tabella(rows, rownameCol = "function"):
-    tabHeader "Functions whose last digits move", "one dtype on one machine, the worst of each; the distance is in floats"
+    tabHeader "Functions whose last digits move", "for each function, the most answers that changed in one dtype on one machine, and the largest distance of all, in floats"
     colsLabel:
       asked: "values"
       changed: "changed"
@@ -385,7 +394,8 @@ block:
 
 nbText: &"""
 Nothing moves by more than {most}, so {most} is what these functions may differ by, as `exp` and `sin`
-already could. {still.join(", ")} never moved, and there the referee accepts only the same bits.
+already could. When the referee ran on Nim that day, `atan2`, `logaddexp` and `tanh` had answers 2 floats away from NumPy's, `hypot`
+had none away, and the other 14 were at most 1 float away. {still.join(", ")} never moved, and there the referee accepts only the same bits.
 
 `hypot` and `logaddexp` are why the fourth machine is there. NumPy leaves them to the C library, so
 changing the processor changed nothing, and I had first written them down as exact. Only another
@@ -393,7 +403,7 @@ library showed that they are not.
 """
 
 nbNote("""
-Nothing here had Pietro's yes: he was away, and had left the choices to the threads until his
+Nothing here had Pietro's yes: he was away, and had left the choices to the agents until his
 review. They are written down as [decision 0046](../../decisions/#0046-a-power-is-and-bits-are-nim-s-words),
 and each is a few lines to change.
 
@@ -403,8 +413,8 @@ and each is a few lines to change.
    ([decision 0046](../../decisions/)).
 2. **`and`, `or`, `xor` refuse a bool beside an integer**, where NumPy goes on.
 3. **`sqrt`, `exp` and the others refuse whole numbers.** The standard allows it. NumPy turns
-   them into floats, of 16, 32 or 64 bits depending on the integer. Giving `float64` always
-   would be friendlier.
+   them into floats, of 16, 32 or 64 bits depending on the integer. The other way, giving `float64` always,
+   would be friendlier. As it is, a program writes `sqrt(astype(x, dtFloat64))`.
 
 **Pietro's answer** on the rest of the record, the same day: ok, with the parentheses where Nim asks for them.
 """, nkQuestion, "For Pietro: three choices about how it feels")
@@ -414,12 +424,13 @@ nbText: """
 
 - Every elementwise function of the standard is there for real numbers and bools. The
   [Coverage map](../../coverage/) says which ones still wait for complex numbers.
-- Two real formulas lose a detour: the mean squared error is `mean((y - pred) ^ 2)`, as in
-  NumPy.
+- [How array formulas are written](../how-array-formulas-are-written/) collected real formulas, from scikit-learn, SciPy and textbooks.
+  Two of them no longer need a product in place of the square: the distances between two sets of points, and the mean squared error,
+  which is `mean((y - pred) ^ 2)`, as in NumPy.
 - The [user guide](../../guide/) has a power, the bits, the two traps, and the reasons.
 - `tools/reference.py` now has the places where floats change behaviour as a list, which the
   next functions can use.
-- The step *Complex numbers* can start: it widens the kernels this step finished.
+- *Complex numbers*, a later step (a planned piece of work) of the [Roadmap](../../roadmap/), can start: it widens the kernels this step finished.
 - Speed was not measured here. The page of the step *Faster loops* will do it.
 
 ## Sources
@@ -434,6 +445,7 @@ nbText: """
   [npy_math_internal.h.src](https://github.com/numpy/numpy/blob/v2.5.5/numpy/_core/src/npymath/npy_math_internal.h.src),
   the powers that are not powers in
   [number.c](https://github.com/numpy/numpy/blob/v2.5.5/numpy/_core/src/multiarray/number.c).
+- The shift that C leaves undefined: the C11 standard, section 6.5.7, from memory.
 - How strong an operator is: [Nim's manual](https://nim-lang.org/docs/manual.html),
   [Python's reference](https://github.com/python/cpython/blob/3.14/Doc/reference/expressions.rst),
   [Julia's manual](https://docs.julialang.org/en/v1/manual/mathematical-operations/),

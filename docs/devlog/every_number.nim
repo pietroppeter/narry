@@ -26,10 +26,19 @@ let otherRows = block:
     rows.add &"\n| {shown} | {t(ns(\"Nim 2\", name & \", vectorize\"))} | {t(ns(\"Nim 2\", name & \", by hand\"))} | {t(ns(\"Nim 2\", name & \", arrays\"))} |"
   rows
 
+let gammaFile = readFile(docsDir / "devlog" / "data" / "which_piece_of_scipy" / "gamma.nim")
+proc piece(first, last: string): string =
+  ## The lines of gamma.nim from the one that starts with `first`, the last time it stands there, to the one that starts with `last`.
+  let start = gammaFile.rfind("\n" & first) + 1
+  doAssert start > 0, first
+  let stop = gammaFile.find("\n" & last, start)
+  doAssert stop > 0, last
+  "```nim\n" & gammaFile[start ..< gammaFile.find("\n", stop + 1)].dedent & "\n```\n"
+
 nbText: &"""
 A taxi takes 4 to start, 1.5 for each of the first ten kilometres, and 1.1 for each one after that. For one trip, anybody who has programmed for a week can write it. For an array of trips it was a small puzzle: a mask for the short trips, a mask for the long ones, two formulas, and a `where` to put them together.
 
-Now it is the function for one trip, and a word in front:
+Now it is the function for one trip, and a word in front. The word is `vectorize`, new in narry, an array library for Nim. The code is Nim, except where the page says Python:
 """
 
 nbCode:
@@ -44,18 +53,24 @@ nbText: &"""
 ## In short
 
 - **`vectorize(f, x)` calls your function once for each number of an array**, and gives an array of the answers. Two or three arrays broadcast, and a plain number can stand for any of them.
-- **It is as fast as a loop typed by hand**, on Nim 2, on Nimony and in JavaScript.
-- **A gamma function written this way is {t(ns("Nim 2", "gammainc, arrays") / ns("Nim 2", "gammainc, vectorize"))} times as fast as the one written with arrays**, and takes about the time of SciPy's, which is in C++.
+- **It is as fast as a loop typed by hand**, on Nim 2, on Nimony (the new Nim compiler) and in JavaScript.
+- **A gamma function written this way is {t(ns("Nim 2", "gammainc, arrays") / ns("Nim 2", "gammainc, vectorize"))} times as fast as the one written with arrays**, and takes about the time of SciPy's, which is in C++. The one we timed is a port of SciPy's, made for [an earlier post](../which-piece-of-scipy/), and part of it is below.
 - **Python has it too**, as `ny.vectorize`, at Python's speed.
-- **The name is NumPy's.** Pietro chose it.
+- **The name is NumPy's.** Pietro, narry's author, chose it.
 
 ## Why arrays are not enough
 
 A function of arrays does one thing to all the numbers, then the next thing. That is fast when every number needs the same things. It goes wrong when each number has a story of its own.
 
-The *gamma function* is such a case. It is the factorial for numbers that are not whole, and most of statistics stands on it. Its *incomplete* form, `gammainc(a, x)`, says how much of the function's integral lies before `x`. If buses come at random, it is the chance that the fifth has come by now.
+The *gamma function* is such a case. It is the factorial for numbers that are not whole, and most of statistics stands on it. Its *incomplete* form, `gammainc(a, x)`, says how much of the function's integral lies before `x`. If buses come at random, `gammainc(5, x)` is the chance that the fifth has come after a wait of `x` times the average gap between two.
 
-It is computed by adding smaller and smaller terms until they no longer matter. One number needs a few terms and its neighbour dozens. With arrays, all of them wait for the slowest, and masks keep count of who is done. We [tried it on Christmas Day](../which-piece-of-scipy/): it was right, it was slow, and it was hard to read. A plain loop over the numbers was much faster, and there was no way to ask narry for one.
+It is computed by adding smaller and smaller terms until they no longer matter. One number needs a few terms and its neighbour dozens. For one number, this is the sum, which is used when `x` is not above `a` or 1 (`epsHalf` is half the gap between 1 and the next float):
+
+{piece("    var r = a", "    result = result * front")}
+With arrays, all the numbers wait for the slowest, and a mask, `going`, keeps count of who is not done:
+
+{piece("  var r = a", "  result = total * front")}
+`front` is a factor in front of the sum. We [tried the version with arrays on Christmas Day](../which-piece-of-scipy/): it was right, it was slow, and it was hard to read. A plain loop over the numbers was much faster, and there was no way to ask narry for one.
 
 ## How it looks
 
@@ -102,21 +117,21 @@ There each call is a call of Python, so it is a convenience and not a way to be 
 nbText: &"""
 ## How fast
 
-Nanoseconds for each number, `gammainc` on 100,000 of them:
+The times are from one machine, an {measured["cpu"].getStr.replace("(R)", "").replace("Processor @", "at")}, the best of three passes; the JavaScript ran in Node. Nanoseconds for each number (less is better), `gammainc` on 100,000 of them, with `a` = 4:
 
 | | `vectorize` | A loop typed by hand | With arrays |
 |---|---:|---:|---:|{gammaRows}
 
-SciPy's own takes {t(ns("Python", "gammainc, SciPy"))} on the same machine and the same numbers. Ours has fewer cases to choose from: it covers shapes from 1.1 to 20, and SciPy's covers all of them. So this says *in the same class*, not *equal*.
+SciPy's own takes {t(ns("Python", "gammainc, SciPy"))} on the same machine and the same numbers. SciPy's covers all values of `a`, and has more formulas to choose among for each number. Ours covers `a` from 1.1 to 20. So this says *in the same class*, not *equal*. Why `vectorize` is faster than the loop by hand in JavaScript, we did not look into.
 
-The simpler the function, the less there is to gain. On Nim 2:
+The simpler the function, the less there is to gain. The bump below is a smooth hill, 1 in the middle and 0 from -1 back and from 1 on, so it has one `if`. On Nim 2:
 
 | | `vectorize` | A loop typed by hand | With arrays |
 |---|---:|---:|---:|{otherRows}
 
 The last line is the limit. For a few additions the operators win by four times, because they do several numbers with one instruction, and `vectorize` does one after the other.
 
-In Python, a bump on 100,000 numbers takes {t(ns("Python", "bump, xp.vectorize"))} nanoseconds a number with `ny.vectorize` and {t(ns("Python", "bump, np.vectorize"))} with NumPy's. Both are far from the {t(ns("Nim 2", "bump, vectorize"))} of Nim.
+In Python, the same bump on 100,000 numbers takes {t(ns("Python", "bump, xp.vectorize"))} nanoseconds a number with `ny.vectorize` and {t(ns("Python", "bump, np.vectorize"))} with NumPy's, so NumPy's is twice as fast; we did not look into why. Both are far from the {t(ns("Nim 2", "bump, vectorize"))} of Nim.
 
 ## What others call it
 
@@ -132,7 +147,7 @@ This is an old idea with several names, and a name is hard to change once people
 | [Arraymancer](https://github.com/mratsim/Arraymancer/blob/master/src/arraymancer/tensor/higher_order_applymap.nim) | `x.map(f)` | `map2_inline(x, y)`, then the formula |
 | **narry** | `vectorize(f, x)` | `vectorize(f, x, y)` |
 
-Julia's dot is the shortest of all, and Nim's grammar has no place for it. Between the other two, `map` reads better for one array and `vectorize` for several.
+Julia's dot is the shortest of all, and Nim's grammar has no place for it. Of the two names that are left, `map` and `vectorize`, `map` reads better for one array and `vectorize` for several.
 """
 
 nbNote("""
@@ -144,7 +159,7 @@ nbNote("""
 nbText: """
 ## How it is built
 
-The numbers of each array are taken out in reading order, the function runs on them, and the answers go back to where the first array lives. This is the loop, for a function of two numbers:
+The numbers of each array are taken out in reading order, the function runs on them, and the answers go back to where the first array lives. This is the code for a function of two numbers. `A` and `B` are the types the function takes, and `R` the type it gives. `given` marks each argument as an array or a single number. `plan` finds the shape the arrays broadcast to and `home`, the *backend* of the first array: the part of narry that stores its numbers, in the computer's memory or on a GPU. `column` takes out the numbers of one argument, `numberAt` reads one of them, and `keep` adds an answer to the list `v`:
 
 """ & codeOf("src/narry/everynumber.nim", "called2") & """
 
@@ -153,22 +168,22 @@ The function is a *value*: the loop has its address and calls it. The other way 
 Two things took longer than the loop:
 
 - **`vectorize(sin, x)` did not compile.** Nim has several functions called `sin`, for two sizes of float and for arrays, and the compiler would not choose. It chooses when it is told the types. So functions of floats, which are most of them, have a form of their own where the types are written.
-- **A program that says which errors it raises could not call it.** Nim 2 has to assume that a function it is handed may raise anything. One word in the declaration, `effectsOf`, tells it to look at the function it was really given. An example in the user guide found this.
+- **A program that says which errors it raises could not call it.** In Nim a procedure can declare the errors it may raise, and the compiler checks that. Nim 2 has to assume that a function it is handed may raise anything. One word in the declaration of `vectorize`, `effectsOf`, tells the compiler to look at each call at the errors of the function that is really given. An example in the user guide found this.
 """
 
 nbNote("""
-- **The answers**: every kind of number in and out, broadcasting, views, plain numbers, arrays with nothing in them, on every backend and on the three targets. In Python the answers and the dtypes are compared with `np.vectorize`.
+- **The answers**: every kind of number in and out, broadcasting, arrays that are views of another one, plain numbers, arrays with nothing in them, on every backend and on the three targets, Nim 2, Nimony and JavaScript. In Python the answers and the dtypes are compared with `np.vectorize`.
 - **`gammainc` has the same bits** with `vectorize` and with the loop by hand.
 - **On a GPU** the numbers travel to the processor and back. It works, and it is not a way to use the GPU.
-- **Not there**: a function of four numbers or more, one that gives several answers, and one that can fail on Nimony, where that is part of a function's type.
+- **Not there**: a function of four numbers or more, one that gives several answers, and, on Nimony, one that can fail, because there whether a function can fail is part of its type, and `vectorize` asks for the type of one that cannot.
 """, nkDone, "What was checked, and what was not")
 
 nbText: """
 ## What this changes for narry
 
-- `vectorize` in Nim and in Python, in the [user guide](../../guide/) and in what agents are told first.
-- The door to SciPy's special functions is open: they can be written for one number, as SciPy writes them, and reach arrays with one line.
-- It was the last function planned before the complete release. What remains of this phase are pages: a guide for agents, a home page that shows what was built, and the articles that look back.
+- `vectorize` in Nim and in Python, in the [user guide](../../guide/) and in `llms.txt`, which coding agents read first.
+- SciPy's special functions, such as `gammainc`, can now be added to narry at a good speed: they can be written for one number, as SciPy writes them, and reach arrays with one line.
+- It was the last function planned before 0.3.0, the release that is to have the whole Array API standard. What remains of this phase are pages: a guide for agents, a home page that shows what was built, and the articles that look back.
 
 ## Sources
 

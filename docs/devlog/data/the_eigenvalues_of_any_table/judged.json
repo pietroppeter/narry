@@ -1,0 +1,20 @@
+{"about": "What judged.nim found on the day of the post, with the library and the hard tables of the commit 395f0da: how far each answer of eig is from right, in roundings.",
+"tables": [
+  {"table": "no-rows", "refused": false, "back": 0.0, "square": 0.0, "values": 0.0},
+  {"table": "one-number", "refused": false, "back": 0.0, "square": 0.0, "values": 0.0},
+  {"table": "quarter-turn", "refused": false, "back": 1.5, "square": 0.5, "values": 2.0},
+  {"table": "zeros", "refused": false, "back": 0.0, "square": 0.0, "values": 0.0},
+  {"table": "identity", "refused": false, "back": 0.0, "square": 0.0, "values": 0.0},
+  {"table": "triangle", "refused": false, "back": 0.014618784210131325, "square": 0.0, "values": 0.0},
+  {"table": "one-direction-only", "refused": false, "back": 0.10000000000000002, "square": 0.0, "values": 0.0},
+  {"table": "ring-of-moves", "refused": false, "back": 4.633928571428571, "square": 0.14285714285714285, "values": 4.142857142857143},
+  {"table": "badly-scaled", "refused": false, "back": 1.4906408605753453e-9, "square": 0.3333333333333333, "values": 1.3333333199999997e-16},
+  {"table": "huge", "refused": false, "back": 1.302862002723284, "square": 0.3, "values": 1.604864324693451},
+  {"table": "tiny", "refused": false, "back": 0.8227859193165759, "square": 0.2, "values": 0.6941771974648323},
+  {"table": "random", "refused": false, "back": 0.8835779554693315, "square": 0.21428571428571427, "values": 0.3073314627719414},
+  {"table": "single-precision", "refused": false, "back": 0.0548592648792878, "square": 0.03152007330209017, "values": 0.019129072991302426},
+  {"table": "complex", "refused": false, "back": 0.8931504088458712, "square": 0.4, "values": 0.5423026072171854},
+  {"table": "stack", "refused": false, "back": 1.7156911223570672, "square": 0.6666666666666666, "values": 1.3333333333333333},
+  {"table": "holds-inf", "refused": true, "back": 0.0, "square": 0.0, "values": 0.0},
+  {"table": "holds-nan", "refused": true, "back": 0.0, "square": 0.0, "values": 0.0}
+]}

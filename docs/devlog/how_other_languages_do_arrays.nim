@@ -15,39 +15,46 @@ let ecosystems = parseFile(docsDir / "devlog" / "data" / "how_other_languages_do
   "ecosystems.json")["rows"].to(seq[Ecosystem])
 
 nbText: &"""
-narry wants to be an array *interface* with a reference implementation, in a language whose
-array libraries have so far each been one library. Other languages made that choice long ago, in
+narry is an array library for Nim, planned by Pietro, its author, and built with AI agents ("we" in this post); the library itself is not written yet.
+It wants to be an array *interface* with a reference implementation, in a language whose
+array libraries have so far each been one library, with an array type that the others do not share. Other languages made that choice long ago, in
 every possible way. This post reads {ecosystems.len} array ecosystems from their own
 documentation and source, asks each the same questions, and ends with what narry takes from
 them. Python is left out on purpose: the Array API standard has
 [a step of its own](../../roadmap/).
+
+The table and the comparisons come from reading: we ran no code in the other languages. The short Nim programs run when the page is built. They
+sketch an idea of another library with small types of their own, and use nothing of narry.
 
 ## The findings, first
 
 - **There are three places an array can live**: in the language (Fortran, APL, R, Julia), in the
   standard library as a view over memory someone else owns (C++ `mdspan`), or in packages (Rust,
   Eigen, xtensor, Mojo, Zig). The further from the language, the more array types there are,
-  and the more an interface between them is missed.
+  and the greater the need for an interface that they share.
 - **Julia is the closest to what narry wants**, and its lesson is double. An interface of two
   functions (`size` and `getindex`) gives a new array type everything else for free. But the
   interface is prose, nothing checks it, and Julia's own documentation warns that code written
   for arrays that start at 1 can return wrong results on arrays that do not.
 - **Burn, the Rust library most like narry's plan, gave up the backend as a type parameter**
   in October 2026. Models and tensors used to be generic over a backend, as narry's functions
-  will be generic over a concept. Now a device picked at run time selects the backend. The
+  will be generic over a concept (Nim's way to say what a type must have). Now a device picked at run time selects the backend. The
   reasons given are recompilation time and simpler code. This is the finding that matters most
   for narry, and it is a question for Pietro below.
-- **Functions should take a view, not the owner.** ndarray needed until version 0.17 (October
-  2025) to find its `ArrayRef`; C++ put the view (`mdspan`) in the standard before any owning
-  array; faer has `MatRef` and `MatMut` from the start.
+- **Functions should take a view, not the owner**, the array that holds the memory. ndarray, Rust's
+  NumPy, got a type for it, `ArrayRef`, only in version 0.17 (October
+  2025); C++ put the view (`mdspan`) in the standard before any owning multi-dimensional
+  array; faer, a Rust library for linear algebra, has from the start `MatRef` and `MatMut`, two views of a matrix, one to read and one to write.
 - **Laziness inside the array type is the regret of C++.** Eigen and xtensor build expressions
   that are computed later, and both have a page of pitfalls about it. narry's reference
-  implementation stays eager; a tracer is another backend.
-- **Fortran already has the C struct that describes a strided array**: `CFI_cdesc_t`, in the
-  standard since 2018. narry's C ABI (decision 0003) should read it before inventing one.
-- **Nobody regrets a plain, slow default with a fast one behind a switch.** R swaps its BLAS
-  without recompiling, Eigen and ndarray turn theirs on with a flag. That is decision 0006
-  already.
+  implementation stays eager: it computes at once. A tracer, which records the operations to
+  run them later, is another backend.
+- **Fortran already has the C struct that describes a strided array** (one whose items stand at fixed steps in memory): `CFI_cdesc_t`, in the
+  standard since 2018. narry's backends will be reached through a C ABI, functions and structs
+  as C lays them out (decision 0003), so we should read this struct before we invent one.
+- **We found no regret about a plain, slow default with a fast one behind a switch.** R swaps its
+  BLAS, the library for basic linear algebra such as the product of matrices, without recompiling; Eigen and ndarray turn theirs on
+  with a flag. narry's decision 0006 asks for the same.
 
 ## The questions
 
@@ -59,7 +66,7 @@ Every ecosystem below is asked the same five things.
    your data into the one array type?
 3. **Is the rank in the type?** The *rank* is the number of dimensions: 1 for a vector, 2 for a
    matrix. When it is part of the type, the compiler catches a matrix passed where a vector is
-   wanted, and the standard's functions that return an array of a rank known only at run time
+   wanted, and the Array API standard's functions that return an array of a rank known only at run time
    become awkward.
 4. **In which order are the elements stored?** A matrix is laid out in memory one row after the
    other (*row-major*, as C and NumPy do by default) or one column after the other
@@ -91,6 +98,8 @@ block:
   nbTable t
 
 nbText: """
+In the last column, *joined* operations run as one loop over the items, with no array in between; other texts call it fusion.
+
 ## Julia: an interface of two functions
 
 In Julia the array is in the language, and it is also an interface. `Array` is one type among
@@ -168,7 +177,8 @@ array choose its own indices, and Julia's documentation for developers has a pag
 [Arrays with custom indices](https://docs.julialang.org/en/v1/devdocs/offset-arrays/), that says
 it plainly: "unconventional indexing breaks many people's assumptions that all arrays start
 indexing with 1", and "the most frustrating bugs would be incorrect results or segfaults". Its
-example is a loop `for i = 1:length(src)` marked `@inbounds`.
+example is a loop `for i = 1:length(src)` marked `@inbounds`, which
+tells Julia not to check the indices: on an array that starts elsewhere it reads the wrong memory.
 
 Yuri Vishnevsky's essay [Why I no longer recommend Julia](https://yuri.is/not-julia/) is the best
 known telling of this from a user. He calls arrays with offset indices "a strong source of
@@ -213,7 +223,8 @@ reference type, `ArrayRef`, that every array can be borrowed as:
 fn sum(a: &ArrayRef1<f64>) -> f64;
 ```
 
-It "behaves like `&[T]` for `Vec<T>`". The first version of it was unsound and was withdrawn;
+It "behaves like `&[T]` for `Vec<T>`": in Rust, a function that takes a slice accepts a whole vector
+too. The first version of it was unsound (it could break Rust's guarantees about memory) and was withdrawn;
 0.17.1 fixed it. The lesson is not about Rust: **the type a function takes should be the view,
 and the owner should turn into a view for free.**
 
@@ -252,10 +263,10 @@ The Array API standard has functions whose result has a shape known only at run 
 linear algebra routines and a high level wrapper for ease of use, in pure rust". It does not call
 BLAS: its matrix product and its decompositions are its own, and it publishes
 [benchmarks](https://faer.veganb.tw/benchmarks/) against the libraries it does not use. It has
-three matrix types from the start, `Mat` (owns), `MatRef` and `MatMut` (borrow). For narry it
-is the proof that the plain version of a borrowed piece
-([decision 0006](../../decisions/#0006-a-core-for-both-compilers-what-is-missing-or-borrowed-lives-here-first-behind-switches))
-need not stay slow for ever.
+three matrix types from the start, `Mat` (owns), `MatRef` and `MatMut` (borrow). narry may
+borrow fast pieces, such as the matrix product, from other libraries, and then keeps a plain version of each in Nim, which is the default
+([decision 0006](../../decisions/#0006-a-core-for-both-compilers-what-is-missing-or-borrowed-lives-here-first-behind-switches)).
+faer is the proof that such a plain version need not stay slow for ever.
 
 ### Burn: a backend trait, and what happened to it
 
@@ -266,12 +277,13 @@ tensors written against it. Two things it does are worth copying, and one it und
 **Backends that wrap backends.** Automatic differentiation is not a feature of each backend. It
 is a backend that takes another backend and adds gradients: "Burn implements this by decorating
 a concrete backend". Fusion (joining several operations into one kernel) and remote execution
-are decorators too, and they compose. This is how a tracer can sit in front of any narry
+are decorators too, and they compose. In the same way a tracer can sit in front of any narry
 backend without the backend knowing.
 
-**One kernel language for many chips.** With its own compiler, CubeCL, kernels are written
-"once in Rust" and "run on CUDA, ROCm, Metal, Vulkan and WebGPU". In the same release it removed its Candle
-backend and deprecated the ones built on ndarray and on LibTorch: it now stands on its own
+**One kernel language for many chips.** A kernel is a small program that runs on a GPU. With Burn's own compiler,
+CubeCL, kernels are written
+"once in Rust" and "run on CUDA, ROCm, Metal, Vulkan and WebGPU". Release 0.22.0, the one described below, removed the backend
+built on another library, Candle, and deprecated the ones built on ndarray and on LibTorch: Burn now stands on its own
 backends.
 
 **What it undid.** Until this autumn a tensor was `Tensor<B, D>`, with the backend `B` as a type
@@ -289,12 +301,13 @@ let x: Tensor<2> = Tensor::random([32, 32], Distribution::Default, &device);
 Burn's [post on the release](https://tracel.ai/blog/release-0.22.0/) gives the reason: the
 generic backend "gave us a flexible architecture, but it also tied application code to a large
 dependency chain during compilation". The gain it reports is in rebuild times, "up to 15×
-faster": its example network went from 28.42 seconds to 4.57.
+faster" (we did not find on which machine). After a small edit, one example, a transformer, went from 14.73 seconds to 1.00, and another, a small
+convolutional network, from 28.42 seconds to 4.57.
 
 The `Backend` trait is still there underneath ("Burn is still built around the `Backend`
 trait"); what changed is that user code no longer sees it. It cost two things. Some checks
 moved to run time: the [migration guide](https://burn.dev/books/burn/migrating-to-0.22.html)
-says that removing the autodiff bound "moves precondition checks to runtime". And, in the same
+says that removing `B: AutodiffBackend`, with which the compiler checked that a backend can compute gradients, "moves precondition checks to runtime". And, in the same
 guide, one sentence that matters for a library that wants to be an interface: "Out-of-tree
 backends are not supported in Burn 0.22." Operations can be added to the built-in backends, but
 a third party cannot register a new one. Burn bought fast rebuilds and simple user code, and
@@ -303,14 +316,14 @@ paid with the openness of the set of backends, for now.
 
 nbNote """
 narry's decision 0002 is "generic over concepts": a function like `mean` is compiled again for
-each backend it is used with, as Burn's models were. Burn found that this made every type in an
+each backend it is used with, as Burn's models were: `mean` of an array on the CPU and `mean` of an array on a GPU would be two functions in the program, each made by the compiler from the same text. Burn found that this made every type in an
 application depend on the backend, and made a small edit recompile a lot. Nim compiles generics
 the same way Rust does (a copy per type), so the question is real for us.
 
 It is not a reason to change course before there is code. It is a thing to measure in the step
 *The concepts*: how long a small estimator takes to compile against one backend and against
-two, on Nim and on Nimony. And it is a reason to keep the door that decision 0003 already has:
-a backend behind a C ABI is picked at link time or at run time, not by a type parameter.
+two, on Nim and on Nimony. And it is a reason to keep what decision 0003 already allows:
+a backend reached through C functions can be picked when the program is linked or when it runs, and not by a type parameter.
 
 **For Pietro:** should the step *The concepts* also measure compile time, and should the
 alternative (one array type, the backend chosen at run time behind the C ABI) be written down as
@@ -319,10 +332,14 @@ a decision record now, or after the measurement?
 **Pietro's answer**, 24 December 2026, in a decision quiz of three rounds: the backend is chosen
 at run time ("I already feel like the answer should be at runtime"); the set of backends is
 closed for now ("we could start with closed and open it up later"); and the built-in backends
-are reached directly, without a table of functions, accepting a rewrite on the day the set is
-opened ("the interface should not add costs"). It is
+are reached directly ("the interface should not add costs"). It is
 [decision 0015](../../decisions/#0015-the-backend-is-chosen-at-run-time-from-a-closed-set-reached-directly).
-The same record has two rules he accepted afterwards: one module chooses the backend, and every
+
+*Closed* means that only narry's own repository can add a backend; an *open* set would take one from somebody else's package. To make opening cheap, even the
+built-in backends would have to be called through a table of function pointers, at the cost of one indirect call for each operation. Pietro preferred direct calls, and accepts that
+opening the set later means rewriting the code that makes them.
+
+The same record has two rules he accepted afterwards: the code that looks at which backend an array has is in one module only, and every
 backend passes the same conformance test. Measuring compile time in the step *The concepts* is
 [decision 0016](../../decisions/#0016-the-step-the-concepts-measures-compile-time-and-the-cost-of-dispatch-once),
 accepted too, once it was explained ("Yes"). The measuring belongs to that step.
@@ -447,8 +464,8 @@ c(:, 1) = 0.0            ! a section: the first column
 ```
 
 There is one array and no interface: nothing plugs in. In exchange the compiler knows
-everything, and BLAS and LAPACK, which every other row of the table ends up calling, are written
-in Fortran against that array.
+everything. BLAS and LAPACK, the libraries of linear algebra that Julia and R call (Eigen and ndarray can call
+BLAS), were written in Fortran against that array.
 
 What Fortran took long to get is a way out. An array passed with its shape (an *assumed-shape*
 argument) travels as a hidden descriptor that each compiler laid out in its own way, so C could
@@ -477,10 +494,12 @@ A pointer, the size and type of an element, the rank, and for each dimension an 
 stride. That is a strided array as a C struct, with a version field, agreed by a standard. It is
 exactly the thing narry's backends need to pass across a C ABI.
 
-## APL and its family: everything is an array
+## APL and its family: in APL, everything is an array
 
-In APL (Kenneth Iverson's notation of 1962, a running language from 1966) and its descendants J,
-K and BQN there is no scalar: a number is an array of rank 0. The words *shape*, *rank* and
+In APL (Kenneth Iverson's notation of 1962, a running language from 1966) and its descendant J
+there is no scalar: a number is an array of rank 0. A later descendant, BQN,
+[dropped that rule](https://mlochbaum.github.io/BQN/doc/based.html): its numbers are atoms, which arrays contain. (K, another descendant, was not
+checked.) The words *shape*, *rank* and
 *reshape* are APL's. Two ideas are still ahead of most libraries.
 
 ```text
@@ -492,7 +511,7 @@ K and BQN there is no scalar: a number is an array of rank 0. The words *shape*,
 ```
 
 **Rank as an operator.** In J and BQN a function is written for cells of one rank (a function on
-vectors, say) and a *rank* modifier applies it to every such cell of a bigger array. It is
+vectors, say) and a *rank* modifier applies it to every such cell of a bigger array. In J, `+/` is a sum, and `+/"1 m` applies it to every cell of rank 1 of `m`: a sum for each row. It is
 broadcasting for functions, not only for arithmetic.
 
 **The leading axis convention.** BQN's documentation [explains it](https://mlochbaum.github.io/BQN/doc/leading.html):
@@ -517,7 +536,8 @@ x[1, ]                   # a row... which comes back as a plain vector
 
 Instead of broadcasting R has *recycling*: in `a + b` "the shorter vector is recycled as often as
 need be" ([An Introduction to R](https://cran.r-project.org/doc/manuals/r-release/R-intro.html)).
-The rule looks only at lengths, never at shapes:
+Between vectors the rule looks only at lengths (two arrays with a `dim` must have the same one, or R
+refuses):
 """
 
 nbCode:
@@ -567,8 +587,8 @@ additional weight of a machine learning back-propagation system". It says of its
 still early and may introduce breaking changes between minor versions".
 
 There are two lessons. An array designed for memory the CPU can see did not survive the GPU: the
-type had to be replaced, not extended. That is the reason narry's concepts are split by
-capability, so that an array whose data lives elsewhere is a full citizen from the first day.
+type had to be replaced, not extended. That is the reason narry's concepts, the lists of what a backend must have, are to be several, one for each capability: computing item by item is one, reading one element is another. An array whose data lives elsewhere
+satisfies the ones it can, and is a full citizen from the first day.
 And an array type in a standard library is a promise that is hard to take back; narry is a
 package, with a version, measured against a standard that has versions.
 
@@ -583,11 +603,11 @@ the compiler defines it.
 
 Array libraries in Zig therefore spell everything as method calls, and the notable one is not a
 NumPy at all. [ZML](https://github.com/zml/zml) is "a production inference stack": its `Tensor`
-"is basically a `Shape` with an attached MLIR value". A model's `forward` function is compiled,
+"is basically a `Shape` with an attached MLIR value", that is, the result of a step in a program that is being compiled, with no numbers in it yet. A model's `forward` function is compiled,
 once, into a program for an accelerator, and data lives in a `Buffer` "allocated
-on an accelerator" that the CPU may not even be able to see. Its four words (`Shape`, `Slice`,
-`Buffer`, `Tensor`) are a clean statement of the three arrays of a
-[planned side quest](../../side-quests/): data here, data elsewhere, no data yet.
+on an accelerator" that the CPU may not even be able to see. Beside `Shape`, its words name three kinds of array: a `Slice` has its data
+here, a `Buffer` has it elsewhere, and a `Tensor` has no data yet. A [side quest](../../side-quests/) (a playful article beside the main work) is planned
+to build those three from nothing.
 
 For narry Zig is a reminder that operators are sugar. The standard names every operation as a
 function (`add`, `multiply`, `matmul`); the operators are defined in terms of them, never the
@@ -615,12 +635,12 @@ examples run when the page is built.
 | Burn | Autodiff and tracing as backends that wrap a backend | the side quest *Three arrays from first principles* |
 | Burn | A backend as a type parameter costs compile time and spreads through user code: measure it early | the question above |
 | Eigen, xtensor | The reference implementation is eager; laziness is a backend, not a property of the array type | confirms the plan |
-| Fortran | Read `CFI_cdesc_t` (and DLPack, which the standard uses) before designing the descriptor that crosses the C ABI | the step *The backend behind a C ABI* |
+| Fortran | Read `CFI_cdesc_t` (and DLPack, the struct with which the standard lets libraries share arrays) before designing the descriptor that crosses the C ABI | the step *The backend behind a C ABI* |
 | Fortran, Julia, R, Eigen | Most of the numerical world is column-major and LAPACK expects it: strides must express both orders from the first backend | the step *The reference CPU backend* |
 | R, Eigen, ndarray, faer | A plain default, a fast version behind a switch, the two compared | confirms decision 0006 |
 | R | Broadcasting by shape, never recycling by length; an index drops a dimension and a slice keeps it, as the standard says | confirms decision 0004 |
 | Mojo | An array designed around memory the CPU can see had to be replaced for the GPU: no concept may assume a pointer. And the array belongs in a versioned package | the step *The concepts*; confirms the plan |
-| Burn | A closed set of backends is what run-time dispatch cost Burn: if narry ever dispatches at run time, a third party must still be able to add a backend | the question above |
+| Burn | A closed set of backends is what choosing the backend at run time cost Burn. We proposed that narry let a third party add one all the same; Pietro chose a closed set for now | the question above |
 | Zig | Every operator is sugar for a named function of the standard | the step *The first thirty functions* |
 | APL | Leading axes and a rank operator: not adopted, the standard chose NumPy's way | the side quest *The first arrays* |
 
@@ -655,8 +675,8 @@ Read for this post, in December 2026:
   `numerics.tex`).
 - Fortran: fortran-lang's [quickstart on arrays](https://fortran-lang.org/learn/quickstart/arrays_strings/),
   from its source; gfortran's [`ISO_Fortran_binding.h`](https://github.com/gcc-mirror/gcc/blob/master/libgfortran/ISO_Fortran_binding.h).
-- APL family: BQN's [The leading axis convention](https://mlochbaum.github.io/BQN/doc/leading.html),
-  from its source.
+- APL family: BQN's [The leading axis convention](https://mlochbaum.github.io/BQN/doc/leading.html)
+  and [Based array theory](https://mlochbaum.github.io/BQN/doc/based.html), from their source.
 - R: [An Introduction to R](https://cran.r-project.org/doc/manuals/r-release/R-intro.html), the
   R Language Definition, [R Installation and Administration](https://cran.r-project.org/doc/manuals/r-release/R-admin.html)
   and the news of R 3.5.0, from the [mirror of R's source](https://github.com/wch/r-source).

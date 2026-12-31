@@ -10,7 +10,7 @@ import re
 
 import sklearn
 
-KINDS = [("write through flat", r"\.flat\[::[^\]]*\]\s*(\+|-|\*)?="), ("fill_diagonal", r"fill_diagonal\(|_add_to_diagonal\("),
+KINDS = [("write through flat", r"\.flat\[::.*\]\s*(\+|-|\*)?="), ("fill_diagonal", r"fill_diagonal\(|_add_to_diagonal\("),
          ("read", r"linalg\.diagonal\(|\.diagonal\(|np\.diag\(|\.flat\[::")]
 root = pathlib.Path(sklearn.__file__).parent
 lines = []

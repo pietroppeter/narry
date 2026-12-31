@@ -9,6 +9,6 @@
   {"tool": "VitePress", "for": "JavaScript", "since": "", "does": "llms.txt, llms-full.txt, Copy and Download as Markdown buttons", "how": "a plugin", "source": "https://github.com/okineadev/vitepress-plugin-llms"},
   {"tool": "MkDocs", "for": "Python", "since": "", "does": "llms.txt and a .md of each listed page (the plugin is in maintenance mode)", "how": "a plugin", "source": "https://github.com/pawamoy/mkdocs-llmstxt"},
   {"tool": "Sphinx", "for": "Python", "since": "", "does": "llms.txt and llms-full.txt (the plugin is deprecated, and names NVIDIA's sphinx-llm as its successor)", "how": "a plugin", "source": "https://github.com/jdillard/sphinx-llms-txt"},
-  {"tool": "tabelline", "for": "Nim", "since": "Nov 2026", "does": "llms.txt, the reference as api.md and api.json, two skills with eval cases, a Claude Code plugin", "how": "by hand, in docs/agents.nim", "source": "https://github.com/pietroppeter/tabelline/blob/main/docs/agents.nim"}
+  {"tool": "tabelline", "for": "Nim", "since": "Nov 2026", "does": "llms.txt, the reference as api.md and api.json, two skills with tasks that test them, a Claude Code plugin", "how": "by hand, in docs/agents.nim", "source": "https://github.com/pietroppeter/tabelline/blob/main/docs/agents.nim"}
  ]
 }

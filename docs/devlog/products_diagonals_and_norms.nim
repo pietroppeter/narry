@@ -16,7 +16,9 @@ nb.builtWith("tests/test_linalg.nim", "The tests of this step beside the referee
 const newNames = ["diagonal", "trace", "outer", "cross", "matrix_power", "vector_norm", "matrix_norm"]
 proc casesOf(name: string): int =
   for line in readFile(repoDir / "reference" / "values" / (name & "_values.nim")).splitLines:
-    if line.startsWith("case "): inc result
+    # the next step added the norms 2, -2 and "nuc" to the same file: they are not this step's
+    let last = line.split('/')[^1].replace("-keepdims", "")
+    if line.startsWith("case ") and not (name == "matrix_norm" and last in ["2", "-2", "nuc"]): inc result
 var newCases = 0
 var caseRows = ""
 for name in newNames:
@@ -41,21 +43,26 @@ for line in readFile(docsDir / "devlog" / "data" / "products_diagonals_and_norms
 
 nbText: &"""
 The linear algebra phase starts with what needs no decomposition: the functions that are only sums and
-products. Seven are new today, and the three that were there (`matmul`, `tensordot`, `vecdot`) now
-count for the extension too.
+products. (A decomposition writes a table as a product of simpler ones, as `qr` and `svd` do.) narry is an array library for Nim. Its functions
+are the ones of the Array API standard, and its values are checked against NumPy's. The standard has an optional part for linear algebra, the
+*linalg extension*. Seven of its functions are new in narry today, and three that narry had already (`matmul`, `tensordot`, `vecdot`) belong to it too.
+
+The code on this page is Nim. Each example ran on narry when the page was built, and what it printed is under it; narry also drew the two pictures of memory.
 
 ## The findings, first
 
 - **A diagonal is not computed, it is read.** In memory the diagonal of a table is already there, at
   regular steps. `diagonal(A)` is a view of `A` with one stride, and copies nothing.
 - **It can be written through.** `diagonal(A) += 0.1` changes `A`. NumPy's diagonal is read-only;
-  Pietro chose today that ours is not ([decision 0095](../../decisions/#0095-a-diagonal-is-a-view-and-is-written-through)).
-- **The backends learnt one request, `diagonal`.** Everything else is written with what they could already
+  Pietro, narry's author, chose today that ours is not ([decision 0095](../../decisions/#0095-a-diagonal-is-a-view-and-is-written-through)).
+- **The backends learnt one request, `diagonal`.** A backend is the part of narry that stores the arrays and computes with them,
+  and a request is something it can be asked to do. Everything else is written with what they could already
   do: `trace` is a sum of that view, `outer` a multiplication that broadcasts, a norm a sum and a square root.
-- **{insertSep($newCases, ',')} new cases from NumPy pass** on Nim, Nimony and JavaScript, on both backends. Sums,
-  diagonals and the common norms have NumPy's bits; a norm that goes through a power is within 4 units in the last place.
-- **Three norms of a table wait.** `matrixNorm` with `ord = 2`, `-2` or `"nuc"` needs the singular values, which
-  come with the decompositions. Until then they fail and say why.
+- **{insertSep($newCases, ',')} new cases from NumPy pass** on Nim, Nimony (the new Nim compiler) and JavaScript, on both backends. Sums,
+  diagonals and the common norms have NumPy's bits. A norm that goes through a power is within 4 units in the last place (steps from
+  one float to the next), and a power of a table of floats within 8.
+- **Three norms of a table wait.** `matrixNorm` with `ord = 2`, `-2` or `"nuc"` needs the singular values (how much a table
+  stretches space, one number for each direction), which come with the decompositions. Until then they fail and say why.
 
 What can be typed now that could not this morning:
 """
@@ -91,8 +98,8 @@ nbFigure "The diagonal above the main one, of a table of twelve numbers. Nothing
   draw(diagonal(table, offset = 1), memory = true, notes = true)
 
 nbText: """
-That is the whole function, in the CPU backend. `diagonalShape` says how long the diagonal is and in which
-row and column it starts; the rest is the sum of two strides:
+That is the whole function, in the CPU backend, whose arrays are of the type `CpuArray`. `diagonalShape` says how long the diagonal is and in which
+row and column it starts; the rest is the sum of two strides. `buf` is the memory, `dt` the dtype, and `canFail` marks a procedure that can fail:
 
 ```nim
 proc diagonal*(a: CpuArray; offset: int): CpuArray {.canFail.} =
@@ -114,7 +121,8 @@ proc diagonal*(a: CpuArray; offset: int): CpuArray {.canFail.} =
 ```
 
 Nothing in it asks how the table lies in memory. A transposed table has strides 1 and 4, a reversed one has a
-negative stride, and the sum is still the step along the diagonal:
+negative stride, and the sum is still the step along the diagonal. Each of the first three lines below prints the strides of a table, then the stride and the
+numbers of its diagonal (`_` is a whole axis, and `_ | -1` is NumPy's `::-1`). The last asks whether a diagonal and its table share their memory:
 """
 
 nbCode:
@@ -138,8 +146,9 @@ them when the table lies in memory in reading order: read it as one row, and tak
 of a transposed table is a copy, and a copy cannot be written through. No request there was could add two
 strides, so the backends have a new one.
 
-A backend without memory answers it another way. The tape, which records what is asked and computes later,
-records exactly that slice of the table read as one row: for it nothing is a view, and the numbers are right.
+A backend whose arrays are not places in memory answers it another way. The tape, the library's other backend, records what is asked and computes later. For a diagonal it
+records exactly that slice: read the table as one row, then take every fifth number (for a table of 4 columns). The copy does no harm there, because nothing on the tape is a view.
+The numbers are right, and a write through a diagonal fails, as every write into a part of an array does on the tape. `backend = bkTape` asks for an array on it:
 """
 
 nbCode:
@@ -149,7 +158,7 @@ nbCode:
 nbText: &"""
 ## Written through
 
-Every view here can be written: `A[1, _] = 0` empties a row, `A.T[0, 1] = 5` writes one number. A diagonal
+Views here can be written, except broadcast ones and those of a read-only array: `A[1, _] = 0` empties a row, `A.T[0, 1] = 5` writes one number. A diagonal
 is one more:
 """
 
@@ -161,14 +170,17 @@ nbCode:
   echo K
 
 nbText: &"""
-NumPy's `diagonal` refuses this. The reason is in [its documentation](https://numpy.org/doc/stable/reference/generated/numpy.diagonal.html):
-until version 1.7 it gave a copy, and programs wrote into the copy without harm. When it became a view, in 1.9, it
+A program that wants a diagonal of its own, to change without touching the table, asks for `copy(diagonal(K))`. After `K.writeable = false` neither `K` nor its diagonal can be written.
+
+NumPy's `diagonal` refuses to be written. The reason is in its history, which [its documentation](https://numpy.org/doc/stable/reference/generated/numpy.diagonal.html) tells:
+up to version 1.8 it gave a copy, and programs used that copy as an array of their own and wrote into it, without harm to the table. When it became a view, in 1.9, it
 was made read-only so that those programs would fail, and not change their tables quietly. The same page says
 that a future release will let it be written.
 
 Meanwhile the programs that want to write find other ways. scikit-learn {pin.scikitLearn} has {throughFlat} lines that write a
 diagonal by reading the table as one row and stepping `n + 1`, and {throughHelper} that call `np.fill_diagonal` or a helper of
-its own, `_add_to_diagonal`, which its ridge regression uses. It reads a diagonal in {reads} lines.
+its own, such as `_add_to_diagonal`, which its ridge regression uses. Another {reads} lines
+touch a diagonal in other ways: most read one, and a few build a table from one with `np.diag`.
 """
 
 nbFold "The " & $throughFlat & " lines of scikit-learn that write a diagonal as every (n + 1)th item":
@@ -184,10 +196,10 @@ the examples above run on this page.
 """, nkQuestion, "For Pietro: a diagonal that can be written")
 
 nbText: """
-One care comes with it. The brackets with a mask or a list between them give a copy, and a write into a copy
+One care comes with it. Brackets that hold a mask (an array of bools) or an array of positions give a copy, and a write into a copy
 would be lost without a word. The library refuses such a write, and for that it keeps a
-list of the functions that give a view of their argument. `diagonal` is in that list now, so the first line
-below works and the second fails:
+list of the functions that give a view of their argument. `diagonal` is in that list now. So the first write
+below, into a view of a view, changes `B`, and the second, into a view of a copy, is refused (`refuses` says whether a statement fails):
 """
 
 nbCode:
@@ -206,7 +218,7 @@ nbText: """
 | `cross` | the vector at right angles to two vectors of three numbers | six products and three differences of views |
 | `matrixPower` | a square table times itself, n times | matrix products, few of them |
 | `vectorNorm` | how long a vector is | a sum, then a root |
-| `matrixNorm` | how large a table is | sums along one axis, then the largest |
+| `matrixNorm` | how large a table is | sums along one axis, then the largest or the smallest; or the root of the sum of all the squares |
 
 ```nim
 proc outer*(x1, x2: Array): Array {.canFail.} =
@@ -218,7 +230,7 @@ proc trace*(x: Array; offset: int = 0): Array {.canFail.} =
   result = sum(diagonal(x, offset), axis = -1)
 ```
 
-Because `trace` is `sum`, it has what `sum` has: small integers are added as `int64`, so they do not wrap
+`expandDims(x1, 1)` makes the row `x1` a column. Because `trace` is `sum`, it has what `sum` has: small integers are added as `int64`, so they do not wrap
 around, and floats are added in NumPy's order, in pairs, so the last bit is NumPy's.
 
 ### A power in few products
@@ -241,8 +253,9 @@ while left > 0:
   left = left div 2
 ```
 
-NumPy takes the same products in the same order, so whole numbers come out with its bits, and they wrap
-around as its do. A table that steps Fibonacci's numbers shows it:
+NumPy takes the same products in the same order, so that the roundings of floats are close to its own. Whole numbers come out with NumPy's bits, and
+those too large for an `int64` wrap around as NumPy's do. The powers of the table below hold Fibonacci's numbers: the 90th power has the 90th of them. The power 0 is
+the identity, ones on the diagonal and zeros elsewhere:
 """
 
 nbCode:
@@ -271,16 +284,18 @@ nbText: """
 Two things about it are NumPy's, on purpose.
 
 **The order of the additions.** With several axes NumPy moves them to the front, in the order given, reads them
-as one row, and adds along it. The order of a sum of floats is in its last bits, so narry does the same,
-with a permutation and a reshape:
+as one row, and adds along it. The last bits of a sum of floats depend on the order of the additions, so narry does the same,
+with a permutation and a reshape. Here `order` lists the axes in their new order, and `target` is the shape with the axes of the vector read as one.
+`inFloats` turns whole numbers into floats, and `normAlong` is the norm along one axis, here the first:
 
 ```nim
 result = normAlong(reshape(permuteDims(inFloats(x), order), target), 0, ord)
 ```
 
-**The squares overflow.** The length of a vector whose numbers are near the largest float is itself a float, but
-the squares on the way are not. NumPy answers infinity, and so does narry, where a careful routine would scale
-first. It is the price of the same bits everywhere, and the right answer is one line away:
+**The squares overflow.** The length of a vector of very large numbers can be a float when
+the squares on the way are too large for one. NumPy answers infinity, and so does narry, where a careful routine would scale
+first: divide by a large number, and multiply the answer back. Dividing adds a rounding to each number, so the lengths of ordinary vectors would lose NumPy's last bits.
+Infinity is the price of the same bits everywhere, and the right answer is one line away:
 """
 
 nbCode:
@@ -288,22 +303,22 @@ nbCode:
   echo vectorNorm(huge), " ", 1.0e200 * vectorNorm(huge / 1.0e200)
 
 nbText: &"""
-`matrixNorm` measures a table. `"fro"`, the default, is all the squares, as if the table were one long vector.
-With `ord = 1` it is the largest sum of a column, and with `inf` of a row; the negative ones take the smallest.
-The order is a number or a word, as two forms of the function, so `ord = 1`, `ord = inf` and `ord = "fro"` all compile.
+`matrixNorm` measures a table. `"fro"`, the default, is the root of the sum of all the squares, as if the table were one long vector.
+With `ord = 1` it is the largest sum of a column (of its absolute values), and with `inf` of a row; `-1` and `-inf` take the smallest.
+`ord` is a number or a word: Nim lets two functions share a name when their arguments have other types, so `ord = 1`, `ord = inf` and `ord = "fro"` all compile.
 
 ## What was checked, and what was not
 
 | Function | Cases from NumPy |
 |---|---|
 {caseRows}
-- The referee compares every case on the CPU backend and on the tape, on Nim 2, on Nimony and on JavaScript: dtype,
-  shape and each value. The same suite passes with a backend from outside, with Arraymancer's tensors, and with the
+- The referee, our tool that compares narry's answers with NumPy's, checks every case on the CPU backend and on the tape, on Nim 2, on Nimony and on JavaScript: dtype,
+  shape and each value. The same suite passes with a backend from outside the library, with the tensors of Arraymancer (another array library for Nim) as a backend, and with the
   CPU backend linked as a static library.
-- `reference/chains.nim` has NumPy's shape, strides, offset and sharing for {diagonalChains} chains of views that take a
+- `reference/chains.nim` has NumPy's shape, strides and offset, and whether the memory is shared, for {diagonalChains} chains of views that take a
   diagonal (of a reshape, a transpose, a reversed table and so on), and the CPU backend gives the same on each.
 - `tests/test_linalg.nim` writes through diagonals, and checks identities on tables larger than the stored cases:
-  the trace of `A ∙ B` is the trace of `B ∙ A`, the fifth power is five products, a cross product is at right
+  the trace of `A ∙ B` is the trace of `B ∙ A`, the fifth power is `A ∙ A ∙ A ∙ A ∙ A`, a cross product is at right
   angles to both.
 - **Not timed yet.** The benchmark has cases for the seven, in narry and in NumPy, and they give the same
   answers. Their times come with its next run: half an hour on a quiet machine, which this step did not take.
@@ -311,14 +326,14 @@ The order is a number or a word, as two forms of the function, so `ord = 1`, `or
 
 ## What this changes for narry
 
-- The backends answer one more request, `diagonal`, in the group of the views. The C interface has it too
-  (`narry_diagonal`), with no new number: a new function breaks nothing.
+- The backends answer one more request, `diagonal`, in the group of the views. The C interface, through which a program can use the CPU backend as a library, has it too
+  (`narry_diagonal`). The version number of that interface did not change, because a new function breaks nothing.
 - The sums and products of the linalg extension have a module of their own, `linalg.nim`. The decompositions get
   another, and add the three missing norms to `matrixNorm` when the singular values are there.
-- scikit-learn's own tests, run through narry, stopped at `diagonal` 27 times, at `trace` 13 and at `outer` 6
+- scikit-learn's own tests had run on narry's arrays, through a trial Python package. They stopped at `diagonal` 27 times, at `trace` 13 and at `outer` 6
   (the post [narry for Python](../narry-for-python/)). Those names are there now.
 - A program that comes from NumPy and wrote `np.fill_diagonal(A, 0)` writes `diagonal(A)[_] = 0`. The user guide
-  and `llms.txt` say so.
+  and `llms.txt`, the site's map for agents, say so.
 
 ## Sources
 

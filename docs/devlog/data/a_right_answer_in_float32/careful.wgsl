@@ -233,7 +233,7 @@ fn turned(x: f32) -> Turned {
   else if (z > 0u) { v = (hi << z) | (lo >> (32u - z)); }
   else { v = hi; }
   let one = num((97u - z) << 23u);                   // 2^(-30 - z)
-  // times half a turn's half, whose own error is given back in the second part
+  // times a quarter turn, pi / 2. As a float32 it is a little too large, and the last product takes that away again
   let r = f32(v >> 8u) * (one * 402.123871) + (f32(v & 0xffu) * (one * 1.57079637) - f32(v >> 8u) * (one * 1.11901154e-5));
   return Turned(n & 3u, select(r, -r, below));
 }
