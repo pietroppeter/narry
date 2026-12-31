@@ -102,14 +102,14 @@ nbText: &"""
 ## The short version
 
 - **On a GPU the game of life is one small function**, which looks at nine cells and writes one. The GPU calls it for all the cells of the board at once.
-- **It needs two boards.** A cell that writes its new state over the old one would lie to its neighbours. So one board is read, the other is written, and then they change places.
-- **The boards are the same as narry's**, every cell, after 100 generations and six ways to compute them.
+- **It needs two boards.** If a cell writes its new state over the old one, the neighbours that are worked out later count the new state, and the answer is wrong. So one board is read, the other is written, and then they change places.
+- **Every way gives the same boards.** We played 100 generations in six ways: two kernels (programs for a GPU), with one cell or 32 in each number, and the arrays of narry, our array library for Nim, with one cell or 32, on the GPU and on the processor. Every cell was the same as with a plain loop.
 - **The largest board is a matter of packing.** With one cell in each number, a Mac's GPU played {largest(oneCell).replace(" or more", "")} by {largest(oneCell).replace(" or more", "")} cells, 60 generations a second, in a browser. With 32 cells in each number it
   played {insertSep($mostCells, ',')} cells, and took {digits(page(manyCells, 16384))} milliseconds for a generation.
-- **What can we do now that we could not?** Watch, and touch, boards that were too large to move. In a page a processor keeps up with a board of 512 by 512 cells, and the GPU with one of
+- **What can we do now that we could not?** Watch, and touch, boards that were too large to move. In a page a plain loop on the processor keeps up with a board of 512 by 512 cells, 60 generations a second, and the GPU with one of
   {insertSep($billion, ',')} by {insertSep($billion, ',')}, over a billion. Nothing became possible that a processor cannot do more slowly. [More below](#what-can-we-do-now-that-we-could-not-before).
-- **Does it run a computer?** Yes: people have built computers out of these cells, and one step of the oldest we found took {digits(machine(pageKernel))} seconds on the Mac's GPU. But the GPU is not what makes it possible. [Build a gate, and watch one run](#can-it-run-a-computer): an idea of 1984 does it far better.
-- For narry it found one weak point, the memory of arrays in a web page, and it answers an old question: a special request to count neighbours is **not** worth having.
+- **Does it run a computer?** Yes: people have built computers out of these cells, and one step of the oldest we found took {digits(machine(pageKernel))} seconds on the Mac's GPU. But the GPU is not what makes it possible. A method of 1984, HashLife, does it far better, because it remembers what it has worked out before. [Build a gate, and watch a computer run](#can-it-run-a-computer).
+- The game showed one weak point of narry, the memory of arrays in a web page. It also answered an old question: a special operation that counts neighbours is **not** worth having in narry.
 
 ## Play it
 
@@ -128,15 +128,15 @@ The still picture that stands here before the program starts is made by narry wh
 nbText: """
 The rules are John Conway's, of 1970, and there are two. A dead cell with exactly **three** neighbours alive is born. A living cell with **two or three** stays alive. Everybody else is dead in the next generation. The older post [Game of Life on an array](../game-of-life-on-an-array/) tells their story.
 
-Try *a long line*: 800 cells in a row and nothing else. Then try *five cells* at full speed, from further away.
+Try *a long line*: 800 cells in a row and nothing else. Then press *five cells*, the R-pentomino, which takes 1,103 generations to settle, and play it at full speed, from further away.
 
 ## From a pixel to a cell
 
-[What is a shader?](../what-is-a-shader/) ended with a function that is called once for each pixel, and a pixel there never needed to know what its neighbour does. That is why a GPU can do them all at the same time.
+An earlier post, [What is a shader?](../what-is-a-shader/), ended with a function that is called once for each pixel, and a pixel there never needed to know what its neighbour does. That is why a GPU can do them all at the same time.
 
 A cell of this game *does* need its neighbours. It still works, because it only asks what they were **in the generation before**, and that one is finished: nobody writes on it any more. So all the cells can ask at once, in any order.
 
-A program that a GPU runs for each item of an array is called a **kernel**. This is the whole kernel:
+A program that a GPU runs for each item of an array is called a **kernel**. This is the whole kernel, in WGSL, the language in which a web page writes programs for a GPU:
 
 """ & wgsl("life.wgsl", "@group(0) @binding(0)") & """
 
@@ -165,18 +165,19 @@ With two boards nothing is copied. After a generation the new board becomes the 
 
 ```nim
 """ & cut("app.nim", "g.run(life, board, next", "\n    generations +=") & """
+
 ```
 
-No picture of a shader needs this. Every program that goes on from its own answer does: a simulation, a filter used twice, a model that learns.
+The pictures of the post about shaders do not need two boards, because no pixel there reads the picture before. Every program that goes on from its own answer does: a simulation, a filter used twice, a model that learns.
 
 ## The same game with arrays
 
-narry has no kernel to write. You say what happens to the whole board, and the backend finds out how. This is the shortest way we know:
+narry has no kernel to write. You say what happens to the whole board, and the backend, the part of narry that keeps the arrays and computes with them, finds out how. This is the shortest way we know:
 """ & codeOf("ways.nim", "bordered", "bySums", "rule") & """
 
 `bordered` puts a copy of the opposite edge around the board. Then come two sums: first three neighbours in a row, then three of those sums in a column. That makes nine cells with four additions in place of eight.
 
-There were two other ways to compare, which is what this side quest had to find out:
+This side quest, a small piece of work beside the plan of the project, had to find out which way is fastest. So we compared it with two others:
 
 - **Rolls.** `roll` moves a whole array by one step, and what falls off one edge comes back at the other. Eight moved boards and the board itself are added.
 - **Slices.** The nine views of a board with a border are added. No view copies anything. It is the way of the older post.
@@ -186,7 +187,7 @@ nbFold "The code of rolls and slices":
   nbText codeOf("ways.nim", "byRolls", "bySlices")
 
 nbText: &"""
-Here they are on a Mac, compiled with C, on the processor and on the GPU. The board has 1,024 by 1,024 cells, and the numbers are **nanoseconds for one cell**, so less is better:
+Here are the three ways on a Mac that GitHub lends for tests, compiled with C, on narry's backend for the processor and on the one for the GPU. The board has 1,024 by 1,024 cells, and the numbers are **nanoseconds for one cell**, so less is better:
 
 | | processor | GPU | kernels the GPU ran |
 | --- | ---: | ---: | ---: |
@@ -198,11 +199,11 @@ Here they are on a Mac, compiled with C, on the processor and on the GPU. The bo
 
 **The arrays beat the plain loop.** That was not so two days ago, when the older post took almost twice as long as its loops. narry adds bytes many at a time now, and the compiler did not find out how to do that with our loop. It did once the loop handed it the addresses of the rows, with a promise that they do not overlap. That is the last line.
 
-**The GPU does not win here.** GitHub's Mac is a virtual machine that reaches its GPU through another system, and a million cells is little work. It has one more handicap: it has no numbers of 8 bits, so each cell takes 32 there, and four times the memory has to be moved.
+**The GPU does not win here.** This Mac is a virtual machine that reaches its GPU through another system, and a million cells is little work. It has one more handicap: it has no numbers of 8 bits, so each cell takes 32 there, and four times the memory has to be moved.
 
 ### Should narry count neighbours?
 
-Pictures, heat, waves and this game all add up neighbours. So we had asked whether a backend should have a request of its own for it. The tuned loop is what such a request would be, and it is
+Pictures, heat, waves and this game all add up neighbours. So we had asked whether a backend should have a request of its own for it, that is, one more operation that narry can ask of it. The tuned loop is what such a request would be, and it is
 {digits(onC("processor", "sums") / onC("processor", "swift loop"))} times as fast as the sums of three.
 
 Our answer is no. The sums are two lines that anybody can read, and every backend would have to learn the request. It would also have to be more general than this game: a blur gives each neighbour a weight, and a wave looks further than one step. That is a
@@ -210,9 +211,9 @@ convolution, a function of its own, and it should come when a program needs one.
 
 ## Thirty-two cells in one number
 
-A cell is alive or dead, which is one bit. We gave it 32. What if a number held 32 cells?
+A cell is alive or dead, which is one bit. On the GPU we gave it 32. What if a number held 32 cells?
 
-Putting them in is easy. The hard part seems to be the counting, since the cells of one number cannot be added one by one. But look at how an addition works on paper, with bits. One and one is zero, carry one. The digit that stays is `xor`, and the one that is carried is `and`. Those two work on all 32 bits of a number at once.
+Putting them in is easy. The hard part seems to be the counting, since the cells of one number cannot be added one by one. But look at how an addition works on paper, with bits. One and one is zero, carry one. The digit that stays is the `xor` of the two bits, and the one that is carried is their `and`. Those two work on all 32 bits of a number at once.
 """
 
 nbCode:
@@ -225,7 +226,7 @@ nbText: &"""
 So a count is kept in several numbers: one holds the ones of 32 counts, another their twos, another their fours. The rule only asks whether the count is three or four, and that is a question about those bits:
 """ & codeOf("ways.nim", "alive") & &"""
 
-A row's own neighbours are its bits moved by one place, and the bit that falls off comes from the next number. This is a whole generation with arrays:
+The neighbours to the left and to the right of 32 cells are the same 32 bits moved by one place, and the bit that is missing at the end comes from the number beside it. This is a whole generation with arrays:
 """ & codeOf("ways.nim", "byBits") & &"""
 
 There are many more operations than before, on 32 times fewer numbers. On the Mac's processor a cell takes {digits(onC("processor", "bits"))} nanoseconds in place of {digits(onC("processor", "sums"))}, and on its GPU {digits(onC("GPU", "bits"))} in place of {digits(onC("GPU", "sums"))}.
@@ -249,7 +250,7 @@ proc row(name, who: string): string =
   &"| {name} | {digits(page(who, 1024))} | {largest(who)} |\n"
 
 nbText: &"""
-This is what GitHub's Mac said, in Chrome:
+This is what GitHub's Mac said, in Chrome. The times are for one generation, so less is better:
 
 | who computes | 1,024 by 1,024 cells, ms | largest side at 60 a second |
 | --- | ---: | ---: |
@@ -259,7 +260,7 @@ This is what GitHub's Mac said, in Chrome:
 
 All the boards were the same, with 6,378 cells alive at the end.
 
-**The kernel is {int(round(speedup))} times as fast as a loop in the same page**, and with 32 cells in a number there is no contest at all. The side of 16,384 is where we stopped asking, not where the GPU did. Each of those two boards takes 32 megabytes, and as single cells they would take a gigabyte each.
+**The kernel is {int(round(speedup))} times as fast as a loop in the same page**, and with 32 cells in a number there is no contest at all. The figure tries no side larger than 16,384, and the GPU was still fast enough there. A larger board, played by another program, is in the next section. Each of those two boards takes 32 megabytes, and as single cells they would take a gigabyte each.
 
 ## What can we do now that we could not before?
 
@@ -268,10 +269,10 @@ Nothing that a processor cannot do more slowly: it gives the same cells, only la
 **In a page.** The board of [the first figure](#figure-1) has 614,400 cells, and at its top speed it asks for 960 generations a second. On the Mac, the loop in JavaScript could give {int(1000.0 / (page(byHand, 1024) * screen))}, and the kernel over {int(1000.0 / (page(oneCell, 1024) * screen) / 1000.0)},000.
 So there is time left for the trail, for the picture and for your finger. With 32 cells in a number the same GPU also played a board of {insertSep($billion, ',')} by {insertSep($billion, ',')} cells, over a billion, in {digits(billionMs)} milliseconds a generation. The loop in the page keeps up with {largest(byHand)} by {largest(byHand)}, four thousand times fewer.
 
-**With narry's arrays, less.** Compiled with C, on a board of a million cells the GPU backend is behind the CPU backend with one cell in a number, and about level with 32. On four million cells it is {digits(machine("narry on the processor, 32 cells in a number") / machine("narry on the GPU, 32 cells in a number"))} times as fast. So for this game the backend saves time, and it is the kernel written by hand that opens the door.
-Where each number needs more arithmetic, the arrays gain more: [a model that learns from 100,000 rows and 8 classes](../a-model-that-learns-on-a-gpu/) takes about a quarter of the time.
+**With narry's arrays, less.** Here we compare narry's arrays on the GPU with the same arrays on the processor. Compiled with C, on a board of a million cells the GPU backend is behind the CPU backend with one cell in a number, and about level with 32. On four million cells it is {digits(machine("narry on the processor, 32 cells in a number") / machine("narry on the GPU, 32 cells in a number"))} times as fast. So for this game the backend saves time, and it is the kernel written by hand that opens the door.
+Where each number needs more arithmetic, the arrays gain more: [a model that learns from 100,000 rows and 8 classes](../a-model-that-learns-on-a-gpu/) takes about a quarter of the time on the GPU that it takes on narry's processor backend.
 
-**Against the best a processor can do, less again.** A loop in C with 32 cells in a number, tuned for the compiler, is only {digits(machine(tunedLoop) / machine(pageKernel))} times slower than the kernel on a board of 2,048 by 2,048, on one core.
+**Beside a good loop on the processor the gain is smaller still.** A loop in C with 32 cells in a number, tuned for the compiler, is only {digits(machine(tunedLoop) / machine(pageKernel))} times slower than the kernel on a board of 2,048 by 2,048, on one core.
 
 ## Can it run a computer?
 
@@ -299,7 +300,7 @@ A cell that is born takes the colour that most of its three parents have. This i
 nbText: """
 ### From one gate to a machine
 
-The purple line that comes out at the end is a 1 only when **neither** A nor B is. This gate is called *nor*, and it is all you need: every other gate can be made of it. Here it is with narry, for whole arrays of bits:
+In the purple stream that comes out at the end, a glider is a 1, and there is one only when **neither** A nor B sends a 1. This gate is called *nor*, and it is all you need: every other gate can be made of it. Here it is with narry, for whole arrays of bits:
 """
 
 nbCode:
@@ -335,7 +336,7 @@ nbCode:
   echo "wrong sums: ", sum(total != a + b), " of ", size(total)
 
 nbText: """
-**Remembering** takes two gates that listen to each other. One says *it is on*, the other says *it is off*, and each keeps the other quiet. A signal can turn them over, and when the signal stops they stay as they are. The inner loop asks each gate twice, so that the news goes round:
+**Remembering** takes two gates that listen to each other: the answer of each goes into the other. One says *it is on*, the other says *it is off*, and each keeps the other quiet. A signal can turn them over, and when the signal stops they stay as they are. The inner loop works out both gates twice. The first time, the signal to turn on changes only `off`, the gate that comes second. The second time `on` sees that change, and then both are steady:
 """
 
 nbCode:
@@ -353,7 +354,7 @@ nbCode:
 nbText: """
 A bit is kept that way in Loizeau's computer. In Rendell's machine, gliders that run round in a loop do it.
 
-With a clock, an adder and a memory, the rest is a question of patience. This is how Loizeau's computer goes round, once for each instruction:
+With a clock, an adder and a memory we have the parts. What remains is to join many of them, so that the machine reads its instructions one after the other. This is how Loizeau's computer goes round, once for each instruction:
 """
 
 nbMermaid("""flowchart TD
@@ -382,7 +383,7 @@ Each box is made of gates like the one above. What makes it hard is the order: t
 | Nicolas Loizeau, 2016: 8 bits, with a memory and a program to write | about 78,000 by 51,000 | 2,003,880 |
 | Hikaru Ikuta, 2022: runs Lisp, on a computer that grew out of one made for Tetris | 1,982,464 by 86,740,992 | about {lispStep div 1_000_000} million |
 
-We ran the oldest. One step of it, with narry and with the kernel, leaves 36,658 cells alive, and Golly, the program that people use for this game, says the same number.
+We ran the oldest. One step of it, with narry and with the kernel, leaves 36,658 cells alive, and Golly, the program that people use for this game, says the same number. HashLife, in the last line, is one of Golly's ways to play, and it is explained under the table.
 
 | one step of the Turing machine | seconds |
 | --- | ---: |
@@ -403,11 +404,11 @@ HashLife has nothing to remember where nothing repeats, such as a board of rando
 
 ## Why arrays are slow in a page
 
-One line of that table is strange. narry on the GPU takes {digits(page(arrayOnGpu, 1024))} milliseconds in the page. Compiled with C, on the same GPU and with the same kernels, it takes {digits(onC("GPU", "sums") * 1.048576)}.
+One line of the table in [How large can the board be?](#how-large-can-the-board-be) is strange. On 1,024 by 1,024 cells, with a cell in a number, narry on the GPU takes {digits(page(arrayOnGpu, 1024))} milliseconds in the page. Compiled with C, on the same GPU and with the same kernels, it takes {digits(onC("GPU", "sums") * 1.048576)}.
 
-It is not the kernels, so we counted the pieces of memory. narry makes a new array for each step, and forgets the old ones. On C the memory of a forgotten array is used again at once. In a page the browser looks for forgotten things when it likes, and only while the program pauses. Until then every array needs a new piece:
+It is not the kernels, so we counted the pieces of memory. narry makes a new array for each step, and forgets the old ones. On C the memory of a forgotten array is used again at once. In a page the browser looks for forgotten things when it likes, and only while the program pauses: here, when it stops to wait for a number from the GPU, and the browser can do other work. Until then every array needs a new piece:
 
-| a generation, 1,024 by 1,024 cells | new pieces of memory | ms |
+| a generation, 1,024 by 1,024 cells, one in a number | new pieces of memory | ms |
 | --- | ---: | ---: |
 | narry, a pause after each generation | {probe("a cell in a number", 1)[1]} | {probe("a cell in a number", 1)[0]} |
 | narry, a pause after 5 | {probe("a cell in a number", 5)[1]} | {probe("a cell in a number", 5)[0]} |
@@ -417,25 +418,27 @@ It is not the kernels, so we counted the pieces of memory. narry makes a new arr
 
 The last two lines are the proof: the same kernel takes {digits(parseFloat(probe("the kernel, a new room each time", 5)[0]) / parseFloat(probe("the kernel, two rooms", 5)[0]))} times as long when it gets a new board each time. A piece is 4 megabytes, and a browser hands it over full of zeros, so that no page can read what another left there.
 
-So **pausing more often made the arrays faster**, about three times. It does not explain everything: with a pause after each generation there is hardly any new memory, and it still takes eleven times what C does. A pause itself is {probe("a wait", 1)[0]} milliseconds of that. We do not know yet where the rest goes.
+So with a cell in a number **pausing more often made the arrays faster**, about three times. But new memory does not explain everything: with a pause after each generation there is hardly any new memory, and it still takes eleven times what C does. A pause itself is {probe("a wait", 1)[0]} milliseconds of that. We do not know yet where the rest goes.
+
+With 32 cells in a number, pausing more often made the arrays slower: a generation took {probe("32 cells in a number", 1)[0]} milliseconds with a pause after each, and {probe("32 cells in a number", 20)[0]} with a pause after 20. There the pauses saved no memory: a generation made about {int(parseFloat(probe("32 cells in a number", 1)[1]))} new pieces, each 32 times smaller, however often the program paused. So pausing more often could only cost time there.
 """
 
 nbNote("""
-**Checked:** the ways of narry against a plain loop, 60 generations of a random board, on Nim 2 with C and with JavaScript, on Nimony, and on the GPU backend. The kernels against the same loop in a browser, on a Mac's GPU and on a program that plays one. Nothing went back to the processor on the way.
+**Checked:** the ways of narry against a plain loop, 60 generations of a random board, on Nim 2 with C and with JavaScript, on Nimony, and on the GPU backend. The kernels against the same loop in a browser, on a Mac's GPU and, on our own machine, which has no GPU, on SwiftShader, a program that does a GPU's work on the processor. The GPU backend may hand an operation to the processor when it has no kernel for it, and that did not happen here.
 
 **Also checked:** a step of the Turing machine, by the number of cells alive, on narry with both backends, in a tuned loop and in the kernel, against Golly. Its 11,040 generations are the number in Rendell's paper. The gate, with a thousand pairs of bits.
 
 **Of the pages to watch**, we opened the first three in a browser with the screen of a phone, and ran the Turing machine and the Lisp computer there. We did not watch the films.
 
-**Not checked:** a phone, Safari and Firefox. The times come from one run on a shared Mac, and an earlier run was often half as fast or slower. The least steady was narry on the GPU in the page: with a side of 512 it took ten times as long. So read them as sizes, not as records.
+**Not checked:** a phone, Safari and Firefox. The times come from one run on a shared Mac, and an earlier run was often half as fast or slower. The least steady was narry on the GPU in the page: with a side of 512 it took ten times as long. So read them as rough sizes, not as records.
 """, nkDone, "What was checked, and what was not")
 
 nbText: &"""
 ## What this taught narry
 
 - **No request for neighbours.** Sums of three are two lines. A request would be about three times as fast on a Mac's processor, for this one job.
-- **In a page, memory is the price of an array.** The [roadmap](../../roadmap/) has a new step for it, *Memory used again in a page*: a function of the library knows which of its inner arrays nobody will see again, and could give them back itself.
-- **One generation is {kernels("sums")} kernels, and one would do.** Each `concat` in `bordered` ends a formula and starts another. If the GPU backend read a rolled array as it reads a slice, with a rule for the index, the whole generation could be one kernel. That is the new step *A roll inside a kernel*.
+- **In a page, new memory is a large part of what an array costs.** The [roadmap](../../roadmap/) has a new step for it, *Memory used again in a page*: a function of the library knows which of its inner arrays nobody will see again, and could give their memory back itself.
+- **One generation is {kernels("sums")} kernels, and one would do.** The GPU backend turns a formula, several operations on items in the same place, into one kernel. A `concat` needs a kernel of its own, so each one in `bordered` ends a formula and starts another. If the GPU backend read a rolled array as it reads a slice, with a rule for the index, the whole generation could be one kernel. That is the new step *A roll inside a kernel*.
 - **The GPU backend was ready.** Slices, sums, comparisons and bits all had a kernel, and the program is the same text on the processor and on the GPU.
 
 No new side quest is proposed.

@@ -31,8 +31,8 @@ A line such as `sin(x) * cos(y)` gives a number for every place of the plane. Ta
 What came out:
 
 - **Nim compiles a program before it runs, and yet the formula you type becomes a function**, with about 300 lines of Nim and nothing to download. They cut the line into a list of small steps.
-- **The list is best read once, with every step done on a whole array.** Reading it again for every point gives the same numbers, and takes {shown(gain("C", valleys))} times as long for a formula of 18 steps and {shown(gain("C", "sin(x) * cos(y)"))} times as long for `sin(x) * cos(y)`.
-- **For the colours it is the other way round.** They are a function with choices in it, known when the page is built, and there `vectorize`, narry's new way to carry a function of your own over an array, is {shown(ns("Node", "paint arrays") / ns("Node", "paint each"))} times faster than arrays in JavaScript, and simpler to read.
+- **The list is best read once, with every step done on a whole array.** Reading it again for every point gives the same numbers, and is slower. For about 100,000 points, compiled to C, reading for every point takes {shown(gain("C", valleys))} times as long for a formula of 18 steps. For `sin(x) * cos(y)` it takes {shown(gain("C", "sin(x) * cos(y)"))} times as long, because it also takes every sine and cosine again at every point.
+- **For the colours, a function called for every point is faster than operations on whole arrays.** The colours come from a function with choices in it, such as whether a contour line passes here, and that function is known when the page is built. There `vectorize`, narry's new way to carry a function of your own over an array, is {shown(ns("Node", "paint arrays") / ns("Node", "paint each"))} times faster than arrays in JavaScript, and simpler to read.
 - **A map can show what is not there.** Seen from far away, `sin(x^2 + y^2)` is a carpet of rings in rows. Only the ones around the middle are real.
 
 ## Play
@@ -50,7 +50,7 @@ nbHowMade(&"""
 2. Every height gets a colour, some light and perhaps a contour line, by one function that `vectorize` carries over the picture (section 4).
 3. While something moves, the picture has only as many points as take about 22 ms. When it rests, it has one for every point of the screen, up to 810,000.
 
-The fingers are followed by `fingers.nim`, written for the explorer of Mandelbrot and Julia sets, the quest beside this one.
+The fingers are followed by `fingers.nim`, written for the explorer of Mandelbrot and Julia sets, another side quest (a small project that uses narry for something playful, as this one does).
 {codeOf("app.nim", "examples")}""")
 
 nbText: """
@@ -62,9 +62,9 @@ Three to try, if you want a place to start:
 
 ## How a line becomes a function
 
-When Nim runs, its compiler has gone home. A page cannot ask it to compile your line. JavaScript could: a browser turns text into a function when asked. Python could too, and [narry runs in Python in a page](../narry-in-pyscript/), after a download of several megabytes. We wanted a figure that is there at once and shows how it is done, so it brings its own small reader of formulas.
+When a Nim program runs, its compiler has gone home: it is not part of the program, so a page cannot ask it to compile your line. JavaScript could: a browser turns text into a function when asked. Python could too, and [narry runs in Python in a page](../narry-in-pyscript/), after a download of several megabytes. We wanted a figure that is there at once and shows how it is done, so it brings its own small reader of formulas.
 
-It gives a list of steps. The trick is old: a pile of numbers. A number or a letter is put on the pile. An operation takes what it needs from the top and puts its answer there.
+The reader turns the line into a list of steps, and the steps work on a pile of numbers, which is an old trick. A number or a letter is put on the pile. An operation takes what it needs from the top and puts its answer there. These are the steps of `2x + sin(y)`:
 """
 
 nbCode:
@@ -74,18 +74,18 @@ nbCode:
 nbText: """
 So 2 and x go on the pile, `*` takes both and leaves 2x. Then y, and `sin` takes it and leaves sin(y). Then `+` takes the two that are left. No brackets are needed any more, because the order says it all.
 
-How does the reader know that `*` comes before `+`? From the way it is written. One procedure reads a sum, and it asks another for each of its parts. That one reads a product and asks a third for its factors, down to a letter or a pair of brackets, inside which a new sum begins:
+How does the reader know that `*` comes before `+`? From the way its procedures call each other. One, `expression`, reads a sum, and it asks another, `product`, for each of its parts. That one reads a product and asks a third for its factors, down to a letter or a pair of brackets, inside which a new sum begins. So a product is finished before it is added to anything. In the code, `p.on("+")` asks whether the next sign is a plus, `p.step()` goes past it, and `p.put(op)` adds a step to the list:
 """
 nbText: codeOf("formula.nim", "expression(p: var Parser) =", "product")
 nbText: """
-Phones made some of the rules. An iPhone writes − for minus and starts a line with a capital letter, so both are understood. A bracket missing at the very end is taken as there, or the picture would vanish while you type. And because a formula can be read in more than one way, the figure says how it was read:
+Phones made some of the rules. An iPhone writes − for minus and starts a line with a capital letter, so both are understood. A bracket missing at the very end is taken as there, or the picture would go dim, as it does for a mistake, while you type. And because a formula can be read in more than one way, the figure says how it was read:
 """
 nbCode:
   for text in ["-x^2", "x/2y", "2^-x", "xsin(y", "X² − 1", "2 + sinus(x)", "x + * y"]:
     let f = parse(text)
     echo text, "   ->   ", (if f.error == "": f.written else: f.error)
 nbNote """
-In a book -x^2 is -(x^2), and so it is here. In a Nim program `-x ^ 2` is `(-x) ^ 2`, because Nim ties a minus to what follows it first ([decision 0046](../../decisions/#0046-a-power-is-and-bits-are-nim-s-words)). A formula in this figure is read as a formula, not as Nim.
+In a book -x^2 is -(x^2), and so it is here. In a Nim program `-x ^ 2` is `(-x) ^ 2`, because Nim ties a minus to what follows it first, and narry keeps Nim's rule for its arrays ([decision 0046](../../decisions/#0046-a-power-is-and-bits-are-nim-s-words)). A formula in this figure is read as a formula, not as Nim.
 """, nkNim, "Not Nim's rule"
 
 nbText: """
@@ -99,7 +99,7 @@ The second takes one point after the other and reads the whole list **for each**
 """
 nbFold "The function made from a list of steps":
   nbText codeOf("ways.nim", "heightOf")
-nbText: "They give the same bits, and here is Himmelblau's function both ways, at three of its four lowest points and in the middle:"
+nbText: "The two ways give the same bits, because for each point they do the same operations in the same order. Here is Himmelblau's function both ways, at three of its four lowest points and in the middle:"
 
 nbCode:
   let himmelblau = parse("(x^2 + y - 11)^2 + (x + y^2 - 7)^2")
@@ -119,15 +119,15 @@ And the time they take, in nanoseconds for each of 99,856 points:
 | formula | compiled to C: list read once | read for every point | JavaScript: read once | read for every point |
 |---|---:|---:|---:|---:|{row("x^2 - y^2", "x^2 - y^2")}{row("sin(x) * cos(y)", "sin(x) * cos(y)")}{row("sin(x * y)", "sin(x * y)")}{row("log(1 + (x^2 + y - 11)^2 + …)", valleys)}{row("sin(5a) * r * e^(-r)", "sin(5a) * r * e^(-r)")}
 
-Reading once wins everywhere, for two reasons.
+Reading the list once is faster in every row, for two reasons.
 
-**The reading is paid once.** To ask *what is this step?* costs more than the addition that follows. Read for every point, that question is asked 1.8 million times for the 18 steps of the long formula. Read once, it is asked 18 times. That is also how narry itself works, and NumPy: a Python program is slow at asking, so it asks once for a whole array.
+**The reading is paid once.** To ask *what is this step?* costs more than the addition that follows. Read for every point, that question is asked 1.8 million times for the 18 steps of the long formula. Read once, it is asked 18 times. The cost shows in C: {shown(ns("C", "each"))} ns a point when the list is read for every point, and {shown(ns("C", "known"))} when the same formula is written into the program and there is no list. That is also how narry itself works, and NumPy: a Python program is slow at asking, so it asks once for a whole array.
 
-**Some work is seen to be the same.** In `sin(x) * cos(y)` the sine depends on x alone. x is a row of 316 numbers, so its sine is taken 316 times and not 99,856, and the same for y. Only the multiplication is done for every point. Nobody planned it: it falls out of broadcasting, narry's rule for a row beside a column.
+**Work that would be repeated is done once.** In `sin(x) * cos(y)` the sine depends on x alone. x is a row of 316 numbers, so its sine is taken 316 times and not 99,856, and the same for y. Only the multiplication is done for every point. Nobody planned it: it falls out of broadcasting. In narry, as in NumPy, a row and a column become a table only at the operation that needs both.
 
-How good is it? The same formula typed into the program, where the compiler sees it, and carried by `vectorize`, takes {shown(ns("C", "known"))} ns a point in C. The typed one, read once, takes {shown(ns("C", "arrays"))}. **A formula that arrives late loses nothing.** In JavaScript we also let the browser's engine make a function of the text, and it takes {shown(ns("Node", "engine"))} ns beside {shown(ns("Node", "arrays"))}.
+How good is reading once? We wrote the long formula into the program, where the compiler sees it, and carried it over the points with `vectorize`: that takes {shown(ns("C", "known"))} ns a point in C. The same formula as a list of steps, read once, takes {shown(ns("C", "arrays"))}. **Here a formula that arrives while the program runs loses nothing.** Read once, it also saves some work: x² and y² are taken for 316 numbers each, as the sine was. We did not measure how much of the difference that explains. In JavaScript, which we timed in Node, we also let the engine itself make a function of the text. That one takes {shown(ns("Node", "engine"))} ns, and the list read once {shown(ns("Node", "arrays"))}.
 
-With few points it turns around. An operation on an array costs something before its first number, so for a single point the list read once takes {shown(ns("C", "arrays", points = 1) / 1000)} microseconds and `vectorize` {shown(ns("C", "each", points = 1) / 1000)}. At a hundred points they are about even ({shown(ns("C", "arrays", points = 100))} ns a point against {shown(ns("C", "each", points = 100))}). The figure uses this too: when you tap a place, it asks the function of two numbers for one height.
+With few points it turns around. An operation on an array costs something before its first number, so for a single point, compiled to C, the list read once takes {shown(ns("C", "arrays", points = 1) / 1000)} microseconds and `vectorize`, which reads it for every point, {shown(ns("C", "each", points = 1) / 1000)}. At a hundred points the two are about even there ({shown(ns("C", "arrays", points = 100))} ns a point against {shown(ns("C", "each", points = 100))}). The figure uses this too: when you tap a place, it asks the function of two numbers for one height.
 """
 
 nbText: """
@@ -143,11 +143,11 @@ A height is not a picture yet. Four things make it one.
 
 **Nothing.** The root of -1 and the logarithm of -3 are not numbers. There the map stays blank.
 
-First we wrote all of this with arrays, as one does in NumPy: some sixty operations, with a `where` for every choice. Then as a function of three heights, here, to the right and below:
+First we wrote all of this with arrays, as one does in NumPy: some sixty operations, with a `where` for every choice. Then as a function of three heights, here, to the right and below. In it, `within` keeps a number between two limits, `table` holds the colours, and `here != here` is true only when the height is NaN, not a number:
 """
 nbText: codeOf("picture.nim", "paint")
 nbText: &"""
-`vectorize(paint(…), here, right, below)` carries it over the picture, and `right` is `h[_ .. ^2, 1 .. _]`, the same heights moved by one. The colours are the same, all of them.
+`vectorize(paint(…), here, right, below)` carries it over the picture. If `h` is the table of all the heights, `right` is `h[_ .. ^2, 1 .. _]` (in NumPy `h[:-1, 1:]`), the same heights moved by one. The colours are the same, all of them.
 
 | 99,856 colours, in ns each | compiled to C | JavaScript |
 |---|---:|---:|
@@ -160,9 +160,9 @@ This is the case `vectorize` was made for. The function is known when the page i
 
 Choose *rings that lie* in the figure. The formula is `sin(x^2 + y^2)`: rings around the middle that get closer and closer, and nothing else. The map shows a carpet of them, in rows. Zoom in on any but the middle one, and it dissolves.
 
-The picture asks the formula only at its points. Far from the middle the sine goes up and down many times between one point and the next, and the picture never hears of it. At some places the wave goes round exactly once from point to point, so every point lands at the same spot of it, and the sine seems to stand still. That is what the middle of a ring looks like.
+The picture asks the formula only at its points. Far from the middle the sine goes up and down between one point and the next, near the edge more than once, and the picture never hears of it. At some places the wave goes round exactly once from point to point, so every point lands at the same spot of it. Neighbouring points then get nearly the same height, and the heights change faster the further you go from there. The real middle of the rings looks just like that, so the map shows a middle with rings around it here too. We call it a ghost.
 
-It is easy to say where. Between a point and the next, a step `d` further, x² grows by about 2xd. A full turn of the sine is 2π, so the ghosts stand where 2xd = 2π, at x = π/d. For a map 100 wide with 900 points on a side:
+It is easy to say where the ghosts are. Between a point and the next, a step `d` further, x² grows by about 2xd. A full turn of the sine is 2π, so the ghosts stand where 2xd = 2π, at x = π/d. Here is that place for a map 100 wide with 900 points on a side. Then come six heights on a line across the ghost, and six on a line across a real middle of rings, which starts from the ghost's height:
 """
 nbCode:
   let d = 100.0 / 900.0
@@ -174,14 +174,14 @@ nbCode:
   echo round(sin((ghost + steps) ^ 2) * 100) / 100
   echo round(sin((ghost ^ 2) + steps ^ 2) * 100) / 100
 nbText: """
-The last two rows are the same: around the ghost the points see the rings of the middle again, started from another height. While your fingers move the map it has fewer points, so `d` is larger and the ghosts stand elsewhere. They jump when you let go, and the real ring stays. It is a good test for any picture of this kind: **ask with another number of points, and see what moves.**
+The last two rows are the same. At k points from the ghost, x² is (π/d + kd)², which is (π/d)² + 2πk + (kd)². The part 2πk is k full turns, which change nothing in a sine. What is left is the square of the distance from the ghost, as around the middle, added to (π/d)², which is the same for all the points. So around the ghost the points see the rings of the middle again, started from the ghost's height. While your fingers move the map it has fewer points, so `d` is larger and the ghosts stand elsewhere. They jump when you let go, and the real ring stays. It is a good test for any picture of this kind: **ask with another number of points, and see what moves.**
 
 The name for this is *aliasing*. It is why a wheel in a film seems to turn backwards, and why [a sound is measured more than twice for each of its waves](../a-sound-as-a-picture/).
 
 ## What was checked
 """
 nbNote """
-On Nim, on JavaScript and on Nimony, `check.nim` reads 40 formulas and asks for 120 heights, and Python gives the same ones, to the last digit or the one before it. 13 lines with a mistake are refused, each with the place of the mistake. 400 formulas made by chance give the same bits read once and read for every point, at 52,000 points, and again on the backend that records. The two ways to paint agree on every colour of 9 landscapes.
+On Nim, on JavaScript and on Nimony (a new compiler for Nim, which narry supports too), `check.nim` reads 40 formulas and asks for 120 heights, and Python gives the same ones, to the last digit or the one before it. 13 lines with a mistake are refused, each with the place of the mistake. 400 formulas made by chance give the same bits read once and read for every point, at 52,000 points. narry can keep and compute its arrays in more than one way, each called a backend. We asked 100 of the 400 again on the backend that records the operations and computes them later, with the same bits. The two ways to paint agree on every colour of 9 landscapes.
 
 In Chromium at the size of an iPhone, with simulated touches: the page still scrolls under a finger until the picture is tapped, one finger moves it, two zoom it, a double tap comes closer, a link brings back its formula and its place.
 """, nkDone, "Checked"
@@ -195,13 +195,13 @@ The times are the better of two runs of `measure.sh`, on a shared machine in the
 ## What this taught narry
 
 - **`vectorize` and a list of steps are for different things.** A function known when the program is built, with choices in it: `vectorize`. A formula that arrives while the program runs, from a reader or a file: read it once, each step on whole arrays. The [user guide](../../guide/) says so now, where it explains `vectorize`.
-- **Your own function can lose a NaN that narry keeps.** The formulas made by chance found it in the first minute: Nim's `min(NaN, 0.5)` is 0.5, and narry's `minimum`, as NumPy's, gives NaN. Two lines in `ways.nim` ask for it first. The guide says that too.
-- **A function that holds something is better than one that reads a global.** Nimony refuses a global that two threads could write. A closure works on all the targets, and the code became shorter.
-- No new side quest from this one. [A formula that knows its slope](../../side-quests/) already waits, and the list of steps here is what it needs.
+- **Your own function can lose a NaN that narry keeps.** The formulas made by chance found it in the first minute: Nim's `min(NaN, 0.5)` is 0.5, and narry's `minimum`, as NumPy's, gives NaN. So two lines in `ways.nim` look for a NaN before they compare. The guide says that too.
+- **A function that holds what it needs is better than one that reads a global.** The function made from a list of steps needs the steps and a pile. Nimony refuses a global that two threads could write. A closure, which is a function that holds its own values, works on all the targets, and the code became shorter.
+- No new side quest (a small, playful project such as this one) comes from this one. [A formula that knows its slope](../../side-quests/) already waits: a program that reads a formula and writes its derivative. The list of steps here is what it needs.
 
 ## Sources
 
-- The step this quest leans on is told in [the post on `vectorize`](../every-number/), and its rules are in the [Reference](../../api/).
+- `vectorize`, which this page leans on, was added to narry shortly before. [Its post](../every-number/) tells how, and the rules for using it are in the [Reference](../../api/).
 - D. M. Himmelblau, *Applied Nonlinear Programming*, McGraw-Hill, 1972, is where [Wikipedia](https://en.wikipedia.org/wiki/Himmelblau%27s_function) says the function was introduced. We did not read the book. The four lowest points are from Wikipedia too, and the page computes their heights itself.
 """
 

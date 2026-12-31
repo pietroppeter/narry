@@ -1,4 +1,4 @@
-## The two figures to press of the post How snow crystals grow, compiled with `nim js` when the page is built: packard.nim
+## The figures to press of the post How snow crystals grow, compiled with `nim js` when the page is built: packard.nim
 ## and gravner_griffeath.nim on real arrays, in the reader's browser. `rule` is Packard's snowflake with the six numbers
 ## to choose; `grow` is Gravner and Griffeath's model with the recipes of their paper and the vapour to change;
 ## `floor` is a small floor whose tiles show their neighbours; `small` is Reiter's model on a small floor, one step at a

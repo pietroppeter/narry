@@ -45,11 +45,11 @@ proc shaderTable(): string =
 nbText: &"""
 ## The short version
 
-- **The Mandelbrot set is a map.** Every point of it has a picture of its own, a Julia set, and where the point lies tells what that picture is like: one piece inside the map, dust outside.
+- **The Mandelbrot set is a map.** Every point of the plane it lies in has a picture of its own, a Julia set, and where the point lies tells what that picture is like: one piece inside the map, dust outside.
 - **The explorer below shows both at once.** Move the map with a finger, and the Julia set of the point in the ring changes with it. It is the best idea we found in the explorers that others have made.
 - **A zoom ends when the numbers run out of digits**, not when the set does. On a phone's screen a `float32` ends about {insertSep($int(round(ends32 / 1000)) & "000", ',')} times closer than the whole map, and a `float64` about {power(ends64)} times.
 - **There is a way around it.** Follow one point with many digits, and every other point as a small distance from that one. Then `float32` is enough for a picture {power(closest)} times closer, which *The deepest* shows.
-- narry says both in a few lines: a wall of 266 Julia sets is one array with four axes, and the way around is a loop of seven lines.
+- With narry, our array library for Nim, both are a few lines: a wall of 266 Julia sets is one array with four axes, and the way around is a loop of seven lines.
 
 ## Explore it
 
@@ -61,13 +61,13 @@ nbInteractive("atlas", stillAtlas(), """
 """)
 
 nbHowMade """
-**1. One path with many digits.** When the picture stops moving, the point in the middle is followed with 168 binary digits after the point (`digits.nim` has these numbers, `follow` in `deep.nim` the path). The path is then sent to the GPU as ordinary `float32` numbers.
+**1. One path with many digits.** Each time the picture moves, the point in its middle is followed with 168 binary digits after the point (`digits.nim` has these numbers, `follow` in `deep.nim` the path). The path is then sent to the GPU as ordinary `float32` numbers.
 
-**2. All the other points on the GPU.** A kernel follows each pixel as a small distance from that path, and answers with three things: how many turns it stayed, how far it is from the set, and which way is uphill. It works in strips of a few rows, so that a finger that moves again can stop it. A quick, coarse picture comes first and the fine one after a short rest.
+**2. All the other points on the GPU.** A kernel, a small program that the GPU runs once for each pixel, follows the pixel as a small distance from that path, and answers with three things: how many turns it stayed, how far it is from the set, and which way is uphill, that is, the way in which points leave sooner. It works in strips of a few rows, so that a finger that moves again can stop it. A quick, coarse picture comes first and the fine one after a short rest.
 
-**3. While your finger moves**, nothing is computed: the last picture is moved and stretched, as a map does. New points come right after.
+**3. While your finger moves**, the last picture is moved and stretched, as a map does. Meanwhile the quick, coarse pictures are made one after the other, and each takes the place of the last when it is ready.
 
-**4. The colours.** A second shader turns the answers into colours. The number of turns has a fraction, or there would be bands. The distance darkens the thin threads, which would otherwise fall between two pixels, and the uphill direction lights the picture from one side. In a browser without WebGPU, the same procedures in Nim do all of this on the processor, and more coarsely.
+**4. The colours.** A second shader turns the answers into colours. The number of turns has a fraction, or there would be bands. The distance darkens the thin threads, which would otherwise fall between two pixels, and in the colours called *snow* the uphill direction lights the picture from one side. In a browser without WebGPU, the same procedures in Nim do all of this on the processor, and more coarsely.
 """ & codeOf("engine.nim", "see") & kernel() & """
 
 **References**
@@ -80,18 +80,18 @@ nbText: """
 Three things to try:
 
 1. Drag the map slowly from its middle out over the edge. The Julia set in the corner gets thinner, and at the edge it falls to pieces.
-2. Press *Rabbit*, then *Show the path*. The path goes round three places for ever, and three rooms of the rabbit meet at every joint.
+2. Press *Rabbit*, then *Show the path*. The Julia set is called Douady's rabbit: round rooms, which touch at single points, the joints. The path goes round three places for ever, and that is why three rooms meet at every joint.
 3. Press *The deepest*. That small black shape is a whole Mandelbrot set.
 
 ## What the good explorers do
 
-Pietro asked to look at other explorers first. We read about these three and opened them at the size of a phone:
+Pietro, narry's author, asked to look at other explorers first. We read about these three and opened them at the size of a phone:
 
 | explorer | what it does best | what we took |
 |---|---|---|
 | [Mandala](https://mandalart.net/), by Kumar Saurabh | A long press on the map shows the Julia set of that point, and you drag to aim. Pinch, and the old picture stays until the new one is there. It changes to more digits by itself as you go down. | A Julia set that is alive while you aim. A picture that never goes blank. Digits that nobody has to choose. |
 | [Mandelbrot Set Explorer](https://mandel.gart.nz/) | The Julia set of the point at the centre stands beside the map, and there is a list of places with names, such as *Seahorse Valley*. | The middle of the map is the point, so there is nothing to aim with. Places to fly to, and a link to where you are. |
-| [Mandelbrot Viewer](https://math.hws.edu/eck/js/mandelbrot/MB.html), by David Eck | It goes on with as many digits as needed, says that this is much slower, and has a rich editor for colours. | It says which kind of number is at work, and when it ends. |
+| [Mandelbrot Viewer](https://math.hws.edu/eck/js/mandelbrot/MB.html), by David Eck | It goes on with as many digits as needed, says that this is much slower, and has a rich editor for colours. | The line under the explorer says which kind of number would be enough at this depth, and when a `float64` no longer is. |
 
 Two choices are ours. Mandala shows the Julia set only while you press, and here it is always there, because the pair is the point of this post. And here the GPU also draws the deep pictures, where Mandala's guide says that it hands them to the processor.
 
@@ -99,7 +99,7 @@ We left out what those programs do and a post does not need: turning the picture
 
 ## One rule, two pictures
 
-Take two numbers, `z` and `c`, and repeat one thing: multiply `z` by itself and add `c`. Both are *complex* numbers, which is a way to say points on a plane. The places that `z` goes through are its **path**. Either the path stays near the middle for ever or it runs away, and once it is far enough it never comes back.
+Take two numbers, `z` and `c`, and repeat one thing: multiply `z` by itself and add `c`. Both are *complex* numbers, which is a way to say points on a plane. The places that `z` goes through are its **path**. Either the path stays near 0 for ever or it runs away, and once it is far enough it never comes back.
 
 One rule with two numbers in it can be asked two questions:
 
@@ -127,14 +127,14 @@ nbText: """
 
 So each point of the map has a whole picture behind it. What does the map know about that picture?
 
-In a Julia set, 0 is a special beginning. It is the only one that no other beginning shares its next step with: 2 and -2 both go to 4 plus `c`, but only 0 goes to `c`. A little over a century ago Gaston Julia and Pierre Fatou found that this one path decides for all the others:
+In a Julia set, 0 is a special beginning. It is the only one that no other beginning shares its next step with: 2 and -2 both go to 4 plus `c`, but only 0 goes to `c`. A little over a century ago Gaston Julia and Pierre Fatou found that this one path decides for all the others. It is a theorem, which we do not prove here:
 
 - if the path from 0 **stays**, the Julia set is in **one piece**;
 - if it **runs away**, the Julia set is **dust**: endless points, and no two of them joined.
 
-There is nothing in between. And "the path from 0 stays" is what puts `c` in the Mandelbrot set. So the black part of the map is exactly the points whose Julia set is in one piece. This is what the line under the explorer says, and it works it out from the path of the point in the ring. It can follow only so many turns, so very close to the edge it may call a set whole that is dust.
+There is nothing in between. And "the path from 0 stays" is what puts `c` in the Mandelbrot set. So the black part of the map is exactly the points whose Julia set is in one piece. This is what the line under the explorer says, and it works it out from the path of the point in the ring. It can follow only so many turns, so very close to the edge it may only say that the path has neither left nor settled.
 
-Here is the map drawn with nothing but Julia sets, one for each of 14 by 19 points:
+Here is the map drawn with nothing but Julia sets, one for each of 14 by 19 points. The procedure `wall`, shown under the picture, computes them all at once:
 """
 
 nbSvg(still("wall.jpg", "Julia sets in 14 rows and 19 columns, which together have the shape of the Mandelbrot set", 798, 588),
@@ -145,6 +145,8 @@ All 266 pictures are one array with four axes: the row and the column of the til
 """ & codeOf("arrays.nim", "wall") & """
 To lay the tiles out, the axes change places, so that the rows inside a tile come right after the rows of tiles. Then the array is read again with two axes: `reshape(permuteDims(sets, [0, 2, 1, 3]), [rows * size, columns * size])`. `pictures.nim` does it, colours it, and draws the thin lines.
 """
+
+nbText: "A smaller wall, of 3 by 5 tiles with 8 by 8 points in each, shows the four axes, and the two that are left when the tiles are laid out:"
 
 nbCode:
   let sets = wall(rows = 3, columns = 5, size = 8, turns = 30)
@@ -163,11 +165,11 @@ nbSvg(still("twin-julia.jpg", "The Julia set of the same point, around the same 
   "**The Julia set of that point**, around the same place, at the same scale.")
 
 nbText: """
-Tan Lei proved in 1990 when this happens. The path from 0 has to come to a cycle that it was not in at the beginning. Around such a point, the closer you look, the more the map and the Julia set become the same picture, except that one may be turned and stretched against the other. *Twins* is a point of this kind.
+Tan Lei proved in 1990 when this happens. The path from 0 has to end in a cycle, the same few places again and again, and 0 itself must not be one of them. Around such a point, the closer you look, the more the map and the Julia set become the same picture, except that one may be turned and stretched against the other. *Twins* is a point of this kind.
 
 ## Where the numbers end
 
-A `float32` keeps 24 binary digits and a `float64` 53. Around 0.75 the closest neighbour of a `float32` is 0.00000006 away. That sounds like enough, until you zoom. When a pixel is narrower than that, two pixels beside each other are the same number:
+A `float32` keeps 24 binary digits and a `float64` 53. Around 0.75 the closest neighbour of a `float32` is 0.00000006 away. That sounds like enough, until you zoom. When a pixel is narrower than that, two pixels beside each other can be the same number. Here are three numbers a billionth apart, compared with the first of them, as `float32` and then as `float64`:
 """
 
 nbCode:
@@ -180,7 +182,7 @@ In the picture, columns and rows begin to repeat, then there are blocks, and at 
 """
 
 nbInteractive("ends", stillEnds(), """
-**The same place, computed in three ways.** Under each picture is how many of its 96 columns are still different numbers. A picture breaks a little before they become the same, because every sum on the way is rounded too. The `float32` ends first, the `float64` half a billion times deeper, and the third way does not end on this slider.
+**The same place, computed in three ways.** Under each picture is how many of its 96 columns are still different numbers. A picture breaks a little before its columns become the same numbers, because every product and every sum of the path is rounded too. The `float32` ends first, the `float64` half a billion times deeper, and the third way does not end on this slider.
 """)
 
 nbHowMade """
@@ -192,15 +194,15 @@ nbText: """
 
 More digits would do it, and they are slow: no processor has them ready, so each product becomes dozens of small ones, for each pixel and each turn. The way around needs them for one point only.
 
-Say `Z` is the path of the point in the middle, followed with all the digits. A pixel beside it has a path close by, at `Z + d`, where `d` is tiny. One turn takes `Z` to `Z² + C`, and the pixel to `(Z + d)² + C + c`, where `c` is how far the pixel is from the middle. Take the first from the second, and the large parts cancel:
+Say `Z` is the path of the point in the middle, followed with all the digits. A pixel beside it has a path close by, at `Z + d`, where `d` is tiny. One turn takes `Z` to `Z² + C`, where `C` is the point in the middle, and the pixel to `(Z + d)² + C + c`, where `c` is how far the pixel is from the middle. Take the first from the second, and the large parts cancel:
 """
 
 nbMath(r"d \;\to\; (2Z + d)\,d + c", "`d` is how far the pixel's path is from the path of the middle, and `c` how far the pixel is from the middle.")
 
 nbText: """
-No place on the plane is in it any more, only small distances. A `float32` is bad at saying -0.7451185634795000624, but good at saying 0.0000000000000000003, because it keeps the zeros apart from the digits.
+The place of the pixel is not in it any more, only small distances and the path `Z`. The many digits were needed to follow that path, and once it is known, ordinary numbers are enough to say where it goes. A `float32` is bad at saying -0.7451185634795000624, but good at saying 0.0000000000000000003, because it stores how many zeros there are apart from the digits.
 
-K.I. Martin made this known in 2013, with a program called SuperFractalThing. It had one weakness: sometimes the pixel's path passes near 0 while `Z` does not. Then `d` is as large as `Z`, the two almost cancel, and what is left has lost its digits. Pictures had wrong patches, and Pauldelbrot found a test for them, so that they could be mended with a second path. Zhuoran's remedy, told in the second of the articles below, needs no second path. When the pixel is nearer to 0 than to the path, **go on beside the same path from its beginning**, which is 0. Claude Heiland-Allen's two articles, in the sources, tell this story in detail.
+K.I. Martin made this known in 2013, with a program called SuperFractalThing. The method had one weakness: sometimes the pixel's path passes near 0 while `Z` does not. Then `d` is as large as `Z`, the two almost cancel, and what is left has lost its digits. Pictures had wrong patches. Pauldelbrot found a test that tells which pixels are wrong, and they were computed again beside a second path, of another point, also followed with all the digits. Zhuoran's remedy, proposed on fractalforums.org and told in the second of the articles below, needs no second path. When the pixel is nearer to 0 than to the path, **go on beside the same path from its beginning**, which is 0. The rule is the same at every turn, so a pixel may be compared with any place of the path, and beside 0 the small distance `d` is simply `z`. Claude Heiland-Allen's two articles, in the sources, tell this story in detail.
 
 With arrays:
 """ & codeOf("arrays.nim", "stayBeside") & """
@@ -237,18 +239,18 @@ The picture is `look` of `deep.nim`, with up to 9,000 turns and four points for 
 """ & codeOf("deep.nim", "look")
 
 nbText: &"""
-The explorer stops at a width of {small(deepest)}. Further down a pixel is about as small as the smallest number that a `float32` can hold with all its digits, and that is another end, of the zeros this time.
+The explorer stops at a width of {small(deepest)}. A pixel is then {small(deepest / still)} wide, and the smallest number that a `float32` can hold with all its digits is {small(1.17549435e-38)}. A little further down is another end, of the zeros this time: the number has no room for more of them.
 
 ## Is it right?
 
-A wrong picture of this kind looks just as good as a right one, so we asked. The slow way, which nobody can doubt, follows every point with all the digits. `check.nim` compares it with the quick way on five windows of 14 by 14 points, and then the loops with narry's arrays on two windows:
+A wrong picture of this kind looks just as good as a right one, so we asked. The slow way, which nobody can doubt, follows every point with all the digits. `check.nim` compares it with the quick way, `look`, on five windows of 14 by 14 points. Then it compares `look`, which is written with loops, with `stayBeside`, which uses narry's arrays, on two windows of 20 by 20:
 
 | target | what it printed |
 |---|---|
 {targetsTable()}
-The one wrong point is at *The deepest*, next to the edge of the small set, and it leaves about a hundred turns late.
+The one wrong point is at *The deepest*, next to the edge of the small set, and it leaves about a hundred turns late. That close to the edge the rounding of a `float64` can be enough to send a path another way.
 
-The kernel is `float32` and the loops are `float64`. On 96 by 96 points for each place:
+The explorer's kernel, the small program that the GPU runs once for each pixel, computes in `float32`. `look` does the same with loops on the processor, small distances included, in `float64`. The next table compares the turns that the two count, on 96 by 96 points for each place:
 
 | place | the same turns | within one turn | further apart | one stays, the other leaves |
 |---|---:|---:|---:|---:|
@@ -265,12 +267,12 @@ nbText: """
 ## What this taught narry
 
 - **A picture of positions between the brackets works**, on the three targets: `path[at]`, with another position for each pixel, was typed as we thought it and was right at once.
-- **`where` and one more line are all that a change of mind takes.** Going back to the beginning of the path is one mask and two calls to `where`. In the kernel it is an `if`.
-- **The explorer's own pictures are not narry's.** Thousands of turns on every pixel, stopped as soon as a finger moves, is work for one kernel, and narry's GPU backend has no way to keep such a loop there. We say so and do not ask for it: the same thing was found with [the game of life](../the-game-of-life-on-a-gpu/).
+- **Some points can go another way with `where` alone.** The points that go back to the beginning of the path need one mask, `back`, and two calls to `where`, and all the others go on as before. In the kernel it is an `if`.
+- **The explorer's own pictures are not narry's.** They need thousands of turns on every pixel, stopped as soon as a finger moves, so the loop over the turns has to be inside one kernel. narry's GPU backend, the part of narry that keeps arrays on a GPU, makes a kernel from a formula, and has no way to put such a loop in it. We only note this limit, and do not ask for a change to narry. An earlier post, [The game of life, on a GPU](../the-game-of-life-on-a-gpu/), also needed a kernel written by hand for its largest boards.
 - **narry needs no numbers with more digits for this.** Only one point is followed with them, by a small file in this post's folder. They are not worth a dtype.
-- **For the figures of this site**: one that follows a finger waits for a tap, or the reader cannot scroll past it, and it listens on its whole frame. Our first test dragged on the small picture, and the page went away under the finger. `fingers.nim` has the drag, the pinch and the wheel, for the next figure that needs them.
+- **For the figures of this site**: one that follows a finger waits for a tap, or the reader cannot scroll past it, and it listens on its whole frame. Our first test dragged on the small picture in the corner, and the page scrolled away under the finger. `fingers.nim` has the drag, the pinch and the wheel, for the next figure that needs them.
 
-One picture was left out, and it is proposed as a quest: the **Buddhabrot**, which marks every place that the leaving paths go through.
+One picture was left out, and it is proposed as a side quest, a playful post like this one: the **Buddhabrot**, which marks every place that the leaving paths go through.
 
 ## Sources
 

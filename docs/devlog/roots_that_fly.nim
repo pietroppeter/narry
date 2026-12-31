@@ -27,11 +27,17 @@ proc tenth(x: float): string =
   if x >= 0.01: short(x)
   elif x >= 1e-6: short(x * 1e6, (if x >= 1e-5: 0 else: 1)).strip(chars = {'.'}, leading = false) & " millionths"
   else: formatFloat(x * 1e6, ffDecimal, int(ceil(-log10(x * 1e6))) + 1) & " millionths"
+proc atFarLeft(up: bool): float =
+  ## How far narry's roots of 1 to 20 are from the ones with 60 digits, for the slider's smallest change, 2 to the -40.
+  let by = (if up: pow(2.0, -40) else: -pow(2.0, -40))
+  for e in expected():
+    if e.start == oneToTwenty and e.by == by: return farthest(flown(oneToTwenty, by), e.roots)
+  doAssert false, "expected.nim has no such change"
 proc farFor(start: Start): float = farthest(flown(start, -theChange), startingRoots(start))
 
 nbText: """
 A polynomial with the roots 1, 2, 3 and so on up to 20 looks like the easiest one in the world to solve. In front of x¹⁹ it has the number −210. Make that
-−210.00000012, and half of the roots are no longer on the line. James Wilkinson, who found this on one of the first computers, called it "the most traumatic
+−210.00000012, and half of the roots are no longer on the line of the real numbers: they have become complex. James Wilkinson, who found this on one of the first computers, called it "the most traumatic
 experience in my career as a numerical analyst".
 """
 
@@ -58,11 +64,11 @@ nbHowMade """
 
 let around = farFor(centred)
 nbNote(&"""
-- **The roots of a polynomial can hang by a thread though they stand far apart.** The first two meet after a change of {meetsUp.by * 1e10:.1f} ten-billionths in a coefficient of 210.
-- **It is not the spacing.** The same twenty steps moved to lie around zero hold still: Wilkinson's change moves the farthest by {tenth(around)}, not {short(farFor(oneToTwenty), 1)}.
-- **It is not the numbers 1 to 20 either.** Kept in a symmetric table, a change moves none of them by more than itself.
-- **narry's `eigvals` fails here, silently.** Given the polynomial's table as it is, it answers 105 twice and eighteen zeros. A step that NumPy takes first, *balancing*, is missing. It is now a step of the
-  [roadmap](../../roadmap/).
+- **The roots of a polynomial can hang by a thread though they stand far apart.** The first pair runs into each other after a change of {meetsUp.by * 1e10:.1f} ten-billionths in the coefficient −210.
+- **It is not the spacing.** The same twenty steps moved to lie around zero hold still: Wilkinson's change moves the farthest root by {tenth(around)}. With the roots from 1 to 20 it is {short(farFor(oneToTwenty), 1)}, almost three times the distance between two neighbours.
+- **The numbers 1 to 20 are not the reason either.** They can also be kept as the eigenvalues of a symmetric table (a matrix that is its own transpose). Change a number of that table, and its twin across the diagonal, and no eigenvalue moves farther than the size of the change.
+- **`eigvals` fails here, silently.** It is the function for eigenvalues in narry, the array library this page is written with. The roots of a polynomial are the eigenvalues of a table made from its coefficients. Given that table as it is, `eigvals` answers 105 twice and eighteen zeros. A step that NumPy takes first, *balancing*, is missing. It is now a step of the
+  [roadmap](../../roadmap/), the list of what narry will get.
 """, nkDone, "What was found")
 
 nbText: """
@@ -102,17 +108,17 @@ nbCode:
 
 nbText: """
 Look at the second answer. The table took (9, 3, 1) and gave (27, 9, 3): three times as much, in the same direction. The ones in the table only move x² and x down a place, and the first row works out x³ from the
-polynomial, which is right just when x is a root. So a root is an *eigenvalue*: a number by which the table stretches some arrow without turning it. It is called the *companion* table of the polynomial.
+polynomial, which is right just when x is a root. So for every root x the table turns (x², x, 1) into x times the same arrow, and a root is an *eigenvalue*: a number by which the table stretches some arrow (a vector) without turning it. It is called the *companion* table of the polynomial.
 
-[`eigvals`](../the-eigenvalues-of-any-table/) finds eigenvalues, so it finds roots. Alan Edelman and H. Murakami note that this turns the usual definition around: textbooks define eigenvalues as the roots of a polynomial.
+[`eigvals`](../the-eigenvalues-of-any-table/) finds eigenvalues, so it finds roots. Alan Edelman and H. Murakami note that this turns the usual definition around: eigenvalues are sometimes defined as the roots of a polynomial.
 MATLAB's `roots` works this way, and so does NumPy's.
 
 ## The change
 
 Wilkinson worked with Alan Turing on the Pilot ACE at the National Physical Laboratory near London. As Lloyd Trefethen tells it, he found in 1950 that trying to compute the roots failed dramatically, even for some polynomials
-of low degree. This one, by Robert Corless and Leili Rafiee Sevyeri's account, was meant as a simple test for his program.
+of low degree. The polynomial of this post, by Robert Corless and Leili Rafiee Sevyeri's account, was meant as a simple test for his program.
 
-The machine kept 30 binary digits of a number. For a number near 210 the first digit it has to drop is worth 2⁻²³, about 0.00000012. His change is that digit, −210 becoming −210 − 2⁻²³: to his machine the two were the same number. To the roots they are not:
+The machine kept 30 binary digits of a number. For a number near 210 the first digit it has to drop is worth 2⁻²³, about 0.00000012. His change is that digit, −210 becoming −210 − 2⁻²³: to his machine the two were the same number. To the roots they are not. Here is where narry finds the twenty roots after the change:
 """
 
 nbCode:
@@ -126,11 +132,11 @@ nbCode:
 nbText: &"""
 Up to 7 nothing much. Then five pairs have left the line: ten of the twenty. The equation no longer has twenty real solutions.
 
-They leave in pairs because they have to. The coefficients are real numbers, so a root above the line needs its mirror image below. Two neighbours first run into each other on the line, and only from there can they step off, one up
+They leave in pairs because they have to. The coefficients are real numbers, so a root above the line needs its mirror image below. And roots do not jump when the change grows a little. So two neighbours first run into each other on the line, and only from there can they step off, one up
 and one down. Computed with 60 digits, the first pair to meet does so at {meetsDown.at:.2f} when the change is only {meetsDown.by * 1e10:.1f} ten-billionths, and, for a change the other way, at {meetsUp.at:.2f} after {meetsUp.by * 1e10:.1f}.
 
-And the computer you are reading this on? Its numbers have 53 binary digits, which is much better and not enough to forget the matter. Five of the coefficients do not even fit: writing them down changes the worst one by 512. The slider's far left, where nothing should
-have moved yet, already shows roots up to {short(max(worst(oneToTwenty), 0.0), 1)} away from where 60 digits put them.
+And the computer you are reading this on? Its numbers have 53 binary digits, which is much better and not enough to forget the matter: rounding alone still moves these roots. Five of the coefficients do not even fit: writing them down changes the worst one by 512. The slider's far left, where nothing should
+have moved yet, already shows roots up to {short(atFarLeft(up = false))} away from where 60 digits put them, and up to {short(atFarLeft(up = true), 1)} when *the other way* is pressed.
 
 ## Why these, and not those
 
@@ -163,7 +169,7 @@ nbText: &"""
 The root 1 is safe: 1¹⁹ is 1. The root 20 is pushed by 20¹⁹. Both have the same distances to the others, 1, 2, 3 up to 19.
 
 That suggests a remedy. The push grows with the distance from *zero*, and where zero lies is up to us. Take 10.5 away from every root, and the same row goes from −9.5 to 9.5. The largest push is now 9.5¹⁹, over a million times smaller, and
-the distances have not changed. The buttons in the figure try it, and here is Wilkinson's change on five sets of twenty roots:
+the distances have not changed. The buttons in the figure try it, and here is Wilkinson's change on five sets of twenty roots. The last set is kept in a symmetric table, which the next section explains:
 """
 
 type Row = object
@@ -178,7 +184,7 @@ let rows = @[
   Row(what: "evenly on a circle around zero", moved: tenth(farFor(circle)), line: "not on a line"),
   Row(what: "1 to 20 in a symmetric table", moved: tenth(farFor(evenly)), line: "all stay")]
 let changed = tabella(rows):
-  tabHeader("The same change of 0.00000012", "how far the farthest root is from any starting place")
+  tabHeader("The same change of 0.00000012", "how far a root ends, at most, from the nearest starting place")
   colsLabel:
     what: "Twenty roots"
     moved: "Farthest"
@@ -189,15 +195,18 @@ nbTable changed
 nbText: """
 The third row is Wilkinson's own second example. Its roots crowd together near zero, down to a millionth apart, and he expected trouble. His program had none.
 
-So neither far apart nor close together decides it. Trefethen's rule of thumb: roots near a circle of radius one around zero are safe with powers of x, and roots along a line are not. He goes further, and lists "polynomial root-finding is dangerous" among
-six myths. The danger is in the powers of x, which all look alike along a line. Write the polynomial in terms made for a line, such as Chebyshev's, and the trouble is gone.
+So neither far apart nor close together decides it. Trefethen's rule of thumb: roots near a circle of radius one around zero are safe with powers of x, and roots far from it, such as roots along a line, can be very sensitive. He goes further, and lists "polynomial root-finding is dangerous" among
+six myths. The danger is in the powers of x, which all look alike along a line: between −1 and 1, both x¹⁸ and x²⁰ are nearly flat in the middle and climb steeply at the ends. To make one particular curve from such powers can take huge coefficients that nearly cancel, and then a small change of one of them is large beside what is left. Write the polynomial as a sum of Chebyshev's polynomials, which are made for the line from −1 to 1, in place of powers of x, and for roots near that line the trouble is gone.
 
 ## The same numbers in a table
 
-Now hold the numbers 1 to 20 another way: as the eigenvalues of a symmetric table. A diagonal with these numbers would do, but it would be the list again. So the diagonal is seen in a mirror, which mixes
+Now hold the numbers 1 to 20 another way: as the eigenvalues of a symmetric table. A diagonal with these numbers would do, but it would be the list again: the eigenvalues could be read off it. So we multiply it from both sides by a mirror, a table that reflects arrows. That mixes
 everything with everything and keeps the eigenvalues:
 
-""" & codeOf("roots.nim", "evenTable")
+""" & codeOf("roots.nim", "evenTable") & """
+
+`nudgedTable` adds the change to one number of this table, and to its twin across the diagonal, so that the table stays symmetric. We try Wilkinson's change and two much larger ones:
+"""
 
 nbCode:
   let even = evenTable(arange(1, 21) * 1.0)
@@ -214,10 +223,10 @@ block:
 However large the change, no eigenvalue moves farther than it. That holds for every symmetric table: it is a theorem of Hermann Weyl's, and
 [our own checks of decompositions](../when-two-decompositions-are-the-same/) lean on it.
 
-Why is the companion table so different, with the very same eigenvalues? Look at the arrows it does not turn. For 19 it is (19¹⁹, 19¹⁸ … 19, 1), for 20 it is (20¹⁹, 20¹⁸ … 20, 1), and those two point almost the same way. All twenty do, more or less: taken as a table, they
-stretch one direction {wholeNumber(ratio / 1e12)} million million times more than another. A tiny change can turn one arrow into its neighbour. In a symmetric table the arrows stand at right angles, and there is nothing to mistake.
+Why is the companion table so different, with the very same eigenvalues? Look at the arrows it does not turn. For 19 it is (19¹⁹, 19¹⁸ … 19, 1), for 20 it is (20¹⁹, 20¹⁸ … 20, 1), and those two point almost the same way. So do most of the others, more or less: only the arrows of the smallest roots stand apart. To put a number on it, we made each arrow, after the balancing that the next section explains, a column of a new table. That table
+stretches one direction {wholeNumber(ratio / 1e12)} million million times more than another. This ratio is the table's condition number: it is 1 when the arrows have one length and stand at right angles, and huge when some almost coincide. A tiny change can turn one arrow into its neighbour. In a symmetric table the arrows stand at right angles, and there is nothing to mistake.
 
-**The moral people draw from it**: if you have a table and want its eigenvalues, never go through the polynomial. It is how eigenvalues are taught, and the detour takes a calm question and makes a wild one out of it.
+**The moral people draw from it**: if you have a table and want its eigenvalues, never go through the polynomial. The polynomial is how eigenvalues are taught, and the detour takes a calm question, whose answer hardly moves, and makes a wild one out of it.
 
 ## What `eigvals` said first
 
@@ -236,16 +245,16 @@ echo round(sort(real(direct)))
 
 *(That was the library on the day of this post. It has been [mended since](../eigenvalues-that-were-lost/), and answers with the roots.)*
 
-Twenty roots, and eighteen of them zero. No error, no `nan`. The smallest numbers of the table are ones, the largest is over 13 billion billions, and next to that a one is less than a rounding. The solver is careful *for the size of the table*, so the ones were lost, and without them the
-table forgets everything but −210. Our own judge, asked that day, let it pass: table times vectors was 0.1 roundings from vectors times values, counted beside the size of the table, and 30 are allowed.
+Twenty roots, and eighteen of them zero. No error, no `nan`. The smallest numbers of the table are ones, the largest is over 13 billion billions, and next to that a one is less than a rounding. The solver, the part of narry that searches for the eigenvalues, makes errors that are small *for the size of the table*, so the ones were lost, and without them the
+table forgets everything but −210. (The two answers of 105 add up to 210, as the numbers from 1 to 20 do.) Our own judge, the program that decides in our tests whether such an answer is right, let it pass that day. It compares the table times the vectors with the vectors times the values. It counts their distance in roundings: divided by the size of the table's numbers, by its number of rows, and by the precision of a float. So beside a number of 13 billion billions a large error looks small. It counted 0.1 roundings, and 30 are allowed.
 
-NumPy gets the roots, because LAPACK does something first. Edelman and Murakami write it with two exclamation marks: "balancing (very important for accuracy!!)". Multiply a column by some number and divide the row of the same place by it. The eigenvalues stay
+NumPy gets the roots, because LAPACK, the library that computes its eigenvalues, does something first. Edelman and Murakami write it with two exclamation marks: "balancing (very important for accuracy!!)". Multiply a column by some number and divide the row of the same place by it. The eigenvalues stay
 where they are, and the table's numbers can be brought to about one size:
 
 """ & codeOf("roots.nim", "balanced") & """
 
-The factors are powers of two, so not one digit is lost. The idea is Osborne's, of 1960, and Parlett and Reinsch gave it this form in 1969. Toh and Trefethen measured what it is worth on this very polynomial: without balancing, the eigenvalues
-are 10³¹ times more sensitive than with it. With it they are 14 times more sensitive than the polynomial itself.
+The factors are powers of two, so not one digit is lost. The idea is Osborne's, of 1960, and Parlett and Reinsch gave it this form in 1969. Toh and Trefethen measured what it is worth on this very polynomial: without balancing, a small change anywhere in the table
+can move the eigenvalues 10³¹ times more than with it. With balancing, such a change can still move them 14 times more than a small change of the coefficients alone can move the roots.
 """
 
 nbCode:
@@ -266,12 +275,12 @@ nbText: &"""
 - The roots of the three polynomials were computed with 60 digits (`oracle.py`), after ten changes each, and narry's compared with them. On the circle the farthest is within {formatFloat(worst(circle), ffScientific, 1)}, around zero {formatFloat(worst(centred), ffScientific, 1)}. For 1 to 20 it is
   {short(worst(oneToTwenty))}, just where pairs meet, and {tenth(farthest(flying, expected()[2].roots))} at Wilkinson's change.
 - The change to the symmetric table never moved an eigenvalue farther than itself, for three sizes.
-- The same check passes on Nim, with `nim js` and on Nimony.
+- The same check passes on Nim, with `nim js` and on Nimony, a new compiler for Nim.
 - The toy `balanced` was tried on these tables only.
 
 ## What this taught narry
 
-1. **`eig` and `eigvals` need balancing.** This is the finding of the quest: a wrong answer without a word, where NumPy has the right one. It is a new step of the [roadmap](../../roadmap/), *Balance a table before its eigenvalues*, with what the
+1. **`eig` and `eigvals` need balancing.** This is the finding of this side quest (a small project that uses narry for something playful): a wrong answer without a word, where NumPy has the right one. It is a new step of the [roadmap](../../roadmap/), *Balance a table before its eigenvalues*, with what the
    sources say about doing it well.
 2. **The judge has a blind spot.** It measures an answer beside the largest number of the table, and an answer can be good by that measure and useless. The same step asks for hard tables judged by their eigenvalues.
 3. **The formulas read well.** `coefficients`, `speeds` and `companion` are the mathematics, nearly word for word. `eye(n, k = -1)`, `expandDims`, `argsort` and a list of indices were right the first time they were typed.
@@ -280,7 +289,7 @@ nbText: &"""
 Two side quests are proposed:
 
 - **A map of where the roots could be.** Here one coefficient changed. For each point of the plane, how small a change of any kind would put a root there? The answer is a map with contour lines, and it takes thousands of small singular value decompositions in one call.
-- **Every place where a curve crosses zero.** Draw a wiggly curve, and find all its zeros at once as the eigenvalues of a table, the way that is not dangerous.
+- **Every place where a curve crosses zero.** Draw a wiggly curve, and find all its zeros at once as the eigenvalues of a table, the way with Chebyshev's polynomials, which is not dangerous.
 
 ## Sources
 

@@ -13,10 +13,10 @@
     {
       "word": "dimension",
       "today": "one of the directions of an array",
-      "year": 1956,
-      "where": "Fortran, manual",
-      "source": "fortran1956",
-      "quote": "1, 2, or 3-dimensional arrays",
+      "year": 1954,
+      "where": "Fortran, preliminary report",
+      "source": "fortran1954",
+      "quote": "The maximum possible dimensions of each 1, 2 or 3 dimensional array",
       "before": "in Iverson's book of 1962 the *dimension* of a vector is how many components it has"
     },
     {
@@ -76,11 +76,20 @@
     {
       "word": "shape",
       "today": "`shape`: the length of every axis",
-      "year": 1973,
-      "where": "Falkoff and Iverson, APLSV User's Manual",
-      "source": "aplsv",
-      "quote": "the shape of the result is the same as the shape of the argument",
-      "before": "the *dimension vector* in 1967 and in the APL\\360 manual of 1968, which has no *shape*; *the size of the array* in the Fortran manual"
+      "year": 1968,
+      "where": "APL\\360 User's Manual",
+      "source": "apl360manual",
+      "quote": "the shapes of the arrays agree, unless one is a scalar",
+      "before": "the *dimension vector* in 1967; *the size of the array* in the Fortran manual. First defined, among these sources, in 1973"
+    },
+    {
+      "word": "conformable",
+      "today": "shapes that can meet",
+      "year": 1968,
+      "where": "APL\\360 User's Manual",
+      "source": "apl360manual",
+      "quote": "conformability requires that the shapes of the arrays agree, unless one is a scalar",
+      "before": "*compatible* vectors, those of like dimension, in the book of 1962; *matching arrays* (1967)"
     },
     {
       "word": "stride",
@@ -92,13 +101,13 @@
       "before": "the *increment* of a DO, in 1954"
     },
     {
-      "word": "conformable, elemental",
-      "today": "shapes that can meet; elementwise",
+      "word": "elemental",
+      "today": "elementwise",
       "year": 1991,
       "where": "Fortran 90",
       "source": "fortran90",
-      "quote": "Two arrays are conformable if they have the same shape. A scalar is conformable with any array.",
-      "before": "*component-by-component* (1962), *matching arrays* (1967)"
+      "quote": "all such element operations may be performed in any order or simultaneously. Such an operation is described as elemental.",
+      "before": "*component-by-component* (1962), *element-by-element* (1968)"
     },
     {
       "word": "broadcasting",

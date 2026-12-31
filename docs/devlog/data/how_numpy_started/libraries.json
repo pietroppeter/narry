@@ -25,7 +25,7 @@
    "name": "Chainer, then CuPy",
    "year": "2015",
    "who": "Preferred Networks",
-   "different": "CuPy is NumPy's array on a GPU. It was the back of Chainer, a deep learning library, and left it in June 2017.",
+   "different": "CuPy is NumPy's array on a GPU. It was the backend of Chainer, a deep learning library, and left it in June 2017.",
    "numpy": "\"highly compatible with that of NumPy; in most cases, it can be used as a drop-in replacement\"",
    "read_in": "Tokui et al., 2019",
    "source": "https://arxiv.org/abs/1908.00213",

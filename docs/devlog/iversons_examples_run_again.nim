@@ -85,7 +85,7 @@ is a chain of one-line programs, each with its answer printed under it. Near the
 > languages and conventional mathematical notation. If these treatments addressed a common set of
 > topics, such as those addressed here, some objective comparisons of languages could be made.
 
-So here is a common set of topics, in narry. Beside the lecture we took the paper that presented the
+So here is a common set of topics, in narry, the array library for Nim that this site is about. Beside the lecture we took the paper that presented the
 running system in 1967, [*The APL\360 Terminal System*](https://www.jsoftware.com/papers/APL360TerminalSystem.htm),
 by Adin Falkoff and Iverson.
 
@@ -95,9 +95,9 @@ by Adin Falkoff and Iverson.
 - **{count(sameLine)} are the same line in other signs, and {count(everyPair)} need one more idea**: APL has a sign for "a table of
   every pair" and narry writes `newaxis`.
 - **{count(otherRoad)} take another road.** APL lets you put *any* function in a sum, a running sum or a matrix
-  product. narry, like the standard, has a fixed list of them.
-- **Counting from zero makes lines shorter.** {counts["from_zero"].getInt} of the {counts["lists"].getInt} lists of integers in the lecture
-  begin with `¯1+`, to start from 0.
+  product. narry, like the Array API standard that it follows, has a fixed list of sums, running sums and products.
+- **Counting from zero makes lines shorter.** APL's `⍳` makes a list of integers that starts from 1. The lecture writes
+  this sign {counts["lists"].getInt} times (a few of them with its other meaning, to look up a position), and {counts["from_zero"].getInt} times it puts `¯1+` before it, to start from 0.
 - **An inverse from 1967 works.** narry has no matrix inverse yet, so we translated the one in the paper,
   and it inverts.
 - **Running the lines found three slips** in the copies of the papers on the web. Two of them are not in the
@@ -146,8 +146,8 @@ nbText: """
 The line about `p` and `q` appears three times on purpose. If `p` holds prices and `q` quantities, `p+.×q` is
 the bill. If `p` holds the primes 2, 3, 5 and `q` how many times each is used, `p×.*q` is the number they
 build. If they are the two halves of each road, `p⌊.+q` is the shortest road. In APL it is one idea, an *inner
-product*, with two functions to choose. In narry they are `sum(p * q)`, `prod(p ^ q)` and `min(p + q)`: for lists,
-nothing is lost.
+product*, with two functions to choose: the one after the dot joins each item of `p` with its item of `q`, and the one before the dot reduces the results. In narry they are `sum(p * q)`, `prod(p ^ q)` and `min(p + q)`: for lists,
+nothing is lost. For matrices something is, as the section *Another road* shows.
 
 The paper of 1967 has a few more, without an answer printed. The first asks whether an operation, given
 as its table `t`, is associative, for every three items at once.
@@ -166,8 +166,8 @@ nbCode:
   echo all(clock[clock, _] == clock[_, clock]), " ", all(back[back, _] == back[_, back])
 
 nbNote("""
-`t[t, _]` puts a table between the brackets of a table, and answers an array of 5 by 5 by 5. narry learned to do it
-[this week](../a-write-that-is-not-lost/), and this line is 59 years old.
+`t[t, _]` puts a table between the brackets of a table, and answers an array of 5 by 5 by 5. narry learned to take an array
+between the brackets [this week](../a-write-that-is-not-lost/), and this line of APL is 59 years old.
 """, nkReference, "An array between the brackets")
 
 nbText: &"""
@@ -208,6 +208,10 @@ results that have as many `x`. "In all eight ways" is the table above. Iverson's
 ((0,⍳⍴r)∘.=+⌿~m)+.×(-r)×.*m←T ⍴r
 ```
 
+From the right: `T ⍴r` is the table of subsets, called `m`, and `(-r)×.*m` multiplies the numbers that each way takes.
+`~m` is `1 - m`, `+⌿` sums down the columns, and so `+⌿~m` is how many `x` each way takes. The comma joins 0 and
+`⍳⍴r` into the powers from 0 up, and `∘.=` marks which ways belong to each power. The last `+.×` adds them.
+
 And in narry, with the two halves on lines of their own:
 """ & code("coefficients") & """
 """
@@ -225,12 +229,13 @@ The lecture prints `¯30 31 ¯10 1` and `¯8 0 0 ¯2 0 12 40 90`: the same.
 
 ## Another road
 
-Here the library lacks the idea, or has it under another form.
+Here the library lacks the idea, or has it under another form. The rows are ideas, and not the {count(otherRoad)} programs one by one: some are a
+piece of a program, and some are not among the {everyExample.len}.
 """
 
-const roads = [("<\\b", "only the first 1 of `b`", "a running *anything*: it has the running sum and product", "firstOne", ""),
+const roads = [("<\\b", "only the first 1 of `b`: on zeros and ones `a<b` is 1 only for 0 and 1, so a running `<` is 1 only where no 1 came before", "a running *anything*: it has the running sum and product", "firstOne", ""),
                ("-/v", "the sum with alternating signs", "a reduction by *anything*", "alternatingSum", ""),
-               ("a⌊.+b", "between matrices, the shortest roads through every town", "a matrix product with *any* two functions", "shortestPaths", ""),
+               ("a⌊.+b", "between matrices of distances, the shortest road through one town in between, for each pair of towns", "a matrix product with *any* two functions", "shortestPaths", ""),
                ("(1-⍳⍴b)⌽m", "each row turned by its own amount", "a `roll` with a shift for each row", "", "`takeAlongAxis`, with the positions computed"),
                ("j∘.!j", "Pascal's triangle", "factorials and binomials", "", "build it column by column"),
                ("(∨⌿<\\a∘.=a)/a", "the different items", "the items in the order they came: `uniqueValues` sorts them", "nub", ""),
@@ -239,20 +244,23 @@ nbText: "| in APL | in narry |\n|---|---|\n" & roads.mapIt("| " & cell(it[0]) & 
   ". Our road:<br>" & (if it[3].len > 0: cell(body(it[3])[0]) else: it[4]) & " |").join("\n")
 
 nbText: """
-The first three are one difference. In APL `/`, `\` and `.` are *operators*: they take a function and give a new
+The first three rows have one cause. In APL `/`, `\` and `.` are *operators*: they take a function and give a new
 one, so with twenty functions there are hundreds of inner products. The Array API standard, and narry with
-it, names the few that people use. The road through broadcasting always exists, and it has a price: the
+it, names the few that people use. For an inner product, broadcasting can do the same when the
+two functions are in the library, and it has a price: the
 shortest roads between 100 towns first build a table of 100 by 100 by 100, a million numbers, to keep ten
 thousand.
 
 Two of the detours in full, with their answers from the lecture: the coefficients of a product of two polynomials (`""" &
   example("polynomialProduct").printed & """`), and a row of Pascal's triangle from the one before (`""" & example("nextRow").printed & """`).
+The polynomials are `b`, 3 1 2 3, and `c`, 2 0 3. Each row of the table is `c` times one item of `b`. `rotateRows` moves each
+row to the right by the power of that item, so that equal powers stand in one column, and the columns are summed.
 """ & code("rotateRows", "polynomialProduct", "nextRow")
 
 nbText: &"""
 ## Are the lines longer?
 
-Iverson's first virtue for a notation is that it is brief. Counting characters would be unfair to a language that spells
+In the lecture Iverson repeats a remark of Babbage's, that "brevity facilitates reasoning". Counting characters would be unfair to a language that spells
 its words, so this chart counts words: a name, a number or an operator is one each, and brackets are free.
 """
 
@@ -315,7 +323,13 @@ with a program that does, by Gauss and Jordan's elimination, and it needs nothin
 by line.
 """
 
-nbText: code("inverse")
+nbText: """
+Each turn of the loop deals with one column. It looks for the largest number of the first column, whatever its sign, among the rows that have not
+had their turn, and swaps that row to the top. It divides the row by that number, and subtracts a multiple of it from
+every other row, so that the first column has zeros there. The additional column at the end starts as 1, 0, 0, ... and becomes a
+column of the inverse. Then two `roll`s move everything up and to the left by one, and the next column is the first. `p` remembers
+which rows changed places, and the last line puts the columns in order.
+""" & code("inverse")
 
 nbFold "The program of 1967, in APL":
   nbText: "```text\n" & readFile(here / "rec.apl") & "```\n\nFalkoff and Iverson, *The APL\\360 Terminal System*, figure 4."
@@ -346,15 +360,17 @@ different numbers, and correct all four at once, again and again. This is its "e
 step:((⍺∘.*¯1+⍳⍴⍵)+.×⍵)÷×/0 1↓(¯1+⍳⍴⍺)⌽⍺∘.-⍺
 ```
 
-Above the line, the polynomial at each guess `z`. Below it, each guess minus every *other* guess, multiplied. APL turns
-each row and drops its first item to leave out "itself minus itself", which is zero. We add the identity matrix, so
-that this one zero is a 1 and does no harm:
+`step` answers how much to correct each guess, and it is a division. Before the `÷` is the polynomial at each guess `z`. After it is each guess
+minus every *other* guess, multiplied. APL turns each row and drops its first item to leave out "itself minus itself", which is zero. We add the identity matrix, so
+that this one zero is a 1 and does no harm. The lecture calls `step` a generalization of Newton's method, which divides the value of a
+function by its slope: at a root, that product of differences is the slope of the polynomial, and near the roots it is close to it.
+
 """ & code("step")
 
 nbSvg(rootsChart(guesses), &"""Finding the roots of {coefficients(ints(@[2, 3, 5, 7]))}: each line is one of four guesses, and each dot a turn. They start from 0, 1, 2 and 3. Two of them already sit on roots, 2 and 3, and never move. The other two jump to {guesses[1][0].int} and {guesses[1][1].int}, then come down on 7 and 5 after {guesses.len - 1} turns.""")
 
 nbHowMade """
-`roots` repeats `step`, the line above, and hands back the guesses after every turn. The page asks for the roots of 2, 3, 5 and 7's own polynomial, from 0, 1, 2 and 3:
+`roots` repeats `step`, the procedure above, and hands back the guesses after every turn. The page asks for the roots of 2, 3, 5 and 7's own polynomial, from 0, 1, 2 and 3:
 """ & codeOf("iverson.nim", "roots") & """
 
 """ & codeOf("", "guesses") & """
@@ -379,7 +395,7 @@ errors". We read both papers in the web copies at jsoftware.com, and running the
 looked at [a scan of the printed pages](https://www.eecg.utoronto.ca/~jzhu/csc326/readings/iverson.pdf).
 
 **A digit.** To show how primes give common divisors, the lecture takes three numbers, as the exponents of
-2, 3, 5 and 7, a column each. On the web the table's last row is `1 3 4`, and the numbers beside it are
+2, 3, 5 and 7, a column each: the smallest exponent in each row gives the greatest common divisor. On the web the table's last row is `1 3 4`, and the numbers beside it are
 18900, 7350 and 3087. They need `1 2 3`, and `1 2 3` is what the printed page has:
 """
 
@@ -418,15 +434,16 @@ the report of 1967 in print.
 ## What was checked, and what was not
 """ & &"""
 - The {everyExample.len} answers and the four roots, against what the lecture prints, and nine more programs against loops
-  or known answers, on the three targets. The answers come from the web copy, and were looked up in the scan too: all
+  or known answers, on the three targets (Nim to C, Nim to JavaScript, and Nimony, the new Nim compiler). The answers come from the web copy, and were looked up in the scan too: all
   {everyExample.len} are the same there.
 
 """  & "```text\n" & targets.join("\n") & "\n```\n" & """
 
 - The APL lines were not run: we had the printed answers, and did not install an APL. In the tables a line has a
-  name where the lecture writes out a number.
+  name where the lecture writes out a number: `+/⍳n`, with "n is 5", for its `+/⍳5`.
 - Not translated: the sections on permutations and on graphs, and the formal proofs of section 4.
-- Everything ran on the reference backend, not on the tape that records.
+- narry has two backends, the parts that store the numbers and compute. Everything ran on the reference one, and not on the
+  tape, which records the operations first and computes later.
 - The words in the chart are our own measure, and a rough one.
 
 ## What this taught narry
@@ -437,16 +454,17 @@ Nothing changes in `src/`. The lessons are carried out or filed:
    [user guide](../../guide/) now shows it beside `newaxis`.
 2. **Factorials and binomials** are missing, and are not in the standard: SciPy has them, in `scipy.special`. Filed in
    the [roadmap](../../roadmap/), among the questions of the phase that uses the library.
-3. **The inverse of 1967 is a first test for the real one.** The step *Solving a linear system* now points to it: its own must
-   agree with this one, and be faster.
+3. **The inverse of 1967 is a first test for the real one.** The roadmap step *Solving a linear system* now points to it: the inverse
+   built there must agree with this one, and be faster.
 4. **No operators that take functions.** A `reduce` or an inner product with any Nim function would follow APL, but it
    would not be in the standard, and a backend could not run a function it does not know. We leave it out.
-5. **A text that prints its answers is a referee.** The [guidelines of side quests](../../about-side-quests/) say so now.
+5. **A text that prints its answers is a referee**: narry's answers can be compared with it, as they are with NumPy's. The [guidelines of side quests](../../about-side-quests/) say so now.
 
 Two side quests are proposed:
 
 - **Proofs that run.** Section 4 of the lecture proves identities step by step, and every step can be run. Check them all on
-  random arrays: a new kind of test for narry, which needs no answers from NumPy. It takes the free place of the short list.
+  random arrays: a new kind of test for narry, which needs no answers from NumPy. It takes the free place of the short list of side quests (posts
+  beside the main work, like this one) to do next.
 - **Graphs in a matrix.** The lecture stores a graph as a table of zeros and ones, and finds what is reachable, and a tree that spans
   it, in a line or three. With narry, and drawn.
 

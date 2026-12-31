@@ -1,4 +1,4 @@
-## devlog: 26 Dec 2026 06:20 side.24 | Name that tune | A few seconds of an old song, buried in noise, and a program that says which one it is. How Shazam does it, rebuilt with arrays: keep only the brightest points of a sound, and count how many agree.
+## devlog: 26 Dec 2026 06:20 side.24 | Name that tune | A few seconds of an old song, buried in noise, and a program that says which one it is. How Shazam does it, rebuilt with arrays: keep only the brightest points in the picture of a sound, and count how many pairs of them agree on where in the song we are.
 ## kind: side
 import std/[strutils, strformat, json, math]
 import nimib
@@ -45,11 +45,11 @@ let lib = libraryOf(sky)
 
 nbText: &"""
 A telephone hears four seconds of a song in a noisy room, and says its name. Shazam was doing it by 2003, when its Avery Wang wrote seven pages on how. This post
-rebuilds it in about ninety lines of narry, and lets you try to fool it.
+rebuilds it in about ninety lines written with narry, an array library for Nim, and lets you try to fool it.
 
-- **It keeps almost nothing of the sound**: only the strongest points of its picture, like the stars on a map of the sky. Noise adds false stars and hides some true ones, and enough are left.
-- **It asks for pairs of stars, and lets them vote.** A song wins when many pairs agree on *where in the song* we are.
-- **In a library of {study["songs"].getInt} songs**, four seconds are named right {at("4", 3.0)} of the time under a hiss three times as loud as the music.
+- **It keeps almost nothing of the sound**: only the strongest points of its spectrogram, a picture of how strong each pitch is at each moment. We call them stars, as on a map of the sky. Noise adds false stars and hides some true ones, and enough are left.
+- **It looks up pairs of stars, and lets them vote.** Each pair that it finds in its library votes for a song and for a place in it. A song wins when many pairs agree on *where in the song* we are.
+- **In a library of {study["songs"].getInt} songs**, four seconds are named right {at("4", 3.0)} of the time under a hiss (random noise) three times as loud as the music.
 - **It does not know a tune at all.** It knows a recording. Play the same notes a half tone higher and it is lost.
 """
 
@@ -61,7 +61,7 @@ Press **play me a tune**. You hear four seconds from the middle of one of twelve
 
 let first = listen(5, 2, randomState(5))
 nbInteractive("listen", listenPanel(first, lib, sky) & "<div hidden data-sky=\"" & asText(sky) & "\"></div>", """
-**The stars it hears, and the votes they give.** The bars grow while the tune plays, and one pulls away. Now and then it plays a song that is not in the library, made up on the spot: then it should say so.
+**The stars it hears, and the votes they give.** Each bar is one of the twelve songs: how many pairs of stars agree on one place in it. The bars grow while the tune plays, and one pulls away. Now and then it plays a song that is not in the library, made up on the spot: then it should say so.
 """)
 
 nbHowMade """
@@ -74,7 +74,7 @@ nbHowMade """
 **3. The answer.** Every quarter of a second, the stars heard so far go through `pairsOf` and `vote`, explained below. The page carries the stars of the twelve songs, not their sound. A song is named when it has at least five votes, and twice as many as the next:
 """ & codeOf("shazam.nim", "sure") & """
 
-**4. The drawing** is SVG text, written by `starSheet` and `ballotBox` in `pictures.nim`, and the sound is handed to the browser by `audio.nim`, both at the end of this page.
+**4. The drawing** is SVG text, written by `starSheet` and `ballotBox` in `pictures.nim`, at the end of this page. The sound is handed to the browser by `docs/figures/audio.nim`.
 
 **References.** The method: Avery Li-Chun Wang, [*An Industrial-Strength Audio Search Algorithm*](https://www.princeton.edu/~cuff/ele201/files/Wang03-shazam.pdf), 2003. The songs are old and free for all to use; each is named with its origin when it is played.
 """
@@ -160,13 +160,13 @@ for i, sound in sounds:
   survive += toFloat(mean(astype(agreeing(a, b, 0), dtFloat64))) / float(songs.len)
 
 nbText: &"""
-The clean clip has {s0.time.shape[0]} stars, and {toInt(sum(astype(kept0, dtInt64)))} of them survive. The noisy one has {s1.time.shape[0]}. Over all twelve songs, {percent(survive)} of the stars come through such a hiss exactly in their place. That sounds hopeless, and it is plenty.
+The clean clip has {s0.time.shape[0]} stars, and {toInt(sum(astype(kept0, dtInt64)))} of them survive. The noisy one has {s1.time.shape[0]}. Over all twelve songs, {percent(survive)} of the stars come through such a hiss exactly in their place. That sounds hopeless, and it is plenty: pairs of surviving stars all point to one place in one song, and pairs with a false star do not (section *The vote*).
 
-The brightness of a star is thrown away: a loudspeaker that is weak in the bass changes how strong a point is, and hardly ever where it is.
+The brightness of a star is thrown away. The music in a room comes from a loudspeaker, and one that is weak in the bass changes how strong a point is, and hardly ever where it is.
 
-Wang calls the result a *constellation map*, and gives a picture for the search. Print the stars of a song on a long strip of paper, and those of the clip on a sheet of clear plastic. Slide the plastic along the paper. At one place, many stars fall on stars. He calls it "a kind of astronavigation".
+Wang calls the result a *constellation map*, and gives a picture for the search. Print the stars of a song on a long strip of paper, and those of the clip on a sheet of clear plastic. Slide the plastic along the paper. At one place, many stars fall on stars. He calls this search "a kind of astronavigation": a small patch of stars has to be found in a very large sky.
 
-`largestAround` finds the largest number near each point. The library has no function for it, so it slides the picture over itself, a place at a time, and keeps the larger:
+`largestAround` finds the largest number near each point. The library has no function for it, so it slides the picture over itself, a place at a time, and keeps the larger. It slides in one direction only, so `starsOf` calls it twice: along the pitches, and then along the time, with the picture turned by `.T`:
 """
 
 nbText: codeOf("shazam.nim", "largestAround")
@@ -188,7 +188,7 @@ let chosen = block:
   best
 
 nbSvg(zone(Sky(start: 0.0, seconds: 6.0, top: 2500.0, tall: 190.0), early, chosen, "One star of Greensleeves and the stars it is paired with"),
-  "**One star and its pairs**, in the first six seconds of Greensleeves. Its partners are the stars up to two seconds later and up to 1000 hertz higher or lower.")
+  "**One star and its pairs**, in the first six seconds of Greensleeves. Its partners are the stars up to two seconds later and up to 1000 hertz higher or lower. Without some limit, every star would pair with every later one; these two are our choice.")
 
 nbHowMade """
 `zone` draws the stars, the box and a line for each partner, with the same limits that `pairsOf` uses (`farthest` and `widest`):
@@ -199,7 +199,7 @@ nbText: codeOf("shazam.nim", "pairsOf")
 nbText: """
 `s.time - s.time[_, newaxis]` is a table: every star against every star, how much later. The mask keeps the close ones, and `nonzero` says which they are. The three numbers are packed into one whole number, the `key`.
 
-How much better is a pair?
+How much better is a pair? We took the stars and the pairs of the noisy clip above, and counted what part of the library's stars has the same pitch, and what part of its pairs has the same key:
 """
 
 nbCode:
@@ -218,9 +218,9 @@ nbCode:
   echo "a pair is found at 1 place in ", toInt(round(1.0 / ofPair))
 
 nbText: &"""
-Wang's own count: with 10 bits for each number, a pair has 30 bits where a star has 10, so it is about a million times more particular. There are ten times more of them to store and to ask for, on both sides, and the search is still about 10,000 times faster.
+Wang's own count: with 10 bits for each number, a pair has 30 bits where a star has 10, so it is about a million times more particular. In his example there are also ten times more pairs than stars, to store in the library and to look up from the clip. That takes back a factor of ten twice, and the search is still about 10,000 times faster than with single stars.
 
-In our library the gain is {insertSep($toInt(round(ofStar / ofPair)), ',')}, not a million: twelve melodies use the same few pitches again and again.
+In our library a pair is {insertSep($toInt(round(ofStar / ofPair)), ',')} times more particular than a star, not a million: twelve melodies use the same few pitches again and again.
 
 The price is that both stars of a pair must survive the noise. There are so many pairs that enough do.
 
@@ -232,7 +232,7 @@ The library is one long list: every pair of every song, with the song's number a
 nbText: codeOf("shazam.nim", "library", "matches")
 
 nbText: &"""
-`searchsorted` finds where each key begins in the list, and where it ends. The last three lines turn those beginnings and ends into one list of all the places between them, with no loop: `repeat` with an array of counts, and `cumulativeSum`.
+`searchsorted` finds where each key begins in the list, and where it ends. The last three lines turn those beginnings and ends into one list of all the places between them, with no loop. `repeat` writes the beginning of each key's places once for every match, and the matches of one key are then counted 0, 1, 2, ... from there: that is `arange`, less the matches of the keys before, which `cumulativeSum` adds up.
 
 The twelve songs make {insertSep($lib.key.shape[0], ',')} pairs. Wang's library was the same thing: a sorted list, 32 bits for the pair and 32 for the song and the time.
 
@@ -264,11 +264,11 @@ nbHowMade """
 """ & codeOf("pictures.nim", "placesPicture")
 
 nbText: &"""
-That one tall line is the whole answer. It also says where in the song we are, which nobody asked. A song with a chorus has more than one tall line, one for each time the same notes come back, and an earlier verse sometimes wins.
+That one tall line is the whole answer. It also says where in the song we are, which nobody asked. A song with a chorus has more than one tall line, one for each time the same notes come back. Sometimes an earlier one wins: then the song is right, and the place is not.
 
 ## How much noise can it take?
 
-Twelve songs are few. For a real test we made up {study["songs"].getInt - songs.len} more, random walks on a scale, for {one(study["hours"].getFloat)} hours of music and {one(study["pairs"].getFloat / 1e6)} million pairs. That is a hard library: every song is in the same few scales, on much the same instrument. We played clips from all over it, {study["tries"].getInt} for each point:
+Twelve songs are few. For a real test we made up {study["songs"].getInt - songs.len} more, random walks on a scale, for {one(study["hours"].getFloat)} hours of music and {one(study["pairs"].getFloat / 1e6)} million pairs. That is a hard library: every song is in the same few scales, on much the same instrument. We played clips from all over it, {study["tries"].getInt} for each point of the drawing:
 """
 
 nbSvg(curves(noises, @[
@@ -286,14 +286,14 @@ nbHowMade """
 
 nbText: &"""
 - **Time is worth a lot.** One second, with no noise at all, is enough for only {at("1", 0.0)}. Eight seconds still give {at("8", 6.0)} at six times the loudness of the music.
-- **Music is a worse noise than a hiss.** Four songs at once put their own stars just where ours are. Half are missed when they are {one(half("crowd 4"))} times as loud as the song; with a hiss it takes {one(half("4"))} times.
+- **Music is a worse noise than a hiss.** Four songs at once put their own stars just where ours are. Half of the clips are missed when the four songs together are {one(half("crowd 4"))} times as loud as the right one; a hiss has to be {one(half("4"))} times as loud.
 - **Two songs at once are both there.** With two songs equally loud, both came first and second in {percent(study["both"].getFloat)} of the tries. Wang calls this *transparency*: a star map can be two star maps.
 
 Wang's test had 10,000 real tracks and the noise of a pub. Half of the clips were named when the noise was 1.4 times as loud as the music for clips of five seconds, twice for ten, and 2.8 times for fifteen (he says it in decibels: −3, −6 and −9). His numbers and ours are not a race: other music, another noise, another library.
 
 ## What it does not know
 
-The same twelve tunes were played again, each time changed a little, and looked up among the 500:
+The same twelve tunes were played again, each time changed a little, and clips of four seconds, with no hiss, were looked up among the 500:
 
 | played again | named right |
 |---|---:|
@@ -305,7 +305,7 @@ The same twelve tunes were played again, each time changed a little, and looked 
 | a quarter of a half tone higher | {percent(again("a quarter of a half tone higher"))} |
 | a half tone higher | {percent(again("a half tone higher"))} |
 
-You would name every one of these. The program names a few of them by looking at something else than you do: not at the melody, but at exact pitches at exact moments. The other instrument passes because our player keeps perfect time, which no human does.
+You would name every one of these. The program names only some of them, because it looks at something else than you do: not at the melody, but at exact pitches at exact moments. One per cent faster passes because the two stars of a pair, at most two seconds apart, move by less than a column of the picture. The other instrument passes because our player keeps perfect time, which no human does.
 
 Wang says it plainly: the method "is not expected to generalize to live recordings". And he found a use for that. Several artists were recognised by Shazam *in concert*. They "either have extremely accurate and reproducible timing (with millisecond precision), or are more plausibly lip synching".
 
@@ -316,20 +316,20 @@ In 2003 there was no app. You **called a number**, held the telephone to the mus
 | | Shazam in 2003 | here |
 |---|---|---|
 | samples a second | 8,000 | 8,000 |
-| stars | the strongest of their surroundings, thinned out evenly | the strongest of their surroundings |
-| pairs for a star | a fixed number, such as 10 | all in the box, about {wholeNumber(round(float(lib.key.shape[0]) / float(concat(rowsOfAll).shape[0])))} |
+| stars | the strongest of their surroundings, chosen to cover the picture evenly | the strongest of their surroundings |
+| pairs for a star | a fixed number, such as 10 | all up to 2 seconds later and 1000 hertz away, about {wholeNumber(round(float(lib.key.shape[0]) / float(concat(rowsOfAll).shape[0])))} |
 | a key | up to 10 bits for each of the three numbers | 9, 8 and 6 |
 | library | a sorted list | a sorted list |
 | the winner | most pairs that agree on a place | the same |
-| when to say "I do not know" | from the votes of wrong songs, for a chosen rate of mistakes | twice the votes of the next song |
+| when to say "I do not know" | when the best song has too few votes; the limit comes from the votes that wrong songs get, for a chosen rate of mistakes | when the best song has fewer than five votes, or less than twice those of the next |
 | songs | 1.8 million, real | {study["songs"].getInt}, made here |
-| the way to the program | a microphone, a room, a voice call | a hiss is added |
+| the way to the program | a microphone, a room, a voice call | none: a hiss is added to the samples |
 
 Our rule for "I do not know" is the weakest part. With a hiss twice as loud as the music, it names {percent(study["right and sure"].getFloat)} of the songs that are in a library of 250, and wrongly names {percent(study["strangers named"].getFloat)} of those that are not. Nothing here was tried through a real microphone, and echoes are missing altogether.
 
 ## Is it right?
 
-`check.nim` finds the stars again with plain loops, counts the votes again by comparing every pair with every pair, names each of the twelve songs in a hiss, and reads a telephone number back. It runs when this page is built, and was run on the three targets:
+`check.nim` finds the stars again with plain loops, counts the votes again by comparing every pair with every pair, names each of the twelve songs in a hiss, and reads a telephone number back. It runs when this page is built. It was also run in the three ways that a narry program can be compiled: by Nim to C, by Nim to JavaScript, and by Nimony, a second compiler for Nim:
 """
 
 nbCode:
@@ -339,17 +339,17 @@ nbText: &"""
 | target | |
 |---|---|
 {targets}
-The study was run once, on Nim 2 in C, and its numbers are in `study.json`. The boards were pressed in a Chromium of the size of a phone. The melodies were typed from memory, not copied from a score.
+The counts made by `study.nim` (noise, two songs at once, changed songs, songs not in the library, the telephone's keys) were run once, on Nim 2 in C, and are in `study.json`. The two figures with buttons were tried in a Chromium window of the size of a phone. The melodies were typed from memory, not copied from a score.
 
 ## What this taught narry
 
-Nothing changes in `src/`.
+Nothing changes in `src/`, the code of the library.
 
 - **The functions for lists of things are enough for a search engine.** `nonzero`, `searchsorted`, `repeat` with counts, `uniqueCounts` and `isin` had not met in one program before. They fitted together as typed.
 - **The largest number of a neighbourhood is missing.** `largestAround` takes one `maximum` for each place it slides. SciPy has it as `maximum_filter`. One program is not enough to add it: it is written here for the next one that needs it.
-- **The backend that records caught a mistake again.** `zeros` for the edge of the picture was made on the default backend, not on the picture's. `like = x` fixes it. [A sound as a picture](../a-sound-as-a-picture/) fell into the same hole, and the user guide warns of it; a check on the tape is what finds it.
+- **Running on a second backend showed a mistake again**, as it had for [A sound as a picture](../a-sound-as-a-picture/). A backend is the part of narry that stores the numbers and computes. `bkTape`, the tape, is one that records the operations and runs them when the numbers are read. In `largestAround`, `zeros` for the edge of the picture was made on the default backend, not on the picture's, and two arrays on different backends cannot be joined. `zeros(..., like = x)` makes it on the backend of `x`. In the other post it was `arange` that made its array on the default backend. The user guide warns of this, and a check on the tape is what finds it.
 
-This post took in another quest of the list, *Which keys were pressed?*.
+This post is a side quest, one of the playful posts beside the main work. It took in another one of the list, *Which keys were pressed?*: that is the part about the telephone's keys.
 
 ## Sources
 

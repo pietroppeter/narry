@@ -35,14 +35,15 @@ proc code(file: string, starts: varargs[string]): string =
 
 nbNote(&"""
 - People draw an array in **five ways** that keep coming back: a block of memory with a header,
-  two layouts side by side, colour that follows the item, ghost cells for a stretch, and the
+  the table beside its row in memory, colour that follows the item, ghost cells for the items that broadcasting only repeats, and the
   array shown as a picture. Each is below, with who drew it, and redrawn here by Nim.
-- The picture this post is after is **a stride as a jump** between two tiles of memory. The
+- The picture this post is after is **a stride as a jump** between two tiles of memory. A stride is how far
+  one step along an axis goes in memory. The
   NumPy paper of 2020 draws it for one axis of one array. Here it is drawn for every axis of
   any array, and you can press it.
-- The library has no array yet, so the post brings a **toy array** of its own: {lineCount("toy.nim")} lines,
-  a buffer, a shape, strides and a start. It runs on Nim, on Nimony and in the browser, and gives
-  NumPy's answer on all {numpy.chains} chains of operations the explorer can make.
+- narry, the array library this site is about, has no array yet, so the post brings a **toy array** of its own: {lineCount("toy.nim")} lines,
+  a buffer, a shape, strides and a start. It runs on Nim, on Nimony (the new Nim compiler) and in the browser. The explorer below starts from
+  `np.arange(12)`, and on all {numpy.chains} chains of up to three of its operations the toy gives NumPy's answer.
 """, nkDone, "What was found")
 
 nbText: """
@@ -77,8 +78,9 @@ Three things to try:
 
 1. Press `.reshape(3, 4)`, then tap a cell. The line under the drawing shows the sum that finds
    it: the start, plus the index along each axis times the stride of that axis.
-2. Press `.T`, then `.reshape(12)`. The first moves nothing. The second is the one operation
-   here that **has to copy**, and the badge turns from *a view* to *a copy*.
+2. Press `.T`, then `.reshape(12)`. The first moves nothing. The second
+   **has to copy**, because no single stride reads the memory in that order, and the label above the drawing
+   turns from *a view* (an array that reads the memory of another) to *a copy*.
 3. Start over, press `[::2]`, then `.reshape(2, 3)`. Half the memory is skipped, and it is
    still a view.
 
@@ -88,9 +90,9 @@ The rest of the post is where these pictures come from, and the code that draws 
 
 ### A block of memory, and a header
 
-The oldest picture is in [NumPy's reference](https://numpy.org/doc/stable/reference/arrays.ndarray.html):
+The oldest picture is in [NumPy's reference](https://numpy.org/doc/stable/reference/arrays.html):
 a long box cut into cells, a small box in front of it called *header*, and an arrow from one
-cell to the item it holds. The text beside it gives the whole idea in a formula: an item with
+cell to the item it holds. The page after it, on [the N-dimensional array](https://numpy.org/doc/stable/reference/arrays.ndarray.html), gives the whole idea in a formula: an item with
 index (n0, n1, ...) is at the sum of each index times a number per axis, the strides.
 
 The sharpest words about that picture are Pauli Virtanen's, in the
@@ -123,13 +125,13 @@ Nicolas Rougier, in the chapter *Anatomy of an array* of
 [From Python to NumPy](https://www.labri.fr/perso/nrougier/from-python-to-numpy/) (2017), draws
 the same nine items three times with box characters: as a table, as one flat row, and as
 bytes in memory. Then he takes every other row and column, `Z[::2, ::2]`, and draws all three
-again, with the cells that are skipped in dashes. Nothing has moved, and the picture says so.
+again, with the cells that are skipped in dashes, or empty among the bytes. Nothing has moved, and the picture says so.
 
-The pair itself is older. *The NumPy array: a structure for efficient numerical computation*
+The example itself is older. *The NumPy array: a structure for efficient numerical computation*
 (van der Walt, Colbert and Varoquaux, 2011) uses the same nine items and the same slice to
 introduce views, in a session with no drawing.
 
-Here is that pair, drawn by this page. The memory is on top, the array under it:
+Here are the nine items and the slice, drawn by this page. The memory is on top, the array under it:
 """
 
 nbCode:
@@ -218,7 +220,7 @@ explorable page. That is two searches, not a proof that there is none.
 nbText: """
 ## The toy array
 
-narry's first real array is still in review, and a side quest adds nothing to the library.
+narry's first real array is still in review. This post is a side quest: a playful detour beside the planned work, which by our rules adds nothing to the library.
 So this post has a toy of its own, beside the post and outside `src/`. All of it is here.
 
 An array is four things:
@@ -273,8 +275,8 @@ nbText: """
 
 A reshape keeps the reading order. When some strides can read the memory in the new shape, it
 is a view. When none can, the items are written again in reading order. The transposed array
-is the classic case, and it is Virtanen's example: "there is no way to represent the array
-given one stride and the block of memory", so "the reshape operation needs to make a copy".
+is the classic case, and it is Virtanen's example: "there is no way to represent the array `c` given one stride
+and the block of memory for `a`. Therefore, the `reshape` operation needs to make a copy here." In the code below, with twelve items in place of his six, `flat` plays the part of his `c` and `m` of his `a`.
 """
 
 nbCode:
@@ -287,8 +289,10 @@ nbSvg drawArray(flat), "`m.T.reshape(12)`: new memory. The shades are shuffled b
 nbText: """
 The rule that decides is NumPy's, and it is not the simple one (a view only when the array is
 contiguous). NumPy pairs runs of old axes with runs of new axes that hold the same number of
-items, and asks only that each run of old axes be one even walk. So a slice with a step can
-still be reshaped without a copy:
+items (neighbouring axes are taken together until the two numbers agree), and asks only that each run of old axes be one even walk: the same jump in memory from each item to the next. In `m.T.reshape(12)` the two
+old axes, of 4 and 3 items, form one run, because the only new axis holds all twelve. A step along the last axis jumps four tiles, and the step to
+the next row goes elsewhere: not an even walk, so NumPy copies. In the slice below, the only old axis holds six items, two tiles apart. That is an
+even walk, so this slice with a step can still be reshaped without a copy:
 """
 
 nbCode:
@@ -306,8 +310,9 @@ nbFold "The rule, ported from NumPy's `_attempt_nocopy_reshape` (C order only)":
 nbText: """
 ### Two more with nothing but strides
 
-Broadcasting is the stride of 0 seen above. And when both axes take the same stride, each row
-starts one item after the one before: every window of three neighbours, with no item copied.
+Broadcasting is the stride of 0 seen above. The second reads a one-dimensional array as a table, in which both axes have the
+stride of that array. Then each row of the table starts one item after the row before. With three columns, the rows are all the windows of three
+neighbours, and no item is copied.
 NumPy calls it `sliding_window_view`.
 """
 
@@ -320,8 +325,8 @@ nbCode:
 nbSvg drawArray(w), "`sliding_window_view(np.arange(6), 3)`: twelve cells read from six tiles. The two jumps are the same: both axes step one tile."
 
 nbText: """
-Since views share memory, writing through one shows in the others. That is what decision 0014
-chose for narry's reference implementation, and the toy does the same:
+Since views share memory, writing through one shows in the others. The arrays of narry's reference implementation, the plain one that
+runs on a CPU, will share memory in the same way: it is one of the project's recorded choices ([decision 0014](../../decisions/)). The toy does it already:
 """
 
 nbCode:
@@ -371,7 +376,7 @@ March 2018 he showed one made with a hand-cranked pasta machine
 [Lori Dorn's account of it](https://laughingsquid.com/a-clever-collage-shredding-trick/) on
 Laughing Squid). A photograph of a dog goes through the cutter and comes out as thin strips. He
 deals the strips into two piles, one strip here, the next there, and each pile is the dog
-again, narrower. He puts the two side by side, turns them, and cuts across: four dogs, each a
+again, narrower. He puts the two side by side, turns them, and does the same across, the cut and the two piles: four dogs, each a
 quarter of the size, each a little less sharp.
 
 It is the best picture of a **slice with a step** that this post has met, and no array is in
@@ -431,8 +436,8 @@ The dog is drawn coarse, 16 by 16, and every tile is doubled both ways. Then ele
 
 nbText: """
 Why are the four still dogs? Because in a picture a tile mostly looks like its neighbour, so
-taking every other one loses detail and keeps the dog. The mosaic was drawn that way: coarse,
-each tile doubled, and then a few single tiles changed, such as the light in each eye. Those
+taking every other one loses detail and keeps the dog. Our dog was drawn that way: coarse, 16 by 16,
+each tile then doubled in both directions, and then a few single tiles changed, such as the light in each eye. Those
 single tiles are where the four differ, since each of them lands in one pile only:
 """
 
@@ -454,7 +459,7 @@ A toy that draws wrong pictures teaches wrong things, so it is checked the way n
 against NumPy. A small script (`numpy_cases.py`, run with uv) starts from `np.arange(12)`,
 applies every chain of up to three of the explorer's operations, and writes what NumPy says:
 the shape, the strides, the start, the items, and whether the result still shares memory with
-the start. The page runs the toy on the same chains when it is built:
+the array it started from. The page runs the toy on the same chains when it is built:
 """
 
 nbCode:
@@ -464,7 +469,8 @@ nbCode:
   echo outcome.copies, " end in memory of their own"
 
 nbText: &"""
-And the toy's own check (`toy_check.nim`) runs on the three targets (`targets.sh`):
+The comparison runs on Nim, compiled through C. A shorter check (`toy_check.nim`) runs on all three targets: C, JavaScript and Nimony. It checks
+strides, starts and items after the operations of this page, and whether the memory is shared. This is what `targets.sh` wrote:
 
 ```text
 {readFile(here / "targets.txt").strip}
@@ -485,14 +491,14 @@ nbText: &"""
 ## What this taught narry
 
 1. **Strides in items or in bytes is a choice.** NumPy counts bytes, because its buffer is
-   bytes. The toy counts items, and on JavaScript a typed array is indexed by item, so bytes
-   would have to be divided back. The step `cpu-backend` on the [roadmap](../../roadmap/) now
-   says to choose, and to say it in the docs, since `strides` is a word Python users know with
+   bytes. The toy counts items. On JavaScript a typed array is indexed by item, so strides in bytes
+   would have to be divided by the size of an item. The step of the [roadmap](../../roadmap/) that will build narry's own array on the CPU (`cpu-backend`)
+   now says that whoever does it must choose between the two and say so in the docs, since `strides` is a word Python users know with
    one meaning.
-2. **When a reshape copies is NumPy's rule, not the standard's.** The standard only says that
-   `reshape` may reuse memory. Following NumPy here (decision 0004) means porting the rule,
-   which is {lineCount("reshape_rule.nim")} lines, and it now exists with its header, a `NOTICE` for NumPy's licence, and
-   {numpy.chains} cases. The roadmap step `cpu-backend` points at them.
+2. **When a reshape copies is NumPy's rule, not the standard's.** The Array API standard, which says what narry's functions are, only says that
+   `reshape` may reuse memory. Following NumPy here (decision 0004) means porting the rule.
+   The port exists now: {lineCount("reshape_rule.nim")} lines with a header that names NumPy's file, a `NOTICE` for NumPy's licence, and
+   {numpy.chains} cases to check it. The roadmap step `cpu-backend` points at them.
 3. **Nimony wants proof that a variable was given a value.** `var xs: seq[int]` followed by
    `xs.add` compiles on Nim 2 and is an error on Nimony ("cannot prove that xs has been
    initialized"), and so is a `result` that is only added to. The page
@@ -500,8 +506,8 @@ nbText: &"""
 4. **A page can now hold a program.** The blocks `nbInteractive` and `nbAppScript` compile a
    Nim file with `nim js` at build time and inline it. A build post can use them to let a
    reader press on the real array.
-5. **A side quest may come early if it brings its own toy.** The guidelines said that before
-   the first array only history makes sense. This quest was asked for before that, and it
+5. **A side quest may come early if it brings its own toy.** Our guidelines for side quests said that until
+   narry has an array, only side quests about the history of arrays make sense. This quest was asked for before that, and it
    worked because the toy lives in the post's data folder and nothing went into `src/`. The
    page [Side quests](../../side-quests/) and `AGENTS.md` say so now.
 
@@ -516,8 +522,9 @@ Three side quests this one proposes, added to the list as planned:
 
 ## Sources
 
-- NumPy, [The N-dimensional array](https://numpy.org/doc/stable/reference/arrays.ndarray.html)
-  (the figure and the formula of strided indexing), [Broadcasting](https://numpy.org/doc/stable/user/basics.broadcasting.html),
+- NumPy, [Array objects](https://numpy.org/doc/stable/reference/arrays.html) (the figure),
+  [The N-dimensional array](https://numpy.org/doc/stable/reference/arrays.ndarray.html)
+  (the formula of strided indexing), [Broadcasting](https://numpy.org/doc/stable/user/basics.broadcasting.html),
   [the absolute basics for beginners](https://numpy.org/doc/stable/user/absolute_beginners.html),
   and the reshape rule in
   [`shape.c`](https://github.com/numpy/numpy/blob/65f89ed83667761ae728c513d40aa5642a868583/numpy/_core/src/multiarray/shape.c).

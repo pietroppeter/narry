@@ -1,5 +1,5 @@
 ## The picture of the post *Heal a picture*: a bay in the evening, drawn with narry from a
-## column of heights and a row of places. 0 is black and 1 is white. It has the three things
+## column with the number of each row of pixels and a row with the number of each column. 0 is black and 1 is white. It has the three things
 ## a healing meets: a sky that changes slowly, edges, and a pattern (the stripes of the
 ## lighthouse and of the water). Beside it, ways to lose pixels.
 import narry
