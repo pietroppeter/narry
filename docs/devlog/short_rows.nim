@@ -1,4 +1,4 @@
-## devlog: 26 Dec 2026 08:55 perf.15 | Short rows | The largest of each row of ten takes a third of the time it took, because no processor has to guess any more. And in a browser, `float32` and whole numbers are no longer the slow ones.
+## devlog: 26 Dec 2026 08:55 perf.15 | Short rows | On C, with gcc, the largest of each row of ten takes a quarter of the time it took, because no processor has to guess any more. And in a browser, products and sums of `float32` and of whole numbers of up to 32 bits no longer fall far behind `float64`.
 ## kind: performance
 import std/[json, strformat, strutils]
 import nimib
@@ -33,20 +33,20 @@ var rowsOf: seq[(string, string)]
 for k in [2, 3, 5, 10, 15, 20, 50, 200]: rowsOf.add ($k, "max float64 " & $k)
 
 nbNote(&"""
-- **`max(z, axis = 1)` on rows of ten takes {t("gcc_after", "max float64 10")} ns a number on C, where it took {t("gcc_before", "max float64 10")}**; on rows of two, {t("gcc_after", "max float64 2")} where it took {t("gcc_before", "max float64 2")}. A fit of ten classes takes {ms(fit("profile_c_after"))} ms where it took {ms(fit("profile_c_before"))}.
+- **`max(z, axis = 1)` on rows of ten takes {t("gcc_after", "max float64 10")} ns a number on C, where it took {t("gcc_before", "max float64 10")}**; on rows of two, {t("gcc_after", "max float64 2")} where it took {t("gcc_before", "max float64 2")}. A logistic regression with ten classes learns from 10,000 rows in {ms(fit("profile_c_after"))} ms where it took {ms(fit("profile_c_before"))}.
 - **The time was going into guesses.** The old loop asked a question of every number, and a processor has to guess such answers before it has them. In a short row it was often wrong.
 - **In a browser, a product of two `float32` tables takes {t("js_after", "matmul float32")} ns a multiplication where it took {t("js_before", "matmul float32")}**, and a sum of whole numbers {t("js_after", "sum int32")} where it took {t("js_before", "sum int32")}.
 - **Every bit of every answer is as before.**
 """, nkDone, "What we found")
 
 nbText: &"""
-The post [Where a fit spends its time](../where-a-fit-spends-its-time/) put a stopwatch on a logistic regression and left two slow loops for later, because they needed nothing borrowed. This is later. All times are
-nanoseconds for one number (a billionth of a second; a processor does about three simple things in one), the best of many rounds, on one thread.
+The post [Where a fit spends its time](../where-a-fit-spends-its-time/) put a stopwatch on a logistic regression written with narry, our array library for Nim, and left two of the library's slow loops for later: we could make both faster ourselves, without borrowing code from another library. This is later. All times are
+nanoseconds for one number (a billionth of a second; a processor does about three simple things in one), the best of many rounds, on one thread. The times on C are with the compiler gcc.
 
 ## The largest of a short row
 
 A model that chooses among ten classes gives ten scores to each example. To turn them into probabilities it first looks for the largest of the ten, for each of thousands of rows. That is `max(z, axis = 1)`, and it took 7% of
-the fit. A long row went quickly already. It was the short ones:
+the time the regression needs to learn from 1,797 handwritten digits (its *fit*). A long row went quickly already. It was the short ones:
 
 | Numbers in a row | Before | Now | NumPy |
 |---:|---:|---:|---:|
@@ -81,7 +81,7 @@ A time that depends on the numbers is the sign of a guess. The new loop takes th
 
 ## Down the columns
 
-Without the guesses one thing is still in the way: each comparison needs the answer of the one before. So the first try, which asked no question, still took 1.6 ns. The way out is to work on another row while this one waits. The new loop takes the first number of
+Without the guesses one thing is still in the way: each comparison needs the answer of the one before. So our first try, a loop without the `if` that still went along one row at a time, took 1.6 ns. The way out is to work on another row while this one waits. The new loop takes the first number of
 each of 128 rows, then the second of each, and so on.
 """
 
@@ -93,7 +93,7 @@ Each table is drawn twice, and an item shows the moment it is met: row times fiv
 """ & codeOf("pictures.nim", "ordersPicture")
 
 nbText: &"""
-The loop is the old one with its two halves swapped:
+The new loop does the same comparisons as the old one, with the two loops swapped: the one over the numbers of a row is now outside, and the one over the rows inside. `z[r]` is the largest so far of row `r`, and `step` is how far apart two rows are in memory:
 
 ```nim
 while k < n:                                          # the numbers of a row
@@ -103,18 +103,18 @@ while k < n:                                          # the numbers of a row
   k = k + 1
 ```
 
-`plain(bMaximum, a, b)` still has the same questions in it. But now neighbours in the loop have nothing to do with each other, and a C compiler can turn the whole line into instructions that compare two or four numbers at once and
+`plain(bMaximum, a, b)` gives the larger of two numbers, and still has the same two questions in it. But now neighbours in the loop have nothing to do with each other, and a C compiler can turn the whole line into instructions that compare two or four numbers at once and
 pick the larger without going one way or the other. There is no `if` left to guess.
 
 Each row still meets its numbers from the first to the last, so the answer is the same to the bit. That includes the two cases where the order shows: a NaN, and the two zeros, `0.0` and `-0.0`, which are equal and not the same. 128 rows are few enough to stay in the
-memory nearest to the processor. From 32 numbers in a row the old way is as good, and it stays.
+memory nearest to the processor. Longer rows had another loop already: from 16 numbers on, it kept eight running answers, one for every eighth number, and compared the eight at the end, so a number waited only for the one eight places before it. From 32 numbers in a row that loop is as good, and it stays.
 
-Something smaller helped the sums of floats too: going from one row to the next went through a general counter, made for any number of axes. The innermost axis now has a loop of its own. A sum of each row of ten takes {t("gcc_after", "sum float64 10")} ns where it took {t("gcc_before", "sum float64 10")}.
+Something smaller helped the sums of floats too: going from one row to the next went through a general counter, made for any number of axes. Now a plain loop goes from row to row. A sum of each row of ten takes {t("gcc_after", "sum float64 10")} ns where it took {t("gcc_before", "sum float64 10")}.
 
 ## In a browser: the other dtypes
 
-JavaScript was the other slow place, and the same earlier post had found the reason: a loop of ours calls a small procedure for each operation, and an engine writes only so many of those into one function before it leaves calls. `float64` had been cured by having Nim write the operation in the loop.
-The other dtypes had not. Now all of them are written that way.
+JavaScript was the other slow place, and the same earlier post had found the reason. A loop of ours calls a small procedure for each operation. A JavaScript engine can write such a procedure into the loop and save the call, but only up to a limit for each function. Past the limit it leaves calls, and every number waits for them.
+For `float64` that post had cured it, with a *template* in place of the procedure: Nim copies the operation into the loop when it compiles the program, so there is no call left for the engine to remove. The other dtypes had not been cured. Now all of them are written that way.
 
 | In JavaScript | Before | Now |
 |---|---:|---:|
@@ -125,32 +125,35 @@ size, and adding to one takes about 20 ns. But 53 bits is a lot of room: a milli
 
 A sum of the columns of a picture (`uint8`) is {gain("js", "sum axis 0 uint8")} times faster. An `int64` array is itself made of BigInts, and nothing here helps its sums.
 
-The rows of twenty were slow for a small reason. Long rows are folded into eight running answers, kept in a little array, and JavaScript made that array anew for each row. It is now used from a hundred numbers on.
+The rows of twenty were slow for a small reason. They went through the loop with eight running answers. It keeps them in a little array, and JavaScript made that array anew for each row. In JavaScript that loop is now used only for rows of a hundred numbers or more.
 
 ## What the first version broke
 
-The loop of its own for the innermost axis was so cheap that at first every loop got it, the ones that go item by item too. The answers were right and the timings of this post were good. Then the site's benchmark, which times every function, came back: `-a` on a thousand numbers took
+The plain loop that goes from row to row, the one that replaced the general counter, was so cheap that at first every operation got it. That included those that go item by item, such as `-a`, for which a thousand numbers are one long row. The answers were right and the timings of this post were good. Then the site's benchmark, which times every function, came back: `-a` on a thousand numbers took
 three times as long as before, and the root of a thousand `float32` twice. For a C compiler, one loop more around the numbers was enough to stop computing several of them at once in those two.
 
-So the loops that go item by item are back as they were, and only the largest, the smallest and the sum of floats have the new one: with clang the sum of a long row of `uint8` had lost a third as well. `-a` and `sqrt` are now among the cases of this post.
+So the loops that go item by item are back as they were, and only the largest, the smallest and the sum of floats have the new one. On C the sums of whole numbers do not, because with clang, another C compiler, the sum of a long row of `uint8` had become a third slower. `-a` and `sqrt` are now among the operations that this post times.
 
 ## What it means for a fit
 
 The fit that started this, ten classes and 10,000 rows of 64 numbers, takes {ms(fit("profile_c_after"))} ms on C where it took {ms(fit("profile_c_before"))}, and {ms(fit("profile_js_after"))} in JavaScript where it took {ms(fit("profile_js_before"))}. It is a fit in `float64`: one in
-`float32` in a browser gains much more, from the products.
+`float32` in a browser should gain much more, from the products, but we did not time it.
 """
 
-nbNote("""The benchmark of this post computes every case with the library before the step and after it, and compares the answers, with gcc, with clang and in JavaScript: they are the same. NumPy's values hold on the three targets, with Nimony. A new test folds rows of 1 to 40 numbers,
-with NaNs, infinities and zeros of both signs, read forwards, backwards, on their side and every second row, and sums whole numbers at the ends of their range. The operations that were not meant to change were timed too, and none is slower beyond the noise of the machine, about a tenth. That was not so at first: see below.""", nkDone, "Checked")
-nbNote("The times on a Mac. Its processor guesses too, but its registers and its compiler are others: that is for the step that measures there.", nkQuestion, "Not checked")
+nbNote(&"""The benchmark of this post computes every case with the library before the step and after it, and compares the answers, with gcc, with clang and in JavaScript: they are the same. narry still gives NumPy's values with both compilers it is written for, Nim 2 and Nimony (a new Nim compiler), and in JavaScript. A new test takes the largest and the smallest of rows of 1 to 40 floats,
+with NaNs and zeros of both signs, read forwards, backwards, transposed and every second row. It also sums whole numbers near the ends of their range.
+
+The operations that were not meant to change were timed too. With clang and in JavaScript, those that go item by item are at most about 15% slower than before. With gcc, the ones on floats came out about a fifth slower in this run, and up to a third: `a + b` took {t("gcc_after", "a + b float64")} ns where it took {t("gcc_before", "a + b float64")},
+and the product of two `float64` tables {formatFloat(ns("gcc_after", "matmul float64"), ffDecimal, 3)} where it took {formatFloat(ns("gcc_before", "matmul float64"), ffDecimal, 3)}. Their loops on C are as they were before the step, and this run does not say where the difference comes from.""", nkDone, "Checked")
+nbNote("The times on a Mac. Its processor guesses too, but its registers and its compiler are others: that is for a later piece of work, which measures on a Mac.", nkQuestion, "Not checked")
 
 nbText: """
 ## What this changes for narry
 
-- `eachRun` (`src/narry/backends/cpu/buffers.nim`) goes over the runs of a table with the innermost axis in a loop of its own. A new loop over short rows uses it.
+- `eachRun` (`src/narry/backends/cpu/buffers.nim`) is the plain loop that goes from row to row of a table. A new loop over short rows uses it.
 - A change to what every loop is made of is timed on every function: `tools/bench/run.py`, before the pull request and not after it.
 - A loop whose time depends on the numbers, and not only on how many there are, is guessing. Time it on sorted numbers too.
-- The site's [benchmark](../../benchmark/) had this case all along: `max(t, axis = 1)` on a million numbers in rows of ten took 3.9 ns on C where the largest of all of them took 0.4. NumPy took 5.9, so ours looked good beside it, and nobody asked. A loop is also worth comparing with its own sisters.
+- The site's [benchmark](../../benchmark/) had this case all along: `max(t, axis = 1)` on a million numbers in rows of ten took 3.9 ns on C where the largest of all of them took 0.4. (The table at the top has 2.12 for rows of ten: it was timed in another run, on 18,000 numbers.) NumPy took 5.9, so ours looked good beside it, and nobody asked. A loop is also worth comparing with its own sisters: here, the same operation on one long row.
 
 ## Sources
 

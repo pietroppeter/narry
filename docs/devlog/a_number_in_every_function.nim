@@ -13,8 +13,8 @@ nb.builtWith("tests/test_withnumbers.nim", "the test, on every backend")
 nbText: """
 ## What was wrong
 
-The post [A planet lost, and found with least squares](../a-planet-lost-and-found/) had angles to bring back to one turn of the circle: 370 degrees is 10, and -10 is 350. That
-is a *remainder*, what is left after taking away whole turns. narry has two ways to write one, the operator `%` and the function `remainder`, and they are meant to be the same thing under
+narry is an array library for Nim that follows NumPy. The post [A planet lost, and found with least squares](../a-planet-lost-and-found/) had angles to bring back to one turn of the circle: 370 degrees is 10, and -10 is 350. That
+is a *remainder*, what is left after taking away whole turns. It has two ways to write one, the operator `%` and the function `remainder`, and they are meant to be the same thing under
 two names. They were not:
 
 | What a program writes | Before | Now |
@@ -23,7 +23,9 @@ two names. They were not:
 | `remainder(angles, 360)` | does not compile | works |
 | `remainder(angles, asarray(360.0))` | works | works |
 
-The third line is what the compiler asked for: the number, first made into an array by hand. The operators had been given a form for a plain number when they were written, and the functions under them had not.
+The third line is what the compiler asked for: the number, first made into an array by hand. The operator `%` did that by itself: it made the number into an array and then called `remainder`, which took only arrays.
+
+These are the first two lines of the table on three angles, as they run now:
 """
 
 nbCode:
@@ -34,7 +36,7 @@ nbCode:
 nbText: """
 ## How many functions it was
 
-The [Array API standard](https://data-apis.org/array-api/latest/) says, for each function, whether an argument may be a plain number. Reading its list beside ours gave twenty-two functions that refused one, and one
+The [Array API standard](https://data-apis.org/array-api/latest/) says, for each function, whether an argument may be a plain number. Reading its list beside ours gave twenty-two functions that refused one, and one, `clip`,
 that took some and refused others:
 
 | | Functions |
@@ -43,10 +45,12 @@ that took some and refused others:
 | Comparisons | `equal`, `notEqual`, `less`, `lessEqual`, `greater`, `greaterEqual` |
 | Logic, with a bool | `logicalAnd`, `logicalOr`, `logicalXor` |
 | Bits | `bitwiseAnd`, `bitwiseOr`, `bitwiseXor`, `bitwiseLeftShift`, `bitwiseRightShift` |
-| Searching | `searchsorted`, for the number searched |
-| In part | `clip`, which took two floats or two whole numbers, and not one of each, nor one float alone, nor an array and a number |
+| Searching | `searchsorted`, which finds the place of a value in a sorted array: the value could not be a plain number |
+| In part | `clip`, which keeps numbers between two bounds: it took two floats or two whole numbers, and not one of each, nor one float alone, nor an array and a number |
 
-`maximum`, `atan2`, `where` and a few more took a number already. The operators `==`, `and`, `or` and `xor` gained one small thing: a plain bool, as in `mask xor true`.
+`maximum`, `atan2`, `where` and a few more took a number already: they have no operator, and had been given forms with a number of their own. The operators `==`, `and`, `or` and `xor` gained one small thing: a plain bool, as in `mask xor true`.
+
+Here are `clip` with one bound, with two of different kinds and with an array and a number, then `searchsorted` with a number, and a function of logic with a bool:
 """
 
 nbCode:
@@ -59,7 +63,7 @@ nbText: """
 ## What the number becomes
 
 An array has a *dtype*, the kind of number it holds: `int8` is a whole number from -128 to 127, `float64` a number with decimals. A plain number in a program has none, so something must choose. The rule is NumPy's, and
-the operators' already: the number takes the array's dtype when it can, and a number with decimals beside whole numbers makes everything `float64`.
+narry's operators followed it already: the number takes the array's dtype when it can, and a number with decimals beside whole numbers makes everything `float64`.
 """
 
 nbCode:
@@ -68,9 +72,9 @@ nbCode:
   echo less(small, 300)
 
 nbText: """
-The last line is the one exception. 300 is not an `int8`, so `add(small, 300)` fails with a message. A comparison needs no room for the number, only an answer, and so it answers.
+The last line is the one exception. 300 is not an `int8`, so `add(small, 300)` fails with a message. A comparison needs no room for the number, only an answer, and so it answers: it compares the two as `int64`.
 
-Each function has its forms written out, one for each kind of number on each side, and all of them end in one small procedure that makes the number into an array with no axes. This is all of `remainder`:
+Each function has its forms written out, one for each kind of number on each side, and nearly all of them call one small procedure, `beside`. It makes the number into an array with no axes, which holds that one number, in the dtype that the rule gives. `beside(x1, x2)` is the number `x2` made ready to go with the array `x1`. These are the four forms of `remainder` (`canFail` marks a procedure that can fail):
 
 ```nim
 proc remainder*(x1: Array; x2: float): Array {.canFail.} =
@@ -86,16 +90,16 @@ proc remainder*(x1: int; x2: Array): Array {.canFail.} =
   result = remainder(beside(x2, x1), x2)
 ```
 
-A single form for "any number" would be shorter. It would also be a generic, and a call that fits none of the forms would then be explained by the compiler in terms of that generic, and not with
-the list of what may stand there.
+A single form for "any number" would be shorter. It would also be a generic, a procedure written once for many types. When a call fits none of the forms, as `remainder(x, "a")`, the compiler lists the forms there are. Now it says that the second argument may be `x2: Array`, `x2: float` or `x2: int`. With a generic it would say `x2: T`,
+with `T: SomeNumber`, and the reader would have to know what that stands for.
 
 ## The power that is not a power
 
 One function needed more care. NumPy does not compute `x ** 2` as a power, but as `x * x`: it is faster, and it is the exact product, rounded once. A square root takes the place of the power 0.5, and a division
-that of -1. Does the function `numpy.power(x, 2)` do the same? I asked NumPy 2.5.5, with twenty thousand numbers of each dtype. It does for real numbers, and the answers are the operator's to the last bit. For
-complex numbers it does not: there Python's `**` takes the short way and the function takes a true power, with other last digits. narry's `^` and `pow` now follow each its own.
+that of -1. Does the function `numpy.power(x, 2)` do the same? I asked NumPy 2.5.5, with twenty thousand numbers of each dtype. For real numbers it does, and its answers are those of `**` to the last bit. For
+complex numbers it does not: there Python's `**` takes the short way and the function takes a true power, with other last digits. narry now does the same: its operator `^` follows Python's `**`, and its function `pow` follows `numpy.power`.
 
-The difference is small and it can be seen. Here the same thousand numbers are squared twice, by the number 2 and by an array that holds a 2 for each of them:
+The difference between a product and a true power is small and it can be seen. Here the same thousand real numbers are squared twice, by the number 2 and by an array that holds a 2 for each of them. For real numbers `pow` takes the short way when the 2 is a plain number, and not when it comes in an array:
 """
 
 nbCode:
@@ -107,17 +111,19 @@ nbCode:
   echo toFloat(max(abs(byArray - byNumber) / byNumber)) < 1e-15
 
 nbText: """
+The last line says that the two answers are never further apart than one part in a million billion.
+
 ## How it was checked
 """
 
-nbNote("""NumPy's answers were written down first: 302 new cases, with numbers on either side, bools, bounds of `clip` in every mix and single numbers searched. Every case that has a number beside an array
-is now run twice, through the operator and through the function (powers of complex numbers aside, where the two differ), on Nim 2, on Nimony and in JavaScript, on both backends of the library. All of them give NumPy's values.""", nkDone, "Checked")
+nbNote("""NumPy's answers were written down first: 302 new cases, with numbers on either side, bools, bounds of `clip` in many mixes and single numbers for `searchsorted`. Every case of an operator that has a number beside an array
+is now run twice, through the operator and through its function (powers of complex arrays aside, where the two differ). The cases run on Nim 2, on Nimony (the new Nim compiler) and in JavaScript, on both backends of the library (a backend is the part that keeps an array's numbers and computes with them): the one that computes at once, and the one that records the operations and computes them later. All of them give NumPy's values.""", nkDone, "Checked")
 
 nbText: """
 ## What this changes for narry
 
 - An operator and its function accept the same things. A program can be written with either.
-- The forms live in a module of their own, [`withnumbers.nim`](https://github.com/pietroppeter/narry/blob/main/src/narry/withnumbers.nim). A new function of two arrays gets its forms there, in the same pull request.
+- The forms with a number live in a module of their own, [`withnumbers.nim`](https://github.com/pietroppeter/narry/blob/main/src/narry/withnumbers.nim). A new function of two arrays gets its forms there, in the same pull request.
 - Nothing that compiled before means something else now.
 
 ## Sources

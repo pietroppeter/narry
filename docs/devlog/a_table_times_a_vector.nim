@@ -1,4 +1,4 @@
-## devlog: 25 Dec 2026 AY perf.13 | A table times a vector | The product a fit asks for most was twelve times slower than NumPy's when the table lay on its side. It is level now, with every bit of every answer as before, and thin products in a browser gained too.
+## devlog: 25 Dec 2026 AY perf.13 | A table times a vector | Fitting a model multiplies a table on its side by a vector, again and again, and that product took us twelve times NumPy's time. It is level now, with every bit of every answer as before, and thin products in a browser gained too.
 ## kind: performance
 import std/[json, strformat, strutils]
 import nimib
@@ -56,15 +56,15 @@ const all = ["X @ w", "X.T @ g", "F @ w", "F.T @ g", "g @ X", "X @ W, three colu
 
 nbNote(&"""
 - **A tall table on its side times a vector, `X.T ∙ g`, is {gain("float64", 100_000, 20, "X.T @ g", "gcc")} times faster**: {t("float64", 100_000, 20, "X.T @ g", "before_gcc")} ns for each multiplication before, {t("float64", 100_000, 20, "X.T @ g", "after_gcc")} now, and NumPy takes {t("float64", 100_000, 20, "X.T @ g", "numpy")}, on one thread, for 100,000 rows of 20.
-- **Not one bit of an answer changed.** Each sum still takes its products from the first to the last. What changed is which sums are worked on together.
-- **A fit of scikit-learn's on narry takes {ms(fit(fitAfter, "narry_ms"))} ms where it took {ms(fit(fitBefore, "narry_ms"))}**, at 100,000 rows; on NumPy, through the same path, it takes {ms(fit(fitAfter, "numpy_same_path_ms"))}.
-- **There were two reasons, and they are different.** One loop walked the memory against the way it lies. The other could not be faster however the memory lay: a sum has to wait for itself.
-- **A browser gained too**: `X.T ∙ g` takes {t("float64", 100_000, 20, "X.T @ g", "after_js")} ns a multiplication in JavaScript where it took {t("float64", 100_000, 20, "X.T @ g", "before_js")}. There the new loops are for `float64` and for a right side of up to 16 columns: the site's benchmark showed what they cost beyond that.
-- **The wide product is another step**, the next one. This one is about products with a thin side.
+- **Not one bit of an answer changed.** Each sum still takes its products from the first to the last. What changed is that the loops now work on several sums at once.
+- **A fit of scikit-learn's on narry takes {ms(fit(fitAfter, "narry_ms"))} ms where it took {ms(fit(fitBefore, "narry_ms"))}**, at 100,000 rows; on NumPy, through the same code of scikit-learn's, it takes {ms(fit(fitAfter, "numpy_same_path_ms"))}.
+- **There were two reasons, and they are different.** The loop for `X.T ∙ g` walked the memory against the way it lies. The loop for `X ∙ w`, the table as it is times a vector, read the memory in order, but each addition of a sum had to wait for the one before it.
+- **A browser gained too**: `X.T ∙ g` takes {t("float64", 100_000, 20, "X.T @ g", "after_js")} ns a multiplication in JavaScript where it took {t("float64", 100_000, 20, "X.T @ g", "before_js")}. There the new loops are used only for `float64` and for a right side of up to 16 columns: with more, the site's benchmark showed that they can be ten times slower at first.
+- **Multiplying two large tables is another step**, the next one, which we call the wide product, because it will use the registers of a processor that hold more numbers. This one is about products with a thin side: a vector, or a table of a few columns.
 """, nkDone, "What we found")
 
 nbText: &"""
-The post [What a backend brings](../what-a-backend-brings/) ran scikit-learn's logistic regression on narry and asked why it was two to three times slower than on NumPy. The answer was one line of the fit:
+The post [What a backend brings](../what-a-backend-brings/) ran scikit-learn's logistic regression on narry and asked why it was two to three times slower than on NumPy. The largest part of the answer was one line of the fit:
 a tall table, turned on its side, times a vector. This step is that line, and the ones near it.
 
 All times are nanoseconds for one multiplication and its addition, the best of many rounds, on one thread. The table has 100,000 rows of 20 numbers unless it says otherwise.
@@ -109,10 +109,12 @@ fast when the numbers follow each other, because it fetches them in lines of eig
 The additions do not have to be made in that order. Only *each sum* has its order. So take a row of `X` as it lies in memory, 20 numbers side by side: they belong to 20 different sums, one each. Multiply them all by the `g` of
 that row and add each to its own sum. Then the next row. The memory is read once, front to back, and every sum has received its products in the right order, since row 0 came before row 1.
 
-""" & codeOf("src/narry/backends/cpu/product.nim", "add", "sumsTogether") & &"""
+""" & codeOf("product_that_day.nim", "add", "sumsTogether") & &"""
 
-The innermost loop is over `c`, the sums, and all it reads lies side by side: `x[i + c]`, `z[at + c]`. That is a loop a C compiler writes with the wide instructions of a processor, four numbers at a time or more. Four rows are
-taken in one walk, so that a sum is fetched and stored once for four products. And 1024 sums go together at most: a table may have a million columns, and its sums should stay near.
+Here `x` is the table, `y` the vector `g` and `z` the answer, `k` counts the rows of `X`, and `add(v, a, b)` adds `a * b` to `v`. The innermost loop is over `c`, the sums, and all it reads lies side by side: `x[i + c]`, `z[at + c]`. A C compiler makes such a loop work on several numbers at a time, two `float64` in an ordinary build. Four rows are
+taken in one walk, so that a sum is fetched and stored once for four products. And 1024 sums go together at most: a table may have a million columns, and its sums should stay in the processor's cache, the small memory close to it.
+
+The times are nanoseconds for each multiplication, so less is better. With three columns there are only three sums, and they take the loop of the next section.
 
 | table on its side | before | after | NumPy |
 |---|---:|---:|---:|
@@ -144,7 +146,7 @@ add(s1, x[i + d1], v)       # row r + 1
 add(s7, x[i + d7], v)       # row r + 7
 ```
 
-While `s0` waits for its addition, the processor starts `s1`, then `s2`, and when it comes back to `s0` that one is ready. Eight sums take the time of one. Each still gets its products from the first to the last.
+While `s0` waits for its addition, the processor starts `s1`, then `s2`, and when it comes back to `s0` that one is ready. The additions of eight sums take the time of the additions of one. A whole product gains less, about twice at best in the table below. Each sum still gets its products from the first to the last.
 """
 
 nbMermaid("""
@@ -160,12 +162,12 @@ flowchart LR
 """, "**An arrow is a wait.** An addition waits for the one before it in its own sum, and for nothing else. Rows do not wait for each other, so a processor works on eight of them in the time of one.")
 
 nbText: &"""
-When fewer than eight rows are left, four go together, then two, then one. A loop made for eight that finds five reads the first of them again in place of the three that are missing, and throws those answers away: the processor
+When five, six or seven rows are left, they still take the loop for eight. Three or four take a loop for four, and two rows and one row have their own. A loop made for eight that finds five reads the first of them again in place of the three that are missing, and throws those answers away: the processor
 had the time anyway.
 """
 
 nbFold "The whole loop: sumsOfRows":
-  nbText codeOf("src/narry/backends/cpu/product.nim", "sumsOfRows")
+  nbText codeOf("product_that_day.nim", "sumsOfRows")
 
 nbText: &"""
 | table times a vector | before | after | NumPy |
@@ -181,20 +183,21 @@ the one with a sum for each row.
 ## A few columns, not one
 
 A fit that tells ten kinds apart has ten vectors of weights, side by side: a table of 20 by 10, and `X ∙ W` in place of `X ∙ w`. The loop for tables takes a row of the answer and works along it, which pays when the row is
-long. With three numbers in it, it does not. So up to a few columns on the right, each is taken as a vector by itself, eight rows together as above.
+long, because a C compiler can then take its numbers several at a time. In a row of three numbers there is next to nothing to take together. So up to a few columns on the right, each is taken as a vector by itself, eight rows together as above.
 
 How many is a few? We built the library a third time, with a sum for each item whatever the columns, and timed all three. With gcc, 20,000 rows of 20:
 
 | columns on the right | before | a sum for each item | after | NumPy |
 |---:|---:|---:|---:|---:|
 {columnRows(20_000, 20, "c")}
-A sum for each item costs the same whatever the columns. The loop for tables gets better with each column, and passes it at about 8. So the choice is made at 6. From there on NumPy pulls away: that is the wide product, the
+A sum for each item costs the same whatever the columns. The loop for tables, which is the column *before*, gets better with more columns, from two up to about 12, and passes it at about 8. So up to 6 columns we keep a sum for each item, and with more we use the loop for tables. From there on NumPy pulls away: that is the wide product, the
 next step.
 
-The table on its side times a few columns, `X.T ∙ G`, has the trouble of the first reason again. There the product is made the other way round. `(G.T ∙ X).T` is the same table of numbers: a product of two numbers is the same
-either way, and each sum takes its products in the same order. But now the small table is on the left and `X` is read row after row.
+The table on its side times a few columns, `X.T ∙ G`, has the trouble of the first reason again: a row of `X.T` is spread over the memory. There the product is made the other way round. `(G.T ∙ X).T` is the same table of numbers: a product of two numbers is the same
+either way, and each sum takes its products in the same order. But now the small table is on the left and `X` is read row after row,
+and the loop for tables adds each row of `X` to a row of sums, as `sumsTogether` does for one column.
 
-""" & codeOf("src/narry/backends/cpu/product.nim", "turned") & &"""
+""" & codeOf("product_that_day.nim", "turned") & &"""
 
 | three columns on the right | before | after | NumPy |
 |---|---:|---:|---:|
@@ -203,16 +206,16 @@ either way, and each sum takes its products in the same order. But now the small
 
 One procedure chooses, for each product, by its shape and by how the left side lies in memory. `xr` is how far apart two rows of the left side are in memory, and `xc` two numbers of one row: 1 means side by side.
 
-""" & codeOf("src/narry/backends/cpu/product.nim", "fewColumns", "enoughRows", "rowsMultiplied") & """
+""" & codeOf("product_that_day.nim", "fewColumns", "enoughRows", "rowsMultiplied") & """
 """
 
 nbText: """
 | the right side | the left side | the loop |
 |---|---|---|
-| one column | numbers side by side belong to different sums (a table on its side) | `sumsTogether`: all the sums, a row of memory at a time |
+| one column | numbers side by side belong to different sums (a table on its side), and there are eight sums or more | `sumsTogether`: all the sums, a row of memory at a time |
 | one column | anything else | `sumsOfRows`: eight sums at a time |
-| a few columns | row after row, and enough rows | `sumsOfRows` |
-| a few columns | on its side, and enough rows | `turned`: the product the other way round |
+| a few columns | row after row, and enough rows (4 on C, 8 in a browser) | `sumsOfRows` |
+| a few columns | on its side, and eight rows or more | `turned`: the product the other way round |
 | more columns, or few rows on the left | any | `rowsTogether`: the loop for tables, as before |
 
 Four loops and one rule: whichever is chosen, each number of the answer gets its products in the same order.
@@ -222,19 +225,19 @@ nbText: &"""
 ## Every bit, before and after
 
 The tests of the library compare a product with NumPy's to the bit only on whole numbers, where every order gives the same answer; on other floats they allow a few units in the last place, which cannot tell one order from another. So this step has a program of its own, `bits.nim`: products of floats that are not whole, of 13 shapes around
-the sizes where the loops change (8 rows, 4 columns, 1024 sums), on tables that lie four ways in memory, in `float64` and `float32`. It prints the bits of every answer. Built with the library before and after, with gcc and with
-clang, and for JavaScript, it prints the same text: {parseFile(here / "measured.json")["bits"].getStr}.
+the sizes where the loops change (8 rows, 4 columns, 1024 sums), on tables that lie four ways in memory, in `float64` and `float32`. For every answer it prints one number made from all its bits. We built it with gcc on the library of before, and with gcc, with
+clang and for JavaScript on the library of after. It prints the same text each time: {parseFile(here / "measured.json")["bits"].getStr}.
 
-And [the identities](../proofs-that-run/) have new ones, on every dtype and every backend: a product must be the same when it is made column by column, row by row, on a copy, with the rows backwards, and the other way round.
+And [the identities](../proofs-that-run/), tests of what must hold whatever the numbers are, have new ones, on every dtype and every backend. They use whole numbers, for which no order of the additions changes the answer, so a product must be the same to the bit when it is made column by column, row by row, on a copy, with the rows backwards, and the other way round.
 
 ## Other compilers, other numbers
 
-The same products with clang, the kind of compiler a Mac has, on the same Intel machine:
+The same products with clang, the kind of compiler a Mac has, on the same Intel machine. `@` is how NumPy writes the product. `F` is the table `X` lying column after column in memory, `W` has three columns of weights, and `G` three columns with a number for each row of `X`:
 
 | clang | before | after | NumPy |
 |---|---:|---:|---:|
 {rows("float64", 100_000, 20, "clang", all)}
-In `float32`, and in whole numbers of 32 bits, where NumPy has no library to hand the product to and is slower than we are:
+Next, `float32`, and whole numbers of 32 bits. For whole numbers NumPy has no library to hand the product to, and is slower than we are:
 
 | `float32`, gcc | before | after | NumPy |
 |---|---:|---:|---:|
@@ -257,15 +260,16 @@ That made us try a sum for each item for *every* product there, tables times tab
 {columnRows(1000, 500, "js")}
 It wins for a few columns and is level with the loop for tables from about 16 on. Our first version used it up to 512 columns in a browser. Then the site's benchmark ran, and its first product, a table of side
 100 times another, was ten times slower than before. Timed for longer it was not slower at all. The loop with eight sums is a long function, and a browser's engine runs a function slowly at first and takes
-the time to make it fast only once it has run for a while: about 30 ms here, which is the whole product for many pages. The loop for tables is short and gets fast at once. So **in a browser the choice is made at 16 columns**:
-below it the sums win even while the engine warms up, and above it nothing was gained. The left side must have 8 rows or more.
+the time to make it fast only once it has run for a while: about 30 ms here, and many pages never multiply for that long. The loop for tables is short and gets fast at once. So **in a browser the choice is made at 16 columns**:
+up to 16 the sums win even while the engine warms up, and with more nothing was gained. The left side must have 8 rows or more, as many as the loop with eight sums takes together.
 
 The same run of ours showed a second thing. In a browser only `float64` is a number of the engine's own: a `float32` or a whole number is rounded or wrapped after every operation. For those dtypes the new loops were
 sometimes faster and sometimes twice as slow, depending on which product the engine had met first. In a browser they keep the loops they had.
 
 ## The fit, again
 
-scikit-learn's `LogisticRegression` on 100,000 rows of 20, on one thread, with the scripts of [What a backend brings](../what-a-backend-brings/); milliseconds, the best of 18 fits:
+scikit-learn's `LogisticRegression` on 100,000 rows of 20, on one thread, with the scripts of [What a backend brings](../what-a-backend-brings/); milliseconds, the best of 18 fits. For NumPy's arrays scikit-learn has compiled code of its own, and for every other array it has code written with the functions of the Array API standard.
+*The same path* means that NumPy's arrays were sent through that second code too, as narry's are:
 
 | | before | after |
 |---|---:|---:|
@@ -282,23 +286,23 @@ The two lines of NumPy are the same program in both columns: they say how much t
 | `X.T @ g` | {ms(product(fitBefore, "X.T @ g", "narry_ms"))} | {ms(product(fitAfter, "X.T @ g", "narry_ms"))} | {ms(product(fitAfter, "X.T @ g", "numpy_ms"))} |
 | `X.T @ X` | {ms(product(fitBefore, "X.T @ X", "narry_ms"))} | {ms(product(fitAfter, "X.T @ X", "narry_ms"))} | {ms(product(fitAfter, "X.T @ X", "numpy_ms"))} |
 
-What is left of the fit is no longer the products: the logarithms, `where`, and many small arrays made on the way.
+The products are now {ms(inside(fitAfter, "matmul"))} of the fit's {ms(fit(fitAfter, "narry_ms"))} ms. Of the rest, the largest parts are the logarithms ({ms(inside(fitAfter, "log1p") + inside(fitAfter, "log"))} ms) and `where` ({ms(inside(fitAfter, "where"))}). Then come many small steps, and the time spent outside narry.
 
 ## What is still slower, and why
 
-- **A table of 100 by 100 times a vector** takes {t("float64", 100, 100, "X @ w", "after_gcc")} ns a multiplication, and NumPy {t("float64", 100, 100, "X @ w", "numpy")}. When the whole table fits near the processor, memory is no longer what
-  limits, and NumPy's library adds the products of one row in several running sums at once. That is another order, and other last digits: our referee allows NumPy's products of floats 4 units in the last place for that reason.
+- **A table of 100 by 100 times a vector** takes {t("float64", 100, 100, "X @ w", "after_gcc")} ns a multiplication, and NumPy {t("float64", 100, 100, "X @ w", "numpy")}. When the whole table fits in the processor's cache, memory is no longer what
+  limits, and NumPy's library adds the products of one row in several running sums at once. That is another order, and other last digits: our referee, the program that compares narry's values with NumPy's, allows products of floats 4 units in the last place for that reason.
   We keep one order.
 - **Three sums of 100,000 products each**, `X.T ∙ g` for a table with three columns: {t("float64", 100_000, 3, "X.T @ g", "after_gcc")} against {t("float64", 100_000, 3, "X.T @ g", "numpy")}. Three sums are three files of additions, and there are no others to work on meanwhile.
 - **One sum**, the product of two vectors, is the same case with one file. It is as it was.
-- **Small tables** hardly moved: at 20 by 20 a product takes {t("float64", 20, 20, "X @ w", "after_gcc")} ns for each multiplication, and took {t("float64", 20, 20, "X @ w", "before_gcc")}. Nearly all of it is spent before the loop starts.
+- **Small tables** hardly moved: at 20 by 20 a product takes {t("float64", 20, 20, "X @ w", "after_gcc")} ns for each multiplication, and took {t("float64", 20, 20, "X @ w", "before_gcc")}. Nearly all of it is spent before the loop starts, on work such as checking the shapes and asking for the memory of the answer.
 - **`X.T ∙ X`**, a table on its side times itself, is a product of two tables with a small answer: the wide product.
 
 ## Tried, and what it taught
 
 - **A sum for each item, for a table on its side.** The first version sent `X.T ∙ G` to the loop of the second reason, and it was *slower* than before, nearly twice: eight sums went together, but each walk still read one number in
   twenty. Timing a product that the step was not about is what caught it. The roadmap asked that no shape be slower than before, and that is why it was timed.
-- **One run of a thin product says little.** On this shared machine the same program gave times a third apart from one minute to the next. Every number here is the best of three passes, with before and after taking turns.
+- **One run of a thin product says little.** On this shared machine the same program gave times a third apart from one minute to the next. Every time in nanoseconds here is the best of three passes, with before and after taking turns.
 
 ## The two steps, side by side
 
@@ -308,20 +312,20 @@ The roadmap has two steps about products. This one, *A table on its side, times 
 |---|---|---|
 | the product | a thin side: one column, or a few | two tables |
 | what was wrong | the order of the walk, and one sum waiting for itself | two numbers at a time where a processor takes four or eight |
-| how | plain loops, in another order | blocks, copies, and a kernel for each width of processor |
+| how | plain loops, in another order | the tables cut in blocks and copied in the order of reading, and an innermost loop, or *kernel*, for each width of processor |
 | JavaScript | gains, for `float64` and a thin side | keeps its loop |
-| bits | the same | the same, unless we allow one rounding for a product and its sum |
+| bits | the same | the same, unless we allow the instruction that computes a product and its sum with one rounding, which gives other last digits |
 
 They meet at the line that `fewColumns` draws. Left of it the loops of this post work; right of it, today's loop for tables, which the wide product replaces from some size up. The wide product was going to leave thin products
 alone, and can: they are done.
 
 ## What this changes for narry
 
-- **Four loops for a product where there was one**, in `src/narry/backends/cpu/product.nim`, and one procedure that chooses. The Arraymancer backend sends its thin and small products to the same procedure, and gains with it.
+- **Four loops for a product where there was one**, in `src/narry/backends/cpu/product.nim`, and one procedure that chooses. The Arraymancer backend, which computes with the Nim library of that name, sends its thin and small products to the same procedure, and gains with it.
 - **The tests have identities for thin products** at every size where a loop changes, and the step has a program that compares every bit before and after. The notes for agents say to run both after a change to a product.
 - **The page [Benchmark](../../benchmark/) has a new run.** Its one thin product, `matmul(s, x)`, a square table times a vector, moved with it.
-- **Decision 0096 was reserved for this step and is not used**: nothing here is a choice a user sees.
-- **For the wide product**: where it starts is to be measured against these loops, not against the old one. And a loop is timed in a browser from its first call, not only once it is warm: the benchmark's short rounds found what our long ones had hidden.
+- **The number 0096 was reserved for a decision record of this step, which did not need it**: nothing here is a choice a user sees. (The next step took it.)
+- **For the wide product**: where it starts is to be measured against these loops, not against the old one. And a loop is timed in a browser from its first call, not only once it is warm: the benchmark's short rounds found the slow start that our long ones had hidden.
 
 ## Sources
 

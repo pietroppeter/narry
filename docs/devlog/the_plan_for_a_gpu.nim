@@ -30,28 +30,28 @@ for s in plan["steps"]:
   kinds[s["id"].getStr] = s["kind"].getStr
 
 nbText: &"""
-[Linear algebra is closed](../milestone-five/), and the next phase puts an array on a GPU, the graphics card of a computer. This is what we will do, in which order, and why. The steps are on the [roadmap](../../roadmap/).
+narry is an array library for Nim, built in phases. [The phase of linear algebra is closed](../milestone-five/), and the next one puts an array on a GPU, the graphics card of a computer. This is what we will do, in which order, and why. The steps are on the [roadmap](../../roadmap/).
 
 ## In short
 
-- **No new word to type.** An array on a GPU computes late: it writes down what you ask, and works when a number is read. We feared a program would have to say *compute this now*. It does not, if the recording remembers what it computed.
-  A step of our optimiser went from {step("c", "old", "records", "40") / 1000:.1f} ms to {step("c", "new", "records", "40") / 1000:.2f}.
-- **A GPU's functions are fast, and some are wrong.** On Apple's, tanh(100) is not a number. So before the first backend we say what a right answer is, and we write the bad functions ourselves. We tried two: they are right, and cost little.
-- **There, a number has 32 bits.** An array made without naming a dtype will be `float32` on such a backend, if Pietro agrees.
-- **Being right comes first, being fast second.** The first backend answers everything, and sends to the processor what it cannot do yet.
+- **No new word to type.** An array on a GPU computes late: it writes down what you ask, and works when a number is read. We feared a program would have to say *compute this now*. It does not, if the library keeps the numbers it has computed, and does not compute them again.
+  With that change, a step of our optimiser went from {step("c", "old", "records", "40") / 1000:.1f} ms to {step("c", "new", "records", "40") / 1000:.2f}, on the processor.
+- **A GPU's functions are fast, and some are wrong.** On Apple's, tanh(100) is not a number. So before the first backend (the part of narry that stores the numbers and computes with them) we say what a right answer is, and we write the bad functions ourselves. We tried two: they are right to a few units in the last digit, and cost little.
+- **Through WebGPU, a number has 32 bits.** WebGPU, the way we chose to reach GPUs, has no `float64`. An array made without naming a dtype will be `float32` on such a backend, if Pietro, narry's author, agrees.
+- **Being right comes first, being fast second.** The first backend answers every operation on the dtypes it has, and sends to the processor what it cannot do yet.
 - **Ten steps, eight side quests** with shaders and floats beside them. At the end a model of scikit-learn learns on a GPU.
 
 ## Three words
 
 A **GPU** is thousands of small workers that do the same thing at once, each to a number of its own. The program they run is a **kernel**, a few lines of text that is compiled while your program runs; in graphics it is called a *shader*. Handing over a kernel costs next to nothing.
-Waiting for the answer costs about as much as adding a million numbers on the processor. So a GPU wins when it gets much work and is asked for few answers. [A GPU for narry](../a-gpu-for-narry/) tells this from the start, and why we go through **WebGPU**: the same kernels run on a Mac,
+Waiting for the answer costs, on the Mac we measured, about as much as adding a few million numbers on the processor. A part of that is how the program learns that the GPU is done: one way took three times as long as another. So a GPU wins when it gets much work and is asked for few answers. [A GPU for narry](../a-gpu-for-narry/) tells this from the start, and why we go through **WebGPU**, a standard way for a program to use a GPU: the same kernels run on a Mac,
 on Linux, on Windows and in a web page.
 
-A backend that writes down the operations and runs them later exists already: `bkTape`, the *tape*. It runs on the processor. The GPU backend is the tape with another way to run, so what is wrong with the tape would be wrong with it.
+A backend that writes down the operations and runs them later exists already: `bkTape`, the *tape*. It runs on the processor. The GPU backend will write operations down in the same way and run them on the GPU, so what is wrong with the tape would be wrong with it.
 
 ## Trial one: a tape that remembers
 
-An optimiser goes round and round, and carries arrays from one round to the next. On the tape as it is, each round makes the story longer:
+An optimiser looks for the numbers that make a loss smallest. It goes round and round, and carries arrays from one round to the next. On the tape as it is, each round makes the story longer:
 """
 
 nbText: """
@@ -66,10 +66,12 @@ for round in 1 .. 40:
 """
 
 nbText: &"""
-Only the array that was *read* kept its numbers, here the loss. `w` was computed on the way and thrown away. So round 40 computes all the forty rounds again.
+Only the array that was *read* kept its numbers, here the loss. The numbers of `w` were computed on the way and thrown away. So round 40 computes all the forty rounds again.
 
 The way out other libraries chose is a word. In MLX, Apple's library for its GPUs, you write `mx.eval(w)` once a round. The people of the Array API standard discuss such a word [too](https://github.com/data-apis/array-api/issues/839), and it is open.
 We tried something else: **while the tape runs, whatever it computes for an array that the program still holds, it keeps**. Whether somebody holds an array is a question Nim can answer, since it counts who refers to an object.
+
+We timed this on our own optimiser. L-BFGS is its method, the one that scikit-learn's logistic regression uses too. The numbers are microseconds for one step, on average, with the loss and its slopes, so less is better:
 
 | L-BFGS, 650 numbers to learn | The tape today | A tape that remembers | No tape |
 | --- | ---: | ---: | ---: |
@@ -77,9 +79,11 @@ We tried something else: **while the tape runs, whatever it computes for an arra
 | C, 40 steps | {many(step("c", "old", "records", "40"))} | {many(step("c", "new", "records", "40"))} | {many(step("c", "new", "cpu", "40"))} |
 | JavaScript, 40 steps | {many(step("js", "old", "records", "40"))} | {many(step("js", "new", "records", "40"))} | {many(step("js", "new", "cpu", "40"))} |
 
-Microseconds for one step. In JavaScript nobody counts who holds an array, so everything is kept that might be needed, and the times are still good.
+With today's tape a step costs more the longer the optimiser runs. With the one that remembers, it costs about twice what it costs with no tape. When Nim compiles to JavaScript, nobody counts who holds an array. There the tape keeps the numbers of every array it computes, as if the program still held them all. That takes more memory, and the times are still good.
 
-The heart of the change is a few lines, run when an array on the tape has been read for the last time:
+The heart of the change is a few lines, run when an array on the tape has been read. Here `r` is a step of the tape, one operation written down, and `left[r]` is how many later steps still have to read its numbers, which are in `done[r]`.
+`alone` says whether only the tape still refers to the step, `keep` stores the numbers in it, and `skHeld` marks a step that has its numbers already.
+An operation written down later can only use an array that is still held, so the numbers of the others can go:
 """
 
 nbText: """
@@ -97,11 +101,12 @@ if left[r] == 0:
 """
 
 nbText: """
-It is not finished. One of the tape's tests fails: after a run that stops with an error, the arrays cannot be read again. That is the first thing the step will mend.
+It is not finished. One of the tape's tests fails: after a run that stops with an error, the arrays cannot be read again. That is the first thing to mend when we build this for real.
 
 ## Trial two: how right is a GPU?
 
-A `float32` has about seven digits. The distance between it and the next one is a **unit in the last place**, and a good function on a processor is wrong by about one of them. We asked GPUs for their functions at two hundred thousand points each, and looked at the worst answer.
+A `float32` has about seven digits. The distance between it and the next one is a **unit in the last place**, and a good function on a processor is wrong by about one of them. We asked two GPUs for their functions at two hundred thousand points each, and looked at the worst answer. One is Apple's, in a Mac that GitHub lends for free.
+The other is not a real GPU: on a Linux machine without one, a program called llvmpipe plays a GPU on the processor. Our CI, the tests that run at every change, has this one.
 """
 
 nbSvg(distances(mac, [("square root", "sqrt", ""), ("division", "division", ""), ("exp", "exp", ""), ("power", "pow", ""), ("log", "log", "our log"), ("log near 1", "log near 1", "our log near 1"),
@@ -119,10 +124,10 @@ The drawing is SVG, written as text when the page is built:
 """
 
 nbText: &"""
-Some of it is what the rules allow. WebGPU asks that a logarithm near 1 be right to about six decimals, not to seven digits, and close to 1 a logarithm is itself close to 0. So {many(units(mac, "log near 1"))} units is an answer with one good digit, and allowed. Machine learning takes many
+Some of these errors are allowed by the rules. WebGPU asks that a logarithm near 1 be right to about six decimals, not to seven digits, and close to 1 a logarithm is itself close to 0, so its first decimals are zeros. An answer {many(units(mac, "log near 1"))} units away has one good digit, and is allowed. Machine learning takes many
 logarithms near 1.
 
-The GPU that Linux plays on the processor, which our CI has, is no better at `log` and `tanh`, and better at `sin`: {units(linux, "sin"):.1f} units where Apple's has {many(units(mac, "sin"))}. **A test that passes there proves nothing about a Mac.**
+The GPU that Linux plays on the processor is bad at `log` and `tanh` too: near 1 its `log` is up to {many(units(linux, "log near 1"))} units away, and near 0 its `tanh` {many(units(linux, "tanh near 0"))}. But it is good at `sin`: {units(linux, "sin"):.1f} units where Apple's has {many(units(mac, "sin"))}. **A test that passes there proves nothing about a Mac.**
 
 Then the odd numbers. Infinity and NaN, *not a number*, are part of how floats work, and WebGPU lets a GPU act as if they never came up:
 
@@ -133,11 +138,11 @@ Then the odd numbers. Infinity and NaN, *not a number*, are part of how floats w
 | `NaN * 0` | 0 | NaN |
 | `max(NaN, 1)` | 1 | NaN, in the standard |
 
-What works on both machines is to look at the bits of the number, which are only a whole number and no float at all.
+So on Apple's GPU a kernel cannot find a NaN by comparing it with itself, as one does on a processor. What works on both machines is to look at the bits of the number, which are only a whole number and no float at all.
 
 ### Writing them ourselves
 
-A kernel is text, so a function of ours is a few lines more. This is our tanh: a formula with `exp` for the large numbers, and a short sum for the small ones, where the formula would lose its digits.
+A kernel is text, so a function of ours is a few lines more. This is our tanh: a formula with `exp` for the large numbers, and a short sum for the small ones, where the formula would lose its digits. In this language `f32` is `float32`, and `select(y, -y, x < 0.0)` gives `-y` when `x` is negative and `y` otherwise. The last terms of the sum are left out here.
 """
 
 nbText: """
@@ -168,7 +173,7 @@ The worst answer is {units(mac, "our tanh"):.1f} units away for tanh and {units(
 | log, a GPU played by the processor | {log1[0]:.1f} | {log1[1]:.1f} |
 | tanh, a GPU played by the processor | {tanh1[0]:.1f} | {tanh1[1]:.1f} |
 
-A shared Mac moves a lot: in a second run our tanh took 9.3 ms there and the GPU's own 3.8. So a careful log costs about a third more, and for tanh we only know that the price is small.
+A shared Mac moves a lot: in a second run our tanh took 9.3 ms there and the GPU's own 3.8. The log took about a third more in both runs. For tanh ours was faster in one run and slower in the other, so we only know that the price is small.
 """
 
 nbText: &"""
@@ -176,18 +181,18 @@ nbText: &"""
 
 If numbers there have seven digits, does a model still learn? We took the nine logistic regressions that we compare with scikit-learn's, and fitted them on the processor in `float32`. No GPU yet, only the digits.
 
-- **All nine give the same classes** as in `float64`, for every point.
+- **All nine give the same classes** as in `float64`, for the five new points that each was asked about.
 - **Seven are as close to the best answer** as they were, after the same number of steps.
-- **Two stop because the loss stands still.** It is a sum over all the points, and near the bottom it changes by less than its last digit. In one it does no harm. In the other, where one column is ten thousand times larger than another, the fit stops at step 26 of 45, a tenth away from the
-  best coefficients.
+- **Two stop because the loss stands still.** The loss is a sum over all the points, and near its lowest value a step changes it by less than its last digit. In one it does no harm. In the other, where one column is ten thousand times larger than another, the fit stops at step 26, where `float64` needs 45, and its coefficients are a tenth away from the
+  best ones.
 
-So the examples can run in `float32`, and one thing in them has to change. It is better to know it now, when it cannot be blamed on a GPU.
+So our examples, the programs we write with narry, can run in `float32`, and one thing in them has to change, so that a fit does not stop too early: either the sum of the loss keeps the digits it loses, or the optimiser looks at the slope before it stops. It is better to know now that 32 bits are the cause, when it cannot be blamed on a GPU.
 
 One more thing came out: our examples turned everything into `float64` themselves. On a GPU they would have failed on their first line.
 
-## What nobody named
+## The dtype that nobody named
 
-`zeros(3)` is `float64` today, as in NumPy. WebGPU has no `float64`, and no whole numbers of 64 bits either. So what is `zeros(3, bkGpu)`?
+`zeros(3)` is `float64` today, as in NumPy. WebGPU has no `float64`, and no whole numbers of 64 bits either. So what is `zeros(3, bkGpu)`, where `bkGpu` is the new backend?
 
 """
 
@@ -206,7 +211,7 @@ The other way is to fail in both cases, so that nobody gets seven digits without
 nbText: """
 ## The plan
 
-Five stretches. The steps of a stretch can run at the same time, and the side quests run beside them.
+Five stretches. The steps of a stretch can run at the same time, and the side quests run beside them. In their titles, a *tracer* is an array with no numbers: it only records the operations.
 """
 
 block:
@@ -228,32 +233,32 @@ let waits = block:      # told by the library, asked again and again
   w
 let five = (linux: numbersOf(linux, "five", "10000000"), mac: numbersOf(mac, "five", "10000000"))
 nbText: &"""
-**1. Before the GPU.** The three trials become three steps: the tape remembers, the interface knows a backend without 64 bits, and the referee, which compares us with NumPy, learns what a right `float32` is. Only the last one needs GPUs, to try our functions on, and each would have stopped the first backend. The
-backend without 64 bits is tried on a small one that computes on the processor, so that when something fails later we know it is not that. Beside them goes the research on **WebAssembly**, the fast way to run code in a web page, because it waits for nothing.
+**1. Before the GPU.** The three trials become three steps: the tape remembers, the interface knows a backend without 64 bits, and the referee, our program that compares narry's answers with NumPy's, learns what a right `float32` is. Only the last one needs GPUs, to try our functions on. Each of the three would have stopped the first backend: the optimiser would compute all its rounds again, `zeros(3)` would ask for a dtype that is not there, and nobody could say whether an answer is right. The
+interface without 64 bits is tried first with a small backend that computes on the processor, so what fails for lack of 64 bits is found and mended there, before there is a GPU to suspect. Beside them goes the research on **WebAssembly**, the fast way to run code in a web page, because it does not depend on any other step.
 
-**2. A GPU, slowly.** Every operation has a kernel of its own, or goes to the processor and back. That is slow and right, so the whole suite runs from the first day; of the {many(counts["cases"].getFloat)} cases of the referee, {many(counts["fit_webgpu"].getFloat)} use only what WebGPU has, and the first stretch
-adds more in `float32`. A counter says how often the processor was asked. Decompositions and Fourier transforms stay there; MLX too leaves its decompositions to the processor.
+**2. A GPU, slowly.** Every operation has a kernel of its own, or goes to the processor and back. That is slow and right, so all our tests run with the GPU backend from the first day, for the dtypes it has. Of the {many(counts["cases"].getFloat)} cases of the referee, {many(counts["fit_webgpu"].getFloat)} use only what WebGPU has. The others need a dtype it lacks, and the first stretch
+adds more in `float32`. A counter says how often the processor was asked. Decompositions and Fourier transforms stay on the processor; MLX too leaves its decompositions there.
 
-**3. A GPU, well used.** Two things make it fast, and they do not touch each other. A **whole formula in one kernel**: five operations on ten million numbers took {wholeNumber(five.linux[0])} ms one by one and {wholeNumber(five.linux[1])} together on the GPU played by the processor. On the shared Mac
-one run gave {five.mac[0]:.1f} and {five.mac[1]:.1f}, and the next 13.7 and 6.3, so we do not know yet what it is worth there. And a **matrix product** that uses the GPU: ours takes 83 ms on Pietro's Mac for a side of 2,048, NumPy 12, MLX 4.4.
+**3. A GPU, well used.** Two things make it fast, and they do not touch each other. The first is a **whole formula in one kernel**: five operations on ten million numbers took {wholeNumber(five.linux[0])} ms one by one and {wholeNumber(five.linux[1])} together on the GPU played by the processor. On the shared Mac
+the two ways took {five.mac[0]:.1f} and {five.mac[1]:.1f} ms in one run, and 13.7 and 6.3 in the next, so we do not know yet what it is worth there. The second is a **matrix product** that uses the GPU well: for two tables of side 2,048, the simple kernel of our first research takes 83 ms on the GPU of Pietro's Mac. NumPy takes 12 on the processor, and MLX 4.4 on the GPU.
 
-**4. Use it.** The logistic regression and the PCA learn on the GPU, as they are written. From which size is it worth it? Perhaps from a size few people have, and then the post says so. And a research takes the same kernels to a web page, where a program is not allowed to wait.
+**4. Use it.** The logistic regression and the PCA, two of our examples after scikit-learn's models, learn on the GPU, as they are written. From which size is it worth it? Perhaps from a size few people have, and then the post says so. And a research takes the same kernels to a web page, where a program is not allowed to stop and wait for the GPU.
 
 **5. Close the phase**, with milestone M6.
 
 ## What changes in the milestone
 
-M6 asked for *a program* that gives *its answers* on a GPU. Two words were too loose:
+The milestone, M6, is what must be shown when the phase ends. It asked for *a program* that gives *its answers* on a GPU. Two words were too loose:
 
-- **Its answers in `float32`.** They are compared with what the same program gives in `float32` on the processor. Seven digits cannot give sixteen.
+- **Its answers in `float32`.** What the program gives on a GPU is compared with what the same program gives in `float32` on the processor. Seven digits cannot give sixteen.
 - **Two programs, by name**: the logistic regression, which waits for a number at every step, and the PCA, which is mostly one product. They ask opposite things of a GPU.
 
 ## What can go wrong
 
-- **The GPU never wins for a fit.** A step of the optimiser waits for a number, and a wait costs between {waits[1]:.1f} and {waits[0]:.1f} ms on the shared Mac, depending on how we ask. In that time the processor does a whole step on small data. So the step that uses it counts the waits first.
+- **The GPU never wins for a fit.** A step of the optimiser waits for a number, and a wait costs between {waits[1]:.1f} and {waits[0]:.1f} ms on the shared Mac, depending on how we ask. In that time the processor does a whole step on small data. So before we make a model learn on the GPU, we count the waits.
 - **The times are not to be trusted.** GitHub's Mac is shared, and moved by a factor of two between runs. Times that decide something are taken on a real Mac.
-- **Nimony cannot compile the way to WebGPU.** We try first. If so, it is an exception written in a record, as for [Arraymancer](../arraymancer-as-a-backend/).
-- **Each GPU is wrong in its own way.** We have two, and need a third before we write limits.
+- **Nimony cannot compile the way to WebGPU.** Nimony is the new Nim compiler, and narry has to compile on it too. We try first. If so, it is an exception written in a record, as for [Arraymancer](../arraymancer-as-a-backend/), another array library for Nim.
+- **Each GPU is wrong in its own way.** We have two, and need a third before we write how far from the right answer a function may be.
 
 ## What this changes for narry
 

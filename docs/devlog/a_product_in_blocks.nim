@@ -62,20 +62,20 @@ proc attempt(name, shape: string; checks = "checked"): string =
 proc inHundred(): string = formatFloat(100 * otherBits, ffDecimal, 0).strip(chars = {'.'})
 
 nbText: &"""
-A matrix product is what a GPU is known for, and narry's was its weakest spot. It worked as the textbook says: one worker for each number of the answer. Now a worker makes a small block of the answer instead.
+A matrix product is what a GPU is known for, and narry's was its weakest spot. It worked as the textbook says: one worker for each number of the answer. (A GPU is thousands of small workers that do the same thing at once, and the program they run is a *kernel*.) Now a worker makes a small block of the answer instead.
 
-What came out, on GitHub's Mac:
+What came out, on GitHub's Mac, a shared machine that GitHub lends to run a project's tests:
 
-- **Two tables of side 1,024 take {ms(mac(side1024).blocks)} ms, where they took {ms(mac(side1024).plain)}.** NumPy needs {ms(others["numpy|" & side1024])} there, with Apple's own library on the processor. At side 2,048 it is {ms(mac(side2048).blocks)} ms, from {ms(mac(side2048).plain)}, and NumPy's {ms(others["numpy|" & side2048])}.
-- **The simplest of the better kernels won.** Tiles in fast memory lost. The GPU's own instruction for small products helped at side 1,024 and not at 2,048, and today a program cannot ask for it.
-- **A model needs another product more**, a wide table times a tall one, and blocks alone did not save it. Added in pieces it takes {ms(mac(wide).blocks)} ms in place of {ms(mac(wide).plain)}, and comes out nearer to the exact answer.
+- **Two tables of side 1,024 take {ms(mac(side1024).blocks)} ms, where they took {ms(mac(side1024).plain)}.** The numbers are `float32`, as in all the times of this post. NumPy needs {ms(others["numpy|" & side1024])} there, with Apple's own library on the processor. At side 2,048 it is {ms(mac(side2048).blocks)} ms, from {ms(mac(side2048).plain)}, and NumPy's {ms(others["numpy|" & side2048])}.
+- **The simplest of the better kernels won**: blocks of four rows by four columns. Tiles in fast memory lost: there the workers first copy larger pieces of the tables into a small memory of their own. The GPU's own instruction for small products helped at side 1,024 and not at 2,048, and today a program cannot ask for it.
+- **A model needs another product more**, a wide table times a tall one, and blocks alone did not save it. With its long sums cut into pieces it takes {ms(mac(wide).blocks)} ms in place of {ms(mac(wide).plain)}, and comes out nearer to the exact answer.
 - **MLX, Apple's library, is still about twice as fast** on large tables.
 
 ## One number, two thousand fetches
 
 A matrix product fills a table of answers. Each answer takes a row of the left table and a column of the right one, multiplies them number by number, and adds the products up. For two tables of side 1,024 that is a million answers of 1,024 products each.
 
-The products of different answers do not wait for each other, so it looks made for a crowd: give each worker one answer. That was our kernel. The trouble is the fetching. For one answer a worker reads 1,024 numbers on the left and 1,024 on the right. Its neighbour reads the same row again, with another column. In all, each number is fetched
+No answer has to wait for another, so a matrix product looks made for a crowd: give each worker one answer. That was our kernel. The trouble is the fetching. For one answer a worker reads 1,024 numbers on the left and 1,024 on the right. Its neighbour reads the same row again, with another column. In all, each number is fetched
 1,024 times.
 """
 
@@ -124,11 +124,11 @@ nbFold "The whole kernel":
   nbText: "```c\n" & readFile(here / "text.txt") & "\n```"
 
 nbText: &"""
-`y0` is four neighbours of a row of the right table. `xs[a0] * y0` multiplies all four by one number of the left table, in one instruction. Four steps are written out one after the other, so that the question *are we done?* is asked once for four of them.
+`vec4` is four numbers that the GPU treats as one. `y0` holds four numbers that stand side by side in a row of the right table. `xs[a0] * y0` multiplies all four by one number of the left table, in one instruction. Four steps along the row are written out one after the other, so that the question *are we done?* is asked once for four of them.
 
-`ka`, `kb` and `sb` are how far the next number is along each axis. A transposed table, every second row, a table read backwards: for the kernel they are other values of these three. So narry copies nothing to prepare a product.
+`ka`, `kb` and `sb` are *strides*: how far away in memory the next number is, along a row of the left table, down a column of the right one, and along a row of the right one. `a0` and `ib` are the places reached so far. A transposed table, every second row, a table read backwards: for the kernel they are other strides. So narry copies nothing to prepare a product.
 
-Each answer still adds its products from the first to the last, as before. The kernels in the next table gave **the same bits** as the plain one, on random tables of nine shapes.
+Each answer still adds its products from the first to the last, as before. The kernels in the next table gave **the same bits** as the plain one, the kernel of before, on random tables of nine shapes (the one with the GPU's own products makes only whole blocks, and was tried on the seven that it fits).
 
 ## What we tried
 
@@ -139,7 +139,7 @@ block:
   type Row = object
     what, a, b, c: string
   var rows: seq[Row]
-  for (name, words) in [("plain", "one number for a worker: before"), ("block4x4", "**blocks of 4 by 4**, tables that lie in order"), ("loose4x4", "**blocks of 4 by 4**, any strides"),
+  for (name, words) in [("plain", "one number for a worker: before"), ("block4x4", "**blocks of 4 by 4**, only for tables that lie in order"), ("loose4x4", "**blocks of 4 by 4**, any strides: now"),
                         ("block8x4", "blocks of 8 by 4, in order"), ("loose8x8", "blocks of 8 by 8, any strides"), ("tiles32", "tiles of 32 by 32 in the group's memory"),
                         ("tiles64", "tiles of 64 by 64 in the group's memory"), ("coop32", "the GPU's own products of 8 by 8")]:
     rows.add Row(what: words, a: attempt(name, side1024), b: attempt(name, side2048), c: attempt(name, wide))
@@ -154,28 +154,30 @@ block:
   nbTable t
 
 nbText: &"""
+Less is better. A table lies *in order* when its rows follow each other in memory with nothing between them.
+
 **Blocks of 4 by 4** win by being simple. narry uses the version that takes any strides. It is somewhat slower than the one for tables in order, and it needs no second kernel and no copy.
 
-**Tiles** are the classic. The 64 workers of a group share a small, fast memory. They fetch a tile of each table there together, and multiply from there. MLX does this, with tiles of 64 by 64 or 32 by 32 ([its kernel](https://github.com/ml-explore/mlx/blob/main/mlx/backend/metal/kernels/steel/gemm/gemm.h), under the MIT licence, is
-where we read how). Written in WGSL, the language of WebGPU, they lost to plain blocks here. On a graphics card with memory of its own, where fetching costs more, that may turn around; we had none to ask.
+**Tiles** are the classic. Workers go in groups, here of 64 or 256, and a group shares a small, fast memory. Its workers copy a tile of each table there together, and multiply from there. MLX does this, with tiles of 64 by 64 or 32 by 32 ([its kernel](https://github.com/ml-explore/mlx/blob/main/mlx/backend/metal/kernels/steel/gemm/gemm.h), under the MIT licence, is
+where we read how). Written in WGSL, the language of WebGPU, they lost here to the plain blocks of 4 by 4 for tables in order. (At side 2,048 the tiles of 64 were a little faster than the blocks that take any strides, {attempt("tiles64", side2048)} ms against {attempt("loose4x4", side2048)}, but our tile kernels need tables in order too, because they copy four neighbouring numbers at a time.) On a graphics card with memory of its own, where fetching costs more, that may turn around; we had none to ask.
 
-**The GPU's own products.** Apple's GPUs have an instruction that multiplies two tables of 8 by 8, and MLX is built on it. WebGPU has no word for it, but wgpu-native, the library under our backend, lists an experimental one. Asking for it always fails, because the library itself says that experiments are off. We changed that word, built
-the library on GitHub's Mac, and there it worked: {attempt("coop32", side1024)} and {attempt("coop32", side2048)} ms, against {attempt("block4x4", side1024)} and {attempt("block4x4", side2048)} for the best blocks. That is something at the first size and nothing at the second, and not enough to carry a build of our own. It is on the page [Upstream debt](../../upstream/).
+**The GPU's own products.** Apple's GPUs have an instruction that multiplies two tables of 8 by 8, and MLX is built on it. WebGPU, the standard through which narry talks to a GPU, has no word for it, but wgpu-native, the library under our backend, lists an experimental one. Asking for it always fails, because the library itself says that experiments are off. We changed that word in its source, `disabled`, to `enabled`, built
+the library on GitHub's Mac, and there it worked: {attempt("coop32", side1024)} and {attempt("coop32", side2048)} ms, against {attempt("block4x4", side1024)} and {attempt("block4x4", side2048)} for the best blocks. That is something at the first size and nothing at the second, and not enough to carry a build of our own. That a program cannot ask for the instruction is noted on the page [Upstream debt](../../upstream/), our list of what other projects could change.
 
-**No checks.** WebGPU looks at every index before it reads, so that no kernel sees memory that is not its own. wgpu-native can leave that out. The plain kernel became {times(tried["plain|checked|" & side2048], tried["plain|unchecked|" & side2048])} times faster, and narry's blocks gained nothing. We keep the checks: a mistake of ours should not read memory that is not ours. And one of the kernels without them, the first with blocks of 4 by 4, gave another last digit for up to {inHundred()} numbers in a hundred. We do not know why that one alone.
+**No checks.** WebGPU looks at every index before it reads, so that no kernel sees memory that is not its own. wgpu-native can leave that out. The plain kernel became {times(tried["plain|checked|" & side2048], tried["plain|unchecked|" & side2048])} times faster at side 2,048, and narry's blocks gained almost nothing ({attempt("loose4x4", side2048)} ms with the checks and {attempt("loose4x4", side2048, "unchecked")} without). We keep the checks: a mistake of ours should not read memory that is not ours. And one of the kernels without checks, the blocks of 4 by 4 for tables in order, gave another last digit than the plain kernel for up to {inHundred()} numbers in a hundred of an answer. The other kernels without checks gave the same bits, and we do not know why that one did not.
 
-So why is MLX still ahead? We do not know. It is not the instruction alone. Its kernel is written in Metal, Apple's own language, and it hands the tiles to the groups along a winding path, so that neighbours in memory are read at about the same time. We did not try that.
+So why is MLX still ahead? We do not know. It is not the instruction alone, since at side 2,048 our kernel with that instruction takes {attempt("coop32", side2048)} ms and MLX {ms(others["mlx|" & side2048])}. Its kernel is written in Metal, Apple's own language, and it hands the tiles to the groups along a winding path, so that neighbours in memory are read at about the same time. We did not try that.
 
 ## The product that a model needs
 
-A model that learns, such as the logistic regression of `examples/`, does two products in each round, over and over. With 100,000 rows of 32 numbers and 8 classes they are:
+A model that learns, such as the logistic regression of `examples/`, does two products in each round, over and over. `X` is the table of the data, `w` the model's coefficients, `e` the errors, and `X.T` is `X` with rows and columns exchanged. With 100,000 rows of 32 numbers and 8 classes the products are:
 
 - `X ∙ w`, 100,000 by 32 times 32 by 8: what the model says about each row;
 - `X.T ∙ e`, 32 by 100,000 times 100,000 by 8: from the error of each row, which way to change the model.
 
-The second is the hard one, and the last column of the table above shows it. Its answer has 256 numbers. A GPU has thousands of workers, and with one worker for a number nearly all of them stand around, while 256 go through 100,000 steps each. Blocks make it worse: 16 workers.
+The second is the hard one, and the last column of the table above shows it. Its answer has 256 numbers. A GPU has thousands of workers, and with one worker for a number nearly all of them stand around, while 256 go through 100,000 steps each. With blocks of 4 by 4 only 16 have work. Each fetches less for a number of the answer, so blocks were still somewhat faster, {attempt("loose4x4", wide)} ms against {attempt("plain", wide)}, and still far from the {ms(mac(wide).blocks)} ms that the product takes in the end.
 
-So the long way is cut into pieces of 512 steps. Each piece is a product of its own, with its own workers, and at the end their answers are added. In narry that is a view and two operations it already has:
+So the 100,000 steps are cut into pieces of 512. Each piece is a product of its own, with its own workers, and at the end their answers are added. In narry that is a view, an array that reads another one's numbers without copying them, and two operations it already has. In this code `x` and `y` are the two tables, `count` is the number of steps, `pieceLen` is 512, `whole` is the shape of the answer, and `axes` is how many axes it has. `reduce` with `rSum` adds the answers of the pieces, and `binary` with `bAdd` adds the steps left over. It is done only for an answer of 4,096 numbers at most, since a larger one gives work to enough workers:
 """
 nbText: "```nim\n" & (block:
   var got = ""
@@ -186,7 +188,7 @@ nbText: "```nim\n" & (block:
     if on: got.add line & "\n"
   got) & "```"
 nbText: """
-`inPieces` turns 32 by 100,000 into 195 tables of 32 by 512 without moving a number, and what is left over, 160 steps, is a small product of its own.
+`inPieces` turns 32 by 100,000 into 195 tables of 32 by 512 without moving a number, and what is left over, 160 steps, is a small product of its own. These are the times of narry's products after this step, beside those of before. They come from another run than the table of kernels, with narry around the kernel, so they differ a little from the times there:
 """
 
 block:
@@ -209,13 +211,15 @@ block:
   nbTable t
 
 nbText: &"""
-For the products with few columns NumPy on the processor is still as fast or faster, at this size. An answer of the GPU costs about a millisecond of waiting whatever it is, and these take little more than that. In a fit nobody waits after each product, so the next step, a model that learns on the GPU, will say more.
+narry's times are the middle one of many, NumPy's and MLX's the best of fifteen, which favours those two a little.
 
-narry's own processor loops are slow in the square products on this Mac, because its [wide product](../a-product-as-wide-as-the-processor/) is for Intel and AMD.
+For the products with few columns NumPy on the processor is still as fast or faster, at this size. An answer of the GPU costs about a millisecond of waiting whatever it is, and these take little more than that. When a model learns, the program does not have to wait after each product, so the next step, a model that learns on the GPU, will say more.
+
+narry's own processor loops are slow in the square products on this Mac, because the fast version of its processor product, which [uses the processor's widest registers](../a-product-as-wide-as-the-processor/), is for Intel and AMD.
 
 ## Nearer to the exact answer
 
-Adding in pieces changes the order of the additions, so the last digits change. In which direction? We made the same products in `float64`, whose roundings are far smaller, and looked at the number that was farthest away:
+Adding in pieces changes the order of the additions, so the last digits change. Do they come nearer to the exact answer, or go farther from it? We made the same products in `float64`, whose roundings are far smaller, and looked at the number of each answer that was farthest away from it. Less is better:
 
 | | from the first to the last | in pieces of 512 |
 | --- | --- | --- |
@@ -223,13 +227,13 @@ Adding in pieces changes the order of the additions, so the last digits change. 
 | `X.T ∙ e`, 8 classes | {mac(wide).offPlain:.5f} | {mac(wide).offBlocks:.5f} |
 | `X.T ∙ X` | {mac("32 x 100000 x 32").offPlain:.5f} | {mac("32 x 100000 x 32").offBlocks:.5f} |
 
-A long sum in one go adds small numbers to a large one, and each time the end of the small one is cut off. In pieces the sums stay small until the end. NumPy adds a long row in pieces for the same reason. Pietro said yes to another last digit for long sums on a GPU, and [decision 0123](../../decisions/#0123-on-a-gpu-a-product-is-made-in-blocks-and-a-long-one-in-pieces) says the same
+A long sum in one go adds small numbers to a large one, and each time the end of the small one is cut off. In pieces each sum stays small until the end. NumPy adds a long row in pieces for the same reason. narry normally adds in NumPy's order, to give NumPy's last digits, so another order is a decision. Pietro, narry's author, had said yes to another last digit for long sums on a GPU, and [decision 0123](../../decisions/#0123-on-a-gpu-a-product-is-made-in-blocks-and-a-long-one-in-pieces), one of the project's numbered records, says the same
 for long products.
 """
 nbNote("""
-The new test compares 120 products of random shapes with the plain kernel: vectors, stacks, tables transposed, reversed, or read every second row. It passes with both compilers, and on Nimony it said `850 compiled` where Nim said `582`. Some kernels were compiled again each time they were used.
+The new test compares 120 products of random shapes with the plain kernel: vectors, stacks, tables transposed, reversed, or read every second row. It passes with both compilers, Nim 2 and Nimony, the new one. But the tests of the GPU also count the kernels they compile, and on Nimony they said `850 compiled` where on Nim they said `582`. Some kernels were compiled again each time they were used.
 
-A kernel is found again by its name. Nimony keeps a short text inside the variable that holds it, and we had asked for its address in a procedure that was over by the time the address was read. The new names, such as `block 3 4 4`, are short. No answer was wrong, only late. Both compilers say 582 now, and the test counts.
+narry finds a kernel that is already compiled by its name, and hands the address of the name's letters to the C code that looks for it. Nimony keeps a short text inside the variable that holds it, and we had taken that address in a procedure that was over, its variables gone, by the time the address was read. The new names, such as `block 3 4 4`, are short. The C code then compared other letters with the names it had, found none that matched, and the kernel was compiled again. No answer was wrong, only late. Both compilers say 582 now, and the test fails when a kernel is compiled too often.
 """, nkNim, "A short name on Nimony")
 
 nbText: &"""
@@ -237,10 +241,10 @@ nbText: &"""
 
 - `∙` on a GPU works in blocks, for `float32`, `int32` and `uint32`, stacks and views included. A program changes nothing.
 - The plain kernel is still there as the check. `gpuPlainProducts(true)` brings it back.
-- A product with a small answer and 1,024 steps or more is added in pieces: decision 0123.
+- A product with a small answer (4,096 numbers at most) and 1,024 steps or more is added in pieces: decision 0123.
 - Next is a model that learns on the GPU, and its two products are ready.
 
-Not checked: graphics cards of NVIDIA and AMD, and a Mac that is not shared. On Linux, where a processor plays the GPU, blocks are {times(narry["linux|" & side1024].plain, narry["linux|" & side1024].blocks)} times faster than before at side 1,024.
+Not checked: graphics cards of NVIDIA and AMD, and a Mac that is not shared. On our Linux machine, where there is no GPU and a driver runs the kernels on the processor, blocks are {times(narry["linux|" & side1024].plain, narry["linux|" & side1024].blocks)} times faster than before at side 1,024.
 
 ## Sources
 

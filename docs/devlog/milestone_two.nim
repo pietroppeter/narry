@@ -50,8 +50,13 @@ nbText: &"""
 
 **M2 · {milestone("M2").title}.** {milestone("M2").proof}
 
-It is the end of phase 1, which the handoff from Nim Go Wild described as "the smallest array
-that a real estimator can stand on". This post does the three things a phase now ends with
+narry is an array library for Nim. It has to work in three ways, which we call the three targets: Nim 2 compiles it to C or to
+JavaScript, and Nimony, the new Nim compiler, compiles the same source. A unit in the last place is the distance between a
+float and the next one that exists.
+
+The milestones are numbered from phase 0, the preparation, which ended with M1. So M2 is the end of phase 1. The handoff from Nim Go Wild, the notes that an earlier experiment left for narry, described the goal of
+this phase as "the smallest array that a real estimator can stand on". An estimator is a model that learns from data, as in scikit-learn.
+This post does the three things a phase now ends with
 ([decision 0042](../../decisions/)): it shows the milestone, it looks back at the phase, and
 it asks whether the split into phases still holds.
 
@@ -81,9 +86,12 @@ proc logisticGradient*(X, y, w: Array): Array =
   result = X.T ∙ (p - y) / shape(y)[0]
 ```
 
-NumPy computed the same four, and a fifth (one step of gradient descent), on the same
+`∙` is narry's matrix product, Python's `@`. NumPy computed the same four, and a fifth (one step of gradient descent), on the same
 numbers, and its answers are kept in a file, bit for bit. The code below reads that file,
-computes each formula with narry on every backend, and compares.
+computes each formula with narry on every backend, and compares. A backend is the part of narry that stores the numbers and computes
+with them. There are two: `bkCpu` computes at once, and `bkTape` records the operations and runs them when the numbers are read.
+`canFail` marks a procedure that may raise an error. The fifth formula writes into an array, so it is skipped on a backend whose
+arrays cannot be written to (`capIndexed`). Both backends can.
 """
 
 nbCode:
@@ -120,7 +128,7 @@ This page is built by Nim 2, so what runs above is the C target. The same compar
 all the formulas, runs on Nimony and on JavaScript in CI on every push
 (`tests/test_formulas.nim`). A formula with a matrix product, an `exp` or a `log` in it may
 differ from NumPy by up to four units in the last place, because NumPy computes those three
-with code of its own or borrowed; the tolerance is written in the case, and the measurement behind it is in the post
+with code of its own or borrowed. The file with NumPy's answers says how much is allowed for each formula, and the measurement behind it is in the post
 [How array formulas are written](../how-array-formulas-are-written/).
 """, nkDone, "What was checked, and where")
 
@@ -154,7 +162,8 @@ nbCode:
 
 nbText: """
 "The same" has one limit. Uniform floats, whole numbers, shuffles and choices are NumPy's bits
-on the three targets: the referee compares them case by case. Normal and exponential draws go through a logarithm, and each target has its own. With 100,000 draws of each kind:
+on the three targets: the referee, our program that compares narry with NumPy's stored answers, checks them case by case. Normal and exponential draws go through a logarithm, and each target has its own.
+So on JavaScript and on Nimony some of these draws differ from NumPy's in their last bits. With 100,000 draws of each kind:
 """
 
 block:
@@ -198,7 +207,9 @@ nbCode:
 nbText: &"""
 ## What phase 1 built
 
-{one.done} of the {one.steps.len} steps of the phase are done. Each shipped with a post.
+{one.done} of the {one.steps.len} steps of the phase are done. Each shipped with a post. The last one, this milestone, was added after the {movedOut.len} had moved out.
+In the first title, *concepts* are Nim's way to list what a type must have, and a *capability* is one thing that a backend can do, such as
+adding or sorting.
 """
 
 block:
@@ -209,10 +220,11 @@ block:
   nbText: table
 
 nbText: &"""
-Around them: {that["posts"].getInt} posts, {that["records"].getInt} decision records, a user guide whose examples run on
-the three targets, a Reference made from the source, and {that["core_done"].getInt} of the {that["core"].getInt} names of
-the standard's core done on the coverage map, with {that["core_started"].getInt} more started (most of those
-wait only for complex numbers).
+Around them, the project now has {that["posts"].getInt} posts, {that["records"].getInt} decision records, a user guide whose examples run on
+the three targets, and a Reference made from the source. narry follows the Array API standard, which says what functions an array library
+has. Its core is {that["core"].getInt} names, the standard without its two extensions. The [coverage map](../../coverage/) is the page that lists them.
+{that["core_done"].getInt} are done: they return NumPy's values on the three targets. {that["core_started"].getInt} more are started: they do so for a part of what the
+standard asks, and most of them wait only for complex numbers.
 
 ## Looking back
 
@@ -222,16 +234,19 @@ wait only for complex numbers).
   written, so every step after it had something to be wrong against. No step argued about
   what the right answer was.
 - **Every step shipped with its post**, and the posts carried the decisions: Pietro judged
-  the design of `Array` from the code on the page, not from a description of it.
-- **The side quests found real things.** *Are smaller strides faster?* and *What does
-  `a + b * c` cost?* were detours, and both ended as measurements that steps of phase 2 now
-  start from.
+  the design of `Array` from the code on the page, not from a description of it. Reading [that post](../one-array-two-backends/), he asked
+  where the list of an array's operations had gone, and the post now answers.
+- **The side quests found real things.** A side quest is a post beside the main work: something interesting and playful done with the library, or a piece of
+  the history of arrays. [Are smaller strides faster?](../are-smaller-strides-faster/) and [What does
+  `a + b * c` cost?](../what-does-a-plus-b-times-c-cost/) were detours. The first measured how much time a loop
+  loses when it jumps through memory, and the second how much a formula loses because each operation makes a new array. Steps of phase 2 now start
+  from these measurements.
 - **The checks stayed fast.** The tests on the three targets and the pages take about a
   minute in CI.
 
 ### What was messy, and why
 
-**The phase grew while it ran.** This is every step that was ever in phase 1, in the order
+**The phase grew while it ran.** This is every step that was ever in phase 1, by its short name on the roadmap, in the order
 it was added, and where it is now.
 """
 
@@ -252,35 +267,35 @@ meaning "what the milestone needs" and came to mean "what we are doing now".
 
 **A decision on syntax was proposed before its research.** The step *Operators and brackets*
 proposed `@` for the matrix product, as Python has it. Pietro asked how other libraries spell
-it; that became the research step *How array formulas are written*, which read eleven
-libraries and typed 34 real formulas, and the answer changed to `∙` with `matmul` beside it
+it; that became the research step *How array formulas are written*, which compared the spelling in NumPy, the standard, and six other
+libraries and languages, and typed 34 real formulas. The answer changed to `∙`, with `matmul` beside it for who cannot type `∙`
 (decision 0029). The order should have been the other way round.
 
 **One step became a bucket.** *Faster loops, and what is left* collected whatever a step did
 not finish: by the end it held speed, missing functions, a doc comment and a way of printing.
 A step that holds everything cannot be claimed, sized or finished.
 
-**Threads met in the same files.** Several threads worked at once, and all of them edit the
+**Threads met in the same files.** Several threads, each the conversation of one agent, worked at once, and all of them edit the
 roadmap: `docs/data/roadmap.json` has {history["roadmap_versions"].getInt} versions on `main`
-in a day and a half. Decision numbers and devlog letters were given out up front after two
-collisions, which worked, and left gaps: the records go up to {that["last_record"].getStr} and there are {that["records"].getInt}.
+in a day and a half. Every decision record has a number, and posts of one day have a letter each, and twice two threads took the same one. After that we
+gave each thread its numbers and letters before it started. This worked, and left gaps, because not every number that was given out was used: the records go up to {that["last_record"].getStr} and there are {that["records"].getInt}.
 How many merges had a conflict was not counted.
 
 **The milestone had no owner.** It was a row in a table. Nobody was asked to show it, so
-nobody noticed how far the phase had drifted from it until Pietro did.
+nobody noticed how far the phase had drifted from it until Pietro, narry's author, did.
 
 ### What Pietro decided
 
 The [human decisions](../../human-decisions/) keep a record of what he decided. In phase 1 there
-are {decided.count(phase = 1)}, and {decided.count(phase = 1, weight = dwOwn)} of them were his own: not a tap on what was recommended. The post
+are {decided.count(phase = 1)}, and {decided.count(phase = 1, weight = dwOwn)} of them were his own: decided in his words, with no option offered or against the ones offered. The post
 [The human decisions](../the-human-decisions/) reads them one by one. For this look back the
-useful part is what he had to say because no rule said it: *this phase has too much in it*,
+useful part is what he had to say because no rule said it. In short, three examples: *this phase has too much in it*,
 *how do others spell this?*, *does the milestone get its own step?* Each is now a rule, so
 that he does not have to say it twice.
 
 ## What changes
 
-The last two rules are new with this post. The others were added as the problems were met.
+The rules for the agents are in the repository, in `AGENTS.md`. The last two rules here are new with this post. The others were added as the problems were met.
 
 | What was messy | The rule |
 | --- | --- |
@@ -293,16 +308,16 @@ The last two rules are new with this post. The others were added as the problems
 ## The split into phases
 
 The road has five phases left. Does the split still hold, now that one phase of building is
-behind us?
+behind us? The table names the milestone that each phase ends with.
 """
 
 block:
   var table = "| Phase | What it proves | Still right? |\n| --- | --- | --- |\n"
   for (id, verdict) in {
       "2": "Yes. Its [plan](../the-plan-for-phase-2/) is written.",
-      "3": "Yes. It needs the core of the standard, and perhaps little of linear algebra. Should it come before it? See the question below.",
-      "4": "Yes, but how far to go depends on who calls it: see the question below.",
-      "5": "Yes, and half a question lighter: a program can already bring its own backend, since phase 1.",
+      "3": "Yes. It needs the core of the standard, and perhaps little of linear algebra. Should it come before linear algebra? See the question below.",
+      "4": "Yes, but how much of it to build depends on which functions our own programs turn out to call: see the question below.",
+      "5": "Yes, and a part of its work is done: since phase 1, a program can already bring its own backend.",
       "6": "Yes. It waits for all the others."}:
     let p = phase(id)
     let before = outlineOf24December(id)
@@ -313,14 +328,14 @@ block:
   nbText: table
 
 nbNote("""
-One phase builds linear algebra and Fourier transforms, and is next on the roadmap. Another writes a scikit-learn estimator
+After phase 2, one phase builds linear algebra and Fourier transforms, and is next on the roadmap. Another, the usage phase, writes a scikit-learn estimator
 and a piece of SciPy with the library. Neither needs the other to be finished: the regression
-above learned with products only, and scikit-learn's own uses an optimiser that is made of
+above learned with matrix products only, and scikit-learn's own uses an optimiser that is made of
 products too.
 
-If using it came first, it would tell the other which decompositions somebody really calls. That
-answers a question linear algebra leaves open: build all of them, slowly, or only the ones in use.
-The cost: the extensions of the standard would be complete later, and the piece of SciPy
+If the usage phase came first, we would learn from it which decompositions (ways to split a matrix into simpler ones) somebody really calls. That
+answers a question that the phase of linear algebra leaves open: build all of them, in versions that are correct and slow, or only the ones in use.
+The cost: the extensions of the standard, which are linear algebra and Fourier transforms, would be complete later, and the piece of SciPy
 would have to be one that needs no decomposition.
 
 We lean towards using the library first. The order stays as it is until Pietro says, and
@@ -335,10 +350,12 @@ nbText: """
 ## What this changes for narry
 
 - Milestone M2 is reached, and shown on a page that is rebuilt on every push. Its text on the
-  [roadmap](../../roadmap/) now says what is true of normal draws on each target.
+  [roadmap](../../roadmap/) used to promise NumPy's random numbers bit for bit. That is not true of normal draws everywhere, so it now says how far
+  they are on each target.
 - Two rules are new in AGENTS.md: no step collects leftovers, and numbers and letters are
   given with the task.
-- Phase 5 loses an open question: the set of backends is open.
+- Phase 5 loses an open question. It asked whether the set of backends opens there or earlier, and the answer is earlier: since the step
+  *An open set of backends*, a program can add its own backend to narry's.
 
 ## Sources
 

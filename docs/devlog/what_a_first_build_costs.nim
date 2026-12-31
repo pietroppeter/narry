@@ -69,12 +69,12 @@ proc extra(way: string): string =
   $int(round(d[d.len div 2]))
 
 nbNote(&"""
-- **The first `-d:release` build of a five line program took {s(first("before release"))} seconds, and takes {s(first("now release"))} now**, on four cores. No loop in C got slower, and no answer changed. In a browser every loop did, until the same evening: *What the bridge costs* says why.
-- **One C file was the wait.** The CPU backend's loops were in it, all of them, so one core worked for {s(big["seconds"].getFloat)} seconds while three had nothing to do. They are nine files now.
-- **About {s(vectoriser)} of those seconds are the C compiler looking for loops that can do several numbers at a time.** They are well spent: without that, the backend is slower.
+- **The first `-d:release` build of a five line program took {s(first("before release"))} seconds, and takes {s(first("now release"))} now**, on four cores. The typical operation is as fast as before in C, and no answer changed. In a browser the loops did get slower. That was found and repaired the same evening, and the section *What the bridge costs* says why.
+- **One C file was the wait.** All the loops of the CPU backend, the part of narry that stores the arrays and computes with them, were in it. So one core worked for {s(big["seconds"].getFloat)} seconds while three had almost nothing to do. The loops are in nine files now.
+- **About {s(vectoriser)} of those seconds are the C compiler looking for loops that can do several numbers at a time.** They are well spent: with the C compiler set one level lower, nearly half of the operations are more than 15% slower.
 - **Only the first build costs this.** After an edit it is about two seconds, before ({s(edit("before release"))}) and now ({s(edit("now release"))}).
-- **The backend is also a static library**, of {mb(measured["library release"]["size"])} MB. A program linked to it builds in {s(first("linked release"))} seconds the first time, on Nim, and the same file serves Nimony and C.
-- **The bridge costs about {extra("linked")} billionths of a second a call**, and half of that is C's own way to hand out memory.
+- **The backend is also a static library**, of {mb(measured["library release"]["size"])} MB. A program linked to it builds in {s(first("linked release"))} seconds the first time, on Nim, and the same file serves Nimony, the new Nim compiler, and C.
+- **The bridge, the C interface between a program and the library, costs about {extra("linked")} billionths of a second a call**, and half of that is C's own way to hand out memory.
 """, nkDone, "What we found")
 
 nbText: &"""
@@ -95,7 +95,7 @@ echo sum(x)
 
 Nim does not write machine code. It reads your program and every module it imports, writes a file in C for each module, and hands the files to a C compiler, here gcc. A last tool, the linker, puts the pieces together.
 
-- **Nim's own part** takes {s(builds["nim alone"]["first"].getFloat)} seconds: reading, checking, and writing {old.len} files in C.
+- **Nim's own part** takes {s(builds["nim alone"]["first"].getFloat)} seconds: reading, checking, and writing {fresh.len} files in C.
 - **The C compiler's part** is the rest. It takes the files one by one, as many at a time as the machine has cores.
 - **The next build is short** because Nim keeps the pieces. Only the files that came out different are compiled again, and after an edit of your program that is one small file.
 
@@ -110,9 +110,9 @@ real build is a little less tidy.
 nbText: &"""
 ## One file, one core
 
-The slow file was the CPU backend, {formatFloat(big["source"].getFloat / 1e6, ffDecimal, 1)} MB of C. Its loops are written once in Nim, and a template writes each out for every dtype and every operation, so that nothing is asked inside a loop. That is why they are fast, and it is also a lot of C.
+The slow file was the CPU backend, {formatFloat(big["source"].getFloat / 1e6, ffDecimal, 1)} MB of C. Its loops are written once in Nim, and a template writes each out for every operation and every *dtype* (the type of an array's numbers, such as `float64`), so that a loop never has to ask which dtype or operation it is for. That is why the loops are fast, and it is also a lot of C.
 
-A C compiler works on one file with one core. {s(big["seconds"].getFloat)} seconds for that file was the shortest any build could be, on any machine, however many cores it had.
+A C compiler works on one file with one core. So no build on this machine could be shorter than the {s(big["seconds"].getFloat)} seconds of that file, however many cores it had.
 
 The cure is dull: more files. The loops moved to modules of their own, by family, and Nim writes a C file for each.
 
@@ -126,9 +126,9 @@ The cure is dull: more files. The loops moved to modules of their own, by family
 
 All the files together take the C compiler {s(all(fresh))} seconds, and {s(all(old))} before. The work is much the same. It is only that four cores can now share it.
 
-One thing to watch: a generic procedure, one with a `[T]`, is compiled in the file that *calls* it. So what a file hands to the others has to be a procedure without a `[T]`, or the loops go back where they came from.
+One thing to watch: a generic procedure, one with a `[T]`, is compiled in the file that *calls* it. So what a file hands to the others has to be a procedure without a `[T]`, or the loops go back where they came from. This is such a procedure, from the file for sums, products and largest numbers. It has no `[T]`: it looks at the dtype, and calls the generic loops from inside its own file:
 
-""" & codeOf("src/narry/backends/cpu/folds.nim", "foldNumbers") & &"""
+""" & codeOf("folds_that_day.nim", "foldNumbers") & &"""
 
 ## Where the seconds of that file go
 
@@ -147,7 +147,7 @@ is about {s(vectoriser)} of the {s(big["seconds"].getFloat)} seconds.
 
 Could we ask for less? We timed the whole benchmark with the backend at `-O2`. On arrays of a thousand items {slowed} of {levels["-O3"].len} operations were more than 15% slower, and `sign` took {signSlower} times as long. A program is built a few times and its loops run for years, so the level stays.
 
-**Without `-d:release`** the first build takes {s(first("now debug"))} seconds, and took {s(first("before debug"))}. While you write a program, that is the build to use, and the time to wait for is only the first.
+**Without `-d:release`** the first build of the small program takes {s(first("now debug"))} seconds, and took {s(first("before debug"))}. While you write a program, that is the build to use: after the first, a build takes {s(edit("now debug"))} seconds.
 
 In the tables *release* is a build with `-d:release` and *debug* one without. The times on Nimony are of its usual build, which asks the C compiler for less.
 
@@ -162,7 +162,7 @@ In the tables *release* is a build with `-d:release` and *debug* one without. Th
 
 ## The backend as a library
 
-The other way not to wait is to compile the loops once and never again. A **static library** is a file of machine code that the linker copies into your program. [Decision 0003](../../decisions/) has wanted one since the first day, reached through C, because C is what every language can
+The other way not to wait is to compile the loops once and never again. A **static library** is a file of machine code that the linker copies into your program. [Decision 0003](../../decisions/), one of the numbered records of the choices made for narry, has asked for one since the first day, reached through C, because C is what every language can
 call, and because a library made by Nim 2 can then serve a program made by Nimony.
 
 ```sh
@@ -182,18 +182,18 @@ The program does not change. The first command takes {s(measured["library releas
 
 ### Where to cut
 
-Everything above the backend stays in the program: the functions of the standard, the brackets, the operators, which dtype two arrays become. All of that ends in a few requests to a backend, such as *add these two*, *sum over these axes*, *read this in another shape*. Those requests are the C interface, one function
-for each. This is the whole of the one that adds:
+Everything above the backend stays in the program: the functions of the Array API standard, which narry follows, the brackets, the operators, which dtype two arrays become. All of that ends in a few requests to a backend, such as *add these two*, *sum over these axes*, *read this in another shape*. Those requests are the C interface, one function
+for each. This is the whole of `narry_binary`, the function that adds two arrays. It does every other operation on two arrays too: `op` is the number of the operation. `turn` lets one thread in at a time and keeps the message of an error. A `Handle` is how the program names an array of the library: `at` finds the array of a handle, and `give` makes a handle for the answer.
 
-""" & codeOf("src/narry/capi.nim", "turn", "narry_binary") & &"""
+""" & codeOf("capi_that_day.nim", "turn", "narry_binary") & &"""
 
-And this is what the program calls instead of the loop:
+And this is what the program calls instead of the loop. `h` is the handle of an array, and `taken` makes an array of the handle that comes back, or raises the error:
 
 ```nim
 proc binary*(op: BinaryOp; a, b: CpuArray): CpuArray = taken(narry_binary(cint(ord(op)), h(a), h(b)))
 ```
 
-The module with those has the names of the CPU backend, so the rest of narry does not know which of the two it got. That is also the proof: **the whole suite of tests runs against the library**, on Nim and on Nimony, with NumPy's values as the referee.
+The module with these procedures, `linked.nim`, has the same names as the CPU backend, so the rest of narry does not know which of the two it got. That is also the proof: **the whole suite of tests runs against the library**, on Nim and on Nimony, with NumPy's values as the referee.
 
 ### Two runtimes in one program
 
@@ -204,37 +204,37 @@ The two never share an object. The program holds a handle, which is an address i
 
 ### Memory that is already there
 
-A program in C, or in Python, has its numbers in memory of its own. Copying a million of them only to add them up is a waste, so an array can **borrow**: here is the address, this is the dtype and the shape, and call me when nobody reads it any more.
+A program in C, or in Python, has its numbers in memory of its own. Copying a million of them only to add them up is a waste, so an array can **borrow**: here is the address, this is the dtype and the shape, and call me when nobody reads it any more. In this line of C, `NULL` says that the numbers lie in reading order, `1` that narry may write into them, and `give_back` is the function to call at the end, with `owner`:
 
 ```c
 narry a = narry_borrow(NARRY_FLOAT64, 2, shape, NULL, numbers, 1, give_back, owner);
 ```
 
-For this we changed what a buffer is. Its numbers were a Nim `seq`, and a `seq` keeps a note of its own before the first number: how much room there is. On memory of somebody else there is no place for that note. So on C a buffer now has the address, the length and, when the memory is lent, whom to tell.
+For this we changed what a buffer is. Its numbers were a Nim `seq`, and a `seq` keeps a note of its own before the first number: how much room there is. On memory of somebody else there is no place for that note. So on C a buffer is now a plain piece of memory, also when narry makes it: the address, the length and, when the memory is lent, whom to tell.
 Small arrays are as fast as they were.
 
 ### Several threads
 
-A view and its array share a count of who reads them, and two threads that change a count at once lose one. So the library lets one call in at a time, and the others wait at a lock, as [nimaki does](https://github.com/pietroppeter/nimaki). Four threads that share an array, make views of it, borrow memory and fail on purpose, twelve thousand
+A view and its array share a count of who reads them, and two threads that change a count at once lose one. So the library lets one call in at a time, and the others wait at a lock, as [nimaki does](https://github.com/pietroppeter/nimaki), our library that draws diagrams. Four threads that share an array, make views of it, borrow memory and fail on purpose, twelve thousand
 rounds in all, give the right answers, and [valgrind](https://valgrind.org/) finds no memory lost and none used after it was given back.
 
 ## What the bridge costs
 
-We built the benchmark's program with the library and from source, and let them take turns. Each number is the middle one of {cases(10).len} operations:
+We built the benchmark's program with the library and from source, and let them take turns. Each number is the middle one of {cases(10).len} operations, and less is better:
 
 | time beside a build from source | 10 items | 1,000 | a million |
 |---|---:|---:|---:|
 | from source, with C's `malloc` | × {x("malloc", "source", 10)} | × {x("malloc", "source", 1000)} | × {x("malloc", "source", 1000000)} |
 | **with the library** | × {x("linked", "source", 10)} | × {x("linked", "source", 1000)} | × {x("linked", "source", 1000000)} |
 
-A call through the bridge takes about {extra("linked")} ns more than one inside the program: `a + b` on ten items goes from {call("source", "elementwise: a + b")} to {call("linked", "elementwise: a + b")} ns. The first row says where {extra("malloc")} of them come from. A Nim program has its own store of memory, which is quicker than C's `malloc` for small pieces. The library cannot use it: Nim's store
-belongs to a thread, and here an array may be given back by a thread that Nim has never seen. What remains is the lock, the handle and the call.
+A call through the bridge takes about {extra("linked")} ns more than one inside the program: `a + b` on ten items goes from {call("source", "elementwise: a + b")} to {call("linked", "elementwise: a + b")} ns. About {extra("malloc")} of them come from C's `malloc`. A Nim program has its own store of memory, which is quicker than `malloc` for small pieces; the first row of the table is the program from source made to use `malloc` in its place. The library cannot use it: Nim's store
+belongs to a thread, and here an array may be given back by a thread that Nim has never seen. What remains is the lock, the handle and the call, which we did not time one by one.
 
-On a million items most operations cost the same. {slower(1000000)} of {cases(1000000).len} take more than 15% longer, and which ones changes from one run to the next: C's `malloc` gives large pieces back to the system and asks for them again. One has a reason of its own, `arange`, {arange} times slower: it makes its numbers in the program, and the library copies them.
+On a million items most operations cost the same. {slower(1000000)} of {cases(1000000).len} take more than 15% longer, and which ones changes from one run to the next: C's `malloc` gives large pieces back to the system and asks for them again, so the time of an operation also depends on what was given back before it. One has a reason of its own, `arange`, {arange} times slower: it makes its numbers in the program, and the library copies them.
 
-And the split of the file? The program from source beside version 0.1.2: × {x("source", "before", 10)} on ten items, × {x("source", "before", 1000)} on a thousand, × {x("source", "before", 1000000)} on a million. Nothing was lost.
+And the split of the file? The time of the program from source, beside version 0.1.2 with its one file, is × {x("source", "before", 10)} on ten items, × {x("source", "before", 1000)} on a thousand, × {x("source", "before", 1000000)} on a million. So nothing was lost for the typical operation.
 
-**In JavaScript something was, and we had not measured it.** `a + b` went from 2 to 14 ns an item. The new kind of buffer made its numbers with `result = unwritten(n)`, and JavaScript code made by Nim copies a seq that a call hands back, item by item. Every value stayed right, so no test complained. The thread that grew snow crystals in a browser saw it the same evening. It is repaired, and `tests/test_copies.nim` now counts the copies.
+**In JavaScript something was lost, and we had not measured it.** `a + b` went from 2 to 14 ns an item. The split was not the cause: the new kind of buffer made its numbers with `result = unwritten(n)`, and in JavaScript the code that Nim writes for such a line copies the seq that the call hands back, item by item. Every value stayed right, so no test complained. The coding agent that was writing [How snow crystals grow](../how-snow-crystals-grow/), a simulation that runs in a browser, saw it the same evening. The seq is now handed on without the copy, and `tests/test_copies.nim` counts the copies.
 
 ## Which one to use
 
@@ -255,18 +255,18 @@ nbNote """
 nbText: &"""
 ## What was checked, and what was not
 
-- On Linux, with gcc 13: the suite from source on Nim, Nimony and JavaScript; the suite with the library on Nim and on Nimony; a C program, also under valgrind; the Arraymancer backend, and a backend from outside.
+- On Linux, with gcc 13: the suite from source on Nim, Nimony and JavaScript; the suite with the library on Nim and on Nimony; a C program, also under valgrind; and the suite with two other backends in place of the CPU one: Arraymancer, another array library for Nim, and one written outside narry's source, as a user would.
 - **macOS was not tried.** The tool has the commands for it. **Windows is not there**: hiding the names needs another tool.
-- **On Nimony two things differ with the library.** The mathematical functions are then those of C, so the last digit of an `exp` can be another one than Nimony's own. And `oneLoop()` does nothing, because its loop would use Nimony's.
+- **On Nimony two things differ with the library.** The mathematical functions are then those of C, so the last digit of an `exp` can be another one than Nimony's own. And `oneLoop()`, which on Nimony makes one loop of a whole formula, does nothing: its loop would use Nimony's functions beside the library's, and last digits would change.
 - **The times are of one machine**, in the cloud: {measured["machine"]["cores"].getInt} cores, {measured["machine"]["cpu"].getStr}. Each build was run three times, and the middle one counts. `measure.py` and `bridge.py` do it all.
 
 ## What this changes for narry
 
 - The loops of the CPU backend stay in several files, and the working rules say why.
-- A new request to a backend is written in the C interface too. The tests that run with the library notice a missing one.
-- The enums that cross the bridge only grow at their end.
+- A new request to a backend is written in the C interface too. The tests that run with the library do not build when one is missing.
+- The enums that cross the bridge, such as the list of dtypes, only grow at their end, so that a number that means something today keeps its meaning.
 - CI runs the suite with the library on both compilers, on the machines that already run the other variants.
-- [Ready-made libraries in a release](../../roadmap/) are a step of phase 6. The [Python package](../narry-for-python/) has what it was waiting for.
+- [Ready-made libraries in a release](../../roadmap/) are a step of phase 6. The Python package that [narry for Python](../narry-for-python/) plans, still to be made, has the two things it was waiting for: the address of an array's numbers, and one call at a time.
 
 ## Sources
 

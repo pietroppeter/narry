@@ -1,4 +1,4 @@
-## devlog: 25 Dec 2026 AE build.17 | A logistic regression like scikit-learn's | The program this library was started for. It takes scikit-learn's steps, ends at its coefficients, and reads handwritten digits with the same mistakes.
+## devlog: 25 Dec 2026 AE build.17 | A logistic regression like scikit-learn's | The program that narry, an array library for Nim, was started for. It takes scikit-learn's steps, ends at its coefficients, and reads handwritten digits with the same mistakes.
 ## kind: build
 import std/[strutils, strformat, os, json, math]
 import nimib
@@ -12,7 +12,6 @@ import data/a_logistic_regression_like_scikit_learns/[digits, pictures]
 
 nbInit
 nb.usePost()
-nb.builtWith("examples/scipy/special.nim", "The functions between scores and probabilities.")
 nb.builtWith("tests/test_logistic_regression.nim", "The test beside scikit-learn, on the three targets.")
 nb.builtWith("reference/scikit_learn/logistic_regression.nim", "scikit-learn's answers for the nine fits.")
 
@@ -74,9 +73,9 @@ doAssert toInts(answered) == list(told["predictions"]) and model.score(new, trut
 let wrong = toInt(sum(astype(answered != truth, dtInt64)))
 
 nbNote(&"""
-- **It is scikit-learn's fit.** On these digits: the same {model.nIter} steps, the 650 numbers it learns less than {sci(digitsApart * 1.5)} apart, the same answer for all 597 pictures, and so the same {wrong} mistakes.
-- **On the nine small fits kept from scikit-learn** the steps are as many every time, and the coefficients agree within {sci(worst)}. We had asked for 0.000001. It holds on Nim, on Nimony and in JavaScript.
-- **In one place it does better.** scikit-learn says the logarithm of a small probability is minus infinity. Ours gives the number.
+- **It is scikit-learn's fit.** On these digits: the same {model.nIter} steps on the way to the answer, the 640 coefficients less than {sci(digitsApart * 1.5)} apart, the same answer for all 597 pictures, and so the same {wrong} mistakes.
+- **On nine small fits, for which we keep scikit-learn's answers in a file**, the steps are as many every time, and the coefficients agree within {sci(worst)}. Our test allows a millionth of the largest coefficient. It passes on Nim, on Nimony (the new implementation of Nim) and in JavaScript, to which Nim can compile a program too.
+- **In one place it does better.** scikit-learn says that the logarithm of a very small probability is minus infinity. Our regression gives the true logarithm, a finite number.
 - **The library did not have to change.** What was awkward is listed near the end.
 """, nkDone, "What was found")
 
@@ -84,26 +83,30 @@ nbText: &"""
 ## From a row to a class
 
 A regression of this kind gives every class a **score**: each number of the row times a coefficient, added up, plus one number of the class's own, the intercept. The class with the highest
-score is the answer. For ten classes and 64 pixels that is 640 coefficients and 10 intercepts, and `X ∙ coef.T + intercept` is every score of every row.
+score is the answer. For ten classes and 64 pixels that is 640 coefficients and 10 intercepts, and `X ∙ coef.T + intercept` is every score of every row (`∙` is narry's matrix product, NumPy's `@`).
 
-Scores become **probabilities** by taking their exponentials and dividing by the sum. For two classes one score is enough, and the formula is shorter. These functions are SciPy's, and
-are now a module of their own, `examples/scipy/special.nim`:
-{codeOf("examples/scipy/special.nim", "expit", "logExpit", "largest", "logsumexp", "softmax")}
+Scores become **probabilities** by taking their exponentials and dividing by the sum, which is `softmax`. For two classes one score is enough, and the formula is shorter: it is `expit`. `logsumexp` and `logExpit` are for the
+logarithms. The four functions are SciPy's, and are now written with narry in a module of their own, `examples/scipy/special.nim`:
+{codeOf("special_that_day.nim", "expit", "logExpit", "largest", "logsumexp", "softmax")}
 The formulas fit in a line. What `largest` does is what makes them safe: `exp(1000)` is too big for a float, so the largest score of a row is subtracted first, which changes no probability.
 
-**Learning** is to look for the coefficients that make the known classes least surprising. The post [Watch a line learn](../watch-a-line-learn/) explains it from the start, with points you can place. Here it is, for any number of classes:
+**Learning** is to look for the coefficients that make the known classes least surprising. A class is surprising when the model gave it a small probability: the surprise of a row is minus the logarithm of that probability. The post
+[Watch a line learn](../watch-a-line-learn/) explains it from the start, with points you can place. The search needs two things for each set of coefficients it tries: the **loss**, which is the mean surprise plus a penalty, and its
+**slope**, which says how the loss changes with each coefficient. Here they are, for any number of classes:
 {codeOf("regression_that_day.nim", "lossAndSlope")}
 `surprise` is one number for each row. The last part of `value` is the **penalty**, which grows with the square of the coefficients and keeps them small; `alpha` says how much. The intercept is left out of it, as in scikit-learn.
 
 Two details are there because of what we found before:
 
-- The textbook writes the surprise with `log(p)`, and `p` can be 0. That gave NaN in an ordinary fit. `logaddexp(0.0, z) - Y * z` is the same quantity and has no such place. The code above gets it together with the probabilities, from [one exponential](../where-a-fit-spends-its-time/).
+- The textbook writes the surprise with `log(p)`, and `p` can be 0. That gave NaN in [an ordinary fit](../watch-a-line-learn/) of an earlier post, where the minus infinity was multiplied by 0. For two classes `logaddexp(0.0, z) - Y * z` is the same quantity: `logaddexp(0.0, z)` is `log(1 + exp(z))`, computed so that a large `z` does no harm, and a logarithm of 1 or more is never minus infinity. The code above gets it together with the probabilities, from [one exponential](../where-a-fit-spends-its-time/).
 - The slope is `off`, how wrong each probability is, carried back to the coefficients by a matrix product. One line serves two classes and ten.
 
-**Fitting** checks what it was given, counts the classes and hands the walk to [the optimiser](../an-optimiser-beside-scipys/):
+**Fitting** checks what it was given, counts the classes and leaves the search to [the optimiser](../an-optimiser-beside-scipys/), `lbfgs`. It starts from zeros and goes step by step to where the loss is lower, in directions that it works out from the slopes of its last steps. At each turn of the loop
+below, `w.x` has the coefficients it wants to try, and `w.tell` gives it the loss and the slope there:
 {codeOf("regression_that_day.nim", "fit")}
 `uniqueInverse` turns classes such as 10, 20, 30 into 0, 1, 2. Comparing that column with `arange` gives `Y`, a column for each class.
-For two classes, one column is enough. The settings of the optimiser (`ftol`, 50 looks) are the ones scikit-learn passes to SciPy, since other ones would stop somewhere else.
+For two classes, one column is enough. The settings of the optimiser are the ones scikit-learn passes to SciPy, since other ones would stop somewhere else: `ftol` stops it when a step hardly lowers the loss, and `maxls` lets it try at most
+50 places along one direction.
 
 ## Beside scikit-learn
 
@@ -122,7 +125,7 @@ doAssert closer.converged and closerApart < 1e-4 and changed <= 3
 
 nbText: &"""
 *Apart* is the largest difference from scikit-learn's numbers. The last column is the largest from the true lowest point, found with 50 digits: both programs stop well before it, at the same place,
-because the default tolerance says so. This is how [decision 0069](../../decisions/) compares a fit.
+because the default tolerance says so, or, for the last fit, the limit of three steps. This is how [decision 0069](../../decisions/), one of the numbered records of our choices, compares a fit that converged.
 
 Does stopping early matter? We fitted the digits again with a tolerance ten thousand times smaller. It took {closer.nIter} steps instead of {model.nIter}, and scikit-learn {told["closeSteps"].getInt}: on so long a walk
 the last bits of each sum add up, and the two part ways a little, by {sci(closerApart)} at the end. Of the 597 answers, **{changed}** changed, and {toInt(sum(astype(closer.predict(new) != truth, dtInt64)))} are wrong where {wrong} were.
@@ -184,12 +187,12 @@ nbHowMade """
 nbText: &"""
 To us they are plainly 1s. But a regression does not see a stem and a flag: it adds up pixels, one by one, and a shape moved one column to the right is another set of pixels.
 
-The mistakes are also close together: all but one are between places {onesAsNines[1]} and {onesAsNines[^1]} of the 597. And scikit-learn's notes say that the pictures come from 13 people. Perhaps most are by one hand that the first 1200 did not have; the
+These {onesAsNines.len} mistakes are also close together: all but one are between places {onesAsNines[1]} and {onesAsNines[^1]} of the 597. And scikit-learn's notes say that the pictures come from 13 people. If each person's pictures follow one another in the file, perhaps most of these are by one hand that the first 1200 did not have; the
 file does not say who wrote what.
 
 ## The one place where it differs
 
-A score far below zero is a very small probability. Six points are enough to show it:
+A score far below zero is a very small probability, and there scikit-learn's logarithm and ours can differ. Six points are enough to show it:
 """
 
 nbCode:
@@ -205,10 +208,10 @@ doAssert saysAt(60.0) == "-inf" and saysAt(1000.0) == "-inf"
 doAssert abs(parseFloat(saysAt(30.0)) - toFloat(small.predictLogProba(far)[1, 0])) < 1e-4
 
 nbText: &"""
-scikit-learn answers {parseFloat(saysAt(2.0)):.4f}, {parseFloat(saysAt(30.0)):.4f}, and then `-inf` twice, with a warning. For two classes it computes one probability and takes the other as `1 - p`. When `p` is
+For the same four rows, `far`, scikit-learn answers {parseFloat(saysAt(2.0)):.4f}, {parseFloat(saysAt(30.0)):.4f}, and then `-inf` twice, with a warning. For two classes it computes one probability and takes the other as `1 - p`. When `p` is
 so near 1 that a float cannot tell them apart, the other is 0, and its logarithm minus infinity. It matters to whoever adds up logarithms of probabilities: a single such row makes the sum infinite.
 
-Ours never subtracts from 1. The score of the first class is the second's with the sign changed, so each is computed by itself:
+Ours never subtracts from 1. The score of the first class is the second's with the sign changed, so each probability, and each logarithm, is computed from its own score:
 {codeOf("regression_that_day.nim", "predictProba", "predictLogProba")}
 
 ## Settings, and what was learnt
@@ -221,8 +224,8 @@ nbCode:
   echo compiles(logisticRegression().fit(X, y).predict(new))
 
 nbNote("""
-[Decision 0078](../../decisions/) says it, for this model and for the next ones: settings and fitted model are two types. The line `logisticRegression().fit(X, y).predict(new)` reads as in Python. What
-changes for a Python user is that `model.fit(X, y)` alone on a line does not compile: it is `let fitted = model.fit(X, y)`. The other way is scikit-learn's, one object that `fit` changes.
+We proposed it as [decision 0078](../../decisions/), for this model and for the next ones: settings and fitted model are two types. The line `logisticRegression().fit(X, y).predict(new)` reads as in Python. What
+changes for a Python user is that `model.fit(X, y)` alone on a line does not compile: it is `let fitted = model.fit(X, y)`. The other way is scikit-learn's, one object that `fit` changes. We asked Pietro, narry's author.
 
 **Pietro's answer**, 25 December 2026: yes. It is a decision about an example, not about the library, so it now stands in a section of its own on the page [Decisions](../../decisions/#the-examples).
 """, nkQuestion, "For Pietro: does fit give back a new object?")
@@ -231,28 +234,28 @@ nbText: &"""
 ## What the library lacked, or made awkward
 
 - **Classes with names.** `"cat"` and `"dog"` cannot be in an array, so `y` is numbers or bools, and the names stay in a list beside it. scikit-learn takes them as they are.
-- **Every new array must be told where it lives**: `zeros(@[k], backend = backend(X))`. Leave it out, and the program works on the default backend, and on another fails with *move one of them first*.
-- **`asarray(x, bkTape)` does not compile**, because the second place is the dtype. It is `backend = bkTape`, and the message lists every other way to call `asarray`.
-- **`include narry/compat/canfail`** again, for a program that should compile on Nimony both ways. The optimiser had found it too.
-- **`expit`, `logsumexp`, `softmax`** were written here for the third time. They are SciPy's and not the standard's, so they are an example now, not a part of the library.
+- **Every new array must be told where it lives**, that is, its *backend*, which holds the numbers and computes with them: `zeros(@[k], backend = backend(X))`. Leave it out, and the program works when `X` is on the default backend. When `X` is on another, the program stops, and the error says that the two arrays are on different backends: *move one of them first*.
+- **`asarray(x, bkTape)` does not compile**, because the second place is the dtype. It is `backend = bkTape` (the backend that records operations and runs them later), and the compiler's message lists every other way to call `asarray`.
+- **A program needs `include narry/compat/canfail`** when it should compile on Nimony both when failures raise and when they stop the program. Nimony wants a mark on each procedure that can fail, and that file defines one that is right in both cases. A user should not need a file from the folder `compat`. The optimiser had found it too.
+- **`expit`, `logsumexp`, `softmax`** were written here for the third time. They are SciPy's and not in the Array API standard, the list of functions that narry follows, so they are an example now, not a part of the library.
 
-They go on the list of the [step that closes this phase](../../roadmap/), which gives each a place or a reason to leave it.
+All five points go on a list. The work on narry is planned in phases, and the [step that closes this phase](../../roadmap/) gives each point a place or a reason to leave it.
 
 ## What was checked, and what was not
 
-- The nine fits beside scikit-learn 1.10.0: steps, coefficients, predictions and probabilities, and how far from the lowest point. On Nim, on Nimony and in JavaScript, on both backends.
+- The nine fits beside scikit-learn 1.10.0: steps, coefficients, predictions and probabilities, and how far from the lowest point. On Nim, on Nimony and in JavaScript, on both backends that narry has: the default one and the one that records.
 - The four functions of `special.nim`, on SciPy's answers for ordinary numbers, for 800, for infinities and NaN, on the same targets.
 - The digits when this page is built, on Nim, and once by hand in JavaScript, with the same steps and answers. Not on Nimony, and not on the backend that records.
-- Not written: weights for rows or classes, a warm start, the penalty that sets coefficients to zero (`l1_ratio`), sparse rows, and scikit-learn's other solvers. The answer is always `float64`, where scikit-learn keeps
+- Not written: weights for rows or classes, a warm start (beginning from the last fit), the penalty that sets coefficients to zero (`l1_ratio`), sparse rows, and scikit-learn's other solvers. The answer is always `float64`, where scikit-learn keeps
   `float32` rows in `float32`.
-- That the mistakes are one person's writing is a guess, as it says there.
+- That most of the 1s taken for a 9 are one person's writing is a guess.
 - How long a fit takes is the question of the [next step](../../roadmap/).
 
 ## What this changes for narry
 
 - `examples/scikit_learn/logistic_regression.nim`, `examples/scipy/special.nim`, and `tests/test_logistic_regression.nim`. The step *Where a fit spends its time* can start.
 - [Decision 0078](../../decisions/), accepted, and a section for the examples on the page Decisions.
-- With this and [Many searches at once](../many-searches-at-once/), both halves of milestone M4 have their proof: a piece of scikit-learn and a piece of SciPy.
+- The roadmap's milestone M4 is *It serves scikit-learn and SciPy*. With this and [Many searches at once](../many-searches-at-once/), the post on SciPy's root finder, both halves have their proof: a piece of scikit-learn and a piece of SciPy.
 
 ## Sources
 

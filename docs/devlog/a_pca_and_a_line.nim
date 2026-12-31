@@ -47,11 +47,11 @@ let stopped = testsBefore["sklearn"]["plain"]["failed"].getInt
 doAssert before + stopped == nowPass and nowFail == 0 and tests["oneError"]["failed"].getInt == 2
 
 nbText: &"""
-This phase built linear algebra into narry: ways to take a table of numbers apart and put it together again. The question of this step is whether somebody can *use* it. So we wrote two models of [scikit-learn](https://scikit-learn.org/), the library most people do machine learning with in Python, as a user of narry would write them.
+The work on narry goes in phases, and this one built linear algebra into narry: ways to take a table of numbers apart and put it together again. The question of this step is whether somebody can *use* it. So we wrote two models of [scikit-learn](https://scikit-learn.org/), the library most people do machine learning with in Python, as a user of narry would write them.
 
 - **A PCA** (principal component analysis) looks at rows with many numbers and finds the few directions that tell the rows apart best. Below, 178 wines with 13 measurements each become 178 points on a page, and the three growers who made them can be seen.
 - **A linear regression** draws the straight line that misses a cloud of points least. Below, it goes through 442 people with diabetes.
-- **Both give scikit-learn's answers**, on Nim 2, on Nimony and in JavaScript.
+- **Both give scikit-learn's answers**, on Nim 2, on Nimony (the new Nim compiler) and in JavaScript.
 - **scikit-learn's own tests now all pass on narry.** In [narry for Python](../narry-for-python/) we ran the {nowPass} of its tests that accept another library's arrays. {stopped} stopped, each at a piece of linear algebra we did not have. Now all {nowPass} pass.
 
 ## Thirteen numbers for a wine
@@ -69,7 +69,7 @@ nbCode:
   for row in 0 .. 2: echo X[row, 0 .. 4]
 
 nbText: """
-The first direction it finds holds nearly all of the spread:
+We give the PCA the thirteen numbers as they are and ask for two directions. `explainedVarianceRatio` says how much of the whole spread each one holds. The first holds nearly all:
 """
 
 nbCode:
@@ -80,7 +80,7 @@ nbCode:
 same(careless.explainedVarianceRatio, "rawRatio")
 
 nbText: """
-That looks wonderful and says nothing. Column 12 is proline, an amino acid, and its numbers are around 750, while the acids are around 2. The points are spread along proline because its *unit* is small, and not because it matters more. So each column is first measured in its own terms: how far from the mean of all wines, counted in the usual distance from that mean (the standard deviation). A 1 then means the same in every column.
+That looks wonderful and says nothing. The first direction is nearly all column 12, the last one, since columns are counted from 0. It is proline, an amino acid, and its numbers are around 750, while those of malic acid, for one, are around 2. The points are spread along proline because its *unit* is small, and not because it matters more. So each column is first measured in its own terms: how far from the mean of all wines, counted in the usual distance from that mean (the standard deviation). A 1 then means the same in every column: one usual distance above the mean. We call the table of these numbers `Z`. The PCA of `Z` is the one to look at, and its `transform` gives the place of each wine as the two directions show it:
 """
 
 nbCode:
@@ -132,11 +132,11 @@ The wines on the right have more flavanoids and more phenols, two families of su
 
 ## How a PCA is written
 
-The middle of the cloud is taken out, and then the directions are read off a decomposition. narry has two that will do. The *singular value decomposition*, `svd`, takes the table itself apart. `eigh` takes apart a much smaller table, of how each column goes together with each other column. The second is faster when there are many rows, and can lose half of the digits. scikit-learn takes it when there are ten times more rows than columns, and so do we:
+The middle of the cloud is taken out, and then the directions are read off a decomposition, which writes a table as a product of simpler ones. narry has two whose parts include the directions. The *singular value decomposition*, `svd`, takes the table itself apart, and the directions are the rows of its part `Vh`. `eigh` takes apart a much smaller table, the covariances: how each column goes together with each other column. There the directions are the eigenvectors. The second way is faster when there are many rows, and can lose half of the digits: the covariances are products of the table with itself, and beside the square of a large number the square of a small one is rounded away. This harms the directions with little spread most, and a PCA is asked for the ones with much. scikit-learn takes it when there are ten times more rows than columns, and so do we:
 
 {codeOf("examples/scikit_learn/pca.nim", "fit")}
 
-One line is there for the comparison. A direction and its opposite are the same direction: the picture could be mirrored, and be as right. Which of the two a decomposition gives [depends on the machine](../when-two-decompositions-are-the-same/), and narry leaves it as it falls. scikit-learn decides afterwards, so that the largest part is positive, and `pointed` does the same:
+The line with `pointed` is there for the comparison with scikit-learn. A direction and its opposite are the same direction: the picture could be mirrored, and be as right. Which of the two a decomposition gives [depends on the machine](../when-two-decompositions-are-the-same/), and narry's `svd` and `eigh` leave it as it falls. scikit-learn decides afterwards, so that the largest part, whatever its sign, becomes positive, and `pointed` does the same:
 
 {codeOf("examples/scikit_learn/pca.nim", "pointed")}
 
@@ -144,7 +144,7 @@ One line is there for the comparison. A direction and its opposite are the same 
 
 The second table has 442 people with diabetes: age, sex, body mass index, blood pressure, six measures of the blood, and a number for how far the illness went in the year after. Can that number be guessed from the others?
 
-Start with one, the body mass index. A **linear regression** looks for the straight line for which the misses, squared and added up, are least:
+Start with one, the body mass index. A **linear regression** looks for the straight line for which the misses, squared and added up, are least. A miss is the distance, up or down, between a person's number and the line:
 """
 
 nbCode:
@@ -160,7 +160,7 @@ doAssert abs(line.score(bmi, progress) - theirs["oneScore"].getFloat) < 1e-12
 
 nbSvg linePicture(values(bmi).f, values(progress).f, toFloat(line.coef[0]), toFloat(line.intercept),
   "442 people as points, their body mass index across and how far the illness went upwards, with a line rising through them"),
-  """**One line, 442 people.** Each point of the index adds about ten to the guess. The people are far above and below it, so the index tells something, and far from everything."""
+  """**One line, 442 people.** Each point of the index adds about ten to the guess. The line rises, so the index tells something. The people are far above and below it, so it tells far from everything."""
 
 nbHowMade """
 The code above the picture finds the line, and this draws it:
@@ -170,7 +170,7 @@ The code above the picture finds the line, and this draws it:
 """
 
 nbText: """
-The **score** says how much of the ups and downs the line explains: 1 would be all of them, and 0 is no better than always answering the mean. Here it is about a third. With all ten columns the line becomes a flat surface in eleven dimensions, which nobody can draw, and the code is the same:
+The **score** says how much of the ups and downs the line explains: 1 would be all of them, and 0 is no better than always answering the mean. Here it is about a third. With all ten columns the line becomes a flat surface in eleven dimensions, ten for the columns and one for the guess, which nobody can draw, and the code is the same:
 """
 
 nbCode:
@@ -185,7 +185,7 @@ doAssert abs(plane.score(everything, progress) - theirs["score"].getFloat) < 1e-
 nbText: &"""
 A little over half. (These are the same people it learned from. A fair test asks about people it has not seen.)
 
-The model itself is short, because the [last step](../a-triangle-and-a-least-squares/) wrote `lstsq`, the least squares. What is left is to take the means out before, and to put them back after:
+The model itself is short, because the step of narry before this one, told in [A triangle, and the answer that misses least](../a-triangle-and-a-least-squares/), wrote `lstsq`, which finds the coefficients by least squares. `lstsq` finds only coefficients, for a line that passes through zero. What is left is to take the means out before, and to put them back after, in the number the line starts at (`intercept`):
 
 {codeOf("examples/scikit_learn/linear_regression.nim", "fit")}
 
@@ -194,13 +194,13 @@ The model itself is short, because the [last step](../a-triangle-and-a-least-squ
 nbNote(&"""
 On these two tables everything the page prints and draws is scikit-learn's answer too, checked when the page is built: the numbers agree to {int(floor(-log10(farthest)))} digits.
 
-The tests ask harder questions. 22 small tables (few rows, many columns, columns that repeat each other, a single column) carry scikit-learn's answers and the exact ones, computed with 120 digits. The coefficients and the directions are within 8 roundings of the exact ones, counting how much each table magnifies a rounding. They pass on Nim 2, on Nimony and in JavaScript, on every backend.
+The tests ask harder questions. 22 small tables (few rows, many columns, columns that repeat each other, a single column) carry scikit-learn's answers and the exact ones, computed with 120 digits. A `float64` keeps about 16 digits, and a rounding is an error in the last of them. In some tables so small a change of the numbers given moves the answer a lot, and how much is worked out for each table together with its exact answer. The coefficients and the directions are within 8 roundings of the exact ones, times that. The tests pass on Nim 2, on Nimony and in JavaScript, on every backend of narry (the part that keeps an array's numbers and computes with them).
 """, nkDone, "Checked")
 
 nbText: """
 ## How fast
 
-The time of one fit beside scikit-learn's, both on one processor core. Below 1 narry is faster:
+The time of one fit beside scikit-learn's, both on one processor core. narry is compiled to C here. Below 1 narry is faster:
 """
 
 type SpeedRow = object
@@ -232,11 +232,11 @@ nbFold "The times, in milliseconds":
   nbTable allTimes
 
 nbText: &"""
-On small tables scikit-learn spends most of its time on checks and on Python, and narry has neither. On larger ones the decomposition decides, and LAPACK, the library under scikit-learn, is faster than our `svd`: by about four times for the line through 10,000 rows. Part of that has a known remedy, since a tall table can be reduced to a small one first. It is in the [roadmap](../../roadmap/), in the step on faster linear algebra.
+On small tables scikit-learn spends most of its time on checks and on Python. narry has few checks and no Python. On larger ones the decomposition decides, and LAPACK, the library of linear algebra under scikit-learn, is faster than our `svd`: the whole fit of the line through 10,000 rows takes us about four times as long. The PCA of the same table goes through `eigh`, and there the two are about even. Part of the time that `svd` loses to LAPACK has a known remedy: a table with many rows and few columns can first be turned into a small square one that has the same directions. It is in the [roadmap](../../roadmap/), in the step on faster linear algebra.
 
 ## scikit-learn's own tests, again
 
-A good part of scikit-learn can work on arrays that are not NumPy's, if their library has the functions of the [Array API standard](https://data-apis.org/array-api/latest/). It has tests for that, and *narry for Python* ran them on our arrays, through a small Python package around the library. Then: {before} passed and {stopped} stopped, all at a missing name such as `svd`, `diagonal` or `eigh`. All those names exist now. We gave them to the package and ran the same tests:
+A good part of scikit-learn can work on arrays that are not NumPy's, if their library has the functions of the [Array API standard](https://data-apis.org/array-api/latest/). It has tests for that, and *narry for Python* ran them on our arrays, through a small Python package around the library. That time {before} passed and {stopped} stopped, all because narry had no function of a name they asked for, such as `svd`, `diagonal` or `eigh`. All those functions exist now. We gave them to the package and ran the same tests. The last row is a second run, after a change to the package that is explained below the table:
 
 | | passed | failed |
 |---|---:|---:|
@@ -244,13 +244,13 @@ A good part of scikit-learn can work on arrays that are not NumPy's, if their li
 | **with it** | {tests["oneError"]["passed"].getInt} | {tests["oneError"]["failed"].getInt} |
 | **and with an error of its own for a table without an inverse** | {nowPass} | {nowFail} |
 
-The two that failed at first are worth a look. A Ridge regression solves a system of equations. When the system has no single answer, scikit-learn catches the error and goes another way, through the `svd`. To catch it, it must know *that* error from any other, and Python's libraries give it a name, `LinAlgError`. narry has one kind of error, `ArrayError`, with a sentence that says what happened. That is good to read, and a program cannot act on it without reading the sentence. The package of this post does just that: it looks for the words "has no inverse", which would break on the day somebody rewords them.
+The two that failed at first are worth a look. Both stopped at narry's error for a table without an inverse, which scikit-learn did not recognise. A Ridge regression, a linear regression that keeps its coefficients small, solves a system of equations. When the system has no single answer, scikit-learn catches the error and goes another way, through the `svd`. To catch it, it must know *that* error from any other, and Python's libraries give it a name, `LinAlgError`. narry has one kind of error, `ArrayError`, with a sentence that says what happened. That is good to read, and a program cannot act on it without reading the sentence. The small package that ran these tests does just that, to raise a `LinAlgError`: it looks for the words "has no inverse", which would break on the day somebody rewords them.
 
 {tests["named"]["skipped"].getInt} more tests are skipped, as they were before.
 """
 
 nbNote("""
-Should a program be able to tell "this table has no inverse" from other errors? Python code expects it, and scikit-learn's Ridge is a real case. It could be a kind of `ArrayError`, or a field in it. The question is written into the step `python-package` of the [roadmap](../../roadmap/), which will need an answer. Nothing is decided.
+Should a program be able to tell "this table has no inverse" from other errors? Python code expects it, and scikit-learn's Ridge is a real case. It could be a kind of `ArrayError`, or a field in it. The question is written into the step `python-package` of the [roadmap](../../roadmap/), the one that will make the released Python package and needs an answer. Nothing is decided.
 """, nkQuestion, "An error with a name")
 
 nbText: """
@@ -263,8 +263,8 @@ nbText: """
 
 - `examples/scikit_learn/` has two more models, `pca.nim` and `linear_regression.nim`, tested on every backend.
 - The linear algebra holds up in use. Nothing was missing from the library for these two models, and nothing in it had to be changed.
-- The names of an example's options can clash with the library's on Nimony: `full`, for a full decomposition, was taken for the function `full`. They are `fullSvd` and `autoSolver` here, and the rule is in the [notes for agents](../../agents/).
-- `solveTriangular` and `choSolve`, which the last step wrote as an example, will join the library ([decision 0111](../../decisions/#0111-solving-with-a-triangle-joins-the-library)).
+- On Nimony the options of a program in `examples/`, such as these two models, can clash with the library's names: `full`, for a full decomposition, was taken for the function `full`. They are `fullSvd` and `autoSolver` here, and the rule is in the [notes for agents](../../agents/).
+- One change was decided at the same time, and it is about the step before: `solveTriangular` and `choSolve`, which solve equations with a triangular table and which that step wrote in `examples/`, will join the library. The reasons are in [decision 0111](../../decisions/#0111-solving-with-a-triangle-joins-the-library), one of the numbered records of narry's design choices.
 
 ## Sources
 

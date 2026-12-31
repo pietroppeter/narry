@@ -39,11 +39,11 @@ proc farthest(file: string): float = max(learnt(file).mapIt(parseFloat(it[6])))
 for file in ["linux.txt", "mac.txt"]: doAssert learnt(file).len == 20 and farthest(file) < 1.0e-3
 
 nbNote(&"""
-- **The milestone is reached.** All of narry's tests pass on a GPU, on Linux and on a Mac, on every change. A logistic regression and a PCA learn there and give the answers they give on the processor. [You can run the proof on your own GPU](#the-proof-on-your-gpu).
+- **The milestone is reached.** narry, an array library for Nim that follows NumPy, can now keep its arrays on a GPU. All of its tests pass there, on Linux and on a Mac, on every change. A logistic regression and a PCA learn there and give the answers they give on the processor. [You can run the proof on your own GPU](#the-proof-on-your-gpu).
 - **It pays from some size on.** With 100,000 rows and 8 classes the regression learns about four times faster than on the processor. With 1,000 rows it is much slower.
-- **The same backend runs in a web page**, which was a question and became an answer.
+- **The same backend runs in a web page**, which was a question, left for later, when the phase opened.
 - **The worst mistakes were not in the GPU's code.** They were a clock that flattered us, a compiler that rewrote one line, and ten million lines committed by accident.
-- **For Pietro:** two questions, [near the end](#what-waits-for-pietro).
+- **For Pietro**, narry's author: two questions, [near the end](#what-waits-for-pietro).
 """, nkDone, "In short")
 
 nbText: """
@@ -70,9 +70,9 @@ nbHowMade """
 """ & codeOf("learn.nim", "learnRegression", "learnDirections")
 
 nbText: &"""
-On a Mac's GPU all {learnt("mac.txt").len} are within {farthest("mac.txt") * 1000:.2f} thousandths, and on Linux, where a processor plays the GPU, within {farthest("linux.txt") * 1000:.2f}. The PCA of tables this small asks the GPU for little: the means, and for a tall table one product. The directions themselves are found by the processor, whatever the backend, so there is often no difference at all. The same program on C prints it: `sh tools/gpu.sh r docs/devlog/data/milestone_six/learn.nim`.
+On a Mac's GPU all {learnt("mac.txt").len} differences are within {farthest("mac.txt") * 1000:.2f} thousandths of the largest number. On Linux, where a processor plays the GPU, they are within {farthest("linux.txt") * 1000:.2f} thousandths too. The PCA of tables this small asks the GPU for little: the means, and for a tall table one product. The directions themselves are found by the processor, whatever the backend, so there is often no difference at all. The same program on C prints it: `sh tools/gpu.sh r docs/devlog/data/milestone_six/learn.nim`.
 
-The tables of the proof are small, because they are there to be right and not fast. **The size from which a GPU pays** is another measurement, from the post [A model that learns on a GPU](../a-model-that-learns-on-a-gpu/), on GitHub's Mac, in milliseconds:
+The tables of the proof are small, because they are there to be right and not fast. **The size from which a GPU pays** is another measurement, from the post [A model that learns on a GPU](../a-model-that-learns-on-a-gpu/), on GitHub's Mac, in milliseconds, so lower is faster:
 
 | Model | Rows and columns | Processor | GPU |
 | --- | --- | ---: | ---: |
@@ -89,28 +89,28 @@ The regression with 8 classes is level at 10,000 rows and faster from there. Wit
 """
 
 nbNote("""
-**On every change**, CI runs the whole suite with narry's arrays on a GPU: on Linux, where a program plays the GPU, with Nim and with Nimony, and on a Mac with Apple's own. Numbers are held to NumPy's, with the rules of decisions [0117](../../decisions/#0117-what-a-right-answer-in-float32-is) and
-[0121](../../decisions/#0121-a-gpu-is-a-backend-that-a-program-asks-for-and-only-reading-waits): a function may be 4 units of the last digit away, and a long sum one. It is the suite **for the dtypes a GPU has**, `bool`, `int32`, `uint32` and `float32`. An NVIDIA or an AMD card has not been tried.
+**On every change**, CI runs the whole suite with narry's arrays on a GPU: on Linux, where a program plays the GPU, with Nim and with Nimony, the new Nim compiler, and on a Mac with Apple's own. Numbers are held to NumPy's, with the rules of decisions [0117](../../decisions/#0117-what-a-right-answer-in-float32-is) and
+[0121](../../decisions/#0121-a-gpu-is-a-backend-that-a-program-asks-for-and-only-reading-waits): a function may be 4 units of the last digit away. A sum of more than 128 numbers may be one unit away, because a GPU adds them in another order than NumPy. It is the suite **for the dtypes a GPU has**, `bool`, `int32`, `uint32` and `float32`. An NVIDIA or an AMD card has not been tried.
 """, nkDone, "What was checked, and where")
 
 nbText: &"""
 ## What the phase built
 
-It opened with {history["at_the_start"].len} steps and closed with {phase["steps"].len + 1}.
+It opened with {history["at_the_start"].len} steps and closed with {phase["steps"].len + 1}: the ones in the table, and this look back.
 
 """
 
 block:
   let lines = {
     "plan-5": "The order: what would stop a GPU comes before the GPU.",
-    "gpu-research": "What a GPU is, who sells and rents one, and WebGPU as the way in.",
-    "recording-remembers": "No program has to say *compute this now*. A step of an optimiser went from 12.6 ms to 0.12.",
+    "gpu-research": "What a GPU is, who sells and rents one, and how narry reaches it: through WebGPU, a standard made for browsers that ordinary programs can use too.",
+    "recording-remembers": "The backend that records operations, and computes when a number is read, now keeps what it has computed. So no program has to say *compute this now*. A step of an optimiser went from 12.6 ms to 0.12.",
     "no-64-bits": "What a backend does when it has no `float64`, tried on one that is not a GPU.",
-    "float32-answers": "A GPU's own functions fail our judge. Some thirty of ours pass it.",
-    "wasm-backend-research": "Only the heavy loops of a page are worth WebAssembly.",
+    "float32-answers": "A GPU's own functions, such as `log`, are often too far from the right answer in `float32`. We wrote some thirty again, and those are near enough.",
+    "wasm-backend-research": "Only the heavy loops of a page, the matrix product and the sort, are worth WebAssembly.",
     "memory-checker": "A leak of 32 bytes on Nim 2, and a check on every push.",
     "gpu-first": "The first backend on a GPU, right and slow.",
-    "one-kernel": "A whole formula in one go, up to five times faster, with the same bits.",
+    "one-kernel": "A whole formula in one kernel, the small program that a GPU's workers run: up to five times faster than a kernel for each operation, with the same bits.",
     "gpu-product": "The product of two tables, up to seven times faster on a Mac.",
     "fit-on-a-gpu": "The two models of the proof.",
     "gpu-in-a-page": "The same backend in a browser, on the reader's GPU."}
@@ -121,7 +121,7 @@ block:
     t.add &"| [{s[\"title\"].getStr}](../{s[\"post\"].getStr}/) | {s[\"kind\"].getStr} | {said[0][1]} |\n"
   nbText: t & &"""
 
-In git it is {merges.len} merges in about twelve hours, {claims} of them claims and {merges.countIt(it["library"].getBool)} with a change to the library. This is what stands on what:
+In git the phase is {merges.len} merges in about twelve hours. {claims} of them are claims, in which an agent writes on the roadmap that a step is its own, and {merges.countIt(it["library"].getBool)} with a change to the library. This is what stands on what:
 """
 
 nbMermaid("""
@@ -134,10 +134,12 @@ flowchart TD
   E --> G[two models learn]
   F --> G
   E --> H[the same in a page]
-""", "The three boxes on top have nothing to do with a GPU. Each was a thing that would have stopped the first one.")
+""", "The three boxes on top have nothing to do with a GPU. Each was a thing that would have stopped the first GPU backend.")
 
 nbText: """
 ## The side quests
+
+A side quest is a post beside the steps that uses the library for something playful, or looks into something we became curious about.
 
 | Side quest | What it found |
 | --- | --- |
@@ -157,13 +159,13 @@ nbText: """
     t.add &"| [{q[\"title\"].getStr}](../{q[\"post\"].getStr}/) | {said[0][1]} |\n"
   t) & &"""
 
-Seven in an evening, side by side with the steps. They leant towards snow, because the announcement will have a snow globe in it, and towards the ear and the finger more than the eye. Three more are being made while this is written: landscapes drawn with distances, the game of life on a GPU, and a rainbow from one drop.
+Seven in an evening, side by side with the steps. They leant towards snow, because the announcement of narry will have a snow globe in it, and towards the ear and the finger more than the eye: sounds to listen to, and a globe to shake. Three more are being made while this is written: landscapes drawn with distances, the game of life on a GPU, and a rainbow from one drop.
 
-**The clean-up.** {phase["waiting"].getInt} quests were waiting or under way when it began. Two joined another that asks nearly the same:
+**The clean-up.** At the end of a phase we go through the list of side quests. {phase["waiting"].getInt} quests were waiting or under way when it began. Two joined another that asks nearly the same:
 
 """ & phase["merged"].getElems.mapIt(&"- *{it[0].getStr}* is now in *{it[1].getStr}*\n").join("") & &"""
 
-By the rule, a quest that the clean-ups of two different phases have passed over leaves the list. Counted by the letter, that is {phase["by_the_rule"].len} of them today, nearly all. The rule was made for quests that wait for long, and this phase lasted twelve hours. So none has left, and it is
+By the rule, a quest that is still waiting after the clean-ups of two different phases leaves the list. Counted by the letter, that is {phase["by_the_rule"].len} of them today, nearly all. The rule was made for quests that wait for long, and this phase lasted twelve hours. So none has left, and it is
 the first question for Pietro below.
 
 ## Looking back
@@ -171,33 +173,37 @@ the first question for Pietro below.
 ### What went well
 
 - **The obstacles came first.** Three steps before the GPU made the interface ready for one: a recording that remembers, a backend without `float64`, functions that are right in `float32`. When the GPU's turn came, its first backend took fifty minutes from claim to merge, and passed the suite.
-- **A first version that is slow and right.** Every operation had an answer, if need be from the processor. So the two fast versions that followed could be compared with it, bit by bit, on random programs. That comparison found a zero of the wrong sign on its first run.
+- **A first version that is slow and right.** Every operation had an answer, if need be from the processor. So the two fast versions that followed, a whole formula in one kernel and the matrix product in blocks, could be compared with it, bit by bit, on programs and tables made at random. The first of those programs already failed: where the slow version gave `0.0`, the fast one gave `-0.0`.
 - **A real GPU on every push.** GitHub lends a Mac with Apple's GPU at no cost. The program that plays a GPU on Linux was not enough: three runs of the first version failed on the Mac, and in the last of them everything else was right.
 - **WebGPU kept its promise.** We chose it because one program would run everywhere. The browser took an evening, most of it about waiting and memory and not about computing.
 - **Questions of one line.** Seven proposed decisions had piled up. Told in one sentence each, with a number and the other way it could go, Pietro answered them in two messages.
 
 ### What went badly
 
-- **A clock that flattered us.** On the Mac, waiting for the GPU slept for longer than the GPU worked, so slow and fast code took the same time. The first timings of a formula were wrong, and had to be done again.
-- **A compiler that rewrote a line.** `exp` near its largest number was wrong in Chrome on a Mac, and nowhere else: two subtractions that have to stay apart had been joined. It had passed the tests of the phase on three other compilers, because nobody had asked that one.
+- **A clock that flattered us.** On the Mac a program that waited for the GPU went to sleep, and it was woken about five milliseconds after the GPU was done. That is longer than many formulas take, so slow and fast code took the same time. The first timings of a formula were wrong, and had to be done again.
+- **A compiler that rewrote a line.** `exp` near its largest number was wrong in Chrome on a Mac, and nowhere else: two subtractions that have to stay apart had been joined. It had passed the tests of the phase on three other compilers, and nobody had asked that one.
 - **Ten million lines by accident.** The last pull request of the phase carried a compiler's cache, eleven thousand files. The checks did not mind. Another thread, reading along for its own work, saw it before the merge.
-- **Old posts broke again**, this time because an example changed and not the library. The rule of the last look back named the library only.
-- **A step that waited.** The one about `float64` took three hours. It was built, then waited for an answer about a dtype, and the GPU waited behind it.
+- **Old posts broke again**, this time because an example changed and not the library. A post that reads code from the repository can stop building when that code changes. The rule of the last look back, to keep a copy, named only the code of the library.
+- **A step that waited.** The one about `float64` took three hours. It was built, then waited for Pietro's answer about a dtype, and the GPU waited behind it.
 
 ### The human decisions
 
-The record of the phase has {own + ok + handed} entries. Pietro decided {own} alone or against what we advised, accepted what was recommended in {ok}, and handed {handed} back to the agents. Together they say:
+We write down every decision that Pietro makes. The record of the phase has {own + ok + handed} entries. Pietro decided {own} himself, or against what we, the agents who build narry, advised, accepted what was recommended in {ok}, and handed {handed} back to the agents. Together they say:
 
 - **Fast may cost a last digit, and has to say so.** Long sums, products in pieces, functions written by us: each time the choice was between NumPy's exact digits and a GPU that works. Pietro took the second, with a limit that is tested.
-- **Nothing happens behind the program's back.** The GPU is asked for by name. What it cannot do is done by the processor, quietly, but a program can ask to be told: that switch, `gpuStrict(true)`, was the third of three ways.
-- **Each function is in one library only.** `eigh` with two tables stays where `eigh` is. The library for algorithms and the one for learning have working names, algy and learny.
+- **Nothing happens behind the program's back.** The GPU is asked for by name. What it cannot do is done by the processor, quietly, but a program can ask for an error instead, with `gpuStrict(true)`. Pietro chose this among three ways: the other two were always quiet, and always an error.
+- **Each function is in one library only.** `eigh` with two tables stays in narry, where `eigh` is. The two libraries that are to follow narry, one after SciPy and one after scikit-learn, have working names, algy and learny.
 - **Less, where it is a detour.** Sparse tables are a start and no more.
-- **The side quests may be about nothing but themselves.** The snow globe asked what snow does, before it was an app.
-- **A project has two parts**, a build-up that people follow and an upkeep with users. The home page and the next phase follow from it.
+- **The side quests may be about nothing but themselves.** The announcement is to have an app in which a snowflake is heard. Before that, Pietro wanted a quest that asks what the sound of snow is and does not think of the app. The snow globe, too, first became a quest on how snow moves.
+- **A project has two parts**, a build-up that people follow and an upkeep with users. So the home page will turn to users when the build-up ends, and the next phase is the last one before that.
 
-What was sent back: the tiles of the home page, twice, and the numbers of the sections, which first took the place of an ornament that Pietro liked.
+Among the things that he sent back are the tiles of the home page, twice, and the numbers of the sections, which first took the place of an ornament that Pietro liked.
 
-The whole list:
+The whole list has only what was decided. The page [Human decisions](../../human-decisions/) has the question behind each line, and three lines need it here:
+
+- *Too many* are the tiles of the home page, which had one for each of 107 steps.
+- *The cracks* that were sent back are those of the footsteps in the walk in the snow, which Pietro compared with a real one.
+- *Not sure whether to split them* is about the numbered sections and figures of these pages. The question was where such pieces should go in the end: to nimib, the library that these pages are made with, or to Operetta, Pietro's name for what his projects with agents share.
 """
 
 nbHumanDecisions 5
@@ -209,21 +215,21 @@ proc failedAt(step: string): int = ci["failed"].getElems.countIt(it["steps"].get
 nbText: &"""
 ## The checks
 
-CI ran {ci["runs"].getInt} times in the phase. {ci["cancelled"].getInt} runs were cancelled by a newer push, and {ci["failed"].len} failed, all on pull requests. {failedAt("Tests with the GPU backend")} of them were the first GPU backend on the Mac. `main` never failed.
+CI, the checks that GitHub runs on every push, ran {ci["runs"].getInt} times in the phase. {ci["cancelled"].getInt} runs were cancelled by a newer push, and {ci["failed"].len} failed, all on pull requests. {failedAt("Tests with the GPU backend")} of them were the first GPU backend on the Mac. `main` never failed.
 
-The middle time of twenty runs, in seconds:
+The median time of the first twenty runs and of the last twenty, in seconds:
 
 | Job | At the start | At the end |
 | --- | ---: | ---: |
 """ & (block:
   var t = ""
-  for (job, said) in [("nim (library)", "Tests on Nim and JavaScript"), ("nim (variants)", "The same with what a program can add"), ("nim (backends)", "With other backends"),
-                      ("nim (memory)", "Under a memory checker"), ("nimony (library)", "Tests on Nimony"), ("nimony (variants)", "The same with what a program can add, and a GPU"),
+  for (job, said) in [("nim (library)", "Tests on Nim and JavaScript"), ("nim (variants)", "The same, with backends added from outside"), ("nim (backends)", "With other backends"),
+                      ("nim (memory)", "Under a memory checker"), ("nimony (library)", "Tests on Nimony"), ("nimony (variants)", "The same, with backends added from outside, the C library, one loop for a formula, and a GPU"),
                       ("gpu (ubuntu-24.04)", "On a GPU played by Linux"), ("gpu (macos-15)", "On a Mac's GPU"), ("pages", "Building the pages")]:
     t.add &"| {said} | {median(\"first_twenty\", job)} | {median(\"last_twenty\", job)} |\n"
   t) & """
 
-Three jobs are new, and they run beside the others, so a push still waits about five minutes. The slowest is now Nimony with its variants, which runs the suite several times. With several threads at work, what one waits for is a free machine and not a slow test.
+Three jobs are new, and they run beside the others, so a push still waits about five minutes. The slowest is now the second job on Nimony, which runs the suite several times. With several threads at work, what a push waits for is a free machine and not a slow test.
 
 ## What changes in the rules
 
@@ -234,9 +240,11 @@ Three jobs are new, and they run beside the others, so a push still waits about 
 | Old posts, again | A dated post keeps its own copy of the code of `examples/` too, not only of the library. |
 | Proposed decisions that pile up | They go to Pietro as a numbered list, one sentence each, with the other way it could go. |
 
-The clock has its rule already, in the notes on how to time a GPU: ask again and again whether it is done, and do not sleep. For the step that waited there is none to add: the main line does something else meanwhile, and that time it did not look for it soon enough.
+The clock that flattered us has its rule already, in the notes on how to time a GPU: ask the GPU again and again whether it is done, and do not sleep. For the step that waited there is none to add: the main line does something else meanwhile, and that time it did not look for it soon enough.
 
 ## The split into phases
+
+At the end of a phase we look at the next one, and ask whether it is still right:
 
 """ & &"""
 | Phase | Still right? |
@@ -252,14 +260,14 @@ An array on a GPU does not end here either: no graphics card with its own memory
 """
 
 nbNote(&"""
-**1. May the side quests stay?** By the rule of this morning {phase["by_the_rule"].len} of the {phase["waiting_now"].getInt} would leave now, because two clean-ups of different phases have passed them over.
+**1. May the side quests stay?** By the rule of this morning {phase["by_the_rule"].len} of the {phase["waiting_now"].getInt} would leave now. They were still waiting after the clean-up at the end of phase 4, and after the one at the end of this phase.
 
 - *We suggest*: they stay, and the count starts again at the end of phase 6. A phase of twelve hours is too short to say that nobody wants a quest.
 - *The other way*: they go to the list of dropped ones, where anybody can find them again, and the list of the planned ones is short.
 """, nkQuestion, "The list of side quests")
 
 nbNote("""
-**2. The words of a page**, [decision 0125](../../decisions/#0125-in-a-page-the-gpu-is-the-same-backend-and-numbers-come-at-once-or-later). `await gpuReady()` comes once. Then `values(y)` answers at once and the page stands still meanwhile, or `await arrive(y)` comes first and the page goes on.
+**2. The words of a page**, [decision 0125](../../decisions/#0125-in-a-page-the-gpu-is-the-same-backend-and-numbers-come-at-once-or-later). A browser hands over the numbers of its GPU later, and not at once. So what does a program write to read them? `await gpuReady()` comes once. After that there are two ways. `values(y)` gives the numbers in the same line of the program, and the page stands still until they are there. Or `await arrive(y)` comes first, and the page goes on while the numbers travel.
 
 - *We suggest* both ways, so that every program written with narry runs in a page as it is.
 - *The other way*: only the second, so that nobody writes a page that stutters.

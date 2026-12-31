@@ -1,4 +1,4 @@
-## devlog: 26 Dec 2026 09:39 perf.16 | Whole numbers in a browser | Three words to a JavaScript engine, and the eigenvectors of a table take a bit more than half the time. On C, what we tried did not pay, and this says how we know.
+## devlog: 26 Dec 2026 09:39 perf.16 | Whole numbers in a browser | A hint to a JavaScript engine that some numbers are whole, and the eigenvectors of a table take a bit more than half the time. On C, what we tried did not pay, and this says how we know.
 ## kind: performance
 import std/[strformat, strutils, tables]
 import nimib
@@ -36,16 +36,16 @@ proc stage(which: string; k: int): string = ms(parseFloat(stages[which][k]))
 
 nbNote(&"""
 - **In a browser, `eigh` of 200 rows takes {ms(took("js", "after", "eigh"))} ms where it took {ms(took("js", "before", "eigh"))}, and `svd` {ms(took("js", "after", "svd"))} where it took {ms(took("js", "before", "svd"))}.** `eig` and the functions that give only the values take about a fifth less.
-- **The engine had taken the places in a table for numbers with a fraction**, and turned each back into a place, for every number of every loop. Now it is told once, before a loop starts, that they are whole.
-- **On C we tried the two classic ways to go faster and kept neither.** The first helps `qr` alone, from about 200 rows; the second is faster with one compiler and slower with the other.
+- **The engine had taken the places in a table for numbers with a fraction**, and turned each back into a whole number, for every number that these loops read. Now it is told once, before a loop starts, that they are whole.
+- **On C we tried the two classic ways to go faster and kept neither.** The first, many reflections at once, helps mainly `qr`, from about 100 rows; the second, two rotations at once, is faster with one compiler and slower with the other.
 - **Every bit of every answer is as before.**
 """, nkDone, "What we found")
 
 nbText: &"""
-This is the last step on speed of the phase about linear algebra. Its first plan was to borrow fast code from others. Since then we decided to borrow nothing for speed ([decision 0093](../../decisions/#0093-nothing-is-borrowed-for-speed-yet)): an answer three to five times
-slower than NumPy's, from a library that needs nothing else installed, is what we want, and someone who needs more can use a stronger backend. So this step asked only what our own code still wastes.
+narry, our array library for Nim, is built in phases, and this is the last step on speed of the one about linear algebra. Its first plan was to borrow fast code from others. Since then we decided to borrow nothing for speed ([decision 0093](../../decisions/#0093-nothing-is-borrowed-for-speed-yet)): an answer three to five times
+slower than NumPy's, from a library that needs nothing else installed, is what we want, and someone who needs more can use a stronger backend, another library that does the computing in place of narry's own loops. So this step asked only what our own code still wastes.
 
-Times are milliseconds, the best of many calls, on one thread.
+Times are milliseconds, the best of many calls, on one thread, and lower is faster. The times for a browser are from Node, which runs JavaScript with Chrome's engine.
 
 ## The words, first
 
@@ -60,9 +60,9 @@ until the table has numbers only on its diagonal and beside it, and then thousan
 
 ## Where the time went, in a browser
 
-We put a clock on the three pieces of `eigh`, for a table of 200 rows, in JavaScript:
+We put a clock on the three pieces of `eigh`, for a table of 200 rows, in JavaScript. The last column is from the first trial of the remedy explained below, written by hand into the JavaScript:
 
-| Piece | Before | Now |
+| Piece | Before | In the trial |
 |---|---:|---:|
 | Mirrors, on the table | {stage("beforeeigh200", 0)} | {stage("aftereigh200", 0)} |
 | The same mirrors, on the eigenvectors | {stage("beforeeigh200", 1)} | {stage("aftereigh200", 1)} |
@@ -85,7 +85,7 @@ proc turn(a: Row[float]; xo, yo, n: int; c, s: float) {{.inline.}} =
     k = k + 1
 ```
 
-The three lines with `asPlace` are what is new.
+The three lines with `asPlace` are what is new. The next section says what they do.
 
 ## One kind of number, and an engine that guesses
 
@@ -100,8 +100,8 @@ $ node --trace-deopt bench.js eigh 200
 ```
 
 The float was `200.0`: a whole number that the engine happened to keep in the form of a float. V8's engineers tell [how that comes about](https://v8.dev/blog/react-cliff): once a field of an object has held a number that is not a small whole one, V8 may keep
-that field as a float in every object of the kind. The value is right, so the answer is right. But from then on the loop has `xo + k` as a
-float, and for each number it reads it must turn that float into a whole number and check that nothing was lost. The loop does four small operations on each number, so the conversions cost more than the work.
+that field as a float in every object of the kind. A table of ours is such an object, and its numbers of rows and of columns are fields of it. The value is right, so the answer is right. But from then on the loop has `xo + k` as a
+float, and for each number it reads it must turn that float into a whole number and check that nothing was lost. For each number the loop does only two products and a sum, so the conversions cost more than the work.
 
 `x | 0` is JavaScript for "these bits, as a whole number of 32 bits". People have long used it to cut a number down to a whole one. In Nim it is one line, and on C it is nothing at all:
 
@@ -112,7 +112,7 @@ else:
   template asPlace*(x: int): int = x
 ```
 
-It goes in two places. A table (`Grid`) says it of its rows and columns when it is made, so that everything computed from them starts whole. And the three loops that do most of the work say it again as they start.
+We use `asPlace` in two places. A table (the type `Grid`) calls it on its number of rows and of columns when it is made, so that every place computed from them starts whole. And the three loops that do most of the work, `turn` and two that the mirrors use, call it again as they start.
 """
 
 nbNote("""A place above 2,147,483,647 would come out wrong from `x | 0`. No array in a browser is that long: 2³¹ floats are 16 gigabytes, and V8 stops far below that. On C, places are 64 bits and nothing is done to them.""", nkInfo, "Is it safe?")
@@ -126,32 +126,32 @@ Tables of 200 rows and 200 columns, each function in a program of its own:
 |---|---|---:|---:|---:|
 {row("eigh", "eigenvalues and eigenvectors, symmetric")}{row("svd", "singular values and both sets of directions")}{row("eigvalsh", "only the eigenvalues, symmetric")}{row("svdvals", "only the singular values")}{row("eig", "eigenvalues and eigenvectors, any table")}{row("eigvals", "only the eigenvalues, any table")}{row("qr", "a rotation and a triangle")}
 
-How much a program gains depends on what it did before. In our benchmark `qr` runs first, the engine meets only whole numbers for longer, and `eigh` gained about a tenth there, because it was not as slow to begin with. That is also why this went unseen: the benchmark
-showed a function that was slow, not one that was slower than it had to be.
+How much a program gains depends on what it did before, because the engine learns from every call. In our benchmark, one program that times many functions, `qr` runs first, the engine meets only whole numbers for longer, and `eigh` gained about a tenth there, because it was not as slow to begin with. That is also why this went unseen: the benchmark
+showed that `eigh` was slow, and gave no sign that it could be faster.
 
-We looked at the other loops too. The matrix product, `solve`, `cholesky` and the Fourier transforms never make V8 say so. We also put `asPlace` into the walk that all elementwise loops share, timed a hundred cases, found nothing outside the noise, and took it out again.
+We looked at the other loops too. The matrix product, `solve`, `cholesky` and the Fourier transforms never make V8 print *not a Smi*. We also put `asPlace` into the walk that all elementwise loops share, timed a hundred cases, found nothing outside the noise, and took it out again.
 
 ## On C: mirrors in blocks
 
 The other half of the step was C. There is a famous way to make mirrors faster, the one LAPACK uses (LAPACK is the library under NumPy's linear algebra). A mirror goes over the whole table. Thirty-two mirrors go over it thirty-two times, and a large table does not
-fit in the memory close to the processor, so it is fetched each time. But thirty-two mirrors in a row can be written as one formula, and then all the work is two matrix products. Ours goes in blocks as wide as the processor's registers, so
-it is much faster at the same arithmetic.
+fit in the memory close to the processor, so it is fetched each time. But thirty-two mirrors in a row can be written as one formula, and then all the work is two matrix products. Our matrix product computes several numbers with each instruction and keeps
+them in the processor's registers, so it does the same arithmetic much faster than the loop of a mirror.
 
-We wrote it, checked it on the hard tables, and timed it:
+We wrote it, checked it on the tables we keep because they are hard to take apart, and timed it. Above 1 in the last column, blocks are faster:
 
 | Milliseconds on C | One at a time | In blocks of 32 | Times as fast |
 |---|---:|---:|---:|
 {mirrorRow("qr 64x64")}{mirrorRow("qr 200x200")}{mirrorRow("qr 400x400")}{mirrorRow("qr 800x800")}{mirrorRow("qr 1000x20")}{mirrorRow("eigh 200x200")}{mirrorRow("eigh 800x800")}{mirrorRow("svd 200x200")}{mirrorRow("svd 800x800")}
 
-`qr` of a large table gains. `eigh` and `svd`, which people call more, hardly move: half of their mirrors cannot wait for the others, and most of the rest of the time is turns. A tall thin table, the shape of a fit, gets slower. And in
+`qr` of a large table gains. `eigh` and `svd`, which people call more, hardly move: half of their mirrors must be used one at a time, because the next mirror is computed from what the last one left, and most of the rest of the time is turns. A tall thin table of 1000 by 20, the shape of a fit, gets slower. And in
 JavaScript, where the product is no faster than the loop, `qr`, `eigh` and `svd` all did.
 
-That is about 110 lines of hard code for one function on large tables. We left it out. It is in this post's folder as a patch, for the day someone needs it.
+That is about 140 more lines of hard code, mainly for one function on large tables. We left it out. It is in this post's folder as a patch, for the day someone needs it.
 
 ## On C: turns, two at a time
 
-The turns are over half of `eigh` and `svd` on C as well. Each row is turned with the one before and then with the one after, so it is read and written twice. Two turns at once read it once. We also tried narrow strips of columns, so that all the turns of a
-strip stay close to the processor, and strips kept in registers from one turn to the next:
+The turns are over half of `eigh` and `svd` on C as well. Each row is turned with the one before and then with the one after, so it is read and written twice. Two turns done at once read and write that shared row once. We also tried strips: all the turns on the first 32 columns, then all on the
+next 32, so that the numbers of a strip stay in the memory close to the processor. In strips of 8 columns, the row that two turns share can stay in the registers from one turn to the next:
 
 | Nanoseconds for each number turned, 200 rows | gcc | clang | JavaScript |
 |---|---:|---:|---:|
@@ -160,21 +160,21 @@ strip stay close to the processor, and strips kept in registers from one turn to
 | Strips of 32 columns | {turning("gcc", "strips 32")} | {turning("clang", "strips 32")} | {turning("js", "strips 32")} |
 | Strips of 8, kept in registers | {turning("gcc", "carried 8")} | {turning("clang", "carried 8")} | not tried |
 
-What one compiler likes, the other does not. A choice by compiler, for a quarter of the time of a piece, is not a trade we want in a library that should stay small ([decision 0088](../../decisions/#0088-our-own-backends-need-nothing-and-stay-small)). NumPy gets its speed here in another way: LAPACK's `eigh` cuts the problem in two, solves the halves, and joins
+What one compiler likes, the other does not: two at once is faster with gcc and slower with clang, and strips in registers are the other way round. To save a quarter of the time of the turns, narry would need one loop for each compiler, and that is not a trade we want in a library that should stay small ([decision 0088](../../decisions/#0088-our-own-backends-need-nothing-and-stay-small)). NumPy gets its speed here in another way: LAPACK's `eigh` cuts the problem in two, solves the halves, and joins
 them, with far fewer turns. That is a method, not a loop, and it would be a step of its own.
 """
 
-nbNote("""The 41 test files pass on Nim, on JavaScript and on Nimony, with the referee's cases on every table that is hard to take apart. No tolerance was changed.""", nkDone, "Checked")
+nbNote("""The 41 test files pass on Nim, on JavaScript and on Nimony, the new implementation of Nim, with the cases of the referee, our tool that checks narry's answers, on every table that is hard to take apart. No tolerance was changed.""", nkDone, "Checked")
 nbNote("""Firefox and Safari have engines of their own, which guess in their own ways. We timed V8 only. `x | 0` is cheap everywhere, so it should do no harm there.""", nkQuestion, "Not checked")
 
 nbText: """
 ## What this changes for narry
 
 - `asPlace` is in `src/narry/compat/rows.nim`, and [AGENTS.md](../../agents/) says when a new loop needs it, and how to ask V8.
-- The step of the roadmap is no longer called *The fast versions, borrowed*. Nothing was borrowed.
-- Two ideas that waited in it are dropped, with a reason: a Fourier pass that cuts in eight, and keeping the points of the circle between calls. They would be worth it for many short complex signals only, and those are within three times NumPy's time, which is
+- On the [roadmap](../../roadmap/), the list of what we plan, this step was called *The fast versions, borrowed*. It has another name now, because nothing was borrowed.
+- Two ideas that waited in it are dropped, with a reason. Both are about the Fourier transform, which goes over the signal in several passes and cuts it into smaller parts at each: to cut in eight at a pass, and to keep the `cos` and `sin` that the passes multiply by from one call to the next. They would be worth it for many short complex signals only, and those are within three times NumPy's time, which is
   what we accept.
-- A cheaper method for `eigh` (halves, joined) is written down in the post and has no step. It would start from someone who needs large tables, and that someone may be better served by a backend.
+- A cheaper method for `eigh` (halves, joined) is written down in this post and has no step on the roadmap. It would start from someone who needs large tables, and that someone may be better served by a backend.
 
 ## Sources
 

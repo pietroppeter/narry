@@ -1,4 +1,4 @@
-## devlog: 25 Dec 2026 AC build.16 | An optimiser beside SciPy's | L-BFGS, written with narry, looks where SciPy's looks, as many times, until the end. Except in one kind of place, where SciPy stops halfway and calls it a success.
+## devlog: 25 Dec 2026 AC build.16 | An optimiser beside SciPy's | L-BFGS, written with narry, looks where SciPy's looks, as many times, until the end. Except where the function has no value: there SciPy can stop halfway and call it a success.
 ## kind: build
 import std/[strutils, strformat, os, json, math, tables]
 import nimib
@@ -13,7 +13,7 @@ import data/an_optimiser_beside_scipys/pictures
 
 nbInit
 nb.usePost()
-nb.builtWith("examples/scipy/optimize.nim", "The optimiser, whole.")
+nb.builtWith("examples/scipy/optimize.nim", "The optimiser, whole, as it is today.")
 nb.builtWith("examples/scipy/search.nim", "The search along a direction: a port of SciPy's C.")
 nb.builtWith("tests/test_optimize.nim", "The test beside SciPy and scikit-learn, on the three targets.")
 nb.builtWith("tests/answers.nim", "The functions and the fits that the test and this page share.")
@@ -68,7 +68,8 @@ for c in descents.cases:
 
 nbText: """
 A regression is fitted by an optimiser: it looks at a place, is told the height and the slope there, and chooses where to look next, until it is near the lowest
-point. scikit-learn borrows SciPy's, which is called L-BFGS-B. This is ours, on narry:
+point. scikit-learn borrows SciPy's, which is called L-BFGS-B. This is ours, on narry. It never calls the function itself: the program reads the next place in `w.x`, computes the height and the slopes there, and hands
+them to `tell`.
 """
 
 nbCode:
@@ -89,37 +90,37 @@ nbCode:
 doAssert w.nit == int(answer(caseOf("rosenbrock"), "steps").i[0]) and w.nfev == int(answer(caseOf("rosenbrock"), "evaluations").i[0])
 
 nbNote(&"""
-- **It takes SciPy's steps.** {int(answer(caseOf("rosenbrock"), "steps").i[0])} steps and {int(answer(caseOf("rosenbrock"), "evaluations").i[0])} looks is also what SciPy needs in that valley. On eleven walks and
-  eighteen fits, the steps are as many as SciPy's or scikit-learn's every time, on Nim, on Nimony and in JavaScript.
-- **The nine regressions of scikit-learn end within a millionth of a millionth of its coefficients.** [We had proposed](../how-an-optimiser-stops/) to ask for 0.000001.
-- **SciPy can stop halfway and report success**, when the function has no number somewhere. Ours turns back and arrives.
+- **It takes SciPy's steps.** {int(answer(caseOf("rosenbrock"), "steps").i[0])} steps and {int(answer(caseOf("rosenbrock"), "evaluations").i[0])} looks is also what SciPy needs in that valley. (A look is one place where the function is asked; a step is a move that the optimiser accepts, which can take several looks.) On eleven walks down
+  test functions and eighteen fits (nine regressions, each at two tolerances), the steps are as many as SciPy's or scikit-learn's every time, on Nim, on Nimony (the second compiler that narry is written for) and in JavaScript.
+- **The nine regressions of scikit-learn end within a millionth of a millionth of its coefficients.** The limit [we had proposed](../how-an-optimiser-stops/) was much wider, a millionth.
+- **SciPy can stop halfway and report success**, when the function has no number somewhere: it is infinite there, or NaN. Ours turns back and arrives.
 - **A step costs about what SciPy's does**: {int(round(onC["coefficients 650"]))} µs against {int(round(ofScipy["coefficients 650"]))} for 650 coefficients.
-- **The backend that records is {int(round(onC["records 40"] / onC["cpu 40"] / 10) * 10)} times slower here.** It computes the past again at every step, and a program has no way to say *compute this now*.
+- **The backend that records is {int(round(onC["records 40"] / onC["cpu 40"] / 10) * 10)} times slower here**, in a walk of 40 steps. This is narry's second backend, which writes operations down and computes them when a number is read. At every step it computes the earlier steps again, and a program has no way to say *compute this now*.
 """, nkDone, "What was found")
 
 nbText: &"""
 ## The walk, in three pieces
 
-The post [How an optimiser stops](../how-an-optimiser-stops/) explains the method from scratch and had a first draft. The optimiser is now a program in
-`examples/scipy/`, {readFile(repoDir / "examples/scipy/optimize.nim").countLines} lines, plus {readFile(repoDir / "examples/scipy/search.nim").countLines} for the search along a direction. Three of its procedures do the work.
+The post [How an optimiser stops](../how-an-optimiser-stops/) explains the method from scratch and had a first draft of the code. The optimiser is now a program in
+`examples/scipy/`, {readFile(here / "optimize_that_day.nim").strip.countLines - 1} lines, plus {readFile(repoDir / "examples/scipy/search.nim").strip.countLines} for the search along a direction. Three of its procedures do the work.
 
 **Which way.** Downhill, corrected by what the last ten steps told about how the ground curves:
 {codeOf("optimize_that_day.nim", "downhill")}
-Each remembered step is a pair: `s`, the step, and `y`, what it did to the gradient. Their products are kept with them, since every later step asks for them.
+Each remembered step is a pair: `s`, the step, and `y`, what it did to the gradient (the array of the slopes). How much the slopes changed along a step says how the ground curves there. The products of the two are kept with them, `sy` for `s ∙ y` and `yy` for `y ∙ y`, since every later step asks for them.
 
-`q = q - ...` makes a new array where `q -= ...` would write into the old one. It is on purpose: a backend that records cannot be written to, and this way the same lines
+`q = q - ...` makes a new array where `q -= ...` would write into the old one. It is on purpose: the arrays of the backend that records cannot be written to, and this way the same lines
 run on it.
 
-**How far.** The search is given the height and slope along the line and says which length to try. It is plain numbers with no arrays, a port of SciPy's C.
-When it is satisfied, the step is taken; when it has looked twenty times and is not, the walk goes back to where the step began:
+**How far.** The search is given the height and the slope at a place along that direction, and says which length of the step to try next. It is plain numbers with no arrays, a port of SciPy's C.
+When the search is satisfied, usually because the place is low enough and flat enough, the step is taken; when twenty looks have not been enough, the walk goes back to where the step began:
 {codeOf("optimize_that_day.nim", "giveUp")}
 The draft did not have this part. What an optimiser remembers can be wrong for the ground it has reached. So it forgets everything and tries straight down
 once more, and only if that fails too does it say `stuck`.
 
 **What to do with an answer.** `tell` is the procedure a program calls. It ends with SciPy's rules, in SciPy's order:
 {codeOf("optimize_that_day.nim", "tell")}
-The order matters. A fit that arrives exactly at its last permitted step is *out of steps* for SciPy, and so for scikit-learn, which then warns. The draft had it the other way round, and would
-have disagreed on that one step.
+The order matters. A fit that arrives exactly at its last permitted step is *out of steps* for SciPy, and so for scikit-learn, which then warns. The draft asked first whether the walk had arrived, so it would
+have reported a success where scikit-learn warns.
 
 ### Two checks at the door
 
@@ -131,9 +132,9 @@ The first lines of `tell` came from thinking about how it would be misused:
 
 ## The search, on the functions of its authors
 
-The search is the delicate part: it is full of cases, and the walks above never entered five of them. Jorge Moré and David Thuente, who designed it, tried it on six functions
-made to be hard, each from a first step that is far too short, about right and far too long. We did the same, and added two that no search can satisfy: one that falls for ever, and one whose
-slopes are a lie.
+The search is the delicate part: its code is full of branches, and the eleven walks never entered five of them. Jorge Moré and David Thuente, who designed it, tried it on six functions
+made to be hard, each with first steps from far too short to far too long. We did the same, and added two that no search can satisfy: one that falls for ever, and one whose
+slopes are a lie (they have the wrong sign).
 
 This is their third, a V with a rounded tip and a wave on it. Its lowest point is near 1, among many false ones:
 """
@@ -157,7 +158,7 @@ The six functions are in the paper by Moré and Thuente, *Line search algorithms
 """
 
 nbText: &"""
-Eight functions, four first steps each: {searches} searches and {looksOfSearches} looks. **Ours looks at the same places, every time**, to nine digits. We also counted which branches ran: 19 of the 20 that we marked. The
+Eight functions, four first steps each: {searches} searches and {looksOfSearches} looks. **Ours looks at the same places, every time**, to nine digits. We also marked twenty branches in the code of the search and counted which of them ran: 19 did. The
 one left is for a step of length exactly 0, which we could not provoke.
 
 This comparison found one difference. When there is no room left between two places, SciPy's C code asks once more about the place it has just seen. SciPy's Python layer notices, and hands back the last answer without
@@ -165,7 +166,7 @@ calling the function. Ours called it. Now the search ends there by itself.
 
 ## The regressions
 
-The same optimiser, on the nine fits kept from scikit-learn, with scikit-learn's settings:
+The same optimiser, on the nine fits whose answers [we keep from scikit-learn](../two-answers-for-every-fit/), with scikit-learn's settings:
 """
 
 block:
@@ -177,11 +178,11 @@ nbText: &"""
 *Apart* is the largest difference from scikit-learn's coefficients, and the last column the largest from the true lowest point. Both stop at the same place, well before the bottom, because that is where the default tolerance says to stop. (*three
 steps* is not allowed more than three.) Asked for a tolerance of 0.00000001, the steps are again the same.
 
-This is the check that [decision 0069](../../decisions/) proposes, and it leaves the next step, the logistic regression itself, with only the regression to get right.
+The test follows [decision 0069](../../decisions/), our record of how a fit is checked. It compares a fit that arrives with scikit-learn's own answer, and, when it stopped because its slope was small, with the lowest point too. Of a fit that ran out of steps it asks only that both ran out. The next step of the project is the logistic regression itself, and with the optimiser checked it has only the regression to get right.
 
 ## Where there is no number
 
-So far ours copies. Here it should not.
+So far our optimiser does what SciPy's does. Here it should not.
 
 `x - log(x)` is lowest at 1, and has no value at 0 or below. Functions like it are common: a logarithm of a size, a spread, a probability. The usual advice is to answer infinity
 outside, so that any optimiser will keep away. We start at 10:
@@ -226,23 +227,24 @@ nbHowMade """
 
 nbText: &"""
 SciPy's message is `{told["rows"][0]["message"].getStr}`: a convergence, with `success` true. What happens is this. The search draws a curve through the values it has seen. With an infinity among them the curve has no lowest place, and
-the next length comes out as *not a number*. A `fmax(NaN, 0)` in the C code turns that into 0. So the next place is the one it stands on, where the function has not
-fallen at all, and *it no longer falls* is one of the two signs of having arrived.
+the next length comes out as *not a number*. A `fmax(NaN, 0)` in the C code turns that length into 0. So the next place is the one where the step began, and there the function has not
+fallen at all. SciPy has two signs of having arrived: the slope is small, or the function no longer falls. The second one is what it sees here.
 
-If the function answers NaN instead, luck decides. From 10, SciPy walks on into the void, four times farther at every look, as far as -400 billion. After twenty looks it gives up, forgets what it remembers and tries straight down from 5. That happens to land near 1. From (30, 2), with two variables, it finds no way down at all.
+If the function answers NaN instead, luck decides. From 10, SciPy walks on into the void: no comparison with a NaN is true, so the search never finds that the function went up. Each stride is four times as long as the one before, until the limit at -400 billion. When its twenty tries are used up it gives up, forgets what it remembers and tries straight down from 5. That happens to land near 1. From (30, 2), with two variables, it finds no way down at all.
 
 The question is not new. In 2016 [Andrew Nelson asked](https://www.python.org/pipermail/scipy-dev/2016-June/021382.html) on SciPy's list what optimisers should do with such numbers, since a fit "would appear to
 succeed" and "the output would be garbage". His example, a function that is NaN everywhere, is no longer called a success in the version we tried.
 
-**Is it a bug?** It looks like one. It is older than the C code (SciPy 1.14.1, still in Fortran, stops at the same place), and it belongs to this method. SciPy's others, on the same function from the same start:
+**Is it a bug?** It looks like one. It is older than the C code (SciPy 1.14.1, still in Fortran, stops at the same place), and of the eight methods of SciPy we tried, only this one has it. All eight, on the same function from the same start:
 
 {othersTable()}
+TNC does not move from the start, but it says that it failed.
 
-On SciPy's tracker, [issue 5161](https://github.com/scipy/scipy/issues/5161) of 2015 was about a success reported for NaN, and a [change of 2019](https://github.com/scipy/scipy/pull/10756) repaired that. It does not mention infinity. The question of 2016 is
+On SciPy's tracker, [issue 5161](https://github.com/scipy/scipy/issues/5161) of 2015 was about a success reported for NaN, and a [change of 2019](https://github.com/scipy/scipy/pull/10756) repaired that. The change does not mention infinity. The question of 2016 is
 [issue 6264](https://github.com/scipy/scipy/issues/6264), still open. We found no issue there about infinity and this method, though our search was not exhaustive. Two other projects met it and wrote it down on their own side, [paramrf](https://github.com/gvcallen/paramrf/issues/352) and
 [pyhs3](https://github.com/scipp-atlas/pyhs3/issues/441).
 
-Ours has a rule for it, in the search:
+Ours has a rule for it, in the search. Here `v` and `slope` are the height and the slope at the length `s.t`, and `s.near` is the best length so far:
 
 ```nim
 if not isNumber(v) or not isNumber(slope):        # too far: half as far, and never again beyond here
@@ -250,6 +252,8 @@ if not isNumber(v) or not isNumber(slope):        # too far: half as far, and ne
   s.t = s.near + 0.5 * (s.t - s.near)
   return
 ```
+
+`s.wall` is the shortest length that gave no number, and no later look of the same search goes that far.
 
 And a start with no number ends the walk at once, with the reason *{lost}*. When every look gives a number, as in all the comparisons above, none of this runs.
 """
@@ -264,7 +268,7 @@ fit could stop halfway and say it is done.
 nbText: &"""
 ## What a step costs
 
-Without the function's own time, on one core of an Intel Xeon at 2.1 GHz:
+The time of one step, without what the function itself takes, on one core of an Intel Xeon at 2.1 GHz:
 
 | Coefficients | narry, C | narry, JavaScript | SciPy |
 |---:|---:|---:|---:|
@@ -272,12 +276,12 @@ Without the function's own time, on one core of an Intel Xeon at 2.1 GHz:
 | 650 | {int(round(onC["coefficients 650"]))} µs | {int(round(onJs["coefficients 650"]))} µs | {int(round(ofScipy["coefficients 650"]))} µs |
 | 100,000 | {onC["coefficients 100000"] / 1000:.1f} ms | {onJs["coefficients 100000"] / 1000:.1f} ms | {ofScipy["coefficients 100000"] / 1000:.1f} ms |
 
-SciPy's numbers include its Python layer, and its method does more: it is ready for bounds, which we left out. So this is not a race. It says that the optimiser will not be what makes a fit
+SciPy's numbers include its Python layer, and its method does more: it is ready for bounds (limits within which a coefficient must stay), which we left out. So this is not a race. It says that the optimiser will not be what makes a fit
 slow. Where the time of a fit goes is the question of a [later step](../../roadmap/).
 
 ### The backend that remembers too much
 
-narry has a second backend, a toy that writes operations on a tape and computes only when a number is read. The optimiser runs on it unchanged, and gives the same steps. It is slow, and gets slower as it walks. Per step,
+narry has a second backend, a toy that writes operations on a tape and computes only when a number is read. The optimiser runs on it unchanged, and gives the same steps. It is slow, and gets slower as it walks. Here is the time of a step on it and on the CPU backend, for walks of 10, 20 and 40 steps with
 650 coefficients, the function included:
 
 | Steps | CPU | Records | Records, with each place and gradient read out |
@@ -287,16 +291,16 @@ narry has a second backend, a toy that writes operations on a tape and computes 
 | 40 | {onC["cpu 40"] / 1000:.2f} ms | {onC["records 40"] / 1000:.1f} ms | {onC["records, read 40"] / 1000:.1f} ms |
 
 The tape keeps the numbers of what was *read*, and only that. The optimiser reads products such as `s ∙ y`, never `s` or `y`. So each time, `y` is computed again from two gradients, and those from their places, and those
-from the steps before. Reading the places and gradients out helps by about half, and it is a trick, not something a program should have to know.
+from the steps before. If the program also reads out each place and each gradient, a step takes about a third of the time in a walk of 10 steps and about half in one of 40. The steps `s` are still computed again, each from the ones before, so it still gets slower. And that is a trick, not something a program should have to know.
 
-A library that records can have a word for this: MLX has [`eval`](https://github.com/ml-explore/mlx/blob/62eeb3b/docs/src/usage/lazy_evaluation.rst). We have none. It is written down for the phase that builds a real backend of this kind.
+A library that records can have a word for *compute this now*: MLX has [`eval`](https://github.com/ml-explore/mlx/blob/62eeb3b/docs/src/usage/lazy_evaluation.rst). We have none. It is written down for the phase that builds a real backend of this kind.
 
 ## What the library lacked, or made awkward
 
 - **No way to say *compute this now***, as above. The most important one.
 - **A product of two vectors is an array**, and an optimiser wants a number: `toFloat(a ∙ b)`, wrapped in a `dot` of our own. The same for the largest slope, `toFloat(max(abs(g)))`.
-- **Only one axis.** The coefficients of three classes are a matrix, and the program that calls the optimiser reshapes them on the way in and out. SciPy asks the same of scikit-learn.
-- **`include narry/compat/canfail`**, for a program that should compile on Nimony both when failures raise and when they stop. A user should not have to look into a folder called `compat` for that.
+- **The optimiser takes arrays with one axis only.** The coefficients of three classes are a matrix, and the program that calls the optimiser reshapes them on the way in and out. scikit-learn has to do the same for SciPy's optimiser.
+- **`include narry/compat/canfail`**, for a program that should compile on Nimony. Nimony wants a mark on every procedure that can raise an error, and no mark when the program is built to stop at a failure instead (`-d:narryStop`). This file defines a mark that is right in both. A user should not have to look into a folder called `compat` for that.
 
 Nothing was missing that stopped the work, and `src/` did not change.
 
@@ -304,9 +308,9 @@ Nothing was missing that stopped the work, and `src/` did not change.
 
 - Eleven walks beside SciPy: the reason for stopping, the number of steps and of looks, the height after every step, the last place. Two of them end early on purpose, and one is not allowed a second look along its first direction.
 - Nine regressions at two tolerances, beside scikit-learn's coefficients and the lowest point. The {searches} searches. All of it on Nim, on Nimony and in JavaScript, and the walks and fits on both backends.
-- SciPy 1.18.1 only, on one machine. We did not look at whether other versions stop at 5 as well.
+- All of this beside SciPy 1.18.1 only, on one machine. Of the other versions we asked only 1.14.1, and only where it stops on `x - log(x)`.
 - Bounds are not there, nor SciPy's other optimisers, nor slopes estimated from differences: the caller has to know the gradient. **A wrong gradient can look like a success**, in SciPy and here: no way down is found, the
-  function stands still, and that counts as arriving. The case `wrong-slope` keeps an example. Check the gradient first.
+  function stands still, and that counts as arriving. Among the searches that the test keeps, `wrong-slope` is the function whose slopes have the wrong sign. Check the gradient first.
 
 ## What this changes for narry
 

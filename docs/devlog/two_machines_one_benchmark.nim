@@ -43,12 +43,12 @@ let share = block:
 nbNote(&"""
 - **On a million items narry is even with NumPy on the Mac.** The typical operation takes {typical(mac, million)} times NumPy's time there, and {typical(cloud, million)} times in the cloud.
 - **The mathematical functions are the largest single reason**, {share}% of the change. In the cloud NumPy has loops for the newest Intel instructions, and its `exp`, `sinh` or `asin` are 5 to 14 times faster than ours. On
-  the Mac they are even.
-- **`float32` is worse on the Mac**, {r(mac, "dtypes", "float32: f + g")} times NumPy's time for `f + g`. The missing word we found this morning mends it there too.
-- **Arraymancer's matrix product changes sides.** For `float64` at side 400 it is {r(cloud, "product", "matmul(s, r)", 400, "nim", "arraymancer")} times faster than ours in the cloud and {r(mac, "product", "matmul(s, r)", 400, "arraymancer", "nim")} times slower on the Mac: its
+  the Mac nearly all of these functions are even.
+- **`float32` is worse on the Mac**, {r(mac, "dtypes", "float32: f + g")} times NumPy's time for `f + g`. This morning we found that one word, `inline`, was missing in our code. It is not in the library yet; we tried it on the Mac, and it mends `float32` there too.
+- **Arraymancer's matrix product changes sides.** Arraymancer is another array library for Nim, and narry can use it as a backend, the part of narry that stores the arrays and computes with them. For `float64` at side 400 it is {r(cloud, "product", "matmul(s, r)", 400, "nim", "arraymancer")} times faster than ours in the cloud and {r(mac, "product", "matmul(s, r)", 400, "arraymancer", "nim")} times slower on the Mac: its
   fast kernels are written for Intel's processors.
 - **What stays slow on both is ours to mend**: `round`, `any`, `all`, `arange`, `repeat`, `nonzero`, sorting.
-- **Every answer was NumPy's**, on both machines, in every program.
+- **Every answer was NumPy's**, on both machines, however narry was run: on Nim 2, on Nimony, in JavaScript and with Arraymancer.
 """, nkDone, "What we found")
 
 nbText: &"""
@@ -61,13 +61,13 @@ with [Arraymancer as a backend](../arraymancer-as-a-backend/). This post compare
 | C compiler | {cloud.data["cc"].getStr} | {mac.data["cc"].getStr} |
 | Nim | {cloud.data["nim"].getStr} | {mac.data["nim"].getStr} |
 | NumPy's matrix product | {cloud.data["blas"].getStr} | {mac.data["blas"].getStr}, Apple's own |
-| between passes the middle case moved by | {int(round((cloud.data["spread"]["nim"][0].getFloat - 1) * 100))}% | {int(round((mac.data["spread"]["nim"][0].getFloat - 1) * 100))}% |
+| how much longer the slowest of five passes (runs of the whole benchmark) took than the fastest, for the median operation | {int(round((cloud.data["spread"]["nim"][0].getFloat - 1) * 100))}% | {int(round((mac.data["spread"]["nim"][0].getFloat - 1) * 100))}% |
 
 The processor and the compiler change together, so when narry gains we cannot always say which of the two did it.
 
 ## The two pictures
 
-Each tile is an operation on a million items, by its time beside NumPy's on the same machine: on the left narry is faster.
+Each tile is an operation on a million items, by its time beside NumPy's on the same machine: on the left narry is faster, and *even* means within a factor of 1.25.
 """
 nbSvg(tiles(cloud, million), &"**The cloud machine**: {cloud.count(million, vFaster)} faster than NumPy, {cloud.count(million, vEven)} even, {cloud.count(million, vSlower)} slower.")
 nbSvg(tiles(mac, million), &"**The Mac**: {mac.count(million, vFaster)} faster, {mac.count(million, vEven)} even, {mac.count(million, vSlower)} slower.")
@@ -76,7 +76,7 @@ Each operation falls in a column by its time over NumPy's; a column is a factor 
 """ & codeOf("docs/benchmarks.nim", "tiles")
 
 nbText: &"""
-Faster, even and slower than NumPy, and the typical time beside NumPy's:
+narry is compiled here by Nim 2, the Nim of today, and not by Nimony, the new compiler. How many operations are faster · even · slower than in NumPy, and the typical time as a multiple of NumPy's (× 0.5 is half of NumPy's time):
 
 | narry on Nim 2 | cloud | Mac |
 |---|---|---|
@@ -88,8 +88,8 @@ Both libraries are faster on the Mac, by different amounts. For the typical oper
 
 ## The mathematical functions: the machine
 
-This morning's post found that `exp` and its family are slow beside NumPy because NumPy uses the newest vector instructions: told to leave them out, it is even with us. The Mac is a
-second test, on a processor that does not have those of Intel. Times NumPy's time, a million items:
+This morning's post found that `exp` and its family are slow beside NumPy because NumPy uses the newest vector instructions, which compute several numbers at once: told to leave them out, it is even with us. The Mac is a
+second test, on a processor that does not have those instructions of Intel's. Here is narry's time as a multiple of NumPy's, on a million items, so 5 means that narry takes five times as long (`s`, `a` and `u` are arrays of `float64`):
 
 | | cloud | cloud, NumPy without the newer instructions | Mac |
 |---|---:|---:|---:|
@@ -99,11 +99,11 @@ second test, on a processor that does not have those of Intel. Times NumPy's tim
     rows.add &"| `{name}` | " & r(cloud, "elementwise", name) & " | " & r(cloud, "elementwise", name, beside = "numpy sse") & " | " & r(mac, "elementwise", name) & " |\n"
   rows) & &"""
 
-The two last columns nearly agree. These {functions.len} functions make {share}% of the change between the two machines; the rest is spread over many operations, most of all the simple arithmetic below. So for these functions a faster narry on Intel needs vector loops of its own or borrowed ones, and on a Mac NumPy is not ahead.
+The two last columns nearly agree. The table shows seven of {functions.len} such functions. Together the {functions.len} make {share}% of the change in the typical time, from {typical(cloud, million)} times NumPy's in the cloud to {typical(mac, million)} on the Mac; the rest is spread over many operations. The other operations that work on one item at a time, among them simple arithmetic such as `a + b`, make about a fifth of the change. So for these functions a faster narry on Intel needs vector loops of its own or borrowed ones, and on a Mac NumPy is not ahead.
 
 ## `float32`: ours, and worse on the Mac
 
-Every `float32` result passes through a small procedure that Nim 2 leaves in another C file, so that each number waits for a call. We tried the word that mends it, `inline`, on the Mac as well.
+Every `float32` result passes through a small procedure that rounds it. Nim 2 puts that procedure in another C file, where the C compiler cannot write it into the loop, so each number waits for a call. We tried the word that mends it, `inline`, on the Mac as well.
 Nanoseconds an item, and for the product, of side 100, for each multiplication and addition:
 
 | on the Mac | as it is | with `inline` | NumPy |
@@ -113,22 +113,22 @@ Nanoseconds an item, and for the product, of side 100, for each multiplication a
 | `sum(f)` | {short(tried("as it is", "float32: sum(f)"))} | {short(tried("inline", "float32: sum(f)"))} | {t(mac, "numpy", "dtypes", "float32: sum(f)")} |
 | `matmul(f, f)` | {short(tried("as it is", "float32: matmul(f, f)"))} | {short(tried("inline", "float32: matmul(f, f)"))} | {t(mac, "numpy", "product", "float32: matmul(f, f)", 100)} |
 
-With one word the arithmetic is even with NumPy. The call costs about the same on both machines, {t(cloud, "nim", "dtypes", "float32: f + g")} and {t(mac, "nim", "dtypes", "float32: f + g")} ns, but the Mac could have done the addition
-in {short(tried("inline", "float32: f + g"))}: the faster the machine, the more a wasted call shows. Two other changes that we tried in the cloud did nothing here: the separate loop for items in a row, and building for this very processor.
+With one word the arithmetic is even with NumPy; the product gains most and is still far behind. The call costs about the same on both machines, {t(cloud, "nim", "dtypes", "float32: f + g")} and {t(mac, "nim", "dtypes", "float32: f + g")} ns, but the Mac could have done the addition
+in {short(tried("inline", "float32: f + g"))}: the faster the machine, the more a wasted call shows. This morning we had tried two more changes in the cloud, on top of `inline`: a separate loop for items that follow each other in memory, and a build for the newer processors. There the loop had halved the time of `sqrt(a)`, and the build had made `log(a)` and a few others faster. On the Mac that loop, and a build for its own processor, added nothing.
 
 ## Where the Mac makes narry faster
 
-Simple arithmetic is even in the cloud, where both wait for memory. On the Mac narry is ahead at a million items: `-a` takes {t(mac, "nim", "elementwise", "-a")} ns an item and in NumPy {t(mac, "numpy", "elementwise", "-a")}, `a + b`
-{t(mac, "nim", "elementwise", "a + b")} and {t(mac, "numpy", "elementwise", "a + b")}. The same `a + b` on 10,000 items is nearly even, {t(mac, "nim", "curves", "a + b", 10_000)} and {t(mac, "numpy", "curves", "a + b", 10_000)}, so the loops are alike and
-the difference comes with the size. A clue is `zeros(n)`, which only asks for memory: {t(mac, "nim", "making", "zeros(n)")} ns an item here, {t(mac, "numpy", "making", "zeros(n)")} in NumPy. Our guess is that NumPy pays for fresh memory at each large answer, and
+Most of the simple arithmetic is even in the cloud, where both libraries wait for memory. On the Mac narry is ahead at a million items: `-a` takes {t(mac, "nim", "elementwise", "-a")} ns an item and in NumPy {t(mac, "numpy", "elementwise", "-a")}, `a + b`
+{t(mac, "nim", "elementwise", "a + b")} and {t(mac, "numpy", "elementwise", "a + b")}. The same `a + b` on 10,000 items is nearly even, {t(mac, "nim", "curves", "a + b", 10_000)} and {t(mac, "numpy", "curves", "a + b", 10_000)}, so the loops are alike, and
+it is NumPy that takes longer for each item when the array is large. A clue is `zeros(n)`, which only asks for memory: {t(mac, "nim", "making", "zeros(n)")} ns an item in narry, {t(mac, "numpy", "making", "zeros(n)")} in NumPy. Our guess is that NumPy pays for fresh memory at each large answer, and
 narry gets back the piece it has just freed. We did not test it.
 
 At 10 million items it turns: `a + b` takes {t(mac, "nim", "curves", "a + b", 10_000_000)} ns in narry and {t(mac, "numpy", "curves", "a + b", 10_000_000)} in NumPy. We do not know why.
 
 ## Arraymancer on a Mac
 
-The [backend](../arraymancer-as-a-backend/) works there as it is, and gives NumPy's answers. Apple's C compiler comes without OpenMP, the threads Arraymancer uses, so on the Mac it ran on one thread only;
-the benchmark now finds that out by itself. Beside our own CPU backend, one thread each:
+The [backend](../arraymancer-as-a-backend/) works there as it is, and gives NumPy's answers. Apple's C compiler comes without OpenMP, which Arraymancer uses to compute on several threads, so on the Mac it ran on one thread only;
+the benchmark now finds that out by itself. Here it is beside narry's own backend, the CPU backend, on one thread each. The cells are as above, but × 1.6 is now a multiple of the CPU backend's time:
 
 | Arraymancer | cloud | Mac |
 |---|---|---|
@@ -145,15 +145,15 @@ Those are alike. The matrix product, the reason to choose this backend, is not. 
 | `float32`, Mac | {t(mac, "nim", "product", "float32: matmul(f, f)", 400)} | {t(mac, "arraymancer", "product", "float32: matmul(f, f)", 400)} | {t(mac, "numpy", "product", "float32: matmul(f, f)", 400)} |
 
 The innermost piece of such a product, its *kernel*, is written for each family of vector instructions. Arraymancer has seven kernels, all for Intel's and AMD's processors, and
-[takes them in only there](https://github.com/mratsim/Arraymancer/blob/544515d3f66d213d4044cf1de7d8582eb0c656da/src/arraymancer/laser/primitives/matrix_multiplication/gemm_ukernel_dispatch.nim). On any other it falls back on a general one. That its `float32` product still beats ours on the
-Mac is our missing word again: with `inline`, ours takes {short(tried("inline", "float32: matmul(f, f)"))} at side 100, where Arraymancer takes {t(mac, "arraymancer", "product", "float32: matmul(f, f)", 100)}.
+[includes them in a program only there](https://github.com/mratsim/Arraymancer/blob/544515d3f66d213d4044cf1de7d8582eb0c656da/src/arraymancer/laser/primitives/matrix_multiplication/gemm_ukernel_dispatch.nim). On any other it falls back on a general one. That its `float32` product still beats ours on the
+Mac is our missing word again. We tried `inline` at side 100 only: with it, ours takes {short(tried("inline", "float32: matmul(f, f)"))} ns there, and Arraymancer {t(mac, "arraymancer", "product", "float32: matmul(f, f)", 100)}.
 
-NumPy's product is far ahead of both on the Mac, {r(mac, "product", "matmul(s, r)", 400)} times faster than ours, where in the cloud it is {r(cloud, "product", "matmul(s, r)", 400)}. It is Apple's library, Accelerate, and it takes the same time whether we ask it for one thread or for all,
-{t(mac, "numpy", "product", "matmul(s, r)", 400)} and {t(mac, "numpy threads", "product", "matmul(s, r)", 400)}.
+NumPy's product is far ahead of both on the Mac, {r(mac, "product", "matmul(s, r)", 400)} times faster than ours, where in the cloud it is {r(cloud, "product", "matmul(s, r)", 400)} times. On the Mac NumPy leaves its products to Apple's library, Accelerate, which takes the same time whether we ask it for one thread or for all,
+{t(mac, "numpy", "product", "matmul(s, r)", 400)} and {t(mac, "numpy threads", "product", "matmul(s, r)", 400)} ns. So there we cannot say that NumPy's time is the time of one thread.
 
 ## Slow on both machines
 
-These are slow whatever the processor, some more in the cloud, so they are work for us. Times NumPy's time, a million items:
+These are slow on both processors, some more in the cloud, so they are work for us. narry's time as a multiple of NumPy's, on a million items:
 
 | | cloud | Mac |
 |---|---:|---:|
@@ -164,15 +164,15 @@ These are slow whatever the processor, some more in the cloud, so they are work 
     rows.add &"| `{name}` | " & r(cloud, group, name) & " | " & r(mac, group, name) & " |\n"
   rows) & &"""
 
-Two are slow mostly on the Mac: `max(a)`, {r(mac, "reductions", "max(a)")} times against {r(cloud, "reductions", "max(a)")}, and `signbit(s)`, {r(mac, "comparisons", "signbit(s)")} against {r(cloud, "comparisons", "signbit(s)")}. We did not look for the reason.
+Some others are slow mostly on the Mac: `max(a)`, {r(mac, "reductions", "max(a)")} times NumPy's time there against {r(cloud, "reductions", "max(a)")} in the cloud, `min(a)`, {r(mac, "reductions", "min(a)")} against {r(cloud, "reductions", "min(a)")}, and `signbit(s)`, {r(mac, "comparisons", "signbit(s)")} against {r(cloud, "comparisons", "signbit(s)")}. We did not look for the reason.
 
 ## What this changes for narry
 
 - **A gap measured on one machine is not a fact about the library.** The page [Benchmark](../../benchmark/) now has a section on other machines, and one on Arraymancer.
-- **The step on [slow loops](../../roadmap/) stays first, and `inline` first in it.** It pays on both machines, and more on the Mac. `max` and `min` join its list.
-- **For [what to borrow](../../roadmap/)**: Arraymancer's product helps on Intel and AMD only. On a Mac the fast one is already installed with the system, Accelerate. Vector loops for `exp` and its family gain nothing there.
-- **For a user of the Arraymancer backend**: on a Mac, choose it for its tensors, not for its speed.
-- **Not known**: Arraymancer with threads on a Mac, which needs another compiler or a library to install; why NumPy is slower on large answers there; a phone.
+- **On the roadmap, the list of narry's next steps, the one on [slow loops](../../roadmap/) stays first, and `inline` first in it.** It pays on both machines, and more on the Mac. `max` and `min` join its list.
+- **For the step that chooses [what to borrow](../../roadmap/) from faster libraries**: Arraymancer's product helps on Intel and AMD only. On a Mac a fast one is already installed with the system, Accelerate. Vector loops for `exp` and its family are not needed there to be even with NumPy.
+- **For a user of the Arraymancer backend**: on a Mac, choose it for its tensors (Arraymancer's own arrays, when a program already has them), not for its speed.
+- **Not known**: Arraymancer with threads on a Mac, which needs another compiler or a library to install; why NumPy is slower on large answers there; how fast narry is on a phone.
 
 ## Sources
 
