@@ -66,7 +66,7 @@ nbNote(&"""
   {ns(chainNow)} to {ns(chainNew)}; NumPy {ns(chainNumpy)}.
 - **First, the way the loops are written.** They read every number through a reference, and
   check every index in a normal build. Both keep the C compiler from doing several items at
-  a time. The same loop over plain rows, checked once, is {times(addNow, addNew)} times
+  a time. The same loop over *plain rows* (the numbers' address taken once, before the loop), checked once, is {times(addNow, addNew)} times
   faster on a thousand items.
 - **Second, write over an array nobody needs any more.** Nim counts who holds each array, so
   the `+` of `a + b * c` can ask whether anybody else has `b * c`. It takes no macro, and
@@ -79,10 +79,10 @@ nbNote(&"""
 nbText: """
 ## Three costs
 
-[What does `a + b * c` cost?](../what-does-a-plus-b-times-c-cost/) measured one expression in
-narry and left two steps on the roadmap: *No temporaries*, and *Faster loops*. This post comes
+narry is our array library for Nim. [What does `a + b * c` cost?](../what-does-a-plus-b-times-c-cost/) measured one expression in
+it and left two steps on the roadmap: *No temporaries*, and *Faster loops*. This post comes
 before them. It asks how others do it, and which of their ways fits an array whose dtype and
-backend are only known when the program runs.
+backend (where its numbers live, and what computes with them) are only known when the program runs.
 
 An operation on a large array pays for three things:
 
@@ -102,29 +102,29 @@ nbMermaid("""flowchart LR
   E --> B["Blocks: 1024 items at a time. NumExpr, MonetDB/X100"]
   E --> J["Join when compiled: Eigen, Julia, Laser"]
   E --> K["Join when run: XLA, PyTorch, MLX"]
-""", "Three ways to avoid the temporary, and who takes each. MLX records and evaluates later; its guide leaves compiling the graph for the future.")
+""", "Three ways to avoid the temporary, and who takes each: write over it, work a block at a time, or join the operations in one loop. The loop can be joined when the program is compiled or when it runs. MLX, an array library, records the operations as a graph and computes them later; its guide leaves compiling that graph, which would join them, for the future.")
 
 nbText: """
 | | what it does | what it needs |
 |---|---|---|
 | **NumPy** | writes over an operand with one owner, from 256 KB up | Python's count of references |
 | **ndarray** (Rust) | `a + &b` writes into `a`, which is given away | ownership, written in the types |
-| **Lean**, **Koka** | a pure update happens in place when nobody else holds the value | a count of references, and a compiler that moves |
+| **Lean**, **Koka** | a pure update happens in place when nobody else holds the value | a count of references, and a compiler that hands a value over at its last use |
 | **NumExpr** | runs the expression a block at a time, on a small virtual machine | the expression, as text |
-| **MonetDB/X100** | runs a database query a thousand values at a time, with loops compiled beforehand | a list of the loops to compile |
+| **MonetDB/X100**, a database engine | runs a query a thousand values at a time, with loops compiled beforehand | a list of the loops to compile |
 | **Eigen** (C++) | `a + b * c` is a type; the assignment writes one loop | types that say everything |
 | **Julia** | `a .+ b .* c` is one loop, by the rules of the language | dots, and a compiler at run time |
 | **Arraymancer**, **Laser** | `forEach x in a, y in b, z in c: x += y * z` | the loop's body, written by the user |
 | **XLA** (JAX), **PyTorch** 2 | record the program, join operations, generate code | a compiler inside the program |
 | **MLX** | records, and computes when a number is read | a graph |
 
-Four of these reasons matter for us.
+Four of these ways matter for us.
 
 ### NumPy asks who holds the array
 
 The comment at the top of NumPy's `temp_elide.c` explains the trick. In Python a named array is
 held by its name and by the call, so its count is at least two; "only temporaries can have a count of 1".
-When the count is 1, `a + t` becomes `t += a`. It says the gain is "4x-6x" when the work then
+When the count of `t` is 1, `a + t` becomes `t += a`. The comment says the gain is "4x-6x" when the work then
 stays in the caches.
 
 The hard part is not the count. C code may call NumPy with an array of count 1 that it still
@@ -165,7 +165,7 @@ array's numbers once, before the loop. This is the part narry lacks.
 
 ## One loop, by hand
 
-narry's loop today, reduced to one dtype and one operation:
+This is narry's loop today, reduced to one dtype and one operation. `Row` is a reference to a seq of numbers, as an array's buffer is. `i0` and `j0` say where `x` and `y` start, and `si` and `sj` how far apart their items are:
 """
 
 nbText: code("one_loop.nim", "proc walked")
@@ -196,7 +196,7 @@ the user's build is.
 
 **The reference.** `x.items[i]` means: find the row, then read the item. Nim tells gcc that any
 write may change anything (`-fno-strict-aliasing`), so after writing one number gcc must find
-the row again. Taking the rows out first removes the doubt. Nimony does not pass that option, and its
+the row again. Taking the rows out first removes the doubt. The check stops gcc by itself, so both have to go. Nimony, the new Nim compiler, which narry supports too, does not pass that option, and its
 floats are fast both ways ({ns(at("loop_nimony", 1000, "walked"))} and
 {ns(at("loop_nimony", 1000, "strided"))} ns). Its bytes are not, since in C a byte may overlap anything:
 {ns(at("loop_nimony", 1000, "bytes_walked"))} against {ns(at("loop_nimony", 1000, "bytes_strided"))}.
@@ -237,8 +237,8 @@ would depend on the processor.
 
 ## Several operations
 
-Now a chain, `(a * b + a) * b + a` and so on, up to twelve operations. It was written by hand in the four
-ways of the diagram, on rows that are already plain:
+Now a chain, `(a * b + a) * b + a` and so on, up to twelve operations. We wrote it by hand with a new array for each operation, and then in the three
+ways of the diagram, on rows that are already plain. This is the code for reuse and for blocks:
 """
 
 nbText: code("chains.nim", "proc overTheLast", "proc inBlocks")
@@ -265,12 +265,12 @@ block:
   nbText: table
 
 nbText: &"""
-The post on `a + b * c` found that a joined loop gains almost nothing over blocks. That is
-true of two operations. On twelve it is {times(chain("chains_c", million, 12, "blocks_1024"), chain("chains_c", million, 12, "joined"))}
+The post on `a + b * c` found that a joined loop gains almost nothing over blocks. That was
+with two operations, and there the gain is small here too, {ns(chain("chains_c", million, 2, "blocks_1024"))} ns against {ns(chain("chains_c", million, 2, "joined"))}. On twelve it is {times(chain("chains_c", million, 12, "blocks_1024"), chain("chains_c", million, 12, "joined"))}
 times faster, because it keeps the numbers in the processor's registers and never writes them down.
 The authors of X100 give the same reason for their joined loops, which "often perform twice as fast".
 
-Reuse is the least of the three on long chains, and still the one to do first. It
+On long chains of a million floats on C, reuse gains the least of the three, and it is still the one to do first. It
 works on ordinary expressions, computed at once, with no recording. Most formulas have two to
 four operations.
 
@@ -284,8 +284,8 @@ was best, and anything from 128 to 8192 worked well.
 
 ## Who holds this array?
 
-Reuse is safe only when nobody will look at the operand again. The earlier post called this
-the hard part, and thought of a macro on Nim 2 and a plugin on Nimony that read the program's
+Reuse is safe only when nobody will look at the operand again. The earlier post called knowing this
+the hard part, and thought of a macro on Nim 2 and a plugin on Nimony (a small program that the compiler runs, as it runs a macro) that read the program's
 text. NumPy, Lean and Koka suggest something simpler: count.
 
 Nim 2 (on C) and Nimony both count the owners of a `ref`. The count alone does not tell a
@@ -296,7 +296,7 @@ does one of two things:
 - the argument is not used again, as `b * c` in `a + b * c`: it is handed over, and has one owner;
 - the argument is used again: it gets one more owner, and the count says so.
 
-So the operator only has to ask. This is the toy's sum, whole:
+So the operator only has to ask. We tried it on a toy, a small array type of its own in `reuse.nim`. This is the toy's sum, whole. `alone` is true when a reference has one owner:
 """
 
 nbText: code("reuse.nim", "proc free", "proc `+`*")
@@ -307,7 +307,7 @@ Unlike NumPy, it needs no look at the call stack: the compiler guarantees what
 `let t = b * c`, a last use of `t` in `t + a` hands `t` over, though it has a name.
 
 The danger is an array overwritten while somebody still reads it. So the toy ran on
-thirteen cases, most of them attempts to make it go wrong:
+thirteen cases, most of them attempts to make it go wrong. (A *view* is an array that reads the numbers of another one, as a slice does.)
 """
 
 block:
@@ -335,7 +335,7 @@ nbText: """
 
 A loop by hand is not a library. So both changes went into a copy of narry:
 `prototype.diff`, about two hundred lines with their context. It covers `+ - * /` on float64,
-and `+ - *` on uint8 for the loops alone. All the library's tests pass with it on Nim 2,
+and `+ - *` on uint8, where only the loops change and no operand is written over. All the library's tests pass with it on Nim 2,
 the comparison with NumPy's values included.
 """
 
@@ -361,16 +361,15 @@ block:
 
 nbText: &"""
 Ten items gain only where there are temporaries: one operation alone still costs about
-{int(round(at("library_changed_release", 10, "add") * 10))} ns, whatever it computes. That is the
+{int(round(at("library_changed_release", 10, "add") * 10))} ns for the ten items together, whatever it computes. That is the
 subject of the side quest *The price of a small array*.
 
-With `-d:danger` the library is already faster today ({ns(at("library_now_danger", million, "expression"))}
-ns for `a + b * c` on a million), and ends in the same place
-({ns(at("library_changed_danger", million, "expression"))}). The prototype gives a careful build
-the speed of a careless one.
+With `-d:danger`, the build that turns every check off, the library is already faster today ({ns(at("library_now_danger", million, "expression"))}
+ns for `a + b * c` on a million). With the prototype it takes {ns(at("library_changed_danger", million, "expression"))}, about what the prototype takes with
+`-d:release` ({ns(exprNew)}). So with the prototype a build that keeps its checks is as fast as one without.
 
 One trap on the way. The bytes were first computed as the library does, through 64 bits. They stayed about eight
-times slower than the loop by hand: the kernel was a procedure that might raise,
+times slower than the loop by hand: the kernel, which computes one item, was a procedure that might raise,
 so Nim looked for an error after every item. Added as bytes, they wrap around by themselves.
 
 What the prototype does not touch is still slow with checks on: comparing two arrays takes
@@ -389,17 +388,17 @@ compiled to WebAssembly:
 | WebAssembly | {ns(at("rows_browser", 1000, "wasm"))} | {ns(at("rows_browser", million, "wasm"))} | {ns(at("rows_browser", 1000, "wasm_bytes"))} | {ns(at("rows_browser", million, "wasm_bytes"))} |
 | WebAssembly, vector instructions | {ns(at("rows_browser", 1000, "wasm_simd"))} | {ns(at("rows_browser", million, "wasm_simd"))} | {ns(at("rows_browser", 1000, "wasm_simd_bytes"))} | {ns(at("rows_browser", million, "wasm_simd_bytes"))} |
 
-For floats the engine already does well, and a new typed array costs more than a new plain one
+On a million floats the engine already does nearly as well with a plain array, though on a thousand the others are faster. A new typed array costs more than a new plain one
 ({ns(at("rows_browser", million, "typed_new"))} against {ns(at("rows_browser", million, "plain_new"))}
 ns an item for the sum into new memory). WebAssembly pays off for bytes. It is a reason for a
-backend of its own one day, not for changing the reference one.
+backend of its own one day, not for changing the reference one, the library's own plain CPU backend.
 
-The slow thing there is ours. A 64-bit integer in `nim js` is a BigInt, an integer of any size,
+The slow thing there is ours: the way we add bytes. A 64-bit integer in `nim js` is a BigInt, an integer of any size,
 and the kernels compute bytes through 64 bits. By hand, a million bytes added that way take
 {ns(at("loop_browser", million, "bytes_widened"))} ns an item, and
 {ns(at("loop_browser", million, "bytes_straight"))} added as they are.
 
-And one more trap of `nim js`, after the one found by the last post: `move` and `swap` of two
+And one more trap of `nim js`. [The post on `a + b * c`](../what-does-a-plus-b-times-c-cost/) had found that `result = newSeq[T](n)` copies the seq it has just made. We found that `move` and `swap` of two
 seqs copy every number. A loop that hands a seq on should keep it behind a `ref`.
 
 ## A recommendation
@@ -409,7 +408,7 @@ This is what decision 0054 proposes, in order.
 1. **Loops over plain rows**, checked once at their two ends. Everything else uses them.
 2. **Operators write over an operand nobody else holds**, by asking for the count.
 3. **`+=` truly in place**, with the same loops.
-4. **Blocks of 1024 for the backend that records.** The tape already has the
+4. **Blocks of 1024 for the backend that records.** narry has a second backend, the tape, which writes operations down and runs them when the numbers are read. So it already has the
    expression, and it is the way to go beyond NumPy on long chains.
 
 And what not to try now, with the reason:
@@ -418,7 +417,7 @@ And what not to try now, with the reason:
   that is not known then. Blocks give most of it. If a few expressions turn out to matter, X100's way fits
   better: their joined loops compiled into the library, for each dtype.
 - **Vector instructions by hand, or chosen when the program runs.** A third, in the nearest cache only.
-- **Typed arrays or WebAssembly in the reference implementation.** Nothing for floats.
+- **Typed arrays or WebAssembly in the reference implementation.** On a million floats they gain little, and a new typed array costs more than a plain one. For bytes, where WebAssembly does pay off, it belongs in a backend of its own.
 - **Threads.** Not measured. The arrays would have to be large, a count of references is one more thing to
   protect, and NumPy's own arithmetic does without.
 """
@@ -443,7 +442,7 @@ answer goes where an answer already is, so new memory is not in those numbers; i
 
 Machine: {measured["machine"].getStr}. {measured["tools"].getStr}. NumPy 2.5.5, a second time with
 `NPY_DISABLE_CPU_FEATURES` set to every group above its baseline. The machine is shared and not
-quiet: on C a number can move by a tenth or two between runs, in the browser by one or two. Read the ratios.
+quiet: on C a number can move by a tenth or two of a nanosecond between runs, in the browser by a nanosecond or two. Read the ratios.
 """
 
 nbText: """
@@ -457,7 +456,8 @@ nbText: """
   and gains less.
 - What XLA, PyTorch and X100 gain was not measured, only read.
 - The thirteen cases miss one, an array used twice in one line: `maximum(t, t + a)` gives wrong numbers on
-  Nim 2 when `+` takes over a named operand. [An array nobody can name](../an-array-nobody-can-name/) has
+  Nim 2 when `+` takes over a named operand. There `t` is lent to `maximum` and handed over to `+` in the same line, without one more owner,
+  so the sum is written over it and compared with itself. [An array nobody can name](../an-array-nobody-can-name/) has
   the case, and the rule the library follows.
 
 ## What this changes for narry

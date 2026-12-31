@@ -1,5 +1,5 @@
 """How long a few calls and a fit take from Python: NumPy, narry on the processor, narry on the GPU. Prints JSON, milliseconds, the
-middle of five runs. A run on the GPU ends when one number of the answer has come back.
+middle of five runs (of fifty for the ten numbers, of three for the two models). A run on the GPU ends when one number of the answer has come back.
     python time.py        (needs narry[gpu], NumPy and scikit-learn)"""
 import json
 import os

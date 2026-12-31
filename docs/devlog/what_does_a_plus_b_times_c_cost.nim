@@ -83,27 +83,30 @@ let
   savedThree = percentLess(chained(million, "plain_three"), chained(million, "chained_three"))
 
 nbNote(&"""
-- **The temporary costs about {percentLess(twoLoopsC, oneLoopC)}% of the time.** On a million
+- **The temporary costs about {percentLess(twoLoopsC, oneLoopC)}% of the time.** The temporary is the
+  array of the products `b * c`, which only the sum reads. On a million
   float64, by hand on C, `a + b * c` as two loops with a temporary array takes
   {ns(twoLoopsC)} nanoseconds an item; as one loop, {ns(oneLoopC)}. In a browser,
   {ns(twoLoopsJs)} against {ns(oneLoopJs)}.
 - **Both halves of it count.** A new array of a million floats costs about
   {ns(newArrayC)} ns an item, the second walk through memory about {ns(secondWalkC)}. Two
-  loops that write the sum over the temporary, instead of into a new array, take
+  loops that write the sum over the temporary, whose products are not needed any more, instead of into a new array, take
   {ns(at("loops", "C", million, "two_loops_in_place"))} ns. Two loops on 1024 items at a time
   take {ns(at("loops", "C", million, "in_blocks"))}, what the one loop takes.
-- **narry is {times(libraryC, oneLoopC)} times the one loop** on a million items
+- **narry, an array library for Nim, is {times(libraryC, oneLoopC)} times the one loop** on a million items
   ({ns(libraryC)} ns an item) and NumPy is at {ns(numpyC)}: NumPy has, since 2017, written
   the sum over a temporary that nobody else holds. In a browser narry is
   {times(libraryJs, oneLoopJs)} times the one loop.
-- **On ten items the temporary is not the problem, the array is.** The whole expression takes
+- **On ten items the temporary is not the problem, the array is.** Making an array, however small,
+  costs far more than the arithmetic on ten numbers. The whole expression takes
   {whole("library", "C", ten, "expression")} ns in narry,
   {whole("library", "NumPy", ten, "expression")} in NumPy, {whole("loops", "C", ten, "one_loop")} by hand.
-- **Nimony's `avoidtemps` works as it says**, on a toy value type: `a * b + c - d` goes from
+- **Nimony's `avoidtemps` works as it says**, on a toy value type. Nimony is another compiler for
+  Nim, and `avoidtemps` is a plugin of it that rewrites expressions to avoid temporaries: `a * b + c - d` goes from
   {copies[2]["plain"].getInt} copies of a whole vector to {copies[2]["chained"].getInt}, and from
   {ns(chained(million, "plain_three"))} to {ns(chained(million, "chained_three"))} ns an item.
   It does nothing for `a + b * c` as written, and **it cannot be put on narry's `Array`**:
-  it needs `x = a` to copy, and for an array `b = a` shares.
+  its first step is `x = a`, which has to copy the numbers, and with narry's arrays `x = a` copies nothing: both names share the same numbers.
 """, nkDone, "What was found")
 
 nbText: """
@@ -172,7 +175,7 @@ nbSvg(barChart(@[
 nbText: &"""
 The four other bars are ways in between, to see where the {ns(twoLoopsC - oneLoopC)} ns go.
 
-- **The sum written over the temporary**: `t = b * c`, then `a` is added to `t` where it
+- **The sum written over the temporary** (the third bar): `t = b * c`, then `a` is added to `t` where it
   is, and `t` is the answer. Still two walks, but only one new array:
   {ns(at("loops", "C", million, "two_loops_in_place"))} ns.
 - **1024 items at a time**: the two loops run on a block of 1024 items, then on the next.
@@ -190,13 +193,14 @@ memory costs about {ns(secondWalkC)} (two loops against one, both without new me
 array more and one walk more: together they are the {ns(twoLoopsC - oneLoopC)} ns between
 the first two bars.
 
-New memory is slow because it is new: the system hands out pages that the processor has
-never seen, and each one has to be mapped and filled with zeros before the loop writes its
-first number there. And writing the sum over the temporary saves more than the new array:
-its second walk reads `a` and writes where it has just read, two places in memory instead
+New memory is slow because it is new: the system hands it out in pages of 4 KB that the program has
+never used, and each one has to be mapped (given a place in the computer's memory) and filled with zeros before the loop writes its
+first number there. That is how systems work in general; we did not trace it here. And writing the sum over
+the temporary saves {ns(twoLoopsC - at("loops", "C", million, "two_loops_in_place"))} ns, more than the {ns(newArrayC)} of a new array:
+its second walk reads `a` and `t`, and writes where it has just read `t`. So it goes through two places in memory instead
 of three.
 
-The same for every size, on C and in a browser (what `nim js` makes of the same file):
+Here are the one loop and the two loops at every size, on C and in a browser (what `nim js` makes of the same file):
 """
 
 block:
@@ -213,8 +217,8 @@ nbText: &"""
 The temporary costs something at every size, between one and a half and two times on C.
 Compiled by Nimony, or run by Node, the same file tells the same story; those numbers are
 in `measured.json`. On ten
-items it is not memory traffic: asking for a small array takes about
-{whole("loops", "C", ten, "fresh_seq")} ns, as long as the arithmetic on ten numbers. The size
+items the cost is not reading and writing memory, it is asking for it: asking for a small array takes about
+{whole("loops", "C", ten, "fresh_seq")} ns, and the one loop without new memory {whole("loops", "C", ten, "one_loop_into")}. The size
 1048576 is there because [Are smaller strides faster?](../are-smaller-strides-faster/)
 found that a power of two can change everything; here it changes nothing, since every walk
 goes straight through memory.
@@ -242,7 +246,7 @@ nbText: &"""
 ## narry, and NumPy
 
 Now the library. The same expression, written with narry's operators on arrays of
-float64, and with NumPy at the pin:
+float64, and with NumPy {target("library", "NumPy")["target"].getStr.split(" ")[1]}:
 """
 
 nbSvg(barChart(@[
@@ -270,7 +274,8 @@ makes three new arrays for it.
 
 **narry's own operations are a little slower than the loops by hand.** One operation,
 `a + b`, takes {ns(at("library", "C", million, "one_operation"))} ns an item, and the
-expression takes more than two of them. The step *The reference CPU backend* already found
+expression takes more than two of them. The CPU backend is the part of narry that holds the numbers and computes. [The post about
+it](../the-reference-cpu-backend/) already found
 that its loops are slower than loops by hand and left it to the step
 [Faster loops, and what is left](../../roadmap/). Why the second operation of the
 expression costs more than the first was not looked into here.
@@ -278,14 +283,15 @@ expression costs more than the first was not looked into here.
 **`+=` does not help yet.** Writing `t = b * c` and then `t += a` asks, in words, for the
 third bar of the first chart. In narry it is slower than the expression
 ({ns(at("library", "C", million, "in_place"))} ns), because `t += a` today computes `t + a`
-as a new array and then copies it over `t`. The step *Operators and brackets* said so and
+as a new array and then copies it over `t`. The post [Operators and brackets](../operators-and-brackets/) said so and
 left it to *Faster loops*; this is its measurement.
 
 ### On ten items
 
 A million numbers is one end. The other end is a handful: a point, a colour, a row of a
-small matrix. The post [How NumPy started](../how-numpy-started/) tells how numarray was
-fast on large arrays and lost SciPy over small ones. Here is the whole expression on ten
+small matrix. The post [How NumPy started](../how-numpy-started/) tells how numarray, an array library
+begun in 2000, was fast on large arrays and slow on small ones, and how Numeric, the library before it, was the
+reverse. SciPy stayed with Numeric, and the speed on small arrays was one of the reasons. Here is the whole expression on ten
 items, in nanoseconds:
 
 | | C | browser |
@@ -296,11 +302,11 @@ items, in nanoseconds:
 | narry, `a + b` alone | {whole("library", "C", ten, "one_operation")} | {whole("library", browser, ten, "one_operation")} |
 | NumPy, `a + b * c` | {whole("library", "NumPy", ten, "expression")} | |
 
-An operation of narry on ten items costs about
+The second operation of the expression adds about
 {ns((at("library", "C", ten, "expression") - at("library", "C", ten, "one_operation")) * 10.0)} ns
-on C whatever it computes: finding the dtypes, the shapes, the backend, and making an array,
-which is four pieces of memory. It is {times(at("library", "C", ten, "expression"), at("loops", "C", ten, "two_loops"))}
-times the two loops by hand, and about half of NumPy, which has Python to go through. The
+on C, and almost none of that is arithmetic: narry finds the dtypes, the shapes and the backend, and makes an array,
+which is six pieces of memory. The whole expression takes {times(at("library", "C", ten, "expression"), at("loops", "C", ten, "two_loops"))}
+times the time of the two loops by hand, and about half of NumPy's, which has Python to go through. The
 numbers of the library include reading one item of the answer, which takes
 {whole("library", "C", ten, "read_one_item")} ns on C and {whole("library", browser, ten, "read_one_item")}
 in the browser. On small arrays, joining the loops would save one array out of two and not
@@ -318,19 +324,20 @@ One trap of `nim js` was found on the way, in the loops by hand. A procedure tha
 seq with `result = newSeq[float](n)` makes it and then **copies it**, on JavaScript only:
 {ns(at("loops", browser, million, "fresh_seq_copied"))} ns an item for a new seq of a million
 floats, against {ns(at("loops", browser, million, "fresh_seq"))} with `newSeq(result, n)`,
-which does not copy. The CPU backend makes its buffers inside an object, which does not
-copy; but the JavaScript of the library has the copying form in 19 other places, such as the
+which does not copy. The CPU backend makes its seqs inside the constructor of an object, `Buffer(f64: newSeq[float64](n))`, and `nim js` does not
+copy those; but the JavaScript of the library has the copying form in 19 other places, such as the
 numbers handed out by `toFloats` ({ns(at("library", browser, million, "read_out"))} ns an
 item in the browser, {ns(at("library", "C", million, "read_out"))} on C).
 
 ## Getting the loop back
 
 The roadmap asked what "recording the operations and running them together would save".
-narry has a backend that records: the tape. But the tape of today records the operations
+narry has a backend that records, called the tape: it writes down each operation, and computes only when the
+numbers are read. But the tape of today records the operations
 and then runs them one by one on the CPU backend, each with its whole array, so it saves
 nothing, and it copies the numbers in and out on the way:
 {ns(at("library", "C", million, "tape"))} ns an item. It is a toy to keep the library
-honest about backends, not a way to go fast.
+honest about backends: the tests of its functions run on it too, so a function that counts on how the CPU backend works fails there. It is not a way to go fast.
 
 So three toys were written for this post, in `fused.nim`. They are not in the library.
 
@@ -375,10 +382,9 @@ expression that is only known when the program runs, and on a million items they
 the loop by hand costs. Their price is on small arrays: on ten items the recorded expression
 takes {whole("fused", "C", ten, "recorded_in_blocks")} ns for the tree and its block,
 against {whole("fused", "C", ten, "by_hand")} by hand; still a quarter of what narry takes
-today. In the browser the blocks are less of a gain ({ns(at("fused", browser, million, "recorded_in_blocks"))}
-ns an item, against {ns(twoLoopsJs)} for the two loops by hand and {ns(at("fused", browser, million, "by_hand"))}
-for one loop): this toy reads its blocks through a reference at every item, which a
-JavaScript engine does not optimise as gcc does.
+today. In the browser the blocks are slower than the two loops by hand: {ns(at("fused", browser, million, "recorded_in_blocks"))}
+ns an item, against {ns(twoLoopsJs)}, and {ns(at("fused", browser, million, "by_hand"))}
+for one loop. That is still half of what narry takes there. Why the blocks gain less in a browser was not looked into.
 
 The macro is a toy in another way: it knows floats and seqs of one length. A real one has to
 know dtypes, shapes and broadcasting before it writes a loop, and on Nimony it would be a
@@ -386,7 +392,7 @@ plugin, as the next section's is.
 
 ## Nimony's `avoidtemps`
 
-The Nimony of the pin has a plugin for exactly this, written by Andreas Rumpf:
+The version of Nimony that narry was tested with that day (26f2211) has a plugin for exactly this, written by Andreas Rumpf:
 [`std/deps/avoidtemps`](https://github.com/nim-lang/nimony/blob/26f2211905e14a2dd85bf632e31a509c88907201/lib/std/deps/avoidtemps.nim).
 It is a *type plugin*: a pragma on a type, and from then on the compiler hands every module
 that uses the type to the plugin, which rewrites it. Its own description: for a type that
@@ -406,7 +412,7 @@ e -= d
 ```
 
 One copy of `a`, then every operation in place: no temporary at all. It is what NumPy does
-when the program runs, done when the program is compiled. It does not join the loops: there
+when the program runs, done when the program is compiled. It does not join the loops: after the copy there
 are still three walks, over `e` each time. Nimony's own `std/vectors` uses it for its small
 vectors.
 
@@ -422,7 +428,8 @@ type
     items*: seq[float]
 ```
 
-How many whole vectors each expression copies, counted by the program (`avoidtemps.nim`):
+The table has how many whole vectors each expression copies, counted by the program (`avoidtemps.nim`). The last row
+assigns to a variable that is already there:
 """
 
 block:
@@ -432,11 +439,12 @@ block:
   nbText: table
 
 nbText: &"""
-The plugin does what it says, and the table shows its edges. It follows a chain from its
+The plugin does what it says, and the table shows its edges. A chain here is a row of operations
+in which each one works on the result of the one before: `a * b + c - d` has three steps. The plugin follows a chain from its
 **leftmost** operand, so `b * c + a` becomes one copy and two operations in place, and
 `a + b * c`, the expression of this post, is left alone: its leftmost operand is `a`, the
 chain from it has one step, and `b * c` on the right is a chain of one step too, which the
-plugin does not think worth a temporary of its own. Addition does not care about the order,
+plugin leaves alone: for a new variable it rewrites only chains of two steps or more. Addition does not care about the order,
 but the plugin cannot know that `+` on a type it has never seen can be turned around.
 
 And the times, on a million items, compiled by Nimony:
@@ -465,16 +473,17 @@ For narry's `Array` it is not. `b = a` shares the numbers
 ([decision 0014](../../decisions/)), and an `Array` is a reference
 ([decision 0023](../../decisions/)). To see what the plugin does with such a type, two
 more toys carry it: `Shared`, a reference, and `Handle`, an object that holds a reference to
-its numbers. In both, `x = y` copies nothing, and `+` and `*` make new numbers, as
-narry's do. Then `let e = b * c + a`, with `b` full of 2 before:
+its numbers. In both, `x = y` copies nothing, and `+` and `*` put their answer in new memory, as
+narry's do. The table has the first number of `e` and of `b` after `let e = b * c + a`, where `a` is full of 1, `b` of 2 and `c` of 3. So `e`
+should be 7, and `b` should still be 2:
 
 | the type | `e` | `b` afterwards |
 |---|---:|---:|
 | `Shared`, a reference | {ns(sharing["reference"]["e"].getFloat)} | {ns(sharing["reference"]["b_after"].getFloat)} |
 | `Handle`, an object holding a reference | {ns(sharing["handle"]["e"].getFloat)} | {ns(sharing["handle"]["b_after"].getFloat)} |
 
-On the reference, the plugin at the pin rewrites nothing: the answer is right and nothing is
-saved. On the object that holds a reference it rewrites, `var e = b` shares `b`'s numbers,
+On the reference, this version of the plugin rewrites nothing: the answer is right and nothing is
+saved (why was not looked into). On the object that holds a reference it rewrites, `var e = b` shares `b`'s numbers,
 and `e *= c` then multiplies `b` itself: the answer is right and **`b` has been overwritten**.
 No error, no warning: the promise was broken by the type, not by the plugin.
 
@@ -491,7 +500,7 @@ nbText: &"""
   computing gives the numbers of the loop by hand, compared before it is timed. The counts
   of copies are counted by the program, with every operand used again afterwards (an operand
   that is not used again is moved, not copied, and the count would be lower). The loops by
-  hand ran on Nim 2, on Nimony and on JavaScript.
+  hand ran on Nim 2 (the usual compiler, which made every number *on C* here that does not name Nimony), on Nimony and on JavaScript.
 - One machine, a virtual one, not quiet. Read the ratios. The fresh memory of a million
   floats is the most machine-dependent number here: another system hands out pages
   differently.
@@ -506,20 +515,20 @@ nbText: &"""
 
 ## What this taught narry
 
-Nothing changes in the library in this pull request: a thread is opening the set of
-backends, and this post only measures. What it found is added to the step
-[Faster loops, and what is left](../../roadmap/), in this order of what a million items
-gain for the work it takes:
+Nothing changes in the library in this pull request: other work, going on now, lets a program add its own
+backends to narry, and this post only measures. What it found is added to the step
+[Faster loops, and what is left](../../roadmap/). The order is by how much a million items
+gain for the work it takes, the best first:
 
 1. **Write over a temporary that nobody else holds**, as NumPy does. By hand it takes
    `a + b * c` from {ns(twoLoopsC)} to {ns(at("loops", "C", million, "two_loops_in_place"))}
    ns an item, most of the way to the one loop, and it needs no new idea in the backends:
    one request that writes its answer over one of its operands. The hard part is knowing
    that nobody else holds the temporary. On Nimony a plugin on the type can see it in the
-   program's text; on Nim 2 the module that already looks at the text of the brackets
-   (`compat/syntax.nim`) could.
-2. **Make `+=` in place.** It is the same request, asked for by the user.
-3. **Blocks of 1024 items**, for the backend that records. They bring a recorded expression
+   program's text. On Nim 2 narry already has a macro that reads the text of an index, `a[...]`
+   (`compat/syntax.nim`), and a macro could read a whole expression in the same way.
+2. **Make `+=` in place.** It is the same work, writing the sum over an array that is already there, but here the user asks for it.
+3. **Blocks of 1024 items**, for the backend that records. On C they bring a recorded expression
    to the time of the loop by hand without a compiler. It is what the tape could become,
    and a reason to keep a backend that records.
 4. **One loop written when the program is compiled** gains nothing over the blocks on a
@@ -535,7 +544,7 @@ And three findings that are not about temporaries:
   JavaScript has that form in 19 places. `newSeq(result, n)` does not copy. The page
   [Nim 2 and Nimony](../../two-compilers/) has it as a new row.
 
-`avoidtemps` stays out: it is for values, and an `Array` shares. No decision changes.
+`avoidtemps` stays out: it is for values, and an `Array` shares. None of the project's [decision records](../../decisions/) changes.
 
 Three side quests are proposed, added to the list of the [side quests](../../side-quests/):
 
@@ -548,7 +557,7 @@ Three side quests are proposed, added to the list of the [side quests](../../sid
   allocator keeps and gives back, and what a pool of buffers would save, on C and in a
   browser.
 - **The price of a small array.** What an `Array` of ten items is made of, piece by piece,
-  timed: the four pieces of memory, the dtype, the shape, the choice of the backend. And
+  timed: the pieces of memory, the dtype, the shape, the choice of the backend. And
   how small a NumPy array, a Julia one and a C++ one are.
 
 ## Sources

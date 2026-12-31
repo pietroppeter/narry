@@ -1,0 +1,5 @@
+{
+  "about": "How large, in bytes, three small programs are: plain.nim, asks.nim and drawing.nim, compiled with the commands of sizes.sh on the library at commit cd30c0f, the day of the post.",
+  "c": {"plain": 285416, "asks": 285416, "drawing": 346856},
+  "js": {"plain": 1092661, "asks": 1104571, "drawing": 1200583}
+}

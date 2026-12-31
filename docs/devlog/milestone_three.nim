@@ -45,12 +45,14 @@ nbText: &"""
 
 **M3 · {milestone("M3").title}.** {milestone("M3").proof}
 
+narry is an array library for Nim. It follows the [Array API standard](https://data-apis.org/array-api/latest/), which says what the functions of an array library are called and what they do, and NumPy, for the values. M3 ends phase 2. The *core* is the standard without its two extensions, linear algebra and Fourier transforms, and the [coverage map](../../coverage/) is our page with a row for each name.
+
 - **Reached.** Of the {that["core"].getInt} names of the
-  core, {that["core_done"].getInt} are done, and three are DLPack's, which the milestone leaves for later. The
+  core, {that["core_done"].getInt} are done, and three are for DLPack, the standard's way to hand an array to another library without a copy, which the milestone leaves for later. The
   last one, `__array_namespace__`, is left out: it answers a question that only a Python program has.
 - **The phase itself went as planned.** Its {history["at_the_start"].len} steps are the ones it opened with: none was added,
   none was moved. {history["core_done_before"].getInt} names were done when it opened.
-- **It left {handed} choices made for Pietro**, and {that["proposed"].getInt} decision records waited for him. Four
+- **In this phase the agents made {handed} choices for Pietro**, narry's author, and {that["proposed"].getInt} decision records waited for him. Four
   deserved a real look: he has answered them all, and they are below.
 - **What comes next: the library is used**, on a piece of scikit-learn and a piece of SciPy, and linear algebra comes after. Pietro chose
   this order ([decision 0066](../../decisions/)), and the plan is in [Two ways from here](../two-ways-from-here/).
@@ -58,7 +60,7 @@ nbText: &"""
 ## What is missing
 
 The coverage map was counted before this post was written, and seven rows outside the extensions
-were not done, besides DLPack's three. No step had them.
+were not done, besides DLPack's three. No step of the phase had been given them.
 
 | Name | What was wrong | Now |
 | --- | --- | --- |
@@ -76,7 +78,7 @@ nbText: """
 ## The proof, run on this page
 
 NumPy's answers are kept in files, bit for bit. The code below reads all of them, makes the same
-calls with narry on each backend, and compares every number.
+calls with narry on each backend, and compares every number. A backend is the part of narry that stores the arrays and computes with them. There are two: `bkCpu` computes at once, and `bkTape` records the operations and computes when a number is read.
 """
 
 nbCode:
@@ -91,7 +93,7 @@ nbNote("""
 Some functions may differ from NumPy in the last digit or two: where NumPy's own answer changes
 from one machine to another, a case carries a tolerance
 ([decision 0009](../../decisions/)). This page is built by Nim 2 and compiled to C. The same comparison runs on
-Nimony and on JavaScript, on every push (`tests/test_referee.nim`).
+Nimony, the new Nim compiler, and on JavaScript, on every push (`tests/test_referee.nim`).
 """, nkDone, "What was checked, and where")
 
 nbText: """
@@ -153,9 +155,9 @@ And it is faster. Nanoseconds for each number, compiled to C, before and after
 [the last build step](../every-loop-over-plain-rows/) of the phase:
 
 {table}
-The plain loops are now as fast as NumPy's. The last three rows are not: NumPy has vector code of its own
-for them, which is better borrowed than written again. Picking at pairs of positions, `a[rows, cols]`, was found slow after that step: three times a
-`take` on C, nearly four in a browser ([Heal a picture](../heal-a-picture/)). In a browser a few things became slower
+The plain loops of `a + b` and `a < b` now take NumPy's time, and `a[mask]` takes half of it. The other rows are still slower than NumPy's, and the last three by five times or more. For `exp`, and for the sort with which it finds the different values of floats (`uniqueValues`), NumPy has vector code, which computes several numbers at once.
+That code is better borrowed than written again. Picking at pairs of positions, `a[rows, cols]`, was found slow after that step: it takes three times as long as
+`take`, which picks at one list of positions, on C, and nearly four times in a browser ([Heal a picture](../heal-a-picture/)). In a browser a few things became slower
 than before, `nonzero` among them; that post has the list.
 
 ## What the phase built
@@ -173,23 +175,23 @@ than before, `nonzero` among them; that post has the list.
     steps.add &"| [{s.title}](../{s.post}/) | {s.kind} | {took} |\n"
   nbText: steps & &"""
 
-The time, in hours and minutes, runs from the merge that claimed the step to the merge that finished it. All of it,
+Before an agent starts a step it claims it: it writes on the roadmap that the step is its own, so that no other agent takes it. The time, in hours and minutes, runs from the merge of that claim to the merge that finished the step. The whole phase,
 from the plan to the last build step, is {merges.len} merges in three hours and a quarter, on the night
 between 24 and 25 December, with up to four steps under way at once and a side quest beside them.
 
 ## The side quests
 
-Eight ran beside the steps. None of them changes the library: each uses it for something, and files what it learned.
+A side quest is a post that uses the library for something playful, or tells a piece of the history of arrays. Eight ran beside the steps. None of them changes the library: each uses it for something, and files what it learned.
 
 | Side quest | What it found |
 | --- | --- |
-| [A Mandelbrot set, broadcast](../a-mandelbrot-set-broadcast/) | A row, a column and two lines draw it. The picture showed how much a chain of operations pays for its temporaries, and that `nonzero` was slow. |
+| [A Mandelbrot set, broadcast](../a-mandelbrot-set-broadcast/) | A row, a column and two lines draw it. The picture showed how much a chain of operations pays for its temporaries, the new array that each operation makes, and that `nonzero` was slow. |
 | [The price of a small array](../the-price-of-a-small-array/) | Adding ten numbers took seventy times what a loop takes. A change of twenty lines made it five times faster in a browser, and the last build step started from it. |
 | [A number that is not there](../a-number-that-is-not-there/) | Missing values stay out of the array: a masked array is a separate type of under forty lines (decision 0057). |
-| [Iverson's examples, run again](../iversons-examples-run-again/) | Twenty-four programs of 1979, checked against the answers he printed. Factorials and binomials are missing: in Python they are SciPy's. |
+| [Iverson's examples, run again](../iversons-examples-run-again/) | Twenty-four programs that Kenneth Iverson, who made the array language APL, printed in 1979, checked against his answers. Factorials and binomials are missing: in Python they are SciPy's. |
 | [A sound as a picture](../a-sound-as-a-picture/) | The first Fourier transform on narry, written in the page, with tests that the real one will use. |
-| [A plugin that knows arrays](../a-plugin-that-knows-arrays/) | One loop instead of twelve operations is six times faster, and few formulas are like that. The library carries no plugin (decision 0062, proposed). |
-| [Heal a picture](../heal-a-picture/) | Nine pixels in ten can go and most of the picture comes back. Reading at pairs of positions was found slow, and `-x ^ 2` drew a wall instead of a bell. |
+| [A plugin that knows arrays](../a-plugin-that-knows-arrays/) | A plugin is a program that Nimony runs while it compiles. One that joins twelve operations into one loop makes them six times faster, but few formulas are that long. The library carries no plugin (decision 0062, proposed). |
+| [Heal a picture](../heal-a-picture/) | Nine pixels in ten can go and most of the picture comes back. Reading at pairs of positions was found slow, and `-x ^ 2`, which Nim reads as `(-x) ^ 2`, drew a wall instead of a bell curve. |
 | [Fortran 90, the array language in plain sight](../fortran-90-in-plain-sight/) | One of the programs printed in its standard does the opposite of what it says. A diagonal should be a view, and the step that builds it now says so. |
 
 ## Looking back
@@ -197,7 +199,7 @@ Eight ran beside the steps. None of them changes the library: each uses it for s
 ### What went well
 
 - **The plan held.** Phase 1 grew from 5 steps to 19 while it ran. This one kept its {history["at_the_start"].len}. The later phases have steps
-  of their own now, so what was found on the way had somewhere to go.
+  of their own now, so what was found on the way was written there, and did not make this phase longer.
 - **Research before the hard choices.** What NumPy does with two arrays of positions, why its complex
   product changes with the processor, and where a loop loses its time were known before anyone built on them.
 - **Cases before code.** Every function was written against NumPy's answers, which were already in a file. Nobody had to argue
@@ -210,11 +212,11 @@ Eight ran beside the steps. None of them changes the library: each uses it for s
 - **A design from research was wrong, and quietly.** The research on speed proposed that an operator
   write its answer over an operand nobody needs any more. On Nim 2 that made `maximum(t, t + a)` compare the sum with
   itself: a wrong number and no error. The step that built it
-  [found it](../an-array-nobody-can-name/) by trying the design on hard cases first. The research had tried it on one formula, for its speed.
+  [found it](../an-array-nobody-can-name/) by trying the design on hard cases first. The research had tried it on thirteen cases, but in none of them was an array used twice in one line.
 - **Two changes that were right alone broke the pages together.** One step added a way to index
-  with an array of one number, and another a page with a helper of the same name. Each was green. CI caught it when the second was brought up to date.
+  with an array of one number, and another a page with a helper of the same name. Each passed the checks alone. CI, the checks that GitHub runs on every push, caught it when the second was brought up to date with the first.
 - **Seven names belonged to nobody.** The milestone counts rows, the plan listed steps, and no one checked that
-  each row had a step. That is why the milestone is one short today.
+  each row had a step. That is why seven rows were still open when the last build step was done.
 - **Claiming a step costs a merge.** {claims} of the {merges.len} merges only wrote a name beside a step. It
   works, no step was done twice, and it is more than a third of the traffic.
 
@@ -225,9 +227,9 @@ chose, and logged each choice. What the record says, taken together:
 
 - **His own are about how we work**: a phase opens with an article that plans it, mixes research and side quests with the building, and ends
   with this section. None is about the array. The night's design was left to the agents.
-- **Nothing of theirs was sent back so far.** He has looked at two, and kept both: a cast to the nearest integer, as recommended, and `-x ^ 2` as Nim
+- **He had sent back none of the agents' choices when this was written.** He had looked at two, and kept both: a cast to the nearest integer, as recommended, and `-x ^ 2` as Nim
   reads it, where the agents had come to suggest refusing it.
-- **They changed two earlier records.** The plan of the next phase moved out of this post and into an article of its own, and
+- **The agents changed two earlier decisions.** The plan of the next phase moved out of this post and into an article of its own, and
   an operator writes over fewer operands than the research had proposed, after the wrong numbers told above.
 - **The rest still waits for him**, and later steps are built on it. That is the cost of a night that kept moving. The
   [Decisions](../../decisions/#waiting-for-pietro) page lists the records, each with the one thing to look at and the other way it could have gone.
@@ -239,12 +241,22 @@ answered them on 25 December:
 | --- | --- | --- | --- |
 | 0047 | 300.0 as an `int8` becomes 127, and a NaN becomes 0 | A mistake passes without an error | "Ok nearest integer": it stays |
 | 0046 | `-x ^ 2` means `(-x) ^ 2` | It is Nim's rule, and the opposite of Python's. The author of [Heal a picture](../heal-a-picture/) typed it right after reading the rule, and got a wrong picture without an error. Refuse it when the program is compiled? | "No refusal": the reading and the parentheses are normal to him |
-| 0061 | `pick` and `takeWhere` are public | Two names the standard and NumPy do not have | Both stay public: "they do seem nice" |
+| 0061 | `pick`, which takes one item along an axis, and `takeWhere`, which takes the items where a mask is true, are public | Two names the standard and NumPy do not have | Both stay public: "they do seem nice" |
 | 0051 | `meshgrid([x, y])` takes a list | It is typed often, and Python has no brackets there | It stays: he reads it better with the brackets |
 
-None of the four changed. The names can still change before the first release.
+None of the four changed. The names `pick` and `takeWhere` can still change before the first release.
 
-The whole list:
+The whole list has only what was decided. The page [Human decisions](../../human-decisions/) has the question behind each line, and these lines need it here:
+
+- *Built as proposed: pairs, as in NumPy* (0048): `a[rows, cols]` takes one item for each row and the column beside it. A mask between the brackets makes the recording backend compute, and then it records again.
+- *The patch* is the change of twenty lines from *The price of a small array*.
+- *They fail too* (0056): the functions that find unique values, given complex numbers, which have no order here.
+- *Loops over plain rows first* (0054) is the order of the work on speed. A plain row is a stretch of numbers that a loop reads straight from memory. The *tape* is the recording backend's list of operations, and it runs them a block of items at a time.
+- *On Nim 2 only an operand written as a call* (0058): in `f(x) + b` the program has no name for the answer of `f(x)`, so the sum can be written over it. Decision 0054 let an operator do that with any operand that nobody needs any more.
+- *An array is one step of a shared tape* (0058): a tape of a thousand steps runs by itself, or a loop that never reads its numbers would make it grow without end.
+- *It stays a toy in the post's folder*: the Fourier transform of *A sound as a picture*.
+- *The library carries no plugin* (0062): if one ever joins the library, the two conditions hold for it.
+- *Propose to leave it out* (0063): `__array_namespace__`, until Pietro answered.
 """
 
 nbHumanDecisions 2
@@ -255,7 +267,7 @@ nbText: &"""
 CI was looked at again: {ci["runs"].getInt} runs since the last time. {ci["cancelled"].getInt} were cancelled by a newer push, and
 {ci["failed"].len} failed, both for a real reason. None was run again to make it pass, so there is no sign of a test that fails by chance.
 
-It has become slower, because there is more to check. The middle time of twenty runs, in seconds:
+It has become slower, because there is more to check. The median time of the first twenty runs and of the last twenty, in seconds:
 
 """
 
@@ -281,6 +293,8 @@ Claims stay as they are: that is a fair price for never doing a step twice.
 
 ## The split into phases
 
+At the end of a phase we look at the later ones, and ask of each whether it is still right:
+
 """
 
 block:
@@ -288,7 +302,7 @@ block:
   for (id, verdict) in {
       "3": "Yes, and **it comes next**: the formulas above need nothing from linear algebra but one `solve`. It has its [plan](../two-ways-from-here/).",
       "4": "Yes, after phase 3, and planned again then: from what scikit-learn and SciPy called, and from where a fit spent its time.",
-      "5": "Yes. DLPack waits there with the C ABI. The recording backend grew up in this phase, and could be the start of a real one.",
+      "5": "Yes. DLPack waits there with the C ABI, the way for other languages to call the library. The recording backend is a toy that runs its operations on `bkCpu`. In this phase it learned to keep what it has computed and to work in blocks, and it could be the start of a real one.",
       "6": "Yes. It waits for all the others."}:
     let p = phase(id)
     let before = outlineOf24December(id)
@@ -305,7 +319,7 @@ phase 4, with M5. The [roadmap](../../roadmap/) and the older posts have the new
 
 ## What this changes for narry
 
-- Six more rows of the [coverage map](../../coverage/) are done, with a test that runs on the three targets.
+- Six more rows of the [coverage map](../../coverage/) are done, with a test that runs on C, on JavaScript and on Nimony.
 - Decision 0063 leaves `__array_namespace__` out, and the coverage map says so.
 - The [Decisions](../../decisions/#waiting-for-pietro) page opens with the records that wait for Pietro.
 - Using the library comes before linear algebra, and has its steps and its side quests on the [roadmap](../../roadmap/).

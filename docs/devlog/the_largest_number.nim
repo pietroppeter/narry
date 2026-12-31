@@ -1,4 +1,4 @@
-## devlog: 27 Dec 2026 12:20 perf.17 | The largest number | Finding the largest of a million numbers was five times slower than NumPy, because of a question asked a million times. Now it is asked beside the work.
+## devlog: 27 Dec 2026 12:20 perf.17 | The largest number | Finding the largest of a million `float32` took up to five times as long as in NumPy, because of a question asked a million times. Now it is asked beside the work.
 ## kind: performance
 import std/[json, strformat, strutils]
 import nimib
@@ -21,18 +21,18 @@ proc tries(rows: openArray[(string, string)]): string =
   for (name, shown) in rows:
     result.add &"\n| {shown} | {t(g[name][2].getFloat)} | {t(c[name][2].getFloat)} |"
 
-let tried = tries({"carefulf": "both questions at once, 8 notes (before)", "flags8f": "apart, 8 notes", "flags16f": "apart, 16 notes", "flags32f": "**apart, 32 notes**", "two32f": "a NaN found by a sum of `x * 0`", "blocks32f": "one question for 128 numbers, then the other", "eightf": "8 notes, each with a name of its own"})
+let tried = tries({"carefulf": "both questions at once, 8 notes (before)", "flags8f": "the questions apart, 8 notes", "flags16f": "apart, 16 notes", "flags32f": "**apart, 32 notes (now)**", "two32f": "32 notes, a NaN found by a sum of `x * 0`", "blocks32f": "32 notes, 128 numbers at a time: is there a NaN, then the largest", "eightf": "8 notes, each in a variable of its own and not in a list"})
 
 nbText: &"""
-`max(a)` looks at every number once and keeps the largest. It is hard to think of less work. Yet on a million numbers narry was up to {short(ns("mac", "before", "float32: max(f)", "1000000") / ns("mac", "numpy", "float32: max(f)", "1000000"))} times slower than NumPy, and [we had left it so](../the-slow-loops/) for want of a loop that every C compiler likes.
+`max(a)` looks at every number once and keeps the largest. It is hard to think of less work. Yet on a million `float32` narry, our array library, was up to {short(ns("linux", "before", "float32: max(f)", "1000000") / ns("linux", "numpy", "float32: max(f)", "1000000"))} times slower than NumPy, and [we had left it so](../the-slow-loops/) for want of a loop that is fast with every C compiler. narry is written in Nim, which is translated to C, and the loop we had tried then was faster with clang and slower with gcc.
 
 ## In short
 
-- **For `float32`, `max` and `min` are now {short(ns("linux", "before", "float32: max(f)", "1000000") / ns("linux", "after", "float32: max(f)", "1000000"))} times as fast as before on Linux and {short(ns("mac", "before", "float32: max(f)", "1000000") / ns("mac", "after", "float32: max(f)", "1000000"))} times on a Mac.** For `float64` the gain is smaller, because a million of them wait for the memory.
-- **It is one loop, in plain Nim**, the same for Nim 2 and Nimony, for gcc and for clang.
-- **NumPy is still ahead**, by up to two times. It uses instructions we chose not to name.
+- **For `float32`, `max` is now {short(ns("linux", "before", "float32: max(f)", "1000000") / ns("linux", "after", "float32: max(f)", "1000000"))} times as fast as before on Linux with an AMD processor, {short(ns("cloud", "before", "float32: max(f)", "1000000") / ns("cloud", "after", "float32: max(f)", "1000000"))} with an Intel one, and {short(ns("mac", "before", "float32: max(f)", "1000000") / ns("mac", "after", "float32: max(f)", "1000000"))} times on a Mac.** `min` has the same loop, and we timed it only for `float64`. There the gain is smaller for both, probably because one instruction compares two `float64`, where it compares four `float32`. We did not measure why.
+- **It is one loop, in plain Nim**, the same for both compilers of Nim that narry is written for, Nim 2 and Nimony, and for the C compilers gcc and clang.
+- **NumPy is still ahead**: `max` takes narry up to about twice as long. NumPy uses instructions of the processor that we chose not to write (*What NumPy does that we do not*, below).
 
-Nanoseconds a number, for a million `float32`:
+Nanoseconds a number, for a million `float32` (the ratios above come from the times before they were rounded):
 
 | | Before | Now | NumPy |
 |---|---:|---:|---:|{lines("float32: max(f)", "1000000")}
@@ -54,15 +54,17 @@ if a > b or a != a: a else: b
 
 The first is the work. The second asks whether `a` is a NaN, and it is asked a million times, to hear *no*.
 
-A processor has one instruction for the larger of two numbers, several pairs at a time. It answers `if a > b: a else: b`. The second question spoils the match, so the compiler writes three or four instructions, each waiting for the one before.
+A processor has one instruction for the larger of two numbers, several pairs at a time. It answers `if a > b: a else: b`. The second question spoils the match, so in place of that one instruction the compiler writes three or four, each waiting for the answer of the one before.
 
 ## Two rows of notes
 
-So we ask the two questions apart. Go along the row 32 numbers at a time, and keep two lists of 32 notes. The first has the largest so far, found as if NaN did not exist. The second starts with ordinary numbers and takes a NaN if one passes:
+So we ask the two questions apart. Go along the row 32 numbers at a time, and keep two lists of 32 notes, a note for each place in the group. The first list, `lanes`, has the largest so far at each place, found as if NaN did not exist. The second, `strange`, is there only to remember a NaN: a note in it becomes a NaN if one passes at its place, and otherwise does not change. It has to start with something, and starts with the first 32 numbers, as `lanes` does.
+
+In the code `manyLanes` is 32, `x` holds the numbers, the row starts at `i` and has `n` of them, and `first` is the largest from before this row. `laneLargest` is the old loop, which keeps eight notes and asks both questions of each number. `plain` is that comparison of two numbers, with both questions:
 
 """
 
-nbText: codeOf("src/narry/backends/cpu/folds.nim", "quickLargest")
+nbText: codeOf("folds_that_day.nim", "quickLargest")
 
 nbText: &"""
 At the end we look at the second list. No NaN: the largest of the first list is the answer. A NaN: we go over the row again with the old, careful loop. Rows with a NaN take longer than before, then, and all others less.
@@ -76,21 +78,21 @@ The idea is short. The trouble is to say it so that a compiler understands. We n
 | How it is written | gcc, Linux | clang, Mac |
 |---|---:|---:|{tried}
 
-With eight notes the same idea is *slower* than before with gcc. With 32 it is fast with both. Our guess is that a list of 32 is long enough for gcc to treat it as a loop worth its best work, while it takes a list of 8 apart into single numbers. We did not read the compiler to find out.
+With eight notes the same idea is *slower* than before with gcc. With 32 it is fast with both. Our guess is that a list of 32 is long enough for gcc to treat it as a loop worth its best work, while it takes a list of 8 apart into single numbers. We did not read the compiler to find out. The loop that takes 128 numbers at a time is as fast on a million numbers, and slower on a thousand.
 
-The line with `x * 0` is a neat trick: that product is 0 for every number and NaN for a NaN, so one sum tells. It was as fast. But infinity times 0 is a NaN too, and a row with an infinity is not rare: it is how [a model is told to ignore a word](https://arxiv.org/abs/1706.03762). Such rows would have become slower, so we left it.
+The line with `x * 0` is a neat trick: that product is 0 for every number and NaN for a NaN, so one sum tells. It was as fast. But infinity times 0 is a NaN too, and a row with an infinity is not rare: a language model is told to ignore a word [by giving it a score of minus infinity](https://arxiv.org/abs/1706.03762). Such rows would have gone through the old loop too, and become slower than before, so we did not use the trick.
 
 ## A compiler that stopped
 
-There is one place where the new loop is not used. The Python package for [a web page](../narry-in-pyscript/) is compiled for WebAssembly, and the compiler that does it stopped with an error of its own: it had met a comparison it had no instruction for. An older version of the same compiler takes the loop. So a page keeps the careful one, and the matter is on the page [Upstream debt](../../upstream/).
+There is one place where the new loop is not used. The Python package for [a web page](../narry-in-pyscript/) is compiled for WebAssembly, the instructions that a browser runs, by Emscripten, a C compiler built on clang. It stopped with an error of its own: it had met a comparison it had no instruction for. clang 18, an older version of the same compiler, takes a small version of the loop in C. So a page keeps the careful one, and the matter is on the page [Upstream debt](../../upstream/), our list of what could be changed in other projects.
 
 """
 
-nbNote("""
-- **The answers**: a NaN and an infinity at each kind of place in rows of 127 to 300 numbers, in `float64` and `float32`, on every backend, on Nim 2 and Nimony, besides the comparison with NumPy.
+nbNote(&"""
+- **The answers**: a NaN and an infinity in seven places of rows of 127 to 300 numbers (the first and the last, on both sides of a group of 32, and further on), in `float64` and `float32`, on Nim 2 and Nimony, and on every backend, which is what narry calls each of the parts that can do its computing. The comparison with NumPy's values passes too.
 - **One thing may differ from before**: when the largest number is zero, and the row has both `0.0` and `-0.0`, which of the two comes back. They are equal, and NumPy does not promise one either.
-- **Rows shorter than 128 numbers**, whole numbers, JavaScript and WebAssembly keep their loops.
-- **The Mac** is one of GitHub's, an M1 shared with others. The run on a laptop, which the page [Benchmark](../../benchmark/) shows, is still the older one.
+- **Rows shorter than 128 numbers**, whole numbers, JavaScript and WebAssembly keep their loops. On a short row the two lists cost more than they save: in C with gcc, 100 `float32` took {t(measured["tries"]["gcc on Linux"]["flags32f"][0].getFloat)} ns a number with the new loop and {t(measured["tries"]["gcc on Linux"]["carefulf"][0].getFloat)} with the old one.
+- **The Mac** is one of GitHub's, an M1 shared with others. The page [Benchmark](../../benchmark/) shows a Mac too, a laptop, and that run is from before this change.
 """, nkDone, "What was checked, and what was not")
 
 nbText: """
@@ -98,11 +100,11 @@ nbText: """
 
 NumPy is written for each kind of processor. On a Mac it uses [an instruction that keeps a NaN by itself](https://github.com/numpy/numpy/blob/main/numpy/_core/src/common/simd/neon/math.h), so both questions are one. On Intel's and AMD's processors it asks which one it runs on, and takes registers two or four times as wide as the ones every such processor has.
 
-We do that in one place, [the product of two tables](../../decisions/#0096-the-matrix-product-may-be-as-wide-as-the-processor), and decided that it is an exception. `max` is not worth a second one.
+narry uses such wide registers in one place, [the product of two tables](../../decisions/#0096-the-matrix-product-may-be-as-wide-as-the-processor), and decided that it is an exception, because its own loops are meant to stay small and plain. `max` is not worth a second one.
 
 ## What this changes for narry
 
-- `max` and `min` of long rows of floats, and what stands on them.
+- `max` and `min` of long rows of floats are faster on C, and what calls them gains with them. `argmax` and `argmin` keep the old loop.
 - A rule for a loop that has to be fast with every compiler: keep a list of 32, in short loops whose length is written in them, and time it with gcc and with clang.
 - The Mac's column on the page Benchmark waits for a new run on a laptop.
 

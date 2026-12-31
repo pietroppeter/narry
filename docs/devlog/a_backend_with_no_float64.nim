@@ -52,17 +52,17 @@ for name, time in before: most = max(most, after[name] - time)
 
 nbText: &"""
 A computer keeps a number in a fixed number of bits. `float64` has 64, and holds about 16 digits; `float32` has half of them, and holds 7. NumPy makes `float64` when nobody says otherwise, and narry does
-the same. A graphics card, which this phase of narry is about, mostly has no `float64` at all, and through WebGPU, the way in we chose, no number of 64 bits of any kind.
+the same. These kinds of number are called *dtypes*. narry is our array library for Nim, and the present phase of its plan is about computing on a graphics card. Such a card mostly has no `float64` at all, and through WebGPU, the interface to it that we chose, no number of 64 bits of any kind.
 
 So before a line for a graphics card is written, one question has to have an answer everywhere in the library: **what is `zeros(3)` where `float64` does not exist?** This step gives it, with no graphics card
-in sight: a small backend, `half`, computes on the processor and refuses everything wider than 32 bits.
+in sight. A backend is the part of narry that stores the arrays and computes with them. We wrote a small one, `half`, which computes on the processor and refuses everything wider than 32 bits.
 
 What came out:
 
 - **A program that names no dtype runs there as it is.** Of the 56 formulas we collected from scikit-learn, SciPy and textbooks, 51 run without a change of a letter, and their answers agree with NumPy's to 6 digits. Four of the others need complex numbers, which `half` lacks, and one names `float64`.
 - **A dtype that is named is never changed behind your back.** It fails, and says what there is instead.
-- **NumPy's cases agree too**: {insertSep("6494", ',')} of our {insertSep("19356", ',')} can be put to a backend with four dtypes, and all of them pass.
-- **scikit-learn's logistic regression, in half the digits, takes the same steps** in {sameSteps} fits of {fits.len}. The ninth stops early, and the reason is worth knowing before a graphics card is blamed for it.
+- **NumPy's cases agree too.** A case is a call with the answer that NumPy gave. {insertSep("6494", ',')} of our {insertSep("19356", ',')} can be put to `half`, which has only the dtypes `bool`, `int32`, `uint32` and `float32`, and all of them pass.
+- **scikit-learn's logistic regression, in half the digits, takes the same number of steps** in {sameSteps} fits of {fits.len}. The ninth stops early, and the reason is worth knowing before a graphics card is blamed for it.
 """
 
 nbNote("""
@@ -82,7 +82,7 @@ nbText: "```text\n" & part("same_program.txt", "bkCpu", "  sum of bools") & "\n"
 nbText: """
 The questions have the same answers. A seventh has fewer digits: `0.1428571492433548` is the `float32` nearest to 1/7, and only its first seven digits are right.
 
-And when a dtype *is* named:
+And when a dtype *is* named (`to` moves an array to another backend):
 """
 nbText: "```nim\n" & part("same_program.nim", "try: discard zeros", "except ArrayError as e: echo \"  \", e.msg\nx".split("\nx")[0]) & "\n" & part("same_program.nim", "let measured", "echo \"  \", to(") & "\n```"
 nbText: "```text\n" & part("same_program.txt", "a dtype that is named", "  [1.5") & "\n```"
@@ -107,7 +107,7 @@ The code is as small as the drawing. A dtype that narry picks goes through the f
 """
 nbText: "```nim\n" & part("defaults_that_day.nim", "proc fitted", "  of dkComplex") & "\n\n" & part("defaults_that_day.nim", "proc checkHeld", "  fail(") & "\n```"
 nbText: """
-A backend says what it has in one constant, whose name follows from its own. A backend without it has everything, so those that exist did not change:
+A backend says what it has in one constant, named after the backend. A backend without it has everything, so those that exist did not change:
 """
 nbText: "```nim\n" & part("half_that_day.nim", "const halfDTypes", "const halfDTypes") & "\n```"
 
@@ -127,8 +127,8 @@ nbText: """
 | `int32` + `float32` | `float64`, NumPy's own rule for the two together |
 | random numbers | `float64` draws, `int64` whole numbers |
 
-The last but one surprised us. No dtype of 64 bits goes in, and one comes out, because a `float32` cannot hold every `int32`. NumPy plays safe and doubles the bits. Where they cannot be doubled the sum is
-`float32`, and whole numbers over 16 million lose their last digits in it.
+The last but one surprised us. No dtype of 64 bits goes in, and one comes out, because a `float32` cannot hold every `int32`. NumPy plays safe and doubles the bits. On a backend with no `float64`, narry makes
+the sum a `float32`, and whole numbers over 16 million lose their last digits in it.
 
 ### A default that cannot tell
 
@@ -145,15 +145,15 @@ NumPy and most Python libraries use a value that means *nothing was said*, `dtyp
 
 ## Do the answers agree?
 
-`half` is the CPU backend behind a door that lets four dtypes through. That is on purpose: when an answer is wrong here, it is narry that took something for granted, and not a graphics card that computes in its own way.
+`half` hands all the work to the CPU backend, and lets only its four dtypes through. That is on purpose: when an answer is wrong here, it is narry that took something for granted, and not a graphics card that computes in its own way.
 
-**NumPy's cases.** The referee compares narry with what NumPy answered. A case for `half` is asked with whole numbers in 32 bits when they fit, and NumPy's `float64` answer is rounded to `float32`, with two units in the last
+**NumPy's cases.** The referee, our tool for this, compares narry with what NumPy answered. A case for `half` is asked with whole numbers in 32 bits when they fit, and NumPy's `float64` answer is rounded to `float32`, with two units in the last
 place allowed for what was rounded on the way. The cases that are *about* a dtype it lacks, two of every three, are left out and counted as such.
 
-**narry's own tests** run on it, on Nim, on JavaScript and on Nimony. Those that promise something of a dtype `half` does not have, such as what a cast to `int8` gives, skip it.
+**narry's own tests** run on it, on Nim, on JavaScript and on Nimony, the new implementation of Nim. Those that promise something of a dtype `half` does not have, such as what a cast to `int8` gives, skip it.
 
-**The formulas** are the closest thing we have to a user's program, and they are typed as a user types them. On `half`, 51 of 56 answer, and the worst of them is off by 1 part in 5 million, which is as good as `float32` gets.
-The one that names `float64` turns classes into columns of zeros and ones, and says `astype(y == classes, dtFloat64)`. It fails on `half` with the message above. That is the rule working, and it is also a habit to lose:
+**The formulas** are the closest thing we have to a user's program, and they are typed as a user types them. On `half`, 51 of 56 answer, and the worst of them is off by 1 part in 5 million, which is about as good as `float32` gets: its own numbers are up to 1 part in 8 million apart.
+The one that names `float64` turns classes into columns of zeros and ones, and says `astype(y == classes, dtFloat64)`. It fails on `half`, with the message *the backend half has no float64*. That is the rule working, and it is also a habit to lose:
 `where(y == classes, 1.0, 0.0)` names nothing and runs everywhere.
 
 ## Learning in half the digits
@@ -168,7 +168,7 @@ block:
   var rows: seq[Row]
   for f in fits: rows.add Row(name: f.name, steps: f.ours & " / " & f.theirs, coef: f.coef, chance: f.chance)
   let t = tabella(rows):
-    tabHeader "Nine fits in float32", "beside scikit-learn's in float64; a weight is off beside the largest weight"
+    tabHeader "Nine fits in float32", "beside scikit-learn's in float64; the largest error, as a part of the largest weight or probability"
     colsLabel {"name": "data", "steps": "steps, ours / theirs", "coef": "weights off by", "chance": "probabilities off by"}
     colsAlign(alRight, ["steps", "coef", "chance"])
     colsWidth {"name": "28%", "steps": "18%", "coef": "26%", "chance": "28%"}
@@ -176,13 +176,13 @@ block:
   nbTable t
 
 nbText: """
-The steps are the same in eight of nine, one by one, with half the digits. The exception, *uneven columns*, has one column a hundred times larger than the others and one a hundred times smaller.
+The number of steps is the same in eight fits of nine, with half the digits. One of the eight, *strong penalty*, is less close than the others: it stopped because its loss no longer changed, which is also what happened to the ninth. The ninth, *uneven columns*, has one column a hundred times larger than the others and one a hundred times smaller.
 
 A fit goes downhill on a **loss**, a number that says how wrong the predictions are, and stops when the ground is flat or when a step no longer lowers the loss. The weight of the tiny column hardly
 moves the loss: around step 26 a step lowers it from 0.44603097 to 0.44603095. `float32` cannot tell the two apart. The loss reads the same before and after, and the fit concludes that it has arrived, 19 steps early. The two other
-weights are right to three digits, and the one of the tiny column stopped at a third of its value (-0.029, where it should be -0.093). It hardly matters to the answers, so the *probabilities* are off by 1 in 2,000.
+weights are right to three digits, and the one of the tiny column stopped at a third of its value (-0.029, where it should be -0.093). The table says 10% because it compares that error with the largest weight. The tiny column hardly matters to the answers, so the *probabilities* are off by 1 in 2,000.
 
-A graphics card will do exactly this, and it will not be the card's fault. The remedy is scikit-learn's usual advice, to bring the columns to the same scale first. What a fit should say when its digits run out is a question for the step that fits a model on
+A graphics card will do exactly this, and it will not be the card's fault. The remedy is scikit-learn's usual advice, to bring the columns to the same scale first, though we have no measurement of it here. What a fit should say when its digits run out is a question for the step that fits a model on
 a graphics card.
 
 ## What it costs everyone else
@@ -210,7 +210,7 @@ At most {int(ceil(most))} ns on a call. From a few hundred numbers on it cannot 
 ## What this changes for narry
 
 - A backend can lack dtypes: it names the ones it has in one constant. The page [Backends](../../backends/#a-backend-that-lacks-some-dtypes) says how, and the [user guide](../../guide/#what-an-array-holds-dtypes) how a program asks.
-- `half` is in CI, on the three targets, in the same run as the other backend from outside, so it costs seconds and not another build.
+- `half` is in CI, on Nim, on Nimony and in JavaScript, in the same run as `tally`, another small backend kept outside the library to test it, so it costs seconds and not another build.
 - A rule for whoever writes a function: a dtype that nobody named goes through `fitted`, and a `dtype` that may be left out is a second form of the procedure, never a default of `float64`.
 - The examples compute in the dtype of their data.
 - The next step, a [first backend on a graphics card](../../roadmap/), starts with this question answered and with a list of 6,494 cases that a backend with four dtypes must pass.

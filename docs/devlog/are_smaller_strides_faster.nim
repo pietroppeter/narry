@@ -88,20 +88,22 @@ nbNote(&"""
   columns instead of by rows, take {times(colsNs(onC, 4000), rowsNs(onC, 4000))} times as long on C
   ({ns(colsNs(onC, 4000))} against {ns(rowsNs(onC, 4000))} nanoseconds an item) and
   {times(colsNs(browserTyped, 4000), rowsNs(browserTyped, 4000))} times in a browser.
-- **No, while it is small.** Up to 250 by 250 the two walks cost the same: the whole array
-  sits in the processor's nearest cache, and no stride is long there.
+- **No, while it is small.** Up to 250 by 250 the two walks, by rows and by columns, cost about
+  the same on C. The processor keeps what it read lately in caches, small memories close to it. The
+  lines of memory that hold one column of 250 items all stay in the nearest of them.
 - **The stride is not the whole story.** By columns, a side of 1024 costs
   {times(colsNs(onC, 1024), colsNs(onC, 1000))} times a side of 1000
   ({ns(colsNs(onC, 1024))} against {ns(colsNs(onC, 1000))} ns an item), with a stride that is
-  24 items longer. A cache has shelves, and a stride that is a power of two puts everything
-  on the same few.
-- **A line is fetched whole.** In a block of 128 MB, reading every eighth item takes
+  24 items longer. A cache is divided into shelves, and the place of a number in memory decides
+  its shelf. A long stride that is a power of two puts everything on the same few.
+- **A line is fetched whole.** A line is 64 bytes, 8 float64 that are neighbours. In a block of 128 MB, reading every eighth item takes
   nearly as long as reading every second one ({ns(sameBlockMs(8))} and {ns(sameBlockMs(2))} ms):
   both fetch every line of memory.
-- **narry already walks a sum the short way**, as NumPy does: the sum of a transposed
+- **narry, an array library for Nim, already walks a sum the short way**, from one neighbour in
+  memory to the next, as NumPy does: the sum of a transposed
   array costs what the sum of the array costs. **It does not for `+`**: adding two
   transposed arrays takes {times(lib(libC, 4000, "add_transposed"), lib(libC, 4000, "add"))} times
-  what adding the two arrays takes, where NumPy takes the same. That is now on the roadmap.
+  what adding the two arrays takes. In NumPy the same comparison gives {times(lib(numpy, 4000, "add_transposed"), lib(numpy, 4000, "add"))} times. That is now on the roadmap.
 """, nkDone, "What was found")
 
 nbText: """
@@ -122,7 +124,8 @@ x.strides, y.strides    # ((8,), (536,))
 
 A **stride** is how far apart in memory two neighbours of the array are: 8 bytes for `x`, one
 float64, and 536 bytes for `y`. The chapter times `np.median` on both, then asks "Are smaller
-strides faster", draws a line of the processor's cache, and answers in three lines: the
+strides faster", shows a picture of a cache line (the block of memory that a processor fetches at
+once), and answers in three lines: the
 "CPU pulls data from main memory to its cache in blocks"; if the items worked on one after
 the other "fit in a single block (small stride)", fewer transfers are needed; so it is
 faster.
@@ -145,9 +148,11 @@ which is 8 float64 that are neighbours in memory. The seven other numbers come f
 That is the whole reason a small stride could be faster: if the next item wanted is in a
 line already fetched, it is there at once.
 
-To see it, here is a toy. The array has 4 rows of 8 items, kept row after row. A line of
+To see it, here is a toy: a cache written in Nim, which only counts what is fetched. The array has 4 rows of 8 items, kept row after row. A line of
 memory holds 4 items, so a row is two lines, and the array is eight lines, named A to H. The
 toy's cache has room for only 2 lines: when a third arrives, the one read longest ago leaves.
+In the code, `drawWalk` counts the fetches and draws the walk, and `ways` is how many lines the
+cache holds. `sets` is the number of shelves the cache is divided into. Here there is one, and the section *1000 is not 1024* explains what more of them change.
 """
 
 nbCode:
@@ -200,7 +205,8 @@ nbText: """
 So the toy says two things to expect from a real processor. When the walk by columns touches
 more lines than the cache holds, **every read waits**. When the lines it needs stay in the
 cache, **the stride does not matter**. The toy's cache is a few dozen lines of Nim
-(`cache.nim`). This is the read, the only part with an idea in it:
+(`cache.nim`). This is the read, the only part with an idea in it. `c.slots` holds the numbers of
+the lines that are in the cache, the one read last in front, so the one read longest ago is at the end:
 """
 
 nbText: code("cache.nim", "proc read*")
@@ -225,22 +231,28 @@ nbSvg(lineChart(@["125", "250", "500", "1000", "2000", "4000"],
       v))],
   "nanoseconds for one item", "side of the square array, in items",
   "Time to read one item by rows and by columns, on C, for sides from 125 to 4000"),
-  &"**On C.** Lower is faster. By rows an item costs between {ns(rowsNs(onC, 250))} and {ns(rowsNs(onC, 2000))} ns at every size. By columns it costs the same as by rows up to a side of 500, then climbs to {ns(colsNs(onC, 4000))} ns at 4000.")
+  &"**On C.** Lower is faster. By rows an item costs between {ns(rowsNs(onC, 250))} and {ns(rowsNs(onC, 2000))} ns at every size. By columns it costs about the same as by rows up to a side of 500, then climbs to {ns(colsNs(onC, 4000))} ns at 4000.")
 
 nbText: &"""
-The array with a side of 250 is half a megabyte and the two walks cost the same,
+The array with a side of 250 is half a megabyte and the two walks cost about the same,
 {ns(rowsNs(onC, 250))} and {ns(colsNs(onC, 250))} ns an item. At 1000 (8 MB) the walk by
 columns takes {times(colsNs(onC, 1000), rowsNs(onC, 1000))} times the walk by rows, at 2000
 (32 MB) {times(colsNs(onC, 2000), rowsNs(onC, 2000))} times, at 4000 (128 MB)
-{times(colsNs(onC, 4000), rowsNs(onC, 4000))} times. It is the toy's story with real sizes.
+{times(colsNs(onC, 4000), rowsNs(onC, 4000))} times. The first part is the toy's story with real sizes.
 This machine's processor has three caches, each larger and slower than the one before:
 {size(measured["caches"]["l1"])}, {size(measured["caches"]["l2"])}
 and a very large third one. A column of 250 items touches 250 lines, which stay in the first
-cache. A column of 4000 items touches 4000 lines, 256 KB of them, and it is 32 KB from one
-item to the next.
+cache: it has room for {64 * 12}. A column of 1000 items touches 1000 lines, too many for the first cache, but not
+for the second.
 
-A read that waits costs about ten nanoseconds here, not the hundred additions of the rule
-of thumb. Two reasons, known of processors in general and not measured here: these lines
+The caches do not explain why 2000 and 4000 are so much slower than 1000. A column of 4000 items
+touches 4000 lines, 256 KB of them, and the second cache has room for that too: a count further down agrees.
+The reason may be the distance from one item to the next, which is 32 KB at 4000. Memory is handed out in
+*pages* of 4 KB, and the processor keeps a small table of the pages it used lately. A column of 1000 items
+is on 1000 pages and a column of 4000 on 4000, which may be too many for that table. That was not checked.
+
+A read that goes past the second cache costs about ten nanoseconds here, as the next section shows, not the
+hundred additions of the rule of thumb. Two reasons, known of processors in general and not measured here: these lines
 come from the third cache, not from memory itself; and the processor does not wait idle,
 since it knows where the next items of the column are and asks for several lines at once.
 """
@@ -286,10 +298,10 @@ nbSvg(lineChart(@["125|128", "250|256", "500|512", "1000|1024", "2000|2048", "40
       v))],
   "nanoseconds for one item", "side of the square array: a round one | a power of two",
   "Time to read one item by columns for round sides and for sides that are powers of two, on C"),
-  &"**On C.** By columns, a side of 1024 costs {ns(colsNs(onC, 1024))} ns an item and a side of 1000 costs {ns(colsNs(onC, 1000))}. By rows a power of two changes nothing.")
+  &"**On C.** By columns, a side of 1024 costs {ns(colsNs(onC, 1024))} ns an item and a side of 1000 costs {ns(colsNs(onC, 1000))}. By rows a side that is a power of two costs {ns(rowsNs(onC, 256))} to {ns(rowsNs(onC, 4096))} ns, as the round ones do.")
 
 nbText: &"""
-With a side of 1024 the walk by columns is already as slow as it will ever get, and it is
+With a side of 1024 the walk by columns is already about as slow as at the largest size we timed, and it is
 {times(colsNs(onC, 1024), colsNs(onC, 1000))} times slower than with a side of 1000. The
 stride went from 1000 items to 1024. So "smaller strides are faster" is not the whole rule.
 
@@ -298,7 +310,7 @@ What the toy left out is that a cache is not one room where any line can go. It 
 line 1 on shelf 1, and after the last shelf it starts again from shelf 0. A shelf holds a
 few lines. (Processor people say *sets* and *ways*: this machine's first cache has
 {measured["caches"]["l1"].getStr.split(" in ")[1]}, its second {measured["caches"]["l2"].getStr.split(" in ")[1]}.)
-When the stride is a multiple of the number of shelves, every item of a column lands on the
+When the stride, counted in lines, is a multiple of the number of shelves, every item of a column lands on the
 same shelf, and the lines push each other out while the other shelves stay empty.
 
 The toy can show it. The same cache of 4 lines as before, now as 2 shelves of 2 lines:
@@ -353,6 +365,7 @@ that had to fetch a line. It was given this machine's first two caches. The toy 
 given the same two, and counted the same walks:
 """
 
+var bigSides = ""
 block:
   proc machine(walk: Walk; n: int): Counts =
     var l1 = newCache(8, 64, 12)
@@ -370,17 +383,21 @@ block:
     let reads = row["reads"].getInt
     table.add &"""| {row["n"].getInt} | {walk} | {of100(row["l1"].getInt, reads)}, {of100(toy.first, reads)} | {of100(row["l2"].getInt, reads)}, {of100(toy.second, reads)} |""" & "\n"
   nbText: "Reads of a hundred that had to fetch a line:\n\n" & table
-  nbText: table
+  let big = [of100(machine(wColumns, 2000).second, 2000 * 2000), of100(machine(wColumns, 4000).second, 4000 * 4000)]
+  bigSides = big[0] & " and " & big[1]
 
 nbText: &"""
-Read the last column. With a side of 1000, the walk by columns fetches into the first cache
+Read the last column, for the second cache. With a side of 1000, the walk by columns fetches into the first cache
 at every read, but the second cache has the line nearly every time: it fetches no more
 than the walk by rows does. That is why it costs only {ns(colsNs(onC, 1000))} ns an item.
 With a side of 1024 every read goes past the second cache too. And with a side of 125 the
-two walks fetch the same.
+two walks fetch about the same.
+
+For the sides of 2000 and 4000 only the toy was asked. By columns {bigSides} reads of a hundred
+fetch into the second cache, as many as by rows. So what slows those two sizes down is not in these counts.
 
 The toy and cachegrind agree to within a few reads of a million (the few are the rest of the
-program; the counts themselves are in `misses.json`). `check.nim` runs the toy on Nim, on JavaScript and on Nimony, and the three print
+program; the counts themselves are in `misses.json`). `check.nim` runs the toy on Nim, on JavaScript and on Nimony, another compiler for Nim, and the three print
 the same counts (`targets.txt`, in the fold at the end of this page).
 
 ## One dimension: Virtanen's strides
@@ -405,11 +422,11 @@ block:
 
 nbText: &"""
 Up to a stride of 8 every line of the block is still fetched, since a line is 8 items: fewer
-additions, the same fetching, and the fetching is most of the time. At 16 and 32 the walk
+additions, the same fetching, and the fetching is most of the time: {ns(sameBlockMs(8))} ms with one addition for each line, {ns(sameBlockMs(1))} ms with eight. At 16 and 32 the walk
 skips lines and still takes nearly as long: each read waits longer there
 ({ns(strideRow(onC, "same_block", 32)["ns"].getFloat)} ns at 32), which was not looked into.
-From 128 on each read is a fetch of its own, about
-{ns(strideRow(onC, "same_block", 256)["ns"].getFloat)} ns each, and the time follows the
+From 8 on each read fetches a line of its own. At a stride of 8 the lines are neighbours, and a read takes {ns(strideRow(onC, "same_block", 8)["ns"].getFloat)} ns. From 128 on it takes about
+{ns(strideRow(onC, "same_block", 1024)["ns"].getFloat)} ns, and the time follows the
 number of reads.
 
 Then the chapter's own experiment: always 20 000 items, further and further apart, so the
@@ -437,9 +454,11 @@ block:
   nbText: &"""
 It is the shelves again. Twenty thousand items that are 33 items apart are in twenty thousand
 lines, spread over all the shelves of the second cache, and they all stay there between one
-walk and the next. With a stride of 32 they are every fourth line, on a quarter of the
-shelves, and they do not fit. Cachegrind counts {thousands(second(32))} reads of 20 000 that
-go past the second cache with a stride of 32, and {second(33)} with a stride of 33.
+walk and the next (every timing repeats its walk). With a stride of 32 they are every fourth line, on a quarter of the
+shelves, and they do not fit: those {2048 div 4} shelves of 16 lines have room for {thousands(2048 div 4 * 16)}. Cachegrind counts
+{thousands(second(32))} reads that
+go past the second cache with a stride of 32, and {second(33)} with a stride of 33. (The nine are
+what the rest of the program reads: they are in both counts.)
 
 And Virtanen's 67? It is not a power of two, so it is on the kind side:
 {ns(sameCount(onC, 67))} ns an item against {ns(sameCount(onC, 1))} for a stride of 1, where
@@ -449,9 +468,9 @@ his `x` takes {ns(numpy["virtanen"]["stride1_ns"].getFloat)} ns an item and the 
 {ns(numpy["virtanen"]["median_stride1_ns"].getFloat)} and {ns(numpy["virtanen"]["median_stride67_ns"].getFloat)}.
 The smaller stride is faster there too.
 
-Past a stride of about 500 items the odd strides get slow as well. An item every 4 KB is a
-new *page* of memory at every read, and the processor's table of pages is probably what runs
-out. That was not checked.
+Past a stride of about 500 items the odd strides get slow as well, {ns(sameCount(onC, 513))} ns an item at 513. An item every 4 KB is a
+new page of memory at every read, and the processor's table of pages is probably what runs
+out: the address of a page that is not in it takes time to look up. That was not checked.
 """
 
 block:
@@ -464,12 +483,12 @@ block:
   nbText: &"""
 ## In a browser
 
-narry's reference implementation also runs in a web page
-([decision 0008](../../decisions/)), so the same
+narry also runs in a web page ([decision 0008](../../decisions/)), where its loops are JavaScript. So the same
 `walks.nim` was compiled with `nim js` and run in a headless Chromium. A `seq[float]`
 compiled by `nim js` is an ordinary JavaScript `Array`; the walks were also run on a
 `Float64Array`, one block of 8-byte floats as on C. Node is in the table because the tests
-run there. Nanoseconds for one item:
+run there. The table has nanoseconds for one item, and in the last column how many times the walk by
+rows the walk by columns takes:
 
 {table}
 The caches are the same caches, and the walk by columns pays the same ten nanoseconds or so
@@ -478,9 +497,9 @@ for a read that waits. The walk by rows is slower than on C, 2 to 4 ns an item i
 browser, on a `Float64Array`, a side of 1024 by columns costs
 {ns(colsNs(browserTyped, 1024))} ns an item and a side of 1000 costs {ns(colsNs(browserTyped, 1000))}.
 
-An ordinary `Array` of floats is as fast as a `Float64Array` here. The engine, V8, is
+By rows, an ordinary `Array` of floats is as fast as a `Float64Array` here. The engine, V8, is
 known to keep an array that only ever held floats as one block of them; that was not
-checked here. In the browser its walk by columns is slower
+checked here. In the browser the walk by columns over an `Array` is slower
 than by rows even on small arrays, which is not the cache; why was not looked into.
 """
 
@@ -495,7 +514,9 @@ block:
 
 So far plain loops. A user of narry does not write the loop: the library chooses how to
 walk. Does it choose well? `aT` is the transpose of `a`: a view, the same block read with
-the two strides swapped, so its rows are the columns of memory.
+the two strides swapped, so its rows are the columns of `a`. In the code that was timed, `put` gives a
+name to a line and times what is in the brackets after it, and `sink` and `last` read something of
+each answer, so that the compiler cannot skip the work:
 """
   nbText: "```nim\n" & between("library.nim", "let a = reshape", "let aT = ") & "\n" &
     between("library.nim", "put \"sum\"", "put \"add_mixed\"") & "\n```\n"
@@ -504,31 +525,33 @@ Nanoseconds for one item, with NumPy {numpy["target"].getStr.split(" ")[1]} aske
 
 {table}
 - **`sum` walks the short way whatever the view.** The sum of the transpose costs what the
-  sum of the array costs. This comes from a rule made for another reason: to give NumPy's
-  bits, [the reference CPU backend](../the-reference-cpu-backend/) adds floats in NumPy's
+  sum of the array costs. This comes from a rule made for another reason. The last digits of a sum of floats depend on the
+  order in which they are added. To give the same digits as NumPy,
+  [the reference CPU backend](../the-reference-cpu-backend/) adds floats in NumPy's
   order, and that order is, in the backend's own comment, "the axis with the smallest stride
-  innermost".
+  innermost": the inner loop goes from one neighbour in memory to the next.
 - **`+` does not.** It walks its answer row by row, so with two transposes it reads both
-  against the grain: {times(lib(libC, 4000, "add_transposed"), lib(libC, 4000, "add"))} times
+  against the grain, a jump of a whole row of memory at each step: {times(lib(libC, 4000, "add_transposed"), lib(libC, 4000, "add"))} times
   slower than `a + a` at a side of 4000, and {times(lib(libC, 1024, "add_transposed"), lib(libC, 1024, "add"))}
-  times at 1024. NumPy takes the same time for both: when every operand is laid the same
+  times at 1024. NumPy takes the same time for both at 1024, and {times(lib(numpy, 4000, "add_transposed"), lib(numpy, 4000, "add"))} times at 4000: when every operand is laid the same
   way, it walks them as they lie and lays the answer the same way (the answer of `a.T + a.T`
   is kept column after column; `numpy_walks.py` checks it).
 - **`a + aT` is slow for everybody**, NumPy included ({ns(lib(numpy, 4000, "add_mixed"))} ns
-  an item): one of the two has to be read against the grain. Only a copy of one of them in
-  the other order helps, and only if it is used more than once.
+  an item): one of the two has to be read against the grain. A program could first copy one of them in
+  the other order. Making the copy reads against the grain once, so it should pay off only if the copy is then used more than once.
+  We did not try it.
 - **The sum down the columns is {times(lib(libC, 4000, "sum_axis0"), lib(libC, 4000, "sum_axis1"))} times the sum along the rows** in narry on C, and
-  NumPy does both in the same time. Not the cache this time, since the walk is the same one:
-  why was not looked into here.
+  NumPy does both in about the same time. Not the cache this time, since the walk is the same one: for the sum down the columns
+  narry also reads `a` row after row, and adds each row to a row of running totals. Why it is slower was not looked into here.
 - In the browser `a + a` costs {ns(lib(libBrowser, 4000, "add"))} ns an item, far from the
   2 or 3 ns of a plain loop there. That is not about strides; it goes to the step *Faster
-  loops* too.
+  loops* of the [roadmap](../../roadmap/) too.
 
 ## What was checked, and what was not
 
 - Checked: every timing is in `measured.json` with the machine and the tools; the two walks
   of a square give the same sum (`walks.nim` asserts it); the counts of fetches come from
-  cachegrind running the same loops, and the toy cache gives the same counts on Nim, on
+  cachegrind running the same loops, for three sides and seven strides, and the toy cache gives the same counts on Nim, on
   JavaScript and on Nimony.
 - One machine, a virtual one, not quiet. Another processor has other caches and other
   numbers. The shape of the story (nothing while it fits, up to about ten times after, powers
@@ -536,17 +559,17 @@ Nanoseconds for one item, with NumPy {numpy["target"].getStr.split(" ")[1]} aske
 - Cachegrind simulates: it counts what a cache of that shape would fetch, without the
   processor's guessing ahead. No counter of the real processor was read.
 - No timing was taken on Nimony. Arrays too large for the third cache, and the cost of pages,
-  were not measured. Only Chromium was tried, not Firefox or Safari.
+  were not measured, so why the sides of 2000 and 4000 are so slow by columns is not settled. Only Chromium was tried, not Firefox or Safari.
 
 ## What this taught narry
 
 - **An elementwise operation should walk its operands as they lie when they all lie the same
-  way**, as NumPy does. The measurement is here (`aT + aT`); the work is added to the step
-  [Faster loops, and what is left](../../roadmap/), together with the sum down the columns.
+  way**, as NumPy does. This post has the measurement (`aT + aT`). The work, and the slow sum down the columns, are added to the step
+  [Faster loops, and what is left](../../roadmap/).
 - **Time on sizes that are not powers of two, and on some that are.** A benchmark with a side
   of 1024 would have said that walking by columns costs
-  {times(colsNs(onC, 1024), rowsNs(onC, 1024))} times; with 1000 it says {times(colsNs(onC, 1000), rowsNs(onC, 1000))}
-  times. Both are true and neither is the answer. The [side quests' guidelines](../../about-side-quests/)
+  {times(colsNs(onC, 1024), rowsNs(onC, 1024))} times what walking by rows costs; with 1000 it says {times(colsNs(onC, 1000), rowsNs(onC, 1000))}
+  times. Both are true and neither is the answer. This post is one of the site's side quests, playful posts that use the library. Their [guidelines](../../about-side-quests/)
   now say so beside the rule on timings, and the step *Faster loops* too.
 - **Nothing changes in the interface.** Strides stay something the user does not see. What a
   user should know is one sentence for the user guide: a transpose is free, reading across it

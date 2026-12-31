@@ -1,4 +1,4 @@
-## devlog: 25 Dec 2026 I perf.4 | The price of a small array | Adding ten numbers to ten numbers takes narry seventy times what the loop takes. The array is taken apart, each piece is timed, and a change of twenty lines makes a browser five times faster.
+## devlog: 25 Dec 2026 I perf.4 | The price of a small array | Adding ten numbers to ten numbers takes narry seventy times what the loop takes. The array is taken apart, each piece is timed, and a change of twenty lines makes the addition five times faster in a browser.
 ## kind: performance
 import std/[strutils, strformat, os, json, math, algorithm]
 import nimib
@@ -80,8 +80,8 @@ let
 
 nbNote(&"""
 - **Ten additions take {ns(loop)} ns, and `a + b` takes {ns(library)}.** For ten items,
-  {less(library, loop)} of the time of an addition in narry, on C, is not adding. NumPy, called
-  from Python, takes {ns(numpyTen)}; C++'s xtensor, whose shapes are as free as ours, {ns(num(m["cpp"]["xarray"]["10"]))}.
+  {less(library, loop)} of the time of an addition in narry, compiled to C, is not adding. NumPy, called
+  from Python, takes {ns(numpyTen)}; C++'s xtensor, with its array that finds even the number of axes when the program runs, as ours does, {ns(num(m["cpp"]["xarray"]["10"]))}.
 - **An array is six pieces of memory, not four**, as we had written until now, and `a + b` asks for
   {pieces("a + b")}: three are copies that nothing needs.
 - **Those copies are recent.** They came with the step that taught an answer to lie in memory as its
@@ -90,8 +90,8 @@ nbNote(&"""
   largest part is Nim's JavaScript copying the small object that says how to walk the
   array, field by field.
 - **About twenty lines give much of it back.** Tried on a copy of the library: {times(webToday, webCheaper)} times
-  faster in a browser, {less(cToday, cCheaper)} less time on C, {less(nyToday, nyCheaper)} less on Nimony, and every test
-  passes. It is left, as a patch, to the step that makes loops fast.
+  faster in a browser, {less(cToday, cCheaper)} less time on C, {less(nyToday, nyCheaper)} less on Nimony, the new Nim compiler, and every test
+  passes. It is left, as a patch, to *Faster loops*, a step still to come on the roadmap.
 """, nkDone, "What was found")
 
 nbText: """
@@ -100,8 +100,8 @@ nbText: """
 Most of what is written about fast arrays is about large ones. But a point is three numbers, a
 colour is three or four, and a row of a small table is ten. A program that works on such things one
 at a time calls the library thousands of times, and each call adds almost nothing. It is not a
-detail: [How NumPy started](../how-numpy-started/) tells how numarray, fast on large arrays,
-was slow on small ones, and SciPy stayed away from it.
+detail: [How NumPy started](../how-numpy-started/) tells how numarray, an array library from before NumPy, was fast on large arrays
+and slow on small ones. SciPy never moved to it, also because numarray lacked the C interface that SciPy used.
 
 The post [What does `a + b * c` cost?](../what-does-a-plus-b-times-c-cost/) found that one operation
 of narry has a price that does not depend on what it computes. This one asks where that price goes.
@@ -138,8 +138,8 @@ block:
 
 nbText: &"""
 Read a row from the left. narry takes {ns(num(mine["1"]))} ns for **one** item and
-{ns(num(mine["10"]))} for ten: up to some tens of items, the numbers are free and the array is all there
-is to pay for. NumPy is the same, and higher; about {ns(op("numpy", "an empty call"))} ns of it is Python calling
+{ns(num(mine["10"]))} for ten: up to some tens of items, one number more costs almost nothing, and making the array is nearly
+all there is to pay for. NumPy is the same, and higher; about {ns(op("numpy", "an empty call"))} ns of it is Python calling
 an empty function, which its timing cannot avoid.
 
 The last column, *half at*, is the length at which half of the time is arithmetic and the other
@@ -152,10 +152,10 @@ What the fast ones do differently is known **before the program runs**:
 - Eigen knows the dtype and that the array is a row. The program only has to find its length.
 - xtensor has two arrays. `xtensor` knows its dtype and how many axes it has; `xarray` finds the number of axes when the
   program runs. That one freedom takes a ten-item addition from {ns(num(m["cpp"]["xtensor"]["10"]))} ns to {ns(num(m["cpp"]["xarray"]["10"]))}.
-- When even the length is in the type, there is no memory to ask for at all: ten items take
+- When even the length is in the type, the compiler sets the room aside by itself, and there is no memory to ask for at all: ten items take
   {ns(num(m["cpp"]["eigen_fixed"]["10"]))} ns in Eigen, and {ns(num(m["julia"]["tuple"]["10"]))} as a tuple in Julia.
 
-narry finds the dtype, the shape and the backend when the program runs, by choice (decisions
+narry finds the dtype, the shape and the backend (the part of the library that stores the numbers and computes) when the program runs, by choice (decisions
 [0011 and 0015](../../decisions/)). `xarray` is the closest relative in the table, though it too
 knows its dtype. It shows that such an array does not have to cost {ns(library)} ns.
 
@@ -166,7 +166,7 @@ thing to count is pieces. Nim counts them when asked to (`-d:nimAllocStats`): `a
 """
 
 nbSvg(piecesOfASum("The nine pieces of memory of one addition in narry: Array, CpuArray, shape, strides, Buffer and the numbers are the answer; a copy of the shape and of two strides are thrown away"),
-  &"**What `a + b` asks for, for ten float64.** The numbers are one piece of nine, in purple. A box points at the boxes one step further in below it. The last three are gone by the time the answer is handed back.")
+  &"**What `a + b` asks for, for ten float64.** The numbers are one piece of nine, in purple. A box points at the boxes one step further in below it. The last three, the copies of the shape and of the two strides, are gone by the time the answer is handed back.")
 
 nbHowMade """
 How many pieces there are was counted by Nim (`-d:nimAllocStats`). What each of them is, the drawing has as a list written by hand: a number, how far inside it is, a name and what it holds.
@@ -198,7 +198,9 @@ thing at a time, each written as the library writes it. The first two rungs:
 nbText: code("ladder.nim", "proc loopInto", "proc newNumbers")
 
 nbText: """
-And the fifth and the sixth, where the array has everything a program sees, and then the three copies are made:
+And the fifth and the sixth, where the array has everything a program sees, and then the three copies are made. `Outer` is
+the toy's `Array` and `Inner` its `CpuArray`; `onTape` stands for the library's second backend, which writes operations down and runs them later. The *walk* is the visit to the items
+one after the other, which the shape and the strides describe:
 """
 
 nbText: code("ladder.nim", "proc withBackend", "proc copied", "proc withCopies")
@@ -222,24 +224,24 @@ nbText: &"""
 What each step of the ladder adds, on C:
 
 - **New numbers**: {ns(rung("c", "numbers") - rung("c", "loop"))} ns. One piece of memory, filled with zeros.
-- **The dtype**: {ns(rung("c", "dtype") - rung("c", "numbers"))} ns, for one piece more and choosing the loop. Asking what the
-  dtype is costs next to nothing. That was the fear behind a dtype that is only known when the program runs, and it is not where the time goes.
+- **The dtype**: {ns(rung("c", "dtype") - rung("c", "numbers"))} ns, for one piece more and choosing the loop, both together. So asking what the
+  dtype is costs little. That was the fear behind a dtype that is only known when the program runs, and it is not where the time goes.
 - **The shape and the strides**: {ns(rung("c", "shape") - rung("c", "dtype"))} ns for three pieces.
 - **The backend**: {ns(rung("c", "backend") - rung("c", "shape"))} ns for one piece. The choice of a backend is a
-  comparison; the box around the array is what is paid for.
+  comparison; what is paid for is the `Array`, one more object around the backend's own array.
 - **The three copies**: {ns(rung("c", "copies") - rung("c", "backend"))} ns.
 - **The walk**: {ns(rung("c", "walk") - rung("c", "copies"))} ns. The library writes down how to visit the items in
-  a small object with four lists in it. For one straight row all four stay empty, and the object is made twice.
+  a small object with four lists in it. For one straight row all four stay empty, and the object is made twice: once empty, and once more by the procedure that fills it.
 - **What is left**: {ns(rung("c", "library") - rung("c", "walk"))} ns. The toy knows one operation and two dtypes. The
   library looks up whether the operation exists for the dtype, asks in which order the axes lie, and
-  passes through five procedures between `+` and the loop. It was not split further.
+  passes through five procedures between `+` and the loop. How much each of these takes was not measured.
 
 So the array that has everything a program sees costs {ns(rung("c", "backend"))} ns, and getting ready to
 walk it costs more than that again.
 
 ## The copies nobody asked for
 
-The three copies have a date. The step [What the formulas waited for](../what-the-formulas-waited-for/)
+The three copies have a date: they came in with the step [What the formulas waited for](../what-the-formulas-waited-for/). It
 taught a new array to lie in memory in the order of its arguments, as NumPy's does: adding two
 transposed arrays became almost three times faster. To walk in another order, the shape and the
 strides are first put in that order:
@@ -273,7 +275,7 @@ nbSvg(ladderChart("browser", "in a browser"),
 
 nbText: &"""
 On C the walk is a step like the others. Here it is {less(rung("browser", "library"), rung("browser", "library") - (rung("browser", "walk") - rung("browser", "copies")))} of
-the time of `a + b`. The source is innocent:
+the time of `a + b`. The source is innocent, since it asks for no copy:
 
 ```nim
 result = Walk(outer: @[], sx: @[], sy: @[], index: @[], i: xo, j: yo, n: 1, ...)
@@ -312,13 +314,13 @@ nbText: &"""
 - **A plain number costs an array.** `a + 1.0` makes a whole array to hold `1.0`, then broadcasts it:
   {pieces("a + 1.0")} pieces, {times(op("c", "a + 1.0"), op("c", "a + b"))} times `a + b`. It is the most common thing written in a formula.
 - **A view is not free.** `a[2 .. 5]` copies no number, and takes {ns(op("c", "a[2 .. 5]"))} ns and {pieces("a[2 .. 5]")} pieces. NumPy takes {ns(op("numpy", "a[2 .. 5]"))}.
-  This row and `a[3]` are the two where NumPy, Python included, is clearly faster.
+  This row, `a[3]` and `t += a` are the three where NumPy, Python included, is clearly faster.
 - **`t += a` is slower than `a + b`**, although it needs no new array: it makes one and copies it over `t`, as the
   step [No temporaries](../../roadmap/) already knows.
 
 ## Twenty lines, tried on a copy
 
-A side quest does not change the library. It can try a change on a copy, and `cheaper.patch` in the post's
+This post is a *side quest*, a detour beside the roadmap, and a side quest does not change the library. It can try a change on a copy, and `cheaper.patch` in the post's
 folder is one. It does three things:
 
 1. when there is nothing to reorder, it hands over the shape and the strides as they are;
@@ -344,7 +346,7 @@ nbSvg(barChart(@[
   Bar(name: "C by Nimony, with the patch", value: nyCheaper, colour: 2)],
   "nanoseconds for one a + b, ten float64",
   "Bar chart: one addition of ten numbers in a browser, on C and on C by Nimony, today and with the patch"),
-  &"**The patch.** In a browser one addition goes from {ns(webToday)} to {ns(webCheaper)} ns. On C, where the copies were a smaller part, from {ns(cToday)} to {ns(cCheaper)}, and `a + b` asks for {cheaperPieces} pieces instead of {pieces(\"a + b\")}.")
+  &"**The patch.** In a browser one addition goes from {ns(webToday)} to {ns(webCheaper)} ns. On C, where copying was a smaller part of the time, from {ns(cToday)} to {ns(cCheaper)}, and `a + b` asks for {cheaperPieces} pieces instead of {pieces(\"a + b\")}.")
 
 nbText: &"""
 The library's tests pass with it on Nim, on Nimony and on JavaScript.
@@ -370,10 +372,10 @@ nbSvg(barChart(@[
   &"**Fewer pieces, on C.** The toys leave out the library's checks and its walk, so compare them with each other. Moving the shape and the strides inside is most of the gain.")
 
 nbText: &"""
-Three pieces, {ns(rung("c", "one_object"))} ns: what `xarray` takes. But it is a gain on C only. In a browser the array with everything inside is
-**slower** than today's ({ns(rung("browser", "shape_inside"))} ns against {ns(rung("browser", "backend"))}), probably because a small fixed array inside an object is one more thing to copy.
-The first of the two is also the cheap one to try, since a backend keeps its shape as it likes and nothing outside would see it. The second
-would change what a backend is.
+Three pieces, {ns(rung("c", "one_object"))} ns: what `xarray` takes. But it is a gain on C only. In a browser the toy with the shape and the strides inside is
+**slower** than the toy built as today's array ({ns(rung("browser", "shape_inside"))} ns against {ns(rung("browser", "backend"))}), probably because a small fixed array inside an object is one more thing to copy.
+The first of the two toys is also the cheap one to try, since a backend keeps its shape as it likes and nothing outside would see it. The second
+would change what a backend is: today each has an array type of its own, which the `Array` points to.
 
 ## What was checked, and what was not
 
@@ -413,7 +415,7 @@ Nothing changes in `src/` here. The findings are in the [roadmap](../../roadmap/
    same on every machine, so a test can hold them: *`a + b` on one row asks for no more than so many*. It costs CI next to nothing
    and says what a timing on a shared runner never could.
 3. **For the side quests**: on a machine that is not quiet, a count (pieces, instructions) is worth having beside every time. In this
-   post the count is what showed that a first measurement of the patch was wrong. The [guidelines](../../about-side-quests/) say so now.
+   post a first timing of the patch was wrong, because the machine had a slow spell while it ran, and the count is what showed it. The [guidelines](../../about-side-quests/) say so now.
 4. **An array is six pieces**, and the roadmap no longer says four.
 
 Two side quests are proposed:

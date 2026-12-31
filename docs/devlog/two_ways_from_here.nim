@@ -15,10 +15,11 @@ let speed = parseFile(docsDir / "devlog" / "data" / "every_loop_over_plain_rows"
 nbText: """
 ## The question
 
-Phase 2 is [closed](../milestone-three/). Two phases could come next, and neither needs the other to be
+narry is an array library for Nim, and the aim is to write code like scikit-learn's and SciPy's with it. Phase 2 is [closed](../milestone-three/): it
+built the core of the [Array API standard](../the-array-api-standard/), the list of functions that array libraries agree on. Two phases could come next, and neither needs the other to be
 finished:
 
-- **Linear algebra and Fourier transforms**: the two extensions of the standard, 39 names, of which two
+- **Linear algebra and Fourier transforms**: the two extensions of that standard, 39 names, of which two
   are done. It is next on the [roadmap](../../roadmap/) today.
 - **Use it**: write a logistic regression in scikit-learn's style and a piece of SciPy with the library,
   compare their answers, and list what was missing or wrong.
@@ -39,7 +40,7 @@ nbText: """
 | | Linear algebra first | Use it first |
 | --- | --- | --- |
 | Comes soon | `solve`, `inv`, `qr`, `eigh`, `svd`, `fft`, and a fast matrix product | A fit that agrees with scikit-learn, a function that agrees with SciPy, and a list of real gaps |
-| Waits | The first proof that the library serves what it is for | Everything built on a decomposition: PCA, linear regression by least squares, Gaussian processes. Large matrix products stay slow |
+| Waits | The first proof that the library can carry code like scikit-learn's, which is what it is for | Everything built on a decomposition: PCA, linear regression by least squares, Gaussian processes. Large matrix products stay slow |
 | Main risk | We build what nobody calls, and leave out what they do | We find that the pieces we chose need a decomposition after all |
 | First decision for Pietro | What to borrow, the library's first dependency | Which piece of SciPy |
 
@@ -84,14 +85,14 @@ To see what a decomposition is wanted for, we counted the calls in scikit-learn'
 
 Three things follow:
 
-- **Nine names of the standard get nearly all of its calls**, the first nine of the list. `cross`, `eig`, `matrixPower` or
+- **Nine names of the standard's `linalg` get nearly all of the calls to it**, the first nine of the list. `cross`, `eig`, `matrixPower` and
   twelve of the fourteen Fourier functions are never called.
-- **Ten names it calls are not in the standard**: a triangular system, a system from a Cholesky factor, a few
-  eigenvectors of a large matrix. The steps on the roadmap would not build them.
+- **Ten names that scikit-learn calls are not in the standard**. They solve a triangular system, or a system from a Cholesky factor, or find
+  a few eigenvectors of a large matrix, for example. The steps on the roadmap follow the names of the standard, so they would not build these ten.
 - **After the norm, the SVD and the eigenvectors of a symmetric matrix are called most**, and they are the hardest to write
   well. Solving a system, where one would start, is called less.
 
-So the order of the steps of linear algebra should change, whichever way we go. Using the library first would tell us more of this kind.
+So the order of the steps of linear algebra should change, whichever way we go: on the roadmap today, solving a system comes before the SVD and the eigenvectors. Using the library first would tell us more of this kind.
 
 ## Can it be used today?
 
@@ -104,23 +105,25 @@ block:
     table.add &"| {title} | {ms(\"narry\", id)} | {ms(\"numpy\", id)} |\n"
   let ratio = regression["narry"]["loss and gradient"].getFloat / regression["numpy"]["loss and gradient"].getFloat
   nbText: &"""
-Yes. The [collection of formulas](../how-array-formulas-are-written/) has 57 real ones, and 55 of them run with NumPy's values. Of the two left,
+Yes. Our [collection of formulas](../how-array-formulas-are-written/), taken from scikit-learn, SciPy and textbooks, has 57, and 55 of them run with NumPy's values. Of the two left,
 one needs `solve` and the other a median.
 
-Speed is good enough to start. This is one step of a logistic regression on 20,000 rows of 50 numbers, on one thread:
+Speed is good enough to start. This is one step of a logistic regression on 20,000 rows of 50 numbers, on one thread. `∙` is the matrix product, NumPy's `@`. The last row is not
+part of the step: it is a product of two large tables, which is slow today.
 
 {table}
-A step takes {ratio:.1f} times as long as NumPy's. That is slow enough to see and fast enough to work with.
+A step takes {ratio:.1f} times as long as NumPy's. That is slow enough for a profile to show where the time goes, and fast enough to work with: a step takes a few thousandths of a second.
 
-One fact goes against our proposal. scikit-learn's logistic regression calls SciPy's optimiser L-BFGS-B, and SciPy's
-version of it, in C, solves small systems with a **Cholesky decomposition** and triangular solves. They are of the size
-of its memory, ten or twenty rows. We would either write a small Cholesky beside the example, or write the textbook form of
-the algorithm without bounds, which needs only products of vectors. Either way the answer to compare is the same: the coefficients of
+One fact goes against our proposal: even a logistic regression may need a small piece of the linear algebra that we would put off. scikit-learn's logistic regression calls SciPy's optimiser L-BFGS-B, which walks to the lowest point of
+a function and remembers its last few steps to choose the next one. SciPy's version of it, in C, solves small systems with a **Cholesky decomposition** and triangular solves.
+These systems have ten or twenty rows, because their size follows the number of steps it remembers. We would either write a small Cholesky beside the example, or write the textbook form of
+the algorithm without bounds (limits on each coefficient, which this regression does not have), and that form needs only products of vectors. Either way the answer to compare is the same: the coefficients of
 the fit.
 
 ## What to borrow
 
-The last step of phase 2 said what is still far from NumPy, and that these are better borrowed than polished. How many times as long
+To borrow is to call fast code that somebody else has written, instead of making our own loops faster. The last build step of phase 2,
+[Every loop over plain rows](../every-loop-over-plain-rows/), said what is still far from NumPy, and that `exp`, sorting and the matrix product are for borrowed code. This is how many times as long as NumPy
 narry takes, compiled to C:
 """
 
@@ -134,17 +137,18 @@ block:
 | Product of two 400 by 400 matrices | {ratio("400", "matmul")} | Both ways: covariance, kernels, `X.T ∙ X` |
 | `uniqueValues` | {ratio("1000000", "uniqueValues")} | Use it: the classes of a classifier, once a fit |
 | `nonzero` | {ratio("1000000", "nonzero")} | Use it, rarely |
-| Size of a complex number | {ratio("1000000", "complex abs")} | Fourier transforms |
+| `abs` of a complex number | {ratio("1000000", "complex abs")} | Linear algebra first: the Fourier transforms |
 | `exp` | {ratio("1000000", "exp")} | Use it: at every step of a fit |
 
 `uniqueValues` and `nonzero` need no library, only a better way: a hash table for the first, as NumPy has, and for the second
-a loop that does not guess. `exp` and the matrix product are the real candidates, and they come from different places: one from a library
-of vector functions, the other from a BLAS. The complex modulus needs a slower path only where the numbers are
-extreme.
+a loop without an `if`, in which the processor has nothing to guess. `exp` and the matrix product are the real candidates, and they come from different places: one from a library
+of vector functions, the other from a BLAS, a library of fast matrix products such as OpenBLAS, which NumPy uses. For `abs` of a complex number narry calls C's `hypot`, which is slow and careful. The plain
+√(x² + y²) is much faster and goes wrong only where the numbers are extreme, but {wholeNumber(speed["left"]["lengths that differ, of a hundred"].getFloat)} of a hundred answers end in another last digit. narry should give the same bits
+as NumPy, so we keep `hypot` for now.
 
-The choice of a BLAS is the hard one, since it is the first package the library would depend on. In way 1 it would be made now, on
-these numbers. In way 2 it is made later, with the profile of a real fit beside them. It is made with Pietro, as a
-[decision quiz](../../decisions/).
+The choice of a BLAS is the hard one, since it is the first package the library would depend on. With linear algebra first, it would be made now, on
+these numbers. If we use the library first, it is made later, with the profile of a real fit beside them. It is made with Pietro, as a
+[decision quiz](../../decisions/): he gets a few facts and one question about each, and our recommendation only after his answers.
 
 ## The plan
 """
@@ -158,7 +162,8 @@ for s in plan["steps"]:
   kinds[s["id"].getStr] = s["kind"].getStr
 
 nbText: """
-Four stretches. The steps of a stretch run at the same time, and the side quests run beside them.
+Four stretches. The steps of a stretch run at the same time, and the side quests run beside them: playful projects, or questions to look into, which
+hold up no step.
 """
 
 block:
@@ -172,6 +177,10 @@ block:
   nbText: table
 
 nbText: """
+Four of the side quests need a word. *Three arrays from first principles* builds three small arrays: one in memory, one on a GPU, and a tracer, which holds no numbers and only
+records the operations. *A formula that knows its slope* is a program that reads a formula and writes its derivative. *One loop in a browser* joins the operations of a formula in a
+single loop, in JavaScript. *A matrix product that fits the cache* multiplies in small tiles, and asks how fast plain Nim can get.
+
 ### Stretch 1: Know what to compare with
 
 - **How an optimiser walks, and when it stops.** Two correct optimisers end at different digits, because each stops when it
@@ -179,9 +188,9 @@ nbText: """
   which form of L-BFGS to write: SciPy's, with its small Cholesky, or the textbook's.
 - **Which piece of SciPy.** Two or three candidates, each tried as a formula first: a distribution with the gamma function under it, an
   integration, and one the research finds. `scipy.signal` was a candidate, and needs `fft`, so it waits.
-- **Answers to compare with.** What NumPy's files do for one function, for a whole fit: scikit-learn and SciPy run once, their answers
-  are kept in files, and a test reads them on every compiler. This step also decides where the examples live. They
-  are not part of the library.
+- **Answers to compare with.** For each function we already keep NumPy's answers in files, which the tests read. This step does the same for a whole fit: scikit-learn and SciPy run once, their answers
+  are kept in files, and a test reads them on every compiler. This step also decides where the examples live, the programs we
+  write with the library, such as the regression. They are not part of the library.
 
 None of the three waits for another. Neither do the two side quests: *Proofs that run*, and *Watch a regression learn*, where the
 reader puts points on the page and sees the line move. That one needs only what is there today.
@@ -193,7 +202,7 @@ on functions whose lowest point is known.
 
 ### Stretch 3: A fit, and what it costs
 
-The **logistic regression**, with scikit-learn's coefficients on Nim, on Nimony and in JavaScript. Then a **profile**: the same fit beside
+The **logistic regression**, with scikit-learn's coefficients on Nim, on Nimony (the new Nim compiler) and in JavaScript. Then a **profile**: the same fit beside
 scikit-learn's, from a hundred rows to a hundred thousand, and where the time goes. It says which of the slow things above a real program feels.
 
 ### Stretch 4: Close the phase
@@ -205,7 +214,7 @@ roadmap or a reason to leave it. That list is what the phase is for.
 
 - **The fit agrees only roughly, and we call it done.** So the research measures how close is close before anything is built.
 - **We mend the library while we use it.** A bug is fixed at once. Something missing is written down, and mended at once only if the step cannot go on.
-- **The piece of SciPy is too easy.** One that only adds and multiplies would teach nothing the formulas have not.
+- **The piece of SciPy is too easy.** One that only adds and multiplies would teach us nothing new: the 57 formulas do that already.
 
 ## Linear algebra, when it comes
 

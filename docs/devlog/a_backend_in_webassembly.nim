@@ -146,21 +146,23 @@ let nodeVersion = machine["node"]
 let browserVersion = machine["browser"]
 
 nbText: &"""
-Pietro asked for this one: *as a side quest we could also try to wrap one as an alternative backend for JS*. The
+Pietro, narry's author, asked for this one: *as a side quest we could also try to wrap one as an alternative backend for JS*. The
 research before it, [Array libraries in JavaScript](../array-libraries-in-javascript/), proposed
 [numpy-ts](https://github.com/dupontcyborg/numpy-ts), by Nicolas Dupont: 476 of NumPy's functions for JavaScript, with the loops
 written in Zig, compiled to WebAssembly, on numbers that live in WebAssembly's memory. Now a narry program built with
-`nim js` can compute on it, and not a word of the program changes.
+`nim js` can compute on it, and only the name of the backend changes in the program.
 
 What came out:
 
 - **It works, and it is exact.** The backend is one file of {backendLines} lines, outside the library. It gives NumPy's answer on
-  all {casesCompared} cases of narry's referee, and all {testFiles} files of narry's tests pass on it.
+  all {casesCompared} cases that narry can answer so far in its *referee*, a collection of calls with what NumPy answered, and all {testFiles} files of narry's tests pass on it.
 - **A matrix product is {faster("browser", "matmul", 100)} times faster** in a browser than on narry's own backend. `exp` on a million numbers is
   {faster("browser", "exp", 1000000)} times faster, a sum of two such arrays {faster("browser", "add", 1000000)} times.
-- **On small arrays it is slower**, up to {int(round(time("browser", "numpyts", "add", 10) / time("browser", "cpu", "add", 10)))} times on ten numbers. So arrays of fewer than 1,000 items never reach numpy-ts.
+- **On small arrays it is slower**, up to {int(round(time("browser", "numpyts", "add", 10) / time("browser", "cpu", "add", 10)))} times on ten numbers, although narry's own loops do the work there: arrays of
+  fewer than 1,000 items never reach numpy-ts. On very small ones a call of it costs more than those loops take, and its memory comes back late.
 - **It is not exact by itself.** Sent everything, numpy-ts misses NumPy's answer in {totals[asItIs].wrong} of {insertSep($totals[asItIs].cases, ',')}
-  cases. Most are corners (a NaN, a huge angle, the last digit of a sum), and two are plain wrong numbers on views.
+  cases, the ones for which it has a function. Most are corners (a NaN, a huge angle, the last digit of a sum). Two of its functions, `astype` and the
+  product of floats, also give plain wrong numbers on views, the arrays that read another array's memory without a copy, as a slice does.
 - **Its memory comes back late**, and on large arrays it does not come back in time.
 """
 
@@ -189,8 +191,8 @@ In Node the program finds the library with `require`. In a page, a small script 
 
 ## How it is made
 
-A narry backend answers a few requests: make an array, combine two, fold an axis, read it in another shape (the page
-[Backends](../../backends/) lists them). This one gives each to whoever answers it right.
+A narry backend answers a few requests: make an array, combine two, reduce an axis (a sum, a maximum), read it in another shape (the page
+[Backends](../../backends/) lists them). This one gives a request to numpy-ts only where numpy-ts answers as NumPy does and the array is large enough, and to narry's own loops elsewhere.
 """
 
 nbMermaid("""flowchart TD
@@ -217,9 +219,9 @@ narry's own arithmetic, and it is why views cost the same here as on any backend
 nbText: codeOf("numpyts.nim", "slice")
 
 nbText: """
-**A call goes by name.** numpy-ts gets each array as a view of its own kind, with the axes in the order they lie in
+**A call goes by name**: the backend finds numpy-ts's function by a text such as `"add"`. numpy-ts gets each array as a view of its own kind, with the axes in the order they lie in
 memory, so a transposed array is a plain block for its loops too. The answer is checked before it is ours: it must have
-the dtype the standard asks for, lie in one block, and share memory with nobody.
+the dtype that the Array API standard asks for, lie in one block, and share memory with nobody. If it does not, it is converted or copied.
 """
 nbText: codeOf("numpyts.nim", "binary")
 
@@ -233,7 +235,7 @@ nbText: codeOf("numpyts.nim", "lent", "bufferOf")
 nbText: &"""
 Bools are the exception: a byte there is 0 or 1, and in Nim it is `false` or `true`. The loops are as fast on borrowed memory: a sum of a
 million numbers takes {ns("node", "cpu", "sum", 1000000)} ns an item on an `Array` and {ns("node", "numpyts", "sum", 1000000)} on
-WebAssembly's memory, in Node. An answer that is an array is still copied in, once.
+WebAssembly's memory, in Node. When narry's loops make an array as their answer, it is a `seq` of JavaScript, and it is still copied into a typed array, once.
 """
 
 nbText: """
@@ -253,10 +255,10 @@ nbText: &"""
 """
 nbSvg(mosaic(), "A row for each function of numpy-ts, a column for each dtype, with its WebAssembly loops. **Green**: NumPy's answer on every case. " &
   "**Blue**: the last digits differ, by at most 100 units. **Gold**: at least one other answer, often on one corner only. " &
-  &"Empty: never asked alone. {counted[mkSame]} of {answeredCells} tiles are green, and {wholly} of {single.len} rows are green all along.")
+  &"Empty: no case asks this function alone for this dtype. {counted[mkSame]} of {answeredCells} tiles are green, and {wholly} of {single.len} rows are green all along.")
 nbHowMade: """
 Each case of the referee is a call and NumPy's answer. The program below makes the call through narry, with every request sent to
-numpy-ts, notes which functions of numpy-ts were asked, and compares. A case that asked for one function alone is a vote on the
+numpy-ts, notes which functions of numpy-ts were asked, and compares. A case that asked for one function alone counts for the
 tile of that function and dtype. The cases are written by NumPy itself (`tools/reference.py`).
 
 """ & codeOf("closeness.nim") & "\n\n" & codeOf("", "mark", "mosaic")
@@ -270,12 +272,12 @@ The gold tiles have few causes:
 | **An angle too large** for the first step of the loop | `sin`, `cos`, `tan` | `sin(1e22)` gives 5e74 |
 | **The sign of zero** | `negative`, `max`, `min`, `sort` | `-(0.0)` gives `0.0`, NumPy says `-0.0` |
 | **A shift as wide as the number** | `left_shift`, `right_shift` | `1 << 32` on `int32` gives 1, NumPy says 0 |
-| **Hard complex numbers** | most functions of them | the side of a cut, an overflow on the way |
+| **Hard complex numbers** | most functions of them | which side of a branch cut the answer is on, an overflow on the way |
 | **The order of a sum** | `sum` of floats | the last digit |
 
 Most programs never meet these. The point of a referee is to say which ones they are, so that nobody has to wonder.
 
-One more hides in the *other* loops. On fewer than 32 items, `int32` numbers are multiplied as floats, and a product that needs more than 53
+One more hides in the *other* loops, the ones in JavaScript. On fewer than 32 items, `int32` numbers are multiplied as floats, and a product that needs more than 53
 bits loses its last ones. The same call on a longer array is exact.
 
 ### Two wrong answers on views
@@ -285,7 +287,7 @@ These two are not corners. This is numpy-ts alone, with no narry near it:
 nbShown(readFile(here / "views.mjs").split("\n").filterIt(not it.startsWith("//")).join("\n").strip, readFile(here / "views.txt"))
 nbText: """
 `astype` reads the memory from its start, whatever the view says. The product of floats reads a table with gaps or an axis
-backwards as if it were whole. On a copy both are right, so the backend copies first.
+backwards as if it were whole. On a copy both are right. So the backend copies such a table before a product, and leaves `astype` to narry's own loops.
 
 The referee caught the first. It missed the second, because none of its cases multiplies such a view. What caught it was
 a test that knows no right answer at all: [an identity](../proofs-that-run/) which says that `m ∙ q` must not change when the columns
@@ -293,11 +295,12 @@ of `m` and the rows of `q` are both turned around.
 
 ### Who answers, then
 
-numpy-ts answers where every case is green, and that covers what matters for speed. This is the whole choice:
+numpy-ts answers only where every case is green, and in four functions of floats where only a NaN goes wrong: `exp`, `tanh`, `maximum` and `minimum`. That covers
+the matrix product, `exp` and `+ - * /` of floats. The sum of floats stays with narry's loops for its last digit, and their sort for the sign of zero. This is the whole choice:
 """
 nbText: codeOf("numpyts.nim", "isTheirs", "stumblesOnNan", "isFinite")
 nbText: """
-The last two are a small trick. `exp` is right on everything but a NaN, so the backend asks for the sum of the array first: if the sum is a finite
+The last two procedures are a small trick. `exp` is right on everything but a NaN, so the backend asks for the sum of the array first: if the sum is a finite
 number, there was no NaN in it. That costs a small part of the `exp`, and buys the fast loop.
 """
 
@@ -313,8 +316,8 @@ nbFold "The same in Node":
 nbText: &"""
 Measured on {machine["machine"]}, one process or one page for each number.
 
-- **The product is where WebAssembly pays**: {ns("browser", "cpu", "matmul", 100)} ns become {ns("browser", "numpyts", "matmul", 100)}. It has vector
-  instructions, which JavaScript has not, and it does much work on each number it reads.
+- **The product is where WebAssembly pays**: {ns("browser", "cpu", "matmul", 100)} ns become {ns("browser", "numpyts", "matmul", 100)}. WebAssembly has vector
+  instructions, which compute several numbers at once and which JavaScript has not, and a product does much work on each number it reads.
 - **On an addition most of the gain is lost on the way.** Alone, numpy-ts takes {ns("browser", "alone", "add", 1000000)} ns. Wrapped, it takes
   {ns("browser", "numpyts", "add", 1000000)}. The loop is the same, and the difference is memory: alone, each answer is given back and the next one is written in
   its place. The section below measures that by itself.
@@ -322,29 +325,31 @@ Measured on {machine["machine"]}, one process or one page for each number.
   {ns("browser", "numpyts", "sum", 1000000)} ns instead of {ns("browser", "alone", "sum", 1000000)}.
 - **The slope of a logistic regression**, a step of a real fit, gains little: {faster("browser", "step", 10000)} times on ten thousand rows. It is two products of a table and a
   vector with six short steps between them. narry's own loops for that product, made faster in
-  [A table times a vector](../a-table-times-a-vector/), beat numpy-ts when the table lies on its side, so the backend uses them there.
+  [A table times a vector](../a-table-times-a-vector/), beat numpy-ts when the table lies on its side (transposed, as in `X.T ∙ r`), so the backend uses them there.
 - **A small call costs {formatFloat(time("browser", "numpyts", "add", 10) * 10 / 1000, ffDecimal, 1)} microseconds** instead of
   {formatFloat(time("browser", "cpu", "add", 10) * 10 / 1000, ffDecimal, 1)}, even though narry's loops do the work: the answer needs a typed array, numpy-ts's object around it, and a copy.
 
 ## Memory that comes back late
 
-In the research I wrote that a library which frees by itself can be wrapped, because `nim js` tells nobody when an array is not
+In the research post I wrote that a library can be wrapped only if it frees its memory by itself, because `nim js` tells nobody when an array is not
 used any more. numpy-ts does free by itself: the browser tells it when one of its arrays has been collected. That is true,
 and it is not enough.
 
 WebAssembly's memory here is one block of 256 MB. The browser's collector sees only the small JavaScript object in front of each array,
-never the 8 MB behind it. So it is in no hurry. Adding two arrays again and again, and dropping each answer:
+never the 8 MB behind it. So it is in no hurry. Adding two arrays again and again in Node, and dropping each answer:
 
 | | 1,000 items | 1,000,000 items |
 |---|---|---|
 | in one long loop | full after {insertSep($(parseInt(memory["sync 1000"][3]) - 1), ',')} answers | full after {parseInt(memory["sync 1000000"][3]) - 1} |
-| letting the browser breathe after each | never full | full after {parseInt(memory["breathe 1000000"][3]) - 1} |
+| handing control back to Node after each | never full | full after {parseInt(memory["breathe 1000000"][3]) - 1} |
 | calling `dispose` on each answer | never full | never full |
 
-When it is full, nothing breaks. numpy-ts says so once, and from then on puts its answers in ordinary JavaScript memory. The numbers are the same, and the additions
-take {memory["sync 1000000"][5]} ns instead of {memory["dispose 1000000"][5]}. The times of the table above are what a program sees, so on the largest arrays they are times after that point.
+(The two arrays that are added lie in the block too, and with arrays of a million numbers about 8 MB of it were still free at the end.)
 
-Nobody can call `dispose` for a narry program, because nobody knows when it is done with an array. On C, Nim knows, and narry uses it to
+When the block is full, nothing breaks. numpy-ts says so once, and from then on puts its answers in ordinary JavaScript memory. The numbers are the same, and the additions
+take {memory["sync 1000000"][5]} ns an item instead of {memory["dispose 1000000"][5]}. The times of the table above are what a program sees, so on the largest arrays they are times after that point.
+
+Nobody can call `dispose` for a narry program, because nobody knows when it is done with an array. On C, Nim counts who holds each array, and narry uses the count to
 [write an answer over an operand nobody needs](../an-array-nobody-can-name/). In a browser there is no such count.
 """
 
@@ -356,12 +361,12 @@ Not checked: Firefox and Safari. The tests ran in Node, the times in Node and in
 nbText: """
 ## What this taught narry
 
-- **The door for backends holds.** A library nobody wrote with narry in mind went behind it without a change in `src/`, views and writes through views
-  included. This is the second real one after Arraymancer, and the first outside C.
+- **The interface for backends holds.** A library that nobody wrote with narry in mind became a backend without a change in `src/`, views and writes through views
+  included. It is the second backend made of another library's arrays: the first was Arraymancer, Nim's tensor library, on C.
 - **The referee is worth something beyond narry.** It said in seconds where another library is NumPy and where it is not.
-- **Identities find what cases miss.** The wrong product on views passed the whole referee, and
+- **Identities find what cases miss.** An identity is a test that computes one thing in two ways, and needs no stored answer. The wrong product on views passed the whole referee, and
   an identity on random tables stopped it at once. A new backend runs the whole test suite, not the referee alone.
-- **narry's loops run on any typed array as they are.** This is the most useful find for what comes next, the research on
+- **narry's loops run on any typed array of numbers as they are.** This is the most useful find for what comes next, the research on
   [our own CPU backend in WebAssembly](../../roadmap/): the numbers could live in WebAssembly's memory from the start, with today's loops for
   what is not compiled yet, and no copy between the two.
 - **Whoever does that must solve memory first.** Speed was the easy part here. A backend in WebAssembly needs to know when an array is dropped, or it

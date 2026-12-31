@@ -12,7 +12,6 @@ import data/a_planet_lost_and_found/orbit
 
 nbInit
 nb.usePost()
-nb.builtWith("examples/scipy/linalg.nim", "the three functions, whole")
 nb.builtWith("tests/test_scipy_linalg.nim", "the test, on every backend")
 nb.builtWith("tools/fits.py", "SciPy's answers and the exact ones")
 nb.builtWith("src/narry/systems.nim", "the solver inside the library")
@@ -72,14 +71,14 @@ for f in ["solveTriangular", "choSolve", "lstsq"]:
   lines.add line
 
 nbText: &"""
-The standard's linear algebra ends where a few of scikit-learn's calls begin. It calls SciPy for three more things: a system whose table is a triangle, a system from a Cholesky factor, and a least squares. This step wrote them as an example, the
+narry follows the Array API standard. The standard's linear algebra ends where a few of the calls of scikit-learn, the Python library of machine learning, begin. For those scikit-learn calls SciPy, and this step takes three of them: a system of equations whose table is a triangle, a system from a Cholesky factor (a triangle made from the table, explained below), and a least squares. This step wrote them as an example, the
 way any user of narry would, with nothing from inside the library.
 
-- **All three give SciPy's answers**, on Nim 2, Nimony and JavaScript: {file.cases.len} cases, each compared with the exact answer, worked out with 120 digits. The farthest is less than one rounding of what was given.
-- **`lstsq` is a dozen lines** on top of `svd`, and costs nothing by being outside the library.
-- **The triangle is what a user was missing.** Written outside, it takes {beside("solveTriangular", 200)} times SciPy's time with 200 equations, and solving from a factor is slower than solving from the start. The fast code is inside
+- **All three are as right as SciPy's**, on Nim 2, on Nimony (the new Nim compiler) and in JavaScript: {file.cases.len} cases, each compared with the exact answer, worked out with 120 digits. The farthest is off by less than what one rounding of the numbers given can do to an answer.
+- **`lstsq` is a dozen lines** on top of `svd`, the singular value decomposition, and costs nothing by being outside the library.
+- **The triangle is what a user was missing.** Written in a program that uses narry, and not inside the library, it takes {beside("solveTriangular", 200)} times SciPy's time with 200 equations, and solving from a Cholesky factor that was kept is slower than calling `solve`, which starts from the table. The fast code is inside
   the library already, where a program cannot call it: [a proposal](../../decisions/#0111-solving-with-a-triangle-joins-the-library) says to open that door.
-- **The quick way around it is wrong** on some triangles, by all its digits, and nothing warns.
+- **The quick way around it**, calling `solve` on the triangle, **is wrong** on some triangles, by all its digits, and nothing warns.
 
 ## A triangle
 
@@ -92,21 +91,21 @@ nbCode:
   echo solveTriangular(steps, asarray([6.0, 5.0, 7.0]), lower = true)
 
 nbText: &"""
-Nobody writes down a triangle to begin with. They come out of a decomposition: `qr` gives one, and `cholesky` gives the triangle that, times itself on its side, is the table it was given. That one is the most used in statistics. It is made once, and then every new right side is two triangles, one down and one up.
+Nobody writes down a triangle to begin with. They come out of a decomposition: `qr` gives one, and `cholesky` gives a triangle `L` for which `L ∙ L.T` is the table it was given (`∙` is narry's matrix product). This `L` is the Cholesky factor, and it is the most used in statistics. It is made once. Then, to solve the system for a new right side, one solves two triangles: `L` going down the rows, and `L.T` going up.
 
-The whole solver is this. The unknowns of one half are found first, taken out of the equations of the other half, and then the other half is a smaller triangle:
+The whole solver is this. The unknowns of one half are found first, taken out of the equations of the other half, and then the other half is a smaller triangle. `t` is the triangle, `b` the right sides, and `ones` says that the diagonal is all ones:
 
-{codeOf("examples/scipy/linalg.nim", "substitute")}
+{codeOf("linalg_that_day.nim", "substitute")}
 
-No number is written in place, so it also runs on the backend that records. What `solveTriangular` adds is checks, and SciPy's options:
+No number is written in place, so it also runs on `bkTape`, the part of narry that writes down what a program asks and computes it later, and refuses most writes into an array. What `solveTriangular` adds is checks, and SciPy's options:
 
-{codeOf("examples/scipy/linalg.nim", "solveTriangular", "choSolve")}
+{codeOf("linalg_that_day.nim", "solveTriangular", "choSolve")}
 
 ## What it is for: eight looks at a thermometer
 
-scikit-learn calls these from its Gaussian processes, a way to guess a curve from a few of its points, and to say how unsure the guess is. Somebody looked at a thermometer eight times in a day (the numbers are made up). What was the temperature in between?
+scikit-learn calls these two from its Gaussian processes, a way to guess a curve from a few of its points, and to say how unsure the guess is. Somebody looked at a thermometer eight times in a day (the numbers are made up). What was the temperature in between?
 
-The idea is that hours near each other have temperatures that go together. `alike` says by how much: fully at the same hour, hardly at all eight hours apart. (Minus eighteen is the usual -2 times a length squared, here three hours. Written first as `-(a - b) ^ 2 / 18.0`, it was wrong: in Nim the minus is taken [before the power](../../guide/), and `cholesky` refused the table.) The rest is a table of the looks against each other, its Cholesky factor, and the two functions of this post:
+The idea is that hours near each other have temperatures that go together. `alike` says by how much: fully at the same hour, hardly at all eight hours apart. It is a bell curve. The 36 is the square of 6 degrees, how unsure we are of the temperature far from any look. (Minus eighteen is the usual -2 times a length squared, here three hours: with a longer one, hours farther apart would still go together. Written first as `-(a - b) ^ 2 / 18.0`, it was wrong: in Nim the minus is taken [before the power](../../guide/), and `cholesky` refused the table.) The rest is the usual recipe of a Gaussian process. `alike(hours, hours)` is a table of the looks against each other, and `L` its Cholesky factor. `choSolve` gives each look a weight, and the guess at an hour is the sum of the weights, each times how much that hour goes with its look. `unsure` starts from the 6 degrees, and `solveTriangular` gives what the looks take away from them:
 """
 
 nbCode:
@@ -147,7 +146,7 @@ scikit-learn's `GaussianProcessRegressor`, with the same settings, gives the sam
 
 ## The way around, and where it fails
 
-There seems to be a shorter way to write all this. A triangle is a table too, so why not `solve(tril(a), b)`? It is much faster, and on ordinary triangles as good. Here are two equations where it is not. The first is 0.001 x = 0.001, so x is 1:
+There seems to be a shorter way to write all this. A triangle is a table too, so why not `solve(tril(a), b)`, with the library's function for any table? With 10 or 50 equations it is much faster, and on ordinary triangles of up to 17 rows as good. Here are two equations where it is not. The first is 0.001 x = 0.001, so x is 1:
 """
 
 nbCode:
@@ -158,20 +157,20 @@ nbCode:
 doAssert toFloat(solve(two, right)[0]) == 0.0
 
 nbText: &"""
-`solve` says that x is 0. It is made to divide by the largest number of a column, so it takes the second equation first, and there x is lost beside 1e18. Its promise is about the table as a whole, and it keeps it: put back, the equations miss by 0.001, which is nothing beside 1e18. A triangle deserves a better promise, that
-every unknown is right beside the numbers it was made from, and going down the rows keeps it. LAPACK has a routine of its own for triangles, and scikit-learn calls it by name.
+`solve` says that x is 0. It is made to divide by the largest number of a column, so it takes the second equation first, and there x is lost beside 1e18. Its promise is about the table as a whole: put the answer back, and the equations miss by little beside the largest numbers in them. It keeps it: they miss by 0.001, which is nothing beside 1e18. A triangle deserves a better promise, that
+each unknown is right beside the numbers of its own equation, small as they may be. Going down the rows keeps it here, because x is found from the first equation alone, before 1e18 comes in. LAPACK, the library of linear algebra that SciPy calls, has a routine of its own for triangles, and scikit-learn calls SciPy's function for it by name.
 
-It was tried before choosing. With `solve` for the last 16 rows of each half, the solver above is {times(wayTime(1) / wayTime(3))} times faster with 200 equations, and on one of the hard triangles it is {wholeNumber(wayLost(3) / 1e6)} million roundings away where going down the rows is less than one.
+We tried a mix of the two before choosing: cut the triangle in halves as above, but stop at 16 rows and give those to `solve`. With 200 equations it is {times(wayTime(1) / wayTime(3))} times faster than the solver above. But on one of the hard triangles among our test cases its answer is {wholeNumber(wayLost(3) / 1e6)} million roundings away from the exact one, where the solver above is less than one away. (One rounding is how far the exact answer can move when every number given is rounded once.)
 
 ## The answer that misses least
 
-A system with more equations than unknowns has no answer, as a rule. Twenty people measure the same two things, and no two numbers satisfy them all. A least squares gives the numbers whose misses, squared and added up, are least. It is what is under every straight line drawn through points.
+A system with more equations than unknowns has no answer, as a rule. Twenty people measure the same two things, and no two numbers satisfy them all. A least squares gives the numbers whose misses, squared and added up, are least. It is what is under a straight line drawn through points.
 
-{codeOf("examples/scipy/linalg.nim", "lstsq")}
+{codeOf("linalg_that_day.nim", "lstsq")}
 
-The singular value decomposition does the work. It says along which directions the table stretches, and by how much. In each of them the answer is how much of `b` there is, divided by the stretch; where there is no stretch, no answer is better than another, and 0 gives the shortest.
+The singular value decomposition does the work. It says along which directions the table stretches, and by how much. Along each direction the answer is how much of `b` there is, divided by the stretch. Along a direction with no stretch, a larger or a smaller number changes none of the misses, so every number is as good. 0 is taken, which gives the shortest answer: the one whose own numbers, squared and added up, are least.
 
-The textbook has a shorter way, the normal equations: `solve(X.T ∙ X, X.T ∙ y)`. It is much faster and loses twice as many digits. Here is a curve through 21 points, made from powers of t that are all taken once, so every number of the answer is 1:
+The textbook has a shorter way, the normal equations: `solve(X.T ∙ X, X.T ∙ y)`. It is much faster and loses twice as many digits, because a table times itself has every stretch squared, so the largest and the smallest are much farther apart. Here are 21 points of a curve that is the sum of the first powers of t, each taken once, so every number of the right answer is 1:
 """
 
 nbCode:
@@ -184,7 +183,7 @@ nbCode:
     echo powers, " powers: ", int(floor(-log10(ours))), " digits right, the textbook's way ", int(floor(-log10(textbook)))
 
 nbText: """
-And a test that was waiting. [*A planet lost, and found with least squares*](../a-planet-lost-and-found/) found Ceres again with `pinv` in the place of a least squares, and asked for the same orbit when there would be one:
+And a test that was waiting. [*A planet lost, and found with least squares*](../a-planet-lost-and-found/) found Ceres again with `pinv`, the pseudoinverse, in the place of a least squares, and asked for the same orbit when there would be one. The functions below are that post's: `piazzi` has the nights on which Giuseppe Piazzi saw Ceres in 1801, `guess` a first orbit, `missesOf` how far an orbit misses what he saw, and `slopes` how much each miss changes with each of the orbit's six numbers. Each turn of the loop is one least squares, and makes the orbit better:
 """
 
 nbCode:
@@ -213,10 +212,10 @@ let farTable = tabella(lines):
 nbTable farTable
 
 nbText: """
-SciPy's digits are not a fair thing to ask for: it rounds too. So each case also has the exact answer, and how far that answer moves when every number given moves by one rounding. Under 1 means: no farther from the truth than writing the question down in floats already put it. Among the cases are triangles whose unknowns double at each
-step, tables with a column too many, tables of complex numbers, and tables with no rows.
+SciPy's digits are not a fair thing to ask for: it rounds too. So each case also has the exact answer, and how far that answer moves when every number given moves by one rounding. The table counts in that unit. Under 1 means: no farther from the truth than writing the question down in floats already put it. Among the cases are a triangle whose unknowns double at each
+step, a table with a column that is the difference of two others, tables of complex numbers, and tables with no rows.
 
-In one thing we differ. For a complex table SciPy gives the sums of squares as complex numbers; a sum of squares is a real number, and here it is one.
+In one thing we differ. `lstsq` also gives the sum of the squares of the misses. For a complex table SciPy gives it as a complex number; a sum of squares is a real number, and here it is one.
 
 ## Beside SciPy: how fast
 """
@@ -228,6 +227,9 @@ for (name, shown) in [("solveTriangular", "a triangle"), ("choSolve", "from a fa
   timed.add Timed(name: shown, a: micro("nim", name, 10), c: micro("nim", name, 200), d: micro("nim", name, 1000))
 for (name, shown) in [("solveTriangular", "SciPy, a triangle"), ("choSolve", "SciPy, a factor")]:
   timed.add Timed(name: shown, a: micro("scipy", name, 10), c: micro("scipy", name, 200), d: micro("scipy", name, 1000))
+nbText: """
+The rows are `solveTriangular`, `choSolve`, `solve` on the whole table, and the solver inside the library, on the two triangles that `solve` makes from the same table. The last two rows are SciPy's functions.
+"""
 let timedTable = tabella(timed):
   tabHeader("Microseconds for one right side", "one thread, with 10, 200 and 1000 equations")
   colsLabel:
@@ -244,28 +246,30 @@ let (factored, afresh, inside) = (ns("nim", "choSolve", 200), ns("nim", "solve",
 doAssert factored > afresh and inside * 20.0 < factored
 
 nbText: &"""
-"From a factor" should be far below `solve`, which starts from the table: a factor is kept so that a new right side costs little. With 200 equations it is above it: {micro("nim", "choSolve", 200)} microseconds from the factor, {micro("nim", "solve", 200)} from the start. So a user who writes these functions outside gets nothing for keeping the factor, until there are several hundred equations.
+"From a factor" should take far less time than `solve`, which starts from the table: a factor is kept so that a new right side costs little. With 200 equations it takes more: {micro("nim", "choSolve", 200)} microseconds from the factor, {micro("nim", "solve", 200)} from the start. So a user who writes these functions outside gets nothing for keeping the factor, until there are several hundred equations.
 
-The arithmetic is not what costs. Each unknown is a division, a product and a subtraction of small arrays, and that takes about {times(ns("nim", "solveTriangular", 200) / 200.0 / 1000.0)} microseconds, however few the numbers in them. The same two triangles in one loop, by the solver inside the library, take {micro("nim", "inside", 200)} microseconds, {times(factored / inside)} times faster, and faster than SciPy here.
+The arithmetic is not what costs. Each unknown is a division, a product and a subtraction of small arrays, and that takes about {times(ns("nim", "solveTriangular", 200) / 200.0 / 1000.0)} microseconds, however few the numbers in them: the time goes into making the small arrays and starting each operation on them. Two triangles of the same size in one loop, by the solver inside the library, take {micro("nim", "inside", 200)} microseconds, {times(factored / inside)} times faster, and faster than SciPy here.
 
-`lstsq` has no such trouble, as all its work is in one call. It takes {beside("lstsq-3", 20)} times SciPy's time for 20 rows and 3 columns, {beside("lstsq-5", 100)} for 100 and 5, {beside("lstsq-20", 1000)} for 1000 and 20: that is how fast our `svd` is. For a table with far more rows than columns, much of that time could go: a `qr` first, and then the `svd` of its small triangle, takes {byQr:.2f} of the time for 1000 rows and 20 columns. That belongs inside `svd`, where every caller gains,
-and is written into the step on [faster decompositions](../../roadmap/).
+`lstsq` has no such trouble, as nearly all its work is in one call, of `svd`. It takes {beside("lstsq-3", 20)} times SciPy's time for 20 rows and 3 columns, {beside("lstsq-5", 100)} for 100 and 5, {beside("lstsq-20", 1000)} for 1000 and 20, where SciPy is faster: that is how fast our `svd` is. For a table with far more rows than columns, a part of that time could go: a `qr` first, and then the `svd` of its small triangle, takes {byQr:.2f} of the time for 1000 rows and 20 columns. That belongs inside `svd`, where every caller gains,
+and is written into a later step of the [roadmap](../../roadmap/), the one on faster decompositions.
 """
 
 nbNote(&"""
 scikit-learn calls `solve_triangular` and `cho_solve` five times each in its own code, `lstsq` three times ([*Two ways from here*](../two-ways-from-here/) counted them). Of the three only the first two need the library's help.
 
-**The proposal** is to make `solveTriangular` and `choSolve` functions of narry, over the solver that is already inside, and to leave `lstsq` an example. They would be two names that the standard does not have, as `pointsAt` is. The other way is to leave them outside: right, and slow. The record is
+**The proposal** is to make `solveTriangular` and `choSolve` functions of narry, over the solver that is already inside, and to leave `lstsq` an example. narry takes its names from the Array API standard, and these would be two that the standard does not have, as `pointsAt`, which reads single items at pairs of positions, is already. The other way is to leave them outside: right, and slow. The record is
 [0111](../../decisions/#0111-solving-with-a-triangle-joins-the-library), waiting for a yes or a no.
+
+**Pietro's answer**, 26 December 2026: yes. `solveTriangular` and `choSolve` join narry, though the standard does not have them, and `lstsq` stays an example. As with the library's `cholesky`, a triangle is the lower one unless `upper = true` is said. [Decision 0111](../../decisions/#0111-solving-with-a-triangle-joins-the-library) is accepted, and says how the two are called.
 """, nkQuestion, "For Pietro: should the library open this door?")
 
 nbText: """
 ## What this changes for narry
 
-- `examples/scipy/linalg.nim` has `solveTriangular`, `choFactor`, `choSolve` and `lstsq`. The next step, a PCA and a linear regression as scikit-learn writes them, stands on `lstsq` and `svd`.
+- `examples/scipy/linalg.nim` has `solveTriangular`, `choFactor`, `choSolve` and `lstsq`. The next step, a principal component analysis (PCA) and a linear regression as scikit-learn writes them, stands on `lstsq` and `svd`.
 - **What a user was missing is one thing**: a triangle solved in one call. Everything else could be written with the brackets, `svd` and `∙`, in fewer lines than its documentation.
 - A lesson for the examples: a loop over the unknowns, one small array at a time, is right to write and slow to run. When a fast loop for it is inside the library already, it is worth asking whether to let it out.
-- **Left out**: `pinvh` and NumPy's `multi_dot`, which scikit-learn also calls and which are a few lines each when somebody needs them; SciPy's stacks of tables; and the solvers for large tables that are nearly all zeros, which need another kind of array.
+- **Left out**: `pinvh` and NumPy's `multi_dot`, which scikit-learn also calls and which are a few lines each when somebody needs them; many tables solved in one call, which SciPy's functions take as an array with more axes; and the solvers for large tables that are nearly all zeros, which need another kind of array.
 """
 
 nbNote(&"""

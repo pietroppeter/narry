@@ -62,13 +62,13 @@ nbCode:
   echo x, " ", x == x, " ", x != x
 
 nbNote(&"""
-- **NaN is not the first of its kind.** A computer of 1964 already added with one, by the same table as today. What was new in 1977 was a rule that programs could count on.
-- **It differs from itself so that it could be found**, in languages that had no word for it. William Kahan, its main author, says so, and calls it an abomination.
+- **NaN is not the first of its kind.** A computer of 1964 already had a value for "no answer", and added with it by the same table as today. What was new in 1977 was a rule that programs could count on.
+- **It differs from itself so that it could be found**: `x != x` is true for a NaN and for no other number, so a program could ask even in a language that had no word for it. William Kahan, its main author, says so, and calls it an abomination.
 - **{equal.len} of the {school.len} languages and libraries we asked say that it does equal itself**, and several of the others have a second, quiet kind of equality
-  for it. A sort and a set cannot work without.
+  for it, which they use for sorting, grouping and looking things up.
 - **Three of the twelve sort a list wrongly when it holds one NaN**: Python, JavaScript and Nim.
-- **A compiler or a GPU may be told that NaN does not exist.** Then the questions that would find it answer that all is well.
-- narry gave NumPy's answers everywhere. It got a new test and a new warning out of this, and no new code.
+- **A compiler or a GPU may be told that NaN does not exist.** Then the tests that would find it, such as `x == x`, answer as if there were none.
+- narry, the array library of this site, gave NumPy's answers when fifteen questions were asked of seven numbers. It got a new test and a new warning out of this, and no new code.
 """, nkDone, "What was found")
 
 nbText: """
@@ -137,11 +137,11 @@ rules, he writes, were "deduced, not invented arbitrarily, in 1977 during the de
 
 Other companies heard of it, and a committee of the IEEE met to agree on one arithmetic for all microprocessors. Kahan, his student Jerome Coonen
 and Harold Stone wrote a draft, known as K-C-S. The years of quarrel that followed were hardly about NaN. They were about [very small
-numbers](https://people.eecs.berkeley.edu/~wkahan/ieee754status/754story.html), and whether they should fade to zero or fall to it. NaN came out of the committee with
-a twin, though: the **signaling NaN**, which does stop the program. It was a compromise for members who found that the draft had too few special values, and
+numbers](https://people.eecs.berkeley.edu/~wkahan/ieee754status/754story.html): whether a result too small for the format should lose its digits little by little on the way to zero, or become zero at once. NaN came out of the committee with
+a twin, though: the **signaling NaN**, which does stop the program. It was a compromise: some members found that the draft, with its infinities, its two zeros and NaN, had too few special values, and got one more.
 Kahan says that it exists "mainly for political reasons". The standard, IEEE 754, was approved in 1985.
 
-What it was for, he explained in 1981, in a paper that asks [Why do we need a floating-point arithmetic
+What NaN was for, he explained in 1981, in a paper that asks [Why do we need a floating-point arithmetic
 standard?](https://people.eecs.berkeley.edu/~wkahan/ieee754status/why-ieee.pdf). One of his examples is an arcsine in one line, with no test for the numbers that have none.
 In narry it is still one line:
 """
@@ -173,10 +173,11 @@ He never pretended that it was pretty. In the interview it is "a certain kind of
 root of -1? Nobody knows, so "yes" would be a promise. (This is the usual way to explain it. It is ours here: we did not find it in what we read of Kahan's.)
 
 **To protect old programs.** In a [note of 2002](https://people.eecs.berkeley.edu/~wkahan/ieee754status/Fclass.pdf) he says that `<` and the others, met by a NaN, had to raise
-an alarm (a *flag*) for the sake of programs written before there were NaNs. `==` and `!=` were left silent on purpose, so that they could be used for looking.
+an alarm (a *flag*) for the sake of programs written before there were NaNs: whoever noticed the flag could trace it back to where the trouble began. `==` and `!=` were left silent on purpose, so that they could be used for looking for a NaN.
+(So this reason is about `<` more than about `==`.)
 
-There is a rule behind the rest, too, and it is a nice one: **if an answer is the same whatever number you put in, it is the same for NaN.** Anything to the power 0 is 1. A triangle with an infinite
-side has an infinite longest side. So a NaN can also vanish:
+There is a rule behind the rest, too, and it is a nice one: **if an answer is the same whatever number you put in, it is the same for NaN.** Anything to the power 0 is 1. A right triangle with an infinite
+side has an infinite longest side, whatever the other side is, and `hypot` computes that longest side from the other two. So a NaN can also vanish:
 """
 
 nbCode:
@@ -186,7 +187,7 @@ nbCode:
 nbText: """
 ## At school with the others
 
-Now put it in a row with other numbers, and ask for the row in order. The sort one learns first moves each number to the left while it is smaller than its neighbour. NaN is smaller than nobody,
+Now put a NaN in a row with other numbers, and ask for the row in order. The sort one learns first moves each number to the left while it is smaller than its neighbour. NaN is smaller than nobody,
 and nobody is smaller than NaN. Move it around:
 """
 
@@ -225,7 +226,7 @@ nearly all say last. Go says first. Rust will not compile a sort of floats until
 NaN and 5, "though many would disagree". The revision of the standard in 2008 did as he liked, with `maxNum`. The next revision, of 2019, took it out again: the committee
 "[believed the minNum and maxNum operations were seriously flawed](https://www.open-std.org/JTC1/SC22/wg14/www/docs/n2273.pdf)". Today's standard has both, under two names: `maximum` says NaN, and `maximumNumber` skips it.
 
-**Different values.** If NaN differs from NaN, every NaN is a value of its own, and a list of the different values in a column with a million holes is a million NaNs long. {three} of the twelve count it so, {two} count one.
+**Different values.** If NaN differs from NaN, every NaN is a value of its own, and a list of the different values in a column with a million NaNs is at least a million long. {three} of the twelve count every NaN, {two} count them as one, and Rust refuses.
 
 ### The second equality
 
@@ -234,7 +235,7 @@ So almost everybody ended up with two kinds of equal: the one of the standard, a
 - **PostgreSQL** treats NaNs "as equal, and greater than all non-NaN values", in order to let numbers "be sorted and used in tree-based indexes". Its [manual](https://github.com/postgres/postgres/blob/master/doc/src/sgml/datatype.sgml) says that it
   departs from the standard. DuckDB and Polars do the same.
 - **JavaScript** has three. `NaN === NaN` is false, `[NaN].includes(NaN)` is true, and `[NaN].indexOf(NaN)` cannot find it: the first and the last use one equality of the [language's specification](https://github.com/tc39/ecma262), the
-  middle one uses another, called *SameValueZero*.
+  middle one uses another, called *SameValueZero*. The third, *SameValue*, is the one of `Object.is`: it also tells 0 from minus 0.
 - **Julia** has `==` and [`isequal`](https://github.com/JuliaLang/julia/blob/master/base/operators.jl), which says yes to two NaNs.
 - **NumPy** changed its mind in 2021: from [version 1.21](https://github.com/numpy/numpy/blob/main/doc/source/release/1.21.0-notes.rst) `unique` gives one NaN where it gave them all.
 - **Python** had a trap for years. A dictionary finds things by a number made from each, its *hash*, and every NaN had the hash 0. As they were all different and all in the same drawer, filling a set
@@ -244,7 +245,7 @@ narry follows the Array API standard, where each NaN is a value of its own in `u
 
 ## Numbers that hurt
 
-NaN is not alone in breaking things that one takes for granted. Here are fifteen of them, asked of seven numbers in narry. A cross means that it does not hold:
+NaN is not alone in breaking things that one takes for granted. This table asks fifteen of them of seven numbers in narry. A cross means that it does not hold:
 """
 
 nbSvg(drawHurts(asText()), "**What can you still believe?** The columns: 1, a zero with a minus, the smallest `float64` above 0, the largest one, infinity, NaN, and -128, the lowest number of an `int8`. The gaps are divisions, which make a float.")
@@ -260,23 +261,25 @@ nbText: &"""
 Each has its own character:
 
 - **Minus zero** ({broken[1]} crosses) equals zero, and one division tells them apart: `1 / -0.0` is minus infinity.
-- **The smallest** ({broken[2]}) disappears beside a 1, and **the largest** ({broken[3]}) has no room above it: twice it is infinity, so the mean of two of them is larger than both. Its sum depends on where you start.
-- **Infinity** ({broken[4]}) is a fair number, until it meets another one: ∞ − ∞ is where NaNs come from.
-- **-128** ({broken[6]}) has no positive twin among whole numbers of 8 bits, so its size is negative.
-- **NaN** ({broken[5]}) breaks more than anyone, but look at where it does *not*. "(x + x) − x is x" holds: NaN went in and NaN came out. What it breaks is every line that promises a number, or asks a question.
+- **The smallest** ({broken[2]}) disappears beside a 1, and **the largest** ({broken[3]}) has no room above it: twice it is infinity, so the mean of two of them is larger than both. The sum of a list that holds it can depend on which end you start from: one way it passes the largest float and becomes infinity, the other way it does not.
+- **Infinity** ({broken[4]}) breaks things mostly when it meets another infinity: ∞ − ∞ has no answer, so it is NaN, as 0 / 0 is.
+- **-128** ({broken[6]}) has no positive twin among whole numbers of 8 bits, so its absolute value comes out as -128, negative.
+- **NaN** ({broken[5]}) breaks more than anyone, but look at where it does *not*. "(x + x) − x is x" holds: NaN went in and NaN came out. What it breaks is every line that promises a certain number, such as "x − x is 0", and every line that compares, such as "x < x + 1".
 
 ## Abroad: where NaN does not exist
 
 ### A compiler that was told so
 
-C compilers have a switch, `-ffast-math`, that lets them rearrange arithmetic. Part of the deal is a promise that there are no NaNs. Then `x == x` needs no computing: it is *true*. So is "not NaN", of anything. We built the
-table above again, with narry compiled that way. **{changed} of its answers change**, all of them from ✗ to ✓. According to that program NaN is equal to itself, `isnan` finds none, and 0 times infinity is 0.
+C compilers have an option, `-ffast-math`, that lets the compiler rearrange arithmetic. By using this option, the programmer also promises the compiler that no number in the program is NaN. The compiler can then
+replace `x == x` with "true" without computing it, because NaN is the only number that is not equal to itself. For the same reason, the compiler can answer "this is not NaN" for any number without looking at it.
 
-It is a cure that removes the thermometer. Kahan complained of such compilers in 1997: "Over-optimizing compilers that substitute 1 for x == x violate IEEE 754".
+We compiled narry with `-ffast-math` and built the table above again. **{changed} of its answers change**, all of them from ✗ to ✓. In the program compiled this way, NaN is equal to itself, `isnan` finds no NaN, and 0 times infinity is 0.
+The option does not remove NaN from the numbers: it removes the program's ability to detect NaN. Kahan complained about such compilers in 1997: "Over-optimizing compilers that substitute 1 for x == x violate IEEE 754",
+the standard that defines how computers do arithmetic with floating-point numbers.
 
 ### A GPU that may assume so
 
-The language of kernels on the web, WGSL, has it [in its rules](https://www.w3.org/TR/WGSL/): "Implementations may assume that overflow, infinities, and NaNs are not present during shader execution." So each GPU does as it likes, and yours can say what it does. The page hands it
+WGSL, the language in which a web page writes its programs for the GPU (*kernels*), has it [in its rules](https://www.w3.org/TR/WGSL/): "Implementations may assume that overflow, infinities, and NaNs are not present during shader execution." So each GPU does as it likes, and yours can say what it does. The page hands it
 a NaN and asks seven questions:
 """
 
@@ -291,7 +294,7 @@ nbHowMade """
 """
 
 nbText: """
-Two that we met in [The plan for a GPU](../the-plan-for-a-gpu/), the one that Chromium plays on the processor, and an iPhone, asked with the button above:
+Here are the answers of four. An iPhone was asked with the button above. Apple's M1 and llvmpipe are from [The plan for a GPU](../the-plan-for-a-gpu/). llvmpipe and SwiftShader are not chips: they are programs that do a GPU's work on the processor.
 
 | a is NaN | the rules | iPhone | Apple's M1, through Metal | llvmpipe, on Linux | SwiftShader, in Chromium |
 |---|---|---|---|---|---|
@@ -301,12 +304,12 @@ Two that we met in [The plan for a GPU](../the-plan-for-a-gpu/), the one that Ch
 | `max(a, 1)` | NaN or 1 | 1 | 1 | 1 | 1 |
 | its bits | NaN | NaN | NaN | NaN | NaN |
 
-The two from Apple agree on the worst one: there the oldest trick, `x != x`, finds nothing. The iPhone also says that NaN is either smaller than 1 or not smaller, as any decent number would be. And yet it multiplies it by 0 correctly,
-which the other three do not. **No two kinds of GPU here break the same rules**, except the two that are played by a processor. Only the bits are right everywhere, and narry's kernels look at the bits.
+The two from Apple agree on the worst one: there the oldest trick, `x != x`, finds nothing. The iPhone also says that one of `a < 1` and `a ≥ 1` is true, as for any decent number. For a NaN both are false. And yet it multiplies it by 0 correctly,
+which the other three do not. **Each kind of GPU here breaks different rules**, of those it was asked about: the iPhone the first two, the M1 `a == a` and `a * 0`, and the two programs only `a * 0`. Only the bits are right everywhere, and narry's kernels look at the bits.
 
 ## What was checked, and what was not
 
-- The fifteen lines give NumPy 2.5.5's answers on both backends, and on C, JavaScript and Nimony. The answers of the twelve come from running them, once, in the versions listed in `at_school.json`; Julia was read and not run.
+- The fifteen lines of *Numbers that hurt* give NumPy 2.5.5's answers on both of narry's backends (its two ways to store an array and compute), compiled to C, to JavaScript and with Nimony, a new compiler for Nim. The answers of the twelve come from running them, once, in the versions listed in `at_school.json`; Julia was read and not run.
 - narry was searched for a NaN that gets lost. In a row of 1 to 8,193 numbers, a NaN was put in each place where a loop could miss it, and then the largest, smallest, sum, sort, `argmax`, running sum and product were asked, in `float64` and `float32`. No answer was wrong.
 - The table of GPUs has one machine of each kind, asked once. The iPhone's answers came through the browser inside an app, and we do not know which chip it has.
 - The tables of the CDC 6600 were read in Thornton's book. For Zuse's Z3 we read a letter by a computer scientist, and for DEC's machines only what Kahan says of them.
@@ -315,9 +318,9 @@ which the other three do not. **No two kinds of GPU here break the same rules**,
 
 1. **A new test**, `tests/test_nan.nim`: that search, on every backend and the three compilers. The random numbers of the other tests seldom hold a NaN, and a shortcut such as "skip the zeros" in a matrix product would pass them all. A GPU backend will have to pass it too.
 2. **A warning in the [user guide](../../guide/#on-nim-2-on-nimony-in-a-browser)**: never build narry with `-ffast-math`. Nim lets one add it in a word, and nothing would fail.
-3. **Leave Nim's own `sort` and `max` alone when a `seq` may hold a NaN**: narry's know what to do with one. Nothing is filed for Nim itself.
+3. **Do not use Nim's own `sort` and `max` when a `seq` may hold a NaN**: narry's know what to do with one. We proposed no change to Nim itself.
 
-No new quest is proposed. The one that waits on the same shelf is *The number that was too low to believe*.
+No new side quest, a playful post like this one, is proposed. One about numbers marked as doubtful is still waiting: *The number that was too low to believe*.
 
 ## Sources
 

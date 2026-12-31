@@ -82,13 +82,13 @@ nbHowMade """
 """
 
 nbNote(&"""
-- **A sentinel lies when somebody forgets.** One -9999 in a week turns a mean of 22 into about -1410.
-- **NaN speaks up in arithmetic, and goes quiet in a comparison.** It costs nothing to store, and only floats have it.
+- **A sentinel, a number that stands for "no number", lies when somebody forgets.** One -9999 in a week turns a mean of 22 into about -1410.
+- **NaN speaks up in arithmetic, and goes quiet in a comparison.** A sum with a NaN in it is NaN, but `NaN > 22` is just false. It costs nothing to store, and only floats have it.
 - **A mask works for every dtype and keeps what it hides.** The price is a second array, which every operation has to carry.
 - **Two questions hide in "missing".** Is it a number I do not *know*, or one I want to *skip*? A file from Milan, 1788, writes both as -9999. NumPy put missing
-  values in its array in August 2011, and took them out ten months later without having agreed.
-- **narry needs nothing new.** A masked array is a toy of {toyLines} lines on top of it, and agrees with `numpy.ma` on both
-  backends and on the three targets. The proposal is to leave it on top.
+  values in its array in August 2011, and took them out ten months later, because its developers had not agreed on what should be done.
+- **narry needs nothing new.** A masked array is a toy of {toyLines} lines on top of it, and gives the answers of `numpy.ma`, NumPy's masked arrays, in arithmetic and reductions, on both
+  of narry's backends and wherever narry runs: C, JavaScript, and Nimony, a new compiler for Nim. The proposal to Pietro, narry's author, is to keep masked arrays outside the library.
 """, nkDone, "What was found")
 
 nbText: """
@@ -99,7 +99,7 @@ manual what it means. It is called a **sentinel**. -9999 is a common one for wea
 answers to a survey.
 
 The danger is that it is still a number. This is the example that Mark Wiebe and Nathaniel Smith
-gave in 2012, three incomes with the second one missing:
+gave in 2012, when they wrote about missing values in NumPy: three incomes, with the second one missing:
 """
 
 nbCode:
@@ -112,7 +112,7 @@ The first answer looks fine, which is the problem. The person who computes has t
 manual at every line.
 
 A sentinel also takes a value away. Among whole numbers of 32 bits, R gives up the lowest one: its
-missing integer *is* -2147483648, and every addition of integers in R looks for it, before and after. In
+missing integer *is* -2147483648, and every addition of integers in R first checks whether either number is that one. In
 eight bits there are 256 values, a photograph uses them all, and none can be spared.
 
 And some files give up on numbers altogether. NASA's table of the temperature of the Earth has a column for each month, and
@@ -133,10 +133,10 @@ nbCode:
 
 nbText: """
 The mean refuses to give a number, so nobody is fooled. But the last line is a trap. A
-comparison has to say true or false, and with NaN it says false. Count the days over 22, and the lost
+comparison has to say true or false, and `>` with a NaN says false. Count the days over 22, and the lost
 one is quietly counted as a cool one. (Ask the figure above.)
 
-To skip the holes you say so. There are two ways, and the second keeps the shape:
+To skip the missing numbers, the holes, you say so. There are two ways. The first takes the good numbers out into a new array. The second puts 0 in the holes, so the array keeps its shape:
 """
 
 nbCode:
@@ -144,17 +144,17 @@ nbCode:
   echo sum(where(isnan(t), 0, t)) / countNonzero(not isnan(t))
 
 nbText: """
-It was made this way on purpose. William Kahan, who shaped the standard for floats, tells that Konrad Zuse tried something
+It is on purpose that a NaN spreads and does not stop the program. William Kahan, who shaped the standard for floats, tells that Konrad Zuse tried something
 similar in the late 1930s, and that Seymour Cray built "Indefinites" into a computer of 1963. Nobody used them, "because they trap when
 touched": the program stopped. A NaN lets the program go on, and be judged at the end. Its rules were settled in 1977, for a
-chip of Intel's. Even `x == x` being false has a reason: it was the one simple way to find a NaN in a language that had no `isnan`.
+chip of Intel's, and went from there into IEEE 754, the standard for floats. Even `x == x` being false has a reason: it was the one simple way to find a NaN in a language that had no `isnan`.
 
 ### What a NaN carries
 
 Not all NaNs are alike. Eleven of the bits mark it, and most of the others are free.
 R uses them: its missing number, `NA`, is a NaN with **1954** written at the end. That is close to what the bits were for: Kahan wanted notes there on where a NaN was born, and
 says that one kind of NaN was meant, among other things, for "data missing from statistical collections". The function that
-makes it is short enough to quote, from R's `arithmetic.c`:
+makes `NA` is short enough to quote, from R's `arithmetic.c`. It writes the two halves of the 64 bits, `hw` the high one and `lw` the low one:
 
 ```c
 static double R_ValueOfNA(void)
@@ -168,7 +168,7 @@ static double R_ValueOfNA(void)
 
 So R can tell "nobody measured it" from "0 / 0", and adding still costs one instruction of the
 processor, which carries the bits along. We put a NaN with the same 1954 in a narry array
-and read its last 32 bits after some sums:
+and read its last 32 bits after some sums. An ordinary NaN has 0 there:
 """
 
 const (nimC, nimRelease, nodeJs, nimony) = ("Nim 2.4.4, C", "Nim 2.4.4, C, -d:release", "Nim 2.4.4, JavaScript on Node", "Nimony 26f2211")
@@ -180,19 +180,20 @@ nbText: &"""
 | `NA + NaN` | {carried(nimC, "NA + NaN")} | {carried(nimRelease, "NA + NaN")} | {carried(nimony, "NA + NaN")} | {carried(nodeJs, "NA + NaN")} |
 | `NaN + NA` | {carried(nimC, "NaN + NA")} | {carried(nimRelease, "NaN + NA")} | {carried(nimony, "NaN + NA")} | {carried(nodeJs, "NaN + NA")} |
 
-`NA + 1` is still 1954 on the three that make C. When both sides are NaN, one of the two notes survives, and **which one changes when
-the compiler optimises**. In JavaScript the note is lost as soon as `NA` is
-in an array, and turns up again in one sum. R's own manual
+Nim and Nimony both write C, and there `NA + 1` still has its 1954. When both sides are NaN, only one of the two notes survives, 1954 or 0, and **which one changes when
+the compiler optimises**. In JavaScript an `NA` that is read back from an array has
+lost its note, and yet the note turns up in one sum, `NaN + NA`: nobody promises what happens to these bits, and we did not look for the reason. R's own manual
 warns of this: which of the two comes out "may depend on the R platform". So the note is
-good for a language that controls how it is compiled. narry, on three targets, cannot promise it.
+good for a language that controls how it is compiled. narry is compiled in three ways, by whoever uses it, and cannot promise it.
 
 ## A mask beside the numbers
 
-In September 1999 Paul Dubois, who looked after Numeric at the Lawrence Livermore laboratory, wrote to
+In September 1999 Paul Dubois, who looked after Numeric, the library that NumPy grew out of, at the Lawrence Livermore laboratory, wrote to
 Python's matrix list about "what I call Masked Arrays; that is, arrays that have an optional
 mask that indicates missing values. This *is* part of my day job". The code was attached, and one idea
 in it does all the work. Before an operation, **fill each hole with a number that does no harm**;
-then compute as always; then put the holes back:
+then compute as always; then put the holes back. Here `self.f` is the operation, `self.fill` its harmless number, and `MA` makes a
+masked array from the numbers and the mask `m`:
 
 ```python
 def __call__ (self, a, b):
@@ -230,18 +231,18 @@ nbCode:
 
 nbText: """
 The last line compares the toy with the answers of `numpy.ma` itself. It prints the same on JavaScript
-and on Nimony, and it runs on the backend that only records, too.
+and on Nimony. (*True beside a hole* is a rule that the next section explains.) It does so on both of narry's backends: the one that computes at once, and the one that records the operations and runs them when the numbers are read.
 
 ## Unknown, or skipped?
 
-What is the sum of 1, 2 and a hole? Dubois's arrays say 3. R says: I do not know, since the third
+What is the sum of 1, 2 and a hole? Dubois's arrays put 0 in the hole and say 3. R says: I do not know, since the third
 number exists, and nobody can tell me what it is. Both make sense, for different holes:
 
 - **Unknown.** Somebody has an income and did not say. The total is unknown.
 - **Skipped.** The corners of a square photograph of a round dish. There is nothing there to know.
 
 "Unknown" is the stricter of the two, and leads to a rule that surprises at first: *unknown or true* is
-**true**, whatever the unknown was. In the toy it is one line more than the wrong way:
+**true**, whatever the unknown was. The wrong way is to call the answer missing whenever either side is. In the toy the right way takes one line more:
 """
 
 nbText: part("masked.nim", "proc `or`", "# ----")
@@ -256,7 +257,7 @@ block:
 We asked four libraries that are in use today. The question mark is the hole:
 
 {rows}
-They agree more than their history suggests. Beside one number a hole wins; in a sum
+They mostly agree. Beside one number a hole wins; in a sum
 it is skipped. Only `numpy.ma` misses that *unknown or true* is true. **R and Julia are stricter**: there a
 sum with a hole in it is a hole, until you ask to skip (`na.rm = TRUE`, `skipmissing`). pandas has the
 strict answer too, with `skipna=False`.
@@ -297,7 +298,7 @@ nbCode:
   let sure = masked(tenths, tenths == -9999 or doubted)
   echo round(mean(sure, @[1]).data) / 10, "  from ", count(sure, @[1]), " days"
 
-nbText: "## The ten months of `np.NA`\n\nNumPy has had a masked array beside it from the start. For a while it also had missing values *inside*:"
+nbText: "## The ten months of `np.NA`\n\nNumPy has had a masked array beside it from the start. For a while it also had missing values *inside* its own array. A NEP, in this table, is a proposal for a change to NumPy:"
 
 block:
   var rows = "| | |\n|---|---|\n"
@@ -306,14 +307,14 @@ block:
   nbText: rows
 
 nbText: """
-What could not be settled is in NEP 26, which the two sides wrote together, each stating what he
-thinks. Smith wanted R's way, a special value among the bits: no second array to store or to read, and a clear
-case, statistics. Wiebe wanted the mask: it works for every dtype, and what it hides can
-come back. They agreed that "unknown" was the better default, though Smith's impression was that many who used `numpy.ma` liked it
+What could not be settled is in NEP 26, which Wiebe and Smith wrote together, each stating what he
+thinks. Smith wanted R's way, a special value among the bits: no second array to store or to read, and statistics
+as a clear use for it. Wiebe wanted the mask: it works for every dtype, and what it hides can
+come back. They agreed that "unknown" was a better default than "skipped", though Smith's impression was that many who used `numpy.ma` liked it
 because it skips. The commit that removed the code says it in a sentence: "There's no consensus yet on
 what should be done".
 
-The branch left good things behind, and the same commit lists them. The `where=` argument of
+Wiebe's work left good things behind, and the commit that removed the rest lists them. The `where=` argument of
 NumPy's operations and reductions over several axes at once came in with the missing values,
 and stayed.
 
@@ -354,15 +355,15 @@ nbSvg(barChart(@[
   Bar(name: "NumPy, numpy.ma", value: numpy(million, "mask"), colour: 0)],
   "nanoseconds an item, with arrays on C",
   "Bar chart: the same sum with narry and with NumPy"),
-  "**With arrays, skipping costs about ten times the sum, in both libraries**, and far more when the good numbers are first taken out. The marker hardly matters: the time goes into the arrays made on the way.")
+  "**With arrays, skipping costs about ten times the sum, in both libraries**, and far more in narry when the good numbers are first taken out. NaN or a mask hardly matters: the time goes into the arrays made on the way.")
 
 nbText: &"""
 `where(isnan(x), 0, x)` makes an array of bools and then an array of a million floats, to add them up and throw
 both away. That is {ns(nim(million, "narry", "nan"))} ns an item, where the loop takes {ns(nim(million, "loop", "nan"))}. Taking the
-good ones out with the brackets is the slowest, {ns(nim(million, "narry", "nan_brackets"))} ns: the step *Faster loops* already knows about it.
+good ones out with the brackets is the slowest, {ns(nim(million, "narry", "nan_brackets"))} ns: reading through a mask is already on the list of the planned step *Faster loops*.
 
 An addition shows the other side. `x + x` takes {ns(nim(million, "narry", "add"))} ns an item in narry with or without NaNs
-({ns(nim(million, "narry", "add_nan"))}), and {ns(nim(million, "narry", "add_mask"))} with a mask, which has to be joined to the other. In NumPy it is
+({ns(nim(million, "narry", "add_nan"))}), and {ns(nim(million, "narry", "add_mask"))} with a mask, because the masks of the two sides have to be joined. In NumPy it is
 {ns(numpy(million, "add"))} and {ns(numpy(million, "add_mask"))}. On ten numbers `numpy.ma` pays for being written in Python: {ns(numpy(10, "add_mask") * 10 / 1000)}
 microseconds for one addition, against {ns(numpy(10, "add") * 10 / 1000)} for a plain array.
 
@@ -376,12 +377,12 @@ in their sources:
 - **SciPy uses NaN, and asks what to do with it**: an argument `nan_policy`, one of `propagate`, `omit` and `raise`,
   in its statistics. A part of them takes masked arrays from outside.
 
-Neither asks the array itself to know. `isnan`, `where` and a reduction are enough, and the collection of
-[real formulas](../how-array-formulas-are-written/) already has this mean, written in both of the ways above.
+Neither asks the array itself to know which numbers are missing. `isnan`, `where` and a reduction are enough, and the collection of
+[real formulas](../how-array-formulas-are-written/) already has the mean of what is finite, which skips NaN and infinity, written in both of the ways above.
 """
 
 nbNote("""
-**Missing values stay out of `Array`** ([decision 0057](../../decisions/)), as names for axes do
+**Missing values stay out of `Array`** (number [0057](../../decisions/) in the list of the project's decisions). Names for axes were kept out in the same way
 ([0024](../../decisions/)). In an array of floats, a missing number is a NaN, and the library treats it as
 any other NaN: it spreads through sums, and is skipped only when the formula says so. narry gives no meaning
 to the bits a NaN carries. A masked array is a type of its own that holds two arrays, in another package if
@@ -396,8 +397,8 @@ still come later without changing a line written before.
 nbText: &"""
 ## What was checked, and what was not
 
-- The toy was compared with `numpy.ma` {answers["versions"]["numpy.ma"].getStr} on a table of 6 by 7 with two masks, one of its rows all holes: `+`, `-`, `*`, and
-  the sum, mean, largest and smallest along both axes, on both backends and the three targets.
+- The toy was compared with `numpy.ma` {answers["versions"]["numpy.ma"].getStr} on two tables of 6 by 7, each with its mask: `+`, `-` and `*` of the two, and
+  the sum, mean, largest and smallest along both axes of the first, which has a row of nothing but holes, on both of narry's backends, compiled to C, to JavaScript and with Nimony.
 - The table of the four libraries comes from running them: pandas {answers["versions"]["pandas"].getStr}, Polars {answers["versions"]["Polars"].getStr},
   SQLite {answers["versions"]["SQLite"].getStr}. R and Julia were not run: what is said of them is from their documentation, R's source and NEP 26.
 - The timings were taken once, on {measured["machine"].getStr}. The machine is shared: read the ratios. Why the loop with a mask is
@@ -407,14 +408,14 @@ nbText: &"""
 
 Nothing changes in `src/`. The lessons are filed:
 
-1. **A boundary**: decision 0057, above.
-2. **Faster loops** gets a number: a sum that skips costs {ns(nim(million, "narry", "nan") / nim(million, "narry", "all"))} times a plain one, and a loop shows it could cost about
-   the same. A reduction that is handed a mask would do it in one walk, as NumPy's `where=` does. It is
+1. **Missing values stay outside the array**: decision 0057, above.
+2. The step **Faster loops** gets a number: a sum that skips costs {ns(nim(million, "narry", "nan") / nim(million, "narry", "all"))} times a plain one, and the plain loop shows that skipping NaN could cost
+   almost nothing. A reduction that is handed a mask would read the numbers once and make no array on the way, as NumPy's `where=` does. It is
    in the [roadmap](../../roadmap/), to be tried there.
 3. **The interface holds.** The toy needed no function that was missing, and no backend's name. Bools joined with
-   `and`, `or` and `not` read as the sentence one would say.
-4. **For the phase that uses the library on real code**: SciPy's `omit` and scikit-learn's missing values are formulas with `isnan`
-   and `where`, and it should say where those formulas live.
+   `and`, `or` and `not` read as the sentence one would say, as in `tenths == -9999 or doubted`.
+4. **For the later phase of the project that uses the library on real code**: SciPy's `omit` and scikit-learn's missing values are formulas with `isnan`
+   and `where`, and that phase should say where those formulas are kept: in narry, or in the programs that use them.
 
 Three side quests are proposed:
 

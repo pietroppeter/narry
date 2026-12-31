@@ -1,0 +1,2065 @@
+## A copy of src/narry/backends/cpu.nim as it was on the day of the post, 24 December 2026 (commit cd30c0f), with the library's name of today. Nothing compiles it.
+## The CPU backend: the reference implementation. It computes when asked, in plain Nim, on
+## Nim 2 (C and JavaScript) and on Nimony. Internal: a program reaches it through `Array`,
+## with `bkCpu`, and the examples here do the same.
+##
+## An array is a way to read a buffer. The buffer is one row of numbers of one dtype, at
+## their real width (an `int8` takes one byte), behind a `ref`, so that two arrays can read the
+## same one: `b = a` shares, and so does a view (decision 0014). The array itself is small: the
+## buffer, a shape, the strides (how far each axis steps in the buffer, in items: decision
+## 0021) and an offset (where the first item is). A reshape, a slice, a transposition and a
+## broadcast change those four and leave the buffer alone.
+##
+## A loop is chosen once per call, from the dtype and from the operation, and then runs with
+## nothing left to decide for each element (the post *The reference CPU backend* shows how the
+## templates below write those loops, and measures them).
+import ../dtypes, ../values, ../scalars, ../ops, ../kernels, ../shapes, ../reshaping
+import ../compat/[failing, single]
+include ../compat/canfail
+
+type
+  Buffer = ref object
+    ## The numbers: one seq of the dtype's own type. `frozen` is the read-only mark, on the
+    ## numbers and not on an array, so that it holds through every name (decision 0020).
+    frozen: bool
+    case dtype: DType
+    of dtBool: b: seq[bool]
+    of dtInt8: i8: seq[int8]
+    of dtInt16: i16: seq[int16]
+    of dtInt32: i32: seq[int32]
+    of dtInt64: i64: seq[int64]
+    of dtUint8: u8: seq[uint8]
+    of dtUint16: u16: seq[uint16]
+    of dtUint32: u32: seq[uint32]
+    of dtUint64: u64: seq[uint64]
+    of dtFloat32: f32: seq[float32]
+    of dtFloat64: f64: seq[float64]
+    of dtComplex64, dtComplex128: discard
+
+  CpuArray* = ref object
+    ## The CPU backend's array: a buffer and how to read it. It is never changed once made
+    ## (a view is a new one), and it is a `ref` so that handing it on copies nothing.
+    buf: Buffer
+    shape: seq[int]
+    strides: seq[int]   # in items, one per axis; negative for an axis read backwards
+    offset: int         # the position in the buffer of the first item
+    readOnly: bool      # this view only: a broadcast view repeats items, so it is not written
+
+  Walk = object
+    ## How to visit every item of one or two arrays in reading order: as few straight runs
+    ## as possible. A run starts at `i` (and `j` in the second array), has `n` items, and steps
+    ## by `si` (and `sj`). Whole arrays that are one block are one run.
+    outer: seq[int]     # the lengths of the axes that could not be merged into the run
+    sx, sy: seq[int]    # the strides along those axes
+    index: seq[int]     # where we are along them
+    i, j: int
+    n, si, sj: int
+    runs: int           # how many runs are left
+    started: bool
+
+proc newBuffer(dtype: DType; n: int): Buffer {.canFail.} =
+  if kind(dtype) == dkComplex: fail("complex values are not here yet")
+  case dtype
+  of dtBool: result = Buffer(frozen: false, dtype: dtBool, b: newSeq[bool](n))
+  of dtInt8: result = Buffer(frozen: false, dtype: dtInt8, i8: newSeq[int8](n))
+  of dtInt16: result = Buffer(frozen: false, dtype: dtInt16, i16: newSeq[int16](n))
+  of dtInt32: result = Buffer(frozen: false, dtype: dtInt32, i32: newSeq[int32](n))
+  of dtInt64: result = Buffer(frozen: false, dtype: dtInt64, i64: newSeq[int64](n))
+  of dtUint8: result = Buffer(frozen: false, dtype: dtUint8, u8: newSeq[uint8](n))
+  of dtUint16: result = Buffer(frozen: false, dtype: dtUint16, u16: newSeq[uint16](n))
+  of dtUint32: result = Buffer(frozen: false, dtype: dtUint32, u32: newSeq[uint32](n))
+  of dtUint64: result = Buffer(frozen: false, dtype: dtUint64, u64: newSeq[uint64](n))
+  of dtFloat32: result = Buffer(frozen: false, dtype: dtFloat32, f32: newSeq[float32](n))
+  of dtFloat64: result = Buffer(frozen: false, dtype: dtFloat64, f64: newSeq[float64](n))
+  of dtComplex64, dtComplex128: result = Buffer(frozen: false, dtype: dtFloat64, f64: @[])
+
+proc fresh(buf: Buffer; shape: seq[int]): CpuArray =
+  result = CpuArray(buf: buf, shape: shape, strides: rowStrides(shape), offset: 0, readOnly: false)
+
+# ---- Walking the items
+
+proc walk2(result: var Walk; shape, xs: seq[int]; xo: int; ys: seq[int]; yo: int) =
+  ## The walk over two arrays read in the same shape, with strides `xs` and `ys` and offsets
+  ## `xo` and `yo`. The last axes are merged into one run for as long as, in both arrays, a step
+  ## along an axis is exactly a whole run of the axes after it. (It fills a walk that exists:
+  ## Nim's JavaScript backend copies an object that is returned.)
+  result = Walk(outer: @[], sx: @[], sy: @[], index: @[], i: xo, j: yo, n: 1, si: 0, sj: 0,
+                runs: 0, started: false)
+  if size(shape) == 0: return
+  var k = shape.len - 1
+  while k >= 0:
+    if shape[k] == 1: discard                      # one item: nothing to step over
+    elif result.n == 1:                            # the run starts with this axis
+      result.n = shape[k]
+      result.si = xs[k]
+      result.sj = ys[k]
+    elif xs[k] == result.n * result.si and ys[k] == result.n * result.sj:
+      result.n = result.n * shape[k]               # this axis only continues the run
+    else: break
+    k = k - 1
+  result.runs = 1
+  var a = 0
+  while a <= k:
+    result.outer.add shape[a]
+    result.sx.add xs[a]
+    result.sy.add ys[a]
+    result.index.add 0
+    result.runs = result.runs * shape[a]
+    a = a + 1
+
+proc walk1(result: var Walk; a: CpuArray) =
+  walk2(result, a.shape, a.strides, a.offset, a.strides, a.offset)
+
+proc emptyWalk(): Walk =
+  result = Walk(outer: @[], sx: @[], sy: @[], index: @[], i: 0, j: 0, n: 1, si: 0, sj: 0,
+                runs: 0, started: false)
+
+proc nextRun(w: var Walk): bool =
+  ## Moves to the next run. False when there is none left.
+  if w.runs <= 0: return false
+  if w.started:
+    # the next index along the outer axes: the last one moves fastest, like a counter
+    var k = w.outer.len - 1
+    while k >= 0:
+      w.index[k] = w.index[k] + 1
+      w.i = w.i + w.sx[k]
+      w.j = w.j + w.sy[k]
+      if w.index[k] < w.outer[k]: break
+      w.i = w.i - w.sx[k] * w.outer[k]
+      w.j = w.j - w.sy[k] * w.outer[k]
+      w.index[k] = 0
+      k = k - 1
+  w.started = true
+  w.runs = w.runs - 1
+  result = true
+
+template pairs(w: var Walk; body: untyped) =
+  ## Runs `body` once per item, in reading order, with `i` the position in the first buffer,
+  ## `j` in the second, and `k` the count: the position in a fresh answer. It uses the walk up.
+  var k {.inject.} = 0
+  while nextRun(w):
+    var i {.inject.} = w.i
+    var j {.inject.} = w.j
+    let si = w.si
+    let sj = w.sj
+    var left = w.n
+    while left > 0:
+      body
+      i = i + si
+      j = j + sj
+      k = k + 1
+      left = left - 1
+
+# ---- One loop per dtype and per operation
+#
+# A buffer holds its numbers at their own width, and the kernels compute wide (a float64, an
+# int64, a uint64). The templates below choose, once, how the buffers of a call are read and
+# written: `xget` and `yget` read an item wide, `oput` and `put` store one. They are written
+# out for each dtype of a family, so the loop that follows is compiled once per dtype, with
+# nothing to choose inside it.
+
+template floatTrio(x, y, o: Buffer; body: untyped) =
+  case x.dtype
+  of dtFloat32:
+    template xget(at: int): float {.inject.} = float(x.f32[at])
+    template yget(at: int): float {.inject.} = float(y.f32[at])
+    template oput(at: int; v: float) {.inject.} = o.f32[at] = single(v)
+    body
+  of dtFloat64:
+    template xget(at: int): float {.inject.} = x.f64[at]
+    template yget(at: int): float {.inject.} = y.f64[at]
+    template oput(at: int; v: float) {.inject.} = o.f64[at] = v
+    body
+  else: discard
+
+template signedTrio(x, y, o: Buffer; body: untyped) =
+  case x.dtype
+  of dtInt8:
+    const nbits {.inject.} = 8
+    template xget(at: int): int64 {.inject.} = int64(x.i8[at])
+    template yget(at: int): int64 {.inject.} = int64(y.i8[at])
+    template oput(at: int; v: int64) {.inject.} = o.i8[at] = int8(v)
+    body
+  of dtInt16:
+    const nbits {.inject.} = 16
+    template xget(at: int): int64 {.inject.} = int64(x.i16[at])
+    template yget(at: int): int64 {.inject.} = int64(y.i16[at])
+    template oput(at: int; v: int64) {.inject.} = o.i16[at] = int16(v)
+    body
+  of dtInt32:
+    const nbits {.inject.} = 32
+    template xget(at: int): int64 {.inject.} = int64(x.i32[at])
+    template yget(at: int): int64 {.inject.} = int64(y.i32[at])
+    template oput(at: int; v: int64) {.inject.} = o.i32[at] = int32(v)
+    body
+  of dtInt64:
+    const nbits {.inject.} = 64
+    template xget(at: int): int64 {.inject.} = x.i64[at]
+    template yget(at: int): int64 {.inject.} = y.i64[at]
+    template oput(at: int; v: int64) {.inject.} = o.i64[at] = v
+    body
+  else: discard
+
+template unsignedTrio(x, y, o: Buffer; body: untyped) =
+  case x.dtype
+  of dtUint8:
+    const nbits {.inject.} = 8
+    template xget(at: int): uint64 {.inject.} = uint64(x.u8[at])
+    template yget(at: int): uint64 {.inject.} = uint64(y.u8[at])
+    template oput(at: int; v: uint64) {.inject.} = o.u8[at] = uint8(v)
+    body
+  of dtUint16:
+    const nbits {.inject.} = 16
+    template xget(at: int): uint64 {.inject.} = uint64(x.u16[at])
+    template yget(at: int): uint64 {.inject.} = uint64(y.u16[at])
+    template oput(at: int; v: uint64) {.inject.} = o.u16[at] = uint16(v)
+    body
+  of dtUint32:
+    const nbits {.inject.} = 32
+    template xget(at: int): uint64 {.inject.} = uint64(x.u32[at])
+    template yget(at: int): uint64 {.inject.} = uint64(y.u32[at])
+    template oput(at: int; v: uint64) {.inject.} = o.u32[at] = uint32(v)
+    body
+  of dtUint64:
+    const nbits {.inject.} = 64
+    template xget(at: int): uint64 {.inject.} = x.u64[at]
+    template yget(at: int): uint64 {.inject.} = y.u64[at]
+    template oput(at: int; v: uint64) {.inject.} = o.u64[at] = v
+    body
+  else: discard
+
+# The same for an answer of another family than what is read (a conversion): `put`, and the
+# width of the answer, `obits`.
+
+template floatOut(o: Buffer; body: untyped) =
+  case o.dtype
+  of dtFloat32:
+    template put(at: int; v: float) {.inject.} = o.f32[at] = single(v)
+    body
+  of dtFloat64:
+    template put(at: int; v: float) {.inject.} = o.f64[at] = v
+    body
+  else: discard
+
+template signedOut(o: Buffer; body: untyped) =
+  case o.dtype
+  of dtInt8:
+    const obits {.inject.} = 8
+    template put(at: int; v: int64) {.inject.} = o.i8[at] = int8(v)
+    body
+  of dtInt16:
+    const obits {.inject.} = 16
+    template put(at: int; v: int64) {.inject.} = o.i16[at] = int16(v)
+    body
+  of dtInt32:
+    const obits {.inject.} = 32
+    template put(at: int; v: int64) {.inject.} = o.i32[at] = int32(v)
+    body
+  of dtInt64:
+    const obits {.inject.} = 64
+    template put(at: int; v: int64) {.inject.} = o.i64[at] = v
+    body
+  else: discard
+
+template unsignedOut(o: Buffer; body: untyped) =
+  case o.dtype
+  of dtUint8:
+    const obits {.inject.} = 8
+    template put(at: int; v: uint64) {.inject.} = o.u8[at] = uint8(v)
+    body
+  of dtUint16:
+    const obits {.inject.} = 16
+    template put(at: int; v: uint64) {.inject.} = o.u16[at] = uint16(v)
+    body
+  of dtUint32:
+    const obits {.inject.} = 32
+    template put(at: int; v: uint64) {.inject.} = o.u32[at] = uint32(v)
+    body
+  of dtUint64:
+    const obits {.inject.} = 64
+    template put(at: int; v: uint64) {.inject.} = o.u64[at] = v
+    body
+  else: discard
+
+# And the operation: `body` is written once and compiled once per operation, with `theOp` a
+# constant, so that the kernel it calls (an inline procedure with a `case` on the operation)
+# keeps only one branch.
+
+template perFloatArithmetic(op: BinaryOp; body: untyped) =
+  case op
+  of bAdd:
+    const theOp {.inject.} = bAdd
+    body
+  of bSubtract:
+    const theOp {.inject.} = bSubtract
+    body
+  of bMultiply:
+    const theOp {.inject.} = bMultiply
+    body
+  of bDivide:
+    const theOp {.inject.} = bDivide
+    body
+  of bMaximum:
+    const theOp {.inject.} = bMaximum
+    body
+  of bMinimum:
+    const theOp {.inject.} = bMinimum
+    body
+  else: discard
+
+template perIntegerArithmetic(op: BinaryOp; body: untyped) =
+  case op
+  of bAdd:
+    const theOp {.inject.} = bAdd
+    body
+  of bSubtract:
+    const theOp {.inject.} = bSubtract
+    body
+  of bMultiply:
+    const theOp {.inject.} = bMultiply
+    body
+  of bFloorDivide:
+    const theOp {.inject.} = bFloorDivide
+    body
+  of bRemainder:
+    const theOp {.inject.} = bRemainder
+    body
+  of bMaximum:
+    const theOp {.inject.} = bMaximum
+    body
+  of bMinimum:
+    const theOp {.inject.} = bMinimum
+    body
+  else: discard
+
+template perFloatFunction(op: UnaryOp; body: untyped) =
+  case op
+  of uNegative:
+    const theOp {.inject.} = uNegative
+    body
+  of uAbs:
+    const theOp {.inject.} = uAbs
+    body
+  of uSqrt:
+    const theOp {.inject.} = uSqrt
+    body
+  of uFloor:
+    const theOp {.inject.} = uFloor
+    body
+  of uCeil:
+    const theOp {.inject.} = uCeil
+    body
+  of uTrunc:
+    const theOp {.inject.} = uTrunc
+    body
+  of uExp:
+    const theOp {.inject.} = uExp
+    body
+  of uLog:
+    const theOp {.inject.} = uLog
+    body
+  of uSin:
+    const theOp {.inject.} = uSin
+    body
+  of uCos:
+    const theOp {.inject.} = uCos
+    body
+  of uRound:
+    const theOp {.inject.} = uRound
+    body
+  else: discard
+
+template perIntegerFunction(op: UnaryOp; body: untyped) =
+  case op
+  of uNegative:
+    const theOp {.inject.} = uNegative
+    body
+  of uAbs:
+    const theOp {.inject.} = uAbs
+    body
+  of uRound:
+    const theOp {.inject.} = uRound
+    body
+  else: discard
+
+# Moving items without looking at them (a copy, a join, a choice): the same for every dtype,
+# so the templates below only choose the seq. `move(dst, src)` copies one item from `x` to
+# `o`; `choose(dst, first, i, j)` takes it from `x` at `i` or from `y` at `j`.
+
+template moving(x, o: Buffer; body: untyped) =
+  case x.dtype
+  of dtBool:
+    template move(dst, src: int) {.inject.} = o.b[dst] = x.b[src]
+    body
+  of dtInt8:
+    template move(dst, src: int) {.inject.} = o.i8[dst] = x.i8[src]
+    body
+  of dtInt16:
+    template move(dst, src: int) {.inject.} = o.i16[dst] = x.i16[src]
+    body
+  of dtInt32:
+    template move(dst, src: int) {.inject.} = o.i32[dst] = x.i32[src]
+    body
+  of dtInt64:
+    template move(dst, src: int) {.inject.} = o.i64[dst] = x.i64[src]
+    body
+  of dtUint8:
+    template move(dst, src: int) {.inject.} = o.u8[dst] = x.u8[src]
+    body
+  of dtUint16:
+    template move(dst, src: int) {.inject.} = o.u16[dst] = x.u16[src]
+    body
+  of dtUint32:
+    template move(dst, src: int) {.inject.} = o.u32[dst] = x.u32[src]
+    body
+  of dtUint64:
+    template move(dst, src: int) {.inject.} = o.u64[dst] = x.u64[src]
+    body
+  of dtFloat32:
+    template move(dst, src: int) {.inject.} = o.f32[dst] = x.f32[src]
+    body
+  of dtFloat64:
+    template move(dst, src: int) {.inject.} = o.f64[dst] = x.f64[src]
+    body
+  of dtComplex64, dtComplex128: discard
+
+template choosing(x, y, o: Buffer; body: untyped) =
+  case x.dtype
+  of dtBool:
+    template choose(dst: int; first: bool; i, j: int) {.inject.} =
+      o.b[dst] = (if first: x.b[i] else: y.b[j])
+    body
+  of dtInt8:
+    template choose(dst: int; first: bool; i, j: int) {.inject.} =
+      o.i8[dst] = (if first: x.i8[i] else: y.i8[j])
+    body
+  of dtInt16:
+    template choose(dst: int; first: bool; i, j: int) {.inject.} =
+      o.i16[dst] = (if first: x.i16[i] else: y.i16[j])
+    body
+  of dtInt32:
+    template choose(dst: int; first: bool; i, j: int) {.inject.} =
+      o.i32[dst] = (if first: x.i32[i] else: y.i32[j])
+    body
+  of dtInt64:
+    template choose(dst: int; first: bool; i, j: int) {.inject.} =
+      o.i64[dst] = (if first: x.i64[i] else: y.i64[j])
+    body
+  of dtUint8:
+    template choose(dst: int; first: bool; i, j: int) {.inject.} =
+      o.u8[dst] = (if first: x.u8[i] else: y.u8[j])
+    body
+  of dtUint16:
+    template choose(dst: int; first: bool; i, j: int) {.inject.} =
+      o.u16[dst] = (if first: x.u16[i] else: y.u16[j])
+    body
+  of dtUint32:
+    template choose(dst: int; first: bool; i, j: int) {.inject.} =
+      o.u32[dst] = (if first: x.u32[i] else: y.u32[j])
+    body
+  of dtUint64:
+    template choose(dst: int; first: bool; i, j: int) {.inject.} =
+      o.u64[dst] = (if first: x.u64[i] else: y.u64[j])
+    body
+  of dtFloat32:
+    template choose(dst: int; first: bool; i, j: int) {.inject.} =
+      o.f32[dst] = (if first: x.f32[i] else: y.f32[j])
+    body
+  of dtFloat64:
+    template choose(dst: int; first: bool; i, j: int) {.inject.} =
+      o.f64[dst] = (if first: x.f64[i] else: y.f64[j])
+    body
+  of dtComplex64, dtComplex128: discard
+
+# ---- Stored
+
+proc emptyCpuArray*(): CpuArray =
+  ## An array with no item, to `load` values into: there is no array without a buffer.
+  ##
+  ## ```nim
+  ## echo shape(asarray(valuesOf(newSeq[float](0)), bkCpu))
+  ## ```
+  ## ```text
+  ## @[0]
+  ## ```
+  result = CpuArray(buf: Buffer(frozen: false, dtype: dtFloat64, f64: @[]), shape: @[0],
+                    strides: @[1], offset: 0, readOnly: false)
+
+proc dtype*(a: CpuArray): DType =
+  ## The dtype of the array.
+  ##
+  ## ```nim
+  ## echo dtype(asarray(@[1, 2], dtInt16, bkCpu))
+  ## ```
+  ## ```text
+  ## dtInt16
+  ## ```
+  result = a.buf.dtype
+
+proc shape*(a: CpuArray): seq[int] =
+  ## The shape of the array.
+  ##
+  ## ```nim
+  ## echo shape(asarray(@[@[1.0, 2.0, 3.0], @[4.0, 5.0, 6.0]]))
+  ## ```
+  ## ```text
+  ## @[2, 3]
+  ## ```
+  result = a.shape
+
+proc load*(a: var CpuArray; v: Values) {.canFail.} =
+  ## Fills the array with values, each stored at the width of its dtype. A float32 is rounded
+  ## on the way in.
+  ##
+  ## ```nim
+  ## echo asarray(valuesOf(@[0.1], dtFloat32), bkCpu)
+  ## ```
+  ## ```text
+  ## [0.10000000149011612]
+  ## ```
+  let n = len(v)
+  let o = newBuffer(v.dtype, n)
+  var k = 0
+  case kind(v.dtype)
+  of dkFloat:
+    if v.f.len != n: fail("values of " & $v.f.len & " floats for the shape " & shapeText(v.shape))
+    floatOut(o):
+      while k < n:
+        put(k, v.f[k])
+        k = k + 1
+  of dkSigned:
+    if v.i.len != n: fail("values of " & $v.i.len & " integers for the shape " & shapeText(v.shape))
+    signedOut(o):
+      while k < n:
+        put(k, wrapSigned(v.i[k], obits))
+        k = k + 1
+  of dkUnsigned:
+    if v.u.len != n: fail("values of " & $v.u.len & " integers for the shape " & shapeText(v.shape))
+    unsignedOut(o):
+      while k < n:
+        put(k, wrapUnsigned(v.u[k], obits))
+        k = k + 1
+  of dkBool:
+    if v.i.len != n: fail("values of " & $v.i.len & " bools for the shape " & shapeText(v.shape))
+    while k < n:
+      o.b[k] = v.i[k] != 0'i64
+      k = k + 1
+  of dkComplex: discard
+  a = fresh(o, v.shape)
+
+proc values*(a: CpuArray): Values {.canFail.} =
+  ## The numbers of the array, in reading order, whatever its strides.
+  ##
+  ## ```nim
+  ## let a = asarray(@[@[1, 2], @[3, 4]])
+  ## echo values(permuteDims(a, @[1, 0])).i
+  ## ```
+  ## ```text
+  ## @[1, 3, 2, 4]
+  ## ```
+  result = emptyValues(dtype(a), a.shape)
+  let x = a.buf
+  let n = size(a.shape)
+  var w = emptyWalk()
+  walk1(w, a)
+  case kind(x.dtype)
+  of dkFloat:
+    result.f = newSeq[float](n)
+    floatTrio(x, x, x):
+      pairs(w): result.f[k] = xget(i)
+  of dkSigned:
+    result.i = newSeq[int64](n)
+    signedTrio(x, x, x):
+      pairs(w): result.i[k] = xget(i)
+  of dkUnsigned:
+    result.u = newSeq[uint64](n)
+    unsignedTrio(x, x, x):
+      pairs(w): result.u[k] = xget(i)
+  of dkBool:
+    result.i = newSeq[int64](n)
+    pairs(w): result.i[k] = (if x.b[i]: 1'i64 else: 0'i64)
+  of dkComplex: fail("complex values are not here yet")
+
+proc copy*(a: CpuArray): CpuArray {.canFail.} =
+  ## A new buffer with the items in reading order: an array that shares nothing with `a`, is
+  ## one block, and can be written to even when `a` is read-only.
+  ##
+  ## ```nim
+  ## let a = asarray(@[1, 2, 3])
+  ## var b = copy(a)
+  ## setItem(b, @[0], scalar(9))
+  ## echo a, " ", b, " ", sharesMemory(a, b)
+  ## ```
+  ## ```text
+  ## [1, 2, 3] [9, 2, 3] false
+  ## ```
+  let x = a.buf
+  let o = newBuffer(x.dtype, size(a.shape))
+  var w = emptyWalk()
+  walk1(w, a)
+  case x.dtype
+  of dtBool:
+    pairs(w): o.b[k] = x.b[i]
+  of dtInt8:
+    pairs(w): o.i8[k] = x.i8[i]
+  of dtInt16:
+    pairs(w): o.i16[k] = x.i16[i]
+  of dtInt32:
+    pairs(w): o.i32[k] = x.i32[i]
+  of dtInt64:
+    pairs(w): o.i64[k] = x.i64[i]
+  of dtUint8:
+    pairs(w): o.u8[k] = x.u8[i]
+  of dtUint16:
+    pairs(w): o.u16[k] = x.u16[i]
+  of dtUint32:
+    pairs(w): o.u32[k] = x.u32[i]
+  of dtUint64:
+    pairs(w): o.u64[k] = x.u64[i]
+  of dtFloat32:
+    pairs(w): o.f32[k] = x.f32[i]
+  of dtFloat64:
+    pairs(w): o.f64[k] = x.f64[i]
+  of dtComplex64, dtComplex128: discard
+  result = fresh(o, a.shape)
+
+# ---- Elementwise
+
+proc floatQuestion(op: UnaryOp; w: var Walk; x, o: Buffer) =
+  floatTrio(x, x, x):
+    if op == uIsnan:
+      pairs(w): o.b[k] = xget(i) != xget(i)
+    else:
+      pairs(w): o.b[k] = xget(i) - xget(i) == 0.0
+
+proc unary*(op: UnaryOp; a: CpuArray): CpuArray {.canFail.} =
+  ## `op` on every element, into a new array. The loop is chosen here, once: by the dtype
+  ## (`floatTrio`), then by the operation (`perFloatFunction`).
+  ##
+  ## ```nim
+  ## echo unary(uSqrt, asarray(@[4.0, 9.0], dtFloat64, bkCpu))
+  ## ```
+  ## ```text
+  ## [2.0, 3.0]
+  ## ```
+  if not supports(op, dtype(a)): fail(name(op) & " is not here for " & name(dtype(a)))
+  let x = a.buf
+  let o = newBuffer(resultDType(op, x.dtype), size(a.shape))
+  var w = emptyWalk()
+  walk1(w, a)
+  if op == uIsnan or op == uIsfinite:
+    if kind(x.dtype) == dkFloat: floatQuestion(op, w, x, o)
+    elif op == uIsfinite:                      # a whole number is finite, and never a NaN
+      var k = 0
+      while k < o.b.len:
+        o.b[k] = true
+        k = k + 1
+    return fresh(o, a.shape)
+  case kind(x.dtype)
+  of dkFloat:
+    floatTrio(x, x, o):
+      perFloatFunction(op):
+        pairs(w): oput(k, unaryFloat(theOp, xget(i)))
+  of dkSigned:
+    signedTrio(x, x, o):
+      perIntegerFunction(op):
+        pairs(w): oput(k, unarySigned(theOp, xget(i), nbits))
+  of dkUnsigned:
+    unsignedTrio(x, x, o):
+      perIntegerFunction(op):
+        pairs(w): oput(k, unaryUnsigned(theOp, xget(i), nbits))
+  of dkBool:
+    pairs(w): o.b[k] = not x.b[i]
+  of dkComplex: discard
+  result = fresh(o, a.shape)
+
+# One procedure per family, so that each stays small: a JavaScript engine does not optimise a
+# function of thousands of lines, and one procedure with every loop of `binary` was ten times
+# slower there than these (the post measures it).
+
+proc floatArithmetic(op: BinaryOp; w: var Walk; x, y, o: Buffer) =
+  floatTrio(x, y, o):
+    perFloatArithmetic(op):
+      pairs(w): oput(k, binaryFloat(theOp, xget(i), yget(j)))
+
+proc signedArithmetic(op: BinaryOp; w: var Walk; x, y, o: Buffer) =
+  signedTrio(x, y, o):
+    perIntegerArithmetic(op):
+      pairs(w): oput(k, binarySigned(theOp, xget(i), yget(j), nbits))
+
+proc unsignedArithmetic(op: BinaryOp; w: var Walk; x, y, o: Buffer) =
+  unsignedTrio(x, y, o):
+    perIntegerArithmetic(op):
+      pairs(w): oput(k, binaryUnsigned(theOp, xget(i), yget(j), nbits))
+
+proc logic(op: BinaryOp; w: var Walk; x, y, o: Buffer) =
+  case op
+  of bLogicalAnd, bMinimum:
+    pairs(w): o.b[k] = x.b[i] and y.b[j]
+  of bLogicalXor:
+    pairs(w): o.b[k] = x.b[i] != y.b[j]
+  of bLogicalOr, bMaximum:
+    pairs(w): o.b[k] = x.b[i] or y.b[j]
+  else: discard
+
+proc floatComparison(op: BinaryOp; w: var Walk; x, y, o: Buffer) =
+  floatTrio(x, y, x):
+    if op == bEqual:
+      pairs(w): o.b[k] = xget(i) == yget(j)
+    else:
+      pairs(w): o.b[k] = xget(i) < yget(j)
+
+proc signedComparison(op: BinaryOp; w: var Walk; x, y, o: Buffer) =
+  signedTrio(x, y, x):
+    if op == bEqual:
+      pairs(w): o.b[k] = xget(i) == yget(j)
+    else:
+      pairs(w): o.b[k] = xget(i) < yget(j)
+
+proc unsignedComparison(op: BinaryOp; w: var Walk; x, y, o: Buffer) =
+  unsignedTrio(x, y, x):
+    if op == bEqual:
+      pairs(w): o.b[k] = xget(i) == yget(j)
+    else:
+      pairs(w): o.b[k] = xget(i) < yget(j)
+
+proc binary*(op: BinaryOp; a, b: CpuArray): CpuArray {.canFail.} =
+  ## `op` on every pair of elements of two arrays of one dtype, into a new array. The shapes
+  ## broadcast, and nothing is copied for it: the smaller array is read with a stride of 0
+  ## along the axes where it is stretched.
+  ##
+  ## ```nim
+  ## let column = reshape(asarray(@[10, 20], dtInt64, bkCpu), @[2, 1])
+  ## echo binary(bAdd, column, asarray(@[1, 2, 3], dtInt64, bkCpu))
+  ## ```
+  ## ```text
+  ## [[11, 12, 13], [21, 22, 23]]
+  ## ```
+  if dtype(a) != dtype(b):
+    fail(name(op) & " of " & name(dtype(a)) & " and " & name(dtype(b)) & " without promotion")
+  if not supports(op, dtype(a)): fail(name(op) & " is not here for " & name(dtype(a)))
+  let x = a.buf
+  let y = b.buf
+  var w = emptyWalk()
+  if sameShape(a.shape, b.shape):
+    # the usual case: nothing to stretch
+    walk2(w, a.shape, a.strides, a.offset, b.strides, b.offset)
+    result = fresh(newBuffer(resultDType(op, x.dtype), size(a.shape)), a.shape)
+  else:
+    let shape = broadcastShapes(a.shape, b.shape)
+    var ok = false
+    let xs = broadcastStrides(a.shape, a.strides, shape, ok)
+    let ys = broadcastStrides(b.shape, b.strides, shape, ok)
+    walk2(w, shape, xs, a.offset, ys, b.offset)
+    result = fresh(newBuffer(resultDType(op, x.dtype), size(shape)), shape)
+  let o = result.buf
+  case kind(x.dtype)
+  of dkFloat:
+    if isComparison(op): floatComparison(op, w, x, y, o)
+    else: floatArithmetic(op, w, x, y, o)
+  of dkSigned:
+    if isComparison(op): signedComparison(op, w, x, y, o)
+    else: signedArithmetic(op, w, x, y, o)
+  of dkUnsigned:
+    if isComparison(op): unsignedComparison(op, w, x, y, o)
+    else: unsignedArithmetic(op, w, x, y, o)
+  of dkBool: logic(op, w, x, y, o)
+  of dkComplex: discard
+
+# The conversions, one small procedure per pair of families: inside each, one loop per pair
+# of dtypes.
+
+proc floatToFloat(w: var Walk; x, o: Buffer) =
+  floatTrio(x, x, x):
+    floatOut(o):
+      pairs(w): put(k, xget(i))
+
+proc floatToBool(w: var Walk; x, o: Buffer) =
+  floatTrio(x, x, x):
+    pairs(w): o.b[k] = xget(i) != 0.0          # a NaN is not zero: true
+
+proc boolTo(w: var Walk; x, o: Buffer) =
+  case kind(o.dtype)
+  of dkSigned:
+    signedOut(o):
+      pairs(w): put(k, (if x.b[i]: 1'i64 else: 0'i64))
+  of dkUnsigned:
+    unsignedOut(o):
+      pairs(w): put(k, (if x.b[i]: 1'u64 else: 0'u64))
+  of dkFloat:
+    floatOut(o):
+      pairs(w): put(k, (if x.b[i]: 1.0 else: 0.0))
+  of dkBool, dkComplex: discard
+
+proc signedToBool(w: var Walk; x, o: Buffer) =
+  signedTrio(x, x, x):
+    pairs(w): o.b[k] = xget(i) != 0'i64
+
+proc signedToSigned(w: var Walk; x, o: Buffer) =
+  signedTrio(x, x, x):
+    signedOut(o):
+      pairs(w): put(k, wrapSigned(xget(i), obits))
+
+proc signedToUnsigned(w: var Walk; x, o: Buffer) =
+  signedTrio(x, x, x):
+    unsignedOut(o):
+      pairs(w): put(k, signedToUnsigned(xget(i), obits))
+
+proc signedToFloat(w: var Walk; x, o: Buffer) =
+  signedTrio(x, x, x):
+    floatOut(o):
+      pairs(w): put(k, float(xget(i)))
+
+proc unsignedToBool(w: var Walk; x, o: Buffer) =
+  unsignedTrio(x, x, x):
+    pairs(w): o.b[k] = xget(i) != 0'u64
+
+proc unsignedToSigned(w: var Walk; x, o: Buffer) =
+  unsignedTrio(x, x, x):
+    signedOut(o):
+      pairs(w): put(k, unsignedToSigned(xget(i), obits))
+
+proc unsignedToUnsigned(w: var Walk; x, o: Buffer) =
+  unsignedTrio(x, x, x):
+    unsignedOut(o):
+      pairs(w): put(k, wrapUnsigned(xget(i), obits))
+
+proc unsignedToFloat(w: var Walk; x, o: Buffer) =
+  unsignedTrio(x, x, x):
+    floatOut(o):
+      pairs(w): put(k, float(xget(i)))
+
+proc astype*(a: CpuArray; to: DType; copy: bool): CpuArray {.canFail.} =
+  ## The array converted to another dtype, into a new array. When it already has the dtype:
+  ## a copy, or the array itself when `copy` is false. One loop per pair of dtypes; integers
+  ## wrap around. A float to an integer is not here yet.
+  ##
+  ## ```nim
+  ## echo astype(asarray(@[1, -2], dtInt8, bkCpu), dtUint8)
+  ## ```
+  ## ```text
+  ## [1, 254]
+  ## ```
+  if dtype(a) == to:
+    if copy: return copy(a)
+    else: return a
+  let from0 = kind(dtype(a))
+  if from0 == dkComplex or kind(to) == dkComplex: fail("complex values are not here yet")
+  if from0 == dkFloat and kind(to) != dkFloat and to != dtBool:
+    fail("astype from " & name(dtype(a)) & " to " & name(to) & " is not here yet")
+  let x = a.buf
+  let o = newBuffer(to, size(a.shape))
+  var w = emptyWalk()
+  walk1(w, a)
+  case from0
+  of dkFloat:
+    if to == dtBool: floatToBool(w, x, o)
+    else: floatToFloat(w, x, o)
+  of dkBool: boolTo(w, x, o)
+  of dkSigned:
+    case kind(to)
+    of dkBool: signedToBool(w, x, o)
+    of dkSigned: signedToSigned(w, x, o)
+    of dkUnsigned: signedToUnsigned(w, x, o)
+    of dkFloat: signedToFloat(w, x, o)
+    of dkComplex: discard
+  of dkUnsigned:
+    case kind(to)
+    of dkBool: unsignedToBool(w, x, o)
+    of dkSigned: unsignedToSigned(w, x, o)
+    of dkUnsigned: unsignedToUnsigned(w, x, o)
+    of dkFloat: unsignedToFloat(w, x, o)
+    of dkComplex: discard
+  of dkComplex: discard
+  result = fresh(o, a.shape)
+
+# ---- Indexed
+
+proc position(a: CpuArray; index: openArray[int]): int {.canFail.} =
+  ## Where in the buffer the item at `index` is: the offset, plus each index times the stride
+  ## of its axis. The whole of strided indexing is this sum.
+  if index.len != a.shape.len:
+    fail("an index of " & $index.len & " numbers into a shape of " & $a.shape.len & " axes")
+  result = a.offset
+  var k = 0
+  while k < index.len:
+    var at = index[k]
+    if at < 0: at = at + a.shape[k]              # from the end, as in Python
+    if at < 0 or at >= a.shape[k]:
+      fail("index " & $index[k] & " is out of range on an axis of length " & $a.shape[k])
+    result = result + at * a.strides[k]
+    k = k + 1
+
+proc item*(a: CpuArray; index: openArray[int]): Scalar {.canFail.} =
+  ## One element, read where it is: no seq is made. A negative index counts from the end.
+  ##
+  ## ```nim
+  ## let a = asarray(@[@[1, 2, 3], @[4, 5, 6]])
+  ## echo item(a, @[1, 0]), " ", item(a, @[-1, -1])
+  ## ```
+  ## ```text
+  ## 4 6
+  ## ```
+  let at = position(a, index)
+  let x = a.buf
+  result = Scalar(dtype: x.dtype, f: 0.0, i: 0'i64, u: 0'u64)
+  case x.dtype
+  of dtBool: result.i = (if x.b[at]: 1'i64 else: 0'i64)
+  of dtInt8: result.i = int64(x.i8[at])
+  of dtInt16: result.i = int64(x.i16[at])
+  of dtInt32: result.i = int64(x.i32[at])
+  of dtInt64: result.i = x.i64[at]
+  of dtUint8: result.u = uint64(x.u8[at])
+  of dtUint16: result.u = uint64(x.u16[at])
+  of dtUint32: result.u = uint64(x.u32[at])
+  of dtUint64: result.u = x.u64[at]
+  of dtFloat32: result.f = float(x.f32[at])
+  of dtFloat64: result.f = x.f64[at]
+  of dtComplex64, dtComplex128: discard
+
+proc writeable*(a: CpuArray): bool =
+  ## Whether the array can be written to: false once its numbers are locked, and for a
+  ## broadcast view.
+  ##
+  ## ```nim
+  ## let a = asarray(@[1, 2, 3])
+  ## echo writeable(a), " ", writeable(broadcastTo(a, @[2, 3]))
+  ## ```
+  ## ```text
+  ## true false
+  ## ```
+  result = not a.buf.frozen and not a.readOnly
+
+proc lock*(a: var CpuArray) =
+  ## Marks the numbers read-only, for good: the mark is on the buffer, so it holds through
+  ## every array that reads it, made before or after (decision 0020).
+  ##
+  ## ```nim
+  ## var a = asarray(@[1, 2, 3])
+  ## let view = slice(a, 0, 1)
+  ## a.writeable = false
+  ## echo writeable(view)
+  ## ```
+  ## ```text
+  ## false
+  ## ```
+  a.buf.frozen = true
+
+proc setItem*(a: var CpuArray; index: openArray[int]; s: Scalar) {.canFail.} =
+  ## Writes one element into the buffer, so every array that reads it sees it. The scalar
+  ## takes the array's dtype (`fit`). Fails on an array that is read-only.
+  ##
+  ## ```nim
+  ## var a = asarray(@[1.0, 2.0, 3.0])
+  ## var b = a                       # shares
+  ## setItem(b, @[0], scalar(9))
+  ## echo a
+  ## ```
+  ## ```text
+  ## [9.0, 2.0, 3.0]
+  ## ```
+  if not writeable(a):
+    if a.readOnly: fail("this array is a broadcast view, which is read-only: write to a copy of it")
+    else: fail("this array is read-only: write to a copy of it")
+  let at = position(a, index)
+  let v = fit(s, a.buf.dtype)
+  let o = a.buf
+  case o.dtype
+  of dtBool: o.b[at] = v.i != 0'i64
+  of dtInt8: o.i8[at] = int8(v.i)
+  of dtInt16: o.i16[at] = int16(v.i)
+  of dtInt32: o.i32[at] = int32(v.i)
+  of dtInt64: o.i64[at] = v.i
+  of dtUint8: o.u8[at] = uint8(v.u)
+  of dtUint16: o.u16[at] = uint16(v.u)
+  of dtUint32: o.u32[at] = uint32(v.u)
+  of dtUint64: o.u64[at] = v.u
+  of dtFloat32: o.f32[at] = single(v.f)
+  of dtFloat64: o.f64[at] = v.f
+  of dtComplex64, dtComplex128: discard
+
+# ---- Viewed
+
+proc strides*(a: CpuArray): seq[int] =
+  ## How far each axis steps in the buffer, in items (NumPy counts bytes: divide its strides
+  ## by the size of an item).
+  ##
+  ## ```nim
+  ## let a = reshape(asarray(@[1, 2, 3, 4, 5, 6]), @[2, 3])
+  ## echo strides(a), " ", strides(permuteDims(a, @[1, 0]))
+  ## ```
+  ## ```text
+  ## @[3, 1] @[1, 3]
+  ## ```
+  result = a.strides
+
+proc offset*(a: CpuArray): int =
+  ## The position in the buffer of the array's first item.
+  ##
+  ## ```nim
+  ## echo offset(slice(asarray(@[1, 2, 3, 4]), 0, 2))
+  ## ```
+  ## ```text
+  ## 2
+  ## ```
+  result = a.offset
+
+proc bufferLen(x: Buffer): int =
+  case x.dtype
+  of dtBool: result = x.b.len
+  of dtInt8: result = x.i8.len
+  of dtInt16: result = x.i16.len
+  of dtInt32: result = x.i32.len
+  of dtInt64: result = x.i64.len
+  of dtUint8: result = x.u8.len
+  of dtUint16: result = x.u16.len
+  of dtUint32: result = x.u32.len
+  of dtUint64: result = x.u64.len
+  of dtFloat32: result = x.f32.len
+  of dtFloat64: result = x.f64.len
+  of dtComplex64, dtComplex128: result = 0
+
+proc memory*(a: CpuArray): Values {.canFail.} =
+  ## The whole buffer the array reads, as one row: also the items this array steps over.
+  ##
+  ## ```nim
+  ## let a = asarray(@[1, 2, 3, 4, 5, 6])
+  ## echo memory(slice(a, 0, step = 2)).i
+  ## ```
+  ## ```text
+  ## @[1, 2, 3, 4, 5, 6]
+  ## ```
+  let n = bufferLen(a.buf)
+  result = values(CpuArray(buf: a.buf, shape: @[n], strides: @[1], offset: 0, readOnly: true))
+
+proc sharesMemory*(a, b: CpuArray): bool =
+  ## Whether the two arrays read the same buffer.
+  ##
+  ## ```nim
+  ## let a = asarray(@[1, 2, 3, 4])
+  ## echo sharesMemory(a, reshape(a, @[2, 2])), " ", sharesMemory(a, copy(a))
+  ## ```
+  ## ```text
+  ## true false
+  ## ```
+  result = a.buf == b.buf
+
+proc reshape*(a: CpuArray; shape: seq[int]; mode: CopyMode): CpuArray {.canFail.} =
+  ## The same items in the same reading order, in another shape. A view when some strides can
+  ## read the buffer that way (NumPy's rule, `reshaping.nim`), a copy when none can.
+  ##
+  ## ```nim
+  ## let a = reshape(asarray(@[1, 2, 3, 4, 5, 6]), @[2, 3])
+  ## let t = permuteDims(a, @[1, 0])
+  ## echo sharesMemory(a, reshape(a, @[3, 2])), " ", sharesMemory(t, reshape(t, @[6]))
+  ## ```
+  ## ```text
+  ## true false
+  ## ```
+  let target = reshapeTarget(size(a.shape), shape)
+  if mode == copyAlways:
+    return fresh(copy(a).buf, target)
+  var ok = true
+  var strides = rowStrides(target)
+  if size(target) > 0: strides = reshapedStrides(a.shape, a.strides, target, ok)
+  if ok:
+    result = CpuArray(buf: a.buf, shape: target, strides: strides, offset: a.offset, readOnly: a.readOnly)
+  elif mode == copyNever:
+    fail("this reshape to " & shapeText(target) & " needs a copy, and copy = false forbids it")
+  else:
+    result = fresh(copy(a).buf, target)
+
+proc permute*(a: CpuArray; axes: seq[int]): CpuArray {.canFail.} =
+  ## The axes in another order. Nothing moves: the shape and the strides are reordered.
+  ##
+  ## ```nim
+  ## let a = reshape(asarray(@[1, 2, 3, 4, 5, 6]), @[2, 3])
+  ## echo permuteDims(a, @[1, 0])
+  ## ```
+  ## ```text
+  ## [[1, 4], [2, 5], [3, 6]]
+  ## ```
+  let n = a.shape.len
+  if axes.len != n: fail("a permutation of " & $axes.len & " axes for an array with " & $n)
+  var seen = newSeq[bool](n)
+  var shape = newSeq[int](n)
+  var strides = newSeq[int](n)
+  var k = 0
+  while k < n:
+    let axis = axisIndex(axes[k], n)
+    if seen[axis]: fail("axis " & $axes[k] & " is named twice in a permutation")
+    seen[axis] = true
+    shape[k] = a.shape[axis]
+    strides[k] = a.strides[axis]
+    k = k + 1
+  result = CpuArray(buf: a.buf, shape: shape, strides: strides, offset: a.offset, readOnly: a.readOnly)
+
+proc slice*(a: CpuArray; axis, start, stop, step: int): CpuArray {.canFail.} =
+  ## `start:stop:step` along one axis, with Python's rules. Nothing moves: the offset goes to
+  ## the first item kept, the stride is multiplied by the step, the shape shrinks.
+  ##
+  ## ```nim
+  ## let a = asarray(@[0, 1, 2, 3, 4, 5, 6])
+  ## let odd = slice(a, 0, 1, unset, 2)
+  ## echo odd, " ", offset(odd), " ", strides(odd)
+  ## ```
+  ## ```text
+  ## [1, 3, 5] 1 @[2]
+  ## ```
+  let ax = axisIndex(axis, a.shape.len)
+  var first = 0
+  var count = 0
+  sliceRange(a.shape[ax], start, stop, step, first, count)
+  var shape = a.shape
+  var strides = a.strides
+  shape[ax] = count
+  strides[ax] = a.strides[ax] * (if step == unset: 1 else: step)
+  result = CpuArray(buf: a.buf, shape: shape, strides: strides,
+                    offset: (if count > 0: a.offset + first * a.strides[ax] else: a.offset),
+                    readOnly: a.readOnly)
+
+proc broadcastTo*(a: CpuArray; shape: seq[int]): CpuArray {.canFail.} =
+  ## The array read as a larger shape, by the standard's broadcasting. Nothing moves: an axis
+  ## that is stretched has a stride of 0. The view is read-only, as NumPy's is, because one
+  ## item stands for many.
+  ##
+  ## ```nim
+  ## let row = broadcastTo(asarray(@[1, 2, 3]), @[2, 3])
+  ## echo row, " ", strides(row)
+  ## ```
+  ## ```text
+  ## [[1, 2, 3], [1, 2, 3]] @[0, 1]
+  ## ```
+  var ok = false
+  let strides = broadcastStrides(a.shape, a.strides, shape, ok)
+  if not ok: fail("the shape " & shapeText(a.shape) & " does not broadcast to " & shapeText(shape))
+  result = CpuArray(buf: a.buf, shape: shape, strides: strides, offset: a.offset, readOnly: true)
+
+# ---- Filled
+
+proc fill*(a: var CpuArray; dtype: DType; shape: seq[int]; s: Scalar) {.canFail.} =
+  ## Makes the array one of the dtype and the shape, with every item the scalar: what `zeros`,
+  ## `ones` and `full` ask for. The scalar must fit the dtype (`fit`).
+  ##
+  ## ```nim
+  ## echo full(@[2, 3], 7, dtInt8)
+  ## ```
+  ## ```text
+  ## [[7, 7, 7], [7, 7, 7]]
+  ## ```
+  for n in shape:
+    if n < 0: fail("a shape with a negative length: " & shapeText(shape))
+  let v = fit(s, dtype)
+  let n = size(shape)
+  let o = newBuffer(dtype, n)
+  if n > 0:
+    case o.dtype
+    of dtBool: o.b[0] = v.i != 0'i64
+    of dtInt8: o.i8[0] = int8(v.i)
+    of dtInt16: o.i16[0] = int16(v.i)
+    of dtInt32: o.i32[0] = int32(v.i)
+    of dtInt64: o.i64[0] = v.i
+    of dtUint8: o.u8[0] = uint8(v.u)
+    of dtUint16: o.u16[0] = uint16(v.u)
+    of dtUint32: o.u32[0] = uint32(v.u)
+    of dtUint64: o.u64[0] = v.u
+    of dtFloat32: o.f32[0] = single(v.f)
+    of dtFloat64: o.f64[0] = v.f
+    of dtComplex64, dtComplex128: discard
+    var k = 1
+    moving(o, o):
+      while k < n:
+        move(k, 0)
+        k = k + 1
+  a = fresh(o, shape)
+
+# ---- Chosen
+
+proc select*(c, a, b: CpuArray): CpuArray {.canFail.} =
+  ## For each item, the one of `a` where `c` is true and the one of `b` where it is false:
+  ## what `where` asks for. `c` holds bools, `a` and `b` have one dtype, and the three shapes
+  ## broadcast. The condition is first read into one block in the shape of the answer, so that
+  ## the loop walks two arrays, as every other loop here.
+  ##
+  ## ```nim
+  ## let x = asarray(@[1, 2, 3, 4])
+  ## echo where(less(x, asarray(@[3])), x, asarray(@[0]))
+  ## ```
+  ## ```text
+  ## [1, 2, 0, 0]
+  ## ```
+  if dtype(c) != dtBool: fail("the condition of where holds " & name(dtype(c)) & ", not bools")
+  if dtype(a) != dtype(b):
+    fail("where of " & name(dtype(a)) & " and " & name(dtype(b)) & " without promotion")
+  let shape = broadcastShapes(broadcastShapes(c.shape, a.shape), b.shape)
+  var ok = false
+  let cs = broadcastStrides(c.shape, c.strides, shape, ok)
+  let cond = copy(CpuArray(buf: c.buf, shape: shape, strides: cs, offset: c.offset, readOnly: true)).buf
+  let xs = broadcastStrides(a.shape, a.strides, shape, ok)
+  let ys = broadcastStrides(b.shape, b.strides, shape, ok)
+  var w = emptyWalk()
+  walk2(w, shape, xs, a.offset, ys, b.offset)
+  let x = a.buf
+  let y = b.buf
+  let o = newBuffer(x.dtype, size(shape))
+  choosing(x, y, o):
+    pairs(w): choose(k, cond.b[k], i, j)
+  result = fresh(o, shape)
+
+# ---- Reduced
+#
+# A reduction folds some axes away. For most of them the order does not matter. For a sum of
+# floats it does, to the last bit, and NumPy's order is not the reading order. It walks the
+# array as it lies in memory, the axis with the smallest stride innermost; where the
+# innermost run is folded whole it adds the run in pairs (`pairwiseSum`); and where the runs
+# that are folded together do not continue each other in memory, it first gathers them in a
+# row, up to 8192 items at a time, and adds that row in pairs. `foldPlan` walks the same way, so
+# the sums have NumPy's bits, also through a view (the post *The first thirty functions*
+# tells how the rule was found, and checks it on thousands of views).
+
+const gatherLimit = 8192
+  # how many items NumPy's iterator gathers in a row at most: the size of its buffer
+
+type
+  Gather = object
+    ## The folded runs gathered in a row: where the items of one block are from where the walk
+    ## stops (`core`), and how many blocks follow each other (`rows`, each `rowStep` further),
+    ## of which `chunk` at a time make a row. No gathering: `core` is empty.
+    core: seq[int]
+    rows, rowStep, chunk: int
+
+proc foldPlan(w: var Walk; a: CpuArray; reduced: seq[bool]; gather: bool; g: var Gather) =
+  ## The walk of a reduction: `i` is the position in the array's buffer and `j` in the answer,
+  ## which is one block with the axes that are kept, in their order. A run whose step in the
+  ## answer (`sj`) is 0 is folded into one item. With `gather`, when folded runs make a row,
+  ## the walk stops once per group of rows and `g` says where their items are from there.
+  let n = a.shape.len
+  g = Gather(core: @[], rows: 1, rowStep: 0, chunk: 1)
+  var os = newSeq[int](n)                  # the answer's stride along each axis of the array
+  var strides = a.strides
+  var step = 1
+  var k = n - 1
+  while k >= 0:
+    if a.shape[k] == 1: strides[k] = 0     # an axis of one item steps nowhere
+    elif not reduced[k]: os[k] = step
+    if not reduced[k]: step = step * a.shape[k]
+    k = k - 1
+  # the order of the axes, innermost first: the reading order, then (NumPy's rule) an axis
+  # moves inwards past every axis with a larger stride
+  var order = newSeq[int](n)
+  k = 0
+  while k < n:
+    order[k] = n - 1 - k
+    k = k + 1
+  var outer = 1
+  while outer < n:
+    let axis = order[outer]
+    let mine = abs(strides[axis])
+    var place = outer
+    var inner = outer - 1
+    while inner >= 0:
+      let theirs = abs(strides[order[inner]])
+      if mine != 0 and theirs != 0:
+        if theirs <= mine: break
+        place = inner
+      inner = inner - 1
+    var m = outer
+    while m > place:
+      order[m] = order[m - 1]
+      m = m - 1
+    order[place] = axis
+    outer = outer + 1
+  # neighbours that continue each other, in the array and in the answer, become one run
+  var lens: seq[int] = @[]
+  var sis: seq[int] = @[]
+  var sos: seq[int] = @[]
+  k = 0
+  while k < n:
+    let axis = order[k]
+    let length = a.shape[axis]
+    let si = strides[axis]
+    let so = os[axis]
+    var merged = false
+    if lens.len > 0:
+      let c = lens.len - 1
+      let n0 = lens[c]
+      let fitsIn = (n0 == 1 and sis[c] == 0) or (length == 1 and si == 0) or sis[c] * n0 == si
+      let fitsOut = (n0 == 1 and sos[c] == 0) or (length == 1 and so == 0) or sos[c] * n0 == so
+      if fitsIn and fitsOut:
+        lens[c] = n0 * length
+        if sis[c] == 0: sis[c] = si
+        if sos[c] == 0: sos[c] = so
+        merged = true
+    if not merged:
+      lens.add length
+      sis.add si
+      sos.add so
+    k = k + 1
+  if lens.len == 0:
+    lens.add 1
+    sis.add 0
+    sos.add 0
+  # the folded runs that are gathered in a row: the innermost ones, while the row is short
+  var gathered = 1
+  var chunked = 0                          # 1 when the next axis is gathered a part at a time
+  if gather and sos[0] == 0:
+    var total = lens[0]
+    while gathered < lens.len and sos[gathered] == 0 and total * lens[gathered] <= gatherLimit:
+      total = total * lens[gathered]
+      gathered = gathered + 1
+    if gathered < lens.len and sos[gathered] == 0 and gatherLimit div total > 1:
+      # the next axis does not fit whole: as many of its blocks as fit make a row
+      chunked = 1
+      g.rows = lens[gathered]
+      g.rowStep = sis[gathered]
+      g.chunk = gatherLimit div total
+  w = Walk(outer: @[], sx: @[], sy: @[], index: @[], i: a.offset, j: 0, n: lens[0], si: sis[0],
+           sj: sos[0], runs: 1, started: false)
+  if gathered > 1 or chunked == 1:
+    g.core = @[0]
+    k = gathered - 1
+    while k >= 0:                          # the outermost of them first: reading order
+      var next: seq[int] = @[]
+      for base in g.core:
+        var m = 0
+        while m < lens[k]:
+          next.add base + m * sis[k]
+          m = m + 1
+      g.core = next
+      k = k - 1
+    w.n = 1
+    w.si = 0
+    w.sj = 0
+  k = lens.len - 1
+  while k >= gathered + chunked:
+    w.outer.add lens[k]
+    w.sx.add sis[k]
+    w.sy.add sos[k]
+    w.index.add 0
+    w.runs = w.runs * lens[k]
+    k = k - 1
+
+proc floatSum(w: var Walk; g: Gather; x: Buffer; acc: var seq[float]) =
+  let single = x.dtype == dtFloat32
+  let span = g.core.len
+  var wide = newSeq[float](if span > 0: span * min(g.chunk, g.rows) elif single: w.n else: 0)
+  while nextRun(w):
+    if span > 0:
+      # folded runs that do not continue each other: gathered in a row, added in pairs
+      var row = 0
+      while row < g.rows:
+        let rows = min(g.chunk, g.rows - row)
+        var at = 0
+        var t = 0
+        while t < rows:
+          let start = w.i + (row + t) * g.rowStep
+          var k = 0
+          if single:
+            while k < span:
+              wide[at] = float(x.f32[start + g.core[k]])
+              at = at + 1
+              k = k + 1
+          else:
+            while k < span:
+              wide[at] = x.f64[start + g.core[k]]
+              at = at + 1
+              k = k + 1
+          t = t + 1
+        let s = pairwiseSum(wide, 0, 1, at, single)
+        acc[w.j] = (if single: toSingle(acc[w.j] + s) else: acc[w.j] + s)
+        row = row + rows
+    elif w.sj == 0:
+      # a run folded into one item: added in pairs
+      if single:
+        var k = 0
+        while k < w.n:
+          wide[k] = float(x.f32[w.i + k * w.si])
+          k = k + 1
+        acc[w.j] = toSingle(acc[w.j] + pairwiseSum(wide, 0, 1, w.n, true))
+      else:
+        acc[w.j] = acc[w.j] + pairwiseSum(x.f64, w.i, w.si, w.n, false)
+    else:
+      # each item of the run goes to its own item of the answer
+      var k = 0
+      if single:
+        while k < w.n:
+          acc[w.j + k * w.sj] = toSingle(acc[w.j + k * w.sj] + float(x.f32[w.i + k * w.si]))
+          k = k + 1
+      else:
+        while k < w.n:
+          acc[w.j + k * w.sj] = acc[w.j + k * w.sj] + x.f64[w.i + k * w.si]
+          k = k + 1
+
+proc floatFold(op: ReduceOp; w: var Walk; x: Buffer; acc: var seq[float]) =
+  let single = x.dtype == dtFloat32
+  floatTrio(x, x, x):
+    case op
+    of rProd:
+      if single:
+        pairs(w): acc[j] = toSingle(acc[j] * xget(i))
+      else:
+        pairs(w): acc[j] = acc[j] * xget(i)
+    of rMax:
+      pairs(w): acc[j] = binaryFloat(bMaximum, acc[j], xget(i))
+    of rMin:
+      pairs(w): acc[j] = binaryFloat(bMinimum, acc[j], xget(i))
+    else: discard
+
+proc floatTruth(op: ReduceOp; w: var Walk; x: Buffer; acc: var seq[int64]) =
+  floatTrio(x, x, x):
+    if op == rAny:
+      pairs(w):
+        if xget(i) != 0.0: acc[j] = 1'i64
+    else:
+      pairs(w):
+        if xget(i) == 0.0: acc[j] = 0'i64
+
+proc signedFold(op: ReduceOp; w: var Walk; x: Buffer; acc: var seq[int64]) =
+  signedTrio(x, x, x):
+    case op
+    of rSum:
+      pairs(w): acc[j] = acc[j] +% xget(i)
+    of rProd:
+      pairs(w): acc[j] = acc[j] *% xget(i)
+    of rMax:
+      pairs(w):
+        if xget(i) > acc[j]: acc[j] = xget(i)
+    of rMin:
+      pairs(w):
+        if xget(i) < acc[j]: acc[j] = xget(i)
+    of rAny:
+      pairs(w):
+        if xget(i) != 0'i64: acc[j] = 1'i64
+    of rAll:
+      pairs(w):
+        if xget(i) == 0'i64: acc[j] = 0'i64
+
+proc unsignedFold(op: ReduceOp; w: var Walk; x: Buffer; acc: var seq[uint64]) =
+  unsignedTrio(x, x, x):
+    case op
+    of rSum:
+      pairs(w): acc[j] = acc[j] + xget(i)
+    of rProd:
+      pairs(w): acc[j] = acc[j] * xget(i)
+    of rMax:
+      pairs(w):
+        if xget(i) > acc[j]: acc[j] = xget(i)
+    of rMin:
+      pairs(w):
+        if xget(i) < acc[j]: acc[j] = xget(i)
+    else: discard
+
+proc unsignedTruth(op: ReduceOp; w: var Walk; x: Buffer; acc: var seq[int64]) =
+  unsignedTrio(x, x, x):
+    if op == rAny:
+      pairs(w):
+        if xget(i) != 0'u64: acc[j] = 1'i64
+    else:
+      pairs(w):
+        if xget(i) == 0'u64: acc[j] = 0'i64
+
+proc boolFold(op: ReduceOp; w: var Walk; x: Buffer; acc: var seq[int64]) =
+  case op
+  of rSum:
+    pairs(w):
+      if x.b[i]: acc[j] = acc[j] + 1'i64
+  of rAny, rMax:
+    pairs(w):
+      if x.b[i]: acc[j] = 1'i64
+  of rProd, rAll, rMin:
+    pairs(w):
+      if not x.b[i]: acc[j] = 0'i64
+
+proc filledFloats(n: int; v: float): seq[float] =
+  result = newSeq[float](n)
+  var k = 0
+  while k < n:
+    result[k] = v
+    k = k + 1
+
+proc filledInts(n: int; v: int64): seq[int64] =
+  result = newSeq[int64](n)
+  var k = 0
+  while k < n:
+    result[k] = v
+    k = k + 1
+
+proc filledUints(n: int; v: uint64): seq[uint64] =
+  result = newSeq[uint64](n)
+  var k = 0
+  while k < n:
+    result[k] = v
+    k = k + 1
+
+proc reduce*(op: ReduceOp; a: CpuArray; axes: seq[int]; keepdims: bool): CpuArray {.canFail.} =
+  ## The axes named folded into one item each, by `op`: what `sum`, `prod`, `max`, `min`,
+  ## `any` and `all` ask for. The answer is a new array, of the dtype `resultDType` says. An
+  ## empty array folds to where the fold starts (0 for a sum, 1 for a product, false for
+  ## `any`, true for `all`), and `max` and `min`, which start nowhere, fail.
+  ##
+  ## ```nim
+  ## let a = asarray(@[@[1, 2, 3], @[4, 5, 6]])
+  ## echo sum(a), " ", sum(a, axis = 0), " ", max(a, axis = 1, keepdims = true)
+  ## ```
+  ## ```text
+  ## 21 [5, 7, 9] [[3], [6]]
+  ## ```
+  if not supports(op, dtype(a)): fail(name(op) & " is not here for " & name(dtype(a)))
+  let reduced = axesOf(axes, a.shape.len)
+  let shape = reducedShape(a.shape, reduced, keepdims)
+  let n = size(shape)
+  let x = a.buf
+  if (op == rMax or op == rMin) and size(a.shape) == 0 and n > 0:
+    fail(name(op) & " of no item: an empty array has no largest and no smallest")
+  var v = emptyValues(resultDType(op, x.dtype), shape)
+  var w = emptyWalk()
+  var g = Gather(core: @[], rows: 1, rowStep: 0, chunk: 1)
+  if size(a.shape) > 0: foldPlan(w, a, reduced, op == rSum and kind(x.dtype) == dkFloat, g)
+  let truth = op == rAny or op == rAll
+  let start = (if op == rProd or op == rAll: 1 else: 0)
+  if truth: v.i = filledInts(n, int64(start))
+  case kind(x.dtype)
+  of dkFloat:
+    if truth: floatTruth(op, w, x, v.i)
+    else:
+      let infinity = 1.0 / 0.0
+      v.f = filledFloats(n, (if op == rMax: -infinity elif op == rMin: infinity else: float(start)))
+      if op == rSum: floatSum(w, g, x, v.f)
+      else: floatFold(op, w, x, v.f)
+  of dkSigned:
+    if not truth:
+      v.i = filledInts(n, (if op == rMax: low(int64) elif op == rMin: high(int64) else: int64(start)))
+    signedFold(op, w, x, v.i)
+  of dkUnsigned:
+    if truth: unsignedTruth(op, w, x, v.i)
+    else:
+      v.u = filledUints(n, (if op == rMin: high(uint64) else: uint64(start)))
+      unsignedFold(op, w, x, v.u)
+  of dkBool:
+    if not truth: v.i = filledInts(n, (if op == rProd or op == rMin: 1'i64 else: 0'i64))
+    boolFold(op, w, x, v.i)
+  of dkComplex: discard
+  result = emptyCpuArray()
+  load(result, v)
+
+proc axisLast(n, axis: int): seq[int] =
+  ## The permutation that moves an axis to the end, the others keeping their order.
+  result = @[]
+  var k = 0
+  while k < n:
+    if k != axis: result.add k
+    k = k + 1
+  result.add axis
+
+proc axisBack(n, axis: int): seq[int] =
+  ## The permutation that undoes `axisLast`.
+  result = @[]
+  var k = 0
+  while k < n:
+    if k < axis: result.add k
+    elif k == axis: result.add n - 1
+    else: result.add k - 1
+    k = k + 1
+
+proc scan*(op: ReduceOp; a: CpuArray; axis: int): CpuArray {.canFail.} =
+  ## The running fold along one axis: each item is the sum (or the product) of the items up to
+  ## it. What `cumulativeSum` and `cumulativeProd` ask for. Added in order, as NumPy does
+  ## here, with the dtype of the sum.
+  ##
+  ## ```nim
+  ## echo cumulativeSum(asarray(@[1, 2, 3, 4]))
+  ## echo cumulativeSum(asarray(@[@[1, 2], @[3, 4]]), axis = 0)
+  ## ```
+  ## ```text
+  ## [1, 3, 6, 10]
+  ## [[1, 2], [4, 6]]
+  ## ```
+  if op != rSum and op != rProd: fail("a running " & name(op) & " is not here")
+  if not supports(op, dtype(a)): fail(name(op) & " is not here for " & name(dtype(a)))
+  let nd = a.shape.len
+  if nd == 0: fail("a running " & name(op) & " of an array with no axis")
+  let ax = axisIndex(axis, nd)
+  let moved = permute(a, axisLast(nd, ax))        # the axis last: its lanes are read one by one
+  let lane = a.shape[ax]
+  let n = size(a.shape)
+  let x = a.buf
+  var v = emptyValues(resultDType(op, x.dtype), moved.shape)
+  var w = emptyWalk()
+  walk1(w, moved)
+  let sums = op == rSum
+  case kind(x.dtype)
+  of dkFloat:
+    let single = x.dtype == dtFloat32
+    v.f = newSeq[float](n)
+    var run = 0.0
+    floatTrio(x, x, x):
+      pairs(w):
+        if k mod lane == 0: run = (if sums: 0.0 else: 1.0)
+        if sums: run = run + xget(i)
+        else: run = run * xget(i)
+        if single: run = toSingle(run)
+        v.f[k] = run
+  of dkSigned:
+    v.i = newSeq[int64](n)
+    var run = 0'i64
+    signedTrio(x, x, x):
+      pairs(w):
+        if k mod lane == 0: run = (if sums: 0'i64 else: 1'i64)
+        if sums: run = run +% xget(i)
+        else: run = run *% xget(i)
+        v.i[k] = run
+  of dkUnsigned:
+    v.u = newSeq[uint64](n)
+    var run = 0'u64
+    unsignedTrio(x, x, x):
+      pairs(w):
+        if k mod lane == 0: run = (if sums: 0'u64 else: 1'u64)
+        if sums: run = run + xget(i)
+        else: run = run * xget(i)
+        v.u[k] = run
+  of dkBool:
+    v.i = newSeq[int64](n)
+    var run = 0'i64
+    pairs(w):
+      if k mod lane == 0: run = (if sums: 0'i64 else: 1'i64)
+      if sums:
+        if x.b[i]: run = run + 1'i64
+      elif not x.b[i]: run = 0'i64
+      v.i[k] = run
+  of dkComplex: discard
+  result = emptyCpuArray()
+  load(result, v)
+  result = permute(result, axisBack(nd, ax))
+
+# ---- Joined and taken
+
+proc offsets(shape, strides: seq[int]; first, last: int): seq[int] =
+  ## How far from the array's first item each combination of indices along the axes
+  ## `first ..< last` is, in reading order.
+  result = @[0]
+  var k = first
+  while k < last:
+    var next: seq[int] = @[]
+    for base in result:
+      var m = 0
+      while m < shape[k]:
+        next.add base + m * strides[k]
+        m = m + 1
+    result = next
+    k = k + 1
+
+proc join*(parts: seq[CpuArray]; axis: int): CpuArray {.canFail.} =
+  ## The arrays one after the other along an axis, in a new array: the standard's `concat`.
+  ## They have one dtype, and the same lengths along the other axes. Each is copied into its
+  ## part of the answer, which is read as a view for that.
+  ##
+  ## ```nim
+  ## let a = asarray(@[@[1, 2], @[3, 4]])
+  ## echo concat([a, a], axis = 1)
+  ## ```
+  ## ```text
+  ## [[1, 2, 1, 2], [3, 4, 3, 4]]
+  ## ```
+  var shapes: seq[seq[int]] = @[]
+  for p in parts:
+    if dtype(p) != dtype(parts[0]):
+      fail("concat of " & name(dtype(parts[0])) & " and " & name(dtype(p)) & " without promotion")
+    shapes.add p.shape
+  let shape = concatShape(shapes, axis)
+  let ax = axisIndex(axis, shape.len)
+  result = fresh(newBuffer(dtype(parts[0]), size(shape)), shape)
+  let o = result.buf
+  var start = 0
+  for p in parts:
+    var w = emptyWalk()
+    walk2(w, p.shape, p.strides, p.offset, result.strides, start * result.strides[ax])
+    let x = p.buf
+    moving(x, o):
+      pairs(w): move(j, i)
+    start = start + p.shape[ax]
+
+proc wholeNumbers(a: CpuArray; what: string): seq[int] {.canFail.} =
+  ## The items of an array of integers as Nim ints, in reading order.
+  let v = values(a)
+  result = @[]
+  case kind(v.dtype)
+  of dkSigned:
+    for e in v.i: result.add int(e)
+  of dkUnsigned:
+    for e in v.u:
+      if e > uint64(high(int)): fail(what & " of " & $e & " is too large")
+      result.add int(e)
+  of dkBool, dkFloat, dkComplex:
+    fail(what & " is a whole number, and this array holds " & name(v.dtype))
+
+proc take*(a, indices: CpuArray; axis: int): CpuArray {.canFail.} =
+  ## The items at the indices along an axis, in a new array: the standard's `take`. The
+  ## indices are an array of integers of any shape (the standard asks for one axis; NumPy
+  ## takes any), and a negative one counts from the end.
+  ##
+  ## ```nim
+  ## let a = asarray(@[@[10, 11, 12], @[20, 21, 22]])
+  ## echo take(a, asarray(@[2, 0, -1]), axis = 1)
+  ## ```
+  ## ```text
+  ## [[12, 10, 12], [22, 20, 22]]
+  ## ```
+  let ax = axisIndex(axis, a.shape.len)
+  var at = wholeNumbers(indices, "an index")
+  let length = a.shape[ax]
+  var k = 0
+  while k < at.len:
+    let asked = at[k]
+    if at[k] < 0: at[k] = at[k] + length
+    if at[k] < 0 or at[k] >= length:
+      fail("index " & $asked & " is out of range on an axis of length " & $length)
+    at[k] = at[k] * a.strides[ax]
+    k = k + 1
+  let shape = takeShape(a.shape, indices.shape, ax)
+  let before = offsets(a.shape, a.strides, 0, ax)
+  let after = offsets(a.shape, a.strides, ax + 1, a.shape.len)
+  let x = a.buf
+  let o = newBuffer(x.dtype, size(shape))
+  k = 0
+  moving(x, o):
+    for p in before:
+      for q in at:
+        for r in after:
+          move(k, a.offset + p + q + r)
+          k = k + 1
+  result = fresh(o, shape)
+
+# ---- Ordered
+
+proc comesFirst(v: Values; p, q: int; descending: bool): bool =
+  ## Whether the item at `p` must come before the one at `q`. A NaN comes last, whether the
+  ## smallest or the largest come first, as in NumPy.
+  case kind(v.dtype)
+  of dkFloat:
+    let x = v.f[p]
+    let y = v.f[q]
+    if descending: result = y < x or (y != y and x == x)
+    else: result = x < y or (y != y and x == x)
+  of dkBool, dkSigned:
+    if descending: result = v.i[q] < v.i[p]
+    else: result = v.i[p] < v.i[q]
+  of dkUnsigned:
+    if descending: result = v.u[q] < v.u[p]
+    else: result = v.u[p] < v.u[q]
+  of dkComplex: result = false
+
+proc sortLane(v: Values; base, n: int; descending: bool; order, spare: var seq[int]) =
+  ## A merge sort of the positions `0 ..< n` of one lane, which starts at `base`: runs of 1,
+  ## then of 2, then of 4 are merged, and of two equal items the one that came first stays
+  ## first (a stable sort, which is what makes the answer one answer).
+  var k = 0
+  while k < n:
+    order[k] = k
+    k = k + 1
+  var width = 1
+  while width < n:
+    var lo = 0
+    while lo < n:
+      let mid = min(lo + width, n)
+      let hi = min(lo + 2 * width, n)
+      var a = lo
+      var b = mid
+      var o = lo
+      while a < mid and b < hi:
+        if comesFirst(v, base + order[b], base + order[a], descending):
+          spare[o] = order[b]
+          b = b + 1
+        else:
+          spare[o] = order[a]
+          a = a + 1
+        o = o + 1
+      while a < mid:
+        spare[o] = order[a]
+        a = a + 1
+        o = o + 1
+      while b < hi:
+        spare[o] = order[b]
+        b = b + 1
+        o = o + 1
+      lo = hi
+    k = 0
+    while k < n:
+      order[k] = spare[k]
+      k = k + 1
+    width = width * 2
+
+proc sorted(a: CpuArray; axis: int; descending, positions: bool): CpuArray {.canFail.} =
+  let nd = a.shape.len
+  if nd == 0: fail("a sort of an array with no axis")
+  if kind(dtype(a)) == dkComplex: fail("complex values are not here yet")
+  let ax = axisIndex(axis, nd)
+  let moved = permute(a, axisLast(nd, ax))
+  let v = values(moved)                           # the lanes, one after the other
+  let lane = a.shape[ax]
+  let n = size(a.shape)
+  var o = emptyValues((if positions: dtInt64 else: v.dtype), moved.shape)
+  let fam = kind(v.dtype)
+  if positions or fam == dkSigned or fam == dkBool: o.i = newSeq[int64](n)
+  elif fam == dkFloat: o.f = newSeq[float](n)
+  else: o.u = newSeq[uint64](n)
+  var order = newSeq[int](lane)
+  var spare = newSeq[int](lane)
+  var base = 0
+  while base < n:
+    sortLane(v, base, lane, descending, order, spare)
+    var k = 0
+    while k < lane:
+      if positions: o.i[base + k] = int64(order[k])
+      elif fam == dkFloat: o.f[base + k] = v.f[base + order[k]]
+      elif fam == dkUnsigned: o.u[base + k] = v.u[base + order[k]]
+      else: o.i[base + k] = v.i[base + order[k]]
+      k = k + 1
+    base = base + lane
+  result = emptyCpuArray()
+  load(result, o)
+  result = permute(result, axisBack(nd, ax))
+
+proc sort*(a: CpuArray; axis: int; descending: bool): CpuArray {.canFail.} =
+  ## The items in order along an axis, in a new array: the standard's `sort`. The smallest
+  ## first, or the largest with `descending`. A NaN counts as the largest. The sort is stable.
+  ##
+  ## ```nim
+  ## echo sort(asarray(@[3, 1, 2]))
+  ## echo sort(asarray(@[@[3, 1], @[0, 2]]), axis = 0)
+  ## ```
+  ## ```text
+  ## [1, 2, 3]
+  ## [[0, 1], [3, 2]]
+  ## ```
+  result = sorted(a, axis, descending, false)
+
+proc argsort*(a: CpuArray; axis: int; descending: bool): CpuArray {.canFail.} =
+  ## Where each item of the sorted array was, as `int64`: the standard's `argsort`. Equal
+  ## items keep their order (a stable sort).
+  ##
+  ## ```nim
+  ## echo argsort(asarray(@[30, 10, 20, 10]))
+  ## ```
+  ## ```text
+  ## [1, 3, 2, 0]
+  ## ```
+  result = sorted(a, axis, descending, true)
+
+proc search*(a, probes: CpuArray; right: bool): CpuArray {.canFail.} =
+  ## For each probe, where it would go into the sorted array `a` (one axis) to keep it
+  ## sorted, as `int64`: the standard's `searchsorted`. Among equal items it goes before
+  ## them, or after them with `right`. Found by halving, so a million items take twenty looks.
+  ##
+  ## ```nim
+  ## echo searchsorted(asarray(@[10, 20, 20, 30]), asarray(@[20, 25, 5]))
+  ## echo searchsorted(asarray(@[10, 20, 20, 30]), asarray(@[20]), side = "right")
+  ## ```
+  ## ```text
+  ## [1, 3, 0]
+  ## [3]
+  ## ```
+  if a.shape.len != 1: fail("searchsorted in an array with " & $a.shape.len & " axes: it takes one")
+  if dtype(a) != dtype(probes):
+    fail("searchsorted of " & name(dtype(a)) & " and " & name(dtype(probes)) & " without promotion")
+  if kind(dtype(a)) == dkComplex: fail("complex values are not here yet")
+  # the sorted items and the probes in one row, so that two positions compare
+  let v = values(a)
+  let p = values(probes)
+  let n = a.shape[0]
+  var both = v
+  for e in p.f: both.f.add e
+  for e in p.i: both.i.add e
+  for e in p.u: both.u.add e
+  var o = emptyValues(dtInt64, probes.shape)
+  var k = 0
+  let count = size(probes.shape)
+  while k < count:
+    var lo = 0
+    var hi = n
+    while lo < hi:
+      let mid = (lo + hi) div 2
+      # left: the first item that is not before the probe; right: the first one after it
+      let goRight = (if right: not comesFirst(both, n + k, mid, false)
+                     else: comesFirst(both, mid, n + k, false))
+      if goRight: lo = mid + 1
+      else: hi = mid
+    o.i.add int64(lo)
+    k = k + 1
+  result = emptyCpuArray()
+  load(result, o)
+
+# ---- Multiplied
+
+type
+  MatPlan = object
+    ## A matrix product, laid out: where each matrix of the two stacks starts, the three
+    ## lengths, and the step along the rows and the columns of each.
+    xs, ys: seq[int]
+    n, k, m: int
+    xr, xc, yr, yc: int
+
+proc floatMatmul(p: MatPlan; x, y, o: Buffer) =
+  let single = x.dtype == dtFloat32
+  var at = 0
+  floatTrio(x, y, o):
+    var t = 0
+    while t < p.xs.len:
+      var r = 0
+      while r < p.n:
+        var c = 0
+        while c < p.m:
+          var acc = 0.0
+          var i = p.xs[t] + r * p.xr
+          var j = p.ys[t] + c * p.yc
+          var z = 0
+          while z < p.k:
+            if single: acc = toSingle(acc + toSingle(xget(i) * yget(j)))
+            else: acc = acc + xget(i) * yget(j)
+            i = i + p.xc
+            j = j + p.yr
+            z = z + 1
+          oput(at, acc)
+          at = at + 1
+          c = c + 1
+        r = r + 1
+      t = t + 1
+
+proc signedMatmul(p: MatPlan; x, y, o: Buffer) =
+  var at = 0
+  signedTrio(x, y, o):
+    var t = 0
+    while t < p.xs.len:
+      var r = 0
+      while r < p.n:
+        var c = 0
+        while c < p.m:
+          var acc = 0'i64
+          var i = p.xs[t] + r * p.xr
+          var j = p.ys[t] + c * p.yc
+          var z = 0
+          while z < p.k:
+            acc = acc +% (xget(i) *% yget(j))
+            i = i + p.xc
+            j = j + p.yr
+            z = z + 1
+          oput(at, wrapSigned(acc, nbits))
+          at = at + 1
+          c = c + 1
+        r = r + 1
+      t = t + 1
+
+proc unsignedMatmul(p: MatPlan; x, y, o: Buffer) =
+  var at = 0
+  unsignedTrio(x, y, o):
+    var t = 0
+    while t < p.xs.len:
+      var r = 0
+      while r < p.n:
+        var c = 0
+        while c < p.m:
+          var acc = 0'u64
+          var i = p.xs[t] + r * p.xr
+          var j = p.ys[t] + c * p.yc
+          var z = 0
+          while z < p.k:
+            acc = acc + xget(i) * yget(j)
+            i = i + p.xc
+            j = j + p.yr
+            z = z + 1
+          oput(at, wrapUnsigned(acc, nbits))
+          at = at + 1
+          c = c + 1
+        r = r + 1
+      t = t + 1
+
+proc boolMatmul(p: MatPlan; x, y, o: Buffer) =
+  var at = 0
+  var t = 0
+  while t < p.xs.len:
+    var r = 0
+    while r < p.n:
+      var c = 0
+      while c < p.m:
+        var acc = false
+        var i = p.xs[t] + r * p.xr
+        var j = p.ys[t] + c * p.yc
+        var z = 0
+        while z < p.k:
+          if x.b[i] and y.b[j]: acc = true
+          i = i + p.xc
+          j = j + p.yr
+          z = z + 1
+        o.b[at] = acc
+        at = at + 1
+        c = c + 1
+      r = r + 1
+    t = t + 1
+
+proc matrixProduct*(a, b: CpuArray): CpuArray {.canFail.} =
+  ## The matrix product: the standard's `matmul`. Each item of the answer is a row of `a`
+  ## times a column of `b`, their products added in order. The last two axes are the
+  ## matrices and the ones before them broadcast; an array with one axis is a row on the
+  ## left, a column on the right. Three plain loops: nothing is borrowed (no BLAS), so a
+  ## product of floats that are not whole numbers may differ from NumPy's in the last bits.
+  ##
+  ## ```nim
+  ## let a = asarray(@[@[1, 2], @[3, 4]])
+  ## echo matmul(a, a)
+  ## echo matmul(a, asarray(@[1, 1]))
+  ## ```
+  ## ```text
+  ## [[7, 10], [15, 22]]
+  ## [3, 7]
+  ## ```
+  if dtype(a) != dtype(b):
+    fail("matmul of " & name(dtype(a)) & " and " & name(dtype(b)) & " without promotion")
+  if kind(dtype(a)) == dkComplex: fail("complex values are not here yet")
+  let shape = matmulShape(a.shape, b.shape)
+  # each side as a stack of matrices: one axis becomes a row (left) or a column (right)
+  var ashape = a.shape
+  var astrides = a.strides
+  if a.shape.len == 1:
+    ashape = @[1, a.shape[0]]
+    astrides = @[0, a.strides[0]]
+  var bshape = b.shape
+  var bstrides = b.strides
+  if b.shape.len == 1:
+    bshape = @[b.shape[0], 1]
+    bstrides = @[b.strides[0], 0]
+  let na = ashape.len
+  let nb = bshape.len
+  var batchA: seq[int] = @[]
+  var stridesA: seq[int] = @[]
+  var batchB: seq[int] = @[]
+  var stridesB: seq[int] = @[]
+  var k = 0
+  while k < na - 2:
+    batchA.add ashape[k]
+    stridesA.add astrides[k]
+    k = k + 1
+  k = 0
+  while k < nb - 2:
+    batchB.add bshape[k]
+    stridesB.add bstrides[k]
+    k = k + 1
+  let batch = broadcastShapes(batchA, batchB)
+  var ok = false
+  var p = MatPlan(xs: offsets(batch, broadcastStrides(batchA, stridesA, batch, ok), 0, batch.len),
+                  ys: offsets(batch, broadcastStrides(batchB, stridesB, batch, ok), 0, batch.len),
+                  n: ashape[na - 2], k: ashape[na - 1], m: bshape[nb - 1],
+                  xr: astrides[na - 2], xc: astrides[na - 1], yr: bstrides[nb - 2], yc: bstrides[nb - 1])
+  k = 0
+  while k < p.xs.len:
+    p.xs[k] = p.xs[k] + a.offset
+    p.ys[k] = p.ys[k] + b.offset
+    k = k + 1
+  let x = a.buf
+  let y = b.buf
+  let o = newBuffer(x.dtype, size(shape))
+  case kind(x.dtype)
+  of dkFloat: floatMatmul(p, x, y, o)
+  of dkSigned: signedMatmul(p, x, y, o)
+  of dkUnsigned: unsignedMatmul(p, x, y, o)
+  of dkBool: boolMatmul(p, x, y, o)
+  of dkComplex: discard
+  result = fresh(o, shape)

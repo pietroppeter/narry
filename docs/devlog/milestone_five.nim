@@ -37,9 +37,9 @@ proc browser(f: string): string = formatFloat(times["js"][f].getFloat / times["n
 
 nbNote(&"""
 - **The milestone is reached.** All {phase["linalg"].len} names of the standard's linear algebra and all {phase["fft"].len} of its Fourier transforms are here, in plain Nim, on every backend and in a browser. A PCA and a linear regression written with them give scikit-learn's answers: [the proof](#the-proof-run-on-this-page) runs below.
-- **{phase["done"].getInt} of the {phase["names"].getInt} names of the standard are done.** Three wait for a way to hand memory to another library, and one has no meaning in Nim.
+- **{phase["done"].getInt} of the {phase["names"].getInt} names of the standard are done.** Three wait for a way to hand an array's memory to another library. The fourth, `__array_namespace__`, is how a Python program asks an array for its library, and a Nim program has no use for it.
 - **Nothing was borrowed.** We expected to need somebody else's fast code, and asked first what it would give. The answer was: less than it costs.
-- **The worst moment was a wrong answer.** `eig` lost eigenvalues without an error, and the judge we had built to catch that let it through. A side quest found it.
+- **The worst moment was a wrong answer.** `eig` lost eigenvalues without an error, and our judge, the program we had written to say whether such an answer is right, let it through. A side quest found it.
 - **For Pietro:** two proposed decisions, and the tag of version 0.2.0. They are [near the end](#what-waits-for-pietro).
 """, nkDone, "In short")
 
@@ -66,7 +66,8 @@ nbText: """
 ## The proof, run on this page
 
 scikit-learn's answers are kept in files, with the exact answer beside them, computed with many more digits. First the **line**: for each case, how far our coefficients are from the exact ones, beside how far they may be. A float has about 16
-digits, and some tables lose more of them than others whoever does the sums; so the distance is counted in *roundings*, times how much that table multiplies one.
+digits, and some tables lose more of them than others whoever does the sums; so the distance is counted in *roundings*. A rounding here is the relative step of a float, 2.2e-16, times how much that table can enlarge an error. That factor was worked out beforehand, with many digits, and is `reach` in the code.
+`given`, `wanted` and `answer` read a case from the file. The program goes through narry's two *backends*, two ways to store an array and compute: `bkCpu` computes at once, and `bkTape` records the operations and runs them when the numbers are read.
 """
 
 nbCode:
@@ -110,12 +111,12 @@ nbCode:
   for backend in Backend: everyDirection(backend)
 
 nbNote(&"""
-This page is compiled to C. On every push the tests compare more, on Nim, on **Nimony** and in JavaScript: the predictions, the shares, the way back, and every name of the two extensions. Where an answer is one (a determinant, a transform) it is held to NumPy's or to the exact one. Where many are right (a decomposition), it is
+This page is compiled to C. On every push the tests compare more, on Nim, on **Nimony** and in JavaScript: the predictions of the line, the share of the spread that each direction of the PCA explains, the way back from the directions to the original points, and every name of the two extensions. Where only one answer is right (a determinant, a transform), ours is compared with NumPy's or with the exact one. Where many are right (a decomposition), it is
 put back together and must give the table it came from. And [scikit-learn's own tests](../a-pca-and-a-line/) ran on our arrays: all 770 that use the array standard pass.
 """, nkDone, "What was checked, and where")
 
 nbText: &"""
-And how fast? Beside NumPy, on one thread, on tables of 200 rows and 200 columns (400 for the product), from today's run of the [benchmark](../../benchmark/):
+And how fast? Beside NumPy, on one thread, on tables of 200 rows and 200 columns (400 for the product), from today's run of the [benchmark](../../benchmark/). A number above 1 means that narry is slower:
 
 | Function | Nim 2, times NumPy's | In a browser, times NumPy's |
 | --- | ---: | ---: |
@@ -126,7 +127,7 @@ And how fast? Beside NumPy, on one thread, on tables of 200 rows and 200 columns
 | `cholesky` | {beside("cholesky(p)")} | {browser("cholesky(p)")} |
 | `matmul` | {beside("matmul")} | {browser("matmul")} |
 
-On ten rows ours is the faster one in nearly every line of it.
+On tables of ten rows it is the other way round: narry is faster than NumPy in nearly every line of the benchmark's linear algebra.
 
 The names, for the record. Linear algebra: {names("linalg")}. Fourier transforms: {names("fft")}.
 
@@ -141,13 +142,13 @@ block:
     "plan-4": "The order: what a right answer is comes first.",
     "first-lines": "Plain brackets for every list, `like = x` for an array made like another.",
     "benchmark": "Every function beside NumPy, on a page.",
-    "benchmark-two-machines": "Some of our slowness belonged to the machine.",
+    "benchmark-two-machines": "Some of our slowness belonged to the machine: on a million items the typical operation is slower than NumPy's in the cloud, and as fast on a Mac.",
     "slow-loops": "Rounding 20 times faster, a sum of `float32` 7.",
     "c-abi": "The CPU backend as a library for C. A first build went from 41 seconds to 16.",
-    "wide-product": "The product of two tables in a third of the time.",
+    "wide-product": "The product of two large tables in about a third of the time.",
     "table-by-vector": "The product a fit asks for most, level with NumPy.",
     "numbers-welcome": "`remainder(x, 360)` compiles.",
-    "short-rows": "The largest of ten numbers, without guessing.",
+    "short-rows": "The largest of ten numbers in a third of the time: the processor no longer has to guess at an `if`.",
     "borrowing": "What a borrowed library would give, measured. We borrowed nothing.",
     "same-decomposition": "What makes a decomposition right, and the tables that break a solver.",
     "linalg-products": "Norms, traces, and a diagonal that can be written.",
@@ -160,7 +161,7 @@ block:
     "linalg-eig": "Eigenvalues of any table, in complex numbers.",
     "eig-balance": "The eigenvalues that were lost, found again.",
     "uses-research": "Who used all this, and for what: 27 ideas for side quests.",
-    "fast-linalg": "What our own code still wasted: something in a browser, little on C.",
+    "fast-linalg": "The eigenvectors of a table take a bit more than half the time in a browser. On C nothing we tried was worth keeping.",
     "fresh-pin": "A newer Nimony, and fifty questions to ask both compilers.",
     "arraymancer-bridge": "The first backend that is not ours.",
     "backends-impact": "Who switched arrays in SciPy and scikit-learn, and what it gave them.",
@@ -175,7 +176,7 @@ block:
     t.add &"| [{s[\"title\"].getStr}](../{s[\"post\"].getStr}/) | {s[\"kind\"].getStr} | {said[0][1]} |\n"
   nbText: t & &"""
 
-In git it is {merges.len} merges in a day, {claims} of them claims and {merges.countIt(it["library"].getBool)} with a change to the library. What changes for a user is in the
+In git it is {merges.len} merges in a day, {claims} of them claims, which only reserve a step for whoever will do it, and {merges.countIt(it["library"].getBool)} with a change to the library. What changes for a user is in the
 [changelog](https://github.com/pietroppeter/narry/blob/main/CHANGELOG.md).
 
 ## The side quests
@@ -183,13 +184,13 @@ In git it is {merges.len} merges in a day, {claims} of them claims and {merges.c
 | Side quest | What it found |
 | --- | --- |
 | [A matrix product that fits the cache](../a-product-that-fits-the-cache/) | How Arraymancer's product works, one idea at a time. Some of its ideas came back later in our own. |
-| [A snowflake with a crank](../a-snowflake-with-a-crank/) | narry runs on a small game console, and the crystal is the same to the last bit. |
+| [A snowflake with a crank](../a-snowflake-with-a-crank/) | narry runs on a small game console, and the snow crystal that it grows there is NumPy's to the last bit. |
 | [How snow crystals grow](../how-snow-crystals-grow/) | Four models of four hundred years of questions. A change to a loop had made `a + b` six times slower in a browser, and this is where it showed. |
 | [A backend in WebAssembly](../a-backend-in-webassembly/) | A JavaScript library passes our tests as a backend, with products nine times faster in a browser. Phase 5 starts from it. |
 | [A picture in few numbers](../a-picture-in-few-numbers/) | What `svd` is, with a slider. |
 | [A planet lost, and found](../a-planet-lost-and-found/) | What least squares are for: Ceres, in 1801. |
 | [Two drums that sound the same](../two-drums-that-sound-the-same/) | What eigenvalues are, for the ear. |
-| [Roots that fly](../roots-that-fly/) | **The bug of the phase**: `eig` answered 105 twice and eighteen zeros, where the answers were 1 to 20. |
+| [Roots that fly](../roots-that-fly/) | **The bug of the phase**: `eig` answered 105 twice and eighteen zeros, where the answers were 1 to 20. The largest number of the table was over 13 billion billions. |
 | [Name that tune](../name-that-tune/) | What a Fourier transform is for, on an old song in noise. |
 
 Before this phase side quests were a rest between steps. Here two of the nine found something wrong in the library that no test had, because they used it for something nobody had planned.
@@ -207,8 +208,8 @@ block:
   for m in phase["dropped"]: t.add &"- *{m[0].getStr}*: {m[1].getStr}\n"
   nbText: t & """
 
-The rule also says that a quest passed over at two clean-ups leaves. The first clean-up was only this morning, so nobody left for that reason: we now count clean-ups of different phases. *The first chain* and *Snow in three dimensions* stay, as Pietro asked. The next ones, in order, are on the
-[side quests](../../side-quests/) page: they start with three arrays from first principles, then the shaders, which belong to the phase that comes.
+The rule also says that a quest passed over at two clean-ups leaves. The first clean-up was only this morning, a few hours before this one, so nobody left for that reason: we now count clean-ups of different phases, and these two were in the same one. *The first chain* and *Snow in three dimensions* stay, as Pietro asked. The next ones, in order, are on the
+[side quests](../../side-quests/) page: they start with *Three arrays from first principles*, then the ones about shaders, which belong to the phase that comes.
 
 ## Looking back
 
@@ -221,12 +222,12 @@ The rule also says that a quest passed over at two clean-ups leaves. The first c
 
 ### What went badly
 
-- **The judge had a hole.** It put a decomposition back together and compared tables, and a wrong small eigenvalue disappears beside a large number. We had tested the judge, with the wrong answers we could think of. The new one holds the exact eigenvalues and counts a rounding beside the part it belongs to.
+- **The judge had a hole.** It put a decomposition back together and compared tables, and it measured an error beside the largest number of the table. So a small eigenvalue could be all wrong, and the error still looked like a rounding. We had tested the judge, with the wrong answers we could think of. The new judge knows the exact eigenvalues, and it compares an error with the part of the table it belongs to, not with the whole table.
 - **We made loops slower, twice, and saw it late.** One change to a loop that others share made `a + b` six times slower in a browser. Another, today, made `-a` three times slower on C, after its post was written. The tests cannot see it, because the answers are the same. The benchmark can.
-- **A plan stayed on the roadmap after its reason was gone.** Pietro decided to borrow nothing on the first evening. The step that was to borrow kept its old text until this morning, and we would have started from it.
+- **A plan stayed on the roadmap after its reason was gone.** Pietro decided to borrow nothing on the first evening. On the roadmap, the step that was to borrow still described the old plan until this morning, and whoever took it would have started from that.
 - **Old posts broke new pull requests.** Some posts read the code of the library, or its counts, each time the site is built. When the library moved, a post about yesterday stopped building, or worse, said something no longer true.
 - **We wrote for people who know the subject.** Pietro read *Eigenvalues that were lost* and could not see what was wrong in it. Neither could most readers.
-- **Ideas grew faster than work.** The planned side quests went from 28 to 81 in two days, because each finished one proposed three.
+- **Ideas grew faster than work.** The planned side quests went from 28 to 81 in two days: a research step on what linear algebra is for proposed 27, a primer on GPUs 3, and each finished quest was asked for two or three more.
 
 ### The human decisions
 
@@ -237,9 +238,9 @@ The record of the phase has {own + ok} entries. Pietro decided {own} alone or ag
 
 - **Small, and in plain Nim.** Three to five times slower than NumPy on a large table is fine, and a stronger backend is there for who wants more. Pietro gave another reason too: steering an AI on performance takes an expertise that is easy to lack, and benchmarks lie easily. One exception was allowed, for the
   product of two tables.
-- **The next phases are other ones.** Phase 5 is about GPUs and phase 6 is the complete library, for Nim and for Python. The first came from the question of a post, the second from a reading of the roadmap.
-- **The posts are read by a reader.** Most of the corrections are about them: numbers for sections and figures, no assumed knowledge, no point after a whole number, codes that name a post.
-- **More, and then less.** First twice or three times the side quests; then, when the list had grown, the clean-up.
+- **The next phases are other ones.** Phase 5 is about GPUs and phase 6 is the complete library, for Nim and for Python. The first came from a question that a post asked, whether phase 5 should aim at a GPU. The second came from the roadmap, which still called phase 6 a first release when 0.1 was already out.
+- **The posts are read by a reader.** Most of the corrections are about them: numbers for sections and figures, no assumed knowledge, whole numbers written as 6 and not as "6.", codes that name a post.
+- **More, and then less.** First he asked for two or three times as many planned side quests; then, when the list had grown, for the clean-up.
 - **The library has a name**, and the old one is not kept alive anywhere.
 
 The whole list:
@@ -258,7 +259,7 @@ nbText: &"""
 CI ran {ci["runs"].getInt} times in the phase. {ci["cancelled"].getInt} runs were cancelled by a newer push, and {ci["failed"].len} failed, all on pull requests: {failedAt("Build the pages")} because a page did not build, {failedAt("Run jiro4989/setup-nim-action@v2")} because the site that serves
 Nim was down (we no longer need it), and one in a test on Nimony. `main` never failed.
 
-It became slow again. The middle time of twenty runs, in seconds:
+It became slow again. The table has the middle time (the median) of the first twenty runs of the phase and of the last twenty, in seconds. "What a program can add" is, for example, a backend from outside narry:
 
 | Job | At the start | At the end |
 | --- | ---: | ---: |
@@ -268,7 +269,7 @@ It became slow again. The middle time of twenty runs, in seconds:
 | The same, with what a program can add | {median("first_twenty", "nimony (variants)")} | {median("last_twenty", "nimony (variants)")} |
 | Building the pages | {median("first_twenty", "pages")} | {median("last_twenty", "pages")} |
 
-The second job now runs the whole suite four times: with a backend from outside on two targets, on Arraymancer, and on the library. So it is cut in two, *variants* and *backends*, on a machine each. It costs one more machine on every push, with about 40 seconds to set it up, and the wait goes down by about a minute and a half. Every check is still there.
+The second job now runs the whole suite four times: with a backend from outside narry, on C and on JavaScript; with Arraymancer as the backend; and with narry's own backend as a ready-made library for C. So it is cut in two, *variants* and *backends*, each on its own machine. It costs one more machine on every push, with about 40 seconds to set it up, and the wait goes down by about a minute and a half. Every check is still there.
 
 ## What changes in the rules
 
@@ -285,11 +286,11 @@ The other three have their rules already: a mistake that the judge missed become
 
 | Phase | Still right? |
 | --- | --- |
-| **5.** Arrays on a GPU | Yes, and more useful than before. Our solvers and transforms are plain Nim that takes the numbers out of a backend, so on a GPU they would come back to the processor each time. How much that matters is a question for its plan. |
+| **5.** Arrays on a GPU | Yes, and more useful than before. Our solvers and transforms are plain Nim that takes the numbers out of a backend, so with arrays on a GPU the numbers would be copied back to the processor each time. How much that matters is a question for its plan. |
 | **6.** The complete library, for Nim and for Python | Yes. It receives three steps from this phase: a function of one number for a whole array, and two about speed on a Mac and on Nimony. None is needed for the milestone, and two of them want a Mac. |
 
-The next phase opens with its plan, a step that is on the [roadmap](../../roadmap/) now. The research that Pietro asked for is done, and the way in is chosen: WebGPU. What the plan has to answer first is how a program says *compute this now*: a GPU is fast when many operations are handed over together, and nothing in narry says when to
-stop collecting them.
+The next phase opens with its plan, a step that is on the [roadmap](../../roadmap/) now. The research that Pietro asked for is done, and the way in is chosen: WebGPU. What the plan has to answer first is how a program says *compute this now*: a GPU is fast when many operations are handed over together, so they have to be collected first, and nothing in narry says when to
+stop collecting and compute.
 
 ## Before version 0.2
 
@@ -303,7 +304,7 @@ The last look back made a rule: before a release, read what users of the library
 | `eig` of a real table answers in complex numbers, also when all of them are real | Stays, proposed (0100, below): the dtype of an answer does not depend on its numbers |
 | An eigenvector may point either way, and another version may turn it | Stays: it is so in NumPy. The guide says it |
 | A table that has no inverse may give nonsense and no error, when a rounding hides it | Stays: it is so in NumPy, on some machines. The guide warns |
-| *No inverse* has no error of its own | Waits for the Python package, the first who needs to tell it apart |
+| *This table has no inverse* is the same type of error as any other | Waits for the Python package, the first that needs to tell it apart |
 | `fftn(x, axes, s)`: the axes first, where NumPy has the lengths first | Stays: the other order stops Nimony. It is on the page [Nim 2 and Nimony](../../two-compilers/) |
 | The switches have the new name, and an old one is ignored without a word | Stays: the changelog says it first |
 
@@ -311,7 +312,7 @@ The last look back made a rule: before a release, read what users of the library
 """
 
 nbNote("""
-**[0100](../../decisions/#0100-eig-is-computed-in-complex-numbers-and-sweeps-the-dust-of-a-real-table): `eig` computes in complex numbers, and sweeps the dust.** A real table can have eigenvalues that are exactly real. Computed with complex numbers, they come out with a tiny imaginary part, such as 0.0000000000000001. narry
+**[0100](../../decisions/#0100-eig-is-computed-in-complex-numbers-and-sweeps-the-dust-of-a-real-table): `eig` computes in complex numbers, and sweeps the dust.** A real table can have eigenvalues that are exactly real. Computed with complex numbers, they come out with a tiny imaginary part, such as 0.0000000000000001. That is the dust: narry
 sets it to zero when it is within a few roundings of zero.
 
 - *As it is*: one solver for real and complex tables, so half the code.

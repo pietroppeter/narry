@@ -75,16 +75,16 @@ for which in all:
 
 nbText: """
 Reading 1797 handwritten digits and learning to tell them apart takes our [logistic regression](../a-logistic-regression-like-scikit-learns/) a twentieth of a second on C. Where does it go?
-We already knew that `exp`, the matrix product and `uniqueValues` are slower than NumPy's, each measured alone. A real program may hardly notice. So we put a stopwatch inside one.
+We already knew that `exp`, the matrix product and `uniqueValues` (which finds the classes among the labels) are slower than NumPy's, each measured alone. A real program may hardly notice. So we put a stopwatch inside this one, and timed its *fit*, the part of the program that learns.
 """
 
 nbNote(&"""
 - **On C the fit is about as fast as scikit-learn's.** The digits take {show(ms("c_after", digits))} ms, scikit-learn {show(ms("sklearn", digits))} on one thread. With two classes it is even, or ahead on few rows. With ten classes and
   100,000 rows scikit-learn is {times(ms("c_after", "10 64 100000"), ms("sklearn", "10 64 100000"))} times faster.
-- **In JavaScript it became {times(ms("js_before", digits), ms("js_after", digits))} times faster.** The matrix product was waiting for function calls. A few lines of Nim fixed it.
-- **The exponentials were computed twice.** Now once: the fit gains {percent(1.0 - ms("c_after", "10 64 10000") / ms("c_before", "10 64 10000"))} on C.
+- **In JavaScript the fit of the digits became {times(ms("js_before", digits), ms("js_after", digits))} times faster.** The matrix product was waiting for function calls. A few lines of Nim fixed it.
+- **The exponentials were computed twice.** Now once: on C a fit with ten classes and 10,000 rows takes {percent(1.0 - ms("c_after", "10 64 10000") / ms("c_before", "10 64 10000"))} less time.
 - **What is left is the matrix product,** {percent(products("c_after", digits))} of the time on the digits, **then `exp`.** `uniqueValues` does not matter.
-- **Borrowing would help on C and not in a browser.** NumPy's product and a faster `exp` make the digits {times(lentMs("c", digits, plainWay), lentMs("c", digits, bothWay))} times faster on C. In JavaScript a product in WebAssembly brought nothing.
+- **Borrowing fast code from another library would help on C and not in a browser.** NumPy's product and a faster `exp` make the digits {times(lentMs("c", digits, plainWay), lentMs("c", digits, bothWay))} times faster on C. In JavaScript a product in WebAssembly brought nothing.
 """, nkDone, "What was found")
 
 nbText: """
@@ -106,14 +106,14 @@ block:
 nbText: &"""
 Milliseconds for a whole fit. Before the arrow is version 0.1.0, after it is this step.
 
-On a hundred rows scikit-learn is the slower one: it checks its input with care, and that takes a millisecond whatever the size. From a thousand rows on, the loops decide.
+On a hundred rows scikit-learn is the slower one: it checks its input with care, and that takes a millisecond whatever the size. The larger the fit, the less that millisecond counts, and the loops decide.
 
 scikit-learn ran on one thread here, as narry does. Left to choose, it uses all four cores, and on this machine that made it slower: {show(ms("sklearn_threads", "10 64 100000"))} ms for the last row, and {show(ms("sklearn_threads", digits))} for the digits. This is a virtual
 machine that shares its cores, so do not read a rule in it.
 
 ## A backend with a stopwatch
 
-A program can [bring a backend of its own](../../backends/) when it is built. The one we wrote for this computes nothing. It passes each request to the CPU backend, and notes how long the answer took:
+A backend is the part of narry that stores the arrays and computes with them, and a program can [bring one of its own](../../backends/) when it is built. The one we wrote for this computes nothing. It passes each request to the CPU backend, and notes how long the answer took. This is the request for an operation on one array, such as `exp`. `a.inner` is the CPU backend's array, and `after` wraps the answer up again:
 
 ```nim
 proc unary*(op: UnaryOp; a: WatchArray): WatchArray =
@@ -121,6 +121,8 @@ proc unary*(op: UnaryOp; a: WatchArray): WatchArray =
 ```
 
 The regression does not change. Its rows are put on the backend `watch`, and at the end there is a list: this request, so many calls, so many nanoseconds. It works the same on C and in JavaScript, and it can time any program written with narry.
+
+The picture sorts the requests into groups. The *loss* is the number that a fit makes as small as it can: [how surprised the model is](../a-logistic-regression-like-scikit-learns/) by the classes of the rows, plus a penalty on large coefficients. The *optimiser* is the code that chooses, step by step, which coefficients to try next. In the picture, the loss includes its slope, and outside it are the optimiser, the preparation of the rows and classes, and what lies between the loops.
 """
 
 proc fitOf(program, which: string): Fit =
@@ -144,17 +146,17 @@ nbHowMade """
 """ & codeOf("pictures.nim", "sharesPicture")
 
 nbText: &"""
-Each step of a fit has two matrix products. `X ∙ coef.T` gives a score for every row and class. `off.T ∙ X` carries the errors back to the coefficients. Between them come the exponentials that turn scores into probabilities.
+Each step of a fit has two matrix products. `X ∙ coef.T` gives a score for every row and class (`∙` is NumPy's `@`). `off` holds how wrong each probability is, and `off.T ∙ X` carries these errors back to the coefficients. Between them come the exponentials that turn scores into probabilities.
 
-**`uniqueValues` is not felt.** It sorts the classes once per fit, and all sorting is {percent(sorting("c_after", "2 20 100000"))} of the time in the worst case, two classes and 100,000 rows. With ten classes it does not reach one part in a hundred.
+**`uniqueValues` is not felt.** It sorts the classes once per fit, and on C all sorting is {percent(sorting("c_after", "2 20 100000"))} of the time in the worst case, two classes and 100,000 rows. With ten classes it does not reach one part in a hundred.
 
-**Nor are the copied lists** that took [a fifth of the time](../many-searches-at-once/) of another program in JavaScript. A regression picks nothing with a mask while it learns.
+**Copied lists are not felt either.** When a mask or an array of positions picks items, narry in JavaScript copies the list of positions. In [a program that solves many equations at once](../many-searches-at-once/) that took almost a fifth of the time. A regression picks nothing with a mask while it learns.
 
 ## In a browser: eight calls in a loop
 
-In JavaScript the product took {percent(products("js_before", digits))} of the fit, {ns(perProduct("js_before", digits))} ns for each multiplication. C needs {ns(perProduct("c_before", digits))}. A browser is slower, but not that much slower.
+In JavaScript, in version 0.1.0, the product took {percent(products("js_before", digits))} of the digits' fit, {ns(perProduct("js_before", digits))} ns for each multiplication and its addition. C needs {ns(perProduct("c_before", digits))}. A browser is slower, but not that much slower.
 
-A loop of the library is written once for all dtypes, so `v + a * b` is written `plain(bAdd, v, plain(bMultiply, a, b))`. `plain` is a procedure of a few lines. A C compiler puts those lines in the loop, and the call disappears. A JavaScript
+A loop of the library is written once for all dtypes, so `v + a * b` is written `plain(bAdd, v, plain(bMultiply, a, b))`. `plain` is a procedure of a few lines, which does the operation that its first argument names. A C compiler puts those lines in the loop, and the call disappears. A JavaScript
 engine does it too, but it has a limit on how much it will put in one function. The inner loop of the product has eight of these calls, and they went over it.
 
 We checked by raising that limit. The *old* program, on the thousand rows with ten classes, went from {show(whole("js_before", "10 64 1000") / 1e6)} ms to {show(whole("js_before_told", "10 64 1000") / 1e6)} with nothing else changed. But nobody can set an option in a reader's browser. So Nim now writes the
@@ -164,21 +166,21 @@ operation in the loop itself, for `float64`:
 {inBrowser}
 ```
 
-The operation is known when the program is built, so each `when` leaves one line. A multiplication now takes {ns(perProduct("js_after", digits))} ns, and the digits {show(ms("js_after", digits))} ms where they took {show(ms("js_before", digits))}. Sums gained too. Not one value changed.
+The operation is known when the program is built (`static`), and `when` is an `if` that the compiler decides, so only the line of that operation is left in the loop. A multiplication now takes {ns(perProduct("js_after", digits))} ns, and the digits {show(ms("js_after", digits))} ms where they took {show(ms("js_before", digits))}. Sums gained too. Not one value changed.
 
 ## The same exponentials, twice
 
-The loss needs `logsumexp` of the scores, and the slope needs `softmax`. Each is one clear line, and each begins with `exp(x - top)`: the same numbers, computed twice in a row. The version for two classes did the same with `logaddexp` and `expit`. Now there is a function for each pair:
+The loss needs `logsumexp` of the scores, the logarithm of the sum of their exponentials. The slope, which says how the loss changes with each coefficient, needs `softmax`, the scores turned into probabilities. Each is one clear line, and each begins with `exp(x - top)`, where `top` is the largest score of the row: the same numbers, computed twice in a row. The version for two classes did the same with `logaddexp` and `expit`. Now there is a function for each pair:
 {codeOf("examples/scipy/special.nim", "logsumexpAndSoftmax", "logaddexpAndExpit")}
-scikit-learn also computes the two together, in one loop. The nine fits kept from it still take its steps, and the coefficients now agree a little better than before.
+scikit-learn also computes the two together, in one loop. We keep its answers for nine small fits in a file: ours still take as many steps, and the coefficients now agree a little better than before.
 
-This one was in our example and not in the library. A backend that records, and sees both lines before it computes, could notice it by itself.
+This one was in our example and not in the library: the regression is a program written with narry. A backend that first records the requests, and sees both lines before it computes, could notice such double work by itself.
 
 ## What borrowing would bring
 
-The next phase has to decide [what to borrow](../../roadmap/) for linear algebra: it would be the first outside code the library depends on. The answer is Pietro's. Here is what this program says.
+The next phase of narry's plan, about linear algebra, has to decide [what to borrow](../../roadmap/): it would be the first outside code the library depends on. The answer is Pietro's. Here is what this program says.
 
-The stopwatch can also send a request elsewhere. We tried these, without copying numbers on C:
+The stopwatch can also send a request elsewhere. We tried these. On C they read the numbers where narry keeps them, so no time goes in copies:
 
 - **OpenBLAS**, the product inside NumPy, from the same file NumPy uses.
 - **Arraymancer's product**, written in Nim.
@@ -206,16 +208,16 @@ let thin = lent("c", "10 64 10000", plainWay)[2].getFloat / lent("c", "10 64 100
 nbText: &"""
 **With ten classes, both together catch up with scikit-learn or pass it.** OpenBLAS alone gives {times(lentMs("c", digits, plainWay), lentMs("c", digits, "openblas ownExp"))} times on the digits and {times(lentMs("c", "10 64 100000", plainWay), lentMs("c", "10 64 100000", "openblas ownExp"))} on 100,000 rows.
 
-**The product gains less than its reputation.** On two square tables with a side of 400 OpenBLAS is [15 times faster](../every-loop-over-plain-rows/) than our loops. Here one table is long and the other thin, 64 by 10, and it is {formatFloat(thin, ffDecimal, 1)} times faster. Many
-models look like this one. A decomposition of a large square table does not, and this fit says nothing about it.
+**The product gains less than its reputation.** On two square tables with a side of 400 OpenBLAS is [15 times faster](../every-loop-over-plain-rows/) than our loops. Here one table is long and the other thin, 64 by 10, and on 10,000 rows OpenBLAS is {formatFloat(thin, ffDecimal, 1)} times faster. Many
+models look like this one. A decomposition of a large square table, such as the SVD, has no thin table in it, and this fit says nothing about its speed.
 
-**With two classes there is nothing to gain.** The thin table is a single column. OpenBLAS was no faster at 100,000 rows, and Arraymancer's product took {times(lent("c", "2 20 100000", "arraymancer ownExp")[2].getFloat, lent("c", "2 20 100000", plainWay)[2].getFloat)} times longer. Both were asked for a product of two tables; BLAS has another
+**With two classes there is almost nothing to gain.** The thin table is a single column. OpenBLAS took {percent(1.0 - lentMs("c", "2 20 1000", "openblas ownExp") / lentMs("c", "2 20 1000", plainWay))} off the fit at 1,000 and at 10,000 rows and made it slower at 100,000. There Arraymancer's product took {times(lent("c", "2 20 100000", "arraymancer ownExp")[2].getFloat, lent("c", "2 20 100000", plainWay)[2].getFloat)} times as long as ours, the product alone. Both were asked for a product of two tables; BLAS, the set of functions that OpenBLAS provides, has another
 function for a table and a column, which we did not try. Whatever is borrowed, small and thin products should stay ours.
 
 **`exp` is a smaller decision than BLAS.** `libmvec` gives {times(lentMs("c", digits, plainWay), lentMs("c", digits, "ownProduct libmvec"))} times on the digits, but only on Linux. Ours needs nothing. It made `exp` itself {times(lent("c", digits, plainWay)[3].getFloat, lent("c", digits, "ownProduct plainNimExp")[3].getFloat)} times faster, and
 {times(lent("v3", digits, plainWay)[3].getFloat, lent("v3", digits, "ownProduct plainNimExp")[3].getFloat)} times when the C compiler may use the instructions of processors since 2013 (`-march=x86-64-v3`). That option alone, with no other change, did little for the fit: {show(lentMs("c", digits, plainWay))} ms became {show(lentMs("v3", digits, plainWay))}.
 
-Neither gives the last digit of today's `exp` every time. On two million numbers ours was never more than {measured["ulps"]["ours"]["largest"]} unit in the last place away from the C library's, and `libmvec` up to {measured["ulps"]["libmvec"]["largest"]}. The referee allows `exp` two.
+Neither `libmvec` nor our new `exp` gives the last digit of today's `exp` every time. On two million numbers ours was never more than {measured["ulps"]["ours"]["largest"]} unit in the last place away from the C library's, and `libmvec` up to {measured["ulps"]["libmvec"]["largest"]}. The referee, our tool that compares narry's answers with NumPy's, allows `exp` two such units, so ours would pass and `libmvec` might not.
 
 A borrowed product adds in another order, so its last digits differ too. Over the {steps("c_after", digits)} steps of the digits the coefficients moved by at most {lent("c", digits, "openblas ownExp")[4].getStr.replace("e-0", "e-")}, whatever we borrowed, and by far less in the other fits. The steps were the same in every one.
 
@@ -237,14 +239,14 @@ block:
 nbText: """
 In a first try, before the fix, the product in WebAssembly made a fit on 1,000 rows more than three times faster, and we would have proposed it. After the fix plain Nim is as fast, and faster with two classes. `exp` is slower there, because copying costs more than it saves.
 
-It could still pay if arrays lived in WebAssembly's memory from the start. That is a backend, not a borrowed function.
+It could still pay if arrays lived in WebAssembly's memory from the start. For that we would have to write a whole backend, and not borrow one function.
 """
 
 nbNote(&"""
 The step [What to borrow](../../roadmap/) opens with this list, and ends with a few questions for Pietro. In short:
 
-1. **A matrix product on C** takes {percent(1.0 - lentMs("c", "10 64 100", "openblas ownExp") / lentMs("c", "10 64 100", plainWay))} to {percent(1.0 - lentMs("c", "10 64 100000", "openblas ownExp") / lentMs("c", "10 64 100000", plainWay))} off a fit with ten classes, and nothing off one with two.
-2. **A faster `exp` on C** takes {percent(1.0 - lentMs("c", digits, "ownProduct libmvec") / lentMs("c", digits, plainWay))} to {percent(1.0 - lentMs("c", "10 64 100000", "ownProduct libmvec") / lentMs("c", "10 64 100000", plainWay))} off the two largest, and need not be borrowed: a loop in plain Nim gives about half of that, within a unit in the last place.
+1. **A matrix product on C** takes {percent(1.0 - lentMs("c", "10 64 100", "openblas ownExp") / lentMs("c", "10 64 100", plainWay))} to {percent(1.0 - lentMs("c", "10 64 100000", "openblas ownExp") / lentMs("c", "10 64 100000", plainWay))} off a fit with ten classes, and at best {percent(1.0 - lentMs("c", "2 20 1000", "openblas ownExp") / lentMs("c", "2 20 1000", plainWay))} off one with two.
+2. **A faster `exp` on C** takes {percent(1.0 - lentMs("c", digits, "ownProduct libmvec") / lentMs("c", digits, plainWay))} to {percent(1.0 - lentMs("c", "10 64 100000", "ownProduct libmvec") / lentMs("c", "10 64 100000", plainWay))} off the fits of the digits and of 100,000 rows with ten classes, and need not be borrowed: a loop in plain Nim gives about half of that, within a unit in the last place.
 3. **In a browser, nothing**, for this program.
 4. **Not measured here**: decompositions (SVD, eigenvalues), which other models of scikit-learn stand on. They may matter more than all of this.
 """, nkQuestion, "For the decision on borrowing")
@@ -254,14 +256,14 @@ let shortMax = share("c_after", digits, "rMax")
 nbText: &"""
 ## What else the stopwatch saw
 
-- **The largest of a short row is slow on C.** `max(z, axis = 1)` over rows of ten is {percent(shortMax)} of the digits' fit, though it only compares numbers. It is ours to fix, and is now on the [roadmap](../../roadmap/).
-- **On a hundred rows with two classes, the optimiser and the way to each loop are most of the fit.** Its arrays have 21 numbers. [The price of a small array](../the-price-of-a-small-array/) is what one pays there.
-- **`float32` and whole numbers in JavaScript** still go through the calls. Their products were not measured here.
+- **The largest of a short row is slow on C.** `max(z, axis = 1)` over rows of ten is {percent(shortMax)} of the digits' fit, though it only compares numbers. The loop is narry's own, so no borrowed code would help. To make it faster is now on the [roadmap](../../roadmap/).
+- **On a hundred rows with two classes, the optimiser and the work between the loops are most of the fit.** The optimiser's arrays have 21 numbers there. [The price of a small array](../the-price-of-a-small-array/) is what one pays there.
+- **`float32` and whole numbers in JavaScript** still go through the calls to `plain`. Their products were not measured here.
 
 ## What was checked, and what was not
 
-- All the tests, on Nim, on Nimony and in JavaScript, after both changes, also with a backend from outside.
-- Each time is the fastest of up to twenty runs in each of two passes, on one virtual machine. Times on another will differ; the ratios should move less.
+- We ran all the tests after both changes, on Nim, on Nimony (the new implementation of Nim) and in JavaScript, and also with a backend that is not part of the library.
+- Each time of a whole fit in the first table, and each of scikit-learn's, is the fastest of up to twenty runs in each of two passes. The others are the fastest of up to twenty runs. All are from one virtual machine. Times on another will differ; the ratios should move less.
 - JavaScript is Node 22, the engine of Chrome. Firefox and Safari have other limits, and were not tried.
 - Nimony was not timed.
 - All the rows were `float64` and full. scikit-learn also takes sparse rows, where the product is another function.

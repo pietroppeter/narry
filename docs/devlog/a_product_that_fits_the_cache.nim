@@ -31,7 +31,7 @@ for way in Way: doAssert ended(way).products == 512
 nbNote(&"""
 Times are nanoseconds for one multiplication and its addition, on one thread, for two square tables of `float64` with a side of 1000.
 
-- **Our product was already good to the cache.** It takes {ns("ours")} ns. The full recipe, on the same instructions, takes {ns("blocksOfTwo")}: {100 - parseInt(speed("ours", "blocksOfTwo"))}% less.
+- **Our product was already good to the cache.** Ours is the one of narry, an array library for Nim. It takes {ns("ours")} ns. The full recipe of this post, with tiles, blocks and copies, takes, with the instructions narry uses, {ns("blocksOfTwo")}: {100 - parseInt(speed("ours", "blocksOfTwo"))}% less.
 - **What we lack is width.** narry multiplies two numbers at a time. The same recipe with four at a time takes {ns("blocksOfFour")} ns, and with eight {ns("blocksOfEight")}: {times("ours", "blocksOfEight")} times faster than ours.
 - **All of that keeps every bit of the answer.** We expected blocks to change the last digits. They need not, if each block goes on from where the one before stopped.
 - **One more step changes the digits.** With an instruction that multiplies and adds with one rounding, it takes {ns("fusedEight")} ns. That is as fast as Arraymancer's ({ns("laserEight")}), and {speed("fusedEight", "numpy")}% of the speed of NumPy's ({ns("numpy")}).
@@ -39,18 +39,18 @@ Times are nanoseconds for one multiplication and its addition, on one thread, fo
 """, nkDone, "What we found")
 
 nbText: """
-[Arraymancer is now a backend](../arraymancer-as-a-backend/) of narry, and its matrix product is the reason to choose it. Mamy Ratsimbazafy wrote that product, in Nim, for a library called
-[Laser](https://github.com/mratsim/laser). Pietro asked for a side quest to celebrate it. This is also the one that *Are smaller strides faster?* had [proposed](../are-smaller-strides-faster/): multiply in tiles that fit the cache.
+[Arraymancer is now a backend](../arraymancer-as-a-backend/) of narry: an older array library for Nim, it can hold narry's arrays and compute with them. Its matrix product is the reason to choose it. Mamy Ratsimbazafy wrote that product, in Nim, for a library called
+[Laser](https://github.com/mratsim/laser). Pietro asked for a side quest to celebrate it. An earlier post, *Are smaller strides faster?*, had [proposed](../are-smaller-strides-faster/) the same subject: multiply in tiles that fit the cache.
 
 In 2020 Mamy [wrote](https://github.com/mratsim/Arraymancer/issues/422):
 
 > Regarding performance, you don't need Assembly to reach BLAS performance, but you do need to know your CPU and memory.
 
-BLAS is the family of libraries that NumPy borrows its product from. So this post gets to know both, the memory first. We start from the definition of a product and change one thing at a time. The ideas are Kazushige Goto's and Robert van de Geijn's, then BLIS's and Laser's. The code is ours, written for this page.
+BLAS is the family of libraries that NumPy borrows its product from. So this post gets to know both, the memory first. We start from the definition of a product and change one thing at a time. The ideas are Kazushige Goto's and Robert van de Geijn's, then those of BLIS, another library of that family, and Laser's. The code is ours, written for this page.
 
 ## The definition
 
-A number of the answer `z` is a row of `x` times a column of `y`: multiply them pair by pair, and add.
+A number of the answer `z` is a row of `x` times a column of `y`: multiply them pair by pair, and add. In the code `x` has `n` rows and `k` columns, `y` has `k` and `m`. Each table is one long row of numbers in memory, so `x[r * k + i]` is number `i` of row `r`.
 """ & codeOf("product.nim", "byColumns") & &"""
 Two tables with a side of 1000 need a billion multiplications. This way takes {ns("byColumns")} ns for each, so {ns(t("byColumns"))} seconds in all.
 
@@ -89,9 +89,9 @@ All three make the same 512 multiplications.
 
 The second way only exchanges two loops:
 """ & codeOf("product.nim", "byRows") & &"""
-Nothing goes down a column any more. It takes {ns("byRows")} ns, and {ns("byRows", "1024")} with a side of 1024: the trap is gone. There is a second gain. The inner loop does the same thing to numbers in a row, so the C compiler makes it work on two at a time.
+Nothing goes down a column any more. This way takes {ns("byRows")} ns, and {ns("byRows", "1024")} with a side of 1024: the trap is gone. There is a second gain. The inner loop does the same thing to numbers in a row, so the C compiler makes it work on two at a time.
 
-narry's product is this one with two improvements, from [Every loop over plain rows](../every-loop-over-plain-rows/). It takes four numbers of `x` in one walk, so `z` is read and written a quarter as often. And it goes through `y` 64 rows at a time, which stay in the cache. It takes **{ns("ours")} ns**.
+narry's product is this one with two improvements, from [Every loop over plain rows](../every-loop-over-plain-rows/). It takes four numbers of `x` in one walk along a row of `z`, so `z` is read and written a quarter as often. And it goes through `y` 64 rows at a time, which stay in the cache. It takes **{ns("ours")} ns**.
 
 ## A tile in the registers
 
@@ -99,7 +99,7 @@ Now the third way. The numbers a processor computes with are in its **registers*
 
 Instead, take a small tile of `z` into the registers. Keep it there for hundreds of steps, and put it back once. Each step multiplies a few numbers of `x`, down, with a few of `y`, across. That small product is the **kernel**, and everything else exists to feed it:
 """ & codeOf("product.nim", "kernel") & """
-How large should the tile be? As large as the registers allow, with a few left for the numbers of `x` and `y`. Laser has this calculation in [a long comment](https://github.com/mratsim/laser/blob/master/laser/primitives/matrix_multiplication/gemm_tiling.nim), and it is a good place to learn it.
+How large should the tile be? As large as the registers allow, with a few left for the numbers of `x` and `y`. Laser has this calculation in [a long comment](https://github.com/mratsim/laser/blob/master/laser/primitives/matrix_multiplication/gemm_tiling.nim), and it is a good place to learn it. The tile of the code above has 4 rows and 8 columns.
 
 ## Blocks
 
@@ -109,7 +109,7 @@ So the steps are cut in blocks of 256. A slice of 256 by 8 numbers takes 16 KB, 
 
 ## Copies
 
-One trouble is left. A slice of `y` is a few numbers here, then a few numbers a whole row further. With a side of 1024 those places compete for [the same shelves of the cache](../are-smaller-strides-faster/), and push each other out.
+One trouble is left. In memory, a slice of `y` is a few numbers here, then a few numbers a whole row further. A cache is divided into shelves, and the place of a line in memory decides its shelf. With a side of 1024, a power of two, the rows of `y` start at places that share a few shelves. So the lines of a slice compete for [the same shelves of the cache](../are-smaller-strides-faster/), and push each other out.
 
 The answer sounds wasteful: copy the block first, in the order in which the kernel will read it.
 """
@@ -134,7 +134,7 @@ To see blocks and copies by themselves, we timed one kernel without either, then
 | with blocks | {ns("blocksInPlace", "400")} | {ns("blocksInPlace")} | **{ns("blocksInPlace", "1024")}** | {ns("blocksInPlace", "2000")} |
 | with blocks and copies | {ns("blocksOfFour", "400")} | {ns("blocksOfFour")} | **{ns("blocksOfFour", "1024")}** | {ns("blocksOfFour", "2000")} |
 
-On ordinary sizes blocks alone bring almost nothing here, and the copies {100 - parseInt(speed("blocksInPlace", "blocksOfFour"))}% at side 1000. At 1024 they bring {times("onlyKernel", "blocksOfFour", "1024")} times. This processor has a large second cache, 2 MB for each core, and guesses well what will be read next. On a smaller one, blocks should matter more.
+Lower is better. At side 1000 blocks alone take off {100 - parseInt(speed("onlyKernel", "blocksInPlace"))}% of the time, at side 2000 {100 - parseInt(speed("onlyKernel", "blocksInPlace", "2000"))}%. The copies take off another {100 - parseInt(speed("blocksInPlace", "blocksOfFour"))}% at side 1000. At 1024 blocks and copies together make the product {times("onlyKernel", "blocksOfFour", "1024")} times faster. This processor guesses well what will be read next and fetches it early, so the program waits less often for a line. It also has a large second cache, 2 MB for each core. On a smaller one, blocks should matter more.
 
 Cachegrind counts instead of timing. These are millions of lines fetched into the first cache, for 125 million multiplications or a few more:
 
@@ -149,7 +149,7 @@ Cachegrind counts instead of timing. These are millions of lines fetched into th
 
 So the memory is solved. How much did that give us? Here is the full recipe, with the kernel in plain Nim as you saw it: {ns("plainBlocks")} ns. Ours takes {ns("ours")}.
 
-That was a surprise. The step that made our product six times faster had already found most of what the memory has to give. And yet NumPy is {times("ours", "numpy")} times faster than ours.
+That was a surprise. The step *Every loop over plain rows*, which made our product six times faster on C, had already removed most of the waiting for memory. And yet NumPy is {times("ours", "numpy")} times faster than ours.
 
 The rest is **width**. A register can hold more than one number, and one instruction multiplies all of them. How many depends on the processor:
 
@@ -159,23 +159,23 @@ The rest is **width**. A register can hold more than one number, and one instruc
 | 4 | AVX2 | most since 2013 |
 | 8 | AVX-512 | many for servers since 2017 |
 
-A program compiled for every processor may only use the first line. narry is such a program. NumPy's library, OpenBLAS, has a kernel for each kind of processor, and asks which one it is running on. Arraymancer does so too.
+A program compiled for every processor may only use the first row of the table. narry is such a program. NumPy's library, OpenBLAS, has a kernel for each kind of processor, and asks which one it is running on. Arraymancer does so too.
 
 ### Naming the registers
 
-Can the C compiler do it, when it is told which processor to compile for? Partly, and not reliably. Even for two numbers at a time, look at what the shape of the tile does to the plain kernel, at side 400:
+Can the C compiler find these wide instructions by itself, when it is told which processor to compile for? Partly, and not reliably. Even for two numbers at a time, look at what the shape of the tile does to the plain kernel, at side 400:
 
 | tile | 2 by 4 | 4 by 4 | 4 by 6 | 4 by 8 | 6 by 8 | 8 by 8 |
 |---|--:|--:|--:|--:|--:|--:|
 | ns | {ns("tile_2_4", "400")} | {ns("tile_4_4", "400")} | {ns("tile_4_6", "400")} | {ns("tile_4_8", "400")} | **{ns("tile_6_8", "400")}** | **{ns("tile_8_8", "400")}** |
 
-Two more rows, and it is {times("tile_6_8", "tile_4_8", "400")} times slower: gcc no longer keeps the tile in registers. Mamy gave [the reason](https://www.mail-archive.com/nim-general@lists.nim-lang.org/msg04109.html) for writing the instructions by hand on the Nim forum: "I use intrinsics because the compiler cannot derive the best schedule".
+Two more rows, and it is {times("tile_6_8", "tile_4_8", "400")} times slower: gcc no longer keeps the tile in registers. Mamy gave [the reason](https://www.mail-archive.com/nim-general@lists.nim-lang.org/msg04109.html) for writing the instructions by hand on the Nim forum: "I use intrinsics because the compiler cannot derive the best schedule". An intrinsic is a function that stands for one instruction of the processor.
 
-Laser's kernels are written by a Nim macro. It is given the names of a processor's instructions, and [writes the kernel](https://github.com/mratsim/laser/blob/master/laser/primitives/matrix_multiplication/gemm_ukernel_generator.nim) when the program is compiled, with one variable for each register. Seven processor families fit in seven short files.
+Laser's kernels are written by a Nim macro. It is given the names of a processor's instructions, and [writes the kernel](https://github.com/mratsim/laser/blob/master/laser/primitives/matrix_multiplication/gemm_ukernel_generator.nim) when the program is compiled, with one variable for each register. Seven processor families fit in seven short files, each with the names for one family.
 
-We tried something in between. gcc and clang have a type for a few numbers that are computed together, on any processor. A tile is then a small table of those, and `target` says which processor a kernel is for:
+We tried something in between. gcc and clang have a type for a few numbers that are computed together, on any processor. A tile is then a small table of those, and `target` says which processor a kernel is for. In the code, `V` is the type of a register and `lanes` how many numbers it holds. `take` brings `lanes` numbers from memory into a register, `put` writes them back, and `addTimes(t, a, b)` adds `a` times `b` to `t`:
 """ & codeOf("lanes.nim", "kernelOf") & &"""
-A program can ask the processor before it calls a kernel. So it needs no flag, and still runs everywhere.
+A program can ask the processor before it calls a kernel. So the program needs no compiler option that names a processor, and still runs everywhere. The tiles are 4 by 4 with two numbers at a time, 6 by 8 with four and 12 by 16 with eight. With two at a time the product takes {ns("blocksOfTwo")} ns, about what the kernel in plain Nim takes.
 """
 
 nbSvg(ladder(@[
@@ -192,7 +192,7 @@ nbSvg(ladder(@[
   "**Nanoseconds for one multiplication and its addition, side 1000, one thread.** The blue bars give the same bits as ours. The yellow one does not.")
 
 nbText: &"""
-Beside the professionals, each with the same instructions:
+Here is our kernel beside the professionals, with the same instructions. *One rounding* is the instruction that multiplies and adds at once, which the section *The last digits* explains:
 
 | ns, one rounding | side 100 | 400 | 1000 | 2000 |
 |---|--:|--:|--:|--:|
@@ -203,27 +203,27 @@ Beside the professionals, each with the same instructions:
 | Arraymancer, 8 | {ns("laserEight", "100")} | {ns("laserEight", "400")} | {ns("laserEight")} | {ns("laserEight", "2000")} |
 | NumPy, 8 | {ns("numpy", "100")} | {ns("numpy", "400")} | {ns("numpy")} | {ns("numpy", "2000")} |
 
-In the same discussion Mamy wrote that "you can capture 80% of the speed by doing 1D/2D/3D tiling + vectorization". This page got {speed("fusedEight", "numpy")}% at side 1000, in about 200 lines. The rest is the craft of a few people over twenty years. Laser fetches numbers before they are needed, which ours does not. Its README measured 97% to 102% of OpenBLAS on its author's machine.
+In the discussion of 2020 quoted at the start, Mamy also wrote that "you can capture 80% of the speed by doing 1D/2D/3D tiling + vectorization". This page got {speed("fusedEight", "numpy")}% at side 1000, in about 200 lines. The rest is the craft of a few people over twenty years. Laser fetches numbers before they are needed, which ours does not. Laser's README measured 97% to 102% of OpenBLAS on its author's machine.
 Here Arraymancer reaches {speed("laserEight", "numpy")}%, on a processor that came years later, with a newer OpenBLAS.
 
 ## The last digits
 
-Adding floats in another order gives another last digit. Laser starts every tile from zero, and adds it to the answer at the end of a block. So with 1000 steps in blocks of 256, four sums are added, instead of one sum from the first number to the last.
+Adding floats in another order can give another last digit. Laser starts every tile from zero, and adds it to the answer at the end of a block. So with 1000 steps in blocks of 256, four sums are added, instead of one sum from the first number to the last.
 
 Our kernel takes the tile out of `z` first, and goes on from there. Each number of the answer is then added from the first product to the last, exactly as in the definition. The blocks change when a product is added, and never the order.
 
-We checked it on Nim, on Nimony and in JavaScript. On seven shapes, with sides that fit the blocks and sides that do not, every way gives the bits of `matmul`:
+We checked it on Nim, on Nimony (another compiler for Nim) and in JavaScript. On seven shapes, with sides that fit the blocks and sides that do not, every way gives the bits of `matmul`, narry's own product. The ways are the ones of this post without the single rounding: eight on C, and the three in plain Nim elsewhere.
 """
 nbText: "```text\n" & readFile(here / "targets.txt").strip & "\n```"
 
 nbText: &"""
 One thing does change them. Processors with AVX2 can also multiply and add in one instruction, with one rounding instead of two. It is more exact and faster, and its answer is not the one of a processor that rounds twice. narry [turns it off](../complex-numbers/), so that the same program gives the same numbers on every machine.
-At side 1000 that costs {times("blocksOfEight", "fusedEight")} times on this product.
+At side 1000 the product of this post, with eight numbers at a time, takes {times("blocksOfEight", "fusedEight")} times as long without that instruction.
 
 ## Where it does not help
 
 - **In JavaScript.** At side 400 the full recipe takes {ns("js_plainBlocks", "400")} ns, by rows {ns("js_byRows", "400")}, and ours {ns("js_ours", "400")}. JavaScript multiplies one number at a time, and that is what it waits for. At side 10 the copies make it {times("js_plainBlocks", "js_ours", "10")} times slower than ours.
-- **On thin tables, less.** The digits' [logistic regression](../where-a-fit-spends-its-time/) multiplies 1797 by 64 with 64 by 10. Ours takes {ns("ours", "1797x64x10")} ns there, eight at a time {ns("blocksOfEight", "1797x64x10")}, four at a time {ns("blocksOfFour", "1797x64x10")}, and NumPy {ns("numpy", "1797x64x10")}. Ten columns do not fill a tile of sixteen.
+- **On thin tables, less.** The [logistic regression](../where-a-fit-spends-its-time/) that learns to read 1797 handwritten digits multiplies a table of 1797 by 64 with one of 64 by 10. Ours takes {ns("ours", "1797x64x10")} ns there, eight at a time {ns("blocksOfEight", "1797x64x10")}, four at a time {ns("blocksOfFour", "1797x64x10")}, and NumPy {ns("numpy", "1797x64x10")}. Ten columns do not fill a tile of sixteen.
 
 ## What was checked, and what was not
 
@@ -235,11 +235,11 @@ At side 1000 that costs {times("blocksOfEight", "fusedEight")} times on this pro
 
 ## What this taught narry
 
-- **A step for the product is on the [roadmap](../../roadmap/):** *A matrix product as wide as the processor*. It could make large products of `float64` about {times("ours", "blocksOfFour")} times faster with AVX2, and {times("ours", "blocksOfEight")} times with AVX-512, with the same bits.
+- **A step for the product is on the [roadmap](../../roadmap/):** *A matrix product as wide as the processor*. It could make large products of `float64` about {times("ours", "blocksOfFour")} times faster with AVX2, and {times("ours", "blocksOfEight")} times with AVX-512, and give the same bits as today.
 - **What it would cost:** about 200 lines, with a kernel for each width and one for `float32`. A question to the processor when the program runs. A second way through the code, only for gcc and clang. And a rule for when a product is too small or too thin.
-- **A choice inside it:** one rounding would add another {times("blocksOfEight", "fusedEight")} times, and the last digits would depend on the processor. We suggest keeping the bits. Who wants the most speed has Arraymancer's backend.
-- **It matters for [What to borrow](../../roadmap/).** Plain Nim can take more of the product than we thought, so a borrowed BLAS has less to add.
-- **A guideline for [side quests](../../about-side-quests/):** to say why something is slow, change one thing and keep the rest. We were about to thank the cache for what the registers did.
+- **A choice inside it:** one rounding would make it another {times("blocksOfEight", "fusedEight")} times faster, and the last digits would depend on the processor. We suggest keeping the bits. Who wants the most speed has Arraymancer's backend.
+- **It matters for [What to borrow](../../roadmap/),** the step that decides which fast code narry takes from other libraries. A product written in Nim, without assembly, gets closer to the speed of a BLAS than we thought, so a borrowed one has less to add.
+- **A guideline for [side quests](../../about-side-quests/):** to say why something is slow, change one thing and keep the rest. With four numbers at a time the full recipe is {times("ours", "blocksOfFour")} times faster than ours, but the kernel alone, without blocks or copies, is already {times("ours", "onlyKernel")} times faster. We were about to thank the cache for what the registers did.
 
 Three side quests are proposed:
 

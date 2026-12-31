@@ -1,4 +1,4 @@
-## devlog: 25 Dec 2026 G build.13 | A write that is not lost | Masks, lists of positions and the ellipsis are between narry's brackets; and `a[mask] += 1`, which plain Nim would throw away without a word, changes the array.
+## devlog: 25 Dec 2026 G build.13 | A write that is not lost | Masks, lists of positions and the ellipsis can stand between narry's brackets; and `a[mask] += 1`, which plain Nim would throw away without a word, changes the array.
 ## kind: build
 import std/[strutils, strformat, tables, os]
 import nimib
@@ -47,22 +47,46 @@ for line in readFile(dataDir / "referee.txt").splitLines:
 let newCases = parseInt(cases) - parseInt(casesBefore)
 let slower = int(best["after big[k]"] / best["numpy big[k]"] + 0.5)
 
+const placesThatDay = """
+```nim
+proc places(p: Picked): Array {.canFail.} =
+  ## Where the items picked are, counted along the axes picked from as if they were one. For a
+  ## mask, where it is true: the one thing here that needs the numbers.
+  if isMask(p.by[0]): return nonzero(reshape(p.by[0], @[-1]))[0]
+  if p.by.len == 1: return p.by[0]
+  # in pairs: they broadcast together. `take` from 0, 1, 2, ... counts a negative position from
+  # the end and refuses one out of its own axis, also on a backend that computes later
+  let s = shape(p.part)
+  result = p.by[0]
+  var k = 0
+  for by in p.by:
+    let n = s[p.at + k]
+    let own = take(arange(n, backend = by.backend), by, axis = 0)
+    if k == 0: result = own
+    else: result = add(multiply(result, filled(dtInt64, @[], scalar(n), by.backend)), own)
+    k = k + 1
+```
+"""
+  ## `places` of brackets.nim as it was when this post was written (commit 9bbabae); it has changed since.
+
 nbText: &"""
 An array can now stand between the brackets of another: a mask of bools, or a list of positions.
 The research post [An array between the brackets](../indexing-with-masks/) said what each should
-mean, and this step builds it. It also builds the ellipsis, `…`.
+mean, and this step builds it. It also builds the ellipsis, `…`, which stands for every axis that is not named (NumPy's `...`).
 
 ## The findings, first
 
-- **`a[mask] += 1` changes `a`**, on Nim 2, on Nimony and on JavaScript. What a mask reads is a copy, so
+- **`a[mask] += 1` changes `a`**, on Nim 2, on Nimony (the compiler of the next Nim, in the making) and on JavaScript. What a mask reads is a copy, so
   in plain Nim the 1 would be added to the copy and lost. `+=` now looks at how its left side is
   written, and writes the part back.
 - **What cannot be written back is an error.** `a[mask][0] = 1` runs in NumPy and changes nothing. Here
   it fails, with a message.
-- **A backend that only records takes masks too.** `a[a < 0] = 0` becomes a choice for every item, and the
-  recording goes on. That needed one new rule: a part read before the write cannot be used after it.
-- The referee has {newCases} new cases, {cases} in all. The CPU backend gives NumPy's values on every one, and the
-  tape on the {tapeCases} it can answer: it takes no write at a place, but for one value through a mask.
+- **A backend that only records takes masks too.** A backend is what holds an array's numbers and computes with them. The one called the tape
+  writes operations down and computes them later. There `a[a < 0] = 0` becomes a choice for every item, 0 or the item itself, and the
+  recording goes on. That needed one new rule: on the tape, a part of `a` that was read before the write
+  cannot be used after it, because it would still show the old numbers.
+- The referee, our test that compares narry with stored answers of NumPy, has {newCases} new cases, {cases} in all. The CPU backend gives NumPy's values on every one, and the
+  tape on the {tapeCases} it can answer. The others need something the tape lacks, such as a write at a list of positions. Into a part of an array, the tape takes only writes through a mask: one value for every true, or an update such as `a[mask] *= 2`.
 - **It is not fast yet.** Reading a million numbers through a mask takes {slower} times what NumPy takes.
 
 ## What you can type now
@@ -78,8 +102,8 @@ nbCode:
   echo z
 
 nbText: """
-In a table each array speaks of its own axis. Two lists can go **in pairs**, the first of
-one with the first of the other, or make a **block**, every row with every column. Each has its name.
+In a table, each array between the brackets picks along the axis where it stands. Two lists can go **in pairs**, the first of
+one with the first of the other, or make a **block**, every row with every column. Each has its own function, `pointsAt` for pairs and `blockAt` for a block.
 """
 
 nbCode:
@@ -96,8 +120,8 @@ nbFigure "The three items that `t.pointsAt(rows, cols)` reads are marked: one in
   draw(t, mark = picked)
 
 nbText: """
-Twenty formulas of scikit-learn and SciPy that waited for this are now in `formulas/`, with NumPy's
-values. This one adapts the size of each step of a descent, in scikit-learn's `t-SNE`:
+Twenty formulas of scikit-learn and SciPy that needed an array between the brackets are now in `formulas/`, and are tested against NumPy's
+values. This one is from scikit-learn's `t-SNE`, which goes down a slope step by step. It makes the steps larger for some numbers (`inc`) and smaller for the others (`dec`). The mark `canFail` says that a procedure can raise an error:
 """ & source("formulas/formulas.nim", "proc stepGains", "# formula:")
 
 nbText: """
@@ -124,35 +148,36 @@ nbMermaid("""flowchart TD
 """, "The first question is answered when the program is compiled, the second when it runs.")
 
 nbText: """
-On Nim 2 that is a macro. It gets the left side after the compiler has given it types, when
-`a[m]` has become the call `index(a, [toIndex(m)])`:
+On Nim 2 a macro does that, a procedure that the compiler runs on a piece of the program and that gives back another piece. This one is called `updating`. It gets the left side after the compiler has given it types, when
+`a[m]` has become the call `index(a, [toIndex(m)])`. With brackets on the left it writes a call to `updatePart`, and without them a call to `inPlace`, which changes the array it is given:
 """ & source("src/narry/compat/inplace.nim", "  macro updating", "  template `+=`")
 
 nbText: """
-Every operator is a template of one line that calls it: `updating(x1, x2, bAdd)`. Its
+Every operator in place, such as `+=`, is a template of one line that calls this macro: `updating(x1, x2, bAdd)`. The macro's
 arguments are `typed`, so it runs once the compiler knows what everything is: before that, `a[m]` could be
-an item of a `seq`.
+an item of a `seq` of arrays, which is not a copy and must not go to `updatePart`.
 
-What it calls is a plain procedure. It answers the second question, and does what
-Python does. The mask is worked out once, and the part is read once and written once:
+`updatePart` is a plain procedure. It answers the second question of the diagram, whether an array is among the indices (`picksItems`). If one is, it does what
+Python does: `index` reads the part, `apply` computes, and `assign` writes the part back. The mask is worked out once, and the part is read once and written once:
 """ & source("src/narry/operators.nim", "  if not picksItems(indices): inPlace(op, index(a, indices), x2)", "proc updatePart")
 
 nbText: """
-The middle line is for a backend that records, and comes below.
+`checked` makes sure that the answer has the right shape, and a dtype that can be written back. The middle line, with `isRecorded`, is for a backend that records, and is explained [below](#on-a-backend-that-records).
 
 ### The same on Nimony
 
-At our pin a macro on Nimony is not safe in a library (the page [Nim 2 and Nimony](../../two-compilers/)
-says why), so there it is a **plugin**: a small program that the compiler runs, which gets a
-piece of the program and gives back another. The research had only seen that a plugin can tell the
-brackets. That it could rewrite them was the open question, so it was tried first. It can:
+In the version of Nimony that we use, a macro is not safe in a library: the code that a macro gives back passes through a file, one for each macro,
+so two modules that are compiled at the same time can get each other's code (the page [Nim 2 and Nimony](../../two-compilers/)
+says more). So there it is a **plugin**: a small program that the compiler runs, which gets a
+piece of the program and gives back another. The research had only seen that a plugin can tell whether
+the left side has brackets. Whether it could also rewrite them was the open question, so we tried that first. It can. This is the plugin, which writes the same two calls as the macro:
 """ & source("src/narry/compat/plugins/update.nim", "proc transform", "saveTree")
 
 nbText: """
-Two things had to be found out. A plugin called from inside a template runs too early,
-before there is a left side to look at, so the plugin has to be the operator itself. And a plugin is
-not told the name it was called by, so `+=` and `-=` look alike to it. A parameter that nobody
-writes tells them apart:
+Two things had to be found out. A plugin called from inside a template runs too early, when the template is
+declared: it sees the names of the template's parameters, and not the left side that a program wrote. So the plugin has to be the operator itself. And a plugin is
+not told the name it was called by, so `+=` and `-=` look alike to it. A last parameter with a default value, which a program never
+writes, tells them apart:
 
 ```nim
 template `+=`*(x1: Array; x2: Array; op: BinaryOp = bAdd): untyped {.plugin: "plugins/update".}
@@ -163,8 +188,11 @@ template `-=`*(x1: Array; x2: Array; op: BinaryOp = bSubtract): untyped {.plugin
 
 `a[m][0] = 1` has two pairs of brackets. The second writes into what the first gave, a copy. NumPy
 runs it, and nothing happens. It is a well known surprise there. Here every array on the way to a write
-goes through a check, put there by the same macro:
-""" & source("src/narry/brackets.nim", "  if picksItems(indices):", "# ---- Writing")
+goes through a check, which fails if an array was between the brackets. In `a[m][0] = 1` that array on the way is `a[m]`. The macro `updating`, and another one for
+writes with `=`, put a call to this check around each such array when the program is compiled:
+""" & source("src/narry/brackets.nim", "  if picksItems(indices):", "# ----")
+
+nbText: "In the examples, `refuses` answers whether a statement fails, and `fails`, further down, whether an expression does:"
 
 nbCode:
   let a = arange(6)
@@ -175,7 +203,7 @@ nbCode:
   echo a
 
 nbText: """
-The macro looks through the library's functions that give a view, such as `reshape` and `.T`. It
+In the second line the copy is inside a call to `reshape`. The macro has a list, written by hand, of the library's functions that can give a view, such as `reshape` and `.T`, and looks at their argument too. It
 cannot look inside a procedure of your own:
 """
 
@@ -193,57 +221,67 @@ array of its own.
 nbText: """
 ## Where the items are
 
-Reading is `take`, which the library had: the items at a list of positions, along one axis. So every
-array between the brackets is turned into one list of positions:
-""" & source("src/narry/brackets.nim", "proc places", "proc read")
+To read the picked items we use `take`, which the library had: it gives the items at a list of positions, along one axis. So `places` turns every
+array between the brackets into one list of positions. In it, `p.by` holds the arrays between the brackets, and `p.part` the array they pick from:
+""" & placesThatDay
 
 nbText: """
-- **A mask** becomes the places where it is true. Counting them needs the numbers.
+- **A mask** becomes the places where it is true. To find them, the numbers of the mask must have been computed.
 - **One list** is already what `take` wants.
-- **Lists in pairs** pick from several axes. Those axes are read as one, long axis, and each pair
-  becomes one position on it: row times the number of columns, plus column. The `take` from `arange(n)` looks odd.
-  It turns -1 into the last position, and refuses a position out of its own axis, which the
-  sum alone would let through as a wrong item of another row.
+- **Lists in pairs** pick from several axes. Those axes are read as one long axis, and each pair
+  becomes one position on it: row times the number of columns, plus column. The `take` from `arange(n)` looks odd, and is there for two reasons.
+  It turns -1 into the last position, and it refuses a position that is outside its own axis. Without it, column 5 of a table with four columns
+  would become column 1 of the next row. On a backend that computes later, the refusal comes when it computes.
+- **A block** is made into pairs first, each row beside every column.
 
-Writing at positions had no request, so there is a new one, `scatter`, the opposite of `take`. One
-value through a mask needs no list at all. It has a request of its own, `writeWhere`, and the
-reason is the next section.
+The library asks a backend for its work through a short list of operations, which we call requests. None of them wrote at a list of positions, so there is a new one, `scatter`, the opposite of `take`. One
+value through a mask needs no list of positions at all. It has a request of its own, `writeWhere`, because a backend that
+records can answer that one, as the next section shows.
 
 ## On a backend that records
 
-The tape writes down each operation and computes later. It has no memory to write into. But
+The tape (`bkTape`) writes down each operation and computes later. It has no memory to write into. But
 `a[mask] = 0` can be said without a write: from now on, `a` is `where(mask, 0, a)`. The shape does
-not depend on the numbers, so nothing has to run:
-"""
+not depend on the numbers, so nothing has to run. This program and the next are shown with what they printed on the day of this post, because the tape has changed since:
 
-nbCode:
-  let r = asarray(@[1.0, -2.0, 3.0], backend = bkTape)
-  let sameArray = r
-  r[r < 0] = 0
-  r[r > 0] *= 2
-  echo sameArray                         # every name of the array sees it
-  echo refuses((r[@[0]] = 1.0))          # positions are not written on the tape
+```nim
+let r = asarray(@[1.0, -2.0, 3.0], backend = bkTape)
+let sameArray = r
+r[r < 0] = 0
+r[r > 0] *= 2
+echo sameArray                         # every name of the array sees it
+echo refuses((r[@[0]] = 1.0))          # positions are not written on the tape
+```
 
-nbText: """
-`r[r > 0] *= 2` is the middle line of `updatePart`: double everything, then choose.
+```text
+[2.0, 0.0, 6.0]
+true
+```
+
+`r[r > 0] *= 2` takes the middle line of `updatePart`: it doubles every item, then chooses between the doubled one and the old one.
 
 One thing went wrong while building it. On the CPU backend a part of an array is a view, so it sees a later
-write. On the tape a part was recorded before the write, and showed the old numbers: one program, two
-answers. The tape now counts the writes, and an array remembers how many there were when it was read:
+write. On the tape a part that was recorded before the write showed the old numbers, so one program had two
+answers. The tape now counts the writes, and an array remembers how many there were when it was read. If the two numbers differ (`a.seen` and `a.marks.writes`), using the part fails:
 """ & source("docs/devlog/data/a_write_that_is_not_lost/tape_that_day.nim", "proc refuseStale", "proc leafStep")
 
-nbCode:
-  let first = r[0 .. 1]
-  r[r > 5] = 0
-  echo fails(first + 1), " ", r[0 .. 1]  # the old part fails; read again, it is right
-
 nbText: &"""
+```nim
+let first = r[0 .. 1]
+r[r > 5] = 0
+echo fails(first + 1), " ", r[0 .. 1]  # the old part fails; read again, it is right
+```
+
+```text
+true [2.0, 0.0]
+```
+
 Reading through a mask, `r[r > 0]`, does need the numbers: its length is how many are true. The tape
-runs what it has, counts, and goes on recording, as `nonzero` already did.
+runs what it has recorded, counts, and goes on recording, as `nonzero` already did.
 
 ## How long it takes
 
-A million `float64` on C, in milliseconds, the best of two runs of seven rounds each:
+A million `float64` on C, in milliseconds (less is better), the best of two runs of seven rounds each. `big` and `w` are arrays of a million numbers, `k` is the mask `big < 0`, and `p` a list of positions:
 
 | | narry | NumPy |
 |---|---:|---:|
@@ -255,11 +293,11 @@ A million `float64` on C, in milliseconds, the best of two runs of seven rounds 
 | `big[p]`, a million positions in random order | {item1e6("after", "big[p]")} | {item1e6("numpy", "big[p]")} |
 | `w[p] = big` | {item1e6("after", "w[p] = big")} | {item1e6("numpy", "w[p] = big")} |
 
-One value through a mask comes closest to NumPy, because `writeWhere` is one walk. What has to count is
-slow: the mask is read out of its backend, made into positions, and only then used. `w[k] += 1` does that
-twice. The numbers are in the step *Faster loops*, on the [Roadmap](../../roadmap/).
+One value through a mask comes closest to NumPy, because `writeWhere` goes over the array once. The two lines where a mask has to be turned into positions, `big[k]` and `w[k] += 1`, are
+slow: the mask is read out of its backend, made into a list of positions, and only then used. `w[k] += 1` does that
+twice, once to read and once to write. These numbers went into the plan of the step *Faster loops*, on the [Roadmap](../../roadmap/).
 
-The brackets that were there before cost about the same: `m[1, 2]` takes {small("after", "m[1, 2]")} ns, {small("before", "m[1, 2]")} before
+Indexing without an array between the brackets costs about what it did: `m[1, 2]` takes {small("after", "m[1, 2]")} ns, {small("before", "m[1, 2]")} before
 this step, and `m[1, _] = 3` takes {small("after", "m[1, _] = 3")}, {small("before", "m[1, _] = 3")} before. The machine is shared, and one run differed
 from the next by more than half on some lines.
 """
@@ -268,10 +306,10 @@ nbNote("""
 These were settled while you were away, as the research proposed. Each is in one or two procedures of
 `brackets.nim`, so a different answer is a small change.
 
-1. **Two lists of positions go in pairs**, as in NumPy: `t[rows, cols]`. The other way is a block, as in
-   Julia and R. It would live in `places` and `read`. A line copied from NumPy would then give another answer.
+1. **Two lists of positions go in pairs**, as in NumPy: `t[rows, cols]`, which worked when this was asked (the answer below changed it). The other way is a block, as in
+   Julia and R. The code for it would go in `places` and `read`. A line copied from NumPy would then give another answer.
 2. **Reading through a mask on the tape computes, and goes on.** The other way is to refuse, as JAX does
-   under `jit`. It is one line in `places`.
+   under `jit`, where it too records a function before running it. It is one line in the procedure `places`, the one for a mask.
 3. **The ellipsis is `…`**, one character, or `ellipsis` in letters. Only the two names would change.
 
 And the rule of this step: **a write changes the array or fails**
@@ -286,10 +324,10 @@ of this page is written the new way.
 nbText: """
 ## What was checked, and what was not
 
-- The referee compares reading and writing with NumPy's values, on both backends and on the three targets:
+- The referee compares reading and writing with NumPy's values, on both backends and on the three targets (Nim 2, Nimony, JavaScript):
   masks of one axis and of several, positions with repeats and negative ones, pairs, blocks and
   empty ones.
-- A test of its own holds the rest: that no write is lost with the array in a field, in a view, in
+- A test of its own (`tests/test_indexing.nim`) checks the rest: that no write is lost with the array in a field, in a view, in
   parentheses, behind a template or in a generic; that the mask is worked out once; that a
   refused write leaves the array as it was. It runs also with a backend that lives outside the library.
 - What NumPy allows and narry refuses is on purpose: `x[rows, _, cols]`, where NumPy puts the new axis
@@ -300,11 +338,11 @@ nbText: """
 
 - `a[mask]`, `a[positions]` and `…` are in the [User guide](../../guide/#a-mask-or-a-list-of-positions), with the
   reasons in its section on the syntax. The rows for the brackets are *done* on the [Coverage map](../../coverage/).
-- `capabilities` now says that boolean indexing is there.
-- A backend has two more requests, `writeWhere` and `scatter`, and one more capability ([Backends](../../backends/)).
-- A new function that can return a view goes on two lists, one for each compiler: a rule in
+- `capabilities`, where a program can ask what the library has, now says that boolean indexing is there.
+- A backend has two more requests, `writeWhere` and `scatter`, and one more capability, `capMasked`, with which it says that it answers `writeWhere` ([Backends](../../backends/)).
+- A new function that can return a view goes on two lists, one for each compiler, so that the macro and the plugin look at its argument: a rule in
   [AGENTS.md](../../agents/).
-- The side quest on missing values can start.
+- The side quest on missing values, a playful article beside the main work, needed masks between the brackets, and can start.
 
 ## Sources
 
@@ -312,7 +350,7 @@ nbText: """
 - NumPy's user guide on [indexing](https://numpy.org/doc/stable/user/basics.indexing.html), which says that what an array
   picks is a copy, and shows that a position named twice is updated once.
 - The Array API standard on [indexing](https://data-apis.org/array-api/latest/API_specification/indexing.html).
-- [NEP 21](https://numpy.org/neps/nep-0021-advanced-indexing.html), on the shapes that surprise.
+- [NEP 21](https://numpy.org/neps/nep-0021-advanced-indexing.html), a proposal for NumPy, on the shapes that surprise.
 - The formula above is from scikit-learn's [`_t_sne.py`](https://github.com/scikit-learn/scikit-learn/blob/main/sklearn/manifold/_t_sne.py).
 - NumPy's values and times are from NumPy itself; the scripts are in the footer.
 """

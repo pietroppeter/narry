@@ -8,17 +8,15 @@ import narry/draw
 
 nbInit
 nb.usePost()
-nb.builtWith("src/narry/draw.nim", "The drawing module itself, whole, as it is today.")
-nb.builtWith("tests/test_draw.nim", "Its tests, run on Nim, on Nimony and on JavaScript.")
+nb.builtWith("tests/test_draw.nim", "The tests of the drawing module, as they are today, run on Nim, on Nimony and on JavaScript.")
 
 let here = docsDir / "devlog" / "data" / "a_standard_way_to_draw_an_array"
-let source = docsDir.parentDir / "src" / "narry"
 let sizes = parseFile(here / "sizes.json")
 
 proc part(file, start: string): string =
-  ## The declaration of `file` (under src/narry) that starts with `start`, up to the next
-  ## blank line that is followed by a line without indentation: the code as it is today.
-  let lines = readFile(source / file).splitLines
+  ## The declaration of `file` (a copy in the data folder) that starts with `start`, up to the next
+  ## blank line that is followed by a line without indentation: the code as it was that day.
+  let lines = readFile(here / file).splitLines
   var i = 0
   while i < lines.len and not lines[i].startsWith(start): inc i
   doAssert i < lines.len, file & " has no line starting with " & start
@@ -37,7 +35,7 @@ proc code(file: string, starts: varargs[string]): string =
 proc between(file, first, last: string): string =
   ## A Nim fence with the lines of `file` from the one that holds `first` to the one that
   ## holds `last`.
-  let lines = readFile(source / file).splitLines
+  let lines = readFile(here / file).splitLines
   var i = 0
   while not lines[i].contains(first): inc i
   var j = i
@@ -45,18 +43,21 @@ proc between(file, first, last: string): string =
   "```nim\n" & lines[i .. j].join("\n").dedent & "\n```\n"
 
 proc kb(n: int): string = $((n + 512) div 1024) & " KB"
+let asked = parseFile(here / "asks.json")
+doAssert asked["c"]["asks"].getInt == asked["c"]["plain"].getInt
 let cGrowth = sizes["c"]["with"].getInt - sizes["c"]["without"].getInt
 let jsGrowth = sizes["js"]["with"].getInt - sizes["js"]["without"].getInt
 doAssert sizes["svg_length"]["c"].getInt == sizes["svg_length"]["js"].getInt and
          sizes["svg_length"]["c"].getInt == sizes["svg_length"]["nimony"].getInt
-let drawLines = readFile(source / "draw.nim").splitLines.len
+let drawLines = readFile(here / "draw_that_day.txt").strip.splitLines.len - 1   # without the line that says it is a copy
 
 nbText: &"""
 The side quest [Pictures of an array](../pictures-of-an-array/) drew a toy array as its
-memory, its strides and its shape. Pietro asked whether that could be a standard way to
+memory, its strides and its shape. Pietro, who started narry, asked whether that could be a standard way to
 draw an array, in the library and kept up to date with it, and chose to wait for the real
-array. The [reference CPU backend](../the-reference-cpu-backend/) brought it. This step
-lifts the drawing out of the posts and into narry.
+array: narry, the array library for Nim that this site is about, had none yet. The [reference CPU backend](../the-reference-cpu-backend/), the part of narry that
+keeps the numbers in the computer's memory and computes with them, brought it. With this
+piece of work the code that draws moves from the posts into the library.
 
 ## What was found
 
@@ -67,18 +68,18 @@ lifts the drawing out of the posts and into narry.
   reads and its strides as jumps. The first version of this step drew it always, because
   the drawing came from a post about memory. Pietro's review asked what a drawing is for
   most of the time, and the answer is looking at what an array holds.
-- **It runs where the library runs.** The same module draws on Nim 2, on Nimony and in the
+- **It runs where the library runs.** The same module draws on Nim 2, on Nimony (the new Nim compiler) and in the
   browser, and the three write the same drawing, character for character (the tests compare
   the text drawing letter by letter, and one SVG is {sizes["svg_length"]["c"].getInt}
-  characters on all three). The figure you can press below is narry itself running in
+  characters on all three). The figure with buttons, in the section [Try it](#try-it), is narry itself running in
   this page.
 - **A large array is drawn as its head and its tail**, as NumPy prints one, and you can
   name slices to draw in between.
 - **A program that draws nothing pays nothing.** The module is not part of `import
   narry`: you add `import narry/draw`. A small program grows by about {kb(cGrowth)}
   on C and {kb(jsGrowth)} of JavaScript when it draws.
-- **The library needed one new function**: `memory(a)`, all the numbers an array reads
-  from, also the ones a view steps over. Everything else a drawing needs was already public.
+- **The library needed one new function**: `memory(a)`, the whole block of memory
+  behind an array. A view is an array that reads another one's memory, as in NumPy; for a view, `memory` also gives the numbers that the view skips. Everything else a drawing needs was already public.
 - **A drawing saved to a file stands alone**, with its own colours for light and dark. On a
   site that has its own colours, such as this one, it takes them.
 - **The older posts draw with it.** *Pictures of an array*, *Why so many dimensions?* and
@@ -118,8 +119,8 @@ How to read it, from the top:
 3. **The array.** A tile for each number, laid out as the shape says.
 
 A tile is shaded by its number, from the lightest for 0 (or for the lowest, when there are
-numbers under 0) to the strongest for the highest: in the dark mode of this site the
-strongest is the lightest blue. The shades let you see the pattern of the numbers before
+numbers under 0) to the strongest for the highest. That is on a light page; in the dark mode of this site the
+scale turns around, and the highest number has the lightest blue. The shades let you see the pattern of the numbers before
 you read any of them.
 
 ## What a drawing is for
@@ -164,13 +165,14 @@ What it adds, from the top:
    axis goes in memory. This is the **stride** of the axis. Here a step along axis 0, down a
    column, jumps 4 tiles, and a step along axis 1, along a row, jumps 1. An arc has the
    colour of its axis's arrow, so you can follow one from the memory to the array.
-3. **The strides and the start, in words**, under the memory they speak of.
+3. **The strides and the start, in words**, under the memory they speak of. The start is the
+   place in memory of the array's first item.
 
 **The notes.** `notes = true` writes under the drawing which axis went where and, when
-there are tiles in dashes, what they are. They are off by default because the arrows
+there are tiles in dashes, what they are (the section [Views, drawn](#views-drawn) has some). They are off by default because the arrows
 already say it; a drawing that must be read without this page around it wants them.
 
-**A mark.** `mark` takes the items to mark, counted in reading order. `itemsReadBy(a, v)`
+**A mark.** `mark` takes the items to mark, counted from 0 in reading order: along the first row, then the second. `itemsReadBy(a, v)`
 lists the items of `a` that a view `v` of it reads, so a drawing can show which part of an
 array a view is.
 """
@@ -250,9 +252,10 @@ this page was built:
 | `maxTiles` | {o.maxTiles} | an array with more items is drawn as heads and tails |
 | `minTile` | {o.minTile} | grids side by side fold onto more lines until a tile is at least this wide |
 
-The first nine are arguments of `draw` itself: `draw(a, memory = true, edge = 3)`. All of
-them are in `drawOptions`, whose first fourteen are its arguments and whose last five are
-fields to set on what it returns; `draw(a, options)` takes the whole, as the examples with
+The first nine are arguments of `draw` itself: `draw(a, memory = true, edge = 3)`. For the
+others, call `drawOptions`, which returns an object with all the options. The first fourteen
+are arguments of `drawOptions` too, and the last five are fields to set on the object it
+returns. (Four more fields, `tint`, `tintByGrid`, `lo` and `hi`, change the shades and are not in the table.) Then `draw(a, options)` takes the whole object, as the examples with
 named axes below do.
 """
 
@@ -302,9 +305,9 @@ is drawn again by `draw`, with the memory and the notes.
 """
 
 nbInteractive("library", draw(asarray(@[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]), memory = true, notes = true, style = false), """
-narry in this page. Press a button to call that function on `b`; tap a tile of the array
-to find it in memory; watch for the reshape that has to copy (try `matrixTranspose`, then a
-reshape).
+narry in this page. `b` is the array you see, at first the numbers from 0 to 11. Press a button to call that function on `b`; tap a tile of the array
+to find it in memory. After some calls a reshape has to copy, because no strides can read the memory in the new shape: try `matrixTranspose`, then a
+reshape.
 """)
 
 nbHowMade """
@@ -480,33 +483,34 @@ imports nothing but the library. Three pieces carry it.
 A drawing does not reach into a backend. It works on one small record, which holds the
 memory as a row and the three things that say how to read it:
 
-{code("draw.nim", "  Strided* = object")}
+{between("draw_that_day.txt", "Strided* = object", "backend*: string")}
 
 `strided(a)` fills it from an array:
 
-{code("draw.nim", "proc strided*")}
+{code("draw_that_day.txt", "proc strided*")}
 
 Why a record and not the array itself: the posts that came before have a toy array of their
 own, with integers and the same four fields. They fill a `Strided` by hand and get the
 library's drawing, so there is one drawing code for the toy and for the real thing. It also
-means a backend with no views can still be drawn: the tape gives its numbers in reading
-order, `viewed` is false, and the drawing shows the array alone and says why.
+means an array on a backend with no views can still be drawn. narry has one, the tape, which writes down what a program
+asks and computes it later. It gives its numbers in reading
+order, and `viewed` is false. The drawing then shows the array alone, and when the memory was asked for, a line under it says that this backend does not tell how it keeps its numbers.
 
 ### The one function the library lacked
 
 `shape`, `strides` and `offset` were public. The numbers an array *does not* read were not:
 `values(a)` gives only what the array reads, in reading order. A drawing of a view needs the
-whole row, with the tiles in dashes. So the backend gained one function, and the concept
-that checks a backend with views gained one requirement:
+whole row, with the tiles in dashes. So the backend gained one function. The concept
+that checks a backend with views (in Nim, a concept is a list of what a type must be able to do) gained one requirement:
 
-{code("backend.nim", "proc memory*")}
+{code("backend_that_day.nim", "proc memory*")}
 
-On the CPU backend it reads the buffer as a plain row, through the code that already reads
+On the CPU backend the numbers of an array are in a *buffer*, one block of memory that its views share. `memory` makes an array with one axis and a stride of 1 over the whole buffer, and reads it with `values`, the code that already reads
 any view:
 
-{code("backends/cpu.nim", "proc memory*")}
+{code("cpu_that_day.nim", "proc memory*")}
 
-It returns a copy, in the exchange format `Values`, so a drawing can never change an array.
+It returns a copy, as `Values`, the form in which numbers enter and leave a backend, so a drawing can never change an array.
 
 ### Where a tile goes
 
@@ -515,16 +519,17 @@ grids are drawn and how wide a tile is; then four loops walk them, and each tile
 number in memory with the sum that is all of strided indexing, the start plus each index
 times its stride:
 
-{code("draw.nim", "proc position(")}
+{code("draw_that_day.txt", "proc position(")}
 
-{between("draw.nim", "for jr in 0 ..< p.rs.len:", "let y = gy + ys[jr]")}
+{between("draw_that_day.txt", "for jr in 0 ..< p.rs.len:", "let y = gy + ys[jr]")}
 
+The listing has the two inner loops, over the rows and the columns of one grid. The two around them go over the lines of grids (`jl`) and the grids (`jg`), and `gx` and `gy` are the corner of the grid they are at. `g` is how many axes are laid out, and `m` how many numbers the memory has.
 `p.cs`, `p.rs`, `p.gs` and `p.ls` are the steps that are drawn of the columns, the rows, the
 grids and the lines: all of them, or the head and the tail, or the ones `keep` names. `xs`
 and `ys` are where each of them starts on the page, a tile after the one before, or a tile
 and a gap where steps were skipped:
 
-{code("draw.nim", "proc headAndTail*", "proc chosen(", "proc places(")}
+{code("draw_that_day.txt", "proc headAndTail*", "proc chosen(", "proc places(")}
 
 `ordinal` is the item's number in reading order: it is what `sel` marks and what a tile
 carries as `data-i` when a page wants to answer a tap. A tile is a ghost when one of its
@@ -534,10 +539,10 @@ already read.
 ### The same text on three targets
 
 Nim on C, Nim on JavaScript and Nimony do not print a float the same way, and a drawing
-must not depend on who compiled it. So the module writes its own digits, with whole-number
-arithmetic only:
+must not depend on who compiled it. So the module writes its own digits: it turns the number into
+whole hundredths (or tenths, or units, when it is larger), and writes those with whole-number arithmetic:
 
-{code("draw.nim", "proc floatLabel")}
+{code("draw_that_day.txt", "proc floatLabel")}
 
 ### Colours
 
@@ -549,8 +554,8 @@ such as `--arr-shade` and `--arr-ax0`. Two ways to give them values:
   and for dark that follows the reader's system, and its own paper under the tiles. This is
   what `writeFile("a.svg", draw(a))` gives.
 - **On a site** (`style = false`): the site puts `drawCss()` in its stylesheet once and
-  sets the variables. This site maps them to the tokens of its look, so every drawing above
-  is in the colours of Tessere and follows the switch in the header.
+  sets the variables. This site gives them the colours of its own look, which is called Tessere, so every drawing above
+  is in those colours and follows the switch between light and dark in the header.
 """
 
 nbSvg draw(odd, memory = true), "A drawing as `draw` returns it, with nothing taken away: it stands alone, in its own colours. If your system is in dark mode it is dark, whatever this page wears.", "draw(odd, memory = true)"
@@ -568,24 +573,22 @@ reads SVG without CSS variables draws the tiles black. That was not tried beyond
 | C, release, stripped | {kb(sizes["c"]["without"].getInt)} | {kb(sizes["c"]["with"].getInt)} | {kb(cGrowth)} |
 | JavaScript, release, not minified | {kb(sizes["js"]["without"].getInt)} | {kb(sizes["js"]["with"].getInt)} | {kb(jsGrowth)} |
 
-Most of what is added is not the drawing code: it is the part of the backend that hands out
-the memory of any dtype, which the small program did not use before. A program that does not
+Most of what is added is the drawing code itself. A program that asks for the memory, the strides and the start of an array, and draws nothing (`asks.nim`), is as large as the first one on C, and in JavaScript larger by {kb(asked["js"]["asks"].getInt - asked["js"]["plain"].getInt)}. A program that does not
 write `import narry/draw` has none of it. How long a drawing takes was not measured: the
 arrays one draws are small, and the largest in this post is drawn as about two thousand tiles.
 
 ## The older posts
 
-Three posts drew arrays with code of their own. They are dated and their words stay, but
+Three posts drew arrays without the library: two had drawing code of their own, and the third borrowed the code of the first. They are dated and their words stay, but
 their figures are now made by the library:
 
 | post | before | now |
 |---|---|---|
-| [Pictures of an array](../pictures-of-an-array/) | its `draw.nim` drew the toy: memory, jumps, grid, sum | `drawArray`, `drawGrid` and `drawSum` hand the toy to `draw` and `drawBeside`; the mosaic and the dog cut in piles stay its own |
+| [Pictures of an array](../pictures-of-an-array/) | its `draw.nim` drew the toy: memory, jumps, grid, sum | `drawArray`, `drawGrid` and `drawSum` hand the toy to `draw` and to `drawBeside`, which draws several arrays on one line; two pictures of that post, a mosaic that is reshaped and a photograph of a dog cut in strips, stay its own |
 | [Why so many dimensions?](../why-many-dimensions/) | its `draw.nim` had the rule for many axes, `drawNd` | `drawNd` hands the picture to `draw`; the shape read aloud, the pixel and the sound stay its own |
 | [The reference CPU backend](../the-reference-cpu-backend/) | borrowed the toy's drawing and gave it the real strides by hand | calls `draw` on the real array |
 
-Their figures gained the words under the drawing and lost nothing; the explorers of the
-first two still redraw in the browser, now through the library. [Why arrays?](../why-arrays/)
+Their figures gained the words under the drawing and lost nothing. The first two also have interactive figures, which still redraw in the browser, now through the library. A fourth post, [*Why arrays?*](../why-arrays/),
 is not moved: it draws something else, the memory of a list as cells and pointers, and keeps
 its own code.
 
@@ -594,12 +597,12 @@ it under it; `nbFigure(caption, code = false)` shows the drawing alone.
 
 ## What was checked, and what was not
 
-- The tests (`tests/test_draw.nim`) run on Nim 2, on Nimony (both ways a failure can be
-  handled) and on JavaScript: what a drawing knows of a view, the text drawing letter by
+- The tests (`tests/test_draw.nim`) run on Nim 2, on Nimony (once with failures raised as
+  errors, and once with failures that stop the program) and on JavaScript. They check what a drawing knows of a view, the text drawing letter by
   letter for integers, floats, bools, three axes and the tape, and the SVG by what it holds
   (tiles, tiles in dashes, jumps, ghosts, marks, words, a pixel, an empty array, and for a
   large one the head, the tail and the steps kept in between).
-- The Reference has every function of the module with an example that runs.
+- The [Reference](../../api/), the page that lists narry's functions, has every function of the module with an example that runs.
 - The three older posts were rebuilt and their figures looked at, at the width of a phone.
 - **Not checked**: complex dtypes (the library has no complex values yet, and a drawing of
   one fails with the library's message); SVG readers that are not browsers; a screen reader
@@ -607,8 +610,8 @@ it under it; `nbFigure(caption, code = false)` shows the drawing alone.
 """
 
 nbNote("""
-**Where should the drawing live?** The step built option A, and
-[decision 0028](../../decisions/) was proposed until Pietro said.
+**Where should the drawing live?** This work built option A and wrote it down as
+[decision 0028](../../decisions/), with the status *proposed* until Pietro chose.
 
 - **A. A module of narry that `import narry` leaves out** (recommended):
   `import narry/draw`. It is released, tested and documented with the library, so it
@@ -635,9 +638,9 @@ nbText: """
 2. **A backend with views must give its memory**: `memory` is a requirement of the concept
    `Viewed`. A new backend that has views writes it, or does not compile.
 3. **Two new blocks for the pages**, `nbFigure` and `nbArray`, and the site's CSS for drawings is the
-   library's `drawCss()`: `docs/theme.nim` only maps its variables to the tokens.
-4. **The Reference check learned one thing**: an example may start with an `import` line
-   for a module the entry point leaves out.
+   library's `drawCss()`: `docs/theme.nim`, the site's style, only gives its variables the site's colours.
+4. **The tool that runs the examples of the Reference learned one thing**: an example may start with an `import` line
+   for a module that `import narry` leaves out.
 5. **Posts to come draw with the library.** A side quest keeps a drawing of its own only
    for what the library does not draw.
 6. **Left for later**, on the roadmap as they come up: named axes are only words in a

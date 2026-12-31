@@ -70,13 +70,13 @@ proc copied(first, last: string): string =
   doAssert false, "that_day.nim has no " & first
 
 nbText: &"""
-A logistic regression is a model that learns to tell classes apart: this mail is spam, that one is not. narry has one in `examples/`, written as a user would write it, and it now learns on a GPU too. It ran there from the start, and badly.
+A logistic regression is a model that learns to tell classes apart: this mail is spam, that one is not. narry has one in `examples/`, written as a user would write it, and it now learns on a GPU too. It ran there from the start of narry's GPU backend, and badly: it was slow, and one of our test fits stopped before the answer.
 
 What came out, on GitHub's Mac:
 
-- **With 100,000 rows, 32 columns and 8 classes a fit takes {ms(middle)} ms.** It took {ms(middleBefore)} on the GPU before, and takes {ms(middleCpu)} on narry's processor loops. scikit-learn takes {ms(middleTheirs)} on the processor, and {ms(middleTorch)} on the same GPU through PyTorch.
-- **The GPU was not slow. It was asked too often.** Nine steps waited for it {smallBefore.waits} times. Now they wait {small.waits} times.
-- **One fit of nine stopped too early in `float32`**, a tenth away from the answer. It arrives now, nearer than scikit-learn's own does in `float32`.
+- **With 100,000 rows, 32 columns and 8 classes a fit takes {ms(middle)} ms.** It took {ms(middleBefore)} on the GPU before, and takes {ms(middleCpu)} with narry's own loops on the processor. scikit-learn takes {ms(middleTheirs)} on the processor, and {ms(middleTorch)} on the same GPU through PyTorch.
+- **The GPU was not slow. It was asked too often.** With 1,000 rows and 2 classes, nine steps waited for it {smallBefore.waits} times. Now they wait {small.waits} times.
+- **One fit of nine stopped too early in `float32`**, a tenth of the largest coefficient away from the answer. The nine are the small fits that we compare with scikit-learn's. It arrives now, nearer than scikit-learn's own does in `float32`.
 - **On small tables the processor wins, by a lot.** With 1,000 rows it takes {ms(regression(1000, 32, 2, processor))} ms, and the GPU {ms(small)}.
 
 ## How a model learns
@@ -85,13 +85,13 @@ The table `X` has a row for each mail and a column for each thing we count in it
 
 It goes in steps. The *loss* is one number that says how surprised the model is by the true classes, and lower is better. Its *slopes* say, for each coefficient, which way the loss goes down. A program called an *optimiser* looks at the loss and the slopes, moves the coefficients, and looks again, until the slopes are almost flat. Ours is L-BFGS, the one scikit-learn uses, and it takes [the same steps as SciPy's](../an-optimiser-beside-scipys/).
 
-So there are two kinds of numbers. The table is large, and each look reads all of it. The coefficients are few, here 33, and the optimiser is busy with them all the time.
+So there are two kinds of numbers. The table is large, and each look reads all of it. The coefficients are few, 33 for a table of 32 columns and two classes (one for each column, and one that is added to every row), and the optimiser is busy with them all the time.
 
 ## Who waits for whom
 
 When a program reads a number that the GPU has computed, it must stop until the GPU is done. On this Mac that is about [a millisecond](../an-array-in-a-gpu/#what-a-wait-costs), whatever the size.
 
-L-BFGS remembers its last ten steps, and compares the slopes with each of them to choose a direction. Each comparison is a small product, whose answer it needs before the next one. That is up to twenty numbers read in a step. When everything is on the GPU, each of them is a wait, to multiply 33 numbers by 33.
+L-BFGS remembers its last ten steps, and compares the slopes with each of them to choose a direction. Each comparison is a small product, whose answer it needs before the next one. That is up to twenty numbers read in a step, and fewer in the first steps, when there is less to remember. When everything is on the GPU, each of them is a wait, to multiply 33 numbers by 33.
 """
 
 nbMermaid("""
@@ -107,7 +107,7 @@ flowchart TB
 """, "One look, now. The rows never move. What travels is as long as the coefficients.")
 
 nbText: &"""
-The table stays on the GPU, and the optimiser lives with the processor. In the example this is one word, `bkCpu`, and two calls of `to`, which takes an array from one backend to another:
+The table stays on the GPU, and the optimiser lives with the processor. In the code of the regression this is one word, `bkCpu`, and two calls of `to`, which takes an array from one backend to another. A backend is where an array's numbers live and who computes with them: `bkCpu` is the processor. In the code, `w` is the optimiser, `w.x` the coefficients it wants to try next, and `rows` the table:
 
 ```nim
 {copied("  # the optimiser reads", "# ---- examples/scipy")}
@@ -122,21 +122,21 @@ nbFold "The loss and its slopes, in one array":
   nbText: "```nim\n" & copied("proc slopesAndLoss", "# the walk") & "\n```\n\n`logaddexpAndExpit` and `logsumexpAndSoftmax` give two answers from the same exponentials, which are most of the work."
 
 nbText: &"""
-**A direct road.** `to` used to turn every number into 64 bits and back, on any trip between two backends. Between the GPU and the processor it now copies the memory as it is:
+**A direct road.** `to` used to turn every number into 64 bits and back, on any trip between two backends. Between the GPU and the processor it now copies the memory as it is. In the code, `onCpu` fetches the numbers from the GPU, and `sent` copies an array into the GPU's memory:
 
 ```nim
 {copied("proc gpuToCpu", "# the end of the file")}
 ```
 
-Any backend can have two such procedures, as [the page Backends](../../backends/#adding-your-own) says. Without them the numbers take the long way, which always works.
+Whoever writes a backend can give it two such procedures, and narry finds them by their names, which start with the backend's: [the page Backends](../../backends/#adding-your-own) says how. Without them the numbers take the long way, which always works.
 
-**The labels were sorted twice.** To find the classes the example called `uniqueInverse`, which says for each row which class it has. It sorts, and sorting is done by the processor, so the labels went back and forth. `uniqueValues` sorts once, and the rest is a comparison, `y == classes`, that the GPU does. With a million rows the labels now take half the time.
+**The labels went back and forth.** To find the classes the example called `uniqueInverse`, which gives the different classes and says for each row which of them it has. It sorts the labels, and then puts the answer for each row back in its place, and both are done by the processor. `uniqueValues`, which it calls now, gives only the classes. It sorts too, but the rest is a comparison, `y == classes`, that the GPU does.
 
 ## When the loss stops moving
 
-A `float32` has seven digits. Near the lowest point a step may lower the loss by less than the seventh. Then the loss after the step is the same number as before, and an optimiser that asks only *did it go down?* hears no, and stops.
+A `float32` has about seven digits. Near the lowest point of the loss a step may lower it by less than the seventh digit can show. Then the loss after the step is the same number as before, and an optimiser that asks only *did it go down?* hears no, and stops.
 
-In [the plan](../the-plan-for-a-gpu/) one test of nine did that. Its three columns are of very different sizes, one 10,000 times another. The ground around the answer is a long, flat valley, and the walk stopped at its entrance.
+Before narry had a GPU backend we tried the nine fits in `float32` on the processor, in the post [the plan for a GPU](../the-plan-for-a-gpu/), and one of them did that. Its three columns are of very different sizes, one 10,000 times another. If the loss is the height of the ground, and the coefficients say where you stand, the ground around the answer is a long, flat valley, and the walk stopped at its entrance.
 """
 
 proc chart(): string =
@@ -159,7 +159,7 @@ proc chart(): string =
     result.add &"""<line x1="{one(left)}" x2="{one(left + 26)}" y1="{one(y - 4)}" y2="{one(y - 4)}" {line}/><text x="{one(left + 34)}" y="{one(y)}" font-size="11">{words}</text>"""
     y += 18
   result = &"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 346 {int(y)}" role="img" aria-label="The distance from the answer after each step, for three walks" fill="currentColor">{result}</svg>"""
-nbSvg(chart(), &"How far the coefficients are from the best ones after each step, as a part of the largest. Lower is better, and each line of the grid is ten times nearer. All three walk together until step {oldWalk.len}, on the flat.")
+nbSvg(chart(), &"How far the coefficients are from the best ones after each step, as a part of the largest coefficient. Lower is better, and each line of the grid is ten times nearer. The three lines are the fit in `float32` before this work, in `float32` now, and in `float64`. All three walk together until step {oldWalk.len}, in the flat valley, where the old walk in `float32` stops.")
 nbHowMade: &"""
 1. The best coefficients of this case are known to 50 digits (`tools/fits.py`).
 2. `walk.nim` fits the same table with at most 1 step, then 2, then 3, and prints the distance each time, in both dtypes. It ran on the library before this step and after it, and `walk.txt` has what it printed.
@@ -171,13 +171,13 @@ nbHowMade: &"""
 """
 
 nbText: &"""
-The slopes still know. Each of them is a sum of its own, small near the bottom, and a small number in `float32` has its seven digits too. If the ground falls by 3 for each metre where a step begins, and by 1 where it ends, it fell by about 2 for each metre in between. So the mean of the two slopes, times the length of the step, is how far down it went. That needs no subtraction of two nearly equal numbers:
+The slopes still know. Each of them is a sum of its own, small near the bottom, and a small number in `float32` has its seven digits too. If the ground falls by 3 for each metre where a step begins, and by 1 where it ends, it fell by about 2 for each metre in between. So the mean of the two slopes, times the length of the step, is how far down it went. That needs no subtraction of two nearly equal numbers. In the code, `fun0` and `slope0` are the loss and the slope where the step began, `fun` and `slopeHere` those where it ends, and `t` is its length:
 
 ```nim
 {copied("proc seen", "# ---- src")}
 ```
 
-It is used only when the loss has moved by no more than 16 units of its last digit, and only in `float32`. In `float64` the steps are SciPy's, as before.
+The change of the loss is taken from the slopes only when the loss has moved by no more than 16 units of its last digit, a limit that we set, and only in `float32`. In `float64` the steps are SciPy's, as before.
 
 | the fit with uneven columns, in `float32` | steps | from the best coefficients |
 | --- | --- | --- |
@@ -185,11 +185,11 @@ It is used only when the loss has moved by no more than 16 units of its last dig
 | scikit-learn 1.10 | {nine["scikit-learn"][2]} | {inThousand(theirOff)} parts in 1,000 |
 | narry, now | {nine["now"][2]} | {formatFloat(newWalk[^1] * 1000, ffDecimal, 2)} parts in 1,000 |
 
-The other eight take the same steps as in `float64`. This is a difference from SciPy that we want, and [decision 0124](../../decisions/#0124-the-rows-are-on-the-gpu-the-optimiser-s-few-numbers-with-the-processor) proposes it.
+The other eight fits take as many steps as in `float64`. Taking the change of the loss from the slopes is a difference from SciPy that we want, and [decision 0124](../../decisions/#0124-the-rows-are-on-the-gpu-the-optimiser-s-few-numbers-with-the-processor) says so.
 
 ## From which size
 
-The same tables for everybody, of random numbers, with `float32` in all of them. The rows are where the fit runs. Every program takes the same number of steps, but for one fit where scikit-learn takes {regression(100_000, 32, 8, theirs).steps} and the others {middle.steps}.
+The same tables for everybody, of random numbers, with `float32` in all of them. Before the clock starts, the rows are already in the memory where the fit runs, the processor's or the GPU's. Every program takes the same number of steps, but for one fit where scikit-learn with NumPy takes {regression(100_000, 32, 8, theirs).steps} and the others {middle.steps}.
 """
 
 block:
@@ -218,11 +218,11 @@ block:
   nbTable t
 
 nbText: &"""
-**With two classes the GPU wins late**, between a hundred thousand rows and a million. There is little to compute for each row, and a processor is good at little. **With eight classes it wins soon**: at 10,000 rows it is level with narry's processor loops, and at 100,000 it is {times(middleCpu, middle)} times faster. What counts is not how many rows there are but how much work each number that is read gives.
+Here the GPU and the processor both run narry. **With two classes the GPU wins late**, with 32 columns between a hundred thousand rows and a million. There is little to compute for each row, and a processor is good at little. **With eight classes it wins soon**: at 10,000 rows it is level with narry's processor loops, and at 100,000 it is {times(middleCpu, middle)} times faster. So the number of rows does not decide alone: it also counts how much there is to compute with each number that is read.
 
 Taking the rows there first adds little: {ms(regression(100_000, 32, 8, trip))} ms in place of {ms(middle)} in the fit of 100,000 rows and 8 classes.
 
-**Beside PyTorch** narry is faster up to a hundred thousand rows with 32 columns, where waits and small kernels count, and PyTorch is faster at a million, where only the kernels do. Its fit of a million rows and 8 classes takes {ms(regression(1_000_000, 32, 8, torch))} ms, and ours {ms(regression(1_000_000, 32, 8, gpu))}. scikit-learn's GPU support is young too, and this Mac is a slice of a shared machine, whose times move by a third from one run to the next.
+**Beside PyTorch** narry is faster up to a hundred thousand rows with 32 columns, and PyTorch is faster at a million. Our explanation, which we did not measure: on the smaller tables the time goes into waits and into starting many small kernels (the programs that a GPU runs), and at a million rows only the speed of the kernels counts. Its fit of a million rows and 8 classes takes {ms(regression(1_000_000, 32, 8, torch))} ms, and ours {ms(regression(1_000_000, 32, 8, gpu))}. scikit-learn's GPU support is young too, and this Mac is a slice of a shared machine, whose times can move by a third, and for small tables by half, from one run to the next.
 
 ## The other model: a PCA
 
@@ -240,12 +240,12 @@ It needed no change. In milliseconds, on the same Mac:
 
 In the last three lines the product is most of the work, and the GPU is two to three times faster than narry's processor loops. NumPy, with Apple's own library on the processor, is still the fastest in every line.
 
-The first line is the lesson. With 1,000 rows and 256 columns the table is not tall, so narry takes its singular values instead, which are found by plain Nim on the processor whatever the backend. That is {ms(directions(1000, 256, processor))} ms where NumPy, with LAPACK, needs {ms(directions(1000, 256, theirs))}. No GPU helps there.
+The first line is the lesson, about work that stays on the processor. With 1,000 rows and 256 columns the table is not tall (narry asks for at least ten rows for each column), so narry takes the singular values of the whole table instead, which are found by plain Nim on the processor whatever the backend. That is {ms(directions(1000, 256, processor))} ms where NumPy, with LAPACK, the usual library for linear algebra, needs {ms(directions(1000, 256, theirs))}. Part of the difference is the method, because we had told scikit-learn to use the small square table there too. No GPU helps there.
 
 ## What this changes for narry
 
-- The logistic regression waits once for each look, on any backend that lives elsewhere. The rule for the next model with an optimiser is in [decision 0124](../../decisions/#0124-the-rows-are-on-the-gpu-the-optimiser-s-few-numbers-with-the-processor).
-- In `float32` all nine fits arrive, and a test holds them to it.
+- The logistic regression waits once for each look, on any backend that lives elsewhere. A fit has a few more waits than steps, because the first look comes before the first step, a step may look more than once, and checking the table and finding the classes wait too. The rule for the next model with an optimiser: the rows stay where the caller put them, the optimiser is on `bkCpu`, and each look brings back one array. It is in [decision 0124](../../decisions/#0124-the-rows-are-on-the-gpu-the-optimiser-s-few-numbers-with-the-processor).
+- In `float32` none of the nine fits stops too early any more, and a test holds them to it.
 - `to` between the GPU and the processor copies memory. A backend from outside can do the same with two procedures.
 - On the GPU of the tests, on Linux and on the Mac, both models give the answers they give in `float32` on the processor: the regression within a thousandth of the largest coefficient, the PCA's directions too.
 

@@ -1,4 +1,4 @@
-## devlog: 25 Dec 2026 P side.11 | A plugin that knows arrays | A small program that the compiler runs on our formulas. It can no longer save an array, since the library already does. It can turn twelve operations into one loop, many times faster, and not change a bit of the answer.
+## devlog: 25 Dec 2026 P side.11 | A plugin that knows arrays | A small program that the compiler runs on our formulas. It cannot save us from making new arrays any more, since the library already avoids those by itself. It can turn twelve operations into one loop, many times faster, and not change a bit of the answer.
 ## kind: side
 import std/[strutils, strformat, json, math, os]
 import nimib
@@ -93,7 +93,7 @@ nbNote(&"""
   {ns(chainNow)} to {ns(chainLoop)} nanoseconds an item ({times(chainNow, chainLoop)} times faster; NumPy takes {ns(chainNumpy)}). On ten floats
   they are {times(at("nimony", 10, "twelve"), at("joined", 10, "twelve"))} times faster. Two operations gain little.
 - **It changes no bit of an answer.** What cannot be one loop runs as it is written.
-- **It works on the library's real operators, on Nimony**, in two ways: a module asks for it with a line, or every program gets it.
+- **It works on the library's real operators, on Nimony**, the new Nim compiler, in two ways: a module asks for it with a line, or every program gets it.
   On Nim 2 the operators stay the plain ones.
 - **We would let a module ask.** For every program it works too, but Nimony today has two faults with any module that a
   plugin has read, and programs that do not need the speed would meet them.
@@ -107,8 +107,8 @@ tree, changes it and gives it back. The compiler then goes on with the changed c
 
 A function sees only its two operands. In `a + b * c`, the `+` gets `a` and a finished product. A plugin sees the
 whole line, before anything runs. Nimony comes with one, `avoidtemps`, for types that copy their
-numbers on assignment. An earlier post tried it, and it
-[overwrote an operand](../what-does-a-plus-b-times-c-cost/) of a type that *shares* them, as our `Array` does.
+numbers on assignment. An earlier post tried it on a type that *shares* them: after `x = y`
+both names lead to the same numbers, as with our `Array`. There the plugin [overwrote an operand](../what-does-a-plus-b-times-c-cost/) that the program still held.
 
 This side quest writes two plugins for a type that shares:
 
@@ -131,11 +131,12 @@ overSecond(opAdd, a, b * c)            # as the plugin gives it back
 nbText: source("overfirst.nim", "proc rewrite", "proc transform")
 
 nbText: """
-It looks at both operands. If one of them is itself an operation, that one is written over. It never touches `a`, `keep(a)` or
-a variable, because it cannot know who else holds them.
+It looks at both operands. If one of them is itself an operation, that one is written over. It never touches a variable such
+as `a`, nor what a function such as `keep(a)` hands back, because it cannot know who else holds them.
 
 We tried it on a toy vector, next to the same vector with ordinary operators, and one that does what narry does since
-that step: it takes its operands over (`sink`), and counts their owners when the program runs.
+the step *No temporaries* ([An array nobody can name](../an-array-nobody-can-name/)): an operator takes its operands over
+(`sink`), and when the program runs it counts how many hold each of them, its *owners*. It writes over an operand that nobody else holds.
 """
 
 block:
@@ -152,12 +153,14 @@ block:
 nbText: """
 The answers are the same in all three, and no operand changed.
 
-The plugin loses one: in `let t = b * c; t + a` the product has a name. The library
-sees that `t` is never used again, and writes over it. **So the plugin came too late.** It knows
+The plugin loses one, in the last row: in `let t = b * c; t + a` the product has a name. The library
+sees that `t` is never used again, and writes over it. In every other row the two make equally few arrays, and the library could do this
+before the plugin was written. **So the plugin came too late.** It knows
 less than the count of owners knows, and it only runs on one of our two compilers.
 """ & &"""
 
-On the real formulas the counts are {before} arrays before that step, {onNim} today on Nim 2, {onNimony} on Nimony. The arrays that are left
+The {formulas.len} real formulas of our collection, which a section below describes, made {before} arrays before the step *No temporaries*. Today they make {onNim} on Nim 2 and {onNimony} on Nimony, which also writes over
+an array with a name when it is used for the last time. The arrays that are left
 come from functions, comparisons, masks and reductions. No plugin about `+` and `*` can save those.
 
 ## The second plugin: one loop
@@ -202,7 +205,7 @@ else:
 ```
 
 (The names are ours: the compiler makes its own.) It knows `+ - * /`, a minus in front, `x ^ 2`, and ten functions of one number, such as
-`exp`, `log` and `sqrt`. A number inside an array, such as what `mean(x)` gives, is copied 256 times, so the loop reads it like any other array.
+`exp`, `log` and `sqrt`. When an array holds a single number, as what `mean(x)` gives, that number is copied 256 times, so the loop reads it like any other array.
 
 It works on the library's real `Array`, in a copy with a few procedures added, since the library does not export the address of
 its numbers. It finds the operators by where they are declared, so a type of yours with a `+` of its own is left alone.
@@ -242,7 +245,7 @@ proc sigmoid(z: Array): Array = 1 / (1 + exp(-z))
 
 **What does not fit** is seen in two places. Some of it in the text: an expression where a function of yours could change an array halfway is left
 alone, because the loop would read all the arrays first. The rest when the program runs: another dtype, shapes that broadcast, a
-transposed array, the recording backend. Looking costs about {int(round((at("joined", 10, "centred") - at("nimony", 10, "centred")) * 10))} nanoseconds an expression, once, however large the arrays are.
+transposed array, the backend that records operations and computes them later. Looking costs about {int(round((at("joined", 10, "centred") - at("nimony", 10, "centred")) * 10))} nanoseconds an expression, once, however large the arrays are.
 
 **Compiling** takes five to twelve seconds more the first time, and after a change we could not tell the difference:
 
@@ -255,15 +258,15 @@ transposed array, the recording backend. Looking costs about {int(round((at("joi
 
 The first time includes the library, and the plugin itself, which is a program that has to be compiled too.
 
-**Looking after it** means {linesOf("joined.nim", "onepass.nim", "oneloop.nim", "doors.nim")} lines, comments included, and {linesOf("always.nim")} more to have it on for every program. They stand on an interface of Nimony's
-that still changes, so a new version may break them.
+**Looking after it** means {linesOf("joined.nim", "onepass.nim", "oneloop.nim", "doors.nim")} lines, comments included, and {linesOf("always.nim")} more to have it on for every program. This code stands on Nimony's interface
+for plugins, which still changes, so a new version may break it.
 """
 
 nbNote("""
 With the plugin on for every program, two things that compile today stop compiling. We tried them with a plugin that *changes nothing*, and they
 fail in the same way, so the fault is in Nimony and not in our plugin:
 
-- a procedure whose body turns out empty, such as one with only a `when` that is false, stops the compiler;
+- a procedure whose body turns out empty, such as one with only a `when` (an `if` decided while compiling) that is false, makes the compiler stop with an error of its own;
 - a template that says `let v = e`, with `e` untyped, is refused. `let v: int = e` is accepted.
 
 A module that asks can take its line away, or change the two lines of code. A program that never asked would not know where to look.
@@ -295,9 +298,10 @@ block:
 nbText: &"""
 Read three things in these tables.
 
-- **Two operations gain little**: about as much as before on ten items, and {int(round((1 - at("joined", million, "two") / at("nimony", million, "two")) * 100))}% on a million.
-- **Small arrays gain from twelve.** Starting an operation costs more than adding ten numbers, and one loop starts once.
-- **What does not fit pays for being asked.** `(x - m) / s` takes the mean of each column from a table, so the shapes differ and
+- **Two operations gain little**: on ten items they take about as long as before, since checking the arrays and setting up the loop costs what the second operation did, and on a million {int(round((1 - at("joined", million, "two") / at("nimony", million, "two")) * 100))}% less.
+- **Small arrays gain with four operations, and more with twelve.** On ten items the four of `1 / (1 + exp(-z))` are {times(at("nimony", 10, "sigmoid"), at("joined", 10, "sigmoid"))} times faster, and
+  twelve {times(at("nimony", 10, "twelve"), at("joined", 10, "twelve"))} times. Starting an operation costs more than adding ten numbers, and one loop starts once. (Three operations were not timed.)
+- **An expression that does not fit still pays for the test that says so.** `(x - m) / s` takes the mean of each column from a table, so the shapes differ and
   the loop cannot run. On ten items it takes {ns(at("joined", 10, "centred"))} ns an item with the plugin and {ns(at("nimony", 10, "centred"))} without.
 
 ## What real formulas look like
@@ -322,20 +326,23 @@ block:
   nbText: table
 
 nbText: &"""
-In all, {onNimony} arrays become {withPlugin}. One formula, `power-iteration`, makes one more: a loop always writes into a new array,
+(`two-branches-recorded` is the formula `two-branches` written with `where` in place of masks.)
+
+In all, {onNimony} arrays become {withPlugin}. One formula, `power-iteration`, saves a walk and makes one array more: a loop always writes into a new array,
 while the operators can write over one that nobody needs any more.
 
 Broadcasting would need a loop inside a loop, and `float32` a second copy of every loop. Every such case is one more way to write
-the loop, and the arrays, dtypes and shapes multiply. This is why Eigen and Julia, whose types say all this when the program is compiled, can do it well.
-We would wait for a program that needs them.
+the loop, and the plugin would have to write a loop for each combination of dtypes and shapes, because it does not know which one will come. Eigen and Julia
+can do it well because the type of an array says what its numbers are, and the loop is compiled for that type.
+We would wait for a program that needs these cases.
 
 ## What was checked, and what was not
 
 - **The plugin changes no bit.** Every formula gives the same bits with it and without it. So do the expressions of
   `edges.nim`, {edgesJoined} that ran as one loop and {edgesNot} that could not: views, transposed arrays, broadcasting, integers, two dtypes, empty arrays, infinities and NaN, the
   recording backend, an array assigned over its own name, a call that changes an array halfway, and a failure, with its message.
-- **The library's own tests pass** with the plugin on for every program ({suite.split(": ")[1]}), also with a backend from outside. With `-d:narryStop`, which makes a failure
-  stop the program, one test file meets the first of the two faults above; the others pass.
+- **The library's own tests pass** with the plugin on for every program ({suite.split(": ")[1]}), also with a backend that lives outside the library. With `-d:narryStop`, which makes a failure
+  stop the program, one test file meets the first of the two faults above, a body that is empty only with that switch; the others pass.
 - **One thing does change.** If two parts of an expression would fail, the message can be about the other one: the loop takes its arrays before it computes.
 - Not tried: `float32`, programs with threads, a newer Nimony than ours.
 - The counts and times come from `measure.sh`; the page only reads them. {measured["about"].getStr}
@@ -347,15 +354,15 @@ We would wait for a program that needs them.
 What is measured here is a prototype, in the post's folder. The library's own `oneLoop()` came from it.
 
 1. **One loop, when a module asks.** [Decision 0062](../../decisions/#0062-on-nimony-a-module-can-ask-for-one-loop-per-formula) says so.
-2. **For the step [Faster loops](../../roadmap/):** reuse is finished, for `+ - * /`. On small arrays the cost is in starting an operation, and this is
-   now measured from another side.
-3. **Rows for [Nim 2 and Nimony](../../two-compilers/)**: what a plugin for a whole module sees, how to
-   compare a name in one, how it finds a name of the library, and the two faults.
+2. **For [Faster loops](../../roadmap/), a later step of the roadmap:** writing over an array that nobody needs is done, for `+ - * /`. On small arrays the cost is in starting an operation:
+   the twelve operations on ten items, which became one loop, measure it from another side.
+3. **New rows for [Nim 2 and Nimony](../../two-compilers/)**, the page that lists where the two compilers differ: what a plugin for a whole module sees, how
+   a plugin compares a name, how it finds a name of the library, and the two faults.
 """
 
 nbNote("""
-[Decision 0062](../../decisions/#0062-on-nimony-a-module-can-ask-for-one-loop-per-formula) is where this is written down. Its first version said that the library
-carries no plugin. On 25 December 2026 you were open to reversing it, because plugins are an advantage that Nimony already offers.
+[Decision 0062](../../decisions/#0062-on-nimony-a-module-can-ask-for-one-loop-per-formula) is where this is written down, among the records of how narry is designed. Its first version said that the library
+carries no plugin, because speed should come from faster operations, on both compilers. On 25 December 2026 you were open to reversing it, because plugins are an advantage that Nimony already offers.
 What was left to choose: a module asks for it (what we recommended), every program has it, or not now.
 
 **Pietro's answer**, 25 December 2026: a module asks for it. [Decision 0062](../../decisions/#0062-on-nimony-a-module-can-ask-for-one-loop-per-formula) is accepted, and [the user guide](../../guide/#one-loop-for-a-formula-on-nimony) says how to ask.
@@ -365,7 +372,7 @@ nbText: """
 Two side quests are proposed:
 
 - **One loop in a browser.** Nobody counts owners in JavaScript, so there every operation still makes an array. A macro of Nim 2
-  sees a whole expression too: how much would it save there? It takes a place in the short list.
+  sees a whole expression too: how much would it save there? It takes a place in the short list of side quests to do next.
 - **A formula that knows its slope.** A program that reads a formula can also write its derivative. Give it a loss, and check the
   gradient it writes against the one in our collection.
 
