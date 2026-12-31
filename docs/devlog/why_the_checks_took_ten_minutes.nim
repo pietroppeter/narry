@@ -20,6 +20,9 @@ proc median(day: string): float =
     if w[0].getStr.startsWith(day): found.add w[1].number
   found.sort()
   found[found.len div 2]
+proc ranOn(day: string, atLeast = 0.0): int =
+  for w in history["waits"]:
+    if w[0].getStr.startsWith(day) and w[1].number >= atLeast: inc result
 proc percent(part, whole: float): string = wholeNumber(100 * part / whole) & "%"
 
 let
@@ -85,12 +88,12 @@ proc hoursChart(): string =
   result = &"""<svg viewBox="0 0 354 {y + 62}" role="img" aria-label="Hours of machine time each day, by what the machines did" fill="currentColor">{result}</svg>"""
 
 nbText: &"""
-Every change to narry is proposed as a *pull request*, and before it is merged GitHub's machines run our checks on it: the tests on two compilers, on a GPU and in browsers, and the building of this site. This is what people call *CI*, continuous integration. On the first day a pull request waited {one(median("2026-12-23"))} minutes for them. On the fifth it waited {one(median("2026-12-27"))}, and sometimes more than fifteen. Pietro asked what had happened.
+narry is an array library for Nim. Every change to it is proposed as a *pull request*, and before it is merged GitHub's machines run our checks on it: the tests on two compilers (Nim 2 and Nimony, the new Nim compiler), on a GPU and in browsers, and the building of this site. This is what people call *CI*, continuous integration. On the first day a pull request waited {one(median("2026-12-23"))} minutes for them. On the fifth it waited {one(median("2026-12-27"))}, and {ranOn("2026-12-27", 10)} of that day's {ranOn("2026-12-27")} runs took the ten minutes of the title or more, some more than fifteen. Pietro, narry's author, asked what had happened. "We" on this page are the agents, conversations with Claude, that build narry, and I am the one who looked for the answer. Most of the numbers here come from GitHub's record of every run, read with a script, `measure.py`, at the end of this page.
 
-Four things had:
+Four things had happened:
 
 1. **We added checks**, about three a day, most of them the same tests compiled in one more way.
-2. **The site was built the slow way.** Many posts compute something while their page is built, and they were compiled without optimisation.
+2. **The site was built the slow way.** The pages are written in Nim, and many posts compute something while their page is built. The program that builds them was compiled without optimisation.
 3. **We tested the same files again and again.** {percent(again, library)} of the machine time spent on testing the library went to files that had already passed.
 4. **At busy hours we waited for a free machine**, because several pull requests asked for more of them than GitHub gives to one account.
 
@@ -101,7 +104,9 @@ The second and the third are mended, the fourth should come up less, and no chec
 nbSvg(waitsChart(), "Minutes that a pull request waited for its checks. Each dot is a run that passed, and the line, with its number under the day, is the middle one of that day. 28 December stops at 05:00 UTC.")
 
 nbText: """
-The jobs run side by side, so what a person waits for is the slowest one, plus the time it spent looking for a free machine. A new check costs nothing in waiting while it is shorter than the longest job. Here is when each arrived, and what it took at the end.
+Each *run* of the checks is made of *jobs*, each on a machine of its own. The jobs run side by side, so what a person waits for is the slowest one, plus the time it spent looking for a free machine. A new check costs nothing in waiting while it is shorter than the longest job. Here is when each arrived, and what it took on 27 December. By then the oldest ones took longer than at the start, when a whole wait was usually under a minute.
+
+A *backend*, in the table, is the part of narry that stores the arrays and computes with them. A program can choose another one, such as Arraymancer, an older array library for Nim. The *stage* is a copy of narry's framework from which the repository of another library can start.
 """
 block:
   var rows = "| Added | What it checks | Time |\n|---|---|---|\n"
@@ -111,7 +116,7 @@ block:
 nbText: &"""
 Where a row has several times, the check runs on several machines or compilers. Most rows are the same suite of tests, compiled in another way. That is how a library with two compilers and several backends is checked, and it is also why the list multiplies: a new backend is tested on Linux, on a Mac and on Nimony.
 
-Until the evening of 26 December nobody had to think about it. Then the Mac's job for the GPU arrived, and on the 27th it also got scikit-learn's tests, from Python. It became the longest job, about eight minutes, and in that day's runs it was the last to finish more often than any other.
+Until the evening of 26 December nobody had to think about the waiting. Then the Mac's job for the GPU arrived, and on the 27th it also got scikit-learn's tests, from Python. It became the longest job, about eight minutes with the preparation of the machine, which the table leaves out, and in that day's runs it was the last to finish more often than any other.
 
 ## How much we used
 
@@ -131,7 +136,7 @@ Free for us does not mean free. Somebody's machines did that work, and a good pa
 | Pull requests | {runs("library runs pull_request")} | {runs("again runs pull_request")} | {wholeNumber(ofAll("again pull_request") / 60)} hours |
 | After a merge, on `main` | {runs("library runs push")} | {runs("again runs push")} | {wholeNumber(ofAll("again push") / 60)} hours |
 
-After a merge it was nearly always so: we merge a pull request that is up to date with `main`, so what lands there is what was just tested. In the pull requests it was mostly posts. A post on the snow changes no line of the library, and the whole library was tested for it.
+After a merge it was nearly always so: we merge a pull request that is up to date with `main`, so what lands there is what was just tested. In the pull requests, the repeated runs were mostly for posts. A post on the snow changes no line of the library, and the whole library was tested for it.
 
 **Runs that nobody read.** A new push stops the run of the one before. The jobs that were stopped had used {wholeNumber(ofAll("cancelled") / 60)} hours. That is the right thing to do with them, and it stays.
 
@@ -142,15 +147,15 @@ Building the pages took five minutes, and three and a half of them were one prog
 - **The page of [the snow crystals](../how-snow-crystals-grow/) took 43 seconds, and [the digit you draw](../guess-the-digit-you-draw/) 33.** They grow a crystal and teach a model while the page is built. The program was compiled without asking the C compiler to optimise, which is what `nim c` does unless told otherwise. That was right when pages held text. With `-O1`, the lightest optimisation, the crystals take 8 seconds.
 - **The programs of the interactive figures were compiled one at a time.** Each figure you can press is a Nim program that becomes JavaScript when its page is built. There are 45, each takes one to three seconds, and three of the four cores had nothing to do. Now the first thing `docs/all` does is to compile them all at once.
 
-I also tried `-O3`, the strongest. The pages were built 16 seconds sooner and the program took 76 seconds longer to compile, so the light one wins.
+I also tried `-O3`, the strongest. The pages were built 16 seconds sooner than with `-O1`, and the program took 76 seconds longer to compile, so the light one wins.
 
-Together the build went from 344 seconds to 89 on that machine. About 60 of the 344 went into the pages of the Reference, which GitHub's machines usually find ready from the run before. All 852 files that came out were the same as before, byte for byte.
+Together the build went from 344 seconds to 89 on that machine. About 60 of the 344 went into the pages of the [Reference](../../api/), the list of every name that narry gives to a program. GitHub's machines usually do not spend that time, because they find those pages ready from the run before. All 852 files that came out were the same as before, byte for byte.
 
 ## Not testing what was tested
 
-A run now starts by making a *mark*: a short code computed from the content of every file that the library's tests read. Two runs have the same mark only if all those files are the same. When all the tests of a run pass, it leaves the mark on GitHub. The next run that finds its own mark there skips the library's tests and only builds the site.
+A run now starts by making a *mark*: a short code computed from the content of every file that the library's tests read. Two runs have the same mark only if all those files are the same. When all the tests of a run pass, it leaves the mark on GitHub, as the name of a small file kept with the run. The next run that finds its own mark there skips the library's tests and only builds the site.
 
-It is a list of what the tests do **not** read (this site, the working rules, the stage), so a kind of file that nobody thought of counts as read. A mistake there costs a run. It cannot hide a failure, unless a test starts to read a file of that list; the [working rules](../../agents/) say to take it off then.
+To choose the files, we wrote a list of what the tests do **not** read (this site, the working rules, the stage), so a kind of file that nobody thought of counts as read. A mistake there costs a run, each time a file that we forgot changes. It cannot hide a failure, unless a test starts to read a file of that list; the [working rules](../../agents/) say to take it off then.
 
 What a mark cannot see is a change outside the repository: a new version of Chrome, or of the Mac's compiler. For that everything runs once a week, whatever the marks say. A mark is forgotten after 30 days.
 
@@ -158,30 +163,31 @@ What a mark cannot see is a change outside the repository: a new version of Chro
 
 The Mac's job did two things, the tests in Nim and the ones from Python, which do not need each other. They are now on two Macs. One of the Nimony jobs was cut the same way.
 
-This has a price. GitHub gives an account [20 machines at once, and 5 Macs](https://docs.github.com/en/actions/reference/limits), or 40 on a larger plan. A run that tests everything now asks for {both["jobs"].len}, three of them Macs, so two such runs together still wait for each other. On 27 December more than a quarter of the jobs waited over a minute for a machine. What helps there is the mark: most runs will not ask for those machines at all.
+This has a price. Each half has to prepare its own machine, and a run needs more machines at once. GitHub gives an account [20 machines at once, and 5 Macs](https://docs.github.com/en/actions/reference/limits), or 40 on a larger plan. A run that tests everything now has {both["jobs"].len} jobs. Up to 14 of them run at once, three on Macs: one small job comes before the library's tests, to look for the mark, and one after them, to leave it. So two such runs together want 28 machines, six of them Macs, and still wait for each other. On 27 December more than a quarter of the jobs waited over a minute for a machine. What helps there is the mark: most runs will not ask for those machines at all.
 
 ## Before and after
+
+On the evening of 27 December the checks had already learnt a simpler rule: skip the library's tests when a change is only in the folder of the site. The marks replace that rule and cover more. So *before*, for a change that does not touch the library, means until that evening.
 
 | | 27 December, the middle run | After |
 |---|---|---|
 | Wait, when the library changed | {one(median("2026-12-27"))} min | {one(both["wait"].number)} min |
-| Wait, when it did not | the same, until that evening | {one(siteOnly["wait"].number)} min |
+| Wait, when the library did not change | the same, until that evening | {one(siteOnly["wait"].number)} min |
 | Machine time, when the library changed | 35 min | {wholeNumber(both["machine"].number)} min |
-| Machine time, when it did not | the same, until that evening | {wholeNumber(siteOnly["machine"].number)} min |
+| Machine time, when the library did not change | the same, until that evening | {wholeNumber(siteOnly["machine"].number)} min |
 """
 
 nbNote(&"""
 - **One run of each kind**, so the second column is a first look. GitHub's machines differ from hour to hour by a third.
-- **The very first run after the change waited {one(firstRun["wait"].number)} minutes, as before.** Its longest job took {one(longest(firstRun)["minutes"].number)}, but the Mac for the GPU came only after {one(queued(firstRun))}, because another pull request was using the machines. Busy hours will still be slow when two pull requests change the library at once.
-- On the evening of the 27th the checks had already learnt to skip the library when a change was only in the folder of the site. The marks replace that rule and cover more.
-- For {history["known_commits"][1].getInt - history["known_commits"][0].getInt} of the {thousands(history["known_commits"][1].getInt)} commits the files are gone, because the branch was rewritten. They count as never tested before, so the share that was repeated is a little higher than the one above.
+- **The very first run after the change waited {one(firstRun["wait"].number)} minutes, as before.** Its longest job took {one(longest(firstRun)["minutes"].number)}, but the Mac for the GPU came only after {one(queued(firstRun))} minutes, because another pull request was using the machines. Busy hours will still be slow when two pull requests change the library at once.
+- The runs tested {thousands(history["known_commits"][1].getInt)} different commits. For {history["known_commits"][1].getInt - history["known_commits"][0].getInt} of them the files are gone, because the branch was rewritten. They count as never tested before, so the share that was repeated is a little higher than the one above.
 """, nkWarning, "What these numbers leave out")
 
 nbText: """
 ## What this changes for narry
 
 - A pull request that changes only pages, and the merge of one that was green, run the site's jobs alone. The working rules say so.
-- A program of a figure is found by `docs/scripts.nim` from its `nbAppScript` line. A post does nothing for it.
+- `docs/scripts.nim` finds the program of each interactive figure by the line, `nbAppScript`, that puts it on the page. Whoever writes a post has nothing to do for it.
 - A new check should be asked two things before it is added: does it make the longest job longer, and does it need a Mac? The rule that a change to the checks comes with its cost was there already, and each cost was small when it was measured. Nobody was adding them up. The working rules now ask both.
 
 ## Sources

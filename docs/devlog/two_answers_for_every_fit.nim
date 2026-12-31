@@ -44,16 +44,25 @@ for m in measured["machines"]:
   doAssert m["lowest points"].getFloat == 0.0
 doAssert changedSteps == 0
 
+nbText: """
+narry is an array library for Nim. To find out what it lacks, the next steps write two programs with it: a model of scikit-learn's, with
+the optimiser it needs, and a piece of SciPy. This step makes the answers that the model and its optimiser will be compared with. A Python script, `tools/fits.py`, asked
+scikit-learn and SciPy once, on one computer, and wrote their answers to files that the tests of narry read. narry has no part in making them.
+
+On this page narry does two things: it fits one of the regressions in the plainest way, to show what goes wrong when only scikit-learn's answer is kept, and it computes
+the loss and its slope, to compare them with scikit-learn's. Both ran when the page was built, on the processor, with narry compiled by Nim 2. (Pietro, narry's author, builds it with coding agents, who are the *we* of this post.)
+"""
+
 nbNote(&"""
-- **scikit-learn's answer is not the lowest point of the loss.** At its defaults its coefficients stop between
-  {power(nearest)} and {power(farthest)} of the largest coefficient away from it. It is meant to: it stops when it is close enough.
+- **scikit-learn's answer is not the lowest point of the loss.** With its default tolerance its coefficients stop between
+  {power(nearest)} and {power(farthest)} of the largest coefficient away from it, leaving out one fit that we cut short on purpose. It is meant to: it stops when it is close enough.
 - **So a file with its coefficients alone would be a bad judge.** A better fit than scikit-learn's would look wrong. For each of nine
   regressions we keep two answers: where scikit-learn stopped, and the lowest point, found with 50 digits.
-- **The processor matters a billion times less.** With other instructions the same fits move by {power(moved)} at most,
+- **The processor matters about a billion times less.** With other instructions the same fits move by {power(moved)} at most,
   and take the same number of steps. Asked for more digits, one of them moves by {power(closeMoved)}.
 - **The formula is already right.** narry gives scikit-learn's loss at a given point, to the last bit, in all nine. What is left
   to write is the optimiser.
-- **The programs will live in `examples/`**, beside the library, and will see only what a user sees
+- **The two programs will live in `examples/`**, beside the library, and will see only what a user sees
   ([decision 0067](../../decisions/)).
 """, nkDone, "What we found")
 
@@ -66,15 +75,16 @@ row has a few numbers. The model multiplies each by a **coefficient**, adds them
 **intercept**, and turns the sum into a probability.
 
 To fit is to choose the coefficients. For that there is a **loss**: one number that says how badly some coefficients explain
-the rows. An **optimiser** starts from zero and walks downhill on it, step by step, until it decides to stop.
+the rows. It includes a **penalty** for large coefficients, and scikit-learn calls the strength of that penalty `alpha`. An **optimiser** starts from zero and walks downhill on it, step by step, until it decides to stop.
 
 And that is the trouble for whoever wants to compare. `add(a, b)` has one right answer, and
-[our referee](../the-referee/) asks NumPy for it bit by bit. A walk downhill ends where the walker is satisfied.
+[our referee](../the-referee/), the program that compares narry's answers with NumPy's, checks it bit by bit. A walk downhill ends where the walker is satisfied: each optimiser has its own test for being close enough, so two right ones give different numbers.
 
 ## How far from the bottom scikit-learn stops
 
-scikit-learn hands the walk to SciPy's `L-BFGS-B`, which stops when the slope is less than `tol`, 0.0001 unless you say otherwise, or when the loss
-has nearly stopped falling. We fitted nine small regressions, and measured the distance between where it stopped and the lowest point, first with its defaults and
+scikit-learn hands the walk to SciPy's `L-BFGS-B`, an optimiser that remembers its last steps to choose the next one. The slope has one number for each coefficient: how fast the loss
+changes with it. `L-BFGS-B` stops when the largest of them, without its sign, is not above `tol`, 0.0001 unless you say otherwise, or when the loss
+has nearly stopped falling. We fitted nine small regressions, of 40 to 60 rows with two or three numbers each, drawn at random, and measured the distance between where it stopped and the lowest point, first with its defaults and
 then with `tol` 1e-8:
 """
 
@@ -95,7 +105,7 @@ const what = {"two-classes": "Two classes, all defaults", "no-intercept": "No in
               "three-classes": "Three classes", "three-classes-no-intercept": "Three classes, no intercept",
               "three-steps": "The first one, stopped after three steps"}
 block:
-  var table = "| Fit | Steps | Distance | With `tol` 1e-8 |\n| --- | ---: | ---: | ---: |\n"
+  var table = "| Fit | Steps | Distance | Distance with `tol` 1e-8 |\n| --- | ---: | ---: | ---: |\n"
   for (name, title) in what:
     table.add &"| {title} | {fit(name)[\"steps\"].getInt} | {power(fit(name)[\"far\"].getFloat)} | {power(fit(name)[\"close far\"].getFloat)} |\n"
   nbText: &"""
@@ -110,8 +120,9 @@ versions, and to use a smaller `tol` if that matters.
 
 ## What goes wrong with one answer
 
-Here is the case at the top of the table, read from the file with the referee's own reader. The data came from a seed, so nothing was downloaded,
-and narry's [random numbers](../the-same-random-numbers/) could draw it again.
+Here is the fit at the top of the table, read with the referee's own reader from one of the files that this step adds. The data came from a seed, so nothing was downloaded,
+and narry's [random numbers](../the-same-random-numbers/) could draw it again. The code is Nim. `parseReference` reads the file, `arrayArg` and `answer` take from a case what was given
+and what was answered, and `toArray` makes a narry array of it on `bkCpu`, narry's ordinary backend, which computes on the processor.
 """
 
 nbCode:
@@ -133,8 +144,9 @@ nbCode:
   echo "the lowest point is     ", lowest
 
 nbText: """
-Now a fit of our own, the plainest there is: compute the slope, take a step against it, repeat. It has no
-memory and no cleverness. Two hundred steps are enough.
+Now a fit of our own, written with narry, the plainest there is: compute the slope, take a step against it, repeat. It has no
+memory and no cleverness. Two hundred steps are enough here, each of twice the slope. (`∙` is narry's matrix product.) In `slope`, `p` is the probability that the model
+gives to each row, and `p - y` is how far that is from the truth. The loss itself comes [further down](#what-can-be-checked-today).
 """
 
 nbCode:
@@ -163,7 +175,7 @@ doAssert away(w, stopped) > 1e-4 and away(w, lowest) < 1e-14
 nbSvg(walkChart(@[Trace(name: "from scikit-learn's answer", colour: 0, points: toScikit),
                   Trace(name: "from the lowest point", colour: 1, points: toLowest)],
                 "The distance of our walk from two answers. From scikit-learn's it falls to about 4e-4 and stays there. From the lowest point it falls to about 1e-16."),
-      "How far our walk is from each answer, after every fourth step. Each label is ten thousand times smaller than the one above. **Measured from scikit-learn's answer, the walk seems to get stuck.** It did not: it went past it.")
+      "How far our walk is from each answer, after every fourth step. Each label is ten thousand times smaller than the one above. **Measured from scikit-learn's answer, the walk seems to get stuck.** It did not: it went past it, to the lowest point.")
 
 nbHowMade("""
 1. Two hundred steps of the walk above. After every fourth, `away` measures how far the coefficients are from each of the two answers.
@@ -183,20 +195,22 @@ and then a real mistake in the fourth digit would pass. With the lowest point be
 digits.
 
 scikit-learn's own numbers still say something the lowest point cannot: what a user of scikit-learn gets, and in how many steps.
-So both stay. How close to each of the two a fit must be is not in the files: the step *How an optimiser walks, and when it stops* says it, and the
-one who compares writes it down. That research, which ran beside this step, asked for three more numbers, and each fit has them:
+So both stay. How close to each of the two a fit must be is not in the files: the research [How an optimiser stops](../how-an-optimiser-stops/) discusses it, and each
+test states its own limit. That research, which ran beside this step, asked for three more answers, and each fit has them:
 
 - **why scikit-learn stopped**: the slope was small, the loss had stopped falling, or it ran out of steps. The last one is not an answer, and nothing should be compared with it;
 - **the slope that was left** there;
-- **how far that slope can carry**, the `reach`. Near the lowest point, no coefficient is farther from it than about `reach` times the largest slope. For
-  the first fit that is {fit("two-classes")["reach"].getFloat:.1f} times {power(fit("two-classes")["slope left"].getFloat)}, or {power(fit("two-classes")["reach"].getFloat * fit("two-classes")["slope left"].getFloat)}. It comes from
-  how fast the slope changes at the bottom: a flat bottom has a long reach. With it a fit can be judged from its own slope.
+- **how far that slope can carry**, the `reach`: how far from the lowest point a fit with that slope can still be. Near the lowest point, no coefficient is farther from it than about `reach` times the largest slope. For
+  the first fit that is {fit("two-classes")["reach"].getFloat:.1f} times {power(fit("two-classes")["slope left"].getFloat)}, or {power(fit("two-classes")["reach"].getFloat * fit("two-classes")["slope left"].getFloat)}: a limit, in the units of the coefficients and not over the largest, and the fit is nearer than that. It comes from
+  how fast the slope changes at the bottom: a flat bottom has a long reach, because a small slope there can still be far from the lowest point. (In numbers: the inverse of the table of second derivatives, and the largest
+  sum of one of its rows, without signs.) With it a fit can be judged from its own slope.
 
 ## How the lowest point was found
 
 With another method, in another arithmetic. **Newton's method** uses the slope and also how the slope itself changes, solves a small linear system at each step, and
-roughly doubles the right digits each time. We ran it in [mpmath](https://pypi.org/project/mpmath/), which computes with as many digits as you ask, and asked for
-50. At the end each number is rounded once to a float. This is the heart of it, from `tools/fits.py`:
+near the bottom roughly doubles the right digits each time. We ran it in [mpmath](https://pypi.org/project/mpmath/), which computes with as many digits as you ask, and asked for
+50. At the end each number is rounded once to a float. This is the heart of it, in Python, from `tools/fits.py`. `look(w)` computes the loss at the coefficients `w`,
+its slope `grad`, and `hess`, how the slope changes (with `False`, only the loss):
 
 ```python
 w = mp.zeros(k * p, 1)
@@ -215,13 +229,18 @@ for _ in range(100):
 Two things check it. scikit-learn's fit with a small `tol`, which shares no code with it, lands {power(fit("two-classes")["close far"].getFloat)} away on the first fit. And our test
 computes the slope there with narry: it is zero, up to rounding, in all nine.
 
-With three classes there is one more thing to know. Adding the same number to every class's intercept changes no probability, so there is a whole line of
+With three classes there is one more thing to know. Each class has its own coefficients and its own intercept. Adding the same number to every class's intercept changes no probability, so there is a whole line of
 lowest points. scikit-learn picks the one where the intercepts add up to zero, and so do we.
 
 ## And on another machine?
 
 The last bits of a sum of products change with the instructions of the processor. We ran the script again with some
-of them turned off, one library at a time, and compared:
+of them turned off, one library at a time, and compared the answers with the files. Each number is the largest difference in any fit, or in any of SciPy's walks, over the largest number of the same answer (the coefficients and the intercept each by itself).
+
+- So that the files come out the same on every x86-64 processor of the last ten years, the script tells NumPy and OpenBLAS (the library that multiplies matrices for NumPy and SciPy) to use only instructions that all of them have: AVX2 and not the newer AVX-512, both of which work on several numbers at once. The first row is that choice, and the second uses all that this machine has.
+- In the third, OpenBLAS computes as on a processor of 2008.
+- In the fourth, NumPy does without AVX2 and AVX-512. In the fifth, C's own library does without them, and without the instruction that multiplies and adds with a single rounding.
+- *SciPy's walks* are `L-BFGS-B` on three functions that have no data, described [below](#what-is-in-the-files).
 """
 
 block:
@@ -233,11 +252,11 @@ block:
 {table}
 - **The steps never changed**: on every row each fit and each walk took as many as before.
 - **The lowest points never changed**, not by a bit: 50 digits leave no room for a processor.
-- **At the defaults the fits move a billion times less than they stop short.** What separates two correct optimisers there is where they stop, not the machine.
+- **At the defaults, other instructions move a fit about a billion times less than its distance from the lowest point.** What separates two correct optimisers there is where they stop, not the machine.
 - **Asked for more digits, the machine is felt**: one fit moves by {power(closeMoved)}. A step of that size near the bottom changes the loss by less than its last digit, so
-  the walk cannot tell which way is down.
-- **SciPy's walks on functions without data move more**, up to {power(descents)}. Two of the three end in a flat valley, and we
-  think that is why: a small difference on the way becomes a longer one along the bottom.
+  the walk cannot tell which way is down. It happens in the three rows where OpenBLAS uses all that this machine has.
+- **SciPy's walks on functions without data move more** than the fits at the defaults, up to {power(descents)}. Two of the three end in a flat valley, and we
+  think that is why: where the bottom is nearly flat, points far apart are almost equally low, so a small difference on the way can move the end by more.
 
 The script asks for the first row's settings by itself, so here it writes the same files every time. Another C library, or a processor from ARM, may change last bits.
 
@@ -254,8 +273,9 @@ Three files in `reference/`, written by `uv run tools/fits.py` with scikit-learn
 
 The next piece of SciPy gets its place there when it is chosen: one function in the script, one line in its list.
 
-They are Nim modules that hold text, as [the referee's](../the-referee/) are, so Nim, Nimony and JavaScript all read them, and CI never runs Python. NumPy's
-files have one answer for a call. A fit has many, so a case can now have a line for each, by name:
+They are Nim modules that hold text, as [the referee's](../the-referee/) are, so Nim, Nimony and JavaScript all read them, and CI never runs Python. The files of NumPy's
+answers have one for each call. A fit has many, so a case can now have a line for each, by name. Here are some lines of the first,
+cut to fit a phone. A line gives a name, a dtype, a shape (`-` for a single number) and the numbers; a float is written as the hexadecimal of its 64 bits:
 
 {excerpt}
 ## What can be checked today
@@ -277,20 +297,21 @@ nbCode:
   echo "slope, scikit-learn: ", toArray(answer(first, "slopeAt"))[0]
 
 nbText: """
-The test does this for all nine cases, with three classes too, on both backends and on the three targets. It also draws the data again from its seed, looks for the
-slope at the lowest point, and computes scikit-learn's probabilities and predictions from its coefficients. **The loss at that point is the same to the last bit in all
+The test does this for all nine cases, with three classes too, on both of narry's backends (one computes at once, the other records the operations and runs
+them later) and on the three targets: Nim, Nimony and JavaScript. It also draws the data again from its seed, checks that the
+slope at the lowest point is zero, and computes scikit-learn's probabilities and predictions from its coefficients. **The loss at the point `at` is the same to the last bit in all
 nine**; slopes and probabilities differ in the sixteenth digit.
 
 ## Where the programs will live
 
-The regression and the piece of SciPy are not parts of the library. Before anyone writes them they need a place.
+The regression, its optimiser and the piece of SciPy, for which [one is recommended](../which-piece-of-scipy/) and not yet chosen, are not parts of the library. Before anyone writes them they need a place.
 
 | Place | For | Against |
 | --- | --- | --- |
 | Inside `src/` | Nothing to set up | Shipped and supported like the library, and it can reach inside, which hides the gaps we look for |
-| In a post's folder | As side quests do | A dated post stands still, and the regression needs the optimiser of another post |
+| In a post's folder | As side quests do | A post is not changed after its date, and the regression needs the optimiser, which another post will build |
 | A repository of their own | Where a real port would live | Today each gap found takes two pull requests in two places |
-| **`examples/`, here** | One pull request adds a function and uses it. CI compiles both | It must be kept from leaning on the inside: that is a rule |
+| **`examples/`, here** | One pull request adds a function and uses it. CI compiles both | It must be kept from using narry's internal modules: that is a rule, below |
 
 [Decision 0067](../../decisions/) takes the last. An example imports `narry` and what else a user may import, and nothing marked internal. The library never imports
 an example. When one needs something the library lacks, that is a finding, and is written down. The path says what it is
@@ -308,10 +329,10 @@ nbText: &"""
 ## What this changes for narry
 
 - `tools/fits.py`, three files of answers, and `tests/test_fits.nim`, which reads them on the three targets.
-- The referee reads a case with several answers, and has `apart`, the distance used on this page. Its self test covers both.
+- The referee reads a case with several answers, and has `apart`, the distance used on this page. The referee tests itself on small examples before it compares anything, and now on these two as well.
 - `reference/PIN` has SciPy and scikit-learn.
 - AGENTS.md has a section, *Examples: programs written with narry*, and the steps that build the two pieces say where their answers are.
-- **Two small things were awkward**, for the list that closes the phase:
+- **Two small things were awkward**. The last post of this phase of the roadmap, in which we use narry to find what it lacks, will gather all such things:
   - reading the one number of `sum(x)` takes `item(a, [])`, and on the backend that records even that is refused; the way that always works is `values(a).f[0]`;
   - `asarray([1.0, 2.0])` does not compile: it wants a seq, `@[1.0, 2.0]`.
 - scikit-learn {pin.scikitLearn} calls the strength of the penalty `alpha`, and is retiring `C`, its inverse. Ours will start from `alpha`.

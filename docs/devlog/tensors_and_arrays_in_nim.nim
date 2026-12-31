@@ -61,34 +61,41 @@ byPerson.sort(Descending)
 let topThreeShare = (byPerson[0][0] + byPerson[1][0] + byPerson[2][0]) * 100 div allCommits
 
 nbText: &"""
-narry wants to be one array interface for Nim, with a reference implementation. Nim has had
+narry wants to be one array interface for Nim: a list of what an array must be able to do, so that
+a function written once runs on any array that can do it. It will come with a reference implementation, a
+plain array of its own. An array behind the interface, narry's own or another library's, is called a *backend*. No array of narry is
+written yet: the small programs on this page are plain Nim. Nim has had
 arrays for {2026 - parseInt(first)} years, so before writing a line the question is: what is
 already there, who made it, and what did they learn? This post reads {repos.len} repositories
 from their own source and history, and the Nim forum where their authors explained themselves.
+The numbers were counted by a script of ours on {collected["collected"].getStr}, in copies of the repositories. We also ran two of the libraries, to see where they compile.
 
 ## The findings, first
 
 - **There is one array that everything stands on: [Arraymancer]({gh(am)})**, started by Mamy
   Ratsimbazafy in {am.year("first")}: {thousands(am.n("nimLines"))} lines of Nim,
   {thousands(am.n("commits"))} commits by {am.n("people")} people. The dataframe, the plots, the
-  numerical methods and the signal processing of SciNim all import its `Tensor[T]`.
+  numerical methods and the signal processing of SciNim, the GitHub organisation that is
+  home to many of these packages, all import its `Tensor[T]` (`T` is the type of the numbers, such as `float32`).
 - **It is alive, and quiet.** {amFirstYear} commits in its first year, {amLastYears} in the last
   two. Its last release is {am["lastTag"].getStr.split(' ')[0]}, of
   {am["lastTag"].getStr.split(' ')[1]}. Its author stepped back in 2021 and others have kept it
   working since.
 - **Its author is writing another one.** In 2026 Mamy started
   [Tensorcery]({at(tattletale, "workspace/tensorcery/DESIGN.md")}), inside his inference engine
-  Tattletale: {thousands(tensorceryLines)} lines so far, for GPUs first. Its design document
-  opens with what Arraymancer taught him, and the first lesson is about the `T` in `Tensor[T]`.
+  Tattletale (a program that runs trained language models): {thousands(tensorceryLines)} lines so far, for GPUs first. Its design document
+  opens with what Arraymancer taught him, and the first lesson is a problem with the `T` in `Tensor[T]`: it is fixed when a
+  program is compiled, and what a file holds is known only when the program reads it.
 - **Nobody has separated the interface from the implementation.** Every library has its own
   concrete type. It was tried once, in 2023: [Platonic]({gh(platonic)}), {platonic.n("nimLines")}
-  lines of concepts written in a week, never used. That is the gap narry is for.
+  lines of concepts (a *concept* of Nim is a list of what a type must be able to do) written in a week, never used. That is the gap narry is for.
 - **Four arguments were already had**, in public, by the people who had to live with the answer:
   sizes in the type, copy or share on assignment, broadcasting in `+` or in its own operator, and
   the element type in the type. narry can start from their conclusions.
-- **Nothing here runs on Nimony or in a browser yet.** We tried Arraymancer and manu, the one
-  library in pure Nim, on narry's three targets: both work on Nim 2, neither compiles to
-  JavaScript, neither compiles on Nimony at our pin.
+- **Neither library we tried runs on Nimony or in a browser yet.** narry has three targets: Nim 2,
+  the JavaScript that Nim 2 writes for a browser, and Nimony, the new Nim compiler. We tried Arraymancer
+  and manu, which is in pure Nim: both work on Nim 2, neither compiles to
+  JavaScript, neither compiles on Nimony at our pin (the version we test with).
 - **It is a handful of people.** Three of them made {topThreeShare}% of the
   {thousands(allCommits)} commits of these repositories. When one of them is busy, a library
   waits.
@@ -105,7 +112,9 @@ nbText: &"""
 ## Eleven years, in one table
 
 Each row is a repository, with what its git history says: the year of its first and of its last
-commit, how many commits, and how many people made them.
+commit, how many commits, and how many people made them. Some rows are not arrays but what arrays are built with, or what is built on them:
+wrappers, plots, a runtime that shares work among the processor's cores. BLAS and LAPACK, in many rows, are the old libraries for fast linear algebra
+that NumPy uses too: BLAS multiplies matrices, LAPACK solves systems and finds eigenvalues.
 """
 
 block:
@@ -125,7 +134,7 @@ block:
     "laser": "fast kernels: loops, SIMD, matrix product",
     "ggplotnim": "plots, on Datamancer",
     "numericalnim": "integration, ODE, optimisation, on Arraymancer",
-    "weave": "a multithreading runtime",
+    "weave": "a multithreading runtime, by Arraymancer's author",
     "Datamancer": "dataframes, on Arraymancer",
     "nimfftw3": "FFTW, wrapped",
     "flambeau": "libtorch (C++), wrapped",
@@ -158,9 +167,9 @@ block:
 
 nbText: &"""
 Three things show in the dates. Two libraries were born within six weeks of each other in spring
-2017, [neo]({gh(neo)}) and Arraymancer, with different ideas of what an array is. 2018 to 2020
-is when most of what exists was started. And after 2021 the new things are few: an experiment
-with a compiler (exprgrad), an experiment with concepts (Platonic), and in 2026 Tensorcery.
+2017, [neo]({gh(neo)}) and Arraymancer, with different ideas of what an array is. 2018 to 2021
+is when most of what exists was started, last of all an experiment with a compiler (exprgrad). And after 2021 the new things
+are few: an experiment with concepts (Platonic), and in 2026 Tensorcery.
 
 ## How they fit together
 
@@ -183,7 +192,7 @@ nbMermaid """flowchart TD
   torch["libtorch"] --> flambeau
   torch --> nimtorch
   gpu["Crucible, Ceramic"] --> tensorcery["Tensorcery"]
-""", "Who uses whom, from the `requires` lines of each package and its imports. manu, exprgrad and Platonic stand alone."
+""", "Who uses whom, from the `requires` lines of each package and its imports. manu, exprgrad and Platonic stand alone. Crucible and Ceramic are two other parts of Tattletale."
 
 nbText: &"""
 The picture has one centre. Jaremy Creechley, the author of Platonic, said it in 2023:
@@ -212,7 +221,7 @@ type
     shape*: set[MatrixShape]
 ```
 
-Everything BLAS needs is a field: the pointer, the order, the leading dimension. He explained
+Everything BLAS needs is a field: the pointer, the order, the leading dimension (how far apart in memory two rows, or two columns, start). He explained
 the choice on the [forum](https://forum.nim-lang.org/t/3214) in 2017: an interface "more familiar
 for people coming from linear algebra (everything there is expressed in vectors and matrices), as
 opposed from the popular Numpy approach where everything is a n-dimensional tensor". He also
@@ -287,7 +296,7 @@ libtorch: Mamy started it, Regis Caillaud (Clonkk) has carried it since, and rel
 in January 2026. Its README still says "not ready for general use".
 
 What a wrapper gives is a great deal of working code at once. What it costs is the other
-library: flambeau needs `nim cpp` and downloads libtorch when it installs. Mamy built Tattletale
+library: flambeau needs Nim's C++ backend (`nim cpp`) and downloads libtorch when it installs. Mamy built Tattletale
 on libtorch first, and in September 2026 wrote that he would "completely remove
 libtorch/C++/pcre2 and all non-Nim dependencies" and so "write Yet Another Tensor Library"
 ([forum](https://forum.nim-lang.org/t/13917)).
@@ -313,7 +322,7 @@ public static type". And it is **lazy**: `a + b` records an addition, and work h
 value is read (`item`, `eval`), as in Apple's MLX. Arraymancer computes at once, as NumPy does.
 
 Two more are worth a line. [manu]({gh(manu)}) by Antonis Geralis is matrices in pure Nim, a port
-of NIST's JAMA with no BLAS at all: LU, QR, SVD, eigenvalues in {thousands(manu.n("nimLines"))}
+of NIST's JAMA, a matrix library for Java, with no BLAS at all: LU, QR, SVD, eigenvalues in {thousands(manu.n("nimLines"))}
 lines. And [exprgrad]({gh(repo("exprgrad"))}) by Can Lehmann is a small compiler: you write the
 loops of an array operation in a little language, and it derives the gradient and generates
 the code.
@@ -364,7 +373,7 @@ nbText: &"""
 
 In NumPy, `a + 1` adds 1 to every element, and a column plus a row makes a table: the shapes
 are *broadcast*. Andrea and Mamy both wanted `+` and `*` to mean what they mean in linear
-algebra, so in Arraymancer broadcasting has its own operators, with a dot: `a +. 1.0`, `a *. b`.
+algebra, so in Arraymancer broadcasting has its own operators, with a dot: `a +. 1.0`, `a *. b`. (`a * b` is the matrix product, and `a *. b` multiplies number by number.)
 "The benefit is that if you have strange results you can grep those." The Array API standard
 decides the other way: `+` broadcasts, and the matrix product is its own function, `matmul`.
 
@@ -402,8 +411,8 @@ nbCode:
 
 nbText: &"""
 Jaremy answered in that thread with the other side: at some point a loop over floats must be
-written for floats, and a library that fixes the list of element types cannot hold a user's own
-type, such as a number with a unit. Datamancer shows the middle: its column is an object with a
+written for floats. A library that keeps the element type as a value chooses that loop while the program runs, from a list fixed in advance, and
+such a list cannot hold a user's own type, such as a number with a unit. Datamancer shows the middle: its column is an object with a
 case for each kind, and inside each case an Arraymancer `Tensor[float]`, `Tensor[int]`,
 `Tensor[string]`. The Array API standard sides with the value: an array has a `dtype` attribute,
 and the type of the array does not change with it.
@@ -411,8 +420,9 @@ and the type of the array does not change with it.
 ## Tried here: three targets
 
 narry compiles one source on Nim 2, on Nimony, and to JavaScript. Where do today's libraries
-stand? We tried the two that had a chance: Arraymancer, and manu, which is pure Nim. Nim
-{experiments["nim"].getStr}, Nimony {experiments["nimony"].getStr} at our pin.
+stand? We tried the two that had a chance: Arraymancer, and manu, which is pure Nim. Each program makes a 2×2
+table; Arraymancer's adds 1 to it and sums it, manu's multiplies it by itself. Arraymancer's matrix product, which needs a BLAS library, is tried apart. Nim
+{experiments["nim"].getStr}, Nimony {experiments["nimony"].getStr} at our pin. Each was run once, on Linux, so the seconds are only an indication.
 """
 
 block:
@@ -434,16 +444,16 @@ On Nim 2.4 both work at the first try, and Arraymancer compiles in about three s
 years of other people's care. On JavaScript both stop at memory: they allocate with `alloc`
 and `deallocShared`, which the JavaScript backend does not have. On Nimony, Arraymancer stops
 at its first module (it asks the compiler's version with `NimMajor`; further on, its macros use
-`quote`), and manu makes the compiler itself fail, which is a bug of Nimony at this commit and
-not of manu. And the last row is the friction Mamy named in 2026, "the same linking friction I
+`quote`, Nim's way to write inside a macro the code it should produce), and manu makes the compiler itself fail, which is a bug of Nimony at this commit and
+not of manu. And the row with a BLAS that is not there is the friction Mamy named in 2026, "the same linking friction I
 had with Arraymancer and BLAS": the program compiles, and fails where it runs if the library is
 not there.
 """
 
 nbNote("""
 None of this is a fault. None of these libraries was written for Nimony or for a browser, and
-Nimony changes week by week. It says where narry is alone for now: an array that compiles on
-Nimony and to JavaScript does not exist yet in what we read.
+Nimony changes week by week. An array that compiles on Nimony and to JavaScript is what narry
+wants to be, and neither of the two we tried is one yet.
 """, nkNim, "What the table says, and what it does not")
 
 # ----------------------------------------------------------------------------------------- people
@@ -487,10 +497,10 @@ under two names is counted once).
 - And the newest commits of Arraymancer, in autumn 2026, are a transformer and a small GPT by
   **Phil Wang** (lucidrains).
 
-[SciNim](https://github.com/SciNim) is the organisation where most of this lives. It is not a
+[SciNim](https://github.com/SciNim) is the organisation where much of this lives, {repos.countIt(it["repo"].getStr.startsWith("SciNim/"))} of the {repos.len} repositories. It is not a
 library: it is a home, so that a package survives its author changing jobs. Pietro's talk
 [Sailing Seas of Scientific Nim](https://pietroppeter.github.io/talk-sailing-seas-scientific-nim/),
-given in November 2026 at the same conference where Mamy presented Tattletale, put the risk in
+given in November 2026 at Compute! Paris 2026, the same conference where Mamy presented Tattletale, put the risk in
 one line: the ecosystem depends on a few contributors, and "when life happens, development
 stops".
 """
@@ -514,6 +524,23 @@ In May 2023 Jaremy Creechley published [Platonic]({gh(platonic)}): "a repo for d
 of Concepts for core math types like Matrices, Vectors, and Tensors. Ideally if it works well
 something like this could be added to SciNim for a common interface"
 ([forum](https://forum.nim-lang.org/t/10223)). It is the idea of narry, three years early.
+In a few lines, the idea is this. `Summable` is a concept, `mean` is written once for whatever satisfies it, and here it runs on two types that know nothing of each other:
+"""
+
+nbCode:
+  type Summable = concept
+    proc sum(x: Self): float      # Self is the type that is being asked
+    proc size(x: Self): int
+
+  proc sum(x: Strided): float = x.data[].foldl(a + b)
+  proc size(x: Strided): int = x.data[].len
+  proc sum(x: Shared): float = x.data.foldl(a + b)
+  proc size(x: Shared): int = x.data.len
+
+  proc mean[A: Summable](x: A): float = x.sum / x.size.float
+  echo mean(m), " ", mean(c)
+
+nbText: &"""
 The repository has {platonic.n("commits")} commits, all between {platonic["first"].getStr} and
 {platonic["last"].getStr}, and its README says "it's currently more of a proposal and is not
 used anywhere".
@@ -536,9 +563,9 @@ Three things, as far as we could check.
   rewriting the parts that make it pleasant.
 - **Nimony checks more.** Andreas Rumpf in October 2026: Nimony "caught up with borrow checking,
   has static array index checking" ([forum](https://forum.nim-lang.org/t/14222)). It also checks
-  a generic when it is declared, which is why narry spells out its concepts
-  ([Nim 2 and Nimony](../../two-compilers/)). The old wish for sizes checked by the compiler may
-  get a better answer there than `static[int]` gave in 2015. We did not try it.
+  a generic when it is declared: a function written for a concept may use only what the concept lists. That is why narry's concepts will name every operation they need
+  ([Nim 2 and Nimony](../../two-compilers/)). And a compiler that checks an index against an array's size before the program runs may one day check that two sizes agree too. That would be a
+  better answer to the old wish than the `static[int]` of 2015, a size written in the type. This is a guess: we did not try it.
 - **One source for both is new for arrays, but not new.** Pietro's
   [yammy](https://github.com/pietroppeter/yammy) does it for a parser. narry is the first
   attempt we know of to do it for numbers.
@@ -547,26 +574,27 @@ Three things, as far as we could check.
 
 1. **The interface is the contribution; say so.** Nim has a good array. It lacks a way to write
    a function once for Arraymancer's tensor, a GPU tensor and a browser's. That is
-   {decision("0002")}, and this research confirms it.
+   what {decision("0002")} says (the project writes its choices down as numbered records): the interface is a set of concepts, and the functions are written for
+   whatever satisfies them. This research confirms it.
 2. **Do not repeat Platonic.** An interface needs an implementation and a user from the first
    day. The roadmap already has both (the reference backend, then logistic regression). Add a
    third proof: a second backend that narry did not write.
 3. **Hand data to Arraymancer.** A new step is on the roadmap, *A bridge to Arraymancer*
    (Pietro, 24 December 2026: it stays):
    an Arraymancer `Tensor[T]` satisfies narry's concepts through a small adapter, and data
-   crosses without a copy. It makes narry useful to the people in this post, and it is the
-   second backend of point 2.
-4. **Sizes stay out of the type.** Shapes are values. Two authors tried the other way and came
+   crosses without a copy. narry's array has no `T` ({decision("0011")}), so the adapter turns the `T` into the value that names it, such as `float32`. The bridge makes narry useful to the people in this post, and it is the
+   second backend, the third proof asked for just above.
+4. **Sizes stay out of the type.** Shapes are values. Andrea Ferretti and Mamy Ratsimbazafy tried the other way and came
    back, and the standard agrees.
 5. **`+` broadcasts and `matmul` is a function**, as the standard says ({decision("0004")}).
    This differs from Arraymancer's `+.` on purpose, and the bridge's page must say it loudly:
    a user of both will meet it.
-6. **Plain Nim first, BLAS by choice.** The last row of the table is why {decision("0006")} has
+6. **Plain Nim first, BLAS by choice.** A program that stops where BLAS is missing, as in the table of what we tried, is why {decision("0006")} has
    a plain version of every borrowed piece as the default. laser's matrix product (Apache-2.0)
    and manu's decompositions (MIT) are the first places to look when narry needs a fast
    product or an SVD in Nim; both need a header and a `NOTICE` if ported.
-7. **Memory is the JavaScript problem.** Both libraries we tried failed on `alloc`. The
-   reference backend keeps its numbers in a `seq`, and aligned buffers are a native-only piece
+7. **Memory is the JavaScript problem.** Both libraries we tried failed on a function that takes or gives back memory by hand. The
+   reference backend keeps its numbers in a `seq`, and aligned buffers (memory that starts at an address which suits the processor's fast instructions) are a native-only piece
    behind a switch ({decision("0008")}).
 """
 
@@ -579,13 +607,14 @@ first. A concept can ask for either, or let a backend choose. This should be dec
 record, in the step *The concepts*, before any function is written: it shapes every signature.
 
 **Pietro's answer**, 24 December 2026: dtype. An array has one type, and what it holds is a
-`dtype` value, as in the standard. It is {decision("0011")}.
+`dtype` value, as in the standard. It is {decision("0011")}. The price is Jaremy's point: an element type
+that is not in the standard's list, such as a number with a unit, has no place in this design.
 """, nkQuestion, "Answered: the element type is a dtype")
 
 nbNote(&"""
 **Does `b = a` copy?** Arraymancer started with copies and moved to sharing within a year. The
 standard leaves views to each library and tells portable code not to rely on either. narry's
-reference backend must pick one and its tests must pin it. A second record, same step.
+reference backend must pick one and its tests must pin it. It needs a decision record of its own, in the same step, *The concepts*.
 
 **Pietro's answer**, 24 December 2026: it shares, as a slice does; a copy is asked for by name,
 and an array can be marked read-only. For the reference implementation only: the concepts
@@ -594,13 +623,13 @@ promise nothing about it. It is {decision("0014")}.
 
 nbText: &"""
 Two more things the roadmap may want later, noted here and not added: Tensorcery as a GPU
-backend (it has WebGPU, which fits the browser; it is lazy, which fits the split between
-concepts that a tracer can satisfy and those that need the data), and a page that maps
+backend (it has WebGPU, which fits the browser; it is lazy, and some of narry's concepts will be
+ones that an array which only records what is asked of it can satisfy, while others need the numbers), and a page that maps
 Arraymancer's function names to the standard's.
 
 ## What was checked, and what was not
 
-- Checked: every number above comes from `git log` of a clone made on
+- Checked: every number above comes from `git log`, read on
   {collected["collected"].getStr} ([collect.py](https://github.com/pietroppeter/narry/blob/main/docs/devlog/data/tensors_and_arrays_in_nim/collect.py)),
   and the table of tries from running the compilers
   ([experiments.sh](https://github.com/pietroppeter/narry/blob/main/docs/devlog/data/tensors_and_arrays_in_nim/experiments.sh)).

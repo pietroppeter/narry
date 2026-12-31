@@ -47,18 +47,20 @@ proc phones(): string =
   result.add "</svg>"
 
 nbText: &"""
-narry began as a copy. Its site, its working rules and its checks were taken [from nimaki, part by part](../a-stage-for-an-array/), and nimaki had taken them from *gleam in nim*. The next library, whatever it will be, should start with what was learnt here, and without narry's snow.
+narry, an array library for Nim, began as a copy. Its site, its working rules and its checks were taken [from nimaki, part by part](../a-stage-for-an-array/), and nimaki had taken them from *gleam in nim*. All three are projects of Pietro, who directs the coding agents that write them, and who reviews their work: nimaki draws Mermaid diagrams, and *gleam in nim* is a port of the Gleam compiler. The next library, whatever it will be, should start with what was learnt here, and without narry's snow (its emoji is ❄️).
 
-Now that takes one command. This one makes *twig*, a library that does nothing:
+Now that takes one command, `tools/stage.nim`, a program in Nim that copies files and fills in names. This one makes *twig*, an example whose library holds only its version number:
 
 ```sh
 nim r tools/stage.nim ../twig twig "A small library that shows what a new repository starts with."
 ```
 
-It writes a folder ready for its first commit: {thousands(total("framework"))} lines that come from here as they are, and {thousands(total("start"))} for the new library to make its own. The pages build, the tests pass on Nim, on Nimony and on JavaScript, and nothing in them talks about arrays.
+It writes a folder ready for its first commit: {thousands(total("framework"))} lines that come from here as they are, and {thousands(total("start"))} for the new library to make its own (empty lines, fonts and the files that draw formulas are not counted). The pages build, the tests pass on Nim, on Nimony (the new Nim compiler, which narry supports too) and on JavaScript, and nothing in them talks about arrays.
+
+This post says what is copied and what stays here, why we wrote a command and not a template, and how the command tells the two apart.
 """
 
-nbSvg(phones(), "The first page of *twig*, as the command leaves it, light and dark: the phases of its roadmap, the first one opened. Its first step, the plan, is under way.")
+nbSvg(phones(), "The first page of *twig*, as the command leaves it, light and dark: the phases of its roadmap, the first one opened. Its first step, the plan, is under way. The pictures were taken in Chromium before this page was built.")
 nbHowMade """
 `tools/stagetest.sh` wrote the repository and built its pages. A script opened the home page in Chromium at the width of a phone, pressed the first phase, and took a picture in each mode (`shot.js`, whole at the end of this page).
 """
@@ -70,28 +72,28 @@ nbText: """
 
 **Copied as it is**, because it names no library:
 
-- *How we work*: the review of a page on a phone, and the skill that reads its comments.
-- *The site*: the blocks, the look, the devlog, the roadmap that draws *what waits for what*, the decisions and the human decisions.
-- *The checks*: the links, no HTML in a page, the files for agents, the human decisions.
-- *The setup*: Nim, Nimony and the pages' packages, pinned, and the script that installs them.
+- *How we work*: the review of a page on a phone, and the skill (instructions for a coding agent) that reads its comments.
+- *The site*: the blocks that pages are written with, the look, the devlog, the roadmap that draws *what waits for what*, the decisions, and the human decisions (the page that lists what Pietro decided, and how much of each decision was his own).
+- *The checks*: that every link leads somewhere, that no page holds HTML, that the files written for coding agents are complete and not too long, and that each entry of the human decisions is well formed.
+- *The setup*: Nim, Nimony and the pages' packages, each at a fixed version, and the script that installs them.
 
 **A start, for the new library to change**:
 
-- *How we work*: the working rules (`AGENTS.md`), decision 0001 and the first plan.
-- *The site*: its name, the home page, the side quests, `llms.txt` and the list of the pages.
+- *How we work*: the working rules (`AGENTS.md`, which the coding agents read), decision 0001 (choices are written down, in short dated records) and the first plan.
+- *The site*: its name, the home page, the side quests, `llms.txt` (a map of the site for coding agents) and the list of the pages.
 - *The checks*: CI in four jobs, and one test.
-- *The library*: an entry point, a version, and `reference/PIN`.
+- *The library*: an entry point, a version, and `reference/PIN`, the file that names the versions the library is built with and measured against.
 
 **Stays here**, because it is about arrays:
 
-- *How we work*: the rules on arrays, dtypes and backends, the referee and the benchmark.
-- *The site*: the guide, the Reference, the coverage map, the benchmark, *Nim 2 and Nimony* and the upstream debt.
+- *How we work*: the rules on arrays, dtypes and backends, the referee (the tool that compares narry's answers with NumPy's) and the benchmark.
+- *The site*: the guide, the Reference, the coverage map, the benchmark, *Nim 2 and Nimony*, and the upstream debt (the page of what could move from narry to other projects).
 - *The checks*: the tests against NumPy, in browsers and on GPUs, and the wheels.
 - *The library*: `src/`, `examples/` and `python/`.
 
 So that the first group can be copied, it must not know whose site it is. It did: narry's name, address, icon and the versions in the footer were spread over eight files. They are now in one, `docs/library.nim`, and the list of the pages in another, `docs/pages.nim`. That was most of the work, and it is good for narry too: its pages are the same as before.
 
-What could not move has a mark around it, and the command leaves those lines out:
+What could not move has a mark around it, and the command leaves those lines out. This is from `tools/setup.sh`, the script that installs what is needed:
 
 ```sh
 # >>> only narry
@@ -102,10 +104,10 @@ What could not move has a mark around it, and the command leaves those lines out
 
 ## Why a command, and not a template to copy
 
-GitHub can mark a repository as a *template*, and a new one starts as a copy of it. We looked first at what copying had done so far. These are ten files that went from *gleam in nim* to nimaki to narry by hand.
+GitHub can mark a repository as a *template*, and a new one starts as a copy of it. We looked first at what copying had done so far: how much of a file is still the same after it was copied into another project and work went on there. These are ten files that all three projects have, copied from one to the next (one of them, `review.js`, comes from tabelline, another project of Pietro's). A script compared them line by line.
 """
 
-nbSvg(handedDown(), "Ten files as they are in narry today. The full bar is the lines that were already in nimaki, the pale one all the lines there are.")
+nbSvg(handedDown(), "Ten files as they are in narry today. The full bar is the lines that were already in nimaki, also when nimaki had them from *gleam in nim*. The pale one is all the lines there are.")
 
 let (blockFile, rules, driftTool) = (handedOn("docs/blocks.nim"), handedOn("AGENTS.md"), handedOn("tools/drift.nim"))
 nbHowMade &"""
@@ -115,25 +117,25 @@ nbHowMade &"""
 """
 
 nbText: &"""
-Two kinds of files are in there. The small checks never changed: `tools/drift.nim` has the same {driftTool["lines"][2].getInt} lines in all three. The parts a reader sees kept growing: `docs/blocks.nim` went from {blockFile["lines"][0].getInt} lines to {blockFile["lines"][1].getInt} to {thousands(blockFile["lines"][2].getInt)}, and of nimaki's {rules["lines"][1].getInt} lines of rules only {rules["kept"][1].getInt} are still here word for word.
+Two kinds of files are in there. The small checks hardly changed: `tools/drift.nim`, which looks for HTML in the pages, has the same {driftTool["lines"][2].getInt} lines in all three. The parts a reader sees kept growing: `docs/blocks.nim` went from {blockFile["lines"][0].getInt} lines to {blockFile["lines"][1].getInt} to {thousands(blockFile["lines"][2].getInt)}, and of nimaki's {rules["lines"][1].getInt} lines of rules only {rules["kept"][1].getInt} are still here word for word.
 
-So a template would have been old in a week. It would also need somebody to carry each improvement over, and nobody did that for the three projects we have. A command that reads the living repository has nothing to carry: it copies what is there today.
+So a template would soon have been out of date. It would also need somebody to carry each improvement over, and nobody did that for the three projects we have. A command that reads the living repository has nothing to carry: it copies what is there today.
 
-The price is that narry has to stay ready to be copied, and it is easy to write *narry* again in a shared page without noticing. So CI now writes *twig* in every pull request and does with it what a first push would do.
+The price is that narry has to stay ready to be copied, and it is easy to write *narry* again in a shared page without noticing. So CI now writes *twig* in every pull request, builds its pages and runs its checks and its tests, as a first push would do. The tests on Nimony are left out there, and so is the publishing of the pages. This finds a shared page that needs a file which only narry has. It does not search for the word *narry*, so a sentence that names it can still slip through.
 
 ## How it works
 
-The command has a list of files to copy, and a folder, [`stage/`](https://github.com/pietroppeter/narry/tree/main/stage), with what a new library starts from, where words such as `@NAME@` are filled in. Two small functions clean what is copied. The first leaves out what is between the marks:
+The command has a list of files to copy, and a folder, [`stage/`](https://github.com/pietroppeter/narry/tree/main/stage), with what a new library starts from, where words such as `@NAME@` are filled in: `const @NAME@Version* = "0.0.1"` becomes `twigVersion`. Two small functions, in Nim, clean what is copied. The first leaves out what is between the marks:
 
-{codeOf("tools/stage.nim", "withoutNarry")}
+{codeOf("cleaning_that_day.nim", "withoutNarry")}
 
-The second is for the look. Many posts here have a figure with rules of its own, for a drum or a telephone's keys. Each group of rules starts with a comment that names its post, a habit we had for another reason, and that is enough to leave them out:
+The second is for the look, whose CSS rules are in `docs/theme.nim`, as a long text between triple quotes. Many posts here have a figure with rules of its own, for a drum or a telephone's keys. Each group of rules starts with a comment that names its post, a habit we had for another reason, and that is enough to leave them out. The triple quotes end the text, so there the function stops skipping:
 
-{codeOf("tools/stage.nim", "withoutPosts")}
+{codeOf("cleaning_that_day.nim", "withoutPosts")}
 
-It is how `docs/theme.nim` goes from {thousands(inTheme("narry"))} lines to {thousands(inTheme("lines"))}.
+Together the two functions take `docs/theme.nim` from {thousands(inTheme("narry"))} lines to {thousands(inTheme("lines"))}.
 
-One thing comes along that a new library may not expect: narry itself. The blocks draw arrays with it, so it is one of the packages the pages are built with, at the commit the stage was written from. The library does not need it.
+One thing comes along that a new library may not expect: narry itself. The blocks that every page shares can draw an array, and import narry for it, so it is one of the packages the pages are built with, at the commit the stage was written from. The library does not need it.
 
 ## What a new repository has to do by hand
 
@@ -142,22 +144,22 @@ One thing comes along that a new library may not expect: narry itself. The block
 3. Write its first post. The plan is there with three questions to answer: which program should be possible at the end of the first phase, what says that an answer is right, and where it must run.
 4. Choose its look. It starts with narry's tiles and colours and a 🌱, and a step of its roadmap is there to change them.
 
-The roadmap has a first phase of five steps, in the order that worked here: the plan, research on who does the same elsewhere, a *referee* that knows the right answers, the look, and a milestone.
+The roadmap has a first phase of five steps, in the order that worked here: the plan, research on who does the same elsewhere, a *referee* that knows the right answers, the look, and a milestone (a post that shows that the phase reached its goal, and looks back at it).
 """
 
 nbNote("""
-- `sh tools/stagetest.sh --nimony` on a clean folder: the setup, the tests three ways, eight pages, no broken link, no HTML in a page. About half a minute, when the packages are already there.
+- `sh tools/stagetest.sh --nimony`, the script that CI runs too, which writes *twig* and does there what is listed here. On a clean folder: the setup, the tests three ways, eight pages, no broken link, no HTML in a page. About half a minute, when the packages are already there.
 - narry's own pages, before and after its name moved to one file: the same, but for where two lines of the footer break.
 """, nkDone, "Checked")
 
 nbNote("""
 - **A real first push.** Nobody made a repository on GitHub with it yet. Its CI is a shorter copy of ours, and the commands in it were run here one by one, but GitHub has not run that file.
 - **The pages that a library gets later**: a guide whose examples run, a Reference made from the source, a benchmark. They still know that they are about narry. The library that needs one first can take ours as an example, and that is the moment to clean it.
-- **The upkeep.** This is the start of a project. How it goes on once there are users is what narry's next phase will find out.
+- **The upkeep.** The command gives a library its start. How to look after a library once it has users is what narry's next phase, the months after its release, will find out.
 """, nkWarning, "Not checked, or not there")
 
 nbNote("""
-Should the framework become a package of its own, that narry and the next library both depend on? A fix would then reach every project at once, and it could be the first home of [Operetta](../../upstream/), Pietro's name for the parts his projects share. We would wait: with one more library we will know which parts two libraries really share. Until then an improvement goes back by hand.
+Should the framework become a package of its own, that narry and the next library both depend on? A fix would then reach every project at once, and it could be the first home of [Operetta](../../upstream/), Pietro's name for the parts his projects share. We would wait: with one more library we will know which parts two libraries really share. Until then, an improvement made in one library has to be carried to the other by hand.
 """, nkQuestion, "For Pietro, and not now")
 
 nbText: """
@@ -165,7 +167,7 @@ nbText: """
 
 - `docs/library.nim` and `docs/pages.nim` are where the site says whose it is. A shared page or block does not name narry: it reads the name from there. The section *The stage* of the [working rules](../../agents/) says so.
 - CI writes a new repository in each pull request, beside the other jobs, so nobody waits for it.
-- The post on [what the whole experiment took](../../roadmap/) will say what we would do otherwise. What it finds about the rules goes into `stage/AGENTS.md`.
+- A later post, on [what building narry took](../../roadmap/) in hours, threads and tokens, will say what we would do otherwise. What it finds about the rules goes into `stage/AGENTS.md`.
 
 ## Sources
 

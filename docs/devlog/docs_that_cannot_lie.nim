@@ -1,6 +1,5 @@
 ## devlog: 24 Dec 2026 B tool.4 | Docs that cannot lie | The API reference is made from the source, and every example in it is run on every push.
 ## kind: tooling
-import std/[strutils, strformat, os]
 import nimib
 import ../blocks
 import ../../tools/apidoc
@@ -8,41 +7,54 @@ import ../../tools/apidoc
 nbInit
 nb.usePost()
 
-# the one module the library had when this was written; the page Reference shows them all
-let version = apiModule("narry/version")
-
-nbText: &"""
+nbText: """
 ## The finding
 
-narry now has a page, [Reference](../../api/), that lists every name the library exports,
+narry is an array library for Nim, at its beginning. It now has a page, [Reference](../../api/), that lists every name the library exports,
 with its signature, what it does, and a small example. Nobody writes that page: a tool reads
 the source and makes it. A check in CI runs every example and fails when one does not print
 what it says, so the page cannot fall behind the code.
 
-Today it is a short page: the library exports {version.symbols.len} name, `{version.symbols[0].name}`,
-with {version.symbols[0].examples.len} example. That is the point of doing it now. The first array code is being written, and it arrives with the
-rule already in place.
+Today it is a short page: the library exports one name, `narryVersion`,
+with one example. That is the point of doing it now. The first array code is being written, and it arrives with a
+rule already in place: every exported function has an example, and CI runs it.
 
 ## Why now, and why not before
 
-Pietro asked: nimaki and gleam-in-nim have no API reference and never missed one, should
+Pietro, narry's author, asked: nimaki and gleam-in-nim have no API reference and never missed one, should
 narry have one, kept up to date, perhaps the way tabelline does it? And then: "I like docs
-with small examples".
+with small examples". The three are earlier projects of his in Nim: nimaki draws Mermaid diagrams,
+gleam-in-nim is a port of the Gleam compiler, and tabelline makes tables.
 
 The difference is what each project is. nimaki has one entry point, `render`, and Gleam's
-compiler is a program. narry is a library of a few hundred functions that people call by
-name: the Array API standard alone has 226 entries. A reader needs to look one up.
+compiler is a program. narry is to be a library of a few hundred functions that people call by
+name: the Array API standard, the list of functions for array libraries that narry follows, alone has 226 entries. A reader needs to look one up.
 
 ## What a doc comment is
 
 In Nim, a comment that starts with `##` under a declaration belongs to it: the compiler keeps
-it, and tools can read it. This is the whole of `src/narry/version.nim`:
+it, and tools can read it. This is the whole of `src/narry/version.nim`, where the `*` after a name exports it:
 """
 
-nbText: "```nim\n" & readFile(docsDir / ".." / "src" / "narry" / "version.nim").strip & "\n```"
+# as it was on the day of the post: the module has more in it now
+nbText: """
+````nim
+## The version of narry, in one place (`narry.nimble` says the same).
+
+const narryVersion* = "0.0.1"
+  ## The version of narry, as `major.minor.patch`.
+  ##
+  ## ```nim
+  ## echo narryVersion
+  ## ```
+  ## ```text
+  ## 0.0.1
+  ## ```
+````
+"""
 
 nbText: """
-The comment holds two fences. The first, `nim`, is an example. The second, `text`, is what the
+The comment holds two fences, blocks of code between lines of three backticks. The first, `nim`, is an example. The second, `text`, is what the
 example prints. That pair is the unit of the reference: something to copy, and what to expect.
 
 ## How the page is made
@@ -53,19 +65,28 @@ It does two things for each module under `src/`.
 It asks the compiler which names are exported (`nim jsondoc`): their kind, their signature,
 their line. The compiler is the one that knows, so a name cannot be missed or invented.
 
-It takes the doc comment from the source file, as written. The compiler would render it as
-reStructuredText; the pages are Markdown, so the tool reads the lines itself.
+It takes the doc comment from the source file, as written. The compiler would read it as
+reStructuredText, another way to mark up text; the pages are Markdown, so the tool reads the lines itself.
 
-Here it runs on this page, on that module:
+This is a small Nim program that uses the tool on that module, and what it printed when this post was written:
+
+```nim
+let m = apiModule("narry/version")
+for s in m.symbols:
+  echo m.name, ": ", s.kind, " ", s.name
+  echo "  signature: ", s.signatures[0]
+  echo "  example:   ", s.examples[0].code
+  echo "  prints:    ", s.examples[0].output
+```
+```text
+narry/version: const narryVersion
+  signature: narryVersion = "0.0.1"
+  example:   echo narryVersion
+  prints:    0.0.1
+```
+
+The page Reference shows the same for each name: the signature, the text of the doc comment, the example and what it prints.
 """
-
-nbCode:
-  let m = apiModule("narry/version")
-  for s in m.symbols:
-    echo m.name, ": ", s.kind, " ", s.name
-    echo "  signature: ", s.signatures[0]
-    echo "  example:   ", s.examples[0].code
-    echo "  prints:    ", s.examples[0].output
 
 nbMermaid """flowchart LR
   SRC[src/, with doc comments] --> T[tools/apidoc.nim]
@@ -79,7 +100,8 @@ nbText: """
 
 A page made from the source cannot name a function that is gone. It can still be poor: a name
 with no explanation, an example that no longer works. So `nim r tools/apidoc.nim --check` runs
-in CI and fails on any of these.
+in CI and fails on any of these. The coverage map, in the last row, is the page that lists the
+functions of the standard and says which of them narry has.
 
 | What it finds | Why it matters |
 | --- | --- |
@@ -88,8 +110,9 @@ in CI and fails on any of these.
 | An example with no `text` fence, or one that prints something else | The page would promise an output the code does not give |
 | A function the coverage map calls done that no module exports | Two pages would disagree |
 
-All the examples are put in one program, each in its own block, and compiled once. Here is the
-check finding a wrong example, on a made-up doc comment:
+All the examples are put in one program, each in its own block, and compiled once. The program prints a line with a number before each example, so the
+check knows which output belongs to which. Here is what
+the check reads in a made-up doc comment whose example is wrong:
 """
 
 nbCode:
@@ -107,24 +130,32 @@ echo 1 + 1
   echo "it says it prints: ", ex.output
 
 nbText: """
-On the real library, the same example would fail the build with a line that says what it
-printed and what the fence says. I tried the four failures by hand on a scratch module before
+The check then runs the example and compares. With this doc comment on a function `addOne` of a scratch module, it
+printed this and failed:
+
+```text
+ERROR narry/scratch: the example of `addOne` prints
+    2
+  and its ```text fence says
+    3
+```
+
+I tried four failures by hand on a scratch module before
 writing this: an undocumented constant, a proc without an example, a wrong output and an
 example that does not compile each gave one `ERROR` line and a non-zero exit.
 """
 
 nbNote("""
-The check adds about five seconds to the Nim job of every run today (measured here: 4.5
-seconds, of which most is compiling the tool). It grows slowly: one more compilation of the
-library for all the examples together, and one `nim jsondoc` per module. The pages job runs
-`nim jsondoc` per module too. I will measure again when the library has its first fifty
+The check today adds about five seconds to every run of the CI job that tests on Nim 2 (4.5 seconds on the machine where this
+post was written, of which most is compiling the tool). It grows slowly: one more compilation of the
+library for all the examples together, and one `nim jsondoc` per module. The pages job runs `nim jsondoc` per module too. I will measure again when the library has its first fifty
 functions.
 """, nkInfo, "What it costs")
 
 nbNote("""
-The examples run on Nim 2 only. They are there to show how a name is used. That a function
-gives NumPy's values, on Nim, on Nimony and in JavaScript, is the referee's job
-([The referee](../the-referee/)), and stays there.
+No check reads the words of a doc comment: whether an explanation is true is for a person to say. And the examples run on Nim 2 only. They are there to show how a name is used. That a function
+gives NumPy's values, on Nim, on Nimony (the new Nim compiler) and in JavaScript, is the job of [the referee](../the-referee/),
+the tool that compares narry's answers with NumPy's, and stays there.
 """, nkWarning, "What it does not check")
 
 nbText: """
@@ -133,14 +164,14 @@ nbText: """
 They answer different questions. The [coverage map](../../coverage/) follows the standard: 226
 names that should exist, and where each stands. The reference follows the code: what exists
 today, and how to call it. When a name on the reference is one of the standard's, the page
-says which section it is in and links the map. When the map says a function is done, the
+says which section of the standard it is in and links the map. When the map says a function is done, the
 check wants to find it exported.
 """
 
 nbNote("""
-The rule that every function must have an example, and that CI fails without one, is mine:
+The rule that every function must have an example, and that CI fails without one, comes from me, the coding agent that wrote the tool and this post:
 Pietro asked for a reference kept up to date and said he likes small examples.
-[Decision 0017](../../decisions/) is proposed until he says so.
+[Decision 0017](../../decisions/) records the rule, and it stays a proposal until he accepts it.
 
 **Pietro's answer** (24 December 2026): "I guess it might be too strict but we might have to
 live and see. We can try to adopt it now and see if we need to allow for exceptions later".
@@ -153,7 +184,7 @@ nbText: """
 - A pull request that exports a name writes its doc comment, and for a function its example
   with its output. The rules are in [For agents building narry](../../agents/), section *The API reference*.
 - A line `# ---- name` in a module groups the names under it on the page.
-- The step that designs the array concepts is the first to write under this rule.
+- The next piece of work on the library, the design of the array concepts (in Nim, a concept says what a type must offer), is the first to write under this rule.
 
 ## Sources
 
