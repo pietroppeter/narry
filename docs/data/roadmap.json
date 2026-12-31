@@ -2032,7 +2032,7 @@
           "done_when": "The checks pass on Nimony 6.0.0, the page Nim 2 and Nimony says what changed, and the post tells the effect on narry.",
           "status": "done",
           "post": "narry-on-nimony-6",
-          "pr": 0,
+          "pr": 445,
           "owner": "Move narry to Nimony 6.0.0"
         },
         {
