@@ -222,3 +222,12 @@
   kind: design
   weight: ok
   toward: simple
+
+- at: 2026-12-31 18:58
+  phase: 7
+  about: posts
+  context: "The post for the Nim forum held the announcement and the stories of both films, and was long."
+  decision: "Each film gets a post of its own. They are the last posts of the devlog: the clay film, the tiles film, then the announcement, which gets a new number."
+  kind: design
+  weight: own
+  toward: simple

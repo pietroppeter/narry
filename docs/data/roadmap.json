@@ -1936,11 +1936,35 @@
           "pr": "413"
         },
         {
+          "id": "clay-film",
+          "kind": "tooling",
+          "title": "A film of side quests in clay",
+          "gives": "A film of half a minute about the side quests, and how it was made.",
+          "what": "Pietro asked for a clay film for the announcement on the Nim forum (29 December 2026). Its story was part of the post Telling the Nim forum until Pietro had the films moved to posts of their own (31 December 2026).",
+          "done_when": "The film is online, and the post says what it computes and how it was made.",
+          "status": "done",
+          "owner": "Write the snowy release announcement",
+          "post": "side-quests-in-clay",
+          "pr": "465"
+        },
+        {
+          "id": "tiles-film",
+          "kind": "tooling",
+          "title": "A film of arrays as small tiles",
+          "gives": "A film of two minutes in which lines of narry are typed and tiles do what they say, with the code behind each scene.",
+          "what": "Pietro asked for a technical film for the announcement on the Nim forum (29 December 2026), and for a new version of it that shows strides and broadcasting (31 December 2026).",
+          "done_when": "The film is online, and the post says what it computes and how it was made.",
+          "status": "done",
+          "owner": "Write the snowy release announcement",
+          "post": "arrays-as-small-tiles",
+          "pr": "465"
+        },
+        {
           "id": "forum-announcement",
           "kind": "tooling",
           "title": "Telling the Nim forum",
           "gives": "The announcement of narry on the Nim forum, with its pictures and films, and how they were made.",
-          "what": "Pietro asked for a post that first holds the material for the announcement: what to say, two screenshots of a phone, short films of three side quests and of how narry was built, and what the forum can show (29 December 2026). Pietro writes the announcement. Two longer films, about how narry was built, come later. Then the post holds the announcement as it was sent, and its link.",
+          "what": "Pietro asked for a post that first holds the material for the announcement: what to say, two screenshots of a phone, short films of three side quests and of how narry was built, and what the forum can show (29 December 2026). Pietro writes the announcement. Two longer films have posts of their own, clay-film and tiles-film. Then the post holds the announcement as it was sent, and its link.",
           "done_when": "The announcement is on the forum, and the post shows it with its link and the two longer films.",
           "status": "started",
           "owner": "Write the snowy release announcement",
