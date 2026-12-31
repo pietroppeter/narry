@@ -38,10 +38,6 @@ for line in readFile(here / "targets.txt").strip.splitLines:
 targetRows = targetRows.strip
 
 let firstYear = events[0].year
-var shapeYear = 0
-for w in wordsFile["words"]:
-  if w["word"].getStr == "shape": shapeYear = w["year"].getInt
-doAssert shapeYear > 0
 
 nbNote(&"""
 - **The array has two beginnings, and we use both.** Fortran ({firstYear} to 1956) said where
@@ -54,8 +50,8 @@ nbNote(&"""
 - **Fortran's words are about memory.** *Dimension*, storage by columns, and much later
   *stride*, which the Fortran 90 standard defines in 1991.
 - **Fortran stopped at three subscripts, and not for the reason usually given.** John Backus
-  wrote that the three index registers of the IBM 704 were "not a factor": the optimizer's
-  cases grew too fast with each subscript.
+  wrote that the three index registers of the IBM 704 were "not a factor": the number of cases
+  that the compiler had to study, to make a loop fast, grew too fast with each subscript.
 - **The 1954 plan had a statement that turns the labels of an array without moving its
   numbers.** It was called Relabel and it was never built. Today we would call its result a
   view.
@@ -67,7 +63,8 @@ nbNote(&"""
 """, nkInfo, "What this post found")
 
 nbText: """
-This is a historical side quest. It reads the documents in which arrays first appear in
+This is a historical side quest: a post beside the main work on narry, the array library for
+Nim that this site is about. It reads the documents in which arrays first appear in
 programming, in the order they were written, and looks for the words: who wrote *shape* first,
 what *rank* meant, why Fortran counts from one. Everything quoted here was read in the
 document it comes from; the last section says what was not found.
@@ -92,15 +89,16 @@ nbText: &"""
 ### A variable with subscripts
 
 On 10 November 1954 a group at IBM led by John Backus wrote down what a "Mathematical
-FORmula TRANslating System" for the IBM 704 would accept. The
-[preliminary report]({src("fortran1954")}) has no statement that declares an array and does
-not put the word in a heading. What it has is the *subscripted variable*: a variable
-"followed by a left parenthesis followed by one, two, or three subscripts". The word *array*
-appears in passing, where the report needs a name for the whole: "the rows or columns or
-planes of a three dimensional array", "a 3 by 4 by 5 array".
+FORmula TRANslating System" for a computer, the IBM 704, would accept. The
+[preliminary report]({src("fortran1954")}) calls a single element a *subscripted
+variable*: a variable "followed by a left parenthesis followed by one, two, or three
+subscripts". The word *array* is never defined. The report uses it where it needs a name for
+the whole: "the rows or columns or planes of a three dimensional array", "a 3 by 4 by 5
+array". A *dimension sentence*, such as `Dimension a(10, 11, 12)`, has to give the largest size
+of every array in the program.
 
 Two years later the [Programmer's Reference Manual]({src("fortran1956")}) of 15 October
-1956, signed by Backus and twelve others, says it in the words we still use:
+1956, signed by Backus and twelve others, describes arrays in the words we still use:
 """
 
 nbNote("""
@@ -146,8 +144,10 @@ The manual writes the subscripts small and low, as mathematics does: A1,1 is `A(
 
 nbText: """
 This paragraph is the origin of *column order*, which NumPy still calls Fortran order
-(`order='F'`). The rule is small enough to write down. This toy follows the paragraph: `steps`
-says how far the place moves when one subscript grows by one, and `place` adds them up.
+(`order='F'`). The rule is small enough to write down. This toy, a small program made for this
+post, follows the paragraph. `steps` says how far to move in storage when one subscript grows
+by one, and `place` uses the steps to find where an element is, counting from 1 along the manual's sequence. The toy
+leaves out that this sequence ran towards smaller addresses.
 """ & part("fortran1956.nim", "proc steps") & "\n" & part("fortran1956.nim", "proc place")
 
 let dims = @[2, 3]
@@ -175,7 +175,8 @@ nbCode:
 doAssert permuteDims(a, @[1, 0]).toInts == inOrder.mapIt(a.toRows[it[0] - 1][it[1] - 1].int)
 
 nbText: &"""
-The toy is checked on the three targets, like every toy of a side quest:
+narry has to compile in three ways: with Nim to C, with Nim to JavaScript, and with Nimony, the
+new Nim compiler. The toy is checked on these three targets, like every toy of a side quest:
 
 | target | result |
 | --- | --- |
@@ -261,15 +262,17 @@ nbCode:
   echo q.low, " to ", q.high, ": ", q.len, " numbers, the first is ", q[-7]
 
 nbText: &"""
-This is the array of [Why arrays?](../why-arrays/) that is not narry's: its size is part
-of its type and it has no operations on the whole. Algol, like Fortran, gave the array a
+Nim's own `array` is not the array of narry, nor the one that the post
+[Why arrays?](../why-arrays/) is about: the size of Nim's array is part of its type, and Nim has
+no operations on the whole of it. Algol, like Fortran, gave the array a
 place and left the arithmetic to loops.
 
 ## 1962 to 1967: Iverson gives the array a meaning
 
 ### A notation, before a language
 
-Kenneth Iverson began his notation at Harvard in the late 1950s, as a way to write
+Kenneth Iverson began his notation at Harvard, "probably" in
+[early 1956](https://www.jsoftware.com/papers/APLEvol.htm), as a way to write
 algorithms down for people, before any machine ran it. His book [A Programming Language]({src("iverson1962")}) of 1962 has no
 machine in its first chapter. It starts from the operations:
 """
@@ -311,8 +314,9 @@ length.
 
 ### APL\360: any rank
 
-The notation became a language on a machine in 1965, when Larry Breed and Phil Abrams wrote
-its first implementation at IBM, where Iverson and Adin Falkoff had worked on it since 1960.
+Herb Hellerman was [the first to implement the notation](https://www.jsoftware.com/papers/apl360history.htm),
+in a system called PAT. The first implementation of what became APL was written in 1965 by
+Larry Breed and Phil Abrams, at IBM, where Iverson and Adin Falkoff had worked on the notation since soon after 1960.
 The paper that describes it,
 [The APL\360 Terminal System]({src("apl360")}) by Falkoff and Iverson (a research report of
 October 1967), removes the limit to two levels:
@@ -333,12 +337,12 @@ components along the corresponding axis."
 """, nkReference, "Falkoff and Iverson, The APL\\360 Terminal System, 1967")
 
 nbText: """
-Three things of today are in these lines. The second is the first case of what NumPy calls
-broadcasting: one number stretched to match any array. The third is the empty place in an
-index that takes a whole **axis**, which narry writes `_` and Python writes `:`; the same
+Three things of today are in these lines. The second is the first case of what
+NumPy calls broadcasting: one number stretched to match any array. The third is the empty place
+in an index that takes a whole **axis**, which narry writes `_` and Python writes `:`; the same
 paper mostly says *coordinate* for an axis, and uses both words.
 
-The first is how an array describes itself. APL has one function for it, written `⍴`, which
+The first quotation is about how an array describes itself. APL has one function for it, written `⍴`, which
 the paper calls the *dimension function*: applied to an array it gives the vector of its
 sizes, and applied twice it gives the rank. The paper shows it as a small table, *Dimensions
 of Vectors and Ranks of Arrays*. Here is that table made again with narry, where `⍴` is
@@ -356,10 +360,12 @@ nbCode:
 nbText: &"""
 A scalar has an empty shape and rank zero, in 1967 and here. What we call the **shape** is
 still the "dimension vector" in this paper, and in the
-[APL\360 User's Manual]({src("apl360manual")}) of August 1968, which never says *shape* and
-calls the number of indices "the dimensionality or rank of the array". Five years later the
-word is there. The [APLSV User's Manual]({src("aplsv")}) of Falkoff and Iverson, of 1973,
-writes that "the shape of the result is the same as the shape of the argument", and a manual
+[APL\360 User's Manual]({src("apl360manual")}) of August 1968 it is still "dimension"; the number
+of indices is "the dimensionality or rank of the array". But that manual already uses *shape*
+at least twice, without explaining it. An element-by-element operation "requires that the shapes of the
+arrays agree, unless one is a scalar", and the error for lengths that differ is "Shapes not
+conformable". Five years later the word is defined. The
+[APLSV User's Manual]({src("aplsv")}) of Falkoff and Iverson, of 1973, writes that "the shape of the result is the same as the shape of the argument", and a manual
 that Control Data printed the same year for its own APL defines it:
 """
 
@@ -372,11 +378,11 @@ is 3 4."
 """, nkReference, "Control Data, APL Cyber Reference Manual, 1973")
 
 nbText: &"""
-Rank, axis, length and shape, in three sentences of 1973, mean what they mean in NumPy.
+Rank, axis, length and shape, in this passage of 1973, mean what they mean in NumPy.
 Iverson's [Operators and Functions]({src("opfns")}) of 1978 then
 gives a rank to functions too: a function that works on matrices, applied to an array of
-rank five, is applied to each matrix in it. NumPy's rule for which axes a function works on
-is a descendant of that idea.
+rank five, is applied to each matrix in it. NumPy has a similar rule: a function that works
+on matrices takes the last two axes, and repeats for every index of the others.
 
 The paper of 1967 also names the order of the elements. Where Fortran stored "columnwise",
 APL takes the elements of an array "in the sequence of "row major order"", which is
@@ -384,13 +390,14 @@ narry's order.
 
 Looking back in 1978, in [The Evolution of APL](https://www.jsoftware.com/papers/APLEvol.htm),
 Falkoff and Iverson named what Fortran had left out: "in FORTRAN and related languages the
-size of an array is not a language concept". In APL an array carries its shape with it, and
-that is the difference between the two beginnings in one sentence.
+size of an array is not a language concept". In APL an array carries its shape with it, so
+an operation can take the whole array without being told its size. That is the difference between
+the two beginnings in one sentence.
 
 ## The same sum, four times
 
-A table of readings: two days, three times of day. The sum of each column, as each language
-on the line would write it. Only the last one runs on this page; the others are written from
+A table of readings: two days, three times of day. The sum of each column, as Fortran, APL
+and narry would write it. Only the last program runs on this page; the others are written from
 their manuals.
 
 Fortran, 1956. The array is a place; the sum is two loops over its elements.
@@ -427,8 +434,8 @@ nbCode:
 
 nbText: &"""
 The [Fortran 90 standard]({src("fortran90")}) is where the two lines meet. It keeps the place
-(storage by columns, declared sizes) and takes the meaning, in definitions that read like a
-glossary of today:
+(storage by columns, declared sizes) and adds the meaning (operations on the whole array), in
+definitions that read like a glossary of today:
 """
 
 nbNote("""
@@ -446,7 +453,8 @@ and is called the stride."
 """, nkReference, "ISO/IEC 1539:1991, Fortran 90")
 
 nbText: """
-It also raises the limit of 1956 from three dimensions to seven. Its *subscript triplet*,
+An array can have up to seven dimensions here, as already in
+[FORTRAN 77](https://wg5-fortran.org/ARCHIVE/Fortran77.html); in 1956 it was three. Its *subscript triplet*,
 `A(1:9:2)`, is the slice with a step that Python writes `a[0:9:2]`.
 
 ## The words, and when each appears
@@ -486,9 +494,9 @@ The line from these documents to NumPy is short, and its people said where they 
 EISPACK to develop the first version of MATLAB. The only data type was "matrix."" The matrix
 libraries it was built on were Fortran, and so stored by columns.
 
-**Python's first array** was presented by Jim Hugunin in November 1995, in
-[The Python Matrix Object]({src("hugunin1995")}), on top of an object by Jim Fulton and the
-ideas of a mailing list he thanks by name. He lists the languages he had used: Matlab, S-PLUS,
+**Python's first array** is described by Jim Hugunin in a paper of November 1995,
+[The Python Matrix Object]({src("hugunin1995")}). He built it on an object by Jim Fulton and on
+the ideas of a mailing list, and he thanks some of its members by name. He lists the languages he had used: Matlab, S-PLUS,
 IDL, Octave, RLaB, Yorick, Basis, Gnudl. He leaves the matrix behind ("Many existing
 numerical languages only support two-dimensional arrays. This sort of arbitrary restriction
 is ridiculous in the current era of modern programming languages and practice"), and his
@@ -504,8 +512,11 @@ accumulation."
 """, nkReference, "Jim Hugunin, The Python Matrix Object, 1995")
 
 nbText: &"""
-Rank, outer and inner product, reduction: four words of APL in one sentence, in the paper
-that became Numeric and then NumPy. The [manual of Numeric]({src("numericmanual")}), by David
+Here a function such as `add` has other forms, which NumPy still has: `add.outer` adds every
+item of one array to every item of another, and `add.reduce` sums along an axis. An inner product
+multiplies items in pairs and sums them. Rank, outer and inner product, reduction: four words of
+APL in one sentence, in the paper on the object that became Numeric, the array package that came
+before NumPy, and then NumPy. The [manual of Numeric]({src("numericmanual")}), by David
 Ascher, Paul Dubois, Konrad Hinsen, Hugunin and Travis Oliphant, names the family: "The
 languages which were used to guide the development of NumPy include the infamous APL family
 of languages, Basis, MATLAB, FORTRAN, S and S+, and others." The paper on NumPy of 2020 says
@@ -516,9 +527,10 @@ commercial languages and environments like IDL and MATLAB".
 **Broadcasting** is a word Iverson does not have. APL's rule of 1967 stretches a scalar,
 without a name for it. John Rice has the name in a [survey of January
 1980](https://archive.org/details/DTIC_ADA083815), where constants "should be 'broadcast'", and
-Fortran 90 uses it in its notes, again for a scalar. How the name came to Python, with the rule
+Fortran 90 uses it in its notes, again for a scalar, and to describe `SPREAD`, which copies an
+array along a new dimension. How the name came to Python, with the rule
 we use today, can be followed week by week in the [archive of Python's matrix
-list]({src("matrixsig1995oct")}), where the first array for Python was designed in the autumn of 1995. Both came from two
+list]({src("matrixsig1995oct")}), where the first array for Python was designed in the autumn of 1995. The name and the rule came from two
 languages made at Lawrence Livermore National Laboratory: Basis, of Paul Dubois, and Yorick,
 of David Munro.
 
@@ -537,7 +549,8 @@ do this automagically".
 nbText: &"""
 That is APL's rule of 1967 with a name, and Fortran's limit of seven beside it. On
 [10 November]({src("matrixsig1995nov")}), after a tutorial on the new matrix object for
-twenty people at Livermore, Dubois forwarded a suggestion from Munro, the author of Yorick:
+twenty people at Livermore, Dubois forwarded a suggestion from Munro, the author of Yorick. In Yorick a mark in the index
+gives an array an additional axis of length one, and Munro proposed the same for Python:
 """
 
 nbNote("""
@@ -549,6 +562,9 @@ conformability rule."
 """, nkReference, "David Munro, forwarded by Paul Dubois, 10 November 1995")
 
 nbText: &"""
+The "largest common cells" are the last axes, those that both arrays have. In his example an
+array of shape 2, 3 becomes one of shape 2, 1, 3, and then it can meet an array of shape 2, 4, 3.
+
 The same day Chris Chase answered that he had already tried it on Konrad Hinsen's prototype
 of the array, and gave the rule its name on the list: "Yorick calls this broadcasting
 because the lower ranked cell is "broadcasted" or replicated along the missing higher
@@ -567,10 +583,12 @@ dimension it doesn't have. This repitition is called "broadcasting"."
 """, nkReference, "Yorick's manual, section 2.6, Broadcasting and conformability")
 
 nbText: """
-*Conformable* is Fortran 90's word, the wildcard of length one is NumPy's rule to this day,
-and a scalar is its simplest case, as Munro wrote. The manual of Numeric kept both debts in
-view: it teaches the word with a number added to an array ("This is called broadcasting"),
-and says of its `NewAxis` that it was "originally developed in the Yorick language". The rule of the unit length runs in narry as it is:
+*Conformable* is the word of APL\360's manual and of Fortran 90, the wildcard of length one is
+NumPy's rule to this day, and a scalar is its simplest case, as Munro wrote. The manual of
+Numeric also starts from the scalar: it teaches the word with a number added to an array ("This
+is called broadcasting"). And it gives Yorick the credit for `NewAxis`, the index that adds an
+axis of length one: it was "originally developed in the Yorick language". The rule of the unit
+length runs in narry as it is:
 """
 
 nbCode:
@@ -604,7 +622,7 @@ nbNote("""
   and were not run: there is no Fortran of 1956 and no APL\360 on this machine.
 """, nkDone, "Checked")
 
-nbNote(&"""
+nbNote("""
 - **Who said *broadcast* first at Livermore.** In October 1995 Dubois uses the word for
   Basis as one already in use, and Chase says that Yorick calls it so. The manuals of Basis
   and of Yorick of those years were not read, so which of the two had it first, and whether
@@ -615,36 +633,42 @@ nbNote(&"""
   sight](../fortran-90-in-plain-sight/) read them.
 - **Before 1954.** Rutishauser's arrays of 1952 and Laning and Zierler's subscripts are here
   only as Backus reports them. Konrad Zuse's Plankalkül, which is older, was not read.
-- **Who wrote *shape* first.** It is absent from the APL\360 manual of August 1968 and at
-  home in two manuals of {shapeYear}, one from IBM and one from Control Data. What was
-  written in the five years between was not read.
+- **Who wrote *shape* first.** It is absent from the paper of 1967, the APL\360 manual of August 1968
+  uses it without defining it, and it is at home in two manuals of 1973, one from IBM and
+  one from Control Data. Other documents of the years before 1968, and of the five years
+  between, were not read.
 """, nkQuestion, "Not checked")
 
 nbText: """
 ## What this taught narry
 
 1. **Our words come from two families, and a reader may know only one.** `shape`, `ndim`
-   (rank), `axis` and reductions are APL's; column order, `strides` and *conformable* are
-   Fortran's. The user guide should have a short glossary that gives each word its older
+   (rank), `axis` and reductions are APL's; column order and `strides` are Fortran's;
+   *conformable* is in both. The user guide should have a short glossary that gives each word its older
    names: someone who comes from Fortran looks for *rank* and *extent*, someone from MATLAB
    for *size*. Filed in the roadmap step `user-guide`.
 2. **Storage by columns is seventy years old and will not go away.** Every Fortran library
    that narry may borrow for linear algebra expects it. With strides this costs nothing:
    the page shows that Fortran's order of an array is narry's order of its transpose, so a
-   matrix can be handed to a Fortran routine as the transpose of a view, without a copy. Filed
+   Fortran routine can be given the memory of a narry matrix as it is, without a copy, and it reads
+   there the transposed matrix. Filed
    as an open question of the phase on linear algebra.
 3. **A limit chosen for speed ages badly; a rule chosen for meaning does not.** Three
    subscripts became seven and then more, while "a scalar has rank zero" has not moved since
-   1962. narry's interface is the meaning; its limits belong to backends. Nothing to
-   change: decisions 0015 and 0018 already keep the two apart.
+   1962. narry's interface says what an array means. A limit belongs to a backend, the part of
+   narry that stores the numbers and computes with them. Nothing to change: decisions
+   [0015](../../decisions/#0015-the-backend-is-chosen-at-run-time-from-a-closed-set-reached-directly) and
+   [0018](../../decisions/#0018-one-array-type-over-a-closed-set-of-backends-the-concepts-check-the-backends)
+   already keep the interface and the backends apart.
 4. **Relabel is a reminder that views were wanted from the first year.** They became easy
-   when the strides moved from the compiled loop to a record kept with the array. That record
-   has a history of its own, and the step `c-abi` has to design one. Proposed as a side quest
+   later, in languages and libraries that keep the strides in a record beside the array, as NumPy does. That record
+   has a history of its own, and the roadmap step `c-abi`, which gives narry an interface for C,
+   has to design one. Proposed as a side quest
    below.
 
 ### Side quests this one proposes
 
-- **The record beside the array.** From the dope vectors of the Algol compilers to Fortran's
+- **The record beside the array.** From the "dope vectors", the records of the Algol compilers, to Fortran's
   descriptor, NumPy's array struct and DLPack: who decided what is written down next to the
   numbers. Its answer serves the step `c-abi`.
 - **Iverson's examples, run again.** The paper of 1967 and the Turing lecture are full of
@@ -683,7 +707,8 @@ nbText: """
 - Kenneth E. Iverson, [Notation as a Tool of Thought](https://www.jsoftware.com/papers/tot.htm),
   the Turing lecture of 1979.
 - ISO/IEC 1539:1991, [Fortran 90](https://wg5-fortran.org/N001-N1100/N692.pdf), the final
-  draft kept by the Fortran committee, WG5.
+  draft kept by the Fortran committee, WG5, and
+  [FORTRAN 77](https://wg5-fortran.org/ARCHIVE/Fortran77.html), for the limit of seven dimensions.
 - Cleve Moler, [The Origins of MATLAB](https://www.mathworks.com/company/technical-articles/the-origins-of-matlab.html), 2004.
 - Jim Hugunin,
   [The Python Matrix Object: Extending Python for Numerical Computation](https://github.com/python/historic-python-materials/blob/master/conferences/1995-12/papers/hugunin.html),

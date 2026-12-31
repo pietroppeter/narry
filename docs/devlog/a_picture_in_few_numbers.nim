@@ -52,7 +52,7 @@ outer products, and add them up pixel by pixel. You get this:
 
 nbInteractive("sums", firstPanel(), &"""
 **Move the slider**, and change the picture with the buttons. Under the sum, the last simple picture that was added, with its column on the left and its row on top, and what
-is still missing. In those two, middle grey is zero. narry computes all of it in your browser.
+is still missing. In those two, middle grey is zero, lighter is more and darker is less than zero. All of it is computed in your browser by narry, the array library for Nim that this site is about.
 """)
 
 nbHowMade """
@@ -108,9 +108,9 @@ nbCode:
 
 nbText: &"""
 How many of them a table needs is its **rank**: here 2. No table needs more than its shorter side, because you
-can always take its rows one at a time. For our pictures that is {rows}.
+can always take its rows one at a time: each row is an outer product of its own, with a column that is 1 at that row and 0 elsewhere. For our pictures that is {rows}.
 
-The surprise is not that a picture can be written like this. It is that there is a best way to do it, with the parts sorted by how much they matter. That is the
+The surprise is not that a picture can be written like this. It is that there is a best way to do it, with the parts (the outer products) sorted by how much they matter: for any number *k*, the first *k* come as close to the picture as *k* outer products can. That is the
 **singular value decomposition**:
 """
 
@@ -121,13 +121,13 @@ nbCode:
 
 nbText: &"""
 `U` holds the columns, `Vh` the rows, and `S` a weight for each pair, the largest first. All columns and rows have length one, so the weight says how strong a part is. The first weighs
-{g(toFloat(bayParts.weights[0]))} and the eighth {g(toFloat(bayParts.weights[7]))}. The slider keeps the first *k* parts:
+{g(toFloat(bayParts.weights[0]))} and the eighth {g(toFloat(bayParts.weights[7]))}. The slider keeps the first *k* parts, and a matrix product, `∙`, multiplies and adds them in one step. Here `columns` is `U` with the weights multiplied in, and `rows` is `Vh`:
 {codeOf("parts.nim", "first")}
 
 ## How to find the first part yourself
 
 What is "the best column times a row"? The one that comes closest to the picture, summing the squares of what is wrong. There is a way to find it that needs no
-linear algebra. Start with any row, say all ones. Which column goes best with it? That is a question for each pixel row on its own, and the answer is a weighted mean. Now
+linear algebra. Start with any row, say all ones. Which column goes best with it? Each number of the column belongs to one row of pixels, and says which multiple of the chosen row comes closest to those pixels. So it can be found for each row of pixels on its own. For a row of ones it is the mean of the pixels. For any other row it is the sum of each pixel times its number in the row, divided by the sum of the squares of the row. Now
 keep that column and ask for the best row. And again:
 
 {codeOf("parts.nim", "simplest")}
@@ -148,6 +148,8 @@ chosen in any way, comes closer than the first three of the decomposition. Erhar
 tries to beat him 300 times.
 
 ## Four pictures, four speeds
+
+With each part the sum comes closer to the picture. How quickly that happens depends on the picture. Here are three of the four, with 1, 5 and 14 parts:
 """
 
 block:
@@ -168,6 +170,7 @@ Each picture is taken apart once when the page is built, and `first` adds up its
 block:
   proc curve(p: Parts): seq[float] =
     for k in 1 .. rows: result.add p.offAfter(k)
+  nbText: &"The same three after every number of parts, from 1 to {rows}. The height is how far the sum is from the picture, in greys of 256:"
   nbSvg(curves([
     Curve(name: "noise", colour: 0, off: curve(noiseParts), nameAt: (30.0, 41.0)),
     Curve(name: "the bay", colour: 1, off: curve(bayParts), nameAt: (8.5, 11.0)),
@@ -188,7 +191,7 @@ let sizes = tabella(lines):
 nbTable sizes
 
 nbText: &"""
-How many parts it takes to come that close, out of {rows}. "Greys" are the root of the mean of the squares of what is wrong, on a scale where white is 255.
+How many parts it takes to come that close, out of {rows}. "Greys" are the root of the mean of the squares of what is wrong, on a scale where white is 255. Each picture is compared with itself, so the noisy drawing is compared with its noise in it.
 
 **The plaid** is the purest case. A woven cloth *is* a column and a row: each pixel shows the thread that goes down and the one that goes across. Half of one plus half of the other
 is two parts, whatever the pattern of the threads.
@@ -197,12 +200,12 @@ is two parts, whatever the pattern of the threads.
 
 **The bay** has no two rows alike, but neighbours are similar. The sky needs almost nothing. The late parts are spent on the edge of the sun and on the slopes of the hills.
 
-**Noise** has no row that says anything about another. Each part it gives up is about as large as the next, so there is no good place to stop.
+**Noise** has no row that says anything about another. Its first part is little more than its average grey. After that each part weighs almost as much as the one before, so there is no good place to stop.
 
 ### What it saves
 
 A part costs {side} numbers. The bay in {bayParts.enough(5.0)} parts is {bayParts.enough(5.0) * side} numbers for {pixels} pixels, a third. From {pixels div side + 1} parts on it costs more
-than the pixels, and for noise that comes long before the picture does. It is also a poor deal in bytes: a pixel fits in one, and
+than the pixels, and noise needs {noiseParts.enough(5.0)} parts to come within 5 greys, so for noise nothing is saved. It is also a poor deal in bytes: a pixel fits in one, and
 a number of a column wants more. Cleve Moler, who wrote the first MATLAB, showed a photograph of Gene Golub, who found out how to compute all this, with 12, 50 and 120 parts of 598. He added that it is "not a particularly
 effective image compression technique", and that his friends in image processing call it "image degradation".
 
@@ -236,7 +239,7 @@ let sharp = where(slanted > 0.5, 1.0, 0.0)
 doAssert toInt(matrixRank(slanted)) == 3
 
 nbText: &"""
-A part can only say the same thing along a whole row and a whole column. An edge that runs across both has to be built like a staircase, from many upright pieces that cancel each other
+A part can only say the same thing along a whole row and a whole column. An edge that runs across both has to be built like a staircase, from many parts whose own edges are upright or level, and which cancel each other
 where they are not wanted. You can see them in the bar's five parts, as ghosts that reach out to the sides.
 
 It is not the slant alone. It is the slant and the sharp edge together:
@@ -247,7 +250,7 @@ nbSvg(panels([Panel(g: greys(slanted), words: "smooth: " & $toInt(matrixRank(sla
               Panel(g: greys(takeApart(sharp).first(3)), words: "sharp, in 3 parts")], 3,
              "Slanted waves, smooth and sharp, and the sharp ones in three parts"),
   &"""**The same slanted waves, smooth and sharp.** A smooth wave across the picture needs only three parts, because sin(*a* + *b*) is sin *a* cos *b* + cos *a* sin *b*: two products, and one
-more for the grey they stand on. With sharp edges the same waves need {toInt(matrixRank(sharp))}, and {takeApart(sharp).enough(10.0)} to come within 10 greys.""")
+more for the grey they stand on. With sharp edges the same waves need {toInt(matrixRank(sharp))}, and {takeApart(sharp).enough(10.0)} to come within 10 greys: a sharp wave is a sum of many smooth ones, finer and finer, and each of them costs two parts.""")
 
 nbHowMade """
 Two lines of narry, and the sharp waves are a question asked of the smooth ones:
@@ -257,7 +260,7 @@ Two lines of narry, and the sharp waves are a question asked of the smooth ones:
 """
 
 nbText: &"""
-That is why a photograph is stored another way: cut in small squares, and each square written with waves that are ready made. That is the side quest *A photograph, eight by eight*, still to come.
+That is why a photograph is stored another way: cut in small squares, and each square written as a sum of waves that are the same for every photograph. That is the subject of the side quest *A photograph, eight by eight*, still to come.
 
 ## Fewer is better, sometimes
 
@@ -268,7 +271,7 @@ Choose *a noisy drawing* in the first figure, and move the slider slowly. The pi
 nbSvg(panels([Panel(g: greys(noisyBay()), words: "all 72: off by " & g(noisyOff)), Panel(g: greys(noisyParts.first(bestK)), words: $bestK & " parts: off by " & g(fromBay(bestK))),
               Panel(g: greys(noisyParts.first(20)), words: "20 parts: off by " & g(fromBay(20)))], 3,
              "The noisy bay whole, in five parts and in twenty"),
-  &"**Half of the error is gone**, and with it the finer things of the bay: {bestK} parts of the clean one are already off by {g(bayParts.offAfter(bestK))}.")
+  &"**Half of the error is gone**, and with it the finer things of the bay: {bestK} parts of the clean one are already off by {g(bayParts.offAfter(bestK))}, and no {bestK} parts can come closer to it than that.")
 
 nbHowMade """
 The noise is a number from a bell curve for each pixel, with a spread of 0.15 where white is 1. It is added to the bay, and pixels brighter than white or darker than black are shown as white and black:
@@ -278,7 +281,7 @@ The noise is a number from a bell curve for each pixel, with a spread of 0.15 wh
 """
 
 nbText: &"""
-The reason is in the two speeds above. The bay puts most of itself in a few heavy parts. Noise has no favourites, and spreads evenly over all {rows}. So the first parts are mostly bay, and
+The reason is how fast the bay's curve and the noise's fall, in the line chart of the section *Four pictures, four speeds*. The bay puts most of itself in a few heavy parts. Noise has no favourites, and spreads over all {rows}. So the first parts are mostly bay, and
 the rest mostly noise. The weights show where one ends and the other begins:
 """
 
@@ -287,10 +290,10 @@ block:
   for k in 1 ..< 20: weights.add toFloat(noisyParts.weights[k])
   nbSvg(weightsChart(weights, grainWeight, bestK, "Dot chart: the weights of parts 2 to 20 of the noisy bay. Parts 2 to 5 stand well above the most that noise alone weighs; the others lie on a slow slope at that line and under it"),
     &"""**Four parts stand out, and the rest lie on a slope.** The line is the weight of the heaviest part of the noise alone, {formatFloat(grainWeight, ffDecimal, 2)}. The first part of the picture weighs {g(toFloat(noisyParts.weights[0]))}
-and is off the chart. The sixth, at {formatFloat(toFloat(noisyParts.weights[5]), ffDecimal, 2)}, is barely above the line, and does more harm than good.""")
+and is off the chart; with the four it makes the best {bestK}. The sixth, at {formatFloat(toFloat(noisyParts.weights[5]), ffDecimal, 2)}, is barely above the line. It holds more noise than bay, and does more harm than good.""")
 
 nbText: &"""
-Here we know the noise, because we made it. When you do not, its line can still be known: the heaviest part of a table of *m* by *n* random numbers with a spread σ weighs about σ(√*m* + √*n*), which for this
+Here we know the noise, because we made it. When you know only its spread, you can still tell where the line is: the heaviest part of a table of *m* by *n* random numbers with a spread σ weighs about σ(√*m* + √*n*), which for this
 one is {formatFloat(grain * (sqrt(float(rows)) + sqrt(float(columns))), ffDecimal, 2)}. It comes from a law that Marchenko and Pastur published in 1967.
 
 This is the same picture that people who work with data look at, with other things in the rows and columns: people and the films they liked, documents and their words, days and
@@ -304,7 +307,7 @@ on a 29th of February).
 | Who, when | What |
 | --- | --- |
 | Eugenio Beltrami, 1873 | The first to publish it, in a journal for the students of Italian universities, to make them familiar with this kind of algebra. |
-| Camille Jordan, 1874 | Found it on his own, and asked first for the largest value and its pair. |
+| Camille Jordan, 1874 | Found it on his own, and asked first for the largest weight, with its column and its row. |
 | James Joseph Sylvester, 1889 | Found it again, in a footnote and two papers. He called the weights *canonical multipliers*. |
 | Erhard Schmidt, 1907 | Found it for functions in place of tables, and **proved that the first *k* parts are the best**. Stewart calls that the crowning glory of his work. |
 | Carl Eckart and Gale Young, 1936 | Found the same theorem again, for tables, and it is often called by their names; Stewart says incorrectly. |
@@ -326,7 +329,7 @@ nbCode:
 
 let (onC, inBrowser) = (measured["ways"][0], measured["ways"][1])
 nbText: &"""
-- For six pictures, the parts add up to the picture within 1e-12, and what is missing after some of them is what the weights left out say.
+- For six pictures, the parts add up to the picture within 1e-12. The squares of the weights left out add up to the squares of what is missing, so how much is missing can also be computed from the weights. After 1, 5 and 30 parts the two answers agree.
 - The weights of the mosaic, of the noise and of the turned bar are NumPy's, within 1e-12. So is the sum of five parts of the noise.
 - 300 other sums of three parts, some very close to the best and some far, all came out worse. That is a test and not a proof; the proof is Schmidt's.
 - The check passes on Nim, with `nim js` and on Nimony.
@@ -337,10 +340,10 @@ nbText: &"""
 
 Nothing changes in `src/`. This is the first post to use `svd` since the one that built it, and no line of it had to be written around something:
 
-1. **`svd(x).U`, `.S`, `.Vh` read well in use.** They are the letters of the formula, and `d.U * d.S` weighs the columns by broadcasting. It is evidence for [decision 0097](../../decisions/), which waits for Pietro.
-2. **The free sign does not show** ([decision 0092](../../decisions/)). A column and its row may both change sign, and then the two strips beside a part swap light and dark. The part itself, their product, does not.
-3. **A decomposition is fast enough to follow a finger** at this size, in plain Nim compiled to JavaScript: the second figure computes one at each move of its slider.
-4. **A slider** is now something a page can have: `app-slide` in the theme, with − and + beside it for a thumb.
+1. **`svd(x).U`, `.S`, `.Vh` read well in use.** They are the letters of the formula, and `d.U * d.S` weighs the columns by broadcasting. It is evidence for [decision 0097](../../decisions/), which proposes these names and waits for the answer of Pietro, narry's author.
+2. **The free sign does not show.** A column and its row may both change sign, and then the two strips beside a part swap light and dark. The part itself, their product, does not. So both signs are right, and `svd` does not promise which one it gives ([decision 0092](../../decisions/)).
+3. **A decomposition is fast enough to follow a finger** at this size, in plain Nim compiled to JavaScript: the figure with the turned bar computes one at each move of its slider.
+4. **A slider** is now something a page of this site can have: the style `app-slide` in the site's theme, with − and + beside it for a thumb.
 
 Three side quests are proposed:
 

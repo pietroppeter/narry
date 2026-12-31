@@ -10,7 +10,7 @@ const trades* = [
   Stage(title: "The surveyor", who: "Hills are waves, large ones tall and small ones low. The lowest tenth of the land is a lake.", hour: 13.0, snowing: 0.0),
   Stage(title: "The council", who: "Red is where people would like to live: flat, dry, near the middle. Chance picks from it, and every family that comes makes its neighbourhood less free.", hour: 13.0, snowing: 0.0),
   Stage(title: "The builder", who: "Five patterns of a house, each turned and placed as often as needed by one matrix product.", hour: 13.0, snowing: 0.0),
-  Stage(title: "The walkers", who: "The walk to church takes equally long from everywhere on a red line. Everyone goes the cheapest way, and where many pass there is a path.", hour: 13.0, snowing: 0.0),
+  Stage(title: "The walkers", who: "From every place on one red line the walk to church takes equally long, as every place on one contour line of a map is equally high. Everyone goes the cheapest way, and where many pass there is a path.", hour: 13.0, snowing: 0.0),
   Stage(title: "The forester", who: "A second set of waves says where firs like to stand together.", hour: 13.0, snowing: 0.0),
   Stage(title: "The lamplighter", who: "A lamp on the busiest place, then on the next one far enough from it. Every tile adds up the light of all lamps.", hour: 19.0, snowing: 0.0),
   Stage(title: "The weather", who: "Snow stays on what looks up: roofs and meadows, not walls.", hour: 19.0, snowing: 1.0)]

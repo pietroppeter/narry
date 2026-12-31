@@ -86,7 +86,7 @@ proc hitPanel*(p: Pair; twins: bool): string {.raises: ArrayError.} =
   let apart = toFloat(max(abs(p.sounds[0] - p.sounds[1])))
   result.add "</div><div class=\"app-drawing\">" & p.bars & "</div><p class=\"app-note\">" & (
     if apart < 1e-9: "The two sounds are the <b>same</b>, sample by sample."
-    else: "The same pitches, each louder or softer. At its worst moment one sound is <b>" & $int(round(100 * apart / 0.8)) & "%</b> of a full swing from the other.") & "</p>"
+    else: "The same pitches, each louder or softer. Compare the last hit on each drum: where the two sounds are farthest apart, they differ by <b>" & $int(round(100 * apart / 0.8)) & "%</b> of a full swing.") & "</p>"
 
 proc membranePanel*(t: Tuned; terms: int): string {.raises: ArrayError.} =
   var sums: seq[(string, string)]

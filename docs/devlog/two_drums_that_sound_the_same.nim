@@ -84,13 +84,13 @@ let targets = block:
 
 nbNote(&"""
 - **No, one cannot hear the shape of a drum.** Two different shapes have all their tones in common. They are at the top of this page, and you can hit them.
-- **A grid keeps the secret exactly.** Draw both drums on any grid that fits the triangles, however coarse, and their tones agree to the last digits. The smallest pair has six points each,
+- **A grid keeps the secret exactly.** Both drums are made of seven copies of one triangle. Draw them on any grid that fits the triangles, however coarse, and their tones agree to the last digits. The smallest pair has six points each,
   and their tones can be found by hand.
-- **The reason fits in a small table of 1 and −1**, and the page checks it in whole numbers.
+- **The proof fits in a small table of 0, 1 and −1**, which says how to build each movement of one drum from pieces of a movement of the other. The page checks it in whole numbers.
 - **The same tones are not the same sound.** Where you hit decides how loud each tone is. But there is a second pair with one spot on each drum
-  where even that agrees: hit there, the two sounds are the same, sample by sample.
-- **The area and the length of the edge can be heard.** From 100 tones we hear them within 5%.
-- **The logo of MATLAB is a drum too**: an L, almost in its lowest tone. The same calculation draws it, and a better one, also by its author, gives the tone to eight digits from twelve waves.
+  where every tone is as loud on one drum as on the other: hit there, the two sounds are the same, sample by sample.
+- **The area and the length of the edge can be heard.** From the 100 lowest tones of drum A, the first of the two, a short calculation finds both within 5%.
+- **The logo of MATLAB is a drum too**: a skin in the shape of an L, drawn almost as it moves in its lowest tone. A grid gives that tone only roughly. A better method, from an article by Cleve Moler, who wrote the first MATLAB, gives it to eight digits from twelve waves, and draws the logo.
 """, nkDone, "What was found")
 
 nbText: """
@@ -101,7 +101,7 @@ which tones that hit made: those of A point up, those of B point down.
 """
 
 nbInteractive("drums", hitPanel(pairOf("drums"), false), """
-**The bars of the two drums always stand at the same places.** Only their heights change, with the drum and with the spot. The first press takes a moment: your browser is tuning the drums.
+**The bars of the two drums always stand at the same places.** Only their heights, which show how loud each tone is, change with the drum and with the spot. The line under the bars compares the two sounds, sample by sample; a full swing is the loudest sample. The first press takes a moment: your browser is tuning the drums.
 """)
 
 nbHowMade """
@@ -127,7 +127,7 @@ nbText: """
 A string has one lowest tone and its multiples, and you can hear how long it is: press a finger on a guitar string to shorten it, and the note goes up. That is what a note is, a length you can hear.
 
 A skin is richer: it can move in many ways at once, and each way, called a **mode**, has its own pitch. Which pitches, depends on the shape. So a drum
-gives a list of numbers, and Mark Kac asked in the *American Mathematical Monthly* whether the list gives back the drum: *Can one hear the shape of a drum?*
+gives a list of numbers, and the mathematician Mark Kac asked in the *American Mathematical Monthly* whether the list gives back the drum: *Can one hear the shape of a drum?*
 
 He credits others for it. He had heard the problem from Salomon Bochner some ten years before, and when he told it to Lipman Bers, Bers answered at once: "You mean, if you had
 perfect pitch could you find the shape of a drum."
@@ -140,7 +140,7 @@ Two flat ones came in 1992. Carolyn Gordon, David Webb and Scott Wolpert found t
 ## Seven triangles, folded
 
 To compute with a drum, a program needs its shape as data. Both drums are made of seven copies of one triangle, half a square, and each copy is the mirror image of the one beside it, as if the paper had been folded there. So a shape
-is a short table: for each side of the triangle, which copies are mirror images in it. Here is drum A, fold by fold:
+is a short table: for each side of the triangle, it lists the pairs of copies that are each other's mirror image in that side. Here is drum A, fold by fold:
 """
 
 let (A, B) = (sevens(0, 16), sevens(1, 16))
@@ -151,6 +151,7 @@ nbText: &"""
 Written down, the folds are this table, and it is all the program is told. Drum B is the same triangle with another table:
 
 {foldTable}
+A copy that is missing from a row has the drum's edge on that side.
 
 The same two drums, side by side:
 """
@@ -179,13 +180,13 @@ To compute with a skin, keep only some of its points, on a grid, each joined to 
 
 A point on the edge does not move, so it counts as height 0. Write this for every point and you have a table: 4 on the diagonal, −1 for each pair of neighbours, and 0 everywhere else.
 
-A mode is a shape that the table only makes larger or smaller: every point is pulled in proportion to its own height, so all of them swing together, at one pitch. Such a shape is an
+Multiply the table by the heights of all the points, and you get the pull on each of them. A mode is a shape that this product only makes larger or smaller: every point is pulled in proportion to its own height, so all of them swing together, at one pitch. Such a shape is an
 **eigenvector** of the table and the factor is its **eigenvalue**. The pitch is the square root of the eigenvalue. (Kac used the eigenvalues themselves as the list, and so do the tables below.)
 
-Finding the points inside the drum is work for masks, and the table is a comparison of every point with every other:
+The program is in Nim, with narry, the array library this site is about, whose functions are those of NumPy. Finding the points inside the drum is work for masks, and the table is a comparison of every point with every other:
 """ & codeOf("drums.nim", "inside", "table") & """
 
-`cut` is for a grid that comes later; on this one it is always 0. Here is the coarsest grid on which the two drums have anything to move. Six points each:
+`cut` is for the grid of the second pair, further down, where the edge can pass *between* two points. On this grid the edge always passes through points, so `cut` is 0 everywhere. Here is the coarsest grid on which the two drums have anything to move. Six points each:
 """
 
 let (tinyA, tinyB) = (sevens(0, 2), sevens(1, 2))
@@ -199,15 +200,15 @@ nbCode:
   echo round(tinyB.tones * 1e6) / 1e6
 
 nbText: """
-Two different tables and one list: 4 − √3, 3, 4, 4, 5, 4 + √3. Nothing here is approximate. These six-point toys are already two different things that sound the same.
+Two different tables and one list of eigenvalues: 4 − √3, 3, 4, 4, 5, 4 + √3. Nothing here is approximate. These six-point toys are already two different things that have the same tones.
 
 ## How close does a grid get?
 
-There are two questions in one. How close are the two drums to *each other*? And how close is the grid to a *real* skin?
+There are two questions in one. How close are the two drums to *each other*? And how close is the grid to a *real* skin? The table has the three lowest eigenvalues of drum A on finer and finer grids, and how far those of drum B are from them. We did not compute drum B on the finest grid.
 
 """ & gridTable & &"""
 
-**To each other: exactly, on every grid.** The last column is rounding, some units in the twelfth digit or beyond. T. Wu, D. Sprung and J. Martorell noticed the same in 1995 with a grid of their own, and the review by Giraud and Thas says why
+**To each other: exactly, on every grid.** The last column is rounding, at most some units in the twelfth decimal. T. Wu, D. Sprung and J. Martorell noticed the same in 1995 with a grid of their own, and the review by Giraud and Thas says why
 it had to be so. We come to it in the next section.
 
 **To a real skin: slowly.** With 3441 points the lowest eigenvalue is still {f(gridOff, 2)}% too high. The two drums have corners that point inwards, and near such a corner the skin is so steep
@@ -218,7 +219,7 @@ People have measured the pair as well. In 1994 S. Sridhar and A. Kudrolli built 
 hundred nanometres thin over two holes of these shapes, and moved them with an electric field. The eigenvalues, counted in units of the lowest:
 
 {measuredTable}
-The boxes agree with each other within 0.2%, the films within about 1%.
+In these rows, the two boxes agree with each other within 0.2%, and the two films within about 1%.
 
 ## Why they agree
 
@@ -231,16 +232,18 @@ let recipe = signs(sevenFolds[0], sevenFolds[1], 7, 1)
 nbSvg sums(B, "Drum B, made of pieces of drum A", recipe), "What goes where. The numbers are the triangles of drum A in the picture further up, and a minus is a piece upside down. Across every fold the three pieces go on smoothly into the next three. Along the edge they cancel to 0, as they must."
 
 nbText: """
-Follow one fold. In the triangle marked 2+3+5, the piece 2 goes on, across one of its sides, into whatever lay beside it in drum A. If that is another piece, this piece must be in the next triangle of B. If it was the edge of A, the piece
-goes on as its own mirror image upside down, so the next triangle must have the same piece with a minus. Do this for every piece and every side. The remarkable thing is that it closes: nothing is missing and nothing is asked for twice with
+A movement that is still along a straight line can always be continued beyond the line, smoothly and at the same pitch: the continuation is its own mirror image, upside down. That is what a piece does where the drum ends.
+
+Follow one fold. Start in the triangle marked 2+3+5, and cross one of its sides into the next triangle of B. Piece 2 must go on smoothly there, as it did across the same side in drum A. If piece 2 had another piece beside it in A, that piece must be in the next triangle of B. If piece 2 had the edge of A there, it
+goes on as its own mirror image upside down, as we just saw, so the next triangle must have piece 2 again, with a minus. Where B itself has its edge, the pieces must cancel, so what lay beside piece 2 in A must be in the same triangle, with a minus. Do this for every piece and every side. The remarkable thing is that it closes: nothing is missing and nothing is asked for twice with
 different signs. The computer finds the signs by exactly this walk:
 """ & codeOf("carry.nim", "signs") & """
 
-What comes out moves at the same pitch, because each piece did, and it is still along the edge. So it is a mode of drum B. The same works backwards, so no mode is lost, and the two lists are one list. Peter Buser found this way of proving it, called **transplantation**, and
-with John Conway, Peter Doyle and Klaus-Dieter Semmler made it a page long.
+What comes out moves at the same pitch, because each piece did, and it is still along the edge. So it is a mode of drum B. The same works backwards, so no mode is lost, and the two lists are one list. This way of proving it is called **transplantation**. Peter Buser first used it for other surfaces, and
+with John Conway, Peter Doyle and Klaus-Dieter Semmler he made it short and easy for flat drums.
 
-A grid that is its own mirror image in every fold does not disturb any of these steps. That is why the grid drums agree exactly, and it makes the proof something to run. `carry` writes the recipe for points instead
-of triangles, a table of 0, 1 and −1. If it turns every movement of A into one of B, then carrying and then pulling is the same as pulling and then carrying:
+Cutting, folding and adding work on a grid too. When the grid is folded along a side of a triangle, points land on points and neighbours stay neighbours, so every step can be done point by point, with nothing rounded. That is why the grid drums agree exactly, and it makes the proof something to run. The function `carry` writes the recipe for points instead
+of triangles. For each point of B it finds the same place in the three triangles of A that are laid there, and writes 1 or −1 for each of those points. The result is `C`, a table of 0, 1 and −1, with a row for each point of B and a column for each point of A. Multiplied by the heights of a movement of A, it gives the heights of a movement of B. If the recipe is right, then carrying a movement to B and pulling there is the same as pulling in A and then carrying:
 """
 
 nbCode:
@@ -251,47 +254,48 @@ nbCode:
   echo matrixRank(astype(C, dtFloat64))
 
 nbText: """
-Every number in the second line is whole, so `true` means equal and not nearly equal. The rank says that no movement is lost on the way. Together the three lines prove that these two drums of 189 points have the same tones.
+Every number that the second line compares is whole, so `true` means equal and not nearly equal. The rank, the number of rows that are not a mixture of the others, is 189, as large as it can be. So two different movements of A never become the same movement of B, and none is lost on the way. Together the three lines prove that these two drums of 189 points have the same tones.
 
 Here are some modes of the finer drums. Under each other are two modes with one pitch:
 """
 
 let (ma, mb) = (A.modes, B.modes)
 
-nbSvg modeSheet(A, B, ma.shapes, mb.shapes, [0, 1, 2, 8], ["A: 1st", "2nd", "3rd", "9th", "B: 1st", "2nd", "3rd", "9th"]), "Purple is up and blue is down. The two lowest modes put the most movement where the drum is widest. The ninth is the odd one: in both drums each triangle moves by itself, up beside down, and all the folds are still."
+nbSvg modeSheet(A, B, ma.shapes, mb.shapes, [0, 1, 2, 8], ["A: 1st", "2nd", "3rd", "9th", "B: 1st", "2nd", "3rd", "9th"]), "Purple is up and blue is down. The two lowest modes put the most movement where the drum is widest. The ninth is a special one: every triangle makes the lowest movement that one triangle alone would make, up beside down, and all the folds are still. Both drums have it because both are made of that triangle."
 
 nbHowMade """
 Each picture is one column of the eigenvectors that `eigh` gives for the table of 825 points, a tile for each point and five shades for its height:
 """ & codeOf("picture.nim", "moved") & """
 
-**References**: Giraud and Thas show the first, ninth and fifteenth modes, and tell the ninth (a *triangular mode*, with eigenvalue 5π²/4 here).
+**References**: Giraud and Thas show the first, ninth and fifteenth modes, and explain the ninth (a *triangular mode*, with eigenvalue 5π²/4 here).
 """
 
 nbText: &"""
 ## What can be heard after all
 
 Not the shape, then. But something. In 1910 the physicist Hendrik Lorentz asked in Göttingen for a proof that the number of high tones depends only on the size of a room, not on its shape. Kac passes on the story that David Hilbert predicted he would not live to see it. Hermann
-Weyl, who was in the audience, had it in less than two years: **the area can be heard**. In 1954 Åke Pleijel showed that the length of the edge can be heard too.
+Weyl, who was in the audience, had the proof in less than two years: **the area can be heard**. In 1954 Åke Pleijel showed that the length of the edge can be heard too.
 
-Kac's way to listen is to let every tone cool like a hot spot, `exp(-eigenvalue * t)`, and add them all up. For a small time `t` the sum is nearly
+Kac's way to listen is to let every tone cool like a hot spot, `exp(-eigenvalue * t)`, and add them all up. He may do that because the same eigenvalues also say how heat spreads over a plate of the drum's shape whose edge is kept cold: each mode fades at the rate of its eigenvalue.
+In the first moments the heat has hardly met the edge, so the area decides most of the sum, and the edge takes a little away. For a small time `t` the sum is nearly
 """
 
 nbMath(r"\sum_n e^{-\lambda_n t} \;\approx\; \frac{\text{area}}{4\pi t} \;-\; \frac{\text{edge}}{8\sqrt{\pi t}} \;+\; \text{corners}", "The cooling sum of a drum with straight sides. *λ* is an eigenvalue. The last number depends only on the angles of the corners.")
 
 nbText: """
-So measure the sum at twenty times and ask which area and which edge fit best. That is a least squares problem, and `pinv` solves it:
+So compute the sum at twenty values of `t` and ask which area and which edge fit best. That is a least squares problem, and `pinv` solves it:
 """ & codeOf("listen.nim", "heard") & &"""
 
-With the tones of the grid of 3441 points:
+With the tones of drum A on the grid of 3441 points, and the true values in the last row:
 
 {hearing}
-A perfect ear would do better with more tones; ours also inherits the grid's error. And the answer is the same for both drums, as it must be: they have equal areas and equal edges. Kac adds a consequence. Of all shapes with a given edge the circle has the
+A perfect ear would do better with more tones. Ours does no better with 100 than with 50, and its tones also have the grid's error. The answer is the same for both drums, as it must be: they have equal areas and equal edges. Kac adds a consequence. Of all shapes with a given edge the circle has the
 largest area, so a drum that sounds round **is** round: "By pitch alone one can thus determine whether a drum is circular or not!"
 
 ## Two drums that really sound the same
 
 You may object that the drums at the top do *not* sound the same. They have the same pitches, but a hit makes some loud and some soft, and on drum B there may be no spot that answers your spot on drum A. Buser, Conway, Doyle and Semmler had the same thought. In 1994
-they published a pair with a special spot on each drum, where six triangles meet. In every mode, the two spots swing equally far. They called the drums *homophonic*. These are made of 21 triangles, each half of a triangle with three equal sides:
+they published a pair with a special spot on each drum, where six triangles meet. In every mode, the two spots swing equally far. They called the drums *homophonic*. In our figures a drum is hit and heard at the same spot, so the loudness of each tone depends only on how far that spot moves in the mode: hit at the two special spots, every tone is equally loud on both. Here is that pair, each drum made of 21 triangles, each triangle half of one with three equal sides:
 """
 
 let (C21, D21) = (twins(0, 3), twins(1, 3))
@@ -317,26 +321,28 @@ nbText: &"""
 Our first draft of this pair was wrong, and the drums said so. These triangles need a grid with six neighbours for each point, where every other row is shifted by half a step. The two lists of tones came out *nearly* equal: 2.975 and 2.952 for the lowest. For almost any other
 calculation one would call that the grid's error and move on. But these two lists must agree to the last digit or something is broken.
 
-What was broken was the edge. On this grid some edges run half way *between* points, and the first draft let two points pull each other straight through them, across a gap where there is no drum. A point beside such an edge has its own mirror image as a neighbour, upside down: it is pulled
-by itself. That is `cut` in the table above, one more on the diagonal and no pair.
+What was broken was the edge. On this grid some edges run half way *between* points, and the first draft let two points pull each other straight through them, across a gap where there is no drum. A point beside such an edge must have its own mirror image, upside down, as its neighbour there. The difference between the two is
+twice the point's own height, so the point is pulled down twice as hard in that direction. That is `cut` in the code of `table` above: one more on the diagonal and no pair.
 
 ## The drum in MATLAB's logo
 
 Pietro, who reads these posts first, remembered that a vibration gives the logo of MATLAB. It does. Cleve Moler, who wrote the first MATLAB, tells it in *The MathWorks Logo is an Eigenfunction of the Wave Equation* (2003).
 
 The drum is an L: three squares around a corner. Moler sees a beach towel in the wind, with a picnic basket on one quarter of it. It is one of the simplest shapes whose tones no formula gives, and its inner corner is the same trouble as before. He
-says that with a grid of 119,201 points the tones are right to three or four digits. Our small ones agree with him about the trouble. {coarseL.points} points give {f(coarseLow, 3)} for the lowest and {fineL.points} points {f(fineLow, 3)}; the answer is {f(twelve, 3)}.
+says that with a grid of 119,201 points the tones are right to three or four digits. Our small ones agree with him about the trouble: {coarseL.points} points give {f(coarseLow, 3)} for the lowest eigenvalue and {fineL.points} points {f(fineLow, 3)}; the answer is {f(twelve, 3)}.
 
-**The better way** starts at the corner. There are waves that are still along both of its sides by themselves, one for each of 2/3, 4/3, 6/3 ... half turns in the space around it. Each is an exact movement of a skin, but none is still along the *outer* edge. So mix them: choose the pitch and
-the amounts until the outer edge is as still as possible. For a given pitch, the best mixture is a question for the singular values. Write how each wave moves each point of the edge as a table. Its smallest singular value says how still the edge can get, and the last row of `Vh` is the mixture.
+**The better way** starts at the corner. There are waves that are still along both of its sides by themselves. Going around the corner from one side to the other, the first wave rises and falls once, the second goes up and then down, the third has three such swings, and so on: they follow the sine of 2/3, 4/3, 6/3 ... of the angle. How each changes with the distance from the corner is a Bessel function. Each is an exact movement of a skin, but none is still along the *outer* edge. So mix them: choose the pitch and
+the amounts until the outer edge is as still as possible. For a given pitch, `svd` finds the best mixture. Make a table with a row for each point of the edge and a column for each wave, which says how far that wave moves that point. Among all mixtures of the same total strength, one moves the edge least. How far that one still moves it is the smallest *singular value* of the table, and `svd` gives the mixture itself as the last row of `Vh`, one of the tables it returns.
 
-The lowest mode is the same on both arms of the L, so only waves with that symmetry are needed. Then try 41 pitches, look closer around the best, and repeat. `svdvals` takes the 41 tables as one stack:
+The lowest mode is the same on both arms of the L, so only waves with that symmetry are needed: the first, the fifth, the seventh, the eleventh and so on. (The third has it too, but this mode has none of it, as the fold at the end of this section says.) The table below counts only the waves that are used. Then try 41 eigenvalues, look closer around the best, and repeat. `svdvals` takes the 41 tables as one stack:
 """ & codeOf("membrane.nim", "looseness", "tuned") & &"""
+
+The last column is the smallest singular value, at the eigenvalue found. The nearer to 0, the better:
 
 {waveTable}
 Twelve waves and {2 * (2 * 12 + 4)} points on the edge, and the first eight digits have settled. The grid with {fineL.points} points has not settled the third.
 
-**And the logo?** In Moler's words, "after being so careful to satisfy the boundary conditions, the logo uses only the first two terms in the sum. This artistic license gives the edge of the logo a more interesting, curved shape." Here is the sum, wave by wave, drawn as [MATLAB's own example](https://www.mathworks.com/help/matlab/visualize/creating-the-matlab-logo.html) draws the logo: from the same side and as high,
+**And the logo?** It is drawn from the first waves of this mixture. In Moler's words, "after being so careful to satisfy the boundary conditions, the logo uses only the first two terms in the sum. This artistic license gives the edge of the logo a more interesting, curved shape." Here is the sum, wave by wave, drawn as [MATLAB's own example](https://www.mathworks.com/help/matlab/visualize/creating-the-matlab-logo.html) draws the logo: from the same side and as high,
 with the missing square lying flat on the left.
 """
 
@@ -351,10 +357,10 @@ The tone and the mixture of eight waves are computed when a button is pressed, a
 Each tile of a 20 by 20 floor is drawn at its height, the far ones first so that the near ones cover them, and its colour says how high it is:
 """ & codeOf("surface.nim", "surface") & &"""
 
-The height, the side it is seen from and the shape of the box are the numbers of MATLAB's example, which stretches the top to 160 above a floor of 200 by 200 and starts its picture at −53.4. Two of our waves, with the top at 160, go down to
+The height, the side it is seen from and the shape of the box are the numbers of MATLAB's example, which stretches the top to 160 above a floor of 200 by 200 and shows heights from −53.4 up. Two of our waves, with the top at 160, go down to
 {f(lowestOfLogo, 1).replace("-", "−")}: it is the same surface.
 
-"The first two terms" here are the first two that are the same on both arms. The waves between them have amount 0 in this mode.
+"The first two terms" here are the first and the fifth of the waves above. The ones between them have amount 0 in this mode: two of them are not the same on both arms, and the other, the third, belongs to modes in which each square of the L moves by itself.
 
 **References**: C. Moler, *The MathWorks Logo is an Eigenfunction of the Wave Equation*, 2003. The logo itself belongs to MathWorks and is not shown here: it is in Moler's article, lit from the side. [*Creating the MATLAB Logo*](https://www.mathworks.com/help/matlab/visualize/creating-the-matlab-logo.html), in MATLAB's documentation.
 """
@@ -362,14 +368,16 @@ The height, the side it is seen from and the shape of the box are the numbers of
 nbText: &"""
 ## Is it right?
 
-`check.nim` runs again when this page is built:
+`check.nim` runs again when this page is built. For a small grid of each pair, it compares the tones of the two drums and does the proof in whole numbers, and it compares how far the special spots of drums C and D, the second pair, move in their six lowest modes:
 """
 
 nbCode:
   echo checkDrums()
 
 nbText: &"""
-| target | |
+It printed the same on the three targets of narry. The library compiles with two compilers, Nim and Nimony, and Nim can also write JavaScript:
+
+| Target | What it printed |
 |---|---|
 {targets}
 
@@ -379,16 +387,16 @@ nbText: &"""
 
 ## What this taught narry
 
-Nothing changes in `src/`. The decompositions had their first use by a program that is not their test, and they held on the three targets.
+Nothing changes in `src/`, narry's own code. The decompositions had their first use by a program that is not their test. `eigh`, `eigvalsh` and `matrixRank` gave right answers on the three targets; `svd`, `svdvals` and `pinv` were used only for this page.
 
-1. **A stack of tables in one call was a pleasure.** 41 pitches are 41 tables, and `svdvals` takes them as one array with three axes. So does broadcasting, all the way back to the Bessel functions.
+1. **A stack of tables in one call was a pleasure.** 41 eigenvalues to try are 41 tables, and `svdvals` takes them as one array with three axes. Broadcasting makes that array without a loop over the 41, from the Bessel functions on.
 2. **`sqrt(2.0)` does not compile** in a module that imports only narry: its `sqrt` is for arrays, and the one for a number is in `std/math`. We fell into it twice in one morning. The two live together without trouble, on both compilers. The
    [User guide](../../guide/) says so now.
-3. **A table of a skin is nearly all zeros.** For 825 points it has 680,625 numbers, and at most five in a row are not 0. `eigh` works through all of them and finds all 825 tones, when we wanted a few. SciPy has `eigsh` for this, which only asks what the table does to a
-   vector, and that needs no table at all: four slices and a subtraction. It is a good next piece of SciPy, and a side quest below.
-4. **An equality is a better test than a tolerance.** The wrong edge gave tones within 1% of the right ones, and only two things that must be equal could show it. It is now in the guidelines of the [Side quests](../../about-side-quests/).
+3. **A table of a skin is nearly all zeros.** For 825 points it has 680,625 numbers, and each row has at most five that are not 0. `eigh` works through all of them and finds all 825 tones, when we wanted a few. SciPy has `eigsh` for this, which only asks for the product of the table and a
+   vector, and that needs no table at all: four slices and a subtraction. narry is the first step of an experiment, how much of SciPy can be written in Nim, so `eigsh` is a good next piece of it. It is also proposed below as a side quest, a playful post like this one.
+4. **An equality is a better test than a tolerance.** The wrong edge gave two lists of tones whose lowest were within 1% of each other, and only two things that must be equal could show it. It is now in the guidelines of the [Side quests](../../about-side-quests/).
 
-One side quest is proposed, **The lowest tones of a big drum**: Lanczos' walk finds a few modes without ever writing the table. How large a drum can a browser tune?
+One side quest is proposed, **The lowest tones of a big drum**: Lanczos' walk, the method behind `eigsh`, finds a few modes without ever writing the table. How large a drum can a browser tune?
 
 ## Sources
 

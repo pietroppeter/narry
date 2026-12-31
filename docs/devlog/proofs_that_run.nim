@@ -64,21 +64,21 @@ let errors = slopeErrors(exact)
 proc percent(x: float): string = $int(x * 100 + 0.5) & "%"
 
 nbText: &"""
-Kenneth Iverson ended the part on proofs of [his Turing lecture](https://www.jsoftware.com/papers/tot.htm) with a remark that is easy
+Kenneth Iverson, who made the array language APL, ended the part on proofs of [his Turing lecture](https://www.jsoftware.com/papers/tot.htm) with a remark that is easy
 to miss:
 
 > we will re-emphasize the fact that all of the statements in the foregoing proofs are executable, and
 > that a computer can therefore be used to identify errors.
 
 A proof in the lecture is a list of lines. Each line is a program, each gives the same answer as the one above, and
-beside it stands the reason. In [the last quest](../iversons-examples-run-again/) we ran his examples. Here we run the proofs,
-on arrays full of random numbers.
+beside it stands the reason. In [the last quest](../iversons-examples-run-again/) we ran his examples in narry, our array library for Nim. Here we run
+the proofs, on arrays full of random numbers.
 
 ## What we found
 
-- **Every step holds on whole numbers.** {onFloats.len} steps, from {proofNames.len} proofs and groups of identities, hundreds of times each, also with
+- **Every step holds on whole numbers.** {onFloats.len} steps, from {proofNames.len} proofs and groups of identities, hundreds of times each, and most of them also with
   numbers so large that they overflow.
-- **On floats, {moved} of the {onFloats.len} steps can change the answer's last digits.** They are the steps that add or multiply in another order.
+- **On floats, {moved} of the {onFloats.len} steps can change the answer's last digits.** They are steps that do the arithmetic in another order or in another way.
   The others give the same numbers every time.
 - **One proof repairs a formula.** The slope of a curve between two close points is a classic trap for floats. The first line of
   the proof is wrong by up to {percent(errors[0][^1])}, the last is right to the last digit, and we can point at the line where it is cured.
@@ -96,10 +96,11 @@ nbText: linesOf(productOfPolynomials(asarray(@[1, 2]), asarray(@[3, 4]), asarray
 
 nbText: """
 You need little APL to follow. `P` evaluates a polynomial, `+/` is a sum, `*` is a power, `b∘.×c` is the table of every item of `b` times every
-item of `c`, and `¯1+⍳⍴b` counts 0, 1, 2 along `b`. The notes 1 to 3 say that × distributes over +, that products can be taken in another
+item of `c`, and `e←¯1+⍳⍴b` counts 0, 1, 2 along `b` and calls the list `e`. A reason such as B.1 is the lecture's number for something it has stated before: B.1 is
+the definition of `P`. The notes 1 to 3 say that × distributes over +, that products can be taken in another
 order, and that powers add up.
 
-In narry every line becomes an array, kept beside its text:
+In narry every line becomes an array, kept beside its text. Each `result.add` below has the array, the line in APL and the reason:
 """ & code("productOfPolynomials") & """
 Now give it numbers. Any will do, so let a generator choose:
 """
@@ -117,9 +118,9 @@ nbText: """
 Five programs, one answer. Nobody had to say what the answer is. That is the charm of this kind of test: the lines
 check each other, so we need neither NumPy nor a printed result, and can ask again with other numbers, as often as we like.
 
-Programmers know the idea as *property testing*, and the best known tool for it is Haskell's
+Programmers know the idea as *property testing*: you write down something that must be true of every input, and a tool tries it on random ones. The best known tool for it is Haskell's
 [QuickCheck](https://hackage.haskell.org/package/QuickCheck), "a library for random testing of program properties". Iverson's lecture has the
-properties, already in a chain.
+properties already written: every line of a proof must equal the line above.
 
 ## Which random numbers?
 
@@ -129,7 +130,8 @@ The choice matters more than we expected. We used four kinds.
 
 **Whole numbers of any size** are a better test. They overflow, and that is fine: an `int64` that grows
 too large wraps around, like a clock that goes from 12 to 1. On a clock, sums and products still obey the same rules, so
-both sides wrap to the same number. And every one of the 64 bits is tested.
+both sides wrap to the same number. And every one of the 64 bits is tested. Below, `draw(big, wide, ...)` makes such numbers, `∙` is narry's matrix product, and
+the last two lines multiply the same three matrices in two ways:
 """
 
 nbCode:
@@ -153,11 +155,12 @@ nothing is 1, "and the identities therefore hold in the limiting cases". They do
 ## The longest proof
 
 Is `(m ∙ n) ∙ p` the same as `m ∙ (n ∙ p)`? Everyone who uses matrices relies on it. The lecture proves it by going down from each side to one
-large table and meeting there. The table has every number of `m` times every number of `n` times every number of `p`: six axes.
+large table and meeting there: line by line, each side is rewritten until it is a sum over that table. The table has every number of `m` times every number of `n` times every number of `p`: six axes.
 
 Two tools are needed. The first is `m∘.×n`, the table of all products, which is `tensordot(m, n, axes = 0)`. The second
 is APL's strangest transpose. `1 3 3 2⍉a` says where each axis of `a` goes: the first to place 1, the last to place 2, and the two in the middle
-*both* to place 3. Two axes in one place are walked together, along the diagonal. narry has no such function, so here is a toy:
+*both* to place 3. Two axes in one place are walked together, along the diagonal: only the items
+where the two positions are equal are kept. narry has no such function, so here is a toy:
 """ & code("transposeBy") & """
 With it a matrix product is a table, a diagonal and a sum. This is the lecture's identity D.13:
 """
@@ -173,7 +176,8 @@ nbCode:
 
 nbText: &"""
 The rest is patience. In the table below, every line was run {trials} times on random matrices of floats, with sides from 0 to 5. The last
-column says how often the answer changed, even by its last bit, from the line above.
+column says how often the answer changed, even by its last bit, from the line above. The proof starts from `m+.×(n+.×p)`, which has no line above it and is not in the table.
+Note 1 says that a transpose can be taken before or after the table of products with `m`, and Note 2 that a transpose and a sum can change places.
 """
 chainTable("Product of three")
 
@@ -181,7 +185,7 @@ nbFold "The same proof in narry":
   nbText: code("productOfThree")
 
 nbText: """
-The lecture goes down twice and leaves the reasons of the second descent "to the reader". We wrote it as one road, down
+The lecture goes down twice, once from each side, and leaves the reasons of the second descent "to the reader". We wrote it as one road, down
 and up again, and the reasons of the second half are ours.
 
 ## Where floats leave the paper
@@ -194,15 +198,18 @@ nbCode:
   echo (0.1 + 0.2) + 0.3, " ", 0.1 + (0.2 + 0.3)
 
 nbText: &"""
-So the reasons fall in two groups. Some only rename: a definition, a transpose, "~~x is x". They ask
-the machine for the same additions, and got the same bits every time. Others regroup: "+ is associative", "× distributes over +".
+So the reasons fall in two groups. Some only rename: a transpose, "~~x is x", most of the definitions. They ask
+the machine for the same additions, and got the same bits every time. Others regroup the additions and the products: "+ is associative", "× distributes over +".
 On paper both are an equals sign. In floats, {moved} of the {onFloats.len} steps changed the answer at least once in {trials} runs, and the other {onFloats.len - moved} never did.
+Almost half of the steps that never did hold no floats at all, in this run either: their proofs are about whole numbers, or about true and false.
 
-The dualities are a nice case of the first group. `a⌊.+b` finds the shortest road through a set of towns; the lecture says it is
-`-(-a)⌈.+(-b)`, the longest road with all signs turned. Turning a sign never rounds, so it holds for floats too.
+The lecture's *dualities* are a nice case of the first group. They are pairs of operations that turn into each other when the numbers are negated, or when true and
+false are swapped: the smallest and the largest, *and* and *or*. If `a` and `b` hold the distances to and from a set of towns, `a⌊.+b` adds them town by town and takes the smallest sum,
+the shortest road through one of the towns. The lecture says it is `-(-a)⌈.+(-b)`, where `⌈` takes the largest: the longest road with all signs turned. Turning a sign never rounds, so it holds for floats too.
 
-A changed bit is not an error: neither line is the true one. It is why our tests compare most float results
-with NumPy's own order of adding, and why an identity is a poor test for floats.
+A changed bit is not an error: neither line is the true one. It is why narry adds floats in the same order as NumPy, so
+our tests can compare most results with NumPy's to the last bit. It is also why an identity is a poor test for floats: its two sides may differ when nothing is wrong. (Floats that
+hold small whole numbers are the exception, because adding and multiplying them does not round.)
 
 ## The step that repairs a formula
 
@@ -218,14 +225,14 @@ The lecture takes a polynomial with coefficients `c`, starts from that formula, 
 nbText: linesOf(secant(asarray(@[5, 2, 3, 1]), oneTo(3), asarray(5)))
 
 nbText: """
-You do not need to read it all. `m` is a small table made from `c`, and `y*j` is the list 1, y, y², y³. Line 5 computes two new
+You do not need to read it all. In this proof `m` is a small table made from `c`, and `y*j` is the list 1, y, y², y³. Line 5 computes two new
 lists of coefficients and subtracts them. Line 6 subtracts first: `(y*j)-0*j`, which is 1, y, y², y³ minus 1, 0, 0, 0.
 
 We asked each line for the slope at 100 points, for `y` from 1 down to 0.000000000000001, and compared with the true slopes, computed with
 fractions.
 """
 
-nbSvg(errorChart(errors[0], errors[4], errors[5]), &"""The worst error among 100 points; lower is better. To the right the two points come closer. Line 1 (squares, on top) loses a digit for every step, until it is wrong by {percent(errors[0][^1])}. Line 5 is better and has the same illness. Line 6 (discs, at the bottom) is right to the last digit everywhere, and so are the six lines after it.""")
+nbSvg(errorChart(errors[0], errors[4], errors[5]), &"""The worst error among 100 points; lower is better. To the right the two points come closer. Line 1 (squares, on top) loses about a digit each time the points come ten times closer, until it is wrong by {percent(errors[0][^1])}. Line 5 (squares, in the middle) is better and has the same illness. Line 6 (discs, at the bottom) is right to the last digit everywhere, and so are the six lines after it.""")
 
 nbHowMade """
 **1. The errors.** For each distance `y`, from 1 down to 0.000000000000001, `secant` runs the twelve lines on 100 points, and the largest relative error of each line is kept. The points and the coefficients are NumPy's random numbers, with a fixed seed:
@@ -244,8 +251,9 @@ The true slopes cannot come from floats. `exact.py` computes them with Python's 
 """
 
 nbText: """
-Line 6 is where the formula is cured, and its reason is a plain one: "+.× distributes over -". The subtraction moved from two large sums
-that were already rounded to `1 - 1`, which is exactly 0. On paper that step does nothing. In a computer it is the whole point.
+Line 6 is where the formula is cured, and its reason is a plain one: "+.× distributes over -". Line 1 subtracts two values of the polynomial. Line 5 subtracts
+two lists of coefficients, before the powers of `x` add a rounding of their own, so it is better. But those lists are sums too, almost equal and already rounded: their first digits cancel, and the rounding weighs more and more in
+what is left. Line 6 subtracts before those two sums are made: what cancels there is `1 - 1`, which is exactly 0. On paper that step does nothing. In a computer it is the whole point.
 
 Lines 10 to 12 have no division left, so there `y` can even be zero. Line 1 then divides zero by zero, and the last line gives the derivative:
 """
@@ -292,10 +300,10 @@ nbCode:
 nbText: """
 **A step that is skipped.** The first proof of the lecture adds up the numbers from 1 to `n`. It lays them beside themselves turned around, which gives
 `n` copies of `n+1`. The next line is `(n+1)⍴n`, in print as well: `n+1` copies of `n`. The sum is the same, but the reason beside
-it, "Lemma", covers two steps.
+it, "Lemma", covers two steps: that every sum is `n+1`, and that `n` copies of `n+1` add up to as much as `n+1` copies of `n`.
 
-**A wrong reason.** In the longest proof three lines give D.12 as their reason. D.12 is about two transposes in a row, and what
-those lines use is D.13. It is so in print too. The reasons are comments, and a computer does not read comments. (In our
+**A wrong reason.** In the section of the longest proof three lines give D.12 as their reason and use something else. D.12 is about two transposes in a row. The first two
+steps in the table of the longest proof use D.13, the matrix product as a table, a diagonal and a sum. The third line is in the lecture's proof of D.13 itself, and uses D.11, the definition of the transpose. It is so in print too. The reasons are comments, and a computer does not read comments. (In our
 table the names are corrected.)
 
 These are small things in a great text. They show what each reader is good for: a machine checks that the
@@ -304,8 +312,9 @@ lines agree, a person checks that the reasons are reasons.
 ## Does it belong in our own tests?
 
 narry's tests compare it with NumPy: tens of thousands of cases, each with NumPy's answer stored in a file. Are proofs worth
-adding? We took five copies of the library, planted a bug in each, and asked who notices. We chose
-bugs that show only in larger arrays, because long loops go through their numbers in blocks, and small cases never reach the second one.
+adding? We took five copies of the library, planted a bug in each, and asked who notices: the tests narry had so far, the lecture's proofs, or a new test described below. We chose
+bugs that show only in larger arrays, because long loops go through their numbers in blocks, and small cases never reach the second block. The *tape* of the last bug is
+a backend, one of the two parts of narry that can do the computing. The reference backend computes at once; the tape records the operations and runs them when the numbers are read.
 """
 
 block:
@@ -324,20 +333,21 @@ block:
 nbText: """
 Three lessons came out of it.
 
-**The lecture's proofs found nothing**, because our arrays were small: a table with six axes cannot have long sides. The
-*identities* are what is worth keeping, without the steps between, on arrays of any size. The stored answers cannot do that: a
+**The lecture's proofs found nothing**, because our arrays were small: a table with six axes cannot have long sides. What
+is worth keeping is the *identities*, a first line and a last that must be equal, without the steps between, on arrays of any size. Stored answers cannot be had for every size: a
 file for a matrix product of 30 by 70 by 33 would be long, and these tests store nothing.
 
 **A wrong product can be associative.** The first bug makes a product read the first 64 rows of the right matrix again in place of
 the rows after them. `(m ∙ n) ∙ p` and `m ∙ (n ∙ p)` were then wrong in the same way, and equal. What gave it away was `(m ∙ n).T == n.T ∙ m.T`, where the
-two sides cut different matrices in blocks. One identity is not enough: they have to pull in different directions.
+two sides cut different matrices in blocks. One identity is not enough: a test needs several, which cut the work into blocks in different ways.
 
 **Random is not thorough.** The fourth bug makes `max` miss the last few numbers. A random list seldom has its largest there, and
 our first version of the test found the bug or not depending on the seed. Now it also asks for the largest of a *sorted* list, which is always
 at the end.
 
 So there is a new test, `tests/test_identities.nim`: almost thirty identities on both backends, with whole numbers of every width, floats and complex numbers
-that hold small whole numbers, and lists of up to 9,000 items. A few of them:
+that hold small whole numbers, and lists of up to 9,000 items. A few of them, where `mask` is a random list of bools and `running` is the running sum of `v`. In the third, `not` turns every bit of a whole number, which makes `-x - 1`
+of `x`, so the smallest becomes the largest:
 
 ```nim
 assert same(sum(v), sum(v[mask]) + sum(v[not mask]))
@@ -351,11 +361,12 @@ It found no bug in narry as it is today. It does not replace NumPy's answers, wh
 
 ## What was checked, and what was not
 """ & &"""
-- Every step on whole numbers, on the three targets, 200 rounds for each of three kinds of numbers:
+- Every step on whole numbers, 200 rounds for each kind of whole number it can take: all of them small ones, most of them also those of any size and the complex ones. We ran
+  this on narry's three targets: Nim 2 compiled through C, JavaScript, and Nimony, another compiler for Nim:
 
 """  & "```text\n" & targets.join("\n") & "\n```\n" & &"""
 
-- Two examples the lecture prints with its proofs: the ten slopes of section 4.9, from the first four lines of the proof, and the matrix of section 2.4.
+- Two examples whose numbers the lecture prints, and narry gives the same: ten slopes, from the first four lines of the proof above (section 4.9), and a matrix that moves a polynomial by 3 (section 2.4).
 - The floats in the tables are from this page's build, on C: {trials} rounds, numbers between -1 and 1. Another seed changes the percentages a little.
 - The true slopes come from Python's fractions, on the same random numbers: narry's generator draws NumPy's.
 - The APL was not run, only our translation. The proofs of D.12 and D.13 themselves go item by item, and we ran what they prove, not
@@ -364,15 +375,14 @@ It found no bug in narry as it is today. It does not replace NumPy's answers, wh
 
 ## What this taught narry
 
-Nothing changes in `src/`. The lessons are carried out:
+Nothing changes in the library's own code, `src/`. The lessons are carried out:
 
 1. **Identities on random arrays are now part of the tests**, in `tests/test_identities.nim`, on the three targets. It takes about two
    seconds to run on C, and some more to compile.
 2. **A rule for whoever adds a loop that works in blocks**, in [the page for agents](../../agents/): add an identity whose two sides cut the
    work differently, at a size past the block.
-3. **Prefer the line that subtracts first.** The steps that will fit a model by its slope ([the usage phase](../../roadmap/)) can measure a derivative
-   by two close points only as a rough check. The roadmap's step that builds the optimiser
-   now says so.
+3. **Prefer the line that subtracts first.** A later part of [the roadmap](../../roadmap/), the usage phase, will write real programs with narry, and some of its steps fit a model to data by following the slope of its error. They need a formula for that slope: measuring it
+   from two close points is only a rough check. The roadmap's step that builds the optimiser, the program that searches for the best fit, now says so.
 
 Two side quests are proposed:
 

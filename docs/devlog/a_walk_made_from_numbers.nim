@@ -29,6 +29,9 @@ proc colour(i: int): seq[float] =
   # from the first band a phone can play, each from its own loudest
   let c = asarray(recipe.colours[i])[3 .. _]
   toFloats(c - max(c))
+proc falls(i: int): string =
+  # how many decibels a colour loses from about 300 hertz to about 10,000, two of the 24 bands
+  whole(recipe.colours[i][8] - recipe.colours[i][23])
 
 let
   steps = study["steps"].getInt
@@ -36,6 +39,15 @@ let
   among = study["realFar"].getFloat
   rounds = study["rounds"]
   kept = numbers(recipe)
+
+# the ten seconds of the real walk against the same, cut in pieces of a hundredth of a second and shuffled
+let shuffled = block:
+  let long = rate div 100
+  let count = real.shape[0] div long
+  let clip = real[0 ..< count * long]
+  let mixed = reshape(reshape(clip, [count, long])[randomState(1).permutation(count)], [-1])
+  apart(looks(clip), looks(mixed))
+doAssert shuffled < among
 
 var targets = ""
 for line in readFile(here / "targets.txt").strip.splitLines:
@@ -46,9 +58,9 @@ doAssert kept == 130
 nbText: &"""
 On Freesound there is a lovely [walk in the snow](https://freesound.org/people/silentseason/sounds/410236/), two minutes long, by silentseason. Pietro asked if we can make it ourselves, and what it means to make a sound artificially.
 
-- **It means keeping a description and throwing the recording away.** We measure how the walk goes, write down {kept} numbers, and a program makes a new walk from those numbers and from chance.
-- **Yes, it can be done.** Ten seconds of the made walk are as far from the real one as two pieces of the real one are from each other: {one(far(2))} decibels against {one(among)}, by the yardstick explained below.
-- **It takes three layers**: the wind, the crush of the snow, and small cracks. Each is noise with a shape.
+- **It means keeping a description and throwing the recording away.** We measure how the walk goes and write down {kept} numbers: they are the description. A program makes a new walk from those numbers and from chance, and never reads the recording.
+- **Yes, it can be done.** Ten seconds of the made walk are as far from the real one as two pieces of the real one are from each other: {one(far(2))} decibels against {one(among)}. That is a mean difference: the yardstick, explained below, compares how loud two sounds are in 28 ways.
+- **It takes three layers**: the wind, the crush of the snow, and small cracks. Each starts as random noise and gets its own strength at each pitch. The crush and the cracks also swell and fade.
 - **An ear can still tell, sometimes.** Pietro listened to the first version. It sounded like the same snow, but he told real from made 8 times out of 10. The cracks gave it away, so we measured them better and made them again. [Can you tell?](#can-you-tell)
 - **What you get is not a copy.** Every made walk is new, can go on for ever, and can walk faster.
 
@@ -111,7 +123,7 @@ The recording has {steps} steps, one every {formatFloat(recipe.gap, ffDecimal, 2
 """
 
 nbSvg(oneStep(recipe.shape, study["heard"][0]["often"].to(seq[float]), stepFrom, 0.05, crackFrom), """
-**The mean step.** The crush starts a third of a second before its loudest moment and lasts as long after it. Most cracks come as the crush dies, and they go on when it is over: perhaps snow that settles, or the boot as it leaves. We only hear them, so we cannot say. Near the loudest moment few are found, and the crush may be hiding some.
+**The mean step.** The crush starts a third of a second before its loudest moment and lasts as long after it. Most cracks come as the crush dies, and they go on when it is over: perhaps snow that settles, or the boot as it leaves. We only hear them, so we cannot say. Near the loudest moment few are found, and the crush may be hiding some. These are all the cracks, loud and faint: figure 7 shows that the loudest come earlier, with the crush.
 """)
 
 nbHowMade """
@@ -125,19 +137,19 @@ nbText: """
 Then the **colour** of each layer: how strong each pitch is.
 """
 
-nbSvg(colours(["the wind", "the crush", "a crack"], toFloats(centres()[3 .. _]), [colour(0), colour(1), colour(2)]), """
-**Three colours.** The wind and the cracks are mostly low, the crush is much flatter. That is why the crush sounds like a hiss and a crack like a small knock. Each line starts from its own loudest pitch.
+nbSvg(colours(["the wind", "the crush", "a crack"], toFloats(centres()[3 .. _]), [colour(0), colour(1), colour(2)]), &"""
+**Three colours.** All three are strongest at low pitches. At 10,000 hertz the crush is {falls(1)} decibels weaker than at 300, a crack {falls(2)} and the wind {falls(0)}, so the crush loses the least. That is why the crush sounds like a hiss and a crack like a small knock. Each line starts from its own loudest pitch.
 """)
 
 nbText: &"""
-Here is all that is kept. Loudness is in **decibels**, where 10 fewer is a tenth of the power.
+Here is all that is kept, the *recipe* of a walk. Loudness is in **decibels**, where 10 fewer is a tenth of the power.
 
 | what | numbers | |
 |---|---:|---|
 | the pace | 2 | a step every {formatFloat(recipe.gap, ffDecimal, 2)} seconds, give or take {formatFloat(recipe.gapSpread, ffDecimal, 2)} |
 | how loud a step is | 2 | give or take {one(recipe.loudSpread)} decibels |
 | the swell of a step | {recipe.shape.len} | the line in figure 3 |
-| how grainy the crush is | 1 | {whole(recipe.grain)} clicks a second |
+| how grainy the crush is | 1 | {whole(recipe.grain)} random clicks a second, of which we make the crush |
 | the wind | 1 | {whole(recipe.loud - recipe.air)} decibels under a step |
 | the cracks | {recipe.cracks.len + recipe.crackLoud.len + 5} | when they come, how loud, how they grow and fade |
 | the three colours | {3 * bands} | {bands} bands each, a third of an octave wide |
@@ -147,7 +159,7 @@ Here is all that is kept. Loudness is in **decibels**, where 10 fewer is a tenth
 
 Now make a new walk. Everything starts as noise, that is, as random numbers. Two small tools do the rest.
 
-**To colour** a noise, take it apart into pitches with `rfft`, multiply each by what the curve says, and put it together with `irfft`. **To place** something in time, write a row of zeros with a spike where each thing happens, and replace every spike with a copy of a shape. This is a convolution, and a Fourier transform does it in one line:
+**To colour** a noise, take it apart into pitches with `rfft`, multiply each by the strength that figure 4 gives it, and put it together with `irfft`. **To place** something in time, write a row of zeros with a spike where each thing happens, and replace every spike with a copy of a shape. This is a convolution, and a Fourier transform does it in one line:
 """
 
 nbText: codeOf("walk.nim", "replaced")
@@ -157,7 +169,7 @@ nbCode:
   echo abs(round(replaced(spikes, asarray([1.0, 0.5, 0.25])) * 100.0) / 100.0)
 
 nbText: """
-The spike of 2 became 2, 1, 0.5 and the spike of 1 became 1, 0.5, 0.25. With a spike for each step and the swell as the shape, you have the loudness of a whole walk. A crack is made on its own, and laid where chance puts it. This is the whole of it:
+The spike of 2 became 2, 1, 0.5 and the spike of 1 became 1, 0.5, 0.25. With a spike for each step and the swell as the shape, you have the loudness of a whole walk. A crack is made on its own, and laid where chance puts it. Here is the code, first for a walk and then for one crack. In it the wind is called `air`, `coloured` is the first of the two tools, `onLine` reads a table between its points, and `hiss` keeps only the pitches from 2000 to 11,000 hertz:
 """
 
 nbText: codeOf("walk.nim", "walk", "crackSound")
@@ -188,11 +200,11 @@ block:
   nbText: rows & "| **the real walk** | **" & one(study["graininess"].getFloat) & "** |\n"
 
 nbText: &"""
-So {whole(recipe.grain)} it is. That is the density of clicks that sounds alike, not a count of real grains.
+So {whole(recipe.grain)} it is, the nearest of those we tried. That is the density of clicks whose power jumps about as much, not a count of real grains.
 
 ### Listen, and correct
 
-The first walk made this way was {one(rounds[0].getFloat)} decibels away from the real one: the wind and the knock of the cracks were not right at low pitches, because the layers cover each other when they are measured. So the program listens to its own walk, compares it with the real one, and moves the three colours a part of the way. After twelve rounds it was at {one(rounds[rounds.len - 1].getFloat)}.
+The first walk made this way was {one(rounds[0].getFloat)} decibels away from the real one, by the yardstick of the next section: the wind and the knock of the cracks were not right at low pitches, because the layers cover each other when they are measured: what we measure as a crack also holds the wind and the crush of that moment. So the program listens to its own walk, compares it with the real one, and moves the three colours a part of the way. The difference in the quiet moments corrects the wind, the one in the loud moments the crush, and the one in the loudest the cracks. After twelve rounds it was at {one(rounds[rounds.len - 1].getFloat)}.
 """
 
 nbText: codeOf("walk.nim", "corrected")
@@ -200,7 +212,7 @@ nbText: codeOf("walk.nim", "corrected")
 nbText: """
 ## How far from the real one?
 
-Two walks cannot be compared sample by sample: even two pieces of the same recording have nothing in common that way. So we compare descriptions. In each of seven octaves, from 100 to 11,000 hertz, we ask how loud the quiet moments are, the middle ones, the loud ones and the loudest. That makes 28 numbers, and the distance is their mean difference, in decibels.
+Two walks cannot be compared sample by sample: even two pieces of the same recording have nothing in common that way. So we compare descriptions. In each of seven octaves, from 100 to 11,000 hertz, we ask how loud the quiet moments are, the middle ones, the loud ones and the loudest. That makes 28 numbers, and the distance is their mean difference, in decibels. This is our yardstick.
 
 A distance needs something to stand beside. We cut the real walk into eleven pieces of ten seconds, and measured how far they are from each other.
 """
@@ -214,11 +226,11 @@ nbHowMade """
 **1. The yardstick:**
 """ & codeOf("walk.nim", "looks", "apart") & """
 
-**2.** Eight walks of ten seconds are made for each bar, and the bar is the middle of all the distances. **3.** Pieces 1, 3, 5, 7, 9 and 11 of the real walk were used to correct the recipe, and the made walks are judged on the others. The first measures, though, come from the whole recording. All of it is in `study.nim`, and its answers in `recipe.json`.
+**2.** Eight walks of ten seconds are made for each of the first three bars, and the bar is the middle of all their distances from the real pieces. The last bar is the middle of the distances between the real pieces. **3.** Pieces 1, 3, 5, 7, 9 and 11 of the real walk were used to correct the recipe, and the made walks are judged on the others. The first measures, though, come from the whole recording. All of it is in `study.nim`, and its answers in `recipe.json`.
 """
 
-nbNote("""
-The yardstick does not know what comes after what. Shuffle the real walk in pieces of a hundredth of a second and it finds almost no difference, while you would hear only noise. The rhythm is right because we put it there, not because the yardstick asked for it.
+nbNote(&"""
+The yardstick does not know what comes after what. We shuffled the ten seconds of figure 1 in pieces of a hundredth of a second. By the yardstick the result is {one(shuffled)} decibels from the original, closer than another piece of the real walk usually is ({one(among)}), while you would hear only noise. The rhythm is right because we put it there, not because the yardstick asked for it.
 
 And it is the ear that decides. That is what the game of figure 2 is for.
 """, nkWarning, "What it cannot see")
@@ -239,21 +251,21 @@ nbText: &"""
 | | real | first | new |
 |---|---:|---:|---:|
 | cracks after the crush, how loud | {one(between(0))} | {one(between(1))} | {one(between(2))} |
-| 4 thousandths of a second before the top | {one(heard(0, "before"))} | {one(heard(1, "before"))} | {one(heard(2, "before"))} |
-| 6 thousandths after it | {one(heard(0, "after"))} | {one(heard(1, "after"))} | {one(heard(2, "after"))} |
-| how much the knock changes from crack to crack | {one(heard(0, "knock"))} | {one(heard(1, "knock"))} | {one(heard(2, "knock"))} |
+| how loud a crack is 4 thousandths of a second before its loudest moment, beside that moment | {one(heard(0, "before"))} | {one(heard(1, "before"))} | {one(heard(2, "before"))} |
+| the same, 6 thousandths after it | {one(heard(0, "after"))} | {one(heard(1, "after"))} | {one(heard(2, "after"))} |
+| how much the knock, the low part of a crack beside its hiss, changes from crack to crack | {one(heard(0, "knock"))} | {one(heard(1, "knock"))} | {one(heard(2, "knock"))} |
 | how spiky | {one(heard(0, "spiky"))} | {one(heard(1, "spiky"))} | {one(heard(2, "spiky"))} |
 
 All but the last are in decibels. Row by row:
 
-- **The timing.** Cracks between the steps were {whole(between(1) - between(0))} decibels too loud. We also counted a crack just before a step as a late one of the step before. Since the pace wanders, those fell at the wrong moments. Now each crack belongs to the step it is near, from 0.3 seconds before its top.
+- **The timing.** Cracks between the steps were {whole(between(1) - between(0))} decibels too loud. We also counted a crack just before a step as a late one of the step before. Since the pace wanders, those fell at the wrong moments. Now a step owns the cracks from 0.3 seconds before its loudest moment until the same point of the next step.
 - **The start.** Ours began at once, from nothing. A real one grows for a few thousandths of a second.
 - **The knock.** Some real cracks are a deep knock, others a dry snap with hardly any low part. Ours were nearly all alike.
-- **The inside.** A real crack is not a puff of noise but a few clicks close together. How spiky it is says how many: steady noise has 3.
+- **The inside.** How spiky a crack is says how much a few of its samples stand out from the others. The measure is the kurtosis: the mean of the fourth powers of the samples, divided by the square of their mean square. Steady noise has 3. Ours stood out too much, mostly because they began at once: noise that starts at its loudest has a few samples far above the rest. A new crack is made of random clicks that swell and fade. The fewer the clicks, the more they stand out, and the twelve rounds of correction ended at about {whole(recipe.snaps / 1000.0)},000 a second, nearly one for each of the 24,000 samples of a second. So a crack is still close to a short puff of noise, but one that grows before it fades.
 
 We had also counted some cracks two or three times, because each of their clicks looked like a crack. Counted once, they do not follow each other in any special way: they fall as if by chance, some moments of a step being likelier than others.
 
-The program now makes two minutes of walk, listens to its cracks with the same ears, and corrects itself, twelve times.
+In each of the twelve rounds the program now also makes two minutes of walk, listens to its cracks with the same ears, that is, with the code that measured the real ones, and corrects the 35 numbers of the cracks.
 """
 
 nbInteractive("cracks", cracksPanel(firstMade(theFirstRecipe(), randomState(12))), """
@@ -277,11 +289,11 @@ What may still give the made one away: a real walker changes, and ours does not.
 | | |
 |---|---|
 | **Measured** | the pace, the swell, the cracks, the colours, the grain, the distances |
-| **Chosen by us** | three layers, clicks as grains, a crack as a few clicks under a swell, the 28 numbers of the yardstick |
+| **Chosen by us** | three layers, clicks as grains, a crack as clicks under a swell, the 28 numbers of the yardstick |
 | **Heard by one person** | the first version: the same snow, and 8 right of 10 |
 | **Not checked** | how often somebody is right now, with the new cracks |
 
-The recording is the copy that Freesound plays, which is compressed, and both its channels are made one. `check.nim` makes a walk from a recipe that we know, takes it apart, and asks for the same recipe back: the number of steps, the pace, the loudness, the cracks, the colour. It runs when this page is built, and was run on the three targets:
+The recording is the copy that Freesound plays, which is compressed, and both its channels are made one. `check.nim` makes a walk from a recipe that we know, takes it apart, and asks for the same recipe back: the number of steps, the pace, the loudness, the cracks, the colour. It runs when this page is built, and was run on the three targets of narry, which are Nim compiled to C, Nim compiled to JavaScript, and Nimony, a new compiler for Nim:
 """
 
 nbCode:
@@ -294,12 +306,12 @@ nbText: &"""
 
 ## What this taught narry
 
-Nothing changes in `src/`.
+This post is made with narry, our array library for Nim. Nothing changes in `src/`, the library's own code.
 
 - **A row of spikes and a shape** describe a whole walk. It is one line with the Fourier transforms.
 - **A yardstick finds only what it is asked about.** By ours the first version was as good as it could be. An ear found the cracks in ten guesses, and only then did we ask the numbers the right question.
 - **`tile`, `roll` and sorting along an axis** came straight from the standard. The running middle value is a sort of a table with 31 columns, short to write and slow only on long sounds. SciPy has `median_filter` for it.
-- **A straight line between the points of a table is missing again.** The last post on snow wrote it twice, and this one uses it seven times, for colours and for shapes. NumPy calls it `interp`.
+- **A function that reads a table between its points, on a straight line from each to the next, is missing again.** [What is the sound of snow?](../what-is-the-sound-of-snow/) had to write it too, twice, and this one uses it seven times, for colours and for shapes. NumPy calls it `interp`, and the Array API standard, which narry follows, does not have it.
 
 ## Sources
 

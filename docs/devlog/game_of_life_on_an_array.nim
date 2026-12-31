@@ -86,26 +86,31 @@ doAssert pentomino["alive"].getInt == 116 and pentomino["on_the_edge"].getInt ==
 for line in targets: doAssert "life: ok" in line, line
 
 nbText: &"""
-The roadmap calls this side quest playful: Conway's Game of Life in a few lines of narry,
-drawn on the page, on both compilers. A game is also a good stranger. It uses the library
-for something no test thought of, and it says what is awkward.
+A side quest is a small piece of work beside the plan of the project, which is the
+roadmap. The roadmap calls this one playful: Conway's Game of Life in a few lines of narry,
+an array library for Nim, drawn on the page, on both compilers: Nim 2, and Nimony, the new
+one. A game is also a good stranger, as a new user would be. It uses the library for
+something no test thought of, and it says what is awkward.
 """
 
 nbNote(&"""
 - **The game is two procedures, {linesOfTheGame} lines with their comments, and no loop over cells.**
   The neighbours of every cell are counted by adding eight views of the same board. The
-  same file runs on Nim, with `nim js` and on Nimony, and it is the code of the board that
+  same file runs on three targets, C and JavaScript with Nim 2, and Nimony, and it is the code of the board that
   plays [further down](#play-it).
 - **It is right.** It was compared with two plain loops for 40 generations of a random
   board, with edges and without, on the three targets. And the R-pentomino, five cells,
   has {pentomino["alive"].getInt} cells alive at generation {pentomino["generations"].getInt}, as the books say.
 - **On C a generation costs {times(libraryC, loopsC)} times the two loops** ({ns(libraryC)} ns a
   cell against {ns(loopsC)}), and {times(libraryC, numpyC)} times NumPy ({ns(numpyC)}).
-  **In a browser it costs {times(libraryJs, loopsJs)} times the loops**: bytes are slow there.
-- **The game asked for five things the library does not have**: a number in `where`,
-  `roll`, a mask between the brackets, a way to put a border around an array, and a tape
-  that remembers it has seen an array before. On the tape backend four generations
-  without reading take {formatFloat(tapeRuns[^1].ms / 1000.0, ffDecimal, 1)} seconds on a board of 8 by 8.
+  **In a browser it costs {times(libraryJs, loopsJs)} times the loops**, probably because the
+  board holds bytes, and narry is slow with bytes there.
+- **The game asked for five things the library does not have**: `where(mask, 1, 0)`, with
+  numbers in place of arrays; `roll`, which moves an array by some steps and brings back on
+  one side what falls off the other; `board[mask] = 1`, a write where a mask is true; a way to
+  put a border around an array; and a tape that remembers it has seen an array before. The tape is a backend of narry that only
+  writes the operations down, and computes them when the numbers are read. On it, four
+  generations before the first reading take {formatFloat(tapeRuns[^1].ms / 1000.0, ffDecimal, 1)} seconds on a board of 8 by 8.
 """, nkDone, "What was found")
 
 nbText: """
@@ -149,7 +154,7 @@ nbFigure "**A blinker.** Three cells in a row become three cells in a column, an
 
 nbText: """
 `board`, `place` and `step` are the game of this post, and `stack` is narry's: three
-boards of 7 by 7 become one array of shape (3, 7, 7), which the library draws as three
+boards of 7 by 7, which are 5 by 5 cells and a border, become one array of shape (3, 7, 7), which the library draws as three
 grids. The outer ring of each grid is a border of cells that are always dead: more on it
 below.
 
@@ -259,7 +264,7 @@ already in the first. `or` joins the two, and the answer is written into the ins
 new board of zeros: narry writes true as 1 and false as 0.
 """
 
-nbFigure "**Three steps of one generation**, as an array of shape (3, 3, 5): the cells alive, the cells with three neighbours, and the cells alive with two. The next generation is the second or the third.":
+nbFigure "**Three steps of one generation**, as an array of shape (3, 3, 5): the cells alive, the cells with three neighbours, and the cells alive with two. The next generation is the second `or` the third.":
   let small = board(3, 5)
   place(small, blinker, 1, 1)
   let around = neighbours(small)
@@ -314,7 +319,8 @@ nbFigure "**A round world.** A glider on the last rows of a board of 6 by 6, aft
 nbText: &"""
 ## Is it right?
 
-The game is checked three ways, and the check runs again each time this page is built:
+Two programs check the game. This is what the first, `check.nim`, says. It runs again each
+time this page is built:
 """
 
 nbCode:
@@ -323,7 +329,7 @@ nbCode:
 nbText: &"""
 `check.nim` steps a random board of 30 by 41 cells with narry and with the two loops
 above, and compares the whole board after each generation, with edges and on a round
-world. Then it asks for what everybody knows of the game: that a blinker is itself after
+world. The two backends are the CPU backend, which computes at once, and the tape. Then it asks for what everybody knows of the game: that a blinker is itself after
 two generations, a glider after four and one cell further, and that Gosper's gun has 36
 cells and, thirty generations later, 36 and the five of a glider. The same program on the
 three targets:
@@ -345,8 +351,8 @@ enough that no glider reaches the border, and counts:
 
 Writing the game the way a NumPy user would, five things were not there.
 
-**A number in `where`.** The first try at the rule was `where(next, 1, 0)`: one where the
-condition holds, zero elsewhere. The standard lets `where` take a number on either side;
+**A number in `where`.** The first try at the rule was `where(next, 1, 0)`, where `next` is
+the array of bools that the rule gives: one where it is true, zero elsewhere. The [Array API standard](https://data-apis.org/array-api/latest/), the list of functions that narry follows, lets `where` take a number on either side;
 narry's takes arrays only. The game did not need it in the end, because a write turns
 bools into 0 and 1.
 
@@ -358,15 +364,16 @@ array between the brackets is not there yet (the step *An array between the brac
 the [roadmap](../../roadmap/) will build it). Writing the mask itself is shorter here, so nothing was lost.
 
 **A border around an array.** `step` makes a board of zeros and writes the inside into it.
-That needs a backend whose arrays can be written to, and the tape backend, which records
-the operations and runs them later, cannot. NumPy has `pad` for it; the standard has
+That needs a backend whose arrays can be written to. The arrays of the tape backend cannot:
+such an array is a list of operations to run later, and not a place in memory, and the
+backend was built without a way to record a write. NumPy has `pad` for it; the standard has
 nothing. The game can be written without a write, by joining a border around the inside
 with `concat`:
 
 {code("life.nim", "proc stepJoined")}
 
-It gives the same boards as `step` on both backends, and the check above runs it on the
-tape.
+On both backends it gives the boards that `step` gives on the CPU backend, and the check
+above compares them.
 
 **A tape that knows an array it has seen.** With `stepJoined` the tape can play, and it
 showed something no test had. This is a glider on a board of 8 by 8, stepped a few times
@@ -378,19 +385,23 @@ on the tape and read once at the end:
 
 Each generation costs about {times(tapeRuns[^1].ms, tapeRuns[^2].ms)} times the one before,
 and the fifth does not fit in memory. The reason is in how the tape is kept. Every array of
-the tape backend carries its own tape, and an operation on two arrays copies both tapes one
-after the other. A generation uses the board before it more than ten times: eight views,
-the cells themselves, the border. So the tape of a generation holds the tape of the one
-before more than ten times over, and when it is run, the same generation is computed again
-and again. The tape is a tree where the game is a graph. `a + b * c` never showed it,
-because no array is used twice there.
+the tape backend carries its own tape, the list of the operations that lead to it, and an operation on two arrays copies both tapes one
+after the other. A generation uses the board before it seventeen times: the count of neighbours is made of
+eight views and is used twice, and the cells themselves are used once. So the tape of a
+generation holds the tape of the one before seventeen times over, which is close to the
+growth in the table. When it is run, the same generation is computed again
+and again. The tape is a tree, where an array that is used
+ten times is there ten times, and the game is a graph, where it is there once. The formula
+we had measured before, `a + b * c`, never showed it, because no array is used twice there.
 
-The check reads the tape after every generation and starts a new one from the numbers,
-which is what a careful user would do, and should not have to.
+The check avoids this. After every generation it reads the numbers of the board, which runs
+the tape, and makes a new array from them, whose tape is empty but for those numbers. It is
+what a careful user would do, and should not have to.
 
 ## What a generation costs
 
-One generation on a random board, three cells in ten alive, in nanoseconds a cell. The
+One generation on a random board, three cells in ten alive, in nanoseconds a cell, so less is
+better. The
 measurements were taken once by `measure.sh` on {measured["machine"].getStr}, and the page
 reads the file.
 
@@ -406,25 +417,29 @@ Four things to read in it.
 
 **On C, narry is {times(libraryC, loopsC)} times the two loops** on a million cells. A
 generation is fourteen operations on the whole board (seven additions, three comparisons, an
-`and`, an `or`, a board of zeros, a write), and each one walks the memory and makes a new
-array. The post [What does `a + b * c` cost?](../what-does-a-plus-b-times-c-cost/) measured
-that price on two operations; here there are fourteen, and the loops do all of them in one
+`and`, an `or`, a board of zeros, a write), and each one walks the memory. All but the
+write also make a new array. The post
+[What does `a + b * c` cost?](../what-does-a-plus-b-times-c-cost/) measured what this costs
+with two operations; here there are fourteen, and the loops do all of them in one
 walk.
 
-**NumPy is faster than the two loops**: {ns(numpyC)} ns a cell. The two loops of `plain.nim` are not the fastest loops there are:
-they walk a seq of seqs of whole `int`s, eight bytes a cell, where NumPy adds bytes. Why
-narry's additions of bytes take five times NumPy's was not looked into here.
+**NumPy is faster than the two loops** on a million cells: {ns(numpyC)} ns a cell. The two loops of `plain.nim` are not the fastest loops there are:
+they walk a seq of seqs of whole `int`s, eight bytes a cell, where NumPy adds bytes. Why a
+generation takes narry five times as long as NumPy, with the same operations on bytes, was not looked into here.
 
 **On ten by ten, the array is the cost.** {ns(at("C", 10, "narry"))} ns a cell on a hundred cells: about
-{int(round(at("C", 10, "narry") * 100.0 / 14.0))} ns for each of the fourteen operations, whatever the board holds. NumPy pays more
+{int(round(at("C", 10, "narry") * 100.0 / 14.0))} ns for each of the fourteen operations. On a board of a hundred by a hundred, a hundred cells take
+only {int(round(at("C", 100, "narry") * 100.0 / 14.0))} ns of each, so the rest is the price of an operation and its array, however few the cells. NumPy pays more
 there ({ns(at("NumPy", 10, "numpy"))} ns a cell).
 
 **In a browser, narry is {times(libraryJs, loopsJs)} times the loops**, {ns(libraryJs)} ns a cell,
 and {times(libraryJs, libraryC)} times what it takes on C. The board that plays above has 1600
 cells, so nobody waits; a board of a million would take half a second a generation. The
-same post found one operation on float64 in a browser at about 8 ns an item, so fourteen
-would be near 110: the rest is bytes. JavaScript has one kind of number, and the kernels
-for narrow integers go through 64 bits to wrap around as a byte does. The step *Faster
+post on `a + b * c` found one operation on float64 in a browser at about 8 ns an item, so fourteen
+would be near 110. We think that the other {int(round((libraryJs - 110) / 10)) * 10} ns or so are there because these are bytes.
+The ordinary number of JavaScript is a 64-bit float. narry's kernels, the code of one operation on one
+item, turn each byte into a 64-bit integer, compute, and cut the answer back to 8 bits, so that it wraps around as a byte does.
+JavaScript has 64-bit integers only as BigInts, a separate kind of number, which is slow. The step *Faster
 loops, and what is left* already has "integer kernels for narrow integers" on its list;
 this is a program that feels it.
 
@@ -441,18 +456,21 @@ this is a program that feels it.
 ## What this taught narry
 
 Nothing changes in the library in this pull request: a side quest adds nothing to `src/`,
-and a thread is working in the backends. What the game found is filed.
+and another thread, an agent with a task of its own, is working in the backends. What the game found is filed on the roadmap and on the coverage map, the table of the standard's functions that says which ones narry has.
 
 1. **`where` takes a number**, as the standard says. Its row of the
    [coverage map](../../coverage/) now says that it does not yet, and the step *The rest
    of creation, manipulation, sets and searching* of the [roadmap](../../roadmap/) has it.
 2. **The tape copies the tape of an operand each time it is used.** An array used twice is
    recorded twice, and a loop that feeds an array back into itself grows the tape by a
-   factor at each turn. A tape that is one list, where an array is a position, would not.
-   Filed in the step *No temporaries*, which already means to write to the tape, with the
-   table above as its measurement. It matters past the
-   toy: a backend that records is the shape of a tracer or a GPU backend, and every
-   simulation is a loop of this kind.
+   factor at each turn. With one list for all the arrays, where an array is a position in the list, an array used
+twice would be recorded once, and the tape would not grow that way.
+   Filed in the step *No temporaries* (a temporary is an array made in the middle of a formula
+   and then dropped), which already plans writes into the arrays of the tape. The table of
+   generations before reading is its measurement. It matters beyond this
+   tape, which is a toy, there to show how a backend that computes later looks to the library.
+   A tracer, which records a program to compile it, and a backend that sends work to a GPU would record operations
+   in the same way, and every simulation is a loop of this kind.
 3. **Bytes in a browser.** A number for an item that is already on the list of the step
    *Faster loops, and what is left*:
    {ns(libraryJs)} ns a cell for fourteen operations on `uint8`.
@@ -460,18 +478,19 @@ and a thread is working in the backends. What the game found is filed.
    border is a fine answer. When it lands, the round world is a second way to write the
    game, and a test of it.
 5. **A border around an array** is not in the standard. `concat` twice does it. Nothing to
-   change; if the photograph quest wants a border too (a blur needs one), it is the moment
+   change; if the side quest on a photograph wants a border too (a blur needs one), it is the moment
    to ask whether a `pad` belongs in the library.
 6. **The brackets held.** Ranges that include their end, `^1` from the end and `_` for a
-   whole axis wrote all of the game, and the only place to stop and count was `0 .. ^3`.
-   Writing bools into a board of bytes did what was meant. No decision changes.
+   whole axis wrote all of the game, and the only place to stop and count was `0 .. ^3`, the window moved up or to the left: its end is
+   the third item from the last, where NumPy writes `0:-2`.
+   Writing bools into a board of bytes did what was meant. So the decisions that the project has recorded about the brackets stay as they are.
 
 Two side quests are proposed, added to the list of the [side quests](../../side-quests/):
 
-- **Life in one line of APL.** The most famous line of APL is a Game of Life, by John
-  Scholes. Take it apart symbol by symbol, from its sources, and write each piece with
-  narry: it rotates the board where this post moves a window, so it needs `roll`, and
-  it says what an outer product of functions would be here.
+- **Life in one line of APL.** The most famous line of APL, the array language of Kenneth Iverson, is a
+  Game of Life, by John Scholes. Take it apart symbol by symbol, from its sources, and write each piece with
+  narry: it rotates the board where this post moves a window, so it needs `roll`. It also
+  uses an outer product that takes any function, and the quest would say what that would be here.
 - **Rule 110, a row at a time.** The game in one dimension: a row of cells, and a rule
   that looks at a cell and its two neighbours. Three views of the row make a number from 0
   to 7 for each cell, and `take` reads the next cell from a table of eight. All 256 rules
