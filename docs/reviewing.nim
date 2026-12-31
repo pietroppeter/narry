@@ -12,7 +12,7 @@ nb.usePage(section = "Bubble Star", title = "How to review a page · narry", hom
 
 nbTitle "Bubble Star", "How to review a page", """
 Every page of this site has a speech bubble with a star at its top, which stays in sight while you scroll. It opens [Bubble Star](https://pietroppeter.github.io/bubble-star/), which lets you comment on the page while you read it, in writing or by voice.
-Then you copy all your comments with one press and send them to us in an issue.
+Then you send us your comments as an issue on GitHub.
 """
 
 nbToc
@@ -43,20 +43,24 @@ Press **Talk** in the bar, allow the microphone, and say what you think while yo
 
 ## Send it to us
 
-1. Press **Export**. Everything you wrote and said on the page is copied as one text.
 """
 
 nbText: &"""
-2. Open [a new issue on GitHub]({repoUrl}/issues/new?title=Review%20of%20a%20page) and paste the text into it. You can edit it there before you send it. You need a GitHub account.
+1. Press **Send**. It appears in the bar after your first comment. It opens a new issue on GitHub in another tab, with everything you wrote and said on the page already in it. You need a GitHub account, and GitHub asks you to sign in if you are not.
+2. Read the text there, change what you like, and submit the issue. Nothing is sent before that.
 3. If you added screenshots, attach them to the issue: the text only has their names. A press on a screenshot in your comment opens it, with a button to copy it.
 
 The text says which page and which revision you read, and quotes the words each comment is about. A coding agent can find the place in the source from that, and Pietro decides what to change.
 
-After the export a button **Clear** appears in the bar. It deletes your comments from the page, so you can start again.
+A link to GitHub holds a review of about 4,500 characters. A longer one is copied instead, and a small window asks you to paste it into the issue.
+
+With **Export** you copy the text yourself, to send it another way or to paste it into [a new issue]({repoUrl}/issues/new?title=Review%20of%20a%20page).
+
+After *Send* or *Export* a button **Clear** appears in the bar. It deletes your comments from the page, so you can start again.
 """
 
 nbNote """
-- **Your comments stay in your browser** until you paste them somewhere. The page sends them to nobody, and they are still there when you come back in the same browser.
+- **Your comments stay in your browser** until you press *Send* or paste them somewhere. The page itself sends them to nobody, and they are still there when you come back in the same browser.
 - **Your voice may leave your device.** The browser turns it into words, and to do that it may send the sound to its maker: Apple for Safari, Google for Chrome.
 - **An issue on GitHub is public**, with your account's name on it. Read the text before you send it.
 """, nkWarning, "Who can see what you write"

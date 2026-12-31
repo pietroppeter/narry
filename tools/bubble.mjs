@@ -47,6 +47,9 @@ async function check([file, source], colorScheme) {
   const out = await page.evaluate(() => window.copied);
   assert.match(out, /format: bubble-star\/1/, where); assert.ok(out.includes(`source: "${source}"`), out); assert.match(out, /Clearer words here\./);
   if (file.startsWith('devlog') || file.startsWith('review')) assert.match(out, /, section \d/, where + ': the number of the section');
+  const send = await page.getAttribute('script[data-send]', 'data-send');   // where Send leads; pressing it is tested in Bubble Star's repository
+  assert.equal(send, 'https://github.com/pietroppeter/narry/issues/new', where); assert.ok(await page.isVisible(does('send')), where);
+  if (shots) await page.screenshot({ path: path.join(shots, 'send-' + file.replaceAll('/', '-') + '-' + colorScheme + '.png') });
   await page.tap(button); assert.equal(await page.isVisible('.bs-bar'), false, where);
   assert.deepEqual(errors, [], where);
   await context.close();
