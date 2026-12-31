@@ -83,12 +83,15 @@ nbText: &"""
 
 A side quest is a post that plays with narry, or tells a piece of the history of arrays: [how side quests work](../about-side-quests/), and [the ones that are done](../side-quests/).
 {nextUp.len + pool.len} wait here. Press one to read it.
+"""
 
+if nextUp.len > 0:
+  nbText: """
 ### Next up
 
 The short list, in the order they will be taken.
 """
-quests nextUp
+  quests nextUp
 
 nbText: """
 ### The pool
