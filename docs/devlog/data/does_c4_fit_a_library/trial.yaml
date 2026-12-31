@@ -66,4 +66,4 @@
 - post: why_arrays
   did:
     - {kind: found, part: guide, what: "In Nim, speed is not the reason for an array: do not sell it"}
-    - {kind: open, part: cpu, what: "Measure a typed array in JavaScript before choosing"}
+    - {kind: open, part: cpu, what: "Another way to store numbers in JavaScript, not timed yet"}

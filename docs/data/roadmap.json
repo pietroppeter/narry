@@ -2045,7 +2045,7 @@
           "status": "done",
           "owner": "Research an architecture view of narry",
           "post": "does-c4-fit-a-library",
-          "pr": 445
+          "pr": 447
         },
         {
           "id": "milestone-8",
@@ -2303,7 +2303,7 @@
           "kind": "tooling",
           "title": "A page that shows how narry is built up",
           "gives": "The parts of narry on one page, with what each may use, and a check that the code does the same.",
-          "what": "Waits for Pietro's answer to decision 0138. The trial of the post *Does C4 fit a library?* becomes a file of parts in `docs/data/`, a tool that compares it with the imports in CI, and a living page with the C4 drawing of the project, the layers, the table of who imports whom and what happened to each part. It follows arc42's order, and adds what the site lacks: the goals in order, the strategy in a few lines, two or three calls followed through the parts, a glossary. What has a page is linked. Two rules of AGENTS.md are too strict, and their text is corrected: which modules may name a backend, and where `when defined` may stand.",
+          "what": "Waits for Pietro's answer to decision 0138. The trial of the post *Does C4 fit a library?* becomes a file of parts in `docs/data/`, a tool that compares it with the imports in CI, and a living page with the C4 drawing of the project, the layers, the table of who imports whom and what happened to each part. It follows arc42's order, and adds what the site lacks: the goals in order, the strategy in a few lines, two or three calls followed through the parts, a glossary of our own words beside the one of the user guide. What has a page is linked. Two rules of AGENTS.md are too strict, and their text is corrected: which modules may name a backend, and where `when defined` may stand.",
           "done_when": "The page is online, an import that the list does not allow fails CI, and AGENTS.md says nothing about imports that the code contradicts.",
           "status": "planned",
           "idea": {

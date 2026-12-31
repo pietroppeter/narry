@@ -13,10 +13,10 @@ C4 suits the project that builds narry, not the library. For the library we list
 - Four pairs of parts have imports that are not in the list (9 imports). Two are the GPU and the Arraymancer backend importing the CPU backend.
 - Rules not followed: who may name a backend (5 modules), never import `backends/cpu` (2), where `when defined` may stand (12). The first and the third are too strict.
 - The second is a fault: a program with the GPU backend and `-d:narryLibrary` (the CPU backend already compiled) does not compile.
-- arc42 (a template, twelve sections) as a checklist: narry lacks the goals in order, a short strategy, a runtime view and a glossary. Following `a + b` showed that an operator does not call `add`.
+- arc42 (a template, twelve sections) as a checklist: narry lacks the goals in order, a short strategy, a runtime view, a glossary of its own words. Followed through the parts, `a + b` on two arrays does not call `add`.
 - Studies on whether a project's description helps agents: one found no gain and 20% more cost, another 33 to 44% fewer steps.
-- Our six lists (roadmap, decisions...) share no names for the parts.
-- Trial of `did` entries (kind, part, a line) on 14 summaries: 39 entries, six kinds (`added`, `fixed`, `faster`, `found`, `rule`, `open`). Git names the right part in 17 of the 27 entries that changed something, and in 2 of the 12 that are found or open. So the writer names it.
+- Our six lists (roadmap...) share no names for the parts.
+- `did` entries (kind, part, a line) tried on 14 summaries: 39, of six kinds (`added`, `fixed`, `faster`, `found`, `rule`, `open`). Git names the part in 17 of the 27 that changed something, in 2 of the other 12. So the writer names it.
 - Operetta: 8 of its 20 parts are in at least five of six projects; four are in narry alone.
 - Proposed to Pietro: a page *Architecture* made from the list and checked in CI; `did` at the start of each `content.md`; Operetta waits; five goals to put in order.
 
@@ -33,7 +33,7 @@ C4 suits the project that builds narry, not the library. For the library we list
 ## Links
 
 - [Decision 0138](../../../decisions/#0138-narry-s-parts-are-one-list-that-a-program-compares-with-the-code), proposed
-- The data, in this folder
+- The data: this folder
 - [arc42](https://arc42.org/overview)
 - [C4, questions and answers](https://c4model.com/faq)
 - [Kladov, ARCHITECTURE.md](https://matklad.github.io/2021/02/06/ARCHITECTURE.md.html)

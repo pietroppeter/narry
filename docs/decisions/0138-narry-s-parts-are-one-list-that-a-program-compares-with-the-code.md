@@ -17,7 +17,7 @@ The post [Does C4 fit a library?](../devlog/does-c4-fit-a-library/) tried the me
 
 - **One file lists the parts of narry**: an id, a name, what it is, its files, and for the library the parts it may import. Every file of the repository belongs to one part.
 - **A program compares the list with the imports, in CI**, and fails on an import that the list does not allow. The rules on what may import what are in this list, and `AGENTS.md` names it instead of repeating them.
-- **A living page, *Architecture*, is made from it**, in the order of arc42's template: the goals, a C4 drawing of the project, the strategy in a few lines, the layers of the library with the table of who imports whom and for each part what happened to it, two or three calls followed through the parts, and a glossary. What has a page already is linked and not repeated.
+- **A living page, *Architecture*, is made from it**, in the order of arc42's template: the goals, a C4 drawing of the project, the strategy in a few lines, the layers of the library with the table of who imports whom and for each part what happened to it, two or three calls followed through the parts, and a glossary of our own words. What has a page already is linked and not repeated.
 - **The summary of a post, `content.md`, starts with `did`**: a kind (`added`, `fixed`, `faster`, `found`, `rule`, `open`), the id of a part, and a line. What waits for what stays in the roadmap, and is not written twice.
 
 ## Consequences

@@ -1,4 +1,4 @@
-## devlog: 31 Dec 2026 06:00 research.28 | Does C4 fit a library? | narry is an array library for Nim, and we looked for a way to show all its parts in one place. C4 suits the project that builds narry, and not the library itself. For the library, we listed the parts, and a program compared the list and six of our working rules with the code: the code does not follow three of the rules.
+## devlog: 31 Dec 2026 06:00 research.28 | Does C4 fit a library? | narry is an array library for Nim, and we looked for a way to show all its parts in one place. C4 suits the project that builds narry, and not the library itself. For the library, we listed the parts, and a program compared the code with the list and with six of our rules on what a module may use: three of the rules are not followed.
 ## kind: research
 import std/[json, os, sequtils, strformat, strutils, tables]
 import nimib
@@ -123,7 +123,7 @@ nbNote(&"""
 - **For the library, the older methods fit better**: a drawing of the modules in layers, a short text that says where things are, and a table of who imports whom.
 - **We tried them.** Each of narry's {measured["files"].getInt} files now has a place in one of {model.len} parts. A program of about a hundred lines reads the imports and compares them with our list.
 - **The same program checked {rules.len} of our working rules, and the code does not follow {broken.len}.** One of them shows a real fault. A program can have its arrays on a GPU, and it can link the processor's part of narry already compiled, but with both it does not compile, and no page of ours said so.
-- **arc42, a template with twelve sections, shows what our site lacks**: the goals in order, the strategy in a few lines, a call followed through the parts, and a glossary.
+- **arc42, a template with twelve sections, shows what our site lacks**: the goals in order, the strategy in a few lines, a call followed through the parts, and a glossary of our own words.
 - **The other thing we lack is a list of names.** The roadmap, the decisions, the changelog and the posts each sort the work under names of their own, so nothing connects them. We propose one list of parts that all of them can point to.
 """, nkDone, "In short")
 
@@ -190,7 +190,7 @@ C4's drawing left the library out, so we read about five other methods. Each ans
 
 **Kladov wrote rust-analyzer**, the program that lets an editor understand Rust. He [recommends](https://matklad.github.io/2021/02/06/ARCHITECTURE.md.html) a short file called ARCHITECTURE for open source projects of 10,000 to 200,000 lines, because a newcomer needs, by his rough estimate, twice the time to write a change and ten times the time to find where it goes. The file is a map of the modules, with the rules that cannot be seen in the code, often because they are about something that is *absent*. An example from [rust-analyzer's own file](https://github.com/rust-lang/rust-analyzer/blob/master/docs/book/src/contributing/architecture.md): the crate `syntax` knows nothing about the rest of the program.
 
-**The paper on the dependency matrix** gives the reason to use a table beside the drawing: a drawing of boxes and lines taken directly from the code of a real system "is unintelligible". The authors tried the matrix on Haystack, a research system of about 200,000 lines, and wrote rules such as `ozone cannot-use server`, which a tool can check again as the code changes. They also say what is worse in a matrix: it is harder to read than a drawing, because one has to go back and forth between rows and columns. When code breaks a rule, they mostly expect the code to be wrong, but sometimes the rule. Both happened to us.
+**The paper on the dependency matrix** gives a reason to use a table where a program would draw boxes and lines: a drawing of boxes and lines taken directly from the code of a real system "is unintelligible". The authors tried the matrix on Haystack, a research system of about 200,000 lines, and wrote rules such as `ozone cannot-use server`, which a tool can check again as the code changes. They also say that a matrix is not always easy to read: to follow a chain of imports one goes back and forth between rows and columns, though they got better at it with time. When code breaks a rule, they mostly expect the code to be wrong, but sometimes the rule. Both happened to us.
 
 **A reflexion model** compares a drawing with the code, in three steps. You draw the parts and the arrows you believe in. You say which files belong to which part. A program then reads the real dependencies, and tells you where the two agree and where they do not. Its authors made it because drawings of boxes and arrows are, they write, "almost always inaccurate" about the source code.
 """
@@ -214,7 +214,7 @@ A *backend* is the part of narry that holds an array's numbers and computes with
 nbMermaid(layers(), "The development view of the library: an arrow goes from a part to one it may import. Arrows that follow from others are left out: nearly every part uses *Words* and *Small tools*. The two boxes *Tape* and *Arraymancer* are backends too: *Tape* records the operations and runs them later, and *Arraymancer* uses the tensors of another Nim library. A program drew this from `parts.json`.")
 
 nbText: """
-Start from *What a user types*, which holds the operators such as `+` and the brackets. Below it are the *Functions*, those of the Array API standard, the list of functions that narry follows. An operator or a function becomes a few requests, and a request goes to one backend. The CPU backend and the Arraymancer backend share *Kernels*, the arithmetic on one number. The *Solvers* (decompositions, systems of equations, Fourier transforms) are drawn above *What a user types* because one of them, the module of the Fourier transforms, is itself written with the operators.
+A part stands above what it imports, so its height does not say who uses it. Start from *What a user types*, which holds the operators such as `+` and the brackets. Below it are the *Functions*, those of the Array API standard, the list of functions that narry follows. An operator or a function becomes a few requests, and a request goes to one backend. The CPU backend and the Arraymancer backend share *Kernels*, the arithmetic on one number. The *Solvers* (decompositions, systems of equations, Fourier transforms) are drawn above *What a user types* because one of them, the module of the Fourier transforms, is itself written with the operators.
 
 ## The parts compared with the code
 
@@ -232,14 +232,14 @@ nbText: &"""
 When the parts import each other in no loop, their rows can be put in an order where every import is to the right of the diagonal. Here one square is to the left of it. The {extra.len} purple squares, that one included, are not in our list, and we looked at each:
 
 - **The GPU backend and the Arraymancer backend import the CPU backend.** Our rules say that a module must import `cpubackend`, a small module that chooses which CPU backend the program gets, and never the CPU backend itself. The next section shows what goes wrong.
-- ***What a user types* imports the module that chooses the CPU backend.** The import comes from `oneLoop()`, an experimental call that turns a whole formula, such as `a * b + c`, into one loop over the numbers in memory. Only the CPU backend can give it that memory. The import is right, and we forgot it when we wrote the list.
-- **The only import to the left of the diagonal** goes from *Words*, the types and names that all parts share, to *Kernels*: a complex number typed in a program uses the same arithmetic as an array of complex numbers. *Kernels* imports *Words* too, so the two parts form a loop. No two modules do.
+- ***What a user types* imports the module that chooses the CPU backend.** The import comes from `oneLoop()`, an experimental call that turns a whole formula, such as `a * b + c`, into one loop over the numbers in memory. It is written for the CPU backend's memory only. The import is right, and we forgot it when we wrote the list.
+- **The only import to the left of the diagonal** goes from *Words*, the types and names that all parts share, to *Kernels*: a complex number typed in a program uses the same arithmetic as an array of complex numbers. Another module of *Kernels* imports *Words*, so the two parts form a loop, although no two modules import each other.
 
 The table also showed a mistake in our first list. We had put `concepts.nim`, which says what a backend must be able to do, with the requests, and then every backend had to import a part above it. The module belongs in *Words*, which all of them share, and we moved it there. So the table can also show that a file is in the wrong part.
 
 ## Three rules that the code does not follow
 
-`AGENTS.md` has rules about which module may use what. We took {rules.len} that a program can check by reading the imports and looking for a few words in the code. The code breaks {broken.len} of them. One shows a fault in the code, and in the other two we think that the rule is wrong. In the table, `when defined(...)` is how Nim code asks, at compile time, for a compile switch, for the compiler, or for the target (C or JavaScript):
+`AGENTS.md` has rules about which module may use what. We took {rules.len} that a program can check by reading the imports and looking for a few words in the code. The code breaks {broken.len} of them. One shows a fault in the code, and in the other two we think that the rule is wrong. In the table, `draw`, `dlpack`, `oneloop` and `pages` are modules that a program imports by name when it needs them, and `when defined(...)` is how Nim code asks, at compile time, for a compile switch, for the compiler, or for the target (C or JavaScript):
 """
 
 block:
@@ -264,7 +264,7 @@ nbText: &"""
 {readFile(here / "gpu_and_library.txt").splitLines.filterIt("Error" in it)[0]}
 ```
 
-The message tells the user to change an import, but the import is in our code, so the advice is of no use. None of our tests builds the two together. The Arraymancer backend has the same import; we did not try to compile it with that switch. To import `cpubackend` may not be enough to repair the GPU backend, because it uses inner parts of `cpu.nim` that the compiled file does not offer. In that case the repair is a message that says plainly that the two cannot be used together.
+The message tells the user to change an import, but the import is in our code, so the advice is of no use. None of our tests builds the two together. The Arraymancer backend has the same import; we did not try to compile it with that switch. To import `cpubackend` may not be enough to repair the GPU backend, because the GPU backend also reads how the CPU backend keeps an array in memory, and the compiled file does not offer that. In that case the repair is a message that says plainly that the two cannot be used together.
 
 **The other two rules became too strict.** The first says who may name a backend, and five modules do it without permission. Two examples: `everynumber.nim`, which applies a function of one number to a whole array, puts a plain number on the CPU backend, and `dlpack.nim`, which shares an array's memory with other libraries, can do so only for the processor's memory. The other three have reasons of the same kind: `pages.nim`, for example, is only about the GPU in a web page. The third rule keeps `when defined(...)` out of most modules. But narry compiles with two compilers, Nim 2 and Nimony, and for two targets, C and JavaScript, and sometimes a function has to handle a difference between them. For these two rules we should change the text, and not the code.
 
@@ -289,23 +289,23 @@ We compared the twelve sections with what narry's site has today:
 """
 
 type Chapter = object
-  section, today, state: string
+  section, today: string
 const chapters = [
-  Chapter(section: "1. Introduction and goals", today: "The goal is in `AGENTS.md` and in the README. No list says which qualities matter most", state: "part"),
-  Chapter(section: "2. Constraints", today: "Two compilers, three targets, no packages: in `AGENTS.md` and on the page *Nim 2 and Nimony*", state: "there"),
-  Chapter(section: "3. Context and scope", today: "The C4 drawing of this post", state: "new here"),
-  Chapter(section: "4. Solution strategy", today: "More than a hundred decision records, and no page with the few that shape all the others", state: "missing"),
-  Chapter(section: "5. Building blocks", today: "The parts of this post. Before, a list of files in `AGENTS.md`", state: "new here"),
-  Chapter(section: "6. Runtime view", today: "Pieces of it, in single posts", state: "missing"),
-  Chapter(section: "7. Deployment", today: "Nim, Python, C, a web page: each on a page of its own", state: "part"),
-  Chapter(section: "8. Crosscutting concepts", today: "How a call fails, who shares memory, how dtypes mix: in `AGENTS.md` and in the user guide", state: "there"),
-  Chapter(section: "9. Decisions", today: "The page *Decisions*", state: "there"),
-  Chapter(section: "10. Quality requirements", today: "Measured, on *Coverage map* and *Benchmark*, and by the tests", state: "there"),
-  Chapter(section: "11. Risks and technical debt", today: "*Upstream debt* has one kind. The rest is at the end of posts", state: "part"),
-  Chapter(section: "12. Glossary", today: "Nothing", state: "missing")]
+  Chapter(section: "1. Introduction and goals", today: "**In part.** The goal is in `AGENTS.md`. No list says which qualities matter most"),
+  Chapter(section: "2. Constraints", today: "**There.** Two compilers, C and JavaScript, no packages: in `AGENTS.md` and on the page *Nim 2 and Nimony*"),
+  Chapter(section: "3. Context and scope", today: "**In part.** The C4 drawing of this post, for the project. Nothing for the library: the user's program, NumPy, WebGPU"),
+  Chapter(section: "4. Solution strategy", today: "**Missing.** About a hundred decision records, and no page with the few that shape all the others"),
+  Chapter(section: "5. Building blocks", today: "**New, in this post.** Before, a list of files in `AGENTS.md`"),
+  Chapter(section: "6. Runtime view", today: "**Missing.** Pieces of it are in single posts"),
+  Chapter(section: "7. Deployment", today: "**In part.** Nim and a web page in the user guide, Python on a page of its own, C on the page *Backends*"),
+  Chapter(section: "8. Crosscutting concepts", today: "**There.** How a call fails, who shares memory, how types of numbers mix: in `AGENTS.md` and in the user guide"),
+  Chapter(section: "9. Decisions", today: "**There.** The page *Decisions*"),
+  Chapter(section: "10. Quality requirements", today: "**There.** Measured on *Coverage map* and *Benchmark*, and by the tests"),
+  Chapter(section: "11. Risks and technical debt", today: "**In part.** *Upstream debt* has one kind. The rest is spread over the roadmap, *Ideas*, the user guide and the posts"),
+  Chapter(section: "12. Glossary", today: "**In part.** The user guide explains thirteen words about arrays, and none of our own")]
 block:
   let t = tabella(@chapters):
-    colsLabel {"section": "arc42's section", "today": "In narry", "state": ""}
+    colsLabel {"section": "arc42's section", "today": "In narry"}
     fmtMarkdown ["today"]
     optCssTheme()
   nbTable t
@@ -324,9 +324,9 @@ let steps = block:                      # what a_sum.txt says, a line for each p
 doAssert steps[0][0] == "+" and steps.anyIt(it[2] == "CPU backend") and steps.allIt(it[2] notin ["", "Functions"])
 
 nbText: """
-Four of the twelve are worth writing, and all four can be short: the goals in order, the strategy, the runtime view and the glossary. We tried two of them.
+Four things are worth writing, and all four can be short: the goals in order, the strategy, the runtime view, and a glossary of our own words. We tried two of them.
 
-**The runtime view** follows one call through the parts, where the list of parts stands still. arc42 advises to write only a few of these. We took the simplest call, `a + b`, and let Nim say which way it goes: we added two arrays that do not fit, and Nim listed every procedure between the program and the failure.
+**The runtime view** follows one call through the parts, where the list of parts stands still. arc42 advises to write only a few of these. We took the simplest call, `a + b`, and let Nim show the way: we added two arrays whose shapes do not fit, one of `int8` and one of `float64`, and Nim listed the procedures that were at work when the sum failed.
 """
 block:
   type Step = object
@@ -340,27 +340,27 @@ block:
   nbTable t
 
 nbText: &"""
-The list corrected us. Our draft of this post said that an operator becomes a function of the standard, `add`. It does not: `+` makes the two dtypes equal by itself and goes straight to a request, `binaryOver`, which may write the sum over an operand that nobody will look at again. The page [Reference](../../api/) calls the operator "`add`, as an operator", which is true of the answer and not of the way there. No drawing of the imports could have shown that, because the module of the operators imports *Functions* too, for other work.
+The list corrected us. Our draft of this post said that an operator becomes a function of the standard, `add`. Between two arrays it does not. `+` first makes the two dtypes (the types of the numbers) equal, with another request that had already ended when the sum failed. Then it asks for `binaryOver`. In `a * b + c` the product `a * b` has no name in the program, so nobody can ask for it later, and `binaryOver` may write the sum in its memory. `add` always takes new memory. The page [Reference](../../api/) calls the operator "`add`, as an operator", which is true of the answer and not of the way there. No drawing of the imports could have shown that, because the module of the operators imports *Functions* too, for other work. The list has a limit: a sum that works goes on into the loops and the *Kernels*, and this one stopped before.
 
 **The goals** are three to five qualities, the most important first, each concrete enough to be checked. narry has them in its decision records, one by one and in no order. This is our reading of them, and the order is a guess:
 
-| | Goal | How we know | From |
+| | Goal | How we know | Decision |
 | --- | --- | --- | --- |
-| 1 | The numbers are right: the same as NumPy's | Stored answers of NumPy, compared on every change | [0004](../../decisions/#0004-the-array-api-standard-says-what-exists-numpy-says-the-values-no-openspec-for-now) |
+| 1 | The numbers are right: the same as NumPy's | Stored answers of NumPy, compared on every change to the library | [0004](../../decisions/#0004-the-array-api-standard-says-what-exists-numpy-says-the-values-no-openspec-for-now) |
 | 2 | One source runs on Nim 2, on Nimony and in a web page | The tests run on all three | [0002](../../decisions/#0002-one-library-for-nim-2-4-and-nimony-generic-over-concepts), [0008](../../decisions/#0008-the-reference-implementation-also-runs-on-nim-s-javascript-backend) |
 | 3 | An array can move to another backend, and the formulas stay as they are | The same cases run on every backend | [0015](../../decisions/#0015-the-backend-is-chosen-at-run-time-from-a-closed-set-reached-directly) |
-| 4 | It is small, and needs no other package | A test counts the pieces of memory, the page [Weight](../../weight/) the size of a download | [0088](../../decisions/#0088-our-own-backends-need-nothing-and-stay-small) |
+| 4 | Our own backends are small and need no package | The page [Weight](../../weight/) has the size of a download; nothing counts the code yet | [0088](../../decisions/#0088-our-own-backends-need-nothing-and-stay-small) |
 | 5 | It is fast enough, and not the fastest | The page [Benchmark](../../benchmark/), beside NumPy | [0088](../../decisions/#0088-our-own-backends-need-nothing-and-stay-small) |
 
-Such an order helps when two goals pull apart. The wide registers of a processor, for example, make a matrix product faster with much more code. That is goal 5 against goal 4, and the choice needed a [decision of its own](../../decisions/#0096-the-matrix-product-may-be-as-wide-as-the-processor).
+Such an order helps when two goals pull apart. A processor, for example, has instructions that compute several numbers at once. They make our matrix product faster, for about 200 more lines that are tied to one kind of processor. That is goal 5 against goal 4. We took them for this one operation, and it needed a [decision of its own](../../decisions/#0096-the-matrix-product-may-be-as-wide-as-the-processor).
 
-**The glossary** may be the most useful of the four for a reader. Before a post is published, an agent who knows nothing of narry reads it and lists what it could not follow. In this post, five of its fifteen findings were words of ours that we had used without explaining them, or before we did. Words such as *backend*, *request* or *the referee* could be explained once, and linked from every post.
+**The glossary** may be the most useful of the four for a reader. Before a post is published, an agent who knows nothing of narry reads it and lists what it could not follow. In this post too, several of its findings were words of ours, such as `oneLoop()` and *dtype*, that we had used without explaining them. Such words could be explained once, beside the thirteen of the [user guide](../../guide/), and linked from every post.
 
 arc42 also has a [tip on agents](https://docs.arc42.org/tips/1-25/): one can check the document section by section, and ask whether the sections agree, for example whether the goals match the strategy. It calls this a first review, and not a replacement for a person's own.
 
 ## The lists we already have
 
-It surprised us how much of a view of narry exists already. It is in six lists. The roadmap and the devlog share their kinds of work, but the lists have no common name for a part of narry:
+It surprised us how much of a view of narry exists already. It is in six lists. The roadmap and the devlog use the same kinds of work, such as *research* and *build*, but the lists have no common name for a part of narry:
 
 | Where | What it sorts | By |
 | --- | --- | --- |
@@ -390,7 +390,7 @@ Nobody should type what a program can find out. Git knows which files were chang
 
 - Of the {changes} entries that changed something, git names the part in {changesSeen}. In the others, the part was changed in an earlier pull request, or the post announces a release and tells of work already merged. The first entry above is an example: the post on the memory checker tells of that repair, but an earlier pull request had made it.
 - Of the {looked} entries of kind `found` or `open`, git names the part in {lookedSeen}. These entries tell of no change, so git has nothing to go by.
-- Git also names parts that the post is not about. Over all {partsPerPost.len} posts, a pull request touches {partsPerPost.foldl(a + b, 0) / partsPerPost.len:.1f} parts on average, not counting the posts and the records.
+- Git also names parts that the post is not about. Over all {partsPerPost.len} posts, a pull request touches {partsPerPost.foldl(a + b, 0) / partsPerPost.len:.1f} parts on average, without counting two parts that nearly every one touches: the posts, and the records of the work, such as the roadmap.
 
 So git is not enough, and whoever writes the summary has to write the part. The dependencies on other work do not have to be written again: the roadmap has them, in the field `needs` of a step, and a post links the posts that it builds on.
 """
@@ -435,7 +435,7 @@ nbText: &"""
 """
 
 nbNote("""
-1. **A page *Architecture*, made from one list of parts**, in arc42's order: the goals, the C4 drawing of the project, the strategy in a few lines, the parts with their layers and the table of who imports whom, two or three calls followed through the parts, and a glossary. What has a page already, such as the decisions, is only linked. CI compares the list with the code, and fails on an import that the list does not allow and on a file that is in no part, so neither can come in unnoticed. *The other way:* a text written by hand and read again twice a year, as Kladov advises, which is less work but does not notice when the code changes. We recommend the page.
+1. **A page *Architecture*, made from one list of parts**, in arc42's order: the goals, the C4 drawing of the project, the strategy in a few lines, the parts with their layers and the table of who imports whom, two or three calls followed through the parts, and a glossary that extends the one of the user guide. What has a page already, such as the decisions, is only linked. CI compares the list with the code, and fails on an import that the list does not allow and on a file that is in no part, so neither can come in unnoticed. *The other way:* a text written by hand and read again twice a year, as Kladov advises, which is less work but does not notice when the code changes. We recommend the page.
 2. **Each summary `content.md` starts with `did`**: a kind, a part and a line for each thing the post brought. The page *Architecture* then shows, for each part, what happened to it. *The other way:* only what git knows, which costs no work but misses what was learnt without a change. We recommend `did`, in the next posts, and in the old ones while they are being rewritten.
 3. **Operetta waits until the page works for narry.** Then the stage, our command that starts a new repository from this one, carries the page to the next library, with the C4 drawing and the table of which project has what. *The other way:* give Operetta a repository now, with the table as its first page. We recommend waiting.
 4. **The five goals above, in that order.** *The other way:* another order, or a goal that is missing, such as being familiar to who comes from NumPy. We have no recommendation here: only Pietro can say what matters most.
