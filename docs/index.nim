@@ -162,8 +162,12 @@ under [What an array is, and who had the idea](side-quests/#what-an-array-is-and
 
 ## What is narry?
 
-narry is a library of arrays for Nim. It has the functions to cut arrays, combine them and compute with them.
+narry is a library of arrays for Nim. It has the functions to cut arrays, combine them and compute with them. This film shows some of them at work:
+"""
 
+nbFilm "telling_the_forum/videos/tiles-mountains.mp4", "Lines of narry are typed under a title and small tiles move as they say. A snow crystal grows, four tiles make the mark of narry, and a prompt is typed for an agent", "Two minutes, with sound: every tile is a number of an array. [Arrays as small tiles](devlog/arrays-as-small-tiles/) has the code of each scene.", 1280
+
+nbText: """
 We did not have to invent these functions, or guess what they should answer:
 
 - **A standard to follow.** NumPy, PyTorch, JAX and other Python libraries agreed on one list of functions, with their names and what each must do: the [Python array API standard](https://data-apis.org/array-api/latest/). narry follows it.
@@ -326,7 +330,13 @@ doAssert execShellCmd("cd " & quoteShell(docsDir.parentDir) & " && sh docs/devlo
 nbText: """
 ## Play with it
 
-The side quests are what we made with narry for fun, and each page also explains how the thing works. In the playground you change a program and see what happens. And here is one to start with, from the post of the first release:
+The side quests are what we made with narry for fun, and each page also explains how the thing works. In this film one of narry's four tiles goes to see three of them:
+"""
+
+nbFilm "telling_the_forum/videos/clay-mountains.mp4", "Three blue tiles of clay wait while a yellow one visits a snow crystal, the Game of Life and a snowman, comes home and turns purple", "Half a minute, with sound. [Side quests in clay](devlog/side-quests-in-clay/) tells how it was made.", 1280
+
+nbText: """
+In the playground you change a program and see what happens. And here is one to start with, from the post of the first release:
 """
 
 nbInteractive "flake", flake.firstPanel(), "A snow crystal grown from your text. [narry 0.1, a Christmas release](devlog/narry-0-1/#a-snowflake-line-by-line) explains how it grows, line by line."
