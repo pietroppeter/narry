@@ -1,6 +1,6 @@
-## devlog: 31 Dec 2026 19:20 tool.29 | Telling the Nim forum | Material for the announcement of narry on the Nim forum: what to say, screenshots of a phone, five short films, two longer ones, and what the forum can show.
+## devlog: 31 Dec 2026 19:20 tool.29 | Telling the Nim forum | Material for the announcement of narry on the Nim forum: what to say, pictures of the home page at a phone's size, five short films, two longer ones, and what a post on the forum can show.
 ## kind: tooling
-import std/[json, os, strformat, strutils]
+import std/[json, os, strformat]
 import nimib
 import tabelline, tabelline/nimib
 import ../blocks
@@ -22,8 +22,8 @@ nbInit
 nb.usePost()
 
 nbText: """
-narry is made by Pietro, who decides and reviews, and by Claude, an AI, which writes the code and these pages. Pietro will announce narry on the [Nim forum](https://forum.nim-lang.org/), and will probably write that text without Claude's help. This post holds the material: the things to say, the pictures, and
-the lines to paste for each picture. When the announcement is on the forum, its text and its link come here in place of the draft.
+narry is an array library for Nim, for Python and for Nimony, the new compiler from which Nim 3 will come. It is made by Pietro, who decides and reviews, and by Claude, an AI, which writes the code and these pages. Pietro will announce narry on the [Nim forum](https://forum.nim-lang.org/), and will probably write that text without Claude's help. This post holds the material: the things to say, the pictures and films, and
+under most of them the lines that show them in a post on the forum, ready to paste. When the announcement is on the forum, its text and its link come here in place of the draft at the end of this page.
 """
 
 nbNote &"""
@@ -46,14 +46,14 @@ nbText: &"""
 - **Four days.** Pietro and Claude did it in basically four days, and then a bit more for some polish. From the first commit, on 23 December at 18:51 UTC, to the release of version 0.3.0, on 28 December at 03:08, it is four days and eight hours.
 - **Still a lot to polish**, above all the prose of the articles, which sometimes cannot be understood. Claude wrote {release["posts"].getInt} of them before the release of 0.3.0, and going this fast Pietro could not do better for now. The hope is to polish them later.
 
-Some facts that may help, all counted at the release of 0.3.0:
+Some facts that may help, with numbers counted at the release of 0.3.0:
 
 - narry follows the [Python array API standard](https://data-apis.org/array-api/latest/), and has {release["done"].getInt} of the {release["wanted"].getInt} functions, constants and operators that it lists. The one left out, `__array_namespace__`, only makes sense in Python: a program calls it to learn which library an array comes from.
-- The tests compare it with NumPy's answers to {release["cases"].getInt} calls. All {release["learn"].getInt} of scikit-learn's own tests for array libraries pass on it.
+- narry's tests compare its answers with NumPy's in {release["cases"].getInt} calls. scikit-learn, the Python library for machine learning, has {release["learn"].getInt} tests of its own that check whether it works on the arrays of another library, and all of them pass with narry.
 - The devlog had {release["posts"].getInt} posts: {sideThen} on side quests and {release["posts"].getInt - sideThen} on the rest of the work.
-- It is `nimble install narry` for Nim and `uv add narry` for Python.
+- narry is installed with `nimble install narry` for Nim, and with `uv add narry` for Python.
 
-These are the posts by kind, at the release and two days later:
+This table counts the posts of the devlog by kind, at the release and two days later:
 """
 
 block:
@@ -81,25 +81,27 @@ There are 42 side quests and {sideThen} posts of that kind, because {posts["ques
 
 ## The home page, on a phone
 
-The squares under the title move slowly, one for each of the 42 side quests, and in many of them something moves too: the town turns, and a day goes by around the snowman. One picture of this shows many side quests at once.
-The page puts the squares in another order at every visit. For this film we chose the ones that come first, and they go twice as fast as on the page, so that more of them pass.
+Under the title of the home page there is a band of squares that moves slowly, with one square for each of the 42 side quests. In many squares something moves too: in one a town turns, in another a day goes by around a snowman. So a short film of the band shows many side quests at once.
+The page puts the squares in another order at every visit. For this film we chose the ones that come first, and the band goes twice as fast as on the page, so that more squares pass.
 """
 nbFilm "telling_the_forum/home.mp4", "The top of narry's home page on a phone: under the title, two rows of pictures move slowly to the left", "The top of the page.", 390, true
 nbText """
-For the forum there is a GIF of it, in fewer pixels and colours, because a GIF of this is more than four times as heavy as a film. Most of the films in this post are MP4s for the same reason.
+The film above is an MP4. For the forum there is also a GIF of it. The GIF has fewer pixels and fewer colours, and it is still more than four times as heavy: 4.4 MB, against 1.0 MB for the MP4. This is why most of the films in this post are MP4s.
+
+These lines show the GIF in a post on the forum. They give its address, a description for who cannot see it, and its width:
 """
 nbText film("home.gif", "The top of narry's home page, where two rows of pictures move slowly", 360)
 
 nbText """
-Standing still, the page gives two pictures. The first has the title, the squares and the line under them. The second is the same page with its contents open.
+There are also two still pictures of the page. The first has the title, the squares and the line under them. The second is the same page with its list of contents open.
 """
 
 nbFilm "telling_the_forum/home-top.png", "The top of narry's home page on a phone: the title, two lines on what it is, and squares with pictures", "The top of the page.", 300
 nbFilm "telling_the_forum/home-long.png", "The same page with the list of its eleven sections open under the squares", "The same, with the contents open.", 300
 
 nbText: """
-The forum can show two pictures beside each other, when each is told to take a bit less than half of the width. The long picture is much taller than the other one, so we also joined
-the two halves of it in one picture:
+The forum can show two pictures beside each other, when each is told to take a bit less than half of the width. The long picture is much taller than the other one, so we also cut it in two,
+and put the two halves beside each other in one picture:
 """
 nbFilm "telling_the_forum/home-side-by-side.png", "On the left the top of the home page, on the right its contents", "The top of the page and its contents, in one picture.", 600
 nbText film("home-side-by-side.png", "The top of narry's home page, and its contents")
@@ -130,8 +132,8 @@ nbFilm "telling_the_forum/snowman.mp4", "A snowman in a snowy valley with mounta
 nbText film("snowman.mp4", "A snowman in a snowy valley, while a day goes by")
 
 nbText: """
-**The Mandelbrot set.** This is the figure of the side quest [A map of Julia sets](../a-map-of-julia-sets/), used with a finger. The point in the ring has a picture of its own, its Julia set,
-in the square. First the finger takes the point along the edge of the set, and the Julia set changes. Then it stops and the picture comes closer, more than three hundred
+**The Mandelbrot set.** The film shows the figure of the side quest [A map of Julia sets](../a-map-of-julia-sets/), used with a finger. The large picture is the Mandelbrot set. Each point of it has a picture of its own, called its Julia set, and the square in the corner shows the one of the point in the ring.
+First the finger moves the large picture, so that the ring goes along the edge of the set, and the Julia set changes. Then the finger stops and the picture comes closer, more than three hundred
 thousand times, until a small Mandelbrot set appears inside the large one.
 """
 nbFilm "telling_the_forum/atlas.mp4", "The Mandelbrot set moves under a finger while a Julia set changes in a corner, then the picture goes deep into the set until a small copy of it appears", "Along the edge, and then inside.", 444, true
@@ -141,7 +143,7 @@ nbText: """
 ## How narry was built
 
 This is the part *How it was built* of the home page, played from the first commit to the release of 0.3.0. The work was divided into phases, each with a goal, such as linear algebra or the GPU, and each phase into steps. Each square is a step, a yellow one is a side quest, and it
-appears at the moment the step was done. The phase after the release, called *The first months*, has only begun, so it is not in the film. At the end one phase
+appears at the moment the step was done. The two phases that come after 0.3.0, *A bit of polish* and *The first months*, are not in the film. At the end one phase
 is pressed, and its squares fly to the posts of its steps, as they do on the site.
 """
 nbFilm "telling_the_forum/built.gif", "Seven phases light up one after the other and fill with coloured squares, while the date goes from 23 to 28 December; then one phase opens and shows its posts", "Four days and some hours.", 420
@@ -150,7 +152,7 @@ nbText film("built.gif", "The phases of the work light up one after the other, a
 nbText: """
 ## Two films
 
-Both are programs in Nim, and in both narry computes what moves. They end in the same place: narry's logo, an array of 2 by 2 with one tile of another colour.
+Both are programs in Nim. In the first one narry computes what the code on the screen says, and in the second one it plays the Game of Life. Near the end of both, the tiles make narry's logo: an array of 2 by 2 with one tile of another colour.
 
 ### Tiles
 
@@ -161,7 +163,7 @@ nbFilm "telling_the_forum/videos/tiles-mountains.mp4", "Lines of narry are typed
 nbText: """
 ### Side quests
 
-A tile of clay leaves the other three, visits three side quests and comes home. The post [Side quests in clay, a film](../side-quests-in-clay/) tells how it was made, and shows the film that another agent made from the same prompt.
+A tile of clay leaves the other three tiles of the logo, visits three side quests and comes home. The post [Side quests in clay, a film](../side-quests-in-clay/) tells how it was made, and shows the film that another agent made from a prompt that describes ours.
 """
 nbFilm "telling_the_forum/videos/clay-mountains.mp4", "Three blue tiles of clay wait while a yellow one visits a snow crystal, the Game of Life and a snowman, comes home and turns purple", "*Side quests*, 31 seconds, with sound.", 1280
 
@@ -169,7 +171,7 @@ nbText: """
 ## What the forum can show
 
 A post on the forum is written in reStructuredText, and the forum also accepts much of Markdown. We read [its source](https://github.com/nim-lang/nimforum) and gave some posts to the function
-that turns them into a page:
+that turns them into a page. This is what came out:
 
 | In a post | What a reader sees |
 |---|---|
@@ -180,15 +182,17 @@ that turns them into a page:
 | Two `.. image::` with `:width: 48%` | the two pictures beside each other |
 | The address of a YouTube video | a link |
 
-The forum keeps no files: a picture has to be on another site. The ones here are in a repository of their own, [narry-media](https://github.com/pietroppeter/narry-media), so whoever installs narry does not download them. A GIF is the safe choice
+The forum keeps no files: a picture has to be on another site. The ones here are in a repository of their own, [narry-media](https://github.com/pietroppeter/narry-media), so whoever installs narry does not download them.
+
+A GIF is the safe choice
 for a short film. For the two longer ones an MP4 is much smaller, but we have not tried it on the forum, and an iPhone may not play it inside the page.
 
 We found no post on the forum with a film in it. The ones that announce something with a film, such as [Enu](https://forum.nim-lang.org/t/6858), give a link to YouTube.
 
 ## A draft
 
-This uses Pietro's points and two of the GIFs: the home page, which shows many side quests at once, and how narry was built. The other pictures stay in this post for whoever wants them.
-It is only there to be changed, or not used at all.
+The draft below uses Pietro's points and two of the GIFs: the home page, which shows many side quests at once, and how narry was built. The other pictures stay in this post for whoever wants them.
+The draft is only there to be changed, or not used at all.
 """
 nbFold "The draft, as it would be typed in the forum":
   nbText "~~~text\n" & readFile(here / "draft.txt") & "~~~"
@@ -196,7 +200,7 @@ nbFold "The draft, as it would be typed in the forum":
 nbText: """
 ## What this changes for narry
 
-Nothing in the library. The site has a new block, `nbFilm`, which shows a GIF, a screenshot or a film that lies beside a post.
+Nothing in the library. The site has a new block, `nbFilm`: one line in the source of a page shows a GIF, a screenshot or a film that is a file of its own.
 
 ## Sources
 

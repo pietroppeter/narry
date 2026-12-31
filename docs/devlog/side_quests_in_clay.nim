@@ -1,4 +1,4 @@
-## devlog: 31 Dec 2026 19:00 tool.27 | Side quests in clay, a film | Half a minute of film in which a tile of clay leaves narry's logo, visits three side quests and comes home. This is how it was made, and what it learned from a film that another agent made from the same prompt.
+## devlog: 31 Dec 2026 19:00 tool.27 | Side quests in clay, a film | Half a minute of film in which a tile of clay leaves narry's logo, visits three side quests and comes home. This is how the film was made, and what we changed in it after another agent had made a film from the same prompt.
 ## kind: tooling
 import std/[os, strformat]
 import nimib
@@ -11,9 +11,16 @@ nbInit
 nb.usePost()
 
 nbText """
-narry's site has side quests: small projects that use the library for something playful, scientific or historical. For the announcement of narry on the [Nim forum](../telling-the-forum/), Pietro asked for a film in clay. This is it.
+narry is an array library for Nim, and its site has side quests: small projects that use the library for something playful, scientific or historical. For the announcement of narry on the [Nim forum](../telling-the-forum/), Pietro, narry's author, asked for a film in clay. This page shows the film and says how it was made.
 """
 nbFilm "telling_the_forum/videos/clay-mountains.mp4", "Three blue tiles of clay wait while a yellow one visits a snow crystal, the Game of Life and a snowman, comes home and turns purple", "The film, 31 seconds, with sound.", 1280
+nbText """
+Nobody touched real clay, and no camera was used. The film is a program, written by Claude, an AI: it was run on a Mac, which drew every picture and computed the sound.
+
+- **What draws the clay** is [claymation](https://github.com/fournarin/claymation), a kit for clay scenes in JavaScript, made by others. It stands on three.js, a JavaScript library for 3D pictures.
+- **What is ours** is the story, the tiles, the scenery, the movements and the music, all written in Nim. So is plastilina, the small module through which a Nim program calls claymation.
+- **What narry does** is one thing: it computes the Game of Life in the third scene. The snow crystal and the snowman stand for side quests that use narry, but in the film they are only shapes of clay. narry has no part in the drawing, the music or the hops of the tiles.
+"""
 nbFold "Everything this film shows, scene by scene":
   nbText readFile(here / "screen.md")
 nbFold "The prompt that describes this film":
@@ -22,13 +29,13 @@ nbFold "The prompt that describes this film":
 nbText """
 ## What it shows
 
-Three blue tiles make an array of 2 by 2, and one is missing. The last one, Tesserina, is away on side quests, and it is yellow, the colour of side quests on this site: it grows a snow crystal, follows a glider in the Game of Life, and becomes the head of a snowman, with a carrot for a nose. These are three of the 42 side quests, and the film says that the other 39 go by before the tile comes home. It still has the carrot, it turns purple as it lands, and the four tiles are the logo.
+narry's logo is an array of 2 by 2: three blue tiles and a purple one. At the start of the film the three blue tiles take their places, and the fourth is missing. This fourth tile, Tesserina, is away on side quests, and it is yellow, the colour of side quests on this site: it grows a snow crystal, follows a glider in the Game of Life, and becomes the head of a snowman, with a carrot for a nose. These are three of the 42 side quests that were done on 29 December, and the film says that the other 39 go by before the tile comes home. Tesserina still has the carrot, it turns purple as it lands, and the four tiles are the logo.
 
 ## How the clay moves
 
-The film is made with [claymation](https://github.com/fournarin/claymation), a kit for clay scenes in JavaScript, and plastilina, a Nim wrapper of about 200 lines. `nim js` compiles each scene.
+Each of the five scenes is a Nim program. It imports plastilina, about 200 lines that give claymation's functions Nim names, and `nim js` compiles it to JavaScript. claymation then runs it in Node, without a browser, and poses the clay 12 times for each second of film.
 
-**A tile** is a box with round edges, pressed by the kit until it looks like clay, and two eyes:
+**A tile** is a box with round edges, pressed by the kit until it looks like clay, and two eyes. In this code, `piece` takes a shape, the bounds of the space it is in, a colour and some options, such as how many dents the clay has:
 
 ```nim
 let h = side / 2
@@ -40,7 +47,7 @@ for x in [-0.15, 0.15]:
   result.body.add e
 ```
 
-**A scene** is a list of hops: when, how long, where to, how high. This is the way home:
+**A tile moves** by a list of hops. Each `leap` says when the hop starts, how long it takes, where it lands (x, y, z) and how high it goes. This is Tesserina's way home. The times are in seconds, `lands` is the moment it lands in the logo, and `[right, pitch, 0.0]` is its place there, on top of the right tile:
 
 ```nim
 last.body.follow([4.4, 0.0, 0.0], [leap(0.0, 0.5, [2.6, 0.0, 0.0], 0.6), leap(0.5, 0.5, [0.9, 0.0, 0.0], 0.6),
@@ -48,7 +55,7 @@ last.body.follow([4.4, 0.0, 0.0], [leap(0.0, 0.5, [2.6, 0.0, 0.0], 0.6), leap(0.
                                    leap(4.5, 0.5, [right, pitch, 0.0], 0.35)], t)
 ```
 
-**The Game of Life is played by narry**, inside the scene. `step` is the code of the side quest [Game of Life on an array](https://pietroppeter.github.io/narry/devlog/game-of-life-on-an-array/), and a snowball stands where a cell is alive:
+**The Game of Life is computed by narry**, inside the scene. In this game a board has cells that are alive or dead, and a rule makes each new generation from the one before. The board is an array of 0 and 1, and the scene puts a snowball where a cell is alive. A glider is a pattern of five cells that walks across the board. `step`, from the side quest [Game of Life on an array](https://pietroppeter.github.io/narry/devlog/game-of-life-on-an-array/), makes the next generation. `neighbours` counts the cells alive around each cell: with three the cell is alive in the next generation, and with two it stays alive if it was:
 
 ```nim
 proc step*(board: Array): Array =
@@ -58,33 +65,39 @@ proc step*(board: Array): Array =
   result[1 .. ^2, 1 .. ^2] = (around == 3) or (alive and (around == 2))
 ```
 
-The music is Nim too, invented for this film and played on things of clay: pots tapped with a finger, a jug that hums below, and an ocarina, the flute made of clay, where the tiles have something to say. Every note is something you see: a hop, a landing, a crystal that grows, a cell that is born. It stops while the blue tiles sleep, and only the ocarina breathes. No recording is in it: each instrument is a few lines of arithmetic, in `instruments.nim`.
+**The music** is computed by a Nim program too. It was invented for this film, for instruments of clay: pots tapped with a finger, a jug that hums below, and an ocarina, the flute made of clay, where the tiles have something to say. The jug and the steps in the snow keep the time, and the other notes go with something you see: a hop, a landing, a crystal that grows, a new generation on the board. While the blue tiles sleep, the jug and the steps stop. The ocarina plays a few slow, soft notes, like breath, and soft pots sound as the number and its words appear. No recording is in the music: each instrument is a few lines of arithmetic, in `instruments.nim`.
 """
 
 nbText """
 ## How the film was made
 
-Pietro dictated a few sentences, and Claude wrote a storyboard and the code from them, and then corrected the film by looking at still pictures of it. The prompt folded under the film was written afterwards, from the finished film, for whoever wants to make one like it.
+Pietro dictated a few sentences, and Claude wrote a storyboard and the code from them, and then corrected the film by looking at still pictures of it. The prompt folded under the film was not used to make it: it was written afterwards, from the finished film, for whoever wants to make one like it.
 
-The film had its five shots written in one go, then two rounds of stills. They changed the framing, because some letters were cut, made the glider twice as fast, and moved the firs of the last shot out of the way.
+Claude wrote the five scenes in one go, and then looked at still pictures twice and corrected what they showed. The framing changed, because some letters were cut, the glider became twice as fast, and the firs of the last scene moved out of the way.
 
-Its first music had bells. They were too sharp for things made of clay, so the music was made again, and the picture stayed as it was.
+The first music of the film had bells. They were too sharp for things made of clay, so the music was made again, and the picture stayed as it was.
 
-Then three ideas of Pietro's: the captions name the side quests; the tile that goes on them is yellow, and purple only when it is back with the others (it has a name now, Tesserina, which means *little tile*); and while the three blue tiles sleep, the film says on the screen that 39 more side quests go by. The last changes came from another film, which is the next part of this story.
+Then Pietro had three ideas, and the film took them:
+
+- The captions name the side quests.
+- The tile that goes on them is yellow, and purple only when it is back with the others. It has a name now, Tesserina, which means *little tile*.
+- While the three blue tiles sleep, the film says on the screen that 39 more side quests go by.
+
+The last changes came from another film, which is the next part of this story.
 """
 
 nbText """
 ## The same prompt, another film
 
-We gave the prompt of *Side quests* to a fresh agent, which was told not to look at our film. This is what it made:
+We gave the prompt, as it was before Pietro's three ideas, to a fresh agent, an AI that had not worked on our film and was told not to look at it. This is what it made:
 """
 nbFilm "telling_the_forum/videos/from-prompt.mp4", "The same story in clay with other details: layered firs, a grid on the board, and a carrot that falls into the snow at the end", "The film a fresh agent made from the prompt, 27 seconds, without sound.", 1280
 nbText """
-It has the same story and the same five shots, and other details. The firs have layers, the crystal is blue, the board has a grid, and the sleeping tiles have a Z. The tile is purple from the start, as it was in our film then. When it gets home, the carrot falls into the snow.
+It has the same story and the same five scenes, and other details. The firs have layers, the crystal is blue, the board has a grid, and the sleeping tiles have a Z. The tile is purple from the start, as it was in our film then. When it gets home, the carrot falls into the snow.
 The prompt did not say what becomes of the carrot, so the agent had to decide.
 
-It did not start from nothing. The tools were already installed, and it had three of our files: the wrapper of the clay kit, narry's colours and the Game of Life. It was asked for no sound, and for at most two rounds of still pictures.
-It used both, with a few last touches after them.
+It did not start from nothing. The tools were already installed, and it had three of our files: plastilina, narry's colours and the Game of Life. It was asked for no sound, and for at most two rounds of still pictures.
+It used both rounds, and made a few last touches after them.
 
 ## What our film learned from it
 
@@ -95,14 +108,14 @@ Pietro watched both films and liked some things better in the second: the grid, 
 - **The scarf** of the snowman goes once around the neck, and one end hangs down in front.
 - **The firs** have three layers of branches and a trunk.
 
-Then Pietro watched the new film, and saw that the background was not the same from scene to scene: at the end there was one fir, and in *Playing life* none. So the last changes are about places. The first and the last scene are home, with the same mountains and the same firs. Each side quest is somewhere else, with quiet hills behind it, and the snowman has a small house. And *39 side quests later* is all in yellow, the colour of side quests, where only the number was.
+Then Pietro watched our film with these changes, and saw that the background was not the same from scene to scene: at the end there was one fir, and in the scene *Playing life* none. So the last changes are about places. The first and the last scene are the tiles' home, with the same mountains and the same firs. Each side quest is somewhere else, with quiet hills behind it, and the snowman has a small house. And *39 side quests later* is all in yellow, the colour of side quests, where before only the number was.
 """
 nbFilm "telling_the_forum/videos/clay-changes.jpg", "Four pictures of the film: above, a smooth board and tiles with thin white eyes; below, a board with a grid, firs and hills, and tiles with closed eyes and Zs in front of mountains", "Above, the film before these changes. Below, the same two moments now.", 1280
 nbText &"""
 What Pietro had asked for before stayed: the yellow tile, the names of the side quests, the pause with the 39 and the music. No scene became longer or shorter, so every note still falls on what it was written for.
 The film before these changes is [still here]({media}videos/clay.mp4).
 
-The prompt under our film changed each time the film did. It now asks for the grid, the closed eyes with the Zs, the scarf, the layers of the firs, and a background for each place. It also has what was missing when the other agent read it: the names in the captions, the yellow tile, the pause, the carrot that stays, and the music.
+The prompt under our film changed each time the film did. It now asks for the grid, the closed eyes with the Zs, the scarf, the layers of the firs, and a background for each place. It also has what was missing from it when the other agent read it: the names in the captions, the yellow tile, the pause, the carrot that stays, and the music.
 """
 
 nbText: """
