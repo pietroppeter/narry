@@ -140,4 +140,5 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   Pietro goes in the repository or on the site, beyond being the author and reviewer.
 - Pietro reviews mostly on a phone: a reply that delivers a page links it rendered, and the pull request. A visual change comes with a phone-width
   screenshot. Every list of questions is numbered.
+- A pull request with something to see shows it in its description: screenshots, before and after where there was a before. The pictures are kept outside this repository.
 - A change to CI comes with what it costs on every run (measured) and what it catches.
