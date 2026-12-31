@@ -1,0 +1,33 @@
+# The bar at the top of every page.
+- at: 2026-12-31 09:00
+  phase: 7
+  about: look
+  context: "The bar at the top of a page scrolled away with it. The review was opened by a button under the title, and a box kept a pencil on every page."
+  decision: "He wants to see the site with the bar always in sight: GitHub as an icon, a button that opens the review beside the light or dark mode, in place of the button under the title and of the box, and perhaps an icon for the contents, in place of the arrows."
+  kind: start
+  weight: own
+  source: X8JF13rkb2MekKbLoYeBnA
+- at: 2026-12-31 09:19
+  phase: 7
+  about: look
+  context: "He tried the preview of the bar that stays in sight."
+  decision: "He likes it a lot. The contents of every page end with a link to its footer, two presses from the bar, and the bar of the home page says Home, so that a screenshot shows which page it is."
+  kind: design
+  weight: own
+  source: 7sSwBAPsqVr1fe3fjZhgnv
+- at: 2026-12-31 09:20
+  phase: 7
+  about: look
+  context: "The page The look described the bar at the top in one line of a list."
+  decision: "The change is shown on the page The look too."
+  kind: design
+  weight: own
+  source: VKwtWACwi9unjuCXWNoYG7
+- at: 2026-12-31 09:39
+  phase: 7
+  about: look
+  context: "He tried the preview again, with the link to the footer, Home in the bar and the section on The look."
+  decision: "It goes online. Under the latest posts of the home page, a link leads to the whole list of posts on the Devlog page."
+  kind: grant
+  weight: own
+  source: 9CgfXVP6c1wfeEeewTqx8D

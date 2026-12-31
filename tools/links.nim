@@ -43,9 +43,10 @@ proc attrValues(html, attr: string): seq[string] =
       i = html.find(key, stop)
 
 proc withoutCode(html: string): string =
-  ## The HTML without `<pre>` and `<script>` blocks: a link written in code is text, not a link.
+  ## The HTML without `<pre>` and `<script>` blocks: a link written in code is text, not a link. The scripts go
+  ## first: a program may hold the text `<pre`, and what a `<pre>` shows never holds a `<script`.
   result = html
-  for (open, close) in [("<pre", "</pre>"), ("<script", "</script>")]:
+  for (open, close) in [("<script", "</script>"), ("<pre", "</pre>")]:
     var i = result.find(open)
     while i >= 0:
       let stop = result.find(close, i)

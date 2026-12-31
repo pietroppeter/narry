@@ -181,7 +181,7 @@ nbText: """
 ## Text
 
 A heading has three tiles before it, and its number: every section and every figure can be pointed at, as in *The look, section 3*. After it, the two
-links of a chain copy the address of that section, ready to paste, and a small arrow goes back to the contents. In a paragraph there are **strong words**, *words with a stress*, [links](../) and `code`.
+links of a chain copy the address of that section, ready to paste. In a paragraph there are **strong words**, *words with a stress*, [links](../) and `code`.
 A colour written as code gets a small dot of it: `""" & light.primary & """`.
 
 - An item of a list has a mark before it.
@@ -462,10 +462,29 @@ nbText: """
 
 `usePage`, or `usePost` for a post of the devlog, gives a page these without being asked:
 
-- the header, on one line: the way home, the part of the site, the light or the dark mode, and the repository;
-- the contents, which fold (`nbToc`), under the title and the sentence that says what the page is (`nbTitle`);
-- *Page revision*, with the day of the last change, and **✎ Review**, which lets a reader select words, comment on them and copy all the comments at once;
-- the footer, with the source of the page and, in a post, every file it was built with.
+- the bar at the top, which stays in sight while the page scrolls;
+- the contents (`nbToc`), under the title and the sentence that says what the page is (`nbTitle`);
+- *Page revision*, with the day of the last change;
+- the footer.
+
+### The bar at the top
+
+It is one line, on a phone too. First comes the name, which leads to the home page, then the part of the site: *Home*, *The look*, *Devlog*. On a post, *Devlog* is a link to the list of posts.
+A screenshot of any page therefore shows where it was taken. Four icons follow:
+"""
+
+nbBarIcons
+
+nbText: """
+In the review mode a reader selects words, comments on them, and copies all the comments at once.
+
+A link to a section stops just below the bar, so its title is not hidden.
+
+### The contents and the footer
+
+The contents list every section with its number, and a press on their title folds them. Their last line is a link to the footer, so it is two presses away from anywhere on the page: the icon of the contents, then *Footer*.
+
+The footer has the source of the page and, in a post, every file it was built with.
 
 ## Every block
 

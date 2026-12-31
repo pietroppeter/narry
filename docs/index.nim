@@ -48,7 +48,7 @@ proc light(t: sink Tabella): Tabella =
 
 nbInit
 nb.doc.filename = docsDir / "index.html"
-nb.usePage(title = "narry",
+nb.usePage(section = "Home", title = "narry",
            description = "narry: arrays for Nim, with the functions of the Array API standard and NumPy's values, on a processor, on a GPU and in a web page.")
 nb.builtWith("docs/band_app.nim")
 nb.builtWith("docs/phases_app.nim")
@@ -461,7 +461,7 @@ Make something playful with narry, and share it. A drawing, a sound, a game, an 
 
 - **What you made, and what works for you**: tell it on the [Nim forum](https://forum.nim-lang.org/).
 - **What does not work**, or is missing, or is hard to understand: write it in [an issue]({repoUrl}/issues), with what you typed and what you expected.
-- **What you think of a page**: press *✎ Review* at its top and comment on it while you read, in writing or by voice. [How to review a page](review-a-page/) shows how, and where to send it.
+- **What you think of a page**: press the pencil at its top and comment on it while you read, in writing or by voice. [How to review a page](review-a-page/) shows how, and where to send it.
 """
 
 if posts.len > 0:
@@ -470,6 +470,7 @@ if posts.len > 0:
     for i, p in posts:
       if i >= 6: break
       nbPostCard(p, "devlog/")
+  nbText "**[More posts →](devlog/#the-posts-newest-first)**"
 nbFold "How the pictures at the top were made":
   nbText """
 Each is a figure of its post, photographed by a program that opens the page in a browser. Three are short films of figures that move. The scripts are below, in *Everything else this page was built with*.

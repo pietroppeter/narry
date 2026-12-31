@@ -176,14 +176,22 @@ const
   linkMark = svgUrl("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a5 5 0 0 0 7.1.4l3-3a5 5 0 0 0-7.1-7.1L11.6 5.2"/><path d="M14 10.5a5 5 0 0 0-7.1-.4l-3 3a5 5 0 0 0 7.1 7.1l1.4-1.4"/></svg>""")
     ## two links of a chain: the address of a section, to copy
 
-const marks = &"""html {{ --beads-mark: {beadsMark}; --rod-line: {rodLine}; --link-mark: {linkMark}; }}
+  contentsMark = svgUrl("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="3.4" height="3.4" rx=".6"/><rect x="3" y="10.3" width="3.4" height="3.4" rx=".6"/><rect x="3" y="16.1" width="3.4" height="3.4" rx=".6"/><rect x="9" y="5.1" width="12" height="2.2" rx=".6"/><rect x="9" y="10.9" width="12" height="2.2" rx=".6"/><rect x="9" y="16.7" width="12" height="2.2" rx=".6"/></svg>""")
+  pencilMark = svgUrl("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.2-4.8L16.4 4a2 2 0 0 1 2.8 0l.8.8a2 2 0 0 1 0 2.8L8.8 18.8 4 20z"/><path d="M14 6.4l3.6 3.6"/></svg>""")
+  moonMark = svgUrl("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.4 14.6A8.8 8.8 0 0 1 9.4 3.6a8.8 8.8 0 1 0 11 11z"/></svg>""")
+  sunMark = svgUrl("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="#000" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.4 5.4l1.4 1.4M17.2 17.2l1.4 1.4M5.4 18.6l1.4-1.4M17.2 6.8l1.4-1.4"/></svg>""")
+  githubMark = svgUrl("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>""")
+    ## the icons of the header; the last is GitHub's own mark, from its icons (Octicons, MIT), for the link that leads there
+
+const marks = &"""html {{ --beads-mark: {beadsMark}; --rod-line: {rodLine}; --link-mark: {linkMark};
+  --contents-mark: {contentsMark}; --pencil-mark: {pencilMark}; --moon-mark: {moonMark}; --sun-mark: {sunMark}; --github-mark: {githubMark}; }}
 """
 
 # ------------------------------------------------------------------------------------- the rules
 
 const rules = """
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; }   /* what a link leads to stops under the header */
 html { background: var(--paper-image), var(--paper); }
 body { margin: 0 auto; max-width: 44rem; padding: 0 1.1rem 3rem; color: var(--ink);
   font: 400 18px/1.62 var(--font); overflow-wrap: break-word; font-optical-sizing: auto; }
@@ -197,17 +205,28 @@ hr { border: 0; height: 8px; margin: 2.2rem 0; background: var(--line);
   -webkit-mask: var(--rod-line) 0 50% / 32px 8px repeat-x; mask: var(--rod-line) 0 50% / 32px 8px repeat-x; }
 strong { font-weight: 650; }
 
-/* the header, one line on a phone too: the wordmark (the way home), the part of the site, the mode switch, GitHub */
-body > header { padding: .5rem 0 0; }
-.masthead { position: relative; display: flex; align-items: center; gap: .7rem; padding-bottom: .8rem; font: 500 .95rem var(--display); }
+/* the header, one line on a phone too: the wordmark (the way home), the part of the site, and an icon each for
+   the contents, the review mode, the light or dark mode and GitHub. It stays in sight */
+body > header { position: sticky; top: 0; z-index: 45; padding: .3rem 0 0; background: var(--paper);
+  box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); }   /* its paper goes from edge to edge */
+.masthead { position: relative; display: flex; align-items: center; gap: .7rem; padding-bottom: .55rem; font: 500 .95rem var(--display); }
 .masthead .grow { flex: 1 1 0; }
 .masthead a, .masthead .section { color: var(--muted); text-decoration: none; white-space: nowrap; }
 .masthead .section { min-width: 0; overflow: hidden; text-overflow: ellipsis; }   /* on a very narrow screen the section gives way */
 .masthead a { flex: none; min-height: 44px; display: inline-flex; align-items: center; }
 .masthead a:hover { color: var(--ink); }
-.look { font: inherit; line-height: 1; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px;
-  width: 44px; height: 36px; flex: none; padding: 0; cursor: pointer; }
-.look:hover { color: var(--ink); border-color: var(--ink); }
+.masthead .tool { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0; padding: 0;
+  color: var(--muted); background: transparent; border: 0; cursor: pointer; }
+.masthead .tool ~ .tool { margin-left: -.7rem; }
+.masthead .repo { margin-right: -.65rem; }   /* the icon, not the room around it, ends where the text does */
+.tool::before { content: ""; width: 1.3rem; height: 1.3rem; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.tool:hover { color: var(--ink); }
+.tool.contents { --icon: var(--contents-mark); }
+.tool.review { --icon: var(--pencil-mark); }
+.tool.look { --icon: var(--moon-mark); }
+html[data-look="dark"] .tool.look { --icon: var(--sun-mark); }
+.tool.repo { --icon: var(--github-mark); }
+.masthead .tool.review[aria-pressed="true"] { color: var(--paper); background: var(--ink); height: 36px; width: 40px; }
 .masthead::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--ink);
   -webkit-mask: var(--rod-line) 0 50% / 32px 8px repeat-x; mask: var(--rod-line) 0 50% / 32px 8px repeat-x; }
 .wordmark, .masthead a.wordmark { display: inline-flex; align-items: center; gap: .45rem; font-weight: 750; font-size: 1.3rem;
@@ -217,6 +236,11 @@ body > header { padding: .5rem 0 0; }
 .wordmark .bead.one { fill: var(--primary); }
 .wordmark .frame { fill: none; stroke: var(--ink); stroke-width: 2; }
 .masthead .cadence { color: var(--muted); font-size: .74rem; margin-left: auto; text-transform: uppercase; letter-spacing: .08em; }
+
+/* the icons of the bar, each with what it does, on the page of the look */
+.bar-icons { list-style: none; padding: 0; margin: 1rem 0; }
+.bar-icons li { display: flex; align-items: center; gap: .8rem; padding: .45rem 0; border-bottom: 1px solid var(--line); }
+.bar-icons .tool { flex: none; display: inline-flex; }
 
 /* the title of a page */
 .kicker { margin: 2.1rem 0 .3rem; font: 600 .8rem var(--display); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
@@ -264,15 +288,13 @@ h2::before { content: ""; display: inline-block; width: 1.05em; height: .55em; m
   background: var(--secondary); -webkit-mask: var(--beads-mark) center / contain no-repeat; mask: var(--beads-mark) center / contain no-repeat; }
 h3 { font: 650 1.16rem/1.3 var(--display); letter-spacing: -.01em; margin: 1.9rem 0 .5rem; }
 h4 { font: 650 1rem/1.3 var(--display); margin: 1.4rem 0 .4rem; }
-h2 a.up, h3 a.up, a.here { display: inline-block; padding: .3rem .55rem; margin: -.3rem 0; text-decoration: none; color: var(--muted); font-weight: 400; }   /* room for a finger */
+a.here { display: inline-block; padding: .3rem .55rem; margin: -.3rem 0; text-decoration: none; color: var(--muted); font-weight: 400; }   /* room for a finger */
 a.here { margin-left: .1rem; white-space: nowrap; }
 a.here::before { content: ""; display: inline-block; width: 1.05rem; height: 1.05rem; vertical-align: -.1rem; background: currentColor;
   -webkit-mask: var(--link-mark) center / contain no-repeat; mask: var(--link-mark) center / contain no-repeat; }
 a.here:hover, a.here[data-said] { color: var(--secondary); }
 h2:has(> a.here), h3:has(> a.here) { position: relative; }
 a.here[data-said]::after { content: attr(data-said); position: absolute; right: 0; bottom: 100%; font: 600 .85rem/1.2 var(--display); letter-spacing: 0; }   /* in the space above the title: nothing moves */
-h2 a.up::after, h3 a.up::after { content: "↑"; }
-h2 a.up:hover, h3 a.up:hover { color: var(--ink); }
 p { margin: 0 0 1rem; }
 ul, ol { padding-left: 1.4rem; margin: 0 0 1rem; }
 li { margin: .25rem 0; }
@@ -367,6 +389,8 @@ summary.toc-title::before { content: "▸"; color: var(--secondary); transition:
 details.toc[open] > summary.toc-title::before { transform: rotate(90deg); }
 details.toc { padding-top: .55rem; padding-bottom: .55rem; }
 details.toc[open] > summary { margin-bottom: .1rem; }
+.toc .toc-foot { margin: .35rem 0 0; font-family: var(--display); font-size: .95rem; }
+.toc .toc-foot a { color: var(--muted); }
 .toc .number { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: .25rem; }
 main { counter-reset: section; }
 h2.numbered { counter-increment: section; counter-reset: part; }
@@ -611,6 +635,10 @@ details.built-file > p, p.built-file { font-size: .86rem; overflow-wrap: anywher
   h1 { font-size: 1.95rem; }
   h2 { font-size: 1.32rem; }
   .masthead { gap: .55rem; }
+  .masthead .section { font-size: .86rem; }
+  .masthead .tool { width: 34px; }
+  .masthead .tool ~ .tool { margin-left: -.55rem; }
+  .masthead .repo { margin-right: -.5rem; }
 }
 @media (max-width: 720px) {
   .gallery { grid-template-columns: 1fr; }
@@ -627,7 +655,8 @@ details.built-file > p, p.built-file { font-size: .86rem; overflow-wrap: anywher
   .cards .note, details.fold > summary::before, .phases summary .name::after, .phases .posts .words::after, .phases .mosaic i { transition: none; }
 }
 @media print {
-  .look, .masthead .repo, .rv-enter .rv-toggle, a.here, a.up { display: none; }
+  body > header { position: static; }
+  .masthead .tool, .rv-enter .rv-toggle, a.here { display: none; }
   body { max-width: none; }
 }
 """

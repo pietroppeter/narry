@@ -15,7 +15,7 @@ proc hasPost(slug: string): bool =
 
 nbInit
 nb.doc.filename = docsDir / "about-side-quests" / "index.html"
-nb.usePage(section = "How side quests work", title = "How side quests work · narry", homeHref = "../",
+nb.usePage(section = "On side quests", title = "How side quests work · narry", homeHref = "../",
            description = "Side quests of narry: playful and historical detours beside the roadmap, their guidelines, and the ones that are done.")
 
 nbTitle "", "How side quests work", """

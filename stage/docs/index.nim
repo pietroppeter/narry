@@ -7,7 +7,7 @@ let posts = devlogPosts()
 
 nbInit
 nb.doc.filename = docsDir / "index.html"
-nb.usePage(title = libraryName, description = libraryName & ": " & libraryWhat)
+nb.usePage(section = "Home", title = libraryName, description = libraryName & ": " & libraryWhat)
 nb.builtWith("docs/phases_app.nim")
 
 nbTitle "", libraryIcon & " " & libraryName, libraryWhat
@@ -45,4 +45,5 @@ nbCards "the latest posts":
   for i, p in posts:
     if i >= 3: break
     nbPostCard(p, "devlog/")
+nbText "**[More posts →](devlog/#the-posts-newest-first)**"
 nbSave

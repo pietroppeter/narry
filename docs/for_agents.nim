@@ -13,7 +13,7 @@ let intro = text[0 ..< cut]
 
 nbInit
 nb.doc.filename = docsDir / "for-agents" / "index.html"
-nb.usePage(section = "For agents using narry", title = "For agents using narry · narry", homeHref = "../", markdown = "index.md",
+nb.usePage(section = "For agents", title = "For agents using narry · narry", homeHref = "../", markdown = "index.md",
            description = "What a coding agent needs to write a program with narry: how to work, what stops a program, and where the rest is.")
 nbTitle "", "For agents using narry", intro[intro.find('\n') .. ^1].strip
 nbNote("""
