@@ -376,6 +376,8 @@ figure.diagram > img, figure.diagram > video { display: block; margin: 0 auto; m
    the colour, round, ringed so a colour near the paper's still shows */
 .swatch { display: inline-block; width: .8em; height: .8em; margin: 0 .35em 0 0; vertical-align: -.08em;
   background: var(--swatch); border: 1px solid var(--neutral-4); border-radius: 50%; }
+/* what the colours of a table mean, at its foot (colourKey, in benchmarks.nim): no width of its own, or a long line would squeeze the columns on a phone */
+.colour-key { width: 0; min-width: 100%; }
 
 /* the contents of a page */
 .toc { margin: 1.6rem 0; padding: .85rem 1.1rem; background: var(--surface); border-radius: var(--sheet); border: 1px solid var(--line); }

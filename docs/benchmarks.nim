@@ -2,6 +2,7 @@
 ## times, how narry's compare with NumPy's, and the two drawings. The page reads the last run
 ## (`docs/data/bench/`, a file for each machine); a post reads the copy of the run it tells, in its own data folder, so its numbers stay.
 import std/[json, math, strformat, strutils, algorithm]
+from tabelline import Text, html
 
 type
   Bench* = object
@@ -14,6 +15,7 @@ const
   threeSizes* = [10, 1000, 1_000_000]
   curveSizes* = [10, 1000, 10_000, 1_000_000, 10_000_000]
   even* = 1.25   ## within this factor, in either direction, two times count as the same
+  shadeLimits = [2.0, 5.0]   ## how many times faster or slower the second and the third shade of a colour start
 
 proc readBench*(path: string): Bench = Bench(data: parseFile(path))
 
@@ -210,7 +212,7 @@ proc wholeSpread*(b: Bench): tuple[middle, nine: float] =
 func tone(ratio: float): string =
   ## The class of a cell: `f` for faster and `s` for slower, 1 to 3 for how much.
   let far = max(ratio, 1 / ratio)
-  if verdict(ratio) == vEven: "e" else: (if ratio < 1: "f" else: "s") & (if far < 2: "1" elif far < 5: "2" else: "3")
+  if verdict(ratio) == vEven: "e" else: (if ratio < 1: "f" else: "s") & (if far < shadeLimits[0]: "1" elif far < shadeLimits[1]: "2" else: "3")
 
 func tint*(ratio: float): string =
   ## The colour of `board` for a cell of a table: the sea for faster than NumPy, the purple for slower, grey for about the same.
@@ -218,6 +220,16 @@ func tint*(ratio: float): string =
   if t == "e": return "var(--neutral-2)"
   let (ink, much) = if t[0] == 'f': ("--secondary", [16, 32, 50]) else: ("--primary", [14, 29, 46])
   &"color-mix(in srgb, var({ink}) {much[ord(t[1]) - ord('1')]}%, var(--paper))"
+
+func colourKey*(): Text =
+  ## What the colours of `tint` mean, for the foot of a table: a line for faster, for about the same and for slower, with the shades in use.
+  func dots(ratios: varargs[float]): string =
+    for r in ratios: result.add "<span class=\"swatch\" style=\"--swatch:" & tint(r) & "\"></span>"
+  let (two, five) = ($int(shadeLimits[0]), $int(shadeLimits[1]))
+  html("<div class=\"colour-key\">" & dots(1 / 1.5, 1 / 3.0, 1 / 9.0) & "faster than NumPy<br>" &
+       dots(1.0) & "about the same, within " & $int((even - 1) * 100) & "%<br>" &
+       dots(1.5, 3.0, 9.0) & "slower than NumPy<br>" &
+       "Each time is compared with NumPy's on the same number of cores. The three shades: up to " & two & " times, " & two & " to " & five & " times, more than " & five & " times.</div>")
 
 func cell(ratio: float): string =
   case verdict(ratio)
