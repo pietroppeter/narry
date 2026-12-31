@@ -105,11 +105,20 @@ nbText: &"""
 - **It needs two boards.** If a cell writes its new state over the old one, the neighbours that are worked out later count the new state, and the answer is wrong. So one board is read, the other is written, and then they change places.
 - **Every way gives the same boards.** We played 100 generations in six ways: two kernels (programs for a GPU), with one cell or 32 in each number, and the arrays of narry, our array library for Nim, with one cell or 32, on the GPU and on the processor. Every cell was the same as with a plain loop.
 - **The largest board is a matter of packing.** With one cell in each number, a Mac's GPU played {largest(oneCell).replace(" or more", "")} by {largest(oneCell).replace(" or more", "")} cells, 60 generations a second, in a browser. With 32 cells in each number it
-  played {insertSep($mostCells, ',')} cells, and took {digits(page(manyCells, 16384))} milliseconds for a generation.
+  played {insertSep($mostCells, ',')} cells, and took {digits(page(manyCells, 16384))} milliseconds for a generation. Kernels that we wrote by hand did this, without narry. The Mac is one that GitHub lends, and this is one run on it.
 - **What can we do now that we could not?** Watch, and touch, boards that were too large to move. In a page a plain loop on the processor keeps up with a board of 512 by 512 cells, 60 generations a second, and the GPU with one of
   {insertSep($billion, ',')} by {insertSep($billion, ',')}, over a billion. Nothing became possible that a processor cannot do more slowly. [More below](#what-can-we-do-now-that-we-could-not-before).
 - **Does it run a computer?** Yes: people have built computers out of these cells, and one step of the oldest we found took {digits(machine(pageKernel))} seconds on the Mac's GPU. But the GPU is not what makes it possible. A method of 1984, HashLife, does it far better, because it remembers what it has worked out before. [Build a gate, and watch a computer run](#can-it-run-a-computer).
 - The game showed one weak point of narry, the memory of arrays in a web page. It also answered an old question: a special operation that counts neighbours is **not** worth having in narry.
+
+The figures and the tables were not all made in the same way:
+
+| what | who computes it, and when |
+| --- | --- |
+| [The board to draw on](#figure-1) | your GPU, now, with a kernel and without narry |
+| [The gate made of gliders](#figure-4) | a plain loop in Nim, compiled to JavaScript, in your browser |
+| [How large a board your device can play](#figure-3) | your device, when you press: the kernels, narry's arrays and a loop |
+| The times in the tables | measured before, almost all on GitHub's Mac |
 
 ## Play it
 
@@ -136,7 +145,7 @@ An earlier post, [What is a shader?](../what-is-a-shader/), ended with a functio
 
 A cell of this game *does* need its neighbours. It still works, because it only asks what they were **in the generation before**, and that one is finished: nobody writes on it any more. So all the cells can ask at once, in any order.
 
-A program that a GPU runs for each item of an array is called a **kernel**. This is the whole kernel, in WGSL, the language in which a web page writes programs for a GPU:
+A program that a GPU runs for each item of an array is called a **kernel**. This is the whole kernel of the board above, with one cell in each number, in WGSL, the language in which a web page writes programs for a GPU:
 
 """ & wgsl("life.wgsl", "@group(0) @binding(0)") & """
 
@@ -161,7 +170,7 @@ At the ninth cell the two disagree for the first time. The cell before it has ju
 
 A loop on a processor at least makes the same mistake every time. On a GPU nobody says which cell goes first, so with one board the answer could change from one run to the next.
 
-With two boards nothing is copied. After a generation the new board becomes the one that is read, and the old one is free to be written over:
+With two boards nothing is copied. After a generation the new board becomes the one that is read, and the old one is free to be written over. This is the Nim of the page, where `g` is the GPU and `life` is the kernel, compiled:
 
 ```nim
 """ & cut("app.nim", "g.run(life, board, next", "\n    generations +=") & """
@@ -232,7 +241,7 @@ The neighbours to the left and to the right of 32 cells are the same 32 bits mov
 There are many more operations than before, on 32 times fewer numbers. On the Mac's processor a cell takes {digits(onC("processor", "bits"))} nanoseconds in place of {digits(onC("processor", "sums"))}, and on its GPU {digits(onC("GPU", "bits"))} in place of {digits(onC("GPU", "sums"))}.
 On the Intel machine where we work it is {digits(cloud("bits"))} in place of {digits(cloud("sums"))}.
 
-As a kernel, the same lines fit in one function. That is where it pays most: the GPU reads and writes 32 times less memory.
+As a kernel, the same lines fit in two short functions. The GPU calls the kernel once for each number. For the row above, the cell's own row and the row below, `three` counts each of the 32 cells with its left and right neighbours; then the three counts are added and the rule is asked, all with bits. On the GPU the packing pays most: it reads and writes 32 times less memory.
 """
 
 nbFold "The kernel with 32 cells in a number":
@@ -276,7 +285,7 @@ Where each number needs more arithmetic, the arrays gain more: [a model that lea
 
 ## Can it run a computer?
 
-Yes, and people have built several, out of nothing but living cells. This is how it starts: a clock, a bit, and a gate that answers a question about two bits. **Press *A sends*** and watch what arrives at the end. Then choose *and*, where there are two bits.
+Yes, and people have built several, out of nothing but living cells. This is how it starts: a clock, a bit, and a gate that answers a question about two bits. A bit is a **glider**, five cells that move one place diagonally every four generations: a glider that arrives is a 1, and none is a 0. The clock is a **gun**, a pattern that sends out a glider every 30 generations. Where a glider of A or of B meets one of the clock's at the right moment, both disappear. We looked for the places and the moments of this gate with a program of our own. **Press *A sends*** and watch what arrives at the end. Then choose *and*, where there are two bits.
 """
 
 proc stillGate(): string =

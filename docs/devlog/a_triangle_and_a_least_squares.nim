@@ -71,7 +71,7 @@ for f in ["solveTriangular", "choSolve", "lstsq"]:
   lines.add line
 
 nbText: &"""
-narry follows the Array API standard. The standard's linear algebra ends where a few of the calls of scikit-learn, the Python library of machine learning, begin. For those scikit-learn calls SciPy, and this step takes three of them: a system of equations whose table is a triangle, a system from a Cholesky factor (a triangle made from the table, explained below), and a least squares. This step wrote them as an example, the
+narry, our array library for Nim, follows the Array API standard. The standard's linear algebra ends where a few of the calls of scikit-learn, the Python library of machine learning, begin. For those scikit-learn calls SciPy, and this step takes three of them: a system of equations whose table is a triangle, a system from a Cholesky factor (a triangle made from the table, explained below), and a least squares. This step wrote them as an example, the
 way any user of narry would, with nothing from inside the library.
 
 - **All three are as right as SciPy's**, on Nim 2, on Nimony (the new Nim compiler) and in JavaScript: {file.cases.len} cases, each compared with the exact answer, worked out with 120 digits. The farthest is off by less than what one rounding of the numbers given can do to an answer.
@@ -79,6 +79,8 @@ way any user of narry would, with nothing from inside the library.
 - **The triangle is what a user was missing.** Written in a program that uses narry, and not inside the library, it takes {beside("solveTriangular", 200)} times SciPy's time with 200 equations, and solving from a Cholesky factor that was kept is slower than calling `solve`, which starts from the table. The fast code is inside
   the library already, where a program cannot call it: [a proposal](../../decisions/#0111-solving-with-a-triangle-joins-the-library) says to open that door.
 - **The quick way around it**, calling `solve` on the triangle, **is wrong** on some triangles, by all its digits, and nothing warns.
+
+The code on this page is Nim, and its examples ran when the page was built. The times were taken beforehand, narry's and SciPy's one after the other, on one thread of a cloud machine, with narry compiled by Nim 2. We did not write down which processor it had.
 
 ## A triangle
 
@@ -97,7 +99,7 @@ The whole solver is this. The unknowns of one half are found first, taken out of
 
 {codeOf("linalg_that_day.nim", "substitute")}
 
-No number is written in place, so it also runs on `bkTape`, the part of narry that writes down what a program asks and computes it later, and refuses most writes into an array. What `solveTriangular` adds is checks, and SciPy's options:
+No number is written in place, so it also runs on `bkTape`, the part of narry that writes down what a program asks and computes it later, and refuses most writes into an array. What `solveTriangular` adds is checks, and SciPy's options. Its three small helpers are left out here: `checkTable` refuses a table with a NaN or an infinity, `rightSides` makes `b` a table with a right side in each column, and `common` gives the dtype of the answer. `fail` raises narry's error, `ArrayError`:
 
 {codeOf("linalg_that_day.nim", "solveTriangular", "choSolve")}
 
@@ -168,7 +170,7 @@ A system with more equations than unknowns has no answer, as a rule. Twenty peop
 
 {codeOf("linalg_that_day.nim", "lstsq")}
 
-The singular value decomposition does the work. It says along which directions the table stretches, and by how much. Along each direction the answer is how much of `b` there is, divided by the stretch. Along a direction with no stretch, a larger or a smaller number changes none of the misses, so every number is as good. 0 is taken, which gives the shortest answer: the one whose own numbers, squared and added up, are least.
+The answer, `LeastSquares`, is a tuple: `x`, the sum of the squares of the misses, how many columns of the table add something, and the singular values. The singular value decomposition does the work. It says along which directions the table stretches, and by how much. Along each direction the answer is how much of `b` there is, divided by the stretch. Along a direction with no stretch, a larger or a smaller number changes none of the misses, so every number is as good. 0 is taken, which gives the shortest answer: the one whose own numbers, squared and added up, are least.
 
 The textbook has a shorter way, the normal equations: `solve(X.T ∙ X, X.T ∙ y)`. It is much faster and loses twice as many digits, because a table times itself has every stretch squared, so the largest and the smallest are much farther apart. Here are 21 points of a curve that is the sum of the first powers of t, each taken once, so every number of the right answer is 1:
 """
@@ -248,7 +250,7 @@ doAssert factored > afresh and inside * 20.0 < factored
 nbText: &"""
 "From a factor" should take far less time than `solve`, which starts from the table: a factor is kept so that a new right side costs little. With 200 equations it takes more: {micro("nim", "choSolve", 200)} microseconds from the factor, {micro("nim", "solve", 200)} from the start. So a user who writes these functions outside gets nothing for keeping the factor, until there are several hundred equations.
 
-The arithmetic is not what costs. Each unknown is a division, a product and a subtraction of small arrays, and that takes about {times(ns("nim", "solveTriangular", 200) / 200.0 / 1000.0)} microseconds, however few the numbers in them: the time goes into making the small arrays and starting each operation on them. Two triangles of the same size in one loop, by the solver inside the library, take {micro("nim", "inside", 200)} microseconds, {times(factored / inside)} times faster, and faster than SciPy here.
+The arithmetic is not what costs. Each unknown is a division, a product and a subtraction of small arrays, and that takes about {times(ns("nim", "solveTriangular", 200) / 200.0 / 1000.0)} microseconds, however few the numbers in them: the time goes into making the small arrays and starting each operation on them. Two triangles of the same size in one loop, by the solver inside the library, take {micro("nim", "inside", 200)} microseconds, {times(factored / inside)} times faster, and faster than SciPy here. That solver makes no small arrays: for one right side it goes through the rows in a plain loop, and writes each unknown in the place of its right side.
 
 `lstsq` has no such trouble, as nearly all its work is in one call, of `svd`. It takes {beside("lstsq-3", 20)} times SciPy's time for 20 rows and 3 columns, {beside("lstsq-5", 100)} for 100 and 5, {beside("lstsq-20", 1000)} for 1000 and 20, where SciPy is faster: that is how fast our `svd` is. For a table with far more rows than columns, a part of that time could go: a `qr` first, and then the `svd` of its small triangle, takes {byQr:.2f} of the time for 1000 rows and 20 columns. That belongs inside `svd`, where every caller gains,
 and is written into a later step of the [roadmap](../../roadmap/), the one on faster decompositions.

@@ -93,6 +93,9 @@ run on NumPy, PyTorch and other array libraries. It works on Nim 2, compiled to 
 What computes behind the interface is a **backend**. This first release comes with a first one in plain Nim, which gives NumPy's answers for 185 of the standard's 226 functions. Two more show that the backend can be swapped: a toy called the *tape*, which
 records what you ask and computes later, and [Arraymancer](../arraymancer-as-a-backend/), Nim's main array library, whose arrays a small module puts behind the same interface.
 
+The snowflake above is a program written with narry. Its floor of hexagonal tiles is an array, 121 by 121, and narry's functions slide it, add its numbers and choose with masks at every step. Plain Nim repeats the steps, and writes the drawing as SVG:
+a hexagon for each tile of ice, at a place that narry computes. The code of the crystal is in [section 10](#a-snowflake-line-by-line), and the code of the drawing is in the fold above.
+
 To use it in your own program:
 
 ```sh
@@ -103,7 +106,7 @@ That brings the newest version. This page is about 0.1, the first release, and i
 It needs Nim 2.4 or later and no other package, and its licence is MIT. **It is an experiment, and young**: names and syntax can still move, and today, for real work in Nim, use
 [Arraymancer](https://github.com/mratsim/Arraymancer).
 
-Then `import narry`, and:
+Then `import narry`, and (`@[3, 4]` is a `seq`, Nim's list):
 """
 
 nbCode:
@@ -279,12 +282,14 @@ nbCode:
   echo 1 / (1 + exp(-(X ∙ w + b))) > 0.5
 
 nbText: """
+`p` is the probability that the model gives each row. `X.T ∙ (p - y) / 6` says which way the error grows when `w` changes, and `mean(p - y)` says the same for `b`, so each round moves both a little the other way.
+
 You can put points on a board and [watch a line learn](../watch-a-line-learn/) from them. The folder [`examples/`](https://github.com/pietroppeter/narry/tree/main/examples) of the repository has
 [a logistic regression like scikit-learn's](../a-logistic-regression-like-scikit-learns/), which ends at the same coefficients.
 
 ### Solve many equations at once
 
-The first piece of SciPy is an example there too. `findRoot` finds where a function is zero, for a whole array of problems together. Here are three square roots: for each number, it looks between 0 and the number itself for the `x` where `x * x` minus the number is zero.
+The first piece of SciPy is an example there too, in `scipy/elementwise.nim`. `findRoot` finds where a function is zero, for a whole array of problems together. Here are three square roots: for each number, it looks between 0 and the number itself for the `x` where `x * x` minus the number is zero.
 """
 
 nbCode:
@@ -454,7 +459,11 @@ The questions are **masks**, arrays of true and false, and `where` chooses with 
 
 """ & codeOf("flake.nim", "grow") & """
 
-`touched` is the first rule, the average is the second. The line that starts with `f.water = where(f.far` keeps the air damp at the edge: it gives the outermost tiles their water back at every step. `ring` says which weather the crystal is in, from how far its tips have reached (`f.reach`).
+`f` is the crystal: `f.water` is the floor, and `f.far` the distances from above. `touched` is the first rule, the average is the second. The line that starts with `f.water = where(f.far` keeps the air damp at the edge: it gives the outermost tiles their water back at every step. `ring` says which weather the crystal is in, from how far its tips have reached (`f.reach`).
+
+At the start (`seedIn`), the tile in the middle holds one unit of water, so it is ice, and every other tile holds the damp air of the first weather. Then `grow` is called until the tips are near the edge:
+
+""" & codeOf("flake.nim", "grown") & """
 
 ### The weather
 
@@ -472,7 +481,7 @@ nbCode:
 nbText: """
 ### The same crystal in Python
 
-NumPy grew five of these crystals with the same steps. The page compares them now, as it is built:
+NumPy grew five of these crystals with the same steps. The page compares them now, as it is built. It also grows one for twenty steps on the tape, the toy backend that records:
 """
 
 nbCode:

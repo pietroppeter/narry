@@ -20,7 +20,7 @@ let
 
 proc kernel(): string =
   let source = readFile(here / "deep.wgsl")
-  "\nThe kernel, in `deep.wgsl`:\n\n```wgsl\n" & source[source.find("@compute") .. ^1].strip & "\n```\n"
+  "\nThe kernel, in `deep.wgsl`. It is written in WGSL, the language in which a web page gives programs to a GPU, and the other code in the text of this post is Nim:\n\n```wgsl\n" & source[source.find("@compute") .. ^1].strip & "\n```\n"
 
 proc small(x: float): string =
   ## 1.6e-26 as 1.6 × 10⁻²⁶.
@@ -50,6 +50,7 @@ nbText: &"""
 - **A zoom ends when the numbers run out of digits**, not when the set does. On a phone's screen a `float32` ends about {insertSep($int(round(ends32 / 1000)) & "000", ',')} times closer than the whole map, and a `float64` about {power(ends64)} times.
 - **There is a way around it.** Follow one point with many digits, and every other point as a small distance from that one. Then `float32` is enough for a picture {power(closest)} times closer, which *The deepest* shows.
 - With narry, our array library for Nim, both are a few lines: a wall of 266 Julia sets is one array with four axes, and the way around is a loop of seven lines.
+- **The explorer itself is not drawn with narry.** Its pictures come from a kernel, a small program that the GPU runs once for each pixel, which we wrote by hand. [The end of the post](#what-this-taught-narry) says why.
 
 ## Explore it
 
@@ -63,7 +64,7 @@ nbInteractive("atlas", stillAtlas(), """
 nbHowMade """
 **1. One path with many digits.** Each time the picture moves, the point in its middle is followed with 168 binary digits after the point (`digits.nim` has these numbers, `follow` in `deep.nim` the path). The path is then sent to the GPU as ordinary `float32` numbers.
 
-**2. All the other points on the GPU.** A kernel, a small program that the GPU runs once for each pixel, follows the pixel as a small distance from that path, and answers with three things: how many turns it stayed, how far it is from the set, and which way is uphill, that is, the way in which points leave sooner. It works in strips of a few rows, so that a finger that moves again can stop it. A quick, coarse picture comes first and the fine one after a short rest.
+**2. All the other points on the GPU.** The kernel follows each pixel as a small distance from that path, and answers with three things: how many turns it stayed, how far it is from the set, and which way is uphill, that is, the way in which points leave sooner. It works in strips of a few rows, so that a finger that moves again can stop it. A quick, coarse picture comes first and the fine one after a short rest.
 
 **3. While your finger moves**, the last picture is moved and stretched, as a map does. Meanwhile the quick, coarse pictures are made one after the other, and each takes the place of the last when it is ready.
 
@@ -82,6 +83,15 @@ Three things to try:
 1. Drag the map slowly from its middle out over the edge. The Julia set in the corner gets thinner, and at the edge it falls to pieces.
 2. Press *Rabbit*, then *Show the path*. The Julia set is called Douady's rabbit: round rooms, which touch at single points, the joints. The path goes round three places for ever, and that is why three rooms meet at every joint.
 3. Press *The deepest*. That small black shape is a whole Mandelbrot set.
+
+The pictures of this post are made in different ways:
+
+| picture | made by | numbers |
+|---|---|---|
+| The explorer | our kernel, on your GPU, while you move it (Nim loops on the processor in a browser without WebGPU) | `float32` on the GPU, `float64` on the processor |
+| The wall of Julia sets | narry's arrays, on a processor, before the post was published | `float64` |
+| *Twins* and *The deepest*, as still pictures | loops in plain Nim, on a processor, before the post was published | `float64` |
+| The three pictures with a slider | loops in plain Nim, in your browser, at each move of the slider | `float32` and `float64` |
 
 ## What the good explorers do
 
@@ -134,7 +144,7 @@ In a Julia set, 0 is a special beginning. It is the only one that no other begin
 
 There is nothing in between. And "the path from 0 stays" is what puts `c` in the Mandelbrot set. So the black part of the map is exactly the points whose Julia set is in one piece. This is what the line under the explorer says, and it works it out from the path of the point in the ring. It can follow only so many turns, so very close to the edge it may only say that the path has neither left nor settled.
 
-Here is the map drawn with nothing but Julia sets, one for each of 14 by 19 points. The procedure `wall`, shown under the picture, computes them all at once:
+Here is the map drawn with nothing but Julia sets, one for each of 14 by 19 points. narry's arrays compute them all at once, in the procedure `wall`, which the fold under the picture shows:
 """
 
 nbSvg(still("wall.jpg", "Julia sets in 14 rows and 19 columns, which together have the shape of the Mandelbrot set", 798, 588),
@@ -209,7 +219,7 @@ With arrays:
 
 `path[at]` is the line to look at. After a while each pixel is at another place of the path, so `at` is a whole picture of positions, and the brackets fetch the right `Z` for every pixel at once.
 
-Around *Twins*, in a window 10⁻²⁰ wide:
+Here it is around *Twins*, in a window 10⁻²⁰ wide. `parseLong` reads a decimal number into one of our own, with 168 binary digits after the point. `follow` repeats the rule `z * z + c` with such numbers, and gives each place of the path rounded to a `float64`. The arrays start from there:
 """
 
 nbCode:
@@ -250,7 +260,7 @@ A wrong picture of this kind looks just as good as a right one, so we asked. The
 {targetsTable()}
 The one wrong point is at *The deepest*, next to the edge of the small set, and it leaves about a hundred turns late. That close to the edge the rounding of a `float64` can be enough to send a path another way.
 
-The explorer's kernel, the small program that the GPU runs once for each pixel, computes in `float32`. `look` does the same with loops on the processor, small distances included, in `float64`. The next table compares the turns that the two count, on 96 by 96 points for each place:
+The explorer's kernel computes in `float32`. `look` does the same with loops on the processor, small distances included, in `float64`. The next table compares the turns that the two count, on 96 by 96 points for each place:
 
 | place | the same turns | within one turn | further apart | one stays, the other leaves |
 |---|---:|---:|---:|---:|

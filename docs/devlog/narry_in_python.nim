@@ -22,7 +22,7 @@ proc short(x: float): string = (if x < 10: formatFloat(x, ffDecimal, 1) else: wh
 let questions = wheels["questions"].getInt
 
 nbText: &"""
-Pietro asked for narry in Python early in the project. [A try-out](../narry-for-python/) showed that it could be done, and scikit-learn, a Python library for machine learning, learned from a Nim array. This step makes the package that people can install: the one that has to be right on a computer we have never seen.
+Pietro, narry's author, asked for narry in Python early in the project. [A try-out](../narry-for-python/) showed that it could be done, and scikit-learn, a Python library for machine learning, learned from a Nim array. This step makes the package that people can install: the one that has to be right on a computer we have never seen.
 
 ## In short
 
@@ -62,14 +62,14 @@ nbMermaid("""flowchart TD
   D --> L["narry"]""", "What a sum goes through. The *door* is the Nim code that finds a function by its name. All the arithmetic is in the last box.")
 
 nbText: """
-The C part has twelve functions, and one does nearly everything. It takes the *name* of a function and the arrays:
+The C part has twelve functions, and one does nearly everything. It takes the *name* of a function and the arrays. The code from here on is Nim, and `cint` and `cstring` are C's `int` and text:
 
 ```nim
 proc na_call(name: cstring; xs: ptr UncheckedArray[int]; n: cint; params: cstring;
              answers: ptr UncheckedArray[int]; room: cint): cint
 ```
 
-`xs` are the arrays, `params` the other arguments, and the answers are written into `answers`. An array travels as a number, its *handle*: like the ticket of a cloakroom, it says which array you mean, and the array stays in Nim. The other arguments, such as `axis=0`, are written as text in JSON. On the Nim side a long `case` finds the function. Here `x` is the first array, `xs[1]` the second, and `p` the JSON:
+`xs` are the arrays, `params` the other arguments, and the answers are written into `answers`, which has space for `room` of them. An array travels as a number, its *handle*: like the ticket of a cloakroom, it says which array you mean, and the array stays in Nim. When Python throws its side of the array away, it calls another of the twelve, `na_free`, and Nim lets go of the array too. The other arguments, such as `axis=0`, are written as text in JSON. On the Nim side a long `case` finds the function. Here `x` is the first array, `xs[1]` the second, and `p` the JSON:
 
 ```nim
   of "solve": @[solve(x, xs[1])]
@@ -84,7 +84,7 @@ A *thread* is a part of a program that runs beside the others. narry was written
 
 For most of its life Python hid this problem, because it has a lock of its own that lets one thread run at a time. But `ctypes` lets go of that lock during a call, on purpose, so that a long calculation does not stop the others. And since version 3.13 there is a Python with no such lock at all, called *free-threaded*.
 
-So the library has a lock too. A thread takes it on the way in and gives it back on the way out. In the code, `body` is the work of the call, and a negative number tells Python that it failed:
+So the library has a lock too. A thread takes it on the way in and gives it back on the way out. During a long calculation, then, other threads that call narry wait, and those that do something else go on. In the code, `body` is the work of the call, and a negative number tells Python that it failed:
 
 ```nim
 template turn(body: untyped): cint =
@@ -102,7 +102,7 @@ There was another way. Counting with *atomic* numbers, which the processor chang
 
 ### Two locks can wait for each other
 
-One case needs more care. When narry [lends an array](../the-last-names/) to NumPy with no copy, NumPy tells narry when it has finished. It does so whenever Python throws NumPy's array away, and at that moment it holds *Python's* lock. If it then waited for ours, while another thread is inside narry, this could happen:
+One case needs more care. When narry [lends an array](../the-last-names/) to NumPy with no copy, it goes through DLPack, a format that array libraries agree on for sharing memory, and NumPy tells narry when it has finished. It does so whenever Python throws NumPy's array away, and at that moment it holds *Python's* lock. If it then waited for ours, while another thread is inside narry, this could happen:
 """
 
 nbMermaid("""sequenceDiagram
@@ -132,7 +132,7 @@ The test for this has eight threads that share one table. They read parts of it,
 """
 
 nbText: &"""
-narry is compared with NumPy by a *referee*: files of calls with the answers NumPy gave. Until now only Nim read them. A small reader in Python now asks the same questions through the package, all those that the package can answer: {insertSep($questions, ',')} in {wheels["files"].getInt} files.
+narry is compared with NumPy by a *referee*: files of calls with the answers NumPy gave. Until now only Nim read them. A small reader in Python (`reader.py` and `test_values.py`, in [`python/tests`](https://github.com/pietroppeter/narry/tree/main/python/tests)) now asks the same questions through the package, all those that the package can answer: {insertSep($questions, ',')} in {wheels["files"].getInt} files.
 
 We expected them to pass, because the arithmetic is the same. They did not, and every mistake was in the thin layer, where the try-out had been written quickly. Not every row of this table comes from the referee's files. They hold only calls that have an answer, so not `x + 300`, which must fail, and none with two lists of positions and a `:` between them. Tests written for the package ask those two:
 
@@ -178,7 +178,7 @@ block:
   let large = speed["fits"][2]
   proc ms(x: JsonNode; whose: string): string = short(x[whose].getFloat / 1000)
   nbText: &"""
-A µs is a millionth of a second, and less is better. Both ran on one thread of the machine in the cloud where we work.
+A µs is a millionth of a second, and less is better. Both ran on one thread of the machine in the cloud where we work, before this page was built, and each time is the shortest of several rounds.
 
 The calls in the table take narry from {us(10, "exp(x)", "narry").short} to about {us(10, "x + 1", "narry").short} µs with ten numbers, and nearly all of it is the way there and back, not the computing. The call goes through Python, C and often JSON, where NumPy's goes through C alone. So with ten numbers `x + x` is about ten times faster in NumPy, and `x[1:5]`, which computes nothing, about a hundred times. With a million numbers to compute the cost of the call no longer shows: a sum takes the same time in both. `exp` is slower there for another reason, which is that NumPy computes `exp` for several numbers at a time, with special instructions of the processor, and narry for one.
 

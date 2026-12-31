@@ -10,7 +10,8 @@ nb.usePost()
 nb.builtWith("tools/nimony.sh", "The script that downloads the pinned Nimony, or builds it.")
 
 let data = docsDir / "devlog" / "data" / "narry_on_nimony_6"
-let speed = parseFile(data / "speed.json")["rows"]
+let speedFile = parseFile(data / "speed.json")
+let speed = speedFile["rows"]
 proc ratios(size, now, before: int): seq[float] =
   ## For each case at this size: its time in column `now` as a multiple of its time in column `before`.
   for r in speed:
@@ -92,7 +93,8 @@ Nimony 6.0.0 also corrects many errors: the announcement counts over 600 bugs fi
 ## The differences are all still there
 
 `reference/differences/` holds small programs, each of which shows one place where Nim 2 and Nimony do not do the same. `tools/differences.nim` runs them with both compilers and compares what they
-print, or the error, with the answer noted at the top of each program (the post [A fresh Nimony, and fifty questions for two compilers](../a-fresh-nimony/) tells why). On 6.0.0 it found two answers changed, and in both only a line number in an error message had moved.
+print, or the error, with the answer noted at the top of each program (the post [A fresh Nimony, and fifty questions for two compilers](../a-fresh-nimony/) tells why). On 6.0.0 it found two answers changed, and in both only a line number in an error message had moved. One of the programs whose answer did not change, for example, prints `1/3` as a `float`: Nim 2 gives 0.3333333333333333, and
+Nimony gives 0.3333333432674408, because it divides in 32 bits.
 
 So the code that narry has because of these differences stays. The page [Upstream debt](../../upstream/) lists what Nimony and other projects could change to let us remove each piece.
 
@@ -100,14 +102,14 @@ So the code that narry has because of these differences stays. The page [Upstrea
 
 Nim 2 writes C, and a C compiler makes the program from it. The command `nimony c` works the same way. The command `nimony n` writes the machine code itself, and the announcement presents it as one of the main
 features of Nimony. With the old pin it could not build narry: Nimony's assembler stopped with an error on one of narry's procedures, `rowsScattered`, which writes numbers at a list of positions. With 6.0.0 it builds
-narry, and all the tests pass. This command builds and runs a program, `hello.nim`, that uses narry from the folder `narry`:
+narry, and all the tests pass. This command builds and runs a program of yours, here called `hello.nim`, that uses narry from the folder `narry`:
 
 ```sh
 nimony n -r --path:narry/src hello.nim
 ```
 
-The table compares the two ways on narry's tests and on a small program, in seconds, so lower is better. Nothing was compiled before, so each build includes Nimony's own library. We measured each time once, without `-d:release`, the option for a faster program.
-"""
+The table compares the two ways on narry's tests and on a small program, in seconds, so lower is better. Nothing was compiled before, so each build includes Nimony's own library. We measured each time once, without `-d:release`, the option for a faster program. Except for GitHub's machines, all the times of this post were taken before the page was built, on one machine:
+""" & speedFile["machine"].getStr & ".\n"
 
 block:
   type Row = object
@@ -134,7 +136,7 @@ GitHub's machines now also run narry's tests with `nimony n` at each change of n
 Most pages of this site that run narry run it as JavaScript, which Nim 2 writes. Nimony can write JavaScript too (`nimony j`), and [WebAssembly](https://webassembly.org) (`nimony w`), a compact code that every browser runs.
 WebAssembly has integers of 64 bits and floats of 32 bits. The ordinary numbers of JavaScript are all floats of 64 bits, so narry has extra code to give the right answers for the other types.
 
-Nimony cannot compile narry to either of the two as it is. On Nimony narry calls one macro, code that writes code while the program is compiled, and for that it imports the module `std/macros`. Only the compiler needs that module, but Nimony compiles it for the web page as well, and stops there, because the module uses
+Nimony cannot compile narry to either of the two as it is. On Nimony narry calls one macro, code that writes code while the program is compiled. It writes the procedures that choose between narry's backends, the parts that hold the numbers and compute. For that it imports the module `std/macros`. Only the compiler needs that module, but Nimony compiles it for the web page as well, and stops there, because the module uses
 functions of an operating system that a web page does not have. A program with `import std/macros` as its only line shows the error.
 
 To see whether the rest of narry works, we took a copy of narry and put the code that the macro writes in the place of its call. Then {passInPage} of the {web.len} test files compile and pass, the same ones in Nimony's WebAssembly and in Nimony's JavaScript. They ran in Node, not in a browser.

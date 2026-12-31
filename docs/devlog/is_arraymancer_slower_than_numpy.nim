@@ -51,7 +51,7 @@ let shares = parseFile(here / "share.json")["share"]
 proc part(program, whose: string): int = int(round(100 * shares[program][whose].getFloat))
 
 nbNote &"""
-Pietro, who started narry, asked whether narry's interface is at fault, or the benchmark, because he expected Arraymancer to be the faster one. In short:
+Pietro, who started narry, the array library for Nim that this site is about, asked whether narry's interface is at fault, or the benchmark, because he expected Arraymancer to be the faster one. In short:
 
 1. **By itself, Arraymancer keeps up with NumPy, except in two of our programs.** We wrote twelve of our fourteen programs again with Arraymancer and without narry. On one core the typical one (the geometric mean of the twelve) takes {typical("plain")} times NumPy's time when it is written as in NumPy, one operation after another. It takes
 {typical("plain fused")} when it has one loop for each whole formula, as Arraymancer's documentation advises, {typical("plain four fused")} if it may also use four cores, and {typical("four fused")} with faster compiler flags on top. The two programs in which Arraymancer is far behind are a sort and a game of life.
@@ -63,7 +63,7 @@ Pietro, who started narry, asked whether narry's interface is at fault, or the b
 nbText: """
 ## What the 1.6 on our home page is
 
-[Arraymancer](https://github.com/mratsim/Arraymancer) is the best known array library of Nim. narry, the array library this site is about, can keep its arrays in Arraymancer's arrays, which are called tensors: this is the *Arraymancer backend*. A program written with narry then runs on it without an edit.
+[Arraymancer](https://github.com/mratsim/Arraymancer) is the best known array library of Nim. narry can keep its arrays in Arraymancer's arrays, which are called tensors: this is the *Arraymancer backend*. A program written with narry then runs on it without an edit.
 
 The home page of narry shows fourteen small programs, each timed beside the same program in NumPy: a game of life, a sort, a step of k-means, a formula over a million numbers. For *the typical program* we divide our time by NumPy's, for
 each program, and take the mean of the ratios (the geometric mean, in which twice as fast and twice as slow cancel out). Below 1, we are faster. On the home page this number was 1.6 with the Arraymancer backend on one core, and 1.25 without it. So Pietro asked why.
@@ -75,7 +75,7 @@ differences below mean nothing. For single operations, such as one `exp`, and fo
 
 A benchmark of Arraymancer has to run Arraymancer. So we wrote twelve of the programs again without narry, in two ways. (It has no Fourier transform for the spectrogram, and we did not write the optimiser that the other missing program, a logistic regression, needs.)
 
-The first way is the one of NumPy, one operation after another:
+The first way is the one of NumPy, one operation after another. This is one long formula in Nim, with Arraymancer:
 
 ```nim
 mean(exp(-0.5 * square((x -. 0.1) / 0.7)) / 1.7546)
@@ -107,7 +107,7 @@ what is built on them. Arraymancer uses them for most large loops, though not fo
 ## What our benchmark measured
 
 With narry's backend it is another story. The backend gives Arraymancer the operations that go number by number and the products of tables. The rest is done by narry's own code: sorting, sums, shifting, systems of equations, Fourier transforms, whole numbers of 32 bits. Arraymancer lacks some of these, and others it does
-in a way that gives other digits than NumPy. We put a stopwatch around each side, and this is who did the work:
+in a way that gives other digits than NumPy. We put a stopwatch around each side, in a copy of the backend: one adds up the time inside Arraymancer's loops and its product, the other the time inside narry's code that the backend calls. This is who did the work:
 
 | Program | Arraymancer's code | narry's code, called by the backend |
 |---|---:|---:|
@@ -136,7 +136,7 @@ So even here Arraymancer can do more alone. Three things are not available to ou
 
 ## What was wrong in our interface
 
-Looking for the reasons we found three mistakes, all of them ours to avoid. The times are those of narry's programs on this backend.
+Looking for the reasons we found three mistakes, all of them ours to avoid. The times are those of narry's programs on this backend. With the mistakes repaired, the typical program takes {typical("bridge mended")} times NumPy's time on one core. With narry's own backend it takes {typical("narry")} in the same measurements.
 
 **Arrays were copied on the way.** Arraymancer does not do all that narry needs, or does it with other answers than NumPy's, so the backend hands some requests to narry's own CPU backend: sorting, shifting, whole numbers of 32 bits, and more. It copied each array into the memory of the
 CPU backend, and the answer back into a tensor. Now the CPU backend reads the numbers where the tensor has them, and the memory that it filled with the answer becomes the memory of a new tensor. Nothing is copied, unless the answer shares its memory with another array or is a part of a larger one. The game of life is made of such requests, and went from {ms("bridge", "life")} ms to {ms("bridge mended", "life")}.

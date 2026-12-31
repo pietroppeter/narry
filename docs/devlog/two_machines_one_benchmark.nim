@@ -40,6 +40,11 @@ let share = block:
     if x.group == "elementwise" and x.name in functions: part += change
   int(round(100 * part / whole))
 
+nbText: """
+narry, the array library for Nim that this site is about, is compared here with NumPy on two computers. One program does each operation with narry and another
+does the same with NumPy, on the same numbers. They ran on 25 December 2026, before this page was built, on one thread unless the text says otherwise.
+"""
+
 nbNote(&"""
 - **On a million items narry is even with NumPy on the Mac.** The typical operation takes {typical(mac, million)} times NumPy's time there, and {typical(cloud, million)} times in the cloud.
 - **The mathematical functions are the largest single reason**, {share}% of the change. In the cloud NumPy has loops for the newest Intel instructions, and its `exp`, `sinh` or `asin` are 5 to 14 times faster than ours. On
@@ -52,7 +57,7 @@ nbNote(&"""
 """, nkDone, "What we found")
 
 nbText: &"""
-Pietro had seen, with other libraries, that a cloud machine and his Mac give different results, and asked for the [benchmark](../../benchmark/) of narry on both, and then for both again
+Pietro, narry's author, had seen, with other libraries, that a cloud machine and his Mac give different results, and asked for the [benchmark](../../benchmark/) of narry on both, and then for both again
 with [Arraymancer as a backend](../arraymancer-as-a-backend/). This post compares the two runs. The first run, [Is narry as fast as NumPy?](../as-fast-as-numpy/), says how the timing is done.
 
 | | cloud | Mac |
@@ -68,6 +73,8 @@ The processor and the compiler change together, so when narry gains we cannot al
 ## The two pictures
 
 Each tile is an operation on a million items, by its time beside NumPy's on the same machine: on the left narry is faster, and *even* means within a factor of 1.25.
+Take `a + b`, one line of the [benchmark's code](https://github.com/pietroppeter/narry/blob/main/tools/bench/bench.nim): `put "a + b", n, a + b`.
+Its fastest round on the Mac took {t(mac, "nim", "elementwise", "a + b")} ns an item in narry and {t(mac, "numpy", "elementwise", "a + b")} in NumPy, so its tile stands at {r(mac, "elementwise", "a + b")}, on the left. In the cloud it is {t(cloud, "nim", "elementwise", "a + b")} and {t(cloud, "numpy", "elementwise", "a + b")}: even.
 """
 nbSvg(tiles(cloud, million), &"**The cloud machine**: {cloud.count(million, vFaster)} faster than NumPy, {cloud.count(million, vEven)} even, {cloud.count(million, vSlower)} slower.")
 nbSvg(tiles(mac, million), &"**The Mac**: {mac.count(million, vFaster)} faster, {mac.count(million, vEven)} even, {mac.count(million, vSlower)} slower.")
@@ -76,7 +83,7 @@ Each operation falls in a column by its time over NumPy's; a column is a factor 
 """ & codeOf("docs/benchmarks.nim", "tiles")
 
 nbText: &"""
-narry is compiled here by Nim 2, the Nim of today, and not by Nimony, the new compiler. How many operations are faster · even · slower than in NumPy, and the typical time as a multiple of NumPy's (× 0.5 is half of NumPy's time):
+narry is compiled here by Nim 2, the Nim of today, and not by Nimony, the new compiler. How many operations are faster · even · slower than in NumPy, and the typical time as a multiple of NumPy's (the geometric mean of all the operations; × 0.5 is half of NumPy's time):
 
 | narry on Nim 2 | cloud | Mac |
 |---|---|---|
@@ -89,7 +96,7 @@ Both libraries are faster on the Mac, by different amounts. For the typical oper
 ## The mathematical functions: the machine
 
 This morning's post found that `exp` and its family are slow beside NumPy because NumPy uses the newest vector instructions, which compute several numbers at once: told to leave them out, it is even with us. The Mac is a
-second test, on a processor that does not have those instructions of Intel's. Here is narry's time as a multiple of NumPy's, on a million items, so 5 means that narry takes five times as long (`s`, `a` and `u` are arrays of `float64`):
+second test, on a processor that does not have those instructions of Intel's. Here is narry's time as a multiple of NumPy's, on a million items, so 5 means that narry takes five times as long (`s`, `a` and `u` are arrays of random `float64` numbers: `s` from -2 to 2, `a` from 0.5 to 2, `u` from -0.9 to 0.9):
 
 | | cloud | cloud, NumPy without the newer instructions | Mac |
 |---|---:|---:|---:|
@@ -99,12 +106,12 @@ second test, on a processor that does not have those instructions of Intel's. He
     rows.add &"| `{name}` | " & r(cloud, "elementwise", name) & " | " & r(cloud, "elementwise", name, beside = "numpy sse") & " | " & r(mac, "elementwise", name) & " |\n"
   rows) & &"""
 
-The two last columns nearly agree. The table shows seven of {functions.len} such functions. Together the {functions.len} make {share}% of the change in the typical time, from {typical(cloud, million)} times NumPy's in the cloud to {typical(mac, million)} on the Mac; the rest is spread over many operations. The other operations that work on one item at a time, among them simple arithmetic such as `a + b`, make about a fifth of the change. So for these functions a faster narry on Intel needs vector loops of its own or borrowed ones, and on a Mac NumPy is not ahead.
+The two last columns nearly agree. The table shows seven of {functions.len} such functions. Together the {functions.len} make {share}% of the change in the typical time, from {typical(cloud, million)} times NumPy's in the cloud to {typical(mac, million)} on the Mac (in a geometric mean each operation has its part, and we added up theirs); the rest is spread over many operations. The other operations that work on one item at a time, among them simple arithmetic such as `a + b`, make about a fifth of the change. So for these functions a faster narry on Intel needs vector loops of its own or borrowed ones, and on a Mac NumPy is not ahead.
 
 ## `float32`: ours, and worse on the Mac
 
-Every `float32` result passes through a small procedure that rounds it. Nim 2 puts that procedure in another C file, where the C compiler cannot write it into the loop, so each number waits for a call. We tried the word that mends it, `inline`, on the Mac as well.
-Nanoseconds an item, and for the product, of side 100, for each multiplication and addition:
+Every `float32` result passes through a small procedure that rounds it. Nim 2 puts that procedure in another C file, where the C compiler cannot write it into the loop, so each number waits for a call. We tried the word that mends it, `inline`, on the Mac as well. It goes in the procedure's first line, `proc single*(x: float): float32 {{.inline.}} =`.
+Below, `f` and `g` are arrays of `float32`. Nanoseconds an item, and for the product, of side 100, for each multiplication and addition:
 
 | on the Mac | as it is | with `inline` | NumPy |
 |---|---:|---:|---:|
@@ -153,7 +160,8 @@ NumPy's product is far ahead of both on the Mac, {r(mac, "product", "matmul(s, r
 
 ## Slow on both machines
 
-These are slow on both processors, some more in the cloud, so they are work for us. narry's time as a multiple of NumPy's, on a million items:
+These are slow on both processors, some more in the cloud, so they are work for us. The first run's post has [the reasons](../as-fast-as-numpy/#functions-that-make-more-than-they-need) for five of them, such as `round` and `repeat`. narry's time as a multiple of NumPy's, on a million items
+(`no` and `yes` are masks that are false and true everywhere, `m` is a mask, `z` holds complex numbers):
 
 | | cloud | Mac |
 |---|---:|---:|

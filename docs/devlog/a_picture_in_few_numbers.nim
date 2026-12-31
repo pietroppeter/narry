@@ -52,7 +52,7 @@ outer products, and add them up pixel by pixel. You get this:
 
 nbInteractive("sums", firstPanel(), &"""
 **Move the slider**, and change the picture with the buttons. Under the sum, the last simple picture that was added, with its column on the left and its row on top, and what
-is still missing. In those two, middle grey is zero, lighter is more and darker is less than zero. All of it is computed in your browser by narry, the array library for Nim that this site is about.
+is still missing. In those two, middle grey is zero, lighter is more and darker is less than zero. All of it is computed in your browser by narry, the array library for Nim that this site is about. It draws the pictures too: the bay comes from formulas for the brightness of the sky, the line of the hills, the water and the lighthouse.
 """)
 
 nbHowMade """
@@ -121,7 +121,7 @@ nbCode:
 
 nbText: &"""
 `U` holds the columns, `Vh` the rows, and `S` a weight for each pair, the largest first. All columns and rows have length one, so the weight says how strong a part is. The first weighs
-{g(toFloat(bayParts.weights[0]))} and the eighth {g(toFloat(bayParts.weights[7]))}. The slider keeps the first *k* parts, and a matrix product, `∙`, multiplies and adds them in one step. Here `columns` is `U` with the weights multiplied in, and `rows` is `Vh`:
+{g(toFloat(bayParts.weights[0]))} and the eighth {g(toFloat(bayParts.weights[7]))}. The slider keeps the first *k* parts, and a matrix product, `∙`, multiplies and adds them in one step. `Parts` is our type for a picture taken apart. Its `columns` is `U` with the weights multiplied in, and `rows` is `Vh`:
 {codeOf("parts.nim", "first")}
 
 ## How to find the first part yourself
@@ -140,7 +140,7 @@ proc roundsAway(rounds: int): string =
   if x < 1e-6: "less than a millionth" else: formatFloat(x, ffDecimal, 4)
 nbText: &"""
 How far that is from the first part that `svd` gives, in greys of 256: after one round {roundsAway(1)}, after two {roundsAway(2)}, after three {roundsAway(3)}, after
-ten {roundsAway(10)}. The second part is the first part of what is then still missing, and so on. That is what the picture *Still missing* is for: each
+ten {roundsAway(10)}. The second part is the first part of what is then still missing, and so on. (narry's `svd` finds all the parts together, by another way: [How one is found](../qr-eigenvalues-and-singular-values/#how-one-is-found).) That is what the picture *Still missing* is for: each
 move of the slider takes out of it the one simple picture that helps most.
 
 You could fear that being greedy costs something: that the best three parts are not the best one, plus the next best, plus the next. They are. No sum of three columns times rows,

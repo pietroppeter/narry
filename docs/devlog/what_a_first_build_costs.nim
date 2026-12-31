@@ -81,7 +81,7 @@ nbText: &"""
 Pietro asked three things on 25 December: what the bridge to another library costs, whether narry can be a static library, and whether build times deserve an article. The step on the [roadmap](../../roadmap/) called *The backend
 behind a C ABI* had all three in it. This is that article, and what was built on the way.
 
-The program is this one:
+narry is an array library for Nim, and a program compiles it from source together with its own code. So whoever builds a first program waits for narry's loops to compile. The program we timed makes a small matrix, and prints its product with itself (`∙` is the matrix product) and its sum:
 
 ```nim
 import narry
@@ -90,6 +90,8 @@ let x = asarray(@[@[1.0, 2.0], @[3.0, 4.0]])
 echo x ∙ x
 echo sum(x)
 ```
+
+`measure.py` built it before this page was written, on one machine in the cloud with {measured["machine"]["cores"].getInt} cores ({measured["machine"]["cpu"].getStr}), with narry as it was and as it is now. Each build was run three times, and the middle time counts.
 
 ## What happens in a build
 
@@ -126,7 +128,7 @@ The cure is dull: more files. The loops moved to modules of their own, by family
 
 All the files together take the C compiler {s(all(fresh))} seconds, and {s(all(old))} before. The work is much the same. It is only that four cores can now share it.
 
-One thing to watch: a generic procedure, one with a `[T]`, is compiled in the file that *calls* it. So what a file hands to the others has to be a procedure without a `[T]`, or the loops go back where they came from. This is such a procedure, from the file for sums, products and largest numbers. It has no `[T]`: it looks at the dtype, and calls the generic loops from inside its own file:
+One thing to watch: a generic procedure, one with a `[T]`, is compiled in the file that *calls* it. So what a file hands to the others has to be a procedure without a `[T]`, or the loops go back where they came from. This is such a procedure, from the file for sums, products and largest numbers. It has no `[T]`: it looks at the dtype, and calls the generic loops from inside its own file. `op` is the reduction, such as `rSum` for a sum. `x` holds the numbers and `o` the answer. A `Walk` says in which order to visit the items, and a `Gather` which of them to bring together in a row first:
 
 """ & codeOf("folds_that_day.nim", "foldNumbers") & &"""
 
@@ -165,6 +167,8 @@ In the tables *release* is a build with `-d:release` and *debug* one without. Th
 The other way not to wait is to compile the loops once and never again. A **static library** is a file of machine code that the linker copies into your program. [Decision 0003](../../decisions/), one of the numbered records of the choices made for narry, has asked for one since the first day, reached through C, because C is what every language can
 call, and because a library made by Nim 2 can then serve a program made by Nimony.
 
+These commands build it, in a checkout of narry, and link a program to it:
+
 ```sh
 nim r tools/library.nim
 nim c -d:release -d:narryLibrary=$PWD/build/libnarry.a myprogram.nim
@@ -183,7 +187,7 @@ The program does not change. The first command takes {s(measured["library releas
 ### Where to cut
 
 Everything above the backend stays in the program: the functions of the Array API standard, which narry follows, the brackets, the operators, which dtype two arrays become. All of that ends in a few requests to a backend, such as *add these two*, *sum over these axes*, *read this in another shape*. Those requests are the C interface, one function
-for each. This is the whole of `narry_binary`, the function that adds two arrays. It does every other operation on two arrays too: `op` is the number of the operation. `turn` lets one thread in at a time and keeps the message of an error. A `Handle` is how the program names an array of the library: `at` finds the array of a handle, and `give` makes a handle for the answer.
+for each. This is the whole of `narry_binary`, the function that adds two arrays. It does every other operation on two arrays too: `op` is the number of the operation. `turn` lets one thread in at a time and keeps the message of an error. A `Handle` is how the program names an array of the library: `at` finds the array of a handle, and `give` makes a handle for the answer. `api` stands for the settings that let C call the function.
 
 """ & codeOf("capi_that_day.nim", "turn", "narry_binary") & &"""
 
@@ -258,7 +262,7 @@ nbText: &"""
 - On Linux, with gcc 13: the suite from source on Nim, Nimony and JavaScript; the suite with the library on Nim and on Nimony; a C program, also under valgrind; and the suite with two other backends in place of the CPU one: Arraymancer, another array library for Nim, and one written outside narry's source, as a user would.
 - **macOS was not tried.** The tool has the commands for it. **Windows is not there**: hiding the names needs another tool.
 - **On Nimony two things differ with the library.** The mathematical functions are then those of C, so the last digit of an `exp` can be another one than Nimony's own. And `oneLoop()`, which on Nimony makes one loop of a whole formula, does nothing: its loop would use Nimony's functions beside the library's, and last digits would change.
-- **The times are of one machine**, in the cloud: {measured["machine"]["cores"].getInt} cores, {measured["machine"]["cpu"].getStr}. Each build was run three times, and the middle one counts. `measure.py` and `bridge.py` do it all.
+- **The times are of the one machine** named at the start. `measure.py` timed the builds, and `bridge.py` the calls.
 
 ## What this changes for narry
 

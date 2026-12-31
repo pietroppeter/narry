@@ -39,6 +39,8 @@ nbText: """
 A polynomial with the roots 1, 2, 3 and so on up to 20 looks like the easiest one in the world to solve. In front of x¹⁹ it has the number −210. Make that
 −210.00000012, and half of the roots are no longer on the line of the real numbers: they have become complex. James Wilkinson, who found this on one of the first computers, called it "the most traumatic
 experience in my career as a numerical analyst".
+
+The figure makes the change and shows where the roots go. They are computed in your browser, while you read, by [narry](../../), the array library for Nim that this page is written with, compiled to JavaScript. The figure's program makes a table from the coefficients, whose eigenvalues are the roots, and `eigvals`, narry's function for eigenvalues, finds them.
 """
 
 nbInteractive("roots", firstPanel(), """
@@ -67,7 +69,7 @@ nbNote(&"""
 - **The roots of a polynomial can hang by a thread though they stand far apart.** The first pair runs into each other after a change of {meetsUp.by * 1e10:.1f} ten-billionths in the coefficient −210.
 - **It is not the spacing.** The same twenty steps moved to lie around zero hold still: Wilkinson's change moves the farthest root by {tenth(around)}. With the roots from 1 to 20 it is {short(farFor(oneToTwenty), 1)}, almost three times the distance between two neighbours.
 - **The numbers 1 to 20 are not the reason either.** They can also be kept as the eigenvalues of a symmetric table (a matrix that is its own transpose). Change a number of that table, and its twin across the diagonal, and no eigenvalue moves farther than the size of the change.
-- **`eigvals` fails here, silently.** It is the function for eigenvalues in narry, the array library this page is written with. The roots of a polynomial are the eigenvalues of a table made from its coefficients. Given that table as it is, `eigvals` answers 105 twice and eighteen zeros. A step that NumPy takes first, *balancing*, is missing. It is now a step of the
+- **`eigvals` fails here, silently.** Given the table of the coefficients as it is, `eigvals` answers 105 twice and eighteen zeros. A step that NumPy takes first, *balancing*, is missing. The figure does it before it calls `eigvals`. It is now a step of the
   [roadmap](../../roadmap/), the list of what narry will get.
 """, nkDone, "What was found")
 
@@ -80,7 +82,7 @@ A root of a polynomial is a number that makes it zero. You can write one by its 
 nbMath("(x-1)(x-2)(x-3) \\;=\\; x^3 - 6x^2 + 11x - 6", "The same polynomial twice. On the left you can read the roots. On the right you can add it, differentiate it, and usually that is how it comes to you.")
 
 nbText: """
-Multiplying out takes three lines. Each factor makes a copy shifted by one place and takes it away, scaled by the root:
+Multiplying out takes three lines of Nim, the language of the code in this text. Each factor makes a copy shifted by one place and takes it away, scaled by the root:
 
 """ & codeOf("roots.nim", "coefficients")
 
@@ -118,7 +120,7 @@ MATLAB's `roots` works this way, and so does NumPy's.
 Wilkinson worked with Alan Turing on the Pilot ACE at the National Physical Laboratory near London. As Lloyd Trefethen tells it, he found in 1950 that trying to compute the roots failed dramatically, even for some polynomials
 of low degree. The polynomial of this post, by Robert Corless and Leili Rafiee Sevyeri's account, was meant as a simple test for his program.
 
-The machine kept 30 binary digits of a number. For a number near 210 the first digit it has to drop is worth 2⁻²³, about 0.00000012. His change is that digit, −210 becoming −210 − 2⁻²³: to his machine the two were the same number. To the roots they are not. Here is where narry finds the twenty roots after the change:
+The machine kept 30 binary digits of a number. For a number near 210 the first digit it has to drop is worth 2⁻²³, about 0.00000012. His change is that digit, −210 becoming −210 − 2⁻²³: to his machine the two were the same number. To the roots they are not. Here is where narry finds the twenty roots after the change. `nudged` adds the change to one coefficient, and `rootsOf` is `eigvals(balanced(companion(c)))`; `balanced` is explained [further down](#what-eigvals-said-first):
 """
 
 nbCode:
@@ -205,7 +207,7 @@ everything with everything and keeps the eigenvalues:
 
 """ & codeOf("roots.nim", "evenTable") & """
 
-`nudgedTable` adds the change to one number of this table, and to its twin across the diagonal, so that the table stays symmetric. We try Wilkinson's change and two much larger ones:
+`nudgedTable` adds the change to one number of this table, and to its twin across the diagonal, so that the table stays symmetric. We try Wilkinson's change and two much larger ones. `eigvalsh` is `eigvals` for symmetric tables, whose eigenvalues are always real:
 """
 
 nbCode:

@@ -31,6 +31,11 @@ proc code(name: string): string =
   while j < source.len and (source[j].startsWith(" ") or source[j].len == 0): inc j
   "```nim\n" & source[i ..< j].join("\n").strip & "\n```\n"
 
+proc lineOfSecant(k: int): string =
+  ## The array that line `k` of the proof about the slope makes, as proofs.nim has it, without the line in APL.
+  let whole = code("secant").splitLines.filterIt(it.startsWith("  result.add "))[k]
+  whole["  result.add ".len ..< whole.rfind(", \"((")]
+
 proc plain(why: string): string = why.multiReplace(("*", "\\*"), ("~", "\\~"))
   ## A reason, with the signs that Markdown would take for its own.
 
@@ -72,7 +77,8 @@ to miss:
 
 A proof in the lecture is a list of lines. Each line is a program, each gives the same answer as the one above, and
 beside it stands the reason. In [the last quest](../iversons-examples-run-again/) we ran his examples in narry, our array library for Nim. Here we run
-the proofs, on arrays full of random numbers.
+the proofs, on arrays full of random numbers. We wrote each proof again as a procedure in Nim, which makes one narry array for each line, and a program compares every array with the one of
+the line above. That comparison is one *step*. The steps run again each time this page is built.
 
 ## What we found
 
@@ -229,7 +235,9 @@ You do not need to read it all. In this proof `m` is a small table made from `c`
 lists of coefficients and subtracts them. Line 6 subtracts first: `(y*j)-0*j`, which is 1, y, y², y³ minus 1, 0, 0, 0.
 
 We asked each line for the slope at 100 points, for `y` from 1 down to 0.000000000000001, and compared with the true slopes, computed with
-fractions.
+Python's fractions. The three lines that matter are short in narry. In the procedure `secant`, which has all twelve, `polynomials(c, x)` is `c P x`, `zero` is 1, 0, 0, 0, and `divided` is a division:
+""" & "```nim\n" & [0, 4, 5].mapIt("# line " & $(it + 1) & "\n" & lineOfSecant(it)).join("\n") & "\n```\n" & """
+Each makes an array of 100 slopes. The chart shows how wrong they are, computed when the page is built:
 """
 
 nbSvg(errorChart(errors[0], errors[4], errors[5]), &"""The worst error among 100 points; lower is better. To the right the two points come closer. Line 1 (squares, on top) loses about a digit each time the points come ten times closer, until it is wrong by {percent(errors[0][^1])}. Line 5 (squares, in the middle) is better and has the same illness. Line 6 (discs, at the bottom) is right to the last digit everywhere, and so are the six lines after it.""")
@@ -255,7 +263,7 @@ Line 6 is where the formula is cured, and its reason is a plain one: "+.× distr
 two lists of coefficients, before the powers of `x` add a rounding of their own, so it is better. But those lists are sums too, almost equal and already rounded: their first digits cancel, and the rounding weighs more and more in
 what is left. Line 6 subtracts before those two sums are made: what cancels there is `1 - 1`, which is exactly 0. On paper that step does nothing. In a computer it is the whole point.
 
-Lines 10 to 12 have no division left, so there `y` can even be zero. Line 1 then divides zero by zero, and the last line gives the derivative:
+Lines 10 to 12 have no division left, so there `y` can even be zero. Line 1 then divides zero by zero, which gives `nan`, *not a number*, and the last line gives the derivative:
 """
 
 nbCode:
@@ -366,6 +374,7 @@ It found no bug in narry as it is today. It does not replace NumPy's answers, wh
 
 """  & "```text\n" & targets.join("\n") & "\n```\n" & &"""
 
+- The {proofNames.len} proofs and groups of identities, by the names our program gives them: {proofNames.join("; ")}.
 - Two examples whose numbers the lecture prints, and narry gives the same: ten slopes, from the first four lines of the proof above (section 4.9), and a matrix that moves a polynomial by 3 (section 2.4).
 - The floats in the tables are from this page's build, on C: {trials} rounds, numbers between -1 and 1. Another seed changes the percentages a little.
 - The true slopes come from Python's fractions, on the same random numbers: narry's generator draws NumPy's.

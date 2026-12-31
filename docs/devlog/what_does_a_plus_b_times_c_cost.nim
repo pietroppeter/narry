@@ -149,7 +149,8 @@ With a million, each array is 8 MB.
 ## By hand, both ways
 
 Before timing any library, the two ways were written by hand on plain `seq[float]`, so that
-nothing else is in the timing. There are three small loops, each a procedure:
+nothing else is in the timing. This is Nim 2, the usual compiler, which made every number *on C* here that does not name
+Nimony. The machine is a virtual one with an Intel Xeon processor at 2.3 GHz; the compiler's options are under *How it was measured*. There are three small loops, each a procedure:
 """
 
 nbText: code("loops.nim", "proc plusTimes", "proc times", "proc plus(")
@@ -342,8 +343,8 @@ honest about backends: the tests of its functions run on it too, so a function t
 So three toys were written for this post, in `fused.nim`. They are not in the library.
 
 **Recorded, run one item at a time.** `a + b * c` on a `Lazy` computes nothing: it builds a
-small tree, a `+` whose right side is a `*`. Asking for the numbers walks the tree once for
-every item:
+small tree, a `+` whose right side is a `*`. The `kind` of a node of the tree is its operation, or `lkLeaf` for an array of numbers
+(`items`). Asking for the numbers walks the tree once for every item:
 """
 
 nbText: code("fused.nim", "proc valueAt", "proc runPerItem")
@@ -353,7 +354,8 @@ nbText: """
 at most 1024 items, into a small block that belongs to it; then the next 1024. This is how
 [NumExpr](https://github.com/pydata/numexpr) works: "the array operands are split into small
 chunks that easily fit in the cache of the CPU", and "all temporaries and constants in the
-expression are also chunked" (its README; its blocks are of 1024 items too).
+expression are also chunked" (its README; its blocks are of 1024 items too). In the code, `scratch` is the small block of an
+operation, `blockItems` is 1024, and `loopOver` is one plain loop over `n` items for the operation it is given:
 """
 
 nbText: code("fused.nim", "proc runBlock", "proc runInBlocks")
@@ -361,7 +363,7 @@ nbText: code("fused.nim", "proc runBlock", "proc runInBlocks")
 nbText: """
 **Joined when the program is compiled.** A macro reads `fused(a + b * c)` and writes the
 loop: every name `x` becomes `x[i]`. What runs is the loop by hand, because it *is* the loop
-by hand.
+by hand. This is the procedure that changes the names. The rest of the macro, in `fused.nim`, puts its result inside `for i in 0 ..< answer.len: answer[i] = ...`.
 """
 
 nbText: code("fused.nim", "proc indexed")
@@ -382,7 +384,7 @@ expression that is only known when the program runs, and on a million items they
 the loop by hand costs. Their price is on small arrays: on ten items the recorded expression
 takes {whole("fused", "C", ten, "recorded_in_blocks")} ns for the tree and its block,
 against {whole("fused", "C", ten, "by_hand")} by hand; still a quarter of what narry takes
-today. In the browser the blocks are slower than the two loops by hand: {ns(at("fused", browser, million, "recorded_in_blocks"))}
+today. On 1000 items it takes {formatFloat(at("fused", "C", 1000, "recorded_in_blocks"), ffDecimal, 2)} ns an item against {formatFloat(at("fused", "C", 1000, "by_hand"), ffDecimal, 2)}, and on 10,000 it takes {formatFloat(at("fused", "C", 10000, "recorded_in_blocks"), ffDecimal, 2)} against {formatFloat(at("fused", "C", 10000, "by_hand"), ffDecimal, 2)}. In the browser the blocks are slower than the two loops by hand: {ns(at("fused", browser, million, "recorded_in_blocks"))}
 ns an item, against {ns(twoLoopsJs)}, and {ns(at("fused", browser, million, "by_hand"))}
 for one loop. That is still half of what narry takes there. Why the blocks gain less in a browser was not looked into.
 
@@ -500,7 +502,7 @@ nbText: &"""
   computing gives the numbers of the loop by hand, compared before it is timed. The counts
   of copies are counted by the program, with every operand used again afterwards (an operand
   that is not used again is moved, not copied, and the count would be lower). The loops by
-  hand ran on Nim 2 (the usual compiler, which made every number *on C* here that does not name Nimony), on Nimony and on JavaScript.
+  hand ran on Nim 2, on Nimony and on JavaScript.
 - One machine, a virtual one, not quiet. Read the ratios. The fresh memory of a million
   floats is the most machine-dependent number here: another system hands out pages
   differently.

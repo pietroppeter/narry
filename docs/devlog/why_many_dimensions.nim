@@ -93,6 +93,10 @@ This post answers with four things that everybody knows: a picture, a short film
 and the air of a heated room, which is the weather in small. In each, the numbers are the thing itself: how bright a point is, where
 the cone of a loudspeaker is, how warm the air is at one point.
 
+All of them are held and cut by a toy, a small array type written in Nim for *Pictures of an array*, with a few operations added. narry itself could not do it on
+the day of this post: its functions went number by number, and it had no way yet to take a table out of a larger array or to add along an axis. The figures are drawn when the page is built. When you press
+a button, the same Nim code, compiled to JavaScript, takes the part you ask for and draws it again in your browser.
+
 One word first. The same guide warns that *dimension* is used for two things: an array
 that holds three points of a four-dimensional space "has only two axes". So this post says
 **axis** for a direction in which an array can be stepped through, and counts axes.
@@ -157,8 +161,8 @@ Three things to see:
    the third axis.
 
 Seeing one colour alone is the first operation here that gives a whole table out of a larger array: one
-step along the last axis, all of the other two. In Python it is `picture[:, :, 0]`. This post
-uses the toy of *Pictures of an array*, a small array type that is not narry, with a few operations added. There it is `pick`:
+step along the last axis, all of the other two. In Python it is `picture[:, :, 0]`. In
+the toy it is `pick`:
 
 {code("nd.nim", "proc pick")}
 
@@ -224,8 +228,8 @@ is time.
 ## A clip: the fourth axis
 
 The ladybird walks. A film is a picture, then another, then another: eight of them here,
-one column further to the right in each. Eight pictures of one shape are one array with one
-more axis in front.
+one column further to the right in each. Each is made by `over`, as above. Eight pictures of one shape are one array with one
+more axis in front, and `stack` copies them into it.
 """
 
 nbSvg drawShape(film.a.shape, film.axes), "The shape of the clip."
@@ -395,7 +399,8 @@ nbSvg drawShape(air.a.shape, air.axes, "temperatures"), "The shape of the air of
 nbText: &"""
 The numbers come from a rule of a few lines, run when the page is built. It is a toy, not
 physics: the room starts at {coldRoom} degrees, the heater holds {heater}, the window {window}, and at each step
-the air is carried round the loop and mixes a little with what is next to it.
+the air is carried round the loop and mixes a little with what is next to it. In the code, `where` finds a point of the room in the row of numbers, and gives the nearest
+point inside for one that falls outside. `hold` sets the heater and the window back to their temperatures.
 
 {code("scenes.nim", "proc step")}
 """
@@ -481,7 +486,7 @@ the last two axes are a table, but all the tables go one under the other, none s
 The heart of our rule is the code that finds the place of one tile. `g` is how many axes are
 laid out, four at most. `index` is where the item is in the array. `x` and `y` are where its tile goes
 on the page: `gx` and `gy` are the corner of its grid, and `xs` and `ys` say how far from that
-corner each column and each row is. Two loops around this code count the lines (`jl`) and the grids (`jg`):
+corner each column and each row is. Two loops around this code count the lines (`jl`) and the grids (`jg`). `p` lists the steps that are drawn along each axis, and `m` is how many numbers there are in memory:
 """
 
 block:

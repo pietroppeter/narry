@@ -23,6 +23,13 @@ proc counts(b: Bench; n: int): string = &"{b.count(n, vFaster)} · {b.count(n, v
 proc typical(b: Bench; n: int): string = short(benchmarks.typical(b, n))
 proc tried(what, compiler, which: string): string = short(tries[what][compiler][which].getFloat)
 
+nbText: &"""
+The [first run of the benchmark](../as-fast-as-numpy/) of narry, our array library for Nim, found operations that were slow with no good reason, and the [run on a Mac](../two-machines-one-benchmark/) found most of them slow there too. This step went through them. Nothing is borrowed, and no
+program needs an edit.
+
+We ran the benchmark, which times narry's operations and the same ones in NumPy, before the change and after it, both times on {after.data["date"].getStr[8..9]} December and on the cloud machine, an {after.data["cpu"].getStr}. The times are nanoseconds an item, for a million items unless it says otherwise, on Nim 2 with {after.data["cc"].getStr}. From one pass to the next, half of the operations moved by up to {int(round((before.data["spread"]["nim"][0].getFloat - 1) * 100))}% in the first run and {int(round((after.data["spread"]["nim"][0].getFloat - 1) * 100))}% in the second, so a small difference means nothing.
+"""
+
 nbNote(&"""
 - **On a million items the typical operation took {typical(before, million)} times NumPy's time, and takes {typical(after, million)} now**, on the cloud machine. {before.count(million, vSlower)} of the operations were slower than NumPy, and {after.count(million, vSlower)} are.
 - **`round` is {gain("elementwise", "round(s)")} times faster, `repeat` {gain("making", "repeat(a, 3)")}, `conj` {gain("dtypes", "complex128: conj(z)")}, `copysign` {gain("elementwise", "copysign(a, s)")}, a sum of `float32` {gain("dtypes", "float32: sum(f)")}**, and one word did the last.
@@ -32,11 +39,6 @@ nbNote(&"""
 """, nkDone, "What we found")
 
 nbText: &"""
-The [first run of the benchmark](../as-fast-as-numpy/) of narry, our array library for Nim, found operations that were slow with no good reason, and the [run on a Mac](../two-machines-one-benchmark/) found most of them slow there too. This step went through them. Nothing is borrowed, and no
-program needs an edit. This is why each was slow.
-
-The times are nanoseconds an item, for a million items unless it says otherwise, on Nim 2 with gcc.
-
 ## The two pictures
 
 Each tile is an operation on a million items, by its time beside NumPy's: on the left narry is faster.
@@ -92,7 +94,7 @@ nbCode:
   for x in [0.5, 1.5, 2.5, 2.4, 1234.75]:
     echo x, " becomes ", (x + big) - big
 nbText: """
-This works for a positive number. So we put the sign aside first and put it back at the end, and on C the sign is one bit. A number that is already past that size has no fraction and stays as it is.
+This works for a positive number. So we put the sign aside first and put it back at the end, and on C the sign is one bit. A number that is already past that size has no fraction and stays as it is. In the code `wholeFrom` is 2 to the 52, and `withSignOf` puts the sign back:
 
 """ & codeOf("loops_that_day.nim", "roundHalfEven") & &"""
 
@@ -124,7 +126,16 @@ That reads well, and one loop served every dtype. But no item can be written bef
 
 `any` asks whether one of the items is true. We went through all of them, one at a time, even after a yes. To stop at the first yes means a question for each item, and a loop with a way out in the middle is one that a C compiler does not
 do many items at a time. So there are blocks: 128 items are asked without stopping, those that say yes are counted in a byte, and between two blocks we look at the count. A byte holds up to 255, so a block of 128 cannot overflow it, and
-a processor adds sixteen bytes at a time.
+a processor adds sixteen bytes at a time. This is the idea, for `any` on the bools `m`:
+
+```nim
+while at < n:
+  let stop = min(at + 128, n)
+  var yes = 0'u8
+  for i in at ..< stop: yes += uint8(m[i])     # no way out in here
+  if yes > 0: return true
+  at = stop
+```
 
 Here `no` holds only `false`, `yes` only `true`, and `m` some of both:
 
@@ -193,7 +204,7 @@ built, takes the same time as before. This post does not explain the others. The
 - **`max` and `min`**, five times slower than NumPy on the Mac. The loop we tried keeps the eight largest numbers so far, with one comparison for each, and beside them eight others that only remember whether a NaN went by. It is faster with clang, the kind of compiler a Mac has, and slower with gcc, and we do not know why: `max(a)` went from {tried("max(a)", "clang", "before")} to {tried("max(a)", "clang", "after")} ns with the
   first, and from {tried("max(a)", "gcc", "before")} to {tried("max(a)", "gcc", "after")} with the second. The loop for both is still to be found, with a Mac to time it on.
 - **`floor`, `ceil` and `trunc`** in a loop for items in a row: no gain, and `trunc` lost. An Intel processor of before 2008 has no instruction for them. A C compiler that is not told which processors to write for writes for that one too, and does it in several steps.
-- **Sorting, and `exp` and its family**, are the largest gaps left in the cloud. They need another way of sorting, and loops written for the processor's vector instructions, which compute several numbers at once. That is work of another kind. The [matrix product](../../roadmap/) has a step of its own.
+- **Sorting, and `exp` and its family** (`sinh`, `tanh`, `asin`, `log1p` and others), are the largest gaps left in the cloud. They need another way of sorting, and loops written for the processor's vector instructions, which compute several numbers at once. That is work of another kind. The [matrix product](../../roadmap/) has a step of its own.
 
 ## What this changes for narry
 
@@ -203,8 +214,7 @@ built, takes the same time as before. This post does not explain the others. The
 
 ## Sources
 
-- The two runs, `before.json` (this morning's, at commit {before.data["commit"].getStr}) and `after.json` (commit {after.data["commit"].getStr}), on {after.data["cpu"].getStr} with {after.data["cc"].getStr}. Each run times every operation in several passes. Half of the operations moved by less than {int(round((before.data["spread"]["nim"][0].getFloat - 1) * 100))}% from pass to pass in the first run, and by less than {int(round((after.data["spread"]["nim"][0].getFloat - 1) * 100))}% in the second. The times here are the fastest of all passes, and a small difference
-  between the two columns means nothing.
+- The two runs, `before.json` (this morning's, at commit {before.data["commit"].getStr}) and `after.json` (commit {after.data["commit"].getStr}), on the machine named at the top. Each run times every operation in several passes. The times here are the fastest of all passes.
 - `two_builds.sh` times the library before and after with gcc and with clang; `tried.json` has the loops that were left out.
 - The trick with 2 to the 52 is an old one and not ours. We did not look for who wrote it first.
 - `bools.c` has the nine ways to turn a bool around, and the one on bytes.

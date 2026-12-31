@@ -68,7 +68,8 @@ for c in descents.cases:
 
 nbText: """
 A regression is fitted by an optimiser: it looks at a place, is told the height and the slope there, and chooses where to look next, until it is near the lowest
-point. scikit-learn borrows SciPy's, which is called L-BFGS-B. This is ours, on narry. It never calls the function itself: the program reads the next place in `w.x`, computes the height and the slopes there, and hands
+point. scikit-learn borrows SciPy's, which is called L-BFGS-B. This is ours, a program written with narry, our array library for Nim: the coefficients, the slopes and the steps it remembers are narry arrays.
+narry is the first step of an experiment, how much of SciPy and scikit-learn can be written in Nim, so we wrote the optimiser in Nim too. The method, L-BFGS, is by [Jorge Nocedal and Dong Liu](../how-an-optimiser-stops/). Our optimiser never calls the function itself: the program reads the next place in `w.x`, computes the height and the slopes there, and hands
 them to `tell`.
 """
 
@@ -94,7 +95,7 @@ nbNote(&"""
   test functions and eighteen fits (nine regressions, each at two tolerances), the steps are as many as SciPy's or scikit-learn's every time, on Nim, on Nimony (the second compiler that narry is written for) and in JavaScript.
 - **The nine regressions of scikit-learn end within a millionth of a millionth of its coefficients.** The limit [we had proposed](../how-an-optimiser-stops/) was much wider, a millionth.
 - **SciPy can stop halfway and report success**, when the function has no number somewhere: it is infinite there, or NaN. Ours turns back and arrives.
-- **A step costs about what SciPy's does**: {int(round(onC["coefficients 650"]))} µs against {int(round(ofScipy["coefficients 650"]))} for 650 coefficients.
+- **A step costs about what SciPy's does**: {int(round(onC["coefficients 650"]))} µs against {int(round(ofScipy["coefficients 650"]))} for 650 coefficients, on one core of an Intel Xeon.
 - **The backend that records is {int(round(onC["records 40"] / onC["cpu 40"] / 10) * 10)} times slower here**, in a walk of 40 steps. This is narry's second backend, which writes operations down and computes them when a number is read. At every step it computes the earlier steps again, and a program has no way to say *compute this now*.
 """, nkDone, "What was found")
 
@@ -106,19 +107,22 @@ The post [How an optimiser stops](../how-an-optimiser-stops/) explains the metho
 
 **Which way.** Downhill, corrected by what the last ten steps told about how the ground curves:
 {codeOf("optimize_that_day.nim", "downhill")}
+The first loop goes from the newest step to the oldest and takes out of the gradient the part that each step accounts for. The remembered steps say nothing about the other directions, so the line in the middle guesses one length for all of them. The second loop goes back and puts in, for each step, the length that suits the curve of the ground there.
 Each remembered step is a pair: `s`, the step, and `y`, what it did to the gradient (the array of the slopes). How much the slopes changed along a step says how the ground curves there. The products of the two are kept with them, `sy` for `s ∙ y` and `yy` for `y ∙ y`, since every later step asks for them.
 
 `q = q - ...` makes a new array where `q -= ...` would write into the old one. It is on purpose: the arrays of the backend that records cannot be written to, and this way the same lines
 run on it.
 
 **How far.** The search is given the height and the slope at a place along that direction, and says which length of the step to try next. It is plain numbers with no arrays, a port of SciPy's C.
-When the search is satisfied, usually because the place is low enough and flat enough, the step is taken; when twenty looks have not been enough, the walk goes back to where the step began:
+When the search is satisfied, usually because the place is low enough (the function fell by at least a thousandth of what the slope at the start promises) and flat enough (a slope under nine tenths of the first one), the step is taken; when twenty looks have not been enough, the walk goes back to where the step began:
 {codeOf("optimize_that_day.nim", "giveUp")}
 The draft did not have this part. What an optimiser remembers can be wrong for the ground it has reached. So it forgets everything and tries straight down
 once more, and only if that fails too does it say `stuck`.
 
 **What to do with an answer.** `tell` is the procedure a program calls. It ends with SciPy's rules, in SciPy's order:
 {codeOf("optimize_that_day.nim", "tell")}
+Here `setOut` takes the direction from `downhill` and starts a search along it, and `remember` keeps the step as a pair when the ground curved upwards along it.
+
 The order matters. A fit that arrives exactly at its last permitted step is *out of steps* for SciPy, and so for scikit-learn, which then warns. The draft asked first whether the walk had arrived, so it would
 have reported a success where scikit-learn warns.
 
@@ -166,7 +170,7 @@ calling the function. Ours called it. Now the search ends there by itself.
 
 ## The regressions
 
-The same optimiser, on the nine fits whose answers [we keep from scikit-learn](../two-answers-for-every-fit/), with scikit-learn's settings:
+The same optimiser, on the nine fits whose answers [we keep from scikit-learn](../two-answers-for-every-fit/), with scikit-learn's settings. The height is now the loss, one number that says how badly the coefficients explain the known answers. It and its slopes are computed with narry too, by `lossAndSlope` in `tests/answers.nim`:
 """
 
 block:

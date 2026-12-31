@@ -3,7 +3,7 @@
 
 ## Point
 
-To make a sound artificially here means to keep a description of a recording and throw the recording away. We keep 130 numbers of a walk in the snow, and a program makes new walks from them and from chance.
+To make a sound artificially here means to keep a description of a recording and throw the recording away. We keep 130 numbers of a walk in the snow, and a program written with narry makes new walks from them and from chance.
 
 ## Facts
 

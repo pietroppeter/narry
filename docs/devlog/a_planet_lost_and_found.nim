@@ -60,6 +60,11 @@ the full moon. The other two show where the orbit sends you in December, and wha
 and change *least squares* to *least sizes*: they are two rules for choosing the best orbit, both explained below.
 """)
 
+nbText: """
+Each time you move a dot, your browser fits the orbit again, with the program that this post explains: it is written in Nim and compiled to JavaScript. The tables and the other pictures were computed by the same code when the page was built.
+narry does the arithmetic on arrays, so that many orbits and all the nights are computed in one call. It also solves the least squares and draws the random errors of a later section. The astronomy on top of it was written for this post.
+"""
+
 nbNote(&"""
 - **Six weeks were enough.** Planets move on ellipses, and the ellipse that fits best misses Piazzi's numbers by {f(root(m))}″ (the root of the mean square). Ten months later it is {f(abs(off.along))}° from the place where the planet was
   found: less than two full moons. The circle that fits best is {f(abs(offCircle.along))}° off.
@@ -106,12 +111,12 @@ unknowns: more than enough, if the angles were perfect.
 Going from an orbit to what is seen is the easy direction. The first half of it, where the body is on a given day, is one procedure. Three hundred years of astronomy fit in it, for many orbits and many days at once:
 
 {part("proc along*")}
-In this code `gauss` is a number: the angle, in radians, that the earth moves in a day. Gauss used it as a constant, and it ties the times to the distances.
+In this code `gauss` is a number: the angle, in radians, that the earth moves in a day. Gauss used it as a constant, and it ties the times to the distances. `size` is the length of an arrow, and `expandDims` adds an axis of length 1, so that orbits, nights and the three directions broadcast against each other.
 
 The line in the loop solves Kepler's equation, which links the time to the place on the ellipse. A planet hurries near the sun and dawdles far from it, and no formula gives its place at a given time. So the
 equation is solved by trying: guess, see how far off it is, correct. Eight times is plenty, for all orbits and days together.
 
-The second half is another procedure, `seenFrom`. It subtracts the earth's place from the body's, which leaves an arrow from the earth to the body, and turns that arrow into two angles. Light takes some twenty minutes from Ceres to the earth, so `seenFrom` uses the place where Ceres was when the light left it.
+The second half is another procedure, `seenFrom`. It subtracts the earth's place from the body's, which leaves an arrow from the earth to the body, and turns that arrow into two angles. Light takes some twenty minutes from Ceres to the earth, so `seenFrom` uses the place where Ceres was when the light left it. Its code is in `orbit.nim`, in the fold *Everything else this page was built with* at the end.
 
 ## The orbit that misses least
 
@@ -127,6 +132,8 @@ the misses. Nudge each of the six numbers a little and see how every miss answer
 least, if the slopes stayed as they are. That last part is a system with more equations than unknowns, and `pinv`, the pseudoinverse of the table, times the misses is its least squares answer. narry makes `pinv` from a singular value decomposition, a way to take a table apart that it has had [since yesterday](../qr-eigenvalues-and-singular-values/).
 
 In `bestOrbit`, the branch after `else` is for the other rule, least sizes. It multiplies each miss by a weight, one over the root of its size, so that the square of the product is the size of the miss.
+
+A `Sky` holds the sightings and where the earth was at each. `misses`, also in `orbit.nim`, gives the thirty-eight angles seen minus the computed ones, in seconds of arc, with a row for each orbit. `missesOf` does the same for one orbit.
 
 {part("proc slopes*")}
 {part("proc bestOrbit*")}
@@ -213,7 +220,7 @@ nbHowMade """
 """
 
 nbText: &"""
-How far December spreads can also be computed from the slopes, without random numbers: the standard deviation of its longitude is {f(doubt, 2)}°. The place found is {f(abs(off.along) / doubt)} times that far from ours, so Piazzi's errors alone are a poor excuse. A part comes from the sun. Every sighting is made from the earth, and we know where the earth was from the place of the sun: seen from the sun, the earth is in the opposite direction.
+How far December spreads can also be computed from the slopes, without random numbers, because they say how the orbit moves with each sighting, and how December moves with the orbit. The standard deviation of its longitude is {f(doubt, 2)}°. The place found is {f(abs(off.along) / doubt)} times that far from ours, so Piazzi's errors alone are a poor excuse. A part comes from the sun. Every sighting is made from the earth, and we know where the earth was from the place of the sun: seen from the sun, the earth is in the opposite direction.
 With the sun from a modern formula, in place of the tables of 1801, the same fit is {f(abs(offModern.along), 2)}° off, not {f(abs(off.along), 2)}°. We also leave out the nodding of the earth's axis, the few thousand kilometres between
 Palermo and the middle of the earth, and the pull of the other planets. How much of the rest each of these explains, we did not measure.
 

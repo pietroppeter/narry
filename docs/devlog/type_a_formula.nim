@@ -28,7 +28,9 @@ proc gain(target, text: string): float = ns(target, "each", text) / ns(target, "
 nbText: &"""
 A line such as `sin(x) * cos(y)` gives a number for every place of the plane. Take that number for a height, and the line is a landscape. The figure below draws it while you type.
 
-What came out:
+The figure is a program in Nim, compiled to JavaScript when this page was built, and it runs in your browser, on the processor and not on the GPU. narry, our array library for Nim, computes the heights and the colours. Plain Nim, without narry, reads the line you type.
+
+What came out (the times were measured before, on a computer in the cloud, not on your phone):
 
 - **Nim compiles a program before it runs, and yet the formula you type becomes a function**, with about 300 lines of Nim and nothing to download. They cut the line into a list of small steps.
 - **The list is best read once, with every step done on a whole array.** Reading it again for every point gives the same numbers, and is slower. For about 100,000 points, compiled to C, reading for every point takes {shown(gain("C", valleys))} times as long for a formula of 18 steps. For `sin(x) * cos(y)` it takes {shown(gain("C", "sin(x) * cos(y)"))} times as long, because it also takes every sine and cosine again at every point.
@@ -37,7 +39,7 @@ What came out:
 
 ## Play
 
-Tap the picture to wake it: then one finger moves it, two zoom, and a tap tells the height of a place. The letters are x, y, **r** (how far from the middle), **a** (the angle) and **t** (the time in seconds, which makes the picture move). A multiplication may be left out, so `2x` is fine.
+Tap the picture to wake it: then one finger moves it, two zoom, and a tap tells the height of a place. The letters are x, y, **r** (how far from the middle), **a** (the angle) and **t** (the time in seconds, which makes the picture move). A multiplication may be left out, so `2x` is fine. Under the picture stands how many points it has and how many milliseconds it took.
 """
 
 proc still(): string =
@@ -74,7 +76,7 @@ nbCode:
 nbText: """
 So 2 and x go on the pile, `*` takes both and leaves 2x. Then y, and `sin` takes it and leaves sin(y). Then `+` takes the two that are left. No brackets are needed any more, because the order says it all.
 
-How does the reader know that `*` comes before `+`? From the way its procedures call each other. One, `expression`, reads a sum, and it asks another, `product`, for each of its parts. That one reads a product and asks a third for its factors, down to a letter or a pair of brackets, inside which a new sum begins. So a product is finished before it is added to anything. In the code, `p.on("+")` asks whether the next sign is a plus, `p.step()` goes past it, and `p.put(op)` adds a step to the list:
+The reader first cuts the text into numbers, names and signs. How does it know that `*` comes before `+`? From the way its procedures call each other. One, `expression`, reads a sum, and it asks another, `product`, for each of its parts. That one reads a product and asks a third for its factors, down to a letter or a pair of brackets, inside which a new sum begins. So a product is finished before it is added to anything. In the code, `p.on("+")` asks whether the next sign is a plus, `p.step()` goes past it, and `p.put(op)` adds a step to the list. `p.signed()` reads one factor, with a minus before it if there is one. The branch with `tkNumber` and `tkName` is for `2x`, where a number, a name or a bracket follows with no sign between, and `p.raised()` reads that factor with its power:
 """
 nbText: codeOf("formula.nim", "expression(p: var Parser) =", "product")
 nbText: """
@@ -91,7 +93,9 @@ In a book -x^2 is -(x^2), and so it is here. In a Nim program `-x ^ 2` is `(-x) 
 nbText: """
 ## Read it once, or for every point
 
-Now there is a list of steps and there are a hundred thousand points. Something has to walk through both, and there are two orders. The first reads the list **once**, and does each step for all the points before it goes to the next. The pile then holds arrays:
+Now there is a list of steps and there are a hundred thousand points. Something has to walk through both, and there are two orders. The first reads the list **once**, and does each step for all the points before it goes to the next. The pile then holds arrays.
+
+The figure remembers the middle of the map and its width. From them it makes x, a row with a number for each column of the picture, and y, a column with a number for each row. When your fingers move the map, the middle and the width change, and the heights are computed again. In the code, `twoToOne` and `oneToOne` are the operations that take two numbers from the pile and those that take one. narry can keep and compute its arrays in more than one way, each called a backend, and `backend(x)` is the one that has x:
 """
 nbText: codeOf("ways.nim", "overArrays")
 nbText: """
@@ -123,7 +127,7 @@ Reading the list once is faster in every row, for two reasons.
 
 **The reading is paid once.** To ask *what is this step?* costs more than the addition that follows. Read for every point, that question is asked 1.8 million times for the 18 steps of the long formula. Read once, it is asked 18 times. The cost shows in C: {shown(ns("C", "each"))} ns a point when the list is read for every point, and {shown(ns("C", "known"))} when the same formula is written into the program and there is no list. That is also how narry itself works, and NumPy: a Python program is slow at asking, so it asks once for a whole array.
 
-**Work that would be repeated is done once.** In `sin(x) * cos(y)` the sine depends on x alone. x is a row of 316 numbers, so its sine is taken 316 times and not 99,856, and the same for y. Only the multiplication is done for every point. Nobody planned it: it falls out of broadcasting. In narry, as in NumPy, a row and a column become a table only at the operation that needs both.
+**Work that would be repeated is done once.** In `sin(x) * cos(y)` the sine depends on x alone. x is a row of 316 numbers, so its sine is taken 316 times and not 99,856, and the same for y. Only the multiplication is done for every point. Nobody planned it: it falls out of broadcasting. In narry, as in NumPy, a row and a column become a table only at the operation that needs both. `sin(5a) * r * e^(-r)` gains the least: `r` and `a` need both x and y from the start, so its sine and its exponential are taken at every point in either order.
 
 How good is reading once? We wrote the long formula into the program, where the compiler sees it, and carried it over the points with `vectorize`: that takes {shown(ns("C", "known"))} ns a point in C. The same formula as a list of steps, read once, takes {shown(ns("C", "arrays"))}. **Here a formula that arrives while the program runs loses nothing.** Read once, it also saves some work: x² and y² are taken for 316 numbers each, as the sine was. We did not measure how much of the difference that explains. In JavaScript, which we timed in Node, we also let the engine itself make a function of the text. That one takes {shown(ns("Node", "engine"))} ns, and the list read once {shown(ns("Node", "arrays"))}.
 
@@ -143,11 +147,11 @@ A height is not a picture yet. Four things make it one.
 
 **Nothing.** The root of -1 and the logarithm of -3 are not numbers. There the map stays blank.
 
-First we wrote all of this with arrays, as one does in NumPy: some sixty operations, with a `where` for every choice. Then as a function of three heights, here, to the right and below. In it, `within` keeps a number between two limits, `table` holds the colours, and `here != here` is true only when the height is NaN, not a number:
+First we wrote all of this with arrays, as one does in NumPy: some sixty operations, with a `where` for every choice. Then as a function of three heights, here, to the right and below. In it, `within` keeps a number between two limits, `table` holds the colours, and `here != here` is true only when the height is NaN, not a number. `finite` is false for NaN and for infinity. `relief`, `sunny` and `dark` are constants: how high the highest land stands, how bright flat ground is, and how dark a contour line is. The answer is one number that holds the red, the green and the blue:
 """
 nbText: codeOf("picture.nim", "paint")
 nbText: &"""
-`vectorize(paint(…), here, right, below)` carries it over the picture. If `h` is the table of all the heights, `right` is `h[_ .. ^2, 1 .. _]` (in NumPy `h[:-1, 1:]`), the same heights moved by one. The colours are the same, all of them.
+`vectorize(paint(…), here, right, below)` carries it over the picture. If `h` is the table of all the heights, `right` is `h[_ .. ^2, 1 .. _]` (in NumPy `h[:-1, 1:]`), the same heights moved by one. A few lines of JavaScript in `app.nim` then take each number apart and write its three colours into the canvas of the page. The colours of the two ways are the same, all of them.
 
 | 99,856 colours, in ns each | compiled to C | JavaScript |
 |---|---:|---:|
@@ -181,7 +185,7 @@ The name for this is *aliasing*. It is why a wheel in a film seems to turn backw
 ## What was checked
 """
 nbNote """
-On Nim, on JavaScript and on Nimony (a new compiler for Nim, which narry supports too), `check.nim` reads 40 formulas and asks for 120 heights, and Python gives the same ones, to the last digit or the one before it. 13 lines with a mistake are refused, each with the place of the mistake. 400 formulas made by chance give the same bits read once and read for every point, at 52,000 points. narry can keep and compute its arrays in more than one way, each called a backend. We asked 100 of the 400 again on the backend that records the operations and computes them later, with the same bits. The two ways to paint agree on every colour of 9 landscapes.
+On Nim, on JavaScript and on Nimony (a new compiler for Nim, which narry supports too), `check.nim` reads 40 formulas and asks for 120 heights, and Python gives the same ones, to the last digit or the one before it. 13 lines with a mistake are refused, each with the place of the mistake. 400 formulas made by chance give the same bits read once and read for every point, at 52,000 points. We asked 100 of the 400 again on the backend that records the operations and computes them later, with the same bits. The two ways to paint agree on every colour of 9 landscapes.
 
 In Chromium at the size of an iPhone, with simulated touches: the page still scrolls under a finger until the picture is tapped, one finger moves it, two zoom it, a double tap comes closer, a link brings back its formula and its place.
 """, nkDone, "Checked"

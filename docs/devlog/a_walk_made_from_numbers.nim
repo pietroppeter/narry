@@ -64,6 +64,8 @@ On Freesound there is a lovely [walk in the snow](https://freesound.org/people/s
 - **An ear can still tell, sometimes.** Pietro listened to the first version. It sounded like the same snow, but he told real from made 8 times out of 10. The cracks gave it away, so we measured them better and made them again. [Can you tell?](#can-you-tell)
 - **What you get is not a copy.** Every made walk is new, can go on for ever, and can walk faster.
 
+The sound is computed with narry, our array library for Nim: it gives the random numbers, the Fourier transforms and the sorts. We measured the recording beforehand, with a program in Nim. The same Nim code, compiled to JavaScript, computes the made walks in your browser, which also plays them.
+
 Nothing plays until you press it.
 """
 
@@ -113,13 +115,13 @@ To take apart and put together is an old idea for walks too. Perry Cook, at Prin
 nbText: &"""
 Between two steps there is only wind. The wind is strong at low pitches and weak at high ones, so we listen above 2000 hertz, where the snow stands out. There we find two different things.
 
-**The crush** is long and soft: it swells and dies in half a second. **The cracks** are short and hard: a few thousandths of a second each. To part them, take for each moment the *middle* value of the {31 * 2} thousandths of a second around it. A crack is too short to change a middle value, so it vanishes and the crush stays:
+**The crush** is long and soft: it swells and dies in half a second. **The cracks** are short and hard: a few thousandths of a second each. To part them, take for each moment the *middle* value of the {31 * 2} thousandths of a second around it. A crack is too short to change a middle value, so it vanishes and the crush stays. In Nim, as all the code of this page, with `Array` for narry's arrays:
 """
 
 nbText: codeOf("walk.nim", "typical")
 
 nbText: &"""
-The recording has {steps} steps, one every {formatFloat(recipe.gap, ffDecimal, 2)} seconds, and {cracks} cracks. All the steps, laid over each other, give this:
+We count as a step each top of the crush, at least half a second from the next, and as a crack each moment more than eight times as strong as its middle value. The recording has {steps} steps, one every {formatFloat(recipe.gap, ffDecimal, 2)} seconds, and {cracks} cracks. All the steps, laid over each other, give this:
 """
 
 nbSvg(oneStep(recipe.shape, study["heard"][0]["often"].to(seq[float]), stepFrom, 0.05, crackFrom), """
@@ -134,7 +136,7 @@ nbHowMade """
 """
 
 nbText: """
-Then the **colour** of each layer: how strong each pitch is.
+Then the **colour** of each layer: how strong each pitch is. We measure the wind in the quietest pieces of the recording, the crush in the loudest ones without a crack, with the wind taken away, and the cracks in the pieces around the louder cracks:
 """
 
 nbSvg(colours(["the wind", "the crush", "a crack"], toFloats(centres()[3 .. _]), [colour(0), colour(1), colour(2)]), &"""
@@ -169,7 +171,7 @@ nbCode:
   echo abs(round(replaced(spikes, asarray([1.0, 0.5, 0.25])) * 100.0) / 100.0)
 
 nbText: """
-The spike of 2 became 2, 1, 0.5 and the spike of 1 became 1, 0.5, 0.25. With a spike for each step and the swell as the shape, you have the loudness of a whole walk. A crack is made on its own, and laid where chance puts it. Here is the code, first for a walk and then for one crack. In it the wind is called `air`, `coloured` is the first of the two tools, `onLine` reads a table between its points, and `hiss` keeps only the pitches from 2000 to 11,000 hertz:
+The spike of 2 became 2, 1, 0.5 and the spike of 1 became 1, 0.5, 0.25. With a spike for each step and the swell as the shape, you have the loudness of a whole walk. A crack is made on its own, and laid where chance puts it. Here is the code, first for a walk and then for one crack. In it the wind is called `air`, `coloured` is the first of the two tools, `onLine` reads a table between its points, and `hiss` keeps only the pitches from 2000 to 11,000 hertz. `hertz` gives the pitch of each number of a transform, `moments` the power of each moment of 2 thousandths of a second, and `loudness` turns decibels into the number to multiply a sound by. `r` is the recipe, `rng` the generator of random numbers, and `rate` the 24,000 samples of a second:
 """
 
 nbText: codeOf("walk.nim", "walk", "crackSound")
@@ -204,7 +206,7 @@ So {whole(recipe.grain)} it is, the nearest of those we tried. That is the densi
 
 ### Listen, and correct
 
-The first walk made this way was {one(rounds[0].getFloat)} decibels away from the real one, by the yardstick of the next section: the wind and the knock of the cracks were not right at low pitches, because the layers cover each other when they are measured: what we measure as a crack also holds the wind and the crush of that moment. So the program listens to its own walk, compares it with the real one, and moves the three colours a part of the way. The difference in the quiet moments corrects the wind, the one in the loud moments the crush, and the one in the loudest the cracks. After twelve rounds it was at {one(rounds[rounds.len - 1].getFloat)}.
+The first walk made this way was {one(rounds[0].getFloat)} decibels away from the real one, by the yardstick of the next section: the wind and the knock of the cracks were not right at low pitches, because the layers cover each other when they are measured: what we measure as a crack also holds the wind and the crush of that moment. So the program listens to its own walk, compares it with the real one, and moves the three colours a part of the way. The difference in the quiet moments corrects the wind, the one in the loud moments the crush, and the one in the loudest the cracks. After twelve rounds it was at {one(rounds[rounds.len - 1].getFloat)}. In the code, `real` and `made` are the 28 numbers of the yardstick for the two walks: a row for each octave, and a column each for the quiet, the middle, the loud and the loudest moments.
 """
 
 nbText: codeOf("walk.nim", "corrected")
@@ -273,8 +275,11 @@ nbInteractive("cracks", cracksPanel(firstMade(theFirstRecipe(), randomState(12))
 """)
 
 nbHowMade """
-**1.** `hear` measures the cracks, of the real walk and of a made one. **2.** `crackSound` makes one, and this corrects the recipe:
+**1.** `hear` measures the cracks, of the real walk and of a made one. **2.** `crackSound` makes one, with the numbers of the recipe:
 """ & codeOf("walk.nim", "hear", "crackSound") & """
+
+After each round, each of the ten loudnesses of the cracks changes by six tenths of the difference between what `hear` finds in the real walk and in the made one. If the made cracks are too spiky, the next ones get more clicks, and if they are not spiky enough, fewer. `nudged` corrects the other numbers:
+""" & codeOf("walk.nim", "nudged") & """
 
 **3.** The first version is kept in `first_walk.nim`, with its recipe, and makes the sound of the first button. The numbers of the table come from four minutes of each made walk.
 """
@@ -306,7 +311,7 @@ nbText: &"""
 
 ## What this taught narry
 
-This post is made with narry, our array library for Nim. Nothing changes in `src/`, the library's own code.
+Nothing changes in `src/`, narry's own code.
 
 - **A row of spikes and a shape** describe a whole walk. It is one line with the Fourier transforms.
 - **A yardstick finds only what it is asked about.** By ours the first version was as good as it could be. An ear found the cracks in ten guesses, and only then did we ask the numbers the right question.

@@ -62,13 +62,16 @@ narry is an array library for Nim that follows NumPy. M4 ends phase 3, the *usag
   proof runs below.
 - **No function was missing, and no number was wrong.** We expected this phase to find holes and bugs in the array. The two pieces, {history["examples"].getInt} lines, needed no change in `src/`.
 - **What it found is how the library feels to use**: six awkward lines, all in the first minutes of a program. They have a step on the roadmap now.
-- **It is fast enough to be useful.** Learning to read 1,797 handwritten digits takes {ms("c_after")} ms, and scikit-learn {ms("sklearn")}, on one thread.
+- **It is fast enough to be useful.** Learning to read 1,797 handwritten digits takes {ms("c_after")} ms, and scikit-learn {ms("sklearn")}, both on numbers of 64 bits and on one thread of the same virtual machine, with an Intel Xeon processor at 2.3 GHz.
 - **Two questions are open for Pietro, narry's author,** before the next phase starts. They are [near the end](#what-waits-for-pietro).
 
 ## The proof, run on this page
 
+A *logistic regression* learns from rows whose classes are known, and then tells the class of a new row. It learns in steps: at each step an optimiser changes the coefficients, the weights of the columns, to lower the *loss*, a number that says how wrong the regression still is. Ours has scikit-learn's default optimiser, L-BFGS, and its penalty on the squares of the coefficients.
+The programs themselves are too long for this page. [A logistic regression like scikit-learn's](../a-logistic-regression-like-scikit-learns/) and [Many searches at once](../many-searches-at-once/) explain how they work, and both files are in the fold at the end. Here we only compare their answers with the originals'.
+
 We asked scikit-learn and SciPy for their answers once, and keep them in files, as we do with NumPy's. First the regression: nine fits, on each of narry's two backends, the parts that store the arrays and compute with them. `bkCpu` computes at once. `bkTape` records the operations,
-and computes when a number is read. For each fit the page checks whether it took as many steps as scikit-learn's, and whether it ended at the same coefficients. In the code, `arg` and `given` read the settings and the arrays of a fit from the file, and `answer` and `wanted` read what scikit-learn answered.
+and computes when a number is read. For each fit the page checks whether it took as many steps as scikit-learn's, and whether it ended at the same coefficients. The tables are small, 40 to 60 rows of random numbers in two or three columns, with two or three classes. From fit to fit we changed the strength of the penalty (`alpha`), whether there is an intercept, and the scale of the columns, and one fit is stopped after three steps. `tol` says how flat the loss must be for the fit to stop. In the code, `arg` and `given` read the settings and the arrays of a fit from the file, and `answer` and `wanted` read what scikit-learn answered.
 """
 
 nbCode:
@@ -92,7 +95,7 @@ nbCode:
   for backend in Backend: everyFit(backend)
 
 nbText: """
-Then `findRoot`, beside SciPy's `find_root`. The page runs every case we keep but one, which the caller stops halfway, and compares all ten arrays of each answer: among them the root, the last places around it, how often the function was asked, and why the search
+Then `findRoot`, beside SciPy's `find_root`. It gets two places where the function has opposite signs, and brings them closer until the root between them is known well enough, which the four numbers of `tolerances` decide. It does so for all the items of an array at once. `f` holds the functions that we try it on. The page runs every case we keep but one, which the caller stops halfway, and compares all ten arrays of each answer: among them the root, the last places around it, how often the function was asked, and why the search
 ended.
 """
 
@@ -158,7 +161,7 @@ block:
     steps.add &"| [{s.title}](../{s.post}/) | {s.kind} | {took} |\n"
   nbText: steps & &"""
 
-An agent claims a step before it starts: it writes on the roadmap that the step is its own, so that no other agent takes it. The time runs from the merge of that claim to the merge that finished the step. *Where a fit spends its time* was written in a quarter of an hour; the rest of its time it waited for the tag of version 0.1. The whole phase is
+The code is written by *agents*, sessions of Claude, an AI program. An agent claims a step before it starts: it writes on the roadmap that the step is its own, so that no other agent takes it. The time runs from the merge of that claim to the merge that finished the step. *Where a fit spends its time* was written in a quarter of an hour; the rest of its time it waited for the tag of version 0.1. The whole phase is
 {merges.len} merges in less than four hours, on the morning of 25 December, {claims} of them claims.
 
 The library itself changed four times. `pointsAt` and `blockAt` index an array with two lists of positions. `oneLoop()` computes a whole formula in one loop, on Nimony. The third change is version 0.1. The fourth came from measuring a fit: faster loops on `float64` in a

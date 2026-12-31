@@ -70,7 +70,7 @@ proc places(p: Picked): Array {.canFail.} =
   ## `places` of brackets.nim as it was when this post was written (commit 9bbabae); it has changed since.
 
 nbText: &"""
-An array can now stand between the brackets of another: a mask of bools, or a list of positions.
+narry is an array library for Nim. An array can now stand between the brackets of another: a mask of bools, or a list of positions.
 The research post [An array between the brackets](../indexing-with-masks/) said what each should
 mean, and this step builds it. It also builds the ellipsis, `…`, which stands for every axis that is not named (NumPy's `...`).
 
@@ -170,7 +170,8 @@ In the version of Nimony that we use, a macro is not safe in a library: the code
 so two modules that are compiled at the same time can get each other's code (the page [Nim 2 and Nimony](../../two-compilers/)
 says more). So there it is a **plugin**: a small program that the compiler runs, which gets a
 piece of the program and gives back another. The research had only seen that a plugin can tell whether
-the left side has brackets. Whether it could also rewrite them was the open question, so we tried that first. It can. This is the plugin, which writes the same two calls as the macro:
+the left side has brackets. Whether it could also rewrite them was the open question, so we tried that first. It can. This is the plugin, which writes the same two calls as the macro.
+`left`, `right` and `op` are the two sides and the operation. A `NifCursor` is a place in the program that the plugin reads, and a `NifBuilder` the new piece that it writes. `takeTree` copies a part from one to the other, and `skip` goes past it:
 """ & source("src/narry/compat/plugins/update.nim", "proc transform", "saveTree")
 
 nbText: """
@@ -242,7 +243,7 @@ records can answer that one, as the next section shows.
 
 The tape (`bkTape`) writes down each operation and computes later. It has no memory to write into. But
 `a[mask] = 0` can be said without a write: from now on, `a` is `where(mask, 0, a)`. The shape does
-not depend on the numbers, so nothing has to run. This program and the next are shown with what they printed on the day of this post, because the tape has changed since:
+not depend on the numbers, so nothing has to run. An array in narry is a reference, so two names of one array lead to one list of recorded steps. The write puts the new list in place of the old one, and both names see it. This program and the next are shown with what they printed on the day of this post, because the tape has changed since:
 
 ```nim
 let r = asarray(@[1.0, -2.0, 3.0], backend = bkTape)
@@ -281,7 +282,7 @@ runs what it has recorded, counts, and goes on recording, as `nonzero` already d
 
 ## How long it takes
 
-A million `float64` on C, in milliseconds (less is better), the best of two runs of seven rounds each. `big` and `w` are arrays of a million numbers, `k` is the mask `big < 0`, and `p` a list of positions:
+A million `float64` on C, in milliseconds (less is better), the best of two runs of seven rounds each, beside NumPy 2.5.5. `big` and `w` are arrays of a million numbers, `k` is the mask `big < 0`, and `p` a list of positions:
 
 | | narry | NumPy |
 |---|---:|---:|
@@ -298,7 +299,7 @@ slow: the mask is read out of its backend, made into a list of positions, and on
 twice, once to read and once to write. These numbers went into the plan of the step *Faster loops*, on the [Roadmap](../../roadmap/).
 
 Indexing without an array between the brackets costs about what it did: `m[1, 2]` takes {small("after", "m[1, 2]")} ns, {small("before", "m[1, 2]")} before
-this step, and `m[1, _] = 3` takes {small("after", "m[1, _] = 3")}, {small("before", "m[1, _] = 3")} before. The machine is shared, and one run differed
+this step, and `m[1, _] = 3` takes {small("after", "m[1, _] = 3")}, {small("before", "m[1, _] = 3")} before. The machine is shared (which processor it has was not written down), and one run differed
 from the next by more than half on some lines.
 """
 

@@ -3,7 +3,7 @@
 
 ## Point
 
-A figure with seven short Python programs that use narry, which the reader changes and runs in the page. It also has a page of its own, the Playground.
+A figure with seven short Python programs that use narry, which the reader changes and runs in the page. It also has a page of its own, the Playground. Python is Pyodide, and narry is compiled for it: everything runs on the reader's device.
 
 ## Facts
 

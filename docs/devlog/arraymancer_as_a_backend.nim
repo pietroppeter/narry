@@ -32,9 +32,9 @@ proc typical(n: int, program: string): string = short(run.typical(n, program, "n
 proc ms(build: string; k: int): string = short(look["product"][build][k].getFloat)
 
 nbNote(&"""
-- **It works.** A *backend* is the part of narry that holds the numbers of an array and computes with them. The whole test suite passes with arrays that are Arraymancer's tensors, and every answer is NumPy's. An array and a tensor
+- **It works.** narry is an array library for Nim, and a *backend* is the part of it that holds the numbers of an array and computes with them. The whole test suite passes with arrays that are Arraymancer's tensors, and every answer is NumPy's. An array and a tensor
   share their numbers in both directions, with no copy.
-- **The matrix product is the gain.** At side 400 it is {gain("matmul(s, r)")} times faster than our own loops for `float64` and {gain("float32: matmul(f, f)")} times for `float32`. On four
+- **The matrix product is the gain.** On our Intel Xeon, at side 400, it is {gain("matmul(s, r)")} times faster than our own loops for `float64` and {gain("float32: matmul(f, f)")} times for `float32`. On four
   cores it is {gain("matmul(s, r)", program = "arraymancer threads")} and {gain("float32: matmul(f, f)", program = "arraymancer threads")} times.
   Most of the `float32` gain came from a fault of ours, a procedure called for every number, which made our own `float32` loops slow. Later the same day [our loops were mended](../the-slow-loops/), and Arraymancer's `float32` product is now 1.5 times faster than ours, not
   tens of times. This post keeps the times of its own run; the page [Benchmark](../../benchmark/) has the latest.
@@ -82,7 +82,7 @@ The aim was NumPy's answers with Arraymancer's machinery, and the two do not agr
 | the loops over floats and `int64`, and their threads | Arraymancer's `forEach` |
 | what is computed for each item | narry's kernels, the code for one number, which have NumPy's answers |
 | the matrix product of floats | Arraymancer's, plain Nim, with no BLAS to install |
-| thin and small products | narry's loop, on the tensor's memory |
+| thin products (an answer of one row or one column) and small ones (fewer than 8,000 multiplications) | narry's loop, on the tensor's memory |
 | `sum`, `max` and `min` of floats | narry's loops, on the tensor's memory |
 | everything else: sorting, joining, picking, bools, every integer but `int64`, complex numbers | the CPU backend, on a copy |
 
@@ -120,7 +120,7 @@ times slower than our loop. Small and thin products now take ours.
 ## The benchmark
 
 The [benchmark](../../benchmark/) of narry, whole: the same cases, the same numbers, NumPy on one thread, and every answer compared. Two programs are new. **Arraymancer** is this
-backend on one thread, and **four cores** the same with OpenMP (`-d:openmp`). Both are built with `-d:danger`, which turns off Nim's checks, because with the checks on the version with threads does not compile (see *What it cannot do*); the CPU backend is an ordinary `-d:release` build.
+backend on one thread, and **four cores** the same with OpenMP (`-d:openmp`), which shares the turns of a loop among the cores. Both are built with `-d:danger`, which turns off Nim's checks, because with the checks on the version with threads does not compile (see *What it cannot do*); the CPU backend is an ordinary `-d:release` build.
 
 ### The matrix product
 
@@ -199,7 +199,8 @@ The four cores are beside NumPy on one core, so they say what a user gains by bu
 ## Does it fit in a 0.1?
 
 Yes. [Decision 0084](../../decisions/) says how: the module is in narry's package, nothing imports it, and Arraymancer is not among what narry requires. Who
-installs narry gets what they got before. A program asks for the backend with two lines and a switch; the page [Backends](../../backends/) says which.
+installs narry gets what they got before. A program asks for the backend with two lines, which import and export the backend's module, and a switch,
+`-d:narryBackends=arraymancer`; the page [Backends](../../backends/) shows them.
 
 The cost is ours. The backend has about 800 lines, uses some of Arraymancer's internal modules, and has to follow every new request, which is what we call an operation that narry asks of a backend. The test suite
 runs on it in CI, for about a minute, against a fixed commit of Arraymancer.

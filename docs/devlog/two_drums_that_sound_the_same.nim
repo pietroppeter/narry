@@ -98,6 +98,9 @@ nbText: """
 
 Two drums, each a flat skin held still along its edge. **Press one anywhere** to hit it there. The skin moves (purple is up, blue is down, sixty times slower than the sound), and the bars below show
 which tones that hit made: those of A point up, those of B point down.
+
+All of it is computed in your browser, by the program of this post: it is written in Nim with narry, the array library this site is about, and compiled to JavaScript. It puts 189 points on each drum, joins each to its neighbours, and finds the drum's tones with
+narry's `eigh`, named after NumPy's. The sound of a hit adds up the 40 lowest tones, each as loud as the spot makes it, and lets each die away.
 """
 
 nbInteractive("drums", hitPanel(pairOf("drums"), false), """
@@ -183,10 +186,12 @@ A point on the edge does not move, so it counts as height 0. Write this for ever
 Multiply the table by the heights of all the points, and you get the pull on each of them. A mode is a shape that this product only makes larger or smaller: every point is pulled in proportion to its own height, so all of them swing together, at one pitch. Such a shape is an
 **eigenvector** of the table and the factor is its **eigenvalue**. The pitch is the square root of the eigenvalue. (Kac used the eigenvalues themselves as the list, and so do the tables below.)
 
-The program is in Nim, with narry, the array library this site is about, whose functions are those of NumPy. Finding the points inside the drum is work for masks, and the table is a comparison of every point with every other:
+The program is in Nim, and narry's functions are those of NumPy. Finding the points inside the drum is work for masks, and the table is a comparison of every point with every other:
 """ & codeOf("drums.nim", "inside", "table") & """
 
-`cut` is for the grid of the second pair, further down, where the edge can pass *between* two points. On this grid the edge always passes through points, so `cut` is 0 everywhere. Here is the coarsest grid on which the two drums have anything to move. Six points each:
+`cut` is for the grid of the second pair, further down, where the edge can pass *between* two points. On this grid the edge always passes through points, so `cut` is 0 everywhere. Two more names: `onWalls` says which points lie on the drum's edge, and `eye` is the table with 1 on the diagonal.
+
+The tones come from this table with one call: `tones`, used below, is narry's `eigvalsh` of it, times a factor for the size of the grid's steps. Here is the coarsest grid on which the two drums have anything to move. Six points each:
 """
 
 let (tinyA, tinyB) = (sevens(0, 2), sevens(1, 2))
@@ -204,7 +209,7 @@ Two different tables and one list of eigenvalues: 4 − √3, 3, 4, 4, 5, 4 + �
 
 ## How close does a grid get?
 
-There are two questions in one. How close are the two drums to *each other*? And how close is the grid to a *real* skin? The table has the three lowest eigenvalues of drum A on finer and finer grids, and how far those of drum B are from them. We did not compute drum B on the finest grid.
+There are two questions in one. How close are the two drums to *each other*? And how close is the grid to a *real* skin? The table has the three lowest eigenvalues of drum A on finer and finer grids, and how far those of drum B are from them. We did not compute drum B on the finest grid. These numbers were computed once, before the page was built, by `fine.nim`.
 
 """ & gridTable & &"""
 
@@ -243,7 +248,9 @@ What comes out moves at the same pitch, because each piece did, and it is still 
 with John Conway, Peter Doyle and Klaus-Dieter Semmler he made it short and easy for flat drums.
 
 Cutting, folding and adding work on a grid too. When the grid is folded along a side of a triangle, points land on points and neighbours stay neighbours, so every step can be done point by point, with nothing rounded. That is why the grid drums agree exactly, and it makes the proof something to run. The function `carry` writes the recipe for points instead
-of triangles. For each point of B it finds the same place in the three triangles of A that are laid there, and writes 1 or −1 for each of those points. The result is `C`, a table of 0, 1 and −1, with a row for each point of B and a column for each point of A. Multiplied by the heights of a movement of A, it gives the heights of a movement of B. If the recipe is right, then carrying a movement to B and pulling there is the same as pulling in A and then carrying:
+of triangles. For each point of B it finds the same place in the three triangles of A that are laid there, and writes 1 or −1 for each of those points. The result is `C`, a table of 0, 1 and −1, with a row for each point of B and a column for each point of A. Multiplied by the heights of a movement of A, it gives the heights of a movement of B. If the recipe is right, then carrying a movement to B and pulling there is the same as pulling in A and then carrying.
+
+The code below ran when this page was built. `sevens(0, 8)` is drum A and `sevens(1, 8)` drum B, with 8 steps of the grid along the short side of a triangle. `7, 1` are the number of triangles and the piece of A to begin with: it is piece 2, because the program counts from 0. `∙` is the matrix product. `carry` itself is in `carry.nim`, in the fold *Everything else this page was built with* at the end:
 """
 
 nbCode:

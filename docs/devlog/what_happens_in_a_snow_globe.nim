@@ -61,12 +61,20 @@ nbHowMade """
 The second half lets the flakes make room for each other, and the water feel them:
 """ & codeOf("globe.nim", "finish") & """
 
-**3. The drawing** is a flat canvas. A flake is an ellipse, thinner when it is seen from the side, and brighter when it faces a lamp up on the left.
+**3. The drawing** is a flat canvas, painted flake by flake in `app.nim`. A flake is an ellipse, thinner when it is seen from the side, and brighter when it faces a lamp up on the left.
 
 **References.** The way to move the water is after T. de Witt, C. Lessig and E. Fiume, [Fluid Simulation using Laplacian Eigenfunctions](https://www.dgp.toronto.edu/~tyler/fluids/FluidDynamicsLaplacianEigenfunctions.pdf) (2012). The ball, its swirls, the flakes and the heap are ours or named below.
 """
 
 nbText: """
+All the code on this page is Nim, and narry computes how the water and the flakes move in every picture; only the heap, where flakes make room for each other, is a plain loop. Not all the pictures are computed now:
+
+| What | Computed by | When |
+|---|---|---|
+| The globe above | narry in JavaScript, in your browser | while you watch |
+| Figures 2, 4 and 5, and the table of heights | `study.nim`, which runs the same globe compiled to C | once, before the page was built |
+| Figure 3, and what the code on the page prints | narry compiled to C | when the page was built |
+
 The toy is old. A report on the Paris exhibition of 1878 describes it already: "Paper weights of hollow balls filled with water, containing a man with an umbrella. These balls also contain a white powder which, when the paper weight is turned upside down, falls in imitation of a snow storm." In Vienna, the story goes, Erwin Perzy was after a brighter lamp for surgeons: he put particles in a ball of water to catch the light, and saw snow. Both are told by [Wikipedia](https://en.wikipedia.org/wiki/Snow_globe).
 
 ## Which way is down?
@@ -136,7 +144,7 @@ Their swirls slip along the walls. Water in a glass sticks to it, so we need oth
 3. **Fade without changing shape.** Thick water rubs, and swirls die. Most change shape as they do. `eigh` finds the mixtures that only shrink, and how fast. An eigenvector is just that: a thing that is only made longer or shorter.
 """
 
-nbText: "In the code, `still` holds the candidates and `free` the 50 mixtures. For each two mixtures, the table `holds` has their arrows multiplied and added up over the ball. `rubs` has the same for their slopes, because water rubs where neighbouring water moves at another speed. A mixture only shrinks when friction takes the same share of all its movement. Finding such mixtures is an eigenvalue problem with two tables, and `cholesky` and `inv` bring the two into the one matrix that `eigh` takes.\n\n" & codeOf("water.nim", "swirlsOf")
+nbText: "In the code, `still` holds the candidates and `free` the 50 mixtures. For each two mixtures, the table `holds` has their arrows multiplied and added up over the ball. `rubs` has the same for their slopes, because water rubs where neighbouring water moves at another speed. A mixture only shrinks when friction takes the same share of all its movement. Finding such mixtures is an eigenvalue problem with two tables, and `eigh` takes only one. So `cholesky` writes `holds` as a triangle times its own transpose, and `inv` gives `back`, which undoes that triangle. With `back` on both sides, `holds` becomes the identity and drops out, and `rubs` becomes the one matrix for `eigh`.\n\n" & codeOf("water.nim", "swirlsOf")
 
 nbText: """
 This is done once, when the page opens. After it, the water has no system of equations left to solve: each step only multiplies and adds. Three of the fifty:
@@ -168,9 +176,9 @@ Less than one part in a hundred. In our globe the spin fades to a third in {whol
 From there on, the water moves like this. Each number *a* changes because swirls carry each other along, because the glass turns, because they fade, and because something pushes:
 """
 
-nbMath(r"\frac{d a_k}{dt} = \sum_{i,j} C_{kij}\, a_i a_j \;+\; \sum_{j} R_{kj}\, a_j \;-\; \nu \lambda_k a_k \;+\; f_k", "How much there is of the swirl *k*. *C* is a table of 50 × 50 × 50 numbers, found once. *R* follows from how fast the glass turns. ν is how thick the water is, λ how fast the swirl fades, *f* the drag of the snow.")
+nbMath(r"\frac{d a_k}{dt} = \sum_{i,j} C_{kij}\, a_i a_j \;+\; \sum_{j} R_{kj}\, a_j \;-\; \nu \lambda_k a_k \;+\; f_k", "How much there is of the swirl *k*. *C* is a table of 50 × 50 × 50 numbers, found once when the page opens. *R* follows from how fast the glass turns. ν is how thick the water is, λ how fast the swirl fades, *f* the drag of the snow.")
 
-nbText: "`change` is the first two parts of this formula, and `flow` turns the fifty numbers into the arrows of the water at any points:\n\n" & codeOf("water.nim", "change", "flow")
+nbText: "A number of *C* says how much one swirl changes when a second one carries a third along. The program multiplies the arrows of the second by the slopes of the third and by the arrows of the first, and adds up over the ball. This is the longest part of the start, so the page does it a swirl at a time. The drag *f* comes from the flakes: each pushes the water where it moves through it, and `pushed`, the function of the push and the twist above, turns those pushes into changes of the fifty numbers.\n\n`change` is the first two parts of this formula, with *C* in `carry` and the tables for *R* in `round`. `flow` turns the fifty numbers into the arrows of the water at any points. It gives 12 numbers for each point: the three parts of the arrow, and how each of them changes along *x*, *y* and *z*:\n\n" & codeOf("water.nim", "change", "flow")
 
 nbText: &"""
 A step of the whole water is a few products of small matrices.
@@ -193,7 +201,7 @@ let sinks = (1.5 * down - 0.5 * (pull ∙ g.faces) * g.faces) * g.falls
 let goes = u + sinks + g.small * shears * g.smooth
 ```
 
-`u` is the water at each flake, `faces` the way each flat side looks. `slopes` says how the water changes around the flake, and that is what turns it over: water that goes faster above than below rolls a disc along. The rule is G. B. Jeffery's, of 1922: a disc with no thickness turns as a flat patch of the water itself would turn at that place. The flakes of the globe twinkle because they turn over like this.
+`u` is the water at each flake, `faces` the way each flat side looks. `pull` is the pull in the glass, `down` the same three numbers as a column, and `g.falls` the speed of a flake that falls flat. `slopes` says how the water changes around the flake, and that is what turns it over: water that goes faster above than below rolls a disc along. The rule is G. B. Jeffery's, of 1922: a disc with no thickness turns as a flat patch of the water itself would turn at that place. The flakes of the globe twinkle because they turn over like this.
 
 The last part of the last line, `g.small * shears * g.smooth`, is a push for the swirls that are too small for our list, and the next section is about it. `small` is how large such swirls are, one number for the whole globe. `shears` is how much the speed of the water changes around each flake, and `smooth` is a random direction for each flake.
 
@@ -212,7 +220,7 @@ nbText: &"""
 
 (For the three gestures this is the mean height of all the flakes, at its highest after the hand has stopped. 0% is the bottom of the ball, 100% the top.) With the large swirls alone, shaking a globe **lifts nothing**. The water goes out and back, and the snow with it. The storm is made of the small ones.
 
-They cannot be computed here, so they are guessed, as weather models do. Joseph Smagorinsky's rule of 1963 says that small eddies are strong where neighbouring water moves at different speeds. So each flake gets a push of its own, as strong as that difference where it is, in a direction that changes little by little. And the large swirls lose a bit more, because the small ones feed on them: the program makes the water a little thicker, the more so the more its speed changes from place to place.
+They cannot be computed here, so they are guessed, as weather models do. Joseph Smagorinsky's rule of 1963 says that small eddies are strong where neighbouring water moves at different speeds. So each flake gets a push of its own, as strong as that difference where it is, in a direction that changes little by little. And the large swirls lose a bit more, because the small ones feed on them: the program makes the water a little thicker, the more so the more its speed changes from place to place (`finish`, under the first figure, adds `g.small * g.small * g.shear`).
 
 This is the part of the globe that is chosen and not derived. A real one would show finer curls.
 
@@ -279,7 +287,7 @@ nbNote(&"""
 - **The formula for a falling disc is for very thick liquids.** Ours is at the edge of that: a real flake would fall a little slower, and prefer to lie flat. (For those who count this way, its Reynolds number is {reynolds:.1f}, and the formula wants much less than 1.)
 - **No real globe was filmed.** The globe is held against formulas, not against a toy.
 - **The sizes are a guess** at a common globe, not measurements of one.
-- **One phone was tried, an iPhone.** Pietro held it and said it feels real. Android was tested only with made-up movements in a browser on a computer.
+- **One phone was tried, an iPhone.** Pietro held it and said it feels real. How long a step takes on it was not written down. Android was tested only with made-up movements in a browser on a computer.
 """, nkInfo, "What is not checked")
 
 nbText: """

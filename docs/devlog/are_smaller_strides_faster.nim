@@ -133,7 +133,8 @@ faster.
 [Pictures of an array](../pictures-of-an-array/) proposed to measure it, and
 [Why arrays?](../why-arrays/) had a first number: four million floats summed by columns took
 about three times what they took by rows. This post measures it properly: on C and in a
-browser, for many sizes, with a count of what the processor fetches. The walk by rows and
+browser, for many sizes, with a count of what the processor fetches. The first times are of plain
+loops, without narry; the section *What narry does* then times the library's own sums and additions. The walk by rows and
 the walk by columns are Virtanen's question in two dimensions. In an array kept row after
 row, the next item of a row is 1 item away, and the next item of a column is a whole row
 away.
@@ -215,7 +216,10 @@ nbText: &"""
 ## Measured: by rows and by columns
 
 The real thing is a square array of float64, in one block, summed by two plain loops. No
-library: what is timed is the reading.
+library: what is timed is the reading. In the code, which is Nim, `B` is the type of the block: a `seq` on C.
+
+The pictures of the toy above are computed when this page is built. The times from here on are not: they were taken once,
+before, on one machine that was not quiet ({measured["machine"].getStr}).
 """
 
 nbText: code("walks.nim", "proc byRows", "proc byColumns")

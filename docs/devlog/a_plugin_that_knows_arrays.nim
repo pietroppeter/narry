@@ -93,7 +93,7 @@ nbNote(&"""
   {ns(chainNow)} to {ns(chainLoop)} nanoseconds an item ({times(chainNow, chainLoop)} times faster; NumPy takes {ns(chainNumpy)}). On ten floats
   they are {times(at("nimony", 10, "twelve"), at("joined", 10, "twelve"))} times faster. Two operations gain little.
 - **It changes no bit of an answer.** What cannot be one loop runs as it is written.
-- **It works on the library's real operators, on Nimony**, the new Nim compiler, in two ways: a module asks for it with a line, or every program gets it.
+- **It works on the real operators of narry**, our array library for Nim, when the program is compiled by Nimony, the new Nim compiler. There are two ways: a module asks for it with a line, or every program gets it.
   On Nim 2 the operators stay the plain ones.
 - **We would let a module ask.** For every program it works too, but Nimony today has two faults with any module that a
   plugin has read, and programs that do not need the speed would meet them.
@@ -125,7 +125,7 @@ a + b * c                              # as you write it
 overSecond(opAdd, a, b * c)            # as the plugin gives it back
 ```
 
-`overSecond` adds, and puts the sum where its second operand was. This is the heart of the plugin:
+`overSecond` adds, and puts the sum where its second operand was. This is the heart of the plugin, in Nim. `n` is the place it has reached in the tree of the code, and `t` is the new tree that it writes:
 """
 
 nbText: source("overfirst.nim", "proc rewrite", "proc transform")
@@ -204,7 +204,7 @@ else:
   x0 + x1 * x2              # as it was
 ```
 
-(The names are ours: the compiler makes its own.) It knows `+ - * /`, a minus in front, `x ^ 2`, and ten functions of one number, such as
+(The names are ours: the compiler makes its own.) `match` looks at one array, and compares its shape with that of the ones before it, and `fits` says whether all of them can go through the loop. The plugin knows `+ - * /`, a minus in front, `x ^ 2`, and ten functions of one number, such as
 `exp`, `log` and `sqrt`. When an array holds a single number, as what `mean(x)` gives, that number is copied 256 times, so the loop reads it like any other array.
 
 It works on the library's real `Array`, in a copy with a few procedures added, since the library does not export the address of
@@ -272,8 +272,17 @@ fail in the same way, so the fault is in Nimony and not in our plugin:
 A module that asks can take its line away, or change the two lines of code. A program that never asked would not know where to look.
 """, nkWarning, "What goes wrong when a plugin reads every module")
 
-nbText: """
+nbText: &"""
 ## How much faster
+
+The twelve operations are one line of the program that was timed, `bench.nim`:
+
+```nim
+(((((a * b + a) * b + a) * b + a) * b + a) * b + a) * b + a
+```
+
+The times were taken before this page was built, narry's and NumPy's in turns on the same machine:
+{measured["machine"].getStr}.
 """
 
 nbSvg(barChart(@[
@@ -300,7 +309,7 @@ Read three things in these tables.
 
 - **Two operations gain little**: on ten items they take about as long as before, since checking the arrays and setting up the loop costs what the second operation did, and on a million {int(round((1 - at("joined", million, "two") / at("nimony", million, "two")) * 100))}% less.
 - **Small arrays gain with four operations, and more with twelve.** On ten items the four of `1 / (1 + exp(-z))` are {times(at("nimony", 10, "sigmoid"), at("joined", 10, "sigmoid"))} times faster, and
-  twelve {times(at("nimony", 10, "twelve"), at("joined", 10, "twelve"))} times. Starting an operation costs more than adding ten numbers, and one loop starts once. (Three operations were not timed.)
+  twelve {times(at("nimony", 10, "twelve"), at("joined", 10, "twelve"))} times. Starting an operation costs more than adding ten numbers, and one loop starts once. On a million items one loop still makes this formula faster, but NumPy is faster than both ({ns(at("numpy", million, "sigmoid"))} ns an item against {ns(at("joined", million, "sigmoid"))}). (Three operations were not timed.)
 - **An expression that does not fit still pays for the test that says so.** `(x - m) / s` takes the mean of each column from a table, so the shapes differ and
   the loop cannot run. On ten items it takes {ns(at("joined", 10, "centred"))} ns an item with the plugin and {ns(at("nimony", 10, "centred"))} without.
 
@@ -328,7 +337,7 @@ block:
 nbText: &"""
 (`two-branches-recorded` is the formula `two-branches` written with `where` in place of masks.)
 
-In all, {onNimony} arrays become {withPlugin}. One formula, `power-iteration`, saves a walk and makes one array more: a loop always writes into a new array,
+In all, {onNimony} arrays become {withPlugin}. We counted the arrays of these formulas, and did not time them. One formula, `power-iteration`, saves a walk and makes one array more: a loop always writes into a new array,
 while the operators can write over one that nobody needs any more.
 
 Broadcasting would need a loop inside a loop, and `float32` a second copy of every loop. Every such case is one more way to write
@@ -346,7 +355,6 @@ We would wait for a program that needs these cases.
 - **One thing does change.** If two parts of an expression would fail, the message can be about the other one: the loop takes its arrays before it computes.
 - Not tried: `float32`, programs with threads, a newer Nimony than ours.
 - The counts and times come from `measure.sh`; the page only reads them. {measured["about"].getStr}
-  Machine: {measured["machine"].getStr}.
 
 ## What this taught narry
 

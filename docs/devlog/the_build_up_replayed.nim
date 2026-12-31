@@ -44,7 +44,7 @@ let halfHours = functions[functions.len div 2] div 60
 nbText: """
 A finished thing hides how it was made. The [roadmap](../../roadmap/) shows today's plan, with every phase in its place, and it is easy to believe that it was always so.
 
-It was not, and nothing is lost: each version of the roadmap is in git, with its hour, and so is each version of the list of functions, those of the Array API standard for Python's array libraries. Here they are again. Press *play*, or drag.
+It was not, and nothing is lost: each version of the roadmap is in git, with its hour, and so is each version of the list of functions, those of the Array API standard for Python's array libraries. Here they are again. A Python script read them just after the release of 0.3.0, and a small Nim program, compiled to JavaScript, fills the tiles in your browser. narry computes nothing on this page: it is what the replay is about. Press *play*, or drag.
 """
 
 nbInteractive("replay", still(history), """
@@ -77,7 +77,7 @@ The days before and after look slower, and they are where the foundation, the sp
 
 **Most of the library's lines are from the first two days.** It had {linesAt(25)} at the end of the 25th and has {linesAt(lastDay)} where the slider ends. The posts slowed down less: {posts.on(26)} on the 26th, the most of any day, and {posts.on(27)} on the 27th. There are {posts.len} in all.
 
-The table counts what was finished on each day.
+The table counts what was finished on each day. The lines are all those of the library's Nim files, comments and empty lines included, without the tests and the site.
 
 {table}
 The last day stops at {clock(history["end"].getInt, hour)}. A thing counts as done when its pull request was merged, which is a little after the work itself.

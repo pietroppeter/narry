@@ -25,7 +25,7 @@ two names. They were not:
 
 The third line is what the compiler asked for: the number, first made into an array by hand. The operator `%` did that by itself: it made the number into an array and then called `remainder`, which took only arrays.
 
-These are the first two lines of the table on three angles, as they run now:
+These are the first two lines of the table on three angles, in Nim. The examples of this post ran when the page was built, with the library as it is now:
 """
 
 nbCode:
@@ -72,7 +72,7 @@ nbCode:
   echo less(small, 300)
 
 nbText: """
-The last line is the one exception. 300 is not an `int8`, so `add(small, 300)` fails with a message. A comparison needs no room for the number, only an answer, and so it answers: it compares the two as `int64`.
+The last line is the one exception. 300 is not an `int8`, so `add(small, 300)` fails with a message. A comparison needs no room for the number, only an answer, and so it answers, as in NumPy: it compares the two as `int64`.
 
 Each function has its forms written out, one for each kind of number on each side, and nearly all of them call one small procedure, `beside`. It makes the number into an array with no axes, which holds that one number, in the dtype that the rule gives. `beside(x1, x2)` is the number `x2` made ready to go with the array `x1`. These are the four forms of `remainder` (`canFail` marks a procedure that can fail):
 

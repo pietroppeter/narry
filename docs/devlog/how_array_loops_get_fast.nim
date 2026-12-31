@@ -42,6 +42,15 @@ proc part(file, start: string): string =
   var j = i + 1
   while j < lines.len and (lines[j].len == 0 or lines[j].startsWith(" ")): inc j
   lines[i ..< j].join("\n").strip(leading = false)
+proc added(start: string): string =
+  ## The lines that prototype.diff adds from `start` on, up to an empty one.
+  let lines = readFile(here / "prototype.diff").splitLines
+  var i = 0
+  while not lines[i].startsWith(start): inc i
+  while lines[i].len > 1 and lines[i][0] == '+':
+    result.add lines[i][1 .. ^1] & "\n"
+    inc i
+  result.strip(leading = false)
 proc code(file: string; starts: varargs[string]): string =
   var parts: seq[string]
   for s in starts: parts.add part(file, s)
@@ -63,7 +72,8 @@ nbNote(&"""
 - **narry can be about as fast as NumPy on arithmetic, with two changes.** A prototype of both, in a
   copy of the library, takes `a + b * c` on a million floats from {ns(exprNow)} nanoseconds an
   item to {ns(exprNew)}; NumPy takes {ns(exprNumpy)}. Twelve operations in a row go from
-  {ns(chainNow)} to {ns(chainNew)}; NumPy {ns(chainNumpy)}.
+  {ns(chainNow)} to {ns(chainNew)}; NumPy {ns(chainNumpy)}. All the times on this page were taken before it was built, in a single run of a script on
+  24 December 2026, on a virtual machine with an Intel processor; those of narry are compiled to C by gcc.
 - **First, the way the loops are written.** They read every number through a reference, and
   check every index in a normal build. Both keep the C compiler from doing several items at
   a time. The same loop over *plain rows* (the numbers' address taken once, before the loop), checked once, is {times(addNow, addNew)} times
@@ -91,6 +101,18 @@ An operation on a large array pays for three things:
 2. **The memory.** Beyond the processor's caches, numbers arrive more slowly than they are added.
 3. **The temporaries.** `a + b * c` makes a whole array for `b * c`, uses it once and throws it
    away. It is new memory and one more walk through it.
+
+After a look at what others do, the post tries their ideas in five experiments. The first three and the last leave the library out, to look at one idea at a time:
+
+| section | what is timed or tried | with narry? |
+|---|---|---|
+| One loop, by hand | one sum, written in several ways, in Nim | no, but for `exp` |
+| Several operations | a chain of up to twelve operations, in Nim | no |
+| Who holds this array? | whether writing over an operand is safe, on a small array type in Nim | no |
+| Both, in a copy of the library | the two best ideas together | yes |
+| In a browser | what can hold a row of numbers, in JavaScript and WebAssembly | no |
+
+All the code shown on the page is Nim.
 
 ## What others do
 
@@ -238,7 +260,7 @@ would depend on the processor.
 ## Several operations
 
 Now a chain, `(a * b + a) * b + a` and so on, up to twelve operations. We wrote it by hand with a new array for each operation, and then in the three
-ways of the diagram, on rows that are already plain. This is the code for reuse and for blocks:
+ways of the diagram, on rows that are already plain. This is the code for reuse and for blocks. `times` writes a product into its first argument, `plusOver` and `timesOver` add to it or multiply it in place, and `store` copies a block to its place in the answer:
 """
 
 nbText: code("chains.nim", "proc overTheLast", "proc inBlocks")
@@ -296,7 +318,7 @@ does one of two things:
 - the argument is not used again, as `b * c` in `a + b * c`: it is handed over, and has one owner;
 - the argument is used again: it gets one more owner, and the count says so.
 
-So the operator only has to ask. We tried it on a toy, a small array type of its own in `reuse.nim`. This is the toy's sum, whole. `alone` is true when a reference has one owner:
+So the operator only has to ask. We tried it on a toy, a small array type of its own in `reuse.nim`. This is the toy's sum, whole. The toy's type, `Shared`, has a length and a reference to a buffer of numbers, and `alone` is true when a reference has one owner. `addOver` adds the second row to the first, in place, `addInto` writes the sum into a new array made by `fresh`, and `made` and `reused` only count:
 """
 
 nbText: code("reuse.nim", "proc free", "proc `+`*")
@@ -316,7 +338,7 @@ block:
   nbText: table
 
 nbText: """
-Every number is right, on Nim 2 with both of its counting memory managers (`--mm:orc`, the
+Every number in these cases is right (one that they miss goes wrong, and is under [What was checked](#what-was-checked-and-what-was-not)), on Nim 2 with both of its counting memory managers (`--mm:orc`, the
 default, and `--mm:arc`) and on Nimony. Nimony differs in one line: in `x = x + a` it does not
 hand `x` over, so it makes three arrays more. When the answer is not sure, the operator makes a new
 array, which is what happens today.
@@ -337,6 +359,14 @@ A loop by hand is not a library. So both changes went into a copy of narry:
 `prototype.diff`, about two hundred lines with their context. It covers `+ - * /` on float64,
 and `+ - *` on uint8, where only the loops change and no operand is written over. All the library's tests pass with it on Nim 2,
 the comparison with NumPy's values included.
+
+The loops changed as in `strided` above, with one check before each run of items and none inside. In the operators, `+` takes its operands as `sink` and calls this procedure with `bAdd` for `op`; `-`, `*` and `/` do the same with theirs:
+"""
+
+nbText: "```nim\n" & added("+proc reusing") & "\n```\n"
+
+nbText: """
+`freeAt` asks whether nobody else holds the array or its numbers, as `free` does in the toy. `writeOverAt` computes the answer over one operand, the first when its last argument is true, and says whether it could. `apply` makes a new array, as the library does today. `{.canFail.}` marks a procedure that may raise an error.
 """
 
 nbSvg(barChart(@[
@@ -458,7 +488,7 @@ nbText: """
 - The thirteen cases miss one, an array used twice in one line: `maximum(t, t + a)` gives wrong numbers on
   Nim 2 when `+` takes over a named operand. There `t` is lent to `maximum` and handed over to `+` in the same line, without one more owner,
   so the sum is written over it and compared with itself. [An array nobody can name](../an-array-nobody-can-name/) has
-  the case, and the rule the library follows.
+  the case, and the rule the library follows: on Nim 2 an operator writes only over an operand that has no name, such as the `b * c` of `a + b * c`.
 
 ## What this changes for narry
 

@@ -14,7 +14,7 @@ Every point of the plane has a Julia set, and the Mandelbrot set is the map of w
 - On a picture of 780 pixels, `float32` ends about 67,000 times closer than the whole map, `float64` about 3.6 × 10¹³ times.
 - With the path `Z` of the middle known, a pixel's distance `d` from it goes to `(2Z + d)d + c`. When the pixel is nearer to 0 than to the path, it goes on beside the path from its beginning (Zhuoran's remedy).
 - *The deepest* is 1.6 × 10⁻²⁶ wide, 1.9 × 10²⁶ times closer than the map. The explorer stops at 10⁻³².
-- The explorer computes on the GPU with a kernel in `float32`, or on the processor, more coarsely, where a browser has no WebGPU.
+- The explorer is not drawn with narry, which cannot put a long loop that stops early in one kernel. It computes on the GPU with a kernel written by hand, in `float32`, or on the processor, more coarsely, where a browser has no WebGPU.
 - Checked against all the digits: 979 of 980 points have the same turns, on Nim to C, JavaScript and Nimony. The wrong one is next to an edge. Arrays and loops agree on all 800 points.
 - The kernel against the `float64` loops: the same turns for 74% to 99% of the points, depending on the place. Those that differ are close to the edge.
 - `path[at]`, an array of positions between the brackets, worked at once on the three targets.

@@ -87,7 +87,8 @@ A few lines without narry show the same leak. In Nim, `Outer(inner: ...)` is a c
 leak appears when that value comes from a call, and the call fails.
 
 In the program below, `made` raises an error when its argument is negative. `inOneLine` calls `made` inside the constructor. `inTwoLines` calls `made` first and
-constructs the object afterwards. `kept` makes one of the two fail a thousand times, and returns how many more bytes are then in use:
+constructs the object afterwards. `kept` makes one of the two fail a thousand times, and returns how many more bytes are then in use
+(`{{.nimcall.}}` in its argument means an ordinary procedure):
 """
 
 nbCode:
@@ -256,8 +257,8 @@ lengi also remembers which line asked for each piece (the option `--track` shows
 
 ## Two older tools find the same leak
 
-We ran the same small program, on narry before the fix, under the other tools we had. All of them found the leak. The table shows how long each run took (ASan is
-short for AddressSanitizer):
+We ran the same small program, on narry before the fix, under the other tools we had. All of them found the leak. The table shows how long each run took, on Linux (ASan is
+short for AddressSanitizer). We did not write down which machine it was, so compare the times with each other only:
 """
 
 block:
@@ -296,7 +297,8 @@ We did not try MemorySanitizer (clang's tool for numbers that were never written
 
 ## lengi and valgrind found all four memory errors we planted
 
-When a tool finds nothing, either there is nothing to find, or the tool misses errors. So we put bugs into copies of narry, one small change at a time, on Nim 2, and ran three of narry's test files without a
+When a tool finds nothing, either there is nothing to find, or the tool misses errors. So we put bugs into copies of narry, one small change at a time, on Nim 2, and ran three of narry's test files
+(those of the shapes, of the functions and of the linear algebra) without a
 tool and under each one. For the fourth bug we ran a short program instead. The first four bugs are the four kinds of error from the start of this post. The fifth is
 not an error of memory: the program reads the wrong number of the right piece.
 

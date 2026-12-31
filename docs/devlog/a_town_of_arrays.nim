@@ -40,6 +40,9 @@ nbText: """
 ## The town
 
 **Drag it sideways to turn it.** Then slide the hour past sunset, and take the snow away.
+
+The program is written in Nim, and compiled to JavaScript for this page. narry does the work on whole arrays, on the processor: the heights, the draws, the paths, the light, and the place of every corner each time the town turns. Plain loops in Nim go from one
+family, round or step to the next, and the browser's canvas fills the polygons. The number of a town is the seed of narry's random numbers, so the same number always gives the same town.
 """
 
 nbInteractive("town", framed(svgOf(seen(s, 0.3), lit(t, s, palette(), 17.3, 1.0), palette(), 17.3, "A small town with a church between a lake and mountains, at dusk")), """
@@ -69,8 +72,9 @@ nbInteractive("trades", inWords(), """
 """)
 
 nbText: """
-Each trade gets a section below, with its code. The land is a square table of 73 by 73 heights, one for each post a surveyor would drive into the ground. It ends up round because, before there are any heights, the posts are moved from a square into a circle, with a formula
-Philip Nowell published in 2005: every row and column bends a little, and the four edges become the rim.
+Each trade gets a section below, most of them with their code. The longer pieces for the firs (`plant` in `town.nim`), the shadows (`shade` in `view.nim`) and the snow (in `lit`, `view.nim`) are at the end of the page, in *Everything else this page was built with*, where the whole program is. The land is a square table of 73 by 73 heights, one for each post a surveyor would drive into the ground. It ends up round because, before there are any heights, the posts are moved from a square into a circle, with a formula
+Philip Nowell published in 2005: every row and column bends a little, and the four edges become the rim. In the code, `posts` is 73, and `{.raises: ArrayError.}` says that a procedure can fail with an error of narry's:
+""" & codeOf("land.nim", "plate") & """
 
 ### The surveyor: hills are waves
 
@@ -84,7 +88,7 @@ how rough the land is, and that has a [side quest of its own](../../side-quests/
 ### The council: a wish, and chance
 
 Where do people build? Where it is flat, dry and near the middle. Each of these is a number for every post, and the wish is their product. Then families arrive one at a time. Each draws a plot by chance, a good one more often than a bad one,
-and nobody may build on a neighbour's:
+and nobody may build on a neighbour's. In the code, `steepness` is how much the land climbs around each post, `away` is how far every post is from one of them, and `soften` mixes each number with the ones around it, so that the shore is a little wider than the lake:
 """ & codeOf("town.nim", "settle") & """
 
 `choice` with weights is how statisticians draw a sample in which not everyone is equally likely. Here it is what keeps the town from looking planned.
@@ -127,7 +131,8 @@ nbCode:
     echo time
 
 nbText: &"""
-The news travels one house further each round. On the land all {posts * posts} posts ask at once, and after {t.walks.rounds} rounds nobody finds anything better:
+The news travels one house further each round. On the land all {posts * posts} posts ask at once, and after {t.walks.rounds} rounds nobody finds anything better. `neighbour(a, k)` gives each post the number of the post next to it in direction `k`, and infinity past the edge of the land. `downs` and `acrosses` hold the eight directions. The 40, 5 and 6 say
+how much dearer a climb, the lake and the ground of a house make a step. They are this program's own numbers, and we wrote down no source for them:
 """ & codeOf("paths.nim", "walks") & &"""
 
 Now everybody knows which neighbour to step to, and `take` moves all the walkers together, one step at a time. The house farthest away on foot takes {formatFloat(furthest / nearest, ffDecimal, 1)} times as long as the nearest one.
@@ -179,9 +184,9 @@ All {corners} corners go through this table at once. Dividing by how far away th
 things are painted over them:
 """ & codeOf("view.nim", "seen") & &"""
 
-This runs again for every step of your finger. There is no 3D library here, only narry and the browser's plain canvas. A library such as three.js would hand the same table to the graphics card, which turns the corners and paints the faces far faster, and could give the lamps their shadows.
+This runs again for every step of your finger, the sorting too, because other faces are near then. There is no 3D library here, only narry and the browser's plain canvas. A library such as three.js would hand the same table to the graphics card, which turns the corners and paints the faces far faster, and could give the lamps their shadows.
 
-This is how long each part takes when Nim compiles the program to C, and to JavaScript, which is what your browser runs:
+This is how long each part takes when Nim compiles the program to C, and to JavaScript:
 
 | | build a town | light it | turn it |
 |---|---:|---:|---:|

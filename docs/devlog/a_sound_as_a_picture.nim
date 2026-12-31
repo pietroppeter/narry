@@ -89,7 +89,10 @@ nbText: """
 ## See it, and hear it
 
 This is the tune of [Why so many dimensions?](../why-many-dimensions/), two seconds long: eight
-short notes over two long ones. Time runs to the right and pitch goes up. The more a mark stands out from the page, the stronger the sound. Press
+short notes over two long ones. Its samples come from the program of that post, not from a recording. narry has no Fourier transform of its own yet, so the transform and the pictures are programs of this post,
+written in Nim with narry's arrays. In the two figures with buttons they run in your browser; the other pictures of sounds were computed when this page was built.
+
+Time runs to the right and pitch goes up. The more a mark stands out from the page, the stronger the sound. Press
 **play it**, and a line follows the sound.
 """
 
@@ -123,8 +126,6 @@ The picture with names and the equalizer, further down, are made by the same `pi
 """
 
 nbText: """
-Every picture here is computed in your browser, by narry, when you press.
-
 ## What the picture is
 
 A recording is one long row of numbers: where the cone of the loudspeaker is, 8000 times a
@@ -161,7 +162,7 @@ point everywhere and cancel. If it is, they add up.
 
 "A step with a length and a direction" is a complex number, and `exp(-2'j * pi * t)` is a step of
 length 1 that has turned `t` times. So the walk is a product and a sum. Trying **every** number of turns, from
-0 up, is the Fourier transform, and the products and sums for all of them are one matrix product:
+0 up, is the Fourier transform, and the products and sums for all of them are one matrix product (`canFail` marks a procedure that can fail):
 """
 nbText: code("fourierByDefinition")
 
@@ -368,7 +369,7 @@ The same check gave the same answer on the three targets of narry. The library c
 
 ## What it costs
 
-We timed the transform of 125 pieces of {n} samples, compiled to C. The bars are nanoseconds for each number, so the shortest is the fastest:
+We timed the transform of 125 pieces of {n} samples once, compiled to C ({machine}). The bars are nanoseconds for each number, so the shortest is the fastest:
 """
 
 nbSvg(barChart(@[
@@ -385,8 +386,7 @@ nbText: &"""
 - **Halving is worth {times(definitionC, togetherC)} times**, and more for longer pieces.
 - **The same lines take {ns(togetherC)} ns in narry and {ns(numpyTogether)} in NumPy.** Each round of the loop makes eight new
   arrays, in both. On one signal alone narry is ahead: {ns(aloneC)} against {ns(aloneNumpy)}, probably because making a small array takes less time in narry than in NumPy.
-- **Loops over two seqs of floats take {ns(loopsC)}.** A seq is Nim's list: one holds the real parts, the other the imaginary parts. That is near NumPy's own transform, which is written in C++, handles any length and takes {ns(numpyOwn)}. narry has no Fourier transform of its own yet:
-  `fourier` is a program written with it. Loops are the way to write the one that the library will have.
+- **Loops over two seqs of floats take {ns(loopsC)}.** A seq is Nim's list: one holds the real parts, the other the imaginary parts. That is near NumPy's own transform, which is written in C++, handles any length and takes {ns(numpyOwn)}. These loops are in `plain.nim`, in the fold at the end of the page. Loops are the way to write the transform that the library will have.
 - **In a browser** the array version takes {ns(togetherJs)} ns and the loops {ns(loopsJs)}. A picture above takes a fraction of a second
   either way.
 
@@ -408,7 +408,7 @@ one, a complex array times bools: all as one would type them. So did steps of tw
 
 ## What was checked, and what was not
 
-- Checked: the values, as above, on the three targets. Timings once, on {machine}.
+- Checked: the values, as above, on the three targets.
 - The buttons were pressed in a desktop Chromium at the size of a phone. The sounds were not listened to by a person: their pictures and their samples were
   checked.
 - `fourier` works for lengths that are powers of two. For another length it gives a wrong answer without a word (3, 6, 12) or an error about shapes that does not name the cause (5, 7). It is a toy in this post's folder, and is not part of the library.

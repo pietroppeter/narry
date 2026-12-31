@@ -71,14 +71,15 @@ itself, and it does not build if an example of `guide/` is not shown on it.
 
 `nim r tools/guide.nim` puts every file in one program, each file a procedure, with a line
 that announces each example before it runs. This is the start of what it writes. The mark
-`{.canFail.}` says on Nimony that a procedure can fail, and says nothing on Nim 2:
+`{.canFail.}` says on Nimony that a procedure can fail, and says nothing on Nim 2. The examples here are those on
+indexing: `^1` is the last item, `_` a whole axis, `| 2` a step of two, and `fails(...)` is true when its argument fails:
 """
 
 nbText "```nim\n" & readFile(here / "check_program_that_day.nim").split("\n", maxsplit = 1)[1].strip & "\n```\n"
 
 nbText: &"""
 It compiles that program three times, runs it, cuts what it printed at the announcements
-and compares each piece with the `.txt`. One program and not {counts["examples"]}, because
+and compares each piece with the `.txt`, as text: one different character is an error. One program and not {counts["examples"]}, because
 a compiler's start is what costs.
 
 The procedure around each file is there for Nimony, which does not let a program call
@@ -88,7 +89,9 @@ as it is, on the three targets, because it is the program the guide shows a Nimo
 
 With `--update` the tool does not compare: it rewrites the `.txt` files from what the
 examples print on Nim. Whoever reviews the commit reads the diff of those files: a change
-of the library that changes what a user sees shows up there, line by line.
+of the library that changes what a user sees shows up there, line by line. The check does not know whether a
+number is right, only that it is the one we wrote down. That narry's numbers are NumPy's is
+checked by another tool, `tools/difftest.nim`, which CI runs too.
 
 ## What writing it found
 

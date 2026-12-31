@@ -29,7 +29,7 @@ proc behind(run: string): string =
   short(shortRows[run]["matmul float32"].getFloat / shortRows[run]["matmul float64"].getFloat)
 proc slower(name: string): string = short(now.ratio("decompositions", name, 200))
 
-nbInteractive("few", firstPanel(), """**One crystal, written twice with the same count of numbers.** Move the slider: on the left it is a sum of *parts*, on the right a sum of *waves*. The word in the box chooses the crystal: type another, and another one grows.
+nbInteractive("few", firstPanel(), """**One crystal, written twice with the same count of numbers.** Move the slider: on the left it is a sum of *parts*, each a column times a row, on the right a sum of *waves*. narry makes both sums again in your browser, on its processor, at every move. The word in the box chooses the crystal: type another, and another one grows.
 Off by 0% would be the crystal itself. [How it works](#parts-and-waves)""")
 
 nbText: &"""
@@ -84,13 +84,13 @@ A program written for 0.2.0 needs no change. From here on, the page is as it was
 
 The two largest boxes of 0.2 hold linear algebra and the Fourier transforms. Each has functions that do a similar thing: they take an array apart into simple pieces that add up to it again. If a few pieces are nearly enough, the rest can be left out.
 
-The crystal in the figure is grown as in [the post on 0.1](../narry-0-1/#a-snowflake-line-by-line), on a smaller floor of six-sided cells. It is an array of 61 by 61 numbers: how bright each cell is.
+The crystal in the figure is grown as in [the post on 0.1](../narry-0-1/#a-snowflake-line-by-line), on a smaller floor of six-sided cells: the word chooses the random weather in which it grows. It is an array of 61 by 61 numbers: how bright each cell is.
 
-**A part is a column times a row.** Every row of a part is the same row, only brighter or darker. `svd` finds the parts, the heaviest first. This is the sum of the first `k`:
+**A part is a column times a row.** Every row of a part is the same row, only brighter or darker. `svd` finds the parts, the heaviest first. This is the sum of the first `k`. `c` is a crystal already taken apart: `U`, `S` and `Vh` are what `svd` gave, the columns, the weights and the rows:
 
 """ & codeOf("few.nim", "fromParts") & """
 
-**A wave is a ripple across the whole floor**, in some direction and with some width. `rfftn` says how much of each wave the crystal has, and `irfftn` adds them up again. Here only the largest are kept:
+**A wave is a ripple across the whole floor**, in some direction and with some width. `rfftn` says how much of each wave the crystal has, and `irfftn` adds them up again. Here only the largest are kept. `bySize` has the sizes of the waves, the largest first, `wavesFor(k)` is how many waves cost as many numbers as `k` parts, and `side` is 61:
 
 """ & codeOf("few.nim", "fromWaves")
 
@@ -117,7 +117,7 @@ Neither is a good way to store a snowflake: {numbers(30)} numbers are close to t
 """
 
 nbHowMade """
-Both sums are made again at every move of the slider, by narry in your browser. The crystal is grown by the model of the post on 0.1, taken apart once in each way, and drawn as a dot for each cell in eight shades:
+The crystal is grown by the model of the post on 0.1, taken apart once in each way, and drawn as a dot for each cell in eight shades:
 """ & codeOf("few.nim", "crystal", "off") & codeOf("app.nim", "drawing") & """
 
 The model of the crystal is Clifford A. Reiter's, [*A Local Cellular Model for Snow Crystal Growth*](https://www.patarnott.com/pdf/SnowCrystalGrowth.pdf), 2005. That no other sum of `k` columns times rows comes closer than the first `k` parts is a theorem of Eckart and Young, 1936.

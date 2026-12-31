@@ -35,6 +35,10 @@ for p in measured:
   let plain = p["plain"].getFloat
   doAssert min(p["four"].getFloat, p["eight"].getFloat) <= plain * 1.06, "slower than the plain loops: " & $p
 
+nbText: """
+narry is an array library for Nim that follows NumPy. This post is about one of its functions, the matrix product, on the processor.
+"""
+
 nbNote(&"""
 - **Two tables of side 1,000 take {t(1000, "eight")} ns for each multiplication where they took {t(1000, "plain")}**, on one thread, on a processor with AVX-512. NumPy takes {t(1000, "numpy")}. AVX-512 is the set of instructions that computes with eight `float64` at a time. With AVX2, which computes with four, the same processor takes {t(1000, "four")}.
 - **Not one bit of an answer changed.** Every item still takes its products from the first to the last, each rounded. The same program gives the same numbers on every machine, at a speed that depends on the machine.
@@ -48,7 +52,20 @@ nbText: &"""
 ## Where the product stood
 
 The step before this one, [A table times a vector](../a-table-times-a-vector/), made thin products fast: one column on the right, or a few. A product of two tables kept its loop, which was already kind
-to the memory. What it lacked was width.
+to the memory. It goes along a row of the answer, `v` being one number of it, and adds four products to each number before the next. In Nim, as all the code of this page (`add(v, a, b)` is `v += a * b`):
+
+```nim
+while c < m:
+  var v = z[row + c]
+  add(v, x0, y[j + c])
+  add(v, x1, y[j1 + c])
+  add(v, x2, y[j2 + c])
+  add(v, x3, y[j3 + c])
+  z[row + c] = v
+  c = c + 1
+```
+
+`x0` to `x3` are four numbers of the left table, and `j` to `j3` say where four rows of the right one start. So each number of the answer is read from memory and written back for every four products. What the loop also lacked was width.
 
 A processor adds and multiplies in *registers*, the few numbers it holds in its hands. An ordinary register holds one number. Since the 1990s processors also have wide ones, which hold several
 numbers and do the same operation on all of them in one go:
@@ -69,7 +86,7 @@ The idea is Kazushige Goto's, who described it with Robert van de Geijn in a pap
 there, and it is put back. Nothing of it touches the memory in between.
 
 With registers of four, a tile is 6 rows by 8 columns: two registers a row, twelve in all, of the sixteen there are. With registers of eight it is 12 by 16: twenty-four of thirty-two. This is the kernel, the procedure that computes one tile,
-written once for every width. `x` and `y` are copies of parts of the two tables, explained in the next section, `z` is the answer, and `steps` is how many products each number of the tile gets:
+written once for every width. `x` and `y` are copies of parts of the two tables, explained in the next section, `z` is the answer, and `steps` is how many products each number of the tile gets. `Row[T]` is a row of numbers of type `T` in memory:
 """ & codeOf("widebody.nim", "kernelOf") & """
 
 `V` is a register, `take` reads one from memory and `put` writes it back. `addTimes(t, a, b)` is `t += a * b` on a whole register: four or eight multiplications and as many additions. The `target`
@@ -79,7 +96,7 @@ instructions.
 ## Blocks, and copies in the order of reading
 
 The kernel works on one block of the tables at a time, as in the side quest: 256 products of each sum, and 96 rows of the left table, so that what it reads stays in the processor's cache. For each block the two tables are copied so that the kernel reads its numbers one
-after the other. That is also why it does not matter how a table lies in memory: a transposed table, or *a table on its side*, is copied into the same order, and costs about the same.
+after the other. In the table itself the next few would be a whole row further, and parts that lie so far apart can push each other out of the cache. The copies are also why it does not matter how a table lies in memory: a transposed table, or *a table on its side*, is copied into the same order, and costs about the same.
 """
 
 nbFold "The blocks around the kernel":

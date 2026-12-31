@@ -15,6 +15,7 @@ How people have drawn an array's memory, strides and broadcasting, and the same 
   - the array shown as an image (the einops tutorial, 2018; Tensor Puzzles, 2022)
 - The toy is a buffer, a shape, strides and an offset. An item is at the offset plus the sum of each index times its stride.
 - Transpose, slice, broadcast and sliding windows change only shape, strides and offset. Nothing is copied.
+- This post's drawing code later became narry's `draw`.
 - Broadcasting is a stride of 0: the same item is read again.
 - `np.arange(12).reshape(3, 4).T.reshape(12)` has to copy, because no single stride reads the memory in that order. `np.arange(12)[::2].reshape(2, 3)` is still a view.
 - NumPy's rule for a reshape without a copy pairs runs of old and new axes that hold the same number of items, and asks that each old run be one even walk.

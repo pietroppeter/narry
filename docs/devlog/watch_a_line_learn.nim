@@ -89,6 +89,11 @@ The other boards on this page are made by the same `belief`, after other numbers
 - The learning: [Gradient descent](https://en.wikipedia.org/wiki/Gradient_descent) on a [logistic regression](https://en.wikipedia.org/wiki/Logistic_regression).
 """
 
+nbText: """
+The code on this page is Nim. The same procedures that teach the line in your browser, compiled to JavaScript there, also made the other boards and counted the steps in the tables, compiled to C, when this page was built. The
+answers of scikit-learn and the timings were taken before, and are read from files.
+"""
+
 let street = apart()
 let S = columns(street.xy, straight)
 let widest = widestStreet(toFloats(street.xy), toFloats(street.kind))
@@ -137,11 +142,13 @@ nbCode:
   echo round(1 / (1 + exp(-score)) * 100) / 100     # how sure it is of a disc
 
 nbText: &"""
+(`@[...]` is a `seq`, Nim's list of any length.)
+
 Now show it the answer. A disc it had called a disc at 0.98 is no surprise. A disc at 0.02 is a big one. The **surprise** on the board is minus the
 logarithm of the chance it gave to what was true, averaged over the points: 0 for someone always right and certain, {f(ln(2.0), 3)} for someone
 who always says fifty-fifty. Books call it the *log loss*, and the whole thing a *logistic regression*.
 
-With all points at once, a row for each in `X`, the chances are one line:
+With all points at once, a row for each in `X`, the chances are one line (`{{.raises: ArrayError.}}` says that the procedure can fail with an error of narry's):
 
 {part("proc chance*")}
 ## A step
@@ -151,8 +158,8 @@ place where you stand is the three weights and the height is the surprise. The w
 for each weight, and for this surprise it is short:
 
 {part("proc gradient*")}
-Read it from the inside. `chance - y` is how wrong each point is, from -1 to 1. `X.T ∙` (the matrix product with `X` transposed) gives each weight its share of that: a point far
-to the right speaks more about the second weight than one near the middle. Then the step, against the slope:
+Read it from the inside. `chance - y` is how wrong the line is about each point, from -1 to 1. It is also how fast the surprise of that point changes with its score. `X.T ∙` (the matrix product with `X` transposed) gives each weight its share of that: a point far
+to the right speaks more about the second weight than one near the middle. `X.shape[0]` is the number of points, for the mean. Then the step, against the slope:
 
 {part("proc learn*")}
 That is all. Augustin-Louis Cauchy is usually credited with the idea, in 1847.
@@ -277,7 +284,7 @@ turn the line less than the ten times before: below, it turns by {f(looks[3].ang
 (One detail: in their theorem a street is wide when small weights are enough to put every point clearly on its side, and the first weight, the one that stands alone, is counted too. A street far from the middle of the board needs a large first weight, so the theorem favours
 streets near the middle. Our street passes close to the middle, and a search that counts the first weight gave the same angle to a tenth of a degree.)
 
-**So the points do not say how large the weights should be when the learning stops.** The rule for stopping says it, or a penalty. With the penalty scikit-learn has by default, very large weights cost more than the surprise they save. So there is a lowest place
+**So the points do not say how large the weights should be when the learning stops.** The rule for stopping says it, or a penalty. With the penalty scikit-learn has by default, very large weights cost more than the surprise they save. In our `gradient` it would be one more term, each weight but the first divided by the number of points. So there is a lowest place
 again, and the answer is a modest one: {f(apartDefault[1], 2)} for *across*, where our walk was at {int(round(toFloat(looks[^1].w[1])))} after 100,000 steps, and rising.
 
 ### The surprise that was not a number
@@ -297,7 +304,8 @@ nbCode:
   echo loss(farAway, itsKind, weights)
 
 nbText: &"""
-The remedy is to do the logarithm on paper, before the numbers are lost. What remains is `logaddexp(a, b)`, the logarithm of `exp(a) + exp(b)`. It is in the Array API standard, the list of functions that narry follows:
+The remedy is to do the logarithm on paper, before the numbers are lost. With a score `z`, minus the logarithm of `1 - p` is `log(1 + exp(z))`, and minus the logarithm of `p` is the same number less `z`. So the surprise of a point is `log(1 + exp(z)) - y * z`.
+The first part is `logaddexp(0, z)`, where `logaddexp(a, b)` is the logarithm of `exp(a) + exp(b)`. It is in the Array API standard, the list of functions that narry follows:
 
 {part("proc loss*")}
 The *steps* never needed the loss, so the line was fine all along. A program that looks at the loss to decide when to stop would have been lost.
@@ -305,7 +313,7 @@ The *steps* never needed the loss, so the line was fine all along. A program tha
 ## A line that bends
 
 No straight line parts a ring from its middle. But the regression never asked what the columns of `X` are. Give it three more, the squares and the product
-of the two coordinates, and "zero is on the line" becomes the equation of a circle, an ellipse or any curve of that family:
+of the two coordinates, and "zero is on the line" becomes the equation of a circle, an ellipse or any curve of that family. In the code, `_` keeps a whole axis, as `:` does in NumPy:
 
 {part("proc columns*")}
 """
@@ -325,7 +333,7 @@ The step did not change by a letter. This is most of the craft in old-school lea
 
 ## What a step costs
 
-Microseconds for one step with three columns. *Loops* is the same step written in Nim with plain loops, without narry:
+Microseconds for one step with three columns. *Loops* is the same step written in Nim with plain loops, without narry. The browser is a Chromium without a window, and NumPy ran on one thread:
 
 | points | narry, C | loops, C | NumPy | narry, browser | loops, browser |
 |---:|---:|---:|---:|---:|---:|
@@ -338,7 +346,7 @@ measured for a wider table. In the page none of this is felt: drawing the board 
 
 ## What was checked, and what was not
 
-The check runs again when this page is built. *The tape* in its answer is one of narry's two backends, the parts that store the numbers and compute: it records the operations, and runs them when the numbers are read. The other is the CPU backend, which computes at once:
+The check (`check.nim`, shown at the end of the page in *Everything else this page was built with*) runs again when this page is built. *The tape* in its answer is one of narry's two backends, the parts that store the numbers and compute: it records the operations, and runs them when the numbers are read. The other is the CPU backend, which computes at once:
 """
 
 nbCode:
@@ -363,7 +371,7 @@ Nothing changes in `src/`, the code of the library. The lessons are filed in the
 3. **Points that can be parted have no answer to compare**, unless there is a penalty. Two correct programs may differ there as much as they like. It is
    in the same step, for the choice of its tests.
 4. **The names are the ones you guess.** `stack`, `tile`, `linspace`, `logaddexp(0.0, z)` with a plain number: written as in NumPy, and right the first time. One
-   was not: `stack([a, b])` takes the brackets alone, `asarray([1.0, 2.0])` wants `@[1.0, 2.0]`, where `@` makes a `seq`, Nim's list of any length. It is in the step of the roadmap that gathers what was awkward to write.
+   was not: `stack([a, b])` takes the brackets alone, `asarray([1.0, 2.0])` wants `@[1.0, 2.0]`. It is in the step of the roadmap that gathers what was awkward to write.
 5. **A figure that moves must not replace its own buttons.** A button drawn anew between the finger's down and up is never pressed. Here only the
    picture and the numbers are written again. It is in the [guidelines](../../about-side-quests/) for side quests.
 

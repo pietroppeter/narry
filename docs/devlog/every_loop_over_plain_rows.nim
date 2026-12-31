@@ -67,7 +67,9 @@ A million numbers, nanoseconds an item, before and now:
 - **Slower than before**: a few cases, in a browser with `int64` and with short rows, and on C with ten items or with complex numbers. They have a section of their own.
 """, nkDone, "What changed")
 
-nbText: """
+nbText: &"""
+The library before the step, the library after it and NumPy ran the same operations in turns, on one machine: {measured["machine"].getStr}. narry computes on one core. *In a browser* means the library compiled to JavaScript and run in Node, which has the engine of Chrome.
+
 ## Where the time went
 
 narry, our array library for Nim, had two kinds of loop. The step [An array nobody can name](../an-array-nobody-can-name/) had rewritten `+ - * /` and the like
@@ -91,9 +93,9 @@ will touch are known before it moves. They are compared with the length of the r
 nbText: source("src/narry/backends/cpu/buffers.nim", "proc checkWalk", "const uncounted")
 
 nbText: """
-A `Walk` goes through two arrays in straight runs. It holds where the run starts in the two rows (`i` and `j`), the steps between items (`si` and `sj`), and how many items the run has before another axis moves (`n`).
+A `Walk` goes through two arrays in straight runs. It holds where the run starts in the two rows (`i` and `j`), the steps between items (`si` and `sj`), and how many items the run has before another axis moves (`n`). For the other axes it has their lengths (`outer`) and their steps (`sx` and `sy`), and `runs` counts the runs that are left.
 
-Then the loop runs with nothing in the way. A loop is written once, as a template that takes the body:
+Then the loop runs with nothing in the way. A loop is written once, as a template that takes the body, and `nextRun` moves the walk to its next run:
 """
 
 nbText: source("src/narry/backends/cpu/buffers.nim", "template runsBy", "template pairs")
@@ -106,7 +108,7 @@ For a body as short as a comparison, C gains a lot when it knows that the items 
 nbText: source("src/narry/backends/cpu/buffers.nim", "template quickPairs", "proc bufferLen")
 
 nbText: """
-And this is all that is left of a comparison. `floatTrio` compiles it once for each dtype of float, and `xown(i)` reads an item of `a` at that dtype's own width:
+And this is all that is left of a comparison. `floatTrio` compiles it once for each dtype of float, and `xown(i)` reads an item of `a` at that dtype's own width. `xlen` and `ylen` are the lengths of the two rows:
 """
 
 nbText: source("src/narry/backends/cpu/comparisons.nim", "proc floatComparison", "proc signedComparison")
@@ -175,7 +177,7 @@ Every place is written, and `at` moves only when it was a true, so the next one 
 would make the processor guess which way it goes, and on a mask without a pattern half the guesses are wrong. Each wrong guess costs
 more than several writes.
 
-`nonzero` and the four `unique` functions used to read their numbers out of the backend. We rewrote them with `takeWhere`, the request that takes a mask. This is `uniqueValues`,
+`nonzero` and the four `unique` functions used to read their numbers out of the backend. We rewrote them with `takeWhere`, the request that takes a mask. (A *request* is an operation that the library asks of a backend.) This is `uniqueValues`,
 whole: sort, compare each item with the one before, keep where they differ. `slice(ordered, 0, 1)` is NumPy's `ordered[1:]`, `slice(ordered, 0, 0, n - 1)` is `ordered[:n-1]`, and `first` is a mask with one
 true, because the first item is always kept.
 """
@@ -189,7 +191,7 @@ nbText: table("a million items, ns an item", million, [("`a[mask]`", "a[mask]"),
 
 nbText: &"""
 The sort is still a merge sort, which keeps equal items in order. Its merge no longer has
-an `if` either, and it moves the numbers themselves instead of their positions. The table compares it with NumPy's stable sort, which keeps equal items in order too. NumPy's default sort does not, and works on several items at a time with vector instructions.
+an `if` either (the answer of each comparison, 0 or 1, is added to one of the two positions it reads from, and its opposite to the other), and it moves the numbers themselves instead of their positions. The table compares it with NumPy's stable sort, which keeps equal items in order too. NumPy's default sort does not, and works on several items at a time with vector instructions.
 That is the sort with which NumPy finds the different values of an array of floats, as here (for integers it uses a hash table instead). The vector sort and the hash table are algorithms to borrow one day, not loops to polish.
 
 ## The matrix product
@@ -207,7 +209,7 @@ block:
   nbText: rows
 
 nbText: """
-NumPy hands this to OpenBLAS, a library of fast matrix products. A borrowed product has its own place in the plan; this one is the plain version it will be checked against.
+NumPy hands this to OpenBLAS, a library of fast matrix products, which here used every core of the machine. A borrowed product has its own place in the plan; this one is the plain version it will be checked against.
 
 ## Small arrays
 
@@ -281,7 +283,7 @@ block:
   nbText: rows
 
 nbText: """
-The last three are the price of writing a function with *requests*, the operations that the library asks of a backend: on a handful of numbers each request costs its pieces of memory, and from
+The last three are the price of writing a function with requests: on a handful of numbers each request costs its pieces of memory, and from
 somewhere below a thousand items the new way wins.
 
 The first two make `int64` in a browser (the answer of `nonzero` is a list of positions, which are `int64`), and there such a number is an object, a `BigInt`. At a thousand items the new loops are
@@ -337,7 +339,7 @@ nbFold "How it was measured":
 C, Nimony and JavaScript (in Node), and runs them in turns with `numpy_bench.py`. {measured["about"].getStr} `left.nim` has the plain loops of the
 table of what was not done. This page times nothing when it is built.
 
-Machine: {measured["machine"].getStr}. It is shared and not quiet: a number can move by a fifth between two runs, and by half on small arrays.
+The machine is shared and not quiet: a number can move by a fifth between two runs, and by half on small arrays.
 """
 
 nbFold "Every case, at a thousand items":
@@ -353,7 +355,7 @@ nbText: """
   `-d:narryStop`, the switch that makes a failure stop the program and not raise. The referee's cases, the formulas, the 1720 chains of views (views taken of views) and the 700 orders (how an answer lies in memory) have NumPy's
   answers as before, and no tolerance was widened.
 - `tests/test_reuse.nim`, the attempts to have an array overwritten, passes with `--mm:arc` too, with new cases for complex numbers.
-- Not checked: any compiler but gcc, any processor but one from Intel, a real browser (Node has the engine of Chrome).
+- Not checked: any compiler but gcc, any processor but one from Intel, a real browser.
 
 ## What this changes for narry
 

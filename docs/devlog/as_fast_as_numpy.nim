@@ -44,7 +44,7 @@ nbNote(&"""
 """, nkDone, "What we found")
 
 nbText: """
-narry is an array library for Nim, and its backends are the ways it can store arrays and compute with them. Pietro asked whether the default one, which computes on a CPU and follows NumPy, is as fast as NumPy, and guessed: about the same, sometimes faster, sometimes slower. The new page
+narry is an array library for Nim, and its backends are the ways it can store arrays and compute with them. Pietro, narry's author, asked whether the default one, which computes on a CPU and follows NumPy, is as fast as NumPy, and guessed: about the same, sometimes faster, sometimes slower. The new page
 [Benchmark](../../benchmark/) answers for every function, and will be kept up to date. This post tells the first run, and where the differences come from.
 
 ## What is compared
@@ -55,6 +55,9 @@ repeats an operation for at least 10 ms, and the fastest round of each program c
 
 """
 nbText: &"""
+All the programs ran on one machine, on 25 December 2026: {run.data["cpu"].getStr}, virtual, with {run.data["cores"].getInt} cores. It is shared: between passes the middle case moved by
+{int(round((run.data["spread"]["nim"][0].getFloat - 1) * 100))}% and one in ten by more than {int(round((run.data["spread"]["nim"][1].getFloat - 1) * 100))}%, which is why the fastest round counts and small differences are called even.
+
 ### Why these sizes
 
 A processor keeps what it used last in small fast memories, its *caches*. On the machine of this run a core has one of {int(round(caches[0]))} KB and one of {int(round(caches[1] / 1024))} MB.
@@ -147,7 +150,7 @@ Building narry for a newer processor is not the answer by itself. We tried it (v
 product is much worse, {r("product", "float32: matmul(f, f)", 100)} times NumPy's time at side 100. On Nimony neither happens, and that was the clue.
 
 Every `float32` result is rounded by a small procedure, `single`. It has a module of its own because JavaScript has no `float32` arithmetic and needs another way to round. Nim 2 turns each module into a C file, and a C compiler cannot write a procedure of
-another file into a loop. So each number waited for a call. The word `inline` puts the procedure in every file that uses it:
+another file into a loop. So each number waited for a call. The word `inline` puts the procedure in every file that uses it. This is its first line, in Nim:
 """
 nbText: """
 ```nim
@@ -205,9 +208,8 @@ Typical time beside NumPy's, at 10, 1,000 and a million items:
 ## Sources
 
 - NumPy {run.data["numpy"].getStr}, and [how it picks its loops](https://numpy.org/doc/stable/reference/simd/build-options.html) for a processor. We turned them off with the environment variable `NPY_DISABLE_CPU_FEATURES` that this documentation describes.
-- The machine: {run.data["cpu"].getStr}, virtual, {run.data["cores"].getInt} cores; Nim {run.data["nim"].getStr}, gcc {run.data["gcc"].getStr}, Nimony `{run.data["nimony"].getStr}`, Node {run.data["node"].getStr}. A shared machine: between passes the middle case moved by
-  {int(round((run.data["spread"]["nim"][0].getFloat - 1) * 100))}% and one in ten by more than {int(round((run.data["spread"]["nim"][1].getFloat - 1) * 100))}%, which is why the fastest round counts and small differences are called even.
-  A whole run an hour earlier counted {first.count(million, vFaster)} faster, {first.count(million, vEven)} even and {first.count(million, vSlower)} slower at a million, where this one has {run.count(million, vFaster)}, {run.count(million, vEven)} and {run.count(million, vSlower)}.
+- What built and ran the programs: Nim {run.data["nim"].getStr}, gcc {run.data["gcc"].getStr}, Nimony `{run.data["nimony"].getStr}`, Node {run.data["node"].getStr}.
+- A whole run an hour earlier counted {first.count(million, vFaster)} faster, {first.count(million, vEven)} even and {first.count(million, vSlower)} slower at a million, where this one has {run.count(million, vFaster)}, {run.count(million, vEven)} and {run.count(million, vSlower)}.
 - [Every loop over plain rows](../every-loop-over-plain-rows/), [How array loops get fast](../how-array-loops-get-fast/), [Where a fit spends its time](../where-a-fit-spends-its-time/), [The price of a small array](../the-price-of-a-small-array/).
 """
 nbSave

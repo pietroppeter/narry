@@ -85,7 +85,7 @@ to the right, smaller to the left. Say how far up it is, and call it `y`. Then a
 picture, once we agree how a number becomes a colour. In this post −1 is blue, 0 is white and 1 is purple.
 
 With narry `x` is a row and `y` is a column, and broadcasting makes the table. Two small functions of this post, `across` and `up`, give
-the row and the column. Here is a picture of 3 by 6 pixels:
+the row and the column. Here is a picture of 3 by 6 pixels, in Nim:
 """
 
 nbCode:
@@ -139,14 +139,14 @@ nbText: &"""
 The second order is what makes a GPU useful. A pixel that is worked out alone needs nothing from its neighbours, so it does not matter who
 does it, or when. The figure has one worker. A GPU has thousands, and gives each one a pixel.
 
-On one core of a processor neither order is better by nature. This is one picture of five waves, 360 by 240 pixels, by narry and
+On one core of a processor neither order is better by nature. This is one picture of five waves, 360 by 240 pixels, on one core of a shared machine in a cloud, by narry and
 by a plain loop that finishes a pixel before the next. narry is faster when the program is compiled with C, and the plain loop in JavaScript. We did not
 look for the reason here:
 
 | | narry, a wave at a time | a plain loop, a pixel at a time |
 |---|---|---|
 | compiled with C | {took("C", 1)} ms | {took("C", 2)} ms |
-| in JavaScript | {took("JavaScript", 1)} ms | {took("JavaScript", 2)} ms |
+| in JavaScript, on Node | {took("JavaScript", 1)} ms | {took("JavaScript", 2)} ms |
 
 There is a middle way too. narry has several backends, the parts that hold the numbers and compute, and a program chooses one.
 [The recording backend](../a-recording-that-remembers/) first writes down the operations of a program and runs them
@@ -169,7 +169,7 @@ Three waves give a floor of triangles and hexagons. With five the picture has a 
 that repeats can have that (a known theorem, which we do not prove here). Patterns like it, ordered and never repeating, are called *quasicrystals*. The idea to
 draw them by adding waves is from [Keegan McAllister](https://mainisusuallyafunction.blogspot.com/2011/10/quasicrystals-as-sums-of-waves-in-plane.html), who did it with arrays in Haskell.
 
-In narry, `x` is a row, `y` a column, and `total` the whole picture:
+In narry, `x` is a row, `y` a column, and `total` the whole picture. This is Nim, and `{.raises: ArrayError.}` says how the function may fail:
 """ & codeOf("waves.nim", "waves") & """
 
 In WGSL, the language in which a web page talks to a GPU, all three are one number:
@@ -188,7 +188,8 @@ The line of a shader needs a frame around it, and this is all of it. `FORMULA` i
 
 """ & wgsl("shader.wgsl") & """
 
-`at` turns the place of a pixel into `x` and `y`, and `mix` makes the colour between two others. There are two shaders in it, and the names say
+`frame` is the sixteen numbers that the page sends, and `@group(0) @binding(0)` is the address by which the page hands them over. `at` turns the place of a pixel, a `vec2f` of two floats, into `x` and `y`. `select` takes the
+colour of −1 or that of 1, by the sign of the number, and `mix` makes the colour between two others. There are two shaders in it, and the names say
 which is which:
 
 | Mark | Called once for each | Answers |
@@ -197,7 +198,8 @@ which is which:
 | `@fragment` | pixel inside the triangle | its colour |
 
 A GPU was made to draw triangles, so it wants to know where one is, even when we only want to fill a rectangle. The trick is one triangle
-so large that the whole picture is inside it. After that we can forget it. In a game the corners are the work of an artist, and the
+so large that the whole picture is inside it. The screen goes from −1 to 1 both ways, and the arithmetic
+with `i` in `corner` puts the three corners at (−1, −1), (3, −1) and (−1, 3). After that we can forget it. In a game the corners are the work of an artist, and the
 vertex shader works out where each corner of a model of a thousand triangles is on the screen, seen from where you stand.
 
 One detail matters when two programs must agree. **The place of a pixel is its middle**: the first one is at 0.5, not at 0. That is why
@@ -220,7 +222,7 @@ kernel described below, so that the answers can be read back as numbers:
 nbText: &"""
 The two pictures are nearly the same, but not to the last digit. On an iPhone the largest difference was {onPhone("Largest difference between two pixels: ")}, and
 {onPhone("of 255: ")} pixels got another shade. The GPU worked out a picture's numbers in {onPhone("(apple): ")} and narry in {onPhone("in JavaScript: ")}, so the GPU was about
-{wholeNumber(timesFaster)} times faster. The phone's screen shows only 60 pictures a second, and narry's time is short enough for that too.
+{wholeNumber(timesFaster)} times faster. The GPU's time is for the kernel below, run many times in a row, without the trip that brings the numbers back. The phone's screen shows only 60 pictures a second, and narry's time is short enough for that too.
 
 Another GPU has another cosine. We also tried a browser on a machine that has none, where a program called SwiftShader stands in for one. There the largest
 difference was {said("Largest difference between two pixels: ")}, and the painted pixels were {said("the painted pixels | ")}. The rules of WGSL let a cosine be wrong by almost
@@ -248,7 +250,8 @@ nbText: """
 ## A kernel is the same thing
 
 In an earlier post, [A GPU for narry](../a-gpu-for-narry/), we met the **kernel**, the program that a GPU runs for arrays. Here is one that computes the same waves, with the same function `at` of the
-shader above. The GPU calls `item` once for each `id.x`, the index of an item, and the kernel works out the row and the column from it:
+shader above. The GPU calls `item` once for each `id.x`, the index of an item, and the kernel works out the row and the column from it. `@workgroup_size(64)` makes
+the GPU start the calls in groups of 64, and `answer` is the array to write into:
 
 """ & wgsl("kernel.wgsl") & """
 
@@ -263,7 +266,7 @@ shader above. The GPU calls `item` once for each `id.x`, the index of an item, a
 In WebGPU the kernel even has the family name: it is a *compute shader*. The last row is the real difference. Because a kernel may write anywhere, one call can fill many places,
 or move a number to another place, as a sort does. A function that only answers with the colour of one pixel cannot.
 
-*Compare* in the figure above runs this kernel, and what comes back is an array like any other.
+*Compare* in the figure above runs this kernel, and what comes back is an array like any other. We wrote this kernel by hand. narry has written its own since today, with its [first backend on a GPU](../an-array-in-a-gpu/), for programs on a computer and not yet in a web page.
 
 ## Where it comes from
 

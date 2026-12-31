@@ -31,6 +31,11 @@ proc bestOf(model: string; rows, columns, classes: int; who: string): string =
   doAssert best < 1.0e9, model & " " & $rows & " " & who
   if best < 10: &"{best:.1f}" else: $int(best + 0.5)
 
+let waits = block:
+  ## How often the fit with 1,000 rows, 32 columns and 8 classes waited for the GPU, in the version of the end of the phase.
+  let line = readFile(here / "fits_on_a_mac.txt").splitLines.filterIt(it.startsWith("regression | 1000 | 32 | 8 | gpu float32 |"))[0]
+  line.split(" | ")[7]
+
 proc learnt(file: string): seq[seq[string]] =
   ## What `learn.nim` printed on a machine: a line for each table.
   for line in readFile(here / file).splitLines:
@@ -41,7 +46,7 @@ for file in ["linux.txt", "mac.txt"]: doAssert learnt(file).len == 20 and farthe
 nbNote(&"""
 - **The milestone is reached.** narry, an array library for Nim that follows NumPy, can now keep its arrays on a GPU. All of its tests pass there, on Linux and on a Mac, on every change. A logistic regression and a PCA learn there and give the answers they give on the processor. [You can run the proof on your own GPU](#the-proof-on-your-gpu).
 - **It pays from some size on.** With 100,000 rows and 8 classes the regression learns about four times faster than on the processor. With 1,000 rows it is much slower.
-- **The same backend runs in a web page**, which was a question, left for later, when the phase opened.
+- **The same backend**, the part of narry that holds the numbers and computes with them, **runs in a web page too**, which was a question, left for later, when the phase opened.
 - **The worst mistakes were not in the GPU's code.** They were a clock that flattered us, a compiler that rewrote one line, and ten million lines committed by accident.
 - **For Pietro**, narry's author: two questions, [near the end](#what-waits-for-pietro).
 """, nkDone, "In short")
@@ -52,11 +57,13 @@ nbText: """
 **M6 · An array on a GPU.** A GPU is a second computer inside a computer: thousands of small workers, with a memory of their own. It is where most of the world's large arrays are computed today. The milestone asked for two things: that narry's whole test suite passes with its arrays there, and that two programs written
 long before, the logistic regression and the PCA of `examples/`, learn there without knowing about it.
 
-A *logistic regression* learns to tell classes apart: this flower or that one, from a few measurements. A *PCA* finds the directions in which a cloud of points is widest. What a program does to have them learn on a GPU is to put the rows there:
+A *logistic regression* learns to tell classes apart: this flower or that one, from a few measurements. A *PCA* finds the directions in which a cloud of points is widest. We wrote both in Nim with narry, after the models of the same names in scikit-learn. What a program does to have them learn on a GPU is to put the rows there. In Nim, with `X` for the rows, `y` for their classes and `bkGpu` for the GPU:
 
 ```nim
 let model = logisticRegression().fit(X.to(bkGpu), y.to(bkGpu))
 ```
+
+The regression learns in steps. In each, the GPU computes from all the rows how wrong the model is (the *loss*) and which way that goes down. The optimiser, which chooses the next coefficients from this, runs on the processor. So the rows stay on the GPU, and only a few numbers travel. [How a model learns](../a-model-that-learns-on-a-gpu/#how-a-model-learns) tells it in full.
 
 ## The proof, on your GPU
 
@@ -70,7 +77,7 @@ nbHowMade """
 """ & codeOf("learn.nim", "learnRegression", "learnDirections")
 
 nbText: &"""
-On a Mac's GPU all {learnt("mac.txt").len} differences are within {farthest("mac.txt") * 1000:.2f} thousandths of the largest number. On Linux, where a processor plays the GPU, they are within {farthest("linux.txt") * 1000:.2f} thousandths too. The PCA of tables this small asks the GPU for little: the means, and for a tall table one product. The directions themselves are found by the processor, whatever the backend, so there is often no difference at all. The same program on C prints it: `sh tools/gpu.sh r docs/devlog/data/milestone_six/learn.nim`.
+On a Mac's GPU all {learnt("mac.txt").len} differences are within {farthest("mac.txt") * 1000:.2f} thousandths of the largest number. On Linux, where llvmpipe, a program of the Mesa project, plays the GPU on the processor, they are within {farthest("linux.txt") * 1000:.2f} thousandths too. The PCA of tables this small asks the GPU for little: the means, and for a tall table one product. The directions themselves are found by the processor, whatever the backend, so there is often no difference at all. The same program on C prints it: `sh tools/gpu.sh r docs/devlog/data/milestone_six/learn.nim`.
 
 The tables of the proof are small, because they are there to be right and not fast. **The size from which a GPU pays** is another measurement, from the post [A model that learns on a GPU](../a-model-that-learns-on-a-gpu/), on GitHub's Mac, in milliseconds, so lower is faster:
 
@@ -82,14 +89,14 @@ The tables of the proof are small, because they are there to be right and not fa
     t.add &"| Regression, {k} classes | {insertSep($n, ',')} × 32 | {bestOf(\"regression\", n, 32, k, \"cpu float32\")} | {bestOf(\"regression\", n, 32, k, \"gpu float32\")} |\n"
   for (n, d) in [(1000, 32), (100_000, 32), (100_000, 256), (1_000_000, 32)]:
     t.add &"| PCA | {insertSep($n, ',')} × {d} | {bestOf(\"pca\", n, d, 0, \"cpu float32\")} | {bestOf(\"pca\", n, d, 0, \"gpu float32\")} |\n"
-  t) & """
+  t) & &"""
 
-The regression with 8 classes is level at 10,000 rows and faster from there. With 2 classes there is less to compute for each row, and it takes more than 100,000. The PCA pays from about 100,000 rows of 32 columns.
+On small tables the waits decide. Each time the program reads what the GPU has computed, it [waits about a millisecond](../an-array-in-a-gpu/#what-a-wait-costs), whatever the size. The fit with 1,000 rows and 8 classes waits {waits} times, and the processor needs {bestOf("regression", 1000, 32, 8, "cpu float32")} ms for all of it. The regression with 8 classes is level at 10,000 rows and faster from there. With 2 classes there is less to compute for each row, and it takes more than 100,000. The PCA pays from about 100,000 rows of 32 columns.
 
 """
 
 nbNote("""
-**On every change**, CI runs the whole suite with narry's arrays on a GPU: on Linux, where a program plays the GPU, with Nim and with Nimony, the new Nim compiler, and on a Mac with Apple's own. Numbers are held to NumPy's, with the rules of decisions [0117](../../decisions/#0117-what-a-right-answer-in-float32-is) and
+**On every change**, CI runs the whole suite with narry's arrays on a GPU: on Linux, where llvmpipe plays the GPU, with Nim and with Nimony, the new Nim compiler, and on a Mac with Apple's own. Numbers are held to NumPy's, with the rules of decisions [0117](../../decisions/#0117-what-a-right-answer-in-float32-is) and
 [0121](../../decisions/#0121-a-gpu-is-a-backend-that-a-program-asks-for-and-only-reading-waits): a function may be 4 units of the last digit away. A sum of more than 128 numbers may be one unit away, because a GPU adds them in another order than NumPy. It is the suite **for the dtypes a GPU has**, `bool`, `int32`, `uint32` and `float32`. An NVIDIA or an AMD card has not been tried.
 """, nkDone, "What was checked, and where")
 

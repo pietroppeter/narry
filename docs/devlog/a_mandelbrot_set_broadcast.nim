@@ -94,11 +94,14 @@ let areaTable = block:
   for a in areas: rows.add "| " & $a["limit"].getInt & " | " & formatFloat(a["area"].getFloat, ffDecimal, 3) & " |"
   rows.join("\n")
 
-nbText: """
+nbText: &"""
 The roadmap of narry, our array library for Nim, asks for the Mandelbrot set "computed without a loop over pixels, as NumPy
 tutorials do it, and what it costs". It is a good test for a young library, because it is
 made of broadcasting, and because it wants two things narry does not have yet: complex
 numbers, and a mask between the brackets, which is an array of bools that picks items, as in NumPy's `z[near]`.
+
+The first picture is computed in your browser while you watch, and the others when this page is built. The times were measured once, on {measured["machine"].getStr}.
+narry and the plain loops ran on one of those cores. They are in Nim, as is all the code shown here, and on C they were built with `-d:danger`, which turns Nim's checks off.
 """
 
 nbNote(&"""
@@ -191,6 +194,8 @@ The part up is the same in every column, so it is **one column**:
 nbText: code("mandelbrot.nim", "proc across*", "proc down*")
 
 nbText: """
+A `Window` is a piece of the plane: its centre `x` and `y`, its width, and how many rows and columns of points it has. `raises: ArrayError` says how a procedure can fail.
+
 Distance from the origin, squared, is `cr * cr + ci * ci`. Broadcasting repeats the row
 downwards and the column across, without copying either, and the sum is a picture:
 """
@@ -208,7 +213,7 @@ nbText: &"""
 
 The first line of `turn` is the rule, the second counts: a comparison gives an array of
 bools, and adding it to an array of integers adds one where it is true. The loop left is
-over the turns, not over the points.
+over the turns, not over the points. `cr.backend` is the backend of `cr`, the part of narry that holds its numbers and computes with them: the new arrays go to the same one.
 
 `turns` does not say how large the picture is. It starts from three arrays with no axes, a
 single 0 each, and broadcasting finds the shape in two turns:
@@ -343,7 +348,7 @@ array operation has no way to skip an item.
 each a walk over all the points that makes a new array. (Ten would do: the two squares are
 computed again in the second line, so that each line can be read alone.) The post
 [What does `a + b * c` cost?](../what-does-a-plus-b-times-c-cost/) found this price on two
-operations. Here the size of the picture hints at where it comes from. The table has nanoseconds a point for 50 turns, and in
+operations. Its reading of NumPy's shorter time is that NumPy writes an answer over an array that nobody needs any more, where narry makes a new one; we did not check that here. Here the size of the picture hints at where it comes from. The table has nanoseconds a point for 50 turns, and in
 the last column narry's time divided by its {50 * operations} operations:
 
 | points | loops that stop | narry | for each operation |
@@ -400,7 +405,7 @@ It wins only when there is much to skip. On 90 by 120 points, on C, in nanosecon
 With 50 turns the bookkeeping costs more than it saves. NumPy gains from the same idea at
 once: {ns(numpyLiving)} ns against {ns(numpyComplex)}, on 300 by 400 points, where narry goes from
 {ns(libraryC)} to {ns(at("C", middle, "living"))}. One reason is in the measurements: `nonzero` takes {opNs(op, "nonzero")} ns an
-item, as much as eight products, because it first reads the whole array out of its backend, the part of narry that holds the numbers and computes with them,
+item, as much as eight products, because it first reads the whole array out of its backend,
 and a turn in which some point leaves calls it twice.
 
 ## What was missing
@@ -427,7 +432,7 @@ targets, as NumPy's do.
 ## What was checked, and what was not
 
 - Checked: every count against the loops on the three targets, and four versions in NumPy
-  against each other: two real arrays, one complex array, the mask of the quickstart, and only the living points. Timings once, on {measured["machine"].getStr}, by `measure.sh`.
+  against each other: two real arrays, one complex array, the mask of the quickstart, and only the living points. Timings once, by `measure.sh`.
 - The pictures of different sizes have the same proportions on purpose. A first run had one
   of 256 by 512 points, which looked slow: a wider window shows more of the set, so its
   points need more turns. It was the picture, not the power of two (which [can make a walk over an array slow](../are-smaller-strides-faster/) too).

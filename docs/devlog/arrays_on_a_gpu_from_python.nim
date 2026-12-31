@@ -41,7 +41,7 @@ x = ny.asarray(table, dtype=ny.float32, device="gpu")
 
 ## How a small package gets to a GPU
 
-A program does not talk to a graphics card by itself. Between them stands a library: narry uses *WebGPU*, the way browsers do it, through [wgpu-native](https://github.com/gfx-rs/wgpu-native), which speaks to every maker's card. That library is several times as large as narry for Python. If it were inside, everybody would download it, and few would use it.
+A program does not talk to a graphics card by itself. Between them stands a library: narry uses *WebGPU*, the way browsers do it, through [wgpu-native](https://github.com/gfx-rs/wgpu-native), which speaks to every maker's card. narry writes the small programs that the GPU runs, its *kernels*, and hands them to that library. A formula such as `exp(-a) * (a - 0.5) ** 2` [becomes one kernel](../one-kernel-for-a-whole-formula/), which runs when somebody needs the numbers. That library is several times as large as narry for Python. If it were inside, everybody would download it, and few would use it.
 
 A Python package may name *extras*: other packages to install only if asked. And somebody already puts wgpu-native on PyPI, for Linux, macOS and Windows: the package [wgpu](https://pypi.org/project/wgpu/), whose version 0.33 carries the very version our backend is written for. So the extra is one line, and we build nothing.
 """
@@ -55,7 +55,7 @@ nbMermaid("""flowchart TD
 nbText: """
 One thing had to change in Nim. A compiled program normally *links* a library: it says at its birth which ones it needs, and does not start when one is missing. narry must start without. So the package is built with a new switch, `-d:narryWgpuLater`: it keeps an empty list of the functions it will want from wgpu-native, and fills it when the first array goes to the GPU, from the file it finds in the package `wgpu`. If there is no such package, or no GPU, the array is not made, and the error says which of the two it was. A Nim program can use the switch too.
 
-The backend itself, compiled into every package, adds a tenth to it: from 1.0 to 1.1 megabytes.
+The backend itself, the part of narry that keeps arrays on the GPU and computes there, compiled into every package, adds a tenth to it: from 1.0 to 1.1 megabytes.
 
 ## What `int64` means where there is none
 
@@ -73,7 +73,7 @@ So whole numbers and fractions now go separate ways:
 | `ny.zeros(3, dtype=ny.float64)` | `ValueError` | digits would be lost without a word |
 | `ny.zeros(3, dtype=ny.float32)` | `float32` | it said so |
 
-A whole number that fits loses nothing in 32 bits. Most fractions lose digits, so there the program has to say it. PyTorch, on a Mac, [refuses `float64` too](https://docs.pytorch.org/docs/main/notes/mps.html). JAX turns [everything into 32 bits](https://docs.jax.dev/en/latest/101/default_dtypes.html), fractions included, with a warning when a program named a dtype of 64 bits.
+A whole number that fits loses nothing in 32 bits. Most fractions lose digits, so there the program has to say it. A sum of whole numbers can still pass two billion on the GPU, and then it wraps around, as it does in Nim. PyTorch, on a Mac, [refuses `float64` too](https://docs.pytorch.org/docs/main/notes/mps.html). JAX turns [everything into 32 bits](https://docs.jax.dev/en/latest/101/default_dtypes.html), fractions included, with a warning when a program named a dtype of 64 bits.
 """
 
 nbNote("""
@@ -85,7 +85,7 @@ Should `int64` on a GPU mean `int32`, as above, or be an error like `float64`? W
 nbText: &"""
 ## scikit-learn on the GPU
 
-scikit-learn does not know narry. It asks an array which functions go with it, and calls those: that is what the [Array API standard](https://data-apis.org/array-api/latest/) is for. So nothing in this program is about a GPU but one word:
+scikit-learn does not know narry. It asks an array which functions go with it, and calls those: that is what the [Array API standard](https://data-apis.org/array-api/latest/) is for. So nothing in this program is about a GPU but one word (`X` is a NumPy table, and `y` has a label for each row):
 
 ```python
 import narry as ny, sklearn
@@ -106,15 +106,15 @@ One function was missing for a good many tests, and it is not in the standard: `
 
 ## What it costs, and when it pays
 
-On GitHub's Mac, {mac["cores"].getInt} cores and a virtual GPU, the middle of five runs in milliseconds, so less is better (of fifty runs for the ten numbers, and of three for the two models of scikit-learn). A run on the GPU ends when a number of the answer is back in Python. All are `float32`.
+On GitHub's Mac, {mac["cores"].getInt} cores and a virtual GPU, the middle of five runs in milliseconds, so less is better (of fifty runs for the ten numbers, and of three for the two models of scikit-learn). The program is `time.py`, at the end of the page. A run on the GPU ends when a number of the answer is back in Python. All are `float32`.
 
 | | NumPy | narry | narry on the GPU |
 |---|---:|---:|---:|
 {timed}
 
-**A product of two large tables is what a GPU is for**: {times("cpu", "gpu", "product")} times as fast as narry on the processor, and a little faster than NumPy, whose products on a Mac go to Apple's own library and a part of the chip made for them. A formula over 4 million numbers gains less: {ms("gpu", "formula")} ms, where narry on the processor takes {ms("cpu", "formula")} and NumPy {ms("numpy", "formula")}. A sum of ten numbers takes {ms("gpu", "small")} ms, because the program sends the work, waits, and gets one number back, and that wait costs the same for ten numbers as for a million.
+**A product of two large tables is what a GPU is for**: {times("cpu", "gpu", "product")} times as fast as narry on the processor, and a little faster than NumPy, whose products on a Mac go to Apple's own library and a part of the chip made for them. narry's own [fast product](../a-product-as-wide-as-the-processor/) was for Intel's and AMD's processors that day, so on this Mac the plain loops did the work. A formula over 4 million numbers gains less: {ms("gpu", "formula")} ms, where narry on the processor takes {ms("cpu", "formula")} and NumPy {ms("numpy", "formula")}. A sum of ten numbers takes {ms("gpu", "small")} ms, because the program sends the work, waits, and gets one number back, and that wait costs the same for ten numbers as for a million.
 
-**The regression learns more slowly on the GPU**, {times("gpu", "cpu", "logistic")} times as slowly as on the processor. The reason is that wait. The optimiser is SciPy's, and it works on the processor: at each of its {mac["ms"]["gpu"]["steps"].getInt} steps it asks for the loss and the slopes, hands back new coefficients, and the numbers travel each time. We counted 98 trips in one fit. Between two trips there is a table times a vector, 10 million products, too little to pay for them. In Nim, [our own logistic regression](../a-model-that-learns-on-a-gpu/) is slower on the GPU for small tables too, and its post shows from which size the GPU wins.
+**The regression learns more slowly on the GPU**, {times("gpu", "cpu", "logistic")} times as slowly as on the processor. The reason is that wait. The optimiser is SciPy's, and it works on the processor: at each of its {mac["ms"]["gpu"]["steps"].getInt} steps it asks for the loss and the slopes, hands back new coefficients, and the numbers travel each time. We counted 98 trips in one fit. Between two trips there is a table times a vector, 10 million products, too little to pay for them. In Nim, [our own logistic regression](../a-model-that-learns-on-a-gpu/) is slower on the GPU for small tables too, and its post shows from which size the GPU wins: with two classes and 32 columns, somewhere between a hundred thousand rows and a million.
 
 So the GPU is worth asking for when each step is heavy: products of tables, or long formulas over millions of numbers. For a model like this one, on a table like this one, the processor is the better place.
 """

@@ -88,7 +88,7 @@ doAssert conformanceOut.count("0 errors") == 3 and "ERROR" notin conformanceOut
 nbText: &"""
 ## What changed
 
-In narry a **backend** is what holds an array's numbers and computes with them. The library has two: `cpu`, which computes, and `tape`,
+narry is an array library for Nim, with the functions of the Python Array API standard and NumPy's answers. In narry a **backend** is what holds an array's numbers and computes with them. The library has two: `cpu`, which computes, and `tape`,
 which writes the operations down and computes when the numbers are read. It asks a backend for its work through **requests**, such as
 `unary`, one operation on every element.
 
@@ -124,7 +124,7 @@ proc unary*(op: UnaryOp; a: Array): Array =
 ```
 
 The other way is a table of functions that each backend fills, and a call through the table.
-A table is open (anyone can fill a new row) and costs an indirect call per operation. Pietro
+A table is open (anyone can fill a new row) and costs an indirect call per operation, about 4 ns when we [timed it on four numbers](../one-array-two-backends/), on Nim 2 and on Nimony. Pietro
 chose the direct way, "the interface should not add costs", and the record said what it
 closed: a `case` lists its branches in the source, so a backend from another package had no
 place to be.
@@ -176,7 +176,7 @@ proc binary*(op: BinaryOp; a, b: TallyArray): TallyArray {.canFail.} =
   after(binary(op, a.inner, b.inner), a.asked + b.asked)
 ```
 
-The rest is a line like these for each request: the whole file is in the fold at the end of
+`CpuArray` is the array type of the CPU backend, and `{.canFail.}` marks a procedure that can raise an error. The rest is a line like these for each request: the whole file is in the fold at the end of
 this page. narry looks for three things in it, and their names all follow from the
 name `tally`:
 
@@ -200,7 +200,7 @@ the library asked "is `TallyArray` indexed?", a backend with one misspelled proc
 quietly become a backend without indexing. With the set, the backend says what it means to
 be, and one that says `capIndexed` and lacks a request does not compile.
 
-The program then has a module that lists its backends, named `narry_backends`:
+The program then has a module that lists its backends. narry imports it by its fixed name, `narry_backends`, when the build has the switch `-d:narryBackends`:
 
 ```nim
 import tally
@@ -210,7 +210,7 @@ export tally
 That is no circle, though narry then imports `narry_backends` and `tally` imports modules of narry: `tally` takes only the ones that come before
 the type `Array`, as its first lines show, and not `narry` itself.
 
-and is built with the switch `-d:narryBackends=tally`. This is a program that uses it, and what it prints on the
+The program is built with the switch `-d:narryBackends=tally`. This is a program that uses it, and what it prints on the
 three targets:
 """
 
@@ -220,8 +220,14 @@ nbText: fence(demo, "text")
 nbNote("""
 `mean(t * 2)` took 3 requests: a multiplication, a sum and a division. The function `mean`
 is written once in the library with two requests, and the backend never hears the word
-*mean*. The tally counts an array used twice, twice. It is a toy, and already a small tool:
-it says how many requests a function of the Array API standard, whose functions narry has, makes to a backend.
+*mean*. These are its last two lines, where `y` is the array as floats and `filled` makes an array that holds one number, the count:
+
+```nim
+let total = reduce(rSum, y, axes, keepdims)
+result = divide(total, filled(dtype(y), @[], scalar(float(count)), backend(x)))
+```
+ The tally counts an array used twice, twice. It is a toy, and already a small tool:
+it says how many requests a function of the standard makes to a backend.
 """, nkNim, "What the tally says")
 
 nbText: &"""
@@ -307,6 +313,8 @@ proc request(code: var string; list, header, chosenBy, capability, yes, no: stri
       code.add filled(no, name, 6)
     i = i + 1
 ```
+
+`starred` is the header with the `*` that exports the procedure, `count` and `nth` read the list of names, and `filled` puts a backend's name in place of `$f`, `$T` and `$K`. The `...` stands for the loop that adds the `*`.
 
 **Why text, and loops with a counter, in 2026?** Because of Nimony, where a macro's body can use neither a seq nor a procedure
 of another module, such as `split`. So it takes the list of the backends, a text with commas, apart letter by letter. The next section says more.

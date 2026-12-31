@@ -44,6 +44,8 @@ nbNote(&"""
 - narry, the array library this site is about, has no array yet, so the post brings a **toy array** of its own: {lineCount("toy.nim")} lines,
   a buffer, a shape, strides and a start. It runs on Nim, on Nimony (the new Nim compiler) and in the browser. The explorer below starts from
   `np.arange(12)`, and on all {numpy.chains} chains of up to three of its operations the toy gives NumPy's answer.
+- The code that drew the arrays was written for this post. It has since moved into
+  narry as `draw`, so narry now draws the toy arrays here.
 """, nkDone, "What was found")
 
 nbText: """
@@ -288,7 +290,7 @@ nbSvg drawArray(flat), "`m.T.reshape(12)`: new memory. The shades are shuffled b
 
 nbText: """
 The rule that decides is NumPy's, and it is not the simple one (a view only when the array is
-contiguous). NumPy pairs runs of old axes with runs of new axes that hold the same number of
+contiguous, that is, when its items lie one after the other in memory, in reading order). NumPy pairs runs of old axes with runs of new axes that hold the same number of
 items (neighbouring axes are taken together until the two numbers agree), and asks only that each run of old axes be one even walk: the same jump in memory from each item to the next. In `m.T.reshape(12)` the two
 old axes, of 4 and 3 items, form one run, because the only new axis holds all twelve. A step along the last axis jumps four tiles, and the step to
 the next row goes elsewhere: not an even walk, so NumPy copies. In the slice below, the only old axis holds six items, two tiles apart. That is an

@@ -54,7 +54,7 @@ doAssert school.len == 12 and one == 1
 nbText: """
 Zero divided by zero has no answer. A computer has to put something in the box all the same, and since 1985 nearly all of them
 have put the same thing: **NaN**, *not a number*. It is a strange creature. It lives among the numbers, it is handed on by sums,
-and it is the only one of them that is not equal to itself:
+and it is the only one of them that is not equal to itself. Here it is in Nim, with narry, the array library of this site:
 """
 
 nbCode:
@@ -68,12 +68,15 @@ nbNote(&"""
   for it, which they use for sorting, grouping and looking things up.
 - **Three of the twelve sort a list wrongly when it holds one NaN**: Python, JavaScript and Nim.
 - **A compiler or a GPU may be told that NaN does not exist.** Then the tests that would find it, such as `x == x`, answer as if there were none.
-- narry, the array library of this site, gave NumPy's answers when fifteen questions were asked of seven numbers. It got a new test and a new warning out of this, and no new code.
+- narry gave NumPy's answers when fifteen questions were asked of seven numbers. It got a new test and a new warning out of this, and no new code.
 """, nkDone, "What was found")
 
 nbText: """
 How NaN stands for a number that is *missing*, and what R writes inside one, is told in [A number that is not
 there](../a-number-that-is-not-there/). This is about the creature itself.
+
+Most of the answers on this page come from three places. Twelve languages and libraries, narry among them, were each asked once, with a small program. What narry says of *Numbers that hurt* is computed when the page is built. Four GPUs were
+asked before, and yours answers when you press the button.
 
 ## Where it lives
 
@@ -219,7 +222,7 @@ nbText: &"""
 This is not only a toy's problem. We asked twelve languages and libraries the same four questions:
 
 {table()}
-**In order.** Python, JavaScript and Nim hand back a list that is not sorted, with no error. Their sorts are cleverer than the toy's, and fall into the same hole. The others decide where NaN goes, and
+**In order.** Python, JavaScript and Nim hand back a list that is not sorted, with no error. Their sorts are cleverer than the toy's, and fall into the same hole: they too compare two numbers at a time, and what a comparison with a NaN answers does not say where the NaN goes. The others decide where NaN goes, and
 nearly all say last. Go says first. Rust will not compile a sort of floats until you name the order you want (we gave it `total_cmp`), nor a set of them at all.
 
 **The largest.** Is it NaN, or the largest of the rest? {handsOn.len} say NaN and {school.len - handsOn.len} skip it. It is an old quarrel. Kahan himself leaned towards skipping: there are "good reasons" for a largest of 5 between
@@ -245,7 +248,7 @@ narry follows the Array API standard, where each NaN is a value of its own in `u
 
 ## Numbers that hurt
 
-NaN is not alone in breaking things that one takes for granted. This table asks fifteen of them of seven numbers in narry. A cross means that it does not hold:
+NaN is not alone in breaking things that one takes for granted. This table asks fifteen of them of seven numbers in narry. "x − x is 0", for example, is `all(x - x == 0)`, where `x` is an array of one number. A cross means that it does not hold:
 """
 
 nbSvg(drawHurts(asText()), "**What can you still believe?** The columns: 1, a zero with a minus, the smallest `float64` above 0, the largest one, infinity, NaN, and -128, the lowest number of an `int8`. The gaps are divisions, which make a float.")
@@ -305,11 +308,11 @@ Here are the answers of four. An iPhone was asked with the button above. Apple's
 | its bits | NaN | NaN | NaN | NaN | NaN |
 
 The two from Apple agree on the worst one: there the oldest trick, `x != x`, finds nothing. The iPhone also says that one of `a < 1` and `a ≥ 1` is true, as for any decent number. For a NaN both are false. And yet it multiplies it by 0 correctly,
-which the other three do not. **Each kind of GPU here breaks different rules**, of those it was asked about: the iPhone the first two, the M1 `a == a` and `a * 0`, and the two programs only `a * 0`. Only the bits are right everywhere, and narry's kernels look at the bits.
+which the other three do not. **Each kind of GPU here breaks different rules**, of those it was asked about: the iPhone the first two, the M1 `a == a` and `a * 0`, and the two programs only `a * 0`. Only the bits are right everywhere, and narry's kernels look at the bits: in WGSL, `(bitcast<u32>(a) & 0x7fffffffu) > 0x7f800000u` is true when the exponent is all ones and the fraction is not empty.
 
 ## What was checked, and what was not
 
-- The fifteen lines of *Numbers that hurt* give NumPy 2.5.5's answers on both of narry's backends (its two ways to store an array and compute), compiled to C, to JavaScript and with Nimony, a new compiler for Nim. The answers of the twelve come from running them, once, in the versions listed in `at_school.json`; Julia was read and not run.
+- The fifteen lines of *Numbers that hurt* give NumPy 2.5.5's answers on both of narry's backends (its two ways to store an array and compute), compiled to C, to JavaScript and with Nimony, a new compiler for Nim. The versions of the twelve are listed in `at_school.json`. Julia was read and not run.
 - narry was searched for a NaN that gets lost. In a row of 1 to 8,193 numbers, a NaN was put in each place where a loop could miss it, and then the largest, smallest, sum, sort, `argmax`, running sum and product were asked, in `float64` and `float32`. No answer was wrong.
 - The table of GPUs has one machine of each kind, asked once. The iPhone's answers came through the browser inside an app, and we do not know which chip it has.
 - The tables of the CDC 6600 were read in Thornton's book. For Zuse's Z3 we read a letter by a computer scientist, and for DEC's machines only what Kahan says of them.

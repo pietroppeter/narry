@@ -33,6 +33,8 @@ nbInteractive "playground", frame(waterDrawing(reiter.grown(0.5, 0.001).water, 0
 nbAppScript "../playground/app.nim"
 
 nbText: &"""
+This is Python itself: [Pyodide](https://pyodide.org/) is Python compiled to WebAssembly, a language that browsers run almost as fast as a program made for the computer. narry's code, which is Nim, is compiled to C and then to WebAssembly too. The first press brings both from this site, and your programs run on your own device. The post [narry in PyScript](../narry-in-pyscript/) tells how that was done, and how to use narry in a page of your own.
+
 It also has [a page of its own](../../playground/), with what each program is and how to write another. That page is the one to bookmark, and the links that *Share* gives open it.
 
 ## In short
@@ -52,13 +54,13 @@ This is the program behind the first button, whole:
 
 The crystal grows on a floor of six-sided tiles, and `picture` colours a tile for each number of a table. Each tile holds some water (the array `air`), and a tile with 1 or more is ice. At every step the ice and the tiles that touch it keep their water and get a little more (`added`), and the water of the other tiles spreads to their neighbours. That is Clifford Reiter's model of 2005, told in [How snow crystals grow](../how-snow-crystals-grow/). The program there is in Nim, and its lines are nearly the same as these.
 
-The word `yield` makes the picture move. A function with `yield` in it does not run to its end: it gives one picture, waits, and goes on when somebody asks for the next. The page asks up to twenty times a second.
+The word `yield` makes the picture move. A function with `yield` in it does not run to its end: it gives one picture, waits, and goes on when somebody asks for the next. The last line, `growing()`, is what the page asks, up to twenty times a second.
 
 ## A room for Python
 
 A page does one thing at a time. While a program computes, the page cannot scroll, and no button answers, *Stop* least of all. In [narry in PyScript](../narry-in-pyscript/) Python ran in the page itself. That was fine for a line or two, but `while True: pass` would have frozen the page for good.
 
-A browser can start a second program beside the page, called a *worker*. The two share nothing and send each other messages. The page sends the program's text, then asks for one picture after the other. The worker sends back each picture, what the program printed, or its mistake:
+A browser can start a second program beside the page, called a *worker*. The two share nothing and send each other messages. The page sends the program's text, then asks for one picture after the other. The worker sends back each picture, what the program printed, or its mistake. On the page's side, in Nim, a message and its answer are one line, `await py.call("more")`, where `more` is the function in Python that gives the next picture:
 """
 
 nbMermaid """sequenceDiagram
@@ -95,11 +97,11 @@ What each program takes, for its first picture and for each one after. *Tiles* i
 | | Tiles | First picture | Each after it |
 |---|---|---|---|
 {table}
-From one picture of the crystal to the next there are five steps of the model. The drum shows how a round skin moves for each of its tones. The tones and their shapes are the eigenvalues and eigenvectors of one matrix, and `ny.linalg.eigh` finds them all before the first picture. So the drum is slow once, and then quick. We measured these times under Node, which runs JavaScript outside a browser. A phone is slower.
+From one picture of the crystal to the next there are five steps of the model. The drum shows how a round skin moves for each of its tones. The tones and their shapes are the eigenvalues and eigenvectors of one matrix, and `ny.linalg.eigh` finds them all before the first picture. So the drum is slow once, and then quick. The Mandelbrot set has a single picture, and goes 300 steps on its 57,600 complex numbers to make it. We measured these times under Node, which runs JavaScript outside a browser. A phone is slower.
 """
 
 nbHowMade """
-[Pyodide](https://pyodide.org/) is Python compiled for a web page, and narry's wheel for it comes from [narry in PyScript](../narry-in-pyscript/). `picture` turns numbers into colours with narry itself: a table of 256 colours, and `take` with a position for each tile. The page puts them on a canvas. For hexagons it moves each row half a tile further right than the one above.
+narry's wheel (the file with a package) for Pyodide comes from [narry in PyScript](../narry-in-pyscript/). `picture` turns numbers into colours with narry itself: a table of 256 colours, and `take` with a position for each tile. The page puts them on a canvas. For hexagons it moves each row half a tile further right than the one above.
 
 The file `playground.py`, in the list at the end of this page, has all that Python knows of the page.
 """
