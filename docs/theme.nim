@@ -177,7 +177,7 @@ const
     ## two links of a chain: the address of a section, to copy
 
   contentsMark = svgUrl("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="3.4" height="3.4" rx=".6"/><rect x="3" y="10.3" width="3.4" height="3.4" rx=".6"/><rect x="3" y="16.1" width="3.4" height="3.4" rx=".6"/><rect x="9" y="5.1" width="12" height="2.2" rx=".6"/><rect x="9" y="10.9" width="12" height="2.2" rx=".6"/><rect x="9" y="16.7" width="12" height="2.2" rx=".6"/></svg>""")
-  reviewMark = svgUrl("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M12 6.4v7.2M8.9 8.2l6.2 3.6M15.1 8.2l-6.2 3.6"/></svg>""")
+  reviewMark = svgUrl("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -1.5 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M12 6.4v7.2M8.9 8.2l6.2 3.6M15.1 8.2l-6.2 3.6"/></svg>""")
     ## a speech bubble with an asterisk: anything you want to say about the page
   moonMark = svgUrl("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.4 14.6A8.8 8.8 0 0 1 9.4 3.6a8.8 8.8 0 1 0 11 11z"/></svg>""")
   sunMark = svgUrl("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="#000" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.4 5.4l1.4 1.4M17.2 17.2l1.4 1.4M5.4 18.6l1.4-1.4M17.2 6.8l1.4-1.4"/></svg>""")
@@ -217,7 +217,7 @@ body > header { position: sticky; top: 0; z-index: 45; padding: .3rem 0 0; backg
 .masthead a { flex: none; min-height: 44px; display: inline-flex; align-items: center; }
 .masthead a:hover { color: var(--ink); }
 .masthead .tool { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0; padding: 0;
-  color: var(--muted); background: transparent; border: 0; cursor: pointer; }
+  color: var(--muted); background: transparent; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .masthead .tool ~ .tool { margin-left: -.7rem; }
 .masthead .repo { margin-right: -.65rem; }   /* the icon, not the room around it, ends where the text does */
 .tool::before { content: ""; width: 1.3rem; height: 1.3rem; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }

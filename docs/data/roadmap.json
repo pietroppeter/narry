@@ -2101,6 +2101,26 @@
           "owner": "Set up the narry stage",
           "post": "narry-0-3",
           "pr": 448
+        },
+        {
+          "id": "style-address",
+          "kind": "tooling",
+          "title": "A new page never gets an old style",
+          "gives": "After an update of the site, no page in the style of the day before.",
+          "what": "When Bubble Star took the place of the pencil on every page, Pietro's phone showed both: the new page with the style file it had kept. The address of a shared file now changes with its content (decision 0141). The post waits: it will also tell how pan-pan is set up.",
+          "done_when": "The address of a shared file changes when the file does, and the post tells the mistake, its cause and how pan-pan was set up.",
+          "status": "started",
+          "owner": "Build Bubble Star for any page"
+        },
+        {
+          "id": "pan-pan",
+          "kind": "tooling",
+          "title": "Send a comment straight from the page",
+          "gives": "A reader sends a comment to Pietro from the page they are reading, with as few steps as possible.",
+          "what": "A reader who writes a comment with Bubble Star has to copy it and open an issue on GitHub. pan-pan, another project of Pietro's, can carry messages from a page to its author. This step first proposes how the two work together on narry's pages: what a reader sees and does, whether an account is needed, and what is stored. Then, on his yes, it sets it up.",
+          "done_when": "A comment written on a page of narry reaches Pietro without leaving the page, and the page How to review a page says how.",
+          "status": "started",
+          "owner": "Build Bubble Star for any page"
         }
       ]
     },

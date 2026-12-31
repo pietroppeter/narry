@@ -1,0 +1,28 @@
+# A new page never gets an old style.
+- at: 2026-12-31 19:38
+  phase: 7
+  about: framework
+  context: "His phone showed the old pencil beside the new bubble, because it had kept the old style file. The cause and the remedy were told to him."
+  decision: "The mistake and its remedy get a post, a decision record and a place on the roadmap."
+  kind: start
+  weight: own
+  record: "0141"
+  source: Bygo48Cazzimgod2TQH7sC
+- at: 2026-12-31 19:46
+  phase: 7
+  about: look
+  context: "On his phone the bubble stood a little higher than the icons beside it, and a tap flashed a square over it."
+  decision: "The bubble goes slightly lower, and nothing flashes on a tap."
+  kind: design
+  weight: own
+  record: "0139"
+  source: A7A1iG5iDCJJKcgX5zfrQJ
+- at: 2026-12-31 19:53
+  phase: 7
+  about: framework
+  context: "A reader who comments on a page has to copy the comments and open an issue on GitHub. pan-pan, another project of his, could carry them. It was asked whether that belongs to this phase or to the next."
+  decision: "Bubble Star and pan-pan in narry are both in this phase, so that giving feedback takes as little effort as possible."
+  kind: steer
+  weight: own
+  asked: true
+  source: DWNyMSiATdQfCcNPpCf1ji
