@@ -330,7 +330,7 @@ doAssert execShellCmd("cd " & quoteShell(docsDir.parentDir) & " && sh docs/devlo
 nbText: """
 ## Play with it
 
-The side quests are what we made with narry for fun, and each page also explains how the thing works. In this film one of narry's four tiles goes to see three of them:
+The side quests are what we made with narry for fun, and each page also explains how the thing works. In this film one of narry's four tiles (Tesserina) goes to see three of them:
 """
 
 nbFilm "telling_the_forum/videos/clay-mountains.mp4", "Three blue tiles of clay wait while a yellow one visits a snow crystal, the Game of Life and a snowman, comes home and turns purple", "Half a minute, with sound. [Side quests in clay](devlog/side-quests-in-clay/) tells how it was made.", 1280
