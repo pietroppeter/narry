@@ -26,3 +26,12 @@
   weight: own
   asked: true
   source: DWNyMSiATdQfCcNPpCf1ji
+- at: 2026-12-31 19:57
+  phase: 7
+  about: framework
+  context: "Three ways for a reader of narry to send comments through pan-pan were put to him: with no account and seen only by him, which was recommended; with GitHub sign-in, as a public issue; or both."
+  decision: "A reader signs in with GitHub, and the comments become a public issue."
+  kind: design
+  weight: chose
+  asked: true
+  source: QgYjdDGnfSMhroSCvCWkQ2

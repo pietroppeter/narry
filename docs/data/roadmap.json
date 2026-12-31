@@ -2117,8 +2117,8 @@
           "kind": "tooling",
           "title": "Send a comment straight from the page",
           "gives": "A reader sends a comment to Pietro from the page they are reading, with as few steps as possible.",
-          "what": "A reader who writes a comment with Bubble Star has to copy it and open an issue on GitHub. pan-pan, another project of Pietro's, can carry messages from a page to its author. This step first proposes how the two work together on narry's pages: what a reader sees and does, whether an account is needed, and what is stored. Then, on his yes, it sets it up.",
-          "done_when": "A comment written on a page of narry reaches Pietro without leaving the page, and the page How to review a page says how.",
+          "what": "A reader who writes a comment with Bubble Star has to copy it and open an issue on GitHub. pan-pan, another project of Pietro's, can carry messages from a page to its author. Pietro chose how the two work together: the reader signs in with GitHub, and the comments become a public issue. Bubble Star gets a button *Send*, pan-pan a page that shows the text once more and opens the issue. *Export* stays, for whoever wants to copy the text.",
+          "done_when": "A reader of narry presses *Send*, signs in with GitHub, and the comments are an issue, with nothing copied by hand; and the page How to review a page says how.",
           "status": "started",
           "owner": "Build Bubble Star for any page"
         }
@@ -2396,19 +2396,6 @@
     }
   ],
   "ideas": [
-    {
-      "id": "review-sent-from-the-page",
-      "title": "Send a review from the page",
-      "what": "A reader signs in with GitHub on the page and presses *Send*, and the review becomes an issue. Today *Export* copies the text, and the reader pastes it into an issue by hand. [pantelegrafo](https://github.com/pietroppeter/pantelegrafo), another project of Pietro's, already has the sign-in and passes messages to an agent. It would have to open the issue too.",
-      "idea": {
-        "part": "site",
-        "on": "2026-12-31",
-        "from": "Pietro",
-        "why": "Pietro asked for it when the review mode got its own page, and put it off until the part that signs a reader in is ready.",
-        "good": "One press in place of copying, opening GitHub and pasting, which is awkward on a phone. The agent could answer under the review.",
-        "bad": "It needs a server that stays up, and pantelegrafo is still an experiment: this waits until it is ready. Somebody who opens an issue on a reader's behalf must also keep unwanted ones out."
-      }
-    },
     {
       "id": "nimony-in-a-page",
       "title": "narry in WebAssembly, through Nimony",
