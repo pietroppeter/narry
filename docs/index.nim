@@ -48,7 +48,7 @@ proc light(t: sink Tabella): Tabella =
 
 nbInit
 nb.doc.filename = docsDir / "index.html"
-nb.usePage(title = "narry",
+nb.usePage(section = "Home", title = "narry",
            description = "narry: arrays for Nim, with the functions of the Array API standard and NumPy's values, on a processor, on a GPU and in a web page.")
 nb.builtWith("docs/band_app.nim")
 nb.builtWith("docs/phases_app.nim")

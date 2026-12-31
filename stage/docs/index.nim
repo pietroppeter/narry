@@ -7,7 +7,7 @@ let posts = devlogPosts()
 
 nbInit
 nb.doc.filename = docsDir / "index.html"
-nb.usePage(title = libraryName, description = libraryName & ": " & libraryWhat)
+nb.usePage(section = "Home", title = libraryName, description = libraryName & ": " & libraryWhat)
 nb.builtWith("docs/phases_app.nim")
 
 nbTitle "", libraryIcon & " " & libraryName, libraryWhat

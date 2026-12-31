@@ -237,6 +237,11 @@ html[data-look="dark"] .tool.look { --icon: var(--sun-mark); }
 .wordmark .frame { fill: none; stroke: var(--ink); stroke-width: 2; }
 .masthead .cadence { color: var(--muted); font-size: .74rem; margin-left: auto; text-transform: uppercase; letter-spacing: .08em; }
 
+/* the icons of the bar, each with what it does, on the page of the look */
+.bar-icons { list-style: none; padding: 0; margin: 1rem 0; }
+.bar-icons li { display: flex; align-items: center; gap: .8rem; padding: .45rem 0; border-bottom: 1px solid var(--line); }
+.bar-icons .tool { flex: none; display: inline-flex; }
+
 /* the title of a page */
 .kicker { margin: 2.1rem 0 .3rem; font: 600 .8rem var(--display); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
 /* the kind of a post or of a step (kindTag, nbPostCard in blocks.nim): its word on a tag, with
@@ -371,6 +376,8 @@ summary.toc-title::before { content: "▸"; color: var(--secondary); transition:
 details.toc[open] > summary.toc-title::before { transform: rotate(90deg); }
 details.toc { padding-top: .55rem; padding-bottom: .55rem; }
 details.toc[open] > summary { margin-bottom: .1rem; }
+.toc .toc-foot { margin: .35rem 0 0; font-family: var(--display); font-size: .95rem; }
+.toc .toc-foot a { color: var(--muted); }
 .toc .number { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: .25rem; }
 main { counter-reset: section; }
 h2.numbered { counter-increment: section; counter-reset: part; }

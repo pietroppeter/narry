@@ -1175,7 +1175,7 @@ nbSave
   data (`docs/devlog/data/the_look_iterated/looks.json`), with the blocks `nbLooks`,
   `nbLookSpecimen` and `nbFontSample`; the typefaces of the other three (`postFaces` in
   `docs/theme.nim`) are kept for that page only.
-- Every page has a table of contents when it has sections (`nbToc`; `usePost` adds it). A press on its title folds it (`tfoldable`, on by default); only the home page starts folded, `nbToc(tfolded = true)` (Pietro, 28 December 2026).
+- Every page has a table of contents when it has sections (`nbToc`; `usePost` adds it). A press on its title folds it (`tfoldable`, on by default); only the home page starts folded, `nbToc(tfolded = true)` (Pietro, 28 December 2026). Its last line leads to the footer (Pietro, 31 December 2026).
 - **The sections of every page are numbered** (Pietro, 26 December 2026: "They should be everywhere"): 2 for a `##` heading, 2.1 for a `###` under it, in the contents
   and at the heading, after its three tiles, so a reader can say *side.19, section 2.1* or *Roadmap, section 3*. `usePage` does it when the page is built: never type a number in
   a heading. The anchors do not change (`#the-memory`). On a living page a number moves when a section is added: link the anchor, and say the number.
@@ -1186,7 +1186,7 @@ nbSave
 - Every page shows its own notebook, folded in the footer, and the pin: `usePage` does it.
 - A figure's program is named on a line that starts with `nbAppScript "`: `docs/scripts.nim` finds it there and compiles them all at once, before the pages.
 - **The header is one line, on a phone too** (Pietro, 27 December 2026): the mark and the name (the way home), the part of the site (`section`, a word or
-  two, at most as long as *Nim 2 and Nimony*), then an icon each for the contents, the review mode, the light or dark mode and GitHub. It stays in sight while the page scrolls (Pietro, 31 December 2026), so
+  two, at most as long as *Nim 2 and Nimony*; the home page says *Home*, so that a screenshot shows where it was taken), then an icon each for the contents, the review mode, the light or dark mode and GitHub. It stays in sight while the page scrolls (Pietro, 31 December 2026), so
   `scroll-padding-top` in `docs/theme.nim` keeps what a link leads to under it, and a title needs no way back to the contents. No page says that it is dated or kept up to date.
 - **The page *The look*** (`docs/look.nim`; Pietro, 28 December 2026) shows the colours, the typefaces, every block and every part that figures share, each at work. A new block of `docs/blocks.nim` gets its
   place there in the same pull request, or the page does not build; so does a new shared part of figures.

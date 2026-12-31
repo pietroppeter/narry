@@ -7,3 +7,19 @@
   kind: start
   weight: own
   source: X8JF13rkb2MekKbLoYeBnA
+- at: 2026-12-31 09:19
+  phase: 7
+  about: look
+  context: "He tried the preview of the bar that stays in sight."
+  decision: "He likes it a lot. The contents of every page end with a link to its footer, two presses from the bar, and the bar of the home page says Home, so that a screenshot shows which page it is."
+  kind: design
+  weight: own
+  source: 7sSwBAPsqVr1fe3fjZhgnv
+- at: 2026-12-31 09:20
+  phase: 7
+  about: look
+  context: "The page The look described the bar at the top in one line of a list."
+  decision: "The change is shown on the page The look too."
+  kind: design
+  weight: own
+  source: VKwtWACwi9unjuCXWNoYG7

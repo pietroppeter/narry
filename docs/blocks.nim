@@ -4,6 +4,7 @@
 ##
 ## - `nbTitle kicker, title, lede`: the top of a page (a post gets it from `usePost`)
 ## - `nbToc`: the contents, from the `##` and `###` headings
+## - `nbBarIcons`: the icons of the bar at the top of every page, with what each does
 ## - `nbNote text, kind, title`: a sheet set apart (`nkPlain`, `nkInfo`, `nkReference`, `nkNim`,
 ##   `nkDone`, `nkWarning`, `nkQuestion`)
 ## - `nbCards what: nbCard(title, href, small, kind): ...`: a grid of cards; `nbPostCard` is the
@@ -246,10 +247,11 @@ newNbBlock(NbToc):
     if openSub: items.add "</ol>"
     if items.len > 0: items.add "</li>"
     let sort = if numbered: " numbered" else: ""
+    const foot = """<p class="toc-foot"><a href="#footer">Footer</a></p>"""   # from the bar to the end of the page in two presses
     if blk.foldable:   # the script of every page opens it for a reader who comes back by an arrow
-      &"""<details class="toc{sort}" id="contents"{(if blk.folded: "" else: " open")}><summary class="toc-title">{blk.title}</summary><nav aria-label="{blk.title}"><ol>{items}</ol></nav></details>"""
+      &"""<details class="toc{sort}" id="contents"{(if blk.folded: "" else: " open")}><summary class="toc-title">{blk.title}</summary><nav aria-label="{blk.title}"><ol>{items}</ol>{foot}</nav></details>"""
     else:
-      &"""<nav class="toc{sort}" id="contents" aria-label="{blk.title}"><p class="toc-title">{blk.title}</p><ol>{items}</ol></nav>"""
+      &"""<nav class="toc{sort}" id="contents" aria-label="{blk.title}"><p class="toc-title">{blk.title}</p><ol>{items}</ol>{foot}</nav>"""
 
 proc addToc*(nb: var Nb, title = "Contents", numbered = false, foldable = true, folded = false) =
   nb.doc.context["toc"] = %true   # the header gets its way to them (`pageHeader`)
@@ -258,7 +260,7 @@ proc addToc*(nb: var Nb, title = "Contents", numbered = false, foldable = true, 
 
 template nbToc*(ttitle = "Contents", tnumbered = false, tfoldable = true, tfolded = false) =
   ## The contents of the page: its `##` and `###` headings, found when the page is saved, each
-  ## with its number (2, 2.1), as at its heading. Every page is numbered (`usePage`), so
+  ## with its number (2, 2.1), as at its heading, and a link to the footer. Every page is numbered (`usePage`), so
   ## `tnumbered` no longer changes anything. With `tfoldable` a press on its
   ## title folds the list away, and another brings it back; `tfolded` starts with it folded.
   nb.addToc(ttitle, tnumbered, tfoldable, tfolded)
@@ -1324,6 +1326,22 @@ func pageHeader(blk: JsonNode, nb: Nb): string =
     &"""<a class="tool repo" href="{repoUrl}" title="GitHub" aria-label="The repository on GitHub"></a></nav>""" &
     "\n</header>"
 
+newNbBlock(NbBarIcons):
+  toHtml:
+    const icons = [
+      ("contents", "Contents", "goes to the contents of the page. A page without contents does not have it."),
+      ("review", "Pencil", "opens the review mode, and closes it. It is dark while the review is open."),
+      ("look", "Moon or sun", "changes to the dark mode, or back to the light one."),
+      ("repo", "GitHub", "leads to the repository.")]
+    var items = ""
+    for (class, name, what) in icons:
+      items.add &"""<li><span class="tool {class}" aria-hidden="true"></span><span><b>{name}</b> {what}</span></li>"""
+    &"""<ul class="bar-icons">{items}</ul>"""
+
+template nbBarIcons*() =
+  ## The four icons of the bar at the top of every page (`pageHeader`), each with what it does.
+  nb.add newNbBarIcons()
+
 # ------------------------------------------------------------------------------------ built with
 # Every post ends with everything else it was built with (Pietro, 24 December 2026; yammy's docs
 # do it with their page *How docs are made*): the files of its data folder, and any other file
@@ -1462,7 +1480,7 @@ proc builtWith*(nb: var Nb, path: string, what = "") =
 func pageFooter(blk: JsonNode, nb: Nb): string =
   let source = nb.doc.context{"source_path"}.getStr
   let highlighted = nb.doc.context{"source_highlighted"}.getStr   # the notebook itself, set by nbInit
-  "<footer><p>Written in Nim with <a href=\"https://github.com/pietroppeter/nimib\">nimib</a> 🐳, tables by " &
+  "<footer id=\"footer\"><p>Written in Nim with <a href=\"https://github.com/pietroppeter/nimib\">nimib</a> 🐳, tables by " &
     "<a href=\"https://github.com/pietroppeter/tabelline\">tabelline</a>. The code on this page ran when it was built" &
     (if source.len > 0: &""" from <a href="{repoUrl}/blob/main/{source}">{source}</a>.""" else: ".") & "</p>" &
     markdownToHtml(measuredAgainst) & markdownToHtml(whoMakesIt) &
