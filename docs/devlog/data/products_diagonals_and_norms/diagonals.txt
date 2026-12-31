@@ -11,7 +11,7 @@ read | covariance/_graph_lasso.py | 52 | cost += alpha * (np.abs(precision_).sum
 read | covariance/_graph_lasso.py | 64 | gap += alpha * (np.abs(precision_).sum() - np.abs(np.diag(precision_)).sum())
 read | covariance/_graph_lasso.py | 101 | diagonal = emp_cov.flat[:: n_features + 1]
 write through flat | covariance/_graph_lasso.py | 102 | covariance_.flat[:: n_features + 1] = diagonal
-read | covariance/_graph_lasso.py | 224 | A.flat[:: A.shape[0] + 1] = 0
+write through flat | covariance/_graph_lasso.py | 224 | A.flat[:: A.shape[0] + 1] = 0
 fill_diagonal | covariance/_shrunk_covariance.py | 50 | _add_to_diagonal(shrunk_cov, shrinkage * mu, xp)
 fill_diagonal | covariance/_shrunk_covariance.py | 103 | _add_to_diagonal(shrunk_cov, shrinkage * mu, xp)
 read | datasets/_samples_generator.py | 1723 | X = np.dot(np.dot(U, 1.0 + np.diag(generator.uniform(size=n_dim))), Vt)
@@ -53,7 +53,7 @@ fill_diagonal | linear_model/_ridge.py | 307 | _add_to_diagonal(K, -alpha[0], xp
 fill_diagonal | linear_model/_ridge.py | 320 | _add_to_diagonal(K, alpha[i], xp)
 fill_diagonal | linear_model/_ridge.py | 322 | _add_to_diagonal(K, -alpha[i], xp)
 write through flat | manifold/_locally_linear.py | 77 | G.flat[:: n_neighbors + 1] += R
-read | manifold/_locally_linear.py | 248 | M.flat[:: M.shape[0] + 1] += 1  # M = W' W - W' - W + I
+write through flat | manifold/_locally_linear.py | 248 | M.flat[:: M.shape[0] + 1] += 1  # M = W' W - W' - W + I
 write through flat | manifold/_spectral_embedding.py | 122 | laplacian.flat[:: n_nodes + 1] = value
 fill_diagonal | manifold/_t_sne.py | 531 | np.fill_diagonal(dist_X, np.inf)
 fill_diagonal | metrics/_classification.py | 1011 | _fill_diagonal(w_mat, 0, xp=xp)

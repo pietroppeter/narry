@@ -56,16 +56,18 @@ let
   fits32 = counts["fit_webgpu"].getInt
 
 nbText: &"""
-The post [What a backend brings](../what-a-backend-brings/) found that other arrays make scikit-learn much faster only on a GPU, and asked if the next backend should aim at one. Pietro answered that it might make sense, and asked what comes first: does a Mac have a GPU? How do people benchmark on one, do they buy machines or rent them? Is Modal a reasonable choice?
+narry is an array library for Nim, a compiled language: it does in Nim what NumPy does in Python, and today it computes on the processor. This post finds out whether it should also compute on a GPU, and how to begin. No part of narry runs on a GPU here: we wrote a small trial program, with kernels of our own, and used narry on the processor to compare the times and to check the answers.
+
+Part of scikit-learn can compute on another library's arrays in place of NumPy's. The post [What a backend brings](../what-a-backend-brings/) found that this makes it much faster only on a GPU. A *backend* is the part of narry that stores the arrays and computes with them, and the post asked if the next one should aim at a GPU. Pietro, narry's author, answered that it might make sense, and asked what comes first: does a Mac have a GPU? How do people benchmark on one, do they buy machines or rent them? Is Modal, a company that rents GPUs by the second, a reasonable choice?
 
 ## What we found
 
 - **Every Mac with an Apple chip has a GPU.** It is on the same chip as the processor, and it can run array programs. It cannot run CUDA, NVIDIA's system, which most of the published numbers are about.
-- **People do all of it: buy, rent, borrow.** Projects with many users keep machines of their own or have them lent. Smaller ones rent by the minute, only when a pull request asks. Single people use a free notebook.
+- **People do all of it: buy, rent, borrow.** Some projects keep machines of their own or have them lent. Others rent by the minute, and scikit-learn does so only when a pull request asks for it. Single people use a free notebook.
 - **Modal is a good choice for us.** It bills by the second, its small GPU costs {money(t4)} an hour, and its free plan has ${prices["modal_free_credits"].getInt} of credits each month, about {freeHours} hours of that GPU.
-- **We can start with no money at all.** GitHub's free Mac runners have an Apple GPU that programs can use. Nim ran there, on the GPU, and its answers agree with narry's.
+- **We can start with no money at all.** GitHub's free Mac runners, the machines that test a project's code, have an Apple GPU that programs can use. Nim ran there, on the GPU, and its answers agree with narry's.
 - **A GPU is slow to start and fast once it runs.** On Pietro's Mac, `exp(a) * sin(b)` on ten million numbers was more than ten times faster on the GPU than with narry on the processor. Adding ten numbers took more than a thousand times longer.
-- **Most GPUs that people own do not like `float64`.** Apple's has none. That matters more to narry than any price: our numbers are `float64` unless you say otherwise.
+- **Most GPUs that people own do not like `float64`.** Apple's have none, and NVIDIA's cards for games are 64 times slower at it than at `float32`. That matters more to narry than any price: our numbers are `float64` unless you say otherwise.
 
 ## What a GPU is
 
@@ -73,7 +75,7 @@ A processor has a few cores, about ten in a laptop, and each is built to finish 
 
 A GPU makes the other choice. It has thousands of small workers, each slower than a core, and uses the space for arithmetic. NVIDIA's guide puts it this way: a processor runs a few tens of threads as fast as it can, and a GPU [runs thousands at once](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/introduction.html), each slower, for a larger total.
 
-It was made for pictures, where every pixel needs the same small computation. An array operation has the same shape: `a + b` is one addition, repeated for every item, and no item waits for another.
+It was made for pictures, where every pixel needs the same small computation. An array operation is the same kind of work: `a + b` is one addition, repeated for every item, and no item waits for another.
 
 The small program that every worker runs is called a **kernel**. This is the whole kernel of `a + b`:
 """
@@ -90,7 +92,7 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
 }
 ```
 
-It has no loop. It says what worker number `id.x` does, and the GPU starts as many as there are items. The language is WGSL, the one of WebGPU, which looks like Rust.
+The first three lines name the arrays in the GPU's memory, two to read and one to write, and `@binding` numbers them in the order in which the program on the processor hands them over. The workers start in groups, here of 256. The kernel has no loop. It says what worker number `id.x` does, and the GPU starts as many as there are items. The language is WGSL, the one of WebGPU, which looks like Rust.
 
 People who make pictures call the same thing a **shader**. A shader for a picture is a function that receives the position of one pixel and returns its colour, and the GPU calls it for all the pixels. The kernel above receives a position in an array, and writes a number. The idea is one: write what happens at one place, and let the GPU do every place.
 
@@ -107,7 +109,7 @@ sequenceDiagram
   P->>G: is it done?
   G-->>P: yes
   G-->>P: copy c back
-""", "**One operation on a GPU.** Three of the five messages are not arithmetic: the copies and the wait. They decide whether a GPU is worth it.")
+""", "**One operation on a GPU.** Only one of the five messages is about arithmetic, *run the kernel*. The others are the copies and the wait. They decide whether a GPU is worth it.")
 
 nbText: """
 Two kinds of machine differ in the copies. A **separate card** has its own memory, and everything goes through a cable. In a **Mac** the processor and the GPU share one memory, so a program that is careful can skip the copy.
@@ -124,7 +126,7 @@ Each maker has its own way in, and a few ways work for all.
 | AMD | gaming PCs, some supercomputers | HIP | depends on the model |
 | Intel | many laptops | SYCL | depends on the model |
 
-**WebGPU** is the way that works for all of them. It was made for browsers, and there are libraries that give it to any program: [wgpu-native](https://github.com/gfx-rs/wgpu-native) runs the same kernel through Metal on a Mac, Vulkan on Linux and DirectX 12 on Windows. The price is that it offers only what all of them have. Its numbers are `float32`, a half precision `float16` where the GPU has it, and integers of 32 bits. It has no type of 64 bits at all.
+**WebGPU** works on all the GPUs of the table. It was made for browsers, and there are libraries that give it to any program: [wgpu-native](https://github.com/gfx-rs/wgpu-native) runs the same kernel through Metal on a Mac, Vulkan on Linux and DirectX 12 on Windows. The price is that it offers only what all of them have. Its numbers are `float32`, a half precision `float16` where the GPU has it, and integers of 32 bits. It has no type of 64 bits at all.
 
 """
 nbNote("""
@@ -134,17 +136,28 @@ nbNote("""
 nbText: &"""
 ## Our first sums on a GPU
 
-We wrote about 200 lines of Nim over wgpu-native, and ran the same program on three machines: Pietro's Mac, and two that GitHub gives for free to public repositories. Everything is in `float32`, and every answer was compared with narry's.
+We wrote about 200 lines of Nim over wgpu-native, and ran the same program on three machines: Pietro's Mac, and two that GitHub gives for free to public repositories. Everything is in `float32`, and about 5,000 numbers of each answer, or all when there were fewer, were compared with narry's. The 200 lines wrap the calls to wgpu-native, so that running a kernel is short. This is the addition of a thousand numbers, in Nim, where `each("a[i] + b[i]")` is the text of the kernel above:
+
+```nim
+let k = g.kernel(each("a[i] + b[i]"))   # g is the GPU, k the compiled kernel
+let a = g.upload(numbers(1000))         # copied to the GPU's memory
+let b = g.upload(numbers(1000))
+let c = g.room(1000)                    # memory for the answer
+g.run(k, [a, b, c], 4)                  # 4 groups of 256 workers
+g.wait()
+```
+
+The kernel of the matrix product is as plain. Each worker computes one item of the answer, with a loop over a row and a column. Both programs, `first.nim` and `wgpu.nim`, are whole at the end of the page.
 
 - **Pietro's Mac**, a laptop with an M3 Pro.
 - **GitHub's Mac**, a virtual one with 3 cores of an M1. It shows a real GPU to its programs, "{apple["gpu"].getStr}".
 - **GitHub's Linux machine, with no GPU.** There Mesa, the open source drivers, [plays the part of one](https://docs.mesa3d.org/drivers/llvmpipe.html) on the processor.
 """
 
-nbSvg(curves(mac, ["a + b", "exp(a) * sin(b)"]), "**Pietro's Mac: time of one operation, with the numbers already on the GPU.** Both axes are logarithmic, from 10 items to 10 million. The GPU's line is flat for a long time, because what it pays is the start. For the exponential and the sine it wins from about a million items. For the addition it never does.")
+nbSvg(curves(mac, ["a + b", "exp(a) * sin(b)"]), "**Pietro's Mac: time of one operation, with the numbers already on the GPU.** Both axes are logarithmic, from 10 items to 10 million. The GPU's line is flat for a long time, because nearly all its time goes to starting the work and waiting for it, whatever the size. For the exponential and the sine it wins from about a million items. For the addition it never does.")
 
 nbText: &"""
-Three things to read there.
+Three things to read in these measurements.
 
 **A call costs about a millisecond**, whatever the size. For an array of ten numbers that is everything. Apple's own library pays much less, as we see below, so most of it is not the GPU's fault.
 
@@ -156,11 +169,11 @@ GitHub's Mac tells the same story with other numbers. The same operation took {n
 
 ### Waiting is what hurts
 
-We also did a hundred small additions, each on the answer of the one before. When the program waited for the GPU after every addition, they took {num(macEach)} ms on Pietro's Mac. When it sent all hundred and waited once, they took {num(macOnce)}, which is {num(macEach / macOnce)} times less. On GitHub's Mac it was {num(each)} ms against {num(once)}.
+We also did the same small addition, of a thousand numbers, a hundred times. When the program waited for the GPU after every addition, the hundred took {num(macEach)} ms on Pietro's Mac. When it sent all hundred and waited once, they took {num(macOnce)}, which is {num(macEach / macOnce)} times less. So most of the millisecond that a call costs is not the sending nor the addition, it is the wait. On GitHub's Mac it was {num(each)} ms against {num(once)}.
 """
 
 nbNote("""
-narry's `tape` backend already works this way: it writes down each operation, and computes only when somebody reads the numbers. It was built as a toy, to prove that the interface does not assume that an operation is over when the function returns. A GPU backend would need exactly that.
+narry's `tape` backend already works this way: it writes down each operation, and computes only when somebody reads the numbers. It was built as a toy, to prove that narry's interface, the list of requests that every backend answers, does not assume that an operation is over when the function returns. A GPU backend would need exactly that.
 """, nkNim, "We have the right shape already")
 
 nbText: &"""
@@ -178,16 +191,16 @@ Our kernels are the simplest ones that work. To see what a GPU gives in expert h
 
 - **Item by item, our simple kernels are as good as MLX's** on large arrays, give or take the noise.
 - **For the product of two tables they are not.** Ours is {num(macMat.f("narry") / macMat.f("gpu"))} times faster than narry on the processor, and still {num(macMat.f("gpu") / macMlxMat.f("numpy"))} times slower than NumPy with no GPU at all, which hands the product to Apple's own library. MLX is {times(macMlxMat, "numpy", "mlx")} times faster than NumPy.
-- **MLX starts sooner.** Its addition of ten numbers takes {num(macMlx.at("a + b", 10).f("mlx"))} ms, and ours {num(mac.at("a + b", 10).f("gpu"))}. So most of the millisecond is probably in how our program waits for an answer through wgpu-native. We have not looked into it yet.
+- **MLX starts sooner.** Its addition of ten numbers takes {num(macMlx.at("a + b", 10).f("mlx"))} ms, and ours {num(mac.at("a + b", 10).f("gpu"))}, as much as our addition of ten million. So most of the millisecond is probably in how our program waits for an answer through wgpu-native. We have not looked into it yet.
 
-And the two products inside a logistic regression, on a million rows of 20 columns:
+And the two products inside a logistic regression, on a million rows of 20 columns, in milliseconds. `X @ w` gives a number for each row from the coefficients `w`, and `X.T @ g` turns a number for each row, how wrong the model is there, into a slope for each coefficient.
 
 | | NumPy | MLX on the GPU | |
 |---|---|---|---|
 | `X @ w` | {num(macMlxFit2.f("numpy"))} | {num(macMlxFit2.f("mlx"))} | {times(macMlxFit2, "numpy", "mlx")} times faster |
 | `X.T @ g` | {num(macMlxFit.f("numpy"))} | {num(macMlxFit.f("mlx"))} | {times(macMlxFit, "mlx", "numpy")} times slower |
 
-**Together they take about the same time**, so a fit on a table with few columns would gain little from this GPU. On GitHub's smaller Mac both were slower on the GPU. The gains that scikit-learn publishes come from larger tables and larger GPUs.
+**Together the two take about the same time on the GPU as in NumPy**, {num(macMlxFit.f("mlx") + macMlxFit2.f("mlx"))} ms against {num(macMlxFit.f("numpy") + macMlxFit2.f("numpy"))}, so a fit on a table with few columns would gain little from this GPU. The measurements do not say why the second is slow. On GitHub's smaller Mac both were slower on the GPU. The gains that scikit-learn publishes come from larger tables and larger GPUs.
 """
 
 nbText: &"""
@@ -199,11 +212,11 @@ Python's numbers and NumPy's are `float64` by default, and so are narry's. GPUs 
 - **WebGPU has none**, on any GPU.
 - **NVIDIA's cards for games have it, on paper.** They do 64 times fewer operations each second than in `float32`. The ones for data centres do half as many as in `float32`.
 
-The [Array API standard](https://data-apis.org/array-api/latest/API_specification/data_types.html) allows for this. A device may lack some dtypes, and its default float may be `float32`: a program is meant to ask, with `dtypes(device=...)`.
+The [Array API standard](https://data-apis.org/array-api/latest/API_specification/data_types.html), the common list of functions and rules for array libraries that narry follows, allows for this. A device may lack some dtypes, and its default float may be `float32`: a program is meant to ask, with `dtypes(device=...)`.
 
-It changes our tests too. Of the {insertSep($cases, ',')} cases where we compare narry with NumPy, {insertSep($fits32, ',')} use nothing that WebGPU lacks. The others need a type of 64 bits, a small integer or a complex number. The backend would answer that it does not have them, which our interface already allows, and `float32` cases would have to be added for what is left thin.
+It changes our tests too. Of the {insertSep($cases, ',')} cases where we compare narry with NumPy, {insertSep($fits32, ',')} use nothing that WebGPU lacks: only `float32`, integers of 32 bits and bools. The others need a type of 64 bits, a small integer or a complex number. The backend would say that it does not have these types, which our interface already allows, so those cases would not be asked of it, and `float32` cases would have to be added for the functions that are left with few.
 
-And answers will not be the same bits. A GPU has its own `exp`. Ours were within {formatFloat(mac.at("exp(a) * sin(b)", 1000).f("farthest") * 1e7, ffDecimal, 1)} parts in ten million, a few units in the last place of a `float32`.
+And answers will not be the same bits. A GPU has its own `exp`. For `exp(a) * sin(b)` on Pietro's Mac, the GPU's answers were within {formatFloat(mac.at("exp(a) * sin(b)", 1000).f("farthest") * 1e7, ffDecimal, 1)} parts in ten million of narry's, a few units in the last place of a `float32`.
 
 ## How others get their machines
 
@@ -213,7 +226,7 @@ We read how projects with GPU code test it and time it, from their own repositor
 |---|---|---|
 | [scikit-learn](https://blog.scientific-python.org/scikit-learn/gpu-ci/) | one NVIDIA T4 | rents GitHub's GPU runner, only for pull requests with a label, with a limit of $50 a month |
 | [Burn](https://github.com/tracel-ai/burn/tree/main/.github/workflows) (Rust) | NVIDIA cards, and Macs | rents, a machine started for each job |
-| [SciPy](https://github.com/scipy/scipy/tree/main/.github/workflows) | an NVIDIA machine | a machine kept for it, on premises by its name |
+| [SciPy](https://github.com/scipy/scipy/tree/main/.github/workflows) | an NVIDIA machine | a machine kept for it, whose name says *on premises* |
 | [tinygrad](https://github.com/tinygrad/tinygrad/tree/master/.github/workflows) | NVIDIA, AMD and Macs | its own machines |
 | [MLX](https://github.com/ml-explore/mlx/tree/main/.github/workflows) | Macs | its own machines |
 | [JuliaGPU](https://github.com/JuliaGPU/buildkite) | all four makers | a pool of machines shared by the Julia projects |
@@ -252,7 +265,7 @@ The cards one can rent are nearly all NVIDIA's, and their names look like random
 
 ### The same names, read again
 
-These are cards of our price table, with what NVIDIA's own pages say of them. The speed is in teraflops, millions of millions of operations each second.
+These are cards of the price table below, with what NVIDIA's own pages say of them. The speed is in teraflops, millions of millions of operations each second.
 
 | card | what the name says | memory | `float32` | `float64` |
 |---|---|---|---|---|
@@ -278,7 +291,7 @@ nbText: &"""
 **What is inside.** A page about a card counts three kinds of units.
 
 - **CUDA cores** are the small workers of this article. They run any kernel, and the `float32` column is about them.
-- **Tensor cores** only multiply small matrices, very fast, mostly in low precision. Neural networks live on them.
+- **Tensor cores** only multiply small matrices, very fast, mostly in low precision, such as numbers of 8 bits. Neural networks live on them.
 - **RT cores** follow rays of light, for pictures. An array library has no use for them.
 
 This is why the largest number on a page can mislead. NVIDIA's page for the H100 goes up to 3,958 teraflops, for matrices in numbers of 8 bits. For our kernels the number to read is 67.
@@ -322,7 +335,7 @@ What the names mean is [just above](#nvidia-s-names-a-primer). For testing that 
 nbNote(&"""
 1. **Learn and build on the Mac**, which has a GPU already.
 2. **Test on GitHub's free runners** at each pull request: correct answers on Linux with no GPU, and on an Apple GPU.
-3. **Time on NVIDIA with Modal**, a few minutes at a time, when there is something to publish. Ten runs of six minutes on a T4 cost about {money(t4)}, inside the free credits.
+3. **Time on NVIDIA with Modal**, a few minutes at a time, when there is something to publish. Ten runs of six minutes on a T4 cost about {money(t4)}, and ten cents for the processor and the memory, inside the free credits.
 4. **Buy nothing** for now.
 """, nkDone, "What we would do")
 
@@ -349,11 +362,11 @@ So a Nim program could have its kernels in Nim, checked by the same compiler. Th
 
 **We propose WebGPU.** It is the only one that runs on the Mac, on the machines that test us and on a rented card, so nobody needs special hardware to use it or to check it. Writing the kernels ourselves is slower and teaches more, and learning is half of why we are here. If what we want is speed on a Mac, with little of our own, MLX is the better answer.
 
-Two warnings. A browser does not let a program stop and wait for the GPU: reading the numbers back is always a promise for later, and `values(a)` in narry answers at once. The kernels would carry over to a web page, and the code around them would not. And a fast matrix product is hard: ours is naive, and on the Linux machine that plays a GPU it was far slower than narry's own.
+Two warnings. A browser does not let a program stop and wait for the GPU: reading the numbers back always gives a promise, JavaScript's word for an answer that comes later, while `values(a)`, which reads an array's numbers in narry, must have them when it returns. The kernels would carry over to a web page, and the code around them would not. And a fast matrix product is hard: ours is naive, and on the Linux machine that plays a GPU it was far slower than narry's own.
 
 ### What the first step would be
 
-Small, so that it can fail cheaply. The operations item by item, sums, and a plain matrix product, in `float32`, written down first and run together when somebody reads the answer. It is done when our tests pass on it for what it says it has, on GitHub's two free runners, and when a post shows from which size it wins.
+Small, so that it can fail cheaply. The operations item by item, sums, and a plain matrix product, in `float32`, written down first and run together when somebody reads the answer. It is done when our tests pass on it for the dtypes it says it has, on GitHub's two free runners, and when a post shows from which size it wins.
 """
 
 nbNote("""
@@ -365,11 +378,11 @@ nbNote("""
 nbText: &"""
 ## What this changes for narry
 
-- **A new step in phase 5**, *A first backend on a GPU*, after the phase's plan.
+- **A new step in phase 5**, *A first backend on a GPU*, after the phase's plan. The [roadmap](../../roadmap/) divides the work on narry into phases, and each opens with a plan.
 - **The default float may depend on the backend.** Today it is `float64` everywhere, and an array made with no dtype would fail on a GPU without one. The step has to settle this, and it is a choice about what a user types.
 - **The tests need more in `float32`.** {insertSep($fits32, ',')} cases of {insertSep($cases, ',')} could run on WebGPU today.
 - **The benchmark page would name the GPU**, beside the machine, and would time from three starting points: numbers already there, numbers copied each time, and many operations with one wait.
-- **`oneLoop()` has a cousin here.** Joining `a + b * c` into one loop saves memory traffic on a processor. On a GPU it also saves the start of a kernel, and the wait between two of them.
+- **`oneLoop()` has a cousin here.** `oneLoop()` is a line that a module can ask for on Nimony, the new Nim compiler. It joins `a + b * c` into one loop, which saves memory traffic on a processor. A GPU backend could join operations into one kernel in the same way. That would also save the start of a kernel, and the wait between two of them.
 
 ## Sources
 

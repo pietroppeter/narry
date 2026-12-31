@@ -14,9 +14,9 @@ nb.builtWith("tools/orders.py", "Asks NumPy in which order 700 answers lie in me
 
 # what the referee printed before and after this step
 let refereeText = readFile(docsDir / "devlog" / "data" / "seventeen_functions_and_no_new_request" / "referee.txt")
-proc number(part, word: string): int =
-  ## The number before `word` in the CPU backend's line, before or after the step.
-  let line = refereeText.split("# " & part & "\n")[1].split("conformance cpu: ")[1].splitLines[0]
+proc number(part, word: string; backend = "cpu"): int =
+  ## The number before `word` in a backend's line, before or after the step.
+  let line = refereeText.split("# " & part & "\n")[1].split("conformance " & backend & ": ")[1].splitLines[0]
   result = parseInt(line.split(" " & word)[0].splitWhitespace[^1])
 let newCases = number("after", "cases") - number("before", "cases")
 let newValues = number("after", "values") - number("before", "values")
@@ -24,19 +24,23 @@ let newValues = number("after", "values") - number("before", "values")
 nbText: &"""
 This step finishes the part of the Array API standard where an array is made, rearranged,
 searched, or treated as a set. Seventeen functions are new, and four that were there take what
-the standard allows them to take: `asarray`, `flip`, `diff` and `where`.
+the standard allows them to take: `asarray`, `flip`, `diff` and `where`. narry is an array library for Nim: its functions are the standard's, and
+NumPy says which values are right.
+
+The code here is Nim. A block with something printed under it ran on narry when this page was built, and the blocks without are pieces of the library itself. (`@[1, 2]` is
+a Nim list, where NumPy has `[1, 2]`.)
 
 ## The findings, first
 
-- **No backend had to learn anything.** A backend answers a short list of requests (slice, join,
-  take, sort, search, multiply two tables and a few more). All seventeen functions are written
+- **No backend had to learn anything.** A backend, the part of narry that stores the arrays and computes with them, answers a short list of requests: compute item by item, change the dtype, copy, fill, choose between two arrays
+  with a mask, reduce, scan (a running sum), join, take, sort, argsort, search, multiply two tables, read or write a part, and read an array in another way (reshape, permute the axes, slice, broadcast). All seventeen functions are written
   with those, so they run on every backend there is, and on one added tomorrow.
-- **One old answer lay in memory the wrong way.** The numbers of a joined array were right, but
+- **`concat`, an older function, wrote its answer in the wrong order in memory.** The numbers of a joined array were right, but
   their order in memory was not NumPy's when the parts were transposed. `roll`, which joins, brought
   it to light. It is corrected.
-- **{insertSep($newCases, ',')} new cases** from NumPy, {insertSep($newValues, ',')} values, pass on Nim, Nimony and
-  JavaScript, on both backends. Only the two functions that multiply and add floats have a
-  tolerance, the one `matmul` already had.
+- **{insertSep($newCases, ',')} new cases** from NumPy, {insertSep($newValues, ',')} values, pass on Nim, on Nimony (the new Nim compiler) and in
+  JavaScript. The referee, our tool that compares narry's answers with NumPy's, checks them on both backends: the CPU backend, and the tape, which records the requests and runs them when the numbers are read. Only `tensordot` and `vecdot`, which multiply and add floats, have a
+  tolerance, the same that `matmul` already had.
 - **NumPy's `unique_values` is not sorted.** It answers in the order of a hash table. narry's
   four `unique` functions all answer sorted.
 
@@ -76,7 +80,7 @@ Five of them have a trick worth seeing.
 
 The obvious way to repeat an array is to join it to itself. For a table repeated 2 times down and
 3 across, that is two joins, and the first one's answer is thrown away. There is a way with one
-pass. Put an axis of length 1 in front of the row, and *stretch* it: broadcasting repeats
+pass. Take a row of three numbers, put an axis of length 1 in front of it, and *stretch* that axis: broadcasting repeats
 without writing, because a stride of 0 reads the same numbers again.
 """
 
@@ -125,20 +129,21 @@ nbCode:
   echo takeAlongAxis(a, columns, axis = 1)
 
 nbText: """
-With more axes there is one part of the sum for each. A wrong column would still be a place
+With more axes the sum has one term for each axis: the index along it, times how many items of the row one step along it skips. A wrong column would still be a place
 somewhere in the row of six, and give a wrong number without an error. So the function first takes
 the columns from the list 0, 1, 2, ..., as long as the axis is. That gives back the
-same columns, counts the negative ones from the end, and refuses the ones that are too large:
+same columns, counts the negative ones from the end, and refuses the ones that are too large. In the code, `s[at]` is the length of the axis, `on`
+the backend, and `steps[at]` how many items one step along the axis skips; `filled` makes an array of that one number:
 
 ```nim
-var place = multiply(take(arange(s[at], backend = on), indices, 0), …)
+var place = multiply(take(arange(s[at], backend = on), indices, 0), filled(dtInt64, @[], scalar(steps[at]), on))
 ```
 
 ### Is it in there?
 
 `isin` could compare every item with every item. It sorts the second array instead, and asks where
 each item *would go* among the sorted ones (`searchsorted`). If the item is there at all, it is at
-that place:
+that place. In the code, `a` is the first array, `x2` the second, `t` the dtype they share, and `search` is the request under `searchsorted` (its `false` asks for the first place among equal items):
 
 ```nim
 let pool = sort(reshape(astype(x2, t, copy = false), @[-1]))
@@ -154,7 +159,17 @@ out right with no line of its own. It is equal to nothing, so it is in nothing, 
 
 A sort brings equal items side by side. One walk over the sorted items then sees where a new
 value starts, counts how many there are, and notes for each item which value it is. That is
-all of `uniqueAll`; the others keep a part of it.
+all of `uniqueAll`; the others keep a part of it. The walk is a plain loop in Nim, on numbers read out of the backend. `v` holds the items, `order` is their `argsort`, and `differ` says whether two items differ:
+
+```nim
+while k < order.len:
+  if k == 0 or differ(v, order[k], order[k - 1]):
+    first.add order[k]
+    counts.add 0
+  counts[counts.len - 1] = counts[counts.len - 1] + 1
+  inverse[order[k]] = counts.len - 1
+  k = k + 1
+```
 """
 
 nbCode:
@@ -169,8 +184,8 @@ nbText: """
 The sort has to be *stable*, which means that equal items stay in the order they had: otherwise
 the "first place" would be any place. The one in the CPU backend is a merge sort, which is.
 
-How long these answers are depends on the numbers, so a backend that records its work instead of
-doing it has to run it here. `nonzero` already did the same.
+How long these answers are depends on the numbers. A backend that records its work instead of
+doing it must know the shape of every answer, and the loop needs the numbers, so it has to run what it recorded here. `nonzero` already did the same.
 
 ### Any product is a matrix product
 
@@ -198,13 +213,13 @@ nbCode:
   echo roll(week, 2)
 
 nbText: """
-The referee was happy with it. But [an earlier
+The referee was happy with it, because the numbers were right. But [an earlier
 step](../what-the-formulas-waited-for/) had learned that a new array in NumPy lies in memory in
 the order of its arguments, and that it matters: floats are added in the order they lie, so
-another order can change the last digit of a sum. That step corrected the elementwise operations and
-the reductions, and compared 500 of them with NumPy's strides. Joining was not among them.
+another order can change the last digit of a sum. That step corrected the elementwise operations (such as `a + b`) and
+the reductions (such as a sum along an axis), and compared the strides of 500 answers with NumPy's. A stride is how far to move in memory for one step along an axis, so the strides tell the order. Joining was not among them.
 
-I added 200 random joins and rolls to that list, and they did not match: a joined array was always written row by
+I added 200 random joins and rolls to that list, and not all of them matched: a joined array was always written row by
 row. Now two transposed tables give a transposed table:
 """
 
@@ -214,19 +229,19 @@ nbFigure "Two tables joined, each the transpose of a table of two rows and three
 
 nbText: """
 My first correction was to reuse the rule of the elementwise operations. One of the 200 still
-differed. When the parts disagree about their order, NumPy decides in two ways: an elementwise
-operation starts from the innermost axis, and `concat` from the outermost, and now and then they
-end up apart. So joining has a small rule of its own in the CPU backend, `joinedOrder`, and all
+differed. Both sort the axes by their strides, comparing two axes at a time, the largest stride outermost. When the parts disagree about their order, NumPy decides in two ways: an elementwise
+operation starts these comparisons from the innermost axis, and `concat` from the outermost, and now and then the two
+end with different orders. So joining has a small rule of its own in the CPU backend, `joinedOrder`, and all
 700 match.
 
-It also explains a line in `roll` that looks like a slip:
+The order in memory also explains a line in `roll` that looks like a slip. `n` is the length of the axis `at`, `s` how far it is rolled, and `slice(x, at, 0, n - s)` is what NumPy writes `x[0:n-s]` along that axis:
 
 ```nim
 result = join([slice(x, at, n - s), slice(x, at, 0, n - s), slice(x, at, 0, 0)], at)
 ```
 
-The third part is empty. An axis of length 1 says nothing about the order in memory, so when an axis of length
-two is rolled by one, neither part can say how `x` lay. The empty slice still can, and costs
+The third part is empty. An axis of length 1 says nothing about the order in memory: nobody ever steps along it, so its stride could be anything, and the rule skips it. So when an axis of length
+two is rolled by one, neither part can say how `x` lay. The rule does not skip an axis of length 0. The empty slice still can, and costs
 nothing.
 
 ## How they are spelled
@@ -247,23 +262,23 @@ nbNote("""
 - **Several arrays come back as a seq**, and answers of different kinds as a **tuple with the
   standard's names**, in camelCase. Nim's tuples have names already, so nothing had to be made.
 - **`asarray(a)` of an array is that array**, not a copy, unless `copy = true`.
-- **`where` takes a number on either side**, or on both. The [Game of
-  Life](../game-of-life-on-an-array/) had asked for it.
+- **`where` takes a number on either side**, or on both, as in `where(marks < 6, 0, marks)`. The program of [Game of
+  Life on an array](../game-of-life-on-an-array/) had needed it.
 """, nkNim, "In Nim")
 
 nbNote("""
 Is `meshgrid([x, y])` right, or should it be `meshgrid(x, y)` as in Python? The brackets are the
 same as in `concat` and `stack`. Without them it reads better, and the functions that take several arrays
 would come in two spellings. [Decision 0051](../../decisions/) has this and six smaller
-choices. The agents took them while Pietro was away.
+choices. The coding agents that write narry took them while Pietro, its author, was away.
 
-**Pietro's answer**, 25 December 2026: the brackets, which he reads better; and Nim lets him leave the parentheses out, `meshgrid [x, y]`.
+**Pietro's answer**, 25 December 2026: the brackets, which are easier for him to read; and Nim lets him leave the parentheses out, `meshgrid [x, y]`.
 """, nkQuestion, "For Pietro, no hurry")
 
 nbNote(&"""
 The referee compares {number("after", "functions compared")} functions with NumPy's values, in
 {number("after", "cases")} cases ({number("before", "cases")} before this step), on Nim 2, Nimony and
-JavaScript, on the CPU backend and the tape. All new cases are the same bits, except some of `tensordot` (at
+JavaScript, on the CPU backend. The tape is asked {number("after", "cases") - number("after", "need", "tape")} of them, because the others write into an array in place, which it cannot do. All new cases are the same bits, except some of `tensordot` (at
 most 2 units in the last place away) and of `vecdot` (1). The tests also run with a backend that
 lives outside the library. The strides of 700 answers are NumPy's.
 
@@ -274,14 +289,12 @@ Not checked: how fast any of it is. `isin` and the `unique` functions sort, and
 nbText: """
 ## What this changes for narry
 
-- Creation, manipulation, sets, searching, indexing functions and the linear algebra outside the
-  extension are done on the [coverage map](../../coverage/), except `from_dlpack`, which waits
-  for the C interface.
+- On the [coverage map](../../coverage/), the page that lists every function of the standard and whether narry has it, these groups are done: creation, manipulation, sets, searching, indexing, and linear algebra
+  without its optional extension. Only `from_dlpack` is missing, which takes an array from another library's memory: it waits for narry's C interface.
 - A joined array lies in memory as NumPy's does.
 - The [user guide](../../guide/) has four new examples: tables with a pattern, choosing by row,
   sets, and moving items.
-- The rule of [The first thirty functions](../the-first-thirty-functions/), to try the requests
-  there are before adding one, has now held for seventeen more.
+- An earlier post, [The first thirty functions](../the-first-thirty-functions/), set a rule: before adding a request, try to write the function with the ones there are. It has now held for seventeen more.
 
 ## Sources
 

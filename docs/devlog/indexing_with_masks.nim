@@ -97,13 +97,18 @@ func code(text: string): string =
 nbText: &"""
 ## What we found
 
+narry is an array library for Nim. Coding agents write it, Pietro directs them, and "we" on this page are the agents.
 `a[a < 0] = 0` is one of the first things a NumPy user types, and narry cannot run it yet.
-The step that builds it has to choose a spelling, and has to say what happens on a backend
-that only records what it is asked. This post reads how others chose, counts what real code
-writes, and ends with a recommendation.
+The step of the roadmap that builds it has to choose a spelling. It also has to say what happens on a
+backend that only records what it is asked, and computes later: a backend is the part of narry that holds
+an array's numbers and works on them, and there can be several. This post reads how others chose, counts
+what real code writes, and ends with a recommendation. Two things here are ours: the counts, made by a script (`usage.py`) that
+reads the source of scikit-learn and SciPy without narry, and a **try-out** (`picks.nim`), which adds the new brackets on top of narry's functions,
+outside the library.
 
-- **Everyone spells a mask the same way**: the array of bools goes between the brackets. NumPy,
-  the standard, Arraymancer, Julia, R and MLX agree, so narry has nothing to invent.
+- **Whoever takes a mask between brackets spells it the same way**: the array of bools goes where an index
+  would. NumPy, the Array API standard (the functions that array libraries in Python agree on),
+  Arraymancer (Nim's tensor library), Julia, R and MLX (which records operations and runs them later, often on a GPU) agree, so narry has nothing to invent.
 - **Reading and writing through a mask are two different problems.** `a[m] = 0` changes some
   numbers and no shape: it can be recorded, as `where(m, 0, a)`. `a[m]` alone gives an array
   whose length is the number of trues, which nobody knows before computing. MLX supports the
@@ -116,10 +121,10 @@ writes, and ends with a recommendation.
   numbers are, so it can always be recorded.
 - **Two arrays at once are where languages disagree**, and where NumPy surprises its own
   users. They are rare: {pairs} uses in pairs, and {blocks2} calls of `ix_`, the function that asks for a block.
-- **A trap of our own.** With the simple implementation, `a[m] += 1` compiles, runs and changes
-  nothing. Real code writes it {maskUpdates} times.
-- **The ellipsis can be the real one.** `...` is not an expression in Nim, but `…`, the single
-  character, is a valid name on Nim, Nimony and JavaScript.
+- **A trap of our own.** If `a[m]` gives a copy and nothing more is done, `a[m] += 1` compiles and runs, adds 1 to the copy, and leaves `a`
+  as it was. Real code writes it {maskUpdates} times.
+- **The ellipsis can be the character `…`.** NumPy's three dots, `...`, are not an expression in Nim, but `…`, a single
+  character, is a valid name on Nim, on Nimony (the new Nim compiler) and in JavaScript.
 """
 
 nbNote(&"""
@@ -134,7 +139,7 @@ nbText: """
 ## Three things that can stand between the brackets
 
 So far narry's brackets take a number, a range, `_` for a whole axis and `newaxis`. All of
-them describe a regular pattern, so the answer can be a **view**: another way to walk the same
+them describe a regular pattern (where to start, and a fixed step along each axis), so the answer can be a **view**: another way to walk the same
 numbers in memory. An array between the brackets has no regular pattern, so its answer is a
 **copy**. The examples on this page run on a try-out of about two hundred lines, written over
 the library's public functions and kept in this post's data folder.
@@ -199,14 +204,16 @@ two ([NEP 21](https://github.com/numpy/numpy/blob/65f89ed/doc/neps/nep-0021-adva
 It calls the difference "a frequent stumbling block", and the block "easier to understand". It
 is still marked *Deferred*.
 
-The proposal's worst example is a mix of a number, a slice and an array. This is NumPy's answer today:
+One example in the proposal is "quite surprising, even to many highly experienced NumPy users": a mix of a number, a slice and an array.
+These are NumPy's answers today, each line an expression and its shape or its value. `x` has shape (2, 3, 4), and `c` holds the numbers from 0 to 8.
+The last line is an update of `a`, four zeros, and `a` after it:
 
 ```text
 {readFile(here / "rules.txt").strip}
 ```
 
 `x[0, :, [0, 1]]` has shape (2, 3), and taking `x[0]` first gives (3, 2). In NumPy a number counts as an
-array when another array is there; the two are separated by a slice, so NumPy cannot tell where the new axis
+array when another array is there, and the two together give one new axis. Here a slice separates the two, so NumPy cannot tell where the new axis
 belongs, and puts it first. The last line is a second surprise: position 1 is named three
 times and gets 1 added once.
 
@@ -245,14 +252,16 @@ nbText: usageTable("mask", "a mask is", {
 nbText: &"""
 What is written through a mask decides whether a backend can record it:
 
-- **One number, `a[m] = 0`**: {oneNumber} of {changes}. The same numbers as `where(m, 0, a)`.
+- **One number, `a[m] = 0`**: {oneNumber} of {changes}. The same numbers as `where(m, 0, a)`, which
+  takes 0 where `m` is true and `a`'s own number elsewhere.
 - **Something read through the same mask, `a[m] = f(b[m])`**: {sameMask}. The same as
   `where(m, f(b), a)` when `f` works item by item, which most do.
-- **Something else**: {otherValue}. Often a number in a variable, sometimes a shorter array made earlier.
+- **Something else**: {otherValue}. Often a number kept in a variable, which the script cannot tell from an array, sometimes a shorter array made earlier.
 
 And what becomes of the items read:
 
-- **Written back through the same mask**: {back} of {maskReads}, the other half of the pattern above.
+- **Written back through the same mask**: {back} of {maskReads}, the right side of the
+  pattern above, `b[m]`. One line can hold several such reads.
 - **Folded at once, `sum(a[m])`**: {folded}. The same as `sum(where(m, a, 0))`.
 - **Kept, as a shorter array**: {kept}. Drop the samples without a label, the bins never used,
   the eigenvalues that are zero. The program goes on with a smaller array, and that is the point.
@@ -261,8 +270,8 @@ The mask is alone between the brackets {thousands(both("mask", "alone, `a[m]`"))
 a number it is rare, but these are lines people need: `X[:, valid]` keeps some columns.
 
 SciPy also shows where such code goes when it must run on several libraries. It has moved many functions to
-the Array API standard, and there it writes `xpx.at(a)[m].set(0)`, {count(sp, "mask", "... of which written as `xpx.at(a)[m]`")} times in these counts, a helper that
-becomes a plain write on NumPy and a `where` on JAX and Dask. It also calls `where` with three arguments
+the Array API standard, and there it writes in the form `xpx.at(a)[m].set(0)`, {count(sp, "mask", "... of which written as `xpx.at(a)[m]`")} times in these counts. `xpx` is
+array-api-extra, a package of helpers for code that follows the standard, and its `at` becomes a plain write on NumPy and a `where` on JAX and Dask. It also calls `where` with three arguments
 {count(sp, "functions", "where(...) with 3 arguments")} times.
 
 ### Positions, and the ellipsis
@@ -294,7 +303,7 @@ block:
 nbText: """
 So there are three ways out: **refuse**, **go on without knowing**, or **stop and compute**.
 
-- *Refuse* is JAX's, and right for JAX: inside `jit` there are no numbers to look at. The price is
+- *Refuse* is JAX's, and right for JAX: inside `jit`, which compiles a function before it has its numbers, there are no numbers to look at. The price is
   that code written for NumPy does not run.
 - *Go on without knowing* is Dask's: the shape becomes `nan`, and many later operations fail
   because they need it. Every function that checks a shape would have to learn about it.
@@ -307,7 +316,8 @@ masks and one for the other functions of this kind.
 
 **narry already does the third.** `nonzero`, `uniqueValues` and `repeat` have the same
 problem, and they read the numbers out of the backend, count, and put the answer back. So the
-try-out does the same for a mask, and counts how often it had to:
+try-out does the same for a mask. Its counter, `asked`, goes up by one each time it has to read the numbers in order to go on. Here is the mean of the
+finite numbers, first with a mask between the brackets, then with `where`:
 """
 
 nbCode:
@@ -337,14 +347,16 @@ block:
       if f.asked > 0: inc stops else: inc straight
   nbText: &"""
 Spellings are judged in use, so here are {all.len} formulas, most of them lines of scikit-learn and SciPy, in NumPy and in the try-out.
-All of them give NumPy's numbers, to the last bit, on the three targets. {stops + straight} do not write in place, so they also ran on the tape: {straight} without stopping, {stops} stopping to count a mask.
+All of them give NumPy's numbers, to the last bit, on the three targets (Nim, Nimony and JavaScript). {stops + straight} do not write in place, so they also ran on the tape: {straight} without stopping, {stops} stopping to count a mask.
+
+To read the Nim: a range written with `..` includes its end, `^1` is the last position, and `_ | -1` is a whole axis walked backwards.
 """
 
 nbText: "### With a mask"
 for name in ["floor-small", "two-branches", "bins-in-use", "drop-null-space"]:
   nbText: pair(name)
 
-nbText: "The second one without a mask between the brackets, which a backend can record whole:"
+nbText: "The function in two branches again, without a mask between the brackets. A backend can record this one whole:"
 nbText: pair("two-branches-recorded")
 nbNote("""
 With `where`, both branches are computed for every item,
@@ -395,7 +407,8 @@ change. For a mask it is a copy, which is changed and thrown away.
 `+=` has to know that its left side was written with brackets. It can: on Nim 2 a macro sees
 the call the brackets became, and on Nimony a plugin sees them as a kind of expression of
 their own. Two small programs in the data folder (`update_nim.nim`, `update_nimony.nim`) show
-each of them telling `a += 1` from `a[2] += 1`. They show that it can be seen, not that the whole rewrite works.
+each of them telling `a += 1` from `a[2] += 1`. They show that the brackets can be seen. We have not built the rest, which turns
+`a[m] += x` into a read, an addition and a write.
 """
 
 nbNote("""
@@ -414,15 +427,16 @@ This is what decision 0048 proposes, with the reason for each point.
 2. **It speaks of its own axis, and the answer's axis stays there.** `X[_, valid]` keeps columns.
    A mask of several axes covers as many. The answer is always a copy.
 3. **Arrays of integers side by side go in pairs**, as in NumPy and the standard: `P[rows, y]`.
-   A block is `C[dims][_, dims]`. With an axis between them, or a mask beside another array, it fails, and
-   the message says to take them one after the other. So no line gives NumPy's surprising shape, or a
+   A block is `C[dims][_, dims]`. Two arrays with a kept axis between them (`x[rows, _, cols]`), or a mask beside another array, fail, and
+   the message says to index twice, with one array each time. So no line gives NumPy's surprising shape, or a
    different answer from NumPy's.
 4. **Writing**: one value for every true, or one value per true in order. `a[m] += x` changes `a`,
    and a position named twice is updated once, as in NumPy.
 5. **On a backend that records**: one value through a mask is recorded as `where`; positions are recorded;
    reading through a mask stops and computes, as `nonzero` does. A backend that cannot do that
    refuses, and `capabilities` says so. The user guide shows the `where` form next to the mask.
-6. **The ellipsis is `…`**, and `ellipsis` in letters on a plain keyboard, as `∙` has `matmul`.
+6. **The ellipsis is `…`**, and `ellipsis` in letters on a plain keyboard, as `∙`, narry's sign for the matrix
+   product, has `matmul`.
 
 Point 3 in the try-out, on NumPy's surprising line:
 """
@@ -433,10 +447,10 @@ nbCode:
   except ArrayError as e: echo e.msg
   echo shape(x[0][_, @[0, 1]])
 
-nbText: """
+nbText: &"""
 The strongest argument against point 3 is that the block is easier to understand, and that Nim users
 may come from Julia or MATLAB. The counts decide it: real code writes pairs more
-often, and a line copied from NumPy that quietly returned a block would be worse than either choice.
+often ({pairs} times, against {blocks2} for the block), and a line copied from NumPy that quietly returned a block would be worse than either choice.
 """
 
 nbNote("""
@@ -445,9 +459,10 @@ ones to look at: `…` with `ellipsis` as its spelling in letters; pairs, and no
 two arrays; and a recording backend that stops and computes when a mask is read, instead of
 refusing.
 
-**Pietro's answer**, 25 December 2026: neither. He expected a block and was puzzled that the standard picked pairs, so two lists between the brackets are
+**Pietro's answer**, 25 December 2026: neither pairs nor a block. He expected a block and was puzzled that the standard picked pairs, so two lists between the brackets are
 refused, and each meaning has a name, `pointsAt` and `blockAt`: "where there was little clarity we go with more clarity. We can always allow the bracket notation later."
 He said nothing against the other two. [Decision 0048](../../decisions/) is accepted so, and the [User guide](../../guide/) shows the two names.
+In the formulas above, `P[rows, y]` becomes `P.pointsAt(rows, y)`, and `C[dims][_, dims]` becomes `C.blockAt(dims, dims)`.
 """, nkQuestion, "For Pietro: decision 0048")
 
 nbText: &"""
@@ -455,10 +470,11 @@ nbText: &"""
 
 - **The step *An array between the brackets* has its plan**: the six points above, the formulas
   of this post to move into `formulas/`, and the update to get right first.
-- **It needs one new request to a backend at most.** Reading is a `take`, and one value per mask is a `where`:
-  requests that are there. Only the write through positions, item by item in the try-out, wants a request of its own.
-- **`capabilities`, which the step *Casts and dtype limits* builds, needs two honest answers per
-  backend**: masks, and shapes that depend on the numbers.
+- **That step needs one new request to a backend at most.** A request is one operation that the library asks of a backend. Reading is a `take`, and writing one value through a mask is a `where`:
+  both are requests that backends answer already. Only the write through positions, item by item in the try-out, wants a request of its own.
+- **`capabilities`, which the step *Casts and dtype limits* builds, needs two answers for each
+  backend**. `capabilities` is the standard's question about what a library can do: here, whether a program can index with a mask, and whether it can call functions whose
+  answer has a shape that depends on the numbers.
 - **The user guide gains a pair of examples**: the mask, and the same with `where`.
 
 ## Sources

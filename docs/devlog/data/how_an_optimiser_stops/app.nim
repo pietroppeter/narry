@@ -38,7 +38,7 @@ proc panel*(h: Hiker): string {.raises: ArrayError.} =
   let (a, b) = h.path[h.path.len - 1]
   let (v, g) = valleyAt(asarray(@[a, b]))
   let note =
-    if h.path.len == 1 and not over: "Down is where the ground is pale; the cross is the lowest point. The empty square is where it will look first."
+    if h.path.len == 1 and not over: "Down is where the ground is pale; the cross is the lowest point. The empty square is where the walker will look first: it asks for the height and the slope there."
     elif not over: "The empty square is the next place to look."
     elif h.w.why == slope: "It stopped: no slope is over 0.0001. The lowest point is " & short(max(abs(a - 1.0), abs(b - 1.0))) & " away."
     else: "It stopped: " & $h.w.why & "."

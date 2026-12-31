@@ -20,27 +20,29 @@ let ice = insertSep($int(narrow["ice"].getFloat), ',')
 doAssert narrow["ice"] == wide["ice"] and narrow["steps"] == wide["steps"]
 
 nbNote(&"""
-- **narry compiles for a Cortex-M7 without a change**, with no operating system under it, and on an emulated one its own tests pass.
+- **narry compiles for a Cortex-M7, the processor of a small device, without a change**, with no operating system under it, and on an emulated one its own tests pass.
 - **The smallest program with an array is {size("all")}.** Nim and C alone are {size("nothing")}.
 - **With only `float32` it is {size("float32")}**, {saved}% less, with loops left out and nothing rewritten.
 - **`float32` is also what makes it quick there.** The same work takes {slower} times as many instructions in `float64`, which this processor has to imitate.
-- **A rule for our own backends** came first: no packages, small, fast enough, and the interface for those who need more ([decision 0088](../../decisions/)).
+- **The question of small devices came with a rule for our own backends**, the parts of narry that hold the numbers and compute: they need no packages, stay small and are fast enough, and a program that needs more takes another backend through the same interface ([decision 0088](../../decisions/), one of the numbered records of what was chosen for narry and why).
 """, nkDone, "What we found")
 
 nbText: &"""
-Should narry keep small devices in mind? Pietro asked it with an idea about our own backends: they need no packages and stay minimal, but fast enough, and the interface leads to more powerful ones. Whether a small device fits
-that idea is a question of size. So this step measured it, on the processor of a small device: the [Playdate](https://play.date), a game console with a crank. The snowflake that grows on it has
-[an article of its own](../a-snowflake-with-a-crank/).
+narry is an array library for Nim, with the functions of the Array API standard and NumPy's values. It is written for computers and for web pages. Should it keep small devices in mind? Pietro, its author, asked us, the AI agents that build it with him, together with an idea about our own backends: they need no packages and stay minimal, but fast enough, and the interface leads to more powerful ones. Whether a small device fits
+that idea is a question of size. So this step measured it, on the processor of a small device: the [Playdate](https://play.date), a game console with a crank. narry's simulation of a growing snow crystal
+was made into a game for it, which has [an article of its own](../a-snowflake-with-a-crank/).
+
+No console was used here. The sizes are those of programs compiled for its processor on a computer, first with narry as it is, then with a copy of narry from which a script leaves out loops. The programs then ran on an emulator.
 
 ## What is small about it
 
 A Playdate has an ARM **Cortex-M7**, a processor for devices, with [16 MB of memory](https://en.wikipedia.org/wiki/Playdate_(console)). Three things are different from a computer:
 
 - **There is no operating system to lean on.** The program brings what it needs, C's mathematics included, and a function that is not in the program is not anywhere.
-- **It counts in 32 bits.** An `int` of Nim has 32 bits there, as it has in a browser, so narry was ready for it.
-- **It computes with `float32` only.** For a `float64` the C compiler writes a small program that works out each sum with whole numbers. [Panic's guide](https://sdk.play.date/inside-playdate-with-c) to the console calls that "extremely slow in comparison".
+- **It counts in 32 bits.** An `int` of Nim has 32 bits there, as it has in a browser, where narry runs too, so narry was ready for it.
+- **It computes with `float32` only.** For a `float64` the C compiler calls a small routine that works out each sum with whole numbers. [Panic's guide](https://sdk.play.date/inside-playdate-with-c) to the console calls that "extremely slow in comparison".
 
-16 MB is a lot for this family. Many of its members count their memory in kilobytes, and a program of {size("all")} does not fit in them.
+16 MB is a lot for this family of processors. Many devices with one count their memory in kilobytes, and a program of {size("all")} does not fit in them.
 
 ## The smallest program
 
@@ -48,11 +50,11 @@ This is it: four numbers, a product, a sum, and the sum of them all.
 
 """ & codeOf("four_numbers.nim", "main") & &"""
 
-It was compiled for the Cortex-M7 with the option for the smallest code, and the linker told to drop every function nobody calls:
+It was compiled for the Cortex-M7 with the option for the smallest code, and the linker told to drop every function nobody calls. The first row is without narry and the second is narry as it is; the others are made with the changed copy described under *A build with fewer dtypes*.
 
 | what is in the program | size |
 |---|---:|
-| Nim and C, no narry | {size("nothing")} |
+| Nim and C: a program with a list of eight numbers | {size("nothing")} |
 | narry, every dtype | {size("all")} |
 | without complex numbers | {size("no complex")} |
 | only `bool`, `int64`, `float32`, `float64` | {size("bool, int64, floats")} |
@@ -65,7 +67,7 @@ Asked for speed, the program with every dtype takes {size("all, -O2")} with `-O2
 
 The program multiplies and adds `float32`. Why does it carry a loop that takes the remainder of `uint16`?
 
-Because in narry the dtype and the operation are **values**, read when the program runs ([decision 0011](../../decisions/)). The multiplication looks like this inside, much shortened:
+Because in narry the dtype and the operation are **values**, read when the program runs ([decision 0011](../../decisions/)). The multiplication looks like this inside, in Nim, much shortened:
 
 ```nim
 case x.dtype
@@ -78,17 +80,17 @@ A linker drops a function that nobody calls. Here every loop is called from some
 that are asked for. It is the price of having one array type.
 """
 
-nbSvg(bytesPicture(measured, "all", "float32"), "Where the bytes are, in thousands. **Purple**: every dtype. **Blue**: only `float32`.")
+nbSvg(bytesPicture(measured, "all", "float32"), "Where the bytes of the smallest program are, in thousands. **Purple**: every dtype. **Blue**: only `float32`.")
 
 nbText: &"""
-Arithmetic and the casts are the largest: arithmetic is written out for each dtype and each operation, and a cast for each *pair* of dtypes. With only `float32`, the casts go from {part("all", "casts")} to {part("float32", "casts")}.
+Arithmetic is the largest part, and the casts, which turn one dtype into another, are large too. Arithmetic is written out for each dtype and each operation, and a cast for each *pair* of dtypes. With only `float32`, the casts go from {part("all", "casts")} to {part("float32", "casts")}.
 
-What does not shrink is C's mathematics, {part("float32", "C's libraries")} of it, now the largest part. Our `sin`, `exp` and `pow` compute in `float64` and round at the end, because that is how the `float32` answers come out right. So a program with nothing but `float32` still
+What does not shrink is C's own libraries, for mathematics and memory: {part("float32", "C's libraries")}, now the largest part. Our `sin`, `exp` and `pow` compute in `float64` and round at the end, because that is how the `float32` answers come out right. So a program with nothing but `float32` still
 carries the `float64` mathematics, and the arithmetic that imitates `float64`.
 
 ## A build with fewer dtypes
 
-The experiment is a script that changes a copy of narry. Where a loop is chosen, it asks whether the build wants that dtype:
+The experiment is a script that changes a copy of narry. Where a loop is chosen, it asks whether the build wants that dtype, with a small function, `keeps`, that the script adds:
 
 ```nim
 of dtInt8:
@@ -102,17 +104,17 @@ of dtInt8:
 this build has no loops for int64
 ```
 
-No array of that dtype can exist, so no missing loop can be asked for. It works because the CPU backend has one place where memory is made and a few templates where loops are chosen.
+No array of that dtype can exist, so no missing loop can be asked for. A script can make this change because the CPU backend has one place where memory is made and a few templates (code that Nim pastes in where it is used) where loops are chosen.
 
-It has one surprise for a user. `arange(12)` makes `int64`, so in the smallest build it fails, and a program types its numbers or asks for `float32`. The mean of a bool or of an integer is a `float64`. These are the standard's rules, and a small build runs into them.
+The small build has one surprise for a user. `arange(12)` makes `int64`, so in the smallest build it fails, and a program types its numbers or asks for `float32`. The mean of a bool or of an integer is a `float64`, so it needs a build that has `float64`. These are the rules of the standard and of NumPy, and a small build runs into them.
 
 ## Does it run?
 
 A program that compiles may still be wrong. QEMU, an emulator, has a board with a Cortex-M7, so the programs could run. Two things were tried.
 
-**Our own tests.** All of narry's test files, one program each, compiled for the board. All 28 files pass. They include the referee, which compares with NumPy's values.
+**Our own tests.** All of narry's test files, one program each, compiled for the board. All 28 files pass. They include the referee, narry's comparison of its answers with NumPy's.
 
-**A real calculation.** The [snowflake](../a-snowflake-with-a-crank/) of the release post: {int(narrow["steps"].getFloat)} steps on a floor of 14,641 tiles, each step about forty operations on whole arrays.
+**A real calculation.** The [snowflake](../a-snowflake-with-a-crank/) of [the post on narry's first release](../narry-0-1/): {int(narrow["steps"].getFloat)} steps on a floor of 14,641 tiles, each step about forty operations on whole arrays.
 
 | | `float32` | `float64` |
 |---|---:|---:|
@@ -121,7 +123,7 @@ A program that compiles may still be wrong. QEMU, an emulator, has a board with 
 | pieces of memory asked for in a step | {int(narrow["pieces"].getFloat)} | {int(wide["pieces"].getFloat)} |
 | deepest stack | {narrow["stack"].getFloat / 1000:.1f} KB | {wide["stack"].getFloat / 1000:.1f} KB |
 
-Both grow the same crystal, with {ice} tiles of ice. An emulator counts instructions; it does not say how long they take, since a real processor also waits for its memory. The console [said it later](../a-snowflake-with-a-crank/): 402 ms for a step at first, and 8 ms once it was written for that processor.
+Both grow the same crystal, with {ice} tiles of ice. An emulator counts instructions; it does not say how long they take, since a real processor also waits for its memory. The console [said it later](../a-snowflake-with-a-crank/): 402 ms for a step at first, and 8 ms once we had written the step by hand as one loop over the memory, in place of its forty operations on whole arrays.
 
 {int(narrow["pieces"].getFloat)} pieces of memory in a step is a lot of asking. An array has its shape, its strides and its numbers in separate pieces, and every view makes a few more. On a computer it is not seen. On a device that has little memory, it is the next thing to look at.
 """
@@ -136,7 +138,7 @@ nbText: """
 
 - **[Decision 0088](../../decisions/)**: our own backends need no package, stay minimal and fast enough, and the interface is the way to more power. The CPU backend must keep compiling for a processor like this one. Nothing is promised about its size.
 - **A new step on the [roadmap](../../roadmap/)**: *Only the loops a program needs*. It turns the experiment into a switch. It would also make every build quicker, on a computer too, because fewer loops are compiled.
-- **`asarray` does not take a list of `float32`.** Numbers on a small device are `float32` from the start, and today they go through a list of `float64`. This is written in the same step.
+- **`asarray` does not take a list of `float32`.** It takes a list of `float64` and converts it to the dtype asked for, as in the program above. Numbers on a small device are `float32` from the start, and today they go through a list of `float64`. This is written in the same step.
 
 ## Sources
 

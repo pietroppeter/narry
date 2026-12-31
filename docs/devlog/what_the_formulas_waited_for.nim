@@ -34,28 +34,32 @@ let argmaxOurs = number(now, "argmax 100000x10", ": argmax")
 let argmaxTheirs = number(theirs, "argmax 100000x10", ": argmax")
 
 nbText: &"""
-[How array formulas are written](../how-array-formulas-are-written/) typed 34 real formulas from
+narry is an array library for Nim, written by coding agents and directed by Pietro, its author. An earlier post,
+[How array formulas are written](../how-array-formulas-are-written/), typed 34 real formulas from
 scikit-learn, SciPy and textbooks with narry, and kept a list of what got in the way. This
 step takes the small things off that list.
 
+The names and the rules come from the Array API standard, a list of functions that array libraries agree on, and every
+value is compared with NumPy's. The code is Nim, unless a line says NumPy. The examples ran when this page was built, and under each is what it printed.
+
 ## The findings, first
 
-- **Two more formulas run, and one lost its detour.** The class a model predicts is
+- **Two more formulas run, and one lost its detour**, the longer way it was written because narry had no `std`. The class a model predicts is
   `argmax(P, axis = 1)`, the first half of a k-means step ends in an `argmin`, and
   standardising columns is now `(X - mean(X, axis = 0)) / std(X, axis = 0)`, as in
-  scikit-learn. 31 of the 34 are written, with NumPy's values.
+  scikit-learn. 31 of the 34 are now written, with NumPy's values. Three of the 31 take a longer way, because narry has no power yet.
 - **`a[1 .. _]` is NumPy's `a[1:]`.** An `_` at either end of a range leaves it open, as in
   Arraymancer.
 - **`var` cannot be called `var`.** It is a word of Nim's. It is `variance` here, the first name
-  of the standard that narry changes ([decision 0045](../../decisions/)).
+  of the Array API standard that narry changes (decision 0045, in [our numbered records](../../decisions/) of what was chosen and why).
 - **The variance found something the sums had not.** On a transposed array its last bits were
   not NumPy's. The formula was right: NumPy's intermediate arrays lie in memory in the order of
-  their arguments, and narry's always lay in rows. Now they do as NumPy's, and as a gift
-  adding two transposed arrays of 1024 by 1024 went from {number(was, "add side 1024", "a.T + a.T")} to
+  their arguments, and narry's always lay in rows. (What NumPy computes from a table stored by columns is stored by columns too.) The numbers were therefore added in another order. Now narry's arrays lie as NumPy's do, and as a gift,
+  because memory is now read straight through, adding two transposed arrays of 1024 by 1024 went from {number(was, "add side 1024", "a.T + a.T")} to
   {number(now, "add side 1024", "a.T + a.T")} ns an item.
-- **`argmax` is right and slow.** Written from the requests a backend already answers, it takes
+- **`argmax` is right and slow.** It is put together from operations that narry already had, and takes
   {argmaxOurs} ns an item where one loop by hand takes {handLoop} and NumPy {argmaxTheirs}. It is
-  filed under the step *Faster loops*.
+  filed under *Faster loops*, a later step of the [Roadmap](../../roadmap/).
 
 ## A variance, and a name
 
@@ -72,7 +76,7 @@ nbCode:
 
 nbText: """
 There is a choice inside "the mean of the squares". When the numbers are a sample, a few people
-measured out of many, dividing by `n - 1` instead of `n` gives a better estimate for everybody.
+measured out of many, dividing by `n - 1` instead of `n` gives a better estimate of the variance of them all.
 Libraries disagree on which one is the default, without a word in the answer:
 
 | | divides by | the other one |
@@ -88,7 +92,7 @@ nbCode:
 
 nbText: """
 This is the whole of it in the library. `meanOf` was there for `mean`; the axes are kept with
-length 1, so that the mean broadcasts against the array it came from.
+length 1, so that the mean broadcasts against the array it came from. `countAlong` says how many numbers each sum added.
 
 ```nim
 proc varianceOf(x: Array; axes: seq[int]; correction: float; keepdims: bool): Array {.canFail.} =
@@ -108,7 +112,7 @@ the same, with a warning.
 nbNote("""
 `var` starts a declaration in Nim, so `var(x)` is a syntax error. A library can still export the
 name between backquotes, and then every user has to type them. `variance` is what Nim's own
-`std/stats` and Arraymancer say. The coverage map shows both names. The choice was the thread's:
+`std/stats` and Arraymancer say. The coverage map shows both names. The agent that built this step chose the name:
 Pietro had left the evening's decisions to the agents, and reviews them.
 """, nkNim, "Why not var")
 
@@ -127,10 +131,11 @@ nbText: """
 The second row has two equal largest numbers: NumPy answers with the first, and so must
 narry.
 
-A backend has no request for this. The rule of
+A backend, the part of narry that holds the arrays and computes with them, answers a short list of requests, and the
+place of the largest is not one of them. The rule of
 [The first thirty functions](../the-first-thirty-functions/) is to try the requests there are
-before adding one, since each new one is work for every backend. `argsort` looks like a way, and
-fails on a NaN: sorting puts it last, and NumPy's `argmax` answers with its place. What works is
+before adding one, since each new one is work for every backend. `argsort` in descending order looks like a way: the first place it gives is that of the largest.
+But it fails on a NaN: sorting puts a NaN last, in descending order too, and NumPy's `argmax` answers with the place of the NaN. What works is
 four steps, here on the same table.
 """
 
@@ -144,15 +149,16 @@ nbCode:
 
 nbText: """
 When a row holds a NaN its largest is NaN, which is equal to nothing, so step 2 also marks the
-NaNs, and the first of them wins. `argmin` is the same with `min` in step 1. Because it is made of
-requests, it ran on both backends, and on a backend from outside the library, the day it was
-written.
+NaNs, and the first of them wins. `argmin` is the same with `min` in step 1. Because both are made of
+requests that these backends already answered, they ran, the day they were written, on narry's two backends (the CPU one, and the tape, which records operations and runs them later)
+and on a third that our tests add from outside the library, as a user's program could.
 """
 
 nbNote(&"""
 Four passes and four arrays to answer what one loop can: {argmaxOurs} ns an item for 100,000 rows of
 10, against {handLoop} for a loop by hand in Nim and {argmaxTheirs} for NumPy. The step *Faster loops*
-now has it on its list, as a request of its own. The answer will not change, only the time.
+now has it on its list, as a request of its own, which a backend can answer with one loop. The answer will not change, only the time.
+Each time is the best of nine runs on one machine, narry and the loop compiled to C with `-d:release` (`timings.nim` and `timings.py`, below).
 """, nkWarning, "The price")
 
 nbText: """
@@ -174,7 +180,8 @@ the last down to 5. It is where the walk starts or stops, whichever way it goes,
 `a[2::-1]`.
 
 `_` is not a name a Nim program can use, so the brackets look at the text of each index before its
-type is known: a macro on Nim 2, a plugin on Nimony, which must say the same.
+type is known, and rewrite it. On Nim 2 a macro does this. On Nimony, the second compiler that narry is written for, a plugin does,
+and it must give the same result:
 
 | written | becomes |
 |---|---|
@@ -182,17 +189,18 @@ type is known: a macro on Nim 2, a plugin on Nimony, which must say the same.
 | `2 .. _` | `startingAt(2)` |
 | `_ .. 2` | `upTo(2)` |
 | `_ ..< 2` | `upTo(before(2))` |
-| `0 ..< _` | does not compile: `before` of nothing |
+| `0 ..< _` | does not compile: there is no last item to leave out |
 
-The two new names are ordinary procedures that give an `Index`, and `index` finds the open end
-when it knows the length of the axis and the sign of the step:
+The two new names, `startingAt` and `upTo`, are ordinary procedures that give an `Index`. The procedure `index`, which reads the array, finds the open end
+when it knows the length of the axis, `n`, and the sign of the step:
 
 ```nim
 if i.firstOpen: first = (if i.step > 0: 0 else: n - 1)
 if i.lastOpen: last = (if i.step > 0: n - 1 else: 0)
 ```
 
-The moving average is the formula that gains most. In NumPy, then in narry before and after:
+The moving average is the formula that gains most. In narry `^n` is the `n`-th item from the end, and `..<` leaves out the end of a range, so `_ ..< ^n`
+is Python's `:-n`. In NumPy, then in narry before and after:
 
 ```python
 c[n:] = c[n:] - c[:-n]
@@ -212,7 +220,10 @@ units off in their last place. The difference has nothing to do with statistics.
 Adding floats in another order changes the last bits, and narry already adds in NumPy's
 order, which follows the memory. But a variance sums `d * d`, a new array. In which order does a
 *new* array lie in memory? narry wrote every answer in rows. NumPy keeps the order its
-arguments have:
+arguments have.
+
+The **stride** of an axis is how far apart in memory two neighbours along it are. A table in rows has stride 1 along a row, and the length of a row
+down a column. Transposing moves no number: it swaps the strides, so a transposed table lies in memory by columns. Its sum with itself does too:
 """
 
 nbFigure "`t + t`, where `t` is a table of two rows and three columns, transposed. The memory on top is in the order of `t`, not of the rows of the answer: the strides are 1 and 3.":
@@ -221,9 +232,10 @@ nbFigure "`t + t`, where `t` is a table of two rows and three columns, transpose
 
 nbText: """
 NumPy's documentation of a ufunc's `order` argument calls this `'K'`: "match the element
-ordering of the inputs as closely as possible". It is the default. The rule, for two axes one outside the
-other: the outer one goes inside when its stride is smaller; an array that is stretched along an
-axis says nothing; and when two arrays disagree, rows win. In the CPU backend:
+ordering of the inputs as closely as possible". It is the default. The rule looks at two axes at a time, an outer and an inner one.
+They change places in the memory of the answer when the stride of the outer one is smaller, so that the axis with the smallest stride ends up innermost, its neighbours side by side.
+An array that is stretched along one of them by broadcasting (one row used for all the rows, say) has no
+say. When two arrays disagree, the axes stay as they are, in rows: one array against the change is enough. In the CPU backend:
 
 ```nim
 proc swaps(outer, inner: int; strides: openArray[seq[int]]): int =
@@ -240,8 +252,8 @@ proc swaps(outer, inner: int; strides: openArray[seq[int]]): int =
 
 `memoryOrder` sorts the axes with it, the loop walks its arguments in that order, and the answer
 gets the strides to match. The usual case, everything in rows, is seen at once and changes
-nothing. Comparisons, conversions, `where` and the reductions follow the same rule: the mean that
-is taken away is itself an answer, and with its axes in rows some of the variances were still
+nothing. Comparisons, conversions, `where` and the reductions follow the same rule. The mean had to: it
+is itself an answer, and then an argument of the subtraction. While it lay in rows it disagreed with the transposed array, so the differences came out in rows, and some of the variances were still
 wrong.
 
 The effect can be seen on this page. `copy` lays an array out in rows, and the variance of the
@@ -257,12 +269,12 @@ nbCode:
   echo max(abs(fromView - fromCopy))
 
 nbText: &"""
-Both are right to fifteen digits, and one of them is NumPy's.
+Both are right to fifteen digits, and one of them is NumPy's. Having NumPy's lets the tests ask for the same bits, with no tolerance.
 
 There was a second reason to do this. [Are smaller strides
 faster?](../are-smaller-strides-faster/) had measured that adding two transposed arrays reads both
-against the grain of the memory. An answer in the order of its arguments is read and written
-straight through:
+against the grain of the memory: the loop followed the rows of the answer, and jumped in memory at each step. An answer in the order of its arguments is read and written
+straight through. After the change `a.T + a.T` takes as long as `a + a`, and NumPy still needs only about a third of that:
 
 | `a.T + a.T`, ns an item | before | after | `a + a`, after | NumPy |
 |---|---:|---:|---:|---:|
@@ -275,9 +287,10 @@ files below.
 """
 
 nbNote("""
-The referee has 1,347 new cases: 1,272 for the four functions and 75 for open ranges, read and
+The referee, our test that compares narry's answers with NumPy's, has 1,347 new cases: 1,272 for the four functions and 75 for open ranges, read and
 written. All are NumPy's bits, with no tolerance, on Nim 2, Nimony and JavaScript, on both
-backends (the tape is not written to). The order in memory is checked apart: 500 random operations
+backends. (The tape cannot be written to, so it skips the
+cases that write.) The order in memory is checked apart: 500 random operations
 on views, stretched, reversed and permuted, with NumPy's strides and the bits of a sum over each
 answer. The formulas run against NumPy's values on the same three targets.
 
@@ -288,12 +301,12 @@ nbText: """
 ## What this changes for narry
 
 - Four functions of the standard are done: `var` (as `variance`), `std`, `argmax`, `argmin`.
-- `standardize`, `predict-class` and `nearest-centre` are written without a detour for what was
-  on this step's list. Three formulas still wait: for a write through a mask, a linear solve, and
-  a median. Three more take a detour for want of a power, which is the step *The rest of the
-  elementwise functions*.
+- Three formulas of the collection, `standardize`, `predict-class` and `nearest-centre`, now use the functions of this step, and no formula takes a detour any more for something on its list.
+  Three formulas still wait: for a write through a mask, a linear solve, and
+  a median. Three more (`nearest-centre` is one) take a detour for want of a power, which the step *The rest of the
+  elementwise functions* will add.
 - A new array lies in memory in the order of its arguments. A backend that wants NumPy's last
-  bits has to do the same, and `tests/test_orders.nim` holds the CPU backend to it.
+  bits has to do the same, and `tests/test_orders.nim` checks that the CPU backend does.
 - *Faster loops* loses one item, the transposed sum, and gains one, a request for `argmax`.
 - The user guide shows the open ranges, the variance and `argmax`, and says why `var` has
   another name.

@@ -35,13 +35,13 @@ for f in walkFiles(docsDir.parentDir / "reference" / "values" / "*fft*_values.ni
 doAssert cases > 2000, $cases
 
 nbText: &"""
-narry has the standard's fourteen Fourier functions: `fft` and `rfft`, their ways back, the same along several axes, and what goes with them.
+narry, our array library for Nim, now has the fourteen Fourier functions of the Array API standard, the list of functions that narry follows: `fft` and `rfft`, their ways back (`ifft`, `irfft`), the same along several axes, and what goes with them, such as `fftfreq` and `fftshift`. All the code on this page is Nim, except where a block says Python. The methods are the textbook ones, and the code of the transforms is our own, in the file `src/narry/waves.nim`. It works on plain rows of floats, and narry's arrays go in and come out.
 
-- **They agree with NumPy** on {insertSep($cases, ',')} stored cases, on every backend, on Nim 2, on Nimony and on JavaScript. Every length is fast, a prime one too.
-- **They are as exact as NumPy's.** The farthest answer found is {short(worst("c", "c_real", "js", "js_real"))} roundings of its largest number from the true one; NumPy's is {short(worst("numpy", "numpy_real"))}.
-- **Beside NumPy's C++**: many signals in one call take {beside("many-rfft-125x512")} times its time when they are real and {beside("many-fft-125x512")} when complex; one signal of 1,024 numbers {beside("one-fft-1024")}, a picture {beside("picture-rfftn-512x512")}. In a browser it is
-  {beside("one-fft-1024", "js")} to {beside("many-rfft-125x512", "js")} times.
-- **One line of NumPy does not carry over by place**: `fftn` has `axes` before `s` ([a question at the end](#one-order-that-is-not-numpy-s)).
+- **They agree with NumPy** on {insertSep($cases, ',')} stored cases, on every backend (the part of narry that holds the numbers of an array and computes with them), on Nim 2, on Nimony (the new Nim compiler) and on JavaScript. Every length is fast, a prime one too.
+- **They are as exact as NumPy's.** The farthest answer found is {short(worst("c", "c_real", "js", "js_real"))} roundings of its largest number from the true one (a rounding is the relative precision of a float, 2.2e-16); NumPy's is {short(worst("numpy", "numpy_real"))}.
+- **They are mostly slower than NumPy's**, which are C++. For 125 signals of 512 numbers in one call, narry takes {beside("many-rfft-125x512")} times as long as NumPy when they are real and {beside("many-fft-125x512")} times when complex; for one complex signal of 1,024 numbers {beside("one-fft-1024")} times, and for a picture of 512 by 512 {beside("picture-rfftn-512x512")}. In JavaScript the same four take
+  {beside("one-fft-1024", "js")} to {beside("many-rfft-125x512", "js")} times as long as NumPy. We measured this before writing the post, on a shared machine with an Intel processor (its model was not noted down), with one thread, and ran the JavaScript in Node.
+- **One call copied from NumPy may need a change**: `fftn` takes `axes` before `s`, the lengths, and NumPy the other way around ([a question at the end](#one-order-that-is-not-numpy-s)).
 
 ## What a transform says
 
@@ -67,8 +67,7 @@ The strength is the size of each complex number divided by half the length, beca
 """
 
 nbText: """
-Each number of the answer is complex: its size is the strength of the wave, and its angle is where the wave starts. The definition is short. Number `k` of the answer is the signal, times a wave that goes around `k` times, added up. As a table of
-all the waves, it is one matrix product:
+Each number of the answer is complex: its size is the strength of the wave, and its angle is where the wave starts. The definition is short. Number `k` of the answer is the signal, times a wave that goes around `k` times, added up. With all the waves in a table, one in each row, the whole transform is one matrix product (`∙`). The last line prints the largest difference from the answer of `fft`:
 """
 
 nbCode:
@@ -90,7 +89,7 @@ That is `n` products for each of `n` numbers. For a signal of 1,024 it is about 
 
 ## Passes
 
-Take every second number of the signal, and transform that half; then the other half. The two answers have everything that is needed: the full answer is their sum and their difference, after the second one has been turned.
+Take every second number of the signal, and transform that half; then the other half. The two answers have everything that is needed: the full answer is their sum and their difference, after the second one has been turned: its number `k` is multiplied by the point that lies `k` twelfths of the way around the circle. In the code, `x[1 .. ^1|2]` is NumPy's `x[1::2]`, and the last line prints the difference from `fft` again.
 """
 
 nbCode:
@@ -102,11 +101,13 @@ nbCode:
   echo toFloat(max(abs(joined - fft(x))))
 
 nbText: &"""
-Each half can be cut again, and so on down to single numbers. Cutting in four at a time needs fewer products still, so 1,024 numbers take {perPass(1024)} passes. A length that has threes and fives in it is cut in three and in five.
-Our passes are written the way T. G. Stockham arranged them: each reads one row and writes another, and the answer comes out in order, with no shuffling at the end. This is the pass that cuts in two, the smallest:
+Each half can be cut again, and so on down to single numbers. Each round of cuts is one pass over the signal. Cutting in four at a time needs fewer products still, and 1,024 numbers, which are 4 × 4 × 4 × 4 × 4, take {perPass(1024)} passes. A length that has threes and fives in it is cut in three and in five.
+Our passes are written the way T. G. Stockham arranged them: each reads one row and writes another, and the answer comes out in order, with no shuffling at the end, which passes that write over their own input need. This is the inner loop of the pass that cuts in two, the smallest:
 """ & codeOf("src/narry/waves.nim", "two") & """
 
-`x` is read and `y` written; the real and the imaginary parts are rows of their own, so the loop is on floats. The loop over `q` does the same arithmetic on numbers that stand side by side, so a C compiler does several at a time.
+`x` is read and `y` written; the real and the imaginary parts are rows of their own (`xr` and `xi`), so the loop is on floats. The two numbers that are added and subtracted stand `step` apart, and `wr` and `wi` are the point of the circle that turns the second result. Here the turn comes after the subtraction, not before it as in the example above; both ways give the transform. The loop over `q` does the same arithmetic on numbers that stand side by side, so a C compiler does several at a time.
+
+`a` is the place where the loop starts to read, and `b` where it starts to write. `s` is how many numbers stand side by side. It is 1 in the first pass of a single signal, and each pass multiplies it by the number of parts it cuts in.
 
 A length takes one of two ways:
 """
@@ -120,15 +121,26 @@ nbMermaid("""flowchart TD
   B -->|yes| C["the chirp: a longer signal,<br>whose length we choose"]
   C --> P
   P --> D["the waves, in order"]
-""", "Which way a length takes. Folding is undone at the end by one more loop, which finds the waves of the two halves apart.")
+""", "Which way a length takes. A real signal of even length is folded into a complex one half as long; one more loop at the end undoes that.")
 
 nbText: """
 **Real signals are folded.** The transform of a real signal mirrors itself, so half of it says everything; that is what `rfft` returns. The work is halved too: the numbers at even places are taken as real parts and those at odd places as
 imaginary ones, half as many complex numbers go through the passes, and a last loop takes the two apart.
+It can, because each half was real, so its transform mirrors itself: adding the answer to its own mirror image leaves the waves of the even places, and subtracting leaves those of the odd ones. Here is the same on the twelve numbers from above, compared with `evens` and `odds`:
+"""
 
-**A long prime goes around.** A length such as 1,009 cannot be cut. L. I. Bluestein's way rewrites `jk` as half of `j² + k² - (k - j)²`. The transform then becomes a product with a wave whose pitch keeps rising (a chirp), a sum over
-`k - j`, and the chirp again. A sum over `k - j` is a convolution, and that can be done with transforms of any longer length: we take the next one made of 2, 3 and 5. An odd prime up to 50 has a pass of its own, which costs its square; past there
-the chirp is quicker, in C and in a browser. We timed both ways for lengths around the crossing, and it lies between 40 and 67.
+nbCode:
+  let folded = fft(complex(x[0 .. ^1|2], x[1 .. ^1|2]))
+  let mirrored = conj(roll(flip(folded), 1))         # number k is the conjugate of number -k
+  echo toFloat(max(abs((folded + mirrored) / 2.0 - evens)))
+  echo toFloat(max(abs((folded - mirrored) / 2'j - odds)))
+
+nbText: """
+The two halves are then joined as in the section on passes.
+
+**A long prime goes around.** A length such as 1,009 cannot be cut. In the definition, number `j` of the signal is multiplied by a point of the circle whose angle grows with `jk`. L. I. Bluestein's way rewrites `jk` as half of `j² + k² - (k - j)²`. The part with `j²` depends only on the number of the signal, and the part with `k²` only on the number of the answer. So the transform becomes three steps: multiply the signal by a wave whose pitch keeps rising (a chirp), take a sum in which only `k - j` matters, and multiply by the chirp again.
+Such a sum is a convolution, and transforms can do it: transform both rows, multiply them number by number, and transform back. Those transforms may have any length from about twice as long on, so we take the first one made of 2, 3 and 5. An odd prime up to 50 has a pass of its own, whose work grows with the square of the prime; past there
+the chirp is quicker, in C and in JavaScript. We timed both ways for lengths around the crossing, and it lies between 40 and 67.
 """
 
 nbFold "The pass that cuts in four, and the one for any odd number":
@@ -139,10 +151,10 @@ nbFold "The chirp":
 nbText: &"""
 ## Many signals at once
 
-Most programs transform many signals: the pieces of a sound, the rows of a picture. The first pass of a single signal has nothing side by side, so its inner loop runs once. With several signals interleaved (the first number of each, then the second of each)
-every pass has at least that many equal steps. Up to 16 go together, which was the best of 4, 8, 16 and 32 on this machine.
+Most programs transform many signals: the pieces of a sound, the rows of a picture. In the first pass of a single signal `s` is 1, so the inner loop runs once, and there is nothing that the C compiler could do several at a time. With 16 signals interleaved (the first number of each, then the second of each)
+`s` starts at 16, so every inner loop does the same arithmetic at least 16 times in a row. Up to 16 go together, which was the best of 4, 8, 16 and 32 on this machine.
 
-It shows in the times. A number of a complex signal of 1,024 takes {short(ns("gcc", "one-fft-1024"))} ns alone. Down the columns of a table, where 16 signals already stand side by side in memory, it takes {short(ns("gcc", "many-fft-125x512-axis0"))}. Along its rows, where
+It shows in the times. A number of a complex signal of 1,024 takes {short(ns("gcc", "one-fft-1024"))} ns alone. Down the columns of a table of 125 rows of 512, where 16 signals already stand side by side in memory, it takes {short(ns("gcc", "many-fft-125x512-axis0"))}. Along its rows, where
 they have to be gathered first, {short(ns("gcc", "many-fft-125x512"))}.
 
 A signal gets the same bits alone as among others, on whichever axis it lies, because its arithmetic is the same: a test asks for that.
@@ -150,15 +162,15 @@ A signal gets the same bits alone as among others, on whichever axis it lies, be
 ## When is an answer right?
 
 NumPy's last digits cannot be ours: they depend on how it cuts a length into passes. And digit by digit is the wrong question. Every number of a transform is a sum over the whole signal, so its rounding error is as large for a wave that is not there (a number that
-should be zero) as for the strongest one. So the tests measure each number's error against the *largest* number of the answer, in roundings, and allow 8.
+should be zero) as for the strongest one. So the tests measure each number's error against the *largest* number of the answer, in roundings, and allow 8 between narry's number and NumPy's.
 
-To know whether 8 is fair, both were compared with the definition itself, summed with 80-bit numbers, for every length to 256 and a few longer ones:
+To know whether 8 is fair, narry's answers and NumPy's were both compared with the definition itself, summed with 80-bit numbers, for every length to 256 and a few longer ones:
 """
 
 var dots: seq[Distances]
 for r in far:
   if r["n"].getInt <= 256: dots.add (r["n"].getInt, r["numpy"].getFloat, r["c"].getFloat)
-nbSvg distancePicture(dots, 8.0), &"**How far from the exact answer**, for complex signals of 1 to 256 numbers, in roundings of the largest number. The middle one is {short(middle(\"numpy\"))} for NumPy and {short(middle(\"c\"))} for narry."
+nbSvg distancePicture(dots, 8.0), &"**How far from the exact answer**, for complex signals of 1 to 256 numbers, in roundings of the largest number. The median is {short(middle(\"numpy\"))} for NumPy and {short(middle(\"c\"))} for narry."
 
 nbHowMade """
 `accuracy.py` makes a random signal for each length, sums the definition in numbers of 80 bits (`longdouble` on an Intel processor, 2,000 times finer than a float), runs NumPy and narry on the same signal, and writes the largest distance of each answer to `accuracy.json`. The heart of it:
@@ -175,8 +187,8 @@ The drawing:
 """ & codeOf("pictures.nim", "distancePicture")
 
 nbText: """
-Two answers that are each a little over three away can be almost seven apart, so 8 is just enough, and a mistake is far above it. Most of the exactness comes from the points of the circle, the `cos` and `sin` the passes multiply by. Each angle is first brought within an
-eighth of a turn, where they lose nothing, so a quarter turn is exactly `-i` and points across from each other agree.
+Two answers that are each a little over three away can be almost seven apart, so 8 is just enough, and a wrong step in the method, such as a wrong point of the circle, moves an answer by far more. Most of the exactness comes from the points of the circle, the `cos` and `sin` the passes multiply by. Each angle is first brought within an
+eighth of a turn, where `cos` and `sin` lose nothing. The other points are the same numbers, mirrored, so a quarter turn is exactly `-i` and points across from each other agree.
 
 ## Beside NumPy
 
@@ -187,11 +199,11 @@ type Timed = object
   what, a, b, ny, js: string
 var timed: seq[Timed]
 for (name, what) in {"one-fft-8": "fft of 8", "one-fft-1024": "fft of 1,024", "one-rfft-1024": "rfft of 1,024", "one-fft-1009": "fft of 1,009, a prime",
-                     "one-fft-1048576": "fft of a million", "many-fft-125x512": "fft, 125 rows of 512", "many-fft-125x512-axis0": "fft, down that table", "many-rfft-125x512": "rfft, 125 rows of 512",
+                     "one-fft-1048576": "fft of a million", "many-fft-125x512": "fft, 125 rows of 512", "many-fft-125x512-axis0": "fft, 512 columns of 125", "many-rfft-125x512": "rfft, 125 rows of 512",
                      "many-irfft-125x512": "irfft, 125 rows of 512", "picture-rfftn-512x512": "rfftn, 512 by 512"}:
   timed.add Timed(what: what, a: short(ns("numpy", name)), b: short(ns("gcc", name)), ny: short(ns("nimony", name)), js: $int(round(ns("js", name))))
 let timedTable = tabella(timed):
-  tabHeader("Nanoseconds a number", "the fastest round of three passes, one thread; Nim 2 with gcc")
+  tabHeader("Nanoseconds a number", "less is better; the fastest round of three runs, one thread; Nim 2 with gcc")
   colsLabel:
     what: ""
     a: "NumPy"
@@ -205,16 +217,16 @@ nbText: &"""
 With clang in place of gcc the times are close to these (`speed.json` has them). Where narry is behind, and why:
 
 - **Many signals along the rows** is the widest gap. Of its {short(ns("pieces", "whole"))} ns a number, {short(ns("pieces", "out") + ns("pieces", "in"))} go to copying the numbers out of the backend and the answer back in, the price of one code for every backend. The transforms themselves take
-  {short(ns("pieces", "transforms"))}, still more than all of NumPy's {short(ns("numpy", "many-fft-125x512"))}. It is not wider registers: NumPy's file holds no instruction for the wide ones, so it works on two floats at a time, as ours does. A likely reason is the number of passes: 512 takes ours five, and a pass
+  {short(ns("pieces", "transforms"))}, still more than all of NumPy's {short(ns("numpy", "many-fft-125x512"))}. (Each part was timed by itself, so the parts do not add up exactly.) NumPy is not faster by using wider registers, the places in a processor that hold several numbers at once: its compiled file holds no instruction for the wide ones, so it works on two floats at a time, as ours does. A likely reason is the number of passes: 512 takes ours five, and a pass
   that cuts in eight would make it three. That was not tried.
-- **Short signals** are the other way around: a call to NumPy has more to do before it starts.
-- **In a browser** an engine does one float at a time.
+- **Short signals** are the other way around, and narry compiled to C is faster: a call to NumPy has more to do before it starts.
+- **In JavaScript** an engine does one float at a time.
 
 Three things were found by timing:
 
-- **A signal of 512 numbers lands on itself.** Rows that are a power of two apart fall on the same few places of the processor's cache. Gathering 16 of them at once kept throwing out what the next step needed; reading four at a time, along their length, made many signals a quarter faster.
-- **gcc gave up on its own.** Before a loop it asks whether the rows it writes overlap those it reads, and with many rows there are too many questions, so it did one number at a time. Saying that they do not overlap (`noalias`), and letting it ask more, gave up to a quarter back.
-- **In the browser, half the time was a copy.** Reading a complex array out of the backend copied its numbers twice. Handing them on instead, as the rest of the library does, nearly halved the time of a transform there, and helps everything else that reads complex numbers.
+- **Signals of 512 numbers push each other out of the cache.** Rows that are a power of two apart fall on the same few places of the processor's cache, its small fast memory. Before the passes, 16 signals are copied side by side. Reading a number from each of the 16 in turn kept throwing out what the next step needed. Now that copy reads four signals along their whole length, then the next four, and many signals became a quarter faster. The passes still take 16 together.
+- **gcc did one number at a time, because it had too much to check.** It can do several at a time only if the rows it writes do not overlap those it reads, so it puts a check of each pair of rows before the loop. With more than ten pairs to check it gives up. Telling it that the rows do not overlap (`noalias`), and letting it check more pairs, gave up to a quarter of the time back.
+- **In JavaScript, half the time was a copy.** Reading a complex array out of the backend copied its numbers twice, because the JavaScript that Nim writes copies a list when it is assigned. Passing on the same list instead, as the rest of the library does, nearly halved the time of a transform there, and helps everything else that reads complex numbers.
 
 The [Benchmark](../../benchmark/#fourier-transforms) page has all fourteen names at three sizes.
 
@@ -230,15 +242,15 @@ nbCode:
   echo fftn(picture).shape
 
 nbNote("""
-Decision [0103](../../decisions/#0103-the-fourier-transforms-are-plain-nim-and-judged-as-a-whole) is about this. What a user sees of it: `axes` comes before `s`. By name, as the standard asks for both, every order works. By place, `fftn(x, [16, 16], [1, 2])` copied from NumPy reads the lengths as axes, and fails, unless the lengths are so small that they are axes too.
+Pietro, whose project narry is, decides how its functions are called. Decision [0103](../../decisions/#0103-the-fourier-transforms-are-plain-nim-and-judged-as-a-whole) is about this. What a user sees of it: `axes` comes before `s`. By name, as the standard asks for both, every order works. By position, `fftn(x, [16, 16], [1, 2])` copied from NumPy reads the lengths as axes, and fails, unless the lengths are so small that they are axes too.
 
-The reason is Nimony: with NumPy's order, `fftn(x, axes = [1, 2])`, the form people type most, stops its compiler. The other way is NumPy's order, once that is mended there. There is a second, smaller difference: an axis named twice fails, where NumPy transforms it twice.
+The reason is Nimony: with NumPy's order, `fftn(x, axes = [1, 2])`, the form people type most, stops the compiler with an error of its own. The other way is NumPy's order, once that is mended there. There is a second, smaller difference, which has nothing to do with Nimony: an axis named twice fails, where NumPy transforms it twice.
 
 **Pietro's answer**, 26 December 2026: `axes` first, and the difference marked on the page [Nim 2 and Nimony](../../two-compilers/).
 """, nkQuestion, "For Pietro: `axes` before `s`?")
 
 nbNote("""
-The definition against `fft` for every length to 130; the way back; the fourteen names against NumPy's values for lengths with every kind of factor, on each axis, in each of the three scales; that a signal has the same bits alone and in a stack; what must fail. On Nim 2, Nimony and JavaScript, on every backend.
+The definition against `fft` for every length to 40 and nine others up to 128; the way back, for every length to 130; the fourteen names against NumPy's values for lengths with every kind of factor, on each axis, in each of the three scales; that a signal has the same bits alone and in a stack; what must fail. On Nim 2, Nimony and JavaScript, on every backend.
 Not checked: an ARM processor, `float32` beyond NumPy's cases, and signals longer than a million numbers.
 """, nkDone, "What was checked")
 
@@ -246,10 +258,10 @@ nbText: """
 ## What this changes for narry
 
 - The fourteen rows of the `fft` extension say done on the [coverage map](../../coverage/), and the [user guide](../../guide/#fourier-transforms) has a section on them.
-- The transforms are outside the backends, as the decompositions are, so a backend from outside has them without a line. One that has its own, on a GPU say, would need a request; there is none until such a backend asks.
-- The referee has a third way to compare: a number against itself, a complex number as a whole, and now an answer as a whole.
+- The transforms are outside the backends, as narry's decompositions of a matrix are, so a backend that somebody else writes has them without a line of code for them. A backend with a transform of its own, on a GPU say, would need a new request (a function that narry asks of a backend); there is none until such a backend needs it.
+- The referee, the tool that compares narry's answers with NumPy's stored ones, has a third way to measure an error: against the number itself, against a complex number as a whole, and now against the whole answer.
 - The [side quests](../../side-quests/) that waited for a transform can start: a song named from a recording, two drums that sound the same, a picture that is a sound.
-- Left for later: the points of the circle are worked out again at each call, and a pass that cuts in eight. Both are written in the step `fast-linalg` of the [roadmap](../../roadmap/).
+- Left for later: keeping the points of the circle between calls (now they are worked out again at each one), and a pass that cuts in eight. Both are noted as work to do in the step `fast-linalg` of the [roadmap](../../roadmap/).
 
 ## Sources
 
