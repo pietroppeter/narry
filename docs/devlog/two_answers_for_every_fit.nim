@@ -82,10 +82,10 @@ And that is the trouble for whoever wants to compare. `add(a, b)` has one right 
 
 ## How far from the bottom scikit-learn stops
 
-scikit-learn hands the walk to SciPy's `L-BFGS-B`, an optimiser that remembers its last steps to choose the next one. The slope has one number for each coefficient: how fast the loss
+scikit-learn hands the walk to SciPy's `L-BFGS-B`, an optimiser that remembers its last steps to choose the next one. The slope has one number for each coefficient and one for the intercept: how fast the loss
 changes with it. `L-BFGS-B` stops when the largest of them, without its sign, is not above `tol`, 0.0001 unless you say otherwise, or when the loss
 has nearly stopped falling. We fitted nine small regressions, of 40 to 60 rows with two or three numbers each, drawn at random, and measured the distance between where it stopped and the lowest point, first with its defaults and
-then with `tol` 1e-8:
+then with `tol` 1e-8 and up to 1,000 steps in place of 100:
 """
 
 var excerpt = "```text\n"
@@ -110,11 +110,11 @@ block:
     table.add &"| {title} | {fit(name)[\"steps\"].getInt} | {power(fit(name)[\"far\"].getFloat)} | {power(fit(name)[\"close far\"].getFloat)} |\n"
   nbText: &"""
 {table}
-The distance is the largest difference between two coefficients, over the largest coefficient: `3.6e-4` is four parts
+The distance is the largest difference between two coefficients (or the two intercepts), over the largest of these numbers: `3.6e-4` is four parts
 in ten thousand. Asked for more, scikit-learn gets there: with
-the smaller `tol` the first fit takes {fit("two-classes")["close steps"].getInt - fit("two-classes")["steps"].getInt} more steps, and none of the nine ends more than {power(closeFar)} away.
+these settings the first fit takes {fit("two-classes")["close steps"].getInt - fit("two-classes")["steps"].getInt} more steps, and none of the nine ends more than {power(closeFar)} away.
 
-None of this is a fault. Four digits are plenty for a prediction, and scikit-learn's
+None of this is a fault. Three or four digits are enough for most predictions, we think, and scikit-learn's
 [own page](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html) says that coefficients may differ slightly between machines and
 versions, and to use a smaller `tol` if that matters.
 

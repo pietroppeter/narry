@@ -378,7 +378,7 @@ None of these stops the step that builds the optimiser.
 
 - Nine fits: six on data made from a seed, three on data that comes with scikit-learn. All are logistic regressions with a ridge penalty (a cost on large coefficients) or nearly none. No sample weights, no sparse data, no fit without
   any penalty.
-- One processor, an Intel Xeon, on Linux. The four settings change its instructions, not the processor.
+- One processor, an Intel Xeon, on Linux. The four settings change which of its instructions are used, or how many threads, and not the processor.
 - The data sets that come with scikit-learn were fitted only from NumPy: narry has not seen them.
 - Nocedal's paper of 1980 was not read: what we say of it is from the paper of 1989.
 - The bound with the reach is exact only near the lowest point. It held in all seven fits that arrived.

@@ -333,7 +333,7 @@ nbText: &"""
 In narry a NaN stands for a missing number. Should the library have formulas that skip it, such as a mean of the numbers that are there? [A number that is not there](../a-number-that-is-not-there/) left the question to whoever tries SciPy. In SciPy the statistics have an
 argument for it, `nan_policy`, which can say to skip a NaN. One wrapper of
 {survey["nan_policy"]["lines of the wrapper"].getInt} lines goes around {survey["nan_policy"]["functions wrapped"].getInt} functions of `scipy.stats`. The root finder and the solver do not have it at all: to
-them a NaN is a problem that failed, and the answer says so (in the root finder, `status` is then -3). scikit-learn skips NaN in {survey["scikit_learn"]["calls that skip NaN"].getInt} calls, each where it is needed.
+them a NaN is a problem that failed, and the answer says so (in the root finder, `status` is then -3). scikit-learn calls NumPy's functions that skip NaN (`np.nanmean` and the like) in {survey["scikit_learn"]["calls that skip NaN"].getInt} places, each where it is needed, and has a few ways of its own.
 
 So none of our candidates needs such formulas, and narry gets no module for them ([decision 0070](../../decisions/)). One is written beside the
 estimator or the statistic that skips, with `isnan` and `where`. If a third program needs the same formula, it moves to a module that the programs share, outside the library.

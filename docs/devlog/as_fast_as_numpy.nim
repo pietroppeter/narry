@@ -55,8 +55,8 @@ repeats an operation for at least 10 ms, and the fastest round of each program c
 
 """
 nbText: &"""
-All the programs ran on one machine, on 25 December 2026: {run.data["cpu"].getStr}, virtual, with {run.data["cores"].getInt} cores. It is shared: between passes the middle case moved by
-{int(round((run.data["spread"]["nim"][0].getFloat - 1) * 100))}% and one in ten by more than {int(round((run.data["spread"]["nim"][1].getFloat - 1) * 100))}%, which is why the fastest round counts and small differences are called even.
+All the programs ran on one machine, on 25 December 2026: {run.data["cpu"].getStr}, virtual, with {run.data["cores"].getInt} cores. Other people's programs run on it too, so the times move: from one pass to the next
+the middle case changed by {int(round((run.data["spread"]["nim"][0].getFloat - 1) * 100))}%, and one case in ten by more than {int(round((run.data["spread"]["nim"][1].getFloat - 1) * 100))}%. That is why the fastest round counts, and why small differences are called even.
 
 ### Why these sizes
 
