@@ -1587,7 +1587,7 @@ proc sharedBubbleStar(nb: Nb): string =
   when singleFile: "" else:
     let file = docsDir / "assets" / "bubble-star.js"
     if not fileExists(file) or readFile(file) != bubbleStarJs: writeFile(file, bubbleStarJs)
-    assetHref("bubble-star.js", nb.doc.filename)
+    assetHref("bubble-star.js", nb.doc.filename, bubbleStarJs)
 
 newNbBlock(NbVersion):
   toHtml:

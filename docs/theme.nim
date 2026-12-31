@@ -23,7 +23,7 @@
 ## built and malachite once it is done. No other module writes CSS or names a colour: pages use
 ## `blocks.nim`.
 
-import std/[os, strformat, strutils, json, tables]
+import std/[os, strformat, strutils, json, tables, hashes]
 from narry/draw import drawCss
 when defined(singleFile): import std/base64
 
@@ -1171,15 +1171,20 @@ proc assetHref*(name, pageFile: string): string =
   ## The link from a page (its HTML file) to a file the pages share, `docs/assets/<name>`.
   relativePath(assetsDir / name, absolutePath(pageFile).parentDir).replace('\\', '/')
 
+proc assetHref*(name, pageFile, content: string): string =
+  ## The same for a file that changes with the site, such as `site.css`: the address ends with a mark made from the content. A browser keeps
+  ## such a file for a while, and would put the one of yesterday under the page of today; with another address it asks for the new one.
+  assetHref(name, pageFile) & "?v=" & toHex(hash(content)).toLowerAscii[^8 .. ^1]
+
 proc siteCss*(pageFile: string): string =
   ## What a page puts in its head for its style: a link to `docs/assets/site.css` (written when
-  ## it changed), relative to the page; with `-d:singleFile`, the CSS itself. 
+  ## it changed), relative to the page; with `-d:singleFile`, the CSS itself.
   when singleFile:
     "<style>\n" & css & "</style>"
   else:
     let file = assetsDir / "site.css"
     if not fileExists(file) or readFile(file) != css: writeFile(file, css)
-    &"""<link rel="stylesheet" href="{assetHref("site.css", pageFile)}">"""
+    &"""<link rel="stylesheet" href="{assetHref("site.css", pageFile, css)}">"""
 
 const tokenColours* = ["--paper", "--shade", "--line", "--muted", "--ink", "--surface",
   "--primary", "--primary-soft", "--primary-text", "--secondary", "--secondary-soft", "--secondary-text",
