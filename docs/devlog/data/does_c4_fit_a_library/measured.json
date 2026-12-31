@@ -1,0 +1,2713 @@
+{
+  "about": "What parts.nim found in the repository, at `commit`: the files and the lines of each part, which part imports which, and the parts that the pull request of each post changed.",
+  "commit": "3573bf0",
+  "files": 2799,
+  "modules": 82,
+  "homeless": [],
+  "parts": {
+    "typed": {
+      "files": 14,
+      "lines": 3409
+    },
+    "solvers": {
+      "files": 7,
+      "lines": 3942
+    },
+    "beyond": {
+      "files": 4,
+      "lines": 2181
+    },
+    "functions": {
+      "files": 5,
+      "lines": 3698
+    },
+    "requests": {
+      "files": 5,
+      "lines": 1147
+    },
+    "tape": {
+      "files": 1,
+      "lines": 1005
+    },
+    "gpu": {
+      "files": 7,
+      "lines": 3075
+    },
+    "arraymancer": {
+      "files": 1,
+      "lines": 860
+    },
+    "library-c": {
+      "files": 5,
+      "lines": 798
+    },
+    "cpu": {
+      "files": 12,
+      "lines": 4772
+    },
+    "kernels": {
+      "files": 3,
+      "lines": 1479
+    },
+    "words": {
+      "files": 9,
+      "lines": 1810
+    },
+    "tools": {
+      "files": 12,
+      "lines": 835
+    },
+    "entry": {
+      "files": 4,
+      "lines": 11
+    },
+    "python": {
+      "files": 21,
+      "lines": 0
+    },
+    "examples": {
+      "files": 12,
+      "lines": 0
+    },
+    "referee": {
+      "files": 287,
+      "lines": 0
+    },
+    "tests": {
+      "files": 80,
+      "lines": 0
+    },
+    "bench": {
+      "files": 12,
+      "lines": 0
+    },
+    "guide": {
+      "files": 74,
+      "lines": 0
+    },
+    "posts": {
+      "files": 1770,
+      "lines": 0
+    },
+    "records": {
+      "files": 249,
+      "lines": 0
+    },
+    "rules": {
+      "files": 6,
+      "lines": 0
+    },
+    "stage": {
+      "files": 25,
+      "lines": 0
+    },
+    "ci": {
+      "files": 10,
+      "lines": 0
+    },
+    "checks": {
+      "files": 18,
+      "lines": 0
+    },
+    "site": {
+      "files": 144,
+      "lines": 0
+    },
+    "licence": {
+      "files": 2,
+      "lines": 0
+    }
+  },
+  "imports": {
+    "entry": {
+      "words": [
+        "narry.nim imports version.nim",
+        "narry.nim imports dtypes.nim",
+        "narry.nim imports complexnumbers.nim",
+        "narry.nim imports values.nim",
+        "narry.nim imports scalars.nim",
+        "narry.nim imports shapes.nim",
+        "narry.nim imports reshaping.nim",
+        "narry.nim imports ops.nim"
+      ],
+      "requests": [
+        "narry.nim imports backend.nim"
+      ],
+      "functions": [
+        "narry.nim imports functions.nim",
+        "narry.nim imports limits.nim",
+        "narry.nim imports everynumber.nim",
+        "narry.nim imports printing.nim"
+      ],
+      "solvers": [
+        "narry.nim imports linalg.nim",
+        "narry.nim imports decompositions.nim",
+        "narry.nim imports fourier.nim"
+      ],
+      "typed": [
+        "narry.nim imports operators.nim",
+        "narry.nim imports withnumbers.nim",
+        "narry.nim imports brackets.nim",
+        "narry.nim imports inplace.nim"
+      ],
+      "beyond": [
+        "narry.nim imports random.nim"
+      ],
+      "tools": [
+        "narry.nim imports failing.nim",
+        "narry.nim imports single.nim"
+      ]
+    },
+    "requests": {
+      "words": [
+        "backend.nim imports dtypes.nim",
+        "backend.nim imports values.nim",
+        "backend.nim imports scalars.nim",
+        "backend.nim imports ops.nim",
+        "backend.nim imports shapes.nim",
+        "backend.nim imports concepts.nim",
+        "defaults.nim imports dtypes.nim",
+        "defaults.nim imports values.nim",
+        "defaults.nim imports scalars.nim",
+        "dispatch.nim imports dtypes.nim",
+        "dispatch.nim imports values.nim",
+        "dispatch.nim imports scalars.nim",
+        "dispatch.nim imports ops.nim",
+        "dispatch.nim imports shapes.nim",
+        "dispatch.nim imports concepts.nim"
+      ],
+      "tools": [
+        "backend.nim imports failing.nim",
+        "backend.nim imports handing.nim",
+        "backend.nim imports canfail.nim",
+        "defaults.nim imports failing.nim",
+        "defaults.nim imports canfail.nim",
+        "dispatch.nim imports failing.nim",
+        "dispatch.nim imports owners.nim",
+        "dispatch.nim imports handing.nim",
+        "dispatch.nim imports canfail.nim"
+      ],
+      "library-c": [
+        "dispatch.nim imports cpubackend.nim"
+      ],
+      "tape": [
+        "dispatch.nim imports tape.nim"
+      ]
+    },
+    "arraymancer": {
+      "words": [
+        "arraymancer.nim imports dtypes.nim",
+        "arraymancer.nim imports values.nim",
+        "arraymancer.nim imports scalars.nim",
+        "arraymancer.nim imports ops.nim",
+        "arraymancer.nim imports shapes.nim",
+        "arraymancer.nim imports reshaping.nim",
+        "arraymancer.nim imports concepts.nim"
+      ],
+      "kernels": [
+        "arraymancer.nim imports kernels.nim",
+        "arraymancer.nim imports plain.nim"
+      ],
+      "tools": [
+        "arraymancer.nim imports failing.nim",
+        "arraymancer.nim imports single.nim",
+        "arraymancer.nim imports numbers.nim",
+        "arraymancer.nim imports rows.nim",
+        "arraymancer.nim imports owners.nim",
+        "arraymancer.nim imports canfail.nim"
+      ],
+      "cpu": [
+        "arraymancer.nim imports cpu.nim",
+        "arraymancer.nim imports buffers.nim",
+        "arraymancer.nim imports loops.nim",
+        "arraymancer.nim imports folds.nim",
+        "arraymancer.nim imports product.nim"
+      ]
+    },
+    "cpu": {
+      "words": [
+        "cpu.nim imports dtypes.nim",
+        "cpu.nim imports values.nim",
+        "cpu.nim imports scalars.nim",
+        "cpu.nim imports ops.nim",
+        "cpu.nim imports shapes.nim",
+        "cpu.nim imports reshaping.nim",
+        "cpu.nim imports concepts.nim",
+        "arithmetic.nim imports dtypes.nim",
+        "arithmetic.nim imports ops.nim",
+        "arithmetic.nim imports shapes.nim",
+        "buffers.nim imports dtypes.nim",
+        "buffers.nim imports values.nim",
+        "buffers.nim imports shapes.nim",
+        "casts.nim imports dtypes.nim",
+        "casts.nim imports ops.nim",
+        "casts.nim imports shapes.nim",
+        "comparisons.nim imports dtypes.nim",
+        "comparisons.nim imports ops.nim",
+        "comparisons.nim imports shapes.nim",
+        "folds.nim imports dtypes.nim",
+        "folds.nim imports ops.nim",
+        "folds.nim imports shapes.nim",
+        "functions.nim imports dtypes.nim",
+        "functions.nim imports ops.nim",
+        "functions.nim imports shapes.nim",
+        "loops.nim imports dtypes.nim",
+        "loops.nim imports ops.nim",
+        "product.nim imports dtypes.nim",
+        "product.nim imports ops.nim",
+        "product.nim imports shapes.nim",
+        "sorting.nim imports dtypes.nim",
+        "sorting.nim imports ops.nim",
+        "sorting.nim imports shapes.nim"
+      ],
+      "kernels": [
+        "cpu.nim imports kernels.nim",
+        "cpu.nim imports complexkernels.nim",
+        "arithmetic.nim imports kernels.nim",
+        "arithmetic.nim imports plain.nim",
+        "arithmetic.nim imports complexkernels.nim",
+        "casts.nim imports kernels.nim",
+        "casts.nim imports plain.nim",
+        "casts.nim imports complexkernels.nim",
+        "comparisons.nim imports kernels.nim",
+        "comparisons.nim imports plain.nim",
+        "comparisons.nim imports complexkernels.nim",
+        "folds.nim imports kernels.nim",
+        "folds.nim imports plain.nim",
+        "folds.nim imports complexkernels.nim",
+        "functions.nim imports kernels.nim",
+        "functions.nim imports plain.nim",
+        "functions.nim imports complexkernels.nim",
+        "loops.nim imports kernels.nim",
+        "loops.nim imports complexkernels.nim",
+        "product.nim imports kernels.nim",
+        "product.nim imports plain.nim",
+        "product.nim imports complexkernels.nim",
+        "sorting.nim imports kernels.nim",
+        "sorting.nim imports plain.nim",
+        "sorting.nim imports complexkernels.nim",
+        "wide.nim imports plain.nim"
+      ],
+      "tools": [
+        "cpu.nim imports failing.nim",
+        "cpu.nim imports single.nim",
+        "cpu.nim imports numbers.nim",
+        "cpu.nim imports rows.nim",
+        "cpu.nim imports owners.nim",
+        "cpu.nim imports wrapping.nim",
+        "cpu.nim imports handing.nim",
+        "cpu.nim imports canfail.nim",
+        "arithmetic.nim imports failing.nim",
+        "arithmetic.nim imports single.nim",
+        "arithmetic.nim imports numbers.nim",
+        "arithmetic.nim imports rows.nim",
+        "arithmetic.nim imports wrapping.nim",
+        "arithmetic.nim imports canfail.nim",
+        "buffers.nim imports failing.nim",
+        "buffers.nim imports numbers.nim",
+        "buffers.nim imports rows.nim",
+        "buffers.nim imports canfail.nim",
+        "casts.nim imports failing.nim",
+        "casts.nim imports single.nim",
+        "casts.nim imports numbers.nim",
+        "casts.nim imports rows.nim",
+        "casts.nim imports wrapping.nim",
+        "casts.nim imports canfail.nim",
+        "comparisons.nim imports failing.nim",
+        "comparisons.nim imports single.nim",
+        "comparisons.nim imports numbers.nim",
+        "comparisons.nim imports rows.nim",
+        "comparisons.nim imports wrapping.nim",
+        "comparisons.nim imports canfail.nim",
+        "folds.nim imports failing.nim",
+        "folds.nim imports single.nim",
+        "folds.nim imports numbers.nim",
+        "folds.nim imports rows.nim",
+        "folds.nim imports wrapping.nim",
+        "folds.nim imports handing.nim",
+        "folds.nim imports canfail.nim",
+        "functions.nim imports failing.nim",
+        "functions.nim imports single.nim",
+        "functions.nim imports numbers.nim",
+        "functions.nim imports rows.nim",
+        "functions.nim imports wrapping.nim",
+        "functions.nim imports canfail.nim",
+        "loops.nim imports wrapping.nim",
+        "loops.nim imports single.nim",
+        "loops.nim imports numbers.nim",
+        "loops.nim imports rows.nim",
+        "product.nim imports failing.nim",
+        "product.nim imports single.nim",
+        "product.nim imports numbers.nim",
+        "product.nim imports rows.nim",
+        "product.nim imports wrapping.nim",
+        "product.nim imports canfail.nim",
+        "sorting.nim imports failing.nim",
+        "sorting.nim imports single.nim",
+        "sorting.nim imports numbers.nim",
+        "sorting.nim imports rows.nim",
+        "sorting.nim imports wrapping.nim",
+        "sorting.nim imports handing.nim",
+        "sorting.nim imports canfail.nim",
+        "wide.nim imports rows.nim"
+      ]
+    },
+    "gpu": {
+      "words": [
+        "gpu.nim imports dtypes.nim",
+        "gpu.nim imports values.nim",
+        "gpu.nim imports scalars.nim",
+        "gpu.nim imports ops.nim",
+        "gpu.nim imports shapes.nim",
+        "gpu.nim imports reshaping.nim",
+        "gpu.nim imports concepts.nim",
+        "kernels.nim imports dtypes.nim",
+        "kernels.nim imports ops.nim"
+      ],
+      "tools": [
+        "gpu.nim imports failing.nim",
+        "gpu.nim imports rows.nim",
+        "gpu.nim imports numbers.nim",
+        "gpu.nim imports owners.nim",
+        "gpu.nim imports single.nim",
+        "gpu.nim imports patterns.nim",
+        "gpu.nim imports canfail.nim",
+        "device.nim imports failing.nim",
+        "device.nim imports canfail.nim",
+        "page.nim imports failing.nim",
+        "page.nim imports rows.nim",
+        "page.nim imports canfail.nim"
+      ],
+      "cpu": [
+        "gpu.nim imports cpu.nim",
+        "gpu.nim imports buffers.nim"
+      ]
+    },
+    "library-c": {
+      "words": [
+        "linked.nim imports dtypes.nim",
+        "linked.nim imports values.nim",
+        "linked.nim imports scalars.nim",
+        "linked.nim imports ops.nim",
+        "linked.nim imports shapes.nim",
+        "linked.nim imports concepts.nim",
+        "linked.nim imports version.nim",
+        "capi.nim imports dtypes.nim",
+        "capi.nim imports values.nim",
+        "capi.nim imports scalars.nim",
+        "capi.nim imports ops.nim",
+        "capi.nim imports shapes.nim",
+        "capi.nim imports version.nim"
+      ],
+      "tools": [
+        "linked.nim imports failing.nim",
+        "linked.nim imports rows.nim",
+        "linked.nim imports owners.nim",
+        "linked.nim imports numbers.nim",
+        "linked.nim imports canfail.nim",
+        "capi.nim imports numbers.nim"
+      ],
+      "cpu": [
+        "capi.nim imports cpu.nim",
+        "capi.nim imports buffers.nim",
+        "cpubackend.nim imports cpu.nim"
+      ]
+    },
+    "tape": {
+      "words": [
+        "tape.nim imports dtypes.nim",
+        "tape.nim imports values.nim",
+        "tape.nim imports scalars.nim",
+        "tape.nim imports ops.nim",
+        "tape.nim imports shapes.nim",
+        "tape.nim imports concepts.nim",
+        "tape.nim imports reshaping.nim"
+      ],
+      "tools": [
+        "tape.nim imports failing.nim",
+        "tape.nim imports owners.nim",
+        "tape.nim imports handing.nim",
+        "tape.nim imports canfail.nim"
+      ],
+      "library-c": [
+        "tape.nim imports cpubackend.nim"
+      ]
+    },
+    "typed": {
+      "words": [
+        "beside.nim imports dtypes.nim",
+        "beside.nim imports scalars.nim",
+        "beside.nim imports complexnumbers.nim",
+        "beside.nim imports ops.nim",
+        "brackets.nim imports dtypes.nim",
+        "brackets.nim imports values.nim",
+        "brackets.nim imports scalars.nim",
+        "brackets.nim imports complexnumbers.nim",
+        "brackets.nim imports shapes.nim",
+        "inplace.nim imports ops.nim",
+        "inplace.nim imports complexnumbers.nim",
+        "onepass.nim imports complexnumbers.nim",
+        "joined.nim imports ops.nim",
+        "operators.nim imports dtypes.nim",
+        "operators.nim imports values.nim",
+        "operators.nim imports scalars.nim",
+        "operators.nim imports complexnumbers.nim",
+        "operators.nim imports ops.nim",
+        "operators.nim imports shapes.nim",
+        "operators.nim imports concepts.nim",
+        "withnumbers.nim imports dtypes.nim",
+        "withnumbers.nim imports scalars.nim",
+        "withnumbers.nim imports complexnumbers.nim",
+        "withnumbers.nim imports ops.nim"
+      ],
+      "requests": [
+        "beside.nim imports backend.nim",
+        "beside.nim imports defaults.nim",
+        "brackets.nim imports backend.nim",
+        "brackets.nim imports defaults.nim",
+        "inplace.nim imports backend.nim",
+        "onepass.nim imports backend.nim",
+        "joined.nim imports backend.nim",
+        "operators.nim imports backend.nim",
+        "operators.nim imports defaults.nim",
+        "withnumbers.nim imports backend.nim",
+        "withnumbers.nim imports defaults.nim"
+      ],
+      "functions": [
+        "beside.nim imports functions.nim",
+        "brackets.nim imports functions.nim",
+        "joined.nim imports functions.nim",
+        "operators.nim imports functions.nim",
+        "withnumbers.nim imports functions.nim"
+      ],
+      "tools": [
+        "beside.nim imports failing.nim",
+        "beside.nim imports canfail.nim",
+        "brackets.nim imports failing.nim",
+        "brackets.nim imports canfail.nim",
+        "onepass.nim imports rows.nim",
+        "onepass.nim imports failing.nim",
+        "onepass.nim imports canfail.nim",
+        "operators.nim imports failing.nim",
+        "operators.nim imports owners.nim",
+        "operators.nim imports canfail.nim",
+        "withnumbers.nim imports failing.nim",
+        "withnumbers.nim imports canfail.nim"
+      ],
+      "library-c": [
+        "onepass.nim imports cpubackend.nim"
+      ],
+      "kernels": [
+        "joined.nim imports kernels.nim"
+      ]
+    },
+    "functions": {
+      "words": [
+        "printing.nim imports dtypes.nim",
+        "printing.nim imports scalars.nim",
+        "printing.nim imports complexnumbers.nim",
+        "everynumber.nim imports dtypes.nim",
+        "everynumber.nim imports complexnumbers.nim",
+        "everynumber.nim imports values.nim",
+        "everynumber.nim imports shapes.nim",
+        "functions.nim imports dtypes.nim",
+        "functions.nim imports values.nim",
+        "functions.nim imports scalars.nim",
+        "functions.nim imports complexnumbers.nim",
+        "functions.nim imports shapes.nim",
+        "functions.nim imports ops.nim",
+        "limits.nim imports dtypes.nim",
+        "limits.nim imports values.nim",
+        "limits.nim imports scalars.nim",
+        "limits.nim imports complexnumbers.nim"
+      ],
+      "requests": [
+        "printing.nim imports backend.nim",
+        "everynumber.nim imports backend.nim",
+        "everynumber.nim imports defaults.nim",
+        "functions.nim imports backend.nim",
+        "functions.nim imports defaults.nim",
+        "limits.nim imports backend.nim",
+        "limits.nim imports defaults.nim"
+      ],
+      "tools": [
+        "everynumber.nim imports failing.nim",
+        "everynumber.nim imports handing.nim",
+        "everynumber.nim imports canfail.nim",
+        "functions.nim imports single.nim",
+        "functions.nim imports rows.nim",
+        "functions.nim imports handing.nim",
+        "functions.nim imports failing.nim",
+        "functions.nim imports canfail.nim",
+        "limits.nim imports failing.nim",
+        "limits.nim imports floattext.nim",
+        "limits.nim imports canfail.nim"
+      ]
+    },
+    "kernels": {
+      "words": [
+        "complexkernels.nim imports ops.nim",
+        "kernels.nim imports dtypes.nim",
+        "kernels.nim imports values.nim",
+        "kernels.nim imports ops.nim",
+        "kernels.nim imports shapes.nim",
+        "plain.nim imports ops.nim"
+      ],
+      "tools": [
+        "complexkernels.nim imports single.nim",
+        "complexkernels.nim imports maths.nim",
+        "complexkernels.nim imports contraction.nim",
+        "complexkernels.nim imports handing.nim",
+        "kernels.nim imports failing.nim",
+        "kernels.nim imports single.nim",
+        "kernels.nim imports maths.nim",
+        "kernels.nim imports canfail.nim",
+        "plain.nim imports single.nim",
+        "plain.nim imports wrapping.nim",
+        "plain.nim imports rows.nim"
+      ]
+    },
+    "words": {
+      "kernels": [
+        "complexnumbers.nim imports complexkernels.nim"
+      ],
+      "tools": [
+        "complexnumbers.nim imports floattext.nim",
+        "dtypes.nim imports failing.nim",
+        "dtypes.nim imports canfail.nim",
+        "scalars.nim imports failing.nim",
+        "scalars.nim imports floattext.nim",
+        "scalars.nim imports handing.nim",
+        "scalars.nim imports canfail.nim",
+        "shapes.nim imports failing.nim",
+        "shapes.nim imports canfail.nim",
+        "values.nim imports failing.nim",
+        "values.nim imports floattext.nim",
+        "values.nim imports canfail.nim"
+      ]
+    },
+    "solvers": {
+      "words": [
+        "decompositions.nim imports dtypes.nim",
+        "decompositions.nim imports values.nim",
+        "decompositions.nim imports shapes.nim",
+        "fourier.nim imports dtypes.nim",
+        "fourier.nim imports values.nim",
+        "fourier.nim imports shapes.nim",
+        "linalg.nim imports dtypes.nim",
+        "linalg.nim imports values.nim",
+        "linalg.nim imports shapes.nim",
+        "linalg.nim imports ops.nim",
+        "systems.nim imports dtypes.nim",
+        "systems.nim imports values.nim"
+      ],
+      "requests": [
+        "decompositions.nim imports backend.nim",
+        "decompositions.nim imports defaults.nim",
+        "fourier.nim imports backend.nim",
+        "fourier.nim imports defaults.nim",
+        "linalg.nim imports backend.nim",
+        "linalg.nim imports defaults.nim",
+        "systems.nim imports backend.nim"
+      ],
+      "functions": [
+        "decompositions.nim imports functions.nim",
+        "fourier.nim imports functions.nim",
+        "linalg.nim imports functions.nim",
+        "systems.nim imports functions.nim"
+      ],
+      "tools": [
+        "decompositions.nim imports rows.nim",
+        "decompositions.nim imports failing.nim",
+        "decompositions.nim imports handing.nim",
+        "decompositions.nim imports canfail.nim",
+        "factors.nim imports rows.nim",
+        "factors.nim imports failing.nim",
+        "factors.nim imports handing.nim",
+        "factors.nim imports canfail.nim",
+        "fourier.nim imports failing.nim",
+        "fourier.nim imports handing.nim",
+        "fourier.nim imports canfail.nim",
+        "linalg.nim imports failing.nim",
+        "linalg.nim imports canfail.nim",
+        "schur.nim imports rows.nim",
+        "schur.nim imports failing.nim",
+        "schur.nim imports handing.nim",
+        "schur.nim imports canfail.nim",
+        "systems.nim imports rows.nim",
+        "systems.nim imports failing.nim",
+        "systems.nim imports handing.nim",
+        "systems.nim imports canfail.nim",
+        "waves.nim imports rows.nim",
+        "waves.nim imports failing.nim",
+        "waves.nim imports handing.nim",
+        "waves.nim imports contraction.nim",
+        "waves.nim imports canfail.nim"
+      ],
+      "typed": [
+        "fourier.nim imports operators.nim"
+      ]
+    },
+    "beyond": {
+      "words": [
+        "dlpack.nim imports dtypes.nim",
+        "dlpack.nim imports shapes.nim",
+        "draw.nim imports dtypes.nim",
+        "draw.nim imports complexnumbers.nim",
+        "draw.nim imports values.nim",
+        "draw.nim imports shapes.nim",
+        "random.nim imports dtypes.nim",
+        "random.nim imports values.nim"
+      ],
+      "requests": [
+        "dlpack.nim imports backend.nim",
+        "draw.nim imports backend.nim",
+        "pages.nim imports dispatch.nim",
+        "pages.nim imports backend.nim",
+        "random.nim imports backend.nim",
+        "random.nim imports defaults.nim"
+      ],
+      "tools": [
+        "dlpack.nim imports failing.nim",
+        "dlpack.nim imports canfail.nim",
+        "draw.nim imports failing.nim",
+        "draw.nim imports canfail.nim",
+        "random.nim imports failing.nim",
+        "random.nim imports canfail.nim"
+      ],
+      "library-c": [
+        "dlpack.nim imports cpubackend.nim"
+      ],
+      "gpu": [
+        "pages.nim imports gpu.nim"
+      ]
+    }
+  },
+  "posts": [
+    {
+      "post": "the_films_move_out",
+      "kind": "tooling",
+      "parts": [
+        "checks",
+        "entry",
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "telling_the_forum",
+      "kind": "tooling",
+      "parts": [
+        "checks",
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "talk_about_a_page",
+      "kind": "tooling",
+      "parts": [
+        "checks",
+        "posts",
+        "records",
+        "rules",
+        "site",
+        "stage"
+      ]
+    },
+    {
+      "post": "which_tools_should_be_in_nim",
+      "kind": "tooling",
+      "parts": [
+        "posts",
+        "records",
+        "rules",
+        "stage"
+      ]
+    },
+    {
+      "post": "a_square_for_every_side_quest",
+      "kind": "tooling",
+      "parts": [
+        "checks",
+        "posts",
+        "records",
+        "rules",
+        "site"
+      ]
+    },
+    {
+      "post": "one_slider_for_every_figure",
+      "kind": "tooling",
+      "parts": [
+        "checks",
+        "entry",
+        "guide",
+        "posts",
+        "records",
+        "rules",
+        "site",
+        "stage"
+      ]
+    },
+    {
+      "post": "is_arraymancer_slower_than_numpy",
+      "kind": "performance",
+      "parts": [
+        "arraymancer",
+        "bench",
+        "entry",
+        "posts",
+        "records",
+        "rules",
+        "site",
+        "tests",
+        "tools"
+      ]
+    },
+    {
+      "post": "why_the_checks_took_ten_minutes",
+      "kind": "tooling",
+      "parts": [
+        "ci",
+        "posts",
+        "records",
+        "rules",
+        "site"
+      ]
+    },
+    {
+      "post": "narry_0_3",
+      "kind": "release",
+      "parts": [
+        "entry",
+        "posts",
+        "records"
+      ]
+    },
+    {
+      "post": "milestone_seven",
+      "kind": "plan",
+      "parts": [
+        "ci",
+        "posts",
+        "records",
+        "rules"
+      ]
+    },
+    {
+      "post": "what_narry_took",
+      "kind": "research",
+      "parts": [
+        "posts",
+        "records"
+      ]
+    },
+    {
+      "post": "how_fast_is_narry",
+      "kind": "performance",
+      "parts": [
+        "bench",
+        "posts",
+        "records",
+        "rules",
+        "site"
+      ]
+    },
+    {
+      "post": "a_stage_for_the_next_library",
+      "kind": "tooling",
+      "parts": [
+        "checks",
+        "ci",
+        "guide",
+        "posts",
+        "records",
+        "rules",
+        "site",
+        "stage",
+        "tests"
+      ]
+    },
+    {
+      "post": "a_playground_in_python",
+      "kind": "side",
+      "parts": [
+        "guide",
+        "posts",
+        "records",
+        "rules",
+        "site"
+      ]
+    },
+    {
+      "post": "guess_the_digit_you_draw",
+      "kind": "side",
+      "parts": [
+        "guide",
+        "licence",
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "the_build_up_replayed",
+      "kind": "tooling",
+      "parts": [
+        "guide",
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "a_map_of_julia_sets",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "type_a_formula",
+      "kind": "side",
+      "parts": [
+        "guide",
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "a_guide_for_agents",
+      "kind": "tooling",
+      "parts": [
+        "ci",
+        "entry",
+        "guide",
+        "posts",
+        "records",
+        "rules",
+        "site"
+      ]
+    },
+    {
+      "post": "every_number",
+      "kind": "build",
+      "parts": [
+        "entry",
+        "functions",
+        "guide",
+        "posts",
+        "python",
+        "records",
+        "rules",
+        "tests"
+      ]
+    },
+    {
+      "post": "the_wide_product_elsewhere",
+      "kind": "performance",
+      "parts": [
+        "bench",
+        "ci",
+        "cpu",
+        "entry",
+        "posts",
+        "python",
+        "records",
+        "rules",
+        "tests"
+      ]
+    },
+    {
+      "post": "the_largest_number",
+      "kind": "performance",
+      "parts": [
+        "bench",
+        "cpu",
+        "entry",
+        "posts",
+        "records",
+        "rules",
+        "tests"
+      ]
+    },
+    {
+      "post": "words_for_a_gpu_in_a_page",
+      "kind": "research",
+      "parts": [
+        "beyond",
+        "entry",
+        "gpu",
+        "guide",
+        "posts",
+        "records",
+        "rules",
+        "site",
+        "tests"
+      ]
+    },
+    {
+      "post": "the_tests_in_real_browsers",
+      "kind": "tooling",
+      "parts": [
+        "ci",
+        "entry",
+        "posts",
+        "records",
+        "rules",
+        "tests"
+      ]
+    },
+    {
+      "post": "narry_in_pyscript",
+      "kind": "side",
+      "parts": [
+        "beyond",
+        "ci",
+        "entry",
+        "posts",
+        "python",
+        "records",
+        "referee",
+        "rules",
+        "site",
+        "tests"
+      ]
+    },
+    {
+      "post": "arrays_on_a_gpu_from_python",
+      "kind": "build",
+      "parts": [
+        "ci",
+        "entry",
+        "gpu",
+        "posts",
+        "python",
+        "records",
+        "rules"
+      ]
+    },
+    {
+      "post": "more_of_narry_in_python",
+      "kind": "build",
+      "parts": [
+        "entry",
+        "guide",
+        "posts",
+        "python",
+        "records",
+        "rules",
+        "solvers",
+        "tests"
+      ]
+    },
+    {
+      "post": "narry_0_1",
+      "kind": "release",
+      "parts": [
+        "guide",
+        "posts",
+        "records",
+        "rules",
+        "site"
+      ]
+    },
+    {
+      "post": "narry_0_2",
+      "kind": "release",
+      "parts": [
+        "guide",
+        "posts",
+        "records",
+        "rules",
+        "site"
+      ]
+    },
+    {
+      "post": "the_library_ready_made",
+      "kind": "tooling",
+      "parts": [
+        "ci",
+        "entry",
+        "library-c",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "site",
+        "tests"
+      ]
+    },
+    {
+      "post": "narry_in_python",
+      "kind": "build",
+      "parts": [
+        "ci",
+        "entry",
+        "guide",
+        "posts",
+        "python",
+        "records",
+        "rules",
+        "site"
+      ]
+    },
+    {
+      "post": "drawing_with_distances",
+      "kind": "side",
+      "parts": [
+        "checks",
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "the_last_names",
+      "kind": "build",
+      "parts": [
+        "bench",
+        "beyond",
+        "cpu",
+        "entry",
+        "functions",
+        "gpu",
+        "guide",
+        "kernels",
+        "library-c",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "solvers",
+        "tests",
+        "tools"
+      ]
+    },
+    {
+      "post": "the_plan_for_the_complete_library",
+      "kind": "plan",
+      "parts": [
+        "posts",
+        "records"
+      ]
+    },
+    {
+      "post": "a_rainbow_from_one_drop",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "the_game_of_life_on_a_gpu",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "rules",
+        "site"
+      ]
+    },
+    {
+      "post": "milestone_six",
+      "kind": "plan",
+      "parts": [
+        "posts",
+        "records",
+        "rules"
+      ]
+    },
+    {
+      "post": "a_gpu_in_a_page",
+      "kind": "research",
+      "parts": [
+        "beyond",
+        "ci",
+        "entry",
+        "gpu",
+        "guide",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "site",
+        "tests",
+        "tools"
+      ]
+    },
+    {
+      "post": "a_model_that_learns_on_a_gpu",
+      "kind": "build",
+      "parts": [
+        "entry",
+        "examples",
+        "gpu",
+        "posts",
+        "records",
+        "requests",
+        "rules",
+        "site",
+        "tests"
+      ]
+    },
+    {
+      "post": "a_walk_made_from_numbers",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records"
+      ]
+    },
+    {
+      "post": "a_memory_checker",
+      "kind": "tooling",
+      "parts": [
+        "posts",
+        "records",
+        "rules",
+        "tests"
+      ]
+    },
+    {
+      "post": "what_happens_in_a_snow_globe",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "a_product_in_blocks",
+      "kind": "build",
+      "parts": [
+        "entry",
+        "gpu",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "site",
+        "tests"
+      ]
+    },
+    {
+      "post": "one_kernel_for_a_whole_formula",
+      "kind": "build",
+      "parts": [
+        "entry",
+        "gpu",
+        "posts",
+        "records",
+        "rules",
+        "site",
+        "tests"
+      ]
+    },
+    {
+      "post": "rays_through_a_glass_ball",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "what_is_a_shader",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "not_a_number_a_biography",
+      "kind": "side",
+      "parts": [
+        "guide",
+        "posts",
+        "records",
+        "rules",
+        "tests"
+      ]
+    },
+    {
+      "post": "a_town_of_arrays",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "what_is_the_sound_of_snow",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "an_array_in_a_gpu",
+      "kind": "build",
+      "parts": [
+        "ci",
+        "cpu",
+        "entry",
+        "gpu",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "site",
+        "tests"
+      ]
+    },
+    {
+      "post": "a_backend_with_no_float64",
+      "kind": "build",
+      "parts": [
+        "beyond",
+        "ci",
+        "entry",
+        "examples",
+        "functions",
+        "guide",
+        "posts",
+        "records",
+        "referee",
+        "requests",
+        "rules",
+        "site",
+        "solvers",
+        "tests",
+        "typed"
+      ]
+    },
+    {
+      "post": "our_loops_in_webassembly",
+      "kind": "research",
+      "parts": [
+        "entry",
+        "kernels",
+        "library-c",
+        "posts",
+        "records",
+        "rules"
+      ]
+    },
+    {
+      "post": "are_sparse_tables_worth_it",
+      "kind": "research",
+      "parts": [
+        "posts",
+        "records",
+        "referee",
+        "rules"
+      ]
+    },
+    {
+      "post": "a_right_answer_in_float32",
+      "kind": "research",
+      "parts": [
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "site",
+        "tests"
+      ]
+    },
+    {
+      "post": "where_each_function_lives",
+      "kind": "research",
+      "parts": [
+        "posts",
+        "records",
+        "rules"
+      ]
+    },
+    {
+      "post": "a_recording_that_remembers",
+      "kind": "build",
+      "parts": [
+        "cpu",
+        "entry",
+        "library-c",
+        "posts",
+        "records",
+        "requests",
+        "rules",
+        "site",
+        "tape",
+        "tests",
+        "words"
+      ]
+    },
+    {
+      "post": "the_plan_for_a_gpu",
+      "kind": "plan",
+      "parts": [
+        "posts",
+        "records"
+      ]
+    },
+    {
+      "post": "what_two_releases_took",
+      "kind": "tooling",
+      "parts": [
+        "posts",
+        "records",
+        "rules"
+      ]
+    },
+    {
+      "post": "a_gpu_for_narry",
+      "kind": "research",
+      "parts": [
+        "posts",
+        "records",
+        "rules",
+        "site"
+      ]
+    },
+    {
+      "post": "how_small_can_narry_get",
+      "kind": "research",
+      "parts": [
+        "posts",
+        "records",
+        "rules",
+        "site"
+      ]
+    },
+    {
+      "post": "narry_for_python",
+      "kind": "research",
+      "parts": [
+        "posts",
+        "records",
+        "rules",
+        "site"
+      ]
+    },
+    {
+      "post": "milestone_five",
+      "kind": "plan",
+      "parts": [
+        "ci",
+        "posts",
+        "records",
+        "rules",
+        "site"
+      ]
+    },
+    {
+      "post": "whole_numbers_in_a_browser",
+      "kind": "performance",
+      "parts": [
+        "entry",
+        "posts",
+        "records",
+        "rules",
+        "solvers",
+        "tools"
+      ]
+    },
+    {
+      "post": "short_rows",
+      "kind": "performance",
+      "parts": [
+        "cpu",
+        "entry",
+        "kernels",
+        "posts",
+        "records",
+        "rules",
+        "tests",
+        "tools"
+      ]
+    },
+    {
+      "post": "from_nimarray_to_narry",
+      "kind": "tooling",
+      "parts": [
+        "arraymancer",
+        "bench",
+        "beyond",
+        "checks",
+        "ci",
+        "cpu",
+        "entry",
+        "examples",
+        "functions",
+        "guide",
+        "kernels",
+        "library-c",
+        "licence",
+        "posts",
+        "records",
+        "referee",
+        "requests",
+        "rules",
+        "site",
+        "solvers",
+        "tape",
+        "tests",
+        "tools",
+        "typed",
+        "words"
+      ]
+    },
+    {
+      "post": "a_number_in_every_function",
+      "kind": "build",
+      "parts": [
+        "entry",
+        "guide",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "tests",
+        "typed"
+      ]
+    },
+    {
+      "post": "a_pca_and_a_line",
+      "kind": "build",
+      "parts": [
+        "examples",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "tests"
+      ]
+    },
+    {
+      "post": "a_triangle_and_a_least_squares",
+      "kind": "build",
+      "parts": [
+        "examples",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "tests"
+      ]
+    },
+    {
+      "post": "name_that_tune",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "eigenvalues_that_were_lost",
+      "kind": "build",
+      "parts": [
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "solvers",
+        "tests"
+      ]
+    },
+    {
+      "post": "two_drums_that_sound_the_same",
+      "kind": "side",
+      "parts": [
+        "guide",
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "a_planet_lost_and_found",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "fourier_transforms",
+      "kind": "build",
+      "parts": [
+        "bench",
+        "cpu",
+        "entry",
+        "guide",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "solvers",
+        "tests",
+        "words"
+      ]
+    },
+    {
+      "post": "a_backend_in_webassembly",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "referee",
+        "site"
+      ]
+    },
+    {
+      "post": "roots_that_fly",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "solving_a_system_by_halves",
+      "kind": "build",
+      "parts": [
+        "bench",
+        "entry",
+        "examples",
+        "guide",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "solvers",
+        "tests"
+      ]
+    },
+    {
+      "post": "a_picture_in_few_numbers",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "array_libraries_in_javascript",
+      "kind": "research",
+      "parts": [
+        "posts",
+        "records"
+      ]
+    },
+    {
+      "post": "what_linear_algebra_is_for",
+      "kind": "research",
+      "parts": [
+        "posts",
+        "records"
+      ]
+    },
+    {
+      "post": "a_product_as_wide_as_the_processor",
+      "kind": "performance",
+      "parts": [
+        "bench",
+        "cpu",
+        "entry",
+        "posts",
+        "records",
+        "rules",
+        "tests"
+      ]
+    },
+    {
+      "post": "a_table_times_a_vector",
+      "kind": "performance",
+      "parts": [
+        "bench",
+        "cpu",
+        "entry",
+        "posts",
+        "records",
+        "rules",
+        "tests"
+      ]
+    },
+    {
+      "post": "how_snow_crystals_grow",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "rules",
+        "site"
+      ]
+    },
+    {
+      "post": "the_eigenvalues_of_any_table",
+      "kind": "build",
+      "parts": [
+        "bench",
+        "guide",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "solvers",
+        "tests"
+      ]
+    },
+    {
+      "post": "qr_eigenvalues_and_singular_values",
+      "kind": "build",
+      "parts": [
+        "bench",
+        "entry",
+        "guide",
+        "licence",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "solvers",
+        "tests"
+      ]
+    },
+    {
+      "post": "products_diagonals_and_norms",
+      "kind": "build",
+      "parts": [
+        "arraymancer",
+        "bench",
+        "cpu",
+        "entry",
+        "guide",
+        "library-c",
+        "posts",
+        "records",
+        "referee",
+        "requests",
+        "rules",
+        "solvers",
+        "tape",
+        "tests",
+        "typed",
+        "words"
+      ]
+    },
+    {
+      "post": "the_first_lines",
+      "kind": "build",
+      "parts": [
+        "beyond",
+        "entry",
+        "examples",
+        "functions",
+        "guide",
+        "kernels",
+        "posts",
+        "records",
+        "referee",
+        "requests",
+        "rules",
+        "site",
+        "tape",
+        "tests",
+        "tools",
+        "typed",
+        "words"
+      ]
+    },
+    {
+      "post": "what_to_borrow_for_speed",
+      "kind": "research",
+      "parts": [
+        "posts",
+        "records"
+      ]
+    },
+    {
+      "post": "a_snowflake_with_a_crank",
+      "kind": "side",
+      "parts": [
+        "guide",
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "what_a_backend_brings",
+      "kind": "research",
+      "parts": [
+        "posts",
+        "records"
+      ]
+    },
+    {
+      "post": "when_two_decompositions_are_the_same",
+      "kind": "research",
+      "parts": [
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "tests"
+      ]
+    },
+    {
+      "post": "what_a_first_build_costs",
+      "kind": "performance",
+      "parts": [
+        "arraymancer",
+        "ci",
+        "cpu",
+        "entry",
+        "guide",
+        "library-c",
+        "posts",
+        "records",
+        "requests",
+        "rules",
+        "site",
+        "tape",
+        "tests",
+        "tools",
+        "typed",
+        "words"
+      ]
+    },
+    {
+      "post": "arrays_on_small_devices",
+      "kind": "research",
+      "parts": [
+        "posts",
+        "records"
+      ]
+    },
+    {
+      "post": "the_plan_for_linear_algebra",
+      "kind": "plan",
+      "parts": [
+        "posts",
+        "records"
+      ]
+    },
+    {
+      "post": "the_slow_loops",
+      "kind": "performance",
+      "parts": [
+        "arraymancer",
+        "bench",
+        "cpu",
+        "entry",
+        "functions",
+        "kernels",
+        "posts",
+        "records",
+        "rules",
+        "tests",
+        "tools"
+      ]
+    },
+    {
+      "post": "two_machines_one_benchmark",
+      "kind": "performance",
+      "parts": [
+        "bench",
+        "posts",
+        "records",
+        "rules"
+      ]
+    },
+    {
+      "post": "a_product_that_fits_the_cache",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "arraymancer_as_a_backend",
+      "kind": "performance",
+      "parts": [
+        "arraymancer",
+        "bench",
+        "ci",
+        "entry",
+        "guide",
+        "posts",
+        "records",
+        "rules",
+        "site",
+        "tests"
+      ]
+    },
+    {
+      "post": "as_fast_as_numpy",
+      "kind": "performance",
+      "parts": [
+        "bench",
+        "ci",
+        "posts",
+        "records",
+        "rules",
+        "site"
+      ]
+    },
+    {
+      "post": "a_fresh_nimony",
+      "kind": "tooling",
+      "parts": [
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "site",
+        "tests"
+      ]
+    },
+    {
+      "post": "milestone_four",
+      "kind": "plan",
+      "parts": [
+        "ci",
+        "posts",
+        "records",
+        "rules"
+      ]
+    },
+    {
+      "post": "where_a_fit_spends_its_time",
+      "kind": "performance",
+      "parts": [
+        "examples",
+        "kernels",
+        "posts",
+        "records",
+        "rules"
+      ]
+    },
+    {
+      "post": "a_logistic_regression_like_scikit_learns",
+      "kind": "build",
+      "parts": [
+        "examples",
+        "licence",
+        "posts",
+        "records",
+        "rules",
+        "site",
+        "tests"
+      ]
+    },
+    {
+      "post": "an_optimiser_beside_scipys",
+      "kind": "build",
+      "parts": [
+        "examples",
+        "licence",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "tests"
+      ]
+    },
+    {
+      "post": "many_searches_at_once",
+      "kind": "build",
+      "parts": [
+        "examples",
+        "licence",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "tests"
+      ]
+    },
+    {
+      "post": "how_an_optimiser_stops",
+      "kind": "research",
+      "parts": [
+        "licence",
+        "posts",
+        "records"
+      ]
+    },
+    {
+      "post": "two_answers_for_every_fit",
+      "kind": "tooling",
+      "parts": [
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "site",
+        "tests"
+      ]
+    },
+    {
+      "post": "watch_a_line_learn",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "proofs_that_run",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "rules",
+        "tests"
+      ]
+    },
+    {
+      "post": "which_piece_of_scipy",
+      "kind": "research",
+      "parts": [
+        "licence",
+        "posts",
+        "records",
+        "rules"
+      ]
+    },
+    {
+      "post": "fortran_90_in_plain_sight",
+      "kind": "side",
+      "parts": [
+        "guide",
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "milestone_three",
+      "kind": "plan",
+      "parts": [
+        "ci",
+        "examples",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "site",
+        "tests"
+      ]
+    },
+    {
+      "post": "two_ways_from_here",
+      "kind": "plan",
+      "parts": [
+        "ci",
+        "examples",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "site",
+        "tests"
+      ]
+    },
+    {
+      "post": "heal_a_picture",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "rules",
+        "site"
+      ]
+    },
+    {
+      "post": "every_loop_over_plain_rows",
+      "kind": "performance",
+      "parts": [
+        "cpu",
+        "functions",
+        "guide",
+        "kernels",
+        "posts",
+        "records",
+        "requests",
+        "rules",
+        "tape",
+        "tests",
+        "tools",
+        "typed",
+        "words"
+      ]
+    },
+    {
+      "post": "a_plugin_that_knows_arrays",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "rules"
+      ]
+    },
+    {
+      "post": "an_array_nobody_can_name",
+      "kind": "performance",
+      "parts": [
+        "cpu",
+        "guide",
+        "kernels",
+        "posts",
+        "records",
+        "requests",
+        "rules",
+        "site",
+        "tape",
+        "tests",
+        "tools",
+        "typed",
+        "words"
+      ]
+    },
+    {
+      "post": "a_sound_as_a_picture",
+      "kind": "side",
+      "parts": [
+        "guide",
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "iversons_examples_run_again",
+      "kind": "side",
+      "parts": [
+        "guide",
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "complex_arrays",
+      "kind": "build",
+      "parts": [
+        "beyond",
+        "cpu",
+        "entry",
+        "examples",
+        "functions",
+        "guide",
+        "kernels",
+        "licence",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "tape",
+        "tests",
+        "tools",
+        "typed",
+        "words"
+      ]
+    },
+    {
+      "post": "a_number_that_is_not_there",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records"
+      ]
+    },
+    {
+      "post": "the_price_of_a_small_array",
+      "kind": "performance",
+      "parts": [
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "how_array_loops_get_fast",
+      "kind": "performance",
+      "parts": [
+        "posts",
+        "records"
+      ]
+    },
+    {
+      "post": "a_write_that_is_not_lost",
+      "kind": "build",
+      "parts": [
+        "cpu",
+        "entry",
+        "examples",
+        "functions",
+        "guide",
+        "posts",
+        "records",
+        "referee",
+        "requests",
+        "rules",
+        "site",
+        "tape",
+        "tests",
+        "typed",
+        "words"
+      ]
+    },
+    {
+      "post": "seventeen_functions_and_no_new_request",
+      "kind": "build",
+      "parts": [
+        "cpu",
+        "examples",
+        "functions",
+        "guide",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "tests",
+        "typed",
+        "words"
+      ]
+    },
+    {
+      "post": "complex_numbers",
+      "kind": "research",
+      "parts": [
+        "posts",
+        "records"
+      ]
+    },
+    {
+      "post": "casts_and_limits",
+      "kind": "build",
+      "parts": [
+        "cpu",
+        "entry",
+        "functions",
+        "guide",
+        "kernels",
+        "posts",
+        "records",
+        "referee",
+        "requests",
+        "rules",
+        "tests",
+        "tools",
+        "typed",
+        "words"
+      ]
+    },
+    {
+      "post": "a_mandelbrot_set_broadcast",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "the_rest_of_the_elementwise_functions",
+      "kind": "build",
+      "parts": [
+        "cpu",
+        "examples",
+        "functions",
+        "guide",
+        "kernels",
+        "licence",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "tests",
+        "tools",
+        "typed",
+        "words"
+      ]
+    },
+    {
+      "post": "indexing_with_masks",
+      "kind": "research",
+      "parts": [
+        "posts",
+        "records"
+      ]
+    },
+    {
+      "post": "milestone_two",
+      "kind": "plan",
+      "parts": [
+        "posts",
+        "records",
+        "rules"
+      ]
+    },
+    {
+      "post": "what_the_formulas_waited_for",
+      "kind": "build",
+      "parts": [
+        "cpu",
+        "examples",
+        "functions",
+        "guide",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "tests",
+        "typed"
+      ]
+    },
+    {
+      "post": "the_same_random_numbers",
+      "kind": "build",
+      "parts": [
+        "beyond",
+        "entry",
+        "guide",
+        "licence",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "tests"
+      ]
+    },
+    {
+      "post": "the_plan_for_phase_2",
+      "kind": "plan",
+      "parts": [
+        "posts",
+        "records",
+        "rules",
+        "site"
+      ]
+    },
+    {
+      "post": "the_human_decisions",
+      "kind": "tooling",
+      "parts": [
+        "checks",
+        "ci",
+        "posts",
+        "records",
+        "rules",
+        "site"
+      ]
+    },
+    {
+      "post": "game_of_life_on_an_array",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "referee",
+        "site"
+      ]
+    },
+    {
+      "post": "an_open_set_of_backends",
+      "kind": "build",
+      "parts": [
+        "ci",
+        "cpu",
+        "guide",
+        "posts",
+        "records",
+        "requests",
+        "rules",
+        "site",
+        "tape",
+        "tests",
+        "words"
+      ]
+    },
+    {
+      "post": "what_does_a_plus_b_times_c_cost",
+      "kind": "performance",
+      "parts": [
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "a_guide_that_runs",
+      "kind": "build",
+      "parts": [
+        "ci",
+        "entry",
+        "functions",
+        "guide",
+        "posts",
+        "records",
+        "rules",
+        "site"
+      ]
+    },
+    {
+      "post": "an_llms_txt",
+      "kind": "tooling",
+      "parts": [
+        "ci",
+        "entry",
+        "guide",
+        "posts",
+        "records",
+        "rules",
+        "site"
+      ]
+    },
+    {
+      "post": "how_array_formulas_are_written",
+      "kind": "research",
+      "parts": [
+        "examples",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "tests"
+      ]
+    },
+    {
+      "post": "operators_and_brackets",
+      "kind": "build",
+      "parts": [
+        "cpu",
+        "entry",
+        "functions",
+        "kernels",
+        "posts",
+        "records",
+        "referee",
+        "requests",
+        "rules",
+        "site",
+        "tests",
+        "typed",
+        "words"
+      ]
+    },
+    {
+      "post": "a_standard_way_to_draw_an_array",
+      "kind": "build",
+      "parts": [
+        "beyond",
+        "cpu",
+        "guide",
+        "posts",
+        "records",
+        "requests",
+        "rules",
+        "site",
+        "tests",
+        "words"
+      ]
+    },
+    {
+      "post": "are_smaller_strides_faster",
+      "kind": "performance",
+      "parts": [
+        "posts",
+        "records",
+        "rules",
+        "site"
+      ]
+    },
+    {
+      "post": "the_first_arrays",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records"
+      ]
+    },
+    {
+      "post": "how_numpy_started",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "docs_for_agents",
+      "kind": "research",
+      "parts": [
+        "posts",
+        "records"
+      ]
+    },
+    {
+      "post": "the_first_thirty_functions",
+      "kind": "build",
+      "parts": [
+        "cpu",
+        "functions",
+        "kernels",
+        "posts",
+        "records",
+        "referee",
+        "requests",
+        "rules",
+        "site",
+        "tape",
+        "tests",
+        "words"
+      ]
+    },
+    {
+      "post": "the_reference_cpu_backend",
+      "kind": "build",
+      "parts": [
+        "cpu",
+        "entry",
+        "functions",
+        "gone",
+        "kernels",
+        "licence",
+        "posts",
+        "records",
+        "referee",
+        "requests",
+        "rules",
+        "tape",
+        "tests",
+        "tools",
+        "words"
+      ]
+    },
+    {
+      "post": "labels_and_chunks",
+      "kind": "research",
+      "parts": [
+        "posts",
+        "records"
+      ]
+    },
+    {
+      "post": "where_arrays_are_used",
+      "kind": "research",
+      "parts": [
+        "posts",
+        "records"
+      ]
+    },
+    {
+      "post": "why_many_dimensions",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "one_array_two_backends",
+      "kind": "build",
+      "parts": [
+        "checks",
+        "ci",
+        "entry",
+        "functions",
+        "gone",
+        "guide",
+        "kernels",
+        "posts",
+        "records",
+        "referee",
+        "requests",
+        "rules",
+        "site",
+        "tape",
+        "tests",
+        "tools",
+        "words"
+      ]
+    },
+    {
+      "post": "why_arrays",
+      "kind": "side",
+      "parts": [
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "pictures_of_an_array",
+      "kind": "side",
+      "parts": [
+        "licence",
+        "posts",
+        "records",
+        "rules",
+        "site"
+      ]
+    },
+    {
+      "post": "docs_that_cannot_lie",
+      "kind": "tooling",
+      "parts": [
+        "ci",
+        "entry",
+        "guide",
+        "posts",
+        "records",
+        "rules",
+        "site",
+        "words"
+      ]
+    },
+    {
+      "post": "the_look_iterated",
+      "kind": "tooling",
+      "parts": [
+        "posts",
+        "records",
+        "rules",
+        "site"
+      ]
+    },
+    {
+      "post": "the_referee",
+      "kind": "tooling",
+      "parts": [
+        "checks",
+        "ci",
+        "entry",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "site",
+        "tests"
+      ]
+    },
+    {
+      "post": "the_array_api_standard",
+      "kind": "research",
+      "parts": [
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "tensors_and_arrays_in_nim",
+      "kind": "research",
+      "parts": [
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "how_other_languages_do_arrays",
+      "kind": "research",
+      "parts": [
+        "posts",
+        "records",
+        "site"
+      ]
+    },
+    {
+      "post": "a_stage_for_an_array",
+      "kind": "tooling",
+      "parts": [
+        "checks",
+        "ci",
+        "entry",
+        "posts",
+        "records",
+        "referee",
+        "rules",
+        "site",
+        "tests",
+        "words"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "rule": "Only `backend.nim`, `dispatch.nim` and the backends name a backend",
+      "broken": [
+        "compat/onepass.nim",
+        "dlpack.nim",
+        "everynumber.nim",
+        "pages.nim",
+        "systems.nim"
+      ]
+    },
+    {
+      "rule": "Import `compat/cpubackend`, which chooses the CPU backend, never `backends/cpu`",
+      "broken": [
+        "backends/arraymancer.nim",
+        "backends/gpu.nim"
+      ]
+    },
+    {
+      "rule": "`when defined(...)` only in `compat/` and in the backends",
+      "broken": [
+        "dispatch.nim",
+        "dlpack.nim",
+        "everynumber.nim",
+        "factors.nim",
+        "functions.nim",
+        "oneloop.nim",
+        "pages.nim",
+        "plain.nim",
+        "random.nim",
+        "schur.nim",
+        "systems.nim",
+        "waves.nim"
+      ]
+    },
+    {
+      "rule": "No package but Nim's own library, except Arraymancer in its backend",
+      "broken": []
+    },
+    {
+      "rule": "`import narry` does not bring `draw`, `dlpack`, `oneloop` or `pages`",
+      "broken": []
+    },
+    {
+      "rule": "The library never imports an example",
+      "broken": []
+    }
+  ]
+}

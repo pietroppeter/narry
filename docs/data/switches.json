@@ -59,7 +59,7 @@
     {
       "name": "narryLibrary",
       "set": "`-d:narryLibrary=path/of/libnarry.a`, by whoever builds the program",
-      "chooses": "Where the CPU backend comes from (decisions 0003 and 0087). Without it, it is compiled from source with the program. With it, the program links the library of a release, or the one that `narry/buildlibrary.nim` has built, and compiles none of the backend's loops. The answers are the same bits, but for `oneLoop()` on Nimony, which then does nothing, and a complex number's `abs` outside an array there. Not for JavaScript.",
+      "chooses": "Where the CPU backend comes from (decisions 0003 and 0087). Without it, it is compiled from source with the program. With it, the program links the library of a release, or the one that `narry/buildlibrary.nim` has built, and compiles none of the backend's loops. The answers are the same bits, but for `oneLoop()` on Nimony, which then does nothing, and a complex number's `abs` outside an array there. Not for JavaScript, and not together with the GPU or the Arraymancer backend, which use the inside of the CPU backend and need it from source.",
       "read": "`src/narry/compat/cpubackend.nim`, `src/narry/backends/linked.nim`, `src/narry/oneloop.nim`",
       "ci": "the jobs *nim* and *nimony*, one more run of the tests, and a C program; *libraries* on five systems, Windows among them, when the library changes and at a release"
     },

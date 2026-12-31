@@ -1,0 +1,32 @@
+{
+  "about": "Operetta's parts, by the five groups of its first sketch (7 November 2026) and one for what came later, and the files that show that a project has the part. projects.nim looks for them.",
+  "projects": ["nanuq", "tabelline", "gleam-in-nim", "nimaki", "yammy", "narry"],
+  "groups": [
+    {"name": "Scena, the stage", "parts": [
+      {"name": "AGENTS.md", "files": ["AGENTS.md"]},
+      {"name": "A setup script", "files": ["tools/setup.sh", "docs/deps.sh"]},
+      {"name": "Pages from CI", "files": [".github/workflows/pages.yml", ".github/workflows/docs.yml", ".github/workflows/ci.yml", ".github/workflows/site.yml"], "says": "pages"}]},
+    {"name": "Prove, rehearsals", "parts": [
+      {"name": "Devlog", "files": ["docs/devlog/", "docs/devlog.nim", "docs/blog/"]},
+      {"name": "A look of its own", "files": ["docs/theme.nim", "docs/nanuqtheme.nim", "docs/lib/style.nim"]}]},
+    {"name": "Partitura, the score", "parts": [
+      {"name": "Specs", "files": ["openspec/specs/"]},
+      {"name": "Backlog, or a page of ideas", "files": ["BACKLOG.md", "docs/ideas.nim"]}]},
+    {"name": "Repertorio, the repertoire", "parts": [
+      {"name": "Coverage map", "files": ["docs/coverage.nim", "docs/polars_coverage.nim", "docs/data/coverage.json"]},
+      {"name": "Roadmap", "files": ["docs/roadmap.nim"]},
+      {"name": "Book of ports", "files": ["book/"]},
+      {"name": "Benchmarks", "files": ["docs/benchmark.nim", "benchmarks/", "bench/", "tools/bench.sh"]}]},
+    {"name": "Suggeritore, the prompter", "parts": [
+      {"name": "Skills for users' agents", "files": ["skills/"]}]},
+    {"name": "Since the sketch", "parts": [
+      {"name": "Decision records", "files": ["docs/decisions/", "DECISIONS.md"]},
+      {"name": "A pinned reference", "files": ["reference/PIN"]},
+      {"name": "Review mode", "files": ["docs/review.nim", "docs/review/review.nim"]},
+      {"name": "Checks of links and of HTML", "files": ["tools/links.nim"]},
+      {"name": "Human decisions", "files": ["docs/data/human_decisions/"]},
+      {"name": "Upstream debt", "files": ["docs/data/upstream.json"]},
+      {"name": "Effort", "files": ["docs/data/effort/"]},
+      {"name": "A stage for the next project", "files": ["stage/"]}]}
+  ]
+}

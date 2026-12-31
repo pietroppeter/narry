@@ -1,0 +1,11 @@
+# What Nim 2.4 answers when a program asks for the GPU backend and for the ready-made library for C at once (31 December 2026, Linux). First without the library: no error.
+$ nim check --path:src $(sh tools/gpu.sh --flags) program.nim
+(no error)
+$ nim check --path:src $(sh tools/gpu.sh --flags) -d:narryLibrary=build/libnarry.a program.nim
+src/narry/backends/cpu.nim(24, 10) Error: with -d:narryLibrary the CPU backend is in the library: import narry/compat/cpubackend, which is right with and without it
+src/narry/dispatch.nim(62, 16) template/generic instantiation of `declareBackends` from here
+(116, 36) Error: type mismatch:
+ got 'CpuArray' for 'made' [object declared in src/narry/backends/cpu/buffers.nim(29, 3)]
+ but expected 'CpuArray = ref CpuArray:ObjectType' [object declared in src/narry/backends/linked.nim(28, 3)]
+src/narry/dispatch.nim(62, 16) template/generic instantiation of `declareBackends` from here
+...

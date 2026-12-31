@@ -2042,8 +2042,10 @@
           "gives": "A way to show the parts of narry and how they fit: C4 diagrams, or something better.",
           "what": "Asked by Pietro (30 December 2026): research on C4, a way to draw a program at four levels of detail, and on its alternatives, for narry and for the projects that share its way of working.",
           "done_when": "The post compares the ways on narry itself and recommends one, or none.",
-          "status": "started",
-          "owner": "Research an architecture view of narry"
+          "status": "done",
+          "owner": "Research an architecture view of narry",
+          "post": "does-c4-fit-a-library",
+          "pr": 445
         },
         {
           "id": "milestone-8",
@@ -2294,6 +2296,38 @@
             "good": "Agents would start with less to read, and the rules that matter most would stand out.",
             "bad": "A rule moved to another file may not be read when it is needed, and a mistake we had stopped making comes back.",
             "part": "site"
+          }
+        },
+        {
+          "id": "architecture-page",
+          "kind": "tooling",
+          "title": "A page that shows how narry is built up",
+          "gives": "The parts of narry on one page, with what each may use, and a check that the code does the same.",
+          "what": "Waits for Pietro's answer to decision 0138. The trial of the post *Does C4 fit a library?* becomes a file of parts in `docs/data/`, a tool that compares it with the imports in CI, and a living page with the C4 drawing of the project, the layers, the table of who imports whom and what happened to each part. The three rules of AGENTS.md that the code does not follow are corrected: which modules may name a backend, who may import `backends/cpu`, and where `when defined` may stand.",
+          "done_when": "The page is online, an import that the list does not allow fails CI, and AGENTS.md says nothing about imports that the code contradicts.",
+          "status": "planned",
+          "idea": {
+            "on": "2026-12-30",
+            "from": "Pietro",
+            "why": "He noticed that there is no single view of all the components, and that perhaps there should be.",
+            "good": "A person sees the whole at once. The trial found three rules that the code does not follow, and a program that does not compile.",
+            "bad": "One more list to keep, and one more check that can stop a pull request. Studies do not agree on whether such a map helps coding agents.",
+            "part": "site"
+          }
+        },
+        {
+          "id": "gpu-with-library",
+          "kind": "build",
+          "title": "The GPU backend with the ready-made library",
+          "gives": "A program that uses the GPU and links the library for C compiles, or is told plainly why it cannot.",
+          "what": "Found by the post *Does C4 fit a library?*: with `-d:narryBackends=gpu` and `-d:narryLibrary` together a program does not compile, because the GPU backend imports `backends/cpu` and its buffers, which the library does not offer. The error advises to change an import that is ours. The Arraymancer backend has the same import. Either the two backends ask for what they need through `compat/cpubackend`, or the switch says in words a user understands that they need the CPU backend from source.",
+          "done_when": "Both combinations are tried in CI: they work, or they stop with a message that says what to leave out.",
+          "status": "planned",
+          "idea": {
+            "on": "2026-12-31",
+            "from": "The post *Does C4 fit a library?*",
+            "good": "Nobody loses time on an error about our own files.",
+            "bad": "Few programs want both. A clear message may be enough."
           }
         }
       ]
