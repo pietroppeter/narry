@@ -11,7 +11,7 @@ Pietro asked for a film in clay for the announcement of narry on the Nim forum. 
 - claymation, a JavaScript kit made by others, draws the clay. The story, the tiles, the scenery, the movements, the music and plastilina are ours, in Nim.
 - narry computes only the Game of Life in the third scene. The snow crystal and the snowman are shapes of clay, not computed by narry.
 - Story: three blue tiles wait for the fourth, Tesserina. It is yellow while it visits three side quests (*How snow crystals grow*, *Game of Life on an array*, *Drawing with distances*). It comes home with a carrot, turns purple as it lands, and the four tiles are narry's logo.
-- 42 side quests were done on 29 December 2026; the film shows 3 and says that 39 more go by.
+- by 29 December 2026, 42 side quests were done; the film shows 3 and says that 39 more go by.
 - The music is computed too, without recordings: clay pots, a jug and an ocarina. An earlier version had bells, which were too sharp for things of clay.
 - Claude wrote the film from a few dictated sentences, then corrected it after two rounds of still pictures. The prompt on the page was written from the finished film.
 - Pietro's three ideas: captions that name the side quests, a yellow tile that turns purple at home, and the pause with the number 39.

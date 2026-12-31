@@ -22,13 +22,13 @@ nbInit
 nb.usePost()
 
 nbText: """
-narry is an array library for Nim, for Python and for Nimony, the new compiler from which Nim 3 will come. It is made by Pietro, who decides and reviews, and by Claude, an AI, which writes the code and these pages. Pietro will announce narry on the [Nim forum](https://forum.nim-lang.org/), and will probably write that text without Claude's help. This post holds the material: the things to say, the pictures and films, and
-under most of them the lines that show them in a post on the forum, ready to paste. When the announcement is on the forum, its text and its link come here in place of the draft at the end of this page.
+narry is an array library for Nim, for Python and for Nimony, the new compiler from which Nim 3 will come. It is made by Pietro, who decides and reviews, and by Claude, an AI, which writes the code and these pages. Pietro will announce narry on the [Nim forum](https://forum.nim-lang.org/), and will probably write that text without Claude's help. This post, begun on 29 December, holds the material: the things to say, the pictures and films, and
+under most of them the lines that show them in a post on the forum, ready to paste. The two longer films were part of this post at first, and have posts of their own since 31 December. When the announcement is on the forum, its text and its link come here in place of the draft at the end of this page.
 """
 
 nbNote &"""
-- [**Tiles**]({media}videos/tiles-mountains.mp4), 2 minutes: lines of narry are typed, and small tiles do what they say. [How it was made](../arrays-as-small-tiles/).
-- [**Side quests**]({media}videos/clay-mountains.mp4), 31 seconds, in clay: a tile leaves the others and visits three side quests. [How it was made](../side-quests-in-clay/).
+- [**Tiles**]({media}videos/tiles-mountains.mp4), 2 minutes: lines of narry are typed, and small tiles do what the code says: they move to their places in a transposed array, or take the colours of a picture. [How it was made](../arrays-as-small-tiles/).
+- [**Side quests**]({media}videos/clay-mountains.mp4), 31 seconds, drawn to look like clay: a tile of narry's logo leaves the others and visits three side quests, small projects made with narry. [How it was made](../side-quests-in-clay/).
 
 Each name is a link to the film alone, to send to somebody. Both have sound.
 """, nkInfo, "The two films, to watch and to share"
@@ -125,14 +125,14 @@ nbFilm "telling_the_forum/flake.gif", "The words nim forum are typed, and a snow
 nbText film("flake.gif", "A snow crystal grows from the words nim forum", 300)
 
 nbText: """
-**The snowman.** The film shows a snowman in a valley with mountains and a hut. Their shapes are not kept in a file. A function takes a point in space and says how far the nearest surface is. To find the colour of a pixel, the program walks from the eye in the direction of that pixel,
-each time as far as the function says is free, until it touches something. The film starts at noon. The sun goes down until the lights are on in the hut, and then a morning comes. The side quest is [Drawing with distances](../drawing-with-distances/), where you can walk around.
+**The snowman.** The film shows a snowman in a valley with mountains and a hut. Their shapes are not kept in a file. A function takes a point in space and says how far the nearest surface is. To find the colour of a pixel, the program starts at the place from which we look and walks in the direction of that pixel,
+each time as far as the function says is free, until it touches something, whose colour the pixel takes. The film starts at noon. The sun goes down until the lights are on in the hut, and then a morning comes. The side quest is [Drawing with distances](../drawing-with-distances/), where you can walk around.
 """
 nbFilm "telling_the_forum/snowman.mp4", "A snowman in a snowy valley with mountains and a hut, from noon to the night, and from the morning to noon", "The snowman's day.", 480, true
 nbText film("snowman.mp4", "A snowman in a snowy valley, while a day goes by")
 
 nbText: """
-**The Mandelbrot set.** The film shows the figure of the side quest [A map of Julia sets](../a-map-of-julia-sets/), used with a finger. The large picture is the Mandelbrot set. Each point of it has a picture of its own, called its Julia set, and the square in the corner shows the one of the point in the ring.
+**The Mandelbrot set.** The film shows the figure of the side quest [A map of Julia sets](../a-map-of-julia-sets/), used with a finger. The large picture is the Mandelbrot set. Each point of it has a picture of its own, called its Julia set, and the square in the corner shows the one of the point in the middle, where there is a ring.
 First the finger moves the large picture, so that the ring goes along the edge of the set, and the Julia set changes. Then the finger stops and the picture comes closer, more than three hundred
 thousand times, until a small Mandelbrot set appears inside the large one.
 """
@@ -152,18 +152,18 @@ nbText film("built.gif", "The phases of the work light up one after the other, a
 nbText: """
 ## Two films
 
-Both are programs in Nim. In the first one narry computes what the code on the screen says, and in the second one it plays the Game of Life. Near the end of both, the tiles make narry's logo: an array of 2 by 2 with one tile of another colour.
+Both are programs in Nim. In the first one narry computes what the code on the screen says, and in the second one it computes only the Game of Life, one of the three side quests that the film visits. Near the end of both, the tiles make narry's logo: an array of 2 by 2 with one tile of another colour.
 
 ### Tiles
 
-Lines of narry are typed, and small tiles do what they say. The post [Arrays as small tiles, a film](../arrays-as-small-tiles/) has the code behind each scene and tells how the film was made.
+Lines of narry are typed, and small tiles show what each line does to the numbers of an array. The post [Arrays as small tiles, a film](../arrays-as-small-tiles/) has the code behind each scene and tells how the film was made.
 """
 nbFilm "telling_the_forum/videos/tiles-mountains.mp4", "Lines of narry are typed under a title and small tiles move as they say. A snow crystal grows, four tiles make the mark of narry, and a prompt is typed for an agent", "*Tiles*, 2 minutes, with sound.", 1280
 
 nbText: """
 ### Side quests
 
-A tile of clay leaves the other three tiles of the logo, visits three side quests and comes home. The post [Side quests in clay, a film](../side-quests-in-clay/) tells how it was made, and shows the film that another agent made from a prompt that describes ours.
+A tile of clay leaves the other three tiles of the logo, visits three side quests and comes home. The post [Side quests in clay, a film](../side-quests-in-clay/) tells how it was made, and shows a second film, which another AI agent made from a written description of ours.
 """
 nbFilm "telling_the_forum/videos/clay-mountains.mp4", "Three blue tiles of clay wait while a yellow one visits a snow crystal, the Game of Life and a snowman, comes home and turns purple", "*Side quests*, 31 seconds, with sound.", 1280
 
@@ -185,7 +185,7 @@ that turns them into a page. This is what came out:
 The forum keeps no files: a picture has to be on another site. The ones here are in a repository of their own, [narry-media](https://github.com/pietroppeter/narry-media), so whoever installs narry does not download them.
 
 A GIF is the safe choice
-for a short film. For the two longer ones an MP4 is much smaller, but we have not tried it on the forum, and an iPhone may not play it inside the page.
+for a short film. An MP4 is much smaller, so it is better for the two longer ones. But we only ran the forum's function on our own machine, and have not tried an MP4 in a real post. An iPhone may not play it inside the page.
 
 We found no post on the forum with a film in it. The ones that announce something with a film, such as [Enu](https://forum.nim-lang.org/t/6858), give a link to YouTube.
 
@@ -200,12 +200,12 @@ nbFold "The draft, as it would be typed in the forum":
 nbText: """
 ## What this changes for narry
 
-Nothing in the library. The site has a new block, `nbFilm`: one line in the source of a page shows a GIF, a screenshot or a film that is a file of its own.
+Nothing in the library. The site's pages are Nim programs, and they have a new template, `nbFilm`: one line of it shows a GIF, a screenshot or a film that is a file of its own.
 
 ## Sources
 
 - The source of the forum: [nim-lang/nimforum](https://github.com/nim-lang/nimforum), its page of help on what can be typed (`public/rst.rst`) and `src/utils.nim`; and the module of Nim that writes the page, [`rstgen`](https://nim-lang.org/docs/rstgen.html).
-- The moment each step was done: the data of [The build-up, replayed](../the-build-up-replayed/).
+- For the film of how narry was built, the moment each step was done: the data of the post [The build-up, replayed](../the-build-up-replayed/).
 """
 
 nbSave
