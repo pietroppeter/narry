@@ -746,8 +746,9 @@ template nbAppScriptLater*(nimFile, name: string) =
   when defined(singleFile): nbAppScript(nimFile)
   else:
     createDir(docsDir / "assets" / "apps")
-    writeFile(docsDir / "assets" / "apps" / name & ".js", compileJs(nb.doc.thisFile.string.parentDir / nimFile))
-    nb.add newNbAppLater(source = assetHref("apps/" & name & ".js", nb.doc.filename.string))
+    let program = compileJs(nb.doc.thisFile.string.parentDir / nimFile)
+    writeFile(docsDir / "assets" / "apps" / name & ".js", program)
+    nb.add newNbAppLater(source = assetHref("apps/" & name & ".js", nb.doc.filename.string, program))
     nb.add newNbAppScript(js = compileJs(docsDir / "later_app.nim"))
 
 # --------------------------------------------------------------------------- the visitors
@@ -1597,7 +1598,7 @@ proc sharedBubbleStar(nb: Nb): string =
   when singleFile: "" else:
     let file = docsDir / "assets" / "bubble-star.js"
     if not fileExists(file) or readFile(file) != bubbleStarJs: writeFile(file, bubbleStarJs)
-    assetHref("bubble-star.js", nb.doc.filename)
+    assetHref("bubble-star.js", nb.doc.filename, bubbleStarJs)
 
 newNbBlock(NbVersion):
   toHtml:
