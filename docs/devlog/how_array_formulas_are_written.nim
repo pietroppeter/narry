@@ -124,6 +124,14 @@ proc pair(f: Formula): string =
 nbText: &"""
 ## What we found
 
+narry is an array library for Nim, with the functions of the Array API standard, which array
+libraries in Python agree on, and with NumPy's values. Pietro, its author, decides how it is spelled;
+"we" in this post is the AI agents that build it with him, one step of work at a time. While one of them
+was building the operators and the brackets, this step looked at how others write them. It has three parts: a
+comparison of spellings, made by reading each library's source and documents; a count of what
+scikit-learn and SciPy write, made by a Python script, `usage.py`; and {all.len} formulas, computed by NumPy and by narry and
+compared. A numbered decision, such as 0029, is a [record](../../decisions/) of a choice about narry, with its reasons.
+
 Before answering a question about how narry spells its operators, Pietro asked one of his
 own: had we looked at how Arraymancer, the other Nim libraries, and libraries in Python and
 other languages write the same things, and collected formulas to try them on? We had not. The
@@ -137,36 +145,42 @@ earlier research posts compare designs; this one compares what a user types, and
   who knows Arraymancer will have to learn that; a Python user will not.
 - **A quarter of the real uses of `@` stand beside another operator.** scikit-learn and SciPy
   write `@` {atAll} times; {atBeside} of them have another operator next to them without
-  parentheses, and {atChain} more are chains, `a @ b @ c`. In Nim, `@` between two values is
-  the weakest operator there is, so `x @ w + b` would mean `x @ (w + b)`. Decision 0029 first
-  proposed to keep `@` and refuse it beside another operator: {atBeside} of those lines
-  ({pct(atBeside, atAll)}) would have needed parentheses added when typed in narry.
+  parentheses, and {atChain} more are chains of `@` alone, `a @ b @ c`. In Nim, `@` between two values is
+  weaker than `+`, so `x @ w + b` would mean `x @ (w + b)`. Decision 0029, on
+  the operators, first proposed to keep `@` and to make the compiler refuse it beside another
+  operator without parentheses: the {atBeside} uses beside a different operator
+  ({pct(atBeside, atAll)}) would have needed parentheses added when typed in narry, and so would the chains at first.
 - **Nim can give the matrix product Python's strength, under another character.** An operator
   is as strong as its first character: one that starts with `*` or `%` is as strong as `*`,
   and so are twenty Unicode operators that Nim's manual lists. With the survey and the counts
   in front of him, **Pietro chose `∙`**, the dot of a dot product: `x ∙ w + b` means
-  `(x ∙ w) + b` on Nim, Nimony and JavaScript, as a plain procedure. On a plain keyboard it
+  `(x ∙ w) + b` on Nim 2, on Nimony (Nim's next compiler) and in JavaScript (which Nim 2 can also
+  write), and `∙` is defined as a plain procedure. On a plain keyboard it
   is `x.matmul(w)`. `@` is gone from narry.
-- **The transpose is written more often than the product.** `.T` appears
+- **The transpose is written more often than `@`.** `.T` appears
   {both("names", ".T")} times in the two libraries, `@` {atAll}. narry had only the
   standard's long name, `matrixTranspose(x)`, when the formulas below were first typed, and
-  it was the detour they took most. The step added `x.T` on this finding.
+  that was the most common reason why a formula could not be typed as in NumPy. *Operators and brackets*, the step of the work that was
+  building narry's operators at the time, added `x.T` on this finding.
 - **The brackets agree with Nim's libraries.** Arraymancer, neo and manu all use `..` with its
   end included and `^1` for the last item; `_` for a whole axis and a bar for a step are
   Arraymancer's. Decisions 0026 and 0027 follow them. For a Python user that is a real
   change: of {thousands(subscripts)} subscripts in the two libraries,
-  {thousands(both("between_brackets", "a slice with a bound"))} have a slice with a bound,
-  which shifts by one, and
+  {thousands(both("between_brackets", "a slice with a bound"))} have a slice with a bound or a
+  step, and a bound at the end shifts by one (`a[0:2]` is `a[0 .. 1]`), and
   {thousands(both("between_brackets", "an index counted from the end, `-1`") + both("between_brackets", "a slice bound counted from the end, `:-1`"))}
   count from the end with a negative number.
 - **One element as an array with no axes is what the standard says.** "The result must be a
-  zero-dimensional array". NumPy's own number is the exception, and the libraries that return
-  the number itself all know the element type when compiling, which narry does not.
+  zero-dimensional array". NumPy, which returns a number of its own, is the exception. The
+  other libraries that return the number itself can, because they know the element type when compiling, so the compiler
+  knows the type of `a[1, 2]`. narry learns the element type only when the program runs.
 - **{written.len} of {all.len} real formulas run, with NumPy's values**: {sameBits} to the
-  last bit and {within} within four units in the last place, on both backends and on Nim,
-  Nimony and JavaScript. {asIs.len} are typed almost as in NumPy, {detours.len} take a detour,
-  {waiting.len} wait for something narry lacks. They are a file in the repository, for the
-  user guide and the usage phase to reuse.
+  last bit and {within} within four units in the last place on Nim 2; on Nimony and in JavaScript two more are one unit away.
+  They run on both of narry's backends (the CPU one, which computes at once, and the tape, which
+  records the operations and runs them when the numbers are read), except the two that write into an array: the
+  tape could not record a write yet. {asIs.len} are typed almost as in NumPy, {detours.len} take a detour
+  (another way to compute the same thing), {waiting.len} wait for something narry lacks. They are a file in the repository, for the
+  user guide to reuse, and for the later phase of the work that writes whole programs with narry.
 """
 
 nbNote(&"""
@@ -229,14 +243,17 @@ picture and a mask must multiply them, and the matrix product is one operation a
 Python lived for twenty years with `dot(a, b)` before it got `@` in 2015. The proposal that
 added it, PEP 465, is the best single source on the question: it counted how often each
 operator was used in scikit-learn, as this post does below, and it made `@` exactly as strong
-as `*`, grouped from the left, because that is what every language with such an operator did.
+as `*`, grouped from the left. One of its reasons is that the operator for the matrix product
+groups from the left in R, MATLAB, Julia, IDL and Gauss; the only exceptions it found are
+Mathematica and APL.
 
 ### How strong an operator is
 
 `x @ w + b` is a matrix product and then an addition, because `@` is stronger than `+`: it
 takes its neighbours first. Python decides the strength of each operator one by one. Nim
-decides it from the operator's **first character**, for every operator a library defines, and
-`@` is in the weakest group there is, below `+`, below `==`, below `and`. This runs on the
+decides it from the operator's **first character**, for every operator a library defines
+(except one that ends as an assignment, `+=`, or as an arrow, `->`), and
+`@` is in one of the weakest groups, below `+`, below `==`, below `and`. This runs on the
 page: the operators are given to strings, so that each writes its own parentheses and we can
 see how Nim grouped them.
 """
@@ -264,8 +281,8 @@ nbCode:
 nbText: """
 ### What Nim offers instead of `@`
 
-Three ways to get Python's strength, all tried on Nim 2.4, on Nimony at the pin and on
-JavaScript, with operators that print their own grouping as above:
+Three ways to get Python's strength, all tried on Nim 2.4, on Nimony (at the commit narry is
+tested with) and on JavaScript, with operators that print their own grouping as above:
 
 | spelling | what it is | what speaks against it |
 |---|---|---|
@@ -300,7 +317,8 @@ nbNote("""
 The step *Operators and brackets* (pull request 61) first kept `@` and made the trap
 impossible: `x @ w + b` did not compile, with a message that showed the parentheses. After
 Pietro's choice the product is `∙`, a plain procedure over `matmul` with no macro and no
-plugin, `x.matmul(w)` is the ASCII way, and `@` is not defined on arrays. The name is
+plugin (the code that read the program's text to refuse `x @ w + b`: a macro on Nim 2, a plugin of the compiler on Nimony),
+`x.matmul(w)` is the ASCII way, and `@` is not defined on arrays. The name is
 `matmul`, the standard's, and not `dot`: NumPy's `dot` does something else from three axes up.
 """, nkNim, "What narry does today")
 
@@ -309,18 +327,20 @@ nbText: """
 """
 thing "division"
 nbText: """
-There is a rule in this table: **each library keeps its own language's remainder**. NumPy's
+There is a rule in this table: **each library that has a remainder keeps its own language's** (narry is the exception, as the end of this paragraph says). NumPy's
 `%` rounds down because Python's does; Julia's `%`, Rust's `%` and Arraymancer's `mod` go
 towards zero because their languages' do. narry's values are NumPy's, so its remainder
 rounds down, and decision 0029 obeys the rule from the other side: Nim's words `div` and `mod`
 are not given a meaning they do not have on Nim's own numbers, and the Python meaning comes
-with the Python spelling. One thing a Nim user may trip on: in `std/rationals`, `1 // 2` makes
+with the Python spelling, `//` and `%`. One thing a Nim user may trip on: in `std/rationals`, `1 // 2` makes
 the fraction one half.
 """
 nbText: """
-Comparisons split as the product does: where `*` is the matrix product, `==` is one answer
-and the item-by-item comparison is dotted (`==.` in Arraymancer, `.==` in Julia); where `*`
-is item by item, so is `==`. narry's `==` answers with an array of bools, as NumPy's.
+Comparisons mostly follow the two traditions of the product. In Arraymancer, Julia and neo, where `*` is the
+matrix product, `==` gives one answer for the two arrays, and the item-by-item comparison is dotted (`==.` in
+Arraymancer, `.==` in Julia; neo has none). In NumPy, the standard and R, where `*` is item by
+item, so is `==`. Rust's ndarray is the exception: its `*` is item by item, and its `==` gives one
+answer. narry's `==` answers with an array of bools, as NumPy's.
 """
 nbFold "The tables for a power, a comparison and an operator in place":
   thing "power"
@@ -348,9 +368,11 @@ arrays; what it counts is how numerical code is written.
 nbText: usageTable("binary", ["*", "-", "+", "/", "**", "@", "//", "%"], "operator")
 
 nbText: &"""
-The matrix product is rare beside the others, and floor division and the remainder rarer
-still: whatever narry decides for `//` and `%` will be typed seldom. The product is also
-written in older ways, and the transpose more than any of them:
+The matrix product is rare beside `*`, `-`, `+` and `/`. Floor division and the remainder are
+rare too: in scikit-learn they are rarer than `@`, in SciPy a little more common. So whatever
+narry decides for `//` and `%` will be typed seldom. The product is also
+written in older ways. In the two libraries together, the transpose is written more often than any one of
+them (in SciPy alone, `dot` is the more common):
 """
 
 nbText: usageTable("names", [".T", "dot(...)", "safe_sparse_dot(...)", "vecdot(...)", "einsum(...)", "matmul(...)"], "spelling")
@@ -385,7 +407,8 @@ nbText: usageTable("in_place", ["+=", "-=", "*=", "/=", "... onto a subscript"],
 
 nbText: &"""
 The last line counts `a[i] += x` and `a[rows, 0] -= m`: an in-place operator on what the
-brackets give. It is common, and it bears on what one element should be (below).
+brackets give. It is common, and it matters for what `a[i]` should be: in narry the addition is
+written into what the brackets give, so if that were a copy, the addition would be lost.
 
 ### Between the brackets
 """
@@ -395,7 +418,8 @@ nbText: usageTable("between_brackets", ["a whole axis, `:`", "a slice with a bou
     "an ellipsis, `...`", "a comparison (a mask), `a[a > 0]`"], &"of {thousands(subscripts)} subscripts, those with")
 
 nbText: """
-A subscript of a list or of a dict is counted too, so the totals are too large; but a whole
+*A slice with a bound* counts every slice that is not a bare `:`, so one with only a step, `a[::2]`,
+is in it. A subscript of a list or of a dict is counted too, so the totals are too large; but a whole
 axis, a new axis, an ellipsis and a mask are things only an array takes, and each is written
 hundreds of times. Masks are undercounted: only a comparison written between the brackets is
 seen, not a mask kept in a variable.
@@ -407,11 +431,12 @@ nbText: """
 """
 thing "element"
 nbText: """
-Every library that gives back the number itself has an array whose element type is known when
+Apart from NumPy, every library that gives back the number itself has an array whose element type is known when
 the program is compiled: `Tensor[float]`, `Matrix[A]`, `Array2<f64>`. narry's dtype is a
 value read when the program runs (decision 0011), so `a[1, 2]` cannot have the type `float`;
-it can be an array with no axes, or a `Scalar`. The standard, written for libraries in the
-same position, chose the array, and so did PyTorch, whose documents show `t[0][0]` printing
+it can be an array with no axes, or a `Scalar`, narry's type for one number together with its dtype,
+which narry's function `item` gives. The standard, written for libraries in the
+same position, chose the array for the brackets, and so did PyTorch, whose documents show `t[0][0]` printing
 as `tensor(3.14)` and list basic indexing among the operations that return a view.
 """
 thing "range"
@@ -423,8 +448,8 @@ to say "from the end": a word in Julia, `^` in Nim.
 """
 nbText: """
 For the rest of what goes between brackets the libraries differ in spelling only, and
-narry's are Arraymancer's: `_` for a whole axis, a bar for a step. Two things narry
-does not have yet show in these tables: a mask between the brackets, and a short transpose.
+narry's are Arraymancer's: `_` for a whole axis, a bar for a step. The tables also show one thing that narry
+does not have yet: a mask between the brackets.
 """
 nbFold "The tables for a whole axis, a step, a mask, a new axis and a transpose":
   thing "whole"
@@ -439,12 +464,13 @@ nbText: &"""
 
 Spellings are judged in use. So here are {all.len} formulas a user of SciPy or scikit-learn
 types sooner or later: the lines of scikit-learn and SciPy they come from, or the textbook
-form. Each is a Python function in `tools/formulas.py`, which runs it on small inputs and
-keeps NumPy's answer; each is then written in narry, as it is on the branch of pull
-request 61, in `formulas/formulas.nim`; and a test compares the two on both backends and on
-the three targets. The comparison also ran when this page was built: **{compared} formulas,
+form. We picked them, so {written.len} of {all.len} says what narry lacks, and not how large a part of real code it can run. Each is a Python function in `tools/formulas.py`, which runs it on small inputs and
+keeps NumPy's answer. The ones narry can compute are then written in narry, as it is on the branch of pull
+request 61, in `formulas/formulas.nim`; and a test compares the two on both backends (on the CPU
+one alone for the two that write into an array, which the tape could not do yet) and on Nim 2, Nimony and JavaScript. The comparison also ran on Nim 2 when this page was built: **{compared} formulas,
 {sameBits} with NumPy's bits, {within} within four units in the last place** (those have a
-matrix product, an `exp` or a `log`, which the referee already allows to move).
+matrix product, an `exp` or a `log`, whose last digits the referee, narry's comparison with NumPy's
+values, already allows to differ).
 """
 
 block:
@@ -455,9 +481,13 @@ block:
   nbText: table
 
 nbText: """
+As an example of an input: `linear-predictor`, the first formula below, gets an `X` of 6 by 3, a `w` of 3 numbers and a `b` of 0.25, all in `float64`,
+and gives 6 numbers. The inputs and answers of every formula are in `reference/formulas.nim`.
+
 ### Typed almost as in NumPy
 
-The first line of a logistic regression, its loss, a softmax, and three with brackets. The
+In each pair the first block is Python with NumPy and the second is Nim with narry.
+The first line of a logistic regression, its loss, a softmax, and four with brackets. The
 differences are the ones the tables above announce: `∙` for `@`, `^1` and
 `_`, a range that includes its end.
 """
@@ -467,8 +497,8 @@ for name in ["linear-predictor", "log-loss", "softmax", "normalize-rows", "trape
 nbNote("""
 `a[1:] - a[:-1]` becomes `a[1 .. ^1] - a[0 .. ^2]`. "All but the last" is where a Python
 user must think: the last item is `^1`, the range includes its end, so the range stops at
-`^2`. Nothing fails when it is written `^1` by mistake here (the two sides then have
-different lengths, and the subtraction fails), but in a formula where the shapes happen to
+`^2`. Here, writing `^1` by mistake is caught: the two sides then have
+different lengths, and the subtraction fails. But in a formula where the shapes happen to
 fit, it would be one item too many, silently. Arraymancer also lets a range start or end with
 `_` (`a[_..^2]`); narry does not.
 """, nkWarning, "The place to watch")
@@ -496,10 +526,10 @@ for name in ["logistic-gradient", "least-squares-step"]:
 nbText: """
 The second one is worth a second look. NumPy's line is `w - rate * 2 / len(y) * X.T @ (X @ w - y)`:
 a row of `*` and `/` and then `@`. Python groups it from the left, so everything before the
-`@` is one side of the product. When `@` asked for parentheses in narry, this line was
+`@` is one side of the product. When narry still had `@` and asked for parentheses around it, this line was
 refused, rightly, and the parentheses that fixed it had to be found by thinking about how
 Python groups, which is the thinking the formula's author did not have to do. With `∙` it is
-NumPy's line, one character changed, and the test says it has NumPy's values.
+NumPy's line with two changes, `∙` for `@` and `shape(y)[0]` for `len(y)`, and the test says it has NumPy's values.
 
 ### Not yet
 """
@@ -529,18 +559,19 @@ nbText: &"""
 Both are confirmed by the survey. Every Nim library read uses `..` with its end included and
 `^1`; `_` and the bar for a step are Arraymancer's own, so a Nim user finds what they know.
 Pietro decided 0026 knowing that a Python user must relearn the range, and the counts say how
-often: a slice with a bound is in about one subscript in seven. Nothing to change in the
+often: a slice with a bound or a step is in about one subscript in seven. Nothing to change in the
 decisions. What follows for the work: the user guide needs the table of translations early,
 and the formulas above are its examples.
 
 ### The operators (0029)
 
-**`//` and `%` as Python, no `div` and no `mod`.** Confirmed: it is the rule every library
-follows (its language's remainder under its language's spelling), and the operators are rare.
+**`//` and `%` as Python, no `div` and no `mod`.** Confirmed: every other library here that has a
+remainder gives its language's remainder under its language's spelling, and the operators are rare.
 
-**One element through the brackets is a view with no axes.** Confirmed: it is the standard's
-text and PyTorch's practice, the libraries that differ can only because they know the element
-type when compiling, and the alternative would break `a[i] += x`, which the two libraries
+**One element through the brackets is a view with no axes.** Confirmed. The standard asks for an
+array with no axes, and leaves open whether it shares the numbers; PyTorch gives a view. The libraries
+that return the number itself, apart from NumPy, can because they know the element
+type when compiling. And the alternative, a copy, would break `a[i] += x`, which the two libraries
 write {both("in_place", "... onto a subscript")} times.
 
 **The matrix product.** The record first proposed `@`, refused beside another operator. The
@@ -553,9 +584,9 @@ mark that turns an array into a `seq`.
 
 nbNote(&"""
 The research put three things in front of you: the matrix product (keep `@` with its
-parentheses, let chains through, add a strong spelling, or follow Nim's libraries and give it
-`*`), a short transpose `x.T`, and a number where a function takes two arrays. The step
-*Operators and brackets* built the transpose and the number at once.
+parentheses, allow chains such as `a @ b @ c` without them, add a spelling as strong as `*`, or
+follow Nim's libraries and give it `*` itself), a short transpose `x.T`, and a number where a function takes two arrays. The step
+*Operators and brackets* built `x.T`, and let such a function take a number, without waiting for an answer.
 
 **Pietro's answer** (24 December 2026). On the product: "The product operator is the crux",
 "I am tempted to keep * for the elementwise operation but neither @ nor *@ convince me (the @
@@ -572,22 +603,22 @@ nbText: &"""
 
 - **A collection of formulas that runs.** `formulas/formulas.nim` (narry),
   `tools/formulas.py` and `formulas/formulas.json` (NumPy), `reference/formulas.nim` (the
-  values), `tests/test_formulas.nim` (the comparison, on the three targets). The user guide
-  can show them and the usage phase can start from them; a formula that changes its spelling
+  values), `tests/test_formulas.nim` (the comparison, on Nim 2, Nimony and JavaScript). The user guide
+  can show them and the later phase of whole programs can start from them; a formula that changes its spelling
   because of a decision changes there, and the test says whether it still computes NumPy's
   values.
 - **A list of what formulas wait for**, now a step on the roadmap (`formula-gaps`): a
   power, a standard deviation, `argmax` and `argmin`, writing through a mask, a range that
-  starts or ends with `_`. Three were built at once by the step *Operators and brackets*: the
+  starts or ends with `_`. Three more that we found missing are not on the list, because the step *Operators and brackets* built them the same day: the
   short transpose, a number as an argument of `maximum` and `minimum`, and `asarray` of one
   number.
   A linear solve and a median wait for later phases.
 - **The matrix product is `∙`**, decided by Pietro on these findings, with `matmul` as a call
-  for a plain keyboard. Also sent to the thread that holds decision 0029: the standard's own text supports one
+  for a plain keyboard. We also told the agent that was building the operators, and writing decision 0029, that the standard's own text supports one
   element as an array.
 - **A habit.** Before a record about the public interface is proposed, read how the libraries
-  a user comes from spell the same thing, and type real formulas with the proposal. This post
-  should have come before the step, not after.
+  a user comes from spell the same thing, and type real formulas with the proposal. This post was
+  written while the operators were being built, and its findings changed them; it should have come before that step.
 
 ## Sources
 

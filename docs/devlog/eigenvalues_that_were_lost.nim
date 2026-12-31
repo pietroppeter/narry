@@ -41,7 +41,7 @@ for j in all:
     if d == d: worst = max(worst, d)
 
 nbText: """
-narry has a function, `eigvals`, that takes a square table of numbers and gives back its *eigenvalues*: a few numbers that say what the table does (the next section explains them). For some tables it gave the wrong ones.
+narry is an array library for Nim, as NumPy is for Python. It has a function of its own, `eigvals`, that takes a square table of numbers and gives back its *eigenvalues*: a few numbers that say what the table does (the next section explains them). For some tables it gave the wrong ones.
 
 We found out with a table whose right answer is known beforehand, because it was built to have it:
 
@@ -52,6 +52,8 @@ We found out with a table whose right answer is known beforehand, because it was
 | **what it answers now** | 1.00, 2.00, 3.00, and so on up to 20.00, the worst of them off by about a tenth |
 
 So all twenty numbers were wrong. Worse, nothing said so: no error and no warning, only a list of numbers that looks like any other. NumPy, the Python library that narry is compared with, answers the same table correctly, so the mistake was ours.
+
+On this page, *before* is what the old version of narry answered when we ran it on these tables, kept in a file. *Now* is computed when the page is built, with the repaired version. All the code is Nim.
 
 In short:
 
@@ -100,7 +102,7 @@ nbCode:
 nbText: """
 (`fromRoots` multiplies the polynomial out and builds the table; it is at the end of the page.)
 
-With twenty roots the largest number in the first row is about 14 billion billions, and the ones under the diagonal are still ones. This is what became of the eigenvalues:
+With twenty roots the largest number in the first row is about 14 billion billions, and the ones under the diagonal are still ones. This is what became of the eigenvalues (their second parts, which should be 0 and are now below 0.0001, are left out):
 """
 
 let rootsTable = tabella(rootRows):
@@ -110,7 +112,7 @@ let rootsTable = tabella(rootRows):
 nbTable rootsTable
 
 nbText: &"""
-The numbers of now are not perfect either: those in the middle are off by up to about a tenth, as NumPy's are. This table is hard for every program, since the smallest change to one of its numbers moves the roots a lot, and the side quest [Roots that fly](../roots-that-fly/), where we met it, shows that with pictures. But they are the right numbers with a small error, and before they were not.
+The numbers in the column *now* are not perfect either: those in the middle are off by up to about a tenth, as NumPy's are. This table is hard for every program, since the smallest change to one of its numbers moves the roots a lot, and the side quest [Roots that fly](../roots-that-fly/), where we met it, shows that with pictures. But they are the right numbers with a small error, and before they were not.
 
 ### A triangle
 
@@ -155,6 +157,15 @@ nbCode:
 nbText: """
 In most tables that does no harm, because the numbers are of similar size and what is dropped is tiny beside all of them. In our first table it does. The ones under the diagonal are what makes it the table of that polynomial. Lose them, and the solver finds the eigenvalues of some other table.
 
+In that table we can follow how it happened. narry's solver turns the table into a triangle, whose eigenvalues stand on the diagonal. To do so it brings the numbers just under the diagonal down to zero, and it sets one to zero as soon as it is smaller than a rounding. A rounding of what? Of the two numbers beside it on the diagonal, or, when both are zeros, of the whole table. Here they were zeros in eighteen places, and a rounding of the whole table is above 3,000. So the solver took eighteen of the nineteen ones for nothing. What was left had eighteen eigenvalues of 0, and two that come from its first corner:
+
+| | |
+|---:|---:|
+| 210 | −20,615 |
+| 1 | 0 |
+
+Those two are about 105 + 98i and 105 − 98i. Beside numbers of 14 billion billions, the solver took the 98 for a rounding error too, and answered 105 twice.
+
 ## Balancing
 
 The way out is to give the solver another table: one with the same eigenvalues, and with numbers of similar size.
@@ -182,8 +193,19 @@ proc written(a: Array): string =
 nbText: "**Before**: the largest number is over a million, beside ones.\n\n" & written(steep)
 nbText: "**After**, with the same eigenvalues: the ones have grown and the large numbers have shrunk. The zeros stay zeros, and the diagonal does not change, because its numbers are multiplied by their column and divided by their row.\n\n" & written(even)
 
-nbText: """
-(The page balances it with `balanced`, the short version written for *Roots that fly*, whose file is at the end of the page.)
+var twenty: seq[float] = @[]
+for k in 1 .. 20: twenty.add float(k)
+let evenTwenty = balanced(fromRoots(twenty))
+proc largestOf(a: Array): float = toFloat(max(abs(a)))
+proc smallestOf(a: Array): float =
+  result = Inf
+  for x in values(a).f:
+    if x != 0.0: result = min(result, abs(x))
+
+nbText: &"""
+The table of the twenty roots, balanced in the same way, has no number above {wholeNumber(largestOf(evenTwenty))} in size, where it had 14 billion billions, and none but the zeros below {smallestOf(evenTwenty)}.
+
+(The page balances them with `balanced`, the short version written for *Roots that fly*, whose file is at the end of the page.)
 
 None of this is new. Osborne described it in 1960, and Parlett and Reinsch gave it this form in 1969. LAPACK, the library of linear algebra that NumPy calls for its eigenvalues, does it too. When we wrote our solver we left this step out.
 
@@ -198,7 +220,7 @@ Three details in it matter.
 
 **It first takes out the eigenvalues that need no work.** If a row is all zeros except for its number on the diagonal, that number is an eigenvalue. So it is noted down, its row and column are set aside, and the search goes on in the smaller table that is left. A triangle comes apart completely this way: that is how the second table now gives exactly 1, 2 and 3.
 
-**It counts the diagonal when it compares a column with its row.** Older versions of LAPACK left the diagonal out, since balancing never changes it. That sounds harmless, but James, Langou and Lowery showed in 2014 that it can turn a good table into a bad one. Their example is a table that needs no balancing, with one tiny number in its corner. Without the diagonal, that tiny number is all the first column has, and the column is multiplied by an enormous number to make up for it. The code asks for one of its eigenvectors, from the table as it is and from the table pulled out of shape in that way:
+**It counts the diagonal when it compares a column with its row.** Older versions of LAPACK left the diagonal out, since balancing never changes it. That sounds harmless, but James, Langou and Lowery showed in 2014 that it can turn a good table into a bad one. Their example is a table that needs no balancing, with one tiny number in its corner. Without the diagonal, that tiny number is all the first column has, so balancing makes the first column enormously larger beside the others. (In the code it is the other three columns that are divided by 2²⁶, 2⁵² and 2⁷⁸. Only the ratios count.) The code asks for one of its eigenvectors, from the table as it is and from the table pulled out of shape in that way. `units` holds the multipliers of the four columns, `expandDims` stands them up so that they divide the rows, and `argmax` finds the place of the largest eigenvalue, 4:
 """
 
 nbCode:
@@ -219,7 +241,7 @@ nbCode:
 nbText: """
 The right eigenvector is (1, 3, 6, 6), and the second line is wrong. When the diagonal is counted, every column is already about the size of its row, and the table is left alone.
 
-**It decides what is "too small to matter" for each part of the table on its own.** The solver works with complex numbers. When a table should give plain ones, rounding can leave a tiny second part behind, a sort of dust, and the solver sweeps it away ([decision 0100](../../decisions/#0100-eig-is-computed-in-complex-numbers-and-sweeps-the-dust-of-a-real-table)). It used to call dust whatever was tiny beside the largest number of the whole table. In the third table the small turn is tiny beside the large one, so it was swept away as dust. Now a table that is made of separate parts is split into them, and each part is compared only with itself.
+**It decides what is "too small to matter" for each part of the table on its own.** The solver works with complex numbers. When an eigenvalue of a table of plain numbers should be plain, rounding can leave a tiny second part behind, a sort of dust. The solver sets to zero a second part that is no larger than a few roundings ([decision 0100](../../decisions/#0100-eig-is-computed-in-complex-numbers-and-sweeps-the-dust-of-a-real-table)). It used to compare with the size of the whole table, both here and for the numbers under the diagonal. In the third table the small turn is tiny beside the large one, so it was taken for nothing. Now a table that is made of separate parts, with only zeros under the diagonal where one ends and the next begins, is split into them, and each part is compared only with itself.
 
 ## Why the tests had not seen it
 
@@ -229,9 +251,9 @@ By definition, the table times an eigenvector is that eigenvector times its eige
 
 Comparing with NumPy's answers would not do either: on difficult tables NumPy's are a little wrong too, as the table above shows.
 
-So the tests now know the **exact eigenvalues**. A script computes them once, with 120 digits in place of 16, and keeps them beside each difficult table. An answer is compared with those, one eigenvalue at a time. How much difference is allowed is computed for each eigenvalue as well. Some move a lot when the table changes a little, and no program that keeps 16 digits can do better than that. Others hardly move, and are held to nearly all their digits. The measure is a **rounding**: the difference that comes from cutting the numbers of the table to 16 digits, once.
+So the tests now know the **exact eigenvalues**. A Python script computes them once, with 120 digits in place of 16, and keeps them beside each difficult table. An answer is compared with those, one eigenvalue at a time. How much difference is allowed is computed for each eigenvalue as well. Some move a lot when the table changes a little, and no program that keeps 16 digits can do better than that. Others hardly move, and are held to nearly all their digits. The measure is a **rounding**: how far that one eigenvalue can move when every number of the table is cut to 16 digits, times the number of rows. The script computes it with the same 120 digits.
 
-Seven tables that mix large and small numbers joined the tests. So did a wrong answer, the first table with one eigenvalue given as 0 where it is 1: the old check accepts it, and the new one has to refuse it. This is how far narry's answers are now from the exact ones, in roundings:"""
+Seven tables that mix large and small numbers joined the tests. So did a wrong answer, the first table with one eigenvalue given as 0 where it is 1: the old check accepts it, and the new one has to refuse it. This is how far narry's answers are now from the exact ones, in roundings. The three tables called *axes of many sizes* are random tables in which each column was then multiplied by a power of two, and the row of the same number divided by it, with very different powers, as if each axis had a unit of its own. The one in single precision holds numbers of 32 bits, with about 7 digits:"""
 
 type JudgedRow = object
   table: string
@@ -249,7 +271,7 @@ let judgedTable = tabella(judgedRows):
 nbTable judgedTable
 
 nbText: &"""
-We allow {int(allowed)}. Over all {all.len} tables that `eig` is tested on, the farthest is {formatFloat(worst, ffDecimal, 1)}. The solver as it was failed on six of these seven: its best was 900,000 roundings away, and its worst 3 · 10²⁷, a 3 with 27 zeros.
+The tests allow {int(allowed)} roundings. Over all {all.len} tables that `eig` is tested on, the largest distance in any of the checks is {formatFloat(worst, ffDecimal, 1)}. The solver as it was before this step failed on six of these seven: the nearest of the six answers was 900,000 roundings away, and the farthest 3 · 10²⁷, a 3 with 27 zeros.
 
 ## What it costs
 
@@ -277,10 +299,10 @@ The smallest tables take about 0.2 microseconds more, a sixth of their time. Fro
 
 ## What was checked, and what was not
 
-- The difficult tables pass on Nim, on Nimony (the compiler that is to become Nim 3) and in JavaScript, with each of the ways narry has to store an array.
-- **Balancing can make an eigenvector a little worse.** For the polynomial with the roots 1, 10, 100, up to 100,000, the eigenvalues are right with balancing and without it. The eigenvectors are 17 roundings off with it, and less than one without. NumPy's are 88 off. We do as LAPACK does, and that table is not in the tests.
+- The difficult tables pass on Nim, on Nimony (the compiler that is to become Nim 3) and in JavaScript, with each of narry's *backends*, the parts that store the numbers of an array.
+- **Balancing can make an eigenvector a little worse.** For the polynomial with the roots 1, 10, 100, up to 100,000, the eigenvalues are right with balancing and without it. The eigenvectors are 17 roundings off with it, and less than one without. NumPy's are 88 off. This is measured as in the old check: the table times the eigenvector beside the eigenvector times its eigenvalue, in roundings of the table's size. The vector is found in the balanced table and then stretched back, and that can make its error larger. We do as LAPACK does, and that table is not in the tests.
 - The other examples of the [paper by James, Langou and Lowery](https://arxiv.org/abs/1401.5766) were not run.
-- Two related functions are not balanced: `eigh`, the eigenvalues of a table that is its own mirror image across the diagonal, and `svd`. LAPACK does not balance them either. So with a table that mixes large and small numbers, their smallest values can still be wrong, in narry and in NumPy.
+- Two related functions are not balanced: `eigh`, the eigenvalues of a table that is its own mirror image across the diagonal, and `svd`, the singular values: how much a table stretches along directions at right angles. LAPACK does not balance them either. So with a table that mixes large and small numbers, their smallest values can still be wrong, in narry and in NumPy.
 
 ## What this changes for narry
 
@@ -291,7 +313,7 @@ The smallest tables take about 0.2 microseconds more, a sixth of their time. Fro
 ## Sources
 
 - Rodney James, Julien Langou and Bradley R. Lowery, [On matrix balancing and eigenvector computation](https://arxiv.org/abs/1401.5766) (2014): read, with Osborne's and Parlett and Reinsch's methods as they tell them.
-- LAPACK's [`dgebal`](https://github.com/Reference-LAPACK/lapack/blob/master/SRC/dgebal.f): read, so that ours stops balancing when LAPACK does. Ours is written from the description of the method.
+- LAPACK's [`dgebal`](https://github.com/Reference-LAPACK/lapack/blob/master/SRC/dgebal.f), its procedure for balancing: read, so that narry's `balance` stops when LAPACK's does. `balance` is written from the description of the method.
 - [Roots that fly](../roots-that-fly/), where the wrong answer was found, and [The eigenvalues of any table](../the-eigenvalues-of-any-table/), on how the solver works.
 """
 

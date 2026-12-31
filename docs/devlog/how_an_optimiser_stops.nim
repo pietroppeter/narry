@@ -68,6 +68,10 @@ for r in fitsMeasured:
   doAssert s["off"].getFloat <= s["slope"].getFloat * r["reach"].getFloat, r["id"].getStr
   doAssert at(r, 1e-4)["loops"]["steps"].getInt == at(r, 1e-4)["scipy"]["steps"].getInt
   doAssert s["other_predictions"].getInt == 0
+var nearestPart = 1e9
+for r in fitsMeasured:
+  if converged(r): nearestPart = min(nearestPart, r["sklearn"]["off"].getFloat / r["largest"].getFloat)
+doAssert nearestPart > 1e-4 and worstMachine < 1e-8
 var sameSpot = 0
 for r in fitsMeasured:
   if converged(r) and at(r, 1e-4)["halving"]["from_scipy"].getFloat / r["largest"].getFloat < 1e-12: inc sameSpot
@@ -82,7 +86,11 @@ is near enough.
 *Near enough* is our problem. Soon we write scikit-learn's logistic regression [with narry](../two-ways-from-here/) and
 compare the two. If both stop early, how close must they be?
 
-Here is the walker scikit-learn uses, in a valley made to be hard. Press *walk*, then let it remember nothing and walk again:
+narry is an array library for Nim. Pietro, its author, builds it with coding agents, the *we* of this post. To answer the question, we made nine logistic regressions with scikit-learn, with SciPy and
+with optimisers of our own in NumPy, on one Intel processor, before this page was written. Then we wrote the optimiser in Nim, with narry for its arrays and their products. That program
+made six of the nine fits again when the page was built, and it runs in the figure below.
+
+Here is the walker scikit-learn uses, a method called L-BFGS, in a valley made to be hard. Press *walk*, then let it remember nothing and walk again:
 """
 
 nbInteractive("valley", firstPanel(), """
@@ -105,13 +113,13 @@ The heights are sorted into 12 bands, and equal neighbours in a row become one p
 """
 
 nbNote(&"""
-- **scikit-learn stops far from the lowest point**: its coefficients are off by {sci(nearest)} to {sci(furthest)} in the fits we tried. That is what
+- **scikit-learn stops far from the lowest point**: its coefficients are off by {sci(nearest)} to {sci(furthest)} in the fits we tried that converged, which means that they stopped before the limit of 100 steps. That is what
   its default tolerance asks for.
 - **But it always stops at the same place.** On four settings of the machine, the coefficients of a fit that converged moved by less than {sci(1e-8)}.
-- **SciPy's form of L-BFGS, with its Cholesky decomposition, and the textbook's take the same steps** when there are no bounds. We
-  write the textbook's: it needs products of vectors and nothing else.
-- **So a fit can be held to 1e-6 of scikit-learn's**, and not to the 0.01 one would expect. Our first try ended within 3e-12, on Nim, in JavaScript and on
-  Nimony.
+- **SciPy's form of L-BFGS, with its Cholesky decomposition, and the textbook's take the same steps** when there are no bounds (limits on the coefficients), in every fit that converged. They are two ways to
+  compute the same direction. (A Cholesky decomposition splits a matrix into two triangles, to solve a system of equations.) We write the textbook's: it needs products of vectors and nothing else.
+- **So a fit can be held to 1e-6 of scikit-learn's**, and not only to 0.01 or so, as one would expect of two answers that both stop that far from the lowest point. Our first try ended within 3e-12, on Nim, in JavaScript and on
+  Nimony, the new Nim compiler.
 - **Only for fits that arrive.** One that runs out of steps has no answer to compare, not even with itself on another machine.
 """, nkDone, "What was found")
 
@@ -134,16 +142,18 @@ Together they say how the ground curves in that one direction. It keeps the last
 *limited memory*. The other letters are Broyden, Fletcher, Goldfarb and Shanno, whose method of 1970 keeps a whole matrix. Jorge
 Nocedal showed in 1980 how to do without it, and Dong Liu and he made it the method we know in 1989.
 
-The direction comes from two loops over the pairs. This is all of it, in narry:
+The direction comes from two loops over the pairs. This is all of it, in Nim with narry, where `∙` is the matrix product, NumPy's `@`, and `dot` gives the product of two vectors as a plain float. `g` is the slope, and `s` and `y` hold the pairs:
 """
 
 nbText: &"""
 {part("walk.nim", "proc direction*")}
-The first loop goes from the newest pair to the oldest, and takes out of the slope what each pair explains. The line in the middle guesses one size for all the
-other directions, from the newest pair. The second loop goes back and puts in, for each pair, the step that suits its curve. With no pairs,
+The first loop goes from the newest pair to the oldest, and takes out of the slope the part that each pair accounts for, a multiple of its `y`. The pairs say nothing about all the other directions, so the line in the middle guesses
+one length for them, from the newest pair. The second loop goes back and puts in, for each pair, the step that suits its curve. With no pairs,
 the direction is minus the slope: straight down.
 
-How much is ten pairs worth? The valley above, and a fit with two columns that are nearly the same, until no slope is over 0.0001:
+How much is ten pairs worth? We walk with a memory of 0, 1, 3 and 10 pairs until no slope is over 0.0001, in the valley above and in a fit with two columns that are nearly the same. In the code,
+`walkFrom` starts a walk, `tell` gives it the height and the slopes at the place it asked for, and `why` says whether it is still walking. `fits()[3]` is the fit with the two similar columns, and
+`lossAndSlope` computes scikit-learn's loss and its gradient. For a table `X`, answers `y` of 0 or 1 and z = X ∙ c + the intercept, that loss is the mean over the rows of log(1 + exp(z)) − y·z, plus the penalty, the sum of c² divided by 2·C·rows, where C is scikit-learn's setting for the penalty:
 """
 
 nbCode:
@@ -177,13 +187,14 @@ One remembered step is worth almost everything here. Ten is SciPy's default, and
 The direction also comes with a length: take all of it. Usually that is right. To be safe, the walker looks at the place before it accepts it, and asks
 two things:
 
-1. **Is it low enough?** At least a thousandth of the fall that the slope promised.
+1. **Is it low enough?** The slope at the start promises a fall for a step of this length. The loss must have fallen by at least a thousandth of that.
 2. **Is it flat enough?** The slope along the way must be less than nine tenths of what it was. If the ground still falls as steeply, the step was too short.
 
 They are called the *Wolfe conditions*. When one fails, the walker draws a curve of the third degree through the two places it
-knows and tries where that curve is lowest. The recipe is by Jorge Moré and David Thuente, and SciPy has it in a few hundred lines of C. It is fussy, and we ported it as it is.
+knows, with the height and the slope at each, and tries where that curve is lowest, until both hold. The recipe is by Jorge Moré and David Thuente, and SciPy has it in a few hundred lines of C. It is fussy, and we ported it as it is: `search.nim`, whole at the end of the page.
 
-It is seldom needed. When the ground is a bowl, the first try is nearly always taken:
+It is seldom needed. When the ground is a bowl, the first try is nearly always taken. Here are five of the nine logistic regressions we fitted. *small* (200 rows, 5 columns) and *larger* (5,000 rows, 50 columns)
+are made from random numbers, *breast cancer* and *digits* come with scikit-learn, and *unscaled* has columns of very different sizes:
 """
 
 block:
@@ -238,7 +249,7 @@ is never as exact as its numbers look: about half their digits are real.
 
 ## SciPy's Cholesky, and why we leave it
 
-[The plan of this phase](../two-ways-from-here/) had a fact against it. SciPy's optimiser, L-BFGS-**B**, solves small systems with a Cholesky decomposition, and narry has none.
+[The plan of this phase](../two-ways-from-here/) builds this regression before narry has any linear algebra beyond products, and one fact spoke against that order. SciPy's optimiser, L-BFGS-**B**, solves small systems of equations with a Cholesky decomposition, and narry has none.
 
 The last *B* is for *bounds*: a coefficient may be kept, say, above zero. With bounds the walker must know the curvature restricted to the coefficients that are still free, and the two loops cannot
 give that. So its authors wrote the same memory as one small matrix, 20 by 20 for ten pairs, which can be restricted and then solved.
@@ -267,7 +278,7 @@ block:
     "**Far from the bottom, and always at the same place.** Left is closer. The dashed line is 1e-6, the bound we propose. The third square is missing where the fit ran out of steps.")
 
 nbHowMade &"""
-The numbers are in `stop.json`, written by `stop.py`: it fits the nine data sets with scikit-learn in four processes, each with other settings of the
+The numbers are in `stop.json`, written by `stop.py`: it makes the nine fits with scikit-learn in four processes, each with other settings of the
 environment, and finds the lowest points with Newton's method (`lowest`, in `fits.py`). The settings are these:
 
 ```python
@@ -287,7 +298,7 @@ adds, and so its last bits. We had only this processor; an ARM one was not tried
 short, and the rule stops both walks at the same step. The default tolerance even helps: it ends the walk before the differences can grow.
 
 They do grow. Ask *digits* (1797 rows, 64 columns, 10 classes) for a `tol` of 0.00000001, and the four settings take {digits["machines"]["1e-08"]["steps"].getElems.mapIt($it.getInt).join(", ")} steps and end
-{sci(machines(digits, "1e-08"))} apart. That is as far as each is from the lowest point, {sci(at(digits, 1e-8)["scipy"]["off"].getFloat)}. A long walk can be compared with the lowest
+{sci(machines(digits, "1e-08"))} apart. SciPy's own answer is nearer than that to the lowest point, {sci(at(digits, 1e-8)["scipy"]["off"].getFloat)} from it. So a long walk can be compared with the lowest
 point, and no longer with another walk.
 
 ### The fits that do not arrive
@@ -301,7 +312,7 @@ There, the four settings are already {sci(machines(raw, "0.0001"))} apart. Nothi
 ### Another optimiser
 
 What if we copied the two loops and not the search? We tried the simplest one: halve the step until it is low enough. On {sameSpot} of the seven fits that arrive it ends in the same place, since every first try is taken and the search has nothing to say. On *digits* it ends
-{sci(at(digits, 1e-4)["halving"]["from_scipy"].getFloat)} away: as right as scikit-learn, and somewhere else. A test could not tell it from a mistake.
+{sci(at(digits, 1e-4)["halving"]["from_scipy"].getFloat)} from SciPy's answer: about as near to the lowest point as scikit-learn ({sci(at(digits, 1e-4)["halving"]["off"].getFloat)} against {sci(digits["sklearn"]["off"].getFloat)}), and somewhere else. A test could not tell it from a mistake.
 
 So **we copy SciPy's choices, all of them**. It is not that they are the best. With them, a difference from scikit-learn means a bug.
 
@@ -314,13 +325,12 @@ This is [decision 0069](../../decisions/):
 3. **Then the place, with the lowest point**: no further than twice the slope where it stopped times the reach. This holds for any optimiser, so it still stands on the day SciPy changes its walk.
 4. **A fit that runs out of steps** is only asked to run out in the original too.
 
-In the measurements the first number has room: the worst we saw between two settings was {sci(worstMachine)}, and between two forms {sci(worstLoops)}. The third is loose, from {tightest:.1f} to
-{insertSep($int(round(loosest)), ',')} times the real distance, but it needs nobody else's steps.
+In the measurements the 1e-6 of the second rule has room: the worst we saw between two settings of the machine was {sci(worstMachine)}, and between SciPy's form and the two loops {sci(worstLoops)}. The third rule is loose. The slope times the reach, which the rule doubles to be safe, was already from {tightest:.1f} to
+{insertSep($int(round(loosest)), ',')} times the real distance. But it needs nobody else's steps.
 """
 
-nbNote("""
-We propose **1e-6** for "the same coefficients as scikit-learn". It is hundreds of times what we measured, and still a hundred times stricter than the nearest that scikit-learn's own answers come to the lowest
-point. The other way is to compare only predictions or the loss. That is what a user cares about, but it would pass almost any optimiser, a wrong one included.
+nbNote(&"""
+We propose **1e-6** for "the same coefficients as scikit-learn". It is hundreds of times the largest difference that we measured between two settings of the machine ({sci(worstMachine)}). And it is still a hundred times stricter than the lowest point would allow: of the fits that converged, scikit-learn's nearest answer is {sci(nearestPart)} from it, as a part of the largest coefficient. The other way is to compare only predictions or the loss. That is what a user cares about, but it would pass almost any optimiser, a wrong one included.
 
 **Pietro's answer**, 25 December 2026: yes, that is the line for "the same fit". It is in [decision 0069](../../decisions/), and
 the step *A logistic regression, in scikit-learn's style*, on the [roadmap](../../roadmap/), is held to it.
@@ -330,13 +340,13 @@ nbText: &"""
 ## Tried with narry
 
 A form that works in NumPy could still fail in ours, so we wrote it: `walk.nim`, {readFile(here / "walk.nim").countLines} lines, and `search.nim`, the port of the search. It never calls the function. It says where
-to look and is told what is there:
+to look and is told what is there. This is a whole fit, for two classes or more; `{{.raises: ArrayError.}}` tells Nim that the procedure can fail:
 
 {part("check.nim", "proc fit*")}
-SciPy's code works the same way, and its Fortran ancestor did: its authors called it *reverse communication*. We took it for other reasons. There is no procedure to pass around, which
-differs between Nim 2 and Nimony once it can fail. And a page can draw each step, as the valley above does.
+SciPy's code works the same way, and its Fortran ancestor did: its authors called it *reverse communication*. We took it for other reasons. There is no procedure to pass around: narry has to compile with both Nim 2 and Nimony, and a procedure
+that can fail is passed differently in the two. And a page can draw each step, as the valley above does.
 
-It fits six of the nine data sets, at two tolerances, and walks down the valley beside SciPy. *Apart* is the largest difference from scikit-learn's coefficients:
+It makes six of the nine fits, at two tolerances, and walks down the valley beside SciPy. *Apart* is the largest difference from scikit-learn's coefficients:
 """
 
 block:
@@ -354,7 +364,7 @@ nbCode:
 
 nbText: """
 All three targets print `ok`, with the same number of steps, and the worst of the three is 2e-12 from scikit-learn. (In the fit that runs out of steps, *unscaled*, it
-is 2e-6, as the rule expects.) The logistic regression with three classes is among them.
+is 2e-6, and such a fit is not compared: see the fourth rule under *How a fit is compared*.) The logistic regression with three classes is among them.
 
 What the library lacked, or made awkward:
 
@@ -366,10 +376,10 @@ None of these stops the step that builds the optimiser.
 
 ## What was checked, and what was not
 
-- Nine fits: six on data made from a seed, three on data that comes with scikit-learn. All are logistic regressions with a ridge penalty or nearly none. No sample weights, no sparse data, no fit without
+- Nine fits: six on data made from a seed, three on data that comes with scikit-learn. All are logistic regressions with a ridge penalty (a cost on large coefficients) or nearly none. No sample weights, no sparse data, no fit without
   any penalty.
 - One processor, an Intel Xeon, on Linux. The four settings change its instructions, not the processor.
-- The three data sets that come with scikit-learn were fitted only from NumPy: narry has not seen them.
+- The data sets that come with scikit-learn were fitted only from NumPy: narry has not seen them.
 - Nocedal's paper of 1980 was not read: what we say of it is from the paper of 1989.
 - The bound with the reach is exact only near the lowest point. It held in all seven fits that arrived.
 

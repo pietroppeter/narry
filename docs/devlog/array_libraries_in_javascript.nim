@@ -1,4 +1,4 @@
-## devlog: 26 Dec 2026 03:47 research.18 | Array libraries in JavaScript | There are many, and they work in three ways: views over a typed array in plain JavaScript, arrays that live inside WebAssembly, and handles to memory on a graphics card. How each is made, which projects depend on it, ten of them timed beside narry, and which one to wrap as a backend.
+## devlog: 26 Dec 2026 03:47 research.18 | Array libraries in JavaScript | There are many, and they work in three ways: views over a typed array in plain JavaScript, arrays that live inside WebAssembly, and handles to memory on a graphics card. How each is made, which projects depend on it, eight of them timed beside narry, and which one to wrap as a backend.
 ## kind: research
 import std/[json, os, strformat, strutils, tables, algorithm, sequtils, math]
 import nimib
@@ -42,11 +42,17 @@ proc time(library, which: string; size: int): float = fastest[[library, which, $
 proc ns(library, which: string; size: int): string =
   ## Nanoseconds an item, with as many digits as mean something.
   let x = time(library, which, size)
-  if x >= 100: formatFloat(x, ffDecimal, 0) elif x >= 10: formatFloat(x, ffDecimal, 1) else: formatFloat(x, ffDecimal, 2)
+  if x >= 100: $int(x + 0.5) elif x >= 10: formatFloat(x, ffDecimal, 1) else: formatFloat(x, ffDecimal, 2)
 proc call(library, which: string; size: int): string =
   ## Microseconds for one call.
   let x = time(library, which, size) * float(size) / 1000
   if x >= 10: $int(x + 0.5) elif x >= 0.1: formatFloat(x, ffDecimal, 1) else: formatFloat(x, ffDecimal, 2)
+proc overNarry(library: string): tuple[low, high: string] =
+  ## How many times as fast as narry in JavaScript, at the largest size: the least and the most of the five cases.
+  var those: seq[float]
+  for (which, size) in {"add": 1000000, "formula": 1000000, "exp": 1000000, "sum": 1000000, "matmul": 300}:
+    those.add time("narry", which, size) / time(library, which, size)
+  (formatFloat(min(those), ffDecimal, 1), formatFloat(max(those), ffDecimal, 1))
 proc sameBits(library, which: string; size: int): bool =
   answered[[library, which, $size].join("|")] == numpyAnswers[which & "|" & $size]
 
@@ -104,11 +110,14 @@ let asked = npm["asked"].getStr
 let nodeVersion = machine["node"]
 
 nbText: &"""
-Pietro asked: *we need to research how array libraries work in JavaScript. There are some, right?* There are, and more
+Pietro, narry's author, asked: *we need to research how array libraries work in JavaScript. There are some, right?* There are, and more
 than in most languages, because the language has no array of numbers with a shape and every project that needed one
-made it. narry already runs in a browser (the reference backend compiles with `nim js`, decision 0008), so this
-post reads the others from their source, asks npm who depends on each, runs ten of them beside narry, and ends
+made it. narry already runs in a browser (the reference backend, the part that computes on a CPU, compiles with `nim js`, decision 0008), so this
+post reads the others from their source, asks npm who depends on each, runs eight of them beside narry, and ends
 with which one to wrap as a second backend for JavaScript, the side quest Pietro proposed.
+
+narry is an array library for Nim, with the functions of the Array API standard, a common part of what NumPy and its relatives offer. A *backend* is the part of it that holds the numbers of an array and computes with them. To wrap a library as a
+backend is to write a module where each thing narry asks (add, slice, sort, multiply two tables) becomes a call of that library, so a program keeps its text and gets the library's speed. Nothing is wrapped in this post. The "we" below is the coding agents that build narry with Pietro.
 
 ## What we found
 
@@ -120,8 +129,8 @@ with which one to wrap as a second backend for JavaScript, the side quest Pietro
   stdlib). An array that lives inside the memory of a WebAssembly module, where compiled loops with vector
   instructions run (numpy-ts, a backend of TensorFlow.js, NumPy itself in Pyodide). A handle to memory on the graphics
   card, read back with a wait (TensorFlow.js, ONNX Runtime Web, jax-js).
-- **What projects depend on is not a NumPy.** The most used are the smallest: ndarray, which is a view and little else
-  ({dependents("ndarray")} packages name it), a matrix with two axes (ml-matrix), and programs that run a trained model.
+- **What projects depend on is not a NumPy.** They depend on small pieces, such as ndarray, which is a view and little else
+  ({dependents("ndarray")} packages name it), or a matrix with two axes (ml-matrix); on math.js, mostly for its expressions; and on programs that run a trained model.
   The libraries that set out to be NumPy for JavaScript have {dependents("numjs")} (NumJs), {dependents("@stdlib/ndarray")} (stdlib's
   ndarray) and {dependents("numpy-ts")} (numpy-ts).
 - **JavaScript has nobody to free memory, and each library pays for it its own way.** A typed array is collected
@@ -129,10 +138,10 @@ with which one to wrap as a second backend for JavaScript, the side quest Pietro
   collected: TensorFlow.js asks for `dispose` or `tidy`, jax-js counts references by hand (`x.ref`), numpy-ts asks
   the collector to tell it.
 - **Measured in Node {nodeVersion}:** on ten numbers narry is, with math.js, the lightest library to call ({call("narry", "add", 10)} µs for
-  `a + b`, where numpy-ts takes {call("numpy-ts", "add", 10)} and jax-js {call("jax-js", "add", 10)}). On a million, the two that compute in
-  WebAssembly win by far: numpy-ts adds in {ns("numpy-ts", "add", 1000000)} ns a number where narry takes
-  {ns("narry", "add", 1000000)}, and its product of two tables of 300 is as fast as narry compiled to C.
-- **Only two give NumPy's digits for a sum: stdlib and narry.** The others add from the first number to the last,
+  `a + b`, where numpy-ts takes {call("numpy-ts", "add", 10)} and jax-js {call("jax-js", "add", 10)}). On a million, numpy-ts and TensorFlow.js in
+  WebAssembly are the fastest in nearly every case (TensorFlow.js computes in `float32`, on half the bytes): numpy-ts adds in {ns("numpy-ts", "add", 1000000)} ns a number where narry takes
+  {ns("narry", "add", 1000000)}, and its product of two tables with a side of 300 is as fast as narry compiled to C.
+- **Only two give NumPy's digits for the sum of a million numbers: stdlib and narry.** The others add from the first number to the last,
   or in the order their vector instructions like.
 - **The one to wrap is numpy-ts**, with jax-js after it for the graphics card. The reasons are at the end.
 
@@ -222,7 +231,7 @@ It is NumPy's strided array and narry's (decision 0021: strides count items, as 
 
 It has one unusual trait. JavaScript engines are fast on objects whose fields never change kind, so ndarray does not
 have one class: it *writes the source of a class* for each dtype and number of axes the first time one is needed,
-and compiles it with `new Function`. This is what it wrote for a `float64` view with two axes, printed from a running
+and compiles it with `new Function`. So the kind of the numbers never changes inside a class, and the place of an item is a formula with one term for each axis, without a loop. This is what it wrote for a `float64` view with two axes, printed from a running
 program:
 """
 
@@ -248,17 +257,17 @@ loop cwise wrote for `a += b` on two such views:
 nbText: "```js\n" & piece("generated.txt", "-----Generated cwise routine", "----------").strip & "\n```"
 
 nbText: &"""
-Two pointers walk the two buffers, and each axis adds its own step: the same loop narry's `pairs` runs
-(`backends/cpu.nim`), written by a program and not by a template. Three things follow from the design:
+Two pointers walk the two buffers, and each axis adds its own step: the same loop that narry's CPU backend runs. In narry
+it is written once, as a template of Nim called `pairs`, and the compiler fills it in; here a program writes it as text while it runs. (`s0` and `s1` are the lengths of the axes, `t0` and `t1` the strides of the two arrays, and `|0` makes a whole number.) Three things follow from the design:
 
-- **No broadcasting and no promotion.** The wrapper cwise writes around that loop throws `Arrays do not all have the
+- **No broadcasting and no promotion**: an axis of length 1 is not stretched, and two dtypes are not brought to a common one. The wrapper cwise writes around that loop throws `Arrays do not all have the
   same shape!`. An answer goes into an array the caller made (`ops.add(dest, a, b)`), of the dtype the caller chose.
 - **A page with a strict content security policy cannot use it**, because `new Function` is `eval`.
-- **It is a currency more than a library.** Its wiki lists 46 modules that take and give ndarrays (images, signals,
+- **It is a currency more than a library**: what other packages pass to each other. Its wiki lists 46 modules that take and give ndarrays (images, signals,
   sorting, sparse matrices), each a package of its own.
 
 [NumJs](https://github.com/nicolaspanel/numjs) (its last release is of 2021, and a fork,
-[@d4c/numjs](https://github.com/grimmerk/numjs), goes on) puts NumPy's names on top of those packages: `nj.array`,
+[@d4c/numjs](https://github.com/grimmerk/numjs), goes on: it is the one timed below) puts NumPy's names on top of those packages: `nj.array`,
 `a.add(b)`, `a.dot(b)`, with eight dtypes.
 
 ## stdlib: NumPy's model, loops written by hand
@@ -307,7 +316,7 @@ card of a browser, and its array shows it. A `tf.Tensor` holds no numbers: it ha
 a ticket for data that a *backend* owns. There are four backends, each with its own kernels: {kernels["cpu"].getInt} for plain JavaScript,
 {kernels["webgl"].getInt} for WebGL, {kernels["webgpu"].getInt} for WebGPU and {kernels["wasm"].getInt} for WebAssembly.
 An operation looks its kernel up by name in a registry for the backend that is on. It is narry's design of
-backends (decision 0015) with more kernels and no concepts.
+backends (decision 0015) with more kernels, and without the concepts, the lists in Nim of what a backend must have.
 
 Three things are unlike NumPy:
 
@@ -328,8 +337,8 @@ own, with PyTorch's names.
 
 [jax-js](https://github.com/ekzhang/jax-js) (Eric Zhang, 2025) is JAX rewritten in JavaScript, with NumPy's names:
 "it translates array operations into a compiler representation, then synthesizes kernels in WebAssembly and
-WebGPU". Operations are recorded, joined and compiled when an answer is read, which is what narry's `bkTape`
-does as a toy and `oneLoop()` does on Nimony. It has `float64` (not on WebGPU, where the hardware lacks it),
+WebGPU". Operations are recorded, joined and compiled when an answer is read, which is what narry's `bkTape`,
+a toy backend, does in part (it records, and runs when the numbers are read), and what narry's `oneLoop()` does on Nimony, the new Nim compiler, where it turns a whole formula into a single loop. It has `float64` (not on WebGPU, where the hardware lacks it),
 gradients, `jit` and `vmap`.
 
 Its README is the clearest on what memory costs in this language:
@@ -370,8 +379,8 @@ after an object was collected. The language promises neither when nor whether, s
 can fill the 256 MiB before the collector has run, and the library then warns once and goes on in plain JavaScript.
 
 This matters for a backend of narry. An `Array` is a reference (decision 0023), and on the JavaScript target Nim
-leaves references to the collector and calls no destructor for what they hold. `destructor.nim`, in this post's
-folder, checks it. Compiled to C it prints `destroyed 2`; compiled to JavaScript it prints:
+leaves references to the collector and calls no destructor (a procedure that runs when an object's life ends) for what they hold. `destructor.nim`, in this post's
+folder, checks it. It makes object 1 in a plain variable and object 2 behind a reference, and each says when it is destroyed. Compiled to C it prints `destroyed 2` too. Compiled to JavaScript only object 1 is destroyed:
 """
 
 nbText: "```text\n" & readFile(here / "destructor.txt").strip & "\n```"
@@ -421,27 +430,27 @@ in npm's registry, because a package that left years ago is still on the list):
 - **Pyodide** (Python and NumPy compiled to WebAssembly): {users("pyodide", 5)}. Notebooks, and agents that run Python.
 - **zarrita** (reads Zarr arrays): {users("zarrita", 5)}. Maps and microscopes.
 - **NumJs**: {users("numjs", 4)}, a few hundred downloads a month each or fewer.
-- **numpy-ts**: {users("numpy-ts", 4)}. **jax-js**: {users("@jax-js/jax", 3)}. Both are a year old.
+- **numpy-ts**: {users("numpy-ts", 4)}. **jax-js**: {users("@jax-js/jax", 3)}. The first is a year old, the second a year and a half.
 - **stdlib's ndarray**: nothing outside stdlib's own packages and ports of them.
 
 What this says:
 
 1. **The array people depend on is a small one.** ndarray is a view type with no arithmetic, and it is under
-   {dependents("ndarray")} packages because it is small enough to be a common currency. The lesson narry took
-   from the Array API standard (an interface, not a library) is the one npm teaches from the other side.
-2. **Arrays in JavaScript mostly carry pixels, models and tiles**, not statistics. The two apart, `gl-matrix`
-   (vectors of 2 to 4 numbers for graphics) and `apache-arrow` (columns of a table), are the largest of all.
+   {dependents("ndarray")} packages because it is small enough to be a common currency. narry took a lesson
+   from the Array API standard: what programs should share is an interface, not a library. npm shows something close to it: what these packages share is little more than a way to describe an array.
+2. **Arrays in JavaScript mostly carry pixels, models and tiles**, not statistics. The two with the most downloads in the table are not general arrays: `gl-matrix`
+   (vectors of 2 to 4 numbers for graphics) and `apache-arrow` (columns of a table).
 3. **Nobody yet depends on a NumPy for JavaScript.** Three were written with care, and none has passed sixty
    dependents. Whoever needs NumPy in a browser has so far taken NumPy itself, in Pyodide.
 4. **Do not read much into the downloads.** Since December 2024 those of `ndarray` grew {growth("ndarray")} times, those of math.js {growth("mathjs")}, and those
    of `ndarray-ops`, whose last release is of 2014, {growth("ndarray-ops")} times. That looks like machines installing more than people
    choosing.
 
-## Ten libraries, timed beside narry
+## Eight libraries, timed beside narry
 
 Five small cases on `float64`, each making a new array for its answer: `a + b`, `a * b + c`, `exp(a)`, `sum(a)` on
 10, 1,000 and 1,000,000 numbers, and the product of two square tables with a side of 10, 100 and 300. Every library
-gets the same numbers. Each library, case and size runs in a process of its own in Node {nodeVersion} on one core of
+gets the same numbers. TensorFlow.js has two rows, one for its backend in plain JavaScript and one for WebAssembly. Each library, case and size runs in a process of its own in Node {nodeVersion} on one core of
 a shared machine ({machine["machine"]}), for five rounds of at least 10 ms, twice; the fastest round counts. The
 times are nanoseconds for each number of the answer (for a product, for each multiplication).
 `bench.mjs` and `measure.sh`, folded at the end of the page, are the whole method.
@@ -464,23 +473,24 @@ What the numbers say:
 
 - **Making a typed array is dear.** The loop over `Float64Array` takes {call("loop", "add", 10)} µs to add ten numbers
   and the same loop over `Array` {call("loop-array", "add", 10)}: the difference is the cost of asking for a typed
-  array. On a million numbers the two loops are equal ({ns("loop", "add", 1000000)} and {ns("loop-array", "add", 1000000)} ns).
-  The step The reference CPU backend kept a `seq` on JavaScript for this reason, and it holds.
-- **For a small array, narry is the lightest library**, with math.js ({call("narry", "add", 10)} and {call("mathjs", "add", 10)} µs a call). The ones that cross
-  into WebAssembly pay for the crossing: numpy-ts {call("numpy-ts", "add", 10)} µs, TensorFlow.js on wasm
-  {call("tfjs-wasm", "add", 10)}, jax-js {call("jax-js", "add", 10)}, which compiles and reads back.
-- **For a large one, WebAssembly wins by three to ten times.** numpy-ts adds a million numbers in
+  array. On a million numbers the two loops are about equal ({ns("loop", "add", 1000000)} and {ns("loop-array", "add", 1000000)} ns).
+  [Our CPU backend](../the-reference-cpu-backend/) keeps its numbers in a `seq` on JavaScript, and not in a typed array, for this reason, and the reason holds.
+- **For a new array of ten numbers, narry is the lightest library**, with math.js for `a + b` ({call("narry", "add", 10)} and {call("mathjs", "add", 10)} µs a call). It is not for a sum, which takes {ns("narry", "sum", 10)} ns a number where ndarray takes {ns("ndarray", "sum", 10)}. For `a + b`, the ones that keep
+  their arrays in WebAssembly cost more to call: numpy-ts {call("numpy-ts", "add", 10)} µs, TensorFlow.js on wasm
+  {call("tfjs-wasm", "add", 10)}, jax-js {call("jax-js", "add", 10)}, which compiles and reads back. For numpy-ts it is not the step into WebAssembly itself, because it adds fewer than 32 numbers in JavaScript.
+- **For a large one, numpy-ts is {overNarry("numpy-ts").low} to {overNarry("numpy-ts").high} times as fast as narry in JavaScript**, over the five cases. It adds a million numbers in
   {ns("numpy-ts", "add", 1000000)} ns each, as fast as narry on C ({ns("narry (C)", "add", 1000000)}), where the best
   loop in JavaScript takes {ns("loop", "add", 1000000)}. Its product at a side of 300 takes {ns("numpy-ts", "matmul", 300)} ns a
   multiplication, narry on C {ns("narry (C)", "matmul", 300)}, and every library in plain JavaScript between
   {ns("ml-matrix", "matmul", 300)} and {ns("mathjs", "matmul", 300)}.
-- **narry in JavaScript is with ndarray and NumJs on a thousand numbers, and behind them on a million**:
+- **For `a + b`, narry in JavaScript is with ndarray and NumJs on a thousand numbers, and behind them on a million**:
   {ns("narry", "add", 1000000)} ns against {ns("ndarray", "add", 1000000)} for `a + b`, and {ns("narry", "formula", 1000000)} against
-  {ns("ndarray", "formula", 1000000)} for `a * b + c`. The loop over `Array` shows it is not the `seq`.
-  And `exp` takes {ns("narry", "exp", 1000)} ns at a thousand where the others take about {ns("ndarray", "exp", 1000)}. Neither was looked into here.
-- **Libraries that call a function for each number are slow whatever they are**: stdlib's loop takes
-  {ns("stdlib", "exp", 1000000)} ns for `exp` where a loop around `Math.exp` takes {ns("loop", "exp", 1000000)}, and math.js and
-  ml-matrix pay for nested arrays.
+  {ns("ndarray", "formula", 1000000)} for `a * b + c`. The `seq` is not the cause, because the loop over `Array`, which is what a `seq` is there, is faster than all three.
+  And `exp` takes {ns("narry", "exp", 1000)} ns at a thousand where ndarray, NumJs and math.js take about {ns("numjs", "exp", 1000)}. Neither was looked into here.
+- **A library that calls a function for each number may be fast or slow.** stdlib's loop is such a one. On a million numbers it takes
+  {ns("stdlib", "add", 1000000)} ns for `a + b`, near the loop by hand, and {ns("stdlib", "formula", 1000000)} for `a * b + c`, where the same loop is handed two functions in turn. An engine can
+  copy a small function into the loop that calls it, which saves the calls. Perhaps it does so only while the loop is always given the same function; this was not tested. For `exp` stdlib has a function of its own, which takes {ns("stdlib", "exp", 1000000)} ns where a loop around `Math.exp` takes {ns("loop", "exp", 1000000)}.
+  math.js and ml-matrix take {ns("mathjs", "add", 1000000)} and {ns("ml-matrix", "add", 1000000)} ns for `a + b`. For ml-matrix it may be its nested arrays; we did not look for the reason.
 
 ### The same digits as NumPy?
 
@@ -504,7 +514,7 @@ and it is, within a tolerance: its sum of a million is {answered["numpy-ts|sum|1
 - Read from source, at the commits `counts.json` lists: ndarray, cwise, ndarray-ops, NumJs and its fork,
   numpy-ts, stdlib's `ndarray` and `blas`, math.js, ml-matrix, TensorFlow.js's core and backends, jax-js,
   the tensor of ONNX Runtime Web and of transformers.js.
-- Run: the ten libraries of the tables, in Node only. **No browser and no graphics card**: the third family was read
+- Run: the eight libraries of the tables, in Node only. **No browser and no graphics card**: the third family was read
   and not timed, so nothing here says how fast WebGL or WebGPU is.
 - Pyodide was not run. gpu.js, vectorious, numeric.js and danfo.js were looked at on npm only.
 - Lysenko's second post, on cache oblivious array operations, could not be fetched (the site answered 429), and
@@ -515,7 +525,7 @@ and it is, within a tolerance: its sum of a million is {answered["numpy-ts|sum|1
 ## What this changes for narry
 
 **The side quest: wrap numpy-ts.** Pietro proposed to wrap one of these as another backend for JavaScript. The
-candidates, by what a backend of narry must do:
+candidates, by what a backend of narry must do (the times are those of a million numbers, or of tables with a side of 300, beside narry in JavaScript):
 
 | | numpy-ts | stdlib | ndarray | TensorFlow.js | jax-js |
 | --- | --- | --- | --- | --- | --- |
@@ -524,22 +534,22 @@ candidates, by what a backend of narry must do:
 | Broadcasting and promotion | NumPy's | yes | no | its own | NumPy's |
 | An answer at once | yes | yes | yes | not on a GPU | not on a GPU |
 | Frees its own memory | yes | yes | yes | no | no |
-| Faster than our loops | 3 to 10 times, large arrays | about the same | about the same | float32 only | on a GPU, not measured |
+| Faster than our loops | {overNarry("numpy-ts").low} to {overNarry("numpy-ts").high} times | `a + b` 2 times; slower in the other four | up to {overNarry("ndarray").high} times; the product a little slower | float32 only | up to {overNarry("jax-js").high} times; the product a little slower; on a GPU, not measured |
 | Used by others | {dependents("numpy-ts")} packages | {dependents("@stdlib/ndarray")} | {dependents("ndarray")} | {dependents("@tensorflow/tfjs-core")} (core) | {dependents("@jax-js/jax")} |
 
-numpy-ts is the only one that is both a different implementation and a faster one. It has what the capabilities ask
+numpy-ts is the only one that is faster than our loops in all five cases, on `float64`. It has what a backend can be asked
 for (views, masks, `take`, sorting, a matrix product), it answers at once, and it frees its own memory, which a
 backend on JavaScript must. What speaks against it is its age: a year, one author, {dependents("numpy-ts")} dependents. As a side
-quest that is fine, and the conformance test will say how close to NumPy it really is: on a sum it will need the
-tolerance that the referee has only for functions whose value moves (decision 0009).
+quest that is fine, and the conformance test, which asks a backend NumPy's cases, will say how close to NumPy it really is. On a sum it will
+differ in the last digits, as above. That test allows a difference today only for functions whose value in NumPy changes from one machine to another (decision 0009), and a sum is not one of them, so the rule would have to be widened first.
 
 What the side quest should measure, beyond the conformance test: the cost of moving a `seq` into WebAssembly memory
-and back (our arrays and theirs are not the same memory, unlike the Arraymancer backend on C), from which size it
+and back (our arrays and theirs are not the same memory, while on C narry can stand on the arrays of Arraymancer, another Nim library, as they are), from which size it
 pays, and what happens when the 256 MiB are full.
 
 **After it, the graphics card.** A backend on WebGPU is the one that would prove most about the interface, and
 jax-js is the candidate, because it compiles what is recorded, as `bkTape` records. Two things stand in the way and
-belong to the phase More than one real backend: reading is a wait, which no request of ours can express today, and
+belong to the phase of the roadmap called *More than one real backend*: reading is a wait, and in JavaScript whoever calls a function that waits has to wait too, while every operation of narry returns its answer at once; and
 its memory is counted by hand, which narry on JavaScript cannot do.
 
 **For our own backend in JavaScript**, three notes, none urgent:
@@ -551,13 +561,12 @@ its memory is counted by hand, which narry on JavaScript cannot do.
 - A typed array is not faster to compute on, and costs half a microsecond to make. The step that runs the tests in a
   browser planned to measure it again; this is the number for Node.
 - Vector instructions reach JavaScript only through WebAssembly. If narry ever wants its own fast product in a
-  browser, it is its C backend compiled to WebAssembly. With the numbers copied in and out, a product was no faster than
-  plain Nim (Where a fit spends its time). numpy-ts shows the other way: arrays that live there from the start. Pietro asked for this
+  browser, it is its C backend compiled to WebAssembly. For [*Where a fit spends its time*](../where-a-fit-spends-its-time/) we compiled a small matrix product to WebAssembly and copied the numbers in and out, and it was no faster than
+  plain Nim. numpy-ts shows the other way: arrays that live there from the start. Pietro asked for this
   to be looked at, starting from our own CPU backend: it is the research step *Our CPU backend in WebAssembly* of the
   [roadmap](../../roadmap/), in the phase of the backends.
 
-**For the interface, nothing to change**, and one confirmation: the library most projects stand on is the one that
-is only a view. An `Array` that other code can take and give without taking the rest is worth more there than one
+**For the interface, nothing to change**, and one confirmation: a library that is only a view has {dependents("ndarray")} packages that name it. An `Array` that other code can take and give without taking the rest is worth more there than one
 more function.
 """
 

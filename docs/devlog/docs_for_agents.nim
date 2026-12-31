@@ -46,8 +46,11 @@ for name, there in site["files"]: doAssert not there.getBool, name & " exists no
 nbText: &"""
 ## What I found
 
-Pietro asked for a standard setup for agents, "like a LLMs txt", and to look at how Great Docs
-from Posit does it. This post is the research and a plan. It builds nothing on the site.
+Pietro, narry's author, asked for a standard setup for agents, "like a LLMs txt", and to look at how Great Docs
+from Posit, the company behind RStudio, does it. This post is the research and a plan. It builds nothing on the site.
+
+narry is an array library for Nim that follows the Array API standard, a list of the functions that every array library should have. A coding agent
+builds it with Pietro, and that agent is the *I* of this post.
 
 1. **Great Docs is Posit's site generator for Python packages**
    ([posit-dev/great-docs]({greatDocs["repository"].getStr}), {greatDocs["license"].getStr},
@@ -62,15 +65,16 @@ from Posit does it. This post is the research and a plan. It builds nothing on t
    given the address follows it. In a study of 137,000 sites, 97% of these files were not
    requested once in a month.
 4. **Our site serves none of it today.** It has {site["count"].getInt} pages and no file for an agent.
-   I gave the Reference to one agent's fetch tool: the page is {thousands(api)} characters as
+   I gave the Reference, the page that documents every name of narry, to one agent's fetch tool: the page is {thousands(api)} characters as
    text, the tool read the first {thousands(apiRead)}, and the last module was cut off. The
    home page told it neither how to install narry nor one line of code.
 5. **The Reference in one Markdown file would be cut off too**: {n(sizes, "api_md_chars")}
    characters. An index of {n(sizes, "api_index_chars")} characters and one file per module
    (the largest is {thousands(biggest[1])}) are each read whole.
-6. **tabelline already does most of this**, in sixty lines of `docs/agents.nim`: an
-   `llms.txt`, the reference as `api.md` and `api.json`, two skills, a plugin. narry's
-   `tools/apidoc.nim` is a port of tabelline's, so the data is already there.
+6. **tabelline, Pietro's library for tables, already does most of this**, in sixty lines of `docs/agents.nim`: an
+   `llms.txt`, the reference as `api.md` and `api.json`, two skills (a *skill* is a sheet of instructions that a coding
+   agent loads when it needs it), and a plugin that installs them. narry's
+   `tools/apidoc.nim`, which makes our Reference from the source, is a port of tabelline's, so the data is already there.
 7. **My recommendation is option B below**: the index and the Reference in Markdown now, in
    one small step; a skill when the user guide exists; and search, for people.
 
@@ -83,7 +87,7 @@ much text at once. The proposal's answer has two parts:
 - **A file named `llms.txt`**, in Markdown: a title, a short summary, a few notes, then
   sections of links, each with a line on what it leads to. It stays small enough to be read
   whole.
-- **A Markdown version of each page an agent might need**, at the same address with `.md`.
+- **A Markdown version of each page an agent might need**, its *Markdown twin*, at the same address with `.md`.
   The links of `llms.txt` point to those.
 
 The agent reads the index, picks what it needs, and fetches only that.
@@ -145,12 +149,13 @@ documentation platforms write one for every site they host.
 {whoReads["month"].getStr} (Louise Linehan's study). {whoReads["publish_percent"].getInt}% of them
 publish an `llms.txt`, and {whoReads["never_requested_percent"].getInt}% of those files were not
 requested once in the month. All the requests went to about {n(whoReads, "domains_with_requests")}
-sites, and most came from tools that audit websites. The AI tools together made
-{whoReads["ai_bots_percent_of_requests"].getFloat}% of the requests, and the largest kind among
+sites, and {whoReads["bots_percent_of_requests"].getInt}% of them came from bots. Tools that audit websites made
+{whoReads["seo_audit_tools_percent_of_requests"].getFloat}% of the requests. The AI tools together made
+{whoReads["ai_bots_percent_of_requests"].getFloat}%, and the largest kind among
 them, with {whoReads["ai_agents_percent_of_requests"].getFloat}%, was agents acting for a user:
 Claude Code, a coding agent, asked for the file more than every AI search bot and assistant.
 The study quotes Google's John Mueller, who calls the file "a temporary crutch, perhaps to
-save some tokens" for coding tools that read developer documentation. That is our case.
+Coding tools that read documentation are the readers we have in mind.
 
 Two neighbours of the idea are worth knowing:
 
@@ -177,8 +182,8 @@ nbText: &"""
 ## What Great Docs serves to agents
 
 I read its repository at the commit of {greatDocs["commit_date"].getStr}, and asked two of its
-sites, its own and Great Tables', for the files. *Ours* says whether the narry site has
-the same today.
+sites, its own and Great Tables', for the files. The column *ours* says whether the narry site has
+the same today; *some* means a part of it.
 """
 
 block:
@@ -217,7 +222,7 @@ What I take from reading it:
 - **The index is small and its links are Markdown.** Great Docs' own `llms.txt` has
   {gd["llms_links"].getInt} links, {gd["llms_links_md"].getInt} of them to `.md` pages. Great
   Tables' has {gt["llms_links"].getInt}: one for every method of its API.
-- **A page in Markdown is a twelfth of the page in HTML.** Its page on `llms.txt` is
+- **The page I compared is a twelfth as long in Markdown as in HTML.** Great Docs' page on `llms.txt` is
   {n(page, "html")} bytes as HTML and {n(page, "markdown")} as Markdown, and the HTML names the
   twin in its head.
 - **The full file is very large**: {n(gd, "llms-full.txt")} bytes for Great Docs,
@@ -281,9 +286,9 @@ block:
   nbTable t
 
 nbText: &"""
-The pattern is the same everywhere: an index, Markdown twins, a button to copy the page. The
-tools that document a language's packages (ExDoc for Elixir, pkgdown for R) turned it on by
-default this year. Nim's own `nim doc` writes HTML, and `nim jsondoc` writes JSON, which is
+The pattern is much the same: all of them write an index, most write Markdown twins, and some add a button to copy the page. The
+tools that document a language's packages (ExDoc for Elixir, pkgdown for R) now do it by
+default, ExDoc since January 2026. Nim's own `nim doc` writes HTML, and `nim jsondoc` writes JSON, which is
 what our Reference is made from; I did not find a Nim tool that writes an `llms.txt`.
 
 One more kind of reader: **Context7** keeps an index of libraries' documentation that agents
@@ -316,16 +321,16 @@ block:
   nbTable t
 
 nbText: &"""
-A page's text includes its folds: the notebook's source in the footer, and the files it was
-built with. A person never opens most of them; a program gets them all.
+The text of a page includes its folds, the parts that stay closed until they are pressed. Every page has some at its end, with its own source and the files it was
+built with. A person never opens most of these folds; a program gets them all.
 
 Then I tried it for real, with the fetch tool of the agent writing this post (Claude Code's
 WebFetch), on the live site. One tool on one day: an example, not a survey.
 
 - **The Reference.** I asked for three names. It found `isdtype` and `matmul`, with their
   examples and outputs: the Reference is good material. For `setElementAt`, the last name of
-  the page, it answered: {fetched("/api/", "setElementAt")} The page was
-  {thousands(api)} characters and the tool stopped at {thousands(apiRead)}, in the middle of
+  the page, it answered: {fetched("/api/", "setElementAt")} As that tool turned it into text, the page was
+  {thousands(api)} characters (`measure.py`, which counts in its own way, finds fewer in the table above), and the tool stopped at {thousands(apiRead)}, in the middle of
   a line: `{lastLine}`.
 - **The home page.** I asked how to install narry and for the least code that makes an
   array. Both answers: {fetched("github.io/narry/", "install")} That is fair today, since
@@ -333,7 +338,7 @@ WebFetch), on the live site. One tool on one day: an example, not a survey.
 """
 
 nbNote(&"""
-The Reference will grow about three times as the standard is covered. It is already too long
+The Reference will grow about three times, by my estimate, as narry gets the functions of the standard that it still lacks. It is already too long
 for one read, as HTML and as one Markdown file ({n(sizes, "api_md_chars")} characters in the
 sketch). So the rule for narry is not "add an `llms.txt`". It is: **every file meant for
 an agent is read whole in one fetch**, and a check in CI says so.
@@ -346,7 +351,7 @@ To make the options concrete, `sketch.py` wrote two things from what the reposit
 are in this post's data folder and not on the site.
 
 **An `llms.txt`**: {n(sizes, "llms_txt_chars")} characters, {sizes["llms_txt_links"].getInt}
-links. Every line of it comes from data the site already has (the pin, the posts' first
+links. Every line of it comes from data the site already has (the versions narry is measured against, the posts' first
 lines, the list of pages).
 """
 
@@ -391,37 +396,37 @@ still cut off.
 **B. The index, and the Reference in Markdown.** The `llms.txt` of the sketch; the Reference
 as an index and a file per module, and as JSON; the two links in the head of every page; a
 check in CI that every link of `llms.txt` leads somewhere and that no file for agents is
-longer than one read. Cost: one small step, since `tools/apidoc.nim` already holds the data
+longer than one read. An agent will not come by itself, so somebody still has to give it the address. Cost: one small step, since `tools/apidoc.nim` already holds the data
 and tabelline shows the way.
 
 **C. B, and every page in Markdown, with a button to copy it.** What Great Docs, ExDoc and
-pkgdown do. nimib can write a notebook as Markdown, but each block of `docs/blocks.nim`
+pkgdown do. nimib, which makes our pages from Nim programs, can write a notebook as Markdown, but each block of `docs/blocks.nim`
 (notes, cards, folds, figures, tables) has to say how it is written there, and a figure made
 to be pressed has no Markdown. Cost: a real step, and upkeep with every new block. The posts
 are long and written for people; the pages an agent needs are the Reference and the guide.
 
 **D. Everything Great Docs has.** Also `llms-full.txt`, skills at `.well-known`, an
 inventory, WebMCP. The full file would be cut off by the first tool that reads it. The
-inventory is in a format of Sphinx that no Nim tool reads. WebMCP is behind a flag. Skills
-need something to say first.
+inventory, a list of every name with its address, is in a format of Sphinx, a documentation tool for Python, that no Nim tool reads. WebMCP is behind a flag. A skill
+holds what the guide and the Reference do not say, and there is no guide yet.
 """
 
 nbNote("""
 Recommendation: **B now**, then two things when their time comes.
 
 - **When the user guide exists**: its Markdown twin becomes the first link of `llms.txt`
-  ("start here"), the one page besides the Reference that gets a twin.
+  ("start here"). In option B, the guide and the Reference are the only pages that get a twin.
 - **The guide for agents is written as a skill.** The roadmap already has it, after the user
   guide. I propose it is one file, `skills/narry/SKILL.md`: the page *For agents using
   narry* is that file rendered, as *For agents building narry* is `AGENTS.md` rendered.
-  The same file installs in an agent (the repository as a plugin, as tabelline). It holds what
-  the Reference and the guide do not say, and each rule enters it with a case that fails
-  without it: tabelline's rule.
+  The same file can be installed in an agent, with the repository as a plugin, as tabelline does. It holds what
+  the Reference and the guide do not say, and each rule enters it with a test case: a task that an agent gets wrong
+  without the rule. tabelline's skills are written in the same way.
 
-And for people, one step: **search**. Copy as Markdown comes with the twins. Versions and a
+And for people, one step: **search**. A button to copy a page as Markdown comes when all the pages have twins, which is option C. Versions and a
 changelog wait for the first release.
 
-The decision record [0031](../../decisions/) proposes this, and waits for you. Which option:
+The project writes each of its choices in a numbered decision record. Record [0031](../../decisions/) proposes this one, and waits for you. Which option:
 A, B, C or D?
 
 **Pietro's answer** (24 December 2026): option B, "index + Reference in Markdown". Decision
@@ -440,8 +445,7 @@ Three planned pages talk to three readers, and should not repeat each other:
 | The Reference | a person or an agent looking something up | every name, from the source |
 | The guide for agents (a skill) | an agent writing a program | what the other two do not say: the traps, what to call for what |
 
-`llms.txt` is none of them. It is the door: a few lines on what narry is, and where those
-three are, in Markdown.
+`llms.txt` is none of them. It is the door: a short file in Markdown, with a few lines on what narry is and links to those three.
 
 ## What was checked and what was not
 

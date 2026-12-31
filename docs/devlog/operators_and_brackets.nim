@@ -10,7 +10,7 @@ import ../../reference/chains
 nbInit
 nb.usePost()
 nb.builtWith("src/narry/operators.nim", "The operators, whole, as they are today (the post quotes them as they were on 24 December 2026).")
-nb.builtWith("src/narry/brackets.nim", "The brackets, whole.")
+nb.builtWith("src/narry/brackets.nim", "The brackets, whole, as they are today.")
 nb.builtWith("src/narry/compat/syntax.nim", "What looks at a program's text: a macro on Nim 2, a plugin on Nimony.")
 nb.builtWith("src/narry/compat/plugins", "Nimony's plugin for the brackets.")
 nb.builtWith("tests/test_operators.nim", "What the referee's values do not say: dtypes, sharing, what fails.")
@@ -51,6 +51,8 @@ for line in regression:
   if line.len > 0 and not line.startsWith("#"): regressionOut.add line & "\n"
 
 nbText: &"""
+narry is an array library for Nim, which Pietro, its author, builds with coding agents: arrays like NumPy's, with the functions of the Array API standard, which array libraries in Python agree on. Until this step a formula had to be written with those functions, by name.
+
 [The first thirty functions](../the-first-thirty-functions/) ended with a logistic regression
 that learned and read badly: `divide(one, add(one, exp(negative(add(matmul(x, w), b)))))`.
 This step makes it read as its formula, `1 / (1 + exp(-(x ∙ w + b)))`, and gives arrays
@@ -59,15 +61,16 @@ the brackets Pietro chose this morning
 
 ## The findings, first
 
-- **A formula reads as on paper**, on Nim 2, on Nimony and on JavaScript: `+ - * /`, `//`
+- **A formula reads as on paper**, on Nim 2, on Nimony (the new Nim compiler) and on JavaScript: `+ - * /`, `//`
   and `%`, the six comparisons, `not and or xor`, `∙`, each with a number on either side
   where it makes sense; `+=` and its like; `a[1, 0 .. 2]`, `a[^1]`, `a[_, 0]`, read and
   written.
 - **The backends did not learn the operators or the brackets.** An operator is a function
-  under another name; the brackets are `slice`, `squeeze` and `expandDims`. One request was
+  under another name; the brackets are `slice`, `squeeze` and `expandDims`. A backend is the part of narry that holds the numbers
+  and computes, and a request is one thing the library asks of it. One request was
   added, `write` (one array's numbers over another's), and it is the whole of `a[...] = x`
   and of `a += b`.
-- **The matrix product is `∙`**: `x ∙ w + b`. Python's `@` is the weakest operator in Nim,
+- **The matrix product is `∙`**: `x ∙ w + b`. Python's `@` is one of the weakest operators in Nim,
   so `x @ w + b` would mean `x @ (w + b)` and compute something else without a word. The
   first version refused that line when compiled; then Pietro chose the dot, a Unicode
   operator as strong as `*`, with `matmul` as the ASCII way. The whole story is
@@ -75,11 +78,10 @@ the brackets Pietro chose this morning
 - **For a Python user, three things to watch**: a range includes its end (`a[0 .. 2]` is
   three items), the last item is `^1` and not `-1`, and the matrix product is `∙`, not `@`. The first is
   the only one that can go wrong silently.
-- **{added} new cases of the referee, all NumPy's values**: {cpuCases} cases
-  on the CPU backend, {counts["values"].getInt} values, no error, on the three targets. And NumPy's
-  strides on {chainCount} chains of views, {bracketChains} of them through the brackets.
-- **Nimony's `macro` is not safe in a library yet**: two modules compiled at once read each
-  other's answers. The brackets are a plugin there. It is the most useful
+- **{added} new cases of the referee** (calls whose answers we asked NumPy for, and compare with narry's): {cpuCases} cases
+  on the CPU backend, {counts["values"].getInt} values, no error, on the three targets. And narry's
+  strides (how far apart in memory the items along an axis are) are NumPy's on {chainCount} chains of views (a view of a view of an array), {bracketChains} of them through the brackets.
+- **Nimony's `macro` is not safe in a library yet**: when two modules are compiled at once, one can get the code that the macro wrote for the other. The brackets are a plugin there, a separate program that rewrites code for the compiler. It is the most useful
   thing this step found for whoever builds on Nimony.
 - **Three choices about the interface** are in [decision 0029](../../decisions/): the
   matrix product, `//` and `%` as Python spells them, and one element that is a view. Pietro
@@ -87,7 +89,8 @@ the brackets Pietro chose this morning
 
 ## The regression, as its formula
 
-The same twelve flowers and the same gradient descent as last time.
+The same twelve flowers and the same gradient descent as last time: 200 times, the program compares its chances with the right answers, and moves `w` and `b` a little in the direction that makes the error smaller (`slope` is that direction, reversed).
+The loop is written here by hand; narry gives the arithmetic. The page runs the program when it is built, on Nim 2:
 """
 
 nbCode:
@@ -125,9 +128,9 @@ Line by line against the old one:
 | `less(full(@[], 0.5), chance)` | `chance > 0.5` |
 | `take(flowers, @[4, 5, 6, 7], axis = 0)` | `flowers[4 .. 7]` |
 
-The step is done when this runs on the three targets. The file `regression.nim` (in the fold
-at the end) is the same program with `$` where Nimony's `echo` wants it; run with `nim r`,
-`nim js` and Nimony, and compared with `diff`, it prints the same lines:
+The step is done when this runs on the three targets. The file `regression.nim` (among the files
+at the end) is the same program with `$` where Nimony's `echo` wants it, and one more line at the end. We ran it that day with `nim r`,
+`nim js` and Nimony, and compared the outputs with `diff`: it prints the same lines on all three:
 
 ```text
 {regressionOut.strip}
@@ -137,7 +140,7 @@ at the end) is the same program with `$` where Nimony's `echo` wants it; run wit
 
 `a + b` is `add(a, b)`. Everything `add` does, `+` does: the dtypes promote, the shapes
 broadcast, nothing changes its arguments. So `operators.nim` holds no arithmetic. Here is
-`+`, whole; every operator of two sides has these five forms.
+`+`, whole; every operator of two sides has these five forms. (`canFail` marks a procedure that can fail, which Nimony wants to be said.)
 
 ```nim
 proc `+`*(x1, x2: Array): Array {{.canFail.}} =
@@ -157,9 +160,10 @@ proc `+`*(x1: int; x2: Array): Array {{.canFail.}} =
 ```
 
 What is new is the number. The Array API standard lets a plain number stand beside an array,
-and NumPy 2 has a rule for which dtype it takes: the array's. An `int8` array plus 1 stays
-`int8`, where NumPy 1 made it `int64`. `beside` is that rule: it makes of the number an array
-with no axes, of the right dtype, and the function does the rest by broadcasting.
+and NumPy 2 has a rule for which dtype it takes: the array's, whatever the value of the number. An `int8` array plus 1 stays
+`int8`. NumPy 1 looked at the value too, and made `int16` of an `int8` array plus 300. Only a number of a higher kind changes the dtype: an integer beside bools is `int64`, and
+a float beside integers or bools is `float64`. `beside` is that rule: it makes of the number an array
+with no axes, of the right dtype, and the function does the rest by broadcasting. In its code `scalar` is one number with its dtype, `filled` makes an array of it, and `holds` says whether a dtype can hold it.
 
 ```nim
 proc beside(x: Array; v: float): Array {{.canFail.}} =
@@ -209,8 +213,8 @@ nbText: """
 ## The matrix product, from at to a dot
 
 Python's `x @ w + b` multiplies the matrices first, then adds. Nim decides which operator
-goes first by the operator's first character, and `@` is the weakest there is: weaker than
-`+`, than `==`, than `and`. The same text, read two ways:
+goes first by the operator's first character, and `@` is nearly the weakest: weaker than
+`+`, than `==`, than `and`. Only assignments such as `+=`, and arrows such as `->`, are weaker. The same text, read two ways:
 """
 
 nbMermaid("""flowchart TD
@@ -255,8 +259,8 @@ and mean something else. He kept `*` elementwise, and was convinced by neither `
 has special meaning in Nim for sequences": `@[1, 2]` makes a seq) nor an ASCII spelling as
 strong as `*`, such as `*@`. He asked about Nim's Unicode operators.
 
-Nim has twenty of them as strong as `*`. `⊗` is, in mathematics, another operation (it sums
-over nothing: two vectors of 3 and 4 give a 3 by 4 table), and is best kept for it. `∙` is
+Nim has twenty of them as strong as `*`. `⊗` is, in mathematics, another operation (it multiplies
+every item of one by every item of the other and adds nothing up, so two vectors of 3 and 4 give a 3 by 4 table), and is best kept for it. `∙` is
 the dot of a formula on paper. **Pietro chose `∙`, with `matmul` as the ASCII way**: "picked
 dot symbol since now with AI the cost of Unicode operator is zero and it helps
 readability". So the product is now the simplest operator of the module, and the macro and
@@ -292,7 +296,8 @@ nbText: """
 `logicalNot` of `equal`. `lessEqual` could not be written from them: `a <= b` is not
 `not (b < a)` when one of them is NaN, which is neither less, nor equal, nor greater. So it
 is the one operation this step adds to the backends' list, `bLessEqual`: a name in `ops.nim`,
-and one more branch where the CPU backend compares.
+and one more branch where the CPU backend compares. Here are the four functions (`apply` promotes the arguments and asks the backend for one operation), and then
+the CPU backend's comparison of floats, where `pairs(w)` walks the two arrays, at `i` and `j`, and the answer, at `k`. `floatTrio` compiles the loops for each float dtype, `xget` and `yget` read an item, and `o.b` holds the answer's bools:
 
 ```nim
 proc lessEqual*(x1, x2: Array): Array {.canFail.} =
@@ -326,7 +331,7 @@ array of one element as a Nim number. Bools can now be compared too (the regress
 
 Decision 0014 says a function never changes its arguments unless its name says so. `+=`
 says so. In NumPy `a += b` writes into `a`'s own numbers: every array that shares them sees
-the sum, and `a` keeps its dtype and its shape. That is three rules and one action:
+the sum, and `a` keeps its dtype and its shape. So there are three rules (the numbers stay shared, the dtype stays, the shape stays) and one action, the writing:
 """
 
 nbMermaid("""flowchart LR
@@ -368,11 +373,11 @@ proc `+=`*(x1: Array; x2: int) {.canFail.} =
 ```
 
 `sameKind` is NumPy's rule for what may be written back, asked of NumPy for every pair of
-dtypes (`beside.py`, in the fold): an `int8` array can take an `int64` answer, which wraps;
+dtypes (`beside.py`, among the files at the end of this page): an `int8` array can take the `int64` answer of adding an `int64` array to it, which wraps;
 it cannot take a float, so `a += 0.5` on integers fails here as it does there.
 
 The action is `write`, the one request this step adds to a backend. On the CPU backend it is
-the loop of a copy, aimed at an array that exists:
+the loop that copies an array, but it writes into an array that exists (`walk2` prepares the walk over the two):
 
 ```nim
 proc write*(a: var CpuArray; b: CpuArray) {.canFail.} =
@@ -409,6 +414,8 @@ An in-place operator makes the sum in a new array, then copies it: twice the wor
 that adds where the numbers are. It is correct first; the loop is for the step *Faster loops*.
 """
 
+nbText: "Here two names share three numbers, and `refuses` answers whether a statement fails:"
+
 nbCode:
   let total = asarray(@[1, 2, 3])
   let alias = total                 # shares the numbers (decision 0014)
@@ -417,8 +424,8 @@ nbCode:
   echo alias, " ", refuses(total += 0.5), " ", refuses(total /= 2)
 
 nbText: """
-The tape, the backend that records, is not written to: `+=` and `a[...] = x` fail on it, and
-everything that only reads works.
+The tape, the backend that records operations and runs them when the numbers are read, has no `write` yet, so `+=` and `a[...] = x` fail on it.
+Everything that only reads works.
 
 ## The brackets
 
@@ -476,7 +483,8 @@ ends, each counted from the start or from the end.
 
 `index` takes the list and walks the axes. It is the whole meaning of the brackets, and all
 it asks a backend is `slice` (Python's `start:stop:step`, which every backend had),
-`squeeze` and `expandDims` (both a `reshape`):
+`squeeze` and `expandDims` (both a `reshape`). None of them copies a number. A view is a shape, the place of its first item (the offset) and how far one item is from the next along each axis (the stride), over the numbers of another array:
+in a table of 3 rows and 4 columns, `a[_, 1]` has the shape 3, starts at place 1 and goes on in strides of 4.
 
 ```nim
 proc index*(a: Array; indices: openArray[Index]): Array {.canFail.} =
@@ -530,12 +538,12 @@ proc index*(a: Array; indices: openArray[Index]): Array {.canFail.} =
 
 The slice it asks for is always inside the axis and counted from the start, so Python's
 rules for negative numbers and for clipping never come into play: Nim's meaning is checked
-here, and the backend only walks.
+here, and the backend only has to go from one item to the next.
 
 What turns `1 .. ^1 | 2` or `_` into an `Index` is `ix`. It has to look at the text before
 the compiler does, because a lone `_` is not a name a program can use, and because Nim reads
 `0 .. 5 | 2` as `0 .. (5 | 2)`. On Nim 2 it is a macro; this is Arraymancer's idea, in
-thirty lines:
+thirty lines. The macro gets the index as a tree (a `NimNode`) and returns another; `nnkInfix` is an operator between two sides, and `eqIdent` compares a name:
 
 ```nim
 macro ix*(i: untyped): untyped =
@@ -565,7 +573,7 @@ macro ix*(i: untyped): untyped =
   result = convert(i)
 ```
 
-The brackets themselves are templates that call it on each index. Nimony at the pin does
+The brackets themselves are templates that call it on each index. Nimony at the pin (the version we build with) does
 not take an open number of untyped arguments, so there is one form per number of indices,
 up to six (`index` takes any number):
 
@@ -577,7 +585,7 @@ template `[]`*(a: Array; i, j: untyped): Array = index(a, [ix(i), ix(j)])
 template `[]`*(a: Array; i, j, k: untyped): Array = index(a, [ix(i), ix(j), ix(k)])
 ```
 
-Writing is the same view, and `write`:
+To write through the brackets, `assign` makes the same view and hands it to `write`:
 
 ```nim
 proc assign*(a: Array; indices: openArray[Index]; value: Array) {.canFail.} =
@@ -605,7 +613,7 @@ The referee's cases say which values the brackets give. That nothing is copied i
 another way: `reference/chains.nim` has NumPy's shape, strides, offset and sharing for
 chains of up to three views, and the tests compare all of them. This step added two
 operations to the chains, one item (`a[1]`, `a[_, 1]`) and a new axis, which took them from
-1096 to {chainCount}. Two things came out, both about what NumPy does and narry does not:
+1096 to {chainCount}. The comparison found two differences:
 
 - **NumPy's `a[1]` on a list is not a view.** When every axis has a whole number NumPy
   hands back a number of its own, a copy. narry's is an array with no axes that shares,
@@ -627,8 +635,8 @@ Nimony compiles a `macro` into a small program and talks to it through files: it
 macro's arguments to `nimcache/macro_ix.in.nif` and reads the answer from
 `macro_ix.out.nif`. One pair of files per macro, whichever module calls it; and modules are
 compiled several at once. Two modules that call `ix` read each other's answers: a wrong
-expansion, without a word, or an `open failed`. The lines of Nimony's source are in
-`nimony_macro.txt`, in the fold.
+expansion, without a word, or an `open failed`. The lines of Nimony's source and the two failed runs are in
+`nimony_macro.txt`, among the files at the end of this page.
 
 Nimony's own mechanism, the plugin, names its files by a checksum of their content and has
 no such trouble. So on Nimony `ix`, which reads an index between the brackets, is a plugin:
@@ -640,8 +648,7 @@ when defined(nimony):
   template ix*(i: untyped): untyped {.plugin: "plugins/index".}
 ```
 
-and this is the end of the plugin, to compare with the macro above (the whole of it is in
-the fold):
+and this is the end of the plugin, to compare with the macro above (the whole of it is among the files at the end). It reads the tree through a `NifCursor` and writes a new one in a `NifBuilder`; `CallX` is a call, and `ParX` a pair of parentheses:
 
 ```nim
   elif isRange(n):
@@ -663,8 +670,8 @@ proc transform(input: NifCursor): NifBuilder =
 saveTree transform(loadPluginInput())
 ```
 
-`@` had a macro and a plugin of the same kind. The dot needs neither: an operator that is
-as strong as it should be is a plain procedure.
+`@` had a macro and a plugin of the same kind. The dot needs neither: it is as strong as `*`, so
+Nim reads `x ∙ w + b` the right way by itself, and a plain procedure is enough.
 
 Also found, each a row of the page [Nim 2 and Nimony](../../two-compilers/): a macro's body
 is compiled alone on Nimony and does not see its module's procedures; `0 ..< ^1` leaves the
@@ -677,13 +684,13 @@ nbText: &"""
 ## The referee
 
 The rule is cases before code. It was half kept: the brackets and the operators were tried
-on the three targets first (the question was whether Nimony would take them at all), then
-the cases were written, then the library was run against them.
+on the three targets first, with no cases (the question was whether Nimony would take them at all). The cases were written after that, but
+before the library was run against them.
 
 | What | Cases | How NumPy is asked |
 |---|---|---|
 | A number beside an array, in the functions there were | {numberCases} | `np.add(a, 3)`, `np.less(0.5, a)`, every real dtype |
-| `less_equal`, `greater`, `greater_equal`, `not_equal` | {comparisonCases} | every pair of edges, NaN and both zeros included; a number on either side |
+| `less_equal`, `greater`, `greater_equal`, `not_equal` | {comparisonCases} | every pair of values at the edges of a dtype, NaN and both zeros included; a number on either side |
 | The brackets, read | {readCases} | the index as narry writes it, turned into NumPy's |
 | The brackets, written | {writeCases} | the array after `x[index] = value` |
 | In place | {inPlaceCases} | the array after `np.add(x, y, out=x, casting="same_kind")`, also through views |
@@ -738,10 +745,10 @@ nbText: &"""
   answers with `float64`. Divide by `2.0`.
 - **The bitwise operators.** `and`, `or`, `xor` and `not` are for arrays of bools.
 - **An array between the brackets.** `a[mask]` and `a[[0, 6, 11]]` are still `where` and
-  `take`. So is the ellipsis.
+  `take`. The ellipsis (`...`) is not here either.
 - **Speed.** Nothing was measured. `a[1]` makes two views where one would do, an in-place
   operator makes a temporary array, and a number beside an array is a small array each time.
-  They are on the roadmap, in *Faster loops, and what is left*.
+  All three are on the roadmap, in the step called *Faster loops, and what is left*.
 - **More than six indices** between the brackets: `index(a, [...])` takes any number.
 
 ## What this changes for narry
@@ -750,14 +757,14 @@ nbText: &"""
   page [Reference](../../api/) has every operator with an example, run in CI.
 - One request more for a backend that is indexed: `write`. One operation more:
   `bLessEqual`. Nothing else in a backend changed.
-- `compat/syntax.nim` and one plugin, for the brackets: the rule, in *For coding agents*, is that nothing a
-  user calls is a `macro` on Nimony until the pin moves past this.
+- `compat/syntax.nim` and one plugin, for the brackets: the rule, on the page *For coding agents* with the working rules of this repository, is that nothing a
+  user calls is a `macro` on Nimony until we build with a version that no longer mixes the answers up.
 - The coverage map has a row for every operator the library has, under its Nim spelling.
 - The referee has {cpuCases} cases for the library and the chains of views
   are {chainCount}.
 - [Decision 0029](../../decisions/) is accepted: the dot, Python's `//` and `%`, one
-  element as a view. *An open set of
-  backends* can start: its list of requests is the one of the last post, plus `write`.
+  element as a view. The step *An open set of
+  backends*, which lets a program bring a backend from outside narry, can start: its list of requests is the one of the last post, plus `write`.
 
 ## Sources
 
@@ -765,8 +772,8 @@ nbText: &"""
   24 December 2026 quoted in them.
 - The Array API standard 2025.12, [the array object](https://data-apis.org/array-api/2025.12/API_specification/array_object.html):
   operators, in-place operators, and a Python number beside an array.
-- NumPy 2.5.5, asked directly: `tools/reference.py`, `tools/chains.py` and `beside.py` (in
-  the fold). The rule for a number beside an array is
+- NumPy 2.5.5, asked directly: `tools/reference.py`, `tools/chains.py` and `beside.py` (among the
+  files below). The rule for a number beside an array is
   [NEP 50](https://numpy.org/neps/nep-0050-scalar-promotion.html).
 - The Nim manual, [operators and their strength](https://nim-lang.org/docs/manual.html#syntax-precedence).
 - Arraymancer at commit 544515d, `src/arraymancer/tensor/accessors_macros_syntax.nim` and

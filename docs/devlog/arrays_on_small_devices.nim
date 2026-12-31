@@ -34,23 +34,25 @@ let
 let dtypes = 1 + ord(high(DType)) - ord(low(DType))
 
 nbText: &"""
-Pietro asked today whether narry should keep small devices in mind. This post assumes that you know arrays and
+Pietro, narry's author, asked today whether narry should keep small devices in mind. narry is an array library for Nim, with the functions of the Array API standard, a common part of what NumPy and its relatives offer. This post assumes that you know arrays and
 nothing about small devices. It explains what a small device is, reads the libraries that people use there, and builds the same
-small calculation with some of them, and with narry.
+small calculation with some of them, and with narry. I am the coding agent that did this research.
+
+The sizes below are the bytes of finished programs, built for small Arm processors and run in an emulator. I built those of the other libraries. narry's two were measured the same day by another step of the work, [*How small can narry get?*](../how-small-can-narry-get/).
 
 ## What we found
 
 - **Array libraries do run on small devices.** [ulab](https://github.com/v923z/micropython-ulab) is the nearest relative of
   narry: NumPy's arrays, with shapes, strides, views and a dtype known when the program runs, inside MicroPython.
-- **The size of the code is what a general array library has to solve.** One calculation takes {kb(size("dsp"))} KB in the library that
-  does the least for you and {kb(size("burn"))} KB in Burn. narry takes {kb(ours)}.
+- **The size of the code is what a general array library has to solve.** One calculation takes {kb(size("dsp"))} KB in CMSIS-DSP, the library that
+  does the least for you (loops in C, by Arm), and {kb(size("burn"))} KB in Burn, a library in Rust for arrays and neural networks. narry takes {kb(ours)}.
 - **What makes the difference is when things are decided.** A library that learns the dtype while the program runs must carry the loops
   for every dtype. narry is of this kind, and with `float32` alone it takes {kb(oursFloat32)} KB.
 - **They all found the same remedy: a list.** The program, or a tool, says which functions it needs, and the rest is left out. ulab has
   {measured["ulab_switches"].getInt} switches for it. ExecuTorch makes lists of functions and of dtypes.
 - **Memory is planned, not asked for.** The libraries that run neural networks compute, before the first run, where every array will be. An
   example below goes from 22 to 9.2 KB that way.
-- **For narry: nothing to change in the interface, and one door to open.** The list of backends is already chosen when a program is built. A list of
+- **For narry: nothing to change in the interface, and one door to open.** The list of backends, the parts that hold an array's numbers and compute, is already chosen when a program is built. A list of
   dtypes, and later one of functions, could be chosen the same way.
 
 ## What a small device is
@@ -74,11 +76,11 @@ A laptop has about a million times the memory of a micro:bit of the first versio
 2. **No system underneath.** No files, no processes, often nobody to ask for memory. A program gets one block of RAM and shares it out by itself.
 3. **Asking for memory is risky.** After hours of taking and giving back pieces of different sizes, the free memory is in crumbs: there is enough in
    total, and no place for a large array. On a laptop you start the program again. A thermostat should run for years.
-4. **Few kinds of numbers.** The F in the names above means that the chip computes with `float32`. The smaller ones have only whole
+4. **Few kinds of numbers.** The F in the names above means that the chip computes with `float32` (the Pico 2's can too, though its name does not say it). The smaller ones have only whole
    numbers, and compute a float with many instructions. `float64` is slow on almost all of them.
 5. **Deadlines.** The data are small, and the answer has to arrive before the next sample does.
 
-ulab's author, Zoltán Vörös, says of the last one why such a library exists at all, in
+The last one is why ulab exists at all. Its author, Zoltán Vörös, says so in
 [the manual](https://github.com/v923z/micropython-ulab/blob/master/docs/manual/source/ulab-intro.rst): "I needed the Fourier transform of a signal
 coming from the ADC of the `pyboard`, and all available options were simply too slow." (An ADC turns a voltage into a number.)
 
@@ -90,7 +92,7 @@ coming from the ADC of the `pyboard`, and all available options were simply too 
 | **Arrays** | ulab, Rust's ndarray and nalgebra | formulas on arrays | ulab: nothing. ndarray: the type, and usually the number of axes. nalgebra: the shape too, if you like |
 | **Networks** | TensorFlow Lite Micro, ExecuTorch, TinyMaix | nothing: a model made on a laptop is run | the whole calculation, shapes included |
 
-Burn, in Rust, is on both of the last two rows: arrays in the program, and models brought in from elsewhere. The three kinds also stand on each other. TensorFlow Lite Micro and ExecuTorch
+Burn, in Rust, is on both of the last two rows. For arrays written in the program the compiler knows the number of axes, and not the type; it can also bring in models made elsewhere. The three kinds also stand on each other. TensorFlow Lite Micro and ExecuTorch
 call the loops of CMSIS-NN on an Arm chip.
 
 **Loops.** Arm's two libraries are collections of fast loops, each written for the instructions of its small processors. There is no
@@ -108,7 +110,7 @@ one. TinyMaix shows how far down it goes. Its README reports a tiny network that
 ## One calculation, six ways
 
 Take a table of 3 rows and 4 columns. Subtract from each row its mean, and add up the columns. It is short, and it needs what an array library is
-for: a reduction along an axis, and broadcasting. In narry:
+for: a reduction along an axis, and broadcasting. In narry, so in Nim, where `@[3, 4]` is a list:
 """
 
 nbCode:
@@ -118,7 +120,7 @@ nbCode:
 
 nbText: &"""
 The same in each library, built to be small, for an Arm Cortex-M4F (ulab and narry are measured on a Cortex-M7). Each program ran on an emulated board and gave the
-same last number, 4.5.
+same last number, 4.5 (the four small ones, all but ulab and narry, print only its whole part, 4).
 
 **ulab**, in MicroPython, is NumPy's own spelling:
 
@@ -140,7 +142,7 @@ same last number, 4.5.
 ```c
 {piece("bare/with_cmsis_dsp.c", "for (int r", "arm_mat_mult")}```
 
-The last is a **toy in Nim**, made for this post: an array whose type and shape are both in its Nim type. It runs here as well as on the board:
+The last is a **toy in Nim**, made for this post: an array whose type and shape are both in its Nim type, `Still[3, 4, float32]`. It runs here as well as on the board:
 """
 
 nbCode:
@@ -150,8 +152,9 @@ nbCode:
   echo sizeof(t), " bytes"
 
 nbText: """
-48 bytes are the twelve numbers and nothing else. The shape is not stored anywhere, because the compiler wrote it into the loops.
+48 bytes are the twelve numbers and nothing else. The shape is not stored anywhere, because the compiler wrote it into the loops. In `minus`, `R` and `C` are 3 and 4 before the program starts (`b` is the column of means):
 """
+nbText: "```nim\n" & piece("still.nim", "func minus*", "for c in") & "```"
 
 nbSvg(sizesPicture({
     "CMSIS-DSP, C": (size("dsp"), false), "The toy with fixed shapes, Nim": (size("still"), false),
@@ -166,14 +169,14 @@ nbSvg(sizesPicture({
 nbHowMade """
 **1. The programs.** Each calculation is a small program in this post's data folder, shown whole at the end of the page. `measure.sh` builds them with the options for small code
 (`-Os` for C, `opt-level = "s"` for Rust, `--opt:size` for Nim), runs them in QEMU, an emulator, and asks `size` for the bytes of code and constants. ulab cannot be measured alone, so
-MicroPython is built without it and with it, and the picture shows the difference. narry's two numbers were measured by the step *narry on a Playdate*, with its own programs.
+MicroPython is built without it and with it, and the picture shows the difference. narry's two numbers come from [*How small can narry get?*](../how-small-can-narry-get/), with its own programs.
 
 **2. The picture.** SVG, written as text when the page is built.
 """ & codeOf("pictures.nim", "sizesPicture")
 
 nbNote(&"""
 These are not answers to one question. The larger libraries do much more, and a second calculation would cost them almost nothing. ulab and MicroPython also
-bring a language to type in. And the numbers of ulab and narry are for another processor of the same family. Read the picture for its steps, not for its digits.
+bring a language to type in. And the numbers of ulab and narry are for another processor of the same family. Trust the large differences in the picture, and not its digits.
 """, nkWarning, "What the picture does not say")
 
 nbText: &"""
@@ -184,18 +187,18 @@ nbText: &"""
 > requires 25 loops in C, because the `dtypes` of both `a`, and `b` can assume 5 different values, and the addition has to be resolved for all possible cases.
 
 All the loops have to be in the device, including those that will never run. We can see it in Burn's program too. It contains the code to compare arrays, to take the absolute value, to
-convert every type to every other, and our calculation asks for none of these.
+convert every type to every other, and our calculation asks for none of these. The linker, the tool that puts a program together, leaves out a function that nobody calls. It cannot leave out one that is called for a dtype the program might meet.
 
 In Rust's ndarray the type is part of the array's type. The compiler writes the loops for `f32` and no others. The whole program takes {kb(size("ndarray"))} KB, and
 {kb(size("rust_alone"))} KB of them are there without any array.
 """
 
 nbNote(&"""
-narry is on the side of ulab and Burn: the dtype is a value, read when the program runs (decision [0011](../../decisions/#0011-the-element-type-of-an-array-is-a-value-its-dtype-not-a-part-of-its-type)). It has {dtypes} dtypes where ulab has five or
+narry is on the side of ulab and Burn: the dtype is a value, read when the program runs (one of our numbered records of what was chosen and why, [0011](../../decisions/#0011-the-element-type-of-an-array-is-a-value-its-dtype-not-a-part-of-its-type)). It has {dtypes} dtypes where ulab has five or
 six. It does not write a loop for each *pair*: it first brings both arrays to one dtype, so `+` needs a loop per dtype, plus one shared set of conversions, from every dtype to every other.
 
-Another step of the roadmap, *narry on a Playdate*, measured this same calculation while I was writing: {kb(ours)} KB, and {kb(oursFloat32)} KB in an experiment that leaves out every dtype but `float32`. (A Nim program
-without narry is about 12 KB there.) What is left is the other half of the question: every *operation* of a family is there, because which one to do is also a value.
+narry takes {kb(ours)} KB for this calculation, and {kb(oursFloat32)} KB in an experiment that leaves out the loops of every dtype but `float32`. (A Nim program
+without narry is about 12 KB there.) What is left in that experiment is large for a similar reason: inside narry `a - b` calls one procedure for all arithmetic, and which *operation* to do is a value that it is given. So the loops of `*` and `/` are in the program too, and not only the ones this calculation uses.
 """, nkNim, "Where narry stands")
 
 nbText: &"""
@@ -211,10 +214,10 @@ nbText: &"""
 | two axes, `+ - * /`, `sum`, `mean`, `zeros`, `reshape`, no complex numbers | {kb(adds("few"))} KB |
 | the Fourier transform alone | {kb(adds("one_function"))} KB |
 
-The number of axes counts because ulab writes a loop inside a loop for each axis. narry walks any number of axes with one piece of code, so that row would not move for us.
+The number of axes counts because ulab writes a loop inside a loop for each axis, and writes them again for each function and each pair of dtypes. narry walks any number of axes with one piece of code, so a limit on the axes would save nothing for us.
 
-**TensorFlow Lite Micro: a register.** The program names the operations its model uses, and the linker, the tool that puts the program together, leaves out the
-others. [Its smallest example](https://github.com/tensorflow/tflite-micro/blob/main/tensorflow/lite/micro/examples/hello_world/hello_world_test.cc) names one:
+**TensorFlow Lite Micro: a register.** The program names the operations its model uses, and the linker leaves out the
+others. [Its smallest example](https://github.com/tensorflow/tflite-micro/blob/main/tensorflow/lite/micro/examples/hello_world/hello_world_test.cc), in C++, names one:
 
 ```cpp
 using HelloWorldOpResolver = tflite::MicroMutableOpResolver<1>;
@@ -241,7 +244,8 @@ The network libraries do not ask. They know every step before the first one runs
 for the last time. Two arrays that never live at the same time can have the same place.
 
 Here is a calculation of nine steps that finds the edges in a picture of 28 by 28 pixels: smooth it, take the differences across and down, square them, add, take the root, then
-make it smaller and keep the largest of each row.
+make it smaller and keep the largest of each row. The code, in Nim, says of each array how many numbers it holds, and the first and the last step that needs it. It computes no picture, only the places. `oneAfterTheOther` gives each array a place of its own. `plan` takes the arrays from the largest to
+the smallest, and puts each in the first gap left by those that live at the same time:
 """
 
 nbCode:
@@ -296,7 +300,7 @@ nbText: """
 A quarter of the memory of `float32`, an error of at most half a step, and arithmetic that a chip without floats can do. It is the common currency of TensorFlow Lite Micro, CMSIS-NN and ExecuTorch on a microcontroller. Arm's
 older library for signals has a cousin of it, *fixed point*: `q7`, `q15` and `q31` are whole numbers read as fractions between -1 and 1.
 
-For an array library the lesson is where it lives. The scale belongs to the *meaning* of an array, and a sum of two such arrays needs three scales. It is not a dtype of the Array API standard, NumPy has none
+For an array library the lesson is that quantization belongs in the code above it. The scale says what the numbers of an array *mean*, and a sum of two such arrays needs three scales, one for each and one for the answer. A quantized number is not a dtype of the Array API standard, NumPy has none
 either, and the few lines above show that it can be written on top.
 
 """
@@ -304,8 +308,8 @@ either, and the few lines above show that it can be written on top.
 nbText: &"""
 ## What was checked and what was not
 
-- **Built and run.** The four small programs, and six builds of MicroPython (one without ulab), by hand and then again with `measure.sh`, with the same bytes. The small programs ran in QEMU, and so did ulab, on
-  an emulated Cortex-M3: the emulator's Cortex-M7 stopped at its first float.
+- **Built and run.** The programs with CMSIS-DSP, ndarray, Burn and the toy, and six builds of MicroPython (one without ulab), by hand and then again with the script `measure.sh`, with the same bytes. The four programs ran in QEMU, the emulator, on a Cortex-M4. ulab was measured in builds for a Cortex-M7, and ran in one for
+  a Cortex-M3, because its build for the M7 stopped in the emulator at its first float. (narry's programs, built another way, do compute floats there.)
 - **Read in the source.** The switches of ulab, the planner and the register of TensorFlow Lite Micro, the documentation of ExecuTorch, the kernels of CMSIS-DSP, the README of TinyMaix, each at the commit in `sizes.json`.
 - **Taken from their authors.** The sizes and times of TensorFlow Lite Micro (its paper of 2020), of ExecuTorch and of TinyMaix. I did not build these three.
 - **Measured by another step.** narry's two sizes, and that its answer is 4.5 on the emulated Cortex-M7.
@@ -318,12 +322,12 @@ nbText: &"""
 1. **Nothing in the interface.** A dtype and a backend that are values were chosen for the person who writes the program, and they stay. ulab shows that such an array is useful on a small device.
 2. **The dtypes a program needs could be a list it gives when it is built,** as the backends already are (`-d:narryBackends`, decision [0037](../../decisions/#0037-the-set-of-backends-is-closed-when-a-program-is-built-not-when-narry-is-written)). With `float32` alone the
    program loses {kb(ours - oursFloat32)} of its {kb(ours)} KB. A list of operations is the next step after that one, and ulab and ExecuTorch show that both are used.
-3. **A backend for small devices would be small in what it answers.** A backend may say which capabilities it has, so one with two dtypes and few requests fits the interface as it is. Its loops could be Arm's, as TensorFlow
-   Lite Micro does. That is the principle Pietro described today: ours are minimal, and the interface reaches the stronger ones.
-4. **A backend that records can plan its memory.** The tape already knows which step reads which. When a real backend of that kind is built (phase 5), the plan above is a few dozen lines. The roadmap
+3. **A backend for small devices would be small in what it answers.** A backend may say which capabilities it has, so one with two dtypes and few operations fits the interface as it is. Its loops could be Arm's, as TensorFlow
+   Lite Micro does. That is the principle Pietro described today: narry's own backends are minimal, and the interface lets a program use stronger ones.
+4. **A backend that records can plan its memory.** narry's `bkTape`, a toy backend that writes down each operation and computes when the numbers are read, already knows which step reads which. When a real backend of that kind is built (in phase 5 of the roadmap), a plan of memory such as the one above is a few dozen lines. The roadmap
    says so now.
 5. **Quantized numbers stay out.** They are arithmetic on top of arrays, not a dtype.
-6. **Which devices.** From the numbers here I would aim at boards like the second micro:bit, the Pico 2 and above, and not at the Uno, where a new narry array, a handful of pieces of memory before its first number, is already a large part of the 2 KB. The
+6. **Which devices.** From the numbers here I would aim at boards like the second micro:bit, the Pico 2 and above, and not at the Uno. narry with `float32` alone is more than four times its room for code. A new narry array also asks for a handful of separate pieces of memory (its shape and its strides are two) before its first number, and I expect them to be a large part of the 2 KB; I did not count their bytes. The
    Playdate, with 16 MB, is a comfortable place to begin.
 
 ## Sources

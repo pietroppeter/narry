@@ -78,33 +78,38 @@ proc thousands(n: int): string =
 nbText: &"""
 ## What was found
 
-narry now draws random numbers, and they are NumPy's: `randomState(42)` gives a generator
-that draws what `np.random.RandomState(42)` draws in Python. It is the last step phase 1
-needed.
+narry, the array library for Nim that this site is about, now draws random numbers, and they are NumPy's: `randomState(42)` gives a generator
+that draws what `np.random.RandomState(42)` draws in Python. It is the last step phase 1 of the [roadmap](../../roadmap/)
+needed: that phase builds what a logistic regression asks of an array library.
+
+The method is NumPy's. Coding agents, who write narry, ported NumPy's C code to plain Nim, and the pieces of Nim below are that
+port, as it was on the day of this post. The short examples ran when this page was built, and under each is what it printed.
 """
 
 nbNote(&"""
-- **The same seed, the same numbers, on the three targets.** The referee holds
-  {thousands(randomCases)} calls of NumPy's generator ({thousands(randomValues)} numbers);
-  narry gives the same answers on Nim, on Nimony and in JavaScript, on both backends.
+- **The same seed, the same numbers, on the three targets**: Nim, Nimony (the second compiler that narry is
+  written for) and JavaScript. The referee, our test that compares narry's answers with NumPy's, holds
+  {thousands(randomCases)} calls of NumPy's generator ({thousands(randomValues)} numbers), and
+  narry passes on all three, on both of its backends (one of them, the tape, sat out the shuffles). In JavaScript 45 of the calls cannot be asked yet, because
+  they name a number too large for an `int`, which has 32 bits there.
 - **To the last bit for most draws.** Whole numbers, shuffles, permutations, choices and the
   floats of `rand` and `uniform` are made with arithmetic that every machine does the same
   way: they are NumPy's bits everywhere.
 - **Within a few last bits for the bell curve.** `randn` and `normal` go through a
-  logarithm, and no two maths libraries agree on a logarithm's last bit. Compiled to C on
-  Linux, {thousands(perDraw)} normal draws out of {thousands(perDraw)} are NumPy's bits. In a
-  browser {thousands(jsOff)} of them are not, the farthest {farthest} units in the last
-  place away. The roadmap promised "bit for bit": that is true of the stream, and of
-  everything but these.
+  logarithm, and two maths libraries may differ in a logarithm's last bit. Compiled to C on
+  Linux, {thousands(perDraw)} normal draws out of {thousands(perDraw)} are NumPy's bits. In
+  JavaScript {thousands(jsOff)} of them are not, the farthest {farthest} units in the last
+  place away (a unit is the step from a float to the next). The roadmap promised "bit for bit": that is true of the random 32-bit numbers that
+  every draw is made from, and of all the draws except the normal ones and `exponential`, which takes a logarithm too.
 - **Eleven draws, {hereShare} in 100 of scikit-learn's.** scikit-learn 1.10 writes a call
   of the generator {thousands(allCalls)} times. The eleven methods built here are
   {thousands(hereCalls)} of them.
-- **No backend learned anything.** The numbers are made in plain Nim and handed to the
-  backend whole, so the step that opened the set of backends and this one did not meet.
+- **No backend learned anything.** A backend is the part of narry that holds the arrays and computes with them. The random numbers are made in plain Nim and handed to the
+  backend whole. So this step and [An open set of backends](../an-open-set-of-backends/), which changed that part on the same day, did not meet.
 - **It ran on the three targets the first time.** The 32-bit arithmetic of the generator
   wraps around the same way in C, in Nimony and in JavaScript. What took care was elsewhere:
-  an `int` has 32 bits in JavaScript, and one normal draw in 100,000 was further from NumPy
-  than the referee allowed.
+  an `int` has 32 bits in JavaScript, and one normal draw in 100,000 was 3 units from NumPy's
+  where the referee allowed 2.
 """, nkDone, "In short")
 
 nbText: &"""
@@ -149,7 +154,8 @@ block:
   nbTable t
 
 nbText: &"""
-The first eleven rows that say *yes* are {hereShare} in 100 of the calls. The rest are rarer
+The eleven draws that say *yes* are {hereShare} in 100 of the calls. (The twelfth *yes*, `seed`, draws nothing: it starts
+the generator again.) Most of the rest are rarer
 distributions; [what is not here](#what-is-not-here) says what becomes of them.
 
 ## A generator, from scratch
@@ -210,6 +216,11 @@ one before by a multiplication that is left to overflow.
 after stirring its bits a last time (the four lines with `shr` and `shl` are called
 tempering).
 
+In the code, `rng.key` is the state and `rng.pos` the place of the next word to hand out.
+`upperMask` keeps the highest bit of a word, and `lowerMask` the other 31. `twist` joins the highest bit of one word to the
+other 31 bits of the next, moves them one place to the right, and mixes the result with the `far` word, 397 places on (`middle`). When the bit that fell out was a 1, it also mixes in `matrixA`,
+a fixed pattern of bits that belongs to the method. `stateLen` is 624.
+
 {piece("twist")}
 {piece("remake")}
 {piece("next32")}
@@ -227,8 +238,8 @@ nbCode:
   echo words
 
 nbText: &"""
-A range of exactly 2 to the 32 numbers is the one case where NumPy hands the words out as
-they are, which is how the page could ask for them.
+A range of exactly 2 to the 32 numbers is the one case where NumPy hands the whole words out as
+they are, which is how the page could ask for them. For a smaller range it keeps only some bits of each word.
 
 ## From words to floats
 
@@ -252,19 +263,19 @@ nbText: &"""
 The second number is narry's; the first is made by hand from the two words above.
 `0.5488135039273248` is what every NumPy user has seen after `np.random.seed(0)`.
 
-`uniform(low, high)` stretches that float: `low + (high - low) * x`. One multiplication and
-one addition, each rounded the way every machine rounds: the same bits again.
+`uniform(low, high)` stretches that float: `low + (high - low) * x`. A subtraction, a multiplication and
+an addition, each rounded the way every machine rounds: the same bits again.
 
 ## Whole numbers: a mask, and throwing away
 
 How do you get a number from 0 to 9 out of 32 random bits? Dividing and keeping the rest
-would favour the small numbers a little. NumPy's old way is slower and fair: keep only as
+would favour the small numbers a little, because 2 to the 32 is not a multiple of 10. NumPy's old way is slower and fair: keep only as
 many bits as the range needs (0 to 9 needs four bits, which can say 0 to 15), and if the
 number is above 9, throw it away and take the next word.
 
 {piece("below32")}
 
-The six lines with `shr` build the **mask**: a number whose bits are all 1 up to the highest
+The five lines with `shr` build the **mask**: a number whose bits are all 1 up to the highest
 bit of `span`. `and mask` keeps those bits of a word.
 
 The page can show the throwing away. A range of 16 needs four bits too and never throws
@@ -283,8 +294,8 @@ nbCode:
   echo kept
 
 nbText: &"""
-The second line is the first without the numbers above 9, which is the third line as far
-as it goes. So how many words a draw uses depends on luck, and a port that threw away one
+The third line is the first without the numbers above 9, and the second line, eight draws from 0 to 9, is how
+it begins. So how many words a draw uses depends on luck, and a port that threw away one
 word more or less would be out of step with NumPy for ever after. NumPy's new generator
 uses a faster method; the old one keeps this one, because its numbers are frozen.
 
@@ -312,7 +323,8 @@ cases for every one of these paths, for every integer dtype and bool.
 A normal number (a point on the bell curve) is made from two floats. NumPy's old way is
 the polar method: draw a point in a square; if it falls outside the circle inside the
 square, draw another; from a point inside the circle, a formula gives **two** normal
-numbers at once.
+numbers at once. The direction of the point stays as it was drawn. The formula changes only its distance from the centre, with a logarithm, so that
+the distances are spread as those of points whose two coordinates are both normal.
 
 {piece("nextGauss")}
 
@@ -328,7 +340,7 @@ nbCode:
 nbText: &"""
 The kept number waits, whatever is drawn in between: after `randn()`, `rand()`, `randn()`
 the second normal number is the partner of the first, made before the `rand`. A port has
-to keep it too, or every draw after the first odd one is another number. The referee has
+to keep it too, or, after an odd number of normal draws, everything from the next normal draw on is other numbers. The referee has
 cases that draw normal numbers, then floats, integers and a shuffle, then normal numbers
 again.
 
@@ -341,8 +353,8 @@ it, not always the closest. Two libraries can differ in the last bit. A differen
 step between neighbouring floats is called one **unit in the last place**: for a number
 near 1, about 0.0000000000000002.
 
-narry uses the maths library of each target: C's on Nim, Nimony's own, the browser's in
-JavaScript. NumPy uses C's. So what happens to the bell curve? `bits.nim` draws
+narry uses the maths library of each target: C's on Nim, Nimony's own on Nimony, the engine's (a browser, or Node, which ran the test here) in
+JavaScript. NumPy uses C's. So what happens to the bell curve? The program `bits.nim` draws
 {thousands(perDraw)} numbers of each kind from seed 0 on each target, and `measure.py`
 compares them with NumPy's.
 """
@@ -372,18 +384,18 @@ block:
 nbText: &"""
 Compiled to C on this machine ({measured["machine"].getStr}, the one NumPy's values were
 stored on), every draw is NumPy's bits: it is the same logarithm. On the other two targets
-about 3 normal draws in 100 differ, nearly all by one unit, and one in {thousands(perDraw)}
-by three. `normal(10.0, 0.5)` differs less, because adding 10 rounds most of the difference
-away. The floats of `randomSample` and `uniform`, measured the same way, are the same bits
+about 3 normal draws in 100 differ, most by one unit, and one in {thousands(perDraw)}
+by three. `normal(10.0, 0.5)`, the bell curve around 10, differs less, because adding 10 rounds most of the difference
+away. `exponential` takes a logarithm too, and about 7 draws in 100 differ, by one unit. The floats of `randomSample` and `uniform`, measured the same way, are the same bits
 on the three targets, all {thousands(perDraw)}.
 
 What matters most is what cannot happen: the numbers can be a hair apart, and never out of
-step. Which points are kept and which thrown away depends on `r2`, which is exact, and not
+step. Which points are kept and which thrown away depends on `r2`, which every machine computes to the same bits, and not
 on the logarithm. So the same words are used for the same draws everywhere.
 
-[Decision 0009](../../decisions/#0009-the-same-value-means-the-same-bits-except-where-numpy-itself-moves) already lets `exp`, `log`, `sin` and `cos` be 2 units
+What may differ from NumPy, and by how much, is one of the choices in our numbered records: [decision 0009](../../decisions/#0009-the-same-value-means-the-same-bits-except-where-numpy-itself-moves) already lets `exp`, `log`, `sin` and `cos` be 2 units
 away, for this reason. The referee's cases passed with 2; the measurement on more draws
-found the one that is 3 away. So the normal draws are allowed 4, and the measurement is
+found the one that is 3 away. So the normal draws are allowed 4, one more than the farthest found, and the measurement is
 kept beside this post (`normals.json`).
 """
 
@@ -404,7 +416,7 @@ the two.
 
 `permutation(n)` is that list. `shuffle(x)` and `permutation(x)` move the rows of an array
 by it: the backend is asked for a `take` with the shuffled places, and for `shuffle` a
-`write` of the result over the array. Both requests were already there.
+`write` of the result over the array. Both were there already, so no backend had to change.
 """
 
 nbCode:
@@ -421,7 +433,7 @@ nbText: &"""
 | | every item as likely | with `p` |
 |---|---|---|
 | **may repeat** | `randint`, one for each | a float for each, looked up in the running total of `p` |
-| **no repeats** | the head of a permutation | floats again; the repeats are dropped, the items found get a `p` of 0, and it draws again for what is missing |
+| **no repeats** | the head of a permutation | a float for each, looked up in the same way, and the repeats are dropped. If items are missing, the ones found get a `p` of 0, and it draws again for the missing ones |
 
 The last one is the oddest, and it is ported as it is:
 
@@ -455,10 +467,10 @@ Other libraries spell a draw in other ways. Julia writes `randn(rng, 2, 3)`. PyT
 `torch.randn(2, 3, generator=g)`, and a hidden generator when `g` is left out. JAX hides
 nothing: `jax.random.normal(key, (2, 3))`, with a key passed every time. NumPy's new
 generator renamed its methods: `rng.standard_normal((2, 3))`, `rng.integers(0, 10, 5)`.
-Arraymancer has `randomNormalTensor(2, 3)`, on Nim's own generator.
+Arraymancer, Nim's tensor library, has `randomNormalTensor(2, 3)`, on Nim's own generator.
 
 Two things here are choices, and both are in [decision 0041](../../decisions/#0041-random-numbers-are-numpy-s-legacy-ones-drawn-from-a-generator-the-program-makes), which
-Pietro accepted. There is no generator hidden in the library: NumPy's `np.random.rand` draws
+Pietro, narry's author, accepted. There is no generator hidden in the library: NumPy's `np.random.rand` draws
 from one that every part of a program shares, and that is how two tests come to depend on
 the order they run in. And the generator is a reference, as an array is: a procedure that
 is given one draws from it, and the caller's generator has moved on.
@@ -466,8 +478,8 @@ is given one draws from it, and the caller's generator has moved on.
 
 nbNote("""
 The draws are part of `import narry`, under NumPy's old names. Two other ways were
-weighed: the same names behind a second line, `import narry/random`, as drawing has its
-own import; or the names of NumPy's new generator (`standardNormal`, `integers`, `random`)
+weighed: the same names behind a second line, `import narry/random`, as the pictures of arrays have
+theirs, `import narry/draw`; or the names of NumPy's new generator (`standardNormal`, `integers`, `random`)
 on the old stream. The old names in the entry point are what this step built, because a
 line of scikit-learn that draws then keeps its words. Pietro was asked on a card, with the
 three as options, and handed the choice over on 24 December 2026 ("take decision yourself. I
@@ -501,9 +513,9 @@ four times), every integer dtype with ranges at its edges, shuffles of arrays wi
 and three axes, the four kinds of choice, and normal numbers after other draws.
 
 The referee ran when this page was built, on Nim: {thousands(cpuTally.casesCompared)} cases
-on the CPU backend and {thousands(tapeTally.casesCompared)} on the tape, the random ones
-among them, {cpuTally.errors + tapeTally.errors} errors. The tape cannot be written to, so
-it sits out the cases of `shuffle`. On the other two targets it was run by hand, and CI
+on the CPU backend, which computes, and {thousands(tapeTally.casesCompared)} on the tape, which records the operations and runs them later. The random ones are
+among them, with {cpuTally.errors + tapeTally.errors} errors. These are the counts of the library as it is now. On the day of this post the tape could not yet write into an array, which is what
+`shuffle` does, so it sat out those cases. On the other two targets it was run by hand, and CI
 runs it on every push:
 """
 
@@ -545,7 +557,7 @@ the three targets, and the [Reference](../../api/) has every draw with an exampl
   code for it, never a formula from a textbook. The same distribution drawn another way is
   other numbers.
 - The referee can now check something that has a state: a case says what was drawn before.
-  The same shape will serve for anything else that remembers.
+  Cases written in the same way will serve for anything else that remembers.
 - Decision 0041: the agents chose the names and the import, and Pietro accepted them.
 - A tolerance of 2 units passed {thousands(randomCases)} cases and was still too tight:
   only measuring on {thousands(perDraw)} draws showed it. For a function with a tolerance,

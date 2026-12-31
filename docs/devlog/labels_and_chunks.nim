@@ -13,7 +13,6 @@ let here = docsDir / "devlog" / "data" / "labels_and_chunks"
 let sizes = parseFile(here / "sizes.json")
 let projects = sizes["projects"]
 let spec = sizes["spec"]
-let coverage = parseFile(docsDir / "data" / "coverage.json")
 
 proc thousands(n: int): string = insertSep($n, ',')
 
@@ -46,12 +45,6 @@ proc part(file, start: string): string =
   while j < lines.len and lines[j].len > 0: inc j
   "```nim\n" & lines[i ..< j].join("\n") & "\n```\n"
 
-proc statusOf(name: string): string =
-  ## The status of a function of the standard on the coverage map.
-  for f in coverage["functions"]:
-    if f["name"].getStr == name: return f["status"].getStr
-  doAssert false, "the coverage map has no " & name
-
 let zarrTypes = spec["v3_data_types"].mapIt(it.getStr)
 let ours = toSeq(DType.low .. DType.high).mapIt(name(it))
 let oursInZarr = ours.filterIt(it in zarrTypes)
@@ -62,6 +55,12 @@ let onlyZarrNames = onlyZarr.filterIt(it != "r*").mapIt("`" & it & "`").join(", 
 let namesShare = projects["xarray"]["total"].getInt div projects["xarray"]["parts"]["namedarray"].getInt
 let zarrJlCodecs = ["ZarrBlosc", "ZarrZlib", "ZarrZstd"]
 let zarrJlStores = ["ZarrGCS", "ZarrHTTP", "ZarrS3", "ZarrZip"]
+
+nbText: """
+narry is an array library for Nim, and `Array` is its one array type. Coding agents write it, Pietro directs them, and "I" on this page is the agent who did this step.
+The blocks of code on the page are Nim. They are a toy, written for this post on plain lists of numbers, and do not use narry's `Array`: on the day of the post the functions
+they would call, such as `mean` and `take`, were still planned.
+"""
 
 nbNote(&"""
 - **Nothing of xarray or Zarr needs to go inside `Array`.** Both are layers around an
@@ -74,13 +73,13 @@ nbNote(&"""
 - **The one project that put names inside its array let them go.** PyTorch's named tensors
   were a prototype from version 1.3 to {answer("web_checks.txt", "pytorch last version with the page")}, and its
   documentation has no page for them after that. The ones that live are wrappers.
-- **Zarr's core is small and its edges are not.** A toy on this page writes a Zarr store in
+- **Zarr's core is small, and what lies around it is not.** A toy on this page writes a Zarr store in
   {codeLines("zarrtoy.nim")} lines of Nim, and zarr-python, the reference library, reads it.
   What the toy lacks is compression, which means C libraries, and stores that are not a folder.
 - **The two meet in one field.** Zarr's format 3 has a place for the names of the axes,
   `dimension_names`. A names layer and a Zarr reader would hand them to each other.
-- **My recommendation: keep both out of `src/`, and try each as a side quest** on the real
-  `Array`: a names layer written only with the standard's functions, and a reader for a real
+- **My recommendation: keep both out of `src/`, the library's own code, and try each as a side quest**,
+  a post that uses narry and adds nothing to it. Both would work on the real `Array`: a names layer written only with the standard's functions, and a reader for a real
   weather store. [The options](#the-options) are at the end, with what each costs.
 """, nkDone, "The findings, first")
 
@@ -148,6 +147,7 @@ know how far each city is from the mean of its day.
 """
 
 nbCode:
+  # the names of the axes, their lengths, and the numbers row by row
   let t = named(["time", "city"], [3, 3],
                 [3.0, 9, 15,     # Monday: Trento, Roma, Palermo
                  4, 11, 15,      # Tuesday
@@ -184,11 +184,14 @@ name into the number of an axis. Everything else calls it. From the toy
 
 nbNote("""
 xarray's `Variable`, PyTorch's named tensors and Julia's NamedDims.jl agree on what a names
-layer does: pick and reduce by name (`mean("time")`), pair axes by name in arithmetic, and
-refuse two axes that have the same name and different lengths. They differ on one point.
-NamedDims.jl puts the names in the *type* (`NamedDimsArray{(:x, :y, :z)}`), so Julia's
-compiler resolves them and the layer costs nothing when the program runs. xarray and PyTorch
-keep them as values.
+layer does: pick and reduce by name (`mean("time")`), compare the names in arithmetic, and
+refuse two axes that have the same name and different lengths. They differ on two points.
+
+- **Arithmetic.** xarray pairs the axes by name, in whatever order they are, as the toy does. PyTorch and
+  NamedDims.jl still pair them by position, and stop with an error when a pair has two different names (an axis without a name goes with any).
+- **Where the names are.** NamedDims.jl puts them in the *type* (`NamedDimsArray{(:x, :y, :z)}`), so Julia's
+  compiler resolves them and the layer costs nothing when the program runs. xarray and PyTorch
+  keep them as values.
 """, nkReference, "What the references agree on")
 
 nbText: """
@@ -259,7 +262,7 @@ nbText: &"""
 Lines of code are not effort, and a count says nothing about how hard each line was. But the
 proportion is plain: the names are one line in {namesShare} of the whole.
 
-## Zarr is a description, chunks, and three kinds of edges
+## Zarr is a description and chunks, with codecs and stores around them
 
 A Zarr array on a disk is a folder. To see what is in it, the toy writes one: six days by
 four cities, in chunks of three days by two cities.
@@ -285,7 +288,8 @@ nbText: """
 The shape, the type, the shape of a chunk, how a chunk's file is named, what to put where
 nothing was written, and `codecs`: the steps that turn a chunk in memory into the bytes of
 its file. Here there is one step, "write the numbers as they are, little end first". Reading
-is the same in reverse, and a question that touches few chunks opens few files. All six days
+is the same in reverse, and a question that touches few chunks opens few files. To find them, `read` divides the first and the last position it is asked for by the length
+of a chunk, along each axis: days 0 to 5 are in the chunks 0 and 1, and city 3 is in chunk 1. Its two lists are those positions, both included. All six days
 of the last city:
 """
 
@@ -305,13 +309,13 @@ as `{answer("check_zarr.txt", "dimension names it sees")}`.
 
 So the core of Zarr is {codeLines("zarrtoy.nim")} lines of Nim. The other direction shows
 what is missing. The same array, written by zarr-python with its defaults, has these codecs:
-`{answer("check_zarr.txt", "codecs zarr-python writes by default")}`. The toy stops at the
-second one. The edges are of three kinds.
+`{answer("check_zarr.txt", "codecs zarr-python writes by default")}`. The toy cannot read this
+store, because it does not know the second one, a compressor. What lies around the core is of three kinds.
 
 **Codecs.** An ordinary store is compressed, and to read it a library must decompress. The
 specification names a few codecs that every implementation should have (`gzip`, `blosc`,
-a checksum, a transpose, and sharding, below), and zarr-python's default is `zstd`. Each is a
-C library with years of work in it. Zarr.jl shows the split well, since it is now several
+a checksum, a transpose, and sharding, below), and zarr-python's default is `zstd`. Each of the
+compressors is a C library with years of work in it. Zarr.jl, Zarr's package for Julia, shows the split well, since it is now several
 packages in one repository: the core is {size("Zarr.jl", "ZarrCore")} lines, and each
 compressor is a package of about a hundred lines
 ({zarrJlCodecs.mapIt(it & " " & size("Zarr.jl", it)).join(", ")}) that binds a C library.
@@ -356,7 +360,7 @@ Three different things are called lazy loading, and they cost very differently.
    design page calls these its "lazy indexing classes".
 3. **Remember the computation.** `ds.temperature.mean("time")` on an array larger than
    memory needs something that computes chunk by chunk and never holds the whole. In Python
-   that is Dask, a library of its own, and it is by far the largest of the three.
+   that is Dask, a library of its own, and it is by far the largest piece of work of the three.
 
 ## What others did with the same pieces
 """
@@ -374,7 +378,7 @@ block:
 
 **PyTorch is the one that put names inside the array.** A tensor got a `names` field in
 version 1.3, and operations learned to accept a name where they took the number of an axis.
-Every operation then needs a rule for the names of its result, and the page kept a list of
+Every operation then needs a rule for the names of its result, and PyTorch's page on named tensors kept a list of
 which ones had it. In the documentation of version
 {answer("web_checks.txt", "pytorch last version with the page")}, many versions later, the
 page still opens with "{answer("web_checks.txt", "pytorch warning there")}" and still says it
@@ -383,7 +387,7 @@ networks are built from. The documentation of the next version has no such page,
 the main branch `torch/_tensor.py` no longer defines `refine_names` and `align_to`. I did not
 find where PyTorch says why.
 
-**Julia has both sizes, as packages.** NamedDims.jl is the names and nothing else: "a
+**Julia has a package for names alone, and one for names with labels.** NamedDims.jl is the names and nothing else: "a
 zero-cost abstraction to add names to the dimensions of an array". DimensionalData.jl is
 names and labels: it describes itself as "a pluggable, generalised version of AxisArrays.jl
 with a cleaner syntax, and additional functionality found in NamedDims.jl", with "similar
@@ -405,10 +409,10 @@ container that should be able to hold any conforming array.
 """
 
 nbNote(&"""
-Three things come back in every row.
+Three things come back in these projects.
 
-1. **Names live in a wrapper.** Where they were put in the array itself, every operation of
-   the library had to be taught, and it never finished.
+1. **Names live in a wrapper.** PyTorch put them in the array itself, so every operation of
+   the library had to be taught about names, and that work never finished.
 2. **Names and labels are two sizes.** Even xarray wants the first without the second.
 3. **Zarr is a library beside the array library**, split into a core, codecs and stores. It
    gives back an ordinary array.
@@ -420,22 +424,23 @@ nbText: &"""
 Three decisions already taken make both layers cheaper here than in the languages above.
 
 **One `Array` type, so a wrapper is written once.** In narry the type of the elements and
-the backend are values (decisions [0011, 0015 and 0018](../../decisions/)). A wrapper is then
+the backend (the part of narry that holds an array's numbers and works on them) are values: a program reads them from the array while it runs, and they are not part of its type
+(decisions [0011, 0015 and 0018](../../decisions/); a decision is a numbered record of a choice). A wrapper is then
 an object with an `Array` and a list of names, with no type parameters. It works on every
-backend the day it is written, and names as values fit: narry would be on xarray's side
-of the one point where the references differ, not on NamedDims.jl's.
+backend the day it is written. Names as values fit this design too: narry would keep them as xarray
+does, and not in the type as NamedDims.jl does.
 
 **The standard already has what a names layer calls.** The toy above turns a name into a
 number and then does four things: reduces along an axis, reorders axes, adds an axis of
 length one, and lets arithmetic repeat it. In the standard those are functions that take the
-number of an axis. On the [coverage map](../../coverage/) today:
+number of an axis. The [coverage map](../../coverage/), narry's list of the standard's functions, says today:
 
 | What the layer needs | The standard's function | In narry |
 | --- | --- | --- |
-| reduce along an axis | `sum`, `mean` and the others, with `axis` | {statusOf("mean")} |
-| put the axes in an order | `permute_dims` | {statusOf("permute_dims")} |
-| add an axis of length one | `expand_dims` | {statusOf("expand_dims")} |
-| pick positions along an axis | `take` | {statusOf("take")} |
+| reduce along an axis | `sum`, `mean` and the others, with `axis` | planned |
+| put the axes in an order | `permute_dims` | planned |
+| add an axis of length one | `expand_dims` | planned |
+| pick positions along an axis | `take` | planned |
 | repeat along the new axis | broadcasting in `subtract` and the rest | planned, with the CPU backend |
 
 Nothing new is asked of `Array`. A names layer written with only these is also a test of the
@@ -444,15 +449,15 @@ alone? [Where arrays are used](../where-arrays-are-used/#who-speaks-the-standard
 containers are the next adopters of the standard in Python.
 
 **The types already match.** A Zarr reader turns the bytes of a chunk into an array, so the
-two must agree on what a `float32` is. Zarr's format 3 names {zarrTypes.len - 1} types and a
-raw one; narry has the {ours.len} of the standard. All {oursInZarr.len} of ours are among
+two must agree on what a `float32` is. Zarr's format 3 names {zarrTypes.len - 1} types, and a
+raw one for bytes that it does not interpret; narry has the {ours.len} of the standard. All {oursInZarr.len} of ours are among
 Zarr's, with the same names (compared when this page is built). Zarr has
 {onlyZarrNames} besides.
 
 What a Zarr reader needs from narry is one thing: an array made from bytes that already
-exist, a type and a shape, without copying them. The roadmap's step on the C ABI is where
-the array's memory becomes an interface, and *Where arrays are used* asked for the same
-thing for another reason (its point 5).
+exist, a type and a shape, without copying them. The roadmap has a step, *The backend behind a C ABI*, that puts C functions
+between narry and the code that holds an array's numbers. That step has to say how an array's memory is described to other code, and [Where arrays are used](../where-arrays-are-used/) asked for the same
+thing for another reason (its point 5): other libraries can accept a Nim array only if their C code can read its bytes.
 """
 
 nbMermaid """
@@ -496,7 +501,7 @@ to be a package of its own.
   It can start when *The first thirty functions* is done.
 - *A real weather store*: read a published Zarr store of weather data into narry arrays.
   It can start when the CPU backend is done, and it tells us what "an array from bytes" must
-  look like before the C ABI step fixes it.
+  look like before the C ABI step settles it.
 
 After the two quests we know from our own code whether either deserves to become a package.
 Cost: two posts, when their time comes.
@@ -505,13 +510,13 @@ Cost: two posts, when their time comes.
 `axis` also takes a name. It is the most convenient for a user, and the closest to what
 Pietro felt reading the weather example. It is also PyTorch's road: every function of the
 standard needs a rule for the names of its result, the interface is no longer the
-standard's, and the one project that tried did not finish. Cost: a rule and tests for each of
+standard's, and in the one project that tried, PyTorch, the names were still a prototype when they went away. Cost: a rule and tests for each of
 the standard's functions, for as long as the library grows.
 
 **C. A names module in narry now.** Like A, but the layer is built at once as
 `narry/named`, shipped and documented with the library. It gets names to users sooner.
-But it is designed before the functions it stands on exist, and Pietro's own words in
-decision 0015 apply: "no need for generality before making things work in specific cases". Cost: one build step now, and probably a rewrite.
+But it would be designed before the functions it stands on exist in narry, and Pietro's own words in
+decision 0015, on how much to plan ahead, apply: "no need for generality before making things work in specific cases". Cost: one build step now, and probably a rewrite.
 
 **D. A small xarray and a Zarr package, as projects of their own.** The full thing: labels,
 datasets, compressed stores in the cloud. This is what makes Nim usable for weather and
@@ -527,7 +532,7 @@ test the library, and it leaves B, C and D open with better information. The dec
 
 A second, smaller question inside A: should the names layer use run-time names only (as
 xarray and this post's toy), or try names in the type as NamedDims.jl does? My view is
-run-time only, as the dtype and the backend are. The side quest can try the other in a fold.
+run-time only, as the dtype and the backend are. The side quest can try names in the type as an aside, in a closed section of its post.
 
 **Pietro's answer** (24 December 2026): option A, "Keep out, try as side quests". Decision
 [0024](../../decisions/) is accepted, and the two quests are on the
@@ -558,12 +563,12 @@ nbText: &"""
 
 ## What this changes for narry
 
-1. **Nothing in `src/`.** `Array` gets no names, no labels and no storage. Proposed as
-   decision 0024, which waits for Pietro.
+1. **Nothing in `src/`.** `Array` gets no names, no labels and no storage. This is
+   decision 0024, which Pietro accepted on the day of this post.
 2. **The side quest *Axes with names* has a sharper task** on the roadmap: the layer on the
    real `Array`, with the standard's functions only, and what was missing.
 3. **A new planned side quest, *A real weather store***, after the CPU backend.
-4. **The C ABI step has a second customer.** An array from existing bytes, without a copy,
+4. **The C ABI step has a second use.** An array from existing bytes, without a copy,
    is what a Zarr reader needs, besides what *Where arrays are used* found. Its roadmap entry
    says so now.
 5. **`dimension_names` is the bridge.** If both quests are done, the store's names become

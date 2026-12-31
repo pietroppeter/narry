@@ -1,4 +1,4 @@
-## devlog: 24 Dec 2026 A build.1 | One array, two backends | The step The concepts: an array is one type that carries its dtype and its backend as values, the concepts check the backends inside the library, and two measurements say what that costs.
+## devlog: 24 Dec 2026 A build.1 | One array, two backends | The step The concepts, narry's first array: an array is one type that carries its dtype and its backend as values, the concepts check the backends inside the library, and two measurements say what that costs.
 ## kind: build
 import std/[strutils, strformat, json, os, tables]
 import nimib
@@ -6,8 +6,7 @@ import tabelline, tabelline/nimib
 import ../blocks
 import narry
 import narry/concepts
-import ../../tools/[difftest, referee]
-import ../../reference/values/index
+import ../../tools/difftest
 
 nbInit
 nb.usePost()
@@ -18,11 +17,16 @@ let here = docsDir / "devlog" / "data" / "one_array_two_backends"
 let measured = parseFile(here / "measurements.json")
 
 # the conformance test, run when the page is built
+# as it is today: it must still pass, and what the text says of it is in `thatDay`
 let promotionTally = promotion(true)
 var backendTallies: seq[(string, Tally)]
 for b in Backend: backendTallies.add (name(b), conformance(b, true))
 doAssert promotionTally.errors == 0
 for bt in backendTallies: doAssert bt[1].errors == 0, bt[0]
+
+# what the conformance test printed on 24 December 2026 (run again at commit 4a1824d), the same for both backends;
+# the additions of two dtypes among the cases, and the entries of the coverage map that were `started` that day
+let thatDay = (functions: 22, cases: 165, values: 16404, mixedCases: 51, startedEntries: 29)
 
 # the ladder: nanoseconds per call, by target, size and variant
 var ladder: Table[string, float]
@@ -43,17 +47,6 @@ proc percentMore(compiler, field: string): string =
   $int((a / b - 1.0) * 100.0 + 0.5)
 let nFunctions = measured["compile"][0]["functions"].getInt
 
-# the cases added for this step: an addition of two different dtypes
-var mixedCases = 0
-for item in referenceValues():
-  if item[0] == "add":
-    for c in parseReference(item[1]).cases:
-      if c.label.startsWith("mixed/"): inc mixedCases
-doAssert mixedCases > 0
-var startedEntries = 0
-for f in parseFile(docsDir / "data" / "coverage.json")["functions"]:
-  if f["status"].getStr == "started": inc startedEntries
-
 var elementwiseInStandard = 0
 for f in parseFile(docsDir / "data" / "coverage.json")["functions"]:
   if f["section"].getStr == "Elementwise": inc elementwiseInStandard
@@ -66,12 +59,17 @@ for a in DType:
     if not ok: inc refused
 
 nbText: &"""
+narry is our array library for Nim, for programs like the ones people write with NumPy. Its functions are those of the Array API standard, the list of functions and rules
+that array libraries in Python agree on. The numbers of an array may one day be in the computer's memory, on a graphics card, or in an array of Arraymancer (an older array
+library for Nim), and a program should not have to be written again for each. So narry has several backends.
+
 Yesterday the roadmap said that an array would be *a set of concepts that a backend satisfies*,
-with every function generic over them. This morning Pietro decided three things that change
+with every function generic over them. A backend is the part of the library that holds an array's numbers and does the arithmetic, and a
+concept is a list of procedures that a type must have. This morning Pietro, narry's author, decided three things that change
 that: the element type is a value, the dtype ([decision 0011](../../decisions/)); the backend
-is a value too, chosen when the program runs, from a closed set, reached directly
+is a value too, chosen when the program runs, from a closed set (only narry can add one), and reached directly, without a table of functions
 ([decision 0015](../../decisions/)); and this step measures what that costs
-([decision 0016](../../decisions/)). This post is the step: the first array of narry,
+([decision 0016](../../decisions/)). This post is the step *The concepts*: the first array of narry,
 small and on toy backends, built to find out what the concepts become.
 
 ## The findings, first
@@ -80,24 +78,24 @@ small and on toy backends, built to find out what the concepts become.
   print. The same program runs on two backends without a generic anywhere in it.
 - **The concepts stay, and move inside.** They no longer describe what a user's function
   accepts. They describe what a backend must have, and the compiler checks it, on Nim 2 and on
-  Nimony. A user's program never names one.
-- **Two toy backends pass one conformance test**: {backendTallies[0][1].casesCompared} cases of
-  the referee each, {backendTallies[0][1].values} values, on Nim, on Nimony and on JavaScript,
+  Nimony, the new Nim compiler. A user's program never names one.
+- **Two toy backends pass one conformance test**, which compares narry's answers with NumPy's: {thatDay.cases} cases of
+  the referee (our stored answers of NumPy) each, {thatDay.values} values, on Nim, on Nimony and on JavaScript,
   and the promotion table agrees with NumPy on {promotionTally.casesCompared} pairs of dtypes
   ({refused} are refused on purpose).
 - **Choosing at run time is cheap on C.** Adding two arrays of four numbers costs
   {nsText(ns("c", 4, 1))} with nothing chosen at run time, {nsText(ns("c", 4, 3))} with the dtype
   and the backend chosen, and {nsText(ns("c", 4, 4))} through a table of functions. On 10000
   numbers the difference between reaching directly and through a table is gone.
-- **It is not cheap on JavaScript, for another reason**: Nim's JavaScript backend copies an
-  object that is returned inside another object. That is a finding for the next step, not
+- **It is not cheap on JavaScript, for another reason**: in the JavaScript that the Nim compiler writes, an
+  object that is returned inside another object is copied, with all its numbers. That is a finding for the next step, not
   against the decision.
 - **Generic over the backend compiles slower even with toy backends**: {percentMore("nim", "clean_s")}%
   more on Nim and {percentMore("nimony", "clean_s")}% more on Nimony, for a program of
   {nFunctions} small functions.
 - **An error is where the two compilers differ most.** On Nimony a function that can raise
   must be marked, and so must every caller. What a failure does was a question for Pietro,
-  below, and he answered it: raise on both, with a switch for the other way.
+  below, and he answered it: raise on both, with a switch that stops the program instead.
 
 ## What an array is now
 
@@ -121,7 +119,8 @@ dtypes when it runs, finds the dtype that holds both (a `float64`, NumPy's answe
 and adds.
 
 The second value an array carries is its backend: the part of the library that holds the
-numbers and does the arithmetic. There are two today, and both are toys.
+numbers and does the arithmetic. There are two today, and both are toys. (One of them, `toy`, was replaced later the same day by `cpu`.
+The examples run again whenever this page is built, so they print `cpu`. Two examples about the other backend, `tape`, are kept here with what they printed that day, because `tape` has changed since.)
 """
 
 nbCode:
@@ -137,7 +136,7 @@ names a backend except the line that makes the first array.
 ### The type, as it is written
 
 The code in the grey boxes from here on is copied from the library, with its doc comments
-taken out to keep it short. Each box names its file. This is the array
+taken out to keep it short. It is all Nim, and a `*` after a name means that other modules may use it. Each box names its file. This is the array
 ([`backend.nim`](https://github.com/pietroppeter/narry/blob/main/src/narry/backend.nim)):
 
 ```nim
@@ -186,7 +185,7 @@ NumPy's values already held an array as a dtype, a shape and three wide seqs (`R
 `tools/referee.nim`), because that reads the same on C, on JavaScript and on Nimony with no
 `cast`. `Values` is that with the dtype as an enum. It was not copied from another library.
 
-**What it resembles.** Burn has the same piece in the same place:
+**What it resembles.** Burn, a deep learning library in Rust, has the same piece in the same place:
 [`TensorData`](https://github.com/tracel-ai/burn/blob/main/crates/burn-std/src/data/tensor/base.rs),
 "the values of the tensor (as bytes)", a shape and a dtype. Every Burn backend makes a tensor
 from one and gives one back (`from_data`, `into_data`), and the documentation of `into_data`
@@ -204,7 +203,7 @@ native builds and to the step *The C ABI*, where it is on the reading list.
 **Can it end up on a hot path?** Between two operations, no: `binary` goes from a backend's
 array to a backend's array, and `Values` is crossed only at the edges (making an array from a
 seq, printing, moving to another backend, the tests). Today there are two exceptions, both
-known: the toy *stores* a `Values`, which the reference CPU backend ends; and `item` answers
+known: the toy *stores* a `Values`, and the reference CPU backend, the next step, will not; and `item` answers
 one element as a whole `Values`, which is too heavy for a loop over elements. The second is a
 real weakness of this step's concepts, and it goes on the list of the CPU backend, with the
 question whether `Values` should pack its numbers as Burn does.
@@ -260,11 +259,11 @@ A *concept* in Nim is a list of things a type must be able to do. A function can
 "any type that can do these", instead of one type by name. The plan was to describe an array
 that way, and to write `add`, `sqrt` and the rest for any type that fits. Then the compiler
 makes a copy of each function for each backend, and the backend becomes part of the type of
-every array and of every function that takes one. That is what Burn, a Rust library, undid in
-October, and what decision 0015 does not do.
+every array and of every function that takes one. Burn was built that way and gave it up in
+October, because it "tied application code to a large dependency chain during compilation": programs were slow to build. Decision 0015 avoids it.
 
 So what are the concepts for, if a user's function takes an `Array` and nothing else? They
-moved one floor down. Each backend has an array type of its own, which a user never sees, and
+moved one floor down, inside the library. Each backend has an array type of its own, which a user never sees, and
 the concepts say what that type must have:
 """
 
@@ -278,7 +277,7 @@ nbCode:
 
 nbText: """
 That is `Stored`: every backend's array says what it holds, and numbers can be put in and
-taken out. `Self` is the type being checked. There are two more, one per capability, and this
+taken out. `Self` is the type being checked, and `var` says that the procedure may change it. There are two more, one per capability, and this
 is the whole of [`concepts.nim`](https://github.com/pietroppeter/narry/blob/main/src/narry/concepts.nim):
 
 ```nim
@@ -353,7 +352,7 @@ proc item*(a: Array; index: seq[int]): Values {.canFail.} =
 
 That `case` is "reached directly, without a function table" of decision 0015: the compiler
 sees which procedure each branch calls, and can inline it. And it is where "closed" shows: a
-third backend makes every such `case` incomplete, and the compiler lists them. In `item`, the
+third backend makes every such `case` incomplete, and the compiler lists them, so none can be forgotten. In `item`, the
 tape has no branch that calls it, because the tape is not `Indexed`; writing
 `itemOn(a.tape, index)` there would not compile.
 
@@ -374,7 +373,7 @@ proc `+`*(x1, x2: Array): Array {.canFail.} =
   result = add(x1, x2)
 ```
 
-`apply` finds the dtype that holds both (`resultType`, the next section's table), converts
+`apply` finds the dtype that holds both (`resultType`, the table [above](#what-two-dtypes-become)), converts
 each argument to it, and asks the backend for one operation. The other elementwise functions
 are the same two lines with another name from the enum.
 """
@@ -430,7 +429,7 @@ three lists, each for a different reader.
 | the elementwise operations there are | two enums, and `supports` (`ops.nim`) | the functions and the backends | a `case` over an enum must name every value, or it does not compile |
 | what a backend must provide | the three concepts (`concepts.nim`) | `backend.nim` | the compiler |
 
-The second one is a list a program can read while it runs, which a concept never was:
+The second one is a list a program can read while it runs, which a concept never was. (Today's library prints it here, so it is longer than the two enums above, which had 11 names each.)
 """
 
 nbCode:
@@ -462,23 +461,37 @@ proc supports*(op: UnaryOp; d: DType): bool =
   `case` in `backend.nim` has a branch that fails with a message, and `has` answers first.
 - *One operation of an enum* (a backend whose loop forgot `uCos`): if its `case` has no
   `else`, it does not compile. The toy's kernels do have an `else` in places (an operation
-  that floats do not have answers 0 there, and `supports` refuses it first), so there the
-  net is the conformance test, which runs every operation on every backend against NumPy.
+  that floats do not have answers 0 there, and `supports` refuses it first), so there a forgotten operation is
+  caught by the conformance test, which runs every operation on every backend against NumPy.
   That is the weakest of the three checks, and a reason to write the reference backend's
   loops without `else`.
 """
 
-nbCode:
-  let onTape = asarray(@[1.0, 2.0], dtFloat64, bkTape)
-  echo "ask first: ", has(bkTape, capIndexed)
-  try:
-    discard item(onTape, @[0])
-  except ArrayError as e:
-    echo e.msg
-  try:
-    discard sqrt(asarray(@[1, 2], dtInt32))
-  except ArrayError as e:
-    echo e.msg
+# not run: the tape is indexed today. The output is that of commit 4a1824d
+nbText: """
+Here a program asks the tape for an element, and then for an operation that integers do not have:
+
+```nim
+let onTape = asarray(@[1.0, 2.0], dtFloat64, bkTape)
+echo "ask first: ", has(bkTape, capIndexed)
+try:
+  discard item(onTape, @[0])
+except ArrayError as e:
+  echo e.msg
+try:
+  discard sqrt(asarray(@[1, 2], dtInt32))
+except ArrayError as e:
+  echo e.msg
+```
+
+It printed, that day:
+
+```text
+ask first: false
+the backend tape has no indexing: read its values first
+sqrt is not here for int32
+```
+"""
 
 nbText: &"""
 **What a new operation costs.** For an elementwise one, say `tan`: its cases from NumPy
@@ -535,7 +548,7 @@ answers at once, the other answers later.
 
 **Why it exists.** Something has to give NumPy's answers today, so that the referee has
 values to compare and the functions have something to run on. The reference CPU backend will
-do that properly (typed buffers, views, broadcasting) and is a step of its own. Until then the
+do that properly (numbers stored at their real width, slices that share the numbers of their array, shapes that stretch to fit each other) and is a step of its own. Until then the
 toy does it in the plainest way there is, and the next step replaces it. (It did, the same
 day: [The reference CPU backend](../the-reference-cpu-backend/). The code below is the toy as
 it was; on this page the examples that named it now name the default backend.)
@@ -588,8 +601,8 @@ Those are the nine procedures of the three concepts, by name, and each is one li
   hold exactly, such as 0.1. The toy rounds it on the way in (to 64 bits and back to 32), so
   that what it holds is always a real `float32`. NumPy does the same when it makes an array.
 - `unary`, `binary`, `astype` each call one procedure of `kernels.nim` and wrap the answer.
-  A new array is made every time: nothing is changed in place, which is decision 0014 for
-  free.
+  A new array is made every time: nothing is changed in place, so decision 0014 (narry's functions never change
+  their arguments) comes for free.
 - `item` and `setItem` turn an index such as `[1, 2]` into a position in the flat seq
   (`flatIndex`) and read or write there. `setItem` is the only procedure that changes an
   array, and it takes a `var`.
@@ -629,7 +642,7 @@ proc unaryValues*(op: UnaryOp; x: Values): Values {.canFail.} =
 ```
 
 It refuses what the operation is not defined for (a square root of integers), then picks one
-loop by the kind of dtype, and in the loop calls a procedure for one number. For floats that
+loop by the kind of dtype, and in the loop calls a procedure for one number. (`toSingle` rounds to a `float32`, and `truth` makes a 1 or a 0 of a condition.) For floats that
 procedure is this, and the ones for integers wrap around at the dtype's width (`nbits`), as
 NumPy's integers do:
 
@@ -776,7 +789,7 @@ that much (`offset`). The new step reads the last step of each part. `resultDTyp
 This is the wasteful part: `t * t + t` holds the numbers of `t` three times, because each
 array carries its whole tape by value. A real tracer keeps one shared tape and hands out
 positions on it. That needs a shared, growing structure behind a reference (or a global,
-which Nimony refuses without synchronisation, see below), and nothing the tape is here to
+which Nimony refuses unless access to it is synchronised between threads, see below), and nothing the tape is here to
 prove needs it. Copying keeps an array a plain value, so `b = a` and passing arrays around
 cannot go wrong.
 
@@ -809,20 +822,37 @@ steps has no good meaning before the tape has run, so the tape does not pretend:
 `Indexed`, `has(bkTape, capIndexed)` says so, and `backend.nim` answers with a message.
 """
 
-nbCode:
-  let t = asarray(@[1.0, 2.0, 3.0], dtFloat64, bkTape)
-  let u = t * t + t                     # recorded, not computed
-  echo name(dtype(u)), " ", shapeText(shape(u))   # known without running
-  echo u                                # reading the numbers runs the tape
-  echo "default indexed: ", has(defaultBackend, capIndexed), ", tape indexed: ", has(bkTape, capIndexed)
-  echo "an element of the tape fails: ", fails(item(u, @[0]))
-  echo "two backends in one call fail: ", fails(u + asarray(@[1.0, 2.0, 3.0]))
-  echo "moved first, it works: ", to(u, defaultBackend) + asarray(@[1.0, 2.0, 3.0])
+# not run, as above: the output is that of commit 4a1824d
+nbText: """
+`fails` answers whether a call fails:
+
+```nim
+let t = asarray(@[1.0, 2.0, 3.0], dtFloat64, bkTape)
+let u = t * t + t                     # recorded, not computed
+echo name(dtype(u)), " ", shapeText(shape(u))   # known without running
+echo u                                # reading the numbers runs the tape
+echo "toy indexed: ", has(bkToy, capIndexed), ", tape indexed: ", has(bkTape, capIndexed)
+echo "an element of the tape fails: ", fails(item(u, @[0]))
+echo "two backends in one call fail: ", fails(u + asarray(@[1.0, 2.0, 3.0]))
+echo "moved first, it works: ", to(u, bkToy) + asarray(@[1.0, 2.0, 3.0])
+```
+
+It printed, that day:
+
+```text
+float64 (3)
+[2.0, 6.0, 12.0]
+toy indexed: true, tape indexed: false
+an element of the tape fails: true
+two backends in one call fail: true
+moved first, it works: [3.0, 8.0, 15.0]
+```
+"""
 
 nbText: &"""
-The last three lines are what decision 0015 warned about: mistakes that a type parameter
+The two calls that fail are what decision 0015 warned about: mistakes that a type parameter
 would have caught when compiling are now found when the program runs. Each has a message that
-names the backend, a test, and a way to ask first (`has`).
+names the backend, a test, and a way to ask first (`has` for the first, `backend` for the second).
 
 ### What a third backend would take
 
@@ -837,7 +867,8 @@ program do not change.
 against the referee's values. It is `tools/conformance.nim`, and it replaces what the referee
 compared until today (Nim's own arithmetic, one number at a time). For each backend it takes
 each case NumPy answered, makes arrays on that backend, calls the library, and compares the
-dtype, the shape and every value. It ran when this page was built:
+dtype, the shape and every value. It runs again whenever this page is built, on the backends of today, and must still pass. This is what it found that day,
+on the 22 elementwise functions there were:
 """
 
 block:
@@ -845,9 +876,8 @@ block:
     backend: string
     functions, cases, values, errors: int
   var rows: seq[Row]
-  for bt in backendTallies:
-    rows.add Row(backend: "`" & bt[0] & "`", functions: bt[1].compared, cases: bt[1].casesCompared,
-                 values: bt[1].values, errors: bt[1].errors)
+  for name in ["toy", "tape"]:
+    rows.add Row(backend: "`" & name & "`", functions: thatDay.functions, cases: thatDay.cases, values: thatDay.values, errors: 0)
   let t = tabella(rows):
     colsLabel {"functions": "functions compared", "cases": "cases", "values": "values", "errors": "errors"}
     fmtMarkdown "backend"
@@ -855,7 +885,7 @@ block:
   nbTable t
 
 nbText: &"""
-Among the cases are {mixedCases} that were added for this step
+Among the cases are {thatDay.mixedCases} that were added for this step
 before the code, as the rules ask: an addition of every two real dtypes that may meet, so that
 promotion is checked with values and not only with names. `sum` has cases and no function yet.
 The same numbers come out on Nimony and on JavaScript, where the tests run it too
@@ -871,7 +901,7 @@ On Nim 2 any procedure may raise an exception, and whoever called it may catch i
 a routine that can raise must say so with a pragma, `raises`, and so must every routine that
 calls it, up to the one that catches it. Since `a + b` can fail on two shapes, that would mark
 every function of the library, and every function of a user's program that adds two arrays.
-Nimony does not do that to itself: an index out of range stops the program.
+Nimony does not do that to itself: an index out of range raises nothing, and stops the program.
 
 So the step first chose this, in one small module (`src/narry/compat/failing.nim`): every
 failure goes through one procedure, `fail`. On Nim 2 it raised `ArrayError`, which can be
@@ -945,12 +975,12 @@ error, hundreds of times (`pytest.raises`). Those errors come mostly from scikit
 checks of its input, which a port can write as questions asked first. The policy is one
 procedure, so changing it later touches one module.
 
-**Pietro's answer** (24 December 2026): raise on both, as yammy does, because narry should
+**Pietro's answer** (24 December 2026): raise on both, as yammy (his YAML library, which also compiles on both) does, because narry should
 feel familiar to a Python user; and make it easy to revert, or better, let the user pick.
 [Decision 0019](../../decisions/) is accepted that way. A failure raises `ArrayError` on Nim
 2 and on Nimony, with its message. A program built with `-d:narryStop` gets answer 3
 instead. On Nimony, a procedure of yours that computes with arrays is marked
-`{{.raises: ArrayError.}}`, or the program uses the switch: an unmarked one does not compile.
+`{.raises: ArrayError.}`, or the program uses the switch: an unmarked one does not compile.
 Checked on the three targets, and on Nimony both ways.
 """, nkQuestion, "For Pietro: what does a failure do?")
 
@@ -959,11 +989,11 @@ nbText: &"""
 
 [Decision 0016](../../decisions/) asked for two numbers, measured once. Both are in
 `docs/devlog/data/one_array_two_backends/`, with the program that made them (`measure.py`).
-They come from a small cloud machine: read the ratios.
+They were taken once, on that day, on a small cloud machine: read the ratios.
 
 ### Reaching a backend
 
-One addition of two `float64` arrays, written five ways, each adding one thing to the one
+One addition of two `float64` arrays, written five ways, like the rungs of a ladder: each adds one thing to the one
 before (`ladder.nim.in`):
 
 1. a loop over two `seq[float]`: nothing is chosen when the program runs;
@@ -972,7 +1002,22 @@ before (`ladder.nim.in`):
 4. the same, through a table of functions, which is what an open set of backends would need;
 5. the library as it is today, on the toy backend.
 
-On four numbers, where finding the backend is the largest share:
+The first four are not narry: they are in a small program written only to be timed. Rungs 3 and 4 differ in how they reach the addition of a backend, which here has two that are the same
+(`Arr` is the program's array, `Typed` the numbers with their dtype, and `addTyped` is rung 2):
+
+```nim
+proc addDirect(a, b: Arr): Arr =                          # rung 3
+  assert a.bk == b.bk
+  case a.bk
+  of mbOne: result = Arr(bk: mbOne, one: addTyped(a.one, b.one))
+  of mbTwo: result = Arr(bk: mbTwo, two: addTyped(a.two, b.two))
+
+proc addThroughTable(tables: seq[Table]; a, b: Arr): Arr = # rung 4
+  assert a.bk == b.bk
+  result = tables[ord(a.bk)].add(a, b)
+```
+
+On four numbers, where finding the backend is the largest share (time per call, so less is better):
 """
 
 proc ladderTable(n: int) =
@@ -997,10 +1042,11 @@ ladderTable(10000)
 nbText: &"""
 What the two tables say:
 
-- **On C, the two choices cost a few nanoseconds per call**: from {nsText(ns("c", 4, 1))} to
+- **On C, the two choices cost a few nanoseconds per call on four numbers**: from {nsText(ns("c", 4, 1))} to
   {nsText(ns("c", 4, 3))} on Nim 2 and from {nsText(ns("nimony", 4, 1))} to
   {nsText(ns("nimony", 4, 3))} on Nimony. Most of a call on a tiny array is making the seq for
-  the answer, not choosing.
+  the answer, not choosing. On 10000 numbers Nimony shows no cost. On Nim 2 rung 2 is {times(ns("c", 10000, 2), ns("c", 10000, 1))} times slower than
+  rung 1. A choice made once per call takes nanoseconds and cannot explain two microseconds, and we did not look for what does.
 - **A table of functions costs about {int(ns("c", 4, 4) - ns("c", 4, 3) + 0.5)} ns more per call**
   than reaching directly on Nim 2, and about {int(ns("nimony", 4, 4) - ns("nimony", 4, 3) + 0.5)} ns
   on Nimony. On 10000 numbers it cannot be seen. So decision 0015 is the faster of the two
@@ -1009,15 +1055,16 @@ What the two tables say:
   It keeps every number in a wide form and decides what to do for each element. That is the
   difference between rung 5 and rung 2, and it is the reference backend's job to close it:
   choose the loop from the dtype once per call.
-- **On JavaScript each wrapper doubles the time, even on 10000 numbers.** That is not the
-  cost of choosing. The JavaScript that Nim writes for rung 3 ends with a call to `nimCopy`:
+- **On JavaScript each choice makes the call much slower, even on 10000 numbers**: rung 2 takes {times(ns("js", 10000, 2), ns("js", 10000, 1))} times as long as rung 1, rung 3
+  {times(ns("js", 10000, 3), ns("js", 10000, 2))} times as long as rung 2, and rung 4 {times(ns("js", 10000, 4), ns("js", 10000, 3))} times as long as rung 3. That is not the
+  cost of choosing. We looked at rung 3: the JavaScript that Nim writes for it ends with a call to `nimCopy`:
   an object returned inside another object is copied, and its seq with it. On C the same
   code moves the object. An array that keeps its numbers by value inside `Array` is copied at
   every operation in a browser.
 """
 
 nbNote("""
-The fix for JavaScript is the same thing [decision 0014](../../decisions/) needs for sharing:
+The fix for JavaScript is the same thing [decision 0014](../../decisions/) needs, because it also says that after `b = a` both names share the same numbers:
 the numbers sit behind a `ref`, and what is copied is the reference. The roadmap's next step
 now says so. It was not tried here.
 """, nkNim, "For the reference backend")
@@ -1048,7 +1095,7 @@ block:
 
 nbText: &"""
 The generic program takes {percentMore("nim", "clean_s")}% longer on Nim 2 and
-{percentMore("nimony", "clean_s")}% longer on Nimony. That is far from Burn's "up to 15×", and
+{percentMore("nimony", "clean_s")}% longer on Nimony. That is far from Burn, whose rebuilds became "up to 15× faster" when the backend left the type, and
 it should be: Burn's backends are large and ours are two toys, so each copy the compiler
 makes of a function is tiny. The direction is the one Burn reported, and the gap grows with
 the size of a backend and with the number of backends a program uses. It does not contradict
@@ -1059,7 +1106,7 @@ nbText: """
 ## An open set at the same price?
 
 Pietro read the code above and asked, the same day: can the set of backends be open, with no
-indirect call, by registering a backend through metaprogramming? I tried it, on a small copy
+indirect call, by registering a backend through metaprogramming (code that writes code, when the program is compiled)? I, the coding agent who built this step, tried it, on a small copy
 of the design (`docs/devlog/data/one_array_two_backends/open/`, with a `run.sh`). The answer
 is yes, on the three targets, with one condition.
 
@@ -1142,7 +1189,7 @@ Should the set of backends be opened this way?
 
 1. **Later, as a step of its own**, after the reference CPU backend: this step merges with the
    closed set, and the roadmap gets a step *An open set of backends* that carries the
-   prototype into the library. Until a second real backend exists there is nothing to
+   prototype into the library. Until there is a second backend that is not a toy, there is nothing to
    register.
 2. **Now**, in this step, before it merges.
 3. **Keep the set closed**, and the prototype as a record that the door opens cheaply.
@@ -1164,7 +1211,7 @@ code:
 | raising an error | any procedure may | the routine and all its callers are marked |
 | `quit` | in `system` | in `std/syncio` |
 | a template | may use a variable it was not given, and take a field's name | is checked when declared: give it everything |
-| a procedure that reads a global variable | accepted | refused without synchronisation |
+| a procedure that reads a global variable | accepted | refused without synchronisation between threads |
 | an object with a variant part | works | works |
 
 The fourth matters for a later day: a registry where backends from other packages sign up is
@@ -1179,8 +1226,8 @@ neither has the list of the section above, which exists only while compiling.
 - Checked: the cause of the JavaScript numbers, by reading the JavaScript that Nim wrote.
 - Checked, on a prototype and not in the library: an open set of backends written by a macro,
   on the three targets, with a backend from outside the library.
-- Not checked: a browser (Node ran the JavaScript); Nimony's own JavaScript backend; a real
-  backend behind the C ABI, which is the step `c-abi`. The measurements were made once, on
+- Not checked: a browser (Node ran the JavaScript); Nimony's own JavaScript backend; a
+  backend compiled apart, as a library that narry calls through a C interface, which is the step `c-abi`. The measurements were made once, on
   one machine.
 - Not here yet, on purpose: broadcasting, views, complex numbers, writes to a read-only array,
   a float converted to an integer. The functions fail with a message when asked.
@@ -1188,8 +1235,8 @@ neither has the list of the section above, which exists only while compiling.
 ## What this changes for narry
 
 - **There is an array.** [The reference](../../api/) lists what it has, each with an example
-  that runs when the site is built, and the [coverage map](../../coverage/) shows {startedEntries}
-  entries of the standard as started.
+  that runs when the site is built, and the [coverage map](../../coverage/) showed {thatDay.startedEntries}
+  entries of the standard as started that day.
 - **[Decision 0018](../../decisions/) is accepted**: one array type over a closed set of
   backends, the concepts as a check on backends, the capabilities, `Values`. It is the shape
   of the public interface, so it waited for Pietro, who accepted it after reading the code.
@@ -1200,7 +1247,7 @@ neither has the list of the section above, which exists only while compiling.
   rung 5), and replace the toy backend while the tape stays, so that there are always two.
 - **The referee compares the library now**, once per backend. A new backend is in when the
   conformance test passes.
-- **AGENTS.md has a section on arrays, dtypes and backends**, and no longer calls narry a
+- **AGENTS.md, the rules for the coding agents that work on narry, has a section on arrays, dtypes and backends**, and no longer calls narry a
   generic interface.
 - The tool that makes the reference had a small fault, found by the first long doc comments:
   it read at most twelve lines of one. Fixed here.

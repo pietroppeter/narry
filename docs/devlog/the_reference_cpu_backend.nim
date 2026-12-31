@@ -34,6 +34,10 @@ doAssert promotionTally.errors == 0 and cpuTally.errors == 0 and tapeTally.error
 let nChains = viewChains.strip.splitLines.len - 1
 doAssert nChains > 1000
 
+# what the conformance test printed on 24 December 2026 (run again at commit d2442ad), and the chains of views of that day:
+# the referee has grown since, and the tape can read an array in another shape now
+let thatDay = (cases: 656, cpu: 632, cpuValues: 20988, tape: 455, tapeLacks: 177, chains: 1096)
+
 proc picture(view: Array; memory: seq[int]): string =
   ## A drawing of a real array. When this post was written the drawing code was the toy's, of
   ## *Pictures of an array*, handed the real shape, strides and offset; since the step *A
@@ -43,12 +47,16 @@ proc picture(view: Array; memory: seq[int]): string =
   draw(view, memory = true, notes = true, style = false)
 
 nbText: &"""
-The step [One array, two backends](../one-array-two-backends/) left narry with one array
-type and two toy backends. The one that computed held its numbers in the library's exchange
-format, could not share them, and knew nothing of views. This step replaces it with the
+The step [One array, two backends](../one-array-two-backends/) left narry, an array library for Nim, with one array
+type and two toy backends. (A *backend* is the part of the library that holds an array's numbers and does the arithmetic.) The one that computed had three limits. It held its numbers in the form in which whole arrays enter and leave a backend, where every number takes 64 bits.
+Two arrays could not share their numbers. And it had no views, arrays that read another array's numbers in place. This step replaces it with the
 **reference CPU backend**: the implementation every other backend will be measured against.
-The tape, the toy that records, stays, so there are still two backends and one conformance
-test for both.
+The tape, the toy that writes the operations down and computes when the numbers are read, stays, so there are still two backends and one conformance
+test for both, which compares their answers with NumPy's.
+
+Everything on this page is narry's own code, in Nim, with only Nim's standard library under it. NumPy gives the answers to compare with, and one rule, for reshaping,
+is ported from its source. The same code has to compile with Nim 2 and with Nimony, the new Nim compiler, and to run in JavaScript, and that explains several choices below. The examples
+ran when the page was built. The times were measured once, on 24 December 2026, on one machine, with JavaScript in Node. We did not time NumPy. The page [Benchmark](../../benchmark/) has the times of today's library, beside NumPy's.
 
 ## The findings, first
 
@@ -56,25 +64,24 @@ test for both.
   real width (an `int8` takes one byte), behind a reference. The array is a shape, strides
   and an offset. A reshape, a slice, a transposition, a flip and a broadcast make a new small
   array on the same buffer and move no number.
-- **It agrees with NumPy** on {cpuTally.casesCompared} cases of the referee
-  ({cpuTally.values} values) and on the shape, strides, offset and sharing of {nChains}
+- **It agrees with NumPy** on {thatDay.cpu} cases of the referee, our stored answers of NumPy
+  ({thatDay.cpuValues} values) and on the shape, strides, offset and sharing of {thatDay.chains}
   chains of views, on Nim 2, on Nimony and on JavaScript. The tape passes
-  {tapeTally.casesCompared} of the same cases and says plainly that it has no views
-  ({tapeTally.lacking} cases).
+  {thatDay.tape} of the same cases. The other {thatDay.tapeLacks} need views, and there it answers with an error that says it has none. They are counted apart, not as passed.
 - **A loop is chosen once per call**, from the dtype and the operation, by templates that
-  write one loop per dtype. On large arrays this is {times(c("add_1000000", "toy"), c("add_1000000", "cpu"))}
+  write one loop per dtype. On a million numbers the new backend is {times(c("add_1000000", "toy"), c("add_1000000", "cpu"))}
   times faster than the toy on C and {times(js("add_1000000", "toy"), js("add_1000000", "cpu"))}
-  times on JavaScript, where it now runs at the speed of a loop written by hand.
-- **A view costs nothing to read.** Adding transposed, reversed or broadcast arrays takes
-  about the same time per element as adding two plain blocks.
+  times on JavaScript, where it now runs at the speed of a loop written by hand. On C, at ten thousand numbers, the two take about the same time.
+- **On C a view costs almost nothing to read.** Adding transposed, reversed or broadcast arrays takes
+  about the same time per element as adding two plain blocks. On JavaScript reversed and broadcast arrays take about a third longer.
 - **One element is a `Scalar`**, a number and its dtype, not a whole array of one: reading
   elements one by one is {times(c("read", "toy"), c("read", "scalar"))} times cheaper on C.
-- **Two things got worse or stayed bad, and are written down**: a tiny array is dear (four
-  small objects per array), and integers narrower than 64 bits are slow on JavaScript.
-- **The backend chosen at run time does not block joining two loops into one.** What blocks
-  it is computing at every operator. Measured below, with what Nimony's `avoidtemps` could
+- **Two things got worse or stayed bad, and are written down**: a tiny array is dear (each array is
+  several small pieces of memory), and integers narrower than 64 bits are slow on JavaScript.
+- **The backend chosen at run time does not block joining two loops into one**, as when one loop computes all of `x * y + z`. What blocks
+  it is that every operator computes at once. We measured what joining would gain, and looked at what Nimony's `avoidtemps`, which avoids making a new array for `x * y` before `z` is added, could
   and could not do here.
-- **Four decisions**: read-only is on the numbers (0020, Pietro's), strides count items
+- **Four decisions**: read-only is on the numbers (0020, chosen by Pietro, narry's author), strides count items
   (0021), one element is a `Scalar` (0022), `Array` is a reference (0023). The last three
   are proposed and wait for Pietro, at the end.
 
@@ -159,6 +166,8 @@ type
     readOnly: bool      # this view only: a broadcast view repeats items, so it is not written
 ```
 
+A `case` inside an object makes it a *variant*: which fields it has depends on a value, here the dtype. `Array`, below, is one too.
+
 And this is `Array`, the one type a program sees, in `backend.nim`. It has one branch per
 backend, as decision 0018 said, and is now a reference:
 
@@ -206,7 +215,7 @@ and there are no bytes to count. The side quest
 [Pictures of an array](../pictures-of-an-array/) left this choice to this step, and it is
 [decision 0021](../../decisions/), proposed.
 
-With strides in items, finding an element is one sum, the same for every dtype:
+With strides in items, finding an element is one sum, the same for every dtype. (`{.canFail.}` marks a procedure that can raise an error.)
 
 ```nim
 proc position(a: CpuArray; index: openArray[int]): int {.canFail.} =
@@ -224,13 +233,13 @@ proc position(a: CpuArray; index: openArray[int]): int {.canFail.} =
 ```
 
 What byte strides can do and these cannot: read one half of a complex number, or one field of
-a record, as a view. Complex numbers are not built yet; when they are, that needs its own
+a record, as a view. Such a part starts in the middle of an item, and a stride that counts whole items cannot say so. Complex numbers are not built yet; when they are, that needs its own
 answer. And the step that hands a buffer to C multiplies by the item size, in one place.
 
 ## The views
 
 Each view is a few lines, because each only computes a shape, strides and an offset. A slice
-along one axis, with Python's rules for `start:stop:step`:
+along one axis, with Python's rules for `start:stop:step`. `axisIndex` turns a negative axis into its place, `sliceRange` works out the first item and how many there are, and `unset` stands for a part left out, as in `::2`:
 
 ```nim
 proc slice*(a: CpuArray; axis, start, stop, step: int): CpuArray {.canFail.} =
@@ -313,7 +322,7 @@ the same buffer that way; sometimes none can (after a transposition, the reading
 longer the buffer's order), and then the numbers must be copied. NumPy has an exact rule for
 which, and the side quest *Pictures of an array* had already ported it and checked it. This
 step moved it into the library (`src/narry/reshaping.nim`, a port of a part of NumPy's
-`shape.c`, with its header and its line in `NOTICE`) and uses it:
+`shape.c`, with its header and its line in `NOTICE`) and uses it. In the examples, `fails(...)` and `refuses(...)` say whether an expression or a statement raises an error. In the code, `reshapedStrides` is that rule, `rowStrides` gives the strides of a plain block, and `fresh` makes a new array that is one:
 
 ```nim
 proc reshape*(a: CpuArray; shape: seq[int]; mode: CopyMode): CpuArray {.canFail.} =
@@ -347,7 +356,7 @@ Two ways, because a view can be wrong in two ways. Its **values** are checked by
 this step added cases for `reshape`, `permute_dims`, `matrix_transpose`, `flip`,
 `broadcast_to` and slices to `tools/reference.py`, before any code, as the rule says. Its
 **layout** is checked against NumPy's own: `tools/chains.py` asks NumPy for the shape, the
-strides, the offset and whether the buffer is shared, after each of {nChains} chains of up to
+strides, the offset and whether the buffer is shared, after each of {thatDay.chains} chains of up to
 three views in a row (a slice of a transposition of a reshape, and so on), and
 `tests/test_views.nim` compares every one. A backend that copied where NumPy shares would
 give the right values and fail here.
@@ -355,7 +364,7 @@ give the right values and fail here.
 ### A backend may have no views
 
 The tape records operations and has no buffer to look at until it runs. So views are a
-capability, like indexing was: a fourth concept, `Viewed`, which the CPU backend satisfies
+capability, like indexing was. The library describes each capability with a *concept*, a list of procedures that a backend's array must have. The fourth is `Viewed`, which the CPU backend satisfies
 and the tape does not.
 """
 
@@ -388,6 +397,10 @@ proc reshaped(a: Array; shape: seq[int]; mode: CopyMode): Array {.canFail.} =
   of bkCpu: result = Array(bk: bkCpu, cpu: reshapeOn(a.cpu, shape, mode))
   of bkTape: lacks(a.bk, "views: move the array to another backend first")
 ```
+
+On the day of this post the example below also printed that message, *the backend tape has no views: move the array to another backend first*.
+It runs on the library of today, where the tape can reshape by writing the reshape down as one more operation, so the message is not there any more.
+*Has views* is still false for the tape, because its arrays have no strides and share no memory.
 """
 
 nbCode:
@@ -403,7 +416,7 @@ nbText: """
 ## A loop chosen once per call
 
 This is the part of the backend that took the most care. The toy computed like this: for
-each element, look at the dtype, look at the operation, compute, store wide. The two looks
+each element, look at the dtype, look at the operation, compute, store wide (in 64 bits). The two looks
 cost little on a float, but they are in the way of everything a compiler can do with a loop,
 and every number was held in 8 bytes.
 
@@ -517,7 +530,8 @@ out wherever it is used, with `i`, `j` and `k` (the position in the fresh answer
 A buffer holds numbers at their own width; the arithmetic is written once, wide (on a
 `float64`, an `int64`, a `uint64`), in `kernels.nim`. So a loop must read narrow, compute
 wide, store narrow. *How* to read and store depends on the dtype, and must not be asked for
-every element. A template per family asks once:
+every element. A template per family asks once. The *trio* is the two buffers to read, `x` and `y`, and the one to write, `o`, and
+`{.inject.}` lets the loop use a name that the template defines:
 
 ```nim
 template floatTrio(x, y, o: Buffer; body: untyped) =
@@ -538,7 +552,7 @@ template floatTrio(x, y, o: Buffer; body: untyped) =
 `body` is the loop. It appears twice, once per branch, so it is compiled twice: once reading
 `f32` seqs and rounding to single precision, once reading `f64` seqs. Inside each copy,
 `xget`, `yget` and `oput` are fixed. `signedTrio` and `unsignedTrio` do the same for the four
-signed and four unsigned integers, and also give `nbits`, the width to wrap to.
+signed and four unsigned integers, and also give `nbits`, the width to wrap to: a sum of two `int8` is computed in 64 bits, and `binarySigned` then wraps it around to 8, as NumPy does.
 
 The operation is fixed the same way. The kernel is a `case` over the operation:
 
@@ -597,14 +611,14 @@ that makes a seq of `T` must constrain `T` with a concept that Nim 2 does not ha
 buffer is a variant, so something must still turn a run-time dtype into a type. The templates
 do both jobs in plain code both compilers accept. There was one trap, now on the page
 [Nim 2 and Nimony](../../two-compilers/): Nimony checks a template when it is declared, so a
-template may not use a name that another template injects. That is why the loops are
-written in *procedures* (`floatArithmetic`), which pass the loop as a body.
+template may not use a name that another template injects, such as `xget`, which does not exist yet at that moment. In a *procedure* such as `floatArithmetic` the templates are
+filled in first, so their names are there when the loop is checked. That is why the loops are written in procedures.
 
 **Why many small procedures.** The first version had every loop of `binary` in one
-procedure. On C that is fine. On JavaScript it was ten times slower: V8 did not optimise a
+procedure. On C that is fine. On JavaScript it was ten times slower: V8, the JavaScript engine of Node and Chrome, did not optimise a
 function of thousands of lines. One small procedure per family fixed it (numbers below).
 
-And `binary` itself, which chooses the family and plans the walk:
+And `binary` itself, which chooses the family and plans the walk. `newBuffer` makes a buffer of a dtype, with a seq of the right length:
 
 ```nim
 proc binary*(op: BinaryOp; a, b: CpuArray): CpuArray {.canFail.} =
@@ -643,8 +657,8 @@ proc binary*(op: BinaryOp; a, b: CpuArray): CpuArray {.canFail.} =
 A known weak spot from the last step is closed here only in part. The toy's kernels ended in
 `else`, so a forgotten operation was caught by the conformance test and not by the compiler.
 The kernels still end in `else` (a float kernel has no answer for `logical_and`); the
-templates `per...` name each operation, but an operation left out of one still compiles. The
-net is still the conformance test, which runs every operation on every dtype against NumPy.
+templates `per...` name each operation, but an operation left out of one still compiles. So only
+the conformance test, which runs every operation on every dtype against NumPy, finds an operation that was forgotten.
 
 ### Broadcasting costs nothing extra
 
@@ -676,7 +690,7 @@ proc apply*(op: BinaryOp; x1, x2: Array): Array {.canFail.} =
 
 ## One element is a Scalar
 
-The last step answered one element as a whole `Values`: a dtype, a shape, and three seqs.
+The last step answered one element as a whole `Values`, the library's exchange format: a dtype, a shape, and three seqs.
 That is too heavy for a loop over elements. Now one element is a `Scalar`:
 
 ```nim
@@ -731,7 +745,7 @@ Python number beside an array. Nothing is lost silently: what does not fit fails
 NumPy 2. This is [decision 0022](../../decisions/), proposed. It also keeps `Values` as it
 was, wide: it is the format tests, the referee and pages read and write by hand, and it is
 now crossed only when a whole array enters or leaves a backend. Packing it at real width, as
-Burn does, would matter for loading a large file, and is left to the step that reads files.
+Burn, a deep learning framework in Rust, does, would matter for loading a large file, and is left to the step that reads files.
 """
 
 nbNote("""
@@ -747,7 +761,7 @@ nbText: """
 ## Read-only is on the numbers
 
 Decision 0014 said an array can be marked read-only. The question was where the mark lives.
-Pietro chose, on a card this morning: **on the numbers, for good**
+Asked this morning, Pietro chose: **on the numbers, for good**
 ([decision 0020](../../decisions/)). So the mark is a field of the buffer, not of an array:
 
 ```nim
@@ -857,29 +871,29 @@ block:
 nbText: &"""
 Four things to read in it.
 
-1. **On large arrays the real width wins.** At a million elements the CPU backend is
+1. **On large arrays the CPU backend wins.** At a million elements it is
    {times(c("add_1000000", "toy"), c("add_1000000", "cpu"))} times faster than the toy's way on C
-   and {times(js("add_1000000", "toy"), js("add_1000000", "cpu"))} times on JavaScript. A million
-   wide numbers do not fit the processor's cache; the toy also carried three seqs per array.
+   and {times(js("add_1000000", "toy"), js("add_1000000", "cpu"))} times on JavaScript. The width of the numbers is not the reason here, because a
+   `float64` takes 8 bytes in both. We did not measure the reason. One difference is that the toy let its answer grow one number at a time, where the backend makes it at its full length.
 2. **On JavaScript the backend runs at the speed of the loop written by hand** from ten
    thousand elements up ({d1(js("add_10000", "cpu"))} against {d1(js("add_10000", "hand"))}). The
    first version, with every loop of an operation in one procedure, took
-   {once["first_version_on_node"]["add_10000_ns_per_element"].getInt} there: V8 did not
+   {once["first_version_on_node"]["add_10000_ns_per_element"].getInt} ns per element at ten thousand: V8 did not
    optimise a function that large.
 3. **On C it does not, yet**: {d1(c("add_10000", "cpu"))} against {d1(c("add_10000", "hand"))} at ten
    thousand, {times(c("add_10000", "cpu"), c("add_10000", "hand"))} times. Most of that is Nim's own
    run-time checks, which the loop by hand needs fewer of: each read of a variant's field
-   checks the variant, each index checks its bounds. Turning them off one by one, the ratio
+   checks the variant, each index checks its bounds. In another run, where we turned them off one by one, the ratio
    went from {once["checks_on_c"]["release"].getFloat} to
    {once["checks_on_c"]["without_field_checks"].getFloat} (no field checks),
    {once["checks_on_c"]["without_field_and_bound_checks"].getFloat} (no bound checks either) and
    {once["checks_on_c"]["danger"].getFloat} with every check off. The library does not turn
-   checks off for its users. A later step can take the seq out of the variant once, before
-   the loop, which removes the field checks without a switch.
+   checks off for its users. A later step can give the loop the seq itself in place of the buffer that holds it. Then the field is
+   checked once, before the loop, and nobody has to compile with the checks off.
 4. **A tiny array is dear.** Adding two arrays of four numbers costs
-   {d0(c("add_4", "cpu") * 4)} ns on C, against {d0(c("add_4", "hand") * 4)} by hand: an array is
-   four small objects to allocate (the `Array`, the `CpuArray`, the buffer, and the seqs of
-   the shape and the strides). On JavaScript it is {d1(js("add_4", "cpu") * 4 / 1000)} microseconds,
+   {d0(c("add_4", "cpu") * 4)} ns on C for the whole addition, against {d0(c("add_4", "hand") * 4)} by hand: an array is
+   several small pieces of memory to allocate (the `Array`, the `CpuArray`, the buffer, and the seqs of
+   the numbers, the shape and the strides). On JavaScript it is {d1(js("add_4", "cpu") * 4 / 1000)} microseconds,
    more than the toy's way. The first version, with `Array` and `CpuArray` plain objects,
    took {once["first_version_on_node"]["add_4_microseconds_per_call"].getFloat} microseconds there:
    that is why both are references now ([decision 0023](../../decisions/), proposed). Small
@@ -913,14 +927,14 @@ block:
   var t = "| what is added | C | JS |\n|:---|---:|---:|\n"
   for (k, label) in [("one_block", "two plain blocks"), ("transposed", "two transpositions"),
                      ("block_and_transposed", "a block and a transposition"),
-                     ("backwards", "two arrays read backwards"),
+                     ("backwards", "an array read backwards and a plain block"),
                      ("row_and_column", "a row and a column, broadcast"),
                      ("int8_and_float64", "an int8 array and a float64 array (promotion)")]:
     t.add &"| {label} | {d1(c(\"views\", k))} | {d1(js(\"views\", k))} |\n"
   nbText t
 
 nbText: &"""
-A view costs about what a block costs. Promotion costs a conversion of one array first, a
+On C a view costs about what a block costs. On JavaScript an array read backwards, and a broadcast row and column, cost about a third more than two blocks. Promotion costs a conversion of one array first, a
 second pass: joining it into the loop is possible later.
 
 ### Reading elements one by one
@@ -934,8 +948,8 @@ block:
   nbText t
 
 nbText: &"""
-On C a `Scalar` is {times(c("read", "toy"), c("read", "scalar"))} times cheaper than a `Values`,
-and the brackets halve it again. **On JavaScript it is not cheaper**: every object returned is
+On C a `Scalar` is {times(c("read", "toy"), c("read", "scalar_seq_index"))} times cheaper than a `Values` when both take the index in a seq,
+and the brackets halve it again, to {times(c("read", "toy"), c("read", "scalar"))} times. **On JavaScript it is not cheaper**: every object returned is
 copied there, and a `Scalar` is returned through three procedures on its way out. Reading elements one by one in a
 browser is slow either way (hundreds of nanoseconds), and the answer for a browser is to not
 do it: take the whole array out once with `toFloats`.
@@ -957,8 +971,8 @@ block:
 nbText: &"""
 A typed array is up to {times(ty("n10000", "seq_into"), ty("n10000", "typed_into"))} times faster
 when the answer's row already exists, and slower when a small fresh one is made
-({d1(ty("n100", "typed_fresh"))} against {d1(ty("n100", "seq_fresh"))} at a hundred elements),
-which is what an operation does every time. So **the buffer stays a seq for now**. A typed
+({d1(ty("n100", "typed_fresh"))} against {d1(ty("n100", "seq_fresh"))} at a hundred elements).
+Every operation of the backend makes a fresh row for its answer. From ten thousand elements on a fresh typed array is faster too, but not at a hundred or at four, so **the buffer stays a seq for now**. A typed
 array buys more than speed in a browser (it can be handed to WebGL or to a worker without a
 copy), so the question comes back with the first page that needs that, behind a switch in
 this module, where switches are allowed.
@@ -1006,7 +1020,7 @@ loops (there are still two passes).
 `e` in place. That is right for a type where assignment copies. In narry `e = a` *shares*
 (decision 0014), so `e *= b` would change `a` too. Using it would need two things: in-place
 operators (`*=`, `+=`), which the standard has and narry has not built, and a first step
-that copies. And it is Nimony only, so it would be a compatibility piece, with the plain way
+that copies. And it is Nimony only, so it would go in the modules for what only one of the two compilers has, with the plain way
 as the default. Measuring what it saves belongs to the side quest above, not to this step.
 """, nkNim, "Nimony's avoidtemps")
 
@@ -1015,7 +1029,7 @@ nbText: &"""
 
 The roadmap listed a few things for this step that are not in it, each for a reason.
 
-- **Aligned buffers on native builds.** Alignment matters for SIMD, which this backend does
+- **Aligned buffers on native builds**, which start at an address that is a multiple of, say, 32 bytes. Alignment matters for SIMD, the processor's instructions that work on several numbers at once, which this backend does
   not use, and a seq cannot be asked for an alignment without allocating by hand with
   pointers, which the plain version must not do. It goes with the first fast kernel, behind a
   switch.
@@ -1028,7 +1042,7 @@ The roadmap listed a few things for this step that are not in it, each for a rea
 ## For Pietro: three records wait
 
 Three of this step's four decisions change the public face of the library, so they are
-proposed and this pull request is not merged before you answer. Each in one line, with what
+proposed, and this pull request is not merged before you answer. (narry is built by coding agents, and Pietro decides what its users see.) Each in one line, with what
 saying no would mean:
 """
 
@@ -1053,8 +1067,8 @@ nbText: &"""
 ## What this changes for narry
 
 - The toy backend is gone. `bkCpu` is the default backend and the reference; `bkTape` stays
-  as the second backend, and both pass one conformance test: {cpuTally.casesCompared} and
-  {tapeTally.casesCompared} cases.
+  as the second backend, and both pass one conformance test: {thatDay.cpu} and
+  {thatDay.tape} cases.
 - The concepts are four: `Stored` (which gained `copy`), `Elementwise`, `Indexed` (which now
   speaks of `Scalar` and of read-only), and the new `Viewed`.
 - New in the library: broadcasting in every function of two arrays, `reshape`,
@@ -1062,7 +1076,7 @@ nbText: &"""
   `offset`, `sharesMemory`, `writeable`, `item` and `setItem` with scalars, `asarray` from a
   seq of seqs, `toFloats`, `toInts`, `toBools`, `toRows`, `ndim`, `size`. Each has an example
   on the page [Reference](../../api/), and the [Coverage map](../../coverage/) has their rows.
-- The referee has {cpuTally.cases} cases for the functions built so far, and a second file of NumPy's answers, for the layout of {nChains} chains of views.
+- The referee has {thatDay.cases} cases for the functions built so far, and a second file of NumPy's answers, for the layout of {thatDay.chains} chains of views.
 - Four rows more on [Nim 2 and Nimony](../../two-compilers/): a `ref` is not nil on Nimony; a
   template may not use a name another template injects; `newSeq[T]` in a generic; and a large
   procedure is slow on JavaScript.
@@ -1070,7 +1084,7 @@ nbText: &"""
   that drops an axis; joining loops; narrow integers on JavaScript; cheap small arrays;
   taking the seq out of the variant before a loop; typed arrays when a page needs them.
 - The earlier post *One array, two backends* named the toy backend in two examples that run
-  when the page is built. They now name the default backend, and the post says so.
+  when the page is built. They now name the default backend, and a line in that post says so.
 
 ## Sources
 

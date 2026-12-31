@@ -123,32 +123,49 @@ proc formula(name: string): string =
   doAssert body.len > 0, name
   body.join("\n").dedent
 
+let timedLoop = block:
+  let text = readFile(here / "storage.nim")
+  let start = text.find("proc mulPairs")
+  text[start ..< text.find("\n\n", start)]
+let literal = block:
+  let start = typed.find("proc `'j`")
+  typed[start ..< typed.find("\n\n", start)]
+let filterPasses = block:
+  var parts: seq[string]
+  for v in readFile(here / "tryout.txt").splitLines[0].split(": ")[1].split(' '):
+    parts.add formatFloat(parseFloat(v) / 1e6, ffDecimal, 3)
+  parts[0 .. ^2].join(", ") & " and " & parts[^1]
+
 nbText: &"""
 A complex number is two floats, a real part and an imaginary part, with rules for working on
-the pair. narry has the names `complex64` and `complex128` and nothing behind them. The next step
-builds them. This post finds out what that step should do.
+the pair. narry is an array library for Nim that follows NumPy; Pietro, its author, builds it with coding agents, the *we* of this post. It has the names `complex64` and `complex128` and nothing behind them. The next step
+builds them, on narry's three targets: Nim 2 and Nimony (the new Nim compiler), which both write C, and JavaScript. This post finds out what that step should do.
+
+It rests on three measurements, made before the page was written: a small program that times three ways to store complex numbers, without narry; {cases["cases"].len} hard questions put to
+NumPy, to C and to the complex numbers of Nim's own library, `std/complex`; and one NumPy compared with itself on a machine set up in four ways. Then we typed three formulas on a small complex
+array made with narry. The code of all four is in the fold at the end of the page.
 
 ## What we found
 
 - **Store pairs in the buffer we already have**: real, imaginary, real, imaginary, in a seq of
-  floats. It is what NumPy, C and PyTorch do, and in a browser it costs nothing extra. A seq
+  floats. It is what NumPy, C and PyTorch do, and in a browser a product takes as long as with two separate buffers, one for each part. A seq
   of complex *objects*, the obvious way in Nim, takes {times(at(browser, "mul_objects"), at(browser, "mul_pairs"))} times as long there for a product.
 - **The real part is then a view**: every other float of the same memory. No copy is made.
 - **Neither compiler's `std/complex` can do the arithmetic.** On {cases["cases"].len} hard cases, Nim 2's gives
   another answer than NumPy on {nimWrong}. `1 / (1e200 + 1e200i)` is zero, and `sqrt(-4 - 0i)`
   has the wrong sign.
-- **NumPy does not agree with itself on a product.** On a processor with a certain instruction
-  {(product["changed"].getInt * 100 + product["values"].getInt div 2) div product["values"].getInt}% of our random products end in other digits. Measured the right way the
-  difference is tiny, and the referee has to learn that way.
+- **NumPy does not agree with itself on a product.** On a processor with a certain instruction, the fused multiply-add,
+  {(product["changed"].getInt * 100 + product["values"].getInt div 2) div product["values"].getInt}% of our random products end in other digits than without it. Measured against the size of the whole number the
+  difference is tiny. The *referee*, our tool that compares narry's answers with stored answers of NumPy's, has to learn to measure that way.
 - **An imaginary number can be typed almost as in Python**: `1 + 2'j`, on all three targets.
 
-[Decision 0052](../../decisions/) says all this.
+[Decision 0052](../../decisions/), one of the numbered records in which this project keeps its choices, proposes all this.
 """
 
 nbNote(&"""
 Checked: the timings, on one machine, for `complex128`; {cases["cases"].len} hard cases on NumPy {cases["numpy_version"].getStr}, gcc's C library,
-Nim 2 on C and on JavaScript, and Nimony; {movers.len + still.len} functions of NumPy on four machines, three of them
-simulated; three formulas that give NumPy's numbers to six decimals on the three targets. Not checked:
+Nim 2 on C and on JavaScript, and Nimony; {movers.len + still.len} functions of NumPy on one machine set up in four ways (as it is, twice with some of the
+processor's instructions switched off, and with another C library); three formulas that give NumPy's numbers to six decimals on the three targets. Not checked:
 the speed of `complex64`; anything on an ARM processor; any browser but Chromium.
 """, nkDone, "What was checked")
 
@@ -165,7 +182,7 @@ On C the first and the last are the same bytes. In JavaScript they are not: ther
 a thing of its own somewhere in memory, and the seq holds references to them.
 
 Pairs have a property that is easy to miss. They are a float array with one more axis, of
-length 2, so narry can already hold them:
+length 2, so narry can already hold them. In this code, `@[...]` is a list in Nim, and `_` between brackets is NumPy's `:`.
 """
 
 nbCode:
@@ -180,9 +197,11 @@ nbFigure "The real part, and the memory it reads. It steps by 2, over the imagin
 nbText: &"""
 So `real(z)` and `imag(z)` can be views, as they are in NumPy, where writing into `z.real`
 changes `z`. And adding two complex arrays is adding two float arrays that are twice as long:
-the loop exists.
+narry already has that loop.
 
 ### What others chose
+
+Arraymancer is a tensor library for Nim, and FFTW is a C library for Fourier transforms.
 
 | Library | Runs in | Stores |
 |---|---|---|
@@ -195,13 +214,19 @@ the loop exists.
 | jax-js | a browser | no complex dtype; its Fourier transform takes and returns `real` and `imag`, two arrays |
 | FFTW | C | pairs, or two buffers in its advanced interface |
 
-FFTW's manual says why pairs lose nothing: you "can always express an interleaved array in
+FFTW calls pairs an *interleaved* array and two buffers a *split* one. Its manual says why pairs lose nothing: you "can always express an interleaved array in
 terms of a split array with appropriate pointers and strides". The reverse is not true. A
 function written for two buffers can read pairs, with a stride of 2.
 
 ### Timed
 
-The same arithmetic was written three times by hand, over the three ways. Here is a product of two
+The same arithmetic was written three times by hand in Nim, over the three ways, as plain loops that do not use narry. This is the product with pairs; `x`, `y` and the answer `e` are rows of floats:
+
+```nim
+{timedLoop}
+```
+
+The program ran on C and in a browser, on a virtual machine with an Intel Xeon processor on 24 December 2026, and each time is the fastest of seven rounds. Here is a product of two
 arrays of a million complex numbers, in a browser:
 """
 
@@ -209,7 +234,7 @@ nbSvg(barChart(bars(browser, "mul"), "nanoseconds a number, in Chromium", "Time 
   "`z * w` on a million numbers in a browser. Shorter is faster.")
 
 nbText: &"""
-And everything, in nanoseconds for one complex number, on a million of them (the transform on
+And here are all five operations, in nanoseconds for one complex number (less is better), on a million of them (the Fourier transform on
 {measured["runs"][0]["sizes"][1]["fft_n"].getInt}):
 
 {timingTable()}
@@ -223,20 +248,19 @@ What the table says:
   the pairs bring the imaginary parts along from memory. On a thousand numbers, which fit in the
   nearest cache, they also win the product on C, {ns(at(nimC, "mul_split", 1000))} against {ns(at(nimC, "mul_pairs", 1000))}.
 - **Pairs win the large transform**, {ns(at(nimC, "fft_pairs"))} against {ns(at(nimC, "fft_split"))} on C. It jumps about in memory, and with pairs each jump
-  brings both parts. That is the program complex numbers are for.
+  brings both parts. We give this row more weight, because a Fourier transform is the program complex numbers are for.
 
 One row is less firm than the others: from one run to the next, `abs` in the browser moved between 17 and 32 ns for pairs and for objects.
 
-Neither pairs nor two buffers win everywhere, so speed does not decide. Pairs win on the rest: the parts are
-views, a buffer can be handed to C or to Python as it is, and the library needs no new kind of
-buffer.
+Neither pairs nor two buffers win everywhere, so speed does not decide. Pairs win on the rest: a buffer can be handed to C or to Python as it is, and the library needs no new kind of
+buffer. The parts are views, as they could also be with two buffers.
 """
 
 nbNote("""
 The buffer of a `complex128` array is a `seq[float64]`, the one a `float64` array has. The array says that it reads
-two floats for each item. Strides keep counting items, as decision 0021 says, and the loops double them.
-Today an array takes its dtype from its buffer. A `real(z)` that shares the buffer of `z` needs a dtype of
-its own, so that field is the first change of the build step.
+two floats for each item. A stride, the step in memory from one item to the next, keeps counting items ([decision 0021](../../decisions/)), here complex numbers, so a loop over the floats doubles it.
+Today an array has no dtype of its own: it takes the one of its buffer. That is no longer enough, because `z` and `real(z)` share one buffer of `float64`, and the first is `complex128`, the second `float64`.
+So the first change of the build step is to give the array a field for its dtype.
 """, nkNim, "What it changes in the library")
 
 nbText: &"""
@@ -246,12 +270,12 @@ The textbook gives (a + bi) / (c + di) as (ac + bd) / (c² + d²) for the real p
 for the other. Take 1 / (1e200 + 1e200i). The answer is about 5e-201, an ordinary float. But
 c² is 1e400, which no float holds, so it becomes infinity, and the quotient becomes zero.
 
-NumPy divides by the larger of c and d first, so that nothing is squared. C does something
-similar. Nim 2 and Nimony use the textbook. In bold, what differs from NumPy:
+NumPy divides by the larger of c and d first, so that nothing is squared. When that is c, it computes r = d / c, and the real part is (a + b·r) / (c + d·r): here r is 1, and
+the answer 1 / 2e200, which is right. C does something
+similar. The `std/complex` of Nim 2 and of Nimony uses the textbook. In bold, what differs from NumPy:
 
 {caseTable(["div big", "div small", "div huge", "div zero", "div inf"])}
-NumPy is not perfect either: it cannot divide 1e308 + 1e308i by itself. We copy that, since NumPy
-says the values (decision 0004).
+NumPy is not perfect either: it cannot divide 1e308 + 1e308i by itself. We copy that, since NumPy says the values ([decision 0004](../../decisions/)).
 
 ### Infinity and nan
 
@@ -259,7 +283,7 @@ says the values (decision 0004).
 C has a rule that NumPy does not follow. In Annex G of its standard, a number with one infinite part "is regarded
 as an infinity (even if its other part is a NaN)", and an infinity times any number but zero (or nan) must be an
 infinity. So when a product comes out as nan + nan i, C looks at the operands again and repairs
-it; the annex prints the code, some thirty lines more than the textbook's. The array standard allows both, and says that behaviour is "unlikely to be consistent
+it; the annex prints the code, some thirty lines more than the textbook's. The Array API standard, which says what functions narry has and their rules, allows both, and says that behaviour is "unlikely to be consistent
 across implementations". We follow NumPy, which is also the shorter code.
 
 ### Two sides of a line
@@ -271,8 +295,8 @@ function jumps. By convention that line, the **branch cut**, is the negative rea
 near 2i, just below it near −2i.
 
 And on the line itself? Floats have two zeros, `0.0` and `-0.0`, and here the difference has a
-use. −4 + 0i is the upper side and −4 − 0i the lower one. William Kahan made this argument in 1987: with a signed
-zero these functions "can all be continuous up to and onto their boundary slits". C made it a rule: its functions are
+use. −4 + 0i is the upper side and −4 − 0i the lower one. William Kahan, who shaped the standard for floats, made this argument in 1987: with a signed
+zero these functions, `sqrt`, `log`, `arcsin` and the like, "can all be continuous up to and onto their boundary slits" (except at the point where the cut of a logarithm starts). C made it a rule: its functions are
 "continuous onto both sides of their branch cuts, taking into account the sign of zero".
 
 {caseTable(["sqrt above", "sqrt below", "log above", "log below", "asin above", "asin below", "sqrt thin"])}
@@ -280,7 +304,7 @@ Both compilers' `sqrt` ignores the sign and gives 2i for both sides. Nim 2's `ar
 lower side for both. Nimony's `sqrt` also loses a small part (5e-11 becomes 0) by subtracting two numbers that are
 almost equal, and its module has no `arcsin`.
 
-Over all the cases Nim 2 differs from NumPy on {nimWrong} of {cases["cases"].len}, the same ones on C and on JavaScript;
+The three tables show most of the cases, and `cases.json`, in the fold at the end of the page, has them all. Over all of them Nim 2 differs from NumPy on {nimWrong} of {cases["cases"].len}, the same ones on C and on JavaScript;
 Nimony on {nimonyWrong} of the {nimonyAsked} it has a function for; C itself on {cWrong}.
 One of Nim 2's is only a last digit, in `sqrt(1e308 + 1e308i)`, where Nimony overflows.
 """
@@ -304,12 +328,12 @@ where two instructions round twice. The real part of a product, `a*c - b*d`, is 
 ε be 2⁻⁵², the gap between 1 and the next float, and multiply (1 + ε + 1i) by (1 − ε/2 + 1i). The real part should be
 about 1.1e-16. With one rounding it is. With two it is exactly 0.
 
-Counted in units in the last place, which is how the referee counts, that is hopeless: one part was off
+The referee counts a difference in *units in the last place*, the gap between a float and the next one. For a complex product that is hopeless: one part was off
 by {farthest("multiply", "part_ulp").int} units, and nothing stops it from being a million. But the number as a whole has barely moved. Measured
 against its modulus (its distance from zero), no product moved by more than {formatFloat(farthest("multiply", "number_eps"), ffDecimal, 1)} ε.
 
-So a complex tolerance has to be **about the whole number**. Here is how far each function moved, on
-both dtypes, over a processor without the instruction and another C library (musl):
+So a complex tolerance has to be **about the whole number**. Here are fourteen of the {movers.len} functions that moved, and how far: the largest difference we saw, on
+either dtype, when the instruction was switched off or the C library was another one (musl). The first column measures one part, the second the whole number:
 """
 
 block:
@@ -321,33 +345,34 @@ block:
 
 nbText: &"""
 The number in ε stays small for all but one. NumPy computes `log1p(z)` from the modulus of 1 + z, which loses the digits of a small z, and the answer
-moves by thousands. Its cases must stay away from there, or say so.
+moves by thousands. The referee's cases for `log1p` must stay away from a small z, or allow a much larger difference there.
 
 {still.len} functions never moved: {still.mapIt("`" & it & "`").join(", ")}. The first six can be compared to the bit. The
-matrix product cannot be trusted from this test: NumPy hands it to another library, OpenBLAS, which our switches do not reach. It keeps the tolerance
-it has for real numbers, made whole.
+matrix product cannot be trusted from this test: NumPy hands it to another library, OpenBLAS, which our switches do not reach. So the referee
+goes on allowing a matrix product the small difference it allows for real matrices, now measured on the whole number.
 
 ### The product can be exact too
 
 Without the fused instruction, NumPy's product was the textbook formula to the last bit, on all
 {product["values"].getInt} products of both dtypes. So the values are to be stored from a NumPy with that instruction switched off (one
-environment variable), and narry computes the textbook. Two things can still spoil it.
+environment variable), and narry computes the textbook formula. Then the two agree to the bit. A user whose NumPy has the instruction switched on, as it is by default,
+will see other last digits there than in narry, by no more than {formatFloat(farthest("multiply", "number_eps"), ffDecimal, 1)} ε on the products we tried. Two things can still spoil the agreement.
 
-**A compiler can fuse by itself.** The C standard lets it, unless the program says no; the standard's own
-example of a complex product starts by saying no. gcc fuses when the processor has the instruction. The product
-above, written in Nim and compiled as usual, then with `-mfma`, then with `-mfma -ffp-contract=off`:
+**A compiler can fuse by itself**, which means that it turns a product and a sum into the one instruction. The C standard lets it, unless the program says no; the standard's own
+example of a complex product starts by saying no. gcc fuses when it is told that the processor has the instruction (`-mfma`), and stops with `-ffp-contract=off`. Here is the real part of the product
+above, (1 + ε + 1i) by (1 − ε/2 + 1i), written in Nim and compiled as usual, then with `-mfma`, then with `-mfma -ffp-contract=off`:
 
 ```text
 {fused.join("\n")}
 ```
 
-The usual x86 build does not have the instruction. A 64-bit ARM processor always has it, so
+With its usual options for x86, gcc does not use the instruction. A 64-bit ARM processor always has it, so
 narry on a recent Mac may already give other last digits in `a * b - c`. We have no such machine to try. The build step should pass
 `-ffp-contract=off`.
 
 **`complex64` in a browser.** JavaScript computes in 64 bits. For one operation, rounding the answer
-to 32 bits gives the right `float32`. A product is three operations, and each needs its own
-rounding:
+to 32 bits gives the right `float32`. The real part of a product is three operations, and each needs its own
+rounding. Here `toSingle` rounds to 32 bits, and we count how often one rounding at the end gives another answer:
 """
 
 nbCode:
@@ -382,8 +407,14 @@ Julia's manual says why its constant is not `i` or `j`: "they are such popular i
 in Nim. A constant `j` would be hidden by the first `for j in ...`, without an error.
 
 Nim has another way: a number followed by `'` and a name calls a function of that name. So `2'j` can be an
-imaginary number, and a variable `j` does not touch it. It works on Nim, on JavaScript and on
-Nimony. Three formulas, over a try-out that keeps pairs in today's narry:
+imaginary number, and a variable `j` does not touch it. This is the function, where `Number` is the `Complex[float]` of `std/complex`:
+
+```nim
+{literal}
+```
+
+It works on Nim, on JavaScript and on
+Nimony. To try it, we wrote a small complex array on top of today's narry, which keeps its pairs in a float array, and typed three formulas with it. They are Nim, each with the same in NumPy above it:
 
 **How much of each frequency a filter lets through** (`1 / (1 + 1j * w)` in NumPy)
 
@@ -403,7 +434,7 @@ Nimony. Three formulas, over a try-out that keeps pairs in today's narry:
 {formula("Fourier")}
 ```
 
-All three print NumPy's numbers, on the three targets.
+All three print NumPy's numbers, on the three targets: the filter, for instance, lets through {filterPasses} of the frequencies 0, 0.5, 1 and 2.
 
 ### Two arrays into one
 
@@ -435,10 +466,10 @@ The library has to add a `+` for that.
 
 There is no order of the complex numbers that fits their arithmetic, and the standard defines none. NumPy compares the real parts, then the
 imaginary ones: `np.max` of 1 and 100i is 1. It also turns a complex array into a real one when asked, by dropping the
-imaginary parts with a warning; the array standard forbids it. C is split: `<` on complex numbers does not
+imaginary parts with a warning; the array standard forbids that conversion. C is split: `<` on complex numbers does not
 compile, and a cast to a real type drops the imaginary part.
 
-We propose to fail in both cases. A user who wants the largest number means `max(abs(z))` or
+We propose that narry fails in both cases, an order and a conversion to a real dtype. A user who wants the largest number means `max(abs(z))` or
 `max(real(z))`, and the message can say so.
 
 ## What the referee needs
@@ -451,14 +482,14 @@ The cases to add before the code, as every function gets its cases first:
 | each function with a cut, on both sides of it with both zeros | the sign of a zero is part of the answer |
 | random products, from NumPy without the fused instruction | to the bit |
 | a real number beside a complex array: `1i * inf` | NumPy makes the real number complex first, so a nan appears |
-| a real array beside a complex one, and a cast between them | the promotion |
+| a real array beside a complex one, and a cast between them | the rule for the dtype of the answer when two dtypes meet |
 | sums of 3, 4, 64, 65, 1000 and 10,000 numbers, and of a view | a complex sum adds in another order than a real one |
 | views: `real(z)`, `z[_, 1]`, a transpose, a negative step | the doubled strides |
 | `isinf` and `isnan` of inf + nan i | both are true |
 | `z < w`, `max(z)`, a cast to `float64` | must fail |
 
-The sum was a surprise. NumPy adds a real array with eight running totals, and a complex one with
-four for each part. So the real part of a sum is not the sum of the real parts, in the last
+The sum was a surprise. NumPy adds a real array with eight running totals, which it adds together at the end, and a complex one with
+four for each part. The numbers are then added in another order, and each order rounds differently. So the real part of a sum is not the sum of the real parts, in the last
 digits. The float loop can be reused for `+` and not for `sum`.
 """
 
@@ -485,7 +516,7 @@ nbText: """
   which cases come first.
 - The page [Nim 2 and Nimony](../../two-compilers/) has two new rows: the two `std/complex`, and a compiler
   that fuses a product with a sum.
-- Fourier transforms, in phase 4, get the layout that was the fastest on a large one.
+- Fourier transforms, in phase 4 of the roadmap, get the layout that was the fastest on a large one.
 
 ## Sources
 
@@ -495,7 +526,7 @@ nbText: """
 - The C standard, in its public drafts [N1570](https://port70.net/~nsz/c/c11/n1570.html) (C11) and [N3220](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf) (C23): the layout (6.2.5), contracted expressions (6.5), `<complex.h>` (7.3) and Annex G, *IEC 60559-compatible complex arithmetic*. LLVM's code for the product is [`muldc3.c`](https://github.com/llvm/llvm-project/blob/main/compiler-rt/lib/builtins/muldc3.c).
 - The code of [numpy-ts](https://github.com/dupontcyborg/numpy-ts), [stdlib-js](https://github.com/stdlib-js/stdlib), [TensorFlow.js](https://github.com/tensorflow/tfjs), [jax-js](https://github.com/ekzhang/jax-js), [Arraymancer](https://github.com/mratsim/Arraymancer) and [num-complex](https://github.com/rust-num/num-complex), read on 24 December 2026.
 - PyTorch's page [Complex Numbers](https://docs.pytorch.org/docs/stable/complex_numbers.html); Julia's manual, [Complex and Rational Numbers](https://github.com/JuliaLang/julia/blob/master/doc/src/manual/complex-and-rational-numbers.md); [FFTW](https://github.com/FFTW/fftw3)'s manual, *Interleaved and split arrays*.
-- `std/complex` of Nim 2.4.4 and of Nimony at the pin.
+- `std/complex` of Nim 2.4.4 and of Nimony at commit `26f2211`, the version that the project used that day.
 """
 
 nbSave
