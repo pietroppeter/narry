@@ -23,3 +23,11 @@
   kind: design
   weight: chose
   source: 56tJ9owcKYvCoW5bftNQq8
+- at: 2026-12-31 10:26
+  phase: 7
+  about: docs
+  context: "He tried a copy of the site with the new symbol, the bubble with an asterisk. The review mode had no name of its own."
+  decision: "The symbol is good, and the review mode is called Bubble Star. The name is to be in the small window that explains it."
+  kind: steer
+  weight: own
+  source: TSi5KWCGLhQRAEjRN8Mf7a

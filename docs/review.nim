@@ -100,6 +100,7 @@ dialog.rv-sheet[open] { animation: rv-down .2s ease-out; }
 .rv-bar.rv-deaf .rv-heard { font-weight: 700; }
 .rv-bar .rv-ask { font-weight: 700; border-right: 1px solid var(--line); }
 dialog.rv-help { width: min(26rem, calc(100vw - 2rem)); margin: auto; border: 1px solid var(--ink); }
+dialog.rv-help h2 { margin: 0 0 .6rem; padding: 0; border: 0; font-size: 1.3rem; }
 dialog.rv-help p, dialog.rv-help ul { margin: 0 0 .8rem; }
 dialog.rv-help ul { padding-left: 1.2rem; }
 dialog.rv-help li { margin: 0 0 .4rem; }

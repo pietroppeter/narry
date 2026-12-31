@@ -215,7 +215,7 @@
     remember(on);
     document.body.classList.toggle('rv-on', on);
     if (own) toggle.textContent = on ? 'Close review' : '✎ Review';
-    else { toggle.title = on ? 'Close review' : 'Review this page'; toggle.setAttribute('aria-label', toggle.title); }
+    else { toggle.title = on ? 'Close Bubble Star' : 'Bubble Star: comment on this page'; toggle.setAttribute('aria-label', toggle.title); }
     toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
     bar.hidden = !on;
     if (on) drawAll(); else { if (talker && talker.listening()) talker.stop(); leave(); unmarkAll(); pending = null; }
@@ -288,7 +288,7 @@
   bar.className = 'rv-bar';
   bar.hidden = true;
   bar.setAttribute('role', 'toolbar');
-  bar.setAttribute('aria-label', 'Review mode');
+  bar.setAttribute('aria-label', 'Bubble Star, the review mode');
   bar.innerHTML =
     '<span class="rv-heard" aria-live="polite"></span>' +
     (own ? '<button type="button" data-do="mode" aria-label="Close review">×</button>' : '') +   // a button of the page's own closes it too
@@ -746,14 +746,14 @@
   var HELPED = 'nimib-review-explained', known = false;
   var help = document.createElement('dialog');
   help.className = 'rv-sheet rv-help';
-  help.setAttribute('aria-label', 'Comment on this page');
-  help.innerHTML = '<form method="dialog"><p class="rv-where">Comment on this page</p>' +
-    '<p>With the small bar you can tell the author what you think while you read. Nothing on the page changes for other readers, and nobody sees your comments until you send them.</p>' +
+  help.setAttribute('aria-label', 'Bubble Star');
+  help.innerHTML = '<form method="dialog"><h2>Bubble Star</h2>' +
+    '<p>This is how you comment on a page. With the small bar you can tell the author what you think while you read. Nothing on the page changes for other readers, and nobody sees your comments until you send them.</p>' +
     '<ul><li><b>Note</b>: write a comment. Select some words first to comment on them.</li>' +
     '<li><b>Talk</b>: say what you think, and tap what you are talking about.</li>' +
     '<li><b>Export</b>: copy all your comments, to send them. It appears after your first one.</li></ul>' +
     '<p>You can drag the bar out of the way.</p>' +
-    '<div class="rv-actions"><a target="_blank" rel="noopener">How a review works</a><button class="rv-save">Got it</button></div></form>';
+    '<div class="rv-actions"><a target="_blank" rel="noopener">How it works</a><button class="rv-save">Got it</button></div></form>';
   document.body.appendChild(help);
   if (page.help) help.querySelector('a').href = page.help; else help.querySelector('a').remove();
   help.addEventListener('click', function (e) { if (e.target === help) help.close(); });   // beside the window

@@ -1208,6 +1208,7 @@ nbSave
 
 ## Review mode
 
+- **Its name is Bubble Star** (Pietro, 31 December 2026), after the bubble with an asterisk that opens it. A reader meets that name on the pages; *a review* is what a reader writes and sends.
 - Every page has it (`usePage`, `usePost`): *Page revision N · edited D* under the lede,
   and a speech bubble with an asterisk in the header (Pietro, 31 December 2026: anything you want to say), always in sight, opens and closes it (`data-review-button`; a page without such a button gets **✎ Review** beside the revision). The revision is the number of commits that changed the page's source,
   so CI checks out the whole history. Say *page revision* wherever a reader sees it: *version* is

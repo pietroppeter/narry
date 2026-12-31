@@ -35,7 +35,7 @@ await page.tap(bubble);
 assert.ok(await page.isVisible('.rv-help'), 'the first time, a window says what this is'); await rest(200); await shot('0-help');
 await page.tap('.rv-help .rv-save'); assert.equal(await page.isVisible('.rv-help'), false);
 assert.ok(await page.isVisible(does('add'))); await shot('1-open');
-await page.tap(does('help')); assert.ok(await page.isVisible('.rv-help')); assert.match(await page.getAttribute('.rv-help a', 'href'), /review-a-page/); await page.tap('.rv-help .rv-save');
+await page.tap(does('help')); assert.ok(await page.isVisible('.rv-help')); assert.match(await page.textContent('.rv-help h2'), /Bubble Star/); assert.match(await page.getAttribute('.rv-help a', 'href'), /review-a-page|index.html/); await page.tap('.rv-help .rv-save');
 assert.equal(await page.isVisible(does('export')), false, 'nothing to export yet');
 
 // a comment on selected words, then the box

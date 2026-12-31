@@ -461,7 +461,7 @@ Make something playful with narry, and share it. A drawing, a sound, a game, an 
 
 - **What you made, and what works for you**: tell it on the [Nim forum](https://forum.nim-lang.org/).
 - **What does not work**, or is missing, or is hard to understand: write it in [an issue]({repoUrl}/issues), with what you typed and what you expected.
-- **What you think of a page**: press the speech bubble at its top and comment on it while you read, in writing or by voice. [How to review a page](review-a-page/) shows how, and where to send it.
+- **What you think of a page**: press Bubble Star, the speech bubble at its top, and comment on it while you read, in writing or by voice. [How to review a page](review-a-page/) shows how, and where to send it.
 """
 
 if posts.len > 0:
