@@ -1,4 +1,5 @@
-On the left there is code, typed a letter at a time: the line at work is bright, and the ones before it are dimmed. On the right, small tiles do what it says. A line of small grey text is under them. Over the code, in purple and always in the same place, a title in capitals says what the scene is about: small tiles fly in and become its letters, and scatter when the scene ends. The last two scenes have none.
+On the left there is code, typed a letter at a time: the line at work is bright, and the ones before it are dimmed. On the right, small tiles do what it says. A line of small grey text is under them. Far behind are dark mountains, higher on the left. It snows behind the code from the first second, and the snow settles at the bottom, a little at a time.
+Over the code, in purple and always in the same place, a title in capitals says what the scene is about: small tiles fly in and become its letters, and scatter when the scene ends. The last two scenes have none.
 
 #### Scene 1, 0:00 to 0:30: one array of 24 numbers
 

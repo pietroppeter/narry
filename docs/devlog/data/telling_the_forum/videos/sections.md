@@ -4,7 +4,7 @@ Both are programs in Nim, and in both narry computes what moves. They end in the
 
 ### Tiles
 
-VIDEO tiles-snow.mp4
+VIDEO tiles-mountains.mp4
 
 Each line of narry is typed, and small tiles do what it says. 24 numbers begin as one row, and become an array of 4 rows of 6 with that row as its memory. The film walks down a column and along a row, and shows how far each step goes in the memory: these are the strides. Then the array is transposed while its memory stays still. A column and a square of it are views. The column stretches over the square when they are added, and the sum is a new array with a memory of its own: a number written through a view is in the big array too, and not in the sum. Then a matrix makes a circle an ellipse, a Fourier transform finds the two pitches of a wave and takes one away, a picture comes back from its strongest parts, and two drums of different shapes sound the same: the film hits each of them once. 2,240 tiles become a Mandelbrot set. Then water flows from cell to cell of an array and freezes, until there is a whole snow crystal. The air around it folds into the four tiles of the logo, and the film ends with something to try: a prompt for your agent.
 

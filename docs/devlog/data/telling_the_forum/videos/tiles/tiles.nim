@@ -5,7 +5,7 @@
 ## each point of the Mandelbrot set stays. The film only moves the tiles there.
 ## It ends on narry's logo, a 2 by 2 array with one tile of another colour.
 import std/[math, strutils, tables]
-import narry, nimshot, ridges
+import narry, nimshot
 from a_picture_in_few_numbers/pictures import bay          # two side quests of narry, from docs/devlog/data
 from two_drums_that_sound_the_same/pairs import sevens
 
@@ -298,39 +298,10 @@ proc lerp(a, b: (float, float); u: float): (float, float) = (a[0] + (b[0] - a[0]
 
 const
   Grain = 6.0                 ## how wide a tile of the settled snow is
-  Mountain {.strdefine.} = "First"
 let
   white = rgb(0xF6, 0xF9, 0xFC)      # fresh snow by night: white, and a little blue in its own shade, never grey
   snowBlue = rgb(0x9F, 0xC6, 0xE4)
 
-proc invented(peaks: openArray[(float, float, float, float)]; seed: int): seq[float] =
-  ## A ridge of 160 columns: each peak is (where, how high, how steep on its left, on its right), and smaller and smaller random folds on it.
-  let folds = randomState(seed)
-  var rough = newSeq[float](161)
-  var size = 0.075
-  var gap = 32
-  while gap >= 1:
-    var bumps: seq[float]
-    for i in 0 .. 160 div gap: bumps.add size * (2 * folds.randomSample() - 1)
-    for k in 0 .. 160:
-      let (i, u) = (k div gap, float(k mod gap) / gap.float)
-      rough[k] += bumps[i] + (if u > 0: (bumps[i + 1] - bumps[i]) * u else: 0.0)
-    size *= 0.56
-    gap = gap div 2
-  for k in 0 ..< 160:
-    var up = 0.0
-    for (at, high, left, right) in peaks:
-      let away = abs(k.float - at) / 160
-      up = max(up, high - (if k.float < at: left else: right) * pow(away, 0.85))
-    result.add clamp(up + rough[k] * (0.35 + 0.65 * min(1.0, up / 0.5)), 0.02, 1.0)
-proc rounded(tops: openArray[(float, float, float)]; seed: int): seq[float] =
-  ## Soft hills: each is (where, how high, how wide), a bell, and a slow random wave runs over all of them.
-  let wave = randomState(seed)
-  let (p, q) = (6 * wave.randomSample(), 6 * wave.randomSample())
-  for k in 0 ..< 160:
-    var up = 0.0
-    for (at, high, wide) in tops: up += pow(high * exp(-pow((k.float - at) / wide, 2)), 3)       # the higher one wins, and the valley between two stays soft
-    result.add clamp(pow(up, 1 / 3) + 0.018 * sin(k.float / 6.5 + p) + 0.010 * sin(k.float / 2.9 + q), 0.02, 1.0)
 proc simple(tops: openArray[(float, float, float)]; lowest: float; layer: int): seq[float] =
   ## Plain mountains: each is (where, how high, how steep), all in points of the screen, with a little roughness.
   for k in 0 ..< 160:
@@ -339,28 +310,13 @@ proc simple(tops: openArray[(float, float, float)]; lowest: float; layer: int): 
     for (at, high, slope) in tops: up = max(up, high - abs(k.float * 6 - at) * slope)
     let rough = 7 * sin(x / 23 + 2 * layer.float) + 5 * sin(x / 9.7) + 8 * rnd(k, 50 + layer)
     result.add(if layer == 0: (up + rough) / 285 else: (up + rough - 34) / 170)
-let (farRidge, nearRidge) =
-  case Mountain
-  of "First": (simple([(150.0, 236.0, 0.95), (268.0, 176.0, 0.8), (380.0, 196.0, 0.9), (560.0, 150.0, 0.6), (850.0, 168.0, 0.75)], 74, 0),
-               simple([(-15.0, 128.0, 0.42), (190.0, 96.0, 0.36), (400.0, 112.0, 0.4), (710.0, 92.0, 0.36), (970.0, 118.0, 0.42)], 52, 1))
-  of "Hills": (rounded([(-4.0, 0.52, 26.0), (38.0, 0.74, 25.0), (76.0, 0.46, 20.0), (112.0, 0.36, 24.0), (150.0, 0.44, 22.0)], 4),
-               rounded([(8.0, 0.52, 30.0), (62.0, 0.40, 30.0), (104.0, 0.20, 24.0), (150.0, 0.30, 30.0)], 9))
-  of "Domes": (rounded([(4.0, 0.60, 15.0), (30.0, 0.86, 17.0), (56.0, 0.66, 15.0), (80.0, 0.42, 16.0), (112.0, 0.34, 20.0), (146.0, 0.42, 18.0)], 7),
-               rounded([(18.0, 0.50, 22.0), (66.0, 0.36, 24.0), (108.0, 0.20, 24.0), (152.0, 0.28, 26.0)], 3))
-  of "Slope": (rounded([(0.0, 0.88, 34.0), (46.0, 0.58, 28.0), (90.0, 0.36, 26.0), (132.0, 0.32, 30.0)], 2),
-               rounded([(30.0, 0.46, 34.0), (92.0, 0.26, 30.0), (156.0, 0.28, 30.0)], 5))
-  of "Peaks": (invented([(9.0, 0.62, 3.0, 2.6), (24.0, 0.74, 3.4, 3.4), (41.0, 1.0, 3.6, 3.0), (60.0, 0.66, 3.6, 3.2), (76.0, 0.42, 3.0, 2.0), (120.0, 0.30, 1.2, 1.2), (148.0, 0.36, 1.4, 1.4)], 5),
-               invented([(0.0, 0.42, 1.0, 1.3), (52.0, 0.30, 1.0, 1.0), (100.0, 0.18, 0.7, 0.7), (155.0, 0.26, 0.8, 0.8)], 8))
-  of "Needles": (invented([(6.0, 0.5, 5.0, 4.0), (17.0, 0.8, 8.0, 5.0), (27.0, 0.72, 8.0, 6.0), (38.0, 1.0, 8.5, 5.0), (49.0, 0.78, 7.0, 6.0), (59.0, 0.6, 6.0, 5.0), (70.0, 0.42, 5.0, 3.0), (118.0, 0.28, 1.6, 1.6), (144.0, 0.32, 1.6, 1.6), (40.0, 0.52, 0.9, 1.1)], 3),
-                 invented([(0.0, 0.42, 1.0, 1.3), (52.0, 0.30, 1.0, 1.0), (100.0, 0.18, 0.7, 0.7), (155.0, 0.26, 0.8, 0.8)], 8))
-  of "Giant": (invented([(33.0, 1.0, 2.4, 2.5), (8.0, 0.5, 2.0, 2.0), (64.0, 0.5, 2.6, 2.2), (108.0, 0.32, 1.4, 1.2), (138.0, 0.38, 1.4, 1.4)], 12),
-               invented([(0.0, 0.42, 1.0, 1.3), (52.0, 0.30, 1.0, 1.0), (100.0, 0.18, 0.7, 0.7), (155.0, 0.26, 0.8, 0.8)], 8))
-  else: (@(ridges.ridges.toTable[Mountain].far), @(ridges.ridges.toTable[Mountain].near))
+let
+  farRidge = simple([(150.0, 236.0, 0.95), (268.0, 176.0, 0.8), (380.0, 196.0, 0.9), (560.0, 150.0, 0.6), (850.0, 168.0, 0.75)], 74, 0)
+  nearRidge = simple([(-15.0, 128.0, 0.42), (190.0, 96.0, 0.36), (400.0, 112.0, 0.4), (710.0, 92.0, 0.36), (970.0, 118.0, 0.42)], 52, 1)
 proc mountains() =
-  ## Two ridges in small columns, far behind everything: the outline of a real mountain, seen from a real place (ridges.py),
-  ## drawn taller than it is, and lower towards the right, where the arrays are.
+  ## Two ridges in small columns, far behind everything, and lower towards the right, where the arrays are.
   const Step = 6.0
-  const SnowFrom = if Mountain in ["Hills", "Domes", "Slope"]: 0.55 else: 0.5
+  const SnowFrom = 0.5
   for layer, ridge in [farRidge, nearRidge]:
     var tops, caps: seq[float]
     for k, up in ridge:

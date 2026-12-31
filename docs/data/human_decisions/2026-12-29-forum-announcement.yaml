@@ -213,3 +213,12 @@
   kind: review
   weight: own
   toward: simple
+
+- at: 2026-12-31 18:46
+  phase: 7
+  about: posts
+  context: "Three backgrounds of the film side by side: the first simple mountains with their high side on the left, a long soft slope, and sharp peaks."
+  decision: "The first simple mountains, and the film with them goes online in place of the one before."
+  kind: design
+  weight: ok
+  toward: simple
