@@ -18,22 +18,31 @@ proc thousands(n: int): string = insertSep($n, ',')
 proc row(what, group, name: string; size: int): string =
   ## A line of the table of speeds: NumPy's time is 1, in both runs.
   &"| {what} | {short(old.ratio(group, name, size))} | {short(now.ratio(group, name, size))} |\n"
+let gallery = parseFile(docsDir / "devlog" / "data" / "what_to_borrow_for_speed" / "gallery.json")
+var decomposed, large = 0            # the tables that scikit-learn's examples take apart, and those over 200 columns and rows
+for call in gallery["calls"]:
+  decomposed += call[4].getInt
+  if call[2].getInt > 200: large += call[4].getInt
+let shortRows = parseFile(docsDir / "devlog" / "data" / "short_rows" / "measured.json")
+proc behind(run: string): string =
+  ## In a browser, the time of a product of `float32` tables beside one of `float64`.
+  short(shortRows[run]["matmul float32"].getFloat / shortRows[run]["matmul float64"].getFloat)
 proc slower(name: string): string = short(now.ratio("decompositions", name, 200))
 
-nbInteractive("few", firstPanel(), """**One crystal, written twice with the same count of numbers.** Move the slider: on the left it is a sum of *parts*, on the right a sum of *waves*. Another text grows another crystal.
+nbInteractive("few", firstPanel(), """**One crystal, written twice with the same count of numbers.** Move the slider: on the left it is a sum of *parts*, on the right a sum of *waves*. The word in the box chooses the crystal: type another, and another one grows.
 Off by 0% would be the crystal itself. [How it works](#parts-and-waves)""")
 
 nbText: &"""
-[narry](../../) is an array library for [Nim](https://nim-lang.org) that follows the [Python array API standard](https://data-apis.org/array-api/latest/), so that the same functions, with NumPy's answers, are there on Nim 2, on Nimony and in a web page. What it is and why it exists is in
+[narry](../../) is an array library for [Nim](https://nim-lang.org) that follows the [Python array API standard](https://data-apis.org/array-api/latest/), so that the same functions, with NumPy's answers, are there on Nim 2, on Nimony (the new Nim compiler, still being built) and in a web page. What it is and why it exists is in
 [the post on 0.1](../narry-0-1/). This one says what happened since 0.1.2.
 
 ```sh
 nimble install narry
 ```
 
-- **{done} of the {wanted} names of the standard** are done, where 0.1 had {before["done"].getInt}. The new ones are linear algebra and the Fourier transforms.
+- **{done} of the {wanted} names of the standard**, most of them functions, are done, where 0.1 had {before["done"].getInt}. The new ones are linear algebra and the Fourier transforms.
 - **Less to type**: `zeros([2, 3])` in place of `zeros(@[2, 3])`, and a plain number wherever the standard allows one.
-- **Faster products**, for the same answers to the last bit.
+- **Faster matrix products**, for the same answers to the last bit.
 - **A new name.** nimarray is now narry.
 
 It is still an experiment, and names and syntax can still move. The whole list is in the [changelog](https://github.com/pietroppeter/narry/blob/02d7a6b91fd0594e83acca57fa616ad45abd33b1/CHANGELOG.md).
@@ -60,22 +69,22 @@ b = ny.asarray([4.0, 7.0])
 print(ny.linalg.solve(x, b))        # [1.0, 2.0]
 ```
 
-It has every name of the standard, takes arrays from NumPy and gives them back without a copy, and passes scikit-learn's own tests for such libraries ([narry in Python](../../in-python/), and [how it is made](../narry-in-python/)).
+The Python package has every name of the standard, takes arrays from NumPy and gives them back without a copy, and passes scikit-learn's own tests for array libraries other than NumPy ([narry in Python](../../in-python/), and [how it is made](../narry-in-python/)).
 
 For Nim, 0.2.1 has:
 
-- **A GPU as a backend**, for a program that asks, with numbers of 32 bits ([An array in a GPU's memory](../an-array-in-a-gpu/)).
-- **Memory shared with other libraries** through DLPack. That makes 225 names of 226, and the last makes no sense in Nim ([The last names](../the-last-names/)).
-- **Ready-made libraries** to link, for Linux, macOS and Windows ([how](../../backends/)).
-- **Some corners corrected**: the [changelog](https://github.com/pietroppeter/narry/blob/main/CHANGELOG.md) lists them.
+- **A GPU as a backend**, for a program that asks, with numbers of 32 bits. A *backend* is the part of narry that holds the numbers and computes with them ([An array in a GPU's memory](../an-array-in-a-gpu/)).
+- **Memory shared with other libraries** through DLPack, an agreement that NumPy and PyTorch follow too. That makes 225 names of 226. The last one, `__array_namespace__`, makes no sense in Nim: a Python program uses it to ask an array for its library ([The last names](../the-last-names/)).
+- **Ready-made libraries**, for Linux, macOS and Windows: narry's CPU backend already compiled, for a program to link ([how](../../backends/)).
+- **Some answers corrected**, in rare cases such as the sign of a NaN: the [changelog](https://github.com/pietroppeter/narry/blob/main/CHANGELOG.md) lists them.
 
 A program written for 0.2.0 needs no change. From here on, the page is as it was for 0.2.0.
 
 ## Parts and waves
 
-The two largest boxes of 0.2 hold linear algebra and the Fourier transforms, and both do a similar thing: they take an array apart into simple pieces that add up to it again. If a few pieces are nearly enough, the rest can be left out.
+The two largest boxes of 0.2 hold linear algebra and the Fourier transforms. Each has functions that do a similar thing: they take an array apart into simple pieces that add up to it again. If a few pieces are nearly enough, the rest can be left out.
 
-The crystal in the figure is grown as in [the post on 0.1](../narry-0-1/#a-snowflake-line-by-line), on a smaller floor. It is an array of 61 by 61 numbers: how bright each cell is.
+The crystal in the figure is grown as in [the post on 0.1](../narry-0-1/#a-snowflake-line-by-line), on a smaller floor of six-sided cells. It is an array of 61 by 61 numbers: how bright each cell is.
 
 **A part is a column times a row.** Every row of a part is the same row, only brighter or darker. `svd` finds the parts, the heaviest first. This is the sum of the first `k`:
 
@@ -88,7 +97,7 @@ The crystal in the figure is grown as in [the post on 0.1](../narry-0-1/#a-snowf
 let shown = crystal("narry")
 proc percent(k: int; waves: bool): string = $int(shown.off(if waves: shown.fromWaves(k) else: shown.fromParts(k)) * 100 + 0.5) & "%"
 nbText: &"""
-To be fair to both, the pictures are paid for with the same count of numbers. A part costs {numbers(1)}, a column and a row. A wave costs three: two for how much of it there is, and one to say which wave it is.
+To be fair to both, the two pictures are always made from the same count of numbers. A part costs {numbers(1)}, a column and a row. A wave costs three: two for how much of it there is, and one to say which wave it is.
 
 For the crystal of *narry*:
 
@@ -101,8 +110,8 @@ For the crystal of *narry*:
 
 *Off by* compares the size of what is missing or wrong with the size of the crystal.
 
-**The waves win while numbers are few**, and the picture shows why. The floor is stored as a square, each row pushed half a cell sideways. Of the three lines on which the six arms lie, one runs along a row of the array and one along a column, so a single part can draw either.
-The third runs across, and a column times a row is bad at that: the left crystal gets its last two arms late. A wave has no favourite direction. (More on this in [A picture in few numbers](../a-picture-in-few-numbers/), where a white bar is turned.)
+**The waves win while numbers are few**, and the picture shows why. The floor is stored as a square, each row pushed half a cell sideways. Of the three lines on which the six arms lie, one runs along a row of the array and one along a column. A part can be bright in one row only, or in one column only, so a single part can draw either line.
+The third line runs across rows and columns. It has a different cell in each row, while all the rows of a part are the same, so it takes many parts: as you move the slider, the left crystal gets its last two arms late. A wave has no favourite direction. (More on this in [A picture in few numbers](../a-picture-in-few-numbers/), where a white bar is turned.)
 
 Neither is a good way to store a snowflake: {numbers(30)} numbers are close to the {thousands(side * side)} cells it has. The best one is five letters long, because the text grows the crystal again.
 """
@@ -126,21 +135,21 @@ nbCode:
   echo solve(A, b)
   echo det(A)
 
-nbText: """
+nbText: &"""
 The names are the standard's:
 
-- **Equations**: `solve`, `inv`, `det`, `slogdet`, `cholesky`. A table is cut in halves until 16 columns are left ([Solving a system by halves](../solving-a-system-by-halves/)). Beside the standard, `solveTriangular` and `choSolve`.
-- **A table taken apart**: `qr`, `svd`, `eigh`, `eig`, the values alone, `pinv` and `matrixRank` ([QR, eigenvalues and singular values](../qr-eigenvalues-and-singular-values/)).
-- **What needs neither**: `outer`, `cross`, `trace`, `diagonal`, `matrixPower` and the norms ([Products, diagonals and norms](../products-diagonals-and-norms/)).
+- **Equations**: `solve`, `inv`, `det`, `slogdet`, `cholesky`. They cut a table in halves until 16 columns are left. What one half changes in the other is then a single matrix product, which is much faster than going through the table once for each column ([Solving a system by halves](../solving-a-system-by-halves/)). Two more are not in the standard. `solveTriangular` is for a table with only zeros on one side of the diagonal, and `choSolve` solves again with a `cholesky` that was already computed.
+- **Decompositions**, which take a table apart into simpler ones: `qr`, `svd`, `eigh` and `eig`. `svdvals`, `eigvalsh` and `eigvals` give the values without the vectors, and `pinv` and `matrixRank` are here too ([QR, eigenvalues and singular values](../qr-eigenvalues-and-singular-values/)).
+- **Products, diagonals and norms**: `outer`, `cross`, `trace`, `diagonal`, `matrixPower` and the norms. Most need no decomposition; a negative power uses `inv`, and three of the norms of a table use its singular values ([Products, diagonals and norms](../products-diagonals-and-norms/)).
 
 Two models of scikit-learn stand on them, as examples to read and copy: [a PCA and a linear regression](../a-pca-and-a-line/).
 
-We expected to borrow somebody else's fast code for this, as NumPy does. First we asked what it would give, and found that few programs take large tables apart. So nothing was borrowed ([What to borrow for speed](../what-to-borrow-for-speed/)).
+We expected to borrow somebody else's fast code for this, as NumPy does. First we asked who needs it, and what it would give. We ran the examples of scikit-learn: of the {thousands(decomposed)} tables they take apart, {large} have more than 200 rows and columns. So Pietro chose to borrow nothing for now, and to accept that large decompositions are slower than NumPy's ([What to borrow for speed](../what-to-borrow-for-speed/)).
 
 ### The answer that was wrong
 
-`eig` once lost eigenvalues, and said nothing. Asked for twenty numbers that should be 1, 2, 3, up to 20, it gave eighteen zeros and 105 twice. Our own check let it through. A side quest about [roots that fly](../roots-that-fly/) found it, a few hours before the release.
-Both the solver and the check are repaired, and [Eigenvalues that were lost](../eigenvalues-that-were-lost/) tells how.
+`eig` and `eigvals` once lost eigenvalues, and said nothing. Asked for twenty numbers that should be 1, 2, 3, up to 20, `eigvals` gave eighteen zeros and 105 twice. The table holds very large numbers beside small ones, and the small ones were lost in the rounding. Our own tests let it through, because they allowed an error in proportion to the largest number of the table, and beside that a lost 1 is nothing.
+A side quest (a small detour beside the main work, playful or historical) found it, a few hours before the release: [Roots that fly](../roots-that-fly/) looks for the roots of an equation, and finds them with `eigvals`. No release had the mistake: both the solver and the check are repaired, and [Eigenvalues that were lost](../eigenvalues-that-were-lost/) tells how.
 
 ## Fourier transforms
 
@@ -182,15 +191,15 @@ How many times NumPy's time an operation takes, on a cloud machine with an Intel
   row("a table times a vector, side 400", "product", "matmul(s, x)", 400) &
   row("the largest of each row of ten", "reductions", "max(t, axis = 1)", 1_000_000) & &"""
 
-Not everything moved. On a million numbers the typical operation takes {short(now.typical(1_000_000))} times NumPy's time, and took {short(old.typical(1_000_000))}. The two runs were a day apart on two machines of the same kind, so only the ratios are compared.
+Not everything moved. On a million numbers the typical operation (a geometric mean over most of those we time) takes {short(now.typical(1_000_000))} times NumPy's time, and took {short(old.typical(1_000_000))}. The two runs were a day apart on two cloud machines, both with an Intel Xeon but not the same one. So we compare only the ratios with NumPy, which ran beside narry each time.
 
-- **The product** goes in blocks, with a kernel as wide as the processor's registers, on Intel and AMD ([A product as wide as the processor](../a-product-as-wide-as-the-processor/)). A Mac, Nimony and a browser keep the loop they had.
-- **The first release build** of a small program takes 16 seconds where it took 41, and the CPU backend can also be linked as a library, from Nim or from C ([What a first build costs](../what-a-first-build-costs/)).
-- **In a browser**, `float32` and whole numbers no longer fall far behind `float64` ([Short rows](../short-rows/)).
+- **The product of two tables** goes in blocks, and its innermost loop now uses the processor's wide registers, so that one instruction works on several numbers. This is for Intel and AMD ([A product as wide as the processor](../a-product-as-wide-as-the-processor/)). A Mac, Nimony and a browser keep the loop they had.
+- **The first build** of a small program with `-d:release` takes 16 seconds where it took 41, on four cores: narry's loops were in one large C file, and now they are in nine, which are compiled at the same time. The CPU backend can also be compiled once, as a library, and linked from Nim or from C: then that first build takes 2 seconds ([What a first build costs](../what-a-first-build-costs/)).
+- **In a browser**, `float32` and whole numbers of up to 32 bits no longer fall far behind `float64` in products and sums. A product of two `float32` tables took {behind("js_before")} times as long as one of `float64`, and now takes {behind("js_after")} times ([Short rows](../short-rows/)).
 
 ## The new name
 
-**nimarray is now narry**: an *n*, an *array*, and *nary a loop*. [From nimarray to narry](../from-nimarray-to-narry/) has the whole story, the band included.
+**nimarray is now narry**: an *n*, an *array*, and *nary a loop* (*nary* is an old dialect word for *not one*). [From nimarray to narry](../from-nimarray-to-narry/) has the whole story, and the other Narry: for fans of the band One Direction, it is Niall and Harry.
 
 ### What to change in a 0.1 program
 
@@ -208,19 +217,19 @@ Side quests of these nineteen hours, each explained from scratch:
 | [Two drums that sound the same](../two-drums-that-sound-the-same/) | two shapes, one set of notes: eigenvalues you can hear |
 | [A planet lost, and found with least squares](../a-planet-lost-and-found/) | how Gauss told astronomers where to look |
 | [Name that tune](../name-that-tune/) | a song, much noise, and a guess |
-| [Roots that fly](../roots-that-fly/) | change one number by a billionth, and watch ten roots leave |
+| [Roots that fly](../roots-that-fly/) | change one number of an equation by less than a billionth of itself, and watch ten of its twenty roots fly off |
 | [How snow crystals grow](../how-snow-crystals-grow/) | four hundred years of asking why six |
-| [A snowflake with a crank](../a-snowflake-with-a-crank/) | the crystal on a Playdate, in black and white |
+| [A snowflake with a crank](../a-snowflake-with-a-crank/) | the crystal on a Playdate, a small game console, in black and white |
 
 """
 
 nbText: &"""
 ## What it cannot do yet
 
-- **Four names of the standard** (in 0.2.1, one). Three hand an array's memory to another library, and one makes no sense in Nim.
+- **Four names of the standard** (in 0.2.1, one). Three are for sharing an array's memory with another library, and one makes no sense in Nim.
 - **Large decompositions quickly.** With 200 columns, `eigh` and `svd` take {slower("eigh(h)")} and {slower("svd(s)")} times as long as in NumPy, and `eig` {slower("eig(s)")} times.
 - **Threads**: narry's own backend uses one.
-- **Your own function** of one number, over a whole array.
+- **Your own function** over a whole array: there is no `vectorize`, as NumPy has, to apply a function you wrote to every item.
 - **A GPU, and Python**: both came [with 0.2.1](#0-2-1-a-day-later-python-and-a-gpu).
 
 ## In numbers
@@ -231,7 +240,7 @@ nbText: &"""
 | calls compared with NumPy's answer | {before["cases"].getInt.thousands} | {release["cases"].getInt.thousands} |
 | posts in the devlog | {before["posts"].getInt} | {release["posts"].getInt} |
 
-In between lie {release["commits"].getInt} changes to `main`. Of the calls, {release["loose"].getInt.thousands} may be a few roundings away from NumPy, because NumPy's own answer moves from one machine to another or because every number of the answer is a long sum, as in a Fourier transform. The others are the same to the last bit.
+In between lie {release["commits"].getInt} changes to `main`. A call is a function with its arguments, and we keep NumPy's answer to each. Of the calls, {release["loose"].getInt.thousands} may be a few roundings away from NumPy, because NumPy's own answer moves from one machine to another or because every number of the answer is a long sum, as in a Fourier transform. The others are the same to the last bit.
 Decompositions are not in that count: they have more than one right answer, so they are [judged by what they must satisfy](../when-two-decompositions-are-the-same/).
 
 What it took, in hours and in Pietro's own time, is in [What two releases took](../what-two-releases-took/).

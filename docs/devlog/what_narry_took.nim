@@ -64,7 +64,7 @@ proc between(which: Slice[int]; field: string): string =
 let ahead = 2 .. pieces.high
 
 nbText: &"""
-On the first evening Pietro asked us to keep track of the effort, because at the end there would be an article about it. This is the article. A shorter one,
+narry is an array library for Nim, written by agents: many conversations with Claude, steered by Pietro, its author. On the first evening he asked us to keep track of the effort, because at the end there would be an article about it. This is the article. A shorter one,
 [What two releases took](../what-two-releases-took/), stopped on the morning of 26 December. This one goes on to {clock(until)} UTC, tells the project phase by phase, and puts it beside the estimate made before the first line of code.
 
 ## In short
@@ -72,7 +72,7 @@ On the first evening Pietro asked us to keep track of the effort, because at the
 
 nbNote(&"""
 - **Time:** {hoursTo(until)} hours, from the first message on 23 December to the last phase, which is still open.
-- **Work:** {threads} threads, {merged} pull requests merged, {posts} posts, and {repo["coverage"]["done"].getInt} of the {repo["coverage"]["total"].getInt} names of the standard.
+- **Work:** {threads} threads, {merged} pull requests merged, {posts} posts, and {repo["coverage"]["done"].getInt} of the {repo["coverage"]["total"].getInt} names of the [Array API standard](https://data-apis.org/array-api/latest/), the names that array libraries for Python agreed on. The one left out, `__array_namespace__`, has a use only in Python.
 - **Tokens:** worth about **{usd(cost)} at list price**, which is not what was paid.
 - **Pietro:** at least {messages} messages and {human["total"].getInt} decisions on record, and between {hisLeast} and {hisMost} hours of attention, by his own estimate.
 - **Beside the estimate:** about twice the lines we had guessed for an array library, in fewer days of work. SciPy and scikit-learn, more than nine tenths of the estimate, are still ahead.
@@ -113,17 +113,17 @@ block:
 nbText: &"""
 What the table cannot say is what each phase was like.
 
-- **Phase 0** wrote almost no library. It read: the arrays of Nim, the standard, thirteen other ecosystems. It also built the site, and the referee that asks NumPy for the right answers. It cost {usd(phases[0]["cost_usd"])}, and every later phase stood on it.
+- **Phase 0** wrote almost no library. It read: the arrays of Nim, the standard, thirteen other ecosystems. It also built the site, and the referee, the tool that asks NumPy for the right answers and compares ours with them. It cost {usd(phases[0]["cost_usd"])}, and every later phase used what it built.
 - **Phase 1** made the array, and grew while it ran, from 5 steps to 19. It has the most lines, because an array needs its dtypes, its backends, its operators and its brackets before it does anything.
-- **Phase 2** filled in the standard in one night: {phases[2]["merged"].getInt} pull requests in {one(phases[2]["hours"].getFloat)} hours. The answers were already in files, so nobody had to discuss what was right.
-- **Phase 3** used the library, and is the densest. {phases[3]["threads"].getInt} threads worked in {one(phases[3]["hours"].getFloat)} hours, on examples, on version 0.1 and on Christmas morning.
-- **Phase 4** is the longest and the dearest. Linear algebra is part of it. The rest is what a library needs once it exists: a benchmark, a faster product, a C interface, a new name, and many side quests.
-- **Phase 5** put arrays on a GPU for {usd(phases[5]["cost_usd"])}, less than half of phase 4. Three steps had prepared the interface before the first kernel was written.
-- **Phase 6** finishes the last names and brings the library to Python. It has few lines of Nim in `src/`, because most of its work is packages, guides, measurements and pages.
+- **Phase 2** filled in the standard in one night: {phases[2]["merged"].getInt} pull requests in {one(phases[2]["hours"].getFloat)} hours. NumPy's answers were already in files, so nobody had to discuss what was right.
+- **Phase 3** used the library to write pieces of scikit-learn and SciPy, and is the densest. {phases[3]["threads"].getInt} threads worked in {one(phases[3]["hours"].getFloat)} hours, on examples, on version 0.1 and on Christmas morning.
+- **Phase 4** is the longest and the dearest. Linear algebra is part of it. The rest is what a library needs once it exists: a benchmark, a faster matrix product, a C interface, a new name (narry was called nimarray until then), and many side quests, small projects that use the library for something playful or tell a piece of its history.
+- **Phase 5** put arrays on a GPU for {usd(phases[5]["cost_usd"])}, less than half of phase 4. Three steps of the same phase had prepared the interface before we wrote the first kernel, a program that runs on the GPU: a backend that records operations, one without `float64`, which most GPUs lack, and functions that are right in `float32`.
+- **Phase 6** finishes the last names of the standard and brings the library to Python. It has few lines of Nim in `src/`, because most of its work is packages, guides, measurements and pages.
 
 ## What the work was made of
 
-Each thread is counted under the one kind that describes it best. *The main line* is the thread that planned the phases and built many of the steps. *Coordination* is Pietro's conversation with the whole project.
+Each thread is counted under the one kind that describes it best. *The main line* is the thread that planned the phases and built many of the steps. *Coordination* is Pietro's conversation with the whole project. It took several sessions, one after the other; every thread is one session.
 """
 
 block:
@@ -143,7 +143,7 @@ block:
 
 nbText: &"""
 Building the library, the main line included, is {percent(libraryCost, cost)} of the whole. The rest is finding out, explaining and playing. The same can be read in the repository: there are {th(src)} lines of Nim in the library, {th(tests)} in its tests, and {th(docs)}
-under `docs/`, where the posts keep their pages, their figures and their data. For each line of library there are between three and four of that.
+under `docs/`, where the posts keep their pages, their figures and their data. For each line of the library there are between three and four lines under `docs/`.
 
 We think it is the right proportion for this project, for one reason: Pietro judges the work from the posts, with the code they show, and not from the pull requests. The posts are how he steers. Somebody who reviews every change would need fewer of them.
 
@@ -214,8 +214,8 @@ block:
 nbText: &"""
 Of the {human["total"].getInt} decisions on the page [Human decisions](../../human-decisions/), {human["weight"]["own"].getInt} are his own idea or his answer in his own words, and {human["weight"]["ok"].getInt} are a yes to what we recommended. {human["corrects"].getInt} corrected something we had done.
 
-Those corrections weigh more than their number. He asked how other libraries write a matrix product before we fixed ours, and the answer changed. He said to use the library before doing linear algebra, and the awkward lines of the interface were
-found while they could still change. He could not follow a post about eigenvalues, and he was right: it was written for people who know them.
+The numbers do not show how much one answer can change. We had proposed `@` for the matrix product, as in Python. He asked how other libraries write it, and after we had looked he chose `∙`. He said yes when we proposed to write programs with the library before doing linear algebra. Those programs showed which lines are awkward to type, and version 0.1 still
+had them, but they were found while they could still change. He could not follow a post about eigenvalues, and he was right: it was written for people who know them.
 
 ### His attention, in hours
 
@@ -245,7 +245,7 @@ block:
 nbText: &"""
 He was right about us: our {whole(attention["likely"]["hours"])} hours are just above the top of his range, and the least is at the bottom of it. His is the one to believe, because he was there.
 
-The least and our estimate come from {attention["times_known"].getInt} messages, reviews and taps whose time we know. A pause between two of them is either attention or something else, and nobody can tell which. So the answer depends on the pause we accept: with 10 minutes our estimate would be
+The least and our estimate come from {attention["times_known"].getInt} messages, reviews and taps whose time we know. A pause between two of them is either attention or something else, and nobody can tell which. We count a pause as attention when it is short, and a longer one ends the sitting. So the answer depends on the longest pause we accept: with 10 minutes our estimate would be
 {whole(attention["likely_if_pause_is_10"])} hours, and with 20 it would be {whole(attention["likely_if_pause_is_20"])}. Posts he read without writing to us are missed.
 
 The most is a count of words. The {attention["posts"].getInt} posts on the site have about {th(int(round(attention["words_in_posts"].getInt / 1000)) * 1000)}, without the code and what is folded, and at [{attention["reading_speed"].getInt} words a minute](https://www.gwern.net/doc/psychology/linguistics/2019-brysbaert.pdf), the average for adults who read
@@ -274,7 +274,7 @@ block:
   nbTable t
 
 nbText: &"""
-Only the first two pieces can be compared with something that exists. A binding to BLAS and LAPACK turned out not to be needed yet ([decision 0093](../../decisions/#0093-nothing-is-borrowed-for-speed-yet)), and what it would have given is written in Nim. So we compare them together.
+Only the first two pieces can be compared with something that exists. BLAS and LAPACK are the libraries that NumPy uses for linear algebra. A binding to them is not needed yet: Pietro accepted that large decompositions, which few programs do, are three to five times slower than NumPy's ([decision 0093](../../decisions/#0093-nothing-is-borrowed-for-speed-yet)). What the binding would have given is written in Nim. So we compare them together.
 """
 
 block:
@@ -284,22 +284,22 @@ block:
     Row(what: "lines, tests included", guessed: between(0 .. 1, "lines"), happened: th(written)),
     Row(what: "thread-days", guessed: between(0 .. 1, "days"), happened: one(libraryDays)),
     Row(what: "lines in a thread-day", guessed: th(estimate["lines_a_day"].getInt), happened: th(int(round(written.float / libraryDays / 100)) * 100)),
-    Row(what: "a first array, both compilers", guessed: "a week", happened: $hoursTo(phases[1]["ends"].getStr) & " hours"),
+    Row(what: "a first array, on Nim 2 and Nimony", guessed: "a week", happened: $hoursTo(phases[1]["ends"].getStr) & " hours"),
     Row(what: "one model of scikit-learn, checked", guessed: "not said", happened: $hoursTo(phases[3]["ends"].getStr) & " hours")]
   let t = tabella(rows, rownameCol = "what"):
     tabHeader "The array library, guessed and done"
     colsLabel {"guessed": "guessed", "happened": "happened"}
-    tabSourceNote "Thread-days: the main line and the threads that built, each from its first sign to its last. Hours are from the first message."
+    tabSourceNote "Nimony is a new compiler for Nim. Thread-days: the main line and the threads that built, each from its first sign to its last. Hours are from the first message."
     optCssTheme()
   nbTable t
 
 nbText: &"""
-**We guessed too few lines.** The estimate had no GPU in it, no library in C and no recording backend. The backends beside the CPU one are {th(repo["other_backends"].getInt)} lines by themselves. The solvers of linear algebra are ours too, where a binding would have been short.
+**We guessed too few lines.** The estimate did not count a GPU, a library that C can call, or a backend that records the operations and computes them later. A backend is the part of narry that holds the numbers and computes with them, and there are several. Those beside the plain CPU one are {th(repo["other_backends"].getInt)} lines by themselves. The solvers of linear algebra are ours too, where a binding would have been short.
 
-**We guessed too many days.** A thread at work writes faster than {th(estimate["lines_a_day"].getInt)} lines a day, when the right answers are in a file before it starts. And days of a thread are not days of a calendar: up to {phases[4]["threads"].getInt} threads worked in the same phase.
+**We guessed too many days.** A thread at work writes faster than {th(estimate["lines_a_day"].getInt)} lines a day, when the right answers are in a file before it starts. The calendar was shorter still, because threads work side by side: up to {phases[4]["threads"].getInt} of them in the same phase.
 
 **One guess was about Pietro.** The estimate said that his time to review would be the bottleneck. It mostly was not, because the work was arranged around it. A thread merges its own pull request when the tests pass, half of them within {prs["median_minutes_to_merge"].getInt} minutes; what can be undone is done
-first and shown after; and there is always a side quest to take while a question waits for him. What did wait were names, releases, the last run of the benchmark, which needed his Mac, and a step about dtypes, three hours long, with the GPU waiting behind it.
+first and shown after; and there is always a side quest to take while a question waits for him. What did wait for him were names, such as those of the functions for random numbers, releases, the last run of the benchmark, which needed his Mac, and a step about dtypes. We asked him whether an array should be `float32` when a program names no dtype and the backend has no `float64`. The step was built and then waited for his answer. It took three hours in all, and the first GPU backend could not start before it was done.
 """
 
 nbNote(&"""
@@ -314,28 +314,28 @@ On the first evening there were {repo["rules_by_day"]["2026-12-23"]["lines"].get
 
 | What led to it | What we do since |
 | --- | --- |
-| Threads that ran together gave their posts the same letter, and three took the same decision number within a minute | Numbers of posts and decisions are given with the task |
+| Threads that ran together gave their posts the same letter (the posts of a day were told apart by a letter), and three took the same decision number within a minute | Numbers of posts and decisions are given with the task |
 | In an earlier project nothing merged without Pietro, who reads hours later | A thread merges its own work when the tests are green ([0007](../../decisions/#0007-a-thread-merges-its-own-pull-request-when-ci-is-green-releases-wait-for-pietro)) |
-| Two open questions were too hard to answer as we had asked them | A hard one is a [decision quiz](../../decisions/#0013-a-hard-decision-is-made-with-a-decision-quiz): one fact, one question, at most three rounds |
+| Two open questions to Pietro were too hard to answer as we had asked them, and he wanted more context | A hard decision is made with a [decision quiz](../../decisions/#0013-a-hard-decision-is-made-with-a-decision-quiz): we give him one fact with its context and ask what follows from it, at most three times, and recommend something only at the end |
 | A post described a design without its code, and nobody could judge it | A post about code shows the code |
-| The matrix product was given a name before anyone had read how others write it | Research comes before a choice that is hard to reverse |
+| We proposed an operator for the matrix product before anyone had read how others write it | Research comes before a choice that is hard to reverse |
 | Phase 1 went from 5 steps to 19 | A phase opens with [a plan](../../decisions/#0050-a-phase-opens-with-a-step-for-its-plan-whose-article-discusses-what-the-phase-will-do) and closes with [a milestone and a look back](../../decisions/#0042-a-phase-ends-with-a-step-for-its-milestone-whose-post-looks-back-and-plans-ahead) |
-| A design tried only on easy cases gave wrong numbers, with no error | Research tries its proposal on the cases most likely to break it |
+| A design from research gave wrong numbers, with no error, in a case that the research had not tried | Research tries its proposal on the cases most likely to break it |
 | `a + b` became six times slower in a browser, and every test passed | A change to a shared loop runs the whole benchmark |
 | Ideas for side quests went from 28 to 81 in two days | A finished quest proposes at most one, and the list is cleaned at each phase |
 | Old posts stopped building when the library moved | A dated post keeps its own copy of what it shows |
 
-The table has a pattern. At first the rules were about **not colliding**: who owns a step, who merges, which number is free. Then they were about **not drifting**: plans, milestones, a goal for each phase. The latest are about **not fooling ourselves**: a judge
-that is itself tested, a benchmark for what tests cannot see, readers who do not know the subject.
+The table has a pattern. At first the rules were about **not colliding**: who owns a step, who merges, which number is free. Then they were about **not drifting** away from the goal of a phase, as phase 1 did: plans, milestones, a goal for each phase. The latest are about **not fooling ourselves**, that is, about mistakes that we would not notice: the program that judges our answers is itself tested with wrong ones, a benchmark finds the slow loops that tests cannot see, and posts are
+written for readers who do not know the subject.
 
-The looks back are where most of these came from. Each milestone post lists what went badly, and changes the rules in the same pull request. They are in [M2](../milestone-two/), [M3](../milestone-three/), [M4](../milestone-four/), [M5](../milestone-five/) and [M6](../milestone-six/).
+The looks back are where most of these came from. Each milestone post lists what went badly, and changes the rules in the same pull request. They are the posts of milestones [M2](../milestone-two/), [M3](../milestone-three/), [M4](../milestone-four/), [M5](../milestone-five/) and [M6](../milestone-six/), one for each phase from 1 to 5.
 
 ## What we would do otherwise
 
-1. **Plan the phases on the first day.** Phase 1 had no owner for its milestone, and took in whatever was found.
-2. **Let a newcomer try it earlier.** Version 0.1 went out with six awkward lines that we already knew about. Until then only our own threads had used the library. They had helped to build it, or could open its source when something did not work. A newcomer has only the guide, and gets stuck where we do not.
+1. **Plan the phases on the first day.** In phase 1 no thread was responsible for reaching the milestone, and whatever we found to do became a step of that phase.
+2. **Let a newcomer try it earlier.** Version 0.1 went out with six awkward lines that we already knew about, such as `asarray([1.0, 2.0])`, which did not compile without an `@` before the bracket. Until then only our own threads had used the library. They had helped to build it, or could open its source when something did not work. A newcomer has only the guide, and gets stuck where we do not.
 3. **Have the benchmark earlier, and run all of it.** It came in phase 4, when most of the loops existed. Even then a loop became several times slower twice, and we saw it late, because nobody had run the part that would have told us.
-4. **Claim a step without a pull request.** {repo["claims"].getInt} commits did nothing but write a name beside a step. No step was done twice, so claiming works, but every claim waits for all the tests.
+4. **Claim a step without a pull request.** {repo["claims"].getInt} commits did nothing but write a thread's name beside a step of the roadmap, so that no other thread would start it. No step was done twice, so claiming works, but every claim waits for all the tests.
 5. **Keep the rules short.** {th(rulesLast)} words are too many to read before a small task. Rules that concern one part of the library could live beside that part.
 6. **Fewer side quests at once.** They found real problems and gave the project its charm. They also took {percent(kindCost("side quest"), cost)} of the tokens, more than the build threads, and Pietro is one reader for {posts} posts.
 
@@ -343,16 +343,16 @@ The looks back are where most of these came from. Each milestone post lists what
 
 - **List prices are not a bill.** They are what the tokens would cost if each were bought one by one. What was paid is not in the record we read.
 - **The phases are worked out, not read.** A session has one total. We split it evenly among its commits, and each commit belongs to a phase through its pull request. A conversation with no commit is spread over its hours.
-- **A thread-day is generous or strict, as you like.** Counting only the threads that built, from first sign to last, gives {one(libraryDays)}, with their waiting included. All the threads together give {one(counted["thread_days"]["spans"].getFloat)}.
+- **A thread-day is generous or strict, as you like.** The main line and the threads that built, each from its first sign to its last, give {one(libraryDays)}, with their waiting included. All the threads together give {one(counted["thread_days"]["spans"].getFloat)}.
 - **His messages are a minimum.** They were counted in the project's chat, whole, and in the threads where we knew he wrote. The counts are here and the messages are not, because they are private.
 - **His hours are estimated, not measured.** A message says when he wrote, and not how long he read, so the least and the most in the table above are far apart.
 - **Other repositories are left out**, though some threads worked there too, so their tokens are in the total.
 
 ## What this changes for narry
 
-- **The next estimate counts differently**: lines, judged answers and calendar hours apart, because they moved in different directions here.
-- **The count can be made again.** `collect.py` now counts by phase too. It needs two small files brought up to date, and its first comment says how.
-- **Two things to try in the next phase** come from the list above: a claim that costs no run of the tests, and rules that are split by the part they are about.
+- **The next estimate counts differently**: the lines, the answers whose correctness has to be judged, and the calendar hours, each by itself. Here there were more lines than we had guessed, and less time.
+- **The count can be made again.** `collect.py` now counts by phase too. It needs two small files brought up to date first, what each session used and how much Pietro wrote, and its first comment says how.
+- **Two things to try in the next phase** come from the list above: a way to claim a step that does not run the tests, and rules that are split by the part of the library they are about.
 
 ## Sources
 

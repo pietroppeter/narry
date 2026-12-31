@@ -69,7 +69,7 @@ The crystal itself, its two rules and its weather, is explained in [section 10](
 """
   nbMermaid diagram(), "The states of the app. An arrow that comes back to its own state changes nothing in what you can do next."
   nbText """
-**4. The counter.** Every array of the app lives on a backend that computes with narry's own and counts what it is asked. A program can [bring its own backend](../../backends/), so nothing else had to change.
+**4. The counter.** A *backend* is the part of narry that holds the numbers and computes with them. The arrays of the app live on a backend made for it, which passes each request to narry's own and counts the array operations. A program can [bring its own backend](../../backends/), so nothing else had to change.
 
 - **An array operation** is one request, whatever the size of the array: add two arrays, slide one, choose with a mask.
 - **A calculation** is one number worked out by such an operation, or read by a sum or a maximum. Moving numbers around counts none.
@@ -90,8 +90,8 @@ nbText: """
 [narry](../../) is an array interface library for [Nim](https://nim-lang.org) that follows the [Python array API standard](https://data-apis.org/array-api/latest/): one agreed list of functions, and how each behaves, so that the same code can
 run on NumPy, PyTorch and other array libraries. It works on Nim 2, compiled to C or JavaScript, and on [Nimony](https://github.com/nim-lang/nimony), the new Nim compiler, which is still being built.
 
-What computes behind the interface is a **backend**. This first release comes with a first one in plain Nim, which gives NumPy's answers for 185 of the standard's 226 functions. Two more show that it can be swapped: a toy *tape*, which
-records what you ask and computes later, and [Arraymancer](../arraymancer-as-a-backend/), through a small bridge.
+What computes behind the interface is a **backend**. This first release comes with a first one in plain Nim, which gives NumPy's answers for 185 of the standard's 226 functions. Two more show that the backend can be swapped: a toy called the *tape*, which
+records what you ask and computes later, and [Arraymancer](../arraymancer-as-a-backend/), Nim's main array library, whose arrays a small module puts behind the same interface.
 
 To use it in your own program:
 
@@ -99,7 +99,7 @@ To use it in your own program:
 nimble install narry
 ```
 
-That brings the newest version. This page is about the first, and it is dated on the day 0.1.2 came out: the library was then called nimarray ([why it changed](../from-nimarray-to-narry/)), and what came after is in [the next release's post](../narry-0-2/).
+That brings the newest version. This page is about 0.1, the first release, and it is dated on the day 0.1.2 came out. The library was then called nimarray ([why it changed](../from-nimarray-to-narry/)), and this page uses the new name. What came after is in [the next release's post](../narry-0-2/).
 It needs Nim 2.4 or later and no other package, and its licence is MIT. **It is an experiment, and young**: names and syntax can still move, and today, for real work in Nim, use
 [Arraymancer](https://github.com/mratsim/Arraymancer).
 
@@ -131,10 +131,10 @@ nbText: &"""
 ## In the box, and where it goes
 
 - **One array type**, with NumPy's rules and Nim's syntax. {done} of the {wanted} functions of the standard are here.
-- **NumPy's answers.** {cases.thousands} calls are compared with what NumPy returned, all but {loose} of them to the last bit. Those are calls where NumPy's own answer moves from one machine to another, such as `exp` and `sin`: there a few units in the last place are allowed.
+- **NumPy's answers.** {cases.thousands} calls are compared with what NumPy returned, all but {loose} of them to the last bit. Those are calls where NumPy's own answer moves from one machine to another, such as `exp` and `sin`: there a difference of a few roundings is allowed.
 - **Three places to run**, from one source: Nim 2.4, Nimony, and a web page.
 - **Three backends.** One in plain Nim, which is the default and runs everywhere. [Arraymancer](../arraymancer-as-a-backend/)'s tensors, on Nim 2 and C, for a program that asks for them. And a small one that
-  records what you ask and computes it when you read the numbers: a toy, there to prove that a backend can be lazy. [Others can add theirs](../../backends/). That is also why it is not a part of Arraymancer: it is an interface, and Arraymancer is one of the things behind it.
+  records what you ask and computes it when you read the numbers: a toy, there to prove that a backend can be lazy. [Others can add theirs](../../backends/). That is also why narry is not a part of Arraymancer: narry is an interface, and Arraymancer is one of the things behind it.
 - **Around the array**: NumPy's random numbers, drawings, and on Nimony a formula turned into one loop.
 
 **Where it goes**: linear algebra and Fourier transforms are the next phase of the [roadmap](../../roadmap/). Then SciPy, then scikit-learn: those are the goals. 
@@ -196,9 +196,9 @@ The other thing AI is particularly good at is research, and explaining what it f
 
 *And three that Claude would pick*, each for something that turned up on the way:
 
-- **[An optimiser beside SciPy's](../an-optimiser-beside-scipys/)**. Ours takes SciPy's steps one for one, and there is one kind of place where SciPy stops halfway and calls it a success.
-- **[Proofs that run](../proofs-that-run/)**. Iverson's proofs of 1979, where every line is a program, run on random arrays to see where floats leave the paper.
-- **[Watch a line learn](../watch-a-line-learn/)**. Put points on the page and a line learns to part them.
+- **[An optimiser beside SciPy's](../an-optimiser-beside-scipys/)**. An optimiser looks for the lowest point of a function, and that is how a logistic regression is fitted. Ours takes SciPy's steps one for one, except in one kind of place: where the function has no finite number, SciPy can stop halfway and call it a success.
+- **[Proofs that run](../proofs-that-run/)**. In 1979 Kenneth Iverson, who made APL, wrote proofs in which every line is a program. We ran them on random arrays, to see where floats leave the paper: which steps are equal on paper, and can still change the last digits of a float.
+- **[Watch a line learn](../watch-a-line-learn/)**. Put points of two kinds on the page, and a logistic regression moves a line, step by step, until it parts them. On the way, the textbook's formula for the error gave `nan` in an ordinary fit.
 """
 
 nbText: """
@@ -242,8 +242,8 @@ nbCode:
 nbText: """
 ### Turn a formula into one loop, on Nimony
 
-`a + b * c` walks through memory twice: all the products, then all the sums. On Nimony a library can bring a plugin that reads a whole module while it compiles,
-with nothing wrapped around your code, and that can tell when an array has no other owner. So narry can turn a whole formula into one loop, with no arrays in between. (A macro on Nim 2 could do a part of this. It is not built.) A module asks for it with one line, `oneLoop()`, and its formulas stay as they are:
+`a + b * c` walks through memory twice: all the products, then all the sums. On Nimony a library can bring a plugin, a small program that the compiler runs. It reads a whole module while it compiles,
+so you do not have to put each formula inside a special block, and it sees all the operations of a formula at once. So narry can turn a whole formula into one loop, with no arrays in between. (A macro on Nim 2 could do a part of this. It is not built.) A module asks for it with one line, `oneLoop()`, and its formulas stay as they are:
 """
 
 nbText: "```nim\n" & bell & "\n```\n\n```text\n" & bellSays & "\n```"
@@ -253,7 +253,7 @@ A formula of twelve operations on a million numbers went from {nanoseconds("nimo
 A formula of two operations gains little: {nanoseconds("nimony", "two")} to {nanoseconds("joined", "two")}. And it does not always catch up: a sigmoid went from {nanoseconds("nimony", "sigmoid")} to {nanoseconds("joined", "sigmoid")},
 where NumPy takes {nanoseconds("numpy", "sigmoid")}, because its time is in the exponential and not in the loop. These were measured once, on a shared cloud machine. The answers are the same to the last bit.
 
-**It is experimental**, and it joins only `float64` arrays of one shape that lie in one block of memory. The rest runs as written. On Nim 2 and in a browser the line does nothing.
+**It is experimental**, and it joins only `float64` arrays of one shape, each in one block of memory (a view of every second column is not), and single numbers such as `mean(x)`. The rest runs as written. On Nim 2 and in a browser the line does nothing.
 How it works: [A plugin that knows arrays](../a-plugin-that-knows-arrays/).
 """
 
@@ -284,7 +284,7 @@ You can put points on a board and [watch a line learn](../watch-a-line-learn/) f
 
 ### Solve many equations at once
 
-The first piece of SciPy is an example there too. `findRoot` finds where a function is zero, for a whole array of problems together. Here are three square roots:
+The first piece of SciPy is an example there too. `findRoot` finds where a function is zero, for a whole array of problems together. Here are three square roots: for each number, it looks between 0 and the number itself for the `x` where `x * x` minus the number is zero.
 """
 
 nbCode:
@@ -293,7 +293,7 @@ nbCode:
   echo findRoot(gap, (zeros(3), numbers), @[numbers]).x
 
 nbText: """
-Its answers are SciPy's, to the last bit ([Many searches at once](../many-searches-at-once/)).
+On Nim 2, compiled to C, its answers are SciPy's to the last bit. On Nimony and in JavaScript a few differ slightly, where the function has a `sin` or an `exp` ([Many searches at once](../many-searches-at-once/)).
 
 ### And play
 
@@ -326,11 +326,11 @@ nbText: silentLine("fraction_of_integers", "`let x: float = 1/3`") &
   silentLine("backwards_end", "`\"abcd\"[0 ..< ^1]`") &
   silentLine("cast_that_widens", "`cast[int16](-1'i8)`") &
   silentLine("sine", "`sin(2.5)`") &
-  silentLine("sink_while_lent", "a value lent and given away in one call")
+  silentLine("sink_while_lent", "one call reads a value, and also hands it over to be written on")
 
 nbText: &"""
-These are the answers of Nim {nimAtRelease} and of Nimony at its commit of {nimonyAtRelease}, and Nimony changes every day. In the last one we think it is Nim 2 that is wrong; that program has to ask each compiler in its own way
-whether a value has one owner, so read it before you believe us. None of the five has been reported. ([A fresh Nimony, and fifty questions for two compilers](../a-fresh-nimony/) has the whole list.)
+These are the answers of Nim {nimAtRelease} and of Nimony at its commit of {nimonyAtRelease}, and Nimony changes every day. In the last one, the value is 5, and an addition in the same call may write its answer, 6, over it. The call should still read 5, so we think it is Nim 2 that is wrong. That program writes over a value only when nothing else in the program holds it, and it has to ask each compiler
+in a different way whether that is so. The difference could come from our question, so read it before you believe us. None of the five has been reported. ([A fresh Nimony, and fifty questions for two compilers](../a-fresh-nimony/) has the whole list.)
 
 One difference a user meets at once: Nimony wants every procedure that can fail to say so, and with arrays almost any call can. The user guide shows
 [how to say it once for a whole module](../../guide/#on-nim-2-on-nimony-in-a-browser), and Nim 2 asks for nothing.
@@ -345,7 +345,7 @@ It has already worked once. On 22 December Pietro [announced yammy](https://foru
 
 > I gave https://pietroppeter.github.io/yammy/nimony.html#what-is-missing-in-nimony to my agent.
 
-Three days later, Nimony covered four of the six gaps, and yammy's compatibility module had no code left. In its place the thread has a new finding: a crash, in a few lines that anyone can run.
+Three days later, Nimony covered four of the six gaps, and yammy's compatibility module had no code left: of the other two, one is worked around in the parser itself, and yammy does not need the other. The forum thread now has a new finding: a crash on Nimony, in a few lines that anyone can run.
 
 narry's layer is larger, and will not shrink to nothing as fast. What could move to Nim, to Nimony or to another project is on a page of its own, [Upstream debt](../../upstream/).
 """
@@ -419,7 +419,7 @@ Back to the crystal at the top of the page: this is all of it, and a good way to
 
 Take a floor of hexagonal tiles in damp air, each tile with a little water. One tile in the middle is ice. The two rules of Clifford Reiter's model (2005) grow a crystal from it:
 
-1. **Ice, and every tile that touches ice, keeps its water**, and gets a little more from above and below.
+1. **Ice, and every tile that touches ice, keeps its water**, and gets a little more from the air above and below the floor.
 2. **All other water spreads out**, each tile sharing with its six neighbours.
 
 A tile with one unit of water or more is ice. The tips of the crystal reach into damp air and grow fast. The bays between them
@@ -454,15 +454,15 @@ The questions are **masks**, arrays of true and false, and `where` chooses with 
 
 """ & codeOf("flake.nim", "grow") & """
 
-`touched` is the first rule, the average is the second. The line with `f.far` keeps the air damp at the edge.
+`touched` is the first rule, the average is the second. The line that starts with `f.water = where(f.far` keeps the air damp at the edge: it gives the outermost tiles their water back at every step. `ring` says which weather the crystal is in, from how far its tips have reached (`f.reach`).
 
 ### The weather
 
 A real snowflake falls through changing air, and all its arms meet the same changes. Here the changes come from your text. narry has NumPy's
-`RandomState`, so the same seed draws the same numbers. The text becomes the seed, and the seed draws how damp the air is at twelve distances from the middle:
+`RandomState`, so the same seed draws the same numbers. The text becomes the seed, and the seed draws twelve kinds of weather: how damp the air is, and how much water the ice gets from above and below. The crystal meets them one after the other, as its tips get farther from the middle:
 """ & codeOf("flake.nim", "weatherOf") & """
 
-Three such numbers, from another seed:
+Three numbers for how damp the air is, from another seed:
 """
 
 nbCode:
@@ -486,7 +486,7 @@ nbText: &"""
 ## Sources
 
 - Clifford A. Reiter, *A local cellular model for snow crystal growth*, Chaos, Solitons & Fractals 23, 2005: [the article](https://www.patarnott.com/pdf/SnowCrystalGrowth.pdf) and
-  [its pictures](https://webbox.lafayette.edu/~reiterc/mvp/sfn/index.html). Our edge is a hexagon, his is a circle.
+  [its pictures](https://webbox.lafayette.edu/~reiterc/mvp/sfn/index.html). At the edge of the floor the water is kept constant: our edge is a hexagon, his is a circle.
 - NumPy {numpyAtRelease}, asked for the same crystals (`numpy_flake.py`).
 - The Nim forum, [the thread on yammy](https://forum.nim-lang.org/t/14343), read on 25 December 2026.
 - This repository: [the coverage map](../../coverage/), and the posts linked above.
