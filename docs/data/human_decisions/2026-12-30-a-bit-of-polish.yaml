@@ -1,0 +1,17 @@
+# The phase after 0.3.0 is split in two.
+- at: 2026-12-30 08:12
+  phase: 7
+  about: roadmap
+  context: "The phase The first months held 12 steps done or under way since 0.3.0, among the steps that wait for what people ask."
+  decision: "The finished steps leave it for a new phase before it, called A bit of polish, which also holds release 0.3.1."
+  kind: steer
+  weight: own
+  source: 7Ae5pzvZcCYCGrw1sn55tR
+- at: 2026-12-30 08:18
+  phase: 7
+  about: targets
+  context: "Nimony 6.0.0 had just come out, and release 0.3.1 was being planned."
+  decision: "narry moves to it before the release, and a post says what that changes."
+  kind: steer
+  weight: own
+  source: BzvD9TbgPPpv4hvDu6qezL
