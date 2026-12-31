@@ -49,26 +49,32 @@ let nExamples = gallery["examples"].getInt
 doAssert gallery["no_data"].len == 1
 
 let liteSlower = blas("lite", "eigh", 500) / blas("openblas", "eigh", 500)
+let otherPost = parseFile(docsDir / "devlog" / "data" / "a_product_that_fits_the_cache" / "measured.json")["times"]
+proc fits(way: string): float = otherPost[way]["1000"].getFloat / otherPost["numpy"]["1000"].getFloat
 let productSlower = blas("lite", "product", 500) / blas("openblas", "product", 500)
 
 nbText: &"""
-Large tables are where [our plain linear algebra](../the-plan-for-linear-algebra/) falls behind NumPy's. NumPy does not do that work itself: it borrows it. Before we decide whether to borrow too, this post asks who needs it, what is worth
-borrowing, and what each way costs. The choice is Pietro's, and his answer is at the end.
+narry, the array library for Nim that this site is about, is starting on linear algebra: solving systems, eigenvalues, singular values. Large tables are where [our plain linear algebra](../the-plan-for-linear-algebra/) falls behind NumPy's. NumPy does not do that work itself: it borrows it. Before we decide whether to borrow too, this post asks who needs it, what is worth
+borrowing, and what each way costs. The choice is that of Pietro, narry's author, and his answer is at the end. "We" are the coding agents that build narry with him.
+
+The decompositions and solvers called *ours* below are not in the library yet. They are three trial programs in Nim: the `eigh` of the plan for linear algebra, called *the plan's trial* here, and two written for this post, `wider.nim` (eigenvectors) and `solve.nim` (a system of equations). We timed them on one Intel server, beside OpenBLAS, which NumPy borrows, and the plain LAPACK that NumPy carries for when it finds none. (What a BLAS and a LAPACK are comes right after the summary.)
+
+Most of the times are for `eigh`, which finds the *eigenvectors* of a symmetric table, the directions that the table only stretches. The plan for linear algebra explains it with a picture.
 
 ## In short
 
 - **Few programs decompose large tables.** We ran the {nExamples} examples of scikit-learn and wrote down every table they decompose: {grouped(all)} of them, and {wide} have more than 200 columns and rows. The few large ones are very large, up to {grouped(widestSolve)}.
 - **What is fast in a fast library is the matrix product.** NumPy carries a LAPACK of its own, for when it finds no other. It has the same methods and a plain product under them, and at 500 columns it takes {liteSlower:.1f} times as long as OpenBLAS for a table's eigenvectors.
-- **Ours was slow for reasons of its own.** The same method, reading memory in another order, takes {ms(eighOf(2, 500))} ms where the plan's trial took {ms(eighOf(0, 500))}. With the processor's wider registers it takes {ms(eighOf(4, 500))}. OpenBLAS takes {ms(blas("openblas", "eigh", 500))}.
+- **Ours was slow for reasons of its own.** For the eigenvectors at 500 columns, the same method, reading memory in another order, takes {ms(eighOf(2, 500))} ms where the plan's trial took {ms(eighOf(0, 500))}. With the processor's wider registers it takes {ms(eighOf(4, 500))}. OpenBLAS takes {ms(blas("openblas", "eigh", 500))}.
 - **In a browser NumPy borrows nothing fast either.** It runs there on that same plain copy.
-- **One door is open already.** A program on our [Arraymancer backend](../arraymancer-as-a-backend/) can ask an installed LAPACK today, with nothing new in narry.
+- **One door is open already.** A program whose arrays are on our [Arraymancer backend](../arraymancer-as-a-backend/), where another Nim library holds the numbers and computes, can ask an installed LAPACK today, with nothing new in narry.
 
 ## Two old names
 
 **BLAS** and **LAPACK** come up in every sentence about fast linear algebra, so here is what they are.
 
 - **BLAS** stands for *Basic Linear Algebra Subprograms*. It is a list of small jobs: a product of two tables, a sum of two columns, a triangle solved. It began as a list of names and arguments, not as a program, so that every maker of computers could write a fast one for theirs.
-- **LAPACK** stands for *Linear Algebra PACKage*. It is the large jobs: solve a system, find eigenvalues, take a table apart. It is written *on top of* BLAS, and arranged so that most of the work is products of tables.
+- **LAPACK** stands for *Linear Algebra PACKage*. It is the large jobs: solve a system, find eigenvalues, take a table apart (a *decomposition*). It is written *on top of* BLAS, and arranged so that most of the work is products of tables.
 
 Both are Fortran, and both are older than most of their users. The BLAS came in three rounds, called levels, each for the computers of its day. Level 1 is jobs on one column, such as the sum of two: it was published in 1979, and the routine that still
 ships carries the line "jack dongarra, linpack, 3/11/78". Level 2, a table times a column, was written in 1986 and published in 1988, and it reaches the full speed of the vector computers of those years. Level 3, a table times a table, was written in 1989 and
@@ -78,7 +84,7 @@ LAPACK is what that third level was made for. Before it there were two packages,
 achieve much greater efficiency", with "as much as possible of the computation" done by calls to the BLAS, so that the same Fortran is fast wherever somebody has written a fast BLAS. Its version 1.0 is dated 29 February 1992, and the names of its routines,
 such as `dgesv` and `dsyevd`, are still what NumPy and SciPy call today.
 
-That split is the trick. Whoever makes one job fast, the product, makes the whole of LAPACK faster. [A matrix product that fits the cache](../a-product-that-fits-the-cache/) tells how that one job is done.
+The split between BLAS and LAPACK is the trick. Whoever makes one job fast, the product, makes the whole of LAPACK faster. [A matrix product that fits the cache](../a-product-that-fits-the-cache/) tells how that one job is done.
 
 **OpenBLAS** is a fast BLAS with a LAPACK inside, in one file. Its kernels are written by hand for each family of processors, most of them in assembly.
 
@@ -99,11 +105,11 @@ of the stories, on Windows above all.
 
 faer is the one that borrows nothing and is still fast. In [its own benchmarks](https://faer.veganb.tw/benchmarks/minipc/), on one thread, its eigenvectors of a symmetric table and its LU run level with OpenBLAS from 64 columns to 4,096. It gets there
 with kernels written for each processor's registers, which is the part OpenBLAS has too. The same plots have nalgebra, a Rust library whose decompositions have no such kernels: at 1,024 columns it does under a third of OpenBLAS's work in the same time for eigenvectors,
-and about a fifth for LU. Below 32 columns it is level with the others or ahead. That is the place we are in.
+and about a fifth for LU. Below 32 columns nalgebra is level with the others or ahead. narry is in nalgebra's place: the library has no such kernels either, only plain loops. Those with wider registers further down are trials.
 
 ## How large are the tables?
 
-The [plan](../the-plan-for-linear-algebra/) said to ask this first. scikit-learn has a gallery of {nExamples} examples, from a line through ten points to maps of faces. We ran them all, with NumPy's and SciPy's functions replaced by ones that also write down the size of the table they are given.
+The [plan](../the-plan-for-linear-algebra/) said to ask this first. scikit-learn has a gallery of {nExamples} examples, from a line through ten points to maps of faces. We ran them all, with NumPy's and SciPy's functions for decompositions and systems of equations replaced by ones that also write down the size of the table they are given.
 Size here is the shorter side: a table of a thousand rows and four columns counts as 4.
 """
 
@@ -130,7 +136,7 @@ scikit-learn's compiled code asks of BLAS directly. So: many programs live at th
 nbText: &"""
 ## Who is fast, and why
 
-We asked the same questions of three libraries, on one thread: OpenBLAS (the file inside SciPy), NumPy's own `lapack_lite`, and ours where there is one.
+We asked the same questions of three libraries, on one thread: OpenBLAS (the file inside SciPy), NumPy's own `lapack_lite`, and ours where there is one. The table has the first two, in milliseconds. Cholesky and QR write a table with triangles, tables that are zero on one side of the diagonal, which make a system easy to solve.
 """
 
 block:
@@ -141,7 +147,7 @@ block:
   nbText: t
 
 nbText: &"""
-Milliseconds. The two are the same LAPACK at heart, though NumPy's copy is an older one. They differ in the first row, the product, {whole(productSlower)} times as long in NumPy's copy, and every other row inherits part of that.
+The two are the same LAPACK at heart, though NumPy's copy is an older one. They differ in the first row, the product, {whole(productSlower)} times as long in NumPy's copy, and every other row inherits part of that.
 
 **So borrowing LAPACK alone, without a fast BLAS under it, would bring us little.** Here are the eigenvectors of a table of 500 columns, with ours beside them:
 """
@@ -158,18 +164,18 @@ nbText: &"""
 ### Threads help later than one expects
 
 OpenBLAS can use four threads. A product of side 500 is then {blas("openblas", "product", 500) / blas("openblas_four_threads", "product", 500):.1f} times faster. The eigenvectors at 500 are {blas("openblas", "eigh", 500) / blas("openblas_four_threads", "eigh", 500):.1f} times faster, and a
-system of 200 equations gains nothing. At 1,000 columns the eigenvectors gain {blas("openblas", "eigh", 1000) / blas("openblas_four_threads", "eigh", 1000):.1f} times.
+system of 200 equations gains nothing. At 1,000 columns the eigenvectors gain {blas("openblas", "eigh", 1000) / blas("openblas_four_threads", "eigh", 1000):.1f} times. Our trials use one thread, so beside OpenBLAS on four the best plain order, below, takes {eighOf(2, 500) / blas("openblas_four_threads", "eigh", 500):.1f} times as long at 500 columns, not {eighOf(2, 500) / blas("openblas", "eigh", 500):.1f}.
 
 ## Why ours was slow
 
-There is a rule here: before proposing to borrow something fast, find out why ours is slow. The plan's trial of `eigh` works in three parts. **Mirrors** turn the table into one with three diagonals. The mirrors are then multiplied together, which begins the **vectors**. A **walk** along the
-diagonals removes what is left with many small turns, each of which must be done to the vectors too.
+There is a rule here: before proposing to borrow something fast, find out why ours is slow. The plan's trial of `eigh` works in three parts. **Mirrors** (reflections: each is a table that, multiplied with ours on both sides, makes zeros in one row and one column) turn the table into one with three diagonals. The mirrors are then multiplied together, which begins the **vectors**. A **walk** along the
+diagonals removes what is left beside the main one with many small turns. A turn mixes two neighbouring rows, and each must be done to the vectors too.
 
 All three read far more memory than they need. `wider.nim` does the same arithmetic in another order:
 
-1. **The mirrors** use half of the table, since the other half is its image. And while one mirror is being taken off, the next is already multiplied: one trip through memory, not three.
-2. **The vectors** get their mirrors 32 at a time. That makes it a product of tables, and we have [a good product](../a-product-that-fits-the-cache/).
-3. **The turns** are written down first and done later, on strips of 16 columns. A strip stays close to the processor while all its turns are done.
+1. **The mirrors** use half of the table, since the other half is its image. And the loop that applies one mirror to the table also computes, on the way, the product that the next mirror needs. So each mirror costs one trip through half of the table, where the plan's trial made two through all of it.
+2. **The vectors** are multiplied by 32 mirrors at a time, gathered in one table. That makes it a product of tables, and we have [a good product](../a-product-that-fits-the-cache/). Timed in that post, on another machine and with a side of 1,000, it takes {fits("plainBlocks"):.1f} times OpenBLAS's time in plain Nim, {fits("blocksOfFour"):.1f} with registers of four numbers and {fits("blocksOfEight"):.1f} with eight.
+3. **The turns** are written down first and done later, on strips of 16 columns. A strip is small enough to stay in the cache, the fast memory inside the processor, while all its turns are done.
 """
 
 block:
@@ -179,16 +185,16 @@ block:
     t.add &"| {name} | {ms(part(width, 500, 1))} | {ms(part(width, 500, 2))} | {ms(part(width, 500, 3))} | {ms(eighOf(width, 500))} |\n"
   nbText: t & &"""
 
-The first version runs on any processor. The other two ask the processor for registers that hold four or eight numbers. At 1,000 columns the new order takes {ms(eighOf(2, 1000))} ms where the old one took {ms(eighOf(0, 1000))}, and OpenBLAS {ms(blas("openblas", "eigh", 1000))}.
+The first new version, *Another order*, runs on any processor. The other two use wider registers (a register holds the numbers a processor is working on), of four or eight numbers in place of two. At 1,000 columns the new order takes {ms(eighOf(2, 1000))} ms where the old one took {ms(eighOf(0, 1000))}, and OpenBLAS {ms(blas("openblas", "eigh", 1000))}.
 
 The idea of the third point is not ours to claim. Van Zee, van de Geijn and Quintana-Ortí wrote in 2014 that the old walk can keep up with the newer methods if its turns are done in an order the memory likes ([their paper](https://doi.org/10.1145/2535371)). They keep
-32 sweeps of turns and apply them to 512 columns at a time, and they also join turns two by two in each direction, so that the numbers stay in the registers from one turn to the next: that alone made their loop over 60% faster. We did not join turns. The walk is still more
+32 sweeps of turns (a sweep is one pass along the diagonals) and apply them to 512 columns at a time, and they also join turns two by two in each direction, so that the numbers stay in the registers from one turn to the next: that alone made their loop over 60% faster. We did not join turns. The walk is still more
 than half of our time, so that is where the next gain is.
 
-They also say why to stay with the old walk. The newer methods "took many years to tweak and perfect" and "require an expert to maintain", where this one is the EISPACK routine of the 1960s with its turns in another order, and gives the
+They also say why to stay with the old walk. There are newer methods for a table with three diagonals, and the routine of OpenBLAS that we timed, `dsyevd`, uses one. They "took many years to tweak and perfect" and "require an expert to maintain", where this one is the EISPACK routine of the 1960s with its turns in another order, and gives the
 same numbers. What it reaches, by their own account, is "merely competitive with, not faster than" the newer ones, and only when every vector is wanted, as here.
 
-Here it is at work, on this page, with a table of 60 columns:
+Here is `wider.nim` at work, on this page, with a table of 60 columns. `wrong` multiplies the parts back together, and returns how far the result is from the table (`back`) and the vectors are from right angles (`square`):
 """
 
 nbCode:
@@ -208,11 +214,11 @@ The largest tables of the gallery are systems of equations, so we tried that too
 """
 
 block:
-  var t = "| Equations | Ours, any processor | Ours, 8 at a time | OpenBLAS |\n| ---: | ---: | ---: | ---: |\n"
+  var t = "| Equations | Ours, any processor | Ours, registers of eight numbers | OpenBLAS |\n| ---: | ---: | ---: | ---: |\n"
   for n in [10, 50, 200, 500, 2000]: t.add &"| {grouped(n)} | {ms(solveOf(2, n))} | {ms(solveOf(8, n))} | {ms(blas(\"openblas\", \"solve\", n))} |\n"
   nbText: t & &"""
 
-Milliseconds, one thread. At 2,000 equations the version that runs anywhere takes {solveOf(2, 2000) / blas("openblas", "solve", 2000):.1f} times OpenBLAS's time, and the one with wide registers {solveOf(8, 2000) / blas("openblas", "solve", 2000):.1f} times. Again the gap is mostly the product's.
+Milliseconds, one thread. At 2,000 equations the version that runs anywhere takes {solveOf(2, 2000) / blas("openblas", "solve", 2000):.1f} times OpenBLAS's time, and the one with wide registers {solveOf(8, 2000) / blas("openblas", "solve", 2000):.1f} times. What is left after each step is a product, so we take the gap to be mostly the product's again.
 
 ## In a browser
 
@@ -226,30 +232,30 @@ There is no library to ask in a browser. What can be done is to compile one to *
 
 Milliseconds for the eigenvectors, in Node. The file is {whole(m["sizes"]["lite_wasm_gz"].getInt / 1000)} KB compressed, and holds a product, the eigenvectors and the singular values.
 
-For [the product alone](../where-a-fit-spends-its-time/) WebAssembly brought nothing, because our JavaScript does that well. Here it does bring something, {whole(m["plan_js"]["500"].getFloat / blas("lite_wasm", "eigh", 500))} times at 500 columns. But ours is the plan's trial, and the new order was
-not tried in JavaScript. By the rule above, that comes first.
+For [the product alone](../where-a-fit-spends-its-time/) WebAssembly brought nothing, because our JavaScript does that well. Here it does bring something, {whole(m["plan_js"]["500"].getFloat / blas("lite_wasm", "eigh", 500))} times at 500 columns. But ours in this table is the plan's trial, and the new order was
+not tried in JavaScript. The rule above says to find out first why ours is slow, and the old order may be the reason, so trying the new one comes before borrowing.
 
 ## What we did not find worth borrowing
 
 - **A Fourier transform.** NumPy's is PocketFFT, one C++ file of under 4,000 lines. A plain one in Nim took 9.5 ns a number where NumPy took 6.4 ([A sound as a picture](../a-sound-as-a-picture/)). The step that builds it can start plain.
-- **An `exp` on vectors.** It saved 10% to 18% of a fit. A plain one in Nim gave about half of that ([Where a fit spends its time](../where-a-fit-spends-its-time/)), and needs no library.
+- **An `exp` on vectors**, one that computes several exponentials at once. Borrowed from Linux's C library, it saved 10% to 18% of the training of a logistic regression. A plain one in Nim gave about half of that ([Where a fit spends its time](../where-a-fit-spends-its-time/)), and needs no library.
 - **Intel's MKL.** Fast, and a download of 229 MB under a licence that is not open source.
 
 ## The door that is open already
 
-An array of the Arraymancer backend *is* a tensor of Arraymancer, on the same numbers. And Arraymancer asks an installed LAPACK for its decompositions. So this runs today:
+An array of the Arraymancer backend *is* a tensor of Arraymancer, on the same numbers. And Arraymancer asks an installed LAPACK for its decompositions. So this Nim program runs today. It makes a narry array, takes the tensor out of it with `own` and `asTensor`, gives that to Arraymancer's `symeig`, and turns the answers back into narry arrays. It prints the two eigenvalues of the table, then its eigenvectors:
 """ & "\n```nim\n" & readFile(here / "through_arraymancer.nim").split("\n")[2 .. ^1].join("\n") & "```\n" & &"""
 
-The other fact we wanted to know: can the *same* source borrow on both compilers? `both_compilers.nim` calls a LAPACK written in C, and prints `{m["both_compilers"].getStr}` on Nim 2 and on Nimony.
+The other fact we wanted to know: can the *same* source borrow on both compilers that narry is written for, Nim 2 and Nimony, the new one? `both_compilers.nim` calls the matrix product of NumPy's copy, which is C, for a table of two rows, 1 2 and 3 4, times itself. It prints `{m["both_compilers"].getStr}`, the right answer, on both.
 
 ## Four ways to borrow
 
 | | What a user does | What they get | What we take on |
 | --- | --- | --- | --- |
 | **1. Nothing** | Nothing | Ours: {whole(eighOf(2, 500) / blas("openblas", "eigh", 500))} times OpenBLAS's time at 500 columns | Our own code to look after |
-| **2. Another backend** | Asks for it, and installs what it needs | Full speed, and more digits that depend on the machine | A decomposition becomes something a backend can be asked for |
+| **2. Another backend**, a part that holds the arrays and computes in place of ours | Asks for it, and installs what it needs | Full speed, but the last digits of an answer change with the library and its version for each processor | A decomposition becomes something a backend can be asked for |
 | **3. A switch in our backend** | Installs OpenBLAS, builds with an option | Full speed, on the arrays they have | A second path through our own backend, tested on every system |
-| **4. A copy inside** | Nothing | NumPy's copy: no faster than ours on C | {grouped(m["sizes"]["lite_lines"].getInt)} lines of C we did not write, half a minute to compile |
+| **4. A copy inside** | Nothing | NumPy's copy: at 500 columns, on C, slower than ours for eigenvectors and for systems | {grouped(m["sizes"]["lite_lines"].getInt)} lines of C we did not write, half a minute to compile |
 
 The ways can be mixed. In all of them the plain version stays, and stays the default ([decision 0006](../../decisions/)).
 """
@@ -263,17 +269,17 @@ Which of these, and for whom? This is a hard decision, costly to take back, so i
 2. *Where do we send someone who wants full speed?* Of "to a backend that uses the library on their machine", "to a backend that carries its own copy" and "nowhere yet", he chose **nowhere yet**: the documentation says that large decompositions are slower, and we look again when someone asks.
 3. *What do we do in a browser?* Of "carry NumPy's plain LAPACK as 90 KB of WebAssembly", "try our own new order in JavaScript first" and "nothing", he chose **nothing**: a browser gets the same plain code.
 
-In the words of the table, that is the first row, *Nothing*, everywhere. So narry borrows nothing for speed for now: [decision 0093](../../decisions/#0093-nothing-is-borrowed-for-speed-yet) has the rounds, and the roadmap's steps for the decompositions build them plain, in blocks on our own product.
+In the words of the table, that is the first row, *Nothing*, on C and in a browser (on C its four times is inside the three to five he accepted). So narry borrows nothing for speed for now: [decision 0093](../../decisions/#0093-nothing-is-borrowed-for-speed-yet) has the rounds, and the roadmap's steps for the decompositions build them plain, in blocks on our own product.
 """, nkQuestion, "For Pietro")
 
 nbText: &"""
 ## What this changes for narry
 
-- **`linalg-solve` and `linalg-factor` write their loops on the matrix product**, in blocks. That is where the speed is, whoever makes the product.
-- **`linalg-factor` starts from `wider.nim`**, not from the plan's trial, once it is compared with a textbook. The singular values were not tried.
-- **The step *A matrix product as wide as the processor* matters more than we thought**: every decomposition stands on it. It also has a question to settle first. Pietro said today that our own backends stay minimal, and the record of it leaves a processor's own instructions to other backends (decision 0088, in [pull request 211](https://github.com/pietroppeter/narry/pull/211)).
+- **`linalg-solve` and `linalg-factor`, the [roadmap](../../roadmap/)'s steps for systems and for decompositions, write their loops on the matrix product**, in blocks. That is where the speed is, whoever makes the product.
+- **`linalg-factor` starts from `wider.nim`**, not from the plan's trial, once somebody has compared its method with a textbook's. The singular values were not tried.
+- **The step *A matrix product as wide as the processor* matters more than we thought**: every decomposition stands on it. It also has a question to settle first: whether such a product belongs in narry's own backend at all. Pietro said today that our own backends stay minimal, and the record of it leaves a processor's own instructions, which wide registers need, to other backends (decision 0088, in [pull request 211](https://github.com/pietroppeter/narry/pull/211)).
 - **No Fourier library and no `exp` is borrowed.**
-- **Nothing is borrowed for speed for now** (decision 0093): no BLAS, no LAPACK, no copy inside, on C and in a browser. The question comes back when someone asks, or at the step that makes ready-made libraries.
+- **Nothing is borrowed for speed for now** (decision 0093): no BLAS, no LAPACK, no copy inside, on C and in a browser. The question comes back when someone asks, or at the step that makes ready-made libraries (our backend, already compiled).
 
 ## Sources
 

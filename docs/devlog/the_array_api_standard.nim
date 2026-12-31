@@ -59,12 +59,13 @@ func eventDate(history: JsonNode, starts: string): string =
   raiseAssert "no event starts with " & starts
 
 nbText: &"""
-narry does not invent its list of functions. It follows the
+narry, our array library for Nim, does not invent its list of functions. It follows the
 [Python array API standard](https://data-apis.org/array-api/{pin.arrayApi}/), at the version
-written in the pin, {pin.arrayApi}
+written in the pin (the file that fixes which version of everything narry is measured against), {pin.arrayApi}
 ([decision 0004](../../decisions/#0004-the-array-api-standard-says-what-exists-numpy-says-the-values-no-openspec-for-now)).
 This post is about that document: what it is, where it came from, who wrote it, and what
-it means for a library written in Nim. Pietro asked for it before the first array is built.
+it means for a library written in Nim. Pietro, narry's author, asked for it before the first array is built,
+so narry computes nothing on this page. The counts were made by a script, from the files in which the standard lists its functions, and the small programs are in Python or in plain Nim, as the text says at each.
 
 ## The findings, first
 
@@ -82,10 +83,10 @@ it means for a library written in Nim. Pietro asked for it before the first arra
   scikit-learn accept arrays from other libraries through it, which is why a GPU array can go
   through parts of both today.
 - **It leaves a lot undefined, on purpose**: what an integer plus a float is, whether a slice
-  is a view or a copy, how accurate `sin` is, what happens on wrong input. NumPy defines all
-  of these. For narry, each gap is a choice to make.
-- **Three things change for narry**: the coverage map can be generated from the standard's
-  own files, the referee cannot ask for the last bit on every function, and the gaps need
+  is a view or a copy, how accurate `sin` is, what happens on wrong input. NumPy has an answer
+  to each of these. For narry, each gap is a choice to make.
+- **Three things change for narry**: the coverage map, our list of the standard's functions and of which ones narry has, can be generated from the standard's
+  own files; the referee, our planned comparison of narry's answers with NumPy's, cannot ask for the last bit on every function; and the gaps need
   decisions. They are at the [end](#what-this-changes-for-narry).
 
 ## Many arrays, one way to write code
@@ -100,7 +101,7 @@ array that mattered.
 Then came graphics cards and deep learning, and with them new array libraries: TensorFlow,
 PyTorch, CuPy, JAX, Dask, MXNet. Each copied NumPy's ideas and changed what it had to. An array
 on a GPU cannot hand its numbers to C code. A library that compiles a whole computation before
-running it cannot let you change one element in place.
+running it cannot let you change one element in place: while your program describes the computation, there are no numbers yet to change.
 
 The post that [announced the Consortium](https://data-apis.org/blog/announcing_the_consortium/)
 shows the result with one function, the mean, as eight libraries spelled it in 2020:
@@ -131,8 +132,8 @@ def center(x):
     return x - xp.mean(x)
 ```
 
-`center` now works on a NumPy array, on a CuPy array on a GPU, on a PyTorch tensor. It never
-imports any of them.
+That is Python. `center` now works on a NumPy array, on a CuPy array on a GPU, on a PyTorch tensor. It never
+imports any of them. (Some libraries, PyTorch among them, are reached through a small [wrapper](#the-tools-around-it), which finds `xp` for their arrays.)
 """
 
 nbMermaid """
@@ -148,9 +149,9 @@ flowchart TD
 
 nbText: """
 Nim does this without asking the array anything. A *concept* says what a type must be able to
-do, and a *generic* proc is compiled once for each type that satisfies it. Here are two small
+do, and a *generic* proc (a proc is Nim's function) is compiled once for each type that satisfies it. Here are two small
 "libraries": one keeps every number, the other is an array of one repeated value and stores
-only that value.
+only that value. In the code, `Self` is the type that is being asked, `seq` is Nim's list, `mapIt` makes a new list from each element, called `it`, and `foldl(a + b)` adds the elements up.
 """
 
 nbCode:
@@ -177,15 +178,16 @@ nbCode:
 nbNote """
 In Python the choice of library happens when the program runs: `xp` is looked up on the array.
 In Nim it happens when the program is compiled: `center` becomes two procs, one per type, and
-a type that lacks `mean` is refused before anything runs. The standard's `xp` and narry's
+a type that lacks `mean` is refused before anything runs. (Only the library is known that early. The type of the numbers inside an array may still be read when the program
+runs, which is what narry will do, as the last note of this page says.) The standard's `xp` and narry's
 concepts answer the same question at different times
 ([decision 0002](../../decisions/#0002-one-library-for-nim-2-4-and-nimony-generic-over-concepts)).
-""", nkNim, "The same idea, earlier"
+""", nkNim, "The same idea, when compiling"
 
 nbText: &"""
 ## What "a standard" means here
 
-The announcement separates three levels at which two libraries can agree:
+The Consortium's announcement separates three levels at which two libraries can agree:
 
 1. which functions and objects exist;
 2. the signature of each: its arguments, their order, their defaults;
@@ -206,7 +208,7 @@ Two choices shaped it, both stated in the announcement:
   documentation of every array library and lists what is common to all.
   [python-record-api](https://github.com/data-apis/python-record-api) runs the test suites of
   pandas, Matplotlib, scikit-learn, xarray and scikit-image and records every NumPy call they
-  make, with its arguments. A function went in when it was in the intersection and in the
+  make, with its arguments. A function went in when it was in the intersection (what is common to all) and in the
   recordings.
 
 Why not declare NumPy the standard? The document answers: NumPy "was not designed with non-CPU
@@ -263,7 +265,7 @@ complete and its order means nothing.
 | Aaron Meurer | The test suite, `numpy.array_api`, array-api-compat, array-api-strict; first author of the paper | SymPy maintainer |
 | Stephan Hoyer | Proposed in 2019 that an array should say which module to use, the idea that became `__array_namespace__` | xarray's co-creator, NumPy and JAX maintainer |
 | Matthew Barber | The test suite, built on Hypothesis | Hypothesis contributor |
-| Leo Fang | CuPy's side, and the DLPack interchange | CuPy maintainer, NVIDIA |
+| Leo Fang | CuPy's side, and DLPack, the way to hand an array to another library without a copy | CuPy maintainer, NVIDIA |
 | Stephannie Jiménez Gacha | The specification's text and its build | Quansight |
 | Saul Shanabrook | python-record-api, the tool that recorded how NumPy is used | |
 | Travis Oliphant | Consulted "on the history behind some decisions made early on in NumPy's life" | Creator of NumPy |
@@ -273,7 +275,7 @@ complete and its order means nothing.
 
 Other names that the first draft's post credits: Adam Paszke (co-creator of PyTorch, and JAX),
 Alexandre Passos, Paige Bailey, Edward Loper and Ashish Agarwal (TensorFlow), Sheng Zha and
-Markus Weimer (MXNet), Tom Augspurger (Dask). CuPy had nobody in the room at first; its team
+Markus Weimer (MXNet), Tom Augspurger (Dask). CuPy had nobody in the room when that draft was written; its team
 told the Consortium it would follow NumPy.
 
 The whole story is told by its authors in a paper,
@@ -281,6 +283,8 @@ The whole story is told by its authors in a paper,
 (SciPy 2023), with seventeen authors from Meurer, Reines and Gommers to Oliphant.
 
 ## Six years, date by date
+
+A NEP is a NumPy Enhancement Proposal, the document in which a change to NumPy is argued.
 """
 
 block:
@@ -363,7 +367,7 @@ Beside the functions:
 
 - **An array object** with {latestMethods} methods and attributes: the operators (`+`, `@`,
   `<`, `[]`...), and `shape`, `dtype`, `ndim`, `size`, `device`, `T`, `mT`.
-- **Fourteen data types**: `bool`, four signed and four unsigned integers (8 to 64 bits),
+- **Thirteen data types**: `bool`, four signed and four unsigned integers (8 to 64 bits),
   `float32` and `float64`, `complex64` and `complex128`. A library picks its default float
   (`float32` or `float64`) and default integer, and says which.
 - **Five constants**: `e`, `pi`, `inf`, `nan`, `newaxis`.
@@ -395,10 +399,10 @@ flowchart BT
   f64 --> c128["complex128"]
   c64 --> c128
   b["bool"]
-""", "The promotion of two types is the first type both arrows reach. Integers, floats and bool are three islands: the standard says nothing about mixing them."
+""", "The promotion of two types is the first type both arrows reach. Integers, floats (with the complex numbers) and bool are three islands: the standard says nothing about mixing them."
 
 nbText: """
-The whole rule fits in a few lines of Nim. `none` means that the standard does not say:
+The whole rule fits in a few lines of Nim. An `Option` is an answer that may be missing: `some` holds one, and `none` means that the standard does not say. A `func` is a procedure that only computes, and `d.ord` is the place of `d` in the list of types:
 """
 
 nbCode:
@@ -486,8 +490,8 @@ compiles before it runs cannot know that shape. The standard
 and lets such libraries leave them out. The same holds for turning an array into a Python
 `bool` or `float`: a fully lazy library may refuse.
 
-Random numbers are the one that matters most for narry's plan: the standard has none, so
-scikit-learn's random draws are NumPy's alone, and the roadmap's step on the Mersenne Twister
+Random numbers are the one that matters most for narry's plan: the standard has none. narry wants to run pieces of scikit-learn written in Nim, and to give the same answers. scikit-learn's
+random draws are NumPy's alone, so the roadmap's step on the Mersenne Twister, the generator behind them,
 follows NumPy with no standard to lean on.
 """
 
@@ -518,7 +522,7 @@ is a filter and not an implementation of its own. At the time of writing these a
 (January 2021, by Gommers, Hoyer and Meurer) put the standard in a separate module with a
 separate array type, `numpy.array_api`, shipped in NumPy 1.22 on
 {history.eventDate("NumPy 1.22.0")}. It could not go in the main namespace because NumPy's
-promotion looked at values, and the standard forbids that. Experience showed the separate
+promotion looked at values, and the standard forbids that: a small number beside an array could give another type than a large one. Experience showed the separate
 array was good for testing and bad for real use.
 [NEP 56](https://numpy.org/neps/nep-0056-array-api-main-namespace.html) (December 2023, by
 Gommers, Sokół and Goldbaum) reversed it: NumPy 2.0, released on
@@ -572,31 +576,31 @@ nbText: &"""
 ## What this changes for narry
 
 1. **The coverage map can be generated.** The standard publishes every function as a Python
-   stub with its signature, in
+   stub (its signature and documentation, without a body), in
    [`src/array_api_stubs/`](https://github.com/data-apis/array-api/tree/main/src/array_api_stubs),
    under MIT. `collect.py`, beside this post, already lists them: {latest.core} core,
    {latest.extensions} in the extensions, {latest.inspection} for inspection,
-   {latestMethods} on the array. The referee step can build `docs/data/coverage.json` from
-   them instead of typing {functions} names. Decision 0004 says "about 180 functions"; the
+   {latestMethods} on the array. The roadmap's step that builds the referee can write the coverage map from
+   them (`docs/data/coverage.json`) instead of typing {functions} names. Decision 0004 says "about 180 functions"; the
    count agrees.
 2. **The last bit is not always the right test.** The standard asks for correct rounding only
    for `+ - * / %`, `sqrt` and `reciprocal`. For {approximate.len} functions it says
    "implementation-dependent approximation", and NumPy's own values for them depend on the CPU
    and the maths library it was built with. The referee should compare exactly where the
    standard is exact (and always for types and shapes), and within a few units in the last
-   place elsewhere.
+   place (steps between one float and the next) elsewhere. How many is for that step to measure and say.
 3. **The extensions are optional, and so are the value-dependent functions.** `linalg` and
    `fft` can be separate modules that a backend may lack. `nonzero`, `unique_*` and boolean
-   indexing belong to a capability of their own: a tracer backend cannot have them. This
-   matches the split of concepts narry already plans, and names the first cut.
+   indexing belong to a capability of their own: a tracer backend, which only records the operations, cannot have them. narry already
+   plans to split what it asks of an array into several concepts, so that a backend can satisfy some and not others. This matches that split, and names the first cut.
 4. **No `out=`, and no promise about views.** narry's interface can leave out both, as the
    standard does, and stay open to a GPU array and a tracer. The CPU backend may use views
    inside; code written against the concepts must not rely on them.
-5. **DLPack is the bridge to Python.** It is a C structure with a stable ABI, which is what
-   decision 0003 puts in front of every backend. If a narry backend can export and import
+5. **DLPack is the bridge to Python.** A narry backend is the part that holds the numbers and computes, and [decision 0003](../../decisions/#0003-a-backend-sits-behind-a-c-abi-a-static-library-by-default-compiled-from-source-as-an-option) puts it behind a C interface that programs of any language can call. DLPack is
+   a C structure whose layout does not change (a stable ABI), so it fits there. If a backend can export and import
    it, NumPy can read a narry array without copying, and the reverse.
 6. **The standard's own tests could become a second referee.** They are Python. If narry
-   gets a Python package over its C ABI, as nimaki has, `array-api-tests` can be pointed at it.
+   gets a Python package over its C ABI, as [nimaki](https://github.com/pietroppeter/nimaki), Pietro's library for diagrams, has, `array-api-tests` can be pointed at it.
    It is a candidate step for later, not on the roadmap yet.
 7. **The pin moves once a year, and gently.** A new version adds a handful of functions. The
    pin's two halves agree today: NumPy {now["numpy"]["version"].getStr} declares
@@ -607,16 +611,15 @@ nbText: &"""
 """
 
 nbNote """
-The standard is silent in three places where narry cannot be, because Nim wants a type for
-every expression. For each, narry can do as NumPy does, or refuse to compile:
+The standard is silent in three places where narry cannot be: a sum must have some type, and a slice must be a view or a copy. For each, narry can do as NumPy does, or refuse to compile:
 
-1. **An integer array plus a float array.** NumPy gives `float64`. Refusing means writing the
+1. **An integer array plus a float array.** For `int64` and `float32` NumPy gives `float64`. Refusing means writing the
    conversion out, which is what the standard tells portable code to do anyway.
-2. **`uint64` with a signed integer.** NumPy gives `float64`, which surprises most people.
+2. **`uint64` with a signed integer.** NumPy gives `float64`, since no integer type holds both. That surprises most people: two whole numbers make a float, which cannot hold every large whole number exactly.
 3. **A slice: view or copy?** NumPy gives a view. The standard only warns against changing it.
 
 Decision 0004 says NumPy decides the values. It does not yet say whether NumPy also decides
-where the standard chose silence. My suggestion: follow NumPy for 1 and 3, because SciPy's and
+where the standard chose silence. Our suggestion: follow NumPy for 1 and 3, because SciPy's and
 scikit-learn's code relies on both, and refuse 2. This belongs to the step on concepts and
 needs a decision record.
 

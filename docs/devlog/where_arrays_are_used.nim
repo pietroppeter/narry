@@ -59,25 +59,28 @@ proc classShare(names: openArray[string], cls: string): string =
   pct(part, whole)
 
 nbText: &"""
-narry began with two libraries in mind, SciPy and scikit-learn. Pietro asked to look
+narry is an array library for Nim. It is the first step of an experiment: how much of SciPy and
+scikit-learn, two Python libraries, can be written in Nim. So it began with those two in mind. Pietro, its author, asked to look
 wider: what are arrays used for in Python, who depends on NumPy, what do they do with it, and
-who has taken up the Array API standard besides those two. This post answers with counts:
-the dependencies that {thousands(packages)} packages declare, and the source of {libs.len}
-libraries read by a script.
+who has taken up the [Array API standard](../the-array-api-standard/), the list of functions
+that array libraries agreed to offer under the same names, besides those two. This post answers with counts, made by scripts on 24 December 2026:
+the dependencies that {thousands(packages)} packages declare on PyPI, and the source of {libs.len}
+libraries, cloned and read by a program. The counts are for choosing what narry should have first. narry itself does not
+run on this page: the two examples in code are plain Nim.
 
 ## The findings, first
 
 - **One package in nine needs NumPy.** Of the {thousands(packages)} most downloaded packages
   on PyPI, {thousands(numpyDeps["required"].getInt)} declare NumPy as a requirement
   ({pct(numpyDeps["required"].getInt, packages)}), and {numpyDeps["extra"].getInt} more offer
-  it as an option. No other library on the watch list comes close: pandas has
+  it as an option. Of the other libraries that we counted in the same way, none comes close: pandas has
   {pypi["watch"]["pandas"]["required"].getInt}, SciPy {pypi["watch"]["scipy"]["required"].getInt}.
 - **An array is a different thing in each field, and the difference is the shape.** A sound
   is (samples, channels), a photo (height, width, 3), a satellite image (bands, rows,
   columns), a brain recording (epochs, channels, times), a weather forecast (time, level,
-  latitude, longitude). Two dimensions are the exception, not the rule.
-- **Most libraries ask NumPy for the same small set of things.** The {users.len} libraries
-  that use arrays write {survey["distinct_names"].getInt} different NumPy names between them,
+  latitude, longitude). A table with two dimensions is one case among many.
+- **Most libraries ask NumPy for the same small set of things.** Of the {libs.len} libraries, {libs.len - users.len} are array libraries
+  themselves or tools of the standard. The other {users.len} use arrays. They write {survey["distinct_names"].getInt} different NumPy names between them,
   but only {spread["half"]["names"].getInt} are used by half of them or more. Of those,
   {spread["half"]["standard"].getInt} are in the standard under the same name and
   {spread["half"]["renamed"].getInt} under another.
@@ -92,8 +95,8 @@ libraries read by a script.
   names and the positions labels. Zarr cuts an array in compressed pieces on a disk or in a
   cloud bucket. Both hand back a NumPy array in the end. They are explained
   [below](#xarray-and-zarr-from-the-ground-up).
-- **For narry**: the order of the first functions can come from this count, `uint8` and
-  `float32` matter as much as `float64`, and a documented memory layout matters as much as
+- **For narry**: the order of the first functions can come from this count, `float32` matters as much as
+  `float64` and `uint8` nearly as much, and a documented memory layout matters as much as
   the functions. The list is at the [end](#what-this-changes-for-narry).
 
 ## How this was counted
@@ -111,7 +114,7 @@ Three scripts, kept with this post, each answering one question.
    parser to find every place a NumPy name is written through the module (`np.zeros`,
    `np.linalg.norm`), and looks for compiled code that uses NumPy's C interface and for the
    words of the standard. Tests, documentation and examples are left out.
-3. **Two numbers the project started from**, checked by `scipy_in_sklearn.py` and by the
+3. **Are two early estimates right?** The project started from two numbers, about a fifth and about 70%, checked by `scipy_in_sklearn.py` and by the
    survey: how much of SciPy scikit-learn uses, and how much of what the two ask of NumPy is
    in the standard.
 """
@@ -122,7 +125,8 @@ nbNote """
 of its arrays (`libraries.json`, with the page each sentence comes from). **Inferred**: the order of work at the end.
 
 The survey cannot see a method called on an array (`a.sum()`, `a.reshape(2, 3)`, `a[1:]`),
-because the parser does not know which variables are arrays. It counts each place a name is
+because the parser does not know which variables are arrays. So a function that is often written as
+a method, such as `sum`, is counted too low, and we do not know by how much. The survey counts each place a name is
 written, not how often it runs. A package that needs NumPy only through another package is
 not counted as declaring it. The choice of libraries is mine: it covers the fields, it is not
 a sample.
@@ -429,7 +433,8 @@ nbCode:
 
 nbText: &"""
 The same data, and each way of cutting makes one question cheap and the other read
-everything. That trade is the heart of the format. (The sizes are before compression, which
+everything. That trade is the heart of the format. (The 4,140 chunks hold a little more than the
+whole array, because 721 latitudes do not divide by 16 and the last chunks are partly empty. The sizes are before compression, which
 depends on the data.)
 
 How it relates to NumPy and to the standard:
@@ -437,7 +442,7 @@ How it relates to NumPy and to the standard:
 - **A Zarr array is on disk, and what you get from it is a NumPy array.** `z[4000]` reads
   the chunks, decompresses them and returns an ordinary array in memory. Zarr requires NumPy
   (`{pypi["libraries"]["Zarr"]["declares"].getStr}`), and its source does not mention the standard:
-  it stores arrays, it does not compute on them.
+  it stores arrays and returns NumPy's, it does not compute on them.
 - **The types are NumPy's.** The JSON says `float32` or `int16` and the byte order, so a
   chunk is exactly the memory of a small array, compressed.
 - **Zarr is a specification as well as a library.** There are readers in C, Java,
@@ -505,14 +510,16 @@ underscore in its name that an object may have:
 
 | Protocol | What the object says | Used by |
 | --- | --- | --- |
-| The buffer protocol, `__array_interface__` | "Here are my bytes, their type and shape" | Pillow, PyAV, SoundFile: this is how they need no NumPy |
+| The buffer protocol, `__array_interface__` | "Here are my bytes, their type and shape" | Pillow, which so needs no NumPy; SoundFile |
 | `__array__` | "Call this and I will make you a NumPy array" | pandas, xarray, PyTorch, most containers |
 | `__array_ufunc__`, `__array_function__` | "When a NumPy function gets me, let me answer" | Dask, xarray, pandas, Astropy and Pint (units) |
 | `__dlpack__` | "Here are my bytes, on this device" (also for GPUs) | PyTorch, JAX, CuPy, NumPy |
 | `__array_namespace__` | "Here is the module with my functions" | the standard |
 
-The first is how {notRequired.len} of the libraries here work with arrays without requiring
-NumPy at all ({notRequired.join(", ")}). The third row is how Astropy's quantities and
+{notRequired.len} of the libraries here work with arrays without requiring
+NumPy at all ({notRequired.join(", ")}). Some of them go through a protocol of this table: Pillow
+through the first row, Polars and SymPy through the second (their objects have an `__array__` method), Pint through the third. The others convert to and from an array, or take
+the arrays they are given. The third row is how Astropy's quantities and
 xarray's labelled arrays go through NumPy's own functions and come out still themselves; it
 is NumPy-only, and it is the mechanism the standard's `__array_namespace__` is meant to
 replace with something simpler.
@@ -548,8 +555,9 @@ block:
 
 nbText: &"""
 *Same name* means the standard has it as NumPy spells it (`zeros`, `where`, `float32`).
-*Other name* means the standard has the thing under another name or one short step away
-(`concatenate` is `concat`, `np.array` is `asarray`, `np.ndarray` is the array object).
+*Other name* means the standard has the thing under another name, or something close enough
+to write the same with (`concatenate` is `concat`, `np.array` is `asarray`, `swapaxes` is a case of `permute_dims`, `np.ndarray` is the array object). A
+table in `survey.py`, written by hand, says which.
 *Random* is `np.random`, which the standard leaves out. Counting places and not names, of
 the {thousands(allUses)}: {pct(byClass["standard"].getInt, allUses)} same name,
 {pct(byClass["renamed"].getInt, allUses)} other name, {pct(byClass["random"].getInt, allUses)}
@@ -609,7 +617,7 @@ the thirteen types of the standard, `float16` is named by
 here: of the places SciPy and scikit-learn write a NumPy name,
 {classShare(["SciPy", "scikit-learn"], "standard")} are in the standard under the same name,
 and {classShare(["SciPy", "scikit-learn"], "renamed")} more under another name. So the
-number holds as a floor, and with the renamed ones it is higher. For all {users.len}
+number is about right for the same names, and with the renamed ones the share is higher. For all {users.len}
 libraries the first share is {pct(byClass["standard"].getInt, allUses)}: SciPy and
 scikit-learn are closer to the standard than the rest, which fits, since they are the ones
 that rewrote code for it.
@@ -664,7 +672,9 @@ block:
   nbText &"""
 - **In the library itself** ({itself.len}): {itself.join(", ")}. Also ndonnx and mparray,
   which are on [array-api-compat's list](https://data-apis.org/array-api-compat/supported-array-libraries.html)
-  and were not surveyed here.
+  and were not surveyed here. Four of these are less known: sparse stores only the numbers that are not zero, dpnp computes on Intel's
+  processors and GPUs, Cubed works chunk by chunk within a fixed amount of memory, and MArray adds to another library's array
+  a mask that says which values are missing.
 - **Through the wrapper array-api-compat** ({wrapped.len}): {wrapped.join("; ")}.
 - **Not at all**: TensorFlow and MXNet, as the earlier post found. Keras has its own
   NumPy-like layer, `keras.ops`, over the backend it runs on, and does not mention the
@@ -714,10 +724,10 @@ What the count shows:
 
 - **SciPy is far ahead**, with scikit-learn second. Between them they hold almost all the
   code written for any array, and both keep it behind a switch that is off by default.
-- **The next adopters are containers**: xarray, AnnData, Pint, Astropy's units. A container
+- **After those two come containers**: xarray, AnnData, Pint, Astropy's units. A container
   holds somebody else's array and wants to compute on it without knowing whose it is, which
   is the very problem the standard solves.
-- **The fields with the most dimensions have not moved.** No image, audio, video, plotting
+- **Images, sound, video and maps have not moved.** No image, audio, video, plotting
   or map library here mentions the standard. pandas and Matplotlib do not. They take NumPy
   arrays, or anything that turns into one.
 - **`xp` is older than the standard.** spaCy writes `xp.` in
@@ -736,7 +746,7 @@ links to.
 **Not checked**: how often anything runs, since a count of places in source is not a count of
 calls. Methods on arrays and indexing, which the parser cannot attribute. Whether the code
 written for the standard in each library passes on arrays other than NumPy's. Libraries
-outside PyPI, and private code, which is most of the code that uses NumPy. The ERA5 page
+outside PyPI, and private code, which is probably most of the code that uses NumPy. The ERA5 page
 could not be opened by a script; the grid size is the well known one for a quarter of a
 degree (180 / 0.25 + 1 by 360 / 0.25). The sentence on how the array is used was not found
 on a page for {unconfirmed.join(" and ")}, and stands on knowledge of the library.
@@ -751,12 +761,12 @@ nbText: &"""
    libraries are a better first list than one made by hand: creation (`asarray`, `zeros`,
    `empty`, `arange`, `ones`, `full`, `linspace`), the reductions (`any`, `all`, `sum`,
    `mean`, `max`, `min`), `where`, `concat`, `isnan`, and the types.
-2. **Types: `uint8` and `float32` are not second-class.** They are named by as many
-   libraries as `float64`. A reference backend that is correct and fast only for `float64`
+2. **Types: `uint8` and `float32` are not second-class.** `float32` is named by as many
+   libraries as `float64`, and `uint8` by nearly as many. A reference backend that is correct and fast only for `float64`
    would serve SciPy and miss images and sound. The thirteen types of the standard stay the
    limit: `float16`, dates and text are used, and they are a later question.
-3. **Many dimensions from the first day.** Four and five axes are everyday in half the
-   fields here. This is already the design; the examples and the tests should show it, not
+3. **Many dimensions from the first day.** Four axes or more are everyday in five of the twelve
+   fields here: images, video, weather, medicine and deep learning. narry's arrays are already designed for any number of axes; the examples and the tests should show it, not
    only matrices.
 4. **Names for axes stay out of the array.** xarray shows that labelled dimensions are a
    layer that wraps an array, and that the layer can be written against the standard. If
@@ -764,22 +774,23 @@ nbText: &"""
 5. **The memory layout is an interface too.** {withCApi.len} of {users.len} libraries read
    NumPy's memory from compiled code, and several of the most used work with arrays
    through a memory protocol alone. For a Nim array to be a common currency, other Nim code
-   and C code must be able to read its bytes without copying. The roadmap's step on the C
-   ABI covers the backend; this says the *array's* layout (pointer, type, shape, strides)
-   should be documented and stable there too, with DLPack as the way out to Python.
+   and C code must be able to read its bytes without copying. The roadmap has a step on the C
+   ABI, the way a compiled backend is called from outside. This count says that the *array's* layout should be
+   documented and stable there too: where the numbers start, their type, the shape, and the strides (how far apart in memory two neighbours along each axis are).
+   Python libraries could then read a narry array through DLPack, the protocol behind `__dlpack__` in the table above, which works for GPUs too.
 6. **Outside the standard, a short list earns a place**: comparing with a tolerance
    (`allclose`, `isclose`, `array_equal`), the `nan` reductions, `frombuffer`, `pad`,
    `bincount`, `percentile` and `median`. The standard's own answer is a separate package,
    array-api-extra; narry can do the same with a module beside the standard's functions.
 7. **Random numbers: two generators are in use.** `default_rng` (NumPy's newer generator,
    PCG64) is used by more libraries than `RandomState` (the Mersenne Twister). The roadmap
-   plans the Mersenne Twister, which is what scikit-learn needs; the step should say whether
-   PCG64 follows.
+   plans the Mersenne Twister, because scikit-learn's tests expect the numbers that `RandomState` draws; whoever does that work should say
+   whether PCG64 follows.
 8. **After the array: `sparse`, `linalg`, `special`.** That is where scikit-learn leans on
-   SciPy, and so the order for the SciPy side of the experiment.
+   SciPy, and so the order in which the experiment should write parts of SciPy in Nim.
 9. **Reading a chunk of Zarr is a small thing an array library can do**: parse a JSON file,
-   decompress, and view the bytes as an array. It would make a good side quest once the CPU
-   backend exists, with a real weather file.
+   decompress, and view the bytes as an array. It would make a good side quest, a small playful piece of work beside the plan, with a real weather file. It has to wait
+   for the CPU backend, the part of narry that will compute on the processor.
 """
 
 nbNote """
@@ -793,7 +804,7 @@ not started.
 **Pietro's answer** (24 December 2026): yes, the recommended approach. The step
 *The first thirty functions* on the [roadmap](../../roadmap/) now takes its list from the
 ranking, and adds what a logistic regression needs beyond it. It is decision 0025, on the
-[Decisions](../../decisions/) page.
+[Decisions](../../decisions/) page, where the project records its choices.
 """, nkQuestion, "For Pietro: pick the first functions from this ranking?"
 
 nbText: """

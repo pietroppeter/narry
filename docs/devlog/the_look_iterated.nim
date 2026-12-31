@@ -26,7 +26,7 @@ nbLooks looks
 
 nbNote """
 On 24 December 2026 Pietro chose **Tessere**, as it is: its colours, its shapes and its
-typefaces. The site wears it now ([decision 0010](../../decisions/#0010-the-look-is-tessere)).
+typefaces. The site wears it now ([decision 0010](../../decisions/#0010-the-look-is-tessere)), so this page does too.
 The try-out this post describes was removed with the choice, so the buttons that put a look on
 every page are gone; the four looks are still shown below as they were.
 """, nkInfo, "Since then"
@@ -34,20 +34,23 @@ every page are gone; the four looks are still shown below as they were.
 nbText: &"""
 ## The short version
 
-- [The first post](../a-stage-for-an-array/#abaco-the-look) gave the site a look called Abaco
+- This is the site of narry, an array library for Nim.
+  [Its first post](../a-stage-for-an-array/#abaco-the-look) gave the site a look called Abaco
   and asked whether it was the right one. This post puts **{looks.len} looks** side by side:
   Abaco as it is, and three others made for the comparison, {looks[1].name}, {looks[2].name}
   and {looks[3].name}.
 - Each look is a name and its picture, six colours for the light mode and six for the dark,
   a few shapes, and three typefaces. Each is shown as a small page in a frame, once in light
   and once in dark.
-- A small page is not a real one. So **any look can be worn**: a button puts it on this page
-  and on every other page of the site, in your browser only, until you take it off.
-- The three parts come apart. The colours of one look can be worn with the shapes of another
+- The small pages are samples made by this site: their words and their code are the same in each look, and narry does not
+  run in them. The reader's browser draws them from the values of the look. An agent made the looks, and Pietro chooses.
+- A small page is not a real one. So, while the choice was open, **any look could be worn**: a button put it on this page
+  and on every other page of the site, in the reader's browser only, until the reader took it off.
+- The colours, the shapes and the typefaces come apart. The colours of one look could be worn with the shapes of another
   and the typefaces of a third.
-- Every text colour of every look passes the reading test (level AA of WCAG) on its paper, in
+- Every text colour of every look passes the reading test (level AA of WCAG, the web's accessibility guidelines) on its paper, in
   both modes. The numbers are computed on this page.
-- Nothing changes for other readers. The site stays in Abaco until Pietro chooses.
+- Nothing changed for other readers: the site stayed in Abaco until Pietro chose.
 
 ## What a look is made of
 
@@ -57,7 +60,7 @@ A look has four parts, and each answers a different question.
 | --- | --- | --- |
 | The name | a word and the picture behind it | what is an array like? |
 | The colours | six values per mode: paper, ink, primary, secondary, warning, success | does it read well, and does each colour say its role? |
-| The shapes | the mark before a heading, the rule, the wordmark, the corners, the dots | does the picture show without getting in the way? |
+| The shapes | the mark before a heading, the rule (the line between two parts of a page), the wordmark (the name narry with its small drawing), the corners, the dots | does the picture show without getting in the way? |
 | The typefaces | one for headings, one for text, one for code | is a long post pleasant on a phone, and are numbers clear? |
 
 The roles of the colours do not change from look to look. The primary is the reference (the
@@ -82,7 +85,7 @@ nbText: """
 
 Each small page below has the same content: the wordmark, a heading with its mark, a sentence
 with code and a link, a note about the reference and one about Nim, three steps, code, a small
-table and a rule. Only the look changes.
+table and a rule. Only the look changes. Nimony, which they name, is the new compiler of Nim: narry works on it and on Nim 2.
 """
 
 for c in looks:
@@ -211,21 +214,22 @@ page fails if a value falls under 4.5.
 """, nkDone, "Checked"
 
 nbText: """
-What was not measured: the colours of code (they are mixed with more ink, so they are darker
-than the text colours above), and how the looks read for people who see colours differently.
+What was not measured: most colours of code (they are mixed with less ink than the text colours
+above: 60 parts of the role's colour in the light mode and 85 in the dark, where the text has 55), and how the looks read for people who see colours differently.
 The roles never depend on colour alone: a note has a title, a step has its word.
 
 ## The typefaces
 
 A post is read on a phone for ten minutes, and it is full of numbers and code. So the text
 face has to be calm, and the code face has to tell `l` from `1` and `O` from `0`. Here are
-the four sets on the same words, in the colours this page wears now.
+the four sets on the same words, in the colours of this page, which are Tessere's since the choice. The line of code
+is only a sample of characters.
 """
 
 for c in looks: nbFontSample c
 
 nbText: """
-- **Abaco** has the faces of nimaki: Bricolage Grotesque, Source Serif 4, JetBrains Mono. They
+- **Abaco** has the faces of [nimaki](https://github.com/pietroppeter/nimaki), another project of Pietro's, whose site was the model for this one: Bricolage Grotesque, Source Serif 4, JetBrains Mono. They
   work, and they are not narry's own.
 - **Telaio** has two serifs: Fraunces, soft and a little old, and Literata, made for reading
   books on screens. Commit Mono is plain and even.
@@ -241,17 +245,17 @@ repository, with their licences, and no page asks another site for anything.
 nbNote """
 The new typefaces carry Latin letters only, not the Latin Extended set that Abaco's faces
 have. A name such as Nāmaka would fall back to another face. The look that is chosen gets the
-extended files.
+extended files. (Tessere has them now.)
 """, nkWarning, "Not yet complete"
 
 nbText: """
 ## What I would choose
 
-I made all four, so this is one opinion, said to be argued with.
+I, the agent who wrote this post, made all four, so this is one opinion, said to be argued with.
 
-- **Colours: Tessere.** It is the one where the two main colours are furthest apart, a purple
-  and a blue-green, so the reference and narry are never confused, and a pink no longer sits
-  next to brass and looks like an alarm. Its paper is the most neutral, which is kind to tables
+- **Colours: Tessere.** Of the four, its primary, a purple, is the furthest from its warning colour, so the reference does not look
+  like an alarm, as a pink beside the brass of Abaco can. The two main colours, a purple and a blue, are easy to tell apart to
+  my eye. (That is only my eye: measured as a distance in Oklab, in the light mode they are the closest pair of the four looks.) Its paper is the most neutral, which is kind to tables
   and to diagrams.
 - **Shapes: Abaco or Tessere.** Beads and tiles are both small and quiet. The grid of
   Millimetrata is the most striking idea, and the one I would tire of first: it is behind
@@ -260,7 +264,8 @@ I made all four, so this is one opinion, said to be argued with.
   text faces at phone size, and JetBrains Mono is the clearest code face.
 - **The name** follows the shapes: the name is the picture, and the shapes draw it.
 
-That is `tessere.tessere.telaio` in the picker, or `tessere.abaco.telaio` with the beads kept.
+In the picker, the three rows of buttons, the nearest to that is `tessere.tessere.telaio`, or `tessere.abaco.telaio` with the
+beads kept. The third word brings all three typefaces of Telaio, so its code face too.
 A mix is a real option: the parts were built to come apart.
 """
 
@@ -283,13 +288,13 @@ It is carried out in [decision 0010](../../decisions/#0010-the-look-is-tessere) 
 nbText: """
 ## What this changes for narry
 
-- Nothing yet for a reader: the site is in Abaco, and the looks are tried only by who presses
+- On the day of this post, nothing for a reader: the site was in Abaco, and the looks were tried only by who pressed
   a button.
-- `docs/theme.nim` has two new tokens, `--dot` (how round a dot is) and `--paper-image` (what
+- `docs/theme.nim` has two new tokens, values that a look sets by name: `--dot` (how round a dot is) and `--paper-image` (what
   is drawn on the paper), so a look can change its dots and its paper without new rules.
 - A look is now data: `LookCandidate` in `docs/theme.nim`, read from this post's
   [looks.json](https://github.com/pietroppeter/narry/blob/main/docs/devlog/data/the_look_iterated/looks.json).
-  The three blocks of this post are in `docs/blocks.nim`: `nbLookPicker`, `nbLookSpecimen` and
+  The three blocks of this post, the pieces a page is put together from, are in `docs/blocks.nim`: `nbLookPicker`, `nbLookSpecimen` and
   `nbFontSample`.
 - When Pietro has chosen, a second pull request makes the choice the look of the site, removes
   the try-out (its rules, its script and the typefaces not kept), and records the answer in the
