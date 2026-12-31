@@ -240,3 +240,12 @@
   kind: design
   weight: own
   toward: show
+
+- at: 2026-12-31 20:48
+  phase: 7
+  about: docs
+  context: "The home page introduced the clay film without the name of the tile that goes wandering."
+  decision: "The home page says its nickname, Tesserina, in parentheses."
+  kind: design
+  weight: own
+  toward: show
