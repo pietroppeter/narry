@@ -208,6 +208,16 @@
           "here": [
             "tools/bigfiles.txt"
           ]
+        },
+        {
+          "title": "A new release that `nimble install` does not see",
+          "kind": "question",
+          "state": "noted",
+          "what": "After narry 0.3.1 was published, `nimble install narry` on a machine that had installed 0.3.0 three days before installed 0.3.0 again (nimble 0.28.1). It reads the copy of the repository and the list of versions in `~/.nimble/pkgcache`, and did not look for a newer tag. `nimble install narry@0.3.1` gets the new one, and so does a machine without that folder. We tried it on one machine and have not looked for a reason in nimble's code.",
+          "gives": "The command that every README shows would give the newest release to those who already have an older one.",
+          "here": [
+            "docs/devlog/narry_0_3.nim"
+          ]
         }
       ]
     },

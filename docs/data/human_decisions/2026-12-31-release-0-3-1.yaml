@@ -1,0 +1,17 @@
+# After release 0.3.1.
+- at: 2026-12-31 04:56
+  phase: 7
+  about: posts
+  context: "The rewriting of the past posts and the release ran at the same time, and one could stop the other."
+  decision: "The rewriting waits until 0.3.1 is out."
+  kind: steer
+  weight: ok
+  source: YCsAbgjDwPhVobRXyHkrMr
+- at: 2026-12-31 05:59
+  phase: 7
+  about: framework
+  context: "We asked how many hours narry had taken from Pietro. Our estimates were wanted first, and we gave two of the three."
+  decision: "Three estimates of the hours: the least, the average, and the most, as if everything had been read and understood."
+  kind: steer
+  weight: own
+  source: 4ff9FsoARAY7dz5xJ5VTfv

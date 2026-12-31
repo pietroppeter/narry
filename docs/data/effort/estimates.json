@@ -1,0 +1,20 @@
+{
+ "about": "Three estimates of Pietro's hours of attention, from the first message to `until` (UTC). Totals only: the times of the messages are private. Least and average come from those times, as tools/effort.nim counts them (`pauses`). The most is a count of words, made as in the post What narry took (docs/devlog/data/what_narry_took/attention.py): what Pietro wrote, at 40 words a minute, and each post and each reply of the agents read once, at 238. `since` is the part after 28 December 2026, 08:00, where the count before had stopped. Of the most, the part from 27 December 19:40 to 28 December 08:00 (3.6 hours) is partly a guess: only its posts were counted, and the words of the chat were taken from the number of messages.",
+ "until": "2026-12-31T05:48",
+ "release": "0.3.1",
+ "least": 15.6,
+ "average": 32.4,
+ "most": 59.9,
+ "since": {
+  "from": "2026-12-28T08:00",
+  "moments": 202,
+  "sittings": 20,
+  "least": 4.3,
+  "average": 7.4,
+  "most": 9.7,
+  "words_written": 13258,
+  "words_of_the_agents": 33836,
+  "words_in_posts": 25458,
+  "posts": 9
+ }
+}

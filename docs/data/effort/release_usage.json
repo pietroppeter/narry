@@ -2,6 +2,7 @@
  "about": "What the agents used for a release, where it can be told, at list price in dollars. From a thread's running total at the start and at the end; `with` says what else that thread did in between, so each is a highest figure. The releases that are missing were made by threads that did much else at once.",
  "releases": {
   "0.1.1": {"at_most_usd": 13.45, "with": "moving to a new Nimony"},
-  "0.2.0": {"at_most_usd": 16.98, "with": "moving to a new Nimony, the end of the change of name, and the list of Nim packages"}
+  "0.2.0": {"at_most_usd": 16.98, "with": "moving to a new Nimony, the end of the change of name, and the list of Nim packages"},
+  "0.3.1": {"at_most_usd": 12.06, "with": "the split of the roadmap, the milestone post, and the checks after the release"}
  }
 }
