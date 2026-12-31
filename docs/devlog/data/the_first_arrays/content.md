@@ -38,6 +38,6 @@ The array has two beginnings. Fortran (1954 to 1956) said where an array is in m
 
 ## Links
 
-- `words.json`, `timeline.json`, `fortran1956.nim`, beside this file
+- `words.json`, `fortran1956.nim`, beside this file
 - [Fortran 90, the array language in plain sight](https://pietroppeter.github.io/narry/devlog/fortran-90-in-plain-sight/)
 - [Iverson's examples, run again](https://pietroppeter.github.io/narry/devlog/iversons-examples-run-again/)

@@ -1,0 +1,25 @@
+# How the timelines of two history posts are drawn.
+- at: 2026-12-31 09:22
+  phase: 7
+  about: figures
+  context: "He had asked why the timeline of The first arrays was not Mermaid, and saw that Mermaid's own, with sections, was twice as tall and looked unlike it."
+  decision: "Try Mermaid without the sections, and style it to look like our drawing."
+  kind: steer
+  weight: own
+  source: UnxuX7SmWsdLNmbPtCarru
+- at: 2026-12-31 09:34
+  phase: 7
+  about: figures
+  context: "The post How NumPy started draws three libraries that part and join. In a Mermaid git graph the labels are too short to explain themselves on a phone."
+  decision: "That post keeps its own drawing."
+  kind: design
+  weight: ok
+  source: A22G3QX9KVSGNFUaHS6tHj
+- at: 2026-12-31 09:35
+  phase: 7
+  about: figures
+  context: "The styled Mermaid timeline came out close to the drawing, a fifth taller, with no drawing code in the post."
+  decision: "The first arrays uses the styled Mermaid timeline."
+  kind: design
+  weight: ok
+  source: KW7Z29NHP79NdfposXqTmP
