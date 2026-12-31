@@ -1,6 +1,6 @@
 ## devlog: 24 Dec 2026 Q tool.5 | An llms.txt, and the Reference in Markdown | The site now serves a small map for coding agents and the Reference as Markdown and JSON, a file per module; all of it is rebuilt from the source, and a check fails when a file is too long to be read whole.
 ## kind: tooling
-import std/[strutils, strformat, os, tables, sequtils]
+import std/[strutils, strformat, os, sequtils]
 import nimib
 import tabelline, tabelline/nimib
 import ../blocks
@@ -21,7 +21,7 @@ var rows: seq[Row]
 for line in readFile(here / "sizes.txt").splitLines:
   let parts = line.splitWhitespace
   if parts.len == 2 and parts[0].allCharsInSet(Digits): rows.add Row(file: parts[1], chars: parts[0].parseInt)
-let total = rows.mapIt(it.chars).foldl(a + b)
+let reference = rows.filterIt(it.file.startsWith("api/") and it.file.endsWith(".md")).mapIt(it.chars).foldl(a + b)
 let longest = rows[0]
 let llmsRow = rows.filterIt(it.file == "llms.txt")[0]
 let nMarkdown = rows.countIt(it.file.endsWith(".md"))
@@ -32,23 +32,29 @@ func n(x: int): string = insertSep($x, ',')
 nbText: &"""
 ## The finding
 
-The site has a new front door for readers that are programs. Pietro chose it this afternoon
-among the four options of [Docs that agents can read](../docs-for-agents/) (option B, decision
-0031), and this step builds it:
+The site has a new front door for readers that are programs: the coding agents that write a
+program with narry, an array library for Nim, or change narry itself, and look something up in its documentation. An
+`llms.txt` is a short index of a site, in Markdown, for such readers; the idea is a proposal by
+Jeremy Howard. [Docs that agents can read](../docs-for-agents/), our research on the subject, had four options: an index
+alone, an index with the Reference in Markdown, every page in Markdown, and more files still. Pietro, narry's author, chose the
+second this afternoon (option B, decision 0031). It gives an agent what it needs most, the Reference, for one small step of work.
+This is what the step built:
 
 - **[llms.txt](../../llms.txt)**, at the root of the site: a map in Markdown,
   {n(llmsRow.chars)} characters, that says what narry is and where to read about it.
-- **The Reference in Markdown**: [an index](../../api/index.md) with one line per exported
+- **The Reference in Markdown**. The Reference is the page that documents every name narry exports. For
+  agents it is [an index](../../api/index.md) with one line per exported
   name, and a file per module, such as [narry/functions](../../api/narry-functions.md).
   The same as JSON, beside each.
 - **The coverage map in Markdown**: [one line per function](../../coverage/index.md) of the
-  standard, with its status.
+  Array API standard, the list of functions that narry follows, with its status.
 
 That is {rows.len} files an agent can reach from `llms.txt`, {nMarkdown} of them Markdown. The
 longest is `{longest.file}`, {n(longest.chars)} characters. The research post had found that
-one agent's fetch tool hands over 100,000 characters of a page and drops the rest, so the
-Reference page lost its last module. Now no file is longer than {n(limit)}, and CI fails when
-one is.
+one agent's fetch tool (WebFetch, of Claude Code) hands over 100,000 characters of a page and drops the rest, so the
+Reference, which was one long HTML page, lost its last module. Now no file is longer than {n(limit)}, and CI fails when
+one is. An agent that knew only the address of `llms.txt` then answered three questions about narry from these
+files, all correctly.
 
 Pietro added one thing while this was being built: **"LLMs.txt needs to be kept updated while
 the library progresses"**. Most of this post is about how that is done.
@@ -80,22 +86,72 @@ summary in a quote, a `Base URL:` line, then sections of links. The section call
 has a meaning in the proposal: a reader short of room can skip it. The dated posts are there.
 
 The links of *Use it* lead to the Reference. The index has one line per name, so an agent
-finds a name without reading every module. This is how it starts:
+finds a name without reading every module. This is how it starts
+(a *backend*, in its second module, is the code that holds an array's numbers and computes with them):
 """
 
-block:
-  let index = readFile(docsDir / "api" / "index.md").splitLines
-  var cut = 0
-  for i, line in index:
-    if line.startsWith("- `"): cut = i; break
-  nbText "```markdown\n" & index[0 ..< min(cut + 6, index.len)].join("\n") & "\n...\n```"
+# as it was on the day of the post
+nbText: """
+```markdown
+# narry: Reference
+
+Every name narry exports, read from the source when the site is built. This file is the
+index: each module with what it is, then one line per exported name. A module's own file has,
+for every name, its signatures, its doc comment and a small example with what it prints; the
+examples are run on every push. The same as data: [index.json](index.json), and a `.json` file
+beside each module's `.md`. A program starts from `import narry`, which exports what a user
+needs; the other modules are how the library is made.
+
+## [narry](narry.md)
+
+narry: an array for Nim and Nimony, with the functions of the Array API standard and NumPy's values.
+
+It exports narry/version, narry/dtypes, narry/values, narry/scalars, narry/shapes, narry/reshaping, narry/ops, narry/backend, narry/functions, narry/operators, narry/brackets, narry/compat/failing, narry/compat/single.
+
+## [narry/backend](narry-backend.md)
+
+The one module that knows the backends (decision 0015).
+
+- `Backend` (type): The backends there are: a closed set
+- `Capability` (type): What a backend can do, beyond holding numbers: the concepts it satisfies
+- `Array` (type): An array
+- `defaultBackend` (const): The backend of an array that does not ask for one
+- `name` (proc): The name of a backend, for messages
+- `has` (proc): Whether the backend has the capability: ask before a call that would fail
+...
+```
+"""
 
 nbText: """
 And a module's file has, for each name, what the Reference page has: the signatures, the doc
 comment, the example and what it prints. This is the smallest module, whole:
 """
 
-nbText "````markdown\n" & readFile(docsDir / "api" / "narry-version.md").strip & "\n````"
+# as it was on the day of the post
+nbText: """
+````markdown
+# narry/version
+
+The version of narry, in one place (`narry.nimble` says the same).
+
+`import narry/version`. Source: src/narry/version.nim. Part of the Reference of narry: [index](index.md), [llms.txt](../llms.txt).
+
+### `narryVersion` (const)
+
+```nim
+narryVersion = "0.0.1"
+```
+
+The version of narry, as `major.minor.patch`.
+
+```nim
+echo narryVersion
+```
+```text
+0.0.1
+```
+````
+"""
 
 nbText: &"""
 ## Every file, and how long it is
@@ -113,9 +169,9 @@ block:
   nbTable t
 
 nbNote(&"""
-The whole Reference is now about {n(total - llmsRow.chars)} characters across the files, more
-than one fetch could ever hold. Split by module, an agent that wants `sum` reads the index
-and one module.
+The whole Reference in Markdown is {n(reference)} characters across its files, more
+than the 100,000 that the fetch tool hands over. Split by module, an agent that wants `sum` reads
+the index and one module.
 """, nkDone, "Read whole")
 
 nbText: """
@@ -128,33 +184,46 @@ from the place that already has it.
 | Part of `llms.txt` | Read from |
 |---|---|
 | the version | `src/narry/version.nim` |
-| the standard and NumPy it is measured against | `reference/PIN` |
+| the versions of the standard and of NumPy it is measured against | `reference/PIN` |
 | how many names of the standard are done | `docs/data/coverage.json` |
 | the modules and what each is | the source, by `tools/apidoc.nim` |
-| the living pages | `sitePages` in `docs/pages.nim` |
+| the living pages, those that are kept up to date | `sitePages` in `docs/site.nim` |
 | the posts | the first two lines of each post |
 | the summary and the things to know first | written by hand, in `docs/llms.nim` |
 
 Two pieces of this are new.
 
 **One list of pages.** The home page had its cards written in the page, and `llms.txt` would
-have needed the same list again. Now both read `sitePages`:
+have needed the same list again. Now both read `sitePages`, a list in Nim. These are its first two entries:
 """
 
-block:
-  let source = readFile(docsDir / "pages.nim")
-  let a = source.find("  SitePage* = object")
-  let b = source.find("const sitePages*")
-  let c = source.find("\n", source.find("SitePage(group: \"Use it\", title: \"Coverage map\""))
-  let d = source.find("\n", c + 1)
-  nbText "```nim\n" & source[a ..< b].strip(leading = false) & "\n\n" & source[b .. d].strip(leading = false) & "\n  ...\n]\n```"
+# as it was on the day of the post
+nbText: """
+```nim
+  SitePage* = object
+    ## A living page of the site: one entry here gives it its card on the home page and its
+    ## line in `llms.txt`, so the two cannot disagree.
+    group*: string      ## the question a reader brings: Use it, Follow the work, How it is made
+    title*, href*, cadence*, what*: string
+    kind*: NoteKind     ## the colour of its card
+
+const sitePages* = [
+  SitePage(group: "Use it", title: "Reference", href: "api/", cadence: "kept up to date", kind: nkNim,
+           what: "Every name narry exports, with its signature and a small example, read from the source."),
+  SitePage(group: "Use it", title: "Coverage map", href: "coverage/", cadence: "kept up to date", kind: nkNim,
+           what: "Every function of the Array API standard, where narry stands on it, and the cases NumPy answered."),
+  ...
+]
+```
+"""
 
 nbText: """
 A new living page adds a line there and gets its card and its line in `llms.txt` at once. If
 it does not, the check below fails, because it finds a page that `llms.txt` does not name.
 
-**The first sentence.** A line of an index is the first sentence of a doc comment. The
-function that takes it is small, and runs here on a doc comment written for this page:
+**The first sentence.** A line of an index is the first sentence of a doc comment, the text that
+stands under a name in the source. The function that takes it is small, and runs here on a doc comment written
+for this page. The second function gives the name of a module's file:
 """
 
 nbCode:
@@ -168,8 +237,8 @@ What is still written by hand is short: the summary and a few lines an agent sho
 before it writes a program. They are in `docs/llms.nim`, and the rule for them is now in
 AGENTS.md: a pull request that changes the public interface reads them and changes what is no
 longer true. The rule was needed before this was merged: the step *Operators and brackets*
-landed while this post was being written, and the lines on operators and on brackets were
-added here by hand.
+was merged while this post was being written, so this pull request also had to change the lines of
+`docs/llms.nim` on operators and on brackets.
 
 ## The check
 
@@ -189,8 +258,10 @@ See the [coverage map](coverage/index.md#sets).""")
 nbText: &"""
 It fails in five cases: `llms.txt` is missing or has no `Base URL:`; a link leads nowhere; a
 file is longer than {n(limit)} characters; a page of the site is not in `llms.txt`; a page
-does not name `llms.txt` in its head, or has a Markdown twin its head does not name. This is
-what it prints when the built files are broken on purpose, three ways:
+does not name `llms.txt` in its head, or has a Markdown twin (the same page as a Markdown file) that its head does
+not name. This is what it prints when the built files are broken on purpose, three ways: a link misspelled, 90,000
+characters added to a module's file, and the Roadmap's line taken out of `llms.txt`. (This was an
+earlier build of the site, with fewer files and pages than the table above.)
 """
 
 nbText "```text\n" & readFile(here / "broken.txt").splitLines.filterIt(not it.startsWith("#")).join("\n").strip & "\n```"
@@ -206,7 +277,8 @@ nbText: """
 ## What a page says in its head
 
 The proposal asks a page to say two things to a program that lands on it: where the
-`llms.txt` that covers it is, and where its Markdown twin is, when it has one. Every page now
+`llms.txt` that covers it is, and where its Markdown twin is, when it has one. An HTML page has a place for this, its head, which a browser
+does not show. Every page now
 has the first line, and the Reference and the coverage map the second:
 
 ```html
@@ -214,33 +286,34 @@ has the first line, and the Reference and the coverage map the second:
 <link rel="alternate" type="text/markdown" href="index.md">
 ```
 
-`usePage` writes them, so no page does anything; a page with a twin passes
+`usePage`, the procedure that sets up every page of the site, writes them, so no page does anything; a page with a twin passes
 `markdown = "index.md"`.
 
 ## The test: an agent with only the address
 
 The step is done when an agent given only the address of `llms.txt` answers three questions
-about the API, the last name of the Reference among them: the part the fetch tool had cut.
+about the API, the last name of the Reference among them: the part of the old page that the fetch tool had cut.
 
-A fresh agent got the address and nothing else, and read the site built from this pull
-request. It fetched five files, `llms.txt`, the index, two modules and the coverage map, and
+A fresh agent, one that had seen nothing of this work, got the address, the questions and the rule to use nothing but those files, and read the site built from this pull
+request. It was started by the agent that built the step, and is the same model. It fetched five files, `llms.txt`, the index, two modules and the coverage map, and
 answered the three questions correctly:
 
-1. The last name of the Reference is `narryVersion`, a constant that holds the version.
-2. `sum(asarray(@[100, 100], dtInt8))` prints `200` and its dtype is `dtInt64`, because small
-   integers are added as `int64`, as in NumPy.
-3. `unique_values` is `uniqueValues`, done, and it returns the values sorted.
+1. What is the last name of the Reference, and what does it hold? It is `narryVersion`, a constant that holds the version.
+2. What does `sum(asarray(@[100, 100], dtInt8))` print, the sum of an array of two `int8`, and what is its dtype? It prints `200` and
+   its dtype is `dtInt64`, because small integers are added as `int64`, as in NumPy.
+3. Does narry have the standard's `unique_values`, under which name, and in what order are the values? It has it, as
+   `uniqueValues`, and it returns the values sorted.
 
 It was also asked what confused it, and it said three things. Each got an answer:
 
 - **The `Base URL:` line names the site while the links are relative.** `llms.txt` now says
   in words that its links are relative to the file itself.
 - **"The last module" can be read two ways**, since `llms.txt` lists the modules a user needs
-  first and the ones the library is made of after. The index is the one in order; nothing to
-  change.
+  first and the ones the library is made of after. The question meant the order of the Reference's index, and the agent
+  took it so. Nothing had to change.
 - **`uniqueValues` returns sorted values, and only the coverage map says that this is not
-  NumPy's order.** That is a doc comment to fix in `src/`, and it is on the roadmap now, with
-  the step that finishes the functions.
+  NumPy's order.** That is a doc comment to fix in `src/`, and it is now on the [roadmap](../../roadmap/), the page that lists the planned work,
+  in the step that finishes the functions.
 """
 
 nbFold "The prompt, what the server logged, and the answers as written":

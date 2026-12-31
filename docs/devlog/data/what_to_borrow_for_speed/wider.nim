@@ -1,7 +1,7 @@
 ## `eigh` once more, in plain Nim and with nothing borrowed: the same mirrors and the same walk as `eigen.nim` of the plan, in an order that
 ## reads memory less. Written for the post *What to borrow for speed* to see what is slow in ours before asking who is faster. A
 ## trial, not the library's `eigh`. Three changes:
-##   1. the mirrors: half of the table, and the next mirror is multiplied while the last one is being applied (one walk, not three);
+##   1. the mirrors: half of the table, and the next mirror is multiplied while the last one is being applied (one walk over half of the table, not two over all of it);
 ##   2. the vectors get their mirrors 32 at a time, as a matrix product (product.nim, of the post on the product);
 ##   3. the turns of the walk are written down and done later, on strips of 16 columns that stay in the cache.
 ## The loops are compiled three times, for registers of 2, 4 and 8 floats, and the program asks the processor which to use.

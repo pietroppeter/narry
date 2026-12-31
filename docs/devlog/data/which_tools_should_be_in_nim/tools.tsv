@@ -10,9 +10,9 @@ tools/humandecisions.nim	checks	nim	stays	reads the log of Pietro's decisions an
 tools/drift.nim	checks	nim	stays	finds HTML and colours typed into a page
 tools/stage.nim	checks	nim	stays	writes a new repository that starts from this one's framework
 tools/stagetest.sh	checks	reason	stays	writes such a repository and runs its checks
-tools/bigfiles.py	checks	convenience	now	stops a file over 1 MB that nobody chose
+tools/bigfiles.py	checks	convenience	now	fails when a file over 1 MB is not on the list of exceptions
 tools/nimonytest.sh	checks	reason	stays	runs the tests, or a program, on Nimony
-tools/onelooptest.sh	checks	reason	stays	runs the tests as if each asked for one loop
+tools/onelooptest.sh	checks	reason	stays	runs the tests with narry's option that computes a whole formula in one loop
 tools/librarytest.sh	checks	reason	stays	uses the library from C, Nim and Nimony
 tools/asan.sh	checks	reason	stays	runs the tests with the C compiler's checks of memory
 tools/arraymancer.sh	checks	reason	stays	fetches Arraymancer, then calls Nim with its flags
@@ -24,7 +24,7 @@ tools/page/wrap.mjs	checks	convenience	stays	makes a test wait for the GPU befor
 tools/referee.nim	checks	nim	stays	reads the right answers and compares narry's with them
 tools/conformance.nim	checks	nim	stays	asks every backend all the cases of the referee
 tools/difftest.nim	checks	nim	stays	the comparison with NumPy as one program, with a test of itself
-tools/decompositions.nim	checks	nim	stays	judges a decomposition by what it must satisfy
+tools/decompositions.nim	checks	nim	stays	checks a decomposition of a matrix, for example that its parts multiplied give the matrix back
 tools/judge32.nim	checks	nim	stays	says what a right answer in float32 is
 tools/library.nim	release	nim	stays	builds the library that C programs use
 tools/installcheck.nim	release	nim	stays	installs narry as a user would, and tries it
@@ -55,4 +55,4 @@ tools/clips/films.js	pictures	reason	stays	what each film does, read by film.js
 tools/clips/snowman.js	pictures	reason	stays	films the snowman, painted by a browser's GPU code
 tools/clips/films.sh	pictures	reason	stays	makes all the films, with film.js and ffmpeg
 tools/clips/crop.py	pictures	convenience	later	cuts a square out of each picture
-tools/clips/blink.py	pictures	convenience	later	measures how much a film blinks
+tools/clips/blink.py	pictures	convenience	later	measures how much a film flashes

@@ -1,4 +1,4 @@
-## devlog: 26 Dec 2026 14:20 research.24 | Our loops in WebAssembly | narry's own CPU backend, compiled to WebAssembly for a page: it gives NumPy's answers, up to ten times faster, and then runs out of memory. The part worth keeping is 1.5 KB.
+## devlog: 26 Dec 2026 14:20 research.24 | Our loops in WebAssembly | narry's own CPU backend, compiled to WebAssembly for a page: it gives NumPy's answers, up to eleven times faster, and then runs out of memory. The part worth keeping is 1.5 KB.
 ## kind: research
 import std/[os, strformat, strutils, tables, math]
 import nimib
@@ -93,16 +93,22 @@ let
   lastTurn = memory["sync 1000000 1000"][5].split("turn ")[^1].strip(chars = {')', ' '})
 
 nbText: &"""
-A page runs narry as JavaScript, and JavaScript has no vector instructions: a processor's way of computing two or four numbers at once. **WebAssembly** has them. It is a second language of every browser, a
-compact one that C and Nim can be compiled to. Pietro proposed to ask what it would give us, starting from the most obvious candidate: our own CPU backend, which already is a
-[library with a C interface](../what-a-first-build-costs/).
+narry is an array library for Nim. A page runs it as JavaScript, and JavaScript has no vector instructions: a processor's way of computing two or four numbers at once. **WebAssembly** has them. It is a second language of every browser, a
+compact one that C and Nim can be compiled to. Pietro, narry's author, proposed to ask what it would give us, starting from the most obvious candidate: our own CPU backend, the part of narry, written in Nim, that holds the numbers and computes on them. It already is a
+[library with a C interface](../what-a-first-build-costs/), so another program can call it.
+
+For this experiment we compiled that library to WebAssembly and called it from narry programs that run as JavaScript. We asked three things: are the answers right, how much faster are they, and what becomes of the memory? *Today* on this page is
+what a page has now, the same backend compiled to JavaScript. The numbers were measured beforehand, on a computer with 4 cores, in Chromium and in Node (JavaScript outside a browser).
+
+The compiler is clang: Nim writes C, and clang turns the C into WebAssembly ([build.sh](https://github.com/pietroppeter/narry/blob/main/docs/devlog/data/our_loops_in_webassembly/build.sh) has the command). The product and the sort are our own code in Nim, and `exp` and its kind come from
+a C library, musl.
 
 What came out:
 
-- **It compiles, and it is right.** The whole backend becomes a file of {short(bytes["vectors"][0].float / 1e6)} MB ({download("vectors")} KB to download). On NumPy's {insertSep("19311", ',')} cases it is right on all but one.
+- **It compiles, and it is right.** The whole backend becomes a file of {short(bytes["vectors"][0].float / 1e6)} MB ({download("vectors")} KB to download). Of the {insertSep("19311", ',')} calls whose NumPy answers we compared, it is right on all but one.
 - **It is fast.** A matrix product of 300 by 300 is {faster("wasm", "matmul", 300)} times faster in a browser than what a page has today, a sort {faster("wasm", "sort", 100000)} times, `exp` {faster("wasm", "exp", 1000000)} times.
 - **It runs out of memory.** When arrays live in WebAssembly, somebody has to give their memory back, and in a page nobody knows when. A loop that adds arrays of a million numbers stopped at turn {lastTurn}.
-- **The part to keep is tiny.** Two loops alone, the product and the sort, are {insertSep($bytes["heavy"][0], ',')} *bytes*. The numbers are copied in and out for each call, so nothing is left to give back, and it is
+- **The part to keep is tiny.** Two loops alone, the product and the sort, are {insertSep($bytes["heavy"][0], ',')} *bytes*. The numbers are copied in and out for each call, so nothing is left to give back, and they are
   still {faster("carried", "matmul", 300)} and {faster("carried", "sort", 100000)} times faster.
 
 So the proposal is **no new backend**. The CPU backend of a page would carry those two loops inside, and a program changes nothing.
@@ -127,13 +133,16 @@ nbMermaid("""flowchart TD
   end""", "Where the numbers are, and where the loops are. A handle is one whole number that says which array of WebAssembly's is meant.")
 
 nbText: """
-The backend is written as [any program could write one](../../backends/), outside the library. For the second way its array is little more than a handle:
+The backend is written as [any program could write one](../../backends/), outside the library. When the numbers live in WebAssembly, its array is little more than a handle, `h`, with the dtype and the shape beside it once somebody has asked for them. Each request of narry's becomes a call of
+the compiled library, such as `narry_matrix_product`. `taken` makes an array of the handle that comes back, and `canFail` marks a procedure that may raise an error:
 """
 nbText: codeOf("wasm.nim", "WasmArray", "matrixProduct")
 nbText: """
 ## Does it give the right answers?
 
-The backend passed through what every backend of narry passes: the *referee*, which has thousands of calls with NumPy's answer to the last bit, and narry's own tests.
+The backend passed through what every backend of narry passes: the *referee*, which has thousands of calls with NumPy's answer to the last bit, and narry's own tests. For a function such as `exp` the referee allows a small difference in the last digits. This is what they printed, without the lines that count
+those differences. The referee ran on the library compiled without vector instructions (`plain`) and with them (`vectors`), the tests on the second. The two long hexadecimal
+numbers are the bits of an infinity and of NumPy's answer, `not yet` counts the calls that narry itself cannot answer yet, and `need a capability it lacks` those that a backend says it does not offer:
 """
 var told: seq[string]
 for line in checkedLines:             # not the lines that count last digits within what is allowed
@@ -143,27 +152,28 @@ nbText: """
 What differed is in the C library, not in narry. A program in WebAssembly brings its own `exp`, `pow` and the rest, here from a library called musl:
 
 - **`acosh` of a number below -1** has no answer, and NumPy says so with a NaN. musl gives a number. That is a wrong answer that a program on Alpine Linux, which uses musl too, would have
-  had from narry. It is mended in this step, for everybody.
-- **A norm of huge numbers** comes out infinite where NumPy finds a number just below the largest there is. musl's `pow` is off by one in the last digit, and there the last digit is the difference.
-- **The size of a complex number** has another last digit when it is computed for one number, by JavaScript, than for an array, by musl. A test asks for the same digits, and stops there.
+  had from narry. It is mended in this step, for everybody: narry now looks for a number below 1 itself and answers NaN, without asking the C library. The checks above ran after that, so they do not show it.
+- **A norm of huge numbers** (`vector_norm` above) comes out infinite where NumPy finds a number just below the largest there is. musl's `pow` is off by one in the last digit, and there the last digit is the difference.
+- **The absolute value of a complex number** has another last digit when it is computed for one number, by JavaScript, than for an array, by musl. (narry's `abs` of a single number is a function of its own, which uses no backend.) A test, `test_complex`, asks for the same digits, and stops there.
 
 The last two would stay if the backend did. They are small, and they say something useful: **a function from a C library changes with the place, and a product or a sort does not**.
 
 ## How fast is it?
 """
 nbSvg(bars(), "The time of each call as a part of today's, in a browser. Shorter is better, and the dashed line is today. *Lives there*: the numbers are in WebAssembly from the start. " &
-  "*Copied*: in and out for the call. *Tiny file*: the same, with only the two loops.")
+  "*Copied*: in and out for the call. *Tiny file*: the same, with only the two loops. A bar that would be longer than twice today's is cut there.")
 timings("browser", "In a browser", "Nanoseconds an item (an item of a product is one multiplication), less is better")
 nbFold "The same in Node":
   timings("node", "In Node " & machine["node"], "Nanoseconds an item, less is better")
 nbText: &"""
-Measured on {machine["machine"]}, in {machine["browser"]}, the fastest of eight rounds, one page for each number. *Today* is narry's backend compiled with `nim js`. *There* means that the numbers live in
-WebAssembly, and each answer is given back by hand at once, which is the best case. *No vectors* is the same, compiled without vector instructions. *numpy-ts* is the library of [A backend in WebAssembly](../a-backend-in-webassembly/), called without narry.
+Measured on {machine["machine"]}, in {machine["browser"]}, the fastest of eight rounds, one page for each number. *Today* is narry's backend compiled to JavaScript, with `nim js`. *There* means that the numbers live in
+WebAssembly, and each answer is given back by hand at once, which is the best case. *No vectors* is the same, compiled without vector instructions. *Copied* means that the numbers go in and out for each call; where it is empty, we did not time it. *numpy-ts* is the library of [A backend in WebAssembly](../a-backend-in-webassembly/), which has loops
+in WebAssembly too, called without narry. The *slope of a fit* is what a logistic regression asks for at each step, here on a table of 20 columns: two products of the table and a vector, with an `exp` between them.
 
-- **The product gains most**, and vector instructions make it about twice as fast again: {ns("browser", "plain", "matmul", 300)} ns without them, {ns("browser", "wasm", "matmul", 300)} with. Nothing else gains much from them, and we did not look into why.
-- **We are as fast as numpy-ts where it counts**: {ns("browser", "wasm", "matmul", 300)} beside {ns("browser", "alone", "matmul", 300)} for the product, and {ns("browser", "wasm", "sort", 100000)} beside {ns("browser", "alone", "sort", 100000)} for a long sort. No faster library has to be borrowed.
-- **A call costs about {int(round(time("browser", "wasm", "add", 10) * 10))} nanoseconds** there, all included, for an answer of ten numbers. Today's loops take {int(round(time("browser", "cpu", "add", 10) * 10))}. So small arrays lose, though by less than one would fear.
-- **A copy costs a few nanoseconds a number.** That ruins an addition ({faster("wasm", "add", 1000000)} times faster becomes {short(time("browser", "copies", "add", 1000000) / time("browser", "cpu", "add", 1000000))} times slower) and vanishes in a product, which uses every number hundreds of times.
+- **The product gains most**, and vector instructions make it more than twice as fast again: {ns("browser", "plain", "matmul", 300)} ns without them, {ns("browser", "wasm", "matmul", 300)} with. Nothing else gains as much from them, and we did not look into why. Nor did we look into why WebAssembly is faster than today even without them, {short(time("browser", "cpu", "matmul", 300) / time("browser", "plain", "matmul", 300))} times on this product.
+- **We are as fast as numpy-ts where it counts**: {ns("browser", "wasm", "matmul", 300)} beside {ns("browser", "alone", "matmul", 300)} for the product, and {ns("browser", "wasm", "sort", 100000)} beside {ns("browser", "alone", "sort", 100000)} for a long sort. Those are the two calls that this post ends up keeping. (numpy-ts is faster than we are on some others, such as the product of 100 by 100: {ns("browser", "alone", "matmul", 100)} beside {ns("browser", "wasm", "matmul", 100)}.) No faster library has to be borrowed.
+- **A call costs about {int(round(time("browser", "wasm", "add", 10) * 10))} nanoseconds** there, all included, for an answer of ten numbers. Today's loops take {int(round(time("browser", "cpu", "add", 10) * 10))}. So an addition or an `exp` of ten numbers loses, though by less than one would fear.
+- **A copy costs a few nanoseconds a number.** That ruins an addition ({faster("wasm", "add", 1000000)} times faster becomes {short(time("browser", "copies", "add", 1000000) / time("browser", "cpu", "add", 1000000))} times slower) and costs a product of 300 by 300 much less, because it uses every number hundreds of times: {faster("wasm", "matmul", 300)} times faster becomes {faster("copies", "matmul", 300)}.
 
 ## Who gives the memory back?
 
@@ -203,14 +213,26 @@ the point of narry, so we would not start there.
 If the numbers are only visitors, there is nothing to give back. The copy is worth it where a call does much work on each number, and those are few: the matrix product and the sort. (`exp` gains too,
 {faster("copies", "exp", 1000000)} times, but its last digit would then depend on where it was computed.)
 
-For two loops nobody needs the other {short(bytes["vectors"][0].float / 1e6)} MB. Here they are, alone, in Nim, knowing nothing of narry:
+For two loops nobody needs the other {short(bytes["vectors"][0].float / 1e6)} MB. Here they are, alone, in Nim, knowing nothing of narry. A `Row` is the address of a row of floats in WebAssembly's memory. `before`, which is not shown, says which of two numbers comes first, with a NaN last:
 """
 nbText: codeOf("heavy.nim", "product", "sorted")
+nbText: """
+Around them there is a little JavaScript, which copies the numbers in, calls the loop and copies the answer out. This is the product's. `x`, `y` and `z` are the places of the two tables and of the answer, counted in floats, and `<< 3` makes them bytes:
+
+```js
+heavyRoom(a.length + b.length + rows * cols);      // more memory, if this call needs it
+heavyIn(a, x); heavyIn(b, y);
+heavy.product(x << 3, y << 3, z << 3, rows, inner, cols);
+return heavyOut(z, rows * cols);
+```
+
+The memory only grows, to what the largest call so far needed, and the next call writes over it.
+"""
 nbText: &"""
 The product takes four steps at a time, and each number of the answer still takes its products from the first to the last, as narry's plain loops do. Floats are rounded at every step, so the order decides the last digit: the same order
 gives **the same bits**, and the benchmark checks that they are.
 
-Compiled, this is {insertSep($bytes["heavy"][0], ',')} bytes. That is so little that it needs no file beside the page: it travels inside the program as text, and the browser compiles it at the first call, on the spot. Chrome used to refuse that above
+Compiled, this is {insertSep($bytes["heavy"][0], ',')} bytes. That is so little that it needs no file beside the page: it travels inside the program as text, and the browser compiles it at the first call, on the spot, while the page waits. Chrome used to refuse that above
 4 KB, and we are below.
 
 | In a browser | Today | Whole library, copied | Two loops, copied | |
@@ -221,7 +243,7 @@ Compiled, this is {insertSep($bytes["heavy"][0], ',')} bytes. That is so little 
 | `sort(a)`, 1,000 | {ns("browser", "cpu", "sort", 1000)} | {ns("browser", "copies", "sort", 1000)} | {ns("browser", "carried", "sort", 1000)} | {faster("carried", "sort", 1000)} times |
 | `sort(a)`, 100,000 | {ns("browser", "cpu", "sort", 100000)} | {ns("browser", "copies", "sort", 100000)} | {ns("browser", "carried", "sort", 100000)} | {faster("carried", "sort", 100000)} times |
 
-The first column goes through narry and the last through a bare function, so on the smallest table part of the difference is narry's own work around a call.
+The times of today go through narry, and those of the two loops through a bare function, so on the smallest table part of the difference is narry's own work around a call.
 """
 
 nbText: """
@@ -230,23 +252,25 @@ nbText: """
 nbNote("""
 **No WebAssembly backend.** The CPU backend of a page carries the product and the sort in WebAssembly, for floats, and copies the numbers in and out. The plain loops stay for small arrays, for old browsers, and for pages whose
 security rules forbid WebAssembly (a page with a `Content-Security-Policy` for its scripts must allow it by name). A program asks for nothing: it only gets faster. This is
-[decision 0119](../../decisions/#0119-in-a-page-the-heavy-loops-come-along-in-webassembly).
+[decision 0119](../../decisions/#0119-in-a-page-the-heavy-loops-come-along-in-webassembly), in the project's list of decisions.
+
+**Pietro's answer**, 26 December 2026: yes, only the heavy loops come along, and the arrays stay in JavaScript.
 """, nkQuestion, "For Pietro")
 nbText: """
-What this gives up is the rest of figure 2: long formulas and `exp` stay as fast as they are today. The slope of a fit, a table times a vector with an `exp` in the middle, reads each number once or twice, so a copy
-costs as much as it saves. If a page ever needs that, a GPU is the better answer, and its backend will have to say who frees an array anyway.
+What this gives up is the rest of the gains above: long formulas and `exp` stay as fast as they are today. The slope of a fit, a table times a vector with an `exp` in the middle, reads each number once or twice, so a copy
+would cost about as much as it saves (we did not time that). If a page ever needs that, a GPU is the better answer: it is at its best when many operations are handed to it together, and a backend for it is planned. That backend will have to say who frees an array anyway.
 
 ## What was not checked
 
 - **Firefox and Safari.** The vector instructions are in both (from versions 89 and 16.4), and the times there will differ.
-- **How much a whole program gains.** `solve`, `eigh` and `svd` spend much of their time in products; the step that builds this measures them.
+- **How much a whole program gains, and from which size the copy pays.** `solve`, `eigh` and `svd`, narry's functions for systems of equations, eigenvalues and singular values, spend much of their time in products. Whoever builds the two loops into narry measures them, and chooses the size.
 - The checks and the memory were run in Node, the times in Node and in Chromium. CI runs none of it, since it needs a C compiler for WebAssembly.
 
 ## What this changes for narry
 
 - **`acosh` of a number below -1 is NaN** with every C library.
-- **The library with a C interface compiles without threads**, and where an `int` has 32 bits: `src/narry/capi.nim` takes no lock where there is nobody to wait for.
-- **A new step on the roadmap**, *The product and the sort of a page, in WebAssembly*, in phase 6, starts from `heavy.nim`.
+- **The library with a C interface compiles without threads**, and where an `int` has 32 bits: elsewhere `src/narry/capi.nim`, the file with that interface, takes a lock so that only one thread computes at a time, and without threads it takes none.
+- **A new step on the roadmap**, *The product and the sort of a page, in WebAssembly*, will build the two loops into narry, starting from `heavy.nim`. It is in phase 6, the part of the plan about GPUs.
 - **For the GPU in a page**: whoever keeps numbers outside JavaScript meets this same collector. That step must decide who frees a buffer before it decides anything else.
 
 ## Sources

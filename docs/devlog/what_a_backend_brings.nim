@@ -31,9 +31,15 @@ proc inside(fit: JsonNode; name: string): float =
   for e in fit["inside"]:
     if e["name"].getStr == name: return e.f("ms")
 let product = inside(path, "matmul")
+let small = data("same_path_cpu.json")["fits"][0]
+proc spent(fit: JsonNode): float =
+  for e in fit["inside"]: result += e.f("ms")
 
 nbText: &"""
-Pietro asked, after scikit-learn ran on narry: how have the different backends changed SciPy and scikit-learn, are there benchmarks, and has anyone switched?
+narry is an array library for Nim. In [narry for Python](../narry-for-python/) scikit-learn trained a model on narry's arrays in place of NumPy's, with no change to scikit-learn. After that Pietro, narry's author, asked: how have the different backends changed SciPy and scikit-learn, are there benchmarks, and has anyone switched? The "we" who answer are the coding agents that build narry with him.
+
+A *backend* here is what does the computing under a program. To answer, we read what others have published, and timed two swaps ourselves on one processor: PyTorch's arrays in place of NumPy's, and narry's in place of NumPy's. The gains on a GPU below are other people's measurements,
+each with its link; the times in *The same machine, another array* and *Why narry's fit is slower* are ours.
 
 ## What we found
 
@@ -41,7 +47,7 @@ Pietro asked, after scikit-learn ran on narry: how have the different backends c
 - **On the same processor a swap brings little, and can cost.** We gave the same six functions PyTorch's arrays in place of NumPy's: on one thread, two were about twice as fast, and the others even or slower.
 - **We found no organisation that says in public that it runs scikit-learn or SciPy on another array.** In March 2026 scikit-learn still listed "get real world user feedback" among what it wants before the support stops being experimental.
 - **Those who did switch replaced the library**, with one built on a GPU array: biologists, a synchrotron, two banks.
-- **narry's fit is slow mostly because of one product**, a tall table turned on its side times a vector, {ratio(thin[1].f("narry_ms") / thin[1].f("numpy_ms"))} NumPy's time. Arraymancer never sees it.
+- **narry's fit is slow mostly because of one product**, a tall table turned on its side (transposed) times a vector, {ratio(thin[1].f("narry_ms") / thin[1].f("numpy_ms"))} NumPy's time. The fit is the training of a logistic regression. narry can also hand its work to Arraymancer, another array library for Nim, but that does not help here: narry keeps this product for its own loop.
 
 ## Three ways to change what computes
 """
@@ -57,15 +63,17 @@ flowchart TD
 
 nbText: &"""
 **1. Under the array.** NumPy hands its matrix products to a library called a BLAS, and there are several. It is the oldest backend swap, and most people make it without knowing. A group of biologists and statisticians
-[measured it](https://pmc.ncbi.nlm.nih.gov/articles/PMC12636554/) in 2025: the same exact decomposition was 20 times faster in scikit-learn than in R as installed, though both call the same routine. R came with the plain
+[measured it](https://pmc.ncbi.nlm.nih.gov/articles/PMC12636554/) in 2025: an exact singular value decomposition was 20 times faster in scikit-learn than in R as installed, though both call the same routine. R came with the plain
 BLAS. With an optimised one, the same R code became 15 times faster.
 
 **2. Another array.** The program hands scikit-learn a PyTorch tensor, and scikit-learn asks that array for its own functions, by the names of the [Array API standard](../the-array-api-standard/). It is
 experimental and off until one asks.
 
-**3. Another library.** The program calls something else, written for a GPU, with scikit-learn's or SciPy's names.
+**3. Another library.** The program calls something else, written for a GPU, with scikit-learn's or SciPy's names. NVIDIA's cuML is such a library for scikit-learn. It takes and gives back the arrays of CuPy, which have NumPy's functions and live on a GPU. The algorithms are its own code for the GPU.
 
 ## What the second way has brought
+
+The last column says how many times faster the work was than with NumPy's arrays, on a GPU unless the line says otherwise.
 
 | Measured by | What | Gain over NumPy |
 |---|---|--:|
@@ -81,9 +89,9 @@ These were all measured by people who build the thing, on examples they chose, s
 Two lines deserve a second look.
 
 **Welch's method** estimates how strong each frequency of a signal is. The same paper wrote it twice. With only the standard's functions, it was 12 to 25 times slower on every library but NumPy than the version with
-strides, which the standard does not have. And the 52 times never reached users: in SciPy {counts["scipy_version"].getStr} `welch` is marked for NumPy only. We gave it a PyTorch tensor and got a NumPy array back.
+strides, which reads overlapping pieces of the signal without copying them. The standard has no strides. And the 52 times never reached users: in SciPy {counts["scipy_version"].getStr} `welch` is marked for NumPy only. We gave it a PyTorch tensor and got a NumPy array back.
 
-**The PyTorch on a processor** gained 1.9 times. That is our case, so we looked closer.
+**The PyTorch on a processor** gained 1.9 times. That is our case, since narry computes on a processor too, so we looked closer.
 
 ### How far the support goes
 
@@ -108,7 +116,7 @@ block:
 
 nbText: &"""
 The two that gain on one thread, `Ridge` and `LinearDiscriminantAnalysis`, spend their time in a singular value decomposition. PyTorch brings Intel's MKL for it, and NumPy and SciPy come with OpenBLAS, so
-this is most likely the first way again, with an array on top. The rest is loops over numbers, and one good loop on a processor is about as fast as another. With four threads PyTorch gains more, because it also shares its plain loops
+this is most likely the first way again, with an array on top. We did not try NumPy with MKL, which would tell. The rest is mostly matrix products (PCA adds the eigenvectors of a small table), a Fourier transform and plain loops over numbers, and one good loop on a processor is about as fast as another. With four threads PyTorch gains more, because it also shares its plain loops
 among the cores and NumPy does not.
 
 The machine is shared and the times on four threads move from run to run, so small differences there mean nothing.
@@ -118,11 +126,11 @@ The machine is shared and the times on four threads move from run to run, so sma
 In [narry for Python](../narry-for-python/) a logistic regression took 2 to 3 times as long as with NumPy, with Arraymancer too. We looked for the reason with narry 0.1.2, on 100,000 rows of 20.
 
 **Not the path.** For NumPy's arrays scikit-learn uses a loss of its own in compiled code, and every other array gets one written with the standard's functions. That looked like the answer. It is not: we sent
-NumPy's arrays down the second path too, and they took {ms(path.f("numpy_same_path_ms"))} ms, beside {ms(path.f("numpy_compiled_ms"))} on their own.
+NumPy's arrays down the second path too, and they took {ms(path.f("numpy_same_path_ms"))} ms, beside {ms(path.f("numpy_compiled_ms"))} on the first path, with the compiled loss.
 
-**Not the door.** The fit makes some four hundred calls from Python into narry. They matter on a thousand rows, where everything is over in {ms(data("same_path_cpu.json")["fits"][0].f("narry_ms"))} ms, and not here.
+**Not the calls from Python.** The fit makes some four hundred calls from Python into narry. Their cost does not grow with the number of rows. With a thousand rows a fit makes even more calls, and takes {ms(small.f("narry_ms"))} ms in all, of which {ms(small.f("narry_ms") - spent(small))} are outside narry's functions: the calls themselves, and scikit-learn's own Python. So the calls matter there, and can be only a few of the {ms(path.f("narry_ms"))} ms here.
 
-**One product.** Each step multiplies the table by the coefficients, and the table turned on its side by the errors. The two together are {ms(product)} of the fit's {ms(path.f("narry_ms"))} ms. The first is close to NumPy's time. The second is not:
+**One product.** Each step of the fit multiplies the table by the coefficients (`X @ w`), and the table turned on its side by the errors (`X.T @ g`). The two together are {ms(product)} of the fit's {ms(path.f("narry_ms"))} ms. (Of the other {ms(path.f("narry_ms") - product)}, {ms(spent(path) - product)} go to narry's other functions, such as `log1p` and `where`, and the rest to the calls and to scikit-learn.) The first product is close to NumPy's time. The second is not:
 
 | 100,000 × 20 | NumPy | narry | With Arraymancer |
 |---|--:|--:|--:|
@@ -130,14 +138,14 @@ NumPy's arrays down the second path too, and they took {ms(path.f("numpy_same_pa
 | `X.T @ g` | {ms(thin[1].f("numpy_ms"))} ms | {ms(thin[1].f("narry_ms"))} ms | {ms(thinMancer[1].f("narry_ms"))} ms |
 | The whole fit | {ms(path.f("numpy_compiled_ms"))} ms | {ms(path.f("narry_ms"))} ms | {ms(pathMancer.f("narry_ms"))} ms |
 
-The numbers of `X.T` lie in memory in the order of `X`, so our loop, which goes along a row of `X.T`, jumps twenty numbers at each step (`rowsMultiplied` in `kernels.nim`). NumPy hands the product to its BLAS, which most likely goes through
-them in the order they lie. The step below will tell how much of the difference that is.
+The numbers of `X.T` lie in memory in the order of `X`, so our loop, which goes along a row of `X.T`, jumps twenty numbers at each step (`rowsMultiplied` in `kernels.nim`). A processor fetches neighbouring numbers from memory together, so a loop that jumps wastes most of what is fetched. NumPy hands the product to its BLAS, which most likely goes through
+them in the order they lie. Rewriting our loop, the step named below, will tell how much of the difference that is.
 
-Arraymancer is fast at multiplying two large tables. It first copies both into blocks, which a vector does not repay, so our backend gives such a product to narry's own loop. That is why it does not speed up the fit.
+Arraymancer is fast at multiplying two large tables. It first copies both, a piece at a time, into the order in which its loop reads them. That pays when each copied number is then used for many columns. A vector is a single column, so the copy costs more than it saves, and the backend that connects narry to Arraymancer gives such a product to narry's own loop. That is why it does not speed up the fit.
 """
 
 nbNote("""
-**A loop to fix, not a limit of the interface.** The step *A table on its side, times a vector* is on the [roadmap](../../roadmap/). No planned step covered it: the wide matrix product leaves thin ones as they are.
+**A loop to fix, not a limit of the interface.** The step *A table on its side, times a vector* is on the [roadmap](../../roadmap/). No planned step covered it: the one for a faster matrix product, *A matrix product as wide as the processor*, leaves thin tables as they are.
 """, nkNim, "What we do about it")
 
 nbText: &"""
@@ -163,7 +171,7 @@ part of it: the authors also read, send and compute at the same time, and use nu
 
 ### Companies
 
-NVIDIA's [page](https://rapids.ai/) names a few. **Capital One** trains its models for credit analysis "100x" faster with cuDF and cuML, **bunq** its fraud detection by as much, and **TGen**, a genomics institute, went from 10 hours to three
+NVIDIA's [page](https://rapids.ai/) names a few. **Capital One** trains its models for credit analysis "100x" faster with cuDF (NVIDIA's tables on a GPU) and cuML, **bunq** its fraud detection by as much, and **TGen**, a genomics institute, went from 10 hours to three
 minutes with rapids-singlecell. These are one-line claims on the page of the company that sells the GPU, with no word on what they were compared with.
 
 ### And without changing the program
@@ -172,8 +180,7 @@ minutes with rapids-singlecell. These are one-line claims on the page of the com
 honest of the vendors' that we read, because the slow cases are in: the median training is **5.8 times** faster. We counted the rows of its tables: of {n(cuml["all"], "timed")} timings, {n(cuml["all"], "over_10")} are at least 10 times faster and {n(cuml["all"], "slower")} are slower than on the processor, most
 of them predictions that were short to begin with. Its front page says "50x Faster Scikit-learn".
 
-Intel has the same idea for its processors, `scikit-learn-intelex`. [Anaconda and Intel](https://www.anaconda.com/blog/scikit-learn-speed-up-with-intel-and-anaconda) measured 27 times faster training on average, on a laptop, in 2021. It is
-other algorithms in another library, not another array.
+Intel has the same idea for its processors, `scikit-learn-intelex`: it too runs an ordinary scikit-learn program with other code underneath. [Anaconda and Intel](https://www.anaconda.com/blog/scikit-learn-speed-up-with-intel-and-anaconda) measured 27 times faster training on average, on a laptop, in 2021. `cuml.accel` and Intel's package are both the third way, another library, so their gains say nothing about another array under scikit-learn's own code.
 """
 
 nbNote("""
@@ -181,8 +188,8 @@ nbNote("""
 """, nkWarning, "What a search can say")
 
 nbNote("""
-**Should phase 5, *More than one real backend*, aim at a GPU?** Its two candidates, a lazy CPU backend and Arraymancer, compute on the same processor as our own, where a swap brings the least. A GPU array is where every large gain above comes from, and it would test the interface
-hardest: it cannot be read one number at a time. We would keep the order of the phases, and open phase 5 with a small trial of one GPU array. It needs a machine with a GPU, which we do not have here.
+**Should phase 5, *More than one real backend*, aim at a GPU?** Its two candidates, Arraymancer and a lazy CPU backend (one that waits, and computes a whole formula at once), compute on the same processor as our own, where a swap brings the least. A GPU array is where every large gain above comes from, and it would test the interface
+between narry and its backends hardest: a program cannot read the numbers of a GPU one at a time without losing the speed. We would keep the order of the phases on the roadmap (linear algebra, phase 4, comes first), and open phase 5 with a small trial of one GPU array. It needs a machine with a GPU, which we do not have here.
 
 **Pietro's answer** (26 December 2026): a GPU focus might make sense, since a lot of work on backends was expected anyway, and there is a lot to learn about GPUs first. He asked for a research step before any trial: what people use to
 time this kind of work, whether they buy machines or rent them, and which places rent one. It is the step *A GPU for narry: what it is, and how to get one* on the [roadmap](../../roadmap/).
@@ -191,10 +198,10 @@ time this kind of work, whether they buy machines or rent them, and which places
 nbText: """
 ## What this changes for narry
 
-- **A new step**, *A table on its side, times a vector*, in phase 4 beside the wide product. A fit with scikit-learn needs it more than anything else we measured.
-- **What to borrow has more evidence.** On a processor, what another backend adds is a good decomposition, about twice as fast on one thread. The step *What to borrow* asks that question.
+- **A new step**, *A table on its side, times a vector*, in phase 4 beside the faster matrix product. A fit with scikit-learn needs it more than anything else we measured.
+- **What to borrow has more evidence.** On a processor, what another backend adds is a faster singular value decomposition, about twice as fast on one thread and most likely MKL's. The step *What to borrow for linear algebra, and how* asks whether narry should use somebody else's code for it.
 - **Arraymancer is worth it for large products**, and a program made of fits should not expect more from it today.
-- **The standard has a cost where it has no strides.** narry has them, but a program that keeps to the standard's names cannot ask for them.
+- **The standard has a cost where it has no strides** (the distances in memory from one number to the next, with which one array can be read as overlapping pieces), as Welch's method shows. narry has them, but a program that keeps to the standard's names cannot ask for them.
 - **What we can say about scikit-learn on narry** is that the interface works. Speed is not the reason to try it yet.
 
 ## Sources

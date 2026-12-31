@@ -11,31 +11,45 @@ nb.usePost()
 let roadmap = parseFile(docsDir / "devlog" / "data" / "a_stage_for_an_array" / "roadmap_that_day.json")["phases"]
 let measured = parseFile(docsDir / "devlog" / "data" / "a_stage_for_an_array" / "measured.json")
 let buildSeconds = measured["nimony_build_seconds"].getInt
+const pinThatDay = """
+# What narry is measured against. Every page shows it in its footer (docs/blocks.nim), the
+# setup script builds the Nimony named here, and CI uses the same versions.
+# The Array API standard says which functions exist; NumPy says which values they return.
+ARRAY_API=2025.12
+NUMPY=2.5.5
+NIM=2.4.4
+NIMONY=26f2211905e14a2dd85bf632e31a509c88907201
+NIMONY_DATE=23 December 2026
+"""   # reference/PIN on 23 December 2026 (commit 8e83ebe): the file has moved on since
 var beads: seq[(string, Status)]
 for p in roadmap:
   for s in p["steps"]: beads.add (s["id"].getStr, toStatus(s["status"].getStr))
 
 nbText: &"""
-Pietro wants to know how much of SciPy and scikit-learn can be written in Nim. Both stand on an
-array, so the experiment starts there: one array library that compiles on Nim 2.4 and on
+Pietro, the author of narry, wants to know how much of SciPy and scikit-learn can be written in Nim. Both stand on
+NumPy's array, so the experiment starts there: one array library that compiles on Nim 2.4 and on
 [Nimony](https://github.com/nim-lang/nimony), the new Nim compiler. It will take many steps and
-many sessions, reviewed from a phone. Before the first array, the work needs a place to happen.
-This post is about that place.
+many sessions: agents, copies of Claude, write the code and the pages, and Pietro decides and reviews, from a phone. Before the first array, the work needs a place to happen.
+This post is about that place, which we call the stage:
+a repository with tests on both compilers, a website and working rules, and no array in it yet. So narry does nothing in this post. What runs is a small test, which stands in for the library, and the program that builds these pages.
+
+Nim has libraries for arrays already, and one of the next steps is to study them. There are two reasons to write another. In Python, parts of SciPy and scikit-learn are written against a shared description of an array, the
+[Array API standard](https://data-apis.org/array-api/latest/), so they can run on other arrays than NumPy's; Nim's scientific libraries could share one in the same way. And a library written today for Nim 2 alone would have to be rewritten soon for Nimony.
 
 ## The findings, first
 
 - **Both compilers run the tests from the first commit.** A small program in the style the
-  library will be written in (a concept, a generic over it, a type that satisfies it) compiles
-  and runs on Nim {pin.nim} and on Nimony at `{pin.shortNimony}`. CI runs it on both for every
+  library will be written in (a concept, a generic over it, a type that satisfies it, all explained below) compiles
+  and runs on Nim 2.4.4 and on Nimony at commit `26f2211`. CI runs it on both for every
   change.
-- **The pin is one file**, `reference/PIN`: the version of the Array API standard, of NumPy, of
+- **What narry is measured against is written in one file**, `reference/PIN`, which we call the pin: the version of the Array API standard, of NumPy, of
   Nim, and the commit of Nimony. Every page shows it in its footer.
-- **The shape is nimaki's**, Pietro's port of a diagram renderer: working rules for agents, a
-  setup script, pages built by CI, a devlog, decision records, a roadmap with owners, the review
-  mode. Almost everything was copied and renamed.
+- **The shape is that of nimaki**, Pietro's port to Nim of Pele, a program that draws diagrams: working rules for agents, a
+  setup script, pages built by CI, a devlog, decision records, a roadmap where each step has an owner, and the review
+  mode, with which a reader selects text on a page and comments on it. Almost everything was copied and renamed.
 - **Three things are new**: a second compiler in the setup and in CI, a reference made of a
-  standard and a library instead of one program, and a look called Abaco.
-- **Nimony takes about {buildSeconds div 60} minutes to build** from source on {measured["cores"].getInt} cores.
+  standard (which functions exist) and a library (NumPy, which values they return), where nimaki is compared with Pele alone, and a look called Abaco.
+- **Nimony takes about {(buildSeconds + 30) div 60} minutes to build** from source on {measured["cores"].getInt} cores.
   CI keeps the built compiler in a cache, so only a new pin pays for it.
 
 ## Operetta, and which parts were picked
@@ -43,30 +57,31 @@ This post is about that place.
 Pietro's projects made with an AI agent share a way of working that he sketched and named
 *Operetta*, in the second part of
 [A month of building with Claude](https://pietroppeter.github.io/claude-artifacts/a-month-with-claude/).
-It is a list of parts, not a tool: a project picks the ones it needs, and adds more when a sign
-shows that it is time. It has no repository of its own yet, so the parts were taken from
+It is a list of parts, not a tool. A project starts with a few, and adds others when it reaches the stage that needs them. For each stage the list names a sign that it is time: for the
+benchmarks, that there is code that computes. It has no repository of its own yet, so the parts were taken from
 [nimaki](https://github.com/pietroppeter/nimaki), the newest project that has them all
 ([decision 0005](../../decisions/#0005-the-setup-is-nimaki-s-taken-part-by-part)).
 
 | Part | From nimaki | What changed for narry |
 | --- | --- | --- |
-| `AGENTS.md`, also a page | the rules, nearly as they were | a section on writing for two compilers; no port map |
-| `tools/setup.sh` | Nim nightly, PCRE, `deps.lock` | builds the pinned Nimony; Nim 2.4 instead of 2.2 |
+| `AGENTS.md`, also a page | the working rules that the agents follow, nearly as they were | a section on writing for two compilers; no port map, nimaki's list of which file is a port of which |
+| `tools/setup.sh` | installs Nim (a nightly build), PCRE and the libraries of the pages, at the commits of `deps.lock` | builds the pinned Nimony too; Nim 2.4 instead of 2.2 |
 | `reference/PIN` | Pele's version and commit | the standard, NumPy, Nim and Nimony |
-| Pages built by CI | `docs/all.nim`, links and drift checks | a job per compiler for the tests |
-| Devlog with letters | unchanged | the kind `port` is `build` |
+| Pages built by CI | `docs/all.nim`, a check of the links, and one that no page holds HTML or colours of its own | a job per compiler for the tests |
+| Devlog, with a letter for each post of a day | unchanged | a post about writing code is of kind `build`, not `port` |
 | Roadmap with owners | unchanged | |
 | Decision records | the format | eight new records |
 | Blocks and theme | the blocks | a new look; the diagram blocks left out |
-| Review mode | tabelline's, unchanged | |
+| Review mode | unchanged; nimaki had it from tabelline, a library of Pietro's that makes tables | |
 
-Left for later, each when its sign shows: a referee and a coverage map (the next step),
-benchmarks (with the first backend), a Python package, skills.
+Left for later, each when its sign shows: a *referee*, the tool that compares narry's values with NumPy's, and a coverage map,
+the page that lists the functions of the standard and which ones narry has (both in the next step),
+benchmarks (with the first backend, the code that computes), a Python package, and skills, which are instructions for the agents that will use narry.
 """
 
 nbNote """
-nanuq and tabelline, two other libraries of Pietro's, write every behaviour as an OpenSpec
-requirement with an example that runs. Pietro chose not to start with OpenSpec here: the Array
+tabelline, and nanuq, Pietro's library for data frames, write every behaviour as a requirement
+with an example that runs, in the format of OpenSpec. Pietro chose not to start with OpenSpec here: the Array
 API standard already says what most functions must do
 ([decision 0004](../../decisions/#0004-the-array-api-standard-says-what-exists-numpy-says-the-values-no-openspec-for-now)).
 """, nkInfo, "Why no specs of our own"
@@ -75,35 +90,36 @@ nbText: """
 ## The pin
 
 A library measured against moving things needs fixed versions to be right about. The pin is one
-small file that the setup script, CI and the footer of every page read:
+small file that the setup script, CI and the footer of every page read. This is what it said on the day of this post, printed by a few lines of Nim (`pinThatDay` is the text of the file):
 """
 
 nbCode:
-  for line in readFile(repoDir / "reference" / "PIN").splitLines:
+  for line in pinThatDay.splitLines:
     if line.len > 0 and not line.startsWith("#"): echo line
 
-nbText: &"""
+nbText: """
 The standard says which functions an array library has: their names, arguments and rules. NumPy
 says which values they return, because NumPy's values are what SciPy and scikit-learn's own tests
-expect. The Nimony commit is the one an earlier experiment used, and it was still the newest on
+expect. The Nimony commit is the one used by an earlier experiment, in a project called Nim Go Wild, where one source was first compiled by both compilers. It was still the newest on
 the day of this post.
 
 ## Two compilers
 
 Nim has two compilers today. Nim 2 is the one everybody uses. Nimony is a new implementation,
-still changing every day, with its own standard library. Nim 2 is here to stay, and writing for
-both has advantages (Nimony checks generic code more strictly), so narry is written for both from the first line
+still changing every day, with its own standard library. Nim 2 is here to stay, and scientific Nim needs an array that the users of both can share. Writing for
+both also helps us: Nimony checks the body of generic code before anybody uses it, so it finds mistakes earlier, and what differs between the two is found while the library is small. So narry is written for both from the first line
 ([decision 0002](../../decisions/#0002-one-library-for-nim-2-4-and-nimony-generic-over-concepts)).
 
 This is the test that keeps that true. A *concept* says what a type must be able to do: here,
-be added to itself. A *generic* proc works for every type that satisfies the concept:
+be added to itself. A *generic* proc works for every type that satisfies the concept. Below, `Addable` is the concept, `twice` is
+the generic proc, and `Pair` is a type of our own that satisfies the concept. `Self` stands for the type that is asked about. The program prints nothing: an `assert` that is false would stop it.
 """
 
 nbText: "```nim\n" & readFile(repoDir / "tests" / "test_two_compilers.nim").strip & "\n```"
 
 nbText: """
 The page is built by Nim 2, so it cannot run Nimony here. CI does. While this stage was in
-review, Pietro added a third way: the reference implementation must also run on Nim's JavaScript
+review, Pietro added a third way: the reference implementation, the plain backend that comes with narry, must also run on Nim's JavaScript
 backend, so that an array can live in a web page
 ([decision 0008](../../decisions/#0008-the-reference-implementation-also-runs-on-nim-s-javascript-backend)).
 So CI runs the tests three ways:
@@ -111,7 +127,7 @@ So CI runs the tests three ways:
 ```sh
 nim r tests/all.nim                 # on Nim, through C
 sh tools/nimonytest.sh              # on Nimony
-nim js -d:nodejs -r tests/all.nim   # on Nim, through JavaScript
+nim js -d:nodejs -r tests/all.nim   # on Nim, through JavaScript, which Node runs
 ```
 """
 
@@ -126,7 +142,7 @@ line, and warnings are switched off for Nim 2 in a `config.nims`. Both are now i
 nbNote &"""
 Checked on 23 December 2026: the tests pass on Nim {measured["nim"].getStr} and on Nimony
 {measured["nimony_version"].getStr} at the pinned commit, in the sandbox where this was written.
-The handoff measured Nim 2.4.2; this stage uses {pin.nim}, the version installed here. Not
+The earlier experiment used Nim 2.4.2; this stage uses 2.4.4, the version installed here. Not
 checked: macOS and Windows, and Nim's own `devel` branch.
 """, nkDone, "What was checked"
 
@@ -139,19 +155,19 @@ The roadmap has {beads.len} steps in {roadmap.len} phases. Each bead is a step:
 nbPipeline beads
 
 nbText: """
-Phase 0 is this stage, a referee that compares narry's values with NumPy's, the explainer
-that started the idea, an article that iterates on the look, and three pieces of research
+Phase 0 is this stage, the referee, a home on this site for [An array for scientific Nim](https://pietroppeter.github.io/claude-artifacts/nim-array-api/), the page
+where the idea was first worked out, an article that iterates on the look, and three pieces of research
 Pietro asked for: the state of arrays and tensors in Nim and the people behind them, the Array
-API standard and its history, and how other languages do arrays. Phase 1 is the first step of the plan Pietro brought from the
-project where the experiment began: concepts, a CPU backend, about thirty functions, NumPy's
+API standard and its history, and how other languages do arrays. Phase 1 is the first part of the plan that Pietro brought from Nim Go Wild. It aims at the smallest array that a real
+program of scikit-learn's can stand on, and the one chosen is the logistic regression, which learns from examples to tell two or more classes apart: concepts, a CPU backend, about thirty functions, NumPy's
 random numbers bit for bit, and the backend as a static library (the default) or compiled
-from source. A thread claims a step by
+from source. A thread, one session of work with an agent, claims a step by
 writing its name as the step's owner before it starts. The [roadmap](../../roadmap/) has the
 detail.
 
 Beside the phases there are [side quests](../../side-quests/): now and then a thread uses what
 is built for something playful, or looks into the history of arrays. They have a page of their
-own, with guidelines and a list of the planned ones that will change as the work goes.
+own, with guidelines and the planned ones. Both will change as the work goes.
 
 ## Abaco, the look
 
@@ -168,11 +184,14 @@ is an element.
 Three beads on a rod mark a heading, a rod with beads is a rule, and a step of the roadmap is a
 bead. The button at the top switches between light and dark. The fonts are the ones nimaki
 uses; only the colours and the marks are new.
+
+The rest of this section shows every part a page can be made of, each with an example. The pages are written in Nim with nimib, a library that turns a program into a page, and names such as `nbSvg` and `nkInfo` below are what one types in such a program. Pietro asked for all these examples when he
+reviewed this post, to see all of the look in one place.
 """
 
 nbNote """
 On 24 December 2026 Pietro chose another look, **Tessere**, among the four of the post
-[The look, iterated](../the-look-iterated/). This page is drawn in it now: where the text below
+[The look, iterated](../the-look-iterated/). This page is drawn in it now: where this post
 says beads, there are tiles; where it says peony pink, there is purple; where it says indigo,
 there is blue. Abaco is still shown, as it was, in that post.
 """, nkInfo, "Since then"
@@ -180,7 +199,7 @@ there is blue. Abaco is still shown, as it was, in that post.
 nbText: """
 ### The six colours
 
-Every colour of the site is one of six values per mode, or a mix of them made by the browser.
+Every colour of the site is one of six values per mode, called *tokens*, or a mix of them made by the browser.
 This table is built from the values of the look, so it shows what the pages really used:
 """
 
@@ -213,7 +232,7 @@ are a Markdown table instead, as the one about nimaki's parts above.
 
 A page can draw with code. This abacus is SVG text written by a few lines of Nim when the page
 is built, and it takes its colours from the tokens, so it changes with the mode. Each rod shows
-a digit of the year, as a soroban does: a bead above the bar counts five, each bead below counts
+a digit of the year, as a soroban, the Japanese abacus, does: a bead above the bar counts five, each bead below counts
 one, and a bead counts when it touches the bar.
 """
 
@@ -233,7 +252,7 @@ proc soroban(digits: openArray[int]): string =
       result.add &"""<ellipse cx="{x}" cy="{y}" rx="17" ry="9" fill="var(--secondary)"/>"""
   result.add "</svg>"
 
-nbSvg soroban([2, 0, 2, 6]), "`nbSvg`: a soroban showing 2026. Pink beads count five, indigo beads count one."
+nbSvg soroban([2, 0, 2, 6]), "`nbSvg`: a soroban showing 2026. Pink beads count five and indigo beads count one: in this drawing the two colours mean nothing else."
 
 nbHowMade """
 A frame, a bar, and for each digit a rod with five beads. The upper bead moves down to the bar when the digit is five or more, and as many lower beads as are left over move up to it. Everything is SVG text, and the colours are names of the look, so the drawing changes with the mode:
@@ -248,7 +267,7 @@ A frame, a bar, and for each digit a rod with five beads. The upper bead moves d
 nbText: """
 ### A diagram
 
-A diagram is Mermaid text, drawn by [nimaki](https://github.com/pietroppeter/nimaki) when the
+A diagram is written as text in the language of [Mermaid](https://mermaid.js.org/), and drawn by [nimaki](https://github.com/pietroppeter/nimaki) when the
 page is built, in the colours of the look. A table and a diagram often say what a paragraph
 cannot.
 """
@@ -342,8 +361,8 @@ dot of itself, a swatch.
 Long listings and raw data are folded away under a line to press:
 """
 
-nbFold "The pin, as the file has it":
-  nbText: "```text\n" & readFile(repoDir / "reference" / "PIN").strip & "\n```"
+nbFold "The pin, as the file had it that day":
+  nbText: "```text\n" & pinThatDay.strip & "\n```"
 
 nbText: """
 ### Text

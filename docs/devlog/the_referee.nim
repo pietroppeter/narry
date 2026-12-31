@@ -15,14 +15,6 @@ let here = docsDir / "devlog" / "data" / "the_referee"
 let machines = parseFile(here / "machines.json")
 let coverage = parseFile(docsDir / "data" / "coverage.json")
 
-# what the files hold
-var nFunctions, nCases, nValues = 0
-for item in referenceValues():
-  let file = parseReference(item[1])
-  inc nFunctions
-  nCases += file.cases.len
-  for c in file.cases: nValues += c.expected.len
-
 # what difftest printed on each target (targets.sh)
 type TargetLine = object
   target, function: string
@@ -40,7 +32,28 @@ for line in readFile(here / "targets.txt").splitLines:
                                notSame: parseInt(words[2]), farthest: parseInt(words[10]))
 doAssert summaries.len == 3, "targets.txt must have the three targets: run targets.sh"
 for target, s in summaries: doAssert s.endsWith(" 0 errors"), target & ": " & s
-let comparedValues = summaries["nim"].split(", ")[2].split(' ')[0]
+let comparedValues = parseInt(summaries["nim"].split(", ")[2].split(' ')[0])
+
+# what the files held that day: they have many more cases now, so the counts come from what was printed then
+let nFunctions = parseInt(summaries["nim"].split("of ")[1].split(' ')[0])
+let nCases = parseInt(summaries["nim"].split("of ")[2].split(' ')[0])
+let casesCompared = parseInt(summaries["nim"].split(", ")[1].split(' ')[0])
+var nValues, approximateValues = 0
+for r in machines["rows"]:
+  if r["machine"].getStr != machines["machines"][1].getStr: continue
+  nValues += r["values"].getInt
+  if r["function"].getStr in ["exp", "log", "sin", "cos"]: approximateValues += r["values"].getInt
+let nimonyThatDay = "26f2211"      # reference/PIN on 23 December 2026
+
+# logical_and had one case that day, now the first of its file
+let logicalAndThatDay = logicalAndCases.strip.split("\ncase ")[0 .. 1].join("\ncase ")
+
+# the float64 cases of sum without an axis that there were that day: the first nine
+var sumCases: seq[RefCase]
+for item in referenceValues():
+  if item[0] != "sum": continue
+  for c in parseReference(item[1]).cases:
+    if c.args.len == 1 and c.expected.dtype == "float64" and sumCases.len < 9: sumCases.add c
 
 # what moved between machines (machines.py)
 var movedRows, stillRows, movedMax = 0
@@ -51,32 +64,40 @@ for r in machines["rows"]:
   else: inc stillRows
 
 nbText: &"""
-narry follows two references ([decision 0004](../../decisions/)): the Array API standard
+narry, an array library for Nim, follows two references ([decision 0004](../../decisions/)): the Array API standard
 says which functions exist, and NumPy says which values they return. The second half needs a
 judge. This post is about that judge, the referee: where NumPy's answers are kept, how they
 are compared, and what the comparison already found before there is a single array.
 
+What the referee judged in this step is therefore not narry, which has no functions yet, but Nim's own
+arithmetic, from which narry will be built. It did so on narry's three *targets*, the three ways in
+which its source is compiled: by Nim 2, by Nimony (a second compiler for Nim, which still
+changes every day), and by Nim 2 to JavaScript, for web pages. NumPy answered once, on a Linux computer with an x86-64
+processor that has AVX-512, and the JavaScript ran in Node, not in a browser.
+
 ## The findings, first
 
-- **NumPy's answers are in the repository.** A Python script asks NumPy {pin.numpy}
-  {nCases} questions about {nFunctions} functions and writes the {nValues} values it returns
+- **NumPy's answers are in the repository.** A Python script asks NumPy {pin.numpy} (the version narry is
+  measured against, its *pin*) {nCases} questions about {nFunctions} functions and writes the {nValues} values it returns
   to `reference/values/`. CI never runs Python: it reads the files.
 - **The referee runs on the three targets**: Nim, Nimony and JavaScript. It is one Nim file
-  that opens no file and looks at no byte, because the three do not share a way to do either.
+  that opens no file and looks at no byte, because the three do not share a way to do either: NumPy's values are compiled
+  into it as text, and it takes a float apart with arithmetic.
 - **It sees one bit.** A value that differs in its last bit is caught, and so is a `-0.0`
   where NumPy has `0.0`. The referee tests this on itself before it tests anything else.
 - **Arithmetic agrees to the bit everywhere.** With no array yet, the referee compared Nim's
-  own arithmetic, one number at a time, with NumPy's: {comparedValues} values, the same bits
-  on the three targets. Getting there took three corrections, and each is something the
+  own arithmetic, one number at a time, with NumPy's: {comparedValues - approximateValues} values, the same bits
+  on the three targets. (Of the other {nValues - comparedValues + approximateValues}, {approximateValues} are of `exp`, `log`, `sin` and `cos`, the subject of the next point,
+  and {nValues - comparedValues} are of `sum`, which had nothing to be compared with yet.) Getting there took three corrections, and each is something the
   library will need: a float32 that JavaScript does not have, integers that wrap around, and
   a division that rounds down.
 - **NumPy does not agree with itself on `exp`, `log`, `sin` and `cos`.** The same NumPy on the
   same computer returns values up to {movedMax} units in the last place apart, depending on
   which instructions of the processor it may use. So "the same value as NumPy" cannot mean
-  the same bits for these. That is a decision for Pietro, [asked below](#a-question-for-pietro).
+  the same bits for these. That is a decision for Pietro, the author of narry, [asked below](#a-question-for-pietro).
 - **The standard is a list, and now a page.** The [coverage map](../../coverage/) has every
-  one of the {coverage["functions"].len} entries of the standard, read from the stubs the
-  standard publishes.
+  one of the {coverage["functions"].len} entries of the standard, read from the stubs (Python files
+  with signatures and no code) that the standard publishes.
 """
 
 nbMermaid """flowchart LR
@@ -86,14 +107,14 @@ nbMermaid """flowchart LR
   D --> A[Nim]
   D --> B[Nimony]
   D --> C[JavaScript]
-""", "Python runs once, on a laptop. The values are committed, and the comparison runs on every change, on the three targets."
+""", "Python runs once, outside CI. The values are committed, and the comparison runs on every change, on the three targets."
 
 nbText: """
 ## What a referee is
 
 A port has a simple way to know it is right: run the original, run the port, compare.
-[nimaki](https://github.com/pietroppeter/nimaki) and
-[gleam-in-nim](https://github.com/pietroppeter/gleam-in-nim) both work this way, and both call
+[nimaki](https://github.com/pietroppeter/nimaki), a port of a renderer of Mermaid diagrams, and
+[gleam-in-nim](https://github.com/pietroppeter/gleam-in-nim), a port of the Gleam compiler, both work this way, and both call
 the program that compares the *difftest*.
 
 narry is not a port, but most of what its functions must return is already decided: SciPy
@@ -106,10 +127,10 @@ down. A *case* is one call: the arguments, and what came back.
 
 ## A case, as it is written
 
-Here is the whole file for `logical_and`, the smallest one:
+Here is the whole file for `logical_and`, one of the smallest:
 """
 
-nbText: "```text\n" & logicalAndCases.strip & "\n```\n"
+nbText: "```text\n" & logicalAndThatDay & "\n```\n"
 
 nbText: """
 - `function` is the name in the standard, and in NumPy.
@@ -129,7 +150,7 @@ reason is the three targets:
 
 nbNote("""
 - Nim reads a file when it compiles (`staticRead`) or when it runs (`readFile`).
-- Nimony at the pin has no `staticRead` that we found, and its `readFile` must be wrapped in
+- Nimony, at the version we use, has no `staticRead` that we found, and its `readFile` must be wrapped in
   a `try`.
 - JavaScript in a browser cannot open a file at all.
 
@@ -146,7 +167,8 @@ the shortest decimal that reads back to the same 64 bits. The number those bits 
 0.1000000000000000055511151231257827. Reading decimals back exactly is hard to get right, and
 each of the three targets has its own code for it.
 
-So the files hold the bits themselves, as 16 hexadecimal digits. This is `0.1`:
+So the files hold the bits themselves, as 16 hexadecimal digits. This is `0.1`, read by the referee's own procedure. (The
+code on this page is Nim, and it ran when the page was built.)
 """
 
 nbCode:
@@ -164,14 +186,18 @@ nbCode:
   echo "sign: ", (if p.negative: "-" else: "+"), "  exponent: ", p.exponent, "  mantissa: ", p.mantissa
   echo hexOfFloat(0.1, single = false)
 
+nbText: """
+The exponent is written as the 11 bits hold it, with 1023 added: 1019 is 2 to the power of -4. `single` says whether the number is a float32.
+"""
+
 nbNote("""
 The usual way to get at the bits of a float is to look at its bytes (`cast`). The library
-may not do that ([decision 0008](../../decisions/)): on JavaScript a number has no bytes to
+may not do that, because it must also run as JavaScript ([decision 0008](../../decisions/)), where a number has no bytes to
 look at. So the referee builds a float with arithmetic instead. The mantissa is a whole
 number below 2^53, which a float holds exactly; multiplying it by a power of two only changes
 the exponent, and that is exact too. Taking a float apart is the same, backwards.
 
-It is slower than a cast, and it does not matter: the referee reads a few thousand numbers.
+It is slower than a cast, and it does not matter: the referee reads some tens of thousands of numbers, which is few for a computer.
 """, nkNim, "No bytes, only arithmetic")
 
 nbText: """
@@ -203,6 +229,9 @@ nbCode:
   echo sameBits(0.0, -0.0), " ", sameBits(notANumber(), notANumber()), " ", sameBits(0.3, 0.3)
 
 nbText: """
+To compare an answer with a case, the referee asks first for the same dtype and the same shape. Then it goes through the
+elements: each must pass `sameBits` or, when the case has a `tol`, be at most that many ulp away.
+
 ## The referee, refereed
 
 A judge that sees nothing passes everything, and a green check would mean nothing. So before
@@ -214,7 +243,7 @@ small way, and expects to be caught. Among the lines of `selfTest` in `tools/dif
 - an infinity for a NaN is caught, and a NaN for a NaN passes;
 - another dtype, or another shape, is caught;
 - when 1 ulp is allowed, 1 passes and 2 is caught;
-- an integer one away is caught, at both ends of int64 and at the end of uint64;
+- an integer one away is caught, and both ends of int64 and the end of uint64 are read exactly;
 - a line of a file that the reader does not understand is reported, never skipped;
 - every float of the files survives being written to hexadecimal and read again.
 """
@@ -228,19 +257,23 @@ nbText: &"""
 The library has no array and no function yet. But the files do not need one to be useful:
 each case holds its arguments, so anything that can add two numbers can be asked the same
 questions. For now that is `tools/candidates.nim`: Nim's own `+`, `*`, `sqrt` and the others,
-one number at a time. These are the kernels a backend is made of, and the step that builds the
-backend will replace the file with calls to the library.
+one number at a time. These are the *kernels* a backend is made of. (A backend is the part of narry that holds the
+numbers of an array and computes with them, and a kernel is what it does to one number.) The step
+that builds the backend will replace the file with calls to the library.
 
 {nFunctions} functions have cases: the arithmetic of floats (float64 and float32), of
 integers (five dtypes, signed and unsigned), comparisons, rounding, booleans, four functions
 that are only approximate, and `sum`. The inputs are the awkward values (zeros, infinities,
-NaN, the largest and smallest numbers, every pair of them) and random ones.
+NaN, the largest and smallest numbers, every pair of them) and random ones, drawn from a seed, so they are the same on every run.
 
 On each target, difftest says this at the end:
 
 ```text
 {summaries["nim"]}
 ```
+
+The {nCases - casesCompared} cases left out are those of `sum`, which have few values because a sum of many numbers is one. An *error* is a value
+farther away than its case allows: 0 ulp, or 2 for `exp`, `log`, `sin` and `cos`, for the reason [below](#does-numpy-agree-with-itself).
 
 Three things had to be corrected to get to 0 errors. None is a surprise to someone who knows
 NumPy well, and all three would have been bugs in the library.
@@ -268,34 +301,35 @@ remainder follows: -7 % 2 is 1 in NumPy, -1 in Nim. And an integer divided by ze
 NumPy, with a warning, where Nim stops the program.
 
 One more was found on the way: `high(int64) div -1` raises an overflow on Nim's JavaScript
-backend, where the answer fits. It is on the page [Nim 2 and Nimony](../../two-compilers/).
+backend, where the answer fits. The kernels avoid it, because they write a division by -1 as a negation. It is on the page [Nim 2 and Nimony](../../two-compilers/).
 """, nkReference, "3. NumPy's division rounds down")
 
-nbText: """
+nbText: &"""
 ## `sum` is not a loop
 
 `sum` has cases and nothing to compare them with yet. It is there to show that the format
 carries shapes and arguments such as `axis`, and for a second reason: adding numbers left to
-right does not give NumPy's sum. This runs the float64 cases against the plainest loop:
+right does not give NumPy's sum. This runs the {sumCases.len} float64 cases that sum a whole array
+against the plainest loop. `arrayArg(c, "x").f` is the numbers a case gives to `sum`, and `c.expected` is NumPy's answer. In a
+label, `n100` is an array of 100 numbers:
 """
 
 nbCode:
   var same, different = 0
-  for item in referenceValues():
-    if item[0] != "sum": continue
-    for c in parseReference(item[1]).cases:
-      if c.args.len != 1 or c.expected.dtype != "float64": continue   # no axis, float64
-      var total = 0.0
-      for x in arrayArg(c, "x").f: total += x
-      if sameBits(total, c.expected.f[0]): inc same
-      else:
-        inc different
-        echo c.label, ": ", ulpDistance(total, c.expected.f[0], single = false), " ulp from NumPy's"
+  for c in sumCases:
+    var total = 0.0
+    for x in arrayArg(c, "x").f: total += x
+    if sameBits(total, c.expected.f[0]): inc same
+    else:
+      inc different
+      echo c.label, ": ", ulpDistance(total, c.expected.f[0], single = false), " ulp from NumPy's"
   echo same, " cases the same, ", different, " different"
 
 nbText: &"""
 NumPy adds in pairs (*pairwise summation*): it splits a long array in halves, sums each, and
-adds the two. The result is closer to the true sum, and it is a different float. The step
+adds the two. A piece of 8 to 128 numbers is not split: its numbers go in turn into eight running
+sums, which are added at the end, and the few left over (4 of 100) are added after that. So `n100` differs from the plain loop,
+although it is never split. Fewer than 8 numbers are added in order. The result is closer to the true sum, and it is a different float. The step
 that writes `sum` will have to add in NumPy's order, and the cases are waiting for it.
 
 ## Does NumPy agree with itself?
@@ -306,8 +340,10 @@ instructions, AVX2, AVX-512 (wider and wider instructions that work on several n
 once). An environment variable takes instruction sets away, so one computer can stand in for
 three. `machines.py`, beside this post, asks the referee's {nCases} cases three times.
 
-Of {movedRows + stillRows} combinations of function, dtype and machine, {stillRows} return
-the same bits as with everything on. These {movedRows} do not:
+The first time NumPy may use every instruction, the second time not AVX-512, and the third time neither
+AVX-512 nor AVX2. The second and the third are compared with the first, for each of {(movedRows + stillRows) div 2} pairs of a function
+and a dtype. Of these {movedRows + stillRows} comparisons, {stillRows} find the same values (the bits of a NaN are not compared). These
+{movedRows} do not:
 """
 
 block:
@@ -321,15 +357,15 @@ block:
     rows.add Row(function: "`" & r["function"].getStr & "`", dtype: r["dtype"].getStr, machine: r["machine"].getStr,
                  changed: $r["changed"].getInt & " of " & $r["values"].getInt, ulp: r["max_ulp"].getInt)
   let t = tabella(rows):
-    colsLabel {"machine": "instead of AVX-512", "changed": "values that change", "ulp": "farthest, in ulp"}
+    colsLabel {"machine": "instructions allowed", "changed": "values that change", "ulp": "farthest, in ulp"}
     fmtMarkdown "function"
     optCssTheme()
   nbTable t
 
 nbText: """
 Addition, multiplication, division, `sqrt`, rounding, comparisons, integers and `sum` do not
-move: IEEE 754, the standard for floats, says exactly what they return, and every processor
-follows it. `exp`, `log`, `sin` and `cos` move. No standard says what their last bit is,
+move. For the operations on floats, IEEE 754, the standard for floats, says exactly what they return,
+and every processor follows it. Integers are exact anyway, and no value of `sum` moved in these cases. `exp`, `log`, `sin` and `cos` move. No standard says what their last bit is,
 because computing it correctly is expensive, and NumPy's fast loops trade it for speed, each
 in its own way.
 """
@@ -339,7 +375,7 @@ The Array API standard says the same in words. It asks for a correctly rounded r
 `+`, `-`, `*`, `/`, `%`, `reciprocal` and `sqrt`; for the other mathematical functions it
 says the result is an *implementation-dependent approximation*
 ([Accuracy](https://data-apis.org/array-api/2025.12/design_topics/accuracy.html), as read by
-the thread that researches the standard; its article will say more).
+the agent that is writing narry's article about the standard, which will say more).
 """, nkReference, "What the standard asks")
 
 nbText: """
@@ -351,8 +387,8 @@ The other side has the same problem. Where does `exp` come from in narry?
 - On **Nimony**, from its own standard library, where these functions are written in Nim.
 - On **JavaScript**, from the engine's `Math`.
 
-Three libraries, three last bits. This is how many of the stored values each target misses,
-and by how much at most:
+Three libraries, three last bits. This is how many of the stored values are not the same bits on each target,
+and how far the farthest is:
 """
 
 block:
@@ -376,8 +412,8 @@ block:
 
 nbText: &"""
 Each function has {2 * 64} values here, half float64 and half float32. Every other function
-is the same bits on the three targets. The misses are all within 2 ulp, which is also how far
-NumPy is from itself.
+that was compared is the same bits on the three targets. The values that differ are all within 2 ulp, which is also how far
+NumPy is from itself, so they pass.
 
 ## A question for Pietro
 """
@@ -396,16 +432,16 @@ The referee is built so that each case carries its own tolerance, and three answ
 3. **Correct rounding.** The three targets would agree with each other, and none with NumPy,
    which is not correctly rounded.
 
-Until Pietro decides, the files carry answer 1, and decision 0009 is *proposed*.
+Until Pietro decides, the files carry the first of the three, and decision 0009 is *proposed*.
 
-**Pietro's answer** (23 December 2026): answer 1, a tolerance where NumPy moves. Decision 0009
+**Pietro's answer** (23 December 2026): the first answer, a tolerance where NumPy moves. Decision 0009
 is [accepted](../../decisions/), and the files already carry it.
 """, nkQuestion, "For Pietro: what is the same value?")
 
 nbText: &"""
 ## The coverage map
 
-The second half of the step is a list. The standard publishes its functions as Python files
+The second half of this step is a list of what narry has to build. The standard publishes its functions as Python files
 with the signatures and no code (*stubs*), one file per section. `tools/coverage.py` reads
 them and writes `docs/data/coverage.json`: {coverage["functions"].len} entries, each with its
 name in narry (camelCase), its section and its status. The [coverage map](../../coverage/)
@@ -415,7 +451,7 @@ Everything is `planned` today. The steps that build functions change that, one r
 
 ## What was checked, and what was not
 
-- Checked: the tests and difftest on Nim {pin.nim}, on Nimony at `{pin.shortNimony}` and on
+- Checked: the tests and difftest on Nim {pin.nim}, on Nimony at the commit `{nimonyThatDay}` and on
   JavaScript run by Node; the values written by NumPy {machines["numpy"].getStr}, on Linux,
   on an x86-64 processor with AVX-512.
 - Not checked: another processor family (Arm), another operating system, a real browser.
@@ -424,24 +460,24 @@ Everything is `planned` today. The steps that build functions change that, one r
 - Not checked: complex numbers. The format can write them and no case uses them yet.
 - The inputs are made only of operations that every machine rounds the same way, so the
   script should write the same inputs anywhere. The first version did not: it built its
-  random numbers with a power, and the inputs themselves moved by an ulp between runs.
+  random numbers with a power, which is one of the operations that change with the processor's instructions, and the inputs themselves moved by an ulp between runs.
 
 ## What this changes for narry
 
 - **A function is done when difftest says so**, on the three targets:
   `nim r tools/difftest.nim`, `sh tools/nimonytest.sh tools/difftest.nim`,
-  `nim js -d:nodejs -r tools/difftest.nim`. The tests run it too, so CI needs no new job.
+  `nim js -d:nodejs -r tools/difftest.nim`. The tests run it too, so CI, which already runs them on the three targets for every change, needs no new job.
 - **New cases come before new code.** `tools/reference.py` gains the cases of a function,
   `uv run tools/reference.py` writes them, and the function is written against them.
-- **float32 needs `Math.fround` on JavaScript**, in the backend, behind `when defined(js)`.
-  It is the first use of that switch ([Switches](../../switches/)).
+- **float32 needs `Math.fround` on JavaScript**, in the backend, behind `when defined(js)`
+  (code that is compiled only for JavaScript). It is the first use of that switch ([Switches](../../switches/)).
 - **Integer kernels wrap around and divide as NumPy does.** The ones in
   `tools/candidates.nim` pass every case and can move into the backend as they are.
 - **`sum` must add in pairs**, as NumPy does. That is a port of a piece of NumPy, with its
   licence notice, when the step comes.
-- **Five new rows** on [Nim 2 and Nimony](../../two-compilers/), one of them a bug of Nim's
+- **Five new rows** on [Nim 2 and Nimony](../../two-compilers/), the page of the differences between the two compilers, one of them a bug of Nim's
   JavaScript backend.
-- **Decision 0009 is proposed**, and waits for Pietro's answer to the question above.
+- **Decision 0009**, proposed with this post, is accepted: Pietro answered the question above.
 
 ## Sources
 
