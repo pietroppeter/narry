@@ -108,6 +108,7 @@ Each is reached at the end of a phase.
     nbTable t
 
 for phase in phases & @[along]:
+  if phase.was.len > 0: nbOldAnchor "Phase " & phase.id & ": " & phase.was
   if phase.id == along.id:
     nbText: &"## {phase.title}\n\n{phase.goal} The guidelines are [on a page of their own]({guidelines}).\n\n{phase.done} of {phase.steps.len} done.\n"
   elif phase.outline:

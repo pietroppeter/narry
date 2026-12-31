@@ -27,6 +27,7 @@ type
     steps*, side*: seq[string]  ## the ids
   Phase* = object
     id*, title*, goal*: string
+    was*: string        ## the title it had before, whose links must keep working, or ""
     gives*: string      ## what the phase gives a reader, in a line: for the phases at a glance
     steps*: seq[Step]
     outline*: bool      ## a phase that is only a goal for now: proposed, with no steps yet
@@ -52,7 +53,7 @@ proc toIdea(s: JsonNode, part: string): Idea =
   doAssert result.part in ideaParts, "roadmap.json: the idea of " & s["id"].getStr & ": part must be one of " & ideaParts.join(", ")
 
 proc toPhase(p: JsonNode): Phase =
-  result = Phase(id: p["id"].getStr, title: p["title"].getStr, goal: p{"goal"}.getStr, gives: p{"gives"}.getStr,
+  result = Phase(id: p["id"].getStr, title: p["title"].getStr, goal: p{"goal"}.getStr, gives: p{"gives"}.getStr, was: p{"was"}.getStr,
                  outline: p{"outline"}.getBool)
   for q in p{"open"}.getElems: result.open.add q.getStr
   for s in p["steps"]:

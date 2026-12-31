@@ -7,3 +7,11 @@
   kind: steer
   weight: own
   source: PVPoRnJwHqEYWErHvHHygy
+- at: 2026-12-31 19:55
+  phase: 7
+  about: roadmap
+  context: "The phase A bit of polish also holds the button to comment on a page, and what comes after it for reviews."
+  decision: "It is called Polish and an easier way to review. The exact title may still change."
+  kind: steer
+  weight: own
+  source: HAwCBnhFgCpE6z663XmQgx

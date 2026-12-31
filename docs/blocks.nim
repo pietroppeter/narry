@@ -381,6 +381,15 @@ template nbCard*(heading, link: string, body: untyped) =
 
 # ------------------------------------------------------------------------------------------ fold
 
+newNbBlock(NbOldAnchor):
+  heading: string
+  toHtml:
+    &"""<span id="{slugify(blk.heading)}"></span>"""
+
+template nbOldAnchor*(theading: string) =
+  ## The anchor that a heading had before it was reworded, put above it, so that links made then still lead there.
+  nb.add newNbOldAnchor(heading = theading)
+
 newNbBlock(NbFold of NbContainer):
   label: string
   toHtml:
