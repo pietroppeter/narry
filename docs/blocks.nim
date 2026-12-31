@@ -1669,7 +1669,7 @@ proc usePage*(nb: var Nb, section = "", title = "", description = "",
     # comments are kept in the browser under the library's name and the page's, because all the sites of one GitHub account share a
     # storage; `oldPage` is the name before Bubble Star, so that what a reader wrote and never copied comes along
     nb.add newNbBubbleStar(script = bubbleStarTag(file, src = sharedBubbleStar(nb), page = libraryName & "/" & page, oldPage = page,
-      title = nb.doc.context["title"].getStr, library = library, help = reviewHelp(nb), talkLanguages = "en-US it-IT"))
+      title = nb.doc.context["title"].getStr, library = library, help = reviewHelp(nb), talkLanguages = "en-US it-IT", send = repoUrl & "/issues/new"))
 
 func longDate*(p: Post): string =
   ## `12 November 2026`
