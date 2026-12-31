@@ -1169,7 +1169,8 @@ nbSave
   (porphyry purple: the reference, and what is being built now), secondary (blue glass:
   narry, Nim, links), warning (gold leaf, never text), success (malachite: done). Corners
   and dots are square. A photograph takes its greys from `--photo-dark` and `--photo-light`,
-  the same in both modes, so that light stays light. Check a new block in both modes and at
+  the same in both modes, so that light stays light. The purple tile of the mark is **Tesserina** (Pietro, 31 December 2026), narry's small mascot:
+  purple at home with the other three, yellow, the colour of side quests, while away on one (the clay film of *Telling the forum*). Check a new block in both modes and at
   390px wide.
 - The post *The look, iterated* shows the four looks Tessere was chosen among, from its own
   data (`docs/devlog/data/the_look_iterated/looks.json`), with the blocks `nbLooks`,

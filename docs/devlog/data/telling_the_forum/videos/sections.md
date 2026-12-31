@@ -4,9 +4,9 @@ Both are programs in Nim, and in both narry computes what moves. They end in the
 
 ### Tiles
 
-VIDEO tiles-snow.mp4
+VIDEO tiles-mountains.mp4
 
-Each line of narry is typed, and small tiles do what it says. An array of 24 is transposed while its memory stays still. Two squares of it are views, and their sum is a new array with a memory of its own: a number written through a square is in the big array too, and not in the sum. Then a matrix makes a circle an ellipse, a Fourier transform finds the two pitches of a wave and takes one away, a picture comes back from its strongest parts, and two drums of different shapes sound the same: the film hits each of them once. 2,240 tiles become a Mandelbrot set. Then water flows from cell to cell of an array and freezes, until there is a whole snow crystal. The air around it folds into the four tiles of the logo, and the film ends with something to try: a prompt for your agent.
+Each line of narry is typed, and small tiles do what it says. 24 numbers begin as one row, and become an array of 4 rows of 6 with that row as its memory. The film walks down a column and along a row, and shows how far each step goes in the memory: these are the strides. Then the array is transposed while its memory stays still. A column and a square of it are views. The column stretches over the square when they are added, and the sum is a new array with a memory of its own: a number written through a view is in the big array too, and not in the sum. Then a matrix makes a circle an ellipse, a Fourier transform finds the two pitches of a wave and takes one away, a picture comes back from its strongest parts, and two drums of different shapes sound the same: the film hits each of them once. 2,240 tiles become a Mandelbrot set. Then water flows from cell to cell of an array and freezes, until there is a whole snow crystal. The air around it folds into the four tiles of the logo, and the film ends with something to try: a prompt for your agent.
 
 Each scene has a title in capitals. A title is made of arrays too: every letter is 7 rows of 5, and each 1 in it is a small tile that flies in.
 
@@ -25,15 +25,15 @@ proc places(m: Array): Places =
 let turned = places(a.T)
 ```
 
-**What is a view, and what is new?** `a.T`, `x` and `y` are views: they read the numbers of `a`, with other strides or from another place. The sum is a new array. That is why the 99 shows up in one memory and not in the other:
+**What is a view, and what is new?** `a.T`, `b` and `c` are views: they read the numbers of `a`, with other strides or from another place. The sum is a new array. `b` has the shape [2, 1] and `c` the shape [2, 2], so `b` stretches over the two columns of `c`: this is called broadcasting. That the sum is new is why the 99 shows up in one memory and not in the other:
 
 ```nim
-let x = a[0 .. 1, 0 .. 1]
-let y = a[0 .. 1, 2 .. 3]
-let c = x + y
-x[0, 0] = 99
-echo a[0, 0], " ", c[0, 0]                           # 99 2
-echo sharesMemory(a, x), " ", sharesMemory(a, c)     # true false
+let b = a[0 .. 1, 0 .. 0]
+let c = a[0 .. 1, 4 .. 5]
+let d = b + c
+b[0, 0] = 99
+echo a[0, 0], " ", d[0, 0]                           # 99 4
+echo sharesMemory(a, b), " ", sharesMemory(a, d)     # true false
 ```
 
 **What does a matrix do to a circle?** Each row of `circle` is a point, so one `matmul` moves all 72. Most points also change direction, but along two directions they only move out or in. Those are the eigenvectors `v`, and `w` says by how much:
@@ -46,7 +46,7 @@ matmul(circle, m)
 let (w, v) = eigh(m)                                 # w is 0.53 and 1.87
 ```
 
-**Which pitches are there?** In this scene the line is a wave `s` of 256 samples, the sum of a slow sine and of a quick one that is half as strong. `rfft(s)` has a number for each pitch, and only two of them are not zero. Under the line, two towers of tiles show their absolute values, 128 for the slow sine and 64 for the quick one. A tile stands for 16, so the towers have 8 tiles and 4.
+**Which pitches are there?** In this scene the line is a wave `y` of 256 samples, the sum of a slow sine and of a quick one that is half as strong. `rfft(y)` has a number for each pitch, and only two of them are not zero. Under the line, two towers of tiles show their absolute values, 128 for the slow sine and 64 for the quick one. A tile stands for 16, so the towers have 8 tiles and 4.
 
 **What is a picture made of?** The bay is from the side quest [A picture in few numbers](https://pietroppeter.github.io/narry/devlog/a-picture-in-few-numbers/). `svd` takes it apart into 36 simple pictures, the strongest first, and the film shows the sum of the first `k`:
 
@@ -61,8 +61,8 @@ for k in [1, 2, 3, 5, 8, 14, 36]:
 
 ```nim
 let (i, j) = (drum.i, drum.j)
-let far = abs(i[_, newaxis] - i) + abs(j[_, newaxis] - j)
-let (w, v) = eigh(4.0*(far == 0) - 1.0*(far == 1))
+let dist = abs(i[_, newaxis] - i) + abs(j[_, newaxis] - j)
+let (w, v) = eigh(4.0*(dist == 0) - 1.0*(dist == 1))
 ```
 
 **How does it move?** At the time `t`, a tile is part of the way between two places. This is the transpose, for the tile `k`:
@@ -86,9 +86,9 @@ for turn in 1 .. 24:
 At each step a cell of air keeps half of its water and gives a twelfth of it to each neighbour. Ice, and the cells that touch ice, only receive. So the cells beside the crystal fill up until they freeze:
 
 ```nim
-var water = full([81, 81], 0.6)
+var water = full([81, 81], 0.70)
 water[40, 40] = 1.0
-for step in 1 .. 181:
+for step in 1 .. 109:
   let ice = water >= 1.0
   let edge = ice or around(ice) > 0
   let air = where(edge, 0.0, water)
@@ -104,13 +104,13 @@ proc around(x: Array): Array =
     result = result + roll(roll(x, i, 0), j, 1)
 ```
 
-After the first step, a cell beside the ice has 0.60 + 3 * 0.05 = 0.75, because three of its neighbours are air. After the fourth step it has 1.10 and is ice. After 181 steps the crystal has 787 cells, and no water was lost on the way: the array still holds the 3,937 it began with.
+After the first step, a cell beside the ice has 0.70 + 3 * 0.70/12 = 0.875, because three of its neighbours are air. After the second step it has 1.03 and is ice. After 109 steps the crystal has 841 cells, and no water was lost on the way: the array still holds the 4,593 it began with.
 
 ### Side quests
 
 VIDEO clay-mountains.mp4
 
-Three blue tiles make an array of 2 by 2, and one is missing. The last one is away on side quests, and it is yellow, the colour of side quests on this site: it grows a snow crystal, follows a glider in the Game of Life, and becomes the head of a snowman, with a carrot for a nose. These are three of the 42 side quests, and the film says that the other 39 go by before the tile comes home. It still has the carrot, it turns purple as it lands, and the four tiles are the logo.
+Three blue tiles make an array of 2 by 2, and one is missing. The last one, Tesserina, is away on side quests, and it is yellow, the colour of side quests on this site: it grows a snow crystal, follows a glider in the Game of Life, and becomes the head of a snowman, with a carrot for a nose. These are three of the 42 side quests, and the film says that the other 39 go by before the tile comes home. It still has the carrot, it turns purple as it lands, and the four tiles are the logo.
 
 The film is made with [claymation](https://github.com/fournarin/claymation), a kit for clay scenes in JavaScript, and plastilina, a Nim wrapper of about 200 lines. `nim js` compiles each scene.
 
