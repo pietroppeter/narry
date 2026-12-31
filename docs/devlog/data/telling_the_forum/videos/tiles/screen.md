@@ -26,7 +26,7 @@ What each line does there:
 let a = arange(24)
 ```
 
-On the right and on the left: 24 tiles come down into one long row, 0 to 23, in the lower half of the screen. Small text over it: `shape [24]  strides [1]`
+24 tiles come down into one long row, 0 to 23, in the lower half of the screen. Small text over it: `shape [24]  strides [1]`
 
 **0:04**
 
