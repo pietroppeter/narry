@@ -2340,6 +2340,19 @@
   ],
   "ideas": [
     {
+      "id": "review-sent-from-the-page",
+      "title": "Send a review from the page",
+      "what": "A reader signs in with GitHub on the page and presses *Send*, and the review becomes an issue. Today *Export* copies the text, and the reader pastes it into an issue by hand. [pantelegrafo](https://github.com/pietroppeter/pantelegrafo), another project of Pietro's, already has the sign-in and passes messages to an agent. It would have to open the issue too.",
+      "idea": {
+        "part": "site",
+        "on": "2026-12-31",
+        "from": "Pietro",
+        "why": "Pietro asked for it when the review mode got its own page, and put it off until the part that signs a reader in is ready.",
+        "good": "One press in place of copying, opening GitHub and pasting, which is awkward on a phone. The agent could answer under the review.",
+        "bad": "It needs a server that stays up, and pantelegrafo is still an experiment: this waits until it is ready. Somebody who opens an issue on a reader's behalf must also keep unwanted ones out."
+      }
+    },
+    {
       "id": "nimony-in-a-page",
       "title": "narry in WebAssembly, through Nimony",
       "what": "A web page runs narry as JavaScript that Nim 2 writes. Nimony 6 writes WebAssembly too, and narry nearly works there: once the text that its one macro writes is put in the macro's place, 35 of the 46 test files pass. Generate that text with a tool, ask Nimony to correct what stops the other files, and compare the speed with today's JavaScript.",

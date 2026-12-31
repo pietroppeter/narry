@@ -220,6 +220,7 @@
     bar.hidden = !on;
     if (on) drawAll(); else { if (talker && talker.listening()) talker.stop(); leave(); unmarkAll(); pending = null; }
     show();
+    if (on && !explained()) explain();
   }
 
   // part: move
@@ -291,6 +292,7 @@
   bar.innerHTML =
     '<span class="rv-heard" aria-live="polite"></span>' +
     (own ? '<button type="button" data-do="mode" aria-label="Close review">×</button>' : '') +   // a button of the page's own closes it too
+    '<button type="button" data-do="help" class="rv-ask" aria-label="What is this bar?">?</button>' +
     '<button type="button" data-do="add" class="rv-add">Note</button>' +
     '<button type="button" data-do="language" class="rv-while"></button>' +
     '<button type="button" data-do="told" class="rv-while">OK</button>' +
@@ -317,13 +319,14 @@
     if (!b) return;
     var act = b.dataset.do;
     if (act === 'mode') setMode(!on);
+    if (act === 'help') explain();
     if (act === 'next') step(1);
     if (act === 'add') add();
     if (act === 'export') copyAll(b);
     if (act === 'clear') { if (b.dataset.sure) clearAll(); else { b.dataset.sure = 'yes'; b.textContent = 'Clear all?'; } }
     if (act === 'talk') { if (talker.talking()) { talker.stop(); showTalk(); } else startTalk(); }
     if (act === 'language') { talker.nextLanguage(); showTalk(); }
-    if (act === 'told') { told = ''; showTalk(); }
+    if (act === 'told') { told = ''; bar.classList.remove('rv-deaf'); showTalk(); }
   });
   root.addEventListener('click', function (e) {   // a tap on marked words opens them, anywhere else closes
     if (!on || (talker && talker.talking()) || !document.getSelection().isCollapsed) return;
@@ -367,12 +370,13 @@
       });
       return place({ title: found ? found.textContent.trim() : '', id: found ? found.id : '' }, figureOf(el));
     },
-    say: function (text) { bar.querySelector('.rv-heard').textContent = text; },
+    say: function (text, warn) { bar.querySelector('.rv-heard').textContent = text; bar.classList.toggle('rv-deaf', !!warn); },
     change: function (t) { keepTalk(t); },
     before: function () { return talks.reduce(function (n, t) { return n + t.taps; }, 0); },
     done: function (t, problem) {
       if (t) keepTalk(t); else talks = talks.filter(function (x) { return x.at !== going; });   // every tap was taken back
       told = problem;
+      bar.classList.toggle('rv-deaf', !!problem);
       showTalk(); show();
     }
   });
@@ -386,6 +390,7 @@
     if (current >= 0) leave();
     document.getSelection().removeAllRanges();
     pending = null; told = '';
+    bar.classList.remove('rv-deaf');
     talker.start();
     showTalk();
   }
@@ -734,6 +739,32 @@
     '<textarea rows="12" spellcheck="false" readonly></textarea><div class="rv-actions"><button class="rv-save">Close</button></div></form>';
   document.body.appendChild(box);
   var area = box.querySelector('textarea');
+
+  // part: help
+  // A small window says what the bar is for. It opens by itself the first time a review is opened in
+  // this browser, on any page of the site, and after that only from the ? in the bar.
+  var HELPED = 'nimib-review-explained', known = false;
+  var help = document.createElement('dialog');
+  help.className = 'rv-sheet rv-help';
+  help.setAttribute('aria-label', 'Comment on this page');
+  help.innerHTML = '<form method="dialog"><p class="rv-where">Comment on this page</p>' +
+    '<p>With the small bar you can tell the author what you think while you read. Nothing on the page changes for other readers, and nobody sees your comments until you send them.</p>' +
+    '<ul><li><b>Note</b>: write a comment. Select some words first to comment on them.</li>' +
+    '<li><b>Talk</b>: say what you think, and tap what you are talking about.</li>' +
+    '<li><b>Export</b>: copy all your comments, to send them. It appears after your first one.</li></ul>' +
+    '<p>You can drag the bar out of the way.</p>' +
+    '<div class="rv-actions"><a target="_blank" rel="noopener">How a review works</a><button class="rv-save">Got it</button></div></form>';
+  document.body.appendChild(help);
+  if (page.help) help.querySelector('a').href = page.help; else help.querySelector('a').remove();
+  help.addEventListener('click', function (e) { if (e.target === help) help.close(); });   // beside the window
+  function explained() {
+    try { return known || localStorage.getItem(HELPED) === '1'; } catch (e) { return known; }
+  }
+  function explain() {
+    known = true;
+    try { localStorage.setItem(HELPED, '1'); } catch (e) {}
+    help.showModal();
+  }
 
   var wasOn = false;
   try { wasOn = localStorage.getItem(MODE) === '1'; } catch (e) {}

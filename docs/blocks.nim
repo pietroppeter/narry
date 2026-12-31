@@ -1358,7 +1358,7 @@ newNbBlock(NbBarIcons):
   toHtml:
     const icons = [
       ("contents", "Contents", "goes to the contents of the page. A page without contents does not have it."),
-      ("review", "Pencil", "opens the review mode, and closes it. It is dark while the review is open."),
+      ("review", "Bubble with a star", "opens the review mode, and closes it. It is dark while the review is open."),
       ("look", "Moon or sun", "changes to the dark mode, or back to the light one."),
       ("repo", "GitHub", "leads to the repository.")]
     var items = ""
@@ -1568,7 +1568,7 @@ proc usePage*(nb: var Nb, section = "", title = "", description = "",
   nb.backend.partials["nbText"] = pageText
   nb.backend.partials["left"] = emptyPartial
   nb.backend.partials["right"] = emptyPartial
-  if review: nb.review(page = reviewPage, script = sharedReviewScript(nb), css = false, library = library)
+  if review: nb.review(page = reviewPage, script = sharedReviewScript(nb), css = false, library = library, help = reviewHelpUrl)
 
 func longDate*(p: Post): string =
   ## `12 November 2026`
