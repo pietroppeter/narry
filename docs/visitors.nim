@@ -35,6 +35,7 @@ nbText: """
 
 - **A visit to a page**: its address, the page you came from, the kind of browser and device, the country and the city, how far you scrolled and for how long the page was open.
 - **A film that you start**: its name, and the page it is on. The short films that play by themselves are not counted.
+- **A link to another site, or a file that you download**: its address, when you press it.
 
 [Plausible](https://plausible.io/data-policy) works out the city and the browser from what every request to a website carries, and says that it then throws the request's
 IP address away. It uses no cookies, and it cannot tell that somebody who comes back the next day is the same person. The data stays in the European Union.
@@ -56,7 +57,7 @@ It is there for us too: we open these pages often while we work on them, and wou
 
 ## How it is done
 
-Every page of the site has the same few lines in its head, written by `usePage` in
+Every page of the site has the same few lines in its head, which `usePage` gives to nimib as the partial `head_other` in
 [docs/blocks.nim]({repoUrl}/blob/main/docs/blocks.nim). They run only on the site itself. Why we count, and what we decided about it, is in
 [decision 0139](../decisions/#0139-every-page-counts-its-visits-and-the-count-is-public).
 

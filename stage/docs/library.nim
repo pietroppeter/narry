@@ -15,6 +15,8 @@ const
     ## the page that explains Bubble Star, with which a reader comments on a page; the small window behind its ? links there
   plausibleSite* = ""
     ## the site's name on Plausible (https://plausible.io), such as "@OWNER@.github.io/@NAME@", which then counts the visits to every page; "" counts nothing
+  plausibleScript* = ""
+    ## its script, which Plausible makes for each site (Site settings, General, Site installation)
   plausibleShared* = ""
     ## the shared link of its dashboard, for a page with `nbVisitors`
   libraryIcon* = "🌱"      ## the icon in a browser's tab: one emoji

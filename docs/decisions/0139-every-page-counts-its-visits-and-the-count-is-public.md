@@ -29,5 +29,6 @@ The site had a rule against it: no script, font or style from another site.
 
 - A page works the same when plausible.io does not answer, or when an ad blocker stops the script. Those visits are missing from the count.
 - A direct link to a film cannot be counted. To know how often a film is seen, share the page it is on.
-- The script is the older of Plausible's two, the one Pietro's nimib site uses. It needs only the name of the site. If Plausible retires it, the new one has a name of its own for each site, and `visitScript` in `docs/blocks.nim` changes.
+- Plausible makes a script for each site, and its settings there also decide what it counts: today visits, links to other sites, downloads and forms that are sent. A change of the settings changes the page *Visitors* too.
+- nimib 0.4 has no place for what a site adds to every head, as `head_other.mustache` was before. `docs/blocks.nim` adds it under the same name, until nimib does.
 - A new library made from this stage counts nothing until it writes its name in `plausibleSite`.

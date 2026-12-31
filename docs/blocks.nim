@@ -38,6 +38,7 @@
 
 import std/[json, options, os, osproc, strutils, strformat, tables, times, algorithm, sequtils, base64, hashes, sets]
 import nimib
+from nimib/themes import headToHtml
 import theme, library, highlighter
 from bubble_star import bubbleStarTag, bubbleStarJs
 import tabelline
@@ -1279,33 +1280,39 @@ template nbChangeSearch*(tkinds: openArray[(string, string)]) =
 
 # -------------------------------------------------------------------------------------- the page
 
-const visitScript = when plausibleSite.len == 0: "" else: """<script>
+const visitScript = when plausibleSite.len == 0: "" else: """<!-- Privacy-friendly analytics by Plausible -->
+<script>
 (function () {
   if (location.href.indexOf('""" & siteUrl & """') !== 0) return;   // only the site itself: no preview, no copy, no build on a laptop
-  window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };
-  // The address without what follows #: the playground keeps a reader's program there. Of the rest, only where a link was shared.
-  var kept = new URLSearchParams();
-  new URLSearchParams(location.search).forEach(function (value, name) { if (/^(ref|source|utm_\w+)$/.test(name)) kept.append(name, value); });
-  var here = location.origin + location.pathname + (kept.toString() ? '?' + kept : '');
-  window.plausible('pageview', { u: here });
-  // A film that a reader starts, once for each film and visit to the page. The ones that play by themselves have no controls.
+  // Plausible's own lines, as it gives them for this site
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  // The address without what follows #: the playground keeps a reader's program there
+  plausible.init({ transformRequest: function (sent) { sent.u = sent.u.split('#')[0]; return sent; } });
+  // A film that a reader starts, once for each film and visit to the page. The ones that play by themselves have no controls
   var played = {};
   document.addEventListener('play', function (e) {
     var film = e.target;
     if (film.tagName !== 'VIDEO' || !film.controls || played[film.currentSrc]) return;
     played[film.currentSrc] = true;
-    window.plausible('Film', { u: here, props: { film: film.currentSrc.split('/').slice(-2).join('/') } });
+    plausible('Film', { props: { film: film.currentSrc.split('/').slice(-2).join('/') } });
   }, true);
   var s = document.createElement('script');
-  s.defer = true;
-  s.setAttribute('data-domain', '""" & plausibleSite & """');
-  s.src = 'https://plausible.io/js/script.manual.js';
+  s.async = true;
+  s.src = '""" & plausibleScript & """';
   document.head.appendChild(s);
 })();
-</script>
-"""
-  ## In the head of every page: Plausible's script, which counts a visit without cookies (decision 0139). `manual`, because this page
-  ## says itself which address to count.
+</script>"""
+  ## At the end of the head of every page: Plausible's script, which counts a visit without cookies (decision 0139).
+
+func headOther(blk: JsonNode, nb: Nb): string = visitScript
+  ## What the site adds to nimib's head: the partial `head_other`, the name that nimib's own sites use for it.
+
+func pageHead(blk: JsonNode, nb: Nb): string =
+  ## nimib's head with the partial `head_other` at its end. Up to nimib 0.3 nimib looked for one by itself, as a file `head_other.mustache`;
+  ## 0.4 has no place for it (the page Upstream debt).
+  let head = headToHtml(blk, nb)
+  let at = head.rfind("</head>")
+  head[0 ..< at] & nb.renderPartial("head_other", blk) & "\n" & head[at .. ^1]
 
 const lookHeadScript = """<script>
 (function () {
@@ -1627,7 +1634,7 @@ proc usePage*(nb: var Nb, section = "", title = "", description = "",
   nb.doc.context["title"] = %(if title.len > 0: title else: libraryName)
   nb.doc.context["stylesheet"] = %(desc & agentLinks(nb.doc.filename, markdown) &
     """<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>""" & libraryIcon & """</text></svg>">""" &
-    "\n" & visitScript & lookHeadScript & "\n" & siteCss(nb.doc.filename))
+    "\n" & lookHeadScript & "\n" & siteCss(nb.doc.filename))
   nb.doc.context["highlight"] = %""
   nb.doc.context["nb_style"] = %""
   nb.doc.context["disableHighlightJs"] = %true
@@ -1639,6 +1646,8 @@ proc usePage*(nb: var Nb, section = "", title = "", description = "",
   nb.doc.context["visitors_href"] = %relativePath(docsDir / "visitors", absolutePath(nb.doc.filename.string).parentDir).replace('\\', '/')
   nb.doc.context["review"] = %review
   nb.doc.context["numbered"] = %true   # every section of every page has its number: Roadmap, section 2.1
+  nb.backend.partials["head"] = pageHead
+  nb.backend.partials["head_other"] = headOther
   nb.backend.partials["header"] = pageHeader
   nb.backend.partials["footer"] = pageFooter
   nb.backend.partials["nbText"] = pageText
