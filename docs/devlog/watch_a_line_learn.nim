@@ -59,13 +59,13 @@ doAssert small.steps < 20_000 and tooBig.steps == 2000
 
 nbText: """
 Give a computer some purple squares and some blue discs, and ask for a line with the squares on one side and the
-discs on the other. It starts with a wrong line. Then it moves it a little, to where the points surprise it
-less, and does that again. Here it is, with narry doing the arithmetic in your browser:
+discs on the other. It starts with a wrong line. Then it moves the line a little, to where the points surprise it
+less, and does that again. (How a surprise is measured comes below.) Here it is, with narry, an array library for Nim, doing the arithmetic in your browser:
 """
 
 nbInteractive("learn", firstPanel(), """
-**Press learn, then tap the board while it learns.** The black line is where the regression cannot say. Beyond the dotted
-lines it is sure at nine in ten, and the tiles are as strong as it is sure. Try *street*, and *ring* with *bend*.
+**Press learn, then tap the board while it learns.** On the black line the computer cannot say: a square and a disc are equally likely there. Beyond the dotted
+lines it is more than 90% sure, and the surer it is, the stronger the colour of the tiles. Try the button *street*, and *ring* with *bend*.
 """)
 
 nbHowMade """
@@ -111,22 +111,22 @@ doAssert firstNan > 10_000 and looks[^1].textbook.isNaN
 for k in 1 ..< looks.len - 1: doAssert abs(looks[k + 1].angle - across) < abs(looks[k].angle - across)
 
 nbNote(&"""
-- **The whole of the learning is four lines** of narry, and they read like the formula. Three more columns, and the same
+- **The whole of the learning is four lines** of narry, and they read like the formula. Give each point three more numbers, the squares and the product of its coordinates, and the same
   four lines draw a circle.
-- **It finds scikit-learn's line.** On the overlapping points the two agree to six decimals, once scikit-learn is told not to
-  hold its weights back.
-- **The size of a step decides everything about the time.** The same line takes {thousands(small.steps)} steps, {good.steps} or {large.steps}. With steps
-  twice as long as the last, it never arrives.
+- **It finds scikit-learn's line.** On two clouds of points that overlap, our weights and scikit-learn's agree to six decimals, once scikit-learn is told to leave out
+  its penalty on large weights and we walk on until the ground is nearly flat.
+- **The size of a step decides everything about the time.** The same line takes {thousands(small.steps)} steps of length 0.1, {good.steps} of length 1 or {large.steps} of length 10. With steps
+  of length 20, it never arrives.
 - **When a line can get every point right, the learning never ends.** After a hundred thousand steps it is still turning, towards the
-  middle of the widest street between the two clouds.
-- **The textbook's formula for the loss breaks on the way there**: from about step {thousands(firstNan)} it says `nan`, with nothing wrong in the weights.
+  middle of the widest street, the widest empty strip between the two clouds.
+- **The textbook's formula for the surprise breaks on the way there**: from about step {thousands(firstNan)} it says `nan`, with nothing wrong in the weights.
 """, nkDone, "What was found")
 
 nbText: &"""
 ## How a line can be surprised
 
-A line on a board is three numbers, the **weights**: one for itself, one for how far across a point is, one for how far up.
-Multiply each by its part of a point, add, and you have a score. Zero is on the line, above zero is the discs' side, and the
+A line on a board is three numbers, the **weights**: one that stands alone, one for how far across a point is, one for how far up.
+Multiply the second by how far across the point is and the third by how far up, add the three, and you have a score. Zero is on the line, above zero is the discs' side, and the
 farther from zero, the farther from the line.
 
 The score becomes a chance, between 0 and 1, through a curve shaped like an S:
@@ -151,8 +151,8 @@ place where you stand is the three weights and the height is the surprise. The w
 for each weight, and for this surprise it is short:
 
 {part("proc gradient*")}
-Read it from the inside. `chance - y` is how wrong each point is, from -1 to 1. `X.T ∙` gives each weight its share of that: a point far
-to the right speaks mostly about the second weight. Then the step, against the slope:
+Read it from the inside. `chance - y` is how wrong each point is, from -1 to 1. `X.T ∙` (the matrix product with `X` transposed) gives each weight its share of that: a point far
+to the right speaks more about the second weight than one near the middle. Then the step, against the slope:
 
 {part("proc learn*")}
 That is all. Augustin-Louis Cauchy is usually credited with the idea, in 1847.
@@ -176,20 +176,20 @@ the {y.shape[0]} points stay on the wrong side, and no line does away with the s
 
 ### Is it the right line?
 
-scikit-learn {sklearnVersion}, the library this project wants to bring to Nim, was given the same points. They are the same to the last digits, since narry draws
-NumPy's random numbers. The weights:
+scikit-learn {sklearnVersion}, the library this project wants to bring to Nim, was given the same points. They are the same to the last digits, since from the same seed narry draws the
+same random numbers as NumPy. The weights:
 
-| | itself | across | up |
+| | alone | across | up |
 |---|---:|---:|---:|
 | the line above, at rest | {f(toFloat(good.w[0]), 4)} | {f(toFloat(good.w[1]), 4)} | {f(toFloat(good.w[2]), 4)} |
-| scikit-learn, told not to hold back | {f(mixedStraight[0], 4)} | {f(mixedStraight[1], 4)} | {f(mixedStraight[2], 4)} |
+| scikit-learn, told to add no penalty | {f(mixedStraight[0], 4)} | {f(mixedStraight[1], 4)} | {f(mixedStraight[2], 4)} |
 | scikit-learn, told nothing | {f(mixedDefault[0], 4)} | {f(mixedDefault[1], 4)} | {f(mixedDefault[2], 4)} |
 
 The board says *at rest* when no slope is steeper than 0.0001, which is also scikit-learn's own default for stopping. The first two rows show what that
 means: the walk stopped {f(away(good.w, mixedStraight), 3)} short. Walk on until the slope is a billionth and all six decimals agree.
 
 The last row is another line altogether. Unless told otherwise, scikit-learn adds a **penalty** on large weights (all but the first), so it is
-never as sure as the points would allow. We come back to why.
+never as sure as the points would allow. The section *The line that never rests* shows what the penalty is for.
 
 ## How long a step?
 
@@ -201,6 +201,8 @@ The slope says which way, not how far. Try the three buttons:
 | 1, *good* | {thousands(good.steps)} |
 | 10 | {thousands(large.steps)} |
 | 20, *too big* | never |
+
+The runs of the table start from three zeros. The board starts from its wrong line, and takes a little longer.
 
 Ten times longer is ten times faster, until it is not. At 20 the step goes over the bottom of the valley and lands on the other
 side, just as high. From there it jumps back:
@@ -215,7 +217,7 @@ block:
   doAssert away(tooBig.w, toFloats(first)) < 1e-6 and away(second, toFloats(first)) > 1.0
   nbSvg(boards([("after 2,001 steps", belief(first, straight) & cloudDots), ("after 2,002 steps", belief(second, straight) & cloudDots)],
     "Two boards: two lines on either side of the best one"),
-    "**Two lines, for ever.** With steps of 20 the regression comes to neither rest nor ruin. It goes back and forth between these two.")
+    "**Two lines, for ever.** With steps of 20 the regression does not come to rest, and its weights do not grow without end either. It goes back and forth between these two.")
 
 var unitRows = ""
 for scale in [1.0, 10.0, 100.0]:
@@ -231,15 +233,16 @@ nbText: &"""
 ### The unit matters too
 
 The board goes from -1 to 1 both ways, and that is a choice which made this easy. Say *across* had been measured in smaller units, as centimetres
-instead of metres. The points are the same and so is the best line, but the valley becomes a gorge: steep across, nearly flat along. A step short
+instead of metres. The points are the same and so is the best line, but the numbers for *across* are larger, so a small change of their weight
+moves every score a lot. The valley becomes a gorge: steep across, nearly flat along. A step short
 enough not to jump the gorge is far too short to get along it. The best of five lengths, from 10 down to 0.001:
 
 | *across* measured | best length | steps |
 |---|---:|---:|
 {unitRows}
 This is why books tell you to bring every column to the same size before learning, and why the
-[collection of formulas](../how-array-formulas-are-written/) has a `standardize`. It is also why a better walk than this plain one is worth having. scikit-learn's default remembers its last few steps and guesses the shape of the valley from them, which
-is [the next step](../../roadmap/) of this phase.
+[collection of formulas](../how-array-formulas-are-written/) has a `standardize`. Valleys that are steep one way and flat the other are also why a better walk than this plain one is worth having. scikit-learn's default, called L-BFGS, remembers its last few steps and guesses the shape of the valley from them. Building
+it with narry is [one of the next steps](../../roadmap/) of the project.
 
 ## The line that never rests
 
@@ -263,26 +266,26 @@ nbText: &"""
 Once every point is on its side, being surer always costs less surprise. Double all the weights: the line stays where it is, and every
 chance moves closer to 0 or 1. So there is no lowest place. The valley goes down for ever, more and more gently.
 
-And yet the walk goes somewhere. The surest weights are held back by the few points nearest to the line, so the line turns to be as far
+And yet the walk goes somewhere. As the weights grow, almost all the surprise that is left comes from the few points nearest to the line, so the line turns to be as far
 from those as it can, which is the middle of the widest street. In 2018 Daniel Soudry, Elad Hoffer, Mor Shpigel Nacson, Suriya Gunasekar and Nathan Srebro proved that this happens whenever there is a street and the steps are short enough, and
-how slowly: the distance to that direction shrinks like one over the *logarithm* of the steps. Ten times the steps buys about
-as much as the ten times before. The way straight across the widest street here is at {f(across, 1)}°:
+how slowly: the distance to that direction shrinks like one over the *logarithm* of the steps. So, in the long run, each ten times more steps
+turn the line less than the ten times before: below, it turns by {f(looks[3].angle - looks[2].angle, 1)}° from step 1,000 to step 10,000, and by {f(looks[4].angle - looks[3].angle, 1)}° from there to step 100,000. The table gives the direction straight across the line, which for the middle of the widest street is {f(across, 1)}°:
 
-| steps | the line's angle | surprise | surprise, by the textbook |
+| steps | direction across the line | surprise | surprise, by the textbook |
 |---:|---:|---:|---:|
 {streetRows}
-(One detail: their street is measured with the line's own weight counted in, which favours streets near the middle of the board. Ours
-passes close to it, and a search over both gave the same angle to a tenth of a degree.)
+(One detail: in their theorem a street is wide when small weights are enough to put every point clearly on its side, and the first weight, the one that stands alone, is counted too. A street far from the middle of the board needs a large first weight, so the theorem favours
+streets near the middle. Our street passes close to the middle, and a search that counts the first weight gave the same angle to a tenth of a degree.)
 
-**So where it stops is not in the points.** It is in the rule for stopping, or in a penalty. With the penalty scikit-learn has by default, there is a lowest place
-again, and the answer is a modest one: {f(apartDefault[1], 2)} for *across*, where our walk was at {int(round(toFloat(looks[^1].w[1])))} and rising.
+**So the points do not say how large the weights should be when the learning stops.** The rule for stopping says it, or a penalty. With the penalty scikit-learn has by default, very large weights cost more than the surprise they save. So there is a lowest place
+again, and the answer is a modest one: {f(apartDefault[1], 2)} for *across*, where our walk was at {int(round(toFloat(looks[^1].w[1])))} after 100,000 steps, and rising.
 
 ### The surprise that was not a number
 
-The last column went wrong first in a test, and it is worth a look. The formula in most books, and in our collection, is
+We met the `nan` of the last column first in a test, and it is worth a look. The formula in most books, and in our [collection of formulas](../how-array-formulas-are-written/), is
 
 {part("proc textbookLoss*")}
-A point at 40 from the line has a chance that differs from 1 by less than a float can hold. So `1 - p` is 0, its logarithm is minus infinity, and
+A point with a score of 40 has a chance that differs from 1 by less than a float can hold. So `1 - p` is 0, its logarithm is minus infinity, and
 that is multiplied by the 0 of `1 - y`. Zero times infinity is not a number, and one such point spoils the mean:
 """
 
@@ -294,7 +297,7 @@ nbCode:
   echo loss(farAway, itsKind, weights)
 
 nbText: &"""
-The remedy is to do the logarithm on paper, before the numbers are lost. What remains is `logaddexp`, a function the standard has for this:
+The remedy is to do the logarithm on paper, before the numbers are lost. What remains is `logaddexp(a, b)`, the logarithm of `exp(a) + exp(b)`. It is in the Array API standard, the list of functions that narry follows:
 
 {part("proc loss*")}
 The *steps* never needed the loss, so the line was fine all along. A program that looks at the loss to decide when to stop would have been lost.
@@ -322,7 +325,7 @@ The step did not change by a letter. This is most of the craft in old-school lea
 
 ## What a step costs
 
-Microseconds for one step with three columns:
+Microseconds for one step with three columns. *Loops* is the same step written in Nim with plain loops, without narry:
 
 | points | narry, C | loops, C | NumPy | narry, browser | loops, browser |
 |---:|---:|---:|---:|---:|---:|
@@ -330,12 +333,12 @@ Microseconds for one step with three columns:
 | 28,000 | {us(time("narry, C", 28000, "learn"))} | {us(time("narry, C", 28000, "loops"))} | {us(time("NumPy", 28000, "learn"))} | {us(time("narry, JavaScript", 28000, "learn"))} | {us(time("narry, JavaScript", 28000, "loops"))} |
 
 On 28 points most of the time goes into making small arrays and not into arithmetic, so loops are {int(round(time("narry, C", 28, "learn") / time("narry, C", 28, "loops")))} times
-faster, and narry is ahead of NumPy. On 28,000 it is {f(time("narry, C", 28000, "learn") / time("NumPy", 28000, "learn"), 1)} times behind, as the plan of this phase
-[measured](../two-ways-from-here/) for a wider table. In the page none of this is felt: drawing the board takes {f(measured["ways"][1]["frame"].getFloat / 1e6, 1)} milliseconds, as long as {int(round(measured["ways"][1]["frame"].getFloat / time("narry, JavaScript", 28, "learn") / 10.0)) * 10} steps.
+faster, and narry is ahead of NumPy. On 28,000 narry takes {f(time("narry, C", 28000, "learn") / time("NumPy", 28000, "learn"), 1)} times as long as NumPy, much as the post [Two ways from here](../two-ways-from-here/) had
+measured for a wider table. In the page none of this is felt: drawing the board takes {f(measured["ways"][1]["frame"].getFloat / 1e6, 1)} milliseconds, as long as {int(round(measured["ways"][1]["frame"].getFloat / time("narry, JavaScript", 28, "learn") / 10.0)) * 10} steps.
 
 ## What was checked, and what was not
 
-The check runs again when this page is built:
+The check runs again when this page is built. *The tape* in its answer is one of narry's two backends, the parts that store the numbers and compute: it records the operations, and runs them when the numbers are read. The other is the CPU backend, which computes at once:
 """
 
 nbCode:
@@ -343,31 +346,31 @@ nbCode:
 
 nbText: &"""
 - The gradient was compared with the slope of the loss, measured by nudging each weight.
-- A hundred steps agree with plain loops to 13 decimals, straight and curved, and on the backend that only records they are the same bits as on the CPU.
+- A hundred steps agree with plain loops to 13 decimals, straight and curved, and they are the same bits on the CPU backend and on the tape.
 - At rest, both lines on the overlapping points are scikit-learn's: within 0.000001 for the straight one, 0.00001 for the curved.
-- The same check passes on Nim, with `nim js` and on Nimony.
+- The same check passes on Nim compiled to C, on Nim compiled to JavaScript and on Nimony, a second compiler for Nim.
 - The timings were taken once, on {measured["machine"].getStr}, a machine shared with others. Read the ratios.
 - The theorem of 2018 was read, not proved. Our hundred thousand steps go the way it says and are far from arriving.
-- The penalty was not built. That is the task of the phase's own regression.
+- The penalty was not built. That is the task of the step *A logistic regression* of the roadmap.
 
 ## What this taught narry
 
-Nothing changes in `src/`. The lessons are filed in the steps of the [roadmap](../../roadmap/) that need them:
+Nothing changes in `src/`, the code of the library. The lessons are filed in the steps of the [roadmap](../../roadmap/) that need them:
 
-1. **`w -= step` stops on a backend that cannot be written to**, and it is the first way anyone would write a step. `w = w - step` runs everywhere. An
+1. **`w -= step` stops on a backend that cannot be written to**, such as the tape, and it is the first way anyone would write a step. `w = w - step` runs everywhere, and the check uses it on the tape. An
    optimiser that should run on any backend has to be written that way. It is in the step *An optimiser*.
 2. **The loss needs `logaddexp`.** The textbook's formula gives `nan` in an ordinary fit. It is in the step *A logistic regression*.
 3. **Points that can be parted have no answer to compare**, unless there is a penalty. Two correct programs may differ there as much as they like. It is
    in the same step, for the choice of its tests.
 4. **The names are the ones you guess.** `stack`, `tile`, `linspace`, `logaddexp(0.0, z)` with a plain number: written as in NumPy, and right the first time. One
-   was not: `stack([a, b])` takes the brackets alone, `asarray([1.0, 2.0])` wants `@[1.0, 2.0]`. It is in the step that gathers what the phase found awkward.
+   was not: `stack([a, b])` takes the brackets alone, `asarray([1.0, 2.0])` wants `@[1.0, 2.0]`, where `@` makes a `seq`, Nim's list of any length. It is in the step of the roadmap that gathers what was awkward to write.
 5. **A figure that moves must not replace its own buttons.** A button drawn anew between the finger's down and up is never pressed. Here only the
    picture and the numbers are written again. It is in the [guidelines](../../about-side-quests/) for side quests.
 
 Two side quests are proposed:
 
 - **A step too big.** With steps of 20 the line jumps between two places. With 22 it no longer repeats every second step, and with 25 we saw no pattern in eight. Draw where it lands for
-  every length of step, and see whether the famous picture of order turning into chaos is hiding in a logistic regression.
+  every length of step, and see whether the famous picture of order turning into chaos, the bifurcation diagram of the logistic map, is hiding in a logistic regression.
 - **Let it find its own columns.** We gave the line its squares. A small neural network makes its own columns, and learns them with the same
   walk. Two layers, the gradient worked out by hand, on this board.
 

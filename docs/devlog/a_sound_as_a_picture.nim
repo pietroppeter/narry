@@ -74,12 +74,12 @@ let targetsTable = block:
   rows.join("\n")
 
 nbNote(&"""
-- **A sound becomes a picture in thirteen lines of array code**: cut it into pieces, ask each piece how
+- **A sound becomes a picture in thirteen lines of array code**, written with narry, an array library for Nim with NumPy's functions: cut it into pieces, ask each piece how
   much of each pitch is in it, and stand the answers side by side.
 - **The question is asked by a Fourier transform**, and a fast one is a loop of four lines when it
   works on all the pieces at once. It agrees with NumPy, and the picture with SciPy.
-- **On C it costs {times(togetherC, numpyTogether)} times the same lines in NumPy**, and {times(togetherC, loopsC)} times
-  loops written by hand. In a browser it is {times(togetherJs, loopsJs)} times the loops.
+- **With many pieces at once it is slower than the same lines in NumPy.** Compiled to C, narry takes {times(togetherC, numpyTogether)} times as long as NumPy, and {times(togetherC, loopsC)} times
+  as long as loops written by hand. In a browser it takes {times(togetherJs, loopsJs)} times as long as the loops.
 - **No picture shows everything.** Short pieces know *when* and blur the pitch; long pieces
   know the pitch and blur *when*.
 - **The way back works too**, so a part of the picture can be erased and the rest played.
@@ -141,12 +141,12 @@ The recipe has three steps:
 2. For each piece, find how strong each pitch is in it.
 3. Make each piece a column of the picture.
 
-Step 1 is one line, and step 3 is what an array with two axes is. Step 2 is the Fourier transform.
+Step 1 is two lines of code. Step 3 needs none: the answers for all the pieces are an array with two axes, time and pitch. Step 2 is the Fourier transform.
 
 ## How much of one pitch?
 
 Take a short sound, and suspect that it goes up and down 3 times. Here is a way to test it.
-Go for a walk. Each sample is one step, as long as the sample says. The direction of the steps
+Go for a walk. Each sample is one step, as long as the sample says, and backwards if it is negative. The direction of the steps
 turns steadily, like the hand of a clock, and makes 3 full turns by the end of the sound.
 **How far from the start do you end up?**
 """
@@ -183,8 +183,10 @@ picture. There is a famous way out.
 Take the samples at even places as a sound of their own, and those at odd places as another. If somebody gave us
 the transforms of these two half sounds, we could put together the whole one with a single turn and a sum
 for each number. The walk of the whole sound is the walk over the even places plus the walk over the odd ones, which starts one
-step later and so needs a small turn. For the second half of the answers the small turn points the other way,
-and the sum becomes a difference:
+step later and so needs a small turn.
+
+Each half sound has only half as many answers, 256 for our 512, so each of them is used twice: for `k` turns and for `k + 256` turns. Among the even places nothing changes: from one of them to the next, 256 extra turns in 512 samples add
+exactly one whole turn, so every step has the same direction as before. Only the small turn changes: it goes half a circle further and points the other way, so for the second half of the answers the sum becomes a difference:
 """
 nbText: code("fourierInHalves")
 
@@ -210,8 +212,8 @@ twos, twos into fours. Then every join of the same size, in every piece of the s
 nbText: code("fourier")
 
 nbText: """
-Three axes keep the count: the signals, the answers found so far, and the short sounds still to be joined. Each turn doubles
-the second and halves the third:
+Three axes keep the count: the signals, the answers found so far, and the short sounds still to be joined. Each round of the loop doubles
+the second and halves the third. These are the shapes for the first picture, which has 126 pieces of 512 samples:
 """
 nbCode:
   var shape = @[126, 1, 512]
@@ -235,7 +237,7 @@ nbText: """
 table of places, a row for each piece, and `sound[table]` reads them all.
 
 `hann` is a hill. A piece cut with a knife begins and ends suddenly, and a sudden edge sounds like a click, which has a little of every pitch.
-So each piece is faded in and out. Here is a tone of 507 hertz, and how much of it shows up at 1562 hertz, where there is nothing:
+So each piece is faded in and out. That makes every pitch weaker by the same factor, and `spectrogram` makes up for it when it divides by the sum of the hill. Here is a tone of 507 hertz, and how much of it shows up at 1562 hertz, where there is nothing:
 """
 nbCode:
   let tone = sin(2.0 * pi * 507 * arange(512) / 8000)
@@ -258,7 +260,7 @@ nbSvg(picture(spectrogram(padded(theTune(), 512), 512, hop), 2000, seconds, rate
 nbText: """
 The faint lines are the surprise. The first long note, at 262 hertz, has a faint copy at 786 and another at 1310. Nobody
 put them there on purpose. The notes of this tune are *triangle waves*, straight lines up and down, and a straight
-line is not one pure wave. It is a sum of them, at 3, 5, 7 times the pitch, each weaker:
+line is not one pure wave. It is a sum of them, at 3, 5, 7 times the pitch, each weaker. The even multiples are missing because the second half of a triangle wave is its first half upside down, and a wave of 2 or 4 times the pitch is the same in both halves:
 """
 nbCode:
   let t = arange(512) / 8000
@@ -295,7 +297,7 @@ A picture can be sharp in time or in pitch, and the price of one is paid with th
 In 1946 W. Koenig, H. K. Dunn and L. Y. Lacy of Bell Laboratories described the **sound spectrograph**, a machine that
 drew these pictures without a computer. It kept the last 2.4 seconds of a sound on a loop of magnetic tape, and played the loop
 about 200 times. Each time a filter let through one narrow band of pitches, and a needle drew one line on a drum of
-paper that turned with the tape, darker where more came through. Next time round, the filter listened a little higher.
+paper that turned with the tape, darker where more came through. Before the next round, the machine moved the band a little higher.
 
 So it filled the picture row by row, one pitch for all the time. Ours comes column by column, one piece of time for
 all the pitches. The array is the same.
@@ -303,7 +305,7 @@ all the pitches. The array is the same.
 Before that, their colleagues had cut such results out as profiles and stacked them into solid models. The paper explains why shades of
 grey won: a model is "hardly a practical method for everyday needs", and is hard to show on a flat page.
 
-They met the same choice, too. The machine had two filters, 45 and 300 hertz wide, and the pictures of a wood thrush need both:
+They too had to choose between sharp in time and sharp in pitch. The machine had two filters, 45 and 300 hertz wide, and the pictures of a wood thrush need both:
 the bird sings a steady note and a very fast trill at once, and the narrow filter blurs the trill almost completely.
 
 ## The tone that turns back
@@ -354,16 +356,19 @@ nbCode:
 
 nbText: &"""
 The three transforms are compared with each other and with plain loops, on random signals of 1 to 256 samples, and one signal with
-`np.fft.fft`. The three pictures of the tune are compared with `scipy.signal.stft`, on a summary of each: the strongest pitch of every eighth piece, and the total over
-time of about thirty pitches. In the middle of each short note, the strongest pitch must be the one the tune was written with.
+`np.fft.fft`. The three pictures of the tune are compared with `scipy.signal.stft`, on a summary of each: the strength of the strongest pitch in every eighth piece, and the total over
+time of 17 pitches. In the middle of each short note, the strongest pitch must be the one the tune was written with. *The tape* at the end of the line is a second backend of narry, another way to run the same program:
+it records the operations and runs them when the numbers are read. `fourier` must give the same numbers there.
 
-| target | |
+The same check gave the same answer on the three targets of narry. The library compiles with two compilers, Nim and Nimony, and Nim can also write JavaScript:
+
+| Target | Answer |
 |---|---|
 {targetsTable}
 
 ## What it costs
 
-125 pieces of {n} samples, nanoseconds for each number, on C:
+We timed the transform of 125 pieces of {n} samples, compiled to C. The bars are nanoseconds for each number, so the shortest is the fastest:
 """
 
 nbSvg(barChart(@[
@@ -374,31 +379,31 @@ nbSvg(barChart(@[
   Bar(name: "calling itself, narry", value: halvesC, colour: 2)],
   "nanoseconds a number, 125 signals of 512, on C",
   "Bar chart: the Fourier transform by loops, by NumPy and by narry, in nanoseconds a number"),
-  &"**One transform, five ways.** The definition does not fit: it takes {ns(definitionC)}. The version asked is {numpyName}.")
+  &"**One transform, five ways.** The definition does not fit: it takes {ns(definitionC)}. The version timed is {numpyName}.")
 
 nbText: &"""
 - **Halving is worth {times(definitionC, togetherC)} times**, and more for longer pieces.
-- **The same lines take {ns(togetherC)} ns in narry and {ns(numpyTogether)} in NumPy.** Each turn of the loop makes eight new
-  arrays, in both. On one signal alone narry is ahead: {ns(aloneC)} against {ns(aloneNumpy)}, probably because its small arrays cost less.
-- **Loops over two seqs of floats take {ns(loopsC)}**, near NumPy's own {ns(numpyOwn)}, which is written in C++ and handles any length. That is
-  the way to write the library's.
-- **In a browser** the array version takes {ns(togetherJs)} ns and the loops {ns(loopsJs)}. A picture above is a fraction of a second
+- **The same lines take {ns(togetherC)} ns in narry and {ns(numpyTogether)} in NumPy.** Each round of the loop makes eight new
+  arrays, in both. On one signal alone narry is ahead: {ns(aloneC)} against {ns(aloneNumpy)}, probably because making a small array takes less time in narry than in NumPy.
+- **Loops over two seqs of floats take {ns(loopsC)}.** A seq is Nim's list: one holds the real parts, the other the imaginary parts. That is near NumPy's own transform, which is written in C++, handles any length and takes {ns(numpyOwn)}. narry has no Fourier transform of its own yet:
+  `fourier` is a program written with it. Loops are the way to write the one that the library will have.
+- **In a browser** the array version takes {ns(togetherJs)} ns and the loops {ns(loopsJs)}. A picture above takes a fraction of a second
   either way.
 
 ## What was awkward, and what held
 
-**An array made on the way lives somewhere.** `fourier` first failed on the tape, the backend that records and runs later: "multiply of an array on the
+**An array made on the way lives somewhere.** Every array of narry belongs to a backend, the part of the library that stores its numbers and computes with them. `fourier` first failed on the tape: "multiply of an array on the
 backend tape and one on cpu". The small turns came from `arange(found)`, which makes an array on the default backend. It now says
 `arange(found, backend = x.backend)`. Any function that makes an array of its own needs that, and nothing says so until somebody tries.
 
-**The tape again.** One signal of {tapeLast[0]} samples takes it {ns(parseFloat(tapeLast[1]))} ms, and each doubling takes {ns(tapeGrows)} times as long, where the fast
-transform should take little more than twice. Each turn uses its array four times, and the tape copies all it recorded at each use. It is the growth that
-[Game of Life](../game-of-life-on-an-array/) found, and the step *No temporaries* has it in its plan.
+**The tape again.** We also timed `fourier` on the tape, to see what recording costs. One signal of {tapeLast[0]} samples takes it {ns(parseFloat(tapeLast[1]))} ms, and each doubling takes {ns(tapeGrows)} times as long, where the fast
+transform should take little more than twice. Each round of the loop uses its array four times, and an array on the tape carries the list of all the operations that led to it. An operation on two arrays copies both lists, so the list grows about four times longer in each round. It is the growth that
+[Game of Life](../game-of-life-on-an-array/) found, and *No temporaries*, a planned step of narry's [roadmap](../../roadmap/), has it in its plan.
 
 **Two seqs of complex numbers cannot be compared on Nimony.** `a == b` does not compile there, because the comparison of two numbers is a `proc`
-and Nimony wants a `func` inside a seq's `==`. One word in the library fixes it.
+and Nimony wants a `func`, a procedure without side effects, inside a seq's `==`. One word in the library fixes it.
 
-What held: complex arrays, in their first use by a program that is not their test. `conj`, `real`, a real array times a complex
+What held, with nothing to work around: complex arrays, in their first use by a program that is not their test. `conj`, `real`, a real array times a complex
 one, a complex array times bools: all as one would type them. So did steps of two in the brackets, and a table of places between them.
 
 ## What was checked, and what was not
@@ -406,17 +411,17 @@ one, a complex array times bools: all as one would type them. So did steps of tw
 - Checked: the values, as above, on the three targets. Timings once, on {machine}.
 - The buttons were pressed in a desktop Chromium at the size of a phone. The sounds were not listened to by a person: their pictures and their samples were
   checked.
-- `fourier` works for lengths that are powers of two, and says nothing when the length is another. It is a toy in this post's folder, and is not part of the library.
+- `fourier` works for lengths that are powers of two. For another length it gives a wrong answer without a word (3, 6, 12) or an error about shapes that does not name the cause (5, 7). It is a toy in this post's folder, and is not part of the library.
 
 ## What this taught narry
 
 Nothing changes in `src/`. The lessons are filed in the [roadmap](../../roadmap/) or carried out:
 
-1. **Fourier transforms** gets its numbers and its tests: loops on two seqs of floats, {ns(loopsC)} ns a number against {ns(numpyOwn)} for NumPy;
+1. **Fourier transforms**, the step that will add them to the library, gets its numbers and its tests from here: loops on two seqs of floats, {ns(loopsC)} ns a number against {ns(numpyOwn)} for NumPy;
    many signals in one call, along an axis; and `check.nim` here, where the definition, the way back and the loops check each other.
 2. **The first piece of SciPy.** The spectrogram and the way back are what `scipy.signal` calls a short-time Fourier transform. They are about twenty lines here, and
-   need only `fft` and arrays between brackets. It is a candidate for the phase that uses the library.
-3. **`==` on complex numbers** should be a `func`: filed with the Fourier transforms, and a row in [Nim 2 and Nimony](../../two-compilers/).
+   need only `fft` and arrays between brackets. It is a candidate for a later phase of the roadmap, the one in which programs are written with narry.
+3. **`==` on complex numbers** should be a `func`. This is now part of the planned step on Fourier transforms, and a row in the table of [Nim 2 and Nimony](../../two-compilers/), the page on how the two compilers differ.
 4. **A function that makes an array asks its argument for the backend.** The [User guide](../../guide/) says so now.
 
 Two side quests are proposed:

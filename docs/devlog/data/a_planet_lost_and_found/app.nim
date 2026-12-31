@@ -74,7 +74,7 @@ proc off*(b: Board): float {.raises: ArrayError.} =
   toFloat(hypot(asarray(across), s.lat - b.there.lat)[0])
 
 proc facts*(b: Board): string {.raises: ArrayError.} =
-  let moved = if b.moved < 0: "none moved" else: names[b.moved] & " moved by <b>" & $int(abs(b.by) + 0.5) & "″</b>"
+  let moved = if b.moved < 0: "no sighting moved" else: names[b.moved] & " moved by <b>" & $int(abs(b.by) + 0.5) & "″</b>"
   "<span>" & moved & "</span> <span>December: off by <b>" & formatFloat(b.off, ffDecimal, 1) & "°</b></span>"
 
 proc bentStrip*(b: Board): string =

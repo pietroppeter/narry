@@ -29,11 +29,11 @@ let targets = block:
   rows
 
 nbNote(&"""
-- **One number is enough for a town.** Number 7 has {t.homes.size} houses, {t.trees.size.size} firs and a lake. Your browser builds it, and any other number, with narry.
-- **Seven trades, seven kinds of array work**: waves, chance, a stack of matrix products, cheapest ways, a crowd that keeps together, light added up, and a comparison. Most have a
-  counterpart in SciPy or scikit-learn, linked below.
+- **One number is enough for a town.** Number 7 has {t.homes.size} houses, {t.trees.size.size} firs and a lake. Your browser builds it, and any other number, with narry, our array library for Nim.
+- **Seven trades, seven kinds of array work**: random waves make the hills, draws by chance place the houses, a stack of matrix products turns them, a search for the cheapest ways gives the paths, a draw that favours some places keeps the firs together, a sum
+  over all lamps lights the town, and a comparison lays the snow. Two of them have a counterpart in SciPy, linked below.
 - **To turn the town is one matrix product**, {corners} corners by a table of 3 by 3.
-- **Two gaps of the Array API standard showed up again**: counting into bins, and a border around a table. Nothing changes in `src/`.
+- **Two gaps of the Array API standard**, the list of functions that narry shares with NumPy and other array libraries, **showed up again**: counting into bins, and a border around a table. Nothing changes in `src/`, the library itself.
 """, nkDone, "What was found")
 
 nbText: """
@@ -69,17 +69,17 @@ nbInteractive("trades", inWords(), """
 """)
 
 nbText: """
-Each trade gets a section below, with its code. The land is a square table of 73 by 73 heights, one for each post a surveyor would drive into the ground. It ends up round because the square is pushed into a circle first, with a formula
+Each trade gets a section below, with its code. The land is a square table of 73 by 73 heights, one for each post a surveyor would drive into the ground. It ends up round because, before there are any heights, the posts are moved from a square into a circle, with a formula
 Philip Nowell published in 2005: every row and column bends a little, and the four edges become the rim.
 
 ### The surveyor: hills are waves
 
-Take a table of random numbers. It looks like gravel. Now take it apart into waves, as a sound is taken apart into notes: long ones that cross the whole land, short ones that go up and down between two posts. In gravel all of them are equally strong.
+Take a table of random numbers. It looks like gravel. Now take it apart into waves, as a sound is taken apart into notes: long ones that cross the whole land, short ones that go up and down between two posts. The numbers of the gravel have nothing to do with each other, and then all the waves are about equally strong.
 Make each wave weaker the shorter it is, put them together again, and the gravel has become hills.
 """ & codeOf("land.nim", "waves") & """
 
 `rfftn` takes apart and `irfftn` puts together. The mountains, the lake (the lowest tenth of the land, which `sort` finds) and the places where firs grow all start here. How fast the waves weaken decides
-how rough the land is, and that has a [side quest of its own](../../side-quests/) waiting, *Mountains from noise*.
+how rough the land is, and that has a [side quest of its own](../../side-quests/) waiting, *Mountains from noise*. (A side quest is a post beside the main work, often something playful made with narry, like this one.)
 
 ### The council: a wish, and chance
 
@@ -113,7 +113,7 @@ The {t.trees.size.size} firs and the {t.lamps.size.size} lamps go through the sa
 
 On Sunday everyone goes to church, and takes the way that costs least: short, not steep, and not across the lake or through a neighbour's house. Where many people pass, the snow is worn. That is how the paths of this town are made. Nobody drew them.
 
-The trick is to ask the question from the other end. The church is 0 minutes from the church. Everybody else asks their eight neighbours: how long is it from you, and how long from me to you? They keep the best answer, and ask again:
+The trick is to ask the question from the other end. The church is 0 minutes from the church. Everybody else asks their eight neighbours: how long is it from you, and how long from me to you? They keep the best answer, and ask again. At first nobody but the church knows an answer, so the others start with a very long time, 99 in this small example:
 """
 
 nbCode:
@@ -140,31 +140,31 @@ Our walkers ignore each other. Real ones prefer to step where others have steppe
 
 ### The forester, and the digger
 
-Firs like slopes, company, and distance from doorsteps. *Company* is a second table of waves: where it is high, the woods are dense. It is `choice` again, 190 places at once.
+Firs like slopes, company, and distance from doorsteps. *Company* is a second random table, made of waves as the hills are. Where it is high, a fir is more likely to be drawn, and high places lie together, so the firs do too. The draw is `choice` again, 190 places at once.
 
-One trade is not in the figure. Before anything was built, a digger made the land flat under every house. For that each post must know which house it is nearest to, a table with a row for each house, and `argmin` down it:
+One trade is not in the figure. Before anything was built, a digger made the land flat under every house. For that each post must know which house it is nearest to. The program computes how far every post is from the plot of every house, the church included, and `argmin` picks the nearest one for each post. `rise` goes smoothly from 0 to 1, so the flat place runs out gently into the land around it:
 """ & codeOf("town.nim", "levelled") & """
 
 Every place assigned to its nearest centre is also a step of k-means, one of the best known ways to [find groups in a table](https://scikit-learn.org/stable/modules/clustering.html#k-means).
 
 ### The lamplighter: add everything up
 
-There is a lamp at the busiest place on the paths, then at the next busiest that is not yet near a lamp. How bright is a tile? Every lamp gives it light, less the farther it is: twice as far, a quarter. So put every face beside every lamp, and add up:
+There is a lamp at the busiest place on the paths, then at the next busiest that is not yet near a lamp. The town is made of *faces* with four corners, such as a tile of the ground or a wall of a house. How bright is a tile? Every lamp gives it light, less the farther it is: twice as far, a quarter. So put every face beside every lamp, and add up:
 """ & codeOf("view.nim", "glowing") & """
 
 This is broadcasting: a column of places against a row of lamps gives a table of all pairs, and nobody writes a loop. The pull of stars on each other and the sound of many loudspeakers in a room are sums of the same shape. (The lamps have no shadows. That
 would be a longer story.)
 
-The sun does have shadows. Each post walks towards the sun, step by step, and looks for something that stands higher than the ray.
+The sun does have shadows. For each post the program follows the ray of light back towards the sun, one step at a time. If the land, a building or a fir there stands higher than the ray, the post is in the shadow.
 
 ### The weather: what looks up turns white
 
-Every face has a direction it looks in. Snow stays on a roof, slides off a wall, and does not stay long on a cliff. So the amount of snow is a comparison with how much the face looks up. Slide the snow in the first figure slowly, and it begins on the mountains, where it
-is colder.
+Every face has a direction it looks in. Snow stays on a roof, slides off a wall, and does not stay long on a cliff. So the amount of snow is a comparison with how much the face looks up. The height of the face counts a little too, because it is colder up there: slide the snow in the first figure slowly, and it begins on
+the mountains.
 
 ## The painter: turning is multiplying
 
-One trade is left, the one that shows it to you. A finger on the picture gives an angle, and the angle gives a table: one turn around the town, one turn down towards it, multiplied into a single table of 3 by 3.
+One more trade comes after the seven: the painter, who shows you the town. A finger on the picture gives an angle, and the angle gives a table: one turn around the town, one turn down towards it, multiplied into a single table of 3 by 3. The town's own `eye(0.7, 0.52)` makes that table, for somebody who has gone 0.7 radians around the town and looks down at it at an angle of 0.52. narry's `eye(3)` is the same as NumPy's:
 """
 
 nbCode:
@@ -173,7 +173,7 @@ nbCode:
   echo all(abs(table ∙ table.T - eye(3)) < 1e-12)
 
 nbText: &"""
-The last line says that the table times itself, flipped over its diagonal, is the table that changes nothing. That is what makes it a turn: no house gets longer or crooked on the way.
+The last line says that the table times its own transpose, which is the table flipped over its diagonal, is the table that changes nothing. Each number in that product is one row of the table times another. A row times itself gives 1, so the direction it stands for keeps its length. Two different rows give 0, so their directions stay at right angles. That is what makes it a turn: no house gets longer or crooked on the way.
 
 All {corners} corners go through this table at once. Dividing by how far away they are makes far things small, which is all there is to perspective. The faces that look away from you are dropped, and `argsort` puts the others in order, the far ones first, so that near
 things are painted over them:
@@ -181,23 +181,25 @@ things are painted over them:
 
 This runs again for every step of your finger. There is no 3D library here, only narry and the browser's plain canvas. A library such as three.js would hand the same table to the graphics card, which turns the corners and paints the faces far faster, and could give the lamps their shadows.
 
+This is how long each part takes when Nim compiles the program to C, and to JavaScript, which is what your browser runs:
+
 | | build a town | light it | turn it |
 |---|---:|---:|---:|
 | C | {took("c", "build")} ms | {took("c", "light")} ms | {took("c", "turn")} ms |
 | JavaScript | {took("js", "build")} ms | {took("js", "light")} ms | {took("js", "turn")} ms |
 
-Measured on {speed["machine"].getStr}, JavaScript in Node {speed["node"].getStr}, without the drawing itself. Filling {toInts(seen(s, 0.3).order).len} polygons on the canvas comes on top: a whole step of a turn took about 37 ms in a Chromium without a graphics card, so most of the time is paint.
+Measured on {speed["machine"].getStr}, JavaScript in Node {speed["node"].getStr}, without the drawing itself. Filling the polygons on the canvas comes on top, {toInts(seen(s, 0.3).order).len} of them at the angle the first figure starts with, once the faces that look away are dropped: a whole step of a turn took about 37 ms in a Chromium without a graphics card, so most of the time is paint.
 
 ## Is it right?
 
-A town cannot be compared with NumPy's, but some things must hold in every town: no house in the lake, no two on one plot, everybody reaches the church, each step comes nearer to it, and turning changes no length. `check.nim` runs again when this page is built:
+We usually check narry by comparing its answers with NumPy's. NumPy has no town to compare this one with, but some things must hold in every town: no house in the lake, no two on one plot, everybody reaches the church, each step comes nearer to it, and turning changes no length. `check.nim` runs again when this page is built:
 """
 
 nbCode:
   for number in 7 .. 9: echo checkTown(number)
 
 nbText: &"""
-The three compilers also agree on where the church stands, where the first people settled and which posts are in the lake:
+The three ways to compile the program, to C, to JavaScript, and with Nimony, the new Nim compiler, also agree on where the church stands, where the first people settled and how many posts are in the lake:
 
 | target | |
 |---|---|
@@ -209,27 +211,27 @@ The three compilers also agree on where the church stands, where the first peopl
 
 Nothing changes in `src/`. The town used waves, random draws, stacks of matrices, brackets with arrays, sorting and reductions together, and nothing gave a wrong answer.
 
-1. **Counting into bins is missing, again.** Two walkers on one post must count twice, and `passed[places] += 1` counts them once, as in NumPy. NumPy has `add.at` and `bincount` for this; the standard has neither. `uniqueCounts` is the way around, a sort for every
-   step. Added to the item on the [Upstream debt](../../upstream/) page.
-2. **A border around a table is missing, again.** The walkers and the shadows both look over the edge of the land, and both write the land into a larger table first. That item has its evidence now too.
-3. **Size 0 is a good way to hide something.** A trade that has not come yet has all its things there, at size 0. No list changes its length, and the program needs no `if`.
+1. **Counting into bins is missing, again.** Two walkers on one post must count twice, and `passed[places] += 1` counts them once, as in NumPy: it reads the numbers at all the places, adds 1 to each, and writes them back, so the second walker writes the same number as the first. NumPy has `add.at` and `bincount` for this; the standard has neither. `uniqueCounts` is the way around, a sort for every
+   step. We added this town to the item on the page [Upstream debt](../../upstream/), our list of what other projects could take from narry or add.
+2. **A border around a table is missing, again.** The walkers and the shadows both look over the edge of the land, and both write the land into a larger table first. The item about borders on that page names this town now too.
+3. **Size 0 is a good way to hide something.** In the figure with the seven trades, a trade that has not come yet has all its things there, at size 0. No list changes its length, so the code that puts the town together needs no special case for a town without lamps.
 4. **An object filled in step by step does not compile on Nimony**, where an array that is not there yet is an error. The first version of `buildTown` handed a half-empty town from trade to trade. Now each trade gives back what it made, and the program reads better.
 
 ### Whose hand builds the town?
 
-Pietro looked at the first pictures and thought of [Townscaper](https://www.townscapergame.com/), Oskar Stålberg's toy, first released in 2020. It is a good comparison, because it turns this town around. Here a number decides everything, and the reader looks at it from all sides. There the player adds
+Pietro, who started this project, looked at the first pictures and thought of [Townscaper](https://www.townscapergame.com/), Oskar Stålberg's toy, first released in 2020. It is a good comparison, because it works the other way round. Here a number decides everything, and the reader looks at it from all sides. There the player adds
 or removes a block and picks its colour, and the program finds the roofs, gardens and stairs that fit it to its neighbours.
 
 [Tommy Thompson's account](https://www.gamedeveloper.com/game-platforms/how-townscaper-works-a-story-four-games-in-the-making), with an interview of Stålberg, says how. Three ideas from his earlier work come together:
 
 - **The ground is a grid that is not square.** A grid of hexagons is cut into shapes of four sides, those are cut again, and some of the points are moved. So the streets bend, as old streets do.
 - **A rule says which pieces may stand beside each other.** The method is called wave function collapse. At first every place could hold any piece, and each piece that is placed rules out others around it, as a number does in a sudoku.
-- **A piece is a corner of a building**, not a whole block, so it can be bent to fit a crooked place.
+- **A piece is a corner of a building**, not a whole block. The places of such a grid differ in shape, and it is easier to put corners together so that they fit one.
 
 The second idea is array work too. For each place, a row of true and false says which pieces are still possible, and the news of a choice spreads from neighbour to neighbour, as the walk to church did above. Townscaper does it again at every press, so a large town takes
-longer to finish its details. And when no piece fits, it leaves the gap and carries on: Stålberg points to steel supports that hang loose.
+longer to finish its details. And when no piece fits, it says nothing and carries on: Stålberg's example is steel supports that hang loose, not properly connected to anything.
 
-So the one side quest proposed here is **A town that grows under a finger**.
+So the one side quest proposed here is **A town that grows under a finger**, which the reader builds by pressing.
 
 ## Sources
 

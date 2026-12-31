@@ -95,30 +95,32 @@ let areaTable = block:
   rows.join("\n")
 
 nbText: """
-The roadmap asks for the Mandelbrot set "computed without a loop over pixels, as NumPy
+The roadmap of narry, our array library for Nim, asks for the Mandelbrot set "computed without a loop over pixels, as NumPy
 tutorials do it, and what it costs". It is a good test for a young library, because it is
 made of broadcasting, and because it wants two things narry does not have yet: complex
-numbers, and a mask between the brackets.
+numbers, and a mask between the brackets, which is an array of bools that picks items, as in NumPy's `z[near]`.
 """
 
 nbNote(&"""
 - **The set is two lines of array code**, repeated. A row of numbers and a column of numbers
-  become a picture by broadcasting. The same file runs on Nim, with `nim js` and on Nimony.
-- **It needs no mask.** A point that leaves runs off to infinity, and the comparison is
-  false for it from then on, also when it has become "not a number".
+  become a picture by broadcasting. The same file runs on narry's three targets: Nim to C, Nim to JavaScript
+  (`nim js`), and Nimony, the new Nim compiler.
+- **It needs no mask.** We count how long the number of each point stays within 2 of the origin. A number that goes
+  farther runs off to infinity, and the comparison with 2 is false for it from then on, also when it has become "not a number".
 - **It costs {times(libraryC, loopsC)} times plain loops on C**, {ns(libraryC)} ns a point
   against {ns(loopsC)}. A factor of {times(loopsAllC, loopsC)} is work that a loop skips, because it stops
   when a point has left; the other {times(libraryC, loopsAllC)} is the price of doing it array by array.
-  **In a browser it is {times(libraryJs, loopsJs)} times.**
+  **In a browser narry takes {times(libraryJs, loopsJs)} times as long as the same loops there.**
 - **NumPy, doing the same operations, takes {ns(numpyReals)} ns**, and {ns(numpyComplex)} with complex
-  numbers: a complex dtype makes it {times(numpyReals, numpyComplex)} times faster there, besides being easier to read.
+  numbers, which need five operations a turn in place of {operations}: a complex dtype makes it {times(numpyReals, numpyComplex)} times faster there, besides being easier to read.
 """, nkDone, "What was found")
 
 nbText: """
 ## Tap it
 
 Each frame of this picture is one turn of the computation, done by narry in your browser
-on an array of 105 by 140 points. Purple points have not left yet. The others are grey,
+on an array of 105 by 140 points. A turn applies the rule of the next section once to every point, and a point
+leaves when its number gets farther than 2 from the origin. Purple points have not left yet. The others are grey,
 darker the longer they stayed.
 """
 
@@ -176,7 +178,7 @@ up, `ci`. Adding two points adds the two parts. Multiplying a point by itself is
 - up: `2 * zr * zi`
 
 and that is all we need to know. One fact makes it computable: once `z` is farther than 2
-from the origin, it never comes back. So for each point we count the turns it stays within
+from the origin, it never comes back, because multiplying it by itself then takes it farther out than adding `c` can bring it back. So for each point we count the turns it stays within
 2, up to a limit. A point that stays for all of them is taken to be in the set.
 
 ## A row and a column
@@ -244,7 +246,7 @@ turns settle into a cycle, and at the size of a character they make nearly the s
 stay. Benoit Mandelbrot's finer pictures, at IBM, are of 1980.
 
 Ours has a star where a point stayed 50 turns. A character is twice
-as tall as it is wide, so the brackets take every second row, `0 .. ^1|2`:
+as tall as it is wide, so the brackets take every second row: `0 .. ^1|2` goes from the first to the last in steps of 2.
 """
 
 nbCode:
@@ -288,8 +290,9 @@ nbText: &"""
 ## Is it right?
 
 `check.nim` compares every count with plain loops, on four windows of 61 by 80 points: the
-whole set, two close views, and a place where every point leaves. It runs again when this
-page is built:
+whole set, two close views, and a place where every point leaves. Its line also names three smaller checks: the same counts on *the tape*,
+narry's second backend, which appears again below; five points whose counts are known, such as 0, which stays for ever; and *the mirror*,
+that the set is the same above and below the middle. The file runs again when this page is built:
 """
 
 nbCode:
@@ -310,13 +313,13 @@ points that stayed, times the area of one point. On a window of
 |---:|---:|
 {areaTable}
 
-Each limit gives a little too much, because some points leave later. Nobody has an exact
+Each limit gives too much, because some points leave later, and the higher the limit, the smaller the excess. Nobody has an exact
 formula for the area; the estimates that count points with far more care than this say
 [1.506592](https://oeis.org/A098403), to six decimals.
 
 ## What it costs
 
-The whole set, 50 turns, 300 by 400 points. Nanoseconds a point, for the whole picture:
+The whole set, 50 turns, 300 by 400 points. The bars are the time of the whole picture divided by its points, in nanoseconds:
 """
 
 nbSvg(barChart(@[
@@ -327,10 +330,10 @@ nbSvg(barChart(@[
   Bar(name: "narry, two real arrays", value: libraryC, colour: 2)],
   "nanoseconds a point, 50 turns, on C",
   "Bar chart: the Mandelbrot set by loops, by NumPy and by narry, in nanoseconds a point"),
-  &"**The same picture, five ways.** The two in the middle are {numpyName}. narry and *NumPy, two real arrays* do the same {operations} operations a turn.")
+  &"**The same picture, five ways.** The first two bars are plain loops in Nim, the third and the fourth {numpyName}, the last narry. narry and *NumPy, two real arrays* do the same {operations} operations a turn.")
 
 nbText: &"""
-The distance from the first bar to the last has two parts.
+The last bar is {times(libraryC, loopsC)} times the first, for two reasons, and the factors of the two multiply.
 
 **Work that did not need doing: {times(loopsAllC, loopsC)} times.** Most points leave early. A point needs
 {int(round(needed))} turns on average, and the arrays do 50 for each. A loop can say `return`; an
@@ -340,7 +343,8 @@ array operation has no way to skip an item.
 each a walk over all the points that makes a new array. (Ten would do: the two squares are
 computed again in the second line, so that each line can be read alone.) The post
 [What does `a + b * c` cost?](../what-does-a-plus-b-times-c-cost/) found this price on two
-operations. Here the size of the picture shows where it comes from:
+operations. Here the size of the picture hints at where it comes from. The table has nanoseconds a point for 50 turns, and in
+the last column narry's time divided by its {50 * operations} operations:
 
 | points | loops that stop | narry | for each operation |
 |---:|---:|---:|---:|
@@ -350,15 +354,17 @@ operations. Here the size of the picture shows where it comes from:
 | 384 × 512 | {ns(at("C", 384, "loops"))} | {ns(at("C", 384, "narry"))} | {perOperation(384)} |
 | 750 × 1000 | {ns(at("C", 750, "loops"))} | {ns(at("C", 750, "narry"))} | {perOperation(750)} |
 
-The loops cost about the same at every size. An operation of narry costs {perOperation(90)} ns an item on
+The loops cost about the same at every size. An operation of narry has a cost that does not depend on the size, for finding the dtypes and
+the shapes and for making an array: about 140 ns on ten items, in the other post. On 9 by 12 points only 108 points share it, which is
+at least part of why they cost more. On larger pictures an operation costs {perOperation(90)} ns an item on
 ten thousand points and {perOperation(750)} on 750 thousand, though the arithmetic is the same.
-Ten thousand float64 are 86 KB, and a few such arrays fit in the processor's own memory;
-750 thousand are 6 MB each. That is a reading of the numbers and not a profile, and it
-agrees with the other post, where doing the work 1024 items at a time won the time back.
+Ten thousand float64 are 86 KB, and a few such arrays fit in the processor's own memory, its caches, which is much faster than the main one;
+750 thousand are 6 MB each. Both reasons are a reading of the numbers and not a profile. The second agrees with the other post:
+there, on a million items, a toy that ran the operations on blocks of 1024 items, which fit in the caches, was as fast as one loop written by hand.
 
 Alone, on 300 by 400 numbers, a product takes {opNs(op, "multiply")} ns an item, and adding a row or
 a column by broadcasting takes the same as adding a whole array ({opNs(op, "add_row")} and
-{opNs(op, "add_column")} against {opNs(op, "add")}): **broadcasting is free**. The slowest is the
+{opNs(op, "add_column")} against {opNs(op, "add")}): **broadcasting is free**. The slowest operation of a turn is the
 count, bools added to integers, at {opNs(op, "count")}: the bools are first turned into an array of int64.
 
 **In a browser** the loops are as fast as on C, and narry takes {times(libraryJs, loopsJs)} times as
@@ -366,7 +372,7 @@ long: {ns(libraryJs)} ns a point against {ns(loopsJs)}. One product takes {opNs(
 
 ## Letting the points go
 
-The first of the two parts can be won back without a loop over points. Dan Goodman's idea,
+The first of the two factors can be won back without a loop over points. Dan Goodman's idea,
 told in Nicolas Rougier's book, is to keep in the arrays only the points that have not left.
 In NumPy it is a mask between the brackets: `z = z[near]`. narry has no such thing yet,
 but it has `nonzero`, which says where an array is true, and `take`, which picks items by
@@ -379,11 +385,11 @@ nbFold "`turnsOfTheLiving`, whole":
 nbText: &"""
 Writing the counts back into the picture was the puzzle. NumPy says
 `count[place[gone]] = turn`, a write at a list of places, and that is missing too. The way
-around: keep the places of the points in the order in which they left, and at the end
-**`argsort` of those places** says, for each point of the picture, where its count is. One
-`take` puts everything back. It is correct, and nobody should have to think of it.
+around: keep two lists in the order in which the points left, their places in the picture and their counts. At the end
+**`argsort` of the places** says, for each point of the picture, where in the lists it is. One
+`take` from the counts with those positions puts everything back. It is correct, and nobody should have to think of it.
 
-It wins only when there is much to skip. On 90 by 120 points, on C:
+It wins only when there is much to skip. On 90 by 120 points, on C, in nanoseconds a point:
 
 | turns | all the points | only the living | loops that stop |
 |---:|---:|---:|---:|
@@ -394,24 +400,25 @@ It wins only when there is much to skip. On 90 by 120 points, on C:
 With 50 turns the bookkeeping costs more than it saves. NumPy gains from the same idea at
 once: {ns(numpyLiving)} ns against {ns(numpyComplex)}, on 300 by 400 points, where narry goes from
 {ns(libraryC)} to {ns(at("C", middle, "living"))}. One reason is in the measurements: `nonzero` takes {opNs(op, "nonzero")} ns an
-item, as much as eight products, because it reads the whole array out of its backend,
-and each turn calls it twice.
+item, as much as eight products, because it first reads the whole array out of its backend, the part of narry that holds the numbers and computes with them,
+and a turn in which some point leaves calls it twice.
 
 ## What was missing
 
 **Complex numbers.** The rule is `z * z + c`, and we wrote
-`zr * zr - zi * zi + cr, 2.0 * zr * zi + ci`. It is {operations} operations a turn where complex
-arrays need five, and it is the line where a mistake would hide.
+`zr * zr - zi * zi + cr, 2.0 * zr * zi + ci`. With the count, a turn is {operations} operations. Complex
+arrays need five: a product, a sum, the distance from the origin, a comparison and the count. The line with `zr` and `zi` is also where a mistake would hide.
 
 **A mask between the brackets.** The plain version is shorter without one. The version that
 lets points go needs it twice, to read and to write.
 
 **A write at a list of places.** The `argsort` above stands for it.
 
-**A tape that survives a loop.** On the tape backend, which records and runs later,
+**A tape that survives a loop.** On narry's tape backend, which records the operations and runs them when the numbers are read,
 {lastTape[0]} turns of a picture of 5 by 7 points take {ns(lastTape[2].parseFloat / 1000.0)} seconds when they are read once at
-the end. It is the growth that [Game of Life](../game-of-life-on-an-array/) found: `z` is used
-several times in a turn, and each use copies everything recorded so far.
+the end, and each turn more made the run about three times as long. An earlier post, [Game of Life on an array](../game-of-life-on-an-array/), found the reason:
+each array of the tape carries the list of all the operations that lead to it, and every use of the array copies that list. `z` is used
+several times in a turn, so the list grows several times longer at each turn.
 
 What held: broadcasting, from no axes to two, never needed a word of explanation to the
 library; a bool added to an integer counted; and infinities and `nan` behaved, on the three
@@ -419,36 +426,36 @@ targets, as NumPy's do.
 
 ## What was checked, and what was not
 
-- Checked: every count against the loops on the three targets, and NumPy's four versions
-  against each other. Timings once, on {measured["machine"].getStr}, by `measure.sh`.
+- Checked: every count against the loops on the three targets, and four versions in NumPy
+  against each other: two real arrays, one complex array, the mask of the quickstart, and only the living points. Timings once, on {measured["machine"].getStr}, by `measure.sh`.
 - The pictures of different sizes have the same proportions on purpose. A first run had one
   of 256 by 512 points, which looked slow: a wider window shows more of the set, so its
-  points need more turns. It was the picture, not the power of two.
+  points need more turns. It was the picture, not the power of two (which [can make a walk over an array slow](../are-smaller-strides-faster/) too).
 - Not checked: that memory is the reason an operation costs more on large pictures; how
   much of the time in a browser is new arrays. narry was not timed on Nimony.
 
 ## What this taught narry
 
 Nothing changes in `src/`: a side quest uses the library as it is. What it found is filed in
-the [roadmap](../../roadmap/).
+the [roadmap](../../roadmap/). The first four names in bold are steps of it, planned when this was written.
 
 1. **Complex numbers** has a program waiting for it, and a number to beat: the same picture
    with `z * z + c` should take about half the time of the two real arrays, as it does in NumPy.
 2. **An array between the brackets** should bring the write at a list of places with the
-   mask: `turnsOfTheLiving` is the formula to type both ways, and its `argsort` is the detour
-   to remove.
-3. **Faster loops** gets `nonzero`, at {opNs(op, "nonzero")} ns an item, and the bools counted into integers,
-   at {opNs(op, "count")}.
-4. **No temporaries** gets its best example yet: {operations} operations in a chain, {perOperation(90)} ns each when
-   the arrays are small and {perOperation(750)} when they are large.
+   mask. `turnsOfTheLiving` is a program to type in each of the proposed spellings, to compare them, and its `argsort` is the
+   detour to remove.
+3. **Faster loops** gets two operations to look at: `nonzero`, at {opNs(op, "nonzero")} ns an item, and the bools counted into integers,
+   at {opNs(op, "count")}. A product takes {opNs(op, "multiply")}.
+4. **No temporaries**, which is about not making a new array for each operation, gets its best example yet: {operations} operations
+   in a chain, {perOperation(90)} ns an item for each on 90 by 120 points and {perOperation(750)} on 750 by 1000.
 5. **For the side quests**: when the work depends on the numbers, a timing at several sizes
    must keep the same picture. The [guidelines](../../about-side-quests/) say so now.
 
 Three side quests are proposed:
 
 - **The paths of the points that leave.** Mark every place `z` passes through on its way
-  out, and the marks make another picture, known as the Buddhabrot. It counts many visits to one
-  place, which a write at a list of places does not do.
+  out, and the marks make another picture, known as the Buddhabrot. It has to count every visit to a
+  place. A write at a list of places does not: when a place is in the list twice, the second write replaces the first.
 - **Newton's fractal.** Which root of an equation does each point of the plane fall into? A few
   lines once there are complex numbers, and a first use of them.
 - **How deep can a picture go?** Zoom until two neighbouring points are the same float64, and

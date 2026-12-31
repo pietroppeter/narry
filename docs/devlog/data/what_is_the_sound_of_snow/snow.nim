@@ -98,7 +98,7 @@ type Ring* = object
   radius*, pitch*, q*: Array
 
 proc spring(w, r: Array): Array {.raises: ArrayError.} =
-  ## How stiff the gas of a bubble of r metres is at w radians a second. The part that turns is what it loses by warming the water.
+  ## How stiff the gas of a bubble of r metres is at w radians a second. The imaginary part is what it loses by warming the water.
   let x = 2.08e-5 / (w * r * r)                      # how far heat goes in the gas during a swing, beside the bubble
   let s = sqrt(0.5 / x) * (1.0 + 1'j)
   let coth = (1.0 + exp(-2.0 * s)) / (1.0 - exp(-2.0 * s))

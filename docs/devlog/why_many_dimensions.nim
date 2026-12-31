@@ -1,4 +1,4 @@
-## devlog: 24 Dec 2026 G side.3 | Why so many dimensions? | A grey picture has two axes. Colour adds a third, a clip a fourth, a batch of clips a fifth. Each axis arrives because a real thing needs it, and each can be pressed.
+## devlog: 24 Dec 2026 G side.3 | Why so many dimensions? | A grey picture has two axes. Colour adds a third, a clip a fourth, a batch of clips a fifth. Each axis arrives because a real thing needs it, and figures with buttons let you step along most of them.
 ## kind: side
 import std/[strutils, strformat, os]
 import nimib
@@ -67,8 +67,9 @@ nbNote(&"""
   moments by slices by heights by places. The weather of the Earth is the same array, larger.
 - **A page has two directions, so a drawing has to spend the other axes on something else**:
   grids side by side, lines of grids, colour, time, a loudspeaker. One rule of
-  {part("../../../../src/narry/draw.nim", "proc drawGrid").splitLines.len} lines draws every figure of this post
-  (since the step [A standard way to draw an array](../a-standard-way-to-draw-an-array/), it is the library's).
+  {part("draw_grid_that_day.nim", "proc drawGrid").splitLines.len} lines draws every array of this post except the sound and a single pixel.
+  It was written for this post, and is now part of narry, the array library for Nim that this site is about
+  ([A standard way to draw an array](../a-standard-way-to-draw-an-array/)).
 - **Choosing one step along an axis removes that axis**, and copies nothing. One frame of
   the clip is a picture. One row of the clip, kept through time, is a picture too, and a
   surprising one.
@@ -82,7 +83,7 @@ nbText: """
 
 [Pictures of an array](../pictures-of-an-array/) drew arrays as rows and as tables.
 [Why arrays?](../why-arrays/) kept a weather notebook: three days, four readings a day, a
-table of twelve temperatures. Both stopped at two axes, and a table is easy to believe in.
+table of twelve temperatures. Both stopped at two axes, except for one block of three axes in a figure with buttons. Everybody has used a table, so two axes need no explanation.
 But NumPy's array is called `ndarray`, for *N-dimensional*, and its
 [guide for beginners](https://numpy.org/doc/stable/user/absolute_beginners.html) says a
 three-dimensional array is "like a set of tables, perhaps stacked as though they were
@@ -134,7 +135,7 @@ nbHowMade """
 **2. A button** chooses one step along the axis of the colours, or their mean for the grey:
 """ & codeOf("panels.nim", "sheetPicture") & """
 
-**3. One rule draws every array of this post.** The last two axes are a grid; an axis before them repeats the grid; one before that repeats the line of grids. When the last axis is the colours, it is not laid out: its three numbers are the colour of the tile. That is `draw` of the library, told the names of the axes:
+**3. One rule draws every array of this post except the sound and a single pixel.** The last two axes are a grid; an axis before them repeats the grid; one before that repeats the line of grids. When the last axis is the colours, it is not laid out: its three numbers are the colour of the tile. That is `draw` of the library, told the names of the axes:
 """ & codeOf("draw.nim", "drawNd") & """
 
 **References**
@@ -151,18 +152,20 @@ Three things to see:
    green and blue. Tap the leaf beside it: about `[56, 140, 58]`, mostly green.
 2. In **red** the back is bright and the leaf dark. In **green** it is the other way
    round. Each of these is a table of 120 numbers, a grey picture of its own.
-3. In **grey** the two nearly meet: the mean of 215, 40 and 35 is {grey(colour).at(@[5, 4])}, the mean of the
+3. In **grey** the two nearly meet. The grey of a pixel is the mean of its three colours: the mean of 215, 40 and 35 is {grey(colour).at(@[5, 4])}, the mean of the
    leaf's three numbers is about 84. The difference between a ladybird and a leaf was in
    the third axis.
 
-Seeing one colour alone is the first operation that only makes sense with three axes: one
-step along the last axis, all of the other two. In Python it is `picture[:, :, 0]`. In the
-toy of this post it is `pick`:
+Seeing one colour alone is the first operation here that gives a whole table out of a larger array: one
+step along the last axis, all of the other two. In Python it is `picture[:, :, 0]`. This post
+uses the toy of *Pictures of an array*, a small array type that is not narry, with a few operations added. There it is `pick`:
 
 {code("nd.nim", "proc pick")}
 
-Nothing is copied. The picture is {colour.size} numbers in memory, one row of them:
-red, green, blue of the first pixel, then of the next. The red sheet reads every third.
+Nothing is copied: the answer is a *view*, an array that reads the numbers of another one where they are. The picture is {colour.size} numbers in memory, one row of them:
+red, green, blue of the first pixel, then of the next. The table of the reds, which we call
+the red sheet, reads every third. For each axis, an array keeps a *stride*: how many numbers further on in
+memory the next step along that axis is.
 """
 
 nbCode:
@@ -305,7 +308,8 @@ nbSvg drawNd(Picture(a: batch(), axes: @[clipsAxis] & film.axes, look: lkColour,
 
 nbText: &"""
 The fourth clip cost nothing to make: it is `clip[::-1]`, the first one read from its last
-frame to its first, a view like the ones above.
+frame to its first, a view like the ones above. Then `stack` copies all four clips into one
+new array.
 
 {code("scenes.nim", "proc batch")}
 
@@ -369,8 +373,8 @@ second in two channels, are {thousands(song)} numbers.
 ## The weather in a room: four axes
 
 The notebook of [Why arrays?](../why-arrays/) had the temperature of one place. But air is
-not in one place, and it moves. The oldest picture of why is a room in winter, with a heater
-by one wall and a cold window in the wall across. The air at the heater warms, and warm air
+not in one place, and it moves. A simple picture of why is a room in winter, with a heater
+along one wall and, at one end of the opposite wall, a cold window. The air at the heater warms, and warm air
 is lighter, so it rises. It runs along the ceiling, cools at the window, sinks, and comes
 back along the floor to be warmed again. The air goes round: a *convection cell*.
 
@@ -435,8 +439,8 @@ nbSvg drawNd(air.picture(@[all, 0, 4, all])), "`room[:, 0, 4, :]`, shape (4, 8):
 
 nbText: &"""
 An axis can also be folded away instead of stepped along. The mean of the three slices is
-the room as someone standing at the end of it would feel it: one table for each moment. It
-is the same operation that made the grey picture out of the colour one, along another axis:
+the room seen from the side with its depth folded away, one table for each moment: at each height and place, the mean of the temperatures there in the
+three slices. It is the same operation that made the grey picture out of the colour one, along another axis:
 
 {code("nd.nim", "proc sumAxis")}
 """
@@ -463,21 +467,26 @@ has a name and so does every step.
 
 ## How an array with many axes is drawn
 
-A page has two directions, and so has a screen. Every figure above had to put three, four
-or five axes somewhere. All of them were drawn by one rule:
+A page has two directions, and so has a screen. The figures above had to put three, four
+or five axes somewhere. All of them except the sound and a single pixel were drawn by one rule:
 
 - the **last two** axes are a grid: one goes down, the other across;
 - the axis **before** them repeats the grid, side by side;
 - the axis before that repeats the **line of grids**, one under the other;
 - and under the drawing, in words, which axis went where.
 
-It is the rule NumPy follows when it prints an array, and the "set of tables" of its guide.
-The heart of it is where a tile goes:
+NumPy follows nearly the same rule when it prints an array, the "set of tables" of its guide:
+the last two axes are a table, but all the tables go one under the other, none side by side.
+
+The heart of our rule is the code that finds the place of one tile. `g` is how many axes are
+laid out, four at most. `index` is where the item is in the array. `x` and `y` are where its tile goes
+on the page: `gx` and `gy` are the corner of its grid, and `xs` and `ys` say how far from that
+corner each column and each row is. Two loops around this code count the lines (`jl`) and the grids (`jg`):
 """
 
 block:
-  # the rule moved to the library with the step A standard way to draw an array
-  let lines = readFile(docsDir.parentDir / "src" / "narry" / "draw.nim").splitLines
+  # the rule moved to the library with the step A standard way to draw an array; this is a copy of that day
+  let lines = readFile(here / "draw_grid_that_day.nim").splitLines
   var first = 0
   while not lines[first].contains("for jr in 0 ..< p.rs.len:"): inc first
   var last = first
@@ -485,8 +494,8 @@ block:
   nbText: "```nim\n" & lines[first .. last].join("\n").dedent & "\n```\n"
 
 nbText: """
-Four axes is where the rule runs out of page. The figures got further by spending an axis
-on something that is not a place:
+With four axes, the rule has used both directions of the page twice. The figures show more axes by
+turning an axis into something other than a position on the page:
 
 | the axis | where it went |
 |---|---|
@@ -521,9 +530,10 @@ step along an axis, moving an axis, a sum and a mean along an axis, and stacking
 ## Is the toy right?
 
 It is checked as the toy it builds on was: against NumPy. A script (`numpy_cases.py`, run
-with uv) starts from an array with four axes, 36 numbers of which some are negative, applies
-every chain of two of these operations, and writes what NumPy says. The page runs the toy
-on the same chains when it is built:
+with uv) starts from an array with four axes, 36 numbers of which some are negative, applies to it
+six operations, each along every axis: one step, moving the axis, a sum, a mean, every other step (`[::2]`) and the axis backwards (`[::-1]`). Then it
+applies the six again to each answer, and writes what NumPy says. The page runs the toy
+on the same chains, of one operation or of two, when it is built:
 """
 
 nbCode:
@@ -533,8 +543,8 @@ nbCode:
   doAssert verdict.agree == verdict.chains
 
 nbText: &"""
-The toy and the scenes also run on the three targets narry is written for
-(`check.nim`, run by `targets.sh`):
+The toy and the scenes also run on the three targets narry is written for: C and JavaScript
+with Nim 2, and Nimony, the new Nim compiler (`check.nim`, run by `targets.sh`):
 
 | target | what it printed |
 |---|---|
@@ -546,28 +556,29 @@ not on a phone, and the drawings were looked at in one browser.
 ## What this taught narry
 
 1. **The drawing rule is ready for the library.** The step *A standard way to draw an
-   array* on the [roadmap](../../roadmap/) was going to lift the drawings of *Pictures of an
-   array*, which stop at three axes. It now says to take the rule of this post too: last
+   array* on the [roadmap](../../roadmap/), the list of narry's planned work, was going to bring the drawing code of *Pictures of an
+   array* into the library, and that code stops at three axes. When this post was written, we added the rule of this post to the step: last
    two axes a grid, repeats before them, the sentence under the drawing, and a way to say
    that an axis is the colour of a tile.
 2. **Three operations carried the whole post**: one step along an axis, which drops it;
-   moving an axis; folding an axis with a sum or a mean. In the standard they are indexing
-   with a whole number, `moveaxis` and `permute_dims`, and `sum` and `mean` with `axis`.
-   The step `cpu-backend` now names them as the first things a user with more than two
+   moving an axis; folding an axis with a sum or a mean. In the Array API standard, which says
+   which functions narry has to have, they are indexing with a whole number, `moveaxis` and `permute_dims`, and `sum` and `mean` with `axis`.
+   The step `cpu-backend` of the roadmap, which builds the part of narry that computes on the processor, now names them as the first things a user with more than two
    axes will ask for.
 3. **A picture's numbers are bytes, and bytes wrap.** A real picture keeps each number in
-   one byte, 0 to 255. Asked for the ladybird's red, NumPy answers
-   `pixel[0] + pixel[1] + pixel[2]` with {answer("uint8_wrap.txt", "pixel[0] + pixel[1] + pixel[2]")}, not 290, because 290
-   does not fit a byte, while `pixel.sum()` answers {answer("uint8_wrap.txt", "pixel.sum()")}, because `sum` moves to a
+   one byte, 0 to 255. For the red of the ladybird's back, `pixel = [215, 40, 35]`, NumPy answers
+   `pixel[0] + pixel[1] + pixel[2]` with {answer("uint8_wrap.txt", "pixel[0] + pixel[1] + pixel[2]")}, not 290: 290
+   does not fit a byte, and the count starts again from 0 after 255. But `pixel.sum()` answers {answer("uint8_wrap.txt", "pixel.sum()")}, because `sum` moves to a
    wider type first (`uint8_wrap.py` asked). The grey picture of this post would be wrong
-   with the first. narry follows NumPy here (decision 0012), so the page that explains
-   dtypes should use this pixel as its example. Filed in the step `explainer`.
+   with the first. narry gives both answers as NumPy does ([decision 0012](../../decisions/#0012-where-the-standard-is-silent-numpy-decides-except-uint64-with-a-signed-integer)), so the page that explains
+   dtypes, the types that an array's numbers can have, should use this pixel as its example. Filed in the step `explainer` of the roadmap.
 4. **Names for the axes are what people ask for next.** With four axes, `pick(1, 5)` is
    hard to read and easy to get wrong, and this post got them right only because every
-   figure prints the names. The standard has no names. It becomes a side quest, below.
+   figure prints the names. The standard has no names for axes. *Axes with names* is therefore the first of the three side quests at the end of
+   this section; a side quest is a small project beside narry's main work.
 5. **Two more differences between Nim 2 and Nimony**, both found by `check.nim`: Nimony
    has no `insert` for a seq, and it refuses a `for` over a seq that is reached through a
-   `ref`. The page [Nim 2 and Nimony](../../two-compilers/) has the two rows.
+   `ref`. Both are now in the table of differences on the page [Nim 2 and Nimony](../../two-compilers/).
 6. **A quest can stand on an earlier quest's toy.** This one imports `toy.nim` from
    *Pictures of an array* and adds to it in its own folder. The page
    [Side quests](../../side-quests/) says so now.

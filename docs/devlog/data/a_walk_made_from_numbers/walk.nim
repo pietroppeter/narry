@@ -237,7 +237,7 @@ proc loudness(decibels: Array): Array {.raises: ArrayError.} = 10.0 ^ (decibels 
 proc loudness(decibels: float): float = pow(10.0, decibels / 20.0)
 
 proc crackSound*(r: Recipe; loud: float; rng: RandomState): Array {.raises: ArrayError.} =
-  ## One crack, as loud as `loud` decibels at its top: a few clicks close together, under a swell, with the colour of the cracks and a low
+  ## One crack, as loud as `loud` decibels at its top: random clicks under a swell, with the colour of the cracks and a low
   ## part that is stronger or weaker each time.
   let t = (arange(crackLong) - crackTop) / float(rate)
   let swell = exp(where(t < 0.0, t / r.rise, -t / r.fall))

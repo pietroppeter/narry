@@ -66,9 +66,9 @@ nbText: """
 
 - **A shader is a small function that is told where one pixel is, and answers with its colour.** You write it for one
   pixel. The GPU calls it for all of them, many at the same time, every time the picture is drawn.
-- You have written that function already, for arrays: `sin(9.0 * x)` draws stripes in narry and in a shader, letter for
-  letter. In narry `x` is a whole row of places. In a shader it is one place.
-- What changes is **who goes first**. An array finishes one operation for every pixel, then starts the next. A shader
+- You have written that function already, for arrays: `sin(9.0 * x)` draws stripes in narry, the array library of this site,
+  and in a shader, letter for letter. In narry `x` is a whole row of places. In a shader it is one place.
+- What changes is **the order of the work**. An array finishes one operation for every pixel, then starts the next. A shader
   finishes one pixel.
 - A **kernel**, the program that a GPU runs for arrays, is the same function again. It writes a number into an array
   where the shader hands a colour to the screen.
@@ -84,7 +84,8 @@ So a picture can be written instead of painted. Say how far right a place is, an
 to the right, smaller to the left. Say how far up it is, and call it `y`. Then any formula with `x` and `y` in it is a
 picture, once we agree how a number becomes a colour. In this post −1 is blue, 0 is white and 1 is purple.
 
-With narry `x` is a row and `y` is a column, and broadcasting makes the table. Here is a picture of 3 by 6 pixels:
+With narry `x` is a row and `y` is a column, and broadcasting makes the table. Two small functions of this post, `across` and `up`, give
+the row and the column. Here is a picture of 3 by 6 pixels:
 """
 
 nbCode:
@@ -138,15 +139,18 @@ nbText: &"""
 The second order is what makes a GPU useful. A pixel that is worked out alone needs nothing from its neighbours, so it does not matter who
 does it, or when. The figure has one worker. A GPU has thousands, and gives each one a pixel.
 
-On one core of a processor neither order is better by nature. This is one picture of five waves, 360 by 240 pixels:
+On one core of a processor neither order is better by nature. This is one picture of five waves, 360 by 240 pixels, by narry and
+by a plain loop that finishes a pixel before the next. narry is faster when the program is compiled with C, and the plain loop in JavaScript. We did not
+look for the reason here:
 
 | | narry, a wave at a time | a plain loop, a pixel at a time |
 |---|---|---|
 | compiled with C | {took("C", 1)} ms | {took("C", 2)} ms |
 | in JavaScript | {took("JavaScript", 1)} ms | {took("JavaScript", 2)} ms |
 
-There is a middle way too. [The recording backend](../a-recording-that-remembers/) of narry takes 8,192 items through all the
-steps, then the next 8,192.
+There is a middle way too. narry has several backends, the parts that hold the numbers and compute, and a program chooses one.
+[The recording backend](../a-recording-that-remembers/) first writes down the operations of a program and runs them
+later. On large arrays it takes 8,192 items through all the steps that go item by item, then the next 8,192.
 
 ## The five waves
 
@@ -162,7 +166,7 @@ nbHowMade """
 
 nbText: """
 Three waves give a floor of triangles and hexagons. With five the picture has a fivefold symmetry around its centre, and no floor
-that repeats can have that. Patterns like it, ordered and never repeating, are called *quasicrystals*. The idea to
+that repeats can have that (a known theorem, which we do not prove here). Patterns like it, ordered and never repeating, are called *quasicrystals*. The idea to
 draw them by adding waves is from [Keegan McAllister](https://mainisusuallyafunction.blogspot.com/2011/10/quasicrystals-as-sums-of-waves-in-plane.html), who did it with arrays in Haskell.
 
 In narry, `x` is a row, `y` a column, and `total` the whole picture:
@@ -176,7 +180,7 @@ Both have a loop over the waves. Neither has a loop over the pixels: in narry it
 in the GPU.
 
 Two costs hide here. The shader works out `cos(angle)` again for every pixel, though it is the same number for all of them; narry does
-it once for each wave. And narry makes a new picture for every step of the formula; the shader makes none.
+it once for each wave. And narry goes through a whole picture in memory for most steps of the formula; the shader makes none.
 
 ## What stands around the line
 
@@ -184,7 +188,8 @@ The line of a shader needs a frame around it, and this is all of it. `FORMULA` i
 
 """ & wgsl("shader.wgsl") & """
 
-There are two shaders in it, and the names say which is which:
+`at` turns the place of a pixel into `x` and `y`, and `mix` makes the colour between two others. There are two shaders in it, and the names say
+which is which:
 
 | Mark | Called once for each | Answers |
 |---|---|---|
@@ -193,7 +198,7 @@ There are two shaders in it, and the names say which is which:
 
 A GPU was made to draw triangles, so it wants to know where one is, even when we only want to fill a rectangle. The trick is one triangle
 so large that the whole picture is inside it. After that we can forget it. In a game the corners are the work of an artist, and the
-vertex shader turns a model of a thousand triangles to face you.
+vertex shader works out where each corner of a model of a thousand triangles is on the screen, seen from where you stand.
 
 One detail matters when two programs must agree. **The place of a pixel is its middle**: the first one is at 0.5, not at 0. That is why
 narry's row starts from `arange(columns) + 0.5`. Without the half, the two pictures would be half a pixel apart.
@@ -213,14 +218,14 @@ kernel described below, so that the answers can be read back as numbers:
 """ & codeOf("app.nim", "frameOf", "byNarry") & codeOf("docs/figures/paint.nim", "paintOn")
 
 nbText: &"""
-The two agree, and not to the last digit. On an iPhone the largest difference was {onPhone("Largest difference between two pixels: ")}, and
-{onPhone("of 255: ")} pixels got another shade. The GPU made a picture in {onPhone("(apple): ")} and narry in {onPhone("in JavaScript: ")}, so the GPU was about
+The two pictures are nearly the same, but not to the last digit. On an iPhone the largest difference was {onPhone("Largest difference between two pixels: ")}, and
+{onPhone("of 255: ")} pixels got another shade. The GPU worked out a picture's numbers in {onPhone("(apple): ")} and narry in {onPhone("in JavaScript: ")}, so the GPU was about
 {wholeNumber(timesFaster)} times faster. The phone's screen shows only 60 pictures a second, and narry's time is short enough for that too.
 
 Another GPU has another cosine. We also tried a browser on a machine that has none, where a program called SwiftShader stands in for one. There the largest
 difference was {said("Largest difference between two pixels: ")}, and the painted pixels were {said("the painted pixels | ")}. The rules of WGSL let a cosine be wrong by almost
-0.0005, and promise that only between −π and π. For a colour that is plenty. For an array it is not, which is
-why [narry's own functions for the GPU](../a-right-answer-in-float32/) are written by us.
+0.0005, and promise that only between −π and π. The waves here go far beyond π, so the larger difference breaks no rule. For a colour that is plenty. For an array it is not, because a program goes on
+computing with its numbers. So for the GPU narry has [functions of its own](../a-right-answer-in-float32/), which are nearer to the exact answer.
 
 ## When the picture moves
 
@@ -242,8 +247,8 @@ nbSvg threeMoments(), "Five waves at four moments. Each picture is made from its
 nbText: """
 ## A kernel is the same thing
 
-[A GPU for narry](../a-gpu-for-narry/) called the program that a GPU runs for arrays a **kernel**. Here is one that computes the same waves, with the same function `at` of the
-shader above:
+In an earlier post, [A GPU for narry](../a-gpu-for-narry/), we met the **kernel**, the program that a GPU runs for arrays. Here is one that computes the same waves, with the same function `at` of the
+shader above. The GPU calls `item` once for each `id.x`, the index of an item, and the kernel works out the row and the column from it:
 
 """ & wgsl("kernel.wgsl") & """
 
@@ -253,24 +258,24 @@ shader above:
 | is told | the pixel's place | the item's index |
 | gives | a colour, to the screen | a number, into an array |
 | can read | the numbers sent along, and pictures | the numbers sent along, and arrays |
-| can write | its own pixel only | any place of the arrays it is given |
+| can write | its own pixel, in the shaders of this post | any place of the arrays it is given |
 
-In WebGPU the kernel even has the family name: it is a *compute shader*. The last row is the real difference. Because a kernel may write anywhere, it can sort, add up a column or
-multiply two tables, which a function of one pixel cannot.
+In WebGPU the kernel even has the family name: it is a *compute shader*. The last row is the real difference. Because a kernel may write anywhere, one call can fill many places,
+or move a number to another place, as a sort does. A function that only answers with the colour of one pixel cannot.
 
 *Compare* in the figure above runs this kernel, and what comes back is an array like any other.
 
 ## Where it comes from
 
 The name is from *shading*: working out how light or dark a surface is where a lamp reaches it. In 1984 the formula for that was already called a **shader**, and it was one formula
-for everything in the picture. That does not fit marble and velvet. Robert Cook's paper *Shade Trees*, of that year, let each kind of surface have its own. In 1990 Pat Hanrahan and Jim Lawson
+for everything in the picture. One formula does not fit marble and velvet, which look different under the same lamp. Robert Cook's paper *Shade Trees*, of that year, let each kind of surface have its own. In 1990 Pat Hanrahan and Jim Lawson
 described a whole language to write them in, with shaders for lamps and shaders for surfaces. All this was for pictures that could take their time.
 
 On a graphics card the formulas stayed built in for longer. In March 2001 NVIDIA's GeForce 3 let programs bring their own, with one unit for corners and
 four for pixels. A year later ATI's R300 series had more units, and could count with floats and repeat a loop.
 
-Then people looked at the pixels and saw items of an array. In 2004 a group at Stanford presented Brook, a language to compute on graphics cards, with products of tables and Fourier
-transforms among its examples. Ian Buck is its first author, and Pat Hanrahan, of the shaders of 1990, its last. The first version of CUDA came with the GeForce 8, where the
+Then people looked at the pixels and saw items of an array. In 2004 a group at Stanford presented Brook, a language to compute on graphics cards, with the product of a matrix and a vector and the Fourier
+transform among its examples. Ian Buck is its first author, and Pat Hanrahan, of the shaders of 1990, its last. The first version of CUDA, NVIDIA's own system for computing on its cards, came with the GeForce 8, where the
 units for corners and for pixels had become one kind.
 
 So the order of events is the one of this post: first a function for a pixel, then somebody noticed that a pixel is an item of an array.
@@ -278,9 +283,9 @@ So the order of events is the one of this post: first a function for a pixel, th
 ## What this taught narry
 
 - **A formula reads the same in both.** All six lines of the first figure are Nim and WGSL at once, so a user who can write narry can write the middle of a shader. Nothing to change.
-- **When one kernel does a whole formula, a plain number in it must go in beside the arrays**, not in the kernel's text. With `time` in the text, each picture would
-  compile a new kernel. This is now written in the step *One kernel for a whole formula* of the [roadmap](../../roadmap/).
-- **A page can lose its GPU.** A browser may take it back at any time, and the figures here start again when it does. It is written in the step *The same kernels in a web page*.
+- **When one kernel does a whole formula, as is planned for narry, a plain number in the formula must go in beside the arrays**, not in the kernel's text. With `time` in the text, each picture would
+  compile a new kernel. We added this to the step *One kernel for a whole formula* of the [roadmap](../../roadmap/), the list of what is planned and done for narry.
+- **A page can lose its GPU.** A browser may take it back at any time, and the figures here start again when it does. Arrays kept on the GPU would be gone, so we added this to another step of the roadmap, *The same kernels in a web page*.
 - **What was checked, and where.** An iPhone ran the page and gave the numbers above. The browser we test with cannot show a canvas that a GPU paints, so there we read the
   shader's pixels back from the GPU's memory and compared those. No computer with a GPU of its own has run it yet.
 

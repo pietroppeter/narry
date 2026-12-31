@@ -71,6 +71,7 @@ proc count(v: Verdict): int = everyExample.countIt(it.verdict == v)
 
 let functions = parseJson(readFile(here / "functions.json"))["functions"].getElems
 proc howMany(v: string): int = functions.countIt(it["verdict"].getStr == v)
+let withoutMask = functions.countIt("`MASK`" in it["missing"].getStr)
 let events = parseJson(readFile(here / "committee.json"))["events"].getElems
 let lineage = parseJson(readFile(here / "lineage.json"))["rows"].getElems
 
@@ -108,24 +109,25 @@ proc share(t: Turn): int = (100 * t.alike + 2592) div 5184
 
 nbText: &"""
 Say "a language for whole arrays" and people think of APL, MATLAB or NumPy. Fortran is remembered for its loops. Yet
-in 1991, four years before Python had an array, its new standard, Fortran 90, let a program write `A = B + C` for
+in 1991, four years before Python had Numeric, the library that NumPy comes from, Fortran's new standard, Fortran 90, let a program write `A = B + C` for
 matrices, take every second column with `A (:, 1:N:2)`, and add only the positive numbers with
-`SUM (H, MASK = H .GT. 0.0)`. An earlier post, [*The first arrays*](../the-first-arrays/), met it only in passing, and left open
+`SUM (H, MASK = H .GT. 0.0)`. An earlier post, [*The first arrays*](../the-first-arrays/), met Fortran 90 only in passing, and left open
 where its committee took the ideas from.
 
 This one opens the [final text of the standard](https://wg5-fortran.org/N001-N1100/N692.pdf). It has a long appendix of worked examples, and we
-ran them: in Fortran, with a compiler of today, and in narry.
+ran them: in Fortran, with a compiler of today, and in narry, our array library for Nim.
 
 ## What we found
 
-- **All {everyExample.len} examples agree.** {count(sameLine)} are the same line under other names; {count(otherRoad)} take another road.
-- **{howMany("lacks")} of the {functions.len} array functions of Fortran 90 have no counterpart in the Array API standard**, and {howMany("part")} more are there without
-  an argument Fortran has. One word, `MASK`, explains most of it.
-- **The array features grew up on parallel machines.** A member of the committee names one that shaped them, a British computer of 4096
-  small processors called the DAP. The spelling is closest to the Fortran that Burroughs made for its own supercomputer.
-- **The committee took things out as well.** One of them, a diagonal that is a view of its matrix, is something narry
+- **All {everyExample.len} examples agree.** {count(sameLine)} are the same line under other names; {count(otherRoad)} take another road, because narry lacks
+  the idea or has it in another form.
+- **{howMany("lacks")} of the {functions.len} array functions of Fortran 90 have no counterpart in the Array API standard**, the list of functions that Python's array libraries agreed on, and
+  {howMany("part")} more are there without something that Fortran's have. {withoutMask} of these {howMany("part")} lack the argument `MASK`, which says which items count.
+- **The array features owe much to a parallel machine.** A member of the committee names it, a British computer of 4096
+  small processors called the DAP. The spelling is closest to the Fortran that Burroughs, an American computer maker, made for its own supercomputer.
+- **The committee took things out as well.** One of them, a diagonal that is a view of its matrix (it shares the matrix's numbers, with no copy), is something narry
   still has to build.
-- **The program meant to show arrays off is wrong, and it took running it to see.** It should bring neighbours into agreement. It
+- **The program meant to show arrays off is wrong, and it took running it to see.** It is a model of a magnet, and should bring neighbours into agreement. It
   sets them against each other.
 
 ## How to read Fortran 90, in one minute
@@ -138,7 +140,7 @@ ran them: in Fortran, with a compiler of today, and in narry.
 
 ## The same line, other names
 
-In each row, the first line is Fortran's and the second is narry's.
+In each row, the first line is Fortran's and the second is narry's. Four of the {count(sameLine)} examples are left out.
 """
 lines(sameLine, @["sumOfProducts", "howManyAbove", "chosen", "timesMatrix"])
 
@@ -150,16 +152,17 @@ And look at the polynomials: a line written for one number works on a whole colu
 
 > scalars are interpreted as being broadcast to a conforming array
 
-*Broadcast* is the word NumPy uses, and it is older than this text too: we will meet it in 1980.
+*Broadcast* is the word NumPy uses, and it is older than this text too: we will meet it below, in a survey of 1980.
 
 ## Another road
 
-Here the Array API standard, and narry with it, lacks the idea or has it under another form.
+Here the Array API standard, and narry with it, lacks the idea or has it under another form. The table leaves out three of the examples. In the one
+that asks for a place, `MAXLOC`, we added 1 to narry's answer, which counts from 0, before comparing.
 """
 lines(otherRoad, @["byColumns", "lowestAbove", "gatheredPadded"])
 
 nbText: """
-Three of these are worth a stop.
+Three differences are worth a stop.
 
 **A sum with a mask.** Fortran's `SUM`, `PRODUCT`, `MAXVAL` and their family take a `MASK`: add only these. In narry the mask goes
 between the brackets and `sum` never hears of it. For one total that is as short. For *a total per row* it is not, because
@@ -176,8 +179,8 @@ nbText: """
 items is harmless. In NumPy and in narry it is an error. Both are defensible; it is the same question as the sum of nothing, which everybody
 agrees is 0.
 
-**Rows and columns.** `Z (U, W)`, with two lists of positions, is a *block*: these rows, those columns. NumPy takes the two lists in pairs,
-and narry has a name for each ([decision 0048](../../decisions/#0048-an-array-between-the-brackets-is-a-mask-or-a-list-of-positions)).
+**Rows and columns.** `Z (U, W)`, with two lists of positions, is a *block*: these rows, those columns. NumPy takes the two lists in pairs, the first row
+with the first column. narry refuses two lists between the brackets, and has a name for each reading ([decision 0048](../../decisions/#0048-an-array-between-the-brackets-is-a-mask-or-a-list-of-positions)).
 """
 
 nbCode:
@@ -209,24 +212,24 @@ block:
 
 nbText: "The " & $howMany("has") & " it has: " & functions.filterIt(it["verdict"].getStr == "has").mapIt("`" & it["fortran"].getStr & "`").join(", ") & """.
 
-`PACK` with a `VECTOR` is the clever one. A mask gives a list whose length nobody knows until the program runs, which is why the
-Array API standard lets a library leave masks out. Fortran's optional `VECTOR` fills the list up to a length known in advance.
+`PACK` with a `VECTOR` is the clever one. A mask gives a list whose length nobody knows until the program runs. A library that writes down the whole
+computation before running it cannot say what shape that list has, so the Array API standard lets a library leave masks out. Fortran's optional `VECTOR` fills the list up to a length known in advance.
 
 ## Where the committee found them
 
-*The first arrays* asked whether they came from APL. The standard names no source, but a member of the committee does. John Reid, who
+The post *The first arrays* asked whether the array features came from APL. The standard names no source, but a member of the committee does. John Reid, who
 proposed several array features, [wrote in 1992](https://www.numerical.rl.ac.uk/media/reports/rRAL92017.pdf):
 
 > Their design was much influenced by early experience [...] on the ICL DAP, a SIMD machine consisting of a 64x64 array of bit processors
 
 **A computer of 4096 processors.** In the DAP one instruction went to 4096 small processors at once. In [its Fortran](https://archive.org/details/NASA_NTRS_Archive_19860009181) a table of true and false chooses
-what an assignment changes, and there are a `MERGE` and shifts in a circle or off the edge. One link has a name. Alan Wilson worked for ICL, its maker, and sat in the committee's
+what an assignment changes, and there are a `MERGE`, which takes each item from one of two arrays as NumPy's `where` does, and shifts in a circle or off the edge. One person stood on both sides. Alan Wilson worked for ICL, its maker, and sat in the committee's
 array subgroup. In 1979 Wilson [told the British Fortran group](https://fortran.bcs.org/1979/min791105.html) how sorting and Fourier transforms can be done with shifts of a whole list, and that a proposal would follow.
 Today they are `CSHIFT` and `EOSHIFT`.
 
 **A Fortran for one supercomputer.** The Burroughs Scientific Processor was a supercomputer designed to work on many numbers at once. The document on
 [its Fortran](https://archive.org/details/bitsavers_burroughsB_2429822) has no date; it speaks of the *proposed* new standard with `IF`, `THEN` and `ELSE`, so it was
-written before Fortran 77 was adopted. Beside Fortran 90:
+written before Fortran 77, the standard that brought them, was adopted. The table puts its statements beside those of Fortran 90:
 """
 
 block:
@@ -244,7 +247,7 @@ block:
   nbTable t
 
 nbText: """
-The draft that the committee had in [April 1981](https://fortran.bcs.org/1981/min810406.html) is closer still: it says `OTHERWISE`, and `-*` for an axis read backwards, both as Burroughs did. We found
+The draft that the committee had in [April 1981](https://fortran.bcs.org/1981/min810406.html) is closer still to Burroughs: it says `OTHERWISE`, and `-*` for an axis read backwards, both as Burroughs did. We found
 nobody who says that one came from the other.
 
 **A survey, in January 1980.** John R. Rice, for a working group on numerical software, [listed what languages for numbers
@@ -270,14 +273,15 @@ flowchart TD
 """, "Where the array features of Fortran 90 come from. The full arrow is in the words of a committee member: masks and shifts on a parallel machine. The dotted ones are likely, and nobody we read says that they were used: the spelling of sections and WHERE (Burroughs), a proposal by the person who later presented the features (VECTRAN), and an example everybody knew (APL).")
 
 nbText: """
-What the family shares is a kind of machine. APL wanted a better notation. These Fortrans wanted to keep many processors busy, and
+What the Fortrans of the DAP and of Burroughs share is a kind of machine. APL wanted a better notation. These two wanted to keep many processors busy, and
 a whole-array line says "all at once" where a loop says "one after the other". The standard gives both reasons: a "more
 concise and higher level language", and "optimization of array operations on many computer architectures".
 
 ## Thirteen years of meetings
 
 The text was written by an American committee, X3J3, and discussed about once a year by a group of international experts. The experts' minutes are online. So are those of the British
-Computer Society's Fortran group (BCS in the table), to which Wilson and Reid reported from inside the committee. Arrays, from the first meeting to the last text:
+Computer Society's Fortran group (BCS in the table), to which Wilson and Reid reported from inside the committee. The table has what they say about arrays, from the first meeting to the last text. A
+*list of positions* in it is what NumPy calls an index array. `IDENTIFY`, a statement that gives a name to some of the items of an array, has its own section after the table:
 """
 
 block:
@@ -295,17 +299,18 @@ block:
 
 nbNote("""
 In Geneva somebody asks why there is no *operator* for the matrix product. George Paul answers that there is "a lack of available new, suitable symbols".
-So `MATMUL` is a function. In 2026 a keyboard still has no better sign, but a source file can hold one: narry writes `a ∙ b`.
+So `MATMUL` is a function. In 2026 a keyboard still has no sign made for it (Python borrows `@`), but a source file can hold one: narry writes `a ∙ b`.
 """, nkReference, "The missing symbol")
 
 nbText: """
 ### What was taken out
 
 `IDENTIFY` gave a name to any regular set of items, with no copy. Burroughs had it as `ARRAY DIAG (I = 1:100) = A (I, I)`: a diagonal that *is* the matrix, seen
-differently. In Halifax somebody asks to keep it: "Need skewed sections". But Reid had [warned](https://fortran.bcs.org/1986/min860317.html) that it "may seriously inhibit optimization": when the same numbers have two names,
-a compiler must be careful. It went, and pointers, which came in its place, cannot point at a diagonal.
+differently. In Halifax somebody asks to keep it: "Need skewed sections", that is, parts of an array that do not run along its axes, such as a diagonal. But Reid had [warned](https://fortran.bcs.org/1986/min860317.html) that it "may seriously inhibit optimization": when the same numbers have two names,
+a compiler must be careful. It went, and pointers, which came in its place, cannot point at a diagonal: they point at what the
+brackets can write, a range along each axis.
 
-An array with strides can. A diagonal steps one row and one column at a time, so its stride is the two strides added:
+An array with strides can. A diagonal steps one row and one column at a time, so its stride is the two strides added, here 4 + 1:
 """
 
 nbCode:
@@ -329,7 +334,8 @@ says what it should do:
 - if three or fewer agree with it, it flips;
 - if four, five or six agree, it flips only by a small chance.
 
-"The rule seems to promote neighborhood alignments", says the text. Six neighbours for each arrow, and not one loop over them. In Fortran, the heart of it:
+"The rule seems to promote neighborhood alignments", says the text. Six neighbours for each arrow, and not one loop over them. Below is the heart of it in Fortran. `ISING` is the cube,
+true where an arrow is up, and `ONES` has a 1 there and a 0 elsewhere. `COUNT` becomes the number of neighbours that agree with each arrow, `P` holds the small chances, and `RAND (N)` is a cube of random numbers:
 
 ```text
 COUNT = CSHIFT (ONES, -1, 1) + CSHIFT (ONES, 1, 1) &
@@ -344,10 +350,10 @@ FLIPS = RAND (N) .LE. THRESHOLD
 WHERE (FLIPS) ISING = .NOT. ISING
 ```
 
-In narry three of those lines become a look-up in a table: `chances[alike]`.
+In narry the three lines with `P` become a look-up in a table, `chances[alike]`, where `alike` is Fortran's `COUNT`.
 """ & nimCode("ising.nim", "flips", "transition") & &"""
 
-The program compiles today exactly as printed in 1991. We gave it a cube of 12 by 12 by 12 and chances of 1 in 8, 64 and 512, and counted the pairs of neighbours that agree. At the start, at random, {share(printedTurns[0])}% do.
+The program compiles today exactly as printed in 1991. We gave it a cube of 12 by 12 by 12 and chances of 1 in 8, 64 and 512 (for four, five and six neighbours that agree), and counted the pairs of neighbours that agree. At the start, at random, {share(printedTurns[0])}% do.
 After 200 turns: **{share(printedTurns[1])}%**. The magnet has fallen apart into a chessboard, in Fortran as in narry.
 """
 
@@ -385,6 +391,7 @@ become one, to keep the text short.
 nbText: """
 Why? "All at the same moment" is the trap. Think of two neighbours that disagree, one up and one down, both at odds with most of the arrows around them. Each
 decides to change, at the same moment as the other: they disagree again. A chessboard, where *everybody* disagrees with everybody, turns into its negative at every turn, for ever.
+This says why a chessboard stays once it is there. Why a random start ends in one, and not in agreement, we saw happen and did not work out.
 
 The cure is an old one for such models: colour the cube like a chessboard and let the white arrows decide first, then the black ones. No
 two neighbours have the same colour, so nobody decides while a neighbour is deciding.
@@ -396,7 +403,7 @@ plain loop, which changes one arrow at a time, does not.
 
 ## What was checked, and what was not
 
-- The {everyExample.len} examples in gfortran 13.3 and in narry, on the three targets. Where the standard prints an answer, gfortran gives the same.
+- The {everyExample.len} examples in gfortran 13.3 and in narry, on narry's three targets: Nim 2 compiled through C, JavaScript, and Nimony, another compiler for Nim. Where the standard prints an answer, gfortran gives the same.
 - The Ising cube with the same random numbers in both languages, for 200 turns: the same number of arrows up, and of pairs that agree, at the six turns we compared.
 
 """ & "```text\n" & targets.join("\n") & "\n```\n" & """
@@ -408,11 +415,11 @@ plain loop, which changes one arrow at a time, does not.
 
 ## What this taught narry
 
-Nothing changes in `src/`. The lessons are filed or carried out:
+Nothing changes in the library's own code, `src/`. The lessons are filed or carried out:
 
-1. **A diagonal should be a view**, as Burroughs had it. The step *Products, norms and what needs no decomposition* of the [roadmap](../../roadmap/) now asks for it.
+1. **A diagonal should be a view**, as Burroughs had it. narry's [roadmap](../../roadmap/) has a planned step for products of matrices and their relatives, *Products, norms and what needs no decomposition*, which now asks for it.
 2. **No `MASK` argument.** The brackets say it for a total and `where` says it per row or per column. The [user guide](../../guide/) now shows the second, which is less obvious.
-3. **`Z (U, W)` as a block has old company**: Burroughs, Fortran 90, and then Julia and R. It was one more fact against pairs in the review of decision 0048, which now gives the block a name, `blockAt`.
+3. **`Z (U, W)` as a block has old company**: Burroughs, Fortran 90, and then Julia and R. It was one more fact against pairs when we chose what two lists between the brackets mean in narry (decision 0048). They fail there, and the block has a name, `blockAt`.
 4. **A roll is not a `CSHIFT`.** The guide now says which way `roll` turns.
 5. **Run the example, then look at the picture.** The numbers of the Ising program agreed between two languages at every turn, and both were wrong
    about magnets. The [guidelines of side quests](../../about-side-quests/) say so now.

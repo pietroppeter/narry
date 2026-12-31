@@ -1,4 +1,4 @@
-## devlog: 26 Dec 2026 18:40 side.27 | What is the sound of snow? | It squeaks, it rings, and it hushes. Three old studies done again with arrays: two recordings of the same boots at −20 and 0 degrees, a flake that fell on water in 1987, and a layer that swallows a voice.
+## devlog: 26 Dec 2026 18:40 side.27 | What is the sound of snow? | It squeaks, it rings, and it hushes. Three old studies done again with arrays: two recordings of the same walker at −20 and 0 degrees, a flake that fell on water in 1987, and a layer that swallows a voice.
 ## kind: side
 import std/[strutils, strformat, json, math]
 import nimib
@@ -34,12 +34,12 @@ let
   there = ring(asarray([25.3, 25.9]))
 
 nbText: &"""
-Snow has more than one sound, and people have measured them with care: a Soviet physicist listened to steps, an American team put a microphone under water in a snow shower, a Japanese researcher closed a tube with snow and sent sound into it. This post reads their studies and does the sums again with narry.
+Snow has more than one sound, and people have measured them with care: a Soviet physicist listened to steps, an American team put a microphone under water in a snow shower, a Japanese researcher closed a tube with snow and sent sound into it. This post reads their studies and does the sums again with narry, an array library for Nim.
 
 - **Cold snow squeaks, snow at zero does not.** A Soviet study found two peaks in the squeak, and the high one fades as it gets warmer. Two free recordings agree: at 0 °C the high part is {whole(-middle(1))} decibels under the low one, at −20 °C only {whole(-middle(0))}.
 - **The crunch is a crowd of tiny breaks.** One alone cannot be heard.
-- **A flake that lands on water rings like a bell**, about six times too high for us. We took two of them off a printed figure of 1999. You can hear them, slowed down.
-- **Fresh snow is a sound absorber**, as good as the foam of a studio. A formula made for such foams and wools gives the numbers measured in snow in 1965.
+- **A flake that lands on water rings like a bell**, about six times too high for us. The first figure of a paper of 1999 shows the pressure of two of them, and we turned it back into numbers. You can hear them, slowed down.
+- **Fresh snow is a sound absorber**, at its best pitch as good as the foam of a studio. A formula made for such foams and wools comes close to what was measured in 1965 in 4 cm of new snow, and less close in 2 cm.
 
 Nothing plays until you press it.
 """
@@ -74,7 +74,7 @@ In the early 1900s some meteorologists thought so, and proposed to tell the temp
 
 nbNote("""
 - The squeak has **two gentle peaks, not sharp ones**: at 250–400 hertz and at 1000–1600 hertz. (The A an orchestra tunes to is 440.)
-- Mostly the low one is a few decibels stronger.
+- In most cases the low peak is a few decibels stronger than the high one.
 - **Above −6 °C the high one gets flatter, and often vanishes.**
 - From −8 to −20 °C the squeak gets only 1 decibel louder.
 
@@ -95,7 +95,7 @@ nbCode:
     echo "high over low: ", round(r[r.shape[0] div 2].toFloat, 1), " decibels"
 
 nbText: &"""
-Those are the five seconds you heard, first −20 °C, then 0 °C. Over the whole recordings, 12 and 43 seconds long, the numbers are {one(middle(0))} and {one(middle(1))}. **At 0 °C the high part is about {whole(middle(0) - middle(1))} decibels weaker**, beside the low one.
+Those are the five seconds you heard, first −20 °C, then 0 °C. Over the whole recordings, 12 and 43 seconds long, the numbers are {one(middle(0))} and {one(middle(1))}. In both walks the high part is weaker than the low one. **At 0 °C it is about {whole(middle(0) - middle(1))} decibels further below the low part** than at −20 °C.
 """
 
 nbSvg(spectra(@[bandLine(inCurve(0), "at −20 °C", 1), bandLine(inCurve(1), "at 0 °C", 2)], "How loud each pitch is in the two walks"), """
@@ -103,7 +103,7 @@ nbSvg(spectra(@[bandLine(inCurve(0), "at −20 °C", 1), bandLine(inCurve(1), "a
 """)
 
 nbHowMade """
-**1.** The pieces of a whole recording go through `power`, and the loudest quarter is kept. **2.** The mean power is added up in bands a third of an octave wide, six to an octave, with one matrix product:
+**1.** The pieces of a whole recording go through `power`, and the loudest quarter is kept. **2.** The mean power is added up in bands a third of an octave wide, six to an octave, so that each overlaps the next. One matrix product does it:
 """ & codeOf("snow.nim", "curve") & """
 
 **3.** `study.nim` does it for six recordings and writes `study.json`; the page draws two of them with `spectra` in `pictures.nim`.
@@ -129,13 +129,13 @@ nbSvg(spectra(@[bandLine(inCurve(3), "Quebec: two humps", 1), bandLine(inCurve(2
 """)
 
 nbText: """
-All five squeaky ones have a much stronger high part than the walk at 0 °C. Beyond that, boots, snow and microphones differ too much. One pair of recordings is not a thermometer, and we do not know if the two walks had the same boots.
+All five squeaky ones have a much stronger high part than the walk at 0 °C. Beyond that, boots, snow and microphones differ too much. One pair of recordings does not prove that the temperature makes the difference: we do not know, for example, if the two walks had the same boots.
 
 ## What squeaks, and what crunches
 
-Press a handful of snow slowly and it makes no sound. In 1973 W. F. St. Lawrence and three others put snow in a press and listened. Snow pressed slowly gave way like dough, and nothing was detected. Snow pressed faster broke, and gave **bursts** of sound, with pitches from 15 to 5000 hertz, most of them below 2000. In that range the breaks run between the crystals. A single burst was too faint to hear. Close to the collapse they came so thick that they could be heard.
+Press a handful of snow slowly and it makes no sound. In 1973 W. F. St. Lawrence and three others put snow in a press and listened. Snow pressed slowly gave way like dough, and nothing was detected. Snow pressed faster broke, and gave **bursts** of sound, with pitches from 15 to 5000 hertz, most of them below 2000. Kinosita had found in 1967 that snow pressed fast breaks between its crystals, and that snow pressed slowly slips inside them. A single burst was too faint to hear. Close to the collapse they came so thick that they could be heard.
 
-That is a recipe we can cook. Take silence, put clicks in it at random moments, press harder with the heel and then with the toes, and give the clicks the colour of the real steps:
+That is a recipe we can cook. Take silence, put clicks in it at random moments, press harder with the heel and then with the toes, and give the clicks the colour of the real steps, which means how strong each pitch is in them:
 """
 
 nbText: codeOf("snow.nim", "clicks", "foot", "coloured")
@@ -158,13 +158,13 @@ nbHowMade """
 """
 
 nbText: """
-Try the four buttons: the lower curve never changes. **How many clicks there are is not in the pitches.** Our check measures it: 400 clicks a second and a click at every sample have the same curve, within 2.5 decibels. What your ear notices is how the clicks are spread in time, and a spectrum of the whole step throws that away.
+Try the four numbers of clicks a second: the lower curve, the colour that the program gives to the clicks, stays the same. **How many clicks there are is not in the pitches.** `check.nim`, a program that tests the code of this post, measures it: 400 clicks a second and a click at every sample, made with one colour and then measured, have the same curve, within 2.5 decibels. What your ear notices is how the clicks are spread in time, and a spectrum of the whole step throws that away.
 
 **Do people hear snow in such clicks?** R. Nordahl, L. Turchet and S. Serafin asked, in 2011. Fifteen people walked on a board in a laboratory, with headphones on, and a computer answered each step with clicks. They were not told what they were walking on, and chose from a list of materials. Of 30 answers to the deep snow, 22 were *snow* and 6 *frozen snow*. Several said it was extremely realistic.
 
 ### The squeak is still open
 
-Clicks crunch, and do not sing. The squeak of very cold snow does sing, a little. In Japan it has a name, *nakiyuki*, singing snow, and there are two ideas of what sings.
+Random clicks crunch, and do not sing: no note can be heard in them. The squeak of very cold snow does have a note, a little. In Japan it has a name, *nakiyuki*, singing snow, and there are two ideas of what sings.
 
 - **The snow.** For Arabadzhi it is the crystals that break. In 2006 P. Mahajan, M. Arakawa and N. Maeno pushed a plunger into dense snow. Slowly, the snow stuck and slipped, again and again, and it was loud when it slipped. Fast, it slid steadily, and there was a high squeak.
 - **The boot.** A. J. Patitsas, a physicist in Canada, took a **baseball bat** to the snow at −20 °C and twisted its handle on it. It sang a clear note of 853 hertz. A year later the same bat on other snow gave 863. A wooden rod gave notes of its own. So, he says, the snow only grips and lets go, as a bow does on a string, and what rings is the thing that rubs. The heel of a rubber boot gave 863, 920 and 948 hertz, with a lot of noise, and nearly the same on a wet glass lid.
@@ -177,7 +177,7 @@ And why do we like it so much? We looked for a study that asks people about step
 
 In 1987 it snowed in Mississippi, and a laboratory there had an underwater microphone ready. L. A. Crum, H. C. Pumphrey, R. A. Roy and A. Prosperetti wrote it up in 1999. Under water a flake is anything but silent. It gives a short ringing of some tens of millionths of a second, and its pitch is rarely under 50,000 hertz. We hear up to about 20,000. Only about one flake in ten sounds at all.
 
-They printed the pressure of two flakes. We followed the two printed lines with a program, and got the numbers back:
+Their first figure shows the pressure of two flakes. We followed the two printed lines with a program, and got the numbers back:
 """
 
 block:
@@ -187,14 +187,14 @@ block:
 """)
 
 nbHowMade """
-**1.** `read_trace.py` takes the scanned figure out of the paper and follows each line from left to right. Of all the paths, it takes the one that stays on ink, avoids the lines of the grid and jumps least. We laid the result over the figure to check it by eye. **2.** The 320 numbers of each flake are in `flakes.nim`. **3.** The envelope comes from a Fourier transform: a swing is two turning numbers, one each way, and keeping only one of them leaves the size without the swing.
+**1.** `read_trace.py` takes the scanned figure out of the paper and follows each line from left to right. Of all the paths, it takes the one that stays on ink, avoids the lines of the grid and jumps least. We laid the result over the figure to check it by eye. **2.** The 320 numbers of each flake are in `flakes.nim`. **3.** The envelope comes from a Fourier transform: a swing up and down is the sum of two complex numbers that turn in opposite directions. Keep only one of the two, and twice its size is how loud the ringing is, without the swing.
 """ & codeOf("snow.nim", "envelope") & """
 
 **References.** Figure 1 of Crum and others, [*The underwater sounds produced by impacting snowflakes*](https://gwern.net/doc/science/1999-crum.pdf).
 """
 
 nbInteractive("water", waterPanel(Board(slower: 1), onWater(Board(slower: 1), randomState(3))), """
-**Hear them.** The first button plays the two flakes above, in turns, as they were recorded and slowed down. The second makes a snowfall: each flake has a bubble of a size of its own, drawn at random between 26 and 60 thousandths of a millimetre, and rings as the theory below says.
+**Hear them.** The first button plays the two flakes above, one after the other. The sound is made from the numbers that we read off the figure, and slowed down. The second makes a snowfall: each flake has a bubble of a size of its own, with a radius drawn at random between 26 and 60 thousandths of a millimetre, and rings as the theory below says.
 """)
 
 nbHowMade """
@@ -207,14 +207,16 @@ nbHowMade """
 nbText: &"""
 ### Why a bubble?
 
-The authors say that the flake leaves a tiny bubble of air under the surface, and the bubble rings. The gas inside is a spring, the water around it a weight. A bubble has no choice in two things: its size sets its pitch, and also **how long it rings**. That second one is the test.
+The authors say that the flake leaves a tiny bubble of air under the surface, and the bubble rings. The gas inside is a spring, the water around it a weight. A bubble has no choice in two things: its size sets its pitch, and also **how long it rings**. So the idea can be tested: from the pitch of a flake the theory gives the size of its bubble, and from the size how long the flake should ring.
 
-It is counted by a number called **Q**: the bigger, the longer. After Q swings, the ringing is down to a twentieth. A wine glass has a Q in the hundreds or more. A bubble this small loses its strength in three ways: the gas warms the water, sound leaves, and water is sticky. This is the theory, for as many sizes as you like at once:
+How long something rings is counted by a number called **Q**: the bigger, the longer. After Q swings, the ringing is down to a twentieth. A wine glass has a Q in the hundreds or more. A bubble this small loses its strength in three ways: the gas warms the water, sound leaves, and water is sticky. This is the theory, for as many sizes as you like at once:
 """
 
 nbText: codeOf("snow.nim", "spring", "ring")
 
 nbText: """
+`spring` gives a complex number. Its real part is how stiff the gas is, and its imaginary part how much of the ringing is lost by warming the water.
+
 And this measures the Q of the two flakes, with a straight line through the logarithm of the envelope:
 """
 
@@ -232,7 +234,7 @@ nbSvg(rings(@[Line(name: "a bubble, by the theory", x: toFloats(bubbles.pitch / 
 """)
 
 nbHowMade """
-**1. The curve** is `ring` on 120 sizes, from 0.026 to 0.31 millimetres. **2. The two flakes** are measured from the numbers taken off figure 1:
+**1. The curve** is `ring` on 120 sizes, with a radius from 0.026 to 0.31 millimetres. **2. The two flakes** are measured from the numbers taken off figure 1:
 """ & codeOf("snow.nim", "measured") & """
 
 **3. The eleven points** are read by eye off figure 3 of the paper, so they are good to about half a unit.
@@ -241,9 +243,9 @@ nbHowMade """
 """
 
 nbText: &"""
-Our two have a Q of {one(q[0])} and {one(q[1])}, where the theory says {one(there.q[0].toFloat)}. The curve printed in the paper is a little lower than ours up there, at about 7. So the two flakes ring almost as long as a bubble should, and a little less. The scatter is large, and the authors conclude only that a bubble is *probably* the cause. We would say the same.
+Our two have a Q of {one(q[0])} and {one(q[1])}, where the theory says {one(there.q[0].toFloat)}. The curve printed in the paper is a little lower than ours at this pitch, at about 7, and we do not know why. So the two flakes ring almost as long as a bubble should, and a little less. The scatter is large, and the authors conclude only that a bubble is *probably* the cause. We would say the same.
 
-They checked two more things, and both come out again. A bubble of 100,000 hertz should need about 11 millionths of a second to get under the surface, and one of 25,000 hertz 92. And the pressure at 5 cm should be about 2.8 pascals, close to what they recorded.
+They checked two more things with rough formulas, and both fit a bubble. We did the two sums again and got nearly the same numbers. The first is about time: water rises around the flake, closes over the bubble and sinks back, and the ringing gets loud as the bubble goes under. That should take about 11 millionths of a second for a bubble of 100,000 hertz, and 92 for one of 25,000. Their recordings grow to their loudest in about 40. The second is about loudness: such a bubble should give a pressure of about 2.8 pascals at 5 cm, close to what they recorded.
 
 Drops of light rain leave bubbles too, and those ring at about 15,000 hertz, which we can hear.
 
@@ -251,7 +253,7 @@ Drops of light rain leave bubbles too, and those ring at about 15,000 hertz, whi
 
 Now the opposite: why is it so quiet after a snowfall? In 1965 Tamotsu Ishida, in Hokkaido, closed one end of a steel tube with snow, sent sound in from the other, and measured how much came back. New snow is nine tenths air. Sound goes into the holes, rubs against the crystals, and turns into a very little heat.
 
-Studio foam and glass wool work in the same way, and engineers have a formula for them, Miki's of 1990. It needs only one number: how hard it is to push air through. Ishida measured that too. For new snow it is between 3000 and 11,000 in the units of the formula. We put in the lowest of these, and nothing else:
+Studio foam and glass wool work in the same way, and engineers have a formula for them, Miki's of 1990. It needs only one number: how hard it is to push air through. Ishida measured that too. For new snow it is between 3000 and 11,000 in the units of the formula. We put in the lowest of these, 3000, which several of his lightest samples are close to. We adjusted nothing else to his measurements. `f` is the pitch, and `metres` is how thick the layer is:
 """
 
 nbText: codeOf("snow.nim", "absorbed")
@@ -273,7 +275,7 @@ nbHowMade """
 """
 
 nbText: """
-At two Fraunhofer institutes in Germany, W. Maysenhölder and I. Mikonsaari went further in 2014. Five centimetres of light snow absorb nearly all the sound at their best pitch, as much as melamine foam. So they made a snow of plastic, one that does not melt.
+At two Fraunhofer institutes in Germany, W. Maysenhölder and I. Mikonsaari went further in 2014. Five centimetres of light snow absorb nearly all the sound at their best pitch, as much as melamine foam. So they also tried a snow of plastic, of the kind used in theatres, which does not melt.
 
 Low sounds are not caught: 4 cm keep only a twelfth of a sound of 200 hertz. A city under fresh snow still rumbles. It is the hiss of tyres and the ring of voices that goes.
 
@@ -294,7 +296,7 @@ Every pitch is made weaker by what so many centimetres take away. Two measured n
 """
 
 nbText: """
-Snow also **bends** sound, as water bends the light of a spoon. Seen from the side, the vole seems to be somewhere else: the authors call it an acoustic mirage. Straight above there is no bending. That is why the owl hovers right over its prey before it drops, with the largest disc of feathers around its face of any owl, to gather the low sounds that get through.
+Snow also **bends** sound, as water bends the light of a spoon. Seen from the side, the vole seems to be somewhere else: the authors call it an acoustic mirage. Straight above there is no bending. That is why the owl hovers right over its prey before it drops. It also has the largest disc of feathers around its face of any owl, which suggests that it listens to the low sounds, the ones that get through best.
 
 ## The whisper of the stars
 
@@ -311,7 +313,7 @@ He also tells that at about −60 °C, in Antarctica, Scott heard the squeak of 
 | **Theory, computed here** | the bubble's curve, what a layer keeps |
 | **Made up** | the shape of a step, the temperatures between −20 and 0 °C, the sizes of the bubbles in the snowfall |
 
-The recordings are the copies that Freesound plays, which are compressed. `check.nim` tries each piece of the code on a sound whose answer is known: a pure tone, noise with a given colour, a bubble of a millimetre, a ringing with a given Q. It runs when this page is built, and was run on the three targets:
+The recordings are the copies that Freesound plays, which are compressed. `check.nim` tries each piece of the code on a sound whose answer is known: a pure tone, noise with a given colour, a bubble of a millimetre, a ringing with a given Q. It runs when this page is built, and was run on the three targets that narry compiles for, C and JavaScript with Nim 2, today's Nim compiler, and Nimony, a new compiler being written for the language:
 """
 
 nbCode:
@@ -325,12 +327,12 @@ The figures were pressed in a Chromium of the size of a phone, and their sounds 
 
 ## What this taught narry
 
-Nothing changes in `src/`.
+Nothing changes in `src/`, the code of the library.
 
-- **The Fourier transforms are at home in real work.** The same few functions took a recording apart, gave a colour to clicks, found an envelope and buried a loudspeaker. A filter is one line: `irfft(rfft(x) * gain, n)`.
+- **The Fourier transforms are at home in real work.** The same few functions took a recording apart, gave a colour to clicks, found an envelope and buried a walk under snow. A filter is one line: `irfft(rfft(x) * gain, n)`.
 - **Complex arrays made two theories short.** The bubble and the snow layer are formulas with complex numbers in the books, and they are typed here as they are printed there.
 - **The minus sign caught us, as the user guide warns.** In Nim `-x ^ 2` is `(-x) ^ 2`. Our first foot was `exp(-x ^ 2)`: it grew without end where it should fade, and every step was one bang. The picture showed it, the checks did not. Now one of them looks at the foot, and the formula has its parentheses: `exp(-(x ^ 2))`.
-- **A straight line between the points of a table is missing.** It is written twice here, for the colour of the clicks and for the slowed flakes. NumPy has it as `interp`; the Array API standard does not. It takes five lines with `floor` and an index.
+- **A straight line between the points of a table is missing.** narry has no function for a value between two points, and we wrote one twice here, for the colour of the clicks and for the slowed flakes. NumPy has it as `interp`; the Array API standard does not. It takes five lines with `floor` and an index.
 
 ## Sources
 
