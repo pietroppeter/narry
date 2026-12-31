@@ -1120,7 +1120,7 @@ nbSave
   chart of timings needs none (the post says how they were measured). The fold *Everything else
   this page was built with* does not replace it. *Fortran 90, the array language in plain sight* has an example.
 - **A finished post is rewritten to be clear before it is published** (decisions 0134 and 0136; Pietro, 30 December 2026). You write the draft; a new agent rewrites it with the guidelines, the code and the data at hand, and leaves alone every sentence that is
-  already clear; a second new agent checks each statement against its source; a third, who gets only the words of the page, lists what it cannot follow, and that is repaired. Follow the skill `.claude/skills/clear-post/`, and for the last reader
+  already clear; a second new agent checks each statement against its source; a third, who gets only the words of the page, says what the page is for, how its main picture or number was made and what the library does in it; a fourth lists the sentences it cannot follow. What they miss is repaired. Follow the skill `.claude/skills/clear-post/`, and for the last reader
   `.claude/skills/fresh-reader/`. These are the only agents you start without being asked.
 - **Every post has its content as plain Markdown too**, `docs/devlog/data/<the notebook's name>/content.md`: what the post says, without its style, in at most 500 words, for agents and for whoever rewrites it. It is written from the finished text, and a pull
   request that changes what the post says changes it too.

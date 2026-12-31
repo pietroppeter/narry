@@ -1,5 +1,5 @@
 // The landscape of the post "Drawing with distances": one function that says how far a point is from everything there is, `land`,
-// and a ray that walks by it. Written for the post, from the explanations in the articles it links. Lengths are in metres, y is up,
+// and a ray that walks by it. Written for the post, from what is common knowledge of this craft. Lengths are in metres, y is up,
 // and the snowman stands at the origin.
 struct Frame {
   size: vec2f,      // the picture's width and height, in pixels
@@ -129,17 +129,17 @@ fn land(p: vec3f, k: f32) -> f32 { return measure(p, k).x; }
 
 // ---- a ray walks: as far as nothing can be hit, then it asks again
 
-struct Walk { gone: f32, steps: f32, met: bool }
+struct Walk { gone: f32, steps: i32, met: bool }
 
-fn walk(start: vec3f, way: vec3f, most: f32) -> Walk {
+fn walk(start: vec3f, way: vec3f, most: i32) -> Walk {
   var gone = 0.0;
-  var steps = 0.0;
+  var steps = 0;
   var free = 0.0;
   while (steps < most && gone < far) {
     free = land(start + gone * way, frame.soft);
     if (free < 0.0007 * gone + 0.0005) { return Walk(gone, steps, true); }
     gone += free;
-    steps += 1.0;
+    steps += 1;
   }
   // out of steps: a ray that was creeping along something has met it, or near enough
   return Walk(gone, steps, gone < far && free < 0.01 * gone);
@@ -266,11 +266,11 @@ fn air(c: vec3f, way: vec3f, gone: f32) -> vec3f {
 
 fn seen(start: vec3f, way: vec3f) -> vec3f {
   let layer = frame.layer;
-  let w = walk(start, way, frame.steps);
+  let w = walk(start, way, i32(frame.steps));
   // the lake is flat, so where a ray meets it needs no walk
   let toLake = select(1e9, (water - start.y) / way.y, way.y < 0.0);
   let hit = w.met;
-  if (layer == 1.0) { let s = w.steps / frame.steps; return mix(vec3f(0.03, 0.05, 0.12), mix(vec3f(0.2, 0.45, 0.75), vec3f(1.0, 0.93, 0.75), smoothstep(0.25, 1.0, s)), smoothstep(0.0, 0.35, s)); }
+  if (layer == 1.0) { let s = f32(w.steps) / frame.steps; return mix(vec3f(0.03, 0.05, 0.12), mix(vec3f(0.2, 0.45, 0.75), vec3f(1.0, 0.93, 0.75), smoothstep(0.25, 1.0, s)), smoothstep(0.0, 0.35, s)); }
   if (layer == 2.0) { return vec3f(1.0 - smoothstep(0.0, 1.0, pow(min(min(w.gone, toLake), far) / far, 0.45))); }
   if (toLake < w.gone) {
     // a mirror, a little rough: one more walk, from the lake up
@@ -279,7 +279,7 @@ fn seen(start: vec3f, way: vec3f) -> vec3f {
     if (layer < 6.0) { return vec3f(0.3); }
     let n = normalize(vec3f(0.004 * sin(3.1 * p.x + 2.0 * p.z), 1.0, 0.007 * sin(2.3 * p.z - 0.7 * p.x)));
     let up = reflect(way, n);
-    let v = walk(p + vec3f(0.0, 0.02, 0.0), up, 60.0);
+    let v = walk(p + vec3f(0.0, 0.02, 0.0), up, 60);
     var c = sky(up, 1.0);
     if (v.met) { let there = p + v.gone * up; c = lit(there, up, v.gone, layer); if (layer >= 7.0) { c = air(c, up, v.gone + toLake); } }
     let share = 0.12 + 0.88 * pow(1.0 - max(-way.y, 0.0), 5.0);

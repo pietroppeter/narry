@@ -70,7 +70,7 @@ const fs = require('fs'), path = require('path');
     await save(name + (act ? '-2' : '-1'));
   };
   await gpu('land');
-  await gpu('land', async f => { await f.locator('[data-choose="0"]').click(); await drag('[data-app=land] canvas', [0.6, 0.5], [0.45, 0.5]); });
+  await gpu('land', async f => { await f.locator('[data-slide-to="-14"]').evaluate(e => e.click()); await drag('[data-app=land] canvas', [0.6, 0.5], [0.45, 0.5]); });
   await gpu('layers');
   await gpu('layers', async f => { await f.locator('[data-choose="0"]').click(); });
   await b.close();

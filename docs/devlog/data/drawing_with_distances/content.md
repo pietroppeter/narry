@@ -3,28 +3,26 @@
 
 ## Point
 
-A landscape can be one function: how far is the nearest thing from this point? A ray may walk that far without looking, then ask again. The reader's GPU draws a snowy valley this way, and so does narry: a formula for one point is a formula for a table of points.
+A landscape can be one function: how far is the nearest thing from this point? A ray may walk that far, then ask again. The reader's GPU draws a snowy valley this way, and narry draws it a second time on arrays: a formula for one point is a formula for an array of points. Arrays are not needed for the first, and not the fastest way to walk rays.
 
 ## Facts
 
+- Who draws what: the valley you can move, the reader's GPU, with a WGSL shader and no narry. The maps of distances, narry. The ray from the side, plain Nim. The grey valley, narry on a processor, saved: 153,600 rays in 3.6 s. The landscape is written twice, in WGSL and in Nim.
+- `T: Number` is a float or an array, so one Nim text takes one point or many.
+- `land`: snowman of three balls joined softly, sticks, cones, boxes, and waves for the ground, all put together with the smallest distance.
 - A circle is the distance to its middle, less its radius: 0 on the edge, less than 0 inside.
 - Outside two shapes, `minimum(a, b)` is the distance to both together, `maximum(a, b)` keeps the overlap, `maximum(a, -b)` cuts the second out of the first. `softJoin` takes a little off the smaller distance where both are close.
-- For the soft join the formula may give a little less than the true distance.
-- A ray that skims past an edge takes many short steps: the loop has a limit.
-- Facing, shadow and half shadow come from the same function.
-- For the ground the function starts from the point's height above it. On a slope that is more than the distance, so a step is three quarters of the height near by and half of it in the mountains.
-- The first shadows had a grain on the snow. The smaller of the nearest thing measured and how near another tree could be is safe for a step, wrong for shadow. Now the function answers with two numbers: how far a step may go, and the nearest thing that was measured.
-- A table of points and single points agree to the last bit on narry's two backends. On SwiftShader, a stand-in for a GPU, half of 4,096 distances are within 0.000004 metres of narry's, and all within 0.003.
-- Of 395,791 steps as long as the distance allows, each in one random direction, one ended inside something, by 0.01 metres.
+- For the ground the function starts from the point's height above it. On a slope that is too long a step, so it takes three quarters of it, and half in the mountains.
+- The first shadows had a grain on the snow. A limit on how near another tree could be is right for a step, wrong for a shadow. Now the function gives both: the safe step, and the nearest thing measured.
+- A table of points and single points agree to the last bit on narry's two backends. The GPU's, on a stand-in, are within 0.003 metres.
+- Of 395,791 steps as long as the distance allows one ended inside something, by 0.01 metres.
 - One picture of 21,600 rays, with C, in ms, less is better: a table, every ray asking to the end 1,656; only rays still walking 423; a loop, ray by ray, 273.
-- In JavaScript, a smaller picture of 5,400 rays: 3,656, 974 and 313.
-- iPhone: the fine picture in 140 to 170 ms.
+- In JavaScript, 5,400 rays: 3,656, 974 and 313.
 
 ## Terms
 
-- Signed distance: how far a point is from a shape, less than 0 inside.
+- Signed distance function, SDF: how far a point is from a shape, less than 0 inside.
 - Sphere tracing: walking along a ray by steps as long as the distance (John Hart).
-- Shader: the program that a GPU runs for each pixel.
 
 ## Not known
 
@@ -36,5 +34,4 @@ A landscape can be one function: how far is the nearest thing from this point? A
 
 - `land.wgsl`, `land.nim`, `shapes.nim`, `march.nim`, `check.nim`, `times.txt`, `gpu.txt`, `iphone.txt`, here
 - [Hart's paper](https://graphics.stanford.edu/courses/cs348b-20-spring-content/uploads/hart.pdf)
-- [Quilez's articles](https://iquilezles.org/articles/)
 - [What is a shader?](../../what-is-a-shader/), [Rays through a glass ball](../../rays-through-a-glass-ball/)

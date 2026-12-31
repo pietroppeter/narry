@@ -1,0 +1,10 @@
+# A post that was rewritten and still not clear.
+- at: 2026-12-31 07:03
+  phase: 7
+  about: posts
+  context: "The post on drawing with distances had been rewritten, checked and read by new agents, and was online."
+  decision: "It is still not clear: what it is for, what draws the picture, and what the arrays do."
+  kind: review
+  weight: own
+  corrects: "a post that had been through the rewrite"
+  record: "0136"
