@@ -6,3 +6,11 @@
   kind: review
   weight: own
   source: APeoPUM8aGPFHGtWqRokyc
+- at: 2026-12-31 10:06
+  phase: 7
+  about: framework
+  context: "The section said that the minutes were an average of machine time, with the hours, the changes and the average in a table."
+  decision: "Still not clear: a check takes a few minutes, so the section has to say where a hundred come from, and why ten became a hundred."
+  kind: review
+  weight: own
+  source: DTZUMFiajcdYcto1PjeFun

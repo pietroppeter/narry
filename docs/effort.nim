@@ -54,6 +54,13 @@ proc usualText(): string =
   result = &"For comparison, the usual checks take {minutes(usualSite[\"wait\"])} minutes for a pull request that changes only this site"
   if usualLibrary != nil: result.add &", and {minutes(usualLibrary[\"wait\"])} for one that changes the library"
   result.add &". These are the middle values of the last {made[\"usual\"][\"runs\"].getInt} pull requests checked before {day(made[\"read\"].getStr)}."
+proc libraryWait(): string =
+  if usualLibrary != nil: &", and {minutes(usualLibrary[\"wait\"])} for the library" else: ""
+proc check(what: string): float = releases[^1]["checks"][what].getFloat       # one test of a pull request, in the newest release
+proc perChange(what: string): float =
+  ## In the newest release, for each pull request that was merged.
+  let r = releases[^1]
+  (if what in r: r[what] else: r["checks"][what]).getFloat / r["merged"].getFloat
 proc usageText(): string =
   var parts: seq[string]
   for version, u in usage: parts.add &"at most {usd(u[\"at_most_usd\"].getFloat)} at list price for {version}, with {u[\"with\"].getStr}"
@@ -262,32 +269,44 @@ His own answer is the best we have, because he was there: between {answer["from"
 
 ## GitHub's computers
 
-Every change is tested on GitHub's computers, on Linux, on a Mac and on Windows, and each change merged builds this site
-again. Many of them work at once, so we count machine time: ten computers that work for six minutes each are one hour. A change is
-a pull request that was merged.
+A change is a pull request that was merged. Before the merge GitHub's computers test it, and after the merge they test it once more and build
+this site. Many of them work at the same time, so there are two ways to count. For the checks of one pull request of narry {newest}:
+
+- **We waited** about {th(check("wait"))} minutes, until the last computer was done.
+- **The computers worked** about {th(check("minutes"))} minutes in all, because there were {th(check("computers"))} of them, each with its own part.
+
+This section counts the second. A change of narry {newest} took {th(perChange("machine_minutes"))} minutes of it on average:
+
+- about {th(perChange("pull_minutes"))} minutes before the merge, because a pull request was tested {one(perChange("pull_runs"))} times on average: once when it was opened, and
+  again after each correction;
+- about {th(perChange("merge_minutes"))} minutes for the run after the merge;
+- about {th(perChange("machine_minutes") - perChange("pull_minutes") - perChange("merge_minutes"))} minutes for work that only some changes need, such as building the Python package on five systems.
+
+In the first release a change took {th(releases[0]["machine_minutes"].getFloat / releases[0]["merged"].getFloat)} minutes. Since then we have tested each change about as often, but each test became larger, because we kept adding
+checks, on more computers:
 """
 
 block:
   type Row = object
-    release, hours, changes, each: string
+    release, wait, computers, times, each: string
   var rows: seq[Row]
   for r in releases:
-    let h = r["machine_minutes"].getFloat / 60
-    rows.add Row(release: r["version"].getStr, hours: th(h), changes: $r["merged"].getInt, each: th(60 * h / r["merged"].getFloat) & " min")
+    let (c, merged) = (r["checks"], r["merged"].getFloat)
+    rows.add Row(release: r["version"].getStr, wait: th(c["wait"].getFloat) & " min", computers: $c["computers"].getInt,
+                 times: one((c["pull_runs"].getFloat + c["merge_runs"].getFloat) / merged), each: th(r["machine_minutes"].getFloat / merged) & " min")
   let t = tabella(rows, rownameCol = "release"):
-    colsLabel {"hours": "hours of machine time", "changes": "changes merged", "each": "average for one change"}
-    colsAlign alRight, cols("hours", "changes", "each")
+    colsLabel {"wait": "we waited", "computers": "computers", "times": "times tested", "each": "their work for a change"}
+    colsAlign alRight, cols("wait", "computers", "times", "each")
+    tabSourceNote "The wait and the computers are the middle values for one test of a pull request. The times tested include the one after the merge."
     optCssTheme()
   nbTable t
 
 nbText: &"""
-The last column is the machine time divided by the changes. For {newest} it is
-{th(releases[^1]["machine_minutes"].getFloat / releases[^1]["merged"].getFloat)} minutes: that is the work of all the computers for an
-average change, added up, and not how long we waited for it. It includes every time the change was tested (a pull request is tested again whenever it is updated),
-and building the site after the merge. It grew with each release, because we kept adding tests.
+After 0.3.0 we made the checks lighter: a change that touches only this site is no longer tested as if it changed the library. The usual wait is now
+{minutes(usualSite["wait"])} minutes for the site{libraryWait()}.
 
 The computers cost nothing, because narry is public. [Why the checks took ten minutes](../devlog/why-the-checks-took-ten-minutes/)
-tells what we did about it after 0.3.0.
+tells how.
 
 ## How we count
 

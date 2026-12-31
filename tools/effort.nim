@@ -134,6 +134,7 @@ for session in sessions:
 
 var merged = newSeq[int](spans.len)
 var minutes = newSeq[float](spans.len)
+var checks = newSeq[JsonNode](spans.len)    # the workflow CI alone: what one run of it takes, and how often it ran
 if github:
   createDir cache
   let stop = stamp(lastCount)
@@ -156,11 +157,36 @@ if github:
     let times = %jobs.mapIt(%[it["started_at"], it["completed_at"]])
     done[asked[i]["id"].getBiggestInt] = times
     if asked[i]["status"].getStr == "completed": writeFile(kept(asked[i]), $times)
+  type Ran = tuple[pulls, merges: int, pullMinutes, mergeMinutes: float, waits, computers, each: seq[float]]
+  var ran = newSeq[Ran](spans.len)
   for id, r in runs:
-    var worked = 0'i64
+    var (worked, computers) = (0'i64, 0)
+    var (starts, ends) = (high(int64), 0'i64)
     for job in done[id]:
-      if job[0].kind != JNull and job[1].kind != JNull: worked += max(0, seconds(job[1].getStr) - seconds(job[0].getStr))
-    minutes[releaseAt(stamp(r["run_started_at"].getStr))] += worked / 60
+      if job[0].kind == JNull or job[1].kind == JNull: continue
+      let (a, b) = (seconds(job[0].getStr), seconds(job[1].getStr))
+      worked += max(0, b - a)
+      if b - a > 2: inc computers       # a job that was skipped lasts no time
+      starts = min(starts, a)
+      ends = max(ends, b)
+    let v = releaseAt(stamp(r["run_started_at"].getStr))
+    minutes[v] += worked / 60
+    if r["name"].getStr != "CI": continue
+    if r["event"].getStr == "pull_request":
+      inc ran[v].pulls
+      ran[v].pullMinutes += worked / 60
+      if r["conclusion"].getStr == "success":
+        ran[v].waits.add (ends - starts) / 60
+        ran[v].computers.add computers.float
+        ran[v].each.add worked / 60
+    else:
+      inc ran[v].merges
+      ran[v].mergeMinutes += worked / 60
+  proc middle(x: seq[float]): float = (if x.len == 0: 0.0 else: x.sorted[x.len div 2])
+  for v, c in ran:
+    # `wait`, `computers` and `minutes` are the middle values of the runs that passed on a pull request
+    checks[v] = %*{"wait": rounded(middle(c.waits), 1), "computers": middle(c.computers).int, "minutes": rounded(middle(c.each), 1),
+                   "pull_runs": c.pulls, "pull_minutes": c.pullMinutes.toBiggestInt, "merge_runs": c.merges, "merge_minutes": c.mergeMinutes.toBiggestInt}
 
 # ---- Pietro: how often he wrote, what he decided, and hours of attention
 
@@ -209,7 +235,8 @@ for v, span in spans:
     "agents": {"threads": threads[v].len, "cost_usd": rounded(uses[v][0], 2), "tokens": tokens, "kinds": kinds},
     "pietro": his,
     "merged": if github: %merged[v] else: old{"merged"},
-    "machine_minutes": if github: %minutes[v].toBiggestInt else: old{"machine_minutes"}}
+    "machine_minutes": if github: %minutes[v].toBiggestInt else: old{"machine_minutes"},
+    "checks": if github: checks[v] else: old{"checks"}}
 save data / "effort.json", %*{
   "about": "What each release of narry took. Written by tools/effort.nim, whose first comment says how. Times are UTC. Pietro's part has totals only.",
   "counted": lastCount, "commit": run("git", "rev-parse", "--short", "HEAD").strip, "releases": releases}
