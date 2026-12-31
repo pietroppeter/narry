@@ -113,6 +113,49 @@ block:
     stayed = stayed + (zr*zr + zi*zi <= 4.0)
     stays.add numbers(stayed)
 
+# A snow crystal: the model of the side quest "How snow crystals grow" (Reiter, 2005), with nothing added from outside. An array of
+# numbers, the water in each cell. It is a grid of hexagons as well: row r stands r/2 cells further to the right, and a cell has six neighbours.
+const
+  Mid = 40
+  Wide = 2 * Mid + 1
+  Around = [(0, 1), (0, -1), (1, 0), (-1, 0), (1, -1), (-1, 1)]
+  Steps = 181
+  Tip = 28              # how far the arms get
+proc around(x: Array): Array =
+  ## The sum of the six neighbours of every cell.
+  result = zeros(shape(x))
+  for (i, j) in Around: result = result + roll(roll(x, i, 0), j, 1)
+var waters: seq[seq[float]]
+block:
+  var water = full([Wide, Wide], 0.6)
+  water[Mid, Mid] = 1.0
+  waters.add numbers(water)
+  for step in 1 .. Steps:
+    let ice = water >= 1.0
+    let edge = ice or around(ice) > 0
+    let air = where(edge, 0.0, water)
+    water = where(edge, water, 0.0) + air/2 + around(air)/12
+    waters.add numbers(water)
+func cell(r, c: int): int = (r + Mid) * Wide + c + Mid
+func far(r, c: int): int = (abs(r) + abs(c) + abs(r + c)) div 2
+proc airy(step, r, c: int): bool =
+  ## Whether a cell gives water away: it is no ice, and touches none.
+  if waters[step][cell(r, c)] >= 1: return false
+  for (i, j) in Around:
+    if waters[step][cell(r + i, c + j)] >= 1: return false
+  true
+type Cells = seq[(int, int)]
+proc iceAfter(step: int): Cells =
+  for r in -Tip - 2 .. Tip + 2:
+    for c in -Tip - 2 .. Tip + 2:
+      if far(r, c) <= Tip + 2 and waters[step][cell(r, c)] >= 1: result.add (r, c)
+let crystal = iceAfter(Steps)
+let young = [iceAfter(30), iceAfter(48)]
+echo "crystal: ", crystal.len, " cells of ice, tip ", max(block: (var f: seq[int]; for (r, c) in crystal: f.add far(r, c); f)), "; young ", young[0].len, " ", young[1].len
+echo "steps: ", waters[1][cell(0, 1)], " ", waters[2][cell(0, 1)], " ", waters[3][cell(0, 1)], " ", waters[4][cell(0, 1)]
+doAssert abs(waters[1][cell(0, 1)] - 0.75) < 1e-9
+doAssert waters[3][cell(0, 1)] < 1 and waters[4][cell(0, 1)] >= 1
+
 # ------------------------------------------------------------------ the timeline (seconds)
 const
   tCode = 0.4
@@ -133,25 +176,40 @@ const
   tSvdEnd = 52.8
   tDrum = 53.0        # two drums, and the shapes in which they move
   tBeat = tDrum + 4.4
-  tDrumEnd = 62.0
+  tModes = tBeat + 2.8       # first each drum is hit once, and then we see three of its shapes
+  tDrumEnd = 64.8
   tWave = 31.5        # Fourier
   tPitches = 37.1
   tClean = 40.2
   tWaveEnd = 43.4
-  tSet = 62.2         # the Mandelbrot lines
-  tTurn = 66.6        # and its turns
-  tFold = 70.6        # every tile flies to one of four
-  tFour = 72.0
-  tName = 74.7        # the logo moves aside for the name
-  tEnd = 78.8
+  tSet = 65.0         # the Mandelbrot lines
+  tTurn = 69.4        # and its turns
+  tSetEnd = 73.4
+  tSnow = 73.6        # the array of water, close up
+  tLean = tSnow + 3.2 # its squares become hexagons
+  tRule = tLean + 1.9 # the lines of the model
+  tFlow = tRule + 3.3 # the first step, slowly
+  tGrow = tFlow + 6.9 # all the others, and we go away from it
+  tGrown = tGrow + 5.6
+  tFold = tGrown + 1.6  # the air flies into four tiles, and the snowflake flies on
+  tFour = tFold + 1.4
+  tName = tFour + 2.7   # the logo moves aside for the name
+  tPrompt = tName + 3.5 # and the last thing to do is typed
+  tEnd = tPrompt + 6.8
   Quick = 36.0        # letters a second in the Fourier lines
   Quicker = 45.0      # and in the linear algebra
 
 # ------------------------------------------------------------------ text, a letter at a time
 const Code = 19              # the size of the code, in points
 var letters: Table[(char, int), Label]       # nimshot measures labels before the first frame, so all are declared here
-for size in [15, Code]:
+for size in [15, 17, Code]:
   for c in '!' .. '~': letters[(c, size)] = label($c, size.float, FaceMono)
+const titles = [("ARRAYS", 0.1, tClear), ("LINEAR ALGEBRA", tTri - 0.1, tTriEnd), ("FOURIER TRANSFORM", tWave - 0.1, tWaveEnd),
+                ("FUN WITH IMAGES", tSvd - 0.1, tSvdEnd), ("FUN WITH SOUND", tDrum - 0.1, tDrumEnd), ("FUN WITH MATH", tSet - 0.1, tSetEnd), ("FUN WITH SNOW", tSnow - 0.1, tFold + 0.3)]
+var amounts: seq[Label]                      # 0.00 to 1.30, one label for each number that a cell can show
+for n in 0 .. 130: amounts.add label(formatFloat(n / 100, ffDecimal, 2), 15, FaceMono)
+const prompt = "Do something fun and scientific with Nim and narry (use nimib ;)"
+let orPrompt = label("or just prompt your agent:", 18, FaceMedium)
 proc advance(size: int): float = letters[('0', size)].width
 
 proc square(k: int): int =
@@ -229,7 +287,7 @@ proc snow(t: Time) =
     let size = 1.5 + 3.0 * rnd(i, 3)
     let edge = clamp(min((y + 25) / 60, (565 - y) / 60), 0, 1)
     let x = 960 * rnd(i + 7 * lap, 0) + 9 * sin(t * 0.5 + 6 * rnd(i, 4))
-    let quiet = if x < 500 and y in 120.0 .. 400.0: 0.7 * (1 - ramp(t, tFold, 0.5)) else: 0.0      # not between the letters of the code
+    let quiet = if x < 500 and y in 50.0 .. 400.0: 0.7 * (1 - ramp(t, tFold, 0.5)) else: 0.0      # not between the letters of the code
     panel("snow", i + 46 * lap, x, y, size, size, ink.alpha((0.05 + 0.12 * rnd(i, 5)) * edge * (1 - quiet)), radius = 0.6)
 
 const lines = [("import narry", tCode), ("let a = arange(24).reshape([4, 6])", tA), ("a.T", tT), ("let x = a[0 .. 1, 0 .. 1]", tX),
@@ -245,6 +303,9 @@ const
                ("                  1.0*(far == 1))", tDrum + 3.35)]
   fourier = [("let t = arange(256) / 256", tWave), ("let s = sin(2*pi * 2*t) +", tWave + 0.9), ("        0.5*sin(2*pi * 12*t)", tWave + 3.0),
              ("let f = rfft(s)", tPitches), ("irfft(where(abs(f) > 100, f, 0))", tClean)]
+  snowLines = [("var water = full([81, 81], 0.6)", tSnow), ("water[40, 40] = 1.0", tSnow + 1.3), ("for step in 1 .. 181:", tRule),
+               ("  let ice = water >= 1.0", tRule + 0.4), ("  let edge = ice or around(ice) > 0", tRule + 0.9), ("  let air = where(edge, 0.0, water)", tRule + 1.5),
+               ("  water = where(edge, water, 0.0) +", tRule + 2.1), ("    air/2 + around(air)/12", tRule + 2.7)]
 const
   setSpeed = 62.0
   setLines = ["let x = linspace(-2.2, 1.0, 56)", "let y = linspace(1.14, -1.14, 40)", "          .reshape([40, 1])", "for turn in 1 .. 24:",
@@ -261,7 +322,7 @@ proc code(t: Time) =
       let next = if i == 0: tA elif i + 1 < lines.len: lines[i + 1][1] else: tEnd
       typed("line" & $i & "-", line, CodeX, 128 + 34 * i.float, t, start, a, 1 - ramp(t, next, 0.3))
   for (name, block0, first, stop, speed) in [("circle", @circleLines, tTri, tTriEnd, Quicker), ("svd", @svdLines, tSvd, tSvdEnd, Quicker), ("drum", @drumLines, tDrum, tDrumEnd, Quicker),
-                                             ("fourier", @fourier, tWave, tWaveEnd, Quick)]:
+                                             ("fourier", @fourier, tWave, tWaveEnd, Quick), ("snowfall", @snowLines, tSnow, tFold + 0.3, setSpeed)]:
     let a = 1 - ramp(t, stop - 0.3, 0.3)
     if t < first - 0.1 or a <= 0: continue
     for i, (line, start) in block0:
@@ -270,9 +331,41 @@ proc code(t: Time) =
       while k < block0.len and (block0[k][0].startsWith("  ")): inc k
       let next = if k < block0.len: block0[k][1] else: tEnd
       typed(name & $i & "-", line, CodeX, 170 + 34 * i.float, t, start, a, 1 - ramp(t, next, 0.3), speed)
-  let b = 1 - ramp(t, tFold, 0.4)
+  let b = 1 - ramp(t, tSetEnd - 0.3, 0.3)
   if t > tSet - 0.1 and b > 0:
     for i, line in setLines: typed("set" & $i & "-", line, CodeX, 138 + 31 * i.float, t, setStart(i), b, 1, setSpeed)
+
+# The titles are arrays as well: every letter is 7 rows of 5, and each 1 is a small tile that flies in.
+const glyphs = {
+  'A': "01110100011000111111100011000110001", 'B': "11110100011000111110100011000111110", 'C': "01110100011000010000100001000101110",
+  'D': "11110100011000110001100011000111110", 'E': "11111100001000011110100001000011111", 'F': "11111100001000011110100001000010000",
+  'G': "01110100011000010111100011000101111", 'H': "10001100011000111111100011000110001", 'I': "11111001000010000100001000010011111",
+  'L': "10000100001000010000100001000011111", 'M': "10001110111010110101100011000110001", 'N': "10001110011010110011100011000110001",
+  'O': "01110100011000110001100011000101110", 'R': "11110100011000111110101001001010001", 'S': "01111100001000001110000010000111110",
+  'T': "11111001000010000100001000010000100", 'U': "10001100011000110001100011000101110", 'W': "10001100011000110101101011101110001",
+  'Y': "10001100010101000100001000010000100"}.toTable
+const TitleDot = 3.8
+proc title(t: Time) =
+  ## What each scene is about, over the code and always in the same place. Its tiles fly together, and scatter when the scene ends.
+  for i, (line, start, stop) in titles:
+    if t < start or t > stop + 0.05: continue
+    let gone = ramp(t, stop - 0.4, 0.4)
+    var k = 0
+    for n, ch in line:
+      if ch == ' ': continue
+      for cell, bit in glyphs[ch]:
+        if bit == '0': continue
+        inc k
+        let (row, col) = (cell div 5, cell mod 5)
+        let home = (CodeX + (n * 6 + col).float * TitleDot, 46 + row.float * TitleDot)
+        let lands = start + 0.45 + 0.022 * n.float + 0.12 * rnd(k, 31)
+        let u = easeOutCubic(ramp(t, lands - 0.5, 0.5))
+        let (away, angle) = (150 + 190 * rnd(k, 32), TAU * rnd(k, 33))
+        let (x, y) = lerp((home[0] + away * cos(angle), home[1] + 90 + 0.6 * away * sin(angle)), home, u)
+        let w = TitleDot * (0.9 + 0.9 * (1 - u) + 0.35 * flash(t, lands, 0.25))
+        let out0 = gone * gone
+        panel("title" & $i & "-", k, x + out0 * 70 * cos(angle) - w / 2, y + out0 * (30 * sin(angle) + 26) - w / 2, w, w,
+              mix(porphyry, ink, 0.75 * flash(t, lands, 0.35)).alpha(ramp(t, lands - 0.5, 0.2) * (1 - gone)), radius = 0.6)
 
 proc caption(t: Time; name, line: string; y: float; c: Color; start, stop: Time) =
   let a = min(ramp(t, start, 0.3), 1 - ramp(t, stop, 0.2))
@@ -409,12 +502,13 @@ proc drumStage(t: Time) =
   ## Both drums in the same movement, purple up and blue down, and under them their tones: a gold mark for each, a row for a drum.
   if t < tDrum + 0.7 or t > tDrumEnd + 0.05: return
   let leave = 1 - ramp(t, tDrumEnd - 0.3, 0.3)
-  let turn = clamp(int((t - tBeat) / 1.5), 0, Modes.len - 1)
-  let since = t - tBeat - 1.5 * turn.float
+  let turn = clamp(int((t - tModes) / 1.5), 0, Modes.len - 1)
+  let since = t - tModes - 1.5 * turn.float
   for which in 0 .. 1:
     let skin = skins[which]
     let middle = MidX + (which.float * 2 - 1) * 110
-    let high = if since < 0: 0.0 else: cos(TAU * 0.9 * skin.tones[Modes[turn]] / skin.tones[0] * since) * min(ramp(since, 0, 0.15), 1 - ramp(since, 1.35, 0.15))
+    let after = t - tBeat - 1.4 * which.float          # since this drum was hit
+    let high = if since < 0: (if after < 0: 0.0 else: sin(TAU * 1.6 * after) * exp(-2.4 * after) * (1 - ramp(after, 1.1, 0.25))) else: cos(TAU * 0.9 * skin.tones[Modes[turn]] / skin.tones[0] * since) * min(ramp(since, 0, 0.15), 1 - ramp(since, 1.35, 0.15))
     for i in 0 ..< skin.x.len:
       let come = ramp(t, tDrum + 0.7 + 0.04 * (skin.x[i] + 11), 0.2)
       let v = skin.shapes[turn][i] * high
@@ -422,7 +516,7 @@ proc drumStage(t: Time) =
       panel("skin", which * 200 + i, middle + skin.x[i] * 9.4 - 4.1, 235 + skin.y[i] * 9.4 - 4.1, 8.2, 8.2, fill.alpha(come * leave), radius = 1.5)
     for n, tone in skin.tones:
       let x = MidX - 205 + 410 * (tone - skin.tones[0]) / (skin.tones[^1] - skin.tones[0])
-      let on = if since >= 0 and n == Modes[turn]: 1 - ramp(since, 1.3, 0.2) else: 0.0
+      let on = if since >= 0 and n == Modes[turn]: 1 - ramp(since, 1.3, 0.2) else: (if after >= 0 and since < 0: exp(-1.8 * after) else: 0.0)
       let come = ramp(t, tBeat - 0.3 + 0.03 * n.float, 0.2) * leave
       panel("tone", which * 20 + n, x - 3 - on, 378 + which.float * 24 - 2 * on, 6 + 2 * on, 16 + 4 * on, mix(mix(paper, gold, 0.45), gold, on).alpha(come), radius = 1.5)
 
@@ -465,7 +559,8 @@ proc logoCentre(q: int; t: Time): (float, float, float) =
   (cx + ((q mod 2).float - 0.5) * step, cy + ((q div 2).float - 0.5) * step, side)
 
 proc mandelbrot(t: Time) =
-  if t < tSet + 1.4 or t > tFour + 0.05: return
+  if t < tSet + 1.4 or t > tSetEnd + 0.05: return
+  let leave = 1 - ramp(t, tSetEnd - 0.3, 0.3)
   let turn = clamp((t - tTurn) / 3.2 * Turns.float, 0, Turns.float)
   let k = min(int(turn), Turns - 1)
   let part = turn - k.float
@@ -478,22 +573,149 @@ proc mandelbrot(t: Time) =
       if come <= 0: continue
       let v = stays[k][i] + (stays[k + 1][i] - stays[k][i]) * part
       let inside = v >= turn - 0.01                        # it has not left yet
-      let q = (if r < Rows div 2: 0 else: 2) + (if c < Cols div 2: 0 else: 1)
-      let own = if q == 1: porphyry else: glass
-      var fill =
+      let fill =
         if turn <= 0: mix(paper, glass, 0.3)
         elif inside: mix(mix(paper, glass, 0.3), porphyry, min(turn / 4, 1.0))
         else: mix(mix(paper, glass, 0.1), glass, pow(v / 14, 0.7))
-      # home to one of the four tiles, a cell of a 20 by 28 grid each
+      let size = Dot - 1.6
+      panel("dot", i, left + c.float * Dot - size / 2, top + r.float * Dot - size / 2, size, size, fill.alpha(come * leave), radius = 1.2)
+
+# ------------------------------------------------------------------ fun with snow
+const
+  Close = 56.0                         ## how wide a cell is, close up
+  Small = 6.5                          ## and when the whole crystal is there
+  (SnowX, SnowY) = (706.0, 236.0)
+  Slow = [0.0, 2.9, 4.1, 5.2, 6.3]     ## when the first four steps start, after tFlow, and when the fourth is done
+proc drops(t: Time): (int, float) =
+  ## Which of the slow steps is going on, and how much of it is done.
+  for k in 0 .. 3:
+    let at = tFlow + Slow[k]
+    if t < at: return (k, 0.0)
+    if t < tFlow + Slow[k + 1]: return (k, ramp(t, at, (if k == 0: 1.7 else: 0.85)))
+  (4, 0.0)
+proc waterAt(t: Time): (int, float) =
+  ## The step the crystal is at, and the part of the next one.
+  if t < tGrow:
+    let (k, u) = drops(t)
+    return (k, easeInOut(clamp((u - 0.35) / 0.65, 0, 1)))
+  let s = 4 + (Steps - 4).float * pow(clamp((t - tGrow) / (tGrown - tGrow), 0, 1), 1.7)
+  let k = min(int(s), Steps - 1)
+  (k, s - k.float)
+proc waterColor(v: float): Color =
+  if v >= 0.9999: ink else: mix(paper, glass, 0.08 + 0.75 * v)
+
+proc flyingFlake(name: string; cells: Cells; cx, cy, size, turn: float; c: Color) =
+  ## A crystal anywhere, of any size and turned by any angle, of round grains.
+  let (co, si) = (cos(turn), sin(turn))
+  for i, (r, q) in cells:
+    let (x, y) = ((q.float + r.float / 2) * size, r.float * size * 0.866)
+    let g = size * 1.04
+    panel(name, i, cx + x * co - y * si - g / 2, cy + x * si + y * co - g / 2, g, g, c, radius = g / 2)
+
+proc snowScene(t: Time) =
+  if t < tSnow + 0.8: return
+  let lean = easeInOut(ramp(t, tLean, 1.4))
+  let away = easeInOut(ramp(t, tGrow, tGrown - tGrow - 0.4))
+  let p = Close * pow(Small / Close, away)                 # we go away at an even pace
+  let bare = ramp(t, tGrown + 0.3, 0.8)                    # the water left in the air is not drawn any more
+  let limit = 190 + 10 * away
+  let (k, part) = waterAt(t)
+  let (now, next) = (waters[k], waters[min(k + 1, Steps)])
+  let words = clamp((p - 40) / 10, 0, 1)
+  proc place(r, c: float): (float, float) = (SnowX + (c + lean * r / 2) * p, SnowY + r * p * (1 - 0.134 * lean))
+  proc seen(r, c: int): float =
+    let (x, y) = ((c.float + r.float / 2) * p, r.float * p * 0.866)
+    let whole = clamp((limit - hypot(x, y)) / 12, 0, 1)
+    if lean >= 1: whole else: (if abs(r) <= 2 and abs(c) <= 2: 1.0 else: 0.0) * (1 - lean) + whole * lean
+  let reach = min(int(limit / p / 0.866) + 1, Tip + 3)
+  let (slow0, flowing) = drops(t)
+  let wet = if slow0 < 4 and flowing > 0 and flowing < 1: min(1.0, min(flowing, 1 - flowing) / 0.12) else: 0.0     # the numbers dim while the drops go over them
+  # the cell whose sum we read, with a gold edge
+  let mark = min(ramp(t, tFlow - 0.5, 0.3), 1 - ramp(t, tGrow - 0.2, 0.3))
+  if mark > 0:
+    let (x, y) = place(0, 1)
+    hexagon("mark", 0, x, y, p + 3, mix(paper, gold, mark))
+  for r in -reach .. reach:
+    for c in -reach .. reach:
+      let a = seen(r, c)
+      if a <= 0: continue
+      let i = cell(r, c)
+      let come = ramp(t, tSnow + 0.8 + 0.06 * (r + c + 4).float, 0.25)
+      var v = now[i] + (next[i] - now[i]) * part
+      if now[i] < 1 and part < 0.999: v = min(v, 0.9998)
+      if r == 0 and c == 0 and t < tSnow + 1.9: v = 0.6
+      let ice = v >= 0.9999
+      let (x, y) = place(r.float, c.float)
+      # the flash of a cell that freezes, when we are close
+      let frost = if ice and t > tFlow and t < tGrow and far(r, c) == 1: flash(t, tFlow + Slow[3] + 0.85, 0.6) else: 0.0
+      let fill = mix(waterColor(v), rgb(255, 255, 255), frost)
+      let w = p * (1 - 4 / Close) + 5 * frost
+      let show = a * come * (if ice: 1 - ramp(t, tFold, 0.05) else: 1 - bare * (if t < tFold: 0.72 else: 0.72))
+      if t >= tFold: continue
+      if p > 13.5: hexagon("cell", i, x, y, w, mix(paper, fill, show), lean)
+      else: panel("cell", i, x - w / 2, y - w / 2, w, w, fill.alpha(show), radius = 0.32 * w)
+      if words > 0 and p > 13.5:
+        let l = amounts[min(int(v * 100 + 1e-6), amounts.high)]            # rounded down, so 0.995 does not read as ice
+        text("water" & $i, l, x - l.width / 2, y - 9.5, (if v > 0.8: dark else: ink).alpha(words * show * (1 - 0.65 * wet)))
+  # the water that leaves the air: a drop to each of the six neighbours
+  let (step, u) = drops(t)
+  if step < 4 and u > 0 and u < 1:
+    for r in -3 .. 3:
+      for c in -3 .. 3:
+        if seen(r, c) < 1 or not airy(step, r, c): continue
+        for n, (i, j) in Around:
+          if seen(r + i, c + j) <= 0: continue
+          let (x, y) = lerp(place(r.float, c.float), place((r + i).float, (c + j).float), easeInOut(clamp(u / 0.85, 0, 1)))
+          let s = 8.5 * sqrt(waters[step][cell(r, c)] / 0.6) * sin(PI * clamp(u, 0.0, 1.0)).pow(0.4)
+          hexagon("drop", cell(r, c) * 6 + n, x, y, s, ink)
+
+func inAir(r, c: int): (bool, int) =
+  ## Whether a cell is drawn as air at the end, and in which quarter of the picture it is.
+  let (x, y) = ((c.float + r.float / 2) * Small, r.float * Small * 0.866)
+  (hypot(x, y) <= 200, (if y < 0: 0 else: 2) + (if x < 0: 0 else: 1))
+var airCells: array[4, int]
+for r in -Tip - 3 .. Tip + 3:
+  for c in -Tip - 3 .. Tip + 3:
+    let (yes, q) = inAir(r, c)
+    if yes and waters[Steps][cell(r, c)] < 1: inc airCells[q]
+
+proc airToLogo(t: Time) =
+  ## The cells of the air, each to its place in one of the four tiles of the logo.
+  if t < tFold or t > tFour + 0.05: return
+  var count: array[4, int]
+  for r in -Tip - 3 .. Tip + 3:
+    for c in -Tip - 3 .. Tip + 3:
+      let (x, y) = ((c.float + r.float / 2) * Small, r.float * Small * 0.866)
+      let i = cell(r, c)
+      let v = waters[Steps][i]
+      let (yes, q) = inAir(r, c)
+      if not yes or v >= 1: continue
+      let n = count[q]
+      inc count[q]
       let go = easeInOut(ramp(t, tFold + 0.35 * rnd(i, 9), 0.95))
       let (lx, ly, side) = logoCentre(q, t)
-      let (hr, hc) = (r mod (Rows div 2), c mod (Cols div 2))
-      let (w, h) = (side / (Cols div 2), side / (Rows div 2))
-      let p = lerp((left + c.float * Dot, top + r.float * Dot), (lx - side / 2 + (hc.float + 0.5) * w, ly - side / 2 + (hr.float + 0.5) * h), go)
-      fill = mix(fill, own, go)
-      let size = Dot - 1.6
-      let (ww, hh) = (size + (w + 0.4 - size) * go, size + (h + 0.4 - size) * go)
-      panel("dot", i, p[0] - ww / 2, p[1] - hh / 2, ww, hh, fill.alpha(come * (1 - ramp(t, tFour - 0.1, 0.1))), radius = 1.2 * (1 - go))
+      let g = side / 21
+      let tall = side / ceil(airCells[q] / 21)              # as many rows as it takes to fill the tile
+      let p = lerp((SnowX + x, SnowY + y), (lx - side / 2 + ((n mod 21).float + 0.5) * g, ly - side / 2 + ((n div 21).float + 0.5) * tall), go)
+      let w = Small * (1 - 4 / Close) * (1 - go) + (g + 0.4) * go
+      let own = if q == 1: porphyry else: glass
+      panel("air", i, p[0] - w / 2, p[1] - w / 2, w, w, mix(waterColor(v), own, go).alpha((0.28 + 0.72 * go) * (1 - ramp(t, tFour - 0.1, 0.1))), radius = 0.32 * w * (1 - go))
+
+proc flakes(t: Time) =
+  ## The crystal flies on through the last two screens, and a few younger ones fall with it.
+  if t < tFold: return
+  let since = t - tFold
+  let u = easeInOut(ramp(t, tFold, 1.7))
+  let v = easeInOut(ramp(t, tName - 0.1, 1.2))
+  let float0 = (806.0 + 10 * sin(since * 0.7), 150.0 + 14 * since / 2 + 5 * sin(since * 1.3))
+  let (x, y) = lerp((SnowX, SnowY), lerp(float0, (812.0 + 8 * sin(since * 0.7), 118.0 + 5 * since), v), u)
+  flyingFlake("flake", crystal, x, y - 60 * sin(PI * u) * 0.5, Small + (2.7 - Small) * u, 0.32 * (since - 1.2 * (1 - exp(-since / 1.2))), ink)
+  for i in 0 .. 4:
+    let fall = t - tFour - 0.25 * i.float
+    if fall < 0: continue
+    let x = [74.0, 106.0, 884.0, 922.0, 40.0][i] + 12 * sin(fall * 0.8 + i.float)
+    let y = [30.0, -30.0, 230.0, 360.0, 230.0][i] + (13 + 4 * rnd(i, 21)) * fall
+    flyingFlake("young" & $i & "-", young[i mod 2], x, y, 2.0 + 0.6 * rnd(i, 22), 0.5 * i.float + 0.25 * fall, glass.alpha(0.42 * ramp(fall, 0, 0.8)))
 
 const Turn = [0, 3, 1, 2]        ## when each tile gets its word: Nim 2, Nimony, Python, and Browser last
 proc logo(t: Time) =
@@ -517,9 +739,27 @@ proc name(t: Time) =
   for i, l in installs:
     text("install" & $i, l, 405 + i.float * (installs[0].width + 34), 322, (if i == 0: glass else: gold).alpha(ramp(t, tName + 1.6 + 0.3 * i.float, 0.4)))
 
+proc callToAction(t: Time) =
+  ## The last words: what to ask an agent, typed in a box.
+  let a = ramp(t, tPrompt - 0.6, 0.4)
+  if a <= 0: return
+  textCentered("orPrompt", orPrompt, 480, 388, ink.alpha(0.85 * a))
+  let b = ramp(t, tPrompt - 0.3, 0.3)
+  let step = advance(17)
+  let wide = prompt.len.float * step + 40
+  let left = 480 - wide / 2
+  panel("boxEdge", 0, left - 1.5, 422.5, wide + 3, 49, mix(paper, porphyry, 0.75).alpha(b), radius = 11)
+  panel("box", 0, left, 424, wide, 46, mix(paper, ink, 0.06).alpha(min(1.0, 4 * b)), radius = 10)
+  let typedNow = int((t - tPrompt) * 26)
+  for i, c in prompt:
+    if i < typedNow and c != ' ': text("prompt" & $i, letters[(c, 17)], left + 20 + i.float * step, 436, ink.alpha(ramp(t, tPrompt + (i + 1).float / 26, 0.06)))
+  let n = clamp(typedNow, 0, prompt.len)
+  if n < prompt.len or (t - tPrompt) mod 1.0 < 0.55: panel("promptCursor", 0, left + 21 + n.float * step, 436, 2.5, 22, porphyry.alpha(b))
+
 proc draw(t: Time) =
   panel("paper", 0, 0, 0, StageW, StageH, paper)
   snow(t)
+  title(t)
   code(t)
   tableau(t)
   memory(t)
@@ -538,23 +778,35 @@ proc draw(t: Time) =
   for n, k in Ks:
     caption(t, "parts" & $n & "-", (if k == 1: "1 part of 36" elif k == 36: "all 36 parts" else: $k & " parts of 36"), 438, muted, tParts + partTime * n.float - (if n == 0: 0.0 else: 0.05),
             (if n == Ks.high: tSvdEnd - 0.2 else: tParts + partTime * (n + 1).float - 0.2))
-  caption(t, "vectors", "eigenvectors v: the shapes in which a drum moves", 78, ink, tBeat + 0.2, tDrumEnd - 0.3)
-  caption(t, "values", "eigenvalues w: its tones, the same for both", 432, gold, tBeat + 0.7, tDrumEnd - 0.3)
-  shapeLine(t, "@[" & $Rows & ", " & $Cols & "]", tSet + 2.8, tFold)
+  caption(t, "vectors", "eigenvectors v: the shapes in which a drum moves", 78, ink, tModes + 0.1, tDrumEnd - 0.3)
+  caption(t, "values", "eigenvalues w: its tones, the same for both", 432, gold, tBeat + 1.7, tDrumEnd - 0.3)
+  shapeLine(t, "@[" & $Rows & ", " & $Cols & "]", tSet + 2.8, tSetEnd - 0.2)
   mandelbrot(t)
+  caption(t, "water", "water: how much is in each cell", 436, muted, tSnow + 1.6, tLean + 0.1)
+  caption(t, "lean", "the same array, leaned: six neighbours", 436, ink, tLean + 0.5, tFlow - 0.4)
+  caption(t, "gives", "air gives 0.05 to each neighbour", 436, ink, tFlow - 0.1, tFlow + 2.7)
+  caption(t, "keeps", "next to ice it stays: 0.60 + 3*0.05 = 0.75", 462, gold, tFlow + 0.9, tFlow + 2.7)
+  caption(t, "freezes", "at 1.00 water is ice", 436, ink, tFlow + 3.0, tGrow + 0.4)
+  snowScene(t)
+  airToLogo(t)
   logo(t)
   name(t)
+  callToAction(t)
+  flakes(t)
 
 # ------------------------------------------------------------------ sound: every note is something that lands
 func note(d: int): float = 261.63 * pow(2.0, ([0, 2, 4, 7, 9][d mod 5] + 12 * (d div 5)).float / 12)
 proc keys(line: string; start: Time; speed: float) =
   for i in countup(0, line.len - 1, 3):
     if line[i] != ' ': tick(start + i.float / speed, 900 + 90 * rnd(i, line.len), db = -30)
+for (line, start, stop) in titles:       # the tiles of a title land
+  for k in 0 .. 4: chime(start + 0.47 + 0.075 * k.float, note(6 + [0, 2, 1, 3, 4][k]), durMs = 420, pan = 0.12 * k.float - 0.4, gain = 0.04)
 for (line, start) in lines: keys(line, start, 28)
 for (line, start) in circleLines: keys(line, start, Quicker)
 for (line, start) in svdLines: keys(line, start, Quicker)
 for (line, start) in drumLines: keys(line, start, Quicker)
 for (line, start) in fourier: keys(line, start, Quick)
+for (line, start) in snowLines: keys(line, start, setSpeed)
 for i, line in setLines: keys(line, setStart(i), setSpeed)
 for k in 0 ..< 24:
   if k mod 2 == 0: chime(tDeal + 0.035 * k.float + 0.25, note(k div 2), durMs = 450, pan = (k mod 6).float / 6 - 0.4, gain = 0.045)
@@ -565,13 +817,27 @@ for i in 0 ..< 6: chime(tTri + 1.95 + 0.12 * i.float, note(3 + i), durMs = 350, 
 for (at, d) in [(tTri + 4.9, 4), (tTri + 6.7, 7), (tTri + 7.4, 9)]: chime(at, note(d), gain = 0.08)            # the ellipse, and its two directions
 for n in 0 ..< Ks.len: chime(tParts + partTime * n.float, note(n + 1), gain = 0.05 + 0.005 * n.float)
 for n, mode in Modes:            # the tones of the drums themselves, two octaves up from a low one
-  for which in 0 .. 1: chime(tBeat + 1.5 * n.float, 196.0 * skins[which].tones[mode] / skins[which].tones[0], durMs = 1300, pan = which.float - 0.5, gain = 0.06)
+  for which in 0 .. 1: chime(tModes + 1.5 * n.float, 196.0 * skins[which].tones[mode] / skins[which].tones[0], durMs = 1300, pan = which.float - 0.5, gain = 0.06)
+for which in 0 .. 1:             # each drum is hit once: all its tones together, every one at the pitch its eigenvalue gives
+  for n, tone in skins[which].tones:
+    let ratio = tone / skins[which].tones[0]
+    chime(tBeat + 1.4 * which.float, 196.0 * ratio, durMs = 1300 / sqrt(ratio), pan = which.float * 0.7 - 0.35, gain = 0.055 / ratio)
 for i in 0 ..< 8: chime(tWave + 1.8 + 0.12 * i.float, note(3 + int(round(2 * slow[32 * i + 8]))), durMs = 300, pan = 0.1 * i.float - 0.35, gain = 0.04)
 for (at, d) in [(tWave + 4.5, 6), (tPitches + 1.0, 2), (tPitches + 1.35, 8), (tClean + 2.3, 5)]: chime(at, note(d), gain = 0.08)
 for n in 0 ..< Turns:
   if n mod 2 == 0: chime(tTurn + 3.2 * n.float / Turns.float, note(3 + n div 2), durMs = 350, pan = 0.3, gain = 0.035)
+for i in 0 ..< 5: chime(tSnow + 0.9 + 0.12 * i.float, note(4 + i), durMs = 350, gain = 0.045)       # the cells
+chime(tSnow + 1.9, note(9), gain = 0.08)
+for (at, d) in [(tLean + 0.5, 3), (tLean + 1.3, 6)]: chime(at, note(d), gain = 0.07)
+for k in 0 .. 3:                 # the drops land, and at the fourth step the water freezes
+  for i in 0 .. 2: chime(tFlow + Slow[k] + (if k == 0: 1.2 else: 0.6) + 0.07 * i.float, note(5 + k + i), durMs = 400, pan = 0.3 * i.float - 0.3, gain = 0.05)
+for d in [7, 9, 11]: chime(tFlow + Slow[3] + 0.88, note(d), gain = 0.07)
+for i in 0 ..< 12: chime(tGrow + (tGrown - tGrow) * pow(i / 12, 0.8), note(2 + i), durMs = 450, pan = 0.25 * sin(i.float), gain = 0.04)
+for d in [7, 10, 12]: chime(tGrown + 0.3, note(d), durMs = 1800, gain = 0.06)
 riser(tFour, lead = 1.2)
 for q in 0 .. 3: chime(tFour + 0.1 + 0.4 * Turn[q].float, note([5, 10, 7, 9][q]), durMs = 1200, gain = 0.1)
+keys(prompt, tPrompt, 26)
+chime(tPrompt + prompt.len / 26 + 0.15, note(9), gain = 0.07)
 for d in [5, 7, 9, 10]: chime(tName + 0.75, note(d), durMs = 2600, gain = 0.06)
 
 film(seconds = tEnd, draw)

@@ -70,3 +70,38 @@
   kind: review
   weight: own
   toward: show
+
+- at: 2026-12-30 01:03
+  phase: 7
+  about: posts
+  context: "The scenes of the tiles film had no titles, and could be cryptic. We had proposed titles that name the mathematics."
+  decision: "Titles of Pietro's own: Arrays, Linear algebra, Fourier transform, then Fun with images, with sound and with math. Later: in capitals, more prominent, and with an effect when they come in."
+  kind: design
+  weight: own
+  toward: play
+
+- at: 2026-12-30 01:05
+  phase: 7
+  about: posts
+  context: "One more scene for the tiles film, Fun with snow."
+  decision: "It explains the model: a few square cells with their numbers, which become hexagons, then the water that flows, and only then the whole crystal, which flies on into the last screens."
+  kind: design
+  weight: own
+  toward: show
+
+- at: 2026-12-30 01:13
+  phase: 7
+  about: posts
+  context: "The tiles film ended with the name of the library and how to install it."
+  decision: "After the install commands comes a prompt for the viewer's own agent, because we live in the era of agents."
+  kind: design
+  weight: own
+  toward: play
+
+- at: 2026-12-31 04:07
+  phase: 7
+  about: posts
+  context: "The tiles film with the titles, the drums that can be heard, the snow and the prompt was done."
+  decision: "The film is good."
+  kind: review
+  weight: ok

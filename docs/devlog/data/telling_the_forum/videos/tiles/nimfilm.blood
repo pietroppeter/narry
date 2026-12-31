@@ -82,6 +82,21 @@ impl bloodshot.Painter for Film {
                 if c.kind == 0u32 {
                     let rect = ui.Rect.new(lerp(c.x, n.x, u), lerp(c.y, n.y, u), lerp(c.w, n.w, u), lerp(c.h, n.h, u))
                     let _ = bloodshot.draw_panel(mut v, "k${c.key}", rect, bloodshot.PanelSpec { radius: lerp(c.r, n.r, u), fill: ink })
+                } else if c.kind == 2u32 {
+                    // A tile between a square (r = 0) and a hexagon that stands on a corner (r = 1): the same six points.
+                    let x0 = lerp(c.x, n.x, u)
+                    let y0 = lerp(c.y, n.y, u)
+                    let x1 = x0 + lerp(c.w, n.w, u)
+                    let h = lerp(c.h, n.h, u)
+                    let y1 = y0 + h
+                    let d = lerp(c.r, n.r, u) * h * 0.25
+                    let xm = (x0 + x1) * 0.5
+                    let ab = ui.engine.TRI_SHARP_AB
+                    let ca = ui.engine.TRI_SHARP_CA
+                    stage.tri(ui.engine.tri_solid(xm, y0, x1, y0 + d, x1, y1 - d, ink, 1.0, ui.engine.NO_CLIP, ca))
+                    stage.tri(ui.engine.tri_solid(xm, y0, x1, y1 - d, xm, y1, ink, 1.0, ui.engine.NO_CLIP, ab | ca))
+                    stage.tri(ui.engine.tri_solid(xm, y0, xm, y1, x0, y1 - d, ink, 1.0, ui.engine.NO_CLIP, ab | ca))
+                    stage.tri(ui.engine.tri_solid(xm, y0, x0, y1 - d, x0, y0 + d, ink, 1.0, ui.engine.NO_CLIP, ab))
                 } else {
                     let l = c.label.to_u64()
                     let spec = bloodshot.TextSpec { x: lerp(c.x, n.x, u), y: lerp(c.y, n.y, u), size_pt: f.sizes[l], face: f.faces[l], ink }

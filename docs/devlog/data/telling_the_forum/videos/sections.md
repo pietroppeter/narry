@@ -4,9 +4,11 @@ Both are programs in Nim, and in both narry computes what moves. They end in the
 
 ### Tiles
 
-VIDEO tiles.mp4
+VIDEO tiles-snow.mp4
 
-Each line of narry is typed, and small tiles do what it says. An array of 24 is transposed while its memory stays still. Two squares of it are views, and their sum is a new array with a memory of its own: a number written through a square is in the big array too, and not in the sum. Then a matrix makes a circle an ellipse, a Fourier transform finds the two pitches of a wave and takes one away, a picture comes back from its strongest parts, and two drums of different shapes move with the same tones. At the end 2,240 tiles become a Mandelbrot set, and all of them fold into the four of the logo.
+Each line of narry is typed, and small tiles do what it says. An array of 24 is transposed while its memory stays still. Two squares of it are views, and their sum is a new array with a memory of its own: a number written through a square is in the big array too, and not in the sum. Then a matrix makes a circle an ellipse, a Fourier transform finds the two pitches of a wave and takes one away, a picture comes back from its strongest parts, and two drums of different shapes sound the same: the film hits each of them once. 2,240 tiles become a Mandelbrot set. Then water flows from cell to cell of an array and freezes, until there is a whole snow crystal. The air around it folds into the four tiles of the logo, and the film ends with something to try: a prompt for your agent.
+
+Each scene has a title in capitals. A title is made of arrays too: every letter is 7 rows of 5, and each 1 in it is a small tile that flies in.
 
 The film is made with [Bloodshot](https://github.com/anomalyco/bloodshot), a film studio where a film is code, and nimshot, a small Nim wrapper for it (a proof of concept). A film in nimshot is a function from the time to a list of shapes, so it can import narry like any other Nim program.
 
@@ -55,7 +57,7 @@ for k in [1, 2, 3, 5, 8, 14, 36]:
   matmul(p, vt[0 ..< k, _])
 ```
 
-**What do the drums have to do with it?** They are from the side quest [Two drums that sound the same](https://pietroppeter.github.io/narry/devlog/two-drums-that-sound-the-same/). A drum is a matrix as well, which says how every point pulls on the ones beside it. Its eigenvectors are the shapes in which the drum moves, and its eigenvalues give the tones: the gold marks are their square roots, and they are the same for both drums.
+**What do the drums have to do with it?** They are from the side quest [Two drums that sound the same](https://pietroppeter.github.io/narry/devlog/two-drums-that-sound-the-same/). A drum is a matrix as well, which says how every point pulls on the ones beside it. Its eigenvectors are the shapes in which the drum moves, and its eigenvalues give the tones: the gold marks are their square roots, and they are the same for both drums. The film also plays these tones: it hits the left drum and then the right one, and each time all the tones that the marks show sound together. They are moved to where one hears them well, with the lowest at 196 Hz.
 
 ```nim
 let (i, j) = (drum.i, drum.j)
@@ -79,6 +81,30 @@ for turn in 1 .. 24:
   (zr, zi) = (zr*zr - zi*zi + x, 2.0*zr*zi + y)
   stayed = stayed + (zr*zr + zi*zi <= 4.0)
 ```
+
+**How does the snow grow?** This is the model of the side quest [How snow crystals grow](https://pietroppeter.github.io/narry/devlog/how-snow-crystals-grow/), in its simplest form. `water` says how much water is in each cell, and a cell with 1.0 or more is ice. The array is square, but the film leans its rows so that every cell has six neighbours.
+At each step a cell of air keeps half of its water and gives a twelfth of it to each neighbour. Ice, and the cells that touch ice, only receive. So the cells beside the crystal fill up until they freeze:
+
+```nim
+var water = full([81, 81], 0.6)
+water[40, 40] = 1.0
+for step in 1 .. 181:
+  let ice = water >= 1.0
+  let edge = ice or around(ice) > 0
+  let air = where(edge, 0.0, water)
+  water = where(edge, water, 0.0) + air/2 + around(air)/12
+```
+
+The film leaves out `around`, the sum of the six neighbours of every cell. It moves the array with `roll`, once for each neighbour, and adds:
+
+```nim
+proc around(x: Array): Array =
+  result = zeros(shape(x))
+  for (i, j) in [(0, 1), (0, -1), (1, 0), (-1, 0), (1, -1), (-1, 1)]:
+    result = result + roll(roll(x, i, 0), j, 1)
+```
+
+After the first step, a cell beside the ice has 0.60 + 3 * 0.05 = 0.75, because three of its neighbours are air. After the fourth step it has 1.10 and is ice. After 181 steps the crystal has 787 cells, and no water was lost on the way: the array still holds the 3,937 it began with.
 
 ### Side quests
 
