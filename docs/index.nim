@@ -4,7 +4,6 @@ import nimib
 import tabelline, tabelline/nimib
 import blocks, site, made, python, benchmarks
 import devlog/data/narry_0_1/app as flake
-from review import nbVersion, newNbVersion
 import narry
 
 let posts = devlogPosts()

@@ -31,5 +31,5 @@ The review mode of every page has a new button, Talk: the reader speaks, scrolls
 
 ## Links
 
-- Code: `docs/assets/talk.js`, `docs/assets/review.js`; the check: `try.mjs`
+- Code: `talk_that_day.js`, and `docs/assets/review.js` at commit 96a64b3; the check: `try.mjs`
 - Page: `docs/upstream.nim`

@@ -12,7 +12,7 @@ const
   mediaUrl* = "https://" & libraryOwner & ".github.io/" & libraryName & "-media/"
     ## where the films, GIFs and heavy pictures are: another repository, whose files docs/data/media.json lists
   reviewHelpUrl* = "review-a-page/index.html"
-    ## the page that explains Bubble Star, the review mode; the small window behind its ? links there. A file of this site, so that a copy of the site leads to its own
+    ## the page that explains Bubble Star, with which a reader comments on a page; the small window behind its ? links there. A file of this site, so that a copy of the site leads to its own
   libraryIcon* = "❄️"      ## the icon in a browser's tab: one emoji
 
 # ---- what it is measured against

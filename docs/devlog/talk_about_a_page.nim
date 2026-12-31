@@ -5,13 +5,12 @@ import ../blocks
 
 nbInit
 nb.usePost()
-nb.builtWith("docs/assets/talk.js", "The part that listens and notes the taps.")
 
 nbText: """
 Every page of this site has a review mode: press **✎ Review**, select some words, write a comment, and copy all the comments as one text for the coding agent that works on the page. Pietro, the author of narry, the array library this site is about, reviews on his phone, where selecting and typing are slow.
 He asked for a way to look at a post, say what he thinks and tap what he means, so that the agent gets his words together with the things they are about.
 
-The review mode now has a button for that, **Talk**. This post says what it writes, how it works, and what else changed in the review mode on the same day. Talk is one file of JavaScript, [`talk.js`](https://github.com/pietroppeter/narry/blob/main/docs/assets/talk.js), about 470 lines long.
+The review mode now has a button for that, **Talk**. This post says what it writes, how it works, and what else changed in the review mode on the same day. Talk is one file of JavaScript, [`talk.js`](https://github.com/pietroppeter/narry/blob/96a64b3/docs/assets/talk.js), about 470 lines long.
 
 ## What Talk writes
 

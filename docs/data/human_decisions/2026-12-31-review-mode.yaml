@@ -31,3 +31,30 @@
   kind: steer
   weight: own
   source: TSi5KWCGLhQRAEjRN8Mf7a
+- at: 2026-12-31 18:54
+  phase: 7
+  about: framework
+  context: "Bubble Star had its own repository since the morning, and narry still had a copy of the code."
+  decision: "narry uses Bubble Star directly from its repository."
+  kind: steer
+  weight: own
+  record: "0139"
+  source: CpivfWwaSWkdK5kx2x88qL
+- at: 2026-12-31 18:56
+  phase: 7
+  about: look
+  context: "In the header the bubble looked blacker than the icons beside it, and an open review showed as a black square."
+  decision: "The bubble takes the colour of its neighbours, and while a review is open the colours of the site's theme. This is a setting of Bubble Star, for every site."
+  kind: design
+  weight: own
+  record: "0139"
+  source: LTgHDaQpL3GKofieEhKUKB
+- at: 2026-12-31 19:02
+  phase: 7
+  about: look
+  context: "Four ways an open review could show in narry's colours, drawn in light and in dark."
+  decision: "The whole bubble is purple, with the star cut out."
+  kind: design
+  weight: ok
+  record: "0139"
+  source: QWjatQuwcmqBGZocrvc7Ld

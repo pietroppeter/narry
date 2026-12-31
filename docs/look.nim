@@ -13,12 +13,14 @@ var elsewhere = {
   "nbHero": ("", "the top of a home page"), "nbPostDays": ("../devlog/", "the Devlog"), "nbKindFilter": ("../devlog/", "the Devlog"), "nbChanges": ("../changelog/", "the Changelog"), "nbChangeSearch": ("../changelog/", "the Changelog"),
   "nbAppScriptJs": ("", "a figure whose JavaScript is compiled already"), "nbAppScriptLater": ("", "a large figure that few readers reach"),
   "nbHumanDecisions": ("../decisions/", "the post that ends a phase"),
+  "nbVersion": ("", "a page that says its revision at its end"),
   "nbFilm": ("", "a post with a film or a screenshot"),
   "nbGallery": ("../side-quests/", "Side quests"),
   "nbLooks": ("", "a page that compares looks"), "nbLookSpecimen": ("", "a page that compares looks"), "nbFontSample": ("", "a page that compares looks"),
 }.toTable
 # >>> only narry
 elsewhere["nbHero"] = ("../", "the home page")
+elsewhere["nbVersion"] = ("../", "the home page, at its end")
 elsewhere["nbFilm"] = ("../devlog/telling-the-forum/", "the post for the Nim forum")
 elsewhere["nbAppScriptLater"] = ("../", "the home page, for the snowflake")
 for name in ["nbLooks", "nbLookSpecimen", "nbFontSample"]: elsewhere[name] = ("../devlog/the-look-iterated/", "The look, iterated")
@@ -476,7 +478,7 @@ A screenshot of any page therefore shows where it was taken. Four icons follow:
 nbBarIcons
 
 nbText: """
-In Bubble Star, the review mode, a reader selects words, comments on them, and copies all the comments at once.
+In [Bubble Star](https://github.com/pietroppeter/bubble-star) a reader selects words, comments on them, and copies all the comments at once.
 
 A link to a section stops just below the bar, so its title is not hidden.
 

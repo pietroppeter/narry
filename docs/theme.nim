@@ -8,7 +8,7 @@
 ## the first visit follows the system.
 ##
 ## Six values per mode, and every other colour is mixed from them in the browser, as in
-## tabelline's pages, so tabelline's tables (`optCssTheme()`) and the review mode read them as
+## tabelline's pages, so tabelline's tables (`optCssTheme()`) and Bubble Star read them as
 ## they are:
 ##
 ## - paper is marble, ink is basalt;
@@ -185,7 +185,7 @@ const
     ## the icons of the header; the last is GitHub's own mark, from its icons (Octicons, MIT), for the link that leads there
 
 const marks = &"""html {{ --beads-mark: {beadsMark}; --rod-line: {rodLine}; --link-mark: {linkMark};
-  --contents-mark: {contentsMark}; --review-mark: {reviewMark}; --moon-mark: {moonMark}; --sun-mark: {sunMark}; --github-mark: {githubMark}; }}
+  --contents-mark: {contentsMark}; --bubble-mark: {reviewMark}; --moon-mark: {moonMark}; --sun-mark: {sunMark}; --github-mark: {githubMark}; }}
 """
 
 # ------------------------------------------------------------------------------------- the rules
@@ -207,7 +207,7 @@ hr { border: 0; height: 8px; margin: 2.2rem 0; background: var(--line);
 strong { font-weight: 650; }
 
 /* the header, one line on a phone too: the wordmark (the way home), the part of the site, and an icon each for
-   the contents, the review mode, the light or dark mode and GitHub. It stays in sight */
+   the contents, Bubble Star, the light or dark mode and GitHub. It stays in sight */
 body > header { position: sticky; top: 0; z-index: 45; padding: .3rem 0 0; background: var(--paper);
   box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); }   /* its paper goes from edge to edge */
 .masthead { position: relative; display: flex; align-items: center; gap: .7rem; padding-bottom: .55rem; font: 500 .95rem var(--display); }
@@ -221,13 +221,18 @@ body > header { position: sticky; top: 0; z-index: 45; padding: .3rem 0 0; backg
 .masthead .tool ~ .tool { margin-left: -.7rem; }
 .masthead .repo { margin-right: -.65rem; }   /* the icon, not the room around it, ends where the text does */
 .tool::before { content: ""; width: 1.3rem; height: 1.3rem; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
-.tool:hover { color: var(--ink); }
+@media (hover: hover) { .tool:hover { color: var(--ink); } }   /* a phone keeps the hover of the last thing pressed */
 .tool.contents { --icon: var(--contents-mark); }
-.tool.review { --icon: var(--review-mark); }
+.tool.review { --icon: var(--bubble-mark); }
 .tool.look { --icon: var(--moon-mark); }
 html[data-look="dark"] .tool.look { --icon: var(--sun-mark); }
 .tool.repo { --icon: var(--github-mark); }
-.masthead .tool.review[aria-pressed="true"] { color: var(--paper); background: var(--ink); height: 36px; width: 40px; }
+/* Bubble Star (its own repository): its colours from the tokens. The bubble in the header is the one its script draws, grey as its neighbours, and purple while a review is open */
+:root { --bubble-star-paper: var(--paper); --bubble-star-ink: var(--ink); --bubble-star-accent: var(--secondary); --bubble-star-tap: var(--primary);
+  --bubble-star-warning: var(--warning); --bubble-star-font: var(--font); --bubble-star-open: var(--primary); --bubble-star-open-star: var(--paper); }
+[data-bubble-star]::before { display: none; }
+[data-bubble-star] svg { width: 1.3rem; height: 1.3rem; }
+.bs-line { margin: .8rem 0 1.4rem; color: var(--muted); }
 .masthead::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--ink);
   -webkit-mask: var(--rod-line) 0 50% / 32px 8px repeat-x; mask: var(--rod-line) 0 50% / 32px 8px repeat-x; }
 .wordmark, .masthead a.wordmark { display: inline-flex; align-items: center; gap: .45rem; font-weight: 750; font-size: 1.3rem;
@@ -657,7 +662,7 @@ details.built-file > p, p.built-file { font-size: .86rem; overflow-wrap: anywher
 }
 @media print {
   body > header { position: static; }
-  .masthead .tool, .rv-enter .rv-toggle, a.here { display: none; }
+  .masthead .tool, a.here { display: none; }
   body { max-width: none; }
 }
 """
@@ -730,28 +735,6 @@ const lookRules = """
 .font-sample pre { margin: 0 0 .6rem; }
 .font-sample pre > code { font-family: var(--mono); }
 """
-
-func scoped*(rules, scope: string): string =
-  ## Puts `scope` before every selector of `rules`; `html` itself becomes `scope`. Rules inside
-  ## `@media` are scoped too; comments are kept. (Used by the review mode, `review.nim`.)
-  var i = 0
-  while i < rules.len:
-    if rules.continuesWith("/*", i):
-      let e = rules.find("*/", i) + 2
-      result.add rules[i ..< e]; i = e
-    elif rules[i] in {'}', '\n', ' '}:
-      result.add rules[i]; inc i
-    elif rules.continuesWith("@media", i):
-      let e = rules.find('{', i) + 1
-      result.add rules[i ..< e]; i = e
-    else:
-      let e = rules.find('{', i)
-      var sels: seq[string]
-      for s in rules[i ..< e].split(','):
-        let s = s.strip
-        sels.add(if s == "html": scope else: scope & " " & s)
-      let close = rules.find('}', e)
-      result.add sels.join(", ") & " " & rules[e .. close]; i = close + 1
 
 # The rules of the drawings of an array (the post *Pictures of an array*,
 # docs/devlog/data/pictures_of_an_array/draw.nim) and of an interactive figure (`nbInteractive`).
@@ -1186,15 +1169,14 @@ proc assetHref*(name, pageFile: string): string =
   ## The link from a page (its HTML file) to a file the pages share, `docs/assets/<name>`.
   relativePath(assetsDir / name, absolutePath(pageFile).parentDir).replace('\\', '/')
 
-proc siteCss*(pageFile: string, extra = ""): string =
+proc siteCss*(pageFile: string): string =
   ## What a page puts in its head for its style: a link to `docs/assets/site.css` (written when
-  ## it changed), relative to the page; with `-d:singleFile`, the CSS itself. `extra` is CSS of
-  ## other modules every page has (the review mode's).
+  ## it changed), relative to the page; with `-d:singleFile`, the CSS itself. 
   when singleFile:
-    "<style>\n" & css & extra & "</style>"
+    "<style>\n" & css & "</style>"
   else:
     let file = assetsDir / "site.css"
-    if not fileExists(file) or readFile(file) != css & extra: writeFile(file, css & extra)
+    if not fileExists(file) or readFile(file) != css: writeFile(file, css)
     &"""<link rel="stylesheet" href="{assetHref("site.css", pageFile)}">"""
 
 const tokenColours* = ["--paper", "--shade", "--line", "--muted", "--ink", "--surface",

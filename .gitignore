@@ -5,6 +5,7 @@ nimcache-gpu/
 # every page is generated (docs/all.nim) and built by CI (.github/workflows/ci.yml)
 *.html
 docs/assets/site.css
+docs/assets/bubble-star.js
 # Python for the figure of a post, fetched when the pages are built (docs/devlog/data/narry_in_pyscript/fetch.sh)
 docs/assets/pyodide/
 docs/assets/apps/
@@ -29,6 +30,7 @@ tools/*
 !tools/*.sh
 !tools/*.py
 !tools/bigfiles.txt
+!tools/bubble.mjs
 !tools/bench/
 !tools/page/
 __pycache__/

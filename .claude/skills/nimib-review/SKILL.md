@@ -1,15 +1,15 @@
 ---
 name: nimib-review
-description: Use when a review export from a nimib page is pasted in the chat (Markdown with a YAML block or front matter holding `format: nimib-review/1` to `/6`), to apply each comment to the page's source and close the review round.
+description: Use when a review export from a nimib page is pasted in the chat (Markdown with a YAML block or front matter holding `format: bubble-star/1`, or `nimib-review/1` to `/6`), to apply each comment to the page's source and close the review round.
 metadata:
   status: draft
 ---
 
 # Apply a review export
 
-The review mode of a nimib page (`nbReview` in `docs/review.nim`, copied from tabelline) lets a reader
-open the review with a button, select text, comment on it, and export every comment as one text:
-a title, a YAML block (a ```yaml fence since `nimib-review/2`; a front matter between `---` lines
+[Bubble Star](https://github.com/pietroppeter/bubble-star), the button with a star on every page (called the review mode until 31 December 2026), lets a reader
+open a review, select text, comment on it, and export every comment as one text:
+a title, a YAML block (`bubble-star/1` is `nimib-review/6` with another name and `made_with`, the version of Bubble Star; a ```yaml fence since `nimib-review/2`; a front matter between `---` lines
 in `nimib-review/1`), then one Markdown section per comment, in page order. This skill turns that
 text into changes.
 
@@ -79,8 +79,7 @@ The quote is rendered text, not source. Search the notebook for it, and expect:
 
 - Markdown marks gone: `**bold**`, `` `code` ``, `*em*` appear without their marks, a link shows
   only its text, a line break in the source is a space in the quote.
-- Text made by code (a table, a generated list, the contents, a block of `blocks.nim` or
-  `review.nim`) is not
+- Text made by code (a table, a generated list, the contents, a block of `blocks.nim`) is not
   in the notebook's text: find the code or the data file that makes it.
 - Text in a shared block (a header, a footer) is in `docs/blocks.nim`, which changes every page;
   text of the roadmap and the coverage map is mostly in `docs/data/*.json`:

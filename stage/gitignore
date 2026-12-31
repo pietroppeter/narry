@@ -5,6 +5,7 @@ nimcache*/
 *.html
 docs/llms.txt
 docs/assets/site.css
+docs/assets/bubble-star.js
 _site/
 # compiled binaries
 docs/all

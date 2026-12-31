@@ -12,11 +12,11 @@ import std/[os, osproc, strutils, times, sequtils]
 const
   root = currentSourcePath().parentDir.parentDir
   framework = [
-    "docs/blocks.nim", "docs/highlighter.nim", "docs/theme.nim", "docs/site.nim", "docs/review.nim", "docs/phases_app.nim",
+    "docs/blocks.nim", "docs/highlighter.nim", "docs/theme.nim", "docs/site.nim", "docs/phases_app.nim",
     "docs/roadmap.nim", "docs/decisions.nim", "docs/human_decisions.nim", "docs/agents.nim", "docs/devlog/index.nim",
     "docs/look.nim", "docs/changelog.nim", "docs/changelog_app.nim", "docs/changes.nim", "docs/figures", "docs/playground/pyeditor.nim", "docs/playground/pyworker.nim",
     "docs/data/human_decisions/classes.yaml",
-    "docs/assets/fonts", "docs/assets/katex", "docs/assets/review.js", "docs/assets/talk.js", "docs/assets/REVIEW_VERSION",
+    "docs/assets/fonts", "docs/assets/katex",
     "tools/setup.sh", "tools/nimony.sh", "tools/nimonytest.sh", "tools/links.nim", "tools/drift.nim", "tools/agentfiles.nim", "tools/humandecisions.nim", "tools/pagetext.nim",
     ".github/actions/nim/action.yml", ".claude/skills/nimib-review/SKILL.md", ".claude/skills/fresh-reader/SKILL.md", ".claude/skills/clear-post/SKILL.md",
     "deps.lock", "nim.cfg", "config.nims", "LICENSE"]

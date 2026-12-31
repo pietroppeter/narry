@@ -77,7 +77,7 @@ jobs:
       - name: The human decisions
         run: nim r --hints:off tools/humandecisions.nim --check
       - name: No HTML, styles or colours in the pages
-        run: nim r tools/drift.nim --fail --allow:docs/theme.nim --allow:docs/blocks.nim --allow:docs/review.nim docs/
+        run: nim r tools/drift.nim --fail --allow:docs/theme.nim --allow:docs/blocks.nim docs/
       - name: Assemble site
         run: |
           mkdir _site

@@ -938,7 +938,7 @@ examples/               programs written with narry, a folder per library they f
 formulas/               real formulas: formulas.nim (in narry), formulas.json (in NumPy, written by tools/formulas.py)
 guide/                  the examples of the user guide: a program per section, and what each example prints (.txt)
 skills/narry/           the skill for agents that use narry, and the cases it is tried on; .claude-plugin/ lets an agent install it
-tools/                  setup.sh, nimony.sh, nimonytest.sh, onelooptest.sh, links.nim, drift.nim, sync_review.sh
+tools/                  setup.sh, nimony.sh, nimonytest.sh, onelooptest.sh, links.nim, drift.nim
   reference.py          asks NumPy and writes reference/values/ (uv)
   reference_complex.py  the cases of complex numbers, run by reference.py in a process of its own
   chains.py             asks NumPy and writes reference/chains.nim (uv)
@@ -963,6 +963,7 @@ tools/                  setup.sh, nimony.sh, nimonytest.sh, onelooptest.sh, link
   apidoc.nim            the API as data, from the source; --check keeps the Reference honest
   arraymancer.sh        nim with the Arraymancer backend: fetches Arraymancer, gives the flags
   gpu.sh                nim with the GPU backend: fetches wgpu-native, gives the flags
+  bubble.mjs            checks Bubble Star on the built pages, at a phone's size
   browser.sh            runs the tests, or a program, in Chrome, Firefox and Safari, on the CPU backend
   page.sh               runs a test in a browser with the GPU backend (page/ opens the browser and says what the page says)
   skillexamples.nim     runs the examples of skills/narry/SKILL.md, on Nim and on Nimony
@@ -989,7 +990,6 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   pages.nim             sitePages, the list of the living pages
   site.nim              the data the living pages share
   llms.nim              writes llms.txt, the Reference in Markdown and JSON, the coverage map in Markdown
-  review.nim            the review mode (tabelline's, changed here), assets/review.js
   assets/katex/         KaTeX, for nbMath: its VERSION says where it comes from
   data/roadmap.json     the roadmap
   data/coverage.json    every function of the standard and its status; coverage.nim is its page
@@ -1013,7 +1013,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   playground.nim        the page Playground; playground/ has its programs, what Python knows of the page, and the worker that runs it
   upstream.nim          the page Upstream debt: what could move to another project, from data/upstream.json
   hero.nim              the page How the home page is made: the band of squares at its top, its films, what was decided
-  reviewing.nim         the page How to review a page: the review mode for a reader, and where to send a review
+  reviewing.nim         the page How to review a page: Bubble Star for a reader, and where to send a review
   look.nim              the page The look: colours, typefaces, every block and every part figures share, at work
   figures/              what the interactive figures share: controls.nim (sliders, choices, switches), loudspeaker.nim and audio.nim, fingers.nim, paint.nim (a picture by the GPU), look_app.nim (the figures of The look)
   switches.nim          the page Switches: the compile switches the library reads
@@ -1075,7 +1075,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   itself show it as a tag with its word and its colour (`kindTag`, `nbPostCard`), and the
   roadmap does the same for a step.
 - After `nbInit`, call `nb.usePost()`: it sets the output file, the look, the title, the
-  contents and the review mode. Then Markdown and blocks, then `nbSave`.
+  contents and Bubble Star. Then Markdown and blocks, then `nbSave`.
 
 ```nim
 ## devlog: 23 Dec 2026 17:45 build.7 | Broadcasting, explained | How two shapes become one.
@@ -1186,7 +1186,7 @@ nbSave
 - Every page shows its own notebook, folded in the footer, and the pin: `usePage` does it.
 - A figure's program is named on a line that starts with `nbAppScript "`: `docs/scripts.nim` finds it there and compiles them all at once, before the pages.
 - **The header is one line, on a phone too** (Pietro, 27 December 2026): the mark and the name (the way home), the part of the site (`section`, a word or
-  two, at most as long as *Nim 2 and Nimony*; the home page says *Home*, so that a screenshot shows where it was taken), then an icon each for the contents, the review mode, the light or dark mode and GitHub. It stays in sight while the page scrolls (Pietro, 31 December 2026), so
+  two, at most as long as *Nim 2 and Nimony*; the home page says *Home*, so that a screenshot shows where it was taken), then an icon each for the contents, Bubble Star, the light or dark mode and GitHub. It stays in sight while the page scrolls (Pietro, 31 December 2026), so
   `scroll-padding-top` in `docs/theme.nim` keeps what a link leads to under it, and a title needs no way back to the contents. No page says that it is dated or kept up to date.
 - **The page *The look*** (`docs/look.nim`; Pietro, 28 December 2026) shows the colours, the typefaces, every block and every part that figures share, each at work. A new block of `docs/blocks.nim` gets its
   place there in the same pull request, or the page does not build; so does a new shared part of figures.
@@ -1202,44 +1202,26 @@ nbSave
   `nim r tools/links.nim` checks every link inside the site (files and `#anchors`) and to files
   of this repository; `nim r -d:ssl tools/links.nim --external` asks other sites too (404 and
   410 fail). CI runs the first on every run and the second once a week.
-- `nim r tools/drift.nim --fail --allow:docs/theme.nim --allow:docs/blocks.nim
-  --allow:docs/review.nim docs/` (in CI) fails when a page holds HTML, a style, a script or a
+- `nim r tools/drift.nim --fail --allow:docs/theme.nim --allow:docs/blocks.nim docs/` (in CI) fails when a page holds HTML, a style, a script or a
   hex colour.
 
-## Review mode
+## Bubble Star, for reviews
 
-- **Its name is Bubble Star** (Pietro, 31 December 2026), after the bubble with an asterisk that opens it. A reader meets that name on the pages; *a review* is what a reader writes and sends.
-- Every page has it (`usePage`, `usePost`): *Page revision N · edited D* under the lede,
-  and a speech bubble with an asterisk in the header (Pietro, 31 December 2026: anything you want to say), always in sight, opens and closes it (`data-review-button`; a page without such a button gets **✎ Review** beside the revision). The revision is the number of commits that changed the page's source,
-  so CI checks out the whole history. Say *page revision* wherever a reader sees it: *version* is
-  the library's (Pietro, 25 December 2026).
-- A page can name the library beside it, *Written for narry 0.1.0*:
+- **Every page has [Bubble Star](https://github.com/pietroppeter/bubble-star)** (Pietro, 31 December 2026; decision 0139), which began here as the review mode and now has a repository of its own. A reader meets that name on the pages; *a review* is what a reader writes and sends.
+- **Change it there, never here.** `deps.lock` has the commit we use. To take a newer one, change that line, run `sh tools/setup.sh --no-nimony`, build the pages, and run the check below. What a page does with it is in `usePage` (`docs/blocks.nim`), and its colours are the
+  variables `--bubble-star-…` in `docs/theme.nim`.
+- `usePage` and `usePost` add it: *Page revision N · edited D* under the lede, and a speech bubble with an asterisk in the header, always in sight, which opens and closes it. It is grey as the icons beside it, and purple while a review is open. The revision is the number of commits that changed the page's source,
+  so CI checks out the whole history. Say *page revision* wherever a reader sees it: *version* is the library's (Pietro, 25 December 2026).
+- A page can name the library beside it, *written for narry 0.1.0*:
   `usePage(library = "narry " & narryVersion)`. Without it, nothing is shown.
-- Pietro selects text, comments, and exports the comments as Markdown with a YAML block
-  (`format: nimib-review/6`). When such an export is pasted in a chat, follow the skill
+- Pietro selects text, comments, talks and taps, and **Export** copies everything as Markdown with a YAML block (`format: bubble-star/1`, or `nimib-review/6` from a page read before 31 December 2026). When such an export is pasted in a chat, follow the skill
   `.claude/skills/nimib-review/`.
 - **Reading a review with a talk in it** (Pietro, 29 December 2026). `source` is the file to change. Speech comes out with wrong words (*the top* was *the tap*), so read it for the sense. A mark such as `[tap 2]` can stand
   a few words away from what he meant: the list of taps under the text says what was tapped. What is not clear after that is a question to him, not a guess.
-- **Talk** (Pietro, 29 December 2026), in the same bar: he speaks, scrolls and taps, and the export says what he said, what was on the screen and what each tap was.
-  It is `docs/assets/talk.js`, which knows nothing of narry nor of the review mode, so that it can move to nimib: keep it so.
-  On an iPhone Safari may say that the microphone started and then give no words, with no error (reported to WebKit as bug 321436). Talk tries a new recogniser after 5 seconds, warns in the bar, and writes in the export
-  what each one said (*try 1: start audiostart*). Read that line first when words are missing.
-- **The ? in the bar opens a small window that says what the review is** (Pietro, 31 December 2026), with a link to the page *How to review a page*. It opens by itself the first time a review is opened in a browser, and never again.
-- The bar and the comment's box float, can be dragged, and are placed in what is really in sight (`movable`): on a phone the keyboard covers half the page and Safari
-  pushes what is fixed at its top out of sight. Nothing floats over a page that is not being reviewed.
+  When words are missing, read the line that says what the microphone did first (*try 1: start audiostart*): on an iPhone Safari may start it and give no words, with no error (WebKit's bug 321436).
 - A link to `page/?review` opens the page with its review open: use it for a preview Pietro is to comment on.
-- The page *How to review a page* (`docs/reviewing.nim`) explains all this to a reader, and the home page's *I like it, what now?* links it. A review is sent as a GitHub issue (Pietro, 29 December 2026). A change to the review mode changes that page too.
-- **Export copies everything in one press** (Pietro, 29 December 2026): no window opens, and he edits the text where he pastes it. *Clear* then appears, to empty the page. What an older revision of the page left in the browser and was never copied comes along.
-- After a change there, `node docs/devlog/data/talk_about_a_page/try.mjs PAGE.html` tries all of it at a phone's size, with a stand-in for the voice (15 seconds). A real voice is tried on a phone.
-- `docs/review.nim` and `docs/assets/review.js` come from tabelline (`docs/assets/REVIEW_VERSION`
-  has the commit) with changes made here: the words *page revision* with the library's name, the numbers of the section and of the figure
-  in an export (`In “The memory” (#the-memory), section 2.1, figure 3`), Talk, the bar and the box that move, and an export without a window.
-  Make other changes in tabelline, then `sh tools/sync_review.sh`, which stops, and copies
-  nothing, while tabelline's copy lacks them. A single review mode in nimib is planned to replace
-  the copies.
-- The export's `version:` field and the keys of the comments stored in a browser
-  (`nimib-review:<page>@v<N>`) keep the older word: the skill reads the first, and a new key would
-  lose the comments a reader has not exported yet.
+- The page *How to review a page* (`docs/reviewing.nim`) explains all this to a reader, and the home page's *I like it, what now?* links it. A review is sent as a GitHub issue (Pietro, 29 December 2026). A newer Bubble Star that works another way changes that page too.
+- After a change here or a newer commit, `node tools/bubble.mjs` opens the built pages in Chromium at a phone's size, comments and exports (a few seconds). Bubble Star's own repository tests every button. A real voice is tried on a phone.
 
 ## Tone and privacy
 

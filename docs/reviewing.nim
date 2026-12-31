@@ -1,5 +1,5 @@
-## How to review a page, docs/review-a-page/index.html: what a reader can do with the review mode that every page has, and where to send what
-## comes out of it. Kept up to date: a pull request that changes Bubble Star, the review mode (docs/review.nim, docs/assets/review.js, docs/assets/talk.js)
+## How to review a page, docs/review-a-page/index.html: what a reader can do with Bubble Star, which every page has, and where to send what
+## comes out of it. Kept up to date: a pull request that takes a newer Bubble Star (deps.lock) which works another way
 ## changes this page too.
 import std/strformat
 import nimib
@@ -11,7 +11,7 @@ nb.usePage(section = "Bubble Star", title = "How to review a page · narry", hom
            description = "Every page of narry's site can be commented on, in writing or by voice. How it works, and how to send your comments.")
 
 nbTitle "Bubble Star", "How to review a page", """
-Every page of this site has a speech bubble with a star at its top, which stays in sight while you scroll. It opens Bubble Star, which lets you comment on the page while you read it, in writing or by voice.
+Every page of this site has a speech bubble with a star at its top, which stays in sight while you scroll. It opens [Bubble Star](https://pietroppeter.github.io/bubble-star/), which lets you comment on the page while you read it, in writing or by voice.
 Then you copy all your comments with one press and send them to us in an issue.
 """
 
@@ -68,7 +68,7 @@ The bar and the comment's box can be dragged to another place, and they stay the
 
 A link that ends in `?review` opens the page with the review already open, such as [this page](?review).
 
-Bubble Star began as the review mode of the pages of [tabelline](https://github.com/pietroppeter/tabelline), a library for tables, and its post [Review mode](https://pietroppeter.github.io/tabelline/devlog/review-mode/) tells how. Talk was added to it here: see the post [Talk about a page](../devlog/talk-about-a-page/).
+Bubble Star began as the review mode of the pages of [tabelline](https://github.com/pietroppeter/tabelline), a library for tables, and its post [Review mode](https://pietroppeter.github.io/tabelline/devlog/review-mode/) tells how. Talk was added to it here: see the post [Talk about a page](../devlog/talk-about-a-page/). It now has [a repository of its own](https://github.com/pietroppeter/bubble-star), and you can put it on [any web page](https://pietroppeter.github.io/bubble-star/).
 """
 
 nbSave
