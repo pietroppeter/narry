@@ -186,3 +186,21 @@
   kind: design
   weight: own
   toward: show
+
+- at: 2026-12-31 16:02
+  phase: 7
+  about: posts
+  context: "The film began with an array of 4 rows of 6, and its strides were two numbers under it that nobody could follow."
+  decision: "It begins with arange(24) as one row. The reshape turns that row into the memory and puts the array on the right, and the strides are shown in a way that one understands."
+  kind: steer
+  weight: own
+  toward: simple
+
+- at: 2026-12-31 16:02
+  phase: 7
+  about: posts
+  context: "Four outlines of real mountains, from elevation data, for the background of the film."
+  decision: "None of the four is special enough, so an invented one, or else Monviso."
+  kind: review
+  weight: own
+  toward: show
