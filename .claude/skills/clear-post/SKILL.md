@@ -36,6 +36,7 @@ The reader is a programmer who knows NumPy, not this project, and reads once, on
 11. Code and tables are there to help the argument. Explain every name in the code that the reader has not met. In a new text, leave out rows and lines that the argument does not use, or write the idea in a few lines of Python or Nim.
 12. Keep the degree of certainty: a guess stays a guess, one case stays one case ("in rows of ten"), "slower than some" does not become "slower".
 13. **A sentence that is already clear stays as it is**, also when it is short, playful or lively. Before you change one, say to yourself what a reader would not understand in it. If you cannot, leave it. The same goes for headings.
+14. When a reader stops at a sentence, ask first whether the page needs it. Take it out when the argument holds without it, and explain it only when it does not. In the evaluation of 31 December 2026 the old text was preferred where the new one had added details that nobody had asked for.
 
 **Before:** "GitHub lends computers with nothing of ours on them, and each installed the package."
 **After:** "We tested the installation on GitHub's hosted machines, which start each run from a clean system, so no earlier copy of the library can hide a missing file."

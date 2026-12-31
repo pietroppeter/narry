@@ -96,7 +96,12 @@ The parcel is a `ptr DLParcel`, the address of a small object laid out as C lays
 | `major`, `minor` | the version of the agreement |
 | `owner`, `deleter` | for giving it back, in [Who throws it away](#who-throws-it-away) |
 
-*Tensor* is the word for an array in deep learning. This is the part of `toDlpack` that fills the parcel, shortened. `a` is the array, `steps` its strides, `kept` a new piece of memory with room for the parcel, and `sizes` the place in it for the shape and the strides:
+*Tensor* is the word for an array in deep learning. The code that fills these parts in is folded here.
+"""
+
+nbFold "How `toDlpack` fills the parcel":
+  nbText: """
+This is the part of `toDlpack` that does it, shortened. `a` is the array, `steps` its strides, `kept` a new piece of memory with room for the parcel, and `sizes` the place in it for the shape and the strides:
 
 ```nim
 kept.parcel.major = dlpackMajor
@@ -110,7 +115,9 @@ for k in 0 ..< n:
 kept.array = a                                 # keeps the numbers in memory
 result = cast[ptr DLParcel](kept)
 ```
+"""
 
+nbText: """
 ## The same numbers in Nim and in Python
 
 This page is a Nim program, and it can run Python too, with nimib's `nbPython`. So both can hold the same array at once. What passes between them is the address of the parcel. Python carries it in a *capsule*, a small object that holds an address, and `np.from_dlpack` asks an object for its capsule. Two procedures of this page, `lend` and `borrow`, take the address across. First narry lends, and NumPy writes:

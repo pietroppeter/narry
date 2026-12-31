@@ -447,8 +447,7 @@ index is a convention of Python's, not a fact about arrays, and each language ha
 to say "from the end": a word in Julia, `^` in Nim.
 """
 nbText: """
-For the rest of what goes between brackets the libraries differ in spelling only, and
-narry's are Arraymancer's: `_` for a whole axis, a bar for a step. The tables also show one thing that narry
+The rest of what goes between brackets differs in spelling, and some libraries lack a step or a mask. narry's spellings are Arraymancer's: `_` for a whole axis, a bar for a step. The tables also show one thing that narry
 does not have yet: a mask between the brackets.
 """
 nbFold "The tables for a whole axis, a step, a mask, a new axis and a transpose":

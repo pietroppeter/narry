@@ -55,7 +55,7 @@ nbMermaid("""flowchart TD
 nbText: """
 One thing had to change in Nim. A compiled program normally *links* a library: it says at its birth which ones it needs, and does not start when one is missing. narry must start without. So the package is built with a new switch, `-d:narryWgpuLater`: it keeps an empty list of the functions it will want from wgpu-native, and fills it when the first array goes to the GPU, from the file it finds in the package `wgpu`. If there is no such package, or no GPU, the array is not made, and the error says which of the two it was. A Nim program can use the switch too.
 
-The backend itself, the part of narry that keeps arrays on the GPU and computes there, compiled into every package, adds a tenth to it: from 1.0 to 1.1 megabytes.
+The backend itself, the part of narry that keeps arrays on the GPU and computes there, is compiled into every package. It made the one for Linux a tenth larger, from 1.0 to 1.1 megabytes.
 
 ## What `int64` means where there is none
 

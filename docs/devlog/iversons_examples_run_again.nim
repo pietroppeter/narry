@@ -372,7 +372,7 @@ step:((⍺∘.*¯1+⍳⍴⍵)+.×⍵)÷×/0 1↓(¯1+⍳⍴⍺)⌽⍺∘.-⍺
 `⍺` is what stands on the left of `step`, the guesses, and `⍵` what stands on its right, the coefficients. `step` answers how much to correct each guess, and it is a division. Before the `÷` is the polynomial at each guess `z`. After it is each guess
 minus every *other* guess, multiplied. APL turns each row and drops its first item to leave out "itself minus itself", which is zero. We add the identity matrix, so
 that this one zero is a 1 and does no harm. The lecture calls `step` a generalization of Newton's method, which divides the value of a
-function by its slope: at a root, that product of differences is the slope of the polynomial, and near the roots it is close to it.
+function by its slope: when every guess is at a root, that product of differences is the slope of the polynomial there, and when the guesses are near the roots it is close to it.
 
 """ & code("step")
 

@@ -180,11 +180,11 @@ nbCode:
 nbText: &"""
 The last line says that the table times its own transpose, which is the table flipped over its diagonal, is the table that changes nothing. Each number in that product is one row of the table times another. A row times itself gives 1, so the direction it stands for keeps its length. Two different rows give 0, so their directions stay at right angles. That is what makes it a turn: no house gets longer or crooked on the way.
 
-All {corners} corners go through this table at once. Dividing by how far away they are makes far things small, which is all there is to perspective. The faces that look away from you are dropped, and `argsort` puts the others in order, the far ones first, so that near
-things are painted over them:
+All {corners} corners go through this table at once. Dividing by how far away they are makes far things small, which is all there is to perspective. `argsort` puts the faces in order, the far ones first, so that near
+things are painted over them, and then the faces that look away from you are dropped:
 """ & codeOf("view.nim", "seen") & &"""
 
-This runs again for every step of your finger, the sorting too, because other faces are near then. There is no 3D library here, only narry and the browser's plain canvas. A library such as three.js would hand the same table to the graphics card, which turns the corners and paints the faces far faster, and could give the lamps their shadows.
+This runs again for every step of your finger, the sorting too, because other faces are near then. There is no 3D library here, only narry and the browser's plain canvas. A library such as three.js would hand the same table to the graphics card, which is made to turn corners and paint faces, and could give the lamps their shadows.
 
 This is how long each part takes when Nim compiles the program to C, and to JavaScript:
 

@@ -276,7 +276,7 @@ bring them change the answers.
 
 Two small things came with it. The constant `e` is beside `pi`. A name of one letter handed to
 every program looks risky, but a program's own `e` wins where it is declared, so
-`except ArrayError as e` still means the error (`ArrayError` is what narry raises). And an array of one integer is an index, which
+`except ArrayError as e` still means the error (`ArrayError` is what narry raises). And an array with no axes that holds one integer is an index, which
 is what Python's `__index__` is for:
 """
 

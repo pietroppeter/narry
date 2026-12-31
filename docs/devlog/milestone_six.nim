@@ -172,7 +172,7 @@ Seven in an evening, side by side with the steps. They leant towards snow, becau
 
 """ & phase["merged"].getElems.mapIt(&"- *{it[0].getStr}* is now in *{it[1].getStr}*\n").join("") & &"""
 
-By the rule, a quest that is still waiting after the clean-ups of two different phases leaves the list. Counted by the letter, that is {phase["by_the_rule"].len} of them today, nearly all. The rule was made for quests that wait for long, and this phase lasted twelve hours. So none has left, and it is
+By the rule, a quest that is still waiting after the clean-ups of two different phases leaves the list. That is {phase["by_the_rule"].len} of them today, nearly all, not counting three that are marked to come next and one that has Pietro's name in it. The rule was made for quests that wait for long, and this phase lasted twelve hours. So none has left, and it is
 the first question for Pietro below.
 
 ## Looking back

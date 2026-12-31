@@ -150,7 +150,7 @@ more rows, such as the one on `x += x`, had been checked only in an experiment b
 """
 
 nbText: &"""
-A new compiler could also make narry slower. So we built narry with each of the two commits of Nimony and timed the same operations on arrays with both, such as `a + b`, `sum` and `sort`: {ratios(1000).len} cases at a thousand items, a few less at ten and at a million, five passes, keeping the fastest. In the
+A new compiler could also make narry slower. So we built narry with each of the two commits of Nimony and timed the same operations on arrays with both, such as `a + b`, `sum` and `sort`: {ratios(1000).len} cases at a thousand items (four of them on tables of 1,000 by 1,000), {ratios(1_000_000).len} at a million and {ratios(10).len} at ten, five passes, keeping the fastest. In the
 middle case narry built by the new commit takes {middle(1000)} times as long as by the old one at a thousand items, {middle(1_000_000)} at a million, and {middle(10)} at ten, where 1 is the same time and more is slower.
 The machine, a virtual one with four cores of an Intel Xeon, was noisy, and single cases moved both ways.
 

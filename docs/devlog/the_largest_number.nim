@@ -75,7 +75,7 @@ Neither list waits for the other, and a processor can work on both in the same m
 
 ## Why it took so many tries
 
-The idea is short. The trouble is to say it so that a compiler understands. We never tell the processor what to do: we write a loop, and hope that gcc or clang sees that it can take four or eight numbers at once. They see different things. Here are some of the loops we wrote, in C, each on a million `float32`, in nanoseconds a number:
+The idea is short. The trouble is to say it so that a compiler understands. In these loops we do not tell the processor what to do: we write the loop, and hope that gcc or clang sees that it can take four or eight numbers at once. They see different things. Here are some of the loops we wrote, in C, each on a million `float32`, in nanoseconds a number:
 
 | How it is written | gcc, Linux | clang, Mac |
 |---|---:|---:|{tried}

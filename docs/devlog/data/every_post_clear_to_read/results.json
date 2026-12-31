@@ -1,0 +1,901 @@
+{
+"about": "The evaluation of 31 December 2026: the votes of three judges on 30 pairs, the sentences eight readers could not follow in ten posts, old and new, and the statements checked in 20 sections.",
+"pairs": [
+{
+"post": "arrays_on_small_devices",
+"section": "What was checked and what was not",
+"clearer": [
+"old",
+"new",
+"new"
+],
+"rather": [
+"old",
+"new",
+"new"
+]
+},
+{
+"post": "an_open_set_of_backends",
+"section": "For Pietro",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"new",
+"new",
+"new"
+]
+},
+{
+"post": "a_gpu_in_a_page",
+"section": "The short version",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"new",
+"new",
+"new"
+]
+},
+{
+"post": "a_planet_lost_and_found",
+"section": "The orbit that misses least",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"new",
+"new",
+"new"
+]
+},
+{
+"post": "complex_arrays",
+"section": "Two floats a number, and parts that are views",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"new",
+"new",
+"new"
+]
+},
+{
+"post": "the_last_names",
+"section": "Two libraries, one row of numbers",
+"clearer": [
+"old",
+"equal",
+"old"
+],
+"rather": [
+"old",
+"old",
+"old"
+]
+},
+{
+"post": "an_llms_txt",
+"section": "The test: an agent with only the address",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"new",
+"new",
+"new"
+]
+},
+{
+"post": "a_mandelbrot_set_broadcast",
+"section": "What it costs",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"new",
+"old",
+"equal"
+]
+},
+{
+"post": "not_a_number_a_biography",
+"section": "What was checked, and what was not",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"new",
+"new",
+"new"
+]
+},
+{
+"post": "indexing_with_masks",
+"section": "When the shape depends on the numbers",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"new",
+"new",
+"new"
+]
+},
+{
+"post": "two_drums_that_sound_the_same",
+"section": "What can be heard after all",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"new",
+"new",
+"new"
+]
+},
+{
+"post": "a_square_for_every_side_quest",
+"section": "What it costs",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"new",
+"new",
+"new"
+]
+},
+{
+"post": "a_map_of_julia_sets",
+"section": "One rule, two pictures",
+"clearer": [
+"new",
+"new",
+"equal"
+],
+"rather": [
+"equal",
+"equal",
+"equal"
+]
+},
+{
+"post": "what_happens_in_a_snow_globe",
+"section": "The water, as fifty swirls",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"new",
+"new",
+"new"
+]
+},
+{
+"post": "the_plan_for_the_complete_library",
+"section": "What waits for Pietro",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"new",
+"new",
+"new"
+]
+},
+{
+"post": "what_is_a_shader",
+"section": "Where it comes from",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"new",
+"new",
+"new"
+]
+},
+{
+"post": "two_machines_one_benchmark",
+"section": "The two pictures",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"new",
+"new",
+"new"
+]
+},
+{
+"post": "milestone_seven",
+"section": "The checks",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"new",
+"new",
+"new"
+]
+},
+{
+"post": "a_plugin_that_knows_arrays",
+"section": "What was checked, and what was not",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"equal",
+"new",
+"new"
+]
+},
+{
+"post": "an_optimiser_beside_scipys",
+"section": "Where there is no number",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"new",
+"new",
+"new"
+]
+},
+{
+"post": "the_first_arrays",
+"section": "1960: Algol makes it a word",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"new",
+"new",
+"new"
+]
+},
+{
+"post": "docs_that_cannot_lie",
+"section": "What a doc comment is",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"new",
+"new",
+"new"
+]
+},
+{
+"post": "how_other_languages_do_arrays",
+"section": "The findings, first",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"new",
+"new",
+"new"
+]
+},
+{
+"post": "tensors_and_arrays_in_nim",
+"section": "The findings, first",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"new",
+"new",
+"new"
+]
+},
+{
+"post": "pictures_of_an_array",
+"section": "A mosaic, reshaped",
+"clearer": [
+"equal",
+"equal",
+"equal"
+],
+"rather": [
+"equal",
+"equal",
+"equal"
+]
+},
+{
+"post": "a_backend_with_no_float64",
+"section": "Learning in half the digits",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"new",
+"new",
+"equal"
+]
+},
+{
+"post": "a_playground_in_python",
+"section": "A program from a stranger",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"new",
+"new",
+"new"
+]
+},
+{
+"post": "name_that_tune",
+"section": "Stars",
+"clearer": [
+"new",
+"new",
+"new"
+],
+"rather": [
+"new",
+"new",
+"new"
+]
+},
+{
+"post": "the_referee",
+"section": "A question for Pietro",
+"clearer": [
+"new",
+"new",
+"equal"
+],
+"rather": [
+"new",
+"new",
+"equal"
+]
+},
+{
+"post": "as_fast_as_numpy",
+"section": "What is compared",
+"clearer": [
+"equal",
+"old",
+"new"
+],
+"rather": [
+"old",
+"old",
+"new"
+]
+}
+],
+"readings": [
+{
+"reader": 0,
+"post": "two_machines_one_benchmark",
+"text": "new",
+"words": 2225,
+"sentences": 32
+},
+{
+"reader": 0,
+"post": "what_is_a_shader",
+"text": "old",
+"words": 2943,
+"sentences": 46
+},
+{
+"reader": 0,
+"post": "tensors_and_arrays_in_nim",
+"text": "old",
+"words": 4692,
+"sentences": 72
+},
+{
+"reader": 0,
+"post": "complex_arrays",
+"text": "old",
+"words": 3321,
+"sentences": 60
+},
+{
+"reader": 0,
+"post": "docs_that_cannot_lie",
+"text": "old",
+"words": 1194,
+"sentences": 28
+},
+{
+"reader": 1,
+"post": "an_optimiser_beside_scipys",
+"text": "old",
+"words": 2950,
+"sentences": 69
+},
+{
+"reader": 1,
+"post": "a_gpu_in_a_page",
+"text": "new",
+"words": 2908,
+"sentences": 54
+},
+{
+"reader": 1,
+"post": "not_a_number_a_biography",
+"text": "new",
+"words": 3911,
+"sentences": 56
+},
+{
+"reader": 1,
+"post": "two_drums_that_sound_the_same",
+"text": "new",
+"words": 5767,
+"sentences": 82
+},
+{
+"reader": 1,
+"post": "how_other_languages_do_arrays",
+"text": "new",
+"words": 6563,
+"sentences": 89
+},
+{
+"reader": 2,
+"post": "a_gpu_in_a_page",
+"text": "old",
+"words": 2419,
+"sentences": 31
+},
+{
+"reader": 2,
+"post": "an_optimiser_beside_scipys",
+"text": "new",
+"words": 3630,
+"sentences": 43
+},
+{
+"reader": 2,
+"post": "two_machines_one_benchmark",
+"text": "old",
+"words": 1646,
+"sentences": 36
+},
+{
+"reader": 2,
+"post": "what_is_a_shader",
+"text": "new",
+"words": 3380,
+"sentences": 38
+},
+{
+"reader": 2,
+"post": "tensors_and_arrays_in_nim",
+"text": "new",
+"words": 5337,
+"sentences": 51
+},
+{
+"reader": 3,
+"post": "two_drums_that_sound_the_same",
+"text": "old",
+"words": 4650,
+"sentences": 50
+},
+{
+"reader": 3,
+"post": "docs_that_cannot_lie",
+"text": "new",
+"words": 1383,
+"sentences": 8
+},
+{
+"reader": 3,
+"post": "how_other_languages_do_arrays",
+"text": "old",
+"words": 5991,
+"sentences": 53
+},
+{
+"reader": 3,
+"post": "not_a_number_a_biography",
+"text": "old",
+"words": 3470,
+"sentences": 39
+},
+{
+"reader": 3,
+"post": "complex_arrays",
+"text": "new",
+"words": 3920,
+"sentences": 27
+},
+{
+"reader": 4,
+"post": "two_machines_one_benchmark",
+"text": "old",
+"words": 1646,
+"sentences": 47
+},
+{
+"reader": 4,
+"post": "what_is_a_shader",
+"text": "new",
+"words": 3380,
+"sentences": 62
+},
+{
+"reader": 4,
+"post": "tensors_and_arrays_in_nim",
+"text": "new",
+"words": 5337,
+"sentences": 83
+},
+{
+"reader": 4,
+"post": "complex_arrays",
+"text": "new",
+"words": 3920,
+"sentences": 64
+},
+{
+"reader": 4,
+"post": "docs_that_cannot_lie",
+"text": "new",
+"words": 1383,
+"sentences": 23
+},
+{
+"reader": 5,
+"post": "an_optimiser_beside_scipys",
+"text": "new",
+"words": 3630,
+"sentences": 62
+},
+{
+"reader": 5,
+"post": "a_gpu_in_a_page",
+"text": "old",
+"words": 2419,
+"sentences": 62
+},
+{
+"reader": 5,
+"post": "not_a_number_a_biography",
+"text": "old",
+"words": 3470,
+"sentences": 77
+},
+{
+"reader": 5,
+"post": "two_drums_that_sound_the_same",
+"text": "old",
+"words": 4650,
+"sentences": 91
+},
+{
+"reader": 5,
+"post": "how_other_languages_do_arrays",
+"text": "old",
+"words": 5991,
+"sentences": 93
+},
+{
+"reader": 6,
+"post": "a_gpu_in_a_page",
+"text": "new",
+"words": 2908,
+"sentences": 47
+},
+{
+"reader": 6,
+"post": "an_optimiser_beside_scipys",
+"text": "old",
+"words": 2950,
+"sentences": 65
+},
+{
+"reader": 6,
+"post": "two_machines_one_benchmark",
+"text": "new",
+"words": 2225,
+"sentences": 33
+},
+{
+"reader": 6,
+"post": "what_is_a_shader",
+"text": "old",
+"words": 2943,
+"sentences": 45
+},
+{
+"reader": 6,
+"post": "tensors_and_arrays_in_nim",
+"text": "old",
+"words": 4692,
+"sentences": 74
+},
+{
+"reader": 7,
+"post": "two_drums_that_sound_the_same",
+"text": "new",
+"words": 5767,
+"sentences": 79
+},
+{
+"reader": 7,
+"post": "docs_that_cannot_lie",
+"text": "old",
+"words": 1194,
+"sentences": 19
+},
+{
+"reader": 7,
+"post": "how_other_languages_do_arrays",
+"text": "new",
+"words": 6563,
+"sentences": 81
+},
+{
+"reader": 7,
+"post": "not_a_number_a_biography",
+"text": "new",
+"words": 3911,
+"sentences": 55
+},
+{
+"reader": 7,
+"post": "complex_arrays",
+"text": "old",
+"words": 3321,
+"sentences": 59
+}
+],
+"flagged by both readers, by tenth of the page": [
+42,
+35,
+26,
+33,
+27,
+33,
+33,
+37,
+42,
+28
+],
+"facts": [
+{
+"post": "a_fresh_nimony",
+"section": "Is it as fast?",
+"statements": 22,
+"wrong_before_too": 0,
+"wrong_from_the_rewrite": 1,
+"no_source": 2,
+"put_right": 1
+},
+{
+"post": "a_recording_that_remembers",
+"section": "Is it worth recording on the processor?",
+"statements": 27,
+"wrong_before_too": 0,
+"wrong_from_the_rewrite": 0,
+"no_source": 1,
+"put_right": 1
+},
+{
+"post": "a_sound_as_a_picture",
+"section": "The tone that turns back",
+"statements": 15,
+"wrong_before_too": 0,
+"wrong_from_the_rewrite": 0,
+"no_source": 0,
+"put_right": 0
+},
+{
+"post": "a_town_of_arrays",
+"section": "The painter: turning is multiplying",
+"statements": 43,
+"wrong_before_too": 1,
+"wrong_from_the_rewrite": 0,
+"no_source": 2,
+"put_right": 1
+},
+{
+"post": "arrays_on_a_gpu_from_python",
+"section": "How a small package gets to a GPU",
+"statements": 34,
+"wrong_before_too": 1,
+"wrong_from_the_rewrite": 0,
+"no_source": 0,
+"put_right": 0
+},
+{
+"post": "casts_and_limits",
+"section": "What the library says of itself",
+"statements": 18,
+"wrong_before_too": 1,
+"wrong_from_the_rewrite": 0,
+"no_source": 0,
+"put_right": 0
+},
+{
+"post": "how_an_optimiser_stops",
+"section": "What was checked, and what was not",
+"statements": 20,
+"wrong_before_too": 1,
+"wrong_from_the_rewrite": 0,
+"no_source": 1,
+"put_right": 1
+},
+{
+"post": "how_array_formulas_are_written",
+"section": "Brackets, side by side",
+"statements": 25,
+"wrong_before_too": 1,
+"wrong_from_the_rewrite": 0,
+"no_source": 1,
+"put_right": 2
+},
+{
+"post": "how_small_can_narry_get",
+"section": "The smallest program",
+"statements": 17,
+"wrong_before_too": 0,
+"wrong_from_the_rewrite": 0,
+"no_source": 0,
+"put_right": 0
+},
+{
+"post": "iversons_examples_run_again",
+"section": "The way back: from the coefficients to the roots",
+"statements": 37,
+"wrong_before_too": 0,
+"wrong_from_the_rewrite": 1,
+"no_source": 1,
+"put_right": 0
+},
+{
+"post": "milestone_six",
+"section": "What waits for Pietro",
+"statements": 24,
+"wrong_before_too": 1,
+"wrong_from_the_rewrite": 0,
+"no_source": 0,
+"put_right": 0
+},
+{
+"post": "milestone_three",
+"section": "What changes in the rules",
+"statements": 10,
+"wrong_before_too": 0,
+"wrong_from_the_rewrite": 0,
+"no_source": 0,
+"put_right": 0
+},
+{
+"post": "milestone_two",
+"section": "The split into phases",
+"statements": 26,
+"wrong_before_too": 1,
+"wrong_from_the_rewrite": 0,
+"no_source": 0,
+"put_right": 0
+},
+{
+"post": "narry_0_2",
+"section": "0.2.1, a day later: Python and a GPU",
+"statements": 27,
+"wrong_before_too": 0,
+"wrong_from_the_rewrite": 0,
+"no_source": 0,
+"put_right": 0
+},
+{
+"post": "proofs_that_run",
+"section": "A proof you can run",
+"statements": 30,
+"wrong_before_too": 0,
+"wrong_from_the_rewrite": 1,
+"no_source": 1,
+"put_right": 0
+},
+{
+"post": "the_largest_number",
+"section": "Why it took so many tries",
+"statements": 20,
+"wrong_before_too": 1,
+"wrong_from_the_rewrite": 0,
+"no_source": 0,
+"put_right": 0
+},
+{
+"post": "the_same_random_numbers",
+"section": "What was found",
+"statements": 47,
+"wrong_before_too": 1,
+"wrong_from_the_rewrite": 0,
+"no_source": 1,
+"put_right": 4
+},
+{
+"post": "two_answers_for_every_fit",
+"section": "How far from the bottom scikit-learn stops",
+"statements": 26,
+"wrong_before_too": 2,
+"wrong_from_the_rewrite": 1,
+"no_source": 1,
+"put_right": 1
+},
+{
+"post": "what_the_formulas_waited_for",
+"section": "The findings, first",
+"statements": 25,
+"wrong_before_too": 0,
+"wrong_from_the_rewrite": 0,
+"no_source": 0,
+"put_right": 0
+},
+{
+"post": "which_piece_of_scipy",
+"section": "Where the formulas that skip a missing number live",
+"statements": 18,
+"wrong_before_too": 1,
+"wrong_from_the_rewrite": 0,
+"no_source": 0,
+"put_right": 0
+}
+]
+}

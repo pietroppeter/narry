@@ -96,7 +96,7 @@ nbNote(&"""
   floats of `rand` and `uniform` are made with arithmetic that every machine does the same
   way: they are NumPy's bits everywhere.
 - **Within a few last bits for the bell curve.** `randn` and `normal` go through a
-  logarithm, and two maths libraries may differ in a logarithm's last bit. Compiled to C on
+  logarithm, and two maths libraries may differ in a logarithm's last bit. Compiled to C with Nim 2 on
   Linux, {thousands(perDraw)} normal draws out of {thousands(perDraw)} are NumPy's bits. In
   JavaScript {thousands(jsOff)} of them are not, the farthest {farthest} units in the last
   place away (a unit is the step from a float to the next). The roadmap promised "bit for bit": that is true of the random 32-bit numbers that
@@ -382,7 +382,7 @@ block:
   nbTable t
 
 nbText: &"""
-Compiled to C on this machine ({measured["machine"].getStr}, the one NumPy's values were
+Compiled to C with Nim 2 on this machine ({measured["machine"].getStr}, the one NumPy's values were
 stored on), every draw is NumPy's bits: it is the same logarithm. On the other two targets
 about 3 normal draws in 100 differ, most by one unit, and one in {thousands(perDraw)}
 by three. `normal(10.0, 0.5)`, the bell curve around 10, differs less, because adding 10 rounds most of the difference
