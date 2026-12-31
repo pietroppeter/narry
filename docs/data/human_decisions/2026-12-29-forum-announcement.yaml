@@ -114,3 +114,111 @@
   kind: review
   weight: own
   toward: show
+
+- at: 2026-12-31 11:08
+  phase: 7
+  about: posts
+  context: "In the first scene of the tiles film the arrays were a, x, y and c."
+  decision: "They are a, b, c and d, and every name in the code of the film is one that a reader expects."
+  kind: review
+  weight: own
+  toward: familiar
+
+- at: 2026-12-31 11:08
+  phase: 7
+  about: posts
+  context: "The snow crystal of the film had six heavy leaves."
+  decision: "Another, lighter crystal, and the snow that falls behind the film may settle at the bottom, uneven, and grow towards the end."
+  kind: design
+  weight: own
+  toward: show
+
+- at: 2026-12-31 11:08
+  phase: 7
+  about: posts
+  context: "The last screen said: or just prompt your agent."
+  decision: "Without the word just."
+  kind: review
+  weight: own
+  toward: simple
+
+- at: 2026-12-31 11:12
+  phase: 7
+  about: posts
+  context: "The purple tile that goes on side quests in the clay film, and is yellow while it is away, had no name."
+  decision: "It is called Tesserina."
+  kind: design
+  weight: own
+  toward: play
+
+- at: 2026-12-31 14:16
+  phase: 7
+  about: posts
+  context: "Four snowflakes were drawn for the technical film, each from another amount of water in the air."
+  decision: "The third one, lighter and with more branches. The snow that settles at the bottom of the film looked dirty in grey, so it is white with a little blue."
+  kind: review
+  weight: own
+  toward: show
+
+- at: 2026-12-31 14:18
+  phase: 7
+  about: posts
+  context: "The snow of the film settled only towards the end, in front of an empty night."
+  decision: "It snows behind the code from the first second, and settles from then on. On the last screen the name moves up when the prompt comes, so that everything has room and starts at the same left edge."
+  kind: steer
+  weight: own
+  toward: show
+
+- at: 2026-12-31 14:21
+  phase: 7
+  about: posts
+  context: "The first scene of the film added two squares side by side, a choice from when their sum had to be found in the big array too."
+  decision: "The purple square goes in the top right corner, and the yellow view has another shape, so that the scene also shows broadcasting between two views."
+  kind: steer
+  weight: own
+  toward: show
+
+- at: 2026-12-31 14:24
+  phase: 7
+  about: posts
+  context: "Two versions of the film, with and without dark mountains in the background."
+  decision: "With the mountains, high on the left behind the code and low on the right behind the tiles, in the outline of a real mountain."
+  kind: design
+  weight: own
+  toward: show
+
+- at: 2026-12-31 16:02
+  phase: 7
+  about: posts
+  context: "The film began with an array of 4 rows of 6, and its strides were two numbers under it that nobody could follow."
+  decision: "It begins with arange(24) as one row. The reshape turns that row into the memory and puts the array on the right, and the strides are shown in a way that one understands."
+  kind: steer
+  weight: own
+  toward: simple
+
+- at: 2026-12-31 16:02
+  phase: 7
+  about: posts
+  context: "Four outlines of real mountains, from elevation data, for the background of the film."
+  decision: "None of the four is special enough, so an invented one, or else Monviso."
+  kind: review
+  weight: own
+  toward: show
+
+- at: 2026-12-31 16:10
+  phase: 7
+  about: posts
+  context: "Invented mountains with sharp peaks behind the code of the film."
+  decision: "Less sharp, more like hills than mountains."
+  kind: review
+  weight: own
+  toward: simple
+
+- at: 2026-12-31 18:46
+  phase: 7
+  about: posts
+  context: "Three backgrounds of the film side by side: the first simple mountains with their high side on the left, a long soft slope, and sharp peaks."
+  decision: "The first simple mountains, and the film with them goes online in place of the one before."
+  kind: design
+  weight: ok
+  toward: simple

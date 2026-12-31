@@ -25,7 +25,7 @@ priv extern service NimFilm {
     fn cues(mut out: [NfCue]) -> u32 = "bloodshot_nf_cues"
 }
 
-priv const MAX_CMDS: u64 = 4096
+priv const MAX_CMDS: u64 = 6144
 
 priv fn color_of(c: NfCmd) -> ui.Color {
     let r = ((c.rgb >> 16) & 255u32).to_u8()

@@ -27,7 +27,7 @@ the lines to paste for each picture. When the announcement is on the forum, its 
 """
 
 nbNote &"""
-- [**Tiles**]({media}videos/tiles-snow.mp4), 110 seconds: lines of narry are typed, and small tiles do what they say. [More about it](#tiles).
+- [**Tiles**]({media}videos/tiles-mountains.mp4), 2 minutes: lines of narry are typed, and small tiles do what they say. [More about it](#tiles).
 - [**Side quests**]({media}videos/clay-mountains.mp4), 31 seconds, in clay: a tile leaves the others and visits three side quests. [More about it](#side-quests).
 
 Each name is a link to the film alone, to send to somebody. Both have sound.
@@ -152,11 +152,11 @@ for part in readFile(here / "videos" / "sections.md").split("\nVIDEO "):
   let cut = if part.startsWith("## "): -1 else: part.find('\n')
   if cut > 0:
     let name = part[0 ..< cut]
-    if name == "tiles-snow.mp4":
-      nbFilm "telling_the_forum/videos/tiles-snow.mp4", "Lines of narry are typed under a title and small tiles move as they say. A snow crystal grows, four tiles make the mark of narry, and a prompt is typed for an agent", "*Tiles*, 110 seconds, with sound.", 1280
+    if name == "tiles-mountains.mp4":
+      nbFilm "telling_the_forum/videos/tiles-mountains.mp4", "Lines of narry are typed under a title and small tiles move as they say. A snow crystal grows, four tiles make the mark of narry, and a prompt is typed for an agent", "*Tiles*, 2 minutes, with sound.", 1280
     else:
       nbFilm "telling_the_forum/videos/clay-mountains.mp4", "Three blue tiles of clay wait while a yellow one visits a snow crystal, the Game of Life and a snowman, comes home and turns purple", "*Side quests*, 31 seconds.", 1280
-    let film = if name == "tiles-snow.mp4": "tiles" else: "clay"
+    let film = if name == "tiles-mountains.mp4": "tiles" else: "clay"
     nbFold "Everything this video shows, scene by scene":
       nbText readFile(here / "videos" / film / "screen.md")
     nbFold "The prompt that describes this video":
@@ -173,11 +173,14 @@ The prompts folded under the two videos were written afterwards, from the finish
   After watching it, Pietro asked for the view and its memory, some linear algebra, a Fourier transform and a new ending. The first linear algebra, a matrix that moved some points, was not clear, so two side quests took its place: the picture taken apart by `svd`, and the two drums.
   Everything became slower, and the wave became a line that the eye can follow.
   Then Pietro went through the film scene by scene. The film then had a scene that put the columns of the array in reverse order, and one that added a row of numbers to every row. Both were taken out, and the scene with the two squares and their sum took their place. The scene of the circle that a matrix stretches was added before the one with the picture taken apart by `svd`.
-  In the last round, Pietro found that the film could be cryptic, and gave each scene a title. The first titles were small, so now they are in capitals, and made of tiles that fly in.
+  Then Pietro found that the film could be cryptic, and gave each scene a title. The first titles were small, so now they are in capitals, and made of tiles that fly in.
   The two drums can now be heard, because the point of their scene is that they sound the same. The scene with the snow crystal is new, and Pietro described how it goes: first a few square cells with their numbers, then hexagons, then the water that flows, and only then the whole crystal. The prompt at the end was Pietro's idea too. [The film before this round]({media}videos/tiles.mp4) is 79 seconds long.
+  The last round began when the film was already online. The strides were two numbers under the array, and nothing showed what they mean. Now the 24 numbers begin as one row, `reshape` turns that row into the memory, and the film walks down a column and along a row to show how far each step goes in it.
+  The two views of the first scene have different shapes, so that their sum also shows broadcasting. The snowflake has another shape, and the snow is white instead of grey: it falls from the first second and settles at the bottom.
+  The dark mountains took the most tries: first simple ones, then four real mountains drawn from elevation data, then sharp invented peaks, then hills. Pietro chose the first ones, turned around so that the high side is behind the code. [The film before this round]({media}videos/tiles-snow.mp4) is 110 seconds long.
 - **Side quests** had its five shots written in one go, then two rounds of stills. They changed the framing, because some letters were cut, made the glider twice as fast, and moved the firs of the last shot out of the way.
   Its first music had bells. They were too sharp for things made of clay, so the music was made again, and the picture stayed as it was.
-  Then three ideas of Pietro's: the captions name the side quests; the tile that goes on them is yellow, and purple only when it is back with the others; and while the three blue tiles sleep, the film says on the screen that 39 more side quests go by. The last changes came from another film, which is the next part of this story.
+  Then three ideas of Pietro's: the captions name the side quests; the tile that goes on them is yellow, and purple only when it is back with the others (it has a name now, Tesserina, which means *little tile*); and while the three blue tiles sleep, the film says on the screen that 39 more side quests go by. The last changes came from another film, which is the next part of this story.
 """
 
 nbText """
