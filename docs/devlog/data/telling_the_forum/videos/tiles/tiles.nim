@@ -35,14 +35,16 @@ let
   home = places(a)
   turned = places(a.T)
   plain = numbers(a)
-  # what is read first in the memory
-  firstRows = [numbers(a[0 .. 0, _]), numbers(a.T[0 .. 0, _])]
+  # the first column and the first row of each, to walk along
+  walks = [numbers(a[_, 0 .. 0]), numbers(a[0 .. 0, _]), numbers(a.T[_, 0 .. 0]), numbers(a.T[0 .. 0, _])]
+  hops = [a.strides[0], a.strides[1], a.T.strides[0], a.T.strides[1]]
   # two views of a, a column and the square in the corner: the column stretches over the square, and the sum is a new array
   b = a[0 .. 1, 0 .. 0]
   c = a[0 .. 1, 4 .. 5]
   d = b + c
   squares = [numbers(b), numbers(c), numbers(d)]
 proc said(m: Array): string = "shape " & ($m.shape)[1 .. ^1] & "  strides " & ($m.strides)[1 .. ^1]
+let sayLine = said(arange(24))
 let sayA = said(a)
 let sayT = said(a.T)
 let sayB = "two views of a, shapes " & ($b.shape)[1 .. ^1] & " and " & ($c.shape)[1 .. ^1]
@@ -170,32 +172,38 @@ echo "freezes at step ", freezes, ", of ", Steps
 const
   tCode = 0.4
   tA = 1.0            # let a = ...
-  tDeal = 2.4         # the tiles come down
-  tMemory = 3.7       # and a copy of each goes to its place in the memory
-  tT = 5.7            # a.T: the memory stays still
-  tX = 8.7            # let b, a column of a
-  tY = 10.2           # let c, the square in its corner
-  tSum = 12.2         # let d, their sum
-  tOwn = 15.0         # which has a memory of its own
-  tWrite = 17.4       # b[0, 0] = 99, and a has it too, but not d
-  tClear = 20.9
-  tTri = 21.1         # a matrix stretches a circle
-  tTriEnd = 31.3
-  tSvd = 43.6         # a picture from its strongest parts
+  tDeal = 1.5         # as soon as arange(24) is typed: the tiles come down in one row
+  tRe = 3.6           # .reshape([4, 6])
+  tMemory = 4.3       # the row goes down and becomes the memory, and its tiles fly into 4 rows of 6
+  tDown = 6.6         # the strides of a: down a column the memory is walked 6 at a time
+  tAcross = 8.6       # and along a row 1 at a time
+  tT = 11.0           # a.T: the memory stays still
+  tDownT = 13.0       # its strides: the same two walks, the other way round
+  tAcrossT = 15.0
+  More = 8.7          # what the opening takes more than in the first film: everything after it moves on
+  tX = 8.7 + More            # let b, a column of a
+  tY = 10.2 + More           # let c, the square in its corner
+  tSum = 12.2 + More         # let d, their sum
+  tOwn = 15.0 + More         # which has a memory of its own
+  tWrite = 17.4 + More       # b[0, 0] = 99, and a has it too, but not d
+  tClear = 20.9 + More
+  tTri = 21.1 + More         # a matrix stretches a circle
+  tTriEnd = 31.3 + More
+  tSvd = 43.6 + More         # a picture from its strongest parts
   tParts = tSvd + 4.4
-  tSvdEnd = 52.8
-  tDrum = 53.0        # two drums, and the shapes in which they move
+  tSvdEnd = 52.8 + More
+  tDrum = 53.0 + More        # two drums, and the shapes in which they move
   tBeat = tDrum + 4.4
   tModes = tBeat + 2.8       # first each drum is hit once, and then we see three of its shapes
-  tDrumEnd = 64.8
-  tWave = 31.5        # Fourier
-  tPitches = 37.1
-  tClean = 40.2
-  tWaveEnd = 43.4
-  tSet = 65.0         # the Mandelbrot lines
-  tTurn = 69.4        # and its turns
-  tSetEnd = 73.4
-  tSnow = 73.6        # the array of water, close up
+  tDrumEnd = 64.8 + More
+  tWave = 31.5 + More        # Fourier
+  tPitches = 37.1 + More
+  tClean = 40.2 + More
+  tWaveEnd = 43.4 + More
+  tSet = 65.0 + More         # the Mandelbrot lines
+  tTurn = 69.4 + More        # and its turns
+  tSetEnd = 73.4 + More
+  tSnow = 73.6 + More        # the array of water, close up
   tLean = tSnow + 3.2 # its squares become hexagons
   tRule = tLean + 1.9 # the lines of the model
   tFlow = tRule + 3.3 # the first step, slowly
@@ -290,12 +298,40 @@ proc lerp(a, b: (float, float); u: float): (float, float) = (a[0] + (b[0] - a[0]
 
 const
   Grain = 6.0                 ## how wide a tile of the settled snow is
-  Mountain {.strdefine.} = "Monviso"
+  Mountain {.strdefine.} = "Peaks"
 let
   white = rgb(0xF6, 0xF9, 0xFC)      # fresh snow by night: white, and a little blue in its own shade, never grey
   snowBlue = rgb(0x9F, 0xC6, 0xE4)
 
-let (farRidge, nearRidge) = ridges.ridges.toTable[Mountain]
+proc invented(peaks: openArray[(float, float, float, float)]; seed: int): seq[float] =
+  ## A ridge of 160 columns: each peak is (where, how high, how steep on its left, on its right), and smaller and smaller random folds on it.
+  let folds = randomState(seed)
+  var rough = newSeq[float](161)
+  var size = 0.075
+  var gap = 32
+  while gap >= 1:
+    var bumps: seq[float]
+    for i in 0 .. 160 div gap: bumps.add size * (2 * folds.randomSample() - 1)
+    for k in 0 .. 160:
+      let (i, u) = (k div gap, float(k mod gap) / gap.float)
+      rough[k] += bumps[i] + (if u > 0: (bumps[i + 1] - bumps[i]) * u else: 0.0)
+    size *= 0.56
+    gap = gap div 2
+  for k in 0 ..< 160:
+    var up = 0.0
+    for (at, high, left, right) in peaks:
+      let away = abs(k.float - at) / 160
+      up = max(up, high - (if k.float < at: left else: right) * pow(away, 0.85))
+    result.add clamp(up + rough[k] * (0.35 + 0.65 * min(1.0, up / 0.5)), 0.02, 1.0)
+let (farRidge, nearRidge) =
+  case Mountain
+  of "Peaks": (invented([(9.0, 0.62, 3.0, 2.6), (24.0, 0.74, 3.4, 3.4), (41.0, 1.0, 3.6, 3.0), (60.0, 0.66, 3.6, 3.2), (76.0, 0.42, 3.0, 2.0), (120.0, 0.30, 1.2, 1.2), (148.0, 0.36, 1.4, 1.4)], 5),
+               invented([(0.0, 0.42, 1.0, 1.3), (52.0, 0.30, 1.0, 1.0), (100.0, 0.18, 0.7, 0.7), (155.0, 0.26, 0.8, 0.8)], 8))
+  of "Needles": (invented([(6.0, 0.5, 5.0, 4.0), (17.0, 0.8, 8.0, 5.0), (27.0, 0.72, 8.0, 6.0), (38.0, 1.0, 8.5, 5.0), (49.0, 0.78, 7.0, 6.0), (59.0, 0.6, 6.0, 5.0), (70.0, 0.42, 5.0, 3.0), (118.0, 0.28, 1.6, 1.6), (144.0, 0.32, 1.6, 1.6), (40.0, 0.52, 0.9, 1.1)], 3),
+                 invented([(0.0, 0.42, 1.0, 1.3), (52.0, 0.30, 1.0, 1.0), (100.0, 0.18, 0.7, 0.7), (155.0, 0.26, 0.8, 0.8)], 8))
+  of "Giant": (invented([(33.0, 1.0, 2.4, 2.5), (8.0, 0.5, 2.0, 2.0), (64.0, 0.5, 2.6, 2.2), (108.0, 0.32, 1.4, 1.2), (138.0, 0.38, 1.4, 1.4)], 12),
+               invented([(0.0, 0.42, 1.0, 1.3), (52.0, 0.30, 1.0, 1.0), (100.0, 0.18, 0.7, 0.7), (155.0, 0.26, 0.8, 0.8)], 8))
+  else: (@(ridges.ridges.toTable[Mountain].far), @(ridges.ridges.toTable[Mountain].near))
 proc mountains() =
   ## Two ridges in small columns, far behind everything: the outline of a real mountain, seen from a real place (ridges.py),
   ## drawn taller than it is, and lower towards the right, where the arrays are.
@@ -351,7 +387,8 @@ proc pile(t: Time) =
       let tone = mix(white, snowBlue, 0.12 + 0.62 * deep + 0.16 * (rnd(k * 40 + n, 33) - 0.5))
       panel("pile", k * 40 + n, x + 0.3, 540 - (n + 1).float * Grain - 14 * (1 - land), Grain - 0.6, Grain - 0.6, tone.alpha(min(1.0, 2.5 * land)), radius = 0.8)
 
-const lines = [("import narry", tCode), ("let a = arange(24).reshape([4, 6])", tA), ("a.T", tT), ("let b = a[0 .. 1, 0 .. 0]", tX),
+const Reshape = ".reshape([4, 6])"       ## typed after a rest, on the line of arange(24)
+const lines = [("import narry", tCode), ("let a = arange(24)", tA), ("a.T", tT), ("let b = a[0 .. 1, 0 .. 0]", tX),
                ("let c = a[0 .. 1, 4 .. 5]", tY), ("let d = b + c", tSum), ("b[0, 0] = 99", tWrite)]
 let
   snowLines = [("var water = full([81, 81], " & Damp & ")", tSnow), ("water[40, 40] = 1.0", tSnow + 1.3), ("for step in 1 .. " & $Steps & ":", tRule),
@@ -383,6 +420,7 @@ proc code(t: Time) =
     for i, (line, start) in lines:
       let next = if i == 0: tA elif i + 1 < lines.len: lines[i + 1][1] else: tEnd
       typed("line" & $i & "-", line, CodeX, 128 + 34 * i.float, t, start, a, 1 - ramp(t, next, 0.3))
+    typed("reshape-", Reshape, CodeX + lines[1][0].len.float * advance(Code), 128 + 34, t, tRe, a, 1 - ramp(t, tT, 0.3))
   for (name, block0, first, stop, speed) in [("circle", @circleLines, tTri, tTriEnd, Quicker), ("svd", @svdLines, tSvd, tSvdEnd, Quicker), ("drum", @drumLines, tDrum, tDrumEnd, Quicker),
                                              ("fourier", @fourier, tWave, tWaveEnd, Quick), ("snowfall", @snowLines, tSnow, tFold + 0.3, setSpeed)]:
     let a = 1 - ramp(t, stop - 0.3, 0.3)
@@ -435,39 +473,91 @@ proc caption(t: Time; name, line: string; y: float; c: Color; start, stop: Time)
   for i, d in line:
     if d != ' ': text(name & $i, letters[(d, 15)], MidX + (i.float - line.len / 2) * advance(15), y, c.alpha(a))
 
+let axisInk = [gold, porphyry]       ## the strides: gold down, purple to the right, for a and for a.T
 proc shapeLine(t: Time; s: string; start, stop: Time) =
   ## The shape of the array on the stage, under it.
   let a = min(ramp(t, start, 0.3), 1 - ramp(t, stop, 0.2))
   if a <= 0: return
   let line = if s.startsWith("shape") or s.startsWith("w "): s else: "shape " & s.strip(chars = {'@'})
   for i, c in line:
-    if c != ' ': text("shape" & s & $i, letters[(c, 15)], MidX + (i.float - line.len / 2) * advance(15), 438, muted.alpha(a))
+    # the two strides have the colours of their walks, once those begin
+    let two = line.rfind("  strides [")
+    var tone = muted
+    if two >= 0 and c in Digits and line.count(',') == 2 and i > two:
+      tone = mix(muted, axisInk[if i > line.rfind(','): 1 else: 0], ramp(t, (if s == sayA: tDown else: tDownT), 0.3))
+    if c != ' ': text("shape" & s & $i, letters[(c, 15)], MidX + (i.float - line.len / 2) * advance(15), 416, tone.alpha(a))
 
-const readAt = [tMemory + 0.95, tT + 1.45]     ## when the first row of a and of a.T is read, in the memory too
-proc reading(k: int; t: Time): float =
-  ## How bright number k is while a first row is read, one number after the other.
-  for i, first in firstRows:
-    for n, v in first:
-      if v.int == k: result = max(result, flash(t, readAt[i] + 0.14 * n.float, 0.7))
+# Strides, as something to see: a step down the array, or to its right, is a hop in the memory, always of the same length.
+const
+  walkAt = [tDown, tAcross, tDownT, tAcrossT]
+  walkEnd = [tT, tT, tX, tX]
+proc hopTime(w: int): float = 1.35 / (walks[w].len - 1).float
+proc walked(k: int; fill: Color; t: Time): Color =
+  ## The colour of number k while a walk passes over it.
+  result = fill
+  for w, way in walks:
+    let stop = walkAt[w] + 1.95
+    if t < walkAt[w] - 0.1 or t > stop + 0.3: continue
+    for n, v in way:
+      if v.int == k: result = mix(result, axisInk[w mod 2], 0.9 * ramp(t, walkAt[w] + hopTime(w) * n.float, 0.12) * (1 - ramp(t, stop, 0.3)))
+proc slotX(k: float): float = 480 + (k - 11.5) * 34
+proc strideStage(t: Time) =
+  for w, way in walks:
+    let here = min(ramp(t, walkAt[w] - 0.1, 0.25), 1 - ramp(t, walkEnd[w] - 0.05, 0.25))
+    if here <= 0: continue
+    let c = axisInk[w mod 2]
+    let sign = "+" & $hops[w]
+    let steps = way.len - 1
+    # an arrow beside the array, as long as the walk
+    let (rows, cols) = if w < 2: (4, 6) else: (6, 4)
+    let far = ramp(t, walkAt[w], hopTime(w) * steps.float)
+    let first = at((0.0, 0.0), rows, cols)
+    let long = Pitch * steps.float * far
+    if w mod 2 == 0:
+      let x = first[0] - 36
+      panel("arrow", w, x - 1.5, first[1] - 1.5, 3, long + 3, c.alpha(here))
+      for i in 0 .. 2: panel("head" & $w, i, x - 6 + 2 * i.float, first[1] + long + 3 * i.float, 12 - 4 * i.float, 3, c.alpha(here))
+      for i, d in sign: text("sign" & $w & "." & $i, letters[(d, Code)], x - 34 + i.float * advance(Code), first[1] + Pitch * steps.float / 2 - 12, c.alpha(here))
+    else:
+      let y = first[1] - 34
+      panel("arrow", w, first[0] - 1.5, y - 1.5, long + 3, 3, c.alpha(here))
+      for i in 0 .. 2: panel("head" & $w, i, first[0] + long + 3 * i.float, y - 6 + 2 * i.float, 3, 12 - 4 * i.float, c.alpha(here))
+      for i, d in sign: text("sign" & $w & "." & $i, letters[(d, Code)], first[0] + Pitch * steps.float / 2 + (i.float - 1) * advance(Code), y - 30, c.alpha(here))
+    # and the same walk in the memory, hop after hop
+    let quiet = here * (1 - (if w mod 2 == 0: ramp(t, walkAt[w + 1] - 0.3, 0.3) else: 0.0))
+    if quiet <= 0: continue
+    for n in 1 .. steps:
+      let u = ramp(t, walkAt[w] + hopTime(w) * (n - 1).float, hopTime(w))
+      if u <= 0: break
+      let (x0, x1) = (slotX(way[n - 1]), slotX(way[n]))
+      let high = if hops[w] > 1: 19.0 else: 11.0
+      let dots = max(6, int((x1 - x0) / 9))
+      for i in 0 .. dots:
+        let s = i / dots
+        if s <= u: panel("hop" & $w, n * 40 + i, x0 + (x1 - x0) * s - 1.5, 471 - high * 4 * s * (1 - s) - 1.5, 3, 3, c.alpha(quiet), radius = 0.6)
+      for i, d in sign: text("hopSign" & $w & "." & $n & "." & $i, letters[(d, 15)], (x0 + x1) / 2 + (i.float - 1) * advance(15), 470 - high - 21, c.alpha(quiet * ramp(t, walkAt[w] + hopTime(w) * (n.float - 0.5), 0.15)))
+
 proc shade(k: int): Color = mix(paper, glass, 0.38 + 0.42 * k.float / 23)
 const tHit = tWrite + 0.55     ## the write lands
 
+const RowY = 400.0            ## where the row of arange(24) is, before it is the memory of a
 proc memory(t: Time) =
-  ## The 24 numbers as they are kept, one after the other: nothing here moves, whatever the array above does.
+  ## The 24 numbers as they are kept, one after the other. They begin as the row of arange(24); after the reshape nothing here moves, whatever the array above does.
   let a = 1 - ramp(t, tClear - 0.1, 0.3)
-  if t < tMemory or a <= 0: return
+  if t < tDeal or a <= 0: return
   for k in 0 ..< 24:
-    let u = easeInOut(ramp(t, tMemory + 0.018 * k.float, 0.6))
-    if t < tMemory + 0.018 * k.float: continue
-    let p = lerp(at(home[k], 4, 6), (480 + (k.float - 11.5) * 34, 490.0), u)
-    let size = Cell + (30 - Cell) * u
-    var fill = mix(inViews(k, shade(k), t), ink, 0.75 * reading(k, t))
+    let born = tDeal + 0.03 * k.float
+    if t < born: continue
+    let size = 30.0
+    let p = (slotX(k.float), RowY - 30 * (1 - easeOutCubic(ramp(t, born, 0.4))) + (490 - RowY) * easeInOut(ramp(t, tMemory, 0.7)))
+    let a = a * ramp(t, born, 0.2)
+    var fill = walked(k, inViews(k, shade(k), t), t)
     if written[k] != plain[k]: fill = mix(fill, ink, 0.9 * flash(t, tHit, 0.5))
     panel("memory", k, p[0] - size / 2, p[1] - size / 2, size, size, fill.alpha(a), radius = 4)
     number("m", k, (if t >= tHit: written[k] else: plain[k]), p[0], p[1], 15, dark.alpha(0.92 * a))
   for i, c in "memory of a":
     if c == ' ': continue
-    text("memoryWord" & $i, letters[(c, 15)], 480 - 11.5 * 34 - 15 + i.float * advance(15), 450, muted.alpha(a * ramp(t, tMemory + 0.6, 0.3)))
+    text("memoryWord" & $i, letters[(c, 15)], 480 - 11.5 * 34 - 15 + i.float * advance(15), 414 + 36 * easeInOut(ramp(t, tX, 0.5)), muted.alpha(a * ramp(t, tMemory + 0.6, 0.3)))
 
 const Up = 62.0
 proc sumStage(t: Time) =
@@ -514,7 +604,7 @@ proc sumStage(t: Time) =
 
 proc tableau(t: Time) =
   ## The array of 24, from the deal to the number that is written into it.
-  if t < tDeal or t > tClear + 0.3: return
+  if t < tMemory or t > tClear + 0.3: return
   let leave = 1 - ramp(t, tClear - 0.1, 0.3)
   for k in 0 ..< 24:
     let (r, c) = (k div 6, k mod 6)
@@ -523,11 +613,12 @@ proc tableau(t: Time) =
     p = lerp(p, at(turned[k], 6, 4), easeInOut(ramp(t, tT + 0.35 + wave, 0.85)))
     p = lerp(p, at(home[k], 4, 6), easeInOut(ramp(t, tX + 0.1 + wave, 0.7)))
     p[1] -= Up * easeInOut(ramp(t, tX + 0.1, 0.9))          # room for the sum
-    let born = tDeal + 0.035 * k.float
-    p[1] -= 46 * (1 - easeOutCubic(ramp(t, born, 0.4)))
-    let a = ramp(t, born, 0.2) * leave
-    if a <= 0: continue
-    var fill = mix(inViews(k, shade(k), t), ink, 0.75 * reading(k, t))
+    let u = easeInOut(ramp(t, tMemory + 0.1 + 0.02 * k.float, 0.8))      # from the row, where a copy stays
+    if u <= 0: continue
+    p = lerp((slotX(k.float), RowY), p, u)
+    let a = leave
+    let Cell = 30 + (Cell - 30) * u
+    var fill = walked(k, inViews(k, shade(k), t), t)
     if written[k] != plain[k]: fill = mix(fill, ink, 0.9 * flash(t, tHit, 0.5))
     panel("tile", k, p[0] - Cell / 2, p[1] - Cell / 2, Cell, Cell, fill.alpha(a), radius = 5)
     let v = if t >= tHit: written[k] else: plain[k]
@@ -840,8 +931,15 @@ proc draw(t: Time) =
   pictureStage(t)
   drumStage(t)
   fourierStage(t)
-  shapeLine(t, sayA, tDeal + 0.9, tT + 0.4)
+  strideStage(t)
+  caption(t, "line", sayLine, 354, muted, tDeal + 0.9, tMemory)
+  shapeLine(t, sayA, tMemory + 1.3, tT + 0.4)
   shapeLine(t, sayT, tT + 1.2, tX + 0.1)
+  caption(t, "down", "strides: one row down is 6 steps in the memory", 44, gold, tDown, tAcross - 0.2)
+  caption(t, "across", "one column to the right is 1 step", 44, porphyry, tAcross, tT - 0.1)
+  caption(t, "same", "the memory stays, the strides change places", 44, ink, tT + 0.4, tDownT - 0.2)
+  caption(t, "downT", "now one row down is 1 step", 44, gold, tDownT, tAcrossT - 0.2)
+  caption(t, "acrossT", "and one column to the right is 6", 44, porphyry, tAcrossT, tX - 0.1)
   caption(t, "views", sayB, 70, muted, tY + 1.2, tSum + 0.9)
   caption(t, "wide", "broadcasting: b stretches over the columns of c", 70, gold, tSum + 1.45, tOwn - 0.3)
   caption(t, "own", "d is a new array, with a memory of its own", 70, ink, tOwn, tWrite + 0.1)
@@ -876,6 +974,7 @@ proc keys(line: string; start: Time; speed: float) =
 for (line, start, stop) in titles:       # the tiles of a title land
   for k in 0 .. 4: chime(start + 0.47 + 0.075 * k.float, note(6 + [0, 2, 1, 3, 4][k]), durMs = 420, pan = 0.12 * k.float - 0.4, gain = 0.04)
 for (line, start) in lines: keys(line, start, 28)
+keys(Reshape, tRe, 28)
 for (line, start) in circleLines: keys(line, start, Quicker)
 for (line, start) in svdLines: keys(line, start, Quicker)
 for (line, start) in drumLines: keys(line, start, Quicker)
@@ -883,10 +982,11 @@ for (line, start) in fourier: keys(line, start, Quick)
 for (line, start) in snowLines: keys(line, start, setSpeed)
 for i, line in setLines: keys(line, setStart(i), setSpeed)
 for k in 0 ..< 24:
-  if k mod 2 == 0: chime(tDeal + 0.035 * k.float + 0.25, note(k div 2), durMs = 450, pan = (k mod 6).float / 6 - 0.4, gain = 0.045)
+  if k mod 2 == 0: chime(tDeal + 0.03 * k.float + 0.25, note(k div 2), durMs = 450, pan = (k mod 6).float / 6 - 0.4, gain = 0.045)
 for (at, d) in [(tT + 1.3, 5), (tX + 1.1, 4), (tY + 1.1, 6), (tSum + 1.65, 5), (tSum + 2.3, 7), (tOwn + 0.8, 8), (tHit, 9)]: chime(at, note(d), gain = 0.08)
-for i, first in firstRows:       # the memory is read: one quiet note a number
-  for n, v in first: chime(readAt[i] + 0.14 * n.float, note(v.int div 3 + 2), durMs = 300, pan = v / 24 - 0.5, gain = 0.035)
+chime(tMemory + 1.2, note(6), gain = 0.07)
+for w, way in walks:             # each hop in the memory is a quiet note, higher towards its end
+  for n, v in way: chime(walkAt[w] + hopTime(w) * n.float, note(v.int div 3 + 2), durMs = 300, pan = v / 24 - 0.5, gain = 0.04)
 for i in 0 ..< 6: chime(tTri + 1.95 + 0.12 * i.float, note(3 + i), durMs = 350, pan = 0.2, gain = 0.045)      # the circle
 for (at, d) in [(tTri + 4.9, 4), (tTri + 6.7, 7), (tTri + 7.4, 9)]: chime(at, note(d), gain = 0.08)            # the ellipse, and its two directions
 for n in 0 ..< Ks.len: chime(tParts + partTime * n.float, note(n + 1), gain = 0.05 + 0.005 * n.float)
