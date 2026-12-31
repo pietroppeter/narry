@@ -1,4 +1,4 @@
-## devlog: 29 Dec 2026 18:00 tool.19 | Telling the Nim forum | Material for the announcement of narry on the Nim forum: what to say, screenshots of a phone, five short films, two videos, and what the forum can show.
+## devlog: 31 Dec 2026 19:20 tool.29 | Telling the Nim forum | Material for the announcement of narry on the Nim forum: what to say, screenshots of a phone, five short films, two longer ones, and what the forum can show.
 ## kind: tooling
 import std/[json, os, strformat, strutils]
 import nimib
@@ -27,11 +27,11 @@ the lines to paste for each picture. When the announcement is on the forum, its 
 """
 
 nbNote &"""
-- [**Tiles**]({media}videos/tiles-mountains.mp4), 2 minutes: lines of narry are typed, and small tiles do what they say. [More about it](#tiles).
-- [**Side quests**]({media}videos/clay-mountains.mp4), 31 seconds, in clay: a tile leaves the others and visits three side quests. [More about it](#side-quests).
+- [**Tiles**]({media}videos/tiles-mountains.mp4), 2 minutes: lines of narry are typed, and small tiles do what they say. [How it was made](../arrays-as-small-tiles/).
+- [**Side quests**]({media}videos/clay-mountains.mp4), 31 seconds, in clay: a tile leaves the others and visits three side quests. [How it was made](../side-quests-in-clay/).
 
 Each name is a link to the film alone, to send to somebody. Both have sound.
-""", nkInfo, "The two videos, to watch and to share"
+""", nkInfo, "The two films, to watch and to share"
 
 nbText: """
 ## What to say
@@ -147,73 +147,23 @@ is pressed, and its squares fly to the posts of its steps, as they do on the sit
 nbFilm "telling_the_forum/built.gif", "Seven phases light up one after the other and fill with coloured squares, while the date goes from 23 to 28 December; then one phase opens and shows its posts", "Four days and some hours.", 420
 nbText film("built.gif", "The phases of the work light up one after the other, and fill with squares", 400)
 
-# the thread that made the two videos wrote their sections: videos/sections.md, where a line `VIDEO name.mp4` stands for a video
-for part in readFile(here / "videos" / "sections.md").split("\nVIDEO "):
-  let cut = if part.startsWith("## "): -1 else: part.find('\n')
-  if cut > 0:
-    let name = part[0 ..< cut]
-    if name == "tiles-mountains.mp4":
-      nbFilm "telling_the_forum/videos/tiles-mountains.mp4", "Lines of narry are typed under a title and small tiles move as they say. A snow crystal grows, four tiles make the mark of narry, and a prompt is typed for an agent", "*Tiles*, 2 minutes, with sound.", 1280
-    else:
-      nbFilm "telling_the_forum/videos/clay-mountains.mp4", "Three blue tiles of clay wait while a yellow one visits a snow crystal, the Game of Life and a snowman, comes home and turns purple", "*Side quests*, 31 seconds.", 1280
-    let film = if name == "tiles-mountains.mp4": "tiles" else: "clay"
-    nbFold "Everything this video shows, scene by scene":
-      nbText readFile(here / "videos" / film / "screen.md")
-    nbFold "The prompt that describes this video":
-      nbText readFile(here / "videos" / film / "prompt.md")
-  nbText part[cut + 1 .. ^1]
+nbText: """
+## Two films
 
-nbText &"""
-### One prompt, or trial and error?
+Both are programs in Nim, and in both narry computes what moves. They end in the same place: narry's logo, an array of 2 by 2 with one tile of another colour.
 
-Some of both. Pietro dictated a few sentences: a clay film and a technical one, for this announcement. Claude wrote a storyboard and the code from them, and then corrected each film by looking at still pictures of it.
-The prompts folded under the two videos were written afterwards, from the finished films, for whoever wants to make one like them. Neither film was made from its prompt.
+### Tiles
 
-- **Tiles** began with two rounds, each with still pictures first. They made the code on the left larger, and the snow that falls behind it fainter.
-  After watching it, Pietro asked for the view and its memory, some linear algebra, a Fourier transform and a new ending. The first linear algebra, a matrix that moved some points, was not clear, so two side quests took its place: the picture taken apart by `svd`, and the two drums.
-  Everything became slower, and the wave became a line that the eye can follow.
-  Then Pietro went through the film scene by scene. The film then had a scene that put the columns of the array in reverse order, and one that added a row of numbers to every row. Both were taken out, and the scene with the two squares and their sum took their place. The scene of the circle that a matrix stretches was added before the one with the picture taken apart by `svd`.
-  Then Pietro found that the film could be cryptic, and gave each scene a title. The first titles were small, so now they are in capitals, and made of tiles that fly in.
-  The two drums can now be heard, because the point of their scene is that they sound the same. The scene with the snow crystal is new, and Pietro described how it goes: first a few square cells with their numbers, then hexagons, then the water that flows, and only then the whole crystal. The prompt at the end was Pietro's idea too. [The film before this round]({media}videos/tiles.mp4) is 79 seconds long.
-  The last round began when the film was already online. The strides were two numbers under the array, and nothing showed what they mean. Now the 24 numbers begin as one row, `reshape` turns that row into the memory, and the film walks down a column and along a row to show how far each step goes in it.
-  The two views of the first scene have different shapes, so that their sum also shows broadcasting. The snowflake has another shape, and the snow is white instead of grey: it falls from the first second and settles at the bottom.
-  The dark mountains took the most tries: first simple ones, then four real mountains drawn from elevation data, then sharp invented peaks, then hills. Pietro chose the first ones, turned around so that the high side is behind the code. [The film before this round]({media}videos/tiles-snow.mp4) is 110 seconds long.
-- **Side quests** had its five shots written in one go, then two rounds of stills. They changed the framing, because some letters were cut, made the glider twice as fast, and moved the firs of the last shot out of the way.
-  Its first music had bells. They were too sharp for things made of clay, so the music was made again, and the picture stayed as it was.
-  Then three ideas of Pietro's: the captions name the side quests; the tile that goes on them is yellow, and purple only when it is back with the others (it has a name now, Tesserina, which means *little tile*); and while the three blue tiles sleep, the film says on the screen that 39 more side quests go by. The last changes came from another film, which is the next part of this story.
+Lines of narry are typed, and small tiles do what they say. The post [Arrays as small tiles, a film](../arrays-as-small-tiles/) has the code behind each scene and tells how the film was made.
 """
+nbFilm "telling_the_forum/videos/tiles-mountains.mp4", "Lines of narry are typed under a title and small tiles move as they say. A snow crystal grows, four tiles make the mark of narry, and a prompt is typed for an agent", "*Tiles*, 2 minutes, with sound.", 1280
 
-nbText """
-### The same prompt, another film
+nbText: """
+### Side quests
 
-We gave the prompt of *Side quests* to a fresh agent, which was told not to look at our film. This is what it made:
+A tile of clay leaves the other three, visits three side quests and comes home. The post [Side quests in clay, a film](../side-quests-in-clay/) tells how it was made, and shows the film that another agent made from the same prompt.
 """
-nbFilm "telling_the_forum/videos/from-prompt.mp4", "The same story in clay with other details: layered firs, a grid on the board, and a carrot that falls into the snow at the end", "The film a fresh agent made from the prompt, 27 seconds, without sound.", 1280
-nbText """
-It has the same story and the same five shots, and other details. The firs have layers, the crystal is blue, the board has a grid, and the sleeping tiles have a Z. The tile is purple from the start, as it was in our film then. When it gets home, the carrot falls into the snow.
-The prompt did not say what becomes of the carrot, so the agent had to decide.
-
-It did not start from nothing. The tools were already installed, and it had three of our files: the wrapper of the clay kit, narry's colours and the Game of Life. It was asked for no sound, and for at most two rounds of still pictures.
-It used both, with a few last touches after them.
-
-### What our film learned from it
-
-Pietro watched both films and liked some things better in the second: the grid, the way the tiles sleep, the scarf and the layered firs. So our film took them:
-
-- **The grid.** Before, the board was a smooth sheet. Now each cell is a pad of clay on a blue plate. Pietro found this one important: the board is an array, and now one sees its cells.
-- **The sleep.** The eyes were half white lines. Now each has a lid with lashes, and Zs rise from them, so that one sees from afar that they sleep.
-- **The scarf** of the snowman goes once around the neck, and one end hangs down in front.
-- **The firs** have three layers of branches and a trunk.
-
-Then Pietro watched the new film, and saw that the background was not the same from scene to scene: at the end there was one fir, and in *Playing life* none. So the last changes are about places. The first and the last scene are home, with the same mountains and the same firs. Each side quest is somewhere else, with quiet hills behind it, and the snowman has a small house. And *39 side quests later* is all in yellow, the colour of side quests, where only the number was.
-"""
-nbFilm "telling_the_forum/videos/clay-changes.jpg", "Four pictures of the film: above, a smooth board and tiles with thin white eyes; below, a board with a grid, firs and hills, and tiles with closed eyes and Zs in front of mountains", "Above, the film before these changes. Below, the same two moments now.", 1280
-nbText &"""
-What Pietro had asked for before stayed: the yellow tile, the names of the side quests, the pause with the 39 and the music. No scene became longer or shorter, so every note still falls on what it was written for.
-The film before these changes is [still here]({media}videos/clay.mp4).
-
-The prompt under our film changed each time the film did. It now asks for the grid, the closed eyes with the Zs, the scarf, the layers of the firs, and a background for each place. It also has what was missing when the other agent read it: the names in the captions, the yellow tile, the pause, the carrot that stays, and the music.
-"""
+nbFilm "telling_the_forum/videos/clay-mountains.mp4", "Three blue tiles of clay wait while a yellow one visits a snow crystal, the Game of Life and a snowman, comes home and turns purple", "*Side quests*, 31 seconds, with sound.", 1280
 
 nbText: """
 ## What the forum can show

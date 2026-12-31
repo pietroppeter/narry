@@ -1,16 +1,34 @@
-## Two videos
+## devlog: 31 Dec 2026 19:10 tool.28 | Arrays as small tiles, a film | Two minutes of film in which lines of narry are typed and small tiles do what they say, from strides to a snow crystal. This is what each scene computes, and how the film was made.
+## kind: tooling
+import std/[os, strformat]
+import nimib
+import ../blocks
 
-Both are programs in Nim, and in both narry computes what moves. They end in the same place: narry's logo, an array of 2 by 2 with one tile of another colour.
+let here = docsDir / "devlog" / "data" / "arrays_as_small_tiles"
+const media = mediaUrl & "telling_the_forum/"
 
-### Tiles
+nbInit
+nb.usePost()
 
-VIDEO tiles-mountains.mp4
+nbText """
+narry is an array library for Nim, Nimony and Python. For its announcement on the [Nim forum](../telling-the-forum/), Pietro asked for a technical film. This is it. On the left of the film there is code, and on the right small tiles do what the code says. narry computes the place, the number or the colour of every tile.
+"""
+nbFilm "telling_the_forum/videos/tiles-mountains.mp4", "Lines of narry are typed under a title and small tiles move as they say. A snow crystal grows, four tiles make the mark of narry, and a prompt is typed for an agent", "The film, 2 minutes, with sound.", 1280
+nbFold "Everything this film shows, scene by scene":
+  nbText readFile(here / "screen.md")
+nbFold "The prompt that describes this film":
+  nbText readFile(here / "prompt.md")
+
+nbText """
+## What it shows
 
 Each line of narry is typed, and small tiles do what it says. 24 numbers begin as one row, and become an array of 4 rows of 6 with that row as its memory. The film walks down a column and along a row, and shows how far each step goes in the memory: these are the strides. Then the array is transposed while its memory stays still. A column and a square of it are views. The column stretches over the square when they are added, and the sum is a new array with a memory of its own: a number written through a view is in the big array too, and not in the sum. Then a matrix makes a circle an ellipse, a Fourier transform finds the two pitches of a wave and takes one away, a picture comes back from its strongest parts, and two drums of different shapes sound the same: the film hits each of them once. 2,240 tiles become a Mandelbrot set. Then water flows from cell to cell of an array and freezes, until there is a whole snow crystal. The air around it folds into the four tiles of the logo, and the film ends with something to try: a prompt for your agent.
 
 Each scene has a title in capitals. A title is made of arrays too: every letter is 7 rows of 5, and each 1 in it is a small tile that flies in.
 
 The film is made with [Bloodshot](https://github.com/anomalyco/bloodshot), a film studio where a film is code, and nimshot, a small Nim wrapper for it (a proof of concept). A film in nimshot is a function from the time to a list of shapes, so it can import narry like any other Nim program.
+
+## The code behind the scenes
 
 **Where does a tile go?** The tile `k` carries the number `k`, so its place in a new array is wherever that number is. `argsort` finds the place of all the tiles at once:
 
@@ -105,43 +123,41 @@ proc around(x: Array): Array =
 ```
 
 After the first step, a cell beside the ice has 0.70 + 3 * 0.70/12 = 0.875, because three of its neighbours are air. After the second step it has 1.03 and is ice. After 109 steps the crystal has 841 cells, and no water was lost on the way: the array still holds the 4,593 it began with.
+"""
 
-### Side quests
+nbText &"""
+## How the film was made
 
-VIDEO clay-mountains.mp4
+Pietro dictated a few sentences, and Claude wrote a storyboard and the code from them, and then corrected the film by looking at still pictures of it. The prompt folded under the film was written afterwards, from the finished film, for whoever wants to make one like it.
 
-Three blue tiles make an array of 2 by 2, and one is missing. The last one, Tesserina, is away on side quests, and it is yellow, the colour of side quests on this site: it grows a snow crystal, follows a glider in the Game of Life, and becomes the head of a snowman, with a carrot for a nose. These are three of the 42 side quests, and the film says that the other 39 go by before the tile comes home. It still has the carrot, it turns purple as it lands, and the four tiles are the logo.
+The film began with two rounds, each with still pictures first. They made the code on the left larger, and the snow that falls behind it fainter.
 
-The film is made with [claymation](https://github.com/fournarin/claymation), a kit for clay scenes in JavaScript, and plastilina, a Nim wrapper of about 200 lines. `nim js` compiles each scene.
+After watching it, Pietro asked for the view and its memory, some linear algebra, a Fourier transform and a new ending. The first linear algebra, a matrix that moved some points, was not clear, so two side quests took its place: the picture taken apart by `svd`, and the two drums.
 
-**A tile** is a box with round edges, pressed by the kit until it looks like clay, and two eyes:
+Everything became slower, and the wave became a line that the eye can follow.
 
-```nim
-let h = side / 2
-result.body.add piece(box(0, h, 0, h, h, 0.2, 0.1), [-h - 0.1, -0.08, -0.32, h + 0.1, side + 0.1, 0.32], color,
-                      opts(seed = seed, dents = 3, detail = 56, floating = true))
-for x in [-0.15, 0.15]:
-  let e = eye(0.105)
-  e.at = [x, 0.5, 0.2]
-  result.body.add e
-```
+Then Pietro went through the film scene by scene. The film then had a scene that put the columns of the array in reverse order, and one that added a row of numbers to every row. Both were taken out, and the scene with the two squares and their sum took their place. The scene of the circle that a matrix stretches was added before the one with the picture taken apart by `svd`.
 
-**A scene** is a list of hops: when, how long, where to, how high. This is the way home:
+Then Pietro found that the film could be cryptic, and gave each scene a title. The first titles were small, so now they are in capitals, and made of tiles that fly in.
 
-```nim
-last.body.follow([4.4, 0.0, 0.0], [leap(0.0, 0.5, [2.6, 0.0, 0.0], 0.6), leap(0.5, 0.5, [0.9, 0.0, 0.0], 0.6),
-                                   leap(1.0, 0.25, [0.5, 0.0, 0.0], 0.15), leap(1.25, lands - 1.25, [right, pitch, 0.0], 0.7),
-                                   leap(4.5, 0.5, [right, pitch, 0.0], 0.35)], t)
-```
+The two drums can now be heard, because the point of their scene is that they sound the same. The scene with the snow crystal is new, and Pietro described how it goes: first a few square cells with their numbers, then hexagons, then the water that flows, and only then the whole crystal. The prompt at the end was Pietro's idea too. [The film before this round]({media}videos/tiles.mp4) is 79 seconds long.
 
-**The Game of Life is played by narry**, inside the scene. `step` is the code of the side quest [Game of Life on an array](https://pietroppeter.github.io/narry/devlog/game-of-life-on-an-array/), and a snowball stands where a cell is alive:
+The last round began when the film was already online. The strides were two numbers under the array, and nothing showed what they mean. Now the 24 numbers begin as one row, `reshape` turns that row into the memory, and the film walks down a column and along a row to show how far each step goes in it.
 
-```nim
-proc step*(board: Array): Array =
-  let around = neighbours(board)
-  let alive = board[1 .. ^2, 1 .. ^2] == 1
-  result = zerosLike(board)
-  result[1 .. ^2, 1 .. ^2] = (around == 3) or (alive and (around == 2))
-```
+The two views of the first scene have different shapes, so that their sum also shows broadcasting. The snowflake has another shape, and the snow is white instead of grey: it falls from the first second and settles at the bottom.
 
-The music is Nim too, invented for this film and played on things of clay: pots tapped with a finger, a jug that hums below, and an ocarina, the flute made of clay, where the tiles have something to say. Every note is something you see: a hop, a landing, a crystal that grows, a cell that is born. It stops while the blue tiles sleep, and only the ocarina breathes. No recording is in it: each instrument is a few lines of arithmetic, in `instruments.nim`.
+The dark mountains took the most tries: first simple ones, then four real mountains drawn from elevation data, then sharp invented peaks, then hills. Pietro chose the first ones, turned around so that the high side is behind the code. [The film before this round]({media}videos/tiles-snow.mp4) is 110 seconds long.
+"""
+
+nbText: """
+## What this changes for narry
+
+Nothing in the library.
+
+## Sources
+
+- [Bloodshot](https://github.com/anomalyco/bloodshot), which draws the film, and [nimshot](https://pietroppeter.github.io/claude-artifacts/nimshot/), the Nim wrapper for it.
+- The side quests in the film: [A picture in few numbers](../a-picture-in-few-numbers/), [Two drums that sound the same](../two-drums-that-sound-the-same/) and [How snow crystals grow](../how-snow-crystals-grow/).
+"""
+
+nbSave
