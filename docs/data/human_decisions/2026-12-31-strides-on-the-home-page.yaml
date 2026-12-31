@@ -1,0 +1,8 @@
+- at: 2026-12-31 15:03
+  phase: 7
+  about: docs
+  context: "The home page drew the memory of an array of 24 numbers, which is too long for the arrows of its strides."
+  decision: "The home page shows strides with their arrows, because those pictures are nice to understand."
+  kind: design
+  weight: own
+  source: QzVcBju45t4FBHPrg3kEoy

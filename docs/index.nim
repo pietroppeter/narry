@@ -200,11 +200,26 @@ nbCode:
   echo mean(table, axis = 0)
 
 nbText: """
-`draw` can also show the memory: which numbers an array reads, and how it jumps from one to the next.
+How can that be? Memory is one long row, whatever the shape of the array. The **strides** say how far to jump along it for the next row and for the next column:
 """
 
-nbFigure "Two rows and every second column of the table, drawn by narry: the memory, with the numbers it reads in colour, and under it the array they make.":
-  draw(part, memory = true)
+nbCode:
+  let small = reshape(arange(12), [3, 4])
+  echo strides(small)
+
+nbText: """
+`draw` can show the memory too, with each stride as an arrow:
+"""
+
+nbFigure "Twelve numbers in memory, and the table they make. One row down is a jump of 4 numbers, one column to the right a jump of 1. Each arrow in the memory has the colour of its arrow beside the table.":
+  draw(small, memory = true)
+
+nbText: """
+To take every second column, only one jump changes: it is now 2 numbers long. The memory is the same.
+"""
+
+nbFigure "Every second column of the same table. The numbers in dashes are still in memory, and this array jumps over them.":
+  draw(small[_, _ | 2], memory = true)
 
 nbText: """
 Arrays of different shapes meet, and the smaller one is repeated without taking memory:
