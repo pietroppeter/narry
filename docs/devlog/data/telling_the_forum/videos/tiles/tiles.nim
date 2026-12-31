@@ -500,7 +500,7 @@ proc shapeLine(t: Time; s: string; start, stop: Time) =
     var tone = muted
     if two >= 0 and c in Digits and line.count(',') == 2 and i > two:
       tone = mix(muted, axisInk[if i > line.rfind(','): 1 else: 0], ramp(t, (if s == sayA: tDown else: tDownT), 0.3))
-    if c != ' ': text("shape" & s & $i, letters[(c, 15)], MidX + (i.float - line.len / 2) * advance(15), 416, tone.alpha(a))
+    if c != ' ': text("shape" & s & $i, letters[(c, 15)], MidX + (i.float - line.len / 2) * advance(15), (if s == sayA: 384.0 else: 410.0), tone.alpha(a))
 
 # Strides, as something to see: a step down the array, or to its right, is a hop in the memory, always of the same length.
 const
@@ -545,12 +545,12 @@ proc strideStage(t: Time) =
       let u = ramp(t, walkAt[w] + hopTime(w) * (n - 1).float, hopTime(w))
       if u <= 0: break
       let (x0, x1) = (slotX(way[n - 1]), slotX(way[n]))
-      let high = if hops[w] > 1: 19.0 else: 11.0
+      let high = if hops[w] > 1: 16.0 else: 11.0
       let dots = max(6, int((x1 - x0) / 9))
       for i in 0 .. dots:
         let s = i / dots
         if s <= u: panel("hop" & $w, n * 40 + i, x0 + (x1 - x0) * s - 1.5, 471 - high * 4 * s * (1 - s) - 1.5, 3, 3, c.alpha(quiet), radius = 0.6)
-      for i, d in sign: text("hopSign" & $w & "." & $n & "." & $i, letters[(d, 15)], (x0 + x1) / 2 + (i.float - 1) * advance(15), 470 - high - 21, c.alpha(quiet * ramp(t, walkAt[w] + hopTime(w) * (n.float - 0.5), 0.15)))
+      for i, d in sign: text("hopSign" & $w & "." & $n & "." & $i, letters[(d, 15)], (x0 + x1) / 2 + (i.float - 1) * advance(15), 470 - high - 19, c.alpha(quiet * ramp(t, walkAt[w] + hopTime(w) * (n.float - 0.5), 0.15)))
 
 proc shade(k: int): Color = mix(paper, glass, 0.38 + 0.42 * k.float / 23)
 const tHit = tWrite + 0.55     ## the write lands
