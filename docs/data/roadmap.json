@@ -1874,10 +1874,10 @@
     },
     {
       "id": "7",
-      "title": "Polish and an easier way to review",
+      "title": "Polish and easier feedback",
       "was": "A bit of polish",
       "gives": "A better site, faster checks, a small release, the announcement on the Nim forum, and an easier way to review a page.",
-      "goal": "What is made better after 0.3.0 while narry is announced: the pages, the checks, the tools, the films, the few changes to the library that went out as version 0.3.1, and an easier way to review a page, with a button to comment on it. Most of it is asked for one thing at a time, by whoever looks at what was built, so this phase has no plan step. On 30 December 2026 Pietro called it *A bit of polish* and set it apart from the first months, which came right after 0.3.0 until then and now follow as phase 8. Its milestone, version 0.3.1, was reached on 31 December. The phase goes on after it, until the announcement is out and what Pietro wants beside it is done. He gave it its new name on the same day, and the name may still change.",
+      "goal": "What is made better after 0.3.0 while narry is announced: the pages, the checks, the tools, the films, the few changes to the library that went out as version 0.3.1, and an easier way to review a page, with a button to comment on it. Most of it is asked for one thing at a time, by whoever looks at what was built, so this phase has no plan step. On 30 December 2026 Pietro called it *A bit of polish* and set it apart from the first months, which came right after 0.3.0 until then and now follow as phase 8. Its milestone, version 0.3.1, was reached on 31 December. The phase goes on after it, until the announcement is out and what Pietro wants beside it is done. He gave it its new name on the same day.",
       "steps": [
         {
           "id": "arraymancer-and-numpy",

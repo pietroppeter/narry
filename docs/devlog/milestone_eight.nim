@@ -142,7 +142,7 @@ nbText: &"""
 | --- | --- |
 | **8.** The first months | {phase["next_phase"].len} steps that wait, and what people ask for. The milestone at its end is version 1.0, after which the names stop changing. |
 
-*A bit of polish* went on after this release, under the name *Polish and an easier way to review*, with the announcement on the Nim forum and what came up beside it: the [roadmap](../../roadmap/#phase-7-a-bit-of-polish) has the steps.
+*A bit of polish* went on after this release, under the name *Polish and easier feedback*, with the announcement on the Nim forum and what came up beside it: the [roadmap](../../roadmap/#phase-7-a-bit-of-polish) has the steps.
 
 Phase 8 has a goal, a milestone, M9, and a step that plans it. The plan waits on purpose until people have tried narry for some weeks. Until *A bit of polish* got its name and became phase 7, *The first months* was phase 7 and version 1.0 was milestone M8. The posts written before 30 December 2026 use those older numbers.
 
