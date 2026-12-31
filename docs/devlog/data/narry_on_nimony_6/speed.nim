@@ -6,7 +6,7 @@
 ##   new/bin/nimony c -d:release --path:src -o:build/six/after  tools/bench/bench.nim
 ##   new/bin/nimony n -d:release --path:src -o:build/six/native tools/bench/bench.nim
 ##
-##   nim r docs/devlog/data/narry_on_nimony_6/speed.nim PASSES
+##   nim r docs/devlog/data/narry_on_nimony_6/speed.nim 5
 import std/[json, os, osproc, strutils, tables]
 const programs = ["before", "after", "native"]
 var best: OrderedTable[string, array[3, float]]

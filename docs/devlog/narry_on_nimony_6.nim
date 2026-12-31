@@ -36,50 +36,50 @@ for r in web:
 doAssert web.len - passInPage - stopped == 1
 
 nbText: &"""
-narry is one source for two compilers: Nim 2, and [Nimony](https://github.com/nim-lang/nimony), the new one from which Nim 3 will come. Nimony had
+narry is an array library for the language Nim, with functions like those of NumPy. The same source compiles with two compilers: Nim 2, and [Nimony](https://github.com/nim-lang/nimony), the new one from which Nim 3 will come. Nimony had
 no stable release until now, so we tested narry with one fixed commit of it, which we call the pin. On 29 December 2026 the Nimony project published
-[Nimony 6.0.0](https://nimony.org/version_6_0_0.html), "our first stable version", and Pietro asked to move narry to it before the next release.
+[Nimony 6.0.0](https://nimony.org/version_6_0_0.html), "our first stable version", and Pietro, the author of narry, asked to move narry to it before the next release.
 
 - **No line of the library changed.** All of narry's tests pass on Nimony 6.0.0, and the answers are the same.
-- **narry can be built without a C compiler.** Nimony can write machine code itself, and with 6.0.0 this works for narry. Building the tests from nothing takes
-  {seconds("tests", "build n")} seconds in place of {seconds("tests", "build c")}. The program that comes out is slower.
-- **WebAssembly is close.** {passInPage} of narry's {web.len} test files pass when Nimony compiles them for a web page, once one macro is out of the way.
-- **The speed is the same** as with the pin before, through C.
-- **None of our workarounds can go.** The {programs} small programs that show where Nim 2 and Nimony differ give the same answers as before.
+- **narry can be built without a C compiler.** Nimony usually writes C, which a C compiler turns into a program. It can also write the machine code itself, and with 6.0.0 this works for narry. Building the tests from nothing takes
+  {seconds("tests", "build n")} seconds this way, and {seconds("tests", "build c")} through C. The programs are slower in most cases.
+- **WebAssembly is close.** {passInPage} of narry's {web.len} test files pass when Nimony compiles them to WebAssembly, the compact code that browsers run. This was a trial in a copy of narry: one macro of narry's stops the compilation there, so we first put the code that it writes in its place.
+- **The speed is the same** as with the pin before, when narry is built through C.
+- **We can remove none of the code that works around a difference between Nim 2 and Nimony.** We keep {programs} small programs, and each shows one such difference. On 6.0.0 every difference is still there.
 - **Nimony now takes two seconds to install**, because the project publishes finished compilers. We built it from the source before, which took minutes.
 
 ## What "stable" means
 
 Until 6.0.0, any commit of Nimony could refuse a program that the commit before accepted. The
 [announcement](https://nimony.org/version_6_0_0.html) now promises: "Code that compiles with 6.0.0 keeps compiling with the releases of the 6 line." A release is planned
-about every three months, and where the project must still close a hole, it gives warnings first.
+about every three months. Nimony still accepts some programs by mistake. When a correction makes it refuse such a program, the project will first give warnings and time to change the code.
 
-For narry this changes what the pin is. We moved it with every release of narry, to the newest commit that worked. The pin is now a release, and it moves when Nimony has a new one
-([decision 0137](../../decisions/), which waits for Pietro). Somebody who reads that narry was tested with Nimony 6.0.0 can download the same compiler.
+For narry this changes what the pin is. Until now we moved the pin to the newest commit that worked, with every release of narry and at the start of each large part of the work. From now on the pin is a release of Nimony, and it moves when Nimony has a new release, or sooner if narry waits for a correction
+([decision 0137](../../decisions/), which waits for Pietro's approval). Somebody who reads that narry was tested with Nimony 6.0.0 can download the same compiler.
 
-The promise covers programs, and narry goes further in two places. It asks how many owners an array has by reading the count from memory, because Nimony has no public name for that
-question. And its plugins, small programs that Nimony runs while it compiles, use the compiler's own modules. Both can still change, so we run all the tests again at each release.
+We do not read the promise as covering the inside of the compiler, and narry relies on it in two places. The first is the count of the variables that refer to an array. When nothing else needs an array, narry can write a result over its numbers in place of asking for new memory, and the count is a part of how it decides. Nimony has no public procedure for
+this, so narry reads the count from memory. The second is narry's plugins, small programs that Nimony runs while it compiles: they use the compiler's own modules. Both the place of the count and those modules can still change, so we run all the tests again at each release of Nimony.
 
 ## What became stricter
 
-The [list of changes](https://nimony.org/version_6_0_0-changelog.html) names fourteen changes in the language that can make Nimony refuse a program it accepted before. They are counted from
-version 0.6.4, of 29 November 2026. narry's first line was written on 23 December, so it met many of them from the start. The old pin, of 26 December, was 77 commits before
+The [list of changes](https://nimony.org/version_6_0_0-changelog.html) names fourteen changes in the language that can make Nimony refuse a program it accepted before. The list starts from
+version 0.6.4, of 29 November 2026. narry's first line was written on 23 December, so it was written with many of them from the start. The old pin, of 26 December, was 77 commits before
 6.0.0.
 
-These are the ones closest to what narry does:
+The table has the three of them that are closest to what narry does, and a fourth change, from another part of the list. None of the four asked for a change in narry.
 """
 
 block:
   type Row = object
     change, narry: string
   let t = tabella(@[
-    Row(change: "A parameter of type `openArray` can be read and not written. `var openArray` is the one to write to.",
+    Row(change: "A parameter of type `openArray`, which accepts a list of any length, can be read and not written. A procedure that writes to the list declares it `var openArray`.",
         narry: "narry reads its `openArray` parameters and never writes to them."),
     Row(change: "A local variable that nothing uses is an error.", narry: "There is none in what the tests compile."),
-    Row(change: "Which overload a call takes no longer depends on the order of the declarations. Some calls are ambiguous now.",
-        narry: "No call of narry's became ambiguous, although `+` alone has five forms."),
-    Row(change: "More programs are refused because an argument changes what another argument is still reading.",
-        narry: "No call of narry's does it.")]):
+    Row(change: "Several procedures can have the same name, and the compiler chooses one by the arguments. The choice no longer depends on the order in which they are declared, so some calls are ambiguous now, which is an error.",
+        narry: "No call of narry's became ambiguous, although `+` on arrays alone is eight procedures."),
+    Row(change: "Nimony refuses a call in which one argument changes what another argument is still reading. It now finds more of these calls.",
+        narry: "It found none in narry.")]):
     colsLabel {"change": "In Nimony 6.0.0", "narry": "In narry"}
     fmtMarkdown "change"
     fmtMarkdown "narry"
@@ -87,28 +87,26 @@ block:
   nbTable t
 
 nbText: """
-Behind the version there is also a month of corrections: the announcement counts over 600 bugs fixed since 0.6.4, most of them found and corrected with language models, and says that a person reviews every line.
+Nimony 6.0.0 also corrects many errors: the announcement counts over 600 bugs fixed in the month since 0.6.4. Most were found by language models and by fuzzers, which are programs that try a compiler on generated code. The announcement says that language models usually write the corrections too, and that a person reviews every line.
 
 ## The differences are all still there
 
-`reference/differences/` holds small programs, each of which shows one place where Nim 2 and Nimony do not do the same. `tools/differences.nim` runs them with both compilers and compares the
-answers with the ones written in the programs ([how it began](../a-fresh-nimony/)). On 6.0.0 it found two answers changed, and in both only a line number in an error message had moved.
+`reference/differences/` holds small programs, each of which shows one place where Nim 2 and Nimony do not do the same. `tools/differences.nim` runs them with both compilers and compares what they
+print, or the error, with the answer noted at the top of each program (the post [A fresh Nimony, and fifty questions for two compilers](../a-fresh-nimony/) tells why). On 6.0.0 it found two answers changed, and in both only a line number in an error message had moved.
 
-So the code that narry has because of these differences stays: the page [Upstream debt](../../upstream/) lists what would let us remove each piece.
-A promise of stability also works in this direction. For example, `1/3` has 32 bits on Nimony, where it has 64 on Nim 2, and a program that relies on it
-can now expect it to stay.
+So the code that narry has because of these differences stays. The page [Upstream debt](../../upstream/) lists what Nimony and other projects could change to let us remove each piece.
 
 ## No C compiler
 
-Nim 2 writes C, and a C compiler makes the program from it. So does `nimony c`. The command `nimony n` writes the machine code itself, and the announcement presents it as one of the main
-features of Nimony. With the old pin it could not build narry: one of its tools stopped with an error on the procedure that writes numbers at a list of positions. With 6.0.0 it builds
-narry, and all the tests pass:
+Nim 2 writes C, and a C compiler makes the program from it. The command `nimony c` works the same way. The command `nimony n` writes the machine code itself, and the announcement presents it as one of the main
+features of Nimony. With the old pin it could not build narry: Nimony's assembler stopped with an error on one of narry's procedures, `rowsScattered`, which writes numbers at a list of positions. With 6.0.0 it builds
+narry, and all the tests pass. This command builds and runs a program, `hello.nim`, that uses narry from the folder `narry`:
 
 ```sh
 nimony n -r --path:narry/src hello.nim
 ```
 
-The table has seconds for narry's tests, from nothing, Nimony's own library included. Lower is better.
+The table compares the two ways on narry's tests and on a small program, in seconds, so lower is better. Nothing was compiled before, so each build includes Nimony's own library. We measured each time once, without `-d:release`, the option for a faster program.
 """
 
 block:
@@ -123,47 +121,47 @@ block:
   nbTable t
 
 nbText: &"""
-The programs it makes are slower. We compared them with the ones that go through C, both built with `-d:release`, on the cases of narry's [benchmark](../../benchmark/).
-In the middle case an operation takes {middle(10, 5, 4)} times as long on arrays of ten items, {middle(1000, 5, 4)} times on a thousand and {middle(1_000_000, 5, 4)} times on a million.
-The matrix product is the worst of the large ones: {ratio(400, "matmul(s, r)")} times as long for tables of 400 by 400. The fast version of narry's product is written in C, and `nimony n` cannot use it, so narry takes its plain one there.
+The programs that `nimony n` makes are slower in most cases. We compared them with the ones that go through C, both built with `-d:release`, on the cases of narry's [benchmark](../../benchmark/), which times one operation or a short formula in each case.
+In the middle case, the median, an operation takes {middle(10, 5, 4)} times as long without C on arrays of ten items, {middle(1000, 5, 4)} times on a thousand and {middle(1_000_000, 5, 4)} times on a million.
+A few cases are faster: rounding a million numbers down with `floor` takes about a third of the time. A few lose much more. The matrix product takes {ratio(400, "matmul(s, r)")} times as long for tables of 400 by 400, because the fast version of narry's product is written in C. `nimony n` cannot use C, so narry computes the product with its plain version in Nim there. The largest loss is in the sum of a million bools, {ratio(1_000_000, "bool: sum(m)")} times as long.
 
 So `nimony n` is for trying a change, and for a machine that has no C compiler. For work on large arrays, `nimony c -d:release` is still the one to use.
 
-GitHub now runs narry's tests this way too at each change of the library. It adds about a minute, on a machine that works beside the others, and it would tell us if a change of narry stops this way of building.
+GitHub's machines now also run narry's tests with `nimony n` at each change of narry's code, so we will know if a change stops this way of building. It adds about a minute to one of the machines. They work at the same time, and others take longer, so nobody waits for it.
 
 ## WebAssembly, nearly
 
-A page of this site runs narry as JavaScript, which Nim 2 writes. Nimony writes JavaScript too (`nimony j`), and [WebAssembly](https://webassembly.org) (`nimony w`), a compact code that every browser runs.
-WebAssembly has whole numbers of 64 bits and fractions of 32, which JavaScript lacks, and narry has extra code because it lacks them.
+Most pages of this site that run narry run it as JavaScript, which Nim 2 writes. Nimony can write JavaScript too (`nimony j`), and [WebAssembly](https://webassembly.org) (`nimony w`), a compact code that every browser runs.
+WebAssembly has integers of 64 bits and floats of 32 bits. The ordinary numbers of JavaScript are all floats of 64 bits, so narry has extra code to give the right answers for the other types.
 
-narry does not compile there as it is. It calls one macro, code that writes code while the program is compiled, and a program that calls a macro imports `std/macros`. Nimony compiles
-that module for the web page as well, and it does not compile there: it reaches for functions of an operating system. A program with `import std/macros` as its only line shows it.
+Nimony cannot compile narry to either of the two as it is. On Nimony narry calls one macro, code that writes code while the program is compiled, and for that it imports the module `std/macros`. Only the compiler needs that module, but Nimony compiles it for the web page as well, and stops there, because the module uses
+functions of an operating system that a web page does not have. A program with `import std/macros` as its only line shows the error.
 
-To see what comes after, we took a copy of narry and put the text that the macro writes in the place of its call. Then {passInPage} of the {web.len} test files compile and pass, the same ones in WebAssembly and in JavaScript.
-{stopped} others stop `jorogumo`, the tool of Nimony that writes the page's code, with an internal error, and we have no small program that shows it yet. The last one compiles, and stops when it calls a function through a variable.
+To see whether the rest of narry works, we took a copy of narry and put the code that the macro writes in the place of its call. Then {passInPage} of the {web.len} test files compile and pass, the same ones in Nimony's WebAssembly and in Nimony's JavaScript. They ran in Node, not in a browser.
+With {stopped} other files `jorogumo`, the tool of Nimony that writes the WebAssembly and the JavaScript, stops with an internal error, and we do not have a small program that shows this error yet. The last file compiles, and its program stops when it calls a function through a variable.
 
-We did not go further, and nothing of this is in the library. It is on the page [Ideas](../../ideas/), with what speaks for it and against it. We measured no speed there.
+We did not go further, and nothing of this trial is in the library. The page [Ideas](../../ideas/) has the reasons for it and against it. We did not measure how fast narry is in WebAssembly.
 
 ## The speed, through C
 
-We built the benchmark with the old pin and with 6.0.0, and let the two programs take turns, five times, keeping the fastest time of each case. In the middle case 6.0.0 takes {middle(10, 4, 3)} times as long on ten
+narry built with 6.0.0 is as fast as narry built with the old pin. We built the benchmark with each of them, through C, and let the programs take turns, five times, keeping the fastest time of each case. In the middle case 6.0.0 takes {middle(10, 4, 3)} times as long on ten
 items, {middle(1000, 4, 3)} on a thousand and {middle(1_000_000, 4, 3)} on a million: no difference. Single cases moved both ways, from {formatFloat(min(ratios(1000, 4, 3)), ffDecimal, 2)} to {formatFloat(max(ratios(1000, 4, 3)), ffDecimal, 2)} times
-at a thousand items. We did not look for the cause of each: the machine is shared, and on it the same loop can move by a third only because its code lies at another address.
+the old time at a thousand items. We did not look for the cause of each. The machine is shared, and [we have seen](../the-slow-loops/) the time of a loop change by a third only because the same machine code was at another address in memory.
 
 ## A compiler in two seconds
 
-To test narry on Nimony, every new machine first had to build Nimony from its source, in five to ten minutes. The Nimony project now has
-[finished compilers](https://nimony.org/download.html) for Linux, for a Mac and for Windows, {formatFloat(builds["nimony"]["megabytes"].getFloat, ffDecimal, 0)} MB each. `tools/nimony.sh` downloads the one named in `reference/PIN`, checks that it says it was
-built from the commit we expect, and builds that commit from the source where there is no download for the machine.
+To test narry on Nimony, a new machine first had to build Nimony from its source, in five to ten minutes. GitHub's machines kept the result until the pin moved. The Nimony project now has
+[finished compilers](https://nimony.org/download.html) for Linux, for a Mac with Apple's processor and for Windows. The one for Linux is a download of {int(builds["nimony"]["megabytes"].getFloat + 0.5)} MB. `tools/nimony.sh` downloads the one named in `reference/PIN`, the file that holds the pin, and checks that the download says it was
+built from the commit we expect. Where the script finds no such download for the machine, it builds that commit from the source.
 
 ## What this changes for narry
 
 - `reference/PIN` names Nimony 6.0.0 (commit `a02d1c5`), and the release of narry after 0.3.0 will come out with it.
-- The pin is a release of Nimony from now on: decision 0137, proposed.
-- The tests run without a C compiler too, at each change of the library: `NIMONY_COMMAND=n sh tools/nimonytest.sh`.
-- [Nim 2 and Nimony](../../two-compilers/) has a new row on this, and a corrected one on web pages. [Upstream debt](../../upstream/) has the macro in a web page.
+- The pin is a release of Nimony from now on. This is decision 0137, still a proposal.
+- GitHub's machines run the tests without a C compiler too, at each change of the library: `NIMONY_COMMAND=n sh tools/nimonytest.sh`.
+- The page [Nim 2 and Nimony](../../two-compilers/), which lists the differences, has a new row on building without a C compiler, and a corrected one on Nimony's JavaScript and WebAssembly. The page [Upstream debt](../../upstream/) has a new line on the macro that stops Nimony when it compiles for a web page.
 - `tools/nimony.sh` puts the pinned Nimony on a machine in seconds.
-- Not tried here: the GPU backend with 6.0.0, which GitHub's machines test, and `nimony l`, the way through LLVM, for which the clang of our machine (18) is not enough: it does not accept what Nimony writes, not even for a program of one line.
+- Two things we did not test on our machine. One is the part of narry that computes on a GPU, which GitHub's machines test with 6.0.0, on a GPU that the processor simulates. The other is `nimony l`, which builds a program through LLVM, the compiler library behind clang. Our machine has clang 18, and it does not accept what Nimony writes, not even for a program of one line.
 
 ## Sources
 
