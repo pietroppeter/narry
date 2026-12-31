@@ -1945,7 +1945,7 @@
           "status": "done",
           "owner": "Write the snowy release announcement",
           "post": "side-quests-in-clay",
-          "pr": "PRNUM"
+          "pr": "465"
         },
         {
           "id": "tiles-film",
@@ -1957,7 +1957,7 @@
           "status": "done",
           "owner": "Write the snowy release announcement",
           "post": "arrays-as-small-tiles",
-          "pr": "PRNUM"
+          "pr": "465"
         },
         {
           "id": "forum-announcement",
