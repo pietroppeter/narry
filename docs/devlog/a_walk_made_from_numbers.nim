@@ -1,4 +1,4 @@
-## devlog: 26 Dec 2026 21:20 side.31 | A walk in the snow, made from numbers | What does it mean to make a sound artificially? We take a recording of somebody walking in the snow, keep 130 numbers of it, and make new walks from them. Can you hear which one is real?
+## devlog: 26 Dec 2026 21:20 side.31 | Recreating the sound of a walk in the snow | What does it mean to make a sound artificially? We take a recording of somebody walking in the snow, keep 130 numbers of it, and make new walks from them. Can you hear which one is real?
 ## kind: side
 import std/[strutils, strformat, json, math]
 import nimib

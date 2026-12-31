@@ -1022,7 +1022,7 @@ svg.orbit { display: block; width: 100%; max-width: 480px; height: auto; margin:
 .app-axis .app-step { flex: 0 0 44px; padding: 0; font-size: 1.05rem; }
 .app-axis .app-value { flex: 0 0 5.4rem; text-align: center; font: 500 .8rem/1.2 var(--mono); color: var(--ink); }
 .app-axis button:disabled, .app-buttons button:disabled { opacity: .35; cursor: default; }
-/* a guessing game (the post A walk in the snow, made from numbers): a square for each guess, by what it was and what was said */
+/* a guessing game (the post Recreating the sound of a walk in the snow): a square for each guess, by what it was and what was said */
 .app-guesses { width: 100%; max-width: 420px; margin: .3rem 0 .6rem; border-collapse: collapse; table-layout: fixed; font: 500 .84rem/1.4 var(--display); }
 .app-guesses th { padding: .3rem .4rem .3rem 0; text-align: left; font-weight: 600; color: var(--ink); }
 .app-guesses tr > :first-child { width: 5.6rem; }

@@ -1,5 +1,5 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
-# A walk in the snow, made from numbers
+# Recreating the sound of a walk in the snow
 
 ## Point
 

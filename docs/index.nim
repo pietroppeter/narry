@@ -140,7 +140,7 @@ Runs with Nim 2 (to C and to JavaScript), with [Nimony](https://github.com/nim-l
        what: "Proofs whose every line is a program. We ran them on random arrays, to see where a computer gives another answer."),
   Tile(name: "nan", title: "Not a number, a biography", href: d & "not-a-number-a-biography/", moves: true,
        what: "The only number that is not equal to itself: where it comes from, and what it does to a sort."),
-  Tile(name: "walk", title: "A walk made from numbers", href: d & "a-walk-made-from-numbers/", moves: true,
+  Tile(name: "walk", title: "Recreating the sound of a walk in the snow", href: d & "a-walk-made-from-numbers/", moves: true,
        what: "Steps in the snow, made from 130 numbers of a recording. Can you hear which walk is real?"),
   Tile(name: "oneloop", title: "A plugin that knows arrays", href: d & "a-plugin-that-knows-arrays/",
        what: "A small program that the compiler runs on our formulas: it turns twelve operations into one loop."),

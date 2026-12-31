@@ -1,4 +1,4 @@
-## The figures to press of the post *A walk in the snow, made from numbers*, compiled with `nim js` when the page is built. It is narry in
+## The figures to press of the post *Recreating the sound of a walk in the snow*, compiled with `nim js` when the page is built. It is narry in
 ## the browser: every made walk is computed there, from the recipe and chance. A sound plays only when its button is pressed.
 import std/[dom, strutils]
 import narry

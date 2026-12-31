@@ -1,4 +1,4 @@
-## The figures to press of the post *A walk in the snow, made from numbers*, as HTML: the page calls these when it is built, for what is
+## The figures to press of the post *Recreating the sound of a walk in the snow*, as HTML: the page calls these when it is built, for what is
 ## shown before a press, and app.nim after every press.
 import std/[strutils, base64, math]
 import narry
