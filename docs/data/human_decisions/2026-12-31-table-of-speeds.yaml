@@ -1,0 +1,25 @@
+- at: 2026-12-31 20:50
+  phase: 7
+  about: docs
+  context: "The last row of the table of speeds on the home page gave a typical time for all fourteen programs, with NumPy on one core and on four both at 1.0."
+  decision: "The row makes no sense to a reader: say it better."
+  kind: review
+  weight: own
+  toward: simple
+
+- at: 2026-12-31 20:50
+  phase: 7
+  about: docs
+  context: "narry uses one core, and its sort is much slower than NumPy's."
+  decision: "Performance work for later: several cores, the slow sort, and a side quest on how BLAS got so fast."
+  kind: steer
+  weight: own
+
+- at: 2026-12-31 20:52
+  phase: 7
+  about: docs
+  context: "Both tables of speeds on the home page had one core and four side by side under each library, so the times to compare stood apart."
+  decision: "Group them by the number of cores, with a vertical line between, and use colours to show who is faster than NumPy and who is slower."
+  kind: design
+  weight: own
+  toward: simple

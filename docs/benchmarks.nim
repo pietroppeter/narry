@@ -212,6 +212,13 @@ func tone(ratio: float): string =
   let far = max(ratio, 1 / ratio)
   if verdict(ratio) == vEven: "e" else: (if ratio < 1: "f" else: "s") & (if far < 2: "1" elif far < 5: "2" else: "3")
 
+func tint*(ratio: float): string =
+  ## The colour of `board` for a cell of a table: the sea for faster than NumPy, the purple for slower, grey for about the same.
+  let t = tone(ratio)
+  if t == "e": return "var(--neutral-2)"
+  let (ink, much) = if t[0] == 'f': ("--secondary", [16, 32, 50]) else: ("--primary", [14, 29, 46])
+  &"color-mix(in srgb, var({ink}) {much[ord(t[1]) - ord('1')]}%, var(--paper))"
+
 func cell(ratio: float): string =
   case verdict(ratio)
   of vEven: "="

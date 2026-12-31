@@ -2393,6 +2393,38 @@
             "good": "Nobody loses time on an error about our own files.",
             "bad": "Few programs want both. A clear message may be enough."
           }
+        },
+        {
+          "id": "faster-sort",
+          "kind": "build",
+          "title": "A faster sort",
+          "gives": "Sorting a million numbers takes narry several times longer than NumPy. A sort that moves several numbers at a time would close much of the gap.",
+          "what": "The program *Sort and count* sorts a million prices and counts how often each one comes. In the cloud it took narry 112 ms and NumPy 13 ms (28 December 2026). Find first how much of it is the sort of random numbers, how much the second sort inside `uniqueCounts`, of numbers already in order, and how much the counting. Then try the ways to do better, first in C with gcc and clang side by side: noticing that a row is already sorted, a sort by digits, and one written for wide registers as NumPy's is, which needs an answer to whether decision 0096 may reach the sort.",
+          "done_when": "*Sort and count* is faster on C, no slower in a browser, the same tests pass, NaN included, and a post says where the time went; or a post says why not.",
+          "status": "planned",
+          "idea": {
+            "on": "2026-12-31",
+            "from": "Pietro, in a review of the home page",
+            "why": "The table of speeds on the home page shows it as the slowest of four programs, and Pietro asked why.",
+            "good": "It is the largest gap with NumPy among the fourteen programs of the benchmark, and `median`, `unique` and others stand on the sort.",
+            "bad": "A sort for wide registers is a lot of code for each kind of processor, and being the fastest is not a goal of narry."
+          }
+        },
+        {
+          "id": "several-cores",
+          "kind": "research",
+          "title": "narry on several cores",
+          "gives": "narry computes on one core. What would several give, to which programs, and at what price?",
+          "what": "narry's own code always uses one core of the processor. In the benchmark four cores made one of fourteen programs much faster for NumPy, the matrix product, and one slower, the fit. Arraymancer uses them in more places. Measure on small trials which loops gain, and from which size: a formula, a reduction, the matrix product, a sort. Ask what threads look like on Nim 2 and on Nimony, what they do to the order of a sum and so to its last bits, and whether this belongs in narry's own backend or in one that a program plugs in (decision 0088).",
+          "done_when": "A post with the measurements, on a Mac too, and a proposed decision.",
+          "status": "planned",
+          "idea": {
+            "on": "2026-12-31",
+            "from": "Pietro, in a review of the home page",
+            "why": "The table of speeds compares NumPy on one core and on four with narry on one, and Pietro wondered about several cores for later.",
+            "good": "Every computer and phone has several cores, and today a narry program leaves all but one idle.",
+            "bad": "Threads make a library harder to build and to test, they do not exist for narry in a web page, and on small arrays starting them costs more than the work."
+          }
         }
       ]
     }
@@ -3747,6 +3779,22 @@
         "beside": "6",
         "post": "a-playground-in-python",
         "pr": "376"
+      },
+      {
+        "id": "side-how-blas-got-fast",
+        "kind": "side",
+        "title": "How BLAS got so fast",
+        "what": "BLAS is the family of libraries that multiply tables for NumPy and most of scientific computing. Its first functions were published in 1979, and people have made it faster ever since. Who they were, what each one saw, and what *fast* means: how many operations a processor could do in a second, and how many a program gets. The post [A matrix product that fits the cache](../devlog/a-product-that-fits-the-cache/) shows how such a product works on one core; this one tells the history, and what several cores add.",
+        "gives": "The library behind most matrix products has been made faster since 1979. Who did it, and how do we know that something is fast?",
+        "done_when": "The post ships, each claim links its source, its code runs when the page is built, and it says what it taught narry.",
+        "status": "planned",
+        "idea": {
+          "on": "2026-12-31",
+          "from": "Pietro, in a review of the home page",
+          "why": "Looking at the table of speeds, Pietro wanted to learn how BLAS got so fast, and what is fast.",
+          "good": "It gives a meaning to every number of the benchmark, and prepares the work on several cores.",
+          "bad": "Part of it is told already in the post on the cache, so it has to stay with the history and with several cores."
+        }
       }
     ]
   }

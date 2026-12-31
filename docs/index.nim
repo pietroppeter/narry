@@ -1,5 +1,5 @@
 ## The home page, docs/index.html: what narry is, by what each phase of the work brought, how to start, and how it was built.
-import std/[algorithm, json, os, strformat, strutils]
+import std/[algorithm, json, os, sequtils, strformat, strutils]
 import nimib
 import tabelline, tabelline/nimib
 import blocks, site, made, python, benchmarks
@@ -29,21 +29,28 @@ proc row(title, program: string): Speed =
 # from the runs of the post that asks if it is slower than NumPy: another session, so its numbers stand in a table of their own
 let ways = parseFile(docsDir / "devlog" / "data" / "is_arraymancer_slower_than_numpy" / "ways.json")["times"]
 type Tensors = object
-  program, numpy, numpyFour, through, throughFour, alone, aloneFour: string
+  way, product, formula, productFour, formulaFour: string
 proc middle(way, program: string): string =
   ## The median: the smallest time of the product is that of a lucky moment of the processor (the post says so).
   var runs: seq[float]
   for t in ways[way][program]: runs.add t.getFloat
   runs.sort()
   short((runs[(runs.len - 1) div 2] + runs[runs.len div 2]) / 2)
-proc tensors(title, program, alone, aloneFour: string): Tensors =
-  Tensors(program: title, numpy: middle("numpy", program), numpyFour: middle("numpy four", program), through: middle("bridge mended", program),
-          throughFour: middle("bridge mended four", program), alone: middle(alone, program), aloneFour: middle(aloneFour, program))
 
 proc light(t: sink Tabella): Tabella =
   ## A table without the lines of its header and its edges (Pietro, 28 December 2026).
   t.optCssTheme().tabOptions(tableBorderTopStyle = "none", tableBorderBottomStyle = "none", columnLabelsBorderBottomStyle = "none",
     columnLabelsBorderBottomColor = "transparent")
+
+proc against(t: sink Tabella; column: string; time: tuple[times, numpy: seq[string]]): Tabella =
+  ## Colours a column by how many times faster or slower than NumPy each of its times is, on as many cores.
+  result = t
+  for i, ms in time.times:
+    if ms.len > 0: result = result.tabStyle(style.fill(tint(parseFloat(ms) / parseFloat(time.numpy[i]))), loc.body(cols = [column], rows = [i]))
+
+proc lineBefore(t: sink Tabella; column: string): Tabella =
+  ## A vertical line between the times on one core and those on four.
+  t.tabStyle(style.borders({sLeft}, color = "var(--neutral-6)", weight = "2px"), loc.body(cols = [column]), loc.columnLabels(cols = [column]))
 
 nbInit
 nb.doc.filename = docsDir / "index.html"
@@ -363,34 +370,53 @@ Being the fastest is not a goal of narry: its own loops stay small, and need no 
 After four days of work, on fourteen small programs that people write with arrays, a program with narry typically takes {x(own)} times NumPy's time. Here are four of them, in milliseconds. NumPy ran on one core and on four; narry's own code always uses one:
 """
 
-let speeds = @[row("Matrix product", "product"), row("Long formula", "bell"), row("500 equations", "solve"), row("Sort and count", "orders"),
-  Speed(program: "**All fourteen**", numpy: "**1.0**", numpyFour: "**" & x(numpyFour) & "**", narry: "**" & x(own) & "**")]
+let speeds = @[row("Matrix product", "product"), row("Long formula", "bell"), row("500 equations", "solve"), row("Sort and count", "orders")]
+# what the text under the table says of four cores: a new run of the benchmark must still say it
+for (program, _) in programs: doAssert (speed.wholeRatio(program, numpyFour) < 0.8) == (program == "product"), program & ": the text says that four cores help only the product"
 let speedTable = tabella(speeds):
-  colsLabel {"program": "Cores", "numpy": "1", "numpyFour": "4", "narry": "1"}
-  tabSpanner("NumPy", columns = ["numpy", "numpyFour"])
-  tabSpanner("narry", columns = ["narry"])
+  colsMove(["narry"], after = "numpy")
+  colsLabel {"program": "", "numpy": "NumPy", "numpyFour": "NumPy", "narry": "narry"}
+  tabSpanner("1 core", columns = ["numpy", "narry"])
+  tabSpanner("4 cores", columns = ["numpyFour"])
   colsAlign(alRight, ["numpy", "numpyFour", "narry"])
-  fmtMarkdown everything()
   light()
+  against("narry", (speeds.mapIt(it.narry), speeds.mapIt(it.numpy)))
+  lineBefore("numpyFour")
 nbTable speedTable
 
 nbText: """
-The last row counts NumPy on one core as 1. The programs were timed on a machine in the cloud, with tables of side 500 and a million numbers. [How fast is narry?](devlog/how-fast-is-narry/) has the rest: a Mac, a GPU, a web page, and what is still slow.
+Purple is slower than NumPy on the same number of cores, blue is faster, and grey about the same. The stronger the colour, the larger the difference.
+
+Four cores help NumPy a lot with the matrix product, and little or not at all with the others; one of them, a fit, gets slower. *Sort and count* is where narry is slowest beside NumPy, whose sort moves several numbers with one instruction, while narry's moves one at a time.
+
+The programs were timed on a machine in the cloud, with tables of side 500 and a million numbers. [How fast is narry?](devlog/how-fast-is-narry/) has the rest: a Mac, a GPU, a web page, and what is still slow.
 
 ### With Arraymancer
 
-A narry program can hand its work to [Arraymancer](devlog/arraymancer-as-a-backend/), Nim's main library for arrays, without changing its formulas. Here is Arraymancer used via narry, and used alone, in the two of the fourteen programs where its own code does nearly all of the work. The times are in milliseconds, each the middle one of several runs, where the table above has the fastest one:
+A narry program can hand its work to [Arraymancer](devlog/arraymancer-as-a-backend/), Nim's main library for arrays, without changing its formulas. Here is Arraymancer used via narry, and used alone, in the two of the fourteen programs where its own code does nearly all of the work. The times are in milliseconds, each the middle one of several runs, where the table above has the fastest one. The colours mean the same as above:
 """
 
-var one = tensors("as one loop", "bell", "plain fused", "plain four fused")
-one.through = ""; one.throughFour = ""; one.numpy = ""; one.numpyFour = ""      # only Arraymancer by itself can be asked for that
-let tensorTable = tabella(@[tensors("Product", "product", "plain fused", "plain four fused"), tensors("Formula", "bell", "plain", "plain four"), one]):
-  colsLabel {"program": "Cores", "numpy": "1", "numpyFour": "4", "through": "1", "throughFour": "4", "alone": "1", "aloneFour": "4"}
-  tabSpanner("NumPy", columns = ["numpy", "numpyFour"])
-  tabSpanner("via narry", columns = ["through", "throughFour"])
-  tabSpanner("alone", columns = ["alone", "aloneFour"])
-  colsAlign(alRight, ["numpy", "numpyFour", "through", "throughFour", "alone", "aloneFour"])
+let tensorRows = @[
+  Tensors(way: "NumPy", product: middle("numpy", "product"), formula: middle("numpy", "bell"), productFour: middle("numpy four", "product"), formulaFour: middle("numpy four", "bell")),
+  Tensors(way: "Via narry", product: middle("bridge mended", "product"), formula: middle("bridge mended", "bell"),
+          productFour: middle("bridge mended four", "product"), formulaFour: middle("bridge mended four", "bell")),
+  Tensors(way: "Alone", product: middle("plain fused", "product"), formula: middle("plain", "bell"),
+          productFour: middle("plain four fused", "product"), formulaFour: middle("plain four", "bell")),
+  Tensors(way: "Alone, one loop", formula: middle("plain fused", "bell"), formulaFour: middle("plain four fused", "bell"))]   # only Arraymancer by itself can be asked for that
+proc besideNumpy(own: seq[string]): tuple[times, numpy: seq[string]] =
+  ## The column of a program, whose first row is NumPy: that one gets no colour.
+  (@[""] & own[1 .. ^1], own.mapIt(own[0]))
+let tensorTable = tabella(tensorRows):
+  colsLabel {"way": "", "product": "Product", "formula": "Formula", "productFour": "Product", "formulaFour": "Formula"}
+  tabSpanner("1 core", columns = ["product", "formula"])
+  tabSpanner("4 cores", columns = ["productFour", "formulaFour"])
+  colsAlign(alRight, ["product", "formula", "productFour", "formulaFour"])
   light()
+  against("product", besideNumpy(tensorRows.mapIt(it.product)))
+  against("formula", besideNumpy(tensorRows.mapIt(it.formula)))
+  against("productFour", besideNumpy(tensorRows.mapIt(it.productFour)))
+  against("formulaFour", besideNumpy(tensorRows.mapIt(it.formulaFour)))
+  lineBefore("productFour")
 nbTable tensorTable
 
 nbText: """
