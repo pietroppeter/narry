@@ -263,24 +263,30 @@ His own answer is the best we have, because he was there: between {answer["from"
 ## GitHub's computers
 
 Every change is tested on GitHub's computers, on Linux, on a Mac and on Windows, and each change merged builds this site
-again. The hours grew with each release, because we kept adding tests:
+again. Many of them work at once, so we count machine time: ten computers that work for six minutes each are one hour. A change is
+a pull request that was merged.
 """
 
 block:
   type Row = object
-    release, hours, each: string
+    release, hours, changes, each: string
   var rows: seq[Row]
   for r in releases:
     let h = r["machine_minutes"].getFloat / 60
-    rows.add Row(release: r["version"].getStr, hours: th(h), each: th(60 * h / r["merged"].getFloat))
+    rows.add Row(release: r["version"].getStr, hours: th(h), changes: $r["merged"].getInt, each: th(60 * h / r["merged"].getFloat) & " min")
   let t = tabella(rows, rownameCol = "release"):
-    colsLabel {"hours": "hours", "each": "minutes for each change"}
-    colsAlign alRight, cols("hours", "each")
+    colsLabel {"hours": "hours of machine time", "changes": "changes merged", "each": "average for one change"}
+    colsAlign alRight, cols("hours", "changes", "each")
     optCssTheme()
   nbTable t
 
 nbText: &"""
-A change is a pull request that was merged. The computers cost nothing, because narry is public. [Why the checks took ten minutes](../devlog/why-the-checks-took-ten-minutes/)
+The last column is the machine time divided by the changes. For {newest} it is
+{th(releases[^1]["machine_minutes"].getFloat / releases[^1]["merged"].getFloat)} minutes: that is the work of all the computers for an
+average change, added up, and not how long we waited for it. It includes every time the change was tested (a pull request is tested again whenever it is updated),
+and building the site after the merge. It grew with each release, because we kept adding tests.
+
+The computers cost nothing, because narry is public. [Why the checks took ten minutes](../devlog/why-the-checks-took-ten-minutes/)
 tells what we did about it after 0.3.0.
 
 ## How we count

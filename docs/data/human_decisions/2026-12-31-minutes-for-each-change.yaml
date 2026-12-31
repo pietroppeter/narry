@@ -1,0 +1,8 @@
+- at: 2026-12-31 09:53
+  phase: 7
+  about: framework
+  context: "On the page Effort, the table of GitHub's computers had a column called minutes for each change, which could be read as the time one change takes."
+  decision: "It is unclear: the section has to say what the minutes are."
+  kind: review
+  weight: own
+  source: APeoPUM8aGPFHGtWqRokyc
