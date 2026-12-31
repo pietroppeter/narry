@@ -1,6 +1,6 @@
 ## devlog: 24 Dec 2026 O side.5 | How NumPy started | Python had one array, then two that could not work together, then one again, because one person spent a year and a half joining them. The story from the words of the people in it, the arrays that came after, and what it teaches an array library that starts today.
 ## kind: side
-import std/[strutils, strformat, json, os]
+import std/[strutils, strformat, sequtils, json, os]
 import nimib
 import ../blocks
 import data/how_numpy_started/draw
@@ -50,7 +50,7 @@ proc upload(package: string): string =
 # the drawing of the three libraries
 var events: seq[Event]
 for e in timeline["events"]:
-  events.add Event(label: e["label"].getStr, lane: parseEnum[Lane](e["lane"].getStr), short: e["short"].getStr)
+  events.add Event(label: e["label"].getStr, lanes: e["lanes"].mapIt(parseEnum[Lane](it.getStr)), short: e["short"].getStr)
 
 # the months from the first commit of the new array to the end of 2006, and their sums up to 1.0
 var months: seq[Month]
@@ -75,35 +75,37 @@ nbText: &"""
 Pietro, the author of narry, this array library for Nim, asked for this side quest on the first
 day: how NumPy started, as Travis Oliphant, who did most of the work, has told it, and a short
 history of the other Python arrays. A side quest is a post beside the work on the library. This one
-is the Python half of the history; [the first arrays](../../roadmap/), Fortran and APL, are another quest's.
+is the Python half of the history; the arrays before Python, in Fortran and APL, are in the post [The first arrays](../the-first-arrays/).
 
-Nearly everything below is in the words of the people who were there: a mailing list post
-of {proposalYear}, the manuals of two libraries nobody installs any more, the first chapter of
-Oliphant's own book, his messages of 2005 and his letter of 2012.
+Nearly everything below is in the words of the people who were there:
+[a mailing list post of {proposalYear}]({src("Jim Hugunin's proposal")}), the documents that came with the last releases of
+[Numeric]({src("Paul Dubois leads Numeric")}) and [numarray]({src("numarray's design overview")}), the first chapter of
+[Oliphant's own book]({src("Jim Fulton's matrix object")}), [his messages of 2005]({src("Numeric3 is announced")}) and
+[his letter of 2012]({src("Oliphant steps down")}). [All the sources](#sources) are at the end.
 
 ## The findings, first
 
-- **Python's array was designed in public, in {proposalYear}**, by Jim Hugunin, a graduate
+- **Python's first array is Numeric, designed in public in {proposalYear}**, by Jim Hugunin, a graduate
   student, on a mailing list made for it. Views, elementwise operators, any number of
   dimensions, a list of number types and functions that work on whole arrays are all in his
-  first proposal. That library was Numeric.
+  [first proposal]({src("Jim Hugunin's proposal")}).
 - **The second array, numarray, was written for a good reason.** The people who process the
   Hubble telescope's images needed things Numeric could not do, and Numeric's own maintainers
-  agreed that its code should be rewritten before any large change. Nobody meant to split anything.
+  agreed that its code should be rewritten before any large change, says [numarray's design document]({src("numarray's design overview")}). Nobody meant to split anything.
 - **The two could not be used together, for {splitYears} years.** numarray was fast on large arrays
-  and slow on small ones; Numeric the reverse. SciPy was built on Numeric's C interface, which
-  numarray never recreated. Tools written for one did not work with the other.
+  and slow on small ones; Numeric the reverse. SciPy, a library of scientific functions that is older than NumPy, was built in 2001 on Numeric's C interface, which
+  numarray never recreated. Tools written for one did not work with the other. Oliphant tells it in [his book]({src("Jim Fulton's matrix object")}).
 - **One person joined them.** In early 2005 Travis Oliphant, a young professor on the tenure
   track, started
-  to put numarray's features into Numeric's code. Of the {allToOne} commits in NumPy's
-  repository from September 2005, where its history of that work begins, to version 1.0, {hisToOne} are his: {share} in a hundred.
-  He has written what it cost him.
-- **He has also written what he would do differently**, six points, in 2012. Four of them
-  are about choices narry has made or is about to make.
+  to put numarray's features into Numeric's code. Of the {allToOne} commits in [NumPy's
+  repository](https://github.com/numpy/numpy) from September 2005, where its history of that work begins, to version 1.0, {hisToOne} are his: {share}%.
+  He has written [what it cost him](https://technicaldiscovery.blogspot.com/2012/01/transition-to-continuum.html).
+- **He has also written what he would do differently**, six points, in [a letter of 2012]({src("Oliphant steps down")}). The first four
+  are about choices that narry has had to make too.
 - **The arrays that came after did not replace NumPy. Most copied its interface** and put
   something else behind it: numbers on a GPU, an array in many chunks, or a formula that is written
-  down or recorded first and computed later. That is why a standard became possible in 2020: a
-  document that says which functions an array library has and what they do. That is also why narry follows it.
+  down or recorded first and computed later. That is why a standard became possible in 2020, the Python array API standard: a
+  document that says which functions an array library has and what they do ([its purpose and scope](https://data-apis.org/array-api/latest/purpose_and_scope.html)). narry follows the standard because its names and rules are the ones that users of these libraries already know.
 
 ## One array: Numeric
 
@@ -210,6 +212,15 @@ The two groups were not rivals. Todd Miller, the lead developer of numarray, was
 second head of the Numeric developers, from {on("Todd Miller leads both")}. The
 numarray manual is Numeric's manual, updated, with Numeric's authors on its cover.
 
+That sounds like a fork, a copy of the code that then goes its own way. For the most part numarray was not one: its array
+was written anew, to look to its users like Numeric's. The design document thanks Numeric for its design, and says of the code:
+
+> Although little of its code was used, it would be fair to say that the design choices made for how Numeric would appear to
+> the user probably made doing a reimplementation twice as easy as it would have been
+
+What did come from Numeric is around the array: most of the manual's text, and the packages for linear algebra,
+Fourier transforms, random numbers and masked arrays, which the manual lists as "Ported from Numeric".
+
 ## Two arrays that could not be used together
 
 Travis Oliphant found Python and Numeric in 1998, as a graduate student in biomedical
@@ -217,7 +228,7 @@ imaging at the Mayo Clinic. He wrapped the C and Fortran he needed, one library 
 other, and in 2001 those modules, Eric Jones's and Pearu Peterson's became SciPy. SciPy
 stood on Numeric, and on Numeric's interface for C code.
 
-That is where the two arrays came apart. In the first chapter of his book,
+numarray did not offer that interface for C code, so SciPy could not use numarray. In the first chapter of his book,
 [Guide to NumPy]({src("Jim Fulton's matrix object")}), Oliphant tells it so:
 
 > Numarray used a very different implementation scheme as a mix of Python classes and C code
@@ -242,7 +253,7 @@ And then, a paragraph that every history of a split should have:
 nbSvg splitDrawing(events), """
 Numeric, numarray and NumPy, one row for each event. The rows are in order and not to scale:
 the date is written at the left of each. A square is on the line of the library the event
-belongs to. Where NumPy starts, its line is joined to both of the others, because it took
+belongs to; the one event that belongs to two libraries has two squares, joined. Where NumPy starts, its line is joined to both of the others, because it took
 Numeric's code and numarray's features.
 """
 
@@ -280,8 +291,8 @@ the array module of something called Numeric3 compiled, and stated its goal in o
 
 Four days later Chris Barker asked the obvious question: why bring numarray into Numeric,
 and not the other way around? [The answer](https://mail.python.org/pipermail/numpy-discussion/2005-February/004032.html)
-has five points. numarray had thrown away Numeric's ufunc and still had no interface in C
-like Numeric's to make one. Its array object in C was too big, which would cost on small arrays. Too much
+has five points. numarray had thrown away Numeric's ufunc, the kind of function that works on every element of an array, and still had no interface in C
+like Numeric's for writing new ufuncs. Its array object in C was too big, which would cost on small arrays. Too much
 of it was still in Python. Its C interface was too large. And it was built on fixed widths
 (`Int16`, `Float32`), where some users need the types of their C compiler, whose widths change from
 one platform to another. The answer ends:
@@ -291,7 +302,7 @@ one platform to another. The answer ends:
 > based on a gut-feel influenced no doubt by my familiarity and appreciation of the Numeric
 > code base. If I'm wrong it will be apparent in a couple of months.
 
-He was not wrong. The work was first in Numeric's own repository on SourceForge. From
+It worked: NumPy 1.0 came out of it, and SciPy moved to it. The work was first in Numeric's own repository on SourceForge. From
 September 2005 it is in the history that NumPy's repository on GitHub still holds, under the
 name *scipy core*, so from there it can be counted.
 """
@@ -323,7 +334,7 @@ to a confused user in May 2006. The new array was called *scipy core*, so people
 that they would need all of SciPy to get an array.
 
 > We had a long discussion about what to name the package, and the winner was numerix!
-> Unfortunately, that name is trademarked by a company that does DSP. [...] We picked numpy.
+> Unfortunately, that name is trademarked by a company that does DSP [digital signal processing]. [...] We picked numpy.
 >
 > Moral: Don't let your software project acquire nicknames!
 
@@ -353,26 +364,32 @@ upcast an array unless the scalar is of a fundamentally different kind of data".
 
 On {on("Oliphant steps down")} Oliphant [wrote to the NumPy list]({src("Oliphant steps down")})
 that he was stepping down as its "head steward", "a term I prefer to BDF12 or anything
-else", and leaving the project to its community. In the same letter he answered a question
-Greg Wilson had asked him: what would you tell yourself five years ago? Six points. The
-right column is where narry stands on each today.
+else", and leaving the project to its community. BDF12 is not a typing mistake. It plays on BDFL, "benevolent dictator for life", the
+title that Guido van Rossum had in Python. In February of that year Oliphant had offered to take the
+["benevolent dictator role"](https://mail.python.org/pipermail/numpy-discussion/2012-February/060582.html) in NumPy
+"for the next 6-12 months", and a few hours later he called it
+[BDF12](https://mail.python.org/pipermail/numpy-discussion/2012-February/060591.html). We read the 12 as twelve months; he does not spell it out.
 
-The ABI (application binary interface) of a library is what programs already
+In the letter he also answered a question
+Greg Wilson had asked him: what would you tell yourself five years ago? The table below shows the six points he came up with,
+compared to how narry stands at release 0.3.1.
+
+| What he wrote in 2012 | In narry 0.3.1 |
+|---|---|
+| "Do not promise to not break the ABI of NumPy". New data types can be added, "but not without breaking the ABI", so what was compiled against NumPy must be compiled again. | The C interface does not promise to stay the same. It has a number, `NARRY_ABI`, which rises when something in it changes or goes, so that a program can check it and stop ([decision 0087](../../decisions/#0087-the-c-interface-is-what-a-backend-answers-and-says-what-it-promises)). |
+| "Don't create array-scalars. Instead, make the data-type object a meta-type object whose instances are the items returned from NumPy arrays." | One element is a `Scalar`: one type, with its dtype as a value, not one type for each dtype ([decision 0022](../../decisions/#0022-one-element-is-a-scalar-values-stays-wide-an-index-is-a-list-in-brackets)). |
+| "Special-case small arrays to avoid the memory indirection" | There is no special case: a new array of any size is six pieces of memory: two objects, the shape, the strides, and the numbers with an object that holds them. An operation makes [fewer needless copies of them](../every-loop-over-plain-rows/) than when this post was written, and in a compiled program narry is [faster than NumPy on small arrays](../how-fast-is-narry/). |
+| "Define missing-value data-types and labels on the dimensions and arrays" | Both are kept out of the array on purpose. In an array of floats, NaN stands for a missing number ([decision 0057](../../decisions/#0057-missing-values-are-a-layer-on-top-of-array-in-an-array-of-floats-nan-stands-for-one)), and labels belong in a layer over the array ([decision 0024](../../decisions/#0024-names-for-axes-labels-and-chunked-storage-are-layers-on-top-of-array-not-parts-of-it)). |
+| "Define a standard 'dictionary of NumPy arrays' interface", a structure of arrays | Not in the library: that is a data frame, the job of [nanuq](https://github.com/pietroppeter/nanuq), which brings Polars to Nim. |
+| "Start work on SQL interface to NumPy arrays *now*" | Not planned. |
+
+Some of his terms need a word. The ABI (application binary interface) of a library is what programs already
 compiled against it rely on, such as where each field of an array object lies in memory: when it
 changes, they must be compiled again. An array-scalar is what NumPy gives for one element, such as
 `np.float64(1.5)`: an object that is not an array, with a Python class for each dtype. A meta-type is a
 class whose instances are classes: in his second point each dtype would itself be the Python class of its
 elements, with no array-scalar beside it. The memory indirection of the third is the step from the array object to
 its numbers, which lie in another place in memory.
-
-| What he wrote in 2012 | In narry today |
-|---|---|
-| "Do not promise to not break the ABI of NumPy". New data types can be added, "but not without breaking the ABI", so what was compiled against NumPy must be compiled again. | There is no C interface yet: the step `c-abi` is planned. It now has to say what it promises. |
-| "Don't create array-scalars. Instead, make the data-type object a meta-type object whose instances are the items returned from NumPy arrays." | One element is a `Scalar`: one type, with its dtype as a value, not one type for each dtype ([decision 0022](../../decisions/)). |
-| "Special-case small arrays to avoid the memory indirection" | An array is four allocations today (the array, the backend's own array, the numbers, and the shape with the strides), so a tiny array costs a lot for what it holds. The step `faster-loops` has "cheap small arrays" on its list. |
-| "Define missing-value data-types and labels on the dimensions and arrays" | No missing values, and labels are kept out of the array on purpose ([decision 0024](../../decisions/)). |
-| "Define a standard 'dictionary of NumPy arrays' interface", a structure of arrays | Not in the library: that is a data frame, the job of [nanuq](https://github.com/pietroppeter/nanuq), which brings Polars to Nim. |
-| "Start work on SQL interface to NumPy arrays *now*" | Not planned. |
 
 To someone starting in 2012 he added one more, the one closest to this project: "Most of
 NumPy should be written in Python with Numba used as the compiler". That is, write the array
@@ -449,23 +466,21 @@ numbers.
 
 1. **A split is about what others built on, not about the array.** Numeric and numarray
    agreed on nearly every name. What kept them apart was the C interface under SciPy. For
-   narry the equivalent is the C interface of the step `c-abi`, and Oliphant's first regret is about exactly
-   that interface. The step now says, on the [roadmap](../../roadmap/), that it must state
-   what it promises about change, and carry a version number from its first day.
+   narry the equivalent is its own C interface, through which programs in other languages use it, and Oliphant's first regret is about
+   NumPy's. When this post was written narry's was only planned, as the step `c-abi` of the [roadmap](../../roadmap/). The post added to the plan that the interface must state
+   what it promises about change, and carry a number. Both are in the interface that was then built.
 2. **Measure at both sizes.** numarray was fast on a million numbers and slow on
-   ten, and that was one reason why SciPy did not move to it. Numeric was the reverse. In narry, decision 0016 asked
-   for one measurement on tiny arrays, made once: what it costs a function to reach the backend that does the work. The step `faster-loops`
+   ten, and that was one reason why SciPy did not move to it. Numeric was the reverse. In narry, one measurement on tiny arrays was already planned: what it costs a function to reach the backend that does the work ([decision 0016](../../decisions/)). The step `faster-loops`
    now says that every measurement it takes is taken at two sizes, a handful and a million.
-3. **Three of our decisions have a precedent, and none needs to change.** A plain number
+3. **Three of narry's design decisions were met before by other arrays, and none needs to change.** A plain number
    beside an array takes the array's type (decision 0022): numarray's first reason of 2001,
    NumPy's rule since. One `Scalar` type with the dtype as a value: what Oliphant wished he
    had done. Labels outside the array (decision 0024): here Oliphant wished the opposite, labels
    on the dimensions, and the precedent is xarray, a library that later put them in a layer over the array. The side quest *Axes with names*
    is where that is weighed.
 4. **The matrix product was the hard one from the first day.** In {proposalYear} the choices
-   were a method or `%`; Python settled on `@` {atYear - proposalYear} years later. The question
-   Pietro has open on operators (decision 0029, proposed) is the oldest one in the subject.
-   Nothing to change: it is context for his answer.
+   were a method or `%`; Python settled on `@` {atYear - proposalYear} years later. When this post was
+   written Pietro still had to choose how narry writes it (decision 0029), so this was context for his answer. Nothing to change.
 5. **Nobody can be the one array now, and we should not try.** The standard gave up on a
    reference library in 2020. narry's choice to follow the standard, with NumPy as the
    referee for values and a closed set of backends (only the ones in its own repository) behind one interface, is on the right
@@ -509,7 +524,7 @@ Read for this post, on 24 December 2026:
   (3 May 2006).
 - Travis Oliphant's blog, Technical Discovery: [Transition to Continuum](https://technicaldiscovery.blogspot.com/2012/01/transition-to-continuum.html)
   (January 2012) and [Passing the torch of NumPy and moving on to Blaze](https://technicaldiscovery.blogspot.com/2012/12/passing-torch-of-numpy-and-moving-on-to.html)
-  (December 2012).
+  (December 2012). His messages of 16 February 2012 on [NumPy's governance](https://mail.python.org/pipermail/numpy-discussion/2012-February/060591.html).
 - Harris et al., [Array programming with NumPy](https://arxiv.org/abs/2006.10256) (2020), and
   Virtanen et al., [SciPy 1.0](https://arxiv.org/abs/1907.10121) (2019), for their accounts
   of the same years and the names of the numarray developers.
