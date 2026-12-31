@@ -1297,8 +1297,8 @@ const visitScript = when plausibleSite.len == 0: "" else: """<!-- Privacy-friend
   if (location.href.indexOf('""" & siteUrl & """') !== 0) return;   // only the site itself: no preview, no copy, no build on a laptop
   // Plausible's own lines, as it gives them for this site
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-  // The address without what follows #: the playground keeps a reader's program there
-  plausible.init({ transformRequest: function (sent) { sent.u = sent.u.split('#')[0]; return sent; } });
+  // The address without what follows #: the playground keeps a reader's program there. Some figures are forms: a press on one is not a message sent
+  plausible.init({ formSubmissions: false, transformRequest: function (sent) { sent.u = sent.u.split('#')[0]; return sent; } });
   // A film that a reader starts, once for each film and visit to the page. The ones that play by themselves have no controls
   var played = {};
   document.addEventListener('play', function (e) {
