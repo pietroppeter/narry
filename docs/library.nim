@@ -13,6 +13,12 @@ const
     ## where the films, GIFs and heavy pictures are: another repository, whose files docs/data/media.json lists
   reviewHelpUrl* = "review-a-page/index.html"
     ## the page that explains Bubble Star, with which a reader comments on a page; the small window behind its ? links there. A file of this site, so that a copy of the site leads to its own
+  plausibleSite* = libraryOwner & ".github.io/" & libraryName
+    ## the site's name on Plausible, which counts the visits to every page (decision 0139); "" counts nothing
+  plausibleScript* = "https://plausible.io/js/pa-I_YKpuCIZi8j4801FzaCV.js"
+    ## its script, which Plausible makes for each site (Site settings, General, Site installation)
+  plausibleShared* = ""
+    ## the shared link of its dashboard, `https://plausible.io/share/...?auth=...`, which the page Visitors shows; "" while there is none
   libraryIcon* = "❄️"      ## the icon in a browser's tab: one emoji
 
 # ---- what it is measured against

@@ -1003,6 +1003,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   changelog.nim         the page Changelog: CHANGELOG.md and every merged pull request, with a search (changelog_app.nim)
   changes.nim           reads the merged pull requests from git, with their release and their kind; data/changelog.json corrects them
   effort.nim            the page Effort: what each release took, the agents and Pietro, from data/effort/ (written by tools/effort.nim)
+  visitors.nim          the page Visitors: who reads the site, by Plausible (its name and shared link are in library.nim); visitors_app.nim is its switch
   weight.nim            the page Weight: what somebody downloads, release by release, from data/weight.json (written by tools/weigh.nim)
   data/human_decisions/ his decisions, in YAML: classes.yaml, and a file per step that recorded some
   side_quests.nim       the page Side quests: what they made, a picture each, on the shelves of made.nim
@@ -1194,9 +1195,12 @@ nbSave
 - **A figure takes its controls from `docs/figures/controls.nim`** and never draws its own: `slider` (with `marks`, the small buttons that hang from the values they name, and `steps` for − and +), `sliderLine` where there are several,
   `choice` for one of several, `switchButton` for a part that is there or not, `playName` for *▶ play* and *■ stop*. A plain button starts something. If its name still says what is shown after it was pressed, it is a choice. What a second figure needs moves to
   `docs/figures/`, out of the folder of the post that had it first. After a change there, `node docs/devlog/data/one_slider_for_every_figure/browser.mjs press docs` presses every control of the built site (a minute).
-- No remote assets: fonts, scripts and styles are in `docs/assets/`. Only films and GIFs come from elsewhere, from narry-media. `-d:singleFile` inlines
+- No remote assets: fonts, scripts and styles are in `docs/assets/`. Only films and GIFs come from elsewhere, from narry-media, and Plausible's script and dashboard (below). `-d:singleFile` inlines
   them, for a page that must work alone.
-- A living page (home, user guide, narry in Python, playground, roadmap, ideas, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, the look, how the home page is made, how to review a page, decisions, human decisions, effort, weight, changelog, this one)
+- **Every page counts its visits with [Plausible](https://plausible.io)** (decision 0139; Pietro, 31 December 2026), and the count is public, on the page *Visitors* (`docs/visitors.nim`). `usePage` puts the script in, as nimib's partial `head_other`, so a page has nothing to do. It runs only on
+  the site itself: a preview or a copy is not counted. What follows `#` in an address is never sent, because the playground keeps a reader's program there. To count something else than visits and films, call
+  `plausible('Name')` as `visitScript` (`docs/blocks.nim`) does, ask Pietro to add a goal with that name in Plausible, and say on *Visitors* what is counted: the page and the script change together. Never send what a reader types.
+- A living page (home, user guide, narry in Python, playground, roadmap, ideas, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, the look, how the home page is made, how to review a page, visitors, decisions, human decisions, effort, weight, changelog, this one)
   is kept up to date and reads its data from `docs/data/`. A new living page gets a line in `sitePages` (`docs/pages.nim`): its card on the home page and its line in `llms.txt`, in the group of the question a reader brings: *Play with it*, *Use it*, *Follow the work* or *How it is made*.
 - Every link leads somewhere. Pages are served as `<name>/index.html`, so a post links the
   roadmap as `../../roadmap/` and another post as `../<slug>/`. After building the pages,

@@ -38,6 +38,7 @@
 
 import std/[json, options, os, osproc, strutils, strformat, tables, times, algorithm, sequtils, base64, hashes, sets]
 import nimib
+from nimib/themes import headToHtml
 import theme, library, highlighter
 from bubble_star import bubbleStarTag, bubbleStarJs
 import tabelline
@@ -739,6 +740,29 @@ template nbAppScriptLater*(nimFile, name: string) =
     nb.add newNbAppLater(source = assetHref("apps/" & name & ".js", nb.doc.filename.string))
     nb.add newNbAppScript(js = compileJs(docsDir / "later_app.nim"))
 
+# --------------------------------------------------------------------------- the visitors
+
+newNbBlock(NbVisitors):
+  shared: string
+  toHtml:
+    let address = blk.shared & (if '?' in blk.shared: "&" else: "?") & "embed=true&background=transparent&theme="
+    &"""<div class="visitors"><iframe plausible-embed title="The dashboard of this site's visitors" scrolling="no" data-src="{esc(address)}"></iframe></div>""" & """<script>
+(function () {
+  var frame = document.querySelector('.visitors iframe'), root = document.documentElement, shown = '';
+  function show() {
+    var look = root.dataset.look === 'dark' ? 'dark' : 'light';
+    if (look !== shown) frame.src = frame.dataset.src + (shown = look);
+  }
+  show();
+  new MutationObserver(show).observe(root, { attributes: true, attributeFilter: ['data-look'] });
+})();
+</script><script async src="https://plausible.io/js/embed.host.js"></script>"""
+
+template nbVisitors*() =
+  ## The dashboard of the site's visitors on Plausible, in the light or the dark mode of the page. It needs `plausibleShared` (docs/library.nim), a
+  ## shared link without a password, because Plausible lets no other site show its public address.
+  nb.add newNbVisitors(shared = plausibleShared)
+
 # ------------------------------------------------------------------------ a look beside another
 #
 # The blocks of the post *The look, iterated*: a look is data (`LookCandidate`, theme.nim), shown
@@ -1256,6 +1280,40 @@ template nbChangeSearch*(tkinds: openArray[(string, string)]) =
 
 # -------------------------------------------------------------------------------------- the page
 
+const visitScript = when plausibleSite.len == 0: "" else: """<!-- Privacy-friendly analytics by Plausible -->
+<script>
+(function () {
+  if (location.href.indexOf('""" & siteUrl & """') !== 0) return;   // only the site itself: no preview, no copy, no build on a laptop
+  // Plausible's own lines, as it gives them for this site
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  // The address without what follows #: the playground keeps a reader's program there
+  plausible.init({ transformRequest: function (sent) { sent.u = sent.u.split('#')[0]; return sent; } });
+  // A film that a reader starts, once for each film and visit to the page. The ones that play by themselves have no controls
+  var played = {};
+  document.addEventListener('play', function (e) {
+    var film = e.target;
+    if (film.tagName !== 'VIDEO' || !film.controls || played[film.currentSrc]) return;
+    played[film.currentSrc] = true;
+    plausible('Film', { props: { film: film.currentSrc.split('/').slice(-2).join('/') } });
+  }, true);
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = '""" & plausibleScript & """';
+  document.head.appendChild(s);
+})();
+</script>"""
+  ## At the end of the head of every page: Plausible's script, which counts a visit without cookies (decision 0139).
+
+func headOther(blk: JsonNode, nb: Nb): string = visitScript
+  ## What the site adds to nimib's head: the partial `head_other`, the name that nimib's own sites use for it.
+
+func pageHead(blk: JsonNode, nb: Nb): string =
+  ## nimib's head with the partial `head_other` at its end. Up to nimib 0.3 nimib looked for one by itself, as a file `head_other.mustache`;
+  ## 0.4 has no place for it (the page Upstream debt).
+  let head = headToHtml(blk, nb)
+  let at = head.rfind("</head>")
+  head[0 ..< at] & nb.renderPartial("head_other", blk) & "\n" & head[at .. ^1]
+
 const lookHeadScript = """<script>
 (function () {
   var look = 'light';
@@ -1513,6 +1571,8 @@ func pageFooter(blk: JsonNode, nb: Nb): string =
     "<a href=\"https://github.com/pietroppeter/tabelline\">tabelline</a>. The code on this page ran when it was built" &
     (if source.len > 0: &""" from <a href="{repoUrl}/blob/main/{source}">{source}</a>.""" else: ".") & "</p>" &
     markdownToHtml(measuredAgainst) & markdownToHtml(whoMakesIt) &
+    (if plausibleSite.len == 0: "" else: "<p>We count visits without cookies, and <a href=\"" & nb.doc.context{"visitors_href"}.getStr &
+      "/\">everybody can see the count</a>.</p>") &
     nb.doc.context{"built_html"}.getStr &
     (if highlighted.len == 0: "" else:
       """<details class="fold source"><summary>Show the nimib source of this page</summary>""" &
@@ -1583,8 +1643,11 @@ proc usePage*(nb: var Nb, section = "", title = "", description = "",
     nb.doc.context["source_path"] = %file.relativePath(repoDir).replace('\\', '/')
   for (key, value) in [("section", section), ("section_href", sectionHref), ("home_href", homeHref)]:
     nb.doc.context[key] = %value
+  nb.doc.context["visitors_href"] = %relativePath(docsDir / "visitors", absolutePath(nb.doc.filename.string).parentDir).replace('\\', '/')
   nb.doc.context["review"] = %review
   nb.doc.context["numbered"] = %true   # every section of every page has its number: Roadmap, section 2.1
+  nb.backend.partials["head"] = pageHead
+  nb.backend.partials["head_other"] = headOther
   nb.backend.partials["header"] = pageHeader
   nb.backend.partials["footer"] = pageFooter
   nb.backend.partials["nbText"] = pageText

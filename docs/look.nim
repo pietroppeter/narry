@@ -14,13 +14,14 @@ var elsewhere = {
   "nbAppScriptJs": ("", "a figure whose JavaScript is compiled already"), "nbAppScriptLater": ("", "a large figure that few readers reach"),
   "nbHumanDecisions": ("../decisions/", "the post that ends a phase"),
   "nbVersion": ("", "a page that says its revision at its end"),
-  "nbFilm": ("", "a post with a film or a screenshot"),
+  "nbFilm": ("", "a post with a film or a screenshot"), "nbVisitors": ("", "a page with the count of the visitors"),
   "nbGallery": ("../side-quests/", "Side quests"),
   "nbLooks": ("", "a page that compares looks"), "nbLookSpecimen": ("", "a page that compares looks"), "nbFontSample": ("", "a page that compares looks"),
 }.toTable
 # >>> only narry
 elsewhere["nbHero"] = ("../", "the home page")
 elsewhere["nbVersion"] = ("../", "the home page, at its end")
+elsewhere["nbVisitors"] = ("../visitors/", "Visitors")
 elsewhere["nbFilm"] = ("../devlog/telling-the-forum/", "the post for the Nim forum")
 elsewhere["nbAppScriptLater"] = ("../", "the home page, for the snowflake")
 for name in ["nbLooks", "nbLookSpecimen", "nbFontSample"]: elsewhere[name] = ("../devlog/the-look-iterated/", "The look, iterated")
