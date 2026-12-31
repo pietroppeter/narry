@@ -4,13 +4,21 @@ Every release of narry, newest first. A version is `MAJOR.MINOR.PATCH` and its t
 `vMAJOR.MINOR.PATCH`; how the numbers move is decision 0077 (*Versions and releases*, on the
 site's Decisions page).
 
-## Unreleased
+## 0.3.1 (31 December 2026)
+
+A small release: a tidier drawing, a faster Arraymancer backend, and a new Nimony. A program written for 0.3.0 needs no edit.
+
+**Measured against:** the Array API standard 2025.12 and NumPy 2.5.5. **Compiles on:** Nim 2.4 or later, for C
+and for a web page (`nim js`), and Nimony 6.0.0 (29 December 2026).
 
 - **The Arraymancer backend is faster**, with the same answers: arrays are no longer copied between it and the CPU backend, a row beside a table takes a faster loop, and
-  with `-d:openmp` a few numbers no longer start every thread. A program needs no edit.
+  with `-d:openmp` a few numbers no longer start every thread. Fourteen programs took on average 1.6 times NumPy's time on one core, and now take 1.3 (the post *Is Arraymancer slower than NumPy?*).
 - **`drawBeside` puts arrays and signs on one middle line**, with the same space on both sides of a sign, and no longer cuts the name of the axis over an array of one column.
 - **Nimony 6.0.0**, its first stable release, in place of commit `fe50052`. The library needed no change for it. A program can now be built with `nimony n`, which
-  needs no C compiler: it builds in less time, and typically runs two to three times slower than with `nimony c -d:release`; the matrix product is 30 times slower or more.
+  needs no C compiler: it builds in less time, and usually takes about twice as long to run as with `nimony c -d:release`; a product of large tables takes 30 times as long or more.
+- **For Python**, nothing changes but the words that say how to add the GPU: `uv add "narry[gpu]"`.
+
+**A known problem**, older than this release: a program cannot use the GPU backend together with narry's ready-made library (`-d:narryLibrary`). It stops while it compiles. Leave the switch out, and the CPU's loops are compiled from the source.
 
 ## 0.3.0 (28 December 2026)
 

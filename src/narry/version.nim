@@ -1,13 +1,13 @@
 ## The version of narry, in one place (`narry.nimble` says the same).
 
-const narryVersion* = "0.3.0"
+const narryVersion* = "0.3.1"
   ## The version of narry, as `major.minor.patch`.
   ##
   ## ```nim
   ## echo narryVersion
   ## ```
   ## ```text
-  ## 0.3.0
+  ## 0.3.1
   ## ```
 
 const narryAbi* = 1

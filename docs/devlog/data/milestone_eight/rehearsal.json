@@ -1,0 +1,196 @@
+{
+ "about": "The release, tried before it is made: what installing narry said on five systems. Written by rehearsal.py.",
+ "commits": {
+  "nim": "c7035387b14cdf590eea77db2ab684ee5e4e31e8",
+  "python": "c7035387b14cdf590eea77db2ab684ee5e4e31e8",
+  "library": "c7035387b14cdf590eea77db2ab684ee5e4e31e8"
+ },
+ "systems": {
+  "macos-x86_64": {
+   "nim": {
+    "job": "https://github.com/pietroppeter/narry/actions/runs/52906808266/job/163794464274",
+    "minutes": 3.4,
+    "ended": "success",
+    "examples": [
+     101,
+     101
+    ],
+    "targets": [
+     2
+    ]
+   },
+   "python": {
+    "job": "https://github.com/pietroppeter/narry/actions/runs/52906808287/job/163794464477",
+    "minutes": 14.8,
+    "ended": "success",
+    "pythons": [
+     202,
+     202,
+     202
+    ],
+    "learn": [
+     770
+    ],
+    "standard": [
+     1468
+    ],
+    "only_with_narry": 0
+   },
+   "library": {
+    "job": "https://github.com/pietroppeter/narry/actions/runs/52906808189/job/163794464353",
+    "minutes": 4.9,
+    "ended": "success"
+   }
+  },
+  "macos-arm64": {
+   "nim": {
+    "job": "https://github.com/pietroppeter/narry/actions/runs/52906808266/job/163794464528",
+    "minutes": 1.5,
+    "ended": "success",
+    "examples": [
+     101,
+     101
+    ],
+    "targets": [
+     2
+    ]
+   },
+   "python": {
+    "job": "https://github.com/pietroppeter/narry/actions/runs/52906808287/job/163794464527",
+    "minutes": 4.5,
+    "ended": "success",
+    "pythons": [
+     202,
+     202,
+     202
+    ],
+    "learn": [
+     770
+    ],
+    "standard": [
+     1467
+    ],
+    "only_with_narry": 0
+   },
+   "library": {
+    "job": "https://github.com/pietroppeter/narry/actions/runs/52906808189/job/163794464304",
+    "minutes": 1.7,
+    "ended": "success"
+   }
+  },
+  "windows-x86_64": {
+   "nim": {
+    "job": "https://github.com/pietroppeter/narry/actions/runs/52906808266/job/163794464571",
+    "minutes": 2.4,
+    "ended": "success",
+    "examples": [
+     101,
+     101
+    ],
+    "targets": [
+     2
+    ]
+   },
+   "python": {
+    "job": "https://github.com/pietroppeter/narry/actions/runs/52906808287/job/163794464454",
+    "minutes": 5.0,
+    "ended": "success",
+    "pythons": [
+     202,
+     202,
+     202
+    ],
+    "learn": [
+     770
+    ],
+    "standard": [
+     1468
+    ],
+    "only_with_narry": 0
+   },
+   "library": {
+    "job": "https://github.com/pietroppeter/narry/actions/runs/52906808189/job/163794464225",
+    "minutes": 3.3,
+    "ended": "success"
+   }
+  },
+  "linux-x86_64": {
+   "nim": {
+    "job": "https://github.com/pietroppeter/narry/actions/runs/52906808266/job/163794464619",
+    "minutes": 0.9,
+    "ended": "success",
+    "examples": [
+     101,
+     101
+    ],
+    "targets": [
+     2
+    ]
+   },
+   "python": {
+    "job": "https://github.com/pietroppeter/narry/actions/runs/52906808287/job/163794464465",
+    "minutes": 7.8,
+    "ended": "success",
+    "pythons": [
+     202,
+     202,
+     202,
+     202,
+     202,
+     202
+    ],
+    "learn": [
+     770
+    ],
+    "standard": [
+     1468
+    ],
+    "only_with_narry": 0
+   },
+   "library": {
+    "job": "https://github.com/pietroppeter/narry/actions/runs/52906808189/job/163794463957",
+    "minutes": 1.1,
+    "ended": "success"
+   }
+  },
+  "linux-aarch64": {
+   "nim": {
+    "job": "https://github.com/pietroppeter/narry/actions/runs/52906808266/job/163794464639",
+    "minutes": 1.2,
+    "ended": "success",
+    "examples": [
+     101,
+     101
+    ],
+    "targets": [
+     2
+    ]
+   },
+   "python": {
+    "job": "https://github.com/pietroppeter/narry/actions/runs/52906808287/job/163794464518",
+    "minutes": 6.5,
+    "ended": "success",
+    "pythons": [
+     202,
+     202,
+     202,
+     202,
+     202,
+     202
+    ],
+    "learn": [
+     770
+    ],
+    "standard": [
+     1467
+    ],
+    "only_with_narry": 0
+   },
+   "library": {
+    "job": "https://github.com/pietroppeter/narry/actions/runs/52906808189/job/163794464281",
+    "minutes": 1.7,
+    "ended": "success"
+   }
+  }
+ }
+}
