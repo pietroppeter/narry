@@ -355,6 +355,8 @@ jobs:
 
   pages:
     runs-on: ubuntu-24.04
+    outputs:
+      newest: ${{ steps.newest.outputs.deploy }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -456,8 +458,18 @@ jobs:
         with:
           path: _site
 
+      # Runs on main do not wait for each other, so an older one can finish last: only the run of main's newest commit
+      # deploys (it holds the older commits too). It is asked here, and not in the job deploy, because a job that enters
+      # deploy's group cancels the one that is there: on 31 December 2026 an older run cancelled the newest, and then had nothing to deploy.
+      - name: Still the newest commit of main
+        id: newest
+        run: |
+          head=$(git ls-remote "https://github.com/${{ github.repository }}" refs/heads/main | cut -f1)
+          echo "main is at $head, this run is ${{ github.sha }}"
+          if [ "$head" = "${{ github.sha }}" ]; then echo "deploy=true" >> "$GITHUB_OUTPUT"; else echo "deploy=false" >> "$GITHUB_OUTPUT"; fi
+
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.pages.outputs.newest == 'true'
     needs: pages
     runs-on: ubuntu-latest
     permissions:
@@ -470,15 +482,5 @@ jobs:
       group: pages
       cancel-in-progress: true
     steps:
-      # Runs on main no longer wait for each other, so an older one could finish last: only the
-      # run of main's newest commit deploys (the newer run deploys the site of the older commit
-      # too, since it holds it).
-      - name: Still the newest commit of main
-        id: newest
-        run: |
-          head=$(git ls-remote "https://github.com/${{ github.repository }}" refs/heads/main | cut -f1)
-          echo "main is at $head, this run is ${{ github.sha }}"
-          if [ "$head" = "${{ github.sha }}" ]; then echo "deploy=true" >> "$GITHUB_OUTPUT"; else echo "deploy=false" >> "$GITHUB_OUTPUT"; fi
       - id: deployment
-        if: steps.newest.outputs.deploy == 'true'
         uses: actions/deploy-pages@v4
