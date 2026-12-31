@@ -226,10 +226,10 @@ func colourKey*(): Text =
   func dots(ratios: varargs[float]): string =
     for r in ratios: result.add "<span class=\"swatch\" style=\"--swatch:" & tint(r) & "\"></span>"
   let (two, five) = ($int(shadeLimits[0]), $int(shadeLimits[1]))
-  html(dots(1 / 1.5, 1 / 3.0, 1 / 9.0) & "faster than NumPy<br>" &
+  html("<div class=\"colour-key\">" & dots(1 / 1.5, 1 / 3.0, 1 / 9.0) & "faster than NumPy<br>" &
        dots(1.0) & "about the same, within " & $int((even - 1) * 100) & "%<br>" &
        dots(1.5, 3.0, 9.0) & "slower than NumPy<br>" &
-       "Each time is compared with NumPy's on the same number of cores. The three shades: up to " & two & " times, " & two & " to " & five & " times, more than " & five & " times.")
+       "Each time is compared with NumPy's on the same number of cores. The three shades: up to " & two & " times, " & two & " to " & five & " times, more than " & five & " times.</div>")
 
 func cell(ratio: float): string =
   case verdict(ratio)
