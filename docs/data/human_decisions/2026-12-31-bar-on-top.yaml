@@ -23,3 +23,11 @@
   kind: design
   weight: own
   source: VKwtWACwi9unjuCXWNoYG7
+- at: 2026-12-31 09:39
+  phase: 7
+  about: look
+  context: "He tried the preview again, with the link to the footer, Home in the bar and the section on The look."
+  decision: "It goes online. Under the latest posts of the home page, a link leads to the whole list of posts on the Devlog page."
+  kind: grant
+  weight: own
+  source: 9CgfXVP6c1wfeEeewTqx8D

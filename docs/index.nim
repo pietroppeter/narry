@@ -470,6 +470,7 @@ if posts.len > 0:
     for i, p in posts:
       if i >= 6: break
       nbPostCard(p, "devlog/")
+  nbText "**[More posts →](devlog/#the-posts-newest-first)**"
 nbFold "How the pictures at the top were made":
   nbText """
 Each is a figure of its post, photographed by a program that opens the page in a browser. Three are short films of figures that move. The scripts are below, in *Everything else this page was built with*.

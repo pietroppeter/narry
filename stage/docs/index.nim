@@ -45,4 +45,5 @@ nbCards "the latest posts":
   for i, p in posts:
     if i >= 3: break
     nbPostCard(p, "devlog/")
+nbText "**[More posts →](devlog/#the-posts-newest-first)**"
 nbSave
