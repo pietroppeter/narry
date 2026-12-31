@@ -12,6 +12,7 @@ let
   made = parseFile(data / "releases.json")
   usage = parseFile(data / "release_usage.json")["releases"]
   answer = parseFile(data / "answers.json")["answers"].getElems[^1]
+  guess = parseFile(data / "estimates.json")
   releases = told["releases"].getElems.filterIt(it["version"].getStr != "since")
   since = told["releases"].getElems[^1]
   newest = releases[^1]["version"].getStr
@@ -77,7 +78,8 @@ nbText: &"""
 - **The agents** used {billion} tokens in {th(hours)} hours, from the first message of the project to the release. At
   list price they cost {usd(allCost)}.
 - **Pietro** gave between {answer["from"].getInt} and {answer["to"].getInt} hours of attention, by his own estimate of
-  {day(answer["on"].getStr)}. Ours, from the times of his messages, is about {th(likely)} hours, and at least {th(least)}.
+  {day(answer["on"].getStr)}. Ours, for the same time, is about {th(likely)} hours, and at least {th(least)}. Up to narry {guess["release"].getStr} we have
+  [three estimates](#three-estimates): {th(guess["least"].getFloat)}, {th(guess["average"].getFloat)} and {th(guess["most"].getFloat)} hours.
 - **GitHub's computers** ran our tests and built this site for {th(machines)} hours.
 
 ## Release by release
@@ -160,8 +162,8 @@ all of them at once, so for {lastMade["version"].getStr} those {minutes(lastMade
 {minutes(lastMade["tag"]["machines"])} minutes of machine time, and all the checks of its pull request took {minutes(lastMade["all_checks_machines"])} more.
 
 **What we can't tell.** We don't know how much of Pietro's time a release takes: his messages about it are mixed with those
-about everything else. We know what the agents used for two releases only, and only as a highest figure, because the same threads did other
-work: {usageText()}. From the next release on, the thread that makes it notes its total before and after.
+about everything else. We know what the agents used for {usage.len} releases only, and only as a highest figure, because the same threads did other
+work: {usageText()}.
 
 ## The agents
 
@@ -226,6 +228,34 @@ nbText: &"""
 We estimate the hours from the times of his messages. If he writes twice within 15 minutes, we count the time between as
 attention, and we add 5 minutes before the first message of each sitting. For the lowest figure these are 5 minutes and 1
 minute. Some hours are missing: the posts he read without writing to us, and some messages whose time we don't have.
+
+### Three estimates
+
+We make three estimates, up to narry {guess["release"].getStr} ({day(guess["until"].getStr)}). The first two are the ones above. The third is what it
+would have taken to read everything:
+"""
+
+block:
+  type Row = object
+    name, hours, since, how: string
+  proc row(name, which, how: string): Row =
+    Row(name: name, hours: th(guess[which].getFloat), since: th(guess["since"][which].getFloat), how: how)
+  let rows = @[
+    row("the least", "least", "only pauses of up to 5 minutes between two messages count"),
+    row("the average", "average", "pauses of up to 15 minutes count"),
+    row("the most", "most", "every post and every reply was read once, and each message written at 40 words a minute")]
+  let t = tabella(rows, rownameCol = "name"):
+    colsLabel:
+      hours: "hours in all"
+      since: "since " & parse(guess["since"]["from"].getStr[0 .. 9], "yyyy-MM-dd").format("d MMM")
+      how: "what it assumes"
+    colsAlign alRight, cols("hours", "since")
+    optCssTheme()
+  nbTable t
+
+nbText: &"""
+The most is the roughest. It takes 238 words a minute for reading, the average speed of adults who read English in silence, and
+[What narry took](../devlog/what-narry-took/) says where that comes from. None of the three counts the time spent watching a film or trying a page.
 
 His own answer is the best we have, because he was there: between {answer["from"].getInt} and {answer["to"].getInt} hours, up to
 {day(answer["until"].getStr)}. We ask him again at each release.

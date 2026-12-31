@@ -71,6 +71,8 @@ nimble install narry
 uv add narry
 ```
 
+If nimble installed 0.3.0 for you, ask for the new version by its number: `nimble install narry@0.3.1`. nimble keeps what it downloaded before, so without the number it can give you 0.3.0 again. It did so when we tried, with nimble 0.28.1.
+
 **Arrays side by side stand on one line.** narry can draw arrays, and `drawBeside` makes one picture of several, with signs between them, such as *a column + a row = a table*. In 0.3.0 the signs stood too near the array on their right, a low array hung from the top of the picture, and the name of the axis over an array of one column was cut. Now each array and each sign is in the middle of the line, with the same space on both sides of a sign:
 """
 

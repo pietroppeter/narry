@@ -135,7 +135,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   - Read it again just before the merge: the work may have become something else, and git keeps the title of that moment.
   - When Pietro says that a line is not clear, write a better one in `docs/data/changelog.json`, under `titles`, by the pull request's number. The page takes it from there.
 - **The effort is counted after each release, not at each step** (Pietro, 28 December 2026), on the page *Effort*: the agents' tokens and Pietro's attention. Soon after a release is published, add a
-  count to `docs/data/effort/` (the running total of each session that worked since the last one), ask Pietro how many hours he gave, and run `tools/effort.nim`, whose first comment says how. Pietro's messages are
+  count to `docs/data/effort/` (the running total of each session that worked since the last one), ask Pietro how many hours he gave, with our three estimates beside the question (the least, the average, and the most, as if everything had been read: `estimates.json`), and run `tools/effort.nim`, whose first comment says how. Pietro's messages are
   counted, never copied: only totals are committed, no times. After every release, a patch too, `nim r tools/releases.nim` reads from GitHub what the release itself took (Pietro, 29 December 2026), and the thread that makes it notes
   its own running total before and after, in `docs/data/effort/release_usage.json`. The posts *What two releases took* and *What narry took* keep the numbers of their day.
 - **The weight is measured after each release too**, on the page *Weight*: `nim r tools/weigh.nim --site FOLDER`, whose first comment says how. Everything in the repository is downloaded by
