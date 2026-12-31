@@ -140,6 +140,19 @@
           "here": [
             "src/narry/fourier.nim"
           ]
+        },
+        {
+          "title": "A macro in a program for a web page",
+          "kind": "fault",
+          "state": "ready",
+          "findings": [
+            "javascript"
+          ],
+          "what": "`import std/macros` alone stops `nimony j` and `nimony w`: the module, which only the compiler runs, is compiled for the web page, where `symlink` and `EINVAL` do not exist. Whoever calls a macro meets it.",
+          "gives": "narry in WebAssembly through Nimony: 35 of its 46 test files already pass without the macro. Ten of the others stop `jorogumo`, the tool that writes the page's code, with *temporary plan mismatch*, and we have no small program for that yet.",
+          "here": [
+            "src/narry/compat/backends.nim"
+          ]
         }
       ]
     },

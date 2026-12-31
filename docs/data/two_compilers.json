@@ -116,9 +116,18 @@
       "area": "Targets",
       "title": "JavaScript",
       "nim2": "`nim js`: the tests run on it in CI.",
-      "nimony": "Has a JavaScript backend that needs a tool the standard build did not make. Not tried.",
-      "do": "Decision 0008 asks for Nim 2's `nim js` only.",
-      "checked": "Nim 2 here, at the pin; Nimony not tried"
+      "nimony": "Writes JavaScript and WebAssembly too (`nimony j`, `nimony w`), and a small program works. narry does not compile there: it calls a macro, so it imports `std/macros`, which does not compile for those two targets.",
+      "do": "Decision 0008 asks for Nim 2's `nim js` only. With the text that the macro writes put in its place by hand, 35 of the 46 test files pass on each of the two: the post *narry on Nimony 6*.",
+      "checked": "here, on Nimony 6.0.0, in the step narry on Nimony 6.0.0 (31 December 2026)"
+    },
+    {
+      "id": "no-c-compiler",
+      "area": "Targets",
+      "title": "A program without a C compiler",
+      "nim2": "Needs a C compiler, on every target but JavaScript.",
+      "nimony": "`nimony n` writes the machine code itself; `nimony c` goes through C. narry passes its tests both ways on 6.0.0. On the commit before it (`fe50052`) `nimony n` stopped with an error.",
+      "do": "`nimony n` for a quick build, `nimony c -d:release` for speed: the machine code of `nimony n` is typically two to three times slower on large arrays, and 30 times or more in a matrix product.",
+      "checked": "here, on Nimony 6.0.0, in the step narry on Nimony 6.0.0 (31 December 2026); CI runs the tests both ways"
     },
     {
       "id": "nim-22",
@@ -304,7 +313,7 @@
       "area": "JavaScript",
       "title": "Returning an object inside another object",
       "nim2": "On C the inner object is moved. On JavaScript the result is copied (`nimCopy`), with every seq inside it: an array held by value in a wrapper is copied at each operation.",
-      "nimony": "Moved, on C. Its JavaScript backend was not tried.",
+      "nimony": "Moved, on C. On its JavaScript backend not tried.",
       "do": "Hold an array's numbers behind a `ref`, so a copy of the wrapper copies a reference. Measured in the post *One array, two backends*.",
       "checked": "here, at the pin, in the step The concepts (24 December 2026)"
     },
@@ -410,7 +419,7 @@
       "area": "JavaScript",
       "title": "One procedure with every loop",
       "nim2": "On C the size of a procedure does not matter. On JavaScript, V8 did not optimise a procedure of several thousand lines: adding two arrays took 108 ns per element, and 11 once each family of loops was a procedure of its own.",
-      "nimony": "Not measured: Nimony's JavaScript backend is not built at the pin.",
+      "nimony": "Not measured on its JavaScript backend.",
       "do": "Keep a procedure that holds loops small: one family of dtypes per procedure.",
       "checked": "here, on Node 22 (V8), in the step The reference CPU backend (24 December 2026): `docs/devlog/data/the_reference_cpu_backend/measured.json`"
     },
@@ -563,7 +572,7 @@
       "area": "JavaScript",
       "title": "A seq that has just been made, assigned",
       "nim2": "On C, `result = newSeq[float](n)` makes the seq in place. On JavaScript the seq is made and then copied (`nimCopy`): a new seq of a million floats takes about five times as long in a browser. The same for `x.field = newSeq[T](n)` and for `result = someProc()` that returns a seq. `newSeq(result, n)` does not copy, nor does a seq made inside an object constructor (`Buffer(f64: newSeq[float64](n))`). `move` and `swap` of two seqs copy too: a loop that hands a seq on keeps it behind a `ref`.",
-      "nimony": "Made in place, on C. Its JavaScript backend was not tried.",
+      "nimony": "Made in place, on C. On its JavaScript backend not tried.",
       "do": "Where a loop fills a new seq, write `newSeq(result, n)`. The JavaScript of the library has the copying form in 19 places (counted in the output of `nim js`); they are left to the step Faster loops.",
       "checked": "here, at the pin, in the side quest What does `a + b * c` cost? (24 December 2026): `docs/devlog/data/what_does_a_plus_b_times_c_cost/loops.nim`, `fresh_seq` and `fresh_seq_copied` in `measured.json`"
     },

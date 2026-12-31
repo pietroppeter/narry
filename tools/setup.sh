@@ -11,8 +11,8 @@
 #    because sandboxes often block nim-lang.org.
 # 2. PCRE, which nimib's markdown loads at run time (Debian/Ubuntu, with apt).
 # 3. The pages' dependencies at the commits of deps.lock, into deps/ (not committed), and NumPy for python3.
-# 4. Nimony at the commit of reference/PIN, built from source into $NIMONY_HOME (default
-#    ~/.local/nimony); about five minutes the first time, skipped when that commit is built.
+# 4. Nimony at the commit of reference/PIN, into $NIMONY_HOME (default ~/.local/nimony), by
+#    tools/nimony.sh: a download of seconds, or a build of ten minutes where there is none.
 #
 # The library needs only a compiler; nimib, tabelline and their dependencies are for the pages.
 set -eu
@@ -94,20 +94,8 @@ else
 fi
 # <<< only narry
 # 4. Nimony at the pin
-nimonyCommit=$(grep '^NIMONY=' reference/PIN | cut -d= -f2)
 if [ "$withNimony" = 1 ]; then
-  if [ "$(git -C "$NIMONY_HOME" rev-parse HEAD 2>/dev/null || true)" != "$nimonyCommit" ] || [ ! -x "$NIMONY_HOME/bin/nimony" ]; then
-    log "building Nimony $(echo "$nimonyCommit" | cut -c1-7) in $NIMONY_HOME (about five minutes)"
-    if [ ! -d "$NIMONY_HOME/.git" ]; then
-      rm -rf "$NIMONY_HOME"; mkdir -p "$NIMONY_HOME"; git init -q "$NIMONY_HOME"
-      git -C "$NIMONY_HOME" remote add origin https://github.com/nim-lang/nimony
-    fi
-    git -C "$NIMONY_HOME" fetch -q --depth 1 origin "$nimonyCommit" ||
-      { log "fetch of Nimony at $nimonyCommit failed"; exit 1; }
-    git -C "$NIMONY_HOME" -c advice.detachedHead=false checkout -q FETCH_HEAD
-    (cd "$NIMONY_HOME" && nim c --hints:off -r src/hastur/hastur build all >"$NIMONY_HOME/build.log" 2>&1) ||
-      { tail -20 "$NIMONY_HOME/build.log"; log "the Nimony build failed: see $NIMONY_HOME/build.log"; exit 1; }
-  fi
-  log "  nimony $(echo "$nimonyCommit" | cut -c1-7): put it on the PATH of your shell: export PATH=\"$NIMONY_HOME/bin:\$PATH\""
+  sh tools/nimony.sh
+  log "  nimony $(grep '^NIMONY=' reference/PIN | cut -d= -f2 | cut -c1-7): put it on the PATH of your shell: export PATH=\"$NIMONY_HOME/bin:\$PATH\""
 fi
 log "ready: nim r tests/all.nim (tests on Nim), sh tools/nimonytest.sh (tests on Nimony), nim r docs/all.nim (pages)"

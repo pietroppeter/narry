@@ -9,6 +9,8 @@ site's Decisions page).
 - **The Arraymancer backend is faster**, with the same answers: arrays are no longer copied between it and the CPU backend, a row beside a table takes a faster loop, and
   with `-d:openmp` a few numbers no longer start every thread. A program needs no edit.
 - **`drawBeside` puts arrays and signs on one middle line**, with the same space on both sides of a sign, and no longer cuts the name of the axis over an array of one column.
+- **Nimony 6.0.0**, its first stable release, in place of commit `fe50052`. The library needed no change for it. A program can now be built with `nimony n`, which
+  needs no C compiler: it builds in less time, and typically runs two to three times slower than with `nimony c -d:release`; the matrix product is 30 times slower or more.
 
 ## 0.3.0 (28 December 2026)
 

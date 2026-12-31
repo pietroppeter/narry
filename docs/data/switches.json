@@ -89,6 +89,10 @@
       "command": "NIMONY_FLAGS=-d:narryStop sh tools/nimonytest.sh"
     },
     {
+      "what": "Nimony, the machine code it writes itself, without a C compiler",
+      "command": "NIMONY_COMMAND=n sh tools/nimonytest.sh"
+    },
+    {
       "what": "Nim 2, C, with a backend from outside",
       "command": "nim r --path:tests/outside -d:narryBackends=tally tests/all.nim"
     },

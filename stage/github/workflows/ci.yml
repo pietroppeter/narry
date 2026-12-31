@@ -44,13 +44,8 @@ jobs:
         with:
           nim-version: ${{ env.NIM_VERSION }}
           repo-token: ${{ secrets.GITHUB_TOKEN }}
-      # the built compiler, with its checkout: only a new pin builds it again (about six minutes)
-      - uses: actions/cache@v4
-        with:
-          path: ~/.local/nimony
-          key: nimony-${{ runner.os }}-nim${{ env.NIM_VERSION }}-${{ hashFiles('reference/PIN') }}
       - name: Nimony at the pin
-        run: sh tools/setup.sh
+        run: sh tools/nimony.sh
       - name: Tests on Nimony
         run: sh tools/nimonytest.sh
 

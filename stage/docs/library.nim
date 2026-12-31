@@ -18,7 +18,7 @@ const
 
 type Pin* = object
   ## `reference/PIN`, read when the pages are compiled: a new pin is one file to change.
-  nim*, nimony*, nimonyDate*: string
+  nim*, nimony*, nimonyDate*, nimonyVersion*: string
 
 proc readPin(text: string): Pin =
   for line in text.splitLines:
@@ -28,6 +28,7 @@ proc readPin(text: string): Pin =
     of "NIM": result.nim = kv[1]
     of "NIMONY": result.nimony = kv[1]
     of "NIMONY_DATE": result.nimonyDate = kv[1]
+    of "NIMONY_VERSION": result.nimonyVersion = kv[1]
     else: discard
 
 const pin* = readPin(staticRead("../reference/PIN"))
@@ -35,9 +36,12 @@ const pin* = readPin(staticRead("../reference/PIN"))
 const nimonyUrl* = "https://github.com/nim-lang/nimony"
 
 func shortNimony*(p: Pin): string = p.nimony[0 ..< min(7, p.nimony.len)]
+func nimonyName*(p: Pin): string =
+  ## Which Nimony, in Markdown: its version when the pin is a release, or else its commit.
+  if p.nimonyVersion.len > 0: p.nimonyVersion else: "at `" & p.shortNimony & "`"
 
 const
-  measuredAgainst* = "Built with Nim " & pin.nim & " and [Nimony](" & nimonyUrl & "/tree/" & pin.nimony & ") at `" & pin.shortNimony & "` (" & pin.nimonyDate & ")."
+  measuredAgainst* = "Built with Nim " & pin.nim & " and [Nimony](" & nimonyUrl & "/tree/" & pin.nimony & ") " & pin.nimonyName & " (" & pin.nimonyDate & ")."
     ## the first line of every page's footer, in Markdown: add what the library is measured against
   whoMakesIt* = libraryName & " is an independent experiment by Pietro Peterlongo with Claude."
     ## the second: name the projects it could be taken to belong to, and say that it does not

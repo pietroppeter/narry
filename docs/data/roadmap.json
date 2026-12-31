@@ -2030,7 +2030,9 @@
           "gives": "narry on the newest Nimony, and what the new version changes for it.",
           "what": "Asked by Pietro (30 December 2026): move to Nimony 6.0.0, which has just come out, before the next release, and say in a post what it changes. The pin moves as the section Writing for two compilers of AGENTS.md says: every program of reference/differences/ is asked again, a workaround that is no longer needed leaves, and the speed is measured on the old version and on the new one.",
           "done_when": "The checks pass on Nimony 6.0.0, the page Nim 2 and Nimony says what changed, and the post tells the effect on narry.",
-          "status": "started",
+          "status": "done",
+          "post": "narry-on-nimony-6",
+          "pr": 0,
           "owner": "Move narry to Nimony 6.0.0"
         },
         {
@@ -2298,6 +2300,18 @@
     }
   ],
   "ideas": [
+    {
+      "id": "nimony-in-a-page",
+      "title": "narry in WebAssembly, through Nimony",
+      "what": "A web page runs narry as JavaScript that Nim 2 writes. Nimony 6 writes WebAssembly too, and narry nearly works there: once the text that its one macro writes is put in the macro's place, 35 of the 46 test files pass. Generate that text with a tool, ask Nimony to correct what stops the other files, and compare the speed with today's JavaScript.",
+      "idea": {
+        "on": "2026-12-31",
+        "from": "Claude",
+        "why": "Found while moving narry to Nimony 6.0.0, by trying every way in which it can build a program ([the post](../devlog/narry-on-nimony-6/)).",
+        "good": "A `float32` has 32 bits there and an `int64` has 64, as in C, where JavaScript has one kind of number: the special cases for a web page would not be needed. It may also be faster, which nobody has measured.",
+        "bad": "Ten test files stop one of Nimony's own tools, so it waits for a correction upstream. Decision 0008 chose Nim 2's JavaScript for web pages, and that works today."
+      }
+    },
     {
       "id": "lighter-install",
       "title": "A lighter install with nimble",

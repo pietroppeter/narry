@@ -10,8 +10,7 @@ name: CI
 #   that was green on top of main. Once a week, and by hand, everything runs.
 # - tested: when all of those jobs passed, leaves the mark that the next runs look for.
 # - nim: the tests on the Nim of reference/PIN, built for C and for JavaScript.
-# - nimony: the tests on the Nimony of reference/PIN, built from source (about six minutes) and
-#   kept in a cache, so only a new pin builds it again.
+# - nimony: the tests on the Nimony of reference/PIN, a finished compiler that takes seconds to download.
 # - each of the two on more than one machine, because the same tests are compiled again and again:
 #   `library` as it is, `variants` with what a program can add; for nim also `backends`, the CPU
 #   backend as a library and Arraymancer in its place, and `memory`, the tests under AddressSanitizer;
@@ -174,25 +173,9 @@ jobs:
           nim-version: ${{ env.NIM_VERSION }}
           repo-token: ${{ secrets.GITHUB_TOKEN }}
 
-      # the built compiler, with its checkout: tools/setup.sh skips the build when it finds the
-      # pinned commit there
-      - uses: actions/cache@v4
-        with:
-          path: ~/.local/nimony
-          key: nimony-${{ runner.os }}-nim${{ env.NIM_VERSION }}-${{ hashFiles('reference/PIN') }}
-
-      - name: Build Nimony at the pin
-        run: |
-          commit=$(grep '^NIMONY=' reference/PIN | cut -d= -f2)
-          home="$HOME/.local/nimony"
-          if [ "$(git -C "$home" rev-parse HEAD 2>/dev/null || true)" = "$commit" ] && [ -x "$home/bin/nimony" ]; then
-            echo "Nimony $commit is in the cache"; exit 0
-          fi
-          rm -rf "$home"; mkdir -p "$home"; git init -q "$home"
-          git -C "$home" remote add origin https://github.com/nim-lang/nimony
-          git -C "$home" fetch -q --depth 1 origin "$commit"
-          git -C "$home" -c advice.detachedHead=false checkout -q FETCH_HEAD
-          cd "$home" && nim c --hints:off -r src/hastur/hastur build all
+      # the Nimony project's own download of the pinned release, 13 MB; built from the source when it is not there
+      - name: Nimony at the pin
+        run: sh tools/nimony.sh
 
       - name: Tests on Nimony
         if: matrix.part == 'library'
@@ -203,6 +186,11 @@ jobs:
       - name: Tests on Nimony, with -d:narryStop
         if: matrix.part == 'library'
         run: NIMONY_FLAGS=-d:narryStop sh tools/nimonytest.sh
+
+      # Nimony writes machine code itself, for a program that has no C compiler (since 6.0.0 for narry; about a minute)
+      - name: Tests on Nimony, without a C compiler
+        if: matrix.part == 'variants'
+        run: NIMONY_COMMAND=n sh tools/nimonytest.sh
 
       # decision 0037, on Nimony: the macro that writes the branches is another program there
       - name: Tests on Nimony, with two backends from outside
