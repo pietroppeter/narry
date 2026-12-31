@@ -10,10 +10,10 @@ The code grows line by line and stays on the screen until the end of the scene. 
 import narry
 let a = arange(24).reshape([4, 6])
 a.T
-let x = a[0 .. 1, 0 .. 1]
-let y = a[0 .. 1, 2 .. 3]
-let c = x + y
-x[0, 0] = 99
+let b = a[0 .. 1, 0 .. 1]
+let c = a[0 .. 1, 2 .. 3]
+let d = b + c
+b[0, 0] = 99
 ```
 
 On the right, from top to bottom: the array, as blue tiles with a number on each, and small text that says what we see. Along the bottom of the screen there is one long row of 24 smaller tiles, with the words `memory of a` over it.
@@ -39,27 +39,27 @@ On the right: the tiles move to 6 rows of 4, and the memory stays still. The fir
 **0:09**
 
 ```nim
-let x = a[0 .. 1, 0 .. 1]
-let y = a[0 .. 1, 2 .. 3]
+let b = a[0 .. 1, 0 .. 1]
+let c = a[0 .. 1, 2 .. 3]
 ```
 
-On the right: the tiles go back to 4 rows of 6. The square in the top left corner becomes gold, and the square beside it purple. The same numbers get the same colours in the memory. Small text: `x and y: shape [2, 2]  strides [6, 1]`
+On the right: the tiles go back to 4 rows of 6. The square in the top left corner becomes gold, and the square beside it purple. The same numbers get the same colours in the memory. Small text: `b and c: shape [2, 2]  strides [6, 1]`
 
 **0:12**
 
 ```nim
-let c = x + y
+let d = b + c
 ```
 
-On the right: copies of the two squares come down under the array, and their sum appears beside them, in white: 0, 1, 6, 7 plus 2, 3, 8, 9 is 2, 4, 14, 16. The letters x, y and c are under the three squares. Then a copy of the sum goes to a short row of its own, `memory of c`, over the long one. Small text: `c is a new array, with a memory of its own`
+On the right: copies of the two squares come down under the array, and their sum appears beside them, in white: 0, 1, 6, 7 plus 2, 3, 8, 9 is 2, 4, 14, 16. The letters b, c and d are under the three squares. Then a copy of the sum goes to a short row of its own, `memory of d`, over the long one. Small text: `d is a new array, with a memory of its own`
 
 **0:17**
 
 ```nim
-x[0, 0] = 99
+b[0, 0] = 99
 ```
 
-On the right: the first tile of `x` becomes 99, and at the same moment so do the first tile of `a` and the first of its memory. `y` goes away. `c` and its memory stay as they were. Small text: `x is a view: a has the 99 too, and c does not`
+On the right: the first tile of `b` becomes 99, and at the same moment so do the first tile of `a` and the first of its memory. `c` goes away. `d` and its memory stay as they were. Small text: `b is a view: a has the 99 too, and d does not`
 
 #### Scene 2, 0:21 to 0:31: a matrix stretches a circle
 
@@ -83,13 +83,13 @@ Title: **FOURIER TRANSFORM**
 
 ```nim
 let t = arange(256) / 256
-let s = sin(2*pi * 2*t) +
+let y = sin(2*pi * 2*t) +
         0.5*sin(2*pi * 12*t)
-let f = rfft(s)
-irfft(where(abs(f) > 100, f, 0))
+let yf = rfft(y)
+irfft(where(abs(yf) > 100, yf, 0))
 ```
 
-On the right: a slow sine is drawn as one blue line, and the second half of `s` adds ripples to it. With `rfft` a tall gold tower and a short purple one come up under the line. With `irfft` the short tower falls, and the line is the slow sine again. There is no small text.
+On the right: a slow sine is drawn as one blue line, and the second half of `y` adds ripples to it. With `rfft` a tall gold tower and a short purple one come up under the line. With `irfft` the short tower falls, and the line is the slow sine again. There is no small text.
 
 #### Scene 4, 0:44 to 0:53: a picture from its strongest parts
 
@@ -111,10 +111,10 @@ Title: **FUN WITH SOUND**
 
 ```nim
 let (i, j) = (drum.i, drum.j)
-let far = abs(i[_, newaxis] - i) +
-          abs(j[_, newaxis] - j)
-let (w, v) = eigh(4.0*(far == 0) -
-                  1.0*(far == 1))
+let dist = abs(i[_, newaxis] - i) +
+           abs(j[_, newaxis] - j)
+let (w, v) = eigh(4.0*(dist == 0) -
+                  1.0*(dist == 1))
 ```
 
 On the right: two drums beside each other, of different shapes, each made of small grey tiles. First each drum is hit once, the left one and then the right one, and they sound the same. Then both move in three ways, purple up and blue down. Under them there are two rows of gold marks, one row for each drum: a mark is a tone, and the two rows have them at the same places. Small text over the drums: `eigenvectors v: the shapes in which a drum moves`. Small text under the marks, in gold: `eigenvalues w: its tones, the same for both`
@@ -182,7 +182,7 @@ The logo is on the left now, without its words, and the snowflake is still there
 - `nimble install narry`
 - `uv add narry`
 
-At 1:43, under them: or just prompt your agent:
+At 1:43, under them: or prompt your agent:
 
 And in a box, typed a letter at a time:
 

@@ -114,3 +114,39 @@
   kind: review
   weight: own
   toward: show
+
+- at: 2026-12-31 11:08
+  phase: 7
+  about: posts
+  context: "In the first scene of the tiles film the arrays were a, x, y and c."
+  decision: "They are a, b, c and d, and every name in the code of the film is one that a reader expects."
+  kind: review
+  weight: own
+  toward: familiar
+
+- at: 2026-12-31 11:08
+  phase: 7
+  about: posts
+  context: "The snow crystal of the film had six heavy leaves."
+  decision: "Another, lighter crystal, and the snow that falls behind the film may settle at the bottom, uneven, and grow towards the end."
+  kind: design
+  weight: own
+  toward: show
+
+- at: 2026-12-31 11:08
+  phase: 7
+  about: posts
+  context: "The last screen said: or just prompt your agent."
+  decision: "Without the word just."
+  kind: review
+  weight: own
+  toward: simple
+
+- at: 2026-12-31 11:12
+  phase: 7
+  about: posts
+  context: "The purple tile that goes on side quests in the clay film, and is yellow while it is away, had no name."
+  decision: "It is called Tesserina."
+  kind: design
+  weight: own
+  toward: play

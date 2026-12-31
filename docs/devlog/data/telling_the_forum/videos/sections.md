@@ -25,15 +25,15 @@ proc places(m: Array): Places =
 let turned = places(a.T)
 ```
 
-**What is a view, and what is new?** `a.T`, `x` and `y` are views: they read the numbers of `a`, with other strides or from another place. The sum is a new array. That is why the 99 shows up in one memory and not in the other:
+**What is a view, and what is new?** `a.T`, `b` and `c` are views: they read the numbers of `a`, with other strides or from another place. The sum is a new array. That is why the 99 shows up in one memory and not in the other:
 
 ```nim
-let x = a[0 .. 1, 0 .. 1]
-let y = a[0 .. 1, 2 .. 3]
-let c = x + y
-x[0, 0] = 99
-echo a[0, 0], " ", c[0, 0]                           # 99 2
-echo sharesMemory(a, x), " ", sharesMemory(a, c)     # true false
+let b = a[0 .. 1, 0 .. 1]
+let c = a[0 .. 1, 2 .. 3]
+let d = b + c
+b[0, 0] = 99
+echo a[0, 0], " ", d[0, 0]                           # 99 2
+echo sharesMemory(a, b), " ", sharesMemory(a, d)     # true false
 ```
 
 **What does a matrix do to a circle?** Each row of `circle` is a point, so one `matmul` moves all 72. Most points also change direction, but along two directions they only move out or in. Those are the eigenvectors `v`, and `w` says by how much:
@@ -46,7 +46,7 @@ matmul(circle, m)
 let (w, v) = eigh(m)                                 # w is 0.53 and 1.87
 ```
 
-**Which pitches are there?** In this scene the line is a wave `s` of 256 samples, the sum of a slow sine and of a quick one that is half as strong. `rfft(s)` has a number for each pitch, and only two of them are not zero. Under the line, two towers of tiles show their absolute values, 128 for the slow sine and 64 for the quick one. A tile stands for 16, so the towers have 8 tiles and 4.
+**Which pitches are there?** In this scene the line is a wave `y` of 256 samples, the sum of a slow sine and of a quick one that is half as strong. `rfft(y)` has a number for each pitch, and only two of them are not zero. Under the line, two towers of tiles show their absolute values, 128 for the slow sine and 64 for the quick one. A tile stands for 16, so the towers have 8 tiles and 4.
 
 **What is a picture made of?** The bay is from the side quest [A picture in few numbers](https://pietroppeter.github.io/narry/devlog/a-picture-in-few-numbers/). `svd` takes it apart into 36 simple pictures, the strongest first, and the film shows the sum of the first `k`:
 
@@ -61,8 +61,8 @@ for k in [1, 2, 3, 5, 8, 14, 36]:
 
 ```nim
 let (i, j) = (drum.i, drum.j)
-let far = abs(i[_, newaxis] - i) + abs(j[_, newaxis] - j)
-let (w, v) = eigh(4.0*(far == 0) - 1.0*(far == 1))
+let dist = abs(i[_, newaxis] - i) + abs(j[_, newaxis] - j)
+let (w, v) = eigh(4.0*(dist == 0) - 1.0*(dist == 1))
 ```
 
 **How does it move?** At the time `t`, a tile is part of the way between two places. This is the transpose, for the tile `k`:
@@ -110,7 +110,7 @@ After the first step, a cell beside the ice has 0.60 + 3 * 0.05 = 0.75, because 
 
 VIDEO clay-mountains.mp4
 
-Three blue tiles make an array of 2 by 2, and one is missing. The last one is away on side quests, and it is yellow, the colour of side quests on this site: it grows a snow crystal, follows a glider in the Game of Life, and becomes the head of a snowman, with a carrot for a nose. These are three of the 42 side quests, and the film says that the other 39 go by before the tile comes home. It still has the carrot, it turns purple as it lands, and the four tiles are the logo.
+Three blue tiles make an array of 2 by 2, and one is missing. The last one, Tesserina, is away on side quests, and it is yellow, the colour of side quests on this site: it grows a snow crystal, follows a glider in the Game of Life, and becomes the head of a snowman, with a carrot for a nose. These are three of the 42 side quests, and the film says that the other 39 go by before the tile comes home. It still has the carrot, it turns purple as it lands, and the four tiles are the logo.
 
 The film is made with [claymation](https://github.com/fournarin/claymation), a kit for clay scenes in JavaScript, and plastilina, a Nim wrapper of about 200 lines. `nim js` compiles each scene.
 

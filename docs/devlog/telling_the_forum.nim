@@ -177,7 +177,7 @@ The prompts folded under the two videos were written afterwards, from the finish
   The two drums can now be heard, because the point of their scene is that they sound the same. The scene with the snow crystal is new, and Pietro described how it goes: first a few square cells with their numbers, then hexagons, then the water that flows, and only then the whole crystal. The prompt at the end was Pietro's idea too. [The film before this round]({media}videos/tiles.mp4) is 79 seconds long.
 - **Side quests** had its five shots written in one go, then two rounds of stills. They changed the framing, because some letters were cut, made the glider twice as fast, and moved the firs of the last shot out of the way.
   Its first music had bells. They were too sharp for things made of clay, so the music was made again, and the picture stayed as it was.
-  Then three ideas of Pietro's: the captions name the side quests; the tile that goes on them is yellow, and purple only when it is back with the others; and while the three blue tiles sleep, the film says on the screen that 39 more side quests go by. The last changes came from another film, which is the next part of this story.
+  Then three ideas of Pietro's: the captions name the side quests; the tile that goes on them is yellow, and purple only when it is back with the others (it has a name now, Tesserina, which means *little tile*); and while the three blue tiles sleep, the film says on the screen that 39 more side quests go by. The last changes came from another film, which is the next part of this story.
 """
 
 nbText """

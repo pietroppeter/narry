@@ -38,18 +38,18 @@ let
   # what is read first in the memory
   firstRows = [numbers(a[0 .. 0, _]), numbers(a.T[0 .. 0, _])]
   # two squares side by side in a, which are views, and their sum, which is a new array
-  x = a[0 .. 1, 0 .. 1]
-  y = a[0 .. 1, 2 .. 3]
-  c = x + y
-  squares = [numbers(x), numbers(y), numbers(c)]
+  b = a[0 .. 1, 0 .. 1]
+  c = a[0 .. 1, 2 .. 3]
+  d = b + c
+  squares = [numbers(b), numbers(c), numbers(d)]
 proc said(m: Array): string = "shape " & ($m.shape)[1 .. ^1] & "  strides " & ($m.strides)[1 .. ^1]
 let sayA = said(a)
 let sayT = said(a.T)
-let sayX = "x and y: " & said(x)
-x[0, 0] = 99                                  # through the view, into the memory of a
+let sayB = "b and c: " & said(b)
+b[0, 0] = 99                                  # through the view, into the memory of a
 let written = numbers(a)
-doAssert written[0] == 99 and numbers(x)[0] == 99
-doAssert numbers(c) == squares[2]                # the sum has memory of its own, and nothing changed there
+doAssert written[0] == 99 and numbers(b)[0] == 99
+doAssert numbers(d) == squares[2]                # the sum has memory of its own, and nothing changed there
 
 # A circle that a matrix makes an ellipse, and the directions in which it only stretches.
 let
@@ -119,23 +119,25 @@ const
   Mid = 40
   Wide = 2 * Mid + 1
   Around = [(0, 1), (0, -1), (1, 0), (-1, 0), (1, -1), (-1, 1)]
-  Steps = 181
   Tip = 28              # how far the arms get
+  Damp {.strdefine.} = "0.70"      # the water in every cell at the start: another amount grows another crystal
+let start = parseFloat(Damp)
 proc around(x: Array): Array =
   ## The sum of the six neighbours of every cell.
   result = zeros(shape(x))
   for (i, j) in Around: result = result + roll(roll(x, i, 0), j, 1)
 var waters: seq[seq[float]]
 block:
-  var water = full([Wide, Wide], 0.6)
+  var water = full([Wide, Wide], start)
   water[Mid, Mid] = 1.0
   waters.add numbers(water)
-  for step in 1 .. Steps:
+  while numbers(water)[Mid * Wide + Mid + Tip] < 1:
     let ice = water >= 1.0
     let edge = ice or around(ice) > 0
     let air = where(edge, 0.0, water)
     water = where(edge, water, 0.0) + air/2 + around(air)/12
     waters.add numbers(water)
+let Steps = waters.high
 func cell(r, c: int): int = (r + Mid) * Wide + c + Mid
 func far(r, c: int): int = (abs(r) + abs(c) + abs(r + c)) div 2
 proc airy(step, r, c: int): bool =
@@ -150,11 +152,18 @@ proc iceAfter(step: int): Cells =
     for c in -Tip - 2 .. Tip + 2:
       if far(r, c) <= Tip + 2 and waters[step][cell(r, c)] >= 1: result.add (r, c)
 let crystal = iceAfter(Steps)
-let young = [iceAfter(30), iceAfter(48)]
+let young = [iceAfter(Steps div 6), iceAfter(Steps div 4)]
 echo "crystal: ", crystal.len, " cells of ice, tip ", max(block: (var f: seq[int]; for (r, c) in crystal: f.add far(r, c); f)), "; young ", young[0].len, " ", young[1].len
 echo "steps: ", waters[1][cell(0, 1)], " ", waters[2][cell(0, 1)], " ", waters[3][cell(0, 1)], " ", waters[4][cell(0, 1)]
-doAssert abs(waters[1][cell(0, 1)] - 0.75) < 1e-9
-doAssert waters[3][cell(0, 1)] < 1 and waters[4][cell(0, 1)] >= 1
+var freezes = 1                              # the step at which the first neighbour is ice
+while waters[freezes][cell(0, 1)] < 1: inc freezes
+proc short(x: float): string =
+  ## At most three decimals, and at least two.
+  result = formatFloat(x, ffDecimal, 3)
+  if result[^1] == '0': result.setLen result.len - 1
+let given = start / 12                       # what a cell of air gives to each neighbour
+doAssert abs(waters[1][cell(0, 1)] - (start + 3 * given)) < 1e-9
+echo "freezes at step ", freezes, ", of ", Steps
 
 # ------------------------------------------------------------------ the timeline (seconds)
 const
@@ -163,11 +172,11 @@ const
   tDeal = 2.4         # the tiles come down
   tMemory = 3.7       # and a copy of each goes to its place in the memory
   tT = 5.7            # a.T: the memory stays still
-  tX = 8.7            # let x, a square of a
-  tY = 10.2           # let y, the one beside it
-  tSum = 12.2         # let c, their sum
+  tX = 8.7            # let b, a square of a
+  tY = 10.2           # let c, the one beside it
+  tSum = 12.2         # let d, their sum
   tOwn = 15.0         # which has a memory of its own
-  tWrite = 17.4       # x[0, 0] = 99, and a has it too, but not c
+  tWrite = 17.4       # b[0, 0] = 99, and a has it too, but not d
   tClear = 20.9
   tTri = 21.1         # a matrix stretches a circle
   tTriEnd = 31.3
@@ -209,17 +218,17 @@ const titles = [("ARRAYS", 0.1, tClear), ("LINEAR ALGEBRA", tTri - 0.1, tTriEnd)
 var amounts: seq[Label]                      # 0.00 to 1.30, one label for each number that a cell can show
 for n in 0 .. 130: amounts.add label(formatFloat(n / 100, ffDecimal, 2), 15, FaceMono)
 const prompt = "Do something fun and scientific with Nim and narry (use nimib ;)"
-let orPrompt = label("or just prompt your agent:", 18, FaceMedium)
+let orPrompt = label("or prompt your agent:", 18, FaceMedium)
 proc advance(size: int): float = letters[('0', size)].width
 
 proc square(k: int): int =
-  ## Which of the two squares number k is in: 0 for x, 1 for y, or -1.
+  ## Which of the two squares number k is in: 0 for b, 1 for c, or -1.
   for q in 0 .. 1:
     for v in squares[q]:
       if v.int == k: return q
   -1
 proc inViews(k: int; fill: Color; t: Time): Color =
-  ## The colour of number k once the views are there: gold for x, purple for y.
+  ## The colour of number k once the views are there: gold for b, purple for c.
   let q = square(k)
   if q < 0: fill else: mix(fill, [gold, porphyry][q], 0.85 * ramp(t, [tX, tY][q] + 1.0, 0.3))
 
@@ -290,22 +299,43 @@ proc snow(t: Time) =
     let quiet = if x < 500 and y in 50.0 .. 400.0: 0.7 * (1 - ramp(t, tFold, 0.5)) else: 0.0      # not between the letters of the code
     panel("snow", i + 46 * lap, x, y, size, size, ink.alpha((0.05 + 0.12 * rnd(i, 5)) * edge * (1 - quiet)), radius = 0.6)
 
-const lines = [("import narry", tCode), ("let a = arange(24).reshape([4, 6])", tA), ("a.T", tT), ("let x = a[0 .. 1, 0 .. 1]", tX),
-               ("let y = a[0 .. 1, 2 .. 3]", tY), ("let c = x + y", tSum), ("x[0, 0] = 99", tWrite)]
+const Grain = 6.0                 ## how wide a tile of the settled snow is
+func depth(x: float): float =
+  ## How many tiles of snow lie at x when the film ends: a few soft heaps, and never a flat line.
+  4.6 + 2.6 * sin(x / 118 + 0.9) + 1.5 * sin(x / 47 + 2.2) + 0.8 * sin(x / 21)
+func settled(t: Time): float =
+  ## How much of it is there: a first dusting over most of the film, and the rest from the crystal on.
+  0.22 * ramp(t, tTri, tSnow - tTri) + 0.13 * ramp(t, tSnow, tFold - tSnow) + 0.65 * ramp(t, tFold, tEnd - 1.0 - tFold)
+proc pile(t: Time) =
+  ## The snow that has settled at the bottom. Each tile comes down the last few points and stays.
+  let full = settled(t)
+  for k in 0 ..< int(960 / Grain):
+    let x = k.float * Grain
+    let all = max(depth(x), 1.6) + 0.9 * rnd(k, 31)
+    let now = all * full * 1.12 - 0.5 * rnd(k, 32)              # the columns do not grow together
+    for n in 0 ..< int(ceil(max(now, 0))):
+      if n.float > all: break
+      let land = easeOutCubic(clamp((now - n.float) / 0.35, 0, 1))
+      let tone = 0.20 + 0.16 * rnd(k * 40 + n, 33) + 0.10 * n.float / all
+      panel("pile", k * 40 + n, x + 0.4, 540 - (n + 1).float * Grain - 14 * (1 - land), Grain - 0.8, Grain - 0.8, mix(paper, ink, tone).alpha(land), radius = 0.8)
+
+const lines = [("import narry", tCode), ("let a = arange(24).reshape([4, 6])", tA), ("a.T", tT), ("let b = a[0 .. 1, 0 .. 1]", tX),
+               ("let c = a[0 .. 1, 2 .. 3]", tY), ("let d = b + c", tSum), ("b[0, 0] = 99", tWrite)]
+let
+  snowLines = [("var water = full([81, 81], " & Damp & ")", tSnow), ("water[40, 40] = 1.0", tSnow + 1.3), ("for step in 1 .. " & $Steps & ":", tRule),
+               ("  let ice = water >= 1.0", tRule + 0.4), ("  let edge = ice or around(ice) > 0", tRule + 0.9), ("  let air = where(edge, 0.0, water)", tRule + 1.5),
+               ("  water = where(edge, water, 0.0) +", tRule + 2.1), ("    air/2 + around(air)/12", tRule + 2.7)]
 const
   circleLines = [("let t = 2*pi * arange(72) / 72", tTri), ("let circle = stack([cos(t), sin(t)],", tTri + 0.8),
                  ("                   axis = 1)", tTri + 1.65), ("let m = asarray([[1.5, 0.6],", tTri + 2.3), ("                 [0.6, 0.9]])", tTri + 2.95),
                  ("matmul(circle, m)", tTri + 3.7), ("let (w, v) = eigh(m)", tTri + 5.9)]
   svdLines = [("let (u, s, vt) =", tSvd), ("  svd(picture, fullMatrices = false)", tSvd + 0.45), ("for k in [1, 2, 3, 5, 8, 14, 36]:", tSvd + 1.6),
               ("  let p = u[_, 0 ..< k] * s[0 ..< k]", tSvd + 2.5), ("  matmul(p, vt[0 ..< k, _])", tSvd + 3.5)]
-  drumLines = [("let (i, j) = (drum.i, drum.j)", tDrum), ("let far = abs(i[_, newaxis] - i) +", tDrum + 0.8),
-               ("          abs(j[_, newaxis] - j)", tDrum + 1.65), ("let (w, v) = eigh(4.0*(far == 0) -", tDrum + 2.5),
-               ("                  1.0*(far == 1))", tDrum + 3.35)]
-  fourier = [("let t = arange(256) / 256", tWave), ("let s = sin(2*pi * 2*t) +", tWave + 0.9), ("        0.5*sin(2*pi * 12*t)", tWave + 3.0),
-             ("let f = rfft(s)", tPitches), ("irfft(where(abs(f) > 100, f, 0))", tClean)]
-  snowLines = [("var water = full([81, 81], 0.6)", tSnow), ("water[40, 40] = 1.0", tSnow + 1.3), ("for step in 1 .. 181:", tRule),
-               ("  let ice = water >= 1.0", tRule + 0.4), ("  let edge = ice or around(ice) > 0", tRule + 0.9), ("  let air = where(edge, 0.0, water)", tRule + 1.5),
-               ("  water = where(edge, water, 0.0) +", tRule + 2.1), ("    air/2 + around(air)/12", tRule + 2.7)]
+  drumLines = [("let (i, j) = (drum.i, drum.j)", tDrum), ("let dist = abs(i[_, newaxis] - i) +", tDrum + 0.8),
+               ("           abs(j[_, newaxis] - j)", tDrum + 1.65), ("let (w, v) = eigh(4.0*(dist == 0) -", tDrum + 2.5),
+               ("                  1.0*(dist == 1))", tDrum + 3.35)]
+  fourier = [("let t = arange(256) / 256", tWave), ("let y = sin(2*pi * 2*t) +", tWave + 0.9), ("        0.5*sin(2*pi * 12*t)", tWave + 3.0),
+             ("let yf = rfft(y)", tPitches), ("irfft(where(abs(yf) > 100, yf, 0))", tClean)]
 const
   setSpeed = 62.0
   setLines = ["let x = linspace(-2.2, 1.0, 56)", "let y = linspace(1.14, -1.14, 40)", "          .reshape([40, 1])", "for turn in 1 .. 24:",
@@ -409,10 +439,10 @@ proc memory(t: Time) =
 
 const Up = 62.0
 proc sumStage(t: Time) =
-  ## x + y = their sum, under the array: copies of the squares come down, and the sum gets a memory of its own.
+  ## b + c = their sum, under the array: copies of the squares come down, and the sum gets a memory of its own.
   if t < tSum + 0.3 or t > tClear + 0.3: return
   let leave = 1 - ramp(t, tClear - 0.1, 0.3)
-  let gone = 1 - ramp(t, tWrite - 0.1, 0.3)       # with 99 in x it is another sum
+  let gone = 1 - ramp(t, tWrite - 0.1, 0.3)       # with 99 in b it is another sum
   proc spot(q, n: int): (float, float) = (MidX + (q.float - 1) * 136 + ((n mod 2).float - 0.5) * 44, 372 + ((n div 2).float - 0.5) * 44)
   proc inA(k: int): (float, float) =
     result = at(home[k], 4, 6)
@@ -431,7 +461,7 @@ proc sumStage(t: Time) =
     let p = spot(2, n)
     panel("total", n, p[0] - 19, p[1] - 19, 38, 38, ink.alpha(a), radius = 5)
     number("totalN", n, v, p[0], p[1], 15, dark.alpha(0.92 * a))
-    # and a copy of it goes to a memory that belongs to c
+    # and a copy of it goes to a memory that belongs to d
     let u = easeInOut(ramp(t, tOwn + 0.12 * n.float, 0.7))
     if u > 0:
       let q = lerp(p, (480 + (n.float - 11.5) * 34, 424.0), u)
@@ -439,9 +469,9 @@ proc sumStage(t: Time) =
       let b = leave * ramp(t, tOwn + 0.12 * n.float, 0.05)
       panel("own", n, q[0] - size / 2, q[1] - size / 2, size, size, ink.alpha(0.92 * b), radius = 4)
       number("ownN", n, v, q[0], q[1], 15, dark.alpha(0.92 * b))
-  for i, d in "memory of c":
+  for i, d in "memory of d":
     if d != ' ': text("ownWord" & $i, letters[(d, 15)], 480 - 11.5 * 34 - 15 + i.float * advance(15), 384, muted.alpha(leave * ramp(t, tOwn + 0.5, 0.3)))
-  for q, d in "xyc":
+  for q, d in "bcd":
     text("squareName" & $q, letters[(d, 15)], MidX + (q.float - 1) * 136 - advance(15) / 2, 417, muted.alpha(leave * ramp(t, tSum + 0.9 + 0.5 * q.float, 0.3) * (if q == 1: gone else: 1.0)))
 
 proc tableau(t: Time) =
@@ -643,11 +673,11 @@ proc snowScene(t: Time) =
       let come = ramp(t, tSnow + 0.8 + 0.06 * (r + c + 4).float, 0.25)
       var v = now[i] + (next[i] - now[i]) * part
       if now[i] < 1 and part < 0.999: v = min(v, 0.9998)
-      if r == 0 and c == 0 and t < tSnow + 1.9: v = 0.6
+      if r == 0 and c == 0 and t < tSnow + 1.9: v = start
       let ice = v >= 0.9999
       let (x, y) = place(r.float, c.float)
       # the flash of a cell that freezes, when we are close
-      let frost = if ice and t > tFlow and t < tGrow and far(r, c) == 1: flash(t, tFlow + Slow[3] + 0.85, 0.6) else: 0.0
+      let frost = if ice and t > tFlow and t < tGrow and far(r, c) == 1 and freezes <= 4: flash(t, tFlow + Slow[freezes - 1] + 0.85, 0.6) else: 0.0
       let fill = mix(waterColor(v), rgb(255, 255, 255), frost)
       let w = p * (1 - 4 / Close) + 5 * frost
       let show = a * come * (if ice: 1 - ramp(t, tFold, 0.05) else: 1 - bare * (if t < tFold: 0.72 else: 0.72))
@@ -666,7 +696,7 @@ proc snowScene(t: Time) =
         for n, (i, j) in Around:
           if seen(r + i, c + j) <= 0: continue
           let (x, y) = lerp(place(r.float, c.float), place((r + i).float, (c + j).float), easeInOut(clamp(u / 0.85, 0, 1)))
-          let s = 8.5 * sqrt(waters[step][cell(r, c)] / 0.6) * sin(PI * clamp(u, 0.0, 1.0)).pow(0.4)
+          let s = 8.5 * sqrt(waters[step][cell(r, c)] / start) * sin(PI * clamp(u, 0.0, 1.0)).pow(0.4)
           hexagon("drop", cell(r, c) * 6 + n, x, y, s, ink)
 
 func inAir(r, c: int): (bool, int) =
@@ -770,9 +800,9 @@ proc draw(t: Time) =
   fourierStage(t)
   shapeLine(t, sayA, tDeal + 0.9, tT + 0.4)
   shapeLine(t, sayT, tT + 1.2, tX + 0.1)
-  caption(t, "views", sayX, 70, muted, tY + 1.2, tSum + 1.6)
-  caption(t, "own", "c is a new array, with a memory of its own", 70, ink, tSum + 2.0, tWrite + 0.1)
-  caption(t, "wrote", "x is a view: a has the 99 too, and c does not", 70, ink, tHit + 0.2, tClear - 0.2)
+  caption(t, "views", sayB, 70, muted, tY + 1.2, tSum + 1.6)
+  caption(t, "own", "d is a new array, with a memory of its own", 70, ink, tSum + 2.0, tWrite + 0.1)
+  caption(t, "wrote", "b is a view: a has the 99 too, and d does not", 70, ink, tHit + 0.2, tClear - 0.2)
   caption(t, "eigen", "eigenvectors v: two directions that only stretch", 396, ink, tTri + 6.9, tTriEnd - 0.3)
   caption(t, "eigenw", "eigenvalues w: by how much, " & formatFloat(factor[0], ffDecimal, 2) & " and " & formatFloat(factor[1], ffDecimal, 2), 424, gold, tTri + 7.4, tTriEnd - 0.3)
   for n, k in Ks:
@@ -784,8 +814,8 @@ proc draw(t: Time) =
   mandelbrot(t)
   caption(t, "water", "water: how much is in each cell", 436, muted, tSnow + 1.6, tLean + 0.1)
   caption(t, "lean", "the same array, leaned: six neighbours", 436, ink, tLean + 0.5, tFlow - 0.4)
-  caption(t, "gives", "air gives 0.05 to each neighbour", 436, ink, tFlow - 0.1, tFlow + 2.7)
-  caption(t, "keeps", "next to ice it stays: 0.60 + 3*0.05 = 0.75", 462, gold, tFlow + 0.9, tFlow + 2.7)
+  caption(t, "gives", "air gives " & short(given) & " to each neighbour", 436, ink, tFlow - 0.1, tFlow + 2.7)
+  caption(t, "keeps", "next to ice it stays: " & Damp & " + 3*" & short(given) & " = " & short(start + 3 * given), 462, gold, tFlow + 0.9, tFlow + 2.7)
   caption(t, "freezes", "at 1.00 water is ice", 436, ink, tFlow + 3.0, tGrow + 0.4)
   snowScene(t)
   airToLogo(t)
@@ -793,6 +823,7 @@ proc draw(t: Time) =
   name(t)
   callToAction(t)
   flakes(t)
+  pile(t)
 
 # ------------------------------------------------------------------ sound: every note is something that lands
 func note(d: int): float = 261.63 * pow(2.0, ([0, 2, 4, 7, 9][d mod 5] + 12 * (d div 5)).float / 12)
@@ -831,7 +862,7 @@ chime(tSnow + 1.9, note(9), gain = 0.08)
 for (at, d) in [(tLean + 0.5, 3), (tLean + 1.3, 6)]: chime(at, note(d), gain = 0.07)
 for k in 0 .. 3:                 # the drops land, and at the fourth step the water freezes
   for i in 0 .. 2: chime(tFlow + Slow[k] + (if k == 0: 1.2 else: 0.6) + 0.07 * i.float, note(5 + k + i), durMs = 400, pan = 0.3 * i.float - 0.3, gain = 0.05)
-for d in [7, 9, 11]: chime(tFlow + Slow[3] + 0.88, note(d), gain = 0.07)
+for d in [7, 9, 11]: chime(tFlow + Slow[min(freezes, 4) - 1] + 0.88, note(d), gain = 0.07)
 for i in 0 ..< 12: chime(tGrow + (tGrown - tGrow) * pow(i / 12, 0.8), note(2 + i), durMs = 450, pan = 0.25 * sin(i.float), gain = 0.04)
 for d in [7, 10, 12]: chime(tGrown + 0.3, note(d), durMs = 1800, gain = 0.06)
 riser(tFour, lead = 1.2)
@@ -839,5 +870,4 @@ for q in 0 .. 3: chime(tFour + 0.1 + 0.4 * Turn[q].float, note([5, 10, 7, 9][q])
 keys(prompt, tPrompt, 26)
 chime(tPrompt + prompt.len / 26 + 0.15, note(9), gain = 0.07)
 for d in [5, 7, 9, 10]: chime(tName + 0.75, note(d), durMs = 2600, gain = 0.06)
-
 film(seconds = tEnd, draw)
