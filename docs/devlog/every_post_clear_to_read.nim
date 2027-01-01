@@ -1,5 +1,5 @@
-## devlog: 31 Dec 2026 14:30 tool.26 | Every post, rewritten to be clear | Many sentences of this devlog could not be understood by somebody who had not done the work. AI agents have rewritten all its posts but one, and checked them. This is why, how, and what an evaluation says of the result.
-## kind: tooling
+## devlog: 31 Dec 2026 14:30 prose.1 | Every post, rewritten to be clear | Many sentences of this devlog could not be understood by somebody who had not done the work. AI agents have rewritten all its posts but one, and checked them. This is why, how, and what an evaluation says of the result.
+## kind: prose
 import std/[json, math, sequtils, strformat, strutils, tables]
 import nimib
 import narry

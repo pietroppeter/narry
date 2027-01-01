@@ -36,7 +36,7 @@ func times(n: int, what: string): string = $n & " " & what & (if n == 1: "" else
 block:
   type Row = object
     group, what: string
-    all, research, plan, build, tooling, performance, side, release: int
+    all, research, plan, build, tooling, performance, prose, side, release: int
   func add(r: var Row, kind: string) =
     case kind
     of "research": inc r.research
@@ -44,6 +44,7 @@ block:
     of "build": inc r.build
     of "tooling": inc r.tooling
     of "performance": inc r.performance
+    of "prose": inc r.prose
     of "side": inc r.side
     of "release": inc r.release
     else: raiseAssert "a kind without a column: " & kind
@@ -66,10 +67,10 @@ block:
 {times(posts.len, "post")} in {times(days.len, "day")} of writing. The busiest day has {(var most = 0; (for d in days: most = max(most, d.all)); most)}.
 """
   let t = tabella(rows & days & @[total], rownameCol = "what", groupnameCol = "group"):
-    optHorizontalPadding 0.6
-    tabOptions(columnLabelsFontSize = "80%")
-    colsWidth {"what": "24%", "all": "7%", "research": "14%", "plan": "8%", "build": "9%", "tooling": "12%", "performance": "8%", "side": "7%", "release": "11%"}
-    colsLabel {"performance": "perf."}
+    optHorizontalPadding 0.4
+    tabOptions(columnLabelsFontSize = "75%")
+    colsWidth {"what": "23%", "all": "8%", "research": "15%", "plan": "8%", "build": "9%", "tooling": "7%", "performance": "8%", "prose": "9%", "side": "7%", "release": "6%"}
+    colsLabel {"tooling": "tool", "performance": "perf", "release": "rel."}
     fmtMarkdown "what"
     subZero zeroText = "·"
     optCssTheme()
