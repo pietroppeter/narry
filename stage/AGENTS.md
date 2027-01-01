@@ -105,7 +105,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
 - **A finished post is rewritten to be clear before it is published** (Pietro, 30 December 2026). You write the draft; a new agent rewrites it with the guidelines, the code and the data at hand, and leaves alone every sentence that is already clear; a second
   new agent checks each statement against its source; a third, who gets only the words of the page, says what the page is for, how its main picture or number was made and what the library does in it; a fourth lists the sentences it cannot follow. What they miss is repaired. Follow the skills `.claude/skills/clear-post/` and `.claude/skills/fresh-reader/`. These are the only
   agents you start without being asked.
-- **Every post has its content as plain Markdown too**, `docs/devlog/data/<the notebook's name>/content.md`: what the post says, in at most 500 words, for agents and for whoever rewrites it. The site serves it beside the post as `index.md`, so its links are whole addresses; CI fails for a post without one.
+- **Every post has its content as plain Markdown too**, `docs/devlog/data/<the notebook's name>/content.md`: what the post says, in at most 500 words, for agents and for whoever rewrites it. The site serves it beside the post as `index.md`, and shows it in a fold of the footer, so its links are whole addresses; CI fails for a post without one.
 - Lead with the findings. Readable on a phone in ten to fifteen minutes; long listings go in `nbFold`. End with `## What this changes for the
   library` and `## Sources`.
 - Explain each concept from scratch, with a small example that runs on the page. A post about code shows the code, and why it is built that way.

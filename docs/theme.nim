@@ -629,6 +629,9 @@ body > footer p { margin: 0 0 .5rem; }
 body > footer a { color: var(--muted); }
 /* the notebook that made the page, folded at its foot */
 body > footer details.source { margin-top: .8rem; color: var(--ink); }
+body > footer details.twin { margin-top: .8rem; color: var(--ink); }
+body > footer details.twin > summary { color: var(--muted); font-size: .86rem; }
+body > footer details.twin pre > code { white-space: pre-wrap; overflow-wrap: anywhere; }
 body > footer details.source > summary { color: var(--muted); font-size: .86rem; }
 /* everything else a page was built with: one fold, a fold per file inside */
 body > footer details.built { margin-top: .8rem; color: var(--ink); }

@@ -725,6 +725,7 @@ page; the page *How agents build narry* explains the work for people. It is adap
   80,000 characters (an agent's fetch tool drops the end of a longer one: split it, a module by
   section), when a page is not in `llms.txt`, or when a page does not name `llms.txt` and its
   Markdown twin in its head (`usePage` does it; `markdown = "index.md"` names a twin).
+  The footer shows the twin to people too: whole, in a fold, on a post, and as a link on another page.
 - Something not meant for users is not exported, or lives in a module whose doc comment says
   it is internal. A module whose doc comment starts with `Internal:` is left out of the
   Reference and of the check. A name of it that a program may use is exported again by name
