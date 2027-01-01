@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Why arrays?
 
+```yaml
+did:
+  - {kind: found, part: guide, what: "In Nim, speed is not the reason for an array: do not sell it"}
+  - {kind: open, part: cpu, what: "Another way to store numbers in JavaScript, not timed yet"}
+```
+
 ## Point
 
 In Python the usual reasons for an array, speed and memory, hold. In Nim they mostly do not, because a `seq[float]` is already one block and its loop is compiled. There an array is for four other things: a shape that is always a rectangle, one operation for the whole array, parts without a copy, and numbers that other code accepts.

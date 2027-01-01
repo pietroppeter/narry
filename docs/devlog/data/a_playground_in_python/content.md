@@ -1,6 +1,13 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A playground in Python
 
+```yaml
+did:
+  - {kind: added, part: guide, what: "The page Playground: seven Python programs to change and run"}
+  - {kind: rule, part: rules, what: "A page that runs Python does it in a worker"}
+  - {kind: open, part: python, what: "No public way to give an array's numbers as bytes"}
+```
+
 ## Point
 
 A figure with seven short Python programs that use narry, which the reader changes and runs in the page. It also has a page of its own, the Playground. Python is Pyodide, and narry is compiled for it: everything runs on the reader's device.

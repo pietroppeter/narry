@@ -436,6 +436,13 @@ jobs:
       - name: The human decisions
         run: nim r --hints:off tools/humandecisions.nim --check
 
+      # the list of narry's parts (docs/data/parts.json) and the code agree, and the calls that the page Architecture follows still take the
+      # same way (ten seconds, to compile the two)
+      - name: The parts of narry
+        run: |
+          nim r --hints:off tools/parts.nim
+          nim r --hints:off --path:src tools/calls.nim
+
       - name: No HTML, styles or colours in the pages
         run: nim r tools/drift.nim --fail --allow:docs/theme.nim --allow:docs/blocks.nim docs/
 

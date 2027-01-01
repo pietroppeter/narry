@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # narry 0.1, a Christmas release
 
+```yaml
+did:
+  - {kind: added, part: entry, what: "Release 0.1: 185 names of the standard, three backends"}
+```
+
 ## Point
 
 The first release of narry, an array library for Nim that follows the Python array API standard. The post speaks from 25 December 2026, the day 0.1.0, 0.1.1 and 0.1.2 came out, and is about 0.1.2. The library was then called nimarray. It is an experiment: for real work in Nim, the post recommends Arraymancer.

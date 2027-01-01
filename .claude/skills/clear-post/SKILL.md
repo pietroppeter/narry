@@ -58,6 +58,9 @@ The reader is a programmer who knows NumPy, not this project, and reads once, on
 >    - Blocks only: no HTML, no colours. Plain English, no em-dash.
 >    - The post may become a quarter longer, not more. Explain a term once, at its first use on the page.
 > 4. Write `docs/devlog/data/NAME/content.md` from the finished text: at most 500 words, plain Markdown, no style. First line: `<!-- What this post says, in short, for agents and for whoever rewrites it. -->`. Then `# Title`, `## Point`, `## Facts` (with reasons, units, and which way is better), `## Terms`, `## Not known`, `## Links`. The site serves it beside the post, so a link is a whole address (`https://pietroppeter.github.io/narry/devlog/SLUG/`), never `../`.
+<!-- >>> only narry -->
+>    Under the title goes the block `did` (`AGENTS.md`, *A devlog post*): what the post brought, one to four lines, with a part of `docs/data/parts.json` each.
+<!-- <<< only narry -->
 > 5. Build it: `nim r docs/devlog/NAME.nim`. Do not commit.
 >
 > Reply only with: errors of the original you corrected, each with old, new and source; headings you changed; words before and after.

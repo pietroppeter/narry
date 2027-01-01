@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # What narry took
 
+```yaml
+did:
+  - {kind: found, part: records, what: "97 hours, 108 threads, about 2,349 dollars at list price"}
+  - {kind: open, part: rules, what: "The working rules grew to 19,708 words, and should be shorter"}
+```
+
 ## Point
 
 Building narry took 97 hours, 108 threads of Claude and tokens worth about $2,349 at list price, from 23 December to 27 December 2026, 19:40 UTC. It was about twice the lines we had guessed, in fewer days of work.

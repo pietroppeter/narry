@@ -1,6 +1,14 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # How fast is narry?
 
+```yaml
+did:
+  - {kind: added, part: bench, what: "Fourteen whole programs, timed on every way to run narry"}
+  - {kind: found, part: cpu, what: "Sorting takes 9 times NumPy's time in the cloud, because it moves one number at a time"}
+  - {kind: found, part: python, what: "A call from Python costs a few microseconds, so small arrays are slow"}
+  - {kind: found, part: gpu, what: "A large matrix product is ten times faster on a Mac's GPU than on its processor"}
+```
+
 ## Point
 
 Compiled with Nim, narry takes 1.2 to 1.4 times NumPy's time. We timed fourteen programs every way narry runs, on two machines (27 December 2026, commit 9e19f34b). NumPy ran on one thread.
