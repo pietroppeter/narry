@@ -66,7 +66,7 @@ The [user guide](https://pietroppeter.github.io/narry/guide/) goes on from here.
 
 **Follow the work**
 
-- [Devlog](https://pietroppeter.github.io/narry/devlog/): Every step, explained: research, the library itself, tooling, performance and side quests.
+- [Devlog](https://pietroppeter.github.io/narry/devlog/): Every step, explained: research, the library itself, tooling, performance, prose and side quests.
 - [Changelog](https://pietroppeter.github.io/narry/changelog/): Every change to narry, release by release: what is new for a program, and every pull request, with a search.
 - [Roadmap](https://pietroppeter.github.io/narry/roadmap/): The phases, their steps, who is working on each and when each is done.
 - [Ideas](https://pietroppeter.github.io/narry/ideas/): What we could do and have not started, for the library, for fun and for this site: where each idea comes from, and what speaks for it and against it.
