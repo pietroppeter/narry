@@ -47,7 +47,7 @@ const toKnow = """
 - `/` on integers gives `float64`. `sqrt`, `exp` and the like take floats only: `astype` first.
 - A function of your own that takes one number (or two, or three): `vectorize(f, x, y)`. It costs what a loop costs, so use it for a formula with
   an `if` or a `while` in it, instead of taking the numbers out. Operators are faster for plain arithmetic.
-- Several arrays go in a list, `concat([a, b])`, `meshgrid([x, y])`. Several answers come back as
+- Several arrays go in a list, `concat([a, b])`, `stack([a, b])`; `meshgrid(x, y)` takes two or three as they are. Several answers come back as
   a seq (`meshgrid`, `unstack`, `broadcastArrays`, `nonzero`) or as a tuple with names:
   `uniqueCounts(x).counts`, `uniqueAll(x).inverseIndices`.
 - The brackets are Nim's: `a[1..2]` includes both ends, `^1` is the last, `_` is a whole axis
@@ -61,6 +61,7 @@ const toKnow = """
 - `diagonal(a)` is a view that can be written, where NumPy's is read-only: `diagonal(a) += 1` changes `a`
   (NumPy's `np.fill_diagonal(a, 0)` is `diagonal(a)[_] = 0`). `vectorNorm` and `matrixNorm` are NumPy's
   `linalg.vector_norm` and `linalg.matrix_norm`, with `ord = inf` for the largest; there is no `norm` that guesses which.
+- To save an array as a picture, a pixel for each number: `import narry/picture`, then `savePicture("a.png", a)`; `picture(a)` gives the bytes of the PNG without a file.
 - `echo a` prints an array. On Nimony `echo` needs `import std/syncio`, and code that computes
   goes in a procedure marked `{.raises: ArrayError.}`, called inside a `try` (the user guide
   has the program).

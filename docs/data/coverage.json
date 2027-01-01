@@ -674,7 +674,7 @@
    "accuracy": "",
    "numpy": true,
    "status": "done",
-   "note": "The arrays in a list, `meshgrid([x, y])`, and a seq back: new arrays, as NumPy's. `indexing` is `\"xy\"` or `\"ij\"`. On both backends, with the referee's cases on the three targets."
+   "note": "Two or three arrays one after the other, `meshgrid(x, y)`, or any number in a list, `meshgrid([x, y])`, and a seq back: new arrays, as NumPy's. `indexing` is `\"xy\"` or `\"ij\"`. On both backends, with the referee's cases on the three targets."
   },
   {
    "name": "ones",

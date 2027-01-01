@@ -1638,22 +1638,8 @@ proc triu*(x: Array; k: int = 0): Array {.canFail.} =
   ## ```
   result = triangle(x, k, false)
 
-proc meshgrid*(arrays: openArray[Array]; indexing: string = "xy"): seq[Array] {.canFail.} =
-  ## The coordinates of every point of a grid, one array for each axis: the standard's
-  ## `meshgrid`. From the places along x and along y it gives the x and the y of each point.
-  ## With `"xy"` the first array runs along the columns, as x does in a picture; with `"ij"`
-  ## the first runs along the rows, as an index does. Each answer is a new array. A formula
-  ## often needs no grid: `x[newaxis, _]` and `y[_, newaxis]` broadcast, and hold less.
-  ##
-  ## ```nim
-  ## let grid = meshgrid([asarray([1, 2, 3]), asarray([10, 20])])
-  ## echo grid[0], " ", grid[1]
-  ## echo grid[0] + grid[1]
-  ## ```
-  ## ```text
-  ## [[1, 2, 3], [1, 2, 3]] [[10, 10, 10], [20, 20, 20]]
-  ## [[11, 12, 13], [21, 22, 23]]
-  ## ```
+proc gridOf(arrays: openArray[Array]; indexing: string): seq[Array] {.canFail.} =
+  # what every `meshgrid` does
   if indexing != "xy" and indexing != "ij":
     fail("indexing is \"xy\" or \"ij\", not \"" & indexing & "\"")
   let n = arrays.len
@@ -1675,6 +1661,33 @@ proc meshgrid*(arrays: openArray[Array]; indexing: string = "xy"): seq[Array] {.
       a = a + 1
     result.add copy(broadcastTo(reshape(arrays[k], one), full))
     k = k + 1
+
+proc meshgrid*(x, y: Array; indexing: string = "xy"): seq[Array] {.canFail.} =
+  ## The coordinates of every point of a grid, one array for each axis: the standard's
+  ## `meshgrid`. From the places along x and along y it gives the x and the y of each point.
+  ## Three axes are `meshgrid(x, y, z)`, and any number of them go in a list, `meshgrid([x, y])`.
+  ## With `"xy"` the first array runs along the columns, as x does in a picture; with `"ij"`
+  ## the first runs along the rows, as an index does. Each answer is a new array. A formula
+  ## often needs no grid: `x[newaxis, _]` and `y[_, newaxis]` broadcast, and hold less.
+  ##
+  ## ```nim
+  ## let grid = meshgrid(asarray([1, 2, 3]), asarray([10, 20]))
+  ## echo grid[0], " ", grid[1]
+  ## echo grid[0] + grid[1]
+  ## ```
+  ## ```text
+  ## [[1, 2, 3], [1, 2, 3]] [[10, 10, 10], [20, 20, 20]]
+  ## [[11, 12, 13], [21, 22, 23]]
+  ## ```
+  result = gridOf([x, y], indexing)
+
+proc meshgrid*(x, y, z: Array; indexing: string = "xy"): seq[Array] {.canFail.} =
+  ## The same for the points of a space with three axes.
+  result = gridOf([x, y, z], indexing)
+
+proc meshgrid*(arrays: openArray[Array]; indexing: string = "xy"): seq[Array] {.canFail.} =
+  ## The same for a list of arrays, of any length.
+  result = gridOf(arrays, indexing)
 
 # ---- Back to Nim
 

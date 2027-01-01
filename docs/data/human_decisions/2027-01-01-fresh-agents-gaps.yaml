@@ -1,0 +1,27 @@
+# What four agents that knew nothing of narry were stopped by.
+- at: 2027-01-01 20:43
+  phase: 7
+  about: functions
+  context: "Four agents that had never seen narry wrote a page with it. They had no function to save an array as a picture, found no README in the installed package, and one typed meshgrid(x, y), which did not compile. The agents proposed a fix for each, for version 0.3.2."
+  decision: "All three are fixed for 0.3.2. He sees the name of the picture function, and how it is used, before it goes in."
+  kind: grant
+  weight: ok
+  record: 0149
+  source: 7muCVyFTgzZBGaWuUKHVxB
+- at: 2027-01-01 20:53
+  phase: 7
+  about: posts
+  context: "The three fixes for version 0.3.2 came out of an experiment with four agents that had never seen narry."
+  decision: "A devlog post tells where the fixes come from, and links a couple of the pages that the agents made, committed with their HTML as it is."
+  kind: start
+  weight: own
+  source: 7muCVyFTgzZBGaWuUKHVxB
+- at: 2027-01-01 21:19
+  phase: 7
+  about: functions
+  context: "Saving an array as a picture: savePicture(path, a) and picture(a) in a module imported apart, with the colours as a list. He saw four examples and their pictures. And two of the agents' pages, in narry-media so that they do not weigh on who installs narry."
+  decision: "Both as proposed."
+  kind: grant
+  weight: ok
+  record: 0150
+  source: 7muCVyFTgzZBGaWuUKHVxB

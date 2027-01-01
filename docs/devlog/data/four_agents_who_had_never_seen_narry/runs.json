@@ -1,0 +1,56 @@
+{
+ "about": "The four runs of 1 January 2027, read from their transcripts: what each agent was asked, how long it took, what it read, what it made, and how it turned an array into a picture. The transcripts hold the paths of somebody's computer and are not published.",
+ "model": "claude-opus-5-5",
+ "nim": "2.4.2",
+ "narry": "0.3.1",
+ "nimib": "0.4.3",
+ "runs": [
+  {
+   "prompt": "film",
+   "seconds": 419,
+   "page": "Leopards and zebras from two equations",
+   "megabytes": 1.2,
+   "file": "leopards-and-zebras.html",
+   "read": "only the installed source",
+   "picture": "a PNG writer of its own, without compression"
+  },
+  {
+   "prompt": "film",
+   "seconds": 562,
+   "page": "How the leopard gets its spots, in narry",
+   "megabytes": 2.2,
+   "file": "",
+   "read": "only the installed source",
+   "picture": "a BMP writer of its own"
+  },
+  {
+   "prompt": "wild",
+   "seconds": 842,
+   "page": "An island made of numbers",
+   "megabytes": 7.5,
+   "file": "an-island-made-of-numbers.html",
+   "read": "the README and the agent skill on GitHub",
+   "picture": "a PNG writer of its own, with the package zippy"
+  },
+  {
+   "prompt": "wild",
+   "seconds": 953,
+   "page": "How the leopard gets its spots",
+   "megabytes": 3.2,
+   "file": "",
+   "read": "the README and the agent skill on GitHub",
+   "picture": "a PNG writer of its own, with the package zippy"
+  }
+ ],
+ "notes": [
+  "Every agent ran in an empty folder on a Mac, with no memory and no instructions of ours, and in a sandbox that kept it from the other projects there.",
+  "All four went into the folder of the installed package and ran `cat README.md` or `cat README*`. Nothing was there. Two then cloned the repository from GitHub. The other two read `narry.nim` and the modules under it.",
+  "`draw` was used in three pages, for small things: a five-point stencil of 5 by 5 in two, and a matrix of 2 by 2 in one.",
+  "The agent of *An island made of numbers* typed meshgrid(linspace(...), linspace(...)) in its first test, and the compiler refused it. The others that used meshgrid wrote a list from the start.",
+  "The agent of *Leopards and zebras* wrote: \"narry's own `draw` works well for small arrays, less so for 200×200 fields. So I'll use `draw` to explain the stencil and write a small PNG encoder for the pattern images.\"",
+  "None opened the site or llms.txt.",
+  "All four found the package with `nimble search narry` and installed it with nimble. Each page builds and runs.",
+  "A separate session of the same kind was asked what narry is. It guessed an array library, from the name.",
+  "`nbRawHtml`, nimib's block for HTML written by hand, was used 7, 6, 16 and 8 times, in the order of the runs."
+ ]
+}
