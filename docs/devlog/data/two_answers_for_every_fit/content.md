@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Two answers for every fit
 
+```yaml
+did:
+  - {kind: added, part: referee, what: "Two answers for each fit: where scikit-learn stopped, and the lowest point"}
+```
+
 ## Point
 
 A logistic regression written with narry will be compared with scikit-learn's. scikit-learn stops before the lowest point of the loss, so its coefficients alone would make a better fit look wrong. The files therefore keep two answers for each fit: where scikit-learn stopped, and the lowest point.

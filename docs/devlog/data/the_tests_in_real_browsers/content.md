@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The tests in real browsers
 
+```yaml
+did:
+  - {kind: added, part: ci, what: "The tests run in Chrome, Firefox and Safari on every pull request"}
+```
+
 ## Point
 
 narry's JavaScript is meant for web pages, and its tests ran only in Node, which is not a browser. Now the whole suite runs in Chrome, Firefox and Safari on every pull request, and passes. The step also asked again, in browsers, which kind of JavaScript array should hold narry's numbers, and kept the ordinary one.

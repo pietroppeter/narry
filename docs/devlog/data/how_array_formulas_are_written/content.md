@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # How array formulas are written
 
+```yaml
+did:
+  - {kind: added, part: referee, what: "34 real formulas typed with narry, compared with NumPy"}
+  - {kind: added, part: typed, what: "The matrix product is written ∙, and the transpose x.T"}
+```
+
 ## Point
 
 narry is an array library for Nim. We compared what a user types for the same thing in nine libraries, counted what scikit-learn and SciPy write, and typed 34 real formulas. The findings confirmed narry's brackets and led Pietro to choose `∙` for the matrix product.

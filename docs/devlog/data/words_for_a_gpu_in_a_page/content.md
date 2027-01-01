@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Words for a GPU in a page
 
+```yaml
+did:
+  - {kind: found, part: beyond, what: "The word for waiting for an array while a page goes on is fetch, after reading nine libraries"}
+```
+
 ## Point
 
 In a web page the numbers of an array on the GPU can be waited for while the page goes on. narry's word for that was `await arrive(y)`. We read what nine libraries on the web call it, tried three candidates, recommended `fetch`, and Pietro chose it.

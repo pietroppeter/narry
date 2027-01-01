@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # How NumPy started
 
+```yaml
+did:
+  - {kind: found, part: posts, what: "Python had two arrays that could not be used together until Travis Oliphant joined them in NumPy"}
+```
+
 ## Point
 
 Python had one array, Numeric, then two that could not be used together, Numeric and numarray, then one again, NumPy, because Travis Oliphant spent about a year and a half joining them.

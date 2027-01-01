@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The reference CPU backend
 
+```yaml
+did:
+  - {kind: added, part: cpu, what: "The CPU backend: shared numbers, views that copy nothing, and a loop chosen once for each call"}
+```
+
 ## Point
 
 On 24 December 2026 a real CPU backend replaced narry's toy one. An array is a shape, strides and an offset over a shared buffer of numbers, so views copy nothing, and a loop is chosen once per call and not once per number.

@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # An open set of backends
 
+```yaml
+did:
+  - {kind: added, part: requests, what: "A program can add a backend of its own when it is built"}
+  - {kind: added, part: tests, what: "tally, a backend that lives outside the library"}
+```
+
 ## Point
 
 A program can add a backend of its own when it is built, and narry calls it as directly as `cpu` and `tape`. A macro writes the branches from a list. True of 24 December 2026.

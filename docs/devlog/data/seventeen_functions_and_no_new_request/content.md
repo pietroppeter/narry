@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Seventeen functions and no new request
 
+```yaml
+did:
+  - {kind: added, part: functions, what: "Seventeen functions to make, rearrange and search arrays and to treat them as sets"}
+  - {kind: fixed, part: cpu, what: "Joined arrays lie in memory in NumPy's order"}
+```
+
 ## Point
 
 narry has seventeen more functions of the Array API standard, for making, rearranging, searching arrays and treating them as sets. All are written with requests the backends already answered, so no backend changed its list. A mistake in the memory order of joined arrays was found and corrected. True of 25 December 2026.

@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Healing a picture
 
+```yaml
+did:
+  - {kind: found, part: posts, what: "A missing pixel filled with the mean of its neighbours brings back what changes slowly, and blurs edges"}
+```
+
 ## Point
 
 A missing pixel can be filled with the mean of its neighbours, again and again. With nine pixels in ten lost, most of a drawn picture comes back, blurred. A mean restores what changes slowly, not edges or stripes.

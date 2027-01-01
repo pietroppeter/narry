@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # More of narry in Python
 
+```yaml
+did:
+  - {kind: added, part: python, what: "Random numbers, drawings, and solvers for triangles in the Python package"}
+  - {kind: fixed, part: solvers, what: "A triangle with a zero on its diagonal gives the error of the numbers, not of a wrong call"}
+```
+
 ## Point
 
 Before its first release, narry's Python package gets what narry has beyond the Array API standard, because Pietro decided that everything useful goes in (decision 0130). This is the first half: random numbers, drawings, solvers for triangles and small tools. Arrays on a GPU come next.

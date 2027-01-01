@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Which tools should be in Nim
 
+```yaml
+did:
+  - {kind: rule, part: rules, what: "A tool is written in Nim, unless it needs something that Nim cannot reach"}
+```
+
 ## Point
 
 narry has 56 tools in `tools/`, 18 of them in Python. Ten of those need Python, and eight were only convenient. The rule from now on: a tool is written in Nim, unless it needs something that Nim cannot reach. Pietro said yes to it.

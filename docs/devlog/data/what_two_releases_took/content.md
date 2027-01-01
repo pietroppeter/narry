@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # What two releases took
 
+```yaml
+did:
+  - {kind: added, part: records, what: "What the first two releases took, in time, threads and tokens"}
+```
+
 ## Point
 
 From the first message (23 December 2026, 18:43 UTC) to the eve of narry 0.2.0 (26 December, 09:05 UTC), the project took 62 hours, 87 threads of Claude and tokens worth about $1,709 at list price.

@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Milestone M4, and a look back at using the library
 
+```yaml
+did:
+  - {kind: found, part: typed, what: "Two pieces of scikit-learn and SciPy needed no change in the library, and showed six awkward lines"}
+```
+
 ## Point
 
 M4 is reached: a logistic regression in scikit-learn's style and SciPy's `scipy.optimize.elementwise`, both written with narry, give the originals' answers. No function was missing and no number was wrong. What the phase found is how the library feels to use: six awkward lines, all in the first minutes of a program.

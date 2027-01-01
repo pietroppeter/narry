@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The Game of Life on a GPU
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "The Game of Life as one small function on a GPU, on boards of a million cells"}
+```
+
 ## Point
 
 On a GPU the game is one small function, called for every cell at once. It needs two boards: one is read, the other written. The GPU lets a page play boards that were too large to move. A processor can do the same, more slowly.

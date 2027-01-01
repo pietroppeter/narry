@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Making 42 side quests say what they are about
 
+```yaml
+did:
+  - {kind: fixed, part: posts, what: "Fifteen side quests have a clearer title, and eight articles say sooner what they are about"}
+  - {kind: rule, part: rules, what: "A reader says what a page shows from its title and opening alone"}
+```
+
 ## Point
 
 A title and the first lines must say what an article shows, and what narry does in it. Pietro went through the titles and pictures of the 42 side quests before narry is announced. Fifteen titles are new, and eight articles began with something else than the point. An earlier check had read whole pages and found answers missing in all eight, but the repair did not put the point first. Now that reader answers first from the title and the opening.

@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # What a first build costs
 
+```yaml
+did:
+  - {kind: faster, part: cpu, what: "A first release build takes 16 seconds in place of 41, with the loops in nine files"}
+  - {kind: added, part: library-c, what: "The CPU backend as a static library with a C interface"}
+```
+
 ## Point
 
 The first release build of a five line program went from 41 to 16 seconds on four cores, by splitting one large C file into nine. narry's CPU backend can now also be a static library with a C interface: linked to it, the first build takes 2.3 seconds. (25 December 2026.)

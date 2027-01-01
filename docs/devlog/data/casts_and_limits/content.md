@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Casts, limits, and one way to print a float
 
+```yaml
+did:
+  - {kind: added, part: functions, what: "astype, finfo, iinfo, resultType, and what the library says of itself"}
+  - {kind: added, part: tools, what: "An array prints the same text on Nim 2, Nimony and JavaScript"}
+```
+
 ## Point
 
 This step gives narry casts between dtypes, the limits of a dtype, the dtype that several become together, sums in another dtype, and functions with which the library describes itself. An array now prints the same text on Nim 2, Nimony and JavaScript.

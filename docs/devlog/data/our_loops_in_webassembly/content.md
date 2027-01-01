@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Our loops in WebAssembly
 
+```yaml
+did:
+  - {kind: found, part: cpu, what: "Compiled to WebAssembly the CPU backend is right and much faster in a page, but memory there is freed too late"}
+```
+
 ## Point
 
 narry's own CPU backend, compiled to WebAssembly and called from JavaScript, gives NumPy's answers on all but one compared call and is much faster than the JavaScript of today. But arrays that live in WebAssembly are freed too late, and a long loop runs out of memory. So the proposal: no new backend, and a page's CPU backend carries two loops, the matrix product and the sort, copying the numbers in and out.

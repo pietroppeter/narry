@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Many searches at once
 
+```yaml
+did:
+  - {kind: added, part: examples, what: "SciPy's findRoot, findMinimum, bracketRoot and bracketMinimum, for many problems at once, with SciPy's bits on C"}
+```
+
 ## Point
 
 `examples/scipy/elementwise.nim` is a port of SciPy's `find_root`, `find_minimum`, `bracket_root` and `bracket_minimum`, written with what a user of narry has. Each solves a separate problem for every item of an array. With Nim 2 compiled to C, every bit is SciPy's. The library lacked nothing it needed.

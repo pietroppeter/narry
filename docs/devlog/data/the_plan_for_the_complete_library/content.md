@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The plan for the complete library
 
+```yaml
+did:
+  - {kind: found, part: python, what: "A first version of the Python package passes all 770 of scikit-learn's own tests for other arrays"}
+```
+
 ## Point
 
 The plan of 26 December 2026 for phase 6, the last before narry is announced: one release of the whole library, for Nim and for Python. The Python package, which looked like the largest part, already passes scikit-learn's own tests. The plan says what must come before the announcement and what can wait.

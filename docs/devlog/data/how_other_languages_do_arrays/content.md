@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # How other languages do arrays
 
+```yaml
+did:
+  - {kind: found, part: requests, what: "Thirteen array ecosystems compared: narry takes a small checked interface, functions on views and a plain reference implementation"}
+```
+
 ## Point
 
 narry is an array library for Nim, not written yet that day. We read 13 array ecosystems outside Python and asked each where the array lives, how a new one plugs in, whether the rank is in the type, the order in memory, and whether it computes at once. narry takes a small checked interface, functions on views, an eager reference implementation, and a question from Burn about choosing the backend.

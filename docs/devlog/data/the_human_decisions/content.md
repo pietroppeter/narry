@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The human decisions
 
+```yaml
+did:
+  - {kind: added, part: records, what: "A short record of what Pietro decides, apart from the decision records"}
+```
+
 ## Point
 
 narry, an array library for Nim, is written by coding agents, and one person, Pietro, decides. This step made a short record of what he decides, in YAML, apart from the decision records. It filled the record for phases 0 and 1, to try its classes on real decisions and see where they fail. The agent that wrote the post wrote and classed the entries. narry computes nothing here.

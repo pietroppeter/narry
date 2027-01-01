@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Not a number, a biography
 
+```yaml
+did:
+  - {kind: added, part: tests, what: "A NaN in every place where a loop could lose it"}
+  - {kind: found, part: posts, what: "Sorting, searching, some compilers and some GPUs go wrong when they meet a NaN"}
+```
+
 ## Point
 
 NaN, the result of 0/0, is the only float that is not equal to itself. That was a deliberate choice, so that a program could find it. Sorting, searching, some compilers and some GPUs still go wrong when they meet it.

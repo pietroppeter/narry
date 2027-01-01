@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # You cannot hear the shape of a drum
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "Two drums of different shapes with the same tones, computed on a grid"}
+```
+
 ## Point
 
 One cannot hear the shape of a drum: two different shapes can have all their tones in common. The post proves this on a grid, and computes the L-shaped drum of MATLAB's logo.

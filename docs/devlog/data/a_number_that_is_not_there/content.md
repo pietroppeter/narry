@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Three ways to say that a value is missing
 
+```yaml
+did:
+  - {kind: found, part: posts, what: "A masked array can be built outside narry in under forty lines, with numpy.ma's answers"}
+```
+
 ## Point
 
 An array has no empty places, so a missing value is a sentinel (a number that means "no number"), a NaN, or a mask beside the numbers. narry keeps missing values out of its array: in an array of floats a missing number is a NaN, and a masked array can be built outside the library.

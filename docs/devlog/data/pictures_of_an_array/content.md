@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Pictures of an array
 
+```yaml
+did:
+  - {kind: found, part: posts, what: "Five ways in which people draw an array's memory, and a picture that shows a stride as a jump"}
+```
+
 ## Point
 
 How people have drawn an array's memory, strides and broadcasting, and the same pictures made in Nim. The main one draws a stride as a jump between two tiles of memory, for every axis of any array, and the reader can press it. narry had no array yet, so the post has a toy array of its own.

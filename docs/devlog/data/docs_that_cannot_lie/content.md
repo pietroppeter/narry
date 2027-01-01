@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Docs that cannot lie
 
+```yaml
+did:
+  - {kind: added, part: guide, what: "The Reference, made from the source"}
+  - {kind: added, part: checks, what: "tools/apidoc.nim runs every example of the Reference"}
+```
+
 ## Point
 
 narry's API reference is made from the source by a tool, and CI runs every example in it. An example that does not print what it says fails the run, so the page cannot fall behind the code.

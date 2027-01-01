@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Milestone M2, and a look back at phase 1
 
+```yaml
+did:
+  - {kind: added, part: functions, what: "The formulas of a logistic regression give NumPy's values on the three targets"}
+  - {kind: rule, part: rules, what: "Five rules about how the work is planned and split"}
+```
+
 ## Point
 
 The formulas of a logistic regression, typed as a user types them, give NumPy's values on Nim, on Nimony and on JavaScript, and a seed gives NumPy's random numbers (24 December 2026). Phase 1 reached this milestone, but it was messy, and five rules follow from that. The split into phases holds.

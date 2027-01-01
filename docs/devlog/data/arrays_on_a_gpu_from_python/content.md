@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Arrays on a GPU, from Python
 
+```yaml
+did:
+  - {kind: added, part: python, what: "Arrays on a GPU from Python, with the extra narry[gpu], and scikit-learn computes there"}
+  - {kind: open, part: python, what: "NVIDIA's and AMD's cards are not tried"}
+```
+
 ## Point
 
 `ny.asarray(table, dtype=ny.float32, device="gpu")` puts an array on the GPU from Python, and scikit-learn computes there. It pays for products of large tables and for long formulas over millions of numbers, not for small arrays, nor for the logistic regression we timed.

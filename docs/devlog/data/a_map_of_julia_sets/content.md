@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A map of Julia sets, and how deep it goes
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "A map of Julia sets to explore, and a zoom that goes on after the digits of float32 end"}
+  - {kind: open, part: gpu, what: "A long loop that stops early cannot be one kernel of narry"}
+```
+
 ## Point
 
 Every point of the plane has a Julia set, and the Mandelbrot set is the map of which are in one piece. A zoom ends when the numbers run out of digits, but following one point with many digits and all others as small distances from it lets `float32` go far deeper.

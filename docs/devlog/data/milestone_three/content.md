@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Milestone M3, and a look back at phase 2
 
+```yaml
+did:
+  - {kind: added, part: functions, what: "183 of the 187 names of the standard's core, with NumPy's values"}
+```
+
 ## Point
 
 M3 is reached: narry has the core of the Array API standard, with NumPy's values on Nim, Nimony and JavaScript. Phase 2 kept its plan of 14 steps, in one night, and agents made most of the choices.

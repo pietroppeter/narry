@@ -1,6 +1,13 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A model that learns on a GPU
 
+```yaml
+did:
+  - {kind: faster, part: examples, what: "A logistic regression on a GPU waits once for each look at the loss: a large fit takes 80 ms in place of 320"}
+  - {kind: faster, part: gpu, what: "An array moves between GPU and processor straight from memory to memory"}
+  - {kind: fixed, part: examples, what: "In float32 the optimiser no longer stops early when the loss cannot tell a small step"}
+```
+
 ## Point
 
 narry's logistic regression ran on a GPU from the start, slowly, because its optimiser waited for a number from the GPU many times in each step. Now the table stays on the GPU, the optimiser is on the processor, and each look at the loss is one wait.

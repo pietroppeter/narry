@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Is Arraymancer slower than NumPy?
 
+```yaml
+did:
+  - {kind: found, part: arraymancer, what: "On one core Arraymancer keeps up with NumPy in most programs, and most of the time lost through narry was in narry's own code"}
+```
+
 ## Point
 
 Not by itself: on one core it keeps up with NumPy in most of our programs. The 1.6 times NumPy's time on narry's home page was the time of narry with Arraymancer inside, and most of that time was spent in narry's own code.

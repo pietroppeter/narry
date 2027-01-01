@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # narry for Python
 
+```yaml
+did:
+  - {kind: found, part: python, what: "scikit-learn fits a logistic regression on narry's arrays without a change"}
+```
+
 ## Point
 
 A try-out, not a release: scikit-learn 1.10 fits a logistic regression on narry's arrays without any change to scikit-learn. The post compares two ways to make the Python package, and recommends narry 0.1 for Nim now, then the C ABI step, then the Python package, and no packages for parts.

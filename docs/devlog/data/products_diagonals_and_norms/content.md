@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Products, diagonals and norms
 
+```yaml
+did:
+  - {kind: added, part: solvers, what: "diagonal, trace, outer, cross, matrixPower, vectorNorm and matrixNorm"}
+```
+
 ## Point
 
 narry has seven more functions of the standard's linalg extension, the ones that need no decomposition: `diagonal`, `trace`, `outer`, `cross`, `matrixPower`, `vectorNorm`, `matrixNorm`. `diagonal(A)` is a view that can be written: `diagonal(A) += 0.1` changes `A`. True of 25 December 2026.

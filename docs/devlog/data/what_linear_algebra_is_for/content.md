@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # What linear algebra and Fourier transforms are for
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "27 ideas for side quests, from what linear algebra and Fourier transforms are used for"}
+```
+
 ## Point
 
 Pietro found the plan for linear algebra short of playful side quests. This post looks at what linear algebra and Fourier transforms have been used for, by whom, and plans 27 new side quests from it. (26 December 2026.)

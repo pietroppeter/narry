@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The films move out
 
+```yaml
+did:
+  - {kind: fixed, part: posts, what: "The films are in a repository of their own, so whoever installs narry does not download them"}
+  - {kind: added, part: checks, what: "tools/media.nim keeps the list of the films"}
+```
+
 ## Point
 
 On 30 December 2026 a post for the Nim forum added 18 MB of films to what everybody downloads to install narry. The films moved to a repository of their own, narry-media, and the commit that had brought them was replaced.

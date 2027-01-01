@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Where arrays are used
 
+```yaml
+did:
+  - {kind: found, part: functions, what: "76 of NumPy's names are used by half of the array libraries read, which says what to build first"}
+```
+
 ## Point
 
 Before choosing narry's first functions, the post counts who in Python depends on NumPy, what they ask of it, what an array is in each field, and who accepts the Array API standard. narry itself does not run in it.

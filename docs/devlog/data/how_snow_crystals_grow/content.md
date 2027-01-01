@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # How snow crystals grow
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "Four models of snow crystals, and their history from 1611"}
+```
+
 ## Point
 
 Snow has six corners because the water molecules of ice sit in a lattice of hexagons. It has branches because a growing crystal dries the air around it, and a corner reaches into damper air than a flat side. The post tells the history from 1611 and grows crystals with four models written in narry.

@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Two ways from here
 
+```yaml
+did:
+  - {kind: added, part: records, what: "The plan to use the library on real programs before linear algebra"}
+```
+
 ## Point
 
 On 25 December 2026, after phase 2, either linear algebra or using the library could come next. We proposed to use it first: write a logistic regression in scikit-learn's style and a piece of SciPy, compare the answers, and list what was missing. Pietro chose it the same day ("using", decision 0066). The post gives both orders, the reasons, and the plan of the phase.

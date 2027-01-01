@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # What a backend brings
 
+```yaml
+did:
+  - {kind: found, part: requests, what: "Another array under scikit-learn brings 10 to 45 times on a GPU, and little on the same processor"}
+```
+
 ## Point
 
 scikit-learn and SciPy can compute on arrays that are not NumPy's. On a GPU that brings about 10 to 45 times for scikit-learn's own code; on the same processor it brings little, and can cost. narry's fit is slower than NumPy's mostly because of one product, which our own loop does badly. (25 December 2026.)

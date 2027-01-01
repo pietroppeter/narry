@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The first arrays
 
+```yaml
+did:
+  - {kind: found, part: posts, what: "The words of today's arrays come from Fortran and from Iverson's notation"}
+```
+
 ## Point
 
 The array has two beginnings. Fortran (1954 to 1956) said where an array is in memory. Iverson's notation (1962), later APL, said what an array means: a value on which one operation works whole. Most of today's words come from these two families.

@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Milestone M6, and a look back at the GPU
 
+```yaml
+did:
+  - {kind: added, part: gpu, what: "narry's tests pass on a GPU, and two models learn there with the processor's answers"}
+```
+
 ## Point
 
 M6 is reached: narry's test suite passes with its arrays on a GPU, on Linux and a Mac, and a logistic regression and a PCA learn there with the answers they give on the processor. A button lets a reader run that proof on their own GPU.

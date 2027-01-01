@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Milestone M8: a release that polishes
 
+```yaml
+did:
+  - {kind: added, part: entry, what: "narry 0.3.1 is ready, and tried on five systems"}
+```
+
 ## Point
 
 narry 0.3.1 is ready to be released (31 December 2026). It is small: most of the work went into the site, the checks and the tools. The post also looks back at this phase, phase 7, *A bit of polish*.

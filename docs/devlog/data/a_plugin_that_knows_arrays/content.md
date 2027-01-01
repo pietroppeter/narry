@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A Nimony plugin that knows arrays
 
+```yaml
+did:
+  - {kind: found, part: tools, what: "On Nimony a plugin can turn a long formula on arrays into one loop: twelve operations on a million floats become 8.3 times faster"}
+```
+
 ## Point
 
 Nimony, the new Nim compiler, can hand a module to a plugin, a program that rewrites its code. We wrote one that turns a long formula on narry's arrays into a single loop: twelve operations on a million floats become 8.3 times faster, and no bit of an answer changes.

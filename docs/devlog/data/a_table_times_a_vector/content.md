@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A table times a vector
 
+```yaml
+did:
+  - {kind: faster, part: cpu, what: "A tall table on its side times a vector takes NumPy's time in place of twelve times as much, with the same bits"}
+```
+
 ## Point
 
 A tall table on its side times a vector, `X.T ∙ g`, took twelve times NumPy's time and now takes the same time, with every bit of every answer as before. Fitting a model repeats this product. True of 25 December 2026.

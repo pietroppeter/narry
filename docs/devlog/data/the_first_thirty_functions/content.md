@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The first thirty functions
 
+```yaml
+did:
+  - {kind: added, part: functions, what: "The first 44 names, written once from fourteen requests"}
+  - {kind: added, part: cpu, what: "Floats are added in NumPy's order"}
+```
+
 ## Point
 
 On 24 December 2026 narry got 44 new names, most of them chosen by how many of 44 Python libraries use them, with what a logistic regression needs. They are written once, from fourteen basic requests that each backend answers. The hard part was to add floats in exactly NumPy's order.

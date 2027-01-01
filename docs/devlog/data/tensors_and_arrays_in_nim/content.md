@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Tensors and arrays in Nim: the state of things, and the people
 
+```yaml
+did:
+  - {kind: found, part: entry, what: "Nim has a good array, Arraymancer, and no interface that lets one function work on several arrays"}
+```
+
 ## Point
 
 Before writing narry, we read 23 repositories of Nim's array world, their git history and the forum threads where their authors explained themselves. Nim has a good array, Arraymancer. It has no interface that lets one function work on several arrays, and that is what narry is for.

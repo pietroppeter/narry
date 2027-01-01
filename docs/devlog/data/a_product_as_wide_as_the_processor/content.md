@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A product as wide as the processor
 
+```yaml
+did:
+  - {kind: faster, part: cpu, what: "The product of two large tables of floats uses the processor's wide registers and takes about a third of the time with AVX-512, with the same bits"}
+```
+
 ## Point
 
 The product of two large tables of floats now uses the processor's wide registers, chosen when the program starts. It takes about a third of the time it took with AVX-512 and about 0.6 of it with AVX2, and not one bit of an answer changed. True of 26 December 2026: a later step brought it to Nimony and to a Mac.

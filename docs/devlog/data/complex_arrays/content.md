@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Complex arrays
 
+```yaml
+did:
+  - {kind: added, part: words, what: "Arrays of complex64 and complex128, with NumPy's bits"}
+```
+
 ## Point
 
 narry has arrays of `complex64` and `complex128`, on Nim 2, on Nimony and in JavaScript. The arithmetic gives NumPy's bits, `real` and `imag` are views, and complex numbers have no order. 25 December 2026.

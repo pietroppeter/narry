@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The look, iterated
 
+```yaml
+did:
+  - {kind: added, part: site, what: "Tessere, the look of the site, chosen among four"}
+```
+
 ## Point
 
 The site of narry, an array library for Nim, started with a look called Abaco, made in one sitting. This post puts it beside three others, Telaio, Tessere and Millimetrata, so that Pietro can choose. On 24 December 2026 he chose Tessere, as it is (decision 0010).

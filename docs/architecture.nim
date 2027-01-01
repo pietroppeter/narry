@@ -244,8 +244,10 @@ The list is short, because no backend is at work. `solve` has taken the numbers 
 nbText: &"""
 ## What happened to each part
 
-Each post of the devlog has a short summary for agents, and since 1 January 2027 a summary starts with what the post brought: a kind (*added*, *fixed*, *faster*, *found*, *rule*, *open*), a part, and a line. So far {saying} of {posts.len} posts have one, so these lists are far from whole.
+Each post of the devlog says what it brought in a few lines. Here are the {brought.len} lines of {saying} posts, part by part, the newest first. A line tells what was true on the day of its post: what was *found* or left *open* then may have been done since.
 """
+
+const headings = [(dAdded, "Added"), (dFaster, "Made faster"), (dFixed, "Fixed"), (dFound, "Found out"), (dRule, "Rules"), (dOpen, "Left open that day")]
 
 for group in ["library", "backend", "base", "around", "way"]:
   for p in allParts:
@@ -254,7 +256,10 @@ for group in ["library", "backend", "base", "around", "way"]:
     let mine = brought.filterIt(it.did.part == id)
     if mine.len == 0: continue
     nbFold p["name"].getStr & " (" & $mine.len & ")":
-      nbText mine.mapIt("- **" & $it.did.kind & "**: " & it.did.what & " ([" & it.title & "](../devlog/" & it.slug & "/))").join("\n")
+      for (kind, heading) in headings:
+        let those = mine.filterIt(it.did.kind == kind)
+        if those.len == 0: continue
+        nbText "**" & heading & "**\n\n" & those.mapIt("- " & it.did.what & " ([" & it.title & "](../devlog/" & it.slug & "/))").join("\n")
 
 nbText: """
 ## Where the rest is

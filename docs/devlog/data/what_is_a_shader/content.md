@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # What is a shader?
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "The same picture drawn by narry and by a shader, and what differs in the order of the work"}
+```
+
 ## Point
 
 A shader is a small function that is told where one pixel is and answers its colour. The GPU calls it for many pixels at once. The same formula, `sin(9.0 * x)`, draws the same picture in narry and in a shader. What differs is the order of the work.

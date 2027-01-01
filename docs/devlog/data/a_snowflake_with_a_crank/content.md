@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Growing a snowflake on a Playdate
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "A snow crystal that grows as a crank turns, in the page and on a Playdate"}
+  - {kind: found, part: cpu, what: "On the small console array formulas were too slow, and one loop written by hand took 8.2 ms a step in place of 120"}
+```
+
 ## Point
 
 A snow crystal grows as the reader turns a crank, in the page and on a Playdate, a small game console. The model is a few formulas on narry's arrays, and the crystal is NumPy's to the last bit. On the console the formulas were too slow, so there each step is now one loop written by hand.

@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A rainbow from one drop
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "A program that bends sunlight in one drop of water and finds both rainbows and the dark band between them"}
+```
+
 ## Point
 
 A program written with narry bends sunlight in one round drop of water and counts where the light comes out. This gives the first rainbow, the second one above it, and the dark band between them.

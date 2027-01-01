@@ -1,6 +1,13 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A backend with no float64
 
+```yaml
+did:
+  - {kind: added, part: requests, what: "A backend says which dtypes it holds, and a dtype nobody named is the backend's own"}
+  - {kind: added, part: tests, what: "half, a test backend with no number of 64 bits"}
+  - {kind: fixed, part: examples, what: "The logistic regression and the optimiser compute in the dtype of their data"}
+```
+
 ## Point
 
 Most graphics cards have no `float64`, and WebGPU has no number of 64 bits. Now each backend says which dtypes it holds, and where nobody named a dtype narry uses the backend's own: `zeros(3)` is `float32` there. A dtype that the program names is never changed: it fails, and the message lists what there is. Pietro accepted this as decision 0115.

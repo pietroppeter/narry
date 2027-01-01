@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Type a formula, see its landscape
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "A map of a formula that the reader types, computed on whole arrays"}
+```
+
 ## Point
 
 The figure draws a formula of x and y as a map with hills and seas, while the reader types it. A small reader of formulas, in Nim, turns the text into a list of steps, and narry runs each step on whole arrays.

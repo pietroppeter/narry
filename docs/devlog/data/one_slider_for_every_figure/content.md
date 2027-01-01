@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # One slider for every figure
 
+```yaml
+did:
+  - {kind: added, part: site, what: "The page The look, which shows the blocks and the controls at work"}
+  - {kind: added, part: posts, what: "Every figure takes its sliders and buttons from one file"}
+```
+
 ## Point
 
 Almost every page of narry's site with an interactive figure had drawn its own sliders and buttons. Since 28 December 2026 they take these from one Nim file, `docs/figures/controls.nim`, and a page kept up to date, *The look*, shows the pieces of the site, or says where to see them. The controls are the project's own HTML, and do not use narry's arrays.

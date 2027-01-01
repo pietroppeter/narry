@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A square for every side quest
 
+```yaml
+did:
+  - {kind: added, part: site, what: "The band of the home page shows every finished side quest, one square each"}
+```
+
 ## Point
 
 The band of squares at the top of narry's home page now shows all 42 finished side quests, one square each, in a new order at every visit. 32 of them can move, a few at a time.

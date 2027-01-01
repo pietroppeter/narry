@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Telling the Nim forum
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "The facts, the pictures and the films for the announcement on the Nim forum"}
+```
+
 ## Point
 
 The material for the announcement of narry on the Nim forum: Pietro's points, some facts, pictures and films with the lines to paste, what a post on the forum can show, and a draft. Pietro will probably write the announcement without Claude's help.

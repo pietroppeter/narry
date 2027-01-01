@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Iverson's examples, run again
 
+```yaml
+did:
+  - {kind: found, part: typed, what: "24 one-line APL programs of Iverson's lecture written in narry give the lecture's answers"}
+```
+
 ## Point
 
 Kenneth Iverson's Turing lecture of 1979 is a chain of one-line APL programs with their answers printed, and he hoped that others would treat the same topics in other languages. We wrote 24 of them in narry, and every answer agrees with the lecture's.

@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Talk about a page
 
+```yaml
+did:
+  - {kind: added, part: site, what: "A reader can review a page by speaking and tapping"}
+```
+
 ## Point
 
 The review mode of every page has a new button, Talk: the reader speaks, scrolls and taps, and the page writes down what was said beside what it was about. The review mode is also lighter.

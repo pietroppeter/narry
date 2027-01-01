@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # How small can narry get?
 
+```yaml
+did:
+  - {kind: found, part: cpu, what: "narry runs on an emulated processor of a small device, in 344 KB, or 137 KB with the loops of float32 alone"}
+```
+
 ## Point
 
 narry, an array library for Nim, compiles, without a change, for the processor of a small device with no operating system, and its tests pass on an emulated one. The smallest program is 344 KB, and 137 KB when only the loops for `float32` are compiled.

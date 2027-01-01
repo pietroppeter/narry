@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Fortran 90, the array language in plain sight
 
+```yaml
+did:
+  - {kind: found, part: posts, what: "All 28 array examples of the Fortran 90 standard give the same answers in narry"}
+```
+
 ## Point
 
 Fortran 90, the standard of 1991, let programs work on whole arrays. We ran its examples in gfortran and in narry, read the committee's minutes, and found that its longest example, a model of a magnet, does the opposite of what the text expects.

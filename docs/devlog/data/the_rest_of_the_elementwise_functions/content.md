@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The rest of the elementwise functions
 
+```yaml
+did:
+  - {kind: added, part: functions, what: "Every elementwise function of the standard for real numbers and bools"}
+  - {kind: added, part: typed, what: "A power is ^, and bits are Nim's words: and, or, xor, not, shl, shr"}
+```
+
 ## Point
 
 narry now has every elementwise function of the Array API standard for real numbers and bools: a power, inverse and hyperbolic functions, logarithms, signs, the bits of integers, `/` between whole numbers. Only `conj`, `real` and `imag` wait, for complex numbers. Operators follow Nim, which sets two traps for Python users.

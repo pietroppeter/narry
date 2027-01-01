@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A PCA and a line
 
+```yaml
+did:
+  - {kind: added, part: examples, what: "A PCA and a linear regression with scikit-learn's answers"}
+  - {kind: found, part: python, what: "scikit-learn's own tests pass on narry's arrays once a missing inverse is an error with a name"}
+```
+
 ## Point
 
 Two models of scikit-learn, a PCA (principal component analysis) and a linear regression, were written with narry, an array library for Nim, as a user would write them. Both give scikit-learn's answers, and nothing in the library had to be changed. True of 26 December 2026.

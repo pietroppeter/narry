@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # numpy-ts as a backend for narry
 
+```yaml
+did:
+  - {kind: found, part: requests, what: "A backend outside the library, numpy-ts wrapped, passes every test of narry in JavaScript"}
+  - {kind: found, part: cpu, what: "In a browser a matrix product in WebAssembly is more than nine times faster than narry's own"}
+```
+
 ## Point
 
 We wrapped numpy-ts, NumPy's functions for JavaScript with loops in WebAssembly, as a backend of narry, an array library for Nim, whose programs can be compiled to JavaScript. It passes narry's tests, makes a matrix product more than nine times faster in a browser, and gives NumPy's answers because every request that numpy-ts answers differently goes to narry's own loops.

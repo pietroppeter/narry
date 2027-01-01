@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A logistic regression like scikit-learn's
 
+```yaml
+did:
+  - {kind: added, part: examples, what: "A logistic regression that takes scikit-learn's steps and ends at its coefficients"}
+  - {kind: open, part: examples, what: "Row weights, a warm start and sparse rows are not written"}
+```
+
 ## Point
 
 A logistic regression written with narry, in `examples/`, takes scikit-learn's steps and ends at its coefficients. The library did not have to change.

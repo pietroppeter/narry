@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The same random numbers
 
+```yaml
+did:
+  - {kind: added, part: beyond, what: "randomState draws the same numbers as NumPy's RandomState from the same seed"}
+```
+
 ## Point
 
 `randomState(42)` in narry draws what `np.random.RandomState(42)` draws in NumPy, on Nim, Nimony and JavaScript. Ports of scikit-learn need this: its tests are written with a seed and the numbers that seed gives, so both sides must draw the same data.

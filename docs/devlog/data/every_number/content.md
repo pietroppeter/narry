@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Every number
 
+```yaml
+did:
+  - {kind: added, part: functions, what: "vectorize calls a function of one number on each number of an array, as fast as a loop typed by hand"}
+```
+
 ## Point
 
 `vectorize(f, x)` calls a function written for one number once for each number of an array, and gives an array of the answers. It is as fast as a loop typed by hand. 27 December 2026.

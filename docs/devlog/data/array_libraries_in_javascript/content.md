@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Array libraries in JavaScript
 
+```yaml
+did:
+  - {kind: found, part: cpu, what: "Of eight array libraries of JavaScript timed beside narry, numpy-ts is the one to wrap as a backend"}
+```
+
 ## Point
 
 JavaScript has many array libraries, of three kinds: views over a typed array, arrays inside WebAssembly memory, and handles to memory on a graphics card. Eight were timed beside narry in Node. The one to wrap as a second backend is numpy-ts, with jax-js after it for the graphics card.

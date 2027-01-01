@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Whole numbers in a browser
 
+```yaml
+did:
+  - {kind: faster, part: solvers, what: "In JavaScript eigh takes 29 ms in place of 48, and svd 51 in place of 78, on tables of side 200"}
+```
+
 ## Point
 
 In JavaScript, `eigh` and `svd` lost much of their time because the engine had taken the places in a table for floats. Telling it once, before a loop starts, that they are whole fixes it, with the same bits in every answer. On C two classic ways to go faster were tried and left out.

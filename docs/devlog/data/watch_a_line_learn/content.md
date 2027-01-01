@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Watch a line learn to separate points
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "A logistic regression that learns in the page, one step at a time"}
+```
+
 ## Point
 
 A logistic regression written with narry learns to separate two kinds of points on a board in the browser, one step of gradient descent at a time. The post explains the step, its length, and why learning never ends when a line can get every point right.

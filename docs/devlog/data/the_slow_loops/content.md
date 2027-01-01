@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The slow loops, one reason each
 
+```yaml
+did:
+  - {kind: faster, part: cpu, what: "Six causes of slow loops are gone: the typical operation on a million numbers went from 1.8 to 1.5 times NumPy's time"}
+```
+
 ## Point
 
 Six reasons made operations slow, each mended in plain Nim, with the same bits. On a million items the typical operation went from 1.8 to 1.5 times NumPy's time; 75 operations were slower than NumPy, now 58.

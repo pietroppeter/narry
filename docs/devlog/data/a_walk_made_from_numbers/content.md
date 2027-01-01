@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Recreating the sound of a walk in the snow
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "The sound of a walk in the snow, made from 130 numbers and chance"}
+```
+
 ## Point
 
 To make a sound artificially here means to keep a description of a recording and throw the recording away. We keep 130 numbers of a walk in the snow, and a program written with narry makes new walks from them and from chance.

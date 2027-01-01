@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Arraymancer as a backend
 
+```yaml
+did:
+  - {kind: added, part: arraymancer, what: "A backend that keeps its numbers in Arraymancer's tensors, with NumPy's answers"}
+```
+
 ## Point
 
 A narry array can keep its numbers in an Arraymancer tensor. Every answer is still NumPy's, large matrix products are much faster and every core can be used; on one thread a third of the operations are slower. True of 25 December 2026: later posts changed the speeds, and since 28 December numbers are no longer copied to the CPU backend and back.

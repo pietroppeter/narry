@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Decomposing a picture
 
+```yaml
+did:
+  - {kind: found, part: solvers, what: "The singular value decomposition writes a simple picture with few numbers, and noise with nearly all"}
+```
+
 ## Point
 
 Any picture is a sum of simple pictures, each a column of numbers times a row of numbers. The singular value decomposition gives the best ones, the strongest first. A drawing needs few of them, noise nearly all.
