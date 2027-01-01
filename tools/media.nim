@@ -24,7 +24,8 @@ proc write(folder: string) =
   let files = newJObject()
   for line in run(["git", "-C", folder, "ls-tree", "-r", "-l", "HEAD"]).splitLines:
     let parts = line.split('\t')
-    if parts.len == 2 and '/' in parts[1]: files[parts[1]] = %parseInt(parts[0].splitWhitespace[3])
+    # the pictures of pull requests are shown on GitHub, on no page
+    if parts.len == 2 and '/' in parts[1] and not parts[1].startsWith("pull_requests/"): files[parts[1]] = %parseInt(parts[0].splitWhitespace[3])
   writeFile list, (%*{"about": "Written by tools/media.nim: the files of narry-media, in bytes.", "files": files}).pretty(1) & "\n"
   echo files.len, " files in docs/data/media.json"
 
