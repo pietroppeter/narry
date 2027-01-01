@@ -8,7 +8,8 @@
 ## style module, so it is not counted. Files given with --allow (the style module, the
 ## blocks module) are where CSS and HTML belong: they are listed but never counted as drift.
 ## With --fail it exits with 1 when any other file has drift. Code shown in prose is not drift:
-## Markdown code (`spans` and fences) inside nbText and Nim comments are left out of the count.
+## Markdown code (`spans` and fences) inside nbText and Nim comments are left out of the count. So are the colours a line gives to
+## `picture` or `savePicture` (`narry/picture`): they are what the array is painted with, and not the look of the page.
 import std/[os, strutils, sequtils, parseopt, strformat]
 
 type Count = object
@@ -65,12 +66,13 @@ proc count(src: string): Count =
   result.style = s.countOf("<style")
   result.script = s.countOf("<script")
   result.inline = s.countOf("style=\\\"") + s.countOf("style=\"") - s.countOf("style=\\\"--") - s.countOf("style=\"--")
+  let painted = s.splitLines.filterIt("icture(" notin it).join("\n")
   var found: seq[string]
   var k = 0
-  while k < s.len - 6:
-    if s[k] == '#' and allIt(s[k+1 .. k+6], it in HexDigits) and
-       (k + 7 >= s.len or s[k+7] notin HexDigits + Letters):
-      found.add s[k .. k+6].toUpperAscii
+  while k < painted.len - 6:
+    if painted[k] == '#' and allIt(painted[k+1 .. k+6], it in HexDigits) and
+       (k + 7 >= painted.len or painted[k+7] notin HexDigits + Letters):
+      found.add painted[k .. k+6].toUpperAscii
       k += 7
     else: inc k
   result.hex = found.deduplicate.len

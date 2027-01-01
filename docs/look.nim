@@ -6,7 +6,7 @@ import std/[algorithm, os, sequtils, sets, strformat, strutils, tables]
 import nimib
 import tabelline, tabelline/nimib
 import blocks, site, theme, library, highlighter
-import narry, narry/draw
+import narry, narry/[draw, picture]
 
 # The blocks this page does not show, and where to see each.
 var elsewhere = {
@@ -338,11 +338,12 @@ block:
 nbText: """
 ## Pictures
 
-Every picture stands in a frame with its number and a caption, and takes its colours from the page, so it follows the mode. There are four blocks for a picture, and which one to take depends on where the picture comes from:
+Every picture stands in a frame with its number and a caption, and takes its colours from the page, so it follows the mode. There are six blocks for a picture, and which one to take depends on where the picture comes from:
 
 | the picture is | block | what the reader sees under it |
 |---|---|---|
 | made by a few lines of Nim, such as `draw(a)` for an array | `nbFigure` | the lines that made it |
+| a table of many numbers, a pixel for each | `nbPicture` | the lines that made it |
 | SVG text that the page has made already, such as a chart | `nbSvg` | nothing, or how it was made (`nbHowMade`), folded |
 | a diagram written as Mermaid text | `nbMermaid` | its text, folded |
 | a timeline written as Mermaid text | `nbTimeline` | its text, folded |
@@ -377,6 +378,14 @@ nbFigure "An array of 2 rows and 3 columns, with the memory it reads.":
   draw(a, memory = true)
 nbFigure("Four numbers, without the code.", code = false):
   draw(arange(4))
+
+nbText: """
+An array with more numbers than one can read is a picture, with a pixel for each (`nbPicture`, which also takes the width on the page).
+"""
+nbPicture("Waves, in 120 by 240 numbers.", 480):
+  let x = linspace(0.0, 20.0, 240)
+  let y = linspace(0.0, 10.0, 120)
+  picture(sin(x) + cos(y[_, newaxis]))
 
 nbText "A diagram is Mermaid text, drawn by [nimaki](https://github.com/pietroppeter/nimaki) when the page is built (`nbMermaid`)."
 nbMermaid """flowchart LR

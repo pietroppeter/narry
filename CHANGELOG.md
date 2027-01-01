@@ -6,6 +6,8 @@ site's Decisions page).
 
 ## Unreleased
 
+- **An array can be saved as a picture**, a pixel for each number: `import narry/picture`, then `savePicture("waves.png", a)`. A table takes a list of colours, and an array with a
+  third axis of length 3 is red, green and blue. `picture(a)` gives the same PNG without a file. It needs no other package.
 - **`meshgrid(x, y)` and `meshgrid(x, y, z)` work**, as they are typed in NumPy. The list, `meshgrid([x, y])`, works as before.
 - **The installed package has the README**, and `narry.nim` starts with links to the user guide and to what a coding agent reads.
 

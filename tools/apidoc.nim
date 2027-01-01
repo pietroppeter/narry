@@ -345,7 +345,7 @@ proc runExamples*(api: seq[ApiModule]): seq[string] =
   writeFile(file, prog)
   let (output, code) = execCmdEx("nim r --hints:off --warnings:off --path:" & quoteShell(root / "src") &
                                  " --nimcache:" & quoteShell(dir / "examples_cache") & " " & quoteShell(file),
-                                 workingDir = root)
+                                 workingDir = dir)
   if code != 0:
     return @["the examples do not compile or run (" & file & "):\n" & output.strip]
   var got = newSeq[string](all.len)
