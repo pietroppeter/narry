@@ -1,4 +1,4 @@
-## The two figures of the post *A town of arrays*, compiled with `nim js` when the page is built. It is narry in the browser: the town is
+## The two figures of the post *A 3D town made only with arrays*, compiled with `nim js` when the page is built. It is narry in the browser: the town is
 ## built there from a seed, a finger turns it with one matrix product, and the canvas only paints the polygons it is handed.
 import std/[dom, strutils]
 import narry except round
@@ -129,8 +129,10 @@ proc mountTown(root: Element) =
 
 proc mountStages(root: Element) =
   let f = Figure(root: root, turned: 0.3, stage: 0)
-  root.innerHTML = cstring("<p class=\"app-note\" data-title></p><div class=\"app-town\">" & canvasHtml & "</div><p class=\"app-note\" data-who></p>" &
-    "<div class=\"app-buttons\"><button type=\"button\" data-by=\"-1\">← back</button><button type=\"button\" data-by=\"1\">next trade →</button></div>")
+  var words: seq[cstring]                          # what the page says of each step, its code already in colours
+  for item in root.querySelectorAll("li"): words.add item.innerHTML
+  root.innerHTML = cstring("<p class=\"app-note\" data-title></p><div class=\"app-town\">" & canvasHtml & "</div><div data-who></div>" &
+    "<div class=\"app-buttons\"><button type=\"button\" data-by=\"-1\">← back</button><button type=\"button\" data-by=\"1\">next step →</button></div>")
   f.handle()
   proc show() =
     let s = trades[f.stage]
@@ -139,8 +141,8 @@ proc mountStages(root: Element) =
     f.hour = s.hour
     f.snowing = s.snowing
     f.colour()
-    root.querySelector("[data-title]").innerHTML = cstring("<b>" & $(f.stage + 1) & " of " & $trades.len & ". " & s.title & "</b>")
-    root.querySelector("[data-who]").innerHTML = cstring(s.who)
+    root.querySelector("[data-title]").innerHTML = cstring("step " & $(f.stage + 1) & " of " & $trades.len)
+    root.querySelector("[data-who]").innerHTML = words[f.stage]
   f.move(7)
   show()
   root.addEventListener("click", proc (ev: Event) =

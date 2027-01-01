@@ -8,7 +8,7 @@ import narry/draw
 
 nbInit
 nb.usePost(toc = false)     # what is new comes first, then the contents
-nb.builtWith("docs/devlog/data/a_town_of_arrays/town.nim", "The town in the globe, of the post A town of arrays.")
+nb.builtWith("docs/devlog/data/a_town_of_arrays/town.nim", "The town in the globe, of the post A 3D town made only with arrays.")
 nb.builtWith("docs/devlog/data/what_happens_in_a_snow_globe/globe.nim", "The water and the flakes, of the post What happens in a snow globe.")
 nb.builtWith("docs/devlog/data/what_is_the_sound_of_snow/snow.nim", "The steps, of the post What is the sound of snow?")
 
@@ -190,7 +190,7 @@ A side quest is a small project, made for fun, that uses narry for something. Th
 | | |
 |---|---|
 | [What is the sound of snow?](../what-is-the-sound-of-snow/) | it squeaks, it rings, and it hushes |
-| [A town of arrays](../a-town-of-arrays/) | seven trades build a town from one number |
+| [A 3D town made only with arrays](../a-town-of-arrays/) | seven operations on arrays build a town, with no 3D engine |
 | [Drawing with distances](../drawing-with-distances/) | a snowy valley, and no model of it anywhere |
 | [What happens in a snow globe](../what-happens-in-a-snow-globe/) | why you shake a globe from the wrist |
 | [Rays through a glass ball](../rays-through-a-glass-ball/) | why a ball of glass turns the world upside down |
