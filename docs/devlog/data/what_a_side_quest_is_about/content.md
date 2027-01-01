@@ -3,7 +3,7 @@
 
 ## Point
 
-A title and the first lines must say what an article shows, and what narry does in it. Pietro went through the titles and pictures of the 42 side quests before narry is announced. Fifteen titles are new, and eight articles began with something else than the point. An earlier check had read whole pages and found answers missing in all eight, but the repair did not put the point first. Now an agent also reads the title and the opening alone.
+A title and the first lines must say what an article shows, and what narry does in it. Pietro went through the titles and pictures of the 42 side quests before narry is announced. Fifteen titles are new, and eight articles began with something else than the point. An earlier check had read whole pages and found answers missing in all eight, but the repair did not put the point first. Now that reader answers first from the title and the opening.
 
 ## Facts
 
@@ -13,8 +13,8 @@ A title and the first lines must say what an article shows, and what narry does 
 - *How snow crystals grow* did not say which model the program of the home page uses (Reiter's, with a weather that changes), nor how a text changes the crystal (it becomes a seed).
 - A drawing had numbers in squares, like the items of an array. Now it has × and +, with arrows.
 - All eight articles had been through a reading of the whole page on 31 December. 16 answers to its first four questions were missing or late, and the repair gave all 16. The point still did not come first: the agent had read everything before it answered, and the repair only added sentences.
-- The new check: an agent gets the title, the line under it and the opening. It says what the article shows and which operation the library does. If the answer is a detail, the opening is written again.
-- A blind test of it: 2 of the 8 old openings were sent back (the town and the snow globe), none of the 8 new ones and none of 8 others. We had asked for 4, so by our rule it is not worth an agent for each post. In the other six the readers found the point anyway.
+- The new check, as tried: an agent gets the title, the line under it and the opening. It says what the article shows and which operation the library does. If the answer is a detail, the opening is written again.
+- A blind test of it: 2 of the 8 old openings were sent back (the town and the snow globe), and none of 16 others. We had asked for 4, too few for an agent of its own. So, with Pietro's yes, the reader of the whole page answers that question first. In the other six the readers found the point anyway.
 
 ## Terms
 
@@ -24,7 +24,7 @@ A title and the first lines must say what an article shows, and what narry does 
 ## Not known
 
 - Whether the new titles and openings are better for a reader from outside.
-- Whether the reader of the whole page can do the check too, by answering first from the opening.
+- How much the question finds when the reader of the whole page answers it.
 
 ## Links
 
@@ -32,4 +32,4 @@ A title and the first lines must say what an article shows, and what narry does 
 - [A 3D town made only with arrays](https://pietroppeter.github.io/narry/devlog/a-town-of-arrays/)
 - [Every post, rewritten to be clear](https://pietroppeter.github.io/narry/devlog/every-post-clear-to-read/)
 - The skill [fresh-reader](https://github.com/pietroppeter/narry/blob/main/.claude/skills/fresh-reader/SKILL.md)
-- Decision 0145, proposed, on the page [Decisions](https://pietroppeter.github.io/narry/decisions/)
+- Decision 0146, on the page [Decisions](https://pietroppeter.github.io/narry/decisions/)

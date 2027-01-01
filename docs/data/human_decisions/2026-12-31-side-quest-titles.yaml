@@ -90,3 +90,11 @@
   decision: "The review gets a devlog post of its own, prose.2."
   kind: steer
   weight: own
+- at: 2027-01-01 12:52
+  phase: 7
+  about: posts
+  context: "A blind test: one more agent who reads only a post's opening found 2 of the 8 openings that were wrong. Recommended: no extra agent, and the reader of the whole page answers that question first."
+  decision: "Yes."
+  kind: steer
+  weight: ok
+  record: "0146"

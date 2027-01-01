@@ -13,7 +13,7 @@ guidelines below and with the code and the data at hand, was the clearest each t
 1. **Draft.** Whoever did the work writes the post, with the facts, the reasons and the links.
 2. **Rewrite.** A new agent gets the request *The rewrite* below, and the post's name.
 3. **Check.** Another new agent gets *The check*. Rewriters sharpen: "often" becomes "always", one case becomes a rule. Send its findings to the rewriter, who corrects the text.
-4. **Read.** Three more new agents read the built page, as the skill `fresh-reader` says: the first gets only the title and the opening, and says what the page shows; the second is asked what the whole page is for, how its main picture or number was made and what narry does in it; the third lists the sentences it cannot follow. Send its findings to the rewriter too.
+4. **Read.** Two more new agents read the built page, as the skill `fresh-reader` says: the first says what the page shows from the title and the opening alone, then reads on and says what the whole page is for, how its main picture or number was made and what narry does in it; the second lists the sentences it cannot follow. Send its findings to the rewriter too.
 5. **Look at it yourself**: read `git diff` once for lost jokes, lost facts and sentences changed for nothing, and see the page at a phone's width.
 
 Agents that work at the same time touch only their own post and its data folder, and none of them commits.

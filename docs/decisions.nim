@@ -56,19 +56,21 @@ nbTitle "", "The decisions", """
 Every choice that a later session could reasonably make another way is written down once, short
 and dated: the context, the decision, what follows from it. They are grouped by what they are
 about. A record is *accepted* when Pietro decided it in his own words, and *proposed* until
-then; a record on `main` is not rewritten: a new one replaces it. The reasoning at length is in
+then; a record on `main` is not rewritten: a new one replaces it, and the old one is then marked *replaced*. The reasoning at length is in
 the [devlog](../devlog/). """ & decisionsNote
 
 let all = records()
 
 block:
-  var accepted = 0
+  var accepted, replaced = 0
   for r in all:
     if r.status == "accepted": inc accepted
+    elif r.status == "replaced": inc replaced
   if accepted == all.len:
     nbText: $all.len & (if all.len == 1: " decision, " else: " decisions, all ") & "accepted.\n"
   else:
-    nbText: $all.len & (if all.len == 1: " decision: " else: " decisions: ") & $accepted & " accepted, " & $(all.len - accepted) & " proposed and waiting for Pietro.\n"
+    nbText: $all.len & (if all.len == 1: " decision: " else: " decisions: ") & $accepted & " accepted, " & (if replaced > 0: $replaced & " replaced by a later one, " else: "") &
+      $(all.len - accepted - replaced) & " proposed and waiting for Pietro.\n"
 
 nbToc
 
@@ -104,7 +106,7 @@ for n, domain in decisionDomains:
     if r.domain == domain:
       some = true
       list.add "| " & r.number & " | [" & r.title & "](#" & slugify(r.heading) & ") | " &
-        status(if r.status == "accepted": stDone else: stStarted).replace(">done<", ">accepted<").replace(">started<", ">proposed<") & " |\n"
+        status(if r.status == "accepted": stDone elif r.status == "replaced": stPlanned else: stStarted).replace(">planned<", ">replaced<").replace(">done<", ">accepted<").replace(">started<", ">proposed<") & " |\n"
   if not some: continue
   if decisionDomainNotes[n].len > 0: list = list.replace("## " & domain & "\n", "## " & domain & "\n\n" & decisionDomainNotes[n] & "\n")
   nbText: list

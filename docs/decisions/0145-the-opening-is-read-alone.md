@@ -1,7 +1,7 @@
 ---
 title: The title and the opening of a post are read alone
 domain: How we work
-status: proposed
+status: replaced
 date: 2027-01-01
 touches: how we work
 look: "One more agent for each new post, the fifth. The other way is one more question to the agent who reads the whole page, which costs nothing, but that agent knows the answer by the time it is asked."

@@ -1034,7 +1034,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   or `how we work`) and `look`: the one thing Pietro should look at, and the other way it could have
   gone. The page lists the proposed records with them, under *Waiting for Pietro*. The page groups records by domain (the list is in
   `docs/decisions.nim`). A record is `accepted` only when Pietro decided it in his own words,
-  `proposed` until then; once on `main` it is not rewritten, a new one supersedes it.
+  `proposed` until then; once on `main` it is not rewritten, a new one supersedes it, and the old one's status becomes `replaced`.
 - **Examples need few records.** A choice about a program of `examples/` gets a record only when the next example has to follow it, with the domain *The examples*, the last section of the page.
   What concerns one example is said in its post. Such a choice does not wait for Pietro: the thread makes it, and he can reverse it (he asked on 25 December 2026 whether to skip these or set them apart).
 - When Pietro decides something in a chat, the thread that hears it writes the record in its
@@ -1123,8 +1123,8 @@ nbSave
   interactive figures; `nbFigure` shows its code already, `nbMermaid` its text, and a plain bar or line
   chart of timings needs none (the post says how they were measured). The fold *Everything else
   this page was built with* does not replace it. *Fortran 90, the array language in plain sight* has an example.
-- **A finished post is rewritten to be clear before it is published** (decisions 0134, 0136 and 0145; Pietro, 30 December 2026). You write the draft; a new agent rewrites it with the guidelines, the code and the data at hand, and leaves alone every sentence that is
-  already clear; a second new agent checks each statement against its source; a third gets only the title and the opening, and says what the page shows; a fourth, who gets the words of the whole page, says what it is for, how its main picture or number was made and what the library does in it; a fifth lists the sentences it cannot follow. What they miss is repaired. Follow the skill `.claude/skills/clear-post/`, and for the last reader
+- **A finished post is rewritten to be clear before it is published** (decisions 0134, 0136 and 0146; Pietro, 30 December 2026). You write the draft; a new agent rewrites it with the guidelines, the code and the data at hand, and leaves alone every sentence that is
+  already clear; a second new agent checks each statement against its source; a third says what the page shows from the title and the opening alone, then reads the words of the whole page, and says what it is for, how its main picture or number was made and what the library does in it; a fourth lists the sentences it cannot follow. What they miss is repaired. Follow the skill `.claude/skills/clear-post/`, and for the last reader
   `.claude/skills/fresh-reader/`. These are the only agents you start without being asked.
 - **Every post has its content as plain Markdown too**, `docs/devlog/data/<the notebook's name>/content.md`: what the post says, without its style, in at most 500 words, for agents and for whoever rewrites it. It is written from the finished text, and a pull
   request that changes what the post says changes it too. The site serves it beside the post as `index.md` (`usePost` does it), and `llms.txt` says so: write its links as whole addresses. `tools/agentfiles.nim` fails for a post without one.
