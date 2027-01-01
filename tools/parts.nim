@@ -39,8 +39,8 @@ proc partOf*(path: string): string =
         if (if whole: path == f.getStr else: path.startsWith(f.getStr)): return p["id"].getStr
 
 proc repoFiles*(): seq[string] =
-  ## Every file that git knows, as a path from the root; on a branch, the new ones too.
-  let (output, code) = execCmdEx("git -C " & quoteShell(root) & " ls-files --cached --others --exclude-standard")
+  ## Every file that git follows, as a path from the root: a new one counts once it is added. What a machine of CI puts beside them does not.
+  let (output, code) = execCmdEx("git -C " & quoteShell(root) & " ls-files")
   doAssert code == 0, output
   output.splitLines.filterIt(it.len > 0 and fileExists(root / it))
 
