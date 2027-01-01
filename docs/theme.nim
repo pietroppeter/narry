@@ -1100,7 +1100,7 @@ svg.orbit { display: block; width: 100%; max-width: 480px; height: auto; margin:
 .app-choice > span { align-self: center; padding: 0 .5rem; font: 500 .84rem var(--display); color: var(--neutral-8); }
 /* a part that is there or not: its tile is full when it is */
 .app-buttons .app-switch { display: inline-flex; align-items: center; gap: .5rem; }
-.app-buttons .app-switch::before { content: ""; flex: none; box-sizing: border-box; width: .8rem; height: .8rem; border: 2px solid var(--neutral-6); }
+.app-buttons .app-switch::before { content: ""; flex: none; box-sizing: border-box; width: .8rem; height: .8rem; border: 2px solid var(--neutral-6); border-radius: var(--dot); }
 .app-buttons .app-switch.app-on { color: var(--ink); background: var(--paper); border: 1px solid var(--neutral-5); }
 .app-buttons .app-switch.app-on::before { background: var(--secondary); border-color: var(--secondary); }
 .app-of { align-items: center; gap: .4rem .3rem; }

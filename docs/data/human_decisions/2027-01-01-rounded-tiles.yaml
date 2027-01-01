@@ -1,0 +1,17 @@
+# The corners of the tiles in the controls of a figure.
+- at: 2027-01-01 11:30
+  phase: 7
+  about: look
+  context: "The tile you drag in a slider had sharp corners, above small buttons with round ones."
+  decision: "He proposes slightly rounded corners for the tile of the slider."
+  kind: design
+  weight: own
+  source: LjBWDUSUWGWYZ3Gted7ZHK
+- at: 2027-01-01 11:37
+  phase: 7
+  about: look
+  context: "3, 4 and 6 pixels were tried. 4 is in proportion the rounding of the other small tiles. The square inside a switch still had sharp corners."
+  decision: "4 pixels for the slider, and the same proportion for the square of a switch."
+  kind: design
+  weight: ok
+  source: 9hDndhH3irU3tXpgT2Hw4w
