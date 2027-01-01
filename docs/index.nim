@@ -299,6 +299,9 @@ nbFigure "What was bought, times the prices, is what was paid.":
              @["∙", "="], drawOptions(arrows = false))
 
 nbText: """
+The dot, `∙`, is the matrix product, which Python writes `@`. Arraymancer and Julia write it `*`, and mark the product item by item: `*.` and `.*`.
+In narry `*` goes item by item, as in NumPy. [Why a dot](guide/#the-matrix-product-is-a-dot), and how to type it.
+
 ### Fourier transforms
 
 A sound, a tide or a heartbeat is a sum of waves. A Fourier transform says which ones:
