@@ -1874,10 +1874,13 @@
     },
     {
       "id": "7",
-      "title": "Polish and easier feedback",
-      "was": "A bit of polish",
-      "gives": "A better site, faster checks, a small release, the announcement on the Nim forum, and an easier way to review a page.",
-      "goal": "What is made better after 0.3.0 while narry is announced: the pages, the checks, the tools, the films, the few changes to the library that went out as version 0.3.1, and an easier way to review a page, with a button to comment on it. Most of it is asked for one thing at a time, by whoever looks at what was built, so this phase has no plan step. On 30 December 2026 Pietro called it *A bit of polish* and set it apart from the first months, which came right after 0.3.0 until then and now follow as phase 8. Its milestone, version 0.3.1, was reached on 31 December. The phase goes on after it, until the announcement is out and what Pietro wants beside it is done. He gave it its new name on the same day.",
+      "title": "Polish, better prose and easier feedback",
+      "was": [
+        "A bit of polish",
+        "Polish and easier feedback"
+      ],
+      "gives": "A better site and a small release, posts that are clear to read, and an easier way to comment on a page, around the announcement on the Nim forum.",
+      "goal": "What is made better after 0.3.0 while narry is announced. It is three things:\n\n- **Polish**: the pages, the checks, the tools, the films, and the few changes to the library that went out as version 0.3.1.\n- **Better prose**: every post rewritten to be clear, and the side quests with titles and openings that say what they are about.\n- **Easier feedback**: a button on every page to comment on it, by writing or by speaking, and a shorter way from the comment to whoever answers it.\n\nMost of it is asked for one thing at a time, by whoever looks at what was built, so this phase has no plan step. On 30 December 2026 Pietro called it *A bit of polish* and set it apart from the first months, which came right after 0.3.0 until then and now follow as phase 8. Its milestone, version 0.3.1, was reached on 31 December. The phase goes on after it, until the announcement is out and what Pietro wants beside it is done. It has had its present name since 1 January 2027, when Pietro said that it is about these three things.",
       "steps": [
         {
           "id": "arraymancer-and-numpy",
@@ -3830,6 +3833,44 @@
           "why": "Looking at the table of speeds, Pietro wanted to learn how BLAS got so fast, and what is fast.",
           "good": "It gives a meaning to every number of the benchmark, and prepares the work on several cores.",
           "bad": "Part of it is told already in the post on the cache, so it has to stay with the history and with several cores."
+        }
+      },
+      {
+        "id": "side-linear-algebra-explained",
+        "needs": [
+          "forum-announcement"
+        ],
+        "kind": "side",
+        "title": "Linear algebra, from the beginning",
+        "what": "An overview for somebody who has never met linear algebra: what a table does to a vector, what an eigenvector and its eigenvalue are, and what the decompositions of narry are for (`qr`, `eigh`, `eig`, `svd`), each with a small example that runs on the page. Beside each idea, a little of its history: who needed it, and when. It links the posts that go further, such as the side quest on the two drums and the research on what linear algebra is for. It is planned for after the announcement. One article or two, one that explains and one on the history, is still open.",
+        "gives": "What eigenvalues, eigenvectors and the decompositions are, and where they come from.",
+        "done_when": "The post ships, somebody who has never met the subject can say what its main words mean, its code runs when the page is built, the history links its sources, and it says what it taught narry.",
+        "status": "planned",
+        "idea": {
+          "on": "2027-01-01",
+          "from": "Pietro, while reading the side quests",
+          "why": "narry has the functions of linear algebra, and no page says what an eigenvalue is to somebody who does not know. The user guide assumes that the reader knows.",
+          "good": "Many other posts use these words, and could link one page that explains them.",
+          "bad": "The subject is large and has been explained well many times, so the article has to choose what to leave out."
+        }
+      },
+      {
+        "id": "side-fourier-explained",
+        "needs": [
+          "forum-announcement"
+        ],
+        "kind": "side",
+        "title": "The Fourier transform, from the beginning",
+        "what": "An overview for somebody who has never met the Fourier transform: how a signal is a sum of waves, what `fft` gives, why `rfft` gives only half of it for a signal of real numbers, how `irfft` goes back, and what `hfft` is for, each with a small example that runs on the page. Beside each idea, a little of its history, from Fourier's study of heat to the fast way to compute it. It links the posts that go further, such as A sound as a picture. The quest Gauss had it in 1805 tells one piece of this history: when this one is written, we decide whether it takes that one in. It is planned for after the announcement. One article or two, one that explains and one on the history, is still open.",
+        "gives": "What the fourteen functions of the `fft` extension are for, and where the idea comes from.",
+        "done_when": "The post ships, somebody who has never met the subject can say what its main words mean, its code runs when the page is built, the history links its sources, and it says what it taught narry.",
+        "status": "planned",
+        "idea": {
+          "on": "2027-01-01",
+          "from": "Pietro, while reading the side quests",
+          "why": "narry has fourteen functions for Fourier transforms, and no page says what `rfft` or `irfft` is to somebody who does not know. The user guide assumes that the reader knows.",
+          "good": "The names are hard to tell apart, and sounds and pictures make the idea easy to show.",
+          "bad": "A sound as a picture and the post on the transforms explain a part of it already."
         }
       }
     ]
