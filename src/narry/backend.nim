@@ -23,16 +23,30 @@ import dispatch, defaults
 include compat/canfail
 export concepts.Capability
 
+# ---- The type of an array
+
+export dispatch.Array
+## An array: the type of every array of narry. It has no parameter, so a procedure of yours takes an
+## `Array` and gives back an `Array`. What it holds is its `dtype`, a value (decision 0011); where its numbers live
+## is its `backend`, a value too (decision 0015). It is a reference to one backend's own
+## array: `b = a` gives the same array another name (decision 0023), and `copy(a)` makes a new one.
+## Its fields, and why there is one type, are on the page [Backends](../backends/#one-type-for-every-array).
+##
+## ```nim
+## proc centred(x: Array): Array = x - mean(x)
+## echo centred(asarray([1.0, 2.0, 6.0]))
+## echo centred(asarray([1, 2, 6], dtFloat32))
+## ```
+## ```text
+## [-2.0, -1.0, 3.0]
+## [-2.0, -1.0, 3.0]
+## ```
+
 export dispatch.Backend
 ## The backends there are: `bkCpu`, the reference implementation, which computes; `bkTape`,
 ## which records and computes when the numbers are read; then one name for each backend the
 ## program was built with. `-d:narryBackends=tally` adds `bkTally` (decision 0037). The
 ## set is closed once the program is compiled.
-
-export dispatch.Array
-## An array. What it holds is its `dtype`, a value (decision 0011); where its numbers live
-## is its `backend`, a value too (decision 0015). It is a reference to one backend's own
-## array: `b = a` gives the same array another name (decision 0023).
 
 export dispatch.own
 ## The array as its backend keeps it: `own(a, CpuArray)` is the CPU backend's own array.

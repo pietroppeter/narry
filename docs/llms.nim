@@ -25,6 +25,8 @@ Nim 2.4 or later and on Nimony, and runs on Nim's JavaScript backend.
 
 const toKnow = """
 - A program starts with `import narry`: it exports everything a user needs.
+- Every array has one type, `Array`, with no parameter: `proc f(x: Array): Array`. There is no `Array[float]`: what it
+  holds and where its numbers live are values, `dtype(x)` and `backend(x)`. It is a reference: `b = a` is the same array.
 - A list is written in plain brackets: `asarray([[1.0, 2.0], [3.0, 4.0]])`, `zeros([2, 3])`,
   `reshape(a, [2, -1])`, `sum(a, axis = [0, 1])`. A seq (`@[2, 3]`) works too.
 - To make an array to use with `x`, write `zeros(3, like = x)`, `asarray(0.5, like = x)`: the dtype
