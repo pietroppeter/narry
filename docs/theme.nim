@@ -430,6 +430,8 @@ h3.numbered::before { content: counter(section) "." counter(part) "\2002"; color
 .note.nim .head::before { background: var(--secondary); }
 .note.done { border-color: color-mix(in oklab, var(--success) 45%, var(--paper)); background: var(--success-soft); }
 .note.done .head::before { background: var(--success); }
+.note.made { border-color: color-mix(in oklab, var(--lime) 45%, var(--paper)); background: color-mix(in oklab, var(--lime) 16%, var(--paper)); }   /* how it is made: the colour of the work on tools */
+.note.made .head::before { background: var(--lime); }
 .note.warning { border-color: var(--warning); background: var(--warning-soft); }
 .note.warning .head::before { background: var(--warning); }
 .note.question { border-style: dashed; border-color: var(--neutral-6); background: transparent; }

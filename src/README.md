@@ -80,17 +80,17 @@ The [user guide](https://pietroppeter.github.io/narry/guide/) goes on from here.
 
 - [How agents build narry](https://pietroppeter.github.io/narry/how-agents-build-narry/): For people: who does what, one change followed from a question to the site, the mistakes behind the rules, and who decides.
 - [Architecture](https://pietroppeter.github.io/narry/architecture/): How narry is built up: its goals in order, its parts and what each may use, a few calls followed through them, and our own words explained.
-- [AGENTS.md, the rules for agents](https://pietroppeter.github.io/narry/agents/): The file AGENTS.md, word for word: the instructions that a coding agent reads before it works on narry itself. Long, and written for agents.
+- [The look](https://pietroppeter.github.io/narry/look/): The colours, the typefaces and every piece the pages are made of, each at work: notes, tables, pictures, and the sliders and buttons of the figures.
+- [Upstream debt](https://pietroppeter.github.io/narry/upstream/): Fixes and small pieces of code written for narry that would be more useful inside another project, such as Nim, nimib or Arraymancer.
 - [Decisions](https://pietroppeter.github.io/narry/decisions/): The design choices behind narry: for each one, what we chose, why, and what follows from it.
 - [Human decisions](https://pietroppeter.github.io/narry/human-decisions/): Coding agents write narry and Pietro directs them. This is the list of what Pietro decided, and of what was left to the agents.
+- [Nim 2 and Nimony](https://pietroppeter.github.io/narry/two-compilers/): narry compiles with Nim 2 and with Nimony, the new Nim compiler. Where the two behave differently, and what narry does there.
+- [How side quests work](https://pietroppeter.github.io/narry/about-side-quests/): A side quest is a post that plays with narry, or tells a piece of the history of arrays. How we choose them, and what we learned from the ones that are done.
+- [How the home page is made](https://pietroppeter.github.io/narry/home-page/): The band of moving squares at the top of the home page: what was decided about it, and how a square or a film is made.
 - [Effort](https://pietroppeter.github.io/narry/effort/): What each release of narry took: the tokens the coding agents used, and the hours of attention Pietro gave. Counted again after each release.
 - [Weight](https://pietroppeter.github.io/narry/weight/): What you download to use narry or to read this site: the installs, the repository and the home page, weighed again after each release.
-- [How side quests work](https://pietroppeter.github.io/narry/about-side-quests/): A side quest is a post that plays with narry, or tells a piece of the history of arrays. How we choose them, and what we learned from the ones that are done.
-- [Nim 2 and Nimony](https://pietroppeter.github.io/narry/two-compilers/): narry compiles with Nim 2 and with Nimony, the new Nim compiler. Where the two behave differently, and what narry does there.
-- [Upstream debt](https://pietroppeter.github.io/narry/upstream/): Fixes and small pieces of code written for narry that would be more useful inside another project, such as Nim, nimib or Arraymancer.
 - [Switches](https://pietroppeter.github.io/narry/switches/): The options you can give the compiler to change how narry is built, and which combinations we test.
-- [The look](https://pietroppeter.github.io/narry/look/): The colours, the typefaces and every piece the pages are made of, each at work: notes, tables, pictures, and the sliders and buttons of the figures.
-- [How the home page is made](https://pietroppeter.github.io/narry/home-page/): The band of moving squares at the top of the home page: what was decided about it, and how a square or a film is made.
+- [AGENTS.md, the rules for agents](https://pietroppeter.github.io/narry/agents/): The file AGENTS.md, word for word: the instructions that a coding agent reads before it works on narry itself. Long, and written for agents.
 
 <!-- /pages -->
 

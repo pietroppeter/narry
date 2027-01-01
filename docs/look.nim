@@ -151,7 +151,7 @@ nbPalette @[
 nbText: """
 ### Mixed from the six
 
-Greys are ink in paper. Pale colours, for the background of a note, and dark ones, for words, are mixed the same way. Three colours are not mixed: the pink of the posts about prose (`--pink`), the orange of the posts about the look (`--orange`) and the lime of the posts about tools (`--lime`). No mix of the six can be told from the other kinds in a small square, and green is kept for what is done or right.
+Greys are ink in paper. Pale colours, for the background of a note, and dark ones, for words, are mixed the same way. Three colours are not mixed: the pink of the posts about prose (`--pink`), the orange of the posts about the look (`--orange`) and the lime of the posts about tools, and of the cards on how narry is made (`--lime`). No mix of the six can be told from the other kinds in a small square, and green is kept for what is done or right.
 """
 
 block:
@@ -283,6 +283,7 @@ A note is a sheet set apart from the text (`nbNote`). It has a kind, and the kin
 nbNote "What the standard says, or what NumPy does.", nkReference, "The reference"
 nbNote "How it is done here, in Nim.", nkNim, "In Nim"
 nbNote "What was verified, and how.", nkDone, "Checked"
+nbNote "How narry, or this site, is made.", nkMade, "How it is made"
 nbNote "What a reader should be careful about.", nkWarning, "Careful"
 nbNote "What is still open.", nkQuestion, "A question"
 nbNote "Something worth knowing beside the text.", nkInfo, "By the way"

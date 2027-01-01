@@ -6,7 +6,7 @@
 ## - `nbToc`: the contents, from the `##` and `###` headings
 ## - `nbBarIcons`: the icons of the bar at the top of every page, with what each does
 ## - `nbNote text, kind, title`: a sheet set apart (`nkPlain`, `nkInfo`, `nkReference`, `nkNim`,
-##   `nkDone`, `nkWarning`, `nkQuestion`)
+##   `nkDone`, `nkMade`, `nkWarning`, `nkQuestion`)
 ## - `nbCards what: nbCard(title, href, small, kind): ...`: a grid of cards; `nbPostCard` is the
 ##   card of a devlog post, `kindTag(kind)` the tag of its kind, `nbKinds` their legend
 ## - `nbKindFilter posts`: the kinds of post as tags to press, which show only the posts of one kind
@@ -279,6 +279,7 @@ type NoteKind* = enum
   nkReference = "reference"  ## about the reference: what the Array API standard says, what NumPy does
   nkNim = "nim"            ## about Nim and Nimony: how the library does it, and why
   nkDone = "done"          ## what is done, what works, what was verified
+  nkMade = "made"          ## how something is made: the lime of the work on tools
   nkWarning = "warning"    ## something to watch out for
   nkQuestion = "question"  ## an open question, for Pietro or for a later step
 
