@@ -31,5 +31,5 @@ The figure draws a formula of x and y as a map with hills and seas, while the re
 ## Links
 
 - `formula.nim` (the reader), `ways.nim` (two ways to run it), `picture.nim` (the colours), `times.txt`, here
-- [`vectorize`](../../every-number/)
+- [`vectorize`](https://pietroppeter.github.io/narry/devlog/every-number/)
 - [Himmelblau's function](https://en.wikipedia.org/wiki/Himmelblau%27s_function)

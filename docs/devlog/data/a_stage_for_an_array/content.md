@@ -32,8 +32,8 @@ Not checked: macOS, Windows, and Nim's `devel` branch. Open when the post was wr
 
 ## Links
 
-- [Decisions](../../../decisions/) 0002, 0004, 0005, 0007, 0008 and 0010
-- [The look, iterated](../../the-look-iterated/)
+- [Decisions](https://pietroppeter.github.io/narry/decisions/) 0002, 0004, 0005, 0007, 0008 and 0010
+- [The look, iterated](https://pietroppeter.github.io/narry/devlog/the-look-iterated/)
 - [nimaki](https://github.com/pietroppeter/nimaki)
 - [An array for scientific Nim](https://pietroppeter.github.io/claude-artifacts/nim-array-api/), where the idea was first worked out
 - `measured.json` and `roadmap_that_day.json`, here

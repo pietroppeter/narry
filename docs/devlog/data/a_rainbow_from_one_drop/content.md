@@ -36,5 +36,5 @@ A program written with narry bends sunlight in one round drop of water and count
 ## Links
 
 - `rainbow.nim` (the program), `check.nim`, `colours.py`, here
-- [Rays through a glass ball](../../rays-through-a-glass-ball/), whose `meet` bends the light
+- [Rays through a glass ball](https://pietroppeter.github.io/narry/devlog/rays-through-a-glass-ball/), whose `meet` bends the light
 - [Newton's *Opticks*](https://www.gutenberg.org/ebooks/33504)

@@ -1,0 +1,11 @@
+# The short Markdown file of each post, for agents.
+- at: 2027-01-01 07:18
+  phase: 7
+  about: docs
+  context: "Each post has its content as a short Markdown file, but only the repository had it: an agent that starts from llms.txt could not know. We proposed to serve it beside the post and to say so in llms.txt."
+  decision: "Do it."
+  kind: steer
+  weight: ok
+  asked: "Serve each file beside its post, and link it from llms.txt?"
+  record: "0031, 0136"
+  source: HZH6CBCa4zzQMzwjSrfuJX

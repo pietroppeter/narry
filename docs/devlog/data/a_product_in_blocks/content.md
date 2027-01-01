@@ -37,5 +37,5 @@ On a GPU, the matrix product of narry, an array library for Nim, now gives each 
 ## Links
 
 - `mac.txt`, `kernels_mac.txt`, `cooperative_mac.txt`, `gen.py`, `product_that_day.nim` here
-- [Decision 0123](../../../decisions/#0123-on-a-gpu-a-product-is-made-in-blocks-and-a-long-one-in-pieces), [Upstream debt](../../../upstream/)
+- [Decision 0123](https://pietroppeter.github.io/narry/decisions/#0123-on-a-gpu-a-product-is-made-in-blocks-and-a-long-one-in-pieces), [Upstream debt](https://pietroppeter.github.io/narry/upstream/)
 - [MLX's kernel](https://github.com/ml-explore/mlx/blob/main/mlx/backend/metal/kernels/steel/gemm/gemm.h)

@@ -1126,7 +1126,7 @@ nbSave
   already clear; a second new agent checks each statement against its source; a third, who gets only the words of the page, says what the page is for, how its main picture or number was made and what the library does in it; a fourth lists the sentences it cannot follow. What they miss is repaired. Follow the skill `.claude/skills/clear-post/`, and for the last reader
   `.claude/skills/fresh-reader/`. These are the only agents you start without being asked.
 - **Every post has its content as plain Markdown too**, `docs/devlog/data/<the notebook's name>/content.md`: what the post says, without its style, in at most 500 words, for agents and for whoever rewrites it. It is written from the finished text, and a pull
-  request that changes what the post says changes it too.
+  request that changes what the post says changes it too. The site serves it beside the post as `index.md` (`usePost` does it), and `llms.txt` says so: write its links as whole addresses. `tools/agentfiles.nim` fails for a post without one.
 - Lead with the findings. Readable on a phone in ten to fifteen minutes; long listings and raw
   data go in `nbFold`. End with `## What this changes for narry` (in a side quest, `## What
   this taught narry`) and `## Sources`.

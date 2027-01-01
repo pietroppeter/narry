@@ -29,7 +29,7 @@ A small 3D scene can be made with an array library alone, with no 3D engine. nar
 - Nowell's own post on the mapping that makes the land round was not read.
 
 ## Links
-- [Upstream debt](../../upstream/)
+- [Upstream debt](https://pietroppeter.github.io/narry/upstream/)
 - [How Townscaper Works](https://www.gamedeveloper.com/game-platforms/how-townscaper-works-a-story-four-games-in-the-making)
 - [Modelling the evolution of human trail systems](https://arxiv.org/abs/cond-mat/9805158)
 - [Squaring the disc](https://arxiv.org/abs/1509.06344)

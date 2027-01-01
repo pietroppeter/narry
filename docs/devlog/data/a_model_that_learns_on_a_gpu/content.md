@@ -31,5 +31,5 @@ narry's logistic regression ran on a GPU from the start, slowly, because its opt
 
 ## Links
 
-- [The plan for a GPU](../the-plan-for-a-gpu/), [An array in a GPU](../an-array-in-a-gpu/), decision 0124
+- [The plan for a GPU](https://pietroppeter.github.io/narry/devlog/the-plan-for-a-gpu/), [An array in a GPU](https://pietroppeter.github.io/narry/devlog/an-array-in-a-gpu/), decision 0124
 - `fits.nim`, `mac.txt`, `walk.nim`, `nine.nim`

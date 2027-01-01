@@ -33,7 +33,7 @@ The plan of 26 December 2026 for phase 6, the last before narry is announced: on
 
 ## Links
 
-- [narry for Python](../../narry_for_python.nim), the first try
-- [A PCA and a line](../../a_pca_and_a_line.nim)
-- [The last names](../../the_last_names.nim)
+- [narry for Python](https://pietroppeter.github.io/narry/devlog/narry-for-python/), the first try
+- [A PCA and a line](https://pietroppeter.github.io/narry/devlog/a-pca-and-a-line/)
+- [The last names](https://pietroppeter.github.io/narry/devlog/the-last-names/)
 - [array-api-tests](https://github.com/data-apis/array-api-tests)

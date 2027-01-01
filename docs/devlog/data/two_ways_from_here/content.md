@@ -33,6 +33,6 @@ On 25 December 2026, after phase 2, either linear algebra or using the library c
 
 ## Links
 
-- [Milestone M3](../../milestone_three.nim)
-- [Every loop over plain rows](../../every_loop_over_plain_rows.nim)
-- [Decision 0066](../../../decisions/0066-use-it-before-linear-algebra.md)
+- [Milestone M3](https://pietroppeter.github.io/narry/devlog/milestone-three/)
+- [Every loop over plain rows](https://pietroppeter.github.io/narry/devlog/every-loop-over-plain-rows/)
+- [Decision 0066](https://pietroppeter.github.io/narry/decisions/#0066-the-library-is-used-on-scikit-learn-and-scipy-before-linear-algebra-is-built)

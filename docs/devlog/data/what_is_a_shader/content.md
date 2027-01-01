@@ -35,4 +35,4 @@ A shader is a small function that is told where one pixel is and answers its col
 
 - `waves.nim`, `waves.wgsl`, `shader.wgsl`, `kernel.wgsl`, `measured.txt`, `browser.txt`, `iphone.txt`, here
 - [WGSL](https://www.w3.org/TR/WGSL/)
-- [A GPU for narry](../../a-gpu-for-narry/), [A right answer in float32](../../a-right-answer-in-float32/)
+- [A GPU for narry](https://pietroppeter.github.io/narry/devlog/a-gpu-for-narry/), [A right answer in float32](https://pietroppeter.github.io/narry/devlog/a-right-answer-in-float32/)

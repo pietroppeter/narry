@@ -36,6 +36,6 @@ Times are on one thread; lower is better.
 
 ## Links
 
-- [Decision 0118](../../../decisions/#0118-sparse-tables-come-in-by-two-products)
-- [Where each function lives](../../where-each-function-lives/)
+- [Decision 0118](https://pietroppeter.github.io/narry/decisions/#0118-sparse-tables-come-in-by-two-products)
+- [Where each function lives](https://pietroppeter.github.io/narry/devlog/where-each-function-lives/)
 - `table.nim`, `positions.nim`, `products.nim`

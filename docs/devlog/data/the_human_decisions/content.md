@@ -32,7 +32,7 @@ narry, an array library for Nim, is written by coding agents, and one person, Pi
 
 ## Links
 
-- [Human decisions](../../human-decisions/), the whole record
-- [Decisions](../../decisions/): 0044
+- [Human decisions](https://pietroppeter.github.io/narry/human-decisions/), the whole record
+- [Decisions](https://pietroppeter.github.io/narry/decisions/): 0044
 - `docs/data/human_decisions/`, `tools/humandecisions.nim`
 - [yammy](https://github.com/pietroppeter/yammy), the YAML library

@@ -29,4 +29,4 @@ A snow globe computed with narry in the browser, which feels how a phone is held
 ## Links
 - [Fluid Simulation using Laplacian Eigenfunctions](https://www.dgp.toronto.edu/~tyler/fluids/FluidDynamicsLaplacianEigenfunctions.pdf)
 - [Device Orientation and Motion](https://www.w3.org/TR/orientation-event/)
-- [Upstream debt](../../upstream/)
+- [Upstream debt](https://pietroppeter.github.io/narry/upstream/)

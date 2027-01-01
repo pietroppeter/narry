@@ -27,7 +27,8 @@ for p in sitePages:
     group = p.group
     text.add &"\n## {group}\n\n"
   text.add &"- [{p.title}]({p.href}): {p.what}\n"
-text.add "\n## Optional\n\nThe dated posts, newest first: each step explained. Pages in HTML.\n\n"
+text.add "\n## Optional\n\nThe dated posts, newest first: each step explained. Pages in HTML. What a post says in short " &
+  "is Markdown beside it: add `index.md` to its address.\n\n"
 for p in devlogPosts():
   text.add &"- [{p.title}](devlog/{p.slug}/): {p.reference}, {p.date}. {p.lede}\n"
 writeFile(docsDir / "llms.txt", text)

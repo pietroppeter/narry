@@ -36,7 +36,7 @@ Nanoseconds an item, a million items, on C, narry on one core of a virtual machi
 ## Links
 
 - `bench.nim`, `left.nim`, `numpy_bench.py`, `measure.sh`, `measured.json`, here
-- [Decision 0061](../../../decisions/#0061-one-check-for-a-whole-walk-and-a-mask-where-positions-go)
-- [An array nobody can name](../../an-array-nobody-can-name/)
-- [The price of a small array](../../the-price-of-a-small-array/)
-- [How array loops get fast](../../how-array-loops-get-fast/)
+- [Decision 0061](https://pietroppeter.github.io/narry/decisions/#0061-one-check-for-a-whole-walk-and-a-mask-where-positions-go)
+- [An array nobody can name](https://pietroppeter.github.io/narry/devlog/an-array-nobody-can-name/)
+- [The price of a small array](https://pietroppeter.github.io/narry/devlog/the-price-of-a-small-array/)
+- [How array loops get fast](https://pietroppeter.github.io/narry/devlog/how-array-loops-get-fast/)

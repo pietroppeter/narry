@@ -6,6 +6,8 @@
 ##   as JSON beside each (`tools/apidoc.nim` makes them);
 ## - `docs/coverage/index.md`: the coverage map, one line per function of the standard.
 ##
+## What a post says in short, `docs/devlog/<slug>/index.md`, is written with its page (`usePost` in `docs/blocks.nim`).
+##
 ## Not a page: it has no HTML. Nothing in these files is typed twice: the modules and their
 ## names come from the source, the pages from `sitePages` (the list the home page draws its
 ## cards from), the posts from their first lines, the numbers from `reference/PIN` and
@@ -196,11 +198,13 @@ Pages in HTML.
   for p in sitePages:
     if p.group == "Follow the work": text.add &"- [{p.title}]({p.href}): {p.what}\n"
 
-  text.add "\n" & """
+  text.add "\n" & &"""
 ## Optional
 
-The dated posts, newest first: each step explained, with the code and the reasons. Pages in
-HTML, some of them long.
+The dated posts, newest first: each step explained, with the code and the reasons. The links lead to
+pages in HTML, some of them long. **Each post is also a short Markdown file, of about 500 words: add
+`index.md` to its address**, as in [devlog/{posts[0].slug}/index.md](devlog/{posts[0].slug}/index.md). It has the
+point, the facts, the terms, what is not known and the links. Read that first.
 
 """
   for p in posts:

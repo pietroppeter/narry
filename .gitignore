@@ -15,6 +15,7 @@ docs/api/
 docs/coverage/index.md
 docs/guide/index.md
 docs/for-agents/index.md
+docs/devlog/*/index.md
 _site/
 # compiled binaries
 docs/all

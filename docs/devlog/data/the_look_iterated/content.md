@@ -31,6 +31,6 @@ The site of narry, an array library for Nim, started with a look called Abaco, m
 
 ## Links
 
-- [A stage for an array](../a-stage-for-an-array/), where Abaco is described
-- [Decision 0010](../../decisions/#0010-the-look-is-tessere)
+- [A stage for an array](https://pietroppeter.github.io/narry/devlog/a-stage-for-an-array/), where Abaco is described
+- [Decision 0010](https://pietroppeter.github.io/narry/decisions/#0010-the-look-is-tessere)
 - `looks.json` and `contrast.nim` in this folder, `docs/theme.nim`

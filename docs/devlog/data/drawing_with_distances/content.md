@@ -34,4 +34,4 @@ A landscape can be one function: how far is the nearest thing from this point? A
 
 - `land.wgsl`, `land.nim`, `shapes.nim`, `march.nim`, `check.nim`, `times.txt`, `gpu.txt`, `iphone.txt`, here
 - [Hart's paper](https://graphics.stanford.edu/courses/cs348b-20-spring-content/uploads/hart.pdf)
-- [What is a shader?](../../what-is-a-shader/), [Rays through a glass ball](../../rays-through-a-glass-ball/)
+- [What is a shader?](https://pietroppeter.github.io/narry/devlog/what-is-a-shader/), [Rays through a glass ball](https://pietroppeter.github.io/narry/devlog/rays-through-a-glass-ball/)

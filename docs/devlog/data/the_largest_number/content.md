@@ -34,6 +34,6 @@ Nanoseconds a number for a million numbers, lower is better: before, now, NumPy.
 
 ## Links
 
-- [The slow loops, one reason each](../../the-slow-loops/)
-- [Upstream debt](../../../upstream/)
+- [The slow loops, one reason each](https://pietroppeter.github.io/narry/devlog/the-slow-loops/)
+- [Upstream debt](https://pietroppeter.github.io/narry/upstream/)
 - `tries.c`, `measured.json`, `tests/test_short_rows.nim`

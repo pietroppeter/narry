@@ -1671,17 +1671,34 @@ func longDate*(p: Post): string =
   ## `12 November 2026`
   p.day.format("d MMMM yyyy")
 
+proc putTwin(p: Post, pageFile, data: string): string =
+  ## The post's twin in Markdown, `index.md` beside its page: `content.md` of its data folder as it is, and where the whole post
+  ## and the files it names are. Gives the twin's name, or "" when the post has no `content.md`.
+  let source = repoDir / data / "content.md"
+  if not fileExists(source): return ""
+  createDir(pageFile.parentDir)
+  writeFile(pageFile.parentDir / "index.md", readFile(source).strip & &"""
+
+
+## The whole post
+
+- [The page]({siteUrl}devlog/{p.slug}/), for people: {p.reference}, {p.date}
+- [The files named here]({repoUrl}/tree/main/{data}) and [the page's source]({rawUrl}docs/devlog/{data.lastPathPart}.nim)
+""")
+  "index.md"
+
 proc usePost*(nb: var Nb, toc = true) =
   ## A devlog post: reads the first lines of the notebook (`## devlog: ...`, `## kind: ...`),
   ## writes the page to `docs/devlog/<slug>/index.html`, and adds the title (number and date,
-  ## title, lede) and, unless `toc = false`, the contents. Call it right after `nbInit`.
+  ## title, lede) and, unless `toc = false`, the contents. What the post says in short, `content.md` of its data folder, is served
+  ## beside the page as `index.md`, for agents. Call it right after `nbInit`.
   let p = readPost(nb.doc.thisFile.string)
   doAssert p.slug.len > 0, nb.doc.thisFile.string & ": " & firstLine
   nb.doc.filename = docsDir / "devlog" / p.slug / "index.html"
+  let data = "docs/devlog/data" / nb.doc.thisFile.string.splitFile.name
   nb.usePage(section = "Devlog", title = p.title & " · " & libraryName,
-             description = p.lede, homeHref = "../../", sectionHref = "../")
+             description = p.lede, homeHref = "../../", sectionHref = "../", markdown = p.putTwin(nb.doc.filename, data))
   nb.add newNbTitle(kicker = &"""{refTag(p.reference, p.kind)} · {p.longDate}""",
                     title = p.title, lede = p.lede)
   if toc: nb.addToc()   # with numbers, as on every page: `side.19`, section 2.1
-  let data = "docs/devlog/data" / nb.doc.thisFile.string.splitFile.name
   if dirExists(repoDir / data): nb.builtWith(data)   # everything else the post was built with

@@ -41,6 +41,6 @@ Not now: a loop written by a macro, vector instructions by hand, typed arrays or
 ## Links
 
 - `one_loop.nim`, `chains.nim`, `reuse.nim`, `prototype.diff`, `measure.sh`, `measured.json`, here
-- [What does `a + b * c` cost?](../../what-does-a-plus-b-times-c-cost/)
-- [An array nobody can name](../../an-array-nobody-can-name/)
+- [What does `a + b * c` cost?](https://pietroppeter.github.io/narry/devlog/what-does-a-plus-b-times-c-cost/)
+- [An array nobody can name](https://pietroppeter.github.io/narry/devlog/an-array-nobody-can-name/)
 - [NumPy's `temp_elide.c`](https://github.com/numpy/numpy/blob/v2.5.5/numpy/_core/src/multiarray/temp_elide.c)
