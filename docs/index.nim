@@ -260,6 +260,22 @@ flowchart TD
 """, "One program, and who can do its sums."
 
 nbText: """
+Every array has the same type, `Array`. What it holds and where its numbers live are not part of the type: you ask the array, with `dtype` and `backend`. So a procedure that you write once takes them all:
+"""
+
+nbCode:
+  proc centred(x: Array): Array =
+    x - mean(x)
+
+  let ages = asarray([1.0, 2.0, 6.0])
+  echo centred(ages)
+  echo dtype(ages), " ", backend(ages)
+
+nbText: """
+[Why there is one type](backends/#one-type-for-every-array), and what else it could have been, is on the page *Backends*.
+"""
+
+nbText: """
 ### Linear algebra
 
 Systems of equations, least squares, eigenvalues and the other ways to take a table apart. How much does each fruit cost, if you only have three receipts?

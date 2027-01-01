@@ -1,0 +1,10 @@
+# Where a reader finds what the type of an array is.
+- at: 2027-01-01 07:09
+  phase: 7
+  about: docs
+  context: "He asked where one finds the type of an array. It was far down in the Reference, and the user guide did not say it. A section in the guide and a first place in the Reference were proposed."
+  decision: "Yes, and the home page and the page Backends say it too, with the discussion that led to the design of the type."
+  kind: steer
+  weight: own
+  toward: show
+  source: BXy79VY5Bur6sy7rwiUm2G

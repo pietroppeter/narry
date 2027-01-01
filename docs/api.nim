@@ -46,6 +46,8 @@ nbText: &"""
 {plural(nExamples, "example", "examples")}. {nStandard} of the {coverage["functions"].len} names of the
 Array API standard are exported so far; the [coverage map](../coverage/) follows the standard
 name by name, this page follows the code.
+
+Every array has the same type, [`Array`](#the-type-of-an-array).
 """
 
 block:

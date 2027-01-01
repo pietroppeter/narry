@@ -139,6 +139,25 @@ say """
 
 `ndim` is how many axes there are, `size` how many items.
 
+## The type of an array
+
+It is `Array`, for every array. The shape, the dtype and the backend are not part of the type: they
+are values, which you read when the program runs. So a procedure of yours takes an `Array` and gives back an
+`Array`, whatever is inside, and arrays that hold different things fit in one list.
+"""
+
+example "start/type"
+
+say """
+`{.raises: ArrayError.}` says that the procedure can fail. Nimony asks for it, and on Nim 2 you can leave it out
+([more below](#when-something-fails)).
+
+- There is no `Array[float]`. If your procedure needs floats, it asks `dtype(x)`.
+- An `Array` is a reference: after `b = a`, both names are the same array. `copy(a)` makes a new one.
+
+The [Reference](../api/#the-type-of-an-array) has it first. How it is defined, why there is one type, and what the other
+ways would have cost, are on the page [Backends](../backends/#one-type-for-every-array).
+
 ## Making an array
 
 From numbers you already have: a list for one axis, a list of rows for two, and so on. A list

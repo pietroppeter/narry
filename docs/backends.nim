@@ -48,6 +48,61 @@ a program adds one of its own.
 
 nbToc
 
+# the type below is what the macro writes: this stops the page when the macro writes another
+doAssert "Array* = ref object\\n    case bk: Backend" in readFile(root / "src" / "narry" / "compat" / "backendsbody.nim")
+
+nbText: """
+## One type for every array
+
+Every array of narry has the type `Array`, whatever it holds and wherever its numbers live. This is its
+definition, in a program that adds no backend of its own:
+
+```nim
+type
+  Backend* = enum
+    bkCpu, bkTape
+
+  Array* = ref object
+    case bk: Backend
+    of bkCpu: cpu: CpuArray
+    of bkTape: tape: TapeArray
+```
+
+An object with a `case` inside is what Nim calls a variant: which fields it has depends on a value it carries. Here
+the value is the backend, `bk`, and the one other field is that backend's own array, which keeps the numbers, the dtype and
+the shape. A program never reads these fields: it asks `backend(a)`, `dtype(a)` and `shape(a)`.
+
+### Why one type
+
+The type could have said more, and each time there was a choice, with a price:
+
+- **The dtype is a value.** The other way is `Array[float]`, as Arraymancer's `Tensor[float]`. But a program that opens a
+  file learns what is in it only when it runs, and the standard treats a dtype as a value too. The price: an array
+  with the wrong dtype is noticed when the program runs, not when it compiles, and a type of your own cannot be what an array
+  holds ([decision 0011](../decisions/#0011-the-element-type-of-an-array-is-a-value-its-dtype-not-a-part-of-its-type)).
+- **The backend is a value.** The first plan was to write every function for any type that has the right operations (in Nim, a generic function over a
+  *concept*), so the backend would have been in the type of every array. The compiler then makes a copy of each
+  function for each backend. Burn, a library for Rust, was built that way and changed: it reports
+  rebuilds up to 15 times faster since. The price: two arrays on two backends in one call fail when the program runs
+  ([decision 0015](../decisions/#0015-the-backend-is-chosen-at-run-time-from-a-closed-set-reached-directly)).
+- **The concepts stayed, inside the library.** They check that a backend has everything it says it has
+  ([decision 0018](../decisions/#0018-one-array-type-over-a-closed-set-of-backends-the-concepts-check-the-backends)).
+- **The list of backends is fixed when a program is built.** A list that grows while the program runs needs a table of
+  functions, and a slower call for each operation. With a fixed list, a `case` is enough
+  ([decision 0037](../decisions/#0037-the-set-of-backends-is-closed-when-a-program-is-built-not-when-narry-is-written)).
+- **An `Array` is a reference.** At first it was a plain object, and in JavaScript Nim copied its shape and
+  strides each time a function returned it. As a reference, adding two arrays of four numbers went from 4.7 to 1.6
+  microseconds there. The price: an `Array` that was never given a value is `nil`, and using it stops the program
+  ([decision 0023](../decisions/#0023-an-array-is-a-reference)).
+
+The whole discussion, with the code and the measurements, is in three posts:
+[How other languages do arrays](../devlog/how-other-languages-do-arrays/#burn-a-backend-trait-and-what-happened-to-it) has Burn's story,
+[One array, two backends](../devlog/one-array-two-backends/) built the type and timed the other ways, and
+[An open set of backends](../devlog/an-open-set-of-backends/) let a program add its own.
+[Tensors and arrays in Nim](../devlog/tensors-and-arrays-in-nim/#should-the-element-type-be-in-the-type) has what
+Arraymancer's author came to think of the dtype in the type.
+"""
+
 nbText: &"""
 ## The backends there are
 

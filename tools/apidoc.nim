@@ -215,6 +215,9 @@ func cleanSignature(code: string): string =
   ## Nim's signature without the effects it inferred (`raises`, `tags`, `forbids`, `gcsafe`):
   ## a reader needs the arguments; the effects are in the source.
   result = code
+  # the fields of `Array` are not exported, and jsondoc leaves a `case` with nothing in it
+  let empty = result.find("\n  case\n")
+  if empty >= 0: return result[0 ..< empty]
   let a = result.find("{.")
   if a < 0: return
   let b = result.find(".}", a)
@@ -296,6 +299,8 @@ proc adopt(m: var ApiModule, internal: seq[ApiModule]) =
           if m.symbols[k].doc.len == 0:
             m.symbols[k].doc = docBlock(lines, i + 1)
             m.symbols[k].examples = examplesOf(m.symbols[k].doc)
+  # a name exported again stands where its `export` line does, not after everything else
+  m.symbols = m.symbols.sortedByIt(it.lines[0])
 
 proc apiReference*(): seq[ApiModule] =
   let all = modules()
