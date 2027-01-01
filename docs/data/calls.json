@@ -1,0 +1,121 @@
+{
+  "about": "Three calls that fail on purpose, and the procedures at work when each failed, from the outside in. Written by tools/calls.nim --update.",
+  "calls": [
+    {
+      "id": "sum",
+      "program": "let a = asarray([1, 2, 3], dtInt8)\nlet b = asarray([0.5, 0.25])\na + b",
+      "fails": "the two shapes do not fit",
+      "steps": [
+        {
+          "procedure": "+",
+          "module": "operators.nim",
+          "part": "typed"
+        },
+        {
+          "procedure": "reusing",
+          "module": "operators.nim",
+          "part": "typed"
+        },
+        {
+          "procedure": "binaryOver",
+          "module": "backend.nim",
+          "part": "requests"
+        },
+        {
+          "procedure": "binaryOverAt",
+          "module": "dispatch.nim",
+          "part": "requests"
+        },
+        {
+          "procedure": "binaryOverOn",
+          "module": "dispatch.nim",
+          "part": "requests"
+        },
+        {
+          "procedure": "binaryOver",
+          "module": "backends/cpu.nim",
+          "part": "cpu"
+        },
+        {
+          "procedure": "computed",
+          "module": "backends/cpu.nim",
+          "part": "cpu"
+        },
+        {
+          "procedure": "broadcastShapes",
+          "module": "shapes.nim",
+          "part": "words"
+        }
+      ]
+    },
+    {
+      "id": "mask",
+      "program": "let a = asarray([1.0, 2.0, 3.0])\na[a > 1.5] += a",
+      "fails": "the mask picks two numbers, and three are added",
+      "steps": [
+        {
+          "procedure": "updatePart",
+          "module": "operators.nim",
+          "part": "typed"
+        },
+        {
+          "procedure": "apply",
+          "module": "functions.nim",
+          "part": "functions"
+        },
+        {
+          "procedure": "binary",
+          "module": "backend.nim",
+          "part": "requests"
+        },
+        {
+          "procedure": "binaryAt",
+          "module": "dispatch.nim",
+          "part": "requests"
+        },
+        {
+          "procedure": "binaryOn",
+          "module": "dispatch.nim",
+          "part": "requests"
+        },
+        {
+          "procedure": "binary",
+          "module": "backends/cpu.nim",
+          "part": "cpu"
+        },
+        {
+          "procedure": "binaryOver",
+          "module": "backends/cpu.nim",
+          "part": "cpu"
+        },
+        {
+          "procedure": "computed",
+          "module": "backends/cpu.nim",
+          "part": "cpu"
+        },
+        {
+          "procedure": "broadcastShapes",
+          "module": "shapes.nim",
+          "part": "words"
+        }
+      ]
+    },
+    {
+      "id": "solve",
+      "program": "let a = asarray([[1.0, 2.0], [2.0, 4.0]])\nsolve(a, asarray([1.0, 2.0]))",
+      "fails": "the second row is twice the first, so there is no one answer",
+      "steps": [
+        {
+          "procedure": "solve",
+          "module": "decompositions.nim",
+          "part": "solvers"
+        },
+        {
+          "procedure": "needsAnInverse",
+          "module": "decompositions.nim",
+          "part": "solvers"
+        }
+      ]
+    }
+  ]
+}

@@ -42,6 +42,8 @@ const sitePages* = [
            what: "Every page of this site can be commented on with Bubble Star, in writing or by voice. How to do it, and where to send your comments."),
   SitePage(group: "How it is made", title: "How agents build narry", href: "how-agents-build-narry/", kind: nkDone,
            what: "For people: who does what, one change followed from a question to the site, the mistakes behind the rules, and who decides."),
+  SitePage(group: "How it is made", title: "Architecture", href: "architecture/", kind: nkDone,
+           what: "How narry is built up: its goals in order, its parts and what each may use, a few calls followed through them, and our own words explained."),
   SitePage(group: "How it is made", title: "AGENTS.md, the rules for agents", href: "agents/", kind: nkDone,
            what: "The file AGENTS.md, word for word: the instructions that a coding agent reads before it works on narry itself. Long, and written for agents."),
   SitePage(group: "How it is made", title: "Decisions", href: "decisions/", kind: nkDone,

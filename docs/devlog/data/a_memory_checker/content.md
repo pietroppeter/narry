@@ -1,6 +1,13 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A memory checker, and the bytes a failure kept
 
+```yaml
+did:
+  - {kind: fixed, part: requests, what: "A refused operation gives its memory back on Nim 2"}
+  - {kind: added, part: tests, what: "tools/lengi.sh runs the tests under a memory checker"}
+  - {kind: rule, part: rules, what: "A call that can fail has a line of its own, never inside a constructor"}
+```
+
 ## Point
 
 narry was checked with lengi, an interpreter that watches every access to memory. It found one leak, on Nim 2 only. It is fixed. AddressSanitizer now runs on every push, lengi before each release.

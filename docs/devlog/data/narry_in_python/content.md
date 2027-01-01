@@ -1,6 +1,13 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # narry in Python
 
+```yaml
+did:
+  - {kind: added, part: python, what: "The Python package, through ctypes"}
+  - {kind: added, part: ci, what: "Wheels for five systems, each tried there"}
+  - {kind: rule, part: rules, what: "No value is made in Python"}
+```
+
 ## Point
 
 narry is a Python package too, `import narry as ny`: one file for each system, checked there, and waiting for a release to be published. On 27 December 2026 it has no random numbers, drawings or arrays on a GPU.

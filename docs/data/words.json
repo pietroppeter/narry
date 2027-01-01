@@ -1,0 +1,30 @@
+{
+  "about": "Words of our own: what this project calls things, for the page Architecture. The words that every array library shares are in the user guide. A word that a fresh reader stumbled on belongs here. `where` is a page of the site.",
+  "groups": [
+    {"name": "In the library", "words": [
+      {"word": "dtype", "what": "the type of the numbers in an array, such as `float64`: a value that a program can ask for and change. The word is NumPy's", "where": "guide/", "title": "User guide"},
+      {"word": "backend", "what": "the part that holds the numbers of an array and computes with them: the processor's own memory, a GPU, another library. Each array says which one it is on", "where": "backends/", "title": "Backends"},
+      {"word": "request", "what": "one of the things a backend can be asked for, such as *add these two*, *sum along this axis*. Every function of narry is made of requests", "where": "backends/", "title": "Backends"},
+      {"word": "capability", "what": "a group of requests that a backend says it can answer, such as views or matrix products. A program can ask before it calls", "where": "backends/", "title": "Backends"},
+      {"word": "kernel", "what": "the work on one number, or on a few at a time, that a loop repeats. On a GPU, the small program that runs once for each item of the answer", "where": "devlog/an-array-in-a-gpu/", "title": "the first GPU backend"},
+      {"word": "view", "what": "an array that reads the numbers of another one in its own way, such as every second row, and copies none of them", "where": "guide/", "title": "User guide"},
+      {"word": "tape", "what": "a small backend that writes down what it is asked and computes only when somebody reads the numbers", "where": "backends/", "title": "Backends"},
+      {"word": "oneLoop()", "what": "a line that asks for one loop over a whole formula, in place of a loop for each operation. Only on Nimony, and an experiment", "where": "api/", "title": "Reference"},
+      {"word": "compat", "what": "the folder of the library where the differences between compilers, and between C and JavaScript, are kept", "where": "two-compilers/", "title": "Nim 2 and Nimony"}
+    ]},
+    {"name": "In the tests", "words": [
+      {"word": "referee", "what": "the stored answers of NumPy and the program that compares ours with them", "where": "coverage/", "title": "Coverage map"},
+      {"word": "case", "what": "one call with its arguments and what NumPy answered, kept in a file", "where": "coverage/", "title": "Coverage map"},
+      {"word": "pin", "what": "the exact versions we measure against: NumPy, the standard, Nim, Nimony. They are at the foot of every page", "where": "decisions/", "title": "Decisions"},
+      {"word": "Nimony", "what": "a new compiler for Nim, written from scratch. narry compiles with it and with Nim 2", "where": "two-compilers/", "title": "Nim 2 and Nimony"}
+    ]},
+    {"name": "In the work", "words": [
+      {"word": "step", "what": "a piece of work small enough to check, with its own pull request and usually a post that explains it. Steps that lead to one goal are a *phase*", "where": "roadmap/", "title": "Roadmap"},
+      {"word": "side quest", "what": "a step that makes something to play with, or tells a piece of history, and never holds up the others", "where": "about-side-quests/", "title": "How side quests work"},
+      {"word": "post number", "what": "the kind of a post and a number, such as *side.17*. It never changes, so it can be quoted", "where": "devlog/", "title": "Devlog"},
+      {"word": "stage", "what": "the command that starts the repository of a new library with the site, the rules and the checks of this one", "where": "devlog/a-stage-for-the-next-library/", "title": "A stage for the next library"},
+      {"word": "Operetta", "what": "Pietro's name for the way of working that his projects with coding agents share", "where": "devlog/does-c4-fit-a-library/", "title": "How to describe the architecture of narry"},
+      {"word": "Bubble Star", "what": "the speech bubble at the top of every page, with which a reader writes or speaks comments on it", "where": "review-a-page/", "title": "How to review a page"}
+    ]}
+  ]
+}

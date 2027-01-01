@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Rays through a glass ball
 
+```yaml
+did:
+  - {kind: found, part: cpu, what: "A long formula loses to a loop, because every step goes through memory"}
+  - {kind: rule, part: site, what: "Guideline for side quests: look for a case whose answer is nothing"}
+```
+
 ## Point
 
 A small ray tracer written with narry keeps all the rays of a picture in tables, one ray in a column, with no loop over rays. Checking that a ball which bends nothing cannot be seen found two mistakes. On a processor a plain loop for each ray is faster than the tables; in a browser the tables are faster than the loop we wrote.

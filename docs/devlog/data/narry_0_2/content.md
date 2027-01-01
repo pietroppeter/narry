@@ -1,6 +1,14 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # narry 0.2: unboxing linear algebra and Fourier transforms
 
+```yaml
+did:
+  - {kind: added, part: solvers, what: "Linear algebra and Fourier transforms"}
+  - {kind: faster, part: cpu, what: "The matrix product uses wide registers"}
+  - {kind: fixed, part: solvers, what: "eigvals gave wrong numbers without an error"}
+  - {kind: added, part: typed, what: "Lists in plain brackets, and like = x"}
+```
+
 ## Point
 
 narry 0.2.0 came out on 26 December 2026, nineteen hours after 0.1.2. It added linear algebra and the Fourier transforms, less typing, faster matrix products and a new name: nimarray became narry. True of that day, except the section on 0.2.1.

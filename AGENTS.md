@@ -212,6 +212,15 @@ page; the page *How agents build narry* explains the work for people. It is adap
 - `uv run tools/coverage.py` rewrites the coverage map from the standard's stubs, keeping
   `status` and `note`; run it when the pin moves.
 
+## The parts of narry
+
+- **`docs/data/parts.json` is the one list of narry's parts** (decision 0138): the files of each and, for the library, the parts it may import. `nim r tools/parts.nim` (in CI) fails on a file that is in no part,
+  on an import the list does not allow, on a circle, and on a module that breaks a rule of the list without being excused. Move the code first; change the list only when the new import is right, and say why in the
+  pull request. `nim r tools/parts.nim FILE` says where a file belongs.
+- The page *Architecture* (`docs/architecture.nim`) is made from it, in arc42's order. It has the goals in order (decision 0147): when two pull apart, the one above wins, unless a record says why not.
+- It follows three calls through the parts. When `tools/calls.nim` fails, run it with `--update` and read the words around that call again.
+- A word of our own that a fresh reader could not follow goes in `docs/data/words.json`, and the text that uses it links the page's section *Our own words*.
+
 ## Arrays, dtypes and backends
 
 - An array is one type, `Array`. What it holds is its dtype and where its numbers live is its
@@ -221,7 +230,7 @@ page; the page *How agents build narry* explains the work for people. It is adap
   writes (decision 0037): the enum `Backend`, the type `Array` (a reference to a variant over
   the backends; decision 0023) and, for each request, a procedure with a branch per backend
   (`unaryAt`). A backend is reached directly, with a `case`. No other module of the library
-  names a backend, and a function of the standard never does.
+  names a backend, except the few that `docs/data/parts.json` excuses, each with its reason.
 - **The list of backends is closed when a program is built** (decision 0037): the library's
   own, `cpu` and `tape`, then the ones of `-d:narryBackends=tally,other`, which the
   program's module `narry_backends` imports and exports. `declareBackends`
@@ -362,7 +371,7 @@ page; the page *How agents build narry* explains the work for people. It is adap
     of lines. A template may not use a name another template injects (Nimony checks it when declared): write the loop
     in a procedure.
 - **The CPU backend is also a library with a C interface** (decisions 0003 and 0087): `nim r tools/library.nim` builds it from `src/narry/capi.nim`, and
-  a program built with `-d:narryLibrary=<the file>` gets `backends/linked.nim` in place of `cpu.nim`. So import `narry/compat/cpubackend`, which chooses, never `backends/cpu`.
+  a program built with `-d:narryLibrary=<the file>` gets `backends/linked.nim` in place of `cpu.nim`. So import `narry/compat/cpubackend`, which chooses, never `backends/cpu` (the GPU and the Arraymancer backend still do: the step `gpu-with-library`).
   - A new request, or another signature, is written in `capi.nim`, in `narry.h` and in `linked.nim` too. The enums that cross the line (`DType`, the operations, `CopyMode`, `Place`)
     only grow at their end; then `nim r tools/library.nim --header`. Anything else that changes raises `narryAbi` (`version.nim`).
   - The library is built by `src/narry/buildlibrary.nim`, which an installed narry has too; `tools/library.nim` adds the checks of a checkout. `.github/workflows/libraries.yml` builds and tests it on five systems, and attaches it to a release.
@@ -804,8 +813,8 @@ page; the page *How agents build narry* explains the work for people. It is adap
   of the two lacks (decision 0006). What Nim or Nimony should have in its standard library is
   written here for now and moves upstream later; so is what is borrowed. `src/` has no package
   dependency yet: the first one is a new decision (Nimony's package manager is `pnak`).
-- Compile switches (`when defined(...)`) are few, and appear only in the compatibility modules
-  and in the backends, never in the array functions. A piece meant for upstream starts with a
+- Compile switches (`when defined(...)`) are few, and appear only in the compatibility modules,
+  in the backends, and in the modules that `docs/data/parts.json` excuses, each with its reason. A piece meant for upstream starts with a
   line saying where it should go (`## upstream: Nim, std/...`). A new switch adds its row to
   `docs/data/switches.json` (the page *Switches*) in the same pull request. Not every
   combination is tested: the page says which ones CI runs.
@@ -979,6 +988,8 @@ tools/                  setup.sh, nimony.sh, nimonytest.sh, onelooptest.sh, link
   bigfiles.nim          fails on a file over 1 MB that bigfiles.txt does not name, with the reason, and on a film or a GIF
   media.nim             the files of narry-media: writes their list, docs/data/media.json; --check asks whether each is online
   asking.nim            what effort, releases and weigh share: starting a program, asking GitHub, moments in UTC
+  parts.nim             compares docs/data/parts.json with the code: every file in a part, every import allowed; reads the `did` of the posts
+  calls.nim             three calls followed through the parts, for the page Architecture; --update writes docs/data/calls.json
   humandecisions.nim    reads the human decisions with yammy; --check checks every entry
   stage.nim             writes a new repository with this one's framework; stagetest.sh writes one and checks it
 stage/                  what a new repository starts from: its rules, its CI, its first pages, with @NAME@ to fill in
@@ -995,6 +1006,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   data/roadmap.json     the roadmap
   data/coverage.json    every function of the standard and its status; coverage.nim is its page
   decisions/NNNN-*.md   the decision records; decisions.nim is their page
+  architecture.nim      the page Architecture: goals, parts, who imports whom, calls followed, our own words (data/parts.json, calls.json, words.json)
   agents.nim            the page AGENTS.md, the rules for agents: this file, word for word
   how_agents_build.nim  the page How agents build narry, for people: one change followed, the mistakes behind the rules, the skills, who decides
   for_agents.nim        the page For agents using narry: skills/narry/SKILL.md, for a person and as Markdown
@@ -1128,6 +1140,9 @@ nbSave
   `.claude/skills/fresh-reader/`. These are the only agents you start without being asked.
 - **Every post has its content as plain Markdown too**, `docs/devlog/data/<the notebook's name>/content.md`: what the post says, without its style, in at most 500 words, for agents and for whoever rewrites it. It is written from the finished text, and a pull
   request that changes what the post says changes it too. The site serves it beside the post as `index.md` (`usePost` does it), and `llms.txt` says so: write its links as whole addresses. `tools/agentfiles.nim` fails for a post without one.
+- **A `content.md` says first what the post brought** (decision 0138; Pietro, 1 January 2027), in a block of YAML right under its title, outside the 500 words: one to four lines such as
+  `- {kind: fixed, part: requests, what: "A refused operation gives its memory back on Nim 2"}` under `did:`. The kinds are `added`, `fixed`, `faster`, `found` (learnt, and nothing changed), `rule` and `open` (known, and not done); the part is an id of
+  `docs/data/parts.json`. The page *Architecture* lists them by part. `tools/parts.nim` fails for a post from 2 January 2027 on without one. What waits for what is the roadmap's, and is not said here.
 - Lead with the findings. Readable on a phone in ten to fifteen minutes; long listings and raw
   data go in `nbFold`. End with `## What this changes for narry` (in a side quest, `## What
   this taught narry`) and `## Sources`.
@@ -1204,7 +1219,7 @@ nbSave
 - **Every page counts its visits with [Plausible](https://plausible.io)** (decision 0140; Pietro, 31 December 2026), and the count is public, on the page *Visitors* (`docs/visitors.nim`). `usePage` puts the script in, as nimib's partial `head_other`, so a page has nothing to do. It runs only on
   the site itself: a preview or a copy is not counted. What follows `#` in an address is never sent, because the playground keeps a reader's program there. To count something else than visits and films, call
   `plausible('Name')` as `visitScript` (`docs/blocks.nim`) does, ask Pietro to add a goal with that name in Plausible, and say on *Visitors* what is counted: the page and the script change together. Never send what a reader types.
-- A living page (home, user guide, narry in Python, playground, roadmap, ideas, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, the look, how the home page is made, how to review a page, visitors, how agents build narry, decisions, human decisions, effort, weight, changelog, this one)
+- A living page (home, architecture, user guide, narry in Python, playground, roadmap, ideas, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, the look, how the home page is made, how to review a page, visitors, how agents build narry, decisions, human decisions, effort, weight, changelog, this one)
   is kept up to date and reads its data from `docs/data/`. A new living page gets a line in `sitePages` (`docs/pages.nim`): its card on the home page and its line in `llms.txt`, in the group of the question a reader brings: *Play with it*, *Use it*, *Follow the work* or *How it is made*.
 - Every link leads somewhere. Pages are served as `<name>/index.html`, so a post links the
   roadmap as `../../roadmap/` and another post as `../<slug>/`. After building the pages,

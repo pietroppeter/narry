@@ -1,6 +1,14 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Milestone M7: complete, for Nim and for Python
 
+```yaml
+did:
+  - {kind: added, part: ci, what: "Installs of the package and of the library for C are tried on five systems before a release"}
+  - {kind: fixed, part: functions, what: "full(5, 0.5) compiles"}
+  - {kind: rule, part: rules, what: "A reason against an option is tried, or marked not tried"}
+  - {kind: faster, part: ci, what: "A change to the site alone skips the library's jobs"}
+```
+
 ## Point
 
 Everything that narry 0.3.0 needs is built (27 December 2026); the new home page, the version and the release's post are left. Before the release, the Nim package, the Python package and the library for C were tried on five systems. The post also looks back at phase 6.

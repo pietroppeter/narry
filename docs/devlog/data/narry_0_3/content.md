@@ -1,6 +1,14 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # narry 0.3: the complete library
 
+```yaml
+did:
+  - {kind: added, part: python, what: "GPU, random numbers and vectorize from Python"}
+  - {kind: added, part: functions, what: "vectorize"}
+  - {kind: faster, part: cpu, what: "Large products on Nimony and on a Mac"}
+  - {kind: open, part: cpu, what: "No threads, and slow large sorts"}
+```
+
 ## Point
 
 narry 0.3.0 came out on 28 December 2026, a day and a half after 0.2.0. It has the whole Array API standard, one version for Nim and for Python, arrays on a GPU, and `vectorize`.

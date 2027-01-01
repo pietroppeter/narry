@@ -1,6 +1,13 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Guess the digit you draw
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "A figure that reads the digit you draw"}
+  - {kind: found, part: python, what: "scikit-learn runs on narry's arrays in a page, with nothing missing"}
+  - {kind: rule, part: site, what: "Guideline for side quests: test a model on data from another source"}
+```
+
 ## Point
 
 The reader draws a digit, and a scikit-learn model on narry's arrays, in Python in the browser, guesses it. The first version failed because its training pictures were prepared in another way. Preparing the drawing in a similar way, and then learning from strokes drawn by our code, fixed it.

@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The build-up, replayed
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "A slider over the history of the roadmap and of the functions"}
+  - {kind: found, part: records, what: "Half of the steps were done within five hours of being written down"}
+```
+
 ## Point
 
 A slider goes from the first commit of narry (23 December 2026, 18:51 UTC) to just after the release of 0.3.0 (28 December, 05:24 UTC). It shows the steps of the roadmap and the functions of the Array API standard as they were written down, started and done. Most of the plan was written while the work went on.

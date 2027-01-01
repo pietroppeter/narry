@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # narry in PyScript
 
+```yaml
+did:
+  - {kind: added, part: python, what: "A wheel for Pyodide"}
+  - {kind: fixed, part: beyond, what: "Seeds above 2,147,483,647 work in a page"}
+```
+
 ## Point
 
 narry's Python package also runs in a web page (27 December 2026). It is compiled from the same Nim source for Pyodide, the Python that PyScript uses.

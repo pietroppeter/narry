@@ -1,6 +1,13 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # How to describe the architecture of narry
 
+```yaml
+did:
+  - {kind: found, part: records, what: "C4 fits the project around a library, and a list of parts that a program checks fits the library"}
+  - {kind: found, part: gpu, what: "The GPU backend does not compile together with the ready-made library for C"}
+  - {kind: open, part: records, what: "Our lists of work have no common names for the parts"}
+```
+
 ## Point
 
 C4 suits the project that builds narry, not the library. For the library we listed the parts, and a program compared the list and six working rules with the code: three rules are not followed, and one of them shows a fault.
