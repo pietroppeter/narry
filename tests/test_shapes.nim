@@ -43,6 +43,13 @@ proc main() {.canFail.} =
     let grid = meshgrid([row, floats])
     assert grid.len == 2 and dtype(grid[0]) == dtInt8 and dtype(grid[1]) == dtFloat32 and grid[1].backend == backend
     assert fails(meshgrid([row], indexing = "yx"))
+    # one after the other, as NumPy takes them, is the same as in a list
+    let typed = meshgrid(row, floats)
+    assert typed.len == 2 and sameInts(toInts(typed[0]), toInts(grid[0])) and sameInts(shape(typed[1]), shape(grid[1]))
+    assert sameInts(shape(meshgrid(row, floats, indexing = "ij")[0]), shape(meshgrid([row, floats], indexing = "ij")[0]))
+    assert meshgrid(row, floats, row).len == 3 and sameInts(shape(meshgrid(row, floats, row)[2]), shape(meshgrid([row, floats, row])[2]))
+    assert sameInts(shape(meshgrid(row, floats, floats, indexing = "ij")[0]), shape(meshgrid([row, floats, floats], indexing = "ij")[0]))
+    assert fails(meshgrid(row, floats, indexing = "yx"))
     let none: seq[Array] = @[]
     assert meshgrid(none).len == 0 and broadcastArrays(none).len == 0
 

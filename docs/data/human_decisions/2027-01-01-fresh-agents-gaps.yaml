@@ -1,0 +1,10 @@
+# What four agents that knew nothing of narry were stopped by.
+- at: 2027-01-01 20:43
+  phase: 7
+  about: functions
+  context: "Four agents that had never seen narry wrote a page with it. They had no function to save an array as a picture, found no README in the installed package, and one typed meshgrid(x, y), which did not compile. The agents proposed a fix for each, for version 0.3.2."
+  decision: "All three are fixed for 0.3.2. He sees the name of the picture function, and how it is used, before it goes in."
+  kind: grant
+  weight: ok
+  record: 0149
+  source: 7muCVyFTgzZBGaWuUKHVxB

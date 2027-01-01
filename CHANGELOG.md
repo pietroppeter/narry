@@ -4,6 +4,11 @@ Every release of narry, newest first. A version is `MAJOR.MINOR.PATCH` and its t
 `vMAJOR.MINOR.PATCH`; how the numbers move is decision 0077 (*Versions and releases*, on the
 site's Decisions page).
 
+## Unreleased
+
+- **`meshgrid(x, y)` and `meshgrid(x, y, z)` work**, as they are typed in NumPy. The list, `meshgrid([x, y])`, works as before.
+- **The installed package has the README**, and `narry.nim` starts with links to the user guide and to what a coding agent reads.
+
 ## 0.3.1 (31 December 2026)
 
 A small release: a tidier drawing, a faster Arraymancer backend, and a new Nimony. A program written for 0.3.0 needs no edit.
