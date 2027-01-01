@@ -445,11 +445,15 @@ jobs:
           (cd docs && find . -name '*.html' | tar -c -T - | tar -x -C ../_site)
           # the files every page shares: site.css (written by the build) and the fonts
           cp -r docs/assets _site/assets
-          # the files for agents: llms.txt, the Reference in Markdown and JSON, the coverage map
+          # the files for agents: llms.txt, the Reference in Markdown and JSON, and every page's text in Markdown, `index.md`
           cp docs/llms.txt _site/
-          (cd docs && find api coverage guide for-agents -type f \( -name '*.md' -o -name '*.json' \) | tar -c -T - | tar -x -C ../_site)
+          (cd docs && { find api -type f \( -name '*.md' -o -name '*.json' \); find . -name index.md -not -path './devlog/data/*' -not -path './api/*'; } | tar -c -T - | tar -x -C ../_site)
           # pictures and films that posts show
           if [ -d docs/devlog/data ]; then (cd docs && find devlog/data -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.svg' -o -name '*.gif' -o -name '*.webp' -o -name '*.mp4' \) | tar -c -T - | tar -x -C ../_site); fi
+          # a page that names its text in Markdown (`rel="alternate"`) must find it here: the first 161 were built and not copied
+          grep -rlZ --include=index.html 'type="text/markdown" href="index.md"' _site | while IFS= read -r -d '' page; do
+            [ -f "${page%.html}.md" ] || { echo "ERROR $page: index.md was not copied to the site"; exit 1; }
+          done
           touch _site/.nojekyll
           find _site \( -name '*.html' -o -name '*.md' -o -name '*.json' -o -name '*.txt' \) | sort
           du -sh _site

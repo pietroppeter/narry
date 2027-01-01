@@ -83,9 +83,13 @@ jobs:
       - name: Assemble site
         run: |
           mkdir _site
-          (cd docs && find . \( -name '*.html' -o -name 'llms.txt' \) | tar -c -T - | tar -x -C ../_site)
+          (cd docs && find . \( -name '*.html' -o -name 'llms.txt' -o -name index.md \) -not -path './devlog/data/*' | tar -c -T - | tar -x -C ../_site)
           cp -r docs/assets _site/assets
           if [ -d docs/devlog/data ]; then (cd docs && find devlog/data -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.svg' -o -name '*.gif' -o -name '*.webp' \) | tar -c -T - | tar -x -C ../_site); fi
+          # a page that names its text in Markdown (`rel="alternate"`) must find it here
+          grep -rlZ --include=index.html 'type="text/markdown" href="index.md"' _site | while IFS= read -r -d '' page; do
+            [ -f "${page%.html}.md" ] || { echo "ERROR $page: index.md was not copied to the site"; exit 1; }
+          done
           touch _site/.nojekyll
           du -sh _site
       - uses: actions/upload-pages-artifact@v3
