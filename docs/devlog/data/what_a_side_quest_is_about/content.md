@@ -8,9 +8,9 @@ A title and the first lines must say what an article shows, and what narry does 
 ## Facts
 
 - 15 of 42 titles are new: 5 in Pietro's words, 10 offered by us.
-- *A town of arrays* is now *A 3D town made only with arrays*. Pietro wrote that the seed is not its point. A table now says what narry does for each thing you see, the lines of narry stand under each of seven steps.
+- *A town of arrays* is now *A 3D town made only with arrays*. Pietro wrote that the seed is not its point. A table now says what narry does for each thing you see, and narry's lines stand under each of seven steps.
 - Seven more articles had the same mistake. In three the opening is written again, one has a new first paragraph, and in three what narry does is added to the old one.
-- *How snow crystals grow* did not say which model the program of the home page uses (Reiter's, with a weather that changes), nor how a text changes the crystal (it becomes a seed)..
+- *How snow crystals grow* did not say which model the program of the home page uses (Reiter's, with a weather that changes), nor how a text changes the crystal (it becomes a seed).
 - A drawing had numbers in squares, like the items of an array. Now it has × and +, with arrows.
 - All eight articles had been through a reading of the whole page on 31 December. 16 answers to its first four questions were missing or late, and the repair gave all 16. The point still did not come first: the agent had read everything before it answered, and the repair only added sentences.
 - The new check: an agent gets the title, the line under it and the opening. It says what the article shows and which operation the library does. If the answer is a detail, the opening is written again.
