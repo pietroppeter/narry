@@ -1,4 +1,4 @@
-## devlog: 26 Dec 2026 18:40 side.28 | A 3D town made only with arrays | Hills, houses, paths, lamps and snow, and a finger that turns them all. There is no 3D engine behind this town: each thing you see is an operation that an array library has, and the article shows which one.
+## devlog: 26 Dec 2026 18:40 side.28 | A 3D town made only with arrays | Hills, houses, paths, lamps and snow, and a finger that turns them all. There is no 3D engine behind this town: each thing you see is made by an operation that an array library has, and the article shows which one.
 ## kind: side
 import std/[json, os, strformat, strutils]
 import nimib

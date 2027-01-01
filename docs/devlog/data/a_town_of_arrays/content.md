@@ -14,9 +14,9 @@ A small 3D scene can be made with an array library alone, with no 3D engine. nar
 - Lamps (broadcasting, `sum`): every face beside every lamp by broadcasting, one over the square of the distance, added up.
 - Snow (a comparison, `clip`): snow stays on faces that look up, more so high up.
 - Turning the town (`∙`, `argsort`): 24,021 corners times one 3 by 3 table, then `argsort`, far faces first.
-- Milliseconds, less is better: build 21.1 in C and 177.8 in JavaScript; light 26.3 and 111.4; turn 0.9 and 6.3..
+- Milliseconds, less is better: build 21.1 in C and 177.8 in JavaScript; light 26.3 and 111.4; turn 0.9 and 6.3.
 - `check.nim` holds for towns 7, 8 and 9: no house in the lake, no two on one plot, everybody reaches the church, turning changes no length. C, JavaScript and Nimony agree on the church, the first homes and the number of posts in the lake.
-- For narry: Counting into bins (`bincount`, `add.at`) and a border around a table are missing in the standard, again. On Nimony an object that holds arrays cannot be filled in step by step.
+- For narry: counting into bins (`bincount`, `add.at`) and a border around a table are missing in the standard, again. On Nimony an object that holds arrays cannot be filled in step by step.
 - Townscaper works the other way round: the player adds blocks, and the program finds pieces that fit.
 
 ## Terms
