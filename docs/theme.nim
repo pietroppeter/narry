@@ -477,7 +477,8 @@ h3.numbered::before { content: counter(section) "." counter(part) "\2002"; color
 .gallery img { display: block; width: 100%; height: auto; outline: 1px solid var(--line); }
 .gallery b { display: block; font: 650 1.05rem/1.2 var(--display); }
 .gallery b::after { content: " →"; color: var(--secondary); }
-.gallery a > span > span { display: block; margin-top: .3rem; font-size: .88rem; line-height: 1.42; color: var(--neutral-8); }
+.gallery .kind { margin-bottom: .3rem; }
+.gallery .says { display: block; margin-top: .3rem; font-size: .88rem; line-height: 1.42; color: var(--neutral-8); }
 .gallery a:hover b { text-decoration: underline; }
 .band-hint { margin: .55rem 0 1.6rem; font-size: .9rem; line-height: 1.45; color: var(--muted); }
 .band-hint button { margin: -.6rem 0; padding: .6rem .3rem; line-height: 1; font: inherit; color: var(--secondary-text); background: none; border: 0; text-decoration: underline; cursor: pointer; }
@@ -875,6 +876,9 @@ TOWN
 .arr rect[data-i] { cursor: pointer; }
 .arr .shape rect { fill: var(--surface); stroke: var(--ax); stroke-width: 1.6; }
 .arr .shape text.count { font: 600 15px var(--mono); fill: var(--ink); }
+.arr text.loops { font: 700 15px var(--display); fill: var(--ink); }
+.arr .way { stroke: var(--ink); stroke-width: 2; }
+.arr .way-head { fill: var(--ink); }
 .arr .zero { stroke: var(--neutral-4); stroke-width: 1; }
 .arr .wave { fill: none; stroke: var(--ax); stroke-width: 1; opacity: .55; }
 .arr .dot { fill: var(--ax); }

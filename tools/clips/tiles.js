@@ -14,7 +14,8 @@ const plans = [
   ['membrane', 'two-drums-that-sound-the-same', 10], ['modes', 'two-drums-that-sound-the-same', 6], ['drums', 'two-drums-that-sound-the-same', 4],
   ['life', 'game-of-life-on-an-array', 2, async (p, f) => { await press([/^play$/])(p, f); await p.waitForTimeout(14000); }],
   ['mandelbrot', 'a-mandelbrot-set-broadcast', 1], ['roots', 'roots-that-fly', 1, async (p, f) => { await press([/fly/])(p, f); await p.waitForTimeout(6000); }],
-  ['sound', 'a-sound-as-a-picture', 3], ['digit', 'guess-the-digit-you-draw', 2], ['heal', 'heal-a-picture', 1], ['stars', 'name-that-tune', 6],
+  ['sound', 'a-sound-as-a-picture', 3], ['digit', 'guess-the-digit-you-draw', 2], ['lost', 'heal-a-picture', 1, press([/lose 9/])],
+  ['heal', 'heal-a-picture', 1, async (p, f) => { await press([/lose 9/, /heal/])(p, f); await p.waitForTimeout(20000); }], ['stars', 'name-that-tune', 6],
   ['magnet', 'fortran-90-in-plain-sight', 2], ['globe', 'what-happens-in-a-snow-globe', 1, press([/Shake it/])], ['few', 'a-picture-in-few-numbers', 3],
 ];
 // the drawings of the other side quests: the post, which figure, and which drawing inside it ('fig': the whole figure)

@@ -26,3 +26,24 @@
   decision: "The title names Nimony: A Nimony plugin that knows arrays."
   kind: review
   weight: own
+- at: 2027-01-01 07:12
+  phase: 7
+  about: side quests
+  context: "Healing a picture and Decomposing a picture showed the same bay, one under the other. We proposed the damaged picture beside the healed one for the first."
+  decision: "Yes to the damaged picture with the healed one."
+  kind: review
+  weight: ok
+- at: 2027-01-01 07:13
+  phase: 7
+  about: side quests
+  context: "On the page Side quests the quests had no number, while the devlog shows each post's number as a tag."
+  decision: "The page shows the number of each side quest."
+  kind: steer
+  weight: own
+- at: 2027-01-01 07:15
+  phase: 7
+  about: side quests
+  context: "The picture of A Nimony plugin that knows arrays had the order of the operations as numbers in squares, which look like the items of an array."
+  decision: "The picture does not explain what it is about: look for a better one. It is drawn again, with arrows from each operation to the next."
+  kind: steer
+  weight: own

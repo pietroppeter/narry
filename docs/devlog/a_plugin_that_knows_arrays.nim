@@ -169,11 +169,11 @@ What the library still cannot do is look at two operations at once. It writes al
 again to add. A plugin can put both in one loop:
 """
 
-nbSvg(walks(), "**When is each number computed?** Each square is one result; the number in it says when it is made. Above, all the products and then all the sums: two walks. Below, each product is followed by its sum: one walk, and a product can stay inside the processor.")
+nbSvg(walks(), "**In which order are the operations of `a + b * c` done?** Each square is one operation on one item: × multiplies an item of `b` and one of `c`, + adds the item of `a`. Follow the arrows. With two loops, all the products are made and written in an array, then a second walk adds. With one loop, each product is followed at once by its sum, so there is one walk, and a product can stay inside the processor.")
 
 nbHowMade """
-The number in a square is computed, not typed. An operation at a time, item `i` of row `r` is written at step `r * items + i + 1`: a whole row, then the next. In one loop it is step `i * 2 + r + 1`: down, then right. The rest is squares and words, as SVG text.
-""" & codeOf("walks.nim", "grid", "walks") & """
+The arrows are the order in which the two programs work: with two loops, along a row and then along the next; with one loop, down from a product to its sum, then up to the next product. The rest is squares and words, as SVG text.
+""" & codeOf("walks.nim", "arrow", "grid", "walks") & """
 
 **References**
 
