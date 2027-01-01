@@ -759,6 +759,7 @@ func arrayRules(): string =
 /* an interactive figure: a drawing with buttons, made by code compiled with nim js */
 .visitors { margin: 1.5rem 0; }
 .visitors iframe { display: block; color-scheme: light; width: 1px; min-width: 100%; height: 1600px; border: 0; }   /* 1px and a minimum: Safari on a phone else gives a frame the width of what is in it. The scheme is the one of the page inside, or the browser paints white under it in the dark mode */
+.visitors iframe:not([src]) { display: none; }   /* no script has given it an address: no empty space where it would be */
 figure.interactive { padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--sheet); }
 .app .app-code { margin: 0 0 .7rem; }
 .app-facts { display: flex; flex-wrap: wrap; gap: .25rem .9rem; margin: .5rem 0; font: 500 .84rem/1.5 var(--display); color: var(--neutral-8); }
