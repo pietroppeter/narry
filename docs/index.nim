@@ -90,7 +90,7 @@ Runs with Nim 2 (to C and to JavaScript), with [Nimony](https://github.com/nim-l
        what: "A function that is told where a pixel is and answers with its colour. Type one, and your graphics card paints it."),
   Tile(name: "line", title: "Watch a line learn to separate points", href: d & "watch-a-line-learn/", moves: true,
        what: "Put points on the page, and a line learns to part them, one small step at a time."),
-  Tile(name: "mandelbrot", title: "A Mandelbrot set without a loop", href: d & "a-mandelbrot-set-broadcast/", moves: true,
+  Tile(name: "mandelbrot", title: "The Mandelbrot set without a loop", href: d & "a-mandelbrot-set-broadcast/", moves: true,
        what: "The most famous picture in mathematics, from a row, a column and two lines of narry. Tap to go into it."),
   Tile(name: "pictures", title: "Pictures of an array", href: d & "pictures-of-an-array/", moves: true,
        what: "How people have drawn an array and its memory, and the same pictures made in Nim. Three of them answer when pressed."),

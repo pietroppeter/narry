@@ -296,7 +296,7 @@ Read:
 
 Not read, and good to know: Tan Lei, *Similarity between the Mandelbrot set and Julia sets*, Communications in Mathematical Physics 134 (1990), whose theorem we tell after Wikipedia and Mandala's guide. The desktop program XaoS and the iPhone app Frax are praised by many for moving smoothly, and we could not try them.
 
-Here, before this: [A Mandelbrot set without a loop](../a-mandelbrot-set-broadcast/) and [What is a shader?](../what-is-a-shader/).
+Here, before this: [The Mandelbrot set without a loop](../a-mandelbrot-set-broadcast/) and [What is a shader?](../what-is-a-shader/).
 """
 
 nbAppScript "data/a_map_of_julia_sets/app.nim"

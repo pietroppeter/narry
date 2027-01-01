@@ -4,7 +4,7 @@
 "articles": [
 {"slug":"a-town-of-arrays","title":"A 3D town made only with arrays","stood":"the seed of the random numbers, and seven trades","says":"each thing you see is made by an array operation","gaps":2,"answered":2},
 {"slug":"game-of-life-on-an-array","title":"Game of Life on an array","stood":"what a side quest is, and that this one was planned","says":"one sum of eight views counts the neighbours of every cell","gaps":1,"answered":1},
-{"slug":"a-mandelbrot-set-broadcast","title":"A Mandelbrot set without a loop","stood":"two things that narry lacked, and on which computer the speed was measured","says":"two statements compute the whole picture","gaps":2,"answered":2},
+{"slug":"a-mandelbrot-set-broadcast","title":"The Mandelbrot set without a loop","stood":"two things that narry lacked, and on which computer the speed was measured","says":"two statements compute the whole picture","gaps":2,"answered":2},
 {"slug":"a-walk-made-from-numbers","title":"Recreating the sound of a walk in the snow","stood":"the recording and the listening test, with narry only at the end","says":"which operation makes each thing you hear","gaps":2,"answered":2},
 {"slug":"what-happens-in-a-snow-globe","title":"What happens in a snow globe","stood":"an older globe, and why it was jerky","says":"the movement of all the water is kept in fifty numbers","gaps":2,"answered":2},
 {"slug":"what-is-the-sound-of-snow","title":"What is the sound of snow?","stood":"three studies, and that we do their sums again","says":"what is computed for each sound","gaps":3,"answered":3},

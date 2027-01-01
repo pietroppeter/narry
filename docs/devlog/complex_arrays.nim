@@ -242,7 +242,7 @@ behind, and they are left to a later step, *Faster loops*. So are the quotient a
 ## The Mandelbrot set, again
 
 The Mandelbrot set is drawn by repeating z = z² + c for each point c of the plane, and counting the turns before z leaves the circle of radius 2.
-The side quest [A Mandelbrot set without a loop](../a-mandelbrot-set-broadcast/) had to carry two real arrays, one for each part. Now the
+The side quest [The Mandelbrot set without a loop](../a-mandelbrot-set-broadcast/) had to carry two real arrays, one for each part. Now the
 rule is typed as it is said:
 """
 nbText: source("docs/devlog/data/complex_arrays/mandelbrot.nim", "proc turns*", "proc living*")

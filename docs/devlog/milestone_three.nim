@@ -186,7 +186,7 @@ A side quest is a post that uses the library for something playful, or tells a p
 
 | Side quest | What it found |
 | --- | --- |
-| [A Mandelbrot set without a loop](../a-mandelbrot-set-broadcast/) | A row, a column and two lines draw it. The picture showed how much a chain of operations pays for its temporaries, the new array that each operation makes, and that `nonzero` was slow. |
+| [The Mandelbrot set without a loop](../a-mandelbrot-set-broadcast/) | A row, a column and two lines draw it. The picture showed how much a chain of operations pays for its temporaries, the new array that each operation makes, and that `nonzero` was slow. |
 | [The price of a small array](../the-price-of-a-small-array/) | Adding ten numbers took seventy times what a loop takes. A change of twenty lines made it five times faster in a browser, and the last build step started from it. |
 | [Three ways to say that a value is missing](../a-number-that-is-not-there/) | Missing values stay out of the array: a masked array is a separate type of under forty lines (decision 0057). |
 | [Iverson's examples, run again](../iversons-examples-run-again/) | Twenty-four programs that Kenneth Iverson, who made the array language APL, printed in 1979, checked against his answers. Factorials and binomials are missing: in Python they are SciPy's. |

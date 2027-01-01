@@ -1,4 +1,4 @@
-## devlog: 25 Dec 2026 C side.7 | A Mandelbrot set without a loop | The most famous picture in mathematics from a row, a column and two lines of narry, without a loop over points. An explorer to tap, what it costs beside plain loops and NumPy, and what the library lacked.
+## devlog: 25 Dec 2026 C side.7 | The Mandelbrot set without a loop | The most famous picture in mathematics from a row, a column and two lines of narry, without a loop over points. An explorer to tap, what it costs beside plain loops and NumPy, and what the library lacked.
 ## kind: side
 import std/[strutils, strformat, os, json, math]
 import nimib

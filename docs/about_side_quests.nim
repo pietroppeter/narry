@@ -70,7 +70,7 @@ pull request.
    a loss, and the count shows it ([The price of a small array](../devlog/the-price-of-a-small-array/)).
    When the work depends on the numbers, every size is timed on the same picture: a wider
    window on the Mandelbrot set looked slow only because it showed more of the set
-   ([A Mandelbrot set without a loop](../devlog/a-mandelbrot-set-broadcast/)).
+   ([The Mandelbrot set without a loop](../devlog/a-mandelbrot-set-broadcast/)).
    A check that a model keeps a symmetry compares what the model decides (which tiles are ice),
    not its floats: a sum of six neighbours in a fixed order differs in its last bit from the
    same six in another order ([How snow crystals grow](../devlog/how-snow-crystals-grow/)).

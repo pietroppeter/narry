@@ -307,7 +307,7 @@ Things to press, each explained from scratch:
 | | |
 |---|---|
 | [Why so many dimensions?](../why-many-dimensions/) | a ladybird on a leaf, from a grey picture to a clip |
-| [A Mandelbrot set without a loop](../a-mandelbrot-set-broadcast/) | complex numbers, and a set to zoom into |
+| [The Mandelbrot set without a loop](../a-mandelbrot-set-broadcast/) | complex numbers, and a set to zoom into |
 | [Game of Life on an array](../game-of-life-on-an-array/) | a cousin of the snowflake |
 | [A sound as a picture](../a-sound-as-a-picture/) | a spectrogram, with sound |
 | [Healing a picture](../heal-a-picture/) | missing pixels, filled in from their neighbours |
