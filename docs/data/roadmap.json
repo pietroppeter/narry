@@ -2200,20 +2200,9 @@
           "id": "newcomers-gaps",
           "kind": "build",
           "title": "What stopped agents who had never seen narry",
-          "gives": "meshgrid(x, y) as in NumPy, and a README in the installed package.",
-          "what": "Four coding agents that knew nothing of narry each wrote a page with it on 1 January 2027. Two things that stopped them are small: `meshgrid(x, y)` did not compile (decision 0149), and the package that nimble installs had no README, so two of them learnt narry from its source alone.",
-          "done_when": "`meshgrid(x, y)` compiles on both compilers, and CI fails when the installed package has no README.",
-          "pr": 522,
-          "status": "done",
-          "owner": "Fix the gaps fresh agents met"
-        },
-        {
-          "id": "save-a-picture",
-          "kind": "build",
-          "title": "Save an array as a picture",
-          "gives": "A table of numbers saved as a PNG, one pixel for each number, in a line of code.",
-          "what": "`draw` explains an array with large numbered tiles. A pattern of 256 by 256 numbers wants a pixel for each, and narry had nothing for that: the four agents of the step before each wrote a PNG or BMP writer. A small module that the entry point leaves out, like `draw`, with no dependency. Pietro sees the name and how it is used before it goes in.",
-          "done_when": "A table with a choice of colours, and an array of red, green and blue, are saved as a PNG that other programs read, on both compilers; the bytes can also be had without a file, for a web page.",
+          "gives": "An array saved as a picture in one line, meshgrid(x, y) as in NumPy, and a README in the installed package.",
+          "what": "Four coding agents that knew nothing of narry each wrote a page with it on 1 January 2027. Three things stopped them. Each wrote a PNG or BMP writer, because `draw` explains an array with large numbered tiles and a pattern of 256 by 256 numbers wants a pixel for each. `meshgrid(x, y)` did not compile (decision 0149). And the package that nimble installs had no README, so two of them learnt narry from its source alone. The last two are done. The picture function is a small module that the entry point leaves out, like `draw`; Pietro sees its name and how it is used before it goes in. The post tells where the three come from.",
+          "done_when": "A table with a choice of colours, and an array of red, green and blue, are saved as a PNG that other programs read, on both compilers; `meshgrid(x, y)` compiles; CI fails when the installed package has no README; and the post is out.",
           "status": "started",
           "owner": "Fix the gaps fresh agents met"
         }
