@@ -36,6 +36,6 @@ Complex numbers, a mask between the brackets, a write at a list of places, and a
 ## Links
 
 - `mandelbrot.nim`, `check.nim`, `measured.json` here
-- [What does `a + b * c` cost?](../../what-does-a-plus-b-times-c-cost/)
-- [Game of Life on an array](../../game-of-life-on-an-array/)
+- [What does `a + b * c` cost?](https://pietroppeter.github.io/narry/devlog/what-does-a-plus-b-times-c-cost/)
+- [Game of Life on an array](https://pietroppeter.github.io/narry/devlog/game-of-life-on-an-array/)
 - [From Python to NumPy](https://www.labri.fr/perso/nrougier/from-python-to-numpy/)

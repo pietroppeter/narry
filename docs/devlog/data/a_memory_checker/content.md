@@ -36,4 +36,4 @@ narry was checked with lengi, an interpreter that watches every access to memory
 - [lengi](https://github.com/MojzisekJan/lengi)
 - [The fix, pull request 309](https://github.com/pietroppeter/narry/pull/309)
 - `tools/lengi.sh`, `tools/asan.sh`, `reference/differences/constructor_that_fails.nim`
-- [Nim 2 and Nimony](../../../two-compilers/), [Upstream debt](../../../upstream/)
+- [Nim 2 and Nimony](https://pietroppeter.github.io/narry/two-compilers/), [Upstream debt](https://pietroppeter.github.io/narry/upstream/)

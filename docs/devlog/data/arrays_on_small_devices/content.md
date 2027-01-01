@@ -32,6 +32,6 @@ Array libraries do run on microcontrollers, and the size of their code is what a
 
 ## Links
 
-- [Decision 0037](../../../decisions/#0037-the-set-of-backends-is-closed-when-a-program-is-built-not-when-narry-is-written)
-- [An open set of backends](../../an-open-set-of-backends/)
+- [Decision 0037](https://pietroppeter.github.io/narry/decisions/#0037-the-set-of-backends-is-closed-when-a-program-is-built-not-when-narry-is-written)
+- [An open set of backends](https://pietroppeter.github.io/narry/devlog/an-open-set-of-backends/)
 - `sizes.json`, `measure.sh`, `planner.nim`, `still.nim`

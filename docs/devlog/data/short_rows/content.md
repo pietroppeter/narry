@@ -32,5 +32,5 @@ Times are nanoseconds a number, lower is better; C is gcc, JavaScript is Node, o
 
 ## Links
 
-- [Where a fit spends its time](../../where-a-fit-spends-its-time/)
+- [Where a fit spends its time](https://pietroppeter.github.io/narry/devlog/where-a-fit-spends-its-time/)
 - `tests/test_short_rows.nim`, `measure.sh`, `measured.json`, `guess.txt`

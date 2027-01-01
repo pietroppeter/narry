@@ -35,5 +35,5 @@ Wilkinson's polynomial has the roots 1 to 20. Changing its coefficient −210 by
 - `roots.nim`, `check.nim`, `oracle.py` (60 digits), here
 - [Wilkinson's polynomial](https://en.wikipedia.org/wiki/Wilkinson%27s_polynomial)
 - [Toh and Trefethen, 1994](https://people.maths.ox.ac.uk/trefethen/publication/PDF/1994_61.pdf)
-- [The eigenvalues of any table](../../the-eigenvalues-of-any-table/)
-- [The repair](../../eigenvalues-that-were-lost/), later
+- [The eigenvalues of any table](https://pietroppeter.github.io/narry/devlog/the-eigenvalues-of-any-table/)
+- [The repair](https://pietroppeter.github.io/narry/devlog/eigenvalues-that-were-lost/), later

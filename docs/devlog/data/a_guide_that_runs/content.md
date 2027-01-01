@@ -30,5 +30,5 @@ narry, an array library for Nim, has a user guide, from `import narry` to a logi
 
 ## Links
 
-- [User guide](../../guide/), `tools/guide.nim`, `docs/guide.nim`
+- [User guide](https://pietroppeter.github.io/narry/guide/), `tools/guide.nim`, `docs/guide.nim`
 - Decisions 0026, 0027, 0029 (syntax) and 0031 (Markdown for agents)

@@ -32,7 +32,7 @@ C4 suits the project that builds narry, not the library. For the library we list
 
 ## Links
 
-- [Decision 0138](../../../decisions/#0138-narry-s-parts-are-one-list-that-a-program-compares-with-the-code), proposed
+- [Decision 0138](https://pietroppeter.github.io/narry/decisions/#0138-narry-s-parts-are-one-list-that-a-program-compares-with-the-code), proposed
 - The data: this folder
 - [arc42](https://arc42.org/overview)
 - [C4, questions and answers](https://c4model.com/faq)

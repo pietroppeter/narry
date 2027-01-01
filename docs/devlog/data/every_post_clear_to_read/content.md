@@ -31,4 +31,4 @@ Pietro found more and more unclear sentences in the devlog. An agent wrote each 
 
 - `evaluation.md`, `sample.json`, `posts.json`, `results.json`
 - The skill [clear-post](https://github.com/pietroppeter/narry/blob/main/.claude/skills/clear-post/SKILL.md)
-- Decisions 0134 and 0136, on the page [Decisions](../../../decisions/)
+- Decisions 0134 and 0136, on the page [Decisions](https://pietroppeter.github.io/narry/decisions/)

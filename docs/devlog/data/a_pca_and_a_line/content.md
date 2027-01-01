@@ -32,5 +32,5 @@ Two models of scikit-learn, a PCA (principal component analysis) and a linear re
 ## Links
 
 - `examples/scikit_learn/pca.nim`, `examples/scikit_learn/linear_regression.nim`, `tests/test_linear_models.nim`; `times.json`, `tests.json` here
-- [narry for Python](../../narry-for-python/), [A triangle, and the answer that misses least](../../a-triangle-and-a-least-squares/)
-- [Decision 0111](../../../decisions/#0111-solving-with-a-triangle-joins-the-library)
+- [narry for Python](https://pietroppeter.github.io/narry/devlog/narry-for-python/), [A triangle, and the answer that misses least](https://pietroppeter.github.io/narry/devlog/a-triangle-and-a-least-squares/)
+- [Decision 0111](https://pietroppeter.github.io/narry/decisions/#0111-solving-with-a-triangle-joins-the-library)

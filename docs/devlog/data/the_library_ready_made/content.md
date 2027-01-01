@@ -29,7 +29,7 @@ narry is an array library for Nim. Its CPU loops are most of what a first build 
 
 ## Links
 
-- [Backends](../../backends/#the-cpu-backend-as-a-library)
-- [What a first build costs](../what-a-first-build-costs/)
+- [Backends](https://pietroppeter.github.io/narry/backends/#the-cpu-backend-as-a-library)
+- [What a first build costs](https://pietroppeter.github.io/narry/devlog/what-a-first-build-costs/)
 - Decisions 0003, 0087 and 0129
 - `src/narry/buildlibrary.nim`, `.github/workflows/libraries.yml`, `whose.sh` and `builds.sh` in this folder

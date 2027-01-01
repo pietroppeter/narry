@@ -31,5 +31,5 @@
 ## Links
 
 - `src/narry/withnumbers.nim` (the forms), `src/narry/beside.nim` (the dtype of the number), `tests/test_withnumbers.nim`
-- [A planet lost, and found with least squares](../../a-planet-lost-and-found/)
+- [A planet lost, and found with least squares](https://pietroppeter.github.io/narry/devlog/a-planet-lost-and-found/)
 - [The elementwise functions of the Array API standard](https://data-apis.org/array-api/latest/API_specification/elementwise_functions.html)

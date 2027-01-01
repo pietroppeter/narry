@@ -36,5 +36,5 @@ Times are nanoseconds a number on one core, lower is better.
 
 ## Links
 
-- [Where a fit spends its time](../../where-a-fit-spends-its-time/)
+- [Where a fit spends its time](https://pietroppeter.github.io/narry/devlog/where-a-fit-spends-its-time/)
 - `bench.mjs`, `measured.txt`, `npm.json`, `counts.json`

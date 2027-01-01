@@ -37,6 +37,6 @@ On 24 December 2026 a real CPU backend replaced narry's toy one. An array is a s
 
 ## Links
 
-- [One array, two backends](../../one_array_two_backends.nim), [Pictures of an array](../../pictures_of_an_array.nim)
+- [One array, two backends](https://pietroppeter.github.io/narry/devlog/one-array-two-backends/), [Pictures of an array](https://pietroppeter.github.io/narry/devlog/pictures-of-an-array/)
 - `measured.json`, `once.json`, `measure.nim`, `typed.nim`
 - NumPy's `shape.c`, for the reshape without a copy

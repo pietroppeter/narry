@@ -32,5 +32,5 @@ A logistic regression written with narry, in `examples/`, takes scikit-learn's s
 
 ## Links
 
-- [Watch a line learn to separate points](../watch-a-line-learn/), [An optimiser beside SciPy's](../an-optimiser-beside-scipys/), [Where a fit spends its time](../where-a-fit-spends-its-time/)
+- [Watch a line learn to separate points](https://pietroppeter.github.io/narry/devlog/watch-a-line-learn/), [An optimiser beside SciPy's](https://pietroppeter.github.io/narry/devlog/an-optimiser-beside-scipys/), [Where a fit spends its time](https://pietroppeter.github.io/narry/devlog/where-a-fit-spends-its-time/)
 - Decisions 0069 and 0078; [the digits](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits), CC BY 4.0

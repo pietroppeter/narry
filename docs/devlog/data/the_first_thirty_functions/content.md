@@ -34,7 +34,7 @@ On 24 December 2026 narry got 44 new names, most of them chosen by how many of 4
 
 ## Links
 
-- [Where arrays are used](../../where_arrays_are_used.nim), the ranking
-- [The reference CPU backend](../../the_reference_cpu_backend.nim), the step before
+- [Where arrays are used](https://pietroppeter.github.io/narry/devlog/where-arrays-are-used/), the ranking
+- [The reference CPU backend](https://pietroppeter.github.io/narry/devlog/the-reference-cpu-backend/), the step before
 - `summation.py`, `list.py`, `brackets.nim`, `referee.txt`
 - Decisions 0004, 0009, 0018, 0025, 0026, 0027

@@ -35,7 +35,7 @@ Processors of Apple or of a phone; why the running sum is faster; memory used. A
 ## Links
 
 - `bench.json`, `first.json`, `reasons.json`, `reasons.sh`, `masks.nim`, `masks.py`, here
-- [Benchmark](../../../benchmark/)
-- [Every loop over plain rows](../../every-loop-over-plain-rows/)
-- [How array loops get fast](../../how-array-loops-get-fast/)
-- [The price of a small array](../../the-price-of-a-small-array/)
+- [Benchmark](https://pietroppeter.github.io/narry/benchmark/)
+- [Every loop over plain rows](https://pietroppeter.github.io/narry/devlog/every-loop-over-plain-rows/)
+- [How array loops get fast](https://pietroppeter.github.io/narry/devlog/how-array-loops-get-fast/)
+- [The price of a small array](https://pietroppeter.github.io/narry/devlog/the-price-of-a-small-array/)

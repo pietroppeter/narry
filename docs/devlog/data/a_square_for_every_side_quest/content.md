@@ -31,7 +31,7 @@ Not tried on a real iPhone, where Low Power Mode stops films that start by thems
 
 ## Links
 
-- [How the home page is made](../../../home-page/), kept up to date
-- [Human decisions](../../../human-decisions/)
+- [How the home page is made](https://pietroppeter.github.io/narry/home-page/), kept up to date
+- [Human decisions](https://pietroppeter.github.io/narry/human-decisions/)
 - `weights.json` and `weigh.py`, here
 - Pull requests [401](https://github.com/pietroppeter/narry/pull/401) and [421](https://github.com/pietroppeter/narry/pull/421)

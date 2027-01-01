@@ -35,5 +35,5 @@ Nanoseconds an item, a million items, Nim 2 with gcc 13 on the cloud machine, lo
 
 ## Links
 
-- [Is narry as fast as NumPy?](../../as-fast-as-numpy/), [Two machines, one benchmark](../../two-machines-one-benchmark/)
+- [Is narry as fast as NumPy?](https://pietroppeter.github.io/narry/devlog/as-fast-as-numpy/), [Two machines, one benchmark](https://pietroppeter.github.io/narry/devlog/two-machines-one-benchmark/)
 - `before.json`, `after.json`, `tried.json`, `bools.c`, `two_builds.sh`

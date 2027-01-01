@@ -29,5 +29,5 @@ The material for the announcement of narry on the Nim forum: Pietro's points, so
 ## Links
 
 - `draft.txt`, `posts.json`, `when.json`, `page.js`, `atlas.js`, `make.sh`, here
-- [Arrays as small tiles, a film](../../arrays-as-small-tiles/), [Side quests in clay, a film](../../side-quests-in-clay/)
-- [The build-up, replayed](../../the-build-up-replayed/), [narry-media](https://github.com/pietroppeter/narry-media), [nimforum](https://github.com/nim-lang/nimforum)
+- [Arrays as small tiles, a film](https://pietroppeter.github.io/narry/devlog/arrays-as-small-tiles/), [Side quests in clay, a film](https://pietroppeter.github.io/narry/devlog/side-quests-in-clay/)
+- [The build-up, replayed](https://pietroppeter.github.io/narry/devlog/the-build-up-replayed/), [narry-media](https://github.com/pietroppeter/narry-media), [nimforum](https://github.com/nim-lang/nimforum)

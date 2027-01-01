@@ -33,7 +33,7 @@ The first release of narry, an array library for Nim that follows the Python arr
 
 ## Links
 
-- [A Nimony plugin that knows arrays](../../a_plugin_that_knows_arrays.nim), [Arraymancer as a backend](../../arraymancer_as_a_backend.nim), [narry for Python](../../narry_for_python.nim)
-- [A fresh Nimony, and fifty questions for two compilers](../../a_fresh_nimony.nim)
-- [The next release](../../narry_0_2.nim)
+- [A Nimony plugin that knows arrays](https://pietroppeter.github.io/narry/devlog/a-plugin-that-knows-arrays/), [Arraymancer as a backend](https://pietroppeter.github.io/narry/devlog/arraymancer-as-a-backend/), [narry for Python](https://pietroppeter.github.io/narry/devlog/narry-for-python/)
+- [A fresh Nimony, and fifty questions for two compilers](https://pietroppeter.github.io/narry/devlog/a-fresh-nimony/)
+- [The next release](https://pietroppeter.github.io/narry/devlog/narry-0-2/)
 - [Reiter's article](https://www.patarnott.com/pdf/SnowCrystalGrowth.pdf)

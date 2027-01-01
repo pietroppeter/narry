@@ -1575,6 +1575,17 @@ proc builtWith*(nb: var Nb, path: string, what = "") =
     if not found: nb.doc.context["built_items"].add %*{"path": p, "what": what}
   nb.renderBuiltWith()
 
+func twinHtml(nb: Nb): string =
+  ## The page's twin in Markdown, where a person sees it too: folded and whole on a post, where it is short, and a link on any other page.
+  let href = nb.doc.context{"twin_href"}.getStr
+  let text = nb.doc.context{"twin_text"}.getStr
+  if href.len == 0: ""
+  elif text.len == 0: &"""<p>An AI program can read this page <a href="{href}">as plain Markdown</a>.</p>"""
+  else:
+    """<details class="fold twin"><summary>Show what an AI program reads in place of this page</summary>""" &
+      &"""<p>A short version in Markdown, for programs such as Claude: <a href="{href}">the file by itself</a>.</p>""" &
+      &"""<pre><code class="nohighlight language-text">{esc(text)}</code></pre></details>"""
+
 func pageFooter(blk: JsonNode, nb: Nb): string =
   let source = nb.doc.context{"source_path"}.getStr
   let highlighted = nb.doc.context{"source_highlighted"}.getStr   # the notebook itself, set by nbInit
@@ -1584,6 +1595,7 @@ func pageFooter(blk: JsonNode, nb: Nb): string =
     markdownToHtml(measuredAgainst) & markdownToHtml(whoMakesIt) &
     (if plausibleSite.len == 0: "" else: "<p>We count visits without cookies, and <a href=\"" & nb.doc.context{"visitors_href"}.getStr &
       "/\">everybody can see the count</a>.</p>") &
+    nb.twinHtml &
     nb.doc.context{"built_html"}.getStr &
     (if highlighted.len == 0: "" else:
       """<details class="fold source"><summary>Show the nimib source of this page</summary>""" &
@@ -1635,7 +1647,7 @@ proc usePage*(nb: var Nb, section = "", title = "", description = "",
   ## `library`, such as `"narry " & narryVersion`, adds *Written for narry 0.1.0* beside
   ## the page's revision, on a page that sets it.
   ## The head names the `llms.txt` that covers the page and, when the page has a twin in
-  ## Markdown, `markdown`: the twin's file, beside the page (decision 0031).
+  ## Markdown, `markdown`: the twin's file, beside the page (decision 0031). The footer links it, for a person who wants to see it.
   ## Set `nb.doc.filename` before calling it.
   let desc = if description.len > 0: "<meta name=\"description\" content=\"" & esc(description) & "\">\n" else: ""
   nb.doc.context["title"] = %(if title.len > 0: title else: libraryName)
@@ -1651,6 +1663,7 @@ proc usePage*(nb: var Nb, section = "", title = "", description = "",
   for (key, value) in [("section", section), ("section_href", sectionHref), ("home_href", homeHref)]:
     nb.doc.context[key] = %value
   nb.doc.context["visitors_href"] = %relativePath(docsDir / "visitors", absolutePath(nb.doc.filename.string).parentDir).replace('\\', '/')
+  nb.doc.context["twin_href"] = %markdown
   nb.doc.context["review"] = %review
   nb.doc.context["numbered"] = %true   # every section of every page has its number: Roadmap, section 2.1
   nb.backend.partials["head"] = pageHead
@@ -1671,17 +1684,36 @@ func longDate*(p: Post): string =
   ## `12 November 2026`
   p.day.format("d MMMM yyyy")
 
+proc putTwin(p: Post, pageFile, data: string): string =
+  ## The post's twin in Markdown, `index.md` beside its page: `content.md` of its data folder as it is, and where the whole post
+  ## and the files it names are. Gives the twin's name, or "" when the post has no `content.md`.
+  let source = repoDir / data / "content.md"
+  if not fileExists(source): return ""
+  createDir(pageFile.parentDir)
+  writeFile(pageFile.parentDir / "index.md", readFile(source).strip & &"""
+
+
+## The whole post
+
+- [The page]({siteUrl}devlog/{p.slug}/), for people: {p.reference}, {p.date}
+- [The files named here]({repoUrl}/tree/main/{data}) and [the page's source]({rawUrl}docs/devlog/{data.lastPathPart}.nim)
+""")
+  "index.md"
+
 proc usePost*(nb: var Nb, toc = true) =
   ## A devlog post: reads the first lines of the notebook (`## devlog: ...`, `## kind: ...`),
   ## writes the page to `docs/devlog/<slug>/index.html`, and adds the title (number and date,
-  ## title, lede) and, unless `toc = false`, the contents. Call it right after `nbInit`.
+  ## title, lede) and, unless `toc = false`, the contents. What the post says in short, `content.md` of its data folder, is served
+  ## beside the page as `index.md`, for agents. Call it right after `nbInit`.
   let p = readPost(nb.doc.thisFile.string)
   doAssert p.slug.len > 0, nb.doc.thisFile.string & ": " & firstLine
   nb.doc.filename = docsDir / "devlog" / p.slug / "index.html"
+  let data = "docs/devlog/data" / nb.doc.thisFile.string.splitFile.name
+  let twin = p.putTwin(nb.doc.filename, data)
   nb.usePage(section = "Devlog", title = p.title & " · " & libraryName,
-             description = p.lede, homeHref = "../../", sectionHref = "../")
+             description = p.lede, homeHref = "../../", sectionHref = "../", markdown = twin)
+  if twin.len > 0: nb.doc.context["twin_text"] = %readFile(nb.doc.filename.parentDir / twin)
   nb.add newNbTitle(kicker = &"""{refTag(p.reference, p.kind)} · {p.longDate}""",
                     title = p.title, lede = p.lede)
   if toc: nb.addToc()   # with numbers, as on every page: `side.19`, section 2.1
-  let data = "docs/devlog/data" / nb.doc.thisFile.string.splitFile.name
   if dirExists(repoDir / data): nb.builtWith(data)   # everything else the post was built with

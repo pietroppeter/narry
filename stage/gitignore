@@ -4,6 +4,7 @@ nimcache*/
 # every page is generated (docs/all.nim) and built by CI
 *.html
 docs/llms.txt
+docs/devlog/*/index.md
 docs/assets/site.css
 _site/
 # compiled binaries

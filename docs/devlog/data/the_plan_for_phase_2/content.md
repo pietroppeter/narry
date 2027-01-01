@@ -37,6 +37,6 @@ The plan of 25 December 2026 for phase 2. The phase finishes the core of the Arr
 
 ## Links
 
-- [What does a + b * c cost?](../../what_does_a_plus_b_times_c_cost.nim)
-- [Are smaller strides faster?](../../are_smaller_strides_faster.nim)
-- [Decision 0050](../../../decisions/0050-a-phase-opens-with-its-plan.md)
+- [What does a + b * c cost?](https://pietroppeter.github.io/narry/devlog/what-does-a-plus-b-times-c-cost/)
+- [Are smaller strides faster?](https://pietroppeter.github.io/narry/devlog/are-smaller-strides-faster/)
+- [Decision 0050](https://pietroppeter.github.io/narry/decisions/#0050-a-phase-opens-with-a-step-for-its-plan-whose-article-discusses-what-the-phase-will-do)

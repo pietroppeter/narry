@@ -35,6 +35,6 @@ On 26 December 2026 narry got the last three names of the Array API standard, `t
 
 ## Links
 
-- [The plan for the complete library](../../the_plan_for_the_complete_library.nim)
+- [The plan for the complete library](https://pietroppeter.github.io/narry/devlog/the-plan-for-the-complete-library/)
 - [DLPack](https://dmlc.github.io/dlpack/latest/), [data interchange in the standard](https://data-apis.org/array-api/latest/design_topics/data_interchange.html)
 - `dlpack.nim`, `between.nim`, `two_errors.nim`, `python/both_ways.py`, `python/everywhere.sh`

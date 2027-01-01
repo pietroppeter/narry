@@ -5,7 +5,8 @@
 ##   nim r tools/agentfiles.nim --list     # and prints every file with its length
 ##
 ## Run it after building the pages (`nim r docs/all.nim`). It starts from `docs/llms.txt` and
-## follows the links of every Markdown file it reaches. It fails when:
+## follows the links of every Markdown file it reaches, and of the short twin of every post, which `llms.txt` names
+## all together. It fails when:
 ##
 ## - `llms.txt` is missing, has no `# ` title, or its `Base URL:` is not the site's address;
 ## - a link of `llms.txt`, or of a Markdown file it leads to, leads nowhere (a file of the
@@ -16,7 +17,8 @@
 ## - a page of the site is not in `llms.txt`: a new page adds its line to `sitePages`
 ##   (docs/pages.nim), a post is found by itself;
 ## - a page does not name `llms.txt` in its head, or has a twin in Markdown beside it
-##   (`index.md`) that its head does not name.
+##   (`index.md`) that its head does not name;
+## - a post has no such twin: its data folder lacks `content.md`.
 ##
 ## It prints one `ERROR` line per problem and a summary last.
 import std/[os, strutils, sets, unicode, algorithm, uri]
@@ -32,14 +34,22 @@ const
     ## (the post Docs that agents can read) hands a model 100,000 characters of a page; the
     ## limit leaves a fifth of that for what the tool adds and for tools that give less.
 
+func withoutCode(line: string): string =
+  ## A line of Markdown without its `inline code`, which may hold something that looks like a link.
+  var inCode = false
+  for part in line.split('`'):
+    if not inCode: result.add part
+    inCode = not inCode
+
 func markdownLinks*(text: string): seq[string] =
-  ## The targets of the `[text](target)` links of a Markdown text, code fences left out.
+  ## The targets of the `[text](target)` links of a Markdown text, code left out.
   var inFence = false
   for line in text.splitLines:
     if line.strip.startsWith("```"):
       inFence = not inFence
       continue
     if inFence: continue
+    let line = line.withoutCode
     var i = line.find("](")
     while i >= 0:
       let stop = line.find(')', i)
@@ -59,6 +69,12 @@ proc main() =
   # every file for agents that llms.txt reaches, and every page it names
   var files = @["llms.txt"]        # relative to docs/
   var pages: HashSet[string]       # pages named by llms.txt, as their index.html
+  for path in walkDirRec(site / "devlog"):
+    let rel = path.relativePath(site).replace('\\', '/')
+    if rel.startsWith("devlog/data/") or rel.count('/') != 2 or not rel.endsWith("/index.html"): continue
+    let twin = rel.changeFileExt("md")
+    if fileExists(site / twin): files.add twin
+    else: problems.add rel & ": the post has no index.md: write docs/devlog/data/" & rel.split('/')[1].replace('-', '_') & "/content.md"
   var seen = toHashSet(files)
   var next = 0
   while next < files.len:
@@ -70,19 +86,21 @@ proc main() =
     if not (file.endsWith(".md") or file.endsWith(".txt")): continue
     for link in markdownLinks(body):
       var href = link.split('#')[0].strip
-      if href.startsWith(base): href = href[base.len .. ^1]
-      if href.len == 0 or href.startsWith("mailto:"): continue
+      # a whole address of this site starts from its root, any other link from the file's folder
+      let whole = href.startsWith(base)
+      if whole: href = href[base.len .. ^1]
+      if (href.len == 0 and not whole) or href.startsWith("mailto:"): continue
       if href.startsWith(ownRaw):
         if not fileExists(root / href[ownRaw.len .. ^1].decodeUrl):
           problems.add file & ": " & link & " (no such file in the repository)"
         continue
       if "://" in href: continue   # another site: tools/links.nim --external asks those of the pages
-      var target = normalizedPath(file.parentDir / href.decodeUrl).replace('\\', '/')
+      var target = normalizedPath((if whole: "" else: file.parentDir) / href.decodeUrl).replace('\\', '/')
       if target.startsWith("../"):
         problems.add file & ": " & link & " (leaves the site)"
         continue
-      if target == "." or href.endsWith("/") or dirExists(site / target):
-        target = (if target == ".": "" else: target.strip(leading = false, chars = {'/'}) & "/") & "index.html"
+      if target in ["", "."] or href.endsWith("/") or dirExists(site / target):
+        target = (if target in ["", "."]: "" else: target.strip(leading = false, chars = {'/'}) & "/") & "index.html"
       if not fileExists(site / target):
         problems.add file & ": " & link & " (no " & target & ")"
       elif target.endsWith(".html"):

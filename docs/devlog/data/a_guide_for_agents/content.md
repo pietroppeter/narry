@@ -32,7 +32,7 @@ Whether agents other than Claude can use it, whether an agent finds the skill wi
 
 ## Links
 
-- [For agents using narry](../../../for-agents/)
+- [For agents using narry](https://pietroppeter.github.io/narry/for-agents/)
 - `helpers.txt`, what each helper reported, and the programs, here
 - [`skills/narry/evals/`](https://github.com/pietroppeter/narry/tree/main/skills/narry/evals), the three tasks
-- [Docs that agents can read](../../docs-for-agents/)
+- [Docs that agents can read](https://pietroppeter.github.io/narry/devlog/docs-for-agents/)
