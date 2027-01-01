@@ -34,14 +34,12 @@ This is how you comment on a page. With the small bar you can tell the author wh
 - **Note**: write a comment. Select some words first to comment on them.
 - **Talk**: say what you think, and tap what you are talking about.
 - **Export**: copy all your comments, to send them. It appears after your first one.
-- **Send**: open them in a new tab, where you can read them once more and send them to the author.
+- **Send**: open a new issue on GitHub with your comments in it. You read it there and submit it, with your GitHub account.
 
 You can drag the bar out of the way.
 """, nkPlain, "Bubble Star"
 
 nbText: """
-On this site **Send opens a new issue on GitHub**, with your comments already in it. You read it there, and then you submit it.
-
 Press *Got it*, and the bar stays at the bottom of the screen. From left to right it has:
 
 - **?** opens the window again.
