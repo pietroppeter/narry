@@ -61,7 +61,7 @@ proc mixer(app: Element) =
 proc floor(app: Element) =
   ## How many tiles, how round and how far apart: a slider with steps, and two on a line each.
   app.innerHTML = cstring("<div class=\"app-floor\"></div>" & slider("Tiles", 1, 14, 7, steps = true) &
-    "<div class=\"app-knobs\">" & sliderLine("round", 0, 50, 18, data = "data-round") & sliderLine("apart", 0, 16, 4, data = "data-apart") & "</div>")
+    "<div class=\"app-knobs\">" & sliderLine("round", 0, 50, 13, data = "data-round") & sliderLine("apart", 0, 16, 4, data = "data-apart") & "</div>")
   let tiles = app.querySelector(".app-floor")
   let (many, round, apart) = (app.querySelector(".app-scale input"), app.querySelector("[data-round]"), app.querySelector("[data-apart]"))
   proc show() =

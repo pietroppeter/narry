@@ -15,3 +15,19 @@
   kind: design
   weight: ok
   source: 9hDndhH3irU3tXpgT2Hw4w
+- at: 2027-01-01 11:39
+  phase: 7
+  about: look
+  context: "The squares of the roadmap had sharp corners. The logo's tiles are rounded by a little less than the site's other small tiles."
+  decision: "The squares of the roadmap are rounded too, and the small tiles are like those of the logo. He also saw that a tile stays coloured when a phase is open."
+  kind: design
+  weight: own
+  source: VCK3iMdXpFtY9XxC2AwtVG
+- at: 2027-01-01 11:40
+  phase: 7
+  about: look
+  context: "How round a tile is was written only in the style sheet."
+  decision: "The page The look says how round things are, so that what is made later is in line."
+  kind: rule
+  weight: own
+  source: 2dSaet75neGybDw4CRLJYZ

@@ -1690,9 +1690,10 @@
           ],
           "kind": "tooling",
           "title": "A home page for users",
-          "gives": "When the library is complete, this page turns to who uses it: things built with narry, how to install it, where to start.",
+          "gives": "The home page is for who uses narry: things built with it, how to install it, where to start.",
           "what": "Proposed by Pietro (26 December 2026). While the library is built, the home page helps people follow along: it opens with the phases and how far each is. When the library is complete, it turns to who uses it. It opens with a hero that shows off the cool things built with narry, mostly side quests (Pietro, 27 December 2026): the snow globe, the drums, a planet found in a star's light, the game of life on a GPU, each a picture that moves or answers, and a link to how it was made. Then a few lines of code, how to install it and where to start, and where to send feedback. The phases leave the home page and stay on the Roadmap.",
           "done_when": "The home page shows what narry can do before it says how it was made, the hero shows at least three things built with it and is quick to load on a phone, the phases are only on the Roadmap, and Pietro has seen it on a phone. It goes live with the release.",
+          "page": "./",
           "status": "done",
           "owner": "Set up the narry stage",
           "pr": 397
@@ -1910,6 +1911,7 @@
           "gives": "A page on what each release took: the agents' tokens and Pietro's hours of attention.",
           "what": "Asked by Pietro (28 December 2026). The posts What two releases took and What narry took counted the effort once each. The page Effort gathers what they found and is brought up to date after each release, not at each step: the agents' tokens, Pietro's attention and the machine time of the checks, release by release. tools/effort.py does the counting.",
           "done_when": "The page has a row for each release up to 0.3.0 and a card on the home page, one script writes its numbers, and the rules for a release say when to run it.",
+          "page": "effort/",
           "status": "done",
           "owner": "Recap what building narry took",
           "pr": "412"
@@ -1921,6 +1923,7 @@
           "gives": "A page on what you download to use narry or to read its site, and a check that stops big files.",
           "what": "Pietro asked whether the repository and the home page are getting too heavy, and where to track it (29 December 2026). The page Weight shows what the installs, a clone, the home page and the whole site weigh, release by release where that can be measured; tools/weigh.py measures it after each release. CI stops a file over 1 MB unless tools/bigfiles.txt names it with the reason.",
           "done_when": "The page has a row for each release up to 0.3.0 and a card on the home page, one script writes its numbers, and a big file that nobody chose fails CI.",
+          "page": "weight/",
           "status": "done",
           "owner": "Check how heavy narry's repository is",
           "pr": "428"
@@ -2111,6 +2114,7 @@
           "gives": "The count of the visitors, on a page that everybody can open.",
           "what": "Every page counts its visits with Plausible, without cookies, and a film counts when a reader starts it (decision 0140). The page *Visitors* shows the public dashboard, says what is counted, and has a switch to be left out. That page takes the place of a post.",
           "done_when": "The dashboard is on the page Visitors, and a visit to any page shows up in it.",
+          "page": "visitors/",
           "status": "done",
           "pr": 468,
           "owner": "Count narry's visitors with Plausible"
@@ -2142,6 +2146,7 @@
           "gives": "A page that explains how agents build narry: who does what, what went wrong, and the rules and skills that came of it.",
           "what": "Pietro asked whether the site has a place that explains the rules and the skills of the agents (1 January 2027). It had AGENTS.md, written for agents and about 23,000 words long. The page *How agents build narry* is for people: one change followed from his question to the site, the mistakes behind the rules that matter most, each skill in a line, and who decides what. The title of the page of AGENTS.md says that it is that file, word for word. The page takes the place of a post.",
           "done_when": "The page is online and links AGENTS.md and every skill, and the title of the page of AGENTS.md names the file.",
+          "page": "how-agents-build-narry/",
           "status": "done",
           "pr": 495,
           "owner": "Explain how agents build narry"
