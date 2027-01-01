@@ -94,25 +94,33 @@ let areaTable = block:
   for a in areas: rows.add "| " & $a["limit"].getInt & " | " & formatFloat(a["area"].getFloat, ffDecimal, 3) & " |"
   rows.join("\n")
 
-nbText: &"""
-The roadmap of narry, our array library for Nim, asks for the Mandelbrot set "computed without a loop over pixels, as NumPy
-tutorials do it, and what it costs". It is a good test for a young library, because it is
-made of broadcasting, and because it wants two things narry does not have yet: complex
-numbers, and a mask between the brackets, which is an array of bools that picks items, as in NumPy's `z[near]`.
+# the lines the opening shows are the program's
+for line in ["(zr, zi) = (zr * zr - zi * zi + cr, 2.0 * zr * zi + ci)", "stayed = stayed + (zr * zr + zi * zi <= 4.0)"]:
+  doAssert line in code("mandelbrot.nim", "proc turn*", "proc turns*(cr")
 
-The first picture is computed in your browser while you watch, and the others when this page is built. The times were measured once, on {measured["machine"].getStr}.
-narry and the plain loops ran on one of those cores. They are in Nim, as is all the code shown here, and on C they were built with `-d:danger`, which turns Nim's checks off.
+nbText: """
+Most programs draw the Mandelbrot set with a loop over the points of the picture. This one has none. For each point *c* of a plane, the rule is: start from *z* = 0, multiply *z* by itself and add *c*, again and again. If *z* never runs away from zero, *c* is in the set. The program starts from one row of numbers, `cr`, how far to the right each column of the picture is, and one column, `ci`, how far up each row is. Two numbers say where *z* is, `zr` to the right and `zi` up. Then it repeats two statements:
+
+```nim
+(zr, zi) = (zr * zr - zi * zi + cr,
+            2.0 * zr * zi + ci)
+stayed = stayed +
+  (zr * zr + zi * zi <= 4.0)
+```
+
+When a row is added to a column, an array library repeats both until they fill a table. This is called **broadcasting**, and here it makes the whole picture: every operation in them works on all the points at once. The first is the rule, and the second counts
+for how many turns each *z* stays within 2 of zero. The library is narry, our array library for Nim, and it computes the first picture in your browser while you watch.
 """
 
 nbNote(&"""
 - **The set is two lines of array code**, repeated. A row of numbers and a column of numbers
   become a picture by broadcasting. The same file runs on narry's three targets: Nim to C, Nim to JavaScript
   (`nim js`), and Nimony, the new Nim compiler.
-- **It needs no mask.** We count how long the number of each point stays within 2 of the origin. A number that goes
+- **It needs no mask**, an array of yes and no that would leave out the points that have run away. We count how long the number of each point stays within 2 of the origin. A number that goes
   farther runs off to infinity, and the comparison with 2 is false for it from then on, also when it has become "not a number".
 - **It costs {times(libraryC, loopsC)} times plain loops on C**, {ns(libraryC)} ns a point
   against {ns(loopsC)}. A factor of {times(loopsAllC, loopsC)} is work that a loop skips, because it stops
-  when a point has left; the other {times(libraryC, loopsAllC)} is the price of doing it array by array.
+  when a point has run away; the other {times(libraryC, loopsAllC)} is the price of doing it array by array.
   **In a browser narry takes {times(libraryJs, loopsJs)} times as long as the same loops there.**
 - **NumPy, doing the same operations, takes {ns(numpyReals)} ns**, and {ns(numpyComplex)} with complex
   numbers, which need five operations a turn in place of {operations}: a complex dtype makes it {times(numpyReals, numpyComplex)} times faster there, besides being easier to read.
@@ -324,6 +332,8 @@ formula for the area; the estimates that count points with far more care than th
 
 ## What it costs
 
+The times were measured once, on {measured["machine"].getStr}. narry and the plain loops ran on one of those cores. Both are in Nim, and on C they were built with `-d:danger`, which turns Nim's checks off.
+
 The whole set, 50 turns, 300 by 400 points. The bars are the time of the whole picture divided by its points, in nanoseconds:
 """
 
@@ -409,6 +419,8 @@ item, as much as eight products, because it first reads the whole array out of i
 and a turn in which some point leaves calls it twice.
 
 ## What was missing
+
+The picture was asked for as a test of a young library: it is made of broadcasting, and it wants things that narry did not have on the day of this post.
 
 **Complex numbers.** The rule is `z * z + c`, and we wrote
 `zr * zr - zi * zi + cr, 2.0 * zr * zi + ci`. With the count, a turn is {operations} operations. Complex

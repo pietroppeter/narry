@@ -55,6 +55,11 @@ targetRows = targetRows.strip
 let clipsAxis = Axis(name: "clips", one: "clip", labels: @[])
 let withAlpha = Axis(name: "colours", one: "colour", labels: @["red", "green", "blue", "alpha"])
 
+nbText: """
+A grey picture is a table of numbers. Give it colour, and each point needs three numbers. Let it move, and there is a picture for each moment. Each time the array gets one more axis, because the thing can vary in one more way. This post follows a ladybird from two axes to five,
+and then a sound and the air of a room. narry, the array library for Nim that this site is about, could not hold such arrays yet on the day of this post, so they are made with a small toy, and what it needed is a list of what narry had to learn.
+"""
+
 nbNote(&"""
 - **An axis is a way in which the thing can vary.** A grey picture varies down and across:
   two axes. A colour picture also varies in which colour is measured: three. A clip also
@@ -68,7 +73,7 @@ nbNote(&"""
 - **A page has two directions, so a drawing has to spend the other axes on something else**:
   grids side by side, lines of grids, colour, time, a loudspeaker. One rule of
   {part("draw_grid_that_day.nim", "proc drawGrid").splitLines.len} lines draws every array of this post except the sound and a single pixel.
-  It was written for this post, and is now part of narry, the array library for Nim that this site is about
+  It was written for this post, and is now part of narry
   ([A standard way to draw an array](../a-standard-way-to-draw-an-array/)).
 - **Choosing one step along an axis removes that axis**, and copies nothing. One frame of
   the clip is a picture. One row of the clip, kept through time, is a picture too, and a
@@ -79,12 +84,9 @@ nbNote(&"""
 """, nkDone, "What was found")
 
 nbText: """
-## Where the last two posts stopped
+## Four things that need more than a table
 
-[Pictures of an array](../pictures-of-an-array/) drew arrays as rows and as tables.
-[Why arrays?](../why-arrays/) kept a weather notebook: three days, four readings a day, a
-table of twelve temperatures. Both stopped at two axes, except for one block of three axes in a figure with buttons. Everybody has used a table, so two axes need no explanation.
-But NumPy's array is called `ndarray`, for *N-dimensional*, and its
+NumPy's array is called `ndarray`, for *N-dimensional*, and its
 [guide for beginners](https://numpy.org/doc/stable/user/absolute_beginners.html) says a
 three-dimensional array is "like a set of tables, perhaps stacked as though they were
 printed on separate pages". Who needs a stack of tables, or a stack of stacks?
@@ -93,9 +95,10 @@ This post answers with four things that everybody knows: a picture, a short film
 and the air of a heated room, which is the weather in small. In each, the numbers are the thing itself: how bright a point is, where
 the cone of a loudspeaker is, how warm the air is at one point.
 
-All of them are held and cut by a toy, a small array type written in Nim for *Pictures of an array*, with a few operations added. narry itself could not do it on
-the day of this post: its functions went number by number, and it had no way yet to take a table out of a larger array or to add along an axis. The figures are drawn when the page is built. When you press
+The figures are drawn when the page is built. When you press
 a button, the same Nim code, compiled to JavaScript, takes the part you ask for and draws it again in your browser.
+The toy is a small array type written in Nim for [Pictures of an array](../pictures-of-an-array/), with a few operations added. On
+the day of this post narry's functions went number by number, and it had no way yet to take a table out of a larger array or to add along an axis.
 
 One word first. The same guide warns that *dimension* is used for two things: an array
 that holds three points of a four-dimensional space "has only two axes". So this post says

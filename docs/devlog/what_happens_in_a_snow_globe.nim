@@ -42,12 +42,12 @@ let ways = @[(name: "first globe", x: floats(jumps["first"]["x"]), y: floats(jum
              (name: "this globe", x: floats(jumps["this"]["x"]), y: floats(jumps["this"]["y"]))]
 
 nbText: &"""
-A first snow globe for this site could be shaken with a phone. Pietro, who started this project, found it a little jerky, and asked for real gravity. So here is a globe made from the physics: a ball of thick water, {glass.many} flakes, and a hand. It runs in your browser on narry, our array library for Nim, which follows NumPy.
+All the water in this globe is fifty numbers. The usual way to compute moving water cuts it into hundreds of thousands of small boxes, and solves a large system of equations at every step. Here the water is a mixture of fifty swirls, and each number says how much of one swirl there is.
+Linear algebra [finds the swirls](#the-water-as-fifty-swirls) when the page opens, with `svd`, `cholesky`, `inv` and `eigh` of narry, our array library for Nim: four functions that take a table of numbers apart. After that a step only multiplies and adds, so your browser can move the water and {glass.many} flakes of snow while you shake the globe.
 
 - **Snow falls where down is.** Tilt the phone, turn it over, lay it flat on your palm: the snow follows, in three dimensions.
 - **Pushing a full globe does not stir it.** Turning it does. That is why you shake a globe from the wrist.
-- **The whole water is fifty numbers**, one for each of fifty swirls. narry's `svd`, `cholesky` and `eigh` find the swirls when the page opens.
-- **Smooth motion is a matter of memory**: each random push has to remember the one before it. In the first globe a flake got a new random push for each picture, and from one picture to the next its movement, speed and direction together, changed by {percent(jumps["first"]["jump"].getFloat)} of its speed. Here it is {percent(jumps["this"]["jump"].getFloat)}.
+- **Smooth motion is a matter of memory**: small eddies in the water push each flake at random, and each push has to remember the one before it. In an earlier globe on this site, which was a little jerky, a flake got a new random push for each picture, and from one picture to the next its movement, speed and direction together, changed by {percent(jumps["first"]["jump"].getFloat)} of its speed. Here it is {percent(jumps["this"]["jump"].getFloat)}.
 """
 
 nbInteractive("globe", still(heapsSeen[0].x, heapsSeen[0].y), "**A globe to play with.** Press a button, or drag around the globe to turn it. On a phone, press *Feel my phone* and allow it, then tilt, shake, twist, and lay it flat. The small mark at the edge says where the phone feels down.")
@@ -67,7 +67,7 @@ The second half lets the flakes make room for each other, and the water feel the
 """
 
 nbText: """
-All the code on this page is Nim, and narry computes how the water and the flakes move in every picture; only the heap, where flakes make room for each other, is a plain loop. Not all the pictures are computed now:
+All the code on this page is Nim, and narry computes how the water and the flakes move in every picture; only the heap of snow at the bottom, where flakes make room for each other, is a plain loop. Not all the pictures are computed now:
 
 | What | Computed by | When |
 |---|---|---|
@@ -244,6 +244,8 @@ nbText: """
 A heap made this way never quite stops: each step moves some flake a hair, and the heap shimmers. So a flake that touches another one or the glass, and that moved less in a step than a tenth of what it would fall in that time, stays where it was. After that nothing moves at all, and the page stops computing.
 
 ## Why the first one was jerky
+
+This is the second snow globe of this site. Pietro, who started this project, found the first a little jerky, and asked for real gravity.
 
 Here is one flake in each globe, for two and a half seconds, with a dot for each picture on the screen.
 """

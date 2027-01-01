@@ -1,4 +1,4 @@
-## devlog: 24 Dec 2026 U side.6 | Game of Life on an array | Conway's Game of Life in a few lines of narry: eight views of one board, added. Drawn by the library, played in this page, checked against two plain loops, timed, and a list of what the game asked for and did not find.
+## devlog: 24 Dec 2026 U side.6 | Game of Life on an array | One sum of eight views of the board counts the neighbours of every cell at once, and one more line gives the next board. Play it, see why it is right and what it costs beside two plain loops, and what narry still lacked for it.
 ## kind: side
 import std/[strutils, strformat, os, json, math]
 import nimib
@@ -85,19 +85,40 @@ let tapeTable = block:
 doAssert pentomino["alive"].getInt == 116 and pentomino["on_the_edge"].getInt == 0
 for line in targets: doAssert "life: ok" in line, line
 
-nbText: &"""
-A side quest is a small piece of work beside the plan of the project, which is the
-roadmap. The roadmap calls this one playful: Conway's Game of Life in a few lines of narry,
-an array library for Nim, drawn on the page, on both compilers: Nim 2, and Nimony, the new
-one. A game is also a good stranger, as a new user would be. It uses the library for
-something no test thought of, and it says what is awkward.
+# the lines the opening shows are the program's
+for rows in ["0 .. ^3", "1 .. ^2", "2 .. ^1"]:
+  for columns in ["0 .. ^3", "1 .. ^2", "2 .. ^1"]:
+    doAssert ("board[" & rows & ", " & columns & "]" in part("life.nim", "proc neighbours")) == (rows != "1 .. ^2" or columns != "1 .. ^2")
+doAssert "(around == 3) or (alive and (around == 2))" in part("life.nim", "proc step*")
+
+nbText: """
+To play Conway's Game of Life, a program has to know how many of the eight cells around each cell are alive. The usual way is a loop over the cells. With an array library one sum does it for the whole board:
+
+```nim
+board[0 .. ^3, 0 .. ^3] + # above left
+board[0 .. ^3, 1 .. ^2] + # above
+board[0 .. ^3, 2 .. ^1] + # above right
+board[1 .. ^2, 0 .. ^3] + # left
+board[1 .. ^2, 2 .. ^1] + # right
+board[2 .. ^1, 0 .. ^3] + # below left
+board[2 .. ^1, 1 .. ^2] + # below
+board[2 .. ^1, 2 .. ^1]   # below right
+```
+
+Each term is the same board, seen through a window that is moved by one step, and there are eight ways to move it. `^1` is the last row or column, `^2` the one before it. With the counts, one more line gives the next board:
+
+```nim
+(around == 3) or (alive and (around == 2))
+```
+
+Here `around` has the counts, and `alive` says which cells are alive now. This post explains the two lines. The library is narry, our array library for Nim, and it runs both in your browser in the board below.
 """
 
 nbNote(&"""
 - **The game is two procedures, {linesOfTheGame} lines with their comments, and no loop over cells.**
   The neighbours of every cell are counted by adding eight views of the same board. The
-  same file runs on three targets, C and JavaScript with Nim 2, and Nimony, and it is the code of the board that
-  plays [further down](#play-it).
+  same file runs on three targets, C and JavaScript with Nim 2, today's compiler, and Nimony, a new compiler for Nim, and it is the code of the board that
+  plays [below](#play-it).
 - **It is right.** It was compared with two plain loops for 40 generations of a random
   board, with edges and without, on the three targets. And the R-pentomino, five cells,
   has {pentomino["alive"].getInt} cells alive at generation {pentomino["generations"].getInt}, as the books say.
@@ -112,6 +133,50 @@ nbNote(&"""
   writes the operations down, and computes them when the numbers are read. On it, four
   generations before the first reading take {formatFloat(tapeRuns[^1].ms / 1000.0, ffDecimal, 1)} seconds on a board of 8 by 8.
 """, nkDone, "What was found")
+
+nbText: """
+## Play it
+
+A cell is alive or dead, and a rule that looks at its eight neighbours says what it is in the next generation. The rule is in the [next section](#the-game). This board is a narry `Array`, and
+each generation is one call of `step`, the procedure this post explains.
+"""
+
+block:
+  let gun = board(40, 40)
+  place(gun, gliderGun, 2, 2)
+  nbInteractive("life", draw(gun[1 .. ^2, 1 .. ^2], drawOptions(numbers = false, style = false, header = false, arrows = false)), """
+**A board of 40 by 40 cells, run by narry compiled with `nim js`.** Press *play*, or *one
+generation* to go slowly. Tap a cell to change it. The buttons of the second row put a
+pattern on the board. Past the edge of the board there are dead cells or, with *round world*,
+the opposite edge.
+""")
+
+  nbHowMade """
+**1. The board** is an array of bytes, 42 by 42: the 40 by 40 cells you see and a border. A pattern is written into it from lines of text, and the picture is the library's `draw` of the inside, `board[1 .. ^2, 1 .. ^2]`, without numbers.
+""" & codeOf("life.nim", "board", "place") & """
+
+**2. A generation** is `step`, or `stepRound` for the round world; the rest of the post explains both. While it plays, a clock calls one of them every 120 milliseconds and the picture is drawn again:
+""" & codeOf("app.nim", "advance", "main") & """
+
+**3. A tap** finds the cell from the number of the tile and turns it: `g.board[r, c] = 1 - toInt(g.board[r, c])`.
+
+**References**
+
+- The rules, and the gun that was asked for: Martin Gardner, [*Mathematical Games*](https://www.ibiblio.org/lifepatterns/october1970.html), October 1970.
+- The eight views and the border: Nicolas P. Rougier, [*From Python to NumPy*](https://www.labri.fr/perso/nrougier/from-python-to-numpy/#the-game-of-life).
+- The drawing: [A standard way to draw an array](../a-standard-way-to-draw-an-array/).
+"""
+
+nbText: &"""
+The pattern on the board has a story. Conway guessed that no pattern can grow without
+limit, and in Gardner's column he "offered a prize of $50 to the first person who can
+prove or disprove the conjecture before the end of the year". The column itself says how
+to disprove it: find a "gun", a pattern "that repeatedly shoots out moving objects such as
+the glider". A team at MIT led by Bill Gosper found this one in November 1970 and won the
+prize. Every thirty generations it makes a *glider*, five cells that walk across the board. With a dead border the gliders crash into the
+corner. On a round world they come back from the other side and hit the gun that made
+them.
+"""
 
 nbText: """
 ## The game
@@ -156,50 +221,8 @@ nbText: """
 `board`, `place` and `step` are the game of this post, and `stack` is narry's: three
 boards of 7 by 7, which are 5 by 5 cells and a border, become one array of shape (3, 7, 7), which the library draws as three
 grids. `board(5, 5)` makes an array of zeros, a byte for each cell, and `place` writes a
-pattern on it from lines of text; the code of both is in the fold under the next board. The outer ring of each grid is a border of cells that are always dead: more on it
+pattern on it from lines of text; the code of both is in the fold under the board above. The outer ring of each grid is a border of cells that are always dead: more on it
 below.
-
-## Play it
-
-Before the code, the game itself. This board is a narry `Array` in your browser, and
-each generation is one call of the `step` this post explains.
-"""
-
-block:
-  let gun = board(40, 40)
-  place(gun, gliderGun, 2, 2)
-  nbInteractive("life", draw(gun[1 .. ^2, 1 .. ^2], drawOptions(numbers = false, style = false, header = false, arrows = false)), """
-**A board of 40 by 40 cells, run by narry compiled with `nim js`.** Press *play*, or *one
-generation* to go slowly. Tap a cell to change it. The buttons of the second row put a
-pattern on the board. Past the edge of the board there are dead cells or, with *round world*,
-the opposite edge.
-""")
-
-  nbHowMade """
-**1. The board** is an array of bytes, 42 by 42: the 40 by 40 cells you see and a border. A pattern is written into it from lines of text, and the picture is the library's `draw` of the inside, `board[1 .. ^2, 1 .. ^2]`, without numbers.
-""" & codeOf("life.nim", "board", "place") & """
-
-**2. A generation** is `step`, or `stepRound` for the round world; the rest of the post explains both. While it plays, a clock calls one of them every 120 milliseconds and the picture is drawn again:
-""" & codeOf("app.nim", "advance", "main") & """
-
-**3. A tap** finds the cell from the number of the tile and turns it: `g.board[r, c] = 1 - toInt(g.board[r, c])`.
-
-**References**
-
-- The rules, and the gun that was asked for: Martin Gardner, [*Mathematical Games*](https://www.ibiblio.org/lifepatterns/october1970.html), October 1970.
-- The eight views and the border: Nicolas P. Rougier, [*From Python to NumPy*](https://www.labri.fr/perso/nrougier/from-python-to-numpy/#the-game-of-life).
-- The drawing: [A standard way to draw an array](../a-standard-way-to-draw-an-array/).
-"""
-
-nbText: &"""
-The pattern on the board has a story. Conway guessed that no pattern can grow without
-limit, and in Gardner's column he "offered a prize of $50 to the first person who can
-prove or disprove the conjecture before the end of the year". The column itself says how
-to disprove it: find a "gun", a pattern "that repeatedly shoots out moving objects such as
-the glider". A team at MIT led by Bill Gosper found this one in November 1970 and won the
-prize. Every thirty generations it makes a *glider*, five cells that walk across the board. With a dead border the gliders crash into the
-corner. On a round world they come back from the other side and hit the gun that made
-them.
 
 ## Counting neighbours without a loop
 
@@ -459,6 +482,8 @@ this is a program that feels it.
   says they behave as the gun does (36 cells, and a glider more every thirty generations).
 
 ## What this taught narry
+
+A game is a good test for a library, as a new user would be: it uses it for something that no test thought of, and shows what is awkward.
 
 Nothing changes in the library in this pull request: a side quest adds nothing to `src/`,
 and another thread, an agent with a task of its own, is working in the backends. What the game found is filed on the roadmap and on the coverage map, the table of the standard's functions that says which ones narry has.
