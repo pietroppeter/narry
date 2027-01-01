@@ -1,4 +1,4 @@
-## The figures to press of the post *Two drums that sound the same*, compiled with `nim js` when the page is built. It is narry in
+## The figures to press of the post *You cannot hear the shape of a drum*, compiled with `nim js` when the page is built. It is narry in
 ## the browser: the drums are tuned there (`eigh`) at the first press, and every sound is a matrix product. A drum sounds only when it is hit.
 import std/[dom, strutils]
 import narry

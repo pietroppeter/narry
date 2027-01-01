@@ -1,4 +1,4 @@
-## Expressions that a loop could get wrong, for the post *A plugin that knows arrays*. measure.sh runs it
+## Expressions that a loop could get wrong, for the post *A Nimony plugin that knows arrays*. measure.sh runs it
 ## without the plugin, with it asked for, and with it on by default (-d:counted): the three must print the
 ## same, but for the last line.
 import narry

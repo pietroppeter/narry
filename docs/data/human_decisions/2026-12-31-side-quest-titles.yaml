@@ -5,3 +5,24 @@
   decision: "The title is Recreating the sound of a walk in the snow."
   kind: review
   weight: own
+- at: 2027-01-01 06:55
+  phase: 7
+  about: side quests
+  context: "Going on through the titles, he proposed new ones for Heal a picture and A picture in few numbers, and asked what we thought. We agreed."
+  decision: "The titles are Healing a picture and Decomposing a picture."
+  kind: review
+  weight: own
+- at: 2027-01-01 06:57
+  phase: 7
+  about: side quests
+  context: "The post on two drums with the same tones answers a question Mark Kac asked in 1966, whether one can hear the shape of a drum."
+  decision: "Its title is the answer: You cannot hear the shape of a drum."
+  kind: review
+  weight: own
+- at: 2027-01-01 07:03
+  phase: 7
+  about: side quests
+  context: "The title A plugin that knows arrays did not say whose plugin it is."
+  decision: "The title names Nimony: A Nimony plugin that knows arrays."
+  kind: review
+  weight: own

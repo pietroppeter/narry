@@ -1,4 +1,4 @@
-## devlog: 26 Dec 2026 05:45 side.20 | Two drums that sound the same | In 1966 Mark Kac asked whether one can hear the shape of a drum. Two shapes answered no in 1992: hit them here, see the proof run on a grid, and meet the membrane in MATLAB's logo.
+## devlog: 26 Dec 2026 05:45 side.20 | You cannot hear the shape of a drum | In 1966 Mark Kac asked whether one can hear the shape of a drum. Two shapes answered no in 1992: hit them here, see the proof run on a grid, and meet the membrane in MATLAB's logo.
 ## kind: side
 import std/[json, os, strformat, strutils, math]
 import nimib

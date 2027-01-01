@@ -1,4 +1,4 @@
-## devlog: 25 Dec 2026 P side.11 | A plugin that knows arrays | A small program that the compiler runs on our formulas. It cannot save us from making new arrays any more, since the library already avoids those by itself. It can turn twelve operations into one loop, many times faster, and not change a bit of the answer.
+## devlog: 25 Dec 2026 P side.11 | A Nimony plugin that knows arrays | A small program that the compiler runs on our formulas. It cannot save us from making new arrays any more, since the library already avoids those by itself. It can turn twelve operations into one loop, many times faster, and not change a bit of the answer.
 ## kind: side
 import std/[strutils, strformat, json, math, os]
 import nimib

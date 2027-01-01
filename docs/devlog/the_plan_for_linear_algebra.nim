@@ -214,7 +214,7 @@ nbText: """
 ## What this changes for narry
 
 - Phase 4 has an order on the [roadmap](../../roadmap/), and four new steps: how to compare decompositions, `eig`, what SciPy has and the standard does not, and two models.
-- One new side quest, *A picture in few numbers*: a slider that shows how little of a picture a decomposition needs.
+- One new side quest, *Decomposing a picture*: a slider that shows how little of a picture a decomposition needs.
 - What to borrow no longer holds up the plain versions. Comparing decompositions does.
 - The proof of milestone M5 counts two programs beside the names.
 - Nothing in `src/`.

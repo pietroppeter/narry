@@ -1,4 +1,4 @@
-## Draws the greys of the post *A picture in few numbers* as SVG text, and its two charts. A grey goes
+## Draws the greys of the post *Decomposing a picture* as SVG text, and its two charts. A grey goes
 ## between the two colours `--photo-dark` and `--photo-light` of docs/theme.nim; no colour is named here.
 import std/strutils
 import narry

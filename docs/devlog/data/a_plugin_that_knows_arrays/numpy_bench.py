@@ -2,7 +2,7 @@
 # requires-python = ">=3.12"
 # dependencies = ["numpy==2.5.5"]
 # ///
-# What bench.nim times, in NumPy, for the post *A plugin that knows arrays*. Prints one line of JSON,
+# What bench.nim times, in NumPy, for the post *A Nimony plugin that knows arrays*. Prints one line of JSON,
 # nanoseconds an item; run by measure.sh with uv.
 import json
 import time

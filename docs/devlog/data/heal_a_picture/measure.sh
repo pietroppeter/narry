@@ -1,5 +1,5 @@
 #!/bin/sh
-# Takes the measurements of the post *Heal a picture* and writes measured.json: bench.nim on C
+# Takes the measurements of the post *Healing a picture* and writes measured.json: bench.nim on C
 # and in a headless Chromium, numpy_heal.py (NumPy at the pin, with uv), one after the other,
 # and widths.nim. Compiled with -d:danger. About half a minute. Run by hand on a quiet machine:
 # the page reads the file.

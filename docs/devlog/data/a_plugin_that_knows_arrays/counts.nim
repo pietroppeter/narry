@@ -1,5 +1,5 @@
 ## Counts what the formulas of formulas/formulas.nim cost, on NumPy's own inputs (reference/formulas.nim),
-## for the post *A plugin that knows arrays*: how many arrays each makes, and, with the plugin, how many
+## for the post *A Nimony plugin that knows arrays*: how many arrays each makes, and, with the plugin, how many
 ## of its expressions ran in one loop. Prints a line a formula: its name, the arrays, the
 ## loops, the expressions that had to go step by step, the bits of its answer, to compare builds,
 ## how many operations each loop did, and why the others were not loops.

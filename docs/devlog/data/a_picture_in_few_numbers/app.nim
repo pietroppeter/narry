@@ -1,4 +1,4 @@
-## The two figures to press of the post *A picture in few numbers*, compiled with `nim js` when the page
+## The two figures to press of the post *Decomposing a picture*, compiled with `nim js` when the page
 ## is built. It is narry in the browser: a picture is taken apart by `svd` when it is chosen, and every move of the slider is a
 ## matrix product. The page calls `firstPanel` and `firstTurn` too, for what is shown before the script runs.
 import std/strutils

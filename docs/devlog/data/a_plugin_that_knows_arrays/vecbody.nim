@@ -1,4 +1,4 @@
-## Included by the three toy vectors of the post *A plugin that knows arrays*, `sharedvec.nim`,
+## Included by the three toy vectors of the post *A Nimony plugin that knows arrays*, `sharedvec.nim`,
 ## `handedvec.nim` and `plainvec.nim`: what is the same in all three. `Vec` is a reference to its
 ## numbers, so `x = y` shares them, as an `Array` of narry does.
 type Op* = enum opAdd, opSubtract, opMultiply

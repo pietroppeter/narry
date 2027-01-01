@@ -158,7 +158,7 @@ And it is faster. Nanoseconds for each number, compiled to C, before and after
 {table}
 The plain loops of `a + b` and `a < b` now take NumPy's time, and `a[mask]` takes half of it. The other rows are still slower than NumPy's, and the last three by five times or more. For `exp`, and for the sort with which it finds the different values of floats (`uniqueValues`), NumPy has vector code, which computes several numbers at once.
 That code is better borrowed than written again. Picking at pairs of positions, `a[rows, cols]`, was found slow after that step: it takes three times as long as
-`take`, which picks at one list of positions, on C, and nearly four times in a browser ([Heal a picture](../heal-a-picture/)). In a browser a few things became slower
+`take`, which picks at one list of positions, on C, and nearly four times in a browser ([Healing a picture](../heal-a-picture/)). In a browser a few things became slower
 than before, `nonzero` among them; that post has the list.
 
 ## What the phase built
@@ -191,8 +191,8 @@ A side quest is a post that uses the library for something playful, or tells a p
 | [A number that is not there](../a-number-that-is-not-there/) | Missing values stay out of the array: a masked array is a separate type of under forty lines (decision 0057). |
 | [Iverson's examples, run again](../iversons-examples-run-again/) | Twenty-four programs that Kenneth Iverson, who made the array language APL, printed in 1979, checked against his answers. Factorials and binomials are missing: in Python they are SciPy's. |
 | [A sound as a picture](../a-sound-as-a-picture/) | The first Fourier transform on narry, written in the page, with tests that the real one will use. |
-| [A plugin that knows arrays](../a-plugin-that-knows-arrays/) | A plugin is a program that Nimony runs while it compiles. One that joins twelve operations into one loop makes them six times faster, but few formulas are that long. The library carries no plugin (decision 0062, proposed). |
-| [Heal a picture](../heal-a-picture/) | Nine pixels in ten can go and most of the picture comes back. Reading at pairs of positions was found slow, and `-x ^ 2`, which Nim reads as `(-x) ^ 2`, drew a wall instead of a bell curve. |
+| [A Nimony plugin that knows arrays](../a-plugin-that-knows-arrays/) | A plugin is a program that Nimony runs while it compiles. One that joins twelve operations into one loop makes them six times faster, but few formulas are that long. The library carries no plugin (decision 0062, proposed). |
+| [Healing a picture](../heal-a-picture/) | Nine pixels in ten can go and most of the picture comes back. Reading at pairs of positions was found slow, and `-x ^ 2`, which Nim reads as `(-x) ^ 2`, drew a wall instead of a bell curve. |
 | [Fortran 90, the array language in plain sight](../fortran-90-in-plain-sight/) | One of the programs printed in its standard does the opposite of what it says. A diagonal should be a view, and the step that builds it now says so. |
 
 ## Looking back
@@ -241,7 +241,7 @@ answered them on 25 December:
 | Record | The choice | Why look | Pietro's answer |
 | --- | --- | --- | --- |
 | 0047 | 300.0 as an `int8` becomes 127, and a NaN becomes 0 | A mistake passes without an error | "Ok nearest integer": it stays |
-| 0046 | `-x ^ 2` means `(-x) ^ 2` | It is Nim's rule, and the opposite of Python's. The author of [Heal a picture](../heal-a-picture/) typed it right after reading the rule, and got a wrong picture without an error. Refuse it when the program is compiled? | "No refusal": the reading and the parentheses are normal to him |
+| 0046 | `-x ^ 2` means `(-x) ^ 2` | It is Nim's rule, and the opposite of Python's. The author of [Healing a picture](../heal-a-picture/) typed it right after reading the rule, and got a wrong picture without an error. Refuse it when the program is compiled? | "No refusal": the reading and the parentheses are normal to him |
 | 0061 | `pick`, which takes one item along an axis, and `takeWhere`, which takes the items where a mask is true, are public | Two names the standard and NumPy do not have | Both stay public: "they do seem nice" |
 | 0051 | `meshgrid([x, y])` takes a list | It is typed often, and Python has no brackets there | It stays: he reads it better with the brackets |
 
