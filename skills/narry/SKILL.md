@@ -156,6 +156,14 @@ true
 SciPy's triangles and Cholesky solve are in the library (`solveTriangular`, `choSolve`). An optimiser, a logistic regression, a PCA and a root finder, written with narry
 and tested against SciPy and scikit-learn, are in [examples/](https://github.com/pietroppeter/narry/tree/main/examples): copy the file and what it imports.
 
+## A page with nimib
+
+[nimib](https://github.com/pietroppeter/nimib) makes a page of text, code and what the code prints. Before you write one, read [its skill](https://raw.githubusercontent.com/pietroppeter/skills/main/plugins/nimib/skills/nimib/SKILL.md). What agents got wrong with narry:
+
+- **Write Markdown in `nbText`**, and use nimib's own blocks. What you need twice becomes a block of yours (`newNbBlock`). `nbRawHtml` is the last resort.
+- **A picture your program made** goes in with `nbImage("data:image/png;base64," & encode(bytes), caption = "...")`, with `encode` from `std/base64`. It needs no HTML and no file.
+- **Equations** need `nb.useLatex` after `nbInit`. Without it the page shows `$$` and the LaTeX as they are typed.
+
 ## What stops a program
 
 - **`expected 'bool'`, `got 'Array'`**: the section above. `toBool` asks for one number: say `any(...)` or `all(...)` of many.
