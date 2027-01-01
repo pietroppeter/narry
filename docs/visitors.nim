@@ -25,6 +25,7 @@ The count starts with this page, at the end of December 2026. There is nothing f
 """
 
 when plausibleShared.len > 0:
+  nbText &"If there is nothing here, your browser stops Plausible, as ad blockers and some browsers do. The dashboard is also [on Plausible]({dashboard})."
   nbVisitors
   nbText "Press a page, a country or a source to see only its visits. The menu at the top changes the days. The dashboard is made by [Plausible Analytics](https://plausible.io)."
 else:
@@ -43,7 +44,7 @@ IP address away. It uses no cookies, and it cannot tell that somebody who comes 
 What you type on this site is never sent: not your comments, and not your programs. A link to a program of the [playground](../playground/) has the program after the `#`
 in its address, so the page cuts the address there before it sends it.
 
-The count is lower than the real number, because many ad blockers stop Plausible's script. Copies of these pages elsewhere are not counted. A film opened by a direct link, outside a page, is not
+The count is lower than the real number, because many ad blockers, and some browsers, stop Plausible's script: who reads with one of them is not counted. Copies of these pages elsewhere are not counted. A film opened by a direct link, outside a page, is not
 counted either.
 
 ## Leave yourself out
