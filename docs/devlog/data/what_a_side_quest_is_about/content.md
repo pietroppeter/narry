@@ -3,27 +3,28 @@
 
 ## Point
 
-A title and the first lines must say what an article shows, and what narry does in it. Pietro went through the titles and pictures of the 42 side quests, and some of the articles, before narry is announced on the Nim forum. Fifteen titles are new, and eight articles began with something else than the point. An earlier check had read whole pages and found answers missing in all eight, but the repair did not put the point first. Now an agent also reads the title and the opening alone.
+A title and the first lines must say what an article shows, and what narry does in it. Pietro went through the titles and pictures of the 42 side quests before narry is announced. Fifteen titles are new, and eight articles began with something else than the point. An earlier check had read whole pages and found answers missing in all eight, but the repair did not put the point first. Now an agent also reads the title and the opening alone.
 
 ## Facts
 
 - 15 of 42 titles are new: 5 in Pietro's words, 10 offered by us.
-- *A town of arrays* is now *A 3D town made only with arrays*. Pietro wrote that the seed of the random numbers is not its point, and that its relevance to narry was not clear. A table now says what narry does for each thing you see, the lines of narry stand under each of seven steps, and most section titles name the operation.
+- *A town of arrays* is now *A 3D town made only with arrays*. Pietro wrote that the seed is not its point. A table now says what narry does for each thing you see, and narry's lines stand under each of seven steps.
 - Seven more articles had the same mistake. In three the opening is written again, one has a new first paragraph, and in three what narry does is added to the old one.
-- *How snow crystals grow* did not say which model the program of the home page uses (Reiter's, with a weather that changes), nor how a text changes the crystal (it becomes a seed). It has a section on it now.
-- A drawing had numbers in squares, which look like the items of an array. Now the squares have × and +, and arrows show the order.
-- All eight articles had been through a reading of the whole page on 31 December. 16 answers to its first four questions were missing or late, and the repair gave all 16. The point still did not come first. We see two reasons: the agent had read everything before it answered, and the repair added sentences without taking the wrong beginning away.
-- The new check: an agent gets the title, the line under it and the opening. It says what the article shows and which operation the library does. If the answer is a detail, the opening is written again, and something is taken out before anything is added.
+- *How snow crystals grow* did not say which model the program of the home page uses (Reiter's, with a weather that changes), nor how a text changes the crystal (it becomes a seed).
+- A drawing had numbers in squares, like the items of an array. Now it has × and +, with arrows.
+- All eight articles had been through a reading of the whole page on 31 December. 16 answers to its first four questions were missing or late, and the repair gave all 16. The point still did not come first: the agent had read everything before it answered, and the repair only added sentences.
+- The new check: an agent gets the title, the line under it and the opening. It says what the article shows and which operation the library does. If the answer is a detail, the opening is written again.
+- A blind test of it: 2 of the 8 old openings were sent back (the town and the snow globe), none of the 8 new ones and none of 8 others. We had asked for 4, so by our rule it is not worth an agent for each post. In the other six the readers found the point anyway.
 
 ## Terms
 
 - Side quest: an article beside the main work.
-- Seed: the number from which random numbers start.
+- Seed: where random numbers start.
 
 ## Not known
 
 - Whether the new titles and openings are better for a reader from outside.
-- How much the new check finds. It has not been tried on the old openings.
+- Whether the reader of the whole page can do the check too, by answering first from the opening.
 
 ## Links
 

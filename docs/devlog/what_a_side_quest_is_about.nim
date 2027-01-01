@@ -16,6 +16,15 @@ let his = titles.countIt(it[3] == "pietro")
 proc total(key: string): int =
   for a in articles: result += a[key].getInt
 
+let test = parseFile(here / "opening_test.json")["answers"].getElems
+proc isBack(a: JsonNode): bool = a["votes"].getElems.allIt(it.getInt < 2)
+proc flagged(opening: string): int =
+  ## How many articles have a reader whose answer both judges found wanting.
+  test.filterIt(it["opening"].getStr == opening and it.isBack).mapIt(it["article"].getStr).deduplicate.len
+proc said(article, opening: string, reader: int): string =
+  test.filterIt(it["article"].getStr == article and it["opening"].getStr == opening)[reader]["shows"].getStr
+let agreed = test.countIt(it["votes"][0] == it["votes"][1])
+
 let answeredAll = if total("answered") == total("gaps"): "all of them" else: $total("answered") & " of them"
 
 nbInit
@@ -29,7 +38,7 @@ narry is an array library for the programming language Nim. A [side quest](../..
 - **{titles.len} of the 42 titles are new.** Some of the old ones were a play on words that only makes sense after the article.
 - **The openings of {articles.len} articles were changed.** They began with something else than the point: a detail, a story, history, or a list of findings. In some, the line under the title gave the point, and the text after it turned to something else.
 - **All {articles.len} had been through a check made for this**, one day before. An agent read the whole page and said whether it tells what it is for. Nobody asked what a reader knows after the first lines.
-- **So there is a new check: an agent reads the title and the opening alone.** It is in the instructions that our agents follow. We have not yet measured how much it finds.
+- **So there is a new check: an agent reads the title and the opening alone.** It is in the instructions that our agents follow. We tried it on the old openings: it sent back {flagged("old")} of {articles.len}, fewer than the 4 that we had asked of it, and none of the openings that were fine.
 
 ## A title says what the article is about
 
@@ -132,9 +141,31 @@ A new agent gets only the title, the line under it, and the text before the firs
 Whoever wrote the article compares the answers with what they meant. If the second answer is a detail, the opening is written again, and the detail moves down or goes. Nothing is added to the opening before something is taken out.
 """
 
+nbText: &"""
+## Would it have found these eight?
+
+We tried it on the same day. Four new agents read openings, two for each: the {articles.len} old ones, the {articles.len} new ones, and those of 8 other side quests, drawn by chance, that we had not changed. Nobody read two openings of one article, and nobody was told that some were old. Two more agents then judged the answers to the second question. They knew what each article is about, and not which opening an answer came from. An opening is *sent back* when both judges say, for at least one of its readers, that the answer is not the point, or only a part of it.
+
+| openings | read | sent back |
+|---|---|---|
+| old | {articles.len} | {flagged("old")} |
+| new | {articles.len} | {flagged("new")} |
+| unchanged | 8 | {flagged("unchanged")} |
+
+Before anybody read, we had written down that the check is worth an agent for each post if it sends back at least 4 of the 8 old openings. **It sent back {flagged("old")}, so by our own rule it is not.**
+
+- **It found the town**, the article that Pietro had stopped at. A reader of the old opening said: "{said("a_town_of_arrays", "old", 0)}" That is the seed again. A reader of the new one said: "{said("a_town_of_arrays", "new", 0)}"
+- **It found the snow globe**, where one of the two readers took the experiment with a full globe for the point, and not how the water is computed.
+- **In the other six a reader found the point all the same**, behind the detail or the story. So their openings were less wrong than we had thought. A reader who has to look for the point still has more to do, but this test does not measure that.
+
+The judges gave the same vote to {agreed} of the {test.len} answers. Each opening had only two readers, and an agent reads every line it gets, where a visitor may leave after the second. The check may therefore find less than a person would.
+
+What we would do now is keep the question and save the agent: whoever reads the whole page answers first from the title and the opening alone, and only then reads on. We have not tried that. Until Pietro decides, the check stays as it is.
+"""
+
 nbNote("""
 - **Nobody from outside has judged the new titles and openings.** Pietro chose the titles. He had not yet said what he thinks of the seven other openings when this post was written.
-- **The new check has not been tried on the old openings.** A fair test would give old and new ones to agents who do not know which is which. We have not done it.
+- **The new check found few of the old openings**, and a person may find more or others. Only agents were asked.
 - **We chose the seven articles ourselves**, and the agents who looked for the mistake are of the same kind as those who made it.
 """, nkWarning, "What we do not know")
 
@@ -149,7 +180,7 @@ nbText: """
 
 - The pull requests, with pictures before and after: [487](https://github.com/pietroppeter/narry/pull/487), [489](https://github.com/pietroppeter/narry/pull/489) and [494](https://github.com/pietroppeter/narry/pull/494) for titles, [490](https://github.com/pietroppeter/narry/pull/490) for pictures, [496](https://github.com/pietroppeter/narry/pull/496) for the town, [500](https://github.com/pietroppeter/narry/pull/500) for the seven openings, [505](https://github.com/pietroppeter/narry/pull/505) for the snow crystals.
 - What Pietro decided, one entry each, is on the page [Human decisions](../../human-decisions/).
-- `titles.json` and `articles.json`, in the fold at the end of this page.
+- `titles.json` and `articles.json`, and for the test `opening_test_rules.md` and `opening_test.json`, in the fold at the end of this page.
 """
 
 nbSave

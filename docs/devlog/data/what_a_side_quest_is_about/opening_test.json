@@ -1,0 +1,600 @@
+{
+ "about": "The test of the check of the opening, 1 January 2027: what each of four agents said after one opening, and the votes of two judges who did not know which opening it was. The old openings are those of commit 2ebf2cf, the new and the unchanged ones those of bdf14a0. The rules are in opening_test_rules.md. The readers had the first three questions of the skill, with one sentence more: say one thing, the one that the text puts first.",
+ "judges_asked": "2 if the answer says what the article is about, 1 if it gives only a side part of it or puts something else first and the point beside it, 0 if it says something else",
+ "points": {
+  "a_town_of_arrays": "A small 3D scene can be made with an array library alone, with no 3D engine. narry computes where every corner of the town is, the colour of each face and which face is in front; the browser's canvas only fills the polygons. Each thing in the town is one array operation, and the second figure shows the line of narry under each step.",
+  "game_of_life_on_an_array": "Conway's Game of Life needs two short procedures of narry and no loop over cells: eight views of one board, added, count the neighbours. The game is right on every target, slower than two plain loops, and it showed five things that narry lacked on 24 December 2026.",
+  "a_mandelbrot_set_broadcast": "The Mandelbrot set is two lines of array code, repeated, with no loop over points and no mask. It takes 24 times as long as plain loops on C: arrays cannot stop early, and each operation is a walk of its own.",
+  "a_walk_made_from_numbers": "To make a sound artificially here means to keep a description of a recording and throw the recording away. We keep 130 numbers of a walk in the snow, and a program written with narry makes new walks from them and from chance.",
+  "what_happens_in_a_snow_globe": "A snow globe computed with narry in the browser, which feels how a phone is held. Its water is fifty numbers, one for each of fifty swirls that `svd`, `cholesky`, `inv` and `eigh` find when the page opens.",
+  "what_is_the_sound_of_snow": "Cold snow squeaks under a boot, a flake that lands on water rings, and fresh snow absorbs sound. The post reads older studies of the three and does their sums again with narry: `snow.nim` runs once on the whole recordings, again when the page is built, and in the reader's browser for the sounds one presses.",
+  "why_many_dimensions": "An array gets one axis for each way in which the thing it holds can vary. A grey picture has two axes, a colour picture three, a clip four, a batch of clips five; a sound has two, and the air of a room over time four. Choosing one step along an axis removes it and copies nothing. The arrays are those of a toy in Nim, because narry could not yet take a table out of a larger array on that day.",
+  "how_snow_crystals_grow": "Snow has six corners because the water molecules of ice sit in a lattice of hexagons. It has branches because a growing crystal dries the air around it, and a corner reaches into damper air than a flat side. The post tells the history from 1611 and grows crystals with four models written in narry.",
+  "two_drums_that_sound_the_same": "One cannot hear the shape of a drum: two different shapes can have all their tones in common. The post proves this on a grid, and computes the L-shaped drum of MATLAB's logo.",
+  "why_arrays": "In Python the usual reasons for an array, speed and memory, hold. In Nim they mostly do not, because a `seq[float]` is already one block and its loop is compiled. There an array is for four other things: a shape that is always a rectangle, one operation for the whole array, parts without a copy, and numbers that other code accepts.",
+  "the_game_of_life_on_a_gpu": "On a GPU the game is one small function, called for every cell at once. It needs two boards: one is read, the other written. The GPU lets a page play boards that were too large to move. A processor can do the same, more slowly.",
+  "watch_a_line_learn": "A logistic regression written with narry learns to separate two kinds of points on a board in the browser, one step of gradient descent at a time. The post explains the step, its length, and why learning never ends when a line can get every point right.",
+  "name_that_tune": "Shazam names a song from a few seconds in a noisy room. The post rebuilds the method of its paper of 2003 (Avery Wang) with narry, and measures how much noise it can take.",
+  "a_product_that_fits_the_cache": "The fast matrix product inside Arraymancer (Mamy Ratsimbazafy's Laser) is taken apart one idea at a time and rebuilt in about 200 lines of our own. narry's product already spared the memory; what it lacked is width, that is instructions that multiply 4 or 8 numbers at once.",
+  "pictures_of_an_array": "How people have drawn an array's memory, strides and broadcasting, and the same pictures made in Nim. The main one draws a stride as a jump between two tiles of memory, for every axis of any array, and the reader can press it. narry had no array yet, so the post has a toy array of its own.",
+  "how_numpy_started": "Python had one array, Numeric, then two that could not be used together, Numeric and numarray, then one again, NumPy, because Travis Oliphant spent about a year and a half joining them."
+ },
+ "answers": [
+  {
+   "article": "what_is_the_sound_of_snow",
+   "opening": "new",
+   "reader": "a1",
+   "expects": "An explanation of what noises snow makes, or why it makes things quiet, and the physics behind that.",
+   "shows": "Snow makes several different sounds (a squeak underfoot, a ringing flake on water, a hush), and the measurements of old studies of them can be computed again.",
+   "library": "Fourier transforms (rfft and irfft) of recordings and noise, to find and to set the strength of each pitch.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "a_mandelbrot_set_broadcast",
+   "opening": "old",
+   "reader": "a1",
+   "expects": "Drawing the Mandelbrot set with array broadcasting in place of loops over pixels.",
+   "shows": "The Mandelbrot set can be computed with two repeated lines of array code, with no loop over points.",
+   "library": "Broadcasting: a row and a column of numbers are combined into the whole grid of points, which is then compared with 2.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "a_walk_made_from_numbers",
+   "opening": "new",
+   "reader": "a1",
+   "expects": "How to synthesise the sound of footsteps in snow with a program.",
+   "shows": "A convincing new walk in the snow can be made from random noise and 130 numbers measured on a real recording, without using the recording itself.",
+   "library": "Random numbers (randn, randomSample) shaped by Fourier transforms (rfft, irfft) to have the pitches of the real sound.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "how_numpy_started",
+   "opening": "unchanged",
+   "reader": "a1",
+   "expects": "The history of how the NumPy library for Python came to be.",
+   "shows": "NumPy came from one person spending a year and a half joining two Python array libraries that could not work together.",
+   "library": "NOT SAID",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "why_many_dimensions",
+   "opening": "old",
+   "reader": "a1",
+   "expects": "Why arrays, or perhaps data or physics, have many dimensions; the title does not say which.",
+   "shows": "Each axis of an array is there because the real thing it holds can vary in one more way, such as colour, time or which clip.",
+   "library": "It draws the arrays, with a drawing rule that was written for this post and is now part of the library.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "watch_a_line_learn",
+   "opening": "unchanged",
+   "reader": "a1",
+   "expects": "An interactive demonstration of a linear classifier being trained on points of two classes.",
+   "shows": "A line learns to separate two groups of points by moving a little at a time towards where the points surprise it less.",
+   "library": "The arithmetic of each learning step, four lines of array code that move the line; the exact operation is not named.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "a_town_of_arrays",
+   "opening": "new",
+   "reader": "a1",
+   "expects": "A small 3D scene of a town made with array operations and no 3D engine.",
+   "shows": "The operations of an ordinary array library are enough to build and turn a small 3D town, with no 3D engine.",
+   "library": "A matrix product turns all the corners of the town, and a sort puts the far faces first.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "the_game_of_life_on_a_gpu",
+   "opening": "unchanged",
+   "reader": "a1",
+   "expects": "Running Conway's Game of Life as a program on a graphics card.",
+   "shows": "On a GPU the Game of Life is one small function that runs for all the cells at once, reading one board and writing another.",
+   "library": "Its arrays play the same generations on the GPU and on the processor, as one of the ways compared; the operation is NOT SAID, and the main board and the largest boards do not use it.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "what_happens_in_a_snow_globe",
+   "opening": "old",
+   "reader": "a1",
+   "expects": "The physics of how the water and the flakes move inside a snow globe.",
+   "shows": "A playable snow globe can be simulated from the physics, with the motion of all its water described by only fifty swirls.",
+   "library": "svd, cholesky and eigh find the fifty swirls of the water when the page opens.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "how_snow_crystals_grow",
+   "opening": "old",
+   "reader": "a1",
+   "expects": "How snowflakes form and get their shapes.",
+   "shows": "Four computer models on a grid of hexagons grow convincing snow crystals, though none fully explains a real snowflake yet.",
+   "library": "It computes the growth steps over the whole grid, with indexing by a table (table[positions]), roll and where.",
+   "votes": [
+    1,
+    2
+   ]
+  },
+  {
+   "article": "why_arrays",
+   "opening": "unchanged",
+   "reader": "a1",
+   "expects": "Why a programmer would use arrays instead of ordinary lists.",
+   "shows": "In Nim the reason for arrays is not mainly speed, since a plain sequence is already fast, but four other things: shape, whole-array operations, views and sharing numbers with other code.",
+   "library": "Nothing: it could not compute anything yet, and the page uses a toy array written for it.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "game_of_life_on_an_array",
+   "opening": "new",
+   "reader": "a1",
+   "expects": "Writing Conway's Game of Life with array operations instead of loops over cells.",
+   "shows": "Adding eight shifted views of the board counts the neighbours of every cell at once, so the Game of Life needs no loop over cells.",
+   "library": "It slices the board into eight views and adds them, then compares the counts to get the next board.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "what_is_the_sound_of_snow",
+   "opening": "new",
+   "reader": "a2",
+   "expects": "What noises snow makes, such as the crunch under a boot, and the physics behind them.",
+   "shows": "Snow makes several different sounds (a squeak underfoot, a ring on water, a hush in a layer), and each can be measured and partly remade by computation from old studies and recordings.",
+   "library": "Fourier transforms (rfft and irfft) of sound recordings, with a matrix product to add up the pitches of a band; also sin, exp and complex-number formulas.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "how_numpy_started",
+   "opening": "unchanged",
+   "reader": "a2",
+   "expects": "The history of how the NumPy library came to exist.",
+   "shows": "Python's array libraries split into two that could not work together, and one person, Travis Oliphant, spent a year and a half joining them into NumPy.",
+   "library": "NOT SAID",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "a_walk_made_from_numbers",
+   "opening": "new",
+   "reader": "a2",
+   "expects": "How to synthesise the sound of footsteps in snow with a program.",
+   "shows": "A walk in the snow can be made artificially from 130 measured numbers plus chance, without using the recording, and comes out about as close to the real one as two pieces of the real one are to each other.",
+   "library": "Makes random noise (randn, randomSample) and shapes its pitches with Fourier transforms (rfft, irfft).",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "a_mandelbrot_set_broadcast",
+   "opening": "old",
+   "reader": "a2",
+   "expects": "Drawing the Mandelbrot set using array broadcasting instead of loops.",
+   "shows": "The Mandelbrot set can be computed with two repeated lines of array code, from a row and a column of numbers, with no loop over points.",
+   "library": "Broadcasting a row and a column into a grid, then repeated elementwise arithmetic and a comparison with 2, counted per point.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "how_snow_crystals_grow",
+   "opening": "old",
+   "reader": "a2",
+   "expects": "The physics of how snowflakes form and get their shape.",
+   "shows": "Four computer models on a grid of hexagons, each about a screen of code, grow convincing snow crystals, though none fully explains a real snowflake.",
+   "library": "Holds the grid and computes each step with whole-array operations: indexing a table by positions, roll and where.",
+   "votes": [
+    1,
+    2
+   ]
+  },
+  {
+   "article": "a_town_of_arrays",
+   "opening": "new",
+   "reader": "a2",
+   "expects": "A 3D scene of a town drawn using only array operations, with no 3D engine.",
+   "shows": "An array library is enough to compute a small 3D town that can be turned, with the browser only filling the polygons.",
+   "library": "A matrix product turns all the corners and a sort puts the far faces first; also a Fourier transform for the hills, a weighted draw for the houses, and others.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "watch_a_line_learn",
+   "opening": "unchanged",
+   "reader": "a2",
+   "expects": "An interactive demonstration of a linear classifier being trained to separate two groups of points.",
+   "shows": "A line learns to separate two kinds of points by moving a little at a time towards less surprise, and you can watch it do so on a board you change.",
+   "library": "Does the arithmetic of the learning steps in the browser, four lines that read like the formula; the exact operation is NOT SAID.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "what_happens_in_a_snow_globe",
+   "opening": "old",
+   "reader": "a2",
+   "expects": "The physics of the water and flakes inside a snow globe when it is shaken.",
+   "shows": "Pushing a full globe does not stir its water but turning it does, shown in a playable globe simulated from the physics.",
+   "library": "Finds the fifty swirls of the water with svd, cholesky and eigh, then computes how water and flakes move in every picture.",
+   "votes": [
+    1,
+    1
+   ]
+  },
+  {
+   "article": "why_many_dimensions",
+   "opening": "old",
+   "reader": "a2",
+   "expects": "Why arrays, or data, have many dimensions.",
+   "shows": "Each axis of an array is there because the real thing varies in one more way, as from a grey picture to colour to a clip to a batch of clips.",
+   "library": "Draws arrays with many axes (the drawing rule is now part of it); choosing one step along an axis, without a copy, is also shown.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "game_of_life_on_an_array",
+   "opening": "new",
+   "reader": "a2",
+   "expects": "Implementing Conway's Game of Life with array operations.",
+   "shows": "Adding eight shifted views of the board counts the neighbours of every cell at once, and one more line gives the next board, with no loop over cells.",
+   "library": "Slices the board into eight views and adds them, then compares and combines with and/or.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "why_arrays",
+   "opening": "unchanged",
+   "reader": "a2",
+   "expects": "Why one would use arrays rather than ordinary lists.",
+   "shows": "In Nim speed and memory are mostly not the reason for arrays, because a plain list is already compact and fast; arrays are worth it for shape, whole-array operations, views and exchange with other code.",
+   "library": "NOT SAID (the library could not compute anything yet; the page uses a toy array written for it).",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "the_game_of_life_on_a_gpu",
+   "opening": "unchanged",
+   "reader": "a2",
+   "expects": "Running Conway's Game of Life on a graphics processor.",
+   "shows": "On a GPU the Game of Life is one small function called for all cells at once, which makes it possible to play very large boards live.",
+   "library": "Plays the game with its arrays on the GPU and on the processor, as some of the six ways compared; the exact operation is NOT SAID, and the largest boards and the drawing board use hand-written kernels without it.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "what_is_the_sound_of_snow",
+   "opening": "old",
+   "reader": "b1",
+   "expects": "What snow sounds like, and the physics of why it makes noise or muffles it.",
+   "shows": "Snow makes several different sounds, which old studies measured and which are recomputed here, starting with the squeak: cold snow has a strong high-pitched part that fades as it warms to zero.",
+   "library": "It does the arithmetic on the sounds: it measures the six recordings and computes the curves and the sounds you can play. The exact operation is NOT SAID.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "game_of_life_on_an_array",
+   "opening": "old",
+   "reader": "b1",
+   "expects": "How to write Conway's Game of Life with an array instead of loops over cells.",
+   "shows": "The Game of Life can be written in about 14 lines with no loop over cells, by counting neighbours with whole-array additions.",
+   "library": "It adds eight shifted views of the same board to count the neighbours of every cell.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "what_happens_in_a_snow_globe",
+   "opening": "new",
+   "reader": "b1",
+   "expects": "The physics of water and flakes when you shake a snow globe.",
+   "shows": "The moving water of a snow globe can be described by only fifty numbers, the amounts of fifty swirls, so a browser can simulate it while you shake it.",
+   "library": "It finds the fifty swirls with matrix decompositions (svd, cholesky, inv, eigh), then multiplies and adds at each step to move the water and flakes.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "name_that_tune",
+   "opening": "unchanged",
+   "reader": "b1",
+   "expects": "How the Shazam algorithm identifies a song from a short recording.",
+   "shows": "A few noisy seconds of a song can be identified by keeping only the strongest points of its spectrogram and letting pairs of them vote for a song and a place in it.",
+   "library": "NOT SAID exactly: the roughly ninety-line recogniser is written with its arrays, but no operation is named.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "a_walk_made_from_numbers",
+   "opening": "old",
+   "reader": "b1",
+   "expects": "Synthesising the sound of footsteps in snow with a program.",
+   "shows": "A convincing new recording of a walk in snow can be generated from just 130 measured numbers and chance, without using the original recording.",
+   "library": "It gives the random numbers, the Fourier transforms and the sorts from which the sound is computed.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "a_product_that_fits_the_cache",
+   "opening": "unchanged",
+   "reader": "b1",
+   "expects": "How to speed up matrix multiplication by splitting it into blocks that fit in the processor's cache.",
+   "shows": "The library's matrix product already uses the cache well; what makes it slower than the fastest ones is that it multiplies only two numbers at a time.",
+   "library": "Matrix multiplication: its own product is timed against the rebuilt recipe, Arraymancer's and NumPy's.",
+   "votes": [
+    2,
+    1
+   ]
+  },
+  {
+   "article": "why_many_dimensions",
+   "opening": "new",
+   "reader": "b1",
+   "expects": "Why arrays in programs, for instance in machine learning, have so many dimensions.",
+   "shows": "Each axis of an array is there because the real thing can vary in one more way, as a picture goes from two axes to five with colour, time and a batch.",
+   "library": "Nothing yet: it could not hold such arrays on the day of the post, so a small toy makes them; the drawing rule written here later became part of it.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "a_mandelbrot_set_broadcast",
+   "opening": "new",
+   "reader": "b1",
+   "expects": "Drawing the Mandelbrot set with array operations instead of explicit loops.",
+   "shows": "The Mandelbrot set can be drawn by repeating two array statements that work on all points at once, with no loop over the points.",
+   "library": "Broadcasting: it combines a row and a column into a whole table, and multiplies, adds and compares all points at once.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "a_town_of_arrays",
+   "opening": "old",
+   "reader": "b1",
+   "expects": "Something about a town made with arrays, perhaps a generated picture or a metaphor for how arrays are organised.",
+   "shows": "A whole small snowy town, with houses, firs and a lake, can be generated in the browser from a single number.",
+   "library": "It does the array work that builds the town, such as random draws to place houses and a matrix product that turns all the corners.",
+   "votes": [
+    1,
+    1
+   ]
+  },
+  {
+   "article": "two_drums_that_sound_the_same",
+   "opening": "unchanged",
+   "reader": "b1",
+   "expects": "The mathematical result that drums of different shapes can have the same tones, so the sound does not determine the shape.",
+   "shows": "Two differently shaped drums have exactly the same set of tones, so the shape cannot be worked out from them.",
+   "library": "NOT SAID",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "how_snow_crystals_grow",
+   "opening": "new",
+   "reader": "b1",
+   "expects": "The physics of how snowflakes form and get their branched six-sided shapes.",
+   "shows": "Snow crystals can be grown in a computer with simple rules on a grid of hexagons, shown by four historical models each written in a screen of code.",
+   "library": "It holds the floor of tiles and computes each growth step with whole-array operations, such as looking up in a small table, by the count of icy neighbours, whether each tile freezes.",
+   "votes": [
+    1,
+    2
+   ]
+  },
+  {
+   "article": "pictures_of_an_array",
+   "opening": "unchanged",
+   "reader": "b1",
+   "expects": "Ways to visualise an array, as diagrams of its contents or its memory layout.",
+   "shows": "People keep drawing arrays in the same five ways, which are collected and redrawn here.",
+   "library": "It draws the arrays, with its draw function, which began as this post's code; the arrays themselves are a toy, because the library had none yet.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "a_product_that_fits_the_cache",
+   "opening": "unchanged",
+   "reader": "b2",
+   "expects": "How to write a matrix multiplication that keeps its data in the processor's cache so that it runs faster.",
+   "shows": "The library's matrix product already uses the cache well (the full recipe of tiles and blocks gains only 9%), and what it lacks is multiplying more numbers at a time.",
+   "library": "Matrix product (multiplying two square tables of 1000 by 1000).",
+   "votes": [
+    2,
+    1
+   ]
+  },
+  {
+   "article": "a_mandelbrot_set_broadcast",
+   "opening": "new",
+   "reader": "b2",
+   "expects": "Drawing the Mandelbrot set with array operations in place of explicit loops.",
+   "shows": "The whole Mandelbrot picture comes from a row and a column of numbers and two repeated array statements, with no loop over the points.",
+   "library": "Broadcasting: it adds a row to a column, then multiplies, adds and compares whole tables.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "name_that_tune",
+   "opening": "unchanged",
+   "reader": "b2",
+   "expects": "How Shazam identifies a song from a short recording.",
+   "shows": "A noisy few seconds of a song can be named by keeping only the brightest points of its spectrogram and letting pairs of them vote for a song and a place in it.",
+   "library": "NOT SAID (only that the program of about ninety lines is written with its arrays).",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "game_of_life_on_an_array",
+   "opening": "old",
+   "reader": "b2",
+   "expects": "Implementing Conway's Game of Life with array operations.",
+   "shows": "The Game of Life can be written in 14 lines with no loop over cells, by adding eight views of the same board to count neighbours.",
+   "library": "It adds eight views of the board to count every cell's neighbours.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "a_town_of_arrays",
+   "opening": "old",
+   "reader": "b2",
+   "expects": "Unclear; perhaps a picture or a metaphor in which a town is built out of arrays.",
+   "shows": "A whole small snowy town is generated in the browser from a single number, by seven kinds of array work.",
+   "library": "Matrix product: it turns the town's 24021 corners with a 3 by 3 table (also random draws, sums and comparisons).",
+   "votes": [
+    1,
+    1
+   ]
+  },
+  {
+   "article": "a_walk_made_from_numbers",
+   "opening": "old",
+   "reader": "b2",
+   "expects": "Synthesising the sound of footsteps in snow from numbers.",
+   "shows": "A recording of a walk in the snow can be reduced to 130 numbers, from which a program makes new walks that measure as close to the real one as its own pieces are to each other.",
+   "library": "Random numbers, Fourier transforms and sorts.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "what_is_the_sound_of_snow",
+   "opening": "old",
+   "reader": "b2",
+   "expects": "What noises snow makes, and the physics behind them.",
+   "shows": "Snow has more than one sound (it squeaks when cold, rings when a flake lands on water, and absorbs sound when fresh), shown by redoing the sums of old studies.",
+   "library": "NOT SAID (it does the arithmetic on sounds, but no operation is named).",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "what_happens_in_a_snow_globe",
+   "opening": "new",
+   "reader": "b2",
+   "expects": "The physics of the water and the flakes inside a snow globe when it is shaken.",
+   "shows": "The moving water of a snow globe can be described by just fifty numbers, the amounts of fifty swirls, so a browser can simulate it while you shake it.",
+   "library": "Linear algebra: svd, cholesky, inv and eigh find the swirls; then it multiplies and adds at each step.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "why_many_dimensions",
+   "opening": "new",
+   "reader": "b2",
+   "expects": "Why arrays or data sets have many dimensions.",
+   "shows": "Each axis of an array is there because the real thing varies in one more way, as when a picture gains colour, time and a batch and goes from two axes to five.",
+   "library": "Nothing that day: it could not hold such arrays yet, so a small toy made them; the drawing rule became part of it later.",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "two_drums_that_sound_the_same",
+   "opening": "unchanged",
+   "reader": "b2",
+   "expects": "The mathematical result that differently shaped drums can have the same tones.",
+   "shows": "Two different drum shapes have all their tones in common, so the shape cannot be heard.",
+   "library": "NOT SAID",
+   "votes": [
+    2,
+    2
+   ]
+  },
+  {
+   "article": "how_snow_crystals_grow",
+   "opening": "new",
+   "reader": "b2",
+   "expects": "The physics of how snowflakes form and get their shapes.",
+   "shows": "Four computer models of growing snow crystals, each written in a screen of array code, grow convincing crystals on a grid of hexagons.",
+   "library": "It computes the growth steps on the whole floor at once, such as looking up each tile's count of icy neighbours in a small table (indexing an array with an array), roll and where.",
+   "votes": [
+    1,
+    2
+   ]
+  },
+  {
+   "article": "pictures_of_an_array",
+   "opening": "unchanged",
+   "reader": "b2",
+   "expects": "Ways to draw or visualise an array.",
+   "shows": "People draw arrays in five recurring ways, and these are redrawn here in Nim, above all the stride as a jump between tiles of memory.",
+   "library": "It draws the arrays (draw); on the day of the post it had no array yet, and a toy array was used.",
+   "votes": [
+    2,
+    2
+   ]
+  }
+ ]
+}
