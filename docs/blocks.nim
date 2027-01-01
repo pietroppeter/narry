@@ -488,6 +488,15 @@ proc photoSvg*(file, label: string; wide, high: int): string =
   &"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {wide} {high}\" width=\"{wide}\" role=\"img\" aria-label=\"{label}\">" &
     &"<image width=\"{wide}\" height=\"{high}\" href=\"data:image/jpeg;base64,{encode(jpeg)}\"/></svg>"
 
+proc pictureSvg*(png, label: string; wide: int): string =
+  ## A PNG in memory for `nbSvg`, inside an SVG `wide` pixels wide. Its own size is in its bytes 16 to 23.
+  proc four(at: int): int =
+    for k in at .. at + 3: result = result * 256 + ord(png[k])
+  let high = wide * four(20) div four(16)
+  let said = label.multiReplace(("&", "&amp;"), ("\"", "&quot;"), ("<", "&lt;"))
+  &"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {wide} {high}\" width=\"{wide}\" role=\"img\" aria-label=\"{said}\">" &
+    &"<image width=\"{wide}\" height=\"{high}\" image-rendering=\"pixelated\" href=\"data:image/png;base64,{encode(png)}\"/></svg>"
+
 let media = (if fileExists(docsDir / "data" / "media.json"): parseFile(docsDir / "data" / "media.json")["files"] else: newJObject())
 
 proc mediaSize*(file: string): int =
@@ -541,6 +550,21 @@ template nbFigure*(tcaption: string, code: bool, body: untyped) =
 template nbFigure*(tcaption: string, body: untyped) =
   ## `nbFigure` with its code.
   nbFigure(tcaption, true, body)
+
+template nbPicture*(tcaption: string, twide: int, tcode: bool, body: untyped) =
+  ## An array as a picture, a pixel for each number, with its caption and the code that made it joined under it. The code is Nim whose
+  ## last line is a call of `picture` (`narry/picture`). The page shows it `twide` pixels wide, or as wide as the page, with sharp pixels.
+  ## `tcode = false` leaves the code out. As in `nbFigure`, the reader must be able to see what a name in the code is.
+  let pictureCode = if tcode: getCode(body) else: ""
+  let unseenNames = hiddenNames(pictureCode, readFile(nb.doc.thisFile.string))
+  doAssert unseenNames.len == 0, "nbPicture: the reader cannot see " & unseenNames.join(", ") & ": declare it in the picture or in a block of code"
+  let pictureBytes: string = block:
+    body
+  nb.addSvg(pictureSvg(pictureBytes, tcaption, twide), tcaption, pictureCode)
+
+template nbPicture*(tcaption: string, twide: int, body: untyped) =
+  ## `nbPicture` with its code.
+  nbPicture(tcaption, twide, true, body)
 
 proc declares(line, name: string): bool =
   ## Whether a line without indentation starts the declaration of `name`, or starts with `name` itself.

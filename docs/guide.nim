@@ -988,6 +988,11 @@ file. The figures of this page are made with it, and the code under each is all 
 The post [A standard way to draw an array](../devlog/a-standard-way-to-draw-an-array/) has
 the options.
 
+`draw` is for reading an array number by number. To see many numbers at once, the module `narry/picture` saves an array as a PNG, a pixel for
+each number: `savePicture("waves.png", a)`. `picture(a)` gives the same bytes without a file, for a web page. A table takes a list of
+colours, `savePicture("waves.png", a, ["#101030", "#ff8800"])`, and an array with a third axis of length 3 is red, green and blue. The
+post [Four agents who had never seen narry](../devlog/four-agents-who-had-never-seen-narry/) shows each.
+
 ## The syntax, and why
 
 narry follows two rules. Do what a Python user knows, because the formulas, the books and

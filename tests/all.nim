@@ -32,6 +32,7 @@ import test_scipy_elementwise
 import test_scipy_linalg
 import test_triangles
 import test_draw
+import test_picture
 import test_open
 import test_random
 import test_reuse
@@ -50,4 +51,4 @@ import test_systems
 import test_one_loop
 import test_dlpack
 
-echo "ok: 45 test files"
+echo "ok: 46 test files"

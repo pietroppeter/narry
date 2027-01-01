@@ -7,7 +7,7 @@ Fun with arrays, for [Nim](https://nim-lang.org), for [Nimony](https://github.co
 - **You choose what computes.** A [backend](https://pietroppeter.github.io/narry/backends/) holds the numbers of an array and computes with them. There is narry's own, written in Nim, one that uses [Arraymancer](https://github.com/mratsim/Arraymancer), and one for a GPU. A program can bring its own.
 - **It is fun.** The [side quests](https://pietroppeter.github.io/narry/side-quests/) are small projects made with it: snowflakes, old songs, planets, the history of arrays.
 
-The last release is **0.3.1**. narry is young, and names and syntax can still change: the [changelog](https://pietroppeter.github.io/narry/changelog/) says what did.
+The last release is **0.3.2**. narry is young, and names and syntax can still change: the [changelog](https://pietroppeter.github.io/narry/changelog/) says what did.
 
 ## Install it
 

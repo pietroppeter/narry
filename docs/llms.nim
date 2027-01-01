@@ -61,6 +61,7 @@ const toKnow = """
 - `diagonal(a)` is a view that can be written, where NumPy's is read-only: `diagonal(a) += 1` changes `a`
   (NumPy's `np.fill_diagonal(a, 0)` is `diagonal(a)[_] = 0`). `vectorNorm` and `matrixNorm` are NumPy's
   `linalg.vector_norm` and `linalg.matrix_norm`, with `ord = inf` for the largest; there is no `norm` that guesses which.
+- To save an array as a picture, a pixel for each number: `import narry/picture`, then `savePicture("a.png", a)`; `picture(a)` gives the bytes of the PNG without a file.
 - `echo a` prints an array. On Nimony `echo` needs `import std/syncio`, and code that computes
   goes in a procedure marked `{.raises: ArrayError.}`, called inside a `try` (the user guide
   has the program).
