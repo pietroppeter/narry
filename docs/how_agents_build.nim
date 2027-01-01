@@ -210,7 +210,7 @@ nbText: """
 
 ### Three times Pietro said no to us
 
-- We proposed `@` for the matrix product, as in Python. Pietro asked how other libraries write it, and we had not looked. The research also tried real formulas: in Nim `@` is weaker than `+`, so `x @ w + b` means `x @ (w + b)`. The product became [`∙`](../decisions/#0029-the-matrix-product-is-and-are-pythons-and-one-element-is-a-view).
+- We proposed `@` for the matrix product, as in Python. Pietro asked how other libraries write it, and we had not looked. The research also tried real formulas: in Nim `@` is weaker than `+`, so `x @ w + b` means `x @ (w + b)`. The product became [`∙`](../decisions/#0029-the-matrix-product-is-and-are-python-s-and-one-element-is-a-view).
 - We recommended that `P[rows, cols]` pick pairs of positions, as in NumPy. Pietro expected a block, every one of the rows at every one of the columns. Now narry refuses the two lists, and a program says which of the two it wants.
 - Nimony can run a plugin that rewrites a program while it compiles it. We advised against using one to turn each long formula into a single fast loop, because short formulas gain little. Pietro wanted it, and it is in narry, on Nimony, [for whoever asks for it](../decisions/#0062-on-nimony-a-module-can-ask-for-one-loop-per-formula).
 
