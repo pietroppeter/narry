@@ -1,0 +1,8 @@
+- at: 2027-01-01 07:06
+  phase: 7
+  about: docs
+  context: "The line under the moving squares of the home page named the side quests without a way to their page."
+  decision: "Link it to the page Side quests."
+  kind: review
+  weight: own
+  toward: simple
