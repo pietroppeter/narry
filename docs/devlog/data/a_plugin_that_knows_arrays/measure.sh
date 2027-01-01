@@ -1,5 +1,5 @@
 #!/bin/sh
-# Counts, checks and times for the post *A plugin that knows arrays*: builds everything with build.sh,
+# Counts, checks and times for the post *A Nimony plugin that knows arrays*: builds everything with build.sh,
 # runs it, and writes counts.txt (what each formula makes), toy.txt (the toy vectors), edges.txt (the
 # expressions a loop could get wrong), suite.txt (the library's own tests with the plugin on by default),
 # faults.txt (what Nimony does wrong after any plugin), compile.json (seconds) and measured.json (nanoseconds). Prints ERROR when the plugin changes a bit of

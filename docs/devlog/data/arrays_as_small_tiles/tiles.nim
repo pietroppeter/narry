@@ -65,7 +65,7 @@ let
   axis0 = numbers(axes.T)
   factor = numbers(stretches)
 
-# A picture of 36 by 48, from the side quest "A picture in few numbers", and the sums of its first k parts.
+# A picture of 36 by 48, from the side quest "Decomposing a picture", and the sums of its first k parts.
 const Ks = [1, 2, 3, 5, 8, 14, 36]
 var sums: seq[seq[float]]
 block:
@@ -75,7 +75,7 @@ block:
     let part = u[_, 0 ..< k] * s[0 ..< k]
     sums.add numbers(clip(matmul(part, vt[0 ..< k, _]), 0.0, 1.0))
 
-# Two drums, from the side quest "Two drums that sound the same": their points, their tones, and the shapes in which they move.
+# Two drums, from the side quest "You cannot hear the shape of a drum": their points, their tones, and the shapes in which they move.
 const Modes = [0, 3, 8]
 type Skin = object
   x, y, tones: seq[float]

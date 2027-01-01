@@ -1273,7 +1273,7 @@ Nimony is young, and two of its faults show in a module that asks. If one stops 
 - a procedure whose body turns out empty, with only a `when` that is false, stops the compiler: give the `when` an `else: discard`;
 - a template that says `let v = e`, with `e` untyped, is refused: write the type, `let v: int = e`.
 
-How it works is in the post [A plugin that knows arrays](../devlog/a-plugin-that-knows-arrays/).
+How it works is in the post [A Nimony plugin that knows arrays](../devlog/a-plugin-that-knows-arrays/).
 
 ## The words, and their older names
 

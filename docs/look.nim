@@ -302,10 +302,10 @@ nbAppScript "phases_app.nim"
 # >>> only narry
 nbText "The page [Side quests](../side-quests/) shows posts with a picture each (`nbGallery`)."
 block:
-  var shown: seq[tuple[picture, slug, title, lede: string]]
+  var shown: seq[tuple[picture, slug, tag, title, lede: string]]
   for (picture, slug) in [("rainbow", "a-rainbow-from-one-drop"), ("crystal", "how-snow-crystals-grow"), ("town", "a-town-of-arrays")]:
     for p in devlogPosts():
-      if p.slug == slug: shown.add (picture, slug, p.title, p.lede)
+      if p.slug == slug: shown.add (picture, slug, refTag(p.reference, p.kind), p.title, p.lede)
   nbGallery "Three posts", shown
 # <<< only narry
 

@@ -1,5 +1,5 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
-# Two drums that sound the same
+# You cannot hear the shape of a drum
 
 ## Point
 

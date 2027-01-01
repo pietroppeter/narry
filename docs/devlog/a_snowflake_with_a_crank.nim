@@ -162,7 +162,7 @@ and we found none ready for a program of ours. [One site](https://emulators.org/
 
 ## What this taught narry
 
-- **A program written for a computer runs on a console as it is, but not at once quickly.** The dtype is one argument. For the speed, the step had to become one walk over the memory, and we wrote that loop by hand. narry can turn a formula into one loop by itself, but today only in programs compiled with Nimony, the new Nim compiler ([A plugin that knows arrays](../a-plugin-that-knows-arrays/) tells how).
+- **A program written for a computer runs on a console as it is, but not at once quickly.** The dtype is one argument. For the speed, the step had to become one walk over the memory, and we wrote that loop by hand. narry can turn a formula into one loop by itself, but today only in programs compiled with Nimony, the new Nim compiler ([A Nimony plugin that knows arrays](../a-plugin-that-knows-arrays/) tells how).
 - **Look at what the user's compiler makes, not only ours.** The slow sums were invisible with a newer gcc.
 - **`float32` is worth keeping good.** It was the dtype for large data; it is also the one for small machines. That it agrees with NumPy to the last bit, over hundreds of steps, was not a given: a sum made in another order, or rounded at another moment, can differ in its last bit, and each step starts from the numbers of the one before.
 - **narry cannot run under Nim's checks for infinities and NaNs** (`--infChecks:on`, `--nanChecks:on`). They are off unless a program asks, and an array library needs both numbers. The [user guide](../../guide/) now says so.

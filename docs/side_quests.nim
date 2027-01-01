@@ -22,8 +22,10 @@ nbToc
 
 for shelf in shelves:
   nbText: &"## {shelf.title}\n\n{shelf.what}\n"
-  var shown: seq[tuple[picture, slug, title, lede: string]]
-  for q in shelf.quests: shown.add (q.picture, q.post, bySlug[q.post].title, bySlug[q.post].lede)
+  var shown: seq[tuple[picture, slug, tag, title, lede: string]]
+  for q in shelf.quests:
+    let p = bySlug[q.post]
+    shown.add (q.picture, p.slug, refTag(p.reference, p.kind), p.title, p.lede)
   nbGallery shelf.title, shown
 
 nbText: """

@@ -130,7 +130,7 @@ func tokensCss(): string =
   result.add "--font: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif;\n"
   result.add "--display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;\n"
   result.add "--mono: 'Atkinson Hyperlegible Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;\n"
-  # the two ends of a photograph: light stays light when the page is dark (post Heal a picture)
+  # the two ends of a photograph: light stays light when the page is dark (post Healing a picture)
   result.add &"--photo-dark: {light.ink}; --photo-light: {light.lift};\n"
   result.add "--sheet: 2px;\n"   # the radius of a sheet: square corners, like a tile
   result.add "--dot: 18%;\n"     # the radius of a dot (a step, the kind of a note): a small tile
@@ -477,7 +477,8 @@ h3.numbered::before { content: counter(section) "." counter(part) "\2002"; color
 .gallery img { display: block; width: 100%; height: auto; outline: 1px solid var(--line); }
 .gallery b { display: block; font: 650 1.05rem/1.2 var(--display); }
 .gallery b::after { content: " →"; color: var(--secondary); }
-.gallery a > span > span { display: block; margin-top: .3rem; font-size: .88rem; line-height: 1.42; color: var(--neutral-8); }
+.gallery .kind { margin-bottom: .3rem; }
+.gallery .says { display: block; margin-top: .3rem; font-size: .88rem; line-height: 1.42; color: var(--neutral-8); }
 .gallery a:hover b { text-decoration: underline; }
 .band-hint { margin: .55rem 0 1.6rem; font-size: .9rem; line-height: 1.45; color: var(--muted); }
 .band-hint button { margin: -.6rem 0; padding: .6rem .3rem; line-height: 1; font: inherit; color: var(--secondary-text); background: none; border: 0; text-decoration: underline; cursor: pointer; }
@@ -875,6 +876,9 @@ TOWN
 .arr rect[data-i] { cursor: pointer; }
 .arr .shape rect { fill: var(--surface); stroke: var(--ax); stroke-width: 1.6; }
 .arr .shape text.count { font: 600 15px var(--mono); fill: var(--ink); }
+.arr text.loops { font: 700 15px var(--display); fill: var(--ink); }
+.arr .way { stroke: var(--ink); stroke-width: 2; }
+.arr .way-head { fill: var(--ink); }
 .arr .zero { stroke: var(--neutral-4); stroke-width: 1; }
 .arr .wave { fill: none; stroke: var(--ax); stroke-width: 1; opacity: .55; }
 .arr .dot { fill: var(--ax); }
@@ -933,7 +937,7 @@ TOWN
 .app-crank path { stroke: var(--neutral-8); stroke-width: 9; stroke-linecap: round; }
 .app-crank g circle { fill: var(--primary); stroke: none; }
 .app-crank path + circle, .app-crank g + circle { fill: var(--primary); stroke: none; }
-/* two drums (the post Two drums that sound the same): purple is up, blue is down, a wall is ink */
+/* two drums (the post You cannot hear the shape of a drum): purple is up, blue is down, a wall is ink */
 svg.drum { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
 .drum-skin { fill: var(--surface); stroke: none; }
 .drum-edge { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }

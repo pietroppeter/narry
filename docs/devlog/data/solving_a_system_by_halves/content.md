@@ -33,4 +33,4 @@ narry, an array library for Nim, has `solve`, `inv`, `det`, `slogdet` and `chole
 
 - `run.json`, `measured.json`, `work.nim` and `judged.nim`, beside this file; the solver is `systems_that_day.nim` there, now `src/narry/systems.nim`
 - [What to borrow for speed](https://pietroppeter.github.io/narry/devlog/what-to-borrow-for-speed/)
-- [Heal a picture](https://pietroppeter.github.io/narry/devlog/heal-a-picture/)
+- [Healing a picture](https://pietroppeter.github.io/narry/devlog/heal-a-picture/)

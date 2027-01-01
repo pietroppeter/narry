@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds what the post *A plugin that knows arrays* counts, times and checks, into the folder given. Each
+# Builds what the post *A Nimony plugin that knows arrays* counts, times and checks, into the folder given. Each
 # folder there has a copy of the library, its tests, and the programs of this folder:
 #   before   the library before the step *No temporaries* (only counts.nim, by Nim 2)
 #   now      the library as it is

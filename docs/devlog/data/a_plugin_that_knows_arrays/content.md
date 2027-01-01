@@ -1,5 +1,5 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
-# A plugin that knows arrays
+# A Nimony plugin that knows arrays
 
 ## Point
 

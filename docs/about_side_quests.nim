@@ -93,7 +93,7 @@ pull request.
    Every sound goes through `playSamples` of `docs/figures/loudspeaker.nim`, an audio element: Web Audio stayed silent on an iPhone, with no error.
    A quest that repeats a step until nothing moves says how far it still is from its rest, not only how
    small the last step was: a slow walk looks finished long before it is
-   ([Heal a picture](../devlog/heal-a-picture/)).
+   ([Healing a picture](../devlog/heal-a-picture/)).
    A figure that moves by itself writes again only what changed, and never its buttons: one drawn anew between
    the finger's down and up is never pressed ([Watch a line learn](../devlog/watch-a-line-learn/)).
    A figure that follows a finger waits for a tap first, or its reader cannot scroll past it, and it listens on its whole
@@ -104,7 +104,7 @@ pull request.
    Where two things must be equal, a quest tests that they are, to the last digits, before it compares either
    with a published value: a wrong edge moved two lists of tones by 1%, which looks like the error of a
    grid, and only their difference gave it away
-   ([Two drums that sound the same](../devlog/two-drums-that-sound-the-same/)).
+   ([You cannot hear the shape of a drum](../devlog/two-drums-that-sound-the-same/)).
    A quest that learns from data is tested on data from somewhere else, made the way a reader will make it: a model that read 96 of 100
    digits of its own collection read 58 of 100 drawn with a finger's strokes ([Guess the digit you draw](../devlog/guess-the-digit-you-draw/)).
 7. **Nothing new in the library for it.** A side quest uses the library as it is. What it

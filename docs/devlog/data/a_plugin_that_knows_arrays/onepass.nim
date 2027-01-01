@@ -1,4 +1,4 @@
-## Internal: what the loops of the plugin `joined.nim` call, for the post *A plugin that knows arrays*.
+## Internal: what the loops of the plugin `joined.nim` call, for the post *A Nimony plugin that knows arrays*.
 ## Whether the arrays of an expression can go through one loop, and how the loop reads each. A copy
 ## of the library gets it from build.sh, with the procedures of `doors.nim`; it is not in the library.
 import dtypes, complexnumbers, backend

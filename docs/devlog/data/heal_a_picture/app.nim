@@ -1,4 +1,4 @@
-## The picture to press of the post *Heal a picture*, compiled with `nim js` when the page is
+## The picture to press of the post *Healing a picture*, compiled with `nim js` when the page is
 ## built. It is narry in the browser: every frame is `close` or a few `settle` of heal.nim
 ## on real `Array`s. The page calls `firstPanel` too, for what is shown before the script runs.
 import std/strutils

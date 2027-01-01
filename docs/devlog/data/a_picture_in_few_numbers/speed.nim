@@ -1,4 +1,4 @@
-## Times what the slider of the post *A picture in few numbers* does, for measure.sh: taking the bay apart, and adding
+## Times what the slider of the post *Decomposing a picture* does, for measure.sh: taking the bay apart, and adding
 ## up ten of its parts. Prints one line of JSON, in milliseconds.
 import narry
 import pictures, parts

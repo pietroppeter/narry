@@ -1,5 +1,5 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
-# A picture in few numbers
+# Decomposing a picture
 
 ## Point
 
