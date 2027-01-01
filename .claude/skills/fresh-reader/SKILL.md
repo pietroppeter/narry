@@ -16,7 +16,8 @@ Whoever did the work knows what a short sentence stands for, and does not see th
    nim r tools/pagetext.nim docs/devlog/<name>/index.html > /tmp/page.txt
    ```
 
-2. Start a new agent with the request of *The whole page*, below, repair what it finds, and build again. Then start **one** more agent, a new one and not a copy of yourself, with the request below and the path of the file. Tell it nothing else: not what the post is about, not what you are unsure of.
+2. Copy the title, the lede and the text before the first section that explains something into a file of its own, and start a new agent with the request of *The opening*, below. Repair first what it finds: the other readings are of no use for a page that opens with the wrong thing.
+   Then start a new agent with the request of *The whole page*, below, repair what it finds, and build again. Then start **one** more agent, a new one and not a copy of yourself, with the request below and the path of the file. Tell it nothing else: not what the post is about, not what you are unsure of.
 3. For each sentence it returns, look up in your work what the sentence was meant to say, and write that. Do not polish the sentence that is there. If the reader understood something else than you meant, the sentence is wrong even if it can be
    read your way.
 4. A finding may be left as it is only when the page explains it where a reader has already been. Say in the pull request how many sentences the reader returned, how many you rewrote, and why the others stay.
@@ -34,6 +35,22 @@ The reader finds only a part of what is unclear, so it does not replace your own
 >
 > For each: quote it exactly, say in one sentence what is unclear, and say what you guess it means, or that you cannot tell. Put the ones that stopped you most first, at most 15. If there are fewer, give fewer. Do not comment on style,
 > length or spelling, and do not suggest a new wording.
+
+## The opening
+
+Eight side quests had been through the reading of the whole page, and still opened with a detail or a story (the post *Making 42 side quests say what they are about*). A reader who has the whole page finds the point somewhere. A visitor reads the title and a few lines, so another new agent gets only those.
+
+> Read the file PATH: it is the title and the opening of a web page. Read only that file: open no other file and search for nothing. You are a programmer who has never heard of this project.
+>
+> 1. Read the first lines, the title, and stop. What do you expect the page to be about?
+> 2. Read the rest. What is the one thing that the page shows? One sentence, in your own words.
+> 3. What does the library that the site is about do in it? Name an operation, or write NOT SAID.
+> 4. Which sentences could go, and you would still know what the page is about and why to read on? Quote them.
+>
+> Do not comment on style and do not suggest a wording.
+
+Compare the answers with what the page is for. If 1 is something else, the title is wrong: a good title names the thing that is made or found, and is clear to somebody who has not read the page. If 2 is a detail (a seed, a machine, the history of the project, a story), write the opening again with the point first.
+Take something out before you add anything. If 3 is NOT SAID, name the operation there, and put the line of code beside what it makes.
 
 ## The whole page
 

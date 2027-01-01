@@ -1,0 +1,19 @@
+{
+"about": "The side quests whose titles changed, from the first line of each post before commit 6eee1c5 and at commit 21db607. 'by': pietro when the new title is in his words, offered when we proposed it and he chose it.",
+"titles": [
+["side.31","A walk in the snow, made from numbers","Recreating the sound of a walk in the snow","pietro"],
+["side.13","Heal a picture","Healing a picture","pietro"],
+["side.23","A picture in few numbers","Decomposing a picture","pietro"],
+["side.20","Two drums that sound the same","You cannot hear the shape of a drum","pietro"],
+["side.11","A plugin that knows arrays","A Nimony plugin that knows arrays","pietro"],
+["side.7","A Mandelbrot set, broadcast","A Mandelbrot set without a loop","offered"],
+["side.8","A number that is not there","Three ways to say that a value is missing","offered"],
+["side.14","Watch a line learn","Watch a line learn to separate points","offered"],
+["side.15","Proofs that run","Running Iverson's proofs on random arrays","offered"],
+["side.17","A snowflake with a crank","Growing a snowflake on a Playdate","offered"],
+["side.19","A backend in WebAssembly","numpy-ts as a backend for narry","offered"],
+["side.22","Roots that fly","One tiny change, and ten roots fly away","offered"],
+["side.24","Name that tune","Recognising a song, the way Shazam does","offered"],
+["side.33","The game of life, on a GPU","The Game of Life on a GPU","offered"],
+["side.28","A town of arrays","A 3D town made only with arrays","offered"]
+]}

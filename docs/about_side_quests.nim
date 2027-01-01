@@ -137,6 +137,9 @@ pull request.
     proposed two or three, and the planned ones went from 28 to 81 in two days.
 12. **Kind to people.** History names real people: credit them, link what they wrote, and say
     what could not be checked.
+13. **The point comes before the story.** The title and the first lines say what is made or found, and what narry does in it;
+    the story, the history and the details come after. The line of narry stands beside the thing it makes
+    ([Making 42 side quests say what they are about](../devlog/what-a-side-quest-is-about/)).
 
 ## Planned, and done
 """
