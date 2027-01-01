@@ -1,0 +1,8 @@
+- at: 2027-01-01 12:06
+  phase: 7
+  about: docs
+  context: "The home page used the dot of the matrix product without a word. A newcomer knows the @ of Python, or the star and dotted star of Arraymancer and Julia."
+  decision: "A small remark where the dot first appears, at least on the home page."
+  kind: review
+  weight: own
+  toward: familiar

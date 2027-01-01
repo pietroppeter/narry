@@ -592,7 +592,8 @@ as strong as `*`, so it goes before `+`, and the transpose is `.T`.
 example "matrix/product"
 
 say """
-`∙` is the character U+2219, the bullet operator. If you cannot type it, `matmul` is the
+`∙` is the character U+2219, the bullet operator. Python writes this product `@`, and Arraymancer and Julia `*`:
+[why narry has a dot](#the-matrix-product-is-a-dot). If you cannot type it, `matmul` is the
 same thing in ASCII, as a function or after a dot.
 """
 

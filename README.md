@@ -41,6 +41,9 @@ echo table ∙ table.T                  # the matrix product of the table and it
 [[14.0, 32.0], [32.0, 77.0]]
 ```
 
+`∙` is the matrix product, which Python writes `@` and Arraymancer and Julia `*`. Here `*` multiplies item by item, as in NumPy, and `matmul(a, b)` is the same
+product in ASCII. [Why a dot](https://pietroppeter.github.io/narry/guide/#the-matrix-product-is-a-dot).
+
 The [user guide](https://pietroppeter.github.io/narry/guide/) goes on from here.
 
 ## The site
