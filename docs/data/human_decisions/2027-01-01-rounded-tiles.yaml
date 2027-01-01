@@ -31,3 +31,19 @@
   kind: rule
   weight: own
   source: 2dSaet75neGybDw4CRLJYZ
+- at: 2027-01-01 11:43
+  phase: 7
+  about: posts
+  context: "Posts on how the pages look were filed under tooling. Prose had become a kind of its own the same morning."
+  decision: "Work on the look may be a kind of its own too, with a small post on today's changes, and the older posts may move to it."
+  kind: design
+  weight: own
+- at: 2027-01-01 11:48
+  phase: 7
+  about: look
+  context: "Proposed: the kind look, in orange, with three older posts moved to it; and corners of 6 pixels, in place of 2, for cards, code, figures and buttons."
+  decision: "Yes to both."
+  kind: design
+  weight: ok
+  record: "0144"
+  source: MMU1rkKFJEmQfxine5DSLL

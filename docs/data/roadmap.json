@@ -88,7 +88,7 @@
         },
         {
           "id": "look",
-          "kind": "tooling",
+          "kind": "look",
           "title": "The look, iterated",
           "what": "Abaco was made in one sitting. An article that tries the look in variations (palettes, marks, fonts, how a table and a code block read on a phone), shows them side by side in light and dark, and lets Pietro choose.",
           "done_when": "Pietro has chosen, and docs/theme.nim is the chosen look.",
@@ -1930,7 +1930,7 @@
         },
         {
           "id": "look-page",
-          "kind": "tooling",
+          "kind": "look",
           "title": "A page about the look, and one set of controls",
           "gives": "A page with every piece the site is made of, and sliders and buttons that look and work the same in every figure.",
           "what": "Pietro asked for a page about the look that is kept up to date, with the parts made for figures and side quests too, and for research on what is shared and could be better (28 December 2026). The page The look reads the colours and the blocks from their files, and does not build when a block is missing. Every slider, choice and switch of the site's figures comes from docs/figures/controls.nim, and a slider's buttons hang from the values they name.",
@@ -1977,7 +1977,7 @@
         },
         {
           "id": "every-quest-in-the-hero",
-          "kind": "tooling",
+          "kind": "look",
           "title": "A square for every side quest at the top of the home page",
           "gives": "Every side quest at the top of the home page, most of them moving, and a page that says how it is made.",
           "what": "Asked by Pietro (29 December 2026). The band had 24 squares from 16 of the 42 finished side quests, and four of them moved. Now each has one square, and those with a figure that moves have a short film. A few films play at a time, chosen at random, and only the one under a mouse. A page kept up to date, How the home page is made, says what the band is, what was decided and how to change it.",

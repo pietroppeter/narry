@@ -314,13 +314,13 @@ newNbBlock(NbCard of NbContainer):
       &"""<span class="head">{title}</span>""" & nbContainerToHtml(blk, nb) & "</div>"
 
 func kindTag*(kind: string): string =
-  ## The kind of a post or of a step (`research`, `plan`, `build`, `tooling`, `performance`, `prose`, `side`, `release`)
+  ## The kind of a post or of a step (`research`, `plan`, `build`, `tooling`, `performance`, `prose`, `look`, `side`, `release`)
   ## as a small tag: its word, and a tile in the colour of the kind. For a table cell or a
   ## sentence, as `status`.
   &"""<span class="kind {kind}">{kind}</span>"""
 
 const postCodes* = [("research", "research"), ("plan", "plan"), ("build", "build"), ("tooling", "tool"),
-  ("performance", "perf"), ("prose", "prose"), ("side", "side"), ("release", "release")]
+  ("performance", "perf"), ("prose", "prose"), ("look", "look"), ("side", "side"), ("release", "release")]
   ## Each kind of post and its code, the word before the dot in a post's number (`perf.3`; decision 0098).
 
 func kindCode*(kind: string): string =
@@ -947,7 +947,7 @@ template nbPipeline*(tstages: openArray[(string, Status, string)], label = "", k
 
 # ---------------------------------------------------------------------------------------- phases
 
-const postKinds* = ["research", "plan", "build", "tooling", "performance", "prose", "side", "release"]
+const postKinds* = ["research", "plan", "build", "tooling", "performance", "prose", "look", "side", "release"]
   ## `side` is a side quest (the page Side quests has the guidelines)
 
 type PhaseTile* = object
@@ -1178,7 +1178,7 @@ newNbBlock(NbKinds):
 
 const kindMeanings* = [("research", "what exists, and what it teaches"), ("plan", "what comes next"),
   ("build", "a piece of the library"), ("tooling", "what the work stands on"),
-  ("performance", "how fast it is, and why"), ("prose", "how it is told, made better"),
+  ("performance", "how fast it is, and why"), ("prose", "how it is told, made better"), ("look", "how it looks, made better"),
   ("side", "a side quest"), ("release", "a version to install")]
   ## The kinds a post can have (`postKinds`), each with what it means, in a few words.
 

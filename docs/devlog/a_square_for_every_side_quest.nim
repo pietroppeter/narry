@@ -1,5 +1,5 @@
-## devlog: 29 Dec 2026 20:15 tool.20 | A square for every side quest | The top of the home page showed 16 of the 42 side quests, and four squares moved. Now all 42 are there and 32 can move, a few at a time. How the band was made, how we film a page, and what the films found.
-## kind: tooling
+## devlog: 29 Dec 2026 20:15 look.3 | A square for every side quest | The top of the home page showed 16 of the 42 side quests, and four squares moved. Now all 42 are there and 32 can move, a few at a time. How the band was made, how we film a page, and what the films found.
+## kind: look
 import std/[algorithm, base64, json, os, strformat, strutils]
 import nimib
 import tabelline, tabelline/nimib

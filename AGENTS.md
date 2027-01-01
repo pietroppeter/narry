@@ -1068,14 +1068,14 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
 - Its first line is `## devlog: 26 Dec 2026 17:45 side.17 | Title | One-sentence lede.`: the day, the hour
   (UTC; it only orders the posts of a day, and no page shows it) and the post's number (decision 0098).
 - **A post's number is a code and a number**: `research`, `plan`, `build`, `tool` (kind `tooling`), `perf` (kind
-  `performance`), `prose`, `side` or `release`, then the next free number of that code, also counting the open pull requests.
+  `performance`), `prose`, `look`, `side` or `release`, then the next free number of that code, also counting the open pull requests.
   **A number never changes**, not even when the post changes kind, and a gap is fine. The full reference is
   `side.17 · 26 Dec 2026`; the address of a post has no number in it, and `devlog/#side.17` leads to its card. The posts of
   the first three days have a letter in place of the hour. A post begun with a letter alone still builds if it is dated
   25 December 2026 or before, and gets its number in the next pull request that touches it. Two posts with one number fail the
   build.
-- Its second line is `## kind: research` (or `plan`, `build`, `tooling`, `performance` for one that is mainly about speed, `prose`, `release`, `side` for a
-  side quest). **`prose` is work that changes how we tell something that is already there** (decision 0143; Pietro, 1 January 2027): titles, openings, captions, pictures that explain, the order of an article. The article of a new piece of work is part of that work, and has its kind. The kind is all a post has to say: the devlog list, the home page and the post
+- Its second line is `## kind: research` (or `plan`, `build`, `tooling`, `performance` for one that is mainly about speed, `prose`, `look`, `release`, `side` for a
+  side quest). **`prose` is work that changes how we tell something that is already there** (decision 0143; Pietro, 1 January 2027): titles, openings, captions, pictures that explain, the order of an article. **`look` is work on how the pages look and are used** (decision 0144; Pietro, 1 January 2027): colours, corners, controls, the order of things on a page. The article of a new piece of work is part of that work, and has its kind. The kind is all a post has to say: the devlog list, the home page and the post
   itself show it as a tag with its word and its colour (`kindTag`, `nbPostCard`), and the
   roadmap does the same for a step.
 - After `nbInit`, call `nb.usePost()`: it sets the output file, the look, the title, the
@@ -1171,7 +1171,7 @@ nbSave
 - The look is Tessere, the tiles of a mosaic (`docs/theme.nim`; decision 0010), in two modes,
   light and dark, from six colour tokens per mode: paper (marble), ink (basalt), primary
   (porphyry purple: the reference, and what is being built now), secondary (blue glass:
-  narry, Nim, links), warning (gold leaf, never text), success (malachite: done). One more, `--pink`, is only for the kind `prose`. A photograph takes its greys from `--photo-dark` and `--photo-light`,
+  narry, Nim, links), warning (gold leaf, never text), success (malachite: done). Two more are only for kinds: `--pink` for `prose`, `--orange` for `look`. Do not add a third: in a small square it could not be told from the others. A photograph takes its greys from `--photo-dark` and `--photo-light`,
   the same in both modes, so that light stays light. The purple tile of the mark is **Tesserina** (Pietro, 31 December 2026), narry's small mascot:
   purple at home with the other three, yellow, the colour of side quests, while away on one (the film of *Side quests in clay*). Check a new block in both modes and at
   390px wide.

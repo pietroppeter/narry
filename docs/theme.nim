@@ -165,8 +165,8 @@ func lookCss*(l: Look): string =
     &"--warning: {l.warning}; --success: {l.success}; --lift: {l.lift};"
 
 const tokens =
-  "html {\n" & lookCss(light) & "\n" & tokensCss() & "--pink: #EE82B2; --code-share: 60%; --glow: 0; color-scheme: light; }\n" &
-  "html[data-look=\"dark\"] {\n" & lookCss(dark) & "\n--pink: #FF86B8; --code-share: 85%; --glow: 1; color-scheme: dark; }\n"
+  "html {\n" & lookCss(light) & "\n" & tokensCss() & "--pink: #EE82B2; --orange: #E8590C; --code-share: 60%; --glow: 0; color-scheme: light; }\n" &
+  "html[data-look=\"dark\"] {\n" & lookCss(dark) & "\n--pink: #FF86B8; --orange: #FF7733; --code-share: 85%; --glow: 1; color-scheme: dark; }\n"
 
 # --------------------------------------------------------------------------------------- the marks
 
@@ -268,7 +268,8 @@ html[data-look="dark"] .tool.look { --icon: var(--sun-mark); }
 .kind.release, .kind-tile.release, .mosaic i.release, .phase-kinds i.release, .posts i.release, .note.post.release { --kind: var(--ink); }          /* a version: the only tag that is full */
 .kind.performance, .kind-tile.performance, .mosaic i.performance, .phase-kinds i.performance, .posts i.performance, .note.post.performance { --kind: color-mix(in oklab, var(--primary) 45%, var(--warning)); }  /* how fast, and why: between the purple and the gold */
 .kind.tooling, .kind-tile.tooling, .mosaic i.tooling, .phase-kinds i.tooling, .posts i.tooling, .note.post.tooling { --kind: var(--success); }      /* what the work stands on; plan stays grey until there is a plan post */
-.kind.prose, .kind-tile.prose, .mosaic i.prose, .phase-kinds i.prose, .posts i.prose, .note.post.prose { --kind: var(--pink); }      /* how the rest is told; the only kind with a colour that is no role of the look (decision 0143) */
+.kind.prose, .kind-tile.prose, .mosaic i.prose, .phase-kinds i.prose, .posts i.prose, .note.post.prose { --kind: var(--pink); }      /* how the rest is told; a colour that is no role of the look (decision 0143) */
+.kind.look, .kind-tile.look, .mosaic i.look, .phase-kinds i.look, .posts i.look, .note.post.look { --kind: var(--orange); }      /* how the pages look; the other colour that is no role (decision 0144) */
 .kind { display: inline-flex; align-items: center; gap: .4em; padding: .1rem .5rem; white-space: nowrap; vertical-align: .05em;
   font: 600 .72rem/1.5 var(--display); letter-spacing: .07em; text-transform: uppercase; color: var(--ink);
   background: color-mix(in oklab, var(--kind) 16%, var(--paper)); border-radius: var(--sheet); }
@@ -1173,7 +1174,7 @@ label.kind { cursor: pointer; min-height: 1.9rem; padding: .1rem .7rem; border: 
 body:has(#only-all:checked) label[for="only-all"] { border-color: var(--ink); }
 body:has(#only-all:focus-visible) label[for="only-all"] { outline: 2px solid var(--secondary); outline-offset: 2px; }
 """
-  for kind in ["research", "plan", "build", "tooling", "performance", "prose", "side", "release"]:
+  for kind in ["research", "plan", "build", "tooling", "performance", "prose", "look", "side", "release"]:
     let on = "body:has(#only-" & kind & ":checked) "
     result.add on & ".note.post:not(." & kind & ") { display: none; }\n" &
       on & ".kind-tile:not(." & kind & ") { opacity: .18; }\n" &
