@@ -10,7 +10,7 @@ type
 
 const sitePages* = [
   SitePage(group: "Follow the work", title: "Devlog", href: "devlog/", kind: nkReference,
-           what: "Every step, explained: research, the library itself, tooling, performance and side quests."),
+           what: "Every step, explained: research, the library itself, tooling, performance, prose and side quests."),
   SitePage(group: "Follow the work", title: "Roadmap", href: "roadmap/", kind: nkReference,
            what: "The phases, their steps, who is working on each and when each is done."),
   SitePage(group: "Follow the work", title: "Side quests", href: "side-quests/", kind: nkWarning,

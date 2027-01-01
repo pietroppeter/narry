@@ -61,3 +61,18 @@
   decision: "Yes to all of it, with the title A 3D town made only with arrays. The other articles are to be looked at for the same mistake, a story that hides what narry does."
   kind: steer
   weight: chose
+- at: 2027-01-01 07:32
+  phase: 7
+  about: posts
+  context: "Every post had been rewritten to be clear, and the side quests were being given better titles and openings. Both were filed under tooling or under nothing."
+  decision: "Improving how things are told may be a kind of work of its own, with a colour of its own."
+  kind: design
+  weight: own
+- at: 2027-01-01 07:34
+  phase: 7
+  about: posts
+  context: "Proposed: the kind prose, in pink; the post on the rewriting keeps its number, or changes it."
+  decision: "Pink. The post on the rewriting changes too, so it is prose.1 and no longer tool.26, an exception to the rule that a number never changes."
+  kind: steer
+  weight: chose
+  record: "0143"

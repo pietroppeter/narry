@@ -2040,7 +2040,7 @@
         },
         {
           "id": "clear-posts",
-          "kind": "tooling",
+          "kind": "prose",
           "title": "Every post clear to read",
           "gives": "Posts that somebody who did not follow the work can read from the first line to the last.",
           "what": "Every published post is rewritten to be clear, by the process of decision 0136: the same content, checked against the code and the data, with a plain Markdown file of its content beside it. In groups, the posts a newcomer reads first come first, and the post on the forum last.",
@@ -2145,6 +2145,19 @@
           "status": "done",
           "pr": 495,
           "owner": "Explain how agents build narry"
+        },
+        {
+          "id": "side-quests-told-better",
+          "needs": [
+            "clear-posts"
+          ],
+          "kind": "prose",
+          "title": "The side quests, told better",
+          "gives": "Titles, pictures and openings that say what each side quest is about and what narry does in it.",
+          "what": "Pietro reads the titles, the pictures and the articles of the 42 side quests before narry is announced on the Nim forum (from 31 December 2026), and what is not clear is told again. In one article, the town made of arrays, a detail of the story hid what the article is about and what narry does in it; the others are looked at for the same mistake. It is the second step of kind prose, after the rewriting of every post (decision 0143).",
+          "done_when": "Pietro has gone through the side quests, what he found is corrected, and a post says what was unclear, what was changed, and how to see the same mistakes earlier.",
+          "status": "started",
+          "owner": "Review side quest titles and images"
         }
       ]
     },

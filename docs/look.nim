@@ -135,7 +135,7 @@ this page is the place to compare them. The rules are in [`docs/theme.nim`](""" 
 
 ## Colours
 
-Six colours for each mode. Every other colour is mixed from them.
+Six colours for each mode. Every other colour but one is mixed from them.
 """
 
 func pair(name, what, light, dark: string): PaletteRow = PaletteRow(name: name, what: what, light: light, dark: dark)
@@ -151,7 +151,7 @@ nbPalette @[
 nbText: """
 ### Mixed from the six
 
-Greys are ink in paper. Pale colours, for the background of a note, and dark ones, for words, are mixed the same way.
+Greys are ink in paper. Pale colours, for the background of a note, and dark ones, for words, are mixed the same way. One colour is not mixed: the pink of the posts about prose (`--pink`), because no mix of the six can be told from the purple in a small square.
 """
 
 block:
