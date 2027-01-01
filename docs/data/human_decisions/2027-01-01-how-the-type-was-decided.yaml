@@ -1,0 +1,10 @@
+# What the page Backends tells of the design of the array type.
+- at: 2027-01-01 12:07
+  phase: 7
+  about: docs
+  context: "The page Backends had gained a list of the choices behind the type Array, a few lines each."
+  decision: "It should also summarise the discussion behind them: the concepts, the reference to the backend's array, and the backend chosen while the program runs."
+  kind: steer
+  weight: own
+  toward: show
+  source: HjBg31AiZB7uDoiV21ghZE

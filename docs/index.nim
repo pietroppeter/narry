@@ -272,7 +272,9 @@ nbCode:
   echo dtype(ages), " ", backend(ages)
 
 nbText: """
-[Why there is one type](backends/#one-type-for-every-array), and what else it could have been, is on the page *Backends*.
+It was not the first plan. An array was going to be a *concept*, a list of what a type must be able to do, and each backend would have had a type of its own. But then the backend is fixed when the program is compiled, and we wanted to choose it while the program runs. So there is one type, a small reference to the array that the backend keeps, and the concepts check the backends.
+
+[How we got to one type](backends/#why-one-type), and what each choice costs, is on the page *Backends*.
 """
 
 nbText: """
