@@ -38,7 +38,7 @@ narry is an array library for the programming language Nim. A [side quest](../..
 - **{titles.len} of the 42 titles are new.** Some of the old ones were a play on words that only makes sense after the article.
 - **The openings of {articles.len} articles were changed.** They began with something else than the point: a detail, a story, history, or a list of findings. In some, the line under the title gave the point, and the text after it turned to something else.
 - **All {articles.len} had been through a check made for this**, one day before. An agent read the whole page and said whether it tells what it is for. Nobody asked what a reader knows after the first lines.
-- **So there is a new check: an agent reads the title and the opening alone.** It is in the instructions that our agents follow. We tried it on the old openings: it sent back {flagged("old")} of {articles.len}, fewer than the 4 that we had asked of it, and none of the openings that were fine.
+- **So we tried a new check: an agent reads the title and the opening alone.** On the old openings it sent back {flagged("old")} of {articles.len}, fewer than the 4 that we had asked of it, and none of the openings that were fine. So it gets no agent of its own: the one who reads the whole page now answers that question first.
 
 ## A title says what the article is about
 
@@ -129,9 +129,9 @@ We had kept a count for the first four questions. The second asks what made the 
 - **The agent had read the whole page before it answered.** It could say that an answer came too late, but not what the first lines alone tell. Somebody who has read four thousand words, and is asked for the point, finds it. A visitor decides after the first lines.
 - **The repair added sentences, and did not take the wrong beginning away.** It added, for example, which machine, which language and where things are computed. These are answers to the questions, and in most of the articles they made the beginning longer. In the town, the seed and the seven trades stayed in front. The openings of 1 January are longer too, and nothing says that longer is better.
 
-## The title and the opening are now read alone
+## A check that reads the title and the opening alone
 
-A new agent gets only the title, the line under it, and the text before the first section that explains something. It answers four questions:
+In the check that we tried, a new agent gets only the title, the line under it, and the text before the first section that explains something. It answers four questions:
 
 1. From the title alone: what do you expect to read?
 2. From the opening: what is the one thing the article shows?
@@ -160,7 +160,7 @@ Before anybody read, we had written down that the check is worth an agent for ea
 
 The judges gave the same vote to {agreed} of the {test.len} answers. Each opening had only two readers, and an agent reads every line it gets, where a visitor may leave after the second. The check may therefore find less than a person would.
 
-What we would do now is keep the question and save the agent: whoever reads the whole page answers first from the title and the opening alone, and only then reads on. We have not tried that. Until Pietro decides, the check stays as it is.
+So we keep the question and save the agent: whoever reads the whole page answers first from the title and the opening alone, and only then reads on. Pietro said yes to this on the same day ([decision 0146](../../decisions/#0146-the-reader-of-the-whole-page-answers-first-from-the-opening)). We have not tried the question in this form.
 """
 
 nbNote("""
@@ -172,7 +172,7 @@ nbNote("""
 nbText: """
 ## What this changes for narry
 
-- The skill [`fresh-reader`](https://github.com/pietroppeter/narry/blob/main/.claude/skills/fresh-reader/SKILL.md), the instructions for agents who read a new article, now has the check of the title and the opening. After it come the two readings we had before: one of the whole page, with the seven questions, and one that lists the sentences a reader cannot follow. The choice is written down as [decision 0145](../../decisions/), which waits for Pietro's yes.
+- The skill [`fresh-reader`](https://github.com/pietroppeter/narry/blob/main/.claude/skills/fresh-reader/SKILL.md), the instructions for agents who read a new article, has the questions on the title and the opening. The agent who reads the whole page answers them first, before it opens the page, and then the seven questions on the whole. Another agent lists the sentences a reader cannot follow, as before.
 - The [guidelines for side quests](../../about-side-quests/) have one more: the point comes before the story, and the line of narry stands beside what it makes.
 - No function of the library changed.
 

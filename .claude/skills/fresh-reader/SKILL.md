@@ -16,8 +16,7 @@ Whoever did the work knows what a short sentence stands for, and does not see th
    nim r tools/pagetext.nim docs/devlog/<name>/index.html > /tmp/page.txt
    ```
 
-2. Copy the title, the lede and the text before the first section that explains something into a file of its own, and start a new agent with the request of *The opening*, below. Repair first what it finds: the other readings are of no use for a page that opens with the wrong thing.
-   Then start a new agent with the request of *The whole page*, below, repair what it finds, and build again. Then start **one** more agent, a new one and not a copy of yourself, with the request below and the path of the file. Tell it nothing else: not what the post is about, not what you are unsure of.
+2. Copy the title, the lede and the text before the first section that explains something into a second file, `/tmp/opening.txt`. Start a new agent with the request of *The whole page*, below, and the paths of both files: it answers from the opening before it opens the page. Repair the opening first, then the rest, and build again. Then start **one** more agent, a new one and not a copy of yourself, with the request below and the path of the file. Tell it nothing else: not what the post is about, not what you are unsure of.
 3. For each sentence it returns, look up in your work what the sentence was meant to say, and write that. Do not polish the sentence that is there. If the reader understood something else than you meant, the sentence is wrong even if it can be
    read your way.
 4. A finding may be left as it is only when the page explains it where a reader has already been. Say in the pull request how many sentences the reader returned, how many you rewrote, and why the others stay.
@@ -38,28 +37,26 @@ The reader finds only a part of what is unclear, so it does not replace your own
 
 ## The opening
 
-Eight side quests had been through the reading of the whole page, and still opened with a detail or a story (the post *Making 42 side quests say what they are about*). A reader who has the whole page finds the point somewhere. A visitor reads the title and a few lines, so another new agent gets only those.
+Eight side quests had been through the reading of the whole page, and still opened with a detail or a story (the post *Making 42 side quests say what they are about*). A reader who has the whole page finds the point somewhere. A visitor reads the title and a few lines, so the reader of the whole page first gets only those, in a file of their own, and answers A to D before it goes on (decision 0146). An agent for this alone found 2 of the 8 openings, too few to be worth it.
 
-> Read the file PATH: it is the title and the opening of a web page. Read only that file: open no other file and search for nothing. You are a programmer who has never heard of this project.
->
-> 1. Read the first lines, the title, and stop. What do you expect the page to be about?
-> 2. Read the rest. What is the one thing that the page shows? One sentence, in your own words.
-> 3. What does the library that the site is about do in it? Name an operation, or write NOT SAID.
-> 4. Which sentences could go, and you would still know what the page is about and why to read on? Quote them.
->
-> Do not comment on style and do not suggest a wording.
-
-Compare the answers with what the page is for. If 1 is something else, the title is wrong: a good title names the thing that is made or found, and is clear to somebody who has not read the page. If 2 is a detail (a seed, a machine, the history of the project, a story), write the opening again with the point first.
-Take something out before you add anything. If 3 is NOT SAID, name the operation there, and put the line of code beside what it makes.
+Compare the answers with what the page is for. If A is something else, the title is wrong: a good title names the thing that is made or found, and is clear to somebody who has not read the page. If B is a detail (a seed, a machine, the history of the project, a story), write the opening again with the point first.
+Take something out before you add anything. If C is NOT SAID, name the operation there, and put the line of code beside what it makes.
 
 ## The whole page
 
-The request above finds sentences. It does not find what no sentence says: Pietro read *Drawing with distances* after its rewrite and could not tell what the page was for, whether a GPU or narry drew the picture, or what the arrays did. So another new agent gets the request below,
-with the same file. On the old text of that post it found all of these gaps. It comes first, because its repairs move sections and add some.
+The request above finds sentences. It does not find what no sentence says: Pietro read *Drawing with distances* after its rewrite and could not tell what the page was for, whether a GPU or narry drew the picture, or what the arrays did. So another new agent gets the request below.
+On the old text of that post it found all of these gaps. It comes first, because its repairs move sections and add some.
 
-> Read the file PATH: it is the text of a web page, and `[a drawing]` stands where a picture is. Read only that file: open no other file and search for nothing. You are a programmer who has never heard of this project and has not followed its work.
+> You are a programmer who has never heard of this project and has not followed its work. You get two files, OPENING and PAGE. Read only these two, in this order, and search for nothing.
 >
-> Read it once from the start to the end, as on a phone. Then answer from the page alone, a sentence or two for each. For each answer quote the sentence of the page that told you, or write NOT SAID, or SAID TOO LATE with the place where you needed it.
+> First read OPENING: the title and the opening of a web page. Write down your answers to A to D before you open PAGE, and do not change them afterwards.
+>
+> - A. From the title alone, its first line: what do you expect the page to be about?
+> - B. From the rest: what is the one thing that the page shows? One sentence, in your own words.
+> - C. What does the library that the site is about do in it? Name an operation, or write NOT SAID.
+> - D. Which sentences could go, and you would still know what the page is about and why to read on? Quote them.
+>
+> Then read PAGE, the text of the whole page, where `[a drawing]` stands for a picture. Read it once from the start to the end, as on a phone. Then answer from the page alone, a sentence or two for each. For each answer quote the sentence of the page that told you, or write NOT SAID, or SAID TOO LATE with the place where you needed it.
 >
 > 1. What is the page for: what does it want to show or find out, and what should you know at the end that you did not know before?
 > 2. For the main picture, program or number of the page: what made it, on what (a processor, a GPU, a browser, a machine of a test), when (while you read, or before), and with which code?
@@ -73,6 +70,7 @@ with the same file. On the old text of that post it found all of these gaps. It 
 
 What to do with the answers:
 
+- A to D: see *The opening*, above.
 - 1 to 4 must be answerable near the top of the page. If one is NOT SAID or SAID TOO LATE, write it there: what the page wants to find out, a small table of what is computed where and with what when there are several pictures, what is ours and what is not.
 - 5: add the missing step, with its code when it is short, or say that it is left out and link where it is.
 - 6: say the language of each piece of code, and explain each type and name once, before the code.
