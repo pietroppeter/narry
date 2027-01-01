@@ -1,5 +1,5 @@
 # How far apart the colours of the kinds of post are, in light and in dark: python3 distances.py > colours.json
-# The colours are those of docs/theme.nim on 1 January 2027, with tooling still in green. A distance is measured in OKLab, a space of colours made so that
+# The colours are those of docs/theme.nim on 1 January 2027, with tooling in green, as it was that morning. A distance is measured in OKLab, a space of colours made so that
 # equal distances look about equally large to an eye: 0 is the same colour, 1 is from black to white.
 import json, math
 
@@ -12,7 +12,8 @@ CANDIDATES = {
     "indigo": {"light": "#6558E8", "dark": "#8C83FF"}, "red": {"light": "#C4202B", "dark": "#FF5A4F"},
 }
 GROUND = {"light": "#FFFFFF", "dark": "#25262D"}  # what the squares lie on
-TEAL = {"light": "#00A3AC", "dark": "#45E6D6"}  # what tooling became
+TEAL = {"light": "#00A3AC", "dark": "#45E6D6"}  # what tooling was for an afternoon
+LIME = {"light": "#86A800", "dark": "#A8D930"}  # what tooling is since that evening
 TEXT = {"light": "#1F2024", "dark": "#ECEAE4"}
 
 
@@ -47,7 +48,7 @@ def unseen_green(h):
     return "#" + "".join("%02X" % round(255 * (12.92 * x if x <= 0.0031308 else 1.055 * x ** (1 / 2.4) - 0.055)) for x in seen)
 
 
-out = {"about": "The colours of the kinds of post on 1 January 2027, the four tried for the kind look, and for each of the four the nearest kind; then green and teal for tooling, with the nearest kind for most eyes and for eyes that lack the cones for green. Written by distances.py."}
+out = {"about": "The colours of the kinds of post on 1 January 2027, the four tried for the kind look, and for each of the four the nearest kind; then green, teal and lime for tooling, with the nearest kind for most eyes and for eyes that lack the cones for green. Written by distances.py."}
 for mode, kinds in KINDS.items():
     kinds["performance"] = hexa([0.45 * x + 0.55 * y for x, y in zip(lab(kinds["build"]), lab(kinds["side"]))])
     near = {}
@@ -57,7 +58,7 @@ for mode, kinds in KINDS.items():
         near[name] = {"distance without green": round(d2, 4), "colour": both[mode], "nearest": kind, "distance": round(d, 4)}
     others = {k: h for k, h in kinds.items() if k != "tooling"} | {"look": CANDIDATES["orange"][mode]}
     tools = {}
-    for name, h in (("green", kinds["tooling"]), ("teal", TEAL[mode])):
+    for name, h in (("green", kinds["tooling"]), ("teal", TEAL[mode]), ("lime", LIME[mode])):
         d, kind = min((math.dist(lab(h), lab(o)), k) for k, o in others.items())
         d2, kind2 = min((math.dist(lab(unseen_green(h)), lab(unseen_green(o))), k) for k, o in others.items())
         tools[name] = {"colour": h, "nearest": kind, "distance": round(d, 4), "nearest without green": kind2, "distance without green": round(d2, 4)}

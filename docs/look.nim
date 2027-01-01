@@ -151,7 +151,7 @@ nbPalette @[
 nbText: """
 ### Mixed from the six
 
-Greys are ink in paper. Pale colours, for the background of a note, and dark ones, for words, are mixed the same way. Three colours are not mixed: the pink of the posts about prose (`--pink`), the orange of the posts about the look (`--orange`) and the teal of the posts about tools (`--teal`). No mix of the six can be told from the other kinds in a small square, and green is kept for what is done or right.
+Greys are ink in paper. Pale colours, for the background of a note, and dark ones, for words, are mixed the same way. Three colours are not mixed: the pink of the posts about prose (`--pink`), the orange of the posts about the look (`--orange`) and the lime of the posts about tools (`--lime`). No mix of the six can be told from the other kinds in a small square, and green is kept for what is done or right.
 """
 
 block:
