@@ -242,7 +242,7 @@ does not. `matrixRank` asks the question properly: above it says 2, and a table 
 
 ## A picture healed in one step
 
-[*Heal a picture*](../heal-a-picture/) filled a hole by making each missing pixel the mean of its four neighbours, again and again, until nothing moved. But "each missing pixel is the mean of its neighbours" is a system, with an equation for each missing pixel, and can be solved at once. In the code `bay` is the picture, `hole` a mask of the lost pixels, and `at` their rows and columns, which `nonzero` finds. `scene`, `disc` and `lose` come from that post: they paint the bay, make a round mask and empty the pixels under it. `pointsAt` reads the items at a list of rows and columns, a pair for each, and `setPointsAt` writes them. The loop goes to the four neighbours of every lost pixel: a neighbour that is lost too is an unknown, and goes in the table `A`; one that is `known` goes to the right side, `b`.
+[*Healing a picture*](../heal-a-picture/) filled a hole by making each missing pixel the mean of its four neighbours, again and again, until nothing moved. But "each missing pixel is the mean of its neighbours" is a system, with an equation for each missing pixel, and can be solved at once. In the code `bay` is the picture, `hole` a mask of the lost pixels, and `at` their rows and columns, which `nonzero` finds. `scene`, `disc` and `lose` come from that post: they paint the bay, make a round mask and empty the pixels under it. `pointsAt` reads the items at a list of rows and columns, a pair for each, and `setPointsAt` writes them. The loop goes to the four neighbours of every lost pixel: a neighbour that is lost too is an unknown, and goes in the table `A`; one that is `known` goes to the right side, `b`.
 """
 
 nbCode:
@@ -272,10 +272,10 @@ nbSvg panels([Panel(p: damaged, words: $many & " pixels lost"), Panel(p: whole, 
 was a lighthouse: a mean cannot."""
 
 nbHowMade """
-The hole is a disc, and the lines above the picture build the system and solve it. The bay is painted by the post *Heal a picture*, and drawn by its code:
+The hole is a disc, and the lines above the picture build the system and solve it. The bay is painted by the post *Healing a picture*, and drawn by its code:
 """ & codeOf("docs/devlog/data/heal_a_picture/scene.nim", "scene", "disc", "lose") & codeOf("docs/devlog/data/heal_a_picture/picture.nim", "panels") & """
 
-**References**: that filling a hole with means is a system of equations, the discrete Laplace equation, is told in [*Heal a picture*](../heal-a-picture/), with its sources.
+**References**: that filling a hole with means is a system of equations, the discrete Laplace equation, is told in [*Healing a picture*](../heal-a-picture/), with its sources.
 """
 
 nbText: """

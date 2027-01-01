@@ -130,7 +130,7 @@ func tokensCss(): string =
   result.add "--font: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif;\n"
   result.add "--display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;\n"
   result.add "--mono: 'Atkinson Hyperlegible Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;\n"
-  # the two ends of a photograph: light stays light when the page is dark (post Heal a picture)
+  # the two ends of a photograph: light stays light when the page is dark (post Healing a picture)
   result.add &"--photo-dark: {light.ink}; --photo-light: {light.lift};\n"
   result.add "--sheet: 2px;\n"   # the radius of a sheet: square corners, like a tile
   result.add "--dot: 18%;\n"     # the radius of a dot (a step, the kind of a note): a small tile

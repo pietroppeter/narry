@@ -1,4 +1,4 @@
-## The pictures of the post *A picture in few numbers*, drawn with narry, each an array of 72
+## The pictures of the post *Decomposing a picture*, drawn with narry, each an array of 72
 ## rows and 96 columns where 0 is black and 1 is white. The bay is the drawing of the post *Heal a
 ## picture*, borrowed from its folder.
 import narry

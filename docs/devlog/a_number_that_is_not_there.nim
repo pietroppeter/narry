@@ -424,7 +424,7 @@ Nothing changes in `src/`. The lessons are filed:
 
 Three side quests are proposed:
 
-- **Heal a picture.** Punch holes in one, and fill each with the mean of the neighbours that are there, again and
+- **Healing a picture.** Punch holes in one, and fill each with the mean of the neighbours that are there, again and
   again, until they close.
 - **Not a number, a biography.** Where NaN comes from, who argued for it, and why it is not equal to itself.
 - **The number that was too low to believe.** In 1983 a satellite saw very little ozone over Antarctica, and its software

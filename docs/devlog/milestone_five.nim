@@ -194,7 +194,7 @@ In git it is {merges.len} merges in a day, {claims} of them claims, which only r
 | [A snowflake with a crank](../a-snowflake-with-a-crank/) | narry runs on a small game console, and the snow crystal that it grows there is NumPy's to the last bit. |
 | [How snow crystals grow](../how-snow-crystals-grow/) | Four models of four hundred years of questions. A change to a loop had made `a + b` six times slower in a browser, and this is where it showed. |
 | [A backend in WebAssembly](../a-backend-in-webassembly/) | A JavaScript library passes our tests as a backend, with products nine times faster in a browser. Phase 5 starts from it. |
-| [A picture in few numbers](../a-picture-in-few-numbers/) | What `svd` is, with a slider. |
+| [Decomposing a picture](../a-picture-in-few-numbers/) | What `svd` is, with a slider. |
 | [A planet lost, and found](../a-planet-lost-and-found/) | What least squares are for: Ceres, in 1801. |
 | [Two drums that sound the same](../two-drums-that-sound-the-same/) | What eigenvalues are, for the ear. |
 | [Roots that fly](../roots-that-fly/) | **The bug of the phase**: `eig` answered 105 twice and eighteen zeros, where the answers were 1 to 20. The largest number of the table was over 13 billion billions. |

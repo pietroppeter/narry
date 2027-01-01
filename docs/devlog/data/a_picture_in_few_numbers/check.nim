@@ -1,4 +1,4 @@
-## Checks what the post *A picture in few numbers* says of its parts: against NumPy (expected.nim), against the definition, and
+## Checks what the post *Decomposing a picture* says of its parts: against NumPy (expected.nim), against the definition, and
 ## against three hundred attempts to do better. Prints one line. targets.sh runs it on Nim, on JavaScript and on
 ## Nimony; the post runs it when the page is built.
 when defined(nimony): import std/syncio

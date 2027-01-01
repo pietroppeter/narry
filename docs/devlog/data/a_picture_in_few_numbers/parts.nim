@@ -1,4 +1,4 @@
-## A picture as a sum of simple ones: the code of the post *A picture in few numbers*.
+## A picture as a sum of simple ones: the code of the post *Decomposing a picture*.
 import narry
 
 type Parts* = object

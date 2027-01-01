@@ -93,7 +93,7 @@ pull request.
    Every sound goes through `playSamples` of `docs/figures/loudspeaker.nim`, an audio element: Web Audio stayed silent on an iPhone, with no error.
    A quest that repeats a step until nothing moves says how far it still is from its rest, not only how
    small the last step was: a slow walk looks finished long before it is
-   ([Heal a picture](../devlog/heal-a-picture/)).
+   ([Healing a picture](../devlog/heal-a-picture/)).
    A figure that moves by itself writes again only what changed, and never its buttons: one drawn anew between
    the finger's down and up is never pressed ([Watch a line learn](../devlog/watch-a-line-learn/)).
    A figure that follows a finger waits for a tap first, or its reader cannot scroll past it, and it listens on its whole

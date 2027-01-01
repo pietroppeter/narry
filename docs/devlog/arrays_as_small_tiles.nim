@@ -92,7 +92,7 @@ let yf = rfft(y)
 irfft(where(abs(yf) > 100, yf, 0))
 ```
 
-**What is a picture made of?** The picture of the bay is from the side quest [A picture in few numbers](https://pietroppeter.github.io/narry/devlog/a-picture-in-few-numbers/). `svd`, the singular value decomposition, takes it apart into 36 simple pictures, each a column of numbers times a row. They come in order: the first ones, with the largest number in `s`, count most. The film shows the sum of the first `k` of them, which `matmul` computes:
+**What is a picture made of?** The picture of the bay is from the side quest [Decomposing a picture](https://pietroppeter.github.io/narry/devlog/a-picture-in-few-numbers/). `svd`, the singular value decomposition, takes it apart into 36 simple pictures, each a column of numbers times a row. They come in order: the first ones, with the largest number in `s`, count most. The film shows the sum of the first `k` of them, which `matmul` computes:
 
 ```nim
 let (u, s, vt) = svd(picture, fullMatrices = false)
@@ -189,7 +189,7 @@ Nothing in the library.
 ## Sources
 
 - [Bloodshot](https://github.com/anomalyco/bloodshot), which draws the film, and [nimshot](https://pietroppeter.github.io/claude-artifacts/nimshot/), the Nim wrapper for it.
-- The side quests in the film: [A picture in few numbers](../a-picture-in-few-numbers/), [Two drums that sound the same](../two-drums-that-sound-the-same/) and [How snow crystals grow](../how-snow-crystals-grow/).
+- The side quests in the film: [Decomposing a picture](../a-picture-in-few-numbers/), [Two drums that sound the same](../two-drums-that-sound-the-same/) and [How snow crystals grow](../how-snow-crystals-grow/).
 """
 
 nbSave

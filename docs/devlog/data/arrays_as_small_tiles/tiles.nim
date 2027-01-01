@@ -65,7 +65,7 @@ let
   axis0 = numbers(axes.T)
   factor = numbers(stretches)
 
-# A picture of 36 by 48, from the side quest "A picture in few numbers", and the sums of its first k parts.
+# A picture of 36 by 48, from the side quest "Decomposing a picture", and the sums of its first k parts.
 const Ks = [1, 2, 3, 5, 8, 14, 36]
 var sums: seq[seq[float]]
 block:

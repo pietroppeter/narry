@@ -310,7 +310,7 @@ Things to press, each explained from scratch:
 | [A Mandelbrot set, broadcast](../a-mandelbrot-set-broadcast/) | complex numbers, and a set to zoom into |
 | [Game of Life on an array](../game-of-life-on-an-array/) | a cousin of the snowflake |
 | [A sound as a picture](../a-sound-as-a-picture/) | a spectrogram, with sound |
-| [Heal a picture](../heal-a-picture/) | missing pixels, filled in from their neighbours |
+| [Healing a picture](../heal-a-picture/) | missing pixels, filled in from their neighbours |
 """
 
 nbText: &"""

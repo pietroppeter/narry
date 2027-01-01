@@ -1,4 +1,4 @@
-## devlog: 26 Dec 2026 05:30 side.23 | A picture in few numbers | Any picture is a sum of simple ones, each a column times a row. Move a slider and see how few are enough: for a drawing, for a mosaic, for a plaid, and for noise, which never gets simple.
+## devlog: 26 Dec 2026 05:30 side.23 | Decomposing a picture | Any picture is a sum of simple ones, each a column times a row. Move a slider and see how few are enough: for a drawing, for a mosaic, for a plaid, and for noise, which never gets simple.
 ## kind: side
 import std/[strutils, strformat, json, math]
 import nimib
@@ -10,7 +10,7 @@ import data/a_picture_in_few_numbers/draw as greysDrawing
 
 nbInit
 nb.usePost()
-nb.builtWith("docs/devlog/data/heal_a_picture/scene.nim", "The bay, from the post Heal a picture.")
+nb.builtWith("docs/devlog/data/heal_a_picture/scene.nim", "The bay, from the post Healing a picture.")
 nb.builtWith("docs/devlog/data/what_does_a_plus_b_times_c_cost/timing.nim", "The clock of speed.nim, from the post What does a + b * c cost?")
 nb.builtWith("docs/devlog/data/what_does_a_plus_b_times_c_cost/browser.cjs", "How measure.sh runs a script in a headless Chromium, from the same post.")
 
@@ -56,7 +56,7 @@ is still missing. In those two, middle grey is zero, lighter is more and darker 
 """)
 
 nbHowMade """
-**1. The pictures** are drawn by narry. The bay comes from the post [Heal a picture](../heal-a-picture/). The others are a few lines each:
+**1. The pictures** are drawn by narry. The bay comes from the post [Healing a picture](../heal-a-picture/). The others are a few lines each:
 """ & codeOf("pictures.nim", "mosaic", "plaid", "noise", "noisyBay") & """
 
 **2. Taking one apart** is a call of `svd`, and adding parts up is a matrix product:
@@ -349,7 +349,7 @@ Three side quests are proposed:
 
 - **The street without the people.** Lay each frame of a film out as one row of a table. What stands still is alike in every row, so it is the first part; what is still missing is whoever walks by.
 - **Every digit from a few strokes.** The handwritten digits that the logistic regression learnt from, 64 pixels each, as sums of a few shared pictures. Which ones they are, and how few still tell a 3 from an 8.
-- **Guess the pixels that are missing.** The bay with half its pixels lost, filled by asking for few parts instead of smooth neighbours: the idea behind guessing which film you will like. Against the healing of [Heal a picture](../heal-a-picture/), on the same holes.
+- **Guess the pixels that are missing.** The bay with half its pixels lost, filled by asking for few parts instead of smooth neighbours: the idea behind guessing which film you will like. Against the healing of [Healing a picture](../heal-a-picture/), on the same holes.
 
 ## Sources
 

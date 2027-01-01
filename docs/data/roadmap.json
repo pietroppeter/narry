@@ -533,7 +533,7 @@
           "id": "milestone-3",
           "kind": "plan",
           "title": "Milestone M3, and a look back at phase 2",
-          "what": "The step that closes the phase (decision 0042). Its post shows the milestone reached, with the proof run on the page; holds the retrospective of the phase: what went well, what was messy, and the changes to AGENTS.md that follow; and looks at the split into phases as a whole (decision 0043). What the next phase does, step by step, is discussed in that phase's own opening article (decision 0050), which this post links. For phase 2 the proof is the coverage map: every row outside the two extensions done, counted on the page. Speed left over, for the look back to place: a read at pairs of positions (`p[rows, columns]`) takes three times a `take` on C and nearly four in a browser, 86 ns an item there (the side quest Heal a picture).",
+          "what": "The step that closes the phase (decision 0042). Its post shows the milestone reached, with the proof run on the page; holds the retrospective of the phase: what went well, what was messy, and the changes to AGENTS.md that follow; and looks at the split into phases as a whole (decision 0043). What the next phase does, step by step, is discussed in that phase's own opening article (decision 0050), which this post links. For phase 2 the proof is the coverage map: every row outside the two extensions done, counted on the page. Speed left over, for the look back to place: a read at pairs of positions (`p[rows, columns]`) takes three times a `take` on C and nearly four in a browser, 86 ns an item there (the side quest Healing a picture).",
           "done_when": "The other steps of the phase are merged, the post is on the site with the proof run in it, and the split into phases has been looked at again.",
           "owner": "Set up the narry stage",
           "status": "done",
@@ -1003,7 +1003,7 @@
           "id": "linalg-solve",
           "kind": "build",
           "title": "Solving a linear system",
-          "what": "A decomposition with pivoting, and what stands on it: `solve`, `inv`, `det`, `slogdet`, and `cholesky`. The plain version, correct first (decision 0006), compared with NumPy's as the step When are two decompositions the same? decided. The formula normal-equations is written. The side quest Iverson's examples, run again has a Gauss and Jordan inverse of 1967 in narry (docs/devlog/data/iversons_examples_run_again/iverson.nim): `inv` agrees with it, and is faster. The side quest Heal a picture has a system with a picture for an answer: every missing pixel is the mean of its neighbours (docs/devlog/data/heal_a_picture/oracle.py builds it, and heal.nim finds the answer another way). Write it in blocks on our own matrix product, as solve.nim of the post What to borrow for speed does: systems are the largest tables that scikit-learn's examples ask for, up to 6,309 equations. Left by the step Products, norms and what needs no decomposition: a negative power in `matrixPower`, which is the power of the inverse, and fails until there is `inv`.",
+          "what": "A decomposition with pivoting, and what stands on it: `solve`, `inv`, `det`, `slogdet`, and `cholesky`. The plain version, correct first (decision 0006), compared with NumPy's as the step When are two decompositions the same? decided. The formula normal-equations is written. The side quest Iverson's examples, run again has a Gauss and Jordan inverse of 1967 in narry (docs/devlog/data/iversons_examples_run_again/iverson.nim): `inv` agrees with it, and is faster. The side quest Healing a picture has a system with a picture for an answer: every missing pixel is the mean of its neighbours (docs/devlog/data/heal_a_picture/oracle.py builds it, and heal.nim finds the answer another way). Write it in blocks on our own matrix product, as solve.nim of the post What to borrow for speed does: systems are the largest tables that scikit-learn's examples ask for, up to 6,309 equations. Left by the step Products, norms and what needs no decomposition: a negative power in `matrixPower`, which is the power of the inverse, and fails until there is `inv`.",
           "done_when": "Their rows say done, and normal-equations has NumPy's values in the formulas' test.",
           "owner": "Set up the narry stage",
           "status": "done",
@@ -2819,7 +2819,7 @@
           "linalg-factor"
         ],
         "kind": "side",
-        "title": "A picture in few numbers",
+        "title": "Decomposing a picture",
         "what": "Proposed by The plan for linear algebra. A singular value decomposition writes a picture as a sum of simple ones, each a column times a row, the most important first. Move a slider on the page and see how few of them are enough, for a drawing, for a mosaic, and for noise, which never gets simple. It is the shortest way to see what a decomposition is for.",
         "done_when": "The post ships, its code runs when the page is built, and it says what it taught narry.",
         "status": "done",
@@ -2840,7 +2840,7 @@
         "status": "planned",
         "idea": {
           "on": "2026-12-26",
-          "from": "The post [A picture in few numbers](../devlog/a-picture-in-few-numbers/)",
+          "from": "The post [Decomposing a picture](../devlog/a-picture-in-few-numbers/)",
           "good": "The effect looks like magic, and the explanation fits in one sentence.",
           "bad": "With a drawn film it is too easy, and a real one shows people in the street, who would have to agree to it."
         }
@@ -2900,10 +2900,10 @@
           "masks"
         ],
         "kind": "side",
-        "title": "Heal a picture",
+        "title": "Healing a picture",
         "what": "Proposed by A number that is not there. Punch holes in a picture and fill each with the mean of the neighbours that are there, again and again, until the holes close: masks, slices or roll, and a sum that skips. A button in the page makes a hole and watches it heal.",
         "done_when": "The post ships, the healing runs in the page, and it says what it taught narry.",
-        "owner": "Heal a picture with missing pixels",
+        "owner": "Healing a picture with missing pixels",
         "status": "done",
         "beside": "2",
         "post": "heal-a-picture",
@@ -2918,7 +2918,7 @@
         "status": "planned",
         "idea": {
           "on": "2026-12-25",
-          "from": "The post [Heal a picture](../devlog/heal-a-picture/)",
+          "from": "The post [Healing a picture](../devlog/heal-a-picture/)",
           "why": "In that post, a hole twice as wide takes four times as many turns to fill.",
           "good": "A race between methods is easy to follow, and the methods are the ones that large simulations use.",
           "bad": "The differences are in counts and times, so it is more a lesson than something to play with."
@@ -3405,7 +3405,7 @@
         ],
         "kind": "side",
         "title": "A photograph, eight by eight",
-        "what": "Every JPEG is cut in squares of 8 by 8, each written as a sum of 64 patterns of waves of cosines, the transform Ahmed, Natarajan and Rao published in 1974. The patterns, a square taken apart, and a slider for how much is thrown away, until the squares show. Beside it the same picture kept by the singular values of A picture in few numbers: which one wins, on a drawing and on a photograph. It takes in the quest A real photograph: the picture is a photograph of our own, read into an array of bytes with the shape (rows, columns, 3), and what the library lacked for it is written down.",
+        "what": "Every JPEG is cut in squares of 8 by 8, each written as a sum of 64 patterns of waves of cosines, the transform Ahmed, Natarajan and Rao published in 1974. The patterns, a square taken apart, and a slider for how much is thrown away, until the squares show. Beside it the same picture kept by the singular values of Decomposing a picture: which one wins, on a drawing and on a photograph. It takes in the quest A real photograph: the picture is a photograph of our own, read into an array of bytes with the shape (rows, columns, 3), and what the library lacked for it is written down.",
         "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
         "status": "planned",
         "idea": {

@@ -1,5 +1,5 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
-# Heal a picture
+# Healing a picture
 
 ## Point
 
