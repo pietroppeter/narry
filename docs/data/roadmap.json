@@ -2218,8 +2218,10 @@
           "gives": "An array saved as a picture, for a program that installs narry with nimble.",
           "what": "The release of what four agents new to narry were stopped by, made as the rules for a release say. Pietro publishes it. Nothing changes for Python, which gets the same version.",
           "done_when": "0.3.2 installs with nimble and with uv, lengi finds nothing, and the pages Effort and Weight have its row.",
-          "status": "started",
-          "owner": "Fix the gaps fresh agents met"
+          "status": "done",
+          "owner": "Fix the gaps fresh agents met",
+          "post": "narry-0-3",
+          "pr": 525
         }
       ]
     },

@@ -1,20 +1,20 @@
 {
  "about": "What each release of narry took on GitHub, in minutes. Written by tools/releases.nim, whose first comment says how. Times are UTC.",
- "read": "2026-12-31T06:01",
+ "read": "2027-01-01T23:44",
  "usual": {
   "site": {
-   "runs": 19,
+   "runs": 23,
    "wait": 3.2,
    "machines": 4.5
   },
   "library": {
-   "runs": 11,
-   "wait": 5.3,
-   "machines": 37.4
+   "runs": 7,
+   "wait": 9.2,
+   "machines": 39.6
   },
   "runs": 30,
-  "from": "2026-12-29T23:32:47Z",
-  "to": "2026-12-31T05:28:43Z"
+  "from": "2027-01-01T07:54:21Z",
+  "to": "2027-01-01T23:15:44Z"
  },
  "releases": [
   {
@@ -177,6 +177,32 @@
    "tag": {
     "wait": 11.3,
     "machines": 51.7,
+    "jobs": 14,
+    "workflows": [
+     "Python wheels",
+     "Ready-made libraries"
+    ],
+    "failed": [],
+    "wheels": 8,
+    "libraries": 5
+   }
+  },
+  {
+   "version": "0.3.2",
+   "pull": 525,
+   "files": 30,
+   "opened": "2027-01-01T21:28:16Z",
+   "merged": "2027-01-01T22:47:04Z",
+   "published": "2027-01-01T23:16:32Z",
+   "checks": {
+    "wait": 47.9,
+    "machines": 97.9,
+    "jobs": 32
+   },
+   "all_checks_machines": 216.2,
+   "tag": {
+    "wait": 17.6,
+    "machines": 49.5,
     "jobs": 14,
     "workflows": [
      "Python wheels",
