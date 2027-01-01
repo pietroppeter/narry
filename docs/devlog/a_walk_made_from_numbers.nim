@@ -56,7 +56,7 @@ for line in readFile(here / "targets.txt").strip.splitLines:
 doAssert kept == 130
 
 nbText: &"""
-On Freesound there is a lovely [walk in the snow](https://freesound.org/people/silentseason/sounds/410236/), two minutes long, by silentseason. Pietro asked if we can make it ourselves, and what it means to make a sound artificially.
+On Freesound there is a lovely [walk in the snow](https://freesound.org/people/silentseason/sounds/410236/), two minutes long, by silentseason. Pietro asked if we can make it ourselves, and what it means to make a sound artificially. We can: a program written with narry, our array library for Nim, makes it from random numbers and Fourier transforms.
 
 - **It means keeping a description and throwing the recording away.** We measure how the walk goes and write down {kept} numbers: they are the description. A program makes a new walk from those numbers and from chance, and never reads the recording.
 - **Yes, it can be done.** Ten seconds of the made walk are as far from the real one as two pieces of the real one are from each other: {one(far(2))} decibels against {one(among)}. That is a mean difference: the yardstick, explained below, compares how loud two sounds are in 28 ways.
@@ -64,7 +64,16 @@ On Freesound there is a lovely [walk in the snow](https://freesound.org/people/s
 - **An ear can still tell, sometimes.** Pietro listened to the first version. It sounded like the same snow, but he told real from made 8 times out of 10. The cracks gave it away, so we measured them better and made them again. [Can you tell?](#can-you-tell)
 - **What you get is not a copy.** Every made walk is new, can go on for ever, and can walk faster.
 
-The sound is computed with narry, our array library for Nim: it gives the random numbers, the Fourier transforms and the sorts. We measured the recording beforehand, with a program in Nim. The same Nim code, compiled to JavaScript, computes the made walks in your browser, which also plays them.
+This is what narry does for each thing you hear:
+
+| What you hear | What narry does |
+|---|---|
+| the wind | `randn` gives a random number for each sample, which is noise. `rfft` takes the noise apart into pitches, each is made as strong as in the real wind, and `irfft` puts them together |
+| the crush under a boot | `randomSample` scatters thousands of tiny clicks, which get the pitches of the crush in the same way. Then they swell and fade with each step |
+| when a step comes, and how loud it is | `randn` again, times how much the real steps differ from each other |
+| the cracks | `randomSample` says when there is one. Each is a few clicks that grow and fade with `exp` |
+
+To find the cracks in the recording, narry takes the loudness of each 2 thousandths of a second, `sort`s the 31 values around it and picks the middle one: a crack is what stands far above that. We measured the recording beforehand, with this same program. Its code, compiled to JavaScript, computes the made walks in your browser, which also plays them.
 
 Nothing plays until you press it.
 """

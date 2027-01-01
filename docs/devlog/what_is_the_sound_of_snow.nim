@@ -34,21 +34,25 @@ let
   there = ring(asarray([25.3, 25.9]))
 
 nbText: &"""
-Snow has more than one sound, and people have measured them with care: a Soviet physicist listened to steps, an American team put a microphone under water in a snow shower, a Japanese researcher closed a tube with snow and sent sound into it. This post reads their studies and does the sums again with narry, an array library for Nim.
+Snow has more than one sound, and people have measured them with care: a Soviet physicist listened to steps, an American team put a microphone under water in a snow shower, a Japanese researcher closed a tube with snow and sent sound into it. This post reads their studies, and computes with narry, our array library for Nim, what they measured: which pitches are in a step, how long a tiny bubble rings, and how much sound a layer of snow swallows. Then it makes some of these sounds, so that you can hear them.
 
 - **Cold snow squeaks, snow at zero does not.** A Soviet study found two peaks in the squeak, and the high one fades as it gets warmer. Two free recordings agree: at 0 °C the high part is {whole(-middle(1))} decibels under the low one, at −20 °C only {whole(-middle(0))}.
 - **The crunch is a crowd of tiny breaks.** One alone cannot be heard.
-- **A flake that lands on water rings like a bell**, about six times too high for us. The first figure of a paper of 1999 shows the pressure of two of them, and we turned it back into numbers. You can hear them, slowed down.
+- **A flake that lands on water rings like a bell**, because it leaves a tiny bubble of air under the surface. The pitch is about six times the highest we can hear. The first figure of a paper of 1999 shows the pressure of two of them, and we turned it back into numbers. You can hear them, slowed down.
 - **Fresh snow is a sound absorber**, at its best pitch as good as the foam of a studio. A formula made for such foams and wools comes close to what was measured in 1965 in 4 cm of new snow, and less close in 2 cm.
 
-Nothing plays until you press it. The arithmetic on sounds is in one file of Nim, `snow.nim`, written with narry's arrays, and the page shows most of it. It runs in different places:
+This is what narry does for each sound:
 
-| what | computed with | where and when |
-|---|---|---|
-| the six recordings, measured whole: figures 2 and 3, and the table between them | narry | once, before the post, by `study.nim` |
-| the pressure of the two flakes of 1987 | Python, NumPy | once, read off a printed figure by `read_trace.py` |
-| the numbers printed under the code, and the curves of figures 5, 7 and 8 | narry, compiled to C | when this page is built |
-| the sounds and the pictures that change when you press: figures 1, 4, 6 and 9 | narry, compiled to JavaScript | in your browser |
+| What you hear or see | What narry does |
+|---|---|
+| which pitches are in a step | `rfft` on all the short pieces of a recording in one call, and a matrix product, `∙`, to add up the pitches of a band |
+| a made step, squeaking or crunching | `randomSample` scatters clicks, and `irfft(rfft(x) * gain, n)` makes each pitch as strong as in a real step |
+| flakes that ring on water | a table with a row for each flake and a column for each moment: `sin` and `exp` of the whole table, then one `sum` |
+| why a bubble rings, and how long | complex numbers, for many sizes of bubble at once |
+| what a layer of snow swallows | one formula with complex numbers, for all the pitches at once |
+| a walk heard from under the snow | `irfft(rfft(x) * gain, n)` again: each pitch is weaker the deeper you are |
+
+The arithmetic is in one file of Nim, `snow.nim`, and the page shows most of it. [Near the end](#is-it-right) is where and when each part ran. Nothing plays until you press it.
 """
 
 nbText: """
@@ -322,6 +326,15 @@ He also tells that at about −60 °C, in Antarctica, Scott heard the squeak of 
 | **Measured here** | the six recordings, the Q of the two flakes |
 | **Theory, computed here** | the bubble's curve, what a layer keeps |
 | **Made up** | the shape of a step, the temperatures between −20 and 0 °C, the sizes of the bubbles in the snowfall |
+
+The program runs in different places:
+
+| what | computed with | where and when |
+|---|---|---|
+| the six recordings, measured whole: figures 2 and 3, and the table between them | narry | once, before the post, by `study.nim` |
+| the pressure of the two flakes of 1987 | Python, NumPy | once, read off a printed figure by `read_trace.py` |
+| the numbers printed under the code, and the curves of figures 5, 7 and 8 | narry, compiled to C | when this page is built |
+| the sounds and the pictures that change when you press: figures 1, 4, 6 and 9 | narry, compiled to JavaScript | in your browser |
 
 The recordings are the copies that Freesound plays, which are compressed. `check.nim` tries each piece of the code on a sound whose answer is known: a pure tone, noise with a given colour, a bubble of a millimetre, a ringing with a given Q. It runs when this page is built, and was run on the three targets that narry compiles for, C and JavaScript with Nim 2, today's Nim compiler, and Nimony, a new compiler being written for the language:
 """

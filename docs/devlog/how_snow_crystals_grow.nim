@@ -114,13 +114,14 @@ nbText: """
   **sticking particles** (a wandering particle freezes where it touches), **Reiter's model** (2005: water moves
   through the air and piles up at the edge) and **Gravner and Griffeath's** (2008: vapour, a thin wet film and ice,
   with seven numbers to set).
+- **In Packard's model, one line of narry is the whole step.** In `freezes(r)[neighbours(ice)]`, `neighbours(ice)` counts the icy neighbours of every tile at once. `freezes(r)` is a small table, made from the rule `r`, that says for each count whether the tile freezes. The counts between the
+  brackets look up the answer for every tile.
 - Every crystal in this page was grown by narry. Four figures answer when pressed. In the first you see which tiles are
   neighbours. In the others you can pick Packard's rule, run Reiter's model a step at a time with noise in the air, and
   grow Gravner and Griffeath's crystals with more or less vapour.
 - None of these models explains a real snowflake yet. Gravner and Griffeath say so of theirs, and the last sections say
   what is still missing.
-- What it taught narry: one line of narry (`table[positions]`) is a whole cellular automaton, a grid where every tile follows
-  the same rule; a step made of whole-array operations, such as `roll` (move every tile) and `where` (choose tile
+- What it taught narry: a step made of whole-array operations, such as `roll` (move every tile) and `where` (choose tile
   by tile), costs about a hundred passes over the floor, where a loop written by hand could do with a few; and the
   timing found that narry's plain loops, when compiled to JavaScript (measured on Node), had become six times slower a
   few hours before, without anybody noticing.
