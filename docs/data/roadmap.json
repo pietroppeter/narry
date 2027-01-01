@@ -2166,6 +2166,21 @@
           "done_when": "Pietro has gone through the side quests, what he found is corrected, and a post says what was unclear, what was changed, and how to see the same mistakes earlier.",
           "status": "started",
           "owner": "Review side quest titles and images"
+        },
+        {
+          "id": "round-corners",
+          "needs": [
+            "look-page"
+          ],
+          "kind": "look",
+          "title": "Round corners, and orange for the look",
+          "gives": "Small tiles with the corners of the logo, cards with corners of 6 pixels, and a kind of its own for work on the look.",
+          "what": "Pietro asked for rounder corners, first on the tile of a slider, then on the squares of the roadmap and on the cards (1 January 2027). The rule is on the page The look. He also asked that work on the look be a kind of its own, so there is the kind look, in orange, and three older posts moved to it (decision 0144).",
+          "done_when": "Every small tile and every card takes its corners from one of two values, The look says which, every tile of an open phase has a row, and the kind look is in the devlog and on the roadmap.",
+          "status": "done",
+          "post": "round-corners-and-an-orange-kind",
+          "pr": 504,
+          "owner": "Improve the look of the site"
         }
       ]
     },

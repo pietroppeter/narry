@@ -165,8 +165,8 @@ func lookCss*(l: Look): string =
     &"--warning: {l.warning}; --success: {l.success}; --lift: {l.lift};"
 
 const tokens =
-  "html {\n" & lookCss(light) & "\n" & tokensCss() & "--pink: #EE82B2; --orange: #E8590C; --code-share: 60%; --glow: 0; color-scheme: light; }\n" &
-  "html[data-look=\"dark\"] {\n" & lookCss(dark) & "\n--pink: #FF86B8; --orange: #FF7733; --code-share: 85%; --glow: 1; color-scheme: dark; }\n"
+  "html {\n" & lookCss(light) & "\n" & tokensCss() & "--pink: #EE82B2; --orange: #E8590C; --teal: #00A3AC; --code-share: 60%; --glow: 0; color-scheme: light; }\n" &
+  "html[data-look=\"dark\"] {\n" & lookCss(dark) & "\n--pink: #FF86B8; --orange: #FF7733; --teal: #45E6D6; --code-share: 85%; --glow: 1; color-scheme: dark; }\n"
 
 # --------------------------------------------------------------------------------------- the marks
 
@@ -267,7 +267,7 @@ html[data-look="dark"] .tool.look { --icon: var(--sun-mark); }
 .kind.side, .kind-tile.side, .mosaic i.side, .phase-kinds i.side, .posts i.side, .note.post.side { --kind: var(--warning); }            /* a side quest */
 .kind.release, .kind-tile.release, .mosaic i.release, .phase-kinds i.release, .posts i.release, .note.post.release { --kind: var(--ink); }          /* a version: the only tag that is full */
 .kind.performance, .kind-tile.performance, .mosaic i.performance, .phase-kinds i.performance, .posts i.performance, .note.post.performance { --kind: color-mix(in oklab, var(--primary) 45%, var(--warning)); }  /* how fast, and why: between the purple and the gold */
-.kind.tooling, .kind-tile.tooling, .mosaic i.tooling, .phase-kinds i.tooling, .posts i.tooling, .note.post.tooling { --kind: var(--success); }      /* what the work stands on; plan stays grey until there is a plan post */
+.kind.tooling, .kind-tile.tooling, .mosaic i.tooling, .phase-kinds i.tooling, .posts i.tooling, .note.post.tooling { --kind: var(--teal); }      /* what the work stands on, in a teal that is no role of the look: green is only for what is done or right (decision 0144); plan stays grey until there is a plan post */
 .kind.prose, .kind-tile.prose, .mosaic i.prose, .phase-kinds i.prose, .posts i.prose, .note.post.prose { --kind: var(--pink); }      /* how the rest is told; a colour that is no role of the look (decision 0143) */
 .kind.look, .kind-tile.look, .mosaic i.look, .phase-kinds i.look, .posts i.look, .note.post.look { --kind: var(--orange); }      /* how the pages look; the other colour that is no role (decision 0144) */
 .kind { display: inline-flex; align-items: center; gap: .4em; padding: .1rem .5rem; white-space: nowrap; vertical-align: .05em;

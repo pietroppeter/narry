@@ -70,8 +70,8 @@ block:
   let t = tabella(rows & days & @[total], rownameCol = "what", groupnameCol = "group"):
     optHorizontalPadding 0.3
     tabOptions(columnLabelsFontSize = "70%")
-    colsWidth {"what": "21%", "all": "7%", "research": "14%", "plan": "7%", "build": "9%", "tooling": "7%", "performance": "7%", "prose": "9%", "look": "7%", "side": "7%", "release": "5%"}
-    colsLabel {"tooling": "tool", "performance": "perf", "release": "rel."}
+    colsWidth {"what": "19%", "all": "10%", "research": "9%", "plan": "8%", "build": "9%", "tooling": "8%", "performance": "8%", "prose": "9%", "look": "7%", "side": "7%", "release": "6%"}
+    colsLabel {"research": "res.", "tooling": "tool", "performance": "perf", "release": "rel."}
     fmtMarkdown "what"
     subZero zeroText = "·"
     optCssTheme()
