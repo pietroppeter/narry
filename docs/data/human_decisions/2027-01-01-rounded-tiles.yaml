@@ -56,3 +56,21 @@
   weight: own
   record: "0144"
   source: 15LPDhsCNeiHV3GKoEUZtk
+- at: 2027-01-01 20:18
+  phase: 7
+  about: look
+  context: "Teal for tools had been online since the afternoon. Among the squares of the roadmap it was close to the blue of research."
+  decision: "Green again for tools: teal is too easy to confuse with the blue of research."
+  kind: steer
+  weight: own
+  reverses: "teal for tools, his idea of the same day"
+  record: "0148"
+  source: YCq11oKi6kGgX12SByPFet
+- at: 2027-01-01 20:22
+  phase: 7
+  about: look
+  context: "The legend of the kinds of work began with research, plan, build and tooling, the first four there were. Each later kind was added after them."
+  decision: "Research and build come first, because their colours are in the logo, then side quests and tooling. Plan goes near the end, before release."
+  kind: design
+  weight: own
+  source: W78Wrj78eK2o353QPB4ypt

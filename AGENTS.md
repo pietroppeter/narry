@@ -1186,7 +1186,7 @@ nbSave
 - The look is Tessere, the tiles of a mosaic (`docs/theme.nim`; decision 0010), in two modes,
   light and dark, from six colour tokens per mode: paper (marble), ink (basalt), primary
   (porphyry purple: the reference, and what is being built now), secondary (blue glass:
-  narry, Nim, links), warning (gold leaf, never text), success (malachite: done). Three more are only for kinds: `--pink` for `prose`, `--orange` for `look`, `--teal` for `tooling`, so that green says only that something is done or right. Do not add a fourth: in a small square it could not be told from the others. A photograph takes its greys from `--photo-dark` and `--photo-light`,
+  narry, Nim, links), warning (gold leaf, never text), success (malachite: done). Two more are only for kinds: `--pink` for `prose`, `--orange` for `look`. `tooling` is green: teal was tried, and was too easy to take for the blue of `research` (decision 0148). Do not add a third: in a small square it could not be told from the others. A photograph takes its greys from `--photo-dark` and `--photo-light`,
   the same in both modes, so that light stays light. The purple tile of the mark is **Tesserina** (Pietro, 31 December 2026), narry's small mascot:
   purple at home with the other three, yellow, the colour of side quests, while away on one (the film of *Side quests in clay*). Check a new block in both modes and at
   390px wide.

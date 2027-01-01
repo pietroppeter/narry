@@ -1,5 +1,5 @@
 # How far apart the colours of the kinds of post are, in light and in dark: python3 distances.py > colours.json
-# The colours are those of docs/theme.nim on 1 January 2027, with tooling still in green. A distance is measured in OKLab, a space of colours made so that
+# The colours are those of docs/theme.nim on 1 January 2027, with tooling in green. A distance is measured in OKLab, a space of colours made so that
 # equal distances look about equally large to an eye: 0 is the same colour, 1 is from black to white.
 import json, math
 
@@ -12,7 +12,7 @@ CANDIDATES = {
     "indigo": {"light": "#6558E8", "dark": "#8C83FF"}, "red": {"light": "#C4202B", "dark": "#FF5A4F"},
 }
 GROUND = {"light": "#FFFFFF", "dark": "#25262D"}  # what the squares lie on
-TEAL = {"light": "#00A3AC", "dark": "#45E6D6"}  # what tooling became
+TEAL = {"light": "#00A3AC", "dark": "#45E6D6"}  # what tooling was for an afternoon
 TEXT = {"light": "#1F2024", "dark": "#ECEAE4"}
 
 

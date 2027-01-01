@@ -322,8 +322,8 @@ func kindTag*(kind: string): string =
   ## sentence, as `status`.
   &"""<span class="kind {kind}">{kind}</span>"""
 
-const postCodes* = [("research", "research"), ("plan", "plan"), ("build", "build"), ("tooling", "tool"),
-  ("performance", "perf"), ("prose", "prose"), ("look", "look"), ("side", "side"), ("release", "release")]
+const postCodes* = [("research", "research"), ("build", "build"), ("side", "side"), ("tooling", "tool"),
+  ("performance", "perf"), ("prose", "prose"), ("look", "look"), ("plan", "plan"), ("release", "release")]
   ## Each kind of post and its code, the word before the dot in a post's number (`perf.3`; decision 0098).
 
 func kindCode*(kind: string): string =
@@ -950,7 +950,9 @@ template nbPipeline*(tstages: openArray[(string, Status, string)], label = "", k
 
 # ---------------------------------------------------------------------------------------- phases
 
-const postKinds* = ["research", "plan", "build", "tooling", "performance", "prose", "look", "side", "release"]
+const postKinds* = ["research", "build", "side", "tooling", "performance", "prose", "look", "plan", "release"]
+  ## The order of every legend (Pietro, 1 January 2027): research and build first, whose colours are in the
+  ## logo, then side quests and tooling; plan and release last. `postCodes` and `kindMeanings` keep the same order.
   ## `side` is a side quest (the page Side quests has the guidelines)
 
 type PhaseTile* = object
@@ -1179,11 +1181,14 @@ newNbBlock(NbKinds):
   toHtml:
     &"""{blk.inputs}<ul class="kinds" aria-label="The kinds of post">{blk.items}</ul>"""
 
-const kindMeanings* = [("research", "what exists, and what it teaches"), ("plan", "what comes next"),
-  ("build", "a piece of the library"), ("tooling", "what the work stands on"),
+const kindMeanings* = [("research", "what exists, and what it teaches"), ("build", "a piece of the library"),
+  ("side", "a side quest"), ("tooling", "what the work stands on"),
   ("performance", "how fast it is, and why"), ("prose", "how it is told, made better"), ("look", "how it looks, made better"),
-  ("side", "a side quest"), ("release", "a version to install")]
+  ("plan", "what comes next"), ("release", "a version to install")]
   ## The kinds a post can have (`postKinds`), each with what it means, in a few words.
+
+static:
+  for i, k in postKinds: doAssert postCodes[i][0] == k and kindMeanings[i][0] == k, "the kinds of post have one order: " & k
 
 template nbKinds*() =
   ## The legend of the kinds of post: each code as a tag, with what it means.
