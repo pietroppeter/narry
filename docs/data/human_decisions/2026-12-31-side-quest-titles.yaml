@@ -33,3 +33,10 @@
   decision: "Yes to the damaged picture with the healed one."
   kind: review
   weight: ok
+- at: 2027-01-01 07:13
+  phase: 7
+  about: side quests
+  context: "On the page Side quests the quests had no number, while the devlog shows each post's number as a tag."
+  decision: "The page shows the number of each side quest."
+  kind: steer
+  weight: own
