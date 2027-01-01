@@ -20,7 +20,7 @@ echo linspace(0.0, 1.0, 5)
 # ---- tables
 echo eye(3, dtype = dtInt64)
 echo tril(ones([3, 3], dtInt64))
-let grid = meshgrid([arange(4), arange(3)])
+let grid = meshgrid(arange(4), arange(3))
 echo grid[0]
 echo grid[1]
 

@@ -2,7 +2,10 @@
 ## site's (`sitePages` in docs/pages.nim).
 ##
 ##   nim r tools/readme.nim            # checks; an `ERROR` line per problem, and a summary last
-##   nim r tools/readme.nim --update   # writes the version, what the example prints and the list of pages; read the diff
+##   nim r tools/readme.nim --update   # writes the version, what the example prints, the list of pages and the copy; read the diff
+##
+## It also keeps src/README.md the same: nimble installs what is in `src/`, and somebody who looks for a README in the installed
+## package should find one.
 ##
 ## What it cannot see is whether the words are still true: that is read at every release (AGENTS.md, *Steps*).
 import std/[os, osproc, strutils]
@@ -12,6 +15,7 @@ import ../src/narry/version
 const
   root = currentSourcePath().parentDir.parentDir
   readme = root / "README.md"
+  packaged = root / "src" / "README.md"
   opens = "from docs/pages.nim -->\n"
   closes = "<!-- /pages -->"
   versionBefore = "The last release is **"
@@ -58,6 +62,11 @@ hold "the version is not " & narryVersion, text.between(versionBefore, "**"), na
 let code = text.between("```nim\n", "```\n")
 hold "the example prints something else", text.between("```text\n", "```\n", code.b), printed(text[code])
 hold "the list of pages is not the site's", text.between(opens, closes), pageList()
-if update: writeFile(readme, text)
+if update:
+  writeFile(readme, text)
+  writeFile(packaged, text)
+elif not fileExists(packaged) or readFile(packaged) != text:
+  inc problems
+  echo "ERROR src/README.md is not README.md (nim r tools/readme.nim --update writes it)"
 echo "README.md: the version, an example and ", sitePages.len, " pages, ", problems, " problems"
 quit(if problems > 0: 1 else: 0)

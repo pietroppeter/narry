@@ -54,6 +54,7 @@ var installed = ""
 for kind, path in walkDir(nimbleDir / "pkgs2"):
   if kind == pcDir and path.extractFilename.startsWith("narry-"): installed = path
 if installed.len == 0: quit "ERROR nimble installed no narry", 1
+if not fileExists(installed / "README.md"): quit "ERROR the installed package has no README.md", 1
 
 let user = work / "user"
 createDir user / "tools"
