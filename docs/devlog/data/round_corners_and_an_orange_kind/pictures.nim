@@ -48,13 +48,13 @@ proc kindsPicture*(colours: JsonNode): string =
   picture(330, 244, "Rows of small squares in the colours of the kinds of post, with orange, teal, indigo or red among them, on a light and on a dark ground", parts)
 
 proc toolsPicture*(colours: JsonNode): string =
-  ## For each mode, a row of squares with tooling in green and one with tooling in teal.
+  ## For each mode, a row of squares with tooling in green, one in teal and one in lime.
   const row = ["plan", "research", "tooling", "build", "tooling", "performance", "tooling", "prose", "look", "tooling", "side", "research", "tooling", "tooling"]
   var parts = ""
   var y = 0.0
   for mode in ["light", "dark"]:
     let c = colours[mode]
-    parts.add box(0, y, 330, 68, 6, "fill=\"" & c["ground"].getStr & "\"")
+    parts.add box(0, y, 330, 93, 6, "fill=\"" & c["ground"].getStr & "\"")
     var line = y + 14
     for name, tools in c["tools"]:
       parts.add words(12, line + 11, name, c["text"].getStr)
@@ -65,5 +65,5 @@ proc toolsPicture*(colours: JsonNode): string =
           else: c["kinds"][kind].getStr
         parts.add box(76.0 + 16.0 * float(i), line, 13, 13, 13 * 1.6 / 12, "fill=\"" & colour & "\"")
       line += 25
-    y += 76
-  picture(330, 144, "Rows of small squares in the colours of the kinds of post, with tooling in green and in teal, on a light and on a dark ground", parts)
+    y += 101
+  picture(330, 194, "Rows of small squares in the colours of the kinds of post, with tooling in green, in teal and in lime, on a light and on a dark ground", parts)

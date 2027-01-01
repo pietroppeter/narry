@@ -64,7 +64,6 @@
   kind: steer
   weight: own
   reverses: "teal for tools, his idea of the same day"
-  record: "0148"
   source: YCq11oKi6kGgX12SByPFet
 - at: 2027-01-01 20:22
   phase: 7
@@ -74,3 +73,13 @@
   kind: design
   weight: own
   source: W78Wrj78eK2o353QPB4ypt
+- at: 2027-01-01 20:25
+  phase: 7
+  about: look
+  context: "A minute after asking for green again, he asked for a colour that would complete the palette. Green, lime, indigo and dark brown were shown on the roadmap, then lime on the tags and the cards."
+  decision: "Lime for tools, and not brown. The new order of the kinds goes online with it."
+  kind: design
+  weight: chose
+  reverses: "green again for tools, his word of seven minutes before"
+  record: "0148"
+  source: DfRMC7UgvCM2uyw8SegSTy

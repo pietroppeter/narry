@@ -1,5 +1,5 @@
 {
- "about": "The colours of the kinds of post on 1 January 2027, the four tried for the kind look, and for each of the four the nearest kind; then green and teal for tooling, with the nearest kind for most eyes and for eyes that lack the cones for green. Written by distances.py.",
+ "about": "The colours of the kinds of post on 1 January 2027, the four tried for the kind look, and for each of the four the nearest kind; then green, teal and lime for tooling, with the nearest kind for most eyes and for eyes that lack the cones for green. Written by distances.py.",
  "light": {
   "ground": "#FFFFFF",
   "text": "#1F2024",
@@ -52,6 +52,13 @@
     "distance": 0.1378,
     "nearest without green": "plan",
     "distance without green": 0.0909
+   },
+   "lime": {
+    "colour": "#86A800",
+    "nearest": "side",
+    "distance": 0.1254,
+    "nearest without green": "look",
+    "distance without green": 0.0263
    }
   }
  },
@@ -107,6 +114,13 @@
     "distance": 0.1126,
     "nearest without green": "prose",
     "distance without green": 0.0655
+   },
+   "lime": {
+    "colour": "#A8D930",
+    "nearest": "side",
+    "distance": 0.1113,
+    "nearest without green": "side",
+    "distance without green": 0.0169
    }
   }
  }

@@ -8,7 +8,7 @@ did:
 
 ## Point
 
-Four changes to the site of narry on 1 January 2027. Small tiles have the corners of the tiles in the logo, and cards have corners of 6 pixels. Every tile of an open phase on the roadmap has a row. Work on how the pages look is a kind of its own, `look`, in orange. Work on tools was teal for an afternoon and is green again. The library is unchanged.
+Four changes to the site of narry on 1 January 2027. Small tiles have the corners of the tiles in the logo, and cards have corners of 6 pixels. Every tile of an open phase on the roadmap has a row. Work on how the pages look is a kind of its own, `look`, in orange. Work on tools is lime: it was green, then teal for an afternoon. The library is unchanged.
 
 ## Facts
 
@@ -17,7 +17,7 @@ Four changes to the site of narry on 1 January 2027. Small tiles have the corner
 - Five finished steps of the roadmap had made a page and no post, so they had no row, and their tiles stayed at the top of an open phase. They now name their `page` in `roadmap.json`. A finished step with neither stops the build.
 - For `look`, orange, teal, indigo and red were tried in squares of 13 pixels. Distance to the nearest kind, in OKLab (0 is the same colour, 1 is black to white, larger is better), light page then dark page: orange 0.12 and 0.14, teal 0.11 and 0.07, indigo 0.16 and 0.13, red 0.17 and 0.14. Teal was too close to the green of tooling. By eye, indigo looked like research or build, red like a failure.
 - Three posts changed number, and kept their address: tool.3 is look.1, tool.18 is look.2, tool.20 is look.3.
-- Pietro suggested teal for `tooling`, because green also marks what is done or right. For eyes that lack the cones for green, the nearest kind on a dark page was at 0.01 with green and at 0.07 with teal. For other eyes, on a dark page, it was at 0.13 with green and at 0.11 with teal. Online, Pietro found teal too easy to confuse with the blue of research, and tooling went back to green (decision 0148).
+- Pietro suggested teal for `tooling`, because green also marks what is done or right. For eyes that lack the cones for green, the nearest kind on a dark page was at 0.01 with green and at 0.07 with teal. For other eyes, on a dark page, it was at 0.13 with green and at 0.11 with teal. Online, Pietro found teal too easy to confuse with the blue of research, and chose lime, between gold and green, after seeing green, lime, indigo and brown on the whole roadmap (decision 0148). Lime is no better than green for eyes that lack those cones: 0.03 and 0.02.
 
 ## Terms
 
