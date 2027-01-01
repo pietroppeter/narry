@@ -4,7 +4,7 @@ import std/[json, os, strformat, strutils]
 import nimib
 import narry
 import ../blocks
-import data/how_snow_crystals_grow/[hexgrid, packard, sticking, reiter, gravner_griffeath, recipes, picture, nakaya, check, floors]
+import data/how_snow_crystals_grow/[hexgrid, packard, sticking, reiter, gravner_griffeath, recipes, picture, nakaya, check, floors, weather]
 
 nbInit
 nb.usePost()
@@ -22,6 +22,9 @@ proc frozenAt(tiles: int): int =
   r.steps
 
 let firstRing = frozenAt(7)
+
+# the seed that the page shows is the one the weather is drawn from
+doAssert toFloats(randomState(seedOf("narry")).uniform(0.36, 0.6, [kinds])) == weatherOf("narry").vapour
 
 proc crystal(name: string): Stored =
   ## A crystal that grow.nim grew, read from its file.
@@ -116,9 +119,11 @@ nbText: """
   with seven numbers to set).
 - **In Packard's model, one line of narry is the whole step.** In `freezes(r)[neighbours(ice)]`, `neighbours(ice)` counts the icy neighbours of every tile at once. `freezes(r)` is a small table, made from the rule `r`, that says for each count whether the tile freezes. The counts between the
   brackets look up the answer for every tile.
-- Every crystal in this page was grown by narry. Four figures answer when pressed. In the first you see which tiles are
-  neighbours. In the others you can pick Packard's rule, run Reiter's model a step at a time with noise in the air, and
-  grow Gravner and Griffeath's crystals with more or less vapour.
+- Every crystal in this page was grown by narry. Five figures answer when pressed. In the first you see which tiles are
+  neighbours. In the others you can pick Packard's rule, watch the water move in Reiter's model, with noise in the air if you like, grow
+  the crystal of a text, and grow Gravner and Griffeath's crystals with more or less vapour.
+- **The crystal that [grows from your text](#from-a-text-to-a-crystal)** on the home page is Reiter's model. The text becomes a seed, the seed draws twelve kinds of weather, and the crystal
+  meets them one after the other.
 - None of these models explains a real snowflake yet. Gravner and Griffeath say so of theirs, and the last sections say
   what is still missing.
 - What it taught narry: a step made of whole-array operations, such as `roll` (move every tile) and `where` (choose tile
@@ -412,16 +417,16 @@ nbSvg firstSteps(), "Every tile shows its water. Dark is ice: 1 or more. Pale ar
 
 nbText: &"""
 At the first step the six tiles around the ice are receptive. Each keeps its water, gets a little from outside
-the plane (γ), and receives a twelfth of the water of each neighbour in free air. So they fill, the same amount
-each at every step, and at step {firstRing} all six pass 1 together and freeze. Then the twelve tiles around them
+the plane (γ), and receives a twelfth of the water of each neighbour in free air (a tile of air gives away half of its water, shared among six). So they fill, all six
+by the same amount, and at step {firstRing} all six pass 1 together and freeze. Then the twelve tiles around them
 are receptive, and it starts again. Without anything else, the model is perfectly even: the six directions always
 hold the same numbers, and the crystal has the same six sides for ever.
 
 ### What noise does
 
 Real air is not that even. So add noise: at every step, each tile of free air tosses a coin, and its water goes
-up by a share σ or down by the same share. This is the nudge of Gravner and Griffeath's model (the next one),
-tried here on Reiter's because it has one number in each tile. We did not find it in what we read of Reiter's
+up by a share σ or down by the same share. Gravner and Griffeath's model, the next one, can have such a noise. It is
+tried here on Reiter's model, which has only one number in each tile, so that its effect can be read on a small floor. We did not find it in what we read of Reiter's
 model: here it is our addition. In the code of the step above it is `if r.sigma > 0` and the two lines under it.
 
 The same small floor {later} steps after the start, without noise and with σ = {noisy}:
@@ -432,10 +437,10 @@ nbSvg withNoise(), "Above, without noise: the numbers are the same in the six di
 nbText: """
 A tile that freezes early is not a small difference that stays small. It makes its own neighbours receptive
 early, they take water from the air around them, and the air beside its slower twins has less left. So a lucky
-tile grows into a longer arm. Try it: a step at a time, with more or less noise, and with other coins.
+tile grows into a longer arm. Try it: let it play, or go a step at a time, with more or less noise and with other coins.
 """
 
-nbInteractive("small", floorSvg([("", waterTiles(after(0)))], 36, 4, "A small floor of Reiter's model at the start"), "One step, or five, of Reiter's model on the small floor, with the water of every tile. Choose the noise, and toss other coins to see another crystal with the same noise. The same narry code as above runs in your browser.")
+nbInteractive("small", floorSvg([("", waterTiles(after(0)))], 36, 4, "A small floor of Reiter's model at the start"), "**Reiter's model at work.** Press *play*, and at each step every tile of free air keeps half of its water and gives the other half to its six neighbours, a twelfth of the whole to each. The pale tiles beside the ice only receive, so they fill up, and freeze at 1. Choose the noise, and toss other coins to see another crystal with the same noise. The same narry code as above runs in your browser.")
 
 nbText: """
 On a big floor the same thing happens to whole arms. Six crystals with the numbers of the first picture of this
@@ -455,6 +460,38 @@ page shows the same noisy crystals every time it is built.
 
 **References**: the noise is step (iv) of J. Gravner and D. Griffeath, *Modeling snow crystal growth II*, Physica D
 237, 2008: the vapour of every site becomes (1 + σ) or (1 − σ) times what it was, each with probability one half.
+"""
+
+nbText: &"""
+### From a text to a crystal
+
+The [home page](../../) of this site and the post [narry 0.1](../narry-0-1/) have an app that grows a snow crystal from any text, such as a name. It is Reiter's model again, with one change of ours: the weather changes while the crystal grows. In the crystals above, `beta` and `gamma`
+stay the same from the first step to the last. In the app there are {kinds} kinds of weather, each with its own `beta` and `gamma`. `beta` is how damp the air is at the edge of the floor: when it changes, the new air spreads inwards step by step, as all the water does. `gamma` is the extra water that the ice and the tiles beside it get at each step.
+
+The text has no other part in it than to choose these {2 * kinds} numbers:
+
+1. **The text becomes one whole number.** Letter by letter, the number so far is multiplied by 31 and the code of the letter is added. Only the remainder after a division by 1,000,003 is kept. So *narry* becomes {seedOf("narry")}.
+2. **The number is a seed.** narry's `randomState` starts from it and draws the {2 * kinds} numbers at random. From the same seed it always draws the same ones.
+3. **The crystal meets one kind of weather after the other.** The way from the middle to where the crystal stops is 54 tiles, so each kind lasts while the tips grow by 54/12 = 4.5 tiles, four or five in turn. What the weather does to the ice is as in the table of nine crystals above: with little extra water the crystal grows thin branches, with a lot it fills in. The older parts go on growing too, so a part of the crystal does not show one kind of weather alone.
+""" & codeOf("../narry_0_1/flake.nim", "weatherOf")
+
+nbInteractive("weather", weatherDrawing(grown("narry"), "The crystal of the text narry, over the twelve rings of its weather, and the numbers of each"), &"""
+**The weather of a text.** Each ring is one kind of weather, and its colour is stronger when the air is damper. The crystal meets it when its tips are in that ring, which has a yellow outline while the crystal grows. Under the crystal are the {2 * kinds} numbers, from the middle ring to the outermost. *Change one letter* takes the next letter of the alphabet for the last one.
+""")
+
+nbText: """
+The weather is the same for the whole floor, so all six arms meet the same changes at the same time, and stay alike. That is also how people explain the six like arms of a real snowflake, which falls through changing air.
+
+Another letter does not change the crystal a little. It gives another seed, and with it all the numbers are others. Here *narry* and *narrz* have seeds that differ by one. A generator of random numbers is made so that even such seeds lead to unrelated numbers, so the two weathers have nothing in common:
+""" & codeOf("weather.nim", "twoTexts")
+
+nbSvg twoTexts("narry", "narrz"), "The crystals of two texts that differ in one letter, each over the rings of its weather."
+
+nbHowMade """
+The app is in the post [narry 0.1](../narry-0-1/#a-snowflake-line-by-line), which explains its code line by line. The crystal here comes from the same file, `flake.nim`, on a floor of 121 by 121 tiles. The rings and the numbers are drawn by `weather.nim`, written for this page:
+""" & codeOf("weather.nim", "kindOf", "rings", "weatherDrawing") & """
+
+**References**: the model is Reiter's. To change the weather on the way out, and to draw it from a text, is our addition.
 """
 
 nbText: """

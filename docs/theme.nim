@@ -984,6 +984,11 @@ svg.snow { display: block; width: 100%; max-width: 560px; height: auto; margin: 
 .snow-air2 { stroke: color-mix(in oklab, var(--photo-light) 14%, var(--photo-dark)); }
 .snow-air3 { stroke: color-mix(in oklab, var(--photo-light) 21%, var(--photo-dark)); }
 .snow-air4 { stroke: color-mix(in oklab, var(--photo-light) 28%, var(--photo-dark)); }
+.snow-damp { fill: var(--secondary); }              /* a kind of weather: the damper, the stronger (its fill-opacity) */
+.snow-now { fill: none; stroke: var(--warning); stroke-width: 2; }
+.snow-here { fill: var(--warning-soft); }
+.snow-extra { fill: var(--neutral-6); }
+.snow .snow-name { font-weight: 600; }
 .snow text { fill: var(--ink); font: 500 11px var(--display); }
 .snow.chart .band { fill: var(--secondary-soft); }
 .snow.chart .band.other { fill: var(--primary-soft); }
@@ -1003,6 +1008,9 @@ svg.floor { display: block; width: 100%; max-width: 480px; height: auto; margin:
 .floor .tile-ice polygon { fill: var(--secondary); stroke: var(--secondary); }
 .floor .tile-ice text { fill: var(--paper); font-weight: 600; }
 .floor .tile-ghost polygon { stroke-dasharray: 3 2; }
+.floor .tile-drops { fill: var(--secondary); stroke: var(--paper); stroke-width: .6; pointer-events: none; }
+.floor .tile text { transition: opacity .2s; }
+.app-flowing .tile text { opacity: .35; }
 .floor .floor-title { fill: var(--ink); font: 600 12px var(--display); }
 .app[data-app="floor"] .tile { cursor: pointer; }
 .floor-switch { justify-content: center; }
