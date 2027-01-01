@@ -1,5 +1,6 @@
 // Checks that Bubble Star works on the built pages of the site, in Chromium at a phone's size: it opens and closes from the header, looks as
 // the icons beside it, takes a comment, exports it with the section's number, and brings along a comment written before it had a repository.
+// The pages load the script from Bubble Star's own site, so this checks the one that is online, and needs the network.
 // Every button of it is tested in its own repository. In JavaScript, because it works a browser through Playwright.
 //   node tools/bubble.mjs [FOLDER FOR PICTURES]
 import { createRequire } from 'node:module';
@@ -30,7 +31,7 @@ async function check([file, source], colorScheme) {
   assert.equal(await page.isVisible('.bs-bar'), false, where + ': closed, nothing floats');
   let c = await colours(); assert.equal(c.line, c.beside, where + ': as grey as the icon beside it'); assert.equal(c.inside, 'none');
   await page.tap(button);
-  assert.ok((await page.getAttribute('.bs-help a', 'href')).endsWith('index.html'), where + ': the window leads to the page that explains it');
+  assert.ok((await page.getAttribute('.bs-help .bs-actions a', 'href')).endsWith('index.html'), where + ': the window leads to the page that explains it');
   await page.tap('.bs-help .bs-save');
   c = await colours(); assert.equal(c.inside, c.purple, where + ': purple while a review is open'); assert.equal(c.behind, 'rgba(0, 0, 0, 0)', 'and no square behind it');
   if (shots) await page.screenshot({ path: path.join(shots, file.replaceAll('/', '-') + '-' + colorScheme + '.png') });

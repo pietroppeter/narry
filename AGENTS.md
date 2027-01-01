@@ -1195,7 +1195,7 @@ nbSave
 - **A figure takes its controls from `docs/figures/controls.nim`** and never draws its own: `slider` (with `marks`, the small buttons that hang from the values they name, and `steps` for − and +), `sliderLine` where there are several,
   `choice` for one of several, `switchButton` for a part that is there or not, `playName` for *▶ play* and *■ stop*. A plain button starts something. If its name still says what is shown after it was pressed, it is a choice. What a second figure needs moves to
   `docs/figures/`, out of the folder of the post that had it first. After a change there, `node docs/devlog/data/one_slider_for_every_figure/browser.mjs press docs` presses every control of the built site (a minute).
-- No remote assets: fonts, scripts and styles are in `docs/assets/`. A file there that changes with the site is linked with `assetHref(name, page, content)`, whose address changes with the content: a phone had put yesterday's `site.css` under a new page (31 December 2026). Only films and GIFs come from elsewhere, from narry-media, and Plausible's script and dashboard (below). `-d:singleFile` inlines
+- No remote assets: fonts, scripts and styles are in `docs/assets/`. A file there that changes with the site is linked with `assetHref(name, page, content)`, whose address changes with the content: a phone had put yesterday's `site.css` under a new page (31 December 2026). Only these come from elsewhere: films and GIFs, from narry-media; Plausible's script and dashboard (below); and Bubble Star's script, an exception that Pietro made while it changes often (decision 0142). `-d:singleFile` inlines
   them, for a page that must work alone.
 - **Every page counts its visits with [Plausible](https://plausible.io)** (decision 0140; Pietro, 31 December 2026), and the count is public, on the page *Visitors* (`docs/visitors.nim`). `usePage` puts the script in, as nimib's partial `head_other`, so a page has nothing to do. It runs only on
   the site itself: a preview or a copy is not counted. What follows `#` in an address is never sent, because the playground keeps a reader's program there. To count something else than visits and films, call
@@ -1213,7 +1213,8 @@ nbSave
 ## Bubble Star, for reviews
 
 - **Every page has [Bubble Star](https://github.com/pietroppeter/bubble-star)** (Pietro, 31 December 2026; decision 0139), which began here as the review mode and now has a repository of its own. A reader meets that name on the pages; *a review* is what a reader writes and sends.
-- **Change it there, never here.** `deps.lock` has the commit we use. To take a newer one, change that line, run `sh tools/setup.sh --no-nimony`, build the pages, and run the check below. What a page does with it is in `usePage` (`docs/blocks.nim`), and its colours are the
+- **Change it there, never here.** Every page loads the newest script from Bubble Star's own site (Pietro, 1 January 2027; decision 0142), so a change made there is here within about ten minutes, with nothing to do in this repository. The window behind **?** and the line `made_with` of an
+  export say which commit is in use. `deps.lock` has a commit too: it gives the Nim code that writes the tag, and the script of a page built with `-d:singleFile`. What a page does with it is in `usePage` (`docs/blocks.nim`), and its colours are the
   variables `--bubble-star-…` in `docs/theme.nim`.
 - `usePage` and `usePost` add it: *Page revision N · edited D* under the lede, and a speech bubble with an asterisk in the header, always in sight, which opens and closes it. It is grey as the icons beside it, and purple while a review is open. The revision is the number of commits that changed the page's source,
   so CI checks out the whole history. Say *page revision* wherever a reader sees it: *version* is the library's (Pietro, 25 December 2026).
@@ -1226,7 +1227,7 @@ nbSave
   When words are missing, read the line that says what the microphone did first (*try 1: start audiostart*): on an iPhone Safari may start it and give no words, with no error (WebKit's bug 321436).
 - A link to `page/?review` opens the page with its review open: use it for a preview Pietro is to comment on.
 - The page *How to review a page* (`docs/reviewing.nim`) explains all this to a reader, and the home page's *I like it, what now?* links it. A review is sent as a GitHub issue (Pietro, 29 December 2026). A newer Bubble Star that works another way changes that page too.
-- After a change here or a newer commit, `node tools/bubble.mjs` opens the built pages in Chromium at a phone's size, comments and exports (a few seconds). Bubble Star's own repository tests every button. A real voice is tried on a phone.
+- After a change here or in Bubble Star, `node tools/bubble.mjs` opens the built pages, with the script that is online, in Chromium at a phone's size, comments and exports (a few seconds). Bubble Star's own repository tests every button. A real voice is tried on a phone.
 
 ## Tone and privacy
 

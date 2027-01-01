@@ -40,7 +40,7 @@ import std/[json, options, os, osproc, strutils, strformat, tables, times, algor
 import nimib
 from nimib/themes import headToHtml
 import theme, library, highlighter
-from bubble_star import bubbleStarTag, bubbleStarJs
+from bubble_star import bubbleStarTag
 import tabelline
 import nimaki
 import narry/backend
@@ -1592,13 +1592,9 @@ func pageFooter(blk: JsonNode, nb: Nb): string =
 
 func emptyPartial(blk: JsonNode, nb: Nb): string = ""
 
-proc sharedBubbleStar(nb: Nb): string =
-  ## The address of the script of Bubble Star: one copy for all the pages, `docs/assets/bubble-star.js`, written when it changed,
-  ## from the repository at the commit of `deps.lock`. With `-d:singleFile` it is "", and the script goes inside the page.
-  when singleFile: "" else:
-    let file = docsDir / "assets" / "bubble-star.js"
-    if not fileExists(file) or readFile(file) != bubbleStarJs: writeFile(file, bubbleStarJs)
-    assetHref("bubble-star.js", nb.doc.filename, bubbleStarJs)
+const bubbleStarSrc = when singleFile: "" else: "https://pietroppeter.github.io/bubble-star/bubble-star.js"
+  ## The script of Bubble Star: always the newest one, from its own site, while it changes often (decision 0142). With `-d:singleFile`
+  ## the script goes inside the page, from the commit of `deps.lock`.
 
 newNbBlock(NbVersion):
   toHtml:
@@ -1668,7 +1664,7 @@ proc usePage*(nb: var Nb, section = "", title = "", description = "",
     let page = if reviewPage.len > 0: reviewPage else: nb.doc.context{"source_path"}.getStr(file.extractFilename)
     # comments are kept in the browser under the library's name and the page's, because all the sites of one GitHub account share a
     # storage; `oldPage` is the name before Bubble Star, so that what a reader wrote and never copied comes along
-    nb.add newNbBubbleStar(script = bubbleStarTag(file, src = sharedBubbleStar(nb), page = libraryName & "/" & page, oldPage = page,
+    nb.add newNbBubbleStar(script = bubbleStarTag(file, src = bubbleStarSrc, page = libraryName & "/" & page, oldPage = page,
       title = nb.doc.context["title"].getStr, library = library, help = reviewHelp(nb), talkLanguages = "en-US it-IT", send = repoUrl & "/issues/new"))
 
 func longDate*(p: Post): string =
