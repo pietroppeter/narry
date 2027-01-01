@@ -1,4 +1,4 @@
-## The Mandelbrot set with a complex array: `turns` of the post *A Mandelbrot set without a loop*, which
+## The Mandelbrot set with a complex array: `turns` of the post *The Mandelbrot set without a loop*, which
 ## had to carry a real array for each part, written again with one array. Beside it `living`, which
 ## computes only the points that have not left, with a mask between the brackets.
 import narry

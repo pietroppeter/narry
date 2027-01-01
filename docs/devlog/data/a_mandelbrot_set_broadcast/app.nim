@@ -1,4 +1,4 @@
-## The explorer of the post *A Mandelbrot set without a loop*, compiled with `nim js` when the
+## The explorer of the post *The Mandelbrot set without a loop*, compiled with `nim js` when the
 ## page is built. It is narry in the browser: each frame is one call of `turn` of
 ## mandelbrot.nim on real `Array`s, and the picture is drawn from the array of counts.
 import std/strutils

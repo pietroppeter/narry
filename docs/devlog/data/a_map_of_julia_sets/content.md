@@ -36,4 +36,4 @@ Every point of the plane has a Julia set, and the Mandelbrot set is the map of w
 - `digits.nim`, `deep.nim`, `deep.wgsl`, `arrays.nim`, `check.nim`, `targets.txt`, `shader.txt`, here
 - [Deep zoom theory and practice](https://mathr.co.uk/blog/2021-05-14_deep_zoom_theory_and_practice.html) and [again](https://mathr.co.uk/blog/2022-02-21_deep_zoom_theory_and_practice_again.html)
 - [Mandala's field guide](https://mandalart.net/learn/deep-zoom/)
-- [A Mandelbrot set without a loop](https://pietroppeter.github.io/narry/devlog/a-mandelbrot-set-broadcast/)
+- [The Mandelbrot set without a loop](https://pietroppeter.github.io/narry/devlog/a-mandelbrot-set-broadcast/)
