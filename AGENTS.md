@@ -2,8 +2,8 @@
 
 Notes for coding agents (and people) changing this repository: an array library for Nim, one
 source for Nim 2.4 and Nimony, built one explained step at a time. This file holds the working
-rules. It is rendered on the site as *For agents building narry*, so a change here is reviewed like any
-page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
+rules. The site shows it word for word on the page *AGENTS.md, the rules for agents*, so a change here is reviewed like any
+page; the page *How agents build narry* explains the work for people. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
 
 ## The goal, and the reference
 
@@ -994,6 +994,8 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   data/roadmap.json     the roadmap
   data/coverage.json    every function of the standard and its status; coverage.nim is its page
   decisions/NNNN-*.md   the decision records; decisions.nim is their page
+  agents.nim            the page AGENTS.md, the rules for agents: this file, word for word
+  how_agents_build.nim  the page How agents build narry, for people: one change followed, the mistakes behind the rules, the skills, who decides
   for_agents.nim        the page For agents using narry: skills/narry/SKILL.md, for a person and as Markdown
   guide.nim             the page User guide: where a user starts; shows the examples of guide/
   benchmark.nim         the page Benchmark: narry beside NumPy, the last run of tools/bench/run.py on each machine
@@ -1200,7 +1202,7 @@ nbSave
 - **Every page counts its visits with [Plausible](https://plausible.io)** (decision 0140; Pietro, 31 December 2026), and the count is public, on the page *Visitors* (`docs/visitors.nim`). `usePage` puts the script in, as nimib's partial `head_other`, so a page has nothing to do. It runs only on
   the site itself: a preview or a copy is not counted. What follows `#` in an address is never sent, because the playground keeps a reader's program there. To count something else than visits and films, call
   `plausible('Name')` as `visitScript` (`docs/blocks.nim`) does, ask Pietro to add a goal with that name in Plausible, and say on *Visitors* what is counted: the page and the script change together. Never send what a reader types.
-- A living page (home, user guide, narry in Python, playground, roadmap, ideas, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, the look, how the home page is made, how to review a page, visitors, decisions, human decisions, effort, weight, changelog, this one)
+- A living page (home, user guide, narry in Python, playground, roadmap, ideas, coverage map, benchmark, reference, backends, side quests, Nim 2 and Nimony, upstream debt, switches, the look, how the home page is made, how to review a page, visitors, how agents build narry, decisions, human decisions, effort, weight, changelog, this one)
   is kept up to date and reads its data from `docs/data/`. A new living page gets a line in `sitePages` (`docs/pages.nim`): its card on the home page and its line in `llms.txt`, in the group of the question a reader brings: *Play with it*, *Use it*, *Follow the work* or *How it is made*.
 - Every link leads somewhere. Pages are served as `<name>/index.html`, so a post links the
   roadmap as `../../roadmap/` and another post as `../<slug>/`. After building the pages,

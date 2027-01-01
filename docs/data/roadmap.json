@@ -2142,7 +2142,8 @@
           "gives": "A page that explains how agents build narry: who does what, what went wrong, and the rules and skills that came of it.",
           "what": "Pietro asked whether the site has a place that explains the rules and the skills of the agents (1 January 2027). It had AGENTS.md, written for agents and about 23,000 words long. The page *How agents build narry* is for people: one change followed from his question to the site, the mistakes behind the rules that matter most, each skill in a line, and who decides what. The title of the page of AGENTS.md says that it is that file, word for word. The page takes the place of a post.",
           "done_when": "The page is online and links AGENTS.md and every skill, and the title of the page of AGENTS.md names the file.",
-          "status": "started",
+          "status": "done",
+          "pr": 495,
           "owner": "Explain how agents build narry"
         }
       ]
