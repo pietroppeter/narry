@@ -1,4 +1,4 @@
-## The pictures of the post *A walk in the snow, made from numbers*, as SVG text: one step and its cracks, how strong each pitch is, and how far the walks are.
+## The pictures of the post *Recreating the sound of a walk in the snow*, as SVG text: one step and its cracks, how strong each pitch is, and how far the walks are.
 ## They name no colour but the page's own, so they follow light and dark.
 import std/[strutils, math]
 

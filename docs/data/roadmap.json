@@ -3611,7 +3611,7 @@
           "fft"
         ],
         "kind": "side",
-        "title": "A walk in the snow, made from numbers",
+        "title": "Recreating the sound of a walk in the snow",
         "what": "It follows What is the sound of snow? Asked by Pietro (26 December 2026), who likes a walk in the snow on Freesound: can we make it, and what does it mean to make a sound artificially? The real walk is measured (when the steps come, how loud each moment is, which pitches, how grainy it is), and a new one is made with narry from those few numbers and chance, adding one thing at a time so that each can be heard.",
         "done_when": "The post ships, the real walk and the made one play side by side, no sample of the recording is in the made one, it says how many numbers the made one needs and how far it is from the real one by a measurement, and it says what it taught narry.",
         "owner": "Research the sound of snow",

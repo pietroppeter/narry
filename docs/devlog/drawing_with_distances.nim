@@ -76,7 +76,7 @@ So the landscape is written twice: in WGSL, the language of a browser's shaders,
 
 ## Where the ideas come from
 
-Pietro, who started narry, asked for this page, thinking of the work of [Inigo Quilez](https://iquilezles.org/), who has drawn whole worlds with SDFs for many years, helped to make [Shadertoy](https://www.shadertoy.com/), a site where people share shaders, and explains it all in short articles. This page is not a version of those articles, and Claude, the AI that wrote it, did not read them, because his site asks AI programs to stay out. The ideas are common knowledge of this craft, the formulas are too or were worked out again here, and the programs are ours. Where one of the ideas has an article of his, we link it for you to read.
+Pietro, who started narry, asked for this page, thinking of the work of [Inigo Quilez](https://iquilezles.org/), who has drawn whole worlds with SDFs for many years, helped to make [Shadertoy](https://www.shadertoy.com/), a site where people share shaders, and explains it all in short articles. This page is not a version of those articles, and Claude, the AI that wrote it, did not read them, because the site's [robots.txt](https://iquilezles.org/robots.txt), the file that tells programs what they may read, turns away a list of AI programs, and Claude is on it. The ideas are common knowledge of this craft, the formulas are too or were worked out again here, and the programs are ours. Where one of the ideas has an article of his, we link it for you to read.
 
 ## The distance to a circle, and to a box
 
@@ -85,7 +85,7 @@ Take a circle of radius 0.46. How far is a point from it? Measure to the middle,
 
 Outside, that is the distance to the edge. On the edge it is 0. Inside it is less than 0, and says how deep the point is: this sign is why the distance is called *signed*. The one formula holds the whole shape: the circle is where the number is below 0.
 
-`T` is the type of `x` and `y`, and there are two choices: `type Number = float | Array`. With two floats, `circle` gives the distance of one point. With two arrays of narry's, it gives an array, with the distance of many points. The radius `r` is a plain `float`, because all the points are measured from the same circle. We wrote the shapes and the landscape this way, to compute whole pictures with the same few lines.
+`T` is the type of `x` and `y`, and there are two choices: `type FloatOrArray = float | Array`. With two floats, `circle` gives the distance of one point. With two arrays of narry's, it gives an array, with the distance of many points. The radius `r` is a plain `float`, because all the points are measured from the same circle. We wrote the shapes and the landscape this way, to compute whole pictures with the same few lines.
 
 Here `x` is a row of 5 places and `y` a column of 3, and `circle` gives a table of 3 by 5 distances:
 """
