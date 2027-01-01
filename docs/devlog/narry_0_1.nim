@@ -257,7 +257,7 @@ A formula of two operations gains little: {nanoseconds("nimony", "two")} to {nan
 where NumPy takes {nanoseconds("numpy", "sigmoid")}, because its time is in the exponential and not in the loop. These were measured once, on a shared cloud machine. The answers are the same to the last bit.
 
 **It is experimental**, and it joins only `float64` arrays of one shape, each in one block of memory (a view of every second column is not), and single numbers such as `mean(x)`. The rest runs as written. On Nim 2 and in a browser the line does nothing.
-How it works: [A plugin that knows arrays](../a-plugin-that-knows-arrays/).
+How it works: [A Nimony plugin that knows arrays](../a-plugin-that-knows-arrays/).
 """
 
 nbText: &"""

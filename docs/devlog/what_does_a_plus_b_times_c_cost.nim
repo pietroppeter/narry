@@ -550,7 +550,7 @@ And three findings that are not about temporaries:
 
 Three side quests are proposed, added to the list of the [side quests](../../side-quests/):
 
-- **A plugin that knows arrays.** `avoidtemps` rewritten as a toy for a type that shares:
+- **A Nimony plugin that knows arrays.** `avoidtemps` rewritten as a toy for a type that shares:
   the first operation makes the new array, the others write over it. On Nimony, with the
   toy vectors of this post, and a count of what it saves on the 34 formulas of
   [How array formulas are written](../how-array-formulas-are-written/).

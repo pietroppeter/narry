@@ -142,7 +142,7 @@ Runs with Nim 2 (to C and to JavaScript), with [Nimony](https://github.com/nim-l
        what: "The only number that is not equal to itself: where it comes from, and what it does to a sort."),
   Tile(name: "walk", title: "Recreating the sound of a walk in the snow", href: d & "a-walk-made-from-numbers/", moves: true,
        what: "Steps in the snow, made from 130 numbers of a recording. Can you hear which walk is real?"),
-  Tile(name: "oneloop", title: "A plugin that knows arrays", href: d & "a-plugin-that-knows-arrays/",
+  Tile(name: "oneloop", title: "A Nimony plugin that knows arrays", href: d & "a-plugin-that-knows-arrays/",
        what: "A small program that the compiler runs on our formulas: it turns twelve operations into one loop."),
   Tile(name: "temporary", title: "What does a + b * c cost?", href: d & "what-does-a-plus-b-times-c-cost/",
        what: "A library makes a whole new array at each step. We measured what that costs, and three ways around it."),

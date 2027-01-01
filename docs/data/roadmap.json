@@ -2976,7 +2976,7 @@
         "status": "planned",
         "idea": {
           "on": "2026-12-25",
-          "from": "The post [A plugin that knows arrays](../devlog/a-plugin-that-knows-arrays/)",
+          "from": "The post [A Nimony plugin that knows arrays](../devlog/a-plugin-that-knows-arrays/)",
           "why": "A program that can read a formula could also write its derivative.",
           "good": "Training a model needs slopes, and today narry's users work them out by hand.",
           "bad": "Doing it well is a large project of its own, and a small version could look like a feature we support."
@@ -2985,7 +2985,7 @@
       {
         "id": "side-array-plugin",
         "kind": "side",
-        "title": "A plugin that knows arrays",
+        "title": "A Nimony plugin that knows arrays",
         "what": "Proposed by What does `a + b * c` cost?. Nimony's `std/deps/avoidtemps` removes temporaries for a type that copies on assignment, and overwrites an operand of a type that shares. Rewrite it as a toy for a type that shares, as narry's Array does: the first operation of an expression makes the new array and the others write over it. On Nimony, with the toy vectors of that post, and a count of the temporaries it would save on the 34 formulas of How array formulas are written.",
         "done_when": "The post ships, the plugin runs on Nimony at the pin, and it says what it taught narry and the step faster-loops.",
         "owner": "Try a plugin that sees whole expressions",

@@ -1,4 +1,4 @@
-## The plugin of the prototype that is on by default, for the post *A plugin that knows arrays*. The type
+## The plugin of the prototype that is on by default, for the post *A Nimony plugin that knows arrays*. The type
 ## `Array` carries it, so Nimony runs it on every module that uses an array. It only asks whether the
 ## module has an operator on the answer of another; if it has, it writes `oneLoop()`'s line into it, and
 ## the compiler runs `joined.nim` next.

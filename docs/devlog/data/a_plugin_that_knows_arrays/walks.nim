@@ -1,4 +1,4 @@
-## The figure of the post *A plugin that knows arrays*: in which order the numbers of `a + b * c` are
+## The figure of the post *A Nimony plugin that knows arrays*: in which order the numbers of `a + b * c` are
 ## computed, an operation at a time and in one loop. Each square is one result, and the number in it
 ## says when it is computed. SVG text, with the classes of the drawings of an array.
 import std/strformat

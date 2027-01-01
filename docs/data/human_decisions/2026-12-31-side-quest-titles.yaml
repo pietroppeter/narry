@@ -19,3 +19,10 @@
   decision: "Its title is the answer: You cannot hear the shape of a drum."
   kind: review
   weight: own
+- at: 2027-01-01 07:03
+  phase: 7
+  about: side quests
+  context: "The title A plugin that knows arrays did not say whose plugin it is."
+  decision: "The title names Nimony: A Nimony plugin that knows arrays."
+  kind: review
+  weight: own
