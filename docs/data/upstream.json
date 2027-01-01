@@ -44,7 +44,19 @@
         {"title": "Code fences coloured when the page is built", "kind": "piece", "state": "noted",
          "what": "Code in Markdown gets its colours at build time, Nim and other languages, so a page needs no script from another site.",
          "gives": "One less thing that every site sets up by itself.",
-         "here": ["docs/blocks.nim"]}
+         "here": ["docs/blocks.nim"]},
+        {"title": "Comments that say when to use a block", "kind": "gap", "state": "noted",
+         "what": "On 1 January 2027 four agents that had never seen narry each made a page with it and nimib. All four searched nimib's installed source for `template nb` and chose from the names. They used `nbRawHtml` 7, 6, 16 and 8 times, and none made a block of its own. A comment in the source could tell them: on `nbRawHtml`, that it is the last resort and that `newNbBlock` makes a block; on `nbImage`, that it also takes a picture held in memory, as a `data:` address; on `useLatex`, that equations need it, because one page shows its equations as raw LaTeX.",
+         "gives": "An agent that reads only the installed package writes blocks and not HTML.",
+         "here": ["skills/narry/SKILL.md"]},
+        {"title": "A README that explains how a block is made now", "kind": "fault", "state": "noted",
+         "what": "The README tells how to make a block with `newNbCodeBlock` and `newNbSlimBlock`. Neither is in the source of 0.4, and `newNbBlock`, which took their place, is not named there. Seen on 1 January 2027, on nimib's `main`.",
+         "gives": "Somebody who wants a block of their own, a person or an agent, can make it from the README.",
+         "here": ["skills/narry/SKILL.md"]},
+        {"title": "A way from nimib to its skill", "kind": "gap", "state": "noted",
+         "what": "There is a [skill for agents that write nimib pages](https://github.com/pietroppeter/skills/tree/main/plugins/nimib/skills/nimib), and another on blocks in place of HTML. nimib's README does not name them, its site has no `llms.txt`, and the installed package has no Markdown file. None of those four agents found them. A short section of the README for coding agents, with the link and the command that installs the skill, would do.",
+         "gives": "narry's own skill would not have to explain nimib.",
+         "here": ["skills/narry/SKILL.md"]}
       ]
     },
     {

@@ -1,0 +1,9 @@
+# What agents that are new to narry did with nimib.
+- at: 2027-01-01 20:41
+  phase: 7
+  about: docs
+  context: "Four agents that had never seen narry made pages with nimib, mostly in raw HTML, and none found nimib's skill. Changes to nimib and to narry's skill were proposed."
+  decision: "What nimib could change goes on Upstream debt for now. narry's own skill says how to write a nimib page."
+  kind: steer
+  weight: own
+  source: VX4jAhbuWnGQcjaHpuW3d8
