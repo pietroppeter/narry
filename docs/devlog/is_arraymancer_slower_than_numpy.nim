@@ -128,11 +128,11 @@ So the 1.6 was mostly about narry. In two programs Arraymancer does more than ni
 | One long formula | {ms("numpy", "bell")} | {ms("bridge mended", "bell")} | {ms("bridge mended four", "bell")} | {ms("plain fused", "bell")} | {ms("plain four fused", "bell")} |
 | Matrix product | {ms("numpy", "product")} | {ms("bridge mended", "product")} | {ms("bridge mended four", "product")} | {ms("plain fused", "product")} | {ms("plain four fused", "product")} |
 
-So even here Arraymancer can do more alone. Three things are not available to our backend:
+So even here Arraymancer can do more alone. Our backend does without three things, the first because of how narry works, the other two because we chose so:
 
 - **The one loop.** A program that uses narry says `exp(a) / b`, and each operation is asked for by itself. narry has an experiment that joins them, `oneLoop()`, but only on Nimony, the new Nim compiler, where Arraymancer does not run.
 - **The flags.** `-ffast-math` lets the C compiler change the order of additions, use an `exp` that is less exact, and forget that some results are not numbers. narry does not allow it, because it promises NumPy's answers. Without narry, the formula in one loop takes {ms("plain fused", "bell")} ms with neither of the two faster flags, {ms("native fused", "bell")} with `-march=native` alone and {ms("fast fused", "bell")} with both, so most of the gain comes from `-ffast-math`.
-- **OpenBLAS**, a library in assembly for tables of numbers, which NumPy brings along. In the columns *alone* we gave it to Arraymancer, as it expects. The backend does without, so that there is nothing to install, and uses the product that Arraymancer has in Nim.
+- **OpenBLAS**, a library in assembly for tables of numbers, which NumPy brings along. In the columns *alone* we gave it to Arraymancer, as it expects. For the backend we chose the product that Arraymancer has in Nim, so that there is nothing else to install. That choice makes nearly all of the difference in the product: the time is spent in Arraymancer's code, not in passing through narry.
 
 ## What was wrong in our interface
 
