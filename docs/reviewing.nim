@@ -65,9 +65,9 @@ A press on the number in the bar, or on words you have marked, opens a comment a
 Press **Talk** in the bar, allow the microphone, and say what you think while you scroll. When you say *this figure* or *this number*, tap it. The page writes down your words, which section was on the screen, and what you tapped.
 
 - Each tap leaves a square with a number. Tap the square to remove it, or drag it to the right place.
-- The two letters beside *Stop* are the language it listens for. Press them to change it. On an iPhone or iPad they are beside *Talk*, and you choose before you begin.
+- It listens for English. What you say in another language comes out as wrong words.
 - Press **Stop** for a pause, and **Talk** to go on, as often as you like. The squares stay on the page and the numbers go on, until you press *Clear*.
-- **On an iPhone or iPad the microphone stays on during a pause.** If the page closed it, the phone would hear nothing at your next *Talk*. What you say in a pause is not kept. *Mic on*, in the bar, turns the microphone off, and so does closing the review. It also goes off after a pause of five minutes.
+- **On an iPhone or iPad the microphone stays on during a pause.** If the page closed it, the phone would hear nothing at your next *Talk*. What you say in a pause is not kept. Closing the review turns the microphone off, and so does a pause of five minutes.
 - **Look at the bar when you begin: it shows your words as you say them.** When the microphone hears nothing, the bar gets a thick yellow border and says so, with what to try. On an iPhone that happens after the microphone was turned off: close the browser and open the page again. What you said and tapped is kept.
 
 *Talk* needs a browser with speech recognition, such as Safari or Chrome. In any other the page tells you so when you press the button.
