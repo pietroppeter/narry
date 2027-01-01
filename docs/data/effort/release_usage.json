@@ -3,6 +3,7 @@
  "releases": {
   "0.1.1": {"at_most_usd": 13.45, "with": "moving to a new Nimony"},
   "0.2.0": {"at_most_usd": 16.98, "with": "moving to a new Nimony, the end of the change of name, and the list of Nim packages"},
-  "0.3.1": {"at_most_usd": 12.06, "with": "the split of the roadmap, the milestone post, and the checks after the release"}
+  "0.3.1": {"at_most_usd": 12.06, "with": "the split of the roadmap, the milestone post, and the checks after the release"},
+  "0.3.2": {"at_most_usd": 15.18, "with": "the picture function, meshgrid, the README in the package, and their post: all the thread did until the release was out"}
  }
 }
