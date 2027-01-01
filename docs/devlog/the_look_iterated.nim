@@ -1,5 +1,5 @@
-## devlog: 23 Dec 2026 F tool.3 | The look, iterated | Abaco was made in one sitting. Here it stands beside three other looks, in light and in dark, and any of them can be worn on the whole site before choosing.
-## kind: tooling
+## devlog: 23 Dec 2026 F look.1 | The look, iterated | Abaco was made in one sitting. Here it stands beside three other looks, in light and in dark, and any of them can be worn on the whole site before choosing.
+## kind: look
 import std/[os, strformat, strutils, tables]
 import nimib
 import tabelline, tabelline/nimib

@@ -1,0 +1,113 @@
+{
+ "about": "The colours of the kinds of post on 1 January 2027, the four tried for the kind look, and for each of the four the nearest kind; then green and teal for tooling, with the nearest kind for most eyes and for eyes that lack the cones for green. Written by distances.py.",
+ "light": {
+  "ground": "#FFFFFF",
+  "text": "#1F2024",
+  "kinds": {
+   "research": "#0E6E9E",
+   "plan": "#777777",
+   "build": "#8E3A93",
+   "tooling": "#2F8A57",
+   "prose": "#EE82B2",
+   "side": "#D9A91E",
+   "performance": "#B67C6F"
+  },
+  "tried": {
+   "orange": {
+    "distance without green": 0.0906,
+    "colour": "#E8590C",
+    "nearest": "performance",
+    "distance": 0.1174
+   },
+   "teal": {
+    "distance without green": 0.0766,
+    "colour": "#12A5A0",
+    "nearest": "tooling",
+    "distance": 0.1117
+   },
+   "indigo": {
+    "distance without green": 0.1148,
+    "colour": "#6558E8",
+    "nearest": "research",
+    "distance": 0.1553
+   },
+   "red": {
+    "distance without green": 0.0582,
+    "colour": "#C4202B",
+    "nearest": "performance",
+    "distance": 0.1661
+   }
+  },
+  "tools": {
+   "green": {
+    "colour": "#2F8A57",
+    "nearest": "plan",
+    "distance": 0.1169,
+    "nearest without green": "plan",
+    "distance without green": 0.0431
+   },
+   "teal": {
+    "colour": "#00A3AC",
+    "nearest": "plan",
+    "distance": 0.1378,
+    "nearest without green": "plan",
+    "distance without green": 0.0909
+   }
+  }
+ },
+ "dark": {
+  "ground": "#25262D",
+  "text": "#ECEAE4",
+  "kinds": {
+   "research": "#6FC3EC",
+   "plan": "#808080",
+   "build": "#D68BE0",
+   "tooling": "#7FCF9B",
+   "prose": "#FF86B8",
+   "side": "#EBC44E",
+   "performance": "#E0AE9F"
+  },
+  "tried": {
+   "orange": {
+    "distance without green": 0.1061,
+    "colour": "#FF7733",
+    "nearest": "performance",
+    "distance": 0.141
+   },
+   "teal": {
+    "distance without green": 0.0295,
+    "colour": "#2FD0C8",
+    "nearest": "tooling",
+    "distance": 0.0734
+   },
+   "indigo": {
+    "distance without green": 0.1287,
+    "colour": "#8C83FF",
+    "nearest": "build",
+    "distance": 0.13
+   },
+   "red": {
+    "distance without green": 0.1107,
+    "colour": "#FF5A4F",
+    "nearest": "prose",
+    "distance": 0.1359
+   }
+  },
+  "tools": {
+   "green": {
+    "colour": "#7FCF9B",
+    "nearest": "research",
+    "distance": 0.1302,
+    "nearest without green": "performance",
+    "distance without green": 0.0071
+   },
+   "teal": {
+    "colour": "#45E6D6",
+    "nearest": "research",
+    "distance": 0.1126,
+    "nearest without green": "prose",
+    "distance without green": 0.0655
+   }
+  }
+ }
+}

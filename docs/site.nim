@@ -1,7 +1,7 @@
 ## The data the living pages share: the roadmap (`docs/data/roadmap.json`). Pages read it here,
 ## so the home page, the roadmap and the side quests always agree. The coverage map joins it with the reference
 ## (step `reference` of the roadmap).
-import std/[algorithm, json, os, strutils, tables]
+import std/[sequtils, algorithm, json, os, strutils, tables]
 import blocks, pages
 export pages
 
@@ -13,6 +13,7 @@ type
   Step* = object
     ## A step of the roadmap: a well defined task that ships with an explainer.
     id*, kind*, title*, what*, post*, pr*: string
+    page*: string       ## a step that made a page of the site in place of a post: its address from the home page, `effort/`, or ""
     gives*: string      ## what the step will give a reader, in a line, for the Roadmap while it is not done, or ""
     doneWhen*: string   ## the test the step must pass, or ""
     owner*: string      ## the thread that claimed the step, or ""
@@ -61,7 +62,7 @@ proc toPhase(p: JsonNode): Phase =
     let kind = s{"kind"}.getStr("build")
     doAssert kind in postKinds, "roadmap.json: step " & s["id"].getStr & ": kind must be one of " & postKinds.join(", ")
     result.steps.add Step(id: s["id"].getStr, kind: kind, title: s["title"].getStr, what: s{"what"}.getStr, gives: s{"gives"}.getStr,
-                          post: s{"post"}.getStr, pr: s{"pr"}.getStr, status: toStatus(s{"status"}.getStr),
+                          post: s{"post"}.getStr, page: s{"page"}.getStr, pr: s{"pr"}.getStr, status: toStatus(s{"status"}.getStr),
                           doneWhen: s{"done_when"}.getStr, owner: s{"owner"}.getStr,
                           beside: s{"beside"}.getStr, next: s{"next"}.getInt)
     for n in s{"needs"}.getElems: result.steps[^1].needs.add n.getStr
@@ -183,10 +184,11 @@ proc atAGlance*(phases: seq[Phase], roadmap = "", sideQuests = "", unfold = fals
       for quest in coming: tile.quests.add (quest.status, "", quest.title, quest.gives)
       if sideQuests.len > 0 and ideas > 0: tile.ideas = ($ideas & " more ideas for side quests", sideQuests)
     for s in p.steps:
-      tile.steps.add (written.getOrDefault(s.post, s.kind), s.status, s.post, s.title, s.gives)
+      tile.steps.add (written.getOrDefault(s.post, s.kind), s.status, s.post, s.title, s.gives, s.page)
       if s.status == stStarted: tile.now.add s.title
     for i in countdown(posts.high, 0):   # they come newest first; a phase is told from its start
       let post = posts[i]
-      if phaseOf.getOrDefault(post.slug) == p.id: tile.posts.add (post.slug, post.title, post.lede, post.kind, post.reference)
+      # two steps can share a post, in two phases: it is a row of both, so that no tile is without one
+      if phaseOf.getOrDefault(post.slug) == p.id or (unfold and p.steps.anyIt(it.status == stDone and it.post == post.slug)): tile.posts.add (post.slug, post.title, post.lede, post.kind, post.reference)
     tile.unfolds = unfold and (tile.posts.len > 0 or p.done < p.steps.len)
     result.add tile

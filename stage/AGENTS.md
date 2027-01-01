@@ -98,7 +98,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
 
 - One notebook, `docs/devlog/<slug>.nim` (snake_case). Its first line is `## devlog: 26 Dec 2026 17:45 build.4 | Title | One-sentence lede.`:
   the day, the hour (UTC; it only orders the posts of a day) and the number. Its second is `## kind: build` (or `research`, `plan`, `tooling`,
-  `performance`, `prose` for work on how things are told, `side`, `release`). The number is a code (`research`, `plan`, `build`, `tool`, `perf`, `prose`, `side`, `release`) and the next free
+  `performance`, `prose` for work on how things are told, `look` for work on how the pages look, `side`, `release`). The number is a code (`research`, `plan`, `build`, `tool`, `perf`, `prose`, `look`, `side`, `release`) and the next free
   number of that code, also counting the open pull requests. It never changes.
 - After `nbInit`, call `nb.usePost()`; then Markdown and blocks, then `nbSave`. The post of the plan is an example.
 - A post tells one step as it happened. It is dated and not rewritten afterwards; what must stay true goes in a living page or in this file.
@@ -123,6 +123,8 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   `nkQuestion` (what is open), `nkInfo`, `nkPlain`.
 - Diagrams are `nbMermaid`, tables tabelline (`optCssTheme()`), a figure to press is Nim compiled with `nim js` (`nbInteractive`, `nbAppScript`).
 - Sections and figures are numbered by themselves, and every section title has a link that copies its address. Check a new block in both modes and at 390px wide.
+- **Corners come in two sizes** (the page *The look*, section *Corners*): a small tile takes `var(--dot)`, a part of its side, the same as the tiles of the logo; a sheet (a card, a note, code, a figure, a button) takes `var(--sheet)`.
+  A new part takes one of the two, never a number of its own.
 - **A figure takes its controls from `docs/figures/controls.nim`** and never draws its own. What a second figure needs moves to `docs/figures/`. A new block or shared part gets its place on the page *The look*
   (`docs/look.nim`) in the same pull request: the page does not build when a block is missing.
 - No remote assets. A living page is kept up to date, and has its line in `sitePages`.

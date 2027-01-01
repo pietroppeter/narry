@@ -125,6 +125,14 @@ func derivedCss*(): string =
     if role != "warning":
       result.add &"--{role}-text: color-mix(in oklab, var(--{role}) {textShare}%, var(--ink));\n"
 
+const
+  markSide* = 12.0    ## the side of a tile of the mark, in its drawing (`wordmarkSvg`)
+  markCorner* = 1.6   ## and the radius of its corners
+  tileCorner* = markCorner / markSide
+    ## How round a small tile is, as a part of its side: what the mark has. Every small tile of the site follows it, through `--dot`
+  sheetCorner* = 6
+    ## the radius in pixels of what is larger than a tile: a card, a note, code, a figure, a button (`--sheet`)
+
 func tokensCss(): string =
   result = derivedCss()
   result.add "--font: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif;\n"
@@ -132,8 +140,8 @@ func tokensCss(): string =
   result.add "--mono: 'Atkinson Hyperlegible Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;\n"
   # the two ends of a photograph: light stays light when the page is dark (post Healing a picture)
   result.add &"--photo-dark: {light.ink}; --photo-light: {light.lift};\n"
-  result.add "--sheet: 2px;\n"   # the radius of a sheet: square corners, like a tile
-  result.add "--dot: 18%;\n"     # the radius of a dot (a step, the kind of a note): a small tile
+  result.add &"--sheet: {sheetCorner}px;\n"   # the radius of a sheet: a card, a note, code, a figure, a button
+  result.add &"--corner: {tileCorner:.4f}; --dot: {tileCorner * 100:.2f}%;\n"   # the radius of a small tile (a step, the kind of a note), as a part of its side: the mark's. `--corner` is for a sum
   result.add "--paper-image: none;\n"   # what is drawn on the paper, under everything: nothing
 
 # >>> only narry
@@ -157,8 +165,8 @@ func lookCss*(l: Look): string =
     &"--warning: {l.warning}; --success: {l.success}; --lift: {l.lift};"
 
 const tokens =
-  "html {\n" & lookCss(light) & "\n" & tokensCss() & "--pink: #EE82B2; --code-share: 60%; --glow: 0; color-scheme: light; }\n" &
-  "html[data-look=\"dark\"] {\n" & lookCss(dark) & "\n--pink: #FF86B8; --code-share: 85%; --glow: 1; color-scheme: dark; }\n"
+  "html {\n" & lookCss(light) & "\n" & tokensCss() & "--pink: #EE82B2; --orange: #E8590C; --teal: #00A3AC; --code-share: 60%; --glow: 0; color-scheme: light; }\n" &
+  "html[data-look=\"dark\"] {\n" & lookCss(dark) & "\n--pink: #FF86B8; --orange: #FF7733; --teal: #45E6D6; --code-share: 85%; --glow: 1; color-scheme: dark; }\n"
 
 # --------------------------------------------------------------------------------------- the marks
 
@@ -259,8 +267,9 @@ html[data-look="dark"] .tool.look { --icon: var(--sun-mark); }
 .kind.side, .kind-tile.side, .mosaic i.side, .phase-kinds i.side, .posts i.side, .note.post.side { --kind: var(--warning); }            /* a side quest */
 .kind.release, .kind-tile.release, .mosaic i.release, .phase-kinds i.release, .posts i.release, .note.post.release { --kind: var(--ink); }          /* a version: the only tag that is full */
 .kind.performance, .kind-tile.performance, .mosaic i.performance, .phase-kinds i.performance, .posts i.performance, .note.post.performance { --kind: color-mix(in oklab, var(--primary) 45%, var(--warning)); }  /* how fast, and why: between the purple and the gold */
-.kind.tooling, .kind-tile.tooling, .mosaic i.tooling, .phase-kinds i.tooling, .posts i.tooling, .note.post.tooling { --kind: var(--success); }      /* what the work stands on; plan stays grey until there is a plan post */
-.kind.prose, .kind-tile.prose, .mosaic i.prose, .phase-kinds i.prose, .posts i.prose, .note.post.prose { --kind: var(--pink); }      /* how the rest is told; the only kind with a colour that is no role of the look (decision 0143) */
+.kind.tooling, .kind-tile.tooling, .mosaic i.tooling, .phase-kinds i.tooling, .posts i.tooling, .note.post.tooling { --kind: var(--teal); }      /* what the work stands on, in a teal that is no role of the look: green is only for what is done or right (decision 0144); plan stays grey until there is a plan post */
+.kind.prose, .kind-tile.prose, .mosaic i.prose, .phase-kinds i.prose, .posts i.prose, .note.post.prose { --kind: var(--pink); }      /* how the rest is told; a colour that is no role of the look (decision 0143) */
+.kind.look, .kind-tile.look, .mosaic i.look, .phase-kinds i.look, .posts i.look, .note.post.look { --kind: var(--orange); }      /* how the pages look; the other colour that is no role (decision 0144) */
 .kind { display: inline-flex; align-items: center; gap: .4em; padding: .1rem .5rem; white-space: nowrap; vertical-align: .05em;
   font: 600 .72rem/1.5 var(--display); letter-spacing: .07em; text-transform: uppercase; color: var(--ink);
   background: color-mix(in oklab, var(--kind) 16%, var(--paper)); border-radius: var(--sheet); }
@@ -311,7 +320,7 @@ blockquote p { margin: .6rem 0; }
 
 /* code: small, in its own rounded box, scrolling sideways inside it */
 code, pre { font-variant-ligatures: none; }   /* `->` and `=>` as they are typed */
-code { font-family: var(--mono); font-size: .8em; background: var(--shade); padding: .1em .32em; border-radius: 5px; }
+code { font-family: var(--mono); font-size: .8em; background: var(--shade); padding: .1em .32em; border-radius: var(--sheet); }
 pre { margin: 1rem 0; overflow-x: auto; max-width: 100%; background: var(--shade); border-radius: var(--sheet); }
 body pre > code { display: block; overflow-x: auto; padding: .8rem .95rem; background: transparent; border-radius: 0;
   font: 400 13px/1.55 var(--mono); white-space: pre; tab-size: 2; }
@@ -557,7 +566,7 @@ figure:is(.diagram, .interactive) + details.fold, figure.interactive + script + 
 .phases .now { font: 600 .84rem/1.4 var(--display); margin-top: .3rem; }
 .phases .steps { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-top: .5rem; }
 .phases .mosaic { display: flex; flex-wrap: wrap; gap: 3px; }
-.mosaic i, .phase-kinds i, .posts i { box-sizing: border-box; width: .82rem; height: .82rem; flex: none; border: 1.5px solid var(--kind); }
+.mosaic i, .phase-kinds i, .posts i { box-sizing: border-box; width: .82rem; height: .82rem; flex: none; border: 1.5px solid var(--kind); border-radius: var(--dot); }
 .mosaic i.done, .phase-kinds i.done, .posts i.done { background: var(--kind); }
 .mosaic i.started, .posts i.started { background: linear-gradient(to top, var(--kind) 50%, transparent 50%); }
 .mosaic i.blocked, .posts i.blocked { border-style: dashed; }
@@ -1053,7 +1062,7 @@ svg.orbit { display: block; width: 100%; max-width: 480px; height: auto; margin:
 .app-replay .app-names i { --kind: var(--primary); width: .62rem; height: .62rem; border-width: 1px; }
 .app-replay .app-title { margin-top: .8rem; font-size: .88rem; }
 .app-squares { display: flex; flex-wrap: wrap; gap: 3px; margin-top: .3rem; }
-.app-squares i { width: 12px; height: 12px; background: var(--success); }
+.app-squares i { width: 12px; height: 12px; background: var(--success); border-radius: var(--dot); }
 .app-squares .fooled { background: var(--secondary); } .app-squares .doubted { background: var(--warning); }
 /* a picture painted pixel by pixel on a canvas, and two of them side by side */
 .app-greys { margin: .5rem 0; }
@@ -1064,14 +1073,14 @@ svg.orbit { display: block; width: 100%; max-width: 480px; height: auto; margin:
   font: 600 .84rem/1.3 var(--display); color: var(--paper); background: var(--ink); opacity: .88; pointer-events: none; }
 .app-drag[hidden] { display: none; }
 /* the controls of docs/figures/controls.nim. A slider: its thumb is a tile, inside a box as large as a fingertip that does not show.
-   Its corners are as round as the other small tiles (--dot, 18% of 22px is 4px); the radius is of the box, so the border is added to it: 9 + 4 across, 11 + 4 down */
+   Its corners are as round as those of the other small tiles; the radius is of the box, so the border is added to it */
 .app input[type="range"] { -webkit-appearance: none; appearance: none; display: block; box-sizing: border-box; flex: 1 1 auto; min-width: 0; width: calc(100% + 18px); height: 44px;
   margin: 0 -9px; padding: 0; border: 0; background: linear-gradient(var(--neutral-4), var(--neutral-4)) center / calc(100% - 18px) 4px no-repeat; cursor: pointer; }
 .app input[type="range"]::-webkit-slider-runnable-track { height: 44px; background: none; border: 0; }
 .app input[type="range"]::-moz-range-track { height: 44px; background: none; border: 0; }
 .app input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 40px; height: 44px; border: solid transparent; border-width: 11px 9px;
-  border-radius: 13px / 15px; background: var(--secondary) content-box; box-shadow: none; }
-.app input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: 40px; height: 44px; border: solid transparent; border-width: 11px 9px; border-radius: 13px / 15px; background: var(--secondary) content-box; }
+  border-radius: calc(9px + 22px * var(--corner)) / calc(11px + 22px * var(--corner)); background: var(--secondary) content-box; box-shadow: none; }
+.app input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: 40px; height: 44px; border: solid transparent; border-width: 11px 9px; border-radius: calc(9px + 22px * var(--corner)) / calc(11px + 22px * var(--corner)); background: var(--secondary) content-box; }
 .app input[type="range"]:focus { outline: none; }
 .app input[type="range"]:focus-visible { outline: 2px solid var(--secondary); outline-offset: -2px; }
 .app-scale { max-width: 420px; margin: .7rem 0 0; font: 500 .84rem/1.4 var(--display); color: var(--neutral-8); }
@@ -1089,7 +1098,7 @@ svg.orbit { display: block; width: 100%; max-width: 480px; height: auto; margin:
 .app-marks button { position: absolute; left: calc(11px + (100% - 22px) * var(--at)); top: 0; width: 0; height: calc(52px + 32px * var(--row)); padding: 0; border: 0; background: none; }
 .app-marks button { font: 500 .8rem/26px var(--display); color: var(--ink); white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .app-marks button::before { content: ""; position: absolute; left: -.5px; top: 0; bottom: 28px; width: 1px; background: var(--neutral-6); }
-.app-marks span { position: absolute; left: var(--off); bottom: 0; width: var(--wide); height: 28px; box-sizing: border-box; padding: 0; text-align: center; pointer-events: auto; background: var(--paper); border: 1px solid var(--neutral-5); border-radius: 7px; }
+.app-marks span { position: absolute; left: var(--off); bottom: 0; width: var(--wide); height: 28px; box-sizing: border-box; padding: 0; text-align: center; pointer-events: auto; background: var(--paper); border: 1px solid var(--neutral-5); border-radius: var(--sheet); }
 .app-marks span::after { content: ""; position: absolute; inset: -4px -2px -8px; }
 .app-marks button:hover span { border-color: var(--secondary); }
 .app-marks .app-on span { background: var(--secondary-soft); border-color: var(--secondary); box-shadow: inset 0 0 0 1px var(--secondary); }
@@ -1101,8 +1110,8 @@ svg.orbit { display: block; width: 100%; max-width: 480px; height: auto; margin:
 .app-line-slider span { flex: 0 0 3.6rem; text-align: right; font: 500 .84rem var(--mono); color: var(--ink); }
 .app-line-slider span:empty { display: none; }
 /* one of several: the names share a tray, and the chosen one lies on top of it */
-.app-choice { display: flex; flex-wrap: wrap; align-items: stretch; gap: 2px; width: fit-content; max-width: 100%; box-sizing: border-box; margin: .6rem 0 0; padding: 3px; background: var(--neutral-2); border-radius: 7px; }
-.app-choice button { min-height: 38px; padding: 0 .65rem; font: 500 .84rem/1.2 var(--display); color: var(--ink); background: none; border: 1px solid transparent; border-radius: 5px; cursor: pointer; touch-action: manipulation; }
+.app-choice { display: flex; flex-wrap: wrap; align-items: stretch; gap: 2px; width: fit-content; max-width: 100%; box-sizing: border-box; margin: .6rem 0 0; padding: 3px; background: var(--neutral-2); border-radius: var(--sheet); }
+.app-choice button { min-height: 38px; padding: 0 .65rem; font: 500 .84rem/1.2 var(--display); color: var(--ink); background: none; border: 1px solid transparent; border-radius: var(--sheet); cursor: pointer; touch-action: manipulation; }
 .app-choice button:hover { background: var(--neutral-3); }
 .app-choice [aria-pressed="true"], .app-choice [aria-pressed="true"]:hover { background: var(--paper); border-color: var(--secondary); box-shadow: inset 0 0 0 1px var(--secondary); }
 .app-choice button:disabled { opacity: .35; cursor: default; }
@@ -1174,7 +1183,7 @@ label.kind { cursor: pointer; min-height: 1.9rem; padding: .1rem .7rem; border: 
 body:has(#only-all:checked) label[for="only-all"] { border-color: var(--ink); }
 body:has(#only-all:focus-visible) label[for="only-all"] { outline: 2px solid var(--secondary); outline-offset: 2px; }
 """
-  for kind in ["research", "plan", "build", "tooling", "performance", "prose", "side", "release"]:
+  for kind in ["research", "plan", "build", "tooling", "performance", "prose", "look", "side", "release"]:
     let on = "body:has(#only-" & kind & ":checked) "
     result.add on & ".note.post:not(." & kind & ") { display: none; }\n" &
       on & ".kind-tile:not(." & kind & ") { opacity: .18; }\n" &

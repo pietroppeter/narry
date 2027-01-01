@@ -135,7 +135,7 @@ this page is the place to compare them. The rules are in [`docs/theme.nim`](""" 
 
 ## Colours
 
-Six colours for each mode. Every other colour but one is mixed from them.
+Six colours for each mode. Every other colour but three is mixed from them.
 """
 
 func pair(name, what, light, dark: string): PaletteRow = PaletteRow(name: name, what: what, light: light, dark: dark)
@@ -151,7 +151,7 @@ nbPalette @[
 nbText: """
 ### Mixed from the six
 
-Greys are ink in paper. Pale colours, for the background of a note, and dark ones, for words, are mixed the same way. One colour is not mixed: the pink of the posts about prose (`--pink`), because no mix of the six can be told from the purple in a small square.
+Greys are ink in paper. Pale colours, for the background of a note, and dark ones, for words, are mixed the same way. Three colours are not mixed: the pink of the posts about prose (`--pink`), the orange of the posts about the look (`--orange`) and the teal of the posts about tools (`--teal`). No mix of the six can be told from the other kinds in a small square, and green is kept for what is done or right.
 """
 
 block:
@@ -180,6 +180,32 @@ nbTypefaces @[
   ("display", "Space Grotesk", "Titles, buttons and labels.", "One array, many places"),
   ("font", "Atkinson Hyperlegible Next", "Text. It is drawn so that letters which look alike, such as I, l and 1, cannot be mistaken.", "Il1 O0: a table of numbers has rows and columns"),
   ("mono", "Atkinson Hyperlegible Mono", "Code, and numbers that line up.", "let a = arange(12).reshape([3, 4])")]
+
+# Corners: a rule of theme.nim that draws a small square says how round it is, or the page does not build.
+for line in css.split('}'):
+  var size: array[2, string]
+  for part in line.split({'{', ';'}):
+    for i, side in ["width:", "height:"]:
+      if part.strip.startsWith(side): size[i] = part.strip[side.len .. ^1].strip
+  let small = size[0].len > 0 and size[0] == size[1] and "background" in line and "mask" notin line and (
+    (size[0].endsWith("rem") and parseFloat(size[0][0 .. ^4]) <= 1.2) or (size[0].endsWith("px") and parseFloat(size[0][0 .. ^3]) in 2.0 .. 20.0))
+  doAssert not small or "border-radius" in line, "theme.nim: a small square needs `border-radius: var(--dot)`, the corners of the mark: " & line
+
+nbText: &"""
+## Corners
+
+The corners of the site are a little round, never sharp and never very round. Only the samples of a colour above are cut square. There are two sizes of corner, and a new part takes one of them.
+
+| what | its corners | in `docs/theme.nim` |
+|---|---|---|
+| a small tile: a step of the roadmap, the kind of a post, the tile of a slider or of a switch | {wholeNumber(tileCorner * 100)}% of its side, as the four tiles of the logo | `var(--dot)` |
+| a sheet: a card, a note, code, a figure, a button | {sheetCorner} pixels | `var(--sheet)` |
+
+A tile is rounded by a part of its side, so a large one and a small one have the same shape as the logo. A sheet has the same corners whatever its size. Sheets that
+are joined, such as a picture and the code under it, are round only at the outside. The tiles before a heading and the line under the bar are too small for a corner to be seen.
+A label that is as round as it can be, such as the state of a step, is neither. This page does not build when a small square in `docs/theme.nim` says nothing about its corners.
+
+"""
 
 nbText: """
 ## Text
@@ -388,13 +414,13 @@ nbText: """
 | change a number by one | a slider with `steps` | the same between − and + |
 | move several numbers | `sliderLine` | one line for each |
 | choose one of several | `choice` | a tray, with the chosen one lifted out |
-| have a part there or not | `switchButton` | a button with a tile, full or empty |
+| have a part there or not | `switchButton` | a button with a small tile, full or empty |
 | start and stop | `playName` | ▶ play, then ■ stop |
 
 [Figure 1](#figure-1) has five of them, and this one the other two.
 """
 
-nbInteractive "look-floor", "", "How round a tile is, and how far it stands from the next. The site rounds its small tiles by 18%."
+nbInteractive "look-floor", "", &"How round a tile is, and how far it stands from the next. The site rounds its small tiles by {wholeNumber(tileCorner * 100)}%, as in [Corners](#corners)."
 
 nbText: """
 A button that only starts something, such as *again* or *next*, is a plain button.

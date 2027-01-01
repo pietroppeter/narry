@@ -314,13 +314,13 @@ newNbBlock(NbCard of NbContainer):
       &"""<span class="head">{title}</span>""" & nbContainerToHtml(blk, nb) & "</div>"
 
 func kindTag*(kind: string): string =
-  ## The kind of a post or of a step (`research`, `plan`, `build`, `tooling`, `performance`, `prose`, `side`, `release`)
+  ## The kind of a post or of a step (`research`, `plan`, `build`, `tooling`, `performance`, `prose`, `look`, `side`, `release`)
   ## as a small tag: its word, and a tile in the colour of the kind. For a table cell or a
   ## sentence, as `status`.
   &"""<span class="kind {kind}">{kind}</span>"""
 
 const postCodes* = [("research", "research"), ("plan", "plan"), ("build", "build"), ("tooling", "tool"),
-  ("performance", "perf"), ("prose", "prose"), ("side", "side"), ("release", "release")]
+  ("performance", "perf"), ("prose", "prose"), ("look", "look"), ("side", "side"), ("release", "release")]
   ## Each kind of post and its code, the word before the dot in a post's number (`perf.3`; decision 0098).
 
 func kindCode*(kind: string): string =
@@ -947,16 +947,16 @@ template nbPipeline*(tstages: openArray[(string, Status, string)], label = "", k
 
 # ---------------------------------------------------------------------------------------- phases
 
-const postKinds* = ["research", "plan", "build", "tooling", "performance", "prose", "side", "release"]
+const postKinds* = ["research", "plan", "build", "tooling", "performance", "prose", "look", "side", "release"]
   ## `side` is a side quest (the page Side quests has the guidelines)
 
 type PhaseTile* = object
   ## A phase of the roadmap at a glance: `atAGlance` in `site.nim` makes them.
   title*, gives*, href*: string
   status*: Status
-  steps*: seq[tuple[kind: string, status: Status, post, title, gives: string]]
+  steps*: seq[tuple[kind: string, status: Status, post, title, gives, page: string]]
     ## one for each step, in the order of the roadmap; the kind is its post's, `post` the post's slug or "",
-    ## `gives` what a step that is not done will give, in a line, or ""
+    ## `gives` what the step gives, in a line, or "", and `page` the page of the site it made in place of a post, or ""
   quests*: seq[tuple[status: Status, post, title, gives: string]]
     ## the side quests, counted apart: the ones that ran beside the phase and, in the phase under way, the ones that come next
   ideas*: tuple[text, href: string]  ## a second link at the end of the sheet, to the side quests nobody has picked yet, or ""
@@ -987,7 +987,7 @@ newNbBlock(NbPhases):
         &"""<li class="ahead" data-row="{row}">""" & (
           if gives.len > 0: &"""<details><summary>{words}</summary><p>{inline(gives)}</p></details></li>"""
           else: &"""<div class="row">{words}</div></li>""")
-      var tiles, quests, ahead = ""
+      var tiles, quests, pages, ahead = ""
       var done = 0
       for i, s in p.steps:
         if s.status == stDone: inc done
@@ -997,6 +997,12 @@ newNbBlock(NbPhases):
           let row = "step-" & $(i + 1)
           tiles.add tile(s.kind, s.status, row)
           ahead.add aheadRow(row, s.kind, s.title, s.gives, s.status)
+        elif p.unfolds and s.post.len == 0:   # done, and what it made is a page, not a post: a row too, or its tile has nowhere to go
+          doAssert s.page.len > 0, "roadmap.json: the step \"" & s.title & "\" is done and has no `post`: give it one, or a `page`, the page of the site that it made (\"effort/\")"
+          let row = "step-" & $(i + 1)
+          tiles.add tile(s.kind, s.status, row)
+          pages.add &"""<li data-row="{row}"><details><summary><i class="{s.kind} done"></i><span class="words"><span class="ref">{s.kind}</span> {inline(s.title)}</span></summary>""" &
+            &"""<p>{inline(s.gives)} <a href="{blk.devlog[0 .. ^("devlog/".len + 1)]}{s.page}">See the page</a></p></details></li>"""
         else: tiles.add tile(s.kind, s.status, rowOf(s.post))
       if p.quests.len > 0:
         if "side" notin met: met.add "side"
@@ -1024,7 +1030,7 @@ newNbBlock(NbPhases):
           rows.add &"""<li data-row="{post.slug}"><details><summary><i class="{post.kind} done"></i>""" &
             &"""<span class="words"><span class="ref">{post.reference}</span> {inline(post.title)}</span></summary>""" &
             &"""<p>{inline(post.lede)} <a href="{blk.devlog}{post.slug}/">Read the post</a></p></details></li>"""
-        items.add &"""<li class="{p.status}"><details><summary>{sheet}</summary><ul class="posts" aria-label="The posts of this phase, in the order they were written, then the steps and the side quests under way and to do">{rows}{ahead}</ul>""" &
+        items.add &"""<li class="{p.status}"><details><summary>{sheet}</summary><ul class="posts" aria-label="The posts of this phase, in the order they were written, then the pages it made, then the steps and the side quests under way and to do">{rows}{pages}{ahead}</ul>""" &
           &"""<p class="more"><a href="{esc(p.href)}">This phase in the roadmap</a>{ideas}</p></details></li>"""
       else: items.add &"""<li class="{p.status}">{sheet}</li>"""
     var legend = ""
@@ -1172,7 +1178,7 @@ newNbBlock(NbKinds):
 
 const kindMeanings* = [("research", "what exists, and what it teaches"), ("plan", "what comes next"),
   ("build", "a piece of the library"), ("tooling", "what the work stands on"),
-  ("performance", "how fast it is, and why"), ("prose", "how it is told, made better"),
+  ("performance", "how fast it is, and why"), ("prose", "how it is told, made better"), ("look", "how it looks, made better"),
   ("side", "a side quest"), ("release", "a version to install")]
   ## The kinds a post can have (`postKinds`), each with what it means, in a few words.
 

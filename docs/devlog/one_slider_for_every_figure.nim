@@ -1,5 +1,5 @@
-## devlog: 28 Dec 2026 08:15 tool.18 | One slider for every figure | The sliders and buttons of this site's figures had been drawn anew on almost every page. Now they come from one file, a slider's buttons hang from the values they stand for, and a new page shows every piece the site is made of.
-## kind: tooling
+## devlog: 28 Dec 2026 08:15 look.2 | One slider for every figure | The sliders and buttons of this site's figures had been drawn anew on almost every page. Now they come from one file, a slider's buttons hang from the values they stand for, and a new page shows every piece the site is made of.
+## kind: look
 import std/[json, os, strformat, strutils]
 import nimib
 import tabelline, tabelline/nimib
