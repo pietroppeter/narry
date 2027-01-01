@@ -1874,10 +1874,13 @@
     },
     {
       "id": "7",
-      "title": "Polish and easier feedback",
-      "was": "A bit of polish",
-      "gives": "A better site, faster checks, a small release, the announcement on the Nim forum, and an easier way to review a page.",
-      "goal": "What is made better after 0.3.0 while narry is announced: the pages, the checks, the tools, the films, the few changes to the library that went out as version 0.3.1, and an easier way to review a page, with a button to comment on it. Most of it is asked for one thing at a time, by whoever looks at what was built, so this phase has no plan step. On 30 December 2026 Pietro called it *A bit of polish* and set it apart from the first months, which came right after 0.3.0 until then and now follow as phase 8. Its milestone, version 0.3.1, was reached on 31 December. The phase goes on after it, until the announcement is out and what Pietro wants beside it is done. He gave it its new name on the same day.",
+      "title": "Polish, better prose and easier feedback",
+      "was": [
+        "A bit of polish",
+        "Polish and easier feedback"
+      ],
+      "gives": "A better site and a small release, posts that are clear to read, and an easier way to comment on a page, around the announcement on the Nim forum.",
+      "goal": "What is made better after 0.3.0 while narry is announced. It is three things:\n\n- **Polish**: the pages, the checks, the tools, the films, and the few changes to the library that went out as version 0.3.1.\n- **Better prose**: every post rewritten to be clear, and the side quests with titles and openings that say what they are about.\n- **Easier feedback**: a button on every page to comment on it, by writing or by speaking, and a shorter way from the comment to whoever answers it.\n\nMost of it is asked for one thing at a time, by whoever looks at what was built, so this phase has no plan step. On 30 December 2026 Pietro called it *A bit of polish* and set it apart from the first months, which came right after 0.3.0 until then and now follow as phase 8. Its milestone, version 0.3.1, was reached on 31 December. The phase goes on after it, until the announcement is out and what Pietro wants beside it is done. It has had its present name since 1 January 2027, when Pietro said that it is about these three things.",
       "steps": [
         {
           "id": "arraymancer-and-numpy",
