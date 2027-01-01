@@ -420,9 +420,9 @@ let tensorTable = tabella(tensorRows):
 nbTable tensorTable
 
 nbText: """
-Arraymancer can do more alone, for two reasons:
+Arraymancer can be faster alone, for two reasons. The first is a choice of ours, the second is how narry works:
 
-- **The product.** Arraymancer can multiply two tables in two ways. Alone, it calls OpenBLAS, a library tuned by hand for each processor, which NumPy uses too. Via narry, it runs its second way: Arraymancer's own code for the product, in Nim. That one is slower, but OpenBLAS is a separate library that you would have to install, and with the Nim code there is nothing else to install.
+- **The product.** Alone, Arraymancer calls OpenBLAS, a library tuned by hand for each processor, which NumPy uses too. For narry we chose another product that Arraymancer also has, written in Nim, so that there is no second library to install. That one is slower, and it makes nearly all of the difference: passing through narry costs almost nothing here. Using OpenBLAS could become [an option](ideas/#openblas-with-arraymancer).
 - **The formula.** narry asks for one operation at a time, and each one writes a million numbers for the next to read. Alone, Arraymancer can also run the whole formula in one loop, if you write it that way.
 
 [Is Arraymancer slower than NumPy?](devlog/is-arraymancer-slower-than-numpy/) has all the programs, and what we had to mend in narry on the way.

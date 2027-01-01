@@ -41,3 +41,19 @@
   kind: review
   weight: own
   toward: simple
+
+- at: 2027-01-01 00:09
+  phase: 7
+  about: backends
+  context: "Arraymancer's product is slower via narry because the backend does without OpenBLAS, so that there is nothing else to install. The page made it look as if narry's interface were the reason."
+  decision: "Say that it is a choice, one he is not sure is good, and write OpenBLAS as an option on the Ideas page."
+  kind: review
+  weight: own
+
+- at: 2027-01-01 00:09
+  phase: 7
+  about: backends
+  context: "OpenBLAS in the Arraymancer backend, when it is installed, could be tried at once or after the announcement."
+  decision: "After the announcement."
+  kind: steer
+  weight: ok

@@ -11,7 +11,7 @@ Not by itself: on one core it keeps up with NumPy in most of our programs. The 1
 - Arraymancer without narry, twelve of the fourteen programs: 1.2 with one operation after another, 1.0 with one loop for each formula, 0.71 also on four cores, 0.49 also with `-march=native` and `-ffast-math`.
 - Far behind in two: the sort (7.8 times; Nim's standard sort compares two numbers at a time) and the game of life (9.4 times, written with `roll`). Without them: 0.85, 0.70 in one loop, 0.44 on four cores.
 - Through narry, Arraymancer does more than nine tenths of the work only in the matrix product (99%) and one long formula (95%). narry's pages now show only those two under its name.
-- narry's backend cannot use the one loop, `-ffast-math` (changes answers) or OpenBLAS (nothing to install).
+- narry's backend cannot use the one loop, because narry asks for one operation at a time. Two things we chose to leave out: `-ffast-math` (changes answers) and OpenBLAS (one more library to install). Without OpenBLAS the product is slower; passing through narry is not what costs.
 - Three mistakes in the backend, mended: arrays were copied to narry's CPU backend and back (game of life 33 ms to 11), a slow loop was used (on one core standardise 29 to 15, k-means 26 to 17; on four, standardise went from 9.9 to 13.6), and threads started for ten numbers (five planets on four cores 3.1 to 1.5).
 - The threads started because Arraymancer's template `omp_parallel_if` writes its condition as a text, which C takes as true.
 - The typical of the fourteen programs through narry: 1.6 to 1.3 on one core, 1.2 to 0.97 on four.

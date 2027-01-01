@@ -2455,6 +2455,18 @@
       }
     },
     {
+      "id": "openblas-with-arraymancer",
+      "title": "OpenBLAS with Arraymancer",
+      "what": "In the [Arraymancer backend](../backends/#arraymancer-s-tensors-as-a-backend), the product of two tables uses OpenBLAS when it is installed, as Arraymancer does without narry. Where OpenBLAS is not installed, it uses the product that Arraymancer has in Nim, which today is the only one. To be tried after the announcement on the Nim forum.",
+      "idea": {
+        "on": "2027-01-01",
+        "from": "Pietro, in a review of the home page",
+        "why": "The table of speeds made Arraymancer look slow because of narry's interface. For the product the reason is a choice of ours, to have nothing else to install, and Pietro is not sure that it is a good one.",
+        "good": "On one core a product of two tables of side 500 takes 7.5 ms with today's code and 4.5 with OpenBLAS. Whoever uses Arraymancer without narry often has OpenBLAS already.",
+        "bad": "It is a second way to compute the same thing, to test on every system. OpenBLAS starts threads of its own, which can get in the way of Arraymancer's, and it adds the products in another order, so the last digits of an answer can differ."
+      }
+    },
+    {
       "id": "typescript-bindings",
       "title": "A package for TypeScript",
       "what": "Install narry with npm and call it from TypeScript, with types for every function, as the Python package does for Python. Today narry runs in a browser only when Nim code is compiled for it.",
