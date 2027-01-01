@@ -1,0 +1,24 @@
+- at: 2027-01-01 17:29
+  phase: 7
+  about: docs
+  context: "The end of the home page sent a reader to an issue for what does not work, and to Bubble Star for what they think of a page."
+  decision: "Bubble Star is the one way for both, and the page says that praise is welcome there too."
+  kind: review
+  weight: own
+  toward: simple
+- at: 2027-01-01 17:26
+  phase: 7
+  about: docs
+  context: "The page How to review a page told the steps, and did not show the window that explains the bar."
+  decision: "The page has the exact text of the window, explains the bar, and says plainly that Send opens a GitHub issue."
+  kind: review
+  weight: own
+  toward: simple
+- at: 2027-01-01 17:23
+  phase: 7
+  about: docs
+  context: "The home page named no backend under its figure, left out that the dot is hard to type, and had sentences that made sense only after the one before."
+  decision: "List the backends there, say that matmul does the same as the dot, and write sentences that stand on their own."
+  kind: review
+  weight: own
+  toward: simple

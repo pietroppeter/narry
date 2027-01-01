@@ -125,7 +125,8 @@ narry is written by Pietro Peterlongo with Claude, an AI model by Anthropic: Cla
 the code and the pages, Pietro decides and reviews. Every step is explained in the [devlog](https://pietroppeter.github.io/narry/devlog/), so
 the work can be checked. It began as an experiment: how much of SciPy and scikit-learn can be written in Nim? The programs in `examples/` are the first pieces.
 
-If something does not work, open [an issue](https://github.com/pietroppeter/narry/issues).
+If something does not work, or you like something, press Bubble Star, the speech bubble at the top of every page of the site: what you write or say there becomes an issue on GitHub
+([how](https://pietroppeter.github.io/narry/review-a-page/)). You can also open [an issue](https://github.com/pietroppeter/narry/issues) yourself.
 
 narry was called nimarray until 26 December 2026 ([why, and what changed](https://pietroppeter.github.io/narry/devlog/from-nimarray-to-narry/)).
 

@@ -19,11 +19,41 @@ nbToc
 
 nbText: """
 You don't need to know the library well to help. It is useful to hear that a sentence is hard to follow, that a figure does not work on your phone, or that a step is missing.
+It is just as useful to hear what you like: that an article is clear, or that you would have made the same choice. Then we know what to keep.
+When something in narry itself does not work, you can say it here too: write what you typed, what you expected and what you got.
 You can try everything on this page: it has the bubble too.
+
+## The window and the bar
+
+Press the **bubble with a star**, `icon:bubble-star`, at the top of the page. The first time, a window opens and says what Bubble Star is for. This is its text, word for word:
+"""
+
+nbNote """
+This is how you comment on a page. With the small bar you can tell the author what you think while you read. Nothing on the page changes for other readers, and nobody sees your comments until you send them.
+
+- **Note**: write a comment. Select some words first to comment on them.
+- **Talk**: say what you think, and tap what you are talking about.
+- **Export**: copy all your comments, to send them. It appears after your first one.
+- **Send**: open a new issue on GitHub with your comments in it. You read it there and submit it, with your GitHub account.
+
+You can drag the bar out of the way.
+""", nkPlain, "Bubble Star"
+
+nbText: """
+Press *Got it*, and the bar stays at the bottom of the screen. From left to right it has:
+
+- **?** opens the window again.
+- **Note** starts a comment on the whole page. When you have selected some words its name is **Comment ✓**, and the comment is about them.
+- **Talk** listens to you, until you press **Stop**.
+- **A number** says how many comments you have. Press it to read them again, change them or delete them.
+- **Export** and **Send** appear when there is something to send.
+- **Clear** appears after one of those two. It deletes your comments from the page.
+
+Another press on the bubble closes the review. Your comments are kept.
 
 ## Comment in writing
 
-1. Press the **bubble with a star** at the top of the page. A small bar appears at the bottom of the screen. The first time, a small window says what it is for, and later the **?** in the bar opens that window again. Another press on the bubble closes the review.
+1. Press the **bubble with a star** at the top of the page.
 2. Select the words you want to comment on, and press **Comment ✓** in the bar.
 3. Write what should change, and why, and press **Done**.
 

@@ -31,6 +31,7 @@
 ## - colour swatches: a small dot of the colour beside a CSS colour, written `#205ea6`
 ##   (or `rgb(...)`, `hsl(...)`...) as inline code in any Markdown of a page; in a tabelline
 ##   table, `fmtSwatch(t, "column")`; `swatch(colour)` is the dot itself
+## - Bubble Star's symbol in a sentence: `icon:bubble-star`, as inline code in any Markdown of a page
 ##
 ## No HTML in a page, no CSS, no colours: what is needed twice becomes a block here, and its CSS
 ## goes in `theme.nim`, from the tokens. Code fences in Markdown are highlighted at build time
@@ -86,7 +87,7 @@ func withSwatches*(text: string): string =
 
 func swatchCodes(html: string): string =
   ## Markdown's inline code that holds just a colour (`#205ea6`) gets its swatch, so a page
-  ## never needs HTML or CSS to show one.
+  ## never needs HTML or CSS to show one. `icon:bubble-star` becomes Bubble Star's symbol.
   var at = 0
   while true:
     let open = html.find("<code>", at)
@@ -95,8 +96,10 @@ func swatchCodes(html: string): string =
     if close < 0: break
     result.add html[at ..< open]
     let inner = html[open + 6 ..< close]
-    if inner.isColour: result.add swatch(inner)
-    result.add html[open .. close + 6]
+    if inner == "icon:bubble-star": result.add """<span class="tool review inline" aria-hidden="true"></span>"""
+    else:
+      if inner.isColour: result.add swatch(inner)
+      result.add html[open .. close + 6]
     at = close + 7
   result.add html[at .. ^1]
 

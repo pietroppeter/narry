@@ -232,6 +232,7 @@ body > header { position: sticky; top: 0; z-index: 45; padding: .3rem 0 0; backg
 @media (hover: hover) { .tool:hover { color: var(--ink); } }   /* a phone keeps the hover of the last thing pressed */
 .tool.contents { --icon: var(--contents-mark); }
 .tool.review { --icon: var(--bubble-mark); }
+.tool.inline::before { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -.22em; }   /* in a sentence: `icon:bubble-star` in Markdown */
 .tool.look { --icon: var(--moon-mark); }
 html[data-look="dark"] .tool.look { --icon: var(--sun-mark); }
 .tool.repo { --icon: var(--github-mark); }
