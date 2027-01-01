@@ -196,7 +196,7 @@ In git it is {merges.len} merges in a day, {claims} of them claims, which only r
 | [A backend in WebAssembly](../a-backend-in-webassembly/) | A JavaScript library passes our tests as a backend, with products nine times faster in a browser. Phase 5 starts from it. |
 | [Decomposing a picture](../a-picture-in-few-numbers/) | What `svd` is, with a slider. |
 | [A planet lost, and found](../a-planet-lost-and-found/) | What least squares are for: Ceres, in 1801. |
-| [Two drums that sound the same](../two-drums-that-sound-the-same/) | What eigenvalues are, for the ear. |
+| [You cannot hear the shape of a drum](../two-drums-that-sound-the-same/) | What eigenvalues are, for the ear. |
 | [Roots that fly](../roots-that-fly/) | **The bug of the phase**: `eig` answered 105 twice and eighteen zeros, where the answers were 1 to 20. The largest number of the table was over 13 billion billions. |
 | [Name that tune](../name-that-tune/) | What a Fourier transform is for, on an old song in noise. |
 

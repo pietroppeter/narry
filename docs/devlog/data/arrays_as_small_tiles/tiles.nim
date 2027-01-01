@@ -75,7 +75,7 @@ block:
     let part = u[_, 0 ..< k] * s[0 ..< k]
     sums.add numbers(clip(matmul(part, vt[0 ..< k, _]), 0.0, 1.0))
 
-# Two drums, from the side quest "Two drums that sound the same": their points, their tones, and the shapes in which they move.
+# Two drums, from the side quest "You cannot hear the shape of a drum": their points, their tones, and the shapes in which they move.
 const Modes = [0, 3, 8]
 type Skin = object
   x, y, tones: seq[float]

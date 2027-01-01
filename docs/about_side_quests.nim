@@ -104,7 +104,7 @@ pull request.
    Where two things must be equal, a quest tests that they are, to the last digits, before it compares either
    with a published value: a wrong edge moved two lists of tones by 1%, which looks like the error of a
    grid, and only their difference gave it away
-   ([Two drums that sound the same](../devlog/two-drums-that-sound-the-same/)).
+   ([You cannot hear the shape of a drum](../devlog/two-drums-that-sound-the-same/)).
    A quest that learns from data is tested on data from somewhere else, made the way a reader will make it: a model that read 96 of 100
    digits of its own collection read 58 of 100 drawn with a finger's strokes ([Guess the digit you draw](../devlog/guess-the-digit-you-draw/)).
 7. **Nothing new in the library for it.** A side quest uses the library as it is. What it

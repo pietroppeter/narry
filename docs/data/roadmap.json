@@ -2903,7 +2903,7 @@
         "title": "Healing a picture",
         "what": "Proposed by A number that is not there. Punch holes in a picture and fill each with the mean of the neighbours that are there, again and again, until the holes close: masks, slices or roll, and a sum that skips. A button in the page makes a hole and watches it heal.",
         "done_when": "The post ships, the healing runs in the page, and it says what it taught narry.",
-        "owner": "Healing a picture with missing pixels",
+        "owner": "Heal a picture with missing pixels",
         "status": "done",
         "beside": "2",
         "post": "heal-a-picture",
@@ -3248,7 +3248,7 @@
           "linalg-factor"
         ],
         "kind": "side",
-        "title": "Two drums that sound the same",
+        "title": "You cannot hear the shape of a drum",
         "what": "Proposed by What linear algebra and Fourier transforms are for. Mark Kac asked in 1966 whether one can hear the shape of a drum. In 1992 Gordon, Webb and Wolpert drew two shapes, of seven triangles each, that have the same pitches, all of them. Both drums on a grid, their eigenvalues side by side, and the two sounds played on the page. How close does a grid get, and what can be heard after all: the area and the length of the edge.",
         "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
         "owner": "Show two drums that sound alike",

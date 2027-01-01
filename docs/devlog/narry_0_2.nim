@@ -214,7 +214,7 @@ Side quests of these nineteen hours, each explained from scratch:
 
 | | |
 |---|---|
-| [Two drums that sound the same](../two-drums-that-sound-the-same/) | two shapes, one set of notes: eigenvalues you can hear |
+| [You cannot hear the shape of a drum](../two-drums-that-sound-the-same/) | two shapes, one set of notes: eigenvalues you can hear |
 | [A planet lost, and found with least squares](../a-planet-lost-and-found/) | how Gauss told astronomers where to look |
 | [Name that tune](../name-that-tune/) | a song, much noise, and a guess |
 | [Roots that fly](../roots-that-fly/) | change one number of an equation by less than a billionth of itself, and watch ten of its twenty roots fly off |

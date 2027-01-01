@@ -78,7 +78,7 @@ Runs with Nim 2 (to C and to JavaScript), with [Nimony](https://github.com/nim-l
        what: "Write a formula of x and y, and it becomes a land with hills and seas, which moves under your fingers."),
   Tile(name: "roots", title: "Roots that fly", href: d & "roots-that-fly/", moves: true,
        what: "Twenty numbers in a row, and one tiny change that makes ten of them leave the line. Move the slider and watch."),
-  Tile(name: "modes", title: "Two drums, one sound", href: d & "two-drums-that-sound-the-same/", moves: true,
+  Tile(name: "modes", title: "You cannot hear the shape of a drum", href: d & "two-drums-that-sound-the-same/", moves: true,
        what: "Two drums of different shapes that make the same sound. Hit them on the page and listen."),
   Tile(name: "guns", title: "The game of life, on a GPU", href: d & "the-game-of-life-on-a-gpu/", moves: true,
        what: "The same game on 600,000 cells, where all of them ask their neighbours at the same moment. Draw on it."),

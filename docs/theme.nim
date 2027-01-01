@@ -933,7 +933,7 @@ TOWN
 .app-crank path { stroke: var(--neutral-8); stroke-width: 9; stroke-linecap: round; }
 .app-crank g circle { fill: var(--primary); stroke: none; }
 .app-crank path + circle, .app-crank g + circle { fill: var(--primary); stroke: none; }
-/* two drums (the post Two drums that sound the same): purple is up, blue is down, a wall is ink */
+/* two drums (the post You cannot hear the shape of a drum): purple is up, blue is down, a wall is ink */
 svg.drum { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
 .drum-skin { fill: var(--surface); stroke: none; }
 .drum-edge { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
