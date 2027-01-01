@@ -1,0 +1,4 @@
+# What compared.py printed on 1 January 2027, with Pillow and matplotlib of that day.
+table 34646 bytes, Pillow 31872 (9% larger)
+red_green_blue 40246 bytes, Pillow 24838 (62% larger)
+furthest from matplotlib's viridis: 7 of 255

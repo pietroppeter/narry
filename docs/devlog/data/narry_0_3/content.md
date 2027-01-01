@@ -28,6 +28,7 @@ narry 0.3.0 came out on 28 December 2026, a day and a half after 0.2.0. It has t
 - 119 commits since 0.2.0, 153 posts (105), 19,356 calls compared with NumPy.
 - Missing: threads in narry's own backend, fast large decompositions and sorts, 64 bits on a GPU. Labels and sparse tables are not planned as part of the array.
 - The figure is a snow globe with a town in it, computed in the browser. Its water flows through the houses.
+- 0.3.2 (1 January 2027) adds `narry/picture` (`savePicture`, a pixel for each number), `meshgrid(x, y)` beside the list, and a README in the installed package.
 
 ## Terms
 

@@ -2203,6 +2203,21 @@
           "gives": "An array saved as a picture in one line, meshgrid(x, y) as in NumPy, and a README in the installed package.",
           "what": "Four coding agents that knew nothing of narry each wrote a page with it on 1 January 2027. Three things stopped them. Each wrote a PNG or BMP writer, because `draw` explains an array with large numbered tiles and a pattern of 256 by 256 numbers wants a pixel for each. `meshgrid(x, y)`, as one of them typed it, did not compile (decision 0149). And the package that nimble installs had no README, so two of them learnt narry from its source alone. The last two are done. The picture function is a small module that the entry point leaves out, like `draw`; Pietro sees its name and how it is used before it goes in. The post tells where the three come from.",
           "done_when": "A table with a choice of colours, and an array of red, green and blue, are saved as a PNG that other programs read, on both compilers; `meshgrid(x, y)` compiles; CI fails when the installed package has no README; and the post is out.",
+          "status": "done",
+          "owner": "Fix the gaps fresh agents met",
+          "post": "four-agents-who-had-never-seen-narry",
+          "pr": 525
+        },
+        {
+          "id": "release-0-3-2",
+          "needs": [
+            "newcomers-gaps"
+          ],
+          "kind": "release",
+          "title": "narry 0.3.2",
+          "gives": "An array saved as a picture, for a program that installs narry with nimble.",
+          "what": "The release of what four agents new to narry were stopped by, made as the rules for a release say. Pietro publishes it. Nothing changes for Python, which gets the same version.",
+          "done_when": "0.3.2 installs with nimble and with uv, lengi finds nothing, and the pages Effort and Weight have its row.",
           "status": "started",
           "owner": "Fix the gaps fresh agents met"
         }
@@ -2484,6 +2499,18 @@
     }
   ],
   "ideas": [
+    {
+      "id": "unravel-index",
+      "title": "The row and the column of a position",
+      "what": "`argmax(a)` without an axis gives one position, counted through the whole table. NumPy's `unravel_index` turns it into a row and a column, and narry has nothing for that: one divides by hand. The standard has no such function.",
+      "idea": {
+        "on": "2027-01-01",
+        "from": "an agent that had never seen narry",
+        "why": "It looked for the summit of an island in a table of heights, and wrote this in the note it left for narry at the end of [its page](../devlog/four-agents-who-had-never-seen-narry/).",
+        "good": "Where is the largest number of a table? is a common question, and the answer wanted is a place.",
+        "bad": "It is two short operations by hand, and one more name that the standard does not have."
+      }
+    },
     {
       "id": "nimony-in-a-page",
       "title": "narry in WebAssembly, through Nimony",

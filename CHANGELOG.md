@@ -6,8 +6,20 @@ site's Decisions page).
 
 ## Unreleased
 
+## 0.3.2 (1 January 2027)
+
+A small release: an array can be saved as a picture, and two things that stopped agents new to narry are mended. A program written for 0.3.1 needs no edit.
+
+**Measured against:** the Array API standard 2025.12 and NumPy 2.5.5. **Compiles on:** Nim 2.4 or later, for C
+and for a web page (`nim js`), and Nimony 6.0.0 (29 December 2026).
+
+- **An array can be saved as a picture**, a pixel for each number: `import narry/picture`, then `savePicture("waves.png", a)`. A table takes a list of colours, and an array with a
+  third axis of length 3 is red, green and blue. `picture(a)` gives the same PNG without a file. It needs no other package.
 - **`meshgrid(x, y)` and `meshgrid(x, y, z)` work**, as they are typed in NumPy. The list, `meshgrid([x, y])`, works as before.
 - **The installed package has the README**, and `narry.nim` starts with links to the user guide and to what a coding agent reads.
+- **For Python**, nothing changes.
+
+The known problem of 0.3.1 is still there: the GPU backend does not compile together with narry's ready-made library (`-d:narryLibrary`).
 
 ## 0.3.1 (31 December 2026)
 
