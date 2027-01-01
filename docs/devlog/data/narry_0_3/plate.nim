@@ -1,4 +1,4 @@
-## The town of *A town of arrays* set in the globe of *What happens in a snow globe*: where the land and the roofs are in the glass, how a flake
+## The town of *A 3D town made only with arrays* set in the globe of *What happens in a snow globe*: where the land and the roofs are in the glass, how a flake
 ## comes to rest on them, and which flakes are behind a hill. Plain Nim, on rows of floats, as heap.nim beside the globe.
 import std/math
 import narry except round

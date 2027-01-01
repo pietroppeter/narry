@@ -1,22 +1,22 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
-# A town of arrays
+# A 3D town made only with arrays
 
 ## Point
-A small town in the snow, built in the browser from one number (a seed). Seven trades make it, each a few lines of narry.
+A small 3D scene can be made with an array library alone, with no 3D engine. narry computes where every corner of the town is, the colour of each face and which face is in front; the browser's canvas only fills the polygons. Each thing in the town is one array operation, and the second figure shows the line of narry under each step.
 
 ## Facts
 - Town 7 has 24 houses, 190 firs and a lake.
-- Surveyor: random numbers taken apart into waves (`rfftn`), each made weaker the shorter it is, and put together again (`irfftn`). The lowest tenth of the land is the lake. The land is 73 by 73 heights.
-- Council: a wish (flat, dry, near the middle) and `choice` with weights, one family at a time.
-- Builder: five patterns of a house, turned by a stack of small matrices, one for each house.
-- Walkers: the cheapest way to church. Every post asks its eight neighbours again and again, 91 rounds in town 7 (Bellman and Ford's method). Where many pass, there is a path.
-- Forester: a second table of waves and `choice`, 190 places at once. A digger, not in the figure, levels the land under the church and each house with `argmin`.
-- Lamplighter: every face beside every lamp by broadcasting, one over the square of the distance, added up.
-- Weather: snow stays on faces that look up, more so high up.
-- Painter: 24,021 corners times one 3 by 3 table, then `argsort`, far faces first.
-- Milliseconds, less is better: build 21.1 in C and 177.8 in JavaScript; light 26.3 and 111.4; turn 0.9 and 6.3. A whole step of a turn took about 37 ms in a Chromium without a graphics card.
+- Hills (`rfftn`, `irfftn`, `sort`): random numbers taken apart into waves (`rfftn`), each made weaker the shorter it is, and put together again (`irfftn`). The lowest tenth of the land is the lake. The land is 73 by 73 heights.
+- Plots (`choice` with weights): a wish (flat, dry, near the middle), drawn one family at a time.
+- Houses (`∙`): five patterns of a house, turned by a stack of small matrices, one for each house.
+- Paths (`minimum`): the cheapest way to church. Every post asks its eight neighbours again and again, 91 rounds in town 7 (Bellman and Ford's method). Where many pass, there is a path.
+- Firs (`choice`): a second table of waves and `choice`, 190 places at once. A step that is not in the figure levels the land under the church and each house with `argmin`.
+- Lamps (broadcasting, `sum`): every face beside every lamp by broadcasting, one over the square of the distance, added up.
+- Snow (a comparison, `clip`): snow stays on faces that look up, more so high up.
+- Turning the town (`∙`, `argsort`): 24,021 corners times one 3 by 3 table, then `argsort`, far faces first.
+- Milliseconds, less is better: build 21.1 in C and 177.8 in JavaScript; light 26.3 and 111.4; turn 0.9 and 6.3.
 - `check.nim` holds for towns 7, 8 and 9: no house in the lake, no two on one plot, everybody reaches the church, turning changes no length. C, JavaScript and Nimony agree on the church, the first homes and the number of posts in the lake.
-- For narry: nothing changes in `src/`. Counting into bins (`bincount`, `add.at`) and a border around a table are missing in the standard, again. On Nimony an object that holds arrays cannot be filled in step by step.
+- For narry: counting into bins (`bincount`, `add.at`) and a border around a table are missing in the standard, again. On Nimony an object that holds arrays cannot be filled in step by step.
 - Townscaper works the other way round: the player adds blocks, and the program finds pieces that fit.
 
 ## Terms

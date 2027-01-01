@@ -138,7 +138,7 @@ func tokensCss(): string =
 
 # >>> only narry
 const townColours*: array[7, (string, string)] = [
-  ## The colours of the post *A town of arrays*, the same in both modes, as a photograph: lists, that its program reads from the page.
+  ## The colours of the post *A 3D town made only with arrays*, the same in both modes, as a photograph: lists, that its program reads from the page.
   # snow, ice, path, rock, grass, water, earth, plaster, ochre, brick, timber, stone, slate, tiles, door, window, needles, trunk, metal, lamp
   ("paints", "#F4F7FA #A9C6D8 #A8967F #7C7A7C #7E9A56 #3F7FA0 #6B5344 #F0E6D2 #E0A84E #B5523B #7A4E33 #9A938A #4C5763 #A8452F #4A2E20 " &
              "#2C3E50 #2F5D43 #5A4030 #2B2B30 #FFE3A0"),
@@ -851,7 +851,7 @@ figure.interactive { padding: 1rem; background: var(--surface); border: 1px soli
 .arr .ptr text { fill: var(--primary-text); font-size: 13px; }
 .arr .dim { opacity: .5; }
 .arr text.mark { font-size: 14px; }
-/* the town (the post A town of arrays): its colours are read by the program that paints it */
+/* the town (the post A 3D town made only with arrays): its colours are read by the program that paints it */
 TOWN
 .app-town svg, .app-town canvas { display: block; width: 100%; height: auto; aspect-ratio: 720 / 560; touch-action: pan-y; cursor: grab; }
 .app-legend { list-style: none; margin: .5rem 0; padding: 0; display: grid; gap: .45rem; font-size: .9rem; line-height: 1.4; }

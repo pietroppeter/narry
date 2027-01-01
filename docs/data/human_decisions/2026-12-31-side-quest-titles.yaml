@@ -54,3 +54,10 @@
   decision: "Nine are taken. The town of arrays is left out, to be talked about first: its article dwells on the seed, which is not its point, and its relevance to narry is not clear."
   kind: steer
   weight: chose
+- at: 2027-01-01 07:30
+  phase: 7
+  about: side quests
+  context: "The article of the town dwelt on its seed and on a story of seven trades. Proposed: say first that an array library is enough for a small 3D scene, show the line of narry under each step, and name the operations in the section titles."
+  decision: "Yes to all of it, with the title A 3D town made only with arrays. The other articles are to be looked at for the same mistake, a story that hides what narry does."
+  kind: steer
+  weight: chose
