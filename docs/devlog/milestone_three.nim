@@ -186,9 +186,9 @@ A side quest is a post that uses the library for something playful, or tells a p
 
 | Side quest | What it found |
 | --- | --- |
-| [A Mandelbrot set, broadcast](../a-mandelbrot-set-broadcast/) | A row, a column and two lines draw it. The picture showed how much a chain of operations pays for its temporaries, the new array that each operation makes, and that `nonzero` was slow. |
+| [A Mandelbrot set without a loop](../a-mandelbrot-set-broadcast/) | A row, a column and two lines draw it. The picture showed how much a chain of operations pays for its temporaries, the new array that each operation makes, and that `nonzero` was slow. |
 | [The price of a small array](../the-price-of-a-small-array/) | Adding ten numbers took seventy times what a loop takes. A change of twenty lines made it five times faster in a browser, and the last build step started from it. |
-| [A number that is not there](../a-number-that-is-not-there/) | Missing values stay out of the array: a masked array is a separate type of under forty lines (decision 0057). |
+| [Three ways to say that a value is missing](../a-number-that-is-not-there/) | Missing values stay out of the array: a masked array is a separate type of under forty lines (decision 0057). |
 | [Iverson's examples, run again](../iversons-examples-run-again/) | Twenty-four programs that Kenneth Iverson, who made the array language APL, printed in 1979, checked against his answers. Factorials and binomials are missing: in Python they are SciPy's. |
 | [A sound as a picture](../a-sound-as-a-picture/) | The first Fourier transform on narry, written in the page, with tests that the real one will use. |
 | [A Nimony plugin that knows arrays](../a-plugin-that-knows-arrays/) | A plugin is a program that Nimony runs while it compiles. One that joins twelve operations into one loop makes them six times faster, but few formulas are that long. The library carries no plugin (decision 0062, proposed). |

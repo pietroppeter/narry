@@ -1,5 +1,5 @@
 ## Reads the two months of milan.txt: the numbers as the file has them, and which ones the
-## archive marks as doubtful. For the post *A number that is not there*.
+## archive marks as doubtful. For the post *Three ways to say that a value is missing*.
 import std/[strutils, os]
 
 const

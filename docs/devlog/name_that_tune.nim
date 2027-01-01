@@ -1,4 +1,4 @@
-## devlog: 26 Dec 2026 06:20 side.24 | Name that tune | A few seconds of an old song, buried in noise, and a program that says which one it is. How Shazam does it, rebuilt with arrays: keep only the brightest points in the picture of a sound, and count how many pairs of them agree on where in the song we are.
+## devlog: 26 Dec 2026 06:20 side.24 | Recognising a song, the way Shazam does | A few seconds of an old song, buried in noise, and a program that says which one it is. How Shazam does it, rebuilt with arrays: keep only the brightest points in the picture of a sound, and count how many pairs of them agree on where in the song we are.
 ## kind: side
 import std/[strutils, strformat, json, math]
 import nimib

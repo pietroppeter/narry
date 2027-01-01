@@ -34,5 +34,5 @@ narry's own CPU backend, compiled to WebAssembly and called from JavaScript, giv
 ## Links
 
 - Decision 0119 (Pietro accepted it on 26 December 2026), In a page, the heavy loops come along in WebAssembly
-- A backend in WebAssembly
+- numpy-ts as a backend for narry
 - numpy-ts by Nicolas Dupont, version 1.8.0

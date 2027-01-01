@@ -33,5 +33,5 @@
 ## Links
 
 - `before.txt`, `numpy.txt`, `speed.txt` and `asked.nim`, here
-- [Roots that fly](https://pietroppeter.github.io/narry/devlog/roots-that-fly/), where the mistake was found
+- [One tiny change, and ten roots fly away](https://pietroppeter.github.io/narry/devlog/roots-that-fly/), where the mistake was found
 - [On matrix balancing and eigenvector computation](https://arxiv.org/abs/1401.5766)

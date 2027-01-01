@@ -1,5 +1,5 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
-# Proofs that run
+# Running Iverson's proofs on random arrays
 
 ## Point
 

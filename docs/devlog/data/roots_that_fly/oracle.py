@@ -1,7 +1,7 @@
 # /// script
 # dependencies = ["mpmath==1.3.0"]
 # ///
-# The roots with 60 digits, from the exact coefficients, for check.nim of the post Roots that fly: writes expected.nim beside this file.
+# The roots with 60 digits, from the exact coefficients, for check.nim of the post One tiny change, and ten roots fly away: writes expected.nim beside this file.
 #   uv run docs/devlog/data/roots_that_fly/oracle.py
 from pathlib import Path
 from mpmath import mp, mpf, polyroots

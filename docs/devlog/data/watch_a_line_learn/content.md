@@ -1,5 +1,5 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
-# Watch a line learn
+# Watch a line learn to separate points
 
 ## Point
 

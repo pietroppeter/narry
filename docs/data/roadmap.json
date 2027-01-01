@@ -452,7 +452,7 @@
           "id": "masks",
           "kind": "build",
           "title": "An array between the brackets",
-          "what": "Indexing with an array: a mask of bools (`z[z < 0] = 0`, the formula relu-mask), an array of integers and the ellipsis. The plan is decision 0048, from the post An array between the brackets: the dtype tells a mask from positions; each speaks of its own axis; arrays of integers side by side go in pairs, and what NumPy answers in a surprising shape is refused; the ellipsis is `…`, or `ellipsis`. First to get right: `a[m] += x`, which a plain `+=` loses in silence, because what a mask reads is a copy (a macro on Nim 2 and a plugin on Nimony can see the brackets; the post's data folder has both). On the tape, one value written through a mask is recorded as `where`, positions are recorded, and reading through a mask runs the tape and goes on, as `nonzero` does. Reading is `take`; only a write through positions wants a new request. The nineteen formulas of the post's try-out (docs/devlog/data/indexing_with_masks/) move into formulas/, and the user guide shows a mask beside its `where`. Found by the side quest A Mandelbrot set, broadcast: a write at a list of places (`count[places] = turn`) is wanted beside the mask; without it `turnsOfTheLiving` sorts the places with `argsort` to put its answers back.",
+          "what": "Indexing with an array: a mask of bools (`z[z < 0] = 0`, the formula relu-mask), an array of integers and the ellipsis. The plan is decision 0048, from the post An array between the brackets: the dtype tells a mask from positions; each speaks of its own axis; arrays of integers side by side go in pairs, and what NumPy answers in a surprising shape is refused; the ellipsis is `…`, or `ellipsis`. First to get right: `a[m] += x`, which a plain `+=` loses in silence, because what a mask reads is a copy (a macro on Nim 2 and a plugin on Nimony can see the brackets; the post's data folder has both). On the tape, one value written through a mask is recorded as `where`, positions are recorded, and reading through a mask runs the tape and goes on, as `nonzero` does. Reading is `take`; only a write through positions wants a new request. The nineteen formulas of the post's try-out (docs/devlog/data/indexing_with_masks/) move into formulas/, and the user guide shows a mask beside its `where`. Found by the side quest A Mandelbrot set without a loop: a write at a list of places (`count[places] = turn`) is wanted beside the mask; without it `turnsOfTheLiving` sorts the places with `argsort` to put its answers back.",
           "done_when": "The formula relu-mask is written and has NumPy's values, the referee has cases for `getitem` and `setitem` with a mask and with integers, and `capabilities` tells the truth about each backend.",
           "status": "done",
           "post": "a-write-that-is-not-lost",
@@ -477,7 +477,7 @@
           "id": "complex",
           "kind": "build",
           "title": "Complex numbers",
-          "what": "The dtypes `complex64` and `complex128` on the three targets, after The rest of the elementwise functions and Casting (it widens every kernel they add): promotion, the kernels with NumPy's values (branch cuts and signed zeros included), `conj`, `real`, `imag`, `__complex__`. What the research found (the post Complex numbers, for two compilers and a browser; decision 0052, proposed): the numbers are stored as pairs in the `seq[float32]` or `seq[float64]` there is, `real(z)` and `imag(z)` are views with twice the stride, so an array gets a dtype of its own beside its buffer's. The arithmetic is not `std/complex`'s: the textbook product, NumPy's quotient, and a port of `npy_math_complex.c.src` (with its FreeBSD notice) for the rest; each product rounded by itself on JavaScript, and `-ffp-contract=off` on C. One number is `Complex[float]`, typed `complex(1.0, 2.0)` or `1 + 2'j`; `complex(re, im)` takes two arrays. An order and a cast to a real dtype fail. Cases first, listed in the post: the hard ones of its `cases.json`, both sides of every cut with both zeros, products from NumPy with `NPY_DISABLE_CPU_FEATURES` (no fused instruction) to the bit, a real number beside a complex array, sums of 3 to 10,000 numbers (NumPy's complex sum has four running totals, not eight), views; and the referee gets a tolerance on the whole number, in epsilons of its modulus. Found by the side quest A Mandelbrot set, broadcast: `z * z + c` on two real arrays is 12 operations a turn where complex arrays need five, and NumPy draws the picture in half the time with `complex128` (301 ns a point against 587); that program, `docs/devlog/data/a_mandelbrot_set_broadcast/mandelbrot.nim`, is there to be rewritten and timed again.",
+          "what": "The dtypes `complex64` and `complex128` on the three targets, after The rest of the elementwise functions and Casting (it widens every kernel they add): promotion, the kernels with NumPy's values (branch cuts and signed zeros included), `conj`, `real`, `imag`, `__complex__`. What the research found (the post Complex numbers, for two compilers and a browser; decision 0052, proposed): the numbers are stored as pairs in the `seq[float32]` or `seq[float64]` there is, `real(z)` and `imag(z)` are views with twice the stride, so an array gets a dtype of its own beside its buffer's. The arithmetic is not `std/complex`'s: the textbook product, NumPy's quotient, and a port of `npy_math_complex.c.src` (with its FreeBSD notice) for the rest; each product rounded by itself on JavaScript, and `-ffp-contract=off` on C. One number is `Complex[float]`, typed `complex(1.0, 2.0)` or `1 + 2'j`; `complex(re, im)` takes two arrays. An order and a cast to a real dtype fail. Cases first, listed in the post: the hard ones of its `cases.json`, both sides of every cut with both zeros, products from NumPy with `NPY_DISABLE_CPU_FEATURES` (no fused instruction) to the bit, a real number beside a complex array, sums of 3 to 10,000 numbers (NumPy's complex sum has four running totals, not eight), views; and the referee gets a tolerance on the whole number, in epsilons of its modulus. Found by the side quest A Mandelbrot set without a loop: `z * z + c` on two real arrays is 12 operations a turn where complex arrays need five, and NumPy draws the picture in half the time with `complex128` (301 ns a point against 587); that program, `docs/devlog/data/a_mandelbrot_set_broadcast/mandelbrot.nim`, is there to be rewritten and timed again.",
           "done_when": "The rows of the coverage map that say started because complex is missing say done, and the conformance test runs complex cases on every backend and target.",
           "status": "done",
           "post": "complex-arrays",
@@ -654,7 +654,7 @@
           ],
           "kind": "build",
           "title": "An optimiser",
-          "what": "L-BFGS on arrays, in the form the research chose (How an optimiser stops; decision 0069): the textbook's two loops over the last ten steps, with SciPy's own search and stopping rules, no bounds, asked where to look and told what is there. A first draft is docs/devlog/data/how_an_optimiser_stops/walk.nim and search.nim. Beside the library and not in it. Tried first on functions whose lowest point is known, then on the loss of a logistic regression. Its slope is a formula: the difference of two close points is only a rough check of it, since its digits cancel (the post Proofs that run measures how many). It lives in examples/scipy/ (decision 0067, proposed). reference/scipy/optimize.nim has three such functions with SciPy's own walk, and reference/scikit_learn/logistic_regression.nim the lowest point of nine regressions. From the side quest Watch a line learn: `w -= step` fails on a backend that is not written to, such as the tape, so a step that should run on any backend is `w = w - step`; and an optimiser that reads the loss needs one that never gives NaN.",
+          "what": "L-BFGS on arrays, in the form the research chose (How an optimiser stops; decision 0069): the textbook's two loops over the last ten steps, with SciPy's own search and stopping rules, no bounds, asked where to look and told what is there. A first draft is docs/devlog/data/how_an_optimiser_stops/walk.nim and search.nim. Beside the library and not in it. Tried first on functions whose lowest point is known, then on the loss of a logistic regression. Its slope is a formula: the difference of two close points is only a rough check of it, since its digits cancel (the post Running Iverson's proofs on random arrays measures how many). It lives in examples/scipy/ (decision 0067, proposed). reference/scipy/optimize.nim has three such functions with SciPy's own walk, and reference/scikit_learn/logistic_regression.nim the lowest point of nine regressions. From the side quest Watch a line learn to separate points: `w -= step` fails on a backend that is not written to, such as the tape, so a step that should run on any backend is `w = w - step`; and an optimiser that reads the loss needs one that never gives NaN.",
           "done_when": "It finds the known lowest points, on Nim, on Nimony and in JavaScript, and the post says what the library lacked or made awkward.",
           "owner": "Build the optimiser for a fit",
           "status": "done",
@@ -683,7 +683,7 @@
           ],
           "kind": "build",
           "title": "A logistic regression, in scikit-learn's style",
-          "what": "`fit` and `predict` on narry: two classes and more, with and without an intercept, with scikit-learn's penalty. The formulas are in formulas/formulas.nim. It runs on the reference CPU backend; whether it also runs on the backend that records is a finding. It lives in examples/scikit_learn/. Its answers are in reference/scikit_learn/logistic_regression.nim: start from `lossAt` and `slopeAt`, which need no optimiser (tests/test_fits.nim has the formula). `expit` and `logsumexp`, with their hard cases, are in reference/scipy/special.nim. scikit-learn 1.10 calls the penalty `alpha`; `C` is on its way out. The optimiser is examples/scipy/optimize.nim, and `fitOf` in tests/answers.nim calls it with scikit-learn's settings on all nine cases. From the side quest Watch a line learn: the textbook loss, `y * log(p) + (1 - y) * log(1 - p)`, gave NaN in an ordinary fit once a point was very far from the line; `mean(logaddexp(0.0, z) - y * z)` does not. And when a line can part the classes there is no lowest place without a penalty: such points test nothing without one.",
+          "what": "`fit` and `predict` on narry: two classes and more, with and without an intercept, with scikit-learn's penalty. The formulas are in formulas/formulas.nim. It runs on the reference CPU backend; whether it also runs on the backend that records is a finding. It lives in examples/scikit_learn/. Its answers are in reference/scikit_learn/logistic_regression.nim: start from `lossAt` and `slopeAt`, which need no optimiser (tests/test_fits.nim has the formula). `expit` and `logsumexp`, with their hard cases, are in reference/scipy/special.nim. scikit-learn 1.10 calls the penalty `alpha`; `C` is on its way out. The optimiser is examples/scipy/optimize.nim, and `fitOf` in tests/answers.nim calls it with scikit-learn's settings on all nine cases. From the side quest Watch a line learn to separate points: the textbook loss, `y * log(p) + (1 - y) * log(1 - p)`, gave NaN in an ordinary fit once a point was very far from the line; `mean(logaddexp(0.0, z) - y * z)` does not. And when a line can part the classes there is no lowest place without a penalty: such points test nothing without one.",
           "done_when": "As many steps as scikit-learn and coefficients within 1e-6 of the largest for the fits that arrive within its 100 steps, and no further from the lowest point than the slope and the reach allow (decision 0069), on Nim, on Nimony and in JavaScript, and the post says what the library lacked or made awkward.",
           "owner": "Build a logistic regression like scikit-learn's",
           "status": "done",
@@ -741,7 +741,7 @@
           "id": "milestone-4",
           "kind": "plan",
           "title": "Milestone M4, and a look back at the usage phase",
-          "what": "The step that closes the phase (decision 0042). The regression and the piece of SciPy run on the page beside the answers of the originals. It gathers what every step of the phase found missing or awkward into one list, and gives each item a step on the roadmap or a reason to leave it. Then the look back, the changes to AGENTS.md, and the split into phases. Already on the list, from Which piece of SciPy: a function of one number carried over an array, with broadcasting (a special function written as a loop was nine times as fast as with arrays); and from the side quest Watch a line learn: `stack([a, b])` takes plain brackets, while `asarray([1.0, 2.0])` does not compile and wants `@[1.0, 2.0]`. From Many searches at once: an argument that may be left out has no value to stand for it (a NaN with no axes does, in examples/scipy/elementwise.nim); and a plain number does not go where a function wants an array, so a start is typed `asarray(0.0)`, which is float64 also beside float32. From A logistic regression like scikit-learn's: classes with names (`cat`, `dog`) cannot be in an array; every new array must be told its backend (`zeros(@[k], backend = backend(X))`), and forgetting it shows only on another backend; `asarray(x, bkTape)` does not compile, because the second place is the dtype; a program that compiles on Nimony both ways includes a file of `compat/`; and `expit`, `logsumexp` and `softmax`, now in examples/scipy/special.nim, were written three times. From Where a fit spends its time: the largest of each short row (`max(z, axis = 1)` on rows of ten) takes 7% of a fit on C, 2.4 ns a number; and in JavaScript the loops on `float32` and on whole numbers still call `plain` for each operation, as those on `float64` did until then.",
+          "what": "The step that closes the phase (decision 0042). The regression and the piece of SciPy run on the page beside the answers of the originals. It gathers what every step of the phase found missing or awkward into one list, and gives each item a step on the roadmap or a reason to leave it. Then the look back, the changes to AGENTS.md, and the split into phases. Already on the list, from Which piece of SciPy: a function of one number carried over an array, with broadcasting (a special function written as a loop was nine times as fast as with arrays); and from the side quest Watch a line learn to separate points: `stack([a, b])` takes plain brackets, while `asarray([1.0, 2.0])` does not compile and wants `@[1.0, 2.0]`. From Many searches at once: an argument that may be left out has no value to stand for it (a NaN with no axes does, in examples/scipy/elementwise.nim); and a plain number does not go where a function wants an array, so a start is typed `asarray(0.0)`, which is float64 also beside float32. From A logistic regression like scikit-learn's: classes with names (`cat`, `dog`) cannot be in an array; every new array must be told its backend (`zeros(@[k], backend = backend(X))`), and forgetting it shows only on another backend; `asarray(x, bkTape)` does not compile, because the second place is the dtype; a program that compiles on Nimony both ways includes a file of `compat/`; and `expit`, `logsumexp` and `softmax`, now in examples/scipy/special.nim, were written three times. From Where a fit spends its time: the largest of each short row (`max(z, axis = 1)` on rows of ten) takes 7% of a fit on C, 2.4 ns a number; and in JavaScript the loops on `float32` and on whole numbers still call `plain` for each operation, as those on `float64` did until then.",
           "done_when": "The other steps are merged, the post is on the site with the proof run in it, every gap found has a step or a reason, and the next phase has its plan step.",
           "owner": "Set up the narry stage",
           "status": "done",
@@ -1100,7 +1100,7 @@
             "linalg-eig"
           ],
           "title": "Balance a table before its eigenvalues",
-          "what": "Found by the side quest Roots that fly. For the table of the polynomial with the roots 1 to 20, whose numbers go from 1 to 14 billion billions, `eigvals` answers 105 twice and eighteen zeros, and says nothing. NumPy finds the roots, because LAPACK balances first: it multiplies a column by a power of two and divides the row of the same place by it, until the two are about as large, which costs no digit (Osborne; Parlett and Reinsch). The judge passes our answer, since it is a few roundings away beside the largest number of the table, so the step also needs hard tables that ask for the values themselves. The toy `balanced` in docs/devlog/data/roots_that_fly/roots.nim does it for one table; a real one belongs in src/narry/schur.nim, brings the eigenvectors back, and weighs with the 2-norm: James, Langou and Lowery (arXiv 1401.5766) show that the older rule can spoil an answer.",
+          "what": "Found by the side quest One tiny change, and ten roots fly away. For the table of the polynomial with the roots 1 to 20, whose numbers go from 1 to 14 billion billions, `eigvals` answers 105 twice and eighteen zeros, and says nothing. NumPy finds the roots, because LAPACK balances first: it multiplies a column by a power of two and divides the row of the same place by it, until the two are about as large, which costs no digit (Osborne; Parlett and Reinsch). The judge passes our answer, since it is a few roundings away beside the largest number of the table, so the step also needs hard tables that ask for the values themselves. The toy `balanced` in docs/devlog/data/roots_that_fly/roots.nim does it for one table; a real one belongs in src/narry/schur.nim, brings the eigenvectors back, and weighs with the 2-norm: James, Langou and Lowery (arXiv 1401.5766) show that the older rule can spoil an answer.",
           "done_when": "The eigenvalues of that table are the roots, as close as NumPy's, on every backend; the hard tables of eig still pass, and new ones are judged by their eigenvalues.",
           "owner": "Set up the narry stage",
           "status": "done",
@@ -2229,12 +2229,12 @@
           "needs": [
             "gpu-in-a-page"
           ],
-          "what": "Found by the side quest The game of life, on a GPU: compiled with nim js, an array of the GPU backend that nobody uses keeps its memory until the browser looks for it, so nearly every step of a program asks for a new piece. On a Mac a generation of a million cells took 11 to 35 ms in Chrome, and 1 ms with C on the same GPU, and the kernel alone was three times slower with new memory each time. A function of the library knows which of its inner arrays nobody will see again: try whether it can give them back itself, without a new word for the user, and find out where the rest of the time goes (probe.nim of that post measures it).",
+          "what": "Found by the side quest The Game of Life on a GPU: compiled with nim js, an array of the GPU backend that nobody uses keeps its memory until the browser looks for it, so nearly every step of a program asks for a new piece. On a Mac a generation of a million cells took 11 to 35 ms in Chrome, and 1 ms with C on the same GPU, and the kernel alone was three times slower with new memory each time. A function of the library knows which of its inner arrays nobody will see again: try whether it can give them back itself, without a new word for the user, and find out where the rest of the time goes (probe.nim of that post measures it).",
           "done_when": "The probe of the post makes fewer new pieces of memory and is faster in Chrome on a Mac, no array that is still used is given back (the tests say so), or a post says why it cannot be done.",
           "status": "planned",
           "idea": {
             "on": "2026-12-26",
-            "from": "The side quest [The game of life, on a GPU](../devlog/the-game-of-life-on-a-gpu/)",
+            "from": "The side quest [The Game of Life on a GPU](../devlog/the-game-of-life-on-a-gpu/)",
             "why": "In a web page, a step of the game took 11 to 35 ms in Chrome, and 1 ms in a program in C on the same Mac. Part of the time goes in asking for new memory at nearly every step.",
             "good": "Animations with arrays on a GPU in a page could be much faster, with nothing new for the user to learn.",
             "bad": "Giving back memory that is still in use would make wrong numbers. And we do not know yet how much of the time the memory takes."
@@ -2248,12 +2248,12 @@
           "needs": [
             "one-kernel"
           ],
-          "what": "Found by the side quest The game of life, on a GPU: a concat, and so a roll, ends a formula on the GPU backend, and a generation of the game is 8 kernels with slices and 18 with rolls where one would do. Try reading a rolled array as a slice is read, with a rule for the index in the kernel, and see what it gains on the ways of that post.",
+          "what": "Found by the side quest The Game of Life on a GPU: a concat, and so a roll, ends a formula on the GPU backend, and a generation of the game is 8 kernels with slices and 18 with rolls where one would do. Try reading a rolled array as a slice is read, with a rule for the index in the kernel, and see what it gains on the ways of that post.",
           "done_when": "A generation written with rolls is one or two kernels with the same boards, timed on a Mac before and after, or the step says why it is not worth it.",
           "status": "planned",
           "idea": {
             "on": "2026-12-26",
-            "from": "The side quest [The game of life, on a GPU](../devlog/the-game-of-life-on-a-gpu/)",
+            "from": "The side quest [The Game of Life on a GPU](../devlog/the-game-of-life-on-a-gpu/)",
             "why": "Written with `roll`, a step of the game sends 18 small programs to the GPU, and with slices 8, where one could do.",
             "good": "`roll` is the natural way to write a program that looks at its neighbours, and it would no longer be the slow one.",
             "bad": "It is one more special case in the part of the GPU backend that is hardest to get right, for one function."
@@ -2507,7 +2507,7 @@
       "idea": {
         "on": "2026-12-28",
         "from": "Pietro, after the snowflake ran on a real Playdate",
-        "why": "A step of the crystal took 120 ms on the console with formulas on arrays, and 8 ms as one loop written by hand ([A snowflake with a crank](../devlog/a-snowflake-with-a-crank/)). Pietro asked whether Nimony, which can make one loop of a formula, would give a better backend there.",
+        "why": "A step of the crystal took 120 ms on the console with formulas on arrays, and 8 ms as one loop written by hand ([Growing a snowflake on a Playdate](../devlog/a-snowflake-with-a-crank/)). Pietro asked whether Nimony, which can make one loop of a formula, would give a better backend there.",
         "good": "A program for the console could be written with formulas and still be fast enough. It would also show that the backends of narry really can be exchanged, on a device very unlike a computer. What it learns about walking the memory once could help the other backends.",
         "bad": "Few people would use it. Both ways may fail: we do not know whether Nimony's programs can be built for the console, and the second way is a new kind of backend. Until then a loop written by hand does the job."
       }
@@ -2603,7 +2603,7 @@
           "random"
         ],
         "kind": "side",
-        "title": "Proofs that run",
+        "title": "Running Iverson's proofs on random arrays",
         "what": "Proposed by Iverson's examples, run again. Section 4 of the Turing lecture of 1979 proves identities (dualities, the associativity of the matrix product, products of polynomials) as chains of lines that can each be run. Run every step on random arrays: a kind of test narry does not have, which needs no answers from NumPy, and where floats break an identity that holds on paper.",
         "done_when": "The post ships, its code runs when the page is built, and it says whether such tests belong in the library's own.",
         "status": "done",
@@ -2624,7 +2624,7 @@
         "status": "planned",
         "idea": {
           "on": "2026-12-25",
-          "from": "The post [Proofs that run](../devlog/proofs-that-run/)",
+          "from": "The post [Running Iverson's proofs on random arrays](../devlog/proofs-that-run/)",
           "good": "Every program that adds many numbers has this problem, and few people have seen it. The answer is easy to check with whole numbers.",
           "bad": "The subject is told in many places already, and the differences are small until the numbers are chosen to show them."
         }
@@ -2723,7 +2723,7 @@
           "operators-brackets"
         ],
         "kind": "side",
-        "title": "A Mandelbrot set, broadcast",
+        "title": "A Mandelbrot set without a loop",
         "what": "A playful side quest, once there is broadcasting: the Mandelbrot set computed without a loop over pixels, as NumPy tutorials do it, and what it costs.",
         "done_when": "The post ships and its code runs when the page is built.",
         "owner": "Draw the Mandelbrot set with arrays",
@@ -2911,7 +2911,7 @@
         ],
         "kind": "side",
         "title": "Healing a picture",
-        "what": "Proposed by A number that is not there. Punch holes in a picture and fill each with the mean of the neighbours that are there, again and again, until the holes close: masks, slices or roll, and a sum that skips. A button in the page makes a hole and watches it heal.",
+        "what": "Proposed by Three ways to say that a value is missing. Punch holes in a picture and fill each with the mean of the neighbours that are there, again and again, until the holes close: masks, slices or roll, and a sum that skips. A button in the page makes a hole and watches it heal.",
         "done_when": "The post ships, the healing runs in the page, and it says what it taught narry.",
         "owner": "Heal a picture with missing pixels",
         "status": "done",
@@ -2938,7 +2938,7 @@
         "id": "side-nan",
         "kind": "side",
         "title": "Not a number, a biography",
-        "what": "Proposed by A number that is not there. Where NaN comes from, who argued for it in the standard for floats of 1985, why it is not equal to itself, and what libraries do with it in a sort, a maximum and a set. William Kahan's own notes on IEEE 754 are the place to start: the post read their pages on NaN. It takes in the quest Numbers that hurt: NaN stands among the other numbers that break a loop (the ends of a dtype, a zero with a minus, infinity, the largest in the last place), and the page shows which identities of an array survive each. For the GPU phase (the plan for a GPU): WebGPU lets a GPU act as if there were none, and on Apple's a NaN is equal to itself.",
+        "what": "Proposed by Three ways to say that a value is missing. Where NaN comes from, who argued for it in the standard for floats of 1985, why it is not equal to itself, and what libraries do with it in a sort, a maximum and a set. William Kahan's own notes on IEEE 754 are the place to start: the post read their pages on NaN. It takes in the quest Numbers that hurt: NaN stands among the other numbers that break a loop (the ends of a dtype, a zero with a minus, infinity, the largest in the last place), and the page shows which identities of an array survive each. For the GPU phase (the plan for a GPU): WebGPU lets a GPU act as if there were none, and on Apple's a NaN is equal to itself.",
         "done_when": "The post ships with its sources, and says what it taught narry.",
         "status": "done",
         "owner": "Tell the life story of NaN",
@@ -2955,7 +2955,7 @@
         "status": "planned",
         "idea": {
           "on": "2026-12-25",
-          "from": "The post [A number that is not there](../devlog/a-number-that-is-not-there/)",
+          "from": "The post [Three ways to say that a value is missing](../devlog/a-number-that-is-not-there/)",
           "why": "It is often told that the software threw away the measurements of the ozone hole, and that may not be what happened.",
           "good": "It is a good story about data that is marked as doubtful, and it could correct a tale that many people repeat.",
           "bad": "It depends on sources that we have found and not read. If they do not settle the question, there is no post."
@@ -3040,7 +3040,7 @@
         "status": "planned",
         "idea": {
           "on": "2026-12-25",
-          "from": "The post [Watch a line learn](../devlog/watch-a-line-learn/)",
+          "from": "The post [Watch a line learn to separate points](../devlog/watch-a-line-learn/)",
           "why": "With steps that are too long, the line in that post jumped between two places for ever, and with longer ones it showed no pattern.",
           "good": "It might find chaos inside one of the simplest methods of machine learning, and the picture would be our own.",
           "bad": "The picture may turn out to be dull, and we would know only after computing it."
@@ -3066,12 +3066,12 @@
         "id": "side-own-columns",
         "kind": "side",
         "title": "Let it find its own columns",
-        "what": "In Watch a line learn the line bends because it was given squares. A small neural network makes its own columns and learns them with the same walk: two layers, the gradient worked out by hand and checked by nudging, on the board of that post.",
+        "what": "In Watch a line learn to separate points the line bends because it was given squares. A small neural network makes its own columns and learns them with the same walk: two layers, the gradient worked out by hand and checked by nudging, on the board of that post.",
         "done_when": "The post ships, the network learns in the page, and it says what it taught narry.",
         "status": "planned",
         "idea": {
           "on": "2026-12-25",
-          "from": "The post [Watch a line learn](../devlog/watch-a-line-learn/)",
+          "from": "The post [Watch a line learn to separate points](../devlog/watch-a-line-learn/)",
           "why": "The line in that post bends only because it was given the squares of the numbers. A small network could find such columns by itself.",
           "good": "The reader watches a neural network learn, on a board they already know.",
           "bad": "There are many such pages, some very good, and ours would need its own reason to exist."
@@ -3081,7 +3081,7 @@
         "id": "side-deep-zoom",
         "kind": "side",
         "title": "A map of Julia sets, and how deep it goes",
-        "what": "Proposed by A Mandelbrot set, broadcast. Widened by Pietro on 27 December 2026 to a full explorer, of Julia sets as well as the Mandelbrot set, with a look first at the good explorers there are, for what to take from them. Zoom until two neighbouring points are the same float64, and see the picture break; then the same with float32, which breaks far sooner. What a dtype holds, seen instead of told.",
+        "what": "Proposed by A Mandelbrot set without a loop. Widened by Pietro on 27 December 2026 to a full explorer, of Julia sets as well as the Mandelbrot set, with a look first at the good explorers there are, for what to take from them. Zoom until two neighbouring points are the same float64, and see the picture break; then the same with float32, which breaks far sooner. What a dtype holds, seen instead of told.",
         "gives": "An explorer for a finger: the Mandelbrot set, the Julia set of every point of it, and a zoom that goes on after the numbers run out of digits.",
         "done_when": "The post ships, the explorer works with a finger on a phone, its code runs when the page is built, and it says what it taught narry.",
         "owner": "Explore fractals, Mandelbrot and Julia sets",
@@ -3100,7 +3100,7 @@
         "status": "planned",
         "idea": {
           "on": "2026-12-25",
-          "from": "The post [A Mandelbrot set, broadcast](../devlog/a-mandelbrot-set-broadcast/)",
+          "from": "The post [A Mandelbrot set without a loop](../devlog/a-mandelbrot-set-broadcast/)",
           "why": "It was left out twice, there and in A map of Julia sets.",
           "good": "The picture is famous and beautiful, and it needs an operation that the standard lacks, adding many times at one place, so it tests that.",
           "bad": "It needs very many points before the picture is clear, which is slow in a page."
@@ -3345,7 +3345,7 @@
           "linalg-eig"
         ],
         "kind": "side",
-        "title": "Roots that fly",
+        "title": "One tiny change, and ten roots fly away",
         "what": "Proposed by What linear algebra and Fourier transforms are for. Wilkinson's polynomial has the roots 1, 2, ... 20, as far apart as roots can be. He changed one coefficient by less than a billionth of itself and half of them left the real line, which he called the most traumatic experience of his career. The roots of a polynomial are the eigenvalues of a small table, so `eig` draws them: a slider for the change, the roots moving on the plane, and the same done to the table instead, which hardly moves them.",
         "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
         "status": "done",
@@ -3366,7 +3366,7 @@
         "status": "planned",
         "idea": {
           "on": "2026-12-26",
-          "from": "The post [Roots that fly](../devlog/roots-that-fly/)",
+          "from": "The post [One tiny change, and ten roots fly away](../devlog/roots-that-fly/)",
           "why": "That post showed how the roots of a polynomial jump when its numbers change a little. Written in another way, the same curve is safe.",
           "good": "It gives the other half of the story, and the reader draws the curve.",
           "bad": "It needs Chebyshev's polynomials explained first, which is a lot before the fun starts."
@@ -3468,7 +3468,7 @@
           "fft"
         ],
         "kind": "side",
-        "title": "Name that tune",
+        "title": "Recognising a song, the way Shazam does",
         "what": "Proposed by What linear algebra and Fourier transforms are for. A telephone hears a few seconds of a song in a noisy room and names it. Wang's paper of 2003 says how: keep only the peaks of the spectrogram, a constellation, and look for pairs of stars the same distance apart. A few tunes made on the page, one played under noise and from the middle, and the moment the right one stands out. It follows A sound as a picture. It takes in the quest Which keys were pressed?, as its simpler first case: each key of an old telephone plays two pitches at once, and a number is read back from the sound under noise.",
         "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
         "owner": "Name a song from its sound",
@@ -3592,7 +3592,7 @@
         ],
         "kind": "side",
         "title": "What is a shader?",
-        "what": "Asked by Pietro (26 December 2026) for the GPU phase: shaders look like fun, and the idea itself is still hard. From what he knows already: a function of one pixel's position that gives its colour. The same picture twice, made by narry with broadcasting, as in A Mandelbrot set, broadcast, and by a shader; then what changes when the picture moves, and why a kernel for arrays is the same thing. In the browser, on the reader's own GPU through WebGPU, with a still picture where there is none.",
+        "what": "Asked by Pietro (26 December 2026) for the GPU phase: shaders look like fun, and the idea itself is still hard. From what he knows already: a function of one pixel's position that gives its colour. The same picture twice, made by narry with broadcasting, as in A Mandelbrot set without a loop, and by a shader; then what changes when the picture moves, and why a kernel for arrays is the same thing. In the browser, on the reader's own GPU through WebGPU, with a still picture where there is none.",
         "done_when": "The post ships, its shader runs in the reader's browser, the same picture made by narry is beside it, and it says what it taught narry.",
         "owner": "Explain what a shader is",
         "status": "done",
@@ -3651,7 +3651,7 @@
           "gpu-research"
         ],
         "kind": "side",
-        "title": "The game of life, on a GPU",
+        "title": "The Game of Life on a GPU",
         "what": "It follows What is a shader? Proposed beside the shader posts that Pietro asked for (26 December 2026). The step from pictures back to arrays: the game of the post on life, which narry plays with slices, as a kernel where every cell looks at its neighbours. It needs two buffers that change places at each round, which no picture needs and every array program does. How large the board can be on each, in the reader's browser. It takes in the quest Neighbours in one walk: the sum of the neighbours written three ways (rolls, slices of a padded array, a loop by hand), timed, and whether a request for it earns its place.",
         "done_when": "The post ships, the game runs in the reader's browser on the GPU, its boards are the same as narry's, and it says what it taught narry.",
         "owner": "Play the game of life on a GPU",

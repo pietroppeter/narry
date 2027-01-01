@@ -1,4 +1,4 @@
-## Where the roots start, in the post *Roots that fly*: four sets of twenty, and what happens to each for a change of a given size.
+## Where the roots start, in the post *One tiny change, and ten roots fly away*: four sets of twenty, and what happens to each for a change of a given size.
 import narry
 import roots
 

@@ -191,14 +191,14 @@ In git it is {merges.len} merges in a day, {claims} of them claims, which only r
 | Side quest | What it found |
 | --- | --- |
 | [A matrix product that fits the cache](../a-product-that-fits-the-cache/) | How Arraymancer's product works, one idea at a time. Some of its ideas came back later in our own. |
-| [A snowflake with a crank](../a-snowflake-with-a-crank/) | narry runs on a small game console, and the snow crystal that it grows there is NumPy's to the last bit. |
+| [Growing a snowflake on a Playdate](../a-snowflake-with-a-crank/) | narry runs on a small game console, and the snow crystal that it grows there is NumPy's to the last bit. |
 | [How snow crystals grow](../how-snow-crystals-grow/) | Four models of four hundred years of questions. A change to a loop had made `a + b` six times slower in a browser, and this is where it showed. |
-| [A backend in WebAssembly](../a-backend-in-webassembly/) | A JavaScript library passes our tests as a backend, with products nine times faster in a browser. Phase 5 starts from it. |
+| [numpy-ts as a backend for narry](../a-backend-in-webassembly/) | A JavaScript library passes our tests as a backend, with products nine times faster in a browser. Phase 5 starts from it. |
 | [Decomposing a picture](../a-picture-in-few-numbers/) | What `svd` is, with a slider. |
 | [A planet lost, and found](../a-planet-lost-and-found/) | What least squares are for: Ceres, in 1801. |
 | [You cannot hear the shape of a drum](../two-drums-that-sound-the-same/) | What eigenvalues are, for the ear. |
-| [Roots that fly](../roots-that-fly/) | **The bug of the phase**: `eig` answered 105 twice and eighteen zeros, where the answers were 1 to 20. The largest number of the table was over 13 billion billions. |
-| [Name that tune](../name-that-tune/) | What a Fourier transform is for, on an old song in noise. |
+| [One tiny change, and ten roots fly away](../roots-that-fly/) | **The bug of the phase**: `eig` answered 105 twice and eighteen zeros, where the answers were 1 to 20. The largest number of the table was over 13 billion billions. |
+| [Recognising a song, the way Shazam does](../name-that-tune/) | What a Fourier transform is for, on an old song in noise. |
 
 Before this phase side quests were a rest between steps. Here two of the nine found something wrong in the library that no test had, because they used it for something nobody had planned.
 

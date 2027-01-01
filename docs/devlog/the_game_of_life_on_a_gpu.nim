@@ -1,4 +1,4 @@
-## devlog: 26 Dec 2026 23:30 side.33 | The game of life, on a GPU | Every cell asks its neighbours at the same moment. Draw on a board of 600,000 cells, see why the game needs two boards, and find out how large a board your device can play.
+## devlog: 26 Dec 2026 23:30 side.33 | The Game of Life on a GPU | Every cell asks its neighbours at the same moment. Draw on a board of 600,000 cells, see why the game needs two boards, and find out how large a board your device can play.
 ## kind: side
 import std/[strutils, strformat, os, math]
 import nimib

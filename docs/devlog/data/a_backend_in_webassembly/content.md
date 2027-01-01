@@ -1,5 +1,5 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
-# A backend in WebAssembly
+# numpy-ts as a backend for narry
 
 ## Point
 

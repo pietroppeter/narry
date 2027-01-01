@@ -101,7 +101,7 @@ And on this page, of course, which cannot tell the story without it.
 
 ## The snowflake that changed with its name
 
-In [A snowflake with a crank](../a-snowflake-with-a-crank/) every name grows a crystal of its own, because the letters of the name choose the weather around it: how much water the air holds, and how much more the ice gets in each step. The program computes each step of the growth with narry's arrays. The first name it offers is the library's.
+In [Growing a snowflake on a Playdate](../a-snowflake-with-a-crank/) every name grows a crystal of its own, because the letters of the name choose the weather around it: how much water the air holds, and how much more the ice gets in each step. The program computes each step of the growth with narry's arrays. The first name it offers is the library's.
 A name becomes weather in two steps: its letters are turned into one number, and that number is the seed of the random numbers that draw the weather.
 We renamed it like everything else, and another flake fell. Here is the one that post had until today, and the one it has now:
 """
@@ -115,7 +115,7 @@ The flake of narry reaches the edge in 510 steps, where nimarray's took 650. A s
 """
 
 nbHowMade """
-Both are grown when this page is built, by the code of [A snowflake with a crank](../a-snowflake-with-a-crank/): the letters of the name choose the weather, and `grow` is repeated until the crystal reaches the edge.
+Both are grown when this page is built, by the code of [Growing a snowflake on a Playdate](../a-snowflake-with-a-crank/): the letters of the name choose the weather, and `grow` is repeated until the crystal reaches the edge.
 The model is Clifford A. Reiter's, *A Local Cellular Model for Snow Crystal Growth*, 2005.
 """ & codeOf("../a_snowflake_with_a_crank/crystal.nim", "weatherOf", "grow") & codeOf("../a_snowflake_with_a_crank/still.nim", "grownTo")
 

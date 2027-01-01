@@ -197,7 +197,7 @@ A side quest is a small project, made for fun, that uses narry for something. Th
 | [What is a shader?](../what-is-a-shader/) | a small function that is asked for the colour of every point |
 | [Recreating the sound of a walk in the snow](../a-walk-made-from-numbers/) | the sound of a walk, made from 130 numbers: can you tell it from a real recording? |
 | [Not a number, a biography](../not-a-number-a-biography/) | the number that is not equal to itself |
-| [The game of life, on a GPU](../the-game-of-life-on-a-gpu/) | 600,000 cells to draw on |
+| [The Game of Life on a GPU](../the-game-of-life-on-a-gpu/) | 600,000 cells to draw on |
 | [A rainbow from one drop](../a-rainbow-from-one-drop/) | bend every ray, and count where they land |
 | [A playground in Python](../a-playground-in-python/) | what we made, in short programs to change |
 | [Guess the digit you draw](../guess-the-digit-you-draw/) | a model says which digit it is, and which strokes convinced it |

@@ -1,4 +1,4 @@
-## The regression of the post *Watch a line learn*: a logistic regression that learns by
+## The regression of the post *Watch a line learn to separate points*: a logistic regression that learns by
 ## gradient descent, one step at a time, written with narry. A point is a row of `X`; its
 ## answer in `y` is 0 (a square) or 1 (a disc).
 import narry

@@ -1,4 +1,4 @@
-## The roots of a polynomial as the eigenvalues of a table, written with narry as a user would, for the post *Roots that fly*.
+## The roots of a polynomial as the eigenvalues of a table, written with narry as a user would, for the post *One tiny change, and ten roots fly away*.
 import narry
 
 proc coefficients*(roots: Array): Array {.raises: ArrayError.} =
