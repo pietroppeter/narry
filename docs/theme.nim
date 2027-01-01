@@ -582,6 +582,7 @@ figure:is(.diagram, .interactive) + details.fold, figure.interactive + script + 
 .phases > li:has(details) { padding: 0; }
 .phases > li > details > summary { display: block; padding: .7rem 1rem .75rem; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
 .phases summary::-webkit-details-marker { display: none; }
+.phases summary .name { text-wrap: balance; }   /* or a title that just fits leaves its arrow alone on a second line */
 .phases summary .name::after { content: "▸"; display: inline-block; margin-left: .45em; color: var(--secondary); transition: transform .3s ease; }
 .phases > li > details[open]:not(.closing) .name::after { transform: rotate(90deg); }
 .phases .mosaic i[data-row] { transition: opacity .3s ease; }

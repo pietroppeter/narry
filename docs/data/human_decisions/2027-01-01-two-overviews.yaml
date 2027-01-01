@@ -1,0 +1,9 @@
+# Two side quests for later.
+- at: 2027-01-01 11:36
+  phase: 7
+  about: side quests
+  context: "Reading the side quests, he found no page that explains what eigenvalues or the real Fourier transform are, and the user guide should assume them."
+  decision: "An overview of linear algebra and one of the Fourier transform, with the idea and some history, as side quests. They wait until after the announcement, because 42 is a nice number for it."
+  kind: start
+  weight: own
+  source: 8PCJMLqCi5aqqXDHz74oeD
