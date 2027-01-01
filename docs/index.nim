@@ -272,9 +272,18 @@ nbCode:
   echo dtype(ages), " ", backend(ages)
 
 nbText: """
-It was not the first plan. An array was going to be a *concept*, a list of what a type must be able to do, and each backend would have had a type of its own. But then the backend is fixed when the program is compiled, and we wanted to choose it while the program runs. So there is one type, a small reference to the array that the backend keeps, and the concepts check the backends.
+This was not the first plan. An array was going to be a *concept*, a list of what a type must be able to do, and each backend would have had a type of its own. But then the backend is fixed when the program is compiled, and we wanted to choose it while the program runs. So there is one type, a small reference to the array that the backend keeps, and the concepts check the backends.
 
 [How we got to one type](backends/#why-one-type), and what each choice costs, is on the page *Backends*.
+
+These are the backends there are today:
+
+- **The processor**, `bkCpu`: narry's own, and the one you get if you ask for nothing. It works in a web page too.
+- **The tape**, `bkTape`: a small one that writes down each operation, and computes when you read the numbers.
+- **[Arraymancer](backends/#arraymancer-s-tensors-as-a-backend)**, `bkArraymancer`: its arrays are Arraymancer's tensors.
+- **[The GPU](backends/#a-gpu-as-a-backend)**, `bkGpu`: in a program, and in a web page.
+
+The first two are always there. A program asks for the others when it is built, and for [yours](backends/#adding-your-own) in the same way.
 """
 
 nbText: """
@@ -299,12 +308,12 @@ nbFigure "What was bought, times the prices, is what was paid.":
              @["∙", "="], drawOptions(arrows = false))
 
 nbText: """
-The dot, `∙`, is the matrix product, which Python writes `@`. Arraymancer and Julia write it `*`, and mark the product item by item: `*.` and `.*`.
-In narry `*` goes item by item, as in NumPy. [Why a dot](guide/#the-matrix-product-is-a-dot), and how to type it.
+The dot, `∙`, is the matrix product, which Python writes `@`. It is a Unicode operator and hard to type by hand, so there is also `matmul(a, b)`, which does the same.
+Arraymancer and Julia write the matrix product `*`, and mark the product item by item: `*.` and `.*`. In narry `*` goes item by item, as in NumPy. The guide explains [why we chose the dot](guide/#the-matrix-product-is-a-dot).
 
 ### Fourier transforms
 
-A sound, a tide or a heartbeat is a sum of waves. A Fourier transform says which ones:
+A sound, a tide or a heartbeat can be written as a sum of waves, some slow and some fast. A Fourier transform takes the numbers of a signal and gives the strength of each wave in it. Here it is asked about three signals, each made of one wave:
 """
 
 nbCode:
@@ -531,8 +540,8 @@ nbText: &"""
 Make something playful with narry, and share it. A drawing, a sound, a game, an old puzzle: the [side quests](side-quests/) may give you an idea.
 
 - **What you made, and what works for you**: tell it on the [Nim forum](https://forum.nim-lang.org/).
-- **What does not work**, or is missing, or is hard to understand: write it in [an issue]({repoUrl}/issues), with what you typed and what you expected.
-- **What you think of a page**: press Bubble Star, the speech bubble at its top, and comment on it while you read, in writing or by voice. [How to review a page](review-a-page/) shows how, and where to send it.
+- **What does not work, and what you think of a page**: press `icon:bubble-star` Bubble Star, the speech bubble at the top of every page, and comment while you read, in writing or by voice. Say what fails, with what you typed and what you expected, or what is missing or hard to understand.
+  Say what you like too: *I found this article very clear*, or *I like this choice*. Your comments become [an issue on GitHub]({repoUrl}/issues), which you read before you submit it. [How to review a page](review-a-page/) shows each step.
 """
 
 if posts.len > 0:

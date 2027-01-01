@@ -32,6 +32,12 @@ async function check([file, source], colorScheme) {
   let c = await colours(); assert.equal(c.line, c.beside, where + ': as grey as the icon beside it'); assert.equal(c.inside, 'none');
   await page.tap(button);
   assert.ok((await page.getAttribute('.bs-help .bs-actions a', 'href')).endsWith('index.html'), where + ': the window leads to the page that explains it');
+  if (file.startsWith('review')) {   // the page quotes the window word for word
+    const words = el => el.textContent.replace(/\s+/g, ' ').trim();
+    const said = await page.$$eval('.bs-help form > p:not(.bs-name):not(.bs-build), .bs-help li', (all, w) => all.map(eval(w)), words.toString());
+    const quoted = await page.evaluate(() => document.querySelector('main, body').textContent.replace(/\s+/g, ' '));
+    for (const line of said) assert.ok(quoted.split(line).length > 2, where + ': the page does not quote the window: ' + line);
+  }
   await page.tap('.bs-help .bs-save');
   c = await colours(); assert.equal(c.inside, c.purple, where + ': purple while a review is open'); assert.equal(c.behind, 'rgba(0, 0, 0, 0)', 'and no square behind it');
   if (shots) await page.screenshot({ path: path.join(shots, file.replaceAll('/', '-') + '-' + colorScheme + '.png') });

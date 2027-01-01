@@ -507,6 +507,7 @@ nbBarIcons
 
 nbText: """
 In [Bubble Star](https://github.com/pietroppeter/bubble-star) a reader selects words, comments on them, and copies all the comments at once.
+In a sentence its symbol, `icon:bubble-star`, is written as inline code, `icon:` and `bubble-star` with nothing between them.
 
 A link to a section stops just below the bar, so its title is not hidden.
 
