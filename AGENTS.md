@@ -203,7 +203,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   judged by `tests/test_systems.nim`: an answer is put back and must give what was asked, and a determinant is compared with the exact one, made with fractions, within how far
   roundings of the table can move it (`exact_det` in `tools/decompositions.py`). Never ask for NumPy's digits there.
 - The referee compiles on the three targets, so it opens no file and uses no `cast`; keep it so.
-- **Identities on random arrays** (`tests/test_identities.nim`; the post *Proofs that run*) check what the stored
+- **Identities on random arrays** (`tests/test_identities.nim`; the post *Running Iverson's proofs on random arrays*) check what the stored
   cases cannot, large arrays: `(m ∙ q).T` is `q.T ∙ m.T`, a sum is the sum of its two parts. A loop that works
   in blocks, or treats the last few items apart, gets an identity whose two sides cut the work
   differently, at a size past the block. Whole numbers of any size obey them to the bit (they wrap around), and so do
@@ -272,7 +272,7 @@ page. It is adapted from [nimaki](https://github.com/pietroppeter/nimaki)'s.
   - `nim js` writes a long constant out again wherever it is named, and copies it each time: read `carefulText` through a variable (each kernel took 12 seconds).
   - A new elementwise operation is a line in `formula` there, and an empty text sends it to the processor. A new request is `sent(request(byProcessor(a)))` until it has a kernel.
   - In a page, wait for the GPU at each picture (`await fetch`, or `onSubmittedWorkDone` for a kernel of a post's own), or the work piles up behind it. Arrays there cost new memory at almost every step: pause often, and time a loop with
-    pauses (the post *The game of life, on a GPU*).
+    pauses (the post *The Game of Life on a GPU*).
   - A kernel never reads and writes one room under two names (`writeOver`), is told everything in one row of whole numbers, so that it is compiled once and not for each shape, and cannot fail: what must fail is checked before.
   - WGSL has reserved words (`as`), no constant for a NaN, and drivers that take NaN for impossible: look at the bits (`is_nan`).
 - A test does not name a backend where it means a capability: `has(backend, capViews)`, not

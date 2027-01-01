@@ -1,4 +1,4 @@
-## The points of the post *Watch a line learn*: three sets to start from, drawn with NumPy's
+## The points of the post *Watch a line learn to separate points*: three sets to start from, drawn with NumPy's
 ## random numbers, so that oracle.py can draw the same. Coordinates go from -1 to 1.
 import narry
 

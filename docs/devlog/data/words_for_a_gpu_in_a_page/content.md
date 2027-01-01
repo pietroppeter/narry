@@ -31,4 +31,4 @@ In a web page the numbers of an array on the GPU can be waited for while the pag
 
 ## Links
 
-- Decision 0125 in `docs/decisions/`; the page *Backends*; the posts *A GPU in a page* and *The game of life, on a GPU*.
+- Decision 0125 in `docs/decisions/`; the page *Backends*; the posts *A GPU in a page* and *The Game of Life on a GPU*.

@@ -167,7 +167,7 @@ nbFold "The same in Node":
   timings("node", "In Node " & machine["node"], "Nanoseconds an item, less is better")
 nbText: &"""
 Measured on {machine["machine"]}, in {machine["browser"]}, the fastest of eight rounds, one page for each number. *Today* is narry's backend compiled to JavaScript, with `nim js`. *There* means that the numbers live in
-WebAssembly, and each answer is given back by hand at once, which is the best case. *No vectors* is the same, compiled without vector instructions. *Copied* means that the numbers go in and out for each call; where it is empty, we did not time it. *numpy-ts* is the library of [A backend in WebAssembly](../a-backend-in-webassembly/), which has loops
+WebAssembly, and each answer is given back by hand at once, which is the best case. *No vectors* is the same, compiled without vector instructions. *Copied* means that the numbers go in and out for each call; where it is empty, we did not time it. *numpy-ts* is the library of [numpy-ts as a backend for narry](../a-backend-in-webassembly/), which has loops
 in WebAssembly too, called without narry. The *slope of a fit* is what a logistic regression asks for at each step, here on a table of 20 columns: two products of the table and a vector, with an `exp` between them.
 
 - **The product gains most**, and vector instructions make it more than twice as fast again: {ns("browser", "plain", "matmul", 300)} ns without them, {ns("browser", "wasm", "matmul", 300)} with. Nothing else gains as much from them, and we did not look into why. Nor did we look into why WebAssembly is faster than today even without them, {short(time("browser", "cpu", "matmul", 300) / time("browser", "plain", "matmul", 300))} times on this product.
@@ -281,7 +281,7 @@ would cost about as much as it saves (we did not time that). If a page ever need
 - Chrome's limit on compiling at once: [4 KB, then 8 MB](https://chromium.googlesource.com/chromium/src/+/d1a1a8fdd9b28feaf5d3accc0578092444a1083e), and [the plan to remove it](https://groups.google.com/a/chromium.org/g/blink-dev/c/nJw2zwaiJ2s).
 - [wasi-libc](https://github.com/WebAssembly/wasi-libc), the C library of the experiment, built on [musl](https://musl.libc.org/).
 - [numpy-ts](https://github.com/dupontcyborg/numpy-ts) by Nicolas Dupont, version 1.8.0, the library compared with.
-- In this devlog: [A backend in WebAssembly](../a-backend-in-webassembly/) and [Array libraries in JavaScript](../array-libraries-in-javascript/).
+- In this devlog: [numpy-ts as a backend for narry](../a-backend-in-webassembly/) and [Array libraries in JavaScript](../array-libraries-in-javascript/).
 """
 
 nbSave

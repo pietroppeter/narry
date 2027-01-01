@@ -1,5 +1,5 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
-# Name that tune
+# Recognising a song, the way Shazam does
 
 ## Point
 

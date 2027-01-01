@@ -1,5 +1,5 @@
 #!/bin/sh
-# Takes the measurements of the post *Watch a line learn* and writes measured.json: bench.nim on C
+# Takes the measurements of the post *Watch a line learn to separate points* and writes measured.json: bench.nim on C
 # and in a headless Chromium, and numpy_learn.py (NumPy at the pin, with uv, on one thread), one after the
 # other. Compiled with -d:danger. Under half a minute. Run by hand: the page reads the file.
 #   sh docs/devlog/data/watch_a_line_learn/measure.sh

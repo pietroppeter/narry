@@ -1,5 +1,5 @@
 #!/bin/sh
-# Takes the timings of the post *A number that is not there* and writes measured.json: bench.nim
+# Takes the timings of the post *Three ways to say that a value is missing* and writes measured.json: bench.nim
 # on C, compiled with -d:danger, and numpy_bench.py with NumPy at the pin. About half a minute.
 # Run by hand on a quiet machine: the page reads the file.
 #   sh docs/devlog/data/a_number_that_is_not_there/measure.sh

@@ -108,7 +108,7 @@ check at the end of this post looks for names that cover each other.
 
 ## Choosing, turning on, and starting
 
-These are the buttons of [Watch a line learn](../watch-a-line-learn/).
+These are the buttons of [Watch a line learn to separate points](../watch-a-line-learn/).
 """
 
 nbSvg photoSvg("one_slider_for_every_figure/line_before.jpg", "Four rows of buttons that all look alike; two of them are blue", 354, 221), "Before: thirteen buttons that look alike. Two are blue because they are chosen."

@@ -112,7 +112,7 @@ let rootsTable = tabella(rootRows):
 nbTable rootsTable
 
 nbText: &"""
-The numbers in the column *now* are not perfect either: those in the middle are off by up to about a tenth, as NumPy's are. This table is hard for every program, since the smallest change to one of its numbers moves the roots a lot, and the side quest [Roots that fly](../roots-that-fly/), where we met it, shows that with pictures. But they are the right numbers with a small error, and before they were not.
+The numbers in the column *now* are not perfect either: those in the middle are off by up to about a tenth, as NumPy's are. This table is hard for every program, since the smallest change to one of its numbers moves the roots a lot, and the side quest [One tiny change, and ten roots fly away](../roots-that-fly/), where we met it, shows that with pictures. But they are the right numbers with a small error, and before they were not.
 
 ### A triangle
 
@@ -205,7 +205,7 @@ proc smallestOf(a: Array): float =
 nbText: &"""
 The table of the twenty roots, balanced in the same way, has no number above {wholeNumber(largestOf(evenTwenty))} in size, where it had 14 billion billions, and none but the zeros below {smallestOf(evenTwenty)}.
 
-(The page balances them with `balanced`, the short version written for *Roots that fly*, whose file is at the end of the page.)
+(The page balances them with `balanced`, the short version written for *One tiny change, and ten roots fly away*, whose file is at the end of the page.)
 
 None of this is new. Osborne described it in 1960, and Parlett and Reinsch gave it this form in 1969. LAPACK, the library of linear algebra that NumPy calls for its eigenvalues, does it too. When we wrote our solver we left this step out.
 
@@ -314,7 +314,7 @@ The smallest tables take about 0.2 microseconds more, a sixth of their time. Fro
 
 - Rodney James, Julien Langou and Bradley R. Lowery, [On matrix balancing and eigenvector computation](https://arxiv.org/abs/1401.5766) (2014): read, with Osborne's and Parlett and Reinsch's methods as they tell them.
 - LAPACK's [`dgebal`](https://github.com/Reference-LAPACK/lapack/blob/master/SRC/dgebal.f), its procedure for balancing: read, so that narry's `balance` stops when LAPACK's does. `balance` is written from the description of the method.
-- [Roots that fly](../roots-that-fly/), where the wrong answer was found, and [The eigenvalues of any table](../the-eigenvalues-of-any-table/), on how the solver works.
+- [One tiny change, and ten roots fly away](../roots-that-fly/), where the wrong answer was found, and [The eigenvalues of any table](../the-eigenvalues-of-any-table/), on how the solver works.
 """
 
 nbSave

@@ -1,5 +1,5 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
-# A snowflake with a crank
+# Growing a snowflake on a Playdate
 
 ## Point
 

@@ -70,7 +70,7 @@ pull request.
    a loss, and the count shows it ([The price of a small array](../devlog/the-price-of-a-small-array/)).
    When the work depends on the numbers, every size is timed on the same picture: a wider
    window on the Mandelbrot set looked slow only because it showed more of the set
-   ([A Mandelbrot set, broadcast](../devlog/a-mandelbrot-set-broadcast/)).
+   ([A Mandelbrot set without a loop](../devlog/a-mandelbrot-set-broadcast/)).
    A check that a model keeps a symmetry compares what the model decides (which tiles are ice),
    not its floats: a sum of six neighbours in a fixed order differs in its last bit from the
    same six in another order ([How snow crystals grow](../devlog/how-snow-crystals-grow/)).
@@ -95,7 +95,7 @@ pull request.
    small the last step was: a slow walk looks finished long before it is
    ([Healing a picture](../devlog/heal-a-picture/)).
    A figure that moves by itself writes again only what changed, and never its buttons: one drawn anew between
-   the finger's down and up is never pressed ([Watch a line learn](../devlog/watch-a-line-learn/)).
+   the finger's down and up is never pressed ([Watch a line learn to separate points](../devlog/watch-a-line-learn/)).
    A figure that follows a finger waits for a tap first, or its reader cannot scroll past it, and it listens on its whole
    frame: `docs/figures/fingers.nim` has the drag, the pinch and the wheel ([A map of Julia sets](../devlog/a-map-of-julia-sets/)).
    A quest that says why something is slow changes one thing at a time and keeps the rest: a matrix product built the

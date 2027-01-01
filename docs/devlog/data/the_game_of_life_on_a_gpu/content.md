@@ -1,5 +1,5 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
-# The game of life, on a GPU
+# The Game of Life on a GPU
 
 ## Point
 

@@ -278,7 +278,7 @@ nbText: """
 
 - **A picture of positions between the brackets works**, on the three targets: `path[at]`, with another position for each pixel, was typed as we thought it and was right at once.
 - **Some points can go another way with `where` alone.** The points that go back to the beginning of the path need one mask, `back`, and two calls to `where`, and all the others go on as before. In the kernel it is an `if`.
-- **The explorer's own pictures are not narry's.** They need thousands of turns on every pixel, stopped as soon as a finger moves, so the loop over the turns has to be inside one kernel. narry's GPU backend, the part of narry that keeps arrays on a GPU, makes a kernel from a formula, and has no way to put such a loop in it. We only note this limit, and do not ask for a change to narry. An earlier post, [The game of life, on a GPU](../the-game-of-life-on-a-gpu/), also needed a kernel written by hand for its largest boards.
+- **The explorer's own pictures are not narry's.** They need thousands of turns on every pixel, stopped as soon as a finger moves, so the loop over the turns has to be inside one kernel. narry's GPU backend, the part of narry that keeps arrays on a GPU, makes a kernel from a formula, and has no way to put such a loop in it. We only note this limit, and do not ask for a change to narry. An earlier post, [The Game of Life on a GPU](../the-game-of-life-on-a-gpu/), also needed a kernel written by hand for its largest boards.
 - **narry needs no numbers with more digits for this.** Only one point is followed with them, by a small file in this post's folder. They are not worth a dtype.
 - **For the figures of this site**: one that follows a finger waits for a tap, or the reader cannot scroll past it, and it listens on its whole frame. Our first test dragged on the small picture in the corner, and the page scrolled away under the finger. `fingers.nim` has the drag, the pinch and the wheel, for the next figure that needs them.
 
@@ -296,7 +296,7 @@ Read:
 
 Not read, and good to know: Tan Lei, *Similarity between the Mandelbrot set and Julia sets*, Communications in Mathematical Physics 134 (1990), whose theorem we tell after Wikipedia and Mandala's guide. The desktop program XaoS and the iPhone app Frax are praised by many for moving smoothly, and we could not try them.
 
-Here, before this: [A Mandelbrot set, broadcast](../a-mandelbrot-set-broadcast/) and [What is a shader?](../what-is-a-shader/).
+Here, before this: [A Mandelbrot set without a loop](../a-mandelbrot-set-broadcast/) and [What is a shader?](../what-is-a-shader/).
 """
 
 nbAppScript "data/a_map_of_julia_sets/app.nim"

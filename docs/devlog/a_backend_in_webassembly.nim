@@ -1,4 +1,4 @@
-## devlog: 26 Dec 2026 05:19 side.19 | A backend in WebAssembly | numpy-ts, NumPy's functions for JavaScript, wrapped as a narry backend: it passes every test narry has, makes a matrix product more than nine times faster in a browser, and showed us where a library that computes well still needs a referee.
+## devlog: 26 Dec 2026 05:19 side.19 | numpy-ts as a backend for narry | numpy-ts has NumPy's functions for JavaScript, with its loops in WebAssembly. Wrapped as a backend, it passes every test narry has, makes a matrix product more than nine times faster in a browser, and showed us where a library that computes well still needs a referee.
 ## kind: side
 import std/[os, strformat, strutils, tables, sequtils, sets, math]
 import nimib
@@ -387,7 +387,7 @@ seventeen thousand cases to see. The version is 1.8.0; a later one may well answ
   `src/common/ndarray-core.ts` (`astype`), `src/common/ops/linalg.ts` (the product), `src/common/wasm/` (when a loop goes to WebAssembly).
 - [`FinalizationRegistry`](https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/finalizationregistry/index.md) on MDN: how a program is told that an object was collected, and MDN's advice to avoid it where possible.
 - NumPy's values: narry's referee, `reference/values/`, written by NumPy at the pin.
-- In this devlog: [Array libraries in JavaScript](../array-libraries-in-javascript/), [Proofs that run](../proofs-that-run/), and the page [Backends](../../backends/).
+- In this devlog: [Array libraries in JavaScript](../array-libraries-in-javascript/), [Running Iverson's proofs on random arrays](../proofs-that-run/), and the page [Backends](../../backends/).
 """
 
 nbSave
