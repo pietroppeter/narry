@@ -83,3 +83,10 @@
   decision: "He did not understand whether it is the same model, nor how the text enters the growth. He asked whether the animation of the tiles film could be in the post too."
   kind: review
   weight: own
+- at: 2027-01-01 11:30
+  phase: 7
+  about: posts
+  context: "The side quests had new titles, two new pictures and eight new openings."
+  decision: "The review gets a devlog post of its own, prose.2."
+  kind: steer
+  weight: own
