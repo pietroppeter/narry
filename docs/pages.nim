@@ -40,6 +40,10 @@ const sitePages* = [
            what: "How many people read this site, which pages, and where they come from: the count is public. What is counted, and how to be left out."),
   SitePage(group: "Follow the work", title: "How to review a page", href: "review-a-page/", kind: nkReference,
            what: "Every page of this site can be commented on with Bubble Star, in writing or by voice. How to do it, and where to send your comments."),
+  SitePage(group: "How it is made", title: "How agents build narry", href: "how-agents-build-narry/", kind: nkDone,
+           what: "For people: who does what, one change followed from a question to the site, the mistakes behind the rules, and who decides."),
+  SitePage(group: "How it is made", title: "AGENTS.md, the rules for agents", href: "agents/", kind: nkDone,
+           what: "The file AGENTS.md, word for word: the instructions that a coding agent reads before it works on narry itself. Long, and written for agents."),
   SitePage(group: "How it is made", title: "Decisions", href: "decisions/", kind: nkDone,
            what: "The design choices behind narry: for each one, what we chose, why, and what follows from it."),
   SitePage(group: "How it is made", title: "Human decisions", href: "human-decisions/", kind: nkDone,
@@ -60,7 +64,5 @@ const sitePages* = [
            what: "The colours, the typefaces and every piece the pages are made of, each at work: notes, tables, pictures, and the sliders and buttons of the figures."),
   SitePage(group: "How it is made", title: "How the home page is made", href: "home-page/", kind: nkDone,
            what: "The band of moving squares at the top of the home page: what was decided about it, and how a square or a film is made."),
-  SitePage(group: "How it is made", title: "For agents building narry", href: "agents/", kind: nkDone,
-           what: "The instructions the coding agents follow when they work on narry itself: how a step is done, tested and explained."),
 ]
   ## The living pages, in the order of the home page. A new living page adds its line here.

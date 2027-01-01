@@ -1,0 +1,25 @@
+# A page that explains how agents build narry.
+- at: 2027-01-01 07:18
+  phase: 7
+  about: docs
+  context: "The rules and the skills of the agents were in the repository. The site had AGENTS.md as a page, about 23,000 words written for agents."
+  decision: "Asks whether the site has a section that explains them."
+  kind: start
+  weight: own
+  source: HZH6CBCa4zzQMzwjSrfuJX
+- at: 2027-01-01 07:22
+  phase: 7
+  about: docs
+  context: "It had none. We proposed a short page for people before the announcement: how a step goes, the rules that matter, the skills, who decides."
+  decision: "Yes, write it. He may learn something from it about how we worked."
+  kind: start
+  weight: ok
+  source: Na9BC9Ss52TPpUc6tw6tEZ
+- at: 2027-01-01 07:22
+  phase: 7
+  about: docs
+  context: "The page For agents building narry showed AGENTS.md and did not say so."
+  decision: "That it is AGENTS.md word for word has to be clear, from the title on."
+  kind: review
+  weight: own
+  source: Na9BC9Ss52TPpUc6tw6tEZ
