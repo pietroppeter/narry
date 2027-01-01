@@ -2203,6 +2203,7 @@
           "gives": "meshgrid(x, y) as in NumPy, and a README in the installed package.",
           "what": "Four coding agents that knew nothing of narry each wrote a page with it on 1 January 2027. Two things that stopped them are small: `meshgrid(x, y)` did not compile (decision 0149), and the package that nimble installs had no README, so two of them learnt narry from its source alone.",
           "done_when": "`meshgrid(x, y)` compiles on both compilers, and CI fails when the installed package has no README.",
+          "pr": 522,
           "status": "done",
           "owner": "Fix the gaps fresh agents met"
         },
