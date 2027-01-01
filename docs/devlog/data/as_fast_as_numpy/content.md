@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Is narry as fast as NumPy?
 
+```yaml
+did:
+  - {kind: added, part: bench, what: "The benchmark: 176 operations timed beside NumPy"}
+  - {kind: found, part: cpu, what: "narry is mostly faster than NumPy on ten numbers, and often even or slower on a million"}
+```
+
 ## Point
 
 176 operations timed beside NumPy (one thread each). On ten items narry is mostly faster, on a million often even and often slower. The largest single reason to be slower is vector instructions; one large loss was a missing `inline` of ours.

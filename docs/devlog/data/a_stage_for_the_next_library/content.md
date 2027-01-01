@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A stage for the next library
 
+```yaml
+did:
+  - {kind: added, part: stage, what: "tools/stage.nim writes a new repository with narry's site, rules and checks"}
+```
+
 ## Point
 
 One command, `tools/stage.nim`, writes a new repository with the site, the working rules and the checks of narry, and without what is about arrays. It copies from narry as it is today.

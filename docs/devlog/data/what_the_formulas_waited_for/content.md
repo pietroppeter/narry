@@ -1,6 +1,13 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # What the formulas waited for
 
+```yaml
+did:
+  - {kind: added, part: functions, what: "variance, std, argmax and argmin"}
+  - {kind: added, part: typed, what: "A range with an open end, as in a[1 .. _]"}
+  - {kind: fixed, part: cpu, what: "A new array lies in memory in the order of its arguments, as in NumPy"}
+```
+
 ## Point
 
 The post *How array formulas are written* typed 34 real formulas with narry and listed what got in the way. This step adds the small missing things: `variance`, `std`, `argmax`, `argmin`, and ranges with an open end. 31 of the 34 formulas now run. Testing the variance showed that a new array in NumPy lies in memory in the order of its arguments, and narry now does the same.

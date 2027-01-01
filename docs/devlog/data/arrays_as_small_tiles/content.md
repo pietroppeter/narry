@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Arrays as small tiles, a film
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "A film of two minutes that shows with small tiles what lines of narry do"}
+```
+
 ## Point
 
 A technical film of two minutes, with sound, made for the announcement of narry (an array library for Nim, Nimony and Python) on the Nim forum. Lines of narry are typed on the left, and small tiles on the right do what they say.

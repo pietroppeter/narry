@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # narry on Nimony 6
 
+```yaml
+did:
+  - {kind: added, part: ci, what: "The Nimony pin is a release, 6.0.0, and no longer a commit"}
+  - {kind: found, part: tools, what: "narry can be built on Nimony without a C compiler"}
+```
+
 ## Point
 
 Nimony 6.0.0, the first stable release of the new Nim compiler (29 December 2026), builds narry with no change to the library, and all the tests pass. narry can now also be built without a C compiler.

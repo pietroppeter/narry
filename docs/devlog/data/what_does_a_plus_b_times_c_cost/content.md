@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # What does `a + b * c` cost?
 
+```yaml
+did:
+  - {kind: found, part: typed, what: "Writing a sum over a temporary array removes most of what the temporary costs"}
+```
+
 ## Point
 
 An array library computes `b * c` into a whole temporary array, then adds `a`. On a million float64 this takes 1.7 times the one loop a programmer would write. Writing over the temporary removes most of the cost; working in blocks of 1024 items, or joining the loops at compile time, removes all of it on C.

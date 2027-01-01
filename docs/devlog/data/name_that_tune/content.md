@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Recognising a song, the way Shazam does
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "A song named from four seconds in noise, after the method of Shazam's paper"}
+```
+
 ## Point
 
 Shazam names a song from a few seconds in a noisy room. The post rebuilds the method of its paper of 2003 (Avery Wang) with narry, and measures how much noise it can take.

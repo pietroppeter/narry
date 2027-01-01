@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Complex numbers, for two compilers and a browser
 
+```yaml
+did:
+  - {kind: found, part: words, what: "Complex numbers are best stored as pairs of floats, and Nim's std/complex differs from NumPy on 12 of 26 hard cases"}
+```
+
 ## Point
 
 Research before narry's complex arrays. It proposes to store them as pairs of floats, with NumPy's arithmetic, `2'j` as the spelling, and no order.

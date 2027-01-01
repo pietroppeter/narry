@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # How array loops get fast
 
+```yaml
+did:
+  - {kind: found, part: cpu, what: "Loops over plain rows, and answers written over arrays nobody holds, can bring narry near NumPy's time"}
+```
+
 ## Point
 
 narry can be about as fast as NumPy on arithmetic with two changes: loops over plain rows, checked once, and answers written over an array that nobody else holds. A prototype of both, in a copy of the library, shows it.

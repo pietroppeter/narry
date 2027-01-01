@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # One kernel for a whole formula
 
+```yaml
+did:
+  - {kind: faster, part: gpu, what: "The operations of a formula, and the sum at its end, run as one kernel: 1.5 times faster in the middle of 14 formulas"}
+```
+
 ## Point
 
 On a GPU, narry (an array library for Nim) joins the operations of a formula, and the sum at its end, into one kernel. Memory is what a simple kernel waits for, so fewer walks through it take less time. The bits of the answers do not change. True of 26 December 2026.

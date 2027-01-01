@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Where each function lives
 
+```yaml
+did:
+  - {kind: rule, part: rules, what: "Four questions give each function one home: narry, SciPy's side or scikit-learn's side"}
+```
+
 ## Point
 
 Two libraries are to follow narry: algy, after SciPy, and learny, after scikit-learn (working names). In Python these libraries repeat each other. The post lists every public name of SciPy and scikit-learn, compares twelve doubles (one of them is all of linear algebra, one all the Fourier transforms), and gives each name one home by four questions.

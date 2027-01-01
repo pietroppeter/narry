@@ -9,7 +9,7 @@
 ## - a module imports one of a part that the list does not allow (`needs`, or `exceptions` with the reason), or the list allows what no module does;
 ## - the allowed imports go round in a circle;
 ## - a module breaks one of the `rules`, or is excused from one that it follows;
-## - the `did` of a post's `content.md` has a word that is not a kind, or names a part that does not exist, or a post from 2 January 2027 on has none.
+## - the `did` of a post's `content.md` has a word that is not a kind, or names a part that does not exist, or a post has none.
 import std/[json, os, osproc, sequtils, sets, strutils, tables]
 import yammy
 
@@ -161,11 +161,7 @@ proc problems*(files: seq[string]): seq[string] =
         if d.what.len == 0: result.add path & ": an entry of `did` without its line"
       if did.len == 0:
         let post = root / "docs" / "devlog" / path.parentDir.lastPathPart & ".nim"
-        if fileExists(post):
-          let first = readFile(post).split('\n', 1)[0]      # ## devlog: 2 Jan 2027 10:00 build.70 | ...
-          let year = first.splitWhitespace
-          if year.len > 4 and year[4].parseInt >= 2027 and not (year[3] == "Jan" and year[2].parseInt < 2):
-            result.add path & ": no `did` under its title (AGENTS.md, A devlog post)"
+        if fileExists(post): result.add path & ": no `did` under its title (AGENTS.md, A devlog post)"
     except CatchableError as e: result.add path & ": its `did` cannot be read: " & e.msg.splitLines[0]
 
 when isMainModule:

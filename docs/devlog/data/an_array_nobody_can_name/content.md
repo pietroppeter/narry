@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # An array nobody can name
 
+```yaml
+did:
+  - {kind: faster, part: typed, what: "In a formula such as a + b * c the sum is written over the product, so one array is made and not two"}
+  - {kind: found, part: typed, what: "On Nim 2 writing over an operand handed over with sink gave wrong numbers without an error"}
+```
+
 ## Point
 
 On C and on Nimony, the sum in `a + b * c` is now written over the product, so one array is made and not two. The first way to do it gave wrong numbers without an error on Nim 2, so there only an operand without a name is written over. True of 25 December 2026.

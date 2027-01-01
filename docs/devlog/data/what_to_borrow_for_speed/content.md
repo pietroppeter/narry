@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # What to borrow for speed
 
+```yaml
+did:
+  - {kind: found, part: solvers, what: "Few programs have tables so large that OpenBLAS would help, so nothing is borrowed for speed"}
+```
+
 ## Point
 
 Our plain linear algebra falls behind NumPy's on large tables, because NumPy uses OpenBLAS. Few programs have such tables, and much of the gap was ours to close. Pietro chose to borrow nothing for speed for now (decision 0093, 25 December 2026).

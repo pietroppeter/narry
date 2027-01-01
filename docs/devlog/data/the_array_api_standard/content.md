@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The Array API standard
 
+```yaml
+did:
+  - {kind: found, part: functions, what: "The Array API standard gives narry its list of functions, and leaves gaps on purpose"}
+```
+
 ## Point
 
 narry takes its list of functions from the Python array API standard, version 2025.12. The standard is a document and a test suite, not a library. It lets code written for one array library run on another, and it leaves gaps on purpose, which narry has to fill.

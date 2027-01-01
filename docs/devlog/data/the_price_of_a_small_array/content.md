@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The price of a small array
 
+```yaml
+did:
+  - {kind: found, part: cpu, what: "Adding ten numbers takes 234 ns, and three needless copies are a good part of it"}
+```
+
 ## Point
 
 Adding ten numbers to ten numbers takes the loop 3.2 ns and narry's `a + b` 234 ns, compiled to C. The post times each part of that price. Three needless copies and one object account for much of it, and a patch of about twenty lines removes the copies and stops making the object twice.

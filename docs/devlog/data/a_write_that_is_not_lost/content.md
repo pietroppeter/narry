@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A write that is not lost
 
+```yaml
+did:
+  - {kind: added, part: typed, what: "An array of bools or of positions goes between the brackets, to read and to write"}
+  - {kind: added, part: typed, what: "A write into a copy that cannot be carried back fails"}
+```
+
 ## Point
 
 An array can stand between the brackets of another: a mask of bools or a list of positions. `a[mask] += 1` changes `a`, though what a mask reads is a copy, and a write that cannot be carried back fails instead of being lost. True of 25 December 2026.

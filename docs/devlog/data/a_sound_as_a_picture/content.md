@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A sound as a picture
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "A spectrogram in thirteen lines of array code, and the way back to sound"}
+```
+
 ## Point
 
 A spectrogram, the picture of a sound with time to the right and pitch upwards, takes thirteen lines of array code with narry, Fourier transform included. The way back works too, so a part of the picture can be erased and the rest played.

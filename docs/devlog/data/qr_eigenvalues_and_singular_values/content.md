@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # QR, eigenvalues and singular values
 
+```yaml
+did:
+  - {kind: added, part: solvers, what: "qr, eigh, eigvalsh, svd, svdvals, pinv and matrixRank, in plain Nim, right on 128 hard tables"}
+```
+
 ## Point
 
 narry has `qr`, `eigh`, `eigvalsh`, `svd`, `svdvals`, `pinv` and `matrixRank`, in plain Nim, written once for every backend, for Nim 2, Nimony and JavaScript. Right on hard tables, slower than NumPy on large. True of 25 December 2026.

@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # What happens in a snow globe
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "A snow globe whose water is fifty swirls, which feels how a phone is held"}
+```
+
 ## Point
 A snow globe computed with narry in the browser, which feels how a phone is held. Its water is fifty numbers, one for each of fifty swirls that `svd`, `cholesky`, `inv` and `eigh` find when the page opens.
 

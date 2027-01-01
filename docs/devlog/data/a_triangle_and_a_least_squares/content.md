@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A triangle, and the answer that misses least
 
+```yaml
+did:
+  - {kind: added, part: examples, what: "solveTriangular, choSolve and lstsq, right to the last digits"}
+  - {kind: found, part: solvers, what: "Solving a triangle is slow outside the library, so it should move in"}
+```
+
 ## Point
 
 SciPy's `solve_triangular`, `cho_solve` and `lstsq`, which scikit-learn calls and the Array API standard lacks, written with narry as a user would. All are right to the last digits. `lstsq` loses nothing outside the library; the two that solve triangles are slow there, so the post proposes to put them in narry, and Pietro said yes. True of 26 December 2026.

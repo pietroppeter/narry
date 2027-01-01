@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Drawing with distances
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "A snowy valley drawn from the distance to the nearest thing, by the GPU and again with arrays"}
+```
+
 ## Point
 
 A landscape can be one function: how far is the nearest thing from this point? A ray may walk that far, then ask again. The reader's GPU draws a snowy valley this way, and narry draws it a second time on arrays: a formula for one point is a formula for an array of points. Arrays are not needed for the first, and not the fastest way to walk rays.

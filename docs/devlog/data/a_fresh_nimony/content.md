@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A fresh Nimony, and fifty questions for two compilers
 
+```yaml
+did:
+  - {kind: added, part: tests, what: "tools/differences.nim runs the differences between Nim 2 and Nimony again in a minute"}
+  - {kind: rule, part: rules, what: "The Nimony pin moves with every release and when a phase opens"}
+```
+
 ## Point
 
 narry is one source for Nim 2 and for Nimony, the new Nim compiler. It is built with one fixed commit of Nimony, the pin. On 25 December 2026 the pin moved to a commit of that day and nothing broke. The differences between the two compilers are now small programs that a tool runs again in a minute.

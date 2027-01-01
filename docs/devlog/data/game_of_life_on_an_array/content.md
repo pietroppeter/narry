@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Game of Life on an array
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "The Game of Life in two short procedures"}
+  - {kind: found, part: functions, what: "The game showed five things that narry lacked"}
+```
+
 ## Point
 
 Conway's Game of Life needs two short procedures of narry and no loop over cells: eight views of one board, added, count the neighbours. The game is right on every target, slower than two plain loops, and it showed five things that narry lacked on 24 December 2026.

@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The plan for phase 2
 
+```yaml
+did:
+  - {kind: added, part: records, what: "The plan of phase 2: the functions first, then the speed"}
+```
+
 ## Point
 
 The plan of 25 December 2026 for phase 2. The phase finishes the core of the Array API standard (everything outside linear algebra and Fourier transforms), then makes it fast. Its rules: research before each hard choice, functions first, speed last. It has 8 build steps, 3 research steps and 5 side quests.

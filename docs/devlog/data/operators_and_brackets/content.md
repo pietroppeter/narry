@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Operators and brackets
 
+```yaml
+did:
+  - {kind: added, part: typed, what: "Operators for the functions, and Nim's own brackets to read and write parts"}
+```
+
 ## Point
 
 A formula in narry, an array library for Nim, now reads as on paper: `1 / (1 + exp(-(x ∙ w + b)))`. Operators are other names for functions, brackets are Nim's own, and the backends needed one new request, `write`. True of 24 December 2026.

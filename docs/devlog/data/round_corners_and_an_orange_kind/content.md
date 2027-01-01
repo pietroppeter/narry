@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Round corners, and orange for the look
 
+```yaml
+did:
+  - {kind: added, part: site, what: "Corners in two sizes, and a kind for work on how the pages look"}
+```
+
 ## Point
 
 Four changes to the site of narry on 1 January 2027. Small tiles have the corners of the tiles in the logo, and cards have corners of 6 pixels. Every tile of an open phase on the roadmap has a row. Work on how the pages look is a kind of its own, `look`, in orange. Work on tools is teal, no longer green. The library is unchanged.

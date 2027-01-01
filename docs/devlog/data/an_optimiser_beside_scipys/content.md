@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # An optimiser beside SciPy's
 
+```yaml
+did:
+  - {kind: added, part: examples, what: "L-BFGS, which takes SciPy's steps and ends in the same places"}
+  - {kind: found, part: examples, what: "SciPy's L-BFGS can report success halfway when the function has no finite number, and ours goes on"}
+```
+
 ## Point
 
 L-BFGS written with narry takes SciPy's steps: as many steps and as many looks, ending in the same place. It differs on purpose where the function has no number (infinity or NaN). There SciPy can stop halfway and report success, and narry's turns back and arrives.

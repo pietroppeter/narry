@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Running Iverson's proofs on random arrays
 
+```yaml
+did:
+  - {kind: added, part: tests, what: "Identities on large random arrays, which find mistakes the stored cases cannot"}
+```
+
 ## Point
 
 In his Turing lecture of 1979 Kenneth Iverson wrote proofs as lists of APL lines that must all give the same answer. We translated them to narry and ran them on random arrays. They hold on whole numbers, show where floats differ, and gave the library a new test.

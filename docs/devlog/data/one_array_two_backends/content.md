@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # One array, two backends
 
+```yaml
+did:
+  - {kind: added, part: words, what: "One array type, whose dtype and backend are values read when the program runs"}
+  - {kind: added, part: requests, what: "Concepts that check what a backend can do"}
+```
+
 ## Point
 
 narry is an array library for Nim. Its first array is one type, `Array`, that carries its dtype and its backend as values read when the program runs. Concepts check the backends inside the library. On C the choice costs a few nanoseconds per call on arrays of four numbers. True of 24 December 2026.

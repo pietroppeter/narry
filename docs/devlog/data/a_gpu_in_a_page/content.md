@@ -1,6 +1,13 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A GPU in a page
 
+```yaml
+did:
+  - {kind: added, part: gpu, what: "The GPU backend runs in a web page, and numbers are read at once or with await fetch"}
+  - {kind: fixed, part: gpu, what: "exp keeps its last digits in Chrome on a Mac"}
+  - {kind: open, part: gpu, what: "Safari with a GPU, phones and NVIDIA cards are not tried"}
+```
+
 ## Point
 
 narry is an array library for Nim. Its GPU backend, `bkGpu`, runs in a web page on the reader's GPU, with the kernels it has on a Mac. Numbers are read at once, while the page stands still, or later, while it goes on. Decision 0125, accepted on 27 December 2026.

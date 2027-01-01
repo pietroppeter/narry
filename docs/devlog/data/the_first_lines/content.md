@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The first lines a user types
 
+```yaml
+did:
+  - {kind: added, part: functions, what: "Lists are typed in plain brackets, and like = x makes an array with the dtype and the backend of x"}
+```
+
 ## Point
 
 Seven lines of a first program with narry, an array library for Nim, were awkward to type. Lists are now written in plain brackets, `like = x` makes a new array with the dtype and on the backend of `x`, and a program for Nimony needs no file of narry's, which was already true. Pietro accepted it as built (decision 0094). True of 25 December 2026.

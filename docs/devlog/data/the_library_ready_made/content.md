@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The library, ready made
 
+```yaml
+did:
+  - {kind: added, part: ci, what: "Each release carries the CPU loops already compiled, for five systems"}
+  - {kind: fixed, part: library-c, what: "The library works with Nim programs on Windows"}
+```
+
 ## Point
 
 narry is an array library for Nim. Its CPU loops are most of what a first build compiles. From 0.3.0 on, each release will carry them already compiled, as a static library for five systems. Making that library for Windows uncovered a fault in linking, which is repaired.

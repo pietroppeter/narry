@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # When are two decompositions the same?
 
+```yaml
+did:
+  - {kind: added, part: referee, what: "A judge that asks what a right decomposition must satisfy, and tables that break a solver"}
+```
+
 ## Point
 
 A decomposition (`eigh`, `svd`, `qr`, `cholesky`, `eig`) has more than one right answer, so narry's answers cannot be compared with NumPy's number by number. So we first wrote a judge that asks what a right answer must satisfy, and collected tables that break a solver.

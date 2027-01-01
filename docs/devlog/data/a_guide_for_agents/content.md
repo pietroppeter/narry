@@ -1,6 +1,13 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A guide for agents
 
+```yaml
+did:
+  - {kind: added, part: guide, what: "A guide for coding agents that write programs with narry, which Claude Code can install"}
+  - {kind: added, part: checks, what: "The programs of the guide for agents run on every change"}
+  - {kind: open, part: guide, what: "How much the guide helps is not measured"}
+```
+
 ## Point
 
 narry has a short guide that a coding agent reads before it writes a program with narry. It holds only what the documentation does not say. Three helpers, agents started by the one that builds narry, each ported a NumPy program with it, and each first version printed NumPy's numbers on Nim 2 and on Nimony. This does not measure what the guide is worth: no helper worked without it.

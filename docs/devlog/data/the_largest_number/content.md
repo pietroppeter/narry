@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The largest number
 
+```yaml
+did:
+  - {kind: faster, part: cpu, what: "max on a million float32 takes half the time or less, on Linux and on a Mac"}
+```
+
 ## Point
 
 `max` on a million `float32` took up to 5.4 times NumPy's time, because the loop asked at every number whether it had met a NaN. The new loop keeps the largest in one list of 32 notes and a NaN in another, so the two questions do not wait for each other. One loop is fast with gcc and clang.

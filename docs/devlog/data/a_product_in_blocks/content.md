@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A matrix product in blocks
 
+```yaml
+did:
+  - {kind: faster, part: gpu, what: "The matrix product on a GPU works in blocks of 4 by 4 and is about six times faster at side 1,024"}
+  - {kind: open, part: gpu, what: "Large tables still take about twice the time of MLX, Apple's library, and why is not known"}
+```
+
 ## Point
 
 On a GPU, the matrix product of narry, an array library for Nim, now gives each worker a block of 4 by 4 numbers of the answer and not one number, and is about six times faster at side 1,024. A long product with a small answer is also cut into pieces of 512 steps. True of 26 December 2026.

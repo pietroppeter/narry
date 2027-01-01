@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A matrix product that fits the cache
 
+```yaml
+did:
+  - {kind: found, part: cpu, what: "What narry's matrix product lacked beside Arraymancer's was width, several numbers in one instruction, and not care for the memory"}
+```
+
 ## Point
 
 The fast matrix product inside Arraymancer (Mamy Ratsimbazafy's Laser) is taken apart one idea at a time and rebuilt in about 200 lines of our own. narry's product already spared the memory; what it lacked is width, that is instructions that multiply 4 or 8 numbers at once.

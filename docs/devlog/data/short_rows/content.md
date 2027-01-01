@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Short rows
 
+```yaml
+did:
+  - {kind: faster, part: cpu, what: "max along many short rows: rows of two take 0.59 ns a number in place of 5.48"}
+  - {kind: faster, part: cpu, what: "In JavaScript products and sums of float32 and of small whole numbers no longer fall far behind float64"}
+```
+
 ## Point
 
 `max(z, axis = 1)` on many short rows was slow on C because a processor guessed the answer of an `if` at every number, and was often wrong. The new loop takes a number of each of 128 rows in turn: nothing to guess. In JavaScript, products and sums of `float32` and of whole numbers of up to 32 bits no longer fall far behind `float64`. The bits are the same.

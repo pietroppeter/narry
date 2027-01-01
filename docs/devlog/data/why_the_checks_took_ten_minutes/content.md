@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Why the checks took ten minutes
 
+```yaml
+did:
+  - {kind: faster, part: ci, what: "The automatic checks of a pull request take about five minutes in place of eight, and less for pages"}
+```
+
 ## Point
 
 From 23 to 27 December 2026 the median time a pull request waited for its automatic checks went from 0.7 to 7.8 minutes. After the changes of this post, one run that changed the library waited 5.2 minutes, and one that changed only pages 2.7. No check was dropped.

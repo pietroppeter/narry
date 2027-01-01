@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The plan for linear algebra
 
+```yaml
+did:
+  - {kind: found, part: solvers, what: "Plain Nim is close to LAPACK on small tables, so plain versions come first"}
+```
+
 ## Point
 
 The next phase of narry builds two extensions of the Array API standard, linear algebra and Fourier transforms (25 December 2026): 39 names, 37 still to build. A trial of `eigh` shows that plain Nim is close to LAPACK on small tables. So plain versions come first, and what to borrow is decided later, for large tables only.

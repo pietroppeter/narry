@@ -1142,7 +1142,7 @@ nbSave
   request that changes what the post says changes it too. The site serves it beside the post as `index.md` (`usePost` does it), and `llms.txt` says so: write its links as whole addresses. `tools/agentfiles.nim` fails for a post without one.
 - **A `content.md` says first what the post brought** (decision 0138; Pietro, 1 January 2027), in a block of YAML right under its title, outside the 500 words: one to four lines such as
   `- {kind: fixed, part: requests, what: "A refused operation gives its memory back on Nim 2"}` under `did:`. The kinds are `added`, `fixed`, `faster`, `found` (learnt, and nothing changed), `rule` and `open` (known, and not done); the part is an id of
-  `docs/data/parts.json`. The page *Architecture* lists them by part. `tools/parts.nim` fails for a post from 2 January 2027 on without one. What waits for what is the roadmap's, and is not said here.
+  `docs/data/parts.json`. The page *Architecture* lists them by part. `tools/parts.nim` fails for a post without one. What waits for what is the roadmap's, and is not said here.
 - Lead with the findings. Readable on a phone in ten to fifteen minutes; long listings and raw
   data go in `nbFold`. End with `## What this changes for narry` (in a side quest, `## What
   this taught narry`) and `## Sources`.

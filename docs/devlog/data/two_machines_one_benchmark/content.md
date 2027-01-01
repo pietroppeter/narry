@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Two machines, one benchmark
 
+```yaml
+did:
+  - {kind: found, part: bench, what: "A gap with NumPy measured on one machine is not a fact about the library"}
+```
+
 ## Point
 
 The same benchmark, narry beside NumPy, on a cloud machine with an Intel processor and on a Mac (M3 Pro). On a million items narry goes from 1.8 times NumPy's time in the cloud to the same time on the Mac. A gap measured on one machine is not a fact about the library. True of 25 December 2026: later posts mended several of the slow loops.

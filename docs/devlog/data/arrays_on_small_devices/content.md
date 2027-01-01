@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Arrays on small devices
 
+```yaml
+did:
+  - {kind: found, part: words, what: "A library that learns the dtype when it runs carries the loops of every dtype, and a list of dtypes chosen when a program is built would make it small"}
+```
+
 ## Point
 
 Array libraries do run on microcontrollers, and the size of their code is what a general one has to solve. A library that learns the dtype while the program runs carries the loops for every dtype. The remedy they share is a list of what a program needs. narry's interface can stay as it is; a list of dtypes, chosen when a program is built, is the door to open.

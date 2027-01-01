@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Every post, rewritten to be clear
 
+```yaml
+did:
+  - {kind: rule, part: rules, what: "A new post is rewritten by one agent, checked by a second and read by others before it is published"}
+  - {kind: fixed, part: posts, what: "157 older posts rewritten to be clearer, with 1,076 statements corrected"}
+```
+
 ## Point
 
 Pietro found more and more unclear sentences in the devlog. An agent wrote each post after doing the work: it knew what a short sentence stood for, and did not see that the page never said it. A new agent now rewrites each draft with the code and the data at hand. All the old posts but the one for the Nim forum have been rewritten. They are clearer, but not in every sentence.

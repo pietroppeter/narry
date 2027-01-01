@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # An llms.txt, and the Reference in Markdown
 
+```yaml
+did:
+  - {kind: added, part: guide, what: "llms.txt, and the Reference and the coverage map in Markdown, for coding agents"}
+  - {kind: added, part: checks, what: "tools/agentfiles.nim fails when a file for agents is too long or a link in it leads nowhere"}
+```
+
 ## Point
 
 narry's site now serves files for coding agents: `llms.txt`, a short index in Markdown, the Reference in Markdown and JSON with a file for each module, and the coverage map in Markdown. The build writes them from the source, and CI fails when one is too long to be read whole.

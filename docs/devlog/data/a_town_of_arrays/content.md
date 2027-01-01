@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A 3D town made only with arrays
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "A small town in 3D, drawn with array operations and no 3D engine"}
+```
+
 ## Point
 A small 3D scene can be made with an array library alone, with no 3D engine. narry computes where every corner of the town is, the colour of each face and which face is in front; the browser's canvas only fills the polygons. Each thing in the town is one array operation, and the second figure shows the line of narry under each step.
 

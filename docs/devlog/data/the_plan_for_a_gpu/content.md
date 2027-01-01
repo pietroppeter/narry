@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The plan for a GPU
 
+```yaml
+did:
+  - {kind: found, part: gpu, what: "A GPU wins when it gets much work and is asked for few answers"}
+```
+
 ## Point
 
 The next phase of narry puts an array on a GPU, through WebGPU (26 December 2026). Three trials came before the plan: a recording that remembers what it computed, how right a GPU's functions are, and a model fitted in `float32`. The plan: ten steps, eight side quests.

@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Fourier transforms
 
+```yaml
+did:
+  - {kind: added, part: solvers, what: "The fourteen functions of the standard's fft extension, for any length, as exact as NumPy's"}
+  - {kind: open, part: solvers, what: "Transforms of many rows are slower than NumPy's"}
+```
+
 ## Point
 
 narry has the fourteen functions of the Array API standard's `fft` extension, in plain Nim, outside the backends, for any length. They are as exact as NumPy's, and mostly slower, except on short signals when compiled to C.

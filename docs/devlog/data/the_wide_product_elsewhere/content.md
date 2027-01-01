@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The wide product, elsewhere
 
+```yaml
+did:
+  - {kind: faster, part: cpu, what: "The product in blocks works on Nimony, 2.7 times as fast at side 400, and on a Mac"}
+  - {kind: found, part: cpu, what: "On Linux with an ARM processor the blocks gain almost nothing, so the plain loops stay there"}
+```
+
 ## Point
 
 The matrix product in blocks, which uses the processor's wide registers, now works on Nimony and on a Mac too, with the same bits as before. On Linux with an ARM processor it gains about 3% on large tables and loses on thin ones, so narry keeps its plain loops there. (27 December 2026.)

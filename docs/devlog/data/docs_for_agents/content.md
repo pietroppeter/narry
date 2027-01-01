@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Docs that agents can read
 
+```yaml
+did:
+  - {kind: found, part: guide, what: "Agents need an index and a Reference split in files they can read whole"}
+```
+
 ## Point
 
 Research and a plan, built nowhere yet: what narry's site should serve to coding agents. The recommendation, which Pietro accepted on 24 December 2026, is an `llms.txt` index and the Reference in Markdown, split so that an agent reads each file whole in one fetch.

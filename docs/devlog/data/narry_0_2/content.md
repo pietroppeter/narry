@@ -5,7 +5,7 @@
 did:
   - {kind: added, part: solvers, what: "Linear algebra and Fourier transforms"}
   - {kind: faster, part: cpu, what: "The matrix product uses wide registers"}
-  - {kind: fixed, part: solvers, what: "eigvals gave wrong numbers without an error"}
+  - {kind: fixed, part: solvers, what: "eigvals no longer gives wrong numbers without an error"}
   - {kind: added, part: typed, what: "Lists in plain brackets, and like = x"}
 ```
 

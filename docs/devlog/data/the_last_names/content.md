@@ -1,6 +1,13 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The last names
 
+```yaml
+did:
+  - {kind: added, part: beyond, what: "toDlpack and fromDlpack lend an array to another library, or borrow one, without a copy"}
+  - {kind: added, part: tools, what: "An error says whether the call or the numbers were at fault"}
+  - {kind: fixed, part: typed, what: "A sum is no longer written over borrowed memory"}
+```
+
 ## Point
 
 On 26 December 2026 narry got the last three names of the Array API standard, `toDlpack`, `fromDlpack` and `dlpackDevice`, which lend an array to another library, or borrow one, without copying a number. A new type of error says whether the call or the numbers were at fault.

@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The Mandelbrot set without a loop
 
+```yaml
+did:
+  - {kind: found, part: cpu, what: "The Mandelbrot set written with arrays takes 24 times as long as plain loops that stop early"}
+```
+
 ## Point
 
 The Mandelbrot set is two lines of array code, repeated, with no loop over points and no mask. It takes 24 times as long as plain loops on C: arrays cannot stop early, and each operation is a walk of its own.

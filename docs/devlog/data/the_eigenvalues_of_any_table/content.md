@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The eigenvalues of any table
 
+```yaml
+did:
+  - {kind: added, part: solvers, what: "eig and eigvals for any square table, with answers in complex numbers"}
+```
+
 ## Point
 
 narry, an array library for Nim, has `eig` and `eigvals`, for any square table, in plain Nim. A table that is not symmetric can turn vectors, so the answers are always complex, and one solver in complex numbers serves real and complex tables. True of 25 December 2026.

@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A standard way to draw an array
 
+```yaml
+did:
+  - {kind: added, part: beyond, what: "draw and drawText show an array as a picture or as text, with its memory when asked"}
+```
+
 ## Point
 
 `import narry/draw` gives `draw(a)`, an array as SVG text, and `drawText(a)`, plain text for a terminal. The drawing came out of a post and is now part of the library, and three older posts draw with it. True of 24 December 2026.

@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Side quests in clay, a film
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "A film in clay about the side quests, for the announcement"}
+```
+
 ## Point
 
 Pietro asked for a film in clay for the announcement of narry on the Nim forum. The post shows the film (31 seconds, with sound), and says how it was made and what changed in it after another agent made a film from the same prompt.

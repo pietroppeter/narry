@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # An array in a GPU's memory
 
+```yaml
+did:
+  - {kind: added, part: gpu, what: "The first backend that computes on a GPU, through WebGPU, on a Mac and on Linux"}
+  - {kind: open, part: gpu, what: "NVIDIA's and AMD's cards, and Windows, are not tried"}
+```
+
 ## Point
 
 narry has its first backend that computes on a GPU, through WebGPU, from one source for a Mac and Linux, Nim 2 and Nimony. It pays on large arrays that stay in the GPU's memory. True of 26 December 2026.

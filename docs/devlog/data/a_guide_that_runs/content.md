@@ -1,6 +1,13 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A guide that runs
 
+```yaml
+did:
+  - {kind: added, part: guide, what: "The user guide, whose examples run on Nim 2, JavaScript and Nimony on every push"}
+  - {kind: fixed, part: functions, what: "echo prints an array on Nimony"}
+  - {kind: rule, part: rules, what: "A change of the public interface changes the user guide in the same pull request"}
+```
+
 ## Point
 
 narry, an array library for Nim, has a user guide, from `import narry` to a logistic regression, with the reason for each choice of syntax. Its examples are programs that CI runs on Nim 2, on JavaScript and on Nimony on every push, so the page cannot show an output that is no longer true.

@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Which piece of SciPy
 
+```yaml
+did:
+  - {kind: found, part: examples, what: "Of three pieces of SciPy tried on narry, the family of the root finder is the one to build"}
+```
+
 ## Point
 
 One of the three pieces of work that start the phase in which narry is used on real code. Three small ports of SciPy were written on narry's arrays and compared with SciPy 1.18.1, to choose which piece to build. The recommendation is the root finder and its family, `scipy.optimize.elementwise`. The ports are in the post's data folder, not in the library.

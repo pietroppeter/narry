@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Eigenvalues that were lost
 
+```yaml
+did:
+  - {kind: fixed, part: solvers, what: "eig and eigvals are right for tables that mix very large and very small numbers"}
+  - {kind: added, part: referee, what: "Hard tables with their exact eigenvalues"}
+```
+
 ## Point
 
 `eigvals` and `eig` gave wrong eigenvalues, with no error, for some tables that mix very large and very small numbers. They now balance the table first, as LAPACK does under NumPy, and the tests compare with exact eigenvalues. 26 December 2026.

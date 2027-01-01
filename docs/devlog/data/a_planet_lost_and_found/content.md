@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A planet lost, and found with least squares
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "A least squares fit of the orbit of Ceres from Piazzi's nineteen sightings of 1801"}
+```
+
 ## Point
 
 Piazzi followed Ceres for six weeks in 1801, and then it was lost behind the sun. narry fits an ellipse to his nineteen sightings with least squares, in the browser too. Ten months later that ellipse is 0.9° from the place where Ceres was found.

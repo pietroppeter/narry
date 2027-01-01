@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A recording that remembers
 
+```yaml
+did:
+  - {kind: faster, part: tape, what: "The recording backend keeps what it computed: a logistic regression on 10,000 rows takes 7.6 ms in place of 742"}
+  - {kind: added, part: tape, what: "The recording backend accepts writes"}
+```
+
 ## Point
 
 `bkTape`, narry's backend that writes operations down and computes them when a number is read, now keeps what it computed and accepts writes. A logistic regression on 10,000 rows went from 742 ms to 7.6 on it. For speed on the processor, recording does not pay. The tape is there to try what a GPU backend will do.

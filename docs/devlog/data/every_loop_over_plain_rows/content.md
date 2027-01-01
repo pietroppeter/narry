@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Every loop over plain rows
 
+```yaml
+did:
+  - {kind: faster, part: cpu, what: "Every loop checks a walk once and not at each number: a[mask] takes 2.0 ns in place of 19, a comparison 0.62 in place of 2.3"}
+  - {kind: open, part: cpu, what: "Tables with short rows became slower in a browser"}
+```
+
 ## Point
 
 Every loop of the CPU backend now reads plain rows, with one check for the whole walk in place of one for each index. Many operations take NumPy's time on C, and no value changed.

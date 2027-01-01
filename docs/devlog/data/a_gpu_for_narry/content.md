@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A GPU for narry
 
+```yaml
+did:
+  - {kind: found, part: gpu, what: "On an M3 Pro, WebGPU from Nim computes a formula over ten million numbers about twenty times faster than narry's loops"}
+  - {kind: found, part: gpu, what: "WebGPU has no float64, and waiting for an answer costs more than a small operation"}
+```
+
 ## Point
 
 narry, an array library for Nim, computes on the processor. Every Mac with an Apple chip has a GPU that can run array programs, and Nim used it on the two we tried, and large NVIDIA cards can be rented by the second. The post proposes WebGPU for narry's first GPU backend, and Pietro chose it on 26 December 2026.

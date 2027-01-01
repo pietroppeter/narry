@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Where a fit spends its time
 
+```yaml
+did:
+  - {kind: faster, part: cpu, what: "In JavaScript the fit of 1,797 digits takes 209 ms in place of 1,026"}
+  - {kind: faster, part: examples, what: "The loss and its slope compute their exponentials once"}
+```
+
 ## Point
 
 We timed the requests that a logistic regression makes to narry's backend, from 100 to 100,000 rows. Two causes of slowness were ours and are fixed. What is left on C is the matrix product, then `exp`, so borrowed code would help there. In a browser it would not, for this program.

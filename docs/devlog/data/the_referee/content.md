@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # The referee
 
+```yaml
+did:
+  - {kind: added, part: referee, what: "NumPy's answers in files, and a program that compares to the last bit on three targets"}
+```
+
 ## Point
 
 NumPy decides which values narry must return. The referee is the program that compares: NumPy's answers are kept in files in the repository, and the comparison runs on Nim, Nimony and JavaScript, to the last bit. narry had no array yet, so this step compared Nim's own arithmetic.

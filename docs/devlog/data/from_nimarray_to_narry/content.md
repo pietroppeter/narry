@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # From nimarray to narry
 
+```yaml
+did:
+  - {kind: added, part: entry, what: "The library is called narry and no longer nimarray"}
+```
+
 ## Point
 
 On 26 December 2026 the array library nimarray was renamed narry. One result changed too: a snow crystal grown from the letters of the name.

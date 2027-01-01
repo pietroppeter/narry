@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Are sparse tables worth it?
 
+```yaml
+did:
+  - {kind: found, part: requests, what: "narry gets no sparse arrays: most of what models ask of a sparse table is a product"}
+```
+
 ## Point
 
 A sparse table keeps only the numbers that are not zero, and where they are. Words in texts need one; categories, graphs of neighbours and systems on a grid have a plainer way. A third of scikit-learn's models that accept a sparse table ask it for little more than products, so narry gets no sparse arrays, and a few models of the later libraries will accept one.

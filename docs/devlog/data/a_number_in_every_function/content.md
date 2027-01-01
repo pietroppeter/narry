@@ -1,6 +1,12 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A plain number in every function
 
+```yaml
+did:
+  - {kind: added, part: typed, what: "Every function of two arrays that the standard lets take a plain number takes one"}
+  - {kind: added, part: referee, what: "302 cases of NumPy with a number beside an array"}
+```
+
 ## Point
 
 `x % 360` worked and `remainder(x, 360)` did not compile, although the operator and the function are meant to be the same thing. Now every function of two arrays that the Array API standard lets take a plain number takes one. True of 26 December 2026.

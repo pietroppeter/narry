@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Are smaller strides faster?
 
+```yaml
+did:
+  - {kind: found, part: cpu, what: "Summing by columns is slower than by rows once the array is large, and a side of 1,024 is ten times slower than one of 1,000"}
+```
+
 ## Point
 
 Summing an array of float64 by columns is slower than by rows once the array is big, and costs about the same while it is small. The stride is not the whole reason: by columns, a side of 1024 is ten times slower than one of 1000. The question is Pauli Virtanen's.

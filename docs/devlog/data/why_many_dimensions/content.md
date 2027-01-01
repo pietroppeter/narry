@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Why so many dimensions?
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "An array gets one axis for each way in which the thing it holds can vary"}
+```
+
 ## Point
 
 An array gets one axis for each way in which the thing it holds can vary. A grey picture has two axes, a colour picture three, a clip four, a batch of clips five; a sound has two, and the air of a room over time four. Choosing one step along an axis removes it and copies nothing. The arrays are those of a toy in Nim, because narry could not yet take a table out of a larger array on that day.

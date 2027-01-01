@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # What is the sound of snow?
 
+```yaml
+did:
+  - {kind: added, part: posts, what: "The squeak and the crunch of snow, taken apart and made again"}
+```
+
 ## Point
 
 Cold snow squeaks under a boot, a flake that lands on water rings, and fresh snow absorbs sound. The post reads older studies of the three and does their sums again with narry: `snow.nim` runs once on the whole recordings, again when the page is built, and in the reader's browser for the sounds one presses.

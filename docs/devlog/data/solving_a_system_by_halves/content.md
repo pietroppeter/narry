@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Solving a system by halves
 
+```yaml
+did:
+  - {kind: added, part: solvers, what: "solve, inv, det, slogdet and cholesky, which complete the standard's linear algebra"}
+```
+
 ## Point
 
 narry, an array library for Nim, has `solve`, `inv`, `det`, `slogdet` and `cholesky`, in plain Nim, and with them the whole linear algebra extension of the standard. A table is cut in two until 16 columns are left, so most of the work of a large table is the library's own matrix product. True of 26 December 2026.

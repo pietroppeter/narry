@@ -1,6 +1,13 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A right answer in float32
 
+```yaml
+did:
+  - {kind: rule, part: rules, what: "A function computed in 32 bits is at most 4 steps from the exact answer, on every backend"}
+  - {kind: added, part: tests, what: "tools/judge32.nim judges every elementwise function in float32"}
+  - {kind: found, part: gpu, what: "Most of a GPU's own functions miss that limit, so 36 were written again"}
+```
+
 ## Point
 
 narry is an array library for Nim, and this prepares its first backend on a GPU. A function of narry computed in 32 bits may be at most 4 steps from the exact answer, on every backend (decision 0117). Most of a GPU's own functions are further away, so 36 were written again, in `careful.wgsl`, and all pass on the four machines asked.

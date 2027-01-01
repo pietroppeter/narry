@@ -1,6 +1,13 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # A stage for an array
 
+```yaml
+did:
+  - {kind: added, part: site, what: "The website, with its look and its page review"}
+  - {kind: added, part: ci, what: "Tests on Nim 2, Nimony and JavaScript at every change"}
+  - {kind: added, part: rules, what: "The working rules for agents"}
+```
+
 ## Point
 
 Before its first array, narry has a place to grow (the stage): a repository whose tests run on two Nim compilers and on JavaScript at every change, a website built by CI, working rules for agents, and a look called Abaco. Almost everything was copied from nimaki, an earlier project of Pietro's.

@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # An array between the brackets
 
+```yaml
+did:
+  - {kind: found, part: typed, what: "Masks are common in scikit-learn and SciPy, and libraries disagree on what two lists between the brackets mean"}
+```
+
 ## Point
 
 narry cannot run `a[a < 0] = 0` yet. This post reads how other libraries index with arrays, counts what scikit-learn and SciPy write, tries nineteen formulas in a try-out, and proposes decision 0048.

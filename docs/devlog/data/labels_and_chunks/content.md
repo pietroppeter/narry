@@ -1,6 +1,11 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
 # Labels and chunks
 
+```yaml
+did:
+  - {kind: found, part: entry, what: "Names for axes, labels and stored chunks stay outside narry, as layers around an array"}
+```
+
 ## Point
 
 Should narry take pieces of xarray (names for axes, labels for positions) and Zarr (arrays stored in chunks)? No: both are layers around an array. Try each as a side quest outside `src/`. Pietro chose this option (A) on 24 December 2026; it is decision 0024.
