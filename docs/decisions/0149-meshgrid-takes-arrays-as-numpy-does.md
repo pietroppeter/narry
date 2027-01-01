@@ -8,7 +8,7 @@ date: 2027-01-01
 ## Context
 
 Decision 0051 gives several arrays as one list, so `meshgrid` was typed `meshgrid([x, y])`. NumPy's is `np.meshgrid(x, y)`. On 1 January 2027 four coding agents that
-knew nothing of narry each wrote a page with it, and what they typed from NumPy, `meshgrid(x, y)`, did not compile.
+knew nothing of narry each wrote a page with it. One of them typed `meshgrid(x, y)`, as in NumPy, and it did not compile.
 
 `concat` and `stack` take a list in NumPy too, so nobody is stopped there.
 
