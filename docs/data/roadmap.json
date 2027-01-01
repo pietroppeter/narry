@@ -2205,7 +2205,8 @@
           "done_when": "A table with a choice of colours, and an array of red, green and blue, are saved as a PNG that other programs read, on both compilers; `meshgrid(x, y)` compiles; CI fails when the installed package has no README; and the post is out.",
           "status": "done",
           "owner": "Fix the gaps fresh agents met",
-          "post": "four-agents-who-had-never-seen-narry"
+          "post": "four-agents-who-had-never-seen-narry",
+          "pr": 525
         }
       ]
     },
