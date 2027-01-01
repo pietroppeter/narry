@@ -8,7 +8,7 @@ A landscape can be one function: how far is the nearest thing from this point? A
 ## Facts
 
 - Who draws what: the valley you can move, the reader's GPU, with a WGSL shader and no narry. The maps of distances, narry. The ray from the side, plain Nim. The grey valley, narry on a processor, saved: 153,600 rays in 3.6 s. The landscape is written twice, in WGSL and in Nim.
-- `T: Number` is a float or an array, so one Nim text takes one point or many.
+- `T: FloatOrArray` is a float or an array, so one Nim text takes one point or many.
 - `land`: snowman of three balls joined softly, sticks, cones, boxes, and waves for the ground, all put together with the smallest distance.
 - A circle is the distance to its middle, less its radius: 0 on the edge, less than 0 inside.
 - Outside two shapes, `minimum(a, b)` is the distance to both together, `maximum(a, b)` keeps the overlap, `maximum(a, -b)` cuts the second out of the first. `softJoin` takes a little off the smaller distance where both are close.
@@ -28,7 +28,7 @@ A landscape can be one function: how far is the nearest thing from this point? A
 
 - The time of a picture during a drag, on a real GPU.
 - The landscape in Nim does not compile on Nimony.
-- Inigo Quilez's articles were not read: his site asks AI programs to stay out.
+- Inigo Quilez's articles were not read: his site's robots.txt turns away a list of AI programs, and Claude is on it.
 
 ## Links
 
