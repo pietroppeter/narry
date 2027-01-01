@@ -73,7 +73,7 @@ narry had no function for that. So three agents wrote code of their own that mak
 
 > narry's own `draw` works well for small arrays, less so for 200×200 fields. So I'll use `draw` to explain the stencil and write a small PNG encoder for the pattern images.
 
-Now the module `narry/picture` does it. To show it we need a pattern, so this Nim code grows a coat like theirs, and it ran when this page was built. It is the Gray-Scott model, and its constants are known to give spots. `u` is food and `v` is pigment, a number of each for every cell. In each step:
+Now the module `narry/picture` does it. To show it we need a pattern, so this Nim code grows a coat like theirs, and it ran when this page was built. It is the Gray-Scott model, and with these constants it makes winding stripes. `u` is food and `v` is pigment, a number of each for every cell. In each step:
 
 - both spread to the four neighbours of every cell. `roll` moves the whole array by one cell, so four calls of it give the four neighbours. `- 4.0 * a` takes away the cell itself, once for each neighbour, so a cell moves towards what is around it.
 - where the two meet, the pigment eats the food and grows by what it has eaten.
