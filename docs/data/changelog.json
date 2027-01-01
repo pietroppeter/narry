@@ -4,6 +4,7 @@
   284
  ],
  "titles": {
+  "447": "How to describe the architecture of narry, with C4 and arc42; and the page *Switches* says that the GPU backend cannot be used with the ready-made library",
   "430": "Which tools should be in Nim: every tool of narry, two of them tried in Nim, and a rule for the next one",
   "424": "The figure that guesses the digit you draw works again: it asked for a Python package that is no longer there",
   "420": "A picture and the fold under it are drawn as one box, on every page",

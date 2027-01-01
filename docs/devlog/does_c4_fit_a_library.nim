@@ -1,4 +1,4 @@
-## devlog: 31 Dec 2026 06:00 research.28 | Does C4 fit a library? | narry is an array library for Nim, and we looked for a way to show all its parts in one place. C4 suits the project that builds narry, and not the library itself. For the library, we listed the parts, and a program compared the code with the list and with six of our rules on what a module may use: three of the rules are not followed.
+## devlog: 31 Dec 2026 06:00 research.28 | How to describe the architecture of narry | Two known methods, C4 and arc42, tried on an array library. C4 suits the project that builds narry, and not the library. arc42 is a good checklist of what to write. For the library, a list of its parts that a program compares with the code works best.
 ## kind: research
 import std/[json, os, sequtils, strformat, strutils, tables]
 import nimib

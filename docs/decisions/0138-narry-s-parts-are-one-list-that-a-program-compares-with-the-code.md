@@ -11,7 +11,7 @@ look: "Whether a page Architecture is worth a list that has to be kept. The othe
 
 Pietro noticed on 30 December 2026 that narry has no single view of its components. He asked for a study of C4 or of other methods, for narry and for Operetta, his name for what his projects with agents share. He also proposed to give each piece of a post's summary a kind (a fix, a feature) and to track what it depends on.
 
-The post [Does C4 fit a library?](../devlog/does-c4-fit-a-library/) tried the methods on this repository. C4 draws things that run, so it fits the project around the library, and not the library. A list of parts with the files of each and the parts it may import could be compared with the real imports. The same program checked six working rules: the code does not follow three, and one of these shows a program that does not compile. The roadmap, the decisions, the changelog and the posts have no name in common for a part of narry.
+The post [How to describe the architecture of narry](../devlog/does-c4-fit-a-library/) tried the methods on this repository. C4 draws things that run, so it fits the project around the library, and not the library. A list of parts with the files of each and the parts it may import could be compared with the real imports. The same program checked six working rules: the code does not follow three, and one of these shows a program that does not compile. The roadmap, the decisions, the changelog and the posts have no name in common for a part of narry.
 
 ## Decision
 

@@ -23,3 +23,19 @@
   kind: steer
   weight: own
   source: EcovpZo3q4foZEJLueJZFV
+- at: 2027-01-01 07:53
+  phase: 7
+  about: posts
+  context: "The post was called Does C4 fit a library?, after the first method that was studied."
+  decision: "The title is about the architecture, and the subtitle names C4 and arc42."
+  kind: steer
+  weight: own
+  source: FjSAHMZT96sFrBNjeCqZ9n
+- at: 2027-01-01 11:16
+  phase: 7
+  about: posts
+  context: "Three titles were proposed, with one subtitle that names C4 and arc42."
+  decision: "How to describe the architecture of narry, the recommended one."
+  kind: steer
+  weight: ok
+  source: NaXVnZiQzw3aGApnwKAQUM

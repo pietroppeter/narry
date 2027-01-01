@@ -1,5 +1,5 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
-# Does C4 fit a library?
+# How to describe the architecture of narry
 
 ## Point
 
