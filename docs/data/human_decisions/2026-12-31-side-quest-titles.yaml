@@ -26,3 +26,10 @@
   decision: "The title names Nimony: A Nimony plugin that knows arrays."
   kind: review
   weight: own
+- at: 2027-01-01 07:12
+  phase: 7
+  about: side quests
+  context: "Healing a picture and Decomposing a picture showed the same bay, one under the other. We proposed the damaged picture beside the healed one for the first."
+  decision: "Yes to the damaged picture with the healed one."
+  kind: review
+  weight: ok
