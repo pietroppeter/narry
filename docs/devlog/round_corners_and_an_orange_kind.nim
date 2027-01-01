@@ -163,7 +163,7 @@ On a dark page the green of tooling and the brown of performance were almost the
 
 - [The look](../../look/), and [`docs/theme.nim`](https://github.com/pietroppeter/narry/blob/main/docs/theme.nim), which holds every rule of the style.
 - Björn Ottosson, [A perceptual color space for image processing](https://bottosson.github.io/posts/oklab/), for OKLab and its formulas.
-- Gustavo Machado, Manuel Oliveira and Leandro Fernandes, *A Physiologically-based Model for Simulation of Color Vision Deficiency*, 2009, for the colours without the cones for green. We took its matrix from memory of the published table and did not read the paper again.
+- Gustavo Machado, Manuel Oliveira and Leandro Fernandes, *A Physiologically-based Model for Simulation of Color Vision Deficiency*, 2009, for the colours without the cones for green. We did not read the paper: its numbers are as in the Python library [colour](https://github.com/colour-science/colour/blob/develop/colour/blindness/datasets/machado2010.py).
 """
 
 nbSave
