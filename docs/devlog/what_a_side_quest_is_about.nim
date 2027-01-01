@@ -141,7 +141,7 @@ nbNote("""
 nbText: """
 ## What this changes for narry
 
-- The skill [`fresh-reader`](https://github.com/pietroppeter/narry/blob/main/.claude/skills/fresh-reader/SKILL.md), the instructions for agents who read a new article, now has the check of the title and the opening. After it come the two readings we had before: one of the whole page, with the seven questions, and one that lists the sentences a reader cannot follow. The choice is written down as [decision 0144](../../decisions/), which waits for Pietro's yes.
+- The skill [`fresh-reader`](https://github.com/pietroppeter/narry/blob/main/.claude/skills/fresh-reader/SKILL.md), the instructions for agents who read a new article, now has the check of the title and the opening. After it come the two readings we had before: one of the whole page, with the seven questions, and one that lists the sentences a reader cannot follow. The choice is written down as [decision 0145](../../decisions/), which waits for Pietro's yes.
 - The [guidelines for side quests](../../about-side-quests/) have one more: the point comes before the story, and the line of narry stands beside what it makes.
 - No function of the library changed.
 

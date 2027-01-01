@@ -31,4 +31,4 @@ A title and the first lines must say what an article shows, and what narry does 
 - [A 3D town made only with arrays](https://pietroppeter.github.io/narry/devlog/a-town-of-arrays/)
 - [Every post, rewritten to be clear](https://pietroppeter.github.io/narry/devlog/every-post-clear-to-read/)
 - The skill [fresh-reader](https://github.com/pietroppeter/narry/blob/main/.claude/skills/fresh-reader/SKILL.md)
-- Decision 0144, proposed, on the page [Decisions](https://pietroppeter.github.io/narry/decisions/)
+- Decision 0145, proposed, on the page [Decisions](https://pietroppeter.github.io/narry/decisions/)
