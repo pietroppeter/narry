@@ -2207,6 +2207,19 @@
           "owner": "Fix the gaps fresh agents met",
           "post": "four-agents-who-had-never-seen-narry",
           "pr": 525
+        },
+        {
+          "id": "release-0-3-2",
+          "needs": [
+            "newcomers-gaps"
+          ],
+          "kind": "release",
+          "title": "narry 0.3.2",
+          "gives": "An array saved as a picture, for a program that installs narry with nimble.",
+          "what": "The release of what four agents new to narry were stopped by, made as the rules for a release say. Pietro publishes it. Nothing changes for Python, which gets the same version.",
+          "done_when": "0.3.2 installs with nimble and with uv, lengi finds nothing, and the pages Effort and Weight have its row.",
+          "status": "started",
+          "owner": "Fix the gaps fresh agents met"
         }
       ]
     },

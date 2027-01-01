@@ -4,7 +4,7 @@ import std/[algorithm, json, math, os, strformat, strutils]
 import nimib
 import ../blocks, ../benchmarks
 import narry except round, sort
-import narry/draw
+import narry/[draw, picture]
 
 nbInit
 nb.usePost(toc = false)     # what is new comes first, then the contents
@@ -58,10 +58,10 @@ The whole list is in the [changelog](https://github.com/pietroppeter/narry/blob/
 
 nbToc("Contents", true)
 
-nbText: &"""
-## 0.3.1, three days later: a tidier picture, and less time with Arraymancer
+nbText: """
+## 0.3.2, four days later: an array saved as a picture
 
-This page is about 0.3.0. Three days after it, 0.3.1 brought a few improvements. No name changed, so a program written for 0.3.0 needs no edit:
+This page is about 0.3.0. Two small releases came after it, and the newest is first. A program written for 0.3.0 needs no edit for either:
 
 ```sh
 nimble install narry
@@ -71,7 +71,27 @@ nimble install narry
 uv add narry
 ```
 
-If nimble installed 0.3.0 for you, ask for the new version by its number: `nimble install narry@0.3.1`. nimble keeps what it downloaded before, so without the number it can give you 0.3.0 again. It did so when we tried, with nimble 0.28.1.
+If nimble installed an older version for you, ask for the new one by its number: `nimble install narry@0.3.2`. nimble keeps what it downloaded before, so without the number it can give you the old one again. It did so when we tried, with nimble 0.28.1.
+
+0.3.2 came out of an experiment. We asked four AI agents that had never seen narry to make something with it, and looked at what got in their way ([Four agents who had never seen narry](../four-agents-who-had-never-seen-narry/)). Three things are new, all for Nim:
+
+- **An array can be saved as a picture**, a pixel for each number. Each of the agents had written its own code for that.
+- **`meshgrid(x, y)` compiles**, as it is typed in NumPy. The list, `meshgrid([x, y])`, works as before.
+- **The installed package has a README**, with links to the user guide and to the guide for agents.
+
+Here are two ripples that meet, in an array of 160 by 320 numbers:
+"""
+
+nbPicture("The height of the water at each point: dark purple is the lowest, yellow the highest. `savePicture(\"ripples.png\", height)` would save the same picture as a file.", 480):
+  let y = reshape(linspace(-4.0, 4.0, 160), [160, 1])
+  let x = reshape(linspace(-8.0, 8.0, 320), [1, 320])
+  let height = cos(6.0 * hypot(x - 3.0, y)) + cos(6.0 * hypot(x + 3.0, y))
+  picture(height)
+
+nbText: &"""
+## 0.3.1, three days later: a tidier picture, and less time with Arraymancer
+
+No name changed in 0.3.1.
 
 **Arrays side by side stand on one line.** narry can draw arrays, and `drawBeside` makes one picture of several, with signs between them, such as *a column + a row = a table*. In 0.3.0 the signs stood too near the array on their right, a low array hung from the top of the picture, and the name of the axis over an array of one column was cut. Now each array and each sign is in the middle of the line, with the same space on both sides of a sign:
 """
