@@ -119,7 +119,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
 - **Blocks, not HTML.** A page is Markdown in `nbText`, nimib's blocks, tabelline's `nbTable` and the blocks of `docs/blocks.nim`, whose first
   comment lists them. No HTML in `nbText`, no CSS and no colours in a page: what is needed twice becomes a block, and its CSS goes in
   `docs/theme.nim`, from the tokens. `nim r tools/drift.nim --fail ...` (in CI) checks it.
-- Notes have kinds: `nkReference` (what the reference says), `nkNim` (how this library does it), `nkDone` (what was verified), `nkWarning`,
+- Notes have kinds: `nkReference` (what the reference says), `nkNim` (how this library does it), `nkDone` (what was verified), `nkMade` (how something is made), `nkWarning`,
   `nkQuestion` (what is open), `nkInfo`, `nkPlain`.
 - Diagrams are `nbMermaid`, tables tabelline (`optCssTheme()`), a figure to press is Nim compiled with `nim js` (`nbInteractive`, `nbAppScript`).
 - Sections and figures are numbered by themselves, and every section title has a link that copies its address. Check a new block in both modes and at 390px wide.

@@ -1174,7 +1174,7 @@ nbSave
   them because they follow each other on the page, so a new block of the kind gets its rule there.
 - Notes have kinds: `nkReference` for what the standard says or NumPy does (primary colour),
   `nkNim` for how narry does it in Nim and Nimony (secondary), `nkDone` for what was
-  verified, `nkWarning`, `nkQuestion` for what is open (for Pietro or a later step), `nkInfo`,
+  verified, `nkMade` for how something is made, in lime (the cards of *How it is made* on the home page), `nkWarning`, `nkQuestion` for what is open (for Pietro or a later step), `nkInfo`,
   `nkPlain`.
 - Tables and diagrams matter when writing for people: use them where a paragraph would
   struggle. Tables: a Markdown table for a few rows of text; tabelline (`tabella(rows): ...`
