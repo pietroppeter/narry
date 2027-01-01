@@ -32,3 +32,12 @@
   kind: design
   weight: own
   toward: simple
+
+- at: 2027-01-01 00:05
+  phase: 7
+  about: docs
+  context: "The home page said that Arraymancer, used via narry, has a product of its own, without saying whose code it is or why it does not use OpenBLAS."
+  decision: "The sentence has to say why."
+  kind: review
+  weight: own
+  toward: simple
