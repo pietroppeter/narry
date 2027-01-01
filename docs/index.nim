@@ -362,7 +362,7 @@ nbText: """
 In the playground you change a program and see what happens. And here is one to start with, from the post of the first release:
 """
 
-nbInteractive "flake", flake.firstPanel(), "A snow crystal grown from your text. [narry 0.1, a Christmas release](devlog/narry-0-1/#a-snowflake-line-by-line) explains how it grows, line by line."
+nbInteractive "flake", flake.firstPanel(), "A snow crystal grown from your text. [narry 0.1, a Christmas release](devlog/narry-0-1/#a-snowflake-line-by-line) explains how it grows, line by line, and [How snow crystals grow](devlog/how-snow-crystals-grow/#from-a-text-to-a-crystal) shows the weather of your text around it."
 nbAppScriptLater "devlog/data/narry_0_1/app.nim", "flake"
 
 nbSvg(photoSvg("a_snowflake_with_a_crank/console.jpg", "A yellow Playdate in a hand, its crank out. On the screen a white crystal with six arms, and beside it: narry, 510 steps, 8.2 ms a step, 5 ms to paint", 1100, 952),

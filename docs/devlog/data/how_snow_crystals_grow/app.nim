@@ -2,10 +2,10 @@
 ## and gravner_griffeath.nim on real arrays, in the reader's browser. `rule` is Packard's snowflake with the six numbers
 ## to choose; `grow` is Gravner and Griffeath's model with the recipes of their paper and the vapour to change;
 ## `floor` is a small floor whose tiles show their neighbours; `small` is Reiter's model on a small floor, one step at a
-## time, with noise. It also gives every picture of a floor its button, which shows the floor as the array it is kept in.
+## time or playing by itself, with noise; `weather` grows the crystal of a text over the weather that the text draws. It also gives every picture of a floor its button, which shows the floor as the array it is kept in.
 import std/[dom, math, strutils]
 import narry
-import hexgrid, packard, gravner_griffeath, recipes, reiter, floors
+import hexgrid, packard, gravner_griffeath, recipes, reiter, floors, weather
 import ../../../figures/controls
 
 type
@@ -15,6 +15,7 @@ type
 
 proc getContext(canvas: Element): Context {.importjs: "#.getContext('2d')".}
 proc fillRect(c: Context; x, y, w, h: float) {.importjs: "#.fillRect(#, #, #, #)".}
+proc calm(): bool {.importjs: "matchMedia('(prefers-reduced-motion: reduce)').matches".}
 proc now(): float {.importjs: "performance.now()".}
 proc token(name: cstring): cstring {.importjs: "getComputedStyle(document.documentElement).getPropertyValue(#).trim()".}
 proc ratio(): float {.importjs: "(window.devicePixelRatio || 1)".}
@@ -265,14 +266,82 @@ proc floorFigure(root: Element) =
 const noises = [(0.0, "no noise"), (0.1, "a little noise"), (0.3, "a lot of noise")]
 
 type SmallFigure = ref object
-  root, drawing, facts: Element
+  root, drawing, facts, drops, playButton: Element
   r: Reiter
   noise, coins: int
+  playing: bool
+  began: float                                   ## when the water of this step began to move
+  giving: seq[tuple[row, col: int; water: float]]  ## the tiles of free air, which give water away
+
+const six = [(0, 1), (0, -1), (1, 0), (-1, 0), (1, -1), (-1, 1)]     ## the neighbours of a tile
 
 proc show(g: SmallFigure) =
-  g.drawing.innerHTML = cstring(floorSvg([("", waterTiles(g.r))], 36, g.r.edge, "A small floor of Reiter's model, with the water of each tile", leanOf(g.root)))
+  let tiles = waterTiles(g.r)
+  g.drawing.innerHTML = cstring(floorSvg([("", tiles)], 36, g.r.edge, "A small floor of Reiter's model, with the water of each tile", leanOf(g.root)))
   g.facts.innerHTML = cstring("<span>step <b>" & $g.r.steps & "</b></span> <span><b>" & $toInt(countNonzero(g.r.ice and g.r.far <= g.r.edge)) &
     "</b> tiles of ice</span> <span>" & noises[g.noise][1] & (if g.noise > 0: ", coins number <b>" & $g.coins & "</b>" else: "") & "</span>")
+  let water = toFloats(g.r.water.reshape([-1]))
+  let side = 2 * g.r.edge + 1
+  g.giving.setLen 0
+  for t in tiles:
+    if t.class == "tile-air" and not t.ghost: g.giving.add (t.row, t.col, water[(t.row + g.r.edge) * side + t.col + g.r.edge])
+  let floor = g.drawing.querySelector("svg.floor > g")
+  floor.insertAdjacentHTML("beforeend", "<path class=\"tile-drops\" d=\"\"/>")
+  g.drops = floor.querySelector(".tile-drops")
+
+proc full(g: SmallFigure): bool = reach(g.r.ice, g.r.far) >= g.r.edge - 1 or g.r.steps >= 60
+  ## Whether there is hardly any air left to watch.
+
+proc dropsAt(g: SmallFigure; part: float): string =
+  ## The water on its way: from each tile of free air a drop goes to each of its six neighbours. A drop is a small square on its tip.
+  let (pitch, lean) = (36.0, leanOf(g.root))
+  let way = part * part * (3.0 - 2.0 * part)
+  let grown = pow(sin(PI * part), 0.4)
+  for t in g.giving:
+    let a = centre(t.row, t.col, pitch, lean)
+    let r = 4.0 * sqrt(t.water / g.r.beta) * grown
+    for (down, right) in six:
+      let (row, col) = (t.row + down, t.col + right)
+      if max([abs(row), abs(col), abs(row + col)]) > g.r.edge: continue
+      let b = centre(row, col, pitch, lean)
+      result.add "M" & formatFloat(a.x + (b.x - a.x) * way, ffDecimal, 1) & " " & formatFloat(a.y + (b.y - a.y) * way - r, ffDecimal, 1)
+      let s = formatFloat(r, ffDecimal, 1)
+      result.add "l" & s & " " & s & "l-" & s & " " & s & "l-" & s & " -" & s & "z"
+
+proc stop(g: SmallFigure) =
+  g.playing = false
+  g.playButton.innerHTML = cstring(playName(false))
+  g.drawing.classList.remove("app-flowing")
+  g.drops.setAttribute("d", "")
+
+proc play(g: SmallFigure) =
+  ## Step after step by itself: the water goes over, then the tiles say what they hold now. Slowly until the first tiles freeze.
+  if g.full: g.r = after(0, noises[g.noise][0], g.coins)
+  g.show()
+  g.playing = true
+  g.playButton.innerHTML = cstring(playName(true))
+  if not calm(): g.drawing.classList.add("app-flowing")
+  g.began = now()
+  var arrived = false                            # whether the water of this step has reached the neighbours
+  proc frame(time: float) =
+    if not g.playing: return
+    let part = (now() - g.began) / (if g.r.steps < 5: 1500.0 else: 650.0)
+    if part < 1.0:
+      if not calm(): g.drops.setAttribute("d", cstring(g.dropsAt(part)))
+    elif not arrived:
+      arrived = true
+      g.r.grow()
+      g.show()
+      g.drawing.classList.remove("app-flowing")
+    elif part >= 1.3:                            # after a moment to read the new numbers
+      if g.full:
+        g.stop()
+        return
+      arrived = false
+      g.began = now()
+      if not calm(): g.drawing.classList.add("app-flowing")
+    discard window.requestAnimationFrame(frame)
+  discard window.requestAnimationFrame(frame)
 
 proc restart(g: SmallFigure) =
   g.r = after(0, noises[g.noise][0], g.coins)
@@ -280,10 +349,14 @@ proc restart(g: SmallFigure) =
 
 proc wire(g: SmallFigure; b: Element; what: string) =
   b.addEventListener("click", proc (ev: Event) =
+    let wasPlaying = g.playing
+    if wasPlaying: g.stop()
     case what
+    of "play":
+      if not wasPlaying:
+        g.play()
+        return
     of "step": g.r.grow()
-    of "five":
-      for i in 1 .. 5: g.r.grow()
     of "again": g.r = after(0, noises[g.noise][0], g.coins)
     of "coins":
       inc g.coins
@@ -297,8 +370,8 @@ proc wire(g: SmallFigure; b: Element; what: string) =
 proc smallFigure(root: Element) =
   let g = SmallFigure(root: root, noise: 0, coins: 1)
   var html = "<div class=\"app-drawing\"></div><p class=\"app-note\">Every tile shows its water. Dark is ice (1 or more), pale are the tiles that touch ice " &
-    "and keep their water, the rest is free air, whose water spreads.</p><div class=\"app-buttons\">" &
-    "<button type=\"button\" data-do=\"step\">one step</button><button type=\"button\" data-do=\"five\">five steps</button>" &
+    "and keep their water, the rest is free air. The drops are the half of its water that it gives to its neighbours.</p><div class=\"app-buttons\">" &
+    "<button type=\"button\" data-do=\"play\">" & playName(false) & "</button><button type=\"button\" data-do=\"step\">one step</button>" &
     "<button type=\"button\" class=\"app-back\" data-do=\"again\">start again</button></div>"
   var names: seq[(string, string)]
   for i, (sigma, name) in noises: names.add ($i, name)
@@ -306,13 +379,78 @@ proc smallFigure(root: Element) =
   root.innerHTML = cstring(html)
   g.drawing = root.querySelector(".app-drawing")
   g.facts = root.querySelector(".app-facts")
+  g.playButton = root.querySelector("[data-do=\"play\"]")
   for button in root.querySelectorAll("button"): g.wire(button, $button.getAttribute(if button.hasAttribute("data-do"): cstring"data-do" else: cstring"data-noise"))
   g.restart()
+
+# ---- the crystal of a text, over the weather that the text draws
+
+type WeatherFigure = ref object
+  root, drawing, facts: Element
+  text: string
+  f: Flake
+  running: bool
+
+proc cut(s: cstring; n: int): cstring {.importjs: "Array.from(#).slice(0, #).join('')".}
+proc wordsOf(e: Element): cstring {.importjs: "#.value".}
+proc write(e: Element; words: cstring) {.importjs: "#.value = #".}
+
+func safe(text: string): string = text.multiReplace(("&", "&amp;"), ("<", "&lt;"), (">", "&gt;"), ("\"", "&quot;"), ("'", "&#39;"))
+
+proc show(g: WeatherFigure) =
+  g.drawing.innerHTML = cstring(weatherDrawing(g.f, "A snow crystal over the twelve rings of its weather, and the numbers of each"))
+  g.facts.innerHTML = cstring("<span>the text <b>" & safe(g.text) & "</b></span> <span>its seed <b>" & $seedOf(g.text) & "</b></span> <span>step <b>" & $g.f.steps & "</b></span> <span>" &
+    (if g.f.done: "the crystal is done" else: "weather <b>" & $(g.f.kindOf + 1) & "</b> of " & $kinds) & "</span>")
+
+proc start(g: WeatherFigure; text: string) =
+  if text.len == 0: return
+  g.text = text
+  g.f = seedIn(weatherOf(text))
+  g.running = true
+  g.show()
+
+proc tick(g: WeatherFigure) =
+  if not g.running: return
+  let began = now()
+  var steps = 0
+  while not g.f.done and steps < 5 and now() - began < 35:
+    g.f.grow()
+    inc steps
+  if g.f.done: g.running = false
+  if g.f.done or not calm(): g.show()
+
+func otherLetter(text: string): string =
+  ## The text with its last letter changed to the next of the alphabet.
+  result = text
+  if text.len > 0 and text[^1] in {'a' .. 'y', 'A' .. 'Y', '0' .. '8'}: result[^1] = succ(text[^1])
+  else: result.add 'a'
+
+proc weatherFigure(root: Element) =
+  let g = WeatherFigure(root: root)
+  root.innerHTML = cstring("<form class=\"app-buttons\"><span class=\"app-field\"><input class=\"app-name\" type=\"text\" maxlength=\"24\" value=\"narry\" aria-label=\"Any text\" autocomplete=\"off\" enterkeyhint=\"go\"></span>" &
+    "<button type=\"submit\">grow</button><button type=\"button\" class=\"app-back\" data-do=\"letter\">change one letter</button></form>" &
+    "<div class=\"app-drawing\"></div><p class=\"app-facts\" aria-live=\"off\"></p>")
+  g.drawing = root.querySelector(".app-drawing")
+  g.facts = root.querySelector(".app-facts")
+  let field = root.querySelector(".app-name")
+  proc written(): string = ($cut(field.wordsOf, 24)).strip
+  root.querySelector("form").addEventListener("submit", proc (ev: Event) =
+    ev.preventDefault()
+    g.start(written()))
+  root.querySelector("[data-do=\"letter\"]").addEventListener("click", proc (ev: Event) =
+    field.write(cstring(otherLetter(written())))
+    g.start(written()))
+  g.start("narry")
+  while not g.f.done and g.f.steps < 200: g.f.grow()    # it opens with a crystal that is already on its way
+  g.running = false
+  g.show()
+  discard window.setInterval(proc () = g.tick(), 60)
 
 proc main() =
   for root in document.querySelectorAll(".app[data-app=\"floor\"]"): floorFigure(root)
   for root in document.querySelectorAll(".app[data-app=\"small\"]"): smallFigure(root)
   for root in document.querySelectorAll(".app[data-app=\"rule\"]"): ruleFigure(root)
+  for root in document.querySelectorAll(".app[data-app=\"weather\"]"): weatherFigure(root)
   for root in document.querySelectorAll(".app[data-app=\"grow\"]"): growFigure(root)
   for figure in document.querySelectorAll("figure"):       # every figure with a floor in it gets the button
     if not figure.querySelector("svg.floor:not(.still), .snow-floor, .app-sky, .app[data-app=\"floor\"], .app[data-app=\"small\"]").isNil: leanButton(figure)

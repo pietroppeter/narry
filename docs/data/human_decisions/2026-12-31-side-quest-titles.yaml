@@ -76,3 +76,10 @@
   kind: steer
   weight: chose
   record: "0143"
+- at: 2027-01-01 11:33
+  phase: 7
+  about: posts
+  context: "The post on snow crystals described the models, and never said how the app that grows a crystal from a text is related to them."
+  decision: "He did not understand whether it is the same model, nor how the text enters the growth. He asked whether the animation of the tiles film could be in the post too."
+  kind: review
+  weight: own
