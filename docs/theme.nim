@@ -876,6 +876,9 @@ TOWN
 .arr rect[data-i] { cursor: pointer; }
 .arr .shape rect { fill: var(--surface); stroke: var(--ax); stroke-width: 1.6; }
 .arr .shape text.count { font: 600 15px var(--mono); fill: var(--ink); }
+.arr text.loops { font: 700 15px var(--display); fill: var(--ink); }
+.arr .way { stroke: var(--ink); stroke-width: 2; }
+.arr .way-head { fill: var(--ink); }
 .arr .zero { stroke: var(--neutral-4); stroke-width: 1; }
 .arr .wave { fill: none; stroke: var(--ax); stroke-width: 1; opacity: .55; }
 .arr .dot { fill: var(--ax); }

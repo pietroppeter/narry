@@ -40,3 +40,10 @@
   decision: "The page shows the number of each side quest."
   kind: steer
   weight: own
+- at: 2027-01-01 07:15
+  phase: 7
+  about: side quests
+  context: "The picture of A Nimony plugin that knows arrays had the order of the operations as numbers in squares, which look like the items of an array."
+  decision: "The picture does not explain what it is about: look for a better one. It is drawn again, with arrows from each operation to the next."
+  kind: steer
+  weight: own

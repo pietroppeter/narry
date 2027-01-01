@@ -17,8 +17,8 @@ CUTS = {"ball": (157, 0, 640), "crystal": (120, 120, 600), "deep": (0, 0, 900), 
         "why": (150, 58, 258)}
 # two pictures in one square, one above the other, each twice as wide as it is high: x, y, width
 PAIRS = {"heal": ("lost", "heal", (0, 34, 510))}
-# pictures wider than they are high, whole in a square of the colour of their corner: x, y, width, height
-WHOLE = {"oneloop": (176, 56, 780, 653)}
+# pictures that are not square, whole in a square of the colour of their corner, with a margin: x, y, width, height
+WHOLE = {"oneloop": (0, 0, 906, 969)}
 only = sys.argv[3:]
 os.makedirs(out, exist_ok=True)
 
@@ -41,10 +41,11 @@ for name, (above, below, (x, y, n)) in PAIRS.items():
         high = (n - gap) // 2
         square.paste(im.crop((x, y, x + n, y + high)), (0, i * (high + gap)))
     total += save(square, name)
-for name, (x, y, n, high) in WHOLE.items():
+for name, (x, y, wide, high) in WHOLE.items():
     if only and name not in only: continue
     im = Image.open(f"{raw}/{name}.png").convert("RGB")
-    square = Image.new("RGB", (n, n), im.getpixel((2, 2)))
-    square.paste(im.crop((x, y, x + n, y + high)), (0, (n - high) // 2))
+    n = max(wide, high) * 27 // 25
+    square = Image.new("RGB", (n, n), im.getpixel((x + 2, y + 2)))
+    square.paste(im.crop((x, y, x + wide, y + high)), ((n - wide) // 2, (n - high) // 2))
     total += save(square, name)
 print(len(only) or len(CUTS) + len(PAIRS) + len(WHOLE), "pictures,", total // 1000, "kB")
