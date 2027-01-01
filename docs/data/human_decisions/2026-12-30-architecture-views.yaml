@@ -39,3 +39,21 @@
   kind: steer
   weight: ok
   source: NaXVnZiQzw3aGApnwKAQUM
+- at: 2027-01-01 17:35
+  phase: 7
+  about: framework
+  context: "The research proposed a page Architecture made from one list of parts and checked in CI, a kind and a part for each thing a post brought, and that Operetta waits until the page works here."
+  decision: "Yes to the three recommendations."
+  kind: rule
+  weight: ok
+  record: "0138"
+  source: JmEKumTu6F2ck3Jh8aWTV8
+- at: 2027-01-01 17:35
+  phase: 7
+  about: arrays
+  context: "Five goals were read from the decision records, in an order that was a guess: right numbers, one source for two compilers and a web page, any backend, small, fast enough and not the fastest."
+  decision: "These goals, in this order. The fifth says not necessarily the fastest: it may happen to be."
+  kind: design
+  weight: own
+  record: "0147"
+  source: JmEKumTu6F2ck3Jh8aWTV8
