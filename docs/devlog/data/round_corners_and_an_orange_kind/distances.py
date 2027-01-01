@@ -53,12 +53,13 @@ for mode, kinds in KINDS.items():
     near = {}
     for name, both in CANDIDATES.items():
         d, kind = min((math.dist(lab(both[mode]), lab(h)), k) for k, h in kinds.items())
-        near[name] = {"colour": both[mode], "nearest": kind, "distance": round(d, 3)}
+        d2 = min(math.dist(lab(unseen_green(both[mode])), lab(unseen_green(h))) for h in kinds.values())
+        near[name] = {"distance without green": round(d2, 4), "colour": both[mode], "nearest": kind, "distance": round(d, 4)}
     others = {k: h for k, h in kinds.items() if k != "tooling"} | {"look": CANDIDATES["orange"][mode]}
     tools = {}
     for name, h in (("green", kinds["tooling"]), ("teal", TEAL[mode])):
         d, kind = min((math.dist(lab(h), lab(o)), k) for k, o in others.items())
         d2, kind2 = min((math.dist(lab(unseen_green(h)), lab(unseen_green(o))), k) for k, o in others.items())
-        tools[name] = {"colour": h, "nearest": kind, "distance": round(d, 3), "nearest without green": kind2, "distance without green": round(d2, 3)}
+        tools[name] = {"colour": h, "nearest": kind, "distance": round(d, 4), "nearest without green": kind2, "distance without green": round(d2, 4)}
     out[mode] = {"ground": GROUND[mode], "text": TEXT[mode], "kinds": kinds, "tried": near, "tools": tools}
 print(json.dumps(out, indent=1))

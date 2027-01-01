@@ -14,40 +14,44 @@
   },
   "tried": {
    "orange": {
+    "distance without green": 0.0906,
     "colour": "#E8590C",
     "nearest": "performance",
-    "distance": 0.117
+    "distance": 0.1174
    },
    "teal": {
+    "distance without green": 0.0766,
     "colour": "#12A5A0",
     "nearest": "tooling",
-    "distance": 0.112
+    "distance": 0.1117
    },
    "indigo": {
+    "distance without green": 0.1148,
     "colour": "#6558E8",
     "nearest": "research",
-    "distance": 0.155
+    "distance": 0.1553
    },
    "red": {
+    "distance without green": 0.0582,
     "colour": "#C4202B",
     "nearest": "performance",
-    "distance": 0.166
+    "distance": 0.1661
    }
   },
   "tools": {
    "green": {
     "colour": "#2F8A57",
     "nearest": "plan",
-    "distance": 0.117,
+    "distance": 0.1169,
     "nearest without green": "plan",
-    "distance without green": 0.043
+    "distance without green": 0.0431
    },
    "teal": {
     "colour": "#00A3AC",
     "nearest": "plan",
-    "distance": 0.138,
+    "distance": 0.1378,
     "nearest without green": "plan",
-    "distance without green": 0.091
+    "distance without green": 0.0909
    }
   }
  },
@@ -65,40 +69,44 @@
   },
   "tried": {
    "orange": {
+    "distance without green": 0.1061,
     "colour": "#FF7733",
     "nearest": "performance",
     "distance": 0.141
    },
    "teal": {
+    "distance without green": 0.0295,
     "colour": "#2FD0C8",
     "nearest": "tooling",
-    "distance": 0.073
+    "distance": 0.0734
    },
    "indigo": {
+    "distance without green": 0.1287,
     "colour": "#8C83FF",
     "nearest": "build",
     "distance": 0.13
    },
    "red": {
+    "distance without green": 0.1107,
     "colour": "#FF5A4F",
     "nearest": "prose",
-    "distance": 0.136
+    "distance": 0.1359
    }
   },
   "tools": {
    "green": {
     "colour": "#7FCF9B",
     "nearest": "research",
-    "distance": 0.13,
+    "distance": 0.1302,
     "nearest without green": "performance",
-    "distance without green": 0.007
+    "distance without green": 0.0071
    },
    "teal": {
     "colour": "#45E6D6",
     "nearest": "research",
-    "distance": 0.113,
+    "distance": 0.1126,
     "nearest without green": "prose",
-    "distance without green": 0.066
+    "distance without green": 0.0655
    }
   }
  }

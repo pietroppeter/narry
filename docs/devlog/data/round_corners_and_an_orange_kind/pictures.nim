@@ -4,11 +4,11 @@ import std/[json, strutils]
 
 func n(x: float): string = formatFloat(x, ffDecimal, 1)
 func words(x, y: float; s: string; fill = "var(--ink)"; anchor = "start"): string =
-  "<text font-size=\"12\" style=\"fill: " & fill & "\" x=\"" & n(x) & "\" y=\"" & n(y) & "\" text-anchor=\"" & anchor & "\">" & s & "</text>"
+  "<text font-size=\"12\" font-family=\"var(--mono)\" fill=\"" & fill & "\" x=\"" & n(x) & "\" y=\"" & n(y) & "\" text-anchor=\"" & anchor & "\">" & s & "</text>"
 func box(x, y, wide, high, round: float; paint: string): string =
   "<rect x=\"" & n(x) & "\" y=\"" & n(y) & "\" width=\"" & n(wide) & "\" height=\"" & n(high) & "\" rx=\"" & formatFloat(round, ffDecimal, 2) & "\" " & paint & "/>"
 func picture(wide, high: float; label, parts: string): string =
-  "<svg class=\"arr\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 " & n(wide) & " " & n(high) & "\" width=\"" & n(wide) &
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 " & n(wide) & " " & n(high) & "\" width=\"" & n(wide) &
     "\" role=\"img\" aria-label=\"" & label & "\">" & parts & "</svg>"
 
 func tilesPicture*(shares: openArray[(string, float)]): string =
