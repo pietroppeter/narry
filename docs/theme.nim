@@ -1054,14 +1054,15 @@ svg.orbit { display: block; width: 100%; max-width: 480px; height: auto; margin:
 .app-drag { position: absolute; left: 50%; bottom: .7rem; transform: translateX(-50%); padding: .35rem .8rem; border-radius: var(--sheet); white-space: nowrap;
   font: 600 .84rem/1.3 var(--display); color: var(--paper); background: var(--ink); opacity: .88; pointer-events: none; }
 .app-drag[hidden] { display: none; }
-/* the controls of docs/figures/controls.nim. A slider: its thumb is a tile, inside a box as large as a fingertip that does not show */
+/* the controls of docs/figures/controls.nim. A slider: its thumb is a tile, inside a box as large as a fingertip that does not show.
+   Its corners are as round as the other small tiles (--dot, 18% of 22px is 4px); the radius is of the box, so the border is added to it: 9 + 4 across, 11 + 4 down */
 .app input[type="range"] { -webkit-appearance: none; appearance: none; display: block; box-sizing: border-box; flex: 1 1 auto; min-width: 0; width: calc(100% + 18px); height: 44px;
   margin: 0 -9px; padding: 0; border: 0; background: linear-gradient(var(--neutral-4), var(--neutral-4)) center / calc(100% - 18px) 4px no-repeat; cursor: pointer; }
 .app input[type="range"]::-webkit-slider-runnable-track { height: 44px; background: none; border: 0; }
 .app input[type="range"]::-moz-range-track { height: 44px; background: none; border: 0; }
 .app input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 40px; height: 44px; border: solid transparent; border-width: 11px 9px;
-  border-radius: 0; background: var(--secondary) content-box; box-shadow: none; }
-.app input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: 40px; height: 44px; border: solid transparent; border-width: 11px 9px; border-radius: 0; background: var(--secondary) content-box; }
+  border-radius: 13px / 15px; background: var(--secondary) content-box; box-shadow: none; }
+.app input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: 40px; height: 44px; border: solid transparent; border-width: 11px 9px; border-radius: 13px / 15px; background: var(--secondary) content-box; }
 .app input[type="range"]:focus { outline: none; }
 .app input[type="range"]:focus-visible { outline: 2px solid var(--secondary); outline-offset: -2px; }
 .app-scale { max-width: 420px; margin: .7rem 0 0; font: 500 .84rem/1.4 var(--display); color: var(--neutral-8); }
