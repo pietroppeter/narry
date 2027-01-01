@@ -443,7 +443,7 @@ jobs:
         run: |
           mkdir _site
           (cd docs && find . -name '*.html' | tar -c -T - | tar -x -C ../_site)
-          # the files every page shares: site.css (written by the build), the fonts, bubble-star.js
+          # the files every page shares: site.css (written by the build) and the fonts
           cp -r docs/assets _site/assets
           # the files for agents: llms.txt, the Reference in Markdown and JSON, the coverage map
           cp docs/llms.txt _site/

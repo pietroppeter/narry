@@ -1,0 +1,21 @@
+# How narry's pages get Bubble Star, the button with which a reader comments on a page.
+- at: 2027-01-01 05:41
+  phase: 7
+  about: framework
+  context: "Each change of Bubble Star needed a second pull request in narry, which moved a commit. He saw how the two repositories are published."
+  decision: "While it changes often, narry's pages load the newest Bubble Star from its own site."
+  kind: steer
+  weight: own
+  toward: simple
+  record: "0142"
+  source: TRWXZNTcugPFCpC3EvoykZ
+- at: 2027-01-01 05:42
+  phase: 7
+  about: framework
+  context: "A browser may keep an older script for some minutes, and the site's rule was to load nothing from elsewhere."
+  decision: "A reader can see which version and commit is in use, and the script is an exception to the rule."
+  kind: rule
+  weight: own
+  toward: show
+  record: "0142"
+  source: VAWppx3BaE5Qqy2uzRbYvm

@@ -1,5 +1,5 @@
 ## How to review a page, docs/review-a-page/index.html: what a reader can do with Bubble Star, which every page has, and where to send what
-## comes out of it. Kept up to date: a pull request that takes a newer Bubble Star (deps.lock) which works another way
+## comes out of it. Kept up to date: a change in Bubble Star that makes it work another way
 ## changes this page too.
 import std/strformat
 import nimib
@@ -35,9 +35,10 @@ A press on the number in the bar, or on words you have marked, opens a comment a
 Press **Talk** in the bar, allow the microphone, and say what you think while you scroll. When you say *this figure* or *this number*, tap it. The page writes down your words, which section was on the screen, and what you tapped.
 
 - Each tap leaves a square with a number. Tap the square to remove it, or drag it to the right place.
-- The two letters beside *Stop* are the language it listens for. Press them to change it.
+- The two letters beside *Stop* are the language it listens for. Press them to change it. On an iPhone or iPad they are beside *Talk*, and you choose before you begin.
 - Press **Stop** for a pause, and **Talk** to go on, as often as you like. The squares stay on the page and the numbers go on, until you press *Clear*.
-- **Look at the bar when you begin: it shows your words as you say them.** On an iPhone the microphone sometimes hears nothing. The page then tries again by itself, and the bar gets a thick yellow border and says that no words are coming. Press *Stop*, then *Talk*. If that does not help, reload the page: what you said and tapped is kept.
+- **On an iPhone or iPad the microphone stays on during a pause.** If the page closed it, the phone would hear nothing at your next *Talk*. What you say in a pause is not kept. *Mic on*, in the bar, turns the microphone off, and so does closing the review. It also goes off after a pause of five minutes.
+- **Look at the bar when you begin: it shows your words as you say them.** When the microphone hears nothing, the bar gets a thick yellow border and says so, with what to try. On an iPhone that happens after the microphone was turned off: close the browser and open the page again. What you said and tapped is kept.
 
 *Talk* needs a browser with speech recognition, such as Safari or Chrome. In any other the page tells you so when you press the button.
 
