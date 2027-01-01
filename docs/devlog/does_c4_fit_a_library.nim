@@ -439,14 +439,16 @@ nbNote("""
 2. **Each summary `content.md` starts with `did`**: a kind, a part and a line for each thing the post brought. The page *Architecture* then shows, for each part, what happened to it. *The other way:* only what git knows, which costs no work but misses what was learnt without a change. We recommend `did`, in the next posts, and in the old ones while they are being rewritten.
 3. **Operetta waits until the page works for narry.** Then the stage, our command that starts a new repository from this one, carries the page to the next library, with the C4 drawing and the table of which project has what. *The other way:* give Operetta a repository now, with the table as its first page. We recommend waiting.
 4. **The five goals above, in that order.** *The other way:* another order, or a goal that is missing, such as being familiar to who comes from NumPy. We have no recommendation here: only Pietro can say what matters most.
+
+**Pietro's answer**, 1 January 2027: yes to the three recommendations, and yes to the five goals in this order. He made the fifth more precise: fast enough, *not necessarily* the fastest, because it may happen to be. The goals are now [decision 0147](../../decisions/#0147-what-narry-is-for-in-order). The step *A page that shows how narry is built up* of the [roadmap](../../roadmap/) builds the page.
 """, nkQuestion, "For Pietro: four questions")
 
 nbText: """
 ## What this changes for narry
 
-- [Decision 0138](../../decisions/#0138-narry-s-parts-are-one-list-that-a-program-compares-with-the-code), proposed, has the first two points above. The goals wait for Pietro's order.
+- [Decision 0138](../../decisions/#0138-narry-s-parts-are-one-list-that-a-program-compares-with-the-code), now accepted, has the first two points above. The goals, in Pietro's order, are [decision 0147](../../decisions/#0147-what-narry-is-for-in-order).
 - Two new steps are on the [roadmap](../../roadmap/): the page *Architecture*, which also corrects the text of the two rules that are too strict, and the repair of the GPU backend with the compiled file. The page [Switches](../../switches/), our list of the compile switches, now warns about the fault.
-- Nothing else changes until Pietro answers. The programs in this post's data folder are a trial.
+- The programs in this post's data folder are a trial.
 
 ## Sources
 

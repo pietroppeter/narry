@@ -1,7 +1,7 @@
 ---
 title: narry's parts are one list, that a program compares with the code
 domain: How we work
-status: proposed
+status: accepted
 date: 2026-12-31
 touches: how we work
 look: "Whether a page Architecture is worth a list that has to be kept. The other way is a text written by hand and read again twice a year, which is less work and finds nothing by itself."

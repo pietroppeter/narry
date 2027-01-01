@@ -2416,9 +2416,10 @@
           "kind": "tooling",
           "title": "A page that shows how narry is built up",
           "gives": "The parts of narry on one page, with what each may use, and a check that the code does the same.",
-          "what": "Waits for Pietro's answer to decision 0138. The trial of the post *How to describe the architecture of narry* becomes a file of parts in `docs/data/`, a tool that compares it with the imports in CI, and a living page with the C4 drawing of the project, the layers, the table of who imports whom and what happened to each part. It follows arc42's order, and adds what the site lacks: the goals in order, the strategy in a few lines, two or three calls followed through the parts, a glossary of our own words beside the one of the user guide. What has a page is linked. Two rules of AGENTS.md are too strict, and their text is corrected: which modules may name a backend, and where `when defined` may stand.",
+          "what": "Pietro said yes on 1 January 2027 (decisions 0138 and 0147). The trial of the post *How to describe the architecture of narry* becomes a file of parts in `docs/data/`, a tool that compares it with the imports in CI, and a living page with the C4 drawing of the project, the layers, the table of who imports whom and what happened to each part. It follows arc42's order, and adds what the site lacks: the goals in order (decision 0147), the strategy in a few lines, two or three calls followed through the parts, a glossary of our own words beside the one of the user guide. What has a page is linked. Two rules of AGENTS.md are too strict, and their text is corrected: which modules may name a backend, and where `when defined` may stand.",
           "done_when": "The page is online, an import that the list does not allow fails CI, and AGENTS.md says nothing about imports that the code contradicts.",
-          "status": "planned",
+          "status": "started",
+          "owner": "Research an architecture view of narry",
           "idea": {
             "on": "2026-12-30",
             "from": "Pietro",

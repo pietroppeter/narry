@@ -18,7 +18,8 @@ C4 suits the project that builds narry, not the library. For the library we list
 - Our six lists (roadmap...) share no names for the parts.
 - `did` entries (kind, part, a line) tried on 14 summaries: 39, of six kinds (`added`, `fixed`, `faster`, `found`, `rule`, `open`). Git names the part in 17 of the 27 that changed something, in 2 of the other 12. So the writer names it.
 - Operetta: 8 of its 20 parts are in at least five of six projects; four are in narry alone.
-- Proposed to Pietro: a page *Architecture* made from the list and checked in CI; `did` at the start of each `content.md`; Operetta waits; five goals to put in order.
+- Accepted by Pietro (1 January 2027): a page *Architecture* made from the list and checked in CI; `did` at the start of each `content.md`; Operetta waits.
+- The goals, in his order: right numbers; one source for Nim 2, Nimony and a web page; any backend; small; fast enough, not necessarily the fastest.
 
 ## Terms
 
@@ -32,7 +33,7 @@ C4 suits the project that builds narry, not the library. For the library we list
 
 ## Links
 
-- [Decision 0138](https://pietroppeter.github.io/narry/decisions/#0138-narry-s-parts-are-one-list-that-a-program-compares-with-the-code), proposed
+- [Decision 0138](https://pietroppeter.github.io/narry/decisions/#0138-narry-s-parts-are-one-list-that-a-program-compares-with-the-code) and [decision 0147](https://pietroppeter.github.io/narry/decisions/#0147-what-narry-is-for-in-order)
 - The data: this folder
 - [arc42](https://arc42.org/overview)
 - [C4, questions and answers](https://c4model.com/faq)
