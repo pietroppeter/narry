@@ -200,8 +200,8 @@ The other thing AI is particularly good at is research, and explaining what it f
 *And three that Claude would pick*, each for something that turned up on the way:
 
 - **[An optimiser beside SciPy's](../an-optimiser-beside-scipys/)**. An optimiser looks for the lowest point of a function, and that is how a logistic regression is fitted. Ours takes SciPy's steps one for one, except in one kind of place: where the function has no finite number, SciPy can stop halfway and call it a success.
-- **[Proofs that run](../proofs-that-run/)**. In 1979 Kenneth Iverson, who made APL, wrote proofs in which every line is a program. We ran them on random arrays, to see where floats leave the paper: which steps are equal on paper, and can still change the last digits of a float.
-- **[Watch a line learn](../watch-a-line-learn/)**. Put points of two kinds on the page, and a logistic regression moves a line, step by step, until it parts them. On the way, the textbook's formula for the error gave `nan` in an ordinary fit.
+- **[Running Iverson's proofs on random arrays](../proofs-that-run/)**. In 1979 Kenneth Iverson, who made APL, wrote proofs in which every line is a program. We ran them on random arrays, to see where floats leave the paper: which steps are equal on paper, and can still change the last digits of a float.
+- **[Watch a line learn to separate points](../watch-a-line-learn/)**. Put points of two kinds on the page, and a logistic regression moves a line, step by step, until it parts them. On the way, the textbook's formula for the error gave `nan` in an ordinary fit.
 """
 
 nbText: """
@@ -307,7 +307,7 @@ Things to press, each explained from scratch:
 | | |
 |---|---|
 | [Why so many dimensions?](../why-many-dimensions/) | a ladybird on a leaf, from a grey picture to a clip |
-| [A Mandelbrot set, broadcast](../a-mandelbrot-set-broadcast/) | complex numbers, and a set to zoom into |
+| [A Mandelbrot set without a loop](../a-mandelbrot-set-broadcast/) | complex numbers, and a set to zoom into |
 | [Game of Life on an array](../game-of-life-on-an-array/) | a cousin of the snowflake |
 | [A sound as a picture](../a-sound-as-a-picture/) | a spectrogram, with sound |
 | [Healing a picture](../heal-a-picture/) | missing pixels, filled in from their neighbours |

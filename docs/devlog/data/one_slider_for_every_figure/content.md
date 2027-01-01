@@ -29,4 +29,4 @@ Almost every page of narry's site with an interactive figure had drawn its own s
 
 ## Links
 
-- The page *The look*; the posts *Rays through a glass ball*, *The build-up, replayed*, *Watch a line learn*, *A sound as a picture*, *A map of Julia sets*, *The look, iterated*.
+- The page *The look*; the posts *Rays through a glass ball*, *The build-up, replayed*, *Watch a line learn to separate points*, *A sound as a picture*, *A map of Julia sets*, *The look, iterated*.

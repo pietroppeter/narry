@@ -36,4 +36,4 @@ NaN, the result of 0/0, is the only float that is not equal to itself. That was 
 - `at_school.json`, `hurts.nim`, `customs.nim`, `targets.txt`, here
 - [Kahan's lecture notes](https://people.eecs.berkeley.edu/~wkahan/ieee754status/IEEE754.PDF)
 - [Interview with Kahan](https://history.siam.org/pdfs2/Kahan_final.pdf)
-- [A number that is not there](https://pietroppeter.github.io/narry/devlog/a-number-that-is-not-there/)
+- [Three ways to say that a value is missing](https://pietroppeter.github.io/narry/devlog/a-number-that-is-not-there/)

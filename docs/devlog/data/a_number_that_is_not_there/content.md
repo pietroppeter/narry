@@ -1,5 +1,5 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
-# A number that is not there
+# Three ways to say that a value is missing
 
 ## Point
 

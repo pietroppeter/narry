@@ -123,7 +123,7 @@ nbText: """
 
 It is drawn by narry, so we know the truth and can measure
 how close a healing gets. An array of floats: 0 is black, 1 is white. A missing pixel is a NaN, as the post
-[A number that is not there](../a-number-that-is-not-there/) suggests for floats. It has three kinds of place on purpose: a sky
+[Three ways to say that a value is missing](../a-number-that-is-not-there/) suggests for floats. It has three kinds of place on purpose: a sky
 that changes slowly, edges, and stripes.
 
 ## Closing the hole
@@ -413,7 +413,7 @@ Two side quests are proposed:
 - scikit-image, the example [*Fill in defects with inpainting*](https://github.com/scikit-image/scikit-image/blob/main/doc/examples/filters/plot_inpaint.py), and
   the documentation of `inpaint_biharmonic`.
 - NumPy 2.5.5, asked for the answer of the equations (`oracle.py`) and timed (`numpy_heal.py`).
-- This repository: [A number that is not there](../a-number-that-is-not-there/), which proposed this quest, and
+- This repository: [Three ways to say that a value is missing](../a-number-that-is-not-there/), which proposed this quest, and
   [A write that is not lost](../a-write-that-is-not-lost/), for arrays between the brackets.
 """
 

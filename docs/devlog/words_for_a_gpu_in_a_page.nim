@@ -182,7 +182,7 @@ nbText: """
 ## What this changes for narry
 
 - `arrive` is `fetch` in `narry/pages`, on the page [Backends](../../backends/) and in decision 0125. Version 0.2.1 still has the old word, in a module that it calls an experiment.
-- The code of two posts, [A GPU in a page](../a-gpu-in-a-page/) and [The game of life, on a GPU](../the-game-of-life-on-a-gpu/), says `fetch` too: it runs on the library of today.
+- The code of two posts, [A GPU in a page](../a-gpu-in-a-page/) and [The Game of Life on a GPU](../the-game-of-life-on-a-gpu/), says `fetch` too: it runs on the library of today.
 - The action stays as it is, and gives nothing back. A version that hands the array back, for `echo await fetch(y)`, was tried and dropped: Nim then refuses the plain line `await fetch(y)` unless `discard` stands before it.
 
 ## Sources

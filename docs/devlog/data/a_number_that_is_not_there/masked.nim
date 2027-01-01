@@ -1,4 +1,4 @@
-## A masked array as a toy, for the post *A number that is not there*: two narry arrays side
+## A masked array as a toy, for the post *Three ways to say that a value is missing*: two narry arrays side
 ## by side, the numbers and a mask that says which of them are gone. It uses the library's
 ## public functions and nothing else, so it lives outside `src/` and works on every backend.
 ## The idea, and the filling before each operation, are Paul Dubois's (`MA` in Numeric, 1999).

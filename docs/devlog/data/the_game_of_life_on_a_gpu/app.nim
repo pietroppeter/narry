@@ -1,4 +1,4 @@
-## The four figures to press of the post *The game of life, on a GPU*, compiled with `nim js` when the page is built, with the flags
+## The four figures to press of the post *The Game of Life on a GPU*, compiled with `nim js` when the page is built, with the flags
 ## of nim.cfg beside this file.
 import std/[asyncjs, dom, math, strformat, strutils]
 import narry, narry/pages

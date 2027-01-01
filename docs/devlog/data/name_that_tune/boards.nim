@@ -1,4 +1,4 @@
-## The two boards to press of the post *Name that tune*, as HTML: the page calls these when it is built, for what is shown before a
+## The two boards to press of the post *Recognising a song, the way Shazam does*, as HTML: the page calls these when it is built, for what is shown before a
 ## press, and app.nim after every press.
 import std/strutils
 import narry

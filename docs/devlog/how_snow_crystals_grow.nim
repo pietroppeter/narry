@@ -146,7 +146,7 @@ SVG, a dash for each run of icy tiles in a row, so a drawing of thousands of til
 """ & codeOf("picture.nim", "runs", "iceDrawing", "sheet") & """
 
 **References**: the four models are the ones of the sections below, with their sources. The dashes for runs of
-tiles are the trick of [A snowflake with a crank](../a-snowflake-with-a-crank/).
+tiles are the trick of [Growing a snowflake on a Playdate](../a-snowflake-with-a-crank/).
 """
 
 nbText: """
@@ -360,7 +360,7 @@ nbText: """
 ## Model three: Reiter's water
 
 Clifford Reiter, a mathematician at Lafayette College, published *A local cellular model for snow crystal growth*
-in 2005. An earlier post of this site, [A snowflake with a crank](../a-snowflake-with-a-crank/), grows its crystal with this model. A tile now holds an amount of water, a real number, and is ice once it holds 1 or more.
+in 2005. An earlier post of this site, [Growing a snowflake on a Playdate](../a-snowflake-with-a-crank/), grows its crystal with this model. A tile now holds an amount of water, a real number, and is ice once it holds 1 or more.
 
 A tile is *receptive* if it is ice or touches ice. Each step has two halves. The water of the receptive tiles
 stays where it is and gets a constant `gamma` on top: vapour arriving from above the floor. The water of all the

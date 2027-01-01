@@ -20,7 +20,7 @@ nbText: """
 
 - **Crystal** and **Lace** grow ice on a floor of six-sided tiles. *Crystal* is Clifford Reiter's model: water moves through the air and freezes at the edge. Try 0.70 for `water` and 0.002 for `added`. *Lace* is Norman Packard's rule. The story of both is in [How snow crystals grow](../devlog/how-snow-crystals-grow/).
 - **Life** is John Conway's game, with a glow where a cell has just died. It comes from [Game of Life on an array](../devlog/game-of-life-on-an-array/).
-- **Mandelbrot** is one picture of the famous set. Start with `closer` at 0, and move `x` and `y` to go somewhere. More in [A Mandelbrot set, broadcast](../devlog/a-mandelbrot-set-broadcast/).
+- **Mandelbrot** is one picture of the famous set. Start with `closer` at 0, and move `x` and `y` to go somewhere. More in [A Mandelbrot set without a loop](../devlog/a-mandelbrot-set-broadcast/).
 - **Drum** shows how a round skin moves for each of its tones, 24 pictures for each swing. The idea is from [You cannot hear the shape of a drum](../devlog/two-drums-that-sound-the-same/).
 - **Magnet** is a sheet of small magnets that like to agree. Below 2.27 for `heat` they do, in large patches, and above it they do not. It was an example in the standard of [Fortran 90](../devlog/fortran-90-in-plain-sight/).
 - **Array** draws an array and the row of numbers in memory behind it.

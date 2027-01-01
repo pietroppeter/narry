@@ -29,4 +29,4 @@ On 26 December 2026 the array library nimarray was renamed narry. One result cha
 
 ## Links
 
-- Decision 0113 in `docs/decisions/`; the posts *A snowflake with a crank* and *How small can narry get?*; GitHub's *Renaming a repository*.
+- Decision 0113 in `docs/decisions/`; the posts *Growing a snowflake on a Playdate* and *How small can narry get?*; GitHub's *Renaming a repository*.

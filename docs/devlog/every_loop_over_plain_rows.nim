@@ -368,7 +368,7 @@ nbText: """
 
 - NumPy 2.5.5, for the times and for the values; the post [How array loops get fast](../how-array-loops-get-fast/) for what NumPy does in its loops.
 - The questions that this step answers were left open by eight posts, most of all [The price of a small array](../the-price-of-a-small-array/),
-  [A number that is not there](../a-number-that-is-not-there/), [A write that is not lost](../a-write-that-is-not-lost/) and
+  [Three ways to say that a value is missing](../a-number-that-is-not-there/), [A write that is not lost](../a-write-that-is-not-lost/) and
   [Complex arrays](../complex-arrays/).
 - gcc's manual, on [`-fno-math-errno`](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html).
 - The rest is this repository: the tests, the programs in the post's folder and what they printed.

@@ -33,5 +33,5 @@ narry, an array library for Nim, compiles, without a change, for the processor o
 ## Links
 
 - `measured.json`, `measure.py`, `few_dtypes.py`, beside this file
-- [A snowflake with a crank](https://pietroppeter.github.io/narry/devlog/a-snowflake-with-a-crank/)
+- [Growing a snowflake on a Playdate](https://pietroppeter.github.io/narry/devlog/a-snowflake-with-a-crank/)
 - [Decision 0088](https://pietroppeter.github.io/narry/decisions/)

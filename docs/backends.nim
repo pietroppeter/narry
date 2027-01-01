@@ -362,7 +362,7 @@ discard main()
 
 ## A library of JavaScript, as a backend
 
-The side quest [A backend in WebAssembly](../devlog/a-backend-in-webassembly/) wraps
+The side quest [numpy-ts as a backend for narry](../devlog/a-backend-in-webassembly/) wraps
 [numpy-ts](https://github.com/dupontcyborg/numpy-ts) for programs built with `nim js`. Its file is in the post's data
 folder and not in the package: it is an example of a backend whose numbers do not live in Nim's memory, and
 of one that gives narry's own loops what the library behind it answers differently from NumPy.

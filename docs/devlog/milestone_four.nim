@@ -173,8 +173,8 @@ A side quest is a post beside the phase that uses the library for something play
 
 | Side quest | What it found |
 | --- | --- |
-| [Proofs that run](../proofs-that-run/) | Iverson's proofs of 1979 hold on random arrays. Of five bugs planted in the library our tests missed two, and a new test of this kind finds all five. |
-| [Watch a line learn](../watch-a-line-learn/) | A regression to play with. The textbook's loss gives NaN in an ordinary fit, because it takes the logarithm of a number that was rounded to 0. `logaddexp(a, b)`, the logarithm of `exp(a) + exp(b)`, does not: the regression of this phase was written with `logaddexp` from its first line. |
+| [Running Iverson's proofs on random arrays](../proofs-that-run/) | Iverson's proofs of 1979 hold on random arrays. Of five bugs planted in the library our tests missed two, and a new test of this kind finds all five. |
+| [Watch a line learn to separate points](../watch-a-line-learn/) | A regression to play with. The textbook's loss gives NaN in an ordinary fit, because it takes the logarithm of a number that was rounded to 0. `logaddexp(a, b)`, the logarithm of `exp(a) + exp(b)`, does not: the regression of this phase was written with `logaddexp` from its first line. |
 
 Four more were planned beside the phase and not started. They stay on the [list](../../side-quests/), and one of them, *One loop in a browser*, has a new reason: a browser is where a program still loses most time.
 

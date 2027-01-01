@@ -330,7 +330,7 @@ The roadmap has the first as its next piece of SciPy. No work on it has started,
 nbText: &"""
 ## Where the formulas that skip a missing number live
 
-In narry a NaN stands for a missing number. Should the library have formulas that skip it, such as a mean of the numbers that are there? [A number that is not there](../a-number-that-is-not-there/) left the question to whoever tries SciPy. In SciPy the statistics have an
+In narry a NaN stands for a missing number. Should the library have formulas that skip it, such as a mean of the numbers that are there? [Three ways to say that a value is missing](../a-number-that-is-not-there/) left the question to whoever tries SciPy. In SciPy the statistics have an
 argument for it, `nan_policy`, which can say to skip a NaN. One wrapper of
 {survey["nan_policy"]["lines of the wrapper"].getInt} lines goes around {survey["nan_policy"]["functions wrapped"].getInt} functions of `scipy.stats`. The root finder and the solver do not have it at all: to
 them a NaN is a problem that failed, and the answer says so (in the root finder, `status` is then -3). scikit-learn calls NumPy's functions that skip NaN (`np.nanmean` and the like) in {survey["scikit_learn"]["calls that skip NaN"].getInt} places, each where it is needed, and has a few ways of its own.

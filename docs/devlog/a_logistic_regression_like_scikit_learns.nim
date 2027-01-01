@@ -93,7 +93,7 @@ logarithms. The four functions are SciPy's, and are now written with narry in a 
 The formulas fit in a line. What `largest` does is what makes them safe: `exp(1000)` is too big for a float, so the largest score of a row is subtracted first, which changes no probability.
 
 **Learning** is to look for the coefficients that make the known classes least surprising. A class is surprising when the model gave it a small probability: the surprise of a row is minus the logarithm of that probability. The post
-[Watch a line learn](../watch-a-line-learn/) explains it from the start, with points you can place. The search needs two things for each set of coefficients it tries: the **loss**, which is the mean surprise plus a penalty, and its
+[Watch a line learn to separate points](../watch-a-line-learn/) explains it from the start, with points you can place. The search needs two things for each set of coefficients it tries: the **loss**, which is the mean surprise plus a penalty, and its
 **slope**, which says how the loss changes with each coefficient. Here they are, for any number of classes. (`{{.raises: ArrayError.}}` says that a procedure can fail, which Nimony wants to be told.)
 {codeOf("regression_that_day.nim", "lossAndSlope")}
 `surprise` is one number for each row. The last part of `value` is the **penalty**, which grows with the square of the coefficients and keeps them small; `alpha` says how much. The intercept is left out of it, as in scikit-learn.

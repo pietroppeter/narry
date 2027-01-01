@@ -149,7 +149,7 @@ We expected to borrow somebody else's fast code for this, as NumPy does. First w
 ### The answer that was wrong
 
 `eig` and `eigvals` once lost eigenvalues, and said nothing. Asked for twenty numbers that should be 1, 2, 3, up to 20, `eigvals` gave eighteen zeros and 105 twice. The table holds very large numbers beside small ones, and the small ones were lost in the rounding. Our own tests let it through, because they allowed an error in proportion to the largest number of the table, and beside that a lost 1 is nothing.
-A side quest (a small detour beside the main work, playful or historical) found it, a few hours before the release: [Roots that fly](../roots-that-fly/) looks for the roots of an equation, and finds them with `eigvals`. No release had the mistake: both the solver and the check are repaired, and [Eigenvalues that were lost](../eigenvalues-that-were-lost/) tells how.
+A side quest (a small detour beside the main work, playful or historical) found it, a few hours before the release: [One tiny change, and ten roots fly away](../roots-that-fly/) looks for the roots of an equation, and finds them with `eigvals`. No release had the mistake: both the solver and the check are repaired, and [Eigenvalues that were lost](../eigenvalues-that-were-lost/) tells how.
 
 ## Fourier transforms
 
@@ -164,7 +164,7 @@ nbCode:
   echo rfftfreq(1000, d = 0.001)[loud]                # in hertz
 
 nbText: &"""
-[Fourier transforms](../fourier-transforms/) explains how they work, and [Name that tune](../name-that-tune/) uses them to recognise a song through noise.
+[Fourier transforms](../fourier-transforms/) explains how they work, and [Recognising a song, the way Shazam does](../name-that-tune/) uses them to recognise a song through noise.
 
 ## Less to type
 
@@ -216,10 +216,10 @@ Side quests of these nineteen hours, each explained from scratch:
 |---|---|
 | [You cannot hear the shape of a drum](../two-drums-that-sound-the-same/) | two shapes, one set of notes: eigenvalues you can hear |
 | [A planet lost, and found with least squares](../a-planet-lost-and-found/) | how Gauss told astronomers where to look |
-| [Name that tune](../name-that-tune/) | a song, much noise, and a guess |
-| [Roots that fly](../roots-that-fly/) | change one number of an equation by less than a billionth of itself, and watch ten of its twenty roots fly off |
+| [Recognising a song, the way Shazam does](../name-that-tune/) | a song, much noise, and a guess |
+| [One tiny change, and ten roots fly away](../roots-that-fly/) | change one number of an equation by less than a billionth of itself, and watch ten of its twenty roots fly off |
 | [How snow crystals grow](../how-snow-crystals-grow/) | four hundred years of asking why six |
-| [A snowflake with a crank](../a-snowflake-with-a-crank/) | the crystal on a Playdate, a small game console, in black and white |
+| [Growing a snowflake on a Playdate](../a-snowflake-with-a-crank/) | the crystal on a Playdate, a small game console, in black and white |
 
 """
 

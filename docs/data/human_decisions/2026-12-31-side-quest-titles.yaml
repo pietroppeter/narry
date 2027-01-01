@@ -47,3 +47,10 @@
   decision: "The picture does not explain what it is about: look for a better one. It is drawn again, with arrows from each operation to the next."
   kind: steer
   weight: own
+- at: 2027-01-01 07:29
+  phase: 7
+  about: side quests
+  context: "Ten more titles were proposed, because a reader could not tell from the old ones what the side quest is about."
+  decision: "Nine are taken. The town of arrays is left out, to be talked about first: its article dwells on the seed, which is not its point, and its relevance to narry is not clear."
+  kind: steer
+  weight: chose

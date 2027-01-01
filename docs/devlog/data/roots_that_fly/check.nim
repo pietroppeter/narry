@@ -1,4 +1,4 @@
-## Checks the numbers of the post *Roots that fly* against roots computed with 60 digits (expected.nim), on both backends, and the
+## Checks the numbers of the post *One tiny change, and ten roots fly away* against roots computed with 60 digits (expected.nim), on both backends, and the
 ## symmetric table against its own promise. Prints one line. targets.sh runs it on Nim, on JavaScript and on Nimony; the post runs it when
 ## the page is built.
 when defined(nimony): import std/syncio

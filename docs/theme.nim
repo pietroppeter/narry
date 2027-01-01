@@ -840,7 +840,7 @@ figure.interactive { padding: 1rem; background: var(--surface); border: 1px soli
 .app-flakes figcaption { margin: .2rem 0 0; font: 600 .8rem/1.3 var(--mono); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .app form[hidden], .app button[hidden] { display: none; }
 @media print { .snowfall { display: none; } }
-/* the keys of a telephone (the post Name that tune), and what was read wrong */
+/* the keys of a telephone (the post Recognising a song, the way Shazam does), and what was read wrong */
 .app-keys.app-buttons { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 260px; }
 .app-keys button { font-size: 1.1rem; }
 .app-facts u { text-decoration: none; background: var(--warning-soft); }

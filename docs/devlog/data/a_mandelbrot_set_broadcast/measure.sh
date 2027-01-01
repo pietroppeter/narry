@@ -1,5 +1,5 @@
 #!/bin/sh
-# Takes every timing of the post *A Mandelbrot set, broadcast* and writes measured.json:
+# Takes every timing of the post *A Mandelbrot set without a loop* and writes measured.json:
 # bench.nim on C and in a headless Chromium, numpy_mandelbrot.py (NumPy at the pin, with uv)
 # and area.nim on C. Compiled with -d:danger. Built side by side, timed one after the other,
 # about two minutes. Run by hand on a quiet machine: the page reads the file.

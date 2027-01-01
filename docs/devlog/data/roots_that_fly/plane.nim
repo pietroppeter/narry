@@ -1,4 +1,4 @@
-## The plane the roots fly on, as SVG text, for the figures of the post *Roots that fly*. No colour is named but the tokens.
+## The plane the roots fly on, as SVG text, for the figures of the post *One tiny change, and ten roots fly away*. No colour is named but the tokens.
 import std/[strutils, math]
 
 type View* = object
