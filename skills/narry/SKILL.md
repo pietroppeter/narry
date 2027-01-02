@@ -105,6 +105,7 @@ except ArrayError as e: echo "failed: ", e.msg
 | `np.zeros((2, 3))`, `np.zeros(n, dtype=int)`, `np.full(n, 0.5)` | `zeros([2, 3])`, `zeros(n, dtInt64)`, `full([n], 0.5)` |
 | a list of arrays, then `np.array` | a `seq[Array]`, then `stack` |
 | `np.random.RandomState(0).randn(3)` | `randomState(0).randn(3)`, the same numbers |
+| `plt.imsave("a.png", a)`, with `cmap="gray", vmin=0, vmax=1` | `savePicture("a.png", a)`, with `greys, low = 0.0, high = 1.0`, after `import narry/picture` (from 0.3.2) |
 
 ## NumPy has it, narry does not
 
