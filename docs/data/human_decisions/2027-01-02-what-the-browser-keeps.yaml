@@ -1,0 +1,17 @@
+# A page for the comments that Bubble Star keeps in a reader's browser, linked from its bar.
+- at: 2027-01-02 08:04
+  phase: 7
+  about: docs
+  context: "Bubble Star said that two comments waited on the Roadmap, and the page showed none: they were on an older revision of it."
+  decision: "A page should help to understand what is stored in the browser, and to select and copy comments there."
+  kind: start
+  weight: own
+  source: Bkxc6nHy46oHzxM5d6iB1n
+- at: 2027-01-02 08:26
+  phase: 7
+  about: docs
+  context: "A preview of that page, with made-up comments, and the link to it in the bar on narry's pages."
+  decision: "Put it online."
+  kind: review
+  weight: ok
+  source: 585Q6k6qwfCSTogrc2pt2B

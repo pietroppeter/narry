@@ -91,7 +91,7 @@ After *Send* or *Export* a button **Clear** appears in the bar. It deletes your 
 """
 
 nbNote """
-- **Your comments stay in your browser** until you press *Send* or paste them somewhere. The page itself sends them to nobody, and they are still there when you come back in the same browser.
+- **Your comments stay in your browser** until you press *Send* or paste them somewhere. The page itself sends them to nobody, and they are still there when you come back in the same browser. [What this browser keeps](https://pietroppeter.github.io/bubble-star/kept/) lists those of every page, to read, copy or delete.
 - **Your voice may leave your device.** The browser turns it into words, and to do that it may send the sound to its maker: Apple for Safari, Google for Chrome.
 - **An issue on GitHub is public**, with your account's name on it. Read the text before you send it.
 """, nkWarning, "Who can see what you write"
