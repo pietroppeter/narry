@@ -1,7 +1,7 @@
 ---
 title: The pin is a release of Nimony
 domain: How we work
-status: proposed
+status: accepted
 date: 2026-12-31
 touches: how we work
 look: From now on narry is tested with the last release of Nimony, about one every three months, and no longer with a commit of the day. The other way is to go on taking the newest commit, to meet its changes sooner.
@@ -23,6 +23,8 @@ Pietro, on 30 December 2026, asked to update to 6.0.0 before the next release of
 - **`tools/nimony.sh` downloads the compiler**, checks that it was built from the commit of the pin, and builds that commit from the source where there is no download.
 - A commit between two releases is taken only when it corrects something that narry waits for.
 - Everything else of decision 0081 stays.
+
+Pietro accepted it on 2 January 2027.
 
 ## Consequences
 

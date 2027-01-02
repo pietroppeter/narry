@@ -7,3 +7,21 @@
   kind: steer
   weight: own
   source: BzvD9TbgPPpv4hvDu6qezL
+- at: 2026-12-31 05:12
+  phase: 7
+  about: dependencies
+  context: "narry had just moved to Nimony 6.0.0, and he was asked whether the pin should follow Nimony's releases from now on, and no longer its newest commit."
+  decision: "Wait and see how Nimony does first: a release with corrections is expected soon."
+  kind: steer
+  weight: own
+  record: "0137"
+  source: 8EpvqcDUnDTiGexpKwfinw
+- at: 2027-01-02 08:54
+  phase: 7
+  about: dependencies
+  context: "Two releases of narry had come out on Nimony 6.0.0, and the release with corrections was not out yet. To follow the releases was the option recommended."
+  decision: "Yes: the pin is a release of Nimony."
+  kind: rule
+  weight: ok
+  record: "0137"
+  source: QZ92RNZiBUX7u5nMMBZ2yM
