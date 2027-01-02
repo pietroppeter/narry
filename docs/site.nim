@@ -184,10 +184,13 @@ proc atAGlance*(phases: seq[Phase], roadmap = "", sideQuests = "", unfold = fals
       for quest in coming: tile.quests.add (quest.status, "", quest.title, quest.gives)
       if sideQuests.len > 0 and ideas > 0: tile.ideas = ($ideas & " more ideas for side quests", sideQuests)
     for s in p.steps:
-      tile.steps.add (written.getOrDefault(s.post, s.kind), s.status, s.post, s.title, s.gives, s.page)
+      tile.steps.add (written.getOrDefault(s.post, s.kind), s.status, (if s.status == stDone or s.post in written: s.post else: ""), s.title, s.gives, s.page)
       if s.status == stStarted: tile.now.add s.title
     for i in countdown(posts.high, 0):   # they come newest first; a phase is told from its start
       let post = posts[i]
+      # the post of a step that is not done is a link in the row of that step, and not a row that looks done
+      let its = p.steps.filterIt(it.post == post.slug)
+      if its.len > 0 and not its.anyIt(it.status == stDone): continue
       # two steps can share a post, in two phases: it is a row of both, so that no tile is without one
       if phaseOf.getOrDefault(post.slug) == p.id or (unfold and p.steps.anyIt(it.status == stDone and it.post == post.slug)): tile.posts.add (post.slug, post.title, post.lede, post.kind, post.reference)
     tile.unfolds = unfold and (tile.posts.len > 0 or p.done < p.steps.len)
