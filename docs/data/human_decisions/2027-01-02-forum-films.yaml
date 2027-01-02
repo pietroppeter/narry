@@ -1,0 +1,18 @@
+- at: 2027-01-02 09:41
+  phase: 8
+  about: framework
+  context: "The two long films were about to be linked from the announcement, at addresses such as telling_the_forum/videos/tiles-mountains.mp4."
+  decision: "The addresses of the films should be nice to read too. They are films/arrays-as-small-tiles.mp4 and films/side-quests-in-clay.mp4 now, and the old ones still work."
+  kind: steer
+  weight: own
+  toward: simple
+  source: chat
+
+- at: 2027-01-02 10:10
+  phase: 8
+  about: framework
+  context: "The post on the tiles film linked nimshot, the Nim wrapper of Bloodshot, at its article in claude-artifacts. nimshot has a repository of its own since 1 January."
+  decision: "Link the repository instead of the article."
+  kind: steer
+  weight: own
+  source: chat

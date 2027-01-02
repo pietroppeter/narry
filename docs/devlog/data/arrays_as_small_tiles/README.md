@@ -5,7 +5,7 @@ The film itself is in [narry-media](https://github.com/pietroppeter/narry-media/
 `tiles-mountains.mp4` (119 s) and `tiles-mountains.jpg`: made with [Bloodshot](https://github.com/anomalyco/bloodshot) through nimshot, from `tiles.nim`. `tiles-snow.mp4` (110 s) is the film before the new opening, the strides, broadcasting and the mountains, and `tiles.mp4` the one before the titles, the sound of the drums, the snow crystal and the prompt at the end.
 `screen.md` says what the film shows, scene by scene, and `prompt.md` is a prompt for a film like it.
 
-`nimshot.nim` and `nimfilm.blood` come from [nimshot](https://pietroppeter.github.io/claude-artifacts/nimshot/) (two calls renamed for today's Bloodshot).
+`nimshot.nim` and `nimfilm.blood` come from [the first version of nimshot](https://pietroppeter.github.io/claude-artifacts/nimshot/) (two calls renamed for the Bloodshot of that day). nimshot has [a repository of its own](https://github.com/pietroppeter/nimshot) now.
 `preview.nim` and `preview.py` draw stills and short clips without Bloodshot, on any machine.
 
 `make.sh` says what it needs. Bloodshot was at commit c39a375, Nim at 2.4.2, on a Mac with an M3 Pro.

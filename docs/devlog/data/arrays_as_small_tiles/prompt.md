@@ -1,6 +1,6 @@
 Make a film of about two minutes, 1920 by 1080, that announces narry, an array library for Nim, to programmers. It is the technical one: code is typed on the left, and small square tiles on the right do what it says.
 
-**Tools.** Use Bloodshot (github.com/anomalyco/bloodshot), where a film is code, through nimshot, a small Nim wrapper of it (in github.com/pietroppeter/claude-artifacts, folder nimshot/src). A film in nimshot is a function from the time to a list of shapes. Import narry in the film, and let it compute every number, every place and every picture that you show. All the code on the screen must run.
+**Tools.** Use Bloodshot (github.com/anomalyco/bloodshot), where a film is code, through nimshot, a small Nim wrapper of it (github.com/pietroppeter/nimshot). A film in nimshot is a function from the time to a list of shapes. Import narry in the film, and let it compute every number, every place and every picture that you show. All the code on the screen must run.
 
 **The direction.** These are choices of the author, so keep them even where you would do something else.
 
