@@ -122,7 +122,7 @@ We made four choices in this module ([decision 0150](../../decisions/#0150-an-ar
 
 `import narry` does not bring the module, as it does not bring `draw`: a program that saves no picture compiles none of it. The bytes are the same on Nim and on Nimony, the new Nim compiler.
 
-**This site uses the module too.** A page of ours shows an array with a block called `nbPicture`: the last line of its code is a call of `picture`, and the block puts the PNG inside the page, with the code under it. The three figures above are made this way, and so are the two ripples in [narry 0.3](../narry-0-3/#figure-1) and the waves in [The look](../../look/#pictures), the page that shows every block of this site. Posts from before 0.3.2 made such pictures with code of their own, and we leave them as they are.
+**This site uses the module too.** A page of ours shows an array with a block called `nbPicture`: the last line of its code is a call of `picture`, and the block puts the PNG inside the page, with the code under it. The three figures above are made this way, and so are the two ripples in [narry 0.3](../narry-0-3/#0-3-2-four-days-later-an-array-saved-as-a-picture) and the waves in [The look](../../look/#pictures), the page that shows every block of this site. Posts from before 0.3.2 made such pictures with code of their own, and we leave them as they are.
 
 ## meshgrid(x, y)
 

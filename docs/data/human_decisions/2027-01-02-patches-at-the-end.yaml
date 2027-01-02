@@ -1,0 +1,9 @@
+# Where a small release goes in the post of its 0.x.
+- at: 2027-01-02 12:02
+  phase: 7
+  about: posts
+  context: "The post on narry 0.3 opened with 0.3.3, then 0.3.2 and 0.3.1, and read as a changelog."
+  decision: "A release post starts with what 0.x is. Small releases get a short summary with links in the introduction, and their sections go at the end. It is a rule."
+  kind: rule
+  weight: own
+  source: 8cvH15fNn7v8yYguYz1y18

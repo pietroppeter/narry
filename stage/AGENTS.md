@@ -37,7 +37,7 @@ page. It began as [narry](https://github.com/pietroppeter/narry)'s, without what
 - **When threads run at once, the numbers of posts and decisions are given with the task**, so that two never take the same.
 - **Side quests** are steps of `along`; the page *Side quests* has the guidelines.
 - **A release** bumps `@NAME@.nimble` and `src/@NAME@/version.nim`, and adds its section to `CHANGELOG.md`. `README.md` is read whole, and what is no longer true is rewritten. `vX.Y.Z` is tagged on a green
-  `main` when Pietro says so.
+  `main` when Pietro says so. Each `0.x` has one post of kind `release`, which stays about 0.x: a patch adds a line with a link to its introduction, and a section at its end, before *Sources*.
 - **The title of a pull request is its line on the page *Changelog***, so it says what changed. The page reads the merged pull requests from git
   (`docs/changes.nim`); `docs/data/changelog.json` corrects a title or a kind. A title is read alone: say what is different now, and for whom; if answers were wrong, say so. Read it again just before the merge, and all of them before a release. What changes for a program also goes in `CHANGELOG.md`, under *Unreleased*.
 - The work must survive a session reset: what a later session needs is in the repository, not in a chat.
