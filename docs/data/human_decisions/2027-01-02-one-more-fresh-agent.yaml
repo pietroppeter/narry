@@ -1,0 +1,9 @@
+# One more agent that knows nothing of narry, after the changes of 0.3.2.
+- at: 2027-01-02 07:58
+  phase: 7
+  about: docs
+  context: "The skill for agents and version 0.3.2 had been changed after four agents new to narry. The question was whether to run the same prompts again."
+  decision: "Yes, with one agent only."
+  kind: start
+  weight: ok
+  source: WT6pUfXBDpdQNmqdYv7CKT
