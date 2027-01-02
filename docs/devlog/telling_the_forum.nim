@@ -142,11 +142,11 @@ nbText film("atlas.mp4", "A finger moves the Mandelbrot set, the Julia set besid
 nbText: """
 ## How narry was built
 
-This is the part *How it was built* of the home page, played from the first commit to the release of 0.3.0. The work was divided into phases, each with a goal, such as linear algebra or the GPU, and each phase into steps. Each square is a step, a yellow one is a side quest, and it
-appears at the moment the step was done. The two phases that come after 0.3.0, *A bit of polish* and *The first months*, are not in the film. At the end one phase
+This is the part *How it was built* of the home page, played from the first commit to this announcement. The work was divided into phases, each with a goal, such as linear algebra or the GPU, and each phase into steps. Each square is a step, a yellow one is a side quest, and it
+appears at the moment the step was done. A snowflake is a release. The first seven phases end with 0.3.0, on 28 December, and the last one is the polish after it. At the end one phase
 is pressed, and its squares fly to the posts of its steps, as they do on the site.
 """
-nbFilm "telling_the_forum/built.gif", "Seven phases light up one after the other and fill with colored squares, while the date goes from 23 to 28 December; then one phase opens and shows its posts", "Four days and some hours.", 420
+nbFilm "telling_the_forum/built.gif", "Eight phases light up one after the other and fill with colored squares, while the date goes from 23 December to 2 January; then one phase opens and shows its posts", "Four days and some hours to 0.3.0, then the polish.", 420
 nbText film("built.gif", "The phases of the work light up one after the other, and fill with squares", 400)
 
 nbText: """

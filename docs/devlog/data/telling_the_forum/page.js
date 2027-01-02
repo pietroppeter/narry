@@ -110,7 +110,7 @@ const does = {
     }
     console.log(height);
   },
-  // the phases of How it was built, from the first step to release 0.3.0: a square appears when its step was done (when.json)
+  // the phases of How it was built, from the first step to the announcement: a square appears when its step was done (when.json)
   built: async b => {
     const p = await open(b, 480, 1.25);
     await p.goto(site); await p.waitForTimeout(1500);
@@ -120,7 +120,10 @@ const does = {
       const phases = [...document.querySelectorAll('.phases > li')], line = [...document.querySelectorAll('p')].find(e => e.textContent.startsWith('So far, '));
       phases.slice(when.phases.length).forEach(e => e.remove());
       document.querySelector('.phase-kinds li:last-child').remove();                  // nothing here is still to do
-      document.head.insertAdjacentHTML('beforeend', '<style>.phases > li{transition:none}</style>');
+      // the header would stay over the first phase. The steps under way while this is filmed, the announcement and its release, are done when it is seen
+      document.head.insertAdjacentHTML('beforeend', '<style>.phases > li{transition:none} header{display:none!important}</style>');
+      document.querySelectorAll('.phases .started').forEach(e => e.classList.replace('started', 'done'));
+      document.querySelectorAll('.phases .now').forEach(e => e.remove());
       const rows = when.phases.map((w, k) => {
         const sheet = phases[k].querySelector('summary') || phases[k];
         const [a, b] = [...sheet.querySelectorAll('.steps')].map(r => [[...r.querySelectorAll('i')], r.querySelector('.count')]);
