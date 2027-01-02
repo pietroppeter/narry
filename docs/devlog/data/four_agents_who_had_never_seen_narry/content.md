@@ -22,6 +22,7 @@ On 1 January 2027 we gave two prompts to four AI agents that knew nothing of nar
 - A table takes a list of colours, viridis by default (at most 7 of 255 from matplotlib's). A third axis of length 3 is red, green and blue. In a table, a NaN is transparent.
 - The module needs no other package. Its compressor is about 100 lines, and its files were larger than Pillow's: 9% on one smooth pattern, 62% on one smooth picture in red, green and blue.
 - `import narry` does not bring the module. The bytes are the same on Nim and on Nimony.
+- narry's site uses it, in the block `nbPicture`. Older posts keep their own code.
 - **meshgrid.** One agent typed `meshgrid(x, y)`, as in NumPy, and it did not compile, because narry accepted only a list. Both work now. `broadcastArrays` and `broadcastShapes` still take only a list.
 - **README.** nimble installs only `src/`, and the README was outside it. All four agents looked for it. Two then read the README and the skill on GitHub, and two learned narry from its source alone. Now `src/` has a copy, and CI fails if it differs.
 - Not changed: a number taken out of an array is still an array, so an `if` needs `toBool`. There is no `unravelIndex`. The agents wrote much HTML by hand, which concerns nimib.

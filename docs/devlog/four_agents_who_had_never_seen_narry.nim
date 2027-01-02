@@ -95,7 +95,7 @@ nbCode:
     v += 0.1 * spread(v) + eaten - 0.097 * v
 
 nbText: """
-`savePicture("coat.png", v)` saves the array as a PNG file. `picture(v)` gives the bytes of the same PNG without writing a file. A web page needs that, and the figures below use it. Both take the same other arguments, such as a list of colours:
+`savePicture("coat.png", v)` saves the array as a PNG file. `picture(v)` gives the bytes of the same PNG without writing a file, which is what a web page needs. Both take the same other arguments, such as a list of colours:
 """
 
 nbPicture("The pigment `v`. Without a list of colours, the smallest number is dark purple and the largest is yellow.", 480):
@@ -121,6 +121,8 @@ We made four choices in this module ([decision 0150](../../decisions/#0150-an-ar
 - **It needs no other package.** A PNG holds compressed bytes, and two of the agents installed the package zippy for that. narry has no dependencies, so the module has a small compressor of its own, about 100 lines. We compared it with Pillow, Python's library for images, on two smooth pictures, and narry's files were larger: by 9% for a table of 256 by 256 numbers, and by 62% for a picture in red, green and blue.
 
 `import narry` does not bring the module, as it does not bring `draw`: a program that saves no picture compiles none of it. The bytes are the same on Nim and on Nimony, the new Nim compiler.
+
+**This site uses the module too.** A page of ours shows an array with a block called `nbPicture`: the last line of its code is a call of `picture`, and the block puts the PNG inside the page, with the code under it. The three figures above are made this way, and so are the two ripples in [narry 0.3](../narry-0-3/#figure-1) and the waves in [The look](../../look/#pictures), the page that shows every block of this site. Posts from before 0.3.2 made such pictures with code of their own, and we leave them as they are.
 
 ## meshgrid(x, y)
 
@@ -151,7 +153,7 @@ Now `src/` has a copy of the README, and the first lines of `narry.nim`, which t
 
 ## What this changes for narry
 
-- Version 0.3.2 will have `narry/picture`, `meshgrid(x, y)` and the README.
+- Version 0.3.2 has `narry/picture`, `meshgrid(x, y)` and the README.
 - Documentation for agents has to be where these four looked first, which is the installed package. Ours was only on the site and on GitHub.
 - We have not run the prompts again with the three changes. That would show whether an agent finds `savePicture`, and whether it reads the README.
 
