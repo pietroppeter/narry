@@ -1974,9 +1974,10 @@
           "gives": "The announcement of narry on the Nim forum, with its pictures and films, and how they were made.",
           "what": "Pietro asked for a post that first holds the material for the announcement: what to say, two screenshots of a phone, short films of three side quests and of how narry was built, and what the forum can show (29 December 2026). Pietro writes the announcement. Two longer films have posts of their own, clay-film and tiles-film. Then the post holds the announcement as it was sent, and its link.",
           "done_when": "The announcement is on the forum, and the post shows it with its link and the two longer films. The home page shows both films too, and links the announcement.",
-          "status": "started",
+          "status": "done",
           "owner": "Write the snowy release announcement",
-          "post": "telling-the-forum"
+          "post": "telling-the-forum",
+          "pr": "543"
         },
         {
           "id": "every-quest-in-the-hero",

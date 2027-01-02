@@ -539,7 +539,7 @@ nbText: &"""
 
 Make something playful with narry, and share it. A drawing, a sound, a game, an old puzzle: the [side quests](side-quests/) may give you an idea.
 
-- **What you made, and what works for you**: tell it on the [Nim forum](https://forum.nim-lang.org/).
+- **What you made, and what works for you**: tell it on the Nim forum, in [the thread about narry](https://forum.nim-lang.org/t/14368).
 - **What does not work, and what you think of a page**: press `icon:bubble-star` Bubble Star, the speech bubble at the top of every page, and comment while you read, in writing or by voice. Say what fails, with what you typed and what you expected, or what is missing or hard to understand.
   Say what you like too: *I found this article very clear*, or *I like this choice*. Your comments become [an issue on GitHub]({repoUrl}/issues), which you read before you submit it. [How to review a page](review-a-page/) shows each step.
 """

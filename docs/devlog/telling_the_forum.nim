@@ -1,4 +1,4 @@
-## devlog: 31 Dec 2026 19:20 tool.29 | Telling the Nim forum | Material for the announcement of narry on the Nim forum: what to say, pictures of the home page at a phone's size, five short films, two longer ones, and what a post on the forum can show.
+## devlog: 31 Dec 2026 19:20 tool.29 | Telling the Nim forum | The announcement of narry on the Nim forum, and the material for it: what to say, pictures of the home page at a phone's size, five short films, two longer ones, and what a post on the forum can show.
 ## kind: tooling
 import std/[json, os, strformat]
 import nimib
@@ -22,8 +22,8 @@ nbInit
 nb.usePost()
 
 nbText: """
-narry is an array library for Nim, for Python and for Nimony, the new compiler from which Nim 3 will come. It is made by Pietro, who decides and reviews, and by Claude, an AI, which writes the code and these pages. Pietro will announce narry on the [Nim forum](https://forum.nim-lang.org/), and will probably write that text without Claude's help. This post, begun on 29 December, holds the material: the things to say, the pictures and films, and
-under most of them the lines that show them in a post on the forum, ready to paste. The two longer films were part of this post at first, and have posts of their own since 31 December. When the announcement is on the forum, its text and its link come here in place of the draft at the end of this page.
+narry is an array library for Nim, for Python and for Nimony, the new compiler from which Nim 3 will come. It is made by Pietro, who decides and reviews, and by Claude, an AI, which writes the code and these pages. Pietro announced narry on the Nim forum on 2 January 2027: [narry ❄️ Fun with arrays, everywhere 👑](https://forum.nim-lang.org/t/14368). That thread is the place for questions, and for
+what you make with narry. This post, begun on 29 December, has the text of the announcement and the material that was collected for it: the things to say, the pictures and films, and under most of them the lines that show them in a post on the forum. The two longer films were part of this post at first, and have posts of their own since 31 December.
 """
 
 nbNote &"""
@@ -34,9 +34,17 @@ Each name is a link to the film alone, to send to somebody. Both have sound.
 """, nkInfo, "The two films, to watch and to share"
 
 nbText: """
+## The announcement
+
+Pietro wrote the text. Claude corrected the English, and added most of the links and the lines on how to install narry. It is easier to read [on the forum](https://forum.nim-lang.org/t/14368), where the pictures show. Here it is as it was typed:
+"""
+nbFold "The announcement, as it was typed in the forum":
+  nbText "~~~text\n" & readFile(here / "announcement.txt") & "~~~"
+
+nbText: """
 ## What to say
 
-These are Pietro's points, as dictated:
+These are Pietro's points, as dictated before the announcement was written:
 """
 
 nbText: &"""
@@ -86,7 +94,7 @@ The page puts the squares in another order at every visit. For this film we chos
 """
 nbFilm "telling_the_forum/home.mp4", "The top of narry's home page on a phone: under the title, two rows of pictures move slowly to the left", "The top of the page.", 390, true
 nbText """
-The film above is an MP4. For the forum there is also a GIF of it. The GIF has fewer pixels and fewer colors, and it is still more than four times as heavy: 4.4 MB, against 1.0 MB for the MP4. This is why most of the films in this post are MP4s.
+The film above is an MP4. For the forum there is also a GIF of it. The GIF has fewer pixels and fewer colors, and it is still about five times as heavy: 4.4 MB, against 0.9 MB for the MP4. This is why most of the films in this post are MP4s.
 
 These lines show the GIF in a post on the forum. They give its address, a description for who cannot see it, and its width:
 """
@@ -180,22 +188,18 @@ that turns them into a page. This is what came out:
 | `.. image::` with the address of a PNG, a JPEG or a GIF | the picture; a GIF moves |
 | `.. image::` with the address of an MP4 | a film that starts by itself, without sound, again and again |
 | Two `.. image::` with `:width: 48%` | the two pictures beside each other |
+| `.. image::` with a line `:target:` and an address | a picture that is a link |
 | The address of a YouTube video | a link |
 
 The forum keeps no files: a picture has to be on another site. The ones here are in a repository of their own, [narry-media](https://github.com/pietroppeter/narry-media), so whoever installs narry does not download them.
 
 A GIF is the safe choice
-for a short film. An MP4 is much smaller, so it is better for the two longer ones. But we only ran the forum's function on our own machine, and have not tried an MP4 in a real post. An iPhone may not play it inside the page.
+for a short film. An MP4 is much smaller, so it is better for the two longer ones. But we only ran the forum's function on our own machine, and have not tried an MP4 in a real post: the announcement has GIFs and still pictures. An iPhone may not play it inside the page.
 
 We found no post on the forum with a film in it. The ones that announce something with a film, such as [Enu](https://forum.nim-lang.org/t/6858), give a link to YouTube.
 
-## A draft
-
-The draft below uses Pietro's points and two of the GIFs: the home page, which shows many side quests at once, and how narry was built. The other pictures stay in this post for whoever wants them.
-The draft is only there to be changed, or not used at all.
+In the announcement the two longer films are two still pictures beside each other. Under `.. image::`, a line with `:target:` and the address of the film makes the picture a link, so the film opens alone, with its sound.
 """
-nbFold "The draft, as it would be typed in the forum":
-  nbText "~~~text\n" & readFile(here / "draft.txt") & "~~~"
 
 nbText: """
 ## What this changes for narry

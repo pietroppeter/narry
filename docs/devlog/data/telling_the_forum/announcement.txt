@@ -1,0 +1,46 @@
+Happy new year everyone! I'd like to share [narry](https://pietroppeter.github.io/narry/), an array library for Nim that I worked on over Christmas. Its motto is "Fun with arrays, everywhere".
+
+It is "fun" because a lot of scientific and historical [side quests](https://pietroppeter.github.io/narry/side-quests/) use the library to do interesting and playful stuff (there is an easter egg in the [snowflake app](https://pietroppeter.github.io/narry/#play-with-it) on the home page). It is "everywhere" because it works with Nim 2, [Nimony](https://github.com/nim-lang/nimony) and [Python](https://pietroppeter.github.io/narry/in-python/), and also in the browser, both with the JS backend and with PyScript (try the [playground](https://pietroppeter.github.io/narry/playground/)). The library itself has zero dependencies. Given the time of year, it came out with a snowy kind of theme.
+
+.. image:: https://pietroppeter.github.io/narry-media/telling_the_forum/home.gif
+   :alt: The top of narry's home page, where two rows of pictures move slowly
+   :target: https://pietroppeter.github.io/narry/
+   :width: 360
+
+To install it:
+
+```
+nimble install narry     # Nim 2.4 or later
+uv add narry             # Python, no Nim needed
+```
+
+The idea came after going to [Compute! Paris](https://compute.events/paris2026/schedule.html) at the end of November and discovering that a [Python array API standard](https://data-apis.org/array-api/latest/) (based on NumPy) exists, and that SciPy and scikit-learn are adopting it. I wondered: what would it take to have scikit-learn (which depends on SciPy) in Nim? The first step would be a NumPy-like library that supports the standard, and this is narry.
+
+Since we already have more than one array/tensor library, I thought of making an array interface library. It comes with a few [backends](https://pietroppeter.github.io/narry/backends/): a reference one for the CPU, a toy tape backend (which reflects a tracer approach like JAX's), a GPU backend and a way to use [Arraymancer](https://github.com/mratsim/Arraymancer) directly. You can also bring your own. The goal of the library is not to be particularly fast, but to be fast enough (you can rewrite the fast parts with Arraymancer, or let an agent go wild).
+
+As mentioned, the library was built from the start to support both Nim 2 and Nimony. The agent maintains a [guide on writing for both](https://pietroppeter.github.io/narry/two-compilers/), and I have an [upstream debt](https://pietroppeter.github.io/narry/upstream/) page that lists all the things that *might* be taken upstream. There are sections for Nimony and Nim 2 (and I also have some debt of my own still to pay). I think this might be a more efficient way to do open source in this age: you list what you think is my upstream debt, and I decide what to pick up. narry is up to date with Nimony 6.0.0 and will follow its releases.
+
+The library is written fully embracing the agentic way. Another reason for me to write it was to push my current agentic workflow for "porting" stuff (which I nicknamed "operetta") into new places. Writing the library took basically four days, and a bit more for some polish. The workflow goes in [steps](https://pietroppeter.github.io/narry/roadmap/), and not all of them are about building the library: a lot are research, tooling, side quests and more, and most of them have a post in the [devlog](https://pietroppeter.github.io/narry/devlog/). Here is an animation:
+
+.. image:: https://pietroppeter.github.io/narry-media/telling_the_forum/built.gif
+   :alt: The phases of the work light up one after the other, and fill with squares
+   :target: https://pietroppeter.github.io/narry/roadmap/
+   :width: 400
+
+While working on it I also improved the workflow I use to review the pages and the content the agent writes. It has now materialized into a JavaScript plugin that I call [Bubble Star](https://pietroppeter.github.io/bubble-star/). It allows me (and you) to easily add comments on a page and send them as a GitHub issue. It also has a talk mode, and there is a [guide on how to use it](https://pietroppeter.github.io/narry/review-a-page/). There is also a very experimental server ([panpan](https://github.com/pietroppeter/panpan)) that lets you log in with your GitHub account and gives you a more direct way to open an issue. While all of this is very experimental, I would welcome it if you used it to tell me about stuff that you do not understand or that might be wrong in some way. You can also use it to send positive feedback. :)
+
+One of the pain points for me in the last few days has been trying to improve the prose, which often sounds like terrible "Claudese" and is not always very clear. I put a lot of effort into improving the situation, but I still run into things to improve. Note that I could not possibly have read all the content in detail in these few days, even though I estimate that probably [more than 30 hours of my attention](https://pietroppeter.github.io/narry/effort/) went into this. Still, I think the quality is worth publishing (some of the stuff is really interesting for me) and reviews will keep improving it.
+
+Last but not least, I made two launch videos: [one](https://pietroppeter.github.io/narry/devlog/arrays-as-small-tiles/) that showcases the library, made with [nimshot](https://github.com/pietroppeter/nimshot) (a Nim wrapper of [Bloodshot](https://github.com/anomalyco/bloodshot)), and a [more playful one](https://pietroppeter.github.io/narry/devlog/side-quests-in-clay/) that introduces the side quests, made with [claymation](https://github.com/fournarin/claymation). Here are two still images, click on them to watch the videos (with sound):
+
+.. image:: https://pietroppeter.github.io/narry-media/telling_the_forum/videos/tiles-mountains.jpg
+   :alt: A still from the video Arrays as small tiles
+   :target: https://pietroppeter.github.io/narry-media/films/arrays-as-small-tiles.mp4
+   :width: 48%
+
+.. image:: https://pietroppeter.github.io/narry-media/telling_the_forum/videos/clay-mountains.jpg
+   :alt: A still from the video Side quests in clay
+   :target: https://pietroppeter.github.io/narry-media/films/side-quests-in-clay.mp4
+   :width: 48%
+
+Looking forward to hearing your feedback and seeing the fun stuff you do with it! :)

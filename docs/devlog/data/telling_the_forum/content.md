@@ -8,7 +8,7 @@ did:
 
 ## Point
 
-The material for the announcement of narry on the Nim forum: Pietro's points, some facts, pictures and films with the lines to paste, what a post on the forum can show, and a draft. Pietro will probably write the announcement without Claude's help.
+Pietro announced narry on the Nim forum on 2 January 2027: https://forum.nim-lang.org/t/14368. The post has the text as it was typed (Pietro wrote it, Claude corrected the English and added most of the links and the install lines), and the material collected before: Pietro's points, some facts, pictures and films with the lines to paste, and what a post on the forum can show.
 
 ## Facts
 
@@ -16,7 +16,7 @@ The material for the announcement of narry on the Nim forum: Pietro's points, so
 - From the first commit (23 December 2026, 18:51 UTC) to the release of 0.3.0 (28 December, 03:08): four days and eight hours.
 - At 0.3.0: 225 of the 226 names of the Python array API standard, 19,356 calls compared with NumPy's answers, all 770 of scikit-learn's own tests for array libraries passing, 153 posts, 39 of them of the kind *side*. Three more side quests count under *performance*.
 - Five short films: the top of the home page, a snowflake grown from a name, the snowman's day, the Mandelbrot set with its Julia sets, and how narry was built, from the first commit to this announcement.
-- The GIF of the home page has fewer pixels and colors than the MP4 and is still more than four times as heavy (4.4 MB against 1.0), so most films are MP4s.
+- The GIF of the home page has fewer pixels and colors than the MP4 and is still about five times as heavy (4.4 MB against 0.9), so most films are MP4s.
 - Two longer films, both with sound: *Tiles*, 2 minutes, and *Side quests*, 31 seconds, in clay. Each has a post of its own on how it was made.
 - On the forum, `.. image::` with an address shows a PNG, a JPEG or a GIF. With an MP4 it gives a film that starts by itself, silent, and repeats. A picture written as in Markdown does not show, and a YouTube address is only a link.
 - The forum keeps no files. The pictures and films are in the repository narry-media.
@@ -33,6 +33,6 @@ The material for the announcement of narry on the Nim forum: Pietro's points, so
 
 ## Links
 
-- `draft.txt`, `posts.json`, `when.json`, `page.js`, `atlas.js`, `make.sh`, here
+- `announcement.txt`, `posts.json`, `when.json`, `page.js`, `atlas.js`, `make.sh`, here
 - [Arrays as small tiles, a film](https://pietroppeter.github.io/narry/devlog/arrays-as-small-tiles/), [Side quests in clay, a film](https://pietroppeter.github.io/narry/devlog/side-quests-in-clay/)
 - [The build-up, replayed](https://pietroppeter.github.io/narry/devlog/the-build-up-replayed/), [narry-media](https://github.com/pietroppeter/narry-media), [nimforum](https://github.com/nim-lang/nimforum)
