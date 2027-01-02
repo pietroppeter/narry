@@ -79,6 +79,16 @@ await page.waitForTimeout(2000)   // the page glides there
 check(await page.evaluate(() => { const at = document.getElementById(location.hash.slice(1))?.getBoundingClientRect().top; return at > 0 && at < 760 }), 'Enter leads to the name in the Reference: ' + new URL(page.url()).hash)
 check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'the page is as wide as the screen')
 
+// the search shares no name with the figures of a page, which are programs written by `nim js` too: on the home page it once replaced their functions
+await page.goto(home)
+await page.waitForTimeout(1000)
+await page.evaluate(() => { window.before = new Map(Object.getOwnPropertyNames(window).map(name => [name, window[name]])) })
+await page.click('button.tool.search')
+await page.waitForSelector('.search-said:has-text("posts")')
+const changed = await page.evaluate(() => Object.getOwnPropertyNames(window).filter(name => /^nim|^NTI|_u\d|^framePtr|^excHandler/.test(name) && window.before.get(name) !== window[name]))
+check(changed.length === 0, `the search leaves the figures of the home page alone (${changed.length} names changed)`)
+await page.waitForTimeout(1500)   // the band of the home page moves: an error of its program is an error here
+
 // the longest name of a page, beside five icons
 await page.goto(home + 'two-compilers/')
 await page.waitForSelector('button.tool.review:not([hidden])')

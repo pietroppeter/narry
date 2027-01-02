@@ -1,5 +1,6 @@
 ## The search of the site, in the page: what a reader types, looked up in the index that `docs/search.nim` wrote (its first comment says
 ## what is in it). `searchScript` in docs/blocks.nim asks for this program when the window is first opened. Nothing typed leaves the page.
+## `docs/search.nim` puts the program inside a function, so that it leaves the figures of the page alone.
 ##
 ## An entry is shown when it has every word typed, or a longer word that starts with it. A word in a title counts more than one in a heading, which
 ## counts more than one in the text; and in the text a rare word counts more than a common one. When no page has a word, the words

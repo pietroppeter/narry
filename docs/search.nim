@@ -145,6 +145,7 @@ proc main() =
   let file = docsDir / "assets" / "search.json"
   writeFile(file, index)
   createDir(docsDir / "assets" / "apps")
-  writeFile(docsDir / "assets" / "apps" / "search.js", compileJs(docsDir / "search_app.nim"))
+  # Inside a function: what `nim js` writes is global, with names such as nimCopy and NTI33554449 that the figures of the page have too, for other types.
+  writeFile(docsDir / "assets" / "apps" / "search.js", "(function () {\n" & compileJs(docsDir / "search_app.nim") & "\n})();\n")
 
 main()
