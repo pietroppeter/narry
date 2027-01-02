@@ -39,5 +39,5 @@ A technical film of two minutes, with sound, made for the announcement of narry 
 
 - `tiles.nim`, `snippets.nim`, `screen.md` (scene by scene), `prompt.md`, `make.sh`, beside this file
 - [The film](https://pietroppeter.github.io/narry-media/films/arrays-as-small-tiles.mp4)
-- [Bloodshot](https://github.com/anomalyco/bloodshot), [nimshot](https://pietroppeter.github.io/claude-artifacts/nimshot/)
+- [Bloodshot](https://github.com/anomalyco/bloodshot), [nimshot](https://github.com/pietroppeter/nimshot)
 - [Telling the forum](https://pietroppeter.github.io/narry/devlog/telling-the-forum/)

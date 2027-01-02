@@ -27,7 +27,7 @@ The film is a Nim program of ours, `tiles.nim`, which imports narry.
 - **narry computes what the code on the screen says**: the numbers on the tiles, their places in a transposed array, the ellipse, the picture, the tones of the drums, the Mandelbrot set and the snow crystal.
 - **narry does not draw.** The rest of `tiles.nim` decides when each tile moves, which colors are used and what one hears. The letters of the titles, the mountains and the snow that falls behind the code do not come from narry.
 - **[Bloodshot](https://github.com/anomalyco/bloodshot) draws the pictures, mixes the sound and writes the video.** It is a film studio where a film is code, made by others, and it ran on a Mac.
-- **nimshot connects the two.** It is a small Nim wrapper for Bloodshot, which we wrote as a proof of concept. A film in nimshot is a function from the time to a list of shapes, so it can import narry like any other Nim program.
+- **[nimshot](https://github.com/pietroppeter/nimshot) connects the two.** It is a small Nim wrapper for Bloodshot, which we wrote as a proof of concept. A film in nimshot is a function from the time to a list of shapes, so it can import narry like any other Nim program.
 
 ## What it shows
 
@@ -188,7 +188,7 @@ Nothing in the library.
 
 ## Sources
 
-- [Bloodshot](https://github.com/anomalyco/bloodshot), which draws the film, and [nimshot](https://pietroppeter.github.io/claude-artifacts/nimshot/), the Nim wrapper for it.
+- [Bloodshot](https://github.com/anomalyco/bloodshot), which draws the film, and [nimshot](https://github.com/pietroppeter/nimshot), the Nim wrapper for it.
 - The side quests in the film: [Decomposing a picture](../a-picture-in-few-numbers/), [You cannot hear the shape of a drum](../two-drums-that-sound-the-same/) and [How snow crystals grow](../how-snow-crystals-grow/).
 """
 
