@@ -34,7 +34,7 @@ This is how you comment on a page. With the small bar you can tell the author wh
 - **Note**: write a comment. Select some words first to comment on them.
 - **Talk**: say what you think, and tap what you are talking about.
 - **Export**: copy all your comments, to send them. It appears after your first one.
-- **Send**: open a new issue on GitHub with your comments in it. You read it there and submit it, with your GitHub account.
+- **Send**: open your comments in a new tab. You read them there, sign in with GitHub, and send them: they become a public issue on GitHub.
 
 You can drag the bar out of the way.
 """, nkPlain, "Bubble Star"
@@ -46,6 +46,7 @@ Press *Got it*, and the bar stays at the bottom of the screen. From left to righ
 - **Note** starts a comment on the whole page. When you have selected some words its name is **Comment ✓**, and the comment is about them.
 - **Talk** listens to you, until you press **Stop**.
 - **A number** says how many comments you have. Press it to read them again, change them or delete them.
+- **3 comments in open issues**, on a line of its own, counts what others said about this page. The line is there only when somebody did.
 - **Export** and **Send** appear when there is something to send.
 - **Clear** appears after one of those two. It deletes your comments from the page.
 
@@ -72,18 +73,22 @@ Press **Talk** in the bar, allow the microphone, and say what you think while yo
 
 *Talk* needs a browser with speech recognition, such as Safari or Chrome. In any other the page tells you so when you press the button.
 
+## Read what others said
+
+When words have a dashed line under them, somebody commented on them, and the comment is in an issue that is still open on GitHub. Tap the words, or the line in the bar that counts these comments, to read it. The box says who wrote it and links to the issue, where anybody can answer. When the issue is closed, its comments leave the page.
+
+Anybody can open an issue. So a comment by a reader appears here after Pietro has given its issue the label `on-page`.
+
 ## Send it to us
 
 """
 
 nbText: &"""
-1. Press **Send**. It appears in the bar after your first comment. It opens a new issue on GitHub in another tab, with everything you wrote and said on the page already in it. You need a GitHub account, and GitHub asks you to sign in if you are not.
-2. Read the text there, change what you like, and submit the issue. Nothing is sent before that.
-3. If you added screenshots, attach them to the issue: the text only has their names. A press on a screenshot in your comment opens it, with a button to copy it.
+1. Press **Send**. It appears in the bar after your first comment. It opens another tab, a page of [pan-pan](https://github.com/pietroppeter/panpan), with everything you wrote and said on the page already in it. pan-pan is a small server of Pietro's that carries comments from a page to its author.
+2. Read the text there and change what you like. Then sign in with GitHub and send it. Nothing is sent before that. pan-pan opens an issue in narry's repository, which says that it comes from you, and gives you its link. If you would rather not sign in there, press *open it on GitHub* on the same page: GitHub's own form opens with your text in it, and you submit it yourself.
+3. If you added screenshots, add them to the issue in a comment: the text only has their names. A press on a screenshot in your comment opens it, with a button to copy it.
 
 The text says which page and which revision you read, and quotes the words each comment is about. A coding agent can find the place in the source from that, and Pietro decides what to change.
-
-A link to GitHub holds a review of about 4,500 characters. A longer one is copied instead, and a small window asks you to paste it into the issue.
 
 With **Export** you copy the text yourself, to send it another way or to paste it into [a new issue]({repoUrl}/issues/new?title=Review%20of%20a%20page).
 
@@ -93,7 +98,8 @@ After *Send* or *Export* a button **Clear** appears in the bar. It deletes your 
 nbNote """
 - **Your comments stay in your browser** until you press *Send* or paste them somewhere. The page itself sends them to nobody, and they are still there when you come back in the same browser. [What this browser keeps](https://pietroppeter.github.io/bubble-star/kept/) lists those of every page, to read, copy or delete.
 - **Your voice may leave your device.** The browser turns it into words, and to do that it may send the sound to its maker: Apple for Safari, Google for Chrome.
-- **An issue on GitHub is public**, with your account's name on it. Read the text before you send it.
+- **Your browser asks GitHub for the open issues** when you open a review, so GitHub sees your network address. What you write is not part of that request.
+- **An issue on GitHub is public**, with the name of your account in it. Read the text before you send it.
 """, nkWarning, "Who can see what you write"
 
 nbText: """

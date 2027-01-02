@@ -1,0 +1,24 @@
+# Send goes through pan-pan, and comments come back to the page.
+- at: 2027-01-02 09:25
+  phase: 7
+  about: docs
+  context: "Send was to open a page of pan-pan, a server where a reader signs in with GitHub, in place of GitHub's own form."
+  decision: "Keep the old way too, for who does not want to sign in there."
+  kind: steer
+  weight: own
+  source: 1e4psxgGtrUwwJCTbZny1f
+- at: 2027-01-02 09:31
+  phase: 7
+  about: docs
+  context: "His idea of showing the open issues and comments on a page. It could be built in Bubble Star, read from GitHub, or in pan-pan."
+  decision: "Yes, and as a principle: Bubble Star works without pan-pan too, and pan-pan adds better workflows."
+  kind: rule
+  weight: own
+- at: 2027-01-02 09:35
+  phase: 7
+  about: docs
+  context: "A button that hands a review straight to his agent, and a call from pan-pan that starts the agent. He had said yes to the button a few minutes before."
+  decision: "Wait with this more advanced workflow."
+  kind: steer
+  weight: own
+  source: FJA97zoNZ9sVRohVPRNPsi

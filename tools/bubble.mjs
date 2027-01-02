@@ -55,10 +55,23 @@ async function check([file, source], colorScheme) {
   assert.match(out, /format: bubble-star\/1/, where); assert.ok(out.includes(`source: "${source}"`), out); assert.match(out, /Clearer words here\./);
   if (file.startsWith('devlog') || file.startsWith('review')) assert.match(out, /, section \d/, where + ': the number of the section');
   const send = await page.getAttribute('script[data-send]', 'data-send');   // where Send leads; pressing it is tested in Bubble Star's repository
-  assert.equal(send, 'https://github.com/pietroppeter/narry/issues/new', where); assert.ok(await page.isVisible(does('send')), where);
+  assert.equal(send, 'https://panpan.pietroppeter.xyz/send/narry/', where); assert.ok(await page.isVisible(does('send')), where);
   if (shots) await page.screenshot({ path: path.join(shots, 'send-' + file.replaceAll('/', '-') + '-' + colorScheme + '.png') });
   await page.tap(button); assert.equal(await page.isVisible('.bs-bar'), false, where);
   assert.deepEqual(errors, [], where);
+  await context.close();
+}
+
+/** The comments in open issues, with GitHub's answer given here: a review of this page is counted in the bar, and a tap shows it. */
+async function openIssues() {
+  const context = await browser.newContext({ ...devices['iPhone 13'] }), page = await context.newPage();
+  await page.addInitScript(() => localStorage.setItem('bubble-star-explained', '1'));
+  const body = '```yaml\nformat: bubble-star/1\nsource: "docs/reviewing.nim"\n```\n\n## 1. On the whole page\n\nWhat does the bar do?\n';
+  await page.route('https://api.github.com/repos/pietroppeter/narry/issues?*', route => route.fulfill({ headers: { 'access-control-allow-origin': '*' },
+    json: [{ number: 1, body, author_association: 'OWNER', user: { login: 'author' }, labels: [], comments: 0 }] }));
+  await page.goto('file://' + path.join(docs, 'review-a-page/index.html')); await page.tap('.masthead [data-bubble-star]');
+  await page.tap('.bs-bar [data-do="theirs"]');
+  assert.match(await page.textContent('.bs-note'), /What does the bar do\?/); assert.equal(await page.getAttribute('.bs-issue', 'href'), 'https://github.com/pietroppeter/narry/issues/1');
   await context.close();
 }
 
@@ -76,6 +89,6 @@ async function oldComment() {
   await context.close();
 }
 
-await Promise.all([oldComment(), ...pages.map((p, i) => check(p, i % 2 ? 'dark' : 'light')), check(pages[0], 'dark')]);
+await Promise.all([oldComment(), openIssues(), ...pages.map((p, i) => check(p, i % 2 ? 'dark' : 'light')), check(pages[0], 'dark')]);
 await browser.close();
 console.log(`Bubble Star works on ${pages.length} pages of the site`);
