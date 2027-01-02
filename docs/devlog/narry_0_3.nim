@@ -59,9 +59,9 @@ The whole list is in the [changelog](https://github.com/pietroppeter/narry/blob/
 nbToc("Contents", true)
 
 nbText: """
-## 0.3.2, four days later: an array saved as a picture
+## 0.3.3, five days later: American spelling
 
-This page is about 0.3.0. Two small releases came after it, and the newest is first. A program written for 0.3.0 needs no edit for either:
+This page is about 0.3.0. Three small releases came after it, and the newest is first. A program written for 0.3.0 needs no edit for any of them:
 
 ```sh
 nimble install narry
@@ -71,7 +71,19 @@ nimble install narry
 uv add narry
 ```
 
-If nimble installed an older version for you, ask for the new one by its number: `nimble install narry@0.3.2`. nimble keeps what it downloaded before, so without the number it can give you the old one again. It did so when we tried, with nimble 0.28.1.
+If nimble installed an older version for you, ask for the new one by its number: `nimble install narry@0.3.3`. nimble keeps what it downloaded before, so without the number it can give you the old one again. It did so when we tried, with nimble 0.28.1.
+
+In 0.3.3 narry is written in American spelling: *color*, *neighbor*, *gray*. A few names that a program types change with it:
+
+| in | before | from 0.3.3 | does the old one still work? |
+|---|---|---|---|
+| `narry/picture` | `colours = ...` | `colors = ...` | no: change the word |
+| `narry/picture` | `greys` | `grays` | yes, and Nim 2 says the new one |
+| `narry/draw` | `lkGrey`, `lkColour` | `lkGray`, `lkColor` | yes, and Nim 2 says the new one |
+
+`narry/picture` was one day old, so the one edit concerns only who already used 0.3.2. For Python nothing changes.
+
+## 0.3.2, four days later: an array saved as a picture
 
 0.3.2 came out of an experiment. We asked four AI agents that had never seen narry to make something with it, and looked at what got in their way ([Four agents who had never seen narry](../four-agents-who-had-never-seen-narry/)). Three things are new, all for Nim:
 
