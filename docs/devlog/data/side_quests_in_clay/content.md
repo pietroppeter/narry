@@ -38,7 +38,7 @@ The post names nothing open.
 
 ## Links
 
-- The film: https://pietroppeter.github.io/narry-media/telling_the_forum/videos/clay-mountains.mp4
+- The film: https://pietroppeter.github.io/narry-media/films/side-quests-in-clay.mp4
 - The film before the last changes: `clay.mp4` in the same folder; the other agent's: `from-prompt.mp4`
 - claymation: https://github.com/fournarin/claymation
 - narry, in clay, where plastilina was first used: https://pietroppeter.github.io/claude-artifacts/narry-in-clay/

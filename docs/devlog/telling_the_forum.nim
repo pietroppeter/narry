@@ -27,8 +27,8 @@ under most of them the lines that show them in a post on the forum, ready to pas
 """
 
 nbNote &"""
-- [**Tiles**]({media}videos/tiles-mountains.mp4), 2 minutes: lines of narry are typed, and small tiles do what the code says: they move to their places in a transposed array, or take the colors of a picture. [How it was made](../arrays-as-small-tiles/).
-- [**Side quests**]({media}videos/clay-mountains.mp4), 31 seconds, drawn to look like clay: a tile of narry's logo leaves the others and visits three side quests, small projects made with narry. [How it was made](../side-quests-in-clay/).
+- [**Tiles**]({mediaUrl}films/arrays-as-small-tiles.mp4), 2 minutes: lines of narry are typed, and small tiles do what the code says: they move to their places in a transposed array, or take the colors of a picture. [How it was made](../arrays-as-small-tiles/).
+- [**Side quests**]({mediaUrl}films/side-quests-in-clay.mp4), 31 seconds, drawn to look like clay: a tile of narry's logo leaves the others and visits three side quests, small projects made with narry. [How it was made](../side-quests-in-clay/).
 
 Each name is a link to the film alone, to send to somebody. Both have sound.
 """, nkInfo, "The two films, to watch and to share"

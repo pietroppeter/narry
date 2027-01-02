@@ -22,6 +22,6 @@ Claude writes the code and the pages, I direct and review. It took basically fou
    :alt: The phases of the work light up one after the other, and fill with squares
    :width: 400
 
-Every step has a post in the [devlog](https://pietroppeter.github.io/narry/devlog/). There is still a lot to polish, especially the prose of these articles, which sometimes is hard to understand. Going this fast I could not do better for now.
+Almost every step has a post in the [devlog](https://pietroppeter.github.io/narry/devlog/). There is still a lot to polish, especially the prose of these articles, which sometimes is hard to understand. Going this fast I could not do better for now.
 
 If you make something with it, please share it here. If something does not work, open [an issue](https://github.com/pietroppeter/narry/issues).
