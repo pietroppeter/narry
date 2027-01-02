@@ -25,3 +25,11 @@
   weight: ok
   record: 0150
   source: 7muCVyFTgzZBGaWuUKHVxB
+- at: 2027-01-02 08:01
+  phase: 7
+  about: posts
+  context: "The site makes pictures with the new module narry/picture too, in three pages, and none of them said so."
+  decision: "The post on the four agents says it, and so do pages that use the module, so that people can find it in more than one way."
+  kind: review
+  weight: own
+  source: 7muCVyFTgzZBGaWuUKHVxB
