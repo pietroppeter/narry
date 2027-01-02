@@ -1,0 +1,1130 @@
+{
+ "about": "How often words that differ are written in American and in British spelling. Written by spelling.py, whose first comment says how.",
+ "words": [
+  [
+   "color",
+   "colour"
+  ],
+  [
+   "behavior",
+   "behaviour"
+  ],
+  [
+   "neighbor",
+   "neighbour"
+  ],
+  [
+   "favor",
+   "favour"
+  ],
+  [
+   "gray",
+   "grey"
+  ],
+  [
+   "center",
+   "centre"
+  ],
+  [
+   "normaliz",
+   "normalis"
+  ],
+  [
+   "optimiz",
+   "optimis"
+  ],
+  [
+   "initializ",
+   "initialis"
+  ],
+  [
+   "recogniz",
+   "recognis"
+  ],
+  [
+   "organiz",
+   "organis"
+  ],
+  [
+   "analyz",
+   "analys"
+  ],
+  [
+   "labeled",
+   "labelled"
+  ],
+  [
+   "modeling",
+   "modelling"
+  ]
+ ],
+ "libraries": [
+  {
+   "name": "NumPy",
+   "repository": "numpy/numpy",
+   "commit": "19f26db5eb",
+   "date": "2027-01-02",
+   "files": 2277,
+   "american": 5824,
+   "british": 286,
+   "words": {
+    "color": [
+     1420,
+     3
+    ],
+    "behavior": [
+     742,
+     224
+    ],
+    "neighbor": [
+     216,
+     7
+    ],
+    "favor": [
+     40,
+     4
+    ],
+    "gray": [
+     16,
+     2
+    ],
+    "center": [
+     875,
+     7
+    ],
+    "normaliz": [
+     530,
+     12
+    ],
+    "optimiz": [
+     939,
+     9
+    ],
+    "initializ": [
+     776,
+     13
+    ],
+    "recogniz": [
+     83,
+     0
+    ],
+    "organiz": [
+     68,
+     1
+    ],
+    "analyz": [
+     74,
+     0
+    ],
+    "labeled": [
+     26,
+     4
+    ],
+    "modeling": [
+     19,
+     0
+    ]
+   }
+  },
+  {
+   "name": "SciPy",
+   "repository": "scipy/scipy",
+   "commit": "87f610f3ba",
+   "date": "2027-01-02",
+   "files": 2298,
+   "american": 11124,
+   "british": 718,
+   "words": {
+    "color": [
+     1355,
+     2
+    ],
+    "behavior": [
+     581,
+     78
+    ],
+    "neighbor": [
+     518,
+     35
+    ],
+    "favor": [
+     121,
+     22
+    ],
+    "gray": [
+     166,
+     192
+    ],
+    "center": [
+     980,
+     43
+    ],
+    "normaliz": [
+     1213,
+     30
+    ],
+    "optimiz": [
+     5131,
+     143
+    ],
+    "initializ": [
+     787,
+     37
+    ],
+    "recogniz": [
+     87,
+     6
+    ],
+    "organiz": [
+     46,
+     3
+    ],
+    "analyz": [
+     66,
+     3
+    ],
+    "labeled": [
+     52,
+     3
+    ],
+    "modeling": [
+     21,
+     121
+    ]
+   },
+   "elsewhere": {
+    "paths": [
+     "subprojects/"
+    ],
+    "files": 885,
+    "american": 4265,
+    "british": 1230,
+    "words": {
+     "color": [
+      163,
+      0
+     ],
+     "behavior": [
+      5,
+      7
+     ],
+     "neighbor": [
+      2190,
+      261
+     ],
+     "favor": [
+      0,
+      3
+     ],
+     "gray": [
+      0,
+      0
+     ],
+     "center": [
+      537,
+      93
+     ],
+     "normaliz": [
+      105,
+      44
+     ],
+     "optimiz": [
+      753,
+      0
+     ],
+     "initializ": [
+      499,
+      399
+     ],
+     "recogniz": [
+      3,
+      29
+     ],
+     "organiz": [
+      4,
+      0
+     ],
+     "analyz": [
+      6,
+      393
+     ],
+     "labeled": [
+      0,
+      0
+     ],
+     "modeling": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "name": "scikit-learn",
+   "repository": "scikit-learn/scikit-learn",
+   "commit": "76b1df3935",
+   "date": "2027-01-02",
+   "files": 1629,
+   "american": 14370,
+   "british": 397,
+   "words": {
+    "color": [
+     2855,
+     8
+    ],
+    "behavior": [
+     335,
+     194
+    ],
+    "neighbor": [
+     4149,
+     14
+    ],
+    "favor": [
+     74,
+     16
+    ],
+    "gray": [
+     63,
+     18
+    ],
+    "center": [
+     3305,
+     2
+    ],
+    "normaliz": [
+     1340,
+     11
+    ],
+    "optimiz": [
+     856,
+     20
+    ],
+    "initializ": [
+     656,
+     38
+    ],
+    "recogniz": [
+     33,
+     2
+    ],
+    "organiz": [
+     31,
+     2
+    ],
+    "analyz": [
+     232,
+     9
+    ],
+    "labeled": [
+     381,
+     28
+    ],
+    "modeling": [
+     60,
+     35
+    ]
+   }
+  },
+  {
+   "name": "pandas",
+   "repository": "pandas-dev/pandas",
+   "commit": "6bdb6ce33f",
+   "date": "2027-01-01",
+   "files": 2275,
+   "american": 8792,
+   "british": 320,
+   "words": {
+    "color": [
+     3865,
+     1
+    ],
+    "behavior": [
+     1590,
+     192
+    ],
+    "neighbor": [
+     13,
+     13
+    ],
+    "favor": [
+     167,
+     8
+    ],
+    "gray": [
+     26,
+     27
+    ],
+    "center": [
+     775,
+     12
+    ],
+    "normaliz": [
+     1594,
+     1
+    ],
+    "optimiz": [
+     129,
+     3
+    ],
+    "initializ": [
+     182,
+     4
+    ],
+    "recogniz": [
+     201,
+     3
+    ],
+    "organiz": [
+     42,
+     1
+    ],
+    "analyz": [
+     29,
+     1
+    ],
+    "labeled": [
+     178,
+     53
+    ],
+    "modeling": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "name": "Polars",
+   "repository": "pola-rs/polars",
+   "commit": "c6ade392a0",
+   "date": "2027-01-02",
+   "files": 3895,
+   "american": 4618,
+   "british": 255,
+   "words": {
+    "color": [
+     357,
+     10
+    ],
+    "behavior": [
+     406,
+     77
+    ],
+    "neighbor": [
+     8,
+     17
+    ],
+    "favor": [
+     13,
+     6
+    ],
+    "gray": [
+     1,
+     3
+    ],
+    "center": [
+     413,
+     0
+    ],
+    "normaliz": [
+     712,
+     36
+    ],
+    "optimiz": [
+     1926,
+     23
+    ],
+    "initializ": [
+     567,
+     19
+    ],
+    "recogniz": [
+     100,
+     39
+    ],
+    "organiz": [
+     69,
+     1
+    ],
+    "analyz": [
+     41,
+     5
+    ],
+    "labeled": [
+     3,
+     18
+    ],
+    "modeling": [
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "name": "matplotlib",
+   "repository": "matplotlib/matplotlib",
+   "commit": "81d405f876",
+   "date": "2027-01-02",
+   "files": 2628,
+   "american": 30652,
+   "british": 664,
+   "words": {
+    "color": [
+     25135,
+     210
+    ],
+    "behavior": [
+     522,
+     132
+    ],
+    "neighbor": [
+     228,
+     6
+    ],
+    "favor": [
+     57,
+     5
+    ],
+    "gray": [
+     833,
+     191
+    ],
+    "center": [
+     2425,
+     30
+    ],
+    "normaliz": [
+     777,
+     5
+    ],
+    "optimiz": [
+     145,
+     6
+    ],
+    "initializ": [
+     236,
+     14
+    ],
+    "recogniz": [
+     55,
+     9
+    ],
+    "organiz": [
+     83,
+     1
+    ],
+    "analyz": [
+     51,
+     12
+    ],
+    "labeled": [
+     103,
+     43
+    ],
+    "modeling": [
+     2,
+     0
+    ]
+   }
+  },
+  {
+   "name": "JAX",
+   "repository": "jax-ml/jax",
+   "commit": "ab8adabb5f",
+   "date": "2027-01-02",
+   "files": 2056,
+   "american": 7262,
+   "british": 41,
+   "words": {
+    "color": [
+     1813,
+     0
+    ],
+    "behavior": [
+     641,
+     5
+    ],
+    "neighbor": [
+     456,
+     4
+    ],
+    "favor": [
+     54,
+     0
+    ],
+    "gray": [
+     47,
+     16
+    ],
+    "center": [
+     278,
+     0
+    ],
+    "normaliz": [
+     665,
+     4
+    ],
+    "optimiz": [
+     1713,
+     6
+    ],
+    "initializ": [
+     1398,
+     3
+    ],
+    "recogniz": [
+     99,
+     0
+    ],
+    "organiz": [
+     16,
+     1
+    ],
+    "analyz": [
+     69,
+     0
+    ],
+    "labeled": [
+     6,
+     1
+    ],
+    "modeling": [
+     7,
+     1
+    ]
+   }
+  },
+  {
+   "name": "Array API standard",
+   "repository": "data-apis/array-api",
+   "commit": "d024bf4b20",
+   "date": "2026-12-30",
+   "files": 413,
+   "american": 1073,
+   "british": 32,
+   "words": {
+    "color": [
+     7,
+     0
+    ],
+    "behavior": [
+     625,
+     32
+    ],
+    "neighbor": [
+     0,
+     0
+    ],
+    "favor": [
+     0,
+     0
+    ],
+    "gray": [
+     0,
+     0
+    ],
+    "center": [
+     69,
+     0
+    ],
+    "normaliz": [
+     252,
+     0
+    ],
+    "optimiz": [
+     18,
+     0
+    ],
+    "initializ": [
+     30,
+     0
+    ],
+    "recogniz": [
+     19,
+     0
+    ],
+    "organiz": [
+     25,
+     0
+    ],
+    "analyz": [
+     18,
+     0
+    ],
+    "labeled": [
+     0,
+     0
+    ],
+    "modeling": [
+     10,
+     0
+    ]
+   }
+  },
+  {
+   "name": "Arraymancer",
+   "repository": "mratsim/Arraymancer",
+   "commit": "544515d3f6",
+   "date": "2026-11-01",
+   "files": 384,
+   "american": 533,
+   "british": 43,
+   "words": {
+    "color": [
+     49,
+     3
+    ],
+    "behavior": [
+     14,
+     1
+    ],
+    "neighbor": [
+     48,
+     0
+    ],
+    "favor": [
+     2,
+     1
+    ],
+    "gray": [
+     5,
+     5
+    ],
+    "center": [
+     69,
+     0
+    ],
+    "normaliz": [
+     59,
+     1
+    ],
+    "optimiz": [
+     179,
+     8
+    ],
+    "initializ": [
+     106,
+     24
+    ],
+    "recogniz": [
+     0,
+     0
+    ],
+    "organiz": [
+     2,
+     0
+    ],
+    "analyz": [
+     0,
+     0
+    ],
+    "labeled": [
+     0,
+     0
+    ],
+    "modeling": [
+     0,
+     0
+    ]
+   },
+   "elsewhere": {
+    "paths": [
+     "examples/ex06_pride_and_prejudice.txt",
+     "examples/ex06_shakespeare_input.txt"
+    ],
+    "files": 2,
+    "american": 11,
+    "british": 339,
+    "words": {
+     "color": [
+      0,
+      50
+     ],
+     "behavior": [
+      7,
+      55
+     ],
+     "neighbor": [
+      0,
+      74
+     ],
+     "favor": [
+      0,
+      101
+     ],
+     "gray": [
+      2,
+      55
+     ],
+     "center": [
+      0,
+      4
+     ],
+     "normaliz": [
+      0,
+      0
+     ],
+     "optimiz": [
+      0,
+      0
+     ],
+     "initializ": [
+      0,
+      0
+     ],
+     "recogniz": [
+      2,
+      0
+     ],
+     "organiz": [
+      0,
+      0
+     ],
+     "analyz": [
+      0,
+      0
+     ],
+     "labeled": [
+      0,
+      0
+     ],
+     "modeling": [
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Nim",
+   "repository": "nim-lang/Nim",
+   "commit": "9a4d038eb8",
+   "date": "2027-01-02",
+   "files": 5024,
+   "american": 4392,
+   "british": 295,
+   "words": {
+    "color": [
+     2137,
+     6
+    ],
+    "behavior": [
+     202,
+     93
+    ],
+    "neighbor": [
+     28,
+     4
+    ],
+    "favor": [
+     30,
+     5
+    ],
+    "gray": [
+     103,
+     31
+    ],
+    "center": [
+     158,
+     30
+    ],
+    "normaliz": [
+     458,
+     1
+    ],
+    "optimiz": [
+     294,
+     5
+    ],
+    "initializ": [
+     910,
+     23
+    ],
+    "recogniz": [
+     43,
+     5
+    ],
+    "organiz": [
+     5,
+     0
+    ],
+    "analyz": [
+     14,
+     89
+    ],
+    "labeled": [
+     7,
+     1
+    ],
+    "modeling": [
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "name": "ggplot2",
+   "repository": "tidyverse/ggplot2",
+   "commit": "58993d85ff",
+   "date": "2026-12-04",
+   "files": 1079,
+   "american": 1045,
+   "british": 3899,
+   "words": {
+    "color": [
+     623,
+     3371
+    ],
+    "behavior": [
+     30,
+     106
+    ],
+    "neighbor": [
+     0,
+     1
+    ],
+    "favor": [
+     3,
+     26
+    ],
+    "gray": [
+     61,
+     330
+    ],
+    "center": [
+     294,
+     4
+    ],
+    "normaliz": [
+     13,
+     6
+    ],
+    "optimiz": [
+     1,
+     2
+    ],
+    "initializ": [
+     5,
+     14
+    ],
+    "recogniz": [
+     7,
+     9
+    ],
+    "organiz": [
+     0,
+     4
+    ],
+    "analyz": [
+     0,
+     4
+    ],
+    "labeled": [
+     8,
+     13
+    ],
+    "modeling": [
+     0,
+     9
+    ]
+   }
+  },
+  {
+   "name": "colour",
+   "repository": "colour-science/colour",
+   "commit": "4546527c9c",
+   "date": "2027-01-02",
+   "files": 877,
+   "american": 4027,
+   "british": 27153,
+   "words": {
+    "color": [
+     3337,
+     25794
+    ],
+    "behavior": [
+     19,
+     79
+    ],
+    "neighbor": [
+     5,
+     92
+    ],
+    "favor": [
+     0,
+     9
+    ],
+    "gray": [
+     68,
+     84
+    ],
+    "center": [
+     313,
+     31
+    ],
+    "normaliz": [
+     70,
+     702
+    ],
+    "optimiz": [
+     75,
+     261
+    ],
+    "initializ": [
+     3,
+     98
+    ],
+    "recogniz": [
+     0,
+     0
+    ],
+    "organiz": [
+     119,
+     1
+    ],
+    "analyz": [
+     7,
+     2
+    ],
+    "labeled": [
+     0,
+     0
+    ],
+    "modeling": [
+     11,
+     0
+    ]
+   }
+  }
+ ],
+ "narry": [
+  {
+   "name": "v0.3.2",
+   "files": 3038,
+   "american": 1252,
+   "british": 3683,
+   "words": {
+    "color": [
+     764,
+     1544
+    ],
+    "behavior": [
+     10,
+     16
+    ],
+    "neighbor": [
+     61,
+     489
+    ],
+    "favor": [
+     1,
+     9
+    ],
+    "gray": [
+     16,
+     300
+    ],
+    "center": [
+     96,
+     249
+    ],
+    "normaliz": [
+     83,
+     0
+    ],
+    "optimiz": [
+     179,
+     984
+    ],
+    "initializ": [
+     14,
+     8
+    ],
+    "recogniz": [
+     5,
+     40
+    ],
+    "organiz": [
+     1,
+     10
+    ],
+    "analyz": [
+     7,
+     1
+    ],
+    "labeled": [
+     5,
+     31
+    ],
+    "modeling": [
+     10,
+     2
+    ]
+   }
+  },
+  {
+   "name": "v0.3.3",
+   "files": 3052,
+   "american": 4581,
+   "british": 516,
+   "words": {
+    "color": [
+     2335,
+     34
+    ],
+    "behavior": [
+     27,
+     1
+    ],
+    "neighbor": [
+     557,
+     4
+    ],
+    "favor": [
+     11,
+     1
+    ],
+    "gray": [
+     341,
+     19
+    ],
+    "center": [
+     350,
+     3
+    ],
+    "normaliz": [
+     83,
+     0
+    ],
+    "optimiz": [
+     740,
+     441
+    ],
+    "initializ": [
+     20,
+     3
+    ],
+    "recogniz": [
+     46,
+     0
+    ],
+    "organiz": [
+     11,
+     0
+    ],
+    "analyz": [
+     12,
+     4
+    ],
+    "labeled": [
+     37,
+     2
+    ],
+    "modeling": [
+     11,
+     4
+    ]
+   }
+  }
+ ]
+}

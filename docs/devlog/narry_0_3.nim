@@ -1,9 +1,10 @@
 ## devlog: 28 Dec 2026 03:08 release.3 | narry 0.3: the complete library | What happened in the day and a half after 0.2: the whole standard, one version for Nim and for Python, a GPU, functions of your own, and a snow globe to shake.
 ## kind: release
-import std/[algorithm, json, math, os, strformat, strutils]
+import std/[algorithm, json, math, os, sequtils, strformat, strutils]
 import nimib
 import ../blocks, ../benchmarks
 import narry except round, sort
+import tabelline, tabelline/nimib
 import narry/[draw, picture]
 
 nbInit
@@ -15,6 +16,20 @@ nb.builtWith("docs/devlog/data/what_is_the_sound_of_snow/snow.nim", "The steps, 
 let release = parseFile(docsDir / "devlog" / "data" / "narry_0_3" / "at_release.json")
   ## what was true of 0.3.0, counted on its tree: a dated post does not follow the library
 let before = release["before"]
+
+# the words in American and in British spelling, for 0.3.3: counted by spelling.py
+let spelling = parseFile(docsDir / "devlog" / "data" / "narry_0_3" / "spelling.json")
+func american(row: JsonNode; more = %*{"american": 0, "british": 0}): float =
+  let n = row["american"].getFloat + more["american"].getFloat
+  n / (n + row["british"].getFloat + more["british"].getFloat)
+type Spelled = object
+  name, american, british, share: string
+let counted = spelling["libraries"].getElems.sortedByIt(-it.american)
+let spellings = counted.mapIt(Spelled(name: it["name"].getStr, american: insertSep($it["american"].getInt, ','), british: insertSep($it["british"].getInt, ','),
+                                      share: wholeNumber(100 * it.american) & "%"))
+let inAmerican = counted.countIt(it.american > 0.9)
+doAssert counted.len == 12 and inAmerican == 10 and counted[10 .. 11].mapIt(it["name"].getStr) == ["ggplot2", "colour"]
+let withBooks = (let a = counted.filterIt(it["name"].getStr == "Arraymancer")[0]; a.american(a["elsewhere"]))
 let (done, wanted) = (release["done"].getInt, release["wanted"].getInt)
 const speeds = docsDir / "devlog" / "data" / "how_fast_is_narry"
 let (cloud, mac) = (readBench(speeds / "whole_cloud.json"), readBench(speeds / "whole_mac.json"))
@@ -58,7 +73,7 @@ The whole list is in the [changelog](https://github.com/pietroppeter/narry/blob/
 
 nbToc("Contents", true)
 
-nbText: """
+nbText: &"""
 ## 0.3.3, five days later: American spelling
 
 This page is about 0.3.0. Three small releases came after it, and the newest is first. A program written for 0.3.0 needs no edit for any of them:
@@ -73,15 +88,31 @@ uv add narry
 
 If nimble installed an older version for you, ask for the new one by its number: `nimble install narry@0.3.3`. nimble keeps what it downloaded before, so without the number it can give you the old one again. It did so when we tried, with nimble 0.28.1.
 
-In 0.3.3 narry is written in American spelling: *color*, *neighbor*, *gray*. A few names that a program types change with it:
+In 0.3.3 narry is written in American spelling: *color*, *neighbor*, *gray*. A few names that a program types change with it. `narry/picture`, a module that saves an array as a picture, has an argument and a list of colors. `narry/draw`, a module that draws an array as a diagram, has two ways to color it:
 
 | in | before | from 0.3.3 | does the old one still work? |
 |---|---|---|---|
 | `narry/picture` | `colours = ...` | `colors = ...` | no: change the word |
-| `narry/picture` | `greys` | `grays` | yes, and Nim 2 says the new one |
-| `narry/draw` | `lkGrey`, `lkColour` | `lkGray`, `lkColor` | yes, and Nim 2 says the new one |
+| `narry/picture` | `greys` | `grays` | yes |
+| `narry/draw` | `lkGrey`, `lkColour` | `lkGray`, `lkColor` | yes |
 
-`narry/picture` was one day old, so the one edit concerns only who already used 0.3.2. For Python nothing changes.
+When a program uses an old name that still works, the Nim 2 compiler warns and gives the new one. `narry/picture` came with 0.3.2, one day earlier. So the one edit, `colours` to `colors`, concerns only programs written for 0.3.2. For Python nothing changes.
+
+Pietro, whose project narry is, chose American spelling because it is more international, and asked whether other libraries use it too. Most do. We counted {spelling["words"].len} words that are spelled in two ways, such as *color*, *behavior* and *optimize*, in the code, the comments and the documentation of twelve open source projects, most of them libraries for Python. In ten of the twelve, the American spelling is used more than 90% of the time:
+"""
+
+block:
+  let t = tabella(spellings):
+    tabHeader "How often each spelling is written", "Share is the American part, in percent. Counted on 2 January 2027"
+    colsLabel {"name": "", "american": "American", "british": "British", "share": "Share"}
+    colsAlign alRight, cols("american", "british", "share")
+    optCssTheme()
+  nbTable t
+
+nbText: &"""
+The two British ones are [ggplot2](https://ggplot2.tidyverse.org), which draws charts in the language R and accepts `color` and `colour`, and [colour](https://www.colour-science.org), a Python package for the science of color, which has the British word in its name.
+
+It is a rough count: a script looks for the words in every text file, also inside names such as `NearestNeighbors`. Our first count found only {wholeNumber(100 * withBooks)}% of American words in Arraymancer, an array library for Nim. The reason was *Pride and Prejudice* and a file of Shakespeare's plays, which are in its repository because one of its examples trains a small language model on them. The table leaves them out, and also the code of HiGHS, a solver by other authors that SciPy carries with it.
 
 ## 0.3.2, four days later: an array saved as a picture
 

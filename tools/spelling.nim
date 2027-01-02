@@ -36,6 +36,7 @@ const
     "docs/assets/katex/",                         # somebody else's
     "docs/devlog/data/telling_the_forum/draft.txt",  # Pietro's text for the forum
     "docs/devlog/data/array_libraries_in_javascript/npm.json",  # packages, as their authors describe them
+    "docs/devlog/data/narry_0_3/spelling.",       # they count the two spellings
     ".patch", ".diff"]                            # they apply to an old commit, letter by letter
   kept = [              # texts that stay, wherever they are
     "an_optimiser_beside_scipys", "an-optimiser-beside-scipys", "how_an_optimiser_stops", "how-an-optimiser-stops",  # addresses of posts
@@ -48,6 +49,7 @@ const
     "Squaring the Disc", "Squaring the disc", "Modelling the evolution", "compact disc",  # titles of papers, and how it is written everywhere
     "lkGrey* {", "lkColour* {", "greys* {", "greys == grays", "lkGrey == lkGray", "lkColour == lkColor",       # the names before 0.3.3, which still work
     "`colours`", "`colours =", "`greys`", "`lkGrey`", "`lkColour`",  # the same in the changelog and in the post on 0.3
+    "`color` and `colour`", "[colour](https", "\"ggplot2\", \"colour\"", "ggplot2 and colour are British",  # the post on 0.3 again, which counts them
     "COLORS_BEFORE = {\"grey\"", "before.pop(\"colours\"",  # the same in the page Playground
     "const spelledBefore = {\"color\": \"colour\", \"gray\": \"grey\", \"neighbor\": \"neighbour\", \"learned\": \"learnt\", \"optimizer\": \"optimiser\", \"math\": \"maths\", \"license\": \"licence\"}",                     # the addresses of sections before they were respelled
     "RNG, optimised by", "consensus amongst",                         # quoted
