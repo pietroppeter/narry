@@ -4,14 +4,15 @@
 ##
 ## Out go the header, the contents, the footer with the notebook, and the inside of drawings and closed folds, where a line says that
 ## there is one. A paragraph, a heading, a row of a table or a line of code is a line.
-import std/[os, strutils]
+import std/strutils
+when isMainModule: import std/os
 
 const
   leftOut = ["script", "style", "head", "header", "footer", "nav", "svg", "button", "template"]
   startsLine = ["p", "h1", "h2", "h3", "h4", "li", "tr", "pre", "div", "figure", "figcaption", "blockquote", "section", "summary", "br", "table"]
   letters = {"&lt;": "<", "&gt;": ">", "&quot;": "\"", "&#39;": "'", "&nbsp;": " ", "&amp;": "&"}   # the ampersand last
 
-proc afterElement(html, name: string, start: int): int =
+proc afterElement*(html, name: string, start: int): int =
   ## Where the text goes on after the element whose first tag is at `start`, with the ones of the same name inside it.
   var (depth, at) = (0, start)
   while at < html.len:

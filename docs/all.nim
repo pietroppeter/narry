@@ -23,3 +23,4 @@ macro importPosts(): untyped =
     result.add newTree(nnkImportStmt, newLit(name))
 
 importPosts()
+import search   # not a page: the index of the search, read from all the pages above, so it comes last

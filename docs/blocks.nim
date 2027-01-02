@@ -183,6 +183,20 @@ func addHeadingIds(html: string, numbered = false): string =
       i = b + close.len
     res.add result[i .. ^1]
     result = res
+  # a name of the Reference, a heading of the fourth level: `narry-functions.add`, with the address of the section it is in. It is in no contents
+  const (open, close, section) = ("<h4>", "</h4>", "<h2 class=\"numbered\" id=\"")
+  var at = result.find(open)
+  while at >= 0:
+    let name = unescapeHtml(stripInline(result[at + open.len ..< result.find(close, at)]))
+    let module = result.rfind(section, last = at)
+    var id = if module < 0: "" else: result[module + section.len ..< result.find('"', module + section.len)] & "."
+    for c in name:
+      if c in Letters + Digits: id.add c
+      else: id.add toHex(ord(c), 2)   # an operator: `+` is 2B
+    let named = "<h4 id=\"" & id & "\">"
+    result = result[0 ..< at] & named & result[at + open.len ..< result.find(close, at)] &
+      "<a class=\"here\" href=\"#" & id & "\" aria-label=\"Copy the link to this name\" title=\"Copy the link to this name\"></a>" & result[result.find(close, at) .. ^1]
+    at = result.find(open, at + named.len)
 
 # --------------------------------------------------------------------------------- highlighting
 
@@ -754,10 +768,11 @@ proc compileJs*(nimFile: string): string =
     doAssert code == 0, "nbAppScript: nim js failed on " & nimFile & "\n" & output
   result = readFile(jsOf(nimFile))
 
-proc compileAllJs*(docs: string) =
-  ## Compiles the program of every `nbAppScript "..."` under `docs` at once, one for each core, before the pages ask for them one
+proc compileAllJs*(docs: string; also: openArray[string] = []) =
+  ## Compiles the program of every `nbAppScript "..."` under `docs`, and the ones of `also`, at once, one for each core, before the pages ask for them one
   ## at a time. One that fails is left to its page, which compiles it again and says what is wrong.
   var programs: seq[string]
+  for name in also: programs.add normalizedPath(docs / name)
   for page in walkDirRec(docs):
     if not page.endsWith(".nim"): continue
     for line in lines(page):
@@ -1454,13 +1469,54 @@ const bodyScript = """<script>
 })();
 </script>"""
 
+const searchSource = staticRead("search_app.nim") & staticRead("search_words.nim")
+
+const searchScript = """<script>
+(function () {
+  // The search of the site. This small part is on every page: the button, the key / and the empty window. What searches
+  // (docs/search_app.nim) and the index are asked for when the window is first opened. The field has to be there and take the cursor
+  // at once: an iPhone shows its keyboard only for a field that is chosen while the finger's press is being answered.
+  var button = document.querySelector('button.tool.search'), sheet;
+  if (!button || !window.HTMLDialogElement) return;
+  function open() {
+    if (!sheet) {
+      sheet = document.createElement('dialog');
+      sheet.className = 'search-sheet';
+      sheet.setAttribute('aria-label', 'Search the site');
+      sheet.innerHTML = '<div class="search-line"><input class="app-name" type="search" placeholder="svd, strides, a snowflake…" aria-label="Words to search for" ' +
+        'autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">' +
+        '<button type="button" class="search-close" aria-label="Close the search">×</button></div>' +
+        '<div class="search-found" data-site="' + button.dataset.search.split('assets/')[0] + '"><p class="search-said" role="status">The index is on its way…</p></div>';
+      document.body.appendChild(sheet);
+      sheet.querySelector('.search-close').addEventListener('click', function () { sheet.close(); });
+      sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });   // outside the window
+      var s = document.createElement('script');
+      s.src = button.dataset.search;
+      s.onerror = function () { sheet.querySelector('.search-said').textContent = 'The search did not load. Are you online?'; };
+      document.body.appendChild(s);
+    }
+    if (!sheet.open) sheet.showModal();
+    sheet.querySelector('input').focus();
+    sheet.querySelector('input').select();
+  }
+  button.hidden = false;
+  button.addEventListener('click', open);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+    e.preventDefault();
+    open();
+  });
+})();
+</script>"""
+
 func pageText(blk: JsonNode, nb: Nb): string =
   wrapTables(highlightFences(swatchCodes(addHeadingIds(markdownToHtml(blk{"text"}.getStr), nb.doc.context{"numbered"}.getBool))))
 
 func pageHeader(blk: JsonNode, nb: Nb): string =
   ## One line, always in sight: the mark and the name, a link home on every page but home; the part of the site,
   ## a link to its page when the page is inside it (a post); then an icon each for the contents, on a page that has them,
-  ## Bubble Star (its script finds the button), the light or the dark mode, and GitHub.
+  ## the search of the site (`searchScript`), Bubble Star (its script finds the button), the light or the dark mode, and GitHub.
   let c = nb.doc.context
   func linked(class, href, inner: string): string =
     if href.len > 0: &"""<a class="{class}" href="{href}">{inner}</a>"""
@@ -1471,6 +1527,8 @@ func pageHeader(blk: JsonNode, nb: Nb): string =
     (if section.len > 0: linked("section", c{"section_href"}.getStr, esc(section)) else: "") &
     "<span class=\"grow\"></span>" &
     (if c{"toc"}.getBool: """<a class="tool contents" href="#contents" title="Contents" aria-label="Contents"></a>""" else: "") &
+    (if singleFile: "" else: """<button type="button" class="tool search" title="Search the site" aria-label="Search the site" data-search="""" &
+      esc(c{"search_script"}.getStr) & """" hidden></button>""") &
     (if c{"review"}.getBool: """<button type="button" class="tool review" data-bubble-star hidden></button>""" else: "") &
     """<button type="button" class="tool look" hidden></button>""" &
     &"""<a class="tool repo" href="{repoUrl}" title="GitHub" aria-label="The repository on GitHub"></a></nav>""" &
@@ -1480,6 +1538,7 @@ newNbBlock(NbBarIcons):
   toHtml:
     const icons = [
       ("contents", "Contents", "goes to the contents of the page. A page without contents does not have it."),
+      ("search", "Search", "finds a post, a page, a decision or a name of the Reference by a few letters. The key / opens it too."),
       ("review", "Bubble Star", "opens a review of the page, to comment on it, and closes it. It is purple while the review is open."),
       ("look", "Moon or sun", "changes to the dark mode, or back to the light one."),
       ("repo", "GitHub", "leads to the repository.")]
@@ -1489,7 +1548,7 @@ newNbBlock(NbBarIcons):
     &"""<ul class="bar-icons">{items}</ul>"""
 
 template nbBarIcons*() =
-  ## The four icons of the bar at the top of every page (`pageHeader`), each with what it does.
+  ## The icons of the bar at the top of every page (`pageHeader`), each with what it does.
   nb.add newNbBarIcons()
 
 # ------------------------------------------------------------------------------------ built with
@@ -1652,7 +1711,7 @@ func pageFooter(blk: JsonNode, nb: Nb): string =
     (if highlighted.len == 0: "" else:
       """<details class="fold source"><summary>Show the nimib source of this page</summary>""" &
       """<pre><code class="nohighlight nim hljs">""" & highlighted & "</code></pre></details>") &
-    "</footer>" & bodyScript
+    "</footer>" & bodyScript & (if singleFile: "" else: searchScript)
 
 func emptyPartial(blk: JsonNode, nb: Nb): string = ""
 
@@ -1715,6 +1774,8 @@ proc usePage*(nb: var Nb, section = "", title = "", description = "",
   for (key, value) in [("section", section), ("section_href", sectionHref), ("home_href", homeHref)]:
     nb.doc.context[key] = %value
   nb.doc.context["visitors_href"] = %relativePath(docsDir / "visitors", absolutePath(nb.doc.filename.string).parentDir).replace('\\', '/')
+  # the program of the search: written by docs/search.nim, and its address changes when its source does
+  nb.doc.context["search_script"] = %assetHref("apps/search.js", nb.doc.filename.string, searchSource)
   nb.doc.context["twin_href"] = %markdown
   nb.doc.context["review"] = %review
   nb.doc.context["numbered"] = %true   # every section of every page has its number: Roadmap, section 2.1

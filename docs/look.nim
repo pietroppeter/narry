@@ -510,7 +510,7 @@ nbText: """
 ### The bar at the top
 
 It is one line, on a phone too. First comes the name, which leads to the home page, then the part of the site: *Home*, *The look*, *Devlog*. On a post, *Devlog* is a link to the list of posts.
-A screenshot of any page therefore shows where it was taken. Four icons follow:
+A screenshot of any page therefore shows where it was taken. Five icons follow:
 """
 
 nbBarIcons
