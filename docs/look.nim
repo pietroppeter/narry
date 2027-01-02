@@ -381,7 +381,7 @@ nbFigure("Four numbers, without the code.", code = false):
   draw(arange(4))
 
 nbText: """
-An array with more numbers than one can read is a picture, with a pixel for each (`nbPicture`, which also takes the width on the page).
+An array with more numbers than one can read is a picture, with a pixel for each (`nbPicture`, which also takes the width on the page). The last line of its code is a call of `picture`, from narry's module [`narry/picture`](../api/#narry-picture), which can also save an array as a file.
 """
 nbPicture("Waves, in 120 by 240 numbers.", 480):
   let x = linspace(0.0, 20.0, 240)

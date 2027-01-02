@@ -79,7 +79,7 @@ If nimble installed an older version for you, ask for the new one by its number:
 - **`meshgrid(x, y)` compiles**, as it is typed in NumPy. The list, `meshgrid([x, y])`, works as before.
 - **The installed package has a README**, with links to the user guide and to the guide for agents.
 
-Here are two ripples that meet, in an array of 160 by 320 numbers:
+Here are two ripples that meet, in an array of 160 by 320 numbers. The picture is made by `picture`, from the new module, which a program brings in with `import narry/picture`. The user guide says [how to use it](../../guide/#looking-at-an-array):
 """
 
 nbPicture("The height of the water at each point: dark purple is the lowest, yellow the highest. `savePicture(\"ripples.png\", height)` would save the same picture as a file.", 480):
