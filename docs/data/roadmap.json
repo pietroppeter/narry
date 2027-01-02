@@ -2237,7 +2237,8 @@
           "done_when": "0.3.3 installs with nimble and with uv, lengi finds nothing, and the pages Effort and Weight have its row.",
           "status": "started",
           "owner": "Switch narry to American spelling",
-          "post": "narry-0-3"
+          "post": "narry-0-3",
+          "pr": 538
         }
       ]
     },
