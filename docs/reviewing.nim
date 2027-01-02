@@ -46,6 +46,7 @@ Press *Got it*, and the bar stays at the bottom of the screen. From left to righ
 - **Note** starts a comment on the whole page. When you have selected some words its name is **Comment ✓**, and the comment is about them.
 - **Talk** listens to you, until you press **Stop**.
 - **A number** says how many comments you have. Press it to read them again, change them or delete them.
+- **3 comments in open issues**, on a line of its own, counts what others said about this page. The line is there only when somebody did.
 - **Export** and **Send** appear when there is something to send.
 - **Clear** appears after one of those two. It deletes your comments from the page.
 
@@ -72,6 +73,12 @@ Press **Talk** in the bar, allow the microphone, and say what you think while yo
 
 *Talk* needs a browser with speech recognition, such as Safari or Chrome. In any other the page tells you so when you press the button.
 
+## Read what others said
+
+When words have a dashed line under them, somebody commented on them, and the comment is in an issue that is still open on GitHub. Tap the words, or the line in the bar that counts these comments, to read it. The box says who wrote it and links to the issue, where anybody can answer. When the issue is closed, its comments leave the page.
+
+Anybody can open an issue. So a comment by a reader appears here after Pietro has given its issue the label `on-page`.
+
 ## Send it to us
 
 """
@@ -91,6 +98,7 @@ After *Send* or *Export* a button **Clear** appears in the bar. It deletes your 
 nbNote """
 - **Your comments stay in your browser** until you press *Send* or paste them somewhere. The page itself sends them to nobody, and they are still there when you come back in the same browser. [What this browser keeps](https://pietroppeter.github.io/bubble-star/kept/) lists those of every page, to read, copy or delete.
 - **Your voice may leave your device.** The browser turns it into words, and to do that it may send the sound to its maker: Apple for Safari, Google for Chrome.
+- **Your browser asks GitHub for the open issues** when you open a review, so GitHub sees your network address. What you write is not part of that request.
 - **An issue on GitHub is public**, with the name of your account in it. Read the text before you send it.
 """, nkWarning, "Who can see what you write"
 

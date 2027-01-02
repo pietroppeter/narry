@@ -1731,6 +1731,7 @@ proc usePage*(nb: var Nb, section = "", title = "", description = "",
     # storage; `oldPage` is the name before Bubble Star, so that what a reader wrote and never copied comes along
     nb.add newNbBubbleStar(script = bubbleStarTag(file, src = bubbleStarSrc, page = libraryName & "/" & page, oldPage = page,
       title = nb.doc.context["title"].getStr, library = library, help = reviewHelp(nb), send = "https://panpan.pietroppeter.xyz/send/narry/",
+      issues = "pietroppeter/narry",
       kept = "https://pietroppeter.github.io/bubble-star/kept/"))   # the same address as this site, so the same storage
 
 func longDate*(p: Post): string =
