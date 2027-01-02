@@ -2242,6 +2242,16 @@
           "owner": "Switch narry to American spelling",
           "post": "narry-0-3",
           "pr": 538
+        },
+        {
+          "id": "site-search",
+          "kind": "tooling",
+          "title": "Search on the site",
+          "gives": "Find a name of the Reference, a decision or a post by typing.",
+          "what": "Proposed by Docs that agents can read: what a Great Docs site gives a person and ours lacks. A reader finds a name of the Reference, a decision or a post by typing. The index is made when the site is built and is a local asset, and the code that searches is Nim compiled by nim js, as the interactive figures are. Started on 2 January 2027, when Pietro wanted to send a post to a forum and had no way to find it.",
+          "done_when": "Every page has the search, it finds a name of the Reference and a word of a post, it works at 390px in both modes, and no asset is remote.",
+          "status": "started",
+          "owner": "Add search to narry's site"
         }
       ]
     },
@@ -2393,23 +2403,6 @@
             "why": "A program for a small processor was 344 KB with every type of number, and 137 KB with only the one it used.",
             "good": "Smaller programs, for small devices and perhaps for web pages.",
             "bad": "It is one more compile option to test and explain, and a program that then meets a type it left out must fail with a clear message."
-          }
-        },
-        {
-          "id": "site-search",
-          "kind": "tooling",
-          "title": "Search on the site",
-          "gives": "Find a name of the Reference, a decision or a post by typing.",
-          "what": "Proposed by Docs that agents can read: what a Great Docs site gives a person and ours lacks. A reader finds a name of the Reference, a decision or a post by typing. The index is made when the site is built and is a local asset, and the code that searches is Nim compiled by nim js, as the interactive figures are.",
-          "done_when": "Every page has the search, it finds a name of the Reference and a word of a post, it works at 390px in both modes, and no asset is remote.",
-          "status": "planned",
-          "idea": {
-            "on": "2026-12-24",
-            "from": "The research [Docs that agents can read](../devlog/docs-for-agents/)",
-            "why": "It compared our site with the ones made by Great Docs, a tool for documentation, and search was one of the things that ours lacks.",
-            "good": "The site has many posts, decisions and functions, and today a reader finds one only by knowing where it is.",
-            "bad": "A search needs an index that every reader downloads. A search engine, or an agent that reads `llms.txt`, may be enough.",
-            "part": "site"
           }
         },
         {
