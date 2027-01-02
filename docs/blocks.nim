@@ -985,7 +985,7 @@ type PhaseTile* = object
   title*, gives*, href*: string
   status*: Status
   steps*: seq[tuple[kind: string, status: Status, post, title, gives, page: string]]
-    ## one for each step, in the order of the roadmap; the kind is its post's, `post` the post's slug or "",
+    ## one for each step, in the order of the roadmap; the kind is its post's, `post` the post's slug or "" (also when it is not written yet),
     ## `gives` what the step gives, in a line, or "", and `page` the page of the site it made in place of a post, or ""
   quests*: seq[tuple[status: Status, post, title, gives: string]]
     ## the side quests, counted apart: the ones that ran beside the phase and, in the phase under way, the ones that come next
@@ -1011,11 +1011,12 @@ newNbBlock(NbPhases):
         let link = if row.len > 0: &""" data-row="{esc(row)}"""" else: ""
         &"""<i class="{kind} {($status).replace(' ', '-')}"{link}></i>"""
       func rowOf(post: string): string = (if post in slugs: post else: "")
-      func aheadRow(row, kind, title, gives: string, status: Status): string =
-        ## What is not done yet: its square, its title and, pressed, what it will give.
+      func aheadRow(row, kind, title, gives: string, status: Status, post = ""): string =
+        ## What is not done yet: its square, its title and, pressed, what it will give, with the way to its post when that is written already.
+        let read = if post.len > 0: &""" <a href="{blk.devlog}{post}/">Read the post so far</a>""" else: ""
         let words = &"""<i class="{kind} {($status).replace(' ', '-')}"></i><span class="words"><span class="ref">{kind}</span> {inline(title)}</span>"""
         &"""<li class="ahead" data-row="{row}">""" & (
-          if gives.len > 0: &"""<details><summary>{words}</summary><p>{inline(gives)}</p></details></li>"""
+          if gives.len > 0: &"""<details><summary>{words}</summary><p>{inline(gives)}{read}</p></details></li>"""
           else: &"""<div class="row">{words}</div></li>""")
       var tiles, quests, pages, ahead = ""
       var done = 0
@@ -1023,10 +1024,10 @@ newNbBlock(NbPhases):
         if s.status == stDone: inc done
         else: waiting = true
         if s.kind notin met: met.add s.kind
-        if p.unfolds and s.status != stDone and not p.posts.anyIt(it.slug == s.post):   # a step under way may have its post already
+        if p.unfolds and s.status != stDone:   # a row of its own also when its post is written, so that as many rows are half full as `now` names
           let row = "step-" & $(i + 1)
           tiles.add tile(s.kind, s.status, row)
-          ahead.add aheadRow(row, s.kind, s.title, s.gives, s.status)
+          ahead.add aheadRow(row, s.kind, s.title, s.gives, s.status, s.post)
         elif p.unfolds and s.post.len == 0:   # done, and what it made is a page, not a post: a row too, or its tile has nowhere to go
           doAssert s.page.len > 0, "roadmap.json: the step \"" & s.title & "\" is done and has no `post`: give it one, or a `page`, the page of the site that it made (\"effort/\")"
           let row = "step-" & $(i + 1)

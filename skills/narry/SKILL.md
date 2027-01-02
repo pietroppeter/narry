@@ -163,7 +163,8 @@ and tested against SciPy and scikit-learn, are in [examples/](https://github.com
 
 - **Write Markdown in `nbText`**, and use nimib's own blocks. What you need twice becomes a block of yours (`newNbBlock`). `nbRawHtml` is the last resort.
 - **An array as a picture** goes in with `nbImage("data:image/png;base64," & encode(picture(a)), caption = "...")`: `picture` is in `narry/picture`, `encode` in `std/base64`. It needs no HTML and no file.
-- **Equations** need `nb.useLatex` after `nbInit`. Without it the page shows `$$` and the LaTeX as they are typed.
+  In a template around it, do not call a parameter `low`, `high`, `zoom` or `caption`: Nim puts the value in place of the name of the argument too, and says `identifier expected`. Call them `tlow`, `tcaption`.
+- **Equations** need `nb.useLatex` after `nbInit`. Without it the page shows `$$` and the LaTeX as they are typed. Markdown takes one backslash away before a sign: type `\\\\` for a new line of an equation, and `\\,` for a small space. Letters are safe (`\nabla`).
 
 ## What stops a program
 

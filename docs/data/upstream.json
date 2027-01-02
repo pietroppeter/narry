@@ -56,6 +56,10 @@
         {"title": "A way from nimib to its skill", "kind": "gap", "state": "noted",
          "what": "There is a [skill for agents that write nimib pages](https://github.com/pietroppeter/skills/tree/main/plugins/nimib/skills/nimib), and another on blocks in place of HTML. nimib's README does not name them, its site has no `llms.txt`, and the installed package has no Markdown file. None of those four agents found them. A short section of the README for coding agents, with the link and the command that installs the skill, would do.",
          "gives": "narry's own skill would not have to explain nimib.",
+         "here": ["skills/narry/SKILL.md"]},
+        {"title": "Equations that keep their backslashes", "kind": "fault", "state": "noted",
+         "what": "With `nb.useLatex`, `nbText` still reads an equation as Markdown, which takes away a backslash before a sign: `\\\\` becomes `\\` and `\\,` becomes a comma. So an equation on two lines (`aligned`) reaches KaTeX broken, and the page shows its LaTeX. A fresh agent published one that way on 2 January 2027. `nbText` could leave what is between `$$` as it is typed, or a block for an equation could do it.",
+         "gives": "An equation copied from a paper works, and narry's skill would not have to say how many backslashes to type.",
          "here": ["skills/narry/SKILL.md"]}
       ]
     },
