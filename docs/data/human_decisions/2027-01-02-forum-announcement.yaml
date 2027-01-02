@@ -1,0 +1,8 @@
+- at: 2027-01-02 10:31
+  phase: 7
+  about: framework
+  context: "The text of the announcement on the Nim forum could come from the draft that the agents had prepared."
+  decision: "He wrote it himself, had its English corrected and its links added, and posted it."
+  kind: steer
+  weight: own
+  source: chat
