@@ -988,6 +988,7 @@ tools/                  setup.sh, nimony.sh, nimonytest.sh, onelooptest.sh, link
   bigfiles.nim          fails on a file over 1 MB that bigfiles.txt does not name, with the reason, and on a film or a GIF
   media.nim             the files of narry-media: writes their list, docs/data/media.json; --check asks whether each is online
   asking.nim            what effort, releases and weigh share: starting a program, asking GitHub, moments in UTC
+  spelling.nim          finds British spellings, for CI; --update writes the American ones
   parts.nim             compares docs/data/parts.json with the code: every file in a part, every import allowed; reads the `did` of the posts
   calls.nim             three calls followed through the parts, for the page Architecture; --update writes docs/data/calls.json
   humandecisions.nim    reads the human decisions with yammy; --check checks every entry

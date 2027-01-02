@@ -6,6 +6,9 @@ site's Decisions page).
 
 ## Unreleased
 
+- **American spelling**, in the documentation, the messages and the names. In `narry/picture`, `colors = ...` is the argument with the list of colors, and `grays` the list from black to white. In `narry/draw` the two
+  looks are `lkGray` and `lkColor`. The old names of the list and of the looks still work, with a warning. A program that names the argument with the old spelling has to change it.
+
 ## 0.3.2 (1 January 2027)
 
 A small release: an array can be saved as a picture, and two things that stopped agents new to narry are mended. A program written for 0.3.1 needs no edit.

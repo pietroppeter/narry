@@ -443,6 +443,10 @@ jobs:
           nim r --hints:off tools/parts.nim
           nim r --hints:off --path:src tools/calls.nim
 
+      # American spelling (decision 0151), in every file (about twenty seconds, to compile and to read them)
+      - name: The spelling
+        run: nim r --hints:off tools/spelling.nim
+
       - name: No HTML, styles or colors in the pages
         run: nim r tools/drift.nim --fail --allow:docs/theme.nim --allow:docs/blocks.nim docs/
 
