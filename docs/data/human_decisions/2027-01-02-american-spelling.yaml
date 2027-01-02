@@ -27,3 +27,11 @@
   weight: ok
   asked: "Shall 0.3.3 be prepared now?"
   source: 9nhr1G3fufkeuf5CfwCknf
+- at: 2027-01-02 10:57
+  phase: 7
+  about: posts
+  context: "He had asked whether other libraries use American spelling, and a count of twelve answered. He wanted the table kept in a post, and a post of its own was being written."
+  decision: "The table goes in the part on 0.3.3 of the post on 0.3, not in a post of its own."
+  kind: steer
+  weight: own
+  source: KGTnj3DebihgTppTjuVpRC
