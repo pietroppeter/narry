@@ -1,0 +1,10 @@
+# A new page never gets an old style.
+- at: 2027-01-02 08:57
+  phase: 7
+  about: roadmap
+  context: "The fix was online since 31 December, but its step stayed open because its post was also to tell how pan-pan is set up. He asked why it needed pan-pan."
+  decision: "Two posts: a short one on the old style now, which closes the step, and the setup of pan-pan in its own step."
+  kind: steer
+  weight: ok
+  asked: true
+  source: AT3RhZqeKcuAbjks5BnKJK
