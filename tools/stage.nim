@@ -12,7 +12,7 @@ import std/[os, osproc, strutils, times, sequtils]
 const
   root = currentSourcePath().parentDir.parentDir
   framework = [
-    "docs/blocks.nim", "docs/highlighter.nim", "docs/theme.nim", "docs/site.nim", "docs/phases_app.nim",
+    "docs/blocks.nim", "docs/highlighter.nim", "docs/theme.nim", "docs/site.nim", "docs/phases_app.nim", "docs/search.nim", "docs/search_app.nim", "docs/search_words.nim",
     "docs/roadmap.nim", "docs/decisions.nim", "docs/human_decisions.nim", "docs/agents.nim", "docs/devlog/index.nim",
     "docs/look.nim", "docs/changelog.nim", "docs/changelog_app.nim", "docs/changes.nim", "docs/figures", "docs/playground/pyeditor.nim", "docs/playground/pyworker.nim",
     "docs/data/human_decisions/classes.yaml",

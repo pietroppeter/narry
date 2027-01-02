@@ -2,4 +2,4 @@
 ## waits for its own: 45 programs took 80 seconds one after the other, and take about 20 on four cores.
 import std/os
 import blocks
-compileAllJs(currentSourcePath().parentDir)
+compileAllJs(currentSourcePath().parentDir, also = ["search_app.nim"])

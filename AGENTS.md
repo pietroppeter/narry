@@ -1003,6 +1003,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   library.nim           whose site this is: name, address, the pin, and what the framework pages say about narry alone
   pages.nim             sitePages, the list of the living pages
   site.nim              the data the living pages share
+  search.nim            writes the index of the search from the built pages; search_app.nim is the search in the browser, search_words.nim what both share
   llms.nim              writes llms.txt, the Reference in Markdown and JSON, the coverage map in Markdown
   assets/katex/         KaTeX, for nbMath: its VERSION says where it comes from
   data/roadmap.json     the roadmap
@@ -1209,8 +1210,10 @@ nbSave
 - Every page shows its own notebook, folded in the footer, and the pin: `usePage` does it.
 - A figure's program is named on a line that starts with `nbAppScript "`: `docs/scripts.nim` finds it there and compiles them all at once, before the pages.
 - **The header is one line, on a phone too** (Pietro, 27 December 2026): the mark and the name (the way home), the part of the site (`section`, a word or
-  two, at most as long as *Nim 2 and Nimony*; the home page says *Home*, so that a screenshot shows where it was taken), then an icon each for the contents, Bubble Star, the light or dark mode and GitHub. It stays in sight while the page scrolls (Pietro, 31 December 2026), so
+  two, at most as long as *Nim 2 and Nimony*; the home page says *Home*, so that a screenshot shows where it was taken), then an icon each for the contents, the search, Bubble Star, the light or dark mode and GitHub. It stays in sight while the page scrolls (Pietro, 31 December 2026), so
   `scroll-padding-top` in `docs/theme.nim` keeps what a link leads to under it, and a title needs no way back to the contents. No page says that it is dated or kept up to date.
+- **The search of every page** (decision 0152) finds posts, living pages, decisions and names of the Reference. `docs/search.nim`, the last module of `docs/all.nim`, makes its index from the finished pages, so a new page, post or decision has nothing to do.
+  `docs/search_app.nim` is what runs in the browser. After a change to either: `nim r docs/search.nim`, then `node docs/devlog/data/a_search_for_every_page/browser.mjs docs` (half a minute, on the built pages).
 - **The page *The look*** (`docs/look.nim`; Pietro, 28 December 2026) shows the colors, the typefaces, every block and every part that figures share, each at work. A new block of `docs/blocks.nim` gets its
   place there in the same pull request, or the page does not build; so does a new shared part of figures.
 - **A figure takes its controls from `docs/figures/controls.nim`** and never draws its own: `slider` (with `marks`, the small buttons that hang from the values they name, and `steps` for − and +), `sliderLine` where there are several,

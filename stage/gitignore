@@ -6,6 +6,8 @@ nimcache*/
 docs/llms.txt
 docs/devlog/*/index.md
 docs/assets/site.css
+docs/assets/apps/
+docs/assets/search.json
 _site/
 # compiled binaries
 docs/all
