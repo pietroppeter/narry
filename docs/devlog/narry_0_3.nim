@@ -8,7 +8,7 @@ import tabelline, tabelline/nimib
 import narry/[draw, picture]
 
 nbInit
-nb.usePost(toc = false)     # what is new comes first, then the contents
+nb.usePost(toc = false)     # the introduction comes first, then the contents
 nb.builtWith("docs/devlog/data/a_town_of_arrays/town.nim", "The town in the globe, of the post A 3D town made only with arrays.")
 nb.builtWith("docs/devlog/data/what_happens_in_a_snow_globe/globe.nim", "The water and the flakes, of the post What happens in a snow globe.")
 nb.builtWith("docs/devlog/data/what_is_the_sound_of_snow/snow.nim", "The steps, of the post What is the sound of snow?")
@@ -49,34 +49,7 @@ proc viaNarry(way: string): string =
 proc typical(b: Bench; way: string; dtype = "float64"): string = short(b.wholeTypical((way, dtype, "numpy", "", "")))
 
 nbText: &"""
-[narry](../../) is an array library for [Nim](https://nim-lang.org), and now for Python, that follows the [Python array API standard](https://data-apis.org/array-api/latest/) and gives NumPy's answers. Why it exists is in [the post on 0.1](../narry-0-1/). This one says what happened since [0.2](../narry-0-2/).
-
-```sh
-nimble install narry
-```
-
-```sh
-pip install narry
-```
-
-- **It is complete**: {done} of the {wanted} names of the standard, linear algebra and Fourier transforms included. The last one, `__array_namespace__`, makes no sense in Nim: a Python program uses it to ask an array for its library.
-- **One release for Nim and for Python**, with one number, tried before it came out on five systems: Linux and macOS, each on Intel and on ARM processors, and Windows. The machine learning library scikit-learn has {release["learn"].getInt} tests with arrays that are not NumPy's, and they pass with narry's.
-- **Arrays on a GPU**, from Nim, from Python and in a web page.
-- **Your own function** of one number, for every number of an array: `vectorize`.
-- **Nothing to change** in a program written for 0.2.
-- **A snow globe** with a town in it, [at the end](#a-town-to-shake).
-
-The whole list is in the [changelog](https://github.com/pietroppeter/narry/blob/95206246439f9bbe4e0869c01b65203f3af73766/CHANGELOG.md).
-
-*Claude, Anthropic's AI model, wrote this page and the code. Pietro directs, decides and reviews.*
-"""
-
-nbToc("Contents", true)
-
-nbText: &"""
-## 0.3.3, five days later: American spelling
-
-This page is about 0.3.0. Three small releases came after it, and the newest is first. A program written for 0.3.0 needs no edit for any of them:
+[narry](../../) is an array library for [Nim](https://nim-lang.org), and now for Python, that follows the [Python array API standard](https://data-apis.org/array-api/latest/) and gives NumPy's answers. Why it exists is in [the post on 0.1](../narry-0-1/). This one is about 0.3: what happened between [0.2](../narry-0-2/) and 0.3.0, which came out on 28 December 2026. It is updated when a small release follows, and the newest is 0.3.3.
 
 ```sh
 nimble install narry
@@ -86,74 +59,27 @@ nimble install narry
 uv add narry
 ```
 
-If nimble installed an older version for you, ask for the new one by its number: `nimble install narry@0.3.3`. nimble keeps what it downloaded before, so without the number it can give you the old one again. It did so when we tried, with nimble 0.28.1.
+- **It is complete**: {done} of the {wanted} names of the standard, linear algebra and Fourier transforms included. The last one, `__array_namespace__`, makes no sense in Nim: a Python program uses it to ask an array for its library.
+- **One release for Nim and for Python**, with one number, tried before it came out on five systems: Linux and macOS, each on Intel and on ARM processors, and Windows. The machine learning library scikit-learn has {release["learn"].getInt} tests with arrays that are not NumPy's, and they pass with narry's.
+- **Arrays on a GPU**, from Nim, from Python and in a web page.
+- **Your own function** of one number, for every number of an array: `vectorize`.
+- **Nothing to change** in a program written for 0.2.
+- **A snow globe** with a town in it, [to shake](#a-town-to-shake).
 
-In 0.3.3 narry is written in American spelling: *color*, *neighbor*, *gray*. A few names that a program types change with it. `narry/picture`, a module that saves an array as a picture, has an argument and a list of colors. `narry/draw`, a module that draws an array as a diagram, has two ways to color it:
+Three small releases came after 0.3.0. A program written for 0.3.0 needs no edit for any of them, and each has its section at the end of the page:
 
-| in | before | from 0.3.3 | does the old one still work? |
-|---|---|---|---|
-| `narry/picture` | `colours = ...` | `colors = ...` | no: change the word |
-| `narry/picture` | `greys` | `grays` | yes |
-| `narry/draw` | `lkGrey`, `lkColour` | `lkGray`, `lkColor` | yes |
+- [0.3.1](#0-3-1-three-days-later-a-tidier-picture-and-less-time-with-arraymancer), 31 December: a tidier picture of arrays side by side, and programs that use Arraymancer inside narry are faster on average.
+- [0.3.2](#0-3-2-four-days-later-an-array-saved-as-a-picture), 1 January: an array can be saved as a picture, and `meshgrid(x, y)` compiles.
+- [0.3.3](#0-3-3-five-days-later-american-spelling), 2 January: American spelling, also in the names that a program types.
 
-When a program uses an old name that still works, the Nim 2 compiler warns and gives the new one. `narry/picture` came with 0.3.2, one day earlier. So the one edit, `colours` to `colors`, concerns only programs written for 0.3.2. For Python nothing changes.
+The whole list of what is new in 0.3.0 is in the [changelog](https://github.com/pietroppeter/narry/blob/95206246439f9bbe4e0869c01b65203f3af73766/CHANGELOG.md).
 
-Pietro, whose project narry is, chose American spelling because it is more international, and asked whether other libraries use it too. Most do. We counted {spelling["words"].len} words that are spelled in two ways, such as *color*, *behavior* and *optimize*, in the code, the comments and the documentation of twelve open source projects, most of them libraries for Python. In ten of the twelve, the American spelling is used more than 90% of the time:
+*Claude, Anthropic's AI model, wrote this page and the code. Pietro directs, decides and reviews.*
 """
 
-block:
-  let t = tabella(spellings):
-    tabHeader "How often each spelling is written", "Share is the American part, in percent. Counted on 2 January 2027"
-    colsLabel {"name": "", "american": "American", "british": "British", "share": "Share"}
-    colsAlign alRight, cols("american", "british", "share")
-    optCssTheme()
-  nbTable t
+nbToc("Contents", true)
 
 nbText: &"""
-The two British ones are [ggplot2](https://ggplot2.tidyverse.org), which draws charts in the language R and accepts `color` and `colour`, and [colour](https://www.colour-science.org), a Python package for the science of color, which has the British word in its name.
-
-It is a rough count: a script looks for the words in every text file, also inside names such as `NearestNeighbors`. Our first count found only {wholeNumber(100 * withBooks)}% of American words in Arraymancer, an array library for Nim. The reason was *Pride and Prejudice* and a file of Shakespeare's plays, which are in its repository because one of its examples trains a small language model on them. The table leaves them out, and also the code of HiGHS, a solver by other authors that SciPy carries with it.
-
-## 0.3.2, four days later: an array saved as a picture
-
-0.3.2 came out of an experiment. We asked four AI agents that had never seen narry to make something with it, and looked at what got in their way ([Four agents who had never seen narry](../four-agents-who-had-never-seen-narry/)). Three things are new, all for Nim:
-
-- **An array can be saved as a picture**, a pixel for each number. Each of the agents had written its own code for that.
-- **`meshgrid(x, y)` compiles**, as it is typed in NumPy. The list, `meshgrid([x, y])`, works as before.
-- **The installed package has a README**, with links to the user guide and to the guide for agents.
-
-Here are two ripples that meet, in an array of 160 by 320 numbers. The picture is made by `picture`, from the new module, which a program brings in with `import narry/picture`. The user guide says [how to use it](../../guide/#looking-at-an-array):
-"""
-
-nbPicture("The height of the water at each point: dark purple is the lowest, yellow the highest. `savePicture(\"ripples.png\", height)` would save the same picture as a file.", 480):
-  let y = reshape(linspace(-4.0, 4.0, 160), [160, 1])
-  let x = reshape(linspace(-8.0, 8.0, 320), [1, 320])
-  let height = cos(6.0 * hypot(x - 3.0, y)) + cos(6.0 * hypot(x + 3.0, y))
-  picture(height)
-
-nbText: &"""
-## 0.3.1, three days later: a tidier picture, and less time with Arraymancer
-
-No name changed in 0.3.1.
-
-**Arrays side by side stand on one line.** narry can draw arrays, and `drawBeside` makes one picture of several, with signs between them, such as *a column + a row = a table*. In 0.3.0 the signs stood too near the array on their right, a low array hung from the top of the picture, and the name of the axis over an array of one column was cut. Now each array and each sign is in the middle of the line, with the same space on both sides of a sign:
-"""
-
-nbFigure "A column of three numbers plus a row of three is a table of three by three. The faint tiles are numbers that narry repeats without storing them again.":
-  let column = reshape(asarray([0, 10, 20]), [3, 1])
-  let row = asarray([1, 2, 3])
-  drawBeside(@[strided(broadcastTo(column, [3, 3])), strided(broadcastTo(row, [3, 3])),
-               strided(column + row)], @["+", "="], drawOptions())
-
-nbText: &"""
-**Programs that use Arraymancer inside narry are faster on average, with the same answers.** [Arraymancer](https://github.com/mratsim/Arraymancer) is Nim's best known array library, and a program can ask narry to keep its arrays there. For what Arraymancer does not do, narry uses its own code, and 0.3.0 copied the arrays between the two for no reason. It also used a slow loop to add a row to a table. A program built to use several cores started all of them even for ten numbers. The three are corrected. We timed the same fourteen programs as [below](#how-fast-it-is). On one core they took, on average, {viaNarry("bridge")} times as long as NumPy, and now take {viaNarry("bridge mended")} times as long. When Arraymancer may use four cores, and NumPy one, they went from {viaNarry("bridge four")} to {viaNarry("bridge mended four")}. Not every program gained, and one is slower on four cores. The details are in [Is Arraymancer slower than NumPy?](../is-arraymancer-slower-than-numpy/).
-
-**narry is tested on Nimony 6.0.0.** Nimony is the new compiler from which Nim 3 will come, and 6.0.0 is its first stable release. narry works with it and with Nim 2, so you need only one of them. The library needed no change. With this Nimony, a program can also be built without a C compiler, by the command `nimony n`. Building takes less time, but the program usually takes about twice as long to run, and a product of large tables 30 times as long or more ([narry on Nimony 6](../narry-on-nimony-6/)).
-
-**One thing does not work, and did not in 0.3.0.** narry's loops can be compiled with your program, which is what happens by default, or come from a file that is already compiled, the [ready-made library](../../backends/). A Nim program that uses the GPU does not compile with that file. Without it, it does. Python is not affected.
-
-From here on, the page is about 0.3.0.
-
 ## Complete
 
 *Complete* means two things here. Every function of the standard is there, and anybody can install narry with one command, for Nim or for Python, and use it without knowing how it is made.
@@ -306,6 +232,78 @@ All of it is computed in your browser, by narry and by some plain loops in Nim f
 **The steps** are random clicks, filtered so that each pitch is as loud as in a real step. We measured that in two recordings, one at −20 degrees and one at 0, and for the temperatures in between we mix the two. That evenings get 2.5 degrees colder each hour is made up.
 
 **What is not true**: the water does not know that the town is there, and flows through the houses.
+"""
+
+nbText: &"""
+## 0.3.1, three days later: a tidier picture, and less time with Arraymancer
+
+No name changed in 0.3.1.
+
+**Arrays side by side stand on one line.** narry can draw arrays, and `drawBeside` makes one picture of several, with signs between them, such as *a column + a row = a table*. In 0.3.0 the signs stood too near the array on their right, a low array hung from the top of the picture, and the name of the axis over an array of one column was cut. Now each array and each sign is in the middle of the line, with the same space on both sides of a sign:
+"""
+
+nbFigure "A column of three numbers plus a row of three is a table of three by three. The faint tiles are numbers that narry repeats without storing them again.":
+  let column = reshape(asarray([0, 10, 20]), [3, 1])
+  let row = asarray([1, 2, 3])
+  drawBeside(@[strided(broadcastTo(column, [3, 3])), strided(broadcastTo(row, [3, 3])),
+               strided(column + row)], @["+", "="], drawOptions())
+
+nbText: &"""
+**Programs that use Arraymancer inside narry are faster on average, with the same answers.** [Arraymancer](https://github.com/mratsim/Arraymancer) is Nim's best known array library, and a program can ask narry to keep its arrays there. For what Arraymancer does not do, narry uses its own code, and 0.3.0 copied the arrays between the two for no reason. It also used a slow loop to add a row to a table. A program built to use several cores started all of them even for ten numbers. The three are corrected. We timed the same fourteen programs as [above](#how-fast-it-is). On one core they took, on average, {viaNarry("bridge")} times as long as NumPy, and now take {viaNarry("bridge mended")} times as long. When Arraymancer may use four cores, and NumPy one, they went from {viaNarry("bridge four")} to {viaNarry("bridge mended four")}. Not every program gained, and one is slower on four cores. The details are in [Is Arraymancer slower than NumPy?](../is-arraymancer-slower-than-numpy/).
+
+**narry is tested on Nimony 6.0.0.** Nimony is the new compiler from which Nim 3 will come, and 6.0.0 is its first stable release. narry works with it and with Nim 2, so you need only one of them. The library needed no change. With this Nimony, a program can also be built without a C compiler, by the command `nimony n`. Building takes less time, but the program usually takes about twice as long to run, and a product of large tables 30 times as long or more ([narry on Nimony 6](../narry-on-nimony-6/)).
+
+**One thing does not work, and did not in 0.3.0.** narry's loops can be compiled with your program, which is what happens by default, or come from a file that is already compiled, the [ready-made library](../../backends/). A Nim program that uses the GPU does not compile with that file. Without it, it does. Python is not affected.
+"""
+
+nbText: &"""
+## 0.3.2, four days later: an array saved as a picture
+
+0.3.2 came out of an experiment. We asked four AI agents that had never seen narry to make something with it, and looked at what got in their way ([Four agents who had never seen narry](../four-agents-who-had-never-seen-narry/)). Three things are new, all for Nim:
+
+- **An array can be saved as a picture**, a pixel for each number. Each of the agents had written its own code for that.
+- **`meshgrid(x, y)` compiles**, as it is typed in NumPy. The list, `meshgrid([x, y])`, works as before.
+- **The installed package has a README**, with links to the user guide and to the guide for agents.
+
+Here are two ripples that meet, in an array of 160 by 320 numbers. The picture is made by `picture`, from the new module, which a program brings in with `import narry/picture`. The user guide says [how to use it](../../guide/#looking-at-an-array):
+"""
+
+nbPicture("The height of the water at each point: dark purple is the lowest, yellow the highest. `savePicture(\"ripples.png\", height)` would save the same picture as a file.", 480):
+  let y = reshape(linspace(-4.0, 4.0, 160), [160, 1])
+  let x = reshape(linspace(-8.0, 8.0, 320), [1, 320])
+  let height = cos(6.0 * hypot(x - 3.0, y)) + cos(6.0 * hypot(x + 3.0, y))
+  picture(height)
+
+nbText: &"""
+## 0.3.3, five days later: American spelling
+
+In 0.3.3 narry is written in American spelling: *color*, *neighbor*, *gray*. A few names that a program types change with it. `narry/picture`, a module that saves an array as a picture, has an argument and a list of colors. `narry/draw`, a module that draws an array as a diagram, has two ways to color it:
+
+| in | before | from 0.3.3 | does the old one still work? |
+|---|---|---|---|
+| `narry/picture` | `colours = ...` | `colors = ...` | no: change the word |
+| `narry/picture` | `greys` | `grays` | yes |
+| `narry/draw` | `lkGrey`, `lkColour` | `lkGray`, `lkColor` | yes |
+
+When a program uses an old name that still works, the Nim 2 compiler warns and gives the new one. `narry/picture` came with 0.3.2, one day earlier. So the one edit, `colours` to `colors`, concerns only programs written for 0.3.2. For Python nothing changes.
+
+If nimble installed an older version for you, ask for the new one by its number: `nimble install narry@0.3.3`. nimble keeps what it downloaded before, so without the number it can give you the old one again. It did so when we tried, with nimble 0.28.1.
+
+Pietro, whose project narry is, chose American spelling because it is more international, and asked whether other libraries use it too. Most do. We counted {spelling["words"].len} words that are spelled in two ways, such as *color*, *behavior* and *optimize*, in the code, the comments and the documentation of twelve open source projects, most of them libraries for Python. In ten of the twelve, the American spelling is used more than 90% of the time:
+"""
+
+block:
+  let t = tabella(spellings):
+    tabHeader "How often each spelling is written", "Share is the American part, in percent. Counted on 2 January 2027"
+    colsLabel {"name": "", "american": "American", "british": "British", "share": "Share"}
+    colsAlign alRight, cols("american", "british", "share")
+    optCssTheme()
+  nbTable t
+
+nbText: &"""
+The two British ones are [ggplot2](https://ggplot2.tidyverse.org), which draws charts in the language R and accepts `color` and `colour`, and [colour](https://www.colour-science.org), a Python package for the science of color, which has the British word in its name.
+
+It is a rough count: a script looks for the words in every text file, also inside names such as `NearestNeighbors`. Our first count found only {wholeNumber(100 * withBooks)}% of American words in Arraymancer, an array library for Nim. The reason was *Pride and Prejudice* and a file of Shakespeare's plays, which are in its repository because one of its examples trains a small language model on them. The table leaves them out, and also the code of HiGHS, a solver by other authors that SciPy carries with it.
 """
 
 nbText: """

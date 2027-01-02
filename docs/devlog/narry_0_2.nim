@@ -34,7 +34,7 @@ Off by 0% would be the crystal itself. [How it works](#parts-and-waves)""")
 
 nbText: &"""
 [narry](../../) is an array library for [Nim](https://nim-lang.org) that follows the [Python array API standard](https://data-apis.org/array-api/latest/), so that the same functions, with NumPy's answers, are there on Nim 2, on Nimony (the new Nim compiler, still being built) and in a web page. What it is and why it exists is in
-[the post on 0.1](../narry-0-1/). This one says what happened since 0.1.2.
+[the post on 0.1](../narry-0-1/). This one is about 0.2: what happened between 0.1.2 and 0.2.0, which came out on 26 December 2026.
 
 ```sh
 nimble install narry
@@ -45,7 +45,11 @@ nimble install narry
 - **Faster matrix products**, for the same answers to the last bit.
 - **A new name.** nimarray is now narry.
 
-It is still an experiment, and names and syntax can still move. The whole list is in the [changelog](https://github.com/pietroppeter/narry/blob/02d7a6b91fd0594e83acca57fa616ad45abd33b1/CHANGELOG.md).
+It is still an experiment, and names and syntax can still move. One small release came after 0.2.0, and a program written for 0.2.0 needs no edit for it. It has its section at the end of the page:
+
+- [0.2.1](#0-2-1-a-day-later-python-and-a-gpu), 27 December: narry for Python, and arrays on a GPU.
+
+The whole list of what is new in 0.2.0 is in the [changelog](https://github.com/pietroppeter/narry/blob/02d7a6b91fd0594e83acca57fa616ad45abd33b1/CHANGELOG.md).
 
 *Claude, Anthropic's AI model, wrote this page and the code. Pietro directs, decides and reviews.*
 """
@@ -53,33 +57,6 @@ It is still an experiment, and names and syntax can still move. The whole list i
 nbToc("Contents", true)
 
 nbText: """
-## 0.2.1, a day later: Python and a GPU
-
-This page is about 0.2.0. The day after, 0.2.1 brought narry to Python, on Linux, macOS and Windows:
-
-```sh
-pip install narry
-```
-
-```python
-import narry as ny
-
-x = ny.asarray([[2.0, 1.0], [1.0, 3.0]])
-b = ny.asarray([4.0, 7.0])
-print(ny.linalg.solve(x, b))        # [1.0, 2.0]
-```
-
-The Python package has every name of the standard, takes arrays from NumPy and gives them back without a copy, and passes scikit-learn's own tests for array libraries other than NumPy ([narry in Python](../../in-python/), and [how it is made](../narry-in-python/)).
-
-For Nim, 0.2.1 has:
-
-- **A GPU as a backend**, for a program that asks, with numbers of 32 bits. A *backend* is the part of narry that holds the numbers and computes with them ([An array in a GPU's memory](../an-array-in-a-gpu/)).
-- **Memory shared with other libraries** through DLPack, an agreement that NumPy and PyTorch follow too. That makes 225 names of 226. The last one, `__array_namespace__`, makes no sense in Nim: a Python program uses it to ask an array for its library ([The last names](../the-last-names/)).
-- **Ready-made libraries**, for Linux, macOS and Windows: narry's CPU backend already compiled, for a program to link ([how](../../backends/)).
-- **Some answers corrected**, in rare cases such as the sign of a NaN: the [changelog](https://github.com/pietroppeter/narry/blob/main/CHANGELOG.md) lists them.
-
-A program written for 0.2.0 needs no change. From here on, the page is as it was for 0.2.0.
-
 ## Parts and waves
 
 The two largest boxes of 0.2 hold linear algebra and the Fourier transforms. Each has functions that do a similar thing: they take an array apart into simple pieces that add up to it again. If a few pieces are nearly enough, the rest can be left out.
@@ -244,6 +221,33 @@ In between lie {release["commits"].getInt} changes to `main`. A call is a functi
 Decompositions are not in that count: they have more than one right answer, so they are [judged by what they must satisfy](../when-two-decompositions-are-the-same/).
 
 What it took, in hours and in Pietro's own time, is in [What two releases took](../what-two-releases-took/).
+
+## 0.2.1, a day later: Python and a GPU
+
+The day after 0.2.0, 0.2.1 brought narry to Python, on Linux, macOS and Windows:
+
+```sh
+pip install narry
+```
+
+```python
+import narry as ny
+
+x = ny.asarray([[2.0, 1.0], [1.0, 3.0]])
+b = ny.asarray([4.0, 7.0])
+print(ny.linalg.solve(x, b))        # [1.0, 2.0]
+```
+
+The Python package has every name of the standard, takes arrays from NumPy and gives them back without a copy, and passes scikit-learn's own tests for array libraries other than NumPy ([narry in Python](../../in-python/), and [how it is made](../narry-in-python/)).
+
+For Nim, 0.2.1 has:
+
+- **A GPU as a backend**, for a program that asks, with numbers of 32 bits. A *backend* is the part of narry that holds the numbers and computes with them ([An array in a GPU's memory](../an-array-in-a-gpu/)).
+- **Memory shared with other libraries** through DLPack, an agreement that NumPy and PyTorch follow too. That makes 225 names of 226. The last one, `__array_namespace__`, makes no sense in Nim: a Python program uses it to ask an array for its library ([The last names](../the-last-names/)).
+- **Ready-made libraries**, for Linux, macOS and Windows: narry's CPU backend already compiled, for a program to link ([how](../../backends/)).
+- **Some answers corrected**, in rare cases such as the sign of a NaN: the [changelog](https://github.com/pietroppeter/narry/blob/main/CHANGELOG.md) lists them.
+
+A program written for 0.2.0 needs no change.
 
 ## Sources
 
