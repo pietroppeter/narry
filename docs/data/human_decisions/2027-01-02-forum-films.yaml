@@ -16,3 +16,12 @@
   kind: steer
   weight: own
   source: chat
+
+- at: 2027-01-02 10:16
+  phase: 8
+  about: framework
+  context: "The film of how narry was built, which the announcement shows, ended with release 0.3.0."
+  decision: "Film it again, with the steps since then."
+  kind: steer
+  weight: own
+  source: chat
