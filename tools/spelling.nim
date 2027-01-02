@@ -47,6 +47,7 @@ const
     "maths-library",                              # an address on the page Nim 2 and Nimony
     "Squaring the Disc", "Squaring the disc", "Modelling the evolution", "compact disc",  # titles of papers, and how it is written everywhere
     "lkGrey* {", "lkColour* {", "greys* {", "greys == grays", "lkGrey == lkGray", "lkColour == lkColor",       # the names before 0.3.3, which still work
+    "`colours`", "`colours =", "`greys`", "`lkGrey`", "`lkColour`",  # the same in the changelog and in the post on 0.3
     "COLORS_BEFORE = {\"grey\"", "before.pop(\"colours\"",  # the same in the page Playground
     "const spelledBefore = {\"color\": \"colour\", \"gray\": \"grey\", \"neighbor\": \"neighbour\", \"learned\": \"learnt\", \"optimizer\": \"optimiser\", \"math\": \"maths\", \"license\": \"licence\"}",                     # the addresses of sections before they were respelled
     "RNG, optimised by", "consensus amongst",                         # quoted
