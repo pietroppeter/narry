@@ -18,3 +18,12 @@
   weight: ok
   record: 0151
   source: 7rxVBapV6hhGJQZkVJmagi
+- at: 2027-01-02 09:19
+  phase: 7
+  about: roadmap
+  context: "The new names are on the site, and only a release brings them to who installs narry. The question was whether to prepare 0.3.3 at once."
+  decision: "Yes, a new small release."
+  kind: start
+  weight: ok
+  asked: "Shall 0.3.3 be prepared now?"
+  source: 9nhr1G3fufkeuf5CfwCknf

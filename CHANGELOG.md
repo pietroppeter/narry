@@ -6,8 +6,20 @@ site's Decisions page).
 
 ## Unreleased
 
-- **American spelling**, in the documentation, the messages and the names. In `narry/picture`, `colors = ...` is the argument with the list of colors, and `grays` the list from black to white. In `narry/draw` the two
-  looks are `lkGray` and `lkColor`. The old names of the list and of the looks still work, with a warning. A program that names the argument with the old spelling has to change it.
+## 0.3.3 (2 January 2027)
+
+A small release: narry is written in American spelling, its names too. A program written for 0.3.2 needs an edit only if it names the argument `colours` of `narry/picture`.
+
+**Measured against:** the Array API standard 2025.12 and NumPy 2.5.5. **Compiles on:** Nim 2.4 or later, for C
+and for a web page (`nim js`), and Nimony 6.0.0 (29 December 2026).
+
+- **`colors = ...`** is how `picture` and `savePicture` name their list of colors. `colours = ...`, as in 0.3.2, no longer compiles: change the word.
+- **New names for three things**: the list from black to white is `grays` (it was `greys`), and the two looks of a drawing are `lkGray` and `lkColor` (they were `lkGrey` and `lkColour`). The old names still work, and Nim 2
+  says what to write in their place.
+- **The documentation and the messages** are in American spelling too.
+- **For Python**, nothing changes.
+
+The known problem of 0.3.1 is still there: the GPU backend does not compile together with narry's ready-made library (`-d:narryLibrary`).
 
 ## 0.3.2 (1 January 2027)
 
