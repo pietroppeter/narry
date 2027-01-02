@@ -9,7 +9,7 @@ const rows = 480
 const columns = 640
 
 proc save(name: string; picture: Array) =
-  ## Rows, columns, 3 colours from 0 to 1.
+  ## Rows, columns, 3 colors from 0 to 1.
   let s = shape(picture)
   var text = "P6\n" & $s[1] & " " & $s[0] & "\n255\n"
   for x in toFloats(picture): text.add char(int(x * 255.0 + 0.5))
@@ -41,9 +41,9 @@ block:
   let c = vector(s.glass.x, s.glass.y, s.glass.z, like)
   let safe = Rays(start: where(meets, rays.start, c - 2.0 * rays.way), way: rays.way)
   let m = meet(safe, where(meets, distance(rays, s.glass), 1.0), s.glass, s.index, 1)
-  let mirrored = m.share * colours(m.mirrored, s)
-  let once = (1.0 - m.share) * (1.0 - m.share) * colours(m.through[0], s)
-  let twice = (1.0 - m.share) * m.share * colours(m.through[1], s)
+  let mirrored = m.share * colors(m.mirrored, s)
+  let once = (1.0 - m.share) * (1.0 - m.share) * colors(m.through[0], s)
+  let twice = (1.0 - m.share) * m.share * colors(m.through[1], s)
   proc alone(light: Array): Array = shown(where(meets, light, 0.02), 2)
   save("parts", ratherThan(@[alone(mirrored), alone(once)], @[alone(twice), alone(mirrored + once + twice)]))
 
@@ -54,7 +54,7 @@ block:
   let rays = eye(view, s, rows * 2, columns * 2, like, 0, rows * 2)
   let far = distance(rays, s.glass)
   let mask = reshape(far < 1e5, [-1])
-  var wrong = colours(rays, s)
+  var wrong = colors(rays, s)
   wrong[_, mask] = seenInGlass(Rays(start: rays.start[_, mask], way: rays.way[_, mask]), far[_, mask], s)
   let right = shown(trace(rays, s), 2)
   save("mistake", concat([shown(wrong, 2), ones([rows, 12, 3]), right], axis = 1))

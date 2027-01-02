@@ -265,7 +265,7 @@ nbHumanDecisions 2
 nbText: &"""
 ## The checks
 
-CI was looked at again: {ci["runs"].getInt} runs since the last time. {ci["cancelled"].getInt} were cancelled by a newer push, and
+CI was looked at again: {ci["runs"].getInt} runs since the last time. {ci["cancelled"].getInt} were canceled by a newer push, and
 {ci["failed"].len} failed, both for a real reason. None was run again to make it pass, so there is no sign of a test that fails by chance.
 
 It has become slower, because there is more to check. The median time of the first twenty runs and of the last twenty, in seconds:

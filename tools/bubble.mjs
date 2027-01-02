@@ -19,7 +19,7 @@ async function check([file, source], colorScheme) {
   const page = await context.newPage(), errors = [], where = file + ', ' + colorScheme;
   page.on('pageerror', e => errors.push(e.message));
   const button = '.masthead [data-bubble-star]', does = what => `.bs-bar [data-do="${what}"]`;
-  const colours = () => page.evaluate(() => {
+  const colors = () => page.evaluate(() => {
     const style = (s, name) => getComputedStyle(document.querySelector('.masthead ' + s))[name];
     const probe = document.body.appendChild(document.createElement('i')); probe.style.color = 'var(--primary)';
     const purple = getComputedStyle(probe).color; probe.remove();
@@ -29,7 +29,7 @@ async function check([file, source], colorScheme) {
   await page.goto('file://' + path.join(docs, file));
   assert.match(await page.textContent('[data-bubble-star-revision], .bs-line'), /^Page revision \d+/, where);
   assert.equal(await page.isVisible('.bs-bar'), false, where + ': closed, nothing floats');
-  let c = await colours(); assert.equal(c.line, c.beside, where + ': as grey as the icon beside it'); assert.equal(c.inside, 'none');
+  let c = await colors(); assert.equal(c.line, c.beside, where + ': as gray as the icon beside it'); assert.equal(c.inside, 'none');
   await page.tap(button);
   assert.ok((await page.getAttribute('.bs-help .bs-actions a', 'href')).endsWith('index.html'), where + ': the window leads to the page that explains it');
   if (file.startsWith('review')) {   // the page quotes the window word for word
@@ -39,7 +39,7 @@ async function check([file, source], colorScheme) {
     for (const line of said) assert.ok(quoted.split(line).length > 2, where + ': the page does not quote the window: ' + line);
   }
   await page.tap('.bs-help .bs-save');
-  c = await colours(); assert.equal(c.inside, c.purple, where + ': purple while a review is open'); assert.equal(c.behind, 'rgba(0, 0, 0, 0)', 'and no square behind it');
+  c = await colors(); assert.equal(c.inside, c.purple, where + ': purple while a review is open'); assert.equal(c.behind, 'rgba(0, 0, 0, 0)', 'and no square behind it');
   if (shots) await page.screenshot({ path: path.join(shots, file.replaceAll('/', '-') + '-' + colorScheme + '.png') });
   await page.evaluate(() => {
     const p = [...document.querySelectorAll('main p, body p')].filter(p => p.textContent.length > 120 && p.offsetParent && p.previousElementSibling?.matches('h2'))[0];

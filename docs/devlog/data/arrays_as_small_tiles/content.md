@@ -12,7 +12,7 @@ A technical film of two minutes, with sound, made for the announcement of narry 
 
 ## Facts
 
-- The film is a Nim program, `tiles.nim`, that imports narry. narry computes what the code on the screen says: numbers, places, the ellipse, the picture, the tones, the Mandelbrot set, the crystal. It does not draw: the movement, the colours, the letters of the titles, the mountains and the falling snow are not narry's.
+- The film is a Nim program, `tiles.nim`, that imports narry. narry computes what the code on the screen says: numbers, places, the ellipse, the picture, the tones, the Mandelbrot set, the crystal. It does not draw: the movement, the colors, the letters of the titles, the mountains and the falling snow are not narry's.
 - Bloodshot, made by others, draws the pictures, mixes the sound and writes the video. nimshot, ours, is a small Nim wrapper for it, a proof of concept.
 - Arrays: 24 numbers in one row become 4 rows of 6. A transpose changes the strides, not the memory.
 - `b` ([2, 1]) and `c` ([2, 2]) are views of `a`, and `b` stretches over `c` when they are added. The sum is a new array, so 99 written through `b` is in `a` and not in the sum.

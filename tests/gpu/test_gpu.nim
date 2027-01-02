@@ -326,7 +326,7 @@ proc thereAndBack() {.canFail.} =
   assert fails(to(asarray([1.0]), bkGpu)) and fails(to(asarray([1]), bkGpu))
 
 proc aFitWaitsOnceALook() {.canFail.} =
-  ## The optimiser stays with the processor, so a look at the loss and its slopes is one wait, however many steps it remembers.
+  ## The optimizer stays with the processor, so a look at the loss and its slopes is one wait, however many steps it remembers.
   let r = randomState(1)
   let X = astype(reshape(r.standardNormal(1200), [300, 4]), dtFloat32)
   let y = astype(sum(X, axis = 1) + astype(r.standardNormal(300), dtFloat32) > 0.0, dtInt32)

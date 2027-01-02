@@ -1,5 +1,5 @@
 ! Runs the subroutine of ising.f90 on a cube of 12 by 12 by 12 and prints, after some turns, how
-! many spins are up and how many pairs of neighbours agree. DRAW gives the random numbers of a
+! many spins are up and how many pairs of neighbors agree. DRAW gives the random numbers of a
 ! generator small enough to write in any language: Lehmer's, with the multiplier 16807.
 SUBROUTINE DRAW (N, R)
   INTEGER, PARAMETER :: LONG = SELECTED_INT_KIND (18)

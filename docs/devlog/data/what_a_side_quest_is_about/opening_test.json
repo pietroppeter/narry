@@ -2,13 +2,13 @@
  "about": "The test of the check of the opening, 1 January 2027: what each of four agents said after one opening, and the votes of two judges who did not know which opening it was. The old openings are those of commit 2ebf2cf, the new and the unchanged ones those of bdf14a0. The rules are in opening_test_rules.md. The readers had the first three questions of the skill, with one sentence more: say one thing, the one that the text puts first.",
  "judges_asked": "2 if the answer says what the article is about, 1 if it gives only a side part of it or puts something else first and the point beside it, 0 if it says something else",
  "points": {
-  "a_town_of_arrays": "A small 3D scene can be made with an array library alone, with no 3D engine. narry computes where every corner of the town is, the colour of each face and which face is in front; the browser's canvas only fills the polygons. Each thing in the town is one array operation, and the second figure shows the line of narry under each step.",
-  "game_of_life_on_an_array": "Conway's Game of Life needs two short procedures of narry and no loop over cells: eight views of one board, added, count the neighbours. The game is right on every target, slower than two plain loops, and it showed five things that narry lacked on 24 December 2026.",
+  "a_town_of_arrays": "A small 3D scene can be made with an array library alone, with no 3D engine. narry computes where every corner of the town is, the color of each face and which face is in front; the browser's canvas only fills the polygons. Each thing in the town is one array operation, and the second figure shows the line of narry under each step.",
+  "game_of_life_on_an_array": "Conway's Game of Life needs two short procedures of narry and no loop over cells: eight views of one board, added, count the neighbors. The game is right on every target, slower than two plain loops, and it showed five things that narry lacked on 24 December 2026.",
   "a_mandelbrot_set_broadcast": "The Mandelbrot set is two lines of array code, repeated, with no loop over points and no mask. It takes 24 times as long as plain loops on C: arrays cannot stop early, and each operation is a walk of its own.",
   "a_walk_made_from_numbers": "To make a sound artificially here means to keep a description of a recording and throw the recording away. We keep 130 numbers of a walk in the snow, and a program written with narry makes new walks from them and from chance.",
   "what_happens_in_a_snow_globe": "A snow globe computed with narry in the browser, which feels how a phone is held. Its water is fifty numbers, one for each of fifty swirls that `svd`, `cholesky`, `inv` and `eigh` find when the page opens.",
   "what_is_the_sound_of_snow": "Cold snow squeaks under a boot, a flake that lands on water rings, and fresh snow absorbs sound. The post reads older studies of the three and does their sums again with narry: `snow.nim` runs once on the whole recordings, again when the page is built, and in the reader's browser for the sounds one presses.",
-  "why_many_dimensions": "An array gets one axis for each way in which the thing it holds can vary. A grey picture has two axes, a colour picture three, a clip four, a batch of clips five; a sound has two, and the air of a room over time four. Choosing one step along an axis removes it and copies nothing. The arrays are those of a toy in Nim, because narry could not yet take a table out of a larger array on that day.",
+  "why_many_dimensions": "An array gets one axis for each way in which the thing it holds can vary. A gray picture has two axes, a color picture three, a clip four, a batch of clips five; a sound has two, and the air of a room over time four. Choosing one step along an axis removes it and copies nothing. The arrays are those of a toy in Nim, because narry could not yet take a table out of a larger array on that day.",
   "how_snow_crystals_grow": "Snow has six corners because the water molecules of ice sit in a lattice of hexagons. It has branches because a growing crystal dries the air around it, and a corner reaches into damper air than a flat side. The post tells the history from 1611 and grows crystals with four models written in narry.",
   "two_drums_that_sound_the_same": "One cannot hear the shape of a drum: two different shapes can have all their tones in common. The post proves this on a grid, and computes the L-shaped drum of MATLAB's logo.",
   "why_arrays": "In Python the usual reasons for an array, speed and memory, hold. In Nim they mostly do not, because a `seq[float]` is already one block and its loop is compiled. There an array is for four other things: a shape that is always a rectangle, one operation for the whole array, parts without a copy, and numbers that other code accepts.",
@@ -48,7 +48,7 @@
    "article": "a_walk_made_from_numbers",
    "opening": "new",
    "reader": "a1",
-   "expects": "How to synthesise the sound of footsteps in snow with a program.",
+   "expects": "How to synthesize the sound of footsteps in snow with a program.",
    "shows": "A convincing new walk in the snow can be made from random noise and 130 numbers measured on a real recording, without using the recording itself.",
    "library": "Random numbers (randn, randomSample) shaped by Fourier transforms (rfft, irfft) to have the pitches of the real sound.",
    "votes": [
@@ -73,7 +73,7 @@
    "opening": "old",
    "reader": "a1",
    "expects": "Why arrays, or perhaps data or physics, have many dimensions; the title does not say which.",
-   "shows": "Each axis of an array is there because the real thing it holds can vary in one more way, such as colour, time or which clip.",
+   "shows": "Each axis of an array is there because the real thing it holds can vary in one more way, such as color, time or which clip.",
    "library": "It draws the arrays, with a drawing rule that was written for this post and is now part of the library.",
    "votes": [
     2,
@@ -157,7 +157,7 @@
    "opening": "new",
    "reader": "a1",
    "expects": "Writing Conway's Game of Life with array operations instead of loops over cells.",
-   "shows": "Adding eight shifted views of the board counts the neighbours of every cell at once, so the Game of Life needs no loop over cells.",
+   "shows": "Adding eight shifted views of the board counts the neighbors of every cell at once, so the Game of Life needs no loop over cells.",
    "library": "It slices the board into eight views and adds them, then compares the counts to get the next board.",
    "votes": [
     2,
@@ -192,7 +192,7 @@
    "article": "a_walk_made_from_numbers",
    "opening": "new",
    "reader": "a2",
-   "expects": "How to synthesise the sound of footsteps in snow with a program.",
+   "expects": "How to synthesize the sound of footsteps in snow with a program.",
    "shows": "A walk in the snow can be made artificially from 130 measured numbers plus chance, without using the recording, and comes out about as close to the real one as two pieces of the real one are to each other.",
    "library": "Makes random noise (randn, randomSample) and shapes its pitches with Fourier transforms (rfft, irfft).",
    "votes": [
@@ -265,7 +265,7 @@
    "opening": "old",
    "reader": "a2",
    "expects": "Why arrays, or data, have many dimensions.",
-   "shows": "Each axis of an array is there because the real thing varies in one more way, as from a grey picture to colour to a clip to a batch of clips.",
+   "shows": "Each axis of an array is there because the real thing varies in one more way, as from a gray picture to color to a clip to a batch of clips.",
    "library": "Draws arrays with many axes (the drawing rule is now part of it); choosing one step along an axis, without a copy, is also shown.",
    "votes": [
     2,
@@ -277,7 +277,7 @@
    "opening": "new",
    "reader": "a2",
    "expects": "Implementing Conway's Game of Life with array operations.",
-   "shows": "Adding eight shifted views of the board counts the neighbours of every cell at once, and one more line gives the next board, with no loop over cells.",
+   "shows": "Adding eight shifted views of the board counts the neighbors of every cell at once, and one more line gives the next board, with no loop over cells.",
    "library": "Slices the board into eight views and adds them, then compares and combines with and/or.",
    "votes": [
     2,
@@ -325,8 +325,8 @@
    "opening": "old",
    "reader": "b1",
    "expects": "How to write Conway's Game of Life with an array instead of loops over cells.",
-   "shows": "The Game of Life can be written in about 14 lines with no loop over cells, by counting neighbours with whole-array additions.",
-   "library": "It adds eight shifted views of the same board to count the neighbours of every cell.",
+   "shows": "The Game of Life can be written in about 14 lines with no loop over cells, by counting neighbors with whole-array additions.",
+   "library": "It adds eight shifted views of the same board to count the neighbors of every cell.",
    "votes": [
     2,
     2
@@ -350,7 +350,7 @@
    "reader": "b1",
    "expects": "How the Shazam algorithm identifies a song from a short recording.",
    "shows": "A few noisy seconds of a song can be identified by keeping only the strongest points of its spectrogram and letting pairs of them vote for a song and a place in it.",
-   "library": "NOT SAID exactly: the roughly ninety-line recogniser is written with its arrays, but no operation is named.",
+   "library": "NOT SAID exactly: the roughly ninety-line recognizer is written with its arrays, but no operation is named.",
    "votes": [
     2,
     2
@@ -360,7 +360,7 @@
    "article": "a_walk_made_from_numbers",
    "opening": "old",
    "reader": "b1",
-   "expects": "Synthesising the sound of footsteps in snow with a program.",
+   "expects": "Synthesizing the sound of footsteps in snow with a program.",
    "shows": "A convincing new recording of a walk in snow can be generated from just 130 measured numbers and chance, without using the original recording.",
    "library": "It gives the random numbers, the Fourier transforms and the sorts from which the sound is computed.",
    "votes": [
@@ -385,7 +385,7 @@
    "opening": "new",
    "reader": "b1",
    "expects": "Why arrays in programs, for instance in machine learning, have so many dimensions.",
-   "shows": "Each axis of an array is there because the real thing can vary in one more way, as a picture goes from two axes to five with colour, time and a batch.",
+   "shows": "Each axis of an array is there because the real thing can vary in one more way, as a picture goes from two axes to five with color, time and a batch.",
    "library": "Nothing yet: it could not hold such arrays on the day of the post, so a small toy makes them; the drawing rule written here later became part of it.",
    "votes": [
     2,
@@ -408,7 +408,7 @@
    "article": "a_town_of_arrays",
    "opening": "old",
    "reader": "b1",
-   "expects": "Something about a town made with arrays, perhaps a generated picture or a metaphor for how arrays are organised.",
+   "expects": "Something about a town made with arrays, perhaps a generated picture or a metaphor for how arrays are organized.",
    "shows": "A whole small snowy town, with houses, firs and a lake, can be generated in the browser from a single number.",
    "library": "It does the array work that builds the town, such as random draws to place houses and a matrix product that turns all the corners.",
    "votes": [
@@ -434,7 +434,7 @@
    "reader": "b1",
    "expects": "The physics of how snowflakes form and get their branched six-sided shapes.",
    "shows": "Snow crystals can be grown in a computer with simple rules on a grid of hexagons, shown by four historical models each written in a screen of code.",
-   "library": "It holds the floor of tiles and computes each growth step with whole-array operations, such as looking up in a small table, by the count of icy neighbours, whether each tile freezes.",
+   "library": "It holds the floor of tiles and computes each growth step with whole-array operations, such as looking up in a small table, by the count of icy neighbors, whether each tile freezes.",
    "votes": [
     1,
     2
@@ -444,7 +444,7 @@
    "article": "pictures_of_an_array",
    "opening": "unchanged",
    "reader": "b1",
-   "expects": "Ways to visualise an array, as diagrams of its contents or its memory layout.",
+   "expects": "Ways to visualize an array, as diagrams of its contents or its memory layout.",
    "shows": "People keep drawing arrays in the same five ways, which are collected and redrawn here.",
    "library": "It draws the arrays, with its draw function, which began as this post's code; the arrays themselves are a toy, because the library had none yet.",
    "votes": [
@@ -493,8 +493,8 @@
    "opening": "old",
    "reader": "b2",
    "expects": "Implementing Conway's Game of Life with array operations.",
-   "shows": "The Game of Life can be written in 14 lines with no loop over cells, by adding eight views of the same board to count neighbours.",
-   "library": "It adds eight views of the board to count every cell's neighbours.",
+   "shows": "The Game of Life can be written in 14 lines with no loop over cells, by adding eight views of the same board to count neighbors.",
+   "library": "It adds eight views of the board to count every cell's neighbors.",
    "votes": [
     2,
     2
@@ -516,7 +516,7 @@
    "article": "a_walk_made_from_numbers",
    "opening": "old",
    "reader": "b2",
-   "expects": "Synthesising the sound of footsteps in snow from numbers.",
+   "expects": "Synthesizing the sound of footsteps in snow from numbers.",
    "shows": "A recording of a walk in the snow can be reduced to 130 numbers, from which a program makes new walks that measure as close to the real one as its own pieces are to each other.",
    "library": "Random numbers, Fourier transforms and sorts.",
    "votes": [
@@ -553,7 +553,7 @@
    "opening": "new",
    "reader": "b2",
    "expects": "Why arrays or data sets have many dimensions.",
-   "shows": "Each axis of an array is there because the real thing varies in one more way, as when a picture gains colour, time and a batch and goes from two axes to five.",
+   "shows": "Each axis of an array is there because the real thing varies in one more way, as when a picture gains color, time and a batch and goes from two axes to five.",
    "library": "Nothing that day: it could not hold such arrays yet, so a small toy made them; the drawing rule became part of it later.",
    "votes": [
     2,
@@ -578,7 +578,7 @@
    "reader": "b2",
    "expects": "The physics of how snowflakes form and get their shapes.",
    "shows": "Four computer models of growing snow crystals, each written in a screen of array code, grow convincing crystals on a grid of hexagons.",
-   "library": "It computes the growth steps on the whole floor at once, such as looking up each tile's count of icy neighbours in a small table (indexing an array with an array), roll and where.",
+   "library": "It computes the growth steps on the whole floor at once, such as looking up each tile's count of icy neighbors in a small table (indexing an array with an array), roll and where.",
    "votes": [
     1,
     2
@@ -588,7 +588,7 @@
    "article": "pictures_of_an_array",
    "opening": "unchanged",
    "reader": "b2",
-   "expects": "Ways to draw or visualise an array.",
+   "expects": "Ways to draw or visualize an array.",
    "shows": "People draw arrays in five recurring ways, and these are redrawn here in Nim, above all the stride as a jump between tiles of memory.",
    "library": "It draws the arrays (draw); on the day of the post it had no array yet, and a toy array was used.",
    "votes": [

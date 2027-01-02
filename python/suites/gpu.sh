@@ -2,7 +2,7 @@
 # A wheel of narry on this machine's GPU: bash python/suites/gpu.sh WHEEL OUT
 # Its own tests of the GPU, then scikit-learn's tests of the array API with every array on the GPU. Needs uv; about a minute.
 # A GPU has no numbers of 64 bits, and scikit-learn asks for them in a few places without looking at the device: those failures,
-# are allowed. So are a few where its optimiser says ABNORMAL: it cannot see the loss go down any more in the last digits of float32,
+# are allowed. So are a few where its optimizer says ABNORMAL: it cannot see the loss go down any more in the last digits of float32,
 # which are a GPU's own. scikit-learn's test says of itself that it is very sensitive there (test_logistic.py, "TODO").
 set -eu
 here=$(cd "$(dirname "$0")" && pwd); wheel=$1; mkdir -p "$2"; out=$(cd "$2" && pwd); py="$out/venv/bin/python"

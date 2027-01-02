@@ -309,7 +309,7 @@ name *scipy core*, so from there it can be counted.
 
 nbSvg monthsDrawing(months, mark = "2006-10", markText = "1.0"), &"""
 Commits in NumPy's repository, month by month, from September 2005 to December 2006: the
-whole bar is everyone's, the coloured part Travis Oliphant's. The bar marked 1.0 is the
+whole bar is everyone's, the colored part Travis Oliphant's. The bar marked 1.0 is the
 month of version 1.0. Up to it, {hisToOne} of {allToOne} commits are his. Counted by `commits.py`, without merge
 commits; the months before September 2005 were in another repository and are not here.
 """
@@ -317,7 +317,7 @@ commits; the months before September 2005 were in another repository and are not
 nbHowMade """
 **1. Counting.** `commits.py` asks git for the author and the month of every commit in a copy of NumPy's repository, leaves the merges out (`--no-merges`), and writes a count for each month, all of them and Travis Oliphant's, in `commits.json`.
 
-**2. Drawing.** A bar for each month, as high as its commits, with his part at the bottom in colour:
+**2. Drawing.** A bar for each month, as high as its commits, with his part at the bottom in color:
 """ & codeOf("draw.nim", "monthsDrawing") & """
 
 **References**: the commits are those of [NumPy's repository](https://github.com/numpy/numpy).

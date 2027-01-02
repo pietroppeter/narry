@@ -1,4 +1,4 @@
-## The look, docs/look/index.html: the colours, the typefaces, every block a page is made of and every control and shared part of an
+## The look, docs/look/index.html: the colors, the typefaces, every block a page is made of and every control and shared part of an
 ## interactive figure, each shown at work. It reads docs/theme.nim and docs/blocks.nim, so it shows what they are today. The build
 ## fails when docs/blocks.nim has a block that this page neither shows nor says where to see. Kept up to date: a new block or
 ## a new part that figures share gets its place here in the pull request that adds it.
@@ -119,10 +119,10 @@ proc pagesWith(file: string): int =
 nbInit
 nb.doc.filename = docsDir / "look" / "index.html"
 nb.usePage(section = "The look", title = "The look · " & libraryName, homeHref = "../",
-           description = "The colours, the typefaces and every piece the pages of this site are made of, each at work.")
+           description = "The colors, the typefaces and every piece the pages of this site are made of, each at work.")
 
 nbTitle "", "The look", """
-The colours, the typefaces and every piece that the pages of this site are made of, each at work. It is for whoever writes a page, and for
+The colors, the typefaces and every piece that the pages of this site are made of, each at work. It is for whoever writes a page, and for
 whoever wants to change how one looks.
 """
 
@@ -133,9 +133,9 @@ The look is called Tessere, after the tiles of a mosaic. It has a light and a da
 this page is the place to compare them. The rules are in [`docs/theme.nim`](""" & repoUrl & """/blob/main/docs/theme.nim) and the pieces in
 [`docs/blocks.nim`](""" & repoUrl & """/blob/main/docs/blocks.nim). Everything below is read from these two files when the site is built, so what you see is what they say today.
 
-## Colours
+## Colors
 
-Six colours for each mode. Every other colour but three is mixed from them.
+Six colors for each mode. Every other color but three is mixed from them.
 """
 
 func pair(name, what, light, dark: string): PaletteRow = PaletteRow(name: name, what: what, light: light, dark: dark)
@@ -145,30 +145,30 @@ nbPalette @[
   pair("ink", "Text: basalt.", light.ink, dark.ink),
   pair("primary", "What we measure against, and what is being built now: porphyry, a purple stone.", light.primary, dark.primary),
   pair("secondary", "Our own work, links, and what a reader can press: blue glass.", light.secondary, dark.secondary),
-  pair("warning", "What to be careful about: gold leaf. Text never has this colour, because it is hard to read on light paper.", light.warning, dark.warning),
+  pair("warning", "What to be careful about: gold leaf. Text never has this color, because it is hard to read on light paper.", light.warning, dark.warning),
   pair("success", "What is done, and what was checked: malachite, a green stone.", light.success, dark.success)]
 
 nbText: """
 ### Mixed from the six
 
-Greys are ink in paper. Pale colours, for the background of a note, and dark ones, for words, are mixed the same way. Three colours are not mixed: the pink of the posts about prose (`--pink`), the orange of the posts about the look (`--orange`) and the lime of the posts about tools, and of the cards on how narry is made (`--lime`). No mix of the six can be told from the other kinds in a small square, and green is kept for what is done or right.
+Grays are ink in paper. Pale colors, for the background of a note, and dark ones, for words, are mixed the same way. Three colors are not mixed: the pink of the posts about prose (`--pink`), the orange of the posts about the look (`--orange`) and the lime of the posts about tools, and of the cards on how narry is made (`--lime`). No mix of the six can be told from the other kinds in a small square, and green is kept for what is done or right.
 """
 
 block:
-  func grey(share: int): (string, string) =
+  func gray(share: int): (string, string) =
     let mixed = proc (mode: string): string {.noSideEffect.} = &"color-mix(in oklab, var(--{mode}-ink) {share}%, var(--{mode}-paper))"
     (mixed("light"), mixed("dark"))
   func tinted(share: int; other: string): (string, string) =
     let mixed = proc (mode: string): string {.noSideEffect.} = &"color-mix(in oklab, var(--{mode}-secondary) {share}%, var(--{mode}-{other}))"
     (mixed("light"), mixed("dark"))
-  let rows = [("shade", &"Under the head of a table: {neutralSteps[1]}% ink.", grey(neutralSteps[1])),
-              ("line", &"Between two rows: {neutralSteps[3]}% ink.", grey(neutralSteps[3])),
-              ("muted", &"Words that matter less: {neutralSteps[7]}% ink.", grey(neutralSteps[7])),
-              ("secondary-soft", &"The paper of a note, here with blue: {softShare}% of the colour in paper.", tinted(softShare, "paper")),
-              ("secondary-text", &"A link: {textShare}% of the colour in ink.", tinted(textShare, "ink"))]
+  let rows = [("shade", &"Under the head of a table: {neutralSteps[1]}% ink.", gray(neutralSteps[1])),
+              ("line", &"Between two rows: {neutralSteps[3]}% ink.", gray(neutralSteps[3])),
+              ("muted", &"Words that matter less: {neutralSteps[7]}% ink.", gray(neutralSteps[7])),
+              ("secondary-soft", &"The paper of a note, here with blue: {softShare}% of the color in paper.", tinted(softShare, "paper")),
+              ("secondary-text", &"A link: {textShare}% of the color in ink.", tinted(textShare, "ink"))]
   nbPalette rows.mapIt(pair(it[0], it[1], it[2][0], it[2][1]))
 
-nbInteractive "look-mix", "", "A colour mixed into the paper. The small buttons go to three of the shares that the rules of the site use."
+nbInteractive "look-mix", "", "A color mixed into the paper. The small buttons go to three of the shares that the rules of the site use."
 
 nbText: """
 ## Typefaces
@@ -194,7 +194,7 @@ for line in css.split('}'):
 nbText: &"""
 ## Corners
 
-The corners of the site are a little round, never sharp and never very round. Only the samples of a colour above are cut square. There are two sizes of corner, and a new part takes one of them.
+The corners of the site are a little round, never sharp and never very round. Only the samples of a color above are cut square. There are two sizes of corner, and a new part takes one of them.
 
 | what | its corners | in `docs/theme.nim` |
 |---|---|---|
@@ -212,7 +212,7 @@ nbText: """
 
 A heading has three tiles before it, and its number: every section and every figure can be pointed at, as in *The look, section 3*. After it, the two
 links of a chain copy the address of that section, ready to paste. In a paragraph there are **strong words**, *words with a stress*, [links](../) and `code`.
-A colour written as code gets a small dot of it: `""" & light.primary & """`.
+A color written as code gets a small dot of it: `""" & light.primary & """`.
 
 - An item of a list has a mark before it.
 - A second item.
@@ -225,7 +225,7 @@ A line of tiles, as above, separates two parts when there is no heading.
 
 ### Code
 
-Nim that runs when the page is built has what it printed under it. Other languages have their colours too.
+Nim that runs when the page is built has what it printed under it. Other languages have their colors too.
 """
 
 nbCode:
@@ -277,7 +277,7 @@ nbMath r"\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i", "`nbMath`: the mean of *n* n
 nbText: """
 ## Notes, cards and folds
 
-A note is a sheet set apart from the text (`nbNote`). It has a kind, and the kind gives it its colour.
+A note is a sheet set apart from the text (`nbNote`). It has a kind, and the kind gives it its color.
 """
 
 nbNote "What the standard says, or what NumPy does.", nkReference, "The reference"
@@ -287,7 +287,7 @@ nbNote "How narry, or this site, is made.", nkMade, "How it is made"
 nbNote "What a reader should be careful about.", nkWarning, "Careful"
 nbNote "What is still open.", nkQuestion, "A question"
 nbNote "Something worth knowing beside the text.", nkInfo, "By the way"
-nbNote "A sheet without a colour.", nkPlain, "Plain"
+nbNote "A sheet without a color.", nkPlain, "Plain"
 
 nbText "Cards lie beside each other when there is room (`nbCards`, and `nbCard` for each)."
 
@@ -301,7 +301,7 @@ nbFold "A fold: press to open it":
   nbText "`nbFold` puts away what most readers can skip: long listings, raw data, the detail of a proof. The code that made a picture goes in a fold of its own, `nbHowMade`, under the picture."
 
 nbText: """
-Small words in a coloured box say where something stands: """ & [stDone, stStarted, stPlanned, stBlocked].mapIt(status(it)).join(" ") & """. The stages of a longer
+Small words in a colored box say where something stands: """ & [stDone, stStarted, stPlanned, stBlocked].mapIt(status(it)).join(" ") & """. The stages of a longer
 work stand in a line (`nbPipeline`).
 """
 
@@ -310,7 +310,7 @@ nbPipeline [("read", stDone), ("write", stDone), ("check", stStarted), ("publish
 nbText: """
 ### Posts
 
-A post has a kind, and each kind has its tag (`nbKinds`). The card of a post (`nbPostCard`) has the colour of its kind.
+A post has a kind, and each kind has its tag (`nbKinds`). The card of a post (`nbPostCard`) has the color of its kind.
 """
 
 nbKinds()
@@ -339,7 +339,7 @@ block:
 nbText: """
 ## Pictures
 
-Every picture stands in a frame with its number and a caption, and takes its colours from the page, so it follows the mode. There are six blocks for a picture, and which one to take depends on where the picture comes from:
+Every picture stands in a frame with its number and a caption, and takes its colors from the page, so it follows the mode. There are six blocks for a picture, and which one to take depends on where the picture comes from:
 
 | the picture is | block | what the reader sees under it |
 |---|---|---|
@@ -360,16 +360,16 @@ This one is SVG text that the page makes:
 """
 
 func mosaic(): string =
-  ## Six tiles for each colour, on the left the ones in the paper, on the right the full ones.
-  result = "<svg viewBox=\"0 0 320 104\" role=\"img\" aria-label=\"Tiles in the colours of the look, pale on the left and full on the right\">"
-  for i, colour in ["primary", "secondary", "warning", "success"]:
+  ## Six tiles for each color, on the left the ones in the paper, on the right the full ones.
+  result = "<svg viewBox=\"0 0 320 104\" role=\"img\" aria-label=\"Tiles in the colors of the look, pale on the left and full on the right\">"
+  for i, color in ["primary", "secondary", "warning", "success"]:
     for j in 0 ..< 12:
       let share = (j + 1) * 100 div 12
-      result.add &"""<rect x="{4 + j * 26}" y="{4 + i * 25}" width="22" height="21" rx="2" fill="color-mix(in oklab, var(--{colour}) {share}%, var(--paper))"/>"""
+      result.add &"""<rect x="{4 + j * 26}" y="{4 + i * 25}" width="22" height="21" rx="2" fill="color-mix(in oklab, var(--{color}) {share}%, var(--paper))"/>"""
   result.add "</svg>"
 
-nbSvg mosaic(), "Four colours of the look, each mixed into the paper in twelve steps."
-nbHowMade "The page writes one `rect` for each tile, and the browser mixes the colours:\n" & codeOf("", "mosaic")
+nbSvg mosaic(), "Four colors of the look, each mixed into the paper in twelve steps."
+nbHowMade "The page writes one `rect` for each tile, and the browser mixes the colors:\n" & codeOf("", "mosaic")
 
 nbText: """
 And this is an array, drawn by [narry](https://github.com/pietroppeter/narry). `nbFigure` shows the drawing with its code under it, and with `code = false` the drawing alone.
@@ -455,11 +455,11 @@ nbInteractive "look-moving", "", "A floor of tiles larger than its window. Tap i
 nbText: """
 ### A program typed in the page
 
-A box for text in a browser has one colour for all its letters. [`docs/playground/pyeditor.nim`](""" & repoUrl & """/blob/main/docs/playground/pyeditor.nim) puts the same words in
-colour under it.
+A box for text in a browser has one color for all its letters. [`docs/playground/pyeditor.nim`](""" & repoUrl & """/blob/main/docs/playground/pyeditor.nim) puts the same words in
+color under it.
 """
 
-nbInteractive "look-python", "", "Python in the colours of a block of code, while you type. It is not run."
+nbInteractive "look-python", "", "Python in the colors of a block of code, while you type. It is not run."
 
 nbAppScript "figures/look_app.nim"
 
@@ -480,9 +480,9 @@ block:
       ("figures/audio.nim", "The same for an array."),
       ("figures/fingers.nim", "One finger, two fingers, the wheel and a double tap."),
       ("figures/paint.nim", "A picture that the GPU paints, from a formula."),
-      ("playground/pyeditor.nim", "A box where Python is typed, in colour."),
+      ("playground/pyeditor.nim", "A box where Python is typed, in color."),
       ("playground/pyworker.nim", "Python that runs beside the page, so that the page still answers while it computes, and can be stopped."),
-      ("highlighter.nim", "The colours of code in other languages than Nim.")]:
+      ("highlighter.nim", "The colors of code in other languages than Nim.")]:
     rows.add Row(part: &"[`{file.extractFilename}`]({repoUrl}/blob/main/docs/{file}) {what}", pages: pagesWith(file))
   let t = tabella(rows):
     colsLabel {"part": "part, and what it does", "pages": "pages"}
@@ -552,7 +552,7 @@ block:
 nbText: """
 ## Changing the look
 
-- No page has a colour or a style of its own. A rule goes in `docs/theme.nim`, from the colours above, and a piece used twice becomes a block in `docs/blocks.nim`.
+- No page has a color or a style of its own. A rule goes in `docs/theme.nim`, from the colors above, and a piece used twice becomes a block in `docs/blocks.nim`.
 - A control that a second figure needs goes in `docs/figures/`, not in the folder of the first post that had it.
 - A new block, or a new shared part, gets its place on this page in the same pull request. The site does not build when a block is missing here.
 - Look at a change in both modes, and on a screen 390 pixels wide.

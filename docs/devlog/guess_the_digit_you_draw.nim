@@ -31,7 +31,7 @@ proc part(first, last: string): string =
   text[a + 1 ..< b].strip
 proc shown(name: string; digit = -1): string =
   let a = example(name)
-  board(a.judged(if digit < 0: a.best else: digit), "A drawing, each piece in the colour of what it said")
+  board(a.judged(if digit < 0: a.best else: digit), "A drawing, each piece in the color of what it said")
 
 var bands = ""
 for b in checked["bands"]:
@@ -51,14 +51,14 @@ doAssert example("closed").best == 4 and example("heart").best == 9 and example(
 nbText: """
 ## Try it
 
-Press *Wake it up*, then draw a digit from 0 to 9. The model guesses while you draw. When you lift your finger, the page cuts your drawing into about nine pieces of the same length, takes out each piece in turn and asks the model again. The colours show which pieces made the guess more likely, and which less.
+Press *Wake it up*, then draw a digit from 0 to 9. The model guesses while you draw. When you lift your finger, the page cuts your drawing into about nine pieces of the same length, takes out each piece in turn and asks the model again. The colors show which pieces made the guess more likely, and which less.
 """
 
 nbInteractive "digit", board(example("three").judged(3)), "Your drawing, and the chance that the model gives to each digit. Press a digit to see which strokes speak for it."
 nbAppScript "data/guess_the_digit_you_draw/app.nim"
 
 nbText: &"""
-Your drawing stays in your browser: nothing is sent anywhere. The model is scikit-learn's, and its numbers are in arrays of narry, our array library for Nim, which Python can use too. It has not learnt anything when you arrive: after *Wake it up*, your browser downloads {checked["learnt"].getInt} pictures of digits and the model learns from them there.
+Your drawing stays in your browser: nothing is sent anywhere. The model is scikit-learn's, and its numbers are in arrays of narry, our array library for Nim, which Python can use too. It has not learned anything when you arrive: after *Wake it up*, your browser downloads {checked["learned"].getInt} pictures of digits and the model learns from them there.
 
 Things to try:
 
@@ -70,7 +70,7 @@ Things to try:
 
 - **The model reads {percent("right")} of 100 digits right.** It was tested on {checked["asked"].getInt} digits of MNIST, a well-known collection of handwritten digits, by people whose digits it did not learn from. That test ran on a computer and not in a browser, with the Python code that this page runs.
 - **You can trust how sure it says it is.** When it gives its guess a chance of about 9 in 10, the guess is right about 9 times in 10.
-- **The first version got {wholeNumber(100 - 100 * checked["oldAsDrawn"].getFloat)} of 100 wrong**, although such a model did well on pictures like the ones it had learnt from. Those pictures were made in another way than the picture of your drawing.
+- **The first version got {wholeNumber(100 - 100 * checked["oldAsDrawn"].getFloat)} of 100 wrong**, although such a model did well on pictures like the ones it had learned from. Those pictures were made in another way than the picture of your drawing.
 - **scikit-learn runs unchanged on narry's arrays**, in Python, in a web page.
 
 ## A drawing becomes 64 numbers
@@ -95,9 +95,9 @@ A square of the sheet has ink if any of the lines touches it. The last step coun
 
 ## The first version failed because its training pictures were made in another way
 
-scikit-learn comes with 1797 handwritten digits. They are 8 by 8 pictures too, so they were the obvious choice. A model that learnt from 1200 of them got {percent("oldAtHome")} of 100 of the others right.
+scikit-learn comes with 1797 handwritten digits. They are 8 by 8 pictures too, so they were the obvious choice. A model that learned from 1200 of them got {percent("oldAtHome")} of 100 of the others right.
 
-Then the same kind of model learnt from all 1797, and we tested it on digits drawn stroke by stroke, like yours. They come from MNIST: Edwin de Jong turned its pictures back into pen strokes, each a list of points. We drew {checked["asked"].getInt} of these digits with the code that draws yours, and the model got {percent("oldAsDrawn")} of 100 right.
+Then the same kind of model learned from all 1797, and we tested it on digits drawn stroke by stroke, like yours. They come from MNIST: Edwin de Jong turned its pictures back into pen strokes, each a list of points. We drew {checked["asked"].getInt} of these digits with the code that draws yours, and the model got {percent("oldAsDrawn")} of 100 right.
 
 A text file that comes with the 1797 digits explains the difference. Before they became 8 by 8 squares, programs of NIST, the American National Institute of Standards and Technology, had brought them to a standard form. We could see this in the pictures: nearly every digit is as tall as the picture and narrower than it. We had only made each drawing as large as the sheet, without stretching it to one width.
 
@@ -113,11 +113,11 @@ After `upright`, another function, `in_the_box` in the file `guess.py` at the fo
 
 The other {wholeNumber(100 - 100 * checked["oldAbroad"].getFloat)} were still wrong, and two differences were left. The 1797 digits were written by only 13 people, in Istanbul, in the 1990s, and other people may write their 1 and their 7 in other ways. Also, they were scanned from paper, while the page draws your strokes itself.
 
-So the model now learns from {checked["learnt"].getInt} other digits of de Jong's, the first of the part of MNIST that is meant for learning, drawn with the page's code. Other people wrote them than wrote the test digits. The model gets {percent("right")} of 100 right.
+So the model now learns from {checked["learned"].getInt} other digits of de Jong's, the first of the part of MNIST that is meant for learning, drawn with the page's code. Other people wrote them than wrote the test digits. The model gets {percent("right")} of 100 right.
 
 The second column of the table says how a drawing is prepared for the model:
 
-| What it learnt from | Your drawing is | Right, of 100 |
+| What it learned from | Your drawing is | Right, of 100 |
 |---|---|---|
 | scikit-learn's digits | only made as large as the sheet | {percent("oldAsDrawn")} |
 | scikit-learn's digits | set upright and stretched | {percent("oldAbroad")} |
@@ -139,7 +139,7 @@ All its parts are scikit-learn's:
 2. **PolynomialFeatures** adds every product of two of these numbers. So the model can react when two patterns appear together, and not only to each one alone.
 3. **LinearDiscriminantAnalysis** treats the pictures of each digit as a cloud of points, and finds which of the ten clouds a drawing is closest to.
 
-The correction is needed because these steps alone are far too sure. So the three steps learn from only the first {checked["learnt"].getInt - 800} of the {checked["learnt"].getInt} digits. On the last 800, `CalibratedClassifierCV` finds one number, called a *temperature*. The model's scores are divided by it before they become chances, which moves the chances closer together or further apart but keeps their order. `FrozenEstimator` keeps the three steps unchanged meanwhile.
+The correction is needed because these steps alone are far too sure. So the three steps learn from only the first {checked["learned"].getInt - 800} of the {checked["learned"].getInt} digits. On the last 800, `CalibratedClassifierCV` finds one number, called a *temperature*. The model's scores are divided by it before they become chances, which moves the chances closer together or further apart but keeps their order. `FrozenEstimator` keeps the three steps unchanged meanwhile.
 
 All the arrays are narry's. scikit-learn asks for the functions of the [Array API standard](https://data-apis.org/array-api/latest/), which array libraries agree on, and narry has them.
 
@@ -152,16 +152,16 @@ A weather forecast is honest if it rains on 7 of the 10 days for which it said 7
 {bands}
 In the middle ranges the chances are a little too low. In the second row, the model gave {wholeNumber(100 * checked["bands"][1]["said"].getFloat)} on average, and {wholeNumber(100 * checked["bands"][1]["right"].getFloat)} were right. The model mixes up {wrote} and {said} most: {worst} times in {checked["asked"].getInt}.
 
-Here is a 4 with its top closed. The model gives 4 a chance of {chance("closed", 4)} in 100, the 9 {chance("closed", 9)}, and the 7 {chance("closed", 7)}. The colours show why it says 4:
+Here is a 4 with its top closed. The model gives 4 a chance of {chance("closed", 4)} in 100, the 9 {chance("closed", 9)}, and the 7 {chance("closed", 7)}. The colors show why it says 4:
 """
 
 nbSvg shown("closed"), "Which pieces speak for a 4. Purple speaks for it, blue against it. A thicker piece counts more."
 
 nbText: """
-In the next figure, the colours of the same strokes show what speaks for a 9:
+In the next figure, the colors of the same strokes show what speaks for a 9:
 """
 
-nbSvg shown("closed", 9), "The same drawing, with the colours for a 9."
+nbSvg shown("closed", 9), "The same drawing, with the colors for a 9."
 
 nbHowMade &"""
 If a 4 becomes less likely without a piece, that piece spoke for the 4.
@@ -172,11 +172,11 @@ The whole drawing and the ones with a piece missing go to the model together, ea
 {part("def answer", "def begin")}
 ```
 
-How much a piece counts is measured in odds, the chance of a digit divided by the chance that it is another. From 98 to 99 in 100 the odds double, as they do from 50 to 67, so the two steps count the same. `examples.py` made the drawings, and `judged` in `board.nim` chooses the colours. Both files are at the end of the page. The method is an old one, known as *occlusion*: hide a part and see what changes.
+How much a piece counts is measured in odds, the chance of a digit divided by the chance that it is another. From 98 to 99 in 100 the odds double, as they do from 50 to 67, so the two steps count the same. `examples.py` made the drawings, and `judged` in `board.nim` chooses the colors. Both files are at the end of the page. The method is an old one, known as *occlusion*: hide a part and see what changes.
 """
 
 nbText: &"""
-The colours show only what happens when one piece is missing. If two pieces tell the model the same thing, it can do without either, so both look unimportant. That is why a clear digit is often mostly grey, the colour of a piece that counts little.
+The colors show only what happens when one piece is missing. If two pieces tell the model the same thing, it can do without either, so both look unimportant. That is why a clear digit is often mostly gray, the color of a piece that counts little.
 
 ## It always answers with a digit, even for a heart
 
@@ -209,7 +209,7 @@ Python runs in a *worker*, a second program beside the page. So you can draw whi
 
 ## Sources
 
-- [MNIST digits stroke sequence data](https://github.com/edwin-de-jong/mnist-digits-stroke-sequence-data), by Edwin D. de Jong, from the [MNIST digits](http://yann.lecun.com/exdb/mnist/) of Yann LeCun, Corinna Cortes and Christopher J.C. Burges. CC BY-SA 3.0, and so are the {checked["learnt"].getInt} pictures made from it (`drawings.txt`).
+- [MNIST digits stroke sequence data](https://github.com/edwin-de-jong/mnist-digits-stroke-sequence-data), by Edwin D. de Jong, from the [MNIST digits](http://yann.lecun.com/exdb/mnist/) of Yann LeCun, Corinna Cortes and Christopher J.C. Burges. CC BY-SA 3.0, and so are the {checked["learned"].getInt} pictures made from it (`drawings.txt`).
 - [Optical Recognition of Handwritten Digits](https://doi.org/10.24432/C50P49), by E. Alpaydin and C. Kaynak, with the note on how the pictures were made. These are the digits of scikit-learn.
 - scikit-learn on [the Array API](https://scikit-learn.org/stable/modules/array_api.html) and on [calibration](https://scikit-learn.org/stable/modules/calibration.html).
 - [narry in PyScript](../narry-in-pyscript/), which brought narry to Python in a page.

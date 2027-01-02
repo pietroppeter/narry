@@ -70,7 +70,7 @@ Arrays are not needed to draw the valley of figure 1, and a GPU is much better a
 | four maps, figure 3 | when this page was built | narry, compiled to native code |
 | the ray seen from the side, figure 4 | in your browser, when you aim | plain Nim, one number at a time |
 | four hours of the day, and the shadows, figures 6 and 7 | before the page was built, on a processor that stands in for a GPU | the same shader, and for the left half of figure 7 its first version |
-| the valley in grey, figure 8 | before the page was built, on a processor | narry, compiled to native code |
+| the valley in gray, figure 8 | before the page was built, on a processor | narry, compiled to native code |
 
 So the landscape is written twice: in WGSL, the language of a browser's shaders, for the GPU ([land.wgsl](https://github.com/pietroppeter/narry/blob/main/docs/devlog/data/drawing_with_distances/land.wgsl), the whole shader), and in Nim, for narry ([land.nim](https://github.com/pietroppeter/narry/blob/main/docs/devlog/data/drawing_with_distances/land.nim)).
 
@@ -100,7 +100,7 @@ nbText: """
 The formula of a box is longer, because the nearest thing can be a side or a corner. By symmetry one corner is enough: `abs` mirrors every point into the upper right quarter, where it is as far from the box as before. `right` and `up` say how far that point is beyond the right side and beyond the top. If it is beyond both, the nearest thing is the corner, and Pythagoras gives the distance to it. If it is beyond only one, the distance is that number. The last term is for a point inside, where both numbers are less than 0:
 """ & codeOf("shapes.nim", "box") & """
 
-Here is a map of such distances. narry computes it as one array of 80 by 120 numbers, one for each tile, again when you change the shape, and the colour of a tile says its distance. The circle drawn around the point has the distance as its radius, and it is the reason we want such numbers: for a point outside, **nothing of the shape is inside that circle**.
+Here is a map of such distances. narry computes it as one array of 80 by 120 numbers, one for each tile, again when you change the shape, and the color of a tile says its distance. The circle drawn around the point has the distance as its radius, and it is the reason we want such numbers: for a point outside, **nothing of the shape is inside that circle**.
 """
 
 nbInteractive("plane", planePanel(shCircle, 50, 0.55, 0.45), """
@@ -129,7 +129,7 @@ nbSvg sheetOfShapes([(shBoth, 0.5, "minimum(a, b)"), (shSoft, 0.2, "softJoin(a, 
   "A circle and a box, joined more and more softly. The two formulas have not changed, only how their numbers are put together."
 
 nbHowMade """
-narry computes the distance on a row of 120 places and a column of 80, and `floor` turns it into bands. Neighbours of one band become one piece of an SVG path. This way to soften the smaller of two is known as the *polynomial smooth minimum*, and Quilez has [an article](https://iquilezles.org/articles/smin/) on it and its relatives.
+narry computes the distance on a row of 120 places and a column of 80, and `floor` turns it into bands. Neighbors of one band become one piece of an SVG path. This way to soften the smaller of two is known as the *polynomial smooth minimum*, and Quilez has [an article](https://iquilezles.org/articles/smin/) on it and its relatives.
 """ & codeOf("figures.nim", "distance", "mapOf")
 
 nbText: """
@@ -152,7 +152,7 @@ nbInteractive("walk", walkPanel(0.06, 40), """
 nbText: """
 John Hart described this in a paper of the 1990s and called it **sphere tracing**. Joining shapes with the smaller and the larger of two numbers is older: he takes it from a paper by Ricci of 1974.
 
-This is the loop as your GPU runs it, for each pixel. From here on the code is in WGSL, except where we say that it is Nim. `f32` is a float of 32 bits, `i32` a whole number, and `vec3f` three floats together, here the `x`, `y` and `z` of a point or of a direction. They are types of WGSL and not of narry. `land` is the function of the whole landscape, `gone` is how far the ray has walked in metres, `free` is the distance that `land` answers, and `most` is the number of steps the ray may take. `frame` holds the numbers that the page sends for each picture, such as `frame.soft`, how softly the balls of the snowman are joined, and `far` is 260 metres. The ray has met something when the distance is under half a millimetre, or a little more far away. `Walk` is what the loop gives back: how far the ray went, in how many steps, and if it met something:
+This is the loop as your GPU runs it, for each pixel. From here on the code is in WGSL, except where we say that it is Nim. `f32` is a float of 32 bits, `i32` a whole number, and `vec3f` three floats together, here the `x`, `y` and `z` of a point or of a direction. They are types of WGSL and not of narry. `land` is the function of the whole landscape, `gone` is how far the ray has walked in meters, `free` is the distance that `land` answers, and `most` is the number of steps the ray may take. `frame` holds the numbers that the page sends for each picture, such as `frame.soft`, how softly the balls of the snowman are joined, and `far` is 260 meters. The ray has met something when the distance is under half a millimeter, or a little more far away. `Walk` is what the loop gives back: how far the ray went, in how many steps, and if it met something:
 
 """ & wgsl("fn walk(", "// Which way") & """
 
@@ -164,23 +164,23 @@ The function `land` is made as the drawings above were, from simple shapes, `min
 
 """ & codeOf("land.nim", "snowman", "measure") & """
 
-`p.off(0.0, 0.62, 0.0)` is the point as seen from the middle of the first ball, 0.62 metres above the ground. `k` is how softly the balls are joined, 0.25 metres. The other names are functions of the same kind, most of them a few lines. The nose is a cone, the eyes and the buttons are small balls (`coal`), and the arms are thin sticks. The cabin is a box with a roof and a chimney, and each tree is three cones. The ground is a sum of waves, with a hollow for the lake. `measure` gives two numbers, `free` and `real`, and `land` is the first of them. Why there are two is in the section *A distance that is only safe*, with `t.others`; `t.one` is the distance to the nearest tree that was measured.
+`p.off(0.0, 0.62, 0.0)` is the point as seen from the middle of the first ball, 0.62 meters above the ground. `k` is how softly the balls are joined, 0.25 meters. The other names are functions of the same kind, most of them a few lines. The nose is a cone, the eyes and the buttons are small balls (`coal`), and the arms are thin sticks. The cabin is a box with a roof and a chimney, and each tree is three cones. The ground is a sum of waves, with a hollow for the lake. `measure` gives two numbers, `free` and `real`, and `land` is the first of them. Why there are two is in the section *A distance that is only safe*, with `t.others`; `t.one` is the distance to the nearest tree that was measured.
 
-The water of the lake is not in the function: it is flat, so a formula says where a ray meets it. The sky is not there either: it is the colour of a ray that meets nothing.
+The water of the lake is not in the function: it is flat, so a formula says where a ray meets it. The sky is not there either: it is the color of a ray that meets nothing.
 
-After the walk, a picture has five more stages. The shader finds which way the surface faces, where the ray met it. The more the surface looks at the lamp, the more light it gets. Then the shader asks whether something stands between that place and the lamp. It gives the place a colour. Last, it fades what is far away into the colour of the sky. Here is the same valley after each stage: the first two buttons show the walk itself, and the other five these stages. The grey ones have one lamp, and the last two the sun or the moon. All seven ask the same thing: how far?
+After the walk, a picture has five more stages. The shader finds which way the surface faces, where the ray met it. The more the surface looks at the lamp, the more light it gets. Then the shader asks whether something stands between that place and the lamp. It gives the place a color. Last, it fades what is far away into the color of the sky. Here is the same valley after each stage: the first two buttons show the walk itself, and the other five these stages. The gray ones have one lamp, and the last two the sun or the moon. All seven ask the same thing: how far?
 """
 
-nbInteractive("layers", layerPanel(photo("layers.jpg", "The landscape in grey, lit by one lamp", 960, 640), 4, 160), """
+nbInteractive("layers", layerPanel(photo("layers.jpg", "The landscape in gray, lit by one lamp", 960, 640), 4, 160), """
 **Press the seven names in order**, and drag to walk around. **The slider** limits the steps of each ray. With few of them the world stays unfinished: rays that skim over the snow or past an edge give up on the way.
 """)
 
 nbText: """
-**Which way does a surface face?** Go a little to the right, and see if the distance grows. The same for up and for forwards. The three answers together point straight away from the surface. This direction is called the *normal* of the surface, and Quilez has [an article on normals](https://iquilezles.org/articles/normalsSDF/). In the shader, where `e` is a millimetre or a little more, and `normalize` makes the length 1:
+**Which way does a surface face?** Go a little to the right, and see if the distance grows. The same for up and for forwards. The three answers together point straight away from the surface. This direction is called the *normal* of the surface, and Quilez has [an article on normals](https://iquilezles.org/articles/normalsSDF/). In the shader, where `e` is a millimeter or a little more, and `normalize` makes the length 1:
 
 """ & wgsl("fn facing(", "// A second ray") & """
 
-**Is it in the shadow?** Send a second ray from there towards the sun. If it meets something, it is. And the walk knows more than yes or no: it knows how near it passed. The edge of a real shadow is soft, because the sun is a disc and near the edge only a part of it is hidden. We imitate that: the nearer the ray passed, the less light the place gets, and this costs no extra steps (Quilez on [soft shadows](https://iquilezles.org/articles/rmshadows/)).
+**Is it in the shadow?** Send a second ray from there towards the sun. If it meets something, it is. And the walk knows more than yes or no: it knows how near it passed. The edge of a real shadow is soft, because the sun is a disk and near the edge only a part of it is hidden. We imitate that: the nearer the ray passed, the less light the place gets, and this costs no extra steps (Quilez on [soft shadows](https://iquilezles.org/articles/rmshadows/)).
 
 **Where do the hills come from?** From waves, as in [What is a shader?](../what-is-a-shader/). A few sines of different lengths are added, and for the mountains each is folded with `abs`, which makes a sharp crest where a sine passes through 0. `smoothstep` goes gently from 0 to 1, so the hills and the mountains begin only at some distance from the snowman. We chose the many numbers by hand:
 
@@ -188,9 +188,9 @@ nbText: """
 
 There is a catch. For the ground, the function starts from the height of the point above it, which is easy to work out. On a slope that height is *more* than the distance to the ground, so a ray that walked that far could go through a hillside. So the function answers with a part of the height: three quarters of it near by, and half in the mountains, which are steeper (Quilez on [drawing terrain](https://iquilezles.org/articles/terrainmarching/)).
 
-**How many trees are there?** One formula. Space is cut into squares of 6 metres, and `floor` says in which one a point is. Each point is measured from the middle of its own square, so one formula for a tree serves them all. Two sines of the square's number move the tree a little and change its size, so the trees are not all alike. This is called repetition (Quilez on [repetition](https://iquilezles.org/articles/sdfrepetition/)), and a forest costs as much as a tree or two.
+**How many trees are there?** One formula. Space is cut into squares of 6 meters, and `floor` says in which one a point is. Each point is measured from the middle of its own square, so one formula for a tree serves them all. Two sines of the square's number move the tree a little and change its size, so the trees are not all alike. This is called repetition (Quilez on [repetition](https://iquilezles.org/articles/sdfrepetition/)), and a forest costs as much as a tree or two.
 
-**Why does it look cold?** The sun is yellow and the sky is blue. In the shade only the sky lights the snow, so shadows are blue. Then the air between us and the mountains takes on the colour of the sky behind them (Quilez on [fog](https://iquilezles.org/articles/fog/)).
+**Why does it look cold?** The sun is yellow and the sky is blue. In the shade only the sky lights the snow, so shadows are blue. Then the air between us and the mountains takes on the color of the sky behind them (Quilez on [fog](https://iquilezles.org/articles/fog/)).
 """
 
 nbSvg photo("hours.jpg", "The valley at night, at dusk, in the morning and at noon", 972, 652), "Night, dusk, morning and noon: four still pictures, for readers whose browser cannot use a GPU and so cannot move the sun."
@@ -211,7 +211,7 @@ nbText: """
 While Claude was writing the shader, the first shadows came out wrong, with a grain like wood on the snow. Each line of the code looked right. The cause was a number that is right for the walk of a ray and wrong for a shadow, so we explain it here:
 """
 
-nbSvg photo("shadows.jpg", "Two grey pictures of the snowman from behind. On the left the snow has dark swirls, on the right it is smooth", 972, 320),
+nbSvg photo("shadows.jpg", "Two gray pictures of the snowman from behind. On the left the snow has dark swirls, on the right it is smooth", 972, 320),
   "The stage *shadow* of figure 5. Left, the first version, with a grain on the snow that nothing casts. Right, as it is now."
 
 nbText: """
@@ -230,10 +230,10 @@ Here narry does all the work of the picture, the rays too. Each of its 153,600 p
 
 `walking` is an array of true and false, and `gone[walking]` keeps the rays where it is true. So a ray that has met something leaves the arrays, and they get shorter with each step.
 
-The light is then worked out in the same way, with arrays. The picture has one lamp, and no shadows, no colours and no water in the lake:
+The light is then worked out in the same way, with arrays. The picture has one lamp, and no shadows, no colors and no water in the lake:
 """
 
-nbSvg photo("narry.jpg", "The same landscape in grey, drawn by narry", 480, 320), "The valley in one grey stuff under one lamp, drawn by narry on the processor, with no GPU. It took " & formatFloat(parseFloat(readFile(here / "picture.txt").strip.split(" | ")[^1].split(" ")[0]) / 1000.0, ffDecimal, 1) & " seconds, on one core of a shared machine in a cloud."
+nbSvg photo("narry.jpg", "The same landscape in gray, drawn by narry", 480, 320), "The valley in one gray stuff under one lamp, drawn by narry on the processor, with no GPU. It took " & formatFloat(parseFloat(readFile(here / "picture.txt").strip.split(" | ")[^1].split(" ")[0]) / 1000.0, ffDecimal, 1) & " seconds, on one core of a shared machine in a cloud."
 
 nbHowMade """
 The rays walk as shown above. Then `clay`, also in Nim, finds which way each surface faces, by asking the distance six more times, and how much it looks at the lamp:
@@ -250,9 +250,9 @@ let phone = readFile(here / "iphone.txt").strip.splitLines[^1].split("from ")[1]
 let gpuSaid = readFile(here / "gpu.txt").strip.split(" | ")
 
 nbText: &"""
-An array of points and one point at a time give the same distances, to the last bit. We checked it on 20,000 points, on both backends of narry (a backend is the part of the library that holds the numbers and computes). The GPU computes with 32 bits and narry here with 64. On SwiftShader, the program that stands in for a GPU in our tests, half of {gpuSaid[1]} came out within {inFull(gpuSaid[2])} metres of narry's distances and all of them within {inFull(gpuSaid[3])}.
+An array of points and one point at a time give the same distances, to the last bit. We checked it on 20,000 points, on both backends of narry (a backend is the part of the library that holds the numbers and computes). The GPU computes with 32 bits and narry here with 64. On SwiftShader, the program that stands in for a GPU in our tests, half of {gpuSaid[1]} came out within {inFull(gpuSaid[2])} meters of narry's distances and all of them within {inFull(gpuSaid[3])}.
 
-There is one more thing to ask of a distance: is it safe? From {insertSep($free.asked, ',')} points we went as far as the number allows, each in one direction drawn at random. That ended inside something {(if free.inside == 1: "once" else: $free.inside & " times")}, by {free.deepest:.2f} metres. The likely cause is a slope in the mountains that is steeper than we allowed for. We left it as it is.
+There is one more thing to ask of a distance: is it safe? From {insertSep($free.asked, ',')} points we went as far as the number allows, each in one direction drawn at random. That ended inside something {(if free.inside == 1: "once" else: $free.inside & " times")}, by {free.deepest:.2f} meters. The likely cause is a slope in the mountains that is steeper than we allowed for. We left it as it is.
 
 ### What a walk costs
 

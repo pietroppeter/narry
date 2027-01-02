@@ -1,4 +1,4 @@
-# A large system of equations from a photograph: smooth it but keep its edges (each point stays near its value, and near its four neighbours unless there is an edge between).
+# A large system of equations from a photograph: smooth it but keep its edges (each point stays near its value, and near its four neighbors unless there is an edge between).
 # One unknown for each point. Solved full, sparse, and with conjugate gradients, where the table is only a product: a sparse one, or four slices. Writes system.json, and the
 # numbers system.nim reads into the folder given as an argument. One thread.
 import json, os, sys, time

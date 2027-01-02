@@ -19,10 +19,10 @@ narry, an array library for Nim, computes on the processor. Every Mac with an Ap
 - The same small addition a hundred times: 154 ms waiting after each, 3.3 waiting once.
 - Product of two tables of side 2,048: our simple kernel 83 ms, narry on the processor 444, NumPy with no GPU 12, MLX 4.4.
 - The two products of a logistic regression, a million rows of 20 columns, NumPy against MLX: `X @ w` 4.8 and 0.74, `X.T @ g` 1.9 and 5.0. Together about the same.
-- Apple's GPUs and WebGPU have no `float64`. NVIDIA's cards for games compute it at 1/64 of the `float32` speed, the large data centre cards at 1/2. narry's default is `float64`.
+- Apple's GPUs and WebGPU have no `float64`. NVIDIA's cards for games compute it at 1/64 of the `float32` speed, the large data center cards at 1/2. narry's default is `float64`.
 - 3,583 of the 19,215 cases compared with NumPy use nothing that WebGPU lacks.
 - Prices of 26 December 2026, an hour: Modal's T4 $0.54, with $30 of free credits a month, about 55 hours. GitHub's Mac runners are free for public repositories and have an Apple GPU.
-- NVIDIA's names give the generation (Turing, Ampere, Ada, Hopper, Blackwell, Rubin), the family (GeForce, workstation, data centre) and the size, which can be compared only inside one family and generation.
+- NVIDIA's names give the generation (Turing, Ampere, Ada, Hopper, Blackwell, Rubin), the family (GeForce, workstation, data center) and the size, which can be compared only inside one family and generation.
 - Why WebGPU: it runs on the Mac, on the test machines and on rented cards. MLX is better for speed on a Mac alone. A fast matrix product in WebGPU is much work.
 
 ## Terms

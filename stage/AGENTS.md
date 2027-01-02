@@ -10,7 +10,7 @@ page. It began as [narry](https://github.com/pietroppeter/narry)'s, without what
   (`docs/library.nim`). The project whose answers are the right ones is pinned there too, by the step `referee`.
 - One source compiles on Nim 2.4 or later, on Nimony and with `nim js`. Code that only one of them compiles is not merged.
 - A file ported from another project starts with a header naming the file it comes from (`## port-of:`), and the first one adds a
-  `NOTICE` with the copyright notices. Check a licence before reading code closely or reusing it.
+  `NOTICE` with the copyright notices. Check a license before reading code closely or reusing it.
 - Everything outside this repository is read only: no issues, comments or pull requests on any other project. What we find about them
   goes in a post.
 
@@ -83,12 +83,12 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   all.nim               builds every page; a new page adds its import here, a post nothing
   library.nim           whose site this is: name, address, the pin, what the framework pages say about this library alone
   pages.nim             sitePages, the list of the living pages
-  theme.nim             the look: fonts, colours, every CSS rule
+  theme.nim             the look: fonts, colors, every CSS rule
   blocks.nim            the blocks of the pages, and usePage / usePost
-  look.nim              the page The look: colours, typefaces, every block and every part figures share, at work
+  look.nim              the page The look: colors, typefaces, every block and every part figures share, at work
   figures/              what interactive figures share: controls.nim (sliders, choices, switches), a loudspeaker, a picture under a finger
   changelog.nim         the page Changelog; changes.nim reads the merged pull requests from git
-  highlighter.nim       the colours of code in other languages than Nim
+  highlighter.nim       the colors of code in other languages than Nim
   site.nim              the data the living pages share
   data/roadmap.json     the roadmap
   devlog/<slug>.nim     a post; devlog/data/<slug>/ its data and images
@@ -117,7 +117,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
 ## Pages
 
 - **Blocks, not HTML.** A page is Markdown in `nbText`, nimib's blocks, tabelline's `nbTable` and the blocks of `docs/blocks.nim`, whose first
-  comment lists them. No HTML in `nbText`, no CSS and no colours in a page: what is needed twice becomes a block, and its CSS goes in
+  comment lists them. No HTML in `nbText`, no CSS and no colors in a page: what is needed twice becomes a block, and its CSS goes in
   `docs/theme.nim`, from the tokens. `nim r tools/drift.nim --fail ...` (in CI) checks it.
 - Notes have kinds: `nkReference` (what the reference says), `nkNim` (how this library does it), `nkDone` (what was verified), `nkMade` (how something is made), `nkWarning`,
   `nkQuestion` (what is open), `nkInfo`, `nkPlain`.
@@ -138,6 +138,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
 
 ## Tone, privacy, and handing work over
 
+- American spelling everywhere, in pages, comments, messages and names.
 - This is built in public. Professional, playful, kind to every project and person named; credit people for their work. Nothing personal about
   Pietro goes in the repository or on the site, beyond being the author and reviewer.
 - Pietro reviews mostly on a phone: a reply that delivers a page links it rendered, and the pull request. A visual change comes with a phone-width

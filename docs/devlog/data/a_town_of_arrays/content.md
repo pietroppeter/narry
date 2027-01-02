@@ -7,14 +7,14 @@ did:
 ```
 
 ## Point
-A small 3D scene can be made with an array library alone, with no 3D engine. narry computes where every corner of the town is, the colour of each face and which face is in front; the browser's canvas only fills the polygons. Each thing in the town is one array operation, and the second figure shows the line of narry under each step.
+A small 3D scene can be made with an array library alone, with no 3D engine. narry computes where every corner of the town is, the color of each face and which face is in front; the browser's canvas only fills the polygons. Each thing in the town is one array operation, and the second figure shows the line of narry under each step.
 
 ## Facts
 - Town 7 has 24 houses, 190 firs and a lake.
 - Hills (`rfftn`, `irfftn`, `sort`): random numbers taken apart into waves (`rfftn`), each made weaker the shorter it is, and put together again (`irfftn`). The lowest tenth of the land is the lake. The land is 73 by 73 heights.
 - Plots (`choice` with weights): a wish (flat, dry, near the middle), drawn one family at a time.
 - Houses (`∙`): five patterns of a house, turned by a stack of small matrices, one for each house.
-- Paths (`minimum`): the cheapest way to church. Every post asks its eight neighbours again and again, 91 rounds in town 7 (Bellman and Ford's method). Where many pass, there is a path.
+- Paths (`minimum`): the cheapest way to church. Every post asks its eight neighbors again and again, 91 rounds in town 7 (Bellman and Ford's method). Where many pass, there is a path.
 - Firs (`choice`): a second table of waves and `choice`, 190 places at once. A step that is not in the figure levels the land under the church and each house with `argmin`.
 - Lamps (broadcasting, `sum`): every face beside every lamp by broadcasting, one over the square of the distance, added up.
 - Snow (a comparison, `clip`): snow stays on faces that look up, more so high up.

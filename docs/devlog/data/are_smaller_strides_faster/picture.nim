@@ -1,7 +1,7 @@
 ## Draws one walk over a small array as the toy cache of cache.nim sees it, as SVG text. A
 ## tile is an item; the number in it says when the walk reads it (1 is first); the small
 ## letter is its line of memory; a dark tile is a read that had to fetch its line, a light
-## one found the line in the cache. It names no colour: its classes are those of the
+## one found the line in the cache. It names no color: its classes are those of the
 ## drawings of an array (`.arr` in docs/theme.nim).
 import cache
 

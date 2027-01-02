@@ -6,7 +6,7 @@ type
     ## A living page of the site.
     group*: string      ## the question a reader brings: Follow the work, How it is made (and, when there is something to use, Use it)
     title*, href*, what*: string
-    kind*: NoteKind     ## the colour of its card
+    kind*: NoteKind     ## the color of its card
 
 const sitePages* = [
   SitePage(group: "Follow the work", title: "Devlog", href: "devlog/", kind: nkReference,
@@ -22,7 +22,7 @@ const sitePages* = [
   SitePage(group: "How it is made", title: "Human decisions", href: "human-decisions/", kind: nkMade,
            what: "What Pietro decided while agents built the library: each decision in two lines, with its kind and how much weight it had."),
   SitePage(group: "How it is made", title: "The look", href: "look/", kind: nkMade,
-           what: "The colours, the typefaces and every piece the pages are made of, each at work."),
+           what: "The colors, the typefaces and every piece the pages are made of, each at work."),
   SitePage(group: "How it is made", title: "Working rules", href: "agents/", kind: nkMade,
            what: "The working rules of the repository, as the coding agents that build the library read them."),
 ]

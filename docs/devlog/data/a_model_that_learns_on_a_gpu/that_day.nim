@@ -23,7 +23,7 @@ proc slopesAndLoss(X, Y, w: Array; s: LogisticRegression): Array {.raises: Array
   result = concat([reshape(slopes, [-1]), reshape(value, [1])])
 
 # the walk, in `fit`
-  # the optimiser reads its few numbers all the time, so they stay with the processor; the rows stay where they are
+  # the optimizer reads its few numbers all the time, so they stay with the processor; the rows stay where they are
   var w = lbfgs(zeros(k * p, dtype(rows), bkCpu), gtol = s.tol, ftol = 64.0 * 2.220446049250313e-16,
                 maxiter = s.maxIter, maxls = 50)
   while w.why == walking:

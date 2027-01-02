@@ -25,7 +25,7 @@ did:
   - A product, 1,500 by 1,500: 29, 395, 24
   - `LogisticRegression().fit`, 100,000 by 100: 124, 187, 531
   - `PCA(5).fit`, the same table: 22, 88, 50
-- The regression is slower on the GPU because SciPy's optimiser works on the processor: 98 trips in one fit of 15 steps, with only a table times a vector between two of them.
+- The regression is slower on the GPU because SciPy's optimizer works on the processor: 98 trips in one fit of 15 steps, with only a table times a vector between two of them.
 - The regression gets 0.96939 of the rows right in all three ways.
 - Our 17 tests of the GPU also pass on GitHub's Windows machine, where the processor does the GPU's work.
 

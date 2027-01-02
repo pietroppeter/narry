@@ -158,7 +158,7 @@ The one that names `float64` turns classes into columns of zeros and ones, and s
 
 ## Learning in half the digits
 
-Our own examples had the same habit. The logistic regression and the optimiser under it turned everything they were given into `float64`, because SciPy's optimiser does. scikit-learn keeps the dtype of the data, and now ours do.
+Our own examples had the same habit. The logistic regression and the optimizer under it turned everything they were given into `float64`, because SciPy's optimizer does. scikit-learn keeps the dtype of the data, and now ours do.
 Where an example said `dtFloat64`, it now asks this procedure:
 
 ```nim

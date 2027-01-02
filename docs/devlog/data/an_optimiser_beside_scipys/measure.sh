@@ -1,5 +1,5 @@
 #!/bin/sh
-# Times a step of the optimiser on C, on JavaScript and in SciPy: writes speed_c.txt, speed_js.txt and speed_scipy.txt.
+# Times a step of the optimizer on C, on JavaScript and in SciPy: writes speed_c.txt, speed_js.txt and speed_scipy.txt.
 #   sh docs/devlog/data/an_optimiser_beside_scipys/measure.sh
 set -eu
 cd "$(dirname "$0")"

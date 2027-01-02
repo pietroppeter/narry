@@ -1,4 +1,4 @@
-## Checks walk.nim: the 8 bits of a sample there and back, a convolution against its definition, a colour measured back, and above all a walk
+## Checks walk.nim: the 8 bits of a sample there and back, a convolution against its definition, a color measured back, and above all a walk
 ## made from a known recipe, taken apart again: do the same steps, the same pace and the same cracks come out? Prints one line.
 ## targets.sh runs it on Nim, on JavaScript and on Nimony; the post runs it when the page is built.
 when defined(nimony): import std/syncio
@@ -18,7 +18,7 @@ proc plain(): Recipe =
   for i in 0 ..< crackPoints: result.cracks.add (if i in 4 .. 15: 6.0 else: 0.0)
   for i in 0 ..< crackPoints div 2: result.crackLoud.add -20.0 - 0.6 * float(i)
   for k in 0 .. 2:
-    for i in 0 ..< bands: result.colours[k].add -float((k + 1) * i) / 3.0
+    for i in 0 ..< bands: result.colors[k].add -float((k + 1) * i) / 3.0
 
 proc checkWalk*(): string {.raises: ArrayError.} =
   let rng = randomState(31)
@@ -47,8 +47,8 @@ proc checkWalk*(): string {.raises: ArrayError.} =
   sure heard.often[0] + heard.often[1] + heard.often[18] + heard.often[19] < 1.0, "no cracks where the recipe has none"
   sure abs(heard.knock - r.knock) < 1.5, "how much the knock changes"
   sure f.cracks.len > 90 and f.cracks.len < 180, "the number of cracks"
-  let (a, b) = (asarray(got.colours[1]), asarray(r.colours[1]))
-  sure far(a[6 .. ^3] - mean(a[6 .. ^3]), b[6 .. ^3] - mean(b[6 .. ^3])) < 3.0, "the colour of the crush"
+  let (a, b) = (asarray(got.colors[1]), asarray(r.colors[1]))
+  sure far(a[6 .. ^3] - mean(a[6 .. ^3]), b[6 .. ^3] - mean(b[6 .. ^3])) < 3.0, "the color of the crush"
   # no two walks are the same, but the same seed gives the same walk; without chance each step is the one before
   sure far(walk(r, 3.0, randomState(1)), walk(r, 3.0, randomState(1))) == 0.0, "the same seed"
   sure far(walk(r, 3.0, randomState(1)), walk(r, 3.0, randomState(2))) > 0.01, "another seed"

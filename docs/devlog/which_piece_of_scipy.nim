@@ -303,7 +303,7 @@ nbText: &"""
 | All of it in SciPy | {total(elementwise)} lines for four functions and their loop | {total(survey["scipy"]["solve_ivp"], "implicit methods")}, and {survey["scipy"]["solve_ivp"]["implicit methods"].getInt} more that need to solve linear systems | {total(survey["scipy"]["gamma"], "every distribution's base")}, on a base of {survey["scipy"]["gamma"]["every distribution's base"].getInt} for every distribution |
 | Can be finished in this phase | Yes | No, half of it | One distribution of more than a hundred |
 | Called by scikit-learn | No | No | `gammaln` in {survey["scikit_learn"]["files that name the candidates"]["gammaln"].getInt} files, `gammainc` in {survey["scikit_learn"]["files that name the candidates"]["gammainc"].getInt} |
-| Licence | BSD-3-Clause | BSD-3-Clause | BSD-3-Clause, SciPy's and Cephes' |
+| License | BSD-3-Clause | BSD-3-Clause | BSD-3-Clause, SciPy's and Cephes' |
 
 **The root finder**, as the whole of `scipy.optimize.elementwise`: `find_root`, `find_minimum`, and the two that find where to start, `bracket_root` and `bracket_minimum`: from a first guess they look for two places where the function has opposite signs, or for three with the lowest value in the middle.
 
@@ -351,7 +351,7 @@ estimator or the statistic that skips, with `isnan` and `where`. If a third prog
 
 - SciPy 1.18.1: [`_chandrupatla.py`](https://github.com/scipy/scipy/blob/v1.18.1/scipy/optimize/_chandrupatla.py) and
   [its loop](https://github.com/scipy/scipy/blob/v1.18.1/scipy/_lib/_elementwise_iterative_method.py),
-  [`rk.py`](https://github.com/scipy/scipy/blob/v1.18.1/scipy/integrate/_ivp/rk.py) and its neighbours,
+  [`rk.py`](https://github.com/scipy/scipy/blob/v1.18.1/scipy/integrate/_ivp/rk.py) and its neighbors,
   [`_axis_nan_policy.py`](https://github.com/scipy/scipy/blob/v1.18.1/scipy/stats/_axis_nan_policy.py).
 - [xsf](https://github.com/scipy/xsf), the special functions under SciPy, at the commit SciPy 1.18.1 uses: `igam.h`, `gamma.h` and `lanczos.h`, translated from
   Stephen L. Moshier's Cephes.

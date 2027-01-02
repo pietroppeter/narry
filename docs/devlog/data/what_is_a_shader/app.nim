@@ -18,7 +18,7 @@ type
   Context {.importjs: "CanvasRenderingContext2D".} = ref object
   ImageData {.importjs: "ImageData".} = ref object
   Bytes {.importjs: "Uint8ClampedArray".} = ref object
-  Colours = array[3, array[3, float]]      ## of -1, 0 and 1: red, green and blue from 0 to 1
+  Colors = array[3, array[3, float]]      ## of -1, 0 and 1: red, green and blue from 0 to 1
 
 proc getContext(canvas: Element): Context {.importjs: "#.getContext('2d', {willReadFrequently: true})".}
 proc createImageData(c: Context; w, h: int): ImageData {.importjs: "#.createImageData(#, #)".}
@@ -32,7 +32,7 @@ proc wide(canvas: Element): int {.importjs: "#.width".}
 proc tall(canvas: Element): int {.importjs: "#.height".}
 proc screenWide(canvas: Element): int {.importjs: "((c) => Math.min(1600, Math.round(c.clientWidth * (window.devicePixelRatio || 1))))(#)".}
 proc token(name: cstring): cstring {.importjs: "getComputedStyle(document.documentElement).getPropertyValue(#).trim()".}
-proc fill(c: Context; colour: cstring) {.importjs: "#.fillStyle = #".}
+proc fill(c: Context; color: cstring) {.importjs: "#.fillStyle = #".}
 proc fillRect(c: Context; x, y, w, h: int) {.importjs: "#.fillRect(#, #, #, #)".}
 proc valueText(e: Element): cstring {.importjs: "#.value".}
 proc setValue(e: Element; x: cstring) {.importjs: "#.value = #".}
@@ -45,15 +45,15 @@ proc pause(): Future[void] {.importjs: "new Promise(r => setTimeout(r, 30))".}
 proc escaped(s: string): string = s.multiReplace(("&", "&amp;"), ("<", "&lt;"), ("\"", "&quot;"))
 
 let asker = document.createElement("canvas").getContext()
-proc colours(): Colours =
-  ## The colours of the look, asked of a canvas, which knows every way to write one.
+proc colors(): Colors =
+  ## The colors of the look, asked of a canvas, which knows every way to write one.
   for i, name in ["--secondary", "--photo-light", "--primary"]:
     asker.fill(token(name.cstring))
     asker.fillRect(0, 0, 1, 1)
     let d = asker.getImageData(0, 0, 1, 1).data
     for b in 0 .. 2: result[i][b] = d[b] / 255.0
 
-proc frameOf(w, h: int; time: float; many: int; c: Colours): Floats =
+proc frameOf(w, h: int; time: float; many: int; c: Colors): Floats =
   ## What the page sends for a picture: sixteen numbers, in the order of `Frame` in shader.wgsl.
   result = newFloats(16)
   for i, v in [float(w), float(h), time, float(many)]: result[i] = v
@@ -61,7 +61,7 @@ proc frameOf(w, h: int; time: float; many: int; c: Colours): Floats =
     for b in 0 .. 2: result[4 + 4 * i + b] = c[i][b]
     result[7 + 4 * i] = 1.0
 
-proc show(canvas: Element; values: seq[float]; w, h: int; c: Colours) =
+proc show(canvas: Element; values: seq[float]; w, h: int; c: Colors) =
   ## Paints narry's numbers.
   canvas.size(w, h)
   let context = canvas.getContext()
@@ -81,7 +81,7 @@ const noGpu = "This browser gives a page no GPU, so narry draws. Safari has WebG
 proc lineFigure(root: Element; g: Gpu) {.async.} =
   let html = "<canvas class=\"app-paint\" data-by=\"gpu\" role=\"img\" aria-label=\"The picture of the formula\"></canvas>" &
     "<canvas class=\"app-paint\" data-by=\"narry\" role=\"img\" aria-label=\"The picture of the formula\" hidden></canvas>" &
-    "<label class=\"app-title\">The colour of the pixel at x, y is<textarea class=\"app-line\" rows=\"2\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\" autocomplete=\"off\"></textarea></label>" &
+    "<label class=\"app-title\">The color of the pixel at x, y is<textarea class=\"app-line\" rows=\"2\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\" autocomplete=\"off\"></textarea></label>" &
     "<p class=\"app-note\" data-note></p>"
   var names: seq[(string, string)]
   for i, f in offered: names.add ($i, f.name)
@@ -112,7 +112,7 @@ proc lineFigure(root: Element; g: Gpu) {.async.} =
     else:
       note.innerHTML = cstring(f.note & " " & noGpu)
       let (x, y) = (across(rows, columns), up(rows, columns))
-      other.show(toFloats(broadcastTo(f.picture(x, y, 0.0, 5), [rows, columns])), columns, rows, colours())
+      other.show(toFloats(broadcastTo(f.picture(x, y, 0.0, 5), [rows, columns])), columns, rows, colors())
 
   root.whenChosen("pick", proc (value: string) = choose(parseInt(value)))
   if g == nil:
@@ -125,13 +125,13 @@ proc lineFigure(root: Element; g: Gpu) {.async.} =
     root.choose("pick", "")
     discard use($input.valueText, "Your own formula. Try a number in place of another, or x where there is y."))
   choose(1)
-  var c = colours()
+  var c = colors()
   var frames = 0
   proc draw() =
     if g.lost: return
     nextFrame(draw)
     if program == nil or not canvas.inView: return
-    if frames mod 30 == 0: c = colours()           # the reader may turn the light off
+    if frames mod 30 == 0: c = colors()           # the reader may turn the light off
     inc frames
     let w = canvas.screenWide
     canvas.size(w, w * 2 div 3)
@@ -177,7 +177,7 @@ proc twiceFigure(root: Element; g: Gpu) {.async.} =
   var busy = false
   var time = 0.0
   var before = now()
-  var c = colours()
+  var c = colors()
   var (counted, since, rate) = (0, now(), 0.0)
   var dirty = true
   var shader, kernel: Program
@@ -207,7 +207,7 @@ proc twiceFigure(root: Element; g: Gpu) {.async.} =
     if busy or not canvas.inView: (counted, since) = (0, t); return
     if playing: time += min(passed, 1000.0) / 1000.0
     elif not dirty: return
-    c = (if dirty or counted == 0: colours() else: c)
+    c = (if dirty or counted == 0: colors() else: c)
     dirty = false
     if by == "gpu":
       canvas.size(columns, rows)

@@ -285,7 +285,7 @@ let (aplWords, nimWords) = block:
     n += p.nim
   (a, n)
 
-nbSvg(lengthChart(pairs), &"The {pairs.len} programs that keep Iverson's idea. Read a row as: this many words in APL (square), this many in narry (disc). When the two are close, only the signs changed. All together: {aplWords} words against {nimWords}.")
+nbSvg(lengthChart(pairs), &"The {pairs.len} programs that keep Iverson's idea. Read a row as: this many words in APL (square), this many in narry (disk). When the two are close, only the signs changed. All together: {aplWords} words against {nimWords}.")
 
 nbHowMade """
 **1. Counting.** Both programs of a pair are kept as text: Iverson's line as the lecture prints it, ours as it is in the file that runs. `words` walks through the characters and adds one when a name, a number or an operator begins:
@@ -293,7 +293,7 @@ nbHowMade """
 
 """ & codeOf("", "pairs") & """
 
-**2. Drawing.** One scale for all the rows, a square at one length, a disc at the other, and a line between them:
+**2. Drawing.** One scale for all the rows, a square at one length, a disk at the other, and a line between them:
 """ & codeOf("pictures.nim", "lengthChart") & """
 
 **References**

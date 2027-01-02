@@ -52,7 +52,7 @@ build	Speed up array loops		01YPMoam5eTNizcY9WS1eMrk	2026-12-25T00:46
 side quest	Try a plugin that sees whole expressions		01YPMoak7n9zuDprLx69e5Cp	2026-12-25T00:46
 side quest	Show Fortran 90's array language		01YPMoaiSS1yVE7CfvkCwisS	2026-12-25T01:57
 side quest	Heal a picture with missing pixels		01YPMoanDhubP4BSUMd23XoY	2026-12-25T01:58
-research	Research how an optimiser stops		01YPMoakcgyRzywFPSwf96P2	2026-12-25T05:30
+research	Research how an optimizer stops		01YPMoakcgyRzywFPSwf96P2	2026-12-25T05:30
 research	Choose a first piece of SciPy		01YPMoan9nWYaBQQURgpmo8Q	2026-12-25T05:30
 tools and site	Keep scikit-learn and SciPy answers		01YPMoajReAvaqXHGgxLx2J8	2026-12-25T05:30
 side quest	Watch a line learn from points		01YPMoajCqV4FfnFjpixPCVL	2026-12-25T05:30
@@ -60,7 +60,7 @@ side quest	Run Iverson's proofs on random arrays		01YPMoaktr55isQicCbiL2zk	2026-
 coordination	Project coordinator 5		Project coordinator 5	2026-12-25T05:47
 research	Research GPUs for narry	Research releasing narry for Python	01YPMoamdHiVeRttgLkv9ZA9	2026-12-25T06:14
 build	Build SciPy's root finder family		01YPMoaiTcD5kqc3HEY53oDh	2026-12-25T06:21
-build	Build the optimiser for a fit		01YPMoak5J5cdv4RSkNstr1a	2026-12-25T06:37
+build	Build the optimizer for a fit		01YPMoak5J5cdv4RSkNstr1a	2026-12-25T06:37
 release	Write a post for each release	Release narry 0.1 with a Christmas post	01YPMoakGv5wxnBrvrM2NsXW	2026-12-25T06:55
 build	Build a logistic regression like scikit-learn's		01YPMoakpf3RQ39hUg44avyi	2026-12-25T07:13
 research	Measure where a fit spends time		01YPMoaif14dRn9ou5YTQf9U	2026-12-25T07:53

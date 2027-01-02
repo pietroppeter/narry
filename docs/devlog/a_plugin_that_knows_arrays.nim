@@ -245,7 +245,7 @@ proc sigmoid(z: Array): Array = 1 / (1 + exp(-z))
 
 **What does not fit** is seen in two places. Some of it in the text: an expression where a function of yours could change an array halfway is left
 alone, because the loop would read all the arrays first. The rest when the program runs: another dtype, shapes that broadcast, a
-transposed array, the backend that records operations and computes them later. Looking costs about {int(round((at("joined", 10, "centred") - at("nimony", 10, "centred")) * 10))} nanoseconds an expression, once, however large the arrays are.
+transposed array, the backend that records operations and computes them later. Looking costs about {int(round((at("joined", 10, "centered") - at("nimony", 10, "centered")) * 10))} nanoseconds an expression, once, however large the arrays are.
 
 **Compiling** takes five to twelve seconds more the first time, and after a change we could not tell the difference:
 
@@ -286,12 +286,12 @@ The times were taken before this page was built, narry's and NumPy's in turns on
 """
 
 nbSvg(barChart(@[
-  Bar(name: "two operations, a + b * c: today", value: at("nimony", million, "two"), colour: 0),
-  Bar(name: "two operations: one loop", value: at("joined", million, "two"), colour: 2),
-  Bar(name: "two operations: NumPy", value: at("numpy", million, "two"), colour: 1),
-  Bar(name: "twelve operations: today", value: chainNow, colour: 0),
-  Bar(name: "twelve operations: one loop", value: chainLoop, colour: 2),
-  Bar(name: "twelve operations: NumPy", value: chainNumpy, colour: 1)],
+  Bar(name: "two operations, a + b * c: today", value: at("nimony", million, "two"), color: 0),
+  Bar(name: "two operations: one loop", value: at("joined", million, "two"), color: 2),
+  Bar(name: "two operations: NumPy", value: at("numpy", million, "two"), color: 1),
+  Bar(name: "twelve operations: today", value: chainNow, color: 0),
+  Bar(name: "twelve operations: one loop", value: chainLoop, color: 2),
+  Bar(name: "twelve operations: NumPy", value: chainNumpy, color: 1)],
   "nanoseconds an item, a million float64, Nimony",
   "Bar chart: narry today, the plugin's one loop, and NumPy, for two and for twelve operations"),
   "**A million floats: shorter bars are faster.** With one loop, twelve operations cost about as much as two: most of the time goes in moving numbers to and from memory, and that happens once.")
@@ -300,7 +300,7 @@ block:
   for (n, title) in [(10, "ten items"), (1000, "a thousand items"), (million, "a million items")]:
     var table = &"| {title}, ns an item | today | one loop | NumPy |\n|---|---:|---:|---:|\n"
     for (name, what) in [("`a + b` (not joined)", "one"), ("`a + b * c`", "two"), ("twelve operations", "twelve"),
-                         ("`1 / (1 + exp(-z))`", "sigmoid"), ("`w - rate * g`, the rate in an array", "step"), ("`(x - m) / s`, by columns", "centred")]:
+                         ("`1 / (1 + exp(-z))`", "sigmoid"), ("`w - rate * g`, the rate in an array", "step"), ("`(x - m) / s`, by columns", "centered")]:
       table.add &"| {name} | {ns(at(\"nimony\", n, what))} | {ns(at(\"joined\", n, what))} | {ns(at(\"numpy\", n, what))} |\n"
     nbText: table
 
@@ -311,7 +311,7 @@ Read three things in these tables.
 - **Small arrays gain with four operations, and more with twelve.** On ten items the four of `1 / (1 + exp(-z))` are {times(at("nimony", 10, "sigmoid"), at("joined", 10, "sigmoid"))} times faster, and
   twelve {times(at("nimony", 10, "twelve"), at("joined", 10, "twelve"))} times. Starting an operation costs more than adding ten numbers, and one loop starts once. On a million items one loop still makes this formula faster, but NumPy is faster than both ({ns(at("numpy", million, "sigmoid"))} ns an item against {ns(at("joined", million, "sigmoid"))}). (Three operations were not timed.)
 - **An expression that does not fit still pays for the test that says so.** `(x - m) / s` takes the mean of each column from a table, so the shapes differ and
-  the loop cannot run. On ten items it takes {ns(at("joined", 10, "centred"))} ns an item with the plugin and {ns(at("nimony", 10, "centred"))} without.
+  the loop cannot run. On ten items it takes {ns(at("joined", 10, "centered"))} ns an item with the plugin and {ns(at("nimony", 10, "centered"))} without.
 
 ## What real formulas look like
 

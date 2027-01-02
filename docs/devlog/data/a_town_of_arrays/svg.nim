@@ -7,9 +7,9 @@ proc skyRow(p: Palette; which: Array; hour: float): string {.raises: ArrayError.
   let c = toFloats(p.between(which, hour))
   "rgb(" & $int(math.round(255 * c[0])) & "," & $int(math.round(255 * c[1])) & "," & $int(math.round(255 * c[2])) & ")"
 
-proc svgOf*(pic: Picture; colours: Array; p: Palette; hour: float; label: string): string {.raises: ArrayError.} =
+proc svgOf*(pic: Picture; colors: Array; p: Palette; hour: float; label: string): string {.raises: ArrayError.} =
   let xy = toFloats(pic.points)
-  let rgb = toFloats(colours)
+  let rgb = toFloats(colors)
   result = "<svg class=\"town\" viewBox=\"0 0 720 560\" role=\"img\" aria-label=\"" & label & "\"><defs><linearGradient id=\"town-sky\" x2=\"0\" y2=\"1\">" &
     "<stop stop-color=\"" & skyRow(p, p.high, hour) & "\"/><stop offset=\"1\" stop-color=\"" & skyRow(p, p.low, hour) &
     "\"/></linearGradient></defs><rect width=\"720\" height=\"560\" fill=\"url(#town-sky)\"/><g fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"7\" stroke-linejoin=\"round\" transform=\"scale(.1)\">"

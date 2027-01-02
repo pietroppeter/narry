@@ -19,7 +19,7 @@ the same day, asked for a filter by kind ("I want to be able to filter by type i
 ## Decision
 
 - A post's number is a code and a number: `research`, `plan`, `build`, `tool`, `perf`, `side`, `release`. The numbers of a code go up by one.
-- The full reference is `side.16 · 25 Dec 2026`. A tile of the Devlog page has the number alone, because its colour is the code.
+- The full reference is `side.16 · 25 Dec 2026`. A tile of the Devlog page has the number alone, because its color is the code.
 - A number never changes once it is on `main`, not even when the post changes kind. A gap is fine.
 - The codes on the Devlog page are tags to press: one shows only the posts of its kind.
 - Addresses stay as they are, made from the title. `devlog/#side.16` leads to the card of a post.

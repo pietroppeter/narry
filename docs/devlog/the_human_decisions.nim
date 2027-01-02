@@ -82,7 +82,7 @@ from those entries when the page is built. In about 22 hours there are **{all.le
   requests for something new. Of the {design} decisions about the design of the library,
   {all.own(dkDesign)} are; the other {design - all.own(dkDesign)} were a choice among options an agent gave him, or an ok.
 - **He sent something back {sentBack.len} times**, and {onPages} of them were about something he could
-  see: a figure, a colour, a post without its code.
+  see: a figure, a color, a post without its code.
 - **He reversed himself {reversed.len} times**, always on the same day, a few minutes to about two
   hours later.
 - **{asked.len} times he asked a question first.** {askedOk} of these ended in an ok: there the

@@ -83,7 +83,7 @@ The matrix product of two `float32` tables of side 400 went from {t(before, "pro
 
 ## A choice in the loop
 
-NumPy rounds a half to the even neighbour: 0.5 becomes 0, 1.5 becomes 2, 2.5 becomes 2. We did it as one would explain it: find the whole number below, look at the rest, and if it is exactly a half ask whether the number below is even. A
+NumPy rounds a half to the even neighbor: 0.5 becomes 0, 1.5 becomes 2, 2.5 becomes 2. We did it as one would explain it: find the whole number below, look at the rest, and if it is exactly a half ask whether the number below is even. A
 processor guesses the answer of each question before it has it, to go on meanwhile. On random numbers it guesses wrong half of the time, and starts again.
 
 The same can be said without a question. A `float64` has 53 binary digits. From 2 to the 52 on, all of them are taken by the whole part, and none is left for a fraction. So add that number, and the fraction has to go: the

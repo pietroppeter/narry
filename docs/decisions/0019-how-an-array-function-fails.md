@@ -33,7 +33,7 @@ marked in one line (`{.push raises.}`) and raises an error code, with the messag
 - **A failure raises `ArrayError`, with a message, on Nim 2 (C and JavaScript) and on
   Nimony.** `try` and `except ArrayError as e` read the same on both, and `e.msg` says what
   did not fit: what a Python user expects.
-- **The user can pick.** A program built with `-d:narryStop` gets the other behaviour: a
+- **The user can pick.** A program built with `-d:narryStop` gets the other behavior: a
   failure stops the program with its message, nothing raises, and on Nimony nothing has to be
   marked.
 - Every failure of the library goes through one procedure, `fail(message)`, in one

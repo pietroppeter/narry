@@ -28,13 +28,13 @@ proc gain(target, text: string): float = ns(target, "each", text) / ns(target, "
 nbText: &"""
 A line such as `sin(x) * cos(y)` gives a number for every place of the plane. Take that number for a height, and the line is a landscape. The figure below draws it while you type.
 
-The figure is a program in Nim, compiled to JavaScript when this page was built, and it runs in your browser, on the processor and not on the GPU. narry, our array library for Nim, computes the heights and the colours. Plain Nim, without narry, reads the line you type.
+The figure is a program in Nim, compiled to JavaScript when this page was built, and it runs in your browser, on the processor and not on the GPU. narry, our array library for Nim, computes the heights and the colors. Plain Nim, without narry, reads the line you type.
 
 What came out (the times were measured before, on a computer in the cloud, not on your phone):
 
 - **Nim compiles a program before it runs, and yet the formula you type becomes a function**, with about 300 lines of Nim and nothing to download. They cut the line into a list of small steps.
 - **The list is best read once, with every step done on a whole array.** Reading it again for every point gives the same numbers, and is slower. For about 100,000 points, compiled to C, reading for every point takes {shown(gain("C", valleys))} times as long for a formula of 18 steps. For `sin(x) * cos(y)` it takes {shown(gain("C", "sin(x) * cos(y)"))} times as long, because it also takes every sine and cosine again at every point.
-- **For the colours, a function called for every point is faster than operations on whole arrays.** The colours come from a function with choices in it, such as whether a contour line passes here, and that function is known when the page is built. There `vectorize`, narry's new way to carry a function of your own over an array, is {shown(ns("Node", "paint arrays") / ns("Node", "paint each"))} times faster than arrays in JavaScript, and simpler to read.
+- **For the colors, a function called for every point is faster than operations on whole arrays.** The colors come from a function with choices in it, such as whether a contour line passes here, and that function is known when the page is built. There `vectorize`, narry's new way to carry a function of your own over an array, is {shown(ns("Node", "paint arrays") / ns("Node", "paint each"))} times faster than arrays in JavaScript, and simpler to read.
 - **A map can show what is not there.** Seen from far away, `sin(x^2 + y^2)` is a carpet of rings in rows. Only the ones around the middle are real.
 
 ## Play
@@ -49,7 +49,7 @@ proc still(): string =
 nbInteractive("landscape", still(), "Blue is below 0 and deeper blue is lower. Land goes from green over gold and purple to white at the top. The dark lines join places of one height. *Copy a link* gives the address of your own landscape.")
 nbHowMade(&"""
 1. The line is cut into steps by `parse` (section 2), and the steps run on two arrays, a row of x and a column of y (section 3).
-2. Every height gets a colour, some light and perhaps a contour line, by one function that `vectorize` carries over the picture (section 4).
+2. Every height gets a color, some light and perhaps a contour line, by one function that `vectorize` carries over the picture (section 4).
 3. While something moves, the picture has only as many points as take about 22 ms. When it rests, it has one for every point of the screen, up to 810,000.
 
 The fingers are followed by `fingers.nim`, written for the explorer of Mandelbrot and Julia sets, another side quest (a small project that uses narry for something playful, as this one does).
@@ -143,17 +143,17 @@ A height is not a picture yet. Four things make it one.
 
 **Light.** The sun stands at the top left. A slope that faces it is bright and one that turns away is dark, and our eyes make a hill of that. The slope is the height to the right minus the height here, and the same with the one below.
 
-**Lines.** A contour line runs where two neighbours stand on different floors: 0.39 and 0.41, when there is a line every 0.2. Where lines would come so close that they paint everything black, they fade.
+**Lines.** A contour line runs where two neighbors stand on different floors: 0.39 and 0.41, when there is a line every 0.2. Where lines would come so close that they paint everything black, they fade.
 
 **Nothing.** The root of -1 and the logarithm of -3 are not numbers. There the map stays blank.
 
-First we wrote all of this with arrays, as one does in NumPy: some sixty operations, with a `where` for every choice. Then as a function of three heights, here, to the right and below. In it, `within` keeps a number between two limits, `table` holds the colours, and `here != here` is true only when the height is NaN, not a number. `finite` is false for NaN and for infinity. `relief`, `sunny` and `dark` are constants: how high the highest land stands, how bright flat ground is, and how dark a contour line is. The answer is one number that holds the red, the green and the blue:
+First we wrote all of this with arrays, as one does in NumPy: some sixty operations, with a `where` for every choice. Then as a function of three heights, here, to the right and below. In it, `within` keeps a number between two limits, `table` holds the colors, and `here != here` is true only when the height is NaN, not a number. `finite` is false for NaN and for infinity. `relief`, `sunny` and `dark` are constants: how high the highest land stands, how bright flat ground is, and how dark a contour line is. The answer is one number that holds the red, the green and the blue:
 """
 nbText: codeOf("picture.nim", "paint")
 nbText: &"""
-`vectorize(paint(…), here, right, below)` carries it over the picture. If `h` is the table of all the heights, `right` is `h[_ .. ^2, 1 .. _]` (in NumPy `h[:-1, 1:]`), the same heights moved by one. A few lines of JavaScript in `app.nim` then take each number apart and write its three colours into the canvas of the page. The colours of the two ways are the same, all of them.
+`vectorize(paint(…), here, right, below)` carries it over the picture. If `h` is the table of all the heights, `right` is `h[_ .. ^2, 1 .. _]` (in NumPy `h[:-1, 1:]`), the same heights moved by one. A few lines of JavaScript in `app.nim` then take each number apart and write its three colors into the canvas of the page. The colors of the two ways are the same, all of them.
 
-| 99,856 colours, in ns each | compiled to C | JavaScript |
+| 99,856 colors, in ns each | compiled to C | JavaScript |
 |---|---:|---:|
 | sixty operations on arrays | {shown(ns("C", "paint arrays"))} | {shown(ns("Node", "paint arrays"))} |
 | one function, with `vectorize` | {shown(ns("C", "paint each"))} | {shown(ns("Node", "paint each"))} |
@@ -164,7 +164,7 @@ This is the case `vectorize` was made for. The function is known when the page i
 
 Choose *rings that lie* in the figure. The formula is `sin(x^2 + y^2)`: rings around the middle that get closer and closer, and nothing else. The map shows a carpet of them, in rows. Zoom in on any but the middle one, and it dissolves.
 
-The picture asks the formula only at its points. Far from the middle the sine goes up and down between one point and the next, near the edge more than once, and the picture never hears of it. At some places the wave goes round exactly once from point to point, so every point lands at the same spot of it. Neighbouring points then get nearly the same height, and the heights change faster the further you go from there. The real middle of the rings looks just like that, so the map shows a middle with rings around it here too. We call it a ghost.
+The picture asks the formula only at its points. Far from the middle the sine goes up and down between one point and the next, near the edge more than once, and the picture never hears of it. At some places the wave goes round exactly once from point to point, so every point lands at the same spot of it. Neighboring points then get nearly the same height, and the heights change faster the further you go from there. The real middle of the rings looks just like that, so the map shows a middle with rings around it here too. We call it a ghost.
 
 It is easy to say where the ghosts are. Between a point and the next, a step `d` further, x² grows by about 2xd. A full turn of the sine is 2π, so the ghosts stand where 2xd = 2π, at x = π/d. Here is that place for a map 100 wide with 900 points on a side. Then come six heights on a line across the ghost, and six on a line across a real middle of rings, which starts from the ghost's height:
 """
@@ -185,7 +185,7 @@ The name for this is *aliasing*. It is why a wheel in a film seems to turn backw
 ## What was checked
 """
 nbNote """
-On Nim, on JavaScript and on Nimony (a new compiler for Nim, which narry supports too), `check.nim` reads 40 formulas and asks for 120 heights, and Python gives the same ones, to the last digit or the one before it. 13 lines with a mistake are refused, each with the place of the mistake. 400 formulas made by chance give the same bits read once and read for every point, at 52,000 points. We asked 100 of the 400 again on the backend that records the operations and computes them later, with the same bits. The two ways to paint agree on every colour of 9 landscapes.
+On Nim, on JavaScript and on Nimony (a new compiler for Nim, which narry supports too), `check.nim` reads 40 formulas and asks for 120 heights, and Python gives the same ones, to the last digit or the one before it. 13 lines with a mistake are refused, each with the place of the mistake. 400 formulas made by chance give the same bits read once and read for every point, at 52,000 points. We asked 100 of the 400 again on the backend that records the operations and computes them later, with the same bits. The two ways to paint agree on every color of 9 landscapes.
 
 In Chromium at the size of an iPhone, with simulated touches: the page still scrolls under a finger until the picture is tapped, one finger moves it, two zoom it, a double tap comes closer, a link brings back its formula and its place.
 """, nkDone, "Checked"

@@ -1,5 +1,5 @@
 ## Python in a page, for a post that shows narry and a Python library side by side: `nbPython` runs its code when the page is built, in the page's
-## own program, and shows it with what it printed. It is nimib's `nbPython`, in the colours of the site. Python runs through
+## own program, and shows it with what it printed. It is nimib's `nbPython`, in the colors of the site. Python runs through
 ## [nimpy](https://github.com/yglukhov/nimpy), so this module is imported only by a page that needs it; `tools/setup.sh` installs NumPy. A page whose Python
 ## imports narry calls `narryInPython()` first.
 import std/[os, osproc, strutils]

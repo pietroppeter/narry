@@ -9,7 +9,7 @@ fn cell(x: u32, y: u32) -> u32 {
 
 @compute @workgroup_size(8, 8) fn item(@builtin(global_invocation_id) at: vec3u) {
   if (at.x >= size.x || at.y >= size.y) { return; }
-  var nine = 0u;                                                    // the cell and its eight neighbours
+  var nine = 0u;                                                    // the cell and its eight neighbors
   for (var down = 0u; down < 3u; down++) {
     for (var right = 0u; right < 3u; right++) {
       nine += cell(at.x + size.x + right - 1u, at.y + size.y + down - 1u);

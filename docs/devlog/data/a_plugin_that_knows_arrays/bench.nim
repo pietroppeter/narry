@@ -14,7 +14,7 @@ proc two(a, b, c: Array): Array {.canFail.} = a + b * c
 proc twelve(a, b: Array): Array {.canFail.} =
   (((((a * b + a) * b + a) * b + a) * b + a) * b + a) * b + a
 proc sigmoid(z: Array): Array {.canFail.} = 1 / (1 + exp(-z))
-proc centred(x, m, s: Array): Array {.canFail.} = (x - m) / s
+proc centered(x, m, s: Array): Array {.canFail.} = (x - m) / s
 proc step(w, rate, g: Array): Array {.canFail.} = w - rate * g
 proc one(a, b: Array): Array {.canFail.} = a + b
 
@@ -45,7 +45,7 @@ proc run() {.canFail.} =
     put "twelve", twelve(a, b)
     put "sigmoid", sigmoid(a)
     put "step", step(a, rate, b)
-    put "centred", centred(table, means, spread)
+    put "centered", centered(table, means, spread)
     var x, y, w, z: seq[float]
     x = values(a).f
     y = values(b).f

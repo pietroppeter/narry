@@ -199,11 +199,11 @@ It looks harmless. The same loop, with the rows taken out of their references be
 nbText: code("one_loop.nim", "proc strided")
 
 nbSvg(barChart(@[
-  Bar(name: "as in narry, checks on (-d:release)", value: at("loop_release", 1000, "walked"), colour: 0),
-  Bar(name: "as in narry, checks off (-d:danger)", value: walked, colour: 0),
-  Bar(name: "plain rows, checks on", value: at("loop_release", 1000, "strided"), colour: 2),
-  Bar(name: "plain rows, checks off", value: at("loop_release", 1000, "unchecked"), colour: 2),
-  Bar(name: "the same, with the widest instructions", value: at("loop_release", 1000, "cloned"), colour: 1)],
+  Bar(name: "as in narry, checks on (-d:release)", value: at("loop_release", 1000, "walked"), color: 0),
+  Bar(name: "as in narry, checks off (-d:danger)", value: walked, color: 0),
+  Bar(name: "plain rows, checks on", value: at("loop_release", 1000, "strided"), color: 2),
+  Bar(name: "plain rows, checks off", value: at("loop_release", 1000, "unchecked"), color: 2),
+  Bar(name: "the same, with the widest instructions", value: at("loop_release", 1000, "cloned"), color: 1)],
   "nanoseconds an item, a thousand float64, on C",
   "Bar chart: one sum written five ways, in nanoseconds an item"),
   &"**One sum, on a thousand floats.** Either change alone is not enough: with a check at each item the plain rows are no faster. With both, {ns(at(\"loop_release\", 1000, \"unchecked\"))} ns instead of {ns(at(\"loop_release\", 1000, \"walked\"))}.")
@@ -266,10 +266,10 @@ ways of the diagram, on rows that are already plain. This is the code for reuse 
 nbText: code("chains.nim", "proc overTheLast", "proc inBlocks")
 
 nbSvg(barChart(@[
-  Bar(name: "a new array for each operation", value: chain("chains_c", million, 12, "new"), colour: 0),
-  Bar(name: "reuse: each answer over the last", value: chain("chains_c", million, 12, "over"), colour: 2),
-  Bar(name: "blocks of 1024 items", value: chain("chains_c", million, 12, "blocks_1024"), colour: 2),
-  Bar(name: "one joined loop", value: chain("chains_c", million, 12, "joined"), colour: 1)],
+  Bar(name: "a new array for each operation", value: chain("chains_c", million, 12, "new"), color: 0),
+  Bar(name: "reuse: each answer over the last", value: chain("chains_c", million, 12, "over"), color: 2),
+  Bar(name: "blocks of 1024 items", value: chain("chains_c", million, 12, "blocks_1024"), color: 2),
+  Bar(name: "one joined loop", value: chain("chains_c", million, 12, "joined"), color: 1)],
   "nanoseconds an item for twelve operations, a million float64, on C",
   "Bar chart: twelve operations in a chain, four ways, in nanoseconds an item"),
   "**Twelve operations, a million floats.** Reuse halves the time. Blocks and the joined loop go further, since the numbers stay in the cache between operations.")
@@ -370,12 +370,12 @@ nbText: """
 """
 
 nbSvg(barChart(@[
-  Bar(name: "a + b * c: narry today", value: exprNow, colour: 0),
-  Bar(name: "a + b * c: with the prototype", value: exprNew, colour: 2),
-  Bar(name: "a + b * c: NumPy", value: exprNumpy, colour: 1),
-  Bar(name: "twelve operations: narry today", value: chainNow, colour: 0),
-  Bar(name: "twelve operations: with the prototype", value: chainNew, colour: 2),
-  Bar(name: "twelve operations: NumPy", value: chainNumpy, colour: 1)],
+  Bar(name: "a + b * c: narry today", value: exprNow, color: 0),
+  Bar(name: "a + b * c: with the prototype", value: exprNew, color: 2),
+  Bar(name: "a + b * c: NumPy", value: exprNumpy, color: 1),
+  Bar(name: "twelve operations: narry today", value: chainNow, color: 0),
+  Bar(name: "twelve operations: with the prototype", value: chainNew, color: 2),
+  Bar(name: "twelve operations: NumPy", value: chainNumpy, color: 1)],
   "nanoseconds an item, a million float64, on C, -d:release",
   "Bar chart: narry today, with the prototype, and NumPy, in nanoseconds an item"),
   "**The library itself, before and after.** Built as most programs are, with `-d:release`.")
@@ -454,7 +454,7 @@ And what not to try now, with the reason:
 
 nbNote("""
 Two points of decision 0054 deserve a look. The checks inside the library's loops go away in
-every build, also in one that asked for them, and one check per run stands in their place. And a temporary is recognised by
+every build, also in one that asked for them, and one check per run stands in their place. And a temporary is recognized by
 counting its owners, which Nim 2 and Nimony can do and JavaScript cannot, so the same formula makes more arrays in a browser.
 
 **Pietro's answer**, 25 December 2026: yes to both.

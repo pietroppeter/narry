@@ -131,7 +131,7 @@ nbText: """
 
 Each frame of this picture is one turn of the computation, done by narry in your browser
 on an array of 105 by 140 points. A turn applies the rule of the next section once to every point, and a point
-leaves when its number gets farther than 2 from the origin. Purple points have not left yet. The others are grey,
+leaves when its number gets farther than 2 from the origin. Purple points have not left yet. The others are gray,
 darker the longer they stayed.
 """
 
@@ -144,12 +144,12 @@ it appear.
 """)
 
   nbHowMade """
-**1. The piece of the plane.** A tap gives a centre and a width. `across` makes the row of its columns, `down` the column of its rows; both are shown further down, in *A row and a column*.
+**1. The piece of the plane.** A tap gives a center and a width. `across` makes the row of its columns, `down` the column of its rows; both are shown further down, in *A row and a column*.
 
 **2. A turn, 25 times a second.** The browser keeps five arrays and calls `turn`, the same procedure the post explains, until the limit is reached. After each turn the picture is drawn again:
 """ & codeOf("app.nim", "look", "main") & """
 
-**3. From counts to shades.** A point that is still here takes the page's main colour. The others get one of eleven greys, by how many turns they stayed after the first point of the picture left. Equal neighbours in a row become one rectangle, and each shade is one
+**3. From counts to shades.** A point that is still here takes the page's main color. The others get one of eleven grays, by how many turns they stayed after the first point of the picture left. Equal neighbors in a row become one rectangle, and each shade is one
 path, which is what keeps 14,700 points quick to draw:
 """ & codeOf("picture.nim", "shade", "squares", "picture") & """
 
@@ -158,7 +158,7 @@ The six small pictures further down are made by the same `squares`, from `turns`
 **References**
 
 - Computing every point at once, turn by turn: Nicolas Rougier's [*From Python to NumPy*](https://www.labri.fr/perso/nrougier/from-python-to-numpy/), section *Temporal vectorization*. He uses a mask, and we do not.
-- Colouring a point by how long it stayed is the *escape time* algorithm: [*Plotting algorithms for the Mandelbrot set*](https://en.wikipedia.org/wiki/Plotting_algorithms_for_the_Mandelbrot_set).
+- Coloring a point by how long it stayed is the *escape time* algorithm: [*Plotting algorithms for the Mandelbrot set*](https://en.wikipedia.org/wiki/Plotting_algorithms_for_the_Mandelbrot_set).
 - The squares: [paths in SVG](https://www.w3.org/TR/SVG2/paths.html).
 """
 
@@ -202,7 +202,7 @@ The part up is the same in every column, so it is **one column**:
 nbText: code("mandelbrot.nim", "proc across*", "proc down*")
 
 nbText: """
-A `Window` is a piece of the plane: its centre `x` and `y`, its width, and how many rows and columns of points it has. `raises: ArrayError` says how a procedure can fail.
+A `Window` is a piece of the plane: its center `x` and `y`, its width, and how many rows and columns of points it has. `raises: ArrayError` says how a procedure can fail.
 
 Distance from the origin, squared, is `cr * cr + ci * ci`. Broadcasting repeats the row
 downwards and the column across, without copying either, and the sum is a picture:
@@ -249,7 +249,7 @@ block:
   var all: seq[Array]
   for limit in limits: all.add turns(w, limit)
   nbSvg(pictures(all, limits, "The Mandelbrot set after 1, 2, 4, 8, 16 and 50 turns"),
-    "**The set appears by losing points.** Purple: the points still within 2 after that many turns. After one turn they are a disc wider than the picture, because `z` is `c` itself; each turn cuts a finer edge. Grey: the points that left, darker the longer they stayed.")
+    "**The set appears by losing points.** Purple: the points still within 2 after that many turns. After one turn they are a disk wider than the picture, because `z` is `c` itself; each turn cuts a finer edge. Gray: the points that left, darker the longer they stayed.")
 
 nbText: """
 The first published picture of the set was made of characters. It is the last page of a paper on
@@ -338,11 +338,11 @@ The whole set, 50 turns, 300 by 400 points. The bars are the time of the whole p
 """
 
 nbSvg(barChart(@[
-  Bar(name: "loops that stop when a point leaves", value: loopsC, colour: 1),
-  Bar(name: "loops that do all 50 turns", value: loopsAllC, colour: 1),
-  Bar(name: "NumPy, one complex array", value: numpyComplex, colour: 0),
-  Bar(name: "NumPy, two real arrays", value: numpyReals, colour: 0),
-  Bar(name: "narry, two real arrays", value: libraryC, colour: 2)],
+  Bar(name: "loops that stop when a point leaves", value: loopsC, color: 1),
+  Bar(name: "loops that do all 50 turns", value: loopsAllC, color: 1),
+  Bar(name: "NumPy, one complex array", value: numpyComplex, color: 0),
+  Bar(name: "NumPy, two real arrays", value: numpyReals, color: 0),
+  Bar(name: "narry, two real arrays", value: libraryC, color: 2)],
   "nanoseconds a point, 50 turns, on C",
   "Bar chart: the Mandelbrot set by loops, by NumPy and by narry, in nanoseconds a point"),
   &"**The same picture, five ways.** The first two bars are plain loops in Nim, the third and the fourth {numpyName}, the last narry. narry and *NumPy, two real arrays* do the same {operations} operations a turn.")
@@ -475,7 +475,7 @@ Three side quests are proposed:
   place. A write at a list of places does not: when a place is in the list twice, the second write replaces the first.
 - **Newton's fractal.** Which root of an equation does each point of the plane fall into? A few
   lines once there are complex numbers, and a first use of them.
-- **How deep can a picture go?** Zoom until two neighbouring points are the same float64, and
+- **How deep can a picture go?** Zoom until two neighboring points are the same float64, and
   see the picture break; then the same with float32, which breaks far sooner.
 
 ## Sources

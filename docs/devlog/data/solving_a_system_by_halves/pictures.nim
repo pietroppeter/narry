@@ -1,4 +1,4 @@
-## The picture of the four steps, as SVG text. No colour is named but the tokens.
+## The picture of the four steps, as SVG text. No color is named but the tokens.
 import std/strutils
 
 proc at(x: float): string = formatFloat(x, ffDecimal, 1)

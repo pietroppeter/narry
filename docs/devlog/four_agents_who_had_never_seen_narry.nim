@@ -69,13 +69,13 @@ The agent that made the island also left a note for us at the end of its page, *
 
 narry could already draw an array, with [`draw`](../a-standard-way-to-draw-an-array/). That drawing explains an array's shape and how its numbers are placed: each number has a large tile, and a long axis is cut to its first and last items. Three of the agents used `draw` for that, on tables of at most 5 by 5. For a pattern of 200 by 200 numbers they needed something else, one pixel for each number.
 
-narry had no function for that. So three agents wrote code of their own that makes a PNG file byte by byte, and the fourth did the same for a BMP. Here is how the agent of the first row explained it, in the middle of its work. The *stencil* is the small table that says which neighbours of a cell are added up, and a *field* is an array with a number for each point of the pattern:
+narry had no function for that. So three agents wrote code of their own that makes a PNG file byte by byte, and the fourth did the same for a BMP. Here is how the agent of the first row explained it, in the middle of its work. The *stencil* is the small table that says which neighbors of a cell are added up, and a *field* is an array with a number for each point of the pattern:
 
 > narry's own `draw` works well for small arrays, less so for 200×200 fields. So I'll use `draw` to explain the stencil and write a small PNG encoder for the pattern images.
 
 Now the module `narry/picture` does it. To show it we need a pattern, so this Nim code grows a coat like theirs, and it ran when this page was built. It is the Gray-Scott model, and with these constants it makes winding stripes. `u` is food and `v` is pigment, a number of each for every cell. In each step:
 
-- both spread to the four neighbours of every cell. `roll` moves the whole array by one cell, so four calls of it give the four neighbours. `- 4.0 * a` takes away the cell itself, once for each neighbour, so a cell moves towards what is around it.
+- both spread to the four neighbors of every cell. `roll` moves the whole array by one cell, so four calls of it give the four neighbors. `- 4.0 * a` takes away the cell itself, once for each neighbor, so a cell moves towards what is around it.
 - where the two meet, the pigment eats the food and grows by what it has eaten.
 - a little new food comes in, and a part of the pigment goes away.
 """
@@ -95,13 +95,13 @@ nbCode:
     v += 0.1 * spread(v) + eaten - 0.097 * v
 
 nbText: """
-`savePicture("coat.png", v)` saves the array as a PNG file. `picture(v)` gives the bytes of the same PNG without writing a file, which is what a web page needs. Both take the same other arguments, such as a list of colours:
+`savePicture("coat.png", v)` saves the array as a PNG file. `picture(v)` gives the bytes of the same PNG without writing a file, which is what a web page needs. Both take the same other arguments, such as a list of colors:
 """
 
-nbPicture("The pigment `v`. Without a list of colours, the smallest number is dark purple and the largest is yellow.", 480):
+nbPicture("The pigment `v`. Without a list of colors, the smallest number is dark purple and the largest is yellow.", 480):
   picture(v)
 
-nbPicture("The same array with a list of colours, from the one of the smallest number to the one of the largest. The colours between them are mixed.", 480):
+nbPicture("The same array with a list of colors, from the one of the smallest number to the one of the largest. The colors between them are mixed.", 480):
   picture(v, ["#f3d9a4", "#c98a3c", "#2a1608"])
 
 nbText: &"""
@@ -115,8 +115,8 @@ nbPicture("Three tables, stacked into one array of 160 by 240 by 3.", 480):
 nbText: &"""
 We made four choices in this module ([decision 0150](../../decisions/#0150-an-array-is-saved-as-a-picture-by-a-module-of-its-own)):
 
-- **The names.** The module has `picture` and `savePicture`, and `draw` stays as it was: a drawing explains an array, and a picture shows many numbers at once. In Python the closest thing is matplotlib's `imsave(path, a, cmap, vmin, vmax)`. Here the last three are called `colours`, `low` and `high`: the list of colours, and the numbers that get its first and its last colour.
-- **The default colours** are viridis, as in matplotlib: they get lighter at an even pace, also for a reader who does not see red and green apart. We keep 16 of its 256 colours and mix the others, so a pixel differs from matplotlib's by at most 7 steps of 255 in red, green or blue.
+- **The names.** The module has `picture` and `savePicture`, and `draw` stays as it was: a drawing explains an array, and a picture shows many numbers at once. In Python the closest thing is matplotlib's `imsave(path, a, cmap, vmin, vmax)`. Here the last three are called `colors`, `low` and `high`: the list of colors, and the numbers that get its first and its last color.
+- **The default colors** are viridis, as in matplotlib: they get lighter at an even pace, also for a reader who does not see red and green apart. We keep 16 of its 256 colors and mix the others, so a pixel differs from matplotlib's by at most 7 steps of 255 in red, green or blue.
 - **In a table, which is an array of two axes, a NaN is transparent**, so a hole in the data does not look like a number.
 - **It needs no other package.** A PNG holds compressed bytes, and two of the agents installed the package zippy for that. narry has no dependencies, so the module has a small compressor of its own, about 100 lines. We compared it with Pillow, Python's library for images, on two smooth pictures, and narry's files were larger: by 9% for a table of 256 by 256 numbers, and by 62% for a picture in red, green and blue.
 

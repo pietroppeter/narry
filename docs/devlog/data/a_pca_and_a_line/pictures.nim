@@ -1,4 +1,4 @@
-## The two pictures of the post, as SVG text in the page's own colours: points of three kinds on a plane, and points with a line through them.
+## The two pictures of the post, as SVG text in the page's own colors: points of three kinds on a plane, and points with a line through them.
 import std/strutils
 
 const
@@ -20,7 +20,7 @@ func text(px, py: float; anchor, s: string): string =
   "<text class=\"lab\" x=\"" & n(px) & "\" y=\"" & n(py) & "\" text-anchor=\"" & anchor & "\">" & s & "</text>"
 
 func mark(kind: int; px, py: float): string =
-  ## A square, a circle or a triangle, each in its colour, so that the kinds are told apart without the colours too.
+  ## A square, a circle or a triangle, each in its color, so that the kinds are told apart without the colors too.
   case kind
   of 0: "<rect fill=\"var(--primary)\" fill-opacity=\"0.8\" x=\"" & n(px - 3.0) & "\" y=\"" & n(py - 3.0) & "\" width=\"6\" height=\"6\"/>"
   of 1: "<circle fill=\"none\" stroke=\"var(--secondary)\" stroke-width=\"1.6\" cx=\"" & n(px) & "\" cy=\"" & n(py) & "\" r=\"3\"/>"

@@ -75,7 +75,7 @@ from the ground. From your hand it is a little less, and from a balcony much les
 
 `asarray` makes an array, and a `*` after a name only means that other files can use it.
 
-So **where is this function highest?** And then: **which speed takes the ball to a mark 20 metres away?** That is where another
+So **where is this function highest?** And then: **which speed takes the ball to a mark 20 meters away?** That is where another
 function, the distance minus 20, crosses zero. Neither needs a new formula. A search asks the function at one place, looks at the answer, and chooses the next place. Two places with the answer between them, or three with it among them, are called a *bracket*. One kind of search looks for a bracket, and the other brings its places closer together.
 
 SciPy has four such searches in `scipy.optimize.elementwise`, in two pairs. One of each pair finds where to start, and the other finds the answer:
@@ -90,12 +90,12 @@ What makes them special is the word *elementwise*: they solve a separate problem
 
 nbCode:
   let height = asarray(@[0.0, 2.0, 10.0])      # the ground, a hand, a balcony
-  let speed = asarray(14.0)                    # metres a second
+  let speed = asarray(14.0)                    # meters a second
 
   let start = bracketMinimum(short, asarray(10.0), args = @[speed, height])
   let best = findMinimum(short, start.bracket, @[speed, height])
   echo "angle:  ", round(best.x * 100) / 100
-  echo "metres: ", round(-best.fX * 100) / 100
+  echo "meters: ", round(-best.fX * 100) / 100
   echo "asked:  ", start.nfev + best.nfev
 
 nbText: """
@@ -114,9 +114,9 @@ block:
   proc listening(brackets: bool): Elementwise =
     result = proc (x: Array; args: seq[Array]): Array {.closure.} =
       result = short(x, args)
-      let metres = toFloats(-result)
+      let meters = toFloats(-result)
       for k, h in toFloats(args[1]):
-        let place = (toFloats(x)[k], metres[k])
+        let place = (toFloats(x)[k], meters[k])
         let which = if h == 0.0: 0 elif h == 2.0: 1 else: 2
         if brackets: hunts[which].brackets.add place
         else: hunts[which].finds.add place
@@ -124,7 +124,7 @@ block:
   let second = findMinimum(listening(false), first.bracket, @[speed, height])
   doAssert toBool(all(second.x == best.x)) and hunts[0].finds.len == toInts(second.nfev)[0] and hunts[2].brackets.len == toInts(first.nfev)[2]
   nbSvg(huntChart(hunts, (0.0, 90.0), (0.0, 30.0), "Distance against angle for three heights, with the places two searches asked"),
-        "**How far the ball flies, by angle, from the ground, from a hand at 2 metres and from a balcony at 10.** A line is the whole function, which the searches never see. A dot is a place where one asked. " &
+        "**How far the ball flies, by angle, from the ground, from a hand at 2 meters and from a balcony at 10.** A line is the whole function, which the searches never see. A dot is a place where one asked. " &
         "`bracketMinimum` starts around 10 degrees and climbs, with a step twice as long each time, until it has passed the top. `findMinimum` takes its last three places, and closes in.")
   nbHowMade """
 The function given to the two searches is `short`, wrapped in one that writes down every place it is asked about. It is told the height with each place, so it knows

@@ -101,7 +101,7 @@
           "id": "nim-arrays",
           "kind": "research",
           "title": "Tensors and arrays in Nim: the state of things, and the people",
-          "what": "An in-depth article on what Nim has today: Arraymancer, neo, flambeau, numericalnim, datamancer, nimblas and nimlapack, the SciNim organisation, and what Nimony changes. Who made each, when, what state it is in, how they fit together, and what narry should learn or reuse from each.",
+          "what": "An in-depth article on what Nim has today: Arraymancer, neo, flambeau, numericalnim, datamancer, nimblas and nimlapack, the SciNim organization, and what Nimony changes. Who made each, when, what state it is in, how they fit together, and what narry should learn or reuse from each.",
           "done_when": "Every library named is described from its own source and history, with links, and the article ends with what it changes for narry.",
           "owner": "Research arrays and tensors in Nim",
           "status": "done",
@@ -208,7 +208,7 @@
           "id": "array-pictures",
           "kind": "build",
           "title": "A standard way to draw an array",
-          "what": "Asked by Pietro on 24 December 2026, who chose to do it after the CPU backend and not now on the toy array: one function in the library that draws any narry array as SVG text, with its memory, its shape and its strides, kept up to date with the library like the Reference. It comes after the CPU backend because it needs the real strides. It can be lifted from the side quest Pictures of an array, which draws a toy array and has no API: docs/devlog/data/pictures_of_an_array/draw.nim (drawArray: the memory as a row of tiles, the array as a grid, a jump per stride, ghosts for a broadcast; drawGrid; drawSum; 220 lines, no dependency, classes only) and its colours in docs/theme.nim (arrayRules). To decide in this step: what the function is called and where it lives (a module of its own that the entry point does not import, so a program that draws nothing pays nothing), how a drawing gets its colours outside this site (the site styles the classes; a drawing saved alone needs a default palette inside it), a text drawing for the terminal beside the SVG, and how large an array is drawn before it is cut. The explorer of the post (explorer.nim, ops.nim) stays a page's code, not the library's. From the side quest Why so many dimensions?: those drawings stop at three axes, so take also its one rule for any number of axes (docs/devlog/data/why_many_dimensions/draw.nim, drawNd: the last two axes are a grid, the axis before repeats the grid side by side, the one before that repeats the line of grids, and a sentence under the drawing says which axis went where), names for the axes and their steps, and a way to say that an axis is the colour of a tile.",
+          "what": "Asked by Pietro on 24 December 2026, who chose to do it after the CPU backend and not now on the toy array: one function in the library that draws any narry array as SVG text, with its memory, its shape and its strides, kept up to date with the library like the Reference. It comes after the CPU backend because it needs the real strides. It can be lifted from the side quest Pictures of an array, which draws a toy array and has no API: docs/devlog/data/pictures_of_an_array/draw.nim (drawArray: the memory as a row of tiles, the array as a grid, a jump per stride, ghosts for a broadcast; drawGrid; drawSum; 220 lines, no dependency, classes only) and its colors in docs/theme.nim (arrayRules). To decide in this step: what the function is called and where it lives (a module of its own that the entry point does not import, so a program that draws nothing pays nothing), how a drawing gets its colors outside this site (the site styles the classes; a drawing saved alone needs a default palette inside it), a text drawing for the terminal beside the SVG, and how large an array is drawn before it is cut. The explorer of the post (explorer.nim, ops.nim) stays a page's code, not the library's. From the side quest Why so many dimensions?: those drawings stop at three axes, so take also its one rule for any number of axes (docs/devlog/data/why_many_dimensions/draw.nim, drawNd: the last two axes are a grid, the axis before repeats the grid side by side, the one before that repeats the line of grids, and a sentence under the drawing says which axis went where), names for the axes and their steps, and a way to say that an axis is the color of a tile.",
           "done_when": "A page draws a narry array with one call on Nim, on Nimony and in the browser, the Reference shows the function with an example, and the posts draw with it instead of the toy's draw.nim.",
           "status": "done",
           "post": "a-standard-way-to-draw-an-array",
@@ -398,7 +398,7 @@
           "kind": "build",
           "title": "What the formulas wait for",
           "what": "Built: `variance` (the standard's `var`), `std`, `argmax`, `argmin`, a range that starts or ends with `_`, and new arrays that lie in memory in the order of their arguments, as NumPy's do. Found by the post How array formulas are written, which typed 34 real formulas (formulas/formulas.nim) and counted what scikit-learn and SciPy write. Small things that keep a formula from being typed as it is in NumPy: a standard deviation and a variance; `argmax` and `argmin`; a range that starts or ends with `_`, as Arraymancer's. A power and a mask between the brackets are in other steps of this phase; a linear solve and a median come with later phases. The step Operators and brackets built three at once: `x.T`, a number in `maximum` and `minimum`, `asarray` of one number. Each one that lands removes a `# detour:` line or an entry of `notYet` in formulas/formulas.nim, and the test says the formula still has NumPy's values.",
-          "done_when": "No formula takes a detour for something on this list, and predict-class and nearest-centre are written.",
+          "done_when": "No formula takes a detour for something on this list, and predict-class and nearest-center are written.",
           "owner": "Fill the gaps formulas need",
           "status": "done",
           "post": "what-the-formulas-waited-for",
@@ -546,7 +546,7 @@
       "id": "3",
       "title": "Using it: a piece of scikit-learn and a piece of SciPy",
       "gives": "A logistic regression and a solver from SciPy, written with narry and checked against the originals. The first release.",
-      "goal": "A usage phase, before linear algebra (Pietro, 25 December 2026; decision 0066): the library is used for what the project is for, to find what is missing and what is wrong. Two things are written on narry: an estimator in scikit-learn's style (a logistic regression, checked against scikit-learn) and something from SciPy (the optimiser the estimator needs, L-BFGS-B, with expit and logsumexp, is one candidate; a piece nobody in scikit-learn calls is a better test). Neither ends up in the library: they live beside it, as examples. What they find goes back as steps of the roadmap, rows of the coverage map and bug fixes, and the phase ends with the list of what it found. A place to start: the formulas of formulas/formulas.nim, 57 pieces of scikit-learn, SciPy and textbooks written with narry and compared with NumPy's values (the post How array formulas are written).",
+      "goal": "A usage phase, before linear algebra (Pietro, 25 December 2026; decision 0066): the library is used for what the project is for, to find what is missing and what is wrong. Two things are written on narry: an estimator in scikit-learn's style (a logistic regression, checked against scikit-learn) and something from SciPy (the optimizer the estimator needs, L-BFGS-B, with expit and logsumexp, is one candidate; a piece nobody in scikit-learn calls is a better test). Neither ends up in the library: they live beside it, as examples. What they find goes back as steps of the roadmap, rows of the coverage map and bug fixes, and the phase ends with the list of what it found. A place to start: the formulas of formulas/formulas.nim, 57 pieces of scikit-learn, SciPy and textbooks written with narry and compared with NumPy's values (the post How array formulas are written).",
       "order": [
         {
           "title": "Know what to compare with",
@@ -569,7 +569,7 @@
             "scipy-function"
           ],
           "side": [],
-          "why": "They share nothing but the way to compare, so they run side by side. A formula that writes its own slope is what an optimiser asks for."
+          "why": "They share nothing but the way to compare, so they run side by side. A formula that writes its own slope is what an optimizer asks for."
         },
         {
           "title": "A fit, and what it costs",
@@ -581,7 +581,7 @@
           "side": [
             "side-matmul-tiles"
           ],
-          "why": "The regression stands on the optimiser. Its profile comes after it, and says what is worth borrowing."
+          "why": "The regression stands on the optimizer. Its profile comes after it, and says what is worth borrowing."
         },
         {
           "title": "A first version, early",
@@ -616,11 +616,11 @@
         {
           "id": "optimiser-research",
           "kind": "research",
-          "title": "How an optimiser walks, and when it stops",
-          "what": "scikit-learn's logistic regression calls SciPy's L-BFGS-B. From the sources of both and from the papers: what L-BFGS remembers, how it chooses the length of a step, when it stops, and what scikit-learn asks of it. SciPy's version, in C, uses a Cholesky decomposition and triangular solves on small matrices; the textbook form without bounds should need only products of vectors: check it, and say which one we write. Two correct optimisers stop at different digits: measure how far SciPy's own answer moves with the machine and the tolerance, and say how a fit is compared.",
-          "done_when": "The post ships with its sources, says which form the step An optimiser writes, and how close a fit must be to scikit-learn's, with the measurement.",
+          "title": "How an optimizer walks, and when it stops",
+          "what": "scikit-learn's logistic regression calls SciPy's L-BFGS-B. From the sources of both and from the papers: what L-BFGS remembers, how it chooses the length of a step, when it stops, and what scikit-learn asks of it. SciPy's version, in C, uses a Cholesky decomposition and triangular solves on small matrices; the textbook form without bounds should need only products of vectors: check it, and say which one we write. Two correct optimizers stop at different digits: measure how far SciPy's own answer moves with the machine and the tolerance, and say how a fit is compared.",
+          "done_when": "The post ships with its sources, says which form the step An optimizer writes, and how close a fit must be to scikit-learn's, with the measurement.",
           "status": "done",
-          "owner": "Research how an optimiser stops",
+          "owner": "Research how an optimizer stops",
           "post": "how-an-optimiser-stops",
           "pr": "158"
         },
@@ -628,7 +628,7 @@
           "id": "scipy-piece",
           "kind": "research",
           "title": "Which piece of SciPy",
-          "what": "Two or three candidates, each tried as a formula typed with narry before one is chosen: a distribution of scipy.stats with the functions of scipy.special it stands on (the gamma function, which Iverson's examples needed too), an integration from scipy.integrate, and one more the research finds. scipy.signal needs `fft`, so it waits for linear algebra and Fourier transforms. What each would test of the array, how large it is, its licence, and where the formulas that skip a missing number belong (decision 0057, proposed).",
+          "what": "Two or three candidates, each tried as a formula typed with narry before one is chosen: a distribution of scipy.stats with the functions of scipy.special it stands on (the gamma function, which Iverson's examples needed too), an integration from scipy.integrate, and one more the research finds. scipy.signal needs `fft`, so it waits for linear algebra and Fourier transforms. What each would test of the array, how large it is, its license, and where the formulas that skip a missing number belong (decision 0057, proposed).",
           "done_when": "The post ships with the candidates tried on the three targets, a recommendation, and the choice.",
           "owner": "Choose a first piece of SciPy",
           "status": "done",
@@ -653,10 +653,10 @@
             "fits-reference"
           ],
           "kind": "build",
-          "title": "An optimiser",
-          "what": "L-BFGS on arrays, in the form the research chose (How an optimiser stops; decision 0069): the textbook's two loops over the last ten steps, with SciPy's own search and stopping rules, no bounds, asked where to look and told what is there. A first draft is docs/devlog/data/how_an_optimiser_stops/walk.nim and search.nim. Beside the library and not in it. Tried first on functions whose lowest point is known, then on the loss of a logistic regression. Its slope is a formula: the difference of two close points is only a rough check of it, since its digits cancel (the post Running Iverson's proofs on random arrays measures how many). It lives in examples/scipy/ (decision 0067, proposed). reference/scipy/optimize.nim has three such functions with SciPy's own walk, and reference/scikit_learn/logistic_regression.nim the lowest point of nine regressions. From the side quest Watch a line learn to separate points: `w -= step` fails on a backend that is not written to, such as the tape, so a step that should run on any backend is `w = w - step`; and an optimiser that reads the loss needs one that never gives NaN.",
+          "title": "An optimizer",
+          "what": "L-BFGS on arrays, in the form the research chose (How an optimizer stops; decision 0069): the textbook's two loops over the last ten steps, with SciPy's own search and stopping rules, no bounds, asked where to look and told what is there. A first draft is docs/devlog/data/how_an_optimiser_stops/walk.nim and search.nim. Beside the library and not in it. Tried first on functions whose lowest point is known, then on the loss of a logistic regression. Its slope is a formula: the difference of two close points is only a rough check of it, since its digits cancel (the post Running Iverson's proofs on random arrays measures how many). It lives in examples/scipy/ (decision 0067, proposed). reference/scipy/optimize.nim has three such functions with SciPy's own walk, and reference/scikit_learn/logistic_regression.nim the lowest point of nine regressions. From the side quest Watch a line learn to separate points: `w -= step` fails on a backend that is not written to, such as the tape, so a step that should run on any backend is `w = w - step`; and an optimizer that reads the loss needs one that never gives NaN.",
           "done_when": "It finds the known lowest points, on Nim, on Nimony and in JavaScript, and the post says what the library lacked or made awkward.",
-          "owner": "Build the optimiser for a fit",
+          "owner": "Build the optimizer for a fit",
           "status": "done",
           "post": "an-optimiser-beside-scipys",
           "pr": "170"
@@ -683,7 +683,7 @@
           ],
           "kind": "build",
           "title": "A logistic regression, in scikit-learn's style",
-          "what": "`fit` and `predict` on narry: two classes and more, with and without an intercept, with scikit-learn's penalty. The formulas are in formulas/formulas.nim. It runs on the reference CPU backend; whether it also runs on the backend that records is a finding. It lives in examples/scikit_learn/. Its answers are in reference/scikit_learn/logistic_regression.nim: start from `lossAt` and `slopeAt`, which need no optimiser (tests/test_fits.nim has the formula). `expit` and `logsumexp`, with their hard cases, are in reference/scipy/special.nim. scikit-learn 1.10 calls the penalty `alpha`; `C` is on its way out. The optimiser is examples/scipy/optimize.nim, and `fitOf` in tests/answers.nim calls it with scikit-learn's settings on all nine cases. From the side quest Watch a line learn to separate points: the textbook loss, `y * log(p) + (1 - y) * log(1 - p)`, gave NaN in an ordinary fit once a point was very far from the line; `mean(logaddexp(0.0, z) - y * z)` does not. And when a line can part the classes there is no lowest place without a penalty: such points test nothing without one.",
+          "what": "`fit` and `predict` on narry: two classes and more, with and without an intercept, with scikit-learn's penalty. The formulas are in formulas/formulas.nim. It runs on the reference CPU backend; whether it also runs on the backend that records is a finding. It lives in examples/scikit_learn/. Its answers are in reference/scikit_learn/logistic_regression.nim: start from `lossAt` and `slopeAt`, which need no optimizer (tests/test_fits.nim has the formula). `expit` and `logsumexp`, with their hard cases, are in reference/scipy/special.nim. scikit-learn 1.10 calls the penalty `alpha`; `C` is on its way out. The optimizer is examples/scipy/optimize.nim, and `fitOf` in tests/answers.nim calls it with scikit-learn's settings on all nine cases. From the side quest Watch a line learn to separate points: the textbook loss, `y * log(p) + (1 - y) * log(1 - p)`, gave NaN in an ordinary fit once a point was very far from the line; `mean(logaddexp(0.0, z) - y * z)` does not. And when a line can part the classes there is no lowest place without a penalty: such points test nothing without one.",
           "done_when": "As many steps as scikit-learn and coefficients within 1e-6 of the largest for the fits that arrive within its 100 steps, and no further from the lowest point than the slope and the reach allow (decision 0069), on Nim, on Nimony and in JavaScript, and the post says what the library lacked or made awkward.",
           "owner": "Build a logistic regression like scikit-learn's",
           "status": "done",
@@ -1003,7 +1003,7 @@
           "id": "linalg-solve",
           "kind": "build",
           "title": "Solving a linear system",
-          "what": "A decomposition with pivoting, and what stands on it: `solve`, `inv`, `det`, `slogdet`, and `cholesky`. The plain version, correct first (decision 0006), compared with NumPy's as the step When are two decompositions the same? decided. The formula normal-equations is written. The side quest Iverson's examples, run again has a Gauss and Jordan inverse of 1967 in narry (docs/devlog/data/iversons_examples_run_again/iverson.nim): `inv` agrees with it, and is faster. The side quest Healing a picture has a system with a picture for an answer: every missing pixel is the mean of its neighbours (docs/devlog/data/heal_a_picture/oracle.py builds it, and heal.nim finds the answer another way). Write it in blocks on our own matrix product, as solve.nim of the post What to borrow for speed does: systems are the largest tables that scikit-learn's examples ask for, up to 6,309 equations. Left by the step Products, norms and what needs no decomposition: a negative power in `matrixPower`, which is the power of the inverse, and fails until there is `inv`.",
+          "what": "A decomposition with pivoting, and what stands on it: `solve`, `inv`, `det`, `slogdet`, and `cholesky`. The plain version, correct first (decision 0006), compared with NumPy's as the step When are two decompositions the same? decided. The formula normal-equations is written. The side quest Iverson's examples, run again has a Gauss and Jordan inverse of 1967 in narry (docs/devlog/data/iversons_examples_run_again/iverson.nim): `inv` agrees with it, and is faster. The side quest Healing a picture has a system with a picture for an answer: every missing pixel is the mean of its neighbors (docs/devlog/data/heal_a_picture/oracle.py builds it, and heal.nim finds the answer another way). Write it in blocks on our own matrix product, as solve.nim of the post What to borrow for speed does: systems are the largest tables that scikit-learn's examples ask for, up to 6,309 equations. Left by the step Products, norms and what needs no decomposition: a negative power in `matrixPower`, which is the power of the inverse, and fails until there is `inv`.",
           "done_when": "Their rows say done, and normal-equations has NumPy's values in the formulas' test.",
           "owner": "Set up the narry stage",
           "status": "done",
@@ -1158,7 +1158,7 @@
           "id": "backends-impact",
           "kind": "research",
           "title": "What other backends changed for SciPy and scikit-learn",
-          "what": "Asked by Pietro (25 December 2026): what the array backends brought to SciPy and scikit-learn, which benchmarks there are, and which people and organisations switched. From the sources, with who measured what on which machine, and a small measurement of our own on one processor, where narry and Arraymancer stand.",
+          "what": "Asked by Pietro (25 December 2026): what the array backends brought to SciPy and scikit-learn, which benchmarks there are, and which people and organizations switched. From the sources, with who measured what on which machine, and a small measurement of our own on one processor, where narry and Arraymancer stand.",
           "done_when": "The post ships, tells measurements from vendors' claims, names who switched with a source for each, and says what it changes for our plans on backends.",
           "owner": "Research releasing narry for Python",
           "status": "done",
@@ -1254,7 +1254,7 @@
           "id": "plan-5",
           "kind": "plan",
           "title": "The plan for phase 5",
-          "what": "The step that opens the phase (decision 0050): what the phase will do, in which order, and why. Three questions were tried before the plan was written: whether a program needs a word for compute this now (it does not: a recording can remember, and a step of the optimiser goes from 12.6 ms to 0.12), how far a GPU's functions are from the right float32 (tanh(100) is not a number on Apple's), and whether a model learns the same in float32 (eight of nine cases do).",
+          "what": "The step that opens the phase (decision 0050): what the phase will do, in which order, and why. Three questions were tried before the plan was written: whether a program needs a word for compute this now (it does not: a recording can remember, and a step of the optimizer goes from 12.6 ms to 0.12), how far a GPU's functions are from the right float32 (tanh(100) is not a number on Apple's), and whether a model learns the same in float32 (eight of nine cases do).",
           "done_when": "The article ships, and the roadmap shows the order it argues for.",
           "owner": "Set up the narry stage",
           "status": "done",
@@ -1276,8 +1276,8 @@
           "id": "recording-remembers",
           "kind": "build",
           "title": "A recording that remembers",
-          "what": "The recording backend computes its whole past again whenever a number is read, because it keeps only what was read. The plan tried another way (docs/devlog/data/the_plan_for_a_gpu/remembers.patch): while the tape runs, what it computes for an array the program still holds is kept. The optimiser's step went from 12.6 ms to 0.12, with every value as before, so no word for compute this now is needed. To finish: a run that fails must leave the arrays usable (the one test the patch fails), and Nimony. In the same step the two writes the tape refuses: `w -= step` into a whole array, and a write at a list of positions, each recorded as a new array under the same name, as a write through a mask is today. Then see at a million items whether the tape, which joins loops, is ever faster than the CPU backend: that answers whether a lazy CPU backend is worth more work.",
-          "done_when": "Every example runs on the tape, the piece of SciPy that searches many times at once included; a step of the optimiser there takes at most three times the CPU backend's; and the rule in AGENTS.md about `w = w - step` is gone.",
+          "what": "The recording backend computes its whole past again whenever a number is read, because it keeps only what was read. The plan tried another way (docs/devlog/data/the_plan_for_a_gpu/remembers.patch): while the tape runs, what it computes for an array the program still holds is kept. The optimizer's step went from 12.6 ms to 0.12, with every value as before, so no word for compute this now is needed. To finish: a run that fails must leave the arrays usable (the one test the patch fails), and Nimony. In the same step the two writes the tape refuses: `w -= step` into a whole array, and a write at a list of positions, each recorded as a new array under the same name, as a write through a mask is today. Then see at a million items whether the tape, which joins loops, is ever faster than the CPU backend: that answers whether a lazy CPU backend is worth more work.",
+          "done_when": "Every example runs on the tape, the piece of SciPy that searches many times at once included; a step of the optimizer there takes at most three times the CPU backend's; and the rule in AGENTS.md about `w = w - step` is gone.",
           "needs": [
             "plan-5"
           ],
@@ -1374,7 +1374,7 @@
           "id": "gpu-product",
           "kind": "build",
           "title": "A matrix product that uses the GPU",
-          "what": "Our plain kernel multiplies two tables of side 2,048 in 83 ms on Pietro's Mac, where NumPy takes 12 without a GPU and MLX 4.4 (the post A GPU for narry). First read how MLX and Tattletale do it, licences checked, then a product in tiles that fit the memory of a group of workers. The products of a fit, a tall table times a few columns and its transpose, are measured beside the square one, because they are the ones the models of examples/ ask for.",
+          "what": "Our plain kernel multiplies two tables of side 2,048 in 83 ms on Pietro's Mac, where NumPy takes 12 without a GPU and MLX 4.4 (the post A GPU for narry). First read how MLX and Tattletale do it, licenses checked, then a product in tiles that fit the memory of a group of workers. The products of a fit, a tall table times a few columns and its transpose, are measured beside the square one, because they are the ones the models of examples/ ask for.",
           "done_when": "The square product is faster than NumPy on the same Mac, or the post says what is missing; the two products of a fit have their times beside the processor's; and the plain kernel stays as the check.",
           "needs": [
             "gpu-first"
@@ -1495,7 +1495,7 @@
       "id": "6",
       "title": "The complete library, for Nim and for Python",
       "gives": "One release for both, checked with scikit-learn's own tests.",
-      "goal": "The first release of the whole library: the standard with its two extensions and the backends of the phases before, as a Nim package and as a Python one, released together. The versions 0.1 came out on 25 December 2026, in phases 3 and 4, before the library was complete. With this one comes the checking: scikit-learn's own tests on the Python package, the tests in a real browser, each file of the release tried on its own system, the user guide and the reference complete for what is exported, and what is not done said plainly. And what was learnt: what the experiment took (the effort article, from the usage every thread recorded, with the estimates of the handoff beside what happened), how the way of working with agents changed along the way, and an updated stage (the rules, the tools and the site of this repository, cleaned of what is narry's own) that the next libraries can start from. The release is version 0.3.0 (Pietro, 27 December 2026). This phase ends the first of the two parts such a project has (Pietro, 26 December 2026): the build-up, which people follow along and which ends with an announcement. Upkeep comes after it, and its first phase is phase 7, which polishes it.",
+      "goal": "The first release of the whole library: the standard with its two extensions and the backends of the phases before, as a Nim package and as a Python one, released together. The versions 0.1 came out on 25 December 2026, in phases 3 and 4, before the library was complete. With this one comes the checking: scikit-learn's own tests on the Python package, the tests in a real browser, each file of the release tried on its own system, the user guide and the reference complete for what is exported, and what is not done said plainly. And what was learned: what the experiment took (the effort article, from the usage every thread recorded, with the estimates of the handoff beside what happened), how the way of working with agents changed along the way, and an updated stage (the rules, the tools and the site of this repository, cleaned of what is narry's own) that the next libraries can start from. The release is version 0.3.0 (Pietro, 27 December 2026). This phase ends the first of the two parts such a project has (Pietro, 26 December 2026): the build-up, which people follow along and which ends with an announcement. Upkeep comes after it, and its first phase is phase 7, which polishes it.",
       "open": [
         "Whether narry moves to SciNim (the handoff says: if the experiment works). It stops nothing, and we ask again after the first months with users."
       ],
@@ -1529,7 +1529,7 @@
           "id": "sparse-research",
           "kind": "research",
           "title": "Are sparse tables worth it?",
-          "what": "Asked by Pietro (26 December 2026): sparse tables may not always be needed, or worth it. Where each function lives counted them: most of scikit-learn's mentions of `scipy.sparse` only ask whether a table is sparse, and all the models take an ordinary table. Find out which uses really need one (words counted in texts, categories turned into columns, graphs of neighbours, solvers of large systems), how large and how empty a table must be before it wins, in time and in memory, and what it costs every model to accept one. Then whether we make them, for which models, and whether they are a type of algy's or a backend of narry's. The proposal for the standard and what array libraries do are part of it.",
+          "what": "Asked by Pietro (26 December 2026): sparse tables may not always be needed, or worth it. Where each function lives counted them: most of scikit-learn's mentions of `scipy.sparse` only ask whether a table is sparse, and all the models take an ordinary table. Find out which uses really need one (words counted in texts, categories turned into columns, graphs of neighbors, solvers of large systems), how large and how empty a table must be before it wins, in time and in memory, and what it costs every model to accept one. Then whether we make them, for which models, and whether they are a type of algy's or a backend of narry's. The proposal for the standard and what array libraries do are part of it.",
           "done_when": "The post ships with each use measured on a real table, and a recommendation that Pietro can answer: none, a few models, or all.",
           "owner": "Research if sparse tables are worth it",
           "status": "done",
@@ -1851,7 +1851,7 @@
           ]
         },
         {
-          "title": "What was learnt",
+          "title": "What was learned",
           "why": "For the libraries that come next.",
           "steps": [
             "effort-article",
@@ -1900,7 +1900,7 @@
           "kind": "tooling",
           "title": "Fast checks again",
           "gives": "A pull request that waits about four minutes for its checks, and less when only pages changed.",
-          "what": "A pull request waited less than a minute on the first day and about eight in the last ones (Pietro asked why, 28 December 2026). The site's build is compiled with optimisation and its figures' programs all at once; the longest jobs are split; and the library is not tested again when a run already passed on the same files. The post tells the history of the checks and how much machine time they took.",
+          "what": "A pull request waited less than a minute on the first day and about eight in the last ones (Pietro asked why, 28 December 2026). The site's build is compiled with optimization and its figures' programs all at once; the longest jobs are split; and the library is not tested again when a run already passed on the same files. The post tells the history of the checks and how much machine time they took.",
           "done_when": "The site is the same byte for byte, no check is gone, and the runs after the change are measured beside the ones before.",
           "status": "done",
           "owner": "Make CI fast again",
@@ -1936,7 +1936,7 @@
           "kind": "look",
           "title": "A page about the look, and one set of controls",
           "gives": "A page with every piece the site is made of, and sliders and buttons that look and work the same in every figure.",
-          "what": "Pietro asked for a page about the look that is kept up to date, with the parts made for figures and side quests too, and for research on what is shared and could be better (28 December 2026). The page The look reads the colours and the blocks from their files, and does not build when a block is missing. Every slider, choice and switch of the site's figures comes from docs/figures/controls.nim, and a slider's buttons hang from the values they name.",
+          "what": "Pietro asked for a page about the look that is kept up to date, with the parts made for figures and side quests too, and for research on what is shared and could be better (28 December 2026). The page The look reads the colors and the blocks from their files, and does not build when a block is missing. Every slider, choice and switch of the site's figures comes from docs/figures/controls.nim, and a slider's buttons hang from the values they name.",
           "done_when": "The page shows every block and shared part, every figure uses the shared controls, and a program that presses each of them finds nothing wrong.",
           "status": "done",
           "owner": "Show the site's look on a page",
@@ -2087,7 +2087,7 @@
           ],
           "kind": "plan",
           "title": "Milestone M8: a release that polishes",
-          "gives": "What was made better after 0.3.0, and what we learnt from it.",
+          "gives": "What was made better after 0.3.0, and what we learned from it.",
           "what": "The step that closes the phase (decision 0042). Its post shows what 0.3.1 has that 0.3.0 did not, tried before the release: a drawing of several arrays with the signs on one line, a faster Arraymancer backend, the new Nimony. It looks back at the phase, lists its human decisions, and looks at the phases that are left. It can be short.",
           "done_when": "The proof of the milestone runs in the post, and the look back says what changes in the rules.",
           "status": "done",
@@ -2203,8 +2203,8 @@
           "kind": "build",
           "title": "What stopped agents who had never seen narry",
           "gives": "An array saved as a picture in one line, meshgrid(x, y) as in NumPy, and a README in the installed package.",
-          "what": "Four coding agents that knew nothing of narry each wrote a page with it on 1 January 2027. Three things stopped them. Each wrote a PNG or BMP writer, because `draw` explains an array with large numbered tiles and a pattern of 256 by 256 numbers wants a pixel for each. `meshgrid(x, y)`, as one of them typed it, did not compile (decision 0149). And the package that nimble installs had no README, so two of them learnt narry from its source alone. The last two are done. The picture function is a small module that the entry point leaves out, like `draw`; Pietro sees its name and how it is used before it goes in. The post tells where the three come from.",
-          "done_when": "A table with a choice of colours, and an array of red, green and blue, are saved as a PNG that other programs read, on both compilers; `meshgrid(x, y)` compiles; CI fails when the installed package has no README; and the post is out.",
+          "what": "Four coding agents that knew nothing of narry each wrote a page with it on 1 January 2027. Three things stopped them. Each wrote a PNG or BMP writer, because `draw` explains an array with large numbered tiles and a pattern of 256 by 256 numbers wants a pixel for each. `meshgrid(x, y)`, as one of them typed it, did not compile (decision 0149). And the package that nimble installs had no README, so two of them learned narry from its source alone. The last two are done. The picture function is a small module that the entry point leaves out, like `draw`; Pietro sees its name and how it is used before it goes in. The post tells where the three come from.",
+          "done_when": "A table with a choice of colors, and an array of red, green and blue, are saved as a PNG that other programs read, on both compilers; `meshgrid(x, y)` compiles; CI fails when the installed package has no README; and the post is out.",
           "status": "done",
           "owner": "Fix the gaps fresh agents met",
           "post": "four-agents-who-had-never-seen-narry",
@@ -2335,7 +2335,7 @@
             "on": "2026-12-26",
             "from": "The side quest [The Game of Life on a GPU](../devlog/the-game-of-life-on-a-gpu/)",
             "why": "Written with `roll`, a step of the game sends 18 small programs to the GPU, and with slices 8, where one could do.",
-            "good": "`roll` is the natural way to write a program that looks at its neighbours, and it would no longer be the slow one.",
+            "good": "`roll` is the natural way to write a program that looks at its neighbors, and it would no longer be the slow one.",
             "bad": "It is one more special case in the part of the GPU backend that is hardest to get right, for one function."
           }
         },
@@ -2621,7 +2621,7 @@
         "id": "side-many-dimensions",
         "kind": "side",
         "title": "Why more than two dimensions? A picture, a film, a sound, a forecast",
-        "what": "A side quest Pietro asked for (24 December 2026): the drawings so far stop at two axes, so why do arrays have more? Each new axis arrives because a real thing needs it: a grey picture, then colour (and alpha), then a short clip, then a batch of clips; sound as samples by channels; the weather as time by height by a map. From first principles, with small examples that run on the page and something to press, and how arrays with many axes are drawn and sliced. It brings a toy of its own, built on the one of Pictures of an array.",
+        "what": "A side quest Pietro asked for (24 December 2026): the drawings so far stop at two axes, so why do arrays have more? Each new axis arrives because a real thing needs it: a gray picture, then color (and alpha), then a short clip, then a batch of clips; sound as samples by channels; the weather as time by height by a map. From first principles, with small examples that run on the page and something to press, and how arrays with many axes are drawn and sliced. It brings a toy of its own, built on the one of Pictures of an array.",
         "done_when": "The post ships, its examples run when the page is built, the interactive ones run in a browser, and it says what it taught narry.",
         "owner": "Show why arrays have many dimensions",
         "status": "done",
@@ -2739,7 +2739,7 @@
         "id": "side-melting-magnet",
         "kind": "side",
         "title": "Where does a magnet melt?",
-        "what": "The data folder of Fortran 90, the array language in plain sight has the Ising cube, repaired to update one colour of a chessboard at a time (docs/devlog/data/fortran_90_in_plain_sight/ising.nim). Warm it slowly, from all arrows alike to noise, and find the temperature where the regions dissolve: published values exist for the square (Onsager's exact one) and for the cube, so the answer has a referee. It uses the random numbers, masks and rolls as a stranger would, and shows what a long loop of small steps costs.",
+        "what": "The data folder of Fortran 90, the array language in plain sight has the Ising cube, repaired to update one color of a chessboard at a time (docs/devlog/data/fortran_90_in_plain_sight/ising.nim). Warm it slowly, from all arrows alike to noise, and find the temperature where the regions dissolve: published values exist for the square (Onsager's exact one) and for the cube, so the answer has a referee. It uses the random numbers, masks and rolls as a stranger would, and shows what a long loop of small steps costs.",
         "done_when": "The post ships, its code runs when the page is built, it compares the temperature it finds with the published one, and it says what it taught narry.",
         "status": "planned",
         "idea": {
@@ -2832,7 +2832,7 @@
         "idea": {
           "on": "2026-12-24",
           "from": "The post [Pictures of an array](../devlog/pictures-of-an-array/)",
-          "good": "Broadcasting confuses most beginners, and a game lets them practise it. It is small to build.",
+          "good": "Broadcasting confuses most beginners, and a game lets them practice it. It is small to build.",
           "bad": "It may be more of an exercise than a game, and it teaches the rule and not when to use it."
         }
       },
@@ -2986,7 +2986,7 @@
         ],
         "kind": "side",
         "title": "Healing a picture",
-        "what": "Proposed by Three ways to say that a value is missing. Punch holes in a picture and fill each with the mean of the neighbours that are there, again and again, until the holes close: masks, slices or roll, and a sum that skips. A button in the page makes a hole and watches it heal.",
+        "what": "Proposed by Three ways to say that a value is missing. Punch holes in a picture and fill each with the mean of the neighbors that are there, again and again, until the holes close: masks, slices or roll, and a sum that skips. A button in the page makes a hole and watches it heal.",
         "done_when": "The post ships, the healing runs in the page, and it says what it taught narry.",
         "owner": "Heal a picture with missing pixels",
         "status": "done",
@@ -2998,7 +2998,7 @@
         "id": "side-settle-faster",
         "kind": "side",
         "title": "Settle faster",
-        "what": "A hole twice as wide takes four times the turns to settle. Race the famous ways to do better on the holes of that post: two colours of pixels in turn, a step further than the mean says, and healing a small copy of the picture first. When the step Solving a linear system is done, race it too. It takes in the quest Paste without a seam as one more case for the race: a piece of one picture pasted in another, keeping the differences between its pixels (Perez, Gangnet and Blake, Poisson image editing, 2003), is the same turns with one term more.",
+        "what": "A hole twice as wide takes four times the turns to settle. Race the famous ways to do better on the holes of that post: two colors of pixels in turn, a step further than the mean says, and healing a small copy of the picture first. When the step Solving a linear system is done, race it too. It takes in the quest Paste without a seam as one more case for the race: a piece of one picture pasted in another, keeping the differences between its pixels (Perez, Gangnet and Blake, Poisson image editing, 2003), is the same turns with one term more.",
         "done_when": "The post ships with a count of turns and a time for each way, and it says what it taught narry.",
         "status": "planned",
         "idea": {
@@ -3043,8 +3043,8 @@
         ],
         "kind": "side",
         "title": "Type a formula, see its landscape",
-        "what": "Asked by Pietro (27 December 2026). The reader types a formula of x and y and sees it as a coloured picture, to move and zoom with a finger. It is the first real use of the step A function of one number, for a whole array. The question to settle first: Nim compiles a program before it is run, so how does a formula typed in a page become a function? A small parser gives a tree, and the tree can be walked once for whole arrays, or once for every number; the post builds both and times them.",
-        "gives": "Type a formula of x and y, and see its hills and valleys in colour, to move and zoom with a finger.",
+        "what": "Asked by Pietro (27 December 2026). The reader types a formula of x and y and sees it as a colored picture, to move and zoom with a finger. It is the first real use of the step A function of one number, for a whole array. The question to settle first: Nim compiles a program before it is run, so how does a formula typed in a page become a function? A small parser gives a tree, and the tree can be walked once for whole arrays, or once for every number; the post builds both and times them.",
+        "gives": "Type a formula of x and y, and see its hills and valleys in color, to move and zoom with a finger.",
         "done_when": "The post ships, a formula typed on a phone becomes a picture that moves and zooms with a finger, a formula with a mistake says where the mistake is, the ways to run a typed formula are timed, and it says what it taught narry.",
         "owner": "Type a formula, see its landscape",
         "status": "done",
@@ -3156,7 +3156,7 @@
         "id": "side-deep-zoom",
         "kind": "side",
         "title": "A map of Julia sets, and how deep it goes",
-        "what": "Proposed by The Mandelbrot set without a loop. Widened by Pietro on 27 December 2026 to a full explorer, of Julia sets as well as the Mandelbrot set, with a look first at the good explorers there are, for what to take from them. Zoom until two neighbouring points are the same float64, and see the picture break; then the same with float32, which breaks far sooner. What a dtype holds, seen instead of told.",
+        "what": "Proposed by The Mandelbrot set without a loop. Widened by Pietro on 27 December 2026 to a full explorer, of Julia sets as well as the Mandelbrot set, with a look first at the good explorers there are, for what to take from them. Zoom until two neighboring points are the same float64, and see the picture break; then the same with float32, which breaks far sooner. What a dtype holds, seen instead of told.",
         "gives": "An explorer for a finger: the Mandelbrot set, the Julia set of every point of it, and a zoom that goes on after the numbers run out of digits.",
         "done_when": "The post ships, the explorer works with a finger on a phone, its code runs when the page is built, and it says what it taught narry.",
         "owner": "Explore fractals, Mandelbrot and Julia sets",
@@ -3271,7 +3271,7 @@
         "id": "side-snow-3d",
         "kind": "side",
         "title": "Snow in three dimensions",
-        "what": "Gravner and Griffeath's third paper (2007) gives the crystal a thickness: tiles are hexagonal prisms, a tile has eight neighbours, and plates, columns, ridges and hollow prisms come out. Write it with narry on an array with three axes, grow a plate and a column, and draw an array with depth so that a phone shows it. It takes in the quest A crystal that falls: Nakaya called a snow crystal a letter from the sky, so change the weather while it grows and see whether its six arms stay alike.",
+        "what": "Gravner and Griffeath's third paper (2007) gives the crystal a thickness: tiles are hexagonal prisms, a tile has eight neighbors, and plates, columns, ridges and hollow prisms come out. Write it with narry on an array with three axes, grow a plate and a column, and draw an array with depth so that a phone shows it. It takes in the quest A crystal that falls: Nakaya called a snow crystal a letter from the sky, so change the weather while it grows and see whether its six arms stay alike.",
         "done_when": "The post ships, a plate and a column are grown by narry, the mass is kept, and it says what it taught narry.",
         "status": "planned",
         "idea": {
@@ -3403,7 +3403,7 @@
         ],
         "kind": "side",
         "title": "Lights Out",
-        "what": "A toy of the 1990s: 25 lights, and pressing one flips it and its neighbours. Which presses put them all out is a system of 25 equations where 1 + 1 is 0, as Anderson and Feil showed in 1998, and only one start in four can be solved. The game on the page, playable, with a button that shows the presses that solve it, found by elimination on whole numbers modulo two: a toy in the post's folder, beside the library's own `solve`.",
+        "what": "A toy of the 1990s: 25 lights, and pressing one flips it and its neighbors. Which presses put them all out is a system of 25 equations where 1 + 1 is 0, as Anderson and Feil showed in 1998, and only one start in four can be solved. The game on the page, playable, with a button that shows the presses that solve it, found by elimination on whole numbers modulo two: a toy in the post's folder, beside the library's own `solve`.",
         "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
         "status": "planned",
         "idea": {
@@ -3454,7 +3454,7 @@
         ],
         "kind": "side",
         "title": "A machine that knew the tide",
-        "what": "The tide in a harbour is a sum of a few waves whose periods come from the moon and the sun, and only their sizes belong to the harbour. Kelvin's machine of the 1870s added them with wheels and a wire; Doodson's machines at Bidston, by Liverpool, gave the tables for 6 June 1944. A year of heights from a harbour, the waves a transform finds in it, the wheels turning on the page, and next month predicted. The data are chosen by their licence. It takes in the quest Circles that draw: any closed line a finger can draw is a sum of circles turning at whole speeds, each riding on the one before: the same kind of sum as the tide.",
+        "what": "The tide in a harbor is a sum of a few waves whose periods come from the moon and the sun, and only their sizes belong to the harbor. Kelvin's machine of the 1870s added them with wheels and a wire; Doodson's machines at Bidston, by Liverpool, gave the tables for 6 June 1944. A year of heights from a harbor, the waves a transform finds in it, the wheels turning on the page, and next month predicted. The data are chosen by their license. It takes in the quest Circles that draw: any closed line a finger can draw is a sum of circles turning at whole speeds, each riding on the one before: the same kind of sum as the tide.",
         "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
         "status": "planned",
         "idea": {
@@ -3462,7 +3462,7 @@
           "from": "The research [What linear algebra and Fourier transforms are for](../devlog/what-linear-algebra-is-for/)",
           "why": "Pietro had asked for research on what people do for fun with linear algebra and Fourier transforms, to plan more side quests from it.",
           "good": "The machine with its wheels is lovely to watch, and the prediction can be checked against the sea.",
-          "bad": "It needs a year of measurements from a harbour, with a licence that lets us use them."
+          "bad": "It needs a year of measurements from a harbor, with a license that lets us use them."
         }
       },
       {
@@ -3543,7 +3543,7 @@
           "fft"
         ],
         "kind": "side",
-        "title": "Recognising a song, the way Shazam does",
+        "title": "Recognizing a song, the way Shazam does",
         "what": "Proposed by What linear algebra and Fourier transforms are for. A telephone hears a few seconds of a song in a noisy room and names it. Wang's paper of 2003 says how: keep only the peaks of the spectrogram, a constellation, and look for pairs of stars the same distance apart. A few tunes made on the page, one played under noise and from the middle, and the moment the right one stands out. It follows A sound as a picture. It takes in the quest Which keys were pressed?, as its simpler first case: each key of an old telephone plays two pitches at once, and a number is read back from the sound under noise.",
         "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
         "owner": "Name a song from its sound",
@@ -3595,7 +3595,7 @@
         ],
         "kind": "side",
         "title": "What random tables have in common",
-        "what": "Fill a symmetric table with random numbers and its eigenvalues pile up in a half circle, as Wigner found in the 1950s looking for the levels of heavy nuclei; fill any table and they fill a disc, as Ginibre found in 1965. Press a button for another table and watch the same picture come back, for dice, for coins, for bell curves.",
+        "what": "Fill a symmetric table with random numbers and its eigenvalues pile up in a half circle, as Wigner found in the 1950s looking for the levels of heavy nuclei; fill any table and they fill a disk, as Ginibre found in 1965. Press a button for another table and watch the same picture come back, for dice, for coins, for bell curves.",
         "done_when": "The post ships, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
         "status": "planned",
         "idea": {
@@ -3667,7 +3667,7 @@
         ],
         "kind": "side",
         "title": "What is a shader?",
-        "what": "Asked by Pietro (26 December 2026) for the GPU phase: shaders look like fun, and the idea itself is still hard. From what he knows already: a function of one pixel's position that gives its colour. The same picture twice, made by narry with broadcasting, as in The Mandelbrot set without a loop, and by a shader; then what changes when the picture moves, and why a kernel for arrays is the same thing. In the browser, on the reader's own GPU through WebGPU, with a still picture where there is none.",
+        "what": "Asked by Pietro (26 December 2026) for the GPU phase: shaders look like fun, and the idea itself is still hard. From what he knows already: a function of one pixel's position that gives its color. The same picture twice, made by narry with broadcasting, as in The Mandelbrot set without a loop, and by a shader; then what changes when the picture moves, and why a kernel for arrays is the same thing. In the browser, on the reader's own GPU through WebGPU, with a still picture where there is none.",
         "done_when": "The post ships, its shader runs in the reader's browser, the same picture made by narry is beside it, and it says what it taught narry.",
         "owner": "Explain what a shader is",
         "status": "done",
@@ -3712,7 +3712,7 @@
         ],
         "kind": "side",
         "title": "Drawing with distances",
-        "what": "It follows What is a shader? Asked by Pietro (26 December 2026), who knows the work of Inigo Quilez, the co-author of Shadertoy: whole landscapes in one shader, made of functions that say how far a point is from a shape. From his articles, starting with a circle: the distance, the edge, two shapes joined smoothly, then a ray that walks through space. Our own shaders, written from the explanations: the code on Shadertoy has licences of its own. The distances are formulas on arrays too, so narry draws the first ones.",
+        "what": "It follows What is a shader? Asked by Pietro (26 December 2026), who knows the work of Inigo Quilez, the co-author of Shadertoy: whole landscapes in one shader, made of functions that say how far a point is from a shape. From his articles, starting with a circle: the distance, the edge, two shapes joined smoothly, then a ray that walks through space. Our own shaders, written from the explanations: the code on Shadertoy has licenses of its own. The distances are formulas on arrays too, so narry draws the first ones.",
         "done_when": "The post ships, its shaders run in the reader's browser, every idea links the article it comes from, and it says what it taught narry.",
         "owner": "Draw landscapes with distances",
         "status": "done",
@@ -3727,7 +3727,7 @@
         ],
         "kind": "side",
         "title": "The Game of Life on a GPU",
-        "what": "It follows What is a shader? Proposed beside the shader posts that Pietro asked for (26 December 2026). The step from pictures back to arrays: the game of the post on life, which narry plays with slices, as a kernel where every cell looks at its neighbours. It needs two buffers that change places at each round, which no picture needs and every array program does. How large the board can be on each, in the reader's browser. It takes in the quest Neighbours in one walk: the sum of the neighbours written three ways (rolls, slices of a padded array, a loop by hand), timed, and whether a request for it earns its place.",
+        "what": "It follows What is a shader? Proposed beside the shader posts that Pietro asked for (26 December 2026). The step from pictures back to arrays: the game of the post on life, which narry plays with slices, as a kernel where every cell looks at its neighbors. It needs two buffers that change places at each round, which no picture needs and every array program does. How large the board can be on each, in the reader's browser. It takes in the quest Neighbors in one walk: the sum of the neighbors written three ways (rolls, slices of a padded array, a loop by hand), timed, and whether a request for it earns its place.",
         "done_when": "The post ships, the game runs in the reader's browser on the GPU, its boards are the same as narry's, and it says what it taught narry.",
         "owner": "Play the game of life on a GPU",
         "status": "done",
@@ -3811,7 +3811,7 @@
         "id": "side-rainbow",
         "kind": "side",
         "title": "A rainbow from one drop",
-        "what": "Proposed by Rays through a glass ball. A drop of rain is a ball of water, and blue light bends in it a little more than red. The procedure `meet` of that post, with an index for each colour and light from the sun: where the rays crowd together after one bounce inside, there is the rainbow, at 42 degrees, and after two bounces the second one, with its colours turned round. Move the sun and see how much of the arc stands above the ground.",
+        "what": "Proposed by Rays through a glass ball. A drop of rain is a ball of water, and blue light bends in it a little more than red. The procedure `meet` of that post, with an index for each color and light from the sun: where the rays crowd together after one bounce inside, there is the rainbow, at 42 degrees, and after two bounces the second one, with its colors turned round. Move the sun and see how much of the arc stands above the ground.",
         "done_when": "The post ships, its code runs when the page is built, the angles of both rainbows come out where they were measured, the reader moves the sun in the browser, and it says what it taught narry.",
         "owner": "Make a rainbow from one drop",
         "status": "done",
@@ -3823,7 +3823,7 @@
         "id": "side-town-under-a-finger",
         "kind": "side",
         "title": "A town that grows under a finger",
-        "what": "Townscaper is Oskar Stålberg's toy of 2020: press the water and a house stands there, press beside it and the two become a street, with roofs, arches and stairs that always fit. Behind it is a rule about which pieces may stand beside each other, which Paul Merrell called model synthesis in 2007 and Maxim Gumin wave function collapse in 2016. As arrays: a table of bools says which pieces are still possible at each place, and every press sends the news to the neighbours, the way the walkers of this town find church. Our own pieces, on our own land.",
+        "what": "Townscaper is Oskar Stålberg's toy of 2020: press the water and a house stands there, press beside it and the two become a street, with roofs, arches and stairs that always fit. Behind it is a rule about which pieces may stand beside each other, which Paul Merrell called model synthesis in 2007 and Maxim Gumin wave function collapse in 2016. As arrays: a table of bools says which pieces are still possible at each place, and every press sends the news to the neighbors, the way the walkers of this town find church. Our own pieces, on our own land.",
         "done_when": "The post ships, the reader builds a town by pressing, its code runs when the page is built, it reads the sources it names before it tells their story, and it says what it taught narry.",
         "status": "planned",
         "idea": {

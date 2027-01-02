@@ -37,7 +37,7 @@ A decision quiz goes like this:
   judge it without having read the code or the sources (what the thing is, why it matters
   here, where it was checked), and asks what follows from it. One question at a time.
 - **At most three rounds.**
-- **One fact cuts against the asker's own view.** The thread that asks has a favourite; at
+- **One fact cuts against the asker's own view.** The thread that asks has a favorite; at
   least one round gives the best fact against it.
 - **The recommendation comes last**, after Pietro's answers, with where the thread still
   disagrees.

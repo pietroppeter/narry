@@ -29,7 +29,7 @@ nbText: """
 
 The page shows what the last line of a program gives. These are the things it knows:
 
-- **A table of numbers**: `picture(x)`, with `from playground import picture`. It takes `colours` (`"ice"`, `"fire"`, `"sea"`, `"grey"`, or a list such as `["#102030", "#ffffff"]`), `low` and `high` for the two ends of the colours, and `hexagons=True`.
+- **A table of numbers**: `picture(x)`, with `from playground import picture`. It takes `colors` (`"ice"`, `"fire"`, `"sea"`, `"gray"`, or a list such as `["#102030", "#ffffff"]`), `low` and `high` for the two ends of the colors, and `hexagons=True`.
 - **Pictures that move**: a function that says `yield picture(x)` again and again, called in the last line.
 - **An array**, or `ny.draw(x)`, shows itself. Anything else is written out, and so is what you `print`.
 - **A slider**: write a number and its range on a line of its own, such as `heat = 2.2     # 0.5 to 5.0`.

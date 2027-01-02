@@ -1,6 +1,6 @@
 ## Where float32 and float64 end: the same place of the map, computed three ways, at any depth.
 import std/[math, strformat, strutils]
-import digits, deep, colours, panel
+import digits, deep, colors, panel
 import ../../../figures/controls
 
 const
@@ -46,7 +46,7 @@ proc pixelOf*(way, i, j: int; width: float): Rgb =
     of 0: direct(fround(atX + right), fround(atY + up), pixel, true)
     of 1: direct(atX + right, atY + up, pixel, false)
     else: look(known, false, right, up, pixel, turns))
-  colour(s, 1)
+  color(s, 1)
 
 proc columns*(way: int; width: float): int =
   ## How many of the picture's columns are different numbers.

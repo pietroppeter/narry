@@ -648,10 +648,10 @@ proc compare*(c: RefCase; got: RefArray): Verdict =
       result.messages.add where & ": " & $result.differing & " of " & $result.elements & " elements differ"
 
 proc apart*(got, want: RefArray): float =
-  ## How far two answers of an optimiser are from each other: the largest difference between their
-  ## numbers, over the largest number of `want`. An optimiser gives all its numbers together, so
+  ## How far two answers of an optimizer are from each other: the largest difference between their
+  ## numbers, over the largest number of `want`. An optimizer gives all its numbers together, so
   ## they are measured together: a coefficient near zero is not asked for more digits than its
-  ## neighbours. `farUlp` when a dtype or a shape is another, or a number is not finite.
+  ## neighbors. `farUlp` when a dtype or a shape is another, or a number is not finite.
   if got.dtype != want.dtype or got.shape != want.shape or not isFloatDtype(want.dtype) or
      got.f.len != want.f.len: return farUlp
   result = 0.0

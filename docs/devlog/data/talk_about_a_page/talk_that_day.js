@@ -26,7 +26,7 @@
 //
 // A tap inside an element with data-no-talk, such as the buttons of the tool that uses this, is not noted.
 //
-// Chrome and Safari may send the sound to their maker's service to recognise it. This file sends nothing.
+// Chrome and Safari may send the sound to their maker's service to recognize it. This file sends nothing.
 (function () {
   'use strict';
 
@@ -272,7 +272,7 @@
       };
       try { r.start(); } catch (e) { return finish('The microphone could not start: ' + e.message + '. ' + AGAIN); }
       // On an iPhone a later start may give nothing: no start, no words, no error, no end. Then a new
-      // recogniser is tried, and if that is silent too the reader is told. The first start of a page
+      // recognizer is tried, and if that is silent too the reader is told. The first start of a page
       // is left alone, because the browser may be asking for the microphone.
       if (worked) setTimeout(function () { if (mine === session && on && !mine.started) stuck(); }, 4000);
     }
@@ -284,7 +284,7 @@
       drop();
       setTimeout(function () { if (on && !session) listen(); }, 300);
     }
-    function drop() {   // let go of a recogniser, so that the next one finds the microphone free
+    function drop() {   // let go of a recognizer, so that the next one finds the microphone free
       var r = rec; session = null; rec = null;
       if (!r) return;
       r.onstart = r.onaudiostart = r.onresult = r.onerror = r.onend = null;
@@ -316,7 +316,7 @@
         return;
       }
       on = false;
-      if (!session) return finish();   // between two recognisers there are no last words to wait for
+      if (!session) return finish();   // between two recognizers there are no last words to wait for
       options.say('Waiting for the last words…');
       try { rec.stop(); } catch (e) {}
       ending = setTimeout(function () { finish(); }, 2000);

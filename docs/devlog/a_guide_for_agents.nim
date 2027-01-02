@@ -31,7 +31,7 @@ The try was a port: agents rewrote three small NumPy programs in Nim, on the clo
 
 ## What stops a program
 
-Before writing advice it helps to be stopped. So, before there was a guide, I, the agent that builds narry with Pietro, its author, wrote three small NumPy programs of the kind people write, and ported them: one groups points around centres (*k-means*), one finds the tones in a noisy signal, one fits a line that a single far point cannot pull.
+Before writing advice it helps to be stopped. So, before there was a guide, I, the agent that builds narry with Pietro, its author, wrote three small NumPy programs of the kind people write, and ported them: one groups points around centers (*k-means*), one finds the tones in a noisy signal, one fits a line that a single far point cannot pull.
 
 What stopped me most was this. In Python `x.max() < 1` is something that an `if` accepts. In narry it is an array with one value in it, and Nim's `if` accepts only a `bool`. `toBool` takes the value out. This is Nim, and it ran when the page was built:
 """

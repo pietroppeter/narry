@@ -49,14 +49,14 @@ proc run() {.raises: ArrayError.} =
         when defined(js):
           let h = compiled("Math.log(1 + (x * x + y - 11) ** 2 + (x + y * y - 7) ** 2)")
           echo "engine | ", text, " | ", n, " | ", formatFloat(ns * best(kept += toFloat(vectorize(h, x, y)[0, 0])), ffDecimal, 2)
-  var colours: seq[float] = @[]
-  for i in 0 ..< 3 * shades: colours.add float(i mod 256)
-  let palette = reshape(asarray(colours), [shades, 3])
+  var colors: seq[float] = @[]
+  for i in 0 ..< 3 * shades: colors.add float(i mod 256)
+  let palette = reshape(asarray(colors), [shades, 3])
   let w = Window(x: 0.0, y: 0.0, width: 12.0)
   let h = ways.overArrays(parse(valleys), w.across(316), w.down(316, 316))
   let s = scaleOf(h)
   echo "paint arrays | ", valleys, " | 99856 | ", formatFloat(1e6 / 99856.0 * best(kept += toFloat(picture.overArrays(h, s, palette)[0, 0, 0])), ffDecimal, 2)
-  let p = paint(s, colours, 316)
+  let p = paint(s, colors, 316)
   echo "paint each | ", valleys, " | 99856 | ", formatFloat(1e6 / 99856.0 * best(kept += toFloat(vectorize(p, h[_ .. ^2, _ .. ^2], h[_ .. ^2, 1 .. _], h[1 .. _, _ .. ^2])[0, 0])), ffDecimal, 2)
 
 try: run()

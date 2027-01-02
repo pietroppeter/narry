@@ -12,7 +12,7 @@ const
   shades = 16
 
 const dots: array[4, array[4, int]] = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
-  ## Bayer's square: a grey of 6 sixteenths is white where the number is under 6.
+  ## Bayer's square: a gray of 6 sixteenths is white where the number is under 6.
 
 proc shadesOf*(f: Flake; air: bool): seq[int] {.raises: ArrayError.} =
   ## How white each cell is, from 0 to 16. Ice with more water is whiter. The air is black, or, when `air` is

@@ -7,7 +7,7 @@ import rainbow
 let folder = paramStr(1)
 
 proc save(name: string; picture: Array) =
-  ## Rows, columns, 3 colours from 0 to 1.
+  ## Rows, columns, 3 colors from 0 to 1.
   let s = shape(picture)
   var text = "P6\n" & $s[1] & " " & $s[0] & "\n255\n"
   for x in toFloats(picture): text.add char(int(x * 255.0 + 0.5))
@@ -17,7 +17,7 @@ let like = zeros([1])
 let all = {offTheDrop, oneBounce, twoBounces}
 save("sky", paint(view(480, 720, like), skyTable(all, like, rays = 20000), 15.0))
 
-# the same field, with water that bends every colour as much as yellow
+# the same field, with water that bends every color as much as yellow
 block:
   let v = view(427, 640, like)
   let white = paint(v, skyTable(all, like, rays = 20000, sameForAll = 1.333), 5.0)

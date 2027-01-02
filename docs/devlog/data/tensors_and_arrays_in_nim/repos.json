@@ -70,7 +70,7 @@
    "lastTag": "v0.7.33 2024-10-11",
    "tags": 47,
    "nimble": "0.7.33",
-   "licence": "Apache-2.0",
+   "license": "Apache-2.0",
    "nimFiles": 332,
    "nimLines": 51264
   },
@@ -119,7 +119,7 @@
    "lastTag": "0.6.6 2017-02-24",
    "tags": 27,
    "nimble": "0.6.6",
-   "licence": "Apache-2.0",
+   "license": "Apache-2.0",
    "nimFiles": 41,
    "nimLines": 8203
   },
@@ -176,7 +176,7 @@
    "lastTag": "0.3.5 2023-09-06",
    "tags": 18,
    "nimble": "0.3.5",
-   "licence": "Apache-2.0",
+   "license": "Apache-2.0",
    "nimFiles": 64,
    "nimLines": 9427
   },
@@ -229,7 +229,7 @@
    "lastTag": "v0.3.1 2024-05-23",
    "tags": 9,
    "nimble": "0.3.1",
-   "licence": "Apache-2.0",
+   "license": "Apache-2.0",
    "nimFiles": 4,
    "nimLines": 1187
   },
@@ -280,7 +280,7 @@
    "lastTag": "v0.3.1 2024-05-23",
    "tags": 6,
    "nimble": "0.3.1",
-   "licence": "Apache-2.0",
+   "license": "Apache-2.0",
    "nimFiles": 2,
    "nimLines": 4503
   },
@@ -335,7 +335,7 @@
    "lastTag": "v0.2.2 2024-11-30",
    "tags": 12,
    "nimble": "0.2.2",
-   "licence": "Apache-2.0",
+   "license": "Apache-2.0",
    "nimFiles": 58,
    "nimLines": 79622
   },
@@ -372,7 +372,7 @@
    "lastTag": "",
    "tags": 0,
    "nimble": "0.0.1",
-   "licence": "Apache-2.0",
+   "license": "Apache-2.0",
    "nimFiles": 132,
    "nimLines": 20084
   },
@@ -423,7 +423,7 @@
    "lastTag": "v0.4.10 2023-12-09",
    "tags": 5,
    "nimble": "0.4.10",
-   "licence": "Apache-2.0",
+   "license": "Apache-2.0",
    "nimFiles": 120,
    "nimLines": 21611
   },
@@ -474,7 +474,7 @@
    "lastTag": "v0.1.0 2026-01-21",
    "tags": 2,
    "nimble": "0.0.3",
-   "licence": "MIT or Apache-2.0",
+   "license": "MIT or Apache-2.0",
    "nimFiles": 63,
    "nimLines": 9198
   },
@@ -519,7 +519,7 @@
    "lastTag": "v0.2.3 2019-01-11",
    "tags": 26,
    "nimble": "0.2.3",
-   "licence": "MIT",
+   "license": "MIT",
    "nimFiles": 32,
    "nimLines": 13326
   },
@@ -572,7 +572,7 @@
    "lastTag": "v0.8.10 2024-09-16",
    "tags": 27,
    "nimble": "0.8.10",
-   "licence": "MIT",
+   "license": "MIT",
    "nimFiles": 18,
    "nimLines": 6504
   },
@@ -625,7 +625,7 @@
    "lastTag": "v0.5.1 2025-04-16",
    "tags": 48,
    "nimble": "0.5.1",
-   "licence": "MIT",
+   "license": "MIT",
    "nimFiles": 22,
    "nimLines": 14254
   },
@@ -672,7 +672,7 @@
    "lastTag": "v0.2.5 2023-12-04",
    "tags": 5,
    "nimble": "0.2.5",
-   "licence": "MIT",
+   "license": "MIT",
    "nimFiles": 13,
    "nimLines": 1360
   },
@@ -709,7 +709,7 @@
    "lastTag": "v0.1.1 2024-03-04",
    "tags": 2,
    "nimble": "0.1.1",
-   "licence": "Apache-2.0",
+   "license": "Apache-2.0",
    "nimFiles": 17,
    "nimLines": 3047
   },
@@ -752,7 +752,7 @@
    "lastTag": "v0.5.3 2023-07-04",
    "tags": 24,
    "nimble": "0.5.2",
-   "licence": "LGPL-2.1",
+   "license": "LGPL-2.1",
    "nimFiles": 15,
    "nimLines": 1860
   },
@@ -791,7 +791,7 @@
    "lastTag": "v0.4.8 2025-11-20",
    "tags": 35,
    "nimble": "0.4.8",
-   "licence": "MIT",
+   "license": "MIT",
    "nimFiles": 21,
    "nimLines": 5285
   },
@@ -848,7 +848,7 @@
    "lastTag": "v0.7.6 2026-02-24",
    "tags": 87,
    "nimble": "0.7.6",
-   "licence": "MIT",
+   "license": "MIT",
    "nimFiles": 104,
    "nimLines": 13685
   },
@@ -889,7 +889,7 @@
    "lastTag": "v2.3.1 2023-06-05",
    "tags": 18,
    "nimble": "2.3.1",
-   "licence": "MIT",
+   "license": "MIT",
    "nimFiles": 36,
    "nimLines": 6358
   },
@@ -938,7 +938,7 @@
    "lastTag": "",
    "tags": 0,
    "nimble": "0.1.0",
-   "licence": "other",
+   "license": "other",
    "nimFiles": 16,
    "nimLines": 3783
   },
@@ -971,7 +971,7 @@
    "lastTag": "v0.1.0 2022-10-22",
    "tags": 3,
    "nimble": "0.1.0",
-   "licence": "Apache-2.0",
+   "license": "Apache-2.0",
    "nimFiles": 46,
    "nimLines": 11714
   },
@@ -1010,7 +1010,7 @@
    "lastTag": "v0.3.2 2023-03-05",
    "tags": 8,
    "nimble": "0.3.2",
-   "licence": "BSD",
+   "license": "BSD",
    "nimFiles": 11,
    "nimLines": 2932
   },
@@ -1037,7 +1037,7 @@
    "lastTag": "",
    "tags": 0,
    "nimble": "0.1.0",
-   "licence": "Apache-2.0",
+   "license": "Apache-2.0",
    "nimFiles": 6,
    "nimLines": 540
   },
@@ -1068,7 +1068,7 @@
    "lastTag": "",
    "tags": 0,
    "nimble": "",
-   "licence": "MIT or Apache-2.0",
+   "license": "MIT or Apache-2.0",
    "nimFiles": 1196,
    "nimLines": 178429
   }

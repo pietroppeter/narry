@@ -9,11 +9,11 @@ did:
 
 ## Point
 
-Conway's Game of Life needs two short procedures of narry and no loop over cells: eight views of one board, added, count the neighbours. The game is right on every target, slower than two plain loops, and it showed five things that narry lacked on 24 December 2026.
+Conway's Game of Life needs two short procedures of narry and no loop over cells: eight views of one board, added, count the neighbors. The game is right on every target, slower than two plain loops, and it showed five things that narry lacked on 24 December 2026.
 
 ## Facts
 
-- Rules: a dead cell with three neighbours alive is born, a living cell with two or three stays, every other cell is dead in the next generation.
+- Rules: a dead cell with three neighbors alive is born, a living cell with two or three stays, every other cell is dead in the next generation.
 - The board is an array of bytes with a border of dead cells, so every moved view fits. For a world without edges, four writes copy the opposite edges into the border, and `step` does not change.
 - Checked against two plain loops for 40 generations of 30 by 41 random cells, with edges and without, on C, JavaScript and Nimony.
 - The R-pentomino has 116 cells at generation 1103, on C.

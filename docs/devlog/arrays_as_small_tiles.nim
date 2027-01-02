@@ -25,7 +25,7 @@ nbText """
 The film is a Nim program of ours, `tiles.nim`, which imports narry.
 
 - **narry computes what the code on the screen says**: the numbers on the tiles, their places in a transposed array, the ellipse, the picture, the tones of the drums, the Mandelbrot set and the snow crystal.
-- **narry does not draw.** The rest of `tiles.nim` decides when each tile moves, which colours are used and what one hears. The letters of the titles, the mountains and the snow that falls behind the code do not come from narry.
+- **narry does not draw.** The rest of `tiles.nim` decides when each tile moves, which colors are used and what one hears. The letters of the titles, the mountains and the snow that falls behind the code do not come from narry.
 - **[Bloodshot](https://github.com/anomalyco/bloodshot) draws the pictures, mixes the sound and writes the video.** It is a film studio where a film is code, made by others, and it ran on a Mac.
 - **nimshot connects the two.** It is a small Nim wrapper for Bloodshot, which we wrote as a proof of concept. A film in nimshot is a function from the time to a list of shapes, so it can import narry like any other Nim program.
 
@@ -40,7 +40,7 @@ Each line of narry is typed, and small tiles do what it says. The first seven sc
 - **Fourier transform.** It finds the two pitches of a wave, and the film takes one of them away.
 - **Fun with images.** A picture of a bay is taken apart into 36 simple ones, and built up again from the ones that count most.
 - **Fun with sound.** Two drums of different shapes have exactly the same tones. The film hits each of them once, and plays the tones that narry computed.
-- **Fun with math.** The colours of 2,240 tiles show the Mandelbrot set, turn by turn as a loop computes it.
+- **Fun with math.** The colors of 2,240 tiles show the Mandelbrot set, turn by turn as a loop computes it.
 - **Fun with snow.** A simple model of how snow grows: water flows from cell to cell of an array and freezes, until there is a whole snow crystal.
 
 Two short scenes without a title follow. The tiles of air around the crystal fly together into the four tiles of narry's logo. Then the film ends with a prompt that one can give to an AI agent: *Do something fun and scientific with Nim and narry (use nimib ;)*.
@@ -75,7 +75,7 @@ echo a[0, 0], " ", d[0, 0]                           # 99 4
 echo sharesMemory(a, b), " ", sharesMemory(a, d)     # true false
 ```
 
-**What does a matrix do to a circle?** Each row of `circle` is a point, so one `matmul`, the matrix product, moves all 72. Most points also change direction, seen from the centre, but along two directions they only move out or in. Those directions are the eigenvectors `v`. The eigenvalues `w` say by how much: along one direction the distance from the centre is multiplied by 0.53, and along the other by 1.87.
+**What does a matrix do to a circle?** Each row of `circle` is a point, so one `matmul`, the matrix product, moves all 72. Most points also change direction, seen from the center, but along two directions they only move out or in. Those directions are the eigenvectors `v`. The eigenvalues `w` say by how much: along one direction the distance from the center is multiplied by 0.53, and along the other by 1.87.
 
 ```nim
 let t = 2*pi * arange(72) / 72
@@ -105,7 +105,7 @@ for k in [1, 2, 3, 5, 8, 14, 36]:
 
 The film also plays these tones: it hits the left drum and then the right one, and each time all the tones that the marks show sound together. All the tones are multiplied by the same number, so that one hears them well and the lowest is at 196 Hz.
 
-In the code, `i` and `j` are the row and the column of each point, and `dist` says how many steps apart two points are. The matrix has 4 for a point with itself, and -1 for two neighbours:
+In the code, `i` and `j` are the row and the column of each point, and `dist` says how many steps apart two points are. The matrix has 4 for a point with itself, and -1 for two neighbors:
 
 ```nim
 let (i, j) = (drum.i, drum.j)
@@ -133,7 +133,7 @@ for turn in 1 .. 24:
 ```
 
 **How does the snow grow?** This is the model of the side quest [How snow crystals grow](https://pietroppeter.github.io/narry/devlog/how-snow-crystals-grow/), in its simplest form: a model that Reiter published in 2005, here with no water added while the crystal grows. `water` says how much water is in each cell, and a cell with 1.0 or more is ice. The array is square. The film draws each row half a tile further than the one above, so that every cell touches six others: the four beside it in the array, and two of the four on its diagonals.
-At each step a cell of air keeps half of its water and gives a twelfth of it to each neighbour. Ice, and the cells that touch ice, only receive. So the cells beside the crystal fill up until they freeze:
+At each step a cell of air keeps half of its water and gives a twelfth of it to each neighbor. Ice, and the cells that touch ice, only receive. So the cells beside the crystal fill up until they freeze:
 
 ```nim
 var water = full([81, 81], 0.70)
@@ -145,7 +145,7 @@ for step in 1 .. 109:
   water = where(edge, water, 0.0) + air/2 + around(air)/12
 ```
 
-The film leaves out the code of `around`, which gives the sum of the six neighbours of every cell. `around` moves the whole array with `roll`, once for each neighbour, and adds up the six moved arrays:
+The film leaves out the code of `around`, which gives the sum of the six neighbors of every cell. `around` moves the whole array with `roll`, once for each neighbor, and adds up the six moved arrays:
 
 ```nim
 proc around(x: Array): Array =
@@ -154,7 +154,7 @@ proc around(x: Array): Array =
     result = result + roll(roll(x, i, 0), j, 1)
 ```
 
-After the first step, a cell beside the ice has 0.70 + 3 * 0.70/12 = 0.875, because only three of its six neighbours give it water: one of the others is the ice in the middle, and two touch the ice too. After the second step it has 1.03 and is ice. After 109 steps the crystal has 841 cells, and no water was lost on the way: the array still holds the 4,593 it began with.
+After the first step, a cell beside the ice has 0.70 + 3 * 0.70/12 = 0.875, because only three of its six neighbors give it water: one of the others is the ice in the middle, and two touch the ice too. After the second step it has 1.03 and is ice. After 109 steps the crystal has 841 cells, and no water was lost on the way: the array still holds the 4,593 it began with.
 """
 
 nbText &"""
@@ -176,7 +176,7 @@ In the same round the two drums got their sound, because the point of their scen
 
 The last round began when the film was already online. Until then the strides were only two numbers under the array, and nothing showed what they mean. Now the 24 numbers begin as one row, `reshape` turns that row into the memory, and the film walks down a column and along a row to show how far each step goes in it.
 
-The two views of the first scene now have different shapes, so that their sum also shows broadcasting. The snowflake has another shape, and the snow is white instead of grey: it falls from the first second and settles at the bottom.
+The two views of the first scene now have different shapes, so that their sum also shows broadcasting. The snowflake has another shape, and the snow is white instead of gray: it falls from the first second and settles at the bottom.
 
 The dark mountains behind the code are only decoration, and they took the most tries: first simple ones, then four real mountains drawn from elevation data, then sharp invented peaks, then hills. Pietro chose the simple ones, turned around so that the high side is behind the code. [The film before this round]({media}videos/tiles-snow.mp4) is 110 seconds long.
 """

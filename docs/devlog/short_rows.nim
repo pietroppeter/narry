@@ -105,7 +105,7 @@ while k < n:                                          # the numbers of a row
   k = k + 1
 ```
 
-`plain(bMaximum, a, b)` gives the larger of two numbers, and still has the same two questions in it. But now neighbours in the loop have nothing to do with each other, and a C compiler can turn the whole line into instructions that compare two or four numbers at once and
+`plain(bMaximum, a, b)` gives the larger of two numbers, and still has the same two questions in it. But now neighbors in the loop have nothing to do with each other, and a C compiler can turn the whole line into instructions that compare two or four numbers at once and
 pick the larger without going one way or the other. There is no `if` left to guess. With clang, another C compiler, the rows of ten went from {t("clang_before", "max float64 10")} ns to {t("clang_after", "max float64 10")}.
 
 Each row still meets its numbers from the first to the last, so the answer is the same to the bit. That includes the two cases where the order shows: a NaN, and the two zeros, `0.0` and `-0.0`, which are equal and not the same. 128 rows are few enough to stay in the

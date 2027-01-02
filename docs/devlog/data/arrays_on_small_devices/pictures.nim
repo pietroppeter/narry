@@ -1,4 +1,4 @@
-## The two pictures of the post *Arrays on small devices*, as SVG text in the page's own colours.
+## The two pictures of the post *Arrays on small devices*, as SVG text in the page's own colors.
 import std/[math, strformat, strutils]
 import planner
 
@@ -18,7 +18,7 @@ proc sizesPicture*(rows: openArray[(string, (int, bool))]; boards: openArray[(st
   func x(bytes: int): float = left + (log2(float(bytes)) - low) / (high - low) * (right - left)
   let bottom = top + step * float(rows.len)
   for i, (name, bytes) in boards:
-    let lift = if i mod 2 == 1: 14.0 else: 0.0  # one name higher than the next, so that neighbours do not touch
+    let lift = if i mod 2 == 1: 14.0 else: 0.0  # one name higher than the next, so that neighbors do not touch
     result.add &"<line x1=\"{n(x(bytes))}\" x2=\"{n(x(bytes))}\" y1=\"{n(top - 8 - lift)}\" y2=\"{n(bottom)}\" stroke=\"var(--neutral-5)\" stroke-dasharray=\"3 3\"/>"
     result.add text(x(bytes), top - 12 - lift, name, if bytes > 300_000: "end" else: "middle", "muted", size = 10.5, halo = 5)
   for i, (name, measured) in rows:

@@ -307,4 +307,4 @@ MNIST digits of Yann LeCun, Corinna Cortes and Christopher J.C. Burges, Creative
 (https://creativecommons.org/licenses/by-sa/3.0/)
 
   docs/devlog/data/guess_the_digit_you_draw/drawings.txt
-    has 4800 of the digits, drawn again as pictures of 8 by 8. This file, unlike the rest of the repository, is under the same licence, CC BY-SA 3.0.
+    has 4800 of the digits, drawn again as pictures of 8 by 8. This file, unlike the rest of the repository, is under the same license, CC BY-SA 3.0.

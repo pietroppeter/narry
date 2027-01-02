@@ -54,7 +54,7 @@ n = Math.max(from, Math.min(n, said.length));
 """
 
 nbNote("""
-The browser may send the sound to its maker to recognise it: Apple for Safari, Google for Chrome. The page itself sends nothing. The text stays in the browser until the reader copies it.
+The browser may send the sound to its maker to recognize it: Apple for Safari, Google for Chrome. The page itself sends nothing. The text stays in the browser until the reader copies it.
 """, nkWarning, "Where the voice goes")
 
 nbText: """
@@ -64,7 +64,7 @@ Four things in this code are there because of phones:
 - **Silence.** Speech recognition may stop by itself after a pause. Talk then starts it again. On the iPhone it listened for the whole 90 seconds of the trial without stopping.
 - **Words that vanished.** In one of Pietro's talks the second half was missing. After a pause, Safari can drop its guesses for a phrase and begin new ones, and then the final text can be about the first part only. Talk put the final text in place of all the guesses, so the second part was lost: we could repeat this loss with a stand-in for the voice. Talk now compares the two, and adds to the final text every guessed part of three words or more that the final text does not seem to hold, which means that fewer than half of its words are there. We do not know if this is what happened on his phone, so the export also says when no words had come for ten seconds or more before *Stop*.
 - **Talking again.** Pietro talked, stopped and talked again, and after a few times the microphone did not start. [Others report](https://github.com/Niekes/aicn/issues/34) that a later start in Safari on an iPhone can give nothing at all: no words, no error, no end. We could not make it happen here, so the cause is not confirmed.
-  Each start asks the browser for a recogniser, the object that listens and gives the words. Talk now lets go of the old recogniser before it asks for a new one, tries once more when the new one is silent for four seconds, and says so on the page if that fails too. The numbers of the taps also began from 1 again with each talk. The talks of a page are now one talk with pauses, so the taps have one count.
+  Each start asks the browser for a recognizer, the object that listens and gives the words. Talk now lets go of the old recognizer before it asks for a new one, tries once more when the new one is silent for four seconds, and says so on the page if that fails too. The numbers of the taps also began from 1 again with each talk. The talks of a page are now one talk with pauses, so the taps have one count.
 
 ## A lighter review mode
 

@@ -16,11 +16,11 @@ proc theRecipe*(): Recipe =
   result = Recipe(gap: one("gap"), gapSpread: one("gapSpread"), loud: one("loud"), loudSpread: one("loudSpread"), shape: many(r["shape"]),
                   grain: one("grain"), air: one("air"), cracks: many(r["cracks"]), crackLoud: many(r["crackLoud"]), crackSpread: one("crackSpread"),
                   knock: one("knock"), rise: one("rise"), fall: one("fall"), snaps: one("snaps"))
-  for i in 0 .. 2: result.colours[i] = many(r["colours"][i])
+  for i in 0 .. 2: result.colors[i] = many(r["colors"][i])
 
 proc theFirstRecipe*(): first.Recipe =
   let r = parseJson(firstText)["recipe"]
   proc one(name: string): float = r[name].getFloat
   result = first.Recipe(gap: one("gap"), gapSpread: one("gapSpread"), loud: one("loud"), loudSpread: one("loudSpread"), shape: many(r["shape"]),
                         grain: one("grain"), air: one("air"), cracks: many(r["cracks"]), crack: one("crack"), crackSpread: one("crackSpread"), fade: one("fade"))
-  for i in 0 .. 2: result.colours[i] = many(r["colours"][i])
+  for i in 0 .. 2: result.colors[i] = many(r["colors"][i])

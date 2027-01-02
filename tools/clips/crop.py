@@ -17,7 +17,7 @@ CUTS = {"ball": (157, 0, 640), "crystal": (120, 120, 600), "deep": (0, 0, 900), 
         "why": (150, 58, 258)}
 # two pictures in one square, one above the other, each twice as wide as it is high: x, y, width
 PAIRS = {"heal": ("lost", "heal", (0, 34, 510))}
-# pictures that are not square, whole in a square of the colour of their corner, with a margin: x, y, width, height
+# pictures that are not square, whole in a square of the color of their corner, with a margin: x, y, width, height
 WHOLE = {"oneloop": (0, 0, 906, 969)}
 only = sys.argv[3:]
 os.makedirs(out, exist_ok=True)

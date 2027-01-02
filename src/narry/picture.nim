@@ -1,6 +1,6 @@
 ## An array saved as a picture, one pixel for each number: `savePicture("waves.png", a)`.
 ##
-## A table of numbers is painted with a choice of colours, from the smallest number to the largest. An array with red, green and blue
+## A table of numbers is painted with a choice of colors, from the smallest number to the largest. An array with red, green and blue
 ## along its last axis is painted as it is. The first row is at the top. `picture` gives the same PNG as text, for a program that
 ## wants no file: one that puts it in a web page, for example.
 ##
@@ -12,19 +12,21 @@ import dtypes, values, shapes, backend
 import compat/[failing, files]
 include compat/canfail
 
-# ---- Colours
+# ---- Colors
 
 const
   viridis* = ["#440154", "#481a6c", "#472f7d", "#414487", "#39568c", "#31688e", "#2a788e", "#23888e",
               "#1f988b", "#22a884", "#35b779", "#54c568", "#7ad151", "#a5db36", "#d2e21b", "#fde725"]
-    ## From dark purple through green to yellow: the colours a picture has when none are named, as in matplotlib. They get lighter
+    ## From dark purple through green to yellow: the colors a picture has when none are named, as in matplotlib. They get lighter
     ## at an even pace, also for somebody who does not see red and green apart. These are 16 of matplotlib's 256
     ## (by Nathaniel Smith, Stéfan van der Walt and Eric Firing, in the public domain), and the ones between are mixed.
   magma* = ["#000004", "#0b0924", "#20114b", "#3b0f70", "#57157e", "#721f81", "#8c2981", "#a8327d",
             "#c43c75", "#de4968", "#f1605d", "#fa7f5e", "#fe9f6d", "#febf84", "#fddea0", "#fcfdbf"]
     ## From black through purple and orange to a pale yellow, by the same authors.
-  greys* = ["#000000", "#ffffff"]
+  grays* = ["#000000", "#ffffff"]
     ## From black to white.
+  greys* {.deprecated: "it is called grays since 0.3.3".} = grays
+    ## The name of `grays` in 0.3.2.
 
   unset = 0.0 / 0.0          # what `low` and `high` are when nobody gives them
 
@@ -36,25 +38,25 @@ proc hexDigit(c: char): int =
   elif c >= 'A' and c <= 'F': result = ord(c) - ord('A') + 10
   else: result = -1
 
-proc shadeOf(colour: string): Shade {.canFail.} =
+proc shadeOf(color: string): Shade {.canFail.} =
   result = [0, 0, 0]
-  var right = colour.len == 7 and colour[0] == '#'
+  var right = color.len == 7 and color[0] == '#'
   if right:
     for k in 0 ..< 3:
-      let high = hexDigit(colour[1 + 2 * k])
-      let low = hexDigit(colour[2 + 2 * k])
+      let high = hexDigit(color[1 + 2 * k])
+      let low = hexDigit(color[2 + 2 * k])
       if high < 0 or low < 0: right = false
       result[k] = 16 * high + low
-  if not right: fail("a colour is written \"#rrggbb\", such as \"#ff8800\", not \"" & colour & "\"")
+  if not right: fail("a color is written \"#rrggbb\", such as \"#ff8800\", not \"" & color & "\"")
 
-proc ladder(colours: openArray[string]): seq[Shade] {.canFail.} =
-  ## 256 colours, from the first of the list to the last, with the ones between mixed.
-  if colours.len == 0: fail("a picture needs at least one colour")
+proc ladder(colors: openArray[string]): seq[Shade] {.canFail.} =
+  ## 256 colors, from the first of the list to the last, with the ones between mixed.
+  if colors.len == 0: fail("a picture needs at least one color")
   var given: seq[Shade] = @[]
-  for k in 0 ..< colours.len: given.add shadeOf(colours[k])
+  for k in 0 ..< colors.len: given.add shadeOf(colors[k])
   result = @[]
   for k in 0 ..< 256:
-    let steps = k * (given.len - 1)      # in parts of 255 between two colours
+    let steps = k * (given.len - 1)      # in parts of 255 between two colors
     let at = steps div 255
     let past = steps mod 255
     var mixed = given[at]
@@ -216,7 +218,7 @@ proc paeth(a, b, c: int): int =
   else: result = c
 
 proc filtered(pixels: Bytes; row, wide, channels, way: int; line: var Bytes): int =
-  ## A line of a picture with every byte as its difference from its neighbours (`way` is PNG's filter: 0 none, 1 left, 2 above, 4 Paeth),
+  ## A line of a picture with every byte as its difference from its neighbors (`way` is PNG's filter: 0 none, 1 left, 2 above, 4 Paeth),
   ## and the sum of the differences: the smaller, the better it usually compresses.
   result = 0
   let start = row * wide
@@ -283,7 +285,7 @@ proc isNumber(x: float): bool = x == x
 proc isFinite(x: float): bool = x - x == 0.0
 
 proc level(x, low, high: float): int =
-  ## Which of 256 colours, from `low` to `high`.
+  ## Which of 256 colors, from `low` to `high`.
   if not isNumber(x): result = 0
   elif x >= high and high > low: result = 255
   elif x <= low or not (high > low): result = 0
@@ -300,17 +302,17 @@ proc enlarged(pixels: Bytes; rows, columns, channels, zoom: int): Bytes =
         for wider in 0 ..< zoom:
           for k in 0 ..< channels: result.add pixels[at + k]
 
-proc picture*(a: Array; colours: openArray[string] = viridis; low: float = unset; high: float = unset; zoom: int = 1): string {.canFail.} =
+proc picture*(a: Array; colors: openArray[string] = viridis; low: float = unset; high: float = unset; zoom: int = 1): string {.canFail.} =
   ## The array as a picture, one pixel for each number: the bytes of a PNG, in a string. `savePicture` writes them in a file, and
   ## takes the same arguments.
   ##
-  ## - **A table** (two axes) is painted with `colours`, a list from the colour of the smallest number to the colour of the largest. Those
-  ##   between are mixed. `viridis`, `magma` and `greys` are lists that are ready. An array with one axis is a picture of one row.
-  ## - `low` and `high` are the numbers that take the first and the last colour. Without them they are the smallest and the largest of
-  ##   the array, so give them when several pictures are to be compared. What is beyond them takes the colour of the end it is past.
+  ## - **A table** (two axes) is painted with `colors`, a list from the color of the smallest number to the color of the largest. Those
+  ##   between are mixed. `viridis`, `magma` and `grays` are lists that are ready. An array with one axis is a picture of one row.
+  ## - `low` and `high` are the numbers that take the first and the last color. Without them they are the smallest and the largest of
+  ##   the array, so give them when several pictures are to be compared. What is beyond them takes the color of the end it is past.
   ##   Bools go from false to true. A NaN is transparent.
   ## - **Red, green and blue** along a third axis of 3 are painted as they are, and a fourth number says how solid the pixel is: floats
-  ##   from 0 to 1, or integers from 0 to 255. What is beyond is cut. `colours`, `low` and `high` say nothing here.
+  ##   from 0 to 1, or integers from 0 to 255. What is beyond is cut. `colors`, `low` and `high` say nothing here.
   ## - With `zoom = 4` each number is a square of 4 by 4 pixels.
   ##
   ## matplotlib's `imsave(path, a, cmap, vmin, vmax)` is the closest thing in Python.
@@ -344,7 +346,7 @@ proc picture*(a: Array; colours: openArray[string] = viridis; low: float = unset
       pixels.add (if not (x > 0.0): 0'u8 elif x >= 1.0: 255'u8 else: uint8(int(x * 255.0 + 0.5)))
     return pngOf(enlarged(pixels, rows, columns, axes[2], zoom), rows * zoom, columns * zoom, axes[2], @[])
 
-  let shades = ladder(colours)
+  let shades = ladder(colors)
   var first = low
   var last = high
   var holes = false
@@ -375,7 +377,7 @@ proc picture*(a: Array; colours: openArray[string] = viridis; low: float = unset
   else: result = pngOf(enlarged(pixels, rows, columns, 1, zoom), rows * zoom, columns * zoom, 1, shades)
 
 when canWriteFiles:
-  proc savePicture*(path: string; a: Array; colours: openArray[string] = viridis; low: float = unset; high: float = unset; zoom: int = 1) {.canFail.} =
+  proc savePicture*(path: string; a: Array; colors: openArray[string] = viridis; low: float = unset; high: float = unset; zoom: int = 1) {.canFail.} =
     ## Saves the array as a PNG, one pixel for each number. The arguments after the path are those of `picture`, which says what each
     ## does. A web page has no files: there, use `picture`.
     ##
@@ -384,10 +386,10 @@ when canWriteFiles:
     ## let x = linspace(-3.0, 3.0, 256)
     ## let grid = meshgrid(x, x)
     ## savePicture("waves.png", sin(grid[0] ^ 2 + grid[1] ^ 2))
-    ## savePicture("waves-grey.png", sin(grid[0] * 3), greys, low = -1, high = 1)
+    ## savePicture("waves-gray.png", sin(grid[0] * 3), grays, low = -1, high = 1)
     ## echo "saved"
     ## ```
     ## ```text
     ## saved
     ## ```
-    writeWhole(path, picture(a, colours, low, high, zoom))
+    writeWhole(path, picture(a, colors, low, high, zoom))

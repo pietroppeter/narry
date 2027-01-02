@@ -9,7 +9,7 @@ type Player* = object
 
 const notes: array[Way, string] = [
   "Each number of z is a row of x times a column of y. Going down the column of y, every step lands in another line.",
-  "One number of x at a time, times a whole row of y. Four neighbours come with one fetch, but z is read and written at every step.",
+  "One number of x at a time, times a whole row of y. Four neighbors come with one fetch, but z is read and written at every step.",
   "Eight numbers of z at once. They stay in the registers for eight steps, and each step makes eight multiplications."]
 
 proc fresh*(way: Way): Player = Player(m: start(way))

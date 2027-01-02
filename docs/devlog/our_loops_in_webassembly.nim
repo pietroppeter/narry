@@ -69,12 +69,12 @@ proc bars(): string =
     body.add &"""<text x="{left}" y="{y}" font-weight="600">{text}</text>"""
     y += 7
     let today = time("browser", "cpu", which, size)
-    for (way, name, colour) in [("wasm", "lives there", "var(--secondary)"), ("copies", "copied", "var(--warning)"), ("carried", "copied, tiny file", "var(--success)")]:
+    for (way, name, color) in [("wasm", "lives there", "var(--secondary)"), ("copies", "copied", "var(--warning)"), ("carried", "copied, tiny file", "var(--success)")]:
       if way == "carried" and which notin ["sort", "matmul"]: continue
       let part = time("browser", way, which, size) / today
       let length = min(int(round(part * 125)), wide)
       let words = (if part <= 1: short(1 / part) & " times faster" else: short(part) & " times slower")
-      body.add &"""<rect x="{left}" y="{y}" width="{length}" height="{tall}" fill="{colour}"/>"""
+      body.add &"""<rect x="{left}" y="{y}" width="{length}" height="{tall}" fill="{color}"/>"""
       body.add &"""<text x="{left + max(length, 125) + 6}" y="{y + 11}" font-size="11">{name}: {words}</text>"""
       y += tall + 3
     y += 21

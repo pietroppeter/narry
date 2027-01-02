@@ -22,7 +22,7 @@ proc coordinate*(a: Long; width: float): string =
   (a + half).text(digits).replace("-", "−")
 
 func enough*(pixel: float): string =
-  ## Which number can still tell two neighbouring pixels apart, near a place of size 1: a step of at least one unit in the last place.
+  ## Which number can still tell two neighboring pixels apart, near a place of size 1: a step of at least one unit in the last place.
   if pixel > 1.2e-7: "a float32 is enough"
   elif pixel > 2.3e-16: "past float32"
   else: "past float64"
@@ -57,5 +57,5 @@ proc atlasPanel*(map, julia: string; factsNow: string): string =
     "<div class=\"app-buttons app-of\"><span>Fly to</span>" & button("home", "Start")
   for i, p in places: result.add &"<button type=\"button\" data-place=\"{i}\">{p.name}</button>"
   result.add "</div><p class=\"app-note\" data-note></p><div class=\"app-buttons\">" & switchButton("data-do=\"path\"", "Show the path", false) &
-    switchButton("data-do=\"same\"", "Same place in both", false) & button("colours", "Colours: dusk") & button("copy", "Copy a link") & "</div>" &
+    switchButton("data-do=\"same\"", "Same place in both", false) & button("colors", "Colors: dusk") & button("copy", "Copy a link") & "</div>" &
     "<p class=\"app-note\" data-gpu></p></div></div>"

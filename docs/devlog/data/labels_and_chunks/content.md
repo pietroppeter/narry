@@ -45,4 +45,4 @@ Should narry take pieces of xarray (names for axes, labels for positions) and Za
 ## Links
 
 - [Decision 0024](https://pietroppeter.github.io/narry/decisions/)
-- `named.nim`, `labelled.nim`, `zarrtoy.nim`, `check_zarr.py`, `sizes.json`, `web_checks.txt`
+- `named.nim`, `labeled.nim`, `zarrtoy.nim`, `check_zarr.py`, `sizes.json`, `web_checks.txt`

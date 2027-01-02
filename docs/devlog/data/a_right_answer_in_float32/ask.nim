@@ -72,14 +72,14 @@ fn main(@builtin(global_invocation_id) id: vec3u, @builtin(num_workgroups) n: ve
 """ & (if two: "    let b = ys[i];\n" else: "") & "    zs[i] = " & formula & ";\n  }\n}\n"
   result.add needed(formula)
 
-proc judged*[T](f: Asked; got: T; want, x, y: seq[float]): Judgement =
+proc judged*[T](f: Asked; got: T; want, x, y: seq[float]): Judgment =
   mixin `[]`
-  result = newJudgement()
+  result = newJudgment()
   for i in 0 ..< x.len:
     if f.two and f.binary == bCopysign and y[i] != y[i]: continue      # the sign of what is not a number is nobody's business
     result.judge(float(got[i]), want[i], x[i], (if f.two: y[i] else: 1.0), f.two and isLoose(f.binary))
 
-proc line*(f: Asked; which: string; j: Judgement): string =
+proc line*(f: Asked; which: string; j: Judgment): string =
   ## `far | function | whose | worst | worst of the everyday arguments | mean | where | odd wrong of odd, the first | zeros of the wrong sign | tiny numbers that became 0`
   let at = (if f.two: &"{j.at} {j.atToo}" else: &"{j.at}")
   let oddAt = (if j.oddWrong == 0: "" elif f.two: &"{j.oddAt} {j.oddAtToo} gives {j.oddGot}" else: &"{j.oddAt} gives {j.oddGot}")

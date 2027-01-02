@@ -4,8 +4,8 @@ import std/syncio
 import narry, narry/oneloop
 oneLoop()
 
-proc bell(x, centre, width: Array): Array {.raises: ArrayError.} =
-  result = exp(-(((x - centre) / width) ^ 2) / 2)
+proc bell(x, center, width: Array): Array {.raises: ArrayError.} =
+  result = exp(-(((x - center) / width) ^ 2) / 2)
 
 try:
   let x = asarray([-1.0, 0.0, 1.0, 2.0])

@@ -18,6 +18,6 @@ proc check() {.raises: ArrayError.} =
   let y = astype(codes[_, 0] > 1, dtInt64)
   let settings = logisticRegression(alpha = 0.1)
   let (a, b, c) = (settings.fit(full, y), settings.fit(few, y), settings.fit(ones, y))
-  echo "learnt:    ", toBool(all(abs(a.coef - b.coef) < 1e-9)), " ", toBool(all(abs(a.coef - c.coef) < 1e-9)), " in ", a.nIter, " ", b.nIter, " ", c.nIter, " steps"
+  echo "learned:    ", toBool(all(abs(a.coef - b.coef) < 1e-9)), " ", toBool(all(abs(a.coef - c.coef) < 1e-9)), " in ", a.nIter, " ", b.nIter, " ", c.nIter, " steps"
 try: check()
 except ArrayError: echo "failed"

@@ -12,7 +12,7 @@ tools/reference.py asks NumPy for one function at a time, and one call has one a
 several: the coefficients, the loss, the number of steps. So a case here has one `answer` line for
 each, by name, and ends with `end`; the rest of the format is the referee's (tools/referee.nim).
 
-An optimiser stops when it is close enough, not when it is there. So a fit is kept with two sets of
+An optimizer stops when it is close enough, not when it is there. So a fit is kept with two sets of
 numbers: where scikit-learn stopped (`coef`, `intercept`, `loss`, `steps`), and the lowest point
 itself (`lowestCoef`, `lowestIntercept`, `lowestLoss`), found by Newton's method with 50 digits and
 rounded once at the end. `closeCoef`, `closeIntercept`, `closeLoss` and `closeSteps` are scikit-learn again,
@@ -175,7 +175,7 @@ def lowest_point(X, Y, alpha, intercept, two):
 
 
 def why(loss_and_slope, start, settings, fit) -> str:
-    """Why the optimiser stopped, which scikit-learn does not keep: the same call again, which must give the same fit."""
+    """Why the optimizer stopped, which scikit-learn does not keep: the same call again, which must give the same fit."""
     got = scipy.optimize.minimize(loss_and_slope, start, method="L-BFGS-B", jac=True, options={
         "maxiter": settings["max_iter"], "maxls": 50, "gtol": settings["tol"], "ftol": 64 * np.finfo(float).eps})
     k = len(fit.coef_)
@@ -203,7 +203,7 @@ def regression_cases() -> list[str]:
         strength = settings["alpha"] / n
 
         def loss_and_slope(w):
-            """At `w`, a row for each class and the intercept last: what scikit-learn hands to the optimiser."""
+            """At `w`, a row for each class and the intercept last: what scikit-learn hands to the optimizer."""
             flat = w[0] if two else np.asfortranarray(w)
             loss, slope = model.loss_gradient(flat.copy("K"), X, codes, l2_reg_strength=strength)
             return np.float64(loss), np.atleast_2d(slope)
@@ -214,7 +214,7 @@ def regression_cases() -> list[str]:
         loss, left = loss_and_slope(together(fit))
         flat = lambda v: model.loss_gradient(v, X, codes, l2_reg_strength=strength)
         stop = why(flat, np.zeros(k * (d + intercept)), settings, fit)
-        # one point that is no answer: the loss and its slope there test the formula without an optimiser
+        # one point that is no answer: the loss and its slope there test the formula without an optimizer
         at = np.array([[(i + 1) * 0.25 * (-1) ** (i + c) for i in range(d + intercept)] for c in range(k)])
         if name == "uneven-columns":
             at = at / ([1.0, 100.0, 0.01] + [1.0] * intercept)
@@ -236,7 +236,7 @@ def regression_cases() -> list[str]:
 
 
 # ---------------------------------------------------------------------------------------------
-# SciPy: the optimiser on functions whose lowest point is known
+# SciPy: the optimizer on functions whose lowest point is known
 
 def bowl(x):
     """Steep one way and flat the other: 1, 10, 100, 1000 times a square, lowest at 1, 2, 3, 4."""
@@ -737,7 +737,7 @@ def linalg_lines() -> list[str]:
 # `reach` also counts what a rounding of the mean does.
 
 
-def centred(a) -> tuple[mpmath.matrix, mpmath.matrix]:
+def centered(a) -> tuple[mpmath.matrix, mpmath.matrix]:
     """The columns less their means, and the means as a row."""
     A = many_digits(a)
     means = mpmath.matrix([[mpmath.fsum(A[:, j]) / A.rows for j in range(A.cols)]])
@@ -751,8 +751,8 @@ def length(m) -> mpmath.mpf:
 def linear_case(name: str, X, y, new, **settings) -> list[str]:
     fit = LinearRegression(**settings).fit(X, y)
     intercept = settings.get("fit_intercept", True)
-    A, xmean = centred(X) if intercept else (many_digits(X), mpmath.zeros(1, X.shape[1]))
-    B, ymean = centred(y) if intercept else (many_digits(y), mpmath.zeros(1, 1 if y.ndim == 1 else y.shape[1]))
+    A, xmean = centered(X) if intercept else (many_digits(X), mpmath.zeros(1, X.shape[1]))
+    B, ymean = centered(y) if intercept else (many_digits(y), mpmath.zeros(1, 1 if y.ndim == 1 else y.shape[1]))
     wide = A.rows < A.cols
     U, S, V = mpmath.svd_r(A.T if wide else A)
     if wide:
@@ -774,7 +774,7 @@ def linear_case(name: str, X, y, new, **settings) -> list[str]:
 def pca_case(name: str, X, new, **settings) -> list[str]:
     fit = PCA(**settings).fit(X)
     k = fit.n_components_
-    A, means = centred(X)
+    A, means = centered(X)
     wide = A.rows < A.cols
     U, S, V = mpmath.svd_r(A.T if wide else A)
     if wide:

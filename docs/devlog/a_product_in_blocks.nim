@@ -75,16 +75,16 @@ What came out, on GitHub's Mac, a shared machine that GitHub lends to run a proj
 
 A matrix product fills a table of answers. Each answer takes a row of the left table and a column of the right one, multiplies them number by number, and adds the products up. For two tables of side 1,024 that is a million answers of 1,024 products each.
 
-No answer has to wait for another, so a matrix product looks made for a crowd: give each worker one answer. That was our kernel. The trouble is the fetching. For one answer a worker reads 1,024 numbers on the left and 1,024 on the right. Its neighbour reads the same row again, with another column. In all, each number is fetched
+No answer has to wait for another, so a matrix product looks made for a crowd: give each worker one answer. That was our kernel. The trouble is the fetching. For one answer a worker reads 1,024 numbers on the left and 1,024 on the right. Its neighbor reads the same row again, with another column. In all, each number is fetched
 1,024 times.
 """
 
-proc table(x, y: int; rows, cols: seq[int]; colour: string; tile = 13): string =
-  ## Eight by eight squares, some rows and columns of them coloured; with both, only where they meet.
+proc table(x, y: int; rows, cols: seq[int]; color: string; tile = 13): string =
+  ## Eight by eight squares, some rows and columns of them colored; with both, only where they meet.
   for r in 0 .. 7:
     for c in 0 .. 7:
       let on = (rows.len == 0 or r in rows) and (cols.len == 0 or c in cols)
-      result.add &"""<rect x="{x + c * tile}" y="{y + r * tile}" width="{tile - 2}" height="{tile - 2}" fill="{(if on: colour else: "none")}" stroke="{(if on: colour else: "var(--line)")}"/>"""
+      result.add &"""<rect x="{x + c * tile}" y="{y + r * tile}" width="{tile - 2}" height="{tile - 2}" fill="{(if on: color else: "none")}" stroke="{(if on: color else: "var(--line)")}"/>"""
 
 proc picture(): string =
   proc words(x, y: int; text: string; weight = "400"): string =
@@ -101,7 +101,7 @@ proc picture(): string =
     result.add words(0, top + 147, note)
   result = &"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 346 320" role="img" aria-label="What a worker fetches for one number of the answer, and for a block of sixteen" fill="currentColor">{result}</svg>"""
 nbSvg(picture(), "Two tables of 8 by 8, and what one worker fetches (blue) for what it makes (purple).")
-nbHowMade "Three tables of squares for each case. A square is coloured when its row and its column are in the lists that the picture is given.\n\n```nim\n" & codeOf("", "table") & "\n```"
+nbHowMade "Three tables of squares for each case. A square is colored when its row and its column are in the lists that the picture is given.\n\n```nim\n" & codeOf("", "table") & "\n```"
 
 nbText: &"""
 If a worker makes four rows by four columns, each number it fetches serves four answers. The arithmetic is the same, and the fetching is a quarter.
@@ -158,15 +158,15 @@ Less is better. The table has eight of the fourteen kernels. The other six are v
 
 **Blocks of 4 by 4** win by being simple. narry uses the version that takes any strides. It is somewhat slower than the one for tables in order, and it needs no second kernel and no copy.
 
-**Tiles** are the classic. Workers go in groups, here of 64 or 256, and a group shares a small, fast memory. Its workers copy a tile of each table there together, and multiply from there. MLX does this, with tiles of 64 by 64 or 32 by 32 ([its kernel](https://github.com/ml-explore/mlx/blob/main/mlx/backend/metal/kernels/steel/gemm/gemm.h), under the MIT licence, is
-where we read how). Written in WGSL, they lost here to the plain blocks of 4 by 4 for tables in order. (At side 2,048 the tiles of 64 were a little faster than the blocks that take any strides, {attempt("tiles64", side2048)} ms against {attempt("loose4x4", side2048)}, but our tile kernels need tables in order too, because they copy four neighbouring numbers at a time.) On a graphics card with memory of its own, where fetching costs more, that may turn around; we had none to ask.
+**Tiles** are the classic. Workers go in groups, here of 64 or 256, and a group shares a small, fast memory. Its workers copy a tile of each table there together, and multiply from there. MLX does this, with tiles of 64 by 64 or 32 by 32 ([its kernel](https://github.com/ml-explore/mlx/blob/main/mlx/backend/metal/kernels/steel/gemm/gemm.h), under the MIT license, is
+where we read how). Written in WGSL, they lost here to the plain blocks of 4 by 4 for tables in order. (At side 2,048 the tiles of 64 were a little faster than the blocks that take any strides, {attempt("tiles64", side2048)} ms against {attempt("loose4x4", side2048)}, but our tile kernels need tables in order too, because they copy four neighboring numbers at a time.) On a graphics card with memory of its own, where fetching costs more, that may turn around; we had none to ask.
 
 **The GPU's own products.** Apple's GPUs have an instruction that multiplies two tables of 8 by 8, and MLX is built on it. WebGPU has no word for it, but wgpu-native, the library under our backend, lists an experimental one. Asking for it always fails, because the library itself says that experiments are off. We changed that word in its source, `disabled`, to `enabled`, built
 the library on GitHub's Mac, and there it worked: {attempt("coop32", side1024)} and {attempt("coop32", side2048)} ms, against {attempt("block4x4", side1024)} and {attempt("block4x4", side2048)} for the best blocks. That is something at the first size and nothing at the second, and not enough to carry a build of our own. That a program cannot ask for the instruction is noted on the page [Upstream debt](../../upstream/), our list of what other projects could change.
 
 **No checks.** WebGPU looks at every index before it reads, so that no kernel sees memory that is not its own. wgpu-native can leave that out. The plain kernel became {times(tried["plain|checked|" & side2048], tried["plain|unchecked|" & side2048])} times faster at side 2,048, and narry's blocks gained almost nothing ({attempt("loose4x4", side2048)} ms with the checks and {attempt("loose4x4", side2048, "unchecked")} without). We keep the checks: a mistake of ours should not read memory that is not ours. And one of the kernels without checks, the blocks of 4 by 4 for tables in order, gave another last digit than the plain kernel for up to {inHundred()} numbers in a hundred of an answer. The other kernels without checks gave the same bits, and we do not know why that one did not.
 
-So why is MLX still ahead? We do not know. It is not the instruction alone, since at side 2,048 our kernel with that instruction takes {attempt("coop32", side2048)} ms and MLX {ms(others["mlx|" & side2048])}. Its kernel is written in Metal, Apple's own language, and it hands the tiles to the groups along a winding path, so that neighbours in memory are read at about the same time. We did not try that.
+So why is MLX still ahead? We do not know. It is not the instruction alone, since at side 2,048 our kernel with that instruction takes {attempt("coop32", side2048)} ms and MLX {ms(others["mlx|" & side2048])}. Its kernel is written in Metal, Apple's own language, and it hands the tiles to the groups along a winding path, so that neighbors in memory are read at about the same time. We did not try that.
 
 ## The product that a model needs
 
@@ -211,7 +211,7 @@ block:
   nbTable t
 
 nbText: &"""
-narry's times are the middle one of many, NumPy's and MLX's the best of fifteen, which favours those two a little.
+narry's times are the middle one of many, NumPy's and MLX's the best of fifteen, which favors those two a little.
 
 For the products with few columns NumPy on the processor is still as fast or faster, at this size. An answer of the GPU costs about a millisecond of waiting whatever it is, and these take little more than that. When a model learns, the program does not have to wait after each product, so the next step, a model that learns on the GPU, will say more.
 
@@ -249,7 +249,7 @@ Not checked: graphics cards of NVIDIA and AMD, and a Mac that is not shared. On 
 ## Sources
 
 - MLX: [the kernel of its product](https://github.com/ml-explore/mlx/blob/main/mlx/backend/metal/kernels/steel/gemm/gemm.h), and [how it chooses the tiles](https://github.com/ml-explore/mlx/blob/main/mlx/backend/metal/matmul.cpp). Read, not copied.
-- [Tattletale](https://github.com/mratsim/tattletale), by Mamy Ratsimbazafy, writes products for GPUs in Nim, and its page reports 94 to 99 percent of the speed of that same MLX kernel from side 1,024 on, on an M4 Max and with inputs of 16 bits. We found no licence in the repository, so we read that page and not its kernels.
+- [Tattletale](https://github.com/mratsim/tattletale), by Mamy Ratsimbazafy, writes products for GPUs in Nim, and its page reports 94 to 99 percent of the speed of that same MLX kernel from side 1,024 on, on an M4 Max and with inputs of 16 bits. We found no license in the repository, so we read that page and not its kernels.
 - wgpu's [notes on cooperative matrices](https://github.com/gfx-rs/wgpu/blob/v29/docs/api-specs/cooperative_matrix.md), the experimental word for the GPU's own products.
 - The [WGSL specification](https://www.w3.org/TR/WGSL/) says what a kernel may read and what happens outside an array.
 """

@@ -24,7 +24,7 @@ gfortran -std=f95 -o shared ising_run.f90 shared.o
   echo "    name*, shape*, numbers*: string"
   echo "  Turn* = object"
   echo "    ## The cube after some turns: how many spins are up, and how many of the 5184 pairs of"
-  echo "    ## neighbours agree."
+  echo "    ## neighbors agree."
   echo "    turn*, up*, alike*: int"
   echo
   echo "const compiler* = \"$(gfortran --version | head -1)\""

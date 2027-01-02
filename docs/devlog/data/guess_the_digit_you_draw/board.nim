@@ -52,7 +52,7 @@ func drawn*(strokes: seq[Stroke]): string =
   for s in strokes: result.add &"<path class=\"pen\" d=\"{s.line}\"/>"
 
 func judged*(a: Answer; digit: int): string =
-  ## The drawing, each piece in the colour of what it said about a digit. The strongest pieces are drawn last, on top.
+  ## The drawing, each piece in the color of what it said about a digit. The strongest pieces are drawn last, on top.
   for now in ["even", "for1", "against1", "for2", "against2", "for3", "against3"]:
     for k, p in a.pieces:
       if level(a.counted(k, digit)) == now: result.add &"<path class=\"pen {now}\" d=\"{p.line}\"/>"
@@ -96,12 +96,12 @@ func guess*(a: Answer): string =
   else: &"Not sure. {named(d).capitalizeAscii}, or {rest}?"
 
 func reason*(a: Answer; digit: int): string =
-  ## The words under the coloured drawing.
+  ## The words under the colored drawing.
   var strongest = 0
   for k in 1 ..< a.pieces.len:
     if a.counted(k, digit) > a.counted(strongest, digit): strongest = k
   if digit != a.best:
-    return &"In colour, what each piece says about {named(digit)}: purple speaks for it, blue against it."
+    return &"In color, what each piece says about {named(digit)}: purple speaks for it, blue against it."
   if a.counted(strongest, digit) < 0.3: return "No single piece decides: with any one of them rubbed out, it is as sure as before."
   var now = 0
   for d in 1 .. 9:

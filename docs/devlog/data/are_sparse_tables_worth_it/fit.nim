@@ -1,5 +1,5 @@
 ## The regression of regression.nim, taught the real tables that export.py wrote, on three kinds of table: narry's own array, the sparse one, and the one that keeps only
-## positions. Run as fit <the folder>. Prints: table, kind, seconds, steps, the sum of the squares of what it learnt, the part of the rows it gets right.
+## positions. Run as fit <the folder>. Prints: table, kind, seconds, steps, the sum of the squares of what it learned, the part of the rows it gets right.
 import std/[monotimes, os, strutils, math]
 import narry
 import table, positions, regression

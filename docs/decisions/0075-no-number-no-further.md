@@ -1,5 +1,5 @@
 ---
-title: Where a function has no number, the optimiser turns back
+title: Where a function has no number, the optimizer turns back
 domain: The examples
 status: accepted
 date: 2026-12-25
@@ -10,7 +10,7 @@ date: 2026-12-25
 Decision 0069 copies all of SciPy's choices, so that a difference from scikit-learn means a bug. The copy was then tried on
 `x - log(x)`, which is lowest at 1 and has no value at 0 and below. When the function answers infinity there, as is usual, SciPy 1.18.1 starts at 10,
 stops at 5 and reports a success. When it answers NaN, SciPy arrives from one start and gives up from another (the post
-[An optimiser beside SciPy's](../devlog/an-optimiser-beside-scipys/)).
+[An optimizer beside SciPy's](../devlog/an-optimiser-beside-scipys/)).
 
 The search draws a curve through the values it has. With an infinity in it the curve has no lowest place, the next length comes out as NaN, and the C code turns that into 0. The
 walk then stands where it was, and standing still counts as arriving.
@@ -20,7 +20,7 @@ walk then stands where it was, and standing still counts as arriving.
 1. **A look that gives no finite value, or no finite slope along the way, was too far.** The next one is half as far, and no later look of the same
    search goes as far again.
 2. **A start with no finite value or slope ends the walk at once**, with a reason of its own (`lost`), which is not a success.
-3. **Everywhere else the optimiser does what SciPy does.** When every look gives a finite number, these rules are never used, and the
+3. **Everywhere else the optimizer does what SciPy does.** When every look gives a finite number, these rules are never used, and the
    comparisons of 0069 hold as they are.
 
 **Pietro's answer**, 25 December 2026: "this kind of looks like a scipy bug to me. Of course here we can diverge since we are in example and this is definitely a most interesting example!"

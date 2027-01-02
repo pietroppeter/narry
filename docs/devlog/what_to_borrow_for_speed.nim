@@ -169,7 +169,7 @@ system of 200 equations gains nothing. At 1,000 columns the eigenvectors gain {b
 ## Why ours was slow
 
 There is a rule here: before proposing to borrow something fast, find out why ours is slow. The plan's trial of `eigh` works in three parts. **Mirrors** (reflections: each is a table that, multiplied with ours on both sides, makes zeros in one row and one column) turn the table into one with three diagonals. The mirrors are then multiplied together, which begins the **vectors**. A **walk** along the
-diagonals removes what is left beside the main one with many small turns. A turn mixes two neighbouring rows, and each must be done to the vectors too.
+diagonals removes what is left beside the main one with many small turns. A turn mixes two neighboring rows, and each must be done to the vectors too.
 
 All three read far more memory than they need. `wider.nim` does the same arithmetic in another order:
 
@@ -239,7 +239,7 @@ not tried in JavaScript. The rule above says to find out first why ours is slow,
 
 - **A Fourier transform.** NumPy's is PocketFFT, one C++ file of under 4,000 lines. A plain one in Nim took 9.5 ns a number where NumPy took 6.4 ([A sound as a picture](../a-sound-as-a-picture/)). The step that builds it can start plain.
 - **An `exp` on vectors**, one that computes several exponentials at once. Borrowed from Linux's C library, it saved 10% to 18% of the training of a logistic regression. A plain one in Nim gave about half of that ([Where a fit spends its time](../where-a-fit-spends-its-time/)), and needs no library.
-- **Intel's MKL.** Fast, and a download of 229 MB under a licence that is not open source.
+- **Intel's MKL.** Fast, and a download of 229 MB under a license that is not open source.
 
 ## The door that is open already
 
@@ -293,7 +293,7 @@ nbText: &"""
   [`ddot.f`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/ddot.f), [`dgemv.f`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/dgemv.f) and [`dgemm.f`](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/dgemm.f).
 - Rust: [faer](https://github.com/sarah-quinones/faer-rs), by sarah quiñones. Its lines were counted in the source. Its [benchmarks on an AMD Ryzen 7](https://faer.veganb.tw/benchmarks/minipc/) (22 September 2025) are plots without numbers: the ratios here were read off the `f64`, one thread plots for the self-adjoint eigenvalues and for LU with partial pivoting.
 - Field Van Zee, Robert van de Geijn and Gregorio Quintana-Ortí, [Restructuring the tridiagonal and bidiagonal QR algorithms for performance](https://doi.org/10.1145/2535371), ACM Transactions on Mathematical Software 40 (3), 2014, read in the [authors' copy](https://repositori.uji.es/handle/10234/123806) at Universitat Jaume I. The quotations are from its conclusions; the sizes from section 9.3, the 60% from section 9.2.
-- Licences: OpenBLAS, BLIS, LAPACK and PocketFFT are BSD; faer is MIT; Arraymancer is Apache 2.0.
+- Licenses: OpenBLAS, BLIS, LAPACK and PocketFFT are BSD; faer is MIT; Arraymancer is Apache 2.0.
 - That BLAS began as a list of names, and that LAPACK is arranged around products, is general knowledge, not checked here.
 """
 

@@ -12,7 +12,7 @@ def cooling():
     white = (place[:, None] + place[None, :]) % 2 == 0
     while True:
         yield picture(up, "sea", low=-1, high=1)
-        for half in (white, ~white):       # neighbours never turn together
+        for half in (white, ~white):       # neighbors never turn together
             near = sum(ny.roll(up, move, axis=(0, 1))
                        for move in [(1, 0), (-1, 0), (0, 1), (0, -1)])
             cost = ny.astype(2 * up * near, ny.float64)

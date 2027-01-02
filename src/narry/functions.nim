@@ -224,7 +224,7 @@ proc sign*(x: Array): Array {.canFail.} =
   ## ```
   result = apply(uSign, x)
 
-# ---- Maths
+# ---- Math
 
 proc sqrt*(x: Array): Array {.canFail.} =
   ## The square root of each element. For floats.
@@ -2003,7 +2003,7 @@ proc flip*(x: Array; axis: openArray[int]): Array {.canFail.} =
 proc moveaxis*(x: Array; source, destination: openArray[int]): Array {.canFail.} =
   ## Some axes moved to other places, the others staying in their order: the standard's
   ## `moveaxis`. A view. It says less than `permuteDims`, which names every axis: pictures kept
-  ## as (picture, row, column, colour) become (picture, colour, row, column) with
+  ## as (picture, row, column, color) become (picture, color, row, column) with
   ## `moveaxis(x, 3, 1)`.
   ##
   ## ```nim

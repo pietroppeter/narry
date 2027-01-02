@@ -111,10 +111,10 @@ block:
     optCssTheme()
   nbTable t
 
-nbSvg(barChart(releases.mapIt(Bar(name: "narry " & it["version"].getStr, value: tokens(it) / 1e6, colour: 1)),
+nbSvg(barChart(releases.mapIt(Bar(name: "narry " & it["version"].getStr, value: tokens(it) / 1e6, color: 1)),
                "million tokens", "The tokens the agents used for each release"),
       "The agents' effort: tokens used for each release.")
-nbSvg(barChart(releases.mapIt(Bar(name: "narry " & it["version"].getStr, value: attention(it, "likely"), colour: 0)),
+nbSvg(barChart(releases.mapIt(Bar(name: "narry " & it["version"].getStr, value: attention(it, "likely"), color: 0)),
                "hours", "Pietro's hours of attention for each release"),
       "Pietro's effort: hours of attention for each release, by our estimate.")
 

@@ -3,7 +3,7 @@
 ##
 ## - **A page asks for the GPU once, and the browser answers later**: `await gpuReady()` comes before the first array.
 ## - **A page may not stop and wait.** The browser hands numbers over with a promise, for later (`fetch`), and `values` cannot wait
-##   for one. But a picture can be read at once, so `get` has the GPU paint its numbers as colours, and reads the picture. The way is TensorFlow.js's
+##   for one. But a picture can be read at once, so `get` has the GPU paint its numbers as colors, and reads the picture. The way is TensorFlow.js's
 ##   (`readSync` in its `backend_webgpu.ts`), and jax-js took it too. It is slower than a promise, and the page stands still meanwhile.
 ## - **Nobody says when an array is not used any more.** The browser tells it when it likes, and only while the program pauses
 ##   (`FinalizationRegistry`): `forgotten` gives the room back then.

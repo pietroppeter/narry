@@ -15,7 +15,7 @@ did:
 - NumPy's old generator is the Mersenne Twister: 624 words of 32 bits, remade when all are used. NumPy promises not to change what it draws. The new one, `default_rng`, may change, and scikit-learn does not use it yet.
 - scikit-learn 1.10.0 writes 2,255 calls of the generator. The eleven draws built here are 95 in 100 of them.
 - Whole numbers, permutations, shuffles, choices, `rand` and `uniform` are NumPy's bits on all three targets, because every machine rounds that arithmetic the same way.
-- `randn`, `normal` and `exponential` take a logarithm, and maths libraries differ in its last bit. Of 100,000 `randn` draws, all are NumPy's bits compiled to C with Nim 2 on Linux; about 3 in 100 differ in JavaScript and on Nimony, the farthest by 3 units in the last place. For `exponential` about 7 in 100 differ, by 1 unit.
+- `randn`, `normal` and `exponential` take a logarithm, and math libraries differ in its last bit. Of 100,000 `randn` draws, all are NumPy's bits compiled to C with Nim 2 on Linux; about 3 in 100 differ in JavaScript and on Nimony, the farthest by 3 units in the last place. For `exponential` about 7 in 100 differ, by 1 unit.
 - The draws are never out of step: which words are kept does not depend on the logarithm.
 - A tolerance of 2 units passed every case and was too tight; the longer measurement showed it. Normal draws are now allowed 4.
 - A whole number in a range is made with a mask, and a word that is too large is thrown away. So the count of words used depends on luck, and a port must copy the method step for step.

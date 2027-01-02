@@ -55,7 +55,7 @@ The code on this page is Nim. Each example ran on narry when the page was built,
   regular steps. `diagonal(A)` is a view of `A` with one stride, and copies nothing.
 - **It can be written through.** `diagonal(A) += 0.1` changes `A`. NumPy's diagonal is read-only;
   Pietro, narry's author, chose today that ours is not ([decision 0095](../../decisions/#0095-a-diagonal-is-a-view-and-is-written-through)).
-- **The backends learnt one request, `diagonal`.** A backend is the part of narry that stores the arrays and computes with them,
+- **The backends learned one request, `diagonal`.** A backend is the part of narry that stores the arrays and computes with them,
   and a request is something it can be asked to do. Everything else is written with what they could already
   do: `trace` is a sum of that view, `outer` a multiplication that broadcasts, a norm a sum and a square root.
 - **{insertSep($newCases, ',')} new cases from NumPy pass** on Nim, Nimony (the new Nim compiler) and JavaScript, on both backends. Sums,

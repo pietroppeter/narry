@@ -18,7 +18,7 @@ the answer is not one thing.
   instructions, NumPy 2.5.5 returns the same bits for arithmetic, `sqrt`, rounding, comparisons,
   integers and `sum`, and values up to 2 units in the last place (ulp) apart for `exp`, `log`,
   `sin` and `cos`. There is no single NumPy value for those to be equal to.
-- The three targets do not share a maths library either: Nim calls C's, Nimony has its own in
+- The three targets do not share a math library either: Nim calls C's, Nimony has its own in
   Nim, JavaScript has the browser's. Each is within 2 ulp of the stored NumPy values, and none
   equals them everywhere.
 
@@ -45,7 +45,7 @@ bits on one machine and over correct rounding.
 
 - Everything IEEE 754 defines exactly is checked to the bit on the three targets, which is
   where a port goes wrong first: the dtype of a result, wrap-around, the order of a sum.
-- For the approximate functions narry may use the maths library of each target, and results
+- For the approximate functions narry may use the math library of each target, and results
   can differ in the last bits between Nim, Nimony and JavaScript, as they do between two
   machines running NumPy.
 - The other ways were weighed. Porting NumPy's own loops would give NumPy's bits on one kind of

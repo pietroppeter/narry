@@ -96,10 +96,10 @@ nbNote(&"""
   ({ns(colsNs(onC, 1024))} against {ns(colsNs(onC, 1000))} ns an item), with a stride that is
   24 items longer. A cache is divided into shelves, and the place of a number in memory decides
   its shelf. A long stride that is a power of two puts everything on the same few.
-- **A line is fetched whole.** A line is 64 bytes, 8 float64 that are neighbours. In a block of 128 MB, reading every eighth item takes
+- **A line is fetched whole.** A line is 64 bytes, 8 float64 that are neighbors. In a block of 128 MB, reading every eighth item takes
   nearly as long as reading every second one ({ns(sameBlockMs(8))} and {ns(sameBlockMs(2))} ms):
   both fetch every line of memory.
-- **narry, an array library for Nim, already walks a sum the short way**, from one neighbour in
+- **narry, an array library for Nim, already walks a sum the short way**, from one neighbor in
   memory to the next, as NumPy does: the sum of a transposed
   array costs what the sum of the array costs. **It does not for `+`**: adding two
   transposed arrays takes {times(lib(libC, 4000, "add_transposed"), lib(libC, 4000, "add"))} times
@@ -112,7 +112,7 @@ nbText: """
 The title is Pauli Virtanen's. His chapter
 [Advanced NumPy](https://github.com/scipy-lectures/scientific-python-lectures/blob/main/advanced/advanced_numpy/index.md)
 builds two arrays with the same twenty thousand zeros in them. In the first the zeros are
-neighbours in memory. In the second they are 67 items apart, taken from a block 67 times as
+neighbors in memory. In the second they are 67 items apart, taken from a block 67 times as
 large:
 
 ```python
@@ -122,7 +122,7 @@ y = np.zeros((20000*67,))[::67]
 x.strides, y.strides    # ((8,), (536,))
 ```
 
-A **stride** is how far apart in memory two neighbours of the array are: 8 bytes for `x`, one
+A **stride** is how far apart in memory two neighbors of the array are: 8 bytes for `x`, one
 float64, and 536 bytes for `y`. The chapter times `np.median` on both, then asks "Are smaller
 strides faster", shows a picture of a cache line (the block of memory that a processor fetches at
 once), and answers in three lines: the
@@ -144,7 +144,7 @@ away.
 Memory is far from the processor: by the usual rule of thumb, a number can take a hundred
 times longer to arrive from memory than an addition takes. So the processor keeps a small copy of what it read lately,
 close by: a **cache**. And it never fetches one number. It fetches a **line**: 64 bytes,
-which is 8 float64 that are neighbours in memory. The seven other numbers come for free.
+which is 8 float64 that are neighbors in memory. The seven other numbers come for free.
 
 That is the whole reason a small stride could be faster: if the next item wanted is in a
 line already fetched, it is there at once.
@@ -284,7 +284,7 @@ nbText: &"""
 ## 1000 is not 1024
 
 The sides in that chart are round numbers on purpose. Here are the same walks by columns
-next to their neighbours that are powers of two: 128 beside 125, 1024 beside 1000.
+next to their neighbors that are powers of two: 128 beside 125, 1024 beside 1000.
 """
 
 nbSvg(lineChart(@["125|128", "250|256", "500|512", "1000|1024", "2000|2048", "4000|4096"],
@@ -429,7 +429,7 @@ Up to a stride of 8 every line of the block is still fetched, since a line is 8 
 additions, the same fetching, and the fetching is most of the time: {ns(sameBlockMs(8))} ms with one addition for each line, {ns(sameBlockMs(1))} ms with eight. At 16 and 32 the walk
 skips lines and still takes nearly as long: each read waits longer there
 ({ns(strideRow(onC, "same_block", 32)["ns"].getFloat)} ns at 32), which was not looked into.
-From 8 on each read fetches a line of its own. At a stride of 8 the lines are neighbours, and a read takes {ns(strideRow(onC, "same_block", 8)["ns"].getFloat)} ns. From 128 on it takes about
+From 8 on each read fetches a line of its own. At a stride of 8 the lines are neighbors, and a read takes {ns(strideRow(onC, "same_block", 8)["ns"].getFloat)} ns. From 128 on it takes about
 {ns(strideRow(onC, "same_block", 1024)["ns"].getFloat)} ns, and the time follows the
 number of reads.
 
@@ -533,7 +533,7 @@ Nanoseconds for one item, with NumPy {numpy["target"].getStr.split(" ")[1]} aske
   order in which they are added. To give the same digits as NumPy,
   [the reference CPU backend](../the-reference-cpu-backend/) adds floats in NumPy's
   order, and that order is, in the backend's own comment, "the axis with the smallest stride
-  innermost": the inner loop goes from one neighbour in memory to the next.
+  innermost": the inner loop goes from one neighbor in memory to the next.
 - **`+` does not.** It walks its answer row by row, so with two transposes it reads both
   against the grain, a jump of a whole row of memory at each step: {times(lib(libC, 4000, "add_transposed"), lib(libC, 4000, "add"))} times
   slower than `a + a` at a side of 4000, and {times(lib(libC, 1024, "add_transposed"), lib(libC, 1024, "add"))}

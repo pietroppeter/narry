@@ -26,7 +26,7 @@ const session = await call('POST', '/session', { capabilities: { alwaysMatch: pr
 console.log('Safari', session.capabilities.browserVersion, session.capabilities.platformName, session.capabilities['safari:deviceName'] || '');
 const here = '/session/' + session.sessionId;
 const page = script => call('POST', here + '/execute/sync', { script, args: [] });
-// How many colours a part of the page has, counted on a photograph of it that the browser takes: what a reader sees, not what the page thinks it drew.
+// How many colors a part of the page has, counted on a photograph of it that the browser takes: what a reader sees, not what the page thinks it drew.
 const photograph = async element => {
   const name = Object.values(element)[0];
   if (process.argv[3] !== 'iphone') return pixels(Buffer.from(await call('GET', here + '/element/' + name + '/screenshot'), 'base64'));
@@ -37,7 +37,7 @@ const photograph = async element => {
   const rows = all.rows.slice(at(top), at(bottom)).map(r => r.subarray(at(left) * all.each, at(right) * all.each));
   return { rows, each: all.each, wide: at(right) - at(left), high: rows.length };
 };
-const colours = async element => { const { rows, each } = await photograph(element); return new Set(rows.flatMap(r => Array.from({ length: r.length / each }, (_, i) => r.readUIntBE(i * each, 3)))).size; };
+const colors = async element => { const { rows, each } = await photograph(element); return new Set(rows.flatMap(r => Array.from({ length: r.length / each }, (_, i) => r.readUIntBE(i * each, 3)))).size; };
 function pixels(png) {
   const wide = png.readUInt32BE(16), high = png.readUInt32BE(20), each = (png[24] / 8) * (png[25] === 6 ? 4 : 3), data = [];
   for (let at = 8; at < png.length; at += 12 + png.readUInt32BE(at)) if (png.toString('latin1', at + 4, at + 8) === 'IDAT') data.push(png.subarray(at + 8, at + 8 + png.readUInt32BE(at)));
@@ -54,7 +54,7 @@ function pixels(png) {
   }
   return { rows, each, wide, high };
 }
-// The colours lie under a textarea whose letters cannot be seen: how many pixels to the side of them, and below, are they? Both should be 0, or the caret is beside its letter.
+// The colors lie under a textarea whose letters cannot be seen: how many pixels to the side of them, and below, are they? Both should be 0, or the caret is beside its letter.
 async function apart() {
   const box = await page('return document.querySelector(".app-code")'), dark = 150;
   await page('const t = document.querySelector(".app-code textarea"); t.blur(); document.querySelector(".app-under").style.color = "black"');
@@ -77,7 +77,7 @@ try {
   const names = await page('return [...document.querySelectorAll(".app-programs button")].map(b => b.textContent)');
   const text = () => page('return document.querySelector(".app-where").textContent');
   const until = async test => { for (let k = 0; k < 150; k++) { const t = await text(); if (test(t)) return t; await wait(200); } return 'nothing after 30 s: ' + await text(); };
-  console.log('the colours are away from the letters by', await apart());
+  console.log('the colors are away from the letters by', await apart());
   const begun = Date.now();
   await page('document.querySelector(".app-run").click()');
   const first = await until(t => /Playing|took|pictures|mistake|not start/.test(t));
@@ -86,9 +86,9 @@ try {
     await page(`[...document.querySelectorAll(".app-programs button")].find(b => b.textContent === ${JSON.stringify(name)}).click()`);
     await wait(3000);
     if (/Playing/.test(await text())) await page('document.querySelector(".app-run").click()');
-    const drawn = await colours(await page('return document.querySelector(".app-stage")'));
+    const drawn = await colors(await page('return document.querySelector(".app-stage")'));
     const said = await text();
-    console.log(name, '|', said, '|', drawn, 'colours on the screen');
+    console.log(name, '|', said, '|', drawn, 'colors on the screen');
     if (drawn < 3 || /mistake|not start/.test(said)) failed = true;
   }
   if (!/Playing|pictures/.test(first)) failed = true;

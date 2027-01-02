@@ -19,7 +19,7 @@
   phase: 7
   about: docs
   context: "Both tables of speeds on the home page had one core and four side by side under each library, so the times to compare stood apart."
-  decision: "Group them by the number of cores, with a vertical line between, and use colours to show who is faster than NumPy and who is slower."
+  decision: "Group them by the number of cores, with a vertical line between, and use colors to show who is faster than NumPy and who is slower."
   kind: design
   weight: own
   toward: simple
@@ -27,8 +27,8 @@
 - at: 2026-12-31 23:42
   phase: 7
   about: docs
-  context: "The colours of the two tables of speeds on the home page were explained in the text, once, and not in the tables."
-  decision: "A footer under each table that explains the colours."
+  context: "The colors of the two tables of speeds on the home page were explained in the text, once, and not in the tables."
+  decision: "A footer under each table that explains the colors."
   kind: design
   weight: own
   toward: simple

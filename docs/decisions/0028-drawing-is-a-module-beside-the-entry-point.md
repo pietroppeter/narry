@@ -14,7 +14,7 @@ nice addition. Should we add this to the library and keep it updated?", and chos
 after the CPU backend, on the real array. The step
 [A standard way to draw an array](../devlog/a-standard-way-to-draw-an-array/) built it, and
 had to choose what the roadmap left open: where the function lives and what it is called,
-where a drawing gets its colours outside this site, whether there is a text drawing, and when
+where a drawing gets its colors outside this site, whether there is a text drawing, and when
 a large array is cut.
 
 What was measured: a small program grows by about 60 KB in C and 108 KB in JavaScript when it
@@ -55,10 +55,10 @@ With it, the choices the step made, each small and easy to change:
 5. **One new function in the core**: `memory(a)`, all the numbers an array reads from, also
    the ones a view steps over, as a copy. A drawing cannot be made without it, and it is the
    only thing the drawing asked of a backend (a requirement of the concept `Viewed`).
-6. **Colours**: a drawing has classes and no colour of its own for the tiles. By default it
+6. **Colors**: a drawing has classes and no color of its own for the tiles. By default it
    carries the CSS and a palette for light and dark (following the reader's system) and its
    own paper, so a saved file stands alone in a browser. A site asks for `style = false`
-   (or takes the colours away from a drawing with `withoutStyle`), takes `drawCss()` once
+   (or takes the colors away from a drawing with `withoutStyle`), takes `drawCss()` once
    and sets a few CSS variables: this site does.
 7. **Any number of axes**: the last two are a grid, the one before repeats the grid side by
    side, the one before that repeats the line of grids; of the axes before those only the
@@ -81,6 +81,6 @@ With it, the choices the step made, each small and easy to change:
   draw with the library; what only one post draws (a mosaic, a sound) stays in that post.
 - A page of this site draws an array with the block `nbArray`.
 - Non-browser programs that read SVG without CSS variables show the tiles black. If that
-  matters, a later option writes the colours in each tile.
+  matters, a later option writes the colors in each tile.
 - If Pietro chooses B, the entry point imports and exports the module and nothing else
   changes; if C, the module moves out with its tests and the posts depend on the package.

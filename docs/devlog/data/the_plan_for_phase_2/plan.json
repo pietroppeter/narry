@@ -86,7 +86,7 @@
    "kind": "build",
    "title": "What the formulas wait for",
    "status": "planned",
-   "done_when": "No formula takes a detour for something on this list, and predict-class and nearest-centre are written."
+   "done_when": "No formula takes a detour for something on this list, and predict-class and nearest-center are written."
   },
   {
    "id": "elementwise-rest",

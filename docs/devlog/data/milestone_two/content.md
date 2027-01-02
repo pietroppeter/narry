@@ -37,7 +37,7 @@ The formulas of a logistic regression, typed as a user types them, give NumPy's 
 ## Not known
 
 - How many merges had a conflict.
-- That scikit-learn's optimiser (L-BFGS-B) needs no decomposition was not checked.
+- That scikit-learn's optimizer (L-BFGS-B) needs no decomposition was not checked.
 
 ## Links
 

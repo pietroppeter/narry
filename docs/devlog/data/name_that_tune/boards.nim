@@ -1,4 +1,4 @@
-## The two boards to press of the post *Recognising a song, the way Shazam does*, as HTML: the page calls these when it is built, for what is shown before a
+## The two boards to press of the post *Recognizing a song, the way Shazam does*, as HTML: the page calls these when it is built, for what is shown before a
 ## press, and app.nim after every press.
 import std/strutils
 import narry
@@ -87,20 +87,20 @@ proc listenPanel*(b: Listening; lib: Library; sky: seq[Stars]): string {.raises:
 
 # ---- the telephone
 
-type Dialled* = object
+type Dialed* = object
   noise*: int
   keys*, read*: string           ## what was pressed, and what was read from the sound
   strength*: seq[float]          ## of the seven pitches in the last key
 
 const keyNoises* = [0.0, 2.0, 5.0, 10.0]
 
-proc aloud*(d: Dialled; number: string; rng: RandomState): Array {.raises: ArrayError.} =
+proc aloud*(d: Dialed; number: string; rng: RandomState): Array {.raises: ArrayError.} =
   ## The keys in the noise, for a person: each sounds for 0.4 s. A tenth of a second is enough for the program, but a telephone's
   ## loudspeaker may lose it.
   let clean = dial(number, held = 4 * pressed, rest = 2 * silent)
   clean + keyNoises[d.noise] * loudness(clean[0 ..< pressed]) * rng.randn(clean.shape[0])
 
-proc press*(d: var Dialled; key: char; rng: RandomState): Array {.raises: ArrayError.} =
+proc press*(d: var Dialed; key: char; rng: RandomState): Array {.raises: ArrayError.} =
   ## The sound of one key in the noise, after reading the first tenth of a second of it.
   let sound = d.aloud($key, rng)
   if d.keys.len >= 12:
@@ -112,7 +112,7 @@ proc press*(d: var Dialled; key: char; rng: RandomState): Array {.raises: ArrayE
   d.strength = toFloats(s[0, _])
   sound
 
-proc dialPanel*(d: Dialled): string =
+proc dialPanel*(d: Dialed): string =
   result = "<div class=\"app-keys app-buttons\">"
   for k in keys: result.add button($k, "data-key=\"" & $k & "\"")
   result.add "</div>" & choice("hiss", numbered(["none", "2 times", "5 times", "10 times"]), $d.noise, "Hiss, beside the key")

@@ -240,7 +240,7 @@ Python's fractions. The three lines that matter are short in narry. In the proce
 Each makes an array of 100 slopes. The chart shows how wrong they are, computed when the page is built:
 """
 
-nbSvg(errorChart(errors[0], errors[4], errors[5]), &"""The worst error among 100 points; lower is better. To the right the two points come closer. Line 1 (squares, on top) loses about a digit each time the points come ten times closer, until it is wrong by {percent(errors[0][^1])}. Line 5 (squares, in the middle) is better and has the same illness. Line 6 (discs, at the bottom) is right to the last digit everywhere, and so are the six lines after it.""")
+nbSvg(errorChart(errors[0], errors[4], errors[5]), &"""The worst error among 100 points; lower is better. To the right the two points come closer. Line 1 (squares, on top) loses about a digit each time the points come ten times closer, until it is wrong by {percent(errors[0][^1])}. Line 5 (squares, in the middle) is better and has the same illness. Line 6 (disks, at the bottom) is right to the last digit everywhere, and so are the six lines after it.""")
 
 nbHowMade """
 **1. The errors.** For each distance `y`, from 1 down to 0.000000000000001, `secant` runs the twelve lines on 100 points, and the largest relative error of each line is kept. The points and the coefficients are NumPy's random numbers, with a fixed seed:
@@ -391,7 +391,7 @@ Nothing changes in the library's own code, `src/`. The lessons are carried out:
 2. **A rule for whoever adds a loop that works in blocks**, in [the page for agents](../../agents/): add an identity whose two sides cut the
    work differently, at a size past the block.
 3. **Prefer the line that subtracts first.** A later part of [the roadmap](../../roadmap/), the usage phase, will write real programs with narry, and some of its steps fit a model to data by following the slope of its error. They need a formula for that slope: measuring it
-   from two close points is only a rough check. The roadmap's step that builds the optimiser, the program that searches for the best fit, now says so.
+   from two close points is only a rough check. The roadmap's step that builds the optimizer, the program that searches for the best fit, now says so.
 
 Two side quests are proposed:
 

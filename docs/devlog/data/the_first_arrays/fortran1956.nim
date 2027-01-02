@@ -51,7 +51,7 @@ proc location*(dimensions, subscripts: seq[int]; first: int): int =
   ## sequence runs towards smaller locations from `first`, the location of `A(1, 1, 1)`.
   first - (place(dimensions, subscripts) - 1)
 
-proc relabelled*(length, newFirst, subscript: int): int =
+proc relabeled*(length, newFirst, subscript: int): int =
   ## The Relabel formula of 1954, which was never built: after `Relabel a(newFirst)` on a
   ## vector of `length` elements, a reference to `a(subscript)` means the old element this
   ## returns. The elements do not move: only their labels turn.

@@ -25,11 +25,11 @@ type Recipe* = object
   cracks*: seq[float]           ## cracks a second, for each tenth of a second after the loudest moment
   crack*, crackSpread*: float   ## how loud a crack is
   fade*: float                  ## seconds in which a crack falls to a third
-  colours*: array[3, seq[float]] ## how loud each pitch is in the air, in the crush, in a crack
+  colors*: array[3, seq[float]] ## how loud each pitch is in the air, in the crush, in a crack
 
 func numbers*(r: Recipe): int =
   ## How many numbers a recipe holds.
-  8 + 1 + r.shape.len + r.cracks.len + r.colours[0].len + r.colours[1].len + r.colours[2].len
+  8 + 1 + r.shape.len + r.cracks.len + r.colors[0].len + r.colors[1].len + r.colors[2].len
 
 # ---- small tools
 
@@ -82,25 +82,25 @@ proc replaced*(spikes, shape: Array): Array {.raises: ArrayError.} =
   let n = spikes.shape[0]
   irfft(rfft(spikes) * rfft(shape, n), n)
 
-# ---- colours
+# ---- colors
 
-proc centres*(): Array {.raises: ArrayError.} = 50.0 * 2.0 ^ (arange(bands) / 3.0)
+proc centers*(): Array {.raises: ArrayError.} = 50.0 * 2.0 ^ (arange(bands) / 3.0)
   ## The middle of each band, in hertz.
 
 proc perHertz(sound, starts: Array; long: int): Array {.raises: ArrayError.} =
   ## The mean power of each band, for each hertz it is wide, over the pieces that start there.
   let window = 0.5 - 0.5 * cos(2.0 * PI * arange(long) / float(long))
   let power = mean(abs(rfft(sound[starts[_, newaxis] + arange(long)] * window)) ^ 2, axis = 0)
-  let (f, c) = (hertz(long), centres())
+  let (f, c) = (hertz(long), centers())
   # a low band is narrower than a step of the transform: read the power on a line, at 9 places of each band
   let places = c[_, newaxis] * 2.0 ^ ((arange(9) - 4.0) / 27.0)
   mean(reshape(onLine(power, reshape(places, [-1]) / f[1].toFloat), [bands, 9]), axis = 1)
 
-proc coloured*(x: Array; colour: seq[float]): Array {.raises: ArrayError.} =
-  ## The sound with the strengths of a colour, as loud as 1 from 2000 to 11,000 hertz.
+proc colored*(x: Array; color: seq[float]): Array {.raises: ArrayError.} =
+  ## The sound with the strengths of a color, as loud as 1 from 2000 to 11,000 hertz.
   let n = x.shape[0]
   let f = hertz(n)
-  let level = onLine(asarray(colour), 3.0 * log2(maximum(f, 1.0) / 50.0))
+  let level = onLine(asarray(color), 3.0 * log2(maximum(f, 1.0) / 50.0))
   let pitches = rfft(x) * 10.0 ^ (level / 20.0) * astype(f > 30.0, dtFloat64)
   # the mean square of a sound is the sum of the squares of its pitches (Parseval): no need to go back and measure
   let heard = abs(pitches[int(2000.0 * float(n) / float(rate)) ..< int(11000.0 * float(n) / float(rate))])
@@ -176,7 +176,7 @@ proc measure*(sound: Array; f: Found): Recipe {.raises: ArrayError.} =
   let strong = at[logicalAnd(levels > result.crack, at < f.power.shape[0] - 10)]
   let after = mean(db(f.power[strong[_, newaxis] + arange(4)]), axis = 0)
   result.fade = 3.0 / second * 20.0 / ln(10.0) / (after[0] - after[3]).toFloat
-  # the colours: of the quietest pieces, of the loudest without a crack, of those with a strong crack
+  # the colors: of the quietest pieces, of the loudest without a crack, of those with a strong crack
   let pieces = arange(sound.shape[0] div 1024 - 1) * 1024
   let ticks = pieces[_, newaxis] // tick + arange(22)
   let (level, jump) = (mean(f.calm[ticks], axis = 1), max(f.power[ticks] / (f.calm[ticks] + 1e-12), axis = 1))
@@ -188,7 +188,7 @@ proc measure*(sound: Array; f: Found): Recipe {.raises: ArrayError.} =
   # the air is under the crush too: take it away
   for i, c in [air, maximum(crush - air, crush / 30.0), crack]:
     let d = db(c)
-    result.colours[i] = toFloats(d - max(d))
+    result.colors[i] = toFloats(d - max(d))
 
 # ---- putting together
 
@@ -216,7 +216,7 @@ proc walk*(r: Recipe; seconds: float; rng: RandomState; parts = everything; gap 
   let n = int(seconds * float(rate))
   let t = arange(n) / float(rate)
   result = zeros(n)
-  if parts.air: result += coloured(rng.randn(n), r.colours[0]) * loudness(r.air)
+  if parts.air: result += colored(rng.randn(n), r.colors[0]) * loudness(r.air)
   # a spike for each step, as tall as the step is loud
   let count = max(int(round(seconds / gap)), 1)
   let when0 = (arange(count) + 0.4 + rng.randn(count) * (r.gapSpread / gap / sqrt(2.0))) * (seconds / float(count))
@@ -227,13 +227,13 @@ proc walk*(r: Recipe; seconds: float; rng: RandomState; parts = everything; gap 
     let clicks = where(rng.randomSample(n) < r.grain / float(rate), rng.randn(n), 0.0)
     # the shape starts before its loudest moment: so does the spike's copy
     let shape = sqrt(onLine(asarray(r.shape), t[0 ..< min(n, int(0.8 * float(rate)))] / 0.05))
-    result += coloured(clicks, r.colours[1]) * roll(maximum(replaced(steps, shape), 0.0), int(stepFrom * float(rate)))
+    result += colored(clicks, r.colors[1]) * roll(maximum(replaced(steps, shape), 0.0), int(stepFrom * float(rate)))
   if parts.cracks:
     let often = onLine(asarray(r.cracks & @[0.0, 0.0]), t[0 ..< min(n, int(1.05 * float(rate)))] / 0.1 - 0.5) * more
     let here = replaced(astype(steps > 0.0, dtFloat64), often) / float(rate)
     let spikes = where(rng.randomSample(n) < here, loudness(r.crack + rng.randn(n) * r.crackSpread), 0.0)
     let fading = exp(-t[0 ..< min(n, 1200)] / r.fade)
-    result += coloured(rng.randn(n), r.colours[2]) * maximum(replaced(spikes, fading), 0.0)
+    result += colored(rng.randn(n), r.colors[2]) * maximum(replaced(spikes, fading), 0.0)
   result = clip(result, -1.0, 1.0)
 
 # ---- how far
@@ -262,8 +262,8 @@ proc corrected*(r: Recipe; real, made: Array): Recipe {.raises: ArrayError.} =
   let places = arange(bands) / 3.0 - 1.5                                      # the octave of each band, from the middle of the first
   for i, k in [0, 2, 3]:
     let hissing = toFloat(mean(off[5 .. 6, k]))
-    let colour = asarray(r.colours[i]) + onLine(off[_, k] - hissing, places)
-    result.colours[i] = toFloats(colour - max(colour))
+    let color = asarray(r.colors[i]) + onLine(off[_, k] - hissing, places)
+    result.colors[i] = toFloats(color - max(color))
     if i == 0: result.air += hissing
     elif i == 1: result.loud += hissing
     else: result.crack += hissing

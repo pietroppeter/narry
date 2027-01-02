@@ -9,7 +9,7 @@ decision 0009 asks for before a function gets a tolerance. Writes machines.json 
 
 It is the script of the post *The referee* (`the_referee/machines.py`, whose helpers it
 imports) with one more thing changed. NumPy's own loops change with the processor, and what it
-has no loop for it asks of the maths library of C, which changes with the system. So the last
+has no loop for it asks of the math library of C, which changes with the system. So the last
 machine is another system: the same NumPy built for musl, the C library of Alpine Linux, run
 by the Python that uv installs for it (the loader is Debian's and Ubuntu's package `musl`). It
 needs a processor with AVX-512.

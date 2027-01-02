@@ -33,7 +33,7 @@ Each figure was fine by itself. Together they did the same thing in different wa
 - **Buttons under a slider** were as large as any other button and stood in a row of their own, so nothing said that they belonged to the slider.
 - **Choosing one of several** looked the same as doing something. In a row such as *mixed*, *street*, *good*, *too big*, a reader could not see which buttons
   start something and which say how things are.
-- **A part that is there or not** was a button that changed its colour, or one that changed its words.
+- **A part that is there or not** was a button that changed its color, or one that changed its words.
 - **Play** became *stop* on one page, *pause* on another, and stayed *play* on a third.
 
 The code had the same story. A program in a web page needs a few calls to the browser that Nim's library does not have, and each figure had written them again. The table counts, for six of these calls, the files that declare each call, before this step and after it. After the step, the file that the figures share is one of them in the first four rows. *Find the element around* means, for example, to find the figure that a pressed button belongs to, and *the clock* is the call that reads the time:
@@ -103,7 +103,7 @@ The rows are found by trying. With one row there is one way to place the names, 
 the one with most names in the upper rows.
 
 The first version did not try them all. It took the names from left to right and moved a name down when it did not fit. That failed when the name that had to move was an earlier one: no row was left for the later
-one, its button was drawn over its neighbour, and the program gave no error. We saw it on the page The look, with three buttons whose values are close. Now a slider with no room for its names stops the program with a message, and the
+one, its button was drawn over its neighbor, and the program gave no error. We saw it on the page The look, with three buttons whose values are close. Now a slider with no room for its names stops the program with a message, and the
 check at the end of this post looks for names that cover each other.
 
 ## Choosing, turning on, and starting
@@ -126,10 +126,10 @@ To see which kind a button is, ask what stays after pressing it. If the button's
 
 ## All of it in one figure
 
-The site names six colours, and mixes every other one from them. This figure does such a mix: it adds as much as you like of one colour to the colour of the page's background, which we call the paper. It has a tray, a slider with its buttons, a tile and a play button.
+The site names six colors, and mixes every other one from them. This figure does such a mix: it adds as much as you like of one color to the color of the page's background, which we call the paper. It has a tray, a slider with its buttons, a tile and a play button.
 """
 
-nbInteractive "look-mix", "", "Choose a colour, and move the slider or press one of its small buttons."
+nbInteractive "look-mix", "", "Choose a color, and move the slider or press one of its small buttons."
 nbAppScript "../figures/look_app.nim"
 
 nbText: """
@@ -145,10 +145,10 @@ slider("In the paper", 0, 100, 20, marks = [("shade", 4.0), ("soft", 20.0), ("mu
 
 ## The page The look
 
-[The look](../../look/) shows the colours of both modes side by side, the typefaces, every block a page is made of and every control. It also has a sound to play, a picture to move with a finger and a box to type Python in,
+[The look](../../look/) shows the colors of both modes side by side, the typefaces, every block a page is made of and every control. It also has a sound to play, a picture to move with a finger and a box to type Python in,
 which are the shared parts of the side quests, the posts that use narry for something playful or tell a piece of the history of arrays. These now live in one folder, `docs/figures/`.
 
-We did not want a page that falls behind. So it reads the colours from the file that makes them, it counts how many pages use each piece when the site is built, and the build stops when a block, a piece that pages are made of, exists and the page
+We did not want a page that falls behind. So it reads the colors from the file that makes them, it counts how many pages use each piece when the site is built, and the build stops when a block, a piece that pages are made of, exists and the page
 neither shows it nor says where to see it.
 
 ## What was checked

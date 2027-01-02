@@ -289,7 +289,7 @@ What a program runs is a formula, where the prices of its parts add up.
 compared "formulas", @threeSizes
 nbFold "What the formulas are, and their nanoseconds":
   nbText: """
-- **standardise**: each column of a table of ten columns less its mean, over its standard deviation.
+- **standardize**: each column of a table of ten columns less its mean, over its standard deviation.
 - **softmax**: `exp(t) / sum(exp(t), axis = 1, keepdims = true)`, each row turned into probabilities.
 - **logistic loss**: `sum(logaddexp(0, -y * s)) / n`, what a logistic regression makes small.
 - **gaussian**: the bell curve at every item.

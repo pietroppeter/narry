@@ -1,4 +1,4 @@
-// The same formula as a kernel: called once for each item of an array, it writes a number where the shader returned a colour.
+// The same formula as a kernel: called once for each item of an array, it writes a number where the shader returned a color.
 @group(0) @binding(1) var<storage, read_write> answer: array<f32>;
 
 @compute @workgroup_size(64) fn item(@builtin(global_invocation_id) id: vec3u) {

@@ -1,5 +1,5 @@
-## Written by colours.py: 36 colours of light, by their wavelength in nanometres, and what each adds to the red, the green and the blue
-## of a screen. Together they are white. Some numbers are negative: a screen cannot show a pure colour of the rainbow.
+## Written by colors.py: 36 colors of light, by their wavelength in nanometers, and what each adds to the red, the green and the blue
+## of a screen. Together they are white. Some numbers are negative: a screen cannot show a pure color of the rainbow.
 const waves* = [380.0, 390.0, 400.0, 410.0, 420.0, 430.0, 440.0, 450.0, 460.0, 470.0, 480.0, 490.0, 500.0, 510.0, 520.0, 530.0, 540.0, 550.0, 560.0, 570.0, 580.0, 590.0, 600.0, 610.0, 620.0, 630.0, 640.0, 650.0, 660.0, 670.0, 680.0, 690.0, 700.0, 710.0, 720.0, 730.0]
 const reds* = [0.000055, 0.000185, 0.000935, 0.003096, 0.009505, 0.017347, 0.022067, 0.016345, 0.001994, -0.016185, -0.033935, -0.046163, -0.063821, -0.083915, -0.091836, -0.082585, -0.052952, -0.012727, 0.037415, 0.091706, 0.147972, 0.181551, 0.210694, 0.210067, 0.181320, 0.132071, 0.093728, 0.057162, 0.033471, 0.018236, 0.009299, 0.004024, 0.002069, 0.001095, 0.000454, 0.000256]
 const greens* = [-0.000047, -0.000158, -0.000807, -0.002707, -0.008476, -0.016055, -0.022001, -0.020024, -0.011137, 0.003782, 0.022133, 0.038957, 0.063348, 0.095963, 0.126258, 0.148552, 0.149024, 0.142383, 0.122076, 0.095447, 0.067431, 0.035707, 0.013154, -0.002363, -0.009390, -0.009874, -0.008369, -0.005600, -0.003441, -0.001919, -0.000994, -0.000435, -0.000224, -0.000119, -0.000049, -0.000028]

@@ -68,7 +68,7 @@ nbHowMade """
 
 **3. While your finger moves**, the last picture is moved and stretched, as a map does. Meanwhile the quick, coarse pictures are made one after the other, and each takes the place of the last when it is ready.
 
-**4. The colours.** A second shader turns the answers into colours. The number of turns has a fraction, or there would be bands. The distance darkens the thin threads, which would otherwise fall between two pixels, and in the colours called *snow* the uphill direction lights the picture from one side. In a browser without WebGPU, the same procedures in Nim do all of this on the processor, and more coarsely.
+**4. The colors.** A second shader turns the answers into colors. The number of turns has a fraction, or there would be bands. The distance darkens the thin threads, which would otherwise fall between two pixels, and in the colors called *snow* the uphill direction lights the picture from one side. In a browser without WebGPU, the same procedures in Nim do all of this on the processor, and more coarsely.
 """ & codeOf("engine.nim", "see") & kernel() & """
 
 **References**
@@ -100,12 +100,12 @@ Pietro, narry's author, asked to look at other explorers first. We read about th
 | explorer | what it does best | what we took |
 |---|---|---|
 | [Mandala](https://mandalart.net/), by Kumar Saurabh | A long press on the map shows the Julia set of that point, and you drag to aim. Pinch, and the old picture stays until the new one is there. It changes to more digits by itself as you go down. | A Julia set that is alive while you aim. A picture that never goes blank. Digits that nobody has to choose. |
-| [Mandelbrot Set Explorer](https://mandel.gart.nz/) | The Julia set of the point at the centre stands beside the map, and there is a list of places with names, such as *Seahorse Valley*. | The middle of the map is the point, so there is nothing to aim with. Places to fly to, and a link to where you are. |
-| [Mandelbrot Viewer](https://math.hws.edu/eck/js/mandelbrot/MB.html), by David Eck | It goes on with as many digits as needed, says that this is much slower, and has a rich editor for colours. | The line under the explorer says which kind of number would be enough at this depth, and when a `float64` no longer is. |
+| [Mandelbrot Set Explorer](https://mandel.gart.nz/) | The Julia set of the point at the center stands beside the map, and there is a list of places with names, such as *Seahorse Valley*. | The middle of the map is the point, so there is nothing to aim with. Places to fly to, and a link to where you are. |
+| [Mandelbrot Viewer](https://math.hws.edu/eck/js/mandelbrot/MB.html), by David Eck | It goes on with as many digits as needed, says that this is much slower, and has a rich editor for colors. | The line under the explorer says which kind of number would be enough at this depth, and when a `float64` no longer is. |
 
 Two choices are ours. Mandala shows the Julia set only while you press, and here it is always there, because the pair is the point of this post. And here the GPU also draws the deep pictures, where Mandala's guide says that it hands them to the processor.
 
-We left out what those programs do and a post does not need: turning the picture, saving posters, editing colours, other formulas.
+We left out what those programs do and a post does not need: turning the picture, saving posters, editing colors, other formulas.
 
 ## One rule, two pictures
 
@@ -153,7 +153,7 @@ nbSvg(still("wall.jpg", "Julia sets in 14 rows and 19 columns, which together ha
 nbHowMade """
 All 266 pictures are one array with four axes: the row and the column of the tile, then the row and the column inside the tile. `c` has one number for each tile, `z` one for each place in a tile, and broadcasting makes all the pairs:
 """ & codeOf("arrays.nim", "wall") & """
-To lay the tiles out, the axes change places, so that the rows inside a tile come right after the rows of tiles. Then the array is read again with two axes: `reshape(permuteDims(sets, [0, 2, 1, 3]), [rows * size, columns * size])`. `pictures.nim` does it, colours it, and draws the thin lines.
+To lay the tiles out, the axes change places, so that the rows inside a tile come right after the rows of tiles. Then the array is read again with two axes: `reshape(permuteDims(sets, [0, 2, 1, 3]), [rows * size, columns * size])`. `pictures.nim` does it, colors it, and draws the thin lines.
 """
 
 nbText: "A smaller wall, of 3 by 5 tiles with 8 by 8 points in each, shows the four axes, and the two that are left when the tiles are laid out:"
@@ -179,7 +179,7 @@ Tan Lei proved in 1990 when this happens. The path from 0 has to end in a cycle,
 
 ## Where the numbers end
 
-A `float32` keeps 24 binary digits and a `float64` 53. Around 0.75 the closest neighbour of a `float32` is 0.00000006 away. That sounds like enough, until you zoom. When a pixel is narrower than that, two pixels beside each other can be the same number. Here are three numbers a billionth apart, compared with the first of them, as `float32` and then as `float64`:
+A `float32` keeps 24 binary digits and a `float64` 53. Around 0.75 the closest neighbor of a `float32` is 0.00000006 away. That sounds like enough, until you zoom. When a pixel is narrower than that, two pixels beside each other can be the same number. Here are three numbers a billionth apart, compared with the first of them, as `float32` and then as `float64`:
 """
 
 nbCode:
@@ -188,7 +188,7 @@ nbCode:
   echo x[0] == x[_]
 
 nbText: """
-In the picture, columns and rows begin to repeat, then there are blocks, and at last one flat colour. Move the slider and watch the first picture go, then the second:
+In the picture, columns and rows begin to repeat, then there are blocks, and at last one flat color. Move the slider and watch the first picture go, then the second:
 """
 
 nbInteractive("ends", stillEnds(), """
@@ -243,9 +243,9 @@ nbSvg(still("deepest.jpg", "A tiny Mandelbrot set inside a wreath of spirals", 6
   &"**The deepest place of the explorer**, {small(places[4].width)} wide: a whole Mandelbrot set. Its middle is a point whose path comes back to 0 after 309 turns.")
 
 nbHowMade """
-Nobody finds such a place by hand. A small set hides wherever the path from 0 comes back to 0 after some number of turns. So we took a deep point near the seahorses, looked for the number of turns after which a small disc around it first covers 0, which was 309, and then solved "after 309 turns the path is at 0" for `c`, with Newton's method and many digits. Newton's method makes a guess, looks at the slope, and goes to where a straight line would reach 0, again and again.
+Nobody finds such a place by hand. A small set hides wherever the path from 0 comes back to 0 after some number of turns. So we took a deep point near the seahorses, looked for the number of turns after which a small disk around it first covers 0, which was 309, and then solved "after 309 turns the path is at 0" for `c`, with Newton's method and many digits. Newton's method makes a guess, looks at the slope, and goes to where a straight line would reach 0, again and again.
 
-The picture is `look` of `deep.nim`, with up to 9,000 turns and four points for each pixel, coloured by `colours.nim`.
+The picture is `look` of `deep.nim`, with up to 9,000 turns and four points for each pixel, colored by `colors.nim`.
 """ & codeOf("deep.nim", "look")
 
 nbText: &"""

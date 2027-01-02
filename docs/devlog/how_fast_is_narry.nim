@@ -129,9 +129,9 @@ for (p, title) in programs:
   let what = case p
     of "planets": "200 small steps of five planets around a sun, on arrays of ten numbers or fewer"
     of "bell": "`exp` and arithmetic on a million numbers"
-    of "standardise": "each of 20 columns shifted to mean 0 and scaled to standard deviation 1, 100,000 rows"
+    of "standardize": "each of 20 columns shifted to mean 0 and scaled to standard deviation 1, 100,000 rows"
     of "chances": "a softmax, which turns scores into probabilities, of 100,000 rows of ten"
-    of "clusters": "the nearest of 16 centres for 100,000 points"
+    of "clusters": "the nearest of 16 centers for 100,000 points"
     of "over": "the mean of those of a million numbers that are above a limit"
     of "orders": "the median of a million numbers, and how often each value comes"
     of "life": "ten generations on a board of 512 by 512"
@@ -160,9 +160,9 @@ A *backend* is the part of narry that holds the numbers and computes with them, 
 | You want | Take | What to expect |
 |---|---|---|
 | A program in Nim | Nim 2, with `-d:release` | {typical(cloud, nim)}{(if hasMac: " to " & typical(mac, nim) else: "")} times NumPy's time, and much less than it on small arrays |
-| The same program on Nimony | the same code | Often the same time as Nim 2, sometimes about twice: *One long formula* takes {ms(cloud, "bell", nimony)} ms instead of {ms(cloud, "bell", nim)}, *Standardise a table* {ms(cloud, "standardise", nimony)} instead of {ms(cloud, "standardise", nim)}{(if hasMac: ". On the Mac *Game of life* takes " & short(mac.ms("nimony", "float64", "life") / mac.ms("nim", "float64", "life")) & " times as long" else: "")}. We have not looked into why |
+| The same program on Nimony | the same code | Often the same time as Nim 2, sometimes about twice: *One long formula* takes {ms(cloud, "bell", nimony)} ms instead of {ms(cloud, "bell", nim)}, *Standardize a table* {ms(cloud, "standardize", nimony)} instead of {ms(cloud, "standardize", nim)}{(if hasMac: ". On the Mac *Game of life* takes " & short(mac.ms("nimony", "float64", "life") / mac.ms("nim", "float64", "life")) & " times as long" else: "")}. We have not looked into why |
 | Something in a web page | `nim js`, which compiles Nim to JavaScript | {typical(cloud, page)} times NumPy's time. A hundred thousand numbers take a few milliseconds, so a page can show things that move |
-| scikit-learn or NumPy code in Python | `pip install narry` | Each call costs a few microseconds more than in Nim, so many small calls are slow. On large arrays some programs take the same time as in Nim (*Matrix product*, {ms(cloud, "product", python)} ms and {ms(cloud, "product", nim)}), and others longer (*Standardise a table*, {ms(cloud, "standardise", python)} and {ms(cloud, "standardise", nim)}) |
+| scikit-learn or NumPy code in Python | `pip install narry` | Each call costs a few microseconds more than in Nim, so many small calls are slow. On large arrays some programs take the same time as in Nim (*Matrix product*, {ms(cloud, "product", python)} ms and {ms(cloud, "product", nim)}), and others longer (*Standardize a table*, {ms(cloud, "standardize", python)} and {ms(cloud, "standardize", nim)}) |
 | Large products, on many cores | the backend of Arraymancer, another array library for Nim | On four cores *Matrix product* takes {ms(cloud, "product", cores)} ms instead of {ms(cloud, "product", nim)}, and *One long formula* {ms(cloud, "bell", cores)} instead of {ms(cloud, "bell", nim)}. Small arrays are slower. In most programs this backend uses narry's own code, so a column for it would not show Arraymancer's speed ([why, and how fast Arraymancer is by itself](../is-arraymancer-slower-than-numpy/)) |
 {gpuRow}| The fastest sort, or the fastest matrix product on a Mac | NumPy | The next section says why |
 

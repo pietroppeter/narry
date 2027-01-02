@@ -1,4 +1,4 @@
-## The bars of the post *What to borrow for speed*: a line of words, a bar, a number. SVG text in the page's own colours (docs/theme.nim).
+## The bars of the post *What to borrow for speed*: a line of words, a bar, a number. SVG text in the page's own colors (docs/theme.nim).
 import std/strutils
 
 type Bar* = object

@@ -29,13 +29,13 @@ nbFold "The prompt that describes this film":
 nbText """
 ## What it shows
 
-narry's logo is an array of 2 by 2: three blue tiles and a purple one. At the start of the film the three blue tiles take their places, and the fourth is missing. This fourth tile, Tesserina, is away on side quests, and it is yellow, the colour of side quests on this site: it grows a snow crystal, follows a glider in the Game of Life, and becomes the head of a snowman, with a carrot for a nose. These are three of the 42 side quests that were finished by 29 December. Before the tile comes home, the film goes back to the three blue tiles, which are asleep, and the words *39 side quests later* appear. Tesserina still has the carrot, it turns purple as it lands, and the four tiles are the logo.
+narry's logo is an array of 2 by 2: three blue tiles and a purple one. At the start of the film the three blue tiles take their places, and the fourth is missing. This fourth tile, Tesserina, is away on side quests, and it is yellow, the color of side quests on this site: it grows a snow crystal, follows a glider in the Game of Life, and becomes the head of a snowman, with a carrot for a nose. These are three of the 42 side quests that were finished by 29 December. Before the tile comes home, the film goes back to the three blue tiles, which are asleep, and the words *39 side quests later* appear. Tesserina still has the carrot, it turns purple as it lands, and the four tiles are the logo.
 
 ## How the clay moves
 
 Each of the five scenes is a Nim program. It imports `troupe.nim`, our file with the tiles, the scenery and the hops, which stands on plastilina, about 200 lines that give claymation's functions Nim names, and `nim js` compiles it to JavaScript. claymation then runs it in Node, without a browser, poses the clay 12 times for each second of film, and makes a video of each scene. At the end, ffmpeg joins the five videos and the music. `make.sh`, at the end of this page with the other files, has all these steps.
 
-**A tile** is a box with round edges, and two eyes. The kit gives its surface small dents, so that it looks like clay. In this code, `piece` takes a shape, the bounds of the space it is in, a colour and some options, such as how many dents the clay has:
+**A tile** is a box with round edges, and two eyes. The kit gives its surface small dents, so that it looks like clay. In this code, `piece` takes a shape, the bounds of the space it is in, a color and some options, such as how many dents the clay has:
 
 ```nim
 let h = side / 2
@@ -55,11 +55,11 @@ last.body.follow([4.4, 0.0, 0.0], [leap(0.0, 0.5, [2.6, 0.0, 0.0], 0.6), leap(0.
                                    leap(4.5, 0.5, [right, pitch, 0.0], 0.35)], t)
 ```
 
-**The Game of Life is computed by narry**, inside the scene. In this game a board has cells that are alive or dead, and a rule makes each new generation from the one before. The board is an array of 0 and 1, and the scene puts a snowball where a cell is alive. A glider is a pattern of five cells that walks across the board. `step`, from the side quest [Game of Life on an array](https://pietroppeter.github.io/narry/devlog/game-of-life-on-an-array/), makes the next generation. `neighbours` counts the cells alive around each cell: with three the cell is alive in the next generation, and with two it stays alive if it was. The comparisons and the `and` work on all the cells at once, and the cells on the edge of the board stay dead:
+**The Game of Life is computed by narry**, inside the scene. In this game a board has cells that are alive or dead, and a rule makes each new generation from the one before. The board is an array of 0 and 1, and the scene puts a snowball where a cell is alive. A glider is a pattern of five cells that walks across the board. `step`, from the side quest [Game of Life on an array](https://pietroppeter.github.io/narry/devlog/game-of-life-on-an-array/), makes the next generation. `neighbors` counts the cells alive around each cell: with three the cell is alive in the next generation, and with two it stays alive if it was. The comparisons and the `and` work on all the cells at once, and the cells on the edge of the board stay dead:
 
 ```nim
 proc step*(board: Array): Array =
-  let around = neighbours(board)
+  let around = neighbors(board)
   let alive = board[1 .. ^2, 1 .. ^2] == 1
   result = zerosLike(board)
   result[1 .. ^2, 1 .. ^2] = (around == 3) or (alive and (around == 2))
@@ -96,7 +96,7 @@ nbText """
 It has the same story and the same five scenes, and other details. The firs have layers, the crystal is blue, the board has a grid, and the sleeping tiles have a Z. The tile is purple from the start, as it was in our film then. When it gets home, the carrot falls into the snow.
 The prompt did not say what becomes of the carrot, so the agent had to decide.
 
-It did not start from nothing. The tools were already installed, and it had three of our files: plastilina, narry's colours and the Game of Life. It was asked for no sound, and for at most two rounds of still pictures.
+It did not start from nothing. The tools were already installed, and it had three of our files: plastilina, narry's colors and the Game of Life. It was asked for no sound, and for at most two rounds of still pictures.
 It used both rounds, and made a few last touches after them.
 
 ## What our film learned from it
@@ -108,7 +108,7 @@ Pietro watched both films and liked some things better in the second: the grid, 
 - **The scarf** of the snowman goes once around the neck, and one end hangs down in front.
 - **The firs** have three layers of branches and a trunk.
 
-Then Pietro watched our film with these changes, and saw that the background was not the same from scene to scene: at the end there was one fir, and in the scene *Playing life* none. So the last changes give each place one background of its own. The first and the last scene are the tiles' home, with the same mountains and the same firs. Each side quest is somewhere else, with quiet hills behind it, and the snowman has a small house. And the words *39 side quests later* are all in yellow, the colour of side quests, where before only the number was.
+Then Pietro watched our film with these changes, and saw that the background was not the same from scene to scene: at the end there was one fir, and in the scene *Playing life* none. So the last changes give each place one background of its own. The first and the last scene are the tiles' home, with the same mountains and the same firs. Each side quest is somewhere else, with quiet hills behind it, and the snowman has a small house. And the words *39 side quests later* are all in yellow, the color of side quests, where before only the number was.
 """
 nbFilm "telling_the_forum/videos/clay-changes.jpg", "Four pictures of the film: above, a smooth board and tiles with thin white eyes; below, a board with a grid, firs and hills, and tiles with closed eyes and Zs in front of mountains", "The board of the Game of Life, and the tiles asleep: above before these changes, below now.", 1280
 nbText &"""

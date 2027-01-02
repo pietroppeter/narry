@@ -188,7 +188,7 @@ block:
 nbText: """
 ### And a regression that learns
 
-The formulas above are pieces. Here they are put together: twelve points on a line, labelled
+The formulas above are pieces. Here they are put together: twelve points on a line, labeled
 1 when they are to the right of 2.5, and two hundred steps of gradient descent. Nothing here
 is in the library: it is what a user would write with it today.
 """
@@ -210,7 +210,7 @@ nbCode:
   learn()
 
 nbText: """
-The point it gets wrong is 2.4: it is labelled 0, and lies just to the right of where the line crosses one half.
+The point it gets wrong is 2.4: it is labeled 0, and lies just to the right of where the line crosses one half.
 """
 
 nbText: &"""
@@ -339,7 +339,7 @@ block:
 nbNote("""
 After phase 2, one phase builds linear algebra and Fourier transforms, and is next on the roadmap. Another, the usage phase, writes a scikit-learn estimator
 and a piece of SciPy with the library. Neither needs the other to be finished: the regression
-above learned with matrix products only, and L-BFGS, the kind of optimiser that scikit-learn's own uses, can be written with
+above learned with matrix products only, and L-BFGS, the kind of optimizer that scikit-learn's own uses, can be written with
 products only too.
 
 If the usage phase came first, we would learn from it which decompositions (ways to split a matrix into simpler ones) somebody really calls. That
@@ -376,7 +376,7 @@ nbText: """
 - The handoff from Nim Go Wild for the goal of phase 1. It proposed the interface and a
   reference CPU backend, about thirty functions chosen for logistic regression, and NumPy's
   Mersenne Twister.
-- The optimiser of scikit-learn's logistic regression (L-BFGS-B) is named in the same
+- The optimizer of scikit-learn's logistic regression (L-BFGS-B) is named in the same
   handoff. That a loop of it needs no decomposition is general knowledge, not checked here.
 """
 

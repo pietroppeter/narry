@@ -19,7 +19,7 @@ On 1 January 2027 we gave two prompts to four AI agents that knew nothing of nar
 - Each was a new session of Claude Code with Claude Opus 5.5, in an empty folder, without memory or our instructions. They took 7 to 16 minutes.
 - Three of the four pages are about the coats of animals. Two pages are online, unchanged: one grows six patterns and measures the distance between spots, the other makes an island from noise.
 - **Pictures.** `draw` explains an array with large tiles. For a pixel for each number narry had nothing, so three agents wrote a PNG writer and one a BMP writer. Now `savePicture("coat.png", a)` writes a PNG, and `picture(a)` gives its bytes without a file.
-- A table takes a list of colours, viridis by default (at most 7 of 255 from matplotlib's). A third axis of length 3 is red, green and blue. In a table, a NaN is transparent.
+- A table takes a list of colors, viridis by default (at most 7 of 255 from matplotlib's). A third axis of length 3 is red, green and blue. In a table, a NaN is transparent.
 - The module needs no other package. Its compressor is about 100 lines, and its files were larger than Pillow's: 9% on one smooth pattern, 62% on one smooth picture in red, green and blue.
 - `import narry` does not bring the module. The bytes are the same on Nim and on Nimony.
 - narry's site uses it, in the block `nbPicture`. Older posts keep their own code.
@@ -32,7 +32,7 @@ On 1 January 2027 we gave two prompts to four AI agents that knew nothing of nar
 - nimib: the tool that turns a Nim program into a web page.
 - nimble: Nim's package manager.
 - Nimony: the new Nim compiler.
-- viridis: a list of colours that get lighter at an even pace.
+- viridis: a list of colors that get lighter at an even pace.
 
 ## Not known
 

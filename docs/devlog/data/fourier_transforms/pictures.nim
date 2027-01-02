@@ -1,4 +1,4 @@
-## The two pictures of the post, as SVG text. No colour is named but the tokens.
+## The two pictures of the post, as SVG text. No color is named but the tokens.
 import std/[strutils, math]
 
 type Distances* = tuple[n: int, numpy, ours: float]

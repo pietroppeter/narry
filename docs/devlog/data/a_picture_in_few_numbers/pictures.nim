@@ -30,7 +30,7 @@ proc plaid*(): Array {.raises: ArrayError.} =
   (expandDims(threads(rows), 1) + threads(columns)) / 2.0
 
 proc noise*(seed = 23): Array {.raises: ArrayError.} =
-  ## Every pixel any grey, whatever its neighbours are.
+  ## Every pixel any gray, whatever its neighbors are.
   randomState(seed).randomSample([rows, columns])
 
 const grain* = 0.15     ## the spread of the noise laid over the bay

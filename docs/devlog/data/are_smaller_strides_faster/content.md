@@ -27,7 +27,7 @@ Times are nanoseconds per item, lower is faster, on one virtual machine with cac
 
 ## Terms
 
-- **Stride**: how far apart in memory two neighbours of an array are.
+- **Stride**: how far apart in memory two neighbors of an array are.
 - **Line**: the 64 bytes, 8 float64, that a processor fetches at once.
 - **Shelves** (*sets*): the parts of a cache; the place of a line in memory decides its shelf. A shelf holds a few lines (*ways*).
 

@@ -93,7 +93,7 @@ template clock(items: int; body: untyped): float =
   fastest / float(items)
 
 proc step(X, w, y: Array): Array {.raises: [ArrayError].} =
-  ## The slope of a logistic regression: what an optimiser asks for at each step.
+  ## The slope of a logistic regression: what an optimizer asks for at each step.
   let p = reciprocal(exp(-(X ∙ w)) + 1.0)
   X.T ∙ (p - y)
 

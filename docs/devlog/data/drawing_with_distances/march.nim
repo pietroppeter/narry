@@ -77,7 +77,7 @@ proc walkLoop*(r: Rays): tuple[gone: seq[float]; asked: int] =
   for i in 0 ..< x.len: result.gone[i] = walkOne(r.start, (x: x[i], y: y[i], z: z[i]), result.asked)
 
 proc clay*(r: Rays; gone: Array): Array =
-  ## The light of a lamp up on the left on a landscape of one grey stuff: 0 is black and 1 white.
+  ## The light of a lamp up on the left on a landscape of one gray stuff: 0 is black and 1 white.
   let p = along(r, gone, r.way)
   let e = 0.0006 * gone + 0.001
   let n = (x: land((p.x + e, p.y, p.z)) - land((p.x - e, p.y, p.z)), y: land((p.x, p.y + e, p.z)) - land((p.x, p.y - e, p.z)),

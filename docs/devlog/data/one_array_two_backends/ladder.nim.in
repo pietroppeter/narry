@@ -77,7 +77,7 @@ tables.add Table(add: addOnTwo)
 
 proc addThroughTable(tables: seq[Table]; a, b: Arr): Arr =
   # the table is passed in: Nimony refuses a procedure that reads a global variable without
-  # synchronisation, which a registry of backends would have to answer
+  # synchronization, which a registry of backends would have to answer
   assert a.bk == b.bk
   result = tables[ord(a.bk)].add(a, b)
 

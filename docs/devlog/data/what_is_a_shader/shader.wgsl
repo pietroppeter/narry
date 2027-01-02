@@ -3,7 +3,7 @@ struct Frame {
   size: vec2f,      // the picture's width and height, in pixels
   time: f32,        // seconds since the start
   many: f32,        // how many waves
-  low: vec4f,       // the colours of -1, 0 and 1
+  low: vec4f,       // the colors of -1, 0 and 1
   middle: vec4f,
   high: vec4f,
 }

@@ -28,7 +28,7 @@
     {"id": "ci", "name": "Setup and CI", "group": "way", "what": "the pinned tools, and what runs on GitHub", "files": [".github/", "tools/setup.sh", "deps.lock", "nim.cfg", "config.nims", ".gitignore"]},
     {"id": "checks", "name": "Checks of the site and the repository", "group": "way", "what": "links, drift, big files, counts", "files": ["tools/"]},
     {"id": "site", "name": "Site", "group": "way", "what": "blocks, look, living pages", "files": ["docs/"]},
-    {"id": "licence", "name": "Licence", "group": "way", "what": "whose code this is", "files": ["LICENSE", "NOTICE"]}
+    {"id": "license", "name": "License", "group": "way", "what": "whose code this is", "files": ["LICENSE", "NOTICE"]}
   ],
   "exceptions": [
     {"from": "gpu", "to": "cpu", "why": "It sends the work that has no kernel to the CPU backend's own loops. So a program cannot have the GPU backend and the ready-made library for C together.", "step": "gpu-with-library"},

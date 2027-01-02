@@ -1,8 +1,8 @@
-a step of the optimiser | 100 | 94.9 | 243.7
+a step of the optimizer | 100 | 94.9 | 243.7
 a formula and its sum | 100 | 5.2 | 13.0
-a step of the optimiser | 1000 | 340.8 | 497.6
+a step of the optimizer | 1000 | 340.8 | 497.6
 a formula and its sum | 1000 | 20.7 | 30.8
-a step of the optimiser | 10000 | 3129.1 | 3259.4
+a step of the optimizer | 10000 | 3129.1 | 3259.4
 a formula and its sum | 10000 | 180.3 | 194.7
 a step down, in place | 100 | 10.0 | 23.7
 a logistic regression | 100 | 3444.1 | 4193.0

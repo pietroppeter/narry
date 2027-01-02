@@ -111,7 +111,7 @@ For the crystal of *narry*:
 *Off by* compares the size of what is missing or wrong with the size of the crystal.
 
 **The waves win while numbers are few**, and the picture shows why. The floor is stored as a square, each row pushed half a cell sideways. Of the three lines on which the six arms lie, one runs along a row of the array and one along a column. A part can be bright in one row only, or in one column only, so a single part can draw either line.
-The third line runs across rows and columns. It has a different cell in each row, while all the rows of a part are the same, so it takes many parts: as you move the slider, the left crystal gets its last two arms late. A wave has no favourite direction. (More on this in [Decomposing a picture](../a-picture-in-few-numbers/), where a white bar is turned.)
+The third line runs across rows and columns. It has a different cell in each row, while all the rows of a part are the same, so it takes many parts: as you move the slider, the left crystal gets its last two arms late. A wave has no favorite direction. (More on this in [Decomposing a picture](../a-picture-in-few-numbers/), where a white bar is turned.)
 
 Neither is a good way to store a snowflake: {numbers(30)} numbers are close to the {thousands(side * side)} cells it has. The best one is five letters long, because the text grows the crystal again.
 """
@@ -164,7 +164,7 @@ nbCode:
   echo rfftfreq(1000, d = 0.001)[loud]                # in hertz
 
 nbText: &"""
-[Fourier transforms](../fourier-transforms/) explains how they work, and [Recognising a song, the way Shazam does](../name-that-tune/) uses them to recognise a song through noise.
+[Fourier transforms](../fourier-transforms/) explains how they work, and [Recognizing a song, the way Shazam does](../name-that-tune/) uses them to recognize a song through noise.
 
 ## Less to type
 
@@ -216,7 +216,7 @@ Side quests of these nineteen hours, each explained from scratch:
 |---|---|
 | [You cannot hear the shape of a drum](../two-drums-that-sound-the-same/) | two shapes, one set of notes: eigenvalues you can hear |
 | [A planet lost, and found with least squares](../a-planet-lost-and-found/) | how Gauss told astronomers where to look |
-| [Recognising a song, the way Shazam does](../name-that-tune/) | a song, much noise, and a guess |
+| [Recognizing a song, the way Shazam does](../name-that-tune/) | a song, much noise, and a guess |
 | [One tiny change, and ten roots fly away](../roots-that-fly/) | change one number of an equation by less than a billionth of itself, and watch ten of its twenty roots fly off |
 | [How snow crystals grow](../how-snow-crystals-grow/) | four hundred years of asking why six |
 | [Growing a snowflake on a Playdate](../a-snowflake-with-a-crank/) | the crystal on a Playdate, a small game console, in black and white |

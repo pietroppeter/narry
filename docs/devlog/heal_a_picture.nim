@@ -1,4 +1,4 @@
-## devlog: 25 Dec 2026 T side.13 | Healing a picture | Lose nine pixels in ten and get the picture back, or most of it: each missing pixel becomes the mean of its neighbours, again and again. A picture to damage and heal, why a wide hole takes so long, and what a mean cannot know.
+## devlog: 25 Dec 2026 T side.13 | Healing a picture | Lose nine pixels in ten and get the picture back, or most of it: each missing pixel becomes the mean of its neighbors, again and again. A picture to damage and heal, why a wide hole takes so long, and what a mean cannot know.
 ## kind: side
 import std/[strutils, strformat, os, json, math]
 import nimib
@@ -48,7 +48,7 @@ type Case = object
   damaged: Array
   healed: Healed
   lost: int
-  average, closed, settled: float     ## how far from the truth, in greys of 256
+  average, closed, settled: float     ## how far from the truth, in grays of 256
 let truth = scene()
 proc heals(name: string; mask: Array): Case =
   let d = lose(truth, mask)
@@ -57,9 +57,9 @@ proc heals(name: string; mask: Array): Case =
   Case(name: name, damaged: d, healed: h, lost: toInt(sum(mask)), average: offBy(flat, truth, mask),
        closed: offBy(h.closed, truth, mask), settled: offBy(h.settled, truth, mask))
 let
-  sky = heals("a hole in the sky", disc(12.0, 50.0, 7.0))
-  sun = heals("a bite out of the sun", disc(23.0, 36.0, 6.0))
-  tower = heals("a hole in the lighthouse", disc(30.0, 72.0, 7.0))
+  sky = heals("a hole in the sky", disk(12.0, 50.0, 7.0))
+  sun = heals("a bite out of the sun", disk(23.0, 36.0, 6.0))
+  tower = heals("a hole in the lighthouse", disk(30.0, 72.0, 7.0))
   scratches = heals("two scratches", scratch())
   half = heals("half the pixels", grains(0.5, 1))
   nine = heals("nine in ten", grains(0.9, 1))
@@ -73,8 +73,8 @@ doAssert tower.average < tower.settled and tower.settled < tower.closed
 
 nbText: """
 A photograph has a scratch across it. A camera has a few dead pixels. What was there is gone, but the
-pixels around it are not, and a pixel is usually a lot like its neighbours. So give each missing
-one the mean of the neighbours that are there, and do it again until none is missing. The idea is old, and its name is
+pixels around it are not, and a pixel is usually a lot like its neighbors. So give each missing
+one the mean of the neighbors that are there, and do it again until none is missing. The idea is old, and its name is
 *inpainting*: [how others do it](#how-others-heal-pictures) is near the end.
 
 Purple is missing. Press *heal*:
@@ -82,15 +82,15 @@ Purple is missing. Press *heal*:
 
 nbInteractive("heal", firstPanel(), """
 **A bay in the evening, 72 rows by 96 columns.** Tap the picture to make a hole of your own. *Lose 9 in 10* is the
-one to try. A turn gives missing pixels the mean of their neighbours once, all at the same time. Every turn is computed in your browser by narry, the array library for Nim that this site is about, with the code of this post.
+one to try. A turn gives missing pixels the mean of their neighbors once, all at the same time. Every turn is computed in your browser by narry, the array library for Nim that this site is about, with the code of this post.
 """)
 
 nbHowMade """
 **1. The bay** is not a photograph. It is painted by narry from a column with the number of each row of pixels and a row with the number of each column, back to front: the sky, the hills, the water, the lighthouse. Each `where` paints one thing over what is there:
 """ & codeOf("scene.nim", "scene") & """
 
-**2. The holes.** A hole is a mask, and a lost pixel is a NaN. A tap makes a disc; *lose 9 in 10* asks a random number for each pixel.
-""" & codeOf("scene.nim", "disc", "grains", "lose") & """
+**2. The holes.** A hole is a mask, and a lost pixel is a NaN. A tap makes a disk; *lose 9 in 10* asks a random number for each pixel.
+""" & codeOf("scene.nim", "disk", "grains", "lose") & """
 
 **3. The healing** is `close`, then `settle`, both explained in the post, a turn or a few at each frame:
 """ & codeOf("app.nim", "turn") & """
@@ -108,11 +108,11 @@ nbHowMade """
 
 nbNote(&"""
 - **Most of a picture can go.** With nine pixels in ten lost, the sun, the hills and the lighthouse
-  come back, blurred. A healed pixel is off by {g(nine.settled)} greys of 256 on average.
-- **A mean knows smooth things and nothing else.** A hole in the sky heals to within {g(sky.settled)} of a grey. The stripes of the
+  come back, blurred. A healed pixel is off by {g(nine.settled)} grays of 256 on average.
+- **A mean knows smooth things and nothing else.** A hole in the sky heals to within {g(sky.settled)} of a gray. The stripes of the
   lighthouse do not come back at all.
 - **A hole twice as wide takes about four times the turns**, and it looks finished long before it is.
-- **Lists of positions fit this job**: arrays with the row and the column of each missing pixel. The turn that repeats reads the neighbours of the missing pixels, writes the missing pixels, and touches nothing
+- **Lists of positions fit this job**: arrays with the row and the column of each missing pixel. The turn that repeats reads the neighbors of the missing pixels, writes the missing pixels, and touches nothing
   else, in a few lines, without a loop.
 - **The minus of a bell curve caught us.** The hills of the picture are bell curves, and one was typed `exp(-x ^ 2)`, as in Python. Nim reads it as `exp((-x) ^ 2)`. It made a flat sky, without an error, though
   the rule is written in our own guide.
@@ -132,7 +132,7 @@ Start small. A slope of numbers, 2 more at each step to the right and 10 more at
 """
 
 let slope = reshape(arange(25), @[5, 5]) * 2.0
-let gap = disc(2.0, 2.0, 1.5, @[5, 5])
+let gap = disk(2.0, 2.0, 1.5, @[5, 5])
 let small = lose(slope, gap)
 let first = close(small)
 let second = close(first)
@@ -142,7 +142,7 @@ proc turnsOf(names: seq[string]): DrawOptions =
   result = drawOptions(header = false)
   result.axes = @[Axis(name: "turns", one: "turn", labels: names), Axis(name: "rows", one: "row"), Axis(name: "columns", one: "column")]
 nbFigure("""**Two turns close it.** In the first, the eight missing numbers at the edge of the hole each get the mean of
-the neighbours that are there: the 6 is the mean of the 2 above it and the 10 on its left. The one in the middle has no neighbour yet, and waits a turn.""", code = false):
+the neighbors that are there: the 6 is the mean of the 2 above it and the 10 on its left. The one in the middle has no neighbor yet, and waits a turn.""", code = false):
   draw(stack(@[small, first, second]), turnsOf(@["missing", "after 1 turn", "after 2 turns"]))
 
 nbText: &"""
@@ -152,35 +152,35 @@ but one, and a range includes its end, so `0 .. ^2` is NumPy's `:-1`.)
 
 {part("proc around*")}
 No border is needed, because `+=` through the brackets writes into a part of the array, and nothing is added where a pixel has no
-neighbour. A turn is then:
+neighbor. A turn is then:
 
 {part("proc close*")}
-`around(there)` counts the neighbours that are there, since true adds as 1. `edge` is a mask of the missing pixels that have at least one, and
+`around(there)` counts the neighbors that are there, since true adds as 1. `edge` is a mask of the missing pixels that have at least one, and
 `total[edge] / count[edge]` divides only where there is something to divide by. `{{.raises: ArrayError.}}` says that a procedure can fail only with narry's own error.
 
 ## Letting it settle
 
 Look at the closed slope again. Its middle row reads 20, 20, 24, 28, 28, and it should be 20, 22, 24, 26, 28. The hole is closed, but the numbers inside
-were made in a hurry, from whichever neighbours came first. In a picture this shows as creases.
+were made in a hurry, from whichever neighbors came first. In a picture this shows as creases.
 
-So keep going. Every pixel that was missing has four neighbours now, and takes their mean, again and again. Those that were never lost
+So keep going. Every pixel that was missing has four neighbors now, and takes their mean, again and again. Those that were never lost
 do not move:
 """
 
 let rested = heal(small, still = 1e-9)
 doAssert toFloat(max(abs(rested.settled - slope))) < 1e-6
-nbFigure(&"**The slope finds itself.** On the left, closed. On the right, after {rested.settling} more turns: every number in the hole is the mean of its four neighbours, and the nine numbers are the ones that were lost.", code = false):
+nbFigure(&"**The slope finds itself.** On the left, closed. On the right, after {rested.settling} more turns: every number in the hole is the mean of its four neighbors, and the nine numbers are the ones that were lost.", code = false):
   draw(stack(@[second, round(rested.settled * 1e6) / 1e6]), turnsOf(@["closed", "settled"]))
 
 nbText: &"""
-This is where lists of positions are at home. `nonzero` says at which rows and columns the hole is, and the neighbours are one away:
+This is where lists of positions are at home. `nonzero` says at which rows and columns the hole is, and the neighbors are one away:
 
 {part("type Places*")}
 {part("proc places*")}
 {part("proc settle*")}
 `p.pointsAt(at.up, at.c)`, which NumPy writes `p[up, c]`, is one number for each missing pixel: the first row with the first column, the second with the second. And because
 `pointsAt` gives a *copy*, all of `next` is computed from the old picture before any of it is written.
-With loops you need a second list for that, or a pixel reads a neighbour that has already moved. `settle` gives back how far the pixel that moved most has
+With loops you need a second list for that, or a pixel reads a neighbor that has already moved. `settle` gives back how far the pixel that moved most has
 moved, and `toFloat` makes a plain number of it.
 
 The whole healing is the two turns. The first is repeated until no pixel is missing, the second until no pixel moves by more than `still`:
@@ -189,7 +189,7 @@ The whole healing is the two turns. The first is repeated until no pixel is miss
 
 ### What it settles to
 
-"Every missing pixel is the mean of its four neighbours" is an equation for each missing pixel, with as many
+"Every missing pixel is the mean of its four neighbors" is an equation for each missing pixel, with as many
 unknowns. They have one answer, and it does not depend on how the hole was filled
 at first. Think of a wire bent along the edge of the hole, as high as the picture is bright, and a soap film
 stretched over it. The film has no bumps of its own: its highest and lowest points are on the wire. Mathematicians call such a
@@ -239,17 +239,17 @@ proc left(side: int): int =
   int(round(100.0 * 16.0 / (PI * PI) * pow(cos(PI / float(side + 1)), 100.0)))
 
 block:
-  var table = "| | lost | average grey | closed | settled |\n|---|---:|---:|---:|---:|\n"
+  var table = "| | lost | average gray | closed | settled |\n|---|---:|---:|---:|---:|\n"
   for c in [sky, sun, tower, scratches, half, nine, most]:
     table.add &"| {c.name} | {c.lost} | {g(c.average)} | {g(c.closed)} | {g(c.settled)} |\n"
   nbText: &"""
-How far from the truth a healed pixel is on average, in greys of 256. "Average grey" fills every hole with the mean of the rest
+How far from the truth a healed pixel is on average, in grays of 256. "Average gray" fills every hole with the mean of the rest
 of the picture, for comparison:
 
 {table}
 We expected settling to win everywhere, and it does not. In the sky it is far better. At the edge of the sun and in the last four rows closing is
-closer to the truth, by {g(sun.settled - sun.closed)} greys for the sun and by less than 2 for the others: it carries the nearest greys inwards and keeps them apart, and settling blends them. In the
-lighthouse no way is any good, and a plain average grey is the least wrong.
+closer to the truth, by {g(sun.settled - sun.closed)} grays for the sun and by less than 2 for the others: it carries the nearest grays inwards and keeps them apart, and settling blends them. In the
+lighthouse no way is any good, and a plain average gray is the least wrong.
 
 So this fills a hole with something *plausible and smooth*, and not with what was there. A healed
 picture should say which of its pixels were made up. Here that is easy: the mask says it.
@@ -261,17 +261,17 @@ pixel has to hear from all sides, many times. Take a square hole in a white wall
 """
 
 nbSvg(barChart(@[
-  Bar(name: "a hole 5 pixels wide", value: width(5, "turns"), colour: 1),
-  Bar(name: "10 wide", value: width(10, "turns"), colour: 1),
-  Bar(name: "20 wide", value: width(20, "turns"), colour: 1),
-  Bar(name: "40 wide", value: width(40, "turns"), colour: 1),
-  Bar(name: "80 wide", value: width(80, "turns"), colour: 1)],
+  Bar(name: "a hole 5 pixels wide", value: width(5, "turns"), color: 1),
+  Bar(name: "10 wide", value: width(10, "turns"), color: 1),
+  Bar(name: "20 wide", value: width(20, "turns"), color: 1),
+  Bar(name: "40 wide", value: width(40, "turns"), color: 1),
+  Bar(name: "80 wide", value: width(80, "turns"), color: 1)],
   "turns to come within a hundredth", "Bar chart: the turns a square hole takes to settle, for five widths"),
   "**Twice as wide, about four times the turns.** And each of those turns has four times the pixels to do.")
 
 for side in [5, 10, 20, 40, 80]: doAssert abs(width(side, "turns") - width(side, "theory")) <= 1.0
 nbText: &"""
-This can be known without counting. What is still wrong in the hole, the difference from the settled picture, is zero at the edge, and a turn replaces it too with the mean of its neighbours. Any such difference is a sum of
+This can be known without counting. What is still wrong in the hole, the difference from the settled picture, is zero at the edge, and a turn replaces it too with the mean of its neighbors. Any such difference is a sum of
 sine waves, wide and narrow, and a turn only multiplies each wave by a number. The one that matters in the end is a single wide arch, from side to side and from top to bottom: no wave fades more slowly, and one turn multiplies it by
 cos(π / (*n* + 1)), for a hole of *n* by *n*. For 40 pixels that is {formatFloat(cos(PI / 41.0), ffDecimal, 4)}: a turn takes away three
 thousandths of what is wrong. The turns that follow from it are {int(width(5, "theory"))}, {int(width(10, "theory"))}, {int(width(20, "theory"))}, {int(width(40, "theory"))} and
@@ -280,8 +280,8 @@ thousandths of what is wrong. The turns that follow from it are {int(width(5, "t
 
 nbNote(&"""
 It is tempting to stop when a turn changes nothing you can see. In the hole 20 wide, the first turn in which no pixel moves by more than half a
-grey comes when the darkest one is still **{int(round(width(20, "greys_off_when_slow")))} greys** from where it is going. In the
-hole 80 wide it is still {int(round(width(80, "greys_off_when_slow")))} greys away, all the way from black to white: its middle has hardly moved yet. Small steps do not mean near. Our first version stopped there, and
+gray comes when the darkest one is still **{int(round(width(20, "grays_off_when_slow")))} grays** from where it is going. In the
+hole 80 wide it is still {int(round(width(80, "grays_off_when_slow")))} grays away, all the way from black to white: its middle has hardly moved yet. Small steps do not mean near. Our first version stopped there, and
 a healed hole in the water kept a square in its middle. Now the settling goes on until no pixel moves by more than a ten-thousandth of the way from black to white.
 """, nkWarning, "Slow is not finished")
 
@@ -306,9 +306,9 @@ NumPy on the whole picture, and takes {ns(cost(c, 1000, "settle") / cost(np, 100
 read with `take`, the function that picks items by their position along one axis, needs one list, with the picture laid out as one long row, and takes {ns(cost(c, 1000, "take"))} and {ns(cost(js, 1000, "take"))}. A turn has five such reads and a write, so most of its time goes
 there. And the loops are {ns(cost(c, 1000, "settle") / cost(c, 1000, "loops"))} times faster than this turn, on C. They go through the missing pixels one by one, and make no new array; how much each of the two gives was not measured.
 
-## The sky that was one flat grey
+## The sky that was one flat gray
 
-The first picture had no sun and no hills. The sky was the same grey everywhere, and it healed perfectly, which was
+The first picture had no sun and no hills. The sky was the same gray everywhere, and it healed perfectly, which was
 the first sign. The hills are made with bell curves, and one was typed the way Python writes it:
 """
 
@@ -341,11 +341,11 @@ gave a paper that name: *Image Inpainting*. Their way continues the lines that a
 a mean cannot do. It took minutes for a small area.
 
 A year later Manuel Oliveira, Brian Bowen, Richard McKenna and Yu-Sung Chang asked how far the simple way goes, and **their *Fast Digital Image Inpainting* is
-the settling of this post**: clear the hole, then give every pixel in it a weighted mean of its neighbours, again and again. They use all eight neighbours, and
+the settling of this post**: clear the hole, then give every pixel in it a weighted mean of its neighbors, again and again. They use all eight neighbors, and
 never the pixel itself. A cracked portrait of Abraham Lincoln from 1865 took them 0.61 seconds. They say what we found, and why it is often enough: one can hope for "a plausible rather than an
 exact reconstruction", the holes must be small, and the eye forgives some blur away from sharp edges.
 
-- **For the edges they ask the user.** A line drawn across the hole, two pixels wide, stops the greys of one side from mixing with those of the other. They call it a *diffusion
+- **For the edges they ask the user.** A line drawn across the hole, two pixels wide, stops the grays of one side from mixing with those of the other. They call it a *diffusion
   barrier*. One along the rim of our sun would keep it sharp.
 - **They stop when no pixel changes by more than a threshold, or after a number of turns**, and used 100 for every picture in the paper. That is right for scratches. With our mean of four, a
   square hole 10 wide still has {left(10)}% of its error after 100 turns, and one 20 wide has {left(20)}%.
@@ -353,8 +353,8 @@ exact reconstruction", the holes must be small, and the eye forgives some blur a
 What people use today has better means:
 
 - **OpenCV** has two ways. One, published by Alexandru Telea in 2004, is a close relative of `close`: it goes from the edge of the hole inwards, nearest pixels first, once.
-  A pixel becomes a weighted mean of the known ones around it, up to some pixels away, and each of them also says how the grey is changing where it is, so a slope is carried on
-  into the hole. The weights favour pixels that are near and that lie straight across the edge of the hole. Telea finds the results of Oliveira's way visibly more blurred in holes thicker than six pixels, and says that the new way
+  A pixel becomes a weighted mean of the known ones around it, up to some pixels away, and each of them also says how the gray is changing where it is, so a slope is carried on
+  into the hole. The weights favor pixels that are near and that lie straight across the edge of the hole. Telea finds the results of Oliveira's way visibly more blurred in holes thicker than six pixels, and says that the new way
   blurs too in holes thicker than 10 to 15. OpenCV's other way takes its equations from the flow of fluids.
 - **scikit-image** has `inpaint_biharmonic`. It asks for more than our soap film: a thin plate that bends. The film may make a sharp fold at the edge of the hole; a plate has to
   go through it smoothly.
@@ -391,13 +391,13 @@ Nothing changes in `src/`. The lessons are filed:
 2. **`exp(-x ^ 2)`** bites a user who knows the rule. The question above is for decision 0046.
 3. **A read at pairs costs three times a `take` on C**, and nearly four in a browser. It is in the [roadmap](../../roadmap/), to be looked at when phase 2 of the project ends, the one
    this post was written in.
-4. **`+=` on a part of an array replaces the border** that an earlier post, the [Game of Life](../game-of-life-on-an-array/), had to build around its board, so that every cell has eight neighbours. A `pad` was not missed.
+4. **`+=` on a part of an array replaces the border** that an earlier post, the [Game of Life](../game-of-life-on-an-array/), had to build around its board, so that every cell has eight neighbors. A `pad` was not missed.
 5. **Solving a linear system**, a step of the roadmap, gets a test with a picture: the equations of a hole, whose answer `heal` already knows.
 
 Two side quests are proposed:
 
 - **Paste without a seam.** Cut the lighthouse out and paste it in another picture. Keep the *differences* between
-  its pixels and let its edge take the greys of the new place. The same turns, with one term more: those differences, added to the mean.
+  its pixels and let its edge take the grays of the new place. The same turns, with one term more: those differences, added to the mean.
 - **Settle faster.** The turns of a wide hole, four times as many each time it doubles, are an old problem with famous answers: step further than the mean says, or
   heal a small copy of the picture first. Race them on this page's holes.
 

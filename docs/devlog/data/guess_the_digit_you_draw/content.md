@@ -23,7 +23,7 @@ The reader draws a digit, and a scikit-learn model on narry's arrays, in Python 
 - Model: PCA(30), PolynomialFeatures(2), LinearDiscriminantAnalysis, then a temperature found on 800 of the 4800 training digits, because the raw chances are far too sure.
 - Its chances are right or a little low: guesses given 50 to 80 in 100 were right 75.1 in 100.
 - It mixes up 4 and 9 most: 24 times in 8000.
-- Colours: about nine pieces are rubbed out one at a time (occlusion), and the change in odds gives the colour.
+- Colors: about nine pieces are rubbed out one at a time (occlusion), and the change in odds gives the color.
 - It always answers with a digit: a heart gets 9 (58 in 100) or 8 (35). A horizontal line gets 4 (99).
 - Download: about 30 MB. In Node, in seconds (lower is better): start Python 1.7, unpack 3.3, import 5.3, read and learn 4.1, one answer 0.017.
 - Learning takes 3.9 s with narry's arrays and 2.3 s with NumPy's, so narry is slower. Memory after both: 338 MB.

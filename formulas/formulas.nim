@@ -16,7 +16,7 @@ import narry
 include narry/compat/canfail
 
 const notYet* = [
-  ("median-centre", "a median, which the standard does not have"),
+  ("median-center", "a median, which the standard does not have"),
 ]
   ## The formulas of `formulas/formulas.json` that narry cannot write yet, each with what
   ## it waits for.
@@ -140,8 +140,8 @@ proc oneHot*(y: Array): Array {.canFail.} =
 proc predictClass*(P: Array): Array {.canFail.} =
   result = argmax(P, axis = 1)
 
-# formula: nearest-centre
-proc nearestCentre*(X, C: Array): Array {.canFail.} =
+# formula: nearest-center
+proc nearestCenter*(X, C: Array): Array {.canFail.} =
   result = argmin(sum((X[_, newaxis, _] - C[newaxis, _, _]) ^ 2, axis = -1), axis = 1)
 
 # formula: power-iteration
@@ -324,7 +324,7 @@ proc compute*(name: string; x: seq[Array]; known: var bool): Array {.canFail.} =
   elif name == "accuracy": result = accuracy(x[0], x[1])
   elif name == "one-hot": result = oneHot(x[0])
   elif name == "predict-class": result = predictClass(x[0])
-  elif name == "nearest-centre": result = nearestCentre(x[0], x[1])
+  elif name == "nearest-center": result = nearestCenter(x[0], x[1])
   elif name == "power-iteration": result = powerIteration(x[0], x[1])
   elif name == "conjugate-gradient-step": result = conjugateGradientStep(x[0], x[1], x[2], x[3])
   elif name == "normal-equations": result = normalEquations(x[0], x[1])

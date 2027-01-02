@@ -16,11 +16,11 @@ Pietro was shown the names, four examples and the pictures they make, and answer
 
 The module `narry/picture`, which `import narry` does not bring, has:
 
-1. **`savePicture(path, a, colours, low, high, zoom)`**, which writes a PNG, and **`picture(a, ...)`**, which gives the same bytes in a string, for a web page. On JavaScript there is only
+1. **`savePicture(path, a, colors, low, high, zoom)`**, which writes a PNG, and **`picture(a, ...)`**, which gives the same bytes in a string, for a web page. On JavaScript there is only
    `picture`, because a page has no files.
-2. **Colours are a list of `"#rrggbb"`**, from the smallest number to the largest. `viridis` (the default, as in matplotlib), `magma` and `greys` are such lists. There is no type for a
-   colour map, and no list of names to look up.
-3. **`low` and `high`** are the numbers with the first and the last colour: the smallest and the largest of the array when they are not given, and false and true for bools.
+2. **Colors are a list of `"#rrggbb"`**, from the smallest number to the largest. `viridis` (the default, as in matplotlib), `magma` and `grays` are such lists. There is no type for a
+   color map, and no list of names to look up.
+3. **`low` and `high`** are the numbers with the first and the last color: the smallest and the largest of the array when they are not given, and false and true for bools.
 4. **A third axis of 3 or 4 is red, green, blue and how solid**: floats from 0 to 1, integers from 0 to 255, cut beyond, as matplotlib's `imshow`.
 5. **A NaN is transparent.**
 6. **No dependency**: the PNG and its compression are written in the module, from the standards.
@@ -28,7 +28,7 @@ The module `narry/picture`, which `import narry` does not bring, has:
 The other ways:
 
 1. `savePng` and `png`, or `imsave` as in matplotlib, whose arguments are `cmap`, `vmin` and `vmax`.
-2. An enum of colour maps, which a user cannot add to.
+2. An enum of color maps, which a user cannot add to.
 3. The package zippy, which compresses better, and would be narry's first dependency.
 4. Part of `import narry`.
 

@@ -1,4 +1,4 @@
-# The fits of the post How an optimiser stops, shared by its scripts: the data (made from a seed, so that
+# The fits of the post How an optimizer stops, shared by its scripts: the data (made from a seed, so that
 # Nim makes the same bits), the loss and its gradient in NumPy, the lowest point, and two L-BFGS of our own.
 #   uv run --with numpy==2.5.5 --with scipy==1.18.1 --with scikit-learn==1.10.0 python stop.py
 import numpy as np
@@ -52,7 +52,7 @@ def cases():
 
 def loss_gradient(X, y, C, dtype=float):
     """scikit-learn's loss: the mean over the rows, plus the penalty divided by C times the rows; the
-    intercept is last and is not penalised. For K classes the coefficients are K after K, as scikit-learn's."""
+    intercept is last and is not penalized. For K classes the coefficients are K after K, as scikit-learn's."""
     X = X.astype(dtype)
     n, p = X.shape
     K = int(y.max()) + 1
@@ -105,7 +105,7 @@ def hessian(X, y, C, w):
     return out
 
 
-def centred(w, y):
+def centered(w, y):
     """With K classes the same constant can be added to every intercept: scikit-learn makes their sum zero."""
     K = int(y.max()) + 1
     if K > 2:
@@ -136,7 +136,7 @@ def lowest(X, y, C):
         P = np.eye(size); P[-K:, -K:] -= 1.0 / K
         inv = P @ inv @ P
     reach = float(np.max(np.sum(np.abs(inv), axis=1)))             # how far a coefficient moves, for a slope of 1
-    return centred(w, y), float(f(w)[0]), reach
+    return centered(w, y), float(f(w)[0]), reach
 
 
 def learn(X, y, C, tol=1e-4, max_iter=100):

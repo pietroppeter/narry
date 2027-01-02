@@ -3,13 +3,13 @@
 ## Nothing here is animated by hand from a drawing: narry runs inside the film. It says which number stands on every tile, where a
 ## tile goes when the array is transposed, how the memory is read, where a matrix sends a circle, what a picture is made of, how two drums move, which pitches are in a wave, and how long
 ## each point of the Mandelbrot set stays. The film only moves the tiles there.
-## It ends on narry's logo, a 2 by 2 array with one tile of another colour.
+## It ends on narry's logo, a 2 by 2 array with one tile of another color.
 import std/[math, strutils, tables]
 import narry, nimshot
 from a_picture_in_few_numbers/pictures import bay          # two side quests of narry, from docs/devlog/data
 from two_drums_that_sound_the_same/pairs import sevens
 
-# ------------------------------------------------------------------ narry's colours, by candlelight (docs/theme.nim)
+# ------------------------------------------------------------------ narry's colors, by candlelight (docs/theme.nim)
 let
   paper = rgb(0x15, 0x16, 0x1A)
   ink = rgb(0xEC, 0xEA, 0xE4)
@@ -117,7 +117,7 @@ block:
     stays.add numbers(stayed)
 
 # A snow crystal: the model of the side quest "How snow crystals grow" (Reiter, 2005), with nothing added from outside. An array of
-# numbers, the water in each cell. It is a grid of hexagons as well: row r stands r/2 cells further to the right, and a cell has six neighbours.
+# numbers, the water in each cell. It is a grid of hexagons as well: row r stands r/2 cells further to the right, and a cell has six neighbors.
 const
   Mid = 40
   Wide = 2 * Mid + 1
@@ -126,7 +126,7 @@ const
   Damp {.strdefine.} = "0.70"      # the water in every cell at the start: another amount grows another crystal
 let start = parseFloat(Damp)
 proc around(x: Array): Array =
-  ## The sum of the six neighbours of every cell.
+  ## The sum of the six neighbors of every cell.
   result = zeros(shape(x))
   for (i, j) in Around: result = result + roll(roll(x, i, 0), j, 1)
 var waters: seq[seq[float]]
@@ -158,13 +158,13 @@ let crystal = iceAfter(Steps)
 let young = [iceAfter(Steps div 6), iceAfter(Steps div 4)]
 echo "crystal: ", crystal.len, " cells of ice, tip ", max(block: (var f: seq[int]; for (r, c) in crystal: f.add far(r, c); f)), "; young ", young[0].len, " ", young[1].len
 echo "steps: ", waters[1][cell(0, 1)], " ", waters[2][cell(0, 1)], " ", waters[3][cell(0, 1)], " ", waters[4][cell(0, 1)]
-var freezes = 1                              # the step at which the first neighbour is ice
+var freezes = 1                              # the step at which the first neighbor is ice
 while waters[freezes][cell(0, 1)] < 1: inc freezes
 proc short(x: float): string =
   ## At most three decimals, and at least two.
   result = formatFloat(x, ffDecimal, 3)
   if result[^1] == '0': result.setLen result.len - 1
-let given = start / 12                       # what a cell of air gives to each neighbour
+let given = start / 12                       # what a cell of air gives to each neighbor
 doAssert abs(waters[1][cell(0, 1)] - (start + 3 * given)) < 1e-9
 echo "freezes at step ", freezes, ", of ", Steps
 
@@ -237,7 +237,7 @@ proc square(k: int): int =
       if v.int == k: return q
   -1
 proc inViews(k: int; fill: Color; t: Time): Color =
-  ## The colour of number k once the views are there: gold for b, purple for c.
+  ## The color of number k once the views are there: gold for b, purple for c.
   let q = square(k)
   if q < 0: fill else: mix(fill, [gold, porphyry][q], 0.85 * ramp(t, [tX, tY][q] + 1.0, 0.3))
 
@@ -299,7 +299,7 @@ proc lerp(a, b: (float, float); u: float): (float, float) = (a[0] + (b[0] - a[0]
 const
   Grain = 6.0                 ## how wide a tile of the settled snow is
 let
-  white = rgb(0xF6, 0xF9, 0xFC)      # fresh snow by night: white, and a little blue in its own shade, never grey
+  white = rgb(0xF6, 0xF9, 0xFC)      # fresh snow by night: white, and a little blue in its own shade, never gray
   snowBlue = rgb(0x9F, 0xC6, 0xE4)
 
 proc simple(tops: openArray[(float, float, float)]; lowest: float; layer: int): seq[float] =
@@ -461,7 +461,7 @@ proc shapeLine(t: Time; s: string; start, stop: Time) =
   if a <= 0: return
   let line = if s.startsWith("shape") or s.startsWith("w "): s else: "shape " & s.strip(chars = {'@'})
   for i, c in line:
-    # the two strides have the colours of their walks, once those begin
+    # the two strides have the colors of their walks, once those begin
     let two = line.rfind("  strides [")
     var tone = muted
     if two >= 0 and c in Digits and line.count(',') == 2 and i > two:
@@ -474,7 +474,7 @@ const
   walkEnd = [tT, tT, tX, tX]
 proc hopTime(w: int): float = 1.35 / (walks[w].len - 1).float
 proc walked(k: int; fill: Color; t: Time): Color =
-  ## The colour of number k while a walk passes over it.
+  ## The color of number k while a walk passes over it.
   result = fill
   for w, way in walks:
     let stop = walkAt[w] + 1.95
@@ -693,8 +693,8 @@ const
 proc promptWide(): float = prompt.len.float * advance(17) + 40
 proc leftEdge(): float = 480 - promptWide() / 2          ## the logo, the line over the prompt and its box all start here
 proc lift(t: Time): float = 58 * easeInOut(ramp(t, tPrompt - 1.4, 0.8))    ## the logo and the name rise, to make room for the prompt
-proc logoCentre(q: int; t: Time): (float, float, float) =
-  ## The centre and the side of tile q of the logo (0 1 / 2 3), which moves aside and shrinks when the name comes in.
+proc logoCenter(q: int; t: Time): (float, float, float) =
+  ## The center and the side of tile q of the logo (0 1 / 2 3), which moves aside and shrinks when the name comes in.
   let u = easeInOut(ramp(t, tName, 0.8))
   let side = Side - 22 * u
   let step = side + LogoGap - 3 * u
@@ -800,7 +800,7 @@ proc snowScene(t: Time) =
       if words > 0 and p > 13.5:
         let l = amounts[min(int(v * 100 + 1e-6), amounts.high)]            # rounded down, so 0.995 does not read as ice
         text("water" & $i, l, x - l.width / 2, y - 9.5, (if v > 0.8: dark else: ink).alpha(words * show * (1 - 0.65 * wet)))
-  # the water that leaves the air: a drop to each of the six neighbours
+  # the water that leaves the air: a drop to each of the six neighbors
   let (step, u) = drops(t)
   if step < 4 and u > 0 and u < 1:
     for r in -3 .. 3:
@@ -836,7 +836,7 @@ proc airToLogo(t: Time) =
       let n = count[q]
       inc count[q]
       let go = easeInOut(ramp(t, tFold + 0.35 * rnd(i, 9), 0.95))
-      let (lx, ly, side) = logoCentre(q, t)
+      let (lx, ly, side) = logoCenter(q, t)
       let g = side / 21
       let tall = side / ceil(airCells[q] / 21)              # as many rows as it takes to fill the tile
       let p = lerp((SnowX + x, SnowY + y), (lx - side / 2 + ((n mod 21).float + 0.5) * g, ly - side / 2 + ((n div 21).float + 0.5) * tall), go)
@@ -864,7 +864,7 @@ const Turn = [0, 3, 1, 2]        ## when each tile gets its word: Nim 2, Nimony,
 proc logo(t: Time) =
   if t < tFour - 0.2: return
   for q in 0 .. 3:
-    let (x, y, side) = logoCentre(q, t)
+    let (x, y, side) = logoCenter(q, t)
     let beat = tFour + 0.1 + 0.4 * Turn[q].float
     let pop = 5 * flash(t, beat, 0.3)
     let s = side + pop
@@ -935,8 +935,8 @@ proc draw(t: Time) =
   shapeLine(t, "@[" & $Rows & ", " & $Cols & "]", tSet + 2.8, tSetEnd - 0.2)
   mandelbrot(t)
   caption(t, "water", "water: how much is in each cell", 436, muted, tSnow + 1.6, tLean + 0.1)
-  caption(t, "lean", "the same array, leaned: six neighbours", 436, ink, tLean + 0.5, tFlow - 0.4)
-  caption(t, "gives", "air gives " & short(given) & " to each neighbour", 436, ink, tFlow - 0.1, tFlow + 2.7)
+  caption(t, "lean", "the same array, leaned: six neighbors", 436, ink, tLean + 0.5, tFlow - 0.4)
+  caption(t, "gives", "air gives " & short(given) & " to each neighbor", 436, ink, tFlow - 0.1, tFlow + 2.7)
   caption(t, "keeps", "next to ice it stays: " & Damp & " + 3*" & short(given) & " = " & short(start + 3 * given), 462, gold, tFlow + 0.9, tFlow + 2.7)
   caption(t, "freezes", "at 1.00 water is ice", 436, ink, tFlow + 3.0, tGrow + 0.4)
   snowScene(t)

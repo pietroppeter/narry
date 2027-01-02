@@ -1,4 +1,4 @@
-## devlog: 26 Dec 2026 06:20 side.24 | Recognising a song, the way Shazam does | A few seconds of an old song, buried in noise, and a program that says which one it is. How Shazam does it, rebuilt with arrays: keep only the brightest points in the picture of a sound, and count how many pairs of them agree on where in the song we are.
+## devlog: 26 Dec 2026 06:20 side.24 | Recognizing a song, the way Shazam does | A few seconds of an old song, buried in noise, and a program that says which one it is. How Shazam does it, rebuilt with arrays: keep only the brightest points in the picture of a sound, and count how many pairs of them agree on where in the song we are.
 ## kind: side
 import std/[strutils, strformat, json, math]
 import nimib
@@ -113,12 +113,12 @@ nbFigure "**A number, read from its sound.** A row for each key pressed, 5 5 5 0
     all
   draw(round(sevenPitches(noisyCall) * 100.0) / 100.0, mark = strongest)
 
-nbInteractive("dial", dialPanel(Dialled(strength: newSeq[float](7))), """
+nbInteractive("dial", dialPanel(Dialed(strength: newSeq[float](7))), """
 **Dial.** Each key makes its sound when you press it, for 0.4 seconds. The program hears the key and the hiss together, and never sees which key it was: it listens to the first tenth of a second. A key it misread is shaded.
 """)
 
 nbText: &"""
-How much hiss does it take? We dialled 3,000 keys at each level. Up to three times as loud as the key, none is misread. At five times it is {percent(study["keysWrong"][5].getFloat)}, at ten times {percent(study["keysWrong"][8].getFloat)}.
+How much hiss does it take? We dialed 3,000 keys at each level. Up to three times as loud as the key, none is misread. At five times it is {percent(study["keysWrong"][5].getFloat)}, at ten times {percent(study["keysWrong"][8].getFloat)}.
 
 The hiss is spread over every pitch, and the key is in two. Looking only there leaves nearly all of the hiss out. **That is the trick for songs too: look where the music is strongest, and forget the rest.** But a song can have any pitch at any moment, and we do not know what to look for.
 
@@ -276,11 +276,11 @@ Twelve songs are few. For a real test we made up {study["songs"].getInt - songs.
 """
 
 nbSvg(curves(noises, @[
-    Curve(name: "8 seconds", y: rates("8"), at: 6, colour: "primary"),
-    Curve(name: "4", y: rates("4"), at: 5, colour: "secondary"),
-    Curve(name: "2", y: rates("2"), at: 3, colour: "success"),
-    Curve(name: "1", y: rates("1"), at: 0, colour: "neutral-7"),
-    Curve(name: "4, other songs", y: rates("crowd 4"), at: 2, colour: "secondary", dashed: true)],
+    Curve(name: "8 seconds", y: rates("8"), at: 6, color: "primary"),
+    Curve(name: "4", y: rates("4"), at: 5, color: "secondary"),
+    Curve(name: "2", y: rates("2"), at: 3, color: "success"),
+    Curve(name: "1", y: rates("1"), at: 0, color: "neutral-7"),
+    Curve(name: "4, other songs", y: rates("crowd 4"), at: 2, color: "secondary", dashed: true)],
     "How often the right song is named, by loudness of the noise and seconds heard", "how loud the noise is, beside the music", "songs named right"),
   "**How often the right song is named**, among 500. A solid line is a hiss, for clips of 8, 4, 2 and 1 seconds. The dashed line is four seconds with four other songs playing at the same time.")
 
@@ -311,7 +311,7 @@ The same twelve tunes were played again, each time changed a little, and clips o
 
 You would name every one of these. The program names only some of them, because it looks at something else than you do: not at the melody, but at exact pitches at exact moments. One per cent faster passes because the two stars of a pair, at most two seconds apart, move by less than a column of the picture. The other instrument passes because our player keeps perfect time, which no human does.
 
-Wang says it plainly: the method "is not expected to generalize to live recordings". And he found a use for that. Several artists were recognised by Shazam *in concert*. They "either have extremely accurate and reproducible timing (with millisecond precision), or are more plausibly lip synching".
+Wang says it plainly: the method "is not expected to generalize to live recordings". And he found a use for that. Several artists were recognized by Shazam *in concert*. They "either have extremely accurate and reproducible timing (with millisecond precision), or are more plausibly lip synching".
 
 ## Shazam's, and ours
 
@@ -350,7 +350,7 @@ The counts made by `study.nim` (noise, two songs at once, changed songs, songs n
 Nothing changes in `src/`, the code of the library.
 
 - **The functions for lists of things are enough for a search engine.** `nonzero`, `searchsorted`, `repeat` with counts, `uniqueCounts` and `isin` had not met in one program before. They fitted together as typed.
-- **The largest number of a neighbourhood is missing.** `largestAround` takes one `maximum` for each place it slides. SciPy has it as `maximum_filter`. One program is not enough to add it: it is written here for the next one that needs it.
+- **The largest number of a neighborhood is missing.** `largestAround` takes one `maximum` for each place it slides. SciPy has it as `maximum_filter`. One program is not enough to add it: it is written here for the next one that needs it.
 - **Running on a second backend showed a mistake again**, as it had for [A sound as a picture](../a-sound-as-a-picture/). A backend is the part of narry that stores the numbers and computes. `bkTape`, the tape, is one that records the operations and runs them when the numbers are read. In `largestAround`, `zeros` for the edge of the picture was made on the default backend, not on the picture's, and two arrays on different backends cannot be joined. `zeros(..., like = x)` makes it on the backend of `x`. In the other post it was `arange` that made its array on the default backend. The user guide warns of this, and a check on the tape is what finds it.
 
 This post is a side quest, one of the playful posts beside the main work. It took in another one of the list, *Which keys were pressed?*: that is the part about the telephone's keys.

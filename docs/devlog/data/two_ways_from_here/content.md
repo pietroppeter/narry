@@ -16,10 +16,10 @@ On 25 December 2026, after phase 2, either linear algebra or using the library c
 - In scikit-learn's own Python, 44 of 280 files call linear algebra or a Fourier transform. Nine names of the standard's `linalg` get nearly all the calls to it. The norm, `svd` and `eigh` are called most, `solve` less; `cross`, `eig` and `matrixPower` never. Ten names it calls are not in the standard, such as a triangular solve.
 - Of our 57 formulas, 55 run with NumPy's values.
 - One step of a logistic regression on 20,000 rows of 50 numbers takes 2.62 ms, against 1.00 ms for NumPy (lower is better).
-- Against the proposal: SciPy's L-BFGS-B, the optimiser of scikit-learn's regression, uses a small Cholesky decomposition. We can write a small one, or the textbook form without bounds.
+- Against the proposal: SciPy's L-BFGS-B, the optimizer of scikit-learn's regression, uses a small Cholesky decomposition. We can write a small one, or the textbook form without bounds.
 - Times as long as NumPy, on C (higher is worse): product of two 400 by 400 matrices 15, `uniqueValues` 11, `nonzero` 8.9, `abs` of a complex number 6.2, `exp` 5.5. `exp` and the matrix product are the real candidates for borrowed code.
 - What to borrow, the first dependency, waits for the profile of a real fit.
-- The plan, in four stretches: know what to compare with (how an optimiser stops, which piece of SciPy, stored answers); build the optimiser and the piece of SciPy; the regression and its profile; the milestone post with the list of what was missing.
+- The plan, in four stretches: know what to compare with (how an optimizer stops, which piece of SciPy, stored answers); build the optimizer and the piece of SciPy; the regression and its profile; the milestone post with the list of what was missing.
 - Linear algebra should then start with `svd` and `eigh`, and add a triangular solve and a least squares.
 - This phase is phase 3 and ends with M4; linear algebra is phase 4 and ends with M5.
 
@@ -27,7 +27,7 @@ On 25 December 2026, after phase 2, either linear algebra or using the library c
 
 - **To borrow**: to call fast code somebody else has written.
 - **BLAS**: a library of fast matrix products, such as OpenBLAS.
-- **L-BFGS-B**: SciPy's optimiser, which remembers its last few steps; B is for bounds.
+- **L-BFGS-B**: SciPy's optimizer, which remembers its last few steps; B is for bounds.
 - **Nimony**: the new Nim compiler.
 
 ## Not known

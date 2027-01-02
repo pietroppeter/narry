@@ -36,7 +36,7 @@ proc piece(first, last: string): string =
   "```nim\n" & gammaFile[start ..< gammaFile.find("\n", stop + 1)].dedent & "\n```\n"
 
 nbText: &"""
-A taxi takes 4 to start, 1.5 for each of the first ten kilometres, and 1.1 for each one after that. For one trip, anybody who has programmed for a week can write it. For an array of trips it was a small puzzle: a mask for the short trips, a mask for the long ones, two formulas, and a `where` to put them together.
+A taxi takes 4 to start, 1.5 for each of the first ten kilometers, and 1.1 for each one after that. For one trip, anybody who has programmed for a week can write it. For an array of trips it was a small puzzle: a mask for the short trips, a mask for the long ones, two formulas, and a `where` to put them together.
 
 Now it is the function for one trip, and a word in front. The word is `vectorize`, new in narry, an array library for Nim. The code is Nim, except where the page says Python:
 """
@@ -64,7 +64,7 @@ A function of arrays does one thing to all the numbers, then the next thing. Tha
 
 The *gamma function* is such a case. It is the factorial for numbers that are not whole, and most of statistics stands on it. Its *incomplete* form, `gammainc(a, x)`, says how much of the function's integral lies before `x`. If buses come at random, `gammainc(5, x)` is the chance that the fifth has come after a wait of `x` times the average gap between two.
 
-It is computed by adding smaller and smaller terms until they no longer matter. One number needs a few terms and its neighbour dozens. For one number, this is the sum, which is used when `x` is not above `a` or 1 (`epsHalf` is half the gap between 1 and the next float):
+It is computed by adding smaller and smaller terms until they no longer matter. One number needs a few terms and its neighbor dozens. For one number, this is the sum, which is used when `x` is not above `a` or 1 (`epsHalf` is half the gap between 1 and the next float):
 
 {piece("    var r = a", "    result = result * front")}
 With arrays, all the numbers wait for the slowest, and a mask, `going`, keeps count of who is not done:

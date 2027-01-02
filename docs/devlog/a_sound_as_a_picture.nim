@@ -107,8 +107,8 @@ nbHowMade """
 
 **2. The strengths.** `spectrogram`, explained further down, gives an array: a row for each piece, a column for each pitch.
 
-**3. From strengths to greys.** The strengths go from very weak to very strong, so a grey says how many times a strength must be doubled to reach the strongest. That is a logarithm on the whole array. When there are more pitches than fit, pairs of rows keep the stronger one. Then the
-array is turned, so that time runs to the right, and equal neighbours become one rectangle:
+**3. From strengths to grays.** The strengths go from very weak to very strong, so a gray says how many times a strength must be doubled to reach the strongest. That is a logarithm on the whole array. When there are more pitches than fit, pairs of rows keep the stronger one. Then the
+array is turned, so that time runs to the right, and equal neighbors become one rectangle:
 """ & codeOf("picture.nim", "levels", "picture") & """
 
 **4. The sound you hear** is the same array, written as a WAV file in memory and handed to the browser. The line over the picture asks the sound how far it is:
@@ -271,8 +271,8 @@ nbCode:
   echo round(strength[at] / strength[16] * 10000) / 10000
 
 nbText: """
-None at 2 and at 4, about a ninth at 3 and a twenty-fifth at 5. Your ear hears one note with a certain colour, and the
-colour is these lines. A flute and a violin that play the same note differ here.
+None at 2 and at 4, about a ninth at 3 and a twenty-fifth at 5. Your ear hears one note with a certain color, and the
+color is these lines. A flute and a violin that play the same note differ here.
 
 The thin vertical lines are the clicks where one note stops and the next begins.
 
@@ -304,7 +304,7 @@ So it filled the picture row by row, one pitch for all the time. Ours comes colu
 all the pitches. The array is the same.
 
 Before that, their colleagues had cut such results out as profiles and stacked them into solid models. The paper explains why shades of
-grey won: a model is "hardly a practical method for everyday needs", and is hard to show on a flat page.
+gray won: a model is "hardly a practical method for everyday needs", and is hard to show on a flat page.
 
 They too had to choose between sharp in time and sharp in pitch. The machine had two filters, 45 and 300 hertz wide, and the pictures of a wood thrush need both:
 the bird sings a steady note and a very fast trill at once, and the narrow filter blurs the trill almost completely.
@@ -373,11 +373,11 @@ We timed the transform of 125 pieces of {n} samples once, compiled to C ({machin
 """
 
 nbSvg(barChart(@[
-  Bar(name: "loops by hand, on two seqs of floats", value: loopsC, colour: 1),
-  Bar(name: "NumPy's own np.fft.fft", value: numpyOwn, colour: 0),
-  Bar(name: "all at once, typed in NumPy", value: numpyTogether, colour: 0),
-  Bar(name: "all at once, narry", value: togetherC, colour: 2),
-  Bar(name: "calling itself, narry", value: halvesC, colour: 2)],
+  Bar(name: "loops by hand, on two seqs of floats", value: loopsC, color: 1),
+  Bar(name: "NumPy's own np.fft.fft", value: numpyOwn, color: 0),
+  Bar(name: "all at once, typed in NumPy", value: numpyTogether, color: 0),
+  Bar(name: "all at once, narry", value: togetherC, color: 2),
+  Bar(name: "calling itself, narry", value: halvesC, color: 2)],
   "nanoseconds a number, 125 signals of 512, on C",
   "Bar chart: the Fourier transform by loops, by NumPy and by narry, in nanoseconds a number"),
   &"**One transform, five ways.** The definition does not fit: it takes {ns(definitionC)}. The version timed is {numpyName}.")
@@ -426,7 +426,7 @@ Nothing changes in `src/`. The lessons are filed in the [roadmap](../../roadmap/
 
 Two side quests are proposed:
 
-- **Which keys were pressed?** Each key of an old telephone plays two pitches at once. Make the sound of a number being dialled, bury
+- **Which keys were pressed?** Each key of an old telephone plays two pitches at once. Make the sound of a number being dialed, bury
   it in noise, and read the number back from the array.
 - **A picture as a sound.** The way back starts from any picture. Take a drawing as a spectrogram, make the sound that has it, and hear
   what a face sounds like.

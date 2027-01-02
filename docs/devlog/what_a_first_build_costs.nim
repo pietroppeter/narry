@@ -43,7 +43,7 @@ proc ours(fs: seq[CFile]): seq[CFile] =
     if f.name.startsWith("backends/cpu"): result.add f
 let big = measured["files before"]["backends/cpu"]
 proc level(name: string): string = s(big["levels"][name].getFloat)
-let vectoriser = big["levels"]["-O3"].getFloat - big["levels"]["-O3 -fno-tree-vectorize"].getFloat
+let vectorizer = big["levels"]["-O3"].getFloat - big["levels"]["-O3 -fno-tree-vectorize"].getFloat
 
 # ---- the bridge
 proc ns(way, name: string; n: int): float = bridge[way][name][$n].getFloat * float(n)
@@ -71,7 +71,7 @@ proc extra(way: string): string =
 nbNote(&"""
 - **The first `-d:release` build of a five line program took {s(first("before release"))} seconds, and takes {s(first("now release"))} now**, on four cores. The typical operation is as fast as before in C, and no answer changed. In a browser the loops did get slower. That was found and repaired the same evening, and the section *What the bridge costs* says why.
 - **One C file was the wait.** All the loops of the CPU backend, the part of narry that stores the arrays and computes with them, were in it. So one core worked for {s(big["seconds"].getFloat)} seconds while three had almost nothing to do. The loops are in nine files now.
-- **About {s(vectoriser)} of those seconds are the C compiler looking for loops that can do several numbers at a time.** They are well spent: with the C compiler set one level lower, nearly half of the operations are more than 15% slower.
+- **About {s(vectorizer)} of those seconds are the C compiler looking for loops that can do several numbers at a time.** They are well spent: with the C compiler set one level lower, nearly half of the operations are more than 15% slower.
 - **Only the first build costs this.** After an edit it is about two seconds, before ({s(edit("before release"))}) and now ({s(edit("now release"))}).
 - **The backend is also a static library**, of {mb(measured["library release"]["size"])} MB. A program linked to it builds in {s(first("linked release"))} seconds the first time, on Nim, and the same file serves Nimony, the new Nim compiler, and C.
 - **The bridge, the C interface between a program and the library, costs about {extra("linked")} billionths of a second a call**, and half of that is C's own way to hand out memory.
@@ -103,7 +103,7 @@ Nim does not write machine code. It reads your program and every module it impor
 
 So everything hangs on the C files of a first build, and on how they fit on the cores. Here they are, one bar for each file:
 """
-nbSvg(coresPicture(@[("Before: version 0.1.2", old), ("Now", fresh)]), "Purple is the CPU backend, grey is everything else. Each row is a core, and time goes to the right. **Before**, one file keeps one core busy and the other three wait. **Now** the four share the work.")
+nbSvg(coresPicture(@[("Before: version 0.1.2", old), ("Now", fresh)]), "Purple is the CPU backend, gray is everything else. Each row is a core, and time goes to the right. **Before**, one file keeps one core busy and the other three wait. **Now** the four share the work.")
 nbHowMade: """
 `measure.py` runs the C compiler on each file alone, with the command that Nim wrote for it, and keeps the seconds. The picture lays the files on four cores, the longest first, each on the core that is free first. Nim starts them in another order, so the
 real build is a little less tidy.
@@ -145,7 +145,7 @@ We gave gcc the old file again with less to do:
 | nothing (`-O0`, what a build without `-d:release` asks) | {level("-O0")} |
 
 A processor can add two, four or eight numbers with one instruction. To use it, the C compiler has to prove that the items of a loop do not depend on each other, then write the loop again, with a second version for the few items left over. It does so for hundreds of loops here, and that
-is about {s(vectoriser)} of the {s(big["seconds"].getFloat)} seconds.
+is about {s(vectorizer)} of the {s(big["seconds"].getFloat)} seconds.
 
 Could we ask for less? We timed the whole benchmark with the backend at `-O2`. On arrays of a thousand items {slowed} of {levels["-O3"].len} operations were more than 15% slower, and `sign` took {signSlower} times as long. A program is built a few times and its loops run for years, so the level stays.
 

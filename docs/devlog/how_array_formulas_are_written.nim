@@ -250,7 +250,7 @@ Mathematica and APL.
 ### How strong an operator is
 
 `x @ w + b` is a matrix product and then an addition, because `@` is stronger than `+`: it
-takes its neighbours first. Python decides the strength of each operator one by one. Nim
+takes its neighbors first. Python decides the strength of each operator one by one. Nim
 decides it from the operator's **first character**, for every operator a library defines
 (except one that ends as an assignment, `+=`, or as an arrow, `->`), and
 `@` is in one of the weakest groups, below `+`, below `==`, below `and`. This runs on the
@@ -378,7 +378,7 @@ them (in SciPy alone, `dot` is the more common):
 nbText: usageTable("names", [".T", "dot(...)", "safe_sparse_dot(...)", "vecdot(...)", "einsum(...)", "matmul(...)"], "spelling")
 
 nbText: &"""
-### `@` and its neighbours
+### `@` and its neighbors
 
 For each `@`, the script looked at what stands next to it in the text.
 """

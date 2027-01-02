@@ -28,7 +28,7 @@ proc widestStreet*(xy, kind: seq[float]): Street =
   for k in 0 ..< 36_000:
     let angle = float(k) / 100.0
     let (c, s) = (cos(degToRad(angle)), sin(degToRad(angle)))
-    var nearest = 1e9          # the first disc, going this way
+    var nearest = 1e9          # the first disk, going this way
     var farthest = -1e9        # the last square
     for i in 0 ..< kind.len:
       let along = xy[2 * i] * c + xy[2 * i + 1] * s

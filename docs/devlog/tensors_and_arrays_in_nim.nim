@@ -75,7 +75,7 @@ The numbers were counted by a script of ours on {collected["collected"].getStr},
 - **There is one array that everything stands on: [Arraymancer]({gh(am)})**, started by Mamy
   Ratsimbazafy in {am.year("first")}: {thousands(am.n("nimLines"))} lines of Nim,
   {thousands(am.n("commits"))} commits by {am.n("people")} people. The dataframe, the plots, the
-  numerical methods and the signal processing of SciNim, the GitHub organisation that is
+  numerical methods and the signal processing of SciNim, the GitHub organization that is
   home to many of these packages, all import its `Tensor[T]` (`T` is the type of the numbers, such as `float32`).
 - **It is alive, and quiet.** {amFirstYear} commits in its first year, {amLastYears} in the last
   two. Its last release is {am["lastTag"].getStr.split(' ')[0]}, of
@@ -133,7 +133,7 @@ block:
     "nimtorch": "PyTorch's ATen, generated bindings",
     "laser": "fast kernels: loops, SIMD, matrix product",
     "ggplotnim": "plots, on Datamancer",
-    "numericalnim": "integration, ODE, optimisation, on Arraymancer",
+    "numericalnim": "integration, ODE, optimization, on Arraymancer",
     "weave": "a multithreading runtime, by Arraymancer's author",
     "Datamancer": "dataframes, on Arraymancer",
     "nimfftw3": "FFTW, wrapped",
@@ -195,7 +195,7 @@ nbMermaid """flowchart TD
 """, "Who uses whom, from the `requires` lines of each package and its imports. manu, exprgrad and Platonic stand alone. Crucible and Ceramic are two other parts of Tattletale."
 
 nbText: &"""
-The picture has one centre. Jaremy Creechley, the author of Platonic, said it in 2023:
+The picture has one center. Jaremy Creechley, the author of Platonic, said it in 2023:
 "Currently most of SciNim is tied to ArrayMancer's `Tensor[T]` or sometimes just seq's making it
 harder to reuse code with say stand alone Cuda or other NN libraries"
 ([forum](https://forum.nim-lang.org/t/10223)). A function written for Arraymancer's tensor
@@ -497,7 +497,7 @@ under two names is counted once).
 - And the newest commits of Arraymancer, in autumn 2026, are a transformer and a small GPT by
   **Phil Wang** (lucidrains).
 
-[SciNim](https://github.com/SciNim) is the organisation where much of this lives, {repos.countIt(it["repo"].getStr.startsWith("SciNim/"))} of the {repos.len} repositories. It is not a
+[SciNim](https://github.com/SciNim) is the organization where much of this lives, {repos.countIt(it["repo"].getStr.startsWith("SciNim/"))} of the {repos.len} repositories. It is not a
 library: it is a home, so that a package survives its author changing jobs. Pietro's talk
 [Sailing Seas of Scientific Nim](https://pietroppeter.github.io/talk-sailing-seas-scientific-nim/),
 given in November 2026 at Compute! Paris 2026, the same conference where Mamy presented Tattletale, put the risk in
@@ -638,7 +638,7 @@ Arraymancer's function names to the standard's.
   Commits measure presence, not worth: answering questions and reviewing leave no commit.
 - Not read: the issue where Tensorcery's design was first discussed
   ([tattletale #111](https://github.com/mratsim/tattletale/issues/111)), Mamy's 2017 article on
-  Arraymancer, the page of SciNim's getting started and the conference programme. They were out
+  Arraymancer, the page of SciNim's getting started and the conference program. They were out
   of reach from where this was written; the design document and the forum say the same things
   first hand.
 - Not counted: SciNim's Discord and Matrix rooms, where much of the help happens; private use;
@@ -650,12 +650,12 @@ Arraymancer's function names to the standard's.
 nbFold "Every repository, as collected":
   block:
     type Row = object
-      repository, first, last, licence, release: string
+      repository, first, last, license, release: string
       commits, people, lines: int
     var rows: seq[Row]
     for r in repos:
       rows.add Row(repository: "[" & r["repo"].getStr & "](" & gh(r) & ")", first: r["first"].getStr,
-        last: r["last"].getStr, licence: r["licence"].getStr, release: r["lastTag"].getStr,
+        last: r["last"].getStr, license: r["license"].getStr, release: r["lastTag"].getStr,
         commits: r.n("commits"), people: r.n("people"), lines: r.n("nimLines"))
     let t = tabella(rows):
       fmtMarkdown "repository"

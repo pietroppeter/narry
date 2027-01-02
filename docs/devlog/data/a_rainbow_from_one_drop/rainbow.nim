@@ -1,19 +1,19 @@
 ## The rainbow of the post *A rainbow from one drop*, written with narry: where sunlight goes after one or two bounces inside a drop,
-## how much of it goes to each part of the sky, and in which colours. A drop is a ball of water, and `meet`, from the post *Rays
+## how much of it goes to each part of the sky, and in which colors. A drop is a ball of water, and `meet`, from the post *Rays
 ## through a glass ball*, bends the light. The same file runs on Nim, with `nim js` and on Nimony, on every backend, and in the figures.
 from std/math import cos, sin, sqrt, PI
 import narry
 import ../rays_through_a_glass_ball/tracer
-import colours
+import colors
 
 const degree* = PI / 180.0
 
-proc waterIndex*(nanometres: Array): Array {.raises: ArrayError.} =
+proc waterIndex*(nanometers: Array): Array {.raises: ArrayError.} =
   ## The refractive index of water at 20 degrees for each wavelength of light: the formula of the International Association for the
   ## Properties of Water and Steam (1997), with its temperature and its density filled in.
   let density = 0.9982071
   let warmth = 293.15 / 273.15
-  let l = (nanometres / 589.0) ^ 2
+  let l = (nanometers / 589.0) ^ 2
   let a = density * (0.244257733 + 0.00974634476 * density - 0.00373234996 * warmth + 0.000268678472 * warmth * l + 0.00158920570 / l +
     0.00245934259 / (l - 0.229202 * 0.229202) + 0.900704920 / (l - 5.432937 * 5.432937) - 0.0166626219 * density * density)
   sqrt((2.0 * a + 1.0) / (1.0 - a))
@@ -26,7 +26,7 @@ proc sunlight*(heights: Array): Rays {.raises: ArrayError.} =
   Rays(start: concat([nothing, heights, nothing - 3.0], axis = 0), way: concat([nothing, nothing, nothing + 1.0], axis = 0))
 
 proc evenly*(rays: int; like: Array): Array {.raises: ArrayError.} =
-  ## Heights for so many rays that stand for equal shares of the light: the drop is a disc for the sun, and a ring far from its middle is larger.
+  ## Heights for so many rays that stand for equal shares of the light: the drop is a disk for the sun, and a ring far from its middle is larger.
   expandDims(sqrt((arange(rays, like = like) + 0.5) / float(rays)), 0)
 
 proc fromShadow*(way: Array): Array {.raises: ArrayError.} =
@@ -52,11 +52,11 @@ proc share*(heights: Array; index: float; bounces: int): Array {.raises: ArrayEr
 
 # ---- The sky
 
-const sunRadius = 0.265         ## of the sun's disc in the sky, in degrees
+const sunRadius = 0.265         ## of the sun's disk in the sky, in degrees
 
 proc brightness*(places, light, edges: Array): Array {.raises: ArrayError.} =
   ## How bright the sky is between each edge and the next: the light that lands there, for each piece of sky. `places` are degrees, and
-  ## `light` what each ray brings. The sun is a disc, not a point, so every ray is spread over half a degree.
+  ## `light` what each ray brings. The sun is a disk, not a point, so every ray is spread over half a degree.
   let order = argsort(places)
   let total = cumulativeSum(take(light, order), includeInitial = true)      # all the light that lands before the first ray, the second, ...
   let sorted = take(places, order)
@@ -75,8 +75,8 @@ type Light* = enum
 const cells* = 1000                ## the table of the sky has a row for each tenth of a degree from the shadow of your head, up to 100 degrees
 
 proc skyTable*(ways: set[Light]; like: Array; rays = 3000; sameForAll = 0.0): Array {.raises: ArrayError.} =
-  ## The light that rain sends back: a row for each tenth of a degree, with its red, green and blue. For each colour of light, all the
-  ## rays are bent and counted. With `sameForAll`, water that bends every colour by that index.
+  ## The light that rain sends back: a row for each tenth of a degree, with its red, green and blue. For each color of light, all the
+  ## rays are bent and counted. With `sameForAll`, water that bends every color by that index.
   let heights = evenly(rays, like)
   let edges = arange(cells + 1, like = like) / 10.0
   let bends = toFloats(waterIndex(asarray(waves)))

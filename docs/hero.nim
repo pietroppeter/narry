@@ -15,7 +15,7 @@ const shows = {
   "cache": "A product of two tables, step by step, and which numbers the cache holds at each.",
   "crank": "The crystal grows as the crank turns.",
   "crystal": "The crystal grows from one tile.",
-  "digit": "A finger draws a 4, and the strokes take the colours of the answer.",
+  "digit": "A finger draws a 4, and the strokes take the colors of the answer.",
   "few": "One simple picture, then two, up to forty, added.",
   "flakes": "The sound of steps at -20 degrees, with the line that runs while it plays.",
   "formula": "The formula of a stone in water, which has the time in it.",
@@ -122,7 +122,7 @@ and stops when more than a tenth of the picture flashes more often than that.
 | Decision | Why |
 |---|---|
 | The page opens with things made with narry, mostly side quests | They show what the library can do before a word is read |
-| Light colours | The first version was all dark films |
+| Light colors | The first version was all dark films |
 | Squares in straight rows that move slowly, not a tilted wall | It takes less height, and the text below comes sooner |
 | A tap makes a square large and does not leave the page | A reader can look at several, and chooses where to go |
 | Only position, size and opacity change while a square grows | On a phone, any other change made the movement stumble |

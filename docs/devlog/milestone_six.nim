@@ -36,12 +36,12 @@ let waits = block:
   let line = readFile(here / "fits_on_a_mac.txt").splitLines.filterIt(it.startsWith("regression | 1000 | 32 | 8 | gpu float32 |"))[0]
   line.split(" | ")[7]
 
-proc learnt(file: string): seq[seq[string]] =
+proc learned(file: string): seq[seq[string]] =
   ## What `learn.nim` printed on a machine: a line for each table.
   for line in readFile(here / file).splitLines:
     if " | " in line: result.add line.split(" | ")
-proc farthest(file: string): float = max(learnt(file).mapIt(parseFloat(it[6])))
-for file in ["linux.txt", "mac.txt"]: doAssert learnt(file).len == 20 and farthest(file) < 1.0e-3
+proc farthest(file: string): float = max(learned(file).mapIt(parseFloat(it[6])))
+for file in ["linux.txt", "mac.txt"]: doAssert learned(file).len == 20 and farthest(file) < 1.0e-3
 
 nbNote(&"""
 - **The milestone is reached.** narry, an array library for Nim that follows NumPy, can now keep its arrays on a GPU. All of its tests pass there, on Linux and on a Mac, on every change. A logistic regression and a PCA learn there and give the answers they give on the processor. [You can run the proof on your own GPU](#the-proof-on-your-gpu).
@@ -63,11 +63,11 @@ A *logistic regression* learns to tell classes apart: this flower or that one, f
 let model = logisticRegression().fit(X.to(bkGpu), y.to(bkGpu))
 ```
 
-The regression learns in steps. In each, the GPU computes from all the rows how wrong the model is (the *loss*) and which way that goes down. The optimiser, which chooses the next coefficients from this, runs on the processor. So the rows stay on the GPU, and only a few numbers travel. [How a model learns](../a-model-that-learns-on-a-gpu/#how-a-model-learns) tells it in full.
+The regression learns in steps. In each, the GPU computes from all the rows how wrong the model is (the *loss*) and which way that goes down. The optimizer, which chooses the next coefficients from this, runs on the processor. So the rows stay on the GPU, and only a few numbers travel. [How a model learns](../a-model-that-learns-on-a-gpu/#how-a-model-learns) tells it in full.
 
 ## The proof, on your GPU
 
-The rows are the ones that scikit-learn learnt from when its answers were written down: nine tables for the regression, eleven for the PCA. The button sends each to your GPU, lets the model learn there and once more on the processor, both with `float32`, and shows how far apart the two answers are. One in a thousand is allowed.
+The rows are the ones that scikit-learn learned from when its answers were written down: nine tables for the regression, eleven for the PCA. The button sends each to your GPU, lets the model learn there and once more on the processor, both with `float32`, and shows how far apart the two answers are. One in a thousand is allowed.
 """
 
 nbInteractive("proof", "", "**Two models learn on your GPU.** *Steps* are the steps the regression took to the lowest point. The last column is the largest difference between the GPU's answer and the processor's, in thousandths of the largest number.")
@@ -77,7 +77,7 @@ nbHowMade """
 """ & codeOf("learn.nim", "learnRegression", "learnDirections")
 
 nbText: &"""
-On a Mac's GPU all {learnt("mac.txt").len} differences are within {farthest("mac.txt") * 1000:.2f} thousandths of the largest number. On Linux, where llvmpipe, a program of the Mesa project, plays the GPU on the processor, they are within {farthest("linux.txt") * 1000:.2f} thousandths too. The PCA of tables this small asks the GPU for little: the means, and for a tall table one product. The directions themselves are found by the processor, whatever the backend, so there is often no difference at all. The same program on C prints it: `sh tools/gpu.sh r docs/devlog/data/milestone_six/learn.nim`.
+On a Mac's GPU all {learned("mac.txt").len} differences are within {farthest("mac.txt") * 1000:.2f} thousandths of the largest number. On Linux, where llvmpipe, a program of the Mesa project, plays the GPU on the processor, they are within {farthest("linux.txt") * 1000:.2f} thousandths too. The PCA of tables this small asks the GPU for little: the means, and for a tall table one product. The directions themselves are found by the processor, whatever the backend, so there is often no difference at all. The same program on C prints it: `sh tools/gpu.sh r docs/devlog/data/milestone_six/learn.nim`.
 
 The tables of the proof are small, because they are there to be right and not fast. **The size from which a GPU pays** is another measurement, from the post [A model that learns on a GPU](../a-model-that-learns-on-a-gpu/), on GitHub's Mac, in milliseconds, so lower is faster:
 
@@ -111,7 +111,7 @@ block:
   let lines = {
     "plan-5": "The order: what would stop a GPU comes before the GPU.",
     "gpu-research": "What a GPU is, who sells and rents one, and how narry reaches it: through WebGPU, a standard made for browsers that ordinary programs can use too.",
-    "recording-remembers": "The backend that records operations, and computes when a number is read, now keeps what it has computed. So no program has to say *compute this now*. A step of an optimiser went from 12.6 ms to 0.12.",
+    "recording-remembers": "The backend that records operations, and computes when a number is read, now keeps what it has computed. So no program has to say *compute this now*. A step of an optimizer went from 12.6 ms to 0.12.",
     "no-64-bits": "What a backend does when it has no `float64`, tried on one that is not a GPU.",
     "float32-answers": "A GPU's own functions, such as `log`, are often too far from the right answer in `float32`. We wrote some thirty again, and those are near enough.",
     "wasm-backend-research": "Only the heavy loops of a page, the matrix product and the sort, are worth WebAssembly.",
@@ -166,7 +166,7 @@ A side quest is a post beside the steps that uses the library for something play
     t.add &"| [{q[\"title\"].getStr}](../{q[\"post\"].getStr}/) | {said[0][1]} |\n"
   t) & &"""
 
-Seven in an evening, side by side with the steps. They leant towards snow, because the announcement of narry will have a snow globe in it, and towards the ear and the finger more than the eye: sounds to listen to, and a globe to shake. Three more are being made while this is written: landscapes drawn with distances, the game of life on a GPU, and a rainbow from one drop.
+Seven in an evening, side by side with the steps. They leaned towards snow, because the announcement of narry will have a snow globe in it, and towards the ear and the finger more than the eye: sounds to listen to, and a globe to shake. Three more are being made while this is written: landscapes drawn with distances, the game of life on a GPU, and a rainbow from one drop.
 
 **The clean-up.** At the end of a phase we go through the list of side quests. {phase["waiting"].getInt} quests were waiting or under way when it began. Two joined another that asks nearly the same:
 
@@ -222,7 +222,7 @@ proc failedAt(step: string): int = ci["failed"].getElems.countIt(it["steps"].get
 nbText: &"""
 ## The checks
 
-CI, the checks that GitHub runs on every push, ran {ci["runs"].getInt} times in the phase. {ci["cancelled"].getInt} runs were cancelled by a newer push, and {ci["failed"].len} failed, all on pull requests. {failedAt("Tests with the GPU backend")} of them were the first GPU backend on the Mac. `main` never failed.
+CI, the checks that GitHub runs on every push, ran {ci["runs"].getInt} times in the phase. {ci["cancelled"].getInt} runs were canceled by a newer push, and {ci["failed"].len} failed, all on pull requests. {failedAt("Tests with the GPU backend")} of them were the first GPU backend on the Mac. `main` never failed.
 
 The median time of the first twenty runs and of the last twenty, in seconds:
 

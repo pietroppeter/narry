@@ -160,7 +160,7 @@
       "id": "maths-library",
       "area": "Standard library",
       "title": "Where `exp`, `ln`, `sin`, `cos` come from",
-      "nim2": "C's maths library on C, the JavaScript engine's `Math` with `nim js`.",
+      "nim2": "C's math library on C, the JavaScript engine's `Math` with `nim js`.",
       "nimony": "Its own, written in Nim (`lib/std/math/`).",
       "do": "Three libraries, so the last bit of these functions differs between the targets: of six inputs tried, `sin(2.5)` differs between Nim and Nimony, `cos(0.1)` on JavaScript. The referee compares them within a tolerance (decision 0009).",
       "checked": "here, at the pin, by the referee",
@@ -418,7 +418,7 @@
       "id": "js-big-functions",
       "area": "JavaScript",
       "title": "One procedure with every loop",
-      "nim2": "On C the size of a procedure does not matter. On JavaScript, V8 did not optimise a procedure of several thousand lines: adding two arrays took 108 ns per element, and 11 once each family of loops was a procedure of its own.",
+      "nim2": "On C the size of a procedure does not matter. On JavaScript, V8 did not optimize a procedure of several thousand lines: adding two arrays took 108 ns per element, and 11 once each family of loops was a procedure of its own.",
       "nimony": "Not measured on its JavaScript backend.",
       "do": "Keep a procedure that holds loops small: one family of dtypes per procedure.",
       "checked": "here, on Node 22 (V8), in the step The reference CPU backend (24 December 2026): `docs/devlog/data/the_reference_cpu_backend/measured.json`"

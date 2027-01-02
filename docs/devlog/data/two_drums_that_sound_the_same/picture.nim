@@ -1,4 +1,4 @@
-## Draws the drums as SVG: their triangles, the points of a small grid, and how they move. No colours here: classes, and
+## Draws the drums as SVG: their triangles, the points of a small grid, and how they move. No colors here: classes, and
 ## docs/theme.nim has their rules (`.drum`).
 import std/[strutils, math]
 import narry
@@ -103,7 +103,7 @@ func triangles*(a, b: Drum; names: openArray[string]; numbers = true): string =
   result = s.whole(result, names[0] & " and " & names[1] & ", made of triangles")
 
 func folding*(d: Drum): string =
-  ## How a drum is folded: its first triangle with a letter for each side, then a picture for each fold, with the new triangle in colour
+  ## How a drum is folded: its first triangle with a letter for each side, then a picture for each fold, with the new triangle in color
   ## and the side it was folded over drawn thick, and last the drum.
   let s = stage([d, d, d, d, d, d, d, d, d], 3)
   # the first triangle, large, and its sides
@@ -201,7 +201,7 @@ proc cut(p: Placed; inside: string): string =
   "<clipPath id=\"" & id & "\"><path d=\"" & p.outline & "\"/></clipPath><g clip-path=\"url(#" & id & ")\">" & inside & "</g>"
 
 proc moved*(p: Placed; heights: openArray[float]): string {.raises: ArrayError.} =
-  ## The drum with every tile the darker the farther it is from rest, in one colour above and in another below.
+  ## The drum with every tile the darker the farther it is from rest, in one color above and in another below.
   let (i, j) = (toInts(p.drum.i), toInts(p.drum.j))
   var most = 0.0
   for h in heights: most = max(most, abs(h))
@@ -217,7 +217,7 @@ proc moved*(p: Placed; heights: openArray[float]): string {.raises: ArrayError.}
   p.skin & p.cut(inside) & p.edge
 
 proc tiles*(p: Placed): string {.raises: ArrayError.} =
-  ## The drum at rest, with a tile for each point that a script can colour.
+  ## The drum at rest, with a tile for each point that a script can color.
   let (i, j) = (toInts(p.drum.i), toInts(p.drum.j))
   var inside = ""
   for n in 0 ..< i.len: inside.add "<path class=\"drum-tile\" d=\"" & p.tile(i[n], j[n]) & "\"/>"

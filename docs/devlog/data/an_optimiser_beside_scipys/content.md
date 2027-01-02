@@ -1,5 +1,5 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
-# An optimiser beside SciPy's
+# An optimizer beside SciPy's
 
 ```yaml
 did:
@@ -27,7 +27,7 @@ L-BFGS written with narry takes SciPy's steps: as many steps and as many looks, 
 
 ## Terms
 
-- Look: one place where the function is asked. Step: a move the optimiser accepts.
+- Look: one place where the function is asked. Step: a move the optimizer accepts.
 - Gradient: the array of the slopes.
 
 ## Not known
@@ -39,6 +39,6 @@ L-BFGS written with narry takes SciPy's steps: as many steps and as many looks, 
 ## Links
 
 - `no_number.json`, `other_methods.json`, `speed_*.txt`, `measure.sh`, here
-- [How an optimiser stops](https://pietroppeter.github.io/narry/devlog/how-an-optimiser-stops/), the method from scratch
+- [How an optimizer stops](https://pietroppeter.github.io/narry/devlog/how-an-optimiser-stops/), the method from scratch
 - Decisions 0069 and 0075
 - [SciPy's C code](https://github.com/scipy/scipy/blob/v1.18.1/scipy/optimize/src/lbfgsb.c), issue [6264](https://github.com/scipy/scipy/issues/6264)

@@ -48,7 +48,7 @@ It was not, and nothing is lost: each version of the roadmap is in git, with its
 """
 
 nbInteractive("replay", still(history), """
-**narry, from the first commit on.** A tile is a step of the roadmap, one well defined piece of work. It appears when somebody wrote it down, is half full while an agent, a conversation with Claude, works on it, and full when it is done. Its colour is the kind of step, such as purple for building, green for tools, blue for research and gold for a side quest, a playful project beside the plan. The small ones are the functions of the Array API standard, full once narry has them. Press a tile to read its name, or the number of a release to go there. The hours are UTC.
+**narry, from the first commit on.** A tile is a step of the roadmap, one well defined piece of work. It appears when somebody wrote it down, is half full while an agent, a conversation with Claude, works on it, and full when it is done. Its color is the kind of step, such as purple for building, green for tools, blue for research and gold for a side quest, a playful project beside the plan. The small ones are the functions of the Array API standard, full once narry has them. Press a tile to read its name, or the number of a release to go there. The hours are UTC.
 """)
 nbAppScript "data/the_build_up_replayed/replay.nim"
 

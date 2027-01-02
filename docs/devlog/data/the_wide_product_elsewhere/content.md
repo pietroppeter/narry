@@ -27,7 +27,7 @@ The matrix product in blocks, which uses the processor's wide registers, now wor
 ## Terms
 
 - Register: a place inside the processor where numbers must be to be computed with. A wide one holds several.
-- Kernel: the small loop at the centre of a product. It makes one tile, a small rectangle of the answer.
+- Kernel: the small loop at the center of a product. It makes one tile, a small rectangle of the answer.
 - Blocks: the whole way of making a product with copies of parts of the tables and a kernel.
 
 ## Not known

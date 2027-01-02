@@ -10,7 +10,7 @@
 ## - `nbCards what: nbCard(title, href, small, kind): ...`: a grid of cards; `nbPostCard` is the
 ##   card of a devlog post, `kindTag(kind)` the tag of its kind, `nbKinds` their legend
 ## - `nbKindFilter posts`: the kinds of post as tags to press, which show only the posts of one kind
-## - `nbPostDays posts`: the posts day by day, a tile each, with its number, in the colour of its kind
+## - `nbPostDays posts`: the posts day by day, a tile each, with its number, in the color of its kind
 ## - `nbChanges changes`: pull requests, a line each; `nbChangeSearch kinds` is the field and the row that sift them
 ## - `nbFold label: ...`: blocks folded away under a line to press
 ## - `nbHumanDecisions phase`: the decisions Pietro took in a phase, for the post that ends it
@@ -28,12 +28,12 @@
 ## - `nbPhases phases`: the phases of the roadmap, a sheet each, with a small tile for every step; pressed,
 ##   it unfolds the posts of the phase and the steps to do
 ## - `status(s)`: a status as Markdown-safe text for a table cell
-## - colour swatches: a small dot of the colour beside a CSS colour, written `#205ea6`
+## - color swatches: a small dot of the color beside a CSS color, written `#205ea6`
 ##   (or `rgb(...)`, `hsl(...)`...) as inline code in any Markdown of a page; in a tabelline
-##   table, `fmtSwatch(t, "column")`; `swatch(colour)` is the dot itself
+##   table, `fmtSwatch(t, "column")`; `swatch(color)` is the dot itself
 ## - Bubble Star's symbol in a sentence: `icon:bubble-star`, as inline code in any Markdown of a page
 ##
-## No HTML in a page, no CSS, no colours: what is needed twice becomes a block here, and its CSS
+## No HTML in a page, no CSS, no colors: what is needed twice becomes a block here, and its CSS
 ## goes in `theme.nim`, from the tokens. Code fences in Markdown are highlighted at build time
 ## (Nim, Python, C, shell, TOML, YAML, JSON and more).
 
@@ -58,35 +58,35 @@ func wholeNumber*(x: float): string =
   let r = x + (if x < 0: -0.5 else: 0.5)
   $int(r)
 
-# --------------------------------------------------------------------------------- colour swatches
+# --------------------------------------------------------------------------------- color swatches
 
-const colourFunctions = ["rgb(", "rgba(", "hsl(", "hsla(", "hwb(", "lab(", "lch(", "oklab(", "oklch(", "color("]
+const colorFunctions = ["rgb(", "rgba(", "hsl(", "hsla(", "hwb(", "lab(", "lch(", "oklab(", "oklch(", "color("]
 
-func isColour*(s: string): bool =
-  ## A CSS colour written out: `#fff`, `#1f1f1f`, `#1f1f1f80`, or a colour function of numbers
+func isColor*(s: string): bool =
+  ## A CSS color written out: `#fff`, `#1f1f1f`, `#1f1f1f80`, or a color function of numbers
   ## (`rgb(32 94 166)`, `oklch(...)`). Not a name, not `var(...)`: what a swatch can show for sure.
   if s.len in [4, 5, 7, 9] and s[0] == '#':
     return s.allCharsInSet({'#'} + HexDigits) and s.count('#') == 1
   let lower = s.toLowerAscii
-  for f in colourFunctions:
+  for f in colorFunctions:
     if lower.startsWith(f) and lower.endsWith(")") and lower.count('(') == 1 and
        lower[f.len ..< ^1].anyIt(it in Digits) and
        lower.allCharsInSet(Letters + Digits + {'(', ')', ' ', ',', '.', '%', '/', '-', '+'}):
       return true
 
-func swatch*(colour: string): string =
-  ## A small dot of `colour` (a colour `isColour` accepts), to put before the colour's text.
-  doAssert colour.isColour, "swatch: not a colour: " & colour
-  "<span class=\"swatch\" style=\"--swatch:" & esc(colour) & "\" aria-hidden=\"true\"></span>"
+func swatch*(color: string): string =
+  ## A small dot of `color` (a color `isColor` accepts), to put before the color's text.
+  doAssert color.isColor, "swatch: not a color: " & color
+  "<span class=\"swatch\" style=\"--swatch:" & esc(color) & "\" aria-hidden=\"true\"></span>"
 
 func withSwatches*(text: string): string =
-  ## Plain text with a swatch before each word that is a colour (`#fff #f58518`), escaped for HTML.
+  ## Plain text with a swatch before each word that is a color (`#fff #f58518`), escaped for HTML.
   for i, word in pairs(text.split(' ')):
     if i > 0: result.add ' '
-    result.add (if word.isColour: swatch(word) & esc(word) else: esc(word))
+    result.add (if word.isColor: swatch(word) & esc(word) else: esc(word))
 
 func swatchCodes(html: string): string =
-  ## Markdown's inline code that holds just a colour (`#205ea6`) gets its swatch, so a page
+  ## Markdown's inline code that holds just a color (`#205ea6`) gets its swatch, so a page
   ## never needs HTML or CSS to show one. `icon:bubble-star` becomes Bubble Star's symbol.
   var at = 0
   while true:
@@ -98,13 +98,13 @@ func swatchCodes(html: string): string =
     let inner = html[open + 6 ..< close]
     if inner == "icon:bubble-star": result.add """<span class="tool review inline" aria-hidden="true"></span>"""
     else:
-      if inner.isColour: result.add swatch(inner)
+      if inner.isColor: result.add swatch(inner)
       result.add html[open .. close + 6]
     at = close + 7
   result.add html[at .. ^1]
 
 proc fmtSwatch*(t: sink Tabella, columns: ColSel, rows = allRows()): Tabella =
-  ## A tabelline column whose text holds colours (one, or several apart by spaces) shows each with
+  ## A tabelline column whose text holds colors (one, or several apart by spaces) shows each with
   ## its swatch; other words are left as they are: `t.fmtSwatch("default")`.
   fmt(t, columns, proc (v: Value, ctx: RenderContext): string =
     (if ctx == rcHtml: withSwatches($v) else: $v), rows)
@@ -147,6 +147,17 @@ func headingsOf*(markdownText: string): seq[(int, string)] =
 func unescapeHtml(s: string): string =
   s.multiReplace(("&lt;", "<"), ("&gt;", ">"), ("&quot;", "\""), ("&#39;", "'"), ("&amp;", "&"))
 
+const spelledBefore = {"color": "colour", "gray": "grey", "neighbor": "neighbour", "learned": "learnt", "optimizer": "optimiser", "math": "maths", "license": "licence"}
+
+func formerId(id: string): string =
+  ## The address a section had before its title was in American spelling (decision 0151), or nothing: what linked it still finds it.
+  var words = id.split('-')
+  for word in words.mitems:
+    for (american, british) in spelledBefore:
+      if word == american or word == american & "s": word = british & word[american.len .. ^1]
+  result = words.join("-")
+  if result == id: result = ""
+
 func addHeadingIds(html: string, numbered = false): string =
   ## `<h2>Text</h2>` becomes `<h2 id="text">Text</h2>`, with a link to itself, which copies its own
   ## address when it is pressed (`bodyScript`), and its number on a `numbered` page: both drawn by CSS, so the heading's
@@ -167,7 +178,8 @@ func addHeadingIds(html: string, numbered = false): string =
       let id = slugify(unescapeHtml(stripInline(inner)))
       res.add result[i ..< a] & "<" & tag & (if numbered: " class=\"numbered\"" else: "") & " id=\"" & id & "\">" &
         (if numbered and tag == "h2": "<span class=\"num\"></span>" else: "") & inner &
-        "<a class=\"here\" href=\"#" & id & "\" aria-label=\"Copy the link to this section\" title=\"Copy the link to this section\"></a>" & close
+        "<a class=\"here\" href=\"#" & id & "\" aria-label=\"Copy the link to this section\" title=\"Copy the link to this section\"></a>" &
+        (if formerId(id).len > 0: "<span id=\"" & formerId(id) & "\"></span>" else: "") & close
       i = b + close.len
     res.add result[i .. ^1]
     result = res
@@ -273,7 +285,7 @@ template nbToc*(ttitle = "Contents", tnumbered = false, tfoldable = true, tfolde
 # ----------------------------------------------------------------------------------------- notes
 
 type NoteKind* = enum
-  ## What a note is about; its colour follows (`theme.nim`).
+  ## What a note is about; its color follows (`theme.nim`).
   nkPlain = "plain"        ## an aside
   nkInfo = "info"          ## information, a page to go to
   nkReference = "reference"  ## about the reference: what the Array API standard says, what NumPy does
@@ -319,7 +331,7 @@ newNbBlock(NbCard of NbContainer):
 
 func kindTag*(kind: string): string =
   ## The kind of a post or of a step (`research`, `plan`, `build`, `tooling`, `performance`, `prose`, `look`, `side`, `release`)
-  ## as a small tag: its word, and a tile in the colour of the kind. For a table cell or a
+  ## as a small tag: its word, and a tile in the color of the kind. For a table cell or a
   ## sentence, as `status`.
   &"""<span class="kind {kind}">{kind}</span>"""
 
@@ -337,7 +349,7 @@ func kindOf(code: string): string =
     if c == code: return k
 
 func refTag*(reference, kind: string): string =
-  ## The number of a post as a tag, `perf.3`, in the colour of its code. A post that changed kind
+  ## The number of a post as a tag, `perf.3`, in the color of its code. A post that changed kind
   ## keeps its number, so the tag of its kind follows. A post without a number has its kind alone.
   if reference.len == 0: return kindTag(kind)
   let numbered = kindOf(reference.split('.')[0])
@@ -358,7 +370,7 @@ newNbBlock(NbPostCard):
 
 template nbPostCard*(tpost: untyped, tfolder: string) =
   ## The card of a devlog post (a `Post`), inside `nbCards`: its number as a tag (`refTag`), its date, its
-  ## title as a link and its lede. The card's edge has the colour of the kind, and its number is
+  ## title as a link and its lede. The card's edge has the color of the kind, and its number is
   ## an anchor (`devlog/#side.16`). `tfolder` is the way from the page to the devlog, such as `"../devlog/"`.
   nb.add newNbPostCard(title = tpost.title, href = tfolder & tpost.slug & "/", reference = tpost.reference,
                        stamp = tpost.stamp, postKind = tpost.kind, lede = tpost.lede)
@@ -478,7 +490,7 @@ proc addSvg*(nb: var Nb, svg: string, caption = "", code = "") =
 
 template nbSvg*(tsvg: string, tcaption = "", tcode = "") =
   ## A drawing made by the page itself: SVG text written by code, shown inline with a caption in
-  ## Markdown. A drawing takes its colours from the tokens (`currentColor`, `var(--primary)`).
+  ## Markdown. A drawing takes its colors from the tokens (`currentColor`, `var(--primary)`).
   ## `tcode` is the Nim that drew it, shown under the figure and joined to it.
   nb.addSvg(tsvg, tcaption, tcode)
 
@@ -529,7 +541,7 @@ template nbFilm*(tfile, tlabel: string, tcaption = "", twide = 420, tloops = fal
   nb.addFilm(tfile, tlabel, tcaption, twide, tloops)
 
 proc siteDrawing*(options = drawOptions()): DrawOptions =
-  ## The options of a drawing of an array on this site: the pages have the colours, so the
+  ## The options of a drawing of an array on this site: the pages have the colors, so the
   ## drawing carries none of its own.
   result = options
   result.style = false
@@ -537,8 +549,8 @@ proc siteDrawing*(options = drawOptions()): DrawOptions =
 template nbFigure*(tcaption: string, code: bool, body: untyped) =
   ## A drawing with its caption and, joined under it, the code that drew it, as it is written in the page. `code = false` shows
   ## the drawing alone, for a page that is not about drawing. The code is Nim whose last line gives the SVG text of a drawing, such as
-  ## `draw(a, memory = true)`; the page takes the drawing's own colours away and gives it the
-  ## colours of the look (`withoutStyle`). A name in code that is shown is declared there, or in code the page
+  ## `draw(a, memory = true)`; the page takes the drawing's own colors away and gives it the
+  ## colors of the look (`withoutStyle`). A name in code that is shown is declared there, or in code the page
   ## shows: a reader cannot follow `draw(a)` without `a`, and the page does not build.
   let figureCode = if code: getCode(body) else: ""
   let unseen = hiddenNames(figureCode, readFile(nb.doc.thisFile.string))
@@ -625,10 +637,10 @@ template nbShown*(tcode, tprinted: string) =
   ## as `nbCode` does.
   nb.add newNbShown(code = tcode.strip, printed = tprinted.strip(leading = false))
 
-proc mathsHead(pageFile: string): string =
+proc mathHead(pageFile: string): string =
   ## What a page with formulas adds to its head: KaTeX, from `docs/assets/katex/` (nothing remote), and a few lines
   ## that draw each formula once the page is read. With `-d:singleFile`, all of it inlined, the fonts too.
-  const draw = """<script>document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll(".maths-tex").forEach(function(el){try{katex.render(el.getAttribute("data-tex"),el,{displayMode:true,throwOnError:false})}catch(e){}})})</script>"""
+  const draw = """<script>document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll(".math-tex").forEach(function(el){try{katex.render(el.getAttribute("data-tex"),el,{displayMode:true,throwOnError:false})}catch(e){}})})</script>"""
   let dir = assetsDir / "katex"
   when singleFile:
     var css = readFile(dir / "katex.min.css")
@@ -644,7 +656,7 @@ newNbBlock(NbMath):
   tex: string
   caption: string
   toHtml:
-    "<figure class=\"maths\"><div class=\"maths-tex\" data-tex=\"" & esc(blk.tex) & "\"><code>" & esc(blk.tex) & "</code></div>" &
+    "<figure class=\"math\"><div class=\"math-tex\" data-tex=\"" & esc(blk.tex) & "\"><code>" & esc(blk.tex) & "</code></div>" &
       (if blk.caption.len > 0: "<figcaption>" & inline(blk.caption) & "</figcaption>" else: "") & "</figure>"
 
 template nbMath*(ttex: string, tcaption = "") =
@@ -652,9 +664,9 @@ template nbMath*(ttex: string, tcaption = "") =
   ## assets (Pietro, 25 December 2026: nimib's `useLatex` takes KaTeX from another site). Without JavaScript the
   ## reader sees the LaTeX. `tcaption`, in Markdown, says what the letters are. The first formula of a page adds
   ## KaTeX to its head.
-  if nb.doc.context{"maths"}.isNil:
-    nb.doc.context["maths"] = %true
-    nb.doc.context["stylesheet"] = %(nb.doc.context["stylesheet"].getStr & "\n" & mathsHead(nb.doc.filename))
+  if nb.doc.context{"math"}.isNil:
+    nb.doc.context["math"] = %true
+    nb.doc.context["stylesheet"] = %(nb.doc.context["stylesheet"].getStr & "\n" & mathHead(nb.doc.filename))
   nb.add newNbMath(tex = ttex.strip, caption = tcaption)
 
 template nbAppScriptJs*(tjs: string) =
@@ -663,7 +675,7 @@ template nbAppScriptJs*(tjs: string) =
   nb.add newNbAppScript(js = tjs)
 
 template nbMermaid*(text: string, caption = "") =
-  ## A diagram drawn by nimaki from Mermaid text when the page is built, in the colours of the
+  ## A diagram drawn by nimaki from Mermaid text when the page is built, in the colors of the
   ## look (`.pele` in theme.nim), with its caption, and its text folded under it.
   let drawing = try: nimaki.render(text).svg
                 except CatchableError as e: raiseAssert "nbMermaid: nimaki cannot draw it: " & e.msg & "\n" & text
@@ -808,14 +820,14 @@ template nbVisitors*() =
 # as a small page in a frame, in light and in dark, whatever the page itself wears.
 
 func looksStyle(looks: openArray[LookCandidate]): string =
-  ## The classes that give an element a look's colours, shapes or fonts, and the faces of its
+  ## The classes that give an element a look's colors, shapes or fonts, and the faces of its
   ## fonts: the page that shows looks carries them itself, so it does not depend on the theme.
   result = "<style>\n"
   for (family, file, weight, style) in postFaces:
     result.add &"@font-face{{font-family:'{family}';src:url(FONTS/{file}) format('woff2');" &
       &"font-weight:{weight};font-style:{style};font-display:swap}}\n"
   for c in looks:
-    result.add &".colours-{c.id} {{ {c.coloursCss} }}\n.colours-{c.id}.dark {{ {c.coloursCss(dark = true)} }}\n"
+    result.add &".colors-{c.id} {{ {c.colorsCss} }}\n.colors-{c.id}.dark {{ {c.colorsCss(dark = true)} }}\n"
     result.add &".shapes-{c.id} {{ {c.shapesCss} }}\n.fonts-{c.id} {{ {c.fontsCss} }}\n"
   result.add "</style>"
 
@@ -831,7 +843,7 @@ template nbLooks*(looks: openArray[LookCandidate]) =
 
 func specimenPage(c: LookCandidate, mode: string): string =
   let nimCode = highlightNim("let a = arange(6).reshape(2, 3)\necho a.sum(axis = 0)  # [3, 5, 7]")
-  &"""<div class="specimen colours-{c.id} shapes-{c.id} fonts-{c.id}{(if mode == "dark": " dark" else: "")}">""" &
+  &"""<div class="specimen colors-{c.id} shapes-{c.id} fonts-{c.id}{(if mode == "dark": " dark" else: "")}">""" &
     &"""<div class="masthead"><span class="wordmark">{c.wordmark}{libraryName}</span>""" &
     &"""<span class="section">{esc(c.name)}</span><span class="cadence">{mode}</span></div>""" &
     "<h2>Two shapes become one</h2>" &
@@ -872,14 +884,14 @@ newNbBlock(NbFontSample):
       """<pre><code>a[1, 0:3] = [0.5, 1e-3, 100]  # Il1 O0 -> != </code></pre></div>"""
 
 template nbFontSample*(c: LookCandidate) =
-  ## The three typefaces of a look (headings, text, code) in the colours the page wears.
+  ## The three typefaces of a look (headings, text, code) in the colors the page wears.
   nb.add newNbFontSample(id = c.id, who = c.name & ": " & c.fontNames.join(", "))
 
 # ------------------------------------------------------------------------ the look, shown on its page
 
 type PaletteRow* = object
-  ## A colour of the look for `nbPalette`: its name in the rules (`primary` is `var(--primary)`), what it is for, and its value in each mode
-  ## as a CSS colour, such as `light.primary` of `theme.nim`.
+  ## A color of the look for `nbPalette`: its name in the rules (`primary` is `var(--primary)`), what it is for, and its value in each mode
+  ## as a CSS color, such as `light.primary` of `theme.nim`.
   name*, what*, light*, dark*: string
 
 newNbBlock(NbPalette):
@@ -896,7 +908,7 @@ newNbBlock(NbPalette):
     &"""<ul class="palette" style="{lookCss(theme.light).replace("--", "--light-")}{lookCss(theme.dark).replace("--", "--dark-")}">{items}</ul>"""
 
 template nbPalette*(trows: seq[PaletteRow]) =
-  ## Colours, a row each: the one of the light mode and the one of the dark mode side by side, whatever the page itself wears, the name and what
+  ## Colors, a row each: the one of the light mode and the one of the dark mode side by side, whatever the page itself wears, the name and what
   ## it is for. In a value, `var(--light-ink)` is the ink of the light mode and `var(--dark-ink)` the one of the dark.
   nb.add newNbPalette(rows = trows)
 
@@ -956,7 +968,7 @@ proc addPipeline*(nb: var Nb, stages: openArray[(string, Status)]) =
   nb.add newNbPipeline(stages = names, states = states)
 
 template nbPipeline*(tstages: openArray[(string, Status)]) =
-  ## The steps, in order, as tiles: grey (planned), glowing purple (started), malachite
+  ## The steps, in order, as tiles: gray (planned), glowing purple (started), malachite
   ## (done). `nbPipeline [("concepts", stStarted), ("creation", stPlanned)]`.
   nb.addPipeline(tstages)
 
@@ -976,7 +988,7 @@ template nbPipeline*(tstages: openArray[(string, Status, string)], label = "", k
 # ---------------------------------------------------------------------------------------- phases
 
 const postKinds* = ["research", "build", "side", "tooling", "performance", "prose", "look", "plan", "release"]
-  ## The order of every legend (Pietro, 1 January 2027): research and build first, whose colours are in the
+  ## The order of every legend (Pietro, 1 January 2027): research and build first, whose colors are in the
   ## logo, then side quests and tooling; plan and release last. `postCodes` and `kindMeanings` keep the same order.
   ## `side` is a side quest (the page Side quests has the guidelines)
 
@@ -1068,7 +1080,7 @@ newNbBlock(NbPhases):
     for kind in postKinds:
       if kind in met: legend.add &"""<li><i class="{kind} done"></i>{(if kind == "side": "side quest" else: kind)}</li>"""
     if waiting: legend.add """<li><i class="planned"></i>todo</li>"""
-    &"""<ul class="phase-kinds" aria-label="What the colours of the tiles mean">{legend}</ul>""" &
+    &"""<ul class="phase-kinds" aria-label="What the colors of the tiles mean">{legend}</ul>""" &
       &"""<ol class="phases" aria-label="The phases of the work and how far each is">{items}</ol>"""
 
 # -------------------------------------------------------------------------------- the band of the home page
@@ -1106,7 +1118,7 @@ template nbHero*(ttitle, tsub, thint: string, ttiles: seq[Tile]) =
 
 template nbPhases*(tphases: seq[PhaseTile], tdevlog = "devlog/") =
   ## The phases, a sheet each: its name, what it gives, the steps under way, and a mosaic with a
-  ## small tile for every step, in the colour of its kind (full when done, half full under way, an
+  ## small tile for every step, in the color of its kind (full when done, half full under way, an
   ## outline before), under a legend of the kinds. A sheet that `unfolds` shows its posts when pressed, a row
   ## each, which unfolds the post's lede and its link (`tdevlog` is the way to the devlog), then the steps and side quests that are not done, with what each will give, and `nbAppScript "phases_app.nim"` makes the
   ## tiles fly to their rows; any other sheet is a link. `nbPhases loadRoadmap().atAGlance("roadmap/", unfold = true)`.
@@ -1278,7 +1290,7 @@ proc addPostDays*(nb: var Nb, posts: seq[Post]) =
 
 template nbPostDays*(tposts: seq[Post]) =
   ## The posts as a timeline, for the devlog page: a row per day, the oldest first, and a tile per
-  ## post with its number, in the colour of its kind and a link to it. Days without a post are one line.
+  ## post with its number, in the color of its kind and a link to it. Days without a post are one line.
   nb.addPostDays(tposts)
 
 # ----------------------------------------------------------------------------- the pull requests

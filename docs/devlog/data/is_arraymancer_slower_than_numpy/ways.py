@@ -55,7 +55,7 @@ for version in ["1.17.3", "1.19.5", "1.21.6", "1.22.4", "1.25.2", "2.0.2"]:
     ways["numpy " + version] = ([str(built / f"np{version}" / "bin" / "python"), str(here / "older.py"), "NAME"], one | {"OPENBLAS_CORETYPE": "SkylakeX"})
 if asked.ways:
     ways = {name: way for name, way in ways.items() if name in asked.ways.split(",")}
-programs = "planets bell standardise chances clusters over orders life learn product solve pca spectrogram fit".split()
+programs = "planets bell standardize chances clusters over orders life learn product solve pca spectrogram fit".split()
 ours = ["numpy", "numpy four", "narry", "bridge", "bridge mended", "bridge four", "bridge mended four"]
 file = here / "ways.json"
 times = json.loads(file.read_text())["times"] if file.exists() else {}
@@ -71,7 +71,7 @@ for again in range(asked.passes):
             if program == "pca" and name[6:7].isdigit():
                 continue      # it needs a scikit-learn of the same year
             if program in ["spectrogram", "fit"] and name not in ours:
-                continue      # not written with Arraymancer alone: it has no Fourier transform, and `fit` is an optimiser
+                continue      # not written with Arraymancer alone: it has no Fourier transform, and `fit` is an optimizer
             ran = subprocess.run([program if word == "NAME" else word for word in command], cwd=root, env=os.environ | extra, capture_output=True, text=True)
             if ran.returncode != 0:
                 sys.exit(f"{name} {program}: {ran.stderr or ran.stdout}")

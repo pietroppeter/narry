@@ -7,7 +7,7 @@ import ../blocks
 import data/round_corners_and_an_orange_kind/pictures
 
 let here = docsDir / "devlog" / "data" / "round_corners_and_an_orange_kind"
-let colours = parseFile(here / "colours.json")
+let colors = parseFile(here / "colors.json")
 
 nbInit
 nb.usePost()
@@ -19,10 +19,10 @@ On 1 January 2027 Pietro, whose project narry is, said that the tile of the slid
 
 1. Small tiles have the corners of the tiles in narry's logo, and cards have corners of 6 pixels.
 2. On the roadmap, a reader can open a phase of the work to see its steps, and each tile moves to the row of its step. Some tiles had no row to move to, and now they have one.
-3. Work on the look is a kind of work of its own, with orange as its colour.
+3. Work on the look is a kind of work of its own, with orange as its color.
 4. Work on tools is lime. It was green before, and teal for an afternoon.
 
-The site is built with Nim, but nothing here uses narry's arrays: the library did not change. The colours and the distances were computed by a small Python program, shown at the end of the page.
+The site is built with Nim, but nothing here uses narry's arrays: the library did not change. The colors and the distances were computed by a small Python program, shown at the end of the page.
 
 ## Small tiles have the corners of the logo
 
@@ -61,7 +61,7 @@ Pietro also asked that the rule be written down, so that what is made later foll
 
 ## The tile that stayed behind
 
-On the home page and on the roadmap, a phase of the work is a card with a tile for each step. When a reader opens the card, each tile moves down to the row of its step, and only a pale copy stays at the top. In two of the phases some tiles stayed at the top in full colour. Pietro saw a green one. Green was then the colour of a step about a tool.
+On the home page and on the roadmap, a phase of the work is a card with a tile for each step. When a reader opens the card, each tile moves down to the row of its step, and only a pale copy stays at the top. In two of the phases some tiles stayed at the top in full color. Pietro saw a green one. Green was then the color of a step about a tool.
 
 The cause was that a finished step had a row only under its post. Five steps had made a page of this site and no post, such as the page [Effort](../../effort/), so their tiles had no row to move to. In `docs/data/roadmap.json` these steps now say which page they made, and each has a row that links its page. A sixth step shares its post with a step of another phase, and the post was listed in only one of the two. It is now listed in both.
 
@@ -79,38 +79,38 @@ To check this, a program in the browser Chromium, at the width of a phone, opene
 
 ## The look is a kind of work, in orange
 
-Every post and every step has a kind, such as research or performance, and each kind has a colour. A square on the roadmap has the colour of its step's kind: it is full when the step is done, half full while it is under way, and only an outline before. Work on how the pages look was filed under *tooling*, beside the programs that test narry and build its site. Pietro said that it is not really tooling, and should be a type of activity of its own. Earlier that day he had made the same choice for [work on how things are told](../every-post-clear-to-read/), such as the titles and the sentences of the posts. That became the kind *prose*, in pink.
+Every post and every step has a kind, such as research or performance, and each kind has a color. A square on the roadmap has the color of its step's kind: it is full when the step is done, half full while it is under way, and only an outline before. Work on how the pages look was filed under *tooling*, beside the programs that test narry and build its site. Pietro said that it is not really tooling, and should be a type of activity of its own. Earlier that day he had made the same choice for [work on how things are told](../every-post-clear-to-read/), such as the titles and the sentences of the posts. That became the kind *prose*, in pink.
 
-A reader has to be able to tell the new colour from the others in a square of 13 pixels. We tried four, on the light and on the dark version of the site:
+A reader has to be able to tell the new color from the others in a square of 13 pixels. We tried four, on the light and on the dark version of the site:
 """
 
-nbSvg(kindsPicture(colours), "**Four colours tried among the kinds.** In each row the new colour is in the third, sixth, ninth and twelfth square. The other squares are plan, research, build twice, tooling, performance, prose, side quest, research and tooling, which was still green.")
+nbSvg(kindsPicture(colors), "**Four colors tried among the kinds.** In each row the new color is in the third, sixth, ninth and twelfth square. The other squares are plan, research, build twice, tooling, performance, prose, side quest, research and tooling, which was still green.")
 
 nbHowMade """
-The colours of the kinds are those of the site on that day, in its light and in its dark version, read from `colours.json`. The grey of *plan* is a close guess there, and the kind *release* is left out. The new colour takes four places in a row of fourteen squares.
+The colors of the kinds are those of the site on that day, in its light and in its dark version, read from `colors.json`. The gray of *plan* is a close guess there, and the kind *release* is left out. The new color takes four places in a row of fourteen squares.
 
 """ & codeOf("pictures.nim", "kindsPicture")
 
 type Row = object
-  colour, light, dark: string
+  color, light, dark: string
 var rows: seq[Row]
-for name, _ in colours["light"]["tried"]:
+for name, _ in colors["light"]["tried"]:
   func said(c: JsonNode): string = c["nearest"].getStr & ", " & formatFloat(c["distance"].getFloat, ffDecimal, 2)
-  rows.add Row(colour: name, light: said(colours["light"]["tried"][name]), dark: said(colours["dark"]["tried"][name]))
+  rows.add Row(color: name, light: said(colors["light"]["tried"][name]), dark: said(colors["dark"]["tried"][name]))
 
 nbText: """
-We also measured how far each of the four colours is from the colour of the kind most like it, which the table calls the nearest kind. The distance is taken in OKLab, a way to write colours as three numbers so that equal distances look about equally large. Zero is the same colour, and 1 is the distance from black to white, so a larger number is better:
+We also measured how far each of the four colors is from the color of the kind most like it, which the table calls the nearest kind. The distance is taken in OKLab, a way to write colors as three numbers so that equal distances look about equally large. Zero is the same color, and 1 is the distance from black to white, so a larger number is better:
 """
 
-let t = tabella(rows, rownameCol = "colour"):
+let t = tabella(rows, rownameCol = "color"):
   colsLabel {"light": "nearest kind, light page", "dark": "nearest kind, dark page"}
   optCssTheme()
 nbTable t
 
 nbText: &"""
-Teal is very close to the green of tooling on a dark page, so we left it out. Indigo and red are farther from their neighbours than orange is, on a light page. We chose against them by eye: indigo lies between the blue of research and the purple of build, so it looked like one of the two, and a red square looks like something that failed. We proposed orange, and Pietro said yes.
+Teal is very close to the green of tooling on a dark page, so we left it out. Indigo and red are farther from their neighbors than orange is, on a light page. We chose against them by eye: indigo lies between the blue of research and the purple of build, so it looked like one of the two, and a red square looks like something that failed. We proposed orange, and Pietro said yes.
 
-For a reader whose eyes cannot see green, orange is {formatFloat(colours["light"]["tried"]["orange"]["distance without green"].getFloat, ffDecimal, 2)} from its nearest kind on a light page and {formatFloat(colours["dark"]["tried"]["orange"]["distance without green"].getFloat, ffDecimal, 2)} on a dark one; the next section says how that is measured.
+For a reader whose eyes cannot see green, orange is {formatFloat(colors["light"]["tried"]["orange"]["distance without green"].getFloat, ffDecimal, 2)} from its nearest kind on a light page and {formatFloat(colors["dark"]["tried"]["orange"]["distance without green"].getFloat, ffDecimal, 2)} on a dark one; the next section says how that is measured.
 
 Three older posts about the look moved to the new kind. The number of a post starts with a short name of its kind, so their numbers changed too:
 
@@ -120,44 +120,44 @@ Three older posts about the look moved to the new kind. The number of a post sta
 | [One slider for every figure](../one-slider-for-every-figure/) | tool.18 | look.2 |
 | [A square for every side quest](../a-square-for-every-side-quest/) | tool.20 | look.3 |
 
-Their web addresses did not change. A post's number is not supposed to change, because other texts may name it. So this exception is recorded in [decision 0144](../../decisions/#0144-the-look-is-a-kind-of-work-in-orange), one of the numbered records of what was decided and why, which also says that there should be no further kind with a colour of its own: there is hardly a colour left that can be told from the others at that size.
+Their web addresses did not change. A post's number is not supposed to change, because other texts may name it. So this exception is recorded in [decision 0144](../../decisions/#0144-the-look-is-a-kind-of-work-in-orange), one of the numbered records of what was decided and why, which also says that there should be no further kind with a color of its own: there is hardly a color left that can be told from the others at that size.
 
 ## Tools are lime, and green means done
 
-The teal that we had not chosen for the look seemed to have a use. Pietro suggested it for *tooling*, which was green until then. Green and red are the usual colours of success and failure, and on this site green also marks what is done and what was verified. So a green square on the roadmap could be read as a success, when it only said that the step was about a tool.
+The teal that we had not chosen for the look seemed to have a use. Pietro suggested it for *tooling*, which was green until then. Green and red are the usual colors of success and failure, and on this site green also marks what is done and what was verified. So a green square on the roadmap could be read as a success, when it only said that the step was about a tool.
 """
 
-nbSvg(toolsPicture(colours), "**Tooling in green, as it was, in teal, as it was for an afternoon, and in lime, as it is.** Tooling is the third, fifth, seventh, tenth, thirteenth and last square. The orange square is the new kind, *look*.")
+nbSvg(toolsPicture(colors), "**Tooling in green, as it was, in teal, as it was for an afternoon, and in lime, as it is.** Tooling is the third, fifth, seventh, tenth, thirteenth and last square. The orange square is the new kind, *look*.")
 
 nbHowMade """
-Fourteen squares, as in the picture before, but of other kinds and in another order, with the colours of `colours.json`. Six of them are tooling. Between the three rows of a page, light or dark, only the colour of tooling changes.
+Fourteen squares, as in the picture before, but of other kinds and in another order, with the colors of `colors.json`. Six of them are tooling. Between the three rows of a page, light or dark, only the color of tooling changes.
 
 """ & codeOf("pictures.nim", "toolsPicture")
 
 type ToolRow = object
-  colour, everybody, without: string
+  color, everybody, without: string
 var toolRows: seq[ToolRow]
 for mode in ["light", "dark"]:
-  for name, c in colours[mode]["tools"]:
-    toolRows.add ToolRow(colour: name & ", " & mode & " page",
+  for name, c in colors[mode]["tools"]:
+    toolRows.add ToolRow(color: name & ", " & mode & " page",
       everybody: c["nearest"].getStr & ", " & formatFloat(c["distance"].getFloat, ffDecimal, 2),
       without: c["nearest without green"].getStr & ", " & formatFloat(c["distance without green"].getFloat, ffDecimal, 2))
 
 nbText: """
-Before the change we measured the distance to the nearest kind once more, for green and for teal. The table also has lime, which came later. Then we measured it with the colours as somebody sees them whose eyes lack the cones for green, one of the three kinds of cell with which an eye sees colour. This is a form of colour blindness, and a published formula, named under *Sources*, gives those colours. Again, a larger number is better:
+Before the change we measured the distance to the nearest kind once more, for green and for teal. The table also has lime, which came later. Then we measured it with the colors as somebody sees them whose eyes lack the cones for green, one of the three kinds of cell with which an eye sees color. This is a form of color blindness, and a published formula, named under *Sources*, gives those colors. Again, a larger number is better:
 """
 
-let t2 = tabella(toolRows, rownameCol = "colour"):
+let t2 = tabella(toolRows, rownameCol = "color"):
   colsLabel {"everybody": "nearest kind", "without": "nearest kind, without the cones for green"}
   optCssTheme()
 nbTable t2
 
 nbText: """
-On a dark page the green of tooling and the brown of performance were almost the same colour for such a reader, and teal is farther from its nearest kind. The cost was that, for everybody else, teal on a dark page is a little closer to the blue of research than green. The teal for dark pages was brighter than the one we had tried for the look, to keep it farther from that blue. We thought that this was enough, and teal went online.
+On a dark page the green of tooling and the brown of performance were almost the same color for such a reader, and teal is farther from its nearest kind. The cost was that, for everybody else, teal on a dark page is a little closer to the blue of research than green. The teal for dark pages was brighter than the one we had tried for the look, to keep it farther from that blue. We thought that this was enough, and teal went online.
 
-It was not enough. In the evening Pietro wrote that teal is too easy to confuse with the blue of research. The distances had hardly warned us: on a light page they even said that teal is farther from its nearest kind than green. They compare two colours side by side, and a reader of the roadmap sees small squares of many colours, and has to remember which blue is which. That last sentence is our guess at the reason.
+It was not enough. In the evening Pietro wrote that teal is too easy to confuse with the blue of research. The distances had hardly warned us: on a light page they even said that teal is farther from its nearest kind than green. They compare two colors side by side, and a reader of the roadmap sees small squares of many colors, and has to remember which blue is which. That last sentence is our guess at the reason.
 
-Pietro first asked for green again, then for a colour that would complete the ones we have. Around the circle of hues, the kinds leave two wide gaps. One is between the gold of side quests and green, where lime is. The other is between the blue of research and the purple of build, where indigo is. This time we coloured the whole roadmap, in light and in dark, with green, lime, indigo and a dark brown, and Pietro chose lime. Green is now only for what is done or right.
+Pietro first asked for green again, then for a color that would complete the ones we have. Around the circle of hues, the kinds leave two wide gaps. One is between the gold of side quests and green, where lime is. The other is between the blue of research and the purple of build, where indigo is. This time we colored the whole roadmap, in light and in dark, with green, lime, indigo and a dark brown, and Pietro chose lime. Green is now only for what is done or right.
 
 Lime has a weakness that the table shows. For a reader without the cones for green it is almost the orange of look on a light page, and almost the gold of side quests on a dark one. Green was no better. Such a reader has the words: the tag of a post and the row of a step say their kind. [Decision 0148](../../decisions/#0148-posts-and-steps-about-tools-are-lime) records the choice.
 
@@ -166,7 +166,7 @@ Lime has a weakness that the table shows. For a reader without the cones for gre
 - A new part of the site takes its corners from `--dot` when it is a small tile, and from `--sheet` when it is larger. The rule is in `AGENTS.md`, the instructions for the AI agents that work on narry.
 - A step that ends with a page and no post says in `roadmap.json` which page it made.
 - Green says only that something is done or right.
-- A new colour for a kind is looked at on the whole roadmap, and not only measured.
+- A new color for a kind is looked at on the whole roadmap, and not only measured.
 - A small change to the look still needs no post. Several that belong together get one, of the kind *look*.
 - We have not tried the new corners in Safari, nor on a real phone.
 
@@ -174,7 +174,7 @@ Lime has a weakness that the table shows. For a reader without the cones for gre
 
 - [The look](../../look/), and [`docs/theme.nim`](https://github.com/pietroppeter/narry/blob/main/docs/theme.nim), which holds every rule of the style.
 - Björn Ottosson, [A perceptual color space for image processing](https://bottosson.github.io/posts/oklab/), for OKLab and its formulas.
-- Gustavo Machado, Manuel Oliveira and Leandro Fernandes, *A Physiologically-based Model for Simulation of Color Vision Deficiency*, 2009, for the colours without the cones for green. We did not read the paper: its numbers are as in the Python library [colour](https://github.com/colour-science/colour/blob/develop/colour/blindness/datasets/machado2010.py).
+- Gustavo Machado, Manuel Oliveira and Leandro Fernandes, *A Physiologically-based Model for Simulation of Color Vision Deficiency*, 2009, for the colors without the cones for green. We did not read the paper: its numbers are as in the Python library [colour](https://github.com/colour-science/colour/blob/develop/colour/blindness/datasets/machado2010.py).
 """
 
 nbSave

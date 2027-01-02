@@ -332,7 +332,7 @@ An axis that is summed over is *folded* here: its items become one. There are fo
    place in the shape. So a transposed table is summed along its memory, not along its rows.
    An axis of length 1 counts as a stride of zero, and an axis with a negative stride is added
    in the order of the view, so from its last place in memory to its first.
-2. **Neighbouring axes that continue each other become one.** If the end of one row is where
+2. **Neighboring axes that continue each other become one.** If the end of one row is where
    the next begins, two axes are one longer run. A whole block of memory is one run, added in
    pairs from end to end.
 3. **When the innermost run is folded whole, it is added in pairs**, and the runs' sums are
@@ -429,7 +429,7 @@ nbText: """
 - **A NaN sorts last**, also when the order is descending. Sorting is a merge sort written
   in Nim, always stable, so `argsort` of equal numbers keeps their order; descending keeps
   it too, as NumPy does.
-- **`round` rounds a half to the even neighbour**, as Python does, and not away from zero as
+- **`round` rounds a half to the even neighbor**, as Python does, and not away from zero as
   Nim's `round` does.
 - **The sum of small integers is an `int64`** (or a `uint64`), so it does not wrap; the mean
   of integers is a `float64`.

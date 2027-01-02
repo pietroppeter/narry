@@ -61,20 +61,20 @@ the answer for a table `A` with a row for each measurement and a column for each
 
 | Who, when | What for | The side quest |
 | --- | --- | --- |
-| Gauss, 1801 | Piazzi followed the new planet Ceres for six weeks, then lost it behind the sun. Gauss said where it would come out, and it did. He published the method in 1809; Legendre had printed it in 1805, and the two quarrelled. | *{quest["side-lost-planet"].title}* |
+| Gauss, 1801 | Piazzi followed the new planet Ceres for six weeks, then lost it behind the sun. Gauss said where it would come out, and it did. He published the method in 1809; Legendre had printed it in 1805, and the two quarreled. | *{quest["side-lost-planet"].title}* |
 | Schönemann, 1966; Kabsch, 1976 | The turn that lays one shape on another best is three lines with a singular value decomposition. Psychologists compared tests with it; chemists lay molecules on each other with it. | *{quest["side-snap-back"].title}* |
 | Kaczmarz, 1937; Hounsfield, 1971 | A scanner sees sums along lines. Each sum is an equation. Kaczmarz's way of solving many equations, one equation at a time, was found again in 1970 for pictures, and a similar method ran in the first scanner. | *{quest["side-shadows"].title}* (pool) |
 | Kalman, 1960; Schmidt | The best guess of where something is, from a model and an instrument that are both a little wrong. Stanley Schmidt at NASA Ames made it the navigation of Apollo. | *{quest["side-follow-the-finger"].title}* (pool) |
 
 ## What vibrates
 
-**The idea.** A thing that can shake has a few ways to shake in which every part moves in step. They are the eigenvectors of a table that says how each point pulls on its neighbours, and
+**The idea.** A thing that can shake has a few ways to shake in which every part moves in step. They are the eigenvectors of a table that says how each point pulls on its neighbors, and
 the square roots of the eigenvalues are the pitches. `eigh` finds both.
 
 Why: the table times the positions of the points gives the force that pulls each point back. An *eigenvector* is a set of positions that the table only multiplies by a number, its *eigenvalue*. So each point is pulled back in proportion to how far it
 moved, all by the same factor, and they swing together. A stronger pull swings faster, and as for a weight on a spring, the pitch grows with the square root of the pull.
 
-Here is a square skin, held at its edge, cut in 14 by 14 points. Each point is pulled back by four neighbours. `eigh` gives the eigenvalues from the lowest, and `[0 .. 7]` takes the first eight pitches:
+Here is a square skin, held at its edge, cut in 14 by 14 points. Each point is pulled back by four neighbors. `eigh` gives the eigenvalues from the lowest, and `[0 .. 7]` takes the first eight pitches:
 """
 
 nbCode:
@@ -126,7 +126,7 @@ Pitches come in pairs here (the second and the third are the same), because a sq
 | --- | --- | --- |
 | Chladni, 1787; Germain, 1816; Ritz, 1909 | Chladni bowed plates strewn with sand and drew the figures. Napoleon's academy offered a prize for the mathematics; Sophie Germain's third entry won it. Ritz computed the figures of a square plate, within a few percent of today's. | *{quest["side-sand-on-a-plate"].title}* |
 | Kac, 1966; Gordon, Webb and Wolpert, 1992 | "Can one hear the shape of a drum?" No: two shapes of seven triangles each have all their pitches in common. The area and the length of the edge can be heard. | *{quest["side-two-drums"].title}* |
-| Fiedler, 1973; Hall, 1970 | A network vibrates too. Imagine that its links pull as the neighbours in the skin do. Its slowest way to shake says where it is weakest, so where to cut it. Two of its ways to shake draw it: how far a point moves in one is its place from left to right, and in the other its height. | *{quest["side-cut-in-two"].title}* (pool) |
+| Fiedler, 1973; Hall, 1970 | A network vibrates too. Imagine that its links pull as the neighbors in the skin do. Its slowest way to shake says where it is weakest, so where to cut it. Two of its ways to shake draw it: how far a point moves in one is its place from left to right, and in the other its height. | *{quest["side-cut-in-two"].title}* (pool) |
 | Wigner, 1950s; Ginibre, 1965 | The levels of a heavy nucleus were out of reach, so Wigner asked what the eigenvalues of a random table look like. The eigenvalues of different random tables are spread alike, whatever the dice. | *{quest["side-random-tables"].title}* (pool) |
 
 ## What settles
@@ -178,7 +178,7 @@ The plan already had a quest on it, *{quest["side-few-numbers"].title}*.
 | Who, when | What for | The side quest |
 | --- | --- | --- |
 | Deerwester, Dumais and others, 1990 | A table of words by documents, kept in about 100 parts, puts texts on the same subject near each other, also when they share few words. | *{quest["side-map-of-the-posts"].title}* (pool) |
-| Anderson and Feil, 1998 | Not a decomposition, a system of equations. In the toy Lights Out, pressing one of 25 lights flips it and its neighbours. Which presses put them all out is 25 equations where 1 + 1 is 0 (two presses undo each other), and only one start in four has an answer. | *{quest["side-lights-out"].title}* |
+| Anderson and Feil, 1998 | Not a decomposition, a system of equations. In the toy Lights Out, pressing one of 25 lights flips it and its neighbors. Which presses put them all out is 25 equations where 1 + 1 is 0 (two presses undo each other), and only one start in four has an answer. | *{quest["side-lights-out"].title}* |
 
 ## A sum of waves
 
@@ -188,8 +188,8 @@ takes to read the numbers. The library does not have it yet: it is the step [Fou
 | Who, when | What for | The side quest |
 | --- | --- | --- |
 | Ptolemy; Fourier, 1807 | Circles riding on circles drew the planets, and can draw anything. | *{quest["side-circles-that-draw"].title}* |
-| Kelvin, 1870s; Doodson, 1944 | The tide of a harbour is a few waves with known periods. Machines of wheels and wire added them up, and gave the tables for the landing in Normandy. | *{quest["side-tides"].title}* |
-| Gosling and Franklin, 1952 | An X-ray picture of a crystal or a fibre shows how strong each wave is in what the rays crossed, and not where each wave starts. Photo 51, their picture of DNA, shows an X, which is what the waves of a helix make. | *{quest["side-helix-x"].title}* |
+| Kelvin, 1870s; Doodson, 1944 | The tide of a harbor is a few waves with known periods. Machines of wheels and wire added them up, and gave the tables for the landing in Normandy. | *{quest["side-tides"].title}* |
+| Gosling and Franklin, 1952 | An X-ray picture of a crystal or a fiber shows how strong each wave is in what the rays crossed, and not where each wave starts. Photo 51, their picture of DNA, shows an X, which is what the waves of a helix make. | *{quest["side-helix-x"].title}* |
 | Ahmed, Natarajan and Rao, 1974 | Every JPEG is cut in squares of 8 by 8, each written as a sum of waves of cosines. | *{quest["side-eight-by-eight"].title}* |
 | Oppenheim and Lim, 1981 | Give the waves of one picture the starting places of the waves of another, and the other picture comes back. | *{quest["side-whose-picture"].title}* |
 | Schönhage and Strassen, 1971; Harvey and van der Hoeven, 2019 | Multiplying as at school takes a step for every pair of digits. After a transform of both numbers it is one multiplication for each wave, and a transform back, so numbers of a million digits are multiplied fast. | *{quest["side-big-product"].title}* |
@@ -244,7 +244,7 @@ nbText: """
 Each is described on the page [Side quests](../../side-quests/), and has its place on the [roadmap](../../roadmap/#phase-4-linear-algebra-and-fourier-transforms), to be done in the same days as a *stretch*, a group of steps, of the work on linear algebra.
 A side quest still adds nothing to the library, and never holds up a step: what it needs and the library lacks is a toy in its own folder.
 
-Left out, on purpose: faces as sums of eigenfaces (the well-known sets of faces have licences to read first, and faces are personal), ciphers with matrices, and the many uses that are
+Left out, on purpose: faces as sums of eigenfaces (the well-known sets of faces have licenses to read first, and faces are personal), ciphers with matrices, and the many uses that are
 a model of scikit-learn, which the step *Two models that stand on a decomposition* covers.
 """
 
@@ -277,7 +277,7 @@ Found by search, and read as summaries only, unless marked.
 - J. H. Wilkinson, *Rounding errors in algebraic processes* (1963), and *The perfidious polynomial* (1984), as told by C. Moler.
 - S. Deerwester, S. Dumais, G. Furnas, T. Landauer and R. Harshman, *Indexing by latent semantic analysis*, JASIS 41 (1990).
 - M. Anderson and T. Feil, *Turning Lights Out with linear algebra*, Mathematics Magazine 71 (1998).
-- Tides: the report of the National Oceanography Centre on tide predicting machines, and accounts of Doodson's predictions of 1944.
+- Tides: the report of the National Oceanography Center on tide predicting machines, and accounts of Doodson's predictions of 1944.
 - Photo 51: King's College London, *The story behind Photograph 51*; that a helix gives an X is in W. Cochran, F. Crick and V. Vand, Acta Crystallographica 5 (1952), which the search did not find.
 - N. Ahmed, T. Natarajan and K. R. Rao, *Discrete cosine transform*, IEEE Transactions on Computers (1974).
 - A. Oppenheim and J. Lim, *The importance of phase in signals*, Proceedings of the IEEE 69 (1981).

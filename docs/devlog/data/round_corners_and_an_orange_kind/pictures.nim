@@ -1,5 +1,5 @@
-## The four pictures of the post *Round corners, and orange for the look*, as SVG text. The first two are in the page's own colours, the other
-## two in the colours of that day, which they read from colours.json.
+## The four pictures of the post *Round corners, and orange for the look*, as SVG text. The first two are in the page's own colors, the other
+## two in the colors of that day, which they read from colors.json.
 import std/[json, strutils]
 
 func n(x: float): string = formatFloat(x, ffDecimal, 1)
@@ -29,41 +29,41 @@ func cardsPicture*(radii: openArray[int]): string =
     parts.add box(x, y, 152, 60, float(r), "fill=\"var(--surface)\" stroke=\"var(--neutral-5)\"") & words(x + 12, y + 34, $r & " pixels")
   picture(330, 148, "The same card with corners of 2, 4, 6 and 8 pixels", parts)
 
-proc kindsPicture*(colours: JsonNode): string =
-  ## For each mode and each colour tried, a row of squares as the roadmap has them, with the new colour in four places.
+proc kindsPicture*(colors: JsonNode): string =
+  ## For each mode and each color tried, a row of squares as the roadmap has them, with the new color in four places.
   const row = ["plan", "research", "", "build", "build", "", "tooling", "performance", "", "prose", "side", "", "research", "tooling"]
   var parts = ""
   var y = 0.0
   for mode in ["light", "dark"]:
-    let c = colours[mode]
+    let c = colors[mode]
     parts.add box(0, y, 330, 118, 6, "fill=\"" & c["ground"].getStr & "\"")
     var line = y + 14
     for name, tried in c["tried"]:
       parts.add words(12, line + 11, name, c["text"].getStr)
       for i, kind in row:
-        let colour = if kind == "": tried["colour"].getStr else: c["kinds"][kind].getStr
-        parts.add box(76.0 + 16.0 * float(i), line, 13, 13, 13 * 1.6 / 12, "fill=\"" & colour & "\"")
+        let color = if kind == "": tried["color"].getStr else: c["kinds"][kind].getStr
+        parts.add box(76.0 + 16.0 * float(i), line, 13, 13, 13 * 1.6 / 12, "fill=\"" & color & "\"")
       line += 25
     y += 126
-  picture(330, 244, "Rows of small squares in the colours of the kinds of post, with orange, teal, indigo or red among them, on a light and on a dark ground", parts)
+  picture(330, 244, "Rows of small squares in the colors of the kinds of post, with orange, teal, indigo or red among them, on a light and on a dark ground", parts)
 
-proc toolsPicture*(colours: JsonNode): string =
+proc toolsPicture*(colors: JsonNode): string =
   ## For each mode, a row of squares with tooling in green, one in teal and one in lime.
   const row = ["plan", "research", "tooling", "build", "tooling", "performance", "tooling", "prose", "look", "tooling", "side", "research", "tooling", "tooling"]
   var parts = ""
   var y = 0.0
   for mode in ["light", "dark"]:
-    let c = colours[mode]
+    let c = colors[mode]
     parts.add box(0, y, 330, 93, 6, "fill=\"" & c["ground"].getStr & "\"")
     var line = y + 14
     for name, tools in c["tools"]:
       parts.add words(12, line + 11, name, c["text"].getStr)
       for i, kind in row:
-        let colour = case kind
-          of "tooling": tools["colour"].getStr
-          of "look": c["tried"]["orange"]["colour"].getStr
+        let color = case kind
+          of "tooling": tools["color"].getStr
+          of "look": c["tried"]["orange"]["color"].getStr
           else: c["kinds"][kind].getStr
-        parts.add box(76.0 + 16.0 * float(i), line, 13, 13, 13 * 1.6 / 12, "fill=\"" & colour & "\"")
+        parts.add box(76.0 + 16.0 * float(i), line, 13, 13, 13 * 1.6 / 12, "fill=\"" & color & "\"")
       line += 25
     y += 101
-  picture(330, 194, "Rows of small squares in the colours of the kinds of post, with tooling in green, in teal and in lime, on a light and on a dark ground", parts)
+  picture(330, 194, "Rows of small squares in the colors of the kinds of post, with tooling in green, in teal and in lime, on a light and on a dark ground", parts)

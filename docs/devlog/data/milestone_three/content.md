@@ -20,7 +20,7 @@ M3 is reached: narry has the core of the Array API standard, with NumPy's values
 - Went well: the plan held; research came before the hard choices; NumPy's answers were in files before the code.
 - Went badly: writing over an operand gave a wrong `maximum(t, t + a)` on Nim 2, a case that the research's thirteen did not include; two changes, right alone, broke the pages together; more than a third of the merges were claims.
 - The agents made 30 choices. On 25 December Pietro answered the four that programs will rely on, and changed none: casts to the nearest integer, `-x ^ 2` as Nim reads it, public `pick` and `takeWhere`, `meshgrid` with a list.
-- CI: 155 runs, 23 cancelled, 2 failed for a real reason. A push waits about two minutes.
+- CI: 155 runs, 23 canceled, 2 failed for a real reason. A push waits about two minutes.
 - New rules: a phase's plan checks that all its milestone counts belongs to a step; research tries a design on the hardest cases, on each compiler; a proposed decision names the one thing to look at.
 - Next is phase 3, using the library on scikit-learn and SciPy; linear algebra follows (decision 0066).
 

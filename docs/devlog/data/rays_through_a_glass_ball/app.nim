@@ -49,7 +49,7 @@ proc cutBall*(index: float): string {.raises: ArrayError.} =
     "aria-label=\"A ball cut in half and two bundles of rays through it\">" &
     "<circle cx=\"" & xOf(0.0) & "\" cy=\"" & yOf(0.0) & "\" r=\"" & formatFloat(scale, ffDecimal, 1) &
     "\" fill=\"var(--surface)\" stroke=\"var(--neutral-6)\" stroke-width=\"1.5\"/>"
-  for (tilt, colour, name) in [(-0.24, "var(--primary)", "top"), (0.24, "var(--secondary)", "foot")]:
+  for (tilt, color, name) in [(-0.24, "var(--primary)", "top"), (0.24, "var(--secondary)", "foot")]:
     # five rays side by side, all with the same direction
     let forward = 1.0 / sqrt(1.0 + tilt * tilt)
     let upward = tilt * forward
@@ -65,11 +65,11 @@ proc cutBall*(index: float): string {.raises: ArrayError.} =
       var d = ""
       for k, stop in stops:
         d.add (if k == 0: "M" else: "L") & xOf(stop[10 + ray]) & " " & yOf(stop[5 + ray])
-      result.add "<path d=\"" & d & "\" fill=\"none\" stroke=\"" & colour & "\" stroke-width=\"1.3\"/>"
+      result.add "<path d=\"" & d & "\" fill=\"none\" stroke=\"" & color & "\" stroke-width=\"1.3\"/>"
     let there = focus * forward
     if middleX + scale * there < wide - 40.0:
       let y = focus * upward
-      result.add "<circle cx=\"" & xOf(there) & "\" cy=\"" & yOf(y) & "\" r=\"4\" fill=\"" & colour & "\"/>" &
+      result.add "<circle cx=\"" & xOf(there) & "\" cy=\"" & yOf(y) & "\" r=\"4\" fill=\"" & color & "\"/>" &
         "<text class=\"lab\" x=\"" & xOf(there + 0.16) & "\" y=\"" & formatFloat(middleY - scale * y + (if tilt < 0: 16.0 else: -8.0), ffDecimal, 1) & "\">" & name & "</text>"
   # the tree the light comes from
   result.add "<path d=\"M13 38L24 100H2Z\" fill=\"var(--success)\" fill-opacity=\".55\"/><path d=\"M13 100V162\" stroke=\"var(--neutral-7)\" stroke-width=\"4\"/>" &
@@ -80,9 +80,9 @@ proc bendFacts*(index: float): string =
     else: "focus <b>" & two(index / (2.0 * (index - 1.0))) & "</b> radii from the middle") & "</span>"
 
 proc bendNote*(index: float): string =
-  if index < 1.005: "Nothing bends. The two colours never change places after the ball: whoever looks from the right sees the tree as it is."
-  elif index < 1.17: "Hardly bent: the rays of one colour meet too far to the right for this drawing."
-  elif index < 1.98: "The rays of each colour meet behind the ball. The top of the tree is below, the foot is above."
+  if index < 1.005: "Nothing bends. The two colors never change places after the ball: whoever looks from the right sees the tree as it is."
+  elif index < 1.17: "Hardly bent: the rays of one color meet too far to the right for this drawing."
+  elif index < 1.98: "The rays of each color meet behind the ball. The top of the tree is below, the foot is above."
   elif index < 2.03: "At 2 the rays meet on the back of the ball itself."
   else: "The rays meet inside the ball."
 
@@ -189,7 +189,7 @@ when defined(js) and isMainModule:
 
     canvas.size(columns, rows)
     canvas.setAttribute("role", "img")
-    canvas.setAttribute("aria-label", "A ball of glass over a chequered floor, with balls around it")
+    canvas.setAttribute("aria-label", "A ball of glass over a checkered floor, with balls around it")
     let frame = root.querySelector(".app-photo")
     frame.innerHTML = cstring(dragMe)
     let hint = frame.querySelector(".app-drag")

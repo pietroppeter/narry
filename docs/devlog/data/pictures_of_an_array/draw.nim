@@ -3,7 +3,7 @@
 ## here a toy array is handed to it, so the figures of this post and the library's drawings
 ## cannot drift apart. What stays here is what only this post draws: the mosaic and the dog
 ## cut into piles. The same code draws the figures when the page is built and redraws them in
-## the browser (explorer.nim). A drawing names no colour: its classes are styled in
+## the browser (explorer.nim). A drawing names no color: its classes are styled in
 ## docs/theme.nim (`.arr`), from the tokens of the look.
 import toy
 import narry/values
@@ -41,7 +41,7 @@ proc strided*(a: Toy): Strided =
   Strided(memory: valuesOf(a.buffer.items), shape: a.shape, strides: a.strides, offset: a.offset, viewed: true)
 
 proc options(top: int; memory = true; sel = -1; jumps = true; ghosts = true): DrawOptions =
-  ## The site has the colours (`style = false`), and a shade runs from 0 to the highest item.
+  ## The site has the colors (`style = false`), and a shade runs from 0 to the highest item.
   result = drawOptions(memory = memory, header = memory, notes = true, style = false, sel = sel, jumps = jumps, ghosts = ghosts)
   result.hi = float(top)
 
@@ -56,11 +56,11 @@ proc drawGrid*(a: Toy; ghosts = true): string =
 
 proc drawSum*(a, b, c: Toy; sign = "+"): string =
   ## `a + b = c`, each as a grid on one line, shaded on the scale of the result. A ghost is a
-  ## cell that is not in memory: a stride of 0 reads its neighbour again.
+  ## cell that is not in memory: a stride of 0 reads its neighbor again.
   drawBeside(@[strided(a), strided(b), strided(c)], @[sign, "="], options(c.top, false))
 
 proc drawMosaic*(a: Toy; tileSize = 0): string =
-  ## A picture made of tiles: each item is a tile, its value one of a few colours (`m0`..).
+  ## A picture made of tiles: each item is a tile, its value one of a few colors (`m0`..).
   ## No numbers: what shows is the order in which the array reads its memory.
   var d = Drawing()
   let n = a.shape.len

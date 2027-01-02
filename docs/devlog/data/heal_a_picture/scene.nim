@@ -34,8 +34,8 @@ proc scene*(): Array {.raises: ArrayError.} =
   let rock = ((x - 73.0) / 15.0) ^ 2 + ((y - 50.0) / 5.0) ^ 2
   result = where(rock < 1.0, 0.14, result)
 
-proc disc*(row, column, radius: float; shape = @[rows, columns]): Array {.raises: ArrayError.} =
-  ## A mask, true inside a disc.
+proc disk*(row, column, radius: float; shape = @[rows, columns]): Array {.raises: ArrayError.} =
+  ## A mask, true inside a disk.
   let y = expandDims(arange(shape[0]), 1) + 0.0
   let x = arange(shape[1]) + 0.0
   (x - column) ^ 2 + (y - row) ^ 2 <= radius * radius
@@ -58,5 +58,5 @@ proc lose*(p, mask: Array): Array {.raises: ArrayError.} =
   where(mask, NaN, p)
 
 proc offBy*(p, truth, hole: Array): float {.raises: ArrayError.} =
-  ## How far the healed pixels are from the ones that were lost, on average, in greys of 256.
+  ## How far the healed pixels are from the ones that were lost, on average, in grays of 256.
   toFloat(mean(abs(p[hole] - truth[hole]))) * 255.0

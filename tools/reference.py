@@ -1615,7 +1615,7 @@ APPROXIMATE = ["tan", "asin", "acos", "atan", "sinh", "cosh", "tanh", "asinh", "
 APPROXIMATE2 = ["atan2", "hypot", "logaddexp", "pow"]
 
 
-def maths_inputs(dt: str) -> np.ndarray:
+def math_inputs(dt: str) -> np.ndarray:
     """The edges, numbers of every size, and numbers where the new functions live: between -1
     and 1 (`asin`, `atanh`), just above 1 (`acosh`), near 0 (`expm1`, `log1p`)."""
     r = rng(f"maths/{dt}")
@@ -1630,7 +1630,7 @@ def maths_inputs(dt: str) -> np.ndarray:
 
 def build_elementwise(c: Cases):
     for dt in FLOATS:
-        x = maths_inputs(dt)
+        x = math_inputs(dt)
         for f in APPROXIMATE:
             c.add(f, f"{dt}/edges-and-random", {"x": x}, tol=TOLERANCE[f])
         # these are exact: IEEE 754, or a choice between a few numbers
@@ -1931,7 +1931,7 @@ def build_random(c: Cases):
 
 # How far, in units in the last place, an implementation may be from the stored value
 # (decision 0009). Measured in the post *The referee*: NumPy itself moves by this much between
-# machines, and so do the maths libraries of C and of JavaScript.
+# machines, and so do the math libraries of C and of JavaScript.
 #
 # A normal draw is a square root of a logarithm times a float: where the logarithm is one unit
 # away the draw can be three (measured on 100,000 draws on each target, in the post *The same

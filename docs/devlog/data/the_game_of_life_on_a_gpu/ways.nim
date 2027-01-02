@@ -31,7 +31,7 @@ proc bySlices*(board: Array): Array {.raises: ArrayError.} =
   rule(board, nine)
 
 proc bySums*(board: Array): Array {.raises: ArrayError.} =
-  ## Three neighbours in a row first, then three of those sums in a column: four additions in place of eight.
+  ## Three neighbors in a row first, then three of those sums in a column: four additions in place of eight.
   let b = bordered(board)
   let three = b[_, 0 .. ^3] + b[_, 1 .. ^2] + b[_, 2 .. ^1]
   rule(board, three[0 .. ^3, _] + three[1 .. ^2, _] + three[2 .. ^1, _])
@@ -49,7 +49,7 @@ proc alive*(cell, a0, a1, b0, b1, c0, c1: Array): Array {.raises: ArrayError.} =
   (ones and twos and not fours) or (cell and fours and not (ones or twos))     # three, or four with the cell itself
 
 proc packed*(board: Array): Array {.raises: ArrayError.} =
-  ## 32 neighbours of a row in one uint32, the first in the lowest bit.
+  ## 32 neighbors of a row in one uint32, the first in the lowest bit.
   let bits = reshape(astype(board, dtUint32), [shape(board)[0], shape(board)[1] div 32, 32])
   sum(bits shl arange(32, dtype = dtUint32, backend = backend(board)), axis = 2, dtype = dtUint32)
 

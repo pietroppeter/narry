@@ -94,7 +94,7 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
 
 The first three lines name the arrays in the GPU's memory, two to read and one to write, and `@binding` numbers them in the order in which the program on the processor hands them over. The workers start in groups, here of 256. The kernel has no loop. It says what worker number `id.x` does, and the GPU starts as many as there are items. The language is WGSL, the one of WebGPU, which looks like Rust.
 
-People who make pictures call the same thing a **shader**. A shader for a picture is a function that receives the position of one pixel and returns its colour, and the GPU calls it for all the pixels. The kernel above receives a position in an array, and writes a number. The idea is one: write what happens at one place, and let the GPU do every place.
+People who make pictures call the same thing a **shader**. A shader for a picture is a function that receives the position of one pixel and returns its color, and the GPU calls it for all the pixels. The kernel above receives a position in an array, and writes a number. The idea is one: write what happens at one place, and let the GPU do every place.
 
 The rest of the work belongs to the program on the processor. It copies the numbers to the GPU, puts the kernel in a queue, waits, and copies the answer back.
 """
@@ -122,7 +122,7 @@ Each maker has its own way in, and a few ways work for all.
 |---|---|---|---|
 | Apple | every Mac with an Apple chip | Metal | none |
 | NVIDIA GeForce | gaming PCs, cheap rentals | CUDA | yes, at 1/64 of the `float32` speed |
-| NVIDIA A100 | rentals, research centres | CUDA | yes, at 1/2 |
+| NVIDIA A100 | rentals, research centers | CUDA | yes, at 1/2 |
 | AMD | gaming PCs, some supercomputers | HIP | depends on the model |
 | Intel | many laptops | SYCL | depends on the model |
 
@@ -210,7 +210,7 @@ Python's numbers and NumPy's are `float64` by default, and so are narry's. GPUs 
 
 - **Metal has no `double` at all.** MLX refuses a `float64` array on the GPU, and we saw it: `{mlx["float64"].getStr.replace("float64 on the GPU: ", "")}`. PyTorch does the same on a Mac.
 - **WebGPU has none**, on any GPU.
-- **NVIDIA's cards for games have it, on paper.** They do 64 times fewer operations each second than in `float32`. The ones for data centres do half as many as in `float32`.
+- **NVIDIA's cards for games have it, on paper.** They do 64 times fewer operations each second than in `float32`. The ones for data centers do half as many as in `float32`.
 
 The [Array API standard](https://data-apis.org/array-api/latest/API_specification/data_types.html), the common list of functions and rules for array libraries that narry follows, allows for this. A device may lack some dtypes, and its default float may be `float32`: a program is meant to ask, with `dtypes(device=...)`.
 
@@ -246,7 +246,7 @@ The cards one can rent are nearly all NVIDIA's, and their names look like random
 
 **The generation is a scientist.** Every two years or so NVIDIA designs a new kind of chip and names it after a person. The name often shrinks to a letter in front of a number.
 
-| generation | from | for games | for workstations | for data centres |
+| generation | from | for games | for workstations | for data centers |
 |---|---|---|---|---|
 | **Turing**, after Alan Turing | 2018 | RTX 20.. | Quadro RTX .. | T4 |
 | **Ampere**, after André-Marie Ampère | 2020 | RTX 30.. | RTX A.. | A10, A100 |
@@ -259,7 +259,7 @@ The cards one can rent are nearly all NVIDIA's, and their names look like random
 
 - **GeForce** is for games. It is the cheapest for its speed in `float32`. In `RTX 4090` the 40 is the generation and the 90 the size: 60 is a common card, 90 the largest. `Ti` and `SUPER` mean a bit more than the same number without them.
 - **Workstation** cards are for people who draw, design and simulate. They are close relatives of the GeForce ones, usually with more memory. They were called **Quadro** until 2020.
-- **Data centre** cards have no name but a letter and a number. They were called **Tesla** until 2020, and old pages still say so. The large ones, with 100 or 200 in the name, are the only ones here that are good at `float64`.
+- **Data center** cards have no name but a letter and a number. They were called **Tesla** until 2020, and old pages still say so. The large ones, with 100 or 200 in the name, are the only ones here that are good at `float64`.
 
 **The size** compares only inside one family and one generation. The T4 and the L4 share a 4, and the L4 is almost four times faster in `float32`, because it is two generations younger.
 
@@ -280,7 +280,7 @@ Look at the A10 and the A100. In plain `float32` the smaller one is faster on pa
 
 nbNote("""
 - **Four cards are called something like RTX 5000**, and they are of four generations: Quadro RTX 5000 (Turing), RTX A5000 (Ampere), RTX 5000 Ada, and RTX PRO 5000 Blackwell. The GeForce RTX 5090 is a fifth thing, a card for games.
-- **A10 and RTX A5000 share the A**, because both are Ampere, but one is for data centres and the other for a desk.
+- **A10 and RTX A5000 share the A**, because both are Ampere, but one is for data centers and the other for a desk.
 - **A10G** is the variant of the A10 in [Amazon's G5 machines](https://aws.amazon.com/ec2/instance-types/g5/).
 - **GB200 is not a bigger B200.** It is one board with a processor, called Grace, and two Blackwell GPUs. The G is for Grace.
 - **DGX** is a whole computer sold by NVIDIA, with several GPUs in it. **NVL72** is a cabinet with 72 of them.

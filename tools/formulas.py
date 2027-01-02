@@ -181,7 +181,7 @@ def logsumexp(a):
     return m + np.log(np.sum(np.exp(a - m)))
 
 
-@formula("standardize", "Standardising columns", "scikit-learn, `StandardScaler`",
+@formula("standardize", "Standardizing columns", "scikit-learn, `StandardScaler`",
          {"X": normal(6, 3)}, tol=4, link=sk("preprocessing/_data.py", 1082))
 def standardize(X):
     return (X - X.mean(axis=0)) / X.std(axis=0)
@@ -252,7 +252,7 @@ def trapezoid(x, y):
     return np.sum(d * (y[1:] + y[:-1]) / 2.0)
 
 
-@formula("central-difference", "A derivative, from the neighbours on both sides", "a textbook; the inside of `np.gradient`",
+@formula("central-difference", "A derivative, from the neighbors on both sides", "a textbook; the inside of `np.gradient`",
          {"f": normal(9), "h": number(0.5)})
 def central_difference(f, h):
     return (f[2:] - f[:-2]) / (2 * h)
@@ -302,9 +302,9 @@ def predict_class(P):
     return np.argmax(P, axis=1)
 
 
-@formula("nearest-centre", "The nearest centre of each point", "scikit-learn, the first half of a k-means step",
+@formula("nearest-center", "The nearest center of each point", "scikit-learn, the first half of a k-means step",
          {"X": normal(6, 2), "C": normal(3, 2)})
-def nearest_centre(X, C):
+def nearest_center(X, C):
     d = ((X[:, None, :] - C[None, :, :]) ** 2).sum(axis=-1)
     return d.argmin(axis=1)
 
@@ -330,9 +330,9 @@ def normal_equations(X, y):
     return np.linalg.solve(X.T @ X, X.T @ y)
 
 
-@formula("median-centre", "Subtracting each column's median", "scikit-learn, `RobustScaler`",
+@formula("median-center", "Subtracting each column's median", "scikit-learn, `RobustScaler`",
          {"X": normal(7, 3)})
-def median_centre(X):
+def median_center(X):
     return X - np.median(X, axis=0)
 
 

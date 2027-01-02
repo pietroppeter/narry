@@ -40,7 +40,7 @@ text into changes.
 - `Screenshots: review-r2-3-1.jpg, ...` (`review-v2-...` in older exports) names images that go with the export: the reviewer
   pastes the text, then attaches each image (a tap on it in the comment's box shows it large, with *Copy image*, or from
   the phone's photos), in the same message or the next ones. Look at them before changing
-  anything: they often show what the words can't (a layout, a zoom, a colour). If they are
+  anything: they often show what the words can't (a layout, a zoom, a color). If they are
   named but missing, ask for them. An export of version 3 may end with `## Screenshots, small`
   (data-URL images): decode them to look, and don't keep that section in the saved round.
 - `talks: 1` (`/6`) says that the reviewer also spoke. Each talk is a section `## Talk n`, after the comments, with a part for each

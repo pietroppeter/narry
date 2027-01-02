@@ -80,8 +80,8 @@ piece of work the code that draws moves from the posts into the library.
   on C and {kb(jsGrowth)} of JavaScript when it draws.
 - **The library needed one new function**: `memory(a)`, the whole block of memory
   behind an array. A view is an array that reads another one's memory, as in NumPy; for a view, `memory` also gives the numbers that the view skips. Everything else a drawing needs was already public.
-- **A drawing saved to a file stands alone**, with its own colours for light and dark. On a
-  site that has its own colours, such as this one, it takes them.
+- **A drawing saved to a file stands alone**, with its own colors for light and dark. On a
+  site that has its own colors, such as this one, it takes them.
 - **The older posts draw with it.** *Pictures of an array*, *Why so many dimensions?* and
   *The reference CPU backend* now call the library, so their figures and the library's
   cannot drift apart.
@@ -134,7 +134,7 @@ rarest use. In order, from the most common:
    large array cut to what fits.
 2. **Explaining an operation**: indexing, broadcasting, a sum along an axis. Small arrays,
    side by side, with some items marked.
-3. **Showing a picture or a field**: an axis spent on colour, axes with names.
+3. **Showing a picture or a field**: an axis spent on color, axes with names.
 4. **Explaining memory and views**: the memory, the strides, the tiles a view steps over.
 
 So `draw(a)` serves the first, and each other part is one word more. Other array libraries
@@ -165,7 +165,7 @@ What it adds, from the top:
 2. **The jumps.** One arc for each axis, from the first tile: how far a step along that
    axis goes in memory. This is the **stride** of the axis. Here a step along axis 0, down a
    column, jumps 4 tiles, and a step along axis 1, along a row, jumps 1. An arc has the
-   colour of its axis's arrow, so you can follow one from the memory to the array.
+   color of its axis's arrow, so you can follow one from the memory to the array.
 3. **The strides and the start, in words**, under the memory they speak of. The start is the
    place in memory of the array's first item.
 
@@ -203,7 +203,7 @@ this site.
 | "memory: 12 items", the row of tiles, the small place numbers, the arcs | `draw` | `memory`, off |
 | "strides (4, 1), starts at item 0" | `draw` | `memory`, off |
 | "axis 0 goes down, axis 1 goes across" under the grid | `draw` | `notes`, off |
-| the colours | `draw`, unless the page has them | `style`, on |
+| the colors | `draw`, unless the page has them | `style`, on |
 
 A page of this site shows a drawing with the block `nbFigure`. Its body is the code that
 draws, and it adds three things **around** the picture, none inside it:
@@ -217,9 +217,9 @@ nbFigure "Twelve numbers, read as three rows of four.":
   draw(a)
 ```
 
-It also swaps the colours: a drawing carries its own, and the page takes them away
+It also swaps the colors: a drawing carries its own, and the page takes them away
 (`withoutStyle`) because the site has them in its stylesheet. The section
-[Colours](#colours) shows a drawing that keeps its own.
+[Colors](#colors) shows a drawing that keeps its own.
 """
 
 block:
@@ -241,12 +241,12 @@ this page was built:
 | `mark` | none | the items to mark, counted in reading order |
 | `edge` | {o.edge} | steps drawn at each end of a long axis; 0 lets the drawing choose |
 | `legend` | empty | a line of your own under the drawing |
-| `style` | {o.style} | puts the colours, light and dark, inside the SVG |
+| `style` | {o.style} | puts the colors, light and dark, inside the SVG |
 | `jumps` | {o.jumps} | with the memory: an arc for each stride, when the memory fits one row |
 | `ghosts` | {o.ghosts} | draws in dashes a tile read again through a stride of 0 |
 | `sel` | {o.sel} | one more item to mark; -1 marks none |
 | `tap` | {o.tap} | gives each tile its number, for a page that answers a press |
-| `look` | shades | shades by number; or grey levels, or a colour from three numbers |
+| `look` | shades | shades by number; or gray levels, or a color from three numbers |
 | `axes` | empty | names for the axes; empty says "axis 0", "axis 1" |
 | `keep` | empty | the steps to draw of each axis; empty draws all that fit |
 | `maxMemory` | {o.maxMemory} | a longer memory is drawn as its head and its tail |
@@ -383,8 +383,8 @@ nbFigure "Temperatures of two days, in two places, at four hours.":
   draw(warm, names)
 
 nbText: """
-An axis can also be spent on **colour**. When the last axis holds the red, green and blue
-of a pixel, `look = lkColour` paints one tile from three numbers, which is how a picture is
+An axis can also be spent on **color**. When the last axis holds the red, green and blue
+of a pixel, `look = lkColor` paints one tile from three numbers, which is how a picture is
 an array.
 """
 
@@ -396,12 +396,12 @@ nbCode:
       pixels.add 200 - 35 * row      # green fades going down
       pixels.add 60 + 45 * row       # blue grows going down
   let picture = reshape(asarray(pixels, dtUint8), @[5, 8, 3])
-  var colour = drawOptions(look = lkColour, notes = true)
-  colour.axes = @[Axis(name: "rows", one: "row", labels: @[]), Axis(name: "columns", one: "column", labels: @[]),
-                  Axis(name: "colours", one: "colour", labels: @[])]
+  var color = drawOptions(look = lkColor, notes = true)
+  color.axes = @[Axis(name: "rows", one: "row", labels: @[]), Axis(name: "columns", one: "column", labels: @[]),
+                  Axis(name: "colors", one: "color", labels: @[])]
 
 nbFigure "An array of shape (5, 8, 3) and dtype uint8: 120 numbers, 40 tiles.":
-  draw(picture, colour)
+  draw(picture, color)
 
 nbText: """
 With more than four axes to lay out, only the first step of the earliest ones is drawn, and
@@ -549,9 +549,9 @@ whole hundredths (or tenths, or units, when it is larger), and writes those with
 
 {code("draw_that_day.txt", "proc floatLabel")}
 
-### Colours
+### Colors
 
-A drawing names no colour for its tiles. A tile has a class (`t0` to `t11` for its shade,
+A drawing names no color for its tiles. A tile has a class (`t0` to `t11` for its shade,
 `idle`, `ghost`, `sel`), and `drawCss()` has the rules, written on a dozen CSS variables
 such as `--arr-shade` and `--arr-ax0`. Two ways to give them values:
 
@@ -559,14 +559,14 @@ such as `--arr-shade` and `--arr-ax0`. Two ways to give them values:
   and for dark that follows the reader's system, and its own paper under the tiles. This is
   what `writeFile("a.svg", draw(a))` gives.
 - **On a site** (`style = false`): the site puts `drawCss()` in its stylesheet once and
-  sets the variables. This site gives them the colours of its own look, which is called Tessere, so every drawing above
-  is in those colours and follows the switch between light and dark in the header.
+  sets the variables. This site gives them the colors of its own look, which is called Tessere, so every drawing above
+  is in those colors and follows the switch between light and dark in the header.
 """
 
-nbSvg draw(odd, memory = true), "A drawing as `draw` returns it, with nothing taken away: it stands alone, in its own colours. If your system is in dark mode it is dark, whatever this page wears.", "draw(odd, memory = true)"
+nbSvg draw(odd, memory = true), "A drawing as `draw` returns it, with nothing taken away: it stands alone, in its own colors. If your system is in dark mode it is dark, whatever this page wears.", "draw(odd, memory = true)"
 
 nbText: &"""
-The limit is said in the module: the colours are CSS, read by a browser. A program that
+The limit is said in the module: the colors are CSS, read by a browser. A program that
 reads SVG without CSS variables draws the tiles black. That was not tried beyond browsers.
 
 ## What it costs
@@ -626,7 +626,7 @@ nbNote("""
 - **C. A package of its own**: the library stays smaller on paper; the drawing needs its
   own releases and can fall behind the array it draws.
 
-The record also lists the smaller choices (the names, the default colours, when an array is
+The record also lists the smaller choices (the names, the default colors, when an array is
 cut), each easy to change.
 
 **Pietro's answer**, 24 December 2026: A, "A module beside the entry point". The drawing
@@ -643,14 +643,14 @@ nbText: """
 2. **A backend with views must give its memory**: `memory` is a requirement of the concept
    `Viewed`. A new backend that has views writes it, or does not compile.
 3. **Two new blocks for the pages**, `nbFigure` and `nbArray`, and the site's CSS for drawings is the
-   library's `drawCss()`: `docs/theme.nim`, the site's style, only gives its variables the site's colours.
+   library's `drawCss()`: `docs/theme.nim`, the site's style, only gives its variables the site's colors.
 4. **The tool that runs the examples of the Reference learned one thing**: an example may start with an `import` line
    for a module that `import narry` leaves out.
 5. **Posts to come draw with the library.** A side quest keeps a drawing of its own only
    for what the library does not draw.
 6. **Left for later**, on the roadmap as they come up: named axes are only words in a
    drawing (decision 0024 keeps names out of `Array`); a drawing of two arrays that share
-   memory, side by side over one row; colours written in each tile, for readers without CSS.
+   memory, side by side over one row; colors written in each tile, for readers without CSS.
 
 ## Sources
 
@@ -664,7 +664,7 @@ nbText: """
   narry: a buffer, a shape, strides counted in items, an offset.
 - MDN, [`color-mix()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix)
   and [`prefers-color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme),
-  which the colours of a drawing rest on.
+  which the colors of a drawing rest on.
 """
 
 nbAppScript "data/a_standard_way_to_draw_an_array/app.nim"

@@ -113,4 +113,4 @@ writeFile(currentSourcePath.parentDir / "recipe.json", pretty(%*{
   "recipe": {"gap": short(r.gap), "gapSpread": short(r.gapSpread), "loud": short(r.loud, 10.0), "loudSpread": short(r.loudSpread, 10.0),
     "shape": short(r.shape), "grain": r.grain, "air": short(r.air, 10.0), "cracks": short(r.cracks), "crackLoud": short(r.crackLoud, 10.0),
     "crackSpread": short(r.crackSpread, 10.0), "knock": short(r.knock, 10.0), "rise": short(r.rise, 10000.0), "fall": short(r.fall, 10000.0), "snaps": short(r.snaps, 1.0),
-    "colours": [short(r.colours[0], 10.0), short(r.colours[1], 10.0), short(r.colours[2], 10.0)]}}) & "\n")
+    "colors": [short(r.colors[0], 10.0), short(r.colors[1], 10.0), short(r.colors[2], 10.0)]}}) & "\n")

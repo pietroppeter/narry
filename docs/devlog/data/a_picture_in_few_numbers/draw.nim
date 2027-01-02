@@ -1,5 +1,5 @@
-## Draws the greys of the post *Decomposing a picture* as SVG text, and its two charts. A grey goes
-## between the two colours `--photo-dark` and `--photo-light` of docs/theme.nim; no colour is named here.
+## Draws the grays of the post *Decomposing a picture* as SVG text, and its two charts. A gray goes
+## between the two colors `--photo-dark` and `--photo-light` of docs/theme.nim; no color is named here.
 import std/strutils
 import narry
 import parts
@@ -11,31 +11,31 @@ const
   thick = 5             ## how wide a strip is
 
 type
-  Greys* = object
+  Grays* = object
     ## Pixels, row by row: 0 is black, 1 is white, NaN is no pixel at all.
     rows*, columns*: int
     v*: seq[float]
   Panel* = object
     ## A picture and the words over it.
-    g*: Greys
+    g*: Grays
     words*: string
 
-proc greys*(p: Array): Greys {.raises: ArrayError.} =
-  Greys(rows: p.shape[0], columns: p.shape[1], v: toFloats(p))
+proc grays*(p: Array): Grays {.raises: ArrayError.} =
+  Grays(rows: p.shape[0], columns: p.shape[1], v: toFloats(p))
 
-proc framed(p: Array): Greys {.raises: ArrayError.} =
-  ## A picture with an empty margin at its top and its left, as wide as the strips of `partGreys`.
+proc framed(p: Array): Grays {.raises: ArrayError.} =
+  ## A picture with an empty margin at its top and its left, as wide as the strips of `partGrays`.
   let (rows, columns) = (p.shape[0], p.shape[1])
   let room = full([rows + margin, columns + margin], NaN)
   room[margin .. _, margin .. _] = p
-  greys(room)
+  grays(room)
 
-proc missingGreys*(truth, sum: Array): Greys {.raises: ArrayError.} =
-  ## What a sum still lacks: middle grey where it is right, lighter where light is missing, darker where there is too much.
+proc missingGrays*(truth, sum: Array): Grays {.raises: ArrayError.} =
+  ## What a sum still lacks: middle gray where it is right, lighter where light is missing, darker where there is too much.
   framed(0.5 + (truth - sum))
 
-proc partGreys*(p: Parts; k: int): Greys {.raises: ArrayError.} =
-  ## Part `k` with its column on the left and its row on top, each as strong as a grey can be. Middle grey is zero.
+proc partGrays*(p: Parts; k: int): Grays {.raises: ArrayError.} =
+  ## Part `k` with its column on the left and its row on top, each as strong as a gray can be. Middle gray is zero.
   proc strong(x: Array): Array {.raises: ArrayError.} =
     let most = toFloat(max(abs(x)))
     if most < 1e-9: x * 0.0 + 0.5 else: 0.5 + x / (2.0 * most)
@@ -44,7 +44,7 @@ proc partGreys*(p: Parts; k: int): Greys {.raises: ArrayError.} =
   room[margin .. _, margin .. _] = strong(p.part(k))
   room[margin .. _, 0 ..< thick] = expandDims(strong(p.columns[_, k]), 1)
   room[0 ..< thick, margin .. _] = strong(p.rows[k])
-  greys(room)
+  grays(room)
 
 # ---- pixels as SVG
 
@@ -52,7 +52,7 @@ func shade(x: float): int =
   ## 1 for white up to `shades` + 1 for black; 0 where there is no pixel.
   if x != x: 0 else: 1 + int((1.0 - min(max(x, 0.0), 1.0)) * float(shades) + 0.5)
 
-func pixels(g: Greys): string =
+func pixels(g: Grays): string =
   ## One unit a pixel: a light ground where there are pixels, and over it a path for each shade of dark. Runs of equal
   ## pixels become one piece of a path.
   var ground = ""
@@ -79,7 +79,7 @@ func pixels(g: Greys): string =
       result.add "<path fill=\"var(--photo-dark)\" fill-opacity=\"" & formatFloat(float(k - 1) / float(shades), ffDecimal, 3) &
         "\" d=\"" & paths[k] & "\"/>"
 
-func svgOf*(g: Greys; label: string): string =
+func svgOf*(g: Grays; label: string): string =
   ## One picture, as wide as the place it is put in.
   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 " & $g.columns & " " & $g.rows &
     "\" width=\"100%\" role=\"img\" aria-label=\"" & label & "\" shape-rendering=\"crispEdges\">" & pixels(g) & "</svg>"
@@ -119,31 +119,31 @@ func chart(inside, label: string): string =
 
 type Curve* = object
   name*: string
-  colour*: int                  ## 0, 1 or 2: which colour of the look; 3 for the ink
-  off*: seq[float]              ## how far after 1, 2, 3... parts, in greys
-  nameAt*: tuple[x, y: float]   ## where its name goes: a number of parts, and a number of greys
+  color*: int                  ## 0, 1 or 2: which color of the look; 3 for the ink
+  off*: seq[float]              ## how far after 1, 2, 3... parts, in grays
+  nameAt*: tuple[x, y: float]   ## where its name goes: a number of parts, and a number of grays
 
 func curves*(list: openArray[Curve]; label: string): string =
   ## How far a sum is from the picture, for more and more parts.
   let last = list[0].off.len
   proc across(k: float): float = left + (float(wide) - left - right) * (k - 1.0) / float(last - 1)
-  proc down(greys: float): float = top + high * (1.0 - greys / 80.0)
-  var inside = text(0, 12, "lab", "start", "off by, in greys of 256")
-  for greys in [0.0, 20.0, 40.0, 60.0, 80.0]:
-    inside.add text(left - 6, down(greys) + 4, "lab", "end", $int(greys)) & rule(left, down(greys), float(wide) - right, down(greys), 0.2)
+  proc down(grays: float): float = top + high * (1.0 - grays / 80.0)
+  var inside = text(0, 12, "lab", "start", "off by, in grays of 256")
+  for grays in [0.0, 20.0, 40.0, 60.0, 80.0]:
+    inside.add text(left - 6, down(grays) + 4, "lab", "end", $int(grays)) & rule(left, down(grays), float(wide) - right, down(grays), 0.2)
   for k in [1, 12, 24, 36, 48, 60, 72]: inside.add text(across(float(k)), top + high + 17, "lab", "middle", $k)
   inside.add text((left + float(wide) - right) / 2, top + high + 34, "lab", "middle", "parts added")
   for c in list:
     var points = ""
     for k, x in c.off: points.add n(across(float(k + 1))) & "," & n(down(x)) & " "
-    inside.add "<g class=\"ax" & $c.colour & "\"><polyline points=\"" & points.strip & "\" fill=\"none\" stroke=\"" &
-      (if c.colour < 3: "var(--ax)" else: "currentColor") & "\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g>" &
+    inside.add "<g class=\"ax" & $c.color & "\"><polyline points=\"" & points.strip & "\" fill=\"none\" stroke=\"" &
+      (if c.color < 3: "var(--ax)" else: "currentColor") & "\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g>" &
       text(across(c.nameAt.x), down(c.nameAt.y), "lab", "start", c.name)
   chart(inside, label)
 
 func weightsChart*(weights: seq[float]; edge: float; kept: int; label: string): string =
   ## The weights from the second on, as dots, and the most that a part of the noise alone weighs, as a line. The dots of the
-  ## first `kept` parts have the first colour.
+  ## first `kept` parts have the first color.
   let step = (float(wide) - left - right) / float(weights.len)
   proc down(w: float): float = top + high * (1.0 - w / 8.0)
   var inside = text(0, 12, "lab", "start", "weight of the part")

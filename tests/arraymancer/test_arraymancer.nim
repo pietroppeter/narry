@@ -31,8 +31,8 @@ doAssert turned.get_data_ptr == t.get_data_ptr
 
 # the same function on both backends, with the same bits
 proc spread(x: Array): Array {.canFail.} =
-  let centred = x - mean(x, axis = 0, keepdims = true)
-  sqrt(mean(centred ^ 2, axis = 0)) + exp(-abs(centred)).sum(axis = 0)
+  let centered = x - mean(x, axis = 0, keepdims = true)
+  sqrt(mean(centered ^ 2, axis = 0)) + exp(-abs(centered)).sum(axis = 0)
 
 let ours = asarray(@[1.5, -2.0, 3.25, 0.1, 5.0, 6.5], backend = bkCpu).reshape(@[3, 2])
 doAssert $spread(ours) == $spread(ours.to(bkArraymancer))

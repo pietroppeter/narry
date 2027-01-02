@@ -13,7 +13,7 @@ One cannot hear the shape of a drum: two different shapes can have all their ton
 ## Facts
 
 - Mark Kac asked the question in 1966. Carolyn Gordon, David Webb and Scott Wolpert answered no in 1992 with two flat shapes, each made of seven copies of half a square.
-- On a grid a drum is a table: 4 on the diagonal, −1 for each pair of neighbours. Its eigenvalues are the squares of the pitches.
+- On a grid a drum is a table: 4 on the diagonal, −1 for each pair of neighbors. Its eigenvalues are the squares of the pitches.
 - On any grid that fits the triangles the two drums have the same eigenvalues. The smallest pair has six points each: 4 − √3, 3, 4, 4, 5, 4 + √3.
 - The grid is slow to come near a real skin, because of the corners that point inwards: with 3441 points the lowest eigenvalue is 0.14% too high.
 - Measured with microwaves in metal boxes (1994), the pair agrees within 0.2%; with thin films (1999), within about 1% in the rows shown.

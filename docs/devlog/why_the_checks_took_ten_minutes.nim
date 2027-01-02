@@ -75,16 +75,16 @@ proc hoursChart(): string =
   var y = 4
   for d, spent in history["days"]:
     var (x, all) = (left, 0.0)
-    for (key, _, colour, strength) in parts:
+    for (key, _, color, strength) in parts:
       let w = spent{key}.number / most * (right - left)
-      result.add &"""<rect x="{one(x)}" y="{y}" width="{one(w)}" height="20" fill="{colour}" opacity="{strength}"/>"""
+      result.add &"""<rect x="{one(x)}" y="{y}" width="{one(w)}" height="20" fill="{color}" opacity="{strength}"/>"""
       x += w
       all += spent{key}.number
     result.add &"""<text x="{one(left - 6)}" y="{y + 14}" text-anchor="end" font-size="11">{d[8 .. 9]} Dec</text><text x="{one(x + 5)}" y="{y + 14}" font-size="11">{wholeNumber(all / 60)} h</text>"""
     y += row
-  for i, (_, words, colour, strength) in parts:
+  for i, (_, words, color, strength) in parts:
     let (x, line) = (46 + (i mod 2) * 150, y + 8 + (i div 2) * 18)
-    result.add &"""<rect x="{x}" y="{line}" width="10" height="10" fill="{colour}" opacity="{strength}"/><text x="{x + 16}" y="{line + 9}" font-size="11">{words}</text>"""
+    result.add &"""<rect x="{x}" y="{line}" width="10" height="10" fill="{color}" opacity="{strength}"/><text x="{x + 16}" y="{line + 9}" font-size="11">{words}</text>"""
   result = &"""<svg viewBox="0 0 354 {y + 62}" role="img" aria-label="Hours of machine time each day, by what the machines did" fill="currentColor">{result}</svg>"""
 
 nbText: &"""
@@ -93,7 +93,7 @@ narry is an array library for Nim. Every change to it is proposed as a *pull req
 Four things had happened:
 
 1. **We added checks**, about three a day, most of them the same tests compiled in one more way.
-2. **The site was built the slow way.** The pages are written in Nim, and many posts compute something while their page is built. The program that builds them was compiled without optimisation.
+2. **The site was built the slow way.** The pages are written in Nim, and many posts compute something while their page is built. The program that builds them was compiled without optimization.
 3. **We tested the same files again and again.** {percent(again, library)} of the machine time spent on testing the library went to files that had already passed.
 4. **At busy hours we waited for a free machine**, because several pull requests asked for more of them than GitHub gives to one account.
 
@@ -144,7 +144,7 @@ After a merge it was nearly always so: we merge a pull request that is up to dat
 
 Building the pages took five minutes, and three and a half of them were one program: `docs/all`, which holds every page and runs it. I timed it page by page on a machine with four cores.
 
-- **The page of [the snow crystals](../how-snow-crystals-grow/) took 43 seconds, and [the digit you draw](../guess-the-digit-you-draw/) 33.** They grow a crystal and teach a model while the page is built. The program was compiled without asking the C compiler to optimise, which is what `nim c` does unless told otherwise. That was right when pages held text. With `-O1`, the lightest optimisation, the crystals take 8 seconds.
+- **The page of [the snow crystals](../how-snow-crystals-grow/) took 43 seconds, and [the digit you draw](../guess-the-digit-you-draw/) 33.** They grow a crystal and teach a model while the page is built. The program was compiled without asking the C compiler to optimize, which is what `nim c` does unless told otherwise. That was right when pages held text. With `-O1`, the lightest optimization, the crystals take 8 seconds.
 - **The programs of the interactive figures were compiled one at a time.** Each figure you can press is a Nim program that becomes JavaScript when its page is built. There are 45, each takes one to three seconds, and three of the four cores had nothing to do. Now the first thing `docs/all` does is to compile them all at once.
 
 I also tried `-O3`, the strongest. The pages were built 16 seconds sooner than with `-O1`, and the program took 76 seconds longer to compile, so the light one wins.
@@ -167,7 +167,7 @@ This has a price. Each half has to prepare its own machine, and a run needs more
 
 ## Before and after
 
-On the evening of 27 December the checks had already learnt a simpler rule: skip the library's tests when a change is only in the folder of the site. The marks replace that rule and cover more. So *before*, for a change that does not touch the library, means until that evening.
+On the evening of 27 December the checks had already learned a simpler rule: skip the library's tests when a change is only in the folder of the site. The marks replace that rule and cover more. So *before*, for a change that does not touch the library, means until that evening.
 
 | | 27 December, the middle run | After |
 |---|---|---|

@@ -19,7 +19,7 @@ proc worst*(start: Start): float {.raises: ArrayError.} =
 
 proc checkRoots*(): string {.raises: ArrayError.} =
   sure worst(oneToTwenty) < 0.2, "the roots from 1 to 20"
-  sure worst(centred) < 1e-10, "the roots around zero"
+  sure worst(centered) < 1e-10, "the roots around zero"
   sure worst(circle) < 1e-13, "the roots on the circle"
   # balancing changes no eigenvalue it should not: a table that needs none keeps its numbers
   let even = evenTable(arange(1, 21) * 1.0)

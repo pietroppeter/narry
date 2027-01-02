@@ -4,18 +4,18 @@
 import std/[tables, sequtils]
 import named
 
-type Labelled* = object
+type Labeled* = object
   values*: Named
   labels*: Table[string, seq[string]]   ## for an axis name, the label of each position
 
-func sel*(a: Labelled; dim, label: string): Labelled =
+func sel*(a: Labeled; dim, label: string): Labeled =
   ## The part of the array where the axis called `dim` has this label.
   let at = a.labels[dim].find(label)
-  doAssert at >= 0, "no " & dim & " is labelled " & label
-  result = Labelled(values: a.values.pick(dim, at), labels: a.labels)
+  doAssert at >= 0, "no " & dim & " is labeled " & label
+  result = Labeled(values: a.values.pick(dim, at), labels: a.labels)
   result.labels.del dim
 
-func align*(a, b: Labelled): (Labelled, Labelled) =
+func align*(a, b: Labeled): (Labeled, Labeled) =
   ## Both arrays, cut down and reordered so that along every axis they share, the same
   ## position has the same label: only the labels both have are kept (an inner join).
   result = (a, b)
@@ -28,9 +28,9 @@ func align*(a, b: Labelled): (Labelled, Labelled) =
     result[0].labels[dim] = both
     result[1].labels[dim] = both
 
-func `-`*(a, b: Labelled): Labelled =
+func `-`*(a, b: Labeled): Labeled =
   ## Line up by label, then subtract by name.
   let (x, y) = align(a, b)
-  result = Labelled(values: x.values - y.values, labels: x.labels)
+  result = Labeled(values: x.values - y.values, labels: x.labels)
   for dim, labels in y.labels:
     if dim notin result.labels: result.labels[dim] = labels

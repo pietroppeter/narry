@@ -1,4 +1,4 @@
-## The picture of the post, as SVG text: which way each point of a square skin moves, for a few of its eigenvectors. No colour is named but the tokens.
+## The picture of the post, as SVG text: which way each point of a square skin moves, for a few of its eigenvectors. No color is named but the tokens.
 import std/strutils
 
 proc at(x: float): string = formatFloat(x, ffDecimal, 1)

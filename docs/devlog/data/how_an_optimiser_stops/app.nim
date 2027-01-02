@@ -1,4 +1,4 @@
-## The valley to walk in of the post *How an optimiser stops*, compiled with `nim js` when the page is
+## The valley to walk in of the post *How an optimizer stops*, compiled with `nim js` when the page is
 ## built: walk.nim itself, on narry, in the browser. The page calls `firstPanel` too, for what is shown
 ## before the script runs.
 import std/strutils

@@ -1,14 +1,14 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
-# How an optimiser stops
+# How an optimizer stops
 
 ```yaml
 did:
-  - {kind: found, part: examples, what: "scikit-learn's optimiser stops far from the lowest point, but always near the same place, so ours can be held to it"}
+  - {kind: found, part: examples, what: "scikit-learn's optimizer stops far from the lowest point, but always near the same place, so ours can be held to it"}
 ```
 
 ## Point
 
-Research before narry's logistic regression. scikit-learn's optimiser, L-BFGS, stops far from the lowest point of the loss, but always at nearly the same place. So a fit of ours can be held to 1e-6 of scikit-learn's coefficients, when it converges.
+Research before narry's logistic regression. scikit-learn's optimizer, L-BFGS, stops far from the lowest point of the loss, but always at nearly the same place. So a fit of ours can be held to 1e-6 of scikit-learn's coefficients, when it converges.
 
 ## Facts
 

@@ -169,7 +169,7 @@ proc trial(n: int) {.canFail.} =
   put n, "strided sum", n, sum(v)
   put n, "strided exp", n, exp(v)
   let t = reshape(a, @[-1, 10])
-  put n, "standardise", n, (t - mean(t, axis = 0)) / std(t, axis = 0)
+  put n, "standardize", n, (t - mean(t, axis = 0)) / std(t, axis = 0)
   put n, "softmax", n, exp(t) / sum(exp(t), axis = 1, keepdims = true)
   put n, "a + b * c", n, a + wide[0 ..< n] * a
 

@@ -320,12 +320,12 @@ array would grow for ever.
 """
 
 nbSvg(barChart(@[
-  Bar(name: "a + b * c: before", value: exprBefore, colour: 0),
-  Bar(name: "a + b * c: now", value: exprAfter, colour: 2),
-  Bar(name: "a + b * c: NumPy", value: exprNumpy, colour: 1),
-  Bar(name: "twelve operations: before", value: chainBefore, colour: 0),
-  Bar(name: "twelve operations: now", value: chainAfter, colour: 2),
-  Bar(name: "twelve operations: NumPy", value: chainNumpy, colour: 1)],
+  Bar(name: "a + b * c: before", value: exprBefore, color: 0),
+  Bar(name: "a + b * c: now", value: exprAfter, color: 2),
+  Bar(name: "a + b * c: NumPy", value: exprNumpy, color: 1),
+  Bar(name: "twelve operations: before", value: chainBefore, color: 0),
+  Bar(name: "twelve operations: now", value: chainAfter, color: 2),
+  Bar(name: "twelve operations: NumPy", value: chainNumpy, color: 1)],
   "nanoseconds an item, a million float64, on C, -d:release",
   "Bar chart: narry before and now, and NumPy, in nanoseconds an item"),
   "**A million floats, before and after the step.** Built as most programs are, with `-d:release`.")

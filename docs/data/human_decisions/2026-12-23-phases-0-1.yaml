@@ -206,11 +206,11 @@
 - at: 2026-12-23 21:26
   phase: 0
   about: look
-  context: "The first look had a red primary colour."
+  context: "The first look had a red primary color."
   decision: "Red reads as a warning: a pink or a purple instead."
   kind: review
   weight: own
-  corrects: "the look's primary colour"
+  corrects: "the look's primary color"
 - at: 2026-12-23 21:39
   phase: 0
   about: framework
@@ -616,7 +616,7 @@
   phase: 1
   about: look
   context: "The devlog list had grown to seventeen posts."
-  decision: "Asked whether the kinds of post should have their own colours; the coordinator said yes and built tags."
+  decision: "Asked whether the kinds of post should have their own colors; the coordinator said yes and built tags."
   kind: start
   weight: own
   source: SoFy2iY17vzpdBn8cJcj1X
@@ -640,11 +640,11 @@
 - at: 2026-12-24 09:52
   phase: 1
   about: look
-  context: "The kinds of post had got a colour each, one of them for plan posts."
+  context: "The kinds of post had got a color each, one of them for plan posts."
   decision: "No plan post exists: reuse green for tooling."
   kind: review
   weight: own
-  corrects: "the colours of the kinds"
+  corrects: "the colors of the kinds"
 - at: 2026-12-24 10:16
   phase: 1
   about: scope
@@ -779,7 +779,7 @@
   phase: 1
   about: look
   context: "Looking at the home page."
-  decision: "The cards of Where to go get colours and another order; For coding agents is renamed, because it is for the agents that build the library; a guide for agents that use it is a later step."
+  decision: "The cards of Where to go get colors and another order; For coding agents is renamed, because it is for the agents that build the library; a guide for agents that use it is a later step."
   kind: review
   weight: own
   corrects: "the home page"

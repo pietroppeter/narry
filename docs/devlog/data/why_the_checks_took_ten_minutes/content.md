@@ -12,7 +12,7 @@ From 23 to 27 December 2026 the median time a pull request waited for its automa
 
 ## Facts
 
-- Four causes: about three new checks a day, most of them the same tests compiled another way; the site compiled without optimisation; the same files tested again; at busy hours, waiting for a free machine.
+- Four causes: about three new checks a day, most of them the same tests compiled another way; the site compiled without optimization; the same files tested again; at busy hours, waiting for a free machine.
 - Jobs run side by side, so the wait is the slowest job plus its time in the queue. On 27 December the slowest was the Mac's GPU job, about eight minutes.
 - 1,427 runs, 7,943 jobs, 18,688 minutes of machine time: 13 days of one machine, in less than five days. Free, because narry is public. In a private repository: about 302 dollars.
 - 66% of the machine time spent on testing the library went to files that had already passed: 557 of 904 runs of pull requests, 383 of 398 runs after a merge.

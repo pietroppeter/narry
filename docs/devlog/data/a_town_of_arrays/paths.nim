@@ -6,7 +6,7 @@ const
   downs = [-1, -1, -1, 0, 0, 1, 1, 1]
   acrosses = [-1, 0, 1, -1, 1, -1, 0, 1]
 
-proc neighbour(a: Array; k: int): Array {.raises: ArrayError.} =
+proc neighbor(a: Array; k: int): Array {.raises: ArrayError.} =
   ## What stands one step away in direction k, and infinity outside the land.
   let wide = full([posts + 2, posts + 2], Inf)
   wide[1 .. ^2, 1 .. ^2] = a
@@ -18,12 +18,12 @@ type Walks* = object
   rounds*: int
 
 proc walks*(land: Land; blocked: Array; church: int): Walks {.raises: ArrayError.} =
-  ## The cheapest walk from everywhere at once: each round, every post asks its eight neighbours.
+  ## The cheapest walk from everywhere at once: each round, every post asks its eight neighbors.
   var steps: seq[Array] = @[]
   let slow = 1.0 + 5.0 * astype(land.water, dtFloat64) + 6.0 * astype(blocked, dtFloat64)
   for k in 0 ..< 8:
-    let flat = hypot(neighbour(land.x, k) - land.x, neighbour(land.y, k) - land.y)
-    let climb = (neighbour(land.z, k) - land.z) / flat
+    let flat = hypot(neighbor(land.x, k) - land.x, neighbor(land.y, k) - land.y)
+    let climb = (neighbor(land.z, k) - land.z) / flat
     let cost = flat * (1.0 + 40.0 * climb ^ 2) * slow
     steps.add where(isfinite(cost), cost, Inf)
   let step = stack(steps)
@@ -34,7 +34,7 @@ proc walks*(land: Land; blocked: Array; church: int): Walks {.raises: ArrayError
   var rounds = 0
   while true:
     var around: seq[Array] = @[]
-    for k in 0 ..< 8: around.add neighbour(time, k)
+    for k in 0 ..< 8: around.add neighbor(time, k)
     ways = stack(around) + step
     let sooner = minimum(time, min(ways, 0))
     inc rounds

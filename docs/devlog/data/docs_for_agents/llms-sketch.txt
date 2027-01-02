@@ -42,7 +42,7 @@ Each step, explained, with the code and the reasons.
 - [The reference CPU backend](devlog/the-reference-cpu-backend/index.md): build. The step that replaces the toy: an array is a small way to read a buffer of numbers held at their real width, a loop is chosen once per call, and views, broadcasting and promotion agree with NumPy on three targets.
 - [Where arrays are used](devlog/where-arrays-are-used/index.md): research. Who in Python depends on NumPy and what an array is to each of them, from images to climate; who speaks the Array API standard; and the order of work this suggests for narry.
 - [Why arrays?](devlog/why-arrays/index.md): side. What a sequence already does, what it cannot, who explained it best, and an array built from nothing on three days of temperatures.
-- [Why so many dimensions?](devlog/why-many-dimensions/index.md): side. A grey picture has two axes. Colour adds a third, a clip a fourth, a batch of clips a fifth. Each axis arrives because a real thing needs it, and each can be pressed.
+- [Why so many dimensions?](devlog/why-many-dimensions/index.md): side. A gray picture has two axes. Color adds a third, a clip a fourth, a batch of clips a fifth. Each axis arrives because a real thing needs it, and each can be pressed.
 
 ## Build it
 

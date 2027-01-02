@@ -1,4 +1,4 @@
-## devlog: 26 Dec 2026 23:15 build.33 | A model that learns on a GPU | A logistic regression waited for the GPU 124 times to take nine steps. Where its optimiser should live, what to believe when the loss stops moving, and from which size the GPU wins.
+## devlog: 26 Dec 2026 23:15 build.33 | A model that learns on a GPU | A logistic regression waited for the GPU 124 times to take nine steps. Where its optimizer should live, what to believe when the loss stops moving, and from which size the GPU wins.
 ## kind: build
 import std/[os, strformat, strutils, tables, math]
 import nimib
@@ -83,9 +83,9 @@ This is what came out on GitHub's Mac, a shared machine that GitHub lends for te
 
 The table `X` has a row for each mail and a column for each thing we count in it. The model has one number for each column, a *coefficient*: how much that thing speaks for spam. To learn is to find good coefficients.
 
-It goes in steps. The *loss* is one number that says how surprised the model is by the true classes, and lower is better. Its *slopes* say, for each coefficient, which way the loss goes down. A program called an *optimiser* looks at the loss and the slopes, moves the coefficients, and looks again, until the slopes are almost flat. Ours is L-BFGS, the one scikit-learn uses, and it takes [the same steps as SciPy's](../an-optimiser-beside-scipys/).
+It goes in steps. The *loss* is one number that says how surprised the model is by the true classes, and lower is better. Its *slopes* say, for each coefficient, which way the loss goes down. A program called an *optimizer* looks at the loss and the slopes, moves the coefficients, and looks again, until the slopes are almost flat. Ours is L-BFGS, the one scikit-learn uses, and it takes [the same steps as SciPy's](../an-optimiser-beside-scipys/).
 
-So there are two kinds of numbers. The table is large, and each look reads all of it. The coefficients are few, 33 for a table of 32 columns and two classes (one for each column, and one that is added to every row), and the optimiser is busy with them all the time.
+So there are two kinds of numbers. The table is large, and each look reads all of it. The coefficients are few, 33 for a table of 32 columns and two classes (one for each column, and one that is added to every row), and the optimizer is busy with them all the time.
 
 ## Who waits for whom
 
@@ -100,17 +100,17 @@ flowchart TB
     L["The loss and its slopes, from all the rows"]
   end
   subgraph P["The processor"]
-    O["The optimiser chooses the next coefficients"]
+    O["The optimizer chooses the next coefficients"]
   end
   O -->|"33 coefficients"| L
   L -->|"33 slopes and the loss: one wait"| O
 """, "One look, now. The rows never move. What travels is as long as the coefficients.")
 
 nbText: &"""
-The table stays on the GPU, and the optimiser lives with the processor. In the code of the regression this is one word, `bkCpu`, and two calls of `to`, which takes an array from one backend to another. A backend is where an array's numbers live and who computes with them: `bkCpu` is the processor. In the code, `w` is the optimiser, `w.x` the coefficients it wants to try next, and `rows` the table. The coefficients have `k` rows and `p` columns, `Y` says which row is of which class, `s` holds the settings, and the options of `lbfgs` say when to stop:
+The table stays on the GPU, and the optimizer lives with the processor. In the code of the regression this is one word, `bkCpu`, and two calls of `to`, which takes an array from one backend to another. A backend is where an array's numbers live and who computes with them: `bkCpu` is the processor. In the code, `w` is the optimizer, `w.x` the coefficients it wants to try next, and `rows` the table. The coefficients have `k` rows and `p` columns, `Y` says which row is of which class, `s` holds the settings, and the options of `lbfgs` say when to stop:
 
 ```nim
-{copied("  # the optimiser reads", "# ---- examples/scipy")}
+{copied("  # the optimizer reads", "# ---- examples/scipy")}
 ```
 
 `slopesAndLoss` returns one array, the slopes and then the loss, because two arrays would be two waits. When the rows are with the processor too, `to` has nothing to do.
@@ -138,7 +138,7 @@ We timed the fits before and after all three changes, not after each one, so we 
 
 ## When the loss stops moving
 
-A `float32` has about seven digits. Near the lowest point of the loss a step may lower it by less than the seventh digit can show. Then the loss after the step is the same number as before, and an optimiser that asks only *did it go down?* hears no, and stops.
+A `float32` has about seven digits. Near the lowest point of the loss a step may lower it by less than the seventh digit can show. Then the loss after the step is the same number as before, and an optimizer that asks only *did it go down?* hears no, and stops.
 
 Before narry had a GPU backend we tried the nine fits in `float32` on the processor, in the post [the plan for a GPU](../the-plan-for-a-gpu/), and one of them did that. Its three columns are of very different sizes, one 10,000 times another. If the loss is the height of the ground, and the coefficients say where you stand, the ground around the answer is a long, flat valley, and the walk stopped at its entrance.
 """
@@ -154,12 +154,12 @@ proc chart(): string =
     result.add &"""<text x="{one(px(step))}" y="{one(bottom + 15)}" text-anchor="middle" font-size="10">{step}</text>"""
   result.add &"""<text x="{one(right)}" y="{one(bottom + 15)}" text-anchor="end" font-size="10">steps</text>"""
   var y = bottom + 38
-  for (walk, words, colour, dash) in [(newWalk, "float32, now", "var(--secondary)", ""), (wideWalk, "float64, as SciPy walks", "var(--ink)", "3 4"), (oldWalk, "float32, before: it stops here", "var(--primary)", "")]:
+  for (walk, words, color, dash) in [(newWalk, "float32, now", "var(--secondary)", ""), (wideWalk, "float64, as SciPy walks", "var(--ink)", "3 4"), (oldWalk, "float32, before: it stops here", "var(--primary)", "")]:
     var points: seq[string]
     for k, off in walk: points.add one(px(k + 1)) & "," & one(py(off))
-    let line = "stroke=\"" & colour & "\" stroke-width=\"" & (if dash.len > 0: "1.8" else: "2.6") & "\" fill=\"none\"" & (if dash.len > 0: " stroke-dasharray=\"" & dash & "\"" else: "")
+    let line = "stroke=\"" & color & "\" stroke-width=\"" & (if dash.len > 0: "1.8" else: "2.6") & "\" fill=\"none\"" & (if dash.len > 0: " stroke-dasharray=\"" & dash & "\"" else: "")
     result.add "<polyline points=\"" & points.join(" ") & "\" " & line & "/>"
-    if dash.len == 0: result.add &"""<rect x="{one(px(walk.len) - 4)}" y="{one(py(walk[^1]) - 4)}" width="8" height="8" fill="{colour}"/>"""
+    if dash.len == 0: result.add &"""<rect x="{one(px(walk.len) - 4)}" y="{one(py(walk[^1]) - 4)}" width="8" height="8" fill="{color}"/>"""
     result.add &"""<line x1="{one(left)}" x2="{one(left + 26)}" y1="{one(y - 4)}" y2="{one(y - 4)}" {line}/><text x="{one(left + 34)}" y="{one(y)}" font-size="11">{words}</text>"""
     y += 18
   result = &"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 346 {int(y)}" role="img" aria-label="The distance from the answer after each step, for three walks" fill="currentColor">{result}</svg>"""
@@ -175,7 +175,7 @@ nbHowMade: &"""
 """
 
 nbText: &"""
-The slopes still know. Each of them is a sum of its own, small near the bottom, and a small number in `float32` has its seven digits too. If the ground falls by 3 for each metre where a step begins, and by 1 where it ends, it fell by about 2 for each metre in between. So the mean of the two slopes, times the length of the step, is how far down it went. That needs no subtraction of two nearly equal numbers. In the code, `fun0` and `slope0` are the loss and the slope where the step began, `fun` and `slopeHere` those where it ends, and `t` is its length:
+The slopes still know. Each of them is a sum of its own, small near the bottom, and a small number in `float32` has its seven digits too. If the ground falls by 3 for each meter where a step begins, and by 1 where it ends, it fell by about 2 for each meter in between. So the mean of the two slopes, times the length of the step, is how far down it went. That needs no subtraction of two nearly equal numbers. In the code, `fun0` and `slope0` are the loss and the slope where the step began, `fun` and `slopeHere` those where it ends, and `t` is its length:
 
 ```nim
 {copied("proc seen", "# ---- src")}
@@ -189,7 +189,7 @@ The change of the loss is taken from the slopes only when the loss has moved by 
 | scikit-learn 1.10 | {nine["scikit-learn"][2]} | {inThousand(theirOff)} parts in 1,000 |
 | narry, now | {nine["now"][2]} | {formatFloat(newWalk[^1] * 1000, ffDecimal, 2)} parts in 1,000 |
 
-The other eight fits take as many steps as in `float64`. Taking the change of the loss from the slopes is a difference from SciPy that we want, and [decision 0124](../../decisions/#0124-the-rows-are-on-the-gpu-the-optimiser-s-few-numbers-with-the-processor) says so.
+The other eight fits take as many steps as in `float64`. Taking the change of the loss from the slopes is a difference from SciPy that we want, and [decision 0124](../../decisions/#0124-the-rows-are-on-the-gpu-the-optimizer-s-few-numbers-with-the-processor) says so.
 
 ## From which size
 
@@ -248,7 +248,7 @@ The first line is the lesson, about work that stays on the processor. With 1,000
 
 ## What this changes for narry
 
-- The logistic regression waits once for each look, on any backend that lives elsewhere. A fit has a few more waits than steps, because the first look comes before the first step, a step may look more than once, and checking the table and finding the classes wait too. The rule for the next model with an optimiser: the rows stay where the caller put them, the optimiser is on `bkCpu`, and each look brings back one array. It is in [decision 0124](../../decisions/#0124-the-rows-are-on-the-gpu-the-optimiser-s-few-numbers-with-the-processor).
+- The logistic regression waits once for each look, on any backend that lives elsewhere. A fit has a few more waits than steps, because the first look comes before the first step, a step may look more than once, and checking the table and finding the classes wait too. The rule for the next model with an optimizer: the rows stay where the caller put them, the optimizer is on `bkCpu`, and each look brings back one array. It is in [decision 0124](../../decisions/#0124-the-rows-are-on-the-gpu-the-optimizer-s-few-numbers-with-the-processor).
 - In `float32` none of the nine fits stops too early any more, and a test holds them to it.
 - `to` between the GPU and the processor copies memory. A backend from outside can do the same with two procedures.
 - On the GPU of the tests, on Linux and on the Mac, both models give the answers they give in `float32` on the processor: the regression within a thousandth of the largest coefficient, the PCA's directions too.
@@ -257,7 +257,7 @@ Not tried: an NVIDIA or AMD card, and a Mac that is not shared.
 
 ## Sources
 
-- scikit-learn 1.10, [`_logistic.py`](https://github.com/scikit-learn/scikit-learn/blob/1.10.0/sklearn/linear_model/_logistic.py): the optimiser is SciPy's, on NumPy arrays, and the loss is computed where the rows are.
+- scikit-learn 1.10, [`_logistic.py`](https://github.com/scikit-learn/scikit-learn/blob/1.10.0/sklearn/linear_model/_logistic.py): the optimizer is SciPy's, on NumPy arrays, and the loss is computed where the rows are.
 - scikit-learn, [Array API support](https://scikit-learn.org/stable/modules/array_api.html): which of its models take PyTorch arrays, and how to turn it on.
 - J. Nocedal and S. Wright, *Numerical Optimization*, chapter 7: L-BFGS, and its memory of steps.
 - W. Hager and H. Zhang, [A survey of nonlinear conjugate gradient methods](https://people.clas.ufl.edu/hager/files/cg_survey.pdf): near a minimum their search also leaves the function and looks at the slopes, which can be computed with more digits. We know it from a search and a summary, and have not read it whole.

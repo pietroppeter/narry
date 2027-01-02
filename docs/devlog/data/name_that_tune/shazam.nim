@@ -38,7 +38,7 @@ proc largestAround*(x: Array; reach: int): Array {.raises: ArrayError.} =
   for i in 0 .. 2 * reach: result = maximum(result, wide[_, i ..< i + long])
 
 proc starsOf*(strength: Array): Stars {.raises: ArrayError.} =
-  ## The places that are the strongest of their neighbourhood.
+  ## The places that are the strongest of their neighborhood.
   let around = largestAround(largestAround(strength, aroundPitch).T, aroundTime).T
   let at = nonzero(logicalAnd(strength == around, strength > 1e-3 * max(strength)))
   Stars(time: at[0], pitch: at[1])

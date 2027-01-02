@@ -1,4 +1,4 @@
-## devlog: 24 Dec 2026 U side.6 | Game of Life on an array | One sum of eight views of the board counts the neighbours of every cell at once, and one more line gives the next board. Play it, see why it is right and what it costs beside two plain loops, and what narry still lacked for it.
+## devlog: 24 Dec 2026 U side.6 | Game of Life on an array | One sum of eight views of the board counts the neighbors of every cell at once, and one more line gives the next board. Play it, see why it is right and what it costs beside two plain loops, and what narry still lacked for it.
 ## kind: side
 import std/[strutils, strformat, os, json, math]
 import nimib
@@ -68,7 +68,7 @@ let
       let f = line.splitWhitespace
       runs.add (parseInt(f[0]), parseFloat(f[2]))
     runs
-  linesOfTheGame = part("life.nim", "proc neighbours").splitLines.len + part("life.nim", "proc step*").splitLines.len
+  linesOfTheGame = part("life.nim", "proc neighbors").splitLines.len + part("life.nim", "proc step*").splitLines.len
 
 let targetsTable = block:
   var rows: seq[string]
@@ -88,7 +88,7 @@ for line in targets: doAssert "life: ok" in line, line
 # the lines the opening shows are the program's
 for rows in ["0 .. ^3", "1 .. ^2", "2 .. ^1"]:
   for columns in ["0 .. ^3", "1 .. ^2", "2 .. ^1"]:
-    doAssert ("board[" & rows & ", " & columns & "]" in part("life.nim", "proc neighbours")) == (rows != "1 .. ^2" or columns != "1 .. ^2")
+    doAssert ("board[" & rows & ", " & columns & "]" in part("life.nim", "proc neighbors")) == (rows != "1 .. ^2" or columns != "1 .. ^2")
 doAssert "(around == 3) or (alive and (around == 2))" in part("life.nim", "proc step*")
 
 nbText: """
@@ -116,7 +116,7 @@ Here `around` has the counts, and `alive` says which cells are alive now. This p
 
 nbNote(&"""
 - **The game is two procedures, {linesOfTheGame} lines with their comments, and no loop over cells.**
-  The neighbours of every cell are counted by adding eight views of the same board. The
+  The neighbors of every cell are counted by adding eight views of the same board. The
   same file runs on three targets, C and JavaScript with Nim 2, today's compiler, and Nimony, a new compiler for Nim, and it is the code of the board that
   plays [below](#play-it).
 - **It is right.** It was compared with two plain loops for 40 generations of a random
@@ -137,7 +137,7 @@ nbNote(&"""
 nbText: """
 ## Play it
 
-A cell is alive or dead, and a rule that looks at its eight neighbours says what it is in the next generation. The rule is in the [next section](#the-game). This board is a narry `Array`, and
+A cell is alive or dead, and a rule that looks at its eight neighbors says what it is in the next generation. The rule is in the [next section](#the-game). This board is a narry `Array`, and
 each generation is one call of `step`, the procedure this post explains.
 """
 
@@ -184,12 +184,12 @@ nbText: """
 John Conway, a mathematician at Cambridge, devised the game he called "life", and Martin
 Gardner told the world about it in his column *Mathematical Games* of *Scientific American*,
 in October 1970. It has no players. There is a board of square cells, and each cell is
-alive or dead. Every cell has eight neighbours: the cells that
+alive or dead. Every cell has eight neighbors: the cells that
 touch it, corners included. Time goes in generations, and the next generation is made from
 the present one by one rule, applied to every cell at once:
 
-- a dead cell with exactly **three** neighbours alive comes to life;
-- a cell alive with **two or three** neighbours alive stays alive;
+- a dead cell with exactly **three** neighbors alive comes to life;
+- a cell alive with **two or three** neighbors alive stays alive;
 - every other cell is dead in the next generation.
 
 Gardner's column has them as survivals, deaths and births, and adds that "all births and
@@ -211,7 +211,7 @@ nbCode:
     options.minTile = 12   # grids go onto more lines before a tile gets smaller than this
     draw(cells, options)
 
-nbFigure "**A blinker.** Three cells in a row become three cells in a column, and then a row again. The middle cell has two neighbours and stays; the two ends have one and die; the cells above and below the middle have three and are born.":
+nbFigure "**A blinker.** Three cells in a row become three cells in a column, and then a row again. The middle cell has two neighbors and stays; the two ends have one and die; the cells above and below the middle have three and are born.":
   let row = board(5, 5)
   place(row, blinker, 2, 1)
   let column = step(row)
@@ -224,9 +224,9 @@ grids. `board(5, 5)` makes an array of zeros, a byte for each cell, and `place` 
 pattern on it from lines of text; the code of both is in the fold under the board above. The outer ring of each grid is a border of cells that are always dead: more on it
 below.
 
-## Counting neighbours without a loop
+## Counting neighbors without a loop
 
-The rule needs one number for each cell: how many of its eight neighbours are alive. A
+The rule needs one number for each cell: how many of its eight neighbors are alive. A
 program without an array library gets it with two loops, over the rows and over the
 columns, and eight additions inside. This is the version this post checks itself against,
 where a `Grid` is a seq of rows of whole numbers, and `grid` makes an empty one:
@@ -250,7 +250,7 @@ nbText: """
 Now move the window one step up and one step to the left. It has the same shape, 3 by 5.
 """
 
-nbFigure "**The same window, moved up and to the left.** `board[0 .. ^3, 0 .. ^3]`: where the inside has a cell, this view has the neighbour above it and to its left.":
+nbFigure "**The same window, moved up and to the left.** `board[0 .. ^3, 0 .. ^3]`: where the inside has a cell, this view has the neighbor above it and to its left.":
   let small = board(3, 5)
   place(small, blinker, 1, 1)
   let upLeft = small[0 .. ^3, 0 .. ^3]
@@ -258,11 +258,11 @@ nbFigure "**The same window, moved up and to the left.** `board[0 .. ^3, 0 .. ^3
 
 nbText: &"""
 The two views line up item by item: the first item of the moved window is the upper left
-neighbour of the first cell of the inside, the second is the upper left neighbour of the
+neighbor of the first cell of the inside, the second is the upper left neighbor of the
 second, and so on. There are eight ways to move the window by one step, one for each
-neighbour. Add the eight views, and each item of the sum is a count of neighbours:
+neighbor. Add the eight views, and each item of the sum is a count of neighbors:
 
-{code("life.nim", "proc neighbours")}
+{code("life.nim", "proc neighbors")}
 
 The ranges are Nim's, and they include their end: `0 .. ^3` goes from the first step to
 the third from the last, `1 .. ^2` from the second to the one before the last, `2 .. ^1`
@@ -270,15 +270,15 @@ from the third to the last. No view copies anything; the seven additions make th
 `{{.raises: ArrayError.}}` says which error the procedure can raise.
 """
 
-nbFigure "**The counts.** For each cell of the inside, how many neighbours are alive. The three cells of the blinker are in the middle row; the cells above and below its middle count three.":
+nbFigure "**The counts.** For each cell of the inside, how many neighbors are alive. The three cells of the blinker are in the middle row; the cells above and below its middle count three.":
   let small = board(3, 5)
   place(small, blinker, 1, 1)
-  draw(neighbours(small))
+  draw(neighbors(small))
 
 nbText: &"""
-This is why the board has a border. A cell on the edge has no neighbour past the edge, and
+This is why the board has a border. A cell on the edge has no neighbor past the edge, and
 a moved window would fall off the array. With a ring of dead cells around the cells that
-count, every window fits, and the cells of the edge find dead neighbours there.
+count, every window fits, and the cells of the edge find dead neighbors there.
 
 ## One generation
 
@@ -286,16 +286,16 @@ With the counts, the rule is one line:
 
 {code("life.nim", "proc step*")}
 
-`around == 3` is an array of bools, true where a cell has three neighbours; `alive and
-(around == 2)` is true where a cell alive has two. A cell alive with three neighbours is
+`around == 3` is an array of bools, true where a cell has three neighbors; `alive and
+(around == 2)` is true where a cell alive has two. A cell alive with three neighbors is
 already in the first. `or` joins the two, and the answer is written into the inside of a
 new board of zeros: narry writes true as 1 and false as 0.
 """
 
-nbFigure "**Three steps of one generation**, as an array of shape (3, 3, 5): the cells alive, the cells with three neighbours, and the cells alive with two. The next generation is the second `or` the third.":
+nbFigure "**Three steps of one generation**, as an array of shape (3, 3, 5): the cells alive, the cells with three neighbors, and the cells alive with two. The next generation is the second `or` the third.":
   let small = board(3, 5)
   place(small, blinker, 1, 1)
-  let around = neighbours(small)
+  let around = neighbors(small)
   let alive = small[1 .. ^2, 1 .. ^2] == 1
   var options = drawOptions(numbers = false, header = false)
   options.axes = @[Axis(name: "steps", one: "step", labels: @["alive", "3 around", "alive, 2 around"]),
@@ -326,7 +326,7 @@ the right edge is the left one, past the bottom the top. NumPy's users write it 
 the other. narry does not have `roll` yet.
 
 The border gives another way. If the border holds a copy of the opposite edge, every
-window finds the right neighbours, and `step` does not change at all:
+window finds the right neighbors, and `step` does not change at all:
 
 {code("life.nim", "proc wrap", "proc stepRound")}
 
@@ -414,7 +414,7 @@ on the tape and read once at the end:
 Each generation costs about {times(tapeRuns[^1].ms, tapeRuns[^2].ms)} times the one before,
 and the fifth does not fit in memory. The reason is in how the tape is kept. Every array of
 the tape backend carries its own tape, the list of the operations that lead to it, and an operation on two arrays copies both tapes one
-after the other. A generation uses the board before it seventeen times: the count of neighbours is made of
+after the other. A generation uses the board before it seventeen times: the count of neighbors is made of
 eight views and is used twice, and the cells themselves are used once. So the tape of a
 generation holds the tape of the one before seventeen times over, which is close to the
 growth in the table. When it is run, the same generation is computed again
@@ -522,7 +522,7 @@ Two side quests are proposed, added to the list of the [side quests](../../side-
   narry: it rotates the board where this post moves a window, so it needs `roll`. It also
   uses an outer product that takes any function, and the quest would say what that would be here.
 - **Rule 110, a row at a time.** The game in one dimension: a row of cells, and a rule
-  that looks at a cell and its two neighbours. Three views of the row make a number from 0
+  that looks at a cell and its two neighbors. Three views of the row make a number from 0
   to 7 for each cell, and `take` reads the next cell from a table of eight. All 256 rules
   from one line, each drawn as an array of generations by cells.
 

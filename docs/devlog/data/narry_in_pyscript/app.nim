@@ -51,7 +51,7 @@ proc rows(e: Element; n: int) {.importjs: "#.rows = #".}
 proc `hidden=`(e: Element; off: bool) {.importjs: "#.hidden = #".}
 proc message(e: JsObject): cstring {.importjs: "String((#).message || '')".}
 proc plain(svg: cstring): cstring {.importjs: "(#).replace(/[<]style>[^]*?<\\/style>/, '').replace('arr alone', 'arr')".}
-  ## The picture without its own colours: inside the page it wears the page's.
+  ## The picture without its own colors: inside the page it wears the page's.
 
 let home = $assets() & "pyodide/"
 var python: JsObject
@@ -67,7 +67,7 @@ proc fill(root: Element) =
   let said = root.querySelector(".app-said")
   let drawing = root.querySelector(".app-drawing")
 
-  let paint = editor.coloured()
+  let paint = editor.colored()
 
   proc choose(program: string) =
     editor.setValue(program.cstring)
